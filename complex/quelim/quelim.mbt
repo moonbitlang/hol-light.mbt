@@ -1058,7 +1058,7 @@ fn step_14() -> Unit raise {
       @kernel.refl(tm)
     } else {
       let t525 = poly_pad_rule(avs)
-      let th1 = @lib.funpow(@lib.int64_to_int((m - n)), t525, eth)
+      let th1 = @lib.funpow(@lib.int64_to_int(m - n), t525, eth)
       let th2 = match_cancel_thm(@bool.conj(th1, ath))
       let t526 = @lib.last(@basics.dest_list(@equal.lhand(@equal.lhs(tm))))
       let th3 = @bool.specl(@list.List([@equal.lhs(tm), t526]), th2)
@@ -1544,7 +1544,7 @@ fn step_23() -> Unit raise {
     } else {
       let t670 = @equal.lhand(tm)
       let t671 = @lib.last(@basics.dest_list(@kernel.rand(tm)))
-      let t672 = (m - n)
+      let t672 = m - n
       let th1 = poly_divides_pad_const_rule(avs)(t672)(t671)(t670)
       let th2 = @drule.match_mp(sfn(tm))(th1)
       let (av, bod) = @basics.dest_forall(@equal.lhand(@kernel.concl(th2)))
@@ -2078,7 +2078,7 @@ fn step_28() -> Unit raise {
                       fn(x820 : @kernel.Thm) -> @kernel.Thm raise {
                         let yth = x820
                         let th0 = @kernel.trans(yth, mpoly_base_conv(@lib.tl(avs))(zero_tm))
-                        let t831 = @lib.int64_to_int((n_2 - 1L))
+                        let t831 = @lib.int64_to_int(n_2 - 1L)
                         let th1_4 = @simp.gen_rewrite_conv(fn(x837 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
                           (fn(x833 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
                             (fn(x827 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {

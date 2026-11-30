@@ -58,9 +58,9 @@ pub fn remove_infinities_v1(x8 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x8
   let thm_p = @drule.match_mp(@work_thms.interpmat_trio())(thm)
   let (pts, _, sgns) = @defs.dest_interpmat(@kernel.concl(thm_p))
-  let p_thm = appendize(pts, (Int::to_int64(@lib.length(@basics.dest_list(pts))) - 2L))
+  let p_thm = appendize(pts, Int::to_int64(@lib.length(@basics.dest_list(pts))) - 2L)
   let (pts_p, _, sgns_1) = @defs.dest_interpmat(@kernel.concl(thm_p))
-  let s_thm = appendize(sgns_1, (Int::to_int64(@lib.length(@basics.dest_list(sgns_1))) - 5L))
+  let s_thm = appendize(sgns_1, Int::to_int64(@lib.length(@basics.dest_list(sgns_1))) - 5L)
   let t9 = @simp.once_rewrite_rule(@list.List([p_thm, s_thm]))(thm_p)
   let thm_p_p = @drule.match_mp(@work_thms.interpmat_trio_tl())(t9)
   @simp.rewrite_rule(@list.List([@lists.append()]))(thm_p_p)
@@ -267,7 +267,7 @@ fn step_5() -> Unit raise {
                   let mat_thm2_1 = @kernel.eq_mp(mat_thm1_1, mat_thm)
                   @drule.match_mp(@drule.match_mp(mp_thm_1)(mat_thm2_1))(nc_thm)
                 } else {
-                  let (s1, s2) = @lib.chop_list(@lib.int64_to_int((sgns_len - 3L)), sgnsl)
+                  let (s1, s2) = @lib.chop_list(@lib.int64_to_int(sgns_len - 3L), sgnsl)
                   let s3 = @lists.mk_list(s1, sl_ty)
                   let t28 = @lists.mk_list(s2, sl_ty)
                   let s4 = @kernel.mk_comb(@kernel.mk_comb(sign_app, s3), t28)

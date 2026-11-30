@@ -13,7 +13,7 @@ fn step_1() -> Unit raise {
       (tm, acc)
     } else {
       let (l, r) = @kernel.dest_comb(tm)
-      strip((n - 1L), l, acc.prepend(r))
+      strip(n - 1L, l, acc.prepend(r))
     }
   }
   strip_ncomb_c.set(fn(
@@ -1146,7 +1146,7 @@ fn step_6() -> Unit raise {
     let (asl_1, w_1) = x210
     let (ant_1, con_1) = @basics.dest_imp(w_1)
     let vars = @basics.strip_comb(con_1).1
-    let rnum = (Int::to_int64(@lib.length(vars)) - 1L)
+    let rnum = Int::to_int64(@lib.length(vars)) - 1L
     let (hd1, args1) = strip_ncomb(rnum)(ant_1)
     let (hd2, args2) = strip_ncomb(rnum)(con_1)
     let th1_1 = @lib.rev_itlist(
@@ -2115,7 +2115,7 @@ fn step_10() -> Unit raise {
     let gs = @basics.variants(@basics.variables(ibod_1), ps)
     let t309 = Int::to_int64(@lib.length(ns))
     let (svs, tvs) = @lib.chop_list(
-      @lib.int64_to_int((Int::to_int64(@lib.length(ovs)) - t309)),
+      @lib.int64_to_int(Int::to_int64(@lib.length(ovs)) - t309),
       ovs,
     )
     let sth = @bool.specl(svs, rth)

@@ -51,7 +51,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
   }
   let partials2 = @lib.map(fn(x10 : Int64) -> @list.List[@kernel.Thm] raise {
     let j = x10
-    let th = @lib.list_nth(partials, @lib.int64_to_int((j - 1L)))
+    let th = @lib.list_nth(partials, @lib.int64_to_int(j - 1L))
     @lib.map(fn(x11 : Int64) -> @kernel.Thm raise {
       let i_2 = x11
       let _ = if (@verifier_options.info_print_level().val <= 1L) {
@@ -105,7 +105,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
   let eval0 : (Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = @m_taylor.mk_eval_function(pp0, new_f)
   let eval1 = @lib.map(fn(x27 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
     let i_4 = x27
-    let d_th = @lib.list_nth(partials, @lib.int64_to_int((i_4 - 1L)))
+    let d_th = @lib.list_nth(partials, @lib.int64_to_int(i_4 - 1L))
     let eq_th_1 = replace_numeral(i_4)(d_th)
     @m_taylor.mk_eval_function_eq(pp0, eq_th_1)
   }, @lib.range(1L, n))
@@ -113,8 +113,8 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
     let i_5 = x29
     @lib.map(fn(x30 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
       let j_1 = x30
-      let t32 = @lib.int64_to_int((j_1 - 1L))
-      let d2_th = @lib.list_nth(@lib.list_nth(partials2, @lib.int64_to_int((i_5 - 1L))), t32)
+      let t32 = @lib.int64_to_int(j_1 - 1L)
+      let d2_th = @lib.list_nth(@lib.list_nth(partials2, @lib.int64_to_int(i_5 - 1L)), t32)
       let eq_th_p = replace_numeral(i_5)(d2_th)
       let eq_th_2 = replace_numeral(j_1)(eq_th_p)
       @m_taylor.mk_eval_function_eq(pp0, eq_th_2)
@@ -128,13 +128,13 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
   let eval_f : (Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise = @m_taylor.eval_m_taylor(pp0, diff2_th, lin_th, second_th)
   (VerificationFuns::{ taylor: eval_f, f: eval0, df: fn(x37 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
     let i_6 = x37
-    @lib.list_nth(eval1, @lib.int64_to_int((i_6 - 1L)))
+    @lib.list_nth(eval1, @lib.int64_to_int(i_6 - 1L))
   }, ddf: fn(x39 : Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) raise {
     let i_7 = x39
     fn(x40 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
       let j_2 = x40
-      let t42 = @lib.int64_to_int((i_7 - 1L))
-      @lib.list_nth(@lib.list_nth(eval2, @lib.int64_to_int((j_2 - 1L))), t42)
+      let t42 = @lib.int64_to_int(i_7 - 1L)
+      @lib.list_nth(@lib.list_nth(eval2, @lib.int64_to_int(j_2 - 1L)), t42)
     }
   }, diff2_f: diff2_f }, @informal_verifier.mk_verification_functions_poly(pp0, new_f, partials, partials2))
 }

@@ -810,7 +810,7 @@ fn step_22() -> Unit raise {
       let fm = x368
       if @basics.is_forall(fm) {
         let (x, bod) = @basics.dest_forall(fm)
-        let n = @nums.mk_small_numeral((@lib.itlist(fn(x371 : @kernel.Term, x372 : Int64) -> Int64 raise {
+        let n = @nums.mk_small_numeral(@lib.itlist(fn(x371 : @kernel.Term, x372 : Int64) -> Int64 raise {
           (fn(x369 : Int64) -> ((Int64) -> Int64 raise) raise {
             fn(x370 : Int64) -> Int64 raise {
               if (x369 >= x370) {
@@ -820,13 +820,13 @@ fn step_22() -> Unit raise {
               }
             }
           })(@nums.dest_small_numeral(x371))(x372)
-        }, @lib.ran(env_3), 0L) + 1L))
+        }, @lib.ran(env_3), 0L) + 1L)
         let t373 = objectify_formula(@lib.update(x, n, env_3), bod)
         @kernel.mk_comb(@kernel.mk_comb(oall_tm, n), t373)
       } else {
         if @basics.is_exists(fm) {
           let (x_1, bod_1) = @basics.dest_exists(fm)
-          let n_1 = @nums.mk_small_numeral((@lib.itlist(fn(x376 : @kernel.Term, x377 : Int64) -> Int64 raise {
+          let n_1 = @nums.mk_small_numeral(@lib.itlist(fn(x376 : @kernel.Term, x377 : Int64) -> Int64 raise {
             (fn(x374 : Int64) -> ((Int64) -> Int64 raise) raise {
               fn(x375 : Int64) -> Int64 raise {
                 if (x374 >= x375) {
@@ -836,7 +836,7 @@ fn step_22() -> Unit raise {
                 }
               }
             })(@nums.dest_small_numeral(x376))(x377)
-          }, @lib.ran(env_3), 0L) + 1L))
+          }, @lib.ran(env_3), 0L) + 1L)
           let t378 = objectify_formula(@lib.update(x_1, n_1, env_3), bod_1)
           @kernel.mk_comb(@kernel.mk_comb(oex_tm, n_1), t378)
         } else {

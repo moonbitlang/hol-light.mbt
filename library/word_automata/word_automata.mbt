@@ -131,7 +131,7 @@ pub fn reachable_state_tac(
       let vars = @lib.striplist(@pair.dest_pair, tup)
       let vars_p = @lib.striplist(@pair.dest_pair, tup_p)
       let t12 = Int::to_int64(@lib.length(vars_p))
-      let vt = @bdd.mk_vtable((Int::to_int64(@lib.length(vars)) + t12))
+      let vt = @bdd.mk_vtable(Int::to_int64(@lib.length(vars)) + t12)
       let ut = @bdd.mk_utable(())
       let ct = @bdd.mk_ctable(())
       let bddstate = (vt, ut, ct)
@@ -226,7 +226,7 @@ pub fn reachable_state_tac(
           (p, p_p)
         } else {
           @lib.remark("No fixpoint after iteration " + Int64::to_string(n))
-          aux((n + 1L), p_p)
+          aux(n + 1L, p_p)
         }
       }
       let fixpoint : (((Int64, @kernel.Thm), (Int64, @kernel.Thm))) -> (

@@ -1895,7 +1895,7 @@ fn step_31() -> Unit raise {
                     ),
                   ),
                 )
-                (Int::to_int64(
+                Int::to_int64(
                     @lib.length(
                       @lib.filter(
                         fn(
@@ -1913,7 +1913,7 @@ fn step_31() -> Unit raise {
                         ineqs,
                       ),
                     ),
-                  ) * t194)
+                  ) * t194
               }
               let v_2 = @lib.hd(
                   @lib.sort(
@@ -2297,7 +2297,7 @@ fn step_31() -> Unit raise {
         (p_2, Positivstellensatz::Axiom_eq(n))
       },
       eq,
-      @lib.range(0L, (Int::to_int64(@lib.length(eq)) - 1L)),
+      @lib.range(0L, Int::to_int64(@lib.length(eq)) - 1L),
     )
     let les_2 = @lib.map2(
       fn(
@@ -2309,7 +2309,7 @@ fn step_31() -> Unit raise {
         (p_3, Positivstellensatz::Axiom_le(n_1))
       },
       le,
-      @lib.range(0L, (Int::to_int64(@lib.length(le)) - 1L)),
+      @lib.range(0L, Int::to_int64(@lib.length(le)) - 1L),
     )
     let lts_2 = @lib.map2(
       fn(
@@ -2321,7 +2321,7 @@ fn step_31() -> Unit raise {
         (p_4, Positivstellensatz::Axiom_lt(n_2))
       },
       lt,
-      @lib.range(0L, (Int::to_int64(@lib.length(lt)) - 1L)),
+      @lib.range(0L, Int::to_int64(@lib.length(lt)) - 1L),
     )
     linear_eqs(eqs_1, les_2, lts_2)
   }

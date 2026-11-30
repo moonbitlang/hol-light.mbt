@@ -580,7 +580,7 @@ pub fn check_arg_form(
         (
           free,
           Pattern::Pvar(
-            ((newi - Int::to_int64(@lib.index(t, free))) - 1L),
+            newi - Int::to_int64(@lib.index(t, free)) - 1L,
           ),
         ) catch {
           _ => (free.prepend(t), Pattern::Pvar(newi))
@@ -928,7 +928,7 @@ pub fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
     (0L, cst_3, act_3, db) =>
       Db::Try(TryRec::{ hcst: cst_3, rws: act_3, tail: db, })
     (n_2, cst_4, act_4, Db::Need_arg(tail_2)) =>
-      Db::Need_arg(add_in_db(((n_2 - 1L), cst_4, act_4, tail_2)))
+      Db::Need_arg(add_in_db((n_2 - 1L, cst_4, act_4, tail_2)))
   }
 }
 
@@ -965,7 +965,7 @@ pub fn[TA] partition_skip(
     Some(n) => {
       let len = Int::to_int64(@lib.length(args))
       if n <= len {
-        @lib.chop_list(@lib.int64_to_int((len - n)), args)
+        @lib.chop_list(@lib.int64_to_int(len - n), args)
       } else {
         (@list.List([]), args)
       }

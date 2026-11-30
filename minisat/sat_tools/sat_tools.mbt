@@ -26,7 +26,7 @@ pub fn parsesat(x3 : (String, String), x4 : String) -> @list.List[Int64] raise {
   let t5 = Int::to_int64(@lib.string_length(ss))
   let p2 = @lib.str_search_backward(@lib.str_regexp(s2), ss, t5)
   let ss1 = @lib.str_string_before(ss, p2)
-  let ss2 = @lib.str_string_after(ss1, (p1 + Int::to_int64(@lib.string_length(s1))))
+  let ss2 = @lib.str_string_after(ss1, p1 + Int::to_int64(@lib.string_length(s1)))
   let ssl = @lib.str_split(@lib.str_regexp("[ \n\t\r]"), ss2)
   @lib.map(fn(x6 : String) -> Int64 raise {
     @lib.int64_of_string(x6)
@@ -109,7 +109,7 @@ pub fn invokesat(x7 : @sat_solvers.SatSolver, x8 : String?, x9 : @kernel.Term, x
         let model2 = if only_true {
           model1.concat(@lib.map(fn(x11 : Int64) -> Int64 raise {
             let n_1 = x11
-            (0L - n_1)
+            0L - n_1
           }, @lib.subtract(@lib.map(fn(x12 : (@kernel.Term, Int64)) -> Int64 raise {
             x12.1
           }, @dimacs_tools.showsatvarmap(()).1), model1)))

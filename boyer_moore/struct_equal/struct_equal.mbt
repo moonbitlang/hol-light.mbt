@@ -27,7 +27,7 @@ fn step_1() -> Unit raise {
       (@lib.map(fn(x10 : Int64) -> Int64 raise {
         (fn(x8 : Int64) -> ((Int64) -> Int64 raise) raise {
           fn(x9 : Int64) -> Int64 raise {
-            (x8 - x9)
+            x8 - x9
           }
         })(x10)(1L)
       }, n), t_2)
@@ -138,7 +138,7 @@ fn step_2() -> Unit raise {
         if @list.List::is_empty(args_1) {
           (@list.List([]), @list.List([]))
         } else {
-          let m_p = (m + 1L)
+          let m_p = m + 1L
           let arg_1 = @lib.hd(args_1)
           let (rest, bind) = replace_side_structs((n_3, argn_p, binding), m_p, @lib.tl(args_1))
           if (m_p == n_3) {
@@ -159,7 +159,7 @@ fn step_2() -> Unit raise {
         let (f_1, args_2) = @basics.strip_comb(st_2)
         match occ {
           More(n_4, tail=occ_p) => {
-            let (argn_p_1, binding_1) = generalise(@lib.el(@lib.int64_to_int((n_4 - 1L)), args_2), occ_p)
+            let (argn_p_1, binding_1) = generalise(@lib.el(@lib.int64_to_int(n_4 - 1L), args_2), occ_p)
             let (args_p, bind_1) = replace_side_structs((n_4, argn_p_1, binding_1), 0L, args_2)
             (@basics.list_mk_comb(f_1, args_p), bind_1)
           }
@@ -177,7 +177,7 @@ fn step_2() -> Unit raise {
         match occ_1 {
           More(n_6, tail=occ_p_1) => {
             let args_p_1 = replace_argn_l((n_6, v_2), 0L, args_4)
-            let t67 = constr_apps(v_2, (@lib.el(@lib.int64_to_int((n_6 - 1L)), args_4), occ_p_1))
+            let t67 = constr_apps(v_2, (@lib.el(@lib.int64_to_int(n_6 - 1L), args_4), occ_p_1))
             t67.prepend(@basics.list_mk_comb(f_2, args_p_1))
           }
           _ => raise @lib.MatchFailure("tscript.ml:187")
@@ -372,7 +372,7 @@ fn[TB] number_list_p_l(x28 : Int64, x29 : @list.List[TB]) -> @list.List[(TB, Int
     @list.List([])
   } else {
     let t30 = @lib.tl(l_1)
-    let t31 = number_list_p_l((n + 1L), t30)
+    let t31 = number_list_p_l(n + 1L, t30)
     t31.prepend((@lib.hd(l_1), n))
   }
 }
@@ -463,7 +463,7 @@ fn[TF] replace_argn_l(x63 : (Int64, TF), x64 : Int64, x65 : @list.List[TF]) -> @
   if @list.List::is_empty(args_3) {
     @list.List([])
   } else {
-    let m_p_1 = (m_1 + 1L)
+    let m_p_1 = m_1 + 1L
     if (m_p_1 == n_5) {
       @lib.tl(args_3).prepend(argn_p_2)
     } else {
@@ -480,7 +480,7 @@ fn[TH] rotations_p_l(x69 : @list.List[TH], x70 : Int64) -> @list.List[@list.List
   if (n_7 < 1L) {
     @list.List([])
   } else {
-    let t72 = (n_7 - 1L)
+    let t72 = n_7 - 1L
     let t71 = @list.List([@lib.hd(l_5)])
     rotations_p_l(@lib.tl(l_5).concat(t71), t72).prepend(l_5)
   }

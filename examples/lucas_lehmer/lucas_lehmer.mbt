@@ -608,7 +608,7 @@ fn step_6() -> Unit raise {
       if (k == 0L) {
         (th_base, @basics.dest_numeral(@kernel.rand(@kernel.concl(th_base))))
       } else {
-        let (th1, mval) = lucas_lehmer_1((k - 1L))
+        let (th1, mval) = lucas_lehmer_1(k - 1L)
         let gofer : (Unit) -> (@kernel.Thm, @num.Num) raise = fn(x418 : Unit) -> (@kernel.Thm, @num.Num) raise {
           let _ = x418
           let mtm = @kernel.rand(@kernel.concl(th1))
@@ -618,13 +618,13 @@ fn step_6() -> Unit raise {
           let rval = @num.sub_num(@num.mod_num(yval, pp1), t419)
           let t420 = (@nums.mk_numeral(rval), r_tm)
           let t421 = (@nums.mk_numeral(qval), q_tm)
-          let th3 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral((k - 1L)), n_tm), (mtm, m_tm), t421, t420]), th_step)
+          let th3 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral(k - 1L), n_tm), (mtm, m_tm), t421, t420]), th_step)
           let th4 = @bool.mp(th3, th1)
           let th5 = @bool.mp(th4, @bool.eqt_elim(ariconv(@equal.lhand(@kernel.concl(th4)))))
           (@equal.conv_rule(@equal.land_conv(@equal.rand_conv(@calc_num.num_suc_conv)), th5), rval)
         }
         if ll_verbose().val {
-          let t422 = (" of " + Int64::to_string((p - 2L)))
+          let t422 = (" of " + Int64::to_string(p - 2L))
           @pp.std_formatter.print_string(("Iteration " + (Int64::to_string(k) + t422)))
           {
             @pp.std_formatter.print_newline()
@@ -635,7 +635,7 @@ fn step_6() -> Unit raise {
         }
       }
     }
-    let (th1_1, y) = lucas_lehmer_1((p - 2L))
+    let (th1_1, y) = lucas_lehmer_1(p - 2L)
     if @num.neq_num(y, @num.num_of_int64(0L)) {
       raise Failure("LUCAS_LEHMER_RULE: not a prime")
     } else {

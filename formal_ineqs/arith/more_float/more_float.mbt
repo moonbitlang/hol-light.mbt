@@ -79,11 +79,11 @@ fn step_3() -> Unit raise {
       (t, k)
     } else {
       if (@lib.compare(t, 1.0) < 0) {
-        let t18 = (k - 1L)
+        let t18 = k - 1L
         fix((t * b), t18)
       } else {
         if (@lib.compare(t, b) >= 0) {
-          let t19 = (k + 1L)
+          let t19 = k + 1L
           fix((t / b), t19)
         } else {
           (t, k)
@@ -102,7 +102,7 @@ fn step_3() -> Unit raise {
         (false, f)
       }
       let e = @lib.float_neg(Double::floor((@lib.float_log(x) / log_b)))
-      let k_1 = (-((Double::to_int64(e))))
+      let k_1 = -Double::to_int64(e)
       let (t_1, n) = fix((x * @lib.float_pow(b, e)), k_1)
       (s, t_1, n)
     }
@@ -116,11 +116,11 @@ fn step_3() -> Unit raise {
     if (k_2 <= 0L) {
       acc
     } else {
-      let d = (Double::to_int64(f_1))
+      let d = Double::to_int64(f_1)
       let t24 = @num.mult_num(nb, acc)
       let t25 = @num.add_num(@num.num_of_int64(d), t24)
       let t26 = ((f_1 - Int64::to_double(d)) * b_1)
-      step((k_2 - 1L), t26, t25)
+      step(k_2 - 1L, t26, t25)
     }
   }
   let extract : (Int64) -> ((Double) -> @num.Num raise) raise = fn(x27 : Int64) -> ((Double) -> @num.Num raise) raise {
@@ -137,7 +137,7 @@ fn step_3() -> Unit raise {
       let (s_1, x_1, k_3) = split(f_3)
       let n_1 = extract(pp_1)(x_1)
       let n_tm = @kernel.rand(@arith_num.mk_numeral_array(n_1))
-      let e_tm = @kernel.rand(@arith_num.mk_small_numeral_array((((@float_theory.min_exp() + k_3) - pp_1) + 1L)))
+      let e_tm = @kernel.rand(@arith_num.mk_small_numeral_array(@float_theory.min_exp() + k_3 - pp_1 + 1L))
       let sign = if s_1 {
         "T"
       } else {

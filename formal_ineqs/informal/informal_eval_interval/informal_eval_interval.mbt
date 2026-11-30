@@ -333,7 +333,7 @@ fn step_4() -> Unit raise {
             let f = x51
             match f {
               IntervalFun::Int_ref(i) => @lib.list_nth(refs, @lib.int64_to_int(i))
-              IntervalFun::Int_var(i_1) => @lib.list_nth(vars, @lib.int64_to_int((i_1 - 1L)))
+              IntervalFun::Int_var(i_1) => @lib.list_nth(vars, @lib.int64_to_int(i_1 - 1L))
               IntervalFun::Int_const(int) => int
               IntervalFun::Int_decimal_const(tm) => mk_float_interval_decimal(pp, tm)
               IntervalFun::Int_named_const(name) => c_find(name)(pp)
@@ -516,7 +516,7 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
           let (c1, f1_p_2) = replace(f1_2)
           let (c2, f2_p) = replace(f2)
           let t70 = IntervalFun::Int_binary(op_1, f1_p_2, f2_p)
-          ((c1 + c2), t70)
+          (c1 + c2, t70)
         }
         _ => (0L, f)
       }
@@ -526,7 +526,7 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
   (@lib.itlist(fn(x73 : Int64, x74 : Int64) -> Int64 raise {
     let s75 = (fn(x71 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x72 : Int64) -> Int64 raise {
-        (x71 + x72)
+        x71 + x72
       }
     })(x73)
     s75(x74)

@@ -4551,9 +4551,9 @@ fn step_140() -> Unit raise {
           let b = x364
           let f_1 = x365
           if b {
-            (1L + (2L * f_1))
+            1L + 2L * f_1
           } else {
-            (2L * f_1)
+            2L * f_1
           }
         },
         @lib.map(bool_of_term, @lib.rev(tms)),
@@ -4613,7 +4613,7 @@ fn step_140() -> Unit raise {
     let lis = @lib.map(
       fn(x374 : Int64) -> @kernel.Term raise {
         let i = x374
-        mk_bool(@lib.mod_int64(@lib.div_int64(c, (1L << Int64::to_int(i))), 2L) == 1L)
+        mk_bool(@lib.mod_int64(@lib.div_int64(c, 1L << Int64::to_int(i)), 2L) == 1L)
       },
       @lib.range(0L, 7L),
     )
@@ -4654,7 +4654,7 @@ fn step_140() -> Unit raise {
           Char::to_int(@lib.ocaml_string_get(s, @lib.int64_to_int(i_1))),
         )
       },
-      @lib.range(0L, (Int::to_int64(@lib.string_length(s)) - 1L)),
+      @lib.range(0L, Int::to_int64(@lib.string_length(s)) - 1L),
     )
     let t382 = @term_syntax.parse_type("Char")
     mk_list(@lib.map(mk_code_1, ns), t382)
@@ -4781,7 +4781,7 @@ fn step_140() -> Unit raise {
           let t419 = bool_of_term(b2)
           (n_1, @lib.rev(prefix), t419, a_1, b_3)
         } else {
-          findneq((n_1 + 1L), prefix.prepend(b1), a_1, b_3)
+          findneq(n_1 + 1L, prefix.prepend(b1), a_1, b_3)
         }
       (_, _) => @lib.failure()
     }
@@ -4975,7 +4975,7 @@ fn[TA] prefix_l(x413 : Int64, x414 : @list.List[TA]) -> @list.List[TA] raise {
     @list.List([])
   } else {
     match l {
-      More(h, tail=t_2) => prefix_l((n - 1L), t_2).prepend(h)
+      More(h, tail=t_2) => prefix_l(n - 1L, t_2).prepend(h)
       _ => l
     }
   }

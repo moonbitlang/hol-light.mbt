@@ -45,7 +45,7 @@ pub fn counterexamples() -> Ref[Int64] {
 pub fn inc_counterexamples(x2 : Unit) -> Unit raise {
   let _ = x2
   {
-    counterexamples().val = (counterexamples().val + 1L)
+    counterexamples().val = (counterexamples().val) + 1L
     ()
   }
   ()
@@ -189,8 +189,8 @@ fn step_3() -> Unit raise {
       terminal_filter_l(x32.0, x32.1)
     }, cons)
     if (maxdepth > 1L) {
-      let prob = @lib.div_int64(200L, ((maxdepth - 1L) * 3L))
-      let newdepth = (maxdepth - 1L)
+      let prob = @lib.div_int64(200L, (maxdepth - 1L) * 3L)
+      let newdepth = maxdepth - 1L
       let selcons = if (@lib.random_int(100L) <= prob) {
         tcons
       } else {
@@ -279,7 +279,7 @@ pub fn counter_check_n(x47 : Int64, x48 : Int64, x49 : @kernel.Term) -> Bool rai
     true
   } else {
     if counter_check_once(maxdepth, tm) {
-      counter_check_n(maxdepth, (n - 1L), tm)
+      counter_check_n(maxdepth, n - 1L, tm)
     } else {
       false
     }

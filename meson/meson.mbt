@@ -367,7 +367,7 @@ pub fn inferences() -> Ref[Int64] {
 /// `mk_negated`
 pub fn[TA] mk_negated(x1 : Int64, x2 : TA) -> (Int64, TA) raise {
   let (p, a) = (x1, x2)
-  ((-(p)), a)
+  (-p, a)
 }
 
 ///|
@@ -454,7 +454,7 @@ fn step_10() -> Unit raise {
   let inc_vcounter : (Unit) -> Int64 raise = fn(x8 : Unit) -> Int64 raise {
     let _ = x8
     let n = vcounter.val
-    let m = (n + 1L)
+    let m = n + 1L
     if m >= offinc() {
       raise Failure("inc_vcounter: too many variables")
     } else {
@@ -587,7 +587,7 @@ fn step_11() -> Unit raise {
       Failure(_) => {
         let n = ccounter.val
         {
-          ccounter.val = (n + 1L)
+          ccounter.val = n + 1L
           ()
         }
         {
@@ -671,7 +671,7 @@ pub fn fol_of_literal(
   try {
     let tm_p = @basics.dest_neg(tm)
     let (p, a) = fol_of_atom(env, consts, tm_p)
-    ((-(p)), a)
+    (-p, a)
   } catch {
     Failure(_) => fol_of_atom(env, consts, tm)
     e => raise e
@@ -753,7 +753,7 @@ pub fn hol_of_literal(
 ) -> @kernel.Term raise {
   let (p, args) = (x35, x36)
   if p < 0L {
-    @bool.mk_neg(hol_of_atom((-(p)), args))
+    @bool.mk_neg(hol_of_atom(-p, args))
   } else {
     hol_of_atom(p, args)
   }
@@ -821,7 +821,7 @@ pub fn fol_subst_bump(
   match tm {
     FolTerm::Fvar(v) =>
       if v < offinc() {
-        let v_p = (v + offset)
+        let v_p = v + offset
         @lib.rev_assocd(v_p, theta, FolTerm::Fvar(v_p))
       } else {
         @lib.rev_assocd(v, theta, tm)
@@ -914,7 +914,7 @@ pub fn fol_unify(
         )
       }
     (_, FolTerm::Fvar(x)) => {
-      let x_p = (x + offset)
+      let x_p = x + offset
       try {
         let tm2_p = @lib.rev_assoc(x_p, sofar)
         fol_unify(0L, tm1, tm2_p, sofar)
@@ -1054,7 +1054,7 @@ pub fn[TA, TB] checkan(
   let insts = x79
   let (p, a) = x80
   let ancestors = x81
-  let p_p = (-(p))
+  let p_p = -p
   let t_p = (p_p, a)
   try {
     let ours = @lib.assoc(p_p, ancestors)
@@ -1099,7 +1099,7 @@ pub fn[TA] insertan(
   let insts = x83
   let (p, a) = x84
   let ancestors = x85
-  let p_p = (-(p))
+  let p_p = -p
   let t_p = (p_p, a)
   let (ourancp, otheranc) = @lib.remove(
     fn(
@@ -1265,11 +1265,11 @@ pub fn[TA, TB, TC, TD, TE] meson_single_expand(
   }
   let newhyps = @lib.map(mk_ihyp, hyps)
   {
-    inferences().val = (inferences().val + 1L)
+    inferences().val = (inferences().val) + 1L
     ()
   }
-  let t106 = (size - Int::to_int64(@lib.length(hyps)))
-  (newhyps, (globin, (offset + offinc()), t106))
+  let t106 = size - Int::to_int64(@lib.length(hyps))
+  (newhyps, (globin, offset + offinc(), t106))
 }
 
 ///|
@@ -1493,7 +1493,7 @@ pub fn[TA, TB] expand_goal(
           let cont_2 = x142
           ((x119, x120, x121) => expand_goal_1_l(rules, x119, x120, x121))(
             maxdep,
-            (g_3, (@list.List([]), (2L * offinc()), maxinf)),
+            (g_3, (@list.List([]), 2L * offinc(), maxinf)),
             cont_2,
           )
         }
@@ -1644,7 +1644,7 @@ fn[TB, TC] expand_goal_1_l(
             }
           }
         })
-        expand_goals((depth - 1L), newstate, t125)
+        expand_goals(depth - 1L, newstate, t125)
       }
     })
   }
@@ -1753,7 +1753,7 @@ fn[TB, TC] expand_goals_l(
     gl_1 =>
       if size_1 >= meson_dcutin().val {
         let lsize = @lib.div_int64(size_1, meson_skew().val)
-        let rsize = (size_1 - lsize)
+        let rsize = size_1 - lsize
         let (lgoals, rgoals) = @lib.chop_list(
           @lib.int64_to_int(@lib.div_int64(Int::to_int64(@lib.length(gl_1)), 2L)),
           gl_1,
@@ -1779,7 +1779,7 @@ fn[TB, TC] expand_goals_l(
             })
             expand_goals(
               depth_1,
-              (rgoals, (i, off, (n + rsize))),
+              (rgoals, (i, off, n + rsize)),
               t132,
             )
           }),
@@ -1802,7 +1802,7 @@ fn[TB, TC] expand_goals_l(
                   ),
                 ) -> TC raise {
                   let (lg_p_1, (_, _, fsize) as ztup_1) = x134
-                  let t135 = (lsize + fsize)
+                  let t135 = lsize + fsize
                   if (n_1 + rsize) <= t135 {
                     raise Failure("repetition of demigoal pair")
                   } else {
@@ -1811,7 +1811,7 @@ fn[TB, TC] expand_goals_l(
                 })
                 expand_goals(
                   depth_1,
-                  (lgoals, (i_1, off_1, (n_1 + rsize))),
+                  (lgoals, (i_1, off_1, n_1 + rsize)),
                   t136,
                 )
               }),
@@ -1940,7 +1940,7 @@ pub fn[TA] solve_goal(
       }
       gi
     } catch {
-      Failure(_) => solve((n + incsize), g)
+      Failure(_) => solve(n + incsize, g)
       e => raise e
     }
   }
@@ -2349,7 +2349,7 @@ fn[TC, TD] mk_contraposes_l(
         (n, th),
       )
       mk_contraposes_l(
-        (n + 1L),
+        n + 1L,
         th,
         used.concat(@list.List([h])),
         t,
@@ -4118,7 +4118,7 @@ pub fn split_tac(
   let n = x423
   let g = x424
   let t432 = if n > 0L {
-    let t430 = (n - 1L)
+    let t430 = n - 1L
     @tactics.then_tac(@tactics.first_x_assum(@tactics.disj_cases_tac), (
       x431 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
     ) => split_tac(t430, x431))

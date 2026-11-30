@@ -6,7 +6,7 @@ pub fn op_plus_eq(x1 : Ref[Int64], x2 : Int64) -> Unit raise {
   let a = x1
   let b = x2
   {
-    a.val = (a.val + b)
+    a.val = a.val + b
     ()
   }
 }
@@ -72,7 +72,7 @@ pub fn[TA] insertat(x10 : Int64, x11 : TA, x12 : @list.List[TA]) -> @list.List[T
   } else {
     match l {
       Empty => raise Failure("insertat: list too short for position to exist")
-      More(h, tail=t) => insertat((i - 1L), x, t).prepend(h)
+      More(h, tail=t) => insertat(i - 1L, x, t).prepend(h)
     }
   }
 }
@@ -132,7 +132,7 @@ pub fn[TA] ith(x22 : Int64, x23 : @list.List[TA]) -> TA raise {
     @lib.hd(l)
   } else {
     let t24 = @lib.tl(l)
-    ith((i - 1L), t24)
+    ith(i - 1L, t24)
   }
 }
 
@@ -141,7 +141,7 @@ pub fn[TA] ith(x22 : Int64, x23 : @list.List[TA]) -> TA raise {
 pub fn[TA] rev_ith(x25 : Int64, x26 : @list.List[TA]) -> TA raise {
   let i = x25
   let l = x26
-  ith(((Int::to_int64(@lib.length(l)) - i) - 1L), l)
+  ith(Int::to_int64(@lib.length(l)) - i - 1L, l)
 }
 
 ///|
@@ -163,7 +163,7 @@ fn[TB] get_index_l(x29 : (TB) -> Bool raise, x30 : @list.List[TB], x31 : Int64) 
       if p_1(h) {
         n
       } else {
-        get_index_l(p_1, t, (n + 1L))
+        get_index_l(p_1, t, n + 1L)
       }
     }
   }
@@ -188,7 +188,7 @@ fn[TB] bindex_l(x34 : (TB) -> Bool raise, x35 : @list.List[TB], x36 : Int64) -> 
       if p_1(h) {
         i
       } else {
-        bindex_l(p_1, t, (i + 1L))
+        bindex_l(p_1, t, i + 1L)
       }
     }
   }

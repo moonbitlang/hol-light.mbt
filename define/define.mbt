@@ -3398,7 +3398,7 @@ fn step_38() -> Unit raise {
     ) raise {
       let (asl, w) as gl = x360
       let vs = @basics.dest_gabs(@basics.body(@kernel.rand(w))).0
-      let n_2 = (1L + Int::to_int64(@lib.length(@lib.splitlist(@pair.dest_pair, vs).0)))
+      let n_2 = 1L + Int::to_int64(@lib.length(@lib.splitlist(@pair.dest_pair, vs).0))
       @tactics.then_tac(
         @tactics.match_mp_tac(hack_proforma_1(n_2)(th_2)),
         @tactics.beta_tac,

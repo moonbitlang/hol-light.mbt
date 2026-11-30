@@ -569,7 +569,7 @@ pub fn float_pow_pos_hi(x132 : Int64, x133 : @kernel.Term, x134 : Int64) -> @ker
           let t_th = pow(@lib.lsr_int64(n_1, 1L))
           float_pow_pos_double_hi(pp, x_tm, t_th)
         } else {
-          let t_th_1 = pow((n_1 - 1L))
+          let t_th_1 = pow(n_1 - 1L)
           float_pow_pos_suc_hi(pp, x_tm, t_th_1)
         }
       }
@@ -605,7 +605,7 @@ pub fn float_pow_pos_lo(x136 : Int64, x137 : @kernel.Term, x138 : Int64) -> @ker
           let t_th = pow(@lib.lsr_int64(n_1, 1L))
           float_pow_pos_double_lo(pp, x_tm, t_th)
         } else {
-          let t_th_1 = pow((n_1 - 1L))
+          let t_th_1 = pow(n_1 - 1L)
           float_pow_pos_suc_lo(pp, x_tm, t_th_1)
         }
       }

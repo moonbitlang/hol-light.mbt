@@ -39,7 +39,7 @@ pub fn initsatvarmap(x1 : Int64) -> Unit raise {
     ()
   }
   {
-    sat_var_arr().val = @lib.array_make((var_count + 1L), @sat_common_tools.t_tm())
+    sat_var_arr().val = @lib.array_make(var_count + 1L, @sat_common_tools.t_tm())
     ()
   }
 }
@@ -55,7 +55,7 @@ pub fn lookup_sat_var(x2 : @kernel.Term) -> Int64 raise {
     @lib.NotFound => {
       let svm_p = @sat_common_tools.add(s, (s, c), svm)
       let _ = {
-        sat_var_map().val = ((c + 1L), svm_p)
+        sat_var_map().val = (c + 1L, svm_p)
         ()
       }
       let _ = try {

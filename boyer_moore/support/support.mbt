@@ -293,7 +293,7 @@ fn[TB] number_list_p_l(x64 : Int64, x65 : @list.List[TB]) -> @list.List[(TB, Int
     @list.List([])
   } else {
     let t66 = @lib.tl(l_1)
-    let t67 = number_list_p_l((n + 1L), t66)
+    let t67 = number_list_p_l(n + 1L, t66)
     t67.prepend((@lib.hd(l_1), n))
   }
 }
@@ -400,7 +400,7 @@ pub fn[TA] remove_el(x81 : Int64, x82 : @list.List[TA]) -> ((TA, @list.List[TA])
       (@lib.hd(l), t83)
     } else {
       let t84 = @lib.tl(l)
-      let (x, l_p) = remove_el((n - 1L), t84)
+      let (x, l_p) = remove_el(n - 1L, t84)
       (x, l_p.prepend(@lib.hd(l)))
     }
   }

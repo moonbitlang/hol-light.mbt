@@ -453,7 +453,7 @@ pub fn replace_subexpr(x57 : IntervalFun, x58 : Int64, x59 : @list.List[Interval
           let (c1, f1_p_2) = replace(f1_2)
           let (c2, f2_p) = replace(f2)
           let t61 = IntervalFun::Int_binary(tm_1, f1_p_2, f2_p)
-          ((c1 + c2), t61)
+          (c1 + c2, t61)
         }
         _ => (0L, f)
       }
@@ -463,7 +463,7 @@ pub fn replace_subexpr(x57 : IntervalFun, x58 : Int64, x59 : @list.List[Interval
   (@lib.itlist(fn(x64 : Int64, x65 : Int64) -> Int64 raise {
     let s66 = (fn(x62 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x63 : Int64) -> Int64 raise {
-        (x62 + x63)
+        x62 + x63
       }
     })(x64)
     s66(x65)

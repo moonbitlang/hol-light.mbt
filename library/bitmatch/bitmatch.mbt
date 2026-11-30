@@ -2372,18 +2372,18 @@ pub fn bm_analyze_pat(
                   match a_4 {
                     @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), a_5) => {
                       @lib.array_set(a, @lib.int64_to_int(n_1), Some(false))
-                      analyze_num((n_1 + 1L), a_5)
+                      analyze_num(n_1 + 1L, a_5)
                     }
                     @kernel.Term::Comb(@kernel.Term::Const("BIT1", _), a_6) => {
                       @lib.array_set(a, @lib.int64_to_int(n_1), Some(true))
-                      analyze_num((n_1 + 1L), a_6)
+                      analyze_num(n_1 + 1L, a_6)
                     }
                     @kernel.Term::Const("_0", _) => {
                       let t258 = Some(false)
                       @lib.array_fill(
                         a,
                         @lib.int64_to_int(n_1),
-                        @lib.int64_to_int((sz - n_1)),
+                        @lib.int64_to_int(sz - n_1),
                         t258,
                       )
                     }
@@ -2401,7 +2401,7 @@ pub fn bm_analyze_pat(
                 )
               _ => raise Failure("bm_analyze_pat")
             }) {
-            _ => go((i + n), p)
+            _ => go(i + n, p)
           }
         }
       }
@@ -2900,8 +2900,8 @@ fn step_41() -> Unit raise {
       match (a, b_1) {
         (None, _) => a
         (_, None) => None
-        (Some((a0, a1)), Some(false)) => Some(((a0 + 1L), a1))
-        (Some((a0_1, a1_1)), Some(true)) => Some((a0_1, (a1_1 + 1L)))
+        (Some((a0, a1)), Some(false)) => Some((a0 + 1L, a1))
+        (Some((a0_1, a1_1)), Some(true)) => Some((a0_1, a1_1 + 1L))
       }
     }
   }
@@ -2959,7 +2959,7 @@ fn step_41() -> Unit raise {
                   match a_2 {
                     Some((n1, n2)) if !physical_equal(n1, 0L) &&
                       !physical_equal(n2, 0L) => {
-                      let v = Int64::abs((n1 - n2))
+                      let v = Int64::abs(n1 - n2)
                       match r_1.val {
                         Some((v_p, _)) if v_p <= v => ()
                         _ => {
@@ -4225,7 +4225,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
               if (i_1 & 1L) != 0L {
                 r
               } else {
-                let t447 = (r + 1L)
+                let t447 = r + 1L
                 f(@lib.lsr_int64(i_1, 1L), t447)
               }
             }
@@ -4240,7 +4240,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
         Some(j) => Some(j)
         None =>
           match bitpat_matches(p_1, i_p) {
-            Some(j_1) => Some((j_1 + n_1))
+            Some(j_1) => Some(j_1 + n_1)
             None => None
           }
       }
@@ -6590,7 +6590,7 @@ fn step_56() -> Unit raise {
           if idx_1 == sz {
             true
           } else {
-            overlaps_i(idx_1) && overlaps_all((idx_1 + 1L))
+            overlaps_i(idx_1) && overlaps_all(idx_1 + 1L)
           }
         }
         overlaps_all(0L)
@@ -6667,7 +6667,7 @@ fn[TA] first_n_l(x681 : @list.List[TA], x682 : Int64) -> @list.List[TA] raise {
     @list.List([])
   } else {
     match l {
-      More(h, tail=t) => first_n_l(t, (n - 1L)).prepend(h)
+      More(h, tail=t) => first_n_l(t, n - 1L).prepend(h)
       Empty => @list.List([])
     }
   }

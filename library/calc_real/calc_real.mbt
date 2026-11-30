@@ -15603,7 +15603,7 @@ fn step_58() -> Unit raise {
             t2169,
           )
         },
-        @lib.range(0L, (Int::to_int64(@lib.length(seq_1)) - 1L)),
+        @lib.range(0L, Int::to_int64(@lib.length(seq_1)) - 1L),
         seq_1,
       )
       let p2th = @calc_int.real_int_pow_conv(@kernel.mk_comb(pow2_tm, p_num))
@@ -15866,7 +15866,7 @@ fn step_58() -> Unit raise {
               t2211,
             )
           },
-          @lib.range(0L, (Int::to_int64(@lib.length(seq_3)) - 1L)),
+          @lib.range(0L, Int::to_int64(@lib.length(seq_3)) - 1L),
           seq_3,
         )
         let tdefs_1 = if tdefs0 == @list.List([]) {

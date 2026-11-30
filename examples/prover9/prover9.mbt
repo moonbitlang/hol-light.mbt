@@ -426,10 +426,10 @@ pub fn skipheader(x41 : Int64, x42 : String) -> String raise {
   let i = x41
   let s = x42
   if (@lib.string_sub(s, @lib.int64_to_int(i), 28) == ";; BEGINNING OF PROOF OBJECT") {
-    let t43 = ((Int::to_int64(@lib.string_length(s)) - i) - 28L)
-    @lib.string_sub(s, @lib.int64_to_int((i + 28L)), @lib.int64_to_int(t43))
+    let t43 = Int::to_int64(@lib.string_length(s)) - i - 28L
+    @lib.string_sub(s, @lib.int64_to_int(i + 28L), @lib.int64_to_int(t43))
   } else {
-    skipheader((i + 1L), s)
+    skipheader(i + 1L, s)
   }
 }
 
@@ -655,7 +655,7 @@ pub fn para_subs_conv(x77 : @list.List[Int64], x78 : @kernel.Thm, x79 : @kernel.
     More(n, tail=rpt) => {
       let (f, args) = @basics.strip_comb(tm)
       let t84 = @equal.rand_conv((x83 : @kernel.Term) => para_subs_conv(rpt, eth, x83))
-      @lib.funpow(@lib.int64_to_int((Int::to_int64(@lib.length(args)) - n)), fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      @lib.funpow(@lib.int64_to_int(Int::to_int64(@lib.length(args)) - n), fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         let s81 = @equal.rator_conv(x80)
         fn(x82 : @kernel.Term) -> @kernel.Thm raise {
           s81(x82)

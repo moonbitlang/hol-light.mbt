@@ -72,9 +72,9 @@ fn[TB : Eq + @lib.OCompare + @lib.OHash] find_l(x2 : TB, x3 : Int64, x4 : Int64,
     Empty => (m, mi)
     More(x, tail=t) => {
       if (@lib.compare(x, m) > 0) {
-        find_l(x, i, (i + 1L), t)
+        find_l(x, i, i + 1L, t)
       } else {
-        find_l(m, mi, (i + 1L), t)
+        find_l(m, mi, i + 1L, t)
       }
     }
   }
@@ -87,14 +87,14 @@ pub fn split_domain(x7 : Int64, x8 : Int64, x9 : @informal_taylor.MCellDomain) -
   let j = x8
   let domain = x9
   let n = Int::to_int64(@lib.length(domain.w))
-  let t10 = @lib.int64_to_int((j - 1L))
+  let t10 = @lib.int64_to_int(j - 1L)
   let t = @lib.list_nth(domain.y, t10)
   let vv = @lib.map(fn(x11 : Int64) -> @informal_float.Ifloat raise {
     let i = x11
     if (i == j) {
       t
     } else {
-      let t12 = @lib.int64_to_int((i - 1L))
+      let t12 = @lib.int64_to_int(i - 1L)
       @lib.list_nth(domain.hi, t12)
     }
   }, @lib.range(1L, n))
@@ -103,7 +103,7 @@ pub fn split_domain(x7 : Int64, x8 : Int64, x9 : @informal_taylor.MCellDomain) -
     if (i_1 == j) {
       t
     } else {
-      let t14 = @lib.int64_to_int((i_1 - 1L))
+      let t14 = @lib.int64_to_int(i_1 - 1L)
       @lib.list_nth(domain.lo, t14)
     }
   }, @lib.range(1L, n))
@@ -117,7 +117,7 @@ pub fn restrict_domain(x16 : Int64, x17 : Bool, x18 : @informal_taylor.MCellDoma
   let j = x16
   let left_flag = x17
   let domain = x18
-  let t23 = @lib.int64_to_int((j - 1L))
+  let t23 = @lib.int64_to_int(j - 1L)
   let t = @lib.list_nth(if left_flag {
     domain.lo
   } else {
@@ -148,7 +148,7 @@ fn[TA] replace_l(x19 : @list.List[TA], x20 : Int64, x21 : TA) -> @list.List[TA] 
     if (i == j_1) {
       v
     } else {
-      @lib.list_nth(list, @lib.int64_to_int((i - 1L)))
+      @lib.list_nth(list, @lib.int64_to_int(i - 1L))
     }
   }, @lib.range(1L, Int::to_int64(@lib.length(list))))
 }
@@ -245,7 +245,7 @@ fn step_1() -> Unit raise {
         ()
       }
       let t36 = total_vol.val
-      let verified = (Double::to_int64(((verified_vol.val / t36) * 100.5)))
+      let verified = Double::to_int64(((verified_vol.val / t36) * 100.5))
       if (verified > last_report.val) {
         let _ = {
           last_report.val = verified
@@ -420,9 +420,9 @@ pub fn construct_certificate0(x58 : SearchOptions) -> ((@informal_taylor.MCellDo
         Result::Cell_inconclusive => {
           let ws = @lib.map(@informal_float.float_of_ifloat, dom_3.w)
           let (_, j) = find_max(ws)
-          let (dom1, dom2_1) = split_domain(pp_2, (j + 1L), dom_3)
-          let r1 = construct((depth + 1L), dom1, fs_2)
-          let r2 = construct((depth + 1L), dom2_1, fs_2)
+          let (dom1, dom2_1) = split_domain(pp_2, j + 1L, dom_3)
+          let r1 = construct(depth + 1L, dom1, fs_2)
+          let r2 = construct(depth + 1L, dom2_1, fs_2)
           @certificate.ResultTree::Result_glue((j, false, r1, r2))
         }
       }
@@ -454,7 +454,7 @@ pub fn construct_certificate(x65 : SearchOptions, x66 : @informal_taylor.MCellDo
   let fs = @lib.list_map2(fn(x70 : ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise), x71 : Int64) -> FunctionInfo raise {
     let s72 = mk_f(x70)
     s72(x71)
-  }, fs_informal, @lib.range(0L, (Int::to_int64(@lib.length(fs_informal)) - 1L)))
+  }, fs_informal, @lib.range(0L, Int::to_int64(@lib.length(fs_informal)) - 1L))
   construct_certificate0(opt)(dom)(fs)
 }
 

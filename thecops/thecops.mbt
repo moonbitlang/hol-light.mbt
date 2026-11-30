@@ -912,7 +912,7 @@ pub fn var_(x94 : Int64) -> @meson.FolTerm raise {
 /// `negate_lit`
 pub fn[TA] negate_lit(x95 : Int64, x96 : TA) -> (Int64, TA) raise {
   let (i, l) = (x95, x96)
-  ((-(i)), l)
+  (-i, l)
 }
 
 ///|
@@ -1202,7 +1202,7 @@ pub fn pp_print_var(x170 : @pp.Formatter, x171 : Int64) -> Unit raise {
   @pp.Formatter::print_string(
     f,
     Char::to_string(
-      @lib.char_chr(@lib.int64_to_int((65L + @lib.mod_int64(i, 26L)))),
+      @lib.char_chr(@lib.int64_to_int(65L + @lib.mod_int64(i, 26L))),
     ),
   )
   if i > 25L {
@@ -1353,7 +1353,7 @@ pub fn[TA] clause_max_var(
   x186 : @list.List[(TA, @list.List[@meson.FolTerm])],
 ) -> Int64 raise {
   let cl = x186
-  (1L + @lib.fold_left(lit_max_var, -1L, cl))
+  1L + @lib.fold_left(lit_max_var, -1L, cl)
 }
 
 ///|
@@ -1426,7 +1426,7 @@ pub fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
           },
           l,
         )
-        @lib.hashtbl_add(db(), (-(p)), t192)
+        @lib.hashtbl_add(db(), -p, t192)
       },
       x193,
     )
@@ -1457,7 +1457,7 @@ pub fn offset_term(x195 : Int64, x196 : @meson.FolTerm) -> @meson.FolTerm raise 
   let off = x195
   let tm = x196
   match tm {
-    @meson.FolTerm::Fvar(v) => @meson.FolTerm::Fvar((v + off))
+    @meson.FolTerm::Fvar(v) => @meson.FolTerm::Fvar(v + off)
     @meson.FolTerm::Fnapp(f, a) =>
       @meson.FolTerm::Fnapp(
         f,
@@ -1607,7 +1607,7 @@ pub fn unify_tm_off(
         unify_tms_off(off)(sub)(fargs)(gargs)
       }
     (_, @meson.FolTerm::Fvar(x)) => {
-      let x_1 = (x + off)
+      let x_1 = x + off
       try {
         let t = @lib.list_assoc(x_1, sub)
         unify_tm_off(0L, sub, t1, t)
@@ -1987,7 +1987,7 @@ pub fn unify_lit_v1(
 pub fn offset_vars(x281 : Int64, x282 : @meson.FolTerm) -> @meson.FolTerm raise {
   let off = x281
   match x282 {
-    @meson.FolTerm::Fvar(x) => @meson.FolTerm::Fvar((x + off))
+    @meson.FolTerm::Fvar(x) => @meson.FolTerm::Fvar(x + off)
     @meson.FolTerm::Fnapp(x_1, l) =>
       @meson.FolTerm::Fnapp(
         x_1,
@@ -2031,7 +2031,7 @@ pub fn unify_tm_off_v1(
         )
       }
     (_, @meson.FolTerm::Fvar(x)) => {
-      let x_1 = (x + off)
+      let x_1 = x + off
       match @lib.array_get(suba, @lib.int64_to_int(x_1)) {
         Some(t) => unify_tm_off_v1(0L, sub, t1, t)
         None => add_subst_v1(sub, x_1, t1)
@@ -2342,7 +2342,7 @@ pub fn[TA, TB] unify_rename(
       ((unify_tms_v1(s, args1, args2), off), rest)
     } else {
       let (s_1, rest_1) = unify_rename_subst(off, args1, args2, s, rest)
-      ((s_1, (off + vars)), rest_1)
+      ((s_1, off + vars), rest_1)
     },
   ) catch {
     Unify1::Unify => None
@@ -2446,7 +2446,7 @@ pub fn[TA] deepen(x345 : (Int64) -> TA? raise, x346 : Int64) -> TA raise {
   let i = x346
   match f(i) {
     Some(x) => x
-    None => deepen(f, (i + 1L))
+    None => deepen(f, i + 1L)
   }
 }
 
@@ -2464,7 +2464,7 @@ pub fn[TA] deepen_to(
     None
   } else {
     match f(i) {
-      None => deepen_to(n, f, (i + 1L))
+      None => deepen_to(n, f, i + 1L)
       s => s
     }
   }
@@ -3554,7 +3554,7 @@ pub fn prove_lit(
                 prove_clause(
                   opt,
                   sub1_1,
-                  (path.prepend(lit), lem, (lim - 1L)),
+                  (path.prepend(lit), lem, lim - 1L),
                   (cla1, hsh),
                 ),
                 fn(
@@ -3913,7 +3913,7 @@ pub fn start(
   let opt = x504
   let lim = x505
   if @firstorder.copverb().val {
-    let t506 = (lim + 1L)
+    let t506 = lim + 1L
     @pp.std_formatter.print_string("Start " + Int64::to_string(t506) + "\n")
     @pp.std_formatter.print_flush()
     ()
@@ -4588,7 +4588,7 @@ pub fn[TA] clause_max_var_v1(
 /// `clause_offset`
 pub fn[TA] clause_offset(x588 : @list.List[Litmat[TA]]) -> Int64 raise {
   let c = x588
-  (1L + clause_max_var_v1(-1L, c))
+  1L + clause_max_var_v1(-1L, c)
 }
 
 ///|
@@ -4597,7 +4597,7 @@ pub fn[TA] iclause_offset(
   x589 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
 ) -> Int64 raise {
   let c = x589
-  (1L + iclause_max_var(-1L, c))
+  1L + iclause_max_var(-1L, c)
 }
 
 ///|
@@ -4623,7 +4623,7 @@ pub fn[TA] index_imatrix(
 ) -> (Int64, Imatrix[Int64]) raise {
   let i = x592
   let (_, m) = x593
-  let (j, m_p) = index_matrix((i + 1L), m)
+  let (j, m_p) = index_matrix(i + 1L, m)
   (j, (i, m_p))
 }
 
@@ -4661,7 +4661,7 @@ pub fn[TA] index_iclause(
 ) -> (Int64, Iclause[Int64]) raise {
   let i_2 = x598
   let ((_, v), c) = x599
-  let (j_1, c_p) = index_clause((i_2 + 1L), c)
+  let (j_1, c_p) = index_clause(i_2 + 1L, c)
   (j_1, ((i_2, v), c_p))
 }
 
@@ -5013,7 +5013,7 @@ pub fn[TA] offset_iclause(
   let off = x664
   (x667 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]])) => {
     map_iclause_vars(
-      fn(x666 : Int64) -> Int64 raise { (off + x666) },
+      fn(x666 : Int64) -> Int64 raise { off + x666 },
       x667,
     )
   }
@@ -5027,7 +5027,7 @@ pub fn[TA] offset_clause(
   let off = x668
   (x671 : @list.List[Litmat[TA]]) => {
     map_clause_vars(
-      fn(x670 : Int64) -> Int64 raise { (off + x670) },
+      fn(x670 : Int64) -> Int64 raise { off + x670 },
       x671,
     )
   }
@@ -5041,7 +5041,7 @@ pub fn[TA] offset_matrix(
   let off = x672
   (x675 : @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]) => {
     map_matrix_vars(
-      fn(x674 : Int64) -> Int64 raise { (off + x674) },
+      fn(x674 : Int64) -> Int64 raise { off + x674 },
       x675,
     )
   }
@@ -5722,7 +5722,7 @@ pub fn[TA] offset_iv(
 ) -> (TA, @list.List[Int64]) raise {
   let off = x787
   let (i, v) = x788
-  (i, @lib.map(fn(x789 : Int64) -> Int64 raise { (off + x789) }, v))
+  (i, @lib.map(fn(x789 : Int64) -> Int64 raise { off + x789 }, v))
 }
 
 ///|
@@ -6096,7 +6096,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] insert_db(
   let db_1 = x823
   let ((p, a), clext) = x824
   let matc = matbc_of_clause_ext(clext.0, clext.1, clext.2).1
-  let off = (1L + matrix_max_var(-1L, matc))
+  let off = 1L + matrix_max_var(-1L, matc)
   let ground = @lib.op_bar_gt(
     @lib.op_bar_gt(litext_of_clause_ext(clext.0, clext.1, clext.2), fn(
       x825 : (
@@ -6261,7 +6261,7 @@ pub fn[TA] unify_rename_v1(
       ((unify_tms_v1(sub, args1, args2), off), clext)
     } else {
       let t839 = offset_clause_ext(off, clext)
-      let t838 = (off + vars)
+      let t838 = off + vars
       ((unify_tms_off_v1(off, sub, args1, args2), t838), t839)
     },
   ) catch {
@@ -7150,7 +7150,7 @@ pub fn prove_lit_v1(
                             path.prepend(lit_1),
                             pi.prepend(i),
                             lem,
-                            (lim - 1L),
+                            lim - 1L,
                           ),
                           clab1,
                         ),
@@ -9211,7 +9211,7 @@ pub fn[
   } else {
     raise @lib.AssertFailure("tscript.ml:1339:2")
   }
-  let t1045 = (1L + Int::to_int64(@lib.length(matl.concat(matr))))
+  let t1045 = 1L + Int::to_int64(@lib.length(matl.concat(matr)))
   if Int::to_int64(@lib.length(@bool.conjuncts_rule(th_1))) == t1045 {
     ()
   } else {
@@ -9544,7 +9544,7 @@ pub fn start_v1(
   let opt = x1070
   let lim = x1071
   if @firstorder.copverb().val {
-    let t1072 = (lim + 1L)
+    let t1072 = lim + 1L
     @pp.std_formatter.print_string("Start " + Int64::to_string(t1072) + "\n")
     @pp.std_formatter.print_flush()
     ()

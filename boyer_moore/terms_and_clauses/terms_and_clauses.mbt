@@ -425,7 +425,7 @@ pub fn[TA] rewrite_application(x69 : (TA) -> ((@list.List[String]) -> ((@list.Li
             let tm2 = @equal.rhs(@kernel.concl(th2_1))
             if (tm2 == tm1) {
               try {
-                let argi = @lib.el(@lib.int64_to_int((i - 1L)), args)
+                let argi = @lib.el(@lib.int64_to_int(i - 1L), args)
                 let constructor_ = try {
                   @kernel.dest_const(@basics.strip_comb(argi).0).0
                 } catch {
@@ -760,9 +760,9 @@ pub fn simplify_clause(x129 : Int64, x130 : @kernel.Term) -> ((@list.List[@kerne
         simplify_clause(n, tm_p)
       } else {
         if (change_flag == 0L) {
-          simplify_clause((n + 1L), tm_p)
+          simplify_clause(n + 1L, tm_p)
         } else {
-          simplify_clauses((n + 1L), tm_p)
+          simplify_clauses(n + 1L, tm_p)
         }
       }
       (tms, fn(x133 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
@@ -784,8 +784,8 @@ pub fn simplify_clauses(x136 : Int64, x137 : @kernel.Term) -> ((@list.List[@kern
   let tm_1 = x137
   try {
     let (tm1, tm2) = @basics.dest_conj(tm_1)
-    let (tms1, proof1) = simplify_clauses((n_1 + 1L), tm1)
-    let (tms2, proof2) = simplify_clauses((n_1 + 1L), tm2)
+    let (tms1, proof1) = simplify_clauses(n_1 + 1L, tm1)
+    let (tms2, proof2) = simplify_clauses(n_1 + 1L, tm2)
     (tms1.concat(tms2), fn(x138 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
       let ths_2 = x138
       let (ths1, ths2) = @lib.chop_list(@lib.length(tms1), ths_2)

@@ -206,9 +206,9 @@ pub fn get_record_components(
   let rcjs = @lib.map(
     fn(x21 : Int64) -> @kernel.Term raise {
       let i = x21
-      @lib.el(@lib.int64_to_int((2L * i)), cjs)
+      @lib.el(@lib.int64_to_int(2L * i), cjs)
     },
-    @lib.range(0L, (n - 1L)),
+    @lib.range(0L, n - 1L),
   )
   @lib.map(
     fn(x26 : @kernel.Term) -> @kernel.Term raise {

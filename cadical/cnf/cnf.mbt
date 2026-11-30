@@ -82,7 +82,7 @@ pub fn localdefs(x11 : @kernel.Term, x12 : (Int64, @lib.Func[@kernel.Term, @kern
       (n1, @lib.apply(defs1, tm_p), defs1, lfn1)
     } catch {
       Failure(_) => {
-        let n2 = (n1 + 1L)
+        let n2 = n1 + 1L
         let v2 = propvar(n2)
         let t13 = @lib.update(v2, tm, lfn1)
         (n2, v2, @lib.update(tm_p, v2, defs1), t13)
@@ -98,7 +98,7 @@ pub fn localdefs(x11 : @kernel.Term, x12 : (Int64, @lib.Func[@kernel.Term, @kern
         (n2_1, @lib.apply(defs2, tm_p_1), defs2, lfn2)
       } catch {
         Failure(_) => {
-          let n3 = (n2_1 + 1L)
+          let n3 = n2_1 + 1L
           let v3 = propvar(n3)
           let t14 = @lib.update(v3, tm, lfn2)
           (n3, v3, @lib.update(tm_p_1, v3, defs2), t14)
@@ -110,7 +110,7 @@ pub fn localdefs(x11 : @kernel.Term, x12 : (Int64, @lib.Func[@kernel.Term, @kern
         (n, @lib.apply(defs, tm), defs, lfn)
       } catch {
         Failure(_) => {
-          let n1_2 = (n + 1L)
+          let n1_2 = n + 1L
           let v1_2 = propvar(n1_2)
           let t15 = @lib.update(v1_2, tm, lfn)
           (n1_2, v1_2, @lib.update(tm, v1_2, defs), t15)
@@ -138,7 +138,7 @@ pub fn transvar(x16 : Int64, x17 : @kernel.Term, x18 : @lib.Func[@kernel.Term, @
         (n, @lib.apply(vdefs, tm), vdefs, lfn)
       } catch {
         Failure(_) => {
-          let n1_2 = (n + 1L)
+          let n1_2 = n + 1L
           let v1 = propvar(n1_2)
           let t20 = @lib.update(v1, tm, lfn)
           (n1_2, v1, @lib.update(tm, v1, vdefs), t20)

@@ -18,13 +18,13 @@ fn step_2() -> Unit raise {
   num_of_float_c.set(fn(x1 : Double) -> @num.Num raise {
     let x = x1
     let (y0, n) = @lib.float_frexp(x)
-    let u0 = (Double::to_int64((y0 * p22)))
+    let u0 = Double::to_int64((y0 * p22))
     let t2 = Int64::to_double(u0)
     let y1 = ((p22 * y0) - t2)
-    let u1 = (Double::to_int64((y1 * p22)))
+    let u1 = Double::to_int64((y1 * p22))
     let t3 = Int64::to_double(u1)
     let y2 = ((p22 * y1) - t3)
-    let u2 = (Double::to_int64((y2 * p22)))
+    let u2 = Double::to_int64((y2 * p22))
     let t4 = Int64::to_double(u2)
     let y3 = ((p22 * y2) - t4)
     if (y3 != 0.0) {
@@ -231,7 +231,7 @@ fn step_9() -> Unit raise {
         let y = x74
         let y_p = @num.add_num(y, @num.div_num(y, @num.num_of_int64(8L)))
         if @num.lt_num(y_p, x) {
-          dlog((n + 1L), y_p)
+          dlog(n + 1L, y_p)
         } else {
           n
         }
@@ -291,7 +291,7 @@ fn step_10() -> Unit raise {
         let y = x89
         let y_p = @num.mult_num(y, @num.num_of_int64(2L))
         if @num.lt_num(y_p, x) {
-          dlog((n + 1L), y_p)
+          dlog(n + 1L, y_p)
         } else {
           n
         }
@@ -2253,8 +2253,8 @@ fn step_34() -> Unit raise {
     if (n == 0L) {
       @list.List([psi_0])
     } else {
-      let ths = psi_list_1((n - 1L))
-      let th1 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral((n - 1L)), n_tm)]), psi_suc)
+      let ths = psi_list_1(n - 1L)
+      let th1 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral(n - 1L), n_tm)]), psi_suc)
       let th2 = @simp.gen_rewrite_rule(fn(x1235 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         (fn(x1229 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
           let s1230 = @equal.rand_conv(x1229)
@@ -3106,8 +3106,8 @@ fn step_46() -> Unit raise {
     if (n == 0L) {
       @list.List([theta_0])
     } else {
-      let ths = theta_list_1((n - 1L))
-      let th1 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral((n - 1L)), n_tm)]), theta_suc)
+      let ths = theta_list_1(n - 1L)
+      let th1 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral(n - 1L), n_tm)]), theta_suc)
       let th2 = @simp.gen_rewrite_rule(fn(x1728 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         (fn(x1722 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
           let s1723 = @equal.rand_conv(x1722)
@@ -5315,8 +5315,8 @@ fn step_77() -> Unit raise {
     if (n == 0L) {
       @list.List([pii_0])
     } else {
-      let ths = pii_list_1((n - 1L))
-      let th1 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral((n - 1L)), n_tm)]), pii_suc)
+      let ths = pii_list_1(n - 1L)
+      let th1 = @kernel.inst_rule(@list.List([(@nums.mk_small_numeral(n - 1L), n_tm)]), pii_suc)
       let th2 = @simp.gen_rewrite_rule(fn(x3096 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         (fn(x3090 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
           let s3091 = @equal.rand_conv(x3090)

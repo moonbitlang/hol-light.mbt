@@ -165,7 +165,7 @@ fn step_1() -> Unit raise {
     let pts = x23
     let num = @basics.mk_binop(@rqe_num.np(), @basics.mk_binop(@rqe_num.nm(), two, @kernel.mk_comb(len_tm, pts)), one)
     let len = Int::to_int64(@lib.length(@basics.dest_list(pts)))
-    let num2 = @matinsert.mk_suc_v1(((2L * len) + 1L))
+    let num2 = @matinsert.mk_suc_v1(2L * len + 1L)
     let lthm = @num_calc_simp.arith_simp_conv(@list.List([@lists.length()]))(num)
     let lthm2 = @kernel.trans(lthm, num2)
     let lthm3 = @equal.ap_thm(@equal.ap_term(rep_tm, lthm2), unknown)
@@ -284,8 +284,8 @@ fn step_2() -> Unit raise {
             if (zind > pols_len2) {
               mat_thm
             } else {
-              let psgn = @rqe_lib.ith((pols_len2 + zind), pt_sgns)
-              let div_thm = @rqe_lib.ith((zind - 1L), div_thms)
+              let psgn = @rqe_lib.ith(pols_len2 + zind, pt_sgns)
+              let div_thm = @rqe_lib.ith(zind - 1L, div_thms)
               let (a, n) = @basics.dest_binop(pow, @basics.dest_binop(@rqe_real.rm(), @equal.lhs(@kernel.concl(div_thm))).0)
               let asign = @signs.findsign(vars)(sgns)(a)
               let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(asign))
@@ -398,7 +398,7 @@ pub fn inferpts(x45 : @list.List[@kernel.Term], x46 : @list.List[@kernel.Thm], x
   let mat_thm = x47
   let div_thms = x48
   let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let len = (2L * Int::to_int64(@lib.length(@basics.dest_list(pts))))
+  let len = 2L * Int::to_int64(@lib.length(@basics.dest_list(pts)))
   let ods = @lib.filter(@rqe_lib.odd, @lib.range(1L, len))
   @lib.itlist(fn(x49 : Int64, x50 : @kernel.Thm) -> @kernel.Thm raise {
     let i = x49

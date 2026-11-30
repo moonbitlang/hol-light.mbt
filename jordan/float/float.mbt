@@ -232,7 +232,7 @@ pub fn factor_c(x16 : Int64) -> ((@num.Num) -> (@num.Num, @num.Num) raise) raise
 fn step_11() -> Unit raise {
   let t24 = @num.num_of_int64(5L)
   let t25 = (@num.num_of_int64(129L), t24)
-  let t23 = @num.num_of_int64((4096L + 32L))
+  let t23 = @num.num_of_int64(4096L + 32L)
   add_test_v1(("factor_C", if (factor_c(2L)(t23) == t25) {
     let t27 = @num.num_of_int64(3L)
     let t28 = (@num.num_of_int64(5L), t27)
@@ -298,7 +298,7 @@ pub fn mk_float(x35 : @num.Num) -> @kernel.Term raise {
 /// Jordan/float.ml:124
 fn step_14() -> Unit raise {
   let t39 = @term_syntax.parse_term("float(int_of_num(129), int_of_num(5))")
-  add_test_v1(("mk_float", if (mk_float(@num.num_of_int64((4096L + 32L))) == t39) {
+  add_test_v1(("mk_float", if (mk_float(@num.num_of_int64(4096L + 32L)) == t39) {
     let t40 = @term_syntax.parse_term("float(int_of_num(0), int_of_num(0))")
     (mk_float(@num.num_of_int64(0L)) == t40)
   } else {
@@ -2322,7 +2322,7 @@ fn step_100() -> Unit raise {
 pub fn num_exponent(x743 : @num.Num) -> @num.Num raise {
   let a = x743
   let afloat = @num.float_of_num(@num.abs_num(a))
-  @num.num_of_int64((@lib.float_frexp(afloat).1 - 1L))
+  @num.num_of_int64((@lib.float_frexp(afloat).1) - 1L)
 }
 
 ///|
@@ -2462,8 +2462,8 @@ pub fn round_outward_float(x775 : Int64, x776 : Double) -> @num.Num raise {
       }
     }
     let (x, n) = @lib.float_frexp(b)
-    let u = (Double::to_int64(Double::ceil(@lib.float_ldexp(x, bprec))))
-    let t779 = @num.num_of_int64((n - bprec))
+    let u = Double::to_int64(Double::ceil(@lib.float_ldexp(x, bprec)))
+    let t779 = @num.num_of_int64(n - bprec)
     let t780 = @num.power_num(@num.num_of_int64(2L), t779)
     sign(@num.mult_num(@num.num_of_int64(u), t780))
   }
@@ -2493,8 +2493,8 @@ pub fn round_inward_float(x781 : Int64, x782 : Double) -> @num.Num raise {
       }
     }
     let (x, n) = @lib.float_frexp(b)
-    let u = (Double::to_int64(Double::floor(@lib.float_ldexp(x, bprec_1))))
-    let t785 = @num.num_of_int64((n - bprec_1))
+    let u = Double::to_int64(Double::floor(@lib.float_ldexp(x, bprec_1)))
+    let t785 = @num.num_of_int64(n - bprec_1)
     let t786 = @num.power_num(@num.num_of_int64(2L), t785)
     sign(@num.mult_num(@num.num_of_int64(u), t786))
   }
@@ -3521,7 +3521,7 @@ pub fn heron_sqrt(x1000 : Int64, x1001 : @num.Num, x1002 : @num.Num, x1003 : @nu
       @num.div_num(a, x)
     } else {
       let x_p = @num.mult_num(half, @num.add_num(x, @num.div_num(a, x)))
-      heron_sqrt((depth - 1L), a, x_p, eps)
+      heron_sqrt(depth - 1L, a, x_p, eps)
     }
   }
 }
@@ -3713,10 +3713,10 @@ pub fn interval_of_term(x1006 : Int64, x1007 : @kernel.Term) -> @kernel.Thm rais
                           let fe_f = @num.float_of_num(fd_num)
                           let apprx_sqrt = Double::sqrt(fe_f)
                           let v_num1 = round_inward_float(25L, apprx_sqrt)
-                          let t1029 = @num.num_of_int64(((-(bprec)) - 4L))
+                          let t1029 = @num.num_of_int64(-bprec - 4L)
                           let v_num = round_inward_rat(bprec, heron_sqrt(10L, fd_num, v_num1, @num.power_num(@num.num_of_int64(2L), t1029)))
                           let u_num1 = round_inward_float(25L, Double::sqrt(@num.float_of_num(f_num_1)))
-                          let t1030 = @num.num_of_int64(((-(bprec)) - 4L))
+                          let t1030 = @num.num_of_int64(-bprec - 4L)
                           let u_num = round_inward_rat(bprec, heron_sqrt(10L, f_num_1, u_num1, @num.power_num(@num.num_of_int64(2L), t1030)))
                           let ey_num_1 = round_rat(bprec, @num.abs_num(@num.sub_num(f_num_1, @num.mult_num(u_num, u_num))))
                           let t1031 = @num.add_num(u_num, v_num)

@@ -31,7 +31,7 @@ pub fn compare(x1 : Int64, x2 : Int64) -> Int64 raise {
 /// `shiftLeft`
 pub fn shiftleft(x3 : Int64, x4 : Int64) -> Int64 raise {
   let (x, y) = (x3, x4)
-  (x << Int64::to_int(y))
+  x << Int64::to_int(y)
 }
 
 ///|
@@ -45,7 +45,7 @@ pub fn shiftright(x5 : Int64, x6 : Int64) -> Int64 raise {
 /// `minus`
 pub fn minus(x7 : Int64, x8 : Int64) -> Int64 raise {
   let (x, y) = (x7, x8)
-  (x - y)
+  x - y
 }
 
 ///|
@@ -153,7 +153,7 @@ pub fn[TA] tabulate(
     if physical_equal(i, n) {
       @list.List([])
     } else {
-      let t32 = go((i + 1L))
+      let t32 = go(i + 1L)
       t32.prepend(f(i))
     }
   }
@@ -223,7 +223,7 @@ fn[TB] revdiv_l(
   match x43 {
     (l_1, 0L) => (acc, l_1)
     (Empty, _) => raise @num.InvalidArgument("Metis_prover.Mlist.revDivide")
-    (More(h, tail=t), n) => revdiv_l(acc.prepend(h), (t, (n - 1L)))
+    (More(h, tail=t), n) => revdiv_l(acc.prepend(h), (t, n - 1L))
   }
 }
 
@@ -471,12 +471,12 @@ pub fn stripsuffix(x94 : (Char) -> Bool raise, x95 : String) -> String raise {
     if pos < 0L {
       ""
     } else if pred(@lib.ocaml_string_get(s, @lib.int64_to_int(pos))) {
-      strip((pos - 1L))
+      strip(pos - 1L)
     } else {
-      @lib.string_sub(s, 0, @lib.int64_to_int((pos + 1L)))
+      @lib.string_sub(s, 0, @lib.int64_to_int(pos + 1L))
     }
   }
-  strip((Int::to_int64(@lib.string_length(s)) - 1L))
+  strip(Int::to_int64(@lib.string_length(s)) - 1L)
 }
 
 ///|
@@ -486,8 +486,8 @@ pub fn interval(x97 : Int64, x98 : Int64) -> @list.List[Int64] raise {
   match x98 {
     0L => @list.List([])
     len => {
-      let t99 = (len - 1L)
-      interval((m + 1L), t99).prepend(m)
+      let t99 = len - 1L
+      interval(m + 1L, t99).prepend(m)
     }
   }
 }
@@ -546,7 +546,7 @@ pub fn newintthunk(x105 : Unit) -> Int64 raise {
   let _ = x105
   let n = generator().val
   {
-    generator().val = (n + 1L)
+    generator().val = n + 1L
     ()
   }
   n
@@ -559,7 +559,7 @@ pub fn newintsthunk(x106 : Int64, x107 : Unit) -> @list.List[Int64] raise {
   let _ = x107
   let n = generator().val
   {
-    generator().val = (n + k)
+    generator().val = n + k
     ()
   }
   interval(n, k)
@@ -813,7 +813,7 @@ pub fn[TA, TB] mknode(
   let value_1 = x124
   let right = x125
   let t126 = treesize(right)
-  let size = ((treesize(left) + 1L) + t126)
+  let size = treesize(left) + 1L + t126
   Node::{ size, priority, left, key, value: value_1, right, }
 }
 
@@ -1317,7 +1317,7 @@ pub fn[TA, TB, TC] nodedelete(
     { size, priority, left, key, value: value_1, right } => {
       let c = comparekey_1(dkey_1)(key)
       if c < 0L {
-        let size_1 = (size - 1L)
+        let size_1 = size - 1L
         let left_1 = treedelete(comparekey_1, dkey_1, left)
         let node_2 = Node::{
           size: size_1,
@@ -1331,7 +1331,7 @@ pub fn[TA, TB, TC] nodedelete(
       } else if c == 0L {
         treeappend(left, right)
       } else {
-        let size_2 = (size - 1L)
+        let size_2 = size - 1L
         let right_1 = treedelete(comparekey_1, dkey_1, right)
         let node_3 = Node::{
           size: size_2,
@@ -1860,7 +1860,7 @@ pub fn[TA, TB] nodenth(x269 : Int64, x270 : Node[TA, TB]) -> (TA, TB) raise {
       } else if n_1 < k {
         treenth(n_1, left)
       } else {
-        treenth((n_1 - (k + 1L)), right)
+        treenth(n_1 - (k + 1L), right)
       }
     }
     _ => raise @lib.MatchFailure("tscript.ml:947")
@@ -1896,7 +1896,7 @@ pub fn[TA, TB] nodedeletenth(
         ((key, value_1), treeappend(left, right))
       } else if n_1 < k {
         let (key_value, left_1) = treedeletenth(n_1, left)
-        let size_1 = (size - 1L)
+        let size_1 = size - 1L
         let node_2 = Node::{
           size: size_1,
           priority,
@@ -1907,9 +1907,9 @@ pub fn[TA, TB] nodedeletenth(
         }
         (key_value, Tree::Tree(node_2))
       } else {
-        let n_2 = (n_1 - (k + 1L))
+        let n_2 = n_1 - (k + 1L)
         let (key_value_1, right_1) = treedeletenth(n_2, right)
-        let size_2 = (size - 1L)
+        let size_2 = size - 1L
         let node_3 = Node::{
           size: size_2,
           priority,
@@ -2740,7 +2740,7 @@ pub fn[TA, TB] count(
   ) -> Int64 raise {
     let (k, v, acc) = x390
     if pred((k, v)) {
-      (acc + 1L)
+      acc + 1L
     } else {
       acc
     }
@@ -5707,7 +5707,7 @@ pub fn[TA] count_v2(
       fn(x912 : Int64) -> Int64 raise {
         let c = x912
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -5816,9 +5816,9 @@ pub fn[TA] maket(
   let (x, a, b) = (x914, x915, x916)
   let t917 = rank(b)
   if rank(a) >= t917 {
-    Node1::Tr((rank(b) + 1L), x, a, b)
+    Node1::Tr(rank(b) + 1L, x, a, b)
   } else {
-    Node1::Tr((rank(a) + 1L), x, b, a)
+    Node1::Tr(rank(a) + 1L, x, b, a)
   }
 }
 
@@ -5861,7 +5861,7 @@ pub fn[TA] add_v5(x922 : Heap[TA]) -> ((TA) -> Heap[TA] raise) raise {
         let x = x923
         let t924 = (Node1::Tr(1L, x, Node1::Em, Node1::Em), a)
         let t925 = merge_v3(f)(t924)
-        Heap::Heap(f, (n + 1L), t925)
+        Heap::Heap(f, n + 1L, t925)
       }
   }
 }
@@ -5897,7 +5897,7 @@ pub fn[TA] remove_v5(x929 : Heap[TA]) -> (TA, Heap[TA]) raise {
     Heap::Heap(_, _, Node1::Em) => raise Empty::Empty
     Heap::Heap(f, n, Node1::Tr(_, x, a, b)) => {
       let t930 = merge_v3(f)((a, b))
-      (x, Heap::Heap(f, (n - 1L), t930))
+      (x, Heap::Heap(f, n - 1L, t930))
     }
   }
 }
@@ -6048,7 +6048,7 @@ pub fn variantnum(x947 : (String) -> Bool raise, x948 : String) -> String raise 
       let i = x950
       let n_i = n_1 + Int64::to_string(i)
       if avoid(n_i) {
-        variant((i + 1L))
+        variant(i + 1L)
       } else {
         n_i
       }
@@ -7437,7 +7437,7 @@ pub fn[TA] count_v3(
       fn(x1177 : Int64) -> Int64 raise {
         let c = x1177
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -9019,7 +9019,7 @@ pub fn[TA] count_v4(
       fn(x1423 : Int64) -> Int64 raise {
         let c = x1423
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -9337,9 +9337,9 @@ pub fn symbols(x1452 : Term) -> Int64 raise {
     let n = x1453
     match x1454 {
       Empty => n
-      More(Term::Var(_), tail=tms) => sz((n + var_symbols()), tms)
+      More(Term::Var(_), tail=tms) => sz(n + var_symbols(), tms)
       More(Term::Fn((letc, args)), tail=tms_1) =>
-        sz((n + fn_symbols()), args.concat(tms_1))
+        sz(n + fn_symbols(), args.concat(tms_1))
     }
   }
   sz(0L, @list.List([tm]))
@@ -9733,7 +9733,7 @@ pub fn typedsymbols(x1502 : Term) -> Int64 raise {
       Empty => n
       More(tm_1, tail=tms) =>
         match tm_1 {
-          Term::Var(_) => sz((n + 1L), tms)
+          Term::Var(_) => sz(n + 1L, tms)
           Term::Fn(letc) =>
             match
               total(
@@ -9745,7 +9745,7 @@ pub fn typedsymbols(x1502 : Term) -> Int64 raise {
               Some((tm_2, _)) => sz(n, tms.prepend(tm_2))
               None => {
                 let (_, a) = letc
-                sz((n + 1L), a.concat(tms))
+                sz(n + 1L, a.concat(tms))
               }
             }
         }
@@ -11452,7 +11452,7 @@ pub fn symbols_v1(x1762 : (String, @list.List[Term])) -> Int64 raise {
   foldl(
     fn(x1763 : (Term, Int64)) -> Int64 raise {
       let (tm, z) = x1763
-      (symbols(tm) + z)
+      symbols(tm) + z
     },
     1L,
     arguments(atm.0, atm.1),
@@ -11821,7 +11821,7 @@ pub fn typedsymbols_v1(x1809 : String, x1810 : @list.List[Term]) -> Int64 raise 
   foldl(
     fn(x1811 : (Term, Int64)) -> Int64 raise {
       let (tm, z) = x1811
-      (typedsymbols(tm) + z)
+      typedsymbols(tm) + z
     },
     1L,
     tms,
@@ -13329,7 +13329,7 @@ pub fn[TA] count_v5(
       fn(x2044 : Int64) -> Int64 raise {
         let c = x2044
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -13715,7 +13715,7 @@ fn step_66() -> Unit raise {
   fn strip(x2066 : Int64, x2067 : Formula) -> (Int64, Formula) raise {
     let n = x2066
     match x2067 {
-      Formula::Not(fm) => strip((n + 1L), fm)
+      Formula::Not(fm) => strip(n + 1L, fm)
       fm_1 => (n, fm_1)
     }
   }
@@ -14135,24 +14135,24 @@ pub fn symbols_v2(x2111 : Formula) -> Int64 raise {
     let n = x2112
     match x2113 {
       Empty => n
-      More(Formula::True, tail=fms) => sz((n + 1L), fms)
-      More(Formula::False, tail=fms_1) => sz((n + 1L), fms_1)
+      More(Formula::True, tail=fms) => sz(n + 1L, fms)
+      More(Formula::False, tail=fms_1) => sz(n + 1L, fms_1)
       More(Formula::Atom(atm), tail=fms_2) =>
-        sz((n + symbols_v1(atm)), fms_2)
+        sz(n + symbols_v1(atm), fms_2)
       More(Formula::Not(p), tail=fms_3) =>
-        sz((n + 1L), fms_3.prepend(p))
+        sz(n + 1L, fms_3.prepend(p))
       More(Formula::And(p_1, q), tail=fms_4) =>
-        sz((n + 1L), fms_4.prepend(q).prepend(p_1))
+        sz(n + 1L, fms_4.prepend(q).prepend(p_1))
       More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        sz((n + 1L), fms_5.prepend(q_1).prepend(p_2))
+        sz(n + 1L, fms_5.prepend(q_1).prepend(p_2))
       More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        sz((n + 1L), fms_6.prepend(q_2).prepend(p_3))
+        sz(n + 1L, fms_6.prepend(q_2).prepend(p_3))
       More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        sz((n + 1L), fms_7.prepend(q_3).prepend(p_4))
+        sz(n + 1L, fms_7.prepend(q_3).prepend(p_4))
       More(Formula::Forall(_, p_5), tail=fms_8) =>
-        sz((n + 1L), fms_8.prepend(p_5))
+        sz(n + 1L, fms_8.prepend(p_5))
       More(Formula::Exists(_, p_6), tail=fms_9) =>
-        sz((n + 1L), fms_9.prepend(p_6))
+        sz(n + 1L, fms_9.prepend(p_6))
     }
   }
   sz(0L, @list.List([fm]))
@@ -16293,7 +16293,7 @@ pub fn[TA] count_v6(
       fn(x2422 : Int64) -> Int64 raise {
         let c = x2422
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -18298,7 +18298,7 @@ pub fn[TA] count_v7(
       fn(x2725 : Int64) -> Int64 raise {
         let c = x2725
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -18470,7 +18470,7 @@ fn step_115() -> Unit raise {
     x2740 : ((Bool, (String, @list.List[Term])), Int64),
   ) -> Int64 raise {
     let (lit, z) = x2740
-    (symbols_v3(lit.0, lit.1) + z)
+    symbols_v3(lit.0, lit.1) + z
   }
   symbols_v4_c.set(foldl_v16(f)(0L))
 }
@@ -18493,7 +18493,7 @@ fn step_116() -> Unit raise {
     x2741 : ((Bool, (String, @list.List[Term])), Int64),
   ) -> Int64 raise {
     let (lit, z) = x2741
-    (typedsymbols_v2(lit.0, lit.1) + z)
+    typedsymbols_v2(lit.0, lit.1) + z
   }
   typedsymbols_v3_c.set(foldl_v16(f)(0L))
 }
@@ -20059,7 +20059,7 @@ pub fn[TA] count_v8(
       fn(x2972 : Int64) -> Int64 raise {
         let c = x2972
         if p(x) {
-          (c + 1L)
+          c + 1L
         } else {
           c
         }
@@ -22911,11 +22911,11 @@ pub fn maxspace() -> Int64 {
 pub fn multint(x3307 : Int64, x3308 : Int64) -> Int64? raise {
   let x = x3307
   let y = x3308
-  let m = (Double::to_int64(
+  let m = Double::to_int64(
       Double::floor(Double::sqrt(Int64::to_double(0x7FFFFFFFFFFFFFFFL))),
-    ))
+    )
   if x <= m && y <= m {
-    Some((x * y))
+    Some(x * y)
   } else {
     None
   }
@@ -23002,7 +23002,7 @@ pub fn inttobool(x3318 : Int64) -> Bool raise {
 pub fn minmaxinterval(x3319 : Int64, x3320 : Int64) -> @list.List[Int64] raise {
   let i = x3319
   let j = x3320
-  interval(i, ((1L + j) - i))
+  interval(i, 1L + j - i)
 }
 
 ///|
@@ -23061,7 +23061,7 @@ pub fn incrementelement(x3321 : Size) -> ((Int64) -> Int64? raise) raise {
     { size: n } =>
       fn(x3322 : Int64) -> Int64? raise {
         let i = x3322
-        let i_1 = (i + 1L)
+        let i_1 = i + 1L
         if i_1 == n {
           None
         } else {
@@ -23099,7 +23099,7 @@ pub fn elementlistindex(
         match elts {
           Empty => acc
           More(elt, tail=elts_1) =>
-            f(((n * acc) + elt), elts_1)
+            f(n * acc + elt, elts_1)
         }
       }
       (x3329 : @list.List[Int64]) => f(0L, x3329)
@@ -23585,7 +23585,7 @@ pub fn[TA, TB] projectionfn(
 ) -> TA? raise {
   let i = x3373
   let elts = x3375
-  Some(@lib.list_nth(elts, @lib.int64_to_int((i - 1L))))
+  Some(@lib.list_nth(elts, @lib.int64_to_int(i - 1L)))
 }
 
 ///|
@@ -23640,7 +23640,7 @@ fn[TC, TD] addproj_l(
     acc
   } else {
     let t3384 = insert_v4(acc, (x3377 => mkproj_l(arity_1, x3377))(i_1))
-    addproj((i_1 + 1L), t3384)
+    addproj(i_1 + 1L, t3384)
   }
 }
 
@@ -23715,7 +23715,7 @@ pub fn numeralname(x3385 : Int64) -> Name raise {
   let _ = i <= numeralmax() ||
     @lib.raise_error(Bug::Bug("Model.numeralName: greater than numeralMax"))
   let s = if i < 0L {
-    "negative" + Int64::to_string((-(i)))
+    "negative" + Int64::to_string(-i)
   } else {
     Int64::to_string(i)
   }
@@ -24001,7 +24001,7 @@ pub fn onen(x3388 : Size) -> Int64 raise {
 pub fn multn(x3389 : Size, x3390 : (Int64, Int64)) -> Int64 raise {
   let sz = x3389
   let (x, y) = x3390
-  let t3391 = (x * y)
+  let t3391 = x * y
   modn(sz)(t3391)
 }
 
@@ -24019,7 +24019,7 @@ pub fn addfn(x3394 : Size, x3395 : Int64, x3396 : Int64) -> Int64? raise {
   let sz = x3394
   let x = x3395
   let y = x3396
-  let t3397 = (x + y)
+  let t3397 = x + y
   Some(modn(sz)(t3397))
 }
 
@@ -24085,7 +24085,7 @@ pub fn negfn(x3412 : Size) -> ((Int64) -> Int64? raise) raise {
     { size: n } =>
       fn(x3413 : Int64) -> Int64? raise {
         let x = x3413
-        Some(if x == 0L { 0L } else { (n - x) })
+        Some(if x == 0L { 0L } else { n - x })
       }
   }
 }
@@ -24097,7 +24097,7 @@ pub fn prefn(x3414 : Size) -> ((Int64) -> Int64? raise) raise {
     { size: n } =>
       fn(x3415 : Int64) -> Int64? raise {
         let x = x3415
-        Some(if x == 0L { (n - 1L) } else { (x - 1L) })
+        Some(if x == 0L { n - 1L } else { x - 1L })
       }
   }
 }
@@ -24115,9 +24115,9 @@ pub fn subfn(
           let y = x3418
           Some(
             if x < y {
-              ((n + x) - y)
+              n + x - y
             } else {
-              (x - y)
+              x - y
             },
           )
         }
@@ -24132,7 +24132,7 @@ pub fn sucfn(x3419 : Size) -> ((Int64) -> Int64? raise) raise {
     { size: n } =>
       fn(x3420 : Int64) -> Int64? raise {
         let x = x3420
-        Some(if x == (n - 1L) { 0L } else { (x + 1L) })
+        Some(if x == (n - 1L) { 0L } else { x + 1L })
       }
   }
 }
@@ -24551,7 +24551,7 @@ pub fn cutn(x3546 : Size) -> ((Int64) -> Int64 raise) raise {
       fn(x3547 : Int64) -> Int64 raise {
         let x = x3547
         if x >= n {
-          (n - 1L)
+          n - 1L
         } else {
           x
         }
@@ -24571,7 +24571,7 @@ pub fn onen_v1(x3548 : Size) -> Int64 raise {
 pub fn multn_v1(x3549 : Size, x3550 : (Int64, Int64)) -> Int64 raise {
   let sz = x3549
   let (x, y) = x3550
-  let t3551 = (x * y)
+  let t3551 = x * y
   cutn(sz)(t3551)
 }
 
@@ -24593,7 +24593,7 @@ pub fn addfn_v1(x3554 : Size, x3555 : Int64, x3556 : Int64) -> Int64? raise {
   let sz = x3554
   let x = x3555
   let y = x3556
-  let t3557 = (x + y)
+  let t3557 = x + y
   Some(cutn(sz)(t3557))
 }
 
@@ -24667,7 +24667,7 @@ pub fn[TA] prefn_v1(x3574 : TA, x3575 : Int64) -> Int64? raise {
   if x == 0L {
     None
   } else {
-    Some((x - 1L))
+    Some(x - 1L)
   }
 }
 
@@ -24687,7 +24687,7 @@ pub fn subfn_v1(
           } else if x == (n - 1L) || x < y {
             None
           } else {
-            Some((x - y))
+            Some(x - y)
           }
         }
       }
@@ -24699,7 +24699,7 @@ pub fn subfn_v1(
 pub fn sucfn_v1(x3579 : Size, x3580 : Int64) -> Int64? raise {
   let sz = x3579
   let x = x3580
-  let t3581 = (x + 1L)
+  let t3581 = x + 1L
   Some(cutn(sz)(t3581))
 }
 
@@ -25357,7 +25357,7 @@ pub fn eltn(x3697 : Size) -> Int64 raise {
           0L => acc
           x => {
             let t3700 = @lib.div_int64(x, 2L)
-            f((acc + 1L), t3700)
+            f(acc + 1L, t3700)
           }
         }
       }
@@ -25399,7 +25399,7 @@ pub fn cardfn(x3706 : Size, x3707 : Int64) -> Int64? raise {
     match x3709 {
       0L => acc
       s => {
-        let acc_1 = if andb(s, 1L) == 0L { acc } else { (acc + 1L) }
+        let acc_1 = if andb(s, 1L) == 0L { acc } else { acc + 1L }
         f(acc_1, shiftright(s, 1L))
       }
     }
@@ -26750,7 +26750,7 @@ fn interpret_p_l(
   if i == 0L {
     true
   } else {
-    let i_1 = (i - 1L)
+    let i_1 = i - 1L
     let vv_p = insertvaluation(vv_1)((v_2, i_1))
     interpret(vv_p, fm_1) && interpret_p(vv_1, fm_1, v_2, i_1)
   }
@@ -26809,9 +26809,9 @@ pub fn[TA] check(
   ) -> (Int64, Int64) raise {
     let (vv, (vt, vf)) = x3923
     if interpret(vm)(vv)(x) {
-      ((vt + 1L), vf)
+      (vt + 1L, vf)
     } else {
-      (vt, (vf + 1L))
+      (vt, vf + 1L)
     }
   }
   let randomcheck : ((Int64, Int64)) -> (Int64, Int64) raise = fn(
@@ -27195,7 +27195,7 @@ pub fn pertterms(
       match i {
         0L => acc_3
         _ => {
-          let i_1 = (i - 1L)
+          let i_1 = i - 1L
           let acc_4 = if pred(i_1) { acc_3.prepend(i_1) } else { acc_3 }
           filt(i_1, acc_4)
         }
@@ -27890,7 +27890,7 @@ pub fn[TA] computesize(x4040 : Net[TA]) -> Int64 raise {
       foldl_v8(
         fn(x4041 : ((String, Int64), Net[TA], Int64)) -> Int64 raise {
           let (_, n_1, acc) = x4041
-          (acc + computesize(n_1))
+          acc + computesize(n_1)
         },
         match vs {
           Some(n_2) => computesize(n_2)
@@ -28011,7 +28011,7 @@ pub fn[TA] ins(
   let qtm = x4056
   let (i, n) = x4057
   let t4058 = oadd(Net::Result(@list.List([a])), @list.List([qtm]), n)
-  Some(((i + 1L), t4058))
+  Some((i + 1L, t4058))
 }
 
 ///|
@@ -28026,7 +28026,7 @@ pub fn[TA] insert_v10(
         try {
           let t4061 = pre(n)
           let t4062 = ins((k, a), termtoqterm(tm), t4061)
-          TermNet::Net(p, (k + 1L), t4062)
+          TermNet::Net(p, k + 1L, t4062)
         } catch {
           Failure(_) => raise Bug::Bug("Term_net.insert: should never fail")
           e => raise e
@@ -28144,7 +28144,7 @@ pub fn addqterm(
   let (ks_1, fs_1, qtms_2) = x4075
   let ks_3 = match ks_1 {
     Empty => @list.List([])
-    More(k, tail=ks_2) => ks_2.prepend((k - 1L))
+    More(k, tail=ks_2) => ks_2.prepend(k - 1L)
   }
   norm((ks_3, fs_1, qtms_2.prepend(qtm)))
 }
@@ -28284,10 +28284,10 @@ pub fn[TA, TB] fold_v17(
       fold_v17(inc, inc((stackvalue(stack), net, acc)), rest)
     More((n, stack_1, Net::Single(qtm, net_1)), tail=rest_1) => {
       let t4086 = stackaddqterm(qtm)(stack_1)
-      fold_v17(inc, acc, rest_1.prepend(((n - 1L), t4086, net_1)))
+      fold_v17(inc, acc, rest_1.prepend((n - 1L, t4086, net_1)))
     }
     More((n_1, stack_2, Net::Multiple(v, fns)), tail=rest_2) => {
-      let n_2 = (n_1 - 1L)
+      let n_2 = n_1 - 1L
       let rest_3 = match v {
         None => rest_2
         Some(net_2) =>
@@ -28349,7 +28349,7 @@ fn[TC] getfns_l(
 ] raise {
   let ((_, k) as f, net_3, x) = (x4087, x4088, x4089)
   let t4090 = stackaddfn(f)(stack_2)
-  x.prepend(((k + n_2), t4090, net_3))
+  x.prepend((k + n_2, t4090, net_3))
 }
 
 ///|
@@ -29055,7 +29055,7 @@ pub fn[TA] neg(x4166 : LiteralNet[TA]) -> Int64 raise {
 pub fn[TA] size_v21(x4167 : LiteralNet[TA]) -> Int64 raise {
   let net = x4167
   let t4168 = neg(net)
-  (pos(net) + t4168)
+  pos(net) + t4168
 }
 
 ///|
@@ -29500,7 +29500,7 @@ pub fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 raise {
     { empty: empty_1, unitn, nonunit: { clauses } } => {
       let t4223 = size_v2(clauses)
       let t4222 = size_v21(unitn)
-      ((Int::to_int64(@lib.length(empty_1)) + t4222) + t4223)
+      Int::to_int64(@lib.length(empty_1)) + t4222 + t4223
     }
   }
 }
@@ -29538,7 +29538,7 @@ pub fn[TA] insert_v13(
                 let sndlits_1 = insert_v12(sndlits)((sndlit_1, id_length))
                 let lits_p = otherlits_1.concat(@list.List([fstlit, sndlit_1]))
                 let clauses_1 = insert_v1(clauses, (nextid, (lits_p, cl_p, a)))
-                let nextid_1 = (nextid + 1L)
+                let nextid_1 = nextid + 1L
                 let nonunit_1 = NonunitT::{
                   nextid: nextid_1,
                   clauses: clauses_1,
@@ -30258,11 +30258,11 @@ pub fn weightiszero(x4309 : Weight) -> Bool raise {
 pub fn weightneg(x4310 : Weight) -> Weight raise {
   match x4310 {
     Weight::Weight(m, c) => {
-      let t4312 = (-(c))
+      let t4312 = -c
       Weight::Weight(
         transform_v5(fn(x4311 : Int64) -> Int64 raise {
           let x = x4311
-          (-(x))
+          -x
         })(m),
         t4312,
       )
@@ -30277,7 +30277,7 @@ pub fn[TA, TB] add_v28(
   x4314 : (TB, Int64),
 ) -> Int64? raise {
   let ((_, n1), (_, n2)) = (x4313, x4314)
-  let n = (n1 + n2)
+  let n = n1 + n2
   if n == 0L {
     None
   } else {
@@ -30293,7 +30293,7 @@ pub fn weightadd(x4315 : Weight) -> ((Weight) -> Weight raise) raise {
       fn(x4316 : Weight) -> Weight raise {
         match x4316 {
           Weight::Weight(m2, c2) => {
-            let t4318 = (c1 + c2)
+            let t4318 = c1 + c2
             Weight::Weight(
               union_v9(
                 fn(x4317 : ((String, Int64), (String, Int64))) -> Int64? raise {
@@ -30336,13 +30336,13 @@ pub fn weightterm(
       Empty => Weight::Weight(m, c)
       More(Term::Var(v), tail=tms) => {
         let n = value(peek_v4(m, v), 0L)
-        let t4327 = (c + 1L)
-        wt(insert_v3(m, (v, (n + 1L))), t4327, tms)
+        let t4327 = c + 1L
+        wt(insert_v3(m, (v, n + 1L)), t4327, tms)
       }
       More(Term::Fn((f, a)), tail=tms_1) =>
         wt(
           m,
-          (c + weight((f, Int::to_int64(@lib.length(a))))),
+          c + weight((f, Int::to_int64(@lib.length(a)))),
           a.concat(tms_1),
         )
     }
@@ -32402,7 +32402,7 @@ fn step_215() -> Unit raise {
     let n = r.val
     match
       ({
-        r.val = (n + 1L)
+        r.val = n + 1L
         ()
       }) {
       _ => n
@@ -34641,7 +34641,7 @@ pub fn checkmodels(
           fv,
           cl,
         )
-        let t4892 = @lib.float_pow(Int64::to_double((vt + vf)), weight)
+        let t4892 = @lib.float_pow(Int64::to_double(vt + vf), weight)
         (1.0 + Int64::to_double(vt) / t4892) * z
       }
       _ => raise @lib.MatchFailure("tscript.ml:9188")
@@ -34689,7 +34689,7 @@ pub fn clausevariables(
   x4898 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Double raise {
   let cl = x4898
-  Int64::to_double((size_v7(freevars_v5(cl)) + 1L))
+  Int64::to_double(size_v7(freevars_v5(cl)) + 1L)
 }
 
 ///|
@@ -35663,7 +35663,7 @@ pub fn hol_of_term_path(
       let t5022 = "r" + path_p
       (
         tm_p,
-        @lib.string_make(((arity_1 - i) - 1L), 'l') + t5022,
+        @lib.string_make(arity_1 - i - 1L, 'l') + t5022,
       )
     }
     _ => raise Failure("hol_of_term_path")

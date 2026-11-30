@@ -125,7 +125,7 @@ pub fn interval0() -> @kernel.Thm {
 ///|
 /// has_size_array
 fn step_7() -> Unit raise {
-  has_size_array_c.set(@lib.array_init((max_dim() + 1L), fn(x14 : Int64) -> @kernel.Thm raise {
+  has_size_array_c.set(@lib.array_init(max_dim() + 1L, fn(x14 : Int64) -> @kernel.Thm raise {
     let i = x14
     match i {
       0L => @bool.truth()
@@ -147,7 +147,7 @@ pub fn has_size_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// dimindex_array
 fn step_8() -> Unit raise {
-  dimindex_array_c.set(@lib.array_init((max_dim() + 1L), fn(x15 : Int64) -> @kernel.Thm raise {
+  dimindex_array_c.set(@lib.array_init(max_dim() + 1L, fn(x15 : Int64) -> @kernel.Thm raise {
     let i = x15
     if (i < 1L) {
       @bool.truth()
@@ -170,7 +170,7 @@ pub fn dimindex_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// n_type_array
 fn step_9() -> Unit raise {
-  n_type_array_c.set(@lib.array_init((max_dim() + 1L), fn(x17 : Int64) -> @kernel.HolType raise {
+  n_type_array_c.set(@lib.array_init(max_dim() + 1L, fn(x17 : Int64) -> @kernel.HolType raise {
     let i = x17
     if (i < 1L) {
       @kernel.bool_ty
@@ -211,7 +211,7 @@ pub fn n_type_array() -> FixedArray[@kernel.HolType] {
 ///|
 /// n_vector_type_array
 fn step_10() -> Unit raise {
-  n_vector_type_array_c.set(@lib.array_init((max_dim() + 1L), fn(x27 : Int64) -> @kernel.HolType raise {
+  n_vector_type_array_c.set(@lib.array_init(max_dim() + 1L, fn(x27 : Int64) -> @kernel.HolType raise {
     let i = x27
     if (i < 1L) {
       @kernel.bool_ty
@@ -233,7 +233,7 @@ pub fn n_vector_type_array() -> FixedArray[@kernel.HolType] {
 ///|
 /// x_var_names
 fn step_11() -> Unit raise {
-  x_var_names_c.set(@lib.array_init((max_dim() + 1L), fn(x28 : Int64) -> String raise {
+  x_var_names_c.set(@lib.array_init(max_dim() + 1L, fn(x28 : Int64) -> String raise {
     let i = x28
     ("x" + Int64::to_string(i))
   }))
@@ -251,7 +251,7 @@ pub fn x_var_names() -> FixedArray[String] {
 ///|
 /// y_var_names
 fn step_12() -> Unit raise {
-  y_var_names_c.set(@lib.array_init((max_dim() + 1L), fn(x29 : Int64) -> String raise {
+  y_var_names_c.set(@lib.array_init(max_dim() + 1L, fn(x29 : Int64) -> String raise {
     let i_1 = x29
     ("y" + Int64::to_string(i_1))
   }))
@@ -269,7 +269,7 @@ pub fn y_var_names() -> FixedArray[String] {
 ///|
 /// z_var_names
 fn step_13() -> Unit raise {
-  z_var_names_c.set(@lib.array_init((max_dim() + 1L), fn(x30 : Int64) -> String raise {
+  z_var_names_c.set(@lib.array_init(max_dim() + 1L, fn(x30 : Int64) -> String raise {
     let i_2 = x30
     ("z" + Int64::to_string(i_2))
   }))
@@ -287,7 +287,7 @@ pub fn z_var_names() -> FixedArray[String] {
 ///|
 /// w_var_names
 fn step_14() -> Unit raise {
-  w_var_names_c.set(@lib.array_init((max_dim() + 1L), fn(x31 : Int64) -> String raise {
+  w_var_names_c.set(@lib.array_init(max_dim() + 1L, fn(x31 : Int64) -> String raise {
     let i_3 = x31
     ("w" + Int64::to_string(i_3))
   }))
@@ -305,7 +305,7 @@ pub fn w_var_names() -> FixedArray[String] {
 ///|
 /// x_vars_array
 fn step_15() -> Unit raise {
-  x_vars_array_c.set(@lib.array_init((max_dim() + 1L), fn(x32 : Int64) -> @kernel.Term raise {
+  x_vars_array_c.set(@lib.array_init(max_dim() + 1L, fn(x32 : Int64) -> @kernel.Term raise {
     let i = x32
     @kernel.mk_var(@lib.array_get(x_var_names(), @lib.int64_to_int(i)), @misc_vars.real_ty())
   }))
@@ -323,7 +323,7 @@ pub fn x_vars_array() -> FixedArray[@kernel.Term] {
 ///|
 /// y_vars_array
 fn step_16() -> Unit raise {
-  y_vars_array_c.set(@lib.array_init((max_dim() + 1L), fn(x33 : Int64) -> @kernel.Term raise {
+  y_vars_array_c.set(@lib.array_init(max_dim() + 1L, fn(x33 : Int64) -> @kernel.Term raise {
     let i_1 = x33
     @kernel.mk_var(@lib.array_get(y_var_names(), @lib.int64_to_int(i_1)), @misc_vars.real_ty())
   }))
@@ -341,7 +341,7 @@ pub fn y_vars_array() -> FixedArray[@kernel.Term] {
 ///|
 /// z_vars_array
 fn step_17() -> Unit raise {
-  z_vars_array_c.set(@lib.array_init((max_dim() + 1L), fn(x34 : Int64) -> @kernel.Term raise {
+  z_vars_array_c.set(@lib.array_init(max_dim() + 1L, fn(x34 : Int64) -> @kernel.Term raise {
     let i_2 = x34
     @kernel.mk_var(@lib.array_get(z_var_names(), @lib.int64_to_int(i_2)), @misc_vars.real_ty())
   }))
@@ -359,7 +359,7 @@ pub fn z_vars_array() -> FixedArray[@kernel.Term] {
 ///|
 /// w_vars_array
 fn step_18() -> Unit raise {
-  w_vars_array_c.set(@lib.array_init((max_dim() + 1L), fn(x35 : Int64) -> @kernel.Term raise {
+  w_vars_array_c.set(@lib.array_init(max_dim() + 1L, fn(x35 : Int64) -> @kernel.Term raise {
     let i_3 = x35
     @kernel.mk_var(@lib.array_get(w_var_names(), @lib.int64_to_int(i_3)), @misc_vars.real_ty())
   }))
@@ -377,7 +377,7 @@ pub fn w_vars_array() -> FixedArray[@kernel.Term] {
 ///|
 /// df_vars_array
 fn step_19() -> Unit raise {
-  df_vars_array_c.set(@lib.array_init((max_dim() + 1L), fn(x36 : Int64) -> @kernel.Term raise {
+  df_vars_array_c.set(@lib.array_init(max_dim() + 1L, fn(x36 : Int64) -> @kernel.Term raise {
     let i = x36
     @kernel.mk_var(("df" + Int64::to_string(i)), @misc_vars.real_pair_ty())
   }))
@@ -395,9 +395,9 @@ pub fn df_vars_array() -> FixedArray[@kernel.Term] {
 ///|
 /// dd_vars_array
 fn step_20() -> Unit raise {
-  dd_vars_array_c.set(@lib.array_init((max_dim() + 1L), fn(x37 : Int64) -> FixedArray[@kernel.Term] raise {
+  dd_vars_array_c.set(@lib.array_init(max_dim() + 1L, fn(x37 : Int64) -> FixedArray[@kernel.Term] raise {
     let i = x37
-    @lib.array_init((max_dim() + 1L), fn(x38 : Int64) -> @kernel.Term raise {
+    @lib.array_init(max_dim() + 1L, fn(x38 : Int64) -> @kernel.Term raise {
       let j = x38
       let t39 = Int64::to_string(j)
       @kernel.mk_var(("dd" + (Int64::to_string(i) + t39)), @misc_vars.real_pair_ty())
@@ -472,7 +472,7 @@ fn step_22() -> Unit raise {
     let el0_th = @simp.rewrite_conv(@list.List([@lists.el(), @lists.hd()]))(t50)
     @lib.array_make(n, el0_th)
   }
-  let array = @lib.array_init((max_dim() + 1L), gen0)
+  let array = @lib.array_init(max_dim() + 1L, gen0)
   let gen_i : (Int64) -> ((Int64) -> Unit raise) raise = fn(x51 : Int64) -> ((Int64) -> Unit raise) raise {
     let n_1 = x51
     fn(x52 : Int64) -> Unit raise {
@@ -483,8 +483,8 @@ fn step_22() -> Unit raise {
       })((fn(x54 : @kernel.Thm) -> @kernel.Term raise {
         @kernel.concl(x54)
       })(t55))
-      let t56 = (i_1 - 1L)
-      let prev_thm = @lib.array_get(@lib.array_get(array, @lib.int64_to_int((n_1 - 1L))), @lib.int64_to_int(t56))
+      let t56 = i_1 - 1L
+      let prev_thm = @lib.array_get(@lib.array_get(array, @lib.int64_to_int(n_1 - 1L)), @lib.int64_to_int(t56))
       let i_tm = @nums.mk_small_numeral(i_1)
       let prev_i = @calc_num.num_conv(i_tm)
       let t57 = @basics.mk_binop(el_tm, i_tm, e_list_1)
@@ -497,7 +497,7 @@ fn step_22() -> Unit raise {
     @lib.map(fn(x59 : Int64) -> Unit raise {
       let i_2 = x59
       gen_i(n_2)(i_2)
-    }, @lib.range(1L, (n_2 - 1L)))
+    }, @lib.range(1L, n_2 - 1L))
   }, @lib.range(2L, max_dim()))
   el_thms_array_c.set(array)
 }
@@ -545,16 +545,16 @@ pub fn gen_comp_thm(x65 : Int64, x66 : Int64) -> @kernel.Thm raise {
   let th0 = ((x68 : @kernel.Thm) => @bool.ispecl(@list.List([x_list, i_tm]), x68))(((x70 : @kernel.Thm) => inst_first_type_var(t69, x70))(vector_component()))
   let t72 = @simp.rewrite_rule(@list.List([@iterate.in_numseg(), @lib.array_get(dimindex_array(), @lib.int64_to_int(n))]))
   let th1 = ((x71 : @kernel.Thm) => @equal.conv_rule(@calc_num.num_reduce_conv, x71))(t72(th0))
-  let t73 = (i - 1L)
+  let t73 = i - 1L
   @simp.rewrite_rule(@list.List([@lib.array_get(@lib.array_get(el_thms_array(), @lib.int64_to_int(n)), @lib.int64_to_int(t73))]))(th1)
 }
 
 ///|
 /// comp_thms_array
 fn step_24() -> Unit raise {
-  comp_thms_array_c.set(@lib.array_init((max_dim() + 1L), fn(x74 : Int64) -> FixedArray[@kernel.Thm] raise {
+  comp_thms_array_c.set(@lib.array_init(max_dim() + 1L, fn(x74 : Int64) -> FixedArray[@kernel.Thm] raise {
     let n = x74
-    @lib.array_init((n + 1L), fn(x75 : Int64) -> @kernel.Thm raise {
+    @lib.array_init(n + 1L, fn(x75 : Int64) -> @kernel.Thm raise {
       let i = x75
       if ((i < 1L) || (n < 1L)) {
         @bool.truth()
@@ -775,7 +775,7 @@ fn step_30() -> Unit raise {
       ((x171 : @kernel.Thm) => @kernel.inst_type(@list.List([(n_ty, nty)]), x171))(x172)
     })(mk_cell_domain()))
   }
-  mk_m_domain_array_c.set(@lib.array_init((max_dim() + 1L), fn(x173 : Int64) -> @kernel.Thm raise {
+  mk_m_domain_array_c.set(@lib.array_init(max_dim() + 1L, fn(x173 : Int64) -> @kernel.Thm raise {
     let i = x173
     if (i < 1L) {
       @bool.truth()
@@ -1620,14 +1620,14 @@ fn step_44() -> Unit raise {
   let i_tm = @term_syntax.parse_term("(i : Num)")
   let i_th0 = @tactics.prove(@term_syntax.parse_term("(1 <= (i : Num) && i <= SUC((n : Num))) == (1 <= i && i <= n || i == SUC(n))"), @int.arith_tac)
   let th1 = @tactics.prove(@term_syntax.parse_term("(1 <= (i : Num) && i <= 1) == (i == 1)"), @int.arith_tac)
-  let array = @lib.array_make((max_dim() + 1L), th1)
+  let array = @lib.array_make(max_dim() + 1L, th1)
   let prove_next : (Int64) -> Unit raise = fn(x451 : Int64) -> Unit raise {
     let n = x451
     let n_tm = @nums.mk_small_numeral(n)
     let prev_n = @calc_num.num_conv(n_tm)
     let t452 = @basics.mk_binop(@misc_vars.le_op_num(), i_tm, n_tm)
     let tm = @bool.mk_conj(@term_syntax.parse_term("1 <= (i : Num)"), t452)
-    let th = @simp.rewrite_conv(@list.List([prev_n, i_th0, @lib.array_get(array, @lib.int64_to_int((n - 1L)))]))(tm)
+    let th = @simp.rewrite_conv(@list.List([prev_n, i_th0, @lib.array_get(array, @lib.int64_to_int(n - 1L))]))(tm)
     let t453 = @equal.gsym(@theorems.disj_assoc())
     @lib.array_set(array, @lib.int64_to_int(n), @simp.rewrite_rule(@list.List([@equal.sym(prev_n), t453]))(th))
   }
@@ -2785,7 +2785,7 @@ pub fn gen_taylor_bound_th(x1017 : @kernel.Thm, x1018 : Int64) -> @kernel.Thm ra
 ///|
 /// m_taylor_upper_array
 fn step_56() -> Unit raise {
-  m_taylor_upper_array_c.set(@lib.array_init((max_dim() + 1L), fn(x1031 : Int64) -> @kernel.Thm raise {
+  m_taylor_upper_array_c.set(@lib.array_init(max_dim() + 1L, fn(x1031 : Int64) -> @kernel.Thm raise {
     let i = x1031
     if (i < 1L) {
       @bool.truth()
@@ -2807,7 +2807,7 @@ pub fn m_taylor_upper_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// m_taylor_lower_array
 fn step_57() -> Unit raise {
-  m_taylor_lower_array_c.set(@lib.array_init((max_dim() + 1L), fn(x1032 : Int64) -> @kernel.Thm raise {
+  m_taylor_lower_array_c.set(@lib.array_init(max_dim() + 1L, fn(x1032 : Int64) -> @kernel.Thm raise {
     let i = x1032
     if (i < 1L) {
       @bool.truth()
@@ -2829,7 +2829,7 @@ pub fn m_taylor_lower_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// m_taylor_bound_array
 fn step_58() -> Unit raise {
-  m_taylor_bound_array_c.set(@lib.array_init((max_dim() + 1L), fn(x1033 : Int64) -> @kernel.Thm raise {
+  m_taylor_bound_array_c.set(@lib.array_init(max_dim() + 1L, fn(x1033 : Int64) -> @kernel.Thm raise {
     let i = x1033
     if (i < 1L) {
       @bool.truth()
@@ -3263,7 +3263,7 @@ fn step_65() -> Unit raise {
           ((x1243 : @kernel.Thm) => @kernel.inst_type(t1242, x1243))(x1244)
         })(bound_th))
         let th2 = @simp.rewrite_rule(@list.List([@calc_int.real_add_rid(), @lists.hd(), @lists.tl(), @lists.itlist2_def(), @lists.length(), @calc_num.arith(), @lib.array_get(dimindex_array(), @lib.int64_to_int(n))]))(th1)
-        let t1245 = (i - 1L)
+        let t1245 = i - 1L
         let th3 = @simp.rewrite_rule(@list.List([@iterate.in_numseg(), @calc_num.arith(), @lib.array_get(@lib.array_get(el_thms_array(), @lib.int64_to_int(n)), @lib.int64_to_int(t1245))]))(th2)
         let t1246 = @lib.array_get(df_vars_array(), @lib.int64_to_int(i))
         let t1247 = @list.List([(@term_syntax.parse_term("((df_lo : Real), (df_hi : Real))"), t1246)])
@@ -3298,9 +3298,9 @@ pub fn gen_taylor_partial_bound_th(x : @kernel.Thm) -> ((Int64) -> ((Int64) -> @
 ///|
 /// i_in_array
 fn step_66() -> Unit raise {
-  i_in_array_c.set(@lib.array_init((max_dim() + 1L), fn(x1257 : Int64) -> FixedArray[@kernel.Thm] raise {
+  i_in_array_c.set(@lib.array_init(max_dim() + 1L, fn(x1257 : Int64) -> FixedArray[@kernel.Thm] raise {
     let i = x1257
-    @lib.array_init((i + 1L), fn(x1258 : Int64) -> @kernel.Thm raise {
+    @lib.array_init(i + 1L, fn(x1258 : Int64) -> @kernel.Thm raise {
       let j = x1258
       if (j < 1L) {
         @bool.truth()
@@ -3359,9 +3359,9 @@ pub fn m_taylor_partial_bound_array() -> FixedArray[FixedArray[@kernel.Thm]] {
 fn step_67() -> Unit raise {
   let gen_array : (@kernel.Thm) -> FixedArray[FixedArray[@kernel.Thm]] raise = fn(x1264 : @kernel.Thm) -> FixedArray[FixedArray[@kernel.Thm]] raise {
     let bound_th = x1264
-    @lib.array_init((max_dim() + 1L), fn(x1265 : Int64) -> FixedArray[@kernel.Thm] raise {
+    @lib.array_init(max_dim() + 1L, fn(x1265 : Int64) -> FixedArray[@kernel.Thm] raise {
       let i = x1265
-      @lib.array_init((i + 1L), fn(x1266 : Int64) -> @kernel.Thm raise {
+      @lib.array_init(i + 1L, fn(x1266 : Int64) -> @kernel.Thm raise {
         let j = x1266
         if (j < 1L) {
           @bool.truth()
@@ -3401,7 +3401,7 @@ pub fn eval_m_taylor_partial_bounds0(x1269 : String, x1270 : Int64, x1271 : Int6
   let dfs = @basics.dest_list(d_bounds_list)
   let dds = @lib.map(@basics.dest_list, @basics.dest_list(dd_bounds_list))
   let ns = @lib.range(1L, n)
-  let (df_lo, df_hi) = @pair.dest_pair(@lib.list_nth(dfs, @lib.int64_to_int((i - 1L))))
+  let (df_lo, df_hi) = @pair.dest_pair(@lib.list_nth(dfs, @lib.int64_to_int(i - 1L)))
   let df_vars = @lib.map(fn(x1274 : Int64) -> @kernel.Term raise {
     let i_1 = x1274
     @lib.array_get(df_vars_array(), @lib.int64_to_int(i_1))
@@ -3423,11 +3423,11 @@ pub fn eval_m_taylor_partial_bounds0(x1269 : String, x1270 : Int64, x1271 : Int6
   let dd_list = @lib.map(fn(x1278 : Int64) -> @kernel.Term raise {
     let j_1 = x1278
     if (j_1 <= i) {
-      let t1279 = @lib.int64_to_int((j_1 - 1L))
-      @lib.list_nth(@lib.list_nth(dds, @lib.int64_to_int((i - 1L))), t1279)
+      let t1279 = @lib.int64_to_int(j_1 - 1L)
+      @lib.list_nth(@lib.list_nth(dds, @lib.int64_to_int(i - 1L)), t1279)
     } else {
-      let t1280 = @lib.int64_to_int((i - 1L))
-      @lib.list_nth(@lib.list_nth(dds, @lib.int64_to_int((j_1 - 1L))), t1280)
+      let t1280 = @lib.int64_to_int(i - 1L)
+      @lib.list_nth(@lib.list_nth(dds, @lib.int64_to_int(j_1 - 1L)), t1280)
     }
   }, ns)
   let mul_dd = @lib.map2((x1281 : @kernel.Term, x1282 : @kernel.Term) => @list_float.error_mul_f2_le_conv2(pp, x1281, x1282), ws, dd_list)

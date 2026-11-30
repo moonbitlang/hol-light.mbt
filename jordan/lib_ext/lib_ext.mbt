@@ -8,7 +8,7 @@ pub fn[TA] drop_(x1 : Int64, x2 : @list.List[TA]) -> @list.List[TA] raise {
   match (i, list) {
     (_, Empty) => raise Failure("drop null")
     (0L, More(a, tail=b)) => b
-    (i_1, More(a_1, tail=b_1)) => drop_((i_1 - 1L), b_1).prepend(a_1)
+    (i_1, More(a_1, tail=b_1)) => drop_(i_1 - 1L, b_1).prepend(a_1)
   }
 }
 
@@ -22,10 +22,10 @@ pub fn[TA] take(x3 : Int64, x4 : Int64, x5 : @list.List[TA]) -> @list.List[TA] r
     More(a, tail=b) => {
       match (i, j) {
         (0L, 0L) => @list.List([])
-        (0L, j_1) => take(0L, (j_1 - 1L), b).prepend(a)
+        (0L, j_1) => take(0L, j_1 - 1L, b).prepend(a)
         _ => {
-          let t6 = (j - 1L)
-          take((i - 1L), t6, b)
+          let t6 = j - 1L
+          take(i - 1L, t6, b)
         }
       }
     }

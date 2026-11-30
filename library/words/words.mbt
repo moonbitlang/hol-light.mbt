@@ -22267,7 +22267,7 @@ fn step_497() -> Unit raise {
       raise Failure("Not a power of 2")
     } else {
       let t2002 = @num.div_num(n, @num.num_2)
-      blog((k + 1L), t2002)
+      blog(k + 1L, t2002)
     }
   }
   let exp2 = @term_syntax.parse_term("EXP(2)")
@@ -49930,7 +49930,7 @@ fn step_898() -> Unit raise {
     let n = x4879
     if @num.eq_num(@num.mod_num(n, @num.num_2), @num.num_0) {
       let t4880 = @num.quo_num(n, @num.num_2)
-      ctza((a + 1L), t4880)
+      ctza(a + 1L, t4880)
     } else {
       a
     }
@@ -50167,7 +50167,7 @@ fn step_899() -> Unit raise {
       let n = x4904
       if @num.lt_num(n, m) {
         let t4905 = @num.mult_num(@num.num_2, n)
-        clza((a + 1L), t4905)
+        clza(a + 1L, t4905)
       } else {
         a
       }
@@ -50319,7 +50319,7 @@ fn step_899() -> Unit raise {
           )
           let e = @nums.dest_small_numeral(@kernel.rand(btm))
           let n_2 = clz(e)(m_1)
-          let d = (e - (n_2 + 1L))
+          let d = e - (n_2 + 1L)
           let t4920 = @nums.mk_small_numeral(d)
           let th5 = @bool.specl(
             @list.List([@nums.mk_small_numeral(n_2), t4920]),
@@ -51937,7 +51937,7 @@ fn step_924() -> Unit raise {
     if @num.lt_num(n, m) {
       i
     } else {
-      let t5131 = (i + 1L)
+      let t5131 = i + 1L
       log2(n, @num.mult_num(@num.num_2, m), t5131)
     }
   }
@@ -53059,7 +53059,7 @@ fn step_927() -> Unit raise {
     if @num.lt_num(n, m) {
       i
     } else {
-      let t5281 = (i + 1L)
+      let t5281 = i + 1L
       log2(n, @num.mult_num(@num.num_2, m), t5281)
     }
   }
@@ -53076,7 +53076,7 @@ fn step_927() -> Unit raise {
     if @num.le_num(@num.minus_num(m_1), n_2) && @num.lt_num(n_2, m_1) {
       i_1
     } else {
-      let t5286 = (i_1 + 1L)
+      let t5286 = i_1 + 1L
       ilog2(n_2, @num.mult_num(@num.num_2, m_1), t5286)
     }
   }
@@ -53980,7 +53980,7 @@ fn step_935() -> Unit raise {
           let i = x5394
           @kernel.mk_comb(@kernel.mk_comb(btm, @nums.mk_small_numeral(i)), tm_1)
         },
-        @lib.range(0L, (@num.int64_of_num(n) - 1L)),
+        @lib.range(0L, @num.int64_of_num(n) - 1L),
       )
     } catch {
       Failure(_) => @list.List([])

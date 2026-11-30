@@ -561,9 +561,9 @@ fn step_23() -> Unit raise {
       match x69 {
         Empty => n
         More(h, tail=t) => {
-          let d = (2L * n)
+          let d = 2L * n
           runk(if h {
-            (d + 1L)
+            d + 1L
           } else {
             d
           }, t)

@@ -95,9 +95,9 @@ pub fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] raise {
     v,
     r,
     if hl >= hr {
-      (hl + 1L)
+      hl + 1L
     } else {
-      (hr + 1L)
+      hr + 1L
     },
   )
 }
@@ -158,9 +158,9 @@ pub fn[TA] bal(x5 : T[TA], x6 : TA, x7 : T[TA]) -> T[TA] raise {
       v,
       r,
       if hl >= hr {
-        (hl + 1L)
+        hl + 1L
       } else {
-        (hr + 1L)
+        hr + 1L
       },
     )
   }
@@ -842,7 +842,7 @@ pub fn[TA] cardinal(x99 : T[TA]) -> Int64 raise {
     T::Empty => 0L
     T::Node(l, _, r, _) => {
       let t100 = cardinal(r)
-      ((cardinal(l) + 1L) + t100)
+      cardinal(l) + 1L + t100
     }
   }
 }

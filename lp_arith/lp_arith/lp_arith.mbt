@@ -141,7 +141,7 @@ pub fn[TA] take(x16 : Int64, x17 : @list.List[TA]) -> @list.List[TA] raise {
       if (n == 0L) {
         @list.List([])
       } else {
-        take((n - 1L), xs).prepend(x)
+        take(n - 1L, xs).prepend(x)
       }
     }
     Empty => @list.List([])
@@ -158,7 +158,7 @@ pub fn[TA] drop_(x18 : Int64, x19 : @list.List[TA]) -> @list.List[TA] raise {
       if (n == 0L) {
         l
       } else {
-        drop_((n - 1L), xs)
+        drop_(n - 1L, xs)
       }
     }
     Empty => @list.List([])
@@ -196,9 +196,9 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
     let n_1 = x33
     @lib.map(fn(x34 : Int64) -> @list.List[@num.Num] raise {
       let i = x34
-      let t35 = (@list.List([@num.num_1])).concat(rep_l(((n_1 - i) - 1L), @num.num_0))
+      let t35 = (@list.List([@num.num_1])).concat(rep_l(n_1 - i - 1L, @num.num_0))
       rep_l(i, @num.num_0).concat(t35)
-    }, @lib.range(0L, (n_1 - 1L)))
+    }, @lib.range(0L, n_1 - 1L))
   }
   let main_rows = @lib.map(fn(x37 : @kernel.Term) -> @list.List[@num.Num] raise {
     (fn(x36 : @list.List[@num.Num]) -> @list.List[@num.Num] raise {
@@ -212,7 +212,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
   let lt_row = (@list.List([@num.minus_num(@num.num_1)])).concat(t40)
   let pos_rows = @lib.map(fn(x41 : @list.List[@num.Num]) -> @list.List[@num.Num] raise {
     let l_1 = x41
-    rep_l((Int::to_int64(@lib.length(eq)) + 1L), @num.num_0).concat(l_1)
+    rep_l(Int::to_int64(@lib.length(eq)) + 1L, @num.num_0).concat(l_1)
   }, one_at(Int::to_int64(@lib.length(le.concat(lt)))))
   let bvec = get_row(one_tm).prepend(@num.num_0)
   let mat = main_rows.concat((@list.List([lt_row])).concat(pos_rows))
@@ -225,7 +225,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
   }
   let t49 = @lib.string_concat(" ", @list.List(["minimize", string_of_row(bvec)]))
   let t50 = @lib.string_concat("\n", @lib.map(string_of_row, mat))
-  let t48 = Int64::to_string((nr + 1L))
+  let t48 = Int64::to_string(nr + 1L)
   let t51 = @lib.string_concat(" ", @list.List([Int64::to_string(Int::to_int64(@lib.length(mat))), t48, "rational"]))
   let t47 = (" " + @lib.string_concat(" ", @lib.map(fn(x46 : Int64) -> String raise {
     Int64::to_string(x46)
@@ -237,7 +237,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
   } else {
     @lib.map(@num.nums_num_of_string, words(outp))
   }
-  let t52 = take(nlt, drop_((nle + neq), res))
+  let t52 = take(nlt, drop_(nle + neq, res))
   let t53 = take(nle, drop_(neq, res))
   let (req, rle, rlt) = (take(neq, res), t53, t52)
   let peq = @lib.map2(fn(x54 : @num.Num, x55 : Int64) -> @list.List[@realarith.Positivstellensatz] raise {
@@ -249,7 +249,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
       let t56 = @realarith.Positivstellensatz::Axiom_eq(e_1)
       @list.List([@realarith.Positivstellensatz::Eqmul(@calc_int.term_of_rat(r), t56)])
     }
-  }, req, @lib.range(0L, (neq - 1L)))
+  }, req, @lib.range(0L, neq - 1L))
   let ple = @lib.map2(fn(x57 : @num.Num, x58 : Int64) -> @list.List[@realarith.Positivstellensatz] raise {
     let r_1 = x57
     let e_2 = x58
@@ -259,7 +259,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
       let t59 = @realarith.Positivstellensatz::Axiom_le(e_2)
       @list.List([@realarith.Positivstellensatz::Product(@realarith.Positivstellensatz::Rational_lt(r_1), t59)])
     }
-  }, rle, @lib.range(0L, (nle - 1L)))
+  }, rle, @lib.range(0L, nle - 1L))
   let plt = @lib.map2(fn(x60 : @num.Num, x61 : Int64) -> @list.List[@realarith.Positivstellensatz] raise {
     let r_2 = x60
     let e_3 = x61
@@ -269,7 +269,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
       let t62 = @realarith.Positivstellensatz::Axiom_lt(e_3)
       @list.List([@realarith.Positivstellensatz::Product(@realarith.Positivstellensatz::Rational_lt(r_2), t62)])
     }
-  }, rlt, @lib.range(0L, (nlt - 1L)))
+  }, rlt, @lib.range(0L, nlt - 1L))
   let pp = @lib.flat(peq.concat(ple.concat(plt)))
   let t65 = @lib.hd(pp)
   let refu = @lib.itlist(fn(x63 : @realarith.Positivstellensatz, x64 : @realarith.Positivstellensatz) -> @realarith.Positivstellensatz raise {
@@ -287,7 +287,7 @@ fn[TA] rep_l(x31 : Int64, x32 : TA) -> @list.List[TA] raise {
   if (n == 0L) {
     @list.List([])
   } else {
-    rep_l((n - 1L), e).prepend(e)
+    rep_l(n - 1L, e).prepend(e)
   }
 }
 

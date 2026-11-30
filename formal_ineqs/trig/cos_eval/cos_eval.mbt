@@ -10,9 +10,9 @@ fn step_1() -> Unit raise {
 /// two_pi_array
 fn step_2() -> Unit raise {
   let n = Int::to_int64(@lib.array_length(@atn_eval.pi_approx_array()))
-  let pi = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int((n - 1L)))
+  let pi = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(n - 1L))
   let two_pi = @arith_float.float_interval_mul(n)(@more_float.two_interval())(pi)
-  two_pi_array_c.set(@lib.array_init((n - 1L), fn(x1 : Int64) -> (@kernel.Thm, @kernel.Thm, (@kernel.Term, @kernel.Term)) raise {
+  two_pi_array_c.set(@lib.array_init(n - 1L, fn(x1 : Int64) -> (@kernel.Thm, @kernel.Thm, (@kernel.Term, @kernel.Term)) raise {
     let i = x1
     let th = @arith_float.float_interval_round(i, two_pi)
     let (_, bounds) = @interval_arith.dest_interval_arith(@kernel.concl(th))
@@ -34,10 +34,10 @@ pub fn two_pi_array() -> FixedArray[(@kernel.Thm, @kernel.Thm, (@kernel.Term, @k
 /// pi32_array
 fn step_3() -> Unit raise {
   let n = Int::to_int64(@lib.array_length(@atn_eval.pi_approx_array()))
-  let pi = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int((n - 1L)))
+  let pi = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(n - 1L))
   let three = @arith_float.mk_float_interval_small_num(3L)
   let pi32 = @arith_float.float_interval_div(n, @arith_float.float_interval_mul(n)(three)(pi), @more_float.two_interval())
-  pi32_array_c.set(@lib.array_init((n - 1L), fn(x2 : Int64) -> (@kernel.Thm, (@kernel.Term, @kernel.Term)) raise {
+  pi32_array_c.set(@lib.array_init(n - 1L, fn(x2 : Int64) -> (@kernel.Thm, (@kernel.Term, @kernel.Term)) raise {
     let i = x2
     let th = @arith_float.float_interval_round(i, pi32)
     let (_, bounds) = @interval_arith.dest_interval_arith(@kernel.concl(th))
@@ -1723,13 +1723,13 @@ pub(all) suberror Correction_failed {
 pub fn get_i(x503 : @kernel.Term) -> Int64 raise {
   let f_tm = x503
   let x = @more_float.float_of_float_tm(f_tm)
-  let k0 = (-((Double::to_int64((x / f_2_pi())))))
+  let k0 = -Double::to_int64((x / f_2_pi()))
   let y = (x + (Int64::to_double(k0) * f_2_pi()))
   if (@lib.compare(y, @lib.float_neg(f_pi())) < 0) {
-    (k0 + 1L)
+    k0 + 1L
   } else {
     if (@lib.compare(y, f_pi()) > 0) {
-      (k0 - 1L)
+      k0 - 1L
     } else {
       k0
     }
@@ -1752,7 +1752,7 @@ pub fn reduction_neg(x506 : Int64, x507 : Int64, x508 : @kernel.Term, x509 : @ke
   let i = x507
   let a_tm = x508
   let b_tm = x509
-  let (i_eq_th, i_num_tm) = @more_float.float_eq_th_of_num(@num.num_of_int64((-(i))))
+  let (i_eq_th, i_num_tm) = @more_float.float_eq_th_of_num(@num.num_of_int64(-i))
   let z_tm = @kernel.rand(@kernel.concl(i_eq_th))
   let (two_pi_th, _, (lo_tm, hi_tm)) = @lib.array_get(two_pi_array(), @lib.int64_to_int(pp))
   let lo_ge0_th = @lib.array_get(two_pi_low(), @lib.int64_to_int(pp))

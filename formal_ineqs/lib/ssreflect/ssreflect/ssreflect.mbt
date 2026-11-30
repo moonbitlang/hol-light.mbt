@@ -267,7 +267,7 @@ fn step_2() -> Unit raise {
         if @list.List::is_empty(gls) {
           raise Failure("No subgoals")
         } else {
-          let tac_list = @lib.replicate(@tactics.all_tac, @lib.int64_to_int((Int::to_int64(@lib.length(gls)) - 1L))).prepend(tac2)
+          let tac_list = @lib.replicate(@tactics.all_tac, @lib.int64_to_int(Int::to_int64(@lib.length(gls)) - 1L)).prepend(tac2)
           let t74 = tacsequence((gstate.0, gstate.1, fn(x72 : (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])) -> ((@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
             fn(x73 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
               (gstate.2)(x72, x73)
@@ -291,7 +291,7 @@ fn step_2() -> Unit raise {
         if @list.List::is_empty(gls_1) {
           raise Failure("No subgoals")
         } else {
-          let tac_list_1 = @lib.replicate(@tactics.all_tac, @lib.int64_to_int((Int::to_int64(@lib.length(gls_1)) - 1L))).concat(@list.List([tac2_1]))
+          let tac_list_1 = @lib.replicate(@tactics.all_tac, @lib.int64_to_int(Int::to_int64(@lib.length(gls_1)) - 1L)).concat(@list.List([tac2_1]))
           let t83 = tacsequence((gstate_1.0, gstate_1.1, fn(x81 : (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])) -> ((@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
             fn(x82 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
               (gstate_1.2)(x81, x82)
@@ -374,7 +374,7 @@ pub fn repeat_tactic(x90 : Int64, x91 : Int64, x92 : ((@list.List[(String, @kern
     if (m_1 <= 0L) {
       @tactics.all_tac
     } else {
-      @tactics.orelse_tac(@tactics.then_tac(tac_1, replicate_at_most((m_1 - 1L), tac_1)), @tactics.all_tac)
+      @tactics.orelse_tac(@tactics.then_tac(tac_1, replicate_at_most(m_1 - 1L, tac_1)), @tactics.all_tac)
     }
   }
   let t97 = replicate_at_most(m, tac)
@@ -730,7 +730,7 @@ pub fn path_rewrite(x182 : String, x183 : @kernel.Thm, x184 : @kernel.Term) -> @
       th
     } else {
       let ch = @lib.ocaml_string_get(path_1, 0)
-      let path_p = @lib.string_sub(path_1, 1, @lib.int64_to_int((n - 1L)))
+      let path_p = @lib.string_sub(path_1, 1, @lib.int64_to_int(n - 1L))
       if (ch == 'l') {
         let (lhs, rhs) = @kernel.dest_comb(tm_1)
         let th0 = build(path_p, lhs)
@@ -819,7 +819,7 @@ pub fn new_rewrite(x190 : @list.List[Int64], x191 : @list.List[@kernel.Term], x1
       } else {
         @lib.map(fn(x201 : Int64) -> String raise {
           let i = x201
-          @lib.list_nth(paths, @lib.int64_to_int((i - 1L)))
+          @lib.list_nth(paths, @lib.int64_to_int(i - 1L))
         }, occ)
       }
       let tm_frees = @kernel.frees(matched_tm)
@@ -951,7 +951,7 @@ pub fn rewrite(x212 : @list.List[Int64], x213 : @list.List[@kernel.Term], x214 :
     } else {
       @lib.map(fn(x227 : Int64) -> String raise {
         let i = x227
-        @lib.list_nth(paths, @lib.int64_to_int((i - 1L)))
+        @lib.list_nth(paths, @lib.int64_to_int(i - 1L))
       }, occ)
     }
     let tm_frees = @kernel.frees(matched_tm)
@@ -1096,7 +1096,7 @@ pub fn generate_fresh_name(x250 : @list.List[String], x251 : @kernel.Term) -> St
       let str = x254
       (str == name)
     }, x255), names) {
-      find_name(prefix, (n + 1L))
+      find_name(prefix, n + 1L)
     } else {
       name
     }
@@ -1294,7 +1294,7 @@ pub fn spec_var_th(x288 : @kernel.Thm, x289 : Int64, x290 : @kernel.Term) -> @ke
             (head1.concat(tail), th0_1)
           } else {
             let t295 = head.concat(@list.List([@lib.hd(list)]))
-            spec((n_1 - 1L), t, t295)
+            spec(n_1 - 1L, t, t295)
           }
         } catch {
           Failure(_) => spec(n_1, t, head.concat(@list.List([@lib.hd(list)])))
@@ -1341,7 +1341,7 @@ pub fn match_mp_th(x296 : @kernel.Thm, x297 : Int64, x298 : @kernel.Thm) -> @ker
             (list_1, th2)
           } else {
             let t304 = head.concat(@list.List([@lib.hd(list)]))
-            rec_match((n_1 - 1L), t, t304)
+            rec_match(n_1 - 1L, t, t304)
           }
         } catch {
           Failure(_) => rec_match(n_1, t, head.concat(@list.List([@lib.hd(list)])))

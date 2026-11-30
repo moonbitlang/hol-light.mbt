@@ -5736,7 +5736,7 @@ fn[TD, TE] mapfilteri_l(
     match x17 {
       Empty => @list.List([])
       More(h, tail=t_1) => {
-        let rest = self_((i + 1L), t_1)
+        let rest = self_(i + 1L, t_1)
         rest.prepend(f_2(i)(h)) catch {
           Failure(_) => rest
           e => raise e
@@ -5926,7 +5926,7 @@ fn[TS] follow_l(
                 More(t_24, tail=ts_5) =>
                   match support(ts_5) {
                     More((k, nts_p), tail=res_p) as res =>
-                      res.prepend(((k + 1L), nts_p.prepend(t_24)))
+                      res.prepend((k + 1L, nts_p.prepend(t_24)))
                     _ => raise @lib.MatchFailure("tscript.ml:459")
                   }
               }

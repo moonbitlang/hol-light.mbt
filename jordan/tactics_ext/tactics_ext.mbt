@@ -68,7 +68,7 @@ pub fn print_rev_goalstate(x3 : Int64, x4 : ((@list.List[@kernel.Term], (@list.L
           }
         })(x10)(gl)
       })(x11))
-    }, @lib.rev(@lib.range(0L, (k - 1L))))
+    }, @lib.rev(@lib.range(0L, k - 1L)))
   }
 }
 
@@ -86,11 +86,11 @@ pub fn print_rev_goalstack(x12 : @list.List[((@list.List[@kernel.Term], (@list.L
       let (_, gl_1, _) as gs_1 = @lib.hd(l)
       let (_, gl0, _) = @lib.hd(@lib.tl(l))
       let t13 = Int::to_int64(@lib.length(gl0))
-      let p = (Int::to_int64(@lib.length(gl_1)) - t13)
+      let p = Int::to_int64(@lib.length(gl_1)) - t13
       let p_p = if (p < 1L) {
         1L
       } else {
-        (p + 1L)
+        p + 1L
       }
       print_rev_goalstate(p_p, gs_1)
     }
@@ -193,7 +193,7 @@ fn step_5() -> Unit raise {
       if (j <= i_1) {
         j
       } else {
-        (j - 1L)
+        j - 1L
       }
     }, x32)
   }
@@ -229,7 +229,7 @@ fn step_6() -> Unit raise {
       if (j <= i) {
         j
       } else {
-        (j - 1L)
+        j - 1L
       }
     }, x40)
   }

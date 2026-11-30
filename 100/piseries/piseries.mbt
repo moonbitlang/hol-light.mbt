@@ -4934,7 +4934,7 @@ fn step_60() -> Unit raise {
       if (n == 0L) {
         base
       } else {
-        let thl = tanpolys((n - 1L))
+        let thl = tanpolys(n - 1L)
         let th1 = @equal.ap_term(poly_diff_tm, @lib.hd(thl))
         let th2 = @kernel.trans(th1, @poly.poly_diff_conv(@kernel.rand(@kernel.concl(th1))))
         let th3 = @equal.ap_term(poly_mul_tm, th2)
@@ -5826,7 +5826,7 @@ fn step_79() -> Unit raise {
   let final_rule : (@kernel.Thm) -> @kernel.Thm raise = (x3635 : @kernel.Thm) => @equal.conv_rule(t3634, x3635)
   mk_harmonic_c.set(fn(x3636 : Int64) -> @kernel.Thm raise {
     let n = x3636
-    let th1 = @bool.spec(@nums.mk_small_numeral(@lib.div_int64((n - 1L), 2L)), harmonic_sums())
+    let th1 = @bool.spec(@nums.mk_small_numeral(@lib.div_int64(n - 1L, 2L)), harmonic_sums())
     let th2 = @equal.conv_rule(@calc_num.num_reduce_conv, th1)
     let th3 = @equal.conv_rule(@equal.once_depth_conv(tannumber_conv), th2)
     let th4 = @equal.conv_rule(@calc_rat.real_rat_reduce_conv, th3)
@@ -5848,7 +5848,7 @@ pub fn mk_harmonic(x : Int64) -> @kernel.Thm raise {
 fn step_80() -> Unit raise {
   ignore(@lib.map(fn(x3637 : Int64) -> @kernel.Thm raise {
     let n = x3637
-    @lib.time(mk_harmonic, (2L * n))
+    @lib.time(mk_harmonic, 2L * n)
   }, @lib.range(0L, 8L)))
 }
 

@@ -454,7 +454,7 @@ pub fn tm1_tm2_hash(x21 : @kernel.Term, x22 : @kernel.Term) -> String raise {
 pub fn raw_suc_conv_hash(x24 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x24
   let _ = {
-    suc_counter().val = (suc_counter().val + 1L)
+    suc_counter().val = (suc_counter().val) + 1L
     ()
   }
   @arith_num.raw_suc_conv_hash(tm)
@@ -465,7 +465,7 @@ pub fn raw_suc_conv_hash(x24 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_eq0_hash_conv(x25 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x25
   let _ = {
-    eq0_counter().val = (eq0_counter().val + 1L)
+    eq0_counter().val = (eq0_counter().val) + 1L
     ()
   }
   @arith_num.raw_eq0_hash_conv(tm)
@@ -476,7 +476,7 @@ pub fn raw_eq0_hash_conv(x25 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_pre_hash_conv(x26 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x26
   let _ = {
-    pre_counter().val = (pre_counter().val + 1L)
+    pre_counter().val = (pre_counter().val) + 1L
     ()
   }
   @arith_num.raw_pre_hash_conv(tm)
@@ -487,7 +487,7 @@ pub fn raw_pre_hash_conv(x26 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_gt0_hash_conv(x27 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x27
   let _ = {
-    gt0_counter().val = (gt0_counter().val + 1L)
+    gt0_counter().val = (gt0_counter().val) + 1L
     ()
   }
   @arith_num.raw_gt0_hash_conv(tm)
@@ -498,7 +498,7 @@ pub fn raw_gt0_hash_conv(x27 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_lt_hash_conv(x28 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x28
   let _ = {
-    lt_counter().val = (lt_counter().val + 1L)
+    lt_counter().val = (lt_counter().val) + 1L
     ()
   }
   @arith_num.raw_lt_hash_conv(tm)
@@ -509,7 +509,7 @@ pub fn raw_lt_hash_conv(x28 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_le_hash_conv(x29 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x29
   let _ = {
-    le_counter().val = (le_counter().val + 1L)
+    le_counter().val = (le_counter().val) + 1L
     ()
   }
   let hash = op_tm_hash(tm)
@@ -530,7 +530,7 @@ pub fn raw_le_hash_conv(x29 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_add_conv_hash(x30 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x30
   let _ = {
-    add_counter().val = (add_counter().val + 1L)
+    add_counter().val = (add_counter().val) + 1L
     ()
   }
   let hash = op_tm_hash(tm)
@@ -551,7 +551,7 @@ pub fn raw_add_conv_hash(x30 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_sub_hash_conv(x31 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x31
   let _ = {
-    sub_counter().val = (sub_counter().val + 1L)
+    sub_counter().val = (sub_counter().val) + 1L
     ()
   }
   let hash = op_tm_hash(tm)
@@ -573,7 +573,7 @@ pub fn raw_sub_and_le_hash_conv(x32 : @kernel.Term, x33 : @kernel.Term) -> ((@ke
   let tm1 = x32
   let tm2 = x33
   let _ = {
-    sub_le_counter().val = (sub_le_counter().val + 1L)
+    sub_le_counter().val = (sub_le_counter().val) + 1L
     ()
   }
   let hash = tm1_tm2_hash(tm1, tm2)
@@ -594,7 +594,7 @@ pub fn raw_sub_and_le_hash_conv(x32 : @kernel.Term, x33 : @kernel.Term) -> ((@ke
 pub fn raw_mul_conv_hash(x34 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x34
   let _ = {
-    mul_counter().val = (mul_counter().val + 1L)
+    mul_counter().val = (mul_counter().val) + 1L
     ()
   }
   let hash = op_tm_hash(tm)
@@ -615,7 +615,7 @@ pub fn raw_mul_conv_hash(x34 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_div_hash_conv(x35 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x35
   let _ = {
-    div_counter().val = (div_counter().val + 1L)
+    div_counter().val = (div_counter().val) + 1L
     ()
   }
   let hash = op_tm_hash(tm)
@@ -636,7 +636,7 @@ pub fn raw_div_hash_conv(x35 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_even_hash_conv(x36 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x36
   let _ = {
-    even_counter().val = (even_counter().val + 1L)
+    even_counter().val = (even_counter().val) + 1L
     ()
   }
   @arith_num.raw_even_hash_conv(tm)
@@ -647,7 +647,7 @@ pub fn raw_even_hash_conv(x36 : @kernel.Term) -> @kernel.Thm raise {
 pub fn raw_odd_hash_conv(x37 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x37
   let _ = {
-    odd_counter().val = (odd_counter().val + 1L)
+    odd_counter().val = (odd_counter().val) + 1L
     ()
   }
   @arith_num.raw_odd_hash_conv(tm)

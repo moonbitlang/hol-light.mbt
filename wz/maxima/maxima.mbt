@@ -490,7 +490,7 @@ pub fn wz_maxima_output(x43 : String) -> String raise {
       Empty => raise Failure("wz_maxima_output: output marker not found")
       More(h, tail=t) => {
         if ((Int::to_int64(@lib.string_length(h)) >= marker_length) && (@lib.string_sub(h, 0, @lib.int64_to_int(marker_length)) == marker)) {
-          @lib.string_sub(h, @lib.int64_to_int(marker_length), @lib.int64_to_int((Int::to_int64(@lib.string_length(h)) - marker_length)))
+          @lib.string_sub(h, @lib.int64_to_int(marker_length), @lib.int64_to_int(Int::to_int64(@lib.string_length(h)) - marker_length))
         } else {
           extract(t)
         }

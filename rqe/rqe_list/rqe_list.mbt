@@ -62,7 +62,7 @@ pub fn el_conv(x6 : (@kernel.Term) -> @kernel.Thm raise, x7 : Int64, x8 : @kerne
         let lty = @kernel.type_of(h)
         let cs = @kernel.inst(@list.List([(lty, @kernel.aty)]), aacons_tm())
         let t9 = @lists.mk_list(t, lty)
-        let t10 = el_conv(conv, (i - 1L), t9)
+        let t10 = el_conv(conv, i - 1L, t9)
         @kernel.mk_comb_rule(@equal.ap_term(cs, @kernel.refl(h)), t10)
       }
       _ => raise @lib.MatchFailure("tscript.ml:22")

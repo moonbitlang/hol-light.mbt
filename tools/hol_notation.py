@@ -156,7 +156,7 @@ def rewrite_moonbit(source):
     return re.sub(
         r'(@kernel.Term::Const\((\w+), (\w+)\) => \{\n)'
         r'(        let \w+ = hash_of_type\(\3\)\n)'
-        r'(        @lib.mod_int64\(\(\(\w+ \* )memhash_of_string\(\2\)',
+        r'(        @lib.mod_int64\(\w+ \* )memhash_of_string\(\2\)',
         lambda m: m[1] + m[4] +
             '        // Stable symbol code used by existing Jordan proof labels.\n' +
             '        let symbol_hash = if ' + m[2] +

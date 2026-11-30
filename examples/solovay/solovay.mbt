@@ -479,7 +479,7 @@ fn step_16() -> Unit raise {
     let args = @lib.map(fn(x184 : Int64) -> @kernel.Term raise {
       let i = x184
       @kernel.mk_comb(@kernel.mk_comb(elv_tm, @nums.mk_small_numeral(i)), v_tm)
-    }, @lib.range(0L, (n - 1L))).concat(t187)
+    }, @lib.range(0L, n - 1L)).concat(t187)
     let pty = @lib.itlist(fn(x191 : @kernel.Term, x192 : @kernel.HolType) -> @kernel.HolType raise {
       (fn(x188 : @kernel.HolType) -> ((@kernel.HolType) -> @kernel.HolType raise) raise {
         fn(x189 : @kernel.HolType) -> @kernel.HolType raise {
@@ -564,7 +564,7 @@ pub fn solovay_reduce_tac(x200 : @list.List[(String, @kernel.Thm)], x201 : @kern
   }, @kernel.frees(w)))
   let t214 = @tactics.repeat_tac(@tactics.gen_tac)
   let t213 = @simp.rewrite_tac(@list.List([@vectors.dot_ladd(), @vectors.dot_lmul(), @vectors.dot_radd(), @vectors.dot_rmul(), @vectors.dot_lzero(), @vectors.dot_rzero()]))
-  let t212 = @tactics.match_mp_tac(mk_solovay_proforma((Int::to_int64(@lib.length(avs)) - 1L)))
+  let t212 = @tactics.match_mp_tac(mk_solovay_proforma(Int::to_int64(@lib.length(avs)) - 1L))
   let t211 = @tactics.map_every(fn(x209 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let v = x209
     @tactics.spec_tac(v, v)

@@ -59,7 +59,7 @@ pub fn[TA] l2hh(x4 : @list.List[TA]) -> ((TA, TA, @list.List[TA])) raise {
 pub fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @kernel.Term raise {
   let lfn = x5
   let n = x6
-  let rv = @dimacs_tools.lookup_sat_num((n + 1L))
+  let rv = @dimacs_tools.lookup_sat_num(n + 1L)
   @lib.tryapplyd(lfn, rv, rv)
 }
 
@@ -68,7 +68,7 @@ pub fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @ke
 pub fn[TA] get_var_num(x7 : TA, x8 : @kernel.Term) -> Int64 raise {
   let lfn = x7
   let v = x8
-  (@dimacs_tools.lookup_sat_var(v) - 1L)
+  @dimacs_tools.lookup_sat_var(v) - 1L
 }
 
 ///|
@@ -260,7 +260,7 @@ pub fn unsatproveresolve(x47 : @lib.Func[@kernel.Term, @kernel.Term], x48 : @oma
   let mcth = x48
   let (cl, sk, srl) = x49
   let _ = @lib.do_list((x50 : Int64) => resolvechain(lfn, mcth, cl, x50), @lib.rev(sk))
-  let rth = match @lib.array_get(cl, @lib.int64_to_int((srl - 1L))) {
+  let rth = match @lib.array_get(cl, @lib.int64_to_int(srl - 1L)) {
     @minisat_parse.Clause::Learnt(th, _) => th
     _ => raise Failure("unsatProveTrace")
   }

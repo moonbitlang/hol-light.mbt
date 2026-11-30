@@ -264,7 +264,7 @@ pub fn def_basic_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:120
 fn step_17() -> Unit raise {
   let i5 = Ref::{ val: 0L }
-  let n6 = (maximum() - 1L)
+  let n6 = maximum() - 1L
   while true {
     if (i5.val <= n6) {
       ()
@@ -276,7 +276,7 @@ fn step_17() -> Unit raise {
     let _ = @lib.hashtbl_add(def_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t7)
     let t8 = @lib.array_get(def_basic_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(def_basic_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t8)
-    i5.val = (i5.val + 1L)
+    i5.val = i5.val + 1L
     ()
   }
   ()
@@ -502,7 +502,7 @@ pub fn mk_table() -> @lib.OHashtbl[@num.Num, @kernel.Term] {
 /// Formal_ineqs/arith/arith_num.hl:175
 fn step_30() -> Unit raise {
   let i30 = Ref::{ val: 0L }
-  let n31 = (maximum() - 1L)
+  let n31 = maximum() - 1L
   while true {
     if (i30.val <= n31) {
       ()
@@ -512,7 +512,7 @@ fn step_30() -> Unit raise {
     let i = i30.val
     let t32 = @lib.array_get(const_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(mk_table(), @num.num_of_int64(i), t32)
-    i30.val = (i30.val + 1L)
+    i30.val = i30.val + 1L
     ()
   }
   ()
@@ -648,7 +648,7 @@ pub fn dest_table_num() -> @lib.OHashtbl[String, @num.Num] {
 /// Formal_ineqs/arith/arith_num.hl:217
 fn step_36() -> Unit raise {
   let i39 = Ref::{ val: 0L }
-  let n40 = (maximum() - 1L)
+  let n40 = maximum() - 1L
   while true {
     if (i39.val <= n40) {
       ()
@@ -658,7 +658,7 @@ fn step_36() -> Unit raise {
     let i = i39.val
     let t41 = @num.num_of_int64(i)
     @lib.hashtbl_add(dest_table_num(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t41)
-    i39.val = (i39.val + 1L)
+    i39.val = i39.val + 1L
     ()
   }
   ()
@@ -953,7 +953,7 @@ pub fn suc_th(x67 : Int64) -> @kernel.Thm raise {
   let suc = if cflag {
     0L
   } else {
-    (i + 1L)
+    i + 1L
   }
   let lhs = @kernel.mk_comb(@misc_vars.suc_op_num(), @kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.n_var_num()))
   let t68 = if cflag {
@@ -1001,7 +1001,7 @@ pub fn th_suc_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:331
 fn step_50() -> Unit raise {
   let i70 = Ref::{ val: 0L }
-  let n71 = (maximum() - 1L)
+  let n71 = maximum() - 1L
   while true {
     if (i70.val <= n71) {
       ()
@@ -1011,7 +1011,7 @@ fn step_50() -> Unit raise {
     let i = i70.val
     let t72 = @lib.array_get(th_suc_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(th_suc_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t72)
-    i70.val = (i70.val + 1L)
+    i70.val = i70.val + 1L
     ()
   }
   ()
@@ -1020,7 +1020,7 @@ fn step_50() -> Unit raise {
 ///|
 /// SUC_MAX
 fn step_51() -> Unit raise {
-  suc_max_c.set(@lib.array_get(th_suc_array(), @lib.int64_to_int((maximum() - 1L))))
+  suc_max_c.set(@lib.array_get(th_suc_array(), @lib.int64_to_int(maximum() - 1L)))
 }
 
 ///|
@@ -1035,7 +1035,7 @@ pub fn suc_max() -> @kernel.Thm {
 ///|
 /// bit_max_name
 fn step_52() -> Unit raise {
-  bit_max_name_c.set(@lib.array_get(names_array(), @lib.int64_to_int((maximum() - 1L))))
+  bit_max_name_c.set(@lib.array_get(names_array(), @lib.int64_to_int(maximum() - 1L)))
 }
 
 ///|
@@ -1199,7 +1199,7 @@ pub fn th_eq0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:383
 fn step_59() -> Unit raise {
   let i85 = Ref::{ val: 0L }
-  let n86 = (maximum() - 1L)
+  let n86 = maximum() - 1L
   while true {
     if (i85.val <= n86) {
       ()
@@ -1209,7 +1209,7 @@ fn step_59() -> Unit raise {
     let i = i85.val
     let t87 = @lib.array_get(th_eq0_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(th_eq0_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t87)
-    i85.val = (i85.val + 1L)
+    i85.val = i85.val + 1L
     ()
   }
   ()
@@ -1328,9 +1328,9 @@ pub fn pre_b0_n0() -> @kernel.Thm {
 ///|
 /// PRE_B0_n1
 fn step_64() -> Unit raise {
-  let t116 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit(), @lib.array_get(def_array(), @lib.int64_to_int((maximum() - 1L)))])), @int.arith_tac)
+  let t116 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit(), @lib.array_get(def_array(), @lib.int64_to_int(maximum() - 1L))])), @int.arith_tac)
   let t113 = @term_syntax.parse_term("PRE((n : Num))")
-  let t114 = @kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int((maximum() - 1L))), t113)
+  let t114 = @kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(maximum() - 1L)), t113)
   let t112 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
   let t115 = @basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t112), t114)
   let t117 = (@bool.mk_imp(@term_syntax.parse_term("((n : Num) == 0) == false"), t115), t116)
@@ -1374,7 +1374,7 @@ pub fn pre_lemma() -> @kernel.Thm {
 /// `pre_th`
 pub fn pre_th(x121 : Int64) -> @kernel.Thm raise {
   let i = x121
-  let pre = (i - 1L)
+  let pre = i - 1L
   let pre_tm = @kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(pre)), @misc_vars.n_var_num())
   let suc_tm = @kernel.mk_comb(@misc_vars.suc_op_num(), pre_tm)
   let suc_th_1 = raw_suc_conv_hash(suc_tm)
@@ -1425,7 +1425,7 @@ pub fn th_pre_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:448
 fn step_68() -> Unit raise {
   let i123 = Ref::{ val: 0L }
-  let n124 = (maximum() - 1L)
+  let n124 = maximum() - 1L
   while true {
     if (i123.val <= n124) {
       ()
@@ -1435,7 +1435,7 @@ fn step_68() -> Unit raise {
     let i = i123.val
     let t125 = @lib.array_get(th_pre_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(th_pre_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t125)
-    i123.val = (i123.val + 1L)
+    i123.val = i123.val + 1L
     ()
   }
   ()
@@ -1612,7 +1612,7 @@ pub fn gt0_th(x139 : Int64) -> @kernel.Thm raise {
 /// Formal_ineqs/arith/arith_num.hl:509
 fn step_75() -> Unit raise {
   let i142 = Ref::{ val: 1L }
-  let n143 = (maximum() - 1L)
+  let n143 = maximum() - 1L
   while true {
     if (i142.val <= n143) {
       ()
@@ -1622,7 +1622,7 @@ fn step_75() -> Unit raise {
     let i = i142.val
     let t144 = gt0_th(i)
     @lib.hashtbl_add(gt0_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t144)
-    i142.val = (i142.val + 1L)
+    i142.val = i142.val + 1L
     ()
   }
   ()
@@ -1804,7 +1804,7 @@ pub fn gen_next_eq_thm(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// th_eq_table
 fn step_79() -> Unit raise {
-  th_eq_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_eq_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -1820,7 +1820,7 @@ pub fn th_eq_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:583
 fn step_80() -> Unit raise {
   let i206 = Ref::{ val: 0L }
-  let n207 = (maximum() - 1L)
+  let n207 = maximum() - 1L
   while true {
     if (i206.val <= n207) {
       ()
@@ -1844,7 +1844,7 @@ fn step_80() -> Unit raise {
       ()
     }
     let i214 = Ref::{ val: 1L }
-    let n215 = ((maximum() - i) - 1L)
+    let n215 = maximum() - i - 1L
     while true {
       if (i214.val <= n215) {
         ()
@@ -1853,7 +1853,7 @@ fn step_80() -> Unit raise {
       }
       let k = i214.val
       let x = k
-      let y = (i + k)
+      let y = i + k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
       let _ = {
@@ -1868,10 +1868,10 @@ fn step_80() -> Unit raise {
       } else {
         ()
       }
-      i214.val = (i214.val + 1L)
+      i214.val = i214.val + 1L
       ()
     }
-    i206.val = (i206.val + 1L)
+    i206.val = i206.val + 1L
     ()
   }
   ()
@@ -2107,7 +2107,7 @@ pub fn th_lt0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:677
 fn step_89() -> Unit raise {
   let i260 = Ref::{ val: 0L }
-  let n261 = (maximum() - 1L)
+  let n261 = maximum() - 1L
   while true {
     if (i260.val <= n261) {
       ()
@@ -2118,7 +2118,7 @@ fn step_89() -> Unit raise {
     let th = gen_0_lt_bi(i)
     let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(th_lt0_table(), name, th)
-    i260.val = (i260.val + 1L)
+    i260.val = i260.val + 1L
     ()
   }
   ()
@@ -2162,7 +2162,7 @@ pub fn gen_next_lt_thm(x266 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// th_lt_table
 fn step_90() -> Unit raise {
-  th_lt_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_lt_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -2178,7 +2178,7 @@ pub fn th_lt_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:709
 fn step_91() -> Unit raise {
   let i269 = Ref::{ val: 0L }
-  let n270 = (maximum() - 1L)
+  let n270 = maximum() - 1L
   while true {
     if (i269.val <= n270) {
       ()
@@ -2192,7 +2192,7 @@ fn step_91() -> Unit raise {
     let t271 = th.val
     let _ = @lib.hashtbl_add(th_lt_table(), (name_left + name_right), t271)
     let i272 = Ref::{ val: 1L }
-    let n273 = ((maximum() - i) - 1L)
+    let n273 = maximum() - i - 1L
     while true {
       if (i272.val <= n273) {
         ()
@@ -2201,7 +2201,7 @@ fn step_91() -> Unit raise {
       }
       let k = i272.val
       let x = k
-      let y = (i + k)
+      let y = i + k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
       {
@@ -2210,10 +2210,10 @@ fn step_91() -> Unit raise {
       }
       let t274 = th.val
       @lib.hashtbl_add(th_lt_table(), (name_left_1 + name_right_1), t274)
-      i272.val = (i272.val + 1L)
+      i272.val = i272.val + 1L
       ()
     }
-    i269.val = (i269.val + 1L)
+    i269.val = i269.val + 1L
     ()
   }
   ()
@@ -2223,7 +2223,7 @@ fn step_91() -> Unit raise {
 /// Formal_ineqs/arith/arith_num.hl:724
 fn step_92() -> Unit raise {
   let i275 = Ref::{ val: 1L }
-  let n276 = (maximum() - 1L)
+  let n276 = maximum() - 1L
   while true {
     if (i275.val <= n276) {
       ()
@@ -2237,7 +2237,7 @@ fn step_92() -> Unit raise {
     let t277 = th.val
     let _ = @lib.hashtbl_add(th_lt_table(), (name_left + name_right), t277)
     let i278 = Ref::{ val: 1L }
-    let n279 = ((maximum() - i) - 1L)
+    let n279 = maximum() - i - 1L
     while true {
       if (i278.val <= n279) {
         ()
@@ -2245,7 +2245,7 @@ fn step_92() -> Unit raise {
         break
       }
       let k = i278.val
-      let x = (i + k)
+      let x = i + k
       let y = k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
@@ -2255,10 +2255,10 @@ fn step_92() -> Unit raise {
       }
       let t280 = th.val
       @lib.hashtbl_add(th_lt_table(), (name_left_1 + name_right_1), t280)
-      i278.val = (i278.val + 1L)
+      i278.val = i278.val + 1L
       ()
     }
-    i275.val = (i275.val + 1L)
+    i275.val = i275.val + 1L
     ()
   }
   ()
@@ -2306,7 +2306,7 @@ pub fn th_le0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:751
 fn step_94() -> Unit raise {
   let i290 = Ref::{ val: 0L }
-  let n291 = (maximum() - 1L)
+  let n291 = maximum() - 1L
   while true {
     if (i290.val <= n291) {
       ()
@@ -2317,7 +2317,7 @@ fn step_94() -> Unit raise {
     let th = gen_bi_le_0(i)
     let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(th_le0_table(), name, th)
-    i290.val = (i290.val + 1L)
+    i290.val = i290.val + 1L
     ()
   }
   ()
@@ -2361,7 +2361,7 @@ pub fn gen_next_le_thm(x296 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// th_le_table
 fn step_95() -> Unit raise {
-  th_le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -2377,7 +2377,7 @@ pub fn th_le_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:783
 fn step_96() -> Unit raise {
   let i299 = Ref::{ val: 0L }
-  let n300 = (maximum() - 1L)
+  let n300 = maximum() - 1L
   while true {
     if (i299.val <= n300) {
       ()
@@ -2391,7 +2391,7 @@ fn step_96() -> Unit raise {
     let t301 = th.val
     let _ = @lib.hashtbl_add(th_le_table(), (name_left + name_right), t301)
     let i302 = Ref::{ val: 1L }
-    let n303 = ((maximum() - i) - 1L)
+    let n303 = maximum() - i - 1L
     while true {
       if (i302.val <= n303) {
         ()
@@ -2400,7 +2400,7 @@ fn step_96() -> Unit raise {
       }
       let k = i302.val
       let x = k
-      let y = (i + k)
+      let y = i + k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
       {
@@ -2409,10 +2409,10 @@ fn step_96() -> Unit raise {
       }
       let t304 = th.val
       @lib.hashtbl_add(th_le_table(), (name_left_1 + name_right_1), t304)
-      i302.val = (i302.val + 1L)
+      i302.val = i302.val + 1L
       ()
     }
-    i299.val = (i299.val + 1L)
+    i299.val = i299.val + 1L
     ()
   }
   ()
@@ -2422,7 +2422,7 @@ fn step_96() -> Unit raise {
 /// Formal_ineqs/arith/arith_num.hl:798
 fn step_97() -> Unit raise {
   let i305 = Ref::{ val: 1L }
-  let n306 = (maximum() - 1L)
+  let n306 = maximum() - 1L
   while true {
     if (i305.val <= n306) {
       ()
@@ -2436,7 +2436,7 @@ fn step_97() -> Unit raise {
     let t307 = th.val
     let _ = @lib.hashtbl_add(th_le_table(), (name_left + name_right), t307)
     let i308 = Ref::{ val: 1L }
-    let n309 = ((maximum() - i) - 1L)
+    let n309 = maximum() - i - 1L
     while true {
       if (i308.val <= n309) {
         ()
@@ -2444,7 +2444,7 @@ fn step_97() -> Unit raise {
         break
       }
       let k = i308.val
-      let x = (i + k)
+      let x = i + k
       let y = k
       let name_left_1 = @lib.array_get(names_array(), @lib.int64_to_int(x))
       let name_right_1 = @lib.array_get(names_array(), @lib.int64_to_int(y))
@@ -2454,10 +2454,10 @@ fn step_97() -> Unit raise {
       }
       let t310 = th.val
       @lib.hashtbl_add(th_le_table(), (name_left_1 + name_right_1), t310)
-      i308.val = (i308.val + 1L)
+      i308.val = i308.val + 1L
       ()
     }
-    i305.val = (i305.val + 1L)
+    i305.val = i305.val + 1L
     ()
   }
   ()
@@ -2719,7 +2719,7 @@ pub fn th_add_right_next(x346 : @kernel.Thm) -> @kernel.Thm raise {
 /// th_add_array
 fn step_104() -> Unit raise {
   let t347 = @kernel.refl(@misc_vars.zero_const())
-  th_add_array_c.set(@lib.array_make((maximum() * maximum()), t347))
+  th_add_array_c.set(@lib.array_make(maximum() * maximum(), t347))
 }
 
 ///|
@@ -2735,7 +2735,7 @@ pub fn th_add_array() -> FixedArray[@kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:935
 fn step_105() -> Unit raise {
   let i348 = Ref::{ val: 0L }
-  let n349 = (maximum() - 1L)
+  let n349 = maximum() - 1L
   while true {
     if (i348.val <= n349) {
       ()
@@ -2749,9 +2749,9 @@ fn step_105() -> Unit raise {
       let t350 = @lib.array_get(th_add_array(), @lib.int64_to_int(i))
       @kernel.inst_rule(@list.List([(@misc_vars.n_var_num(), @misc_vars.m_var_num()), (@misc_vars.m_var_num(), @misc_vars.n_var_num())]), @simp.once_rewrite_rule(@list.List([@arith.add_ac()]))(t350))
     }
-    let _ = @lib.array_set(th_add_array(), @lib.int64_to_int((i * maximum())), th0)
+    let _ = @lib.array_set(th_add_array(), @lib.int64_to_int(i * maximum()), th0)
     let i351 = Ref::{ val: 1L }
-    let n352 = (maximum() - 1L)
+    let n352 = maximum() - 1L
     while true {
       if (i351.val <= n352) {
         ()
@@ -2759,12 +2759,12 @@ fn step_105() -> Unit raise {
         break
       }
       let j = i351.val
-      let t353 = th_add_right_next(@lib.array_get(th_add_array(), @lib.int64_to_int((((i * maximum()) + j) - 1L))))
-      @lib.array_set(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)), t353)
-      i351.val = (i351.val + 1L)
+      let t353 = th_add_right_next(@lib.array_get(th_add_array(), @lib.int64_to_int(i * maximum() + j - 1L)))
+      @lib.array_set(th_add_array(), @lib.int64_to_int(i * maximum() + j), t353)
+      i351.val = i351.val + 1L
       ()
     }
-    i348.val = (i348.val + 1L)
+    i348.val = i348.val + 1L
     ()
   }
   ()
@@ -2775,7 +2775,7 @@ fn step_105() -> Unit raise {
 pub fn th_cadd(x354 : Int64, x355 : Int64) -> @kernel.Thm raise {
   let i = x354
   let j = x355
-  let add_th = @lib.array_get(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)))
+  let add_th = @lib.array_get(th_add_array(), @lib.int64_to_int(i * maximum() + j))
   let th0 = @equal.ap_term(@misc_vars.suc_op_num(), add_th)
   let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
   let (ltm_1, rtm_1) = @kernel.dest_comb(rtm)
@@ -2788,7 +2788,7 @@ pub fn th_cadd(x354 : Int64, x355 : Int64) -> @kernel.Thm raise {
 /// th_cadd_array
 fn step_106() -> Unit raise {
   let t356 = @kernel.refl(@misc_vars.zero_const())
-  th_cadd_array_c.set(@lib.array_make((maximum() * maximum()), t356))
+  th_cadd_array_c.set(@lib.array_make(maximum() * maximum(), t356))
 }
 
 ///|
@@ -2804,7 +2804,7 @@ pub fn th_cadd_array() -> FixedArray[@kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:961
 fn step_107() -> Unit raise {
   let i357 = Ref::{ val: 0L }
-  let n358 = (maximum() - 1L)
+  let n358 = maximum() - 1L
   while true {
     if (i357.val <= n358) {
       ()
@@ -2813,7 +2813,7 @@ fn step_107() -> Unit raise {
     }
     let i = i357.val
     let i359 = Ref::{ val: 0L }
-    let n360 = (maximum() - 1L)
+    let n360 = maximum() - 1L
     while true {
       if (i359.val <= n360) {
         ()
@@ -2822,11 +2822,11 @@ fn step_107() -> Unit raise {
       }
       let j = i359.val
       let t361 = th_cadd(i, j)
-      @lib.array_set(th_cadd_array(), @lib.int64_to_int(((i * maximum()) + j)), t361)
-      i359.val = (i359.val + 1L)
+      @lib.array_set(th_cadd_array(), @lib.int64_to_int(i * maximum() + j), t361)
+      i359.val = i359.val + 1L
       ()
     }
-    i357.val = (i357.val + 1L)
+    i357.val = i357.val + 1L
     ()
   }
   ()
@@ -2835,7 +2835,7 @@ fn step_107() -> Unit raise {
 ///|
 /// th_add_table
 fn step_108() -> Unit raise {
-  th_add_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_add_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -2851,7 +2851,7 @@ pub fn th_add_table() -> @lib.OHashtbl[String, (@kernel.Thm, Bool)] {
 /// Formal_ineqs/arith/arith_num.hl:969
 fn step_109() -> Unit raise {
   let i362 = Ref::{ val: 0L }
-  let n363 = (maximum() - 1L)
+  let n363 = maximum() - 1L
   while true {
     if (i362.val <= n363) {
       ()
@@ -2860,7 +2860,7 @@ fn step_109() -> Unit raise {
     }
     let i = i362.val
     let i364 = Ref::{ val: 0L }
-    let n365 = (maximum() - 1L)
+    let n365 = maximum() - 1L
     while true {
       if (i364.val <= n365) {
         ()
@@ -2870,13 +2870,13 @@ fn step_109() -> Unit raise {
       let j = i364.val
       let t366 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t366)
-      let th = @lib.array_get(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)))
+      let th = @lib.array_get(th_add_array(), @lib.int64_to_int(i * maximum() + j))
       let cflag = ((i + j) >= maximum())
       @lib.hashtbl_add(th_add_table(), name, (th, cflag))
-      i364.val = (i364.val + 1L)
+      i364.val = i364.val + 1L
       ()
     }
-    i362.val = (i362.val + 1L)
+    i362.val = i362.val + 1L
     ()
   }
   ()
@@ -2885,7 +2885,7 @@ fn step_109() -> Unit raise {
 ///|
 /// th_cadd_table
 fn step_110() -> Unit raise {
-  th_cadd_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_cadd_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -2901,7 +2901,7 @@ pub fn th_cadd_table() -> @lib.OHashtbl[String, (@kernel.Thm, Bool)] {
 /// Formal_ineqs/arith/arith_num.hl:980
 fn step_111() -> Unit raise {
   let i367 = Ref::{ val: 0L }
-  let n368 = (maximum() - 1L)
+  let n368 = maximum() - 1L
   while true {
     if (i367.val <= n368) {
       ()
@@ -2910,7 +2910,7 @@ fn step_111() -> Unit raise {
     }
     let i = i367.val
     let i369 = Ref::{ val: 0L }
-    let n370 = (maximum() - 1L)
+    let n370 = maximum() - 1L
     while true {
       if (i369.val <= n370) {
         ()
@@ -2920,13 +2920,13 @@ fn step_111() -> Unit raise {
       let j = i369.val
       let t371 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t371)
-      let th = @lib.array_get(th_cadd_array(), @lib.int64_to_int(((i * maximum()) + j)))
-      let cflag = (((i + j) + 1L) >= maximum())
+      let th = @lib.array_get(th_cadd_array(), @lib.int64_to_int(i * maximum() + j))
+      let cflag = ((i + j + 1L) >= maximum())
       @lib.hashtbl_add(th_cadd_table(), name, (th, cflag))
-      i369.val = (i369.val + 1L)
+      i369.val = i369.val + 1L
       ()
     }
-    i367.val = (i367.val + 1L)
+    i367.val = i367.val + 1L
     ()
   }
   ()
@@ -3284,7 +3284,7 @@ pub fn mul_th_next_right(x407 : @kernel.Thm) -> @kernel.Thm raise {
 /// mul_array
 fn step_123() -> Unit raise {
   let t408 = @kernel.refl(@misc_vars.zero_const())
-  mul_array_c.set(@lib.array_make((maximum() * maximum()), t408))
+  mul_array_c.set(@lib.array_make(maximum() * maximum(), t408))
 }
 
 ///|
@@ -3300,7 +3300,7 @@ pub fn mul_array() -> FixedArray[@kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:1133
 fn step_124() -> Unit raise {
   let i409 = Ref::{ val: 1L }
-  let n410 = (maximum() - 1L)
+  let n410 = maximum() - 1L
   while true {
     if (i409.val <= n410) {
       ()
@@ -3309,9 +3309,9 @@ fn step_124() -> Unit raise {
     }
     let i = i409.val
     let th1 = @kernel.inst_rule(@list.List([(@kernel.mk_comb(@lib.array_get(const_array(), @lib.int64_to_int(i)), @misc_vars.zero_const()), @misc_vars.n_var_num())]), mul_n_1())
-    let _ = @lib.array_set(mul_array(), @lib.int64_to_int(((i * maximum()) + 1L)), th1)
+    let _ = @lib.array_set(mul_array(), @lib.int64_to_int(i * maximum() + 1L), th1)
     let i411 = Ref::{ val: 2L }
-    let n412 = (maximum() - 1L)
+    let n412 = maximum() - 1L
     while true {
       if (i411.val <= n412) {
         ()
@@ -3319,12 +3319,12 @@ fn step_124() -> Unit raise {
         break
       }
       let j = i411.val
-      let t413 = mul_th_next_right(@lib.array_get(mul_array(), @lib.int64_to_int((((i * maximum()) + j) - 1L))))
-      @lib.array_set(mul_array(), @lib.int64_to_int(((i * maximum()) + j)), t413)
-      i411.val = (i411.val + 1L)
+      let t413 = mul_th_next_right(@lib.array_get(mul_array(), @lib.int64_to_int(i * maximum() + j - 1L)))
+      @lib.array_set(mul_array(), @lib.int64_to_int(i * maximum() + j), t413)
+      i411.val = i411.val + 1L
       ()
     }
-    i409.val = (i409.val + 1L)
+    i409.val = i409.val + 1L
     ()
   }
   ()
@@ -3333,7 +3333,7 @@ fn step_124() -> Unit raise {
 ///|
 /// mul_table
 fn step_125() -> Unit raise {
-  mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -3349,7 +3349,7 @@ pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:1143
 fn step_126() -> Unit raise {
   let i414 = Ref::{ val: 1L }
-  let n415 = (maximum() - 1L)
+  let n415 = maximum() - 1L
   while true {
     if (i414.val <= n415) {
       ()
@@ -3358,7 +3358,7 @@ fn step_126() -> Unit raise {
     }
     let i = i414.val
     let i416 = Ref::{ val: 1L }
-    let n417 = (maximum() - 1L)
+    let n417 = maximum() - 1L
     while true {
       if (i416.val <= n417) {
         ()
@@ -3366,13 +3366,13 @@ fn step_126() -> Unit raise {
         break
       }
       let j = i416.val
-      let t419 = @lib.array_get(mul_array(), @lib.int64_to_int(((i * maximum()) + j)))
+      let t419 = @lib.array_get(mul_array(), @lib.int64_to_int(i * maximum() + j))
       let t418 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       @lib.hashtbl_add(mul_table(), (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t418), t419)
-      i416.val = (i416.val + 1L)
+      i416.val = i416.val + 1L
       ()
     }
-    i414.val = (i414.val + 1L)
+    i414.val = i414.val + 1L
     ()
   }
   ()
@@ -3446,7 +3446,7 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
   let def_j = @lib.array_get(def_thm_array(), @lib.int64_to_int(j))
   let th0 = @kernel.mk_comb_rule(@equal.ap_term(@misc_vars.mul_op_num(), def_i), def_j)
   let th1 = @kernel.trans(th0, @kernel.inst_rule(@list.List([(bi0, @misc_vars.t_var_num()), (bj0, @misc_vars.r_var_num())]), prod_lemma()))
-  let mul_th = @lib.array_get(mul_array(), @lib.int64_to_int(((i * maximum()) + j)))
+  let mul_th = @lib.array_get(mul_array(), @lib.int64_to_int(i * maximum() + j))
   let (larg, rarg) = dest_op(@kernel.rand(@kernel.concl(th1)))
   let th2 = @kernel.trans(th1, @equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), mul_th), rarg))
   let larg_1 = @kernel.rand(@kernel.concl(mul_th))
@@ -3475,7 +3475,7 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_mul_table
 fn step_129() -> Unit raise {
-  gen_mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  gen_mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -3491,7 +3491,7 @@ pub fn gen_mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_num.hl:1209
 fn step_130() -> Unit raise {
   let i434 = Ref::{ val: 1L }
-  let n435 = (maximum() - 1L)
+  let n435 = maximum() - 1L
   while true {
     if (i434.val <= n435) {
       ()
@@ -3500,7 +3500,7 @@ fn step_130() -> Unit raise {
     }
     let i = i434.val
     let i436 = Ref::{ val: 1L }
-    let n437 = (maximum() - 1L)
+    let n437 = maximum() - 1L
     while true {
       if (i436.val <= n437) {
         ()
@@ -3511,10 +3511,10 @@ fn step_130() -> Unit raise {
       let t438 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t438)
       @lib.hashtbl_add(gen_mul_table(), name, gen_mul_thm(i, j))
-      i436.val = (i436.val + 1L)
+      i436.val = i436.val + 1L
       ()
     }
-    i434.val = (i434.val + 1L)
+    i434.val = i434.val + 1L
     ()
   }
   ()
@@ -3584,7 +3584,7 @@ pub fn mul1_left_th(x442 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// mul1_right_th_table
 fn step_132() -> Unit raise {
-  mul1_right_th_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  mul1_right_th_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -3599,7 +3599,7 @@ pub fn mul1_right_th_table() -> @lib.OHashtbl[String, (Bool, @kernel.Thm)] {
 ///|
 /// mul1_left_th_table
 fn step_133() -> Unit raise {
-  mul1_left_th_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  mul1_left_th_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum() * maximum())))
 }
 
 ///|
@@ -3615,7 +3615,7 @@ pub fn mul1_left_th_table() -> @lib.OHashtbl[String, (Bool, @kernel.Thm)] {
 /// Formal_ineqs/arith/arith_num.hl:1259
 fn step_134() -> Unit raise {
   let i443 = Ref::{ val: 1L }
-  let n444 = (maximum() - 1L)
+  let n444 = maximum() - 1L
   while true {
     if (i443.val <= n444) {
       ()
@@ -3624,7 +3624,7 @@ fn step_134() -> Unit raise {
     }
     let i = i443.val
     let i445 = Ref::{ val: 1L }
-    let n446 = (maximum() - 1L)
+    let n446 = maximum() - 1L
     while true {
       if (i445.val <= n446) {
         ()
@@ -3640,10 +3640,10 @@ fn step_134() -> Unit raise {
       let add_flag = ((i * j) >= maximum())
       let _ = @lib.hashtbl_add(mul1_right_th_table(), name_right, (add_flag, th))
       @lib.hashtbl_add(mul1_left_th_table(), name_left, (add_flag, mul1_left_th(th)))
-      i445.val = (i445.val + 1L)
+      i445.val = i445.val + 1L
       ()
     }
-    i443.val = (i443.val + 1L)
+    i443.val = i443.val + 1L
     ()
   }
   ()
@@ -4170,7 +4170,7 @@ fn step_151() -> Unit raise {
 /// Formal_ineqs/arith/arith_num.hl:1493
 fn step_152() -> Unit raise {
   let i497 = Ref::{ val: 1L }
-  let n498 = (maximum() - 1L)
+  let n498 = maximum() - 1L
   while true {
     if (i497.val <= n498) {
       ()
@@ -4178,9 +4178,9 @@ fn step_152() -> Unit raise {
       break
     }
     let i = i497.val
-    let th0 = next_even_th(@lib.hashtbl_find(even_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))))
+    let th0 = next_even_th(@lib.hashtbl_find(even_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int(i - 1L))))
     @lib.hashtbl_add(even_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
-    i497.val = (i497.val + 1L)
+    i497.val = i497.val + 1L
     ()
   }
   ()
@@ -4211,7 +4211,7 @@ fn step_154() -> Unit raise {
 /// Formal_ineqs/arith/arith_num.hl:1501
 fn step_155() -> Unit raise {
   let i499 = Ref::{ val: 1L }
-  let n500 = (maximum() - 1L)
+  let n500 = maximum() - 1L
   while true {
     if (i499.val <= n500) {
       ()
@@ -4219,9 +4219,9 @@ fn step_155() -> Unit raise {
       break
     }
     let i = i499.val
-    let th0 = next_odd_th(@lib.hashtbl_find(odd_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))))
+    let th0 = next_odd_th(@lib.hashtbl_find(odd_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int(i - 1L))))
     @lib.hashtbl_add(odd_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
-    i499.val = (i499.val + 1L)
+    i499.val = i499.val + 1L
     ()
   }
   ()

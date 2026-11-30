@@ -64,12 +64,12 @@ pub fn exp_neg_tables(x6 : Int64, x7 : Int64) -> ((@list.List[@informal_interval
   let n = x7
   let t1 = @lib.map(fn(x8 : Int64) -> @num.Num raise {
     let i = x8
-    fact(@num.num_of_int64((2L * i)))
+    fact(@num.num_of_int64(2L * i))
   }, @lib.range(0L, @lib.div_int64(n, 2L)))
   let t2 = @lib.map(fn(x9 : Int64) -> @num.Num raise {
     let i_1 = x9
-    fact(@num.num_of_int64(((2L * i_1) + 1L)))
-  }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
+    fact(@num.num_of_int64(2L * i_1 + 1L))
+  }, @lib.range(0L, @lib.div_int64(n + 1L, 2L) - 1L))
   let f : (@num.Num) -> @informal_interval.Interval raise = fn(x10 : @num.Num) -> @informal_interval.Interval raise {
     let n_1 = x10
     @informal_interval.inv_interval(pp, @informal_interval.mk_num_interval(n_1))
@@ -86,7 +86,7 @@ pub fn x_pow_over_fact(x12 : Double, x13 : Int64) -> Double raise {
   if (k <= 0L) {
     1.0
   } else {
-    let t14 = x_pow_over_fact(x, (k - 1L))
+    let t14 = x_pow_over_fact(x, k - 1L)
     ((x / Int64::to_double(k)) * t14)
   }
 }
@@ -97,7 +97,7 @@ pub fn n_of_p_exp(x15 : Double, x16 : Int64, x17 : (Int64) -> Bool raise) -> Int
   let x = x15
   let pp = x16
   let cond = x17
-  let t18 = Int64::to_double(((-(pp)) - 1L))
+  let t18 = Int64::to_double(-pp - 1L)
   let t = @lib.float_pow(Int64::to_double(@informal_nat.arith_base()), t18)
   fn try_i(x19 : Int64) -> Int64 raise {
     let i = x19
@@ -111,10 +111,10 @@ pub fn n_of_p_exp(x15 : Double, x16 : Int64, x17 : (Int64) -> Bool raise) -> Int
       if (@lib.compare(r, t) <= 0) {
         i
       } else {
-        try_i((i + 1L))
+        try_i(i + 1L)
       }
     } else {
-      try_i((i + 1L))
+      try_i(i + 1L)
     }
   }
   try_i(0L)
@@ -128,7 +128,7 @@ pub fn mk_exp_pos_lower(x20 : Int64) -> @list.List[@informal_interval.Interval] 
     let i = x21
     true
   })
-  exp_pos_tables((pp + 1L), n)
+  exp_pos_tables(pp + 1L, n)
 }
 
 ///|
@@ -139,7 +139,7 @@ pub fn mk_exp_neg_lower(x22 : Int64) -> ((@list.List[@informal_interval.Interval
     let i = x23
     ((i & 1L) == 1L)
   })
-  exp_neg_tables((pp + 1L), n)
+  exp_neg_tables(pp + 1L, n)
 }
 
 ///|
@@ -150,7 +150,7 @@ pub fn mk_exp_neg_upper(x24 : Int64) -> ((@list.List[@informal_interval.Interval
     let i = x25
     ((i & 1L) == 0L)
   })
-  exp_neg_tables((pp + 1L), n)
+  exp_neg_tables(pp + 1L, n)
 }
 
 ///|
@@ -162,7 +162,7 @@ fn step_3() -> Unit raise {
     fn(x27 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x27
       let cs1 = @lib.array_get(table, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       if !@informal_float.ge0_float(x.0, x.1, x.2) {
         raise Failure("Informal.exp_pos_low_raw: x < 0")
       } else {
@@ -191,7 +191,7 @@ fn step_4() -> Unit raise {
     fn(x29 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x29
       let (cs1, cs2) = @lib.array_get(table, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       let x2_high = @informal_poly.eval_pow2_high(pp_1, x)
       let x2_low = @informal_poly.eval_pow2_low(pp_1, x)
       let a = @informal_poly.eval_low_poly_f_pos_pos(pp_1)(cs1)(x2_low)
@@ -225,7 +225,7 @@ fn step_5() -> Unit raise {
     fn(x31 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x31
       let (cs1, cs2) = @lib.array_get(table, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       let x2_high = @informal_poly.eval_pow2_high(pp_1, x)
       let x2_low = @informal_poly.eval_pow2_low(pp_1, x)
       let a = @informal_poly.eval_high_poly_f_pos_pos(pp_1)(cs1)(x2_high)
@@ -287,7 +287,7 @@ pub fn reduce_float(x38 : @informal_float.Ifloat) -> ((Bool, Int64)) raise {
   if (@lib.compare(f, exp_max_x()) <= 0) {
     (false, 0L)
   } else {
-    let k = ((Double::to_int64(Double::floor((f / exp_max_x())))) + 1L)
+    let k = Double::to_int64(Double::floor((f / exp_max_x()))) + 1L
     (true, k)
   }
 }
@@ -302,8 +302,8 @@ pub fn exp_float_hi(x39 : Int64, x40 : @informal_float.Ifloat) -> @informal_floa
     exp_high_raw(pp, x)
   } else {
     let t = @informal_float.mk_float(k, 0L)
-    let y = @informal_float.div_float_hi((pp + 1L), x, t)
-    let hi = exp_high_raw((pp + 1L), y)
+    let y = @informal_float.div_float_hi(pp + 1L, x, t)
+    let hi = exp_high_raw(pp + 1L, y)
     @informal_float.pow_float_hi(pp, k, hi)
   }
 }
@@ -318,8 +318,8 @@ pub fn exp_float_lo(x41 : Int64, x42 : @informal_float.Ifloat) -> @informal_floa
     exp_low_raw(pp, x)
   } else {
     let t = @informal_float.mk_float(k, 0L)
-    let y = @informal_float.div_float_lo((pp + 1L), x, t)
-    let lo = exp_low_raw((pp + 1L), y)
+    let y = @informal_float.div_float_lo(pp + 1L, x, t)
+    let lo = exp_low_raw(pp + 1L, y)
     if @informal_float.ge0_float(lo.0, lo.1, lo.2) {
       @informal_float.pow_float_lo(pp, k, lo)
     } else {

@@ -27,7 +27,7 @@ fn step_2() -> Unit raise {
       if !@lib.mem(label, avoid_1) {
         label
       } else {
-        mk_one_label((i + 1L), avoid_1)
+        mk_one_label(i + 1L, avoid_1)
       }
     }
     mk_one_label(0L, avoid)
@@ -36,7 +36,7 @@ fn step_2() -> Unit raise {
     let (asl_1, w) = x11
     let aslp = Ref::{ val: asl_1 }
     let i12 = Ref::{ val: 0L }
-    let n13 = (Int::to_int64(@lib.length(asl_1)) - 1L)
+    let n13 = Int::to_int64(@lib.length(asl_1)) - 1L
     while true {
       if (i12.val <= n13) {
         ()
@@ -48,7 +48,7 @@ fn step_2() -> Unit raise {
         aslp.val = ((x4, x5) => update_label_l(mk_label, x4, x5))(i_2, aslp.val)
         ()
       }
-      i12.val = (i12.val + 1L)
+      i12.val = i12.val + 1L
       ()
     }
     @tactics.all_tac((aslp.val, w))
@@ -74,7 +74,7 @@ fn[TB] f_at_i_l(x6 : (TB) -> TB raise, x7 : Int64, x8 : @list.List[TB]) -> @list
       if (j == 0L) {
         b.prepend(f(a))
       } else {
-        f_at_i_l(f, (j - 1L), b).prepend(a)
+        f_at_i_l(f, j - 1L, b).prepend(a)
       }
     }
   }
@@ -395,7 +395,7 @@ pub fn repeat_n_conv(x65 : Int64, x66 : (@kernel.Term) -> @kernel.Thm raise) -> 
   if (n == 0L) {
     @equal.all_conv
   } else {
-    @equal.thenc(conv, repeat_n_conv((n - 1L), conv))
+    @equal.thenc(conv, repeat_n_conv(n - 1L, conv))
   }
 }
 
@@ -407,7 +407,7 @@ pub fn repeat_n(x68 : Int64, x69 : ((@list.List[(String, @kernel.Thm)], @kernel.
   if (n == 0L) {
     @tactics.all_tac
   } else {
-    @tactics.then_tac(tac, repeat_n((n - 1L), tac))
+    @tactics.then_tac(tac, repeat_n(n - 1L, tac))
   }
 }
 

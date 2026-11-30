@@ -1929,8 +1929,8 @@ pub fn range(x512 : Int64, x513 : Int64) -> @list.List[Int64] raise {
   let i = x512
   let n = x513
   if (n > 0L) {
-    let t514 = (n - 1L)
-    range((i + 1L), t514).prepend(i)
+    let t514 = n - 1L
+    range(i + 1L, t514).prepend(i)
   } else {
     @list.List([])
   }
@@ -2613,7 +2613,7 @@ pub fn label_of_hash(x716 : (@list.List[(String, @kernel.Thm)], @kernel.Term), x
     fn(x719 : (String, @kernel.Thm)) -> Int64 raise {
       let (s, tm) = x719
       if (h_1 == @tactics_fix.hash_of_term(@kernel.concl(tm))) {
-        let s1 = @lib.string_sub(s, 2, @lib.int64_to_int((Int::to_int64(@lib.string_length(s)) - 2L)))
+        let s1 = @lib.string_sub(s, 2, @lib.int64_to_int(Int::to_int64(@lib.string_length(s)) - 2L))
         @lib.int64_of_string(s1)
       } else {
         raise Failure("label_of_hash")

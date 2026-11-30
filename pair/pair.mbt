@@ -1547,7 +1547,7 @@ fn step_34() -> Unit raise {
         )
         let th5 = @equal.conv_rule(
           @lib.funpow(
-            @lib.int64_to_int((Int::to_int64(@lib.length(avs_1)) + 1L)),
+            @lib.int64_to_int(Int::to_int64(@lib.length(avs_1)) + 1L),
             fn(
               x141 : (@kernel.Term) -> @kernel.Thm raise,
             ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {

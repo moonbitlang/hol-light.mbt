@@ -58,7 +58,7 @@ fn step_1() -> Unit raise {
   }, fn(x4 : Unit) -> Unit raise {
     let _ = x4
     {
-      error_count.val = (error_count.val + 1L)
+      error_count.val = error_count.val + 1L
       ()
     }
   })
@@ -110,7 +110,7 @@ fn step_2() -> Unit raise {
   }, fn(x7 : Unit) -> Unit raise {
     let _ = x7
     {
-      corner_count.val = (corner_count.val + 1L)
+      corner_count.val = corner_count.val + 1L
       ()
     }
   })

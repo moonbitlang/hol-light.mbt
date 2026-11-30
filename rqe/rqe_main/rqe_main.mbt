@@ -43,9 +43,9 @@ fn[TB : Eq + @lib.OCompare + @lib.OHash] get_repeats_l(x10 : @list.List[TB], x11
     Empty => @list.List([])
     More(h, tail=t) => {
       if @lib.mem(h, seen) {
-        get_repeats_l(t, seen, (ind + 1L)).prepend(ind)
+        get_repeats_l(t, seen, ind + 1L).prepend(ind)
       } else {
-        get_repeats_l(t, seen.prepend(h), (ind + 1L))
+        get_repeats_l(t, seen.prepend(h), ind + 1L)
       }
     }
   }
@@ -61,8 +61,8 @@ pub fn subtract_index(x13 : @list.List[Int64]) -> @list.List[Int64] raise {
     match l_1 {
       Empty => @list.List([])
       More(h, tail=t) => {
-        let t16 = subtract_index_1(t, (ind + 1L))
-        t16.prepend((h - ind))
+        let t16 = subtract_index_1(t, ind + 1L)
+        t16.prepend(h - ind)
       }
     }
   }

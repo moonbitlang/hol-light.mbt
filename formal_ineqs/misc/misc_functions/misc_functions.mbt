@@ -71,7 +71,7 @@ pub fn[TA, TB] test_(x10 : Int64, x11 : (TB) -> TA raise, x12 : TB) -> ((TA, Dou
   }
   let result = f(arg)
   let i13 = Ref::{ val: 1L }
-  let n14 = (n - 1L)
+  let n14 = n - 1L
   while true {
     if (i13.val <= n14) {
       ()
@@ -80,7 +80,7 @@ pub fn[TA, TB] test_(x10 : Int64, x11 : (TB) -> TA raise, x12 : TB) -> ((TA, Dou
     }
     let i = i13.val
     let _ = f(arg)
-    i13.val = (i13.val + 1L)
+    i13.val = i13.val + 1L
     ()
   }
   (result, (({
@@ -115,7 +115,7 @@ pub fn[TA] gen_pow(x17 : (TA) -> ((TA) -> TA raise) raise, x18 : TA) -> ((Int64)
         x
       } else {
         if ((n & 1L) == 1L) {
-          let t22 = pow((n - 1L), x)
+          let t22 = pow(n - 1L, x)
           op_star(x)(t22)
         } else {
           let t = pow(@lib.lsr_int64(n, 1L), x)

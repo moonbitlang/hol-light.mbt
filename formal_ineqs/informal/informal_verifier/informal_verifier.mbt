@@ -130,7 +130,7 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
   let eval0 : (Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise = @informal_taylor.mk_eval_function(pp0, f)
   let eval1 = @lib.map(fn(x40 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
     let i = x40
-    let t46 = (i - 1L)
+    let t46 = i - 1L
     @informal_taylor.mk_eval_function(pp0, (fn(x43 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.rand((fn(x42 : @kernel.Thm) -> @kernel.Term raise {
         @kernel.concl(x42)
@@ -143,8 +143,8 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
     let i_1 = x47
     @lib.map(fn(x48 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
       let j = x48
-      let t50 = @lib.int64_to_int((j - 1L))
-      let d2 = @lib.list_nth(@lib.list_nth(partials2, @lib.int64_to_int((i_1 - 1L))), t50)
+      let t50 = @lib.int64_to_int(j - 1L)
+      let d2 = @lib.list_nth(@lib.list_nth(partials2, @lib.int64_to_int(i_1 - 1L)), t50)
       @informal_taylor.mk_eval_function(pp0, @kernel.rand((fn(x51 : @kernel.Thm) -> @kernel.Term raise {
         @kernel.concl(x51)
       })(d2)))
@@ -152,13 +152,13 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
   }, @lib.range(1L, n))
   VerificationFuns::{ taylor: taylor, f: eval0, df: fn(x52 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
     let i_2 = x52
-    @lib.list_nth(eval1, @lib.int64_to_int((i_2 - 1L)))
+    @lib.list_nth(eval1, @lib.int64_to_int(i_2 - 1L))
   }, ddf: fn(x54 : Int64) -> ((Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise) raise {
     let i_3 = x54
     fn(x55 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
       let j_1 = x55
-      let t57 = @lib.int64_to_int((i_3 - 1L))
-      @lib.list_nth(@lib.list_nth(eval2, @lib.int64_to_int((j_1 - 1L))), t57)
+      let t57 = @lib.int64_to_int(i_3 - 1L)
+      @lib.list_nth(@lib.list_nth(eval2, @lib.int64_to_int(j_1 - 1L)), t57)
     }
   } }
 }
@@ -170,14 +170,14 @@ pub fn split_domain(x58 : Int64, x59 : Int64, x60 : @informal_taylor.MCellDomain
   let j = x59
   let domain = x60
   let n = Int::to_int64(@lib.length(domain.w))
-  let t61 = @lib.int64_to_int((j - 1L))
+  let t61 = @lib.int64_to_int(j - 1L)
   let t = @lib.list_nth(domain.y, t61)
   let vv = @lib.map(fn(x62 : Int64) -> @informal_float.Ifloat raise {
     let i = x62
     if (i == j) {
       t
     } else {
-      let t63 = @lib.int64_to_int((i - 1L))
+      let t63 = @lib.int64_to_int(i - 1L)
       @lib.list_nth(domain.hi, t63)
     }
   }, @lib.range(1L, n))
@@ -186,7 +186,7 @@ pub fn split_domain(x58 : Int64, x59 : Int64, x60 : @informal_taylor.MCellDomain
     if (i_1 == j) {
       t
     } else {
-      let t65 = @lib.int64_to_int((i_1 - 1L))
+      let t65 = @lib.int64_to_int(i_1 - 1L)
       @lib.list_nth(domain.lo, t65)
     }
   }, @lib.range(1L, n))
@@ -200,7 +200,7 @@ pub fn restrict_domain(x67 : Int64, x68 : Bool, x69 : @informal_taylor.MCellDoma
   let j = x67
   let left_flag = x68
   let domain = x69
-  let t74 = @lib.int64_to_int((j - 1L))
+  let t74 = @lib.int64_to_int(j - 1L)
   let t = @lib.list_nth(if left_flag {
     domain.lo
   } else {
@@ -231,7 +231,7 @@ fn[TA] replace_l(x70 : @list.List[TA], x71 : Int64, x72 : TA) -> @list.List[TA] 
     if (i == j_1) {
       v
     } else {
-      @lib.list_nth(list, @lib.int64_to_int((i - 1L)))
+      @lib.list_nth(list, @lib.int64_to_int(i - 1L))
     }
   }, @lib.range(1L, Int::to_int64(@lib.length(list))))
 }
@@ -284,7 +284,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
   })
   let k = Ref::{ val: 0L }
   let kk = Ref::{ val: report_start }
-  let last_report = Ref::{ val: (Double::to_int64(((Int64::to_double(kk.val) / r_size2) * 100.0))) }
+  let last_report = Ref::{ val: Double::to_int64(((Int64::to_double(kk.val) / r_size2) * 100.0)) }
   let ps = @lib.range(p_min, p_max)
   fn find_p(x94 : (Int64) -> Bool raise, x95 : @list.List[Int64]) -> Int64 raise {
     let p_fun = x94
@@ -364,8 +364,8 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
                 let fs_1 = x106
                 let t107 = domain_1.hi
                 let t108 = domain_1.lo
-                let t109 = (i + 1L)
-                let t110 = (i + 1L)
+                let t109 = i + 1L
+                let t110 = i + 1L
                 m_convex_pass((fs_1.ddf)(t110)(t109)(pp_1)(t108)(t107))
               }, fss)
             } else {
@@ -422,11 +422,11 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
       }
       @certificate.ResultTree::Result_pass((j_2, f0_flag_1)) => {
         {
-          k.val = (k.val + 1L)
+          k.val = k.val + 1L
           ()
         }
         let _ = {
-          kk.val = (kk.val + 1L)
+          kk.val = kk.val + 1L
           ()
         }
         let _ = if (@verifier_options.info_print_level().val >= 2L) {
@@ -437,7 +437,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
         let _ = if (@verifier_options.info_print_level().val != 1L) {
           true
         } else {
-          let r = (Double::to_int64(((Int64::to_double(kk.val) / r_size2) * 100.0)))
+          let r = Double::to_int64(((Int64::to_double(kk.val) / r_size2) * 100.0))
           let _ = if (r != last_report.val) {
             {
               last_report.val = r
@@ -459,11 +459,11 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
       }
       @certificate.ResultTree::Result_glue((i_1, convex_flag_1, r1_1, r2)) => {
         let (domain1, domain2) = if convex_flag_1 {
-          let d1 = restrict_domain((i_1 + 1L), true, domain_3)
-          let d2 = restrict_domain((i_1 + 1L), false, domain_3)
+          let d1 = restrict_domain(i_1 + 1L, true, domain_3)
+          let d2 = restrict_domain(i_1 + 1L, false, domain_3)
           (d1, d2)
         } else {
-          split_domain(p_split, (i_1 + 1L), domain_3)
+          split_domain(p_split, i_1 + 1L, domain_3)
         }
         let (tree1_1, inds1) = rec_verify(domain1, r1_1)
         let (tree2, inds2) = rec_verify(domain2, r2)
@@ -483,10 +483,10 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
           ()
         }
         let (pass_flag, inds_6) = if (i_2 > 0L) {
-          let (_, inds_4) = @lib.list_nth(ref_list, @lib.int64_to_int((i_2 - 1L)))
+          let (_, inds_4) = @lib.list_nth(ref_list, @lib.int64_to_int(i_2 - 1L))
           (true, inds_4)
         } else {
-          let (pass_domain, inds_5) = @lib.list_nth(ref_list, @lib.int64_to_int(((-(i_2)) - 1L)))
+          let (pass_domain, inds_5) = @lib.list_nth(ref_list, @lib.int64_to_int(-i_2 - 1L))
           (m_cell_pass_subdomain(domain_3, pass_domain), inds_5)
         }
         if !pass_flag {
@@ -583,7 +583,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
   let certificate_list = x157
   let xx = x158
   let zz = x159
-  let domain_hash = @lib.hashtbl_create(@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)))
+  let domain_hash = @lib.hashtbl_create(@lib.int64_to_int(Int::to_int64(@lib.length(certificate_list)) * 10L))
   let (mem, find, add) = (fn(x160 : String) -> Bool raise {
     @lib.hashtbl_mem(domain_hash, x160)
   }, fn(x161 : String) -> @informal_taylor.MCellDomain raise {
@@ -642,7 +642,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
   let total_size = @lib.end_itlist(fn(x172 : Int64, x173 : Int64) -> Int64 raise {
     let s174 = (fn(x170 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x171 : Int64) -> Int64 raise {
-        (x170 + x171)
+        x170 + x171
       }
     })(x172)
     s174(x173)
@@ -659,7 +659,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
       Empty => @lib.rev(tree_list)
       More((path_2, certificate), tail=cs) => {
         let _ = {
-          k.val = (k.val + 1L)
+          k.val = k.val + 1L
           ()
         }
         let _ = if (@verifier_options.info_print_level().val < 2L) {
@@ -672,7 +672,7 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
         let (tree, inds) = m_verify_raw((kk.val, total_size), p_split, p_min, p_max, fs_list, certificate, domain_1, dom_list)
         let t180 = @certificate.result_size(certificate)
         let _ = {
-          kk.val = (kk.val + t180)
+          kk.val = kk.val + t180
           ()
         }
         rec_verify(cs, dom_list.concat(@list.List([(domain_1, inds)])), tree_list.prepend((path_2, tree)))

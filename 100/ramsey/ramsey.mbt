@@ -811,7 +811,7 @@ fn step_39() -> Unit raise {
       (@lib.map(fn(x56 : Int64) -> Int64 raise {
         (fn(x54 : Int64) -> ((Int64) -> Int64 raise) raise {
           fn(x55 : Int64) -> Int64 raise {
-            (x54 - x55)
+            x54 - x55
           }
         })(x56)(1L)
       }, n), t_2)
@@ -1052,7 +1052,7 @@ pub fn conj_list(x96 : Int64, x97 : @kernel.Thm) -> @list.List[@kernel.Thm] rais
       @list.List([th])
     } else {
       let t98 = @bool.conjunct2(th)
-      let t99 = conj_list((n - 1L), t98)
+      let t99 = conj_list(n - 1L, t98)
       t99.prepend(@bool.conjunct1(th))
     }
   } catch {

@@ -17488,7 +17488,7 @@ pub fn iq_universal_of_diag123_child() -> @kernel.Thm {
 pub fn int123_num_of_int(x10022 : Int64) -> @num.Num raise {
   let i = x10022
   if (i < 0L) {
-    @num.minus_num(@num.num_of_string(Int64::to_string((-(i)))))
+    @num.minus_num(@num.num_of_string(Int64::to_string(-i)))
   } else {
     @num.num_of_string(Int64::to_string(i))
   }
@@ -17504,16 +17504,16 @@ pub fn int123_cert_tac(x10023 : Int64, x10024 : Int64, x10025 : Int64, x10026 : 
   let (_, bod) = @basics.strip_exists(goal)
   let (_, rhs) = @kernel.dest_eq(bod)
   let n = @lib.int64_of_string(@num.string_of_num(@int.dest_intconst(rhs)))
-  let bound = ((Double::to_int64(Double::sqrt(Int64::to_double((6L * n))))) + 2L)
+  let bound = Double::to_int64(Double::sqrt(Int64::to_double(6L * n))) + 2L
   let signed : (Int64) -> Int64 raise = fn(x10027 : Int64) -> Int64 raise {
     let i = x10027
     if (i == 0L) {
       0L
     } else {
       if (@lib.mod_int64(i, 2L) == 1L) {
-        @lib.div_int64((i + 1L), 2L)
+        @lib.div_int64(i + 1L, 2L)
       } else {
-        (-(@lib.div_int64(i, 2L)))
+        -@lib.div_int64(i, 2L)
       }
     }
   }
@@ -17526,28 +17526,28 @@ pub fn int123_cert_tac(x10023 : Int64, x10024 : Int64, x10025 : Int64, x10026 : 
       fn find_z(x10029 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
         let iz = x10029
         if (iz > (2L * bound)) {
-          find_w((iw + 1L))
+          find_w(iw + 1L)
         } else {
           let z = signed(iz)
           fn find_y(x10030 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
             let iy = x10030
             if (iy > (2L * bound)) {
-              find_z((iz + 1L))
+              find_z(iz + 1L)
             } else {
               let y = signed(iy)
-              let t10034 = ((k * w) * w)
-              let t10033 = (((2L * rc) * z) * w)
-              let t10032 = (((2L * rb) * y) * w)
-              let t10031 = ((3L * z) * z)
-              let r = (((((n - ((2L * y) * y)) - t10031) - t10032) - t10033) - t10034)
+              let t10034 = k * w * w
+              let t10033 = 2L * rc * z * w
+              let t10032 = 2L * rb * y * w
+              let t10031 = 3L * z * z
+              let r = n - 2L * y * y - t10031 - t10032 - t10033 - t10034
               if (r < 0L) {
-                find_y((iy + 1L))
+                find_y(iy + 1L)
               } else {
-                let x = (Double::to_int64(Double::sqrt(Int64::to_double(r))))
+                let x = Double::to_int64(Double::sqrt(Int64::to_double(r)))
                 if ((x * x) == r) {
                   (x, y, z, w)
                 } else {
-                  find_y((iy + 1L))
+                  find_y(iy + 1L)
                 }
               }
             }
@@ -17583,7 +17583,7 @@ pub fn num_range_cases_then(x10040 : @kernel.Term, x10041 : Int64, x10042 : ((@l
     let t10054 = @list.List([tac, if (i == hi) {
       @int.asm_arith_tac
     } else {
-      cases(v, (i + 1L))
+      cases(v, i + 1L)
     }])
     let t10053 = @tactics.disch_then(@tactics.disj_cases_then2(fn(x10047 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let s10048 = @tactics.subst_all_tac(x10047)
@@ -17630,10 +17630,10 @@ pub fn num_interval_cases_then(x10058 : @kernel.Term, x10059 : Int64, x10060 : I
           }
         }), @list.List([@int.asm_arith_tac, tac]))
       } else {
-        let mid = @lib.div_int64((lo_1 + hi_1), 2L)
+        let mid = @lib.div_int64(lo_1 + hi_1, 2L)
         let t10069 = @nums.mk_small_numeral(mid)
         let cond = @kernel.mk_comb(@kernel.mk_comb(@term_syntax.parse_term("(op_lt_eq : (Num, Num) -> Bool)"), tm), t10069)
-        let t10070 = cases((mid + 1L), hi_1)
+        let t10070 = cases(mid + 1L, hi_1)
         let t10071 = @list.List([cases(lo_1, mid), t10070])
         @tactics.thenl(@class.asm_cases_tac(cond), t10071)
       }
@@ -20859,7 +20859,7 @@ pub fn int_represents_dc2_124_shift() -> @kernel.Thm {
 pub fn int124_num_of_int(x11840 : Int64) -> @num.Num raise {
   let i = x11840
   if (i < 0L) {
-    @num.minus_num(@num.num_of_string(Int64::to_string((-(i)))))
+    @num.minus_num(@num.num_of_string(Int64::to_string(-i)))
   } else {
     @num.num_of_string(Int64::to_string(i))
   }
@@ -20875,16 +20875,16 @@ pub fn int124_cert_tac(x11841 : Int64, x11842 : Int64, x11843 : Int64, x11844 : 
   let (_, bod) = @basics.strip_exists(goal)
   let (_, rhs) = @kernel.dest_eq(bod)
   let n = @lib.int64_of_string(@num.string_of_num(@int.dest_intconst(rhs)))
-  let bound = ((Double::to_int64(Double::sqrt(Int64::to_double((8L * n))))) + 2L)
+  let bound = Double::to_int64(Double::sqrt(Int64::to_double(8L * n))) + 2L
   let signed : (Int64) -> Int64 raise = fn(x11845 : Int64) -> Int64 raise {
     let i = x11845
     if (i == 0L) {
       0L
     } else {
       if (@lib.mod_int64(i, 2L) == 1L) {
-        @lib.div_int64((i + 1L), 2L)
+        @lib.div_int64(i + 1L, 2L)
       } else {
-        (-(@lib.div_int64(i, 2L)))
+        -@lib.div_int64(i, 2L)
       }
     }
   }
@@ -20897,28 +20897,28 @@ pub fn int124_cert_tac(x11841 : Int64, x11842 : Int64, x11843 : Int64, x11844 : 
       fn find_z(x11847 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
         let iz = x11847
         if (iz > (2L * bound)) {
-          find_w((iw + 1L))
+          find_w(iw + 1L)
         } else {
           let z = signed(iz)
           fn find_y(x11848 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
             let iy = x11848
             if (iy > (2L * bound)) {
-              find_z((iz + 1L))
+              find_z(iz + 1L)
             } else {
               let y = signed(iy)
-              let t11852 = ((k * w) * w)
-              let t11851 = (((2L * rc) * z) * w)
-              let t11850 = (((2L * rb) * y) * w)
-              let t11849 = ((4L * z) * z)
-              let r = (((((n - ((2L * y) * y)) - t11849) - t11850) - t11851) - t11852)
+              let t11852 = k * w * w
+              let t11851 = 2L * rc * z * w
+              let t11850 = 2L * rb * y * w
+              let t11849 = 4L * z * z
+              let r = n - 2L * y * y - t11849 - t11850 - t11851 - t11852
               if (r < 0L) {
-                find_y((iy + 1L))
+                find_y(iy + 1L)
               } else {
-                let x = (Double::to_int64(Double::sqrt(Int64::to_double(r))))
+                let x = Double::to_int64(Double::sqrt(Int64::to_double(r)))
                 if ((x * x) == r) {
                   (x, y, z, w)
                 } else {
-                  find_y((iy + 1L))
+                  find_y(iy + 1L)
                 }
               }
             }
@@ -26427,7 +26427,7 @@ pub fn num_125_child_descent() -> @kernel.Thm {
 pub fn int125_num_of_int(x14639 : Int64) -> @num.Num raise {
   let i = x14639
   if (i < 0L) {
-    @num.minus_num(@num.num_of_string(Int64::to_string((-(i)))))
+    @num.minus_num(@num.num_of_string(Int64::to_string(-i)))
   } else {
     @num.num_of_string(Int64::to_string(i))
   }
@@ -26443,16 +26443,16 @@ pub fn int125_cert_tac(x14640 : Int64, x14641 : Int64, x14642 : Int64, x14643 : 
   let (_, bod) = @basics.strip_exists(goal)
   let (_, rhs) = @kernel.dest_eq(bod)
   let n = @lib.int64_of_string(@num.string_of_num(@int.dest_intconst(rhs)))
-  let bound = ((Double::to_int64(Double::sqrt(Int64::to_double((8L * n))))) + 2L)
+  let bound = Double::to_int64(Double::sqrt(Int64::to_double(8L * n))) + 2L
   let signed : (Int64) -> Int64 raise = fn(x14644 : Int64) -> Int64 raise {
     let i = x14644
     if (i == 0L) {
       0L
     } else {
       if (@lib.mod_int64(i, 2L) == 1L) {
-        @lib.div_int64((i + 1L), 2L)
+        @lib.div_int64(i + 1L, 2L)
       } else {
-        (-(@lib.div_int64(i, 2L)))
+        -@lib.div_int64(i, 2L)
       }
     }
   }
@@ -26465,28 +26465,28 @@ pub fn int125_cert_tac(x14640 : Int64, x14641 : Int64, x14642 : Int64, x14643 : 
       fn find_z(x14646 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
         let iz = x14646
         if (iz > (2L * bound)) {
-          find_w((iw + 1L))
+          find_w(iw + 1L)
         } else {
           let z = signed(iz)
           fn find_y(x14647 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
             let iy = x14647
             if (iy > (2L * bound)) {
-              find_z((iz + 1L))
+              find_z(iz + 1L)
             } else {
               let y = signed(iy)
-              let t14651 = ((k * w) * w)
-              let t14650 = (((2L * rc) * z) * w)
-              let t14649 = (((2L * rb) * y) * w)
-              let t14648 = ((5L * z) * z)
-              let r = (((((n - ((2L * y) * y)) - t14648) - t14649) - t14650) - t14651)
+              let t14651 = k * w * w
+              let t14650 = 2L * rc * z * w
+              let t14649 = 2L * rb * y * w
+              let t14648 = 5L * z * z
+              let r = n - 2L * y * y - t14648 - t14649 - t14650 - t14651
               if (r < 0L) {
-                find_y((iy + 1L))
+                find_y(iy + 1L)
               } else {
-                let x = (Double::to_int64(Double::sqrt(Int64::to_double(r))))
+                let x = Double::to_int64(Double::sqrt(Int64::to_double(r)))
                 if ((x * x) == r) {
                   (x, y, z, w)
                 } else {
-                  find_y((iy + 1L))
+                  find_y(iy + 1L)
                 }
               }
             }
@@ -45222,7 +45222,7 @@ pub fn cross125_child_almost15() -> @kernel.Thm {
 pub fn cross125_num_of_int(x26159 : Int64) -> @num.Num raise {
   let i = x26159
   if (i < 0L) {
-    @num.minus_num(@num.num_of_string(Int64::to_string((-(i)))))
+    @num.minus_num(@num.num_of_string(Int64::to_string(-i)))
   } else {
     @num.num_of_string(Int64::to_string(i))
   }
@@ -45238,14 +45238,14 @@ pub fn cross125_cert_tac(x26160 : Int64, x26161 : Int64, x26162 : Int64, x26163 
   let (_, bod) = @basics.strip_exists(goal)
   let (_, rhs) = @kernel.dest_eq(bod)
   let n = @lib.int64_of_string(@num.string_of_num(@int.dest_intconst(rhs)))
-  let t26166 = ((2L * b) - c)
-  let t26167 = (((2L * b) - c) * t26166)
-  let t26164 = (b + c)
-  let t26165 = ((b + c) * t26164)
-  let d = (((9L * k) - t26165) - t26167)
+  let t26166 = 2L * b - c
+  let t26167 = (2L * b - c) * t26166
+  let t26164 = b + c
+  let t26165 = (b + c) * t26164
+  let d = 9L * k - t26165 - t26167
   let isqrt : (Int64) -> Int64 raise = fn(x26168 : Int64) -> Int64 raise {
     let r = x26168
-    (Double::to_int64(Double::sqrt(Int64::to_double(r))))
+    Double::to_int64(Double::sqrt(Int64::to_double(r)))
   }
   let signed : (Int64) -> Int64 raise = fn(x26169 : Int64) -> Int64 raise {
     let i = x26169
@@ -45253,9 +45253,9 @@ pub fn cross125_cert_tac(x26160 : Int64, x26161 : Int64, x26162 : Int64, x26163 
       0L
     } else {
       if (@lib.mod_int64(i, 2L) == 1L) {
-        @lib.div_int64((i + 1L), 2L)
+        @lib.div_int64(i + 1L, 2L)
       } else {
-        (-(@lib.div_int64(i, 2L)))
+        -@lib.div_int64(i, 2L)
       }
     }
   }
@@ -45267,13 +45267,13 @@ pub fn cross125_cert_tac(x26160 : Int64, x26161 : Int64, x26162 : Int64, x26163 
         let z = x26172
         fn(x26173 : Int64) -> Bool raise {
           let w = x26173
-          let t26179 = ((k * w) * w)
-          let t26178 = (((2L * c) * z) * w)
-          let t26177 = (((2L * b) * y) * w)
-          let t26176 = ((5L * z) * z)
-          let t26175 = ((2L * y) * z)
-          let t26174 = ((2L * y) * y)
-          ((((((((x * x) + t26174) + t26175) + t26176) + t26177) + t26178) + t26179) == n)
+          let t26179 = k * w * w
+          let t26178 = 2L * c * z * w
+          let t26177 = 2L * b * y * w
+          let t26176 = 5L * z * z
+          let t26175 = 2L * y * z
+          let t26174 = 2L * y * y
+          ((x * x + t26174 + t26175 + t26176 + t26177 + t26178 + t26179) == n)
         }
       }
     }
@@ -45286,10 +45286,10 @@ pub fn cross125_cert_tac(x26160 : Int64, x26161 : Int64, x26162 : Int64, x26163 
         let u = x26182
         fn(x26183 : Int64) -> (Int64, Int64, Int64, Int64)? raise {
           let v = x26183
-          let t26184 = ((b - (2L * c)) * w_1)
-          let zn = ((u - v) + t26184)
-          let t26185 = (((5L * b) - c) * w_1)
-          let yn = ((u + (2L * v)) - t26185)
+          let t26184 = (b - 2L * c) * w_1
+          let zn = u - v + t26184
+          let t26185 = (5L * b - c) * w_1
+          let yn = u + 2L * v - t26185
           if ((@lib.mod_int64(zn, 9L) != 0L) || (@lib.mod_int64(yn, 9L) != 0L)) {
             None
           } else {
@@ -45305,50 +45305,50 @@ pub fn cross125_cert_tac(x26160 : Int64, x26161 : Int64, x26162 : Int64, x26163 
       }
     }
   }
-  let wmax = isqrt(@lib.div_int64((9L * n), d))
+  let wmax = isqrt(@lib.div_int64(9L * n, d))
   fn find_w(x26186 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
     let iw = x26186
     if (iw > (2L * wmax)) {
       raise Failure("CROSS125_CERT_TAC")
     } else {
       let w_2 = signed(iw)
-      let t26187 = ((d * w_2) * w_2)
-      let rw = ((9L * n) - t26187)
+      let t26187 = d * w_2 * w_2
+      let rw = 9L * n - t26187
       if (rw < 0L) {
-        find_w((iw + 1L))
+        find_w(iw + 1L)
       } else {
         let xmax = isqrt(@lib.div_int64(rw, 9L))
         fn find_x(x26188 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
           let x_2 = x26188
           if (x_2 > xmax) {
-            find_w((iw + 1L))
+            find_w(iw + 1L)
           } else {
-            let r_1 = (rw - ((9L * x_2) * x_2))
+            let r_1 = rw - 9L * x_2 * x_2
             let umax = isqrt(r_1)
             fn find_u(x26189 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
               let iu = x26189
               if (iu > (2L * umax)) {
-                find_x((x_2 + 1L))
+                find_x(x_2 + 1L)
               } else {
                 let u_1 = signed(iu)
-                let v2 = (r_1 - (u_1 * u_1))
+                let v2 = r_1 - u_1 * u_1
                 if (v2 < 0L) {
-                  find_u((iu + 1L))
+                  find_u(iu + 1L)
                 } else {
                   let v_1 = isqrt(v2)
                   if ((v_1 * v_1) != v2) {
-                    find_u((iu + 1L))
+                    find_u(iu + 1L)
                   } else {
                     match recover(x_2)(w_2)(u_1)(v_1) {
                       Some(ans) => ans
                       None => {
                         if (v_1 == 0L) {
-                          find_u((iu + 1L))
+                          find_u(iu + 1L)
                         } else {
-                          let t26190 = (-(v_1))
+                          let t26190 = -v_1
                           match recover(x_2)(w_2)(u_1)(t26190) {
                             Some(ans_1) => ans_1
-                            None => find_u((iu + 1L))
+                            None => find_u(iu + 1L)
                           }
                         }
                       }
@@ -45420,7 +45420,7 @@ pub fn cross125_base_case_tac(x26202 : Int64, x26203 : Int64, x26204 : Int64, x2
   let k = x26204
   let d = x26205
   let s = x26206
-  let hi = @lib.div_int64(((((9L * d) * s) * s) - 8L), 8L)
+  let hi = @lib.div_int64(9L * d * s * s - 8L, 8L)
   let t26210 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t26209 = @simp.rewrite_tac(@list.List([cross125_child_rep()]))
   let t26212 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.try_tac(@int.asm_arith_tac), t26209), t26210), (x26211 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => cross125_cert_tac(b, c, k, x26211))
@@ -48549,7 +48549,7 @@ pub fn cross124_needs_imp_maybe_check() -> @kernel.Thm {
 pub fn cross124_num_of_int(x27948 : Int64) -> @num.Num raise {
   let i = x27948
   if (i < 0L) {
-    @num.minus_num(@num.num_of_string(Int64::to_string((-(i)))))
+    @num.minus_num(@num.num_of_string(Int64::to_string(-i)))
   } else {
     @num.num_of_string(Int64::to_string(i))
   }
@@ -48565,13 +48565,13 @@ pub fn cross124_cert_tac(x27949 : Int64, x27950 : Int64, x27951 : Int64, x27952 
   let (_, bod) = @basics.strip_exists(goal)
   let (_, rhs) = @kernel.dest_eq(bod)
   let n = @lib.int64_of_string(@num.string_of_num(@int.dest_intconst(rhs)))
-  let t27955 = ((2L * c) * c)
-  let t27954 = ((2L * b) * c)
-  let t27953 = ((4L * b) * b)
-  let d = ((((7L * k) - t27953) + t27954) - t27955)
+  let t27955 = 2L * c * c
+  let t27954 = 2L * b * c
+  let t27953 = 4L * b * b
+  let d = 7L * k - t27953 + t27954 - t27955
   let isqrt : (Int64) -> Int64 raise = fn(x27956 : Int64) -> Int64 raise {
     let r = x27956
-    (Double::to_int64(Double::sqrt(Int64::to_double(r))))
+    Double::to_int64(Double::sqrt(Int64::to_double(r)))
   }
   let signed : (Int64) -> Int64 raise = fn(x27957 : Int64) -> Int64 raise {
     let i = x27957
@@ -48579,9 +48579,9 @@ pub fn cross124_cert_tac(x27949 : Int64, x27950 : Int64, x27951 : Int64, x27952 
       0L
     } else {
       if (@lib.mod_int64(i, 2L) == 1L) {
-        @lib.div_int64((i + 1L), 2L)
+        @lib.div_int64(i + 1L, 2L)
       } else {
-        (-(@lib.div_int64(i, 2L)))
+        -@lib.div_int64(i, 2L)
       }
     }
   }
@@ -48593,13 +48593,13 @@ pub fn cross124_cert_tac(x27949 : Int64, x27950 : Int64, x27951 : Int64, x27952 
         let z = x27960
         fn(x27961 : Int64) -> Bool raise {
           let w = x27961
-          let t27967 = ((k * w) * w)
-          let t27966 = (((2L * c) * z) * w)
-          let t27965 = (((2L * b) * y) * w)
-          let t27964 = ((4L * z) * z)
-          let t27963 = ((2L * y) * z)
-          let t27962 = ((2L * y) * y)
-          ((((((((x * x) + t27962) + t27963) + t27964) + t27965) + t27966) + t27967) == n)
+          let t27967 = k * w * w
+          let t27966 = 2L * c * z * w
+          let t27965 = 2L * b * y * w
+          let t27964 = 4L * z * z
+          let t27963 = 2L * y * z
+          let t27962 = 2L * y * y
+          ((x * x + t27962 + t27963 + t27964 + t27965 + t27966 + t27967) == n)
         }
       }
     }
@@ -48612,13 +48612,13 @@ pub fn cross124_cert_tac(x27949 : Int64, x27950 : Int64, x27951 : Int64, x27952 
         let zz = x27970
         fn(x27971 : Int64) -> (Int64, Int64, Int64, Int64)? raise {
           let uu = x27971
-          if (@lib.mod_int64((uu - zz), 2L) != 0L) {
+          if (@lib.mod_int64(uu - zz, 2L) != 0L) {
             None
           } else {
-            let yy = @lib.div_int64((uu - zz), 2L)
-            let yn = (yy - (((4L * b) - c) * w_1))
-            let t27972 = (2L * c)
-            let zn = (zz - (((-(b)) + t27972) * w_1))
+            let yy = @lib.div_int64(uu - zz, 2L)
+            let yn = yy - (4L * b - c) * w_1
+            let t27972 = 2L * c
+            let zn = zz - (-b + t27972) * w_1
             if ((@lib.mod_int64(yn, 7L) != 0L) || (@lib.mod_int64(zn, 7L) != 0L)) {
               None
             } else {
@@ -48635,50 +48635,50 @@ pub fn cross124_cert_tac(x27949 : Int64, x27950 : Int64, x27951 : Int64, x27952 
       }
     }
   }
-  let wmax = isqrt(@lib.div_int64((7L * n), d))
+  let wmax = isqrt(@lib.div_int64(7L * n, d))
   fn find_w(x27973 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
     let iw = x27973
     if (iw > (2L * wmax)) {
       raise Failure("CROSS124_CERT_TAC")
     } else {
       let w_2 = signed(iw)
-      let t27974 = (((7L * d) * w_2) * w_2)
-      let r_1 = ((49L * n) - t27974)
+      let t27974 = 7L * d * w_2 * w_2
+      let r_1 = 49L * n - t27974
       if (r_1 < 0L) {
-        find_w((iw + 1L))
+        find_w(iw + 1L)
       } else {
         let xmax = isqrt(@lib.div_int64(r_1, 49L))
         fn find_x(x27975 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
           let x_2 = x27975
           if (x_2 > xmax) {
-            find_w((iw + 1L))
+            find_w(iw + 1L)
           } else {
-            let t = (2L * (r_1 - ((49L * x_2) * x_2)))
+            let t = 2L * (r_1 - 49L * x_2 * x_2)
             let zmax = isqrt(@lib.div_int64(t, 7L))
             fn find_z(x27976 : Int64) -> ((Int64, Int64, Int64, Int64)) raise {
               let iz = x27976
               if (iz > (2L * zmax)) {
-                find_x((x_2 + 1L))
+                find_x(x_2 + 1L)
               } else {
                 let zz_1 = signed(iz)
-                let u2 = (t - ((7L * zz_1) * zz_1))
+                let u2 = t - 7L * zz_1 * zz_1
                 if (u2 < 0L) {
-                  find_z((iz + 1L))
+                  find_z(iz + 1L)
                 } else {
                   let u = isqrt(u2)
                   if ((u * u) != u2) {
-                    find_z((iz + 1L))
+                    find_z(iz + 1L)
                   } else {
                     match recover(x_2)(w_2)(zz_1)(u) {
                       Some(ans) => ans
                       None => {
                         if (u == 0L) {
-                          find_z((iz + 1L))
+                          find_z(iz + 1L)
                         } else {
-                          let t27977 = (-(u))
+                          let t27977 = -u
                           match recover(x_2)(w_2)(zz_1)(t27977) {
                             Some(ans_1) => ans_1
-                            None => find_z((iz + 1L))
+                            None => find_z(iz + 1L)
                           }
                         }
                       }

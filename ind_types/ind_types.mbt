@@ -4400,7 +4400,7 @@ fn step_33() -> Unit raise {
         @list.List([])
       } else {
         let t403 = @lib.tl(rights_1)
-        let t404 = mk_constructors((n_2 + 1L), t403)
+        let t404 = mk_constructors(n_2 + 1L, t403)
         let t402 = @lib.hd(rights_1)
         t404.prepend(mk_constructor(n_2)(t402))
       }
@@ -5386,7 +5386,7 @@ fn step_33() -> Unit raise {
       )
       let indices = @lib.map(
         sucivate,
-        @lib.range(0L, (Int::to_int64(@lib.length(rargs_1)) - 1L)),
+        @lib.range(0L, Int::to_int64(@lib.length(rargs_1)) - 1L),
       )
       let rindexed = @lib.map(
         (x669 : @kernel.Term) => {
@@ -6315,7 +6315,7 @@ fn step_38() -> Unit raise {
           let i = x761
           @kernel.mk_vartype("Z" + Int64::to_string(i))
         },
-        @lib.range(0L, (n - 1L)),
+        @lib.range(0L, n - 1L),
       )
       let sty = mk_sum(tys_1)
       let inls = mk_inls_1(sty)
@@ -6813,7 +6813,7 @@ fn step_44() -> Unit raise {
       let pat = x835
       let nums = @lib.map(
         @nums.mk_small_numeral,
-        @lib.range(0L, (Int::to_int64(@lib.length(pat)) - 1L)),
+        @lib.range(0L, Int::to_int64(@lib.length(pat)) - 1L),
       )
       let fn_ = @basics.genvar(
         @kernel.mk_type(
@@ -8150,7 +8150,7 @@ fn step_57() -> Unit raise {
               let n_1 = x1033
               @lib.mod_int64(n_1, 2L) == 0L
             },
-            @lib.range(0L, (Int::to_int64(@lib.length(cjs_1)) - 1L)),
+            @lib.range(0L, Int::to_int64(@lib.length(cjs_1)) - 1L),
           )
           let (cjs1, cjs2) = @lib.partition(
             fn(x1034 : (Bool, @kernel.Term)) -> Bool raise { x1034.0 },
@@ -9582,8 +9582,8 @@ fn step_59() -> Unit raise {
         r_1
       }
       let cjs_p = @lib.subtract(eqs, @list.List([eq])).prepend(eq)
-      let t1261 = (1L + Int::to_int64(@lib.index(v, @lib.rev(evs))))
-      let n = (Int::to_int64(@lib.length(evs)) - t1261)
+      let t1261 = 1L + Int::to_int64(@lib.index(v, @lib.rev(evs)))
+      let n = Int::to_int64(@lib.length(evs)) - t1261
       let th1 = @canon.conj_aci_rule(
         @basics.mk_eq(bod, @bool.list_mk_conj(cjs_p)),
       )
@@ -9925,8 +9925,8 @@ fn step_60() -> Unit raise {
         r_1
       }
       let cjs_p = @lib.subtract(eqs, @list.List([eq])).prepend(eq)
-      let t1320 = (1L + Int::to_int64(@lib.index(v, @lib.rev(avs))))
-      let n = (Int::to_int64(@lib.length(avs)) - t1320)
+      let t1320 = 1L + Int::to_int64(@lib.index(v, @lib.rev(avs)))
+      let n = Int::to_int64(@lib.length(avs)) - t1320
       let th1 = @canon.conj_aci_rule(
         @basics.mk_eq(ant, @bool.list_mk_conj(cjs_p)),
       )

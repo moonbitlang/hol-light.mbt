@@ -451,7 +451,7 @@ pub fn matan_ths_array() -> FixedArray[@kernel.Thm] {
 fn step_15() -> Unit raise {
   let gen : ((Int64) -> @kernel.Thm raise) -> FixedArray[@kernel.Thm] raise = fn(x76 : (Int64) -> @kernel.Thm raise) -> FixedArray[@kernel.Thm] raise {
     let f = x76
-    @lib.array_init((@m_taylor.max_dim() + 1L), fn(x77 : Int64) -> @kernel.Thm raise {
+    @lib.array_init(@m_taylor.max_dim() + 1L, fn(x77 : Int64) -> @kernel.Thm raise {
       let i = x77
       if (i == 0L) {
         @bool.truth()
@@ -768,14 +768,14 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
   let dd_ths = @lib.map2(fn(x232 : (@list.List[@kernel.Thm], @list.List[@kernel.Thm]), x233 : Int64) -> @list.List[@kernel.Thm] raise {
     let (dd1_list, dd2_list) = x232
     let i_4 = x233
-    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_4 - 1L)))
-    let di2 = @lib.list_nth(d2_bounds, @lib.int64_to_int((i_4 - 1L)))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int(i_4 - 1L))
+    let di2 = @lib.list_nth(d2_bounds, @lib.int64_to_int(i_4 - 1L))
     let t239 = @lib.range(1L, i_4)
     @lib.map2(fn(x234 : (@kernel.Thm, @kernel.Thm), x235 : Int64) -> @kernel.Thm raise {
       let (dd1_1, dd2_1) = x234
       let j = x235
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j - 1L)))
-      let dj2 = @lib.list_nth(d2_bounds, @lib.int64_to_int((j - 1L)))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int(j - 1L))
+      let dj2 = @lib.list_nth(d2_bounds, @lib.int64_to_int(j - 1L))
       let t237 = op_star_1(f1_bound)(dd2_1)
       let t238 = op_plus_1(op_star_1(dj1)(di2))(t237)
       let t236 = op_star_1(di1)(dj2)

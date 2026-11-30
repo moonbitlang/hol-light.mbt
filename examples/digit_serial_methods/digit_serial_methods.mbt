@@ -1140,8 +1140,8 @@ fn step_19() -> Unit raise {
     if (n == 0L) {
       @list.List([thb])
     } else {
-      let oths = calc(rews, (thb, ths), (n - 1L))
-      let th1 = @equal.conv_rule(@calc_num.num_reduce_conv, @bool.spec(@nums.mk_small_numeral((n - 1L)), ths))
+      let oths = calc(rews, (thb, ths), n - 1L)
+      let th1 = @equal.conv_rule(@calc_num.num_reduce_conv, @bool.spec(@nums.mk_small_numeral(n - 1L), ths))
       let th2 = @simp.gen_rewrite_rule(fn(x701 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         let s702 = @equal.top_depth_conv(x701)
         fn(x703 : @kernel.Term) -> @kernel.Thm raise {

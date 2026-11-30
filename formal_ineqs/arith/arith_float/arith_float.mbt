@@ -245,12 +245,12 @@ fn step_12() -> Unit raise {
     fn(x31 : Int64) -> @kernel.Term raise {
       let e = x31
       let (n_1, s) = if (n < 0L) {
-        ((-(n)), @misc_vars.t_const())
+        (-n, @misc_vars.t_const())
       } else {
         (n, @misc_vars.f_const())
       }
       let n_tm = @kernel.rand(@arith_nat.mk_small_numeral_array(n_1))
-      let e_tm = @kernel.rand(@arith_nat.mk_small_numeral_array((e + @float_theory.min_exp())))
+      let e_tm = @kernel.rand(@arith_nat.mk_small_numeral_array(e + @float_theory.min_exp()))
       @kernel.mk_comb(@kernel.mk_comb(@kernel.mk_comb(float_const, s), n_tm), e_tm)
     }
   })
@@ -567,7 +567,7 @@ pub fn comb_number(x77 : @kernel.Term, x78 : Int64) -> Int64 raise {
   let tm = x77
   let n = x78
   if @kernel.is_comb(tm) {
-    let t80 = (n + 1L)
+    let t80 = n + 1L
     comb_number((fn(x79 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       x79.1
     })(@kernel.dest_comb(tm)), t80)
@@ -622,7 +622,7 @@ pub fn lo_thm_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_float.hl:270
 fn step_26() -> Unit raise {
   let i86 = Ref::{ val: 0L }
-  let n87 = (@arith_num.arith_base() - 1L)
+  let n87 = @arith_num.arith_base() - 1L
   while true {
     if (i86.val <= n87) {
       ()
@@ -632,7 +632,7 @@ fn step_26() -> Unit raise {
     let i = i86.val
     let t88 = @lib.array_get(lo_thm_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(lo_thm_table(), @lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t88)
-    i86.val = (i86.val + 1L)
+    i86.val = i86.val + 1L
     ()
   }
   ()
@@ -687,7 +687,7 @@ pub fn lo_thm2_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_float.hl:286
 fn step_29() -> Unit raise {
   let i96 = Ref::{ val: 0L }
-  let n97 = (@arith_num.arith_base() - 1L)
+  let n97 = @arith_num.arith_base() - 1L
   while true {
     if (i96.val <= n97) {
       ()
@@ -697,7 +697,7 @@ fn step_29() -> Unit raise {
     let i = i96.val
     let t98 = @lib.array_get(lo_thm2_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(lo_thm2_table(), @lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t98)
-    i96.val = (i96.val + 1L)
+    i96.val = i96.val + 1L
     ()
   }
   ()
@@ -752,7 +752,7 @@ pub fn hi_thm_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm] {
 /// Formal_ineqs/arith/arith_float.hl:303
 fn step_32() -> Unit raise {
   let i106 = Ref::{ val: 0L }
-  let n107 = (@arith_num.arith_base() - 1L)
+  let n107 = @arith_num.arith_base() - 1L
   while true {
     if (i106.val <= n107) {
       ()
@@ -762,7 +762,7 @@ fn step_32() -> Unit raise {
     let i = i106.val
     let t108 = @lib.array_get(hi_thm_array(), @lib.int64_to_int(i))
     @lib.hashtbl_add(hi_thm_table(), @lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t108)
-    i106.val = (i106.val + 1L)
+    i106.val = i106.val + 1L
     ()
   }
   ()
@@ -816,7 +816,7 @@ pub fn lo_num_conv(x111 : Int64, x112 : @kernel.Term) -> @kernel.Thm raise {
       let (btm, rtm) = @kernel.dest_comb(tm_1)
       let th0 = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), @lib.hashtbl_find(lo_thm_table(), btm))
       if (n_1 > 1L) {
-        let rth = lo_bound((n_1 - 1L), rtm)
+        let rth = lo_bound(n_1 - 1L, rtm)
         let xtm = @kernel.rand(@kernel.rator(@kernel.concl(rth)))
         let th1_p = @kernel.inst_rule(@list.List([(xtm, @misc_vars.n_var_num()), (rtm, @misc_vars.m_var_num())]), @lib.hashtbl_find(lo_thm2_table(), btm))
         let th1 = @misc_functions.my_prove_hyp(rth, th1_p)
@@ -825,7 +825,7 @@ pub fn lo_num_conv(x111 : Int64, x112 : @kernel.Term) -> @kernel.Thm raise {
         th0
       }
     }
-    lo_bound((n - p), tm)
+    lo_bound(n - p, tm)
   }
 }
 
@@ -899,7 +899,7 @@ pub fn hi_num_conv(x116 : Int64, x117 : @kernel.Term) -> @kernel.Thm raise {
   if (n <= p) {
     @kernel.inst_rule(@list.List([(tm, @misc_vars.n_var_num())]), le_refl_p())
   } else {
-    let k = (n - p)
+    let k = n - p
     fn check_b0s(x118 : Int64, x119 : @kernel.Term) -> Bool raise {
       let n_1 = x118
       let tm_1 = x119
@@ -908,7 +908,7 @@ pub fn hi_num_conv(x116 : Int64, x117 : @kernel.Term) -> @kernel.Thm raise {
         x120.0
       })(@kernel.dest_const(btm)) == b0_name()) {
         if (n_1 > 1L) {
-          check_b0s((n_1 - 1L), rtm)
+          check_b0s(n_1 - 1L, rtm)
         } else {
           true
         }
@@ -924,7 +924,7 @@ pub fn hi_num_conv(x116 : Int64, x117 : @kernel.Term) -> @kernel.Thm raise {
         let tm_2 = x122
         if (n_2 > 0L) {
           let (btm_1, rtm_1) = @kernel.dest_comb(tm_2)
-          let r_th = hi_bound((n_2 - 1L), rtm_1)
+          let r_th = hi_bound(n_2 - 1L, rtm_1)
           let xtm = @kernel.rand(@kernel.concl(r_th))
           let th0 = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num()), (xtm, @misc_vars.m_var_num())]), @lib.hashtbl_find(hi_thm_table(), btm_1))
           @misc_functions.my_prove_hyp(r_th, th0)
@@ -954,7 +954,7 @@ pub fn hi_lt_num_conv(x123 : Int64, x124 : @kernel.Term) -> @kernel.Thm raise {
     let suc_th = @arith_nat.raw_suc_conv_hash(rtm)
     @kernel.eq_mp(@equal.ap_term(ltm, suc_th), th0)
   } else {
-    let k = (n - p)
+    let k = n - p
     fn check_b0s(x125 : Int64, x126 : @kernel.Term) -> Bool raise {
       let n_1 = x125
       let tm_1 = x126
@@ -963,7 +963,7 @@ pub fn hi_lt_num_conv(x123 : Int64, x124 : @kernel.Term) -> @kernel.Thm raise {
         x127.0
       })(@kernel.dest_const(btm)) == b0_name()) {
         if (n_1 > 1L) {
-          check_b0s((n_1 - 1L), rtm_1)
+          check_b0s(n_1 - 1L, rtm_1)
         } else {
           true
         }
@@ -986,7 +986,7 @@ pub fn hi_lt_num_conv(x123 : Int64, x124 : @kernel.Term) -> @kernel.Thm raise {
         let tm_2 = x129
         if (n_2 > 0L) {
           let (btm_1, rtm_3) = @kernel.dest_comb(tm_2)
-          let r_th = hi_bound((n_2 - 1L), rtm_3)
+          let r_th = hi_bound(n_2 - 1L, rtm_3)
           let xtm = @kernel.rand(@kernel.concl(r_th))
           let th0_2 = @kernel.inst_rule(@list.List([(rtm_3, @misc_vars.n_var_num()), (xtm, @misc_vars.m_var_num())]), @lib.hashtbl_find(hi_thm_table(), btm_1))
           @misc_functions.my_prove_hyp(r_th, th0_2)
@@ -3774,7 +3774,7 @@ pub fn float_div_lo(x709 : Int64, x710 : @kernel.Term, x711 : @kernel.Term) -> @
     ((x713 : @kernel.Thm) => @misc_functions.my_prove_hyp(n1_eq0_th, x713))(((x715 : @kernel.Thm) => @kernel.inst_rule(t714, x715))(float_div_0x_lo_p()))
   } else {
     let flag = (s1 == s2)
-    let k_tm = @kernel.rand(@arith_nat.mk_small_numeral_array((2L * pp)))
+    let k_tm = @kernel.rand(@arith_nat.mk_small_numeral_array(2L * pp))
     let num_exp1 = mk_num_exp(n1, k_tm)
     let num_exp2 = mk_num_exp(n2, @misc_vars.zero_const())
     let (div_th, n_tm_2, e_tm_2) = if flag {
@@ -3847,7 +3847,7 @@ pub fn float_div_hi(x721 : Int64, x722 : @kernel.Term, x723 : @kernel.Term) -> @
     ((x725 : @kernel.Thm) => @misc_functions.my_prove_hyp(n1_eq0_th, x725))(((x727 : @kernel.Thm) => @kernel.inst_rule(t726, x727))(float_div_0x_hi_p()))
   } else {
     let flag = (s1 == s2)
-    let k_tm = @kernel.rand(@arith_nat.mk_small_numeral_array((2L * pp)))
+    let k_tm = @kernel.rand(@arith_nat.mk_small_numeral_array(2L * pp))
     let num_exp1 = mk_num_exp(n1, k_tm)
     let num_exp2 = mk_num_exp(n2, @misc_vars.zero_const())
     let (div_th, n_tm_2, e_tm_2) = if flag {
@@ -5047,7 +5047,7 @@ pub fn[TA] take(x1093 : Int64, x1094 : @list.List[TA]) -> @list.List[TA] raise {
   match list {
     More(x, tail=xs) => {
       if (n > 0L) {
-        take((n - 1L), xs).prepend(x)
+        take(n - 1L, xs).prepend(x)
       } else {
         @list.List([])
       }
@@ -5068,7 +5068,7 @@ pub fn big_int_round_lo(x1095 : Int64, x1096 : Int64, x1097 : @bigint.BigInt) ->
     n
   } else {
     let m = big_int_from_list(base, take(pp, digits))
-    @num.mult_big_int(@num.power_int_positive_int(base, (n_digits - pp)), m)
+    @num.mult_big_int(@num.power_int_positive_int(base, n_digits - pp), m)
   }
 }
 
@@ -5090,7 +5090,7 @@ pub fn big_int_round_hi(x1098 : Int64, x1099 : Int64, x1100 : @bigint.BigInt) ->
       n
     } else {
       let m = @num.succ_big_int(big_int_from_list(base, l1))
-      @num.mult_big_int(@num.power_int_positive_int(base, (n_digits - pp)), m)
+      @num.mult_big_int(@num.power_int_positive_int(base, n_digits - pp), m)
     }
   }
 }
@@ -5839,7 +5839,7 @@ fn step_193() -> Unit raise {
     fn(x1153 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x1153
       let _ = {
-        lt0_c().val = (lt0_c().val + 1L)
+        lt0_c().val = (lt0_c().val) + 1L
         ()
       }
       float_lt0(tm)
@@ -5865,7 +5865,7 @@ fn step_194() -> Unit raise {
     fn(x1154 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x1154
       let _ = {
-        gt0_c().val = (gt0_c().val + 1L)
+        gt0_c().val = (gt0_c().val) + 1L
         ()
       }
       float_gt0(tm)
@@ -5893,7 +5893,7 @@ fn step_195() -> Unit raise {
       fn(x1156 : @kernel.Term) -> @kernel.Thm raise {
         let tm2 = x1156
         let _ = {
-          lt_c().val = (lt_c().val + 1L)
+          lt_c().val = (lt_c().val) + 1L
           ()
         }
         float_lt(tm1, tm2)
@@ -5924,7 +5924,7 @@ fn step_196() -> Unit raise {
     fn(x1159 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x1159
       let _ = {
-        le0_c().val = (le0_c().val + 1L)
+        le0_c().val = (le0_c().val) + 1L
         ()
       }
       float_le0(tm)
@@ -5950,7 +5950,7 @@ fn step_197() -> Unit raise {
     fn(x1160 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x1160
       let _ = {
-        ge0_c().val = (ge0_c().val + 1L)
+        ge0_c().val = (ge0_c().val) + 1L
         ()
       }
       float_ge0(tm)
@@ -5978,7 +5978,7 @@ fn step_198() -> Unit raise {
       fn(x1162 : @kernel.Term) -> @kernel.Thm raise {
         let tm2 = x1162
         let _ = {
-          min_c().val = (min_c().val + 1L)
+          min_c().val = (min_c().val) + 1L
           ()
         }
         float_min(tm1, tm2)
@@ -6011,7 +6011,7 @@ fn step_199() -> Unit raise {
       fn(x1166 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
         let tm2 = x1166
         let _ = {
-          min_max_c().val = (min_max_c().val + 1L)
+          min_max_c().val = (min_max_c().val) + 1L
           ()
         }
         float_min_max(tm1, tm2)
@@ -6073,7 +6073,7 @@ fn step_200() -> Unit raise {
       fn(x1180 : @kernel.Term) -> @kernel.Thm raise {
         let tm2 = x1180
         let _ = {
-          le_c().val = (le_c().val + 1L)
+          le_c().val = (le_c().val) + 1L
           ()
         }
         let hash = float_op_hash(0L, tm1, tm2)
@@ -6116,7 +6116,7 @@ fn step_201() -> Unit raise {
       fn(x1184 : @kernel.Term) -> @kernel.Thm raise {
         let tm2 = x1184
         let _ = {
-          max_c().val = (max_c().val + 1L)
+          max_c().val = (max_c().val) + 1L
           ()
         }
         let hash = float_op_hash(0L, tm1, tm2)
@@ -6180,7 +6180,7 @@ fn step_203() -> Unit raise {
         fn(x1191 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1191
           let _ = {
-            mul_lo_c().val = (mul_lo_c().val + 1L)
+            mul_lo_c().val = (mul_lo_c().val) + 1L
             ()
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
@@ -6247,7 +6247,7 @@ fn step_204() -> Unit raise {
         fn(x1200 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1200
           let _ = {
-            mul_hi_c().val = (mul_hi_c().val + 1L)
+            mul_hi_c().val = (mul_hi_c().val) + 1L
             ()
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
@@ -6314,7 +6314,7 @@ fn step_205() -> Unit raise {
         fn(x1209 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1209
           let _ = {
-            div_lo_c().val = (div_lo_c().val + 1L)
+            div_lo_c().val = (div_lo_c().val) + 1L
             ()
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
@@ -6381,7 +6381,7 @@ fn step_206() -> Unit raise {
         fn(x1218 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1218
           let _ = {
-            div_hi_c().val = (div_hi_c().val + 1L)
+            div_hi_c().val = (div_hi_c().val) + 1L
             ()
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
@@ -6448,7 +6448,7 @@ fn step_207() -> Unit raise {
         fn(x1227 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1227
           let _ = {
-            add_lo_c().val = (add_lo_c().val + 1L)
+            add_lo_c().val = (add_lo_c().val) + 1L
             ()
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
@@ -6515,7 +6515,7 @@ fn step_208() -> Unit raise {
         fn(x1236 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1236
           let _ = {
-            add_hi_c().val = (add_hi_c().val + 1L)
+            add_hi_c().val = (add_hi_c().val) + 1L
             ()
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
@@ -6582,7 +6582,7 @@ fn step_209() -> Unit raise {
         fn(x1245 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1245
           let _ = {
-            sub_lo_c().val = (sub_lo_c().val + 1L)
+            sub_lo_c().val = (sub_lo_c().val) + 1L
             ()
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
@@ -6649,7 +6649,7 @@ fn step_210() -> Unit raise {
         fn(x1254 : @kernel.Term) -> @kernel.Thm raise {
           let tm2 = x1254
           let _ = {
-            sub_hi_c().val = (sub_hi_c().val + 1L)
+            sub_hi_c().val = (sub_hi_c().val) + 1L
             ()
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
@@ -6714,7 +6714,7 @@ fn step_211() -> Unit raise {
       fn(x1262 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x1262
         let _ = {
-          sqrt_lo_c().val = (sqrt_lo_c().val + 1L)
+          sqrt_lo_c().val = (sqrt_lo_c().val) + 1L
           ()
         }
         let hash = ("lo" + float_op_hash1(pp, tm))
@@ -6757,7 +6757,7 @@ fn step_212() -> Unit raise {
       fn(x1266 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x1266
         let _ = {
-          sqrt_hi_c().val = (sqrt_hi_c().val + 1L)
+          sqrt_hi_c().val = (sqrt_hi_c().val) + 1L
           ()
         }
         let hash = ("hi" + float_op_hash1(pp, tm))

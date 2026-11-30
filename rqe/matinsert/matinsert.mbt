@@ -76,7 +76,7 @@ fn step_2() -> Unit raise {
     let n = x9
     match n {
       0L => zero
-      n_1 => @kernel.mk_comb(suc, mk_suc_rec((n_1 - 1L)))
+      n_1 => @kernel.mk_comb(suc, mk_suc_rec(n_1 - 1L))
     }
   }
   let mk_suc = mk_suc_rec
@@ -176,7 +176,7 @@ fn step_5() -> Unit raise {
     let y_1 = x23
     (x_1, y_1)
   }, range1, range2))
-  let suc_tbl = @lib.hashtbl_create(@lib.int64_to_int((size1 * size2)))
+  let suc_tbl = @lib.hashtbl_create(@lib.int64_to_int(size1 * size2))
   ignore(@lib.map2(fn(x26 : (Int64, Int64), x27 : @kernel.Thm) -> Unit raise {
     let s28 = (fn(x24 : (Int64, Int64)) -> ((@kernel.Thm) -> Unit raise) raise {
       fn(x25 : @kernel.Thm) -> Unit raise {

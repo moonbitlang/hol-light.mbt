@@ -49,12 +49,12 @@ pub fn cos_tables(x3 : Int64, x4 : Int64) -> ((@list.List[@informal_interval.Int
   let n = x4
   let t1 = @lib.map(fn(x5 : Int64) -> @num.Num raise {
     let i = x5
-    fact(@num.num_of_int64((4L * i)))
+    fact(@num.num_of_int64(4L * i))
   }, @lib.range(0L, @lib.div_int64(n, 2L)))
   let t2 = @lib.map(fn(x6 : Int64) -> @num.Num raise {
     let i_1 = x6
-    fact(@num.num_of_int64(((4L * i_1) + 2L)))
-  }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
+    fact(@num.num_of_int64(4L * i_1 + 2L))
+  }, @lib.range(0L, @lib.div_int64(n + 1L, 2L) - 1L))
   let f : (@num.Num) -> @informal_interval.Interval raise = fn(x7 : @num.Num) -> @informal_interval.Interval raise {
     let n_1 = x7
     @informal_interval.inv_interval(pp, @informal_interval.mk_num_interval(n_1))
@@ -71,7 +71,7 @@ pub fn x_pow_over_fact(x9 : Double, x10 : Int64) -> Double raise {
   if (k <= 0L) {
     1.0
   } else {
-    let t11 = x_pow_over_fact(x, (k - 1L))
+    let t11 = x_pow_over_fact(x, k - 1L)
     ((x / Int64::to_double(k)) * t11)
   }
 }
@@ -82,7 +82,7 @@ pub fn n_of_p_cos(x12 : Double, x13 : Int64, x14 : (Int64) -> Bool raise) -> Int
   let x = x12
   let pp = x13
   let cond = x14
-  let t15 = Int64::to_double(((-(pp)) - 1L))
+  let t15 = Int64::to_double(-pp - 1L)
   let t = @lib.float_pow(Int64::to_double(@informal_nat.arith_base()), t15)
   fn try_i(x16 : Int64) -> Int64 raise {
     let i = x16
@@ -92,14 +92,14 @@ pub fn n_of_p_cos(x12 : Double, x13 : Int64, x14 : (Int64) -> Bool raise) -> Int
       ()
     }
     if cond(i) {
-      let r = x_pow_over_fact(x, (2L * (i + 1L)))
+      let r = x_pow_over_fact(x, 2L * (i + 1L))
       if (@lib.compare(r, t) <= 0) {
         i
       } else {
-        try_i((i + 1L))
+        try_i(i + 1L)
       }
     } else {
-      try_i((i + 1L))
+      try_i(i + 1L)
     }
   }
   try_i(0L)
@@ -113,7 +113,7 @@ pub fn mk_cos_upper(x17 : Int64) -> ((@list.List[@informal_interval.Interval], @
     let i = x18
     ((i & 1L) == 0L)
   })
-  cos_tables((pp + 1L), n)
+  cos_tables(pp + 1L, n)
 }
 
 ///|
@@ -124,7 +124,7 @@ pub fn mk_cos_lower(x19 : Int64) -> ((@list.List[@informal_interval.Interval], @
     let i = x20
     ((i & 1L) == 1L)
   })
-  cos_tables((pp + 1L), n)
+  cos_tables(pp + 1L, n)
 }
 
 ///|
@@ -137,7 +137,7 @@ fn step_3() -> Unit raise {
     fn(x22 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x22
       let (cs1, cs2) = @lib.array_get(tables, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       let x4_high = @informal_poly.eval_pow4_high(pp_1, x)
       let (m, x4_low) = @informal_poly.eval_pow2_pow4_low(pp_1, x)
       let a = @informal_poly.eval_high_poly_f_pos_pos(pp_1)(cs1)(x4_high)
@@ -173,7 +173,7 @@ fn step_4() -> Unit raise {
     fn(x25 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x25
       let (cs1, cs2) = @lib.array_get(tables, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       let (m, x4_high) = @informal_poly.eval_pow2_pow4_high(pp_1, x)
       let x4_low = @informal_poly.eval_pow4_low(pp_1, x)
       let a = @informal_poly.eval_low_poly_f_pos_pos(pp_1)(cs1)(x4_low)
@@ -202,9 +202,9 @@ pub fn cos_low_raw(x : Int64) -> ((@informal_float.Ifloat) -> @informal_float.If
 /// two_pi_array
 fn step_5() -> Unit raise {
   let n = Int::to_int64(@lib.array_length(@informal_atn.pi_approx_array()))
-  let pi = @lib.array_get(@informal_atn.pi_approx_array(), @lib.int64_to_int((n - 1L)))
+  let pi = @lib.array_get(@informal_atn.pi_approx_array(), @lib.int64_to_int(n - 1L))
   let two_pi = @informal_interval.mul_interval(n, @informal_interval.mk_small_num_interval(2L), pi)
-  two_pi_array_c.set(@lib.array_init((n - 1L), fn(x26 : Int64) -> @informal_interval.Interval raise {
+  two_pi_array_c.set(@lib.array_init(n - 1L, fn(x26 : Int64) -> @informal_interval.Interval raise {
     let i = x26
     if (i == 0L) {
       @informal_interval.zero_interval()
@@ -227,11 +227,11 @@ pub fn two_pi_array() -> FixedArray[@informal_interval.Interval] {
 /// pi32_array
 fn step_6() -> Unit raise {
   let n = Int::to_int64(@lib.array_length(@informal_atn.pi_approx_array()))
-  let pi = @lib.array_get(@informal_atn.pi_approx_array(), @lib.int64_to_int((n - 1L)))
+  let pi = @lib.array_get(@informal_atn.pi_approx_array(), @lib.int64_to_int(n - 1L))
   let three = @informal_interval.mk_small_num_interval(3L)
   let two = @informal_interval.mk_small_num_interval(2L)
   let pi32 = @informal_interval.div_interval(n, @informal_interval.mul_interval(n, three, pi), two)
-  pi32_array_c.set(@lib.array_init((n - 1L), fn(x27 : Int64) -> @informal_interval.Interval raise {
+  pi32_array_c.set(@lib.array_init(n - 1L, fn(x27 : Int64) -> @informal_interval.Interval raise {
     let i = x27
     if (i == 0L) {
       @informal_interval.zero_interval()
@@ -402,13 +402,13 @@ fn step_8() -> Unit raise {
   get_i_c.set(fn(x44 : @informal_float.Ifloat) -> Int64 raise {
     let f = x44
     let x = @informal_float.float_of_ifloat(f)
-    let k0 = (-((Double::to_int64((x / f_2_pi)))))
+    let k0 = -Double::to_int64((x / f_2_pi))
     let y = (x + (Int64::to_double(k0) * f_2_pi))
     if (@lib.compare(y, @lib.float_neg(f_pi)) < 0) {
-      (k0 + 1L)
+      k0 + 1L
     } else {
       if (@lib.compare(y, f_pi) > 0) {
-        (k0 - 1L)
+        k0 - 1L
       } else {
         k0
       }
@@ -445,7 +445,7 @@ pub fn reduction_neg(x47 : Int64, x48 : Int64, x49 : @informal_float.Ifloat, x50
   } else {
     raise @lib.AssertFailure("tscript.ml:222:10")
   }
-  let z = @informal_float.mk_small_num_float((-(i)))
+  let z = @informal_float.mk_small_num_float(-i)
   let t51 = @lib.array_get(two_pi_array(), @lib.int64_to_int(pp))
   let (lo, hi) = @informal_interval.dest_interval(t51.0, t51.1)
   let m = @informal_float.mul_float_hi(pp, z, hi)

@@ -2638,7 +2638,7 @@ pub fn wz_initial_reductions(x1195 : @kernel.Term, x1196 : @kernel.Term, x1197 :
     }
     let t1208 = @bool.spec(ntm_p, cmbth0)
     @bool.spec(c, @drule.match_mp(pth_mult())(t1208))
-  }, @lib.zip(ctm, @lib.range(0L, (Int::to_int64(@lib.length(ctm)) - 1L))))
+  }, @lib.zip(ctm, @lib.range(0L, Int::to_int64(@lib.length(ctm)) - 1L)))
   let efth1 = @bool.conjunct2(@lib.end_itlist(fn(x1209 : @kernel.Thm, x1210 : @kernel.Thm) -> @kernel.Thm raise {
     let th1 = x1209
     let th2 = x1210

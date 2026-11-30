@@ -205,7 +205,7 @@ pub fn x_pow_over_fact(x63 : Double, x64 : Int64) -> Double raise {
   if (k <= 0L) {
     1.0
   } else {
-    let t65 = x_pow_over_fact(x, (k - 1L))
+    let t65 = x_pow_over_fact(x, k - 1L)
     ((x / Int64::to_double(k)) * t65)
   }
 }
@@ -216,7 +216,7 @@ pub fn n_of_p_cos(x66 : Double, x67 : Int64, x68 : (Int64) -> Bool raise) -> Int
   let x = x66
   let pp = x67
   let cond = x68
-  let t69 = Int64::to_double(((-(pp)) - 1L))
+  let t69 = Int64::to_double(-pp - 1L)
   let t = @lib.float_pow(Int64::to_double(@arith_num.arith_base()), t69)
   fn try_i(x70 : Int64) -> Int64 raise {
     let i = x70
@@ -226,14 +226,14 @@ pub fn n_of_p_cos(x66 : Double, x67 : Int64, x68 : (Int64) -> Bool raise) -> Int
       ()
     }
     if cond(i) {
-      let r = x_pow_over_fact(x, (2L * (i + 1L)))
+      let r = x_pow_over_fact(x, 2L * (i + 1L))
       if (@lib.compare(r, t) <= 0) {
         i
       } else {
-        try_i((i + 1L))
+        try_i(i + 1L)
       }
     } else {
-      try_i((i + 1L))
+      try_i(i + 1L)
     }
   }
   try_i(0L)
@@ -247,7 +247,7 @@ pub fn mk_cos_upper(x71 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
     let i = x72
     ((i & 1L) == 0L)
   })
-  let t73 = (pp + 1L)
+  let t73 = pp + 1L
   let (bound_th0, css) = mk_cos_bound_tables(@sin_cos.cos_poly_upper_bound())(t73)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
   let t74 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -269,7 +269,7 @@ pub fn mk_cos_lower(x78 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
     let i = x79
     ((i & 1L) == 1L)
   })
-  let t80 = (pp + 1L)
+  let t80 = pp + 1L
   let (bound_th0, css) = mk_cos_bound_tables(@sin_cos.cos_poly_lower_bound())(t80)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
   let t81 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -292,7 +292,7 @@ fn step_8() -> Unit raise {
     fn(x86 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x86
       let (bound_th, cs1, cs2) = @lib.array_get(cos_upper_table, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       let x_pow4_high = @poly_eval.eval_pow4_high(pp_1)(x_tm)
       let (x_pow2_low, x_pow4_low) = @poly_eval.eval_pow2_pow4_low(pp_1)(x_tm)
       let p1_high_th = @poly_eval.eval_high_poly_f_pos_pos(pp_1)(cs1)(x_pow4_high)
@@ -360,7 +360,7 @@ fn step_9() -> Unit raise {
     fn(x101 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x101
       let (bound_th, cs1, cs2) = @lib.array_get(cos_lower_table, @lib.int64_to_int(pp))
-      let pp_1 = (pp + 1L)
+      let pp_1 = pp + 1L
       let (x_pow2_high, x_pow4_high) = @poly_eval.eval_pow2_pow4_high(pp_1)(x_tm)
       let x_pow4_low = @poly_eval.eval_pow4_low(pp_1)(x_tm)
       let p1_low_th = @poly_eval.eval_low_poly_f_pos_pos(pp_1)(cs1)(x_pow4_low)

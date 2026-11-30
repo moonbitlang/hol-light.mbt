@@ -363,7 +363,7 @@ fn step_13() -> Unit raise {
     if (n <= 0L) {
       @list.List([th_0])
     } else {
-      let bths = bconv((n - 1L))
+      let bths = bconv(n - 1L)
       let tm = @kernel.mk_comb(b_tm, @nums.mk_small_numeral(n))
       let t140 = @simp.gen_rewrite_conv(fn(x137 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         let s138 = @equal.once_depth_conv(x137)
