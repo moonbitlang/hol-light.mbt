@@ -32,7 +32,7 @@ pub fn count_conjuncts(x4 : Int64, x5 : @kernel.Term) -> Int64 raise {
   let n = x4
   let tm = x5
   match tm {
-    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), _), t) => count_conjuncts(@lib.add63(n, 1L), t)
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), _), t) => count_conjuncts((n + 1L), t)
     _ => n
   }
 }
@@ -42,7 +42,7 @@ pub fn count_conjuncts(x4 : Int64, x5 : @kernel.Term) -> Int64 raise {
 pub fn stripcomments(x6 : String) -> String raise {
   let s = x6
   match @lib.string_index_opt(s, 'c') {
-    Some(i) => @lib.string_sub(s, 0, @lib.int63_to_int(i))
+    Some(i) => @lib.string_sub(s, 0, @lib.int64_to_int(i))
     None => s
   }
 }
@@ -99,7 +99,7 @@ pub fn parse_clauses(x16 : @list.List[@list.List[Int64]], x17 : @list.List[Int64
   match l {
     More("", tail=t) => parse_clauses(acc, cur, t)
     More("0", tail=t_1) => parse_clauses(acc.prepend(@lib.rev(cur)), @list.List([]), t_1)
-    More(n, tail=t_2) => parse_clauses(acc, cur.prepend(@lib.int63_of_string(n)), t_2)
+    More(n, tail=t_2) => parse_clauses(acc, cur.prepend(@lib.int64_of_string(n)), t_2)
     Empty => @lib.rev(acc)
   }
 }
@@ -162,12 +162,12 @@ fn step_2() -> Unit raise {
             }
           }
         })((fn(x34 : Int64) -> Int64 raise {
-          @lib.abs63(x34)
+          Int64::abs(x34)
         })(x35))(x36)
       }, x37, x38), cls, 0L)
       let m = @lib.rev_itlist(fn(x39 : @list.List[Int64], x40 : Int64) -> Int64 raise {
         let n_1 = x40
-        @lib.add63(n_1, 1L)
+        (n_1 + 1L)
       }, cls, 0L)
       let t41 = (" " + (Int64::to_string(m) + "\n"))
       @lib.output_string(fd, ("p cnf " + (Int64::to_string(n) + t41)))
@@ -198,7 +198,7 @@ pub fn clauses_of_term(x44 : (@kernel.Term) -> Int64 raise, x45 : @kernel.Term) 
   let cnf_of_literal : (@kernel.Term) -> Int64 raise = fn(x46 : @kernel.Term) -> Int64 raise {
     let t = x46
     match t {
-      @kernel.Term::Comb(@kernel.Term::Const("~", _), s) => @lib.neg63(vmap(s))
+      @kernel.Term::Comb(@kernel.Term::Const("~", _), s) => (-(vmap(s)))
       _ => vmap(t)
     }
   }
@@ -215,7 +215,7 @@ pub fn term_of_literal(x50 : (Int64) -> @kernel.Term raise, x51 : Int64) -> @ker
   let amap = x50
   let n = x51
   if (n < 0L) {
-    @bool.mk_neg(amap(@lib.neg63(n)))
+    @bool.mk_neg(amap((-(n))))
   } else {
     amap(n)
   }
@@ -299,12 +299,12 @@ pub fn dimacs_of_hol(x62 : String, x63 : @kernel.Term) -> Unit raise {
     let a = x64
     let (n_1, f) = x65
     let t66 = @lib.update(a, n_1, f)
-    (@lib.add63(n_1, 1L), t66)
+    ((n_1 + 1L), t66)
   }, ats, (1L, @lib.undefined()))
   let cnf_of_literal : (@kernel.Term) -> Int64 raise = fn(x67 : @kernel.Term) -> Int64 raise {
     let t = x67
     match t {
-      @kernel.Term::Comb(@kernel.Term::Const("~", _), s) => @lib.neg63(@lib.apply(vmap, s))
+      @kernel.Term::Comb(@kernel.Term::Const("~", _), s) => (-(@lib.apply(vmap, s)))
       _ => @lib.apply(vmap, t)
     }
   }

@@ -10,8 +10,8 @@ fn step_1() -> Unit raise {
     match v {
       Empty => 0L
       More(h, tail=t) => {
-        let t2 = @lib.mul63(prime200, hashll(t))
-        @lib.mod63(@lib.add63(Int::to_int64(Char::to_int(@lib.ocaml_string_get(h, 0))), t2), prime)
+        let t2 = (prime200 * hashll(t))
+        @lib.mod_int64((Int::to_int64(Char::to_int(@lib.ocaml_string_get(h, 0))) + t2), prime)
       }
     }
   }
@@ -131,8 +131,8 @@ fn hashl_l(prime190 : Int64, prime1200 : Int64, prime150 : Int64, prime160 : Int
   match u {
     Empty => 0L
     More(h, tail=t) => {
-      let t11 = @lib.mul63(prime190, hashl(t))
-      @lib.mod63(@lib.add63(hasht(h), t11), prime1200)
+      let t11 = (prime190 * hashl(t))
+      @lib.mod_int64((hasht(h) + t11), prime1200)
     }
   }
 }
@@ -142,12 +142,12 @@ fn hasht_l(prime190 : Int64, prime1200 : Int64, prime150 : Int64, prime160 : Int
   let hashl = (x10 : @list.List[@kernel.HolType]) => hashl_l(prime190, prime1200, prime150, prime160, prime180, x10)
   let v = x12
   match v {
-    @kernel.HolType::Tyvar(s) => @lib.mod63(@lib.add63(@lib.mul63(prime150, memhash_of_string(s)), prime160), prime1200)
+    @kernel.HolType::Tyvar(s) => @lib.mod_int64(((prime150 * memhash_of_string(s)) + prime160), prime1200)
     @kernel.HolType::Tyapp(s_1, tlt) => {
       let h_1 = memhash_of_string(s_1)
-      let h2 = @lib.mod63(@lib.mul63(h_1, h_1), prime1200)
+      let h2 = @lib.mod_int64((h_1 * h_1), prime1200)
       let t13 = hashl(tlt)
-      @lib.mod63(@lib.add63(@lib.mul63(prime180, h2), t13), prime1200)
+      @lib.mod_int64(((prime180 * h2) + t13), prime1200)
     }
   }
 }
@@ -177,7 +177,7 @@ fn step_4() -> Unit raise {
       }
       @kernel.Term::Abs(x, t_1) => {
         let x1 = rename_var(n, x)
-        @kernel.mk_abs(x1, raform(@lib.add63(n, 1L), env.prepend((x, x1)), t_1))
+        @kernel.mk_abs(x1, raform((n + 1L), env.prepend((x, x1)), t_1))
       }
     }
   }
@@ -210,7 +210,7 @@ fn step_5() -> Unit raise {
     match u {
       @kernel.Term::Var(s, t) => {
         let t23 = hash_of_type(t)
-        @lib.mod63(@lib.add63(@lib.mul63(prime210, memhash_of_string(upstream_variable(s))), t23), prime1220)
+        @lib.mod_int64(((prime210 * memhash_of_string(upstream_variable(s))) + t23), prime1220)
       }
       @kernel.Term::Const(s_1, t_1) => {
         let t24 = hash_of_type(t_1)
@@ -221,19 +221,19 @@ fn step_5() -> Unit raise {
         } else {
           memhash_of_string(@lib_ext.upstream_name(s_1))
         }
-        @lib.mod63(@lib.add63(@lib.mul63(prime220, symbol_hash), t24), prime1220)
+        @lib.mod_int64(((prime220 * symbol_hash) + t24), prime1220)
       }
       @kernel.Term::Comb(s_2, t_2) => {
         let h = hasht(s_2)
-        let h2 = @lib.mod63(@lib.mul63(h, h), prime1220)
-        let t25 = @lib.mul63(prime240, hasht(t_2))
-        @lib.mod63(@lib.add63(@lib.add63(@lib.mul63(prime230, h2), t25), prime250), prime1220)
+        let h2 = @lib.mod_int64((h * h), prime1220)
+        let t25 = (prime240 * hasht(t_2))
+        @lib.mod_int64((((prime230 * h2) + t25) + prime250), prime1220)
       }
       @kernel.Term::Abs(s_3, t_3) => {
         let h_1 = hasht(s_3)
-        let h2_1 = @lib.mod63(@lib.mul63(h_1, h_1), prime1220)
-        let t26 = @lib.mul63(prime270, hasht(t_3))
-        @lib.mod63(@lib.add63(@lib.add63(@lib.mul63(prime260, h2_1), t26), prime280), prime1220)
+        let h2_1 = @lib.mod_int64((h_1 * h_1), prime1220)
+        let t26 = (prime270 * hasht(t_3))
+        @lib.mod_int64((((prime260 * h2_1) + t26) + prime280), prime1220)
       }
     }
   }
@@ -287,7 +287,7 @@ pub fn print_hyps(x30 : Int64, x31 : @list.List[(String, @kernel.Thm)]) -> Unit 
   } else {
     print_hyp(n, @lib.hd(asl))
     let t32 = @lib.tl(asl)
-    print_hyps(@lib.add63(n, 1L), t32)
+    print_hyps((n + 1L), t32)
   }
 }
 
@@ -343,11 +343,11 @@ pub fn print_goalstate_hashed(x35 : Int64, x36 : ((@list.List[@kernel.Term], (@l
       })((fn(x42 : Int64) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
         (fn(x40 : Int64) -> ((@list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise) raise {
           fn(x41 : @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
-            @lib.el(@lib.int63_to_int(x40), x41)
+            @lib.el(@lib.int64_to_int(x40), x41)
           }
         })(x42)(gl)
       })(x43))
-    }, @lib.rev(@lib.range(0L, @lib.sub63(k, 1L))))
+    }, @lib.rev(@lib.range(0L, (k - 1L))))
   }
 }
 
@@ -365,11 +365,11 @@ pub fn print_goalstack_hashed(x44 : @list.List[((@list.List[@kernel.Term], (@lis
       let (_, gl_1, _) as gs_1 = @lib.hd(l)
       let (_, gl0, _) = @lib.hd(@lib.tl(l))
       let t45 = Int::to_int64(@lib.length(gl0))
-      let p = @lib.sub63(Int::to_int64(@lib.length(gl_1)), t45)
+      let p = (Int::to_int64(@lib.length(gl_1)) - t45)
       let p_p = if (p < 1L) {
         1L
       } else {
-        @lib.add63(p, 1L)
+        (p + 1L)
       }
       print_goalstate_hashed(p_p, gs_1)
     }

@@ -3129,7 +3129,7 @@ fn[TJ] combinations_l(x331 : Int64, x332 : @list.List[TJ]) -> @list.List[@list.L
         @lib.map(fn(x333 : @list.List[TJ]) -> @list.List[TJ] raise {
           let c_5 = x333
           c_5.prepend(h)
-        }, combinations_l(@lib.sub63(k, 1L), t_5)).concat(t334)
+        }, combinations_l((k - 1L), t_5)).concat(t334)
       }
     }
   }

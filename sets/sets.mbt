@@ -37675,7 +37675,7 @@ fn step_684() -> Unit raise {
         let t3637 = @kernel.mk_var("x" + Int64::to_string(n), ty)
         let v_1 = @kernel.variant(@basics.variables(tm), t3637)
         let t3638 = @kernel.mk_comb(tm, v_1)
-        f(@lib.add63(n, 1L), t3638, tys)
+        f((n + 1L), t3638, tys)
       }
     }
   }

@@ -1140,8 +1140,8 @@ fn step_19() -> Unit raise {
     if (n == 0L) {
       @list.List([thb])
     } else {
-      let oths = calc(rews, (thb, ths), @lib.sub63(n, 1L))
-      let th1 = @equal.conv_rule(@calc_num.num_reduce_conv, @bool.spec(@nums.mk_small_numeral(@lib.sub63(n, 1L)), ths))
+      let oths = calc(rews, (thb, ths), (n - 1L))
+      let th1 = @equal.conv_rule(@calc_num.num_reduce_conv, @bool.spec(@nums.mk_small_numeral((n - 1L)), ths))
       let th2 = @simp.gen_rewrite_rule(fn(x701 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         let s702 = @equal.top_depth_conv(x701)
         fn(x703 : @kernel.Term) -> @kernel.Thm raise {
@@ -1230,7 +1230,7 @@ fn step_19() -> Unit raise {
                     let th3_1 = @equal.conv_rule(@equal.rand_conv(@calc_rat.real_rat_reduce_conv), th2_1)
                     let th4 = @bool.mp(th1_2, @bool.eqt_elim(th3_1))
                     let rr = @calc_int.rat_of_term(@equal.lhand(@equal.lhand(@basics.dest_forall(@kernel.concl(th4)).1)))
-                    let yy = @num.pow10(@lib.int63_to_int(d))
+                    let yy = @num.pow10(@lib.int64_to_int(d))
                     let xx = @num.ceiling_num(@num.mult_num(yy, rr))
                     let t732 = @nums.mk_numeral(yy)
                     let th5 = @bool.specl(@list.List([@nums.mk_numeral(xx), t732]), @calc_rat.decimal())

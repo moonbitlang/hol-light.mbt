@@ -32952,9 +32952,9 @@ fn step_1229() -> Unit raise {
       if (n == 0L) {
         @list.List([@bool.conjunct1(bernoulli())])
       } else {
-        let ths = bernoullis(@lib.sub63(n, 1L))
+        let ths = bernoullis((n - 1L))
         let t12612 = @bool.conjunct2(bernoulli())
-        let th1 = @bool.spec(@nums.mk_small_numeral(@lib.sub63(n, 1L)), t12612)
+        let th1 = @bool.spec(@nums.mk_small_numeral((n - 1L)), t12612)
         let t12614 = @simp.rewrite_conv(ths)
         let t12613 = @equal.once_depth_conv(@binomial.num_binom_conv)
         let t12615 = @equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@equal.rand_conv(@equal.land_conv(@iterate.expand_sum_conv)), @calc_num.num_reduce_conv), t12613), t12614), @calc_rat.real_poly_conv)

@@ -4,7 +4,7 @@
 /// `parse_qproof`
 pub fn parse_qproof(x1 : String) -> String raise {
   let s = x1
-  @lib.string_sub(s, 1, @lib.int63_to_int(@lib.sub63(Int::to_int64(@lib.string_length(s)), 1L)))
+  @lib.string_sub(s, 1, @lib.int64_to_int((Int::to_int64(@lib.string_length(s)) - 1L)))
 }
 
 ///|

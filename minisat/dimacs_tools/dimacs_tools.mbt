@@ -39,7 +39,7 @@ pub fn initsatvarmap(x1 : Int64) -> Unit raise {
     ()
   }
   {
-    sat_var_arr().val = @lib.array_make(@lib.add63(var_count, 1L), @sat_common_tools.t_tm())
+    sat_var_arr().val = @lib.array_make((var_count + 1L), @sat_common_tools.t_tm())
     ()
   }
 }
@@ -55,11 +55,11 @@ pub fn lookup_sat_var(x2 : @kernel.Term) -> Int64 raise {
     @lib.NotFound => {
       let svm_p = @sat_common_tools.add(s, (s, c), svm)
       let _ = {
-        sat_var_map().val = (@lib.add63(c, 1L), svm_p)
+        sat_var_map().val = ((c + 1L), svm_p)
         ()
       }
       let _ = try {
-        @lib.array_set(sat_var_arr().val, @lib.int63_to_int(c), s)
+        @lib.array_set(sat_var_arr().val, @lib.int64_to_int(c), s)
       } catch {
         @num.InvalidArgument(_) => {
           let t3 = ("::" + (Int64::to_string(c) + "\n"))
@@ -78,7 +78,7 @@ pub fn lookup_sat_var(x2 : @kernel.Term) -> Int64 raise {
 pub fn lookup_sat_num(x4 : Int64) -> @kernel.Term raise {
   let n = x4
   try {
-    @lib.array_get(sat_var_arr().val, @lib.int63_to_int(n))
+    @lib.array_get(sat_var_arr().val, @lib.int64_to_int(n))
   } catch {
     @num.InvalidArgument(_) => raise Failure(("lookup_sat_numError: " + (Int64::to_string(n) + "\n")))
     e => raise e
@@ -142,7 +142,7 @@ pub fn literaltoint(x10 : @kernel.Term) -> ((Bool, Int64)) raise {
 /// `intToLiteral`
 pub fn inttoliteral(x11 : Int64) -> @kernel.Term raise {
   let n = x11
-  let t = lookup_sat_num(@lib.abs63(n))
+  let t = lookup_sat_num(Int64::abs(n))
   if (n >= 0L) {
     t
   } else {
@@ -184,7 +184,7 @@ pub fn inttoprefixedliteral(x15 : Int64) -> @kernel.Term raise {
     let t16 = Int64::to_string(n)
     @kernel.mk_var((prefix().val + t16), @kernel.bool_ty)
   } else {
-    let t17 = Int64::to_string(@lib.abs63(n))
+    let t17 = Int64::to_string(Int64::abs(n))
     @bool.mk_neg(@kernel.mk_var((prefix().val + t17), @kernel.bool_ty))
   }
 }

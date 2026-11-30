@@ -43,9 +43,9 @@ fn[TB : Eq + @lib.OCompare + @lib.OHash] get_repeats_l(x10 : @list.List[TB], x11
     Empty => @list.List([])
     More(h, tail=t) => {
       if @lib.mem(h, seen) {
-        get_repeats_l(t, seen, @lib.add63(ind, 1L)).prepend(ind)
+        get_repeats_l(t, seen, (ind + 1L)).prepend(ind)
       } else {
-        get_repeats_l(t, seen.prepend(h), @lib.add63(ind, 1L))
+        get_repeats_l(t, seen.prepend(h), (ind + 1L))
       }
     }
   }
@@ -61,8 +61,8 @@ pub fn subtract_index(x13 : @list.List[Int64]) -> @list.List[Int64] raise {
     match l_1 {
       Empty => @list.List([])
       More(h, tail=t) => {
-        let t16 = subtract_index_1(t, @lib.add63(ind, 1L))
-        t16.prepend(@lib.sub63(h, ind))
+        let t16 = subtract_index_1(t, (ind + 1L))
+        t16.prepend((h - ind))
       }
     }
   }
@@ -75,7 +75,7 @@ pub fn remove_column(x17 : Int64, x18 : @kernel.Thm) -> @kernel.Thm raise {
   let n = x17
   let isigns_thm = x18
   let thms = @defs.interpsigns_thms2(isigns_thm)
-  let (l, r) = @lib.chop_list(@lib.int63_to_int(n), thms)
+  let (l, r) = @lib.chop_list(@lib.int64_to_int(n), thms)
   let thms_p = l.concat(@lib.tl(r))
   @defs.mk_interpsigns(thms_p)
 }
@@ -123,7 +123,7 @@ pub fn duplicate_columns(x24 : @list.List[Int64], x25 : @kernel.Thm) -> @kernel.
   let thms = @defs.interpsigns_thms2(isigns_thm)
   let thms_p = @lib.map(fn(x26 : Int64) -> @kernel.Thm raise {
     let i = x26
-    @lib.el(@lib.int63_to_int(i), thms)
+    @lib.el(@lib.int64_to_int(i), thms)
   }, new_cols)
   @defs.mk_interpsigns(thms_p)
 }
@@ -809,7 +809,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
       } catch {
         _ => raise Failure("MATRIX: no such pol")
       }
-      let (pols1, pols2) = @lib.chop_list(@lib.int63_to_int(i), pols)
+      let (pols1, pols2) = @lib.chop_list(@lib.int64_to_int(i), pols)
       let pols_p = pols1.concat(@lib.tl(pols2))
       let t130 = @signs.findsign(vars)(sgns)(p)
       let cont_p : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = (x131 : @kernel.Thm) => @matinsert.matinsert(vars, i, t130, cont, x131)
@@ -869,7 +869,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
         } catch {
           _ => raise Failure("MATRIX: no such pol1")
         }
-        let (p1, p2) = @lib.chop_list(@lib.int63_to_int(i_1), pols)
+        let (p1, p2) = @lib.chop_list(@lib.int64_to_int(i_1), pols)
         let qs = (p1.prepend(p_pc)).concat(@lib.tl(p2))
         let (gs, div_thms) = @lib.unzip(@lib.map((x147 : @kernel.Term) => @pdivides.pdivides(vars, sgns, p_2, x147), qs))
         let cont_p_2 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x148 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {

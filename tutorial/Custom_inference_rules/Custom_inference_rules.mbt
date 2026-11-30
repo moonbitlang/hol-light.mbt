@@ -338,7 +338,7 @@ pub fn normalize_and_orient(x84 : @list.List[@kernel.Term], x85 : @list.List[@ke
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] status(x90 : (@list.List[TA], @list.List[TB]), x91 : @list.List[TA]) -> Unit raise {
   let (eqs, crs) = x90
   let eqs0 = x91
-  if ((eqs == eqs0) && (@lib.mod63(Int::to_int64(@lib.length(crs)), 1000L) != 0L)) {
+  if ((eqs == eqs0) && (@lib.mod_int64(Int::to_int64(@lib.length(crs)), 1000L) != 0L)) {
     ()
   } else {
     let t92 = (" equations and " + (Int64::to_string(Int::to_int64(@lib.length(crs))) + " pending critical pairs"))

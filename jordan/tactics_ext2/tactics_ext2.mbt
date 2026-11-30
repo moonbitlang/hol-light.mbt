@@ -1717,7 +1717,7 @@ pub fn copy(x442 : Int64) -> @tactics.Tactic raise {
 pub fn rep(x445 : Int64, x446 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> @tactics.Tactic raise {
   let n = x445
   let tac = x446
-  @tactics.every(@lib.replicate(tac, @lib.int63_to_int(n)))
+  @tactics.every(@lib.replicate(tac, @lib.int64_to_int(n)))
 }
 
 ///|
@@ -1929,8 +1929,8 @@ pub fn range(x512 : Int64, x513 : Int64) -> @list.List[Int64] raise {
   let i = x512
   let n = x513
   if (n > 0L) {
-    let t514 = @lib.sub63(n, 1L)
-    range(@lib.add63(i, 1L), t514).prepend(i)
+    let t514 = (n - 1L)
+    range((i + 1L), t514).prepend(i)
   } else {
     @list.List([])
   }
@@ -2491,7 +2491,7 @@ fn step_55() -> Unit raise {
           let varlb = @lib.map(fn(x686 : Int64) -> (@list.List[@kernel.Term], @list.List[@kernel.Term]) raise {
             let s = x686
             let t687 = @lib.rev(varl_4)
-            @lib.chop_list(@lib.int63_to_int(s), t687)
+            @lib.chop_list(@lib.int64_to_int(s), t687)
           }, range(1L, Int::to_int64(@lib.length(varl_4))))
           let targets = @lib.map(fn(x688 : (@list.List[@kernel.Term], @list.List[@kernel.Term])) -> @kernel.Term raise {
             let s_1 = x688
@@ -2613,8 +2613,8 @@ pub fn label_of_hash(x716 : (@list.List[(String, @kernel.Thm)], @kernel.Term), x
     fn(x719 : (String, @kernel.Thm)) -> Int64 raise {
       let (s, tm) = x719
       if (h_1 == @tactics_fix.hash_of_term(@kernel.concl(tm))) {
-        let s1 = @lib.string_sub(s, 2, @lib.int63_to_int(@lib.sub63(Int::to_int64(@lib.string_length(s)), 2L)))
-        @lib.int63_of_string(s1)
+        let s1 = @lib.string_sub(s, 2, @lib.int64_to_int((Int::to_int64(@lib.string_length(s)) - 2L)))
+        @lib.int64_of_string(s1)
       } else {
         raise Failure("label_of_hash")
       }

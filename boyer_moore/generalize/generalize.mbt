@@ -457,7 +457,7 @@ pub fn is_in_rec_pos(x103 : @kernel.Term, x104 : @kernel.Term) -> Bool raise {
   let (op, args) = @basics.strip_comb(tm)
   try {
     let rec_argn = get_rec_pos_of_fun(op)
-    if (@lib.el(@lib.int63_to_int(@lib.sub63(rec_argn, 1L)), args) == subtm) {
+    if (@lib.el(@lib.int64_to_int((rec_argn - 1L)), args) == subtm) {
       true
     } else {
       raise Failure("")
@@ -795,7 +795,7 @@ fn[TA, TB] generateproposals_p_l(x147 : TA, x148 : @kernel.Term, x149 : TB, x150
       let (op, args) = @basics.strip_comb(tm_1)
       let recpos = get_rec_pos_of_fun(op)
       let s = if (recpos > 0L) {
-        @list.List([@lib.el(@lib.int63_to_int(@lib.sub63(recpos, 1L)), args)])
+        @list.List([@lib.el(@lib.int64_to_int((recpos - 1L)), args)])
       } else {
         @list.List([])
       }
@@ -852,7 +852,7 @@ pub fn get_proposal_term_occs(x164 : @list.List[@kernel.Term], x165 : @kernel.Te
   @lib.itlist(fn(x170 : Int64, x171 : Int64) -> Int64 raise {
     let s172 = (fn(x168 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x169 : Int64) -> Int64 raise {
-        @lib.add63(x168, x169)
+        (x168 + x169)
       }
     })(x170)
     s172(x171)
@@ -1083,7 +1083,7 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
         let args_1 = x230
         fn(x231 : @list.List[@kernel.Term]) -> Bool raise {
           let args_p = x231
-          let v = @lib.el(@lib.int63_to_int(@lib.sub63(r, 1L)), args_1)
+          let v = @lib.el(@lib.int64_to_int((r - 1L)), args_1)
           (@kernel.is_var(v) && @lib.mem(v, @support.remove_el(r, args_p).1))
         }
       }
@@ -1103,7 +1103,7 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
     Failure(_) => raise Failure("")
     e => raise e
   }
-  let v_1 = @lib.el(@lib.int63_to_int(@lib.sub63(get_rec_pos_of_fun(f), 1L)), args_3)
+  let v_1 = @lib.el(@lib.int64_to_int((get_rec_pos_of_fun(f) - 1L)), args_3)
   let t235 = @kernel.type_of(v_1)
   let v_p = distinct_var(@kernel.frees(tm), t235)
   let gen = separate(f, v_1, v_p, false, tm)

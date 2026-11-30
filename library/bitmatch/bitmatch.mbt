@@ -2342,10 +2342,8 @@ pub fn bm_analyze_pat(
         @kernel.Term::Comb(@kernel.Term::Const("CONSPAT", _), p),
         a_1
       ) => {
-        let n = @num.int63_of_num(
-          @basics.dest_finty(dest_word_ty(@kernel.type_of(a_1))),
-        )
-        if @lib.add63(i, n) > sz {
+        let n = @num.int64_of_num(@basics.dest_finty(dest_word_ty(@kernel.type_of(a_1))))
+        if (i + n) > sz {
           raise @num.InvalidArgument("incorrect bit length")
         } else {
           match
@@ -2353,7 +2351,7 @@ pub fn bm_analyze_pat(
               @kernel.Term::Comb(@kernel.Term::Const("word1", _), a_2) =>
                 @lib.array_set(
                   a,
-                  @lib.int63_to_int(i),
+                  @lib.int64_to_int(i),
                   match a_2 {
                     @kernel.Term::Const("T", _) => Some(true)
                     @kernel.Term::Const("F", _) => Some(false)
@@ -2373,19 +2371,19 @@ pub fn bm_analyze_pat(
                   let a_4 = x257
                   match a_4 {
                     @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), a_5) => {
-                      @lib.array_set(a, @lib.int63_to_int(n_1), Some(false))
-                      analyze_num(@lib.add63(n_1, 1L), a_5)
+                      @lib.array_set(a, @lib.int64_to_int(n_1), Some(false))
+                      analyze_num((n_1 + 1L), a_5)
                     }
                     @kernel.Term::Comb(@kernel.Term::Const("BIT1", _), a_6) => {
-                      @lib.array_set(a, @lib.int63_to_int(n_1), Some(true))
-                      analyze_num(@lib.add63(n_1, 1L), a_6)
+                      @lib.array_set(a, @lib.int64_to_int(n_1), Some(true))
+                      analyze_num((n_1 + 1L), a_6)
                     }
                     @kernel.Term::Const("_0", _) => {
                       let t258 = Some(false)
                       @lib.array_fill(
                         a,
-                        @lib.int63_to_int(n_1),
-                        @lib.int63_to_int(@lib.sub63(sz, n_1)),
+                        @lib.int64_to_int(n_1),
+                        @lib.int64_to_int((sz - n_1)),
                         t258,
                       )
                     }
@@ -2397,13 +2395,13 @@ pub fn bm_analyze_pat(
               @kernel.Term::Var(_, _) =>
                 @lib.array_fill(
                   a,
-                  @lib.int63_to_int(i),
-                  @lib.int63_to_int(n),
+                  @lib.int64_to_int(i),
+                  @lib.int64_to_int(n),
                   None,
                 )
               _ => raise Failure("bm_analyze_pat")
             }) {
-            _ => go(@lib.add63(i, n), p)
+            _ => go((i + n), p)
           }
         }
       }
@@ -2902,8 +2900,8 @@ fn step_41() -> Unit raise {
       match (a, b_1) {
         (None, _) => a
         (_, None) => None
-        (Some((a0, a1)), Some(false)) => Some((@lib.add63(a0, 1L), a1))
-        (Some((a0_1, a1_1)), Some(true)) => Some((a0_1, @lib.add63(a1_1, 1L)))
+        (Some((a0, a1)), Some(false)) => Some(((a0 + 1L), a1))
+        (Some((a0_1, a1_1)), Some(true)) => Some((a0_1, (a1_1 + 1L)))
       }
     }
   }
@@ -2940,8 +2938,8 @@ fn step_41() -> Unit raise {
                       let a_1 = x315
                       @lib.array_set(
                         analysis,
-                        @lib.int63_to_int(i_1),
-                        amerge(@lib.array_get(analysis, @lib.int63_to_int(i_1)))(
+                        @lib.int64_to_int(i_1),
+                        amerge(@lib.array_get(analysis, @lib.int64_to_int(i_1)))(
                           a_1,
                         ),
                       )
@@ -2961,7 +2959,7 @@ fn step_41() -> Unit raise {
                   match a_2 {
                     Some((n1, n2)) if !physical_equal(n1, 0L) &&
                       !physical_equal(n2, 0L) => {
-                      let v = @lib.abs63(@lib.sub63(n1, n2))
+                      let v = Int64::abs((n1 - n2))
                       match r_1.val {
                         Some((v_p, _)) if v_p <= v => ()
                         _ => {
@@ -3027,7 +3025,7 @@ fn step_41() -> Unit raise {
                         ),
                       ) => {
                         let (cls1, cls2, th1, th2) = split_ths((cls_2, cs_3))
-                        if (match @lib.array_get(cl, @lib.int63_to_int(i_3)) {
+                        if (match @lib.array_get(cl, @lib.int64_to_int(i_3)) {
                             Some(b_2) => b_2
                             _ => raise @lib.MatchFailure("tscript.ml:595")
                           }) {
@@ -3042,7 +3040,7 @@ fn step_41() -> Unit raise {
                         let (cls1_1, cls2_1, th1_1, th2_1) = split_ths(
                           (cls_3, cs_4),
                         )
-                        if (match @lib.array_get(cl_1, @lib.int63_to_int(i_3)) {
+                        if (match @lib.array_get(cl_1, @lib.int64_to_int(i_3)) {
                             Some(b_3) => b_3
                             _ => raise @lib.MatchFailure("tscript.ml:601")
                           }) {
@@ -3099,9 +3097,7 @@ pub fn bm_build_tree(
       @kernel.Term::Comb(@kernel.Term::Const("_BITMATCH", _), e),
       cs
     ) as tm => {
-      let sz = @num.int63_of_num(
-        @basics.dest_finty(dest_word_ty(@kernel.type_of(e))),
-      )
+      let sz = @num.int64_of_num(@basics.dest_finty(dest_word_ty(@kernel.type_of(e))))
       let cls = bm_analyze_clauses(sz, cs)
       (cls, bm_build_tree_p(sz)(cls)(tm))
     }
@@ -4155,7 +4151,7 @@ pub fn[TA] get_dt(
   match x439 {
     DiscrimTree::Leaf_dt(a_1) => (@list.List([]), a_1)
     DiscrimTree::Split_dt(i, bit, tr1, tr2) =>
-      match @lib.array_get(a, @lib.int63_to_int(i)) {
+      match @lib.array_get(a, @lib.int64_to_int(i)) {
         None => raise Failure("get_dt splitting on " + Int64::to_string(i))
         Some(b) => {
           let (stk, r) = get_dt(a, if b { tr2 } else { tr1 })
@@ -4190,7 +4186,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
       a
     ) => {
       let n = dest_word_ty(@kernel.type_of(a))
-      let n_1 = @num.int63_of_num(@basics.dest_finty(n))
+      let n_1 = @num.int64_of_num(@basics.dest_finty(n))
       let t444 = @num.num_of_int64(n_1)
       let m = @num.power_num(@num.num_of_int64(2L), t444)
       let i_p = @num.quo_num(i, m)
@@ -4229,12 +4225,12 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
               if (i_1 & 1L) != 0L {
                 r
               } else {
-                let t447 = @lib.add63(r, 1L)
-                f(@lib.lsr63(i_1, 1L), t447)
+                let t447 = (r + 1L)
+                f(@lib.lsr_int64(i_1, 1L), t447)
               }
             }
-            let t448 = @num.int63_of_num(n_p)
-            Some(f(@num.int63_of_num(a_p) ^ t448, 0L))
+            let t448 = @num.int64_of_num(n_p)
+            Some(f(@num.int64_of_num(a_p) ^ t448, 0L))
           }
         }
         @kernel.Term::Var(_, _) => None
@@ -4244,7 +4240,7 @@ pub fn bitpat_matches(x442 : @kernel.Term, x443 : @num.Num) -> Int64? raise {
         Some(j) => Some(j)
         None =>
           match bitpat_matches(p_1, i_p) {
-            Some(j_1) => Some(@lib.add63(j_1, n_1))
+            Some(j_1) => Some((j_1 + n_1))
             None => None
           }
       }
@@ -4753,7 +4749,7 @@ fn step_52() -> Unit raise {
         a
       ) => {
         let n_1 = dest_word_ty(@kernel.type_of(a))
-        let n_2 = @num.int63_of_num(@basics.dest_finty(n_1))
+        let n_2 = @num.int64_of_num(@basics.dest_finty(n_1))
         let t508 = @num.num_of_int64(n_2)
         let m = @num.power_num(@num.num_of_int64(2L), t508)
         let i_p = @num.quo_num(i, m)
@@ -5194,11 +5190,11 @@ pub fn bitmatch_conv(x549 : @kernel.Term) -> @kernel.Thm raise {
       _
     ) if @nums.is_numeral(n_1) => {
       let (a, tr) = bm_build_pos_tree(tm)
-      let n_2 = @num.int63_of_num(@basics.dest_numeral(n_1))
-      let sz = @num.int63_of_num(@basics.dest_finty(n))
+      let n_2 = @num.int64_of_num(@basics.dest_numeral(n_1))
+      let sz = @num.int64_of_num(@basics.dest_finty(n))
       let a_1 = @lib.array_init(sz, fn(x550 : Int64) -> Bool? raise {
         let i = x550
-        Some(!physical_equal(n_2 & @lib.lsl63(1L, i), 0L))
+        Some(!physical_equal(n_2 & (1L << Int64::to_int(i)), 0L))
       })
       match get_dt(a_1, tr).1.1 {
         More(th, tail=_) => {
@@ -5337,9 +5333,7 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
                       e => raise e
                     }
                   Empty => {
-                    let sz = @num.int63_of_num(
-                      @basics.dest_finty(dest_word_ty(@kernel.type_of(e))),
-                    )
+                    let sz = @num.int64_of_num(@basics.dest_finty(dest_word_ty(@kernel.type_of(e))))
                     let a = bm_analyze_pat(sz)(pat)
                     fn check_disj(
                       x563 : @list.List[@kernel.Thm],
@@ -5356,7 +5350,7 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
                                 let x = x565
                                 let t566 = @lib.array_get(
                                   a_p,
-                                  @lib.int63_to_int(i),
+                                  @lib.int64_to_int(i),
                                 )
                                 match (x, t566, r.val) {
                                   (Some(b), Some(c_2), None) if !physical_equal(
@@ -6457,7 +6451,7 @@ pub fn bm_seq_numeral(
       cs
     ) => {
       let n = dest_word_ty(@kernel.type_of(e))
-      let sz = @num.int63_of_num(@basics.dest_finty(n))
+      let sz = @num.int64_of_num(@basics.dest_finty(n))
       let word = @kernel.mk_const(
         "word",
         @list.List([(n, @term_syntax.parse_type("N"))]),
@@ -6512,7 +6506,7 @@ pub fn bm_seq_numeral(
                     @bool.prove_hyp(th_p, @kernel.inst_rule(ls, th))
                   }
                   Some(i_1) =>
-                    match @lib.array_get(pats, @lib.int63_to_int(i_1)) {
+                    match @lib.array_get(pats, @lib.int64_to_int(i_1)) {
                       Some(th_p_1) => {
                         let th1 = inst(e_p_1)(th_p_1)
                         let th2 = match @lib.hd(@kernel.hyp(th1)) {
@@ -6585,8 +6579,8 @@ fn step_56() -> Unit raise {
           x686 : Int64,
         ) -> Bool raise {
           let idx = x686
-          let t687 = @lib.array_get(pat0, @lib.int63_to_int(idx))
-          match (t687, @lib.array_get(pat1, @lib.int63_to_int(idx))) {
+          let t687 = @lib.array_get(pat0, @lib.int64_to_int(idx))
+          match (t687, @lib.array_get(pat1, @lib.int64_to_int(idx))) {
             (Some(b0), Some(b1)) => b0 == b1
             (_, _) => true
           }
@@ -6596,7 +6590,7 @@ fn step_56() -> Unit raise {
           if idx_1 == sz {
             true
           } else {
-            overlaps_i(idx_1) && overlaps_all(@lib.add63(idx_1, 1L))
+            overlaps_i(idx_1) && overlaps_all((idx_1 + 1L))
           }
         }
         overlaps_all(0L)
@@ -6613,7 +6607,7 @@ fn step_56() -> Unit raise {
         let valty = @kernel.type_of(bitval)
         match valty {
           @kernel.HolType::Tyapp("word", More(n_1, tail=Empty)) => {
-            let bitwidth = @num.int63_of_num(@basics.dest_finty(n_1))
+            let bitwidth = @num.int64_of_num(@basics.dest_finty(n_1))
             let pattern_arrs = bm_analyze_clauses(bitwidth, patterns)
             @lib.list_iteri(
               fn(x690 : Int, x691 : FixedArray[Bool?]) -> Unit raise {
@@ -6673,7 +6667,7 @@ fn[TA] first_n_l(x681 : @list.List[TA], x682 : Int64) -> @list.List[TA] raise {
     @list.List([])
   } else {
     match l {
-      More(h, tail=t) => first_n_l(t, @lib.sub63(n, 1L)).prepend(h)
+      More(h, tail=t) => first_n_l(t, (n - 1L)).prepend(h)
       Empty => @list.List([])
     }
   }

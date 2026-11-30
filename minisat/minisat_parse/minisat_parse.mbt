@@ -190,12 +190,12 @@ pub fn sat_getint(x4 : @lib.InChannel) -> Int64 raise {
   }
   let lsl : (Int) -> ((Int64) -> Int raise) raise = fn(x9 : Int) -> ((Int64) -> Int raise) raise {
     fn(x10 : Int64) -> Int raise {
-      (x9 << @lib.int63_to_int(x10))
+      (x9 << @lib.int64_to_int(x10))
     }
   }
   let lsr : (Int) -> ((Int64) -> Int raise) raise = fn(x11 : Int) -> ((Int64) -> Int raise) raise {
     fn(x12 : Int64) -> Int raise {
-      (x11 >> @lib.int63_to_int(x12))
+      (x11 >> @lib.int64_to_int(x12))
     }
   }
   let byte0 = sat_getchar(is_)
@@ -252,7 +252,7 @@ pub fn sat_getint(x4 : @lib.InChannel) -> Int64 raise {
 pub fn isrootclauseidx(x27 : FixedArray[Clause], x28 : Int64) -> Bool raise {
   let cl = x27
   let ci = x28
-  match @lib.array_get(cl, @lib.int63_to_int(ci)) {
+  match @lib.array_get(cl, @lib.int64_to_int(ci)) {
     Clause::Root(_) => true
     _ => false
   }
@@ -268,7 +268,7 @@ pub fn literaltoint2(x29 : @kernel.Term) -> Int64 raise {
   } else {
     0L
   }
-  @lib.add63(@lib.mul63(2L, @lib.sub63(vnum, 1L)), t30)
+  ((2L * (vnum - 1L)) + t30)
 }
 
 ///|
@@ -276,7 +276,7 @@ pub fn literaltoint2(x29 : @kernel.Term) -> Int64 raise {
 pub fn literaltoint3(x31 : @kernel.Term) -> ((Bool, Int64)) raise {
   let p = x31
   let (sign, vnum) = @dimacs_tools.literaltoint(p)
-  (sign, @lib.sub63(vnum, 1L))
+  (sign, (vnum - 1L))
 }
 
 ///|
@@ -291,8 +291,8 @@ pub fn getintroot(x32 : @lib.InChannel, x33 : Int64) -> @list.List[Int64] raise 
     if (v == 0L) {
       @lib.rev(acc).prepend(idx)
     } else {
-      let t36 = acc.prepend(@lib.add63(idx_p, v))
-      loop_(@lib.add63(idx_p, v), t36)
+      let t36 = acc.prepend((idx_p + v))
+      loop_((idx_p + v), t36)
     }
   }
   let res = loop_(idx, @list.List([]))
@@ -304,7 +304,7 @@ pub fn getintroot(x32 : @lib.InChannel, x33 : Int64) -> @list.List[Int64] raise 
 pub fn is_compl(x37 : Int64, x38 : Int64) -> Bool raise {
   let l1 = x37
   let l2 = x38
-  ((@lib.abs63(@lib.sub63(l2, l1)) == 1L) && (@lib.mod63(l1, 2L) == 0L))
+  ((Int64::abs((l2 - l1)) == 1L) && (@lib.mod_int64(l1, 2L) == 0L))
 }
 
 ///|
@@ -323,7 +323,7 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
   let lr = x44
   let il = x45
   let rcv = x46
-  let rc = @lib.array_get(rcv, @lib.int63_to_int(lr))
+  let rc = @lib.array_get(rcv, @lib.int64_to_int(lr))
   let rcl = @basics.disjuncts(rc)
   let lnl = @lib.map(literaltoint3, rcl)
   let lns = @lib.fold_left(fn(x47 : @oset.T[(Bool, Int64)], x48 : (Bool, Int64)) -> @oset.T[(Bool, Int64)] raise {
@@ -337,20 +337,20 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
         Int::to_int64(@lib.compare(x49, x50))
       }
     })(x51)
-    @lib.int63_to_int(s53(x52))
+    @lib.int64_to_int(s53(x52))
   }, @lib.setify(@lib.map(fn(x54 : (Bool, Int64)) -> Int64 raise {
     let (isn, vi) = x54
     if isn {
-      @lib.add63(@lib.mul63(2L, vi), 1L)
+      ((2L * vi) + 1L)
     } else {
-      @lib.mul63(2L, vi)
+      (2L * vi)
     }
   }, lnl)))
   if issameclause(il, slnl) {
-    @lib.array_set(scl, @lib.int63_to_int(lr), cc)
+    @lib.array_set(scl, @lib.int64_to_int(lr), cc)
     (lr, (rc, lns))
   } else {
-    getnextrootclause(scl, vc, cc, @lib.add63(lr, 1L), il, rcv)
+    getnextrootclause(scl, vc, cc, (lr + 1L), il, rcv)
   }
 }
 
@@ -365,14 +365,14 @@ pub fn[TA] addclause(x55 : FixedArray[Int64], x56 : TA, x57 : Int64, x58 : Int64
   let fin = x60
   let sr = x61
   let lit1 = x62
-  let l = getintroot(fin, @lib.lsr63(lit1, 1L))
+  let l = getintroot(fin, @lib.lsr_int64(lit1, 1L))
   let res = match l {
     Empty => raise Failure(("addClause:Failed parsing clause " + (Int64::to_string(cc) + "\n")))
     _ => {
       let (lr_1, (t, lns)) = getnextrootclause(scl, vc, cc, lr, l, rcv)
       let t63 = sr.prepend(Clause::Root(Rootc::Ll(t, lns)))
-      let t64 = @lib.add63(lr_1, 1L)
-      (@lib.add63(cc, 1L), t64, t63)
+      let t64 = (lr_1 + 1L)
+      ((cc + 1L), t64, t63)
     }
   }
   res
@@ -387,13 +387,13 @@ pub fn getintbranch(x65 : @lib.InChannel, x66 : Int64, x67 : Int64) -> ((@list.L
   fn loop_(x68 : @list.List[(Int64, Int64)], x69 : Int64) -> ((@list.List[(Int64, Int64)], Int64)) raise {
     let acc = x68
     let len = x69
-    let v = @lib.sub63(sat_getint(fin), 1L)
+    let v = (sat_getint(fin) - 1L)
     if (v == (-1L)) {
-      let t70 = @lib.add63(len, 1L)
+      let t70 = (len + 1L)
       (@lib.rev(acc).prepend((v, h)), t70)
     } else {
-      let ci = @lib.sub63(id, sat_getint(fin))
-      loop_(acc.prepend((v, ci)), @lib.add63(len, 1L))
+      let ci = (id - sat_getint(fin))
+      loop_(acc.prepend((v, ci)), (len + 1L))
     }
   }
   let res = loop_(@list.List([]), 0L)
@@ -408,12 +408,12 @@ pub fn addbranch(x71 : @lib.InChannel, x72 : @list.List[Clause], x73 : Int64, x7
   let cc = x73
   let id = x74
   let tc = x75
-  let (br, brl) = getintbranch(fin, id, @lib.sub63(id, @lib.lsr63(tc, 1L)))
+  let (br, brl) = getintbranch(fin, id, (id - @lib.lsr_int64(tc, 1L)))
   let res = if (brl == 1L) {
     (cc, false, sr)
   } else {
     let t76 = sr.prepend(Clause::Chain(br, brl))
-    (@lib.add63(cc, 1L), true, t76)
+    ((cc + 1L), true, t76)
   }
   res
 }
@@ -440,11 +440,11 @@ pub fn[TA] readtrace_aux(x77 : FixedArray[Int64], x78 : TA, x79 : Int64, x80 : I
   } else {
     if ((tmp & 1L) == 0L) {
       let (cc_1, lr_1, sr_1) = addclause(scl, vc, cc, lr, rcv, fin, sr, tmp)
-      readtrace_aux(scl, vc, cc_1, lr_1, rcv, fin, sr_1, @lib.add63(id, 1L))
+      readtrace_aux(scl, vc, cc_1, lr_1, rcv, fin, sr_1, (id + 1L))
     } else {
       let (cc_2, isch, sr_p) = addbranch(fin, sr, cc, id, tmp)
       if isch {
-        readtrace_aux(scl, vc, cc_2, lr, rcv, fin, sr_p, @lib.add63(id, 1L))
+        readtrace_aux(scl, vc, cc_2, lr, rcv, fin, sr_p, (id + 1L))
       } else {
         readtrace_aux(scl, vc, cc_2, lr, rcv, fin, sr_p, id)
       }
@@ -489,13 +489,13 @@ pub fn mk_sk(x90 : FixedArray[Clause], x91 : FixedArray[Bool], x92 : Int64) -> @
   let ch_1 = @lib.fold_left(fn(x93 : @list.List[@list.List[Int64]], x94 : (Int64, Int64)) -> @list.List[@list.List[Int64]] raise {
     let ch = x93
     let (v, cci) = x94
-    if (@lib.array_get(ca, @lib.int63_to_int(cci)) || isrootclauseidx(cl, cci)) {
+    if (@lib.array_get(ca, @lib.int64_to_int(cci)) || isrootclauseidx(cl, cci)) {
       ch
     } else {
       ch.prepend(mk_sk(cl, ca, cci))
     }
-  }, @list.List([]), getchain(@lib.array_get(cl, @lib.int63_to_int(ci))))
-  @lib.array_set(ca, @lib.int63_to_int(ci), true)
+  }, @list.List([]), getchain(@lib.array_get(cl, @lib.int64_to_int(ci))))
+  @lib.array_set(ca, @lib.int64_to_int(ci), true)
   @lib.flat(ch_1).prepend(ci)
 }
 
@@ -513,10 +513,10 @@ pub fn[TA] parseminisatproof(x95 : Int64, x96 : String, x97 : TA, x98 : FixedArr
       let _ = @lib.fold_left(fn(x99 : Int64, x100 : Clause) -> Int64 raise {
         let i = x99
         let c = x100
-        @lib.array_set(cl, @lib.int63_to_int(@lib.sub63(i, 1L)), c)
-        @lib.sub63(i, 1L)
+        @lib.array_set(cl, @lib.int64_to_int((i - 1L)), c)
+        (i - 1L)
       }, cc, sr)
-      let t101 = @lib.sub63(cc, 1L)
+      let t101 = (cc - 1L)
       let sk = mk_sk(cl, @lib.array_make(srl, false), t101)
       Some((cl, sk, scl, srl, cc))
     }

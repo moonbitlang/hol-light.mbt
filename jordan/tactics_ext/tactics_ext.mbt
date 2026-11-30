@@ -64,11 +64,11 @@ pub fn print_rev_goalstate(x3 : Int64, x4 : ((@list.List[@kernel.Term], (@list.L
       })((fn(x10 : Int64) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
         (fn(x8 : Int64) -> ((@list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise) raise {
           fn(x9 : @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
-            @lib.el(@lib.int63_to_int(x8), x9)
+            @lib.el(@lib.int64_to_int(x8), x9)
           }
         })(x10)(gl)
       })(x11))
-    }, @lib.rev(@lib.range(0L, @lib.sub63(k, 1L))))
+    }, @lib.rev(@lib.range(0L, (k - 1L))))
   }
 }
 
@@ -86,11 +86,11 @@ pub fn print_rev_goalstack(x12 : @list.List[((@list.List[@kernel.Term], (@list.L
       let (_, gl_1, _) as gs_1 = @lib.hd(l)
       let (_, gl0, _) = @lib.hd(@lib.tl(l))
       let t13 = Int::to_int64(@lib.length(gl0))
-      let p = @lib.sub63(Int::to_int64(@lib.length(gl_1)), t13)
+      let p = (Int::to_int64(@lib.length(gl_1)) - t13)
       let p_p = if (p < 1L) {
         1L
       } else {
-        @lib.add63(p, 1L)
+        (p + 1L)
       }
       print_rev_goalstate(p_p, gs_1)
     }
@@ -154,8 +154,8 @@ pub fn undisch_el_tac(x21 : Int64, x22 : (@list.List[(String, @kernel.Thm)], @ke
   let (asl, w) = x22
   try {
     let t23 = @lib_ext.drop_(i, asl)
-    let (sthm, asl_p) = (@lib.el(@lib.int63_to_int(i), asl), t23)
-    let tm = @kernel.concl(@lib.el(@lib.int63_to_int(i), asl).1)
+    let (sthm, asl_p) = (@lib.el(@lib.int64_to_int(i), asl), t23)
+    let tm = @kernel.concl(@lib.el(@lib.int64_to_int(i), asl).1)
     let thm = sthm.1
     (@tactics.null_meta, @list.List([(asl_p, @bool.mk_imp(tm, w))]), fn(x24 : (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), x25 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
       let i_1 = x24
@@ -193,7 +193,7 @@ fn step_5() -> Unit raise {
       if (j <= i_1) {
         j
       } else {
-        @lib.sub63(j, 1L)
+        (j - 1L)
       }
     }, x32)
   }
@@ -229,7 +229,7 @@ fn step_6() -> Unit raise {
       if (j <= i) {
         j
       } else {
-        @lib.sub63(j, 1L)
+        (j - 1L)
       }
     }, x40)
   }
@@ -252,7 +252,7 @@ pub type Goalthm = (@tactics.Goal) -> @kernel.Thm raise
 pub fn hyp_int(x45 : Int64, x46 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise {
   let i = x45
   let (asl, _) = x46
-  @lib.el(@lib.int63_to_int(i), asl).1
+  @lib.el(@lib.int64_to_int(i), asl).1
 }
 
 ///|

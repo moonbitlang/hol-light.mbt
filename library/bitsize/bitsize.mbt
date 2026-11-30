@@ -1051,7 +1051,7 @@ fn step_25() -> Unit raise {
       k
     } else {
       let t114 = @num.quo_num(n, @num.num_2)
-      bitfun(@lib.add63(k, 1L), t114)
+      bitfun((k + 1L), t114)
     }
   }
   bitsize_conv_c.set(fn(x115 : @kernel.Term) -> @kernel.Thm raise {

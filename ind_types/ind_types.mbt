@@ -4146,7 +4146,7 @@ fn step_33() -> Unit raise {
   ) -> @kernel.Term raise {
     let n = x356
     @lib.funpow(
-      @lib.int63_to_int(n),
+      @lib.int64_to_int(n),
       (x358 : @kernel.Term) => {
         @lib.curry(
           fn(x357 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -4400,7 +4400,7 @@ fn step_33() -> Unit raise {
         @list.List([])
       } else {
         let t403 = @lib.tl(rights_1)
-        let t404 = mk_constructors(@lib.add63(n_2, 1L), t403)
+        let t404 = mk_constructors((n_2 + 1L), t403)
         let t402 = @lib.hd(rights_1)
         t404.prepend(mk_constructor(n_2)(t402))
       }
@@ -5386,7 +5386,7 @@ fn step_33() -> Unit raise {
       )
       let indices = @lib.map(
         sucivate,
-        @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(rargs_1)), 1L)),
+        @lib.range(0L, (Int::to_int64(@lib.length(rargs_1)) - 1L)),
       )
       let rindexed = @lib.map(
         (x669 : @kernel.Term) => {
@@ -6165,7 +6165,7 @@ fn step_38() -> Unit raise {
       @lib.hd(tys)
     } else {
       let (tys1, tys2) = @lib.chop_list(
-        @lib.int63_to_int(@lib.div63(k, 2L)),
+        @lib.int64_to_int(@lib.div_int64(k, 2L)),
         tys,
       )
       let t742 = mk_sum(tys2)
@@ -6315,7 +6315,7 @@ fn step_38() -> Unit raise {
           let i = x761
           @kernel.mk_vartype("Z" + Int64::to_string(i))
         },
-        @lib.range(0L, @lib.sub63(n, 1L)),
+        @lib.range(0L, (n - 1L)),
       )
       let sty = mk_sum(tys_1)
       let inls = mk_inls_1(sty)
@@ -6813,7 +6813,7 @@ fn step_44() -> Unit raise {
       let pat = x835
       let nums = @lib.map(
         @nums.mk_small_numeral,
-        @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(pat)), 1L)),
+        @lib.range(0L, (Int::to_int64(@lib.length(pat)) - 1L)),
       )
       let fn_ = @basics.genvar(
         @kernel.mk_type(
@@ -7877,10 +7877,10 @@ fn step_57() -> Unit raise {
           let (pevs0, pbod0) = @basics.strip_exists(@kernel.concl(sth0))
           let (pevs1, pbod1) = @basics.strip_exists(@kernel.concl(sth1))
           let t989 = @basics.conjuncts(pbod0)
-          let (pcjs0, qcjs0) = @lib.chop_list(@lib.int63_to_int(k), t989)
+          let (pcjs0, qcjs0) = @lib.chop_list(@lib.int64_to_int(k), t989)
           let t990 = @basics.conjuncts(pbod1)
-          let t991 = @lib.chop_list(@lib.int63_to_int(n), t990).1
-          let (pcjs1, qcjs1) = @lib.chop_list(@lib.int63_to_int(k), t991)
+          let t991 = @lib.chop_list(@lib.int64_to_int(n), t990).1
+          let (pcjs1, qcjs1) = @lib.chop_list(@lib.int64_to_int(k), t991)
           let t992 = @lib.map(grab_type, pcjs0)
           let tyal0 = @lib.setify(@lib.zip(@lib.map(grab_type, pcjs1), t992))
           let tyal1 = @lib.map(
@@ -7932,7 +7932,7 @@ fn step_57() -> Unit raise {
             },
             @basics.conjuncts(bod0),
           )
-          let (lcjs0, rcjs0) = @lib.chop_list(@lib.int63_to_int(k), t999)
+          let (lcjs0, rcjs0) = @lib.chop_list(@lib.int64_to_int(k), t999)
           let t1003 = @basics.conjuncts(bod1)
           let t1004 = @lib.map(
             fn(x1002 : @kernel.Term) -> @kernel.Term raise {
@@ -7948,9 +7948,9 @@ fn step_57() -> Unit raise {
                 })(x1002),
               )
             },
-            @lib.chop_list(@lib.int63_to_int(n), t1003).1,
+            @lib.chop_list(@lib.int64_to_int(n), t1003).1,
           )
-          let (lcjs1, rcjsx) = @lib.chop_list(@lib.int63_to_int(k), t1004)
+          let (lcjs1, rcjsx) = @lib.chop_list(@lib.int64_to_int(k), t1004)
           let rcjs1 = @lib.map(
             fn(x1005 : @kernel.Term) -> @kernel.Term raise {
               let t = x1005
@@ -8148,9 +8148,9 @@ fn step_57() -> Unit raise {
           let eee = @lib.map(
             fn(x1033 : Int64) -> Bool raise {
               let n_1 = x1033
-              @lib.mod63(n_1, 2L) == 0L
+              @lib.mod_int64(n_1, 2L) == 0L
             },
-            @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(cjs_1)), 1L)),
+            @lib.range(0L, (Int::to_int64(@lib.length(cjs_1)) - 1L)),
           )
           let (cjs1, cjs2) = @lib.partition(
             fn(x1034 : (Bool, @kernel.Term)) -> Bool raise { x1034.0 },
@@ -8559,7 +8559,7 @@ fn step_57() -> Unit raise {
           ((x1115 : @kernel.Term) => @kernel.inst(tyins, x1115))(x1116)
         })(@kernel.rand(x1117))
       },
-      @lib.chop_list(@lib.int63_to_int(k_1), cjs_2).0,
+      @lib.chop_list(@lib.int64_to_int(k_1), cjs_2).0,
     )
     let mtys = @lib.itlist(
       fn(
@@ -9582,8 +9582,8 @@ fn step_59() -> Unit raise {
         r_1
       }
       let cjs_p = @lib.subtract(eqs, @list.List([eq])).prepend(eq)
-      let t1261 = @lib.add63(1L, Int::to_int64(@lib.index(v, @lib.rev(evs))))
-      let n = @lib.sub63(Int::to_int64(@lib.length(evs)), t1261)
+      let t1261 = (1L + Int::to_int64(@lib.index(v, @lib.rev(evs))))
+      let n = (Int::to_int64(@lib.length(evs)) - t1261)
       let th1 = @canon.conj_aci_rule(
         @basics.mk_eq(bod, @bool.list_mk_conj(cjs_p)),
       )
@@ -9591,7 +9591,7 @@ fn step_59() -> Unit raise {
       let t1265 = @kernel.rand(@kernel.concl(th2))
       let t1266 = push_exists_conv(baseconv)
       let th3 = @lib.funpow(
-        @lib.int63_to_int(n),
+        @lib.int64_to_int(n),
         fn(
           x1262 : (@kernel.Term) -> @kernel.Thm raise,
         ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
@@ -9925,8 +9925,8 @@ fn step_60() -> Unit raise {
         r_1
       }
       let cjs_p = @lib.subtract(eqs, @list.List([eq])).prepend(eq)
-      let t1320 = @lib.add63(1L, Int::to_int64(@lib.index(v, @lib.rev(avs))))
-      let n = @lib.sub63(Int::to_int64(@lib.length(avs)), t1320)
+      let t1320 = (1L + Int::to_int64(@lib.index(v, @lib.rev(avs))))
+      let n = (Int::to_int64(@lib.length(avs)) - t1320)
       let th1 = @canon.conj_aci_rule(
         @basics.mk_eq(ant, @bool.list_mk_conj(cjs_p)),
       )
@@ -9938,7 +9938,7 @@ fn step_60() -> Unit raise {
       let t1324 = @kernel.rand(@kernel.concl(th3))
       let t1325 = push_forall_conv(baseconv)
       let th4 = @lib.funpow(
-        @lib.int63_to_int(n),
+        @lib.int64_to_int(n),
         fn(
           x1321 : (@kernel.Term) -> @kernel.Thm raise,
         ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {

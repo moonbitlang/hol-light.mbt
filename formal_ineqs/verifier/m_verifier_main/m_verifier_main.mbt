@@ -1005,7 +1005,7 @@ pub fn mk_float_domain(x237 : Int64, x238 : (@kernel.Term, @kernel.Term)) -> ((@
   let b_vars = @misc_vars.mk_real_vars(n, "b")
   let c_vars = @misc_vars.mk_real_vars(n, "c")
   let d_vars = @misc_vars.mk_real_vars(n, "d")
-  let t259 = @lib.array_get(@m_verifier.subset_interval_thms_array(), @lib.int63_to_int(n))
+  let t259 = @lib.array_get(@m_verifier.subset_interval_thms_array(), @lib.int64_to_int(n))
   let t257 = @lib.zip(b_vals, b_vars)
   let t254 = @lib.zip(a_vals, a_vars)
   let t251 = @lib.zip(zz_list, d_vars)
@@ -1092,10 +1092,10 @@ fn step_6() -> Unit raise {
           Int::to_int64(@lib.compare(x282, x283))
         }
       })(x284)
-      @lib.int63_to_int(s286(x285))
+      @lib.int64_to_int(s286(x285))
     }, @kernel.frees(expr_tm))
     let n = Int::to_int64(@lib.length(vars))
-    let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int63_to_int(if (n == 0L) {
+    let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int64_to_int(if (n == 0L) {
       1L
     } else {
       n
@@ -1135,12 +1135,12 @@ fn step_7() -> Unit raise {
           Int::to_int64(@lib.compare(x290, x291))
         }
       })(x292)
-      @lib.int63_to_int(s294(x293))
+      @lib.int64_to_int(s294(x293))
     }, @lib.unions(@lib.map(fn(x295 : @kernel.Term) -> @list.List[@kernel.Term] raise {
       @kernel.frees(x295)
     }, expr_tms)))
     let n = Int::to_int64(@lib.length(vars))
-    let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int63_to_int(if (n == 0L) {
+    let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int64_to_int(if (n == 0L) {
       1L
     } else {
       n
@@ -1310,7 +1310,7 @@ pub fn normalize_result(x326 : Bool, x327 : @kernel.Term, x328 : @kernel.Thm, x3
     @kernel.concl(x334)
   })(th0))
   let th1 = @bool.spec(v1, th0)
-  let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int63_to_int(n))))
+  let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))
   let th2 = @bool.undisch_all(@simp.rewrite_rule(@list.List([comp_thms]))(th1))
   let th3 = @bool.mp(imp_th1, th2)
   let t337 = @simp.rewrite_rule(@list.List([@sets.subset()]))
@@ -1319,7 +1319,7 @@ pub fn normalize_result(x326 : Bool, x327 : @kernel.Term, x328 : @kernel.Thm, x3
   })(t337(domain_sub_th))
   let th4 = @bool.disch_all(((x338 : @kernel.Thm) => @misc_functions.my_prove_hyp(dom_th, x338))(th3))
   let t339 = @m_taylor.gen_in_interval(n)
-  let th5 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(@m_taylor.dimindex_array(), @lib.int63_to_int(n)), t339, comp_thms]))(th4)
+  let th5 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t339, comp_thms]))(th4)
   if norm_flag {
     @bool.gen_all(th5)
   } else {
@@ -1503,7 +1503,7 @@ pub fn normalize_disj_result(x361 : Bool, x362 : @list.List[@kernel.Term], x363 
     @kernel.concl(x370)
   })(th0))
   let th1 = @bool.spec(v1, th0)
-  let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int63_to_int(n))))
+  let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))
   let th2 = @simp.rewrite_rule(@list.List([comp_thms]))(th1)
   let r_tm0 = @kernel.rand((fn(x371 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x371)
@@ -1520,7 +1520,7 @@ pub fn normalize_disj_result(x361 : Bool, x362 : @list.List[@kernel.Term], x363 
   })(t375(domain_sub_th))
   let th5 = @bool.disch_all(((x376 : @kernel.Thm) => @misc_functions.my_prove_hyp(dom_th, x376))(th4))
   let t377 = @m_taylor.gen_in_interval(n)
-  let th6 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(@m_taylor.dimindex_array(), @lib.int63_to_int(n)), t377, comp_thms]))(th5)
+  let th6 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t377, comp_thms]))(th5)
   if norm_flag {
     @bool.gen_all(th6)
   } else {

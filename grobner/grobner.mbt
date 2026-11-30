@@ -84,7 +84,7 @@ fn step_1() -> Unit raise {
       let n1 = @lib.itlist(
         fn(x7 : Int64, x8 : Int64) -> Int64 raise {
           let s9 = (fn(x5 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x6 : Int64) -> Int64 raise { @lib.add63(x5, x6) }
+            fn(x6 : Int64) -> Int64 raise { (x5 + x6) }
           })(x7)
           s9(x8)
         },
@@ -94,7 +94,7 @@ fn step_1() -> Unit raise {
       let n2 = @lib.itlist(
         fn(x12 : Int64, x13 : Int64) -> Int64 raise {
           let s14 = (fn(x10 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x11 : Int64) -> Int64 raise { @lib.add63(x10, x11) }
+            fn(x11 : Int64) -> Int64 raise { (x10 + x11) }
           })(x12)
           s14(x13)
         },
@@ -170,7 +170,7 @@ fn step_1() -> Unit raise {
       let t28 = @lib.map2(
         fn(x25 : Int64, x26 : Int64) -> Int64 raise {
           let s27 = (fn(x23 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x24 : Int64) -> Int64 raise { @lib.add63(x23, x24) }
+            fn(x24 : Int64) -> Int64 raise { (x23 + x24) }
           })(x25)
           s27(x26)
         },
@@ -271,7 +271,7 @@ fn step_1() -> Unit raise {
           if n1_1 < n2_1 {
             raise Failure("mdiv")
           } else {
-            @lib.sub63(n1_1, n2_1)
+            (n1_1 - n2_1)
           }
         },
         m1_3,
@@ -519,7 +519,7 @@ fn step_1() -> Unit raise {
         (p_10, History::Start(n_1))
       },
       pols,
-      @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(pols)), 1L)),
+      @lib.range(0L, (Int::to_int64(@lib.length(pols)) - 1L)),
     )
     let phists = @lib.filter(
       fn(
@@ -774,7 +774,7 @@ fn step_1() -> Unit raise {
             let t181 = ((x39, x40, x41) => grob_pow_l(grob_mul, x39, x40, x41))(
               vars_4,
               pol_6,
-              @lib.sub63(d_1, @lib.hd(m_6)),
+              (d_1 - @lib.hd(m_6)),
             )
             grob_cmul((c_7, @lib.tl(m_6)), t181)
           }
@@ -811,7 +811,7 @@ fn step_1() -> Unit raise {
             ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) raise {
               let (c_8, q_9) = x187
               let t188 = transform_polynomial(q_9)
-              (@lib.sub63(c_8, 1L), t188)
+              ((c_8 - 1L), t188)
             },
             @lib.filter(
               fn(
@@ -1507,7 +1507,7 @@ fn step_1() -> Unit raise {
                 Failure(_) =>
                   match prf_3 {
                     History::Start(m_9) =>
-                      @lib.el(@lib.int63_to_int(m_9), initpols)
+                      @lib.el(@lib.int64_to_int(m_9), initpols)
                     History::Add(p1_5, p2_5) => {
                       let t300 = run_proof(vars_12, p2_5)
                       let t301 = add_rule(run_proof(vars_12, p1_5))(t300)
@@ -1577,7 +1577,7 @@ fn step_1() -> Unit raise {
                 Failure(_) =>
                   match prf_6 {
                     History::Start(m_11) =>
-                      (@num.num_1, @lib.el(@lib.int63_to_int(m_11), initpols))
+                      (@num.num_1, @lib.el(@lib.int64_to_int(m_11), initpols))
                     History::Add(p1_6, p2_7) => {
                       let (d1, th1_3) = run_scaled_proof(vars_14, p1_6)
                       let (d2, th2_3) = run_scaled_proof(vars_14, p2_7)
@@ -1737,7 +1737,7 @@ fn step_1() -> Unit raise {
                   nth,
                 )
                 let th2_7 = @lib.funpow(
-                  @lib.int63_to_int(deg),
+                  @lib.int64_to_int(deg),
                   fn(x342 : @kernel.Thm) -> @kernel.Thm raise {
                     idom_rule(
                       ((x341 : @kernel.Thm) => @bool.conj(th1_7, x341))(x342),
@@ -1834,7 +1834,7 @@ fn step_1() -> Unit raise {
                 @lib.map(
                   fn(x354 : (Int64, @kernel.Term)) -> @kernel.Thm raise {
                     let (i_6, p_22) = x354
-                    let t355 = @lib.el(@lib.int63_to_int(i_6), eths_1)
+                    let t355 = @lib.el(@lib.int64_to_int(i_6), eths_1)
                     @equal.ap_term(@kernel.mk_comb(ring_mul_tm, p_22), t355)
                   },
                   pols_8,
@@ -1946,7 +1946,7 @@ fn step_1() -> Unit raise {
             let p_23 = @lib.assocd(n_8, cert_5, @list.List([]))
             holify_polynomial_1(vars_20)(p_23)
           },
-          @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(pols_9)), 1L)),
+          @lib.range(0L, (Int::to_int64(@lib.length(pols_9)) - 1L)),
         )
       }
     }
@@ -2052,7 +2052,7 @@ fn[TB] grob_pow_l(
       ),
     ])
   } else {
-    grob_mul(l_2, grob_pow(vars, l_2, @lib.sub63(n, 1L)))
+    grob_mul(l_2, grob_pow(vars, l_2, (n - 1L)))
   }
 }
 

@@ -82,12 +82,12 @@ pub fn atn_tables(x12 : Int64, x13 : Int64) -> ((@list.List[@informal_interval.I
   let n = x13
   let t1 = @lib.map(fn(x14 : Int64) -> Int64 raise {
     let i = x14
-    @lib.add63(@lib.mul63(4L, i), 1L)
-  }, @lib.range(0L, @lib.div63(n, 2L)))
+    ((4L * i) + 1L)
+  }, @lib.range(0L, @lib.div_int64(n, 2L)))
   let t2 = @lib.map(fn(x15 : Int64) -> Int64 raise {
     let i_1 = x15
-    @lib.add63(@lib.mul63(4L, i_1), 3L)
-  }, @lib.range(0L, @lib.sub63(@lib.div63(@lib.add63(n, 1L), 2L), 1L)))
+    ((4L * i_1) + 3L)
+  }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
   let f : (Int64) -> @informal_interval.Interval raise = fn(x16 : Int64) -> @informal_interval.Interval raise {
     let n_1 = x16
     if (n_1 == 1L) {
@@ -108,7 +108,7 @@ pub fn x_pow_over_fact(x18 : Double, x19 : Int64) -> Double raise {
   if (k <= 0L) {
     1.0
   } else {
-    let t20 = x_pow_over_fact(x, @lib.sub63(k, 1L))
+    let t20 = x_pow_over_fact(x, (k - 1L))
     ((x / Int64::to_double(k)) * t20)
   }
 }
@@ -119,7 +119,7 @@ pub fn n_of_p_atn(x21 : Double, x22 : Int64, x23 : (Int64) -> Bool raise) -> Int
   let x = x21
   let pp = x22
   let cond = x23
-  let t24 = Int64::to_double(@lib.sub63(@lib.neg63(pp), 1L))
+  let t24 = Int64::to_double(((-(pp)) - 1L))
   let t = @lib.float_pow(Int64::to_double(@informal_nat.arith_base()), t24)
   fn try_i(x25 : Int64) -> Int64 raise {
     let i = x25
@@ -129,15 +129,15 @@ pub fn n_of_p_atn(x21 : Double, x22 : Int64, x23 : (Int64) -> Bool raise) -> Int
       ()
     }
     if cond(i) {
-      let d = Int64::to_double(@lib.add63(@lib.mul63(2L, i), 1L))
+      let d = Int64::to_double(((2L * i) + 1L))
       let r = (@lib.float_pow(x, d) / d)
       if (@lib.compare(r, t) <= 0) {
         i
       } else {
-        try_i(@lib.add63(i, 1L))
+        try_i((i + 1L))
       }
     } else {
-      try_i(@lib.add63(i, 1L))
+      try_i((i + 1L))
     }
   }
   try_i(0L)
@@ -151,7 +151,7 @@ pub fn mk_atn_upper(x26 : Int64) -> ((@list.List[@informal_interval.Interval], @
     let i = x27
     ((i & 1L) == 0L)
   })
-  atn_tables(@lib.add63(pp, 1L), n)
+  atn_tables((pp + 1L), n)
 }
 
 ///|
@@ -162,7 +162,7 @@ pub fn mk_atn_lower(x28 : Int64) -> ((@list.List[@informal_interval.Interval], @
     let i = x29
     ((i & 1L) == 1L)
   })
-  atn_tables(@lib.add63(pp, 1L), n)
+  atn_tables((pp + 1L), n)
 }
 
 ///|
@@ -174,8 +174,8 @@ fn step_1() -> Unit raise {
     let pp = x30
     fn(x31 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x31
-      let (cs1, cs2) = @lib.array_get(tables, @lib.int63_to_int(pp))
-      let pp_1 = @lib.add63(pp, 1L)
+      let (cs1, cs2) = @lib.array_get(tables, @lib.int64_to_int(pp))
+      let pp_1 = (pp + 1L)
       let t = halfatn4_pos_hi(pp_1, x)
       let t4_high = @informal_poly.eval_pow4_high(pp_1, t)
       let (m, t4_low) = @informal_poly.eval_pow2_pow4_low(pp_1, t)
@@ -212,8 +212,8 @@ fn step_2() -> Unit raise {
     let pp = x32
     fn(x33 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x33
-      let (cs1, cs2) = @lib.array_get(tables, @lib.int63_to_int(pp))
-      let pp_1 = @lib.add63(pp, 1L)
+      let (cs1, cs2) = @lib.array_get(tables, @lib.int64_to_int(pp))
+      let pp_1 = (pp + 1L)
       let t = halfatn4_pos_lo(pp_1, x)
       let t4_low = @informal_poly.eval_pow4_low(pp_1, t)
       let (m, t4_high) = @informal_poly.eval_pow2_pow4_high(pp_1, t)

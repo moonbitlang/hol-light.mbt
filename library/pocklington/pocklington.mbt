@@ -25772,7 +25772,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] multilist_l(
   } else {
     let (x, n_2) = @lib.hd(l)
     let t2708 = multilist_l(@lib.tl(l))
-    @lib.replicate(x, @lib.int63_to_int(@num.int63_of_num(n_2))).concat(t2708)
+    @lib.replicate(x, @lib.int64_to_int(@num.int64_of_num(n_2))).concat(t2708)
   }
 }
 

@@ -241,7 +241,7 @@ fn step_7() -> Unit raise {
       if !flag {
         raise Failure("ddmatan_interval: the argument is out of range")
       } else {
-        let v_1 = @lib.array_get(vs, @lib.int63_to_int(pp))
+        let v_1 = @lib.array_get(vs, @lib.int64_to_int(pp))
         let (_, b) = @informal_interval.dest_interval(v_1.0, v_1.1)
         @informal_interval.mk_interval(@informal_float.neg_float(b.0, b.1, b.2), b)
       }

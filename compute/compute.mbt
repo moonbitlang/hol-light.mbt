@@ -580,7 +580,7 @@ pub fn check_arg_form(
         (
           free,
           Pattern::Pvar(
-            @lib.sub63(@lib.sub63(newi, Int::to_int64(@lib.index(t, free))), 1L),
+            ((newi - Int::to_int64(@lib.index(t, free))) - 1L),
           ),
         ) catch {
           _ => (free.prepend(t), Pattern::Pvar(newi))
@@ -896,7 +896,7 @@ pub fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
     (n, cst, act, Db::End_db) => {
       let t53 = Db::Try(TryRec::{ hcst: cst, rws: act, tail: Db::End_db, })
       @lib.funpow(
-        @lib.int63_to_int(n),
+        @lib.int64_to_int(n),
         fn(x52 : Db) -> Db raise {
           let a = x52
           Db::Need_arg(a)
@@ -928,7 +928,7 @@ pub fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
     (0L, cst_3, act_3, db) =>
       Db::Try(TryRec::{ hcst: cst_3, rws: act_3, tail: db, })
     (n_2, cst_4, act_4, Db::Need_arg(tail_2)) =>
-      Db::Need_arg(add_in_db((@lib.sub63(n_2, 1L), cst_4, act_4, tail_2)))
+      Db::Need_arg(add_in_db(((n_2 - 1L), cst_4, act_4, tail_2)))
   }
 }
 
@@ -965,7 +965,7 @@ pub fn[TA] partition_skip(
     Some(n) => {
       let len = Int::to_int64(@lib.length(args))
       if n <= len {
-        @lib.chop_list(@lib.int63_to_int(@lib.sub63(len, n)), args)
+        @lib.chop_list(@lib.int64_to_int((len - n)), args)
       } else {
         (@list.List([]), args)
       }
@@ -1460,14 +1460,14 @@ pub fn[TA, TB] match_var(
   let (bds, tbds) = x124
   let var_ = x125
   let arg = x126
-  let _ = match @lib.array_get(bds, @lib.int63_to_int(var_)) {
+  let _ = match @lib.array_get(bds, @lib.int64_to_int(var_)) {
     Some((tm, _)) =>
       if @basics.aconv(tm, arg.0) {
         ()
       } else {
         raise No_match::No_match
       }
-    None => @lib.array_set(bds, @lib.int63_to_int(var_), Some(arg))
+    None => @lib.array_set(bds, @lib.int64_to_int(var_), Some(arg))
   }
   (bds, tbds)
 }
@@ -1592,7 +1592,7 @@ pub fn[TA] mk_clos(
   match t {
     Dterm::Cst(hc, { val: (db, b) }) =>
       Fterm::Const(CstRec::{ head: hc, args: @list.List([]), rws: db, skip: b, })
-    Dterm::Bv(i) => @lib.list_nth(env, @lib.int63_to_int(i))
+    Dterm::Bv(i) => @lib.list_nth(env, @lib.int64_to_int(i))
     Dterm::Fv => Fterm::Neutr
     _ => Fterm::Clos(ClosRec::{ env, term: t, })
   }

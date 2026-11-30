@@ -4289,7 +4289,7 @@ pub fn apery_reconstruction() -> @kernel.Thm {
 pub fn apery_original_zero(x1516 : Int64, x1517 : @kernel.Thm) -> @kernel.Thm raise {
   let i = x1516
   let zero_th = x1517
-  @kernel.trans(apery_normalize_coeff(@lib.el(@lib.int63_to_int(i), apery_coeffs())), zero_th)
+  @kernel.trans(apery_normalize_coeff(@lib.el(@lib.int64_to_int(i), apery_coeffs())), zero_th)
 }
 
 ///|

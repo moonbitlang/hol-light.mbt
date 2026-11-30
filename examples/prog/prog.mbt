@@ -1656,7 +1656,7 @@ fn step_91() -> Unit raise {
         let t351 = @tactics.match_mp_tac(vc_seq_assert_left())
         @tactics.thenl(@tactics.then_tac(@tactics.then_tac(adjust_tac(ptm_1)(ptm_p_1), t351), @tactics.conj_tac), @list.List([vc_unpack_tac, @tactics.all_tac]))((asl, w_1))
       } else {
-        if (i == @lib.sub63(Int::to_int64(@lib.length(ptms)), 1L)) {
+        if (i == (Int::to_int64(@lib.length(ptms)) - 1L)) {
           let t352 = @lib.last(ptms)
           let ptm_p_2 = @basics.mk_binop(seq, @basics.list_mk_binop(seq, @lib.butlast(ptms)), t352)
           let t353 = @tactics.match_mp_tac(vc_seq_assert_right())

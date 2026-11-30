@@ -142,7 +142,7 @@ pub fn new_infix_definition(x28 : String, x29 : String, x30 : @kernel.Term, x31 
   let (define_name, name_org, define_term, fixity) = (x28, x29, x30, x31)
   let defined_thm = @pair.new_definition(define_term)
   let (infix_num, assoc_str) = @printer.get_infix_status(name_org)
-  let defined_infix = @printer.parse_as_infix(define_name, (@lib.add63(infix_num, fixity), assoc_str))
+  let defined_infix = @printer.parse_as_infix(define_name, ((infix_num + fixity), assoc_str))
   (defined_thm, defined_infix).0
 }
 

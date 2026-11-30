@@ -139,7 +139,7 @@ fn step_3() -> Unit raise {
   let table = @lib.hashtbl_create(10)
   @lib.hashtbl_add(table, "pi", fn(x41 : Int64) -> @informal_interval.Interval raise {
     let pp = x41
-    @lib.array_get(@informal_atn.pi_approx_array(), @lib.int63_to_int(pp))
+    @lib.array_get(@informal_atn.pi_approx_array(), @lib.int64_to_int(pp))
   })
   interval_constants_c.set(table)
 }
@@ -332,8 +332,8 @@ fn step_4() -> Unit raise {
           fn rec_eval(x51 : IntervalFun) -> @informal_interval.Interval raise {
             let f = x51
             match f {
-              IntervalFun::Int_ref(i) => @lib.list_nth(refs, @lib.int63_to_int(i))
-              IntervalFun::Int_var(i_1) => @lib.list_nth(vars, @lib.int63_to_int(@lib.sub63(i_1, 1L)))
+              IntervalFun::Int_ref(i) => @lib.list_nth(refs, @lib.int64_to_int(i))
+              IntervalFun::Int_var(i_1) => @lib.list_nth(vars, @lib.int64_to_int((i_1 - 1L)))
               IntervalFun::Int_const(int) => int
               IntervalFun::Int_decimal_const(tm) => mk_float_interval_decimal(pp, tm)
               IntervalFun::Int_named_const(name) => c_find(name)(pp)
@@ -516,7 +516,7 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
           let (c1, f1_p_2) = replace(f1_2)
           let (c2, f2_p) = replace(f2)
           let t70 = IntervalFun::Int_binary(op_1, f1_p_2, f2_p)
-          (@lib.add63(c1, c2), t70)
+          ((c1 + c2), t70)
         }
         _ => (0L, f)
       }
@@ -526,7 +526,7 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
   (@lib.itlist(fn(x73 : Int64, x74 : Int64) -> Int64 raise {
     let s75 = (fn(x71 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x72 : Int64) -> Int64 raise {
-        @lib.add63(x71, x72)
+        (x71 + x72)
       }
     })(x73)
     s75(x74)
@@ -668,7 +668,7 @@ pub fn add_constant_interval(x98 : @kernel.Thm) -> Unit raise {
   })
   @lib.hashtbl_add(interval_constants(), @kernel.dest_const(c_tm).0, fn(x102 : Int64) -> @informal_interval.Interval raise {
     let pp = x102
-    @lib.array_get(approx_array, @lib.int63_to_int(pp))
+    @lib.array_get(approx_array, @lib.int64_to_int(pp))
   })
 }
 

@@ -1229,7 +1229,7 @@ fn[TA] allsets_l(x535 : Int64, x536 : @list.List[TA]) -> @list.List[@list.List[T
         @lib.map(fn(x537 : @list.List[TA]) -> @list.List[TA] raise {
           let g = x537
           g.prepend(h)
-        }, allsets_l(@lib.sub63(m, 1L), t)).concat(t538)
+        }, allsets_l((m - 1L), t)).concat(t538)
       }
     }
   }

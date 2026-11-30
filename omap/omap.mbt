@@ -104,9 +104,9 @@ pub fn[TA, TB] create(
     d,
     r,
     if hl >= hr {
-      @lib.add63(hl, 1L)
+      (hl + 1L)
     } else {
-      @lib.add63(hr, 1L)
+      (hr + 1L)
     },
   )
 }
@@ -139,7 +139,7 @@ pub fn[TA, TB] bal(
     T::Empty => 0L
     T::Node(_, _, _, _, h_1) => h_1
   }
-  if hl > @lib.add63(hr, 2L) {
+  if hl > (hr + 2L) {
     match l {
       T::Empty => raise @num.InvalidArgument("Map.bal")
       T::Node(ll, lv, ld, lr, _) => {
@@ -157,7 +157,7 @@ pub fn[TA, TB] bal(
         }
       }
     }
-  } else if hr > @lib.add63(hl, 2L) {
+  } else if hr > (hl + 2L) {
     match r {
       T::Empty => raise @num.InvalidArgument("Map.bal")
       T::Node(rl, rv, rd, rr, _) => {
@@ -182,9 +182,9 @@ pub fn[TA, TB] bal(
       d,
       r,
       if hl >= hr {
-        @lib.add63(hl, 1L)
+        (hl + 1L)
       } else {
-        @lib.add63(hr, 1L)
+        (hr + 1L)
       },
     )
   }
@@ -758,9 +758,9 @@ pub fn[TA, TB] join(
     (T::Empty, _) => add_min_binding(v, d, r)
     (_, T::Empty) => add_max_binding(v, d, l)
     (T::Node(ll, lv, ld, lr, lh), T::Node(rl, rv, rd, rr, rh)) =>
-      if lh > @lib.add63(rh, 2L) {
+      if lh > (rh + 2L) {
         bal(ll, lv, ld, join(lr, v, d, r))
-      } else if rh > @lib.add63(lh, 2L) {
+      } else if rh > (lh + 2L) {
         bal(join(l, v, d, rl), rv, rd, rr)
       } else {
         create(l, v, d, r)
@@ -1134,7 +1134,7 @@ pub fn[TA, TB] cardinal(x141 : T[TA, TB]) -> Int64 raise {
     T::Empty => 0L
     T::Node(l, _, _, r, _) => {
       let t142 = cardinal(r)
-      @lib.add63(@lib.add63(cardinal(l), 1L), t142)
+      ((cardinal(l) + 1L) + t142)
     }
   }
 }

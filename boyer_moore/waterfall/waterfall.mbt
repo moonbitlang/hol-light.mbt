@@ -110,7 +110,7 @@ pub fn proof_print_depth() -> Ref[Int64] {
 pub fn[TA] inc_print_depth(x17 : TA) -> TA raise {
   let x = x17
   {
-    proof_print_depth().val = @lib.add63(proof_print_depth().val, 1L)
+    proof_print_depth().val = (proof_print_depth().val + 1L)
     ()
   }
   x
@@ -128,7 +128,7 @@ pub fn[TA] dec_print_depth(x18 : TA) -> TA raise {
     x
   } else {
     {
-      proof_print_depth().val = @lib.sub63(proof_print_depth().val, 1L)
+      proof_print_depth().val = (proof_print_depth().val - 1L)
       ()
     }
     x
@@ -140,7 +140,7 @@ pub fn[TA] dec_print_depth(x18 : TA) -> TA raise {
 pub fn proof_print_term(x19 : @kernel.Term) -> @kernel.Term raise {
   let tm = x19
   if proof_printing().val {
-    @pp.std_formatter.print_string(@lib.implode(@lib.replicate(" ", @lib.int63_to_int(proof_print_depth().val))))
+    @pp.std_formatter.print_string(@lib.implode(@lib.replicate(" ", @lib.int64_to_int(proof_print_depth().val))))
     @printer.print_term(tm)
     {
       @pp.std_formatter.print_newline()
@@ -287,7 +287,7 @@ fn[TB] repeattl_l(x31 : @list.List[TB], x32 : Int64) -> @list.List[TB] raise {
   if (i == 0L) {
     l_1
   } else {
-    @lib.tl(repeattl_l(l_1, @lib.sub63(i, 1L)))
+    @lib.tl(repeattl_l(l_1, (i - 1L)))
   }
 }
 
@@ -298,7 +298,7 @@ pub fn waterfall(x33 : @list.List[((@kernel.Term, Bool)) -> (@list.List[(@kernel
   let tmi = x34
   {
     @environment.bm_steps().val = @support.hashi(fn(x35 : Int64) -> Int64 raise {
-      @lib.add63(1L, x35)
+      (1L + x35)
     }, @environment.bm_steps().val)
     ()
   }
@@ -352,7 +352,7 @@ pub fn filtered_waterfall(x42 : @list.List[((@kernel.Term, Bool)) -> (@list.List
   let tmi = x44
   {
     @environment.bm_steps().val = @support.hashi(fn(x45 : Int64) -> Int64 raise {
-      @lib.add63(1L, x45)
+      (1L + x45)
     }, @environment.bm_steps().val)
     ()
   }
@@ -408,7 +408,7 @@ pub fn filtered_waterfall(x42 : @list.List[((@kernel.Term, Bool)) -> (@list.List
               if (s == "cannot prove") {
                 raise Failure(s)
               } else {
-                let t53 = @lib.add63(it, 1L)
+                let t53 = (it + 1L)
                 flow_on_down(@lib.tl(rest_of_heuristics_1), tmi_1, t53)
               }
             }
@@ -789,9 +789,9 @@ pub fn waterfall_v1(x108 : @list.List[((@kernel.Term, Bool)) -> (@list.List[(@ke
     proof_print_string("Doing induction on:", ())
     {
       @environment.bm_steps().val = @support.hash(fn(x112 : Int64) -> Int64 raise {
-        @lib.add63(1L, x112)
+        (1L + x112)
       }, fn(x113 : Int64) -> Int64 raise {
-        @lib.add63(1L, x113)
+        (1L + x113)
       }, @environment.bm_steps().val)
       ()
     }
@@ -842,9 +842,9 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
       }
       {
         @environment.bm_steps().val = @support.hash(fn(x121 : Int64) -> Int64 raise {
-          @lib.add63(1L, x121)
+          (1L + x121)
         }, fn(x122 : Int64) -> Int64 raise {
-          @lib.add63(1L, x122)
+          (1L + x122)
         }, @environment.bm_steps().val)
         ()
       }
@@ -852,7 +852,7 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
       let void__1 = proof_print_newline(())
       let (tmil, proof) = induction((tm_1, false))
       let t125 = inc_print_depth(tmil)
-      let t123 = warehouse_1.prepend((tm_1, @lib.add63(Int::to_int64(@lib.length(heuristics)), 1L)))
+      let t123 = warehouse_1.prepend((tm_1, (Int::to_int64(@lib.length(heuristics)) + 1L)))
       dec_print_depth(proof(@lib.map((x124 : (@kernel.Term, Bool)) => filtered_waterfall_v1(heuristics, induction, t123, x124), t125)))
     }
   }

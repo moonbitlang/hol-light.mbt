@@ -245,7 +245,7 @@ pub fn log_reduce_simple_low() -> @kernel.Thm {
 pub fn float_log_hi(x110 : Int64, x111 : @kernel.Term) -> @kernel.Thm raise {
   let pp = x110
   let x_tm = x111
-  let pp_1 = @lib.add63(pp, 1L)
+  let pp_1 = (pp + 1L)
   let x_gt0 = @bool.eqt_elim(@arith_float.float_gt0_v1(x_tm))
   let f = @lib.float_log(@more_float.float_of_float_tm(x_tm))
   let b_tm = @more_float.float_tm_of_float(pp_1)(f)
@@ -268,7 +268,7 @@ pub fn float_log_lo(x112 : Int64, x113 : @kernel.Term) -> @kernel.Thm raise {
   let pp = x112
   let x_tm = x113
   let x_gt0 = @bool.eqt_elim(@arith_float.float_gt0_v1(x_tm))
-  let inv_x = @more_float.float_inv_hi(@lib.add63(pp, 1L))(x_tm)
+  let inv_x = @more_float.float_inv_hi((pp + 1L))(x_tm)
   let t_tm = @kernel.rand(@kernel.concl(inv_x))
   let log_t = float_log_hi(pp, t_tm)
   let r_tm = @kernel.rand(@kernel.concl(log_t))

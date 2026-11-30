@@ -59,7 +59,7 @@ pub fn[TA] l2hh(x4 : @list.List[TA]) -> ((TA, TA, @list.List[TA])) raise {
 pub fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @kernel.Term raise {
   let lfn = x5
   let n = x6
-  let rv = @dimacs_tools.lookup_sat_num(@lib.add63(n, 1L))
+  let rv = @dimacs_tools.lookup_sat_num((n + 1L))
   @lib.tryapplyd(lfn, rv, rv)
 }
 
@@ -68,7 +68,7 @@ pub fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @ke
 pub fn[TA] get_var_num(x7 : TA, x8 : @kernel.Term) -> Int64 raise {
   let lfn = x7
   let v = x8
-  @lib.sub63(@dimacs_tools.lookup_sat_var(v), 1L)
+  (@dimacs_tools.lookup_sat_var(v) - 1L)
 }
 
 ///|
@@ -127,7 +127,7 @@ pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @oma
   let (t, lns) = x21
   let ci = x22
   let (th, dl, cdef) = dualise(lfn)(mcth)(t)
-  let _ = @lib.array_set(cl, @lib.int63_to_int(ci), @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(th, lns, dl, cdef)))
+  let _ = @lib.array_set(cl, @lib.int64_to_int(ci), @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(th, lns, dl, cdef)))
   (th, lns)
 }
 
@@ -148,7 +148,7 @@ pub(all) suberror Fn_get_root_clause__match {
 pub fn getrootclause(x23 : FixedArray[@minisat_parse.Clause], x24 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3, @kernel.Term, @kernel.Thm)) raise {
   let cl = x23
   let ci = x24
-  let res = match @lib.array_get(cl, @lib.int63_to_int(ci)) {
+  let res = match @lib.array_get(cl, @lib.int64_to_int(ci)) {
     @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(t, lns, dl, cdef)) => (t, lns, dl, cdef)
     _ => raise Fn_get_root_clause__match::Fn_get_root_clause__match
   }
@@ -162,7 +162,7 @@ pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @omap.T[@ker
   let mcth = x26
   let cl = x27
   let ci = x28
-  let res = match @lib.array_get(cl, @lib.int63_to_int(ci)) {
+  let res = match @lib.array_get(cl, @lib.int64_to_int(ci)) {
     @minisat_parse.Clause::Root(@minisat_parse.Rootc::Ll(t, lns)) => preparerootclause(lfn, mcth, cl, (t, lns), ci)
     @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(t_1, lns_1, dl, cdef)) => (t_1, lns_1)
     @minisat_parse.Clause::Chain(_, _) => raise Fn_get_clause__match::Fn_get_clause__match
@@ -227,7 +227,7 @@ pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @omap.T[
   let piv = mk_sat_var(lfn, vi)
   let n0 = @lib.mem(piv, @kernel.hyp(rth0))
   let rth = resolve(piv)(n0)(rth0)(rth1)
-  let _ = @lib.array_set(cl, @lib.int63_to_int(rci), @minisat_parse.Clause::Learnt(rth, lns0))
+  let _ = @lib.array_set(cl, @lib.int64_to_int(rci), @minisat_parse.Clause::Learnt(rth, lns0))
   ()
 }
 
@@ -238,7 +238,7 @@ pub fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @omap.T[@
   let mcth = x43
   let cl = x44
   let rci = x45
-  let (nl, lnl) = match @lib.array_get(cl, @lib.int63_to_int(rci)) {
+  let (nl, lnl) = match @lib.array_get(cl, @lib.int64_to_int(rci)) {
     @minisat_parse.Clause::Chain(l, ll) => (l, ll)
     _ => raise Failure("resolveChain")
   }
@@ -260,7 +260,7 @@ pub fn unsatproveresolve(x47 : @lib.Func[@kernel.Term, @kernel.Term], x48 : @oma
   let mcth = x48
   let (cl, sk, srl) = x49
   let _ = @lib.do_list((x50 : Int64) => resolvechain(lfn, mcth, cl, x50), @lib.rev(sk))
-  let rth = match @lib.array_get(cl, @lib.int63_to_int(@lib.sub63(srl, 1L))) {
+  let rth = match @lib.array_get(cl, @lib.int64_to_int((srl - 1L))) {
     @minisat_parse.Clause::Learnt(th, _) => th
     _ => raise Failure("unsatProveTrace")
   }

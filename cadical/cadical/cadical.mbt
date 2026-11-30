@@ -44,7 +44,7 @@ fn step_2() -> Unit raise {
     let tm = x3
     let aar = @lib.array_of_list(@basics.atoms(tm).prepend(false_tm))
     let th = cadical_refute_gen(fn(x4 : Int64) -> @kernel.Term raise {
-      @lib.array_get(aar, @lib.int63_to_int(x4))
+      @lib.array_get(aar, @lib.int64_to_int(x4))
     }, tm)
     if ((@kernel.hyp(th) == @list.List([tm])) && (@kernel.concl(th) == false_tm)) {
       th
@@ -160,7 +160,7 @@ fn step_3() -> Unit raise {
           let expat = @lib.map((x32 : @kernel.Term) => @lib.apply(lfn, x32), @basics.atoms(ntdcnf))
           let rar = @lib.array_of_list(expat.prepend(false_tm))
           let cth = cadical_refute_gen(fn(x33 : Int64) -> @kernel.Term raise {
-            @lib.array_get(rar, @lib.int63_to_int(x33))
+            @lib.array_get(rar, @lib.int64_to_int(x33))
           }, ntdcnf)
           let dth = @bool.prove_hyp(@lib.end_itlist(@bool.conj, @lib.map(fn(x34 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm raise {
             x34.1

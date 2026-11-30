@@ -32,7 +32,7 @@ fn step_2() -> Unit raise {
     fn(x8 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise {
       let uths = x8
       let t9 = (th_2, @kernel.mk_comb_rule(orth, th_2))
-      @lib.update(@lib.neg63(c_2), t9, uths)
+      @lib.update((-(c_2)), t9, uths)
     }
   }
   let nth = @bool.spec(ptm, @class.taut(@term_syntax.parse_term("∀ p : Bool, !p == (p == false)")))
@@ -48,7 +48,7 @@ fn step_2() -> Unit raise {
         @kernel.eq_mp(@kernel.inst_rule(@list.List([(tm, ptm)]), pth_1), th_3)
       }
       let th_p_p = @kernel.mk_comb_rule(orth, th_p)
-      @lib.update(@lib.neg63(c_3), (th_p, th_p_p), uths_1)
+      @lib.update((-(c_3)), (th_p, th_p_p), uths_1)
     }
   }
   let upth_l = @bool.spec(ptm, @class.taut(@term_syntax.parse_term("∀ p : Bool, (false || p) == p")))
@@ -82,10 +82,10 @@ fn step_2() -> Unit raise {
               }
             }
           })((fn(x18 : Int64) -> Int64 raise {
-            @lib.abs63(x18)
+            Int64::abs(x18)
           })(x19))(x20)
         }, x21, x22), prb, 0L)
-        let upth_l_pos = @lib.array_init(@lib.add63(nvars, 1L), fn(x23 : Int64) -> @kernel.Thm raise {
+        let upth_l_pos = @lib.array_init((nvars + 1L), fn(x23 : Int64) -> @kernel.Thm raise {
           let v = x23
           if (v == 0L) {
             upth_b
@@ -93,7 +93,7 @@ fn step_2() -> Unit raise {
             @kernel.inst_rule(@list.List([(amap(v), ptm)]), upth_l)
           }
         })
-        let upth_l_neg = @lib.array_init(@lib.add63(nvars, 1L), fn(x24 : Int64) -> @kernel.Thm raise {
+        let upth_l_neg = @lib.array_init((nvars + 1L), fn(x24 : Int64) -> @kernel.Thm raise {
           let v_1 = x24
           if (v_1 == 0L) {
             upth_b
@@ -101,7 +101,7 @@ fn step_2() -> Unit raise {
             @kernel.inst_rule(@list.List([(@bool.mk_neg(amap(v_1)), ptm)]), upth_l)
           }
         })
-        let upth_r_pos = @lib.array_init(@lib.add63(nvars, 1L), fn(x25 : Int64) -> @kernel.Thm raise {
+        let upth_r_pos = @lib.array_init((nvars + 1L), fn(x25 : Int64) -> @kernel.Thm raise {
           let v_2 = x25
           if (v_2 == 0L) {
             upth_b
@@ -109,7 +109,7 @@ fn step_2() -> Unit raise {
             @kernel.inst_rule(@list.List([(amap(v_2), ptm)]), upth_r)
           }
         })
-        let upth_r_neg = @lib.array_init(@lib.add63(nvars, 1L), fn(x26 : Int64) -> @kernel.Thm raise {
+        let upth_r_neg = @lib.array_init((nvars + 1L), fn(x26 : Int64) -> @kernel.Thm raise {
           let v_3 = x26
           if (v_3 == 0L) {
             upth_b
@@ -117,13 +117,13 @@ fn step_2() -> Unit raise {
             @kernel.inst_rule(@list.List([(@bool.mk_neg(amap(v_3)), ptm)]), upth_r)
           }
         })
-        let upth_t_pos = @lib.array_init(@lib.add63(nvars, 1L), fn(x27 : Int64) -> @kernel.Thm raise {
+        let upth_t_pos = @lib.array_init((nvars + 1L), fn(x27 : Int64) -> @kernel.Thm raise {
           let v_4 = x27
-          @kernel.refl(@kernel.rator(@equal.lhand(@kernel.concl(@lib.array_get(upth_r_pos, @lib.int63_to_int(v_4))))))
+          @kernel.refl(@kernel.rator(@equal.lhand(@kernel.concl(@lib.array_get(upth_r_pos, @lib.int64_to_int(v_4))))))
         })
-        let upth_t_neg = @lib.array_init(@lib.add63(nvars, 1L), fn(x28 : Int64) -> @kernel.Thm raise {
+        let upth_t_neg = @lib.array_init((nvars + 1L), fn(x28 : Int64) -> @kernel.Thm raise {
           let v_5 = x28
-          @kernel.refl(@kernel.rator(@equal.lhand(@kernel.concl(@lib.array_get(upth_r_neg, @lib.int63_to_int(v_5))))))
+          @kernel.refl(@kernel.rator(@equal.lhand(@kernel.concl(@lib.array_get(upth_r_neg, @lib.int64_to_int(v_5))))))
         })
         let unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise = fn(x29 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise {
           let uths_2 = x29
@@ -144,17 +144,17 @@ fn step_2() -> Unit raise {
                   let (lth, lth_p) = @lib.apply(uths_2, c_5)
                   let th_4 = @kernel.mk_comb_rule(lth_p, rth)
                   (rl, @kernel.trans(th_4, if (rl < 0L) {
-                    @lib.array_get(upth_l_neg, @lib.int63_to_int(@lib.neg63(rl)))
+                    @lib.array_get(upth_l_neg, @lib.int64_to_int((-(rl))))
                   } else {
-                    @lib.array_get(upth_l_pos, @lib.int63_to_int(rl))
+                    @lib.array_get(upth_l_pos, @lib.int64_to_int(rl))
                   }))
                 } catch {
                   Failure(_) => (c_5, if (c_5 < 0L) {
-                    let t33 = @lib.array_get(upth_r_neg, @lib.int63_to_int(@lib.neg63(c_5)))
-                    @kernel.trans(@kernel.mk_comb_rule(@lib.array_get(upth_t_neg, @lib.int63_to_int(@lib.neg63(c_5))), rth), t33)
+                    let t33 = @lib.array_get(upth_r_neg, @lib.int64_to_int((-(c_5))))
+                    @kernel.trans(@kernel.mk_comb_rule(@lib.array_get(upth_t_neg, @lib.int64_to_int((-(c_5)))), rth), t33)
                   } else {
-                    let t34 = @lib.array_get(upth_r_pos, @lib.int63_to_int(c_5))
-                    @kernel.trans(@kernel.mk_comb_rule(@lib.array_get(upth_t_pos, @lib.int63_to_int(c_5)), rth), t34)
+                    let t34 = @lib.array_get(upth_r_pos, @lib.int64_to_int(c_5))
+                    @kernel.trans(@kernel.mk_comb_rule(@lib.array_get(upth_t_pos, @lib.int64_to_int(c_5)), rth), t34)
                   })
                   e => raise e
                 }
@@ -176,7 +176,7 @@ fn step_2() -> Unit raise {
           match @kernel.concl(th_7) {
             @kernel.Term::Comb(_, t) => {
               let t49 = @kernel.eq_mp(@kernel.inst_rule(@list.List([(t, ptm)]), pth_ide), th_7)
-              (@lib.neg63(c_7), t49)
+              ((-(c_7)), t49)
             }
             _ => raise @lib.MatchFailure("tscript.ml:105")
           }
@@ -190,7 +190,7 @@ fn step_2() -> Unit raise {
               let th1_1 = @kernel.eq_mp(@kernel.deduct_antisym_rule(th_8, iptho(pth_lor)), th_8)
               let th2_1 = @kernel.eq_mp(@kernel.deduct_antisym_rule(th_8, iptho(pth_ror)), th_8)
               let t53 = rule_1(cs_2, th2_1)
-              t53.prepend((@lib.neg63(c_9), th1_1))
+              t53.prepend(((-(c_9)), th1_1))
             }
             (Empty, _) => @list.List([])
             _ => raise Failure("NEGATE_CLAUSE: sanity check")
@@ -212,25 +212,25 @@ fn step_2() -> Unit raise {
             Some(s_1) => {
               match @lib.string_split_on_char(' ', s_1) {
                 More(ns, tail=More("d", tail=dnums)) => {
-                  let n_2 = @lib.int63_of_string(ns)
+                  let n_2 = @lib.int64_of_string(ns)
                   let cls_p = @lib.rev_itlist(fn(x63 : String, x64 : @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise {
                     (fn(x60 : Int64) -> ((@lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise) raise {
                       fn(x61 : @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise {
                         @lib.undefine(x60, x61)
                       }
                     })((fn(x62 : String) -> Int64 raise {
-                      @lib.int63_of_string(x62)
+                      @lib.int64_of_string(x62)
                     })(x63))(x64)
                   }, dnums, cls_2)
                   process_lrat(fd, n_2, cls_p)
                 }
                 More(ns_1, tail=clap) => {
-                  let n_3 = @lib.int63_of_string(ns_1)
+                  let n_3 = @lib.int64_of_string(ns_1)
                   let clans = @lib.map(fn(x65 : String) -> Int64 raise {
-                    @lib.int63_of_string(x65)
+                    @lib.int64_of_string(x65)
                   }, clap)
                   let i = Int::to_int64(@lib.index(0L, clans))
-                  let (c_10, u) = @lib.chop_list(@lib.int63_to_int(i), clans)
+                  let (c_10, u) = @lib.chop_list(@lib.int64_to_int(i), clans)
                   let cls_p_1 = ((x55, x56) => lrat_add_l(amap, negate_clause, unitprop, equify, orify, dedrup_rule, x55, x56))((n_3, c_10, @lib.butlast(@lib.tl(u))), cls_2)
                   process_lrat(fd, n_3, cls_p_1)
                 }
@@ -273,7 +273,7 @@ fn[TA] aux_l(x1 : @lib.Func[Int64, (TA, @kernel.Thm)], x2 : Int64, x3 : (@list.L
     More(c, tail=Empty) => @lib.update(n, (c, th), f)
     More(c_1, tail=cs) => {
       let (th1, th2) = @bool.conj_pair(th)
-      let t4 = @lib.add63(n, 1L)
+      let t4 = (n + 1L)
       aux_l(@lib.update(n, (c_1, th1), f), t4, (cs, th2))
     }
     _ => raise Failure("number_clauses: there are no clauses")

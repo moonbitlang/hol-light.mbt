@@ -2459,7 +2459,7 @@ fn step_14() -> Unit raise {
     if n == 1L {
       app_conv(tm_1)
     } else {
-      let t212 = @lib.sub63(n, 1L)
+      let t212 = (n - 1L)
       @equal.thenc(
         @equal.rator_conv((x213 : @kernel.Term) => app_n_conv(t212, x213)),
         app_conv,
@@ -2503,7 +2503,7 @@ fn step_14() -> Unit raise {
       let tm_p_1 = @kernel.rand(@kernel.concl(th_2))
       let n_1 = try {
         let t227 = @lib.assoc(op, hddata)
-        @lib.sub63(Int::to_int64(@lib.length(args_1)), t227)
+        (Int::to_int64(@lib.length(args_1)) - t227)
       } catch {
         Failure(_) => 0L
         e => raise e

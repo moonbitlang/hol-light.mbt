@@ -83,7 +83,7 @@ pub fn acs_float_hi(x5 : Int64, x6 : @informal_float.Ifloat) -> @informal_float.
   let flag1 = @informal_float.le_float(x, @informal_float.float1())
   let flag2 = @informal_float.le_float(neg_one(), x)
   if (flag1 && flag2) {
-    let t7 = @lib.array_get(@informal_atn.pi2_approx_array(), @lib.int63_to_int(pp))
+    let t7 = @lib.array_get(@informal_atn.pi2_approx_array(), @lib.int64_to_int(pp))
     let (_, b) = @informal_interval.dest_interval(t7.0, t7.1)
     let c = asn_float_lo(pp, x)
     let hi = @informal_float.sub_float_hi(pp, b, c)
@@ -101,7 +101,7 @@ pub fn acs_float_lo(x8 : Int64, x9 : @informal_float.Ifloat) -> @informal_float.
   let flag1 = @informal_float.le_float(x, @informal_float.float1())
   let flag2 = @informal_float.le_float(neg_one(), x)
   if (flag1 && flag2) {
-    let t10 = @lib.array_get(@informal_atn.pi2_approx_array(), @lib.int63_to_int(pp))
+    let t10 = @lib.array_get(@informal_atn.pi2_approx_array(), @lib.int64_to_int(pp))
     let (a, _) = @informal_interval.dest_interval(t10.0, t10.1)
     let c = asn_float_hi(pp, x)
     let lo = @informal_float.sub_float_lo(pp, a, c)

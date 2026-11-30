@@ -1065,7 +1065,7 @@ fn step_61() -> Unit raise {
     fn(x184 : Int64) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let n = x184
       let t192 = @simp.rewrite_tac(@list.List([]))
-      let t189 = @lib.int63_to_int(n)
+      let t189 = @lib.int64_to_int(n)
       @tactics.then_tac(@simp.gen_rewrite_tac(fn(x191 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         cnv(((x190 : (@kernel.Term) -> @kernel.Thm raise) => @lib.funpow(t189, fn(x186 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
           let s187 = @equal.binder_conv(x186)

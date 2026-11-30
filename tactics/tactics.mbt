@@ -1649,7 +1649,7 @@ fn print_goal_gen(color : Bool, fmt : Formatter, g : Goal) -> Unit raise {
       let old_max_boxes = fmt.get_max_boxes()
       match print_goal_hyp_max_boxes.val {
         None => ()
-        Some(hb) => fmt.set_max_boxes(@lib.int63_to_int(hb))
+        Some(hb) => fmt.set_max_boxes(@lib.int64_to_int(hb))
       }
       qterm(@kernel.concl(th))
       fmt.set_max_boxes(old_max_boxes)
@@ -1826,9 +1826,9 @@ pub fn rotate(n : Int64) -> Refinement {
   gs => {
     // an OCaml int count: `-n` wraps at 63 bits as in OCaml
     if n > 0L {
-      @lib.funpow(@lib.int63_to_int(n), rotate_p, gs)
+      @lib.funpow(@lib.int64_to_int(n), rotate_p, gs)
     } else {
-      @lib.funpow(@lib.int63_to_int(@lib.neg63(n)), rotate_n, gs)
+      @lib.funpow(@lib.int64_to_int(-n), rotate_n, gs)
     }
   }
 }

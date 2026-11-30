@@ -398,10 +398,10 @@ pub(all) suberror Test_suite_num_ext_gcd {
 /// `test_num_ext_gcd`
 pub fn test_num_ext_gcd(x105 : Int64, x106 : Int64) -> Unit raise {
   let (a, b) = (x105, x106)
-  let a1 = Int64::to_string(@lib.abs63(a))
-  let b1 = Int64::to_string(@lib.abs63(b))
+  let a1 = Int64::to_string(Int64::abs(a))
+  let b1 = Int64::to_string(Int64::abs(b))
   let c = @lib.gcd(a, b)
-  let c1 = Int64::to_string(@lib.abs63(c))
+  let c1 = Int64::to_string(Int64::abs(c))
   let t107 = @nums.mk_small_numeral(b)
   let th = gcd_conv(@nums.mk_small_numeral(a), t107)
   if !@list.List::is_empty(@kernel.hyp(th)) {

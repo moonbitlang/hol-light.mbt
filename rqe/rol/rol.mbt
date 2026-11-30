@@ -399,7 +399,7 @@ pub fn chop_real_list(x145 : Int64, x146 : @kernel.Term) -> @kernel.Thm raise {
   let n = x145
   let l = x146
   let l_p = @basics.dest_list(l)
-  let (l1_p, l2_p) = @lib.chop_list(@lib.int63_to_int(n), l_p)
+  let (l1_p, l2_p) = @lib.chop_list(@lib.int64_to_int(n), l_p)
   let t147 = @lists.mk_list(l2_p, @rqe_real.real_ty())
   let (l1, l2) = (@lists.mk_list(l1_p, @rqe_real.real_ty()), t147)
   let tm = @basics.mk_binop(@rqe_real.rappend(), l1, l2)
@@ -412,7 +412,7 @@ pub fn rol_chop_lt(x148 : Int64, x149 : @kernel.Thm) -> @kernel.Thm raise {
   let n = x148
   let thm = x149
   let t150 = @drule.match_mp(rol_cons())
-  let thm_p = @lib.funpow(@lib.int63_to_int(@lib.sub63(n, 1L)), t150, thm)
+  let thm_p = @lib.funpow(@lib.int64_to_int((n - 1L)), t150, thm)
   @bool.conjunct2(@simp.pure_rewrite_rule(@list.List([rol_cons_cons()]))(thm_p))
 }
 
@@ -477,7 +477,7 @@ pub fn rol_insert_middle(x155 : @kernel.Thm, x156 : @kernel.Thm) -> @kernel.Thm 
       let (ltl, ltr) = @basics.dest_conj(@kernel.concl(place_thm))
       let (x1, x4) = @basics.dest_binop(@rqe_real.rlt(), ltl)
       let (_, x2) = @basics.dest_binop(@rqe_real.rlt(), ltr)
-      let n = @lib.add63(Int::to_int64(@lib.index(x1, @basics.dest_list(list))), 1L)
+      let n = (Int::to_int64(@lib.index(x1, @basics.dest_list(list))) + 1L)
       let (new_x, slot) = (x4, n)
       let (lthm, rthm, lt_thm) = rol_chop_list(slot, rol_thm)
       let llist = @kernel.dest_comb(@kernel.concl(lthm)).1

@@ -22,18 +22,18 @@ fn step_2() -> Unit raise {
     let (x1_1, y1) = x1
     fn(x2 : (Int64, Int64)) -> (Int64, Int64) raise {
       let (x2_1, y2) = x2
-      let t4 = @lib.mul63(y1, x2_1)
-      let t5 = @lib.add63(@lib.mul63(x1_1, y2), t4)
-      let t3 = @lib.mul63(@lib.mul63(2L, y1), y2)
-      (@lib.add63(@lib.mul63(x1_1, x2_1), t3), t5)
+      let t4 = (y1 * x2_1)
+      let t5 = ((x1_1 * y2) + t4)
+      let t3 = ((2L * y1) * y2)
+      (((x1_1 * x2_1) + t3), t5)
     }
   }
   let add : ((Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise = fn(x6 : (Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise {
     let (x1_2, y1_1) = x6
     fn(x7 : (Int64, Int64)) -> (Int64, Int64) raise {
       let (x2_2, y2_1) = x7
-      let t8 = @lib.add63(y1_1, y2_1)
-      (@lib.add63(x1_2, x2_2), t8)
+      let t8 = (y1_1 + y2_1)
+      ((x1_2 + x2_2), t8)
     }
   }
   let dot : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> ((((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise) raise = fn(x9 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> ((((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise) raise {

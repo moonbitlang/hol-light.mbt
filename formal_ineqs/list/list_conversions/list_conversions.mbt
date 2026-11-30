@@ -1072,11 +1072,11 @@ pub fn select_all(x213 : @kernel.Thm, x214 : @list.List[Int64]) -> @list.List[@k
         let h_tm = @kernel.rand(h_tm_p)
         let inst_t_1 : (@kernel.Thm) -> @kernel.Thm raise = (x226 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), x226)
         let th_tl = @misc_functions.my_prove_hyp(all_th, inst_t_1(all_tl))
-        if (@lib.sub63(i, n) == 0L) {
+        if ((i - n) == 0L) {
           let th_hd = @misc_functions.my_prove_hyp(all_th, inst_t_1(all_hd))
-          get_all_raw(th_tl, t_tm, is_, @lib.add63(n, 1L)).prepend(th_hd)
+          get_all_raw(th_tl, t_tm, is_, (n + 1L)).prepend(th_hd)
         } else {
-          get_all_raw(th_tl, t_tm, is_.prepend(i), @lib.add63(n, 1L))
+          get_all_raw(th_tl, t_tm, is_.prepend(i), (n + 1L))
         }
       }
     }

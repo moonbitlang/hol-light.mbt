@@ -56,7 +56,7 @@ let bytes = "!x. unclassified string data"
     def test_jordan_persistent_hash_labels(self):
         source = """      @kernel.Term::Const(name, ty) => {
         let type_hash = hash_of_type(ty)
-        @lib.mod63(@lib.add63(@lib.mul63(prime220, memhash_of_string(name)), type_hash), prime1220)
+        @lib.mod_int64(((prime220 * memhash_of_string(name)) + type_hash), prime1220)
       }"""
         migrated = rewrite_moonbit(source)
         self.assertIn('if name == "forall" { 33L }', migrated)

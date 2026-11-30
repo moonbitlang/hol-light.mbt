@@ -145,7 +145,7 @@ fn step_4() -> Unit raise {
   let table = @lib.hashtbl_create(10)
   @lib.hashtbl_add(table, @term_syntax.parse_term("pi"), fn(x36 : Int64) -> @kernel.Thm raise {
     let pp = x36
-    @lib.array_get(@atn_eval.pi_approx_array(), @lib.int63_to_int(pp))
+    @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(pp))
   })
   interval_constants_c.set(table)
 }
@@ -312,7 +312,7 @@ pub fn eval_interval_fun(x37 : Int64, x38 : IntervalFun, x39 : @list.List[(@kern
   fn rec_eval(x44 : IntervalFun) -> @kernel.Thm raise {
     let f = x44
     match f {
-      IntervalFun::Int_ref(i) => @lib.list_nth(refs, @lib.int63_to_int(i))
+      IntervalFun::Int_ref(i) => @lib.list_nth(refs, @lib.int64_to_int(i))
       IntervalFun::Int_var(tm) => @lib.assoc(tm, vars)
       IntervalFun::Int_const(th) => th
       IntervalFun::Int_decimal_const(tm_1) => mk_float_interval_decimal(pp)(tm_1)
@@ -453,7 +453,7 @@ pub fn replace_subexpr(x57 : IntervalFun, x58 : Int64, x59 : @list.List[Interval
           let (c1, f1_p_2) = replace(f1_2)
           let (c2, f2_p) = replace(f2)
           let t61 = IntervalFun::Int_binary(tm_1, f1_p_2, f2_p)
-          (@lib.add63(c1, c2), t61)
+          ((c1 + c2), t61)
         }
         _ => (0L, f)
       }
@@ -463,7 +463,7 @@ pub fn replace_subexpr(x57 : IntervalFun, x58 : Int64, x59 : @list.List[Interval
   (@lib.itlist(fn(x64 : Int64, x65 : Int64) -> Int64 raise {
     let s66 = (fn(x62 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x63 : Int64) -> Int64 raise {
-        @lib.add63(x62, x63)
+        (x62 + x63)
       }
     })(x64)
     s66(x65)
@@ -623,7 +623,7 @@ pub fn add_constant_interval(x98 : @kernel.Thm) -> Unit raise {
   })
   @lib.hashtbl_add(interval_constants(), c_tm, fn(x100 : Int64) -> @kernel.Thm raise {
     let pp = x100
-    @lib.array_get(approx_array, @lib.int63_to_int(pp))
+    @lib.array_get(approx_array, @lib.int64_to_int(pp))
   })
 }
 

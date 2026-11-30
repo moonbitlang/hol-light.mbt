@@ -67,7 +67,7 @@ pub fn conj_list(x3 : Int64, x4 : @kernel.Thm) -> @list.List[@kernel.Thm] raise 
       @list.List([th])
     } else {
       let t5 = @bool.conjunct2(th)
-      let t6 = conj_list(@lib.sub63(n, 1L), t5)
+      let t6 = conj_list((n - 1L), t5)
       t6.prepend(@bool.conjunct1(th))
     }
   } catch {
@@ -133,7 +133,7 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
       if (i_1 == 0L) {
         ((name, i_1), "")
       } else {
-        ((name, i_1), @kernel.dest_const(@basics.strip_comb(@lib.el(@lib.int63_to_int(@lib.sub63(i_1, 1L)), args)).0).0)
+        ((name, i_1), @kernel.dest_const(@basics.strip_comb(@lib.el(@lib.int64_to_int((i_1 - 1L)), args)).0).0)
       }
     }
     match @kernel.dest_thm(th) {
@@ -380,7 +380,7 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
             s43(x42)
           }, @lib.map(max_var_depth, args), 0L)
           if (x > 0L) {
-            @lib.add63(x, 1L)
+            (x + 1L)
           } else {
             0L
           }

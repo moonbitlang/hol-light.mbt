@@ -403,8 +403,8 @@ fn step_21() -> Unit raise {
     if physical_equal(n, 0L) {
       nzero_tm()
     } else {
-      let t50 = @lib.div63(n, 2L)
-      let (r, d) = (@lib.mod63(n, 2L), t50)
+      let t50 = @lib.div_int64(n, 2L)
+      let (r, d) = (@lib.mod_int64(n, 2L), t50)
       let tm = mk_sing(d)
       if physical_equal(r, 0L) {
         mk_nnode(tm)(nempty_tm())
@@ -418,8 +418,8 @@ fn step_21() -> Unit raise {
     match x52 {
       Empty => acc
       More(h, tail=t) => {
-        let t53 = @lib.div63(h, 2L)
-        let (r_1, d_1) = (@lib.mod63(h, 2L), t53)
+        let t53 = @lib.div_int64(h, 2L)
+        let (r_1, d_1) = (@lib.mod_int64(h, 2L), t53)
         let acc_1 = if (r_1 == 0L) {
           (el.prepend(d_1), ol)
         } else {
@@ -561,9 +561,9 @@ fn step_23() -> Unit raise {
       match x69 {
         Empty => n
         More(h, tail=t) => {
-          let d = @lib.mul63(2L, n)
+          let d = (2L * n)
           runk(if h {
-            @lib.add63(d, 1L)
+            (d + 1L)
           } else {
             d
           }, t)

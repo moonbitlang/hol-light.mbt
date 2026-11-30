@@ -626,7 +626,7 @@ pub fn n_of_p_atn(x239 : Double, x240 : Int64, x241 : (Int64) -> Bool raise) -> 
   let x = x239
   let pp = x240
   let cond = x241
-  let t242 = Int64::to_double(@lib.sub63(@lib.neg63(pp), 1L))
+  let t242 = Int64::to_double(((-(pp)) - 1L))
   let t = @lib.float_pow(Int64::to_double(@arith_num.arith_base()), t242)
   fn try_i(x243 : Int64) -> Int64 raise {
     let i = x243
@@ -636,15 +636,15 @@ pub fn n_of_p_atn(x239 : Double, x240 : Int64, x241 : (Int64) -> Bool raise) -> 
       ()
     }
     if cond(i) {
-      let d = Int64::to_double(@lib.add63(@lib.mul63(2L, i), 1L))
+      let d = Int64::to_double(((2L * i) + 1L))
       let r = (@lib.float_pow(x, d) / d)
       if (@lib.compare(r, t) <= 0) {
         i
       } else {
-        try_i(@lib.add63(i, 1L))
+        try_i((i + 1L))
       }
     } else {
-      try_i(@lib.add63(i, 1L))
+      try_i((i + 1L))
     }
   }
   try_i(0L)
@@ -658,7 +658,7 @@ pub fn mk_atn_upper(x244 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@p
     let i = x245
     ((i & 1L) == 0L)
   })
-  let t246 = @lib.add63(pp, 1L)
+  let t246 = (pp + 1L)
   let (bound_th0, css) = mk_bound_tables(@atn.atn_poly_pos_upper_bound())(t246)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
   let t247 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -680,7 +680,7 @@ pub fn mk_atn_lower(x250 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@p
     let i = x251
     ((i & 1L) == 1L)
   })
-  let t252 = @lib.add63(pp, 1L)
+  let t252 = (pp + 1L)
   let (bound_th0, css) = mk_bound_tables(@atn.atn_poly_pos_lower_bound())(t252)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
   let t253 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -704,8 +704,8 @@ fn step_17() -> Unit raise {
       let x_tm = x257
       fn(x258 : @kernel.Thm) -> @kernel.Thm raise {
         let x_th = x258
-        let (bound_th, cs1, cs2) = @lib.array_get(atn_upper_table, @lib.int63_to_int(pp))
-        let pp_1 = @lib.add63(pp, 1L)
+        let (bound_th, cs1, cs2) = @lib.array_get(atn_upper_table, @lib.int64_to_int(pp))
+        let pp_1 = (pp + 1L)
         let h4 = eval_halfatn4_pos_hi(pp_1, x_th)
         let t_tm = @kernel.rand(@kernel.rand(@kernel.concl(h4)))
         let t_pow4_high = @poly_eval.eval_pow4_high(pp_1)(t_tm)
@@ -762,8 +762,8 @@ fn step_18() -> Unit raise {
       let x_tm = x264
       fn(x265 : @kernel.Thm) -> @kernel.Thm raise {
         let x_th = x265
-        let (bound_th, cs1, cs2) = @lib.array_get(atn_lower_table, @lib.int63_to_int(pp))
-        let pp_1 = @lib.add63(pp, 1L)
+        let (bound_th, cs1, cs2) = @lib.array_get(atn_lower_table, @lib.int64_to_int(pp))
+        let pp_1 = (pp + 1L)
         let h4 = eval_halfatn4_pos_lo(pp_1, x_th)
         let t_tm = @kernel.rand(@kernel.rator(@kernel.concl(h4)))
         let t_pow4_low = @poly_eval.eval_pow4_low(pp_1)(t_tm)
