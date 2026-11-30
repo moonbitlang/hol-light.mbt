@@ -5289,7 +5289,7 @@ fn step_1() -> Unit raise {
                 Empty => raise @lib.AssertFailure("tscript.ml:1781:17")
                 More(h_9, tail=Empty) => @bool.disch(t_, th_60)
                 More(_, tail=_) as hs_4 =>
-                  match @lib.chop_list(@lib.int63_to_int(n_10), hs_4) {
+                  match @lib.chop_list(@lib.int64_to_int(n_10), hs_4) {
                     (hs1, More(h_p, tail=hs2)) => {
                       let hs_th = @canon.conj_aci_rule(
                         @basics.mk_eq(
@@ -5736,7 +5736,7 @@ fn[TD, TE] mapfilteri_l(
     match x17 {
       Empty => @list.List([])
       More(h, tail=t_1) => {
-        let rest = self_(@lib.add63(i, 1L), t_1)
+        let rest = self_((i + 1L), t_1)
         rest.prepend(f_2(i)(h)) catch {
           Failure(_) => rest
           e => raise e
@@ -5789,7 +5789,7 @@ fn[TK] lift_l(
       @lib.list_sort(
         fn(x102 : @kernel.Term, x103 : @kernel.Term) -> Int raise {
           let s104 = cmp(x102)
-          @lib.int63_to_int(s104(x103))
+          @lib.int64_to_int(s104(x103))
         },
         x105,
       )
@@ -5926,7 +5926,7 @@ fn[TS] follow_l(
                 More(t_24, tail=ts_5) =>
                   match support(ts_5) {
                     More((k, nts_p), tail=res_p) as res =>
-                      res.prepend((@lib.add63(k, 1L), nts_p.prepend(t_24)))
+                      res.prepend(((k + 1L), nts_p.prepend(t_24)))
                     _ => raise @lib.MatchFailure("tscript.ml:459")
                   }
               }

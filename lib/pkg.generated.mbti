@@ -11,11 +11,7 @@ import {
 }
 
 // Values
-pub fn abs63(Int64) -> Int64
-
 pub fn abs_int(Int32) -> Int32
-
-pub fn add63(Int64, Int64) -> Int64
 
 pub fn[A, B, C] allpairs((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise?
 
@@ -50,8 +46,6 @@ pub fn[A] array_set(FixedArray[A], Int32, A) -> Unit raise
 pub fn[A] array_to_list(FixedArray[A]) -> @list.List[A]
 
 pub fn asr(Int32, Int32) -> Int32
-
-pub fn asr63(Int64, Int64) -> Int64
 
 pub fn[A : OCompare, B] assoc(A, @list.List[(A, B)]) -> B raise
 
@@ -91,7 +85,7 @@ pub fn[A, B : OCompare] decreasing((A) -> B raise?, A, A) -> Bool raise?
 
 pub fn[K : OCompare + OHash, V] defined(Func[K, V], K) -> Bool
 
-pub fn div63(Int64, Int64) -> Int64 raise @num.DivisionByZero
+pub fn div_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
 
 pub fn[A] do_list((A) -> Unit raise?, @list.List[A]) -> Unit raise?
 
@@ -217,9 +211,9 @@ pub fn[A : OCompare] insert(A, @list.List[A]) -> @list.List[A]
 
 pub fn[A] insert_eq((A, A) -> Bool raise?, A, @list.List[A]) -> @list.List[A] raise?
 
-pub fn int63_of_string(String) -> Int64 raise
+pub fn int64_of_string(String) -> Int64 raise
 
-pub fn int63_to_int(Int64) -> Int32
+pub fn int64_to_int(Int64) -> Int32
 
 pub fn int_of_string(String) -> Int32 raise
 
@@ -287,15 +281,11 @@ pub fn[A] list_sort((A, A) -> Int32 raise?, @list.List[A]) -> @list.List[A] rais
 
 pub fn[A, B] list_split(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
-pub fn lnot63(Int64) -> Int64
-
 pub fn lsl(Int32, Int32) -> Int32
-
-pub fn lsl63(Int64, Int64) -> Int64
 
 pub fn lsr(Int32, Int32) -> Int32
 
-pub fn lsr63(Int64, Int64) -> Int64
+pub fn lsr_int64(Int64, Int64) -> Int64
 
 pub fn[A, B] map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
@@ -307,8 +297,6 @@ pub fn[A, B] mapfilter((A) -> B raise, @list.List[A]) -> @list.List[B] raise
 
 pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
-pub let max_int63 : Int64
-
 pub fn md5(Bytes) -> Bytes
 
 pub fn[A : OCompare] mem(A, @list.List[A]) -> Bool
@@ -319,15 +307,7 @@ pub fn[A] merge((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.Li
 
 pub fn[A] mergesort((A, A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
-pub let min_int63 : Int64
-
-pub fn mod63(Int64, Int64) -> Int64 raise @num.DivisionByZero
-
-pub fn mul63(Int64, Int64) -> Int64
-
-pub fn neg63(Int64) -> Int64
-
-pub fn norm63(Int64) -> Int64
+pub fn mod_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
 
 pub fn[A, B, C] nsplit((A) -> (B, A) raise?, @list.List[C], A) -> (@list.List[B], A) raise?
 
@@ -346,8 +326,6 @@ pub fn output_string(OutChannel, String) -> Unit
 pub fn[A, B, C, D] pair_map((A) -> C raise?, (B) -> D raise?, (A, B)) -> (C, D) raise?
 
 pub fn[A] partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
-
-pub fn pred63(Int64) -> Int64
 
 pub fn printexc_to_string(Error) -> String
 
@@ -483,15 +461,11 @@ pub fn strings_of_file(String) -> @list.List[String] raise
 
 pub fn[A] striplist((A) -> (A, A) raise, A) -> @list.List[A] raise
 
-pub fn sub63(Int64, Int64) -> Int64
-
 pub fn[A : OCompare] subset(@list.List[A], @list.List[A]) -> Bool
 
 pub fn[A : OCompare] subtract(@list.List[A], @list.List[A]) -> @list.List[A]
 
 pub fn[A] subtract_eq((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
-
-pub fn succ63(Int64) -> Int64
 
 pub fn sys_command(String) -> Int32
 

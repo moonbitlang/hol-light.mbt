@@ -24,7 +24,7 @@ pub fn min_exp() -> Int64 {
 pub fn print_ifloat_fmt(x1 : @pp.Formatter, x2 : (Bool, @informal_nat.Nat, Int64)) -> Unit raise {
   let fmt = x1
   let (s, n, e) = x2
-  let k = @lib.sub63(e, min_exp())
+  let k = (e - min_exp())
   let n_str = @num.string_of_num(@informal_nat.dest_nat(n))
   let s_str = if s {
     "-"
@@ -60,10 +60,10 @@ pub fn mk_float(x4 : Int64, x5 : Int64) -> Ifloat raise {
   let n = x4
   let e = x5
   if (n < 0L) {
-    let t6 = @lib.add63(e, min_exp())
+    let t6 = (e + min_exp())
     (true, @informal_nat.mk_nat(@num.minus_num(@num.num_of_int64(n))), t6)
   } else {
-    let t7 = @lib.add63(e, min_exp())
+    let t7 = (e + min_exp())
     (false, @informal_nat.mk_nat(@num.num_of_int64(n)), t7)
   }
 }
@@ -179,7 +179,7 @@ fn step_8() -> Unit raise {
   let b = @num.num_of_int64(@informal_nat.arith_base())
   num_of_ifloat_c.set(fn(x16 : (Bool, @informal_nat.Nat, Int64)) -> @num.Num raise {
     let (s, n, e) = x16
-    let t17 = @num.power_num(b, @num.num_of_int64(@lib.sub63(e, min_exp())))
+    let t17 = @num.power_num(b, @num.num_of_int64((e - min_exp())))
     let r = @num.mult_num(@informal_nat.dest_nat(n), t17)
     if s {
       @num.minus_num(r)
@@ -218,11 +218,11 @@ fn step_9() -> Unit raise {
       (t, k)
     } else {
       if (@lib.compare(t, 1.0) < 0) {
-        let t21 = @lib.sub63(k, 1L)
+        let t21 = (k - 1L)
         fix((t * b), t21)
       } else {
         if (@lib.compare(t, b) >= 0) {
-          let t22 = @lib.add63(k, 1L)
+          let t22 = (k + 1L)
           fix((t / b), t22)
         } else {
           (t, k)
@@ -241,7 +241,7 @@ fn step_9() -> Unit raise {
         (false, f)
       }
       let e = @lib.float_neg(Double::floor((@lib.float_log(x) / log_b)))
-      let k_1 = @lib.neg63(@lib.norm63(Double::to_int64(e)))
+      let k_1 = (-((Double::to_int64(e))))
       let (t_1, n) = fix((x * @lib.float_pow(b, e)), k_1)
       (s, t_1, n)
     }
@@ -255,11 +255,11 @@ fn step_9() -> Unit raise {
     if (k_2 <= 0L) {
       acc
     } else {
-      let d = @lib.norm63(Double::to_int64(f_1))
+      let d = (Double::to_int64(f_1))
       let t27 = @num.mult_num(nb, acc)
       let t28 = @num.add_num(@num.num_of_int64(d), t27)
       let t29 = ((f_1 - Int64::to_double(d)) * b_1)
-      step(@lib.sub63(k_2, 1L), t29, t28)
+      step((k_2 - 1L), t29, t28)
     }
   }
   let extract : (Int64) -> ((Double) -> @num.Num raise) raise = fn(x30 : Int64) -> ((Double) -> @num.Num raise) raise {
@@ -275,7 +275,7 @@ fn step_9() -> Unit raise {
       let f_3 = x33
       let (s_1, x_1, k_3) = split(f_3)
       let n_1 = extract(pp_1)(x_1)
-      make_float(s_1, n_1, @lib.add63(@lib.sub63(@lib.add63(min_exp(), k_3), pp_1), 1L))
+      make_float(s_1, n_1, (((min_exp() + k_3) - pp_1) + 1L))
     }
   })
 }
@@ -314,7 +314,7 @@ pub fn lo_float(x39 : Int64, x40 : (Bool, @informal_nat.Nat, Int64)) -> ((Bool, 
   } else {
     @informal_nat.lo_nat(pp)(n)
   }
-  (s, n1, @lib.add63(e, e1))
+  (s, n1, (e + e1))
 }
 
 ///|
@@ -327,7 +327,7 @@ pub fn hi_float(x41 : Int64, x42 : (Bool, @informal_nat.Nat, Int64)) -> ((Bool, 
   } else {
     @informal_nat.hi_nat(pp)(n)
   }
-  (s, n1, @lib.add63(e, e1))
+  (s, n1, (e + e1))
 }
 
 ///|
@@ -339,10 +339,10 @@ fn step_10() -> Unit raise {
     fn(x44 : (@informal_nat.Nat, Int64)) -> (@informal_nat.Nat, Int64) raise {
       let (n2, e2) = x44
       if (e1 <= e2) {
-        let t45 = @informal_nat.denormalize_nat(n2, @lib.sub63(e2, e1))
+        let t45 = @informal_nat.denormalize_nat(n2, (e2 - e1))
         (op_plus(n1)(t45), e1)
       } else {
-        let t46 = @informal_nat.denormalize_nat(n1, @lib.sub63(e1, e2))
+        let t46 = @informal_nat.denormalize_nat(n1, (e1 - e2))
         (op_plus(n2)(t46), e2)
       }
     }
@@ -371,13 +371,13 @@ fn step_11() -> Unit raise {
     fn(x50 : (@informal_nat.Nat, Int64)) -> ((@informal_nat.Nat, Int64), Bool) raise {
       let (n2, e2) = x50
       if (e2 <= e1) {
-        let a = @informal_nat.denormalize_nat(n1, @lib.sub63(e1, e2))
+        let a = @informal_nat.denormalize_nat(n1, (e1 - e2))
         let b = n2
         let (sub, flag) = op_minus_minus(a)(b)
         ((sub, e2), flag)
       } else {
         let a_1 = n1
-        let b_1 = @informal_nat.denormalize_nat(n2, @lib.sub63(e2, e1))
+        let b_1 = @informal_nat.denormalize_nat(n2, (e2 - e1))
         let (sub_1, flag_1) = op_minus_minus(a_1)(b_1)
         ((sub_1, e1), flag_1)
       }
@@ -403,10 +403,10 @@ fn step_12() -> Unit raise {
     fn(x52 : (@informal_nat.Nat, Int64)) -> Bool raise {
       let (n2, e2) = x52
       if (e1 <= e2) {
-        let t53 = @informal_nat.denormalize_nat(n2, @lib.sub63(e2, e1))
+        let t53 = @informal_nat.denormalize_nat(n2, (e2 - e1))
         op_lt_eq_slash(n1)(t53)
       } else {
-        op_lt_eq_slash(@informal_nat.denormalize_nat(n1, @lib.sub63(e1, e2)))(n2)
+        op_lt_eq_slash(@informal_nat.denormalize_nat(n1, (e1 - e2)))(n2)
       }
     }
   })
@@ -430,10 +430,10 @@ fn step_13() -> Unit raise {
     fn(x55 : (@informal_nat.Nat, Int64)) -> Bool raise {
       let (n2, e2) = x55
       if (e1 <= e2) {
-        let t56 = @informal_nat.denormalize_nat(n2, @lib.sub63(e2, e1))
+        let t56 = @informal_nat.denormalize_nat(n2, (e2 - e1))
         op_lt_slash(n1)(t56)
       } else {
-        op_lt_slash(@informal_nat.denormalize_nat(n1, @lib.sub63(e1, e2)))(n2)
+        op_lt_slash(@informal_nat.denormalize_nat(n1, (e1 - e2)))(n2)
       }
     }
   })
@@ -597,7 +597,7 @@ pub fn mul_float_eq(x85 : (Bool, @informal_nat.Nat, Int64), x86 : (Bool, @inform
   let (s2, n2, e2) = x86
   let s = badd(s1, s2)
   let n = @informal_nat.mul_nat(n1)(n2)
-  let e = @lib.sub63(@lib.add63(e1, e2), min_exp())
+  let e = ((e1 + e2) - min_exp())
   if (e < 0L) {
     raise Failure("mul_float_eq: underflow")
   } else {
@@ -621,7 +621,7 @@ pub fn mul_float_lo(x87 : Int64, x88 : (Bool, @informal_nat.Nat, Int64), x89 : (
     } else {
       @informal_nat.hi_nat(pp)(n_p)
     }
-    let e = @lib.sub63(@lib.add63(@lib.add63(e1, e2), e_p), min_exp())
+    let e = (((e1 + e2) + e_p) - min_exp())
     if (e < 0L) {
       raise Failure("mul_float_lo: underflow")
     } else {
@@ -646,7 +646,7 @@ pub fn mul_float_hi(x90 : Int64, x91 : (Bool, @informal_nat.Nat, Int64), x92 : (
     } else {
       @informal_nat.lo_nat(pp)(n_p)
     }
-    let e = @lib.sub63(@lib.add63(@lib.add63(e1, e2), e_p), min_exp())
+    let e = (((e1 + e2) + e_p) - min_exp())
     if (e < 0L) {
       raise Failure("mul_float_hi: underflow")
     } else {
@@ -665,7 +665,7 @@ pub fn div_float_lo(x93 : Int64, x94 : (Bool, @informal_nat.Nat, Int64), x95 : (
     float0()
   } else {
     let s = badd(s1, s2)
-    let k = @lib.mul63(2L, pp)
+    let k = (2L * pp)
     let nn1 = @informal_nat.denormalize_nat(n1, k)
     let n_p = @informal_nat.div_nat(nn1)(n2)
     let (n, e_p) = if (s1 == s2) {
@@ -673,7 +673,7 @@ pub fn div_float_lo(x93 : Int64, x94 : (Bool, @informal_nat.Nat, Int64), x95 : (
     } else {
       @informal_nat.hi_lt_nat(pp, n_p)
     }
-    let e = @lib.sub63(@lib.sub63(@lib.add63(@lib.add63(min_exp(), e_p), e1), e2), k)
+    let e = ((((min_exp() + e_p) + e1) - e2) - k)
     if (e < 0L) {
       raise Failure("div_float_lo: underflow")
     } else {
@@ -692,7 +692,7 @@ pub fn div_float_hi(x96 : Int64, x97 : (Bool, @informal_nat.Nat, Int64), x98 : (
     float0()
   } else {
     let s = badd(s1, s2)
-    let k = @lib.mul63(2L, pp)
+    let k = (2L * pp)
     let nn1 = @informal_nat.denormalize_nat(n1, k)
     let n_p = @informal_nat.div_nat(nn1)(n2)
     let (n, e_p) = if (s1 == s2) {
@@ -700,7 +700,7 @@ pub fn div_float_hi(x96 : Int64, x97 : (Bool, @informal_nat.Nat, Int64), x98 : (
     } else {
       @informal_nat.lo_nat(pp)(n_p)
     }
-    let e = @lib.sub63(@lib.sub63(@lib.add63(@lib.add63(min_exp(), e_p), e1), e2), k)
+    let e = ((((min_exp() + e_p) + e1) - e2) - k)
     if (e < 0L) {
       raise Failure("div_float_hi: underflow")
     } else {
@@ -738,25 +738,25 @@ pub fn add_float_lo(x103 : Int64, x104 : (Bool, @informal_nat.Nat, Int64), x105 
     } else {
       @informal_nat.lo_nat(pp)(n_p)
     }
-    (s1, n, @lib.add63(e_p, e_p_p))
+    (s1, n, (e_p + e_p_p))
   } else {
     if s1 {
       let ((n_p_1, e_p_1), flag) = num_exp_sub((n2, e2))((n1, e1))
       if flag {
         let (n_1, e_p_p_1) = @informal_nat.lo_nat(pp)(n_p_1)
-        (false, n_1, @lib.add63(e_p_1, e_p_p_1))
+        (false, n_1, (e_p_1 + e_p_p_1))
       } else {
         let (n_2, e_p_p_2) = @informal_nat.hi_nat(pp)(n_p_1)
-        (true, n_2, @lib.add63(e_p_1, e_p_p_2))
+        (true, n_2, (e_p_1 + e_p_p_2))
       }
     } else {
       let ((n_p_2, e_p_2), flag_1) = num_exp_sub((n1, e1))((n2, e2))
       if flag_1 {
         let (n_3, e_p_p_3) = @informal_nat.lo_nat(pp)(n_p_2)
-        (false, n_3, @lib.add63(e_p_2, e_p_p_3))
+        (false, n_3, (e_p_2 + e_p_p_3))
       } else {
         let (n_4, e_p_p_4) = @informal_nat.hi_nat(pp)(n_p_2)
-        (true, n_4, @lib.add63(e_p_2, e_p_p_4))
+        (true, n_4, (e_p_2 + e_p_p_4))
       }
     }
   }
@@ -775,25 +775,25 @@ pub fn add_float_hi(x106 : Int64, x107 : (Bool, @informal_nat.Nat, Int64), x108 
     } else {
       @informal_nat.hi_nat(pp)(n_p)
     }
-    (s1, n, @lib.add63(e_p, e_p_p))
+    (s1, n, (e_p + e_p_p))
   } else {
     if s1 {
       let ((n_p_1, e_p_1), flag) = num_exp_sub((n2, e2))((n1, e1))
       if flag {
         let (n_1, e_p_p_1) = @informal_nat.hi_nat(pp)(n_p_1)
-        (false, n_1, @lib.add63(e_p_1, e_p_p_1))
+        (false, n_1, (e_p_1 + e_p_p_1))
       } else {
         let (n_2, e_p_p_2) = @informal_nat.lo_nat(pp)(n_p_1)
-        (true, n_2, @lib.add63(e_p_1, e_p_p_2))
+        (true, n_2, (e_p_1 + e_p_p_2))
       }
     } else {
       let ((n_p_2, e_p_2), flag_1) = num_exp_sub((n1, e1))((n2, e2))
       if flag_1 {
         let (n_3, e_p_p_3) = @informal_nat.hi_nat(pp)(n_p_2)
-        (false, n_3, @lib.add63(e_p_2, e_p_p_3))
+        (false, n_3, (e_p_2 + e_p_p_3))
       } else {
         let (n_4, e_p_p_4) = @informal_nat.lo_nat(pp)(n_p_2)
-        (true, n_4, @lib.add63(e_p_2, e_p_p_4))
+        (true, n_4, (e_p_2 + e_p_p_4))
       }
     }
   }
@@ -826,15 +826,15 @@ pub fn sqrt_float_lo(x115 : Int64, x116 : (Bool, @informal_nat.Nat, Int64)) -> (
     raise Failure("sqrt_float_lo: negative argument")
   } else {
     if ((e1 & 1L) == 1L) {
-      let t117 = @lib.sub63(e1, 1L)
+      let t117 = (e1 - 1L)
       sqrt_float_lo(pp, (s, @informal_nat.denormalize_nat(n1, 1L), t117))
     } else {
-      let p2 = @lib.mul63(pp, 2L)
+      let p2 = (pp * 2L)
       let f1_p = @informal_nat.denormalize_nat(n1, p2)
       let f1 = @num.sqrt_big_int(@num.big_int_of_num(@informal_nat.dest_nat(f1_p)))
       let t118 = @informal_nat.mk_nat(@num.num_of_big_int(f1))
       let (n, e_p) = @informal_nat.lo_nat(pp)(t118)
-      let e = @lib.sub63(@lib.add63(@lib.lsr63(@lib.add63(e1, min_exp()), 1L), e_p), pp)
+      let e = ((@lib.lsr_int64((e1 + min_exp()), 1L) + e_p) - pp)
       if (e < 0L) {
         raise Failure("sqrt_float_lo: underflow")
       } else {
@@ -853,10 +853,10 @@ pub fn sqrt_float_hi(x119 : Int64, x120 : (Bool, @informal_nat.Nat, Int64)) -> (
     raise Failure("sqrt_float_hi: negative argument")
   } else {
     if ((e1 & 1L) == 1L) {
-      let t121 = @lib.sub63(e1, 1L)
+      let t121 = (e1 - 1L)
       sqrt_float_hi(pp, (s, @informal_nat.denormalize_nat(n1, 1L), t121))
     } else {
-      let p2 = @lib.mul63(pp, 2L)
+      let p2 = (pp * 2L)
       let x = (fn(x122 : @informal_nat.Nat) -> @bigint.BigInt raise {
         @num.big_int_of_num(@informal_nat.dest_nat(x122))
       })((fn(x123 : (@informal_nat.Nat, Int64)) -> @informal_nat.Nat raise {
@@ -882,7 +882,7 @@ pub fn sqrt_float_hi(x119 : Int64, x120 : (Bool, @informal_nat.Nat, Int64)) -> (
         @informal_nat.suc_nat(f1)
       }
       let (n, e_p) = @informal_nat.hi_nat(pp)(t129)
-      let e = @lib.sub63(@lib.add63(@lib.lsr63(@lib.add63(e1, min_exp()), 1L), e_p), pp)
+      let e = ((@lib.lsr_int64((e1 + min_exp()), 1L) + e_p) - pp)
       if (e < 0L) {
         raise Failure("sqrt_float_hi: underflow")
       } else {
@@ -906,10 +906,10 @@ pub fn pow_float_pos_hi(x130 : Int64, x131 : Int64, x132 : (Bool, @informal_nat.
       2L => mul_float_hi(pp, x, x)
       _ => {
         if ((n_1 & 1L) == 0L) {
-          let t = pow(@lib.lsr63(n_1, 1L))
+          let t = pow(@lib.lsr_int64(n_1, 1L))
           mul_float_hi(pp, t, t)
         } else {
-          let t_1 = pow(@lib.sub63(n_1, 1L))
+          let t_1 = pow((n_1 - 1L))
           mul_float_hi(pp, x, t_1)
         }
       }
@@ -937,10 +937,10 @@ pub fn pow_float_pos_lo(x134 : Int64, x135 : Int64, x136 : (Bool, @informal_nat.
       2L => mul_float_lo(pp, x, x)
       _ => {
         if ((n_1 & 1L) == 0L) {
-          let t = pow(@lib.lsr63(n_1, 1L))
+          let t = pow(@lib.lsr_int64(n_1, 1L))
           mul_float_lo(pp, t, t)
         } else {
-          let t_1 = pow(@lib.sub63(n_1, 1L))
+          let t_1 = pow((n_1 - 1L))
           mul_float_lo(pp, x, t_1)
         }
       }

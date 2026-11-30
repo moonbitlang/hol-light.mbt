@@ -89,7 +89,7 @@ fn step_6() -> Unit raise {
       let (x_tm, bounds) = @interval_arith.dest_interval_arith(@kernel.concl(x_th))
       let (ltm, b_tm) = @kernel.dest_comb(bounds)
       let a_tm = @kernel.rand(ltm)
-      let pi2_th = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int63_to_int(pp))
+      let pi2_th = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int64_to_int(pp))
       let bounds_1 = @kernel.rand(@kernel.concl(pi2_th))
       let (ltm_1, hi_tm) = @kernel.dest_comb(bounds_1)
       let lo_tm = @kernel.rand(ltm_1)

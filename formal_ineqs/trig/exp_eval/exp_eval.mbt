@@ -379,7 +379,7 @@ pub fn x_pow_over_fact(x143 : Double, x144 : Int64) -> Double raise {
   if (k <= 0L) {
     1.0
   } else {
-    let t145 = x_pow_over_fact(x, @lib.sub63(k, 1L))
+    let t145 = x_pow_over_fact(x, (k - 1L))
     ((x / Int64::to_double(k)) * t145)
   }
 }
@@ -390,7 +390,7 @@ pub fn n_of_p_exp(x146 : Double, x147 : Int64, x148 : (Int64) -> Bool raise) -> 
   let x = x146
   let pp = x147
   let cond = x148
-  let t149 = Int64::to_double(@lib.sub63(@lib.neg63(pp), 1L))
+  let t149 = Int64::to_double(((-(pp)) - 1L))
   let t = @lib.float_pow(Int64::to_double(@arith_num.arith_base()), t149)
   fn try_i(x150 : Int64) -> Int64 raise {
     let i = x150
@@ -404,10 +404,10 @@ pub fn n_of_p_exp(x146 : Double, x147 : Int64, x148 : (Int64) -> Bool raise) -> 
       if (@lib.compare(r, t) <= 0) {
         i
       } else {
-        try_i(@lib.add63(i, 1L))
+        try_i((i + 1L))
       }
     } else {
-      try_i(@lib.add63(i, 1L))
+      try_i((i + 1L))
     }
   }
   try_i(0L)
@@ -421,7 +421,7 @@ pub fn mk_exp_pos_lower(x151 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.Lis
     let i = x152
     true
   })
-  let t153 = @lib.add63(pp, 1L)
+  let t153 = (pp + 1L)
   let (bound_th0, css) = mk_exp_bound_tables(@exp_log.exp_pos_poly_lower_bound())(t153)(n)
   let cs1 = @lib.hd(css)
   let t154 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -445,7 +445,7 @@ pub fn mk_exp_neg_lower(x159 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.Lis
     let i = x160
     ((i & 1L) == 1L)
   })
-  let t161 = @lib.add63(pp, 1L)
+  let t161 = (pp + 1L)
   let (bound_th0, css) = mk_exp_bound_tables(@exp_log.exp_neg_poly_lower_bound())(t161)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
   let t162 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -472,7 +472,7 @@ pub fn mk_exp_neg_upper(x169 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.Lis
     let i = x170
     ((i & 1L) == 0L)
   })
-  let t171 = @lib.add63(pp, 1L)
+  let t171 = (pp + 1L)
   let (bound_th0, css) = mk_exp_bound_tables(@exp_log.exp_neg_poly_upper_bound())(t171)(n)
   let (cs1, cs2) = @misc_functions.pair_of_list(css)
   let t172 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -504,8 +504,8 @@ fn step_13() -> Unit raise {
     let pp = x182
     fn(x183 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x183
-      let (bound_th, cs1) = @lib.array_get(exp_table, @lib.int63_to_int(pp))
-      let pp_1 = @lib.add63(pp, 1L)
+      let (bound_th, cs1) = @lib.array_get(exp_table, @lib.int64_to_int(pp))
+      let pp_1 = (pp + 1L)
       let x_pos = @bool.eqt_elim(@arith_float.float_ge0_v1(x_tm))
       let pos_th = @misc_functions.my_prove_hyp(x_pos, @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), pos_lemma))
       let p1_low_th = @poly_eval.eval_low_poly_f_pos_pos(pp_1)(cs1)(pos_th)
@@ -533,8 +533,8 @@ fn step_14() -> Unit raise {
     let pp = x184
     fn(x185 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x185
-      let (bound_th, cs1, cs2) = @lib.array_get(exp_table, @lib.int63_to_int(pp))
-      let pp_1 = @lib.add63(pp, 1L)
+      let (bound_th, cs1, cs2) = @lib.array_get(exp_table, @lib.int64_to_int(pp))
+      let pp_1 = (pp + 1L)
       let x_pow2_high = @poly_eval.eval_pow2_high(pp_1)(x_tm)
       let x_pow2_low = @poly_eval.eval_pow2_low(pp_1)(x_tm)
       let p1_low_th = @poly_eval.eval_low_poly_f_pos_pos(pp_1)(cs1)(x_pow2_low)
@@ -584,8 +584,8 @@ fn step_15() -> Unit raise {
     let pp = x193
     fn(x194 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x194
-      let (bound_th, cs1, cs2) = @lib.array_get(exp_table, @lib.int63_to_int(pp))
-      let pp_1 = @lib.add63(pp, 1L)
+      let (bound_th, cs1, cs2) = @lib.array_get(exp_table, @lib.int64_to_int(pp))
+      let pp_1 = (pp + 1L)
       let x_pow2_high = @poly_eval.eval_pow2_high(pp_1)(x_tm)
       let x_pow2_low = @poly_eval.eval_pow2_low(pp_1)(x_tm)
       let p1_high_th = @poly_eval.eval_high_poly_f_pos_pos(pp_1)(cs1)(x_pow2_high)
@@ -753,7 +753,7 @@ pub fn reduce_float(x218 : @kernel.Term) -> ((Bool, Int64, @kernel.Thm)) raise {
   if (@lib.compare(f, exp_max_x()) <= 0) {
     (false, 0L, @bool.truth())
   } else {
-    let k = @lib.add63(@lib.norm63(Double::to_int64(Double::floor((f / exp_max_x())))), 1L)
+    let k = ((Double::to_int64(Double::floor((f / exp_max_x())))) + 1L)
     (true, k, mk_float_eq(k))
   }
 }
@@ -771,9 +771,9 @@ pub fn float_exp_hi(x219 : Int64, x220 : @kernel.Term) -> @kernel.Thm raise {
     let k_tm = @kernel.rand(rtm)
     let t_tm = @kernel.rand(ltm)
     let t_gt0 = @bool.eqt_elim(@arith_float.float_gt0_v1(t_tm))
-    let div_th = @arith_float.float_div_hi_v1(@lib.add63(pp, 1L))(x_tm)(t_tm)
+    let div_th = @arith_float.float_div_hi_v1((pp + 1L))(x_tm)(t_tm)
     let y_tm = @kernel.rand(@kernel.concl(div_th))
-    let exp_y = float_exp_high_raw(@lib.add63(pp, 1L), y_tm)
+    let exp_y = float_exp_high_raw((pp + 1L), y_tm)
     let hi_tm = @kernel.rand(@kernel.concl(exp_y))
     let hi_pow = @float_pow.float_pow_hi(pp, k, hi_tm)
     let high_tm = @kernel.rand(@kernel.concl(hi_pow))
@@ -795,9 +795,9 @@ pub fn float_exp_lo(x221 : Int64, x222 : @kernel.Term) -> @kernel.Thm raise {
     let k_tm = @kernel.rand(rtm)
     let t_tm = @kernel.rand(ltm)
     let t_gt0 = @bool.eqt_elim(@arith_float.float_gt0_v1(t_tm))
-    let div_th = @arith_float.float_div_lo_v1(@lib.add63(pp, 1L))(x_tm)(t_tm)
+    let div_th = @arith_float.float_div_lo_v1((pp + 1L))(x_tm)(t_tm)
     let y_tm = @kernel.rand(@kernel.rator(@kernel.concl(div_th)))
-    let exp_y = float_exp_low_raw(@lib.add63(pp, 1L), y_tm)
+    let exp_y = float_exp_low_raw((pp + 1L), y_tm)
     let lo_tm = @kernel.rand(@kernel.rator(@kernel.concl(exp_y)))
     let lo_pow = @float_pow.float_pow_lo(pp, k, lo_tm)
     let low_tm = @kernel.rand(@kernel.rator(@kernel.concl(lo_pow)))

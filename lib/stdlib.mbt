@@ -541,13 +541,13 @@ pub fn char_chr(n : Int32) -> Char raise {
 ///|
 /// `incr r`
 pub fn incr(r : Ref[Int64]) -> Unit {
-  r.val = add63(r.val, 1L)
+  r.val += 1L
 }
 
 ///|
 /// `decr r`
 pub fn decr(r : Ref[Int64]) -> Unit {
-  r.val = sub63(r.val, 1L)
+  r.val -= 1L
 }
 
 ///|

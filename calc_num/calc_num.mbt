@@ -1162,9 +1162,9 @@ fn step_22() -> Unit raise {
         match tm_2 {
           @kernel.Term::Const("_0", _) => (w, z)
           @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), t_3) =>
-            bctr(w, @lib.add63(z, 1L), t_3)
+            bctr(w, (z + 1L), t_3)
           @kernel.Term::Comb(@kernel.Term::Const("BIT1", _), t_4) =>
-            bctr(@lib.add63(w, 1L), z, t_4)
+            bctr((w + 1L), z, t_4)
           _ => raise Failure("malformed numeral")
         }
       }
@@ -1480,8 +1480,8 @@ fn step_22() -> Unit raise {
         if k == 0L {
           base
         } else {
-          let t_6 = mk_compnumeral(@lib.div63(k, 2L), base)
-          if @lib.mod63(k, 2L) == 1L {
+          let t_6 = mk_compnumeral(@lib.div_int64(k, 2L), base)
+          if @lib.mod_int64(k, 2L) == 1L {
             @kernel.mk_comb(bit1_tm, t_6)
           } else {
             @kernel.mk_comb(bit0_tm, t_6)
@@ -2304,7 +2304,7 @@ fn step_22() -> Unit raise {
               )
             ) if k_3 >= 4L => {
               let (i, ntm_6) = topsplit(tm_7)
-              let th1_3 = num_shift_conv(@lib.sub63(k_3, 4L), ntm_6)
+              let th1_3 = num_shift_conv((k_3 - 4L), ntm_6)
               match @kernel.concl(th1_3) {
                 @kernel.Term::Comb(
                   _,
@@ -2313,7 +2313,7 @@ fn step_22() -> Unit raise {
                     @kernel.Term::Comb(@kernel.Term::Comb(_, ptm_5), btm)
                   )
                 ) => {
-                  let th2_4 = @lib.array_get(pths_0, @lib.int63_to_int(i))
+                  let th2_4 = @lib.array_get(pths_0, @lib.int64_to_int(i))
                   let th3_4 = @kernel.inst_rule(
                     @list.List([(ntm_6, n_tm), (btm, b_tm), (ptm_5, p_tm)]),
                     th2_4,
@@ -2327,7 +2327,7 @@ fn step_22() -> Unit raise {
                     @kernel.Term::Comb(@kernel.Term::Comb(_, ptm_6), btm_1)
                   )
                 ) => {
-                  let th2_5 = @lib.array_get(pths_1, @lib.int63_to_int(i))
+                  let th2_5 = @lib.array_get(pths_1, @lib.int64_to_int(i))
                   let th3_5 = @kernel.inst_rule(
                     @list.List([
                       (ntm_6, n_tm),
@@ -2343,7 +2343,7 @@ fn step_22() -> Unit raise {
               }
             }
             @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), ntm_7) => {
-              let th1_4 = num_shift_conv(@lib.sub63(k_3, 1L), ntm_7)
+              let th1_4 = num_shift_conv((k_3 - 1L), ntm_7)
               match @kernel.concl(th1_4) {
                 @kernel.Term::Comb(
                   _,
@@ -2382,7 +2382,7 @@ fn step_22() -> Unit raise {
               }
             }
             @kernel.Term::Comb(@kernel.Term::Const("BIT1", _), ntm_8) => {
-              let th1_5 = num_shift_conv(@lib.sub63(k_3, 1L), ntm_8)
+              let th1_5 = num_shift_conv((k_3 - 1L), ntm_8)
               match @kernel.concl(th1_5) {
                 @kernel.Term::Comb(
                   _,
@@ -2407,7 +2407,7 @@ fn step_22() -> Unit raise {
               }
             }
             @kernel.Term::Const("_0", _) => {
-              let th1_6 = num_shift_conv(@lib.sub63(k_3, 1L), tm_7)
+              let th1_6 = num_shift_conv((k_3 - 1L), tm_7)
               match @kernel.concl(th1_6) {
                 @kernel.Term::Comb(
                   _,
@@ -2866,11 +2866,11 @@ fn step_22() -> Unit raise {
             let i_1 = x273
             let th1_7 = @lib.array_get(
               puths_1,
-              @lib.int63_to_int(@lib.mod63(i_1, 16L)),
+              @lib.int64_to_int(@lib.mod_int64(i_1, 16L)),
             )
             let th2_6 = @lib.array_get(
               puths_1,
-              @lib.int63_to_int(@lib.div63(i_1, 16L)),
+              @lib.int64_to_int(@lib.div_int64(i_1, 16L)),
             )
             let th3_6 = @simp.gen_rewrite_rule(
               fn(
@@ -2978,7 +2978,7 @@ fn step_22() -> Unit raise {
                     let th1_9 = num_unshift_conv(tm_p_1)
                     let t279 = @lib.array_get(
                       puths_2,
-                      @lib.int63_to_int(@lib.add63(@lib.mul63(16L, j), i_2)),
+                      @lib.int64_to_int(((16L * j) + i_2)),
                     )
                     let th2_7 = @kernel.inst_rule(
                       @list.List([
@@ -3001,7 +3001,7 @@ fn step_22() -> Unit raise {
                       t280,
                     )
                     let th1_10 = num_unshift_conv(tm_p_2)
-                    let t281 = @lib.array_get(puths_1, @lib.int63_to_int(i_2))
+                    let t281 = @lib.array_get(puths_1, @lib.int64_to_int(i_2))
                     let th2_8 = @kernel.inst_rule(
                       @list.List([
                         (atm_p, a_tm),
@@ -3893,7 +3893,7 @@ fn step_22() -> Unit raise {
             let k_5 = x455
             let t456 = @kernel.mk_comb(
               suc_tm,
-              @nums.mk_small_numeral(@lib.sub63(k_5, 1L)),
+              @nums.mk_small_numeral((k_5 - 1L)),
             )
             @equal.sym(@simp.rewrite_conv(@list.List([arith_suc()]))(t456))
           },
@@ -4033,7 +4033,7 @@ fn step_22() -> Unit raise {
             let k_4 = x439
             let t440 = @kernel.mk_comb(
               suc_tm,
-              @nums.mk_small_numeral(@lib.sub63(k_4, 1L)),
+              @nums.mk_small_numeral((k_4 - 1L)),
             )
             @equal.sym(@simp.rewrite_conv(@list.List([arith_suc()]))(t440))
           },
@@ -5314,7 +5314,7 @@ fn step_22() -> Unit raise {
             ),
           ) => @kernel.inst_rule(@list.List([(tm_11, m_tm)]), pth_1r)
           (@kernel.Term::Comb(@kernel.Term::Const("BIT0", _), mtm_12), _) => {
-            let th0_1 = num_mul_rule(@lib.sub63(k_6, 1L), l, mtm_12, tm_p_3)
+            let th0_1 = num_mul_rule((k_6 - 1L), l, mtm_12, tm_p_3)
             let th1_20 = @kernel.inst_rule(
               @list.List([
                 (mtm_12, m_tm),
@@ -5326,7 +5326,7 @@ fn step_22() -> Unit raise {
             @kernel.eq_mp(th1_20, th0_1)
           }
           (_, @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), ntm_14)) => {
-            let th0_2 = num_mul_rule(k_6, @lib.sub63(l, 1L), tm_11, ntm_14)
+            let th0_2 = num_mul_rule(k_6, (l - 1L), tm_11, ntm_14)
             let th1_21 = @kernel.inst_rule(
               @list.List([
                 (tm_11, m_tm),
@@ -5420,7 +5420,7 @@ fn step_22() -> Unit raise {
                 _ =>
                   if k_6 <= l {
                     let th0_3 = num_mul_rule(
-                      @lib.sub63(k_6, 1L),
+                      (k_6 - 1L),
                       l,
                       mtm_13,
                       tm_p_3,
@@ -5444,7 +5444,7 @@ fn step_22() -> Unit raise {
                   } else {
                     let th0_4 = num_mul_rule(
                       k_6,
-                      @lib.sub63(l, 1L),
+                      (l - 1L),
                       tm_11,
                       ntm_15,
                     )
@@ -5581,8 +5581,8 @@ fn step_22() -> Unit raise {
             } else {
               let (w1, z1) = bitcounts(mtm_14)
               let (w2, z2) = bitcounts(ntm_16)
-              let t578 = @lib.add63(w2, z2)
-              num_mul_rule_1(@lib.add63(w1, z1))(t578)(mtm_14)(ntm_16)
+              let t578 = (w2 + z2)
+              num_mul_rule_1((w1 + z1))(t578)(mtm_14)(ntm_16)
             }
           _ => raise Failure("NUM_MULT_CONV'")
         }
@@ -5711,8 +5711,8 @@ fn step_22() -> Unit raise {
             } else {
               let (w1_1, z1_1) = bitcounts(mtm_17)
               let (w2_1, z2_1) = bitcounts(ntm_19)
-              let t591 = @lib.add63(w2_1, z2_1)
-              let th1_32 = num_mul_rule_1(@lib.add63(w1_1, z1_1))(t591)(mtm_17)(
+              let t591 = (w2_1 + z2_1)
+              let th1_32 = num_mul_rule_1((w1_1 + z1_1))(t591)(mtm_17)(
                 ntm_19,
               )
               let ptm_26 = @kernel.rand(@kernel.concl(th1_32))
@@ -7125,11 +7125,11 @@ fn num_add_rule_l(
   let ntm_4 = x141
   let (m_lo, m_hi) = topsplit(mtm_4)
   let (n_lo, n_hi) = topsplit(ntm_4)
-  let m_ind = if m_hi == zero_tm { m_lo } else { @lib.add63(m_lo, 16L) }
-  let n_ind = if n_hi == zero_tm { n_lo } else { @lib.add63(n_lo, 16L) }
-  let ind = @lib.add63(@lib.mul63(32L, m_ind), n_ind)
-  let th1_1 = @lib.array_get(add_clauses, @lib.int63_to_int(ind))
-  let fl = @lib.array_get(add_flags, @lib.int63_to_int(ind))
+  let m_ind = if m_hi == zero_tm { m_lo } else { (m_lo + 16L) }
+  let n_ind = if n_hi == zero_tm { n_lo } else { (n_lo + 16L) }
+  let ind = ((32L * m_ind) + n_ind)
+  let th1_1 = @lib.array_get(add_clauses, @lib.int64_to_int(ind))
+  let fl = @lib.array_get(add_flags, @lib.int64_to_int(ind))
   match fl {
     0L => @kernel.inst_rule(@list.List([(m_hi, m_tm)]), th1_1)
     1L => @kernel.inst_rule(@list.List([(n_hi, n_tm)]), th1_1)
@@ -7193,11 +7193,11 @@ fn num_adc_rule_l(
   let ntm_5 = x143
   let (m_lo_1, m_hi_1) = topsplit(mtm_5)
   let (n_lo_1, n_hi_1) = topsplit(ntm_5)
-  let m_ind_1 = if m_hi_1 == zero_tm { m_lo_1 } else { @lib.add63(m_lo_1, 16L) }
-  let n_ind_1 = if n_hi_1 == zero_tm { n_lo_1 } else { @lib.add63(n_lo_1, 16L) }
-  let ind_1 = @lib.add63(@lib.mul63(32L, m_ind_1), n_ind_1)
-  let th1_2 = @lib.array_get(adc_clauses, @lib.int63_to_int(ind_1))
-  let fl_1 = @lib.array_get(adc_flags, @lib.int63_to_int(ind_1))
+  let m_ind_1 = if m_hi_1 == zero_tm { m_lo_1 } else { (m_lo_1 + 16L) }
+  let n_ind_1 = if n_hi_1 == zero_tm { n_lo_1 } else { (n_lo_1 + 16L) }
+  let ind_1 = ((32L * m_ind_1) + n_ind_1)
+  let th1_2 = @lib.array_get(adc_clauses, @lib.int64_to_int(ind_1))
+  let fl_1 = @lib.array_get(adc_flags, @lib.int64_to_int(ind_1))
   match fl_1 {
     0L => @kernel.inst_rule(@list.List([(m_hi_1, m_tm)]), th1_2)
     1L => @kernel.inst_rule(@list.List([(n_hi_1, n_tm)]), th1_2)
@@ -7300,7 +7300,7 @@ fn gen_num_square_rule_l(
           @kernel.Term::Const("BIT0", _),
           @kernel.Term::Comb(@kernel.Term::Const("BIT0", _), ptm_12)
         ) => {
-          let th1_14 = gen_num_square_rule(w_1, @lib.sub63(z_1, 3L), ptm_12)
+          let th1_14 = gen_num_square_rule(w_1, (z_1 - 3L), ptm_12)
           let ntm_10 = @kernel.rand(@kernel.concl(th1_14))
           @kernel.eq_mp(
             @kernel.inst_rule(
@@ -7311,7 +7311,7 @@ fn gen_num_square_rule_l(
           )
         }
         _ => {
-          let th1_15 = gen_num_square_rule(w_1, @lib.sub63(z_1, 1L), mtm_7)
+          let th1_15 = gen_num_square_rule(w_1, (z_1 - 1L), mtm_7)
           let ntm_11 = @kernel.rand(@kernel.concl(th1_15))
           @kernel.eq_mp(
             @kernel.inst_rule(
@@ -7325,7 +7325,7 @@ fn gen_num_square_rule_l(
     @kernel.Term::Comb(@kernel.Term::Const("BIT1", _), mtm_8) =>
       if mtm_8 == zero_tm {
         pth_1_2
-      } else if (w_1 < 100L || z_1 < 20L) && @lib.add63(w_1, z_1) < 150L {
+      } else if (w_1 < 100L || z_1 < 20L) && (w_1 + z_1) < 150L {
         match mtm_8 {
           @kernel.Term::Comb(
             @kernel.Term::Const("BIT1", _),
@@ -7352,7 +7352,7 @@ fn gen_num_square_rule_l(
             quick_prove_hyp(@bool.conj(th1_16, @bool.conj(th2_9, th3_7)))(th4)
           }
           _ => {
-            let th1_17 = gen_num_square_rule(@lib.sub63(w_1, 1L), z_1, mtm_8)
+            let th1_17 = gen_num_square_rule((w_1 - 1L), z_1, mtm_8)
             let ntm_13 = @kernel.rand(@kernel.concl(th1_17))
             let th2_10 = @kernel.eq_mp(
               @kernel.inst_rule(
@@ -7379,8 +7379,8 @@ fn gen_num_square_rule_l(
             }
           }
         }
-      } else if @lib.add63(w_1, z_1) < 800L {
-        let k2 = @lib.div63(@lib.add63(w_1, z_1), 2L)
+      } else if (w_1 + z_1) < 800L {
+        let k2 = @lib.div_int64((w_1 + z_1), 2L)
         let th1_18 = num_shift_conv_1(k2)(tm_9)
         match @kernel.rand(@kernel.concl(th1_18)) {
           @kernel.Term::Comb(
@@ -7434,7 +7434,7 @@ fn gen_num_square_rule_l(
           _ => raise @lib.MatchFailure("tscript.ml:933")
         }
       } else {
-        let k3 = @lib.div63(@lib.add63(w_1, z_1), 3L)
+        let k3 = @lib.div_int64((w_1 + z_1), 3L)
         let t482 = @equal.rand_conv(@equal.rand_conv(num_shift_conv_1(k3)))
         let th0 = @equal.thenc(num_shift_conv_1(k3), t482)(tm_9)
         match @kernel.rand(@kernel.concl(th0)) {

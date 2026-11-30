@@ -125,8 +125,8 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
 pub fn split_interpsigns(x16 : @kernel.Thm) -> ((@kernel.Thm, @kernel.Thm)) raise {
   let thm = x16
   let thms = @defs.interpsigns_thms2(thm)
-  let n = @lib.div63(Int::to_int64(@lib.length(thms)), 2L)
-  let (l, r) = @lib.chop_list(@lib.int63_to_int(n), thms)
+  let n = @lib.div_int64(Int::to_int64(@lib.length(thms)), 2L)
+  let (l, r) = @lib.chop_list(@lib.int64_to_int(n), thms)
   let t17 = @defs.mk_interpsigns(r)
   (@defs.mk_interpsigns(l), t17)
 }
@@ -139,7 +139,7 @@ pub fn inferpsign_v1(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Th
   let mat_thm = x20
   let div_thms = x21
   let (pts, pols, signs) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let n = @lib.div63(Int::to_int64(@lib.length(@basics.dest_list(pols))), 2L)
+  let n = @lib.div_int64(Int::to_int64(@lib.length(@basics.dest_list(pols))), 2L)
   let (rol_thm, sgn_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
   let conj_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(sgn_thm))
@@ -165,7 +165,7 @@ fn step_1() -> Unit raise {
     let pts = x23
     let num = @basics.mk_binop(@rqe_num.np(), @basics.mk_binop(@rqe_num.nm(), two, @kernel.mk_comb(len_tm, pts)), one)
     let len = Int::to_int64(@lib.length(@basics.dest_list(pts)))
-    let num2 = @matinsert.mk_suc_v1(@lib.add63(@lib.mul63(2L, len), 1L))
+    let num2 = @matinsert.mk_suc_v1(((2L * len) + 1L))
     let lthm = @num_calc_simp.arith_simp_conv(@list.List([@lists.length()]))(num)
     let lthm2 = @kernel.trans(lthm, num2)
     let lthm3 = @equal.ap_thm(@equal.ap_term(rep_tm, lthm2), unknown)
@@ -200,11 +200,11 @@ pub fn remove_qs(x26 : @kernel.Thm) -> @kernel.Thm raise {
   let mat_thm = x26
   let (_, pols, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
   let len = Int::to_int64(@lib.length(@basics.dest_list(pols)))
-  if !((@lib.mod63(len, 2L) == 1L)) {
+  if !((@lib.mod_int64(len, 2L) == 1L)) {
     raise Failure("odd pols?")
   } else {
     let t27 = @drule.match_mp(@work_thms.remove_last())
-    let mat_thm_p = @lib.funpow(@lib.int63_to_int(@lib.div63(len, 2L)), t27, mat_thm)
+    let mat_thm_p = @lib.funpow(@lib.int64_to_int(@lib.div_int64(len, 2L)), t27, mat_thm)
     @simp.rewrite_rule(@list.List([@lists.map(), @lists.butlast(), @lists.not_cons_nil(), @lists.tl(), @lists.hd()]))(mat_thm_p)
   }
 }
@@ -216,7 +216,7 @@ pub fn split_list(x28 : Int64, x29 : @kernel.Term, x30 : @kernel.HolType) -> @ke
   let l = x29
   let ty = x30
   let l_p = @basics.dest_list(l)
-  let (l1_p, l2_p) = @lib.chop_list(@lib.int63_to_int(n), l_p)
+  let (l1_p, l2_p) = @lib.chop_list(@lib.int64_to_int(n), l_p)
   let t31 = @lists.mk_list(l2_p, ty)
   let (l1, l2) = (@lists.mk_list(l1_p, ty), t31)
   let app_tm = @kernel.mk_const("APPEND", @list.List([(ty, @kernel.aty)]))
@@ -277,15 +277,15 @@ fn step_2() -> Unit raise {
             let signsl = @basics.dest_list(signs)
             let signs_p = @lib.map(@basics.dest_list, signsl)
             let pols_len = Int::to_int64(@lib.length(@lib.hd(signs_p)))
-            let pols_len2 = @lib.div63(pols_len, 2L)
+            let pols_len2 = @lib.div_int64(pols_len, 2L)
             let pt_sgnl = @rqe_lib.ith(ind, signsl)
             let pt_sgns = @rqe_lib.ith(ind, signs_p)
             let zind = Int::to_int64(@lib.index(zero, pt_sgns))
             if (zind > pols_len2) {
               mat_thm
             } else {
-              let psgn = @rqe_lib.ith(@lib.add63(pols_len2, zind), pt_sgns)
-              let div_thm = @rqe_lib.ith(@lib.sub63(zind, 1L), div_thms)
+              let psgn = @rqe_lib.ith((pols_len2 + zind), pt_sgns)
+              let div_thm = @rqe_lib.ith((zind - 1L), div_thms)
               let (a, n) = @basics.dest_binop(pow, @basics.dest_binop(@rqe_real.rm(), @equal.lhs(@kernel.concl(div_thm))).0)
               let asign = @signs.findsign(vars)(sgns)(a)
               let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(asign))
@@ -321,12 +321,12 @@ fn step_2() -> Unit raise {
                 }
               }
               let split_pols1 = split_list(zind, pols, rr_ty)
-              let (_, l2) = @lib.chop_list(@lib.int63_to_int(zind), pols_p)
+              let (_, l2) = @lib.chop_list(@lib.int64_to_int(zind), pols_p)
               let split_pols2 = split_list(pols_len2, @lists.mk_list(l2, rr_ty), rr_ty)
               let (s1, t1) = @kernel.dest_comb(@equal.rhs(@kernel.concl(split_pols1)))
               let split_pols_thm = @kernel.trans(split_pols1, @equal.ap_term(s1, split_pols2))
               let split_sgns1 = split_list(zind, pt_sgnl, s_ty)
-              let (_, l3) = @lib.chop_list(@lib.int63_to_int(zind), pt_sgns)
+              let (_, l3) = @lib.chop_list(@lib.int64_to_int(zind), pt_sgns)
               let split_sgns2 = split_list(pols_len2, @lists.mk_list(l3, s_ty), s_ty)
               let (s2, t2) = @kernel.dest_comb(@equal.rhs(@kernel.concl(split_sgns1)))
               let split_pt_sgns_thm = @kernel.trans(split_sgns1, @equal.ap_term(s2, split_sgns2))
@@ -347,12 +347,12 @@ fn step_2() -> Unit raise {
               let ss_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t39)
               let ps_s1_thm = @kernel.trans(ps_len, @equal.sym(ss_len))
               let t40 = @basics.dest_list(t1)
-              let k1 = @lib.tl(@lib.chop_list(@lib.int63_to_int(pols_len2), t40).0)
+              let k1 = @lib.tl(@lib.chop_list(@lib.int64_to_int(pols_len2), t40).0)
               let qs = @lists.mk_list(k1, rr_ty)
               let t41 = @kernel.mk_comb(rr_length, qs)
               let qs_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t41)
               let t42 = @basics.dest_list(t2)
-              let k2 = @lib.tl(@lib.chop_list(@lib.int63_to_int(pols_len2), t42).0)
+              let k2 = @lib.tl(@lib.chop_list(@lib.int64_to_int(pols_len2), t42).0)
               let s2s = @lists.mk_list(k2, s_ty)
               let t43 = @kernel.mk_comb(s_length, s2s)
               let s2s_len = @simp.rewrite_conv(@list.List([@lists.length()]))(t43)
@@ -398,7 +398,7 @@ pub fn inferpts(x45 : @list.List[@kernel.Term], x46 : @list.List[@kernel.Thm], x
   let mat_thm = x47
   let div_thms = x48
   let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let len = @lib.mul63(2L, Int::to_int64(@lib.length(@basics.dest_list(pts))))
+  let len = (2L * Int::to_int64(@lib.length(@basics.dest_list(pts))))
   let ods = @lib.filter(@rqe_lib.odd, @lib.range(1L, len))
   @lib.itlist(fn(x49 : Int64, x50 : @kernel.Thm) -> @kernel.Thm raise {
     let i = x49

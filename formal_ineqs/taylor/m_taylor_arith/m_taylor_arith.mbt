@@ -275,7 +275,7 @@ pub fn m_lin_approx_components(x17 : Int64, x18 : @kernel.Thm) -> ((@kernel.Thm,
   let n = x17
   let m_lin_th = x18
   let (f_tm, x_tm, f_bounds, d_bounds_list) = @m_taylor.dest_lin_approx(@kernel.concl(m_lin_th))
-  let ty = @lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n))
+  let ty = @lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n))
   let f_var = @kernel.mk_var("f", @kernel.type_of(f_tm))
   let x_var = @kernel.mk_var("x", @kernel.type_of(x_tm))
   let th0 = ((x19 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var), (x_tm, x_var), (f_bounds, @misc_vars.f_bounds_var()), (d_bounds_list, @misc_vars.df_bounds_list_var())]), x19))(((x20 : @kernel.Thm) => @m_taylor.inst_first_type_var(ty, x20))(dest_m_lin_approx_p()))
@@ -461,7 +461,7 @@ pub fn gen_all_n_th(x60 : Int64) -> @kernel.Thm raise {
 ///|
 /// all_n_array
 fn step_17() -> Unit raise {
-  all_n_array_c.set(@lib.array_init(@lib.add63(@m_taylor.max_dim(), 1L), fn(x67 : Int64) -> @kernel.Thm raise {
+  all_n_array_c.set(@lib.array_init((@m_taylor.max_dim() + 1L), fn(x67 : Int64) -> @kernel.Thm raise {
     let i = x67
     if (i == 0L) {
       @bool.truth()
@@ -503,7 +503,7 @@ pub fn build2(x68 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
     let i = x73
     @kernel.mk_var(("a" + Int64::to_string(i)), ty)
   }, @lib.range(1L, n))
-  let t80 = @lib.array_get(all_n_array(), @lib.int63_to_int(n))
+  let t80 = @lib.array_get(all_n_array(), @lib.int64_to_int(n))
   let t75 = @lib.zip(a_tms, a_vars0)
   let th1 = (fn(x77 : @kernel.Thm) -> @kernel.Thm raise {
     ((x74 : @kernel.Thm) => @kernel.inst_rule(@list.List([(s_tm, s_var)]), x74))(((x76 : @kernel.Thm) => @kernel.inst_rule(t75, x76))(x77))
@@ -586,8 +586,8 @@ pub fn second_bounded_components(x96 : Int64, x97 : @kernel.Thm) -> @kernel.Thm 
   let n = x96
   let th = x97
   let (f_tm, domain_tm, dd_tm) = dest_second_bounded(@kernel.concl(th))
-  let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int63_to_int(n)))
-  let t101 = @lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n))
+  let x_var = @kernel.mk_var("x", @lib.array_get(@m_taylor.n_vector_type_array(), @lib.int64_to_int(n)))
+  let t101 = @lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n))
   let t98 = (domain_tm, @kernel.mk_var("domain", @kernel.type_of(domain_tm)))
   let t99 = @list.List([(f_tm, @kernel.mk_var("f", @kernel.type_of(f_tm))), t98, (dd_tm, @misc_vars.dd_bounds_list_var())])
   let th0 = ((x100 : @kernel.Thm) => @kernel.inst_rule(t99, x100))(((x102 : @kernel.Thm) => @m_taylor.inst_first_type_var(t101, x102))(second_bounded_p()))
@@ -732,7 +732,7 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
   let bounds_tm = @kernel.rand((fn(x154 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x154)
   })(bounds_th))
-  let t156 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t156 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let add_lemma0 = ((x155 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (y_tm, x_var)]), x155))((fn(x158 : @kernel.Thm) -> @kernel.Thm raise {
     ((x157 : @kernel.Thm) => @kernel.inst_type(t156, x157))(x158)
   })(add_partial_lemma_p()))
@@ -760,11 +760,11 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
   let dd2 = second_bounded_components(n, second2_th)
-  let t167 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t167 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let add_second_lemma0 = ((x166 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x166))((fn(x169 : @kernel.Thm) -> @kernel.Thm raise {
     ((x168 : @kernel.Thm) => @kernel.inst_type(t167, x168))(x169)
   })(add_second_lemma_p()))
-  let t171 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t171 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let add_second_lemma1 = ((x170 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x170))((fn(x173 : @kernel.Thm) -> @kernel.Thm raise {
     ((x172 : @kernel.Thm) => @kernel.inst_type(t171, x172))(x173)
   })(add_second_lemma_p_p()))
@@ -815,7 +815,7 @@ pub fn eval_m_taylor_add(x147 : Int64, x148 : Int64, x149 : Int64, x150 : @kerne
     @kernel.concl(x188)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t202 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t202 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x201 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x199 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x197 : @kernel.Thm) -> @kernel.Thm raise {
@@ -973,7 +973,7 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
   let bounds_tm = @kernel.rand((fn(x256 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x256)
   })(bounds_th))
-  let t258 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t258 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let sub_lemma0 = ((x257 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (y_tm, x_var)]), x257))((fn(x260 : @kernel.Thm) -> @kernel.Thm raise {
     ((x259 : @kernel.Thm) => @kernel.inst_type(t258, x259))(x260)
   })(sub_partial_lemma_p()))
@@ -1001,11 +1001,11 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
   let dd2 = second_bounded_components(n, second2_th)
-  let t269 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t269 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let sub_second_lemma0 = ((x268 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x268))((fn(x271 : @kernel.Thm) -> @kernel.Thm raise {
     ((x270 : @kernel.Thm) => @kernel.inst_type(t269, x270))(x271)
   })(sub_second_lemma_p()))
-  let t273 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t273 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let sub_second_lemma1 = ((x272 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x272))((fn(x275 : @kernel.Thm) -> @kernel.Thm raise {
     ((x274 : @kernel.Thm) => @kernel.inst_type(t273, x274))(x275)
   })(sub_second_lemma_p_p()))
@@ -1056,7 +1056,7 @@ pub fn eval_m_taylor_sub(x249 : Int64, x250 : Int64, x251 : Int64, x252 : @kerne
     @kernel.concl(x290)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t304 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t304 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x303 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x301 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x299 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1213,7 +1213,7 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
   let bounds_tm = @kernel.rand((fn(x357 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x357)
   })(bounds_th))
-  let t359 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t359 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let mul_lemma0 = ((x358 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var), (y_tm, y_var)]), x358))((fn(x361 : @kernel.Thm) -> @kernel.Thm raise {
     ((x360 : @kernel.Thm) => @kernel.inst_type(t359, x360))(x361)
   })(mul_partial_lemma_p()))
@@ -1247,11 +1247,11 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
   let dd2 = second_bounded_components(n, second2_th)
-  let t375 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t375 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let mul_second_lemma0 = ((x374 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x374))((fn(x377 : @kernel.Thm) -> @kernel.Thm raise {
     ((x376 : @kernel.Thm) => @kernel.inst_type(t375, x376))(x377)
   })(mul_second_lemma_p()))
-  let t379 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t379 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let mul_second_lemma1 = ((x378 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (f2_tm, g_var)]), x378))((fn(x381 : @kernel.Thm) -> @kernel.Thm raise {
     ((x380 : @kernel.Thm) => @kernel.inst_type(t379, x380))(x381)
   })(mul_second_lemma_p_p()))
@@ -1279,9 +1279,9 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
       })((fn(x389 : @kernel.Thm) -> @kernel.Term raise {
         @kernel.concl(x389)
       })(th1_1))
-      let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-      let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
-      let di2 = @lib.list_nth(d2_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+      let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+      let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
+      let di2 = @lib.list_nth(d2_bounds, @lib.int64_to_int((i_int - 1L)))
       let t390 = @misc_functions.my_beta_rule(th2_1)
       let (th1_2, th2_2) = (@misc_functions.my_beta_rule(th1_1), t390)
       let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), mul_second_lemma0)
@@ -1297,9 +1297,9 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
               })(@kernel.rator(x394))
             })(@kernel.rator(x395))
           })(@equal.lhand(t396))
-          let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-          let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
-          let dj2 = @lib.list_nth(d2_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+          let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+          let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
+          let dj2 = @lib.list_nth(d2_bounds, @lib.int64_to_int((j_int - 1L)))
           let (op_star_1, op_plus_1) = (@arith_float.float_interval_mul(p_second), fn(x399 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
             fn(x400 : @kernel.Thm) -> @kernel.Thm raise {
               ((x397 : @kernel.Thm, x398 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x397, x398))(x399, x400)
@@ -1331,7 +1331,7 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
     @kernel.concl(x407)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t421 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t421 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x420 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x418 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x416 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3256,7 +3256,7 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
   let bounds_tm = @kernel.rand((fn(x1787 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x1787)
   })(bounds_th))
-  let t1789 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1789 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x1788 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x1788))((fn(x1791 : @kernel.Thm) -> @kernel.Thm raise {
     ((x1790 : @kernel.Thm) => @kernel.inst_type(t1789, x1790))(x1791)
   })(pow2_partial_lemma_p()))
@@ -3283,11 +3283,11 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
     @kernel.concl(x1797)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t1799 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1799 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x1798 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1798))((fn(x1801 : @kernel.Thm) -> @kernel.Thm raise {
     ((x1800 : @kernel.Thm) => @kernel.inst_type(t1799, x1800))(x1801)
   })(pow2_second_lemma_p()))
-  let t1803 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1803 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x1802 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1802))((fn(x1805 : @kernel.Thm) -> @kernel.Thm raise {
     ((x1804 : @kernel.Thm) => @kernel.inst_type(t1803, x1804))(x1805)
   })(pow2_second_lemma_p_p()))
@@ -3303,8 +3303,8 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
     })((fn(x1809 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x1809)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x1810 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3317,8 +3317,8 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
           })(@kernel.rator(x1812))
         })(@kernel.rator(x1813))
       })(@equal.lhand(t1814))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_2, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x1817 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x1818 : @kernel.Thm) -> @kernel.Thm raise {
           ((x1815 : @kernel.Thm, x1816 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x1815, x1816))(x1817, x1818)
@@ -3347,7 +3347,7 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
     @kernel.concl(x1824)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t1836 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1836 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x1835 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1833 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1831 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3438,7 +3438,7 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
     } else {
       let k_tm = @nums.mk_small_numeral(k)
       let k_interval = @arith_float.mk_float_interval_small_num(k)
-      let k1_interval = @arith_float.mk_float_interval_small_num(@lib.sub63(k, 1L))
+      let k1_interval = @arith_float.mk_float_interval_small_num((k - 1L))
       let k1_eq = @calc_num.num_sub_conv(@basics.mk_binary("-", k_tm, @nums.mk_small_numeral(1L)))
       let k2_eq = @calc_num.num_sub_conv(@basics.mk_binary("-", k_tm, @nums.mk_small_numeral(2L)))
       let k_ge2 = @calc_num.num_ge_conv(@basics.mk_binary(">=", k_tm, @nums.mk_small_numeral(2L)))
@@ -3479,13 +3479,13 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
               let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
               let f1_bound = undisch(f1_bound0)
               let (_, bounds1_th, df1_th) = m_lin_approx_components(n, lin1_th)
-              let bounds_pow_k1 = @float_pow.float_interval_pow(p_lin, @lib.sub63(k, 1L), bounds1_th)
+              let bounds_pow_k1 = @float_pow.float_interval_pow(p_lin, (k - 1L), bounds1_th)
               let op_star : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_lin)
               let bounds_th = op_star(bounds1_th)(bounds_pow_k1)
               let bounds_tm = @kernel.rand((fn(x1864 : @kernel.Thm) -> @kernel.Term raise {
                 @kernel.concl(x1864)
               })(bounds_th))
-              let t1866 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+              let t1866 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
               let u_lemma0 = ((x1865 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x1865))((fn(x1868 : @kernel.Thm) -> @kernel.Thm raise {
                 ((x1867 : @kernel.Thm) => @kernel.inst_type(t1866, x1867))(x1868)
               })(pow_partial_lemma_p_1))
@@ -3512,11 +3512,11 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
                 @kernel.concl(x1874)
               })(df_th))
               let dd1 = second_bounded_components(n, second1_th)
-              let t1876 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+              let t1876 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
               let u_second_lemma0 = ((x1875 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1875))((fn(x1878 : @kernel.Thm) -> @kernel.Thm raise {
                 ((x1877 : @kernel.Thm) => @kernel.inst_type(t1876, x1877))(x1878)
               })(pow_second_lemma_p_1))
-              let t1880 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+              let t1880 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
               let u_second_lemma1 = ((x1879 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1879))((fn(x1882 : @kernel.Thm) -> @kernel.Thm raise {
                 ((x1881 : @kernel.Thm) => @kernel.inst_type(t1880, x1881))(x1882)
               })(pow_second_lemma_p_p_1))
@@ -3526,7 +3526,7 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
                 undisch(th0_1)
               }, @lib.range(1L, n))
               let op_star_3 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = @arith_float.float_interval_mul(p_second)
-              let t1884 = @lib.sub63(k, 2L)
+              let t1884 = (k - 2L)
               let pow_k2 : (@kernel.Thm) -> @kernel.Thm raise = (x1885 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, t1884, x1885)
               let t1886 = pow_k2(f1_bound)
               let d2_th0 = op_star_3(k_interval)(t1886)
@@ -3537,8 +3537,8 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
                 })((fn(x1889 : @kernel.Thm) -> @kernel.Term raise {
                   @kernel.concl(x1889)
                 })(th1_1))
-                let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-                let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+                let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+                let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
                 let th1_2 = @misc_functions.my_beta_rule(th1_1)
                 let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
                 let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x1890 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3551,8 +3551,8 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
                       })(@kernel.rator(x1892))
                     })(@kernel.rator(x1893))
                   })(@equal.lhand(t1894))
-                  let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-                  let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+                  let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+                  let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
                   let (op_star_4, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x1897 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
                     fn(x1898 : @kernel.Thm) -> @kernel.Thm raise {
                       ((x1895 : @kernel.Thm, x1896 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x1895, x1896))(x1897, x1898)
@@ -3581,7 +3581,7 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
                 @kernel.concl(x1904)
               })(dd_th0))
               let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-              let t1916 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+              let t1916 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
               let th = (fn(x1915 : @kernel.Thm) -> @kernel.Thm raise {
                 (fn(x1913 : @kernel.Thm) -> @kernel.Thm raise {
                   (fn(x1911 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3689,7 +3689,7 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
   let bounds_tm = @kernel.rand((fn(x1933 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x1933)
   })(bounds_th))
-  let t1935 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1935 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x1934 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x1934))((fn(x1937 : @kernel.Thm) -> @kernel.Thm raise {
     ((x1936 : @kernel.Thm) => @kernel.inst_type(t1935, x1936))(x1937)
   })(inv_partial_lemma_p()))
@@ -3717,11 +3717,11 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
     @kernel.concl(x1944)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t1946 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1946 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x1945 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1945))((fn(x1948 : @kernel.Thm) -> @kernel.Thm raise {
     ((x1947 : @kernel.Thm) => @kernel.inst_type(t1946, x1947))(x1948)
   })(inv_second_lemma_p()))
-  let t1950 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1950 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x1949 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x1949))((fn(x1952 : @kernel.Thm) -> @kernel.Thm raise {
     ((x1951 : @kernel.Thm) => @kernel.inst_type(t1950, x1951))(x1952)
   })(inv_second_lemma_p_p()))
@@ -3743,8 +3743,8 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
     })((fn(x1959 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x1959)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x1960 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3757,8 +3757,8 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
           })(@kernel.rator(x1962))
         })(@kernel.rator(x1963))
       })(@equal.lhand(t1964))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_3, op_minus) = (@arith_float.float_interval_mul(p_second), fn(x1967 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x1968 : @kernel.Thm) -> @kernel.Thm raise {
           ((x1965 : @kernel.Thm, x1966 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x1965, x1966))(x1967, x1968)
@@ -3786,7 +3786,7 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
     @kernel.concl(x1973)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t1989 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t1989 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x1988 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1986 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1984 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3892,7 +3892,7 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
   let bounds_tm = @kernel.rand((fn(x2006 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2006)
   })(bounds_th))
-  let t2008 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2008 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2007 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2007))((fn(x2010 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2009 : @kernel.Thm) => @kernel.inst_type(t2008, x2009))(x2010)
   })(sqrt_partial_lemma_p()))
@@ -3920,11 +3920,11 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
     @kernel.concl(x2017)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2019 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2019 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2018 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2018))((fn(x2021 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2020 : @kernel.Thm) => @kernel.inst_type(t2019, x2020))(x2021)
   })(sqrt_second_lemma_p()))
-  let t2023 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2023 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2022 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2022))((fn(x2025 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2024 : @kernel.Thm) => @kernel.inst_type(t2023, x2024))(x2025)
   })(sqrt_second_lemma_p_p()))
@@ -3947,8 +3947,8 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
     })((fn(x2034 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2034)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2035 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3961,8 +3961,8 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
           })(@kernel.rator(x2037))
         })(@kernel.rator(x2038))
       })(@equal.lhand(t2039))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2042 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2043 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2040 : @kernel.Thm, x2041 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2040, x2041))(x2042, x2043)
@@ -3990,7 +3990,7 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
     @kernel.concl(x2048)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2064 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2064 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2063 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2061 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2059 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4097,7 +4097,7 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
   let bounds_tm = @kernel.rand((fn(x2083 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2083)
   })(bounds_th))
-  let t2085 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2085 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2084 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2084))((fn(x2087 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2086 : @kernel.Thm) => @kernel.inst_type(t2085, x2086))(x2087)
   })(exp_partial_lemma_p()))
@@ -4124,11 +4124,11 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
     @kernel.concl(x2094)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2096 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2096 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2095 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2095))((fn(x2098 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2097 : @kernel.Thm) => @kernel.inst_type(t2096, x2097))(x2098)
   })(exp_second_lemma_p()))
-  let t2100 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2100 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2099 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2099))((fn(x2102 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2101 : @kernel.Thm) => @kernel.inst_type(t2100, x2101))(x2102)
   })(exp_second_lemma_p_p()))
@@ -4147,8 +4147,8 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
     })((fn(x2107 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2107)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2108 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4161,8 +4161,8 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
           })(@kernel.rator(x2110))
         })(@kernel.rator(x2111))
       })(@equal.lhand(t2112))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2115 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2116 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2113 : @kernel.Thm, x2114 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2113, x2114))(x2115, x2116)
@@ -4190,7 +4190,7 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
     @kernel.concl(x2121)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2133 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2133 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2132 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2130 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2128 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4292,7 +4292,7 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
   let bounds_tm = @kernel.rand((fn(x2150 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2150)
   })(bounds_th))
-  let t2152 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2152 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2151 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2151))((fn(x2154 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2153 : @kernel.Thm) => @kernel.inst_type(t2152, x2153))(x2154)
   })(log_partial_lemma_p()))
@@ -4319,11 +4319,11 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
     @kernel.concl(x2160)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2162 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2162 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2161 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2161))((fn(x2164 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2163 : @kernel.Thm) => @kernel.inst_type(t2162, x2163))(x2164)
   })(log_second_lemma_p()))
-  let t2166 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2166 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2165 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2165))((fn(x2168 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2167 : @kernel.Thm) => @kernel.inst_type(t2166, x2167))(x2168)
   })(log_second_lemma_p_p()))
@@ -4342,8 +4342,8 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
     })((fn(x2173 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2173)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2174 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4356,8 +4356,8 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
           })(@kernel.rator(x2176))
         })(@kernel.rator(x2177))
       })(@equal.lhand(t2178))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2181 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2182 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2179 : @kernel.Thm, x2180 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2179, x2180))(x2181, x2182)
@@ -4385,7 +4385,7 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
     @kernel.concl(x2187)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2203 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2203 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2202 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2200 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2198 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4492,7 +4492,7 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
   let bounds_tm = @kernel.rand((fn(x2222 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2222)
   })(bounds_th))
-  let t2224 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2224 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2223 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2223))((fn(x2226 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2225 : @kernel.Thm) => @kernel.inst_type(t2224, x2225))(x2226)
   })(atn_partial_lemma_p()))
@@ -4525,11 +4525,11 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     @kernel.concl(x2238)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2240 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2240 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2239 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2239))((fn(x2242 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2241 : @kernel.Thm) => @kernel.inst_type(t2240, x2241))(x2242)
   })(atn_second_lemma_p()))
-  let t2244 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2244 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2243 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2243))((fn(x2246 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2245 : @kernel.Thm) => @kernel.inst_type(t2244, x2245))(x2246)
   })(atn_second_lemma_p_p()))
@@ -4555,8 +4555,8 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     })((fn(x2258 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2258)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2259 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4569,8 +4569,8 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
           })(@kernel.rator(x2261))
         })(@kernel.rator(x2262))
       })(@equal.lhand(t2263))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_3, op_plus_2) = (@arith_float.float_interval_mul(p_second), fn(x2266 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2267 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2264 : @kernel.Thm, x2265 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2264, x2265))(x2266, x2267)
@@ -4598,7 +4598,7 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     @kernel.concl(x2272)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2284 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2284 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2283 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2281 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2279 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4701,7 +4701,7 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
   let bounds_tm = @kernel.rand((fn(x2303 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2303)
   })(bounds_th))
-  let t2305 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2305 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2304 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2304))((fn(x2307 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2306 : @kernel.Thm) => @kernel.inst_type(t2305, x2306))(x2307)
   })(cos_partial_lemma_p()))
@@ -4728,11 +4728,11 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
     @kernel.concl(x2314)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2316 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2316 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2315 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2315))((fn(x2318 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2317 : @kernel.Thm) => @kernel.inst_type(t2316, x2317))(x2318)
   })(cos_second_lemma_p()))
-  let t2320 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2320 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2319 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2319))((fn(x2322 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2321 : @kernel.Thm) => @kernel.inst_type(t2320, x2321))(x2322)
   })(cos_second_lemma_p_p()))
@@ -4751,8 +4751,8 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
     })((fn(x2329 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2329)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2330 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4765,8 +4765,8 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
           })(@kernel.rator(x2332))
         })(@kernel.rator(x2333))
       })(@equal.lhand(t2334))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2337 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2338 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2335 : @kernel.Thm, x2336 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2335, x2336))(x2337, x2338)
@@ -4795,7 +4795,7 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
     @kernel.concl(x2343)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2355 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2355 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2354 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2352 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2350 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4898,7 +4898,7 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
   let bounds_tm = @kernel.rand((fn(x2374 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2374)
   })(bounds_th))
-  let t2376 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2376 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2375 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2375))((fn(x2378 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2377 : @kernel.Thm) => @kernel.inst_type(t2376, x2377))(x2378)
   })(sin_partial_lemma_p()))
@@ -4925,11 +4925,11 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
     @kernel.concl(x2385)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2387 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2387 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2386 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2386))((fn(x2389 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2388 : @kernel.Thm) => @kernel.inst_type(t2387, x2388))(x2389)
   })(sin_second_lemma_p()))
-  let t2391 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2391 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2390 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2390))((fn(x2393 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2392 : @kernel.Thm) => @kernel.inst_type(t2391, x2392))(x2393)
   })(sin_second_lemma_p_p()))
@@ -4949,8 +4949,8 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
     })((fn(x2400 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2400)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2401 : @kernel.Thm) -> @kernel.Thm raise {
@@ -4963,8 +4963,8 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
           })(@kernel.rator(x2403))
         })(@kernel.rator(x2404))
       })(@equal.lhand(t2405))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2408 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2409 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2406 : @kernel.Thm, x2407 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2406, x2407))(x2408, x2409)
@@ -4992,7 +4992,7 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
     @kernel.concl(x2414)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2426 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2426 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2425 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2423 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2421 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5099,7 +5099,7 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
   let bounds_tm = @kernel.rand((fn(x2446 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2446)
   })(bounds_th))
-  let t2448 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2448 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2447 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2447))((fn(x2450 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2449 : @kernel.Thm) => @kernel.inst_type(t2448, x2449))(x2450)
   })(asn_partial_lemma_p()))
@@ -5132,11 +5132,11 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
     @kernel.concl(x2462)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2464 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2464 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2463 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2463))((fn(x2466 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2465 : @kernel.Thm) => @kernel.inst_type(t2464, x2465))(x2466)
   })(asn_second_lemma_p()))
-  let t2468 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2468 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2467 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2467))((fn(x2470 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2469 : @kernel.Thm) => @kernel.inst_type(t2468, x2469))(x2470)
   })(asn_second_lemma_p_p()))
@@ -5168,8 +5168,8 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
     })((fn(x2487 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2487)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2488 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5182,8 +5182,8 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
           })(@kernel.rator(x2490))
         })(@kernel.rator(x2491))
       })(@equal.lhand(t2492))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2495 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2496 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2493 : @kernel.Thm, x2494 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2493, x2494))(x2495, x2496)
@@ -5211,7 +5211,7 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
     @kernel.concl(x2501)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2517 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2517 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2516 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2514 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2512 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5322,7 +5322,7 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
   let bounds_tm = @kernel.rand((fn(x2537 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2537)
   })(bounds_th))
-  let t2539 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2539 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2538 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2538))((fn(x2541 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2540 : @kernel.Thm) => @kernel.inst_type(t2539, x2540))(x2541)
   })(acs_partial_lemma_p()))
@@ -5355,11 +5355,11 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
     @kernel.concl(x2553)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2555 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2555 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2554 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2554))((fn(x2557 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2556 : @kernel.Thm) => @kernel.inst_type(t2555, x2556))(x2557)
   })(acs_second_lemma_p()))
-  let t2559 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2559 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2558 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2558))((fn(x2561 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2560 : @kernel.Thm) => @kernel.inst_type(t2559, x2560))(x2561)
   })(acs_second_lemma_p_p()))
@@ -5391,8 +5391,8 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
     })((fn(x2578 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2578)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2579 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5405,8 +5405,8 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
           })(@kernel.rator(x2581))
         })(@kernel.rator(x2582))
       })(@equal.lhand(t2583))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_3, op_minus_2) = (@arith_float.float_interval_mul(p_second), fn(x2586 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2587 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2584 : @kernel.Thm, x2585 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x2584, x2585))(x2586, x2587)
@@ -5434,7 +5434,7 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
     @kernel.concl(x2592)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2608 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2608 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2607 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2605 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2603 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5559,7 +5559,7 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
   let bounds_tm = @kernel.rand((fn(x2627 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x2627)
   })(bounds_th))
-  let t2629 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2629 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_lemma0 = ((x2628 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var), (y_tm, y_var)]), x2628))((fn(x2631 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2630 : @kernel.Thm) => @kernel.inst_type(t2629, x2630))(x2631)
   })(matan_partial_lemma_p()))
@@ -5585,11 +5585,11 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
     @kernel.concl(x2637)
   })(df_th))
   let dd1 = second_bounded_components(n, second1_th)
-  let t2639 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2639 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma0 = ((x2638 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2638))((fn(x2641 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2640 : @kernel.Thm) => @kernel.inst_type(t2639, x2640))(x2641)
   })(matan_second_lemma_p()))
-  let t2643 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2643 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let u_second_lemma1 = ((x2642 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm, f_var)]), x2642))((fn(x2645 : @kernel.Thm) -> @kernel.Thm raise {
     ((x2644 : @kernel.Thm) => @kernel.inst_type(t2643, x2644))(x2645)
   })(matan_second_lemma_p_p()))
@@ -5607,8 +5607,8 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
     })((fn(x2650 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x2650)
     })(th1_1))
-    let i_int = @num.int63_of_num(@arith_nat.raw_dest_hash(i_tm_1))
-    let di1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(i_int, 1L)))
+    let i_int = @num.int64_of_num(@arith_nat.raw_dest_hash(i_tm_1))
+    let di1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((i_int - 1L)))
     let th1_2 = @misc_functions.my_beta_rule(th1_1)
     let lemma = @kernel.inst_rule(@list.List([(i_tm_1, @misc_vars.i_var_num())]), u_second_lemma0)
     let u_second : (@kernel.Thm) -> @kernel.Thm raise = fn(x2651 : @kernel.Thm) -> @kernel.Thm raise {
@@ -5621,8 +5621,8 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
           })(@kernel.rator(x2653))
         })(@kernel.rator(x2654))
       })(@equal.lhand(t2655))
-      let j_int = @num.int63_of_num(@arith_nat.raw_dest_hash(j_tm))
-      let dj1 = @lib.list_nth(d1_bounds, @lib.int63_to_int(@lib.sub63(j_int, 1L)))
+      let j_int = @num.int64_of_num(@arith_nat.raw_dest_hash(j_tm))
+      let dj1 = @lib.list_nth(d1_bounds, @lib.int64_to_int((j_int - 1L)))
       let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x2658 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
         fn(x2659 : @kernel.Thm) -> @kernel.Thm raise {
           ((x2656 : @kernel.Thm, x2657 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2656, x2657))(x2658, x2659)
@@ -5650,7 +5650,7 @@ pub fn eval_m_taylor_matan(x2619 : Int64, x2620 : Int64, x2621 : Int64, x2622 : 
     @kernel.concl(x2664)
   })(dd_th0))
   let dd_th = @bool.gen(x_var, @bool.disch_all(dd_th0))
-  let t2680 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int63_to_int(n)), @misc_vars.nty())])
+  let t2680 = @list.List([(@lib.array_get(@m_taylor.n_type_array(), @lib.int64_to_int(n)), @misc_vars.nty())])
   let th = (fn(x2679 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2677 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x2675 : @kernel.Thm) -> @kernel.Thm raise {

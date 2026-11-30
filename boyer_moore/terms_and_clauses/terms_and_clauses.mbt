@@ -425,7 +425,7 @@ pub fn[TA] rewrite_application(x69 : (TA) -> ((@list.List[String]) -> ((@list.Li
             let tm2 = @equal.rhs(@kernel.concl(th2_1))
             if (tm2 == tm1) {
               try {
-                let argi = @lib.el(@lib.int63_to_int(@lib.sub63(i, 1L)), args)
+                let argi = @lib.el(@lib.int64_to_int((i - 1L)), args)
                 let constructor_ = try {
                   @kernel.dest_const(@basics.strip_comb(argi).0).0
                 } catch {
@@ -668,7 +668,7 @@ pub fn split_clause_on_cond_conv(x117 : Int64, x118 : @kernel.Term) -> @kernel.T
   let n = x117
   let tm = x118
   try {
-    @lib.funpow(@lib.int63_to_int(n), fn(x119 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    @lib.funpow(@lib.int64_to_int(n), fn(x119 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       let conv = x119
       @equal.thenc(@equal.rand_conv(conv), (x121 : @kernel.Term) => or_over_ands_conv(@equal.all_conv, x121))
     }, expand_cond_conv)(tm)
@@ -707,7 +707,7 @@ pub fn simplify_one_literal(x122 : Int64, x123 : @kernel.Term) -> ((@kernel.Thm,
       }
     }
     let t126 = @support.disj_list(tm)
-    let (overs_1, y_1, unders_1) = match @lib.chop_list(@lib.int63_to_int(n), t126) {
+    let (overs_1, y_1, unders_1) = match @lib.chop_list(@lib.int64_to_int(n), t126) {
       (overs, More(y, tail=unders)) => (overs, y, unders)
       _ => raise Failure("")
     }
@@ -760,9 +760,9 @@ pub fn simplify_clause(x129 : Int64, x130 : @kernel.Term) -> ((@list.List[@kerne
         simplify_clause(n, tm_p)
       } else {
         if (change_flag == 0L) {
-          simplify_clause(@lib.add63(n, 1L), tm_p)
+          simplify_clause((n + 1L), tm_p)
         } else {
-          simplify_clauses(@lib.add63(n, 1L), tm_p)
+          simplify_clauses((n + 1L), tm_p)
         }
       }
       (tms, fn(x133 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
@@ -784,8 +784,8 @@ pub fn simplify_clauses(x136 : Int64, x137 : @kernel.Term) -> ((@list.List[@kern
   let tm_1 = x137
   try {
     let (tm1, tm2) = @basics.dest_conj(tm_1)
-    let (tms1, proof1) = simplify_clauses(@lib.add63(n_1, 1L), tm1)
-    let (tms2, proof2) = simplify_clauses(@lib.add63(n_1, 1L), tm2)
+    let (tms1, proof1) = simplify_clauses((n_1 + 1L), tm1)
+    let (tms2, proof2) = simplify_clauses((n_1 + 1L), tm2)
     (tms1.concat(tms2), fn(x138 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
       let ths_2 = x138
       let (ths1, ths2) = @lib.chop_list(@lib.length(tms1), ths_2)

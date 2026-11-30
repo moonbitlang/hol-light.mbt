@@ -758,7 +758,7 @@ pub fn float_interval_ddmatan(x260 : Int64, x261 : @kernel.Thm) -> @kernel.Thm r
   if !flag {
     raise Failure("float_interval_ddmatan: the argument is out of range")
   } else {
-    let int065 = @lib.array_get(array_065(), @lib.int63_to_int(pp))
+    let int065 = @lib.array_get(array_065(), @lib.int64_to_int(pp))
     let (a_tm, b_tm) = @pair.dest_pair(@kernel.rand(@kernel.concl(int065)))
     let b2_eq = @more_float.float_neg(b_tm)
     let b2_tm = @kernel.rand(@kernel.rator(@kernel.concl(b2_eq)))

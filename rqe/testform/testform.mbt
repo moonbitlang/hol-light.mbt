@@ -345,7 +345,7 @@ fn step_2() -> Unit raise {
           } else {
             let ex_thms_p = @lib.map(@drule.match_mp(@testform_thms.not_exists_conj_thm()), ex_thms)
             let len = Int::to_int64(@lib.length(ex_thms_p))
-            match @lib.chop_list(@lib.int63_to_int(@lib.sub63(len, 2L)), ex_thms_p) {
+            match @lib.chop_list(@lib.int64_to_int((len - 2L)), ex_thms_p) {
               (first, More(t1, tail=More(t2, tail=Empty))) => {
                 let base = @rqe_tactics_ext.match_mpl(@list.List([@testform_thms.testform_itlem(), t1, t2]))
                 let ex_thm = @lib.itlist(fn(x25 : @kernel.Thm, x26 : @kernel.Thm) -> @kernel.Thm raise {

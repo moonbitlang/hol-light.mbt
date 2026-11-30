@@ -6,7 +6,7 @@ pub fn op_plus_eq(x1 : Ref[Int64], x2 : Int64) -> Unit raise {
   let a = x1
   let b = x2
   {
-    a.val = @lib.add63(a.val, b)
+    a.val = (a.val + b)
     ()
   }
 }
@@ -72,7 +72,7 @@ pub fn[TA] insertat(x10 : Int64, x11 : TA, x12 : @list.List[TA]) -> @list.List[T
   } else {
     match l {
       Empty => raise Failure("insertat: list too short for position to exist")
-      More(h, tail=t) => insertat(@lib.sub63(i, 1L), x, t).prepend(h)
+      More(h, tail=t) => insertat((i - 1L), x, t).prepend(h)
     }
   }
 }
@@ -132,7 +132,7 @@ pub fn[TA] ith(x22 : Int64, x23 : @list.List[TA]) -> TA raise {
     @lib.hd(l)
   } else {
     let t24 = @lib.tl(l)
-    ith(@lib.sub63(i, 1L), t24)
+    ith((i - 1L), t24)
   }
 }
 
@@ -141,7 +141,7 @@ pub fn[TA] ith(x22 : Int64, x23 : @list.List[TA]) -> TA raise {
 pub fn[TA] rev_ith(x25 : Int64, x26 : @list.List[TA]) -> TA raise {
   let i = x25
   let l = x26
-  ith(@lib.sub63(@lib.sub63(Int::to_int64(@lib.length(l)), i), 1L), l)
+  ith(((Int::to_int64(@lib.length(l)) - i) - 1L), l)
 }
 
 ///|
@@ -163,7 +163,7 @@ fn[TB] get_index_l(x29 : (TB) -> Bool raise, x30 : @list.List[TB], x31 : Int64) 
       if p_1(h) {
         n
       } else {
-        get_index_l(p_1, t, @lib.add63(n, 1L))
+        get_index_l(p_1, t, (n + 1L))
       }
     }
   }
@@ -188,7 +188,7 @@ fn[TB] bindex_l(x34 : (TB) -> Bool raise, x35 : @list.List[TB], x36 : Int64) -> 
       if p_1(h) {
         i
       } else {
-        bindex_l(p_1, t, @lib.add63(i, 1L))
+        bindex_l(p_1, t, (i + 1L))
       }
     }
   }
@@ -221,7 +221,7 @@ pub fn[TA] swap_lists_v1(x39 : @list.List[@list.List[TA]], x40 : @list.List[@lis
 pub fn[TA] swap_lists(x41 : @list.List[@list.List[TA]]) -> @list.List[@list.List[TA]] raise {
   let l = x41
   let n = Int::to_int64(@lib.length(@lib.hd(l)))
-  let l_p = swap_lists_v1(l, @lib.replicate(@list.List([]), @lib.int63_to_int(n)))
+  let l_p = swap_lists_v1(l, @lib.replicate(@list.List([]), @lib.int64_to_int(n)))
   @lib.map(fn(x42 : @list.List[TA]) -> @list.List[TA] raise {
     @lib.rev(x42)
   }, l_p)
@@ -252,14 +252,14 @@ pub fn[TA, TB, TC] thd3(x49 : TB, x50 : TC, x51 : TA) -> TA raise {
 /// `odd`
 pub fn odd(x52 : Int64) -> Bool raise {
   let n = x52
-  (@lib.mod63(n, 2L) == 1L)
+  (@lib.mod_int64(n, 2L) == 1L)
 }
 
 ///|
 /// `even`
 pub fn even(x53 : Int64) -> Bool raise {
   let n = x53
-  (@lib.mod63(n, 2L) == 0L)
+  (@lib.mod_int64(n, 2L) == 0L)
 }
 
 ///|

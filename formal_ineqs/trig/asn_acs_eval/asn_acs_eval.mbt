@@ -493,7 +493,7 @@ pub fn float_acs_hi(x190 : Int64, x191 : @kernel.Term) -> @kernel.Thm raise {
   let (flag1, cmp1) = @arith_float.float_prove_le(x_tm, @more_float.one_float())
   let (flag2, cmp2) = @arith_float.float_prove_le(neg_one_float(), x_tm)
   if (flag1 && flag2) {
-    let pi2 = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int63_to_int(pp))
+    let pi2 = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int64_to_int(pp))
     let bounds = @kernel.rand(@kernel.concl(pi2))
     let (ltm, b_tm) = @kernel.dest_comb(bounds)
     let a_tm = @kernel.rand(ltm)
@@ -516,7 +516,7 @@ pub fn float_acs_lo(x192 : Int64, x193 : @kernel.Term) -> @kernel.Thm raise {
   let (flag1, cmp1) = @arith_float.float_prove_le(x_tm, @more_float.one_float())
   let (flag2, cmp2) = @arith_float.float_prove_le(neg_one_float(), x_tm)
   if (flag1 && flag2) {
-    let pi2 = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int63_to_int(pp))
+    let pi2 = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int64_to_int(pp))
     let bounds = @kernel.rand(@kernel.concl(pi2))
     let (ltm, b_tm) = @kernel.dest_comb(bounds)
     let a_tm = @kernel.rand(ltm)
@@ -588,7 +588,7 @@ pub fn float_interval_acs2(x198 : Int64, x199 : @kernel.Thm) -> @kernel.Thm rais
   if (flag1 && flag2) {
     let asn_a = float_asn_lo(pp, a_tm)
     let asn_b = float_asn_hi(pp, b_tm)
-    let pi2 = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int63_to_int(pp))
+    let pi2 = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int64_to_int(pp))
     let bounds_1 = @kernel.rand(@kernel.concl(pi2))
     let (ltm_1, high_tm) = @kernel.dest_comb(bounds_1)
     let low_tm = @kernel.rand(ltm_1)

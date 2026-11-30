@@ -202,13 +202,13 @@ pub fn get_record_components(
 ) -> @list.List[@kernel.Term] raise {
   let cth = x20
   let cjs = @basics.conjuncts(@kernel.concl(cth))
-  let n = @lib.div63(Int::to_int64(@lib.length(cjs)), 2L)
+  let n = @lib.div_int64(Int::to_int64(@lib.length(cjs)), 2L)
   let rcjs = @lib.map(
     fn(x21 : Int64) -> @kernel.Term raise {
       let i = x21
-      @lib.el(@lib.int63_to_int(@lib.mul63(2L, i)), cjs)
+      @lib.el(@lib.int64_to_int((2L * i)), cjs)
     },
-    @lib.range(0L, @lib.sub63(n, 1L)),
+    @lib.range(0L, (n - 1L)),
   )
   @lib.map(
     fn(x26 : @kernel.Term) -> @kernel.Term raise {

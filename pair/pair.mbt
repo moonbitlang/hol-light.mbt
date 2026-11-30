@@ -1409,7 +1409,7 @@ fn step_34() -> Unit raise {
         let t123 = @bool.conjuncts_rule(
           @kernel.assume_rule(@basics.strip_exists(@kernel.concl(bth)).1),
         )
-        let cth = @lib.el(@lib.int63_to_int(n), t123)
+        let cth = @lib.el(@lib.int64_to_int(n), t123)
         let t127 = @equal.rand_conv(@drule.betas_conv)
         let dth = @equal.conv_rule(
           @lib.funpow(
@@ -1547,7 +1547,7 @@ fn step_34() -> Unit raise {
         )
         let th5 = @equal.conv_rule(
           @lib.funpow(
-            @lib.int63_to_int(@lib.add63(Int::to_int64(@lib.length(avs_1)), 1L)),
+            @lib.int64_to_int((Int::to_int64(@lib.length(avs_1)) + 1L)),
             fn(
               x141 : (@kernel.Term) -> @kernel.Thm raise,
             ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {

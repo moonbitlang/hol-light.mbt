@@ -12,7 +12,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] triple_index(x1 : @list.List[TA]) -
       if ((x_2 == y_1) && (y_1 == z)) {
         0L
       } else {
-        @lib.add63(1L, triple_index((rest.prepend(z)).prepend(y_1)))
+        (1L + triple_index((rest.prepend(z)).prepend(y_1)))
       }
     }
   }
@@ -64,7 +64,7 @@ fn step_2() -> Unit raise {
       let sgnl = @basics.dest_list(sgns)
       let ptl = @basics.dest_list(pts)
       let i = triple_index(sgnl)
-      if !((@lib.mod63(i, 2L) == 0L)) {
+      if !((@lib.mod_int64(i, 2L) == 0L)) {
         raise Failure("misshifted matrix")
       } else {
         if (i == 0L) {
@@ -74,13 +74,13 @@ fn step_2() -> Unit raise {
             condense_rec(@drule.match_mp(@work_thms.interpmat_trio())(mat_thm))
           }
         } else {
-          let (l, r) = @lib.chop_list(@lib.int63_to_int(@lib.sub63(i, 2L)), sgnl)
+          let (l, r) = @lib.chop_list(@lib.int64_to_int((i - 2L)), sgnl)
           let t3 = @lists.mk_list(r, sl_ty)
           let (sgn1, sgn2) = (@lists.mk_list(l, sl_ty), t3)
           let sgns_p = @kernel.mk_comb(@kernel.mk_comb(sign_app, sgn1), sgn2)
           let t4 = @simp.rewrite_tac(@list.List([@lists.append()]))
           let sgn_thm = @tactics.prove(@basics.mk_eq(sgns, sgns_p), t4)
-          let (l_p, r_p) = @lib.chop_list(@lib.int63_to_int(@lib.sub63(@lib.div63(i, 2L), 1L)), ptl)
+          let (l_p, r_p) = @lib.chop_list(@lib.int64_to_int((@lib.div_int64(i, 2L) - 1L)), ptl)
           let t5 = @lists.mk_list(r_p, real_ty)
           let (pt1, pt2) = (@lists.mk_list(l_p, real_ty), t5)
           let pts_p = @kernel.mk_comb(@kernel.mk_comb(real_app, pt1), pt2)

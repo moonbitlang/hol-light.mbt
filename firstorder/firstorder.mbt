@@ -115,7 +115,7 @@ fn[TB] go_l_1(
   let acc = x21
   let i = x22
   match x23 {
-    More(x, tail=xs) if i > 0L => go_l_1(acc.prepend(x), @lib.sub63(i, 1L), xs)
+    More(x, tail=xs) if i > 0L => go_l_1(acc.prepend(x), (i - 1L), xs)
     More(x_1, tail=xs_1) if i == 0L => (x_1, (@lib.rev(acc), xs_1))
     _ => raise Failure("nth_rest")
   }
@@ -140,7 +140,7 @@ pub fn[TA] insert_at(
       (0L, xs) => @lib.rev_append(acc, xs.prepend(elem))
       (n, Empty) => raise Failure("insert_at")
       (n_1, More(x, tail=xs_1)) =>
-        go(acc.prepend(x), (@lib.sub63(n_1, 1L), xs_1))
+        go(acc.prepend(x), ((n_1 - 1L), xs_1))
     }
   }
   go(@list.List([]), (i, l))
@@ -165,7 +165,7 @@ fn[TB] go_l_2(
   let i = x33
   match x34 {
     Empty if i > 0L => raise Failure("take_drop")
-    More(x, tail=xs) if i > 0L => go_l_2(acc.prepend(x), @lib.sub63(i, 1L), xs)
+    More(x, tail=xs) if i > 0L => go_l_2(acc.prepend(x), (i - 1L), xs)
     xs_1 => (@lib.rev(acc), xs_1)
   }
 }
@@ -194,7 +194,7 @@ pub fn[TA] findi(
         if p(n)(h) {
           (n, h)
         } else {
-          loop_(@lib.add63(n, 1L), t)
+          loop_((n + 1L), t)
         }
     }
   }
@@ -449,7 +449,7 @@ fn step_3() -> Unit raise {
   let inc_vcounter : (Unit) -> Int64 raise = fn(x78 : Unit) -> Int64 raise {
     let _ = x78
     let n = vcounter.val
-    let m = @lib.add63(n, 1L)
+    let m = (n + 1L)
     {
       vcounter.val = m
       ()
@@ -631,7 +631,7 @@ pub fn fol_of_literal(
   try {
     let tm_p = @basics.dest_neg(tm)
     let (p, a) = fol_of_atom(env, consts, tm_p)
-    (@lib.neg63(p), a)
+    ((-(p)), a)
   } catch {
     Failure(_) => fol_of_atom(env, consts, tm)
     e => raise e
@@ -722,7 +722,7 @@ pub fn hol_of_literal(
 ) -> @kernel.Term raise {
   let (p, args) = (x104, x105)
   if p < 0L {
-    @bool.mk_neg(hol_of_atom(@lib.neg63(p), args))
+    @bool.mk_neg(hol_of_atom((-(p)), args))
   } else {
     hol_of_atom(p, args)
   }
@@ -1051,8 +1051,8 @@ fn step_5() -> Unit raise {
       ) -> Bool raise {
         let (p_1, _) = x138
         let (q, _) = x139
-        let t140 = @lib.abs63(q)
-        @lib.abs63(p_1) <= t140
+        let t140 = Int64::abs(q)
+        Int64::abs(p_1) <= t140
       },
       prules,
     )
@@ -1138,7 +1138,7 @@ fn[TC, TD] mk_contraposes_l(
         (n, th),
       )
       mk_contraposes_l(
-        @lib.add63(n, 1L),
+        (n + 1L),
         th,
         used.concat(@list.List([h])),
         t,

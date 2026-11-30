@@ -296,7 +296,7 @@ fn step_12() -> Unit raise {
     if (@num.sign_big_int(r) > 0L) {
       (n, e)
     } else {
-      normalize(q, @lib.succ63(e))
+      normalize(q, (e + 1L))
     }
   }
   normalize_nat_c.set(fn(x28 : @bigint.BigInt) -> (@bigint.BigInt, Int64) raise {
@@ -337,7 +337,7 @@ pub fn lo_nat(x31 : Int64) -> ((@bigint.BigInt) -> (@bigint.BigInt, Int64) raise
       (m, e)
     } else {
       let q = @num.div_big_int(m, base_nat())
-      lo(q, @lib.succ63(e))
+      lo(q, (e + 1L))
     }
   }
   fn(x35 : @bigint.BigInt) -> (@bigint.BigInt, Int64) raise {
@@ -347,7 +347,7 @@ pub fn lo_nat(x31 : Int64) -> ((@bigint.BigInt) -> (@bigint.BigInt, Int64) raise
     } else {
       let (n1, e1) = lo(m_1, 0L)
       let (n, e2) = normalize_nat(n1)
-      (n, @lib.add63(e1, e2))
+      (n, (e1 + e2))
     }
   }
 }
@@ -368,9 +368,9 @@ pub fn hi_nat(x36 : Int64) -> ((@bigint.BigInt) -> (@bigint.BigInt, Int64) raise
       } else {
         let (q, r) = @num.quomod_big_int(m, base_nat())
         if (@num.sign_big_int(r) == 0L) {
-          hi(q, @lib.succ63(e))
+          hi(q, (e + 1L))
         } else {
-          let t40 = @lib.succ63(e)
+          let t40 = (e + 1L)
           hi(@num.succ_big_int(q), t40)
         }
       }
@@ -382,7 +382,7 @@ pub fn hi_nat(x36 : Int64) -> ((@bigint.BigInt) -> (@bigint.BigInt, Int64) raise
       } else {
         let (n1, e1) = hi(m_1, 0L)
         let (n, e2) = normalize_nat(n1)
-        (n, @lib.add63(e1, e2))
+        (n, (e1 + e2))
       }
     }
   }

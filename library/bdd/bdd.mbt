@@ -19,7 +19,7 @@ pub fn[TA, TB, TC] tsnd(x4 : TB, x5 : TA, x6 : TC) -> TA raise {
 pub fn[TA] var_of_num(x7 : FixedArray[TA], x8 : Int64) -> TA raise {
   let varray = x7
   let n = x8
-  @lib.array_get(varray, @lib.int63_to_int(n))
+  @lib.array_get(varray, @lib.int64_to_int(n))
 }
 
 ///|
@@ -34,10 +34,10 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] num_of_var(
     not_found => {
       let n = vnext.val
       {
-        vnext.val = @lib.add63(n, 1L)
+        vnext.val = (n + 1L)
         ()
       }
-      @lib.array_set(varray, @lib.int63_to_int(n), v)
+      @lib.array_set(varray, @lib.int64_to_int(n), v)
       @lib.hashtbl_add(vhash, v, n)
       n
     }
@@ -50,16 +50,16 @@ pub fn mk_vtable(
   x11 : Int64,
 ) -> (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]) raise {
   let n = x11
-  let t13 = @lib.hashtbl_create(@lib.int63_to_int(@lib.add63(n, 1L)))
+  let t13 = @lib.hashtbl_create(@lib.int64_to_int((n + 1L)))
   let t14 = Ref::{ val: 1L, }
   let t12 = @term_syntax.parse_term("true")
-  (@lib.array_make(@lib.add63(n, 1L), t12), t14, t13)
+  (@lib.array_make((n + 1L), t12), t14, t13)
 }
 
 ///|
 /// BDD_1
 fn step_1() -> Unit raise {
-  bdd_1_c.set(@lib.max_int63)
+  bdd_1_c.set(0x7FFFFFFFFFFFFFFFL)
 }
 
 ///|
@@ -74,7 +74,7 @@ pub fn bdd_1() -> Int64 {
 ///|
 /// BDD_0
 fn step_2() -> Unit raise {
-  bdd_0_c.set(@lib.neg63(bdd_1()))
+  bdd_0_c.set((-(bdd_1())))
 }
 
 ///|
@@ -123,7 +123,7 @@ fn[TB : Eq + @lib.OCompare + @lib.OHash] btm_of_int_1_l(
   let uarray = x15
   let n = x16
   if n < 0L {
-    @bool.mk_neg(btm_of_int_1(uarray, @lib.neg63(n)))
+    @bool.mk_neg(btm_of_int_1(uarray, (-(n))))
   } else if n == bdd_1() {
     true_tm
   } else {
@@ -149,12 +149,12 @@ pub fn lookup_triple(
     not_found => {
       let ytm = btm_of_int(uarray)(y)
       let ntm = btm_of_int(uarray)(n)
-      let vtm = @lib.array_get(varray, @lib.int63_to_int(v))
+      let vtm = @lib.array_get(varray, @lib.int64_to_int(v))
       let m = unext.val
       let ltm = @class.mk_cond(vtm, ytm, ntm)
       let dth = @kernel.refl(ltm)
       {
-        unext.val = @lib.add63(m, 1L)
+        unext.val = (m + 1L)
         ()
       }
       {
@@ -182,10 +182,10 @@ pub fn[
   let uarray = x22
   let b = x23
   if b < 0L {
-    let t24 = @lib.neg63(b)
+    let t24 = (-(b))
     let (v, l, r) = @lib.apply(uarray.val, t24).0
-    let t25 = @lib.neg63(r)
-    (v, @lib.neg63(l), t25)
+    let t25 = (-(r))
+    (v, (-(l)), t25)
   } else {
     @lib.apply(uarray.val, b).0
   }
@@ -250,7 +250,7 @@ fn[TB : Eq + @lib.OCompare + @lib.OHash] bdd_expand_1_l(
   let uarray = x26
   let b = x27
   if b < 0L {
-    let t28 = @lib.neg63(b)
+    let t28 = (-(b))
     let def = @lib.apply(uarray.val, t28).1
     let (v, (y, n)) = @class.dest_cond(@kernel.rand(@kernel.concl(def)))
     let pth = if @basics.is_neg(y) {
@@ -317,8 +317,8 @@ fn step_5() -> Unit raise {
         0L,
       )
     } else if l < 0L {
-      let t36 = @lib.neg63(r)
-      let i = lookup_triple(varray, utable, (v, @lib.neg63(l), t36))
+      let t36 = (-(r))
+      let i = lookup_triple(varray, utable, (v, (-(l)), t36))
       let dth = @lib.apply(tfst(utable.0, utable.1, utable.2).val, i).1
       let t38 = @kernel.dest_eq(@kernel.concl(dth))
       let t39 = @class.dest_cond(t38.1)
@@ -327,7 +327,7 @@ fn step_5() -> Unit raise {
         t39,
       )
       if r < 0L {
-        let t40 = @lib.neg63(i)
+        let t40 = (-(i))
         (
           @bool.mp(
             @kernel.inst_rule(
@@ -340,7 +340,7 @@ fn step_5() -> Unit raise {
           i,
         )
       } else {
-        let t41 = @lib.neg63(i)
+        let t41 = (-(i))
         (
           @bool.mp(
             @kernel.inst_rule(
@@ -707,7 +707,7 @@ fn bdd_and_1_l(
           @list.List([]),
           @list.List([]),
         )
-      } else if l_1 == @lib.neg63(r_1) {
+      } else if l_1 == (-(r_1)) {
         (
           bdd_0(),
           @kernel.inst_rule(
@@ -775,8 +775,8 @@ fn bdd_and_1_l(
             lis,
             ith,
           )
-          let t65 = @lib.abs63(r_1)
-          (c, xth, @list.List([@lib.abs63(l_1), t65, jc]), @list.List([jy, jn]))
+          let t65 = Int64::abs(r_1)
+          (c, xth, @list.List([Int64::abs(l_1), t65, jc]), @list.List([jy, jn]))
         } else if lv > rv {
           let (thy_1, cy_1, jy_1) = bdd_ands(
             (varray, utable, ctable),
@@ -833,7 +833,7 @@ fn bdd_and_1_l(
           (
             c_1,
             xth_1,
-            @list.List([@lib.abs63(l_1), jc_1]),
+            @list.List([Int64::abs(l_1), jc_1]),
             @list.List([jy_1, jn_1]),
           )
         } else {
@@ -892,14 +892,14 @@ fn bdd_and_1_l(
           (
             c_2,
             xth_2,
-            @list.List([@lib.abs63(r_1), jc_2]),
+            @list.List([Int64::abs(r_1), jc_2]),
             @list.List([jy_2, jn_2]),
           )
         }
       }
       let m = cnext_1.val
       {
-        cnext_1.val = @lib.add63(m, 1L)
+        cnext_1.val = (m + 1L)
         ()
       }
       {
@@ -1128,14 +1128,14 @@ fn step_10() -> Unit raise {
     fn(x101 : (Int64, @kernel.Thm)) -> (Int64, @kernel.Thm) raise {
       let (i, fth) = x101
       if i < 0L {
-        let t102 = @lib.neg63(i)
+        let t102 = (-(i))
         let utm = btm_of_int(tfst(utable.0, utable.1, utable.2))(t102)
         let th = @kernel.inst_rule(@list.List([(utm, x_tm)]), pth)
         let t103 = @kernel.trans(@equal.ap_term(neg_tm, fth), th)
-        (@lib.neg63(i), t103)
+        ((-(i)), t103)
       } else {
         let t104 = @equal.ap_term(neg_tm, fth)
-        (@lib.neg63(i), t104)
+        ((-(i)), t104)
       }
     }
   })

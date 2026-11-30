@@ -566,7 +566,7 @@ fn step_20() -> Unit raise {
   let new_var : (@kernel.HolType) -> @kernel.Term raise = fn(x41 : @kernel.HolType) -> @kernel.Term raise {
     let ty = x41
     {
-      id.val = @lib.add63(id.val, 1L)
+      id.val = (id.val + 1L)
       ()
     }
     @kernel.mk_var((pre + Int64::to_string(id.val)), ty)

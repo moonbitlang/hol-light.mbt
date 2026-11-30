@@ -8,10 +8,10 @@ pub fn xterm_lt(x1 : @kernel.Term, x2 : @kernel.Term) -> Bool raise {
   try {
     let (n1, _) = @kernel.dest_var(t1)
     let (n2, _) = @kernel.dest_var(t2)
-    let i1 = @lib.string_sub(n1, 2, @lib.int63_to_int(@lib.sub63(Int::to_int64(@lib.string_length(n1)), 2L)))
-    let i2 = @lib.string_sub(n2, 2, @lib.int63_to_int(@lib.sub63(Int::to_int64(@lib.string_length(n2)), 2L)))
-    let x1_1 = @lib.int63_of_string(i1)
-    let x2_1 = @lib.int63_of_string(i2)
+    let i1 = @lib.string_sub(n1, 2, @lib.int64_to_int((Int::to_int64(@lib.string_length(n1)) - 2L)))
+    let i2 = @lib.string_sub(n2, 2, @lib.int64_to_int((Int::to_int64(@lib.string_length(n2)) - 2L)))
+    let x1_1 = @lib.int64_of_string(i1)
+    let x2_1 = @lib.int64_of_string(i2)
     (x1_1 < x2_1)
   } catch {
     _ => raise Failure("xterm_lt: not an xvar?")

@@ -4258,7 +4258,7 @@ pub fn pi_sern(x1246 : @kernel.Term) -> @kernel.Thm raise {
 /// `recompute_pi`
 pub fn recompute_pi(x1254 : Int64) -> @kernel.Thm raise {
   let bprec = x1254
-  let n = @lib.div63(bprec, 4L)
+  let n = @lib.div_int64(bprec, 4L)
   let pi_ser_1 = pi_sern(@nums.mk_numeral(@num.num_of_int64(n)))
   let _ = @float.remove_real_constant(@term_syntax.parse_term("pi"))
   @float.add_real_constant(pi_ser_1)

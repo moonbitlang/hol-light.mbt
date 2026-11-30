@@ -646,7 +646,7 @@ pub fn compute_year_doomsday(x84 : Int64) -> @kernel.Thm raise {
       let t87 = @simp.rewrite_conv(@list.List([th, leap_year_mod()]))
       let t88 = @equal.rand_conv(@equal.thenc(@equal.thenc(@equal.once_depth_conv(@calc_num.num_suc_conv), t87), @calc_num.num_reduce_conv))
       let step_th_p = @equal.conv_rule(@equal.thenc(@equal.land_conv(@equal.rand_conv(@calc_num.num_suc_conv)), t88), step_th)
-      go(@lib.add63(k, 1L), step_th_p)
+      go((k + 1L), step_th_p)
     }
   }
   go(0L, year_doomsday_0())
@@ -989,7 +989,7 @@ pub fn compute_cumdays(x173 : Int64) -> @kernel.Thm raise {
       let t176 = @simp.rewrite_conv(@list.List([th, days_in_year(), leap_year_mod()]))
       let t177 = @equal.rand_conv(@equal.thenc(@equal.thenc(@equal.once_depth_conv(@calc_num.num_suc_conv), t176), @calc_num.num_reduce_conv))
       let step_th_p = @equal.conv_rule(@equal.thenc(@equal.land_conv(@equal.rand_conv(@calc_num.num_suc_conv)), t177), step_th)
-      go(@lib.add63(k, 1L), step_th_p)
+      go((k + 1L), step_th_p)
     }
   }
   go(0L, @bool.conjunct1(cumulative_days()))

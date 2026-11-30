@@ -9961,7 +9961,7 @@ pub fn geom_translate_tac(x4141 : @list.List[String], x4142 : (@list.List[(Strin
   let n = Int::to_int64(@lib.length(@basics.strip_forall(bod).0))
   let t4148 = @simp.rewrite_tac(@list.List([]))
   let t4146 = @equal.land_conv(geom_translate_conv(avoid)(a))
-  let t4147 = @tactics.conv_tac(@lib.funpow(@lib.int63_to_int(n), fn(x4143 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t4147 = @tactics.conv_tac(@lib.funpow(@lib.int64_to_int(n), fn(x4143 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     let s4144 = @equal.binder_conv(x4143)
     fn(x4145 : @kernel.Term) -> @kernel.Thm raise {
       s4144(x4145)

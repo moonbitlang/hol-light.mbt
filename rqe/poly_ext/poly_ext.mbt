@@ -756,7 +756,7 @@ pub fn degree_(x172 : @list.List[@kernel.Term], x173 : @kernel.Term) -> Int64 ra
   let tm = x173
   let t174 = @lib.hd(vars)
   if (polyvar(tm) == t174) {
-    @lib.add63(1L, degree_(vars, @lib.funpow(2, @kernel.rand, tm)))
+    (1L + degree_(vars, @lib.funpow(2, @kernel.rand, tm)))
   } else {
     0L
   }
@@ -950,7 +950,7 @@ fn step_24() -> Unit raise {
     fn(x201 : Int64) -> @kernel.Term raise {
       let k = x201
       let mulx_tm = @kernel.mk_comb(mul_tm, @lib.hd(vars))
-      @lib.funpow(@lib.int63_to_int(k), fn(x202 : @kernel.Term) -> @kernel.Term raise {
+      @lib.funpow(@lib.int64_to_int(k), fn(x202 : @kernel.Term) -> @kernel.Term raise {
         let t = x202
         @kernel.mk_comb(add0_tm, @kernel.mk_comb(mulx_tm, t))
       }, one_tm)
@@ -970,7 +970,7 @@ fn step_24() -> Unit raise {
       if (m < n) {
         (0L, zero_tm, s)
       } else {
-        let t208 = @lib.sub63(m, n)
+        let t208 = (m - n)
         let xp = mk_varpow(vars_1)(t208)
         let p_p = poly_mul_(vars_1)(xp)(p)
         if (a == b) {
@@ -986,7 +986,7 @@ fn step_24() -> Unit raise {
           let t214 = poly_mul_(vars_1)(t213)(xp)
           let t215 = poly_mul_(vars_1)(b)(t214)
           let q_p = poly_add_(vars_1)(q_1)(t215)
-          (@lib.add63(k_2, 1L), q_p, r_1)
+          ((k_2 + 1L), q_p, r_1)
         }
       }
     }
@@ -1163,7 +1163,7 @@ pub fn weakfactor(x232 : @kernel.Term, x233 : @kernel.Term) -> ((Int64, @kernel.
         if !((lm == x_1)) {
           raise Failure("")
         } else {
-          weakfactor_1(@lib.add63(k, 1L), x_1, rm)
+          weakfactor_1((k + 1L), x_1, rm)
         }
       }
     } catch {
@@ -1277,13 +1277,13 @@ pub fn weakfactor_conv(x251 : @kernel.Term, x252 : @kernel.Term) -> @kernel.Thm 
   let pol = x252
   let (k, pol_p) = weakfactor(x, pol)
   let t263 = @simp.pure_rewrite_conv(@list.List([@realax.real_mul_assoc()]))
-  let t262 = @lib.range(0L, @lib.sub63(k, 1L))
-  let t261 = @lib.int63_to_int(k)
+  let t262 = @lib.range(0L, (k - 1L))
+  let t261 = @lib.int64_to_int(k)
   let thm1 = @equal.thenc(@lib.itlist2(fn(x253 : (@kernel.Term) -> @kernel.Thm raise, x254 : Int64, x255 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     let x_1 = x253
     let y = x254
     let z = x255
-    @equal.thenc(@lib.funpow(@lib.int63_to_int(y), fn(x257 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    @equal.thenc(@lib.funpow(@lib.int64_to_int(y), fn(x257 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       let s258 = @equal.rand_conv(x257)
       fn(x259 : @kernel.Term) -> @kernel.Thm raise {
         s258(x259)

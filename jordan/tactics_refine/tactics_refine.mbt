@@ -27,7 +27,7 @@ fn step_2() -> Unit raise {
       if !@lib.mem(label, avoid_1) {
         label
       } else {
-        mk_one_label(@lib.add63(i, 1L), avoid_1)
+        mk_one_label((i + 1L), avoid_1)
       }
     }
     mk_one_label(0L, avoid)
@@ -36,7 +36,7 @@ fn step_2() -> Unit raise {
     let (asl_1, w) = x11
     let aslp = Ref::{ val: asl_1 }
     let i12 = Ref::{ val: 0L }
-    let n13 = @lib.sub63(Int::to_int64(@lib.length(asl_1)), 1L)
+    let n13 = (Int::to_int64(@lib.length(asl_1)) - 1L)
     while true {
       if (i12.val <= n13) {
         ()
@@ -48,7 +48,7 @@ fn step_2() -> Unit raise {
         aslp.val = ((x4, x5) => update_label_l(mk_label, x4, x5))(i_2, aslp.val)
         ()
       }
-      i12.val = @lib.add63(i12.val, 1L)
+      i12.val = (i12.val + 1L)
       ()
     }
     @tactics.all_tac((aslp.val, w))
@@ -74,7 +74,7 @@ fn[TB] f_at_i_l(x6 : (TB) -> TB raise, x7 : Int64, x8 : @list.List[TB]) -> @list
       if (j == 0L) {
         b.prepend(f(a))
       } else {
-        f_at_i_l(f, @lib.sub63(j, 1L), b).prepend(a)
+        f_at_i_l(f, (j - 1L), b).prepend(a)
       }
     }
   }
@@ -87,7 +87,7 @@ fn[TA] update_label_l(mk_label : (@list.List[String]) -> String raise, x4 : Int6
   let avoid_2 = @lib.map(fn(x9 : (String, TA)) -> String raise {
     x9.0
   }, asl)
-  let current = @lib.el(@lib.int63_to_int(i_1), avoid_2)
+  let current = @lib.el(@lib.int64_to_int(i_1), avoid_2)
   let new_label = mk_label(avoid_2)
   if (Int::to_int64(@lib.string_length(current)) > 0L) {
     asl

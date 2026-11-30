@@ -48,12 +48,13 @@ test "string_of_float matches OCaml" {
 }
 
 ///|
-/// Expected values from OCaml 4.14's `int_of_string` (failures as "!").
-test "int_of_string matches OCaml" {
+/// Expected values for `int_of_string` (64-bit parse narrowed to 32-bit Int;
+/// failures as "!").
+test "int_of_string" {
   let cases = [
     "0", "12", "-12", "+7", "1_000", "_1", "0x1f", "0X1F", "0o17", "0b101", "0u42",
-    "-0x7fffffffffffffff", "-0u9223372036854775807", "2147483647", "2147483648",
-    "-2147483648", "0x", "12a", "", "-", "0xffffffff", "4611686018427387904",
+    "-0xffffffffffffffff", "-0u18446744073709551615", "2147483647", "2147483648",
+    "-2147483648", "0x", "12a", "", "-", "0xffffffff", "9223372036854775808",
   ]
   inspect(
     cases
@@ -62,7 +63,7 @@ test "int_of_string matches OCaml" {
       c + "=" + r
     })
     .join(" "),
-    content="0=0 12=12 -12=-12 +7=7 1_000=1000 _1=! 0x1f=31 0X1F=31 0o17=15 0b101=5 0u42=42 -0x7fffffffffffffff=1 -0u9223372036854775807=1 2147483647=2147483647 2147483648=! -2147483648=-2147483648 0x=! 12a=! =! -=! 0xffffffff=! 4611686018427387904=!",
+    content="0=0 12=12 -12=-12 +7=7 1_000=1000 _1=! 0x1f=31 0X1F=31 0o17=15 0b101=5 0u42=42 -0xffffffffffffffff=1 -0u18446744073709551615=1 2147483647=2147483647 2147483648=! -2147483648=-2147483648 0x=! 12a=! =! -=! 0xffffffff=! 9223372036854775808=!",
   )
 }
 

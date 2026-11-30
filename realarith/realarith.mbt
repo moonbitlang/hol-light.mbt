@@ -1522,11 +1522,11 @@ fn step_30() -> Unit raise {
             let prf = x151
             match prf {
               Positivstellensatz::Axiom_eq(n) =>
-                @lib.el(@lib.int63_to_int(n), eqs)
+                @lib.el(@lib.int64_to_int(n), eqs)
               Positivstellensatz::Axiom_le(n_1) =>
-                @lib.el(@lib.int63_to_int(n_1), les)
+                @lib.el(@lib.int64_to_int(n_1), les)
               Positivstellensatz::Axiom_lt(n_2) =>
-                @lib.el(@lib.int63_to_int(n_2), lts)
+                @lib.el(@lib.int64_to_int(n_2), lts)
               Positivstellensatz::Rational_eq(x) =>
                 @bool.eqt_elim(
                   numeric_eq_conv(
@@ -1895,8 +1895,7 @@ fn step_31() -> Unit raise {
                     ),
                   ),
                 )
-                @lib.mul63(
-                  Int::to_int64(
+                (Int::to_int64(
                     @lib.length(
                       @lib.filter(
                         fn(
@@ -1914,9 +1913,7 @@ fn step_31() -> Unit raise {
                         ineqs,
                       ),
                     ),
-                  ),
-                  t194,
-                )
+                  ) * t194)
               }
               let v_2 = @lib.hd(
                   @lib.sort(
@@ -2300,7 +2297,7 @@ fn step_31() -> Unit raise {
         (p_2, Positivstellensatz::Axiom_eq(n))
       },
       eq,
-      @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(eq)), 1L)),
+      @lib.range(0L, (Int::to_int64(@lib.length(eq)) - 1L)),
     )
     let les_2 = @lib.map2(
       fn(
@@ -2312,7 +2309,7 @@ fn step_31() -> Unit raise {
         (p_3, Positivstellensatz::Axiom_le(n_1))
       },
       le,
-      @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(le)), 1L)),
+      @lib.range(0L, (Int::to_int64(@lib.length(le)) - 1L)),
     )
     let lts_2 = @lib.map2(
       fn(
@@ -2324,7 +2321,7 @@ fn step_31() -> Unit raise {
         (p_4, Positivstellensatz::Axiom_lt(n_2))
       },
       lt,
-      @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(lt)), 1L)),
+      @lib.range(0L, (Int::to_int64(@lib.length(lt)) - 1L)),
     )
     linear_eqs(eqs_1, les_2, lts_2)
   }

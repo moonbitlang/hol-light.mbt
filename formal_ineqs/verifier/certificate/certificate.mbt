@@ -303,7 +303,7 @@ pub fn result_size(x1 : ResultTree) -> Int64 raise {
     ResultTree::Result_mono(_, r1) => result_size(r1)
     ResultTree::Result_glue((_, _, r1_1, r2)) => {
       let t2 = result_size(r2)
-      @lib.add63(result_size(r1_1), t2)
+      (result_size(r1_1) + t2)
     }
     ResultTree::Result_pass_mono(_) => 1L
     ResultTree::Result_pass(_) => 1L
@@ -320,7 +320,7 @@ pub fn p_result_size(x3 : PResultTree) -> Int64 raise {
     PResultTree::P_result_mono(_, _, r1) => p_result_size(r1)
     PResultTree::P_result_glue(_, _, _, r1_1, r2) => {
       let t4 = p_result_size(r2)
-      @lib.add63(p_result_size(r1_1), t4)
+      (p_result_size(r1_1) + t4)
     }
     _ => 0L
   }
@@ -417,12 +417,12 @@ pub fn result_stats(x5 : ResultTree) -> CertificateStats raise {
       ResultTree::Result_false(_) => raise Failure("False result")
       ResultTree::Result_pass((_, flag)) => {
         {
-          pass.val = @lib.add63(pass.val, 1L)
+          pass.val = (pass.val + 1L)
           ()
         }
         if flag {
           {
-            pass_raw.val = @lib.add63(pass_raw.val, 1L)
+            pass_raw.val = (pass_raw.val + 1L)
             ()
           }
         } else {
@@ -431,26 +431,26 @@ pub fn result_stats(x5 : ResultTree) -> CertificateStats raise {
       }
       ResultTree::Result_pass_mono(_) => {
         {
-          pass_mono.val = @lib.add63(pass_mono.val, 1L)
+          pass_mono.val = (pass_mono.val + 1L)
           ()
         }
       }
       ResultTree::Result_pass_ref(_) => ()
       ResultTree::Result_mono(_, r1) => {
         {
-          mono.val = @lib.add63(mono.val, 1L)
+          mono.val = (mono.val + 1L)
           ()
         }
         count(r1)
       }
       ResultTree::Result_glue((_, flag_1, r1_1, r2)) => {
         {
-          glue.val = @lib.add63(glue.val, 1L)
+          glue.val = (glue.val + 1L)
           ()
         }
         if flag_1 {
           {
-            glue_convex.val = @lib.add63(glue_convex.val, 1L)
+            glue_convex.val = (glue_convex.val + 1L)
             ()
           }
         } else {
@@ -496,7 +496,7 @@ pub fn result_p_stats(x18 : Bool, x19 : PResultTree) -> Unit raise {
     } else {
       0L
     }
-    @lib.hashtbl_replace(p_table, p, @lib.succ63(c))
+    @lib.hashtbl_replace(p_table, p, (c + 1L))
   }
   fn count(x21 : PResultTree) -> Unit raise {
     let r = x21
@@ -600,11 +600,11 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
         } else {
           ("l", "r")
         }
-        let t43 = path_1.prepend((s2, @lib.add63(j, 1L)))
-        let (p1, p2) = (path_1.prepend((s1, @lib.add63(j, 1L))), t43)
+        let t43 = path_1.prepend((s2, (j + 1L)))
+        let (p1, p2) = (path_1.prepend((s1, (j + 1L))), t43)
         let (flag1, acc1, tree1) = get_rec(p1, r1_1, acc_1)
         let (flag2, acc_p_1, tree2) = get_rec(p2, r2, acc1)
-        let n = @lib.add63(Int::to_int64(@lib.length(acc_p_1)), 1L)
+        let n = (Int::to_int64(@lib.length(acc_p_1)) + 1L)
         if flag1 {
           if flag2 {
             (true, acc_p_1, dummy_tree)
@@ -666,7 +666,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
           if mem_hash(hash_p) {
             rec_domain(find_hash(hash_p), ps, hash_p)
           } else {
-            let j_1 = @lib.sub63(j, 1L)
+            let j_1 = (j - 1L)
             let domain_p = if ((s == "l") || (s == "r")) {
               let (op_plus_plus, op_slash) = (fn(x58 : Double) -> ((Double) -> Double raise) raise {
                 fn(x59 : Double) -> Double raise {
@@ -677,8 +677,8 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
                   (x60 / x61)
                 }
               })
-              let t62 = @lib.list_nth(z_1, @lib.int63_to_int(j_1))
-              let yj = op_slash(op_plus_plus(@lib.list_nth(x_1, @lib.int63_to_int(j_1)))(t62))(2.0)
+              let t62 = @lib.list_nth(z_1, @lib.int64_to_int(j_1))
+              let yj = op_slash(op_plus_plus(@lib.list_nth(x_1, @lib.int64_to_int(j_1)))(t62))(2.0)
               let delta : (Bool) -> ((@list.List[Double]) -> @list.List[Double] raise) raise = fn(x63 : Bool) -> ((@list.List[Double]) -> @list.List[Double] raise) raise {
                 let b = x63
                 fn(x64 : @list.List[Double]) -> @list.List[Double] raise {
@@ -688,7 +688,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
                     if ((i == j_1) && b) {
                       yj
                     } else {
-                      @lib.list_nth(v, @lib.int63_to_int(i))
+                      @lib.list_nth(v, @lib.int64_to_int(i))
                     }
                   })
                 }
@@ -705,18 +705,18 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
                 (x_1, ((x54) => table_l(n, x54))(fn(x68 : Int64) -> Double raise {
                   let i_1 = x68
                   if (i_1 == j_1) {
-                    @lib.list_nth(x_1, @lib.int63_to_int(i_1))
+                    @lib.list_nth(x_1, @lib.int64_to_int(i_1))
                   } else {
-                    @lib.list_nth(z_1, @lib.int63_to_int(i_1))
+                    @lib.list_nth(z_1, @lib.int64_to_int(i_1))
                   }
                 }))
               } else {
                 (((x54) => table_l(n, x54))(fn(x69 : Int64) -> Double raise {
                   let i_2 = x69
                   if (i_2 == j_1) {
-                    @lib.list_nth(z_1, @lib.int63_to_int(i_2))
+                    @lib.list_nth(z_1, @lib.int64_to_int(i_2))
                   } else {
-                    @lib.list_nth(x_1, @lib.int63_to_int(i_2))
+                    @lib.list_nth(x_1, @lib.int64_to_int(i_2))
                   }
                 }), z_1)
               }
@@ -780,8 +780,8 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
                 } else {
                   ("l", "r")
                 }
-                let t90 = path_2.prepend((s2, @lib.add63(j_2, 1L)))
-                let (p1, p2) = (path_2.prepend((s1, @lib.add63(j_2, 1L))), t90)
+                let t90 = path_2.prepend((s2, (j_2 + 1L)))
+                let (p1, p2) = (path_2.prepend((s1, (j_2 + 1L))), t90)
                 let t1 = rec_transform(p1, r1_1)
                 let t2 = rec_transform(p2, r2)
                 ResultTree::Result_glue((j_2, convex_flag, t1, t2))
@@ -791,7 +791,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
                 let (x_p_2, z_p_2) = get_domain(path_p_1)
                 let (_, i_3) = find_domain(x_p_2)(z_p_2)
                 if (i_3 >= 0L) {
-                  ResultTree::Result_mono(@list.List([m_2]), ResultTree::Result_pass_ref(@lib.neg63(i_3)))
+                  ResultTree::Result_mono(@list.List([m_2]), ResultTree::Result_pass_ref((-(i_3))))
                 } else {
                   r_2
                 }
@@ -826,7 +826,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
 ///|
 fn[TB] table_l(n : Int64, x54 : (Int64) -> TB raise) -> @list.List[TB] raise {
   let f = x54
-  @lib.map(f, @lib.range(0L, @lib.sub63(n, 1L)))
+  @lib.map(f, @lib.range(0L, (n - 1L)))
 }
 
 ///|

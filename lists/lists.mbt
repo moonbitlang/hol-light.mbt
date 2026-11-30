@@ -4551,9 +4551,9 @@ fn step_140() -> Unit raise {
           let b = x364
           let f_1 = x365
           if b {
-            @lib.add63(1L, @lib.mul63(2L, f_1))
+            (1L + (2L * f_1))
           } else {
-            @lib.mul63(2L, f_1)
+            (2L * f_1)
           }
         },
         @lib.map(bool_of_term, @lib.rev(tms)),
@@ -4564,7 +4564,7 @@ fn step_140() -> Unit raise {
   let char_of_term : (@kernel.Term) -> Char raise = fn(
     x367 : @kernel.Term,
   ) -> Char raise {
-    (fn(x366 : Int64) -> Char raise { @lib.char_chr(@lib.int63_to_int(x366)) })(
+    (fn(x366 : Int64) -> Char raise { @lib.char_chr(@lib.int64_to_int(x366)) })(
       code_of_term(x367),
     )
   }
@@ -4613,7 +4613,7 @@ fn step_140() -> Unit raise {
     let lis = @lib.map(
       fn(x374 : Int64) -> @kernel.Term raise {
         let i = x374
-        mk_bool(@lib.mod63(@lib.div63(c, @lib.lsl63(1L, i)), 2L) == 1L)
+        mk_bool(@lib.mod_int64(@lib.div_int64(c, (1L << Int64::to_int(i))), 2L) == 1L)
       },
       @lib.range(0L, 7L),
     )
@@ -4632,7 +4632,7 @@ fn step_140() -> Unit raise {
     x377 : Int64,
   ) -> @kernel.Term raise {
     let c_1 = x377
-    @lib.array_get(codes, @lib.int63_to_int(c_1))
+    @lib.array_get(codes, @lib.int64_to_int(c_1))
   }
   let mk_char : (Char) -> @kernel.Term raise = fn(
     x379 : Char,
@@ -4651,10 +4651,10 @@ fn step_140() -> Unit raise {
       fn(x381 : Int64) -> Int64 raise {
         let i_1 = x381
         Int::to_int64(
-          Char::to_int(@lib.ocaml_string_get(s, @lib.int63_to_int(i_1))),
+          Char::to_int(@lib.ocaml_string_get(s, @lib.int64_to_int(i_1))),
         )
       },
-      @lib.range(0L, @lib.sub63(Int::to_int64(@lib.string_length(s)), 1L)),
+      @lib.range(0L, (Int::to_int64(@lib.string_length(s)) - 1L)),
     )
     let t382 = @term_syntax.parse_type("Char")
     mk_list(@lib.map(mk_code_1, ns), t382)
@@ -4781,7 +4781,7 @@ fn step_140() -> Unit raise {
           let t419 = bool_of_term(b2)
           (n_1, @lib.rev(prefix), t419, a_1, b_3)
         } else {
-          findneq(@lib.add63(n_1, 1L), prefix.prepend(b1), a_1, b_3)
+          findneq((n_1 + 1L), prefix.prepend(b1), a_1, b_3)
         }
       (_, _) => @lib.failure()
     }
@@ -4795,11 +4795,11 @@ fn step_140() -> Unit raise {
       let (_, a_2) = @basics.strip_comb(c1)
       let (_, b_4) = @basics.strip_comb(c2)
       let (n_2, p, b_5, s1, s2) = findneq(0L, @list.List([]), a_2, b_4)
-      let ss1 = @lib.funpow(@lib.int63_to_int(n_2), @lib.tl, bvars)
-      let ss2 = @lib.funpow(@lib.int63_to_int(n_2), @lib.tl, cvars)
+      let ss1 = @lib.funpow(@lib.int64_to_int(n_2), @lib.tl, bvars)
+      let ss2 = @lib.funpow(@lib.int64_to_int(n_2), @lib.tl, cvars)
       let pp = prefix_l(n_2, avars)
       let pth = if b_5 { ascii_neqs_ft } else { ascii_neqs_tf }
-      let t424 = @lib.el(@lib.int63_to_int(n_2), pth)
+      let t424 = @lib.el(@lib.int64_to_int(n_2), pth)
       let t422 = @lib.zip(s2, ss2)
       let t423 = @lib.zip(s1, ss1).concat(t422)
       @kernel.inst_rule(@lib.zip(p, pp).concat(t423), t424)
@@ -4975,7 +4975,7 @@ fn[TA] prefix_l(x413 : Int64, x414 : @list.List[TA]) -> @list.List[TA] raise {
     @list.List([])
   } else {
     match l {
-      More(h, tail=t_2) => prefix_l(@lib.sub63(n, 1L), t_2).prepend(h)
+      More(h, tail=t_2) => prefix_l((n - 1L), t_2).prepend(h)
       _ => l
     }
   }

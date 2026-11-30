@@ -227,7 +227,7 @@ fn step_3() -> Unit raise {
       let n1 = @lib.itlist(fn(x34 : Int64, x35 : Int64) -> Int64 raise {
         let s36 = (fn(x32 : Int64) -> ((Int64) -> Int64 raise) raise {
           fn(x33 : Int64) -> Int64 raise {
-            @lib.add63(x32, x33)
+            (x32 + x33)
           }
         })(x34)
         s36(x35)
@@ -235,7 +235,7 @@ fn step_3() -> Unit raise {
       let n2 = @lib.itlist(fn(x39 : Int64, x40 : Int64) -> Int64 raise {
         let s41 = (fn(x37 : Int64) -> ((Int64) -> Int64 raise) raise {
           fn(x38 : Int64) -> Int64 raise {
-            @lib.add63(x37, x38)
+            (x37 + x38)
           }
         })(x39)
         s41(x40)
@@ -343,7 +343,7 @@ pub fn grob_mmul(x52 : (@num.Num, @list.List[Int64]), x53 : (@num.Num, @list.Lis
   let t59 = @lib.map2(fn(x56 : Int64, x57 : Int64) -> Int64 raise {
     let s58 = (fn(x54 : Int64) -> ((Int64) -> Int64 raise) raise {
       fn(x55 : Int64) -> Int64 raise {
-        @lib.add63(x54, x55)
+        (x54 + x55)
       }
     })(x56)
     s58(x57)
@@ -389,7 +389,7 @@ pub fn[TA] grob_pow(x66 : @list.List[TA], x67 : @list.List[(@num.Num, @list.List
       }, vars)
       @list.List([(@num.num_of_int64(1L), t70)])
     } else {
-      grob_mul(l, grob_pow(vars, l, @lib.sub63(n, 1L)))
+      grob_mul(l, grob_pow(vars, l, (n - 1L)))
     }
   }
 }
@@ -405,7 +405,7 @@ pub fn mdiv(x71 : (@num.Num, @list.List[Int64]), x72 : (@num.Num, @list.List[Int
     if (n1 < n2) {
       raise Failure("mdiv")
     } else {
-      @lib.sub63(n1, n2)
+      (n1 - n2)
     }
   }, m1, m2)
   (@num.div_num(c1, c2), t75)
@@ -677,7 +677,7 @@ pub fn groebner(x146 : @list.List[@list.List[(@num.Num, @list.List[Int64])]]) ->
     let p = x147
     let n = x148
     (p, History::Start(n))
-  }, pols, @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(pols)), 1L)))
+  }, pols, @lib.range(0L, (Int::to_int64(@lib.length(pols)) - 1L)))
   let phists = @lib.filter(fn(x149 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> Bool raise {
     let (p_1, _) = x149
     !@list.List::is_empty(p_1)
@@ -685,7 +685,7 @@ pub fn groebner(x146 : @list.List[@list.List[(@num.Num, @list.List[Int64])]]) ->
   let bas0 = @lib.map(fn(x150 : (@list.List[(@num.Num, @list.List[Int64])], History)) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise {
     monic(x150.0, x150.1)
   }, phists)
-  let t153 = @lib.sub63(@lib.mul63(2L, Int::to_int64(@lib.length(bas0))), 1L)
+  let t153 = ((2L * Int::to_int64(@lib.length(bas0))) - 1L)
   let bas = @lib.map2(fn(x151 : (@list.List[(@num.Num, @list.List[Int64])], History), x152 : Int64) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise {
     let (p_2, h) = x151
     let n_1 = x152
@@ -1139,7 +1139,7 @@ pub fn involved(x238 : @list.List[@list.List[Int64]], x239 : @list.List[Int64], 
       if @lib.mem(h, sofar) {
         involved(deps, sofar, hs)
       } else {
-        involved(deps, sofar.prepend(h), @lib.el(@lib.int63_to_int(h), deps).concat(hs))
+        involved(deps, sofar.prepend(h), @lib.el(@lib.int64_to_int(h), deps).concat(hs))
       }
     }
   }
@@ -1174,7 +1174,7 @@ fn step_11() -> Unit raise {
           }, p)
           let ths = @lib.map(fn(x249 : (Int64, @kernel.Term)) -> @kernel.Thm raise {
             let (n_1, m) = x249
-            let t250 = @lib.el(@lib.int63_to_int(n_1), cjs)
+            let t250 = @lib.el(@lib.int64_to_int(n_1), cjs)
             @equal.ap_term(@kernel.mk_comb(mul_tm, m), t250)
           }, holis)
           let t254 = @lib.end_itlist(fn(x251 : @kernel.Thm, x252 : @kernel.Thm) -> @kernel.Thm raise {
@@ -1212,7 +1212,7 @@ fn step_11() -> Unit raise {
       } else {
         @list.List([])
       }
-    }, prfs_1, @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(prfs_1)), 1L)))
+    }, prfs_1, @lib.range(0L, (Int::to_int64(@lib.length(prfs_1)) - 1L)))
     let ppr = resolve_proof(vars_1, prf)
     let ths_1 = @bool.conjuncts_rule(@kernel.assume_rule(tm))
     let th_1 = @lib.last(holify_lincombs(vars_1, ths_1, @lib.chop_list(@lib.length(ths_1), pprfs.concat(@list.List([ppr]))).1))

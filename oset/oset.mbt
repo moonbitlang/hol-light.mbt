@@ -95,9 +95,9 @@ pub fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] raise {
     v,
     r,
     if hl >= hr {
-      @lib.add63(hl, 1L)
+      (hl + 1L)
     } else {
-      @lib.add63(hr, 1L)
+      (hr + 1L)
     },
   )
 }
@@ -116,7 +116,7 @@ pub fn[TA] bal(x5 : T[TA], x6 : TA, x7 : T[TA]) -> T[TA] raise {
     T::Empty => 0L
     T::Node(_, _, _, h_1) => h_1
   }
-  if hl > @lib.add63(hr, 2L) {
+  if hl > (hr + 2L) {
     match l {
       T::Empty => raise @num.InvalidArgument("Set.bal")
       T::Node(ll, lv, lr, _) => {
@@ -134,7 +134,7 @@ pub fn[TA] bal(x5 : T[TA], x6 : TA, x7 : T[TA]) -> T[TA] raise {
         }
       }
     }
-  } else if hr > @lib.add63(hl, 2L) {
+  } else if hr > (hl + 2L) {
     match r {
       T::Empty => raise @num.InvalidArgument("Set.bal")
       T::Node(rl, rv, rr, _) => {
@@ -158,9 +158,9 @@ pub fn[TA] bal(x5 : T[TA], x6 : TA, x7 : T[TA]) -> T[TA] raise {
       v,
       r,
       if hl >= hr {
-        @lib.add63(hl, 1L)
+        (hl + 1L)
       } else {
-        @lib.add63(hr, 1L)
+        (hr + 1L)
       },
     )
   }
@@ -237,9 +237,9 @@ pub fn[TA] join(x20 : T[TA], x21 : TA, x22 : T[TA]) -> T[TA] raise {
     (T::Empty, _) => add_min_element(v, r)
     (_, T::Empty) => add_max_element(v, l)
     (T::Node(ll, lv, lr, lh), T::Node(rl, rv, rr, rh)) =>
-      if lh > @lib.add63(rh, 2L) {
+      if lh > (rh + 2L) {
         bal(ll, lv, join(lr, v, r))
-      } else if rh > @lib.add63(lh, 2L) {
+      } else if rh > (lh + 2L) {
         bal(join(l, v, rl), rv, rr)
       } else {
         create(l, v, r)
@@ -842,7 +842,7 @@ pub fn[TA] cardinal(x99 : T[TA]) -> Int64 raise {
     T::Empty => 0L
     T::Node(l, _, r, _) => {
       let t100 = cardinal(r)
-      @lib.add63(@lib.add63(cardinal(l), 1L), t100)
+      ((cardinal(l) + 1L) + t100)
     }
   }
 }

@@ -5392,7 +5392,7 @@ fn step_121() -> Unit raise {
     if n_3 == 0L {
       @kernel.refl(tm_7)
     } else {
-      let t437 = @lib.sub63(n_3, 1L)
+      let t437 = (n_3 - 1L)
       @equal.thenc(@simp.rewr_conv(group_add_assoc()), (x438 : @kernel.Term) => {
         group_reassoc_conv(t437, x438)
       })(tm_7)
@@ -5407,7 +5407,7 @@ fn step_121() -> Unit raise {
     } else {
       let t445 = @equal.land_conv(group_norm_conv)
       let t444 = @simp.rewr_conv(group_add_eq_id())
-      let t442 = @lib.sub63(n_4, 1L)
+      let t442 = (n_4 - 1L)
       @equal.thenc(
         @equal.thenc(
           @equal.land_conv((x443 : @kernel.Term) => {
@@ -5615,10 +5615,10 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] find_rot_l(
   @lib.find(
     fn(x434 : Int64) -> Bool raise {
       let n_2 = x434
-      let (l1, l2) = @lib.chop_list(@lib.int63_to_int(n_2), l_1)
+      let (l1, l2) = @lib.chop_list(@lib.int64_to_int(n_2), l_1)
       l2.concat(l1) == l_p
     },
-    @lib.range(0L, @lib.sub63(Int::to_int64(@lib.length(l_1)), 1L)),
+    @lib.range(0L, (Int::to_int64(@lib.length(l_1)) - 1L)),
   )
 }
 

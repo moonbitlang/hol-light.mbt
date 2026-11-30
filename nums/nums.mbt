@@ -2025,7 +2025,7 @@ fn step_24() -> Unit raise {
     if @num.eq_num(n, num_0) {
       stripzeros(l_1)
     } else {
-      let h = @num.int63_of_num(@num.mod_num(n, pow24))
+      let h = @num.int64_of_num(@num.mod_num(n, pow24))
       let t190 = @num.quo_num(n, pow24)
       let t167 = l_1.prepend((h & 1L) != 0L)
       let t168 = t167.prepend((h & 2L) != 0L)
@@ -2106,7 +2106,7 @@ pub fn mk_small_numeral(x195 : Int64) -> @kernel.Term raise {
 /// `dest_small_numeral`
 pub fn dest_small_numeral(x196 : @kernel.Term) -> Int64 raise {
   let t = x196
-  @num.int63_of_num(@basics.dest_numeral(t))
+  @num.int64_of_num(@basics.dest_numeral(t))
 }
 
 ///|

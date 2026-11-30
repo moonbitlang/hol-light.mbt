@@ -939,19 +939,19 @@ fn step_15() -> Unit raise {
       } else {
         let k = @num.num_of_int64(k0)
         let p = @num.num_of_int64(p0)
-        let n = @num.int63_of_num(@num.ceiling_num(@num.div_num(@num.add_num(p, k), k)))
-        let ns = if (@lib.mod63(n, 2L) == 0L) {
-          @lib.range(0L, @lib.sub63(n, 1L))
+        let n = @num.int64_of_num(@num.ceiling_num(@num.div_num(@num.add_num(p, k), k)))
+        let ns = if (@lib.mod_int64(n, 2L) == 0L) {
+          @lib.range(0L, (n - 1L))
         } else {
-          @lib.range(0L, @lib.sub63(n, 2L))
+          @lib.range(0L, (n - 2L))
         }
         @lib.map(fn(x509 : Int64) -> @num.Num raise {
           let m = x509
-          if (@lib.mod63(m, 2L) == 0L) {
+          if (@lib.mod_int64(m, 2L) == 0L) {
             num_0
           } else {
             let t512 = @num.div_num(num_1, @num.num_of_int64(m))
-            (if (@lib.mod63(@lib.sub63(m, 1L), 4L) == 0L) {
+            (if (@lib.mod_int64((m - 1L), 4L) == 0L) {
               fn(x510 : @num.Num) -> @num.Num raise {
                 x510
               }
@@ -1567,7 +1567,7 @@ fn step_37() -> Unit raise {
       if @num.eq_num(r, num_0) {
         num_0
       } else {
-        let k = @num.int63_of_num(@num.minus_num(log_2(@num.abs_num(r))))
+        let k = @num.int64_of_num(@num.minus_num(log_2(@num.abs_num(r))))
         if (k < 1L) {
           raise Failure("atn_approx_conv: argument too big")
         } else {
@@ -1589,7 +1589,7 @@ fn step_37() -> Unit raise {
         if @num.eq_num(r_1, num_0) {
           @bool.spec(@nums.mk_small_numeral(p_1), pth)
         } else {
-          let k_1 = @num.int63_of_num(@num.minus_num(log_2(@num.abs_num(r_1))))
+          let k_1 = @num.int64_of_num(@num.minus_num(log_2(@num.abs_num(r_1))))
           if (k_1 < 1L) {
             raise Failure("ATN_APPROX_CONV: argument too big")
           } else {
@@ -1722,8 +1722,8 @@ fn step_38() -> Unit raise {
   let pth = @tactics.prove(@term_syntax.parse_term("(q1 : Num) == (p : Num) + 5 && (q2 : Num) == p + 6 && abs(atn(real_of_num(1) / real_of_num(8)) - (a1 : Real)) <= inv(pow(real_of_num(2), q1)) && abs(atn(real_of_num(1) / real_of_num(57)) - (a2 : Real)) <= inv(pow(real_of_num(2), q2)) && abs(atn(real_of_num(1) / real_of_num(239)) - (a3 : Real)) <= inv(pow(real_of_num(2), q2)) → abs(pi - (real_of_num(24) * a1 + (real_of_num(8) * a2 + real_of_num(4) * a3))) <= inv(pow(real_of_num(2), p))"), t692)
   let pi_approx_rule : (Int64) -> @num.Num raise = fn(x693 : Int64) -> @num.Num raise {
     let p = x693
-    let q1 = @lib.add63(p, 5L)
-    let q2 = @lib.add63(p, 6L)
+    let q1 = (p + 5L)
+    let q2 = (p + 6L)
     let a1 = atn_approx_conv(q1)(const_1_8)
     let a2 = atn_approx_conv(q2)(const_1_57)
     let a3 = atn_approx_conv(q2)(const_1_239)
@@ -1733,8 +1733,8 @@ fn step_38() -> Unit raise {
   }
   let pi_approx_rule_1 : (Int64) -> @kernel.Thm raise = fn(x696 : Int64) -> @kernel.Thm raise {
     let p_1 = x696
-    let q1_1 = @lib.add63(p_1, 5L)
-    let q2_1 = @lib.add63(p_1, 6L)
+    let q1_1 = (p_1 + 5L)
+    let q2_1 = (p_1 + 6L)
     let th1 = atn_approx_conv_v1(q1_1)(tm_1_8)
     let th2 = atn_approx_conv_v1(q2_1)(tm_1_57)
     let th3 = atn_approx_conv_v1(q2_1)(tm_1_239)
@@ -1793,14 +1793,14 @@ fn step_39() -> Unit raise {
   let pi_approx_binary_rule : (Int64) -> @num.Num raise = fn(x714 : Int64) -> @num.Num raise {
     let p = x714
     let ppow = @num.power_num(num_2, @num.num_of_int64(p))
-    let r = pi_approx_rule(@lib.add63(p, 1L))
+    let r = pi_approx_rule((p + 1L))
     let a = @num.round_num(@num.mult_num(ppow, r))
     @num.div_num(a, ppow)
   }
   let pi_approx_binary_rule_1 : (Int64) -> @kernel.Thm raise = fn(x715 : Int64) -> @kernel.Thm raise {
     let p_1 = x715
     let ppow_1 = @num.power_num(num_2, @num.num_of_int64(p_1))
-    let th1 = pi_approx_rule_v1(@lib.add63(p_1, 1L))
+    let th1 = pi_approx_rule_v1((p_1 + 1L))
     let th2 = @equal.conv_rule(@lib.funpow(3, fn(x716 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       let s717 = @equal.rand_conv(x716)
       fn(x718 : @kernel.Term) -> @kernel.Thm raise {
@@ -1849,12 +1849,12 @@ fn step_40() -> Unit raise {
     if @num.lt_num(x_p, num_0) {
       let t734 = @num.abs_num(x)
       if @num.lt_num(@num.abs_num(x_p), t734) {
-        (x_p, @lib.add63(n, 1L))
+        (x_p, (n + 1L))
       } else {
         (x, n)
       }
     } else {
-      homein(@lib.add63(n, 1L), x_p)
+      homein((n + 1L), x_p)
     }
   }
   let home_in : (@num.Num) -> (@num.Num, Int64) raise = (x735 : @num.Num) => homein(0L, x735)

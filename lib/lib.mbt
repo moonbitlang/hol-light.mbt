@@ -1049,9 +1049,8 @@ pub fn explode(s : String) -> @list.List[String] {
 
 ///|
 pub fn gcd(x : Int64, y : Int64) -> Int64 {
-  // OCaml ints: `abs min_int` is `min_int`
-  let mut a = abs63(x)
-  let mut b = abs63(y)
+  let mut a = x.abs()
+  let mut b = y.abs()
   if a < b {
     let t = a
     a = b
@@ -1270,12 +1269,9 @@ pub(all) suberror MatchFailure {
 pub extend MatchFailure with @debug.Debug::{to_repr}
 
 ///|
-/// OCaml's `int_of_string`: OCaml 4.14's `parse_intnat` for 63-bit ints
-/// (a sign, then decimal digits or a `0x`/`0o`/`0b`/`0u` prefix, `_` allowed
-/// after the first digit; prefixed numbers are unsigned and wrap), with the
-/// result then required to fit in an `Int`. Fails with `int_of_string`.
+/// Parse an integer string into a 32-bit `Int32`. Fails with `int_of_string`.
 pub fn int_of_string(s : String) -> Int32 raise {
-  let v = int63_of_string(s)
+  let v = int64_of_string(s)
   if v > 2147483647L || v < -2147483648L {
     raise Failure("int_of_string")
   }
@@ -1283,8 +1279,9 @@ pub fn int_of_string(s : String) -> Int32 raise {
 }
 
 ///|
-/// OCaml's `int_of_string` (an OCaml int: 63 bits).
-pub fn int63_of_string(s : String) -> Int64 raise {
+/// Parse an integer string (decimal or `0x`/`0o`/`0b`/`0u` prefix, `_` allowed
+/// after the first digit) into an `Int64`. Fails with `int_of_string`.
+pub fn int64_of_string(s : String) -> Int64 raise {
   let fail = () => raise Failure("int_of_string")
   let s : Array[Char] = s.to_array()
   let n = s.length()
@@ -1366,19 +1363,61 @@ pub fn int63_of_string(s : String) -> Int64 raise {
   if i != n {
     fail()
   }
-  let limit : UInt64 = 1UL << 62
+  let limit : UInt64 = 1UL << 63
   if signed {
     if (sign >= 0 && res >= limit) || (sign < 0 && res > limit) {
       fail()
     }
-  } else if res >= 1UL << 63 {
-    fail()
   }
   if sign < 0 {
     res = 0UL - res
   }
-  // an OCaml int keeps the low 63 bits
-  (res << 1).reinterpret_as_int64() >> 1
+  res.reinterpret_as_int64()
+}
+
+///|
+/// Truncating `Int64` division, raising `DivisionByZero` on 0.
+pub fn div_int64(a : Int64, b : Int64) -> Int64 raise @num.DivisionByZero {
+  if b == 0L {
+    raise @num.DivisionByZero
+  }
+  if a == -0x8000000000000000L && b == -1L {
+    a
+  } else {
+    a / b
+  }
+}
+
+///|
+/// Truncating `Int64` remainder, raising `DivisionByZero` on 0.
+pub fn mod_int64(a : Int64, b : Int64) -> Int64 raise @num.DivisionByZero {
+  if b == 0L {
+    raise @num.DivisionByZero
+  }
+  if a == -0x8000000000000000L && b == -1L {
+    0L
+  } else {
+    a % b
+  }
+}
+
+///|
+/// Logical right shift on `Int64`.
+pub fn lsr_int64(a : Int64, k : Int64) -> Int64 {
+  (a.reinterpret_as_uint64() >> k.to_int()).reinterpret_as_int64()
+}
+
+///|
+/// Narrow an `Int64` to a 32-bit `Int32` (an index, size, or comparison
+/// result), saturating outside the 32-bit range so signs and order are kept.
+pub fn int64_to_int(a : Int64) -> Int32 {
+  if a < -2147483648L {
+    -2147483648
+  } else if a > 2147483647L {
+    2147483647
+  } else {
+    a.to_int()
+  }
 }
 
 ///|
