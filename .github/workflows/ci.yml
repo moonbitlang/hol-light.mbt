@@ -46,7 +46,7 @@ jobs:
       # toolchain (no linking, so it is cheap): the tiers below only build
       # the core, and the rest is otherwise compiled only by full.yml
       - name: Check every package
-        run: moon check -j 4
+        run: moon check --deny-warn -j 4
 
       - name: Core tier
         run: |

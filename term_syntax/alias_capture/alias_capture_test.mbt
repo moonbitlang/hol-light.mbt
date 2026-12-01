@@ -3,6 +3,8 @@
 
 ///|
 test "naming a binder back avoids capture by a generated binder" {
+  // Load the core theories so the paired lambda can elaborate to GABS.
+  ignore(@define.define_)
   @kernel.new_constant("f", @kernel.mk_type("bool", @list.List([])))
   // the outer binder is named like the constant f, so it is elaborated
   // under an alias; the paired lambda's generated binder (GABS's f) was

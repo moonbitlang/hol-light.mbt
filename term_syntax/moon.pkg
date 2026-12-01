@@ -11,6 +11,5 @@ import {
 }
 
 import {
-  "bobzhang/hol_light/lists",
   "bobzhang/hol_light/define",
 } for "test"

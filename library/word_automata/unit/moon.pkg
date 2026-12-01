@@ -3,4 +3,4 @@ import {
   "bobzhang/hol_light/basics",
   "bobzhang/hol_light/term_syntax",
   "bobzhang/hol_light/library/word_automata",
-}
+} for "test"
