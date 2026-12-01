@@ -35,7 +35,7 @@ test "Boyer_Moore/terms_and_clauses matches Boyer_Moore/terms_and_clauses.ml" {
   log.attempt("COND_OR", () => sthm(@terms_and_clauses.cond_or()))
   log.attempt("NOT_EQ_F", () => sthm(@terms_and_clauses.not_eq_f()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

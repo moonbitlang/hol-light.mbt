@@ -14210,7 +14210,7 @@ fn step_143() -> Unit raise {
     @list.List([@int.arith_rule(@term_syntax.parse_term("((m : Num) + 1 < SUC((n : Num))) == (m < n)"))]),
   )
   let t1458 = @tactics.pop_assum_list(fn(
-    x1457 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

@@ -54,7 +54,7 @@ test "Jordan/tactics_ext2 matches Jordan/tactics_ext2.ml" {
     sthm(@tactics_ext2.drop_ant_tac_example())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

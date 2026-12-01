@@ -62,7 +62,7 @@ test "Formal_ineqs/trig/poly matches Formal_ineqs/trig/poly.ml" {
     sthm(@poly.alt_sum_eq_poly_f_odd())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

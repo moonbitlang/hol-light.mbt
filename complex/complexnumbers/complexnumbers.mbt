@@ -2143,7 +2143,7 @@ fn step_133() -> Unit raise {
   complex_rat_pow_conv_c.set(fn(x147 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x147
     let (lop, r) = @kernel.dest_comb(tm)
-    let (op, bod) = @kernel.dest_comb(lop)
+    let (_, bod) = @kernel.dest_comb(lop)
     let th1 = @kernel.inst_rule(@list.List([(@kernel.rand(bod), x_tm), (r, n_tm)]), pth)
     let (tm1, tm2) = @kernel.dest_comb(@kernel.concl(th1))
     if (@kernel.rand(tm1) != tm) {
@@ -2413,7 +2413,7 @@ pub fn complex_ideal_cofactors(x : @list.List[@kernel.Term]) -> ((@kernel.Term) 
 ///|
 /// COMPLEX_RING, complex_ideal_cofactors
 fn step_141() -> Unit raise {
-  let ring_pow_tm = @term_syntax.parse_term("complex_pow")
+  let _ = @term_syntax.parse_term("complex_pow")
   let t162 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_entire(), simple_complex_arith(@term_syntax.parse_term("(complex_add(complex_mul((w : Complex), (y : Complex)), complex_mul((x : Complex), (z : Complex))) == complex_add(complex_mul(w, z), complex_mul(x, y))) == (complex_mul(complex_sub(w, x), complex_sub(y, z)) == Cx(real_of_num(0)))"))])), simple_complex_arith_tac)
   let complex_integral = @tactics.prove(@term_syntax.parse_term("(∀ x : Complex, complex_mul(Cx(real_of_num(0)), x) == Cx(real_of_num(0))) && (∀ x : Complex, ∀ y : Complex, ∀ z : Complex, (complex_add(x, y) == complex_add(x, z)) == (y == z)) && (∀ w : Complex, ∀ x : Complex, ∀ y : Complex, ∀ z : Complex, (complex_add(complex_mul(w, y), complex_mul(x, z)) == complex_add(complex_mul(w, z), complex_mul(x, y))) == (w == x || y == z))"), t162)
   let t171 = @meson.meson_tac(@list.List([complex_mul_rinv(), complex_mul_lzero(), simple_complex_arith(@term_syntax.parse_term("!(Cx(real_of_num(1)) == Cx(real_of_num(0)))"))]))
@@ -2608,7 +2608,7 @@ fn step_147() -> Unit raise {
     let th1_1 = setup_conv(tm_p)
     let ths = @lib.map(complex_ring, @basics.conjuncts(@kernel.rand(@kernel.concl(th1_1))))
     let t225 = @lib.end_itlist(@bool.conj, ths)
-    let th2_1 = @kernel.eq_mp(@equal.sym(th1_1), t225)
+    let _ = @kernel.eq_mp(@equal.sym(th1_1), t225)
     let t226 = @lib.end_itlist(@bool.conj, ths)
     @bool.mp(@kernel.eq_mp(@equal.sym(th1_1), t226), dth)
   }

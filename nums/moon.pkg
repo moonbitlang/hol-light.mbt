@@ -23,6 +23,6 @@ import {
   "bobzhang/hol_light/printer",
 } for "test"
 
-warnings = "-unused_value-unused_trait_bound-unused_error_type"
+warnings = "-unused_trait_bound-unused_error_type"
 
 formatter(ignore: [ "nums.mbt" ])

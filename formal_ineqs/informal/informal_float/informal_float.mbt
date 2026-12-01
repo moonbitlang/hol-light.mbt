@@ -465,7 +465,7 @@ pub fn[TA, TB, TC] abs_float(x60 : TC, x61 : TA, x62 : TB) -> ((Bool, TA, TB)) r
 ///|
 /// `lt0_float`
 pub fn[TA] lt0_float(x63 : Bool, x64 : @informal_nat.Nat, x65 : TA) -> Bool raise {
-  let (s, n, e) = (x63, x64, x65)
+  let (s, n, _) = (x63, x64, x65)
   if !s {
     false
   } else {
@@ -476,7 +476,7 @@ pub fn[TA] lt0_float(x63 : Bool, x64 : @informal_nat.Nat, x65 : TA) -> Bool rais
 ///|
 /// `gt0_float`
 pub fn[TA] gt0_float(x66 : Bool, x67 : @informal_nat.Nat, x68 : TA) -> Bool raise {
-  let (s, n, e) = (x66, x67, x68)
+  let (s, n, _) = (x66, x67, x68)
   if s {
     false
   } else {
@@ -487,7 +487,7 @@ pub fn[TA] gt0_float(x66 : Bool, x67 : @informal_nat.Nat, x68 : TA) -> Bool rais
 ///|
 /// `le0_float`
 pub fn[TA] le0_float(x69 : Bool, x70 : @informal_nat.Nat, x71 : TA) -> Bool raise {
-  let (s, n, e) = (x69, x70, x71)
+  let (s, n, _) = (x69, x70, x71)
   if s {
     true
   } else {
@@ -498,7 +498,7 @@ pub fn[TA] le0_float(x69 : Bool, x70 : @informal_nat.Nat, x71 : TA) -> Bool rais
 ///|
 /// `ge0_float`
 pub fn[TA] ge0_float(x72 : Bool, x73 : @informal_nat.Nat, x74 : TA) -> Bool raise {
-  let (s, n, e) = (x72, x73, x74)
+  let (s, n, _) = (x72, x73, x74)
   if s {
     @informal_nat.eq0_nat(n)
   } else {

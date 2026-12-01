@@ -18,13 +18,13 @@ pub fn mk_float_interval_decimal(x1 : Int64, x2 : @kernel.Term) -> @informal_int
 fn step_1() -> Unit raise {
   let table = @lib.hashtbl_create(10)
   @lib.hashtbl_add(table, "real_neg", fn(x5 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
-    let pp = x5
+    let _ = x5
     fn(x7 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval raise {
       @informal_interval.neg_interval(x7.0, x7.1)
     }
   })
   @lib.hashtbl_add(table, "real_abs", fn(x8 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
-    let pp_1 = x8
+    let _ = x8
     fn(x10 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval raise {
       @informal_interval.abs_interval(x10.0, x10.1)
     }
@@ -558,9 +558,9 @@ pub fn find_and_replace_all(x77 : @list.List[IntervalFun], x78 : @list.List[Inte
       (f, (0L, f_list_1))
     } else {
       let (expr_1, (c, fs_1)) = match f {
-        IntervalFun::Int_pow(k, f1) => find_and_replace(f1, i, f_list_1)
-        IntervalFun::Int_unary(op, f1_1) => find_and_replace(f1_1, i, f_list_1)
-        IntervalFun::Int_binary(op_1, f1_2, f2) => {
+        IntervalFun::Int_pow(_, f1) => find_and_replace(f1, i, f_list_1)
+        IntervalFun::Int_unary(_, f1_1) => find_and_replace(f1_1, i, f_list_1)
+        IntervalFun::Int_binary(_, f1_2, f2) => {
           let (expr, (c1, fs)) = find_and_replace(f1_2, i, f_list_1)
           if (c1 > 1L) {
             (expr, (c1, fs))
@@ -594,7 +594,7 @@ pub fn find_and_replace_all(x77 : @list.List[IntervalFun], x78 : @list.List[Inte
     let f_acc = x86
     match f_list_2 {
       Empty => (f_acc, ref_acc)
-      More(f_1, tail=fs_3) => {
+      More(_, tail=_) => {
         let (fs_p_1, acc_p) = iterate(f_list_2, ref_acc)
         let t87 = f_acc.concat(@list.List([@lib.hd(fs_p_1)]))
         iterate_all(@lib.tl(fs_p_1), acc_p, t87)

@@ -146,12 +146,7 @@ fn step_2() -> Unit raise {
     let fname = x30
     fn(x31 : @list.List[@list.List[Int64]]) -> Unit raise {
       let cls = x31
-      let fd = try {
-        @lib.open_out(fname)
-      } catch {
-        @lib.SysError(_) => raise Failure(("write_dimacs: can't open " + fname))
-        e => raise e
-      }
+      let fd = @lib.open_out(fname)
       let n = @lib.rev_itlist((x37 : @list.List[Int64], x38 : Int64) => @lib.rev_itlist(fn(x35 : Int64, x36 : Int64) -> Int64 raise {
         (fn(x32 : Int64) -> ((Int64) -> Int64 raise) raise {
           fn(x33 : Int64) -> Int64 raise {
@@ -165,7 +160,7 @@ fn step_2() -> Unit raise {
           Int64::abs(x34)
         })(x35))(x36)
       }, x37, x38), cls, 0L)
-      let m = @lib.rev_itlist(fn(x39 : @list.List[Int64], x40 : Int64) -> Int64 raise {
+      let m = @lib.rev_itlist(fn(_ : @list.List[Int64], x40 : Int64) -> Int64 raise {
         let n_1 = x40
         (n_1 + 1L)
       }, cls, 0L)
@@ -317,12 +312,7 @@ pub fn dimacs_of_hol(x62 : String, x63 : @kernel.Term) -> Unit raise {
       (Int64::to_string(cnf_of_literal(t_1)) + t71)
     }, @basics.disjuncts(cl), "0\n")
   }
-  let fd = try {
-    @lib.open_out(fname)
-  } catch {
-    @lib.SysError(_) => raise Failure(("dimacs_of_hol: can't open " + fname))
-    e => raise e
-  }
+  let fd = @lib.open_out(fname)
   let t72 = (" " + (Int64::to_string(m) + "\n"))
   @lib.output_string(fd, ("p cnf " + (Int64::to_string(n) + t72)))
   @lib.do_list(fn(x74 : @kernel.Term) -> Unit raise {

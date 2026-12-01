@@ -49,7 +49,6 @@ test "Formal_ineqs/trig/exp_log matches Formal_ineqs/trig/exp_log.ml" {
     sthm(@exp_log.log_reduce_neg_pow())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

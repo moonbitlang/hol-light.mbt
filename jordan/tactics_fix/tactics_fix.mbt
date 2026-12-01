@@ -109,7 +109,7 @@ fn step_3() -> Unit raise {
   let prime180 = 1069L
   let prime190 = 1151L
   let prime1200 = 9733L
-  let hashl = (x10 : @list.List[@kernel.HolType]) => hashl_l(prime190, prime1200, prime150, prime160, prime180, x10)
+  let _ = (x10 : @list.List[@kernel.HolType]) => hashl_l(prime190, prime1200, prime150, prime160, prime180, x10)
   let hasht = (x12 : @kernel.HolType) => hasht_l(prime190, prime1200, prime150, prime160, prime180, x12)
   hash_of_type_c.set(hasht)
 }
@@ -254,7 +254,7 @@ pub fn hash_of_term(x : @kernel.Term) -> Int64 raise {
 ///|
 /// `print_hyp`
 pub fn[TA] print_hyp(x28 : TA, x29 : (String, @kernel.Thm)) -> Unit raise {
-  let n = x28
+  let _ = x28
   let (s, th) = x29
   {
     @pp.std_formatter.open_hbox()
@@ -359,7 +359,7 @@ pub fn print_goalstack_hashed(x44 : @list.List[((@list.List[@kernel.Term], (@lis
     @pp.std_formatter.print_string("Empty goalstack")
   } else {
     if @list.List::is_empty(@lib.tl(l)) {
-      let (_, gl, _) as gs = @lib.hd(l)
+      let (_, _, _) as gs = @lib.hd(l)
       print_goalstate_hashed(1L, gs)
     } else {
       let (_, gl_1, _) as gs_1 = @lib.hd(l)

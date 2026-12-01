@@ -66,7 +66,7 @@ pub fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @ke
 ///|
 /// `get_var_num`
 pub fn[TA] get_var_num(x7 : TA, x8 : @kernel.Term) -> Int64 raise {
-  let lfn = x7
+  let _ = x7
   let v = x8
   (@dimacs_tools.lookup_sat_var(v) - 1L)
 }
@@ -164,7 +164,7 @@ pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @omap.T[@ker
   let ci = x28
   let res = match @lib.array_get(cl, @lib.int64_to_int(ci)) {
     @minisat_parse.Clause::Root(@minisat_parse.Rootc::Ll(t, lns)) => preparerootclause(lfn, mcth, cl, (t, lns), ci)
-    @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(t_1, lns_1, dl, cdef)) => (t_1, lns_1)
+    @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(t_1, lns_1, _, _)) => (t_1, lns_1)
     @minisat_parse.Clause::Chain(_, _) => raise Fn_get_clause__match::Fn_get_clause__match
     @minisat_parse.Clause::Learnt(th, lns_2) => (th, lns_2)
     @minisat_parse.Clause::Blank => raise Fn_get_clause__match::Fn_get_clause__match
@@ -223,7 +223,7 @@ pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @omap.T[
   let vi = x38
   let rci = x39
   let (c0i, c1i) = x40
-  let ((rth0, lns0), (rth1, lns1)) = @sat_common_tools.pair_map((x41 : Int64) => getclause(lfn, mcth, cl, x41), (c0i, c1i))
+  let ((rth0, lns0), (rth1, _)) = @sat_common_tools.pair_map((x41 : Int64) => getclause(lfn, mcth, cl, x41), (c0i, c1i))
   let piv = mk_sat_var(lfn, vi)
   let n0 = @lib.mem(piv, @kernel.hyp(rth0))
   let rth = resolve(piv)(n0)(rth0)(rth1)
@@ -238,13 +238,13 @@ pub fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @omap.T[@
   let mcth = x43
   let cl = x44
   let rci = x45
-  let (nl, lnl) = match @lib.array_get(cl, @lib.int64_to_int(rci)) {
+  let (nl, _) = match @lib.array_get(cl, @lib.int64_to_int(rci)) {
     @minisat_parse.Clause::Chain(l, ll) => (l, ll)
     _ => raise Failure("resolveChain")
   }
   let (vil, cil) = @lib.unzip(nl)
   let vil_1 = @lib.tl(vil)
-  let (c0i, c1i, cilt) = l2hh(cil)
+  let (c0i, c1i, _) = l2hh(cil)
   let _ = resolveclause(lfn, mcth, cl, @lib.hd(vil_1), rci, (c0i, c1i))
   let _ = @lib.do_list(fn(x46 : (Int64, Int64)) -> Unit raise {
     let (vi, ci) = x46

@@ -125,9 +125,9 @@ pub fn testform_v1(x1 : @kernel.Term, x2 : @kernel.Thm, x3 : @kernel.Thm, x4 : @
                   Failure("index") => raise Failure("TESTFORM: Poly not present in list")
                   e => raise e
                 }
-                let sign = @rqe_lib.ith(ind, signs_p)
+                let _ = @rqe_lib.ith(ind, signs_p)
                 let thm_1 = @rqe_lib.ith(ind, @defs.interpsigns_thms(interpsigns_thm))
-                let (thm_op, thm_p, _) = @rqe_lib.get_binop(@basics.dest_imp(@basics.dest_forall(@kernel.concl(thm_1)).1).1)
+                let (thm_op, _, _) = @rqe_lib.get_binop(@basics.dest_imp(@basics.dest_forall(@kernel.concl(thm_1)).1).1)
                 if (op == @rqe_real.req()) {
                   if (thm_op == @rqe_real.req()) {
                     thm_1
@@ -278,7 +278,7 @@ fn step_1() -> Unit raise {
 fn step_2() -> Unit raise {
   let lem1 = @class.taut(@term_syntax.parse_term("(true → (a : Bool)) == a"))
   let lem2 = @class.taut(@term_syntax.parse_term("(true && (x : Bool)) == x"))
-  let imat_tm = @term_syntax.parse_term("interpmat")
+  let _ = @term_syntax.parse_term("interpmat")
   combine_testforms_v1_c.set(fn(x15 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
     let var_ = x15
     fn(x16 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
@@ -322,7 +322,7 @@ fn step_2() -> Unit raise {
             _ => raise Failure("COMBINE_TESTFORMS: witness not present")
           }
           let ord_thm = @rqe_lib.ith(i, ord_thms)
-          let (x_3, bod) = @basics.dest_exists(@kernel.concl(ord_thm))
+          let (_, bod) = @basics.dest_exists(@kernel.concl(ord_thm))
           if (bod == @lift_qelim.t_tm()) {
             let thm1 = @bool.ispec(var_, witness_thm)
             let thm2 = @simp.pure_rewrite_rule(@list.List([lem1]))(thm1)

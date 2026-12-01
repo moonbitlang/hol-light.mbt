@@ -83,7 +83,7 @@ fn step_1() -> Unit raise {
   }
   let get : (Unit) -> @list.List[@kernel.Term] raise = fn(x6 : Unit) -> @list.List[@kernel.Term] raise {
     let _ = x6
-    @lib.hashtbl_fold(fn(x7 : @kernel.Term, x8 : @kernel.Term, x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+    @lib.hashtbl_fold(fn(_ : @kernel.Term, x8 : @kernel.Term, x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
       let t_2 = x8
       let ts = x9
       ts.prepend(t_2)

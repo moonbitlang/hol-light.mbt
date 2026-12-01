@@ -1421,7 +1421,7 @@ fn step_16() -> Unit raise {
     @list.List([@int.int_pow_1(), jacobi_2_cases()]),
   )
   let t177 = @tactics.disch_then(fn(
-    x176 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -1881,7 +1881,7 @@ fn step_18() -> Unit raise {
   })
   let t223 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)"))
   let t222 = @tactics.pop_assum_list(fn(
-    x221 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -4836,7 +4836,7 @@ fn step_33() -> Unit raise {
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
       ) raise) raise {
-        let (asl, w) = x636
+        let (_, w) = x636
         let t638 = @term_syntax.parse_term("(p : Num)")
         @tactics.subgoal_then(
           @basics.subst(@list.List([(@term_syntax.parse_term("MOD((p : Num), 8)"), t638)]), w),
@@ -7795,7 +7795,7 @@ fn step_34() -> Unit raise {
   let t884 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_pow_pow())]))
   let t883 = @simp.once_rewrite_tac(@list.List([@arith.mult_sym()]))
   let t882 = @tactics.disch_then(fn(
-    x881 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -7929,7 +7929,7 @@ fn step_34() -> Unit raise {
   let t864 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_pow_pow())]))
   let t863 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : Num)"))
   let t862 = @tactics.disch_then(fn(
-    x861 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

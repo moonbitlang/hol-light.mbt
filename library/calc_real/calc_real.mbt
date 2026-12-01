@@ -725,7 +725,7 @@ fn step_10() -> Unit raise {
     t62(t61(x63))
   })
   let t57 = @tactics.disch_then(fn(
-    x56 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -3939,7 +3939,7 @@ fn step_19() -> Unit raise {
     }),
   )
   let t243 = @tactics.disch_then(fn(
-    x242 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -9399,9 +9399,9 @@ fn step_30() -> Unit raise {
     },
     @list.List([pth1]),
   )
-  let s_tm = @term_syntax.parse_term("(s : Real)")
-  let m_tm = @term_syntax.parse_term("(m : Num)")
-  let n_tm = @term_syntax.parse_term("(n : Num)")
+  let _ = @term_syntax.parse_term("(s : Real)")
+  let _ = @term_syntax.parse_term("(m : Num)")
+  let _ = @term_syntax.parse_term("(n : Num)")
   fn expand_conv(x1298 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x1298
     trivial_conv(tm) catch {
@@ -9411,7 +9411,7 @@ fn step_30() -> Unit raise {
         )
         let th1 = @equal.binder_conv(
           @equal.land_conv(
-            @equal.rand_conv(fn(x1299 : @kernel.Term) -> @kernel.Thm raise {
+            @equal.rand_conv(fn(_ : @kernel.Term) -> @kernel.Thm raise {
               mth
             }),
           ),
@@ -15150,9 +15150,9 @@ pub fn thm_wrap(
 ///|
 /// REALCALC_CONV, thm_eval, raw_eval, thm_wrap
 fn step_58() -> Unit raise {
-  let a_tm = @term_syntax.parse_term("(a : Real)")
+  let _ = @term_syntax.parse_term("(a : Real)")
   let n_tm = @term_syntax.parse_term("(n : Num)")
-  let n_p_tm = @term_syntax.parse_term("(n' : Num)")
+  let _ = @term_syntax.parse_term("(n' : Num)")
   let m_tm = @term_syntax.parse_term("(m : Num)")
   let b_tm = @term_syntax.parse_term("(b : Real)")
   let e_tm = @term_syntax.parse_term("(e : Num)")
@@ -15297,7 +15297,7 @@ fn step_58() -> Unit raise {
           let th6 = @calc_int.real_int_pow_conv(tm5b)
           let tm5c = @kernel.rand(@kernel.rand(tm5a))
           let (tm5d, tm5e) = @kernel.dest_comb(tm5c)
-          let (tm5f, tm5g) = @kernel.dest_comb(@kernel.rand(tm5d))
+          let (tm5f, _) = @kernel.dest_comb(@kernel.rand(tm5d))
           let tm5h = @kernel.rand(@kernel.rand(tm5f))
           let t2107 = @basics.dest_numeral(tm5h)
           let t2108 = @num.power_num(@num.num_of_int64(2L), t2107)
@@ -17024,8 +17024,8 @@ fn step_64() -> Unit raise {
       Failure(_) => raise Failure("realcalc_rel_conv: unknown operator")
       e => raise e
     }
-    let (rfn1_1, tfn1) = realcalc_conv(l)
-    let (rfn2_1, tfn2) = realcalc_conv(r)
+    let (rfn1_1, _) = realcalc_conv(l)
+    let (rfn2_1, _) = realcalc_conv(r)
     let n_1 = find_n(rfn1_1, rfn2_1, @num.num_of_int64(1L))
     let t2349 = raw_eval(rfn2_1)(n_1)
     pop(raw_eval(rfn1_1)(n_1))(t2349)

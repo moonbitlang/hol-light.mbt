@@ -10437,7 +10437,7 @@ fn step_147() -> Unit raise {
   let t1042 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1041 = @tactics.x_gen_tac(@term_syntax.parse_term("(t : (A) -> Bool)"))
   let t1040 = @tactics.disch_then(fn(
-    x1039 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

@@ -252,7 +252,7 @@ fn step_9() -> Unit raise {
     @list.List([@nums.suc_inj(), @theorems.unwind_thm1(), @arith.exp()]),
   )
   let t24 = @tactics.disch_then(fn(
-    x23 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

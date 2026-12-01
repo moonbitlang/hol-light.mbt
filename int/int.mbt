@@ -1816,7 +1816,7 @@ fn step_40() -> Unit raise {
     let th = x150
     let t151 = @kernel.freesl(@kernel.hyp(th))
     let newavs = @lib.subtract(@kernel.frees(@kernel.concl(th)), t151)
-    let (avs, bod) = @basics.strip_forall(@kernel.concl(th))
+    let (avs, _) = @basics.strip_forall(@kernel.concl(th))
     let allavs = newavs.concat(avs)
     let avs_p = @lib.map(int_tm_of_real_var, allavs)
     let avs_p_p = @lib.map(int_of_real_var, avs)
@@ -10162,7 +10162,7 @@ fn step_388() -> Unit raise {
     if !@basics.is_exists(tm_3) {
       @kernel.refl(tm_3)
     } else {
-      let (ev, bod_1) = @basics.dest_exists(tm_3)
+      let (ev, _) = @basics.dest_exists(tm_3)
       let gv = @basics.genvar(@kernel.type_of(ev))
       let t547 = @equal.binder_conv(genvar_exists_conv)
       @equal.thenc(@equal.gen_alpha_conv(gv), t547)(tm_3)
@@ -10404,7 +10404,7 @@ fn step_388() -> Unit raise {
   let t583 = @tactics.conv_tac(genvar_exists_conv)
   let t582 = @tactics.repeat_tac(@tactics.disch_tac)
   let t581 = @tactics.pop_assum_list(fn(
-    x580 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -15800,7 +15800,7 @@ fn step_474() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise) raise {
-      let (asl, w) = x1144
+      let (_, w) = x1144
       let gts = @basics.find_terms(
         (x1146 : @kernel.Term) => @lib.can(dest_gcd, x1146),
         w,

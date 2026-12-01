@@ -125,7 +125,7 @@ pub fn n_of_p_exp(x15 : Double, x16 : Int64, x17 : (Int64) -> Bool raise) -> Int
 pub fn mk_exp_pos_lower(x20 : Int64) -> @list.List[@informal_interval.Interval] raise {
   let pp = x20
   let n = n_of_p_exp(exp_max_x(), pp, fn(x21 : Int64) -> Bool raise {
-    let i = x21
+    let _ = x21
     true
   })
   exp_pos_tables((pp + 1L), n)

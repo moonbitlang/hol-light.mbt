@@ -14464,7 +14464,7 @@ fn step_178() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x1366 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -17572,7 +17572,7 @@ fn step_182() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x1776 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -18110,7 +18110,7 @@ fn step_183() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       (fn(
-        x1876 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -22115,7 +22115,7 @@ fn step_191() -> Unit raise {
     @list.List([@sets.in_elim_thm(), suslin_operation()]),
   )
   let t2053 = @tactics.remove_then("*", fn(
-    x2052 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -22580,7 +22580,7 @@ fn step_192() -> Unit raise {
     @list.List([@sets.forall_in_image(), @sets.in_univ()]),
   )
   let t2399 = @tactics.pop_assum_list(fn(
-    x2398 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -22973,7 +22973,7 @@ fn step_194() -> Unit raise {
     @list.List([@sets.forall_in_image(), @sets.in_univ()]),
   )
   let t2431 = @tactics.pop_assum_list(fn(
-    x2430 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

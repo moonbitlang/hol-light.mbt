@@ -86,7 +86,7 @@ fn step_1() -> Unit raise {
           let th2 = @bool.mp(@bool.mp(@kernel.inst_rule(@list.List([(p_p, p_tm), (c_p, c_tm)]), th1), pth), sth)
           let t14 = @kernel.concl(th2)
           let t12 = @equal.sym(mth)
-          let th3 = @kernel.eq_mp(@equal.land_conv(@equal.rand_conv(fn(x13 : @kernel.Term) -> @kernel.Thm raise {
+          let th3 = @kernel.eq_mp(@equal.land_conv(@equal.rand_conv(fn(_ : @kernel.Term) -> @kernel.Thm raise {
             t12
           }))(t14), th2)
           let th4 = @drule.match_mp(fth)(th3)
@@ -123,7 +123,7 @@ pub fn assertsign(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Thm],
   let vars = x18
   let sgns = x19
   let sgn_thm = x20
-  let (op, l, r) = @rqe_lib.get_binop(@kernel.concl(sgn_thm))
+  let (op, l, _) = @rqe_lib.get_binop(@kernel.concl(sgn_thm))
   let p_thm = @poly_ext.monic_conv(vars)(l)
   let (_, pl, pr) = @rqe_lib.get_binop(@kernel.concl(p_thm))
   let (c, _) = @basics.dest_binop(@rqe_real.rm(), pl)
@@ -167,8 +167,8 @@ pub fn assertsign(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Thm],
       let th = x21
       (@equal.lhand(@kernel.concl(th)) == pr)
     }, sgns)
-    let (op1, l1, r1) = @rqe_lib.get_binop(@kernel.concl(sgn_thm_p))
-    let (op2, l2, r2) = @rqe_lib.get_binop(@kernel.concl(sgn_thm_p_p))
+    let (op1, _, _) = @rqe_lib.get_binop(@kernel.concl(sgn_thm_p))
+    let (op2, _, _) = @rqe_lib.get_binop(@kernel.concl(sgn_thm_p_p))
     let t22 = @kernel.concl(sgn_thm_p_p)
     if (@kernel.concl(sgn_thm_p) == t22) {
       sgns
@@ -198,7 +198,7 @@ pub fn[TA] split_zero(x24 : @list.List[@kernel.Term], x25 : @list.List[@kernel.T
   let ex_thms = x29
   try {
     let sgn_thm = findsign(vars)(sgns)(p)
-    let (op, l, r) = @rqe_lib.get_binop(@kernel.concl(sgn_thm))
+    let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(sgn_thm))
     (if (op == @rqe_real.req()) {
       cont_z
     } else {

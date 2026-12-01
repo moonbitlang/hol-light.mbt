@@ -71,7 +71,7 @@ pub fn invokesat(x7 : @sat_solvers.SatSolver, x8 : String?, x9 : @kernel.Term, x
   let t = x9
   let vc = x10
   match sat_solver {
-    { name: name, url: url, executable: executable, good_exit: good_exit, notime_run: notime_run, time_run: time_run, only_true: only_true, failure_string: failure_string, start_string: start_string, end_string: end_string, .. } => {
+    { name: name, executable: executable, good_exit: good_exit, notime_run: notime_run, only_true: only_true, failure_string: failure_string, start_string: start_string, end_string: end_string, .. } => {
       let var_count = match vc {
         Some(n) => n
         None => Int::to_int64(@lib.length(@basics.variables(t)))
@@ -119,7 +119,6 @@ pub fn invokesat(x7 : @sat_solvers.SatSolver, x8 : String?, x9 : @kernel.Term, x
         Some(@lib.map(@dimacs_tools.inttoliteral, model2))
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:65")
   }
 }
 

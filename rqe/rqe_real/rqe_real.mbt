@@ -327,7 +327,7 @@ pub fn diffl_tm() -> @kernel.Term {
 pub fn dest_diffl(x2 : @kernel.Term) -> ((@kernel.Term, @kernel.Term)) raise {
   let tm = x2
   try {
-    let (l, var_) = @kernel.dest_comb(tm)
+    let (l, _) = @kernel.dest_comb(tm)
     let (dp, p_p) = @kernel.dest_comb(l)
     let (d, p) = @kernel.dest_comb(dp)
     if !((d == diffl_tm())) {
@@ -344,11 +344,7 @@ pub fn dest_diffl(x2 : @kernel.Term) -> ((@kernel.Term, @kernel.Term)) raise {
 ///|
 /// dest_mult
 fn step_22() -> Unit raise {
-  dest_mult_c.set(try {
-    (x3 : @kernel.Term) => @basics.dest_binop(rm(), x3)
-  } catch {
-    _ => raise Failure("dest_mult")
-  })
+  dest_mult_c.set((x3 : @kernel.Term) => @basics.dest_binop(rm(), x3))
 }
 
 ///|
@@ -397,11 +393,7 @@ pub fn pow_tm() -> @kernel.Term {
 ///|
 /// dest_pow
 fn step_25() -> Unit raise {
-  dest_pow_c.set(try {
-    (x8 : @kernel.Term) => @basics.dest_binop(pow_tm(), x8)
-  } catch {
-    _ => raise Failure("dest_pow")
-  })
+  dest_pow_c.set((x8 : @kernel.Term) => @basics.dest_binop(pow_tm(), x8))
 }
 
 ///|
@@ -452,11 +444,7 @@ pub fn mk_negative(x : @kernel.Term) -> @kernel.Term raise {
 ///|
 /// dest_plus
 fn step_28() -> Unit raise {
-  dest_plus_c.set(try {
-    (x15 : @kernel.Term) => @basics.dest_binop(rp(), x15)
-  } catch {
-    _ => raise Failure("dest_plus")
-  })
+  dest_plus_c.set((x15 : @kernel.Term) => @basics.dest_binop(rp(), x15))
 }
 
 ///|

@@ -92,7 +92,7 @@ test "Logic/resolution matches Logic/resolution.ml" {
   log.attempt("isaresolvent", () => sthm(@resolution.isaresolvent()))
   log.attempt("RESPROOF_RULES", () => sthm(@resolution.resproof_rules_v1()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

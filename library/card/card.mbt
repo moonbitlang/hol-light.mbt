@@ -1710,7 +1710,7 @@ fn step_31() -> Unit raise {
             ) -> @kernel.Thm raise,
           ) raise) raise {
             (fn(
-              x169 : @kernel.Thm,
+              _ : @kernel.Thm,
             ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
               (
                 @list.List[@kernel.Term],
@@ -7267,7 +7267,7 @@ fn step_111() -> Unit raise {
   let t1106 = @tactics.repeat_tac(@tactics.conj_tac)
   let t1105 = @tactics.repeat_tac(@tactics.disch_tac)
   let t1104 = @tactics.pop_assum_list(fn(
-    x1103 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -8173,7 +8173,7 @@ fn step_111() -> Unit raise {
   let t1019 = @tactics.repeat_tac(@tactics.conj_tac)
   let t1018 = @simp.rewrite_tac(@list.List([@class.not_imp()]))
   let t1017 = @tactics.disch_then(fn(
-    x1016 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -9342,7 +9342,7 @@ fn step_111() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x855 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -18957,7 +18957,7 @@ fn step_227() -> Unit raise {
   )
   let t2114 = @class.asm_cases_tac(@term_syntax.parse_term("(s2 : (A) -> Bool) == (s1 : (A) -> Bool)"))
   let t2113 = @tactics.disch_then(fn(
-    x2112 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -21243,7 +21243,7 @@ fn step_233() -> Unit raise {
     })(((x2348 : @kernel.Thm) => @bool.spec(t2347, x2348))(x2349))
   })
   let t2343 = @tactics.disch_then(fn(
-    x2342 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

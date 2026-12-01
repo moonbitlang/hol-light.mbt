@@ -86,7 +86,7 @@ pub fn remove_column_v1(x19 : Int64, x20 : @kernel.Thm) -> @kernel.Thm raise {
   let n = x19
   let mat_thm = x20
   let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
-  let (ints, part, signs) = @defs.dest_all2(@kernel.concl(all_thm))
+  let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
   let isigns_thms_p = @lib.map((x21 : @kernel.Thm) => remove_column(n, x21), isigns_thms)
@@ -141,7 +141,7 @@ pub fn duplicate_columns_v1(x27 : @kernel.Thm, x28 : @list.List[Int64]) -> @kern
     }
   } else {
     let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
-    let (ints, part, signs) = @defs.dest_all2(@kernel.concl(all_thm))
+    let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
     let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
     let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
     let isigns_thms_p = @lib.map((x29 : @kernel.Thm) => duplicate_columns(ls, x29), isigns_thms)
@@ -243,9 +243,9 @@ pub fn unmonicize_mat_v1(x44 : @list.List[@kernel.Term], x45 : @list.List[@kerne
     mat_thm
   } else {
     let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
-    let (ints, part, signs) = @defs.dest_all2(@kernel.concl(all_thm))
+    let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
     let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
-    let consts = @lib.map(fn(x51 : @kernel.Thm) -> @kernel.Term raise {
+    let _ = @lib.map(fn(x51 : @kernel.Thm) -> @kernel.Term raise {
       (fn(x49 : @kernel.Term) -> @kernel.Term raise {
         (fn(x48 : @kernel.Term) -> @kernel.Term raise {
           (fn(x47 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -298,7 +298,7 @@ pub fn swap_head_col_v1(x59 : Int64, x60 : @kernel.Thm) -> @kernel.Thm raise {
   let i = x59
   let mat_thm = x60
   let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
-  let (ints, part, signs) = @defs.dest_all2(@kernel.concl(all_thm))
+  let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
   let isigns_thms_p = @lib.map((x61 : @kernel.Thm) => swap_head_col_row(i, x61), isigns_thms)
@@ -454,7 +454,7 @@ pub fn gen_poly_diff_conv(x73 : @list.List[@kernel.Term], x74 : @kernel.Term) ->
   let vars = x73
   let tm = x74
   let thm1 = @poly_ext.poly_enlist_conv(vars)(tm)
-  let (l, x) = @poly_ext.dest_poly(@equal.rhs(@kernel.concl(thm1)))
+  let (l, _) = @poly_ext.dest_poly(@equal.rhs(@kernel.concl(thm1)))
   let thm2 = @poly_ext.canon_poly_diff_conv(@kernel.mk_comb(pdiff_tm(), l))
   let t75 = @poly_ext.polynate_conv(vars)
   let thm3 = @equal.conv_rule(@equal.rand_conv((x76 : @kernel.Term) => @lists.list_conv(t75, x76)), thm2)
@@ -564,7 +564,7 @@ pub fn unfactor_isign(x93 : @list.List[@kernel.Term], x94 : @kernel.Thm, x95 : @
   let pol = x95
   let isign_thm = x96
   let x = @lib.hd(vars)
-  let (k, pol_p) = @poly_ext.weakfactor(x, pol)
+  let (k, _) = @poly_ext.weakfactor(x, pol)
   if (k == 0L) {
     isign_thm
   } else {
@@ -672,7 +672,7 @@ pub fn unfactor_mat_v1(x104 : @list.List[@kernel.Term], x105 : @list.List[@kerne
   let pols = x105
   let mat_thm = x106
   let (rol_thm, all_thm) = @defs.interpmat_thms(mat_thm)
-  let (ints, part, signs) = @defs.dest_all2(@kernel.concl(all_thm))
+  let (_, part, _) = @defs.dest_all2(@kernel.concl(all_thm))
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(part).1)
   let isigns_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(all_thm))
   let isigns_thms_p = @lib.map((x107 : @kernel.Thm) => unfactor_isigns(vars, pols, x107), isigns_thms)
@@ -825,7 +825,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
           x135.1
         }, kqs)
         let pols_p_1 = t136.prepend(@poly_ext.poly_var(@lib.hd(vars)))
-        let ks = @lib.map(fn(x137 : (Int64, @kernel.Term)) -> Int64 raise {
+        let _ = @lib.map(fn(x137 : (Int64, @kernel.Term)) -> Int64 raise {
           x137.0
         }, kqs)
         let cont_p_1 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x138 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
@@ -854,7 +854,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
         }, pols)
         let pl_thm = @poly_ext.poly_enlist_conv(vars)(p_2)
         let pl = @equal.rhs(@kernel.concl(pl_thm))
-        let (l, x) = @poly_ext.dest_poly(pl)
+        let (_, _) = @poly_ext.dest_poly(pl)
         let pdiff_thm = gen_poly_diff_conv(vars, p_2)
         let p_pl = @equal.rhs(@kernel.concl(pdiff_thm))
         let t146 = @lib.hd(vars)
@@ -1085,7 +1085,15 @@ pub fn basic_real_qelim_conv(x214 : @list.List[@kernel.Term], x215 : @kernel.Ter
       comb_thm_p
     }
   }
-  let ret_thm = splitzero(vars.prepend(x), @list.List([]), pols, cont, @main_thms.empty_sgns(), @list.List([]), fm)
+  let ret_thm = splitzero(
+    vars.prepend(x),
+    @list.List([]),
+    pols,
+    cont,
+    @main_thms.empty_sgns(),
+    (@list.List([]) : @list.List[Unit]),
+    fm,
+  )
   @simp.pure_rewrite_rule(@list.List([@basic.neq()]))(ret_thm)
 }
 

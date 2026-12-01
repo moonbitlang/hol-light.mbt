@@ -598,7 +598,7 @@ fn step_2() -> Unit raise {
           acc
         } else {
           if @kernel.is_abs(tm) {
-            let (v, bod) = @kernel.dest_abs(tm)
+            let (_, bod) = @kernel.dest_abs(tm)
             eqs(acc, bod)
           } else {
             let (l, r) = @kernel.dest_comb(tm)
@@ -640,7 +640,7 @@ pub fn contains_any(x127 : @kernel.Term, x128 : @list.List[String]) -> Bool rais
         })(@kernel.dest_const(tm)), args)
       } else {
         if @kernel.is_abs(tm) {
-          let (v, bod) = @kernel.dest_abs(tm)
+          let (v, _) = @kernel.dest_abs(tm)
           contains_any(v, args)
         } else {
           let (l, r) = @kernel.dest_comb(tm)
@@ -682,7 +682,7 @@ pub fn is_generalizable_subterm(x135 : @list.List[String], x136 : @kernel.Term) 
 /// `is_suitable_proposal`
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(x137 : @list.List[TA], x138 : TB, x139 : @list.List[TA]) -> Bool raise {
   let s = x137
-  let phi = x138
+  let _ = x138
   let gens = x139
   (@lib.forall(fn(x140 : TA) -> Bool raise {
     let tm = x140
@@ -842,7 +842,7 @@ pub fn get_proposal_term_occs(x164 : @list.List[@kernel.Term], x165 : @kernel.Te
   let s = x164
   let phi = x165
   let gens = @support.find_bm_terms(fn(x166 : @kernel.Term) -> Bool raise {
-    let tm = x166
+    let _ = x166
     true
   }, phi)
   let scount = @lib.map(fn(x167 : @kernel.Term) -> Int64 raise {

@@ -606,7 +606,7 @@ fn step_8() -> Unit raise {
     ),
   )
   let t115 = @tactics.disch_then(fn(
-    x114 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

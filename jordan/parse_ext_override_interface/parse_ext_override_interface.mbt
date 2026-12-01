@@ -232,7 +232,7 @@ fn step_1() -> Unit raise {
       "unknown"
     } else {
       match v.val {
-        More(a_1, tail=b_1) => a_1
+        More(a_1, tail=_) => a_1
         _ => raise @lib.MatchFailure("tscript.ml:197")
       }
     }

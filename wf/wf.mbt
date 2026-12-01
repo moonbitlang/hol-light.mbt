@@ -3685,7 +3685,7 @@ fn step_30() -> Unit raise {
   let t376 = @tactics.undisch_then(
     @term_syntax.parse_term("∀ x : A, ∀ n : Num, (s : (A, Num) -> A)(x, SUC(n)) == (g : (A) -> A)(s(x, n))"),
     fn(
-      x375 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -4342,7 +4342,7 @@ fn step_32() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise {
-      let (asl, w) as gl = x450
+      let (_, w) as gl = x450
       let fvs = @kernel.frees(tm_1)
       let gv = @basics.genvar(@kernel.type_of(tm_1))
       let pat = @bool.list_mk_forall(

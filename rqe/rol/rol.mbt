@@ -476,10 +476,10 @@ pub fn rol_insert_middle(x155 : @kernel.Thm, x156 : @kernel.Thm) -> @kernel.Thm 
       let list = @kernel.dest_comb(@kernel.concl(rol_thm)).1
       let (ltl, ltr) = @basics.dest_conj(@kernel.concl(place_thm))
       let (x1, x4) = @basics.dest_binop(@rqe_real.rlt(), ltl)
-      let (_, x2) = @basics.dest_binop(@rqe_real.rlt(), ltr)
+      let (_, _) = @basics.dest_binop(@rqe_real.rlt(), ltr)
       let n = (Int::to_int64(@lib.index(x1, @basics.dest_list(list))) + 1L)
-      let (new_x, slot) = (x4, n)
-      let (lthm, rthm, lt_thm) = rol_chop_list(slot, rol_thm)
+      let (_, slot) = (x4, n)
+      let (lthm, rthm, _) = rol_chop_list(slot, rol_thm)
       let llist = @kernel.dest_comb(@kernel.concl(lthm)).1
       let hllist = @lib.hd(@basics.dest_list(llist))
       let tllist = @rqe_real.mk_rlist(@lib.tl(@basics.dest_list(llist)))
@@ -528,7 +528,7 @@ pub fn rol_insert_back(x162 : @kernel.Thm, x163 : @kernel.Thm) -> @kernel.Thm ra
   let t164 = @rqe_real.mk_rlist(@lib.tl(rlist_p))
   let (h, t) = (@lib.hd(rlist_p), t164)
   let lst = @lib.last(rlist_p)
-  let (b, x) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(place_thm))
+  let (_, x) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(place_thm))
   let t165 = @bool.ispecl(@list.List([x, rlist]), rol_insert_back_thm())
   let imp_thm = @simp.rewrite_rule(@list.List([@basic.and_imp_thm()]))(t165)
   let a1 = rol_thm
@@ -552,7 +552,7 @@ pub fn rol_insert(x168 : @kernel.Thm, x169 : @kernel.Thm) -> @kernel.Thm raise {
     let (_, rlist) = @kernel.dest_comb(@kernel.concl(rol_thm))
     let rlist_p = @basics.dest_list(rlist)
     let h = @lib.hd(rlist_p)
-    let (l, r) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(place_thm_p))
+    let (_, r) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(place_thm_p))
     if (r == h) {
       rol_insert_front(place_thm_p, rol_thm)
     } else {
@@ -719,7 +719,7 @@ pub fn mk_rol(x186 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   match ord_thms {
     Empty => lem0()
     More(x, tail=Empty) => @drule.match_mp(lem1())(x)
-    More(h1, tail=More(h2, tail=rest)) => {
+    More(_, tail=More(_, tail=_)) => {
       let t189 = @lib.last(ord_thms)
       let t190 = @drule.match_mp(lem1())(t189)
       @lib.itlist(fn(x187 : @kernel.Thm, x188 : @kernel.Thm) -> @kernel.Thm raise {
@@ -814,8 +814,8 @@ pub fn rol_remove(x192 : @kernel.Term, x193 : @kernel.Thm) -> @kernel.Thm raise 
                 match thms {
                   Empty => @list.List([connect_thm])
                   More(h, tail=t) => {
-                    let (l_2, r_2) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(h))
-                    let (l1, r1) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(xz_thm))
+                    let (l_2, _) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(h))
+                    let (_, r1) = @basics.dest_binop(@rqe_real.rlt(), @kernel.concl(xz_thm))
                     if (r1 == l_2) {
                       (t.prepend(h)).prepend(xz_thm)
                     } else {
@@ -874,7 +874,7 @@ pub fn rol_covers(x198 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.ispec(@lib.hd(pts), lem())
   } else {
     let thms = rol_thms(rol_thm)
-    let thms_p = @lib.map(@drule.match_mp(lem2()), thms)
+    let _ = @lib.map(@drule.match_mp(lem2()), thms)
     let base = @bool.ispec(@lib.hd(pts), lem())
     @lib.itlist(fn(x199 : @kernel.Thm, x200 : @kernel.Thm) -> @kernel.Thm raise {
       let x = x199

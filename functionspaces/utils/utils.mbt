@@ -107,7 +107,7 @@ pub fn hint_exists_tac(x3 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -
       (@drule.term_match(@lib.subtract(@kernel.frees(c_1), @list.List([v])), c_1, t15), h)
     }
   }
-  let ((_, subs, _), h_1) = @lib.tryfind(fn(x19 : @kernel.Term) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise {
+  let ((_, subs, _), _) = @lib.tryfind(fn(x19 : @kernel.Term) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise {
     (fn(x18 : (@kernel.Thm) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise {
       (fn(x16 : (@kernel.Thm) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise) -> ((@list.List[@kernel.Thm]) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise) raise {
         fn(x17 : @list.List[@kernel.Thm]) -> ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) raise {

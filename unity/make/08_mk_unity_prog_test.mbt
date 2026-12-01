@@ -128,7 +128,7 @@ test "Unity/mk_unity_prog matches Unity/mk_unity_prog.ml" {
   log.attempt("MEMBER", () => sthm(@mk_unity_prog.member_()))
   log.attempt("UNIQUE", () => sthm(@mk_unity_prog.unique()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

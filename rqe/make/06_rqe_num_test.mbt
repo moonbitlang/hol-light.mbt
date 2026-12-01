@@ -25,7 +25,7 @@ test "Rqe/rqe_num matches Rqe/rqe_num.ml" {
   log.attempt("nmax", () => sthm(@rqe_num.nmax()))
   log.attempt("SUC_1", () => sthm(@rqe_num.suc_1()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

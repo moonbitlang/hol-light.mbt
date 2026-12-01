@@ -2321,7 +2321,7 @@ fn step_44() -> Unit raise {
     @list.List([@equal.gsym(@real.real_of_num_suc())]),
   )
   let t194 = @tactics.pop_assum_list(fn(
-    x193 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -7157,7 +7157,7 @@ fn step_103() -> Unit raise {
   ) raise {
     let (asl, w) = x724
     match w {
-      @kernel.Term::Comb(@kernel.Term::Const("integer", _), t) =>
+      @kernel.Term::Comb(@kernel.Term::Const("integer", _), _) =>
         @tactics.orelse_tac(
           tac,
           @tactics.then_tac(

@@ -3468,7 +3468,7 @@ fn step_56() -> Unit raise {
     })(((x350 : @kernel.Thm) => @bool.spec(t349, x350))(x351))
   })
   let t344 = @tactics.disch_then(fn(
-    x343 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -5452,7 +5452,7 @@ fn step_71() -> Unit raise {
   let t559 = @term_syntax.parse_term("(t : List[Real])")
   let t560 = @tactics.spec_tac(@term_syntax.parse_term("(t : List[Real])"), t559)
   let t558 = @tactics.pop_assum_list(fn(
-    x557 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -10665,7 +10665,7 @@ fn step_95() -> Unit raise {
     }),
   )
   let t1152 = @tactics.pop_assum_list(fn(
-    x1151 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -13124,7 +13124,7 @@ fn step_104() -> Unit raise {
     t1367,
   ])
   let t1356 = @tactics.pop_assum_list(fn(
-    x1355 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

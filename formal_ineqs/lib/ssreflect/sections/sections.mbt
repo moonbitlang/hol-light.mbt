@@ -617,7 +617,7 @@ pub fn end_section_proof(x91 : Unit) -> @kernel.Thm raise {
   let _ = x91
   let th = @tactics.top_thm()
   let hyps = section_hyps(())
-  @lib.itlist(fn(x92 : (String, @kernel.Term), x93 : @kernel.Thm) -> @kernel.Thm raise {
+  @lib.itlist(fn(_ : (String, @kernel.Term), x93 : @kernel.Thm) -> @kernel.Thm raise {
     let th_1 = x93
     @bool.undisch(th_1)
   }, hyps, th)
@@ -649,7 +649,7 @@ pub fn section_proof(x94 : @list.List[String], x95 : @kernel.Term, x96 : @list.L
     raise Failure("section_proof: unsolved goals")
   }
   let hyps = section_hyps(())
-  @lib.itlist(fn(x101 : (String, @kernel.Term), x102 : @kernel.Thm) -> @kernel.Thm raise {
+  @lib.itlist(fn(_ : (String, @kernel.Term), x102 : @kernel.Thm) -> @kernel.Thm raise {
     let th = x102
     @bool.undisch(th)
   }, hyps, th0)

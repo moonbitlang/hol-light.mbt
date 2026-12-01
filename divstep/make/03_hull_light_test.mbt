@@ -105,7 +105,7 @@ test "Divstep/hull_light matches Divstep/hull_light.ml" {
     sthm(@hull_light.endtoend_16384_simple())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

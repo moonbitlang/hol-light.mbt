@@ -1675,7 +1675,7 @@ pub fn gen_in_interval(x : Int64) -> @kernel.Thm raise {
 /// `gen_second_bounded_eq_thm`
 pub fn gen_second_bounded_eq_thm(x458 : Int64) -> @kernel.Thm raise {
   let n = x458
-  let (ty, _, x_var, _, _, _, domain_var) = get_types_and_vars(n)
+  let (ty, _, _, _, _, _, domain_var) = get_types_and_vars(n)
   let dd_vars = @lib.map(fn(x459 : Int64) -> @list.List[@kernel.Term] raise {
     let i = x459
     @lib.map(fn(x460 : Int64) -> @kernel.Term raise {
@@ -1778,7 +1778,7 @@ pub fn eval_second_bounded(x481 : Int64, x482 : @kernel.Thm) -> ((Int64) -> ((@k
   let th4 = t493(t492(th3))
   let t494 = @drule.match_mp(@ssrbool.iffrl_v1())
   let final_th0 = @bool.undisch_all(t494(th4))
-  let (x_var, h_tm) = (fn(x495 : @list.List[@kernel.Term]) -> (@kernel.Term, @kernel.Term) raise {
+  let (_, h_tm) = (fn(x495 : @list.List[@kernel.Term]) -> (@kernel.Term, @kernel.Term) raise {
     @basics.dest_forall(@lib.hd(x495))
   })((fn(x496 : @kernel.Thm) -> @list.List[@kernel.Term] raise {
     @kernel.hyp(x496)
@@ -1900,7 +1900,7 @@ pub fn eval_m_taylor(x526 : Int64, x527 : @kernel.Thm, x528 : @kernel.Thm, x529 
   })(@kernel.dest_abs(poly_tm))
   let eval_lin : (Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise = eval_lin_approx(pp0, lin_th)
   let eval_second : (Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = eval_second_bounded(pp0, second_th)
-  let (ty, _, x_var, f_var, y_var, w_var, domain_var) = get_types_and_vars(n)
+  let (ty, _, _, f_var, y_var, w_var, domain_var) = get_types_and_vars(n)
   let th0 = @bool.spec_all(((x534 : @kernel.Thm) => inst_first_type_var(ty, x534))(@multivariate_taylor_compiled.m_taylor_interval()))
   let th1 = @kernel.inst_rule(@list.List([(poly_tm, f_var)]), th0)
   let t539 = @simp.rewrite_rule(@list.List([diff2c_th]))
@@ -2027,7 +2027,7 @@ pub fn mk_eval_function_eq(x563 : Int64, x564 : @kernel.Thm) -> ((Int64) -> ((@k
     }
   })(@equal.beta_conv))
   let final_th0 = ((x587 : @kernel.Thm) => @equal.conv_rule(t586, x587))(((x588 : @kernel.Thm) => @kernel.inst_rule(@list.List([(expr_tm, f_var)]), x588))(th4))
-  let (x_var, h_tm) = (fn(x589 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+  let (_, h_tm) = (fn(x589 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
     @basics.dest_forall(@kernel.rand(x589))
   })((fn(x590 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x590)
@@ -2590,7 +2590,7 @@ pub fn dest_m_taylor(x928 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kern
 /// `dest_m_taylor_thms`
 pub fn dest_m_taylor_thms(x929 : Int64) -> ((@kernel.Thm) -> (@kernel.Thm, @kernel.Thm, @kernel.Thm, @kernel.Thm) raise) raise {
   let n = x929
-  let (ty, xty, x_var, f_var, y_var, w_var, domain_var) = get_types_and_vars(n)
+  let (ty, _, _, f_var, y_var, w_var, domain_var) = get_types_and_vars(n)
   fn(x931 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm, @kernel.Thm, @kernel.Thm) raise {
     let m_taylor_th = x931
     let (f, domain, y, w, f_bounds, d_bounds_list, dd_bounds_list) = dest_m_taylor(@kernel.concl(m_taylor_th))
@@ -2904,7 +2904,7 @@ pub fn eval_m_taylor_bounds0(x1034 : String, x1035 : Int64, x1036 : Int64, x1037
   })
   let mul_wdd = @lib.map2(fn(x1055 : @list.List[@kernel.Term], x1056 : Int64) -> @list.List[@kernel.Thm] raise {
     let list = x1055
-    let i_3 = x1056
+    let _ = x1056
     @misc_functions.my_map2(fn(x1059 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       fn(x1060 : @kernel.Term) -> @kernel.Thm raise {
         ((x1057 : @kernel.Term, x1058 : @kernel.Term) => @list_float.error_mul_f2_le_conv2(pp, x1057, x1058))(x1059, x1060)
@@ -3121,7 +3121,7 @@ fn step_62() -> Unit raise {
   let t1160 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1159 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_partial_error()]))
   let t1158 = @tactics.disch_then(fn(x1156 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x1156
+    let _ = x1156
     @tactics.all_tac
   })
   let t1155 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= (i : Num) → 1 + (i - 1) == i")), @interval_arith.interval_arith()]))

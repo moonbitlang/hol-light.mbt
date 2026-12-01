@@ -1484,7 +1484,7 @@ fn step_53() -> Unit raise {
   })((fn(x157 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x157.0, x157.1)
   })(t160)) {
-    More(eq_refl_pth, tail=More(eeqe_pth, tail=More(xeqx_pth, tail=More(eeqx_nth, tail=More(xeqe_nth, tail=More(eqe_nth, tail=More(eeq_nth, tail=More(eqx_nth1, tail=More(eqx_nth2, tail=More(neqn_pth, tail=More(neqn_nth1, tail=More(neqn_nth2, tail=Empty)))))))))))) => {
+    More(eq_refl_pth, tail=More(eeqe_pth, tail=More(xeqx_pth, tail=More(eeqx_nth, tail=More(xeqe_nth, tail=More(eqe_nth, tail=More(eeq_nth, tail=More(eqx_nth1, tail=More(eqx_nth2, tail=More(_, tail=More(neqn_nth1, tail=More(neqn_nth2, tail=Empty)))))))))))) => {
       fn ntrie_eq_rule(x161 : (@kernel.Term, @kernel.Term)) -> ((Bool, @kernel.Thm)) raise {
         match x161 {
           (@kernel.Term::Const("NEMPTY", _), @kernel.Term::Const("NEMPTY", _)) => (true, eeqe_pth)
@@ -1746,7 +1746,7 @@ fn step_56() -> Unit raise {
     @tactics.prove(x186.0, x186.1)
   })(t191)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=More(pth9, tail=Empty)))))))))) => {
-      let ntrie_union_nzero = (x192 : @kernel.Term) => ntrie_union_nzero_l(pth2, pth4, pth7, pth8, x192)
+      let _ = (x192 : @kernel.Term) => ntrie_union_nzero_l(pth2, pth4, pth7, pth8, x192)
       let ntrie_nnode_union_nzero = (x193 : @kernel.Term, x194 : @kernel.Term) => ntrie_nnode_union_nzero_l(pth2, pth4, pth7, pth8, x193, x194)
       let ntrie_nzero_union_nnode = (x195 : @kernel.Term, x196 : @kernel.Term) => ntrie_nzero_union_nnode_l(pth2, pth4, pth7, pth8, x195, x196)
       fn ntrie_union_rule(x197 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {
@@ -1866,7 +1866,7 @@ fn step_58() -> Unit raise {
     @tactics.prove(x205.0, x205.1)
   })(t208)) {
     More(pth0, tail=More(pth1, tail=More(pth2, tail=More(pth3, tail=More(pth4, tail=More(pth5, tail=More(pth6, tail=More(pth7, tail=More(pth8, tail=More(pth9, tail=More(npth9, tail=More(pth10, tail=Empty)))))))))))) => {
-      let ntrie_inter_nzero = (x209 : @kernel.Term) => ntrie_inter_nzero_l(pth2, pth6, pth7, pth8, x209)
+      let _ = (x209 : @kernel.Term) => ntrie_inter_nzero_l(pth2, pth6, pth7, pth8, x209)
       let ntrie_nnode_inter_nzero = (x210 : @kernel.Term, x211 : @kernel.Term) => ntrie_nnode_inter_nzero_l(pth2, pth6, pth7, pth8, x210, x211)
       let ntrie_nzero_inter_nnode = (x212 : @kernel.Term, x213 : @kernel.Term) => ntrie_nzero_inter_nnode_l(pth2, pth6, pth7, pth8, x212, x213)
       fn ntrie_inter_rule(x214 : (@kernel.Term, @kernel.Term)) -> @kernel.Thm raise {

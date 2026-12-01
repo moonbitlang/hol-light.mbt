@@ -3224,7 +3224,7 @@ fn step_6() -> Unit raise {
   let t295 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
-        x293 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],

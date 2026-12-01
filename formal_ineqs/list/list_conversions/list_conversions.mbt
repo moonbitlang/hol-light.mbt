@@ -952,7 +952,7 @@ pub fn map_conv_univ(x192 : (@kernel.Term) -> @kernel.Thm raise, x193 : @kernel.
       let (h_tm_p, t_tm) = @kernel.dest_comb(list_tm_1)
       let h_tm = @kernel.rand(h_tm_p)
       let th0 = @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), map_cons)
-      let (ltm_1, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
+      let (ltm_1, _) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
       let (cons_tm, f_h_tm) = @kernel.dest_comb(ltm_1)
       let f_h_th = f_conv(f_h_tm)
       let map_t_th = map_conv_raw(t_tm)
@@ -1156,7 +1156,7 @@ pub fn set_of_list_conv(x230 : @kernel.Term) -> @kernel.Thm raise {
     if @kernel.is_comb(t_tm) {
       let (h_tm_p, t_tm_p) = @kernel.dest_comb(t_tm)
       let th0 = @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), set_of_list_cons)
-      let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
+      let (ltm, _) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
       @kernel.trans(th0, @equal.ap_term(ltm, set_of_list_conv_raw(@kernel.rand(h_tm_p), t_tm_p)))
     } else {
       @kernel.inst_rule(@list.List([(h_tm, h_var)]), set_of_list_h)

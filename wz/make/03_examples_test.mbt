@@ -73,7 +73,7 @@ test "WZ/examples matches WZ/examples.ml" {
   log.attempt("WZ_EXAMPLE_41", () => sthm(@examples.wz_example_41()))
   log.attempt("WZ_EXAMPLE_42", () => sthm(@examples.wz_example_42()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

@@ -737,7 +737,7 @@ test "Formal_ineqs/taylor/theory/multivariate_taylor-compiled matches Formal_ine
     sthm(@multivariate_taylor_compiled.diff2c_domain_x_v1())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

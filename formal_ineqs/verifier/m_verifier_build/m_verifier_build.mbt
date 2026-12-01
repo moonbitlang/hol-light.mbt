@@ -15,7 +15,7 @@ pub(all) struct VerificationFuns {
 pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((VerificationFuns, @informal_verifier.VerificationFuns)) raise {
   let pp0 = x1
   let poly_tm = x2
-  let (x_tm, body_tm) = @kernel.dest_abs(poly_tm)
+  let (x_tm, _) = @kernel.dest_abs(poly_tm)
   let new_f = poly_tm
   let n = @m_taylor.get_dim(x_tm)
   let _ = if (@verifier_options.info_print_level().val <= 1L) {

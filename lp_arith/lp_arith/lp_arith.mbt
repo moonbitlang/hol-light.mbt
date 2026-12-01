@@ -154,7 +154,7 @@ pub fn[TA] drop_(x18 : Int64, x19 : @list.List[TA]) -> @list.List[TA] raise {
   let n = x18
   let l = x19
   match l {
-    More(x, tail=xs) => {
+    More(_, tail=xs) => {
       if (n == 0L) {
         l
       } else {
@@ -187,7 +187,7 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
     let v = x28
     @lib.map(fn(x29 : @lib.Func[@kernel.Term, @num.Num]) -> @num.Num raise {
       let x = x29
-      @lib.applyd(x, fn(x30 : @kernel.Term) -> @num.Num raise {
+      @lib.applyd(x, fn(_ : @kernel.Term) -> @num.Num raise {
         @num.num_0
       }, v)
     }, eq.concat(le.concat(lt)))

@@ -241,7 +241,7 @@ pub fn proof_print_clausetree(x28 : ClauseTree) -> Unit raise {
   if proof_printing().val {
     proof_print_string_l("Clause tree:", ())
     match cl {
-      ClauseTree::Clause((tm, bool)) => {
+      ClauseTree::Clause((tm, _)) => {
         @printer.print_term(tm)
         {
           @pp.std_formatter.print_newline()
@@ -253,13 +253,13 @@ pub fn proof_print_clausetree(x28 : ClauseTree) -> Unit raise {
           @pp.std_formatter.print_newline()
         }
       }
-      ClauseTree::Clause_split(tlist, proof) => {
+      ClauseTree::Clause_split(tlist, _) => {
         @pp.std_formatter.print_string("Split -> ")
         @pp.std_formatter.print_string(Int64::to_string(Int::to_int64(@lib.length(tlist))))
         {
           @pp.std_formatter.print_newline()
         }
-        let void_ = @lib.map(proof_print_clausetree, tlist)
+        let _ = @lib.map(proof_print_clausetree, tlist)
         ()
       }
     }
@@ -438,7 +438,7 @@ pub fn prove_clause_tree(x55 : ClauseTree, x56 : @list.List[@kernel.Thm]) -> @ke
   let tree = x55
   let ths = x56
   try {
-    let prove_clause_trees = (x57 : @list.List[ClauseTree], x58 : @list.List[@kernel.Thm]) => prove_clause_trees_l(x57, x58)
+    let _ = (x57 : @list.List[ClauseTree], x58 : @list.List[@kernel.Thm]) => prove_clause_trees_l(x57, x58)
     let prove_clause_tree_p = (x59 : ClauseTree, x60 : @list.List[@kernel.Thm]) => prove_clause_tree_p_l(x59, x60)
     match prove_clause_tree_p(tree, ths) {
       (th_3, Empty) => th_3
@@ -493,7 +493,7 @@ pub fn fprove_clause_tree(x61 : ClauseTree, x62 : @list.List[@kernel.Thm]) -> @k
   let tree = x61
   let ths = x62
   try {
-    let prove_clause_trees = (x63 : @list.List[ClauseTree], x64 : @list.List[@kernel.Thm]) => prove_clause_trees_l_1(x63, x64)
+    let _ = (x63 : @list.List[ClauseTree], x64 : @list.List[@kernel.Thm]) => prove_clause_trees_l_1(x63, x64)
     let prove_clause_tree_p = (x65 : ClauseTree, x66 : @list.List[@kernel.Thm]) => prove_clause_tree_p_l_1(x65, x66)
     match prove_clause_tree_p(tree, ths) {
       (th_3, Empty) => th_3
@@ -654,7 +654,7 @@ fn[TA, TB] instances_l(x82 : (@kernel.Term, TB), x83 : @list.List[(InstTree, TA)
   } else {
     let (not_instl, instl) = instances_l((tm_2, n_2), @lib.tl(insts_2))
     let (h, f_5) = @lib.hd(insts_2)
-    let (tm_p_4, n_p_4) = match h {
+    let (tm_p_4, _) = match h {
       InstTree::No_insts((tm_p_2, n_p_2)) => (tm_p_2, n_p_2)
       InstTree::Insts((tm_p_3, n_p_3, _)) => (tm_p_3, n_p_3)
     }
@@ -796,11 +796,11 @@ pub fn waterfall_v1(x108 : @list.List[((@kernel.Term, Bool)) -> (@list.List[(@ke
       ()
     }
     ignore(proof_print_term(tm_1))
-    let void_ = proof_print_newline(())
+    let _ = proof_print_newline(())
     let (tmil, proof) = induction((tm_1, false))
     dec_print_depth(proof(@lib.map((x114 : (@kernel.Term, Bool)) => waterfall_v1(heuristics, induction, x114), inc_print_depth(tmil))))
   }
-  let void__1 = proof_print_newline(())
+  let _ = proof_print_newline(())
   let tree = waterfall(heuristics, (tm, ind))
   let tmil_1 = fringe_of_clause_tree(tree)
   let thl = prove_pool(conv, @lib.map(fn(x115 : (@kernel.Term, Bool)) -> @kernel.Term raise {
@@ -820,7 +820,7 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
     let tm_1 = x120
     let constr_check = (@environment.max_var_depth(tm_1) > 12L)
     if constr_check {
-      let void_ = @lib.warn(true, "Reached maximum depth!")
+      let _ = @lib.warn(true, "Reached maximum depth!")
       raise Failure("cannot prove")
     } else {
       let heurn = try {
@@ -849,14 +849,14 @@ pub fn filtered_waterfall_v1(x116 : @list.List[((@kernel.Term, Bool)) -> (@list.
         ()
       }
       ignore(proof_print_term(tm_1))
-      let void__1 = proof_print_newline(())
+      let _ = proof_print_newline(())
       let (tmil, proof) = induction((tm_1, false))
       let t125 = inc_print_depth(tmil)
       let t123 = warehouse_1.prepend((tm_1, (Int::to_int64(@lib.length(heuristics)) + 1L)))
       dec_print_depth(proof(@lib.map((x124 : (@kernel.Term, Bool)) => filtered_waterfall_v1(heuristics, induction, t123, x124), t125)))
     }
   }
-  let void__2 = proof_print_newline(())
+  let _ = proof_print_newline(())
   let tree = filtered_waterfall(heuristics, @list.List([]), (tm, ind))
   let tmil_1 = fringe_of_clause_tree(tree)
   let thl = prove_pool(conv, @lib.map(fn(x126 : (@kernel.Term, Bool)) -> @kernel.Term raise {
@@ -883,12 +883,12 @@ pub fn conjuncts_heuristic(x127 : @kernel.Term, x128 : Bool) -> ((@list.List[(@k
 ///|
 /// `refl_heuristic`
 pub fn refl_heuristic(x131 : @kernel.Term, x132 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
-  let (tm, _ as i) = (x131, x132)
+  let (tm, _) = (x131, x132)
   try {
     let t133 = @equal.rhs(tm)
     if (@equal.lhs(tm) == t133) {
       (@list.List([]), (x135 : @list.List[@kernel.Thm]) => apply_fproof("refl_heuristic", fn(x134 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
-        let ths = x134
+        let _ = x134
         @kernel.refl(@equal.lhs(tm))
       }, @list.List([]), x135))
     } else {
@@ -938,7 +938,7 @@ pub fn clausal_form_heuristic(x136 : @kernel.Term, x137 : Bool) -> ((@list.List[
       let tm_p = @equal.rhs(@kernel.concl(th))
       if @support.is_t(tm_p) {
         proof_print_string_l("-> Clausal Form Heuristic", ())
-        (@list.List([]), (x146 : @list.List[@kernel.Thm]) => apply_fproof("clausal_form_heuristic", fn(x145 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
+        (@list.List([]), (x146 : @list.List[@kernel.Thm]) => apply_fproof("clausal_form_heuristic", fn(_ : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
           @bool.eqt_elim(th)
         }, @list.List([]), x146))
       } else {
@@ -976,11 +976,11 @@ fn[TA] result_string_l(x141 : @list.List[TA]) -> String raise {
 /// `meson_heuristic`
 pub fn meson_heuristic(x152 : @list.List[@kernel.Thm], x153 : (@kernel.Term, Bool)) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
   let l = x152
-  let (tm, _ as i) = x153
+  let (tm, _) = x153
   try {
     let meth = @meson.meson(l.concat(@environment.rewrite_rules(())), tm)
     (@list.List([]), (x155 : @list.List[@kernel.Thm]) => apply_fproof("meson_heuristic", fn(x154 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
-      let ths = x154
+      let _ = x154
       meth
     }, @list.List([]), x155))
   } catch {
@@ -992,12 +992,12 @@ pub fn meson_heuristic(x152 : @list.List[@kernel.Thm], x153 : (@kernel.Term, Boo
 ///|
 /// `taut_heuristic`
 pub fn taut_heuristic(x156 : @kernel.Term, x157 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
-  let (tm, _ as i) = (x156, x157)
+  let (tm, _) = (x156, x157)
   try {
     let tautthm = @class.taut(tm)
     proof_print_string_l("-> Tautology Heuristic", ())
     (@list.List([]), (x159 : @list.List[@kernel.Thm]) => apply_fproof("taut_heuristic", fn(x158 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
-      let ths = x158
+      let _ = x158
       tautthm
     }, @list.List([]), x159))
   } catch {

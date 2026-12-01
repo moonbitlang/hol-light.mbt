@@ -1482,7 +1482,7 @@ fn step_34() -> Unit raise {
     } else if @kernel.is_var(tm) {
       @list.List([@kernel.refl(tm)])
     } else {
-      let (con, args_1) = @basics.strip_comb(tm)
+      let (con, _) = @basics.strip_comb(tm)
       let prjths = create_projections(@kernel.dest_const(con).0)
       let atm = @kernel.rand(@kernel.rand(@kernel.concl(@lib.hd(prjths))))
       let instn = @drule.term_match(@list.List([]), atm, tm)
@@ -2523,7 +2523,7 @@ fn step_61() -> Unit raise {
       raise Failure("let_CONV")
     } else {
       let abstm = @lib.hd(pargs)
-      let (vs, bod) = @basics.strip_gabs(abstm)
+      let (vs, _) = @basics.strip_gabs(abstm)
       let es = @lib.tl(pargs)
       let n = Int::to_int64(@lib.length(es))
       if Int::to_int64(@lib.length(vs)) != n {
@@ -2554,7 +2554,7 @@ fn step_62() -> Unit raise {
   ) -> Bool raise {
     let tm = x234
     try {
-      let (assigs, bod) = @basics.dest_let(tm)
+      let (assigs, _) = @basics.dest_let(tm)
       @lib.forall(
         (x240 : (@kernel.Term, @kernel.Term)) => {
           @lib.uncurry(
@@ -2666,7 +2666,7 @@ fn step_62() -> Unit raise {
       e => raise e
     }
     let tm_2 = @basics.follow_path(path, w)
-    let (assigs_1, bod_1) = @basics.dest_let(tm_2)
+    let (assigs_1, _) = @basics.dest_let(tm_2)
     let abbrevs = @lib.mapfilter(
       fn(x259 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
         let (x, y) = x259
@@ -2819,12 +2819,12 @@ fn step_62() -> Unit raise {
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
         ) raise) raise {
-          let (asl_p, w_p) = x279
+          let (_, w_p) = x279
           let tm_p = @basics.follow_path(path, w_p)
           let t281 = let_conv(tm_p)
           @tactics.conv_tac(
             @equal.path_conv(path, fn(
-              x282 : @kernel.Term,
+              _ : @kernel.Term,
             ) -> @kernel.Thm raise {
               t281
             }),
@@ -2854,7 +2854,7 @@ pub fn sublet_conv(
     let tm = x286
     match tm {
       @kernel.Term::Comb(@kernel.Term::Const("LET", _), _) => @kernel.refl(tm)
-      @kernel.Term::Comb(l, r) => @equal.comb2_conv(largconv, conv)(tm)
+      @kernel.Term::Comb(_, _) => @equal.comb2_conv(largconv, conv)(tm)
       _ => raise Failure("SUBLET_CONV")
     }
   }

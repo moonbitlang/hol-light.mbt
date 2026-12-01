@@ -77,8 +77,8 @@ pub impl @lib.OHash for Ite with fn ohash_visit(self, h) {
 pub fn norm_v1(x1 : Ite) -> Ite raise {
   let e = x1
   match e {
-    Ite::Ite(Ite::False, y, z) => norm_v1(z)
-    Ite::Ite(Ite::True, y_1, z_1) => norm_v1(y_1)
+    Ite::Ite(Ite::False, _, z) => norm_v1(z)
+    Ite::Ite(Ite::True, y_1, _) => norm_v1(y_1)
     Ite::Ite(Ite::Atomic(i), y_2, z_2) => {
       let t2 = norm_v1(z_2)
       let t3 = norm_v1(y_2)
@@ -224,7 +224,7 @@ fn step_8() -> Unit raise {
   let t24 = @simp.rewrite_tac(@list.List([@arith.left_add_distrib(), @arith.right_add_distrib(), @arith.mult_clauses()]))
   let t23 = @tactics.try_tac(@int.arith_tac)
   let t22 = @simp.rewrite_tac(@list.List([sizeof_()]))
-  let t21 = @tactics.pop_assum_list(fn(x20 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     @tactics.all_tac
   })
   let t19 = @tactics.first_x_assum(@tactics.match_mp_tac)

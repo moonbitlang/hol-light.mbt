@@ -148,7 +148,7 @@ fn step_2() -> Unit raise {
     if @basics.is_neg(fm) {
       let thm1 = simplify_conv_rec(@basics.dest_neg(fm))
       let thm2 = @equal.ap_term(not_tm, thm1)
-      let (l, r) = @kernel.dest_eq(@kernel.concl(thm2))
+      let (_, r) = @kernel.dest_eq(@kernel.concl(thm2))
       let thm3 = simplify1_conv(r)
       @kernel.trans(thm2, thm3)
     } else {
@@ -159,7 +159,7 @@ fn step_2() -> Unit raise {
         let a_thm = @lib.curry(fn(x5 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
           @kernel.mk_comb_rule(x5.0, x5.1)
         }, @equal.ap_term(op, l_thm), r_thm)
-        let (al, ar) = @kernel.dest_eq(@kernel.concl(a_thm))
+        let (_, ar) = @kernel.dest_eq(@kernel.concl(a_thm))
         let thm = simplify1_conv(ar)
         @kernel.trans(a_thm, thm)
       } else {
@@ -168,7 +168,7 @@ fn step_2() -> Unit raise {
           let bod_thm = simplify_conv_rec(bod)
           let lam_thm = @kernel.abs_rule(x, bod_thm)
           let q_thm = @equal.ap_term(ex_tm, lam_thm)
-          let (l_2, r_2) = @kernel.dest_eq(@kernel.concl(q_thm))
+          let (_, r_2) = @kernel.dest_eq(@kernel.concl(q_thm))
           let thm_1 = simplify1_conv(r_2)
           @kernel.trans(q_thm, thm_1)
         } else {
@@ -185,7 +185,7 @@ fn step_2() -> Unit raise {
 /// `REAL_LEAF_CONV`
 pub fn real_leaf_conv(x6 : @kernel.Term) -> @kernel.Thm raise {
   let fm = x6
-  let (op, l, r) = @rqe_lib.get_binop(fm)
+  let (op, _, _) = @rqe_lib.get_binop(fm)
   if (op == @rqe_real.rlt()) {
     @calc_rat.real_rat_lt_conv(fm)
   } else {

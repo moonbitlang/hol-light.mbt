@@ -138,10 +138,10 @@ fn step_2() -> Unit raise {
                   e => raise e
                 }
               }
-              (More(c_5, tail=cs_1), @kernel.Term::Comb(@kernel.Term::Comb(_, l), r)) => {
+              (More(c_5, tail=cs_1), @kernel.Term::Comb(@kernel.Term::Comb(_, _), r)) => {
                 let (rl, rth) = conv(cs_1, r)
                 try {
-                  let (lth, lth_p) = @lib.apply(uths_2, c_5)
+                  let (_, lth_p) = @lib.apply(uths_2, c_5)
                   let th_4 = @kernel.mk_comb_rule(lth_p, rth)
                   (rl, @kernel.trans(th_4, if (rl < 0L) {
                     @lib.array_get(upth_l_neg, @lib.int64_to_int((-(rl))))

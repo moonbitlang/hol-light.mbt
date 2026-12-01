@@ -26,7 +26,7 @@ test "Rqe/basic matches Rqe/basic.ml" {
   log.attempt("IMP_AND_THM", () => sthm(@basic.imp_and_thm()))
   log.attempt("AND_IMP_THM", () => sthm(@basic.and_imp_thm()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

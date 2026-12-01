@@ -148,7 +148,7 @@ pub fn goal_types(x19 : Unit) -> Unit raise {
     print_term_types((fn(x20 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
       x20.1
     })(x21))
-  })((fn(x22 : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+  })((fn(_ : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
     @tactics.top_goal()
   })(()))
 }
@@ -161,7 +161,7 @@ pub fn assum(x23 : Int64) -> @kernel.Term raise {
     ((x24 : @list.List[@kernel.Term]) => @rqe_lib.rev_ith(i, x24))((fn(x25 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] raise {
       x25.0
     })(x26))
-  })((fn(x27 : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+  })((fn(_ : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
     @tactics.top_goal()
   })(()))
 }
@@ -176,7 +176,7 @@ pub fn assum_types(x28 : Int64) -> Unit raise {
     })((fn(x31 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] raise {
       x31.0
     })(x32))
-  })((fn(x33 : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+  })((fn(_ : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
     @tactics.top_goal()
   })(()))
 }
@@ -268,7 +268,7 @@ pub fn print_trace_thm(x40 : Bool, x41 : String, x42 : @kernel.Thm) -> Unit rais
   let hyps = x40
   let msg = x41
   let th = x42
-  let (asl, tm) = @kernel.dest_thm(th)
+  let (_, _) = @kernel.dest_thm(th)
   {
     @pp.std_formatter.open_hbox()
   }

@@ -247,7 +247,7 @@ fn step_9() -> Unit raise {
   let condconv : (@kernel.Term) -> @kernel.Thm raise = fn(x31 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x31
     match tm {
-      @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("COND", _), p), _), _) => pconv(tm)
+      @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("COND", _), _), _), _) => pconv(tm)
       _ => raise Failure("condconv")
     }
   }
@@ -311,7 +311,7 @@ fn step_10() -> Unit raise {
   fn conv(x53 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x53
     match tm_1 {
-      @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("group_pow", _), g), x), ntm) => {
+      @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("group_pow", _), _), _), ntm) => {
         let n = @basics.dest_numeral(ntm)
         if @num.eq_num(n, @pocklington.num_0()) {
           conv_0(tm_1)

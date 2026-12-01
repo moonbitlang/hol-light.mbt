@@ -2168,7 +2168,7 @@ fn step_136() -> Unit raise {
   complex_rat_pow_conv_c.set(fn(x108 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x108
     let (lop, r) = @kernel.dest_comb(tm)
-    let (op, bod) = @kernel.dest_comb(lop)
+    let (_, bod) = @kernel.dest_comb(lop)
     let th1 = @kernel.inst_rule(@list.List([(@kernel.rand(bod), x_tm), (r, n_tm)]), pth)
     let (tm1, tm2) = @kernel.dest_comb(@kernel.concl(th1))
     if (@kernel.rand(tm1) != tm) {
@@ -5771,7 +5771,7 @@ fn step_304() -> Unit raise {
     })(((x889 : @kernel.Thm) => @bool.spec(t888, x889))(x890))
   }), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t891), t892), t893), t894), t926])
   let t884 = @class.asm_cases_tac(@term_syntax.parse_term("(c : (Num) -> Cart[Real, 2])((n : Num)) == Cx(real_of_num(0))"))
-  let t883 = @tactics.disch_then(fn(x882 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t883 = @tactics.disch_then(fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     @tactics.all_tac
   })
   let t881 = @simp.simp_tac(@list.List([@equal.gsym(@iterate.numseg_rrec())]))

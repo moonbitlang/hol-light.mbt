@@ -376,8 +376,8 @@ fn step_1() -> Unit raise {
       ) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise {
         let ph2 = x70
         match (ph1, ph2) {
-          ((Empty, h), p_1) => (@list.List([]), h)
-          (p_2, (Empty, h_1)) => (@list.List([]), h_1)
+          ((Empty, h), _) => (@list.List([]), h)
+          (_, (Empty, h_1)) => (@list.List([]), h_1)
           ((More(cm1_1, tail=ptl1), his1), (More(cm2, tail=ptl2), his2)) => {
             let t72 = History::Mmul(
               mdiv((@num.minus_num(cm_4.0), cm_4.1))(cm2),
@@ -415,7 +415,7 @@ fn step_1() -> Unit raise {
       Empty => basis_3
       More((l_4, (p1_4, p2_4)), tail=opairs_1) => {
         let t107 = reduce(basis_3, spoly(l_4)(p1_4)(p2_4))
-        let (sp, hist_2) as sph = monic_l(t107.0, t107.1)
+        let (sp, _) as sph = monic_l(t107.0, t107.1)
         if sp == @list.List([]) ||
           ((x93, x94, x95) => criterion2_l(mdiv, x93, x94, x95))(
             basis_3,
@@ -620,7 +620,7 @@ fn step_1() -> Unit raise {
       fn(
         x127 : (@list.List[(@num.Num, @list.List[Int64])], History),
       ) -> Bool raise {
-        let (p_14, h_2) = x127
+        let (p_14, _) = x127
         Int::to_int64(@lib.length(p_14)) == 1L &&
         @lib.forall(
           fn(x128 : Int64) -> Bool raise { 0L == x128 },
@@ -671,7 +671,7 @@ fn step_1() -> Unit raise {
               @num.num_1,
               @lib.map(
                 fn(x163 : @kernel.Term) -> Int64 raise {
-                  let x_4 = x163
+                  let _ = x163
                   0L
                 },
                 vars_4,
@@ -683,7 +683,7 @@ fn step_1() -> Unit raise {
               @num.num_1,
               @lib.map(
                 fn(x164 : @kernel.Term) -> Int64 raise {
-                  let x_5 = x164
+                  let _ = x164
                   0L
                 },
                 vars_p,
@@ -1185,7 +1185,7 @@ fn step_1() -> Unit raise {
                   x_6,
                   @lib.map(
                     fn(x243 : @kernel.Term) -> Int64 raise {
-                      let v_1 = x243
+                      let _ = x243
                       0L
                     },
                     vars_5,
@@ -1416,7 +1416,7 @@ fn step_1() -> Unit raise {
           let (x_8, th1_1) = @bool.spec_var(
             @bool.conjunct1(@bool.conjunct2(ring_integral)),
           )
-          let (y_3, th2_1) = @bool.spec_var(th1_1)
+          let (_, th2_1) = @bool.spec_var(th1_1)
           let (z, th3) = @bool.spec_var(th2_1)
           let sub_eq_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
             fn(
@@ -1543,7 +1543,7 @@ fn step_1() -> Unit raise {
             @pp.std_formatter.print_newline()
             let km = @lib.map(
               fn(x306 : @kernel.Term) -> Int64 raise {
-                let x_11 = x306
+                let _ = x306
                 0L
               },
               vars_10,
@@ -1677,7 +1677,7 @@ fn step_1() -> Unit raise {
             @equal.rand_conv(@equal.binop_conv(ring_normalize_conv)),
             th1_5,
           )
-          let (l_19, r_9) = @kernel.dest_eq(@kernel.rand(@kernel.concl(th2_5)))
+          let (l_19, _) = @kernel.dest_eq(@kernel.rand(@kernel.concl(th2_5)))
           let t333 = @kernel.refl(l_19)
           @kernel.eq_mp(@bool.eqf_intro(th2_5), t333)
         } else if nths == @list.List([]) && !@kernel.is_var(ring_neg_tm) {
@@ -1763,7 +1763,7 @@ fn step_1() -> Unit raise {
                 i_2,
                 @lib.filter(
                   fn(x344 : (@num.Num, @list.List[Int64])) -> Bool raise {
-                    let (c_11, m_12) = x344
+                    let (c_11, _) = x344
                     @num.gt_num(c_11, @num.num_0)
                   },
                   p_18,
@@ -1788,7 +1788,7 @@ fn step_1() -> Unit raise {
                   },
                   @lib.filter(
                     fn(x347 : (@num.Num, @list.List[Int64])) -> Bool raise {
-                      let (c_13, m_14) = x347
+                      let (c_13, _) = x347
                       @num.lt_num(c_13, @num.num_0)
                     },
                     p_19,
@@ -1850,7 +1850,7 @@ fn step_1() -> Unit raise {
             @equal.rand_conv(@equal.binop_conv(ring_normalize_conv)),
             t356,
           )
-          let (l_23, r_10) = @kernel.dest_eq(@kernel.rand(@kernel.concl(th4)))
+          let (l_23, _) = @kernel.dest_eq(@kernel.rand(@kernel.concl(th4)))
           let t357 = @kernel.refl(l_23)
           @kernel.eq_mp(@bool.eqf_intro(th4), t357)
         }
@@ -2044,7 +2044,7 @@ fn[TB] grob_pow_l(
         @num.num_1,
         @lib.map(
           fn(x42 : TB) -> Int64 raise {
-            let v = x42
+            let _ = x42
             0L
           },
           vars,
@@ -2061,8 +2061,8 @@ fn[TC : Eq + @lib.OCompare + @lib.OHash, TD, TE] mlcm_l(
   x48 : (TE, @list.List[TC]),
   x49 : (TD, @list.List[TC]),
 ) -> (@num.Num, @list.List[TC]) raise {
-  let (c1_3, m1_4) = x48
-  let (c2_3, m2_4) = x49
+  let (_, m1_4) = x48
+  let (_, m2_4) = x49
   (
     @num.num_1,
     @lib.map2(
@@ -2110,7 +2110,7 @@ fn[TG : Eq + @lib.OCompare + @lib.OHash] monic_l(
     (pol_3, hist_1)
   } else {
     let (c_p, m_p) = @lib.hd(pol_3)
-    let t78 = @lib.map(fn(x77 : TG) -> Int64 raise { 0L }, m_p)
+    let t78 = @lib.map(fn(_ : TG) -> Int64 raise { 0L }, m_p)
     let t79 = History::Mmul((@num.div_num(@num.num_1, c_p), t78), hist_1)
     (
       @lib.map(
@@ -2133,8 +2133,8 @@ fn[TH, TI, TJ, TK] forder_l(
   x80 : ((TJ, @list.List[Int64]), TK),
   x81 : ((TH, @list.List[Int64]), TI),
 ) -> Bool raise {
-  let ((c1_4, m1_5), _) = x80
-  let ((c2_4, m2_5), _) = x81
+  let ((_, m1_5), _) = x80
+  let ((_, m2_5), _) = x81
   morder_lt(m1_5)(m2_5)
 }
 
@@ -2146,8 +2146,8 @@ fn[TL : Eq + @lib.OCompare + @lib.OHash] poly_lt_l(
   let p_3 = x82
   let q_2 = x83
   match (p_3, q_2) {
-    (p_4, Empty) => false
-    (Empty, q_3) => true
+    (_, Empty) => false
+    (Empty, _) => true
     (More((c1_5, m1_6), tail=o1_2), More((c2_5, m2_6), tail=o2_2)) =>
       @num.lt_num(c1_5, c2_5) ||
       (
@@ -2205,7 +2205,7 @@ fn[
     ((@list.List[(@num.Num, TP)], TQ), (@list.List[(@num.Num, TR)], TS)),
   ],
 ) -> Bool raise {
-  let ((p1_2, h1_1), (p2_2, h2)) = x90
+  let ((p1_2, _), (p2_2, _)) = x90
   let ppairs = x91
   !@lib.exists(
     fn(
@@ -2336,7 +2336,7 @@ fn[TBA] resolve_proof_l(
         (
           m_3,
           @list.List([
-            (@num.num_1, @lib.map(fn(x131 : TBA) -> Int64 raise { 0L }, vars_1)),
+            (@num.num_1, @lib.map(fn(_ : TBA) -> Int64 raise { 0L }, vars_1)),
           ]),
         ),
       ])
@@ -2513,7 +2513,7 @@ fn[TBC] grobner_ideal_l(
   x156 : @list.List[@list.List[(@num.Num, @list.List[Int64])]],
   x157 : @list.List[(@num.Num, @list.List[Int64])],
 ) -> @list.List[(Int64, @list.List[(@num.Num, @list.List[Int64])])] raise {
-  let grobner_ideal = (
+  let _ = (
     x155 : @list.List[TBC],
     x156 : @list.List[@list.List[(@num.Num, @list.List[Int64])]],
     x157 : @list.List[(@num.Num, @list.List[Int64])],

@@ -603,7 +603,7 @@ pub type Priority = Word
 ///|
 /// randomPriority
 fn step_4() -> Unit raise {
-  randompriority_c.set(fn(x113 : Unit) -> Int64 raise { @lib.random_bits() })
+  randompriority_c.set(fn(_ : Unit) -> Int64 raise { @lib.random_bits() })
 }
 
 ///|
@@ -767,9 +767,7 @@ pub fn[TA, TB, TC, TD] lowerprioritynode(
     { priority: p1, .. } =>
       match node2 {
         { priority: p2, .. } => comparepriority(p1)(p2) < 0L
-        _ => raise @lib.MatchFailure("tscript.ml:260")
       }
-    _ => raise @lib.MatchFailure("tscript.ml:259")
   }
 }
 
@@ -859,7 +857,6 @@ pub fn[TA, TB] nodeleftspine(
   let node_1 = x135
   match node_1 {
     { left, .. } => treeleftspine(acc_1.prepend(node_1), left)
-    _ => raise @lib.MatchFailure("tscript.ml:383")
   }
 }
 
@@ -887,7 +884,6 @@ pub fn[TA, TB] noderightspine(
   let node_1 = x139
   match node_1 {
     { right, .. } => treerightspine(acc_1.prepend(node_1), right)
-    _ => raise @lib.MatchFailure("tscript.ml:394")
   }
 }
 
@@ -943,7 +939,6 @@ pub fn[TA, TB] treeappend(
                 let left_1 = treeappend(tree1, left)
                 mktree(priority, left_1, key, value_1, right)
               }
-              _ => raise @lib.MatchFailure("tscript.ml:441")
             }
           } else {
             match node1 {
@@ -958,7 +953,6 @@ pub fn[TA, TB] treeappend(
                 let right_2 = treeappend(right_1, tree2)
                 mktree(priority_1, left_2, key_1, value_2, right_2)
               }
-              _ => raise @lib.MatchFailure("tscript.ml:447")
             }
           }
       }
@@ -1016,7 +1010,6 @@ pub fn[TA, TB, TC] nodepeek(
         treepeek(comparekey_1, pkey_1, right)
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:476")
   }
 }
 
@@ -1066,7 +1059,6 @@ pub fn[TA, TB, TC] nodepeekpath(
         )
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:496")
   }
 }
 
@@ -1084,7 +1076,6 @@ pub fn[TA, TB] addsidepath(
       } else {
         (mktree(priority, left, key, value_1, lefttree), righttree)
       }
-    _ => raise @lib.MatchFailure("tscript.ml:507")
   }
 }
 
@@ -1130,7 +1121,6 @@ pub fn[TA, TB] updatetree(
       } else {
         mktree(priority, left, key, value_1, tree)
       }
-    _ => raise @lib.MatchFailure("tscript.ml:520")
   }
 }
 
@@ -1206,7 +1196,6 @@ pub fn[TA, TB, TC] nodepartition(
           let (left_2, right_2) = addsidespath((left_1, right_1))(path)
           (left_2, Some((key, value_1)), right_2)
         }
-        _ => raise @lib.MatchFailure("tscript.ml:565")
       }
   }
 }
@@ -1248,7 +1237,6 @@ pub fn[TA, TB, TC] nodepeekkey(
         treepeekkey(comparekey_1, pkey_1, right)
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:582")
   }
 }
 
@@ -1282,7 +1270,6 @@ pub fn[TA, TB] treeinsert(
           }
           updatetreepath(Tree::Tree(node_2))(path)
         }
-        _ => raise @lib.MatchFailure("tscript.ml:605")
       }
   }
 }
@@ -1344,7 +1331,6 @@ pub fn[TA, TB, TC] nodedelete(
         Tree::Tree(node_3)
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:629")
   }
 }
 
@@ -1418,7 +1404,6 @@ pub fn[TA, TB, TC] nodemap(
         right: right_1,
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:691")
   }
 }
 
@@ -1481,7 +1466,6 @@ pub fn[TA, TB, TC, TD] nodemerge(
         }
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:719")
   }
 }
 
@@ -1543,7 +1527,6 @@ pub fn[TA, TB] nodeunion(
           }
         }
       }
-      _ => raise @lib.MatchFailure("tscript.ml:754")
     }
   }
 }
@@ -1596,7 +1579,6 @@ pub fn[TA, TB, TC, TD, TE] nodeintersect(
         Some(value_2) => mktree(priority, left_1, key, value_2, right_1)
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:787")
   }
 }
 
@@ -1643,7 +1625,6 @@ pub fn[TA, TB] nodeuniondomain(
       let node = mknodesingleton(priority, key, value_1)
       treecombine(left_1, node, right_1)
     }
-    _ => raise @lib.MatchFailure("tscript.ml:819")
   }
 }
 
@@ -1693,7 +1674,6 @@ pub fn[TA, TB] nodeintersectdomain(
         treeappend(left_1, right_1)
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:846")
   }
 }
 
@@ -1741,7 +1721,6 @@ pub fn[TA, TB] nodedifferencedomain(
           mktree(priority, left_1, key, value_1, right_1)
         }
       }
-      _ => raise @lib.MatchFailure("tscript.ml:872")
     }
   }
 }
@@ -1787,7 +1766,6 @@ pub fn[TA, TB] nodesubsetdomain(
       } else {
         false
       }
-    _ => raise @lib.MatchFailure("tscript.ml:897")
   })
 }
 
@@ -1797,7 +1775,6 @@ pub fn[TA, TB] nodepick(x263 : Node[TA, TB]) -> (TA, TB) raise {
   let node = x263
   match node {
     { key, value: value_1, .. } => (key, value_1)
-    _ => raise @lib.MatchFailure("tscript.ml:912")
   }
 }
 
@@ -1820,7 +1797,6 @@ pub fn[TA, TB] nodedeletepick(
   match node {
     { left, key, value: value_1, right, .. } =>
       ((key, value_1), treeappend(left, right))
-    _ => raise @lib.MatchFailure("tscript.ml:927")
   }
 }
 
@@ -1863,7 +1839,6 @@ pub fn[TA, TB] nodenth(x269 : Int64, x270 : Node[TA, TB]) -> (TA, TB) raise {
         treenth((n_1 - (k + 1L)), right)
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:947")
   }
 }
 
@@ -1921,7 +1896,6 @@ pub fn[TA, TB] nodedeletenth(
         (key_value_1, Tree::Tree(node_3))
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:966")
   }
 }
 
@@ -2946,8 +2920,8 @@ pub fn[TA, TB] equaldomain(
   let m1 = x421
   let m2 = x422
   equal(
-    fn(x424 : TB) -> ((TB) -> Bool raise) raise {
-      fn(x423 : TB) -> Bool raise { true }
+    fn(_ : TB) -> ((TB) -> Bool raise) raise {
+      fn(_ : TB) -> Bool raise { true }
     },
     m1,
     m2,
@@ -3097,7 +3071,7 @@ pub fn[TA, TB] map_v1(
 /// `domain`
 pub fn[TA, TB] domain(x447 : Map[TA, TB]) -> Set[TA] raise {
   let m = x447
-  Set::Set(transform(fn(x448 : TB) -> Unit raise { () })(m))
+  Set::Set(transform(fn(_ : TB) -> Unit raise { () })(m))
 }
 
 ///|
@@ -9338,7 +9312,7 @@ pub fn symbols(x1452 : Term) -> Int64 raise {
     match x1454 {
       Empty => n
       More(Term::Var(_), tail=tms) => sz((n + var_symbols()), tms)
-      More(Term::Fn((letc, args)), tail=tms_1) =>
+      More(Term::Fn((_, args)), tail=tms_1) =>
         sz((n + fn_symbols()), args.concat(tms_1))
     }
   }
@@ -10691,17 +10665,9 @@ pub extend Subst with @lib.OCompare::{ocompare}
 pub extend Subst with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_Subst(x : Subst) -> Int {
-  match x {
-    Subst(_) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for Subst with fn ocompare(self, other) {
   match (self, other) {
     (Subst(a0), Subst(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Subst(self).compare(ocaml_rank_Subst(other))
   }
 }
 
@@ -11236,7 +11202,7 @@ pub fn unify(x1733 : Subst, x1734 : Term, x1735 : Term) -> Subst raise {
   let solve = (x1736 : Subst, x1737 : @list.List[(Term, Term)]) => {
     solve_l(x1736, x1737)
   }
-  let solve_p = (x1739 : Subst, x1740 : (Term, Term, @list.List[(Term, Term)])) => {
+  let _ = (x1739 : Subst, x1740 : (Term, Term, @list.List[(Term, Term)])) => {
     solve_p_l(x1739, x1740)
   }
   solve(sub, @list.List([(tm1, tm2)]))
@@ -20152,13 +20118,6 @@ pub extend Thm with @lib.OCompare::{ocompare}
 pub extend Thm with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_Thm(x : Thm) -> Int {
-  match x {
-    Thm(_, _) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for Thm with fn ocompare(self, other) {
   match (self, other) {
     (Thm(a0, a1), Thm(b0, b1)) => {
@@ -20168,7 +20127,6 @@ pub impl @lib.OCompare for Thm with fn ocompare(self, other) {
       }
       @lib.compare(a1, b1)
     }
-    _ => ocaml_rank_Thm(self).compare(ocaml_rank_Thm(other))
   }
 }
 
@@ -20367,7 +20325,7 @@ pub fn inferencetypetostring(x2997 : InferenceType) -> String raise {
 /// `toString`
 pub fn tostring_v8(x2998 : Thm) -> String raise {
   match x2998 {
-    Thm::Thm(cl, (inftype, ths)) => {
+    Thm::Thm(cl, (inftype, _)) => {
       let t2999 = ": " + tostring_v7(cl)
       inferencetypetostring(inftype) + t2999
     }
@@ -20851,7 +20809,7 @@ pub fn reconstruct(
     (InferenceType::Refl, Empty) =>
       match
         findl_v7(
-          fn(x3038 : (Bool, (String, @list.List[Term]))) -> Bool raise { true },
+          fn(_ : (Bool, (String, @list.List[Term]))) -> Bool raise { true },
           cl,
         ) {
         Some(lit) => Inference1::Refl(destrefl_v2(lit))
@@ -20966,7 +20924,7 @@ pub fn proof(x3040 : Thm) -> @list.List[(Thm, Inference1)] raise {
     let ths_5 = x3048
     fn(x3049 : Thm) -> @list.List[(Thm, Inference1)] raise {
       let th_5 = x3049
-      let (ths_6, acc_3) = addproof(th_5, (ths_5, @list.List([])))
+      let (_, acc_3) = addproof(th_5, (ths_5, @list.List([])))
       @lib.rev(acc_3)
     }
   }
@@ -21325,7 +21283,7 @@ pub fn allconv(x3074 : Term) -> (Term, Thm) raise {
 
 ///|
 /// `noConv`
-pub fn noconv(x3075 : Term) -> (Term, Thm) raise {
+pub fn noconv(_ : Term) -> (Term, Thm) raise {
   raise Failure("noConv")
 }
 
@@ -21630,8 +21588,8 @@ pub fn repeattopdownconv(
 ) -> ((Term) -> (Term, Thm) raise) raise {
   let conv = x3134
   let f = (x3136 : Term) => f_l_2(conv, x3136)
-  let g = (x3138 : Term) => g_l(conv, x3138)
-  let h = (x3140 : Term) => h_l(conv, x3140)
+  let _ = (x3138 : Term) => g_l(conv, x3138)
+  let _ = (x3140 : Term) => h_l(conv, x3140)
   f
 }
 
@@ -21673,7 +21631,7 @@ pub fn allliterule(
 ///|
 /// `noLiterule`
 pub fn noliterule(
-  x3143 : (Bool, (String, @list.List[Term])),
+  _ : (Bool, (String, @list.List[Term])),
 ) -> (Literal, Thm) raise {
   raise Failure("noLiterule")
 }
@@ -22003,7 +21961,7 @@ pub fn allrule(x3186 : Thm) -> Thm raise {
 
 ///|
 /// `noRule`
-pub fn norule(x3187 : Thm) -> Thm raise {
+pub fn norule(_ : Thm) -> Thm raise {
   raise Failure("noRule")
 }
 
@@ -23126,9 +23084,9 @@ pub(all) struct Fixed {
 /// uselessFixedFunction
 fn step_141() -> Unit raise {
   uselessfixedfunction_c.set(fn(
-    x3331 : Size,
+    _ : Size,
   ) -> ((@list.List[Int64]) -> Int64? raise) raise {
-    fn(x3330 : @list.List[Int64]) -> Int64? raise { None }
+    fn(_ : @list.List[Int64]) -> Int64? raise { None }
   })
 }
 
@@ -23149,9 +23107,9 @@ pub fn uselessfixedfunction(
 /// uselessFixedRelation
 fn step_142() -> Unit raise {
   uselessfixedrelation_c.set(fn(
-    x3333 : Size,
+    _ : Size,
   ) -> ((@list.List[Int64]) -> Bool? raise) raise {
-    fn(x3332 : @list.List[Int64]) -> Bool? raise { None }
+    fn(_ : @list.List[Int64]) -> Bool? raise { None }
   })
 }
 
@@ -23277,7 +23235,6 @@ pub fn peekfunctionfixed(
   let name_arity = x3344
   match fix {
     { functions: fns, .. } => peek_v5(fns, name_arity)
-    _ => raise @lib.MatchFailure("tscript.ml:5127")
   }
 }
 
@@ -23291,7 +23248,6 @@ pub fn peekrelationfixed(
   let name_arity = x3346
   match fix {
     { relations: rels, .. } => peek_v5(rels, name_arity)
-    _ => raise @lib.MatchFailure("tscript.ml:5133")
   }
 }
 
@@ -23339,7 +23295,6 @@ pub fn insertfunctionfixed(
       let fns_1 = insert_v4(fns, name_arity_fun)
       Fixed::{ functions: fns_1, relations: rels, }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:5149")
   }
 }
 
@@ -23359,13 +23314,12 @@ pub fn insertrelationfixed(
       let rels_1 = insert_v4(rels, name_arity_rel)
       Fixed::{ functions: fns, relations: rels_1, }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:5158")
   }
 }
 
 ///|
 /// `union`
-pub fn[TA, TB] union_v35(x3357 : TB) -> TA raise {
+pub fn[TA, TB] union_v35(_ : TB) -> TA raise {
   raise Bug::Bug("Model.unionFixed: nameArity clash")
 }
 
@@ -23382,9 +23336,7 @@ pub fn unionfixed(x3358 : Fixed, x3359 : Fixed) -> Fixed raise {
           let rels = union_v13(union_v35, rels1, rels2)
           Fixed::{ functions: fns, relations: rels, }
         }
-        _ => raise @lib.MatchFailure("tscript.ml:5169")
       }
-    _ => raise @lib.MatchFailure("tscript.ml:5168")
   }
 }
 
@@ -23415,7 +23367,7 @@ pub fn unionlistfixed(x : @list.List[Fixed]) -> Fixed raise {
 
 ///|
 /// `hasTypeFn`
-pub fn[TA, TB] hastypefn(x3362 : TB, x3363 : @list.List[TA]) -> TA? raise {
+pub fn[TA, TB] hastypefn(_ : TB, x3363 : @list.List[TA]) -> TA? raise {
   let elts = x3363
   match elts {
     More(x, tail=More(_, tail=Empty)) => Some(x)
@@ -23426,7 +23378,7 @@ pub fn[TA, TB] hastypefn(x3362 : TB, x3363 : @list.List[TA]) -> TA? raise {
 ///|
 /// `eqRel`
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] eqrel(
-  x3364 : TA,
+  _ : TA,
   x3365 : @list.List[TB],
 ) -> Bool? raise {
   let elts = x3365
@@ -23510,9 +23462,7 @@ pub fn mapfixed(x3370 : FixedMap, x3371 : Fixed) -> Fixed raise {
           let rels_1 = compose(relmap, rels)
           Fixed::{ functions: fns_1, relations: rels_1, }
         }
-        _ => raise @lib.MatchFailure("tscript.ml:5214")
       }
-    _ => raise @lib.MatchFailure("tscript.ml:5213")
   }
 }
 
@@ -23580,7 +23530,7 @@ pub fn projectionname(x3372 : Int64) -> Name raise {
 /// `projectionFn`
 pub fn[TA, TB] projectionfn(
   x3373 : Int64,
-  x3374 : TB,
+  _ : TB,
   x3375 : @list.List[TA],
 ) -> TA? raise {
   let i = x3373
@@ -24139,7 +24089,7 @@ pub fn sucfn(x3419 : Size) -> ((Int64) -> Int64? raise) raise {
 
 ///|
 /// `dividesRel`
-pub fn[TA] dividesrel(x3421 : TA, x3422 : Int64, x3423 : Int64) -> Bool? raise {
+pub fn[TA] dividesrel(_ : TA, x3422 : Int64, x3423 : Int64) -> Bool? raise {
   let x = x3422
   let y = x3423
   Some(divides_v1(x)(y))
@@ -24147,7 +24097,7 @@ pub fn[TA] dividesrel(x3421 : TA, x3422 : Int64, x3423 : Int64) -> Bool? raise {
 
 ///|
 /// `evenRel`
-pub fn[TA] evenrel(x3424 : TA, x3425 : Int64) -> Bool? raise {
+pub fn[TA] evenrel(_ : TA, x3425 : Int64) -> Bool? raise {
   let x = x3425
   Some(@lib.mod_int64(x, 2L) == 0L)
 }
@@ -24155,7 +24105,7 @@ pub fn[TA] evenrel(x3424 : TA, x3425 : Int64) -> Bool? raise {
 ///|
 /// `geRel`
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
-  x3426 : TA,
+  _ : TA,
   x3427 : TB,
   x3428 : TB,
 ) -> Bool? raise {
@@ -24167,7 +24117,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
 ///|
 /// `gtRel`
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gtrel(
-  x3429 : TA,
+  _ : TA,
   x3430 : TB,
   x3431 : TB,
 ) -> Bool? raise {
@@ -24178,7 +24128,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gtrel(
 
 ///|
 /// `isZeroRel`
-pub fn[TA] iszerorel(x3432 : TA, x3433 : Int64) -> Bool? raise {
+pub fn[TA] iszerorel(_ : TA, x3433 : Int64) -> Bool? raise {
   let x = x3433
   Some(x == 0L)
 }
@@ -24186,7 +24136,7 @@ pub fn[TA] iszerorel(x3432 : TA, x3433 : Int64) -> Bool? raise {
 ///|
 /// `leRel`
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
-  x3434 : TA,
+  _ : TA,
   x3435 : TB,
   x3436 : TB,
 ) -> Bool? raise {
@@ -24198,7 +24148,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
 ///|
 /// `ltRel`
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] ltrel(
-  x3437 : TA,
+  _ : TA,
   x3438 : TB,
   x3439 : TB,
 ) -> Bool? raise {
@@ -24209,7 +24159,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] ltrel(
 
 ///|
 /// `oddRel`
-pub fn[TA] oddrel(x3440 : TA, x3441 : Int64) -> Bool? raise {
+pub fn[TA] oddrel(_ : TA, x3441 : Int64) -> Bool? raise {
   let x = x3441
   Some(@lib.mod_int64(x, 2L) == 1L)
 }
@@ -24599,7 +24549,7 @@ pub fn addfn_v1(x3554 : Size, x3555 : Int64, x3556 : Int64) -> Int64? raise {
 
 ///|
 /// `divFn`
-pub fn[TA] divfn_v1(x3558 : TA, x3559 : Int64, x3560 : Int64) -> Int64? raise {
+pub fn[TA] divfn_v1(_ : TA, x3559 : Int64, x3560 : Int64) -> Int64? raise {
   let x = x3559
   let y = x3560
   if y == 0L {
@@ -24651,7 +24601,7 @@ pub fn multfn_v1(x3569 : Size, x3570 : Int64, x3571 : Int64) -> Int64? raise {
 
 ///|
 /// `negFn`
-pub fn[TA] negfn_v1(x3572 : TA, x3573 : Int64) -> Int64? raise {
+pub fn[TA] negfn_v1(_ : TA, x3573 : Int64) -> Int64? raise {
   let x = x3573
   if x == 0L {
     Some(0L)
@@ -24662,7 +24612,7 @@ pub fn[TA] negfn_v1(x3572 : TA, x3573 : Int64) -> Int64? raise {
 
 ///|
 /// `preFn`
-pub fn[TA] prefn_v1(x3574 : TA, x3575 : Int64) -> Int64? raise {
+pub fn[TA] prefn_v1(_ : TA, x3575 : Int64) -> Int64? raise {
   let x = x3575
   if x == 0L {
     None
@@ -24800,7 +24750,7 @@ pub fn gtrel_v1(
 
 ///|
 /// `isZeroRel`
-pub fn[TA] iszerorel_v1(x3593 : TA, x3594 : Int64) -> Bool? raise {
+pub fn[TA] iszerorel_v1(_ : TA, x3594 : Int64) -> Bool? raise {
   let x = x3594
   Some(x == 0L)
 }
@@ -25429,7 +25379,7 @@ pub fn differencefn(x3713 : Size, x3714 : Int64, x3715 : Int64) -> Int64? raise 
 
 ///|
 /// `emptyFn`
-pub fn[TA] emptyfn(x3716 : TA) -> Int64? raise {
+pub fn[TA] emptyfn(_ : TA) -> Int64? raise {
   Some(0L)
 }
 
@@ -25908,7 +25858,7 @@ pub fn basefix() -> Fixed {
 fn[TA] suc2fn_l(
   sucfn_1 : (Size) -> ((@list.List[Int64]) -> Int64? raise) raise,
   x3815 : Size,
-  x3816 : TA,
+  _ : TA,
   x3817 : Int64,
 ) -> Element? raise {
   let sz = x3815
@@ -25979,17 +25929,9 @@ pub extend Valuation with @lib.OCompare::{ocompare}
 pub extend Valuation with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_Valuation(x : Valuation) -> Int {
-  match x {
-    Valuation(_) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for Valuation with fn ocompare(self, other) {
   match (self, other) {
     (Valuation(a0), Valuation(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Valuation(self).compare(ocaml_rank_Valuation(other))
   }
 }
 
@@ -26365,7 +26307,6 @@ pub fn gettables(x3867 : Tables, x3868 : (String, Int64)) -> Table raise {
         }
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:5761")
   }
 }
 
@@ -26383,7 +26324,6 @@ pub fn lookuptables(
       let table = gettables(tables, (n, a))
       lookuptable(vn, vr, table, elts)
     }
-    _ => raise @lib.MatchFailure("tscript.ml:5780")
   }
 }
 
@@ -26401,7 +26341,6 @@ pub fn updatetables(
       let table = gettables(tables, (n, a))
       updatetable(vn, table, (elts, r))
     }
-    _ => raise @lib.MatchFailure("tscript.ml:5790")
   }
 }
 
@@ -26451,7 +26390,6 @@ pub fn newmodel(x3873 : Parameters) -> Model raise {
             randomrelations: rndrels,
           }
         }
-        _ => raise @lib.MatchFailure("tscript.ml:5813")
       }
   }
 }
@@ -26486,7 +26424,6 @@ pub fn peekfixedfunction(
         None => None
         Some(fixfn) => fixfn(elts)
       }
-    _ => raise @lib.MatchFailure("tscript.ml:5832")
   }
 }
 
@@ -26515,7 +26452,6 @@ pub fn peekfixedrelation(
         None => None
         Some(fixrel) => fixrel(elts)
       }
-    _ => raise @lib.MatchFailure("tscript.ml:5842")
   }
 }
 
@@ -26591,7 +26527,7 @@ pub fn destterm(x3888 : Term) -> Term raise {
   let tm = x3888
   match tm {
     Term::Var(_) => tm
-    Term::Fn(f_tms) =>
+    Term::Fn(_) =>
       match stripapp(tm) {
         (_, Empty) => tm
         (Term::Var(_) as v, tms) => Term::Fn((appname(), tms.prepend(v)))
@@ -26613,7 +26549,6 @@ pub fn interpretfunction(
     None =>
       match vm {
         { randomfunctions: rndfns, .. } => lookuptables(rndfns, n_elts)
-        _ => raise @lib.MatchFailure("tscript.ml:5886")
       }
   }
 }
@@ -26632,7 +26567,6 @@ pub fn interpretrelation(
       match vm {
         { randomrelations: rndrels, .. } =>
           inttobool(lookuptables(rndrels, n_elts))
-        _ => raise @lib.MatchFailure("tscript.ml:5895")
       }
   }
 }
@@ -26678,7 +26612,7 @@ pub fn interpretformula(
   let interpret = (x3902 : Valuation, x3903 : Formula) => {
     interpret_l(vm, vn, x3902, x3903)
   }
-  let interpret_p = (
+  let _ = (
     x3905 : Valuation,
     x3906 : Formula,
     x3907 : String,
@@ -26947,7 +26881,6 @@ pub fn updatefunction(
       match updatetables(rndfns, func_elts_elt) {
         _ => ()
       }
-    _ => raise @lib.MatchFailure("tscript.ml:5991")
   }
 }
 
@@ -26964,7 +26897,6 @@ pub fn updaterelation(
       match updatetables(rndrels, (rel_elts, booltoint(pol))) {
         _ => ()
       }
-    _ => raise @lib.MatchFailure("tscript.ml:5999")
   }
 }
 
@@ -27831,13 +27763,6 @@ pub extend TermNet with @lib.OCompare::{ocompare}
 pub extend TermNet with @lib.OHash::{ohash_visit}
 
 ///|
-fn[TA] ocaml_rank_TermNet(x : TermNet[TA]) -> Int {
-  match x {
-    Net(_, _, _) => 1000000
-  }
-}
-
-///|
 pub impl[TA : @lib.OCompare] @lib.OCompare for TermNet[TA] with fn ocompare(
   self,
   other,
@@ -27854,7 +27779,6 @@ pub impl[TA : @lib.OCompare] @lib.OCompare for TermNet[TA] with fn ocompare(
       }
       @lib.compare(a2, b2)
     }
-    _ => ocaml_rank_TermNet(self).compare(ocaml_rank_TermNet(other))
   }
 }
 
@@ -28065,10 +27989,7 @@ pub fn[TA] filter_v27(
       TermNet::Net(p, k, Some((_, n_3))) =>
         TermNet::Net(p, k, netsize((x4068 => filt_l(pred, x4068))(n_3)))
     }
-  }) catch {
-    Failure(_) => raise Bug::Bug("Term_net.filter: should never fail")
-    e => raise e
-  }
+  })
 }
 
 ///|
@@ -29497,7 +29418,7 @@ pub fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] raise {
 /// `size`
 pub fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 raise {
   match x4221 {
-    { empty: empty_1, unitn, nonunit: { clauses } } => {
+    { empty: empty_1, unitn, nonunit: { clauses, .. } } => {
       let t4223 = size_v2(clauses)
       let t4222 = size_v21(unitn)
       ((Int::to_int64(@lib.length(empty_1)) + t4222) + t4223)
@@ -29547,7 +29468,6 @@ pub fn[TA] insert_v13(
                 }
                 Subsume::{ empty: empty_1, unitn, nonunit: nonunit_1, }
               }
-              _ => raise @lib.MatchFailure("tscript.ml:6763")
             }
         }
       }
@@ -29640,7 +29560,6 @@ pub fn[TA] filter_v30(
             }
           }
         }
-        _ => raise @lib.MatchFailure("tscript.ml:6787")
       }
       Subsume::{ empty: empty_2, unitn: unitn_1, nonunit: nonunit_1, }
     }
@@ -29895,7 +29814,6 @@ pub fn[TA] nonunitsubsumes(
         )
       })(cands)
     }
-    _ => raise @lib.MatchFailure("tscript.ml:6869")
   }
 }
 
@@ -30001,7 +29919,7 @@ pub fn[TA] issubsumed(
   is_some(
     subsumes(
       fn(
-        x4289 : (@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA),
+        _ : (@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA),
       ) -> Bool raise {
         true
       },
@@ -30022,7 +29940,7 @@ pub fn[TA] isstrictlysubsumed(
   is_some(
     strictlysubsumes(
       fn(
-        x4292 : (@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA),
+        _ : (@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA),
       ) -> Bool raise {
         true
       },
@@ -30045,7 +29963,7 @@ pub fn clausesubsumes(
   match
     genclausesubsumes(
       fn(
-        x4295 : (@oset.T[(Bool, (String, @list.List[Term]))], Subst, Unit),
+        _ : (@oset.T[(Bool, (String, @list.List[Term]))], Subst, Unit),
       ) -> Bool raise {
         true
       },
@@ -30110,7 +30028,7 @@ pub(all) struct Kbo {
 ///|
 /// uniformWeight
 fn step_207() -> Unit raise {
-  uniformweight_c.set(fn(x4304 : (String, Int64)) -> Int64 raise { 1L })
+  uniformweight_c.set(fn(_ : (String, Int64)) -> Int64 raise { 1L })
 }
 
 ///|
@@ -30184,13 +30102,6 @@ pub extend Weight with @lib.OCompare::{ocompare}
 pub extend Weight with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_Weight(x : Weight) -> Int {
-  match x {
-    Weight(_, _) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for Weight with fn ocompare(self, other) {
   match (self, other) {
     (Weight(a0, a1), Weight(b0, b1)) => {
@@ -30200,7 +30111,6 @@ pub impl @lib.OCompare for Weight with fn ocompare(self, other) {
       }
       @lib.compare(a1, b1)
     }
-    _ => ocaml_rank_Weight(self).compare(ocaml_rank_Weight(other))
   }
 }
 
@@ -30387,13 +30297,13 @@ pub fn compare_v44(
           weightsubtract(w2, w1)
         }
       }
-      let weightless = (x4335 : Term, x4336 : Term) => {
+      let _ = (x4335 : Term, x4336 : Term) => {
         weightless_l(weightdifference, precedence, x4335, x4336)
       }
       let weightdiffless = (x4337 : Weight, x4338 : Term, x4339 : Term) => {
         weightdiffless_l(weightdifference, precedence, x4337, x4338, x4339)
       }
-      let precedenceless = (x4340 : Term, x4341 : Term) => {
+      let _ = (x4340 : Term, x4341 : Term) => {
         precedenceless_l(weightdifference, precedence, x4340, x4341)
       }
       let weightdiffgreater : (Weight) -> ((Term) -> ((Term) -> Bool raise) raise) raise = fn(
@@ -30414,7 +30324,7 @@ pub fn compare_v44(
           x4349,
         )
       }
-      let precedencecmp = (x4350 : Term, x4351 : Term) => {
+      let _ = (x4350 : Term, x4351 : Term) => {
         precedencecmp_l(
           weightdifference, weightdiffless, weightdiffgreater, precedence, x4350,
           x4351,
@@ -30786,7 +30696,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] termreducible(
     }
   }
   let termred = (x4382 : Term) => termred_l(knownred, known, x4382)
-  let subtermred = (x4383 : Term) => subtermred_l(knownred, known, x4383)
+  let _ = (x4383 : Term) => subtermred_l(knownred, known, x4383)
   termred
 }
 
@@ -32115,7 +32025,7 @@ pub fn orderedrewrite(
 
 ///|
 /// `order`
-pub fn order(x4611 : Term, x4612 : Term) -> Int64? raise {
+pub fn order(_ : Term, _ : Term) -> Int64? raise {
   Some(1L)
 }
 
@@ -32167,17 +32077,9 @@ pub extend Units with @lib.OCompare::{ocompare}
 pub extend Units with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_Units(x : Units) -> Int {
-  match x {
-    Units(_) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for Units with fn ocompare(self, other) {
   match (self, other) {
     (Units(a0), Units(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Units(self).compare(ocaml_rank_Units(other))
   }
 }
 
@@ -32499,7 +32401,7 @@ pub(all) enum Clause1 {
 /// `toString`
 pub fn tostring_v14(x4644 : Clause1) -> String raise {
   match x4644 {
-    Clause1::Clause({ id, thm, .. }) => tostring_v8(thm)
+    Clause1::Clause({ id: _, thm, .. }) => tostring_v8(thm)
   }
 }
 
@@ -32667,7 +32569,7 @@ pub fn islargerliteral(
         let lits = x4668
         match orderliterals {
           LiteralOrder::No_literal_order =>
-            fn(x4670 : (Bool, (String, @list.List[Term]))) -> Bool raise {
+            fn(_ : (Bool, (String, @list.List[Term]))) -> Bool raise {
               true
             }
           LiteralOrder::Unsigned_literal_order => {
@@ -32684,13 +32586,13 @@ pub fn islargerliteral(
           LiteralOrder::Positive_literal_order =>
             match
               findl_v7(
-                fn(x4675 : (Bool, (String, @list.List[Term]))) -> Bool raise {
+                fn(_ : (Bool, (String, @list.List[Term]))) -> Bool raise {
                   true
                 },
                 lits,
               ) {
               None =>
-                fn(x4676 : (Bool, (String, @list.List[Term]))) -> Bool raise {
+                fn(_ : (Bool, (String, @list.List[Term]))) -> Bool raise {
                   true
                 }
               Some((pol, _)) => {
@@ -32955,7 +32857,6 @@ pub fn rewrite_v1(x4704 : Rewrite, x4705 : Clause1) -> Clause1 raise {
             )
             rewriteidrule(rewr)(cmp_1)(id_1)(th)
           }
-          _ => raise @lib.MatchFailure("tscript.ml:8066")
         }
       }
       let thm_3 = match peek_v11(rewr)(id_1) {
@@ -33025,9 +32926,7 @@ pub fn resolve_v1(
           })
           cl
         }
-        _ => raise @lib.MatchFailure("tscript.ml:8124")
       }
-    _ => raise @lib.MatchFailure("tscript.ml:8123")
   }
 }
 
@@ -33070,9 +32969,7 @@ pub fn paramodulate(
           let th = rewrrule(eqn_1, lit2_1, path2)(th2_1)
           Clause1::Clause(ClauseInfo::{ parameters, id: newid(()), thm: th, })
         }
-        _ => raise @lib.MatchFailure("tscript.ml:8167")
       }
-    _ => raise @lib.MatchFailure("tscript.ml:8166")
   }
 }
 
@@ -33290,9 +33187,7 @@ pub fn empty_v27(x4720 : Parameters5) -> Active raise {
             allsubterms: t4721,
           })
         }
-        _ => raise @lib.MatchFailure("tscript.ml:8475")
       }
-    _ => raise @lib.MatchFailure("tscript.ml:8474")
   }
 }
 
@@ -33347,7 +33242,7 @@ pub fn saturation(x4733 : Active) -> @list.List[Clause1] raise {
   }
   let cls_1 = clauses(active)
   let (cls_2, _) = foldl(remove_1, (@list.List([]), newsubsume(())), cls_1)
-  let (cls_3, subs_1) = foldl(remove_1, (@list.List([]), newsubsume(())), cls_2)
+  let (cls_3, _) = foldl(remove_1, (@list.List([]), newsubsume(())), cls_2)
   cls_3
 }
 
@@ -33408,7 +33303,6 @@ pub fn simplify_v2(
         }
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:8531")
   }
 }
 
@@ -33806,7 +33700,6 @@ pub fn deduce(x4793 : Active, x4794 : Clause1) -> @list.List[Clause1] raise {
   match active {
     Active::Active(
       {
-        parameters,
         literals: literals_1,
         equations: equations_1,
         subterms: subterms_1,
@@ -34017,7 +33910,6 @@ pub fn rewrite_rewritables(
           let ids_3 = foldl(addunordered, ids_2, rewr_ids)
           ids_3
         }
-        _ => raise @lib.MatchFailure("tscript.ml:8797")
       }
   }
 }
@@ -34193,7 +34085,6 @@ pub fn prefactor_simplify(
     Active::Active({ parameters, units, rewrite: rewrite_1, .. }) =>
       match parameters {
         { prefactor, .. } => simplify_v2(prefactor, units, rewrite_1, subsume)
-        _ => raise @lib.MatchFailure("tscript.ml:8948")
       }
   }
 }
@@ -34210,7 +34101,6 @@ pub fn postfactor_simplify(
     Active::Active({ parameters, units, rewrite: rewrite_1, .. }) =>
       match parameters {
         { postfactor, .. } => simplify_v2(postfactor, units, rewrite_1, subsume)
-        _ => raise @lib.MatchFailure("tscript.ml:8955")
       }
   }
 }
@@ -34374,7 +34264,6 @@ pub fn newactive(
           )
           (active_2, AxCjCl::{ axioms_cl: axioms, conjecture_cl: conjecture, })
         }
-        _ => raise @lib.MatchFailure("tscript.ml:9037")
       }
   }
 }
@@ -34550,7 +34439,7 @@ pub fn perturbmodel(
   let vm = x4875
   let cls = x4876
   if null(cls) {
-    fn(x4878 : Int64) -> Unit raise { () }
+    fn(_ : Int64) -> Unit raise { () }
   } else {
     let vn = Size::{ size: msize(vm), }
     let perturbclause_1 : (
@@ -34601,7 +34490,6 @@ pub fn initialmodel(
           }
       }
     }
-    _ => raise @lib.MatchFailure("tscript.ml:9178")
   }
 }
 
@@ -34644,7 +34532,6 @@ pub fn checkmodels(
         let t4892 = @lib.float_pow(Int64::to_double((vt + vf)), weight)
         (1.0 + Int64::to_double(vt) / t4892) * z
       }
-      _ => raise @lib.MatchFailure("tscript.ml:9188")
     }
   }
   foldl(check_1, 1.0, @lib.zip(parms, models))
@@ -34668,7 +34555,6 @@ pub fn perturbmodels(
     let (parm, model) = x4896
     match parm {
       { perturbations, .. } => perturbmodel(model, cls)(perturbations)
-      _ => raise @lib.MatchFailure("tscript.ml:9199")
     }
   }
   @lib.do_list(perturb_1, @lib.zip(parms, models))
@@ -34731,7 +34617,6 @@ pub fn clauseweight(
       let weight_1 = weight + clausepriority(cl)
       weight_1
     }
-    _ => raise @lib.MatchFailure("tscript.ml:9223")
   }
 }
 
@@ -34786,7 +34671,6 @@ pub fn add_p(
               })
           }
         }
-        _ => raise @lib.MatchFailure("tscript.ml:9257")
       }
   }
 }
@@ -34847,7 +34731,6 @@ pub fn empty_v28(
       )
       Waiting::Waiting(WaitingT::{ parameters, clauses: clauses_1, models, })
     }
-    _ => raise @lib.MatchFailure("tscript.ml:9301")
   }
 }
 
@@ -34943,7 +34826,6 @@ pub fn newresolution(x4924 : Parameters7, x4925 : AxCjThm) -> Resolution raise {
       let waiting = newwaiting(waitingparm, cls)
       Resolution::Resolution(ResolutionT::{ parameters, active, waiting, })
     }
-    _ => raise @lib.MatchFailure("tscript.ml:9377")
   }
 }
 
@@ -35299,12 +35181,12 @@ pub fn env_of_preterm(
 ) -> @list.List[(String, @preterm.Pretype)] raise {
   match x4958 {
     @preterm.Preterm::Varp(s, pty) => @list.List([(s, pty)])
-    @preterm.Preterm::Constp(s_1, pty_1) => @list.List([])
+    @preterm.Preterm::Constp(_, _) => @list.List([])
     @preterm.Preterm::Combp(l, r) => {
       let t4959 = env_of_preterm(r)
       env_of_preterm(l).concat(t4959)
     }
-    @preterm.Preterm::Typing(ptm, pty_2) => env_of_preterm(ptm)
+    @preterm.Preterm::Typing(ptm, _) => env_of_preterm(ptm)
     _ => raise Failure("env_of_preterm")
   }
 }
@@ -35649,7 +35531,7 @@ pub fn hol_of_term_path(
   let path = x5021
   match (tm, path) {
     (tm_1, Empty) => (tm_1, "")
-    (Term::Fn((f, args)), More(i, tail=is_)) => {
+    (Term::Fn((_, args)), More(i, tail=is_)) => {
       let arity_1 = Int::to_int64(@lib.length(args))
       if i < arity_1 {
         ()
@@ -35782,10 +35664,7 @@ pub fn unify_fo_ho_term(
       } else {
         ()
       }
-      let (hf, hargs) = @basics.strip_comb(tm) catch {
-        Failure(_) => raise Unify::Unify
-        e => raise e
-      }
+      let (hf, hargs) = @basics.strip_comb(tm)
       if verb().val {
         let t5036 = @printer.string_of_term(hf)
         {
@@ -36247,7 +36126,7 @@ pub fn[TA] string_of_instantiation(
   x5098 : @list.List[(@kernel.Term, @kernel.Term)],
   x5099 : @list.List[(@kernel.HolType, @kernel.HolType)],
 ) -> String raise {
-  let (it, tminst, tyinst) = (x5097, x5098, x5099)
+  let (_, tminst, tyinst) = (x5097, x5098, x5099)
   let t5100 = "], [" + (string_of_tyinst(tyinst) + "])")
   "([" + (string_of_tminst(tminst) + t5100)
 }
@@ -36419,7 +36298,7 @@ pub fn hol_of_thm(
           x5122 : (@kernel.Term, @kernel.Term),
           x5123 : @list.List[(@kernel.HolType, @kernel.HolType)],
         ) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise {
-          let (t_1, v_2) = x5122
+          let (_, v_2) = x5122
           let m_3 = x5123
           let v_p_1 = @lib.find(
             fn(x5124 : @kernel.Term) -> Bool raise {
@@ -36446,7 +36325,11 @@ pub fn hol_of_thm(
         hsub,
       )
       if metisverb().val {
-        let t5129 = string_of_instantiation(@list.List([]), tminst_1, tyinst)
+        let t5129 = string_of_instantiation(
+          (@list.List([]) : @list.List[Unit]),
+          tminst_1,
+          tyinst,
+        )
         let t5130 = @printer.string_of_thm(th1)
         @pp.std_formatter.print_string(
           "before instantiate of th1 = " + t5130 + " with " + t5129 + "\n",
@@ -36664,7 +36547,7 @@ pub fn hol_of_thm(
       @bool.spec(hol_of_atom(env)(atom_2), @class.excluded_middle())
     Inference1::Equality(flit, fpath, ft) => {
       let hlit = hol_of_literal(env)(flit)
-      let (fs, hpath) = hol_of_literal_path(flit, fpath)
+      let (_, hpath) = hol_of_literal_path(flit, fpath)
       let hs = @basics.follow_path(hpath, hlit)
       let ht = hol_of_term(env)(ft)
       let t5158 = @kernel.type_of(hs)
@@ -37512,7 +37395,7 @@ pub fn fol_prepare_tac(
                                 @list.List[@kernel.Thm],
                               ) -> @kernel.Thm raise,
                             ) raise) raise {
-                              let (asl, w) = x5208
+                              let (_, w) = x5208
                               @tactics.map_every(
                                 fn(
                                   x5210 : @kernel.Term,
@@ -37588,25 +37471,11 @@ pub fn fol_prepare_tac(
 pub fn[TA] without_warnings(x5239 : (Unit) -> TA raise) -> TA raise {
   let f = x5239
   let tiv = @preterm.type_invention_warning.val
-  let reset : (Unit) -> Unit raise = fn(x5240 : Unit) -> Unit raise {
-    let _ = x5240
+  @preterm.type_invention_warning.val = false
+  defer {
     @preterm.type_invention_warning.val = tiv
-    ()
   }
-  {
-    @preterm.type_invention_warning.val = false
-    ()
-  }
-  try {
-    let y = f(())
-    reset(())
-    y
-  } catch {
-    e => {
-      reset(())
-      raise e
-    }
-  }
+  f(())
 }
 
 ///|
@@ -37945,7 +37814,7 @@ pub fn metis_tac(x5266 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
   let t5269 = asm_metis_tac(ths)
   @tactics.then_tac(
     @tactics.pop_assum_list(fn(
-      x5268 : @list.List[@kernel.Thm],
+      _ : @list.List[@kernel.Thm],
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],

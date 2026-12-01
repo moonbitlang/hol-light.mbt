@@ -156,7 +156,7 @@ pub fn depth_forall_conv(x25 : (@kernel.Term) -> @kernel.Thm raise, x26 : @kerne
 ///|
 /// `induction_heuristic`
 pub fn induction_heuristic(x28 : @kernel.Term, x29 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
-  let (tm, _ as ind) = (x28, x29)
+  let (tm, _) = (x28, x29)
   try {
     let (unflawed, flawed) = possible_inductions(tm)
     let var_ = try {

@@ -323,7 +323,7 @@ test "Unity/mk_state_logic matches Unity/mk_state_logic.ml" {
   log.attempt("ALL_i_OR_lemma1", () => sthm(@mk_state_logic.all_i_or_lemma1()))
   log.attempt("ALL_i_OR_lemma", () => sthm(@mk_state_logic.all_i_or_lemma()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

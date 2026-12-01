@@ -305,7 +305,7 @@ fn step_19() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm_1 = x3
     match tm_1 {
-      @kernel.Term::Comb(t, d) if t == ptm =>
+      @kernel.Term::Comb(t, _) if t == ptm =>
         @equal.thenc(@equal.rand_conv(conv), @calc_num.num_exp_conv)(tm_1)
       _ => raise Failure("conv2")
     }
@@ -8141,7 +8141,7 @@ fn step_216() -> Unit raise {
       j, b1, x700,
     )
   }
-  let go_b0 = (
+  let _ = (
     x703 : @kernel.Thm,
     x704 : @kernel.Thm,
     x705 : @kernel.Term,
@@ -21565,7 +21565,7 @@ fn step_492() -> Unit raise {
                   @list.List[@kernel.Thm],
                 ) -> @kernel.Thm raise,
               ) raise) raise {
-                let (asl, w) = x1902
+                let (_, w) = x1902
                 match
                   @lib.filter(
                     @int.is_intconst,
@@ -22393,20 +22393,20 @@ fn step_498() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm = x2019
     match tm {
-      @kernel.Term::Comb(@kernel.Term::Const("val", _), t) => base_rule(tm)
+      @kernel.Term::Comb(@kernel.Term::Const("val", _), _) => base_rule(tm)
       @kernel.Term::Comb(
         @kernel.Term::Comb(
           @kernel.Term::Const("DIV", _),
           @kernel.Term::Comb(@kernel.Term::Const("val", _), _)
         ),
-        n
+        _
       ) => div_rule(tm)
       @kernel.Term::Comb(
         @kernel.Term::Comb(
           @kernel.Term::Const("MOD", _),
           @kernel.Term::Comb(@kernel.Term::Const("val", _), _)
         ),
-        n_1
+        _
       ) => mod_rule(tm)
       _ => raise Failure("VAL_EXPAND_CONV: not of expected form")
     }
@@ -25034,7 +25034,7 @@ pub fn word_subword_0() -> @kernel.Thm {
 /// WORD_SUBWORD_JOIN_SELF
 fn step_553() -> Unit raise {
   let t2274 = @tactics.disch_then(fn(
-    x2273 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -38576,7 +38576,7 @@ fn step_778() -> Unit raise {
     @list.List([@equal.gsym(@sets.card_numseg_lt())]),
   )
   let t3575 = @tactics.pop_assum(fn(
-    x3574 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -43082,13 +43082,13 @@ fn step_844() -> Unit raise {
         @kernel.Term::Comb(@kernel.Term::Const("bit", _), n_23),
         @kernel.Term::Comb(
           @kernel.Term::Comb(
-            @kernel.Term::Comb(@kernel.Term::Const("word_insert", _), x),
+            @kernel.Term::Comb(@kernel.Term::Const("word_insert", _), _),
             @kernel.Term::Comb(
               @kernel.Term::Comb(@kernel.Term::Const(",", _), pos),
               len
             )
           ),
-          y
+          _
         )
       ) if @nums.is_numeral(n_23) &&
         @nums.is_numeral(pos) &&
@@ -43131,7 +43131,7 @@ fn step_844() -> Unit raise {
       }
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("bit", _), n_24),
-        @kernel.Term::Comb(@kernel.Term::Const("word_duplicate", _), x_1)
+        @kernel.Term::Comb(@kernel.Term::Const("word_duplicate", _), _)
       ) if @nums.is_numeral(n_24) => {
         let t3996 = @equal.orelsec(
           conv_and_f,
@@ -43351,7 +43351,7 @@ fn step_845() -> Unit raise {
                 @list.List[@kernel.Thm],
               ) -> @kernel.Thm raise,
             ) raise) raise {
-              let (asl, w) = x4017
+              let (_, w) = x4017
               let (l, r) = @kernel.dest_eq(@basics.dest_exists(w).1)
               let t4019 = @int.dest_intconst(@kernel.rand(l))
               @tactics.exists_tac(
@@ -46402,7 +46402,7 @@ fn step_880() -> Unit raise {
     ]),
   )
   let t4416 = @tactics.disch_then(fn(
-    x4415 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -46457,7 +46457,7 @@ fn step_880() -> Unit raise {
   ])
   let t4401 = @tactics.then_tac(
     @tactics.first_x_assum(fn(
-      x4400 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -46865,7 +46865,7 @@ fn step_881() -> Unit raise {
     ]),
   )
   let t4481 = @tactics.disch_then(fn(
-    x4480 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -46920,7 +46920,7 @@ fn step_881() -> Unit raise {
   ])
   let t4466 = @tactics.then_tac(
     @tactics.first_x_assum(fn(
-      x4465 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -47390,7 +47390,7 @@ fn step_882() -> Unit raise {
     ]),
   )
   let t4546 = @tactics.disch_then(fn(
-    x4545 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -47445,7 +47445,7 @@ fn step_882() -> Unit raise {
   ])
   let t4531 = @tactics.then_tac(
     @tactics.first_x_assum(fn(
-      x4530 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -48825,7 +48825,7 @@ fn step_894() -> Unit raise {
   let t4729 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.pop_assum(fn(
-        x4727 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -49441,7 +49441,7 @@ fn step_895() -> Unit raise {
   let t4833 = @tactics.then_tac(
     @tactics.then_tac(
       @tactics.pop_assum(fn(
-        x4831 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -53063,7 +53063,7 @@ fn step_927() -> Unit raise {
       log2(n, @num.mult_num(@num.num_2, m), t5281)
     }
   }
-  let log2_1 : (@num.Num) -> @num.Num raise = fn(
+  let _ : (@num.Num) -> @num.Num raise = fn(
     x5282 : @num.Num,
   ) -> @num.Num raise {
     let n_1 = x5282
@@ -53691,8 +53691,8 @@ fn step_931() -> Unit raise {
         _
       ) if @nums.is_numeral(n_1) => conv(tm)
       @kernel.Term::Comb(
-        @kernel.Term::Comb(@kernel.Term::Const("word_mul", _), x),
-        y
+        @kernel.Term::Comb(@kernel.Term::Const("word_mul", _), _),
+        _
       ) => conv(tm)
       _ => raise Failure("WORD_MUL_EXPAND_CONV")
     }
@@ -53857,14 +53857,14 @@ fn step_934() -> Unit raise {
           @kernel.Term::Const("DIV", _),
           @kernel.Term::Comb(@kernel.Term::Const("val", _), _)
         ),
-        n
+        _
       ) => conv_div(tm)
       @kernel.Term::Comb(
         @kernel.Term::Comb(
           @kernel.Term::Const("MOD", _),
           @kernel.Term::Comb(@kernel.Term::Const("val", _), _)
         ),
-        n_1
+        _
       ) => conv_mod(tm)
       _ => raise Failure("VAL_MOD_OR_DIV_CONV")
     }

@@ -1427,7 +1427,7 @@ fn step_38() -> Unit raise {
   let t163 = @term_syntax.parse_term("numbit")
   let t164 = @term_syntax.parse_term("op_plus")
   let t165 = @term_syntax.parse_term("op_lt")
-  let (a, lt, pl, nb, di) = (
+  let (_, lt, pl, nb, di) = (
     @term_syntax.parse_term("(a : Word[N])"),
     t165,
     t164,
@@ -3049,7 +3049,6 @@ fn step_41() -> Unit raise {
                           (cls1_1.prepend(cl_1), cls2_1, th1_1, th2_1)
                         }
                       }
-                      _ => raise Failure("split_ths")
                     }
                   }
                   let (cls1_2, cls2_2, th1_2, th2_2) = split_ths((cls_1, cs_1))
@@ -3915,7 +3914,7 @@ fn step_51() -> Unit raise {
             let instab : (@kernel.Thm) -> @kernel.Thm raise = (
               x409 : @kernel.Thm,
             ) => @kernel.inst_rule(@list.List([(ps, ea), (restm, eb)]), x409)
-            let ps_p = @kernel.mk_comb(mp, val_e)
+            let _ = @kernel.mk_comb(mp, val_e)
             let th_p = if zs == @list.List([]) {
               instab(th2)
             } else {
@@ -4046,7 +4045,7 @@ pub fn bm_add_pos(
   match x424 {
     @kernel.Term::Comb(
       @kernel.Term::Comb(@kernel.Term::Const("_BITMATCH", _), e),
-      cs
+      _
     ) => {
       let n = dest_word_ty(@kernel.type_of(e))
       let val_e = @kernel.mk_comb(
@@ -4064,7 +4063,7 @@ pub fn bm_add_pos(
           @kernel.Term::Comb(
             @kernel.Term::Comb(
               @kernel.Term::Const("_SEQPATTERN", _),
-              @kernel.Term::Abs(x, @kernel.Term::Abs(y, c_p))
+              @kernel.Term::Abs(_, @kernel.Term::Abs(_, c_p))
             ),
             cs_1
           ) => {
@@ -5189,7 +5188,7 @@ pub fn bitmatch_conv(x549 : @kernel.Term) -> @kernel.Thm raise {
       ),
       _
     ) if @nums.is_numeral(n_1) => {
-      let (a, tr) = bm_build_pos_tree(tm)
+      let (_, tr) = bm_build_pos_tree(tm)
       let n_2 = @num.int64_of_num(@basics.dest_numeral(n_1))
       let sz = @num.int64_of_num(@basics.dest_finty(n))
       let a_1 = @lib.array_init(sz, fn(x550 : Int64) -> Bool? raise {
@@ -5257,7 +5256,7 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
         @kernel.Term::Comb(@kernel.Term::Const("_BITMATCH", _), e),
         @kernel.Term::Comb(
           @kernel.Term::Comb(@kernel.Term::Const("_SEQPATTERN", _), c_1),
-          cs
+          _
         )
       ) as tm_2 => {
         let t556 = @term_syntax.parse_type("N")
@@ -5321,7 +5320,7 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
                       let th_p = @bool.prove_hyp(
                         th_2,
                         bm_skip_clause(fn(
-                          x561 : @kernel.Term,
+                          _ : @kernel.Term,
                         ) -> @kernel.Thm raise {
                           ath
                         })(tm_2),
@@ -6524,7 +6523,7 @@ pub fn bm_seq_numeral(
             }
           }
           @kernel.Term::Comb(@kernel.Term::Const("_ELSEPATTERN", _), _) =>
-            fn(x675 : @num.Num) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            fn(_ : @num.Num) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
               fn(x676 : @kernel.Term) -> @kernel.Thm raise {
                 let e_p_2 = x676
                 inst(e_p_2)(th)

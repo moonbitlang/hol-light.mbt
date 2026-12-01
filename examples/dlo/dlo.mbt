@@ -798,7 +798,7 @@ pub fn dlobasic_conv(x94 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// `AFN_DLO_CONV`
 pub fn[TA] afn_dlo_conv(x96 : TA) -> @equal.Conv raise {
-  let vars = x96
+  let _ = x96
   let t98 = @calc_rat.real_arith(@term_syntax.parse_term("((s : Real) > (t : Real)) == (t < s)"))
   let t99 = @calc_rat.real_arith(@term_syntax.parse_term("((s : Real) >= (t : Real)) == !(s < t)"))
   @simp.pure_rewrite_conv(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((s : Real) <= (t : Real)) == !(t < s)")), t99, t98]))
@@ -946,7 +946,7 @@ pub fn lift_qelim_conv(x102 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @
   let nfn_conv = x103
   let qfn_conv = x104
   let qelift_conv = (x106 : @list.List[@kernel.Term], x107 : @kernel.Term) => qelift_conv_l(nfn_conv, afn_conv, qfn_conv, x106, x107)
-  let qelim = (x111 : @kernel.Term, x112 : @list.List[@kernel.Term], x113 : @kernel.Term) => qelim_l(nfn_conv, afn_conv, qfn_conv, x111, x112, x113)
+  let _ = (x111 : @kernel.Term, x112 : @list.List[@kernel.Term], x113 : @kernel.Term) => qelim_l(nfn_conv, afn_conv, qfn_conv, x111, x112, x113)
   fn(x121 : @kernel.Term) -> @kernel.Thm raise {
     let fm_1 = x121
     let t122 = @kernel.frees(fm_1)
@@ -1005,7 +1005,7 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
 }
 
 ///|
-fn qelim_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, qfn_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x111 : @kernel.Term, x112 : @list.List[@kernel.Term], x113 : @kernel.Term) -> @kernel.Thm raise {
+fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, qfn_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x111 : @kernel.Term, x112 : @list.List[@kernel.Term], x113 : @kernel.Term) -> @kernel.Thm raise {
   let x_2 = x111
   let vars_1 = x112
   let p_3 = x113
@@ -1039,7 +1039,7 @@ fn qelim_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@list.Lis
 fn step_41() -> Unit raise {
   let t126 = @simp.rewrite_conv(@list.List([]))
   qelim_dlo_conv_c.set(@equal.thenc(lift_qelim_conv(afn_dlo_conv, @equal.thenc(cnnf_conv(lfn_dlo_conv), @canon.dnf_conv), fn(x124 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    let v = x124
+    let _ = x124
     dlobasic_conv
   }), t126))
 }

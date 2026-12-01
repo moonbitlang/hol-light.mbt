@@ -9,7 +9,7 @@ pub(all) suberror Isign {
 ///|
 /// get_mp
 fn step_1() -> Unit raise {
-  let unknown = @term_syntax.parse_term("Unknown")
+  let _ = @term_syntax.parse_term("Unknown")
   let pos = @term_syntax.parse_term("Pos")
   let zero = @term_syntax.parse_term("Zero")
   let neg = @term_syntax.parse_term("Neg")
@@ -172,9 +172,9 @@ fn step_3() -> Unit raise {
   let real_len = @term_syntax.parse_term("(LENGTH : (List[Real]) -> Num)")
   let sign_len = @term_syntax.parse_term("(LENGTH : (List[List[Sign]]) -> Num)")
   let unknown = @term_syntax.parse_term("Unknown")
-  let pos = @term_syntax.parse_term("Pos")
-  let zero = @term_syntax.parse_term("Zero")
-  let neg = @term_syntax.parse_term("Neg")
+  let _ = @term_syntax.parse_term("Pos")
+  let _ = @term_syntax.parse_term("Zero")
+  let _ = @term_syntax.parse_term("Neg")
   let num_mul = @term_syntax.parse_term("(op_star : (Num, Num) -> Num)")
   let num_add = @term_syntax.parse_term("(op_plus : (Num, Num) -> Num)")
   let real_ty = @term_syntax.parse_type("Real")

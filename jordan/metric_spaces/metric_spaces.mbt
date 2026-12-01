@@ -2051,7 +2051,7 @@ fn step_86() -> Unit raise {
   let t782 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) * (-(b : Real) * (c : Real)) == -(a * (b * c)) && -(-a * b) == a * b"))]))
   let t783 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(2) * (x : Real) == x + x")), @calc_int.real_add_ac()]))
   let t784 = @tactics.pop_assum_list(fn(x775 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let t = x775
+    let _ = x775
     @tactics.all_tac
   })
   let t785 = @simp.abbrev_tac(@term_syntax.parse_term("(c : Real) == euclid_dot((g : (Num) -> Real), g)"))
@@ -5262,7 +5262,7 @@ fn step_193() -> Unit raise {
   let t2343 = @simp.rewrite_tac(@list.List([sequence(), @sets.subset(), @sets.in_image(), @trivia.o_def(), @sets.in_univ()]))
   let t2344 = @tactics_ext.subgoal_tac(@term_syntax.parse_term("euclid_sequence(euclid_euclid(1), o(euclid_proj((i : Num)), (f : (Num, Num) -> Real)))"))
   let t2345 = @list.List([@simp.rewrite_tac(@list.List([cauchy_seq()])), @tactics_ext.disch_all_tac, t2344, t2343, @tactics_ext2.name_conflict_tac, t2342, @tactics.disch_tac, t2341, @tactics.gen_tac, t2340, t2339, @tactics_ext.disch_all_tac, t2338, (x2331 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @tactics_ext2.undisch_find_then(t2330, fn(x2328 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let t_2 = x2328
+    let _ = x2328
     @tactics.all_tac
   }, x2331), t2337, t2336, t2335, t2334, t2333, t2332])
   proj_cauchy_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ i : Num, ∀ f : (Num, Num) -> Real, ∀ n : Num, euclid_cauchy_seq((euclid_euclid(n), euclid_d_euclid), f) → euclid_cauchy_seq((euclid_euclid(1), euclid_d_euclid), o(euclid_proj(i), f))"), t2345))
@@ -7854,7 +7854,7 @@ fn step_224() -> Unit raise {
   let t4864 = @simp.rewrite_tac(@list.List([@misc_defs_and_lemmas.in_elim_thm_p()]))
   let t4865 = @simp.rewrite_tac(@list.List([empty_not_exists()]))
   let t4866 = @tactics.pop_assum_list(fn(x4755 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let t_1 = x4755
+    let _ = x4755
     @tactics.all_tac
   })
   let t4867 = @simp.rewrite_tac(@list.List([@sets.inter(), @sets.in_()]))

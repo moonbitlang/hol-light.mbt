@@ -6,8 +6,8 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] triple_index(x1 : @list.List[TA]) -
   let l = x1
   match l {
     Empty => raise Failure("triple_index")
-    More(x, tail=Empty) => raise Failure("triple_index")
-    More(x_1, tail=More(y, tail=Empty)) => raise Failure("triple_index")
+    More(_, tail=Empty) => raise Failure("triple_index")
+    More(_, tail=More(_, tail=Empty)) => raise Failure("triple_index")
     More(x_2, tail=More(y_1, tail=More(z, tail=rest))) => {
       if ((x_2 == y_1) && (y_1 == z)) {
         0L

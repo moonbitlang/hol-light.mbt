@@ -106,7 +106,7 @@ fn step_5() -> Unit raise {
           ((x20 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x21 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sub_interval(pp, x20, x21))(x22, x23)
         }
       }
-      let (lo, hi) = @informal_interval.dest_interval(x.0, x.1)
+      let (lo, _) = @informal_interval.dest_interval(x.0, x.1)
       let flag = @informal_float.le_float(lo, float_1e8())
       if flag {
         let u = @informal_interval.iabs_interval(x.0, x.1)
@@ -177,7 +177,7 @@ fn step_6() -> Unit raise {
           ((x40 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x41 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sub_interval(pp, x40, x41))(x42, x43)
         }
       }
-      let (lo, hi) = @informal_interval.dest_interval(x.0, x.1)
+      let (lo, _) = @informal_interval.dest_interval(x.0, x.1)
       let flag = @informal_float.le_float(lo, float_1e8())
       if flag {
         let u = @informal_interval.iabs_interval(x.0, x.1)

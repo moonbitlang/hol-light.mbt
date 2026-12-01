@@ -217,13 +217,6 @@ pub extend FoNetsT with @lib.OCompare::{ocompare}
 pub extend FoNetsT with @lib.OHash::{ohash_visit}
 
 ///|
-fn[TA] ocaml_rank_FoNetsT(x : FoNetsT[TA]) -> Int {
-  match x {
-    Netnode(_, _) => 1000000
-  }
-}
-
-///|
 pub impl[TA : @lib.OCompare] @lib.OCompare for FoNetsT[TA] with fn ocompare(
   self,
   other,
@@ -236,7 +229,6 @@ pub impl[TA : @lib.OCompare] @lib.OCompare for FoNetsT[TA] with fn ocompare(
       }
       @lib.compare(a1, b1)
     }
-    _ => ocaml_rank_FoNetsT(self).compare(ocaml_rank_FoNetsT(other))
   }
 }
 
@@ -911,7 +903,7 @@ fn step_1() -> Unit raise {
       More(h1, tail=t1_2) =>
         match l2 {
           Empty => l1
-          More(h2, tail=t2_2) if lt(h1)(h2) => union(t1_2, l2).prepend(h1)
+          More(h2, tail=_) if lt(h1)(h2) => union(t1_2, l2).prepend(h1)
           More(h2_1, tail=t2_3) if h1 == h2_1 => union(t1_2, t2_3).prepend(h1)
           More(h2_2, tail=t2_4) => union(l1, t2_4).prepend(h2_2)
         }
@@ -920,7 +912,7 @@ fn step_1() -> Unit raise {
   fn mem(x118 : @kernel.Term, x119 : @list.List[@kernel.Term]) -> Bool raise {
     let x_14 = x118
     match x119 {
-      More(x_p, tail=xs_9) if x_p == x_14 => true
+      More(x_p, tail=_) if x_p == x_14 => true
       More(x_p_1, tail=xs_10) if lt(x_p_1)(x_14) => mem(x_14, xs_10)
       _ => false
     }
@@ -1041,27 +1033,7 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let dummy = TypeAnnotedTermT::Var_("", @kernel.aty)
-  fn find_term(
-    x149 : (TypeAnnotedTermT) -> Bool raise,
-    x150 : TypeAnnotedTermT,
-  ) -> TypeAnnotedTermT raise {
-    let p_2 = x149
-    let t_13 = x150
-    if p_2(t_13) {
-      t_13
-    } else {
-      match t_13 {
-        TypeAnnotedTermT::Abs_(_, b_3, _) => find_term(p_2, b_3)
-        TypeAnnotedTermT::Comb_(u_4, v_6, _) =>
-          find_term(p_2, u_4) catch {
-            Failure(_) => find_term(p_2, v_6)
-            _ => raise Failure("Annot.find_term")
-          }
-        _ => raise @lib.MatchFailure("tscript.ml:318")
-      }
-    }
-  }
+  let _ = TypeAnnotedTermT::Var_("", @kernel.aty)
   let fo_term_match : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> ((
     @kernel.Term,
   ) -> (
@@ -1250,7 +1222,7 @@ fn step_1() -> Unit raise {
         )
         let fth = @lib.itlist(
           fn(x174 : @kernel.Term, x175 : @kernel.Thm) -> @kernel.Thm raise {
-            let v_10 = x174
+            let _ = x174
             let th_11 = x175
             @bool.spec_var(th_11).1
           },
@@ -1374,7 +1346,7 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let mkimp_conj : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_common(
+  let _ : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_common(
     @theorems.mono_and(),
   )
   let mkimp_disj : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimp_common(
@@ -1502,7 +1474,7 @@ fn step_1() -> Unit raise {
       th_15,
     )
   }
-  let mkimp_imp : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
+  let _ : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
     x218 : @kernel.Thm,
   ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     let th1_8 = x218
@@ -1541,7 +1513,7 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let mkimpl_conj : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = mkimpl_common(
+  let _ : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = mkimpl_common(
     @theorems.mono_and(),
   )
   let mkimpl_disj : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = mkimpl_common(
@@ -1586,13 +1558,13 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let mkimpr_conj : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
+  let _ : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
     @theorems.mono_and(),
   )
   let mkimpr_disj : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
     @theorems.mono_or(),
   )
-  let mkimpr_imp : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
+  let _ : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = mkimpr_common(
     @theorems.mono_imp(),
   )
   let mkimp_not : (@kernel.Thm) -> @kernel.Thm raise = fn(
@@ -1849,14 +1821,14 @@ fn step_1() -> Unit raise {
     }
   }
   let all_impconv : (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
-    x264 : VarianceT,
+    _ : VarianceT,
   ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     imp_refl
   }
-  let no_impconv : (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
-    x266 : VarianceT,
+  let _ : (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
+    _ : VarianceT,
   ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    fn(x267 : @kernel.Term) -> @kernel.Thm raise { raise Failure("NO_IMPCONV") }
+    fn(_ : @kernel.Term) -> @kernel.Thm raise { raise Failure("NO_IMPCONV") }
   }
   let bind_impconv : (
     (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
@@ -1900,7 +1872,7 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let match_mp_impconv : (@kernel.Thm) -> ((VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(
+  let _ : (@kernel.Thm) -> ((VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(
     x276 : @kernel.Thm,
   ) -> ((VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
     let th_28 = x276
@@ -1911,7 +1883,7 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let impconv_rule : (
+  let _ : (
     (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
   ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
     x280 : (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
@@ -2410,73 +2382,6 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  fn bind_ctximpconv_1(
-    x364 : ImpconvWithContext[ImpconvImpConv],
-  ) -> ImpconvWithContext[
-    (VarianceT) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-  ] raise {
-    let _ as c_32 = x364
-    let t369 = diminish_l(c_32)
-    let t367 = augment_l(c_32)
-    ImpconvWithContext::With_context(
-      fn(x365 : VarianceT) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
-        let v_25 = x365
-        fn(x366 : @kernel.Thm) -> @kernel.Thm raise {
-          let th_31 = x366
-          bind_ctximpconv(c_32)(v_25)(th_31)
-        }
-      },
-      fn(
-        x368 : @list.List[@kernel.Term],
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      ] raise {
-        bind_ctximpconv_1(t367(x368))
-      },
-      fn(
-        x370 : @kernel.Term,
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
-      ] raise {
-        bind_ctximpconv_1(t369(x370))
-      },
-    )
-  }
-  fn then_ctximpconv(
-    x371 : ImpconvWithContext[ImpconvImpConv],
-    x372 : ImpconvWithContext[ImpconvImpConv],
-  ) -> ImpconvWithContext[ImpconvImpConv] raise {
-    let _ as c1_1 = x371
-    let _ as c2_1 = x372
-    ImpconvWithContext::With_context(
-      fn(x373 : VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-        let v_26 = x373
-        fn(x374 : @kernel.Term) -> @kernel.Thm raise {
-          let t_40 = x374
-          let t375 = apply_l(c1_1)(v_26)(t_40)
-          bind_ctximpconv(c2_1)(v_26)(t375)
-        }
-      },
-      fn(
-        x376 : @list.List[@kernel.Term],
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-      ] raise {
-        let x_21 = x376
-        let t377 = augment_l(c2_1)(x_21)
-        then_ctximpconv(augment_l(c1_1)(x_21), t377)
-      },
-      fn(
-        x378 : @kernel.Term,
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-      ] raise {
-        let x_22 = x378
-        let t379 = diminish_l(c2_1)(x_22)
-        then_ctximpconv(diminish_l(c1_1)(x_22), t379)
-      },
-    )
-  }
   fn try_ctximpconv(
     x380 : ImpconvWithContext[ImpconvImpConv],
   ) -> ImpconvWithContext[ImpconvImpConv] raise {
@@ -2507,79 +2412,6 @@ fn step_1() -> Unit raise {
         (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
       ] raise {
         try_ctximpconv(t385(x386))
-      },
-    )
-  }
-  fn orelse_ctximpconv(
-    x387 : ImpconvWithContext[ImpconvImpConv],
-    x388 : ImpconvWithContext[ImpconvImpConv],
-  ) -> ImpconvWithContext[ImpconvImpConv] raise {
-    let _ as c1_2 = x387
-    let _ as c2_2 = x388
-    ImpconvWithContext::With_context(
-      fn(x389 : VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-        let v_28 = x389
-        fn(x390 : @kernel.Term) -> @kernel.Thm raise {
-          let t_42 = x390
-          apply_l(c1_2)(v_28)(t_42) catch {
-            Failure(_) => apply_l(c2_2)(v_28)(t_42)
-            e => raise e
-          }
-        }
-      },
-      fn(
-        x391 : @list.List[@kernel.Term],
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-      ] raise {
-        let x_23 = x391
-        let t392 = augment_l(c2_2)(x_23)
-        orelse_ctximpconv(augment_l(c1_2)(x_23), t392)
-      },
-      fn(
-        x393 : @kernel.Term,
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-      ] raise {
-        let x_24 = x393
-        let t394 = diminish_l(c2_2)(x_24)
-        orelse_ctximpconv(diminish_l(c1_2)(x_24), t394)
-      },
-    )
-  }
-  fn changed_ctximpconv(
-    x395 : ImpconvWithContext[ImpconvImpConv],
-  ) -> ImpconvWithContext[ImpconvImpConv] raise {
-    let _ as c_34 = x395
-    let t400 = diminish_l(c_34)
-    let t398 = augment_l(c_34)
-    ImpconvWithContext::With_context(
-      fn(x396 : VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-        let v_29 = x396
-        fn(x397 : @kernel.Term) -> @kernel.Thm raise {
-          let t_43 = x397
-          let th_32 = apply_l(c_34)(v_29)(t_43)
-          let (l_3, r_2) = @basics.dest_imp(@kernel.concl(th_32))
-          if @basics.aconv(l_3, r_2) {
-            raise Failure("CHANGED_CTXIMPCONV")
-          } else {
-            th_32
-          }
-        }
-      },
-      fn(
-        x399 : @list.List[@kernel.Term],
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-      ] raise {
-        changed_ctximpconv(t398(x399))
-      },
-      fn(
-        x401 : @kernel.Term,
-      ) -> ImpconvWithContext[
-        (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-      ] raise {
-        changed_ctximpconv(t400(x401))
       },
     )
   }
@@ -2845,7 +2677,7 @@ fn step_1() -> Unit raise {
   ] raise {
     unchanged_of_fail_ctximpconv(self__10(x450))
   }
-  let ctximpconv_rule : (
+  let _ : (
     ImpconvWithContext[
       (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
     ],
@@ -3345,7 +3177,7 @@ fn step_1() -> Unit raise {
           },
         )
       }
-      @kernel.Term::Const("T", bool_ty) => raise Failure("pat_cnv_of_thm")
+      @kernel.Term::Const("T", _) => raise Failure("pat_cnv_of_thm")
       l_10 => {
         let t533 = @bool.eqt_intro(th_42)
         (
@@ -4021,7 +3853,7 @@ fn step_1() -> Unit raise {
       fail_if_unchanged_l(t651, x652)
     }
   }
-  let asm_imp_rewrite_tac : (@list.List[@kernel.Thm]) -> ((
+  let _ : (@list.List[@kernel.Thm]) -> ((
     (@list.List[(String, @kernel.Thm)], @kernel.Term),
   ) -> (
     (
@@ -4629,7 +4461,7 @@ fn step_1() -> Unit raise {
           ) => (l_14, th_54)
           @kernel.Term::Comb(@kernel.Term::Const("~", _), l_15) =>
             (l_15, gen_map_conclusion(@bool.eqf_intro)(th_54))
-          l_16 => (c_64, gen_map_conclusion(@bool.eqt_intro)(th_54))
+          _ => (c_64, gen_map_conclusion(@bool.eqt_intro)(th_54))
         }
         (
           pat,
@@ -4684,7 +4516,7 @@ fn step_1() -> Unit raise {
           },
         )
       }
-      @kernel.Term::Const("T", bool_ty_1) =>
+      @kernel.Term::Const("T", _) =>
         raise Failure("target_pat_cnv_of_thm")
       l_18 => {
         let t759 = @bool.eqt_intro(th_54)
@@ -4785,7 +4617,7 @@ fn step_1() -> Unit raise {
       e => raise e
     }
   }
-  let target_patterns_of_thm : (@kernel.Thm) -> @kernel.Term raise = fn(
+  let _ : (@kernel.Thm) -> @kernel.Term raise = fn(
     x764 : @kernel.Thm,
   ) -> @kernel.Term raise {
     (fn(
@@ -4930,7 +4762,7 @@ fn step_1() -> Unit raise {
         }
       },
       fn(
-        x809 : @list.List[@kernel.Term],
+        _ : @list.List[@kernel.Term],
       ) -> ImpconvWithContext[
         (ImpconvAtomic) -> ((@kernel.Term) -> @list.List[
           (@kernel.Thm, @kernel.Term?, @list.List[@kernel.Term]),
@@ -5287,7 +5119,7 @@ fn step_1() -> Unit raise {
               let h_8 = @basics.dest_imp(@kernel.concl(th_p_6)).0
               match strip_conj(h_8) {
                 Empty => raise @lib.AssertFailure("tscript.ml:1781:17")
-                More(h_9, tail=Empty) => @bool.disch(t_, th_60)
+                More(_, tail=Empty) => @bool.disch(t_, th_60)
                 More(_, tail=_) as hs_4 =>
                   match @lib.chop_list(@lib.int64_to_int(n_10), hs_4) {
                     (hs1, More(h_p, tail=hs2)) => {
@@ -5359,7 +5191,7 @@ fn step_1() -> Unit raise {
         self__13(union(ts_p, ts_7))
       },
       fn(
-        x882 : @kernel.Term,
+        _ : @kernel.Term,
       ) -> ImpconvWithContext[
         (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
       ] raise {
@@ -5819,24 +5651,6 @@ fn[TM] flat_revmap_l(
 }
 
 ///|
-fn[TN] flat_map_l(
-  union : (@list.List[@kernel.Term], @list.List[@kernel.Term]) -> @list.List[
-    @kernel.Term,
-  ] raise,
-  x128 : (TN) -> @list.List[@kernel.Term] raise,
-) -> ((@list.List[TN]) -> @list.List[@kernel.Term] raise) raise {
-  let f_10 = x128
-  let t131 = (x123 => flat_revmap_l(union, x123))(f_10)
-  fn(x132 : @list.List[TN]) -> @list.List[@kernel.Term] raise {
-    t131(
-      (fn(x130 : @list.List[TN]) -> @list.List[TN] raise { @lib.rev(x130) })(
-        x132,
-      ),
-    )
-  }
-}
-
-///|
 fn[TO] fail_l(x154 : Unit) -> TO raise {
   let _ = x154
   raise Failure("fo_term_match")
@@ -5870,7 +5684,7 @@ fn[TQ] net_update_l(
             let (child, others) = try {
               let t184 = @lib.remove(
                 fn(x183 : (FoNetsTermLabel, FoNetsT[TQ])) -> Bool raise {
-                  let (x_18, y_4) = x183
+                  let (x_18, _) = x183
                   x_18 == label
                 },
                 edges,
@@ -5925,7 +5739,7 @@ fn[TS] follow_l(
                 Empty => @list.List([(0L, rts_1)])
                 More(t_24, tail=ts_5) =>
                   match support(ts_5) {
-                    More((k, nts_p), tail=res_p) as res =>
+                    More((k, nts_p), tail=_) as res =>
                       res.prepend(((k + 1L), nts_p.prepend(t_24)))
                     _ => raise @lib.MatchFailure("tscript.ml:459")
                   }
@@ -6068,7 +5882,7 @@ fn[TBE, TBF] rewr_annotconv_l(
   x485 : @kernel.Thm,
   x486 : @kernel.Term,
 ) -> (@kernel.Thm, TBE?, @list.List[@kernel.Term]) raise {
-  let avs_2 = x484
+  let _ = x484
   let th_39 = x485
   let t_52 = x486
   let th_p_3 = @drule.part_match(@equal.lhs, th_39)(t_52)
@@ -6077,23 +5891,6 @@ fn[TBE, TBF] rewr_annotconv_l(
   let t487 = freesl(@kernel.hyp(th_p_3))
   let old_vars = union(frees_1(t_52), t487)
   (th_p_3, None, subtract(new_vars)(old_vars))
-}
-
-///|
-fn[TBG, TBH, TBI] order_annotconv_l(
-  dest_binary_blind : (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise,
-  x488 : (TBI) -> (@kernel.Thm, TBG, TBH) raise,
-  x489 : TBI,
-) -> (@kernel.Thm, TBG, TBH) raise {
-  let cnv_2 = x488
-  let t_53 = x489
-  let (th_40, _, _) as res_1 = cnv_2(t_53)
-  let (l_4, r_3) = dest_binary_blind(@kernel.concl(th_40))
-  if @simp.term_order(l_4, r_3) {
-    res_1
-  } else {
-    raise Failure("ORDER_ANNOTCONV")
-  }
 }
 
 ///|

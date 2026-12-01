@@ -116,7 +116,7 @@ pub fn exists_tac(x50 : String, x51 : (@list.List[(String, @kernel.Thm)], @kerne
 /// `X_gen_TAC`
 pub fn x_gen_tac(x52 : String, x53 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise {
   let svar = x52
-  let (asl, w) as gl = x53
+  let (_, w) as gl = x53
   let vartype = (fn(x57 : (@kernel.Term, @kernel.Term)) -> @kernel.HolType raise {
     (fn(x55 : @kernel.Term) -> @kernel.HolType raise {
       (fn(x54 : (String, @kernel.HolType)) -> @kernel.HolType raise {
@@ -153,7 +153,7 @@ pub fn assume_(x64 : String, x65 : String, x66 : ((@list.List[(String, @kernel.T
   let statement = x64
   let lab = x65
   let tac = x66
-  let (asl, w) as gl = x67
+  let (_, _) as gl = x67
   let t = parse_env_string(make_env(gl.0, gl.1), statement)
   let t77 = @tactics.hyp_tac(@simp.simp_tac, lab)(@list.List([]))
   let t76 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.first_assum(fn(x73 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {

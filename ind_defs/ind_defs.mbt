@@ -659,7 +659,7 @@ fn step_4() -> Unit raise {
       fn(
         x137 : (@kernel.Term, @list.List[@kernel.Term]),
       ) -> @list.List[@kernel.Term] raise {
-        let (r_2, a) = x137
+        let (r_2, _) = x137
         @lib.assoc(r_2, zargs)
       },
       uncs,
@@ -1148,7 +1148,7 @@ fn step_6() -> Unit raise {
     let vars = @basics.strip_comb(con_1).1
     let rnum = (Int::to_int64(@lib.length(vars)) - 1L)
     let (hd1, args1) = strip_ncomb(rnum)(ant_1)
-    let (hd2, args2) = strip_ncomb(rnum)(con_1)
+    let (hd2, _) = strip_ncomb(rnum)(con_1)
     let th1_1 = @lib.rev_itlist(
       fn(x213 : @kernel.Term, x214 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x211 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
@@ -1557,7 +1557,7 @@ fn[TA] backchain_tac_l(
   ) raise {
     let (asl, w) = x207
     let th1 = match_fn(w)
-    let (ant, con) = @basics.dest_imp(@kernel.concl(th1))
+    let (ant, _) = @basics.dest_imp(@kernel.concl(th1))
     (
       @tactics.null_meta,
       @list.List([(asl, ant)]),
@@ -1973,7 +1973,7 @@ fn step_9() -> Unit raise {
     fn(
       x288 : (@kernel.Thm, @kernel.Thm, @kernel.Thm),
     ) -> ((@kernel.Thm, @kernel.Thm, @kernel.Thm), @kernel.Thm) raise {
-      let (rth, ith, cth) as trip = x288
+      let (rth, _, _) as trip = x288
       (
         trip,
         @drule.part_match(
@@ -2095,7 +2095,7 @@ fn step_10() -> Unit raise {
       let t307 = weaken_triv(@bool.conjunct2(th_1))
       @bool.conj(weaken_triv(@bool.conjunct1(th_1)), t307)
     } else {
-      let (avs_2, bod_1) = @basics.strip_forall(@kernel.concl(th_1))
+      let (avs_2, _) = @basics.strip_forall(@kernel.concl(th_1))
       let th1 = @bool.specl(avs_2, th_1)
       let a_1 = @basics.dest_imp(@kernel.concl(th1)).0
       @bool.genl(avs_2, @bool.disch(a_1, @bool.conjunct2(@bool.undisch(th1))))
@@ -2114,7 +2114,7 @@ fn step_10() -> Unit raise {
     let (rs, ps) = @lib.unzip(prrs)
     let gs = @basics.variants(@basics.variables(ibod_1), ps)
     let t309 = Int::to_int64(@lib.length(ns))
-    let (svs, tvs) = @lib.chop_list(
+    let (svs, _) = @lib.chop_list(
       @lib.int64_to_int((Int::to_int64(@lib.length(ovs)) - t309)),
       ovs,
     )
@@ -2129,7 +2129,7 @@ fn step_10() -> Unit raise {
         let n_1 = x310
         let (r, p) = x311
         let t312 = @kernel.type_of(r)
-        let (tys, ty) = @lib.nsplit(
+        let (tys, _) = @lib.nsplit(
           @basics.dest_fun_ty,
           @lib.range(1L, n_1),
           t312,

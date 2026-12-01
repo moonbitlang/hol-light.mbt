@@ -420,7 +420,7 @@ pub fn geom_horizontal_plane_tac(x196 : @kernel.Term) -> ((@tactics.Goal) -> @ta
   fn(x212 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x198 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
       let (asl, w) = x198
-      let (avs, bod) = @basics.strip_forall(w)
+      let (_, _) = @basics.strip_forall(w)
       let t203 = @kernel.freesl(@lib.map(fn(x202 : (String, @kernel.Thm)) -> @kernel.Term raise {
         (fn(x200 : @kernel.Thm) -> @kernel.Term raise {
           @kernel.concl(x200)
@@ -429,7 +429,7 @@ pub fn geom_horizontal_plane_tac(x196 : @kernel.Term) -> ((@tactics.Goal) -> @ta
         })(x202))
       }, asl))
       let avs_p = @lib.subtract(@kernel.frees(w), t203)
-      let (avs_1, bod_1) = @basics.strip_forall(w)
+      let (avs_1, _) = @basics.strip_forall(w)
       let t207 = @tactics.spec_tac(p, p)
       let t206 = @tactics.map_every(fn(x204 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         let t = x204
@@ -772,7 +772,7 @@ pub fn geom_horizontal_line_rule(x : @kernel.Term) -> @kernel.Thm raise {
 pub fn geom_horizontal_line_tac(x306 : @kernel.Term, x307 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise {
   let l = x306
   let (asl, w) as gl = x307
-  let (avs, bod) = @basics.strip_forall(w)
+  let (avs, _) = @basics.strip_forall(w)
   let t311 = @kernel.freesl(@lib.map(fn(x310 : (String, @kernel.Thm)) -> @kernel.Term raise {
     (fn(x308 : @kernel.Thm) -> @kernel.Term raise {
       @kernel.concl(x308)

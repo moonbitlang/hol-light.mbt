@@ -76,7 +76,7 @@ test "Unity/mk_comp_unity matches Unity/mk_comp_unity.ml" {
   log.attempt("COMP_UNITY_cor13", () => sthm(@mk_comp_unity.comp_unity_cor13()))
   log.attempt("COMP_UNITY_cor14", () => sthm(@mk_comp_unity.comp_unity_cor14()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

@@ -475,7 +475,7 @@ pub fn[TA] parsetrace(x85 : Int64, x86 : String, x87 : TA, x88 : FixedArray[@ker
 /// `getChain`
 pub fn getchain(x89 : Clause) -> @list.List[(Int64, Int64)] raise {
   match x89 {
-    Clause::Chain(vcl, vcll) => vcl
+    Clause::Chain(vcl, _) => vcl
     _ => raise Failure("getChain: not a Chain")
   }
 }
@@ -488,7 +488,7 @@ pub fn mk_sk(x90 : FixedArray[Clause], x91 : FixedArray[Bool], x92 : Int64) -> @
   let ci = x92
   let ch_1 = @lib.fold_left(fn(x93 : @list.List[@list.List[Int64]], x94 : (Int64, Int64)) -> @list.List[@list.List[Int64]] raise {
     let ch = x93
-    let (v, cci) = x94
+    let (_, cci) = x94
     if (@lib.array_get(ca, @lib.int64_to_int(cci)) || isrootclauseidx(cl, cci)) {
       ch
     } else {

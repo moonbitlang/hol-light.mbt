@@ -526,7 +526,7 @@ pub fn eval_all_n(x81 : @kernel.Thm, x82 : Bool, x83 : (@kernel.Thm) -> @kernel.
     ths1_p
   }
   let t84 = @lib.rev(suc_ths)
-  let (ths1_1, suc_ths_1) = (@lib.rev(ths1), t84)
+  let (ths1_1, _) = (@lib.rev(ths1), t84)
   let ths = @lib.map(s, ths1_1)
   build2(ths)
 }
@@ -548,7 +548,7 @@ pub fn eval_all_n2(x85 : @kernel.Thm, x86 : @kernel.Thm, x87 : Bool, x88 : (@ker
   }
   let t90 = @lib.rev(suc_ths)
   let t91 = @lib.rev(ths2)
-  let (ths1_1, ths2_1, suc_ths_1) = (@lib.rev(ths1), t91, t90)
+  let (ths1_1, ths2_1, _) = (@lib.rev(ths1), t91, t90)
   let ths = @lib.map2(fn(x92 : @kernel.Thm, x93 : @kernel.Thm) -> @kernel.Thm raise {
     let s94 = s(x92)
     s94(x93)
@@ -1473,7 +1473,7 @@ fn step_35() -> Unit raise {
   let t564 = @simp.asm_simp_tac(@list.List([]))
   let t563 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) * (a : Real) * (b : Real) + real_of_num(1) * (c : Real) == c"))]))
   let t562 = @tactics.disch_then(fn(x560 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x560
+    let _ = x560
     @tactics.all_tac
   })
   let t559 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_abs_pos_v1(), @taylor_interval_compiled.derivative_abs_pos_v3()]))
@@ -1590,7 +1590,7 @@ pub fn mk_m_taylor_abs_pos_p() -> @kernel.Thm {
 fn step_36() -> Unit raise {
   let t683 = @simp.asm_simp_tac(@list.List([@equal.gsym(@multivariate_taylor_compiled.second_partial_neg_v2())]))
   let t682 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) * (a : Real) * (b : Real) + -real_of_num(1) * (c : Real) == -c"))]))
-  let t681 = @tactics.disch_then(fn(x680 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t681 = @tactics.disch_then(fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     @tactics.all_tac
   })
   let t679 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_abs_neg_v1(), @taylor_interval_compiled.derivative_abs_neg_v3()]))
@@ -2062,7 +2062,7 @@ fn step_42() -> Unit raise {
   let t1009 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realarith.real_lt_imp_le()), t1007), t1008), @tactics.all_tac])
   let t1004 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("pow((a : Real), 3) == a * pow(a, 2)"))]))
   let t1003 = @tactics.disch_then(fn(x1001 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x1001
+    let _ = x1001
     @tactics.all_tac
   })
   let t1000 = @simp.asm_simp_tac(@list.List([@taylor_interval_compiled.second_derivative_sqrt_v1(), @taylor_interval_compiled.derivative_sqrt_v3()]))
@@ -4539,7 +4539,7 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
     undisch(th0_1)
   }, @lib.range(1L, n))
   let t2253 = @arith_float.float_interval_mul(p_second)
-  let (neg, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x2250 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (_, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x2250 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     fn(x2251 : @kernel.Thm) -> @kernel.Thm raise {
       ((x2248 : @kernel.Thm, x2249 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x2248, x2249))(x2250, x2251)
     }

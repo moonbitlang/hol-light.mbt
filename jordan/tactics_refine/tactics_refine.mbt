@@ -298,7 +298,7 @@ pub fn prove(x31 : @kernel.Term, x32 : ((@list.List[(String, @kernel.Thm)], @ker
     try {
       find_thm(x)
     } catch {
-      failure => old_prove((x, tac))
+      _ => old_prove((x, tac))
     }
   } else {
     let t = old_prove((x, tac))
@@ -315,7 +315,7 @@ pub fn prove_by_refinement(x33 : @kernel.Term, x34 : @list.List[((@list.List[(St
     try {
       find_thm(x)
     } catch {
-      failure => old_prove_by_refinement((x, tacl))
+      _ => old_prove_by_refinement((x, tacl))
     }
   } else {
     let t = old_prove_by_refinement((x, tacl))

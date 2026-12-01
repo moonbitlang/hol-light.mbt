@@ -92,7 +92,7 @@ test "Model/syntax matches Model/syntax.ml" {
   log.attempt("proves_INDUCT", () => sthm(@syntax.proves_induct()))
   log.attempt("proves_CASES", () => sthm(@syntax.proves_cases()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

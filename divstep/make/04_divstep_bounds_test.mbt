@@ -35,7 +35,7 @@ test "Divstep/divstep_bounds matches Divstep/divstep_bounds.ml" {
     sthm(@divstep_bounds.idivstep_endtoend_bits_simple())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

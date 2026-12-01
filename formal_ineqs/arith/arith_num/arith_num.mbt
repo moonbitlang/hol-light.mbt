@@ -2777,7 +2777,7 @@ pub fn th_cadd(x354 : Int64, x355 : Int64) -> @kernel.Thm raise {
   let j = x355
   let add_th = @lib.array_get(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)))
   let th0 = @equal.ap_term(@misc_vars.suc_op_num(), add_th)
-  let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
+  let (_, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
   let (ltm_1, rtm_1) = @kernel.dest_comb(rtm)
   let cn = @kernel.dest_const(ltm_1).0
   let suc_th_1 = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_suc_table(), cn))
@@ -3447,14 +3447,14 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
   let th0 = @kernel.mk_comb_rule(@equal.ap_term(@misc_vars.mul_op_num(), def_i), def_j)
   let th1 = @kernel.trans(th0, @kernel.inst_rule(@list.List([(bi0, @misc_vars.t_var_num()), (bj0, @misc_vars.r_var_num())]), prod_lemma()))
   let mul_th = @lib.array_get(mul_array(), @lib.int64_to_int(((i * maximum()) + j)))
-  let (larg, rarg) = dest_op(@kernel.rand(@kernel.concl(th1)))
+  let (_, rarg) = dest_op(@kernel.rand(@kernel.concl(th1)))
   let th2 = @kernel.trans(th1, @equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), mul_th), rarg))
   let larg_1 = @kernel.rand(@kernel.concl(mul_th))
   let (b_low, b_high) = @kernel.dest_comb(larg_1)
   let rtm = @kernel.rand(rarg)
   let th_add = @kernel.inst_rule(@list.List([(b_high, @misc_vars.m_var_num()), (rtm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_add_table(), (@kernel.dest_const(b_low).0 + b0_name())).0)
   if ((i * j) < maximum()) {
-    let (ltm, rtm_1) = dest_op(@kernel.rand(@kernel.rand(@kernel.concl(th_add))))
+    let (_, rtm_1) = dest_op(@kernel.rand(@kernel.rand(@kernel.concl(th_add))))
     let add_0 = @equal.ap_term(b_low, @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), add_0_n()))
     @kernel.trans(th2, @kernel.trans(th_add, add_0))
   } else {
@@ -3533,7 +3533,7 @@ pub fn mul1_right_th(x439 : Int64, x440 : Int64) -> @kernel.Thm raise {
   let tm3_th = @kernel.inst_rule(@list.List([(@kernel.rand(tm3), @misc_vars.n_var_num())]), mul_0_n())
   let tm2_th = @kernel.inst_rule(@list.List([(@kernel.rand(tm2p), @misc_vars.n_var_num())]), add_n_0())
   let tm23_th = @kernel.trans(@equal.ap_term(tm2p, tm3_th), tm2_th)
-  let (ltm, rtm_1) = @kernel.dest_comb(tm1)
+  let (ltm, _) = @kernel.dest_comb(tm1)
   if ((i * j) < maximum()) {
     let tm1_th = @kernel.trans(@equal.ap_term(ltm, @kernel.inst_rule(@list.List([(@misc_vars.m_var_num(), @misc_vars.n_var_num())]), mul_n_0_v1())), b0_0())
     let tm123_th_p = @kernel.trans(@kernel.inst_rule(@list.List([(tm23, @misc_vars.n_var_num())]), add_0_n()), tm23_th)
@@ -3672,7 +3672,7 @@ pub fn raw_mul1_right_hash(x449 : @kernel.Term, x450 : @kernel.Term, x451 : Stri
         let th_1 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num())]), th_p)
         if add_flag {
           let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th_1)))
-          let (lplus, rarg) = @kernel.dest_comb(rtm)
+          let (lplus, _) = @kernel.dest_comb(rtm)
           let th2 = @equal.ap_term(lplus, raw_mul1_right_hash(mtm, tm, tmname))
           let th_add = raw_add_conv_hash(@kernel.rand(@kernel.concl(th2)))
           @kernel.trans(th_1, @equal.ap_term(ltm, @kernel.trans(th2, th_add)))
@@ -3709,7 +3709,7 @@ pub fn raw_mul1_left_hash(x452 : @kernel.Term, x453 : String, x454 : @kernel.Ter
         let th_1 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num())]), th_p)
         if add_flag {
           let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th_1)))
-          let (lplus, rarg) = @kernel.dest_comb(rtm)
+          let (lplus, _) = @kernel.dest_comb(rtm)
           let th2 = @equal.ap_term(lplus, raw_mul1_left_hash(tm, tmname, mtm))
           let th_add = raw_add_conv_hash(@kernel.rand(@kernel.concl(th2)))
           @kernel.trans(th_1, @equal.ap_term(ltm, @kernel.trans(th2, th_add)))
@@ -3761,7 +3761,7 @@ pub fn raw_mul_conv_hash(x455 : @kernel.Term) -> @kernel.Thm raise {
             } else {
               let th0 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num()), (ntm, @misc_vars.n_var_num())]), @lib.hashtbl_find(gen_mul_table(), (lcn + rcn)))
               let (b_low, expr) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
-              let (ltm_2, rsum) = @kernel.dest_comb(expr)
+              let (ltm_2, _) = @kernel.dest_comb(expr)
               let (b_high, mul0) = @kernel.dest_comb(@kernel.rand(ltm_2))
               let th_mul0 = raw_mul_conv_hash(mul0)
               let th_mul1 = raw_mul1_right_hash(mtm, @kernel.mk_comb(rbtm, @misc_vars.zero_const()), rcn)
@@ -4275,7 +4275,7 @@ pub fn raw_odd_hash_conv(x504 : @kernel.Term) -> @kernel.Thm raise {
 /// `NUM_EVEN_HASH_CONV`
 pub fn num_even_hash_conv(x507 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x507
-  let (ltm, rtm) = @kernel.dest_comb(tm)
+  let (_, rtm) = @kernel.dest_comb(tm)
   let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(rtm), @misc_vars.n_var_num())]), even_num())
   let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.concl(th0))
   if (@kernel.rand(ltm_1) != tm) {
@@ -4290,7 +4290,7 @@ pub fn num_even_hash_conv(x507 : @kernel.Term) -> @kernel.Thm raise {
 /// `NUM_ODD_HASH_CONV`
 pub fn num_odd_hash_conv(x508 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x508
-  let (ltm, rtm) = @kernel.dest_comb(tm)
+  let (_, rtm) = @kernel.dest_comb(tm)
   let th0 = @kernel.inst_rule(@list.List([(@kernel.rand(rtm), @misc_vars.n_var_num())]), odd_num())
   let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.concl(th0))
   if (@kernel.rand(ltm_1) != tm) {

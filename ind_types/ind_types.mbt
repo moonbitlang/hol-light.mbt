@@ -4475,7 +4475,7 @@ fn step_33() -> Unit raise {
     ) -> @kernel.Term raise {
       let ((r_2, a_1), condef_1) = x415
       let (left, right) = @kernel.dest_eq(condef_1)
-      let (args_1, bod) = @basics.strip_abs(right)
+      let (args_1, _) = @basics.strip_abs(right)
       let lapp = @basics.list_mk_comb(left, args_1)
       let conds = @lib.itlist2(
         fn(
@@ -4712,7 +4712,7 @@ fn step_33() -> Unit raise {
       let consindex = x453
       fn(x454 : @kernel.Thm) -> @kernel.Thm raise {
         let th_4 = x454
-        let (avs, bod_1) = @basics.strip_forall(@kernel.concl(th_4))
+        let (_, bod_1) = @basics.strip_forall(@kernel.concl(th_4))
         let (asms_1, conc_1) = if @basics.is_imp(bod_1) {
           let t455 = @kernel.rand(bod_1)
           (@basics.conjuncts(@equal.lhand(bod_1)), t455)
@@ -4891,7 +4891,7 @@ fn step_33() -> Unit raise {
         "x",
         @list.List([]),
         @lib.map(
-          fn(x490 : @kernel.Term) -> @kernel.HolType raise { recty_1 },
+          fn(_ : @kernel.Term) -> @kernel.HolType raise { recty_1 },
           preds_2,
         ),
       )
@@ -4900,7 +4900,7 @@ fn step_33() -> Unit raise {
           x491 : (@kernel.Term, (@kernel.Term, @kernel.Term)),
           x492 : (@kernel.Term, @kernel.Term),
         ) -> @kernel.Term raise {
-          let (r_3, (m, d)) = x491
+          let (r_3, (m, _)) = x491
           let (p_2, a_2) = x492
           let t493 = @kernel.mk_comb(p_2, @kernel.mk_comb(m, a_2))
           @kernel.mk_abs(a_2, @bool.mk_conj(@kernel.mk_comb(r_3, a_2), t493))
@@ -5355,7 +5355,7 @@ fn step_33() -> Unit raise {
         @kernel.rand(@lib.hd(@kernel.hyp(cth_1))),
       )
       let (ccitm, rtm) = @kernel.dest_comb(bod_3)
-      let (cctm, itm) = @kernel.dest_comb(ccitm)
+      let (_, itm) = @kernel.dest_comb(ccitm)
       let (rargs_1, iargs_2) = @lib.partition(
         fn(x662 : @kernel.Term) -> Bool raise {
           (fn(x660 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) raise {
@@ -5962,10 +5962,10 @@ fn[TC] finish_induction_conclusion_l(
   )
   fn(x543 : @kernel.Thm) -> @kernel.Thm raise {
     let th_6 = x543
-    let (av, bimp_1) = @basics.dest_forall(@kernel.concl(th_6))
+    let (_, bimp_1) = @basics.dest_forall(@kernel.concl(th_6))
     let pv = @equal.lhand(@basics.body(@kernel.rator(@kernel.rand(bimp_1))))
     let (p_3, v_2) = @kernel.dest_comb(pv)
-    let (mk, dest_1) = @lib.assoc(p_3, consindex_2)
+    let (_, dest_1) = @lib.assoc(p_3, consindex_2)
     let ty_3 = @lib.hd(@kernel.dest_type(@kernel.type_of(dest_1)).1)
     let v_p_1 = @kernel.mk_var(@kernel.dest_var(v_2).0, ty_3)
     let dv = @kernel.mk_comb(dest_1, v_p_1)
@@ -6304,7 +6304,7 @@ fn step_38() -> Unit raise {
     x760 : @kernel.Thm,
   ) -> @kernel.Thm raise {
     let th = x760
-    let (avs, ebod) = @basics.strip_forall(@kernel.concl(th))
+    let (_, ebod) = @basics.strip_forall(@kernel.concl(th))
     let (evs, bod_1) = @basics.strip_exists(ebod)
     let n = Int::to_int64(@lib.length(evs))
     if n == 1L {
@@ -6324,7 +6324,7 @@ fn step_38() -> Unit raise {
         @kernel.rand(@basics.strip_forall(@lib.hd(@basics.conjuncts(bod_1))).1),
       )
       let ith = @kernel.inst_type(@list.List([(sty, zty)]), th)
-      let (avs_1, ebod_1) = @basics.strip_forall(@kernel.concl(ith))
+      let (_, ebod_1) = @basics.strip_forall(@kernel.concl(ith))
       let (evs_1, bod_2) = @basics.strip_exists(ebod_1)
       let fns_p = @lib.map2(
         fn(x762 : @kernel.Term, x763 : @kernel.Term) -> @kernel.Thm raise {
@@ -6355,7 +6355,7 @@ fn step_38() -> Unit raise {
         x768 : @kernel.Term,
       ) -> (@kernel.Term, @kernel.Term) raise {
         let tm = x768
-        let (avs_2, bod_3) = @basics.strip_forall(tm)
+        let (_, bod_3) = @basics.strip_forall(tm)
         let (l_1, r_1) = @kernel.dest_eq(bod_3)
         let (fn__1, args) = @basics.strip_comb(r_1)
         let pargs = @lib.map(
@@ -7063,7 +7063,7 @@ fn step_45() -> Unit raise {
     x881 : @kernel.Term,
   ) -> @kernel.Thm raise {
     let tm = x881
-    let (evs, bod) = @basics.strip_exists(tm)
+    let (_, bod) = @basics.strip_exists(tm)
     let (l, r) = @kernel.dest_eq(bod)
     if l == r {
       @kernel.refl(l)
@@ -7147,7 +7147,7 @@ fn step_45() -> Unit raise {
   }
   prove_cases_thm_c.set(fn(x898 : @kernel.Thm) -> @kernel.Thm raise {
     let th = x898
-    let (avs_1, bod_2) = @basics.strip_forall(@kernel.concl(th))
+    let (_, bod_2) = @basics.strip_forall(@kernel.concl(th))
     let cls = @lib.map(
       fn(x901 : @kernel.Term) -> @kernel.Term raise {
         (fn(
@@ -7207,7 +7207,7 @@ fn step_45() -> Unit raise {
           },
           @lib.filter(
             fn(x910 : (@kernel.Term, @kernel.Term)) -> Bool raise {
-              let (p, x_1) = x910
+              let (p, _) = x910
               p == pr
             },
             spats,
@@ -7571,7 +7571,7 @@ fn step_57() -> Unit raise {
     let th = x941
     let tm_1 = @kernel.concl(th)
     if @basics.is_imp(tm_1) {
-      let (ant_1, con_1) = @basics.dest_imp(@kernel.concl(th))
+      let (ant_1, _) = @basics.dest_imp(@kernel.concl(th))
       let cjs = @basics.conjuncts(ant_1)
       let cths = @lib.map(triv_imp_conv, cjs)
       @bool.mp(th, @lib.end_itlist(@bool.conj, cths))
@@ -7877,10 +7877,10 @@ fn step_57() -> Unit raise {
           let (pevs0, pbod0) = @basics.strip_exists(@kernel.concl(sth0))
           let (pevs1, pbod1) = @basics.strip_exists(@kernel.concl(sth1))
           let t989 = @basics.conjuncts(pbod0)
-          let (pcjs0, qcjs0) = @lib.chop_list(@lib.int64_to_int(k), t989)
+          let (pcjs0, _) = @lib.chop_list(@lib.int64_to_int(k), t989)
           let t990 = @basics.conjuncts(pbod1)
           let t991 = @lib.chop_list(@lib.int64_to_int(n), t990).1
-          let (pcjs1, qcjs1) = @lib.chop_list(@lib.int64_to_int(k), t991)
+          let (pcjs1, _) = @lib.chop_list(@lib.int64_to_int(k), t991)
           let t992 = @lib.map(grab_type, pcjs0)
           let tyal0 = @lib.setify(@lib.zip(@lib.map(grab_type, pcjs1), t992))
           let tyal1 = @lib.map(
@@ -7914,8 +7914,8 @@ fn step_57() -> Unit raise {
           )
           let tth0 = @kernel.inst_type(tyins0, sth0)
           let tth1 = @kernel.inst_type(tyins1, sth1)
-          let (evs0, bod0) = @basics.strip_exists(@kernel.concl(tth0))
-          let (evs1, bod1) = @basics.strip_exists(@kernel.concl(tth1))
+          let (_, bod0) = @basics.strip_exists(@kernel.concl(tth0))
+          let (_, bod1) = @basics.strip_exists(@kernel.concl(tth1))
           let t999 = @lib.map(
             fn(x998 : @kernel.Term) -> @kernel.Term raise {
               (fn(
@@ -7975,7 +7975,7 @@ fn step_57() -> Unit raise {
               let (l0, r0) = @kernel.dest_eq(tm0)
               let (l1, r1) = @kernel.dest_eq(tm1)
               let (vc0, wargs0) = @basics.strip_comb(r0)
-              let (con0, vargs0) = @basics.strip_comb(@kernel.rand(l0))
+              let (_, vargs0) = @basics.strip_comb(@kernel.rand(l0))
               let gargs0 = @lib.map(
                 fn(x1010 : @kernel.Term) -> @kernel.Term raise {
                   (fn(x1008 : @kernel.HolType) -> @kernel.Term raise {
@@ -8044,7 +8044,7 @@ fn step_57() -> Unit raise {
                 vc0,
               )
               let (vc1, wargs1) = @basics.strip_comb(r1)
-              let (con1, vargs1) = @basics.strip_comb(@kernel.rand(l1))
+              let (_, vargs1) = @basics.strip_comb(@kernel.rand(l1))
               let gargs1 = @lib.map(
                 fn(x1020 : @kernel.Term) -> @kernel.Term raise {
                   (fn(x1018 : @kernel.HolType) -> @kernel.Term raise {
@@ -8488,7 +8488,7 @@ fn step_57() -> Unit raise {
   ) raise {
     let nty = x1104
     let id_1 = @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
-    let (tycon_2, tyargs_1) = @kernel.dest_type(nty)
+    let (tycon_2, _) = @kernel.dest_type(nty)
     let (k_1, ith_1, rth) = @lib.assoc(
       tycon_2,
       @class.inductive_type_store().val,
@@ -9181,7 +9181,7 @@ pub fn define_type_raw(
 
 ///|
 fn[TB] add_id_l(x1066 : TB) -> String raise {
-  let s = x1066
+  let _ = x1066
   @kernel.dest_var(@basics.genvar(@kernel.bool_ty)).0
 }
 

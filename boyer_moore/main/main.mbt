@@ -349,7 +349,7 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
 }
 
 ///|
-fn[TC] proof_l(neg_disj_disch : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise, goals : @list.List[(@list.List[@kernel.Term], @kernel.Term)], asl_1 : @list.List[@kernel.Term], tree : @waterfall.ClauseTree, x80 : TC, x81 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
+fn[TC] proof_l(neg_disj_disch : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise, goals : @list.List[(@list.List[@kernel.Term], @kernel.Term)], asl_1 : @list.List[@kernel.Term], tree : @waterfall.ClauseTree, _ : TC, x81 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let thl = x81
   let thl_p = @lib.map(fn(x82 : (@kernel.Thm, (@list.List[@kernel.Term], @kernel.Term))) -> @kernel.Thm raise {
     let (th_1, goal) = x82

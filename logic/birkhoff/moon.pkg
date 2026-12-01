@@ -31,6 +31,6 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_value-unused_trait_bound-unused_error_type-unreachable_code-unused_try-fragile_catch_all-text_segment_excceed-unresolved_type_variable-missing_pattern_field-unused_rest_mark"
+warnings = "-unused_error_type"
 
 formatter(ignore: [ "birkhoff.mbt" ])

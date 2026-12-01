@@ -6,8 +6,8 @@ pub fn is_permutative(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
   try {
     let (l, r) = @kernel.dest_eq(tm)
-    let bind1 = @drule.term_match(@list.List([]), l, r)
-    let bind2 = @drule.term_match(@list.List([]), r, l)
+    let _ = @drule.term_match(@list.List([]), l, r)
+    let _ = @drule.term_match(@list.List([]), r, l)
     true
   } catch {
     Failure(_) => false

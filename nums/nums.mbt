@@ -2182,7 +2182,7 @@ fn step_27() -> Unit raise {
         ),
         th0,
       )
-      let (l_1, r) = @kernel.dest_comb(@kernel.concl(th1))
+      let (_, r) = @kernel.dest_comb(@kernel.concl(th1))
       let rn = @kernel.mk_comb(r, ntm)
       let ty = @kernel.type_of(rn)
       let th2 = @pair.new_definition(
@@ -2258,7 +2258,7 @@ fn step_27() -> Unit raise {
                 fn(
                   x218 : ((@list.List[String], @kernel.Thm), @kernel.Thm),
                 ) -> Bool raise {
-                  let ((names_p, th_p_1), sth_p) = x218
+                  let ((names_p, th_p_1), _) = x218
                   if names_p == names_1 {
                     let t219 = @kernel.concl(th_2)
                     @basics.aconv(@kernel.concl(th_p_1), t219)

@@ -135,7 +135,7 @@ test "Model/modelset matches Model/modelset.ml" {
   log.attempt("BOOLEAN_IN_BOOLSET", () => sthm(@modelset.boolean_in_boolset()))
   log.attempt("BOOLEAN_EQ_TRUE", () => sthm(@modelset.boolean_eq_true()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

@@ -50,10 +50,10 @@ pub fn inferpsign_row(x4 : @list.List[@kernel.Term], x5 : @list.List[@kernel.Thm
     let div_thm = @rqe_lib.ith(ind, div_thms)
     let div_thm_p = @bool.gen(@lib.hd(vars), div_thm)
     let (aks, pqr) = @kernel.dest_eq(@kernel.concl(div_thm))
-    let (ak, s) = @rqe_real.dest_mult(aks)
+    let (ak, _) = @rqe_real.dest_mult(aks)
     let (a, k) = @rqe_real.dest_pow(ak)
-    let (pq, r) = @rqe_real.dest_plus(pqr)
-    let (p, q) = @rqe_real.dest_mult(pq)
+    let (pq, _) = @rqe_real.dest_plus(pqr)
+    let (_, _) = @rqe_real.dest_mult(pq)
     let parity_thm = @rqe_num.parity_conv(k)
     let evenp = (@kernel.dest_comb(@kernel.concl(parity_thm)).0 == @rqe_num.even_tm())
     let sign_thm = @signs.findsign(vars)(sgns)(a)
@@ -138,8 +138,8 @@ pub fn inferpsign_v1(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Th
   let sgns = x19
   let mat_thm = x20
   let div_thms = x21
-  let (pts, pols, signs) = @defs.dest_interpmat(@kernel.concl(mat_thm))
-  let n = @lib.div_int64(Int::to_int64(@lib.length(@basics.dest_list(pols))), 2L)
+  let (_, pols, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
+  let _ = @lib.div_int64(Int::to_int64(@lib.length(@basics.dest_list(pols))), 2L)
   let (rol_thm, sgn_thm) = @defs.interpmat_thms(mat_thm)
   let part_thm = @defs.partition_line_conv(@kernel.dest_comb(@kernel.concl(rol_thm)).1)
   let conj_thms = @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@lists.all2(), part_thm]))(sgn_thm))
@@ -247,7 +247,7 @@ pub fn prove_nonzero(x32 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// INFERPT
 fn step_2() -> Unit raise {
-  let unknown = @term_syntax.parse_term("Unknown")
+  let _ = @term_syntax.parse_term("Unknown")
   let zero = @term_syntax.parse_term("Zero")
   let pos = @term_syntax.parse_term("Pos")
   let neg = @term_syntax.parse_term("Neg")
@@ -257,7 +257,7 @@ fn step_2() -> Unit raise {
   let rr_ty = @term_syntax.parse_type("(Real) -> Real")
   let sl_ty = @term_syntax.parse_type("List[Sign]")
   let s_ty = @term_syntax.parse_type("Sign")
-  let imat = @term_syntax.parse_term("interpmat")
+  let _ = @term_syntax.parse_term("interpmat")
   let rr_length = @kernel.mk_const("LENGTH", @list.List([(rr_ty, @kernel.aty)]))
   let s_length = @kernel.mk_const("LENGTH", @list.List([(s_ty, @kernel.aty)]))
   let sl_length = @kernel.mk_const("LENGTH", @list.List([(sl_ty, @kernel.aty)]))
@@ -288,7 +288,7 @@ fn step_2() -> Unit raise {
               let div_thm = @rqe_lib.ith((zind - 1L), div_thms)
               let (a, n) = @basics.dest_binop(pow, @basics.dest_binop(@rqe_real.rm(), @equal.lhs(@kernel.concl(div_thm))).0)
               let asign = @signs.findsign(vars)(sgns)(a)
-              let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(asign))
+              let (_, _, _) = @rqe_lib.get_binop(@kernel.concl(asign))
               let par_thm = @rqe_num.parity_conv(n)
               let par = @kernel.dest_comb(@kernel.concl(par_thm)).0
               let mp_thm = if (par == even_tm) {

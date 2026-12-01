@@ -1868,7 +1868,7 @@ fn step_32() -> Unit raise {
   let t227 = @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()]))
   let t226 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
   let t225 = @tactics.pop_assum_list(fn(
-    x224 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -2083,7 +2083,7 @@ fn step_32() -> Unit raise {
   )
   let t201 = @tactics.match_mp_tac(@ind_types.list_induct())
   let t200 = @tactics.pop_assum(fn(
-    x199 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -3396,7 +3396,7 @@ fn step_38() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise {
-      let (asl, w) as gl = x360
+      let (_, w) as gl = x360
       let vs = @basics.dest_gabs(@basics.body(@kernel.rand(w))).0
       let n_2 = (1L + Int::to_int64(@lib.length(@lib.splitlist(@pair.dest_pair, vs).0)))
       @tactics.then_tac(
@@ -3480,7 +3480,7 @@ fn step_38() -> Unit raise {
     match tm_7 {
       @kernel.Term::Comb(s_2, t_2) =>
         headonly(f_1, s_2) && headonly(f_1, t_2) && !(t_2 == f_1)
-      @kernel.Term::Abs(x, t_3) => headonly(f_1, t_3)
+      @kernel.Term::Abs(_, t_3) => headonly(f_1, t_3)
       _ => true
     }
   }
@@ -3523,13 +3523,13 @@ fn step_38() -> Unit raise {
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise {
-    let (asl_1, w_1) as gl_1 = x370
+    let (_, w_1) as gl_1 = x370
     let (had, args_1) = @basics.strip_comb(w_1)
     if !@kernel.is_const(had) {
       raise Failure("ADMISS_TAC")
     } else {
       let (f_2, fbod) = @kernel.dest_abs(@lib.last(args_1))
-      let (xtup, bod_1) = @basics.dest_gabs(fbod)
+      let (_, bod_1) = @basics.dest_gabs(fbod)
       let (hop, args_2) = @basics.strip_comb(bod_1)
       let t371 = @printer.name_of(had)
       match (t371, @printer.name_of(hop)) {
@@ -4139,7 +4139,7 @@ fn step_38() -> Unit raise {
           ),
           th1_4,
         )
-        let (f2, bod2) = @basics.dest_exists(@kernel.concl(th2_4))
+        let (_, bod2) = @basics.dest_exists(@kernel.concl(th2_4))
         let t488 = @bool.conjuncts_rule(@kernel.assume_rule(bod2))
         let t484 = @equal.thenc(
           @equal.rator_conv(@equal.beta_conv),
@@ -4251,7 +4251,7 @@ fn step_38() -> Unit raise {
       th1_5
     } else {
       let def_2 = @kernel.concl(th1_5)
-      let (f_5, bod_4) = @basics.dest_exists(def_2)
+      let (_, bod_4) = @basics.dest_exists(def_2)
       let cjs_1 = @basics.conjuncts(bod_4)
       let eqs_1 = @lib.map(
         fn(x503 : @kernel.Term) -> @kernel.Term raise {
@@ -4269,7 +4269,7 @@ fn step_38() -> Unit raise {
         },
         cjs_1,
       )
-      let (lefts_1, rights_1) = @lib.unzip(@lib.map(@kernel.dest_eq, eqs_1))
+      let (lefts_1, _) = @lib.unzip(@lib.map(@kernel.dest_eq, eqs_1))
       let arglists_1 = @lib.map(
         fn(x506 : @kernel.Term) -> @list.List[@kernel.Term] raise {
           (fn(
@@ -4340,7 +4340,7 @@ fn step_38() -> Unit raise {
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
         ) raise) raise {
-          let (asl_2, w_2) = x509
+          let (_, w_2) = x509
           let v_3 = @basics.dest_forall(w_2).0
           let t519 = @tactics.map_every(
             fn(
@@ -4496,7 +4496,7 @@ fn step_38() -> Unit raise {
                 @list.List[@kernel.Thm],
               ) -> @kernel.Thm raise,
             ) raise) raise {
-              let (asl_3, w_3) = x523
+              let (_, w_3) = x523
               @tactics.map_every(
                 fn(
                   x525 : @kernel.Term,
@@ -4569,7 +4569,7 @@ fn step_38() -> Unit raise {
               @list.List[@kernel.Thm],
             ) -> @kernel.Thm raise,
           ) raise) raise {
-            let (asl_4, w_4) = x528
+            let (_, w_4) = x528
             @tactics.accept_tac(@kernel.assume_rule(w_4))
           })(x530)(x530)
         },
@@ -4613,8 +4613,8 @@ fn step_38() -> Unit raise {
       ),
     )
     let rth = @kernel.inst_type(@list.List([(num_ty, zty)]), sth)
-    let (avs_2, bod_6) = @basics.strip_forall(@kernel.concl(rth))
-    let (ev, cbod) = @basics.dest_exists(bod_6)
+    let (_, bod_6) = @basics.strip_forall(@kernel.concl(rth))
+    let (_, cbod) = @basics.dest_exists(bod_6)
     let process_clause : (Int64) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(
       x533 : Int64,
     ) -> ((@kernel.Term) -> @kernel.Term raise) raise {
@@ -4622,9 +4622,9 @@ fn step_38() -> Unit raise {
       fn(x534 : @kernel.Term) -> @kernel.Term raise {
         let t_7 = x534
         let (avs_3, eq) = @basics.strip_forall(t_7)
-        let (l_1, r) = @kernel.dest_eq(eq)
+        let (l_1, _) = @kernel.dest_eq(eq)
         let (fn_, cargs) = @kernel.dest_comb(l_1)
-        let (con, args_3) = @basics.strip_comb(cargs)
+        let (_, args_3) = @basics.strip_comb(cargs)
         let bargs = @lib.filter(
           fn(x535 : @kernel.Term) -> Bool raise {
             let t_8 = x535
@@ -4764,10 +4764,10 @@ fn step_38() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise {
       let (asl_5, w_5) = x545
-      let (ev_1, bod_7) = @basics.dest_exists(w_5)
+      let (ev_1, _) = @basics.dest_exists(w_5)
       let ty_3 = @kernel.dest_type(@basics.dest_fun_ty(@kernel.type_of(ev_1)).0).0
       let th_9 = prove_depth_measure_exists(ty_3)
-      let (ev_p, bod_p) = @basics.dest_exists(@kernel.concl(th_9))
+      let (ev_p, _) = @basics.dest_exists(@kernel.concl(th_9))
       let t546 = @kernel.type_of(ev_1)
       let th_p = @kernel.inst_type(
         @basics.type_match(@kernel.type_of(ev_p), t546, @list.List([])),
@@ -4911,7 +4911,7 @@ fn step_38() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise {
       let (asl_6, w_6) = x552
-      let (ev_2, bod_8) = @basics.dest_exists(w_6)
+      let (ev_2, _) = @basics.dest_exists(w_6)
       let ty_4 = @basics.dest_fun_ty(@kernel.type_of(ev_2)).0
       @tactics.then_tac(
         @tactics.exists_tac(@kernel.mk_abs(@basics.genvar(ty_4), one_tm)),
@@ -5238,7 +5238,7 @@ fn step_38() -> Unit raise {
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
       ) raise) raise {
-        let (asl_8, w_8) = x583
+        let (_, w_8) = x583
         let ty_5 = @basics.dest_fun_ty(
             @kernel.type_of(@basics.dest_exists(w_8).0),
           ).0
@@ -5306,8 +5306,8 @@ fn[TA] depair_l(
   let l = x397
   let t_4 = x398
   match l {
-    More(v_1, tail=Empty) => @kernel.refl(t_4)
-    More(v_2, tail=vs_1) =>
+    More(_, tail=Empty) => @kernel.refl(t_4)
+    More(_, tail=vs_1) =>
       rule(@equal.binder_conv((x399 : @kernel.Term) => depair(vs_1, x399))(t_4))
     _ => raise @lib.MatchFailure("tscript.ml:726")
   }

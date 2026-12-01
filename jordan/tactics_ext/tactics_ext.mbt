@@ -80,7 +80,7 @@ pub fn print_rev_goalstack(x12 : @list.List[((@list.List[@kernel.Term], (@list.L
     @pp.std_formatter.print_string("Empty goalstack")
   } else {
     if @list.List::is_empty(@lib.tl(l)) {
-      let (_, gl, _) as gs = @lib.hd(l)
+      let (_, _, _) as gs = @lib.hd(l)
       print_rev_goalstate(1L, gs)
     } else {
       let (_, gl_1, _) as gs_1 = @lib.hd(l)
@@ -259,7 +259,7 @@ pub fn hyp_int(x45 : Int64, x46 : (@list.List[(String, @kernel.Thm)], @kernel.Te
 /// `HYP`
 pub fn hyp(x47 : String, x48 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise {
   let s = x47
-  let (asl, w) = x48
+  let (asl, _) = x48
   try {
     @lib.assoc(s, asl)
   } catch {
@@ -270,7 +270,7 @@ pub fn hyp(x47 : String, x48 : (@list.List[(String, @kernel.Thm)], @kernel.Term)
 
 ///|
 /// `THM`
-pub fn thm(x49 : @kernel.Thm, x50 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise {
+pub fn thm(x49 : @kernel.Thm, _ : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise {
   let thm_1 = x49
   thm_1
 }
@@ -281,7 +281,7 @@ pub fn h_ruler(x51 : (@list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm 
   let rule = x51
   let gthl = x52
   let gthm = x53
-  let (asl, w) as g = x54
+  let (_, _) as g = x54
   let thl = @lib.map(fn(x55 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> @kernel.Thm raise {
     let x = x55
     x(g)
@@ -326,7 +326,7 @@ pub fn h_rule2(x63 : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
 pub fn h_rule(x70 : (@kernel.Thm) -> @kernel.Thm raise, x71 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> Goalthm raise {
   let _ as rule = x70
   let gthm = x71
-  (x75 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => h_rule_list(fn(x73 : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  (x75 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => h_rule_list(fn(_ : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     fn(x74 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x74
       rule(th)
@@ -479,7 +479,7 @@ pub fn h_simp_rule(x : @list.List[Goalthm]) -> ((Goalthm) -> @tactics.Tactic rai
 pub fn h_val(x123 : (@kernel.Thm) -> @kernel.Thm raise, x124 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @kernel.Thm raise) -> @tactics.Tactic raise {
   let _ as rule = x123
   let gthm = x124
-  (x128 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => h_ruler(fn(x126 : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  (x128 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => h_ruler(fn(_ : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     fn(x127 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x127
       rule(th)

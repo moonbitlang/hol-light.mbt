@@ -18,7 +18,7 @@ pub fn[TA, TB] unconditional_enter(x6 : (@kernel.Term, TB), x7 : @nets.Net[((TA)
   let (tm, y) = x6
   let net = x7
   @nets.enter_fn(@list.List([]), tm, (fn(x8 : TA) -> Bool raise {
-    let t = x8
+    let _ = x8
     true
   }, y), net)
 }
@@ -39,7 +39,7 @@ pub fn[TA] careful_lookup(x11 : @kernel.Term, x12 : @nets.Net[((@kernel.Term) ->
   @lib.map(fn(x13 : ((@kernel.Term) -> Bool raise, TA)) -> TA raise {
     x13.1
   }, @lib.filter(fn(x14 : ((@kernel.Term) -> Bool raise, TA)) -> Bool raise {
-    let (c, y) = x14
+    let (c, _) = x14
     c(tm)
   }, @nets.lookup(tm, net)))
 }
@@ -140,14 +140,14 @@ pub fn split_then(x : (@list.List[@kernel.Thm]) -> @kernel.Thm raise) -> ((@list
 ///|
 fn[TA, TB, TC] action_false_l(x15 : TA, x16 : TC, x17 : TB) -> TA raise {
   let th = x15
-  let f = x16
-  let oths = x17
+  let _ = x16
+  let _ = x17
   th
 }
 
 ///|
 fn[TD, TE, TF] action_true_l(x18 : TF, x19 : (TE) -> TD raise, x20 : TE) -> TD raise {
-  let th_1 = x18
+  let _ = x18
   let f_1 = x19
   let oths_1 = x20
   f_1(oths_1)
@@ -285,17 +285,17 @@ pub fn split_fol_then(x : (@list.List[@kernel.Thm]) -> @kernel.Thm raise) -> ((@
 ///|
 fn[TA, TB, TC, TD] action_false_l_1(x69 : TA, x70 : TD, x71 : TC, x72 : TB) -> TA raise {
   let th = x69
-  let f = x70
-  let splat = x71
-  let oths = x72
+  let _ = x70
+  let _ = x71
+  let _ = x72
   th
 }
 
 ///|
 fn[TE, TF, TG, TH] action_true_l_1(x73 : TH, x74 : (TF) -> TE raise, x75 : TG, x76 : TF) -> TE raise {
-  let th_1 = x73
+  let _ = x73
   let f_1 = x74
-  let splat_1 = x75
+  let _ = x75
   let oths_1 = x76
   f_1(oths_1)
 }
@@ -304,7 +304,7 @@ fn[TE, TF, TG, TH] action_true_l_1(x73 : TH, x74 : (TF) -> TE raise, x75 : TG, x
 fn[TI, TJ] action_conj_l_1(x77 : @kernel.Thm, x78 : (@list.List[@kernel.Thm]) -> TI raise, x79 : TJ, x80 : @list.List[@kernel.Thm]) -> TI raise {
   let th_2 = x77
   let f_2 = x78
-  let splat_2 = x79
+  let _ = x79
   let oths_2 = x80
   let t81 = oths_2.prepend(@bool.conjunct2(th_2))
   f_2(t81.prepend(@bool.conjunct1(th_2)))
@@ -314,7 +314,7 @@ fn[TI, TJ] action_conj_l_1(x77 : @kernel.Thm, x78 : (@list.List[@kernel.Thm]) ->
 fn[TK] action_disj_l(x82 : @kernel.Thm, x83 : (@list.List[@kernel.Thm]) -> @kernel.Thm raise, x84 : TK, x85 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let th_3 = x82
   let f_3 = x83
-  let splat_3 = x84
+  let _ = x84
   let oths_3 = x85
   let th1 = f_3(oths_3.prepend(@kernel.assume_rule(@equal.lhand(@kernel.concl(th_3)))))
   let th2 = f_3(oths_3.prepend(@kernel.assume_rule(@kernel.rand(@kernel.concl(th_3)))))
@@ -334,7 +334,7 @@ fn[TL, TM] action_taut_l_1(x95 : @kernel.Term) -> ((@kernel.Term, (@kernel.Thm) 
     fn(x98 : (@list.List[@kernel.Thm]) -> TL raise) -> ((TM) -> ((@list.List[@kernel.Thm]) -> TL raise) raise) raise {
       let f_5 = x98
       fn(x99 : TM) -> ((@list.List[@kernel.Thm]) -> TL raise) raise {
-        let splat_5 = x99
+        let _ = x99
         fn(x100 : @list.List[@kernel.Thm]) -> TL raise {
           let oths_5 = x100
           f_5(oths_5.prepend(prule(th_6)))
@@ -357,7 +357,7 @@ fn[TN, TO] action_fol_l(x101 : @kernel.Term) -> ((@kernel.Term, (@kernel.Thm) ->
     fn(x104 : (@list.List[@kernel.Thm]) -> TN raise) -> ((TO) -> ((@list.List[@kernel.Thm]) -> TN raise) raise) raise {
       let f_6 = x104
       fn(x105 : TO) -> ((@list.List[@kernel.Thm]) -> TN raise) raise {
-        let splat_6 = x105
+        let _ = x105
         fn(x106 : @list.List[@kernel.Thm]) -> TN raise {
           let oths_6 = x106
           f_6(oths_6.prepend(prule_1(th_8)))
@@ -570,7 +570,7 @@ pub fn mk_comb_p(x185 : Lazyeq, x186 : Lazyeq) -> Lazyeq raise {
 /// `concl'`
 pub fn concl_p(x191 : Lazyeq) -> ((@kernel.Term, @kernel.Term)) raise {
   match x191 {
-    Lazyeq::Lazy(tmp, g) => tmp
+    Lazyeq::Lazy(tmp, _) => tmp
   }
 }
 
@@ -711,8 +711,8 @@ pub fn equated(x211 : Termequivalence) -> @list.List[@kernel.Term] raise {
 pub fn prove_equal(x212 : Termequivalence, x213 : (@kernel.Term, @kernel.Term)) -> Lazyeq raise {
   let eqv = x212
   let (s, t) = x213
-  let sth = canonize(eqv, s)
-  let tth = canonize(eqv, t)
+  let _ = canonize(eqv, s)
+  let _ = canonize(eqv, t)
   let t214 = sym_p(canonize(eqv, t))
   trans_p(canonize(eqv, s))(t214)
 }
@@ -757,7 +757,7 @@ pub fn emerge(x220 : Lazyeq, x221 : (Termequivalence, @lib.Func[@kernel.Term, @l
     let pfn_p = @lib.update(sttm, @lib.union(sp, tp), pfn)
     @lib.itlist(fn(x222 : (@kernel.Term, @kernel.Term), x223 : (Termequivalence, @lib.Func[@kernel.Term, @list.List[@kernel.Term]])) -> (Termequivalence, @lib.Func[@kernel.Term, @list.List[@kernel.Term]]) raise {
       let (u, v) = x222
-      let (eqv_1, pfn_1) as eqp = x223
+      let (eqv_1, _) as eqp = x223
       try {
         let thuv = provecongruent(eqv_1, (u, v))
         emerge(thuv, eqp)

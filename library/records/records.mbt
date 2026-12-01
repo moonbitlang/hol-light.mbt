@@ -128,8 +128,8 @@ fn step_3() -> Unit raise {
       let (ith, rth) = @ind_types.define_type_raw(
         @list.List([(@kernel.mk_vartype(tyname), t13)]),
       )
-      let (f, ebod) = @basics.dest_forall(@kernel.concl(rth))
-      let (fn_, abod) = @basics.dest_exists(ebod)
+      let (_, ebod) = @basics.dest_forall(@kernel.concl(rth))
+      let (_, abod) = @basics.dest_exists(ebod)
       let (avs, eqn) = @basics.strip_forall(abod)
       let left = @kernel.rand(@equal.lhand(eqn))
       let t14 = @kernel.type_of(left)

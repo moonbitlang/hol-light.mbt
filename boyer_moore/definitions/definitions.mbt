@@ -123,10 +123,10 @@ pub fn more_explicit_values(x20 : @kernel.Term, x21 : @kernel.Term) -> Bool rais
 ///|
 /// `good_properties`
 pub fn[TA, TB, TC, TD] good_properties(x22 : TA, x23 : TB, x24 : TC, x25 : TD) -> Bool raise {
-  let assumps = x22
-  let call = x23
-  let body_of_call = x24
-  let tm = x25
+  let _ = x22
+  let _ = x23
+  let _ = x24
+  let _ = x25
   true
 }
 

@@ -998,7 +998,7 @@ pub fn lit_ground(
   x113 : Int64,
   x114 : @list.List[@meson.FolTerm],
 ) -> Bool raise {
-  let (p, a) = (x113, x114)
+  let (_, a) = (x113, x114)
   @lib.forall(term_ground, a)
 }
 
@@ -1189,8 +1189,8 @@ pub fn[TA, TB] pp_nl(
 ///|
 /// `pp_print_null`
 pub fn[TA, TB] pp_print_null(x168 : TA, x169 : TB) -> Unit raise {
-  let f = x168
-  let x = x169
+  let _ = x168
+  let _ = x169
   ()
 }
 
@@ -1506,7 +1506,7 @@ pub fn istriv(
         @lib.NotFound => false
         e => raise e
       })
-    @meson.FolTerm::Fnapp(f, a) =>
+    @meson.FolTerm::Fnapp(_, a) =>
       @lib.exists((x204 : @meson.FolTerm) => istriv(sub, x, x204), a) &&
       @lib.raise_error(Unify::Unify)
   }
@@ -1682,7 +1682,7 @@ pub fn eq_var_tm(
         @lib.NotFound => false
         e => raise e
       })
-    @meson.FolTerm::Fnapp(f, a) => false
+    @meson.FolTerm::Fnapp(_, _) => false
   }
 }
 
@@ -1805,7 +1805,7 @@ pub fn ground_tm(
         @lib.NotFound => false
         e => raise e
       }
-    @meson.FolTerm::Fnapp(f, args) =>
+    @meson.FolTerm::Fnapp(_, args) =>
       @lib.forall((x257 : @meson.FolTerm) => ground_tm(sub, x257), args)
   }
 }
@@ -1817,13 +1817,13 @@ pub fn[TA] ground_lit(
   x259 : (TA, @list.List[@meson.FolTerm]),
 ) -> Bool raise {
   let sub = x258
-  let (p, l) = x259
+  let (_, l) = x259
   @lib.forall((x260 : @meson.FolTerm) => ground_tm(sub, x260), l)
 }
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty(x261 : TB) -> @list.List[TA] raise {
+pub fn[TA, TB] empty(_ : TB) -> @list.List[TA] raise {
   @list.List([])
 }
 
@@ -1886,7 +1886,7 @@ pub fn istriv_v1(
         Some(t) => istriv_v1(suba, x, t)
         None => false
       })
-    @meson.FolTerm::Fnapp(f, a) =>
+    @meson.FolTerm::Fnapp(_, a) =>
       @lib.exists((x268 : @meson.FolTerm) => istriv_v1(suba, x, x268), a) &&
       @lib.raise_error(Unify1::Unify)
   }
@@ -1902,7 +1902,7 @@ pub fn add_subst_v1(
   x270 : Int64,
   x271 : @meson.FolTerm,
 ) -> ((FixedArray[@meson.FolTerm?], Ref[@list.List[Int64]]), @list.List[Int64]) raise {
-  let ((suba, env), subl) as sub = x269
+  let ((suba, env), _) as sub = x269
   let x = x270
   let tm = x271
   if istriv_v1(suba, x, tm) {
@@ -1927,7 +1927,7 @@ pub fn unify_tm_v1(
   x273 : @meson.FolTerm,
   x274 : @meson.FolTerm,
 ) -> ((FixedArray[@meson.FolTerm?], Ref[@list.List[Int64]]), @list.List[Int64]) raise {
-  let ((suba, env), subl) as sub = x272
+  let ((suba, _), _) as sub = x272
   let tm1 = x273
   let tm2 = x274
   match (tm1, tm2) {
@@ -2008,7 +2008,7 @@ pub fn unify_tm_off_v1(
   x287 : @meson.FolTerm,
 ) -> ((FixedArray[@meson.FolTerm?], Ref[@list.List[Int64]]), @list.List[Int64]) raise {
   let off = x284
-  let ((suba, env), subl) as sub = x285
+  let ((suba, _), _) as sub = x285
   let t1 = x286
   let t2 = x287
   match (t1, t2) {
@@ -2095,7 +2095,7 @@ pub fn eq_var_tm_v1(
         Some(t) => eq_var_tm_v1(suba, x, t)
         None => false
       })
-    @meson.FolTerm::Fnapp(f, a) => false
+    @meson.FolTerm::Fnapp(_, _) => false
   }
 }
 
@@ -2175,7 +2175,7 @@ pub fn[TA, TB] to_list_v2(
   x312 : (FixedArray[TA?], TB),
   x313 : @list.List[Int64],
 ) -> @list.List[(Int64, TA)] raise {
-  let ((suba, env), subl) = (x312, x313)
+  let ((suba, _), subl) = (x312, x313)
   @lib.map(
     fn(x314 : Int64) -> (Int64, TA) raise {
       let v = x314
@@ -2252,7 +2252,7 @@ pub fn ground_tm_v1(
         Some(t) => ground_tm_v1(suba, t)
         None => false
       }
-    @meson.FolTerm::Fnapp(f, a) =>
+    @meson.FolTerm::Fnapp(_, a) =>
       @lib.forall((x325 : @meson.FolTerm) => ground_tm_v1(suba, x325), a)
   }
 }
@@ -2267,7 +2267,7 @@ pub fn[TA] ground_lit_v1(
   x327 : (TA, @list.List[@meson.FolTerm]),
 ) -> Bool raise {
   let ((suba, _), _) as sub = x326
-  let (p, l) = x327
+  let (_, l) = x327
   restore_subst(sub.0, sub.1)
   @lib.forall((x328 : @meson.FolTerm) => ground_tm_v1(suba, x328), l)
 }
@@ -2279,7 +2279,7 @@ pub fn[TA] eq(
   x330 : (Int64, @list.List[@meson.FolTerm]),
   x331 : (Int64, @list.List[@meson.FolTerm]),
 ) -> Bool raise {
-  let (sub, off) = x329
+  let (sub, _) = x329
   let l1 = x330
   let l2 = x331
   eq_lit_v1(sub, l1, l2)
@@ -2638,7 +2638,7 @@ fn step_12() -> Unit raise {
     let pflag = x369
     fn(x370 : (@kernel.Term, Int64)) -> @kernel.Thm raise {
       let (tm_2, len) = x370
-      let (atys, rty) = @lib.splitlist(
+      let (atys, _) = @lib.splitlist(
         fn(x371 : @kernel.HolType) -> (@kernel.HolType, @kernel.HolType) raise {
           let ty = x371
           let (op, l_4) = @kernel.dest_type(ty)
@@ -3229,7 +3229,7 @@ pub fn prepare_cop_tac(x402 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise 
                       @list.List[@kernel.Thm],
                     ) -> @kernel.Thm raise,
                   ) raise) raise {
-                    let (asl, w) = x421
+                    let (_, w) = x421
                     @tactics.map_every(
                       fn(
                         x423 : @kernel.Term,
@@ -3459,7 +3459,7 @@ pub fn prove_lit(
           ) => {
             map(
               (x456 : (Int64, @list.List[@meson.FolTerm])) => {
-                let l = x456
+                let _ = x456
                 if @firstorder.copverb().val {
                   @pp.std_formatter.print_string("lemma\n")
                   @pp.std_formatter.print_flush()
@@ -5539,11 +5539,11 @@ pub fn[TA, TB, TC, TD, TE] pp_print_prf(
   match x767 {
     Proof1::Reduction => @pp.Formatter::print_string(f_1, "Red")
     Proof1::Lemma => @pp.Formatter::print_string(f_1, "Lem")
-    Proof1::Decomposition(cl, recon, prfs) => {
+    Proof1::Decomposition(cl, _, prfs) => {
       @pp.Formatter::print_string(f_1, "Dec " + fc_1(cl))
       pp_print_proofs((fl_1, fc_1), sub_1, f_1)(prfs)
     }
-    Proof1::Extension(cl_1, recon_1, prfs_1) => {
+    Proof1::Extension(cl_1, _, prfs_1) => {
       @pp.Formatter::print_string(f_1, "Ext " + fc_1(cl_1))
       pp_print_proofs((fl_1, fc_1), sub_1, f_1)(prfs_1)
     }
@@ -5578,7 +5578,7 @@ pub fn[TA, TB] string_of_inst_litmat(
   x774 : TA,
   x775 : Litmat[TB],
 ) -> String raise {
-  let sub = x774
+  let _ = x774
   let litmat = x775
   string_of_litmat(litmat)
 }
@@ -6309,7 +6309,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] nth_clause(
   x846 : (((TA, TB), TC), TD),
 ) -> (((TA, TB), TC), TD)? raise {
   let i = x845
-  let (((j, k), v), _) as c = x846
+  let (((j, _), _), _) as c = x846
   if i == j {
     Some(c)
   } else {
@@ -6326,7 +6326,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] nth_matrix(
   let i = x847
   match x848 {
     Litmat::Lit(_) => None
-    Litmat::Mat(((j, k), _) as m) => if i == j { Some(m) } else { None }
+    Litmat::Mat(((j, _), _) as m) => if i == j { Some(m) } else { None }
   }
 }
 
@@ -7130,7 +7130,7 @@ pub fn prove_lit_v1(
                         ),
                       ],
                     ) raise) raise {
-                      let (sub2, position, ((i, v), clab1), mi1) = x897
+                      let (sub2, position, ((i, _), clab1), mi1) = x897
                       if @firstorder.copverb().val {
                         let t899 = string_of_nclause(clab1)
                         @pp.std_formatter.print_string(
@@ -8773,7 +8773,7 @@ pub fn[TA] matrix_index_mapping(
           x1012 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
         ) -> @list.List[(TA, Int64)] raise {
           let idx_1 = x1011
-          let ((i, v), cl_1) = x1012
+          let ((i, _), cl_1) = x1012
           let t1013 = clause_index_mapping(cl_1)
           t1013.prepend((i, Int::to_int64(idx_1)))
         },
@@ -9286,7 +9286,7 @@ pub fn[
   let acc_1 = x1049
   let thi = x1050
   match x1051 {
-    LitmatExt::Litext((clal, clar), clac) => {
+    LitmatExt::Litext((clal, _), _) => {
       let j = Int::to_int64(@lib.length(clal))
       let (thj, (thl, thr)) = nth_disj(j, thi)
       let (acc1, botsl) = eat_proofs(data_2)(acc_1)(thl)
@@ -9316,7 +9316,7 @@ pub fn[
       )
       (acc2, disj_cases_list(thi, botsl.concat(botsr.prepend(botj))))
     }
-    LitmatExt::Matext(j_1, (clal_1, clar_1), clext) => {
+    LitmatExt::Matext(j_1, (clal_1, _), clext) => {
       let j_p = @lib.list_assoc(j_1, data_2.mapping)
       if j_p == Int::to_int64(@lib.length(clal_1)) {
         ()
@@ -9366,8 +9366,8 @@ pub fn[
   let th_2 = x1055
   match x1056 {
     (
-      Litmat::Mat((j_2, mat_1)),
-      Proof1::Decomposition(cla, ((i_1, k), v_1), prfs_2),
+      Litmat::Mat((_, mat_1)),
+      Proof1::Decomposition(cla, ((i_1, _), v_1), prfs_2),
     ) => {
       let i_p_1 = @lib.list_assoc(i_1, data_3.mapping)
       if i_p_1 < Int::to_int64(@lib.length(mat_1)) {
@@ -9657,7 +9657,7 @@ pub fn start_v1(
               )? raise {
                 match x1073 {
                   (
-                    ((i, _), v) as idx,
+                    ((i, _), _) as idx,
                     More(Litmat::Lit(lit_1), tail=Empty) as cla,
                   ) if lit_1 == hashek =>
                     @firstorder.op_gt_gt_eq(

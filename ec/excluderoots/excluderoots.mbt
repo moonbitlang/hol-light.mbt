@@ -24,7 +24,7 @@ fn step_1() -> Unit raise {
     let p = x4
     fn(x5 : @num.Num) -> @num.Num raise {
       let n_1 = x5
-      let (x_2, y_2) = gcdex(n_1, p)
+      let (x_2, _) = gcdex(n_1, p)
       if @num.eq_num(@num.mod_num(@num.mult_num(x_2, n_1), p), @pocklington.num_1()) {
         @num.mod_num(x_2, p)
       } else {
@@ -241,7 +241,7 @@ pub fn exclude_modular_cubic_roots_tac(x103 : @kernel.Thm, x104 : @list.List[@ke
   }, @list.List([@int.int_arith(@term_syntax.parse_term("pow((x : Int), 3) - int_of_num(3) * x + (b : Int) == pow(x, 3) + (-int_of_num(3) * x + b) && pow(x, 3) + int_of_num((c : Num)) == pow(x, 3) + (int_of_num(0) * x + int_of_num(c))"))]))
   @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(x : Int)")), t109), t110), fn(x114 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     (fn(x111 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-      let (asl, w) = x111
+      let (_, w) = x111
       let t113 = @simp.once_rewrite_rule(defths)(primeth)
       @tactics.accept_tac(exclude_modular_cubic_roots(@kernel.rand(w))(t113))
     })(x114)(x114)

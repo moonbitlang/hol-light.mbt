@@ -361,7 +361,7 @@ pub fn pow_interval(x45 : Int64, x46 : Int64, x47 : (@informal_float.Ifloat, @in
 /// `le_interval`
 pub fn[TA] le_interval(x51 : @informal_float.Ifloat, x52 : (@informal_float.Ifloat, TA)) -> Bool raise {
   let x = x51
-  let (lo, hi) = x52
+  let (lo, _) = x52
   @informal_float.le_float(x, lo)
 }
 
@@ -369,7 +369,7 @@ pub fn[TA] le_interval(x51 : @informal_float.Ifloat, x52 : (@informal_float.Iflo
 /// `ge_interval`
 pub fn[TA] ge_interval(x53 : @informal_float.Ifloat, x54 : (TA, @informal_float.Ifloat)) -> Bool raise {
   let x = x53
-  let (lo, hi) = x54
+  let (_, hi) = x54
   @informal_float.le_float(hi, x)
 }
 

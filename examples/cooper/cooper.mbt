@@ -1443,8 +1443,8 @@ pub fn int_sub_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// INT_POW_CONV
 fn step_52() -> Unit raise {
-  let n = @term_syntax.parse_term("(n : Num)")
-  let x = @term_syntax.parse_term("(x : Num)")
+  let _ = @term_syntax.parse_term("(n : Num)")
+  let _ = @term_syntax.parse_term("(x : Num)")
   let t377 = @simp.rewrite_tac(@list.List([@int.int_of_num_pow(), @int.int_pow_neg()]))
   let t378 = (@term_syntax.parse_term("pow(int_of_num((x : Num)), (n : Num)) == int_of_num(EXP(x, n)) && pow(-int_of_num(x), n) == (if EVEN(n) { int_of_num(EXP(x, n)) } else { -int_of_num(EXP(x, n)) })"), t377)
   let (pth1, pth2) = @bool.conj_pair((fn(x376 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
@@ -1782,7 +1782,7 @@ pub fn coefficient(x439 : @kernel.Term, x440 : @kernel.Term) -> @num.Num raise {
   let x = x439
   let tm = x440
   try {
-    let (l, r) = dest_add(tm)
+    let (l, _) = dest_add(tm)
     if (l == x) {
       @num.num_of_int64(1L)
     } else {
@@ -2042,7 +2042,7 @@ fn step_66() -> Unit raise {
     let vars = x483
     fn(x484 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x484
-      let (x, bod) = @basics.dest_exists(tm)
+      let (x, _) = @basics.dest_exists(tm)
       let l = formlcm(x, tm)
       let th1 = adjustcoeff_conv(vars.prepend(x))(l)(tm)
       let th2 = if @num.eq_num(l, @num.num_of_int64(1L)) {
@@ -2400,7 +2400,7 @@ fn step_75() -> Unit raise {
     let t583 = @simp.rewr_conv(th)
     let t585 = @equal.lhand(@kernel.concl(th))
     (fn(x587 : @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise]) -> @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise] raise {
-      (x586 => @nets.enter_fn(@list.List([]), t585, fn(x584 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      (x586 => @nets.enter_fn(@list.List([]), t585, fn(_ : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         t583
       }, x586))(x587)
     })(x582)
@@ -2408,7 +2408,7 @@ fn step_75() -> Unit raise {
   let net2 = @lib.itlist(fn(x588 : @kernel.Thm, x589 : @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise]) -> @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise] raise {
     let th_1 = x588
     let t590 = @simp.rewr_conv(th_1)
-    let cnv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x591 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    let cnv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(_ : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       t590
     }
     let t595 = @equal.lhand(@kernel.concl(th_1))
@@ -2421,7 +2421,7 @@ fn step_75() -> Unit raise {
     })(x589)
   }, @bool.conjuncts_rule(pth_neg), net1)
   let t598 = @simp.rewr_conv(pth_add)
-  let cnv_1 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x599 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let cnv_1 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(_ : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     t598
   }
   let basnet = @nets.enter_fn(@list.List([]), @equal.lhand(@kernel.concl(pth_add)), fn(x600 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
@@ -2515,7 +2515,7 @@ fn step_77() -> Unit raise {
     let t629 = @simp.rewr_conv(th)
     let t631 = @equal.lhand(@kernel.concl(th))
     (fn(x633 : @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise]) -> @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise] raise {
-      (x632 => @nets.enter_fn(@list.List([]), t631, fn(x630 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      (x632 => @nets.enter_fn(@list.List([]), t631, fn(_ : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         t629
       }, x632))(x633)
     })(x628)
@@ -2523,7 +2523,7 @@ fn step_77() -> Unit raise {
   let net2 = @lib.itlist(fn(x634 : @kernel.Thm, x635 : @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise]) -> @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise] raise {
     let th_1 = x634
     let t636 = @simp.rewr_conv(th_1)
-    let cnv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x637 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    let cnv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(_ : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       t636
     }
     let t641 = @equal.lhand(@kernel.concl(th_1))
@@ -2538,7 +2538,7 @@ fn step_77() -> Unit raise {
   let basnet = @lib.itlist(fn(x644 : @kernel.Thm, x645 : @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise]) -> @nets.Net[(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise] raise {
     let th_2 = x644
     let t646 = @simp.rewr_conv(th_2)
-    let cnv_1 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x647 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    let cnv_1 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(_ : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
       t646
     }
     let t651 = @equal.lhand(@kernel.concl(th_2))
@@ -2688,7 +2688,7 @@ fn step_81() -> Unit raise {
     let vars = x694
     fn(x695 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x695
-      let (x, bod) = @basics.dest_exists(tm)
+      let (_, _) = @basics.dest_exists(tm)
       let th1 = @equal.thenc(normalize_coeff_conv(vars), shadow_conv)(tm)
       let p = @kernel.rand(@basics.dest_exists(@kernel.rand(@kernel.concl(th1))).1)
       let th2 = @kernel.inst_rule(@list.List([(p, p_tm), (mk_int_const(dplcm(p)), d_tm)]), pth_b)

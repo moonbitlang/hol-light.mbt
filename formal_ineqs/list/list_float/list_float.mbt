@@ -160,7 +160,7 @@ pub fn list_sum_conv(x8 : (@kernel.Term) -> @kernel.Thm raise, x9 : @kernel.Term
     if @kernel.is_comb(t_tm) {
       let (h_tm_p, t_tm_p) = @kernel.dest_comb(t_tm)
       let th0 = @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), list_sum_cons)
-      let (ltm_1, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
+      let (ltm_1, _) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
       let (plus_op, fh_tm) = @kernel.dest_comb(ltm_1)
       let f_th = f_conv(fh_tm)
       let th1 = list_sum_conv_raw(@kernel.rand(h_tm_p), t_tm_p)

@@ -1915,7 +1915,7 @@ test "Multivariate/vectors matches Multivariate/vectors.ml" {
     sthm(@vectors.quantify_surjection_higher_thm())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

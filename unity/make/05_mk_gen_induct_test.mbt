@@ -24,7 +24,7 @@ test "Unity/mk_gen_induct matches Unity/mk_gen_induct.ml" {
   // BEGIN generated theorem list
   log.attempt("GEN_INDUCT_thm", () => sthm(@mk_gen_induct.gen_induct_thm()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

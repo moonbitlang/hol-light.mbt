@@ -85,7 +85,7 @@ test "Formal_ineqs/arith/num_exp_theory matches Formal_ineqs/arith/num_exp_theor
     sthm(@num_exp_theory.num_exp_sub_lemma())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

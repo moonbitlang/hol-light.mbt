@@ -1031,7 +1031,7 @@ fn step_4() -> Unit raise {
   ])
   let t138 = @tactics.match_mp_tac(@analysis.real_le_rdiv())
   let t137 = @tactics.disch_then(fn(
-    x136 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -5748,7 +5748,7 @@ fn step_15() -> Unit raise {
   })
   let t712 = @simp.rewrite_tac(@list.List([@analysis.abs_abs()]))
   let t711 = @tactics.disch_then(fn(
-    x710 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -9417,7 +9417,7 @@ fn step_16() -> Unit raise {
                                                                         ) -> @kernel.Thm raise,
                                                                       ) raise) raise {
                                                                         let (
-                                                                          asl_1,
+                                                                          _,
                                                                           w_1,
                                                                         ) = x831
                                                                         let t833 = @term_syntax.parse_term("real_of_num(0)")
@@ -10357,7 +10357,7 @@ fn step_16() -> Unit raise {
                                   @list.List[@kernel.Thm],
                                 ) -> @kernel.Thm raise,
                               ) raise) raise {
-                                let (asl, w) = x764
+                                let (_, w) = x764
                                 let t766 = @term_syntax.parse_term("real_of_num(0)")
                                 @tactics.subgoal_then(
                                   @basics.mk_eq(
@@ -15302,7 +15302,7 @@ fn step_33() -> Unit raise {
     @tactics.conv_tac(@equal.rand_conv(@equal.sym_conv)),
   ])
   let t1588 = @tactics.disch_then(fn(
-    x1587 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -16105,7 +16105,7 @@ fn step_39() -> Unit raise {
     @list.List([@analysis.abs_mul(), @analysis.pow_abs()]),
   )
   let t1685 = @tactics.disch_then(fn(
-    x1684 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -16250,7 +16250,7 @@ fn step_40() -> Unit raise {
     @list.List([@analysis.abs_mul(), @analysis.pow_abs()]),
   )
   let t1706 = @tactics.disch_then(fn(
-    x1705 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -17891,7 +17891,7 @@ fn step_48() -> Unit raise {
       let t1904 = @equal.sym(th0)
       @equal.conv_rule(
         @equal.rator_conv(
-          @equal.land_conv(fn(x1905 : @kernel.Term) -> @kernel.Thm raise {
+          @equal.land_conv(fn(_ : @kernel.Term) -> @kernel.Thm raise {
             t1904
           }),
         ),
@@ -17921,7 +17921,7 @@ fn step_48() -> Unit raise {
           @basics.mk_eq(hyp, @bool.list_mk_conj(dhyps.concat(sides))),
         )
         let thb = @equal.conv_rule(
-          @equal.land_conv(fn(x1907 : @kernel.Term) -> @kernel.Thm raise { tha }),
+          @equal.land_conv(fn(_ : @kernel.Term) -> @kernel.Thm raise { tha }),
           th,
         )
         let dths = @lib.map(
@@ -18070,7 +18070,7 @@ fn step_51() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise) raise {
-      let (asl, w) = x1918
+      let (_, w) = x1918
       let t1921 = @tactics.match_mp_tac(@theorems.eq_imp())
       let t1920 = diff_conv(@equal.lhand(@kernel.rator(w)))
       @tactics.then_tac(
@@ -18889,7 +18889,7 @@ fn step_57() -> Unit raise {
           @tactics.then_tac(
             @tactics.gen_tac,
             @tactics.disch_then(fn(
-              x1986 : @kernel.Thm,
+              _ : @kernel.Thm,
             ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
               (
                 @list.List[@kernel.Term],
@@ -20687,7 +20687,7 @@ fn step_73() -> Unit raise {
   let t2162 = @tactics.exists_tac(@term_syntax.parse_term("exp((x : Real))"))
   let t2161 = @tactics.match_mp_tac(@analysis.diff_cont())
   let t2160 = @tactics.disch_then(fn(
-    x2159 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -31270,7 +31270,7 @@ fn step_131() -> Unit raise {
     @list.List([@equal.gsym(@arith.add1()), @arith.mult_clauses()]),
   )
   let t3120 = @tactics.disch_then(fn(
-    x3119 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -34577,7 +34577,7 @@ fn step_134() -> Unit raise {
   let t3380 = @tactics.exists_tac(@term_syntax.parse_term("-sin((x : Real))"))
   let t3379 = @tactics.match_mp_tac(@analysis.diff_cont())
   let t3378 = @tactics.disch_then(fn(
-    x3377 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -35417,7 +35417,7 @@ fn step_140() -> Unit raise {
   })
   let t3505 = @simp.rewrite_tac(@list.List([@analysis.real_lneg_uniq()]))
   let t3504 = @tactics.disch_then(fn(
-    x3503 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -36411,7 +36411,7 @@ fn step_152() -> Unit raise {
   let t3597 = @tactics.exists_tac(@term_syntax.parse_term("-sin((z : Real))"))
   let t3596 = @tactics.match_mp_tac(@analysis.diff_cont())
   let t3595 = @tactics.disch_then(fn(
-    x3594 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -36727,7 +36727,7 @@ fn step_156() -> Unit raise {
   ])
   let t3726 = @simp.rewrite_tac(@list.List([]))
   let t3725 = @tactics.disch_then(fn(
-    x3724 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -36904,7 +36904,7 @@ fn step_156() -> Unit raise {
   let t3701 = @simp.rewrite_tac(@list.List([@analysis.differentiable()]))
   let t3700 = @tactics.try_tac(@tactics.match_mp_tac(@analysis.diff_cont()))
   let t3699 = @tactics.disch_then(fn(
-    x3698 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -37327,7 +37327,7 @@ fn step_156() -> Unit raise {
   let t3662 = @tactics.exists_tac(@term_syntax.parse_term("-sin((x : Real))"))
   let t3661 = @tactics.match_mp_tac(@analysis.diff_cont())
   let t3660 = @tactics.disch_then(fn(
-    x3659 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -37629,7 +37629,7 @@ fn step_157() -> Unit raise {
       @tactics.then_tac(
         @tactics.then_tac(
           @tactics.pop_assum(fn(
-            x3777 : @kernel.Thm,
+            _ : @kernel.Thm,
           ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
             (
               @list.List[@kernel.Term],
@@ -43972,7 +43972,7 @@ fn step_179() -> Unit raise {
   let t4349 = @tactics.repeat_tac(@tactics.conj_tac)
   let t4348 = @simp.rewrite_tac(@list.List([@class.not_imp()]))
   let t4347 = @tactics.disch_then(fn(
-    x4346 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -44152,7 +44152,7 @@ fn step_179() -> Unit raise {
   let t4341 = @list.List([
     @tactics.then_tac(
       @tactics.disch_then(fn(
-        x4324 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -57418,7 +57418,7 @@ fn step_254() -> Unit raise {
     @tactics.all_tac,
   ])
   let t5721 = @tactics.disch_then(fn(
-    x5720 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -63353,7 +63353,7 @@ fn step_261() -> Unit raise {
     )
   })
   let t6360 = @tactics.disch_then(fn(
-    x6359 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -67270,7 +67270,7 @@ fn step_266() -> Unit raise {
     })(((x6586 : @kernel.Thm) => @equal.conv_rule(t6585, x6586))(x6587))
   })
   let t6581 = @tactics.disch_then(fn(
-    x6580 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -68141,7 +68141,7 @@ fn step_267() -> Unit raise {
   )
   let t6836 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t6835 = @tactics.disch_then(fn(
-    x6834 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -74528,7 +74528,7 @@ fn step_296() -> Unit raise {
     let t7408 = @tactics.mp_tac(th_1)
     @tactics.then_tac(
       @tactics.disch_then(fn(
-        x7407 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -87913,7 +87913,7 @@ fn step_324() -> Unit raise {
     },
   )
   let t8651 = @tactics.disch_then(fn(
-    x8650 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
