@@ -4118,7 +4118,7 @@ fn step_135() -> Unit raise {
     let tm = x332
     match tm {
       @kernel.Term::Comb(
-        @kernel.Term::Comb(@kernel.Term::Const("EL", _), ntm),
+        @kernel.Term::Comb(@kernel.Term::Const("EL", _), _),
         ltm
       ) if @basics.is_list(ltm) => {
         let tyin = @list.List([
@@ -4149,7 +4149,7 @@ fn step_135() -> Unit raise {
                     @kernel.rand(@kernel.concl(th)),
                   )
                   let (htm, ttm) = @basics.dest_cons(ltm_1)
-                  let (etm, ntm_1) = @kernel.dest_comb(entm)
+                  let (_, ntm_1) = @kernel.dest_comb(entm)
                   let n = @basics.dest_numeral(ntm_1)
                   if @num.eq_num(n, @num.num_0) {
                     @kernel.trans(
@@ -4322,7 +4322,7 @@ fn step_137() -> Unit raise {
     match tm {
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("list_of_seq", _), ftm),
-        ntm
+        _
       ) => {
         let tyin = @list.List([
           (@basics.dest_fun_ty(@kernel.type_of(ftm)).1, @kernel.aty),

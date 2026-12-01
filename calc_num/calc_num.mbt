@@ -4134,7 +4134,7 @@ fn step_22() -> Unit raise {
         @list.List([@arith.eq_add_lcancel(), @arith.eq_mult_lcancel()]),
       )
       let t425 = @tactics.pop_assum_list(fn(
-        x424 : @list.List[@kernel.Thm],
+        _ : @list.List[@kernel.Thm],
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -4161,7 +4161,7 @@ fn step_22() -> Unit raise {
       let t421 = @simp.asm_rewrite_tac(@list.List([]))
       let t420 = @class.asm_cases_tac(@term_syntax.parse_term("(a' : Num) == (a : Num)"))
       let t419 = @tactics.pop_assum_list(fn(
-        x418 : @list.List[@kernel.Thm],
+        _ : @list.List[@kernel.Thm],
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -4510,7 +4510,7 @@ fn step_22() -> Unit raise {
       let toom3_conv : (@kernel.Term) -> @kernel.Thm raise = binop2_conv(
         @equal.land_conv(num_unshift2_conv),
       )(num_unshift4_conv)
-      let gen_num_square_rule = (
+      let _ = (
         x479 : Int64,
         x480 : Int64,
         x481 : @kernel.Term,

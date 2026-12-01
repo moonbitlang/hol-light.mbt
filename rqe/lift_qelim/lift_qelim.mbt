@@ -214,7 +214,7 @@ pub fn lift_qelim_conv(x21 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @k
   let nfn_conv = x22
   let qfn_conv = x23
   let qelift_conv = (x25 : @list.List[@kernel.Term], x26 : @kernel.Term) => qelift_conv_l(nfn_conv, afn_conv, qfn_conv, x25, x26)
-  let qelim = (x30 : @kernel.Term, x31 : @list.List[@kernel.Term], x32 : @kernel.Term) => qelim_l(nfn_conv, afn_conv, qfn_conv, x30, x31, x32)
+  let _ = (x30 : @kernel.Term, x31 : @list.List[@kernel.Term], x32 : @kernel.Term) => qelim_l(nfn_conv, afn_conv, qfn_conv, x30, x31, x32)
   fn(x41 : @kernel.Term) -> @kernel.Thm raise {
     let fm_1 = x41
     let t42 = @kernel.frees(fm_1)
@@ -277,7 +277,7 @@ fn qelift_conv_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@li
 }
 
 ///|
-fn qelim_l(nfn_conv : (@kernel.Term) -> @kernel.Thm raise, afn_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, qfn_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x30 : @kernel.Term, x31 : @list.List[@kernel.Term], x32 : @kernel.Term) -> @kernel.Thm raise {
+fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, qfn_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x30 : @kernel.Term, x31 : @list.List[@kernel.Term], x32 : @kernel.Term) -> @kernel.Thm raise {
   let x_2 = x30
   let vars_1 = x31
   let p_3 = x32

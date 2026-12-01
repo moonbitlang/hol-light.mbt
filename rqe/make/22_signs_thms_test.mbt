@@ -48,7 +48,7 @@ test "Rqe/signs_thms matches Rqe/signs_thms.ml" {
   log.attempt("signs_lem0003", () => sthm(@signs_thms.signs_lem0003()))
   log.attempt("PULL_CASES_THM_NZ", () => sthm(@signs_thms.pull_cases_thm_nz()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

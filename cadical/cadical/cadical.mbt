@@ -117,7 +117,7 @@ fn step_3() -> Unit raise {
           } else {
             @list.List([th_2])
           }
-          let (n, tops, defs, lfn) = @lib.itlist(fn(x16 : @kernel.Thm, x17 : (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise {
+          let (_, tops, defs, lfn) = @lib.itlist(fn(x16 : @kernel.Thm, x17 : (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise {
             let s18 = @cnf.definitionalize(x16)
             s18(x17)
           }, ths, ((-1L), @list.List([]), @lib.undefined(), @lib.undefined()))

@@ -505,7 +505,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
 fn[TE] mono_test_l(fs_list : @list.List[VerificationFuns], x111 : @list.List[@certificate.MonoStatus], x112 : @informal_taylor.MCellDomain, x113 : TE, x114 : @list.List[Int64], x115 : Int64) -> Bool raise {
   let mono = x111
   let domain_2 = x112
-  let domains = x113
+  let _ = x113
   let inds_1 = x114
   let pp_2 = x115
   let fss_1 = take_all(fs_list, inds_1)

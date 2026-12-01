@@ -655,7 +655,7 @@ fn step_2() -> Unit raise {
           )
           let t134 = @bool.list_mk_conj(gcls)
           let eth = prove_recursive_functions_exist(ax)(t134)
-          let (evs, bod) = @basics.strip_exists(@kernel.concl(eth))
+          let (evs, _) = @basics.strip_exists(@kernel.concl(eth))
           let dth = @nums.new_specification(
             @lib.map(
               fn(x136 : @kernel.Term) -> String raise {

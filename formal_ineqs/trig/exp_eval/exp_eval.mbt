@@ -418,7 +418,7 @@ pub fn n_of_p_exp(x146 : Double, x147 : Int64, x148 : (Int64) -> Bool raise) -> 
 pub fn mk_exp_pos_lower(x151 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@poly_eval.PolyCoeff]))) raise {
   let pp = x151
   let n = n_of_p_exp(exp_max_x(), pp, fn(x152 : Int64) -> Bool raise {
-    let i = x152
+    let _ = x152
     true
   })
   let t153 = (pp + 1L)

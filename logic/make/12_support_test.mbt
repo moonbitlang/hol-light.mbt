@@ -82,7 +82,7 @@ test "Logic/support matches Logic/support.ml" {
   log.attempt("SUBSUMES_EMPTY", () => sthm(@support.subsumes_empty()))
   log.attempt("SOS_GIVEN", () => sthm(@support.sos_given()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

@@ -167,8 +167,8 @@ pub fn test_expression(x3 : @list.List[String], x4 : @list.List[String]) -> ((@k
     (@kernel.dest_var(var_), t7)
   }
   let test_ = (x8 : @kernel.Term) => test__l(test_vector, bin_ops, unary_ops, x8)
-  let test_binary = (x9 : @kernel.Term) => test_binary_l(test_vector, bin_ops, unary_ops, x9)
-  let test_unary = (x10 : @kernel.Term) => test_unary_l(test_vector, bin_ops, unary_ops, x10)
+  let _ = (x9 : @kernel.Term) => test_binary_l(test_vector, bin_ops, unary_ops, x9)
+  let _ = (x10 : @kernel.Term) => test_unary_l(test_vector, bin_ops, unary_ops, x10)
   test_
 }
 
@@ -306,8 +306,8 @@ fn step_3() -> Unit raise {
     }
   })])
   let mk_funs_rec = (x176 : Int64, x177 : Int64, x178 : @kernel.Term) => mk_funs_rec_l(bin_ops, unary_ops, x176, x177, x178)
-  let mk_bin = (x180 : Int64, x181 : Int64, x182 : @kernel.Term, x183 : @kernel.Term) => mk_bin_l(bin_ops, unary_ops, x180, x181, x182, x183)
-  let mk_unary = (x184 : Int64, x185 : Int64, x186 : @kernel.Term, x187 : @kernel.Term) => mk_unary_l(bin_ops, unary_ops, x184, x185, x186, x187)
+  let _ = (x180 : Int64, x181 : Int64, x182 : @kernel.Term, x183 : @kernel.Term) => mk_bin_l(bin_ops, unary_ops, x180, x181, x182, x183)
+  let _ = (x184 : Int64, x185 : Int64, x186 : @kernel.Term, x187 : @kernel.Term) => mk_unary_l(bin_ops, unary_ops, x184, x185, x186, x187)
   mk_funs_c.set(fn(x189 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise {
     fn(x190 : Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
       fn(x191 : @kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
@@ -908,27 +908,27 @@ pub fn mk_verification_functions(x : Ref[VerificationParameters]) -> ((Int64) ->
 
 ///|
 fn[TA, TB, TC, TD, TE] dummy_df_l(x192 : TE, x193 : TD, x194 : TC, x195 : TB) -> TA raise {
-  let i = x192
-  let pp = x193
-  let lo = x194
-  let hi = x195
+  let _ = x192
+  let _ = x193
+  let _ = x194
+  let _ = x195
   raise Failure("dummy df")
 }
 
 ///|
 fn[TF, TG, TH, TI, TJ, TK] dummy_ddf_l(x196 : TK, x197 : TJ, x198 : TI, x199 : TH, x200 : TG) -> TF raise {
-  let i_1 = x196
-  let j = x197
-  let pp_1 = x198
-  let lo_1 = x199
-  let hi_1 = x200
+  let _ = x196
+  let _ = x197
+  let _ = x198
+  let _ = x199
+  let _ = x200
   raise Failure("dummy ddf")
 }
 
 ///|
 fn[TL, TM, TN] dummy_diff2_l(x201 : TN, x202 : TM) -> TL raise {
-  let lo_2 = x201
-  let hi_2 = x202
+  let _ = x201
+  let _ = x202
   raise Failure("dummy diff2")
 }
 
@@ -1575,8 +1575,8 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
     })(@kernel.dest_abs(t393))
     let xx2 = @informal_taylor.convert_to_float_list(pp, true, xx_1)
     let zz2 = @informal_taylor.convert_to_float_list(pp, false, zz_1)
-    let xx_float = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(xx1))
-    let zz_float = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(zz1))
+    let _ = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(xx1))
+    let _ = @lib.map(@more_float.float_of_float_tm, @basics.dest_list(zz1))
     let _ = if (params0.mono_pass_flag == false) {
       true
     } else {

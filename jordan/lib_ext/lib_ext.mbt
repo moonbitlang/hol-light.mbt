@@ -7,7 +7,7 @@ pub fn[TA] drop_(x1 : Int64, x2 : @list.List[TA]) -> @list.List[TA] raise {
   let list = x2
   match (i, list) {
     (_, Empty) => raise Failure("drop null")
-    (0L, More(a, tail=b)) => b
+    (0L, More(_, tail=b)) => b
     (i_1, More(a_1, tail=b_1)) => drop_((i_1 - 1L), b_1).prepend(a_1)
   }
 }

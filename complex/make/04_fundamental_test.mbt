@@ -67,7 +67,7 @@ test "Complex/fundamental matches Complex/fundamental.ml" {
     sthm(@fundamental.fundamental_theorem_of_algebra_alt())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

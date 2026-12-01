@@ -150,7 +150,7 @@ pub fn relabel_bound_conv(x28 : @kernel.Term) -> @kernel.Thm raise {
   let relabel_bound : (@kernel.Term) -> @kernel.Term raise = fn(x31 : @kernel.Term) -> @kernel.Term raise {
     let tm_2 = x31
     match tm_2 {
-      @kernel.Term::Abs(x, t) => {
+      @kernel.Term::Abs(x, _) => {
         let avoids = @lib.filter(fn(x32 : @kernel.Term) -> Bool raise {
           (x != x32)
         }, vars_and_constants(tm_2, @list.List([])))
@@ -246,7 +246,7 @@ pub fn get_abs(x42 : @kernel.Term, x43 : @list.List[@kernel.Term]) -> @list.List
   let tm = x42
   let acc = x43
   match tm {
-    @kernel.Term::Abs(u, v) => get_abs(v, acc.prepend(tm))
+    @kernel.Term::Abs(_, v) => get_abs(v, acc.prepend(tm))
     @kernel.Term::Comb(u_1, v_1) => get_abs(u_1, get_abs(v_1, acc))
     _ => acc
   }
@@ -319,7 +319,7 @@ fn step_12() -> Unit raise {
   let unbeta_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.conv_tac(@drule.higher_rewrite_conv(@list.List([unbeta]))(true))
   let t60 = @tactics.then_tac(@tactics.disch_tac, @tactics.gen_tac)
   let t61 = @list.List([@tactics.then_tac(@tactics.disch_then(fn(x58 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let t = x58
+    let _ = x58
     @tactics.all_tac
   }), @tactics.gen_tac), t60])
   select_tac_c.set(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(unbeta_tac, @tactics.match_mp_tac(select_thm_v1())), @tactics.beta_tac), @tactics.conj_tac), t61))
@@ -945,7 +945,7 @@ pub fn is_x_prod_le(x235 : @kernel.Term) -> Bool raise {
   try {
     let hyp = @basics.dest_binop(@term_syntax.parse_term("op_eq_eq_gt"), tm).0
     let arg = @basics.dest_binop(@term_syntax.parse_term("real_le"), hyp).1
-    let fac = @basics.dest_binop(@term_syntax.parse_term("real_mul"), arg)
+    let _ = @basics.dest_binop(@term_syntax.parse_term("real_mul"), arg)
     true
   } catch {
     Failure(_) => false
@@ -976,7 +976,7 @@ pub fn is_x_prod_lt(x238 : @kernel.Term) -> Bool raise {
   try {
     let hyp = @basics.dest_binop(@term_syntax.parse_term("op_eq_eq_gt"), tm).0
     let arg = @basics.dest_binop(@term_syntax.parse_term("real_lt"), hyp).1
-    let fac = @basics.dest_binop(@term_syntax.parse_term("real_mul"), arg)
+    let _ = @basics.dest_binop(@term_syntax.parse_term("real_mul"), arg)
     true
   } catch {
     Failure(_) => false
@@ -1304,12 +1304,12 @@ fn step_32() -> Unit raise {
   let t320 = @simp.rewrite_tac(@list.List([tagb(), @class.not_forall_thm()]))
   let not_forall_tag = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, !TAGB(∀ x : A, P(x)) == (∃ x : A, !P(x))"), t320)
   let t321 = @simp.rewrite_tac(@list.List([tagb(), @class.skolem_thm()]))
-  let skolem_tag = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∃ y : (A) -> B, TAGB(∀ x : A, P(x, y(x)))) == (∀ x : A, ∃ y : B, P(x, y))"), t321)
+  let _ = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∃ y : (A) -> B, TAGB(∀ x : A, P(x, y(x)))) == (∀ x : A, ∃ y : B, P(x, y))"), t321)
   let t322 = @simp.rewrite_tac(@list.List([tagb(), @class.skolem_thm()]))
-  let skolem_tag2 = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∀ x : A, TAGB(∃ y : B, P(x, y))) == (∃ y : (A) -> B, ∀ x : A, P(x, y(x)))"), t322)
+  let _ = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∀ x : A, TAGB(∃ y : B, P(x, y))) == (∃ y : (A) -> B, ∀ x : A, P(x, y(x)))"), t322)
   let t323 = @simp.rewrite_tac(@list.List([@theorems.swap_forall_thm(), tagb()]))
-  let swap_forall_tag = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∀ x : A, TAGB(∀ y : B, P(x, y))) == (∀ y : B, ∀ x : A, P(x, y))"), t323)
-  let swap_exists_thm = iprove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∃ x : A, TAGB(∃ y : B, P(x, y))) == (∃ y : B, ∃ x : A, P(x, y))"))
+  let _ = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∀ x : A, TAGB(∀ y : B, P(x, y))) == (∀ y : B, ∀ x : A, P(x, y))"), t323)
+  let _ = iprove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, (∃ x : A, TAGB(∃ y : B, P(x, y))) == (∃ y : B, ∃ x : A, P(x, y))"))
   let t324 = @tactics.then_tac(@simp.rewrite_tac(@list.List([tagb()])), @itab.itaut_tac)
   let and_forall_tag = @tactics_refine.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, ∀ Q : (_) -> Bool, (TAGB(∀ x : _, P(x)) && TAGB(∀ x : _, Q(x))) == (∀ x : _, P(x) && Q(x))"), t324)
   let t325 = @tactics.then_tac(@simp.rewrite_tac(@list.List([tagb()])), @itab.itaut_tac)
@@ -1448,7 +1448,7 @@ pub fn markq(x358 : String, x359 : @kernel.Term) -> @kernel.Term raise {
   let qname = x358
   let tm = x359
   match tm {
-    @kernel.Term::Var(a, b) => {
+    @kernel.Term::Var(a, _) => {
       if (a == qname) {
         @basics.mk_icomb(@term_syntax.parse_term("(mark_term : (A) -> A)"), tm)
       } else {
@@ -1481,7 +1481,7 @@ pub fn getquants(x361 : @kernel.Term) -> @list.List[String] raise {
           let t364 = getquants(b)
           getquants(s).concat(t364)
         }
-        @kernel.Term::Abs(x, t) => getquants(t)
+        @kernel.Term::Abs(_, t) => getquants(t)
         _ => @list.List([])
       }
     }
@@ -1648,7 +1648,7 @@ pub fn und(x406 : Int64, x407 : (@list.List[(String, @kernel.Thm)], @kernel.Term
 pub fn kill(x411 : Int64) -> @tactics.Tactic raise {
   let i = x411
   @tactics.then_tac((x413 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => und(i, x413), @tactics.disch_then(fn(x414 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let t = x414
+    let _ = x414
     @tactics.all_tac
   }))
 }
@@ -2065,7 +2065,7 @@ pub fn tapp(x543 : @kernel.Term, x544 : Int64) -> @tactics.Tactic raise {
 /// `ANT_TAC`
 pub fn ant_tac(x550 : @kernel.Thm) -> @tactics.Tactic raise {
   let t = x550
-  let (ant, co) = @basics.dest_imp(@kernel.concl(t))
+  let (ant, _) = @basics.dest_imp(@kernel.concl(t))
   let t554 = @list.List([@tactics.all_tac, @tactics.disch_then(fn(x552 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let u = x552
     @tactics.mp_tac(@drule.match_mp(t)(u))
@@ -2272,7 +2272,7 @@ fn step_53() -> Unit raise {
             let t622 = @lib.union(sofar, ins)
             (@lib.subtract(varl, insv), t622)
           } catch {
-            failure => (varl, sofar)
+            _ => (varl, sofar)
           }
         }
       }
@@ -2355,7 +2355,7 @@ fn step_53() -> Unit raise {
       let varsub = full_unify((asl_p_p, w_1))
       existsl_tac(varsub)((asl_3, w_1))
     } catch {
-      failure_1 => raise Failure("UNIFY_EXIST_TAC: unification not found.")
+      _ => raise Failure("UNIFY_EXIST_TAC: unification not found.")
     }
   })
 }
@@ -2375,7 +2375,7 @@ fn step_54() -> Unit raise {
   unify_exists_tac_example_c.set(try {
     @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ C : (Num, Num) -> Bool, ∀ a : Num, ∀ b : Num, ∀ v : Num, ∀ A : (Num) -> Bool, ∀ R : (Num) -> Bool, ∀ TX : (Num) -> Bool, ∀ U : (Num, Num) -> Bool, ∀ SS : (Num) -> Bool, A(v) && a == v && C(a, b) && R(a) → (∃ v : Num, ∃ v' : Num, TX(v') && U(v, v') && C(v', v) && SS(v))"), @list.List([rep_basic_tac, unify_exists_tac, @tactics_ext.rep_gen_tac, @tactics.disch_tac, unify_exists_tac]))
   } catch {
-    failure => @kernel.refl(@term_syntax.parse_term("true"))
+    _ => @kernel.refl(@term_syntax.parse_term("true"))
   })
 }
 
@@ -2409,7 +2409,7 @@ fn step_55() -> Unit raise {
             let t657 = @lib.union(sofar, ins)
             (@lib.subtract(varl, insv), t657)
           } catch {
-            failure => (varl, sofar)
+            _ => (varl, sofar)
           }
         }
       }
@@ -2505,7 +2505,7 @@ fn step_55() -> Unit raise {
           }, target_zip, t_1)
         }
       } catch {
-        failure_1 => raise Failure("UNIFY_EXISTS: unification not found.")
+        _ => raise Failure("UNIFY_EXISTS: unification not found.")
       }
     }
   })
@@ -2606,7 +2606,7 @@ pub fn back_tac(x713 : @kernel.Term, x714 : (@list.List[(String, @kernel.Thm)], 
 ///|
 /// `label_of_hash`
 pub fn label_of_hash(x716 : (@list.List[(String, @kernel.Thm)], @kernel.Term), x717 : Int64) -> Int64 raise {
-  let (asl, g) = x716
+  let (asl, _) = x716
   let _ as h = x717
   let one_label : (Int64) -> (((String, @kernel.Thm)) -> Int64 raise) raise = fn(x718 : Int64) -> (((String, @kernel.Thm)) -> Int64 raise) raise {
     let h_1 = x718

@@ -8366,7 +8366,7 @@ fn step_106() -> Unit raise {
   let t843 = @tactics.replicate_tac(
     2,
     @tactics.disch_then(fn(
-      x842 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -12683,7 +12683,7 @@ fn step_143() -> Unit raise {
   let t1287 = @list.List([
     @int.asm_arith_tac,
     @tactics.pop_assum_list(fn(
-      x1286 : @list.List[@kernel.Thm],
+      _ : @list.List[@kernel.Thm],
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -13228,7 +13228,7 @@ fn step_148() -> Unit raise {
     @int.asm_arith_tac,
   )
   let t1361 = @tactics.disch_then(fn(
-    x1360 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

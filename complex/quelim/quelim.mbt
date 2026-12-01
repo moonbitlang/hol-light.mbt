@@ -259,7 +259,7 @@ fn step_1() -> Unit raise {
       }
     })(t9(x10))
   })
-  let t20 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(x5 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t20 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_then(fn(_ : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     @tactics.all_tac
   }), t11), t12), t14), @tactics.strip_tac), t15), t16), t17), t18), t19)])
   let t4 = @class.asm_cases_tac(@term_syntax.parse_term("∃ a : Complex, poly((p : List[Complex]), a) == Cx(real_of_num(0))"))
@@ -922,19 +922,15 @@ pub fn mpoly_pow_conv(x : @list.List[@kernel.Term]) -> @equal.Conv raise {
 ///|
 /// POLYNATE_CONV
 fn step_12() -> Unit raise {
-  let elim_sub_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(@cpoly.simple_complex_arith(@term_syntax.parse_term("(x : Complex) - (y : Complex) == x + Cx(-real_of_num(1)) * y")))
+  let _ : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(@cpoly.simple_complex_arith(@term_syntax.parse_term("(x : Complex) - (y : Complex) == x + Cx(-real_of_num(1)) * y")))
   let elim_neg_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(@cpoly.simple_complex_arith(@term_syntax.parse_term("-(x : Complex) == Cx(-real_of_num(1)) * x")))
-  let elim_pow_0_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x473 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let _ : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x473 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     x473
   }, @list.List([@bool.conjunct1(@complexnumbers.complex_pow())]))
   let t475 = @simp.gen_rewrite_conv(fn(x474 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     x474
   }, @list.List([@bool.conjunct2(@complexnumbers.complex_pow())]))
-  let elim_pow_1_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.rand_conv(@calc_num.num_conv), t475)
-  fn elim_pow_conv(x476 : @kernel.Term) -> @kernel.Thm raise {
-    let tm = x476
-    @equal.orelsec(elim_pow_0_conv, @equal.thenc(elim_pow_1_conv, @equal.rand_conv(elim_pow_conv)))(tm)
-  }
+  let _ : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.rand_conv(@calc_num.num_conv), t475)
   let t503 = (@term_syntax.parse_term("-(x : Complex)"), fn(x500 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
     let cnv_4 = x500
     fn(x501 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
@@ -1896,7 +1892,7 @@ fn step_28() -> Unit raise {
   let t779 = @tactics.conv_tac(@class.taut)
   let pth_2 = @tactics.prove(@term_syntax.parse_term("((p : Bool) → (q : Bool) == (r : Bool)) → (p && q) == (p && r)"), t779)
   let zero_tm = @term_syntax.parse_term("Cx(real_of_num(0))")
-  let true_tm = @term_syntax.parse_term("true")
+  let _ = @term_syntax.parse_term("true")
   let elim_zero_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(fn(x780 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     let s781 = @equal.rand_conv(x780)
     fn(x782 : @kernel.Term) -> @kernel.Thm raise {
@@ -2236,7 +2232,7 @@ fn step_30() -> Unit raise {
     }
   }, @list.List([@complexnumbers.cx_inj()])), @calc_rat.real_rat_reduce_conv), t873)
   let full_complex_quelim_conv_1 = (x874 : @list.List[@kernel.Term], x875 : @kernel.Term) => full_complex_quelim_conv_1_l(elim_forall_conv, simp_dnf_conv, elim_eq_conv, triv_exists_conv, distrib_exists_conv, x874, x875)
-  let distrib_and_complex_quelim_conv = (x877 : @list.List[@kernel.Term], x878 : @kernel.Term) => distrib_and_complex_quelim_conv_l(elim_forall_conv, simp_dnf_conv, elim_eq_conv, triv_exists_conv, distrib_exists_conv, x877, x878)
+  let _ = (x877 : @list.List[@kernel.Term], x878 : @kernel.Term) => distrib_and_complex_quelim_conv_l(elim_forall_conv, simp_dnf_conv, elim_eq_conv, triv_exists_conv, distrib_exists_conv, x877, x878)
   full_complex_quelim_conv_c.set(fn(x880 : @kernel.Term) -> @kernel.Thm raise {
     let tm_3 = x880
     let avs_3 = @lib.filter(fn(x881 : @kernel.Term) -> Bool raise {
@@ -2273,7 +2269,7 @@ fn full_complex_quelim_conv_1_l(elim_forall_conv : (@kernel.Term) -> @kernel.Thm
     } else {
       if (@basics.is_conj(tm_1) || (@basics.is_disj(tm_1) || (@basics.is_imp(tm_1) || @bool.is_iff(tm_1)))) {
         let (lop, r) = @kernel.dest_comb(tm_1)
-        let (op, l) = @kernel.dest_comb(lop)
+        let (_, l) = @kernel.dest_comb(lop)
         let thl = full_complex_quelim_conv_1(avs_1, l)
         let thr = full_complex_quelim_conv_1(avs_1, r)
         @kernel.mk_comb_rule(@equal.ap_term(@kernel.rator(@kernel.rator(tm_1)), thl), thr)

@@ -101,7 +101,7 @@ pub fn overapproximate_reachable() -> @kernel.Thm {
 pub fn reachable_state_tac(
   x10 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
 ) -> @tactics.Goalstate raise {
-  let (asl, w) as gl = x10
+  let (_, w) as gl = x10
   let (istm, ftm) = @basics.dest_imp(@basics.strip_forall(w).1)
   let (itm, stm) = @basics.dest_conj(istm)
   let pinit = @kernel.rator(itm)
@@ -236,7 +236,7 @@ pub fn reachable_state_tac(
         aux(1L, x40)
       }
       let p0 = (bdd_init, bdd_init_p)
-      let ((pk_1, pk_p_1), (pl, pl_p)) = fixpoint(p0)
+      let ((pk_1, _), (pl, _)) = fixpoint(p0)
       let bdd_final = @bdd.bdd_of_term(@lib.undefined(), bddstate, final_)
       let th_init = @bool.eqt_elim(@bdd.bdd_imp(bddstate)((bdd_init, pk_1)).1)
       let th_fix = @kernel.trans(pl.1, @equal.sym(pk_1.1))
@@ -393,15 +393,15 @@ fn step_2() -> Unit raise {
     let tm_1 = x55
     match tm_1 {
       @kernel.Term::Comb(
-        @kernel.Term::Comb(@kernel.Term::Const("word_shl", _), x),
+        @kernel.Term::Comb(@kernel.Term::Const("word_shl", _), _),
         ntm_1
       )
       | @kernel.Term::Comb(
-        @kernel.Term::Comb(@kernel.Term::Const("word_ushr", _), x),
+        @kernel.Term::Comb(@kernel.Term::Const("word_ushr", _), _),
         ntm_1
       )
       | @kernel.Term::Comb(
-        @kernel.Term::Comb(@kernel.Term::Const("word_ishr", _), x),
+        @kernel.Term::Comb(@kernel.Term::Const("word_ishr", _), _),
         ntm_1
       ) =>
         if @nums.is_numeral(ntm_1) && !(@nums.dest_small_numeral(ntm_1) == 1L) {
@@ -1290,7 +1290,7 @@ fn step_15() -> Unit raise {
   ) -> @kernel.Term raise {
     let tm_1 = x137
     match tm_1 {
-      @kernel.Term::Var(s, t) => @kernel.mk_var(s, @kernel.bool_ty)
+      @kernel.Term::Var(s, _) => @kernel.mk_var(s, @kernel.bool_ty)
       _ => raise Failure("boolify")
     }
   }
@@ -1340,7 +1340,7 @@ fn step_15() -> Unit raise {
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise {
-    let (asl, w) as gl = x141
+    let (_, w) as gl = x141
     let wvs = @lib.filter(has_word_ty, @kernel.frees(w))
     let t142 = @lib.map(boolify, wvs)
     let bvs = @basics.variants(@kernel.frees(w), t142)
@@ -1629,7 +1629,7 @@ pub fn xsb_carrying() -> @kernel.Thm {
 pub fn abbreviate_shr_tac(
   x177 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
 ) -> @tactics.Goalstate raise {
-  let (asl, w) as gl = x177
+  let (_, w) as gl = x177
   match
     @lib.sort(
       fn(x178 : @kernel.Term, x179 : @kernel.Term) -> Bool raise {
@@ -1648,7 +1648,7 @@ pub fn abbreviate_shr_tac(
 pub fn abbreviate_carrying_tac(
   x180 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
 ) -> @tactics.Goalstate raise {
-  let (asl, w) as gl = x180
+  let (_, w) as gl = x180
   match
     @lib.sort(
       fn(x181 : @kernel.Term, x182 : @kernel.Term) -> Bool raise {
@@ -2201,7 +2201,7 @@ fn step_24() -> Unit raise {
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise {
-    let (asl, w) as gl = x229
+    let (_, w) as gl = x229
     let (ndj, pdj) = @lib.partition(
       fn(x230 : @kernel.Term) -> Bool raise { @basics.is_neg(x230) },
       @basics.disjuncts(w),
@@ -2226,7 +2226,7 @@ fn step_24() -> Unit raise {
       th1,
     )
     @tactics.then_tac(
-      @tactics.conv_tac(fn(x233 : @kernel.Term) -> @kernel.Thm raise { th2 }),
+      @tactics.conv_tac(fn(_ : @kernel.Term) -> @kernel.Thm raise { th2 }),
       horn_word_auto_tac,
     )(gl)
   })
@@ -2627,7 +2627,7 @@ fn step_28() -> Unit raise {
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise {
-    let (asl, w) as gl = x279
+    let (_, w) as gl = x279
     match @kernel.type_vars_in_term(w) {
       Empty => @tactics.orelse_tac(@words.bitblast_tac, pure_word_auto_tac)(gl)
       More(n, tail=Empty) => {

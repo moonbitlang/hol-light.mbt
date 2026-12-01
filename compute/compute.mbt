@@ -11,28 +11,11 @@ pub fn[TA, TB, TC] with_flag(
   let f = x2
   let x = x3
   let fval = flag.val
-  match
-    ({
-      flag.val = b
-      ()
-    }) {
-    _ => {
-      let res = f(x) catch {
-        e => {
-          {
-            flag.val = fval
-            ()
-          }
-          raise e
-        }
-      }
-      {
-        flag.val = fval
-        ()
-      }
-      res
-    }
+  flag.val = b
+  defer {
+    flag.val = fval
   }
+  f(x)
 }
 
 ///|
@@ -1023,7 +1006,6 @@ pub fn add_in_db_upd(
       rl.val = (add_in_db((arity, hcst, act, db)), sk)
       ()
     }
-    _ => raise @lib.MatchFailure("tscript.ml:342")
   }
 }
 
@@ -1033,7 +1015,7 @@ pub fn set_skip_name(
   x64 : Compset,
 ) -> ((String) -> ((Int64?) -> Unit raise) raise) raise {
   match x64 {
-    Compset::Rws(htbl) as rws =>
+    Compset::Rws(_) as rws =>
       fn(x65 : String) -> ((Int64?) -> Unit raise) raise {
         let p = x65
         fn(x66 : Int64?) -> Unit raise {
@@ -1043,7 +1025,6 @@ pub fn set_skip_name(
               rl.val = (db, sk)
               ()
             }
-            _ => raise @lib.MatchFailure("tscript.ml:346")
           }
         }
       }
@@ -1076,7 +1057,7 @@ pub fn from_term(
     x73 : @kernel.Term,
     x74 : Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
   ) => down_l(rws, x72, x73, x74)
-  let up = (
+  let _ = (
     x75 : (
       Dterm[Db],
       Stack[(@list.List[@kernel.Term], @kernel.Term), Dterm[Db], Unit],
@@ -1300,7 +1281,7 @@ pub fn rws_of(
     Compset::Rws(htbl) => {
       let dblist = @lib.hashtbl_fold(
         fn(
-          x106 : String,
+          _ : String,
           x107 : Ref[(Db, Int64?)],
           x108 : @list.List[Db],
         ) -> @list.List[Db] raise {
@@ -1384,7 +1365,7 @@ pub fn deplist(
         match db_1 {
           Db::End_db => @list.List([])
           Db::Need_arg(db_p) => get_actions(db_p)
-          Db::Try({ hcst, rws, tail }) => get_actions(tail).prepend(rws)
+          Db::Try({ hcst: _, rws, tail }) => get_actions(tail).prepend(rws)
         }
       }
       let actionlist = @lib.map(
@@ -1622,7 +1603,7 @@ pub fn inst_rw(
     (
       th,
       monitoring,
-      { rule: Rewrite::Rw({ rhs, thm }), inst: (bds, tysub) },
+      { rule: Rewrite::Rw({ rhs, thm, .. }), inst: (bds, tysub) },
     ) => {
       let tirhs = inst_type_dterm((tysub, rhs))
       let tithm = @kernel.inst_type(tysub, thm)
@@ -1725,7 +1706,7 @@ pub fn reduce_cst(
         head: head_1,
         args: args_1,
         rws: Db::Try(
-          { hcst: hcst_1, rws: Action::Conv(fconv), tail: tail_1 }
+          { hcst: _, rws: Action::Conv(fconv), tail: tail_1 }
         ),
         skip: skip_1
       },
@@ -2023,7 +2004,7 @@ pub fn strong(
       let (thb, stk_p) = push_lam_in_stk(th, stk)
       strong(cbv_wk(((thb, mk_clos(env.prepend(Fterm::Neutr), t)), stk_p)))
     }
-    ((_, Fterm::Clos(_)), stk_1) => raise Dead_code::Dead_code("strong")
+    ((_, Fterm::Clos(_)), _) => raise Dead_code::Dead_code("strong")
     ((th_1, Fterm::Const({ args, skip, .. })), stk_2) => {
       let (argssk, argsrd) = partition_skip(skip, args)
       let (th_p, stk_p_1) = @lib.rev_itlist(
@@ -2111,7 +2092,7 @@ pub fn strong_up(
     (th_3, Stack::Ztop) => th_3
     (th_4, Stack::Zrand((mka, false, (tha, Fterm::Neutr)), ctx)) =>
       strong(cbv_wk(((mka(tha)(th_4), Fterm::Neutr), ctx)))
-    (th_5, Stack::Zrand((mka_1, false, clos), ctx_1)) =>
+    (_, Stack::Zrand((_, false, _), _)) =>
       raise Dead_code::Dead_code("strong_up")
     (th_6, Stack::Zrator((mka_2, clos_1), ctx_2)) =>
       strong(
@@ -2534,7 +2515,7 @@ pub fn or(
   x212 : @list.List[@kernel.Term],
 ) -> ((@kernel.Term) -> Bool raise) raise {
   match x212 {
-    Empty => fn(x214 : @kernel.Term) -> Bool raise { false }
+    Empty => fn(_ : @kernel.Term) -> Bool raise { false }
     More(x, tail=Empty) => (x216 : @kernel.Term) => same_const(x, x216)
     More(h, tail=t) =>
       fn(x217 : @kernel.Term) -> Bool raise {

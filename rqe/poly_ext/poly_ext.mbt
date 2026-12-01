@@ -73,8 +73,8 @@ pub fn is_constant(x5 : @list.List[@kernel.Term], x6 : @kernel.Term) -> Bool rai
     raise @lib.AssertFailure("tscript.ml:31:2")
   }
   try {
-    let (l, r) = @rqe_real.dest_plus(p)
-    let (x, r2) = @rqe_real.dest_mult(r)
+    let (_, r) = @rqe_real.dest_plus(p)
+    let (x, _) = @rqe_real.dest_mult(r)
     if (x == @lib.hd(vars)) {
       false
     } else {
@@ -575,11 +575,11 @@ fn step_14() -> Unit raise {
       if @calc_int.is_ratconst(tm) {
         @kernel.refl(tm)
       } else {
-        let (lop, r) = @kernel.dest_comb(tm)
+        let (lop, _) = @kernel.dest_comb(tm)
         if (lop == neg_tm) {
           @equal.thenc(@equal.rand_conv((x145 : @kernel.Term) => polynate_conv_1(vars, x145)), poly_neg_conv)(tm)
         } else {
-          let (op, l) = @kernel.dest_comb(lop)
+          let (op, _) = @kernel.dest_comb(lop)
           if (op == pow_tm) {
             let t147 = poly_pow_conv(vars)
             @equal.thenc(@equal.land_conv((x146 : @kernel.Term) => polynate_conv_1(vars, x146)), t147)(tm)
@@ -818,7 +818,7 @@ fn step_20() -> Unit raise {
       let zthm = x185
       fn(x186 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x186
-        let tm_p = behead(vars, tm)
+        let _ = behead(vars, tm)
         let thm1 = @simp.pure_rewrite_conv(@list.List([zthm]))(tm)
         let t187 = @equal.rhs(@kernel.concl(thm1))
         let thm2 = @simp.pure_rewrite_conv(@list.List([lem]))(t187)
@@ -848,9 +848,9 @@ fn step_21() -> Unit raise {
       let zthm = x189
       fn(x190 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x190
-        let tm_p = behead(vars, tm)
-        let (l, r) = @basics.dest_binop(@rqe_real.rp(), tm)
-        let (l1, r1) = @basics.dest_binop(@rqe_real.rm(), r)
+        let _ = behead(vars, tm)
+        let (_, r) = @basics.dest_binop(@rqe_real.rp(), tm)
+        let (l1, _) = @basics.dest_binop(@rqe_real.rm(), r)
         let conv : (@kernel.Term) -> @kernel.Thm raise = if (l1 == @lib.hd(vars)) {
           @equal.rand_conv(@simp.pure_once_rewrite_conv(@list.List([zthm])))
         } else {
@@ -1058,7 +1058,7 @@ pub fn sign_const(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// POLY_DERIV_CONV
 fn step_26() -> Unit raise {
-  let poly_diff_tm = @term_syntax.parse_term("poly_diff")
+  let _ = @term_syntax.parse_term("poly_diff")
   let pth = @simp.gen_rewrite_rule(fn(x223 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     x223
   }, @list.List([@theorems.swap_forall_thm()]))(poly_diff())
@@ -1136,9 +1136,9 @@ pub fn polyatom_conv(x230 : @list.List[@kernel.Term], x231 : @kernel.Term) -> @k
   let vars = x230
   let tm = x231
   let thm1 = @simp.once_rewrite_conv(@list.List([@realax.real_gt(), @realax.real_ge(), eq_lem()]))(tm)
-  let (l, r) = @kernel.dest_eq(@kernel.concl(thm1))
+  let (_, r) = @kernel.dest_eq(@kernel.concl(thm1))
   let thm2 = @simp.once_rewrite_conv(@list.List([lt_lem(), le_lem()]))(r)
-  let (op, l_p, r_p) = @rqe_lib.get_binop(@equal.rhs(@kernel.concl(thm2)))
+  let (op, l_p, _) = @rqe_lib.get_binop(@equal.rhs(@kernel.concl(thm2)))
   let thm3a = polynate_conv(vars)(l_p)
   let thm3b = @equal.ap_term(op, thm3a)
   let thm3 = @equal.ap_thm(thm3b, @rqe_real.rzero())
@@ -1275,7 +1275,7 @@ pub fn simp_pow_conv(x249 : @kernel.Term) -> @kernel.Thm raise {
 pub fn weakfactor_conv(x251 : @kernel.Term, x252 : @kernel.Term) -> @kernel.Thm raise {
   let x = x251
   let pol = x252
-  let (k, pol_p) = weakfactor(x, pol)
+  let (k, _) = weakfactor(x, pol)
   let t263 = @simp.pure_rewrite_conv(@list.List([@realax.real_mul_assoc()]))
   let t262 = @lib.range(0L, (k - 1L))
   let t261 = @lib.int64_to_int(k)

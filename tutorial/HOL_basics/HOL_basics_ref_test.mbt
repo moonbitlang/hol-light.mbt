@@ -2,7 +2,7 @@
 // (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
 
 ///|
-using @testkit {stm, sthm}
+using @testkit {stm}
 
 ///|
 test "Tutorial/HOL_basics matches Tutorial/HOL_basics.ml" {

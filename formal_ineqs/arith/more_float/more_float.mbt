@@ -920,7 +920,7 @@ fn step_32() -> Unit raise {
       let div_th = @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), inv_eq_div_lemma)
       let th0 = @arith_float.float_interval_div(pp, one_interval(), th)
       let (lhs, rhs) = @kernel.dest_comb(@kernel.concl(th0))
-      let (lhs2, rhs2) = @kernel.dest_comb(lhs)
+      let (lhs2, _) = @kernel.dest_comb(lhs)
       @kernel.eq_mp(@equal.ap_thm(@equal.ap_term(lhs2, div_th), rhs), th0)
     }
   })
@@ -1002,7 +1002,7 @@ pub fn inv2_interval() -> @kernel.Thm {
 pub fn norm_derivative(x153 : @kernel.Thm, x154 : @kernel.Thm) -> @kernel.Thm raise {
   let d_th = x153
   let eq_th = x154
-  let (lhs, rhs) = @kernel.dest_eq((fn(x155 : @kernel.Thm) -> @kernel.Term raise {
+  let (lhs, _) = @kernel.dest_eq((fn(x155 : @kernel.Thm) -> @kernel.Term raise {
     @kernel.concl(x155)
   })(d_th))
   let (lhs2, rhs2) = @kernel.dest_comb(lhs)

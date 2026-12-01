@@ -1862,7 +1862,7 @@ fn step_122() -> Unit raise {
   quat_rat_pow_conv_c.set(fn(x79 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x79
     let (lop, r) = @kernel.dest_comb(tm)
-    let (op, bod) = @kernel.dest_comb(lop)
+    let (_, bod) = @kernel.dest_comb(lop)
     let th1 = @kernel.inst_rule(@list.List([(@kernel.rand(bod), x_tm), (r, n_tm)]), pth)
     let (tm1, tm2) = @kernel.dest_comb(@kernel.concl(th1))
     if (@kernel.rand(tm1) != tm) {

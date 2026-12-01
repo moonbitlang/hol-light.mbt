@@ -11444,7 +11444,7 @@ fn step_123() -> Unit raise {
     @list.List([@equal.gsym(@bool.conjunct1(@arith.le()))]),
   )
   let t1572 = @tactics.disch_then(fn(
-    x1571 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

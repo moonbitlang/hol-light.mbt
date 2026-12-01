@@ -1539,7 +1539,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
     undisch(th0)
   }, @lib.range(1L, n))
   let t588 = @arith_float.float_interval_mul(p_second)
-  let (neg, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x585 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (_, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x585 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     fn(x586 : @kernel.Thm) -> @kernel.Thm raise {
       ((x583 : @kernel.Thm, x584 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x583, x584))(x585, x586)
     }

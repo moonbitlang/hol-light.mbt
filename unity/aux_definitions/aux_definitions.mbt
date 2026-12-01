@@ -3,7 +3,7 @@
 ///|
 /// `prove_thm`
 pub fn prove_thm(x1 : String, x2 : @kernel.Term, x3 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> @kernel.Thm raise {
-  let (_ as thm_name, thm_term, thm_tactic) = (x1, x2, x3)
+  let (_, thm_term, thm_tactic) = (x1, x2, x3)
   @tactics.prove(thm_term, thm_tactic)
 }
 
@@ -11,7 +11,7 @@ pub fn prove_thm(x1 : String, x2 : @kernel.Term, x3 : ((@list.List[(String, @ker
 /// `UNITY_ERR`
 pub fn[TA] unity_err(x4 : String, x5 : String) -> ((TA, Error)) raise {
   let (func, mesg) = (x4, x5)
-  let t6 = Failure(mesg)
+  let _ = Failure(mesg)
   raise Failure(func)
 }
 

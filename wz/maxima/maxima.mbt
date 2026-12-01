@@ -497,25 +497,18 @@ pub fn wz_maxima_output(x43 : String) -> String raise {
       }
     }
   }
-  try {
-    @lib.file_of_string(infile, ("display2d:false$\n" + ("linel:100000$\n" + ("load(zeilberger)$\n" + ("printf(true,\"" + (marker + ("~a~%\"," + (input + (")$\n" + "quit()$\n")))))))))
-    let t46 = (" >" + (@lib.filename_quote(outfile) + " 2>&1"))
-    let t47 = (" --very-quiet --batch=" + (@lib.filename_quote(infile) + t46))
-    let command = (@lib.filename_quote(wz_maxima_executable().val) + t47)
-    if (Int::to_int64(@lib.sys_command(command)) != 0L) {
-      let output = @lib.string_of_file(outfile)
-      raise Failure(("wz_maxima_output: Maxima failed\n" + output))
-    } else {
-      let output_1 = extract(@lib.strings_of_file(outfile))
-      cleanup(())
-      output_1
-    }
-  } catch {
-    exn => {
-      cleanup(())
-      raise exn
-    }
+  errdefer cleanup(())
+  @lib.file_of_string(infile, ("display2d:false$\n" + ("linel:100000$\n" + ("load(zeilberger)$\n" + ("printf(true,\"" + (marker + ("~a~%\"," + (input + (")$\n" + "quit()$\n")))))))))
+  let t46 = (" >" + (@lib.filename_quote(outfile) + " 2>&1"))
+  let t47 = (" --very-quiet --batch=" + (@lib.filename_quote(infile) + t46))
+  let command = (@lib.filename_quote(wz_maxima_executable().val) + t47)
+  if (Int::to_int64(@lib.sys_command(command)) != 0L) {
+    let output = @lib.string_of_file(outfile)
+    raise Failure(("wz_maxima_output: Maxima failed\n" + output))
   }
+  let output = extract(@lib.strings_of_file(outfile))
+  cleanup(())
+  output
 }
 
 ///|

@@ -259,18 +259,18 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
     @tactics.accept_tac(@kernel.eq_mp(@bool.eqf_intro(th1), th2))
   } else {
     let prf_1 = @lib.filter(fn(x45 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
-      let (a, b) = x45
+      let (a, _) = x45
       @lib.mem(a, set_0)
     }, opairs())
     let prf_0 = @lib.filter(fn(x46 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
-      let (a_1, b_1, c) = x46
+      let (a_1, b_1, _) = x46
       (@lib.mem(a_1, set_1) && @lib.mem(b_1, set_1))
     }, otrips())
     let new_1 = @lib.map(fn(x47 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) raise {
       x47.1
     }, prf_1)
     let new_0 = @lib.map(fn(x48 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) raise {
-      let (a_2, b_2, c_1) = x48
+      let (_, _, c_1) = x48
       c_1
     }, prf_0)
     let set_0_p = @lib.union(new_0, set_0)
@@ -281,7 +281,7 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
       let prv_0 : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise = fn(x49 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         let x = x49
         let (a_4, b_4, _) = @lib.find(fn(x51 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
-          let (a_3, b_3, c_2) = x51
+          let (_, _, c_2) = x51
           (c_2 == x)
         }, prf_0)
         deduce_point_tac(@list.List([a_4, b_4]))
@@ -289,7 +289,7 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
       let prv_1 : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise = fn(x52 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         let x_1 = x52
         let (a_6, _) = @lib.find(fn(x54 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
-          let (a_5, c_3) = x54
+          let (_, c_3) = x54
           (c_3 == x_1)
         }, prf_1)
         deduce_point_tac(@list.List([a_6]))

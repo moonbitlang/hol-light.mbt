@@ -34,6 +34,6 @@ import {
   "bobzhang/hol_light/testkit",
 } for "test"
 
-warnings = "-unused_value-unused_error_type"
+warnings = "-unused_error_type"
 
 formatter(ignore: [ "iterate.mbt" ])

@@ -137,7 +137,7 @@ test "Logic/fol matches Logic/fol.ml" {
   log.attempt("HOLDS_UCLOSE", () => sthm(@fol.holds_uclose()))
   log.attempt("MODEL_DUPLICATE", () => sthm(@fol.model_duplicate()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

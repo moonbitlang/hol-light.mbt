@@ -2318,7 +2318,7 @@ pub fn inprod_equv_tac(x95 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
         let t100 = @drule.match_mp(inprod_equv_lreplace())(th)
         @bool.conj(@drule.match_mp(inprod_equv_rreplace())(th), t100)
       } catch {
-        Failure(explanation) => th
+        Failure(_) => th
         e => raise e
       }
     }, thl)

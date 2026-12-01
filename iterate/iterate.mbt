@@ -6798,7 +6798,7 @@ fn step_89() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       (fn(
-        x706 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -7658,7 +7658,7 @@ fn step_92() -> Unit raise {
     ),
   )
   let t801 = @tactics.pop_assum_list(fn(
-    x800 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

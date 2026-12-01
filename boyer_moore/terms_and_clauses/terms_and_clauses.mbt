@@ -34,7 +34,7 @@ fn step_1() -> Unit raise {
   let tb = @lib.hd(clist)
   let bt = @lib.hd(@lib.tl(clist))
   let t = @term_syntax.parse_term("true")
-  let f = @term_syntax.parse_term("false")
+  let _ = @term_syntax.parse_term("false")
   bool_eq_conv_c.set(fn(x14 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x14
     try {
@@ -257,7 +257,7 @@ pub fn rewrite_conditional(x41 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -
         let th2 = @bool.disch(b_p, rewrite(assumps.prepend(b_p))(x))
         let x_p = @kernel.rand(@kernel.rand(@kernel.concl(th2)))
         let th3 = @bool.mp(@bool.ispecl(@list.List([b_p, x, x_p, y]), cond_left()), th2)
-        let tm3 = @equal.rhs(@kernel.concl(th3))
+        let _ = @equal.rhs(@kernel.concl(th3))
         let notb_p = @bool.mk_neg(b_p)
         let th4 = @bool.disch(notb_p, rewrite(assumps.prepend(notb_p))(y))
         let y_p = @kernel.rand(@kernel.rand(@kernel.concl(th4)))
@@ -336,7 +336,7 @@ pub fn prove_terms_not_eq(x56 : @kernel.Term, x57 : @kernel.Term) -> @kernel.Thm
     let tm = x58
     @equal.orelsec(@equal.orelsec(@equal.orelsec(bool_eq_conv, @calc_num.num_eq_conv), fn(x59 : @kernel.Term) -> @kernel.Thm raise {
       let tm_1 = x59
-      let (l_1, r_1) = @kernel.dest_eq(tm_1)
+      let (l_1, _) = @kernel.dest_eq(tm_1)
       let t61 = @kernel.type_of(l_1)
       let ty_name = (fn(x60 : (String, @list.List[@kernel.HolType])) -> String raise {
         x60.0
@@ -752,7 +752,7 @@ pub fn simplify_clause(x129 : Int64, x130 : @kernel.Term) -> ((@list.List[@kerne
     let tm_p = @equal.rhs(@kernel.concl(th))
     if @support.is_t(tm_p) {
       (@list.List([]), (x132 : @list.List[@kernel.Thm]) => @waterfall.apply_fproof("simplify_clause", fn(x131 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
-        let ths = x131
+        let _ = x131
         @bool.eqt_elim(th)
       }, @list.List([]), x132))
     } else {
@@ -811,7 +811,7 @@ pub fn hl_simplify_clause(x140 : @list.List[@kernel.Thm], x141 : @kernel.Term) -
     }, @list.List([l, @environment.rewrite_rules(()), t145, t144]), @list.List([]))
     let th = @simp.simp_conv(rules)(tm)
     let tm_p = @equal.rhs(@kernel.concl(th))
-    let tmc = try {
+    let _ = try {
       (fn(x147 : @kernel.Thm) -> @kernel.Term raise {
         @kernel.rand((fn(x146 : @kernel.Thm) -> @kernel.Term raise {
           @kernel.concl(x146)
@@ -823,7 +823,7 @@ pub fn hl_simplify_clause(x140 : @list.List[@kernel.Thm], x141 : @kernel.Term) -
     }
     if @support.is_t(tm_p) {
       (@list.List([]), (x149 : @list.List[@kernel.Thm]) => @waterfall.apply_fproof("HL_simplify_clause", fn(x148 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
-        let ths = x148
+        let _ = x148
         @bool.eqt_elim(th)
       }, @list.List([]), x149))
     } else {

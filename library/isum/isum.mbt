@@ -272,7 +272,7 @@ fn step_3() -> Unit raise {
     },
     thlist,
   )
-  let is_fun_into_real : (@kernel.HolType) -> @kernel.HolType raise = fn(
+  let _ : (@kernel.HolType) -> @kernel.HolType raise = fn(
     x28 : @kernel.HolType,
   ) -> @kernel.HolType raise {
     let ty = x28
@@ -288,7 +288,7 @@ fn step_3() -> Unit raise {
       e => raise e
     }
   }
-  let int_of_real_ty : (@kernel.HolType) -> @kernel.HolType raise = fn(
+  let _ : (@kernel.HolType) -> @kernel.HolType raise = fn(
     x29 : @kernel.HolType,
   ) -> @kernel.HolType raise {
     let ty_1 = x29
@@ -346,7 +346,7 @@ fn step_3() -> Unit raise {
     let th = x33
     let t34 = @kernel.freesl(@kernel.hyp(th))
     let newavs = @lib.subtract(@kernel.frees(@kernel.concl(th)), t34)
-    let (avs, bod) = @basics.strip_forall(@kernel.concl(th))
+    let (avs, _) = @basics.strip_forall(@kernel.concl(th))
     let allavs = newavs.concat(avs)
     let avs_p = @lib.map(int_tm_of_real_var, allavs)
     let avs_p_p = @lib.map(int_of_real_var, avs)

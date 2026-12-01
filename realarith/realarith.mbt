@@ -1666,7 +1666,7 @@ fn step_30() -> Unit raise {
           let t168 = (
             @equal.cache_conv(real_ineq_norm_conv),
             fn(x167 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
-              let t_13 = x167
+              let _ = x167
               raise Failure("")
             },
           )
@@ -2581,9 +2581,9 @@ fn step_32() -> Unit raise {
   let (
     real_poly_neg_conv,
     real_poly_add_conv,
-    real_poly_sub_conv,
+    _,
     real_poly_mul_conv,
-    real_poly_pow_conv,
+    _,
     real_poly_conv,
   ) = @normalizer.semiring_normalizers_conv(real_poly_clauses())(
     real_poly_neg_clauses(),
@@ -2892,9 +2892,9 @@ fn step_34() -> Unit raise {
   let (
     real_poly_neg_conv,
     real_poly_add_conv,
-    real_poly_sub_conv,
+    _,
     real_poly_mul_conv,
-    real_poly_pow_conv,
+    _,
     real_poly_conv,
   ) = @normalizer.semiring_normalizers_conv(real_poly_clauses())(
     real_poly_neg_clauses(),

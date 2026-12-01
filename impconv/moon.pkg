@@ -22,6 +22,6 @@ import {
   "bobzhang/hol_light/itab",
 } for "test"
 
-warnings = "-unused_value-unused_error_type-unreachable_code"
+warnings = "-unused_error_type"
 
 formatter(ignore: [ "impconv.mbt" ])

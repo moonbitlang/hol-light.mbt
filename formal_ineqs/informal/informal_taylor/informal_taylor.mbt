@@ -390,7 +390,7 @@ pub fn eval_m_taylor_error(x81 : Int64, x82 : MTaylorInterval) -> @informal_floa
   })
   let mul_wdd = @lib.map2(fn(x91 : @list.List[@informal_interval.Interval], x92 : Int64) -> @list.List[@informal_float.Ifloat] raise {
     let list = x91
-    let i = x92
+    let _ = x92
     @misc_functions.my_map2(fn(x95 : @informal_float.Ifloat) -> ((@informal_interval.Interval) -> @informal_float.Ifloat raise) raise {
       fn(x96 : @informal_interval.Interval) -> @informal_float.Ifloat raise {
         ((x93 : @informal_float.Ifloat, x94 : @informal_interval.Interval) => error_mul_f2_hi(pp, x93, x94))(x95, x96)
@@ -1258,7 +1258,7 @@ fn step_5() -> Unit raise {
           let i = x572
           eval_m_taylor_partial_bound(p_second, i, ti)
         }, ns)
-        let (neg, inv_1, op_plus_1, op_star_2) = (fn(x573 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval raise {
+        let (_, inv_1, op_plus_1, op_star_2) = (fn(x573 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval raise {
           @informal_interval.neg_interval(x573.0, x573.1)
         }, (x574 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.inv_interval(p_second, x574), fn(x577 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
           fn(x578 : @informal_interval.Interval) -> @informal_interval.Interval raise {

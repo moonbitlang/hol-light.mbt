@@ -3,14 +3,14 @@
 ///|
 /// `tfst`
 pub fn[TA, TB, TC] tfst(x1 : TA, x2 : TB, x3 : TC) -> TA raise {
-  let (a, b, c) = (x1, x2, x3)
+  let (a, _, _) = (x1, x2, x3)
   a
 }
 
 ///|
 /// `tsnd`
 pub fn[TA, TB, TC] tsnd(x4 : TB, x5 : TA, x6 : TC) -> TA raise {
-  let (a, b, c) = (x4, x5, x6)
+  let (_, b, _) = (x4, x5, x6)
   b
 }
 
@@ -31,7 +31,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] num_of_var(
   let (varray, vnext, vhash) = x9
   let v = x10
   @lib.hashtbl_find(vhash, v) catch {
-    not_found => {
+    _ => {
       let n = vnext.val
       {
         vnext.val = (n + 1L)
@@ -146,7 +146,7 @@ pub fn lookup_triple(
   let (uarray, unext, uhash) = x20
   let (v, y, n) as tr = x21
   @lib.apply(uhash.val, tr) catch {
-    not_found => {
+    _ => {
       let ytm = btm_of_int(uarray)(y)
       let ntm = btm_of_int(uarray)(n)
       let vtm = @lib.array_get(varray, @lib.int64_to_int(v))
@@ -480,7 +480,7 @@ fn step_6() -> Unit raise {
       r3_tm, v_tm, pth5, pth6, pth7, pth8, x50, x51,
     )
   }
-  let bdd_ands = (
+  let _ = (
     x86 : (
       FixedArray[@kernel.Term],
       (
@@ -591,13 +591,13 @@ fn[
   x48 : (Ref[@lib.Func[TB, (TA, TE)]], TF, Ref[@lib.Func[(TC, TD), TB]]),
   x49 : (TC, TD),
 ) -> (TA, TB) raise {
-  let (carray, cnext, chash) = x48
+  let (carray, _, chash) = x48
   let (l, r) = x49
   try {
     let i = @lib.apply(chash.val, (l, r))
     (@lib.apply(carray.val, i).0, i)
   } catch {
-    not_found => raise Failure("lookup_pair")
+    _ => raise Failure("lookup_pair")
   }
 }
 
@@ -730,13 +730,13 @@ fn bdd_and_1_l(
           let (thc, c, jc) = bdd_lookup(varray)(utable)((lv, cy, cn))
           let t53 = @kernel.dest_eq(@kernel.concl(thl))
           let t54 = @class.dest_cond(t53.1)
-          let (b1, (v1, (l1, r1))) = (
+          let (b1, (_, (l1, r1))) = (
             (fn(x52 : @kernel.Term) -> @kernel.Term raise { x52 })(t53.0),
             t54,
           )
           let t56 = @kernel.dest_eq(@kernel.concl(thr))
           let t57 = @class.dest_cond(t56.1)
-          let (b2, (v2, (l2, r2))) = (
+          let (b2, (_, (l2, r2))) = (
             (fn(x55 : @kernel.Term) -> @kernel.Term raise { x55 })(t56.0),
             t57,
           )
@@ -790,7 +790,7 @@ fn bdd_and_1_l(
           let (thc_1, c_1, jc_1) = bdd_lookup(varray)(utable)((lv, cy_1, cn_1))
           let t67 = @kernel.dest_eq(@kernel.concl(thl_1))
           let t68 = @class.dest_cond(t67.1)
-          let (b1_1, (v1_1, (l1_1, r1_1))) = (
+          let (b1_1, (_, (l1_1, r1_1))) = (
             (fn(x66 : @kernel.Term) -> @kernel.Term raise { x66 })(t67.0),
             t68,
           )
@@ -849,7 +849,7 @@ fn bdd_and_1_l(
           let (thc_2, c_2, jc_2) = bdd_lookup(varray)(utable)((rv, cy_2, cn_2))
           let t77 = @kernel.dest_eq(@kernel.concl(thr_1))
           let t78 = @class.dest_cond(t77.1)
-          let (b2_2, (v2_1, (l2_1, r2_1))) = (
+          let (b2_2, (_, (l2_1, r2_1))) = (
             (fn(x76 : @kernel.Term) -> @kernel.Term raise { x76 })(t77.0),
             t78,
           )
@@ -995,7 +995,7 @@ fn bdd_ands_l(
     let th_1 = tfst(t89.0, t89.1, t89.2)
     let t91 = @kernel.dest_eq(@kernel.concl(th_1))
     let t92 = (fn(x90 : @kernel.Term) -> @kernel.Term raise { x90 })(t91.1)
-    let ((ltm, rtm), ctm) = (@basics.dest_conj(t91.0), t92)
+    let ((ltm, rtm), _) = (@basics.dest_conj(t91.0), t92)
     let eth = @kernel.inst_rule(@list.List([(rtm, l1_tm), (ltm, r1_tm)]), pth8)
     (@kernel.trans(eth, th_1), ans_2, i_2)
   }
@@ -1051,7 +1051,7 @@ fn step_9() -> Unit raise {
   let x_tm = @term_syntax.parse_term("(x : Bool)")
   let v_tm = @term_syntax.parse_term("(v : Bool)")
   bdd_var_c.set(x98 => {
-    let (vtable, utable, ctable) = x98
+    let (vtable, utable, _) = x98
     fn(x99 : @kernel.Term) -> (Int64, @kernel.Thm) raise {
       let tm = x99
       let v = num_of_var(vtable, tm)
@@ -1124,7 +1124,7 @@ fn step_10() -> Unit raise {
   let x_tm = @term_syntax.parse_term("(x : Bool)")
   let pth = @class.taut(@term_syntax.parse_term("!!(x : Bool) == x"))
   bdd_neg_c.set(x100 => {
-    let (vtable, utable, ctable) = x100
+    let (_, utable, _) = x100
     fn(x101 : (Int64, @kernel.Thm)) -> (Int64, @kernel.Thm) raise {
       let (i, fth) = x101
       if i < 0L {
@@ -1586,7 +1586,7 @@ pub fn bdd_of_term(
       let t141 = (bdd_of_term(defs, tt, l_3), t140)
       bdd_iff(tt)(t141)
     }
-    @kernel.Term::Comb(@kernel.Term::Const("~", _), l_4) => {
+    @kernel.Term::Comb(@kernel.Term::Const("~", _), _) => {
       let t142 = bdd_of_term(defs, tt, @kernel.rand(tm))
       bdd_neg(tt)(t142)
     }

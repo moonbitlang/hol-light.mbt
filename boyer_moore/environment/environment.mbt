@@ -34,7 +34,7 @@ pub fn bm_steps() -> Ref[(Int64, Int64)] {
 /// `GSPEC`
 pub fn gspec(x1 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x1
-  let (wl, w) = @kernel.dest_thm(th)
+  let (_, w) = @kernel.dest_thm(th)
   if @basics.is_forall(w) {
     gspec(@bool.spec(@basics.genvar(@kernel.type_of(@basics.dest_forall(w).0)), th))
   } else {
@@ -271,7 +271,7 @@ pub fn new_rewrite_rule(x30 : @kernel.Thm) -> Unit raise {
       ()
     } else {
       match @kernel.dest_thm(th) {
-        (Empty, tm) => {
+        (Empty, _) => {
           let th_p = gspec(@bool.gen_all(th))
           let th_p_p = try {
             conj_undisch(th_p)

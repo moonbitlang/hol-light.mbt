@@ -120,7 +120,7 @@ pub fn istriv(x25 : @list.List[@kernel.Term], x26 : @lib.Func[@kernel.Term, @ker
     if @kernel.is_const(t) {
       false
     } else {
-      let (f, args) = @basics.strip_comb(t)
+      let (_, args) = @basics.strip_comb(t)
       (@lib.exists((x29 : @kernel.Term) => istriv(w, env, x, x29), args) && @lib.raise_error(Failure("cyclic")))
     }
   }
@@ -231,7 +231,7 @@ pub fn[TA] overlaps(x54 : @list.List[@kernel.Term], x55 : @kernel.Thm, x56 : @ke
   let th = x55
   let tm = x56
   let rfn = x57
-  let (l, r) = @kernel.dest_eq(@kernel.concl(th))
+  let (l, _) = @kernel.dest_eq(@kernel.concl(th))
   if !@kernel.is_comb(tm) {
     @list.List([])
   } else {
@@ -262,8 +262,8 @@ pub fn crit1(x65 : @list.List[@kernel.Term], x66 : @kernel.Thm, x67 : @kernel.Th
   let w = x65
   let eq1 = x66
   let eq2 = x67
-  let (l1, r1) = @kernel.dest_eq(@kernel.concl(eq1))
-  let (l2, r2) = @kernel.dest_eq(@kernel.concl(eq2))
+  let (_, _) = @kernel.dest_eq(@kernel.concl(eq1))
+  let (l2, _) = @kernel.dest_eq(@kernel.concl(eq2))
   overlaps(w, eq1, l2, fn(x68 : @list.List[(@kernel.Term, @kernel.Term)]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     let i = x68
     fn(x69 : @kernel.Thm) -> @kernel.Thm raise {

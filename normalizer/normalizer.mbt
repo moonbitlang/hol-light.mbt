@@ -180,7 +180,7 @@ fn step_1() -> Unit raise {
       ) raise) raise {
         let t = x4
         @tactics.undisch_then(t, fn(
-          x6 : @kernel.Thm,
+          _ : @kernel.Thm,
         ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
           (
             @list.List[@kernel.Term],
@@ -550,7 +550,7 @@ fn step_1() -> Unit raise {
             ) -> Bool raise {
               ((x40 : @kernel.Term) => @basics.is_binop(mul_tm, x40))(x41)
             }
-            let (nthm_1_1, nthm_2_1, sub_tm_1, neg_tm_1, dest_sub_1, is_sub_1) = if @kernel.concl(
+            let (nthm_1_1, nthm_2_1, sub_tm_1, neg_tm_1, dest_sub_1, _) = if @kernel.concl(
                 rth,
               ) ==
               true_tm {
@@ -563,7 +563,7 @@ fn step_1() -> Unit raise {
                   let t_1 = x42
                   (t_1, t_1)
                 },
-                fn(x43 : @kernel.Term) -> Bool raise { false },
+                fn(_ : @kernel.Term) -> Bool raise { false },
               )
             } else {
               let nthm_1 = @bool.spec(x_tm, @bool.conjunct1(rth))
@@ -607,7 +607,7 @@ fn step_1() -> Unit raise {
                   try {
                     let (lx, ln) = dest_pow(l_1)
                     try {
-                      let (rx, rn) = dest_pow(r_1)
+                      let (_, rn) = dest_pow(r_1)
                       let th1 = @kernel.inst_rule(
                         @list.List([(lx, x_tm), (ln, p_tm), (rn, q_tm)]),
                         pthm_29,
@@ -1088,8 +1088,8 @@ fn step_1() -> Unit raise {
                 let l2 = x69
                 match (l1, l2) {
                   (Empty, Empty) => 0L
-                  (vps, Empty) => -1L
-                  (Empty, vps_1) => 1L
+                  (_, Empty) => -1L
+                  (Empty, _) => 1L
                   (More((x1_1, n1), tail=vs1), More((x2, n2), tail=vs2)) =>
                     if variable_order(x1_1)(x2) {
                       1L

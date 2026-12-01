@@ -154,8 +154,8 @@ pub fn transvar(x16 : Int64, x17 : @kernel.Term, x18 : @lib.Func[@kernel.Term, @
 pub fn is_atom(x21 : @kernel.Term) -> Bool raise {
   let tm = x21
   match tm {
-    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), l), r) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("\\/", _), l), r) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("==>", _), l), r) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("=", @kernel.HolType::Tyapp("fun", More(@kernel.HolType::Tyapp("bool", Empty), tail=More(_, tail=Empty)))), l), r) => false
-    @kernel.Term::Comb(@kernel.Term::Const("~", _), l_1) => false
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), _), _) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("\\/", _), _), _) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("==>", _), _), _) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("=", @kernel.HolType::Tyapp("fun", More(@kernel.HolType::Tyapp("bool", Empty), tail=More(_, tail=Empty)))), _), _) => false
+    @kernel.Term::Comb(@kernel.Term::Const("~", _), _) => false
     _ => true
   }
 }

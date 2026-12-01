@@ -411,7 +411,7 @@ pub fn normalize(x46 : @kernel.Term) -> ((@kernel.Thm, Bool)) raise {
         })((fn(x51 : @kernel.Thm) -> @kernel.Term raise {
           @kernel.concl(x51)
         })(lth))
-        let (ltm_2, rtm_1) = @kernel.dest_comb(ltm_1)
+        let (ltm_2, _) = @kernel.dest_comb(ltm_1)
         let (rn, rexp) = (fn(x54 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
           (fn(x53 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) raise {
             @kernel.dest_comb((fn(x52 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -3797,7 +3797,7 @@ pub fn float_div_lo(x709 : Int64, x710 : @kernel.Term, x711 : @kernel.Term) -> @
     let r1_th = @arith_nat.raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), e2, k_tm))
     let r1_tm = @kernel.rand(@kernel.concl(r1_th))
     let e_plus_e1 = @arith_nat.raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), e_tm_2, e1))
-    let (ltm, rtm) = @kernel.dest_comb(@kernel.concl(e_plus_e1))
+    let (_, rtm) = @kernel.dest_comb(@kernel.concl(e_plus_e1))
     let r2_th_p = @arith_nat.raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), @float_theory.min_exp_num_const(), rtm))
     let r2_th = @kernel.trans(@equal.ap_term(@kernel.mk_comb(@misc_vars.add_op_num(), @float_theory.min_exp_num_const()), e_plus_e1), r2_th_p)
     let r2_tm = @kernel.rand(@kernel.concl(r2_th))
@@ -3870,7 +3870,7 @@ pub fn float_div_hi(x721 : Int64, x722 : @kernel.Term, x723 : @kernel.Term) -> @
     let r1_th = @arith_nat.raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), e2, k_tm))
     let r1_tm = @kernel.rand(@kernel.concl(r1_th))
     let e_plus_e1 = @arith_nat.raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), e_tm_2, e1))
-    let (ltm, rtm) = @kernel.dest_comb(@kernel.concl(e_plus_e1))
+    let (_, rtm) = @kernel.dest_comb(@kernel.concl(e_plus_e1))
     let r2_th_p = @arith_nat.raw_add_conv_hash(@basics.mk_binop(@misc_vars.add_op_num(), @float_theory.min_exp_num_const(), rtm))
     let r2_th = @kernel.trans(@equal.ap_term(@kernel.mk_comb(@misc_vars.add_op_num(), @float_theory.min_exp_num_const()), e_plus_e1), r2_th_p)
     let r2_tm = @kernel.rand(@kernel.concl(r2_th))
@@ -7682,7 +7682,7 @@ fn step_240() -> Unit raise {
   let t1444 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1443 = @simp.rewrite_tac(@list.List([@interval_arith.interval_arith()]))
   let t1442 = @tactics.repeat_tac(@tactics.pop_assum(fn(x1440 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x1440
+    let _ = x1440
     @tactics.all_tac
   }))
   let t1438 = @simp.rewrite_tac(@list.List([@float_theory.float_f_pos()]))
@@ -8517,7 +8517,7 @@ fn step_251() -> Unit raise {
   let t1956 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1955 = @simp.rewrite_tac(@list.List([@interval_arith.interval_arith()]))
   let t1954 = @tactics.repeat_tac(@tactics.pop_assum(fn(x1952 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x1952
+    let _ = x1952
     @tactics.all_tac
   }))
   let t1951 = @tactics.replicate_tac(10, @tactics.pop_assum(fn(x1948 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {

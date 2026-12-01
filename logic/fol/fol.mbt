@@ -1696,7 +1696,7 @@ pub fn formsubst_valuation() -> @kernel.Thm {
 fn step_89() -> Unit raise {
   let t338 = @meson.meson_tac(@list.List([]))
   let t339 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_union(), @sets.in_elim_thm()])), t338)
-  let lemma1 = @tactics.prove(@term_syntax.parse_term("{(x : _) | ∃ y : _, IN(y, UNION((s : (_) -> Bool), (t : (_) -> Bool))) && (P : (_, _) -> Bool)(x, y)} == UNION({(x : _) | ∃ y : _, IN(y, s) && P(x, y)}, {(x : _) | ∃ y : _, IN(y, t) && P(x, y)})"), t339)
+  let _ = @tactics.prove(@term_syntax.parse_term("{(x : _) | ∃ y : _, IN(y, UNION((s : (_) -> Bool), (t : (_) -> Bool))) && (P : (_, _) -> Bool)(x, y)} == UNION({(x : _) | ∃ y : _, IN(y, s) && P(x, y)}, {(x : _) | ∃ y : _, IN(y, t) && P(x, y)})"), t339)
   let t373 = @meson.meson_tac(@list.List([]))
   let t372 = @simp.asm_rewrite_tac(@list.List([fvt(), @sets.in_insert(), @sets.not_in_empty(), @sets.in_delete()]))
   let t371 = @simp.rewrite_tac(@list.List([valmod()]))

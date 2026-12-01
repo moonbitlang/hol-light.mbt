@@ -13264,7 +13264,7 @@ fn step_302() -> Unit raise {
   let t1104 = @simp.asm_rewrite_tac(@list.List([real_sgn_neg()]))
   let t1103 = @simp.rewrite_tac(@list.List([@theorems.imp_conj_alt()]))
   let t1102 = @tactics.disch_then(fn(
-    x1101 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

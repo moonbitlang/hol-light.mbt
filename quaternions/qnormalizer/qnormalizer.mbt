@@ -206,7 +206,7 @@ fn step_2() -> Unit raise {
   }
   let t79 = @simp.rewrite_tac(@list.List([@quaternion.quat_add_ac()]))
   let insert_term_th = @tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 4], ∀ q : Cart[Real, 4], ∀ r : Cart[Real, 4], p + (q + r) == q + (p + r)"), t79)
-  let insert_term = (x80 : @kernel.Term, x81 : @kernel.Term) => insert_term_l(mk_quat_add, dest_quat_add, term_compare, terms_fuse_add_conv, insert_term_th, x80, x81)
+  let _ = (x80 : @kernel.Term, x81 : @kernel.Term) => insert_term_l(mk_quat_add, dest_quat_add, term_compare, terms_fuse_add_conv, insert_term_th, x80, x81)
   let insert_term_conv = (x87 : @kernel.Term) => insert_term_conv_l(mk_quat_add, dest_quat_add, term_compare, terms_fuse_add_conv, insert_term_th, x87)
   let t88 = @simp.rewrite_tac(@list.List([@quaternion.quat_add_ac()]))
   let th_add1 = @tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 4], ∀ q : Cart[Real, 4], ∀ r : Cart[Real, 4], p + q + (r + (s : Cart[Real, 4])) == p + r + (q + s)"), t88)
@@ -218,9 +218,9 @@ fn step_2() -> Unit raise {
     let tm_8 = x91
     let (tm1_4, tm2_3) = dest_quat_add(tm_8)
     if is_quat_add(tm1_4) {
-      let (htm1, ttm1) = dest_quat_add(tm1_4)
+      let (htm1, _) = dest_quat_add(tm1_4)
       if is_quat_add(tm2_3) {
-        let (htm2, ttm2) = dest_quat_add(tm2_3)
+        let (htm2, _) = dest_quat_add(tm2_3)
         match term_compare(htm1)(htm2) {
           0L => {
             let t94 = @equal.try_conv(@simp.rewr_conv(@quaternion.quat_add_rid()))
@@ -307,9 +307,9 @@ fn step_2() -> Unit raise {
   }
   let pre_pow_conv_1 : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@simp.rewr_conv(quat_pow_denumeral), pre_pow_conv)
   let poly_conv = (x123 : @kernel.Term) => poly_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x123)
-  let add_conv = (x124 : @kernel.Term) => add_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x124)
-  let mul_conv = (x125 : @kernel.Term) => mul_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x125)
-  let pow_conv = (x126 : @kernel.Term) => pow_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x126)
+  let _ = (x124 : @kernel.Term) => add_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x124)
+  let _ = (x125 : @kernel.Term) => mul_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x125)
+  let _ = (x126 : @kernel.Term) => pow_conv_l(is_quat_add, is_quat_mul, is_quat_pow, pre_add_conv, pre_mul_conv, pre_pow_conv_1, x126)
   let t129 = @simp.rewrite_tac(@list.List([@quaternion.quat_poly_clauses(), @quaternion.quat_cnj_add(), @quaternion.quat_cnj_mul(), @quaternion.quat_cnj_inv(), @quaternion.quat_cnj_pow(), @quaternion.cnj_hx(), @quaternion.quat_cnj_units()]))
   let quat_desugar_clauses = @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, 4], Hx(real_of_num(0)) + x == x) && (∀ x : Cart[Real, 4], -x == quat_mul(Hx(-real_of_num(1)), x)) && (∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], x - y == x + quat_mul(Hx(-real_of_num(1)), y)) && (∀ x : Cart[Real, 4], quat_mul(Hx(real_of_num(1)), x) == x) && (∀ x : Cart[Real, 4], quat_mul(x, Hx(real_of_num(1))) == x) && (∀ x : Cart[Real, 4], quat_mul(Hx(real_of_num(0)), x) == Hx(real_of_num(0))) && (∀ x : Cart[Real, 4], quat_mul(x, Hx(real_of_num(0))) == Hx(real_of_num(0))) && (∀ x : Cart[Real, 4], quat_pow(x, 0) == Hx(real_of_num(1))) && (∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], quat_cnj(x + y) == quat_cnj(x) + quat_cnj(y)) && (∀ x : Cart[Real, 4], ∀ y : Cart[Real, 4], quat_cnj(quat_mul(x, y)) == quat_mul(quat_cnj(y), quat_cnj(x))) && (∀ x : Cart[Real, 4], quat_cnj(quat_inv(x)) == quat_inv(quat_cnj(x))) && (∀ x : Cart[Real, 4], ∀ n : Num, quat_cnj(quat_pow(x, n)) == quat_pow(quat_cnj(x), n)) && (∀ a : Real, quat_cnj(Hx(a)) == Hx(a)) && quat_cnj(quat_ii) == quat_mul(Hx(-real_of_num(1)), quat_ii) && quat_cnj(jj) == quat_mul(Hx(-real_of_num(1)), jj) && quat_cnj(kk) == quat_mul(Hx(-real_of_num(1)), kk)"), t129)
   let quat_desugar_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(@list.List([quat_desugar_clauses]))
@@ -337,7 +337,7 @@ fn insert_term_l(mk_quat_add : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term
   } catch {
     Failure(_) => {
       try {
-        let (tm1_3, tms_1) = dest_quat_add(tms)
+        let (tm1_3, _) = dest_quat_add(tms)
         match term_compare(tm_5)(tm1_3) {
           0L => {
             let t84 = @equal.try_conv(@simp.rewr_conv(@quaternion.quat_add_lid()))

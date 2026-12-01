@@ -67,7 +67,7 @@ pub fn shell_type_match(x5 : @kernel.HolType) -> @list.List[(@kernel.HolType, @k
   let ty = x5
   if @kernel.is_type(ty) {
     let (tys, tyargs) = @kernel.dest_type(ty)
-    let info = try {
+    let _ = try {
       @shells.sys_shell_info(tys)
     } catch {
       Failure(_) => raise Failure(("No shell defined for type '" + (@printer.string_of_type(ty) + "'")))
@@ -263,7 +263,7 @@ pub fn counter_check_once(x43 : Int64, x44 : @kernel.Term) -> Bool raise {
   } else {
     let t45 = (" : " + @printer.string_of_term(tm_p))
     let t46 = ("Found counterexample for " + (@printer.string_of_term(tm) + t45))
-    let junk = @lib.warn(@waterfall.proof_printing().val, t46)
+    let _ = @lib.warn(@waterfall.proof_printing().val, t46)
     inc_counterexamples(())
     false
   }

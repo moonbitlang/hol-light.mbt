@@ -115,7 +115,7 @@ test "Logic/birkhoff matches Logic/birkhoff.ml" {
   log.attempt("EQLOGIC_COMPLETE", () => sthm(@birkhoff.eqlogic_complete()))
   log.attempt("EQLOGIC_SOUND", () => sthm(@birkhoff.eqlogic_sound()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

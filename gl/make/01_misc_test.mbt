@@ -51,7 +51,7 @@ test "GL/misc matches GL/misc.ml" {
   log.attempt("COUNTABLE_CHAR", () => sthm(@misc.countable_char()))
   log.attempt("COUNTABLE_STRING", () => sthm(@misc.countable_string()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

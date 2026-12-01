@@ -1235,7 +1235,7 @@ test "Probability/expectation matches Probability/expectation.ml" {
   })
   log.attempt("RADON_NIKODYM", () => sthm(@expectation.radon_nikodym()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

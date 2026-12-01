@@ -1242,7 +1242,7 @@ pub fn float_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_60() -> Unit raise {
   let f : (@kernel.Term) -> Bool raise = fn(x261 : @kernel.Term) -> Bool raise {
     let z = x261
-    let (x, y) = @kernel.dest_eq(z)
+    let (x, _) = @kernel.dest_eq(z)
     let (u, v) = @kernel.dest_thm(float_conv(x))
     (@list.List::is_empty(u) && (z == v))
   }
@@ -1316,7 +1316,7 @@ pub fn iwrite_real_le_rhs(x276 : @kernel.Thm, x277 : @kernel.Thm) -> @kernel.Thm
     try {
       (bvar == @equal.rhs(x))
     } catch {
-      failure => false
+      _ => false
     }
   }, @kernel.hyp(prethm)), prethm)))
   let t285 = @kernel.refl(bt)
@@ -1352,7 +1352,7 @@ pub fn iwrite_real_le_lhs(x286 : @kernel.Thm, x287 : @kernel.Thm) -> @kernel.Thm
     try {
       (avar == @equal.rhs(x))
     } catch {
-      failure => false
+      _ => false
     }
   }, @kernel.hyp(prethm)), prethm)))
   let t295 = @kernel.refl(at)
@@ -2952,9 +2952,9 @@ pub fn add_real_constant(x931 : @kernel.Thm) -> Unit raise {
   let ineq = x931
   try {
     let t932 = @kernel.concl(ineq)
-    let (abst, k) = @basics.dest_binop(@term_syntax.parse_term("real_le"), t932)
-    let (absh, cmu) = @kernel.dest_comb(abst)
-    let (c, u) = @basics.dest_binop(@term_syntax.parse_term("real_sub"), cmu)
+    let (abst, _) = @basics.dest_binop(@term_syntax.parse_term("real_le"), t932)
+    let (_, cmu) = @kernel.dest_comb(abst)
+    let (c, _) = @basics.dest_binop(@term_syntax.parse_term("real_sub"), cmu)
     {
       calculated_constants().val = (calculated_constants().val).prepend((c, ineq))
       ()
@@ -2962,7 +2962,7 @@ pub fn add_real_constant(x931 : @kernel.Thm) -> Unit raise {
   } catch {
     _ => {
       try {
-        let (c_1, f, ex) = dest_interval(@kernel.concl(ineq))
+        let (c_1, _, _) = dest_interval(@kernel.concl(ineq))
         {
           calculated_constants().val = (calculated_constants().val).prepend((c_1, ineq))
           ()
@@ -3048,8 +3048,8 @@ fn step_125() -> Unit raise {
 pub fn interval_to_less_conv(x946 : @kernel.Thm, x947 : @kernel.Thm) -> @kernel.Thm raise {
   let thm1 = x946
   let thm2 = x947
-  let (a, f, ex) = dest_interval(@kernel.concl(thm1))
-  let (b, g, ey) = dest_interval(@kernel.concl(thm2))
+  let (_, f, ex) = dest_interval(@kernel.concl(thm1))
+  let (_, g, ey) = dest_interval(@kernel.concl(thm2))
   let rthm = @kernel.assume_rule(@term_syntax.parse_term("∀ f : Real, ∀ g : Real, ∀ ex : Real, ∀ ey : Real, real_of_num(0) < g - (ey + (ex + f))"))
   let rspec = @kernel.concl(@bool.specl(@list.List([f, g, ex, ey]), rthm))
   let rspec_simp = float_conv(@basics.dest_binop(@term_syntax.parse_term("real_lt"), rspec).1)
@@ -3269,7 +3269,7 @@ pub fn interval_of_decimal(x971 : Int64, x972 : @kernel.Term) -> @kernel.Thm rai
 /// Jordan/float.ml:1536
 fn step_136() -> Unit raise {
   let (h, c) = @kernel.dest_thm(interval_of_decimal(4L, @term_syntax.parse_term("DECIMAL(361, 10)")))
-  let (x, f, ex) = dest_interval(c)
+  let (x, _, _) = dest_interval(c)
   add_test(("INTERVAL_OF_DECIMAL", (@list.List::is_empty(h) && (x == @term_syntax.parse_term("DECIMAL(361, 10)")))))
 }
 
@@ -3431,7 +3431,7 @@ pub fn is_float_format(x : @kernel.Term) -> Bool raise {
 fn step_144() -> Unit raise {
   let fn_ : (@kernel.Term) -> Bool raise = fn(x990 : @kernel.Term) -> Bool raise {
     let x = x990
-    let (a, b, c) = dest_interval(x)
+    let (_, b, c) = dest_interval(x)
     (is_float_format(b) && is_float_format(c))
   }
   is_interval_format_c.set((x991 : @kernel.Term) => falsify_ex(fn_, x991))
@@ -3451,7 +3451,7 @@ pub fn is_interval_format(x : @kernel.Term) -> Bool raise {
 fn step_145() -> Unit raise {
   let fn_ : (@kernel.Term) -> Bool raise = fn(x992 : @kernel.Term) -> Bool raise {
     let x = x992
-    let (h, t) = @kernel.dest_comb(x)
+    let (h, _) = @kernel.dest_comb(x)
     (h == @term_syntax.parse_term("real_neg"))
   }
   is_neg_real_c.set((x993 : @kernel.Term) => falsify_ex(fn_, x993))
@@ -3501,7 +3501,7 @@ pub fn is_comb_of(x996 : @kernel.Term, x997 : @kernel.Term) -> Bool raise {
   try {
     fn_(t)(u)
   } catch {
-    failure => false
+    _ => false
   }
 }
 
@@ -3556,8 +3556,8 @@ pub fn interval_of_term(x1006 : Int64, x1007 : @kernel.Term) -> @kernel.Thm rais
         let absthm = get_real_constant(tm)
         let t1008 = @kernel.concl(absthm)
         let (abst, k) = @basics.dest_binop(@term_syntax.parse_term("real_le"), t1008)
-        let (absh, cmu) = @kernel.dest_comb(abst)
-        let (c, u) = @basics.dest_binop(@term_syntax.parse_term("real_sub"), cmu)
+        let (_, cmu) = @kernel.dest_comb(abst)
+        let (_, u) = @basics.dest_binop(@term_syntax.parse_term("real_sub"), cmu)
         let intk = interval_of_term(bprec, k)
         let intu = interval_of_term(bprec, u)
         let thm1 = @drule.match_mp(abs_to_interval())(absthm)
@@ -3738,7 +3738,7 @@ pub fn interval_of_term(x1006 : Int64, x1007 : @kernel.Term) -> @kernel.Thm rais
                             }
                           }
                           match break_conj(conjhyp, @list.List([])) {
-                            More(hyp6, tail=More(hyp5, tail=More(hyp4_1, tail=More(hyp3_1, tail=More(hyp2_1, tail=More(hyp1_1, tail=Empty)))))) => {
+                            More(hyp6, tail=More(hyp5, tail=More(hyp4_1, tail=More(hyp3_1, tail=More(hyp2_1, tail=More(_, tail=Empty)))))) => {
                               let t1036 = @tactics.conv_tac(float_ineq_conv)
                               let thm2_4 = @tactics_refine.prove(hyp2_1, @tactics.then_tac(@simp.rewrite_tac(@list.List([interval()])), t1036))
                               let thm3_1 = float_ineq_conv(hyp3_1)

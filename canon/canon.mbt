@@ -799,7 +799,7 @@ fn step_4() -> Unit raise {
             pth_not_forall, pth_not_exists, pth_not_exu, pth_not_not, x81, x82, x83,
           )
         }
-        let nnf_conv_p = (
+        let _ = (
           x92 : Bool,
           x93 : (
             (@kernel.Term) -> @kernel.Thm raise,
@@ -991,7 +991,7 @@ fn nnf_conv_l(
         "forall",
         @kernel.HolType::Tyapp(
           "fun",
-          More(@kernel.HolType::Tyapp("fun", More(ty_3, tail=_)), tail=_)
+          More(@kernel.HolType::Tyapp("fun", More(_, tail=_)), tail=_)
         )
       ) as q_2,
       @kernel.Term::Abs(x_3, t_4)
@@ -1004,7 +1004,7 @@ fn nnf_conv_l(
         "?",
         @kernel.HolType::Tyapp(
           "fun",
-          More(@kernel.HolType::Tyapp("fun", More(ty_4, tail=_)), tail=_)
+          More(@kernel.HolType::Tyapp("fun", More(_, tail=_)), tail=_)
         )
       ) as q_3,
       @kernel.Term::Abs(x_4, t_5)
@@ -1025,7 +1025,7 @@ fn nnf_conv_l(
       let y_1 = @kernel.variant(@kernel.frees(t_6).prepend(x_5), x_5)
       let (th_p_5, th_n_3) = nnf_dconv(cf_1, base2, t_6)
       let eq_1 = @basics.mk_eq(y_1, x_5)
-      let (eth_p_1, eth_n_1) = base2(eq_1)
+      let (eth_p_1, _) = base2(eq_1)
       let bth_1 = @kernel.beta(@kernel.mk_comb(bod_3, x_5))
       let bth_p_1 = @equal.beta_conv(@kernel.mk_comb(bod_3, y_1))
       let th_n_p_1 = @kernel.inst_rule(@list.List([(y_1, x_5)]), th_n_3)
@@ -1294,7 +1294,7 @@ fn nnf_conv_p_l(
       let y_2 = @kernel.variant(@kernel.frees(t_10).prepend(x_8), x_8)
       let (th_p_6, th_n_6) = nnf_dconv(cf_2, base2_1, t_10)
       let eq_2 = @basics.mk_eq(y_2, x_8)
-      let (eth_p_2, eth_n_2) = base2_1(eq_2)
+      let (_, eth_n_2) = base2_1(eq_2)
       let bth_2 = @kernel.beta(@kernel.mk_comb(bod_6, x_8))
       let bth_p_2 = @equal.beta_conv(@kernel.mk_comb(bod_6, y_2))
       let th_p_p_1 = @kernel.inst_rule(@list.List([(y_2, x_8)]), th_p_6)
@@ -1564,7 +1564,7 @@ fn step_9() -> Unit raise {
     disj_canon_conv,
   )
   let weakdnf = (x127 : @kernel.Term) => weakdnf_l(distribute, strengthen, x127)
-  let substrongdnf = (x129 : @kernel.Term) => {
+  let _ = (x129 : @kernel.Term) => {
     substrongdnf_l(distribute, strengthen, x129)
   }
   let strongdnf = (x131 : @kernel.Term) => {
@@ -1721,7 +1721,7 @@ fn step_10() -> Unit raise {
     conj_canon_conv,
   )
   let weakcnf = (x135 : @kernel.Term) => weakcnf_l(distribute, strengthen, x135)
-  let substrongcnf = (x137 : @kernel.Term) => {
+  let _ = (x137 : @kernel.Term) => {
     substrongcnf_l(distribute, strengthen, x137)
   }
   let strongcnf = (x139 : @kernel.Term) => {
@@ -1839,7 +1839,7 @@ pub fn assoc_conv(
   fn assoc(x143 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x143
     match tm_1 {
-      @kernel.Term::Comb(@kernel.Term::Comb(op_p_1, p_1) as l_1, q_1) if op_p_1 ==
+      @kernel.Term::Comb(@kernel.Term::Comb(op_p_1, _) as l_1, q_1) if op_p_1 ==
         op => {
         let th_1 = @equal.ap_term(l_1, assoc(q_1))
         @kernel.trans(th_1, distrib(@kernel.rand(@kernel.concl(th_1))))
@@ -2131,7 +2131,7 @@ fn step_12() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm_3 = x180
     let atm = find_lambda(tm_3)
-    let (v, bod) = @kernel.dest_abs(atm)
+    let (v, _) = @kernel.dest_abs(atm)
     let vs_1 = @kernel.frees(atm)
     let vs_p = vs_1.concat(@list.List([v]))
     let aatm = @basics.list_mk_abs(vs_1, atm)
@@ -2611,7 +2611,7 @@ fn step_14() -> Unit raise {
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise {
-    let (asl, w) as gl = x241
+    let (asl, _) as gl = x241
     let headsp = @lib.itlist(
       fn(
         x243 : (String, @kernel.Thm),

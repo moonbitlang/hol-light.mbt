@@ -156,7 +156,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] op_bar_minus_minus_gt(x19 : TA, x20
 ///|
 /// `element`
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] element(x22 : (TA, @lib.Func[TB, @num.Num]), x23 : TB) -> @num.Num raise {
-  let (d, v) = x22
+  let (_, v) = x22
   let i = x23
   @lib.tryapplyd(v, i, @num.num_of_int64(0L))
 }
@@ -177,7 +177,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash, TC] mapa(x24 : (TC) -> @num.Num
 ///|
 /// `is_zero`
 pub fn[TA, TB, TC] is_zero(x29 : TA, x30 : @lib.Func[TB, TC]) -> Bool raise {
-  let (d, v) = (x29, x30)
+  let (_, v) = (x29, x30)
   @lib.is_undefined(v)
 }
 
@@ -298,7 +298,7 @@ pub fn vec_dot(x53 : (Int64, @lib.Func[Int64, @num.Num]), x54 : (Int64, @lib.Fun
     }, v1.1, v2.1)
     @lib.foldl(fn(x55 : @num.Num, x56 : Int64, x57 : @num.Num) -> @num.Num raise {
       let a = x55
-      let i = x56
+      let _ = x56
       let x = x57
       @num.add_num(x, a)
     }, @num.num_of_int64(0L), t61)
@@ -424,7 +424,7 @@ pub fn matrix_sub(x88 : ((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num]), x
 pub fn row(x90 : Int64, x91 : ((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])) -> Vector raise {
   let k = x90
   let _ as m = x91
-  let (i, j) = dimensions(m)
+  let (_, j) = dimensions(m)
   (j, @lib.foldl(fn(x92 : @lib.Func[Int64, @num.Num], x93 : (Int64, Int64), x94 : @num.Num) -> @lib.Func[Int64, @num.Num] raise {
     let a = x92
     let (i_1, j_1) = x93
@@ -442,7 +442,7 @@ pub fn row(x90 : Int64, x91 : ((Int64, Int64), @lib.Func[(Int64, Int64), @num.Nu
 pub fn column(x95 : Int64, x96 : ((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])) -> Vector raise {
   let k = x95
   let _ as m = x96
-  let (i, j) = dimensions(m)
+  let (i, _) = dimensions(m)
   (i, @lib.foldl(fn(x97 : @lib.Func[Int64, @num.Num], x98 : (Int64, Int64), x99 : @num.Num) -> @lib.Func[Int64, @num.Num] raise {
     let a = x97
     let (i_1, j_1) = x98
@@ -557,7 +557,7 @@ fn step_7() -> Unit raise {
         })(x127)
         s129(x128)
       }, fn(x130 : Int64) -> Bool raise {
-        let x = x130
+        let _ = x130
         false
       }, x131, x132))(x133, x134)
     }
@@ -622,7 +622,7 @@ pub fn monomial_div(x143 : @lib.Func[@kernel.Term, Int64], x144 : @lib.Func[@ker
   }, m2))
   if @lib.foldl(fn(x152 : Bool, x153 : @kernel.Term, x154 : Int64) -> Bool raise {
     let a = x152
-    let x_2 = x153
+    let _ = x153
     let k = x154
     ((k >= 0L) && a)
   }, true, m) {
@@ -667,7 +667,7 @@ pub fn monomial_multidegree(x167 : @lib.Func[@kernel.Term, Int64]) -> Int64 rais
   let _ as m = x167
   @lib.foldl(fn(x168 : Int64, x169 : @kernel.Term, x170 : Int64) -> Int64 raise {
     let a = x168
-    let x = x169
+    let _ = x169
     let k = x170
     (k + a)
   }, 0L, m)
@@ -715,7 +715,7 @@ pub fn poly_isconst(x177 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) 
   @lib.foldl(fn(x178 : Bool, x179 : @lib.Func[@kernel.Term, Int64], x180 : @num.Num) -> Bool raise {
     let a = x178
     let m = x179
-    let c = x180
+    let _ = x180
     ((m == monomial_1()) && a)
   }, true, p)
 }
@@ -887,7 +887,7 @@ pub fn degree(x215 : @kernel.Term, x216 : @lib.Func[@lib.Func[@kernel.Term, Int6
   @lib.foldl(fn(x217 : Int64, x218 : @lib.Func[@kernel.Term, Int64], x219 : @num.Num) -> Int64 raise {
     let a = x217
     let m = x218
-    let c = x219
+    let _ = x219
     let t220 = monomial_degree(x, m)
     if (t220 >= a) {
       t220
@@ -904,7 +904,7 @@ pub fn multidegree(x221 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -
   @lib.foldl(fn(x222 : Int64, x223 : @lib.Func[@kernel.Term, Int64], x224 : @num.Num) -> Int64 raise {
     let a = x222
     let m = x223
-    let c = x224
+    let _ = x224
     let t225 = monomial_multidegree(m)
     if (t225 >= a) {
       t225
@@ -920,7 +920,7 @@ pub fn poly_variables(x226 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]
   let _ as p = x226
   @lib.foldr(fn(x227 : @lib.Func[@kernel.Term, Int64], x228 : @num.Num, x229 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
     let m = x227
-    let c = x228
+    let _ = x228
     let t230 = monomial_variables(m)
     (fn(x232 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
       ((x231 : @list.List[@kernel.Term]) => @lib.union(t230, x231))(x232)
@@ -1519,7 +1519,7 @@ fn step_12() -> Unit raise {
     let ((_, v), _) = x370
     vec_of_list(v)
   })
-  let parse_vector : (String) -> (Int64, @lib.Func[Int64, @num.Num]) raise = (x371 : String) => mkparser(vector, x371)
+  let _ : (String) -> (Int64, @lib.Func[Int64, @num.Num]) raise = (x371 : String) => mkparser(vector, x371)
   let t383 = @parserutil.map(@parserutil.seq(vector, ignore__l), fn(x382 : ((Int64, @lib.Func[Int64, @num.Num]), Unit)) -> (Int64, @lib.Func[Int64, @num.Num]) raise {
     x382.0
   })
@@ -1549,7 +1549,7 @@ fn[TA, TB, TC, TD, TE] skipupto_l(x372 : (@list.List[TE]) -> (TC, TD) raise, x37
   let prs = x373
   let inp = x374
   let t379 = @parserutil.map(@parserutil.seq(@parserutil.some_list(fn(x376 : TE) -> Bool raise {
-    let c = x376
+    let _ = x376
     true
   }), (x377 : @list.List[TE]) => skipupto_l(dscr, prs, x377)), fn(x378 : (TE, TA)) -> TA raise {
     x378.1
@@ -1560,8 +1560,7 @@ fn[TA, TB, TC, TD, TE] skipupto_l(x372 : (@list.List[TE]) -> (TC, TD) raise, x37
 }
 
 ///|
-fn[TF, TG] ignore__l(x380 : TG) -> ((Unit, @list.List[TF])) raise {
-  let inp_1 = x380
+fn ignore__l(_ : @list.List[String]) -> (Unit, @list.List[Unit]) raise {
   ((), @list.List([]))
 }
 
@@ -1602,7 +1601,7 @@ fn[TA, TB, TC, TD, TE] skipupto_l_1(x394 : (@list.List[TE]) -> (TC, TD) raise, x
   let prs = x395
   let inp = x396
   let t401 = @parserutil.map(@parserutil.seq(@parserutil.some_list(fn(x398 : TE) -> Bool raise {
-    let c = x398
+    let _ = x398
     true
   }), (x399 : @list.List[TE]) => skipupto_l_1(dscr, prs, x399)), fn(x400 : (TE, TA)) -> TA raise {
     x400.1
@@ -1820,7 +1819,7 @@ fn[TC] common_denominator_l(x422 : @lib.Func[TC, @num.Num], x423 : @num.Num) -> 
   let acc = x423
   @lib.foldl(fn(x424 : @num.Num, x425 : TC, x426 : @num.Num) -> @num.Num raise {
     let a = x424
-    let m = x425
+    let _ = x425
     let c = x426
     @num.lcm_num(@num.denominator(c), a)
   }, acc, amat)
@@ -1832,7 +1831,7 @@ fn[TD] maximal_element_l(x427 : @lib.Func[TD, @num.Num], x428 : @num.Num) -> @nu
   let acc_1 = x428
   @lib.foldl(fn(x429 : @num.Num, x430 : TD, x431 : @num.Num) -> @num.Num raise {
     let maxa = x429
-    let m_1 = x430
+    let _ = x430
     let c_1 = x431
     @num.max_num(maxa, @num.abs_num(c_1))
   }, acc_1, amat_1)
@@ -1863,7 +1862,7 @@ pub fn linear_program_basic(x447 : ((Int64, Int64), @lib.Func[(Int64, Int64), @n
     diagonal(column(j, a))
   }, @lib.range(1L, n))
   let obj = vec_const(@num.num_of_int64(1L), m)
-  let (rv, res) = run_csdp_v1(false, obj, mats)
+  let (rv, _) = run_csdp_v1(false, obj, mats)
   if ((rv == 1L) || (rv == 2L)) {
     false
   } else {
@@ -1890,7 +1889,7 @@ pub fn linear_program(x449 : ((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num
     }, @lib.range(1L, n))
     let mats = t452.prepend(diagonal(b))
     let obj = vec_const(@num.num_of_int64(1L), m)
-    let (rv, res) = run_csdp_v1(false, obj, mats)
+    let (rv, _) = run_csdp_v1(false, obj, mats)
     if ((rv == 1L) || (rv == 2L)) {
       false
     } else {
@@ -2048,7 +2047,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eliminate_equations(x : TA) -> ((@l
       let assig = eliminate_l(vars_1, @lib.undefined(), eqs_1)
       let vs_1 = @lib.foldl((x510, x511, x512) => {
         let a_1 = x510
-        let x = x511
+        let _ = x511
         let f = x512
         @lib.subtract(@lib.dom(f), @list.List([one])).concat(a_1)
       }, @list.List([]), assig)
@@ -2156,7 +2155,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eliminate_all_equations(x513 : TA) 
     let assig = eliminate(@lib.undefined(), eqs_1)
     let vs = @lib.foldl(fn(x522 : @list.List[TA], x523 : TA, x524 : @lib.Func[TA, @num.Num]) -> @list.List[TA] raise {
       let a_1 = x522
-      let x = x523
+      let _ = x523
       let f = x524
       @lib.subtract(@lib.dom(f), @list.List([one])).concat(a_1)
     }, @list.List([]), assig)
@@ -2166,7 +2165,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eliminate_all_equations(x513 : TA) 
 
 ///|
 fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] choose_variable_l(one : TA, x515 : @lib.Func[TA, TB]) -> TA raise {
-  let choose_variable = (x515 : @lib.Func[TA, TB]) => choose_variable_l(one, x515)
+  let _ = (x515 : @lib.Func[TA, TB]) => choose_variable_l(one, x515)
   let eq = x515
   let (v, _) = @lib.choose(eq)
   if (v == one) {
@@ -2198,7 +2197,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] solve_equations(x525 : TA, x526 : @
   let ass = @lib.combine(fn(x532 : @num.Num, x533 : @num.Num) -> @num.Num raise {
     @num.add_num(x532, x533)
   }, fn(x534 : @num.Num) -> Bool raise {
-    let c = x534
+    let _ = x534
     false
   }, @lib.mapf((x535 : @lib.Func[TA, @num.Num]) => equation_eval(vfn, x535), assigs), vfn)
   if @lib.forall(fn(x536 : @lib.Func[TA, @num.Num]) -> Bool raise {
@@ -2361,13 +2360,13 @@ fn[TC, TD : Eq + @lib.OCompare + @lib.OHash] adj_l(x570 : @num.Num, x571 : (TC, 
   let (c, l) = (x570, x571)
   let t578 = @lib.foldl(fn(x575 : @num.Num, x576 : TD, x577 : @num.Num) -> @num.Num raise {
     let a_1 = x575
-    let i_1 = x576
+    let _ = x576
     let c_2 = x577
     @num.gcd_num(a_1, @num.numerator(c_2))
   }, @num.num_of_int64(0L), l.1)
   let a_2 = @num.div_num(@lib.foldl(fn(x572 : @num.Num, x573 : TD, x574 : @num.Num) -> @num.Num raise {
     let a = x572
-    let i = x573
+    let _ = x573
     let c_1 = x574
     @num.lcm_num(a, @num.denominator(c_1))
   }, @num.num_of_int64(1L), l.1), t578)
@@ -2697,10 +2696,10 @@ pub fn blocks(x686 : @list.List[Int64], x687 : @lib.Func[(Int64, Int64, Int64), 
         a
       }
     }, @lib.undefined(), bm)
-    let d = @lib.foldl(fn(x692 : Int64, x693 : (Int64, Int64), x694 : @num.Num) -> Int64 raise {
+    let _ = @lib.foldl(fn(x692 : Int64, x693 : (Int64, Int64), x694 : @num.Num) -> Int64 raise {
       let a_1 = x692
       let (i_1, j_1) = x693
-      let c_1 = x694
+      let _ = x694
       let t695 = if (i_1 >= j_1) {
         i_1
       } else {
@@ -2735,7 +2734,7 @@ pub fn real_positivnullstellensatz_general(x696 : Bool, x697 : Int64, x698 : @li
   }, leqs)), @list.List([]))
   let monoid = if linf {
     let t708 = @lib.filter(fn(x707 : (@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz)) -> Bool raise {
-      let (p, c) = x707
+      let (p, _) = x707
       (multidegree(p) <= d)
     }, leqs)
     let t706 = @realarith.Positivstellensatz::Rational_lt(@num.num_1)
@@ -2763,7 +2762,7 @@ pub fn real_positivnullstellensatz_general(x696 : Bool, x697 : Int64, x698 : @li
     }
   }
   let (sqmonlist, sqs) = @lib.unzip(@lib.map2(((x718, x719) => mk_sqmultiplier_l(d, vars, x718, x719)), @lib.range(1L, Int::to_int64(@lib.length(monoid))), monoid))
-  let (idmonlist, ids) = @lib.unzip(@lib.map2(fn(x725 : Int64, x726 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> (@list.List[@lib.Func[@kernel.Term, Int64]], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]]) raise {
+  let (_, ids) = @lib.unzip(@lib.map2(fn(x725 : Int64, x726 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> (@list.List[@lib.Func[@kernel.Term, Int64]], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]]) raise {
     let s727 = mk_idmultiplier(x725)
     s727(x726)
   }, @lib.range(1L, Int::to_int64(@lib.length(eqs))), eqs))
@@ -2776,14 +2775,14 @@ pub fn real_positivnullstellensatz_general(x696 : Bool, x697 : Int64, x698 : @li
     let a_1 = x731
     epoly_pmul(p_3, q, a_1)
   }, eqs, ids, @lib.itlist2(fn(x732 : (@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz), x733 : @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]], x734 : @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]] raise {
-    let (p_4, c_3) = x732
+    let (p_4, _) = x732
     let s = x733
     let a_2 = x734
     epoly_pmul(p_4, s, a_2)
   }, monoid, sqs, epoly_of_poly(poly_neg(pol))))
   let eqns = @lib.foldl(fn(x735 : @list.List[@lib.Func[(Int64, Int64, Int64), @num.Num]], x736 : @lib.Func[@kernel.Term, Int64], x737 : @lib.Func[(Int64, Int64, Int64), @num.Num]) -> @list.List[@lib.Func[(Int64, Int64, Int64), @num.Num]] raise {
     let a_3 = x735
-    let m_2 = x736
+    let _ = x736
     let e_3 = x737
     a_3.prepend(e_3)
   }, @list.List([]), bigsum)
@@ -2897,7 +2896,7 @@ pub fn real_positivnullstellensatz_general(x696 : Bool, x697 : Int64, x698 : @li
   }, sqmonlist, ratdias)
   let cfs = @lib.map(((x792) => poly_of_epoly_l(finalassigs, x792)), ids)
   let msq = @lib.filter(fn(x808 : ((@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz), @list.List[(@num.Num, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num])])) -> Bool raise {
-    let (a_9, b_2) = x808
+    let (_, b_2) = x808
     !@list.List::is_empty(b_2)
   }, @lib.map2(fn(x809 : (@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz), x810 : @list.List[(@num.Num, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num])]) -> ((@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz), @list.List[(@num.Num, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num])]) raise {
     let a_10 = x809
@@ -2913,7 +2912,7 @@ pub fn real_positivnullstellensatz_general(x696 : Bool, x697 : Int64, x698 : @li
     }, sqs_2, poly_0())
   }
   let sanity = @lib.itlist(fn(x816 : ((@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz), @list.List[(@num.Num, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num])]), x817 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num] raise {
-    let ((p_6, c_7), s_1) = x816
+    let ((p_6, _), s_1) = x816
     let t818 = poly_mul(p_6, eval_sq(s_1))
     ((x819 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) => poly_add(t818, x819))(x817)
   }, msq, @lib.itlist2(fn(x820 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], x821 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], x822 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num] raise {
@@ -2935,7 +2934,7 @@ pub fn real_positivnullstellensatz_general(x696 : Bool, x697 : Int64, x698 : @li
 ///|
 fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mk_sqmultiplier_l(d : Int64, vars : @list.List[@kernel.Term], x718 : TA, x719 : (@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], TB)) -> ((@list.List[Monomial], @lib.Func[Monomial, @lib.Func[(TA, Int64, Int64), @num.Num]])) raise {
   let k_1 = x718
-  let (p_2, c_1) = x719
+  let (p_2, _) = x719
   let e_1 = @lib.div_int64((d - multidegree(p_2)), 2L)
   let mons_1 = enumerate_monomials(e_1, vars)
   let nons_1 = @lib.zip(mons_1, @lib.range(1L, Int::to_int64(@lib.length(mons_1))))
@@ -3118,8 +3117,8 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] l
   let l2 = x833
   match (l1, l2) {
     (Empty, Empty) => true
-    (vps, Empty) => false
-    (Empty, vps_1) => true
+    (_, Empty) => false
+    (Empty, _) => true
     (More((x1, n1), tail=vs1), More((x2, n2), tail=vs2)) => {
       if (@lib.compare(x1, x2) < 0) {
         true
@@ -3388,10 +3387,10 @@ pub fn real_nonlinear_prover(x873 : ((@list.List[@kernel.Thm], @list.List[@kerne
           (d, i_3, real_positivnullstellensatz_general(false, d, eq_p, leq, poly_neg(poly_pow(pol, i_3))))
         }, @lib.range(0L, k))
       }
-      let (d_1, i_4, (cert_ideal, cert_cone)) = deepen(tryall, 0L)
+      let (_, i_4, (cert_ideal, cert_cone)) = deepen(tryall, 0L)
       let proofs_ideal = @lib.map2(fn(x896 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], x897 : (@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @realarith.Positivstellensatz)) -> @realarith.Positivstellensatz raise {
         let q = x896
-        let (p_4, ax_1) = x897
+        let (_, ax_1) = x897
         @realarith.Positivstellensatz::Eqmul(term_of_poly(q), ax_1)
       }, cert_ideal, eq)
       let proofs_cone = @lib.map(fn(x898 : (@realarith.Positivstellensatz, @list.List[(@num.Num, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num])])) -> @realarith.Positivstellensatz raise {
@@ -3508,8 +3507,8 @@ fn isolate_variable_l(shuffle2 : (@kernel.Thm) -> @kernel.Thm raise, shuffle1 : 
   let th = x913
   match @equal.lhs(@kernel.concl(th)) {
     x if (x == v) => th
-    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("real_add", _), @kernel.Term::Var(_, @kernel.HolType::Tyapp("real", Empty)) as x_1), t_2) if (x_1 == v) => shuffle2(th)
-    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("real_add", _), s_1), t_3) => isolate_variable(v, shuffle1(th))
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("real_add", _), @kernel.Term::Var(_, @kernel.HolType::Tyapp("real", Empty)) as x_1), _) if (x_1 == v) => shuffle2(th)
+    @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("real_add", _), _), _) => isolate_variable(v, shuffle1(th))
     _ => raise @lib.MatchFailure("tscript.ml:928")
   }
 }
@@ -3661,7 +3660,7 @@ fn step_30() -> Unit raise {
       s968(x969)
     }
   }, @list.List([@int.int_gt_v1(), @int.int_ge_v1()]))
-  let init_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x964 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let _ : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x964 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
     let s965 = @equal.depth_conv(x964)
     fn(x966 : @kernel.Term) -> @kernel.Thm raise {
       s965(x966)
@@ -3966,7 +3965,7 @@ pub fn sumofsquares_general_symmetry(x1045 : ((Int64, @lib.Func[Int64, @num.Num]
     let s1050 = monomial_mul(x1048)
     s1050(x1049)
   }, lpps, lpps)
-  let lpp2_classes = @lib.setify(@lib.map(fn(x1051 : @lib.Func[@kernel.Term, Int64]) -> @list.List[@lib.Func[@kernel.Term, Int64]] raise {
+  let _ = @lib.setify(@lib.map(fn(x1051 : @lib.Func[@kernel.Term, Int64]) -> @list.List[@lib.Func[@kernel.Term, Int64]] raise {
     let m = x1051
     @lib.setify(@lib.map(fn(x1052 : @list.List[@kernel.Term]) -> @lib.Func[@kernel.Term, Int64] raise {
       let vars_p_1 = x1052
@@ -3975,7 +3974,7 @@ pub fn sumofsquares_general_symmetry(x1045 : ((Int64, @lib.Func[Int64, @num.Num]
   }, lpps2))
   let lpns = @lib.zip(lpps, @lib.range(1L, Int::to_int64(@lib.length(lpps))))
   let lppcs = @lib.filter(fn(x1053 : ((@lib.Func[@kernel.Term, Int64], @lib.Func[@kernel.Term, Int64]), (Int64, Int64))) -> Bool raise {
-    let (m_1, (n1, n2)) = x1053
+    let (_, (n1, n2)) = x1053
     (n1 <= n2)
   }, @lib.allpairs(fn(x1054 : (@lib.Func[@kernel.Term, Int64], Int64), x1055 : (@lib.Func[@kernel.Term, Int64], Int64)) -> ((@lib.Func[@kernel.Term, Int64], @lib.Func[@kernel.Term, Int64]), (Int64, Int64)) raise {
     let (m1, n1_1) = x1054
@@ -4017,7 +4016,7 @@ pub fn sumofsquares_general_symmetry(x1045 : ((Int64, @lib.Func[Int64, @num.Num]
   let sym_eqs = @lib.itlist(mk_eq_l, eqvcls, @list.List([]))
   let eqs = @lib.foldl(fn(x1075 : @list.List[@lib.Func[(Int64, Int64), @num.Num]], x1076 : @lib.Func[@kernel.Term, Int64], x1077 : @lib.Func[(Int64, Int64), @num.Num]) -> @list.List[@lib.Func[(Int64, Int64), @num.Num]] raise {
     let a = x1075
-    let x = x1076
+    let _ = x1076
     let y = x1077
     a.prepend(y)
   }, @list.List([]), itern(1L, lpps, fn(x1078 : @lib.Func[@kernel.Term, Int64]) -> ((Int64) -> ((@lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64), @num.Num]]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[(Int64, Int64), @num.Num]] raise) raise) raise {
@@ -4148,7 +4147,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] mk_eq_l(x1071 : @list.List[TA], x1072 :
   let acc = x1072
   match cls {
     Empty => raise Sanity::Sanity
-    More(h, tail=Empty) => acc
+    More(_, tail=Empty) => acc
     More(h_1, tail=t) => @lib.map(fn(x1073 : TA) -> @lib.Func[TA, @num.Num] raise {
       let k = x1073
       let t1074 = @lib.single(h_1, @num.num_of_int64(1L))

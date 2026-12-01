@@ -82,7 +82,7 @@ fn step_3() -> Unit raise {
       @tactics.all_tac
     } else {
       fn(x40 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
-        let (asl, w) as g = x40
+        let (asl, _) as g = x40
         if @lib.exists(fn(x41 : (String, @kernel.Thm)) -> Bool raise {
           let a = x41
           @basics.aconv(tm, @kernel.concl(a.1))

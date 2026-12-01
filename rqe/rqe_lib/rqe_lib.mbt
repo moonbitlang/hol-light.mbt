@@ -27,26 +27,15 @@ pub fn op_plus_dot_eq(x3 : Ref[Double], x4 : Double) -> Unit raise {
 pub fn[TA, TB] ptime(x5 : (TB) -> TA raise, x6 : TB) -> ((TA, Double)) raise {
   let f = x5
   let x = x6
-  let start_time = {
-    (@lib.cpu_time.val)()
+  let start_time = (@lib.cpu_time.val)()
+  errdefer {
+    let total_time = (@lib.cpu_time.val)() - start_time
+    @pp.std_formatter.print_string(
+      "Failed after (user) CPU time of " + @lib.string_of_float(total_time) + ": ",
+    )
   }
-  try {
-    let result = f(x)
-    let finish_time = {
-      (@lib.cpu_time.val)()
-    }
-    let total_time = (finish_time - start_time)
-    (result, total_time)
-  } catch {
-    e => {
-      let finish_time_1 = {
-        (@lib.cpu_time.val)()
-      }
-      let total_time_1 = (finish_time_1 - start_time)
-      @pp.std_formatter.print_string(("Failed after (user) CPU time of " + (@lib.string_of_float(total_time_1) + ": ")))
-      raise e
-    }
-  }
+  let result = f(x)
+  (result, (@lib.cpu_time.val)() - start_time)
 }
 
 ///|

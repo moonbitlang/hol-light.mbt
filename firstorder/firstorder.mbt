@@ -43,7 +43,7 @@ pub fn[TA, TB, TC] op_percent(
 
 ///|
 /// `const`
-pub fn[TA, TB] const_(x7 : TA, x8 : TB) -> TA raise {
+pub fn[TA, TB] const_(x7 : TA, _ : TB) -> TA raise {
   let x = x7
   x
 }
@@ -138,7 +138,7 @@ pub fn[TA] insert_at(
     let acc = x28
     match x29 {
       (0L, xs) => @lib.rev_append(acc, xs.prepend(elem))
-      (n, Empty) => raise Failure("insert_at")
+      (_, Empty) => raise Failure("insert_at")
       (n_1, More(x, tail=xs_1)) =>
         go(acc.prepend(x), ((n_1 - 1L), xs_1))
     }
@@ -246,7 +246,7 @@ pub fn[TA] last(x50 : @list.List[TA]) -> TA raise {
   match x50 {
     Empty => raise Failure("last")
     More(h, tail=Empty) => h
-    More(h_1, tail=t) => last(t)
+    More(_, tail=t) => last(t)
   }
 }
 

@@ -180,13 +180,6 @@ pub extend Literal with @lib.OCompare::{ocompare}
 pub extend Literal with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_Literal(x : Literal) -> Int {
-  match x {
-    Literal(_, _, _) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for Literal with fn ocompare(self, other) {
   match (self, other) {
     (Literal(a0, a1, a2), Literal(b0, b1, b2)) => {
@@ -200,7 +193,6 @@ pub impl @lib.OCompare for Literal with fn ocompare(self, other) {
       }
       @lib.compare(a2, b2)
     }
-    _ => ocaml_rank_Literal(self).compare(ocaml_rank_Literal(other))
   }
 }
 
@@ -219,7 +211,7 @@ pub impl @lib.OHash for Literal with fn ohash_visit(self, h) {
 ///|
 /// `translate_term`
 pub fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], TA), x14 : @kernel.Term) -> Folterm raise {
-  let (trans_var, trans_fun, trans_rel) as trp = x13
+  let (trans_var, trans_fun, _) as trp = x13
   let tm = x14
   let (f, args) = @basics.strip_comb(tm)
   if @lib.defined(trans_fun, f) {
@@ -242,7 +234,7 @@ pub fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@ker
 ///|
 /// `translate_atom`
 pub fn translate_atom(x17 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String]), x18 : @kernel.Term) -> Literal raise {
-  let (trans_var, trans_fun, trans_rel) as trp = x17
+  let (_, _, trans_rel) as trp = x17
   let tm = x18
   if @basics.is_eq(tm) {
     let t19 = translate_term(trp, @kernel.rand(tm))
@@ -400,8 +392,8 @@ pub impl @lib.OHash for Sexp with fn ohash_visit(self, h) {
 pub fn atom(x36 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {
   let inp = x36
   match inp {
-    [@lexer.Lexcode::Resword("("), ..rst] => raise @parserutil.Noparse
-    [@lexer.Lexcode::Resword(")"), ..rst_1] => raise @parserutil.Noparse
+    [@lexer.Lexcode::Resword("("), .._] => raise @parserutil.Noparse
+    [@lexer.Lexcode::Resword(")"), .._] => raise @parserutil.Noparse
     [@lexer.Lexcode::Resword(s), ..rst_2] => (Sexp::Atom(s), rst_2)
     [@lexer.Lexcode::Ident(s_1), ..rst_3] => (Sexp::Atom(s_1), rst_3)
     [] => raise @parserutil.Noparse
@@ -496,7 +488,7 @@ pub fn folclause_of_sexp(x48 : Sexp) -> @list.List[Literal] raise {
 ///|
 /// `hol_of_folterm`
 pub fn[TA] hol_of_folterm(x50 : (@lib.Func[String, @kernel.Term], TA), x51 : @kernel.HolType, x52 : Folterm) -> @kernel.Term raise {
-  let (btrans_fun, btrans_rel) as trp = x50
+  let (btrans_fun, _) as trp = x50
   let ty = x51
   let tm = x52
   match tm {
@@ -506,7 +498,7 @@ pub fn[TA] hol_of_folterm(x50 : (@lib.Func[String, @kernel.Term], TA), x51 : @ke
     }
     Folterm::Function(fs, args) => {
       let f = @lib.apply(btrans_fun, fs)
-      let (tys, rty) = @lib.nsplit(@basics.dest_fun_ty, args, @kernel.type_of(f))
+      let (tys, _) = @lib.nsplit(@basics.dest_fun_ty, args, @kernel.type_of(f))
       @basics.list_mk_comb(f, @lib.map2((x54 : @kernel.HolType, x55 : Folterm) => hol_of_folterm(trp, x54, x55), tys, args))
     }
   }
@@ -515,7 +507,7 @@ pub fn[TA] hol_of_folterm(x50 : (@lib.Func[String, @kernel.Term], TA), x51 : @ke
 ///|
 /// `hol_of_folliteral`
 pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x57 : Literal) -> @kernel.Term raise {
-  let (btrans_fun, btrans_rel) as trp = x56
+  let (_, btrans_rel) as trp = x56
   let lit = x57
   match lit {
     Literal::Literal(s, "false", Empty) => {
@@ -547,7 +539,7 @@ pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[Strin
     }
     Literal::Literal(s_2, rs, args) => {
       let r_1 = @lib.apply(btrans_rel, rs)
-      let (tys, rty) = @lib.nsplit(@basics.dest_fun_ty, args, @kernel.type_of(r_1))
+      let (tys, _) = @lib.nsplit(@basics.dest_fun_ty, args, @kernel.type_of(r_1))
       let ptm_1 = @basics.list_mk_comb(r_1, @lib.map2((x59 : @kernel.HolType, x60 : Folterm) => hol_of_folterm(trp, x59, x60), tys, args))
       if s_2 {
         ptm_1
@@ -574,7 +566,7 @@ pub fn hol_of_folclause(x63 : (@lib.Func[String, @kernel.Term], @lib.Func[String
   match cls {
     Empty => @kernel.mk_const("F", @list.List([]))
     More(c, tail=Empty) => hol_of_folliteral(trp, c)
-    More(c_1, tail=cs) => {
+    More(_, tail=_) => {
       let rawcls = @lib.map((x65 : Literal) => hol_of_folliteral(trp, x65), cls)
       let is_truevar_1 : (@kernel.Term) -> Bool raise = fn(x66 : @kernel.Term) -> Bool raise {
         let tm = x66
@@ -653,7 +645,7 @@ pub fn para_subs_conv(x77 : @list.List[Int64], x78 : @kernel.Thm, x79 : @kernel.
       }
     }
     More(n, tail=rpt) => {
-      let (f, args) = @basics.strip_comb(tm)
+      let (_, args) = @basics.strip_comb(tm)
       let t84 = @equal.rand_conv((x83 : @kernel.Term) => para_subs_conv(rpt, eth, x83))
       @lib.funpow(@lib.int64_to_int((Int::to_int64(@lib.length(args)) - n)), fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
         let s81 = @equal.rator_conv(x80)
@@ -853,7 +845,7 @@ pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[S
   let ths = x119
   let trp = x120
   let asms = x121
-  let (lab, just, fm) = x122
+  let (_, just, fm) = x122
   let tm = hol_of_clause(trp, fm)
   match just {
     Sexp::List(More(Sexp::Atom("input"), tail=Empty)) => {
@@ -882,7 +874,7 @@ pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[S
         raise Failure("Inconsistency from flip")
       }
     }
-    Sexp::List(More(Sexp::Atom("instantiate"), tail=More(Sexp::Atom("0"), tail=More(Sexp::List(More(Sexp::List(More(x, tail=More(Sexp::Atom("."), tail=More(y, tail=Empty)))), tail=Empty)), tail=Empty)))) => {
+    Sexp::List(More(Sexp::Atom("instantiate"), tail=More(Sexp::Atom("0"), tail=More(Sexp::List(More(Sexp::List(More(_, tail=More(Sexp::Atom("."), tail=More(y, tail=Empty)))), tail=Empty)), tail=Empty)))) => {
       let th_2 = @kernel.refl(hol_of_term(trp, @kernel.aty, y))
       if (@kernel.concl(th_2) == tm) {
         th_2
@@ -899,14 +891,14 @@ pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[S
         }
       }, i)
       let xs = @lib.map(fn(x127 : (Sexp, String)) -> @kernel.Term raise {
-        let (y_2, x_2) = x127
+        let (_, x_2) = x127
         @basics.find_term(fn(x128 : @kernel.Term) -> Bool raise {
           let v = x128
           (@kernel.is_var(v) && (@kernel.dest_var(v).0 == x_2))
         }, @kernel.concl(th_3))
       }, ilist)
       let ys = @lib.map2(fn(x129 : (Sexp, String), x130 : @kernel.Term) -> @kernel.Term raise {
-        let (y_3, x_3) = x129
+        let (y_3, _) = x129
         let v_1 = x130
         hol_of_term(trp, @kernel.type_of(v_1), y_3)
       }, ilist, xs)
@@ -1074,7 +1066,7 @@ pub fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
           })(x193)
         }, @lib.graph(trans_rel), @lib.undefined())
         let proof = @lib.map(parse_proofstep, sexps)
-        let (asms, undone) = process_proofsteps(ths, (btrans_fun, btrans_rel), @lib.undefined(), proof)
+        let (asms, _) = process_proofsteps(ths, (btrans_fun, btrans_rel), @lib.undefined(), proof)
         @lib.find(fn(x196 : @kernel.Thm) -> Bool raise {
           let th_1 = x196
           let t197 = @kernel.mk_const("F", @list.List([]))

@@ -1428,7 +1428,7 @@ fn step_67() -> Unit raise {
       ),
     )
     let t67 = @tactics.pop_assum_list(fn(
-      x66 : @list.List[@kernel.Thm],
+      _ : @list.List[@kernel.Thm],
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -14574,7 +14574,7 @@ fn step_336() -> Unit raise {
         })(@equal.sym(x1289))
       },
       fn(
-        x1290 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -14914,7 +14914,7 @@ fn step_339() -> Unit raise {
     let tm_2 = x1336
     let th = has_size_conv_1(tm_2)
     let tm_p = @kernel.rand(@kernel.concl(th))
-    let (evs, bod) = @basics.strip_exists(tm_p)
+    let (evs, _) = @basics.strip_exists(tm_p)
     if evs == @list.List([]) {
       th
     } else {
@@ -27595,7 +27595,7 @@ fn step_517() -> Unit raise {
     ]),
   )
   let t2633 = @tactics.disch_then(fn(
-    x2632 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -31683,7 +31683,7 @@ fn step_588() -> Unit raise {
   let t3044 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
-        x3043 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],

@@ -2561,7 +2561,7 @@ pub fn m_glue_cells(x1088 : Int64, x1089 : Int64, x1090 : @kernel.Thm, x1091 : @
   let pass_th2 = x1091
   let (f_tm, domain1) = dest_m_cell_pass(@kernel.concl(pass_th1))
   let domain2 = @kernel.rand(@kernel.concl(pass_th2))
-  let (x1, z1) = @pair.dest_pair(domain1)
+  let (x1, _) = @pair.dest_pair(domain1)
   let (x2, z2) = @pair.dest_pair(domain2)
   let x1s = @m_taylor.dest_vector(x1)
   let x2s = @m_taylor.dest_vector(x2)
@@ -2594,7 +2594,7 @@ pub fn m_glue_cells_list(x1103 : Int64, x1104 : Int64, x1105 : @kernel.Thm, x110
   let pass_th2 = x1106
   let (fs1_tm, domain1) = dest_m_cell_pass(@kernel.concl(pass_th1))
   let (fs2_tm, domain2) = dest_m_cell_pass(@kernel.concl(pass_th2))
-  let (x1, z1) = @pair.dest_pair(domain1)
+  let (x1, _) = @pair.dest_pair(domain1)
   let (x2, z2) = @pair.dest_pair(domain2)
   let x1s = @m_taylor.dest_vector(x1)
   let x2s = @m_taylor.dest_vector(x2)
@@ -2629,7 +2629,7 @@ pub fn m_mono_pass_gen(x1118 : Int64, x1119 : Int64, x1120 : Bool, x1121 : @kern
   let partial_mono_th = x1122
   let sub_th = x1123
   let pass_th = x1124
-  let (f_tm, domain0) = dest_m_cell_pass(@kernel.concl(pass_th))
+  let (f_tm, _) = dest_m_cell_pass(@kernel.concl(pass_th))
   let domain = (fn(x1125 : @kernel.Term) -> @kernel.Term raise {
     @kernel.rand(@kernel.rator(x1125))
   })((fn(x1126 : @kernel.Thm) -> @kernel.Term raise {
@@ -2717,7 +2717,7 @@ pub fn m_incr_pass(x1154 : Int64, x1155 : Int64, x1156 : Int64, x1157 : @kernel.
   let pass_th0 = x1158
   let (_, diff2_th, _, _) = @m_taylor.dest_m_taylor_thms(n)(m_taylor_th)
   let partial_bound = @m_taylor.eval_m_taylor_partial_lower(n)(pp)(j)(m_taylor_th)
-  let (f_tm, domain0) = dest_m_cell_pass(@kernel.concl(pass_th0))
+  let (f_tm, _) = dest_m_cell_pass(@kernel.concl(pass_th0))
   let domain = (fn(x1159 : @kernel.Term) -> @kernel.Term raise {
     @kernel.rand(@kernel.rator(x1159))
   })((fn(x1160 : @kernel.Thm) -> @kernel.Term raise {
@@ -2770,7 +2770,7 @@ pub fn m_decr_pass(x1181 : Int64, x1182 : Int64, x1183 : Int64, x1184 : @kernel.
   let pass_th0 = x1185
   let (_, diff2_th, _, _) = @m_taylor.dest_m_taylor_thms(n)(m_taylor_th)
   let partial_bound = @m_taylor.eval_m_taylor_partial_upper(n)(pp)(j)(m_taylor_th)
-  let (f_tm, domain0) = dest_m_cell_pass(@kernel.concl(pass_th0))
+  let (f_tm, _) = dest_m_cell_pass(@kernel.concl(pass_th0))
   let domain = (fn(x1186 : @kernel.Term) -> @kernel.Term raise {
     @kernel.rand(@kernel.rator(x1186))
   })((fn(x1187 : @kernel.Thm) -> @kernel.Term raise {
@@ -2988,7 +2988,7 @@ pub fn m_verify_raw(x1261 : (Int64, Int64), x1262 : Int64, x1263 : Int64, x1264 
     }
   }
   let rec_verify = (x1275 : @kernel.Thm, x1276 : @certificate.ResultTree) => rec_verify_l(k, r_size, kk, r_size2, last_report, n, fs, pp, th_list, mk_domains, apply_trans, x1275, x1276)
-  let verify_mono = (x1285 : @list.List[@certificate.MonoStatus], x1286 : @kernel.Thm, x1287 : @certificate.ResultTree) => verify_mono_l(k, r_size, kk, r_size2, last_report, n, fs, pp, th_list, mk_domains, apply_trans, x1285, x1286, x1287)
+  let _ = (x1285 : @list.List[@certificate.MonoStatus], x1286 : @kernel.Thm, x1287 : @certificate.ResultTree) => verify_mono_l(k, r_size, kk, r_size2, last_report, n, fs, pp, th_list, mk_domains, apply_trans, x1285, x1286, x1287)
   rec_verify(domain_th0, certificate)
 }
 
@@ -3360,7 +3360,7 @@ pub fn m_p_verify_raw(x1339 : (Int64, Int64), x1340 : Int64, x1341 : Int64, x134
     }
   }
   let rec_verify = (x1353 : @kernel.Thm, x1354 : @certificate.PResultTree) => rec_verify_l_1(k, kk, r_size, r_size2, last_report, n, fs, p_split, th_list, mk_domains, apply_trans, x1353, x1354)
-  let verify_mono = (x1367 : @certificate.PStatus, x1368 : @list.List[@certificate.MonoStatus], x1369 : @kernel.Thm, x1370 : @certificate.PResultTree) => verify_mono_l_1(k, kk, r_size, r_size2, last_report, n, fs, p_split, th_list, mk_domains, apply_trans, x1367, x1368, x1369, x1370)
+  let _ = (x1367 : @certificate.PStatus, x1368 : @list.List[@certificate.MonoStatus], x1369 : @kernel.Thm, x1370 : @certificate.PResultTree) => verify_mono_l_1(k, kk, r_size, r_size2, last_report, n, fs, p_split, th_list, mk_domains, apply_trans, x1367, x1368, x1369, x1370)
   rec_verify(domain_th0, certificate)
 }
 
@@ -3719,37 +3719,11 @@ pub fn m_verify_disj_raw(x1428 : (Int64, Int64), x1429 : Int64, x1430 : Int64, x
   let k = Ref::{ val: 0L }
   let kk = Ref::{ val: report_start }
   let last_report = Ref::{ val: (Double::to_int64(((Int64::to_double(kk.val) / r_size2) * 100.0))) }
-  fn apply_trans(x1435 : @list.List[@kernel.Thm], x1436 : @kernel.Thm, x1437 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise {
-    let sub_ths = x1435
-    let th0 = x1436
-    let acc = x1437
-    match sub_ths {
-      Empty => @lib.rev(acc)
-      More(th, tail=ths) => {
-        let th_p = eval_subset_trans(th)(th0)
-        apply_trans(ths, th_p, acc.prepend(th_p))
-      }
-    }
-  }
-  fn mk_domains(x1438 : @list.List[@certificate.MonoStatus], x1439 : @kernel.Thm, x1440 : @list.List[(@kernel.Thm, @kernel.Thm)]) -> @list.List[(@kernel.Thm, @kernel.Thm)] raise {
-    let mono = x1438
-    let th0_1 = x1439
-    let acc_1 = x1440
-    match mono {
-      Empty => @lib.rev(acc_1)
-      More(m, tail=ms) => {
-        let t1441 = m.decr_flag
-        let (j, flag) = (m.variable, t1441)
-        let ths_1 = restrict_domain(n, j, flag, th0_1)
-        mk_domains(ms, ths_1.0, acc_1.prepend(ths_1))
-      }
-    }
-  }
   fn rec_verify(x1442 : @kernel.Thm, x1443 : @certificate.ResultTree) -> @kernel.Thm raise {
     let domain_th = x1442
     let certificate_1 = x1443
     match certificate_1 {
-      @certificate.ResultTree::Result_mono(mono_1, r1) => raise Failure("Mono: not implemented")
+      @certificate.ResultTree::Result_mono(_, _) => raise Failure("Mono: not implemented")
       @certificate.ResultTree::Result_pass((j_1, f0_flag)) => {
         let _ = {
           k.val = (k.val + 1L)
@@ -3867,7 +3841,7 @@ pub fn m_p_verify_disj_raw(x1452 : (Int64, Int64), x1453 : Int64, x1454 : Int64,
     let domain_th = x1459
     let certificate_1 = x1460
     match certificate_1 {
-      @certificate.PResultTree::P_result_mono(p_stat, mono, r1) => raise Failure("Mono: not implemented")
+      @certificate.PResultTree::P_result_mono(_, _, _) => raise Failure("Mono: not implemented")
       @certificate.PResultTree::P_result_pass(p_stat_1, j, f0_flag) => {
         {
           k.val = (k.val + 1L)
@@ -3913,7 +3887,7 @@ pub fn m_p_verify_disj_raw(x1452 : (Int64, Int64), x1453 : Int64, x1454 : Int64,
           m_taylor_cell_list_pass(n, p_stat_1.pp, taylor_th)
         }
       }
-      @certificate.PResultTree::P_result_glue(p_stat_2, i, convex_flag, r1_1, r2) => {
+      @certificate.PResultTree::P_result_glue(_, i, convex_flag, r1_1, r2) => {
         let (domain1_th, domain2_th) = if convex_flag {
           let (d1, _) = restrict_domain(n, (i + 1L), true, domain_th)
           let (d2, _) = restrict_domain(n, (i + 1L), false, domain_th)
@@ -3947,7 +3921,6 @@ pub fn m_p_verify_disj_raw(x1452 : (Int64, Int64), x1453 : Int64, x1454 : Int64,
           m_cell_list_pass_subdomain(domain_1, pass_th)
         }
       }
-      _ => raise Failure("False result")
     }
   }
   rec_verify(domain_th0, certificate)

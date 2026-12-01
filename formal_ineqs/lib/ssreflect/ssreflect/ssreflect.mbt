@@ -171,7 +171,7 @@ pub fn term_tac(x15 : (@kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @k
 /// `type_tac`
 pub fn[TA] type_tac(x18 : (@kernel.HolType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise, x19 : TA) -> ((ArgType) -> @tactics.Tactic raise) raise {
   let _ as ttac = x18
-  let arg = x19
+  let _ = x19
   fn(x21 : ArgType) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     ttac(get_arg_type(x21))
   }
@@ -312,7 +312,7 @@ fn step_2() -> Unit raise {
 
 ///|
 fn[TA, TB, TC] propagate_empty_l(x27 : TC, x28 : @list.List[TB]) -> @list.List[TA] raise {
-  let i = x27
+  let _ = x27
   match x28 {
     Empty => @list.List([])
     _ => raise @lib.MatchFailure("tscript.ml:60")
@@ -409,7 +409,7 @@ pub fn get_context_vars(x98 : (@list.List[(String, @kernel.Thm)], @kernel.Term))
 pub fn clear_assumption(x105 : String) -> @tactics.Tactic raise {
   let name = x105
   @tactics.try_tac(@tactics.remove_then(name, fn(x107 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x107
+    let _ = x107
     @tactics.all_tac
   }))
 }
@@ -461,7 +461,7 @@ pub fn move_(x109 : @list.List[String]) -> ((@tactics.Goal) -> @tactics.Goalstat
       let _ as g_1 = x125
       let g_tm_1 = g_1.1
       let tac_1 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = if @basics.is_forall(g_tm_1) {
-        let (tm0, g_tm1) = @basics.dest_forall(g_tm_1)
+        let (tm0, _) = @basics.dest_forall(g_tm_1)
         let tm = @kernel.mk_var(name, @kernel.type_of(tm0))
         if (name == "_") {
           @tactics.gen_tac
@@ -472,7 +472,7 @@ pub fn move_(x109 : @list.List[String]) -> ((@tactics.Goal) -> @tactics.Goalstat
         if @basics.is_imp(g_tm_1) {
           if (name == "_") {
             @tactics.disch_then(fn(x126 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-              let th = x126
+              let _ = x126
               @tactics.all_tac
             })
           } else {
@@ -528,7 +528,7 @@ pub fn in_tac(x136 : @list.List[String], x137 : Bool, x138 : ((@list.List[(Strin
     (@tactics.all_tac, @tactics.all_tac)
   } else {
     let t149 = @tactics.disch_then(fn(x147 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-      let th = x147
+      let _ = x147
       @tactics.all_tac
     })
     let t146 = @tactics.undisch_tac(tmp_goal_sym)
@@ -556,7 +556,7 @@ pub fn match_subterm(x152 : @list.List[@kernel.Term], x153 : @kernel.Term, x154 
         raise Failure("Bad instantiation")
       }
     } catch {
-      x => {
+      _ => {
         try {
           match tm_1 {
             @kernel.Term::Abs(_, b_tm) => find(b_tm, (path + "b"))
@@ -571,7 +571,7 @@ pub fn match_subterm(x152 : @list.List[@kernel.Term], x153 : @kernel.Term, x154 
             _ => raise @lib.MatchFailure("tscript.ml:200")
           }
         } catch {
-          x_1 => raise Failure(("match_subterm: no match: " + @printer.string_of_term(pat)))
+          _ => raise Failure(("match_subterm: no match: " + @printer.string_of_term(pat)))
         }
       }
     }
@@ -802,7 +802,7 @@ pub fn new_rewrite(x190 : @list.List[Int64], x191 : @list.List[@kernel.Term], x1
       @equal.lhs(t197(x198))
     }
     let lhs_tm = match_fun(concl_th)
-    let (ii, flag, path) = find_term_inst(local_consts, lhs_tm, goal_subterm, goal_subterm_path)
+    let (ii, flag, _) = find_term_inst(local_consts, lhs_tm, goal_subterm, goal_subterm_path)
     if !flag {
       raise Failure((@printer.string_of_term(lhs_tm) + " does not match any subterm in the goal"))
     } else {
@@ -935,7 +935,7 @@ pub fn rewrite(x212 : @list.List[Int64], x213 : @list.List[@kernel.Term], x214 :
     match_subterm_in_context(@lib.hd(pat), goal_tm, g)
   }
   let goal_subterm = @basics.follow_path(goal_subterm_path, goal_tm)
-  let (matched_th, flag_1, path) = match_theorem(match_fun, th0, goal_subterm, goal_subterm_path)
+  let (matched_th, flag_1, _) = match_theorem(match_fun, th0, goal_subterm, goal_subterm_path)
   if !flag_1 {
     raise Failure("lhs does not match any term in the goal")
   } else {

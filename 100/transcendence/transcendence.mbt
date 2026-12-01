@@ -479,7 +479,7 @@ pub fn def(x92 : @kernel.Term, x93 : @kernel.Term) -> @tactics.Tactic raise {
 pub fn removelabeled(x95 : String) -> @tactics.Tactic raise {
   let l = x95
   @tactics.remove_then(l, fn(x97 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x97
+    let _ = x97
     @tactics.all_tac
   })
 }

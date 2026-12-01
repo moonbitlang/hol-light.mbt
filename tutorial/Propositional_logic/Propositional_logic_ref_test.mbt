@@ -2,7 +2,7 @@
 // (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
 
 ///|
-using @testkit {stm, sthm}
+using @testkit {stm}
 
 ///|
 test "Tutorial/Propositional_logic matches Tutorial/Propositional_logic.ml" {

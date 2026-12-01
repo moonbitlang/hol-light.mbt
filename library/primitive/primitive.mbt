@@ -169,7 +169,7 @@ fn step_2() -> Unit raise {
     ]),
   )
   let t21 = @tactics.disch_then(fn(
-    x20 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -639,7 +639,7 @@ fn step_5() -> Unit raise {
     ]),
   )
   let t73 = @tactics.disch_then(fn(
-    x72 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -2908,7 +2908,7 @@ fn step_9() -> Unit raise {
     @int.arith_rule(@term_syntax.parse_term("1 <= (p : Num) → !(0 == p)")),
   )
   let t322 = @tactics.disch_then(fn(
-    x321 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -5611,7 +5611,7 @@ fn step_14() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x607 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -11391,7 +11391,7 @@ fn step_31() -> Unit raise {
             @tactics.then_tac(
               @tactics.then_tac(
                 @tactics.disch_then(fn(
-                  x1236 : @kernel.Thm,
+                  _ : @kernel.Thm,
                 ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
                   (
                     @list.List[@kernel.Term],
@@ -13100,7 +13100,7 @@ fn step_43() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x1499 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -13487,7 +13487,7 @@ fn step_44() -> Unit raise {
   let t1553 = @simp.asm_rewrite_tac(@list.List([]))
   let t1552 = @class.asm_cases_tac(@term_syntax.parse_term("3 <= (k : Num)"))
   let t1551 = @tactics.pop_assum_list(fn(
-    x1550 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

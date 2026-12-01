@@ -98,7 +98,6 @@ test "Logic/fole matches Logic/fole.ml" {
   })
   log.attempt("COMPACT_LS_NORM", () => sthm(@fole.compact_ls_norm()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

@@ -23,7 +23,7 @@ test "Unity/aux_definitions matches Unity/aux_definitions.ml" {
   // BEGIN generated theorem list
   log.attempt("LIST_INDUCT", () => sthm(@aux_definitions.list_induct()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

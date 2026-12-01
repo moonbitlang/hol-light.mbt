@@ -512,7 +512,7 @@ pub fn dest_all2(x35 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Te
 pub fn is_interval(x36 : @kernel.Term) -> Bool raise {
   let set = x36
   try {
-    let (x, bod) = @kernel.dest_abs(set)
+    let (_, bod) = @kernel.dest_abs(set)
     if @basics.is_conj(bod) {
       let (l, r) = @basics.dest_conj(bod)
       (@lib.can((x37 : @kernel.Term) => @basics.dest_binop(@rqe_real.rlt(), x37), l) && @lib.can((x38 : @kernel.Term) => @basics.dest_binop(@rqe_real.rlt(), x38), r))
@@ -529,7 +529,7 @@ pub fn is_interval(x36 : @kernel.Term) -> Bool raise {
 pub fn is_point(x40 : @kernel.Term) -> Bool raise {
   let set = x40
   try {
-    let (x, bod) = @kernel.dest_abs(set)
+    let (_, bod) = @kernel.dest_abs(set)
     if @basics.is_eq(bod) {
       true
     } else {

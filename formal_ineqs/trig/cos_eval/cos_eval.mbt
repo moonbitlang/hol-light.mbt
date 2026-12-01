@@ -1516,7 +1516,7 @@ pub fn eval_high_0_pi(x473 : Int64, x474 : @kernel.Thm, x475 : @kernel.Term) -> 
   let x_0_pi = x474
   let x_tm = x475
   let pi2_th = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int64_to_int(pp))
-  let (flag, ge_pi2) = @arith_float.float_prove_ge_interval(x_tm)(pi2_th)
+  let (flag, _) = @arith_float.float_prove_ge_interval(x_tm)(pi2_th)
   if !flag {
     @cos_bounds_eval.float_cos_high_raw(pp)(x_tm)
   } else {
@@ -1547,7 +1547,7 @@ pub fn eval_low_0_pi(x476 : Int64, x477 : @kernel.Thm, x478 : @kernel.Term) -> @
   let x_0_pi = x477
   let x_tm = x478
   let pi2_th = @lib.array_get(@atn_eval.pi2_approx_array(), @lib.int64_to_int(pp))
-  let (flag, ge_pi2) = @arith_float.float_prove_ge_interval(x_tm)(pi2_th)
+  let (flag, _) = @arith_float.float_prove_ge_interval(x_tm)(pi2_th)
   if !flag {
     @cos_bounds_eval.float_cos_low_raw(pp)(x_tm)
   } else {
@@ -1618,7 +1618,7 @@ pub fn eval_high_pi_2pi(x489 : Int64, x490 : @kernel.Thm, x491 : @kernel.Term) -
   let x_pi_2pi = x490
   let x_tm = x491
   let (_, (pi32_lo, _)) = @lib.array_get(pi32_array(), @lib.int64_to_int(pp))
-  let (flag, le_pi32) = @arith_float.float_prove_le(x_tm, pi32_lo)
+  let (flag, _) = @arith_float.float_prove_le(x_tm, pi32_lo)
   if flag {
     let pi_th = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(pp))
     let bounds = @kernel.rand(@kernel.concl(pi_th))
@@ -1668,7 +1668,7 @@ pub fn eval_low_pi_2pi(x496 : Int64, x497 : @kernel.Thm, x498 : @kernel.Term) ->
   let x_pi_2pi = x497
   let x_tm = x498
   let (_, (pi32_lo, _)) = @lib.array_get(pi32_array(), @lib.int64_to_int(pp))
-  let (flag, le_pi32) = @arith_float.float_prove_le(x_tm, pi32_lo)
+  let (flag, _) = @arith_float.float_prove_le(x_tm, pi32_lo)
   if flag {
     let pi_th = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(pp))
     let bounds = @kernel.rand(@kernel.concl(pi_th))

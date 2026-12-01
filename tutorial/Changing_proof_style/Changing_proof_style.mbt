@@ -25,7 +25,7 @@ pub fn assume_(x3 : String, x4 : @kernel.Term) -> @tactics.Tactic raise {
 ///|
 /// `we're`
 pub fn[TA, TB] we_pre(x8 : TB, x9 : TA) -> TA raise {
-  let finished = x8
+  let _ = x8
   let tac = x9
   tac
 }

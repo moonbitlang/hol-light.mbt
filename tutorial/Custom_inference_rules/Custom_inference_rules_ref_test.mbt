@@ -2,7 +2,7 @@
 // (keep in sync; refresh with tools/ocaml_ref/refresh_ref.py).
 
 ///|
-using @testkit {stm, sthm}
+using @testkit {stm}
 
 ///|
 test "Tutorial/Custom_inference_rules matches Tutorial/Custom_inference_rules.ml" {

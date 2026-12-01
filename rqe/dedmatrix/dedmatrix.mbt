@@ -57,9 +57,9 @@ pub fn appendize(x4 : @kernel.Term, x5 : Int64) -> @kernel.Thm raise {
 pub fn remove_infinities_v1(x8 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x8
   let thm_p = @drule.match_mp(@work_thms.interpmat_trio())(thm)
-  let (pts, _, sgns) = @defs.dest_interpmat(@kernel.concl(thm_p))
+  let (pts, _, _) = @defs.dest_interpmat(@kernel.concl(thm_p))
   let p_thm = appendize(pts, (Int::to_int64(@lib.length(@basics.dest_list(pts))) - 2L))
-  let (pts_p, _, sgns_1) = @defs.dest_interpmat(@kernel.concl(thm_p))
+  let (_, _, sgns_1) = @defs.dest_interpmat(@kernel.concl(thm_p))
   let s_thm = appendize(sgns_1, (Int::to_int64(@lib.length(@basics.dest_list(sgns_1))) - 5L))
   let t9 = @simp.once_rewrite_rule(@list.List([p_thm, s_thm]))(thm_p)
   let thm_p_p = @drule.match_mp(@work_thms.interpmat_trio_tl())(t9)
@@ -196,7 +196,7 @@ fn step_4() -> Unit raise {
 ///|
 /// ADD_INFINITIES
 fn step_5() -> Unit raise {
-  let real_app = @term_syntax.parse_term("(APPEND : (List[Real], List[Real]) -> List[Real])")
+  let _ = @term_syntax.parse_term("(APPEND : (List[Real], List[Real]) -> List[Real])")
   let sign_app = @term_syntax.parse_term("(APPEND : (List[List[Sign]], List[List[Sign]]) -> List[List[Sign]])")
   let imat = @term_syntax.parse_term("interpmat")
   let pos = @term_syntax.parse_term("Pos")
@@ -389,7 +389,7 @@ fn step_6() -> Unit raise {
   let t34 = Ref::{ val: fn(x30 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
     let x = x30
     fn(x31 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
-      let y = x31
+      let _ = x31
       x
     }
   } }
@@ -452,10 +452,10 @@ pub fn dedmatrix(x39 : @list.List[@kernel.Term], x40 : @list.List[@kernel.Thm], 
       tcont().val = cont
       ()
     }
-    let start_time = {
+    let _ = {
       (@lib.cpu_time.val)()
     }
-    let (pts, pols, signll) = @defs.dest_interpmat(@kernel.concl(mat_thm))
+    let (_, _, _) = @defs.dest_interpmat(@kernel.concl(mat_thm))
     let mat_thm_p = @inferpsign.inferpsign(vars, sgns, mat_thm, div_thms)
     let mat_thm_p_p = @condense.condense(mat_thm_p)
     let (mat_thm_p_p_p, (v1, exthm1), (v2, exthm2)) = add_infinities_v1(vars)(pdiff_thm)(normal_thm)(mat_thm_p_p)

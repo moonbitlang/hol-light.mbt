@@ -1188,7 +1188,7 @@ fn step_36() -> Unit raise {
   let t557 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([neutral_sumset(), @sets.in_sing()])), @tactics.gen_tac), t553), t554), t555), t556), @tactics.all_tac])
   let t549 = @simp.simp_tac(@list.List([@iterate.iterate_clauses(), monoidal_sumset(), @iterate.finite_numseg()]))
   let t548 = @simp.simp_tac(@list.List([@iterate.numseg_clauses(), @calc_num.arith(), @int.arith_rule(@term_syntax.parse_term("1 <= SUC((k : Num))"))]))
-  let t547 = @tactics.pop_assum_list(fn(x546 : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t547 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     @tactics.all_tac
   })
   let t544 = @term_syntax.parse_term("(k : Num)")

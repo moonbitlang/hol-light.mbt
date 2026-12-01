@@ -365,7 +365,7 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
                 None => {
                   let t55 = ("." + (solvername + ".proof"))
                   match @minisat_parse.parseminisatproof(nr, (@dimacs_tools.tmp_name().val + t55), vc, rcv) {
-                    Some((cl, sk, scl, srl, cc)) => @minisat_resolve.unsatproveresolve(lfn, mcth, (cl, sk, srl))
+                    Some((cl, sk, _, srl, _)) => @minisat_resolve.unsatproveresolve(lfn, mcth, (cl, sk, srl))
                     None => @bool.undisch(@class.taut(@bool.mk_imp(stm, false_tm)))
                   }
                 }

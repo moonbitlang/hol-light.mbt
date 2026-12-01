@@ -959,7 +959,7 @@ fn step_11() -> Unit raise {
     @list.List([@grouptheory.isomorphic_group_sym()]),
   )
   let t122 = @tactics.disch_then(fn(
-    x121 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -1229,7 +1229,7 @@ fn step_13() -> Unit raise {
     @simp.rewrite_rule(@list.List([@arith.not_le()])),
   )
   let t147 = @tactics.disch_then(fn(
-    x146 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

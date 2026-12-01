@@ -32,7 +32,7 @@ test "Quaternions/qnormalizer matches Quaternions/qnormalizer.ml" {
     sthm(@qnormalizer.quat_mul_hx_mul_sym())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

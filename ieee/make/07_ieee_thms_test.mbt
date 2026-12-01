@@ -110,7 +110,7 @@ test "IEEE/ieee_thms matches IEEE/ieee_thms.ml" {
     sthm(@ieee_thms.ieee_round_near_rel_err())
   })
   // END generated theorem list
-  let tm = @term_syntax.parse_term
+  let _ = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

@@ -7,7 +7,7 @@ fn step_1() -> Unit raise {
     let slist = x1
     let tm = x2
     let (applic, noway) = @lib.partition(fn(x3 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> Bool raise {
-      let (i, (t, x)) = x3
+      let (_, (_, x)) = x3
       @basics.aconv(tm, x)
     }, slist)
     let sposs = @lib.map(fn(x4 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> ((@list.List[Int64], (@kernel.Term, @kernel.Term)), (@list.List[Int64], (@kernel.Term, @kernel.Term))) raise {
@@ -56,7 +56,7 @@ fn step_1() -> Unit raise {
       }
     } else {
       let tm_p_1 = (fn(x12 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> @kernel.Term raise {
-        let (n_1, (t_4, x_1)) = x12
+        let (_, (t_4, x_1)) = x12
         @basics.subst(@list.List([(t_4, x_1)]), tm)
       })(@lib.hd(acts))
       (tm_p_1, tlist)
@@ -123,7 +123,7 @@ pub fn subs_occs(x25 : @list.List[(@list.List[Int64], @kernel.Thm)], x26 : @kern
 ///|
 /// VAR_NOT_EQ_STRUCT_OF_VAR_CONV
 fn step_2() -> Unit raise {
-  var_not_eq_struct_of_var_conv_c.set(try {
+  var_not_eq_struct_of_var_conv_c.set({
     let name : (@kernel.Term) -> String raise = fn(x33 : @kernel.Term) -> String raise {
       (fn(x32 : (String, @kernel.HolType)) -> String raise {
         x32.0
@@ -349,9 +349,6 @@ fn step_2() -> Unit raise {
         }, th4))
       }
     }
-  } catch {
-    Failure(_) => raise Failure("VAR_NOT_EQ_STRUCT_OF_VAR_CONV")
-    e => raise e
   })
 }
 
@@ -402,7 +399,7 @@ fn[TC] occurrences_l(name : (@kernel.Term) -> String raise, x34 : @list.List[(St
         if @kernel.is_var(st_1) {
           @list.List([])
         } else {
-          let (f, args) = @lib.check(fn(x47 : (@kernel.Term, @list.List[@kernel.Term])) -> Bool raise {
+          let (_, args) = @lib.check(fn(x47 : (@kernel.Term, @list.List[@kernel.Term])) -> Bool raise {
             (fn(x45 : @kernel.Term) -> Bool raise {
               ((x44 : String) => @lib.can(fn(x43 : String) -> TC raise {
                 (fn(x41 : String) -> ((@list.List[(String, TC)]) -> TC raise) raise {
@@ -639,7 +636,7 @@ pub fn one_step_recty_eq_conv(x159 : @kernel.Thm, x160 : @list.List[@kernel.Thm]
     let conv = x172
     let t174 = @equal.thenc(inj_rew, conjs_conv(conv))
     @equal.orelsec(@equal.orelsec(@equal.orelsec(not_eq_conv, dist_rew), t174), fn(x175 : @kernel.Term) -> @kernel.Thm raise {
-      let tm = x175
+      let _ = x175
       raise Failure("ONE_STEP_RECTY_EQ_CONV")
     })
   }

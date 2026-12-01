@@ -44,7 +44,6 @@ test "Rqe/dedmatrix_thms matches Rqe/dedmatrix_thms.ml" {
   })
   log.attempt("NOPOINT_LEM", () => sthm(@dedmatrix_thms.nopoint_lem()))
   // END generated theorem list
-  let tm = @term_syntax.parse_term
   log.attempt("types", () => {
     @kernel.types().map(p => p.0 + "/" + p.1.to_string()).to_array().join(" ")
   })

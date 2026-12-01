@@ -47,7 +47,7 @@ pub fn prove(x : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
 ///|
 /// `prove_thm`
 pub fn prove_thm(x5 : String, x6 : @kernel.Term, x7 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> @kernel.Thm raise {
-  let (_ as s, g, t) = (x5, x6, x7)
+  let (_, g, t) = (x5, x6, x7)
   @tactics.prove(g, t)
 }
 
@@ -124,7 +124,7 @@ pub fn fun_eq_conv(x16 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x16
   let vars = @kernel.frees(tm)
   match @kernel.dest_type(@kernel.type_of(@equal.lhs(tm))) {
-    (op, More(ty1, tail=More(ty2, tail=Empty))) => {
+    (op, More(ty1, tail=More(_, tail=Empty))) => {
       if (op == "fun") {
         let varnm = if @kernel.is_vartype(ty1) {
           "x"
@@ -791,7 +791,7 @@ fn step_39() -> Unit raise {
     let slist = x47
     let tm = x48
     let (applic, noway) = @lib.partition(fn(x49 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> Bool raise {
-      let (i, (t, x)) = x49
+      let (_, (_, x)) = x49
       @basics.aconv(tm, x)
     }, slist)
     let sposs = @lib.map(fn(x50 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> ((@list.List[Int64], (@kernel.Term, @kernel.Term)), (@list.List[Int64], (@kernel.Term, @kernel.Term))) raise {
@@ -840,7 +840,7 @@ fn step_39() -> Unit raise {
       }
     } else {
       let tm_p_1 = (fn(x58 : (@list.List[Int64], (@kernel.Term, @kernel.Term))) -> @kernel.Term raise {
-        let (n_1, (t_4, x_1)) = x58
+        let (_, (t_4, x_1)) = x58
         @basics.subst(@list.List([(t_4, x_1)]), tm)
       })(@lib.hd(acts))
       (tm_p_1, tlist)
@@ -1087,7 +1087,7 @@ pub fn imp_canon(x102 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     imp_canon(@bool.conjunct1(th)).concat(t103)
   } else {
     if @basics.is_imp(w) {
-      let (ante, conc) = dest_neg_imp(w)
+      let (ante, _) = dest_neg_imp(w)
       if @basics.is_conj(ante) {
         let (a, b) = @basics.dest_conj(ante)
         let t104 = @kernel.assume_rule(b)
@@ -1263,8 +1263,8 @@ pub fn list_mk_exists(x122 : @list.List[@kernel.Term], x123 : @kernel.Thm) -> @k
 pub fn imp_conj(x126 : @kernel.Thm, x127 : @kernel.Thm) -> @kernel.Thm raise {
   let th1 = x126
   let th2 = x127
-  let (a1, c1) = @basics.dest_imp(@kernel.concl(th1))
-  let (a2, c2) = @basics.dest_imp(@kernel.concl(th2))
+  let (a1, _) = @basics.dest_imp(@kernel.concl(th1))
+  let (a2, _) = @basics.dest_imp(@kernel.concl(th2))
   let (a1_1, a2_1) = @bool.conj_pair(@kernel.assume_rule(@bool.mk_conj(a1, a2)))
   let t128 = @bool.mp(th2, a2_1)
   let t129 = @bool.conj(@bool.mp(th1, a1_1), t128)
@@ -1407,7 +1407,7 @@ pub fn conj_dischl(x152 : @list.List[@kernel.Term], x153 : @kernel.Thm) -> @kern
 /// `GSPEC`
 pub fn gspec(x155 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x155
-  let (wl, w) = @kernel.dest_thm(th)
+  let (_, w) = @kernel.dest_thm(th)
   if @basics.is_forall(w) {
     gspec(@bool.spec(@basics.genvar(@kernel.type_of(@basics.dest_forall(w).0)), th))
   } else {
@@ -1453,7 +1453,7 @@ fn step_46() -> Unit raise {
   let tb = @lib.hd(clist)
   let bt = @lib.hd(@lib.tl(clist))
   let t = @term_syntax.parse_term("true")
-  let f = @term_syntax.parse_term("false")
+  let _ = @term_syntax.parse_term("false")
   bool_eq_conv_c.set(fn(x170 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x170
     try {
@@ -1919,7 +1919,7 @@ fn step_51() -> Unit raise {
       canon(fl, th1).concat(t318)
     } else {
       if (@basics.is_imp(w) && !@basics.is_neg(w)) {
-        let (ante, conc) = dest_neg_imp(w)
+        let (ante, _) = dest_neg_imp(w)
         if @basics.is_conj(ante) {
           let (a, b) = @basics.dest_conj(ante)
           let t319 = @kernel.assume_rule(b)
@@ -1968,7 +1968,7 @@ fn step_51() -> Unit raise {
           }).concat(t326)
         } else {
           if @basics.is_forall(w) {
-            let (vs, body_1) = @basics.strip_forall(w)
+            let (vs, _) = @basics.strip_forall(w)
             let fvs = @basics.thm_frees(th_1)
             let vfn : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x327 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Term raise) raise {
               let l = x327
@@ -2048,7 +2048,7 @@ fn step_52() -> Unit raise {
     let t341 = dest_neg_imp(@kernel.concl(sth)).0
     let matchfn : (@kernel.Term) -> (@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]) raise = fn(x343 : @kernel.Term) -> (@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]) raise {
       (fn(x340 : (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])) -> (@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]) raise {
-        let (a, b, c) = x340
+        let (_, b, c) = x340
         (b, c)
       })(((x342 : @kernel.Term) => @drule.term_match(@list.List([]), t341, x342))(x343))
     }
@@ -2163,7 +2163,7 @@ pub fn prove_rep_fn_one_one(x371 : @kernel.Thm) -> @kernel.Thm raise {
       x372
     })(t373.0), t374)
     match @kernel.dest_type(@kernel.type_of(r)) {
-      (_, More(aty, tail=More(rty, tail=Empty))) => {
+      (_, More(aty, tail=More(_, tail=Empty))) => {
         let a_1 = mk_primed_var("a", aty)
         let a_p = @kernel.variant(@list.List([a_1]), a_1)
         let a_eq_a_p = @basics.mk_eq(a_1, a_p)
@@ -2199,7 +2199,7 @@ pub fn prove_rep_fn_onto(x378 : @kernel.Thm) -> @kernel.Thm raise {
           x379
         })(t380.0), t381)
         let (re, ar) = @kernel.dest_comb(@equal.lhs(eq))
-        let sr = (fn(x384 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+        let _ = (fn(x384 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
           (fn(x382 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
             @basics.mk_eq(x382.0, x382.1)
           })((fn(x383 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) raise {

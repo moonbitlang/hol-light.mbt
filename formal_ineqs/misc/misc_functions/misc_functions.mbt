@@ -78,7 +78,7 @@ pub fn[TA, TB] test_(x10 : Int64, x11 : (TB) -> TA raise, x12 : TB) -> ((TA, Dou
     } else {
       break
     }
-    let i = i13.val
+    let _ = i13.val
     let _ = f(arg)
     i13.val = (i13.val + 1L)
     ()

@@ -14417,7 +14417,7 @@ fn step_242() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       (fn(
-        x1379 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -16122,7 +16122,7 @@ fn step_275() -> Unit raise {
     @list.List([@equal.gsym(ring_geom_series_gen())]),
   )
   let t1516 = @tactics.disch_then(fn(
-    x1515 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -32757,8 +32757,8 @@ fn step_592() -> Unit raise {
       let tm_4 = x3076
       match tm_4 {
         @kernel.Term::Comb(
-          @kernel.Term::Comb(@kernel.Term::Const("IN", _), t),
-          @kernel.Term::Comb(@kernel.Term::Const("ring_carrier", _), r)
+          @kernel.Term::Comb(@kernel.Term::Const("IN", _), _),
+          @kernel.Term::Comb(@kernel.Term::Const("ring_carrier", _), _)
         ) => rule(tm_4)
         _ => raise Failure("RING_CARRIER_RULE")
       }
@@ -33179,7 +33179,7 @@ fn step_593() -> Unit raise {
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
         ) raise) raise {
-          let (asl, w) = x3084
+          let (_, w) = x3084
           if checker(w) {
             @tactics.all_tac
           } else {
@@ -35013,7 +35013,7 @@ pub fn ring_homomorphism_pow() -> @kernel.Thm {
 fn step_623() -> Unit raise {
   let t3274 = @simp.asm_simp_tac(@list.List([ring_mul_linv()]))
   let t3273 = @tactics.disch_then(fn(
-    x3272 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -37332,7 +37332,7 @@ fn step_666() -> Unit raise {
     @tactics.all_tac,
   ])
   let t3469 = @tactics.disch_then(fn(
-    x3468 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -41910,7 +41910,7 @@ fn step_743() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x3876 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -43902,7 +43902,7 @@ fn step_771() -> Unit raise {
     ),
   )
   let t4129 = @tactics.disch_then(fn(
-    x4128 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -44118,7 +44118,7 @@ fn step_771() -> Unit raise {
     t4111,
   ])
   let t4104 = @tactics.disch_then(fn(
-    x4103 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -56861,7 +56861,7 @@ fn step_872() -> Unit raise {
     ]),
   )
   let t5449 = @tactics.disch_then(fn(
-    x5448 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -57130,7 +57130,7 @@ fn step_872() -> Unit raise {
           ) -> @kernel.Thm raise,
         ) raise) raise {
           (fn(
-            x5416 : @kernel.Thm,
+            _ : @kernel.Thm,
           ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
             (
               @list.List[@kernel.Term],
@@ -57510,7 +57510,7 @@ fn step_873() -> Unit raise {
         ),
         pth_mul,
       ) => {
-        let htm = @kernel.rand(@kernel.concl(hth))
+        let _ = @kernel.rand(@kernel.concl(hth))
         fn mterm(x5482 : @kernel.Term) -> @kernel.Thm raise {
           let tm = x5482
           match tm {
@@ -58726,7 +58726,7 @@ fn step_875() -> Unit raise {
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
         ) raise) raise {
-          let (asl, w) = x5658
+          let (_, w) = x5658
           let th = ring_rule(w)
           let t5661 = @tactics.then_tac(
             fn(
@@ -74803,7 +74803,7 @@ fn step_1025() -> Unit raise {
   let t7383 = @simp.rewrite_tac(@list.List([ring_localequiv()]))
   let t7382 = @tactics.repeat_tac(@tactics.strip_tac)
   let t7381 = @tactics.disch_then(fn(
-    x7380 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -75090,7 +75090,7 @@ fn step_1025() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       (fn(
-        x7346 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -78663,7 +78663,7 @@ fn step_1045() -> Unit raise {
     @list.List([@term_syntax.parse_term("(a1 : A)"), t7805]),
   )
   let t7804 = @tactics.disch_then(fn(
-    x7803 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -94653,7 +94653,7 @@ fn step_1163() -> Unit raise {
   let t9308 = @tactics.undisch_then(
     @term_syntax.parse_term("IN((c : A), ring_carrier((r : Ring[A])))"),
     fn(
-      x9307 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -95691,7 +95691,7 @@ fn step_1163() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x9190 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -97229,7 +97229,7 @@ fn step_1167() -> Unit raise {
   let t9500 = @tactics.match_mp_tac(first_ring_isomorphism_theorem_gen())
   let t9499 = @tactics.match_mp_tac(isomorphic_ring_integral_domainness())
   let t9498 = @tactics.disch_then(fn(
-    x9497 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -97526,7 +97526,7 @@ fn step_1169() -> Unit raise {
   let t9531 = @tactics.match_mp_tac(first_ring_isomorphism_theorem_gen())
   let t9530 = @tactics.match_mp_tac(isomorphic_ring_fieldness())
   let t9529 = @tactics.disch_then(fn(
-    x9528 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -98007,7 +98007,7 @@ fn step_1172() -> Unit raise {
     })(t9600(x9601))
   })
   let t9596 = @tactics.disch_then(fn(
-    x9595 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -102381,7 +102381,7 @@ fn step_1209() -> Unit raise {
   let t10039 = @term_syntax.parse_term("(k : Num)")
   let t10040 = @tactics.spec_tac(@term_syntax.parse_term("(n : Num)"), t10039)
   let t10038 = @tactics.undisch_then(@term_syntax.parse_term("!((n : Num) == 0)"), fn(
-    x10037 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -102642,7 +102642,7 @@ fn step_1210() -> Unit raise {
   )
   let t10062 = @tactics.match_mp_tac(ring_unit_mul())
   let t10061 = @tactics.disch_then(fn(
-    x10060 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -104070,7 +104070,7 @@ fn step_1218() -> Unit raise {
                               ) -> @kernel.Thm raise,
                             ) raise) raise {
                               (fn(
-                                x10351 : @kernel.Thm,
+                                _ : @kernel.Thm,
                               ) -> ((
                                 (
                                   @list.List[(String, @kernel.Thm)],
@@ -104518,7 +104518,7 @@ fn step_1218() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x10297 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -106446,7 +106446,7 @@ fn step_1219() -> Unit raise {
     })(((x10457 : @kernel.Thm) => @bool.spec(t10456, x10457))(x10458))
   })
   let t10452 = @tactics.disch_then(fn(
-    x10451 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -106758,7 +106758,7 @@ fn step_1219() -> Unit raise {
     @tactics.x_choose_then(@term_syntax.parse_term("(p : (Num) -> A)"))(t10433),
   )
   let t10426 = @tactics.disch_then(fn(
-    x10425 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -109068,7 +109068,7 @@ fn step_1224() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x10690 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -109465,7 +109465,7 @@ fn step_1224() -> Unit raise {
     )
   })
   let t10651 = @tactics.disch_then(fn(
-    x10650 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -109592,7 +109592,7 @@ fn step_1224() -> Unit raise {
     @list.List([@term_syntax.parse_term("(n_c : Num)"), t10641]),
   )
   let t10640 = @tactics.disch_then(fn(
-    x10639 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -109719,7 +109719,7 @@ fn step_1224() -> Unit raise {
     @list.List([@term_syntax.parse_term("(n_b : Num)"), t10630]),
   )
   let t10629 = @tactics.disch_then(fn(
-    x10628 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -117427,7 +117427,7 @@ fn step_1239() -> Unit raise {
   })
   let t11551 = @tactics.x_gen_tac(@term_syntax.parse_term("(c : A)"))
   let t11550 = @tactics.disch_then(fn(
-    x11549 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -117841,7 +117841,7 @@ fn step_1240() -> Unit raise {
         ) -> @kernel.Thm raise,
       ) raise) raise {
         (fn(
-          x11673 : @kernel.Thm,
+          _ : @kernel.Thm,
         ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
           (
             @list.List[@kernel.Term],
@@ -119024,7 +119024,7 @@ fn step_1242() -> Unit raise {
     @list.List([@class.not_forall_thm(), @class.not_imp()]),
   )
   let t11686 = @tactics.disch_then(fn(
-    x11685 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -126074,7 +126074,7 @@ fn step_1262() -> Unit raise {
   let t12457 = @simp.rewrite_tac(@list.List([@theorems.imp_imp()]))
   let t12456 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : (Num) -> A)"))
   let t12455 = @tactics.disch_then(fn(
-    x12454 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -140335,7 +140335,7 @@ fn step_1369() -> Unit raise {
   let t13923 = @simp.rewrite_tac(@list.List([@sets.in_diff()]))
   let t13922 = @simp.expand_tac("s")
   let t13921 = @tactics.disch_then(fn(
-    x13920 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -140455,7 +140455,7 @@ fn step_1369() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x13905 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -154105,7 +154105,7 @@ fn step_1567() -> Unit raise {
     ),
   )
   let t15187 = @tactics.disch_then(fn(
-    x15186 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -154869,7 +154869,7 @@ fn step_1576() -> Unit raise {
     })(((x15274 : @kernel.Thm) => @bool.specl(t15273, x15274))(x15275))
   })
   let t15268 = @tactics.disch_then(fn(
-    x15267 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -155327,7 +155327,7 @@ fn step_1582() -> Unit raise {
   let t15313 = @tactics.repeat_tac(@tactics.gen_tac)
   let t15312 = @tactics.repeat_tac(
     @tactics.disch_then(fn(
-      x15311 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -155450,7 +155450,7 @@ fn step_1583() -> Unit raise {
     @simp.rewrite_rule(@list.List([monomial_vars_mul(), @sets.finite_union()])),
   )
   let t15346 = @tactics.disch_then(fn(
-    x15345 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -156135,7 +156135,7 @@ fn step_1586() -> Unit raise {
     ),
   )
   let t15387 = @tactics.disch_then(fn(
-    x15386 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -157738,7 +157738,7 @@ fn step_1603() -> Unit raise {
     })(t15586(x15587))
   })
   let t15582 = @tactics.disch_then(fn(
-    x15581 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -165615,7 +165615,7 @@ fn step_1702() -> Unit raise {
     ]),
   )
   let t16271 = @tactics.disch_then(fn(
-    x16270 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -172036,7 +172036,7 @@ fn step_1724() -> Unit raise {
     ),
   )
   let t17248 = @tactics.disch_then(fn(
-    x17247 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -172923,7 +172923,7 @@ fn step_1724() -> Unit raise {
   let t17163 = @term_syntax.parse_term("0")
   let t17164 = @tactics.trans_tac(@theorems.eq_trans())(t17163)
   let t17162 = @tactics.disch_then(fn(
-    x17161 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -175363,7 +175363,7 @@ fn step_1728() -> Unit raise {
     ]),
   )
   let t17586 = @tactics.pop_assum_list(fn(
-    x17585 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -175607,7 +175607,7 @@ fn step_1728() -> Unit raise {
   )
   let t17533 = @tactics.repeat_tac(@class.cond_cases_tac)
   let t17532 = @tactics.disch_then(fn(
-    x17531 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -175640,7 +175640,7 @@ fn step_1728() -> Unit raise {
   let t17527 = @tactics.match_mp_tac(ring_sum_eq_0())
   let t17526 = @simp.rewrite_tac(@list.List([powser_ring_v1(), poly_mul()]))
   let t17525 = @tactics.disch_then(fn(
-    x17524 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -175868,7 +175868,7 @@ fn step_1728() -> Unit raise {
     ),
   )
   let t17474 = @tactics.disch_then(fn(
-    x17473 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -192501,7 +192501,7 @@ fn step_1811() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       (fn(
-        x18967 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -202452,7 +202452,7 @@ fn step_1904() -> Unit raise {
     )
   })
   let t20195 = @tactics.disch_then(fn(
-    x20194 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -214848,7 +214848,7 @@ fn step_1995() -> Unit raise {
     @list.List([@class.not_imp(), @theorems.and_forall_thm()]),
   )
   let t21401 = @tactics.disch_then(fn(
-    x21400 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -215036,7 +215036,7 @@ fn step_1995() -> Unit raise {
     @list.List([ring_carrier_powser_ring(), @bool.conjunct2(powser_ring_v1())]),
   )
   let t21379 = @tactics.disch_then(fn(
-    x21378 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -231544,7 +231544,7 @@ fn step_2035() -> Unit raise {
       ) -> @kernel.Thm raise,
     ) raise) raise {
       (fn(
-        x23114 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -233792,7 +233792,7 @@ fn step_2037() -> Unit raise {
   )
   let t23366 = @simp.asm_simp_tac(@list.List([powser_mul_var()]))
   let t23365 = @tactics.disch_then(fn(
-    x23364 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -237990,7 +237990,7 @@ fn step_2083() -> Unit raise {
     })(((x23732 : @kernel.Thm) => @bool.specl(t23731, x23732))(x23733))
   })
   let t23726 = @tactics.disch_then(fn(
-    x23725 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -243783,7 +243783,7 @@ fn step_2118() -> Unit raise {
   let t24216 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : ((Unit) -> Num) -> A)"))
   let t24215 = @tactics.repeat_tac(
     @tactics.disch_then(fn(
-      x24214 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -247011,7 +247011,7 @@ fn step_2121() -> Unit raise {
   let t24553 = @tactics.disch_then(
     @tactics.conjuncts_then2(
       fn(
-        x24551 : @kernel.Thm,
+        _ : @kernel.Thm,
       ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
         (
           @list.List[@kernel.Term],
@@ -247035,7 +247035,7 @@ fn step_2121() -> Unit raise {
       },
       @tactics.conjuncts_then2(
         fn(
-          x24552 : @kernel.Thm,
+          _ : @kernel.Thm,
         ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
           (
             @list.List[@kernel.Term],
@@ -253849,7 +253849,7 @@ fn step_2124() -> Unit raise {
   let t25257 = @tactics.undisch_then(
     @term_syntax.parse_term("ring_fractionate((r : Ring[A]), {(a : A) | ring_regular(r, a)}) == (frc : (A, (A, A)) -> Bool)"),
     fn(
-      x25255 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],
@@ -270565,7 +270565,7 @@ fn step_2153() -> Unit raise {
       }
       @kernel.Term::Comb(
         @kernel.Term::Comb(@kernel.Term::Const("IN", _), t_6),
-        @kernel.Term::Comb(@kernel.Term::Const("ring_carrier", _), r)
+        @kernel.Term::Comb(@kernel.Term::Const("ring_carrier", _), _)
       ) => @list.List([@kernel.type_of(t_6)])
       _ => @list.List([])
     }
@@ -271252,7 +271252,7 @@ fn step_2154() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise) raise {
-      let (asl_1, w_1) = x27104
+      let (_, w_1) = x27104
       let ctms = @lib.sort(
         fn(x27106 : @kernel.Term, x27107 : @kernel.Term) -> Bool raise {
           @basics.free_in(x27106, x27107)
@@ -271855,7 +271855,7 @@ fn step_2154() -> Unit raise {
                   @list.List[@kernel.Thm],
                 ) -> @kernel.Thm raise,
               ) raise) raise {
-                let (asl_2, w_2) = x27154
+                let (_, w_2) = x27154
                 let th = integral_domain_rule(w_2)
                 let t27156 = @tactics.match_mp_tac(th)
                 @tactics.orelse_tac(@tactics.match_accept_tac(th), t27156)

@@ -9,16 +9,16 @@ pub fn pdivides_v1(x1 : @list.List[@kernel.Term], x2 : @list.List[@kernel.Thm], 
   let q = x4
   let t5 = @poly_ext.head(vars, q)
   let s_thm = @signs.findsign(vars)(sgns)(t5)
-  let (op, l1, r1) = @rqe_lib.get_binop(@kernel.concl(s_thm))
+  let (op, _, _) = @rqe_lib.get_binop(@kernel.concl(s_thm))
   if (op == @rqe_real.req()) {
     raise Failure("PDIVIDES : head coefficient is zero")
   } else {
     let div_thm = @poly_ext.pdivide(vars)(p)(q)
     let (asx, pqr) = @kernel.dest_eq(@kernel.concl(div_thm))
     let (pq, r) = @rqe_real.dest_plus(pqr)
-    let (p_p, q_p) = @rqe_real.dest_mult(pq)
-    let (ak, s) = @rqe_real.dest_mult(asx)
-    let (a, k) = @rqe_real.dest_pow(ak)
+    let (_, _) = @rqe_real.dest_mult(pq)
+    let (ak, _) = @rqe_real.dest_mult(asx)
+    let (_, k) = @rqe_real.dest_pow(ak)
     let k_p = @nums.dest_small_numeral(k)
     if ((op == @rqe_real.rgt()) || @rqe_lib.even(k_p)) {
       (r, div_thm)

@@ -7456,7 +7456,7 @@ fn step_149() -> Unit raise {
   let t625 = @tactics.spec_tac(@term_syntax.parse_term("(k : Num)"), t624)
   let t623 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_of_num_pow())]))
   let t622 = @tactics.pop_assum(fn(
-    x621 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -9457,7 +9457,7 @@ fn step_163() -> Unit raise {
   let t820 = @term_syntax.parse_term("(n : Num)")
   let t821 = @tactics.spec_tac(@term_syntax.parse_term("(n : Num)"), t820)
   let t819 = @tactics.pop_assum_list(fn(
-    x818 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -12912,7 +12912,7 @@ fn step_188() -> Unit raise {
   let t1263 = @tactics.x_gen_tac(@term_syntax.parse_term("(j : Num)"))
   let t1262 = @tactics.match_mp_tac(@iterate.nsum_eq())
   let t1261 = @tactics.disch_then(fn(
-    x1260 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -13994,7 +13994,7 @@ pub fn index_trivial_bound() -> @kernel.Thm {
 /// INDEX_DECOMPOSITION
 fn step_197() -> Unit raise {
   let t1373 = @tactics.pop_assum_list(fn(
-    x1372 : @list.List[@kernel.Thm],
+    _ : @list.List[@kernel.Thm],
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -21694,7 +21694,7 @@ fn step_278() -> Unit raise {
     ),
   )
   let t2185 = @tactics.disch_then(fn(
-    x2184 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],

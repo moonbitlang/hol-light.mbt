@@ -446,7 +446,7 @@ pub fn bernpoly_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_16() -> Unit raise {
   let t147 = @simp.rewrite_tac(@list.List([sum_of_powers()]))
   let pth = @tactics.prove(@term_syntax.parse_term("sum(op_dot_dot(0, (n : Num)), (k : Num) => pow(real_of_num(k), (m : Num))) == ((p : (Real) -> Real) => (p(real_of_num(n) + real_of_num(1)) - p(real_of_num(0))) / (real_of_num(m) + real_of_num(1)))((x : Real) => bernpoly(SUC(m), x))"), t147)
-  let conv_0 : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(pth)
+  let _ : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(pth)
   let t149 = @equal.top_depth_conv(@equal.beta_conv)
   let t148 = @equal.rand_conv(@equal.abs_conv(@equal.thenc(@equal.land_conv(@calc_num.num_suc_conv), bernpoly_conv)))
   sop_conv_c.set(@equal.thenc(@equal.thenc(@equal.thenc(@simp.rewr_conv(pth), t148), t149), @calc_rat.real_poly_conv))

@@ -1,2 +1,2 @@
 ///|
-using @testkit {stm, sthm}
+using @testkit {sthm}

@@ -1597,7 +1597,7 @@ pub fn find_pwp(x : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) rais
 ///|
 /// VC_SEQ_TAC
 fn step_91() -> Unit raise {
-  let is_seq : (@kernel.Term) -> Bool raise = fn(x335 : @kernel.Term) -> Bool raise {
+  let _ : (@kernel.Term) -> Bool raise = fn(x335 : @kernel.Term) -> Bool raise {
     ((x334 : @kernel.Term) => @basics.is_binary("Seq", x334))(x335)
   }
   let strip_seq : (@kernel.Term) -> @list.List[@kernel.Term] raise = (x337 : @kernel.Term) => @lib.striplist((x336 : @kernel.Term) => @basics.dest_binary("Seq", x336), x337)
@@ -1644,7 +1644,7 @@ fn step_91() -> Unit raise {
     let (asl, w_1) = x349
     let (cptm, q) = @kernel.dest_comb(w_1)
     let (cpt, ptm_1) = @kernel.dest_comb(cptm)
-    let (ctm, p) = @kernel.dest_comb(cpt)
+    let (_, _) = @kernel.dest_comb(cpt)
     let ptms = strip_seq(ptm_1)
     let seq = @kernel.rator(@kernel.rator(ptm_1))
     try {

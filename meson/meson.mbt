@@ -287,13 +287,6 @@ pub extend FolGoal with @lib.OCompare::{ocompare}
 pub extend FolGoal with @lib.OHash::{ohash_visit}
 
 ///|
-fn ocaml_rank_FolGoal(x : FolGoal) -> Int {
-  match x {
-    Subgoal(_, _, _, _, _) => 1000000
-  }
-}
-
-///|
 pub impl @lib.OCompare for FolGoal with fn ocompare(self, other) {
   match (self, other) {
     (Subgoal(a0, a1, a2, a3, a4), Subgoal(b0, b1, b2, b3, b4)) => {
@@ -315,7 +308,6 @@ pub impl @lib.OCompare for FolGoal with fn ocompare(self, other) {
       }
       @lib.compare(a4, b4)
     }
-    _ => ocaml_rank_FolGoal(self).compare(ocaml_rank_FolGoal(other))
   }
 }
 
@@ -881,7 +873,7 @@ pub fn istriv(
         Failure("find") => false
         e => raise e
       })
-    FolTerm::Fnapp(f, args) =>
+    FolTerm::Fnapp(_, args) =>
       @lib.exists((x57 : FolTerm) => istriv(env, x, x57), args) &&
       @lib.raise_error(Failure("cyclic"))
   }
@@ -1024,7 +1016,7 @@ pub fn[
   let f = x75
   let memory = Ref::{ val: @list.List([]), }
   fn(x77 : (TB, (TC, TD, TE))) -> TA raise {
-    let (gg, (insts, offset, size)) as input = x77
+    let (_, (insts, _, size)) as input = x77
     if @lib.exists(
         fn(x78 : (TB, (TC, TD, TE))) -> Bool raise {
           let (_, (insts_p, _, size_p)) = x78
@@ -1240,7 +1232,7 @@ pub fn[TA, TB, TC, TD, TE] meson_single_expand(
   let loffset = x99
   let rule = x100
   let ((g, ancestors), (insts, offset, size)) = x101
-  let ((hyps, conc), tag) = rule
+  let ((hyps, conc), _) = rule
   let allins = @lib.rev_itlist2(
     (x102 : FolTerm, x103 : FolTerm, x104 : @list.List[(FolTerm, Int64)]) => {
       fol_unify(loffset, x102, x103, x104)
@@ -2652,7 +2644,7 @@ fn step_16() -> Unit raise {
   ) -> @kernel.Thm raise {
     let insts = x211
     match x212 {
-      FolGoal::Subgoal(g, gs, (n, th), offset, locin) => {
+      FolGoal::Subgoal(g, gs, (n, th), _, locin) => {
         let newins = @lib.itlist(
           fn(
             x213 : (FolTerm, Int64),
@@ -2851,7 +2843,7 @@ fn step_17() -> Unit raise {
     let pflag = x237
     fn(x238 : (@kernel.Term, Int64)) -> @kernel.Thm raise {
       let (tm_2, len) = x238
-      let (atys, rty) = @lib.splitlist(
+      let (atys, _) = @lib.splitlist(
         fn(x239 : @kernel.HolType) -> (@kernel.HolType, @kernel.HolType) raise {
           let ty = x239
           let (op, l_4) = @kernel.dest_type(ty)
@@ -3033,7 +3025,7 @@ fn step_18() -> Unit raise {
     x269 : @kernel.Term,
     x270 : @list.List[@kernel.Term],
   ) => subterms_irrefl_l(x268, x269, x270)
-  let subterms_refl = (
+  let _ = (
     x273 : @list.List[@kernel.Term],
     x274 : @kernel.Term,
     x275 : @list.List[@kernel.Term],
@@ -3399,7 +3391,7 @@ fn subterms_irrefl_l(
   if @kernel.is_var(tm) || @kernel.is_const(tm) {
     acc
   } else {
-    let (fn_, args) = @basics.strip_comb(tm)
+    let (_, args) = @basics.strip_comb(tm)
     @lib.itlist(
       (x271 : @kernel.Term, x272 : @list.List[@kernel.Term]) => {
         subterms_refl(lconsts, x271, x272)
@@ -3433,7 +3425,7 @@ fn subterms_refl_l(
   } else if @kernel.is_const(tm_1) {
     @lib.insert(tm_1, acc_1)
   } else {
-    let (fn__1, args_1) = @basics.strip_comb(tm_1)
+    let (_, args_1) = @basics.strip_comb(tm_1)
     @lib.itlist(
       (x276 : @kernel.Term, x277 : @list.List[@kernel.Term]) => {
         subterms_refl(lconsts_1, x276, x277)
@@ -3638,7 +3630,7 @@ fn step_19() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise {
-      let (asl, w) as gl = x385
+      let (asl, _) as gl = x385
       let mconsts_2 = @lib.itlist(
         fn(
           x391 : (String, @kernel.Thm),
@@ -4854,7 +4846,7 @@ pub fn gen_meson_tac(
                                     @list.List[@kernel.Thm],
                                   ) -> @kernel.Thm raise,
                                 ) raise) raise {
-                                  let (asl, w) = x453
+                                  let (_, w) = x453
                                   @tactics.map_every(
                                     fn(
                                       x455 : @kernel.Term,
@@ -4961,7 +4953,7 @@ pub fn meson_tac(x487 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
   let t490 = asm_meson_tac(ths)
   @tactics.then_tac(
     @tactics.pop_assum_list(fn(
-      x489 : @list.List[@kernel.Thm],
+      _ : @list.List[@kernel.Thm],
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],

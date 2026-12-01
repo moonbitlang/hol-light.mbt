@@ -8605,7 +8605,7 @@ fn step_123() -> Unit raise {
   })
   let t824 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t823 = @tactics.disch_then(fn(
-    x822 : @kernel.Thm,
+    _ : @kernel.Thm,
   ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
     (
       @list.List[@kernel.Term],
@@ -14065,7 +14065,7 @@ fn step_137() -> Unit raise {
     ) -> @kernel.Thm raise,
   ) raise) raise {
     (fn(
-      x1480 : @kernel.Thm,
+      _ : @kernel.Thm,
     ) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
       (
         @list.List[@kernel.Term],

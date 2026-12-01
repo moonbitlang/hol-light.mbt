@@ -206,7 +206,7 @@ fn step_10() -> Unit raise {
   let t48 = @tactics.repeat_tac(@tactics.strip_tac)
   let t47 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(SUC((a : Num)) == SUC((b : Num))) == (a == b)"))]))
   let t46 = @tactics.pop_assum(fn(x44 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    let th = x44
+    let _ = x44
     @tactics.all_tac
   })
   let t43 = @simp.simp_tac(@list.List([@lists.length_eq_nil(), @theorems.eq_sym_eq(), @lists.length(), @int.arith_rule(@term_syntax.parse_term("!(0 == SUC((a : Num)))"))]))
