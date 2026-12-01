@@ -1,6 +1,10 @@
 // Examples/cooper.ml: the load steps are generated (cooper.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

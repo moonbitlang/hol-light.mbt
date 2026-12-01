@@ -2,7 +2,7 @@
 
 ///|
 /// trivia.ml:16
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   @printer.parse_as_infix("o", (26L, "right"))
 }
 
@@ -362,7 +362,7 @@ fn step_16() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s29 = @tactics.match_accept_tac(x28)
     fn(
       x30 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -419,7 +419,7 @@ fn step_17() -> Unit raise {
     @simp.gen_rewrite_tac(
       fn(
         x33 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x33
       },
       @list.List([@class.taut(@term_syntax.parse_term("((p : Bool) == (q : Bool)) == (!p == !q)"))]),
@@ -471,7 +471,7 @@ pub fn eta_one() -> @kernel.Thm {
 
 ///|
 /// trivia.ml:104
-fn step_19() -> Unit raise {
+fn step_19() -> Unit {
   @class.inductive_type_store().val = @class.inductive_type_store().val.prepend(
     ("1", (1L, one_induct(), one_recursion())),
   )

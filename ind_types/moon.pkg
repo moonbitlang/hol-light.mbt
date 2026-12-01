@@ -2,13 +2,9 @@ import {
   "bobzhang/hol_light/term_syntax",
   "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/num",
   "bobzhang/hol_light/basics",
   "bobzhang/hol_light/nets",
-  "bobzhang/hol_light/printer",
-  "bobzhang/hol_light/preterm",
   "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/pp",
   "bobzhang/hol_light/equal",
   "bobzhang/hol_light/bool",
   "bobzhang/hol_light/drule",
@@ -21,21 +17,11 @@ import {
   "bobzhang/hol_light/trivia",
   "bobzhang/hol_light/canon",
   "bobzhang/hol_light/meson",
-  "bobzhang/hol_light/firstorder",
-  "bobzhang/hol_light/omap",
-  "bobzhang/hol_light/oset",
-  "bobzhang/hol_light/metis",
-  "bobzhang/hol_light/thecops",
-  "bobzhang/hol_light/quot",
-  "bobzhang/hol_light/impconv",
   "bobzhang/hol_light/pair",
-  "bobzhang/hol_light/compute",
   "bobzhang/hol_light/nums",
   "bobzhang/hol_light/recursion",
   "bobzhang/hol_light/arith",
-  "bobzhang/hol_light/wf",
   "bobzhang/hol_light/calc_num",
-  "bobzhang/hol_light/normalizer",
   "bobzhang/hol_light/grobner",
   "moonbitlang/core/list",
 }
@@ -44,6 +30,6 @@ import {
   "bobzhang/hol_light/testkit",
 } for "test"
 
-warnings = "-unused_value-unused_trait_bound-unused_package-unused_error_type-unreachable_code-unused_try-fragile_catch_all-text_segment_excceed-unresolved_type_variable-missing_pattern_field-unused_rest_mark"
+warnings = "-unused_value-unused_trait_bound-unused_error_type"
 
 formatter(ignore: [ "ind_types.mbt" ])

@@ -1,6 +1,10 @@
 // define.ml: the load steps are generated (define.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @cart {}
+
+///|
 fn init {
   @theory.begin_theory("define")
   load_steps() catch {

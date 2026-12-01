@@ -1,6 +1,10 @@
 // impconv.ml: the load steps are generated (impconv.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @quot {}
+
+///|
 fn init {
   @theory.begin_theory("impconv")
   load_steps() catch {

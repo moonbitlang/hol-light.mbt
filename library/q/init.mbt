@@ -1,6 +1,10 @@
 // Library/q.ml: the load steps are generated (q.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

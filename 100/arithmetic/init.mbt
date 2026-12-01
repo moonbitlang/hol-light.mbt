@@ -1,6 +1,10 @@
 // 100/arithmetic.ml: the load steps are generated (arithmetic.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

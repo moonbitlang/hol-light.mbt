@@ -1,6 +1,10 @@
 // realax.ml: the load steps are generated (realax.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @lists {}
+
+///|
 fn init {
   @theory.begin_theory("realax")
   load_steps() catch {

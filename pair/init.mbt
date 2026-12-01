@@ -1,6 +1,10 @@
 // pair.ml: the load steps are generated (pair.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @impconv {}
+
+///|
 fn init {
   @theory.begin_theory("pair")
   load_steps() catch {

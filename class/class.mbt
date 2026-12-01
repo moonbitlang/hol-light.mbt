@@ -1550,7 +1550,7 @@ fn step_28() -> Unit raise {
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
     ) raise {
-      let (asl, w) as gl = x120
+      let (_, w) as gl = x120
       if w == f_tm {
         @tactics.all_tac(gl)
       } else if @basics.is_neg(w) {

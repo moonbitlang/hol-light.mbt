@@ -1,6 +1,10 @@
 // Tutorial/Wellfounded_induction.ml: the load steps are generated (Wellfounded_induction.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

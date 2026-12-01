@@ -1,6 +1,10 @@
 // Tutorial/Changing_proof_style.ml: the load steps are generated (Changing_proof_style.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

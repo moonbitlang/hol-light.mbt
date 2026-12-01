@@ -3,13 +3,11 @@ import {
   "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/lib",
   "bobzhang/hol_light/basics",
-  "bobzhang/hol_light/printer",
   "bobzhang/hol_light/theory",
   "bobzhang/hol_light/equal",
   "bobzhang/hol_light/bool",
   "bobzhang/hol_light/drule",
   "bobzhang/hol_light/tactics",
-  "bobzhang/hol_light/itab",
   "bobzhang/hol_light/simp",
   "bobzhang/hol_light/theorems",
   "bobzhang/hol_light/ind_defs",
@@ -20,9 +18,8 @@ import {
 
 import {
   "bobzhang/hol_light/testkit",
-  "bobzhang/hol_light/pp",
 } for "test"
 
-warnings = "-unused_value-unused_trait_bound-unused_package-unused_error_type-unreachable_code-unused_try-fragile_catch_all-text_segment_excceed-unresolved_type_variable-missing_pattern_field-unused_rest_mark"
+warnings = "-unused_value-unused_trait_bound-unused_error_type"
 
 formatter(ignore: [ "canon.mbt" ])
