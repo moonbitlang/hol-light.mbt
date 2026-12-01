@@ -1,6 +1,10 @@
 // Library/floor.ml: the load steps are generated (floor.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

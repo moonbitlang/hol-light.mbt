@@ -1,6 +1,10 @@
 // Tutorial/Custom_inference_rules.ml: the load steps are generated (Custom_inference_rules.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

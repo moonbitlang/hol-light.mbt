@@ -1,6 +1,10 @@
 // Tutorial/Abstractions_and_quantifiers.ml: the load steps are generated (Abstractions_and_quantifiers.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

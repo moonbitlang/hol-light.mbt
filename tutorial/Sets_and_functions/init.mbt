@@ -1,6 +1,10 @@
 // Tutorial/Sets_and_functions.ml: the load steps are generated (Sets_and_functions.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

@@ -1,6 +1,10 @@
 // Tutorial/Tactics_and_tacticals.ml: the load steps are generated (Tactics_and_tacticals.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

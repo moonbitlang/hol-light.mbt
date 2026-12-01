@@ -1,6 +1,10 @@
 // 100/ramsey.ml: the load steps are generated (ramsey.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

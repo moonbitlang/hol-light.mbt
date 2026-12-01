@@ -1,6 +1,10 @@
 // 100/birthday.ml: the load steps are generated (birthday.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|

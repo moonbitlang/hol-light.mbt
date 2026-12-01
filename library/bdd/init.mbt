@@ -1,6 +1,10 @@
 // Library/bdd.ml: the load steps are generated (bdd.mbt).
 
 ///|
+// Keep this package dependency for theory initialization.
+using @define {}
+
+///|
 let loaded : Ref[Bool] = Ref::{ val: false, }
 
 ///|
