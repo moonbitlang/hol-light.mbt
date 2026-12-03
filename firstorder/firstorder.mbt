@@ -16,19 +16,6 @@ pub fn copverb() -> Ref[Bool] {
 }
 
 ///|
-/// `%>`
-pub fn[TA, TB, TC] op_percent_gt(
-  x1 : (TC) -> TB raise,
-  x2 : (TB) -> TA raise,
-  x3 : TC,
-) -> TA raise {
-  let f = x1
-  let g = x2
-  let x = x3
-  g(f(x))
-}
-
-///|
 /// `%`
 pub fn[TA, TB, TC] op_percent(
   x4 : (TB) -> TA raise,
@@ -66,14 +53,6 @@ pub fn[TA, TB] mapn(x11 : (TB) -> TA raise, x12 : (TB, TB)) -> (TA, TA) raise {
   let (x, y) = x12
   let t13 = f(y)
   (f(x), t13)
-}
-
-///|
-/// `cons`
-pub fn[TA] cons(x14 : TA, x15 : @list.List[TA]) -> @list.List[TA] raise {
-  let x = x14
-  let l = x15
-  l.prepend(x)
 }
 
 ///|
@@ -235,22 +214,6 @@ let fsum_c : @lib.Cell[(@list.List[Double]) -> Double raise] = @lib.Cell::new(
 )
 
 ///|
-/// `fsum`
-pub fn fsum(x : @list.List[Double]) -> Double raise {
-  fsum_c.get()(x)
-}
-
-///|
-/// `last`
-pub fn[TA] last(x50 : @list.List[TA]) -> TA raise {
-  match x50 {
-    Empty => raise Failure("last")
-    More(h, tail=Empty) => h
-    More(_, tail=t) => last(t)
-  }
-}
-
-///|
 /// `union1`
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union1(
   x51 : @list.List[TA],
@@ -325,28 +288,6 @@ fn[TA, TB, TC] fold_left_map(
       x63,
     )
   }
-}
-
-///|
-/// `fold_right_map`
-pub fn[TA, TB, TC] fold_right_map(
-  x64 : (TA) -> ((TC) -> (TA, TB) raise) raise,
-  x65 : TA,
-  x66 : @list.List[TC],
-) -> (TA, @list.List[TB]) raise {
-  let f = x64
-  let acc = x65
-  let xs = x66
-  @lib.itlist(
-    fn(x67 : TC, x68 : (TA, @list.List[TB])) -> (TA, @list.List[TB]) raise {
-      let x = x67
-      let (acc_1, ys) = x68
-      let (acc_p, y) = f(acc_1)(x)
-      (acc_p, ys.prepend(y))
-    },
-    xs,
-    (acc, @list.List([])),
-  )
 }
 
 ///|

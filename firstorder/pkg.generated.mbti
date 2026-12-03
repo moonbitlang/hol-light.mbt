@@ -12,8 +12,6 @@ import {
 // Values
 pub fn[TA, TB] concat_map((TB) -> @list.List[TA] raise, @list.List[TB]) -> @list.List[TA] raise
 
-pub fn[TA] cons(TA, @list.List[TA]) -> @list.List[TA] raise
-
 pub fn[TA, TB] const_(TA, TB) -> TA raise
 
 pub fn copverb() -> @ref.Ref[Bool]
@@ -36,17 +34,11 @@ pub fn[TA, TB, TC] fold_map((TA) -> ((TC) -> (TA, TB) raise) raise, TA, @list.Li
 
 pub fn[TA] fold_right1((TA) -> ((TA) -> TA raise) raise, @list.List[TA]) -> TA raise
 
-pub fn[TA, TB, TC] fold_right_map((TA) -> ((TC) -> (TA, TB) raise) raise, TA, @list.List[TC]) -> (TA, @list.List[TB]) raise
-
-pub fn fsum(@list.List[Double]) -> Double raise
-
 pub fn hol_of_literal(Int64, @list.List[@meson.FolTerm]) -> @kernel.Term raise
 
 pub fn hol_of_term(@kernel.HolType, @meson.FolTerm) -> @kernel.Term raise
 
 pub fn[TA] insert_at(Int64, TA, @list.List[TA]) -> @list.List[TA] raise
-
-pub fn[TA] last(@list.List[TA]) -> TA raise
 
 pub fn[TA] list_rest(@list.List[TA]) -> @list.List[(TA, (@list.List[TA], @list.List[TA]))] raise
 
@@ -57,8 +49,6 @@ pub fn[TA] nth_rest(Int64) -> ((@list.List[TA]) -> (TA, (@list.List[TA], @list.L
 pub fn[TA, TB] op_gt_gt_eq(TB?, (TB) -> TA? raise) -> TA? raise
 
 pub fn[TA, TB, TC] op_percent((TB) -> TA raise, (TC) -> TB raise, TC) -> TA raise
-
-pub fn[TA, TB, TC] op_percent_gt((TC) -> TB raise, (TB) -> TA raise, TC) -> TA raise
 
 pub fn reset_consts(Unit) -> Unit raise
 

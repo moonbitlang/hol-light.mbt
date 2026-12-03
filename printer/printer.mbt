@@ -95,11 +95,6 @@ pub fn isalnum(s : String) -> Bool {
 let binder_list : Ref[List[String]] = Ref::{ val: @list.List([]), }
 
 ///|
-pub fn unparse_as_binder(n : String) -> Unit {
-  binder_list.val = @lib.subtract(binder_list.val, @list.singleton(n))
-}
-
-///|
 pub fn parse_as_binder(n : String) -> Unit {
   binder_list.val = @lib.union(binder_list.val, @list.singleton(n))
 }
@@ -116,11 +111,6 @@ pub fn binders() -> List[String] {
 
 ///|
 let prefix_list : Ref[List[String]] = Ref::{ val: @list.List([]), }
-
-///|
-pub fn unparse_as_prefix(n : String) -> Unit {
-  prefix_list.val = @lib.subtract(prefix_list.val, @list.singleton(n))
-}
 
 ///|
 pub fn parse_as_prefix(n : String) -> Unit {
@@ -429,17 +419,6 @@ pub fn pp_print_colored_type(fmt : Formatter, ty : HolType) -> Unit raise {
 }
 
 ///|
-pub fn pp_print_colored_qtype(fmt : Formatter, ty : HolType) -> Unit raise {
-  fmt.print_string("`:")
-  csot(0, ty, fmt)
-  fmt.print_string("`")
-}
-
-// ---------------------------------------------------------------------------
-// User printers (must fail quickly if not applicable).
-// ---------------------------------------------------------------------------
-
-///|
 /// A named user printer.
 pub type UserPrinter = (String, (Formatter, Term) -> Unit raise)
 
@@ -462,26 +441,10 @@ pub fn install_user_printer(
 }
 
 ///|
-pub fn install_user_color_printer(
-  name : String,
-  pr : (Formatter, Term) -> Unit raise,
-) -> Unit {
-  user_color_printers.val = user_color_printers.val.prepend((name, pr))
-}
-
-///|
 pub fn delete_user_printer(s : String) -> Unit raise {
   user_printers.val = @lib.remove(
       (p : UserPrinter) => p.0 == s,
       user_printers.val,
-    ).1
-}
-
-///|
-pub fn delete_user_color_printer(s : String) -> Unit raise {
-  user_color_printers.val = @lib.remove(
-      (p : UserPrinter) => p.0 == s,
-      user_color_printers.val,
     ).1
 }
 
@@ -509,8 +472,3 @@ fn init {
   }
 }
 
-///|
-/// printer.ml's `pp_print_colored_tyvar`
-pub fn pp_print_colored_tyvar(fmt : Formatter, s : String) -> Unit {
-  print_colored_tyvar(fmt, s)
-}

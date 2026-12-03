@@ -29,8 +29,6 @@ test "md5 and Random match OCaml 4.14" {
     ints.push(random_int((i * 7 + 3).to_int64()))
   }
   inspect(show(ints), content="1 8 5 2 8 14 43 18")
-  random_full_init([1L, 2L, 3L])
-  inspect(random_bits(), content="311998834")
   random_init(123456)
   inspect(random_int(0x3FFFFFFFL), content="353840024")
 }
@@ -51,16 +49,6 @@ test "list_sort compares like OCaml" {
     calls.join(" "),
     content="5,3 3,8 5,8 1,9 2,7 1,2 9,2 9,7 8,9 8,7 5,7 5,2 3,2",
   )
-}
-
-///|
-/// Shifts on OCaml's 63-bit ints (values from OCaml 4.14, 64-bit).
-test "shifts like OCaml" {
-  inspect(lsr(-1, 32), content="2147483647")
-  inspect(lsr(-8, 1), content="-4")
-  inspect(lsr(12, 2), content="3")
-  inspect(asr(-8, 40), content="-1")
-  inspect(lsl(3, 4), content="48")
 }
 
 ///|

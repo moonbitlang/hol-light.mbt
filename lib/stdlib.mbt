@@ -2,28 +2,6 @@
 // (strings as UTF-8 byte sequences, Invalid_argument on bad indices).
 
 ///|
-/// `lsl` on OCaml's 63-bit ints (truncated to 32 bits; MoonBit would mask
-/// the shift count instead).
-pub fn lsl(x : Int32, n : Int32) -> Int32 {
-  (x.to_int64() << n).to_int()
-}
-
-///|
-/// `lsr`: logical shift right of the 63-bit value (`(-1) lsr 32` is
-/// `2147483647`, as in OCaml).
-pub fn lsr(x : Int32, n : Int32) -> Int32 {
-  ((x.to_int64() & 0x7FFFFFFFFFFFFFFFL).reinterpret_as_uint64() >> n)
-  .reinterpret_as_int64()
-  .to_int()
-}
-
-///|
-/// `asr` on OCaml's 63-bit ints.
-pub fn asr(x : Int32, n : Int32) -> Int32 {
-  (x.to_int64() >> n).to_int()
-}
-
-///|
 /// `frexp x`: `(m, e)` with `x = m * 2^e` and `0.5 <= |m| < 1`; zero,
 /// infinities and NaN give `(x, 0)` (C's frexp, as OCaml's).
 pub fn float_frexp(x : Double) -> (Double, Int64) {
@@ -247,7 +225,6 @@ pub fn[A, B, C] list_fold_left2(
 pub struct OHashtbl[K, V] {
   priv mut size : Int32
   priv mut data : FixedArray[@list.List[(K, V)]]
-  priv initial_size : Int32
 }
 
 ///|
@@ -257,7 +234,7 @@ pub fn[K, V] hashtbl_create(n : Int32) -> OHashtbl[K, V] {
   while s < n && s * 2 <= 0x3FFFFFFF {
     s = s * 2
   }
-  { size: 0, data: FixedArray::make(s, @list.List([])), initial_size: s, }
+  { size: 0, data: FixedArray::make(s, @list.List([])) }
 }
 
 ///|
@@ -288,17 +265,6 @@ pub fn[K, V] hashtbl_clear(t : OHashtbl[K, V]) -> Unit {
   if t.size > 0 {
     t.size = 0
     t.data.fill(@list.List([]))
-  }
-}
-
-///|
-/// `Hashtbl.reset` (back to the initial bucket array)
-pub fn[K, V] hashtbl_reset(t : OHashtbl[K, V]) -> Unit {
-  if t.data.length() == t.initial_size {
-    hashtbl_clear(t)
-  } else {
-    t.size = 0
-    t.data = FixedArray::make(t.initial_size, @list.List([]))
   }
 }
 
@@ -405,21 +371,6 @@ fn[K : OCompare + OHash, V] hashtbl_find_opt(
 }
 
 ///|
-/// `Hashtbl.find_all`: all bindings of `k`, newest first.
-pub fn[K : OCompare + OHash, V] hashtbl_find_all(
-  t : OHashtbl[K, V],
-  k : K,
-) -> @list.List[V] {
-  let acc = []
-  for e in t.data[t.index(k)] {
-    if compare(e.0, k) == 0 {
-      acc.push(e.1)
-    }
-  }
-  @list.List(acc)
-}
-
-///|
 /// `Hashtbl.mem`
 pub fn[K : OCompare + OHash, V] hashtbl_mem(t : OHashtbl[K, V], k : K) -> Bool {
   hashtbl_find_opt(t, k) is Some(_)
@@ -447,20 +398,6 @@ pub fn[K, V, A] hashtbl_fold(
     }
   }
   acc
-}
-
-///|
-/// `Hashtbl.iter f t`
-pub fn[K, V] hashtbl_iter(
-  f : (K, V) -> Unit raise?,
-  t : OHashtbl[K, V],
-) -> Unit raise? {
-  let d = t.data
-  for b in d {
-    for e in b {
-      f(e.0, e.1)
-    }
-  }
 }
 
 ///|
@@ -665,14 +602,6 @@ pub fn[A] array_iteri(
 }
 
 ///|
-/// `Array.iter f a`
-pub fn[A] array_iter(f : (A) -> Unit raise?, a : FixedArray[A]) -> Unit raise? {
-  for x in a {
-    f(x)
-  }
-}
-
-///|
 /// `Array.fill a ofs len x`
 pub fn[A] array_fill(
   a : FixedArray[A],
@@ -722,4 +651,26 @@ pub fn float_fixed0(x : Double) -> String {
 /// `Unix.mkdir`: directories are not kept (files are in memory).
 pub fn unix_mkdir(_name : String, _perm : Int64) -> Unit {
 
+}
+
+///|
+/// `Char.escaped`: the character as OCaml writes it in a literal.
+pub fn char_escaped(c : Char) -> String {
+  match c {
+    '\'' => "\\'"
+    '\\' => "\\\\"
+    '\n' => "\\n"
+    '\t' => "\\t"
+    '\r' => "\\r"
+    '\b' => "\\b"
+    _ => {
+      let n = c.to_int()
+      if n >= 32 && n < 127 {
+        c.to_string()
+      } else {
+        let d = (n % 256).to_string()
+        "\\" + "0".repeat(3 - d.length()) + d
+      }
+    }
+  }
 }
