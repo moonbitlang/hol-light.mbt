@@ -232,7 +232,7 @@ pub fn auto_theta(x24 : @kernel.HolType, x25 : @kernel.HolType) -> @list.List[(@
 
 ///|
 /// `auto_theta_list`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] auto_theta_list(x30 : @list.List[(TA, @kernel.HolType)], x31 : @list.List[(TA, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise {
+pub fn[TA : Compare + Hash] auto_theta_list(x30 : @list.List[(TA, @kernel.HolType)], x31 : @list.List[(TA, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise {
   let newl = x30
   let oldl = x31
   match newl {

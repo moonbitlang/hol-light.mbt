@@ -155,7 +155,7 @@ pub fn interval_constants() -> @lib.OHashtbl[String, (Int64) -> @informal_interv
 
 ///|
 /// `interval_fun`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum IntervalFun {
   Int_ref(Int64)
   Int_var(Int64)
@@ -174,119 +174,9 @@ pub extend IntervalFun with Eq::{not_equal, equal}
 pub extend IntervalFun with Debug::{to_repr}
 
 ///|
-pub extend IntervalFun with @lib.OCompare::{ocompare}
-
+pub extend IntervalFun with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend IntervalFun with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_IntervalFun(x : IntervalFun) -> Int {
-  match x {
-    Int_ref(_) => 1000000
-    Int_var(_) => 1000001
-    Int_const(_) => 1000002
-    Int_decimal_const(_) => 1000003
-    Int_named_const(_) => 1000004
-    Int_pow(_, _) => 1000005
-    Int_unary(_, _) => 1000006
-    Int_binary(_, _, _) => 1000007
-  }
-}
-
-///|
-pub impl @lib.OCompare for IntervalFun with fn ocompare(self, other) {
-  match (self, other) {
-    (Int_ref(a0), Int_ref(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Int_var(a0), Int_var(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Int_const(a0), Int_const(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Int_decimal_const(a0), Int_decimal_const(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Int_named_const(a0), Int_named_const(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Int_pow(a0, a1), Int_pow(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Int_unary(a0, a1), Int_unary(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Int_binary(a0, a1, a2), Int_binary(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_IntervalFun(self).compare(ocaml_rank_IntervalFun(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for IntervalFun with fn ohash_visit(self, h) {
-  match self {
-    Int_ref(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Int_var(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    Int_const(a0) => {
-      h.block(2, 1)
-      h.field(a0)
-    }
-    Int_decimal_const(a0) => {
-      h.block(3, 1)
-      h.field(a0)
-    }
-    Int_named_const(a0) => {
-      h.block(4, 1)
-      h.field(a0)
-    }
-    Int_pow(a0, a1) => {
-      h.block(5, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Int_unary(a0, a1) => {
-      h.block(6, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Int_binary(a0, a1, a2) => {
-      h.block(7, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend IntervalFun with Hash::{hash, hash_combine}
 ///|
 /// `eq_ifun`
 pub fn eq_ifun(x42 : IntervalFun, x43 : IntervalFun) -> Bool raise {

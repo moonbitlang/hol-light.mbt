@@ -29,3 +29,28 @@ test "term_image keeps the unchanged tail" {
   @test.assert_eq(out.to_array(), [Var("a", bool_ty), q, r])
   @test.assert_eq(physical_equal(suffixes(out)[1], suffixes(hyps)[1]), true)
 }
+
+///|
+test "bounded hash stays O(1) on exponentially shared DAGs" {
+  let mut ty = bool_ty
+  for _ in 0..<100 {
+    ty = Tyapp("fun", @list.List([ty, ty]))
+  }
+  let ty_h = ty.hash()
+  @test.assert_eq(ty_h, ty.hash())
+
+  let f_ty = Tyapp(
+    "fun",
+    @list.List([bool_ty, Tyapp("fun", @list.List([bool_ty, bool_ty]))]),
+  )
+  let f = Var("f", f_ty)
+  let mut t1 = Var("p", bool_ty)
+  let mut t2 = Var("p", bool_ty)
+  for _ in 0..<100 {
+    t1 = Comb(Comb(f, t1), t1)
+    t2 = Comb(Comb(f, t2), t2)
+  }
+  @test.assert_eq(t1.hash(), t2.hash())
+  let th = refl(t1)
+  @test.assert_eq(th.hash(), refl(t2).hash())
+}

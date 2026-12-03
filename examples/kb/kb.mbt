@@ -24,7 +24,7 @@ pub fn real_strip(x3 : @list.List[@kernel.Term], x4 : @kernel.Term) -> ((@kernel
 
 ///|
 /// `weight`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] weight(x5 : @list.List[TA], x6 : (TA, TB), x7 : (TA, TB)) -> Bool raise {
+pub fn[TA : Compare + Hash, TB : Compare + Hash] weight(x5 : @list.List[TA], x6 : (TA, TB), x7 : (TA, TB)) -> Bool raise {
   let lis = x5
   let (f, n) = x6
   let (g, m) = x7
@@ -35,7 +35,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHas
 
 ///|
 /// `lexord`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lexord(x8 : (TA) -> ((TA) -> Bool raise) raise, x9 : @list.List[TA], x10 : @list.List[TA]) -> Bool raise {
+pub fn[TA : Compare + Hash] lexord(x8 : (TA) -> ((TA) -> Bool raise) raise, x9 : @list.List[TA], x10 : @list.List[TA]) -> Bool raise {
   let ord = x8
   let l1 = x9
   let l2 = x10
@@ -350,7 +350,7 @@ pub fn normalize_and_orient(x91 : @list.List[@kernel.Term], x92 : @list.List[@ke
 
 ///|
 /// `status`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] status(x97 : (@list.List[TA], @list.List[TB]), x98 : @list.List[TA]) -> Unit raise {
+pub fn[TA : Compare + Hash, TB] status(x97 : (@list.List[TA], @list.List[TB]), x98 : @list.List[TA]) -> Unit raise {
   let (eqs, crs) = x97
   let eqs0 = x98
   if ((eqs == eqs0) && (@lib.mod_int64(Int::to_int64(@lib.length(crs)), 1000L) != 0L)) {

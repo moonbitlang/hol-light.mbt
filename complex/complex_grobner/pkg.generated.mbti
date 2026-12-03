@@ -3,14 +3,13 @@ package "bobzhang/hol_light/complex/complex_grobner"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
 }
 
 // Values
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] align((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TA)], TB)) -> ((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TA)], TB)) raise
+pub fn[TA : Compare + Hash, TB] align((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TA)], TB)) -> ((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TA)], TB)) raise
 
 pub fn[TA, TB, TC] allpairs((TC) -> ((TB) -> TA raise) raise, @list.List[TC], @list.List[TB]) -> @list.List[TA] raise
 
@@ -42,7 +41,7 @@ pub fn[TA] grob_pow(@list.List[TA], @list.List[(@num.Num, @list.List[Int64])], I
 
 pub fn grob_sub(@list.List[(@num.Num, @list.List[Int64])], @list.List[(@num.Num, @list.List[Int64])]) -> @list.List[(@num.Num, @list.List[Int64])] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] grob_var(@list.List[TA], TA) -> @list.List[(@num.Num, @list.List[Int64])] raise
+pub fn[TA : Compare + Hash] grob_var(@list.List[TA], TA) -> @list.List[(@num.Num, @list.List[Int64])] raise
 
 pub fn grobify_equations(@kernel.Term) -> (@list.List[@kernel.Term], @list.List[@list.List[(@num.Num, @list.List[Int64])]]) raise
 
@@ -66,11 +65,11 @@ pub fn load_alone() -> Unit
 
 pub fn mdiv((@num.Num, @list.List[Int64]), (@num.Num, @list.List[Int64])) -> (@num.Num, @list.List[Int64]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC : Eq + @lib.OCompare + @lib.OHash, TD, TE, TF] memx(((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TC)], TD)), @list.List[((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))]) -> Bool
+pub fn[TA : Compare + Hash, TB, TC : Compare + Hash, TD, TE, TF] memx(((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TC)], TD)), @list.List[((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))]) -> Bool
 
 pub fn[TA] merge((TA) -> ((TA) -> Bool raise) raise, @list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] mlcm((TB, @list.List[TA]), (TC, @list.List[TA])) -> (@num.Num, @list.List[TA]) raise
+pub fn[TA : Compare + Hash, TB, TC] mlcm((TB, @list.List[TA]), (TC, @list.List[TA])) -> (@num.Num, @list.List[TA]) raise
 
 pub fn[TA] monic(@list.List[(@num.Num, @list.List[TA])], History) -> (@list.List[(@num.Num, @list.List[TA])], History) raise
 
@@ -82,9 +81,9 @@ pub fn morder_lt(@list.List[Int64]) -> ((@list.List[Int64]) -> Bool raise) raise
 
 pub fn[TA] orthogonal((TA, @list.List[Int64]), @list.List[(@num.Num, @list.List[Int64])], @list.List[(@num.Num, @list.List[Int64])]) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] poly_eq(@list.List[(@num.Num, TA)], @list.List[(@num.Num, TA)]) -> Bool
+pub fn[TA : Compare + Hash] poly_eq(@list.List[(@num.Num, TA)], @list.List[(@num.Num, TA)]) -> Bool
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] poly_lt(@list.List[(@num.Num, TA)], @list.List[(@num.Num, TA)]) -> Bool raise
+pub fn[TA : Compare + Hash] poly_lt(@list.List[(@num.Num, TA)], @list.List[(@num.Num, TA)]) -> Bool raise
 
 pub fn reduce(@list.List[(@list.List[(@num.Num, @list.List[Int64])], History)], (@list.List[(@num.Num, @list.List[Int64])], History)) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise
 
@@ -105,19 +104,22 @@ pub fn string_of_polynomial(@list.List[String], @list.List[(@num.Num, @list.List
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum History {
   Start(Int64)
   Mmul((@num.Num, @list.List[Int64]), History)
   Add(History, History)
 }
+pub fn History::compare(Self, Self) -> Int32
 pub fn History::equal(Self, Self) -> Bool
+pub fn History::ge(Self, Self) -> Bool
+pub fn History::gt(Self, Self) -> Bool
+pub fn History::hash(Self) -> Int32
+pub fn History::hash_combine(Self, Hasher) -> Unit
+pub fn History::le(Self, Self) -> Bool
+pub fn History::lt(Self, Self) -> Bool
 pub fn History::not_equal(Self, Self) -> Bool
-pub fn History::ocompare(Self, Self) -> Int32
-pub fn History::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn History::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for History
-pub impl @lib.OHash for History
 
 // Type aliases
 

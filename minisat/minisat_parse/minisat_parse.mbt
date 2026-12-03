@@ -2,7 +2,7 @@
 
 ///|
 /// `rootc`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Rootc {
   Rthm(@kernel.Thm, @sat_common_tools.T3, @kernel.Term, @kernel.Thm)
   Ll(@kernel.Term, @sat_common_tools.T3)
@@ -15,69 +15,12 @@ pub extend Rootc with Eq::{not_equal, equal}
 pub extend Rootc with Debug::{to_repr}
 
 ///|
-pub extend Rootc with @lib.OCompare::{ocompare}
-
+pub extend Rootc with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Rootc with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Rootc(x : Rootc) -> Int {
-  match x {
-    Rthm(_, _, _, _) => 1000000
-    Ll(_, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Rootc with fn ocompare(self, other) {
-  match (self, other) {
-    (Rthm(a0, a1, a2, a3), Rthm(b0, b1, b2, b3)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a2, b2)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a3, b3)
-    }
-    (Ll(a0, a1), Ll(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Rootc(self).compare(ocaml_rank_Rootc(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Rootc with fn ohash_visit(self, h) {
-  match self {
-    Rthm(a0, a1, a2, a3) => {
-      h.block(0, 4)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-      h.field(a3)
-    }
-    Ll(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Rootc with Hash::{hash, hash_combine}
 ///|
 /// `clause`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Clause {
   Blank
   Chain(@list.List[(Int64, Int64)], Int64)
@@ -92,67 +35,9 @@ pub extend Clause with Eq::{not_equal, equal}
 pub extend Clause with Debug::{to_repr}
 
 ///|
-pub extend Clause with @lib.OCompare::{ocompare}
-
+pub extend Clause with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Clause with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Clause(x : Clause) -> Int {
-  match x {
-    Blank => 0
-    Chain(_, _) => 1000000
-    Root(_) => 1000001
-    Learnt(_, _) => 1000002
-  }
-}
-
-///|
-pub impl @lib.OCompare for Clause with fn ocompare(self, other) {
-  match (self, other) {
-    (Chain(a0, a1), Chain(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Root(a0), Root(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Learnt(a0, a1), Learnt(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Clause(self).compare(ocaml_rank_Clause(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Clause with fn ohash_visit(self, h) {
-  match self {
-    Blank => h.int(0L)
-    Chain(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Root(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    Learnt(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Clause with Hash::{hash, hash_combine}
 ///|
 /// `sat_fileopen`
 pub fn sat_fileopen(x1 : String) -> @lib.InChannel raise {
@@ -309,7 +194,7 @@ pub fn is_compl(x37 : Int64, x38 : Int64) -> Bool raise {
 
 ///|
 /// `isSameClause`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] issameclause(x39 : TA, x40 : TA) -> Bool {
+pub fn[TA : Compare + Hash] issameclause(x39 : TA, x40 : TA) -> Bool {
   let (il, sl) = (x39, x40)
   (Int::to_int64(@lib.compare(il, sl)) == 0L)
 }

@@ -3,7 +3,6 @@ package "bobzhang/hol_light/library/bitmatch"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "bobzhang/hol_light/pp",
   "moonbitlang/core/debug",
@@ -158,18 +157,21 @@ pub fn word1_odd() -> @kernel.Thm
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum DiscrimTree[TA] {
   Leaf_dt(TA)
   Split_dt(Int64, @kernel.Term, DiscrimTree[TA], DiscrimTree[TA])
 }
+pub fn[TA : Compare] DiscrimTree::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] DiscrimTree::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] DiscrimTree::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] DiscrimTree::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] DiscrimTree::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] DiscrimTree::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] DiscrimTree::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] DiscrimTree::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] DiscrimTree::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] DiscrimTree::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] DiscrimTree::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] DiscrimTree::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for DiscrimTree[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for DiscrimTree[TA]
 
 // Type aliases
 

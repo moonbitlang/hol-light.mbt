@@ -1041,7 +1041,7 @@ pub fn derive_nonschematic_inductive_relations(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] getequs_l(
+fn[TA : Compare + Hash, TB : Compare + Hash] getequs_l(
   x42 : @list.List[TB],
   x43 : @list.List[(TA, TB)],
 ) -> @list.List[(TA, TB)] raise {

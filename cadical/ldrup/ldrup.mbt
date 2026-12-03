@@ -281,7 +281,7 @@ fn[TA] aux_l(x1 : @lib.Func[Int64, (TA, @kernel.Thm)], x2 : Int64, x3 : (@list.L
 }
 
 ///|
-fn[TB : Eq + @lib.OCompare + @lib.OHash] unitprops_l(unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise, equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, x36 : @lib.Func[TB, (@list.List[Int64], @kernel.Thm)]) -> ((@list.List[(Int64, @kernel.Thm)]) -> ((@list.List[TB]) -> @kernel.Thm raise) raise) {
+fn[TB : Compare + Hash] unitprops_l(unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise, equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, x36 : @lib.Func[TB, (@list.List[Int64], @kernel.Thm)]) -> ((@list.List[(Int64, @kernel.Thm)]) -> ((@list.List[TB]) -> @kernel.Thm raise) raise) {
   let cls = x36
   fn rule(x38 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)], x39 : @list.List[TB]) -> @kernel.Thm raise {
     let uths_3 = x38
@@ -310,7 +310,7 @@ fn[TB : Eq + @lib.OCompare + @lib.OHash] unitprops_l(unitprop : (@lib.Func[Int64
 }
 
 ///|
-fn[TC : Eq + @lib.OCompare + @lib.OHash] lrat_add_l(amap : (Int64) -> @kernel.Term raise, negate_clause : ((@list.List[Int64], @kernel.Thm)) -> @list.List[(Int64, @kernel.Thm)] raise, unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise, equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, dedrup_rule : (@kernel.Thm) -> @kernel.Thm raise, x55 : (TC, @list.List[Int64], @list.List[TC]), x56 : @lib.Func[TC, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[TC, (@list.List[Int64], @kernel.Thm)] raise {
+fn[TC : Compare + Hash] lrat_add_l(amap : (Int64) -> @kernel.Term raise, negate_clause : ((@list.List[Int64], @kernel.Thm)) -> @list.List[(Int64, @kernel.Thm)] raise, unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise, equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, dedrup_rule : (@kernel.Thm) -> @kernel.Thm raise, x55 : (TC, @list.List[Int64], @list.List[TC]), x56 : @lib.Func[TC, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[TC, (@list.List[Int64], @kernel.Thm)] raise {
   let (n_1, cl_4, pf_1) = x55
   let cls_1 = x56
   let ctm_1 = @dimacs.term_of_clause(amap)(cl_4)

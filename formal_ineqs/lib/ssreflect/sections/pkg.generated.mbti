@@ -3,7 +3,6 @@ package "bobzhang/hol_light/formal_ineqs/lib/ssreflect/sections"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -79,20 +78,23 @@ pub fn start_section_proof(@list.List[String], @kernel.Term) -> @list.List[((@li
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SectionInfo {
   vars : @list.List[@kernel.Term]
   hyps : @list.List[(String, @kernel.Term)]
   types : @list.List[(String, @kernel.HolType)]
   lemmas : @list.List[(String, @kernel.Thm)]
 }
+pub fn SectionInfo::compare(Self, Self) -> Int32
 pub fn SectionInfo::equal(Self, Self) -> Bool
+pub fn SectionInfo::ge(Self, Self) -> Bool
+pub fn SectionInfo::gt(Self, Self) -> Bool
+pub fn SectionInfo::hash(Self) -> Int32
+pub fn SectionInfo::hash_combine(Self, Hasher) -> Unit
+pub fn SectionInfo::le(Self, Self) -> Bool
+pub fn SectionInfo::lt(Self, Self) -> Bool
 pub fn SectionInfo::not_equal(Self, Self) -> Bool
-pub fn SectionInfo::ocompare(Self, Self) -> Int32
-pub fn SectionInfo::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn SectionInfo::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for SectionInfo
-pub impl @lib.OHash for SectionInfo
 
 // Type aliases
 

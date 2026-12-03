@@ -66,10 +66,6 @@ pub(all) struct ClosRec[TA] {
   env : @list.List[Fterm[TA]]
   term : Dterm[TA]
 }
-pub fn[TA : @lib.OCompare] ClosRec::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] ClosRec::ohash_visit(Self[TA], @lib.OHasher) -> Unit
-pub impl[TA : @lib.OCompare] @lib.OCompare for ClosRec[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for ClosRec[TA]
 
 pub(all) enum Compset {
   Rws(@lib.OHashtbl[String, @ref.Ref[(Db, Int64?)]])
@@ -81,10 +77,6 @@ pub(all) struct CstRec[TA] {
   rws : TA
   skip : Int64?
 }
-pub fn[TA : @lib.OCompare] CstRec::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] CstRec::ohash_visit(Self[TA], @lib.OHasher) -> Unit
-pub impl[TA : @lib.OCompare] @lib.OCompare for CstRec[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for CstRec[TA]
 
 pub(all) enum Db {
   End_db
@@ -99,33 +91,28 @@ pub(all) enum Dterm[TA] {
   App(Dterm[TA], @list.List[Dterm[TA]])
   Abs(Dterm[TA])
 }
-pub fn[TA : @lib.OCompare] Dterm::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] Dterm::ohash_visit(Self[TA], @lib.OHasher) -> Unit
-pub impl[TA : @lib.OCompare] @lib.OCompare for Dterm[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for Dterm[TA]
 
 pub(all) enum Fterm[TA] {
   Const(CstRec[TA])
   Neutr
   Clos(ClosRec[TA])
 }
-pub fn[TA : @lib.OCompare] Fterm::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] Fterm::ohash_visit(Self[TA], @lib.OHasher) -> Unit
-pub impl[TA : @lib.OCompare] @lib.OCompare for Fterm[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for Fterm[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Pattern {
   Pvar(Int64)
   Papp(@kernel.Term, @list.List[Pattern])
 }
+pub fn Pattern::compare(Self, Self) -> Int32
 pub fn Pattern::equal(Self, Self) -> Bool
+pub fn Pattern::ge(Self, Self) -> Bool
+pub fn Pattern::gt(Self, Self) -> Bool
+pub fn Pattern::hash(Self) -> Int32
+pub fn Pattern::hash_combine(Self, Hasher) -> Unit
+pub fn Pattern::le(Self, Self) -> Bool
+pub fn Pattern::lt(Self, Self) -> Bool
 pub fn Pattern::not_equal(Self, Self) -> Bool
-pub fn Pattern::ocompare(Self, Self) -> Int32
-pub fn Pattern::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Pattern::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Pattern
-pub impl @lib.OHash for Pattern
 
 pub(all) enum Rewrite {
   Rw(RewriteRec)

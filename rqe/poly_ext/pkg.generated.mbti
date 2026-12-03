@@ -3,7 +3,6 @@ package "bobzhang/hol_light/rqe/poly_ext"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "moonbitlang/core/list",
 }
@@ -25,7 +24,7 @@ pub fn degree_(@list.List[@kernel.Term], @kernel.Term) -> Int64 raise
 
 pub fn dest_poly(@kernel.Term) -> (@kernel.Term, @kernel.Term) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] earlier(@list.List[TA], TA, TA) -> Bool raise
+pub fn[TA : Compare + Hash] earlier(@list.List[TA], TA, TA) -> Bool raise
 
 pub fn eq_lem() -> @kernel.Thm
 

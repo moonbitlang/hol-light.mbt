@@ -2180,7 +2180,7 @@ pub fn lambda_elim_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] conv_l(
+fn[TA : Compare + Hash] conv_l(
   pth : @kernel.Thm,
   x165 : @list.List[TA],
   x166 : @kernel.Term,

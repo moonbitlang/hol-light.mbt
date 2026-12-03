@@ -21,7 +21,7 @@ pub fn bdd_deftaut(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm r
 
 pub fn bdd_exists(((FixedArray[@kernel.Term], @ref.Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]), (@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]], @ref.Ref[Int64], @ref.Ref[@lib.Func[(Int64, Int64, Int64), Int64]]), (@ref.Ref[@lib.Func[Int64, (Int64, (@kernel.Thm, @list.List[Int64], @list.List[Int64]))]], @ref.Ref[Int64], @ref.Ref[@lib.Func[(Int64, Int64), Int64]]))) -> ((@kernel.Term) -> (((Int64, @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] bdd_expand(@ref.Ref[@lib.Func[Int64, ((TA, Int64, Int64), TB)]], Int64) -> (TA, Int64, Int64) raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] bdd_expand(@ref.Ref[@lib.Func[Int64, ((TA, Int64, Int64), TB)]], Int64) -> (TA, Int64, Int64) raise
 
 pub fn bdd_expand_v1(@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]]) -> ((Int64) -> @kernel.Thm raise) raise
 
@@ -59,7 +59,7 @@ pub fn[TA, TB] mk_utable(Unit) -> (@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int
 
 pub fn mk_vtable(Int64) -> (FixedArray[@kernel.Term], @ref.Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] num_of_var((FixedArray[TA], @ref.Ref[Int64], @lib.OHashtbl[TA, Int64]), TA) -> Int64 raise
+pub fn[TA : Compare + Hash] num_of_var((FixedArray[TA], @ref.Ref[Int64], @lib.OHashtbl[TA, Int64]), TA) -> Int64 raise
 
 pub fn[TA, TB, TC] tfst(TA, TB, TC) -> TA
 

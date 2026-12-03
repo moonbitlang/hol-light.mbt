@@ -2,7 +2,7 @@
 
 ///|
 /// `verification_parameters`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct VerificationParameters {
   allow_derivatives : Bool
   convex_flag : Bool
@@ -22,62 +22,9 @@ pub extend VerificationParameters with Eq::{not_equal, equal}
 pub extend VerificationParameters with Debug::{to_repr}
 
 ///|
-pub extend VerificationParameters with @lib.OCompare::{ocompare}
-
+pub extend VerificationParameters with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend VerificationParameters with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for VerificationParameters with fn ocompare(self, other) {
-  let c = @lib.compare(self.allow_derivatives, other.allow_derivatives)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.convex_flag, other.convex_flag)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.mono_pass_flag, other.mono_pass_flag)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.raw_intervals0, other.raw_intervals0)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.raw_intervals1, other.raw_intervals1)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.adaptive_precision, other.adaptive_precision)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.eps, other.eps)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.eps_width, other.eps_width)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.test_certificate, other.test_certificate)
-}
-
-///|
-pub impl @lib.OHash for VerificationParameters with fn ohash_visit(self, h) {
-  h.block(0, 9)
-  h.field(self.allow_derivatives)
-  h.field(self.convex_flag)
-  h.field(self.mono_pass_flag)
-  h.field(self.raw_intervals0)
-  h.field(self.raw_intervals1)
-  h.field(self.adaptive_precision)
-  h.field(self.eps)
-  h.field(self.eps_width)
-  h.field(self.test_certificate)
-}
-
+pub extend VerificationParameters with Hash::{hash, hash_combine}
 ///|
 /// default_params
 fn step_1() -> Unit {
@@ -95,7 +42,7 @@ pub fn default_params() -> VerificationParameters {
 
 ///|
 /// `verification_stats`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct VerificationStats {
   total_time : Double
   formal_verification_time : Double
@@ -109,32 +56,9 @@ pub extend VerificationStats with Eq::{not_equal, equal}
 pub extend VerificationStats with Debug::{to_repr}
 
 ///|
-pub extend VerificationStats with @lib.OCompare::{ocompare}
-
+pub extend VerificationStats with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend VerificationStats with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for VerificationStats with fn ocompare(self, other) {
-  let c = @lib.compare(self.total_time, other.total_time)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.formal_verification_time, other.formal_verification_time)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.certificate, other.certificate)
-}
-
-///|
-pub impl @lib.OHash for VerificationStats with fn ohash_visit(self, h) {
-  h.block(0, 3)
-  h.field(self.total_time)
-  h.field(self.formal_verification_time)
-  h.field(self.certificate)
-}
-
+pub extend VerificationStats with Hash::{hash, hash_combine}
 ///|
 /// `unzip3`
 pub fn[TA, TB, TC] unzip3(x1 : @list.List[(TA, TB, TC)]) -> ((@list.List[TA], @list.List[TB], @list.List[TC])) raise {

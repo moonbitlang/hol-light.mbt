@@ -3,7 +3,6 @@ package "bobzhang/hol_light/rqe/condense"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -19,7 +18,7 @@ pub fn load_alone() -> Unit
 
 pub fn tmp() -> @ref.Ref[@kernel.Thm]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] triple_index(@list.List[TA]) -> Int64 raise
+pub fn[TA : Compare + Hash] triple_index(@list.List[TA]) -> Int64 raise
 
 // Errors
 

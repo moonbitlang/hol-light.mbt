@@ -3,7 +3,6 @@ package "bobzhang/hol_light/metis"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/preterm",
   "moonbitlang/core/debug",
   "moonbitlang/core/immut/sorted_map",
@@ -51,9 +50,9 @@ pub fn binary((String, Int64)) -> Bool raise
 
 pub fn bottomupconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedconv((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
+pub fn[TA : Compare + Hash, TB] changedconv((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedliterule((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
+pub fn[TA : Compare + Hash, TB] changedliterule((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
 
 pub fn changedrule((Thm) -> Thm raise, Thm) -> Thm raise
 
@@ -81,7 +80,7 @@ pub fn compare_v42(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @
 
 pub fn compare_v43(Thm, Thm) -> Int64 raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v9(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise
+pub fn[TA : Compare + Hash] compare_v9(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise
 
 pub fn conjoin(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Formula raise
 
@@ -113,7 +112,7 @@ pub fn delete_v12(@sorted_set.SortedSet[Formula], Formula) -> @sorted_set.Sorted
 
 pub fn delete_v16(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] delete_v3(@sorted_map.SortedMap[TA, TB], TA) -> @sorted_map.SortedMap[TA, TB]
+pub fn[TA : Compare + Hash, TB] delete_v3(@sorted_map.SortedMap[TA, TB], TA) -> @sorted_map.SortedMap[TA, TB]
 
 pub fn[TA] delete_v5(@sorted_map.SortedMap[String, TA], String) -> @sorted_map.SortedMap[String, TA]
 
@@ -135,7 +134,7 @@ pub fn dest_v1(Clause1) -> ClauseInfo
 
 pub fn[TA] difference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] difference_v1(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
+pub fn[TA : Compare + Hash] difference_v1(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
 pub fn difference_v3(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise) raise
 
@@ -157,7 +156,7 @@ pub fn[TA] empty_v25() -> @sorted_set.SortedSet[TA]
 
 pub fn[TA] equal_v1(Set[TA]) -> (Set[TA]) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] equal_v10((TA, TB), (TA, TB)) -> Bool
+pub fn[TA : Compare + Hash, TB : Compare + Hash] equal_v10((TA, TB), (TA, TB)) -> Bool
 
 pub fn equal_v13(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
 
@@ -169,7 +168,7 @@ pub fn equal_v24(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Form
 
 pub fn equal_v31(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v5(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
+pub fn[TA : Compare + Hash] equal_v5(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
 pub fn equal_v9(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Bool raise) raise
 
@@ -321,13 +320,13 @@ pub fn[TA] fromlist_v18(Parameters1, @list.List[(Term, TA)]) -> TermNet[TA] rais
 
 pub fn[TA] fromlist_v19(Parameters1, @list.List[((String, @list.List[Term]), TA)]) -> TermNet[TA] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v2(@list.List[(TA, TB)]) -> @sorted_map.SortedMap[TA, TB]
+pub fn[TA : Compare + Hash, TB] fromlist_v2(@list.List[(TA, TB)]) -> @sorted_map.SortedMap[TA, TB]
 
 pub fn[TA] fromlist_v20(Parameters1, @list.List[((Bool, (String, @list.List[Term])), TA)]) -> LiteralNet[TA] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v3(@list.List[(TA, TB)]) -> @sorted_map.SortedMap[TA, TB]
+pub fn[TA : Compare + Hash, TB] fromlist_v3(@list.List[(TA, TB)]) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] fromlist_v4(@list.List[TA]) -> @sorted_set.SortedSet[TA]
+pub fn[TA : Compare + Hash] fromlist_v4(@list.List[TA]) -> @sorted_set.SortedSet[TA]
 
 pub fn fromlist_v6(@list.List[String]) -> @sorted_set.SortedSet[String]
 
@@ -349,7 +348,7 @@ pub fn generalize(Formula) -> Formula raise
 
 pub fn[TA, TB] get(Map[TB, TA], TB) -> TA raise
 
-pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] get_v2(@sorted_map.SortedMap[TB, TA], TB) -> TA raise
+pub fn[TA, TB : Compare + Hash] get_v2(@sorted_map.SortedMap[TB, TA], TB) -> TA raise
 
 pub fn[TA] get_v3(@sorted_map.SortedMap[String, TA], String) -> TA raise
 
@@ -367,7 +366,7 @@ pub fn getrelationfixed(Fixed, (String, Int64)) -> ((Size) -> ((@list.List[Int64
 
 pub fn hide_types(Unit) -> Unit raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] indomain_v2(TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise
+pub fn[TA : Compare + Hash, TB] indomain_v2(TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise
 
 pub fn[TA] indomain_v4((String, Int64)) -> ((@sorted_map.SortedMap[(String, Int64), TA]) -> Bool raise) raise
 
@@ -379,7 +378,7 @@ pub fn[TA] indomain_v7((Bool, (String, @list.List[Term]))) -> ((@sorted_map.Sort
 
 pub fn inferencetothm(Inference1) -> Thm raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] insert_v2(@sorted_map.SortedMap[TA, TB], (TA, TB)) -> @sorted_map.SortedMap[TA, TB]
+pub fn[TA : Compare + Hash, TB] insert_v2(@sorted_map.SortedMap[TA, TB], (TA, TB)) -> @sorted_map.SortedMap[TA, TB]
 
 pub fn[TA] insert_v6(@sorted_map.SortedMap[(String, @list.List[Term]), TA], ((String, @list.List[Term]), TA)) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA]
 
@@ -389,7 +388,7 @@ pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> (@list.List[Int64]
 
 pub fn[TA, TB, TC, TD] intersect((((TA, TD), (TA, TC))) -> TB? raise, Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersect_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
+pub fn[TA : Compare + Hash] intersect_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
 pub fn intersect_v3(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise) raise
 
@@ -405,7 +404,7 @@ pub fn intersect_v8(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, 
 
 pub fn[TA] intersectlist(@list.List[Set[TA]]) -> Set[TA] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersectlist_v1(@list.List[@sorted_set.SortedSet[TA]]) -> @sorted_set.SortedSet[TA]
+pub fn[TA : Compare + Hash] intersectlist_v1(@list.List[@sorted_set.SortedSet[TA]]) -> @sorted_set.SortedSet[TA]
 
 pub fn intersectlist_v2(@list.List[@sorted_set.SortedSet[String]]) -> @sorted_set.SortedSet[String]
 
@@ -485,9 +484,9 @@ pub fn[TA, TB] map_v1((TA) -> TB raise) -> (Set[TA]) -> Map[TA, TB] raise
 
 pub fn[TA, TB] mappartial_v1((TA) -> TB? raise) -> (Set[TA]) -> Map[TA, TB] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v2(((TA, TC)) -> TB? raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
+pub fn[TA : Compare + Hash, TB, TC] mappartial_v2(((TA, TC)) -> TB? raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v3(((TA, TC)) -> TB? raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
+pub fn[TA : Compare + Hash, TB, TC] mappartial_v3(((TA, TC)) -> TB? raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
 pub fn[TA, TB] mappartial_v4(((String, TB)) -> TA? raise, @sorted_map.SortedMap[String, TB]) -> @sorted_map.SortedMap[String, TA] raise
 
@@ -591,7 +590,7 @@ pub fn pathrule((Term) -> (Term, Thm) raise, (Bool, (String, @list.List[Term])),
 
 pub fn[TA] peek_v1(Set[TA]) -> (TA) -> TA? raise
 
-pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] peek_v3(@sorted_map.SortedMap[TB, TA], TB) -> TA? raise
+pub fn[TA, TB : Compare + Hash] peek_v3(@sorted_map.SortedMap[TB, TA], TB) -> TA? raise
 
 pub fn[TA] peek_v7(@sorted_map.SortedMap[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> TA? raise
 
@@ -747,7 +746,7 @@ pub fn subset_v11(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[For
 
 pub fn subset_v15(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] subset_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
+pub fn[TA : Compare + Hash] subset_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
 pub fn subset_v4(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Bool raise) raise
 
@@ -773,7 +772,7 @@ pub fn termtoatom(Term) -> (String, @list.List[Term]) raise
 
 pub fn ternary((String, Int64)) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
+pub fn[TA : Compare + Hash] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
 
 pub fn[TA, TB] tolist(Map[TA, TB]) -> @list.List[(TA, TB)] raise
 
@@ -877,15 +876,15 @@ pub fn union_v26(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Form
 
 pub fn[TA] union_v28(((((Bool, (String, @list.List[Term])), TA), ((Bool, (String, @list.List[Term])), TA))) -> TA? raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v3((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
+pub fn[TA : Compare + Hash, TB] union_v3((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
 pub fn[TA] union_v32((((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA), (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA))) -> TA? raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
 pub fn union_v34(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise) raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v5((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
+pub fn[TA : Compare + Hash, TB] union_v5((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v7(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
+pub fn[TA : Compare + Hash] union_v7(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
 pub fn[TA] unionlist(@list.List[Set[TA]]) -> Set[TA] raise
 
@@ -932,18 +931,21 @@ pub(all) struct AxCjCl {
   conjecture_cl : @list.List[Clause1]
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct AxCjThm {
   axioms_thm : @list.List[Thm]
   conjecture_thm : @list.List[Thm]
 }
+pub fn AxCjThm::compare(Self, Self) -> Int32
 pub fn AxCjThm::equal(Self, Self) -> Bool
+pub fn AxCjThm::ge(Self, Self) -> Bool
+pub fn AxCjThm::gt(Self, Self) -> Bool
+pub fn AxCjThm::hash(Self) -> Int32
+pub fn AxCjThm::hash_combine(Self, Hasher) -> Unit
+pub fn AxCjThm::le(Self, Self) -> Bool
+pub fn AxCjThm::lt(Self, Self) -> Bool
 pub fn AxCjThm::not_equal(Self, Self) -> Bool
-pub fn AxCjThm::ocompare(Self, Self) -> Int32
-pub fn AxCjThm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn AxCjThm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for AxCjThm
-pub impl @lib.OHash for AxCjThm
 
 pub(all) enum Clause1 {
   Clause(ClauseInfo)
@@ -955,54 +957,63 @@ pub(all) struct ClauseInfo {
   thm : Thm
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Decision {
   Contradiction(Thm)
   Satisfiable(@list.List[Thm])
 }
+pub fn Decision::compare(Self, Self) -> Int32
 pub fn Decision::equal(Self, Self) -> Bool
+pub fn Decision::ge(Self, Self) -> Bool
+pub fn Decision::gt(Self, Self) -> Bool
+pub fn Decision::hash(Self) -> Int32
+pub fn Decision::hash_combine(Self, Hasher) -> Unit
+pub fn Decision::le(Self, Self) -> Bool
+pub fn Decision::lt(Self, Self) -> Bool
 pub fn Decision::not_equal(Self, Self) -> Bool
-pub fn Decision::ocompare(Self, Self) -> Int32
-pub fn Decision::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Decision::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Decision
-pub impl @lib.OHash for Decision
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Edge {
   Factor_edge((String, @list.List[Term]), (String, @list.List[Term]))
   Refl_edge(Term, Term)
 }
+pub fn Edge::compare(Self, Self) -> Int32
 pub fn Edge::equal(Self, Self) -> Bool
+pub fn Edge::ge(Self, Self) -> Bool
+pub fn Edge::gt(Self, Self) -> Bool
+pub fn Edge::hash(Self) -> Int32
+pub fn Edge::hash_combine(Self, Hasher) -> Unit
+pub fn Edge::le(Self, Self) -> Bool
+pub fn Edge::lt(Self, Self) -> Bool
 pub fn Edge::not_equal(Self, Self) -> Bool
-pub fn Edge::ocompare(Self, Self) -> Int32
-pub fn Edge::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Edge::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Edge
-pub impl @lib.OHash for Edge
 
 pub(all) struct Fixed {
   functions : @sorted_map.SortedMap[(String, Int64), (Size) -> (@list.List[Int64]) -> Int64? raise]
   relations : @sorted_map.SortedMap[(String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise]
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct FixedMap {
   functionmap : @sorted_map.SortedMap[(String, Int64), String]
   relationmap : @sorted_map.SortedMap[(String, Int64), String]
 }
+pub fn FixedMap::compare(Self, Self) -> Int32
 pub fn FixedMap::equal(Self, Self) -> Bool
+pub fn FixedMap::ge(Self, Self) -> Bool
+pub fn FixedMap::gt(Self, Self) -> Bool
+pub fn FixedMap::hash(Self) -> Int32
+pub fn FixedMap::hash_combine(Self, Hasher) -> Unit
+pub fn FixedMap::le(Self, Self) -> Bool
+pub fn FixedMap::lt(Self, Self) -> Bool
 pub fn FixedMap::not_equal(Self, Self) -> Bool
-pub fn FixedMap::ocompare(Self, Self) -> Int32
-pub fn FixedMap::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn FixedMap::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for FixedMap
-pub impl @lib.OHash for FixedMap
 
 #alias(Elt5)
 #alias(Key6)
 #alias(T18)
-#derive(Compare, Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Formula {
   True
   False
@@ -1015,19 +1026,22 @@ pub(all) enum Formula {
   Forall(String, Formula)
   Exists(String, Formula)
 }
+pub fn Formula::compare(Self, Self) -> Int32
 pub fn Formula::equal(Self, Self) -> Bool
+pub fn Formula::ge(Self, Self) -> Bool
+pub fn Formula::gt(Self, Self) -> Bool
+pub fn Formula::hash(Self) -> Int32
+pub fn Formula::hash_combine(Self, Hasher) -> Unit
+pub fn Formula::le(Self, Self) -> Bool
+pub fn Formula::lt(Self, Self) -> Bool
 pub fn Formula::not_equal(Self, Self) -> Bool
-pub fn Formula::ocompare(Self, Self) -> Int32
-pub fn Formula::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Formula::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Formula
-pub impl @lib.OHash for Formula
 
 pub(all) enum Heap[TA] {
   Heap((TA) -> ((TA) -> Int64 raise) raise, Int64, Node1[TA])
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Inference1 {
   Axiom(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))])
   Assume((String, @list.List[Term]))
@@ -1036,15 +1050,18 @@ pub(all) enum Inference1 {
   Refl(Term)
   Equality((Bool, (String, @list.List[Term])), @list.List[Int64], Term)
 }
+pub fn Inference1::compare(Self, Self) -> Int32
 pub fn Inference1::equal(Self, Self) -> Bool
+pub fn Inference1::ge(Self, Self) -> Bool
+pub fn Inference1::gt(Self, Self) -> Bool
+pub fn Inference1::hash(Self) -> Int32
+pub fn Inference1::hash_combine(Self, Hasher) -> Unit
+pub fn Inference1::le(Self, Self) -> Bool
+pub fn Inference1::lt(Self, Self) -> Bool
 pub fn Inference1::not_equal(Self, Self) -> Bool
-pub fn Inference1::ocompare(Self, Self) -> Int32
-pub fn Inference1::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Inference1::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Inference1
-pub impl @lib.OHash for Inference1
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum InferenceType {
   Axiom
   Assume
@@ -1054,72 +1071,87 @@ pub(all) enum InferenceType {
   Refl
   Equality
 }
+pub fn InferenceType::compare(Self, Self) -> Int32
 pub fn InferenceType::equal(Self, Self) -> Bool
+pub fn InferenceType::ge(Self, Self) -> Bool
+pub fn InferenceType::gt(Self, Self) -> Bool
+pub fn InferenceType::hash(Self) -> Int32
+pub fn InferenceType::hash_combine(Self, Hasher) -> Unit
+pub fn InferenceType::le(Self, Self) -> Bool
+pub fn InferenceType::lt(Self, Self) -> Bool
 pub fn InferenceType::not_equal(Self, Self) -> Bool
-pub fn InferenceType::ocompare(Self, Self) -> Int32
-pub fn InferenceType::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn InferenceType::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for InferenceType
-pub impl @lib.OHash for InferenceType
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Iterator[TA, TB] {
   Left_to_right_iterator((TA, TB), Tree[TA, TB], @list.List[Node[TA, TB]])
   Right_to_left_iterator((TA, TB), Tree[TA, TB], @list.List[Node[TA, TB]])
 }
+pub fn[TA : Compare, TB : Compare] Iterator::compare(Self[TA, TB], Self[TA, TB]) -> Int32
 pub fn[TA : Eq, TB : Eq] Iterator::equal(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Iterator::ge(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Iterator::gt(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Hash, TB : Hash] Iterator::hash(Self[TA, TB]) -> Int32
+pub fn[TA : Hash, TB : Hash] Iterator::hash_combine(Self[TA, TB], Hasher) -> Unit
+pub fn[TA : Compare, TB : Compare] Iterator::le(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Iterator::lt(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : Eq, TB : Eq] Iterator::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @lib.OCompare, TB : @lib.OCompare] Iterator::ocompare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : @lib.OHash, TB : @lib.OHash] Iterator::ohash_visit(Self[TA, TB], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug, TB : @debug.Debug] Iterator::to_repr(Self[TA, TB]) -> @debug.Repr
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Iterator[TA, TB]
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Iterator[TA, TB]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum JoinStatus {
   Joined
   Joinable(Subst)
   Apart
 }
+pub fn JoinStatus::compare(Self, Self) -> Int32
 pub fn JoinStatus::equal(Self, Self) -> Bool
+pub fn JoinStatus::ge(Self, Self) -> Bool
+pub fn JoinStatus::gt(Self, Self) -> Bool
+pub fn JoinStatus::hash(Self) -> Int32
+pub fn JoinStatus::hash_combine(Self, Hasher) -> Unit
+pub fn JoinStatus::le(Self, Self) -> Bool
+pub fn JoinStatus::lt(Self, Self) -> Bool
 pub fn JoinStatus::not_equal(Self, Self) -> Bool
-pub fn JoinStatus::ocompare(Self, Self) -> Int32
-pub fn JoinStatus::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn JoinStatus::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for JoinStatus
-pub impl @lib.OHash for JoinStatus
 
 pub(all) struct Kbo {
   weight : ((String, Int64)) -> Int64 raise
   precedence : ((String, Int64)) -> (((String, Int64)) -> Int64 raise) raise
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct LiteralNet[TA] {
   positive : TermNet[TA]
   negative : TermNet[TA]
 }
+pub fn[TA : Compare] LiteralNet::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] LiteralNet::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] LiteralNet::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] LiteralNet::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] LiteralNet::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] LiteralNet::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] LiteralNet::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] LiteralNet::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] LiteralNet::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] LiteralNet::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] LiteralNet::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] LiteralNet::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for LiteralNet[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for LiteralNet[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum LiteralOrder {
   No_literal_order
   Unsigned_literal_order
   Positive_literal_order
 }
+pub fn LiteralOrder::compare(Self, Self) -> Int32
 pub fn LiteralOrder::equal(Self, Self) -> Bool
+pub fn LiteralOrder::ge(Self, Self) -> Bool
+pub fn LiteralOrder::gt(Self, Self) -> Bool
+pub fn LiteralOrder::hash(Self) -> Int32
+pub fn LiteralOrder::hash_combine(Self, Hasher) -> Unit
+pub fn LiteralOrder::le(Self, Self) -> Bool
+pub fn LiteralOrder::lt(Self, Self) -> Bool
 pub fn LiteralOrder::not_equal(Self, Self) -> Bool
-pub fn LiteralOrder::ocompare(Self, Self) -> Int32
-pub fn LiteralOrder::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn LiteralOrder::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for LiteralOrder
-pub impl @lib.OHash for LiteralOrder
 
 #alias(Map1)
 pub(all) enum Map[TA, TB] {
@@ -1142,38 +1174,44 @@ pub(all) struct ModelParameters {
   weight : Double
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum ModelTerm {
   Model_var
   Model_fn(String, @list.List[ModelTerm], @list.List[Int64])
 }
+pub fn ModelTerm::compare(Self, Self) -> Int32
 pub fn ModelTerm::equal(Self, Self) -> Bool
+pub fn ModelTerm::ge(Self, Self) -> Bool
+pub fn ModelTerm::gt(Self, Self) -> Bool
+pub fn ModelTerm::hash(Self) -> Int32
+pub fn ModelTerm::hash_combine(Self, Hasher) -> Unit
+pub fn ModelTerm::le(Self, Self) -> Bool
+pub fn ModelTerm::lt(Self, Self) -> Bool
 pub fn ModelTerm::not_equal(Self, Self) -> Bool
-pub fn ModelTerm::ocompare(Self, Self) -> Int32
-pub fn ModelTerm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn ModelTerm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for ModelTerm
-pub impl @lib.OHash for ModelTerm
 
 pub(all) enum NeqConvs {
   Neq_convs(@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), (Term) -> (Term, Thm) raise])
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Net[TA] {
   Result(@list.List[TA])
   Single(Qterm, Net[TA])
   Multiple(Net[TA]?, @sorted_map.SortedMap[(String, Int64), Net[TA]])
 }
+pub fn[TA : Compare] Net::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] Net::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Net::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Net::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] Net::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] Net::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] Net::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Net::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] Net::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] Net::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] Net::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] Net::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for Net[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for Net[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Node[TA, TB] {
   size : Int64
   priority : Int64
@@ -1182,54 +1220,66 @@ pub(all) struct Node[TA, TB] {
   value : TB
   right : Tree[TA, TB]
 }
+pub fn[TA : Compare, TB : Compare] Node::compare(Self[TA, TB], Self[TA, TB]) -> Int32
 pub fn[TA : Eq, TB : Eq] Node::equal(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Node::ge(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Node::gt(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Hash, TB : Hash] Node::hash(Self[TA, TB]) -> Int32
+pub fn[TA : Hash, TB : Hash] Node::hash_combine(Self[TA, TB], Hasher) -> Unit
+pub fn[TA : Compare, TB : Compare] Node::le(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Node::lt(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : Eq, TB : Eq] Node::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @lib.OCompare, TB : @lib.OCompare] Node::ocompare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : @lib.OHash, TB : @lib.OHash] Node::ohash_visit(Self[TA, TB], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug, TB : @debug.Debug] Node::to_repr(Self[TA, TB]) -> @debug.Repr
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Node[TA, TB]
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Node[TA, TB]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Node1[TA] {
   Em
   Tr(Int64, TA, Node1[TA], Node1[TA])
 }
+pub fn[TA : Compare] Node1::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] Node1::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Node1::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Node1::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] Node1::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] Node1::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] Node1::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Node1::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] Node1::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] Node1::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] Node1::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] Node1::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for Node1[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for Node1[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NonunitT[TA] {
   nextid : Int64
   clauses : @sorted_map.SortedMap[Int64, (@list.List[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)]
   fstlits : LiteralNet[(Int64, Int64)]
   sndlits : LiteralNet[(Int64, Int64)]
 }
+pub fn[TA : Compare] NonunitT::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] NonunitT::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] NonunitT::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] NonunitT::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] NonunitT::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] NonunitT::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] NonunitT::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] NonunitT::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] NonunitT::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] NonunitT::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] NonunitT::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] NonunitT::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for NonunitT[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for NonunitT[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Orient {
   Left_to_right
   Right_to_left
 }
+pub fn Orient::compare(Self, Self) -> Int32
 pub fn Orient::equal(Self, Self) -> Bool
+pub fn Orient::ge(Self, Self) -> Bool
+pub fn Orient::gt(Self, Self) -> Bool
+pub fn Orient::hash(Self) -> Int32
+pub fn Orient::hash_combine(Self, Hasher) -> Unit
+pub fn Orient::le(Self, Self) -> Bool
+pub fn Orient::lt(Self, Self) -> Bool
 pub fn Orient::not_equal(Self, Self) -> Bool
-pub fn Orient::ocompare(Self, Self) -> Int32
-pub fn Orient::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Orient::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Orient
-pub impl @lib.OHash for Orient
 
 pub(all) struct Parameters {
   sizep : Int64
@@ -1238,17 +1288,20 @@ pub(all) struct Parameters {
 
 #alias(Parameters2)
 #alias(Parameters3)
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Parameters1 {
   fifo : Bool
 }
+pub fn Parameters1::compare(Self, Self) -> Int32
 pub fn Parameters1::equal(Self, Self) -> Bool
+pub fn Parameters1::ge(Self, Self) -> Bool
+pub fn Parameters1::gt(Self, Self) -> Bool
+pub fn Parameters1::hash(Self) -> Int32
+pub fn Parameters1::hash_combine(Self, Hasher) -> Unit
+pub fn Parameters1::le(Self, Self) -> Bool
+pub fn Parameters1::lt(Self, Self) -> Bool
 pub fn Parameters1::not_equal(Self, Self) -> Bool
-pub fn Parameters1::ocompare(Self, Self) -> Int32
-pub fn Parameters1::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Parameters1::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Parameters1
-pub impl @lib.OHash for Parameters1
 
 pub(all) struct Parameters4 {
   ordering : Kbo
@@ -1274,31 +1327,37 @@ pub(all) struct Parameters7 {
   waitingp : Parameters6
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Perturbation {
   Function_perturbation((String, @list.List[Int64]), Int64)
   Relation_perturbation((String, @list.List[Int64]), Bool)
 }
+pub fn Perturbation::compare(Self, Self) -> Int32
 pub fn Perturbation::equal(Self, Self) -> Bool
+pub fn Perturbation::ge(Self, Self) -> Bool
+pub fn Perturbation::gt(Self, Self) -> Bool
+pub fn Perturbation::hash(Self) -> Int32
+pub fn Perturbation::hash_combine(Self, Hasher) -> Unit
+pub fn Perturbation::le(Self, Self) -> Bool
+pub fn Perturbation::lt(Self, Self) -> Bool
 pub fn Perturbation::not_equal(Self, Self) -> Bool
-pub fn Perturbation::ocompare(Self, Self) -> Int32
-pub fn Perturbation::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Perturbation::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Perturbation
-pub impl @lib.OHash for Perturbation
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Qterm {
   Var
   Fn((String, Int64), @list.List[Qterm])
 }
+pub fn Qterm::compare(Self, Self) -> Int32
 pub fn Qterm::equal(Self, Self) -> Bool
+pub fn Qterm::ge(Self, Self) -> Bool
+pub fn Qterm::gt(Self, Self) -> Bool
+pub fn Qterm::hash(Self) -> Int32
+pub fn Qterm::hash_combine(Self, Hasher) -> Unit
+pub fn Qterm::le(Self, Self) -> Bool
+pub fn Qterm::lt(Self, Self) -> Bool
 pub fn Qterm::not_equal(Self, Self) -> Bool
-pub fn Qterm::ocompare(Self, Self) -> Int32
-pub fn Qterm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Qterm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Qterm
-pub impl @lib.OHash for Qterm
 
 pub(all) enum Resolution {
   Resolution(ResolutionT)
@@ -1326,62 +1385,74 @@ pub(all) enum Set[TA] {
   Set(Map[TA, Unit])
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Simplify {
   subsumes : Bool
   reduce : Bool
   rewrites : Bool
 }
+pub fn Simplify::compare(Self, Self) -> Int32
 pub fn Simplify::equal(Self, Self) -> Bool
+pub fn Simplify::ge(Self, Self) -> Bool
+pub fn Simplify::gt(Self, Self) -> Bool
+pub fn Simplify::hash(Self) -> Int32
+pub fn Simplify::hash_combine(Self, Hasher) -> Unit
+pub fn Simplify::le(Self, Self) -> Bool
+pub fn Simplify::lt(Self, Self) -> Bool
 pub fn Simplify::not_equal(Self, Self) -> Bool
-pub fn Simplify::ocompare(Self, Self) -> Int32
-pub fn Simplify::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Simplify::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Simplify
-pub impl @lib.OHash for Simplify
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Size {
   size : Int64
 }
+pub fn Size::compare(Self, Self) -> Int32
 pub fn Size::equal(Self, Self) -> Bool
+pub fn Size::ge(Self, Self) -> Bool
+pub fn Size::gt(Self, Self) -> Bool
+pub fn Size::hash(Self) -> Int32
+pub fn Size::hash_combine(Self, Hasher) -> Unit
+pub fn Size::le(Self, Self) -> Bool
+pub fn Size::lt(Self, Self) -> Bool
 pub fn Size::not_equal(Self, Self) -> Bool
-pub fn Size::ocompare(Self, Self) -> Int32
-pub fn Size::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Size::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Size
-pub impl @lib.OHash for Size
 
 pub(all) enum State {
   Decided(Decision)
   Undecided(Resolution)
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Subst {
   Subst(@sorted_map.SortedMap[String, Term])
 }
+pub fn Subst::compare(Self, Self) -> Int32
 pub fn Subst::equal(Self, Self) -> Bool
+pub fn Subst::ge(Self, Self) -> Bool
+pub fn Subst::gt(Self, Self) -> Bool
+pub fn Subst::hash(Self) -> Int32
+pub fn Subst::hash_combine(Self, Hasher) -> Unit
+pub fn Subst::le(Self, Self) -> Bool
+pub fn Subst::lt(Self, Self) -> Bool
 pub fn Subst::not_equal(Self, Self) -> Bool
-pub fn Subst::ocompare(Self, Self) -> Int32
-pub fn Subst::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Subst::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Subst
-pub impl @lib.OHash for Subst
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Subsume[TA] {
   empty : @list.List[(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Subst, TA)]
   unitn : LiteralNet[((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)]
   nonunit : NonunitT[TA]
 }
+pub fn[TA : Compare] Subsume::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] Subsume::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Subsume::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Subsume::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] Subsume::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] Subsume::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] Subsume::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Subsume::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] Subsume::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] Subsume::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] Subsume::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] Subsume::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for Subsume[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for Subsume[TA]
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Table {
@@ -1390,100 +1461,110 @@ pub(all) enum Table {
 }
 pub fn Table::equal(Self, Self) -> Bool
 pub fn Table::not_equal(Self, Self) -> Bool
-pub fn Table::ocompare(Self, Self) -> Int32
-pub fn Table::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Table::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Table
-pub impl @lib.OHash for Table
 
 pub(all) struct Tables {
   domainsize : Int64
   rangesize : Int64
   tablemap : @ref.Ref[@sorted_map.SortedMap[(String, Int64), Table]]
 }
-pub fn Tables::ocompare(Self, Self) -> Int32
-pub fn Tables::ohash_visit(Self, @lib.OHasher) -> Unit
-pub impl @lib.OCompare for Tables
-pub impl @lib.OHash for Tables
 
 #alias(Elt3)
 #alias(Key4)
 #alias(T12)
-#derive(Eq, @debug.Debug)
+#derive(Eq, Hash, @debug.Debug)
 pub(all) enum Term {
   Var(String)
   Fn((String, @list.List[Term]))
 }
+pub fn Term::compare(Self, Self) -> Int32
 pub fn Term::equal(Self, Self) -> Bool
+pub fn Term::ge(Self, Self) -> Bool
+pub fn Term::gt(Self, Self) -> Bool
+pub fn Term::hash(Self) -> Int32
+pub fn Term::hash_combine(Self, Hasher) -> Unit
+pub fn Term::le(Self, Self) -> Bool
+pub fn Term::lt(Self, Self) -> Bool
 pub fn Term::not_equal(Self, Self) -> Bool
-pub fn Term::ocompare(Self, Self) -> Int32
-pub fn Term::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Term::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Term
-pub impl @lib.OHash for Term
 pub impl Compare for Term
 
 #alias(AtomNet)
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum TermNet[TA] {
   Net(Parameters1, Int64, (Int64, Net[(Int64, TA)])?)
 }
+pub fn[TA : Compare] TermNet::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] TermNet::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] TermNet::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] TermNet::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] TermNet::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] TermNet::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] TermNet::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] TermNet::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] TermNet::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] TermNet::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] TermNet::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] TermNet::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for TermNet[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for TermNet[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Thm {
   Thm(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], (InferenceType, @list.List[Thm]))
 }
+pub fn Thm::compare(Self, Self) -> Int32
 pub fn Thm::equal(Self, Self) -> Bool
+pub fn Thm::ge(Self, Self) -> Bool
+pub fn Thm::gt(Self, Self) -> Bool
+pub fn Thm::hash(Self) -> Int32
+pub fn Thm::hash_combine(Self, Hasher) -> Unit
+pub fn Thm::le(Self, Self) -> Bool
+pub fn Thm::lt(Self, Self) -> Bool
 pub fn Thm::not_equal(Self, Self) -> Bool
-pub fn Thm::ocompare(Self, Self) -> Int32
-pub fn Thm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Thm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Thm
-pub impl @lib.OHash for Thm
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Tree[TA, TB] {
   Empty
   Tree(Node[TA, TB])
 }
+pub fn[TA : Compare, TB : Compare] Tree::compare(Self[TA, TB], Self[TA, TB]) -> Int32
 pub fn[TA : Eq, TB : Eq] Tree::equal(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Tree::ge(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Tree::gt(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Hash, TB : Hash] Tree::hash(Self[TA, TB]) -> Int32
+pub fn[TA : Hash, TB : Hash] Tree::hash_combine(Self[TA, TB], Hasher) -> Unit
+pub fn[TA : Compare, TB : Compare] Tree::le(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Tree::lt(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : Eq, TB : Eq] Tree::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @lib.OCompare, TB : @lib.OCompare] Tree::ocompare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : @lib.OHash, TB : @lib.OHash] Tree::ohash_visit(Self[TA, TB], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug, TB : @debug.Debug] Tree::to_repr(Self[TA, TB]) -> @debug.Repr
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Tree[TA, TB]
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Tree[TA, TB]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Units {
   Units(LiteralNet[((Bool, (String, @list.List[Term])), Thm)])
 }
+pub fn Units::compare(Self, Self) -> Int32
 pub fn Units::equal(Self, Self) -> Bool
+pub fn Units::ge(Self, Self) -> Bool
+pub fn Units::gt(Self, Self) -> Bool
+pub fn Units::hash(Self) -> Int32
+pub fn Units::hash_combine(Self, Hasher) -> Unit
+pub fn Units::le(Self, Self) -> Bool
+pub fn Units::lt(Self, Self) -> Bool
 pub fn Units::not_equal(Self, Self) -> Bool
-pub fn Units::ocompare(Self, Self) -> Int32
-pub fn Units::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Units::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Units
-pub impl @lib.OHash for Units
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Valuation {
   Valuation(@sorted_map.SortedMap[String, Int64])
 }
+pub fn Valuation::compare(Self, Self) -> Int32
 pub fn Valuation::equal(Self, Self) -> Bool
+pub fn Valuation::ge(Self, Self) -> Bool
+pub fn Valuation::gt(Self, Self) -> Bool
+pub fn Valuation::hash(Self) -> Int32
+pub fn Valuation::hash_combine(Self, Hasher) -> Unit
+pub fn Valuation::le(Self, Self) -> Bool
+pub fn Valuation::lt(Self, Self) -> Bool
 pub fn Valuation::not_equal(Self, Self) -> Bool
-pub fn Valuation::ocompare(Self, Self) -> Int32
-pub fn Valuation::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Valuation::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Valuation
-pub impl @lib.OHash for Valuation
 
 pub(all) enum Waiting {
   Waiting(WaitingT)
@@ -1495,17 +1576,20 @@ pub(all) struct WaitingT {
   models : @list.List[Model]
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Weight {
   Weight(@sorted_map.SortedMap[String, Int64], Int64)
 }
+pub fn Weight::compare(Self, Self) -> Int32
 pub fn Weight::equal(Self, Self) -> Bool
+pub fn Weight::ge(Self, Self) -> Bool
+pub fn Weight::gt(Self, Self) -> Bool
+pub fn Weight::hash(Self) -> Int32
+pub fn Weight::hash_combine(Self, Hasher) -> Unit
+pub fn Weight::le(Self, Self) -> Bool
+pub fn Weight::lt(Self, Self) -> Bool
 pub fn Weight::not_equal(Self, Self) -> Bool
-pub fn Weight::ocompare(Self, Self) -> Int32
-pub fn Weight::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Weight::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Weight
-pub impl @lib.OHash for Weight
 
 // Type aliases
 pub type Atom = (String, @list.List[Term])

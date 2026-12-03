@@ -3,7 +3,6 @@ package "bobzhang/hol_light/thecops"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/meson",
   "bobzhang/hol_light/pp",
   "moonbitlang/core/debug",
@@ -12,11 +11,11 @@ import {
 }
 
 // Values
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] bot_of_clause_ext(ReconData, ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]), (@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] bot_of_clause_ext(ReconData, ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]), (@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] bot_of_litmat_ext(ReconData, (@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm, LitmatExt[Int64]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] bot_of_litmat_ext(ReconData, (@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm, LitmatExt[Int64]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] bot_of_proof(ReconData, @list.List[(@kernel.Term, @kernel.Thm)], @kernel.Thm, (Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])) -> @kernel.Thm raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] bot_of_proof(ReconData, @list.List[(@kernel.Term, @kernel.Thm)], @kernel.Thm, (Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])) -> @kernel.Thm raise
 
 pub fn clause_of_matrix(@list.List[((Unit, @list.List[Int64]), @list.List[Litmat[Unit]])]) -> @list.List[Litmat[Unit]]
 
@@ -24,11 +23,11 @@ pub fn[TA] clause_offset(@list.List[Litmat[TA]]) -> Int64 raise
 
 pub fn[TA] concat((Unit) -> ((Unit) -> TA raise) raise) -> (Unit) -> TA raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] eat_proofs(ReconData) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])])) -> ((@list.List[@kernel.Thm]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @list.List[@kernel.Thm]) raise) raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] eat_proofs(ReconData) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])])) -> ((@list.List[@kernel.Thm]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @list.List[@kernel.Thm]) raise) raise
 
 pub fn[TA, TB] empty(TB) -> @list.List[TA]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eq_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> Bool raise
+pub fn[TA : Compare + Hash] eq_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> Bool raise
 
 pub fn[TA] ground_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm])) -> Bool raise
 
@@ -86,7 +85,7 @@ pub fn[TA] to_list_v1(TA) -> TA
 
 pub fn[TA, TB] to_list_v2((FixedArray[TA?], TB), @list.List[Int64]) -> @list.List[(Int64, TA)] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] unify_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> @list.List[(Int64, @meson.FolTerm)] raise
+pub fn[TA : Compare + Hash] unify_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> @list.List[(Int64, @meson.FolTerm)] raise
 
 // Errors
 pub(all) suberror End_of_strom {
@@ -102,72 +101,80 @@ pub(all) suberror Unify1 {
 }
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Litmat[TA] {
   Lit((Int64, @list.List[@meson.FolTerm]))
   Mat((TA, @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]))
 }
+pub fn[TA : Compare] Litmat::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] Litmat::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Litmat::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Litmat::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] Litmat::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] Litmat::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] Litmat::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] Litmat::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] Litmat::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] Litmat::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] Litmat::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] Litmat::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for Litmat[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for Litmat[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum LitmatExt[TA] {
   Litext((@list.List[Litmat[TA]], @list.List[Litmat[TA]]), @list.List[Litmat[TA]])
   Matext(Int64, (@list.List[Litmat[TA]], @list.List[Litmat[TA]]), ((Int64, @list.List[TA]), (@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])], @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]), LitmatExt[TA]))
 }
+pub fn[TA : Compare] LitmatExt::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] LitmatExt::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] LitmatExt::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] LitmatExt::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] LitmatExt::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] LitmatExt::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] LitmatExt::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] LitmatExt::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] LitmatExt::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] LitmatExt::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] LitmatExt::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] LitmatExt::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for LitmatExt[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for LitmatExt[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Proof[TA, TB] {
   Lemma
   Reduction
   Extension(TB, @list.List[(TA, Proof[TA, TB])])
 }
+pub fn[TA : Compare, TB : Compare] Proof::compare(Self[TA, TB], Self[TA, TB]) -> Int32
 pub fn[TA : Eq, TB : Eq] Proof::equal(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Proof::ge(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Proof::gt(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Hash, TB : Hash] Proof::hash(Self[TA, TB]) -> Int32
+pub fn[TA : Hash, TB : Hash] Proof::hash_combine(Self[TA, TB], Hasher) -> Unit
+pub fn[TA : Compare, TB : Compare] Proof::le(Self[TA, TB], Self[TA, TB]) -> Bool
+pub fn[TA : Compare, TB : Compare] Proof::lt(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : Eq, TB : Eq] Proof::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @lib.OCompare, TB : @lib.OCompare] Proof::ocompare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : @lib.OHash, TB : @lib.OHash] Proof::ohash_visit(Self[TA, TB], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug, TB : @debug.Debug] Proof::to_repr(Self[TA, TB]) -> @debug.Repr
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Proof[TA, TB]
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Proof[TA, TB]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Proof1[TA, TB, TC, TD] {
   Lemma
   Reduction
   Decomposition(TB, TC, @list.List[(TA, Proof1[TA, TB, TC, TD])])
   Extension(TB, TD, @list.List[(TA, Proof1[TA, TB, TC, TD])])
 }
+pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::compare(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Int32
 pub fn[TA : Eq, TB : Eq, TC : Eq, TD : Eq] Proof1::equal(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
+pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::ge(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
+pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::gt(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
+pub fn[TA : Hash, TB : Hash, TC : Hash, TD : Hash] Proof1::hash(Self[TA, TB, TC, TD]) -> Int32
+pub fn[TA : Hash, TB : Hash, TC : Hash, TD : Hash] Proof1::hash_combine(Self[TA, TB, TC, TD], Hasher) -> Unit
+pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::le(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
+pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::lt(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
 pub fn[TA : Eq, TB : Eq, TC : Eq, TD : Eq] Proof1::not_equal(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : @lib.OCompare, TB : @lib.OCompare, TC : @lib.OCompare, TD : @lib.OCompare] Proof1::ocompare(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Int32
-pub fn[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash, TD : @lib.OHash] Proof1::ohash_visit(Self[TA, TB, TC, TD], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug, TB : @debug.Debug, TC : @debug.Debug, TD : @debug.Debug] Proof1::to_repr(Self[TA, TB, TC, TD]) -> @debug.Repr
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare, TC : @lib.OCompare, TD : @lib.OCompare] @lib.OCompare for Proof1[TA, TB, TC, TD]
-pub impl[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash, TD : @lib.OHash] @lib.OHash for Proof1[TA, TB, TC, TD]
 
 pub(all) struct ReconData {
   problem : @kernel.Thm
   mapping : @list.List[(Int64, Int64)]
   sub : ((FixedArray[@meson.FolTerm?], @ref.Ref[@list.List[Int64]]), @list.List[Int64])
 }
-pub fn ReconData::ocompare(Self, Self) -> Int32
-pub fn ReconData::ohash_visit(Self, @lib.OHasher) -> Unit
-pub impl @lib.OCompare for ReconData
-pub impl @lib.OHash for ReconData
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SearchOpts {
   cut1 : Bool
   cut2 : Bool
@@ -177,13 +184,16 @@ pub(all) struct SearchOpts {
   improved_regularity : Bool
   add_eq_symmetry : Bool
 }
+pub fn SearchOpts::compare(Self, Self) -> Int32
 pub fn SearchOpts::equal(Self, Self) -> Bool
+pub fn SearchOpts::ge(Self, Self) -> Bool
+pub fn SearchOpts::gt(Self, Self) -> Bool
+pub fn SearchOpts::hash(Self) -> Int32
+pub fn SearchOpts::hash_combine(Self, Hasher) -> Unit
+pub fn SearchOpts::le(Self, Self) -> Bool
+pub fn SearchOpts::lt(Self, Self) -> Bool
 pub fn SearchOpts::not_equal(Self, Self) -> Bool
-pub fn SearchOpts::ocompare(Self, Self) -> Int32
-pub fn SearchOpts::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn SearchOpts::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for SearchOpts
-pub impl @lib.OHash for SearchOpts
 
 // Type aliases
 pub type Clause[TA] = @list.List[Litmat[TA]]

@@ -3,7 +3,6 @@ package "bobzhang/hol_light/formal_ineqs/informal/informal_taylor"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
@@ -83,22 +82,25 @@ pub fn mk_m_center_domain(Int64, @list.List[(Bool, @bigint.BigInt, Int64)], @lis
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct MCellDomain {
   lo : @list.List[(Bool, @bigint.BigInt, Int64)]
   hi : @list.List[(Bool, @bigint.BigInt, Int64)]
   y : @list.List[(Bool, @bigint.BigInt, Int64)]
   w : @list.List[(Bool, @bigint.BigInt, Int64)]
 }
+pub fn MCellDomain::compare(Self, Self) -> Int32
 pub fn MCellDomain::equal(Self, Self) -> Bool
+pub fn MCellDomain::ge(Self, Self) -> Bool
+pub fn MCellDomain::gt(Self, Self) -> Bool
+pub fn MCellDomain::hash(Self) -> Int32
+pub fn MCellDomain::hash_combine(Self, Hasher) -> Unit
+pub fn MCellDomain::le(Self, Self) -> Bool
+pub fn MCellDomain::lt(Self, Self) -> Bool
 pub fn MCellDomain::not_equal(Self, Self) -> Bool
-pub fn MCellDomain::ocompare(Self, Self) -> Int32
-pub fn MCellDomain::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn MCellDomain::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for MCellDomain
-pub impl @lib.OHash for MCellDomain
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct MTaylorInterval {
   n : Int64
   domain : MCellDomain
@@ -106,13 +108,16 @@ pub(all) struct MTaylorInterval {
   df : @list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]
   ddf : @list.List[@list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]]
 }
+pub fn MTaylorInterval::compare(Self, Self) -> Int32
 pub fn MTaylorInterval::equal(Self, Self) -> Bool
+pub fn MTaylorInterval::ge(Self, Self) -> Bool
+pub fn MTaylorInterval::gt(Self, Self) -> Bool
+pub fn MTaylorInterval::hash(Self) -> Int32
+pub fn MTaylorInterval::hash_combine(Self, Hasher) -> Unit
+pub fn MTaylorInterval::le(Self, Self) -> Bool
+pub fn MTaylorInterval::lt(Self, Self) -> Bool
 pub fn MTaylorInterval::not_equal(Self, Self) -> Bool
-pub fn MTaylorInterval::ocompare(Self, Self) -> Int32
-pub fn MTaylorInterval::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn MTaylorInterval::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for MTaylorInterval
-pub impl @lib.OHash for MTaylorInterval
 
 // Type aliases
 

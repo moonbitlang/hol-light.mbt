@@ -21,7 +21,7 @@ pub fn cache_size() -> Int64 {
 
 ///|
 /// `my_add`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(x1 : @lib.OHashtbl[TA, TB], x2 : TA, x3 : TB) -> Unit {
+pub fn[TA : Compare + Hash, TB] my_add(x1 : @lib.OHashtbl[TA, TB], x2 : TA, x3 : TB) -> Unit {
   let h = x1
   let key = x2
   let v = x3

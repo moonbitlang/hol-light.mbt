@@ -3,7 +3,6 @@ package "bobzhang/hol_light/meson"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -12,7 +11,7 @@ import {
 // Values
 pub fn asm_meson_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
-pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash, TD, TE : Eq + @lib.OCompare + @lib.OHash] cacheconts(((TB, (TC, TD, TE))) -> TA raise) -> ((TB, (TC, TD, TE))) -> TA raise
+pub fn[TA, TB, TC : Compare + Hash, TD, TE : Compare + Hash] cacheconts(((TB, (TC, TD, TE))) -> TA raise) -> ((TB, (TC, TD, TE))) -> TA raise
 
 pub fn clear_contrapos_cache(Unit) -> Unit raise
 
@@ -57,33 +56,39 @@ pub fn split_tac(Int64, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum FolForm {
   Atom((Int64, @list.List[FolTerm]))
   Conj(FolForm, FolForm)
   Disj(FolForm, FolForm)
   Forallq(Int64, FolForm)
 }
+pub fn FolForm::compare(Self, Self) -> Int32
 pub fn FolForm::equal(Self, Self) -> Bool
+pub fn FolForm::ge(Self, Self) -> Bool
+pub fn FolForm::gt(Self, Self) -> Bool
+pub fn FolForm::hash(Self) -> Int32
+pub fn FolForm::hash_combine(Self, Hasher) -> Unit
+pub fn FolForm::le(Self, Self) -> Bool
+pub fn FolForm::lt(Self, Self) -> Bool
 pub fn FolForm::not_equal(Self, Self) -> Bool
-pub fn FolForm::ocompare(Self, Self) -> Int32
-pub fn FolForm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn FolForm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for FolForm
-pub impl @lib.OHash for FolForm
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum FolTerm {
   Fvar(Int64)
   Fnapp(Int64, @list.List[FolTerm])
 }
+pub fn FolTerm::compare(Self, Self) -> Int32
 pub fn FolTerm::equal(Self, Self) -> Bool
+pub fn FolTerm::ge(Self, Self) -> Bool
+pub fn FolTerm::gt(Self, Self) -> Bool
+pub fn FolTerm::hash(Self) -> Int32
+pub fn FolTerm::hash_combine(Self, Hasher) -> Unit
+pub fn FolTerm::le(Self, Self) -> Bool
+pub fn FolTerm::lt(Self, Self) -> Bool
 pub fn FolTerm::not_equal(Self, Self) -> Bool
-pub fn FolTerm::ocompare(Self, Self) -> Int32
-pub fn FolTerm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn FolTerm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for FolTerm
-pub impl @lib.OHash for FolTerm
 
 // Type aliases
 pub type FolAtom = (Int64, @list.List[FolTerm])

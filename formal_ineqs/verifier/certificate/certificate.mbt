@@ -2,7 +2,7 @@
 
 ///|
 /// `mono_status`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct MonoStatus {
   variable : Int64
   decr_flag : Bool
@@ -17,40 +17,12 @@ pub extend MonoStatus with Eq::{not_equal, equal}
 pub extend MonoStatus with Debug::{to_repr}
 
 ///|
-pub extend MonoStatus with @lib.OCompare::{ocompare}
-
+pub extend MonoStatus with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend MonoStatus with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for MonoStatus with fn ocompare(self, other) {
-  let c = @lib.compare(self.variable, other.variable)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.decr_flag, other.decr_flag)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.df0_flag, other.df0_flag)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.ti_flag, other.ti_flag)
-}
-
-///|
-pub impl @lib.OHash for MonoStatus with fn ohash_visit(self, h) {
-  h.block(0, 4)
-  h.field(self.variable)
-  h.field(self.decr_flag)
-  h.field(self.df0_flag)
-  h.field(self.ti_flag)
-}
-
+pub extend MonoStatus with Hash::{hash, hash_combine}
 ///|
 /// `result_tree`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum ResultTree {
   Result_false((@list.List[Double], @list.List[Double]))
   Result_pass((Int64, Bool))
@@ -67,91 +39,12 @@ pub extend ResultTree with Eq::{not_equal, equal}
 pub extend ResultTree with Debug::{to_repr}
 
 ///|
-pub extend ResultTree with @lib.OCompare::{ocompare}
-
+pub extend ResultTree with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend ResultTree with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_ResultTree(x : ResultTree) -> Int {
-  match x {
-    Result_false(_) => 1000000
-    Result_pass(_) => 1000001
-    Result_pass_mono(_) => 1000002
-    Result_pass_ref(_) => 1000003
-    Result_mono(_, _) => 1000004
-    Result_glue(_) => 1000005
-  }
-}
-
-///|
-pub impl @lib.OCompare for ResultTree with fn ocompare(self, other) {
-  match (self, other) {
-    (Result_false(a0), Result_false(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Result_pass(a0), Result_pass(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Result_pass_mono(a0), Result_pass_mono(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Result_pass_ref(a0), Result_pass_ref(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Result_mono(a0, a1), Result_mono(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Result_glue(a0), Result_glue(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    _ => ocaml_rank_ResultTree(self).compare(ocaml_rank_ResultTree(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for ResultTree with fn ohash_visit(self, h) {
-  match self {
-    Result_false(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Result_pass(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    Result_pass_mono(a0) => {
-      h.block(2, 1)
-      h.field(a0)
-    }
-    Result_pass_ref(a0) => {
-      h.block(3, 1)
-      h.field(a0)
-    }
-    Result_mono(a0, a1) => {
-      h.block(4, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Result_glue(a0) => {
-      h.block(5, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend ResultTree with Hash::{hash, hash_combine}
 ///|
 /// `p_status`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct PStatus {
   pp : Int64
 }
@@ -163,26 +56,12 @@ pub extend PStatus with Eq::{not_equal, equal}
 pub extend PStatus with Debug::{to_repr}
 
 ///|
-pub extend PStatus with @lib.OCompare::{ocompare}
-
+pub extend PStatus with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend PStatus with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for PStatus with fn ocompare(self, other) {
-  
-  @lib.compare(self.pp, other.pp)
-}
-
-///|
-pub impl @lib.OHash for PStatus with fn ohash_visit(self, h) {
-  h.block(0, 1)
-  h.field(self.pp)
-}
-
+pub extend PStatus with Hash::{hash, hash_combine}
 ///|
 /// `p_result_tree`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum PResultTree {
   P_result_pass(PStatus, Int64, Bool)
   P_result_mono(PStatus, @list.List[MonoStatus], PResultTree)
@@ -197,103 +76,9 @@ pub extend PResultTree with Eq::{not_equal, equal}
 pub extend PResultTree with Debug::{to_repr}
 
 ///|
-pub extend PResultTree with @lib.OCompare::{ocompare}
-
+pub extend PResultTree with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend PResultTree with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_PResultTree(x : PResultTree) -> Int {
-  match x {
-    P_result_pass(_, _, _) => 1000000
-    P_result_mono(_, _, _) => 1000001
-    P_result_glue(_, _, _, _, _) => 1000002
-    P_result_ref(_) => 1000003
-  }
-}
-
-///|
-pub impl @lib.OCompare for PResultTree with fn ocompare(self, other) {
-  match (self, other) {
-    (P_result_pass(a0, a1, a2), P_result_pass(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (P_result_mono(a0, a1, a2), P_result_mono(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (P_result_glue(a0, a1, a2, a3, a4), P_result_glue(b0, b1, b2, b3, b4)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a2, b2)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a3, b3)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a4, b4)
-    }
-    (P_result_ref(a0), P_result_ref(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    _ => ocaml_rank_PResultTree(self).compare(ocaml_rank_PResultTree(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for PResultTree with fn ohash_visit(self, h) {
-  match self {
-    P_result_pass(a0, a1, a2) => {
-      h.block(0, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    P_result_mono(a0, a1, a2) => {
-      h.block(1, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    P_result_glue(a0, a1, a2, a3, a4) => {
-      h.block(2, 5)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-      h.field(a3)
-      h.field(a4)
-    }
-    P_result_ref(a0) => {
-      h.block(3, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend PResultTree with Hash::{hash, hash_combine}
 ///|
 /// `result_size`
 pub fn result_size(x1 : ResultTree) -> Int64 raise {
@@ -328,7 +113,7 @@ pub fn p_result_size(x3 : PResultTree) -> Int64 raise {
 
 ///|
 /// `certificate_stats`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct CertificateStats {
   pass : Int64
   pass_raw : Int64
@@ -345,47 +130,9 @@ pub extend CertificateStats with Eq::{not_equal, equal}
 pub extend CertificateStats with Debug::{to_repr}
 
 ///|
-pub extend CertificateStats with @lib.OCompare::{ocompare}
-
+pub extend CertificateStats with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend CertificateStats with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for CertificateStats with fn ocompare(self, other) {
-  let c = @lib.compare(self.pass, other.pass)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.pass_raw, other.pass_raw)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.pass_mono, other.pass_mono)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.mono, other.mono)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.glue, other.glue)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.glue_convex, other.glue_convex)
-}
-
-///|
-pub impl @lib.OHash for CertificateStats with fn ohash_visit(self, h) {
-  h.block(0, 6)
-  h.field(self.pass)
-  h.field(self.pass_raw)
-  h.field(self.pass_mono)
-  h.field(self.mono)
-  h.field(self.glue)
-  h.field(self.glue_convex)
-}
-
+pub extend CertificateStats with Hash::{hash, hash_combine}
 ///|
 /// dummy_stats
 fn step_1() -> Unit {
@@ -830,7 +577,7 @@ fn[TB] table_l(n : Int64, x54 : (Int64) -> TB raise) -> @list.List[TB] raise {
 }
 
 ///|
-fn[TH : Eq + @lib.OCompare + @lib.OHash] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool raise {
+fn[TH : Compare + Hash] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool raise {
   let a = x72
   let b_1 = x73
   @lib.itlist2(fn(x74 : TH, x75 : TH, x76 : Bool) -> Bool {
@@ -842,7 +589,7 @@ fn[TH : Eq + @lib.OCompare + @lib.OHash] le_l(x72 : @list.List[TH], x73 : @list.
 }
 
 ///|
-fn[TF : Eq + @lib.OCompare + @lib.OHash, TG : Eq + @lib.OCompare + @lib.OHash] sub_domain_l(x70 : (@list.List[TF], @list.List[TG]), x71 : (@list.List[TF], @list.List[TG])) -> Bool raise {
+fn[TF : Compare + Hash, TG : Compare + Hash] sub_domain_l(x70 : (@list.List[TF], @list.List[TG]), x71 : (@list.List[TF], @list.List[TG])) -> Bool raise {
   let (x_p, z_p) = x70
   let (x_2, z_2) = x71
   (le_l(x_2, x_p) && le_l(z_p, z_2))

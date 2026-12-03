@@ -1572,7 +1572,7 @@ fn unify_tms(
 
 ///|
 /// `unify_lit`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] unify_lit(
+pub fn[TA : Compare + Hash] unify_lit(
   x214 : @list.List[(Int64, @meson.FolTerm)],
   x215 : (TA, @list.List[@meson.FolTerm]),
   x216 : (TA, @list.List[@meson.FolTerm]),
@@ -1743,7 +1743,7 @@ fn eq_terms(
 
 ///|
 /// `eq_lit`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eq_lit(
+pub fn[TA : Compare + Hash] eq_lit(
   x246 : @list.List[(Int64, @meson.FolTerm)],
   x247 : (TA, @list.List[@meson.FolTerm]),
   x248 : (TA, @list.List[@meson.FolTerm]),
@@ -2134,7 +2134,7 @@ fn eq_tm(
 
 ///|
 /// `eq_lit`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] eq_lit_v1(
+fn[TA : Compare + Hash] eq_lit_v1(
   x306 : (
     (FixedArray[@meson.FolTerm?], Ref[@list.List[Int64]]),
     @list.List[Int64],
@@ -2352,7 +2352,7 @@ fn[TA, TB] unify_rename(
 
 ///|
 /// `search_opts`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct SearchOpts {
   cut1 : Bool
   cut2 : Bool
@@ -2370,52 +2370,9 @@ pub extend SearchOpts with Eq::{not_equal, equal}
 pub extend SearchOpts with Debug::{to_repr}
 
 ///|
-pub extend SearchOpts with @lib.OCompare::{ocompare}
-
+pub extend SearchOpts with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend SearchOpts with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for SearchOpts with fn ocompare(self, other) {
-  let c = @lib.compare(self.cut1, other.cut1)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.cut2, other.cut2)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.cut3, other.cut3)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.comp, other.comp)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.improved_lemmas, other.improved_lemmas)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.improved_regularity, other.improved_regularity)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.add_eq_symmetry, other.add_eq_symmetry)
-}
-
-///|
-pub impl @lib.OHash for SearchOpts with fn ohash_visit(self, h) {
-  h.block(0, 7)
-  h.field(self.cut1)
-  h.field(self.cut2)
-  h.field(self.cut3)
-  h.field(self.comp)
-  h.field(self.improved_lemmas)
-  h.field(self.improved_regularity)
-  h.field(self.add_eq_symmetry)
-}
-
+pub extend SearchOpts with Hash::{hash, hash_combine}
 ///|
 /// search_opts
 fn step_11() -> Unit {
@@ -3278,7 +3235,7 @@ fn prepare_cop_tac(x402 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
 
 ///|
 /// `proof`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Proof[TA, TB] {
   Lemma
   Reduction
@@ -3292,53 +3249,9 @@ pub extend Proof with Eq::{not_equal, equal}
 pub extend Proof with Debug::{to_repr}
 
 ///|
-pub extend Proof with @lib.OCompare::{ocompare}
-
+pub extend Proof with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Proof with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA, TB] ocaml_rank_Proof(x : Proof[TA, TB]) -> Int {
-  match x {
-    Lemma => 0
-    Reduction => 1
-    Extension(_, _) => 1000000
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Proof[TA, TB] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Extension(a0, a1), Extension(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Proof(self).compare(ocaml_rank_Proof(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Proof[TA, TB] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Lemma => h.int(0L)
-    Reduction => h.int(1L)
-    Extension(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Proof with Hash::{hash, hash_combine}
 ///|
 /// `cut`
 fn[TA] cut_v1(
@@ -4318,7 +4231,7 @@ pub fn leancop(
 
 ///|
 /// `litmat`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Litmat[TA] {
   Lit(Lit)
   Mat(Imatrix[TA])
@@ -4331,45 +4244,9 @@ pub extend Litmat with Eq::{not_equal, equal}
 pub extend Litmat with Debug::{to_repr}
 
 ///|
-pub extend Litmat with @lib.OCompare::{ocompare}
-
+pub extend Litmat with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Litmat with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_Litmat(x : Litmat[TA]) -> Int {
-  match x {
-    Lit(_) => 1000000
-    Mat(_) => 1000001
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for Litmat[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Lit(a0), Lit(b0)) => @lib.compare(a0, b0)
-    (Mat(a0), Mat(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Litmat(self).compare(ocaml_rank_Litmat(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for Litmat[TA] with fn ohash_visit(self, h) {
-  match self {
-    Lit(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Mat(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Litmat with Hash::{hash, hash_combine}
 ///|
 /// `imatrix`
 pub type Imatrix[TA] = (TA, Matrix[TA])
@@ -5417,7 +5294,7 @@ fn print_matrix_i(x : Matrix[Int64]) -> Unit raise {
 
 ///|
 /// `proof`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Proof1[TA, TB, TC, TD] {
   Lemma
   Reduction
@@ -5432,80 +5309,9 @@ pub extend Proof1 with Eq::{not_equal, equal}
 pub extend Proof1 with Debug::{to_repr}
 
 ///|
-pub extend Proof1 with @lib.OCompare::{ocompare}
-
+pub extend Proof1 with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Proof1 with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA, TB, TC, TD] ocaml_rank_Proof1(x : Proof1[TA, TB, TC, TD]) -> Int {
-  match x {
-    Lemma => 0
-    Reduction => 1
-    Decomposition(_, _, _) => 1000000
-    Extension(_, _, _) => 1000001
-  }
-}
-
-///|
-pub impl[
-  TA : @lib.OCompare,
-  TB : @lib.OCompare,
-  TC : @lib.OCompare,
-  TD : @lib.OCompare,
-] @lib.OCompare for Proof1[TA, TB, TC, TD] with fn ocompare(self, other) {
-  match (self, other) {
-    (Decomposition(a0, a1, a2), Decomposition(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (Extension(a0, a1, a2), Extension(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_Proof1(self).compare(ocaml_rank_Proof1(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash, TD : @lib.OHash] @lib.OHash for Proof1[
-  TA,
-  TB,
-  TC,
-  TD,
-] with fn ohash_visit(self, h) {
-  match self {
-    Lemma => h.int(0L)
-    Reduction => h.int(1L)
-    Decomposition(a0, a1, a2) => {
-      h.block(0, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    Extension(a0, a1, a2) => {
-      h.block(1, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend Proof1 with Hash::{hash, hash_combine}
 ///|
 /// `pp_print_proof`
 fn[TA, TB, TC, TD, TE] pp_print_proof(
@@ -5632,7 +5438,7 @@ fn[TA, TB, TC, TD, TE] print_proof_def(
 
 ///|
 /// `litmat_ext`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum LitmatExt[TA] {
   Litext((Clause[TA], Clause[TA]), Clause[TA])
   Matext(Int64, (Clause[TA], Clause[TA]), ClauseExt[TA])
@@ -5645,67 +5451,9 @@ pub extend LitmatExt with Eq::{not_equal, equal}
 pub extend LitmatExt with Debug::{to_repr}
 
 ///|
-pub extend LitmatExt with @lib.OCompare::{ocompare}
-
+pub extend LitmatExt with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend LitmatExt with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_LitmatExt(x : LitmatExt[TA]) -> Int {
-  match x {
-    Litext(_, _) => 1000000
-    Matext(_, _, _) => 1000001
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for LitmatExt[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Litext(a0, a1), Litext(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Matext(a0, a1, a2), Matext(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_LitmatExt(self).compare(ocaml_rank_LitmatExt(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for LitmatExt[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Litext(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Matext(a0, a1, a2) => {
-      h.block(1, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend LitmatExt with Hash::{hash, hash_combine}
 ///|
 /// `clause_ext`
 pub type ClauseExt[TA] = (
@@ -6062,7 +5810,7 @@ fn db_v1() -> @lib.OHashtbl[Int64, @list.List[Contrapositive1[Int64]]] {
 
 ///|
 /// `insert_db`
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] insert_db(
+fn[TA : Compare + Hash, TB] insert_db(
   x823 : @lib.OHashtbl[
     TA,
     @list.List[
@@ -6304,7 +6052,7 @@ fn[TA, TB] pick(
 
 ///|
 /// `nth_clause`
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] nth_clause(
+fn[TA : Compare + Hash, TB, TC, TD] nth_clause(
   x845 : TA,
   x846 : (((TA, TB), TC), TD),
 ) -> (((TA, TB), TC), TD)? {
@@ -6319,7 +6067,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] nth_clause(
 
 ///|
 /// `nth_matrix`
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] nth_matrix(
+fn[TA : Compare + Hash, TB] nth_matrix(
   x847 : TA,
   x848 : Litmat[(TA, TB)],
 ) -> ((TA, TB), Matrix[(TA, TB)])? {
@@ -8701,34 +8449,6 @@ pub(all) struct ReconData {
   mapping : @list.List[(Int64, Int64)]
   sub : T1
 }
-
-///|
-pub extend ReconData with @lib.OCompare::{ocompare}
-
-///|
-pub extend ReconData with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for ReconData with fn ocompare(self, other) {
-  let c = @lib.compare(self.problem, other.problem)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.mapping, other.mapping)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.sub, other.sub)
-}
-
-///|
-pub impl @lib.OHash for ReconData with fn ohash_visit(self, h) {
-  h.block(0, 3)
-  h.field(self.problem)
-  h.field(self.mapping)
-  h.field(self.sub)
-}
-
 ///|
 /// `clause_index_mapping`
 fn[TA] clause_index_mapping(
@@ -8848,8 +8568,8 @@ fn prefix_problem(
 ///|
 /// `eat_proofs`
 pub fn[
-  TA : Eq + @lib.OCompare + @lib.OHash,
-  TB : Eq + @lib.OCompare + @lib.OHash,
+  TA : Compare + Hash,
+  TB : Compare + Hash,
 ] eat_proofs(
   x1033 : ReconData,
 ) -> ((
@@ -9143,8 +8863,8 @@ pub fn[
 ///|
 /// `bot_of_clause_ext`
 pub fn[
-  TA : Eq + @lib.OCompare + @lib.OHash,
-  TB : Eq + @lib.OCompare + @lib.OHash,
+  TA : Compare + Hash,
+  TB : Compare + Hash,
 ] bot_of_clause_ext(
   x1041 : ReconData,
   x1042 : (
@@ -9231,8 +8951,8 @@ pub fn[
 ///|
 /// `bot_of_litmat_ext`
 pub fn[
-  TA : Eq + @lib.OCompare + @lib.OHash,
-  TB : Eq + @lib.OCompare + @lib.OHash,
+  TA : Compare + Hash,
+  TB : Compare + Hash,
 ] bot_of_litmat_ext(
   x1048 : ReconData,
   x1049 : (
@@ -9335,8 +9055,8 @@ pub fn[
 ///|
 /// `bot_of_proof`
 pub fn[
-  TA : Eq + @lib.OCompare + @lib.OHash,
-  TB : Eq + @lib.OCompare + @lib.OHash,
+  TA : Compare + Hash,
+  TB : Compare + Hash,
 ] bot_of_proof(
   x1053 : ReconData,
   x1054 : @list.List[(@kernel.Term, @kernel.Thm)],

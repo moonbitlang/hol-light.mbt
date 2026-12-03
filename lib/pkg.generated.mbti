@@ -2,12 +2,8 @@
 package "bobzhang/hol_light/lib"
 
 import {
-  "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/num",
-  "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
-  "moonbitlang/core/immut/sorted_map",
-  "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -15,11 +11,11 @@ import {
 // Values
 pub fn[A, B, C] allpairs((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise?
 
-pub fn[K : OCompare + OHash, V] apply(Func[K, V], K) -> V raise
+pub fn[K : Compare + Hash, V] apply(Func[K, V], K) -> V raise
 
-pub fn[K : OCompare + OHash, V] apply_opt(Func[K, V], K) -> V?
+pub fn[K : Compare + Hash, V] apply_opt(Func[K, V], K) -> V?
 
-pub fn[K : OCompare + OHash, V] applyd(Func[K, V], (K) -> V raise?, K) -> V raise?
+pub fn[K : Compare + Hash, V] applyd(Func[K, V], (K) -> V raise?, K) -> V raise?
 
 pub fn[A] array_fill(FixedArray[A], Int32, Int32, A) -> Unit raise
 
@@ -43,9 +39,9 @@ pub fn[A] array_set(FixedArray[A], Int32, A) -> Unit raise
 
 pub fn[A] array_to_list(FixedArray[A]) -> @list.List[A]
 
-pub fn[A : OCompare, B] assoc(A, @list.List[(A, B)]) -> B raise
+pub fn[A : Eq, B] assoc(A, @list.List[(A, B)]) -> B raise
 
-pub fn[A : OCompare, B] assocd(A, @list.List[(A, B)], B) -> B
+pub fn[A : Eq, B] assocd(A, @list.List[(A, B)], B) -> B
 
 pub fn[A] butlast(@list.List[A]) -> @list.List[A] raise
 
@@ -65,9 +61,9 @@ pub fn close_in(InChannel) -> Unit
 
 pub fn close_out(OutChannel) -> Unit
 
-pub fn[K : OCompare, V] combine((V, V) -> V raise?, (V) -> Bool raise?, Func[K, V], Func[K, V]) -> Func[K, V] raise?
+pub fn[K : Compare, V] combine((V, V) -> V raise?, (V) -> Bool raise?, Func[K, V], Func[K, V]) -> Func[K, V] raise?
 
-pub fn[T : OCompare] compare(T, T) -> Int32
+pub fn[T : Compare] compare(T, T) -> Int32
 
 pub let cpu_time : @ref.Ref[() -> Double]
 
@@ -75,13 +71,13 @@ pub fn[A, B, C] curry(((A, B)) -> C raise?, A, B) -> C raise?
 
 pub fn decr(@ref.Ref[Int64]) -> Unit
 
-pub fn[K : OCompare + OHash, V] defined(Func[K, V], K) -> Bool
+pub fn[K : Compare + Hash, V] defined(Func[K, V], K) -> Bool
 
 pub fn div_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
 
 pub fn[A] do_list((A) -> Unit raise?, @list.List[A]) -> Unit raise?
 
-pub fn[K : OCompare, V] dom(Func[K, V]) -> @list.List[K]
+pub fn[K : Compare, V] dom(Func[K, V]) -> @list.List[K]
 
 pub fn[A] el(Int32, @list.List[A]) -> A raise
 
@@ -141,27 +137,27 @@ pub fn[A] funpow(Int32, (A) -> A raise?, A) -> A raise?
 
 pub fn gcd(Int64, Int64) -> Int64
 
-pub fn[K : OCompare, V : OCompare] graph(Func[K, V]) -> @list.List[(K, V)]
+pub fn[K : Compare, V : Compare] graph(Func[K, V]) -> @list.List[(K, V)]
 
-pub fn[T : OHash] hash(T) -> Int32
+pub fn[T : Hash] hash(T) -> Int32
 
-pub fn[K : OHash, V] hashtbl_add(OHashtbl[K, V], K, V) -> Unit
+pub fn[K : Hash, V] hashtbl_add(OHashtbl[K, V], K, V) -> Unit
 
 pub fn[K, V] hashtbl_clear(OHashtbl[K, V]) -> Unit
 
 pub fn[K, V] hashtbl_create(Int32) -> OHashtbl[K, V]
 
-pub fn[K : OCompare + OHash, V] hashtbl_find(OHashtbl[K, V], K) -> V raise
+pub fn[K : Eq + Hash, V] hashtbl_find(OHashtbl[K, V], K) -> V raise
 
 pub fn[K, V, A] hashtbl_fold((K, V, A) -> A raise?, OHashtbl[K, V], A) -> A raise?
 
 pub fn[K, V] hashtbl_length(OHashtbl[K, V]) -> Int32
 
-pub fn[K : OCompare + OHash, V] hashtbl_mem(OHashtbl[K, V], K) -> Bool
+pub fn[K : Eq + Hash, V] hashtbl_mem(OHashtbl[K, V], K) -> Bool
 
-pub fn[K : OCompare + OHash, V] hashtbl_remove(OHashtbl[K, V], K) -> Unit
+pub fn[K : Eq + Hash, V] hashtbl_remove(OHashtbl[K, V], K) -> Unit
 
-pub fn[K : OCompare + OHash, V] hashtbl_replace(OHashtbl[K, V], K, V) -> Unit
+pub fn[K : Eq + Hash, V] hashtbl_replace(OHashtbl[K, V], K, V) -> Unit
 
 pub fn[A] hd(@list.List[A]) -> A raise
 
@@ -169,9 +165,9 @@ pub fn implode(@list.List[String]) -> String
 
 pub fn incr(@ref.Ref[Int64]) -> Unit
 
-pub fn[A, B : OCompare] increasing((A) -> B raise?, A, A) -> Bool raise?
+pub fn[A, B : Compare] increasing((A) -> B raise?, A, A) -> Bool raise?
 
-pub fn[A : OCompare] index(A, @list.List[A]) -> Int32 raise
+pub fn[A : Eq] index(A, @list.List[A]) -> Int32 raise
 
 pub fn input_byte(InChannel) -> Int64 raise
 
@@ -179,7 +175,7 @@ pub fn input_char(InChannel) -> Char raise
 
 pub fn input_line(InChannel) -> String raise
 
-pub fn[A : OCompare] insert(A, @list.List[A]) -> @list.List[A]
+pub fn[A : Eq] insert(A, @list.List[A]) -> @list.List[A]
 
 pub fn[A] insert_eq((A, A) -> Bool raise?, A, @list.List[A]) -> @list.List[A] raise?
 
@@ -189,7 +185,7 @@ pub fn int64_to_int(Int64) -> Int32
 
 pub fn int_of_string(String) -> Int32 raise
 
-pub fn[A : OCompare] intersect(@list.List[A], @list.List[A]) -> @list.List[A]
+pub fn[A : Eq] intersect(@list.List[A], @list.List[A]) -> @list.List[A]
 
 pub fn[K, V] is_undefined(Func[K, V]) -> Bool
 
@@ -207,7 +203,7 @@ pub fn[A] length(@list.List[A]) -> Int32
 
 pub fn[A] list_append(@list.List[A], @list.List[A]) -> @list.List[A]
 
-pub fn[A : OCompare, B] list_assoc(A, @list.List[(A, B)]) -> B raise
+pub fn[A : Eq, B] list_assoc(A, @list.List[(A, B)]) -> B raise
 
 pub fn[A, B] list_combine(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
 
@@ -225,13 +221,13 @@ pub fn[A, B, C] list_map2((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @
 
 pub fn[A, B] list_mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
-pub fn[A : OCompare, B] list_mem_assoc(A, @list.List[(A, B)]) -> Bool
+pub fn[A : Eq, B] list_mem_assoc(A, @list.List[(A, B)]) -> Bool
 
 pub fn[A] list_nth(@list.List[A], Int32) -> A raise
 
 pub fn[A] list_partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
 
-pub fn[A : OCompare, B] list_remove_assoc(A, @list.List[(A, B)]) -> @list.List[(A, B)]
+pub fn[A : Eq, B] list_remove_assoc(A, @list.List[(A, B)]) -> @list.List[(A, B)]
 
 pub fn[A, B] list_rev_map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
@@ -251,7 +247,7 @@ pub fn[A, B] mapfilter((A) -> B raise, @list.List[A]) -> @list.List[B] raise
 
 pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
-pub fn[A : OCompare] mem(A, @list.List[A]) -> Bool
+pub fn[A : Eq] mem(A, @list.List[A]) -> Bool
 
 pub fn[A] merge((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
 
@@ -277,7 +273,7 @@ pub fn[A] qmap((A) -> A raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[T] raise_error(Error) -> T raise
 
-pub fn[K, V : OCompare] ran(Func[K, V]) -> @list.List[V]
+pub fn[K, V : Compare] ran(Func[K, V]) -> @list.List[V]
 
 pub fn random_bits() -> Int64
 
@@ -307,9 +303,9 @@ pub fn[A] rev(@list.List[A]) -> @list.List[A]
 
 pub fn[A] rev_append(@list.List[A], @list.List[A]) -> @list.List[A]
 
-pub fn[A, B : OCompare] rev_assoc(B, @list.List[(A, B)]) -> A raise
+pub fn[A, B : Eq] rev_assoc(B, @list.List[(A, B)]) -> A raise
 
-pub fn[A, B : OCompare] rev_assocd(B, @list.List[(A, B)], A) -> A
+pub fn[A, B : Eq] rev_assocd(B, @list.List[(A, B)], A) -> A
 
 pub fn[A, B] rev_itlist((A, B) -> B raise?, @list.List[A], B) -> B raise?
 
@@ -317,13 +313,13 @@ pub fn[A, B, C] rev_itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B],
 
 pub fn[A, B] rev_splitlist((A) -> (A, B) raise, A) -> (A, @list.List[B]) raise
 
-pub fn[A : OCompare] set_eq(@list.List[A], @list.List[A]) -> Bool
+pub fn[A : Eq] set_eq(@list.List[A], @list.List[A]) -> Bool
 
-pub fn[A : OCompare] setify(@list.List[A]) -> @list.List[A]
+pub fn[A : Compare] setify(@list.List[A]) -> @list.List[A]
 
 pub fn[A, B] shareout(@list.List[@list.List[A]], @list.List[B]) -> @list.List[@list.List[B]] raise
 
-pub fn[K : OCompare + OHash, V] single(K, V) -> Func[K, V]
+pub fn[K : Compare + Hash, V] single(K, V) -> Func[K, V]
 
 pub fn[A] sort((A, A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
@@ -353,9 +349,9 @@ pub fn strings_of_file(String) -> @list.List[String] raise
 
 pub fn[A] striplist((A) -> (A, A) raise, A) -> @list.List[A] raise
 
-pub fn[A : OCompare] subset(@list.List[A], @list.List[A]) -> Bool
+pub fn[A : Eq] subset(@list.List[A], @list.List[A]) -> Bool
 
-pub fn[A : OCompare] subtract(@list.List[A], @list.List[A]) -> @list.List[A]
+pub fn[A : Eq] subtract(@list.List[A], @list.List[A]) -> @list.List[A]
 
 pub fn[A] subtract_eq((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
 
@@ -373,31 +369,31 @@ pub fn[A, B] time((A) -> B raise, A) -> B raise
 
 pub fn[A] tl(@list.List[A]) -> @list.List[A] raise
 
-pub fn[K : OCompare + OHash, V] tryapplyd(Func[K, V], K, V) -> V
+pub fn[K : Compare + Hash, V] tryapplyd(Func[K, V], K, V) -> V
 
 pub fn[A, B] tryfind((A) -> B raise, @list.List[A]) -> B raise
 
 pub fn[A, B, C] uncurry((A, B) -> C raise?, (A, B)) -> C raise?
 
-pub fn[K : OCompare + OHash, V] undefine(K, Func[K, V]) -> Func[K, V]
+pub fn[K : Compare + Hash, V] undefine(K, Func[K, V]) -> Func[K, V]
 
 pub fn[K, V] undefined() -> Func[K, V]
 
-pub fn[A : OCompare] union(@list.List[A], @list.List[A]) -> @list.List[A]
+pub fn[A : Eq] union(@list.List[A], @list.List[A]) -> @list.List[A]
 
 pub fn[A] union_eq((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
 
-pub fn[A : OCompare] unions(@list.List[@list.List[A]]) -> @list.List[A]
+pub fn[A : Eq] unions(@list.List[@list.List[A]]) -> @list.List[A]
 
 pub fn[A] unions_eq((A, A) -> Bool raise?, @list.List[@list.List[A]]) -> @list.List[A] raise?
 
-pub fn[A : OCompare] uniq(@list.List[A]) -> @list.List[A]
+pub fn[A : Eq] uniq(@list.List[A]) -> @list.List[A]
 
 pub fn unix_mkdir(String, Int64) -> Unit
 
 pub fn[A, B] unzip(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
-pub fn[K : OCompare + OHash, V] update(K, V, Func[K, V]) -> Func[K, V]
+pub fn[K : Compare + Hash, V] update(K, V, Func[K, V]) -> Func[K, V]
 
 pub let verbose : @ref.Ref[Bool]
 
@@ -453,33 +449,26 @@ pub fn[T] Cell::is_set(Self[T]) -> Bool
 pub fn[T] Cell::new(String) -> Self[T]
 pub fn[T] Cell::set(Self[T], T) -> Unit
 
-#derive(Eq)
+#derive(Compare, Eq, Hash)
 pub enum Func[K, V] {
   Empty
   Leaf(Int32, @list.List[(K, V)])
   Branch(Int32, Int32, Func[K, V], Func[K, V])
 }
+pub fn[K : Compare, V : Compare] Func::compare(Self[K, V], Self[K, V]) -> Int32
 pub fn[K : Eq, V : Eq] Func::equal(Self[K, V], Self[K, V]) -> Bool
+pub fn[K : Compare, V : Compare] Func::ge(Self[K, V], Self[K, V]) -> Bool
+pub fn[K : Compare, V : Compare] Func::gt(Self[K, V], Self[K, V]) -> Bool
+pub fn[K : Hash, V : Hash] Func::hash(Self[K, V]) -> Int32
+pub fn[K : Hash, V : Hash] Func::hash_combine(Self[K, V], Hasher) -> Unit
+pub fn[K : Compare, V : Compare] Func::le(Self[K, V], Self[K, V]) -> Bool
+pub fn[K : Compare, V : Compare] Func::lt(Self[K, V], Self[K, V]) -> Bool
 pub fn[K : Eq, V : Eq] Func::not_equal(Self[K, V], Self[K, V]) -> Bool
-pub fn[K : OCompare, V : OCompare] Func::ocompare(Self[K, V], Self[K, V]) -> Int32
-pub fn[K : OHash, V : OHash] Func::ohash_visit(Self[K, V], OHasher) -> Unit
-pub impl[K : OCompare, V : OCompare] OCompare for Func[K, V]
-pub impl[K : OHash, V : OHash] OHash for Func[K, V]
 
 pub struct InChannel {
   text : String
   mut pos : Int32
 }
-
-pub struct OHasher {
-  // private fields
-}
-pub fn OHasher::block(Self, Int32, Int32) -> Unit
-pub fn OHasher::bytes(Self, Bytes) -> Unit
-pub fn OHasher::double(Self, Double) -> Unit
-pub fn[T : OHash] OHasher::field(Self, T) -> Unit
-pub fn OHasher::int(Self, Int64) -> Unit
-pub fn OHasher::string(Self, String) -> Unit
 
 pub struct OHashtbl[K, V] {
   // private fields
@@ -497,52 +486,3 @@ pub struct OutChannel {
 // Type aliases
 
 // Traits
-pub(open) trait OCompare {
-  fn ocompare(Self, Self) -> Int32
-}
-pub impl OCompare for Unit
-pub impl OCompare for Bool
-pub impl OCompare for Char
-pub impl OCompare for Int32
-pub impl OCompare for Int64
-pub impl OCompare for Double
-pub impl OCompare for String
-pub impl[A : OCompare] OCompare for A?
-pub impl[A : OCompare] OCompare for FixedArray[A]
-pub impl OCompare for @kernel.HolType
-pub impl OCompare for @kernel.Term
-pub impl OCompare for @kernel.Thm
-pub impl OCompare for @num.Num
-pub impl OCompare for @bigint.BigInt
-pub impl[K : OCompare, V : OCompare] OCompare for @sorted_map.SortedMap[K, V]
-pub impl[A : OCompare] OCompare for @sorted_set.SortedSet[A]
-pub impl[A : OCompare] OCompare for @list.List[A]
-pub impl[A : OCompare] OCompare for @ref.Ref[A]
-pub impl[A : OCompare, B : OCompare] OCompare for (A, B)
-pub impl[A : OCompare, B : OCompare, C : OCompare] OCompare for (A, B, C)
-pub impl[A : OCompare, B : OCompare, C : OCompare, D : OCompare] OCompare for (A, B, C, D)
-
-pub(open) trait OHash {
-  fn ohash_visit(Self, OHasher) -> Unit
-}
-pub impl OHash for Unit
-pub impl OHash for Bool
-pub impl OHash for Char
-pub impl OHash for Int32
-pub impl OHash for Int64
-pub impl OHash for Double
-pub impl OHash for String
-pub impl[A : OHash] OHash for A?
-pub impl[A : OHash] OHash for FixedArray[A]
-pub impl OHash for @kernel.HolType
-pub impl OHash for @kernel.Term
-pub impl OHash for @kernel.Thm
-pub impl OHash for @num.Num
-pub impl OHash for @bigint.BigInt
-pub impl[K : OHash, V : OHash] OHash for @sorted_map.SortedMap[K, V]
-pub impl[A : OHash] OHash for @sorted_set.SortedSet[A]
-pub impl[A : OHash] OHash for @list.List[A]
-pub impl[A : OHash] OHash for @ref.Ref[A]
-pub impl[A : OHash, B : OHash] OHash for (A, B)
-pub impl[A : OHash, B : OHash, C : OHash] OHash for (A, B, C)
-pub impl[A : OHash, B : OHash, C : OHash, D : OHash] OHash for (A, B, C, D)

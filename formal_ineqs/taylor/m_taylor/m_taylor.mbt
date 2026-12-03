@@ -1312,7 +1312,7 @@ pub fn in_tm() -> @kernel.Term {
 
 ///|
 /// `add_to_hash`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_to_hash(x372 : @lib.OHashtbl[TA, TB], x373 : Int64, x374 : TA, x375 : TB) -> Unit {
+pub fn[TA : Compare + Hash, TB] add_to_hash(x372 : @lib.OHashtbl[TA, TB], x373 : Int64, x374 : TA, x375 : TB) -> Unit {
   let tbl = x372
   let max_size = x373
   let key = x374

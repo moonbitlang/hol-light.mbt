@@ -26,7 +26,7 @@ pub fn is_compl(Int64, Int64) -> Bool raise
 
 pub fn isrootclauseidx(FixedArray[Clause], Int64) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] issameclause(TA, TA) -> Bool
+pub fn[TA : Compare + Hash] issameclause(TA, TA) -> Bool
 
 pub fn literaltoint2(@kernel.Term) -> Int64 raise
 
@@ -55,33 +55,39 @@ pub fn sat_getint(@lib.InChannel) -> Int64 raise
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Clause {
   Blank
   Chain(@list.List[(Int64, Int64)], Int64)
   Root(Rootc)
   Learnt(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])
 }
+pub fn Clause::compare(Self, Self) -> Int32
 pub fn Clause::equal(Self, Self) -> Bool
+pub fn Clause::ge(Self, Self) -> Bool
+pub fn Clause::gt(Self, Self) -> Bool
+pub fn Clause::hash(Self) -> Int32
+pub fn Clause::hash_combine(Self, Hasher) -> Unit
+pub fn Clause::le(Self, Self) -> Bool
+pub fn Clause::lt(Self, Self) -> Bool
 pub fn Clause::not_equal(Self, Self) -> Bool
-pub fn Clause::ocompare(Self, Self) -> Int32
-pub fn Clause::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Clause::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Clause
-pub impl @lib.OHash for Clause
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Rootc {
   Rthm(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)], @kernel.Term, @kernel.Thm)
   Ll(@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)])
 }
+pub fn Rootc::compare(Self, Self) -> Int32
 pub fn Rootc::equal(Self, Self) -> Bool
+pub fn Rootc::ge(Self, Self) -> Bool
+pub fn Rootc::gt(Self, Self) -> Bool
+pub fn Rootc::hash(Self) -> Int32
+pub fn Rootc::hash_combine(Self, Hasher) -> Unit
+pub fn Rootc::le(Self, Self) -> Bool
+pub fn Rootc::lt(Self, Self) -> Bool
 pub fn Rootc::not_equal(Self, Self) -> Bool
-pub fn Rootc::ocompare(Self, Self) -> Int32
-pub fn Rootc::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Rootc::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Rootc
-pub impl @lib.OHash for Rootc
 
 // Type aliases
 

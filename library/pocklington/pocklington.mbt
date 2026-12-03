@@ -25763,7 +25763,7 @@ pub fn multifactor(x : @num.Num) -> @list.List[@num.Num] raise {
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] multilist_l(
+fn[TA : Compare + Hash] multilist_l(
   x2707 : @list.List[(TA, @num.Num)],
 ) -> @list.List[TA] raise {
   let l = x2707
@@ -25778,7 +25778,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] multilist_l(
 
 ///|
 /// `certificate`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Certificate {
   Prime_2
   Primroot_and_factors(
@@ -25797,38 +25797,9 @@ pub extend Certificate with Eq::{not_equal, equal}
 pub extend Certificate with Debug::{to_repr}
 
 ///|
-pub extend Certificate with @lib.OCompare::{ocompare}
-
+pub extend Certificate with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Certificate with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Certificate(x : Certificate) -> Int {
-  match x {
-    Prime_2 => 0
-    Primroot_and_factors(_) => 1000000
-  }
-}
-
-///|
-pub impl @lib.OCompare for Certificate with fn ocompare(self, other) {
-  match (self, other) {
-    (Primroot_and_factors(a0), Primroot_and_factors(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Certificate(self).compare(ocaml_rank_Certificate(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Certificate with fn ohash_visit(self, h) {
-  match self {
-    Prime_2 => h.int(0L)
-    Primroot_and_factors(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Certificate with Hash::{hash, hash_combine}
 ///|
 /// find_primitive_root
 fn step_207() -> Unit {
@@ -26049,7 +26020,7 @@ pub fn prime_theorem_cache() -> Ref[@list.List[(@num.Num, @kernel.Thm)]] {
 
 ///|
 /// `lookup_under_num`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lookup_under_num(
+pub fn[TA : Compare + Hash] lookup_under_num(
   x2739 : @num.Num,
   x2740 : @list.List[(@num.Num, TA)],
 ) -> TA raise {

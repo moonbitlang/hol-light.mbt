@@ -6,7 +6,7 @@ pub type TsetT = @list.List[@kernel.Term]
 
 ///|
 /// `t`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum TypeAnnotedTermT {
   Var_(String, @kernel.HolType)
   Const_(String, @kernel.HolType, @kernel.Term)
@@ -21,103 +21,12 @@ pub extend TypeAnnotedTermT with Eq::{not_equal, equal}
 pub extend TypeAnnotedTermT with Debug::{to_repr}
 
 ///|
-pub extend TypeAnnotedTermT with @lib.OCompare::{ocompare}
-
+pub extend TypeAnnotedTermT with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend TypeAnnotedTermT with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_TypeAnnotedTermT(x : TypeAnnotedTermT) -> Int {
-  match x {
-    Var_(_, _) => 1000000
-    Const_(_, _, _) => 1000001
-    Comb_(_, _, _) => 1000002
-    Abs_(_, _, _) => 1000003
-  }
-}
-
-///|
-pub impl @lib.OCompare for TypeAnnotedTermT with fn ocompare(self, other) {
-  match (self, other) {
-    (Var_(a0, a1), Var_(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Const_(a0, a1, a2), Const_(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (Comb_(a0, a1, a2), Comb_(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (Abs_(a0, a1, a2), Abs_(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ =>
-      ocaml_rank_TypeAnnotedTermT(self).compare(
-        ocaml_rank_TypeAnnotedTermT(other),
-      )
-  }
-}
-
-///|
-pub impl @lib.OHash for TypeAnnotedTermT with fn ohash_visit(self, h) {
-  match self {
-    Var_(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Const_(a0, a1, a2) => {
-      h.block(1, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    Comb_(a0, a1, a2) => {
-      h.block(2, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    Abs_(a0, a1, a2) => {
-      h.block(3, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend TypeAnnotedTermT with Hash::{hash, hash_combine}
 ///|
 /// `term_label`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum FoNetsTermLabel {
   Vnet(Int64)
   Lcnet(String, Int64)
@@ -132,74 +41,12 @@ pub extend FoNetsTermLabel with Eq::{not_equal, equal}
 pub extend FoNetsTermLabel with Debug::{to_repr}
 
 ///|
-pub extend FoNetsTermLabel with @lib.OCompare::{ocompare}
-
+pub extend FoNetsTermLabel with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend FoNetsTermLabel with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_FoNetsTermLabel(x : FoNetsTermLabel) -> Int {
-  match x {
-    Vnet(_) => 1000000
-    Lcnet(_, _) => 1000001
-    Cnet(_, _) => 1000002
-    Lnet(_) => 1000003
-  }
-}
-
-///|
-pub impl @lib.OCompare for FoNetsTermLabel with fn ocompare(self, other) {
-  match (self, other) {
-    (Vnet(a0), Vnet(b0)) => @lib.compare(a0, b0)
-    (Lcnet(a0, a1), Lcnet(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Cnet(a0, a1), Cnet(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Lnet(a0), Lnet(b0)) => @lib.compare(a0, b0)
-    _ =>
-      ocaml_rank_FoNetsTermLabel(self).compare(
-        ocaml_rank_FoNetsTermLabel(other),
-      )
-  }
-}
-
-///|
-pub impl @lib.OHash for FoNetsTermLabel with fn ohash_visit(self, h) {
-  match self {
-    Vnet(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Lcnet(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Cnet(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Lnet(a0) => {
-      h.block(3, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend FoNetsTermLabel with Hash::{hash, hash_combine}
 ///|
 /// `t`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum FoNetsT[TA] {
   Netnode(@list.List[(FoNetsTermLabel, FoNetsT[TA])], @list.List[TA])
 }
@@ -211,44 +58,12 @@ pub extend FoNetsT with Eq::{not_equal, equal}
 pub extend FoNetsT with Debug::{to_repr}
 
 ///|
-pub extend FoNetsT with @lib.OCompare::{ocompare}
-
+pub extend FoNetsT with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend FoNetsT with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for FoNetsT[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Netnode(a0, a1), Netnode(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for FoNetsT[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Netnode(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend FoNetsT with Hash::{hash, hash_combine}
 ///|
 /// `t`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum VarianceT {
   Co
   Contra
@@ -261,34 +76,9 @@ pub extend VarianceT with Eq::{not_equal, equal}
 pub extend VarianceT with Debug::{to_repr}
 
 ///|
-pub extend VarianceT with @lib.OCompare::{ocompare}
-
+pub extend VarianceT with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend VarianceT with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_VarianceT(x : VarianceT) -> Int {
-  match x {
-    Co => 0
-    Contra => 1
-  }
-}
-
-///|
-pub impl @lib.OCompare for VarianceT with fn ocompare(self, other) {
-  match (self, other) {
-    _ => ocaml_rank_VarianceT(self).compare(ocaml_rank_VarianceT(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for VarianceT with fn ohash_visit(self, h) {
-  match self {
-    Co => h.int(0L)
-    Contra => h.int(1L)
-  }
-}
-
+pub extend VarianceT with Hash::{hash, hash_combine}
 ///|
 /// `imp_conv`
 pub type ImpconvImpConv = (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise
@@ -305,7 +95,7 @@ pub(all) enum ImpconvWithContext[TA] {
 
 ///|
 /// `atomic`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum ImpconvAtomic {
   Atomic
   Non_atomic
@@ -318,34 +108,9 @@ pub extend ImpconvAtomic with Eq::{not_equal, equal}
 pub extend ImpconvAtomic with Debug::{to_repr}
 
 ///|
-pub extend ImpconvAtomic with @lib.OCompare::{ocompare}
-
+pub extend ImpconvAtomic with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend ImpconvAtomic with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_ImpconvAtomic(x : ImpconvAtomic) -> Int {
-  match x {
-    Atomic => 0
-    Non_atomic => 1
-  }
-}
-
-///|
-pub impl @lib.OCompare for ImpconvAtomic with fn ocompare(self, other) {
-  match (self, other) {
-    _ => ocaml_rank_ImpconvAtomic(self).compare(ocaml_rank_ImpconvAtomic(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for ImpconvAtomic with fn ohash_visit(self, h) {
-  match self {
-    Atomic => h.int(0L)
-    Non_atomic => h.int(1L)
-  }
-}
-
+pub extend ImpconvAtomic with Hash::{hash, hash_combine}
 ///|
 /// `annot_conv`
 pub type ImpconvAnnotConv = (@kernel.Term) -> (

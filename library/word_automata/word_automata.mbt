@@ -311,9 +311,9 @@ pub fn reachable_state_tac(
 
 ///|
 fn[
-  TA : Eq + @lib.OCompare + @lib.OHash,
+  TA : Compare + Hash,
   TB,
-  TC : Eq + @lib.OCompare + @lib.OHash,
+  TC : Compare + Hash,
   TD,
   TE,
   TF,

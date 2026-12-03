@@ -2,7 +2,7 @@
 
 ///|
 /// `history`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum History {
   Start(Int64)
   Mmul((@num.Num, @list.List[Int64]), History)
@@ -16,62 +16,9 @@ pub extend History with Eq::{not_equal, equal}
 pub extend History with Debug::{to_repr}
 
 ///|
-pub extend History with @lib.OCompare::{ocompare}
-
+pub extend History with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend History with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_History(x : History) -> Int {
-  match x {
-    Start(_) => 1000000
-    Mmul(_, _) => 1000001
-    Add(_, _) => 1000002
-  }
-}
-
-///|
-pub impl @lib.OCompare for History with fn ocompare(self, other) {
-  match (self, other) {
-    (Start(a0), Start(b0)) => @lib.compare(a0, b0)
-    (Mmul(a0, a1), Mmul(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Add(a0, a1), Add(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_History(self).compare(ocaml_rank_History(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for History with fn ohash_visit(self, h) {
-  match self {
-    Start(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Mmul(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Add(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend History with Hash::{hash, hash_combine}
 ///|
 /// RING_AND_IDEAL_CONV
 fn step_1() -> Unit raise {
@@ -2003,7 +1950,7 @@ pub fn ring_and_ideal_conv(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] lexorder_l(
+fn[TA : Compare + Hash] lexorder_l(
   x1 : @list.List[TA],
   x2 : @list.List[TA],
 ) -> Bool raise {
@@ -2056,7 +2003,7 @@ fn[TB] grob_pow_l(
 }
 
 ///|
-fn[TC : Eq + @lib.OCompare + @lib.OHash, TD, TE] mlcm_l(
+fn[TC : Compare + Hash, TD, TE] mlcm_l(
   x48 : (TE, @list.List[TC]),
   x49 : (TD, @list.List[TC]),
 ) -> (@num.Num, @list.List[TC]) raise {
@@ -2100,7 +2047,7 @@ fn[TF] orthogonal_l(
 }
 
 ///|
-fn[TG : Eq + @lib.OCompare + @lib.OHash] monic_l(
+fn[TG : Compare + Hash] monic_l(
   x74 : @list.List[(@num.Num, @list.List[TG])],
   x75 : History,
 ) -> (@list.List[(@num.Num, @list.List[TG])], History) raise {
@@ -2138,7 +2085,7 @@ fn[TH, TI, TJ, TK] forder_l(
 }
 
 ///|
-fn[TL : Eq + @lib.OCompare + @lib.OHash] poly_lt_l(
+fn[TL : Compare + Hash] poly_lt_l(
   x82 : @list.List[(@num.Num, TL)],
   x83 : @list.List[(@num.Num, TL)],
 ) -> Bool raise {
@@ -2160,7 +2107,7 @@ fn[TL : Eq + @lib.OCompare + @lib.OHash] poly_lt_l(
 }
 
 ///|
-fn[TM : Eq + @lib.OCompare + @lib.OHash, TN] align_l(
+fn[TM : Compare + Hash, TN] align_l(
   x84 : (@list.List[(@num.Num, TM)], TN),
   x85 : (@list.List[(@num.Num, TM)], TN),
 ) -> ((@list.List[(@num.Num, TM)], TN), (@list.List[(@num.Num, TM)], TN)) raise {
@@ -2173,7 +2120,7 @@ fn[TM : Eq + @lib.OCompare + @lib.OHash, TN] align_l(
 }
 
 ///|
-fn[TO : Eq + @lib.OCompare + @lib.OHash] poly_eq_l(
+fn[TO : Compare + Hash] poly_eq_l(
   x86 : @list.List[(@num.Num, TO)],
   x87 : @list.List[(@num.Num, TO)],
 ) -> Bool {
@@ -2192,9 +2139,9 @@ fn[TO : Eq + @lib.OCompare + @lib.OHash] poly_eq_l(
 
 ///|
 fn[
-  TP : Eq + @lib.OCompare + @lib.OHash,
+  TP : Compare + Hash,
   TQ,
-  TR : Eq + @lib.OCompare + @lib.OHash,
+  TR : Compare + Hash,
   TS,
   TT,
   TU,

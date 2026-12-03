@@ -3,7 +3,6 @@ package "bobzhang/hol_light/rqe/rqe_tactics_ext"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -11,7 +10,7 @@ import {
 // Values
 pub fn auto_theta(@kernel.HolType, @kernel.HolType) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] auto_theta_list(@list.List[(TA, @kernel.HolType)], @list.List[(TA, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise
+pub fn[TA : Compare + Hash] auto_theta_list(@list.List[(TA, @kernel.HolType)], @list.List[(TA, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise
 
 pub fn auto_type(@kernel.Term, @kernel.Term) -> @kernel.Term raise
 

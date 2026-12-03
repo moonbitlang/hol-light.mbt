@@ -1592,7 +1592,7 @@ pub fn front_conj_conv(x172 : @list.List[@kernel.Term], x173 : @kernel.Term) -> 
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] remove_l(x174 : TA, x175 : @list.List[TA]) -> @list.List[TA] raise {
+fn[TA : Compare + Hash] remove_l(x174 : TA, x175 : @list.List[TA]) -> @list.List[TA] raise {
   let x = x174
   let l = x175
   if (@lib.hd(l) == x) {

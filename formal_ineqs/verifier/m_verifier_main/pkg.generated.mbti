@@ -7,7 +7,6 @@ import {
   "bobzhang/hol_light/formal_ineqs/verifier/certificate",
   "bobzhang/hol_light/formal_ineqs/verifier/m_verifier_build",
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -61,7 +60,7 @@ pub fn verify_ineq_and_rewrite(@list.List[@kernel.Thm], VerificationParameters, 
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct VerificationParameters {
   allow_derivatives : Bool
   convex_flag : Bool
@@ -73,27 +72,33 @@ pub(all) struct VerificationParameters {
   eps_width : Double
   test_certificate : Bool
 }
+pub fn VerificationParameters::compare(Self, Self) -> Int32
 pub fn VerificationParameters::equal(Self, Self) -> Bool
+pub fn VerificationParameters::ge(Self, Self) -> Bool
+pub fn VerificationParameters::gt(Self, Self) -> Bool
+pub fn VerificationParameters::hash(Self) -> Int32
+pub fn VerificationParameters::hash_combine(Self, Hasher) -> Unit
+pub fn VerificationParameters::le(Self, Self) -> Bool
+pub fn VerificationParameters::lt(Self, Self) -> Bool
 pub fn VerificationParameters::not_equal(Self, Self) -> Bool
-pub fn VerificationParameters::ocompare(Self, Self) -> Int32
-pub fn VerificationParameters::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn VerificationParameters::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for VerificationParameters
-pub impl @lib.OHash for VerificationParameters
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct VerificationStats {
   total_time : Double
   formal_verification_time : Double
   certificate : @certificate.CertificateStats
 }
+pub fn VerificationStats::compare(Self, Self) -> Int32
 pub fn VerificationStats::equal(Self, Self) -> Bool
+pub fn VerificationStats::ge(Self, Self) -> Bool
+pub fn VerificationStats::gt(Self, Self) -> Bool
+pub fn VerificationStats::hash(Self) -> Int32
+pub fn VerificationStats::hash_combine(Self, Hasher) -> Unit
+pub fn VerificationStats::le(Self, Self) -> Bool
+pub fn VerificationStats::lt(Self, Self) -> Bool
 pub fn VerificationStats::not_equal(Self, Self) -> Bool
-pub fn VerificationStats::ocompare(Self, Self) -> Int32
-pub fn VerificationStats::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn VerificationStats::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for VerificationStats
-pub impl @lib.OHash for VerificationStats
 
 // Type aliases
 

@@ -2704,7 +2704,7 @@ pub fn bm_skip_clause(
 
 ///|
 /// `discrim_tree`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum DiscrimTree[TA] {
   Leaf_dt(TA)
   Split_dt(Int64, @kernel.Term, DiscrimTree[TA], DiscrimTree[TA])
@@ -2717,65 +2717,9 @@ pub extend DiscrimTree with Eq::{not_equal, equal}
 pub extend DiscrimTree with Debug::{to_repr}
 
 ///|
-pub extend DiscrimTree with @lib.OCompare::{ocompare}
-
+pub extend DiscrimTree with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend DiscrimTree with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_DiscrimTree(x : DiscrimTree[TA]) -> Int {
-  match x {
-    Leaf_dt(_) => 1000000
-    Split_dt(_, _, _, _) => 1000001
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for DiscrimTree[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Leaf_dt(a0), Leaf_dt(b0)) => @lib.compare(a0, b0)
-    (Split_dt(a0, a1, a2, a3), Split_dt(b0, b1, b2, b3)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a2, b2)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a3, b3)
-    }
-    _ => ocaml_rank_DiscrimTree(self).compare(ocaml_rank_DiscrimTree(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for DiscrimTree[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Leaf_dt(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Split_dt(a0, a1, a2, a3) => {
-      h.block(1, 4)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-      h.field(a3)
-    }
-  }
-}
-
+pub extend DiscrimTree with Hash::{hash, hash_combine}
 ///|
 /// `map_dt`
 pub fn[TA, TB] map_dt(

@@ -3020,7 +3020,7 @@ pub fn norm_arith(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] augment_norm_l(x281 : TA, x282 : @kernel.Term, x283 : @list.List[(TA, @kernel.Term)]) -> @list.List[(TA, @kernel.Term)] {
+fn[TA : Compare + Hash] augment_norm_l(x281 : TA, x282 : @kernel.Term, x283 : @list.List[(TA, @kernel.Term)]) -> @list.List[(TA, @kernel.Term)] {
   let b = x281
   let tm = x282
   let acc = x283
@@ -3052,7 +3052,7 @@ fn[TC] lincomb_cmul_l(x291 : @num.Num, x292 : @lib.Func[TC, @num.Num]) -> @lib.F
 }
 
 ///|
-fn[TD : Eq + @lib.OCompare + @lib.OHash] lincomb_add_l(x295 : @lib.Func[TD, @num.Num], x296 : @lib.Func[TD, @num.Num]) -> @lib.Func[TD, @num.Num] {
+fn[TD : Compare + Hash] lincomb_add_l(x295 : @lib.Func[TD, @num.Num], x296 : @lib.Func[TD, @num.Num]) -> @lib.Func[TD, @num.Num] {
   let l_1 = x295
   let r_1 = x296
   @lib.combine(fn(x297 : @num.Num, x298 : @num.Num) -> @num.Num {
@@ -3064,21 +3064,21 @@ fn[TD : Eq + @lib.OCompare + @lib.OHash] lincomb_add_l(x295 : @lib.Func[TD, @num
 }
 
 ///|
-fn[TE : Eq + @lib.OCompare + @lib.OHash] lincomb_sub_l(x300 : @lib.Func[TE, @num.Num], x301 : @lib.Func[TE, @num.Num]) -> @lib.Func[TE, @num.Num] {
+fn[TE : Compare + Hash] lincomb_sub_l(x300 : @lib.Func[TE, @num.Num], x301 : @lib.Func[TE, @num.Num]) -> @lib.Func[TE, @num.Num] {
   let l_2 = x300
   let r_2 = x301
   lincomb_add_l(l_2, lincomb_neg_l(r_2))
 }
 
 ///|
-fn[TF : Eq + @lib.OCompare + @lib.OHash] lincomb_eq_l(x302 : @lib.Func[TF, @num.Num], x303 : @lib.Func[TF, @num.Num]) -> Bool {
+fn[TF : Compare + Hash] lincomb_eq_l(x302 : @lib.Func[TF, @num.Num], x303 : @lib.Func[TF, @num.Num]) -> Bool {
   let l_3 = x302
   let r_3 = x303
   (lincomb_sub_l(l_3, r_3) == @lib.undefined())
 }
 
 ///|
-fn[TG : Eq + @lib.OCompare + @lib.OHash] flip_l(x318 : TG, x319 : @lib.Func[TG, @num.Num]) -> @lib.Func[TG, @num.Num] raise {
+fn[TG : Compare + Hash] flip_l(x318 : TG, x319 : @lib.Func[TG, @num.Num]) -> @lib.Func[TG, @num.Num] raise {
   let v_1 = x318
   let eq = x319
   if @lib.defined(eq, v_1) {
@@ -3104,7 +3104,7 @@ fn[TH] allsubsets_l(x320 : @list.List[TH]) -> @list.List[@list.List[TH]] raise {
 }
 
 ///|
-fn[TI : Eq + @lib.OCompare + @lib.OHash] evaluate_l(x322 : @lib.Func[TI, @num.Num], x323 : @lib.Func[TI, @num.Num]) -> @num.Num raise {
+fn[TI : Compare + Hash] evaluate_l(x322 : @lib.Func[TI, @num.Num], x323 : @lib.Func[TI, @num.Num]) -> @num.Num raise {
   let env = x322
   let lin = x323
   @lib.foldr(fn(x324 : TI, x325 : @num.Num, x326 : @num.Num) -> @num.Num raise {

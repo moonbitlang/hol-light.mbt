@@ -3,7 +3,6 @@ package "bobzhang/hol_light/firstorder"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/meson",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -56,9 +55,9 @@ pub fn reset_vars(Unit) -> Unit raise
 
 pub fn[TA] take_drop(Int64) -> (@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union1(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+pub fn[TA : Compare + Hash] union1(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union2(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+pub fn[TA : Compare + Hash] union2(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 
 // Errors
 

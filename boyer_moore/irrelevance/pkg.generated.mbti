@@ -3,12 +3,11 @@ package "bobzhang/hol_light/boyer_moore/irrelevance"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
 }
 
 // Values
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] build_disj((@list.List[(@kernel.Term, TA)], @list.List[(@kernel.Term, TA)]), @kernel.Thm) -> @kernel.Thm raise
+pub fn[TA : Compare + Hash] build_disj((@list.List[(@kernel.Term, TA)], @list.List[(@kernel.Term, TA)]), @kernel.Thm) -> @kernel.Thm raise
 
 pub fn contains_recursive_fun(@list.List[@kernel.Term]) -> Bool raise
 
@@ -30,9 +29,9 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] merge_numbered_lists(@list.List[(TA, TB)], @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB : Compare + Hash] merge_numbered_lists(@list.List[(TA, TB)], @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] partition_literals(@list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise
+pub fn[TA : Compare + Hash] partition_literals(@list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise
 
 // Errors
 

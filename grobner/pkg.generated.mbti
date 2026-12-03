@@ -3,7 +3,6 @@ package "bobzhang/hol_light/grobner"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
@@ -23,19 +22,22 @@ pub fn ring_and_ideal_conv(((@kernel.Term) -> @num.Num raise, (@num.Num) -> @ker
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum History {
   Start(Int64)
   Mmul((@num.Num, @list.List[Int64]), History)
   Add(History, History)
 }
+pub fn History::compare(Self, Self) -> Int32
 pub fn History::equal(Self, Self) -> Bool
+pub fn History::ge(Self, Self) -> Bool
+pub fn History::gt(Self, Self) -> Bool
+pub fn History::hash(Self) -> Int32
+pub fn History::hash_combine(Self, Hasher) -> Unit
+pub fn History::le(Self, Self) -> Bool
+pub fn History::lt(Self, Self) -> Bool
 pub fn History::not_equal(Self, Self) -> Bool
-pub fn History::ocompare(Self, Self) -> Int32
-pub fn History::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn History::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for History
-pub impl @lib.OHash for History
 
 // Type aliases
 

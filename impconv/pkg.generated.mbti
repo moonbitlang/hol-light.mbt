@@ -3,7 +3,6 @@ package "bobzhang/hol_light/impconv"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
 }
@@ -22,77 +21,92 @@ pub fn target_rewrite_tac(@list.List[@kernel.Thm]) -> ((@kernel.Thm) -> (((@list
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum FoNetsT[TA] {
   Netnode(@list.List[(FoNetsTermLabel, FoNetsT[TA])], @list.List[TA])
 }
+pub fn[TA : Compare] FoNetsT::compare(Self[TA], Self[TA]) -> Int32
 pub fn[TA : Eq] FoNetsT::equal(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] FoNetsT::ge(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] FoNetsT::gt(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Hash] FoNetsT::hash(Self[TA]) -> Int32
+pub fn[TA : Hash] FoNetsT::hash_combine(Self[TA], Hasher) -> Unit
+pub fn[TA : Compare] FoNetsT::le(Self[TA], Self[TA]) -> Bool
+pub fn[TA : Compare] FoNetsT::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] FoNetsT::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @lib.OCompare] FoNetsT::ocompare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : @lib.OHash] FoNetsT::ohash_visit(Self[TA], @lib.OHasher) -> Unit
 pub fn[TA : @debug.Debug] FoNetsT::to_repr(Self[TA]) -> @debug.Repr
-pub impl[TA : @lib.OCompare] @lib.OCompare for FoNetsT[TA]
-pub impl[TA : @lib.OHash] @lib.OHash for FoNetsT[TA]
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum FoNetsTermLabel {
   Vnet(Int64)
   Lcnet(String, Int64)
   Cnet(String, Int64)
   Lnet(Int64)
 }
+pub fn FoNetsTermLabel::compare(Self, Self) -> Int32
 pub fn FoNetsTermLabel::equal(Self, Self) -> Bool
+pub fn FoNetsTermLabel::ge(Self, Self) -> Bool
+pub fn FoNetsTermLabel::gt(Self, Self) -> Bool
+pub fn FoNetsTermLabel::hash(Self) -> Int32
+pub fn FoNetsTermLabel::hash_combine(Self, Hasher) -> Unit
+pub fn FoNetsTermLabel::le(Self, Self) -> Bool
+pub fn FoNetsTermLabel::lt(Self, Self) -> Bool
 pub fn FoNetsTermLabel::not_equal(Self, Self) -> Bool
-pub fn FoNetsTermLabel::ocompare(Self, Self) -> Int32
-pub fn FoNetsTermLabel::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn FoNetsTermLabel::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for FoNetsTermLabel
-pub impl @lib.OHash for FoNetsTermLabel
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum ImpconvAtomic {
   Atomic
   Non_atomic
 }
+pub fn ImpconvAtomic::compare(Self, Self) -> Int32
 pub fn ImpconvAtomic::equal(Self, Self) -> Bool
+pub fn ImpconvAtomic::ge(Self, Self) -> Bool
+pub fn ImpconvAtomic::gt(Self, Self) -> Bool
+pub fn ImpconvAtomic::hash(Self) -> Int32
+pub fn ImpconvAtomic::hash_combine(Self, Hasher) -> Unit
+pub fn ImpconvAtomic::le(Self, Self) -> Bool
+pub fn ImpconvAtomic::lt(Self, Self) -> Bool
 pub fn ImpconvAtomic::not_equal(Self, Self) -> Bool
-pub fn ImpconvAtomic::ocompare(Self, Self) -> Int32
-pub fn ImpconvAtomic::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn ImpconvAtomic::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for ImpconvAtomic
-pub impl @lib.OHash for ImpconvAtomic
 
 pub(all) enum ImpconvWithContext[TA] {
   With_context(TA, (@list.List[@kernel.Term]) -> ImpconvWithContext[TA] raise, (@kernel.Term) -> ImpconvWithContext[TA] raise)
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum TypeAnnotedTermT {
   Var_(String, @kernel.HolType)
   Const_(String, @kernel.HolType, @kernel.Term)
   Comb_(TypeAnnotedTermT, TypeAnnotedTermT, @kernel.HolType)
   Abs_(TypeAnnotedTermT, TypeAnnotedTermT, @kernel.HolType)
 }
+pub fn TypeAnnotedTermT::compare(Self, Self) -> Int32
 pub fn TypeAnnotedTermT::equal(Self, Self) -> Bool
+pub fn TypeAnnotedTermT::ge(Self, Self) -> Bool
+pub fn TypeAnnotedTermT::gt(Self, Self) -> Bool
+pub fn TypeAnnotedTermT::hash(Self) -> Int32
+pub fn TypeAnnotedTermT::hash_combine(Self, Hasher) -> Unit
+pub fn TypeAnnotedTermT::le(Self, Self) -> Bool
+pub fn TypeAnnotedTermT::lt(Self, Self) -> Bool
 pub fn TypeAnnotedTermT::not_equal(Self, Self) -> Bool
-pub fn TypeAnnotedTermT::ocompare(Self, Self) -> Int32
-pub fn TypeAnnotedTermT::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn TypeAnnotedTermT::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for TypeAnnotedTermT
-pub impl @lib.OHash for TypeAnnotedTermT
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum VarianceT {
   Co
   Contra
 }
+pub fn VarianceT::compare(Self, Self) -> Int32
 pub fn VarianceT::equal(Self, Self) -> Bool
+pub fn VarianceT::ge(Self, Self) -> Bool
+pub fn VarianceT::gt(Self, Self) -> Bool
+pub fn VarianceT::hash(Self) -> Int32
+pub fn VarianceT::hash_combine(Self, Hasher) -> Unit
+pub fn VarianceT::le(Self, Self) -> Bool
+pub fn VarianceT::lt(Self, Self) -> Bool
 pub fn VarianceT::not_equal(Self, Self) -> Bool
-pub fn VarianceT::ocompare(Self, Self) -> Int32
-pub fn VarianceT::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn VarianceT::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for VarianceT
-pub impl @lib.OHash for VarianceT
 
 // Type aliases
 pub type ImpconvAnnotConv = (@kernel.Term) -> (@kernel.Thm, @kernel.Term?, @list.List[@kernel.Term]) raise

@@ -3,7 +3,6 @@ package "bobzhang/hol_light/tutorial/HOL_as_a_functional_programming_language"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
 }
 
@@ -61,20 +60,23 @@ pub fn tautology_v1() -> @kernel.Thm
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Ite {
   False
   True
   Atomic(Int64)
   Ite(Ite, Ite, Ite)
 }
+pub fn Ite::compare(Self, Self) -> Int32
 pub fn Ite::equal(Self, Self) -> Bool
+pub fn Ite::ge(Self, Self) -> Bool
+pub fn Ite::gt(Self, Self) -> Bool
+pub fn Ite::hash(Self) -> Int32
+pub fn Ite::hash_combine(Self, Hasher) -> Unit
+pub fn Ite::le(Self, Self) -> Bool
+pub fn Ite::lt(Self, Self) -> Bool
 pub fn Ite::not_equal(Self, Self) -> Bool
-pub fn Ite::ocompare(Self, Self) -> Int32
-pub fn Ite::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Ite::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Ite
-pub impl @lib.OHash for Ite
 
 // Type aliases
 

@@ -606,7 +606,7 @@ fn comparepriority(x : Word) -> ((Word) -> Int64 raise) raise {
 
 ///|
 /// `tree`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Tree[TA, TB] {
   Empty
   Tree(Node[TA, TB])
@@ -619,47 +619,12 @@ pub extend Tree with Eq::{not_equal, equal}
 pub extend Tree with Debug::{to_repr}
 
 ///|
-pub extend Tree with @lib.OCompare::{ocompare}
-
+pub extend Tree with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Tree with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA, TB] ocaml_rank_Tree(x : Tree[TA, TB]) -> Int {
-  match x {
-    Empty => 0
-    Tree(_) => 1000000
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Tree[TA, TB] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Tree(a0), Tree(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Tree(self).compare(ocaml_rank_Tree(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Tree[TA, TB] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Empty => h.int(0L)
-    Tree(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Tree with Hash::{hash, hash_combine}
 ///|
 /// `node`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct Node[TA, TB] {
   size : Int64
   priority : Priority
@@ -676,53 +641,9 @@ pub extend Node with Eq::{not_equal, equal}
 pub extend Node with Debug::{to_repr}
 
 ///|
-pub extend Node with @lib.OCompare::{ocompare}
-
+pub extend Node with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Node with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Node[TA, TB] with fn ocompare(
-  self,
-  other,
-) {
-  let c = @lib.compare(self.size, other.size)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.priority, other.priority)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.left, other.left)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.key, other.key)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.value, other.value)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.right, other.right)
-}
-
-///|
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Node[TA, TB] with fn ohash_visit(
-  self,
-  h,
-) {
-  h.block(0, 6)
-  h.field(self.size)
-  h.field(self.priority)
-  h.field(self.left)
-  h.field(self.key)
-  h.field(self.value)
-  h.field(self.right)
-}
-
+pub extend Node with Hash::{hash, hash_combine}
 ///|
 /// `lowerPriorityNode`
 fn[TA, TB, TC, TD] lowerprioritynode(
@@ -1869,7 +1790,7 @@ fn[TA, TB] nodedeletenth(
 
 ///|
 /// `iterator`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Iterator[TA, TB] {
   Left_to_right_iterator((TA, TB), Tree[TA, TB], @list.List[Node[TA, TB]])
   Right_to_left_iterator((TA, TB), Tree[TA, TB], @list.List[Node[TA, TB]])
@@ -1882,72 +1803,9 @@ pub extend Iterator with Eq::{not_equal, equal}
 pub extend Iterator with Debug::{to_repr}
 
 ///|
-pub extend Iterator with @lib.OCompare::{ocompare}
-
+pub extend Iterator with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Iterator with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA, TB] ocaml_rank_Iterator(x : Iterator[TA, TB]) -> Int {
-  match x {
-    Left_to_right_iterator(_, _, _) => 1000000
-    Right_to_left_iterator(_, _, _) => 1000001
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare] @lib.OCompare for Iterator[
-  TA,
-  TB,
-] with fn ocompare(self, other) {
-  match (self, other) {
-    (Left_to_right_iterator(a0, a1, a2), Left_to_right_iterator(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (Right_to_left_iterator(a0, a1, a2), Right_to_left_iterator(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_Iterator(self).compare(ocaml_rank_Iterator(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Iterator[TA, TB] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Left_to_right_iterator(a0, a1, a2) => {
-      h.block(0, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    Right_to_left_iterator(a0, a1, a2) => {
-      h.block(1, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend Iterator with Hash::{hash, hash_combine}
 ///|
 /// `fromSpineLeftToRightIterator`
 fn[TA, TB] fromspinelefttorightiterator(
@@ -3712,7 +3570,7 @@ fn[TA, TB] is_empty(x568 : @sorted_map.SortedMap[TA, TB]) -> Bool {
 
 ///|
 /// `mem`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] mem(
+fn[TA : Compare + Hash, TB] mem(
   x569 : TA,
   x570 : @sorted_map.SortedMap[TA, TB],
 ) -> Bool {
@@ -3723,7 +3581,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] mem(
 
 ///|
 /// `add`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] add_v1(
+fn[TA : Compare + Hash, TB] add_v1(
   x571 : TA,
   x572 : TB,
   x573 : @sorted_map.SortedMap[TA, TB],
@@ -3744,7 +3602,7 @@ fn[TA, TB] singleton_v2(x577 : TA, x578 : TB) -> @sorted_map.SortedMap[TA, TB] {
 
 ///|
 /// `remove`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] remove_v2(
+fn[TA : Compare + Hash, TB] remove_v2(
   x579 : TA,
   x580 : @sorted_map.SortedMap[TA, TB],
 ) -> @sorted_map.SortedMap[TA, TB] {
@@ -3755,7 +3613,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] remove_v2(
 
 ///|
 /// `merge`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] merge_v1(
+fn[TA : Compare + Hash, TB, TC, TD] merge_v1(
   x581 : (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise,
   x582 : @sorted_map.SortedMap[TA, TD],
   x583 : @sorted_map.SortedMap[TA, TC],
@@ -3822,7 +3680,7 @@ fn[TA, TB] bindings(x609 : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)
 
 ///|
 /// `find`
-fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] find_v1(
+fn[TA, TB : Compare + Hash] find_v1(
   x618 : TB,
   x619 : @sorted_map.SortedMap[TB, TA],
 ) -> TA raise {
@@ -3879,7 +3737,7 @@ fn[TA, TB] size_v2(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
 
 ///|
 /// `get`
-fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] get_v1(
+fn[TA, TB : Compare + Hash] get_v1(
   x637 : @sorted_map.SortedMap[TB, TA],
   x638 : TB,
 ) -> TA raise {
@@ -3893,7 +3751,7 @@ fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] get_v1(
 
 ///|
 /// `peek`
-fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] peek_v2(
+fn[TA, TB : Compare + Hash] peek_v2(
   x639 : @sorted_map.SortedMap[TB, TA],
   x640 : TB,
 ) -> TA? raise {
@@ -3907,7 +3765,7 @@ fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] peek_v2(
 
 ///|
 /// `insert`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] insert_v1(
+fn[TA : Compare + Hash, TB] insert_v1(
   x641 : @sorted_map.SortedMap[TA, TB],
   x642 : (TA, TB),
 ) -> @sorted_map.SortedMap[TA, TB] {
@@ -3925,7 +3783,7 @@ pub fn[TA, TB] tolist_v2(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, T
 
 ///|
 /// `fromList`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v2(
+pub fn[TA : Compare + Hash, TB] fromlist_v2(
   x643 : @list.List[(TA, TB)],
 ) -> @sorted_map.SortedMap[TA, TB] {
   let l = x643
@@ -3993,7 +3851,7 @@ fn[TA, TB] filter_v3(
 
 ///|
 /// `inDomain`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] indomain_v1(
+fn[TA : Compare + Hash, TB] indomain_v1(
   x : TA,
 ) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise {
   let f : (TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise = x660 => {
@@ -4004,7 +3862,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] indomain_v1(
 
 ///|
 /// `union`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v3(
+pub fn[TA : Compare + Hash, TB] union_v3(
   x662 : (((TA, TB), (TA, TB))) -> TB? raise,
   x663 : @sorted_map.SortedMap[TA, TB],
   x664 : @sorted_map.SortedMap[TA, TB],
@@ -4043,7 +3901,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v3(
 
 ///|
 /// `delete`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] delete_v2(
+fn[TA : Compare + Hash, TB] delete_v2(
   x670 : @sorted_map.SortedMap[TA, TB],
   x671 : TA,
 ) -> @sorted_map.SortedMap[TA, TB] {
@@ -4054,7 +3912,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] delete_v2(
 
 ///|
 /// `mapPartial`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v2(
+pub fn[TA : Compare + Hash, TB, TC] mappartial_v2(
   x672 : ((TA, TC)) -> TB? raise,
   x673 : @sorted_map.SortedMap[TA, TC],
 ) -> @sorted_map.SortedMap[TA, TB] raise {
@@ -4139,7 +3997,7 @@ fn[TA, TB] is_empty_v1(x686 : @sorted_map.SortedMap[TA, TB]) -> Bool {
 
 ///|
 /// `mem`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] mem_v1(
+fn[TA : Compare + Hash, TB] mem_v1(
   x687 : TA,
   x688 : @sorted_map.SortedMap[TA, TB],
 ) -> Bool {
@@ -4150,7 +4008,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] mem_v1(
 
 ///|
 /// `add`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] add_v2(
+fn[TA : Compare + Hash, TB] add_v2(
   x689 : TA,
   x690 : TB,
   x691 : @sorted_map.SortedMap[TA, TB],
@@ -4171,7 +4029,7 @@ fn[TA, TB] singleton_v4(x695 : TA, x696 : TB) -> @sorted_map.SortedMap[TA, TB] {
 
 ///|
 /// `remove`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] remove_v3(
+fn[TA : Compare + Hash, TB] remove_v3(
   x697 : TA,
   x698 : @sorted_map.SortedMap[TA, TB],
 ) -> @sorted_map.SortedMap[TA, TB] {
@@ -4182,7 +4040,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] remove_v3(
 
 ///|
 /// `merge`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] merge_v2(
+fn[TA : Compare + Hash, TB, TC, TD] merge_v2(
   x699 : (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise,
   x700 : @sorted_map.SortedMap[TA, TD],
   x701 : @sorted_map.SortedMap[TA, TC],
@@ -4251,7 +4109,7 @@ fn[TA, TB] bindings_v1(
 
 ///|
 /// `find`
-fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] find_v2(
+fn[TA, TB : Compare + Hash] find_v2(
   x736 : TB,
   x737 : @sorted_map.SortedMap[TB, TA],
 ) -> TA raise {
@@ -4308,7 +4166,7 @@ pub fn[TA, TB] size_v3(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
 
 ///|
 /// `get`
-pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] get_v2(
+pub fn[TA, TB : Compare + Hash] get_v2(
   x755 : @sorted_map.SortedMap[TB, TA],
   x756 : TB,
 ) -> TA raise {
@@ -4322,7 +4180,7 @@ pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] get_v2(
 
 ///|
 /// `peek`
-pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] peek_v3(
+pub fn[TA, TB : Compare + Hash] peek_v3(
   x757 : @sorted_map.SortedMap[TB, TA],
   x758 : TB,
 ) -> TA? raise {
@@ -4336,7 +4194,7 @@ pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] peek_v3(
 
 ///|
 /// `insert`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] insert_v2(
+pub fn[TA : Compare + Hash, TB] insert_v2(
   x759 : @sorted_map.SortedMap[TA, TB],
   x760 : (TA, TB),
 ) -> @sorted_map.SortedMap[TA, TB] {
@@ -4354,7 +4212,7 @@ pub fn[TA, TB] tolist_v3(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, T
 
 ///|
 /// `fromList`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v3(
+pub fn[TA : Compare + Hash, TB] fromlist_v3(
   x761 : @list.List[(TA, TB)],
 ) -> @sorted_map.SortedMap[TA, TB] {
   let l = x761
@@ -4422,7 +4280,7 @@ pub fn[TA, TB] filter_v5(
 
 ///|
 /// `inDomain`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] indomain_v2(
+pub fn[TA : Compare + Hash, TB] indomain_v2(
   x : TA,
 ) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise {
   let f : (TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise = x778 => {
@@ -4433,7 +4291,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] indomain_v2(
 
 ///|
 /// `union`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v5(
+pub fn[TA : Compare + Hash, TB] union_v5(
   x780 : (((TA, TB), (TA, TB))) -> TB? raise,
   x781 : @sorted_map.SortedMap[TA, TB],
   x782 : @sorted_map.SortedMap[TA, TB],
@@ -4472,7 +4330,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v5(
 
 ///|
 /// `delete`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] delete_v3(
+pub fn[TA : Compare + Hash, TB] delete_v3(
   x788 : @sorted_map.SortedMap[TA, TB],
   x789 : TA,
 ) -> @sorted_map.SortedMap[TA, TB] {
@@ -4483,7 +4341,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] delete_v3(
 
 ///|
 /// `mapPartial`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v3(
+pub fn[TA : Compare + Hash, TB, TC] mappartial_v3(
   x790 : ((TA, TC)) -> TB? raise,
   x791 : @sorted_map.SortedMap[TA, TC],
 ) -> @sorted_map.SortedMap[TA, TB] raise {
@@ -4568,7 +4426,7 @@ fn[TA] is_empty_v2(x804 : @sorted_set.SortedSet[TA]) -> Bool {
 
 ///|
 /// `mem`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] mem_v2(
+fn[TA : Compare + Hash] mem_v2(
   x805 : TA,
   x806 : @sorted_set.SortedSet[TA],
 ) -> Bool {
@@ -4579,7 +4437,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] mem_v2(
 
 ///|
 /// `add`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] add_v3(
+fn[TA : Compare + Hash] add_v3(
   x807 : TA,
   x808 : @sorted_set.SortedSet[TA],
 ) -> @sorted_set.SortedSet[TA] {
@@ -4597,7 +4455,7 @@ fn[TA] singleton_v6(x809 : TA) -> @sorted_set.SortedSet[TA] {
 
 ///|
 /// `remove`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] remove_v4(
+fn[TA : Compare + Hash] remove_v4(
   x810 : TA,
   x811 : @sorted_set.SortedSet[TA],
 ) -> @sorted_set.SortedSet[TA] {
@@ -4608,7 +4466,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] remove_v4(
 
 ///|
 /// `union`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v6(
+fn[TA : Compare + Hash] union_v6(
   x812 : @sorted_set.SortedSet[TA],
   x813 : @sorted_set.SortedSet[TA],
 ) -> @sorted_set.SortedSet[TA] {
@@ -4619,7 +4477,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v6(
 
 ///|
 /// `inter`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] inter(
+fn[TA : Compare + Hash] inter(
   x814 : @sorted_set.SortedSet[TA],
   x815 : @sorted_set.SortedSet[TA],
 ) -> @sorted_set.SortedSet[TA] {
@@ -4630,7 +4488,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] inter(
 
 ///|
 /// `diff`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] diff(
+fn[TA : Compare + Hash] diff(
   x818 : @sorted_set.SortedSet[TA],
   x819 : @sorted_set.SortedSet[TA],
 ) -> @sorted_set.SortedSet[TA] {
@@ -4641,7 +4499,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] diff(
 
 ///|
 /// `compare`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v8(
+fn[TA : Compare + Hash] compare_v8(
   x820 : @sorted_set.SortedSet[TA],
   x821 : @sorted_set.SortedSet[TA],
 ) -> Int64 {
@@ -4652,7 +4510,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v8(
 
 ///|
 /// `equal`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v4(
+fn[TA : Compare + Hash] equal_v4(
   x822 : @sorted_set.SortedSet[TA],
   x823 : @sorted_set.SortedSet[TA],
 ) -> Bool {
@@ -4663,7 +4521,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v4(
 
 ///|
 /// `subset`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] subset_v1(
+fn[TA : Compare + Hash] subset_v1(
   x824 : @sorted_set.SortedSet[TA],
   x825 : @sorted_set.SortedSet[TA],
 ) -> Bool {
@@ -4747,7 +4605,7 @@ pub type Set1 = T5
 
 ///|
 /// `compare`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v9(
+pub fn[TA : Compare + Hash] compare_v9(
   x : @sorted_set.SortedSet[TA],
 ) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise {
   let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise = x865 => {
@@ -4758,7 +4616,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v9(
 
 ///|
 /// `add`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] add_v4(
+fn[TA : Compare + Hash] add_v4(
   x867 : @sorted_set.SortedSet[TA],
   x868 : TA,
 ) -> @sorted_set.SortedSet[TA] {
@@ -4803,7 +4661,7 @@ fn[TA, TB] foldl_v5(
 
 ///|
 /// `member`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] member_v1(
+fn[TA : Compare + Hash] member_v1(
   x : TA,
 ) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
   let f : (TA) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x877 => {
@@ -4820,7 +4678,7 @@ fn[TA] empty_v4() -> @sorted_set.SortedSet[TA] {
 
 ///|
 /// `union`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v7(
+pub fn[TA : Compare + Hash] union_v7(
   x : @sorted_set.SortedSet[TA],
 ) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise {
   let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise = x879 => {
@@ -4831,7 +4689,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v7(
 
 ///|
 /// `difference`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] difference_v1(
+pub fn[TA : Compare + Hash] difference_v1(
   x : @sorted_set.SortedSet[TA],
 ) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise {
   let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise = x881 => {
@@ -4877,7 +4735,7 @@ pub fn[TA] pick_v2(x : @sorted_set.SortedSet[TA]) -> TA raise {
 
 ///|
 /// `equal`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v5(
+pub fn[TA : Compare + Hash] equal_v5(
   x : @sorted_set.SortedSet[TA],
 ) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
   let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x883 => {
@@ -4899,7 +4757,7 @@ pub fn[TA] exists_v7(
 
 ///|
 /// `fromList`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] fromlist_v4(
+pub fn[TA : Compare + Hash] fromlist_v4(
   x887 : @list.List[TA],
 ) -> @sorted_set.SortedSet[TA] {
   let l = x887
@@ -4908,7 +4766,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] fromlist_v4(
 
 ///|
 /// `delete`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] delete_v4(
+fn[TA : Compare + Hash] delete_v4(
   x888 : @sorted_set.SortedSet[TA],
   x889 : TA,
 ) -> @sorted_set.SortedSet[TA] {
@@ -4919,7 +4777,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] delete_v4(
 
 ///|
 /// `subset`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] subset_v2(
+pub fn[TA : Compare + Hash] subset_v2(
   x : @sorted_set.SortedSet[TA],
 ) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
   let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x890 => {
@@ -4930,7 +4788,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] subset_v2(
 
 ///|
 /// `intersect`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersect_v2(
+pub fn[TA : Compare + Hash] intersect_v2(
   x : @sorted_set.SortedSet[TA],
 ) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise {
   let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise = x892 => {
@@ -4941,7 +4799,7 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersect_v2(
 
 ///|
 /// `intersectList`
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersectlist_v1(
+pub fn[TA : Compare + Hash] intersectlist_v1(
   x894 : @list.List[@sorted_set.SortedSet[TA]],
 ) -> @sorted_set.SortedSet[TA] {
   match x894 {
@@ -5056,7 +4914,7 @@ pub(all) suberror Empty {
 
 ///|
 /// `node`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Node1[TA] {
   Em
   Tr(Int64, TA, Node1[TA], Node1[TA])
@@ -5069,58 +4927,9 @@ pub extend Node1 with Eq::{not_equal, equal}
 pub extend Node1 with Debug::{to_repr}
 
 ///|
-pub extend Node1 with @lib.OCompare::{ocompare}
-
+pub extend Node1 with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Node1 with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_Node1(x : Node1[TA]) -> Int {
-  match x {
-    Em => 0
-    Tr(_, _, _, _) => 1000000
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for Node1[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Tr(a0, a1, a2, a3), Tr(b0, b1, b2, b3)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a2, b2)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a3, b3)
-    }
-    _ => ocaml_rank_Node1(self).compare(ocaml_rank_Node1(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for Node1[TA] with fn ohash_visit(self, h) {
-  match self {
-    Em => h.int(0L)
-    Tr(a0, a1, a2, a3) => {
-      h.block(0, 4)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-      h.field(a3)
-    }
-  }
-}
-
+pub extend Node1 with Hash::{hash, hash_combine}
 ///|
 /// `heap`
 pub(all) enum Heap[TA] {
@@ -5299,7 +5108,7 @@ fn compare_v10(x : Name) -> ((Name) -> Int64 raise) raise {
 
 ///|
 /// `equal`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v6(
+fn[TA : Compare + Hash] equal_v6(
   x939 : TA,
   x940 : TA,
 ) -> Bool {
@@ -6500,8 +6309,8 @@ fn compare_v15(
 ///|
 /// `equal`
 pub fn[
-  TA : Eq + @lib.OCompare + @lib.OHash,
-  TB : Eq + @lib.OCompare + @lib.OHash,
+  TA : Compare + Hash,
+  TB : Compare + Hash,
 ] equal_v10(
   x1190 : (TA, TB),
   x1191 : (TA, TB),
@@ -7619,7 +7428,7 @@ pub type Const = FunctionName
 
 ///|
 /// `term`
-#derive(Eq, Debug)
+#derive(Eq, Hash, Debug)
 pub(all) enum Term {
   Var(Name)
   Fn((Name, @list.List[Term]))
@@ -7632,11 +7441,9 @@ pub extend Term with Eq::{not_equal, equal}
 pub extend Term with Debug::{to_repr}
 
 ///|
-pub extend Term with @lib.OCompare::{ocompare}
-
+pub extend Term with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Term with @lib.OHash::{ohash_visit}
-
+pub extend Term with Hash::{hash, hash_combine}
 ///|
 pub impl Compare for Term with fn compare(self, other) {
   if physical_equal(self, other) {
@@ -7656,37 +7463,6 @@ pub impl Compare for Term with fn compare(self, other) {
         return c
       }
       a1.compare(a2)
-    }
-  }
-}
-
-///|
-fn ocaml_rank_Term(x : Term) -> Int {
-  match x {
-    Var(_) => 1000000
-    Fn(_) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Term with fn ocompare(self, other) {
-  match (self, other) {
-    (Var(a0), Var(b0)) => @lib.compare(a0, b0)
-    (Fn(a0), Fn(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Term(self).compare(ocaml_rank_Term(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Term with fn ohash_visit(self, h) {
-  match self {
-    Var(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Fn(a0) => {
-      h.block(1, 1)
-      h.field(a0)
     }
   }
 }
@@ -8557,7 +8333,7 @@ pub type T14 = @sorted_set.SortedSet[Elt3]
 
 ///|
 /// `subst`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Subst {
   Subst(Map4[Term])
 }
@@ -8569,28 +8345,9 @@ pub extend Subst with Eq::{not_equal, equal}
 pub extend Subst with Debug::{to_repr}
 
 ///|
-pub extend Subst with @lib.OCompare::{ocompare}
-
+pub extend Subst with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Subst with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Subst with fn ocompare(self, other) {
-  match (self, other) {
-    (Subst(a0), Subst(b0)) => @lib.compare(a0, b0)
-  }
-}
-
-///|
-pub impl @lib.OHash for Subst with fn ohash_visit(self, h) {
-  match self {
-    Subst(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Subst with Hash::{hash, hash_combine}
 ///|
 /// empty
 fn step_42() -> Unit {
@@ -9294,7 +9051,7 @@ fn mkbinop_v1(x1754 : String, x1755 : (Term, Term)) -> Atom {
 
 ///|
 /// `destBinop`
-fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] destbinop_v1(
+fn[TA, TB : Compare + Hash] destbinop_v1(
   x1756 : TB,
   x1757 : (TB, @list.List[TA]),
 ) -> (TA, TA) raise {
@@ -9312,7 +9069,7 @@ fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] destbinop_v1(
 
 ///|
 /// `isBinop`
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] isbinop_v1(
+fn[TA : Compare + Hash, TB] isbinop_v1(
   x1758 : TA,
 ) -> (((TA, @list.List[TB])) -> Bool raise) {
   let p = x1758
@@ -9520,7 +9277,7 @@ fn subst_v1(
 
 ///|
 /// `matchAtoms`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] matchatoms(
+fn[TA : Compare + Hash] matchatoms(
   x1790 : Subst,
   x1791 : (TA, @list.List[Term]),
   x1792 : (TA, @list.List[Term]),
@@ -9546,7 +9303,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] matchatoms(
 
 ///|
 /// `unify`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] unify_v1(
+fn[TA : Compare + Hash] unify_v1(
   x1795 : Subst,
   x1796 : (TA, @list.List[Term]),
   x1797 : (TA, @list.List[Term]),
@@ -10813,7 +10570,7 @@ pub fn[TA] count_v5(
 
 ///|
 /// `formula`
-#derive(Eq, Compare, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Formula {
   True
   False
@@ -10834,124 +10591,9 @@ pub extend Formula with Eq::{not_equal, equal}
 pub extend Formula with Debug::{to_repr}
 
 ///|
-pub extend Formula with @lib.OCompare::{ocompare}
-
+pub extend Formula with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Formula with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Formula(x : Formula) -> Int {
-  match x {
-    True => 0
-    False => 1
-    Atom(_) => 1000000
-    Not(_) => 1000001
-    And(_, _) => 1000002
-    Or(_, _) => 1000003
-    Imp(_, _) => 1000004
-    Iff(_, _) => 1000005
-    Forall(_, _) => 1000006
-    Exists(_, _) => 1000007
-  }
-}
-
-///|
-pub impl @lib.OCompare for Formula with fn ocompare(self, other) {
-  match (self, other) {
-    (Atom(a0), Atom(b0)) => @lib.compare(a0, b0)
-    (Not(a0), Not(b0)) => @lib.compare(a0, b0)
-    (And(a0, a1), And(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Or(a0, a1), Or(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Imp(a0, a1), Imp(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Iff(a0, a1), Iff(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Forall(a0, a1), Forall(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Exists(a0, a1), Exists(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Formula(self).compare(ocaml_rank_Formula(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Formula with fn ohash_visit(self, h) {
-  match self {
-    True => h.int(0L)
-    False => h.int(1L)
-    Atom(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Not(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    And(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Or(a0, a1) => {
-      h.block(3, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Imp(a0, a1) => {
-      h.block(4, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Iff(a0, a1) => {
-      h.block(5, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Forall(a0, a1) => {
-      h.block(6, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Exists(a0, a1) => {
-      h.block(7, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Formula with Hash::{hash, hash_combine}
 ///|
 /// `mkBoolean`
 pub fn mkboolean(x2045 : Bool) -> Formula {
@@ -13554,7 +13196,7 @@ fn symbols_v3(
 
 ///|
 /// `equal`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v25(
+fn[TA : Compare + Hash] equal_v25(
   x2459 : (TA, (String, @list.List[Term])),
   x2460 : (TA, (String, @list.List[Term])),
 ) -> Bool raise {
@@ -16306,7 +15948,7 @@ pub type Clause = Set6
 
 ///|
 /// `inferenceType`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum InferenceType {
   Axiom
   Assume
@@ -16324,47 +15966,12 @@ pub extend InferenceType with Eq::{not_equal, equal}
 pub extend InferenceType with Debug::{to_repr}
 
 ///|
-pub extend InferenceType with @lib.OCompare::{ocompare}
-
+pub extend InferenceType with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend InferenceType with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_InferenceType(x : InferenceType) -> Int {
-  match x {
-    Axiom => 0
-    Assume => 1
-    Subst => 2
-    Factor => 3
-    Resolve => 4
-    Refl => 5
-    Equality => 6
-  }
-}
-
-///|
-pub impl @lib.OCompare for InferenceType with fn ocompare(self, other) {
-  match (self, other) {
-    _ => ocaml_rank_InferenceType(self).compare(ocaml_rank_InferenceType(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for InferenceType with fn ohash_visit(self, h) {
-  match self {
-    Axiom => h.int(0L)
-    Assume => h.int(1L)
-    Subst => h.int(2L)
-    Factor => h.int(3L)
-    Resolve => h.int(4L)
-    Refl => h.int(5L)
-    Equality => h.int(6L)
-  }
-}
-
+pub extend InferenceType with Hash::{hash, hash_combine}
 ///|
 /// `thm`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Thm {
   Thm(Clause, (InferenceType, @list.List[Thm]))
 }
@@ -16376,35 +15983,9 @@ pub extend Thm with Eq::{not_equal, equal}
 pub extend Thm with Debug::{to_repr}
 
 ///|
-pub extend Thm with @lib.OCompare::{ocompare}
-
+pub extend Thm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Thm with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Thm with fn ocompare(self, other) {
-  match (self, other) {
-    (Thm(a0, a1), Thm(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-  }
-}
-
-///|
-pub impl @lib.OHash for Thm with fn ohash_visit(self, h) {
-  match self {
-    Thm(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Thm with Hash::{hash, hash_combine}
 ///|
 /// `inference`
 pub type Inference = (InferenceType, @list.List[Thm])
@@ -16711,7 +16292,7 @@ fn equality(
 
 ///|
 /// `inference`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Inference1 {
   Axiom(Set6)
   Assume(Atom)
@@ -16728,97 +16309,9 @@ pub extend Inference1 with Eq::{not_equal, equal}
 pub extend Inference1 with Debug::{to_repr}
 
 ///|
-pub extend Inference1 with @lib.OCompare::{ocompare}
-
+pub extend Inference1 with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Inference1 with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Inference1(x : Inference1) -> Int {
-  match x {
-    Axiom(_) => 1000000
-    Assume(_) => 1000001
-    Subst(_, _) => 1000002
-    Resolve(_, _, _) => 1000003
-    Refl(_) => 1000004
-    Equality(_, _, _) => 1000005
-  }
-}
-
-///|
-pub impl @lib.OCompare for Inference1 with fn ocompare(self, other) {
-  match (self, other) {
-    (Axiom(a0), Axiom(b0)) => @lib.compare(a0, b0)
-    (Assume(a0), Assume(b0)) => @lib.compare(a0, b0)
-    (Subst(a0, a1), Subst(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Resolve(a0, a1, a2), Resolve(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    (Refl(a0), Refl(b0)) => @lib.compare(a0, b0)
-    (Equality(a0, a1, a2), Equality(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_Inference1(self).compare(ocaml_rank_Inference1(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Inference1 with fn ohash_visit(self, h) {
-  match self {
-    Axiom(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Assume(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    Subst(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Resolve(a0, a1, a2) => {
-      h.block(3, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-    Refl(a0) => {
-      h.block(4, 1)
-      h.field(a0)
-    }
-    Equality(a0, a1, a2) => {
-      h.block(5, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend Inference1 with Hash::{hash, hash_combine}
 ///|
 /// `proof`
 pub type Proof = @list.List[(Thm, Inference1)]
@@ -17013,7 +16506,7 @@ fn reconstructequality(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] recon_l(
+fn[TA : Compare + Hash] recon_l(
   sync : (
     Term,
     Term,
@@ -17609,7 +17102,7 @@ fn tryconv(
 
 ///|
 /// `changedConv`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedconv(
+pub fn[TA : Compare + Hash, TB] changedconv(
   x3088 : (TA) -> (TA, TB) raise,
   x3089 : TA,
 ) -> (TA, TB) raise {
@@ -17976,7 +17469,7 @@ fn tryliterule(
 
 ///|
 /// `changedLiterule`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedliterule(
+pub fn[TA : Compare + Hash, TB] changedliterule(
   x3153 : (TA) -> (TA, TB) raise,
   x3154 : TA,
 ) -> (TA, TB) raise {
@@ -18686,7 +18179,7 @@ fn freshvars_v1(x3268 : Thm) -> Thm raise {
 
 ///|
 /// `edge`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Edge {
   Factor_edge(Atom, Atom)
   Refl_edge(Term, Term)
@@ -18699,59 +18192,12 @@ pub extend Edge with Eq::{not_equal, equal}
 pub extend Edge with Debug::{to_repr}
 
 ///|
-pub extend Edge with @lib.OCompare::{ocompare}
-
+pub extend Edge with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Edge with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Edge(x : Edge) -> Int {
-  match x {
-    Factor_edge(_, _) => 1000000
-    Refl_edge(_, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Edge with fn ocompare(self, other) {
-  match (self, other) {
-    (Factor_edge(a0, a1), Factor_edge(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Refl_edge(a0, a1), Refl_edge(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Edge(self).compare(ocaml_rank_Edge(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Edge with fn ohash_visit(self, h) {
-  match self {
-    Factor_edge(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Refl_edge(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Edge with Hash::{hash, hash_combine}
 ///|
 /// `joinStatus`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum JoinStatus {
   Joined
   Joinable(Subst)
@@ -18765,40 +18211,9 @@ pub extend JoinStatus with Eq::{not_equal, equal}
 pub extend JoinStatus with Debug::{to_repr}
 
 ///|
-pub extend JoinStatus with @lib.OCompare::{ocompare}
-
+pub extend JoinStatus with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend JoinStatus with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_JoinStatus(x : JoinStatus) -> Int {
-  match x {
-    Joined => 0
-    Joinable(_) => 1000000
-    Apart => 1
-  }
-}
-
-///|
-pub impl @lib.OCompare for JoinStatus with fn ocompare(self, other) {
-  match (self, other) {
-    (Joinable(a0), Joinable(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_JoinStatus(self).compare(ocaml_rank_JoinStatus(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for JoinStatus with fn ohash_visit(self, h) {
-  match self {
-    Joined => h.int(0L)
-    Joinable(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Apart => h.int(1L)
-  }
-}
-
+pub extend JoinStatus with Hash::{hash, hash_combine}
 ///|
 /// `joinEdge`
 fn joinedge(x3269 : Subst, x3270 : Edge) -> JoinStatus raise {
@@ -18850,7 +18265,7 @@ fn updateapart(
 
 ///|
 /// `addFactorEdge`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] addfactoredge(
+fn[TA : Compare + Hash] addfactoredge(
   x3278 : (TA, (String, @list.List[Term])),
   x3279 : ((TA, (String, @list.List[Term])), @list.List[(Subst, Edge)]),
 ) -> @list.List[(Subst, Edge)] raise {
@@ -19229,7 +18644,7 @@ fn minmaxinterval(x3319 : Int64, x3320 : Int64) -> @list.List[Int64] raise {
 
 ///|
 /// `size`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct Size {
   size : Int64
 }
@@ -19241,22 +18656,9 @@ pub extend Size with Eq::{not_equal, equal}
 pub extend Size with Debug::{to_repr}
 
 ///|
-pub extend Size with @lib.OCompare::{ocompare}
-
+pub extend Size with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Size with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Size with fn ocompare(self, other) {
-  @lib.compare(self.size, other.size)
-}
-
-///|
-pub impl @lib.OHash for Size with fn ohash_visit(self, h) {
-  h.block(0, 1)
-  h.field(self.size)
-}
-
+pub extend Size with Hash::{hash, hash_combine}
 ///|
 /// `element`
 pub type Element = Int64
@@ -19641,7 +19043,7 @@ fn[TA, TB] hastypefn(_ : TB, x3363 : @list.List[TA]) -> TA? raise {
 
 ///|
 /// `eqRel`
-fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] eqrel(
+fn[TA, TB : Compare + Hash] eqrel(
   _ : TA,
   x3365 : @list.List[TB],
 ) -> Bool? raise {
@@ -19679,7 +19081,7 @@ fn basicfixed() -> Fixed {
 
 ///|
 /// `fixedMap`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct FixedMap {
   functionmap : Map5[Name]
   relationmap : Map5[Name]
@@ -19692,27 +19094,9 @@ pub extend FixedMap with Eq::{not_equal, equal}
 pub extend FixedMap with Debug::{to_repr}
 
 ///|
-pub extend FixedMap with @lib.OCompare::{ocompare}
-
+pub extend FixedMap with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend FixedMap with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for FixedMap with fn ocompare(self, other) {
-  let c = @lib.compare(self.functionmap, other.functionmap)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.relationmap, other.relationmap)
-}
-
-///|
-pub impl @lib.OHash for FixedMap with fn ohash_visit(self, h) {
-  h.block(0, 2)
-  h.field(self.functionmap)
-  h.field(self.relationmap)
-}
-
+pub extend FixedMap with Hash::{hash, hash_combine}
 ///|
 /// `mapFixed`
 fn mapfixed(x3370 : FixedMap, x3371 : Fixed) -> Fixed raise {
@@ -20368,7 +19752,7 @@ fn[TA] evenrel(_ : TA, x3425 : Int64) -> Bool? raise {
 
 ///|
 /// `geRel`
-fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
+fn[TA, TB : Compare + Hash] gerel(
   _ : TA,
   x3427 : TB,
   x3428 : TB,
@@ -20380,7 +19764,7 @@ fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
 
 ///|
 /// `gtRel`
-fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gtrel(
+fn[TA, TB : Compare + Hash] gtrel(
   _ : TA,
   x3430 : TB,
   x3431 : TB,
@@ -20399,7 +19783,7 @@ fn[TA] iszerorel(_ : TA, x3433 : Int64) -> Bool? {
 
 ///|
 /// `leRel`
-fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
+fn[TA, TB : Compare + Hash] lerel(
   _ : TA,
   x3435 : TB,
   x3436 : TB,
@@ -20411,7 +19795,7 @@ fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
 
 ///|
 /// `ltRel`
-fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] ltrel(
+fn[TA, TB : Compare + Hash] ltrel(
   _ : TA,
   x3438 : TB,
   x3439 : TB,
@@ -22175,7 +21559,7 @@ fn listfixed() -> Fixed {
 
 ///|
 /// `valuation`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Valuation {
   Valuation(Map4[Element])
 }
@@ -22187,28 +21571,9 @@ pub extend Valuation with Eq::{not_equal, equal}
 pub extend Valuation with Debug::{to_repr}
 
 ///|
-pub extend Valuation with @lib.OCompare::{ocompare}
-
+pub extend Valuation with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Valuation with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Valuation with fn ocompare(self, other) {
-  match (self, other) {
-    (Valuation(a0), Valuation(b0)) => @lib.compare(a0, b0)
-  }
-}
-
-///|
-pub impl @lib.OHash for Valuation with fn ohash_visit(self, h) {
-  match self {
-    Valuation(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Valuation with Hash::{hash, hash_combine}
 ///|
 /// emptyValuation
 fn step_196() -> Unit {
@@ -22400,39 +21765,6 @@ pub extend Table with Eq::{not_equal, equal}
 pub extend Table with Debug::{to_repr}
 
 ///|
-pub extend Table with @lib.OCompare::{ocompare}
-
-///|
-pub extend Table with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Table(x : Table) -> Int {
-  match x {
-    Forgetful_table => 0
-    Array_table(_) => 1000000
-  }
-}
-
-///|
-pub impl @lib.OCompare for Table with fn ocompare(self, other) {
-  match (self, other) {
-    (Array_table(a0), Array_table(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Table(self).compare(ocaml_rank_Table(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Table with fn ohash_visit(self, h) {
-  match self {
-    Forgetful_table => h.int(0L)
-    Array_table(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-  }
-}
-
-///|
 /// `newTable`
 fn newtable(x3855 : Int64, x3856 : Int64) -> Table raise {
   let n = x3855
@@ -22506,33 +21838,6 @@ pub(all) struct Tables {
   domainsize : Int64
   rangesize : Int64
   tablemap : Ref[Map5[Table]]
-}
-
-///|
-pub extend Tables with @lib.OCompare::{ocompare}
-
-///|
-pub extend Tables with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Tables with fn ocompare(self, other) {
-  let c = @lib.compare(self.domainsize, other.domainsize)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.rangesize, other.rangesize)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.tablemap, other.tablemap)
-}
-
-///|
-pub impl @lib.OHash for Tables with fn ohash_visit(self, h) {
-  h.block(0, 3)
-  h.field(self.domainsize)
-  h.field(self.rangesize)
-  h.field(self.tablemap)
 }
 
 ///|
@@ -23166,7 +22471,7 @@ fn updaterelation(
 
 ///|
 /// `modelTerm`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum ModelTerm {
   Model_var
   Model_fn(FunctionName, @list.List[ModelTerm], @list.List[Int64])
@@ -23179,50 +22484,9 @@ pub extend ModelTerm with Eq::{not_equal, equal}
 pub extend ModelTerm with Debug::{to_repr}
 
 ///|
-pub extend ModelTerm with @lib.OCompare::{ocompare}
-
+pub extend ModelTerm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend ModelTerm with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_ModelTerm(x : ModelTerm) -> Int {
-  match x {
-    Model_var => 0
-    Model_fn(_, _, _) => 1000000
-  }
-}
-
-///|
-pub impl @lib.OCompare for ModelTerm with fn ocompare(self, other) {
-  match (self, other) {
-    (Model_fn(a0, a1, a2), Model_fn(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_ModelTerm(self).compare(ocaml_rank_ModelTerm(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for ModelTerm with fn ohash_visit(self, h) {
-  match self {
-    Model_var => h.int(0L)
-    Model_fn(a0, a1, a2) => {
-      h.block(0, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend ModelTerm with Hash::{hash, hash_combine}
 ///|
 /// `modelTerm`
 fn modelterm(
@@ -23247,7 +22511,7 @@ fn modelterm(
 
 ///|
 /// `perturbation`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Perturbation {
   Function_perturbation((FunctionName, @list.List[Element]), Element)
   Relation_perturbation((RelationName, @list.List[Element]), Bool)
@@ -23260,56 +22524,9 @@ pub extend Perturbation with Eq::{not_equal, equal}
 pub extend Perturbation with Debug::{to_repr}
 
 ///|
-pub extend Perturbation with @lib.OCompare::{ocompare}
-
+pub extend Perturbation with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Perturbation with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Perturbation(x : Perturbation) -> Int {
-  match x {
-    Function_perturbation(_, _) => 1000000
-    Relation_perturbation(_, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Perturbation with fn ocompare(self, other) {
-  match (self, other) {
-    (Function_perturbation(a0, a1), Function_perturbation(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Relation_perturbation(a0, a1), Relation_perturbation(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Perturbation(self).compare(ocaml_rank_Perturbation(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Perturbation with fn ohash_visit(self, h) {
-  match self {
-    Function_perturbation(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Relation_perturbation(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Perturbation with Hash::{hash, hash_combine}
 ///|
 /// `perturb`
 fn perturb(x3955 : Model, x3956 : Perturbation) -> Unit raise {
@@ -23604,7 +22821,7 @@ fn anonymousvar() -> Term {
 
 ///|
 /// `qterm`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Qterm {
   Var
   Fn(NameArity, @list.List[Qterm])
@@ -23617,45 +22834,9 @@ pub extend Qterm with Eq::{not_equal, equal}
 pub extend Qterm with Debug::{to_repr}
 
 ///|
-pub extend Qterm with @lib.OCompare::{ocompare}
-
+pub extend Qterm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Qterm with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Qterm(x : Qterm) -> Int {
-  match x {
-    Var => 0
-    Fn(_, _) => 1000000
-  }
-}
-
-///|
-pub impl @lib.OCompare for Qterm with fn ocompare(self, other) {
-  match (self, other) {
-    (Fn(a0, a1), Fn(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Qterm(self).compare(ocaml_rank_Qterm(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Qterm with fn ohash_visit(self, h) {
-  match self {
-    Var => h.int(0L)
-    Fn(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Qterm with Hash::{hash, hash_combine}
 ///|
 /// `cmp`
 fn cmp(x4002 : @list.List[(Qterm, Qterm)]) -> Int64 raise {
@@ -23904,7 +23085,7 @@ pub fn qtermtoterm(x4038 : Qterm) -> Term raise {
 
 ///|
 /// `parameters`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct Parameters1 {
   fifo : Bool
 }
@@ -23916,25 +23097,12 @@ pub extend Parameters1 with Eq::{not_equal, equal}
 pub extend Parameters1 with Debug::{to_repr}
 
 ///|
-pub extend Parameters1 with @lib.OCompare::{ocompare}
-
+pub extend Parameters1 with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Parameters1 with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Parameters1 with fn ocompare(self, other) {
-  @lib.compare(self.fifo, other.fifo)
-}
-
-///|
-pub impl @lib.OHash for Parameters1 with fn ohash_visit(self, h) {
-  h.block(0, 1)
-  h.field(self.fifo)
-}
-
+pub extend Parameters1 with Hash::{hash, hash_combine}
 ///|
 /// `net`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Net[TA] {
   Result(@list.List[TA])
   Single(Qterm, Net[TA])
@@ -23948,68 +23116,12 @@ pub extend Net with Eq::{not_equal, equal}
 pub extend Net with Debug::{to_repr}
 
 ///|
-pub extend Net with @lib.OCompare::{ocompare}
-
+pub extend Net with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Net with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_Net(x : Net[TA]) -> Int {
-  match x {
-    Result(_) => 1000000
-    Single(_, _) => 1000001
-    Multiple(_, _) => 1000002
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for Net[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Result(a0), Result(b0)) => @lib.compare(a0, b0)
-    (Single(a0, a1), Single(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Multiple(a0, a1), Multiple(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Net(self).compare(ocaml_rank_Net(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for Net[TA] with fn ohash_visit(self, h) {
-  match self {
-    Result(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Single(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Multiple(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Net with Hash::{hash, hash_combine}
 ///|
 /// `termNet`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum TermNet[TA] {
   Net(Parameters1, Int64, (Int64, Net[(Int64, TA)])?)
 }
@@ -24021,46 +23133,9 @@ pub extend TermNet with Eq::{not_equal, equal}
 pub extend TermNet with Debug::{to_repr}
 
 ///|
-pub extend TermNet with @lib.OCompare::{ocompare}
-
+pub extend TermNet with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend TermNet with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for TermNet[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Net(a0, a1, a2), Net(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for TermNet[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  match self {
-    Net(a0, a1, a2) => {
-      h.block(0, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend TermNet with Hash::{hash, hash_combine}
 ///|
 /// `newNet`
 fn[TA] newnet(x4039 : Parameters1) -> TermNet[TA] {
@@ -25171,7 +24246,7 @@ pub type Parameters3 = Parameters2
 
 ///|
 /// `literalNet`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct LiteralNet[TA] {
   positive : AtomNet[TA]
   negative : AtomNet[TA]
@@ -25184,33 +24259,9 @@ pub extend LiteralNet with Eq::{not_equal, equal}
 pub extend LiteralNet with Debug::{to_repr}
 
 ///|
-pub extend LiteralNet with @lib.OCompare::{ocompare}
-
+pub extend LiteralNet with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend LiteralNet with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for LiteralNet[TA] with fn ocompare(
-  self,
-  other,
-) {
-  let c = @lib.compare(self.positive, other.positive)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.negative, other.negative)
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for LiteralNet[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  h.block(0, 2)
-  h.field(self.positive)
-  h.field(self.negative)
-}
-
+pub extend LiteralNet with Hash::{hash, hash_combine}
 ///|
 /// `newNet`
 fn[TA] newnet_v2(x4163 : Parameters1) -> LiteralNet[TA] {
@@ -25559,7 +24610,7 @@ fn idsetintersect(
 
 ///|
 /// `nonunit_t`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct NonunitT[TA] {
   nextid : ClauseId
   clauses : Map2[(@list.List[Literal], Clause, TA)]
@@ -25574,46 +24625,12 @@ pub extend NonunitT with Eq::{not_equal, equal}
 pub extend NonunitT with Debug::{to_repr}
 
 ///|
-pub extend NonunitT with @lib.OCompare::{ocompare}
-
+pub extend NonunitT with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend NonunitT with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for NonunitT[TA] with fn ocompare(
-  self,
-  other,
-) {
-  let c = @lib.compare(self.nextid, other.nextid)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.clauses, other.clauses)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.fstlits, other.fstlits)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.sndlits, other.sndlits)
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for NonunitT[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  h.block(0, 4)
-  h.field(self.nextid)
-  h.field(self.clauses)
-  h.field(self.fstlits)
-  h.field(self.sndlits)
-}
-
+pub extend NonunitT with Hash::{hash, hash_combine}
 ///|
 /// `subsume`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct Subsume[TA] {
   empty : @list.List[(Clause, Subst, TA)]
   unitn : LiteralNet[(Literal, Clause, TA)]
@@ -25627,38 +24644,9 @@ pub extend Subsume with Eq::{not_equal, equal}
 pub extend Subsume with Debug::{to_repr}
 
 ///|
-pub extend Subsume with @lib.OCompare::{ocompare}
-
+pub extend Subsume with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Subsume with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for Subsume[TA] with fn ocompare(
-  self,
-  other,
-) {
-  let c = @lib.compare(self.empty, other.empty)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.unitn, other.unitn)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.nonunit, other.nonunit)
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for Subsume[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  h.block(0, 3)
-  h.field(self.empty)
-  h.field(self.unitn)
-  h.field(self.nonunit)
-}
-
+pub extend Subsume with Hash::{hash, hash_combine}
 ///|
 /// `newSubsume`
 fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] {
@@ -26348,7 +25336,7 @@ fn default_v1() -> Kbo {
 
 ///|
 /// `weight`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Weight {
   Weight(Map4[Int64], Int64)
 }
@@ -26360,35 +25348,9 @@ pub extend Weight with Eq::{not_equal, equal}
 pub extend Weight with Debug::{to_repr}
 
 ///|
-pub extend Weight with @lib.OCompare::{ocompare}
-
+pub extend Weight with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Weight with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Weight with fn ocompare(self, other) {
-  match (self, other) {
-    (Weight(a0, a1), Weight(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-  }
-}
-
-///|
-pub impl @lib.OHash for Weight with fn ohash_visit(self, h) {
-  match self {
-    Weight(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Weight with Hash::{hash, hash_combine}
 ///|
 /// weightEmpty
 fn step_209() -> Unit {
@@ -26753,7 +25715,7 @@ fn precedencecmp_l(
 
 ///|
 /// `orient`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Orient {
   Left_to_right
   Right_to_left
@@ -26766,34 +25728,9 @@ pub extend Orient with Eq::{not_equal, equal}
 pub extend Orient with Debug::{to_repr}
 
 ///|
-pub extend Orient with @lib.OCompare::{ocompare}
-
+pub extend Orient with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Orient with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Orient(x : Orient) -> Int {
-  match x {
-    Left_to_right => 0
-    Right_to_left => 1
-  }
-}
-
-///|
-pub impl @lib.OCompare for Orient with fn ocompare(self, other) {
-  match (self, other) {
-    _ => ocaml_rank_Orient(self).compare(ocaml_rank_Orient(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Orient with fn ohash_visit(self, h) {
-  match self {
-    Left_to_right => h.int(0L)
-    Right_to_left => h.int(1L)
-  }
-}
-
+pub extend Orient with Hash::{hash, hash_combine}
 ///|
 /// `toStringOrient`
 fn tostringorient(x4357 : Orient) -> String {
@@ -26932,7 +25869,7 @@ pub fn equations(x4369 : Rewrite) -> @list.List[Equation1] raise {
 
 ///|
 /// `termReducible`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] termreducible(
+fn[TA : Compare + Hash] termreducible(
   x4371 : (Term) -> ((Term) -> Int64? raise) raise,
   x4372 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4373 : TA,
@@ -27008,7 +25945,7 @@ fn[TA] subtermred_l(
 
 ///|
 /// `literalReducible`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] literalreducible(
+fn[TA : Compare + Hash] literalreducible(
   x4384 : (Term) -> ((Term) -> Int64? raise) raise,
   x4385 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4386 : TA,
@@ -27024,7 +25961,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] literalreducible(
 
 ///|
 /// `literalsReducible`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] literalsreducible(
+fn[TA : Compare + Hash] literalsreducible(
   x4389 : (Term) -> ((Term) -> Int64? raise) raise,
   x4390 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4391 : TA,
@@ -27041,7 +25978,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] literalsreducible(
 
 ///|
 /// `thmReducible`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] thmreducible(
+pub fn[TA : Compare + Hash] thmreducible(
   x4394 : (Term) -> ((Term) -> Int64? raise) raise,
   x4395 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4396 : TA,
@@ -27873,7 +26810,7 @@ fn[TA] redexresidues(
 
 ///|
 /// `findReducibles`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] findreducibles(
+fn[TA : Compare + Hash, TB, TC] findreducibles(
   x4548 : (Term) -> ((Term) -> Int64? raise) raise,
   x4549 : @sorted_map.SortedMap[TA, (((Term, Term), TB), TC)],
   x4550 : TermNet[(TA, Bool, @list.List[Int64])],
@@ -28043,7 +26980,7 @@ fn reduce1(
 
 ///|
 /// `pick`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] pick_v9(
+fn[TA : Compare + Hash, TB, TC] pick_v9(
   x4571 : @sorted_map.SortedMap[TA, (TB, TC?)],
   x4572 : @sorted_set.SortedSet[TA],
 ) -> (TA, (TB, TC?))? raise {
@@ -28075,7 +27012,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] pick_v9(
 
 ///|
 /// `cleanRedexes`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] cleanredexes(
+fn[TA : Compare + Hash, TB] cleanredexes(
   x4575 : @sorted_map.SortedMap[TA, (((Term, Term), TB), Orient?)],
   x4576 : TermNet[(TA, Orient)],
   x4577 : @sorted_set.SortedSet[TA],
@@ -28104,7 +27041,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] cleanredexes(
 }
 
 ///|
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TC] filt_l_1(
+fn[TA : Compare + Hash, TC] filt_l_1(
   rpl : @sorted_set.SortedSet[TA],
   x4578 : TA,
   x4579 : TC,
@@ -28115,7 +27052,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TC] filt_l_1(
 
 ///|
 /// `cleanSubterms`
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] cleansubterms(
+fn[TA : Compare + Hash, TB] cleansubterms(
   x4582 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), TB)],
   x4583 : TermNet[(TA, Bool, @list.List[Int64])],
   x4584 : @sorted_set.SortedSet[TA],
@@ -28152,7 +27089,7 @@ fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] cleansubterms(
 }
 
 ///|
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TC, TD] filt_l_2(
+fn[TA : Compare + Hash, TC, TD] filt_l_2(
   spl : @sorted_set.SortedSet[TA],
   x4585 : TA,
   x4586 : TC,
@@ -28323,7 +27260,7 @@ pub type UnitThm = (Literal, Thm)
 
 ///|
 /// `units`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Units {
   Units(LiteralNet[UnitThm])
 }
@@ -28335,28 +27272,9 @@ pub extend Units with Eq::{not_equal, equal}
 pub extend Units with Debug::{to_repr}
 
 ///|
-pub extend Units with @lib.OCompare::{ocompare}
-
+pub extend Units with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Units with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Units with fn ocompare(self, other) {
-  match (self, other) {
-    (Units(a0), Units(b0)) => @lib.compare(a0, b0)
-  }
-}
-
-///|
-pub impl @lib.OHash for Units with fn ohash_visit(self, h) {
-  match self {
-    Units(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Units with Hash::{hash, hash_combine}
 ///|
 /// empty
 fn step_213() -> Unit {
@@ -28591,7 +27509,7 @@ fn newid(x : Unit) -> Int64 raise {
 
 ///|
 /// `literalOrder`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum LiteralOrder {
   No_literal_order
   Unsigned_literal_order
@@ -28605,36 +27523,9 @@ pub extend LiteralOrder with Eq::{not_equal, equal}
 pub extend LiteralOrder with Debug::{to_repr}
 
 ///|
-pub extend LiteralOrder with @lib.OCompare::{ocompare}
-
+pub extend LiteralOrder with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend LiteralOrder with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_LiteralOrder(x : LiteralOrder) -> Int {
-  match x {
-    No_literal_order => 0
-    Unsigned_literal_order => 1
-    Positive_literal_order => 2
-  }
-}
-
-///|
-pub impl @lib.OCompare for LiteralOrder with fn ocompare(self, other) {
-  match (self, other) {
-    _ => ocaml_rank_LiteralOrder(self).compare(ocaml_rank_LiteralOrder(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for LiteralOrder with fn ohash_visit(self, h) {
-  match self {
-    No_literal_order => h.int(0L)
-    Unsigned_literal_order => h.int(1L)
-    Positive_literal_order => h.int(2L)
-  }
-}
-
+pub extend LiteralOrder with Hash::{hash, hash_combine}
 ///|
 /// `parameters`
 pub(all) struct Parameters4 {
@@ -29239,7 +28130,7 @@ fn paramodulate(
 
 ///|
 /// `ax_cj_thm`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct AxCjThm {
   axioms_thm : @list.List[Thm]
   conjecture_thm : @list.List[Thm]
@@ -29252,27 +28143,9 @@ pub extend AxCjThm with Eq::{not_equal, equal}
 pub extend AxCjThm with Debug::{to_repr}
 
 ///|
-pub extend AxCjThm with @lib.OCompare::{ocompare}
-
+pub extend AxCjThm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend AxCjThm with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for AxCjThm with fn ocompare(self, other) {
-  let c = @lib.compare(self.axioms_thm, other.axioms_thm)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.conjecture_thm, other.conjecture_thm)
-}
-
-///|
-pub impl @lib.OHash for AxCjThm with fn ohash_visit(self, h) {
-  h.block(0, 2)
-  h.field(self.axioms_thm)
-  h.field(self.conjecture_thm)
-}
-
+pub extend AxCjThm with Hash::{hash, hash_combine}
 ///|
 /// `ax_cj_cl`
 pub(all) struct AxCjCl {
@@ -29282,7 +28155,7 @@ pub(all) struct AxCjCl {
 
 ///|
 /// `simplify`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct Simplify {
   subsumes : Bool
   reduce : Bool
@@ -29296,32 +28169,9 @@ pub extend Simplify with Eq::{not_equal, equal}
 pub extend Simplify with Debug::{to_repr}
 
 ///|
-pub extend Simplify with @lib.OCompare::{ocompare}
-
+pub extend Simplify with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Simplify with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Simplify with fn ocompare(self, other) {
-  let c = @lib.compare(self.subsumes, other.subsumes)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.reduce, other.reduce)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.rewrites, other.rewrites)
-}
-
-///|
-pub impl @lib.OHash for Simplify with fn ohash_visit(self, h) {
-  h.block(0, 3)
-  h.field(self.subsumes)
-  h.field(self.reduce)
-  h.field(self.rewrites)
-}
-
+pub extend Simplify with Hash::{hash, hash_combine}
 ///|
 /// `parameters`
 pub(all) struct Parameters5 {
@@ -30026,7 +28876,7 @@ fn clause_rewritables(x4798 : Active) -> @sorted_set.SortedSet[Key] raise {
 }
 
 ///|
-fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] rewr_l(
+fn[TA : Compare + Hash] rewr_l(
   rewrite_1 : Rewrite,
   x4799 : TA,
   x4800 : Clause1,
@@ -31111,7 +29961,7 @@ pub fn waiting(x4927 : Resolution) -> Waiting {
 
 ///|
 /// `decision`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Decision {
   Contradiction(Thm)
   Satisfiable(@list.List[Thm])
@@ -31124,42 +29974,9 @@ pub extend Decision with Eq::{not_equal, equal}
 pub extend Decision with Debug::{to_repr}
 
 ///|
-pub extend Decision with @lib.OCompare::{ocompare}
-
+pub extend Decision with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Decision with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Decision(x : Decision) -> Int {
-  match x {
-    Contradiction(_) => 1000000
-    Satisfiable(_) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Decision with fn ocompare(self, other) {
-  match (self, other) {
-    (Contradiction(a0), Contradiction(b0)) => @lib.compare(a0, b0)
-    (Satisfiable(a0), Satisfiable(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Decision(self).compare(ocaml_rank_Decision(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Decision with fn ohash_visit(self, h) {
-  match self {
-    Contradiction(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Satisfiable(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Decision with Hash::{hash, hash_combine}
 ///|
 /// `state`
 pub(all) enum State {
