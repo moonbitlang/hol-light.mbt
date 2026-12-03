@@ -115,8 +115,6 @@ pub fn[A] filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
 
-pub fn[A] find_index((A) -> Bool raise?, @list.List[A]) -> Int64? raise?
-
 pub fn[A] flat(@list.List[@list.List[A]]) -> @list.List[A]
 
 pub fn float_atan(Double) -> Double
@@ -136,8 +134,6 @@ pub fn float_pow(Double, Double) -> Double
 pub fn flush_out(OutChannel) -> Unit
 
 pub fn[A, B] fold_left((A, B) -> A raise?, A, @list.List[B]) -> A raise?
-
-pub fn[A, B, C] fold_left_map((A, B) -> (A, C) raise?, A, @list.List[B]) -> (A, @list.List[C]) raise?
 
 pub fn[K, V, A] foldl((A, K, V) -> A raise?, A, Func[K, V]) -> A raise?
 
@@ -231,25 +227,13 @@ pub fn[A : OCompare, B] list_assoc(A, @list.List[(A, B)]) -> B raise
 
 pub fn[A, B] list_combine(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
 
-pub fn[A, B] list_concat_map((A) -> @list.List[B] raise?, @list.List[A]) -> @list.List[B] raise?
-
-pub fn[A, B] list_exists2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
-
 pub fn[A] list_filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
-pub fn[A, B] list_filter_map((A) -> B? raise?, @list.List[A]) -> @list.List[B] raise?
-
 pub fn[A] list_find((A) -> Bool raise?, @list.List[A]) -> A raise
-
-pub fn[A] list_find_opt((A) -> Bool raise?, @list.List[A]) -> A? raise?
 
 pub fn[A, B, C] list_fold_left2((A, B, C) -> A raise?, A, @list.List[B], @list.List[C]) -> A raise
 
 pub fn[A, B] list_for_all2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
-
-pub fn[A] list_init(Int32, (Int32) -> A raise?) -> @list.List[A] raise
-
-pub fn[A, B] list_iter2((A, B) -> Unit raise?, @list.List[A], @list.List[B]) -> Unit raise
 
 pub fn[A] list_iteri((Int32, A) -> Unit raise?, @list.List[A]) -> Unit raise?
 
@@ -290,8 +274,6 @@ pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 pub fn md5(Bytes) -> Bytes
 
 pub fn[A : OCompare] mem(A, @list.List[A]) -> Bool
-
-pub fn[A] mem_eq((A, A) -> Bool raise?, A, @list.List[A]) -> Bool raise?
 
 pub fn[A] merge((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
 

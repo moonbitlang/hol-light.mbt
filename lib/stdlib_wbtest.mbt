@@ -54,6 +54,33 @@ test "list_sort compares like OCaml" {
 }
 
 ///|
+test "list adapters preserve bounds and length errors" {
+  let xs = @list.List([1, 2])
+  @debug.assert_eq(replicate(1, -1).is_empty(), true)
+  let negative = try list_nth(xs, -1) catch {
+    @num.InvalidArgument("List.nth") => true
+    e => raise e
+  } noraise {
+    _ => false
+  }
+  let out_of_bounds = try list_nth(xs, 2) catch {
+    Failure("nth") => true
+    e => raise e
+  } noraise {
+    _ => false
+  }
+  let mismatch = try list_combine(xs, @list.singleton(3)) catch {
+    @num.InvalidArgument("List.combine") => true
+    e => raise e
+  } noraise {
+    _ => false
+  }
+  @debug.assert_eq(negative, true)
+  @debug.assert_eq(out_of_bounds, true)
+  @debug.assert_eq(mismatch, true)
+}
+
+///|
 /// Shifts on OCaml's 63-bit ints (values from OCaml 4.14, 64-bit).
 test "shifts like OCaml" {
   inspect(lsr(-1, 32), content="2147483647")

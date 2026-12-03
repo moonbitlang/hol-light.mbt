@@ -6,13 +6,12 @@
 //   places where OCaml's right-to-left evaluation of constructor and
 //   function arguments makes the order surprising (`filter`, `partition`,
 //   `mapfilter`, `mapi`, `allpairs`, `itlist`, `sort`, ...).
-// - List functions are loops rather than deep recursion (the wasm stack is
-//   much smaller than OCaml's), but they keep the sharing behaviour of the
-//   originals where it is observable through physical equality.
+// - List helpers preserve the originals' sharing where it is observable
+//   through physical equality. Most use stack-safe core methods or loops.
 // - Equality/ordering on elements is OCaml's polymorphic `compare`
 //   (`OCompare`), never MoonBit's `Compare`.
 // - Some OCaml functions are renamed:
-//   `--` → `range`, `mem'` → `mem_eq` (and likewise for
+//   `--` → `range`, `insert'` → `insert_eq` (and likewise for
 //   the other primed set operations), `fail` → `failure`.
 // ===========================================================================
 
@@ -56,9 +55,9 @@ pub fn[A, B, C] uncurry(f : (A, B) -> C raise?, p : (A, B)) -> C raise? {
 
 ///|
 pub fn[A] hd(l : @list.List[A]) -> A raise {
-  match l {
-    More(h, tail=_) => h
-    Empty => failwith("hd")
+  match l.head() {
+    Some(x) => x
+    None => failwith("hd")
   }
 }
 
@@ -86,11 +85,7 @@ pub fn[A, B] map(
   f : (A) -> B raise?,
   l : @list.List[A],
 ) -> @list.List[B] raise? {
-  let out = []
-  for x in l {
-    out.push(f(x))
-  }
-  prepend_array(out, @list.List([]))
+  l.map(f)
 }
 
 ///|
@@ -103,11 +98,11 @@ pub fn[A] last(l : @list.List[A]) -> A raise {
 
 ///|
 pub fn[A] butlast(l : @list.List[A]) -> @list.List[A] raise {
-  if l.is_empty() {
+  let n = l.length()
+  if n == 0 {
     failwith("butlast")
   }
-  let arr = l.to_array()
-  prepend_array(arr[:arr.length() - 1], @list.List([]))
+  l.take(n - 1)
 }
 
 ///|
@@ -149,7 +144,7 @@ pub fn[A, B, C] map2(
       _ => raise Failure("map2: length mismatch")
     }
   }
-  prepend_array(out, @list.List([]))
+  @list.List(out)
 }
 
 ///|
@@ -241,11 +236,7 @@ pub fn[A, B] rev_itlist(
   l : @list.List[A],
   b : B,
 ) -> B raise? {
-  let mut acc = b
-  for x in l {
-    acc = f(x, acc)
-  }
-  acc
+  l.fold(init=b, (acc, x) => f(x, acc))
 }
 
 ///|
@@ -328,7 +319,7 @@ pub fn[A, B] splitlist(
     ls.push(l)
     x = r
   }
-  (prepend_array(ls, @list.List([])), x)
+  (@list.List(ls), x)
 }
 
 ///|
@@ -384,7 +375,7 @@ pub fn[A, B, C] nsplit(
     out.push(l)
     x = r
   }
-  (prepend_array(out, @list.List([])), x)
+  (@list.List(out), x)
 }
 
 // ---------------------------------------------------------------------------
@@ -393,11 +384,11 @@ pub fn[A, B, C] nsplit(
 
 ///|
 pub fn[A] replicate(x : A, n : Int32) -> @list.List[A] {
-  let mut acc = @list.List([])
-  for _ in 0..<n {
-    acc = acc.prepend(x)
+  if n <= 0 {
+    @list.List([])
+  } else {
+    @list.repeat(n, x)
   }
-  acc
 }
 
 ///|
@@ -421,12 +412,7 @@ pub fn range(m : Int64, n : Int64) -> @list.List[Int64] {
 
 ///|
 pub fn[A] forall(p : (A) -> Bool raise?, l : @list.List[A]) -> Bool raise? {
-  for x in l {
-    if !p(x) {
-      return false
-    }
-  }
-  true
+  l.all(p)
 }
 
 ///|
@@ -455,12 +441,7 @@ pub fn[A, B] forall2(
 
 ///|
 pub fn[A] exists(p : (A) -> Bool raise?, l : @list.List[A]) -> Bool raise? {
-  for x in l {
-    if p(x) {
-      return true
-    }
-  }
-  false
+  l.any(p)
 }
 
 ///|
@@ -562,12 +543,10 @@ pub fn[A, B] mapfilter(
 
 ///|
 pub fn[A] find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  for x in l {
-    if p(x) {
-      return x
-    }
+  match l.find(p) {
+    Some(x) => x
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
@@ -585,6 +564,7 @@ pub fn[A, B] tryfind(f : (A) -> B raise, l : @list.List[A]) -> B raise {
 }
 
 ///|
+/// Concatenate the sublists, copying even the final sublist.
 pub fn[A] flat(l : @list.List[@list.List[A]]) -> @list.List[A] {
   let arr = l.to_array()
   let mut acc = @list.List([])
@@ -633,28 +613,13 @@ pub fn[A] chop_list(
       Empty => failwith("chop_list")
     }
   }
-  (prepend_array(prefix, @list.List([])), rest)
-}
-
-///|
-pub fn[A] find_index(
-  p : (A) -> Bool raise?,
-  l : @list.List[A],
-) -> Int64? raise? {
-  let mut i = 0L
-  for x in l {
-    if p(x) {
-      return Some(i)
-    }
-    i += 1L
-  }
-  None
+  (@list.List(prefix), rest)
 }
 
 ///|
 pub fn[A : OCompare] index(x : A, l : @list.List[A]) -> Int32 raise {
-  match find_index(y => x.ocompare(y) == 0, l) {
-    Some(n) => n.to_int()
+  match l.find_index(y => x.ocompare(y) == 0) {
+    Some(n) => n
     None => failwith("index")
   }
 }
@@ -665,12 +630,7 @@ pub fn[A : OCompare] index(x : A, l : @list.List[A]) -> Int32 raise {
 
 ///|
 pub fn[A : OCompare] mem(x : A, l : @list.List[A]) -> Bool {
-  for h in l {
-    if x.ocompare(h) == 0 {
-      return true
-    }
-  }
-  false
+  l.any(h => x.ocompare(h) == 0)
 }
 
 ///|
@@ -728,42 +688,34 @@ pub fn[A : OCompare] set_eq(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
 
 ///|
 pub fn[A : OCompare, B] assoc(a : A, l : @list.List[(A, B)]) -> B raise {
-  for p in l {
-    if p.0.ocompare(a) == 0 {
-      return p.1
-    }
+  match l.find(p => p.0.ocompare(a) == 0) {
+    Some((_, v)) => v
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
 pub fn[A, B : OCompare] rev_assoc(a : B, l : @list.List[(A, B)]) -> A raise {
-  for p in l {
-    if p.1.ocompare(a) == 0 {
-      return p.0
-    }
+  match l.find(p => p.1.ocompare(a) == 0) {
+    Some((v, _)) => v
+    None => failwith("find")
   }
-  failwith("find")
 }
 
 ///|
 pub fn[A : OCompare, B] assocd(a : A, l : @list.List[(A, B)], d : B) -> B {
-  for p in l {
-    if p.0.ocompare(a) == 0 {
-      return p.1
-    }
+  match l.find(p => p.0.ocompare(a) == 0) {
+    Some((_, v)) => v
+    None => d
   }
-  d
 }
 
 ///|
 pub fn[A, B : OCompare] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
-  for p in l {
-    if p.1.ocompare(a) == 0 {
-      return p.0
-    }
+  match l.find(p => p.1.ocompare(a) == 0) {
+    Some((v, _)) => v
+    None => d
   }
-  d
 }
 
 // ---------------------------------------------------------------------------
@@ -775,28 +727,15 @@ pub fn[A, B] zip(
   l1 : @list.List[A],
   l2 : @list.List[B],
 ) -> @list.List[(A, B)] raise {
-  let a1 = l1.to_array()
-  let a2 = l2.to_array()
-  if a1.length() != a2.length() {
+  if l1.length() != l2.length() {
     failwith("zip")
   }
-  let mut acc = @list.List([])
-  for i = a1.length() - 1; i >= 0; i = i - 1 {
-    acc = acc.prepend((a1[i], a2[i]))
-  }
-  acc
+  l1.zip(l2)
 }
 
 ///|
 pub fn[A, B] unzip(l : @list.List[(A, B)]) -> (@list.List[A], @list.List[B]) {
-  let arr = l.to_array()
-  let mut xs = @list.List([])
-  let mut ys = @list.List([])
-  for i = arr.length() - 1; i >= 0; i = i - 1 {
-    xs = xs.prepend(arr[i].0)
-    ys = ys.prepend(arr[i].1)
-  }
-  (xs, ys)
+  l.unzip()
 }
 
 ///|
@@ -812,14 +751,12 @@ pub fn[A, B] shareout(
     out.push(l)
     rest = r
   }
-  prepend_array(out, @list.List([]))
+  @list.List(out)
 }
 
 ///|
 pub fn[A] do_list(f : (A) -> Unit raise?, l : @list.List[A]) -> Unit raise? {
-  for x in l {
-    f(x)
-  }
+  l.each(f)
 }
 
 // ---------------------------------------------------------------------------
@@ -993,7 +930,7 @@ pub fn explode(s : String) -> @list.List[String] {
   for c in s {
     out.push(c.to_string())
   }
-  prepend_array(out, @list.List([]))
+  @list.List(out)
 }
 
 // ---------------------------------------------------------------------------
@@ -1153,28 +1090,13 @@ pub fn[A] qmap(f : (A) -> A raise?, l : @list.List[A]) -> @list.List[A] raise? {
 // ---------------------------------------------------------------------------
 
 ///|
-/// `mem'`
-pub fn[A] mem_eq(
-  eq : (A, A) -> Bool raise?,
-  x : A,
-  l : @list.List[A],
-) -> Bool raise? {
-  for h in l {
-    if eq(x, h) {
-      return true
-    }
-  }
-  false
-}
-
-///|
 /// `insert'`
 pub fn[A] insert_eq(
   eq : (A, A) -> Bool raise?,
   x : A,
   l : @list.List[A],
 ) -> @list.List[A] raise? {
-  if mem_eq(eq, x, l) {
+  if l.any(h => eq(x, h)) {
     l
   } else {
     l.prepend(x)
@@ -1207,7 +1129,7 @@ pub fn[A] subtract_eq(
   l1 : @list.List[A],
   l2 : @list.List[A],
 ) -> @list.List[A] raise? {
-  filter(x => !mem_eq(eq, x, l2), l1)
+  filter(x => !l2.any(y => eq(x, y)), l1)
 }
 
 ///|
@@ -1421,19 +1343,10 @@ pub extend NotFound with @debug.Debug::{to_repr}
 ///|
 /// `List.assoc`: raises `Not_found` (HOL's `assoc` fails instead).
 pub fn[A : OCompare, B] list_assoc(a : A, l : @list.List[(A, B)]) -> B raise {
-  let mut l = l
-  while true {
-    match l {
-      Empty => raise NotFound
-      More((k, v), tail=t) => {
-        if k.ocompare(a) == 0 {
-          return v
-        }
-        l = t
-      }
-    }
+  match l.find(p => p.0.ocompare(a) == 0) {
+    Some((_, v)) => v
+    None => raise NotFound
   }
-  raise NotFound
 }
 
 ///|
@@ -1443,45 +1356,13 @@ pub fn[A, B] fold_left(
   acc : A,
   l : @list.List[B],
 ) -> A raise? {
-  let mut acc = acc
-  let mut l = l
-  while true {
-    match l {
-      Empty => return acc
-      More(x, tail=t) => {
-        acc = f(acc, x)
-        l = t
-      }
-    }
-  }
-  acc
-}
-
-///|
-/// `List.fold_left_map f acc l`
-pub fn[A, B, C] fold_left_map(
-  f : (A, B) -> (A, C) raise?,
-  acc : A,
-  l : @list.List[B],
-) -> (A, @list.List[C]) raise? {
-  let mut acc = acc
-  let out = []
-  for x in l {
-    let (acc1, y) = f(acc, x)
-    acc = acc1
-    out.push(y)
-  }
-  (acc, @list.List(out))
+  l.fold(init=acc, f)
 }
 
 ///|
 /// `List.rev_append l1 l2`
 pub fn[A] rev_append(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
-  let mut acc = l2
-  for x in l1 {
-    acc = acc.prepend(x)
-  }
-  acc
+  l1.rev_concat(l2)
 }
 
 ///|
@@ -1648,56 +1529,19 @@ pub fn[A, B] list_rev_map(
   f : (A) -> B raise?,
   l : @list.List[A],
 ) -> @list.List[B] raise? {
-  let mut acc = @list.List([])
-  for x in l {
-    acc = acc.prepend(f(x))
-  }
-  acc
+  l.rev_map(f)
 }
 
 ///|
 /// `List.nth l n`: fails with `nth` when too short; a negative index is
-/// `Invalid_argument "List.nth"` in OCaml (here a failure with that text).
+/// `Invalid_argument "List.nth"`.
 pub fn[A] list_nth(l : @list.List[A], n : Int32) -> A raise {
   if n < 0 {
     raise @num.InvalidArgument("List.nth")
   }
-  let mut l = l
-  let mut n = n
-  while true {
-    match l {
-      Empty => raise Failure("nth")
-      More(x, tail=t) => {
-        if n == 0 {
-          return x
-        }
-        l = t
-        n -= 1
-      }
-    }
-  }
-  raise Failure("nth")
-}
-
-///|
-/// `List.iter2 f l1 l2`
-pub fn[A, B] list_iter2(
-  f : (A, B) -> Unit raise?,
-  l1 : @list.List[A],
-  l2 : @list.List[B],
-) -> Unit raise {
-  let mut a = l1
-  let mut b = l2
-  while true {
-    match (a, b) {
-      (Empty, Empty) => return
-      (More(x, tail=xs), More(y, tail=ys)) => {
-        f(x, y)
-        a = xs
-        b = ys
-      }
-      _ => raise @num.InvalidArgument("List.iter2")
-    }
+  match l.nth(n) {
+    Some(x) => x
+    None => failwith("nth")
   }
 }
 
@@ -1707,13 +1551,7 @@ pub fn[A, B] list_mapi(
   f : (Int32, A) -> B raise?,
   l : @list.List[A],
 ) -> @list.List[B] raise? {
-  let out = []
-  let mut i = 0
-  for x in l {
-    out.push(f(i, x))
-    i += 1
-  }
-  @list.List(out)
+  l.mapi(f)
 }
 
 ///|
@@ -1722,70 +1560,22 @@ pub fn[A] list_iteri(
   f : (Int32, A) -> Unit raise?,
   l : @list.List[A],
 ) -> Unit raise? {
-  let mut i = 0
-  for x in l {
-    f(i, x)
-    i += 1
-  }
+  l.eachi(f)
 }
 
 ///|
 /// `List.find p l`: raises `Not_found`.
 pub fn[A] list_find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
-  for x in l {
-    if p(x) {
-      return x
-    }
+  match l.find(p) {
+    Some(x) => x
+    None => raise NotFound
   }
-  raise NotFound
-}
-
-///|
-/// `List.find_opt p l`
-pub fn[A] list_find_opt(p : (A) -> Bool raise?, l : @list.List[A]) -> A? raise? {
-  for x in l {
-    if p(x) {
-      return Some(x)
-    }
-  }
-  None
-}
-
-///|
-/// `List.filter_map f l`
-pub fn[A, B] list_filter_map(
-  f : (A) -> B? raise?,
-  l : @list.List[A],
-) -> @list.List[B] raise? {
-  let out = []
-  for x in l {
-    match f(x) {
-      Some(y) => out.push(y)
-      None => ()
-    }
-  }
-  @list.List(out)
-}
-
-///|
-/// `List.concat_map f l`
-pub fn[A, B] list_concat_map(
-  f : (A) -> @list.List[B] raise?,
-  l : @list.List[A],
-) -> @list.List[B] raise? {
-  let out = []
-  for x in l {
-    for y in f(x) {
-      out.push(y)
-    }
-  }
-  @list.List(out)
 }
 
 ///|
 /// `List.mem_assoc a l`
 pub fn[A : OCompare, B] list_mem_assoc(a : A, l : @list.List[(A, B)]) -> Bool {
-  l.iter().any(p => p.0.ocompare(a) == 0)
+  l.any(p => p.0.ocompare(a) == 0)
 }
 
 ///|
@@ -1810,20 +1600,7 @@ pub fn[A : OCompare, B] list_remove_assoc(
 pub fn[A, B] list_split(
   l : @list.List[(A, B)],
 ) -> (@list.List[A], @list.List[B]) {
-  (l.map(p => p.0), l.map(p => p.1))
-}
-
-///|
-/// `List.init n f` (OCaml applies `f` in index order for short lists).
-pub fn[A] list_init(n : Int32, f : (Int32) -> A raise?) -> @list.List[A] raise {
-  if n < 0 {
-    raise @num.InvalidArgument("List.init")
-  }
-  let out = []
-  for i in 0..<n {
-    out.push(f(i))
-  }
-  @list.List(out)
+  l.unzip()
 }
 
 ///|
@@ -1858,43 +1635,12 @@ pub fn[A, B] list_for_all2(
 }
 
 ///|
-/// `List.exists2 p l1 l2`
-pub fn[A, B] list_exists2(
-  p : (A, B) -> Bool raise?,
-  l1 : @list.List[A],
-  l2 : @list.List[B],
-) -> Bool raise {
-  let mut a = l1
-  let mut b = l2
-  while true {
-    match (a, b) {
-      (Empty, Empty) => return false
-      (More(x, tail=xs), More(y, tail=ys)) => {
-        if p(x, y) {
-          return true
-        }
-        a = xs
-        b = ys
-      }
-      _ => raise @num.InvalidArgument("List.exists2")
-    }
-  }
-  false
-}
-
-///|
 /// `List.filter p l` (Stdlib order: the predicate runs head to tail).
 pub fn[A] list_filter(
   p : (A) -> Bool raise?,
   l : @list.List[A],
 ) -> @list.List[A] raise? {
-  let acc = []
-  for x in l {
-    if p(x) {
-      acc.push(x)
-    }
-  }
-  @list.List(acc)
+  l.filter(p)
 }
 
 ///|
@@ -1946,7 +1692,7 @@ pub fn[A, B] list_combine(
   l1 : @list.List[A],
   l2 : @list.List[B],
 ) -> @list.List[(A, B)] raise {
-  list_map2((x, y) => (x, y), l1, l2) catch {
+  zip(l1, l2) catch {
     _ => raise @num.InvalidArgument("List.combine")
   }
 }
