@@ -176,7 +176,7 @@ pub fn remove_type_abbrev(s : String) -> Unit {
 pub fn new_type_abbrev(s : String, ty : HolType) -> Unit {
   remove_type_abbrev(s)
   the_type_abbreviations.val = @lib.merge(
-    (x : (String, HolType), y : (String, HolType)) => @lib.compare(x, y) < 0,
+    (x : (String, HolType), y : (String, HolType)) => Compare::compare(x, y) < 0,
     @list.singleton((s, ty)),
     the_type_abbreviations.val,
   )

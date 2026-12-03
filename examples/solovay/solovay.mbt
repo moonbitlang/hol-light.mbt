@@ -553,7 +553,7 @@ pub fn solovay_reduce_tac(x200 : @list.List[(String, @kernel.Thm)], x201 : @kern
   let avs = @lib.sort(fn(x204 : @kernel.Term, x205 : @kernel.Term) -> Bool raise {
     let s206 = (fn(x202 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
       fn(x203 : @kernel.Term) -> Bool {
-        (@lib.compare(x202, x203) < 0)
+        (Compare::compare(x202, x203) < 0)
       }
     })(x204)
     s206(x205)

@@ -9,9 +9,9 @@ fn step_1() -> Unit raise {
 ///|
 /// num_of_float
 fn step_2() -> Unit raise {
-  let p22 = @lib.float_pow(2.0, 22.0)
-  let _ = @lib.float_pow(2.0, 44.0)
-  let _ = @lib.float_pow(2.0, 66.0)
+  let p22 = @math.pow(2.0, 22.0)
+  let _ = @math.pow(2.0, 44.0)
+  let _ = @math.pow(2.0, 66.0)
   let q22 = @num.pow2(22)
   let q44 = @num.pow2(44)
   let q66 = @num.pow2(66)
@@ -2429,8 +2429,8 @@ pub fn double_cases_rule(x1294 : @kernel.Thm) -> @kernel.Thm raise {
   let m = @basics.dest_numeral(@kernel.rand(ant))
   let c = @calc_int.rat_of_term(@equal.lhand(@equal.lhand(@kernel.rand(cons))))
   let x = @num.float_of_num(@num.add_num(m, @num.num_of_int64(1L)))
-  let t1295 = (x * @lib.float_log(2.0))
-  let d = (((4.0 * @lib.float_log(x)) + 3.0) / t1295)
+  let t1295 = (x * @math.ln(2.0))
+  let d = (((4.0 * @math.ln(x)) + 3.0) / t1295)
   let t1298 = @num.num_of_int64(1024L)
   let t1297 = @num.num_of_int64(2L)
   let t1299 = @num.div_num(@num.add_num(@num.floor_num(num_of_float((1024.0 * d))), t1297), t1298)

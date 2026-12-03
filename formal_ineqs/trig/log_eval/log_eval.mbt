@@ -247,7 +247,7 @@ pub fn float_log_hi(x110 : Int64, x111 : @kernel.Term) -> @kernel.Thm raise {
   let x_tm = x111
   let pp_1 = (pp + 1L)
   let x_gt0 = @bool.eqt_elim(@arith_float.float_gt0_v1(x_tm))
-  let f = @lib.float_log(@more_float.float_of_float_tm(x_tm))
+  let f = @math.ln(@more_float.float_of_float_tm(x_tm))
   let b_tm = @more_float.float_tm_of_float(pp_1)(f)
   let exp_lo = @exp_eval.float_exp_lo(pp_1, b_tm)
   let t_tm = @kernel.rand(@kernel.rator(@kernel.concl(exp_lo)))

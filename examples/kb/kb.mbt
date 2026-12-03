@@ -30,7 +30,7 @@ pub fn[TA : Compare, TB : Compare] weight(x5 : @list.List[TA], x6 : (TA, TB), x7
   let (g, m) = x7
   let i = Int::to_int64(@lib.index(f, lis))
   let j = Int::to_int64(@lib.index(g, lis))
-  ((i > j) || ((i == j) && (@lib.compare(n, m) > 0)))
+  ((i > j) || ((i == j) && (Compare::compare(n, m) > 0)))
 }
 
 ///|

@@ -7,7 +7,7 @@ pub fn log_float_hi(x1 : Int64, x2 : @informal_float.Ifloat) -> @informal_float.
   let x = x2
   let pp_1 = (pp + 1L)
   let _ = @misc_functions.assert_msg(@informal_float.gt0_float(x.0, x.1, x.2), "Informal.log_float_hi: x <= 0")
-  let f = @lib.float_log(@informal_float.float_of_ifloat(x))
+  let f = @math.ln(@informal_float.float_of_ifloat(x))
   let b = @informal_float.ifloat_of_float(pp_1)(f)
   let t = @informal_exp.exp_float_lo(pp_1, b)
   let _ = @misc_functions.assert_msg(@informal_float.gt0_float(t.0, t.1, t.2), "Informal.log_float_hi: t <= 0")

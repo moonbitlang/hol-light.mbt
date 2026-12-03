@@ -5568,7 +5568,7 @@ fn step_22() -> Unit raise {
             @kernel.Term::Comb(@kernel.Term::Const("*", _), mtm_14),
             ntm_16
           ) =>
-            if Int::to_int64(@lib.compare(mtm_14, ntm_16)) == 0L {
+            if Int::to_int64(Compare::compare(mtm_14, ntm_16)) == 0L {
               let th1_28 = num_square_rule_1(mtm_14)
               let ptm_23 = @kernel.rand(@kernel.concl(th1_28))
               @kernel.eq_mp(
@@ -5698,7 +5698,7 @@ fn step_22() -> Unit raise {
             ),
             @kernel.Term::Comb(@kernel.Term::Const("NUMERAL", _), ntm_19)
           ) =>
-            if Int::to_int64(@lib.compare(mtm_17, ntm_19)) == 0L {
+            if Int::to_int64(Compare::compare(mtm_17, ntm_19)) == 0L {
               let th1_31 = num_square_rule_1(mtm_17)
               let ptm_25 = @kernel.rand(@kernel.concl(th1_31))
               @kernel.eq_mp(

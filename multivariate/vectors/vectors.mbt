@@ -3159,10 +3159,10 @@ fn vector_add_conv_l(apply_pth5 : (@kernel.Term) -> @kernel.Thm raise, apply_pth
             @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("vector_add", _), lt), rt) => {
               let l_12 = headvector(lt)
               let r_9 = headvector(rt)
-              if (@lib.compare(l_12, r_9) < 0) {
+              if (Compare::compare(l_12, r_9) < 0) {
                 @equal.thenc(@equal.thenc(apply_pthb, @equal.rand_conv(vector_add_conv)), apply_pthd)(tm_6)
               } else {
-                if (@lib.compare(r_9, l_12) < 0) {
+                if (Compare::compare(r_9, l_12) < 0) {
                   @equal.thenc(@equal.thenc(apply_pthc, @equal.rand_conv(vector_add_conv)), apply_pthd)(tm_6)
                 } else {
                   let t413 = @equal.rand_conv(vector_add_conv)

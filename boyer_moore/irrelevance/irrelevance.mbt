@@ -177,7 +177,7 @@ pub fn[TA, TB : Compare] merge_numbered_lists(x25 : @list.List[(TA, TB)], x26 : 
         More((x1, n1), tail=t1) => {
           match xnl2 {
             More((x2, n2), tail=t2) => {
-              if (@lib.compare(n1, n2) < 0) {
+              if (Compare::compare(n1, n2) < 0) {
                 merge_numbered_lists(t1, xnl2).prepend((x1, n1))
               } else {
                 merge_numbered_lists(xnl1, t2).prepend((x2, n2))
@@ -246,7 +246,7 @@ pub fn[TA : Compare] build_disj(x35 : (@list.List[(@kernel.Term, TA)], @list.Lis
     let last_in = @lib.last(ins).1
     let (under_outs, over_outs) = @lib.partition(fn(x42 : (@kernel.Term, TA)) -> Bool {
       let (_, n) = x42
-      (@lib.compare(n, last_in) > 0)
+      (Compare::compare(n, last_in) > 0)
     }, outs)
     let over_ins = @lib.butlast(ins)
     let th1 = @lib.funpow(@lib.length(over_ins), disj_undisch, inth)
@@ -287,7 +287,7 @@ fn[TB : Compare] rebuild_l(x37 : @list.List[(@kernel.Term, TB)], x38 : @list.Lis
         More(inh, tail=int) => {
           match rev_outs {
             More(outh, tail=outt) => {
-              if (@lib.compare(inh.1, outh.1) > 0) {
+              if (Compare::compare(inh.1, outh.1) > 0) {
                 rebuild_l(rev_outs, int, disj_disch(inh.0, th))
               } else {
                 rebuild_l(outt, rev_ins, @bool.disj2(outh.0, th))

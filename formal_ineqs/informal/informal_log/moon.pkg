@@ -1,5 +1,5 @@
 import {
-  "bobzhang/hol_light/lib",
+  "moonbitlang/core/math",
   "bobzhang/hol_light/theory",
   "bobzhang/hol_light/formal_ineqs/misc/misc_functions",
   "bobzhang/hol_light/formal_ineqs/informal/informal_float",

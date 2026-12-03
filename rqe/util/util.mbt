@@ -13,7 +13,7 @@ fn step_1() -> Unit {
   gensort_c.set((x7 : @list.List[(String, @kernel.HolType)]) => @lib.sort(fn(x4 : (String, @kernel.HolType), x5 : (String, @kernel.HolType)) -> Bool raise {
     let s6 = (fn(x2 : (String, @kernel.HolType)) -> (((String, @kernel.HolType)) -> Bool raise) {
       fn(x3 : (String, @kernel.HolType)) -> Bool {
-        (@lib.compare(x2, x3) < 0)
+        (Compare::compare(x2, x3) < 0)
       }
     })(x4)
     s6(x5)

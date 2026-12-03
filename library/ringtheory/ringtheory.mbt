@@ -33431,7 +33431,7 @@ fn step_594() -> Unit raise {
   )(sth)(
     (is_ringconst, ring_int_add_conv, ring_int_mul_conv, ring_int_pow_conv),
   )(fn(x3113 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
-    fn(x3114 : @kernel.Term) -> Bool { @lib.compare(x3113, x3114) < 0 }
+    fn(x3114 : @kernel.Term) -> Bool { Compare::compare(x3113, x3114) < 0 }
   })
   ring_poly_universal_conv_c.set(
     @equal.thenc(

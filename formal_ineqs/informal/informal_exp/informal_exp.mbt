@@ -98,7 +98,7 @@ pub fn n_of_p_exp(x15 : Double, x16 : Int64, x17 : (Int64) -> Bool raise) -> Int
   let pp = x16
   let cond = x17
   let t18 = Int64::to_double(((-(pp)) - 1L))
-  let t = @lib.float_pow(Int64::to_double(@informal_nat.arith_base()), t18)
+  let t = @math.pow(Int64::to_double(@informal_nat.arith_base()), t18)
   fn try_i(x19 : Int64) -> Int64 raise {
     let i = x19
     let _ = if (i > 50L) {
@@ -108,7 +108,7 @@ pub fn n_of_p_exp(x15 : Double, x16 : Int64, x17 : (Int64) -> Bool raise) -> Int
     }
     if cond(i) {
       let r = x_pow_over_fact(x, i)
-      if (@lib.compare(r, t) <= 0) {
+      if (Compare::compare(r, t) <= 0) {
         i
       } else {
         try_i((i + 1L))
@@ -284,7 +284,7 @@ pub fn exp_high_raw(x35 : Int64, x36 : @informal_float.Ifloat) -> @informal_floa
 pub fn reduce_float(x38 : @informal_float.Ifloat) -> ((Bool, Int64)) raise {
   let x = x38
   let f = Double::abs(@informal_float.float_of_ifloat(x))
-  if (@lib.compare(f, exp_max_x()) <= 0) {
+  if (Compare::compare(f, exp_max_x()) <= 0) {
     (false, 0L)
   } else {
     let k = ((Double::to_int64(Double::floor((f / exp_max_x())))) + 1L)

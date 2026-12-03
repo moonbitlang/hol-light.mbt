@@ -196,7 +196,7 @@ pub fn is_compl(x37 : Int64, x38 : Int64) -> Bool raise {
 /// `isSameClause`
 pub fn[TA : Compare] issameclause(x39 : TA, x40 : TA) -> Bool {
   let (il, sl) = (x39, x40)
-  (Int::to_int64(@lib.compare(il, sl)) == 0L)
+  (Int::to_int64(Compare::compare(il, sl)) == 0L)
 }
 
 ///|
@@ -219,7 +219,7 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
   let slnl = @lib.list_sort(fn(x51 : Int64, x52 : Int64) -> Int raise {
     let s53 = (fn(x49 : Int64) -> ((Int64) -> Int64 raise) {
       fn(x50 : Int64) -> Int64 {
-        Int::to_int64(@lib.compare(x49, x50))
+        Int::to_int64(Compare::compare(x49, x50))
       }
     })(x51)
     @lib.int64_to_int(s53(x52))

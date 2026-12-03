@@ -2279,7 +2279,7 @@ pub fn complex_poly_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_139() -> Unit raise {
   let (complex_poly_neg_conv, complex_poly_add_conv, complex_poly_sub_conv, complex_poly_mul_conv, complex_poly_pow_conv, complex_poly_conv) = @normalizer.semiring_normalizers_conv(complex_poly_clauses())(complex_poly_neg_clauses())((is_complex_const, complex_rat_add_conv, complex_rat_mul_conv, complex_rat_pow_conv))(fn(x110 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
     fn(x111 : @kernel.Term) -> Bool {
-      (@lib.compare(x110, x111) < 0)
+      (Compare::compare(x110, x111) < 0)
     }
   })
   complex_poly_neg_conv_c.set(complex_poly_neg_conv)

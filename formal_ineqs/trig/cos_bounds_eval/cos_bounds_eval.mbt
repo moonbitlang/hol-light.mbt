@@ -217,7 +217,7 @@ pub fn n_of_p_cos(x66 : Double, x67 : Int64, x68 : (Int64) -> Bool raise) -> Int
   let pp = x67
   let cond = x68
   let t69 = Int64::to_double(((-(pp)) - 1L))
-  let t = @lib.float_pow(Int64::to_double(@arith_num.arith_base()), t69)
+  let t = @math.pow(Int64::to_double(@arith_num.arith_base()), t69)
   fn try_i(x70 : Int64) -> Int64 raise {
     let i = x70
     let _ = if (i > 50L) {
@@ -227,7 +227,7 @@ pub fn n_of_p_cos(x66 : Double, x67 : Int64, x68 : (Int64) -> Bool raise) -> Int
     }
     if cond(i) {
       let r = x_pow_over_fact(x, (2L * (i + 1L)))
-      if (@lib.compare(r, t) <= 0) {
+      if (Compare::compare(r, t) <= 0) {
         i
       } else {
         try_i((i + 1L))
@@ -243,7 +243,7 @@ pub fn n_of_p_cos(x66 : Double, x67 : Int64, x68 : (Int64) -> Bool raise) -> Int
 /// `mk_cos_upper`
 pub fn mk_cos_upper(x71 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@kernel.Term, @list.List[@poly_eval.PolyCoeff]))) raise {
   let pp = x71
-  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x72 : Int64) -> Bool {
+  let n = n_of_p_cos((2.0 * @math.atan(1.0)), pp, fn(x72 : Int64) -> Bool {
     let i = x72
     ((i & 1L) == 0L)
   })
@@ -265,7 +265,7 @@ pub fn mk_cos_upper(x71 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
 /// `mk_cos_lower`
 pub fn mk_cos_lower(x78 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@kernel.Term, @list.List[@poly_eval.PolyCoeff]))) raise {
   let pp = x78
-  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x79 : Int64) -> Bool {
+  let n = n_of_p_cos((2.0 * @math.atan(1.0)), pp, fn(x79 : Int64) -> Bool {
     let i = x79
     ((i & 1L) == 1L)
   })

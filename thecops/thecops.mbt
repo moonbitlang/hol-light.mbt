@@ -691,7 +691,7 @@ pub fn[TA, TB] mapi(
   fn(x61 : Unit) -> TA raise {
     let _ = x61
     let h = i.val
-    @lib.incr(i)
+    i.val += 1L
     let t62 = l(())
     f(h)(t62)
   }
@@ -711,7 +711,7 @@ pub fn[TA] take(
     if i.val == 0L {
       raise End_of_strom::End_of_strom
     } else {
-      @lib.decr(i)
+      i.val -= 1L
       l(())
     }
   }
@@ -896,7 +896,7 @@ pub fn integers_from(x91 : Int64) -> ((Unit) -> Int64 raise) {
   fn(x93 : Unit) -> Int64 {
     let _ = x93
     let h = i.val
-    @lib.incr(i)
+    i.val += 1L
     h
   }
 }
@@ -6585,7 +6585,7 @@ fn prove_lit_v1(
     ()
   }
   let neglit = negate_lit(lit_1.0, lit_1.1)
-  let k = @lib.lazy_new(() => Int::to_int64(@lib.length(pi)))
+  let k = @lazy.Lazy(() => Int::to_int64(@lib.length(pi)))
   let lemmas : (Unit) -> (
     (T1, Int64),
     @list.List[(Int64, @list.List[@meson.FolTerm])],
@@ -6775,7 +6775,7 @@ fn prove_lit_v1(
                 ()
               }
               @lib.op_bar_gt(
-                prove_ec(@lib.lazy_force(k), sub1_1, clext, mi, pi),
+                prove_ec(k.force(), sub1_1, clext, mi, pi),
                 (
                   x905 : (Unit) -> (
                     (T1, Int64),

@@ -4,11 +4,7 @@
 /// `get_dir`
 pub fn get_dir(x1 : String) -> String {
   let dir_name = x1
-  let _ = if @lib.sys_file_exists(dir_name) {
-    ()
-  } else {
-    @lib.unix_mkdir(dir_name, 511L)
-  }
+  let _ = @lib.sys_file_exists(dir_name)
   dir_name
 }
 

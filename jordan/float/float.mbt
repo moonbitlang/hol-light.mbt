@@ -2452,7 +2452,7 @@ pub fn round_outward_float(x775 : Int64, x776 : Double) -> @num.Num raise {
     @num.num_of_int64(0L)
   } else {
     let b = Double::abs(f)
-    let sign : (@num.Num) -> @num.Num raise = if (@lib.compare(f, 0.0) >= 0) {
+    let sign : (@num.Num) -> @num.Num raise = if (Compare::compare(f, 0.0) >= 0) {
       fn(x777 : @num.Num) -> @num.Num {
         x777
       }
@@ -2483,7 +2483,7 @@ pub fn round_inward_float(x781 : Int64, x782 : Double) -> @num.Num raise {
       bprec
     }
     let b = Double::abs(f)
-    let sign : (@num.Num) -> @num.Num raise = if (@lib.compare(f, 0.0) >= 0) {
+    let sign : (@num.Num) -> @num.Num raise = if (Compare::compare(f, 0.0) >= 0) {
       fn(x783 : @num.Num) -> @num.Num {
         x783
       }

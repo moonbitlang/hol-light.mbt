@@ -19,19 +19,13 @@ pub fn[K : Compare + Hash, V] applyd(Func[K, V], (K) -> V raise?, K) -> V raise?
 
 pub fn[A] array_fill(FixedArray[A], Int32, Int32, A) -> Unit raise
 
-pub fn[A, B] array_fold_left((A, B) -> A raise?, A, FixedArray[B]) -> A raise?
-
 pub fn[A] array_get(FixedArray[A], Int32) -> A raise
 
 pub fn[A] array_init(Int64, (Int64) -> A raise?) -> FixedArray[A] raise
 
 pub fn[A] array_iteri((Int64, A) -> Unit raise?, FixedArray[A]) -> Unit raise?
 
-pub fn[A] array_length(FixedArray[A]) -> Int32
-
 pub fn[A] array_make(Int64, A) -> FixedArray[A] raise
-
-pub fn[A, B] array_map((A) -> B raise?, FixedArray[A]) -> FixedArray[B] raise?
 
 pub fn[A] array_of_list(@list.List[A]) -> FixedArray[A]
 
@@ -63,13 +57,9 @@ pub fn close_out(OutChannel) -> Unit
 
 pub fn[K : Compare, V] combine((V, V) -> V raise?, (V) -> Bool raise?, Func[K, V], Func[K, V]) -> Func[K, V] raise?
 
-pub fn[T : Compare] compare(T, T) -> Int32
-
 pub let cpu_time : @ref.Ref[() -> Double]
 
 pub fn[A, B, C] curry(((A, B)) -> C raise?, A, B) -> C raise?
-
-pub fn decr(@ref.Ref[Int64]) -> Unit
 
 pub fn[K : Compare + Hash, V] defined(Func[K, V], K) -> Bool
 
@@ -107,19 +97,13 @@ pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
 
 pub fn[A] flat(@list.List[@list.List[A]]) -> @list.List[A]
 
-pub fn float_atan(Double) -> Double
-
 pub fn float_fixed0(Double) -> String
 
 pub fn float_frexp(Double) -> (Double, Int64)
 
 pub fn float_ldexp(Double, Int64) -> Double
 
-pub fn float_log(Double) -> Double
-
 pub fn float_neg(Double) -> Double
-
-pub fn float_pow(Double, Double) -> Double
 
 pub fn flush_out(OutChannel) -> Unit
 
@@ -144,8 +128,6 @@ pub fn[T : Hash] hash(T) -> Int32
 pub fn[A] hd(@list.List[A]) -> A raise
 
 pub fn implode(@list.List[String]) -> String
-
-pub fn incr(@ref.Ref[Int64]) -> Unit
 
 pub fn[A, B : Compare] increasing((A) -> B raise?, A, A) -> Bool raise?
 
@@ -176,10 +158,6 @@ pub fn[A, B] itlist((A, B) -> B raise?, @list.List[A], B) -> B raise?
 pub fn[A, B, C] itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B], C) -> C raise
 
 pub fn[A] last(@list.List[A]) -> A raise
-
-pub fn[T] lazy_force(OLazy[T]) -> T raise
-
-pub fn[T] lazy_new(() -> T raise) -> OLazy[T]
 
 pub fn[A] length(@list.List[A]) -> Int32
 
@@ -371,8 +349,6 @@ pub fn[A] unions_eq((A, A) -> Bool raise?, @list.List[@list.List[A]]) -> @list.L
 
 pub fn[A : Eq] uniq(@list.List[A]) -> @list.List[A]
 
-pub fn unix_mkdir(String, Int64) -> Unit
-
 pub fn[A, B] unzip(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
 pub fn[K : Compare + Hash, V] update(K, V, Func[K, V]) -> Func[K, V]
@@ -397,10 +373,6 @@ pub fn Break::to_repr(Self) -> @debug.Repr
 #derive(@debug.Debug)
 pub(all) suberror EndOfFile
 pub fn EndOfFile::to_repr(Self) -> @debug.Repr
-
-#derive(@debug.Debug)
-pub(all) suberror LazyUndefined
-pub fn LazyUndefined::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror MatchFailure {
@@ -450,10 +422,6 @@ pub fn[K : Eq, V : Eq] Func::not_equal(Self[K, V], Self[K, V]) -> Bool
 pub struct InChannel {
   text : String
   mut pos : Int32
-}
-
-pub struct OLazy[T] {
-  // private fields
 }
 
 pub struct OutChannel {

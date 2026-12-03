@@ -112,7 +112,7 @@ pub fn end_section(x6 : String) -> Unit raise {
     raise Failure("end_section: No open sections")
   } else {
     let (last_name, _) = @lib.hd(sections)
-    if (Int::to_int64(@lib.compare(last_name, name)) != 0L) {
+    if (Int::to_int64(Compare::compare(last_name, name)) != 0L) {
       raise Failure(("The last open section is " + last_name))
     } else {
       {

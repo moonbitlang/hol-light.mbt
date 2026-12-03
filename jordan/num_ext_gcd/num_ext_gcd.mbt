@@ -231,12 +231,12 @@ pub fn gcd_num_v1(x54 : @num.Num, x55 : @num.Num) -> ((@num.Num, @num.Num, @num.
   let x2 = x55
   fn gcd_data(x56 : @num.Num, x57 : @num.Num, x58 : @num.Num, x59 : @num.Num, x60 : @num.Num, x61 : @num.Num) -> ((@num.Num, @num.Num, @num.Num)) raise {
     let (a1, b1, x1_1, a2, b2, x2_1) = (x56, x57, x58, x59, x60, x61)
-    if (@lib.compare(x1_1, @num.num_of_int64(0L)) < 0) {
+    if (Compare::compare(x1_1, @num.num_of_int64(0L)) < 0) {
       let t62 = @num.minus_num(x1_1)
       let t63 = @num.minus_num(b1)
       gcd_data(@num.minus_num(a1), t63, t62, a2, b2, x2_1)
     } else {
-      if (@lib.compare(x2_1, @num.num_of_int64(0L)) < 0) {
+      if (Compare::compare(x2_1, @num.num_of_int64(0L)) < 0) {
         let t64 = @num.minus_num(x2_1)
         let t65 = @num.minus_num(b2)
         gcd_data(a1, b1, x1_1, @num.minus_num(a2), t65, t64)
@@ -244,7 +244,7 @@ pub fn gcd_num_v1(x54 : @num.Num, x55 : @num.Num) -> ((@num.Num, @num.Num, @num.
         if (x1_1 == @num.num_of_int64(0L)) {
           (a2, b2, x2_1)
         } else {
-          if (@lib.compare(x1_1, x2_1) > 0) {
+          if (Compare::compare(x1_1, x2_1) > 0) {
             gcd_data(a2, b2, x2_1, a1, b1, x1_1)
           } else {
             let r = @num.quo_num(x2_1, x1_1)
@@ -269,12 +269,12 @@ pub fn gcd_num(x71 : @num.Num, x72 : @num.Num) -> ((@num.Num, @num.Num, @num.Num
   let x2 = x72
   fn gcd_data(x73 : @num.Num, x74 : @num.Num, x75 : @num.Num, x76 : @num.Num, x77 : @num.Num, x78 : @num.Num) -> ((@num.Num, @num.Num, @num.Num)) raise {
     let (a1, b1, x1_1, a2, b2, x2_1) = (x73, x74, x75, x76, x77, x78)
-    if (@lib.compare(x1_1, @num.num_of_int64(0L)) < 0) {
+    if (Compare::compare(x1_1, @num.num_of_int64(0L)) < 0) {
       let t79 = @num.minus_num(x1_1)
       let t80 = @num.minus_num(b1)
       gcd_data(@num.minus_num(a1), t80, t79, a2, b2, x2_1)
     } else {
-      if (@lib.compare(x2_1, @num.num_of_int64(0L)) < 0) {
+      if (Compare::compare(x2_1, @num.num_of_int64(0L)) < 0) {
         let t81 = @num.minus_num(x2_1)
         let t82 = @num.minus_num(b2)
         gcd_data(a1, b1, x1_1, @num.minus_num(a2), t82, t81)
@@ -282,7 +282,7 @@ pub fn gcd_num(x71 : @num.Num, x72 : @num.Num) -> ((@num.Num, @num.Num, @num.Num
         if (x1_1 == @num.num_of_int64(0L)) {
           (a2, b2, x2_1)
         } else {
-          if (@lib.compare(x1_1, x2_1) > 0) {
+          if (Compare::compare(x1_1, x2_1) > 0) {
             gcd_data(a2, b2, x2_1, a1, b1, x1_1)
           } else {
             let r = @num.quo_num(x2_1, x1_1)

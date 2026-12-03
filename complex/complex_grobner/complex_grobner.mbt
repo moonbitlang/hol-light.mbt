@@ -204,7 +204,7 @@ fn[TA : Compare] lexorder_l(x28 : @list.List[TA], x29 : @list.List[TA]) -> Bool 
   let l2 = x29
   match (l1, l2) {
     (Empty, Empty) => false
-    (More(x1, tail=o1), More(x2, tail=o2)) => ((@lib.compare(x1, x2) > 0) || ((x1 == x2) && lexorder_l(o1, o2)))
+    (More(x1, tail=o1), More(x2, tail=o2)) => ((Compare::compare(x1, x2) > 0) || ((x1 == x2) && lexorder_l(o1, o2)))
     _ => raise Failure("morder: inconsistent monomial lengths")
   }
 }
@@ -363,7 +363,7 @@ pub fn[TA : Compare, TB, TC] mlcm(x76 : (TB, @list.List[TA]), x77 : (TC, @list.L
   let t83 = @lib.map2(fn(x80 : TA, x81 : TA) -> TA raise {
     let s82 = (fn(x78 : TA) -> ((TA) -> TA raise) {
       fn(x79 : TA) -> TA {
-        if (@lib.compare(x78, x79) >= 0) {
+        if (Compare::compare(x78, x79) >= 0) {
           x78
         } else {
           x79
@@ -492,7 +492,7 @@ pub fn[TA : Compare] poly_lt(x111 : @list.List[(@num.Num, TA)], x112 : @list.Lis
   match (p, q) {
     (_, Empty) => false
     (Empty, _) => true
-    (More((c1, m1), tail=o1), More((c2, m2), tail=o2)) => (@num.lt_num(c1, c2) || (@num.eq_num(c1, c2) && ((@lib.compare(m1, m2) < 0) || ((m1 == m2) && poly_lt(o1, o2)))))
+    (More((c1, m1), tail=o1), More((c2, m2), tail=o2)) => (@num.lt_num(c1, c2) || (@num.eq_num(c1, c2) && ((Compare::compare(m1, m2) < 0) || ((m1 == m2) && poly_lt(o1, o2)))))
   }
 }
 
@@ -849,7 +849,7 @@ fn step_8() -> Unit raise {
       let x = x185
       fn(x186 : @kernel.Term) -> Bool {
         let y = x186
-        (@lib.compare(x, y) < 0)
+        (Compare::compare(x, y) < 0)
       }
     })(rawvars)
     (vars_1, @lib.map(grobify_equation(vars_1), cjs))

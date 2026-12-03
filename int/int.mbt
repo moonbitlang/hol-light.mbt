@@ -9353,7 +9353,7 @@ fn step_366() -> Unit raise {
       is_semiring_constant, semiring_add_conv, semiring_mul_conv, semiring_pow_conv,
     ),
   )(fn(x458 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
-    fn(x459 : @kernel.Term) -> Bool { @lib.compare(x458, x459) < 0 }
+    fn(x459 : @kernel.Term) -> Bool { Compare::compare(x458, x459) < 0 }
   })
   int_poly_conv_c.set(int_poly_conv_1)
 }

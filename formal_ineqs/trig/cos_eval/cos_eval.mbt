@@ -9,7 +9,7 @@ fn step_1() -> Unit raise {
 ///|
 /// two_pi_array
 fn step_2() -> Unit raise {
-  let n = Int::to_int64(@lib.array_length(@atn_eval.pi_approx_array()))
+  let n = Int::to_int64(@atn_eval.pi_approx_array().length())
   let pi = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int((n - 1L)))
   let two_pi = @arith_float.float_interval_mul(n)(@more_float.two_interval())(pi)
   two_pi_array_c.set(@lib.array_init((n - 1L), fn(x1 : Int64) -> (@kernel.Thm, @kernel.Thm, (@kernel.Term, @kernel.Term)) raise {
@@ -33,7 +33,7 @@ pub fn two_pi_array() -> FixedArray[(@kernel.Thm, @kernel.Thm, (@kernel.Term, @k
 ///|
 /// pi32_array
 fn step_3() -> Unit raise {
-  let n = Int::to_int64(@lib.array_length(@atn_eval.pi_approx_array()))
+  let n = Int::to_int64(@atn_eval.pi_approx_array().length())
   let pi = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int((n - 1L)))
   let three = @arith_float.mk_float_interval_small_num(3L)
   let pi32 = @arith_float.float_interval_div(n, @arith_float.float_interval_mul(n)(three)(pi), @more_float.two_interval())
@@ -58,7 +58,7 @@ pub fn pi32_array() -> FixedArray[(@kernel.Thm, (@kernel.Term, @kernel.Term))] {
 ///|
 /// neg_pi_array
 fn step_4() -> Unit raise {
-  let n = Int::to_int64(@lib.array_length(@atn_eval.pi_approx_array()))
+  let n = Int::to_int64(@atn_eval.pi_approx_array().length())
   neg_pi_array_c.set(@lib.array_init(n, fn(x3 : Int64) -> @kernel.Thm raise {
     let i = x3
     @arith_float.float_interval_neg_v1(@lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(i)))
@@ -79,7 +79,7 @@ pub fn neg_pi_array() -> FixedArray[@kernel.Thm] {
 fn step_5() -> Unit raise {
   let t4 = @tactics.then_tac(@tactics.mp_tac(@transcendentals.pi_pos_le()), @calc_rat.real_arith_tac)
   let th = @tactics.prove(@term_syntax.parse_term("(real_of_num(0) <= (lo : Real)) == true → -pi <= lo"), t4)
-  let n = Int::to_int64(@lib.array_length(@atn_eval.pi_approx_array()))
+  let n = Int::to_int64(@atn_eval.pi_approx_array().length())
   neg_pi_le_pi_lo_array_c.set(@lib.array_init(n, fn(x5 : Int64) -> @kernel.Thm raise {
     let i = x5
     let t9 = @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(i))
@@ -1725,10 +1725,10 @@ pub fn get_i(x503 : @kernel.Term) -> Int64 raise {
   let x = @more_float.float_of_float_tm(f_tm)
   let k0 = (-((Double::to_int64((x / f_2_pi())))))
   let y = (x + (Int64::to_double(k0) * f_2_pi()))
-  if (@lib.compare(y, @lib.float_neg(f_pi())) < 0) {
+  if (Compare::compare(y, @lib.float_neg(f_pi())) < 0) {
     (k0 + 1L)
   } else {
-    if (@lib.compare(y, f_pi()) > 0) {
+    if (Compare::compare(y, f_pi()) > 0) {
       (k0 - 1L)
     } else {
       k0

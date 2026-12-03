@@ -627,7 +627,7 @@ pub fn n_of_p_atn(x239 : Double, x240 : Int64, x241 : (Int64) -> Bool raise) -> 
   let pp = x240
   let cond = x241
   let t242 = Int64::to_double(((-(pp)) - 1L))
-  let t = @lib.float_pow(Int64::to_double(@arith_num.arith_base()), t242)
+  let t = @math.pow(Int64::to_double(@arith_num.arith_base()), t242)
   fn try_i(x243 : Int64) -> Int64 raise {
     let i = x243
     let _ = if (i > 50L) {
@@ -637,8 +637,8 @@ pub fn n_of_p_atn(x239 : Double, x240 : Int64, x241 : (Int64) -> Bool raise) -> 
     }
     if cond(i) {
       let d = Int64::to_double(((2L * i) + 1L))
-      let r = (@lib.float_pow(x, d) / d)
-      if (@lib.compare(r, t) <= 0) {
+      let r = (@math.pow(x, d) / d)
+      if (Compare::compare(r, t) <= 0) {
         i
       } else {
         try_i((i + 1L))

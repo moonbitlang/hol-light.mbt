@@ -29788,7 +29788,7 @@ fn step_1081() -> Unit raise {
     let mdist_sym_conv : (@kernel.Term) -> @kernel.Thm raise = fn(x11155 : @kernel.Term) -> @kernel.Thm raise {
       let tm_8 = x11155
       let (x_5, y_1) = @pair.dest_pair(@kernel.rand(tm_8))
-      if (@lib.compare(x_5, y_1) <= 0) {
+      if (Compare::compare(x_5, y_1) <= 0) {
         raise Failure("MDIST_SYM_CONV")
       } else {
         @drule.mp_conv(in_mspace2_conv, pconv_1(tm_8))

@@ -71,18 +71,18 @@ pub fn float_of_float_tm(x14 : @kernel.Term) -> Double raise {
 /// float_tm_of_float
 fn step_3() -> Unit {
   let b = Int64::to_double(@arith_num.arith_base())
-  let log_b = @lib.float_log(b)
+  let log_b = @math.ln(b)
   fn fix(x16 : Double, x17 : Int64) -> ((Double, Int64)) raise {
     let t = x16
     let k = x17
     if ((t == 0.0) || ((t == @double.infinity) || (t == @double.not_a_number))) {
       (t, k)
     } else {
-      if (@lib.compare(t, 1.0) < 0) {
+      if (Compare::compare(t, 1.0) < 0) {
         let t18 = (k - 1L)
         fix((t * b), t18)
       } else {
-        if (@lib.compare(t, b) >= 0) {
+        if (Compare::compare(t, b) >= 0) {
           let t19 = (k + 1L)
           fix((t / b), t19)
         } else {
@@ -96,14 +96,14 @@ fn step_3() -> Unit {
     if (f == 0.0) {
       (false, f, 0L)
     } else {
-      let (s, x) = if (@lib.compare(f, 0.0) < 0) {
+      let (s, x) = if (Compare::compare(f, 0.0) < 0) {
         (true, @lib.float_neg(f))
       } else {
         (false, f)
       }
-      let e = @lib.float_neg(Double::floor((@lib.float_log(x) / log_b)))
+      let e = @lib.float_neg(Double::floor((@math.ln(x) / log_b)))
       let k_1 = (-((Double::to_int64(e))))
-      let (t_1, n) = fix((x * @lib.float_pow(b, e)), k_1)
+      let (t_1, n) = fix((x * @math.pow(b, e)), k_1)
       (s, t_1, n)
     }
   }

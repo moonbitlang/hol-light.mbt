@@ -57,9 +57,9 @@ test "floats hash and compare" {
   inspect(hash(1.5) >= 0, content="true")
   inspect(hash(1.5) == hash(1.5), content="true")
   inspect(hash((2.0, 3)) >= 0, content="true")
-  inspect(compare(2.0, 1.5), content="1")
-  inspect(compare(1.5, 2.0), content="-1")
-  inspect(compare(1.5, 1.5), content="0")
+  inspect(Compare::compare(2.0, 1.5), content="1")
+  inspect(Compare::compare(1.5, 2.0), content="-1")
+  inspect(Compare::compare(1.5, 1.5), content="0")
 }
 
 ///|
@@ -73,7 +73,7 @@ test "num hash and compare" {
   )
   inspect(hash(@num.power_num(two, @num.num_of_int(100))) >= 0, content="true")
   inspect(
-    compare(@num.num_of_int(0), @num.div_num(@num.num_of_int(-1), two)),
+    Compare::compare(@num.num_of_int(0), @num.div_num(@num.num_of_int(-1), two)),
     content="1",
   )
 }

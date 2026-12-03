@@ -1306,10 +1306,9 @@ fn inst_rw(
     ) => {
       let tirhs = inst_type_dterm((tysub, rhs))
       let tithm = @kernel.inst_type(tysub, thm)
-      let (spec_thm, venv) = @lib.array_fold_left(
+      let (spec_thm, venv) = bds.fold(
+        init=(tithm, @list.List([])),
         inst_one_var,
-        (tithm, @list.List([])),
-        bds,
       )
       match
         (if monitoring {

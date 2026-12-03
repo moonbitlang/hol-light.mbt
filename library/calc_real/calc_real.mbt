@@ -16312,7 +16312,7 @@ fn step_58() -> Unit raise {
               x2263 : @num.Num,
             ) -> (@num.Num, @num.Num) raise {
               let acc_10 = x2263
-              if @lib.compare(r_6, @num.num_of_int64(0L)) < 0 {
+              if Compare::compare(r_6, @num.num_of_int64(0L)) < 0 {
                 let p_6 = find_msd_1(rfn_2)
                 let t2264 = @num.num_of_int64(1L)
                 let e_4 = @num.add_num(@num.add_num(acc_10, p_6), t2264)
