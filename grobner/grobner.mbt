@@ -1950,7 +1950,7 @@ pub fn ring_and_ideal_conv(
 }
 
 ///|
-fn[TA : Compare + Hash] lexorder_l(
+fn[TA : Compare] lexorder_l(
   x1 : @list.List[TA],
   x2 : @list.List[TA],
 ) -> Bool raise {
@@ -2003,7 +2003,7 @@ fn[TB] grob_pow_l(
 }
 
 ///|
-fn[TC : Compare + Hash, TD, TE] mlcm_l(
+fn[TC : Compare, TD, TE] mlcm_l(
   x48 : (TE, @list.List[TC]),
   x49 : (TD, @list.List[TC]),
 ) -> (@num.Num, @list.List[TC]) raise {
@@ -2047,7 +2047,7 @@ fn[TF] orthogonal_l(
 }
 
 ///|
-fn[TG : Compare + Hash] monic_l(
+fn[TG : Compare] monic_l(
   x74 : @list.List[(@num.Num, @list.List[TG])],
   x75 : History,
 ) -> (@list.List[(@num.Num, @list.List[TG])], History) raise {
@@ -2085,7 +2085,7 @@ fn[TH, TI, TJ, TK] forder_l(
 }
 
 ///|
-fn[TL : Compare + Hash] poly_lt_l(
+fn[TL : Compare] poly_lt_l(
   x82 : @list.List[(@num.Num, TL)],
   x83 : @list.List[(@num.Num, TL)],
 ) -> Bool raise {
@@ -2107,7 +2107,7 @@ fn[TL : Compare + Hash] poly_lt_l(
 }
 
 ///|
-fn[TM : Compare + Hash, TN] align_l(
+fn[TM : Compare, TN] align_l(
   x84 : (@list.List[(@num.Num, TM)], TN),
   x85 : (@list.List[(@num.Num, TM)], TN),
 ) -> ((@list.List[(@num.Num, TM)], TN), (@list.List[(@num.Num, TM)], TN)) raise {
@@ -2120,7 +2120,7 @@ fn[TM : Compare + Hash, TN] align_l(
 }
 
 ///|
-fn[TO : Compare + Hash] poly_eq_l(
+fn[TO : Compare] poly_eq_l(
   x86 : @list.List[(@num.Num, TO)],
   x87 : @list.List[(@num.Num, TO)],
 ) -> Bool {
@@ -2139,9 +2139,9 @@ fn[TO : Compare + Hash] poly_eq_l(
 
 ///|
 fn[
-  TP : Compare + Hash,
+  TP : Compare,
   TQ,
-  TR : Compare + Hash,
+  TR : Compare,
   TS,
   TT,
   TU,

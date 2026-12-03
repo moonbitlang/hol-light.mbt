@@ -829,7 +829,7 @@ fn fol_eq(
 
 ///|
 /// `fol_atom_eq`
-fn[TA : Compare + Hash] fol_atom_eq(
+fn[TA : Compare] fol_atom_eq(
   x70 : @list.List[(FolTerm, Int64)],
   x71 : (TA, @list.List[FolTerm]),
   x72 : (TA, @list.List[FolTerm]),
@@ -850,9 +850,9 @@ fn[TA : Compare + Hash] fol_atom_eq(
 pub fn[
   TA,
   TB,
-  TC : Compare + Hash,
+  TC : Compare,
   TD,
-  TE : Compare + Hash,
+  TE : Compare,
 ] cacheconts(
   x75 : ((TB, (TC, TD, TE))) -> TA raise,
 ) -> (((TB, (TC, TD, TE))) -> TA raise) {
@@ -2146,7 +2146,7 @@ fn fol_of_hol_clauses(
 }
 
 ///|
-fn[TA : Compare + Hash, TB : Compare + Hash] eqt_l(
+fn[TA : Compare, TB : Compare] eqt_l(
   x155 : (TA, (TB, @kernel.Thm)),
   x156 : (TA, (TB, @kernel.Thm)),
 ) -> Bool {

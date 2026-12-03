@@ -675,7 +675,7 @@ pub fn monomial_multidegree(x167 : @lib.Func[@kernel.Term, Int64]) -> Int64 {
 
 ///|
 /// `monomial_variables`
-pub fn[TA : Compare + Hash, TB : Compare + Hash] monomial_variables(x171 : @lib.Func[TA, TB]) -> @list.List[TA] {
+pub fn[TA : Compare, TB] monomial_variables(x171 : @lib.Func[TA, TB]) -> @list.List[TA] {
   let m = x171
   @lib.dom(m)
 }
@@ -930,7 +930,7 @@ pub fn poly_variables(x226 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]
 
 ///|
 /// `humanorder_varpow`
-pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_varpow(x233 : (TA, TB), x234 : (TA, TB)) -> Bool {
+pub fn[TA : Compare, TB : Compare] humanorder_varpow(x233 : (TA, TB), x234 : (TA, TB)) -> Bool {
   let (x1, k1) = x233
   let (x2, k2) = x234
   ((@lib.compare(x1, x2) < 0) || ((x1 == x2) && (@lib.compare(k1, k2) > 0)))
@@ -938,7 +938,7 @@ pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_varpow(x233 : (TA, T
 
 ///|
 /// `humanorder_monomial`
-pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_monomial(x : @lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise {
+pub fn[TA : Compare, TB : Compare] humanorder_monomial(x : @lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise {
   let f : (@lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise = x237 => {
   let m1 = x237
   x238 => {
@@ -955,7 +955,7 @@ pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_monomial(x : @lib.Fu
 }
 
 ///|
-fn[TC : Compare + Hash, TD : Compare + Hash] ord_l(x235 : @list.List[(TC, TD)], x236 : @list.List[(TC, TD)]) -> Bool raise {
+fn[TC : Compare, TD : Compare] ord_l(x235 : @list.List[(TC, TD)], x236 : @list.List[(TC, TD)]) -> Bool raise {
   let l1 = x235
   let l2 = x236
   match (l1, l2) {
@@ -2007,7 +2007,7 @@ pub fn[TA] equation_cmul(x483 : @num.Num, x484 : @lib.Func[TA, @num.Num]) -> @li
 
 ///|
 /// `equation_add`
-pub fn[TA : Compare + Hash] equation_add(x486 : @lib.Func[TA, @num.Num], x487 : @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num] {
+pub fn[TA : Compare] equation_add(x486 : @lib.Func[TA, @num.Num], x487 : @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num] {
   let eq1 = x486
   let eq2 = x487
   @lib.combine(fn(x488 : @num.Num, x489 : @num.Num) -> @num.Num {
@@ -2454,7 +2454,7 @@ pub fn enumerate_products(x609 : Int64, x610 : @list.List[(@lib.Func[@lib.Func[@
 
 ///|
 /// `epoly_pmul`
-pub fn[TA : Compare + Hash] epoly_pmul(x616 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], x617 : @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]], x618 : @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]]) -> @lib.Func[Monomial, @lib.Func[TA, @num.Num]] raise {
+pub fn[TA : Compare] epoly_pmul(x616 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], x617 : @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]], x618 : @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]]) -> @lib.Func[Monomial, @lib.Func[TA, @num.Num]] raise {
   let p = x616
   let q = x617
   let acc = x618
@@ -3047,7 +3047,7 @@ pub fn[TA] deepen(x826 : (Int64) -> TA raise, x827 : Int64) -> TA raise {
 
 ///|
 /// `dest_monomial`
-pub fn[TA : Compare + Hash, TB : Compare + Hash] dest_monomial(x828 : @lib.Func[TA, TB]) -> @list.List[(TA, TB)] {
+pub fn[TA : Compare, TB : Compare] dest_monomial(x828 : @lib.Func[TA, TB]) -> @list.List[(TA, TB)] {
   let mon = x828
   @lib.sort((x830 : (TA, TB), x831 : (TA, TB)) => @lib.increasing(fn(x829 : (TA, TB)) -> TA {
     x829.0
@@ -3112,7 +3112,7 @@ pub fn monomial_order(x : Monomial) -> ((Monomial) -> Bool raise) raise {
 }
 
 ///|
-fn[TA : Compare + Hash, TB : Compare + Hash] lexorder_l(x832 : @list.List[(TA, TB)], x833 : @list.List[(TA, TB)]) -> Bool raise {
+fn[TA : Compare, TB : Compare] lexorder_l(x832 : @list.List[(TA, TB)], x833 : @list.List[(TA, TB)]) -> Bool raise {
   let l1 = x832
   let l2 = x833
   match (l1, l2) {
@@ -3143,7 +3143,7 @@ fn[TA : Compare + Hash, TB : Compare + Hash] lexorder_l(x832 : @list.List[(TA, T
 
 ///|
 /// `dest_poly`
-pub fn[TA : Compare + Hash] dest_poly(x846 : @lib.Func[@lib.Func[@kernel.Term, Int64], TA]) -> @list.List[(TA, @list.List[(@kernel.Term, Int64)])] raise {
+pub fn[TA : Compare] dest_poly(x846 : @lib.Func[@lib.Func[@kernel.Term, Int64], TA]) -> @list.List[(TA, @list.List[(@kernel.Term, Int64)])] raise {
   let p = x846
   @lib.map(fn(x847 : (@lib.Func[@kernel.Term, Int64], TA)) -> (TA, @list.List[(@kernel.Term, Int64)]) {
     let (m, c) = x847
@@ -3706,7 +3706,7 @@ fn step_31() -> Unit raise {
 
 ///|
 /// `allpermutations`
-pub fn[TA : Compare + Hash] allpermutations(x973 : @list.List[TA]) -> @list.List[@list.List[TA]] raise {
+pub fn[TA : Compare] allpermutations(x973 : @list.List[TA]) -> @list.List[@list.List[TA]] raise {
   let l = x973
   if @list.List::is_empty(l) {
     @list.List([@list.List([])])
@@ -3724,7 +3724,7 @@ pub fn[TA : Compare + Hash] allpermutations(x973 : @list.List[TA]) -> @list.List
 
 ///|
 /// `allvarorders`
-pub fn[TA : Compare + Hash] allvarorders(x977 : @list.List[TA]) -> @list.List[(TA) -> Int64 raise] raise {
+pub fn[TA : Compare] allvarorders(x977 : @list.List[TA]) -> @list.List[(TA) -> Int64 raise] raise {
   let l = x977
   @lib.map(fn(x978 : @list.List[TA]) -> ((TA) -> Int64 raise) {
     let vlis = x978

@@ -17,6 +17,4 @@ import {
   "bobzhang/hol_light/testkit",
 } for "test"
 
-warnings = "-unused_trait_bound"
-
 formatter(ignore: [ "Custom_inference_rules.mbt" ])

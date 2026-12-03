@@ -27,7 +27,7 @@ pub fn[TA : Compare + Hash, TB : Compare + Hash] eat_proofs(ReconData) -> ((@lis
 
 pub fn[TA, TB] empty(TB) -> @list.List[TA]
 
-pub fn[TA : Compare + Hash] eq_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> Bool raise
+pub fn[TA : Compare] eq_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> Bool raise
 
 pub fn[TA] ground_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm])) -> Bool raise
 
@@ -85,7 +85,7 @@ pub fn[TA] to_list_v1(TA) -> TA
 
 pub fn[TA, TB] to_list_v2((FixedArray[TA?], TB), @list.List[Int64]) -> @list.List[(Int64, TA)] raise
 
-pub fn[TA : Compare + Hash] unify_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> @list.List[(Int64, @meson.FolTerm)] raise
+pub fn[TA : Compare] unify_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> @list.List[(Int64, @meson.FolTerm)] raise
 
 // Errors
 pub(all) suberror End_of_strom {

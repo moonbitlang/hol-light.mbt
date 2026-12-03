@@ -72,7 +72,7 @@ pub fn divides_sub() -> @kernel.Thm
 
 pub fn dplcm(@kernel.Term) -> @num.Num raise
 
-pub fn[TA : Compare + Hash] earlier(@list.List[TA], TA, TA) -> Bool raise
+pub fn[TA : Compare] earlier(@list.List[TA], TA, TA) -> Bool raise
 
 pub fn eval_constant_conv(@kernel.Term) -> @kernel.Thm raise
 

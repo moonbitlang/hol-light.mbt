@@ -112,7 +112,7 @@ pub fn btm_of_int(
 }
 
 ///|
-fn[TB : Compare + Hash] btm_of_int_1_l(
+fn[TB] btm_of_int_1_l(
   true_tm : @kernel.Term,
   x15 : Ref[@lib.Func[Int64, (TB, @kernel.Thm)]],
   x16 : Int64,
@@ -174,8 +174,8 @@ pub fn lookup_triple(
 ///|
 /// `bdd_expand`
 pub fn[
-  TA : Compare + Hash,
-  TB : Compare + Hash,
+  TA,
+  TB,
 ] bdd_expand(
   x22 : Ref[@lib.Func[Int64, ((TA, Int64, Int64), TB)]],
   x23 : Int64,
@@ -236,7 +236,7 @@ pub fn bdd_expand_v1(
 }
 
 ///|
-fn[TB : Compare + Hash] bdd_expand_1_l(
+fn[TB] bdd_expand_1_l(
   v_tm : @kernel.Term,
   b1_tm : @kernel.Term,
   b2_tm : @kernel.Term,
@@ -582,11 +582,11 @@ pub fn bdd_and(
 
 ///|
 fn[
-  TA : Compare + Hash,
+  TA,
   TB : Compare + Hash,
   TC : Compare + Hash,
   TD : Compare + Hash,
-  TE : Compare + Hash,
+  TE,
   TF,
 ] lookup_pair_l(
   x48 : (Ref[@lib.Func[TB, (TA, TE)]], TF, Ref[@lib.Func[(TC, TD), TB]]),

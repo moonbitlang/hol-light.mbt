@@ -579,7 +579,7 @@ fn[TB] table_l(n : Int64, x54 : (Int64) -> TB raise) -> @list.List[TB] raise {
 }
 
 ///|
-fn[TH : Compare + Hash] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool raise {
+fn[TH : Compare] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool raise {
   let a = x72
   let b_1 = x73
   @lib.itlist2(fn(x74 : TH, x75 : TH, x76 : Bool) -> Bool {
@@ -591,7 +591,7 @@ fn[TH : Compare + Hash] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool
 }
 
 ///|
-fn[TF : Compare + Hash, TG : Compare + Hash] sub_domain_l(x70 : (@list.List[TF], @list.List[TG]), x71 : (@list.List[TF], @list.List[TG])) -> Bool raise {
+fn[TF : Compare, TG : Compare] sub_domain_l(x70 : (@list.List[TF], @list.List[TG]), x71 : (@list.List[TF], @list.List[TG])) -> Bool raise {
   let (x_p, z_p) = x70
   let (x_2, z_2) = x71
   (le_l(x_2, x_p) && le_l(z_p, z_2))

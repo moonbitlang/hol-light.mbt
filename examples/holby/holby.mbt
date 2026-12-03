@@ -1095,7 +1095,7 @@ pub fn term_fmatch(x303 : @list.List[@kernel.Term], x304 : @kernel.Term, x305 : 
 
 ///|
 /// `check_consistency`
-pub fn[TA : Compare + Hash, TB : Compare + Hash] check_consistency(x308 : @list.List[(TA, TB)]) -> Bool {
+pub fn[TA : Compare, TB : Compare] check_consistency(x308 : @list.List[(TA, TB)]) -> Bool {
   let env = x308
   match env {
     Empty => true

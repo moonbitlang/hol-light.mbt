@@ -20,7 +20,7 @@ pub fn[TA, TB] first((TB) -> TA raise, @list.List[TB]) -> TA raise
 
 pub fn gen_poly_diff_conv(@list.List[@kernel.Term], @kernel.Term) -> @kernel.Thm raise
 
-pub fn[TA : Compare + Hash] get_repeats(@list.List[TA]) -> @list.List[Int64] raise
+pub fn[TA : Compare] get_repeats(@list.List[TA]) -> @list.List[Int64] raise
 
 pub fn last_nz_conv(@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 

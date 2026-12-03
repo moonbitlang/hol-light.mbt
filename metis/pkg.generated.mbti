@@ -33,9 +33,9 @@ pub fn binary((String, Int64)) -> Bool raise
 
 pub fn bottomupconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
 
-pub fn[TA : Compare + Hash, TB] changedconv((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
+pub fn[TA : Compare, TB] changedconv((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
 
-pub fn[TA : Compare + Hash, TB] changedliterule((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
+pub fn[TA : Compare, TB] changedliterule((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
 
 pub fn changedrule((Thm) -> Thm raise, Thm) -> Thm raise
 
@@ -79,7 +79,7 @@ pub fn[TA, TB] domain(Map[TA, TB]) -> Set[TA] raise
 
 pub fn[TA] equal_v1(Set[TA]) -> (Set[TA]) -> Bool raise
 
-pub fn[TA : Compare + Hash, TB : Compare + Hash] equal_v10((TA, TB), (TA, TB)) -> Bool
+pub fn[TA : Compare, TB : Compare] equal_v10((TA, TB), (TA, TB)) -> Bool
 
 pub fn equal_v21(Formula, Formula) -> Bool raise
 
@@ -407,7 +407,7 @@ pub fn termtoatom(Term) -> (String, @list.List[Term]) raise
 
 pub fn ternary((String, Int64)) -> Bool raise
 
-pub fn[TA : Compare + Hash] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
+pub fn[TA : Compare] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
 
 pub fn[TA, TB] tolist(Map[TA, TB]) -> @list.List[(TA, TB)] raise
 

@@ -439,7 +439,7 @@ pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[Strin
 
 ///|
 /// `is_truevar`
-pub fn[TA : Compare + Hash, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool {
+pub fn[TA, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool {
   let (bf, _) = x61
   let tm = x62
   (@kernel.is_var(tm) && !@lib.mem(tm, @lib.ran(bf)))

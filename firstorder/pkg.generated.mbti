@@ -55,9 +55,9 @@ pub fn reset_vars(Unit) -> Unit raise
 
 pub fn[TA] take_drop(Int64) -> (@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise
 
-pub fn[TA : Compare + Hash] union1(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+pub fn[TA : Compare] union1(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 
-pub fn[TA : Compare + Hash] union2(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+pub fn[TA : Compare] union2(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 
 // Errors
 

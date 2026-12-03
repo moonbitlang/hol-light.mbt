@@ -10,6 +10,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_trait_bound"
-
 formatter(ignore: [ "rqe_lib.mbt" ])
