@@ -2,14 +2,14 @@
 
 ///|
 /// `tfst`
-pub fn[TA, TB, TC] tfst(x1 : TA, x2 : TB, x3 : TC) -> TA raise {
+pub fn[TA, TB, TC] tfst(x1 : TA, x2 : TB, x3 : TC) -> TA {
   let (a, _, _) = (x1, x2, x3)
   a
 }
 
 ///|
 /// `tsnd`
-pub fn[TA, TB, TC] tsnd(x4 : TB, x5 : TA, x6 : TC) -> TA raise {
+pub fn[TA, TB, TC] tsnd(x4 : TB, x5 : TA, x6 : TC) -> TA {
   let (_, b, _) = (x4, x5, x6)
   b
 }
@@ -58,7 +58,7 @@ pub fn mk_vtable(
 
 ///|
 /// BDD_1
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   bdd_1_c.set(0x7FFFFFFFFFFFFFFFL)
 }
 
@@ -73,7 +73,7 @@ pub fn bdd_1() -> Int64 {
 
 ///|
 /// BDD_0
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   bdd_0_c.set((-(bdd_1())))
 }
 
@@ -323,7 +323,7 @@ fn step_5() -> Unit raise {
       let t38 = @kernel.dest_eq(@kernel.concl(dth))
       let t39 = @class.dest_cond(t38.1)
       let (ctm, (vtm, (ltm, rtm))) = (
-        (fn(x37 : @kernel.Term) -> @kernel.Term raise { x37 })(t38.0),
+        (fn(x37 : @kernel.Term) -> @kernel.Term { x37 })(t38.0),
         t39,
       )
       if r < 0L {
@@ -372,14 +372,14 @@ fn step_5() -> Unit raise {
       Ref[Int64],
       Ref[@lib.Func[(Int64, Int64, Int64), Int64]],
     ),
-  ) -> (((Int64, Int64, Int64)) -> (@kernel.Thm, Int64, Int64) raise) raise) raise {
+  ) -> (((Int64, Int64, Int64)) -> (@kernel.Thm, Int64, Int64) raise) raise) {
     fn(
       x43 : (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
         Ref[@lib.Func[(Int64, Int64, Int64), Int64]],
       ),
-    ) -> (((Int64, Int64, Int64)) -> (@kernel.Thm, Int64, Int64) raise) raise {
+    ) -> (((Int64, Int64, Int64)) -> (@kernel.Thm, Int64, Int64) raise) {
       fn(x44 : (Int64, Int64, Int64)) -> (@kernel.Thm, Int64, Int64) raise {
         bdd_lookup_1(x42, x43, x44)
       }
@@ -420,7 +420,7 @@ pub fn[TA, TB] mk_utable(
   Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
   Ref[Int64],
   Ref[@lib.Func[TA, TB]],
-) raise {
+) {
   let _ = x45
   let t46 = Ref::{ val: @lib.undefined(), }
   let t47 = Ref::{ val: 1L, }
@@ -525,7 +525,7 @@ fn step_6() -> Unit raise {
         Ref[@lib.Func[(Int64, Int64), Int64]],
       ),
     ),
-  ) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise {
+  ) -> (((Int64, Int64)) -> (Int64, Int64) raise) {
     fn(x94 : (Int64, Int64)) -> (Int64, Int64) raise { bdd_and_1(x93, x94) }
   })
 }
@@ -731,19 +731,19 @@ fn bdd_and_1_l(
           let t53 = @kernel.dest_eq(@kernel.concl(thl))
           let t54 = @class.dest_cond(t53.1)
           let (b1, (_, (l1, r1))) = (
-            (fn(x52 : @kernel.Term) -> @kernel.Term raise { x52 })(t53.0),
+            (fn(x52 : @kernel.Term) -> @kernel.Term { x52 })(t53.0),
             t54,
           )
           let t56 = @kernel.dest_eq(@kernel.concl(thr))
           let t57 = @class.dest_cond(t56.1)
           let (b2, (_, (l2, r2))) = (
-            (fn(x55 : @kernel.Term) -> @kernel.Term raise { x55 })(t56.0),
+            (fn(x55 : @kernel.Term) -> @kernel.Term { x55 })(t56.0),
             t57,
           )
           let t59 = @kernel.dest_eq(@kernel.concl(thc))
           let t60 = @class.dest_cond(t59.1)
           let (b3, (v3, (l3, r3))) = (
-            (fn(x58 : @kernel.Term) -> @kernel.Term raise { x58 })(t59.0),
+            (fn(x58 : @kernel.Term) -> @kernel.Term { x58 })(t59.0),
             t60,
           )
           let ith = @kernel.inst_rule(
@@ -766,7 +766,7 @@ fn bdd_and_1_l(
             fn(x63 : @kernel.Thm, x64 : @kernel.Thm) -> @kernel.Thm raise {
               (fn(
                 x61 : @kernel.Thm,
-              ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
                 fn(x62 : @kernel.Thm) -> @kernel.Thm raise {
                   @bool.mp(x61, x62)
                 }
@@ -791,13 +791,13 @@ fn bdd_and_1_l(
           let t67 = @kernel.dest_eq(@kernel.concl(thl_1))
           let t68 = @class.dest_cond(t67.1)
           let (b1_1, (_, (l1_1, r1_1))) = (
-            (fn(x66 : @kernel.Term) -> @kernel.Term raise { x66 })(t67.0),
+            (fn(x66 : @kernel.Term) -> @kernel.Term { x66 })(t67.0),
             t68,
           )
           let t70 = @kernel.dest_eq(@kernel.concl(thc_1))
           let t71 = @class.dest_cond(t70.1)
           let (b3_1, (v3_1, (l3_1, r3_1))) = (
-            (fn(x69 : @kernel.Term) -> @kernel.Term raise { x69 })(t70.0),
+            (fn(x69 : @kernel.Term) -> @kernel.Term { x69 })(t70.0),
             t71,
           )
           let b2_1 = @kernel.rand(
@@ -821,7 +821,7 @@ fn bdd_and_1_l(
             fn(x74 : @kernel.Thm, x75 : @kernel.Thm) -> @kernel.Thm raise {
               (fn(
                 x72 : @kernel.Thm,
-              ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
                 fn(x73 : @kernel.Thm) -> @kernel.Thm raise {
                   @bool.mp(x72, x73)
                 }
@@ -850,13 +850,13 @@ fn bdd_and_1_l(
           let t77 = @kernel.dest_eq(@kernel.concl(thr_1))
           let t78 = @class.dest_cond(t77.1)
           let (b2_2, (_, (l2_1, r2_1))) = (
-            (fn(x76 : @kernel.Term) -> @kernel.Term raise { x76 })(t77.0),
+            (fn(x76 : @kernel.Term) -> @kernel.Term { x76 })(t77.0),
             t78,
           )
           let t80 = @kernel.dest_eq(@kernel.concl(thc_2))
           let t81 = @class.dest_cond(t80.1)
           let (b3_2, (v3_2, (l3_2, r3_2))) = (
-            (fn(x79 : @kernel.Term) -> @kernel.Term raise { x79 })(t80.0),
+            (fn(x79 : @kernel.Term) -> @kernel.Term { x79 })(t80.0),
             t81,
           )
           let b1_2 = @kernel.rand(
@@ -880,7 +880,7 @@ fn bdd_and_1_l(
             fn(x84 : @kernel.Thm, x85 : @kernel.Thm) -> @kernel.Thm raise {
               (fn(
                 x82 : @kernel.Thm,
-              ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
                 fn(x83 : @kernel.Thm) -> @kernel.Thm raise {
                   @bool.mp(x82, x83)
                 }
@@ -994,7 +994,7 @@ fn bdd_ands_l(
     let t89 = @lib.apply(tfst(ctable_1.0, ctable_1.1, ctable_1.2).val, i_2).1
     let th_1 = tfst(t89.0, t89.1, t89.2)
     let t91 = @kernel.dest_eq(@kernel.concl(th_1))
-    let t92 = (fn(x90 : @kernel.Term) -> @kernel.Term raise { x90 })(t91.1)
+    let t92 = (fn(x90 : @kernel.Term) -> @kernel.Term { x90 })(t91.1)
     let ((ltm, rtm), _) = (@basics.dest_conj(t91.0), t92)
     let eth = @kernel.inst_rule(@list.List([(rtm, l1_tm), (ltm, r1_tm)]), pth8)
     (@kernel.trans(eth, th_1), ans_2, i_2)
@@ -1005,7 +1005,7 @@ fn bdd_ands_l(
 /// `mk_ctable`
 pub fn[TA, TB, TC, TD] mk_ctable(
   x95 : Unit,
-) -> (Ref[@lib.Func[TA, TB]], Ref[Int64], Ref[@lib.Func[TC, TD]]) raise {
+) -> (Ref[@lib.Func[TA, TB]], Ref[Int64], Ref[@lib.Func[TC, TD]]) {
   let _ = x95
   let t96 = Ref::{ val: @lib.undefined(), }
   let t97 = Ref::{ val: 0L, }
@@ -1612,7 +1612,7 @@ fn step_15() -> Unit raise {
           @simp.gen_rewrite_rule(
             fn(
               x145 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               let s146 = @equal.rand_conv(x145)
               fn(x147 : @kernel.Term) -> @kernel.Thm raise { s146(x147) }
             },
@@ -1653,7 +1653,7 @@ fn step_15() -> Unit raise {
               Ref[@lib.Func[(Int64, Int64), Int64]],
             ),
           ),
-        ) -> ((@kernel.Term) -> (((Int64, @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise) raise {
+        ) -> ((@kernel.Term) -> (((Int64, @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise) {
           let (vtable, utable, ctable) = x151
           fn(
             x152 : @kernel.Term,
@@ -1790,7 +1790,7 @@ pub fn bdd_exists(
 pub fn[TA, TB, TC, TD, TE, TF] bdd_stats(
   x160 : Int64,
   x161 : ((TA, Ref[Int64], TB), (TC, Ref[Int64], TD), (TE, Ref[Int64], TF)),
-) -> Unit raise {
+) -> Unit {
   let nd = x160
   let (vt, ct, ut) = x161
   let d = if nd == 0L { "" } else { Int64::to_string(nd) + " definitions, " }
@@ -1817,7 +1817,7 @@ pub fn bdd_taut(x164 : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// BDD_DEFTAUT
-fn step_16() -> Unit raise {
+fn step_16() -> Unit {
   fn bdd_of_defs(
     x169 : @lib.Func[@kernel.Term, (Int64, @kernel.Thm)],
     x170 : (
@@ -1855,7 +1855,7 @@ fn step_16() -> Unit raise {
   }
   let is_atomic : (@kernel.Term) -> Bool raise = fn(
     x172 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     let tm = x172
     !(@basics.is_neg(tm) ||
     @basics.is_conj(tm) ||
@@ -1900,7 +1900,7 @@ fn step_16() -> Unit raise {
         let t181 = oks.prepend(@kernel.rand(tm_4))
         let t178 = @equal.lhs(tm_4)
         !@lib.exists(
-          fn(x180 : @kernel.Term) -> Bool raise {
+          fn(x180 : @kernel.Term) -> Bool {
             ((x179 : @kernel.Term) => @basics.free_in(t178, x179))(x180)
           },
           t181,
@@ -1916,7 +1916,7 @@ fn step_16() -> Unit raise {
     let tms_1 = @lib.map(
       fn(x185 : @kernel.Term) -> @kernel.Term raise {
         (fn(x184 : @kernel.Thm) -> @kernel.Term raise {
-          (fn(x183 : @kernel.Thm) -> @kernel.Term raise { @kernel.concl(x183) })(
+          (fn(x183 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x183) })(
             adjust_def(x184),
           )
         })(@kernel.assume_rule(x185))
@@ -1927,7 +1927,7 @@ fn step_16() -> Unit raise {
   }
   bdd_deftaut_c.set(fn(
     x186 : @list.List[@kernel.Term],
-  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let ivars = x186
     fn(x187 : @kernel.Term) -> @kernel.Thm raise {
       let tm_6 = x187
@@ -1938,7 +1938,7 @@ fn step_16() -> Unit raise {
       let t189 = bdd_var((vt, ut, ct))
       let _ = @lib.do_list(
         fn(x190 : @kernel.Term) -> Unit raise {
-          (fn(x188 : (Int64, @kernel.Thm)) -> Unit raise { ignore(x188) })(
+          (fn(x188 : (Int64, @kernel.Thm)) -> Unit { ignore(x188) })(
             t189(x190),
           )
         },
@@ -1982,7 +1982,7 @@ pub fn bdd_deftaut(
 ///|
 fn[TA] bdd_def_l(
   x165 : @kernel.Thm,
-) -> (((TA, @kernel.Thm)) -> (TA, @kernel.Thm) raise) raise {
+) -> (((TA, @kernel.Thm)) -> (TA, @kernel.Thm) raise) {
   let th = x165
   let rule : (@kernel.Thm) -> @kernel.Thm raise = (x167 : @kernel.Thm) => {
     @kernel.trans(th, x167)

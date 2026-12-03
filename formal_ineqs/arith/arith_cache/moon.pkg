@@ -7,6 +7,6 @@ import {
   "bobzhang/hol_light/formal_ineqs/arith/arith_num",
 }
 
-warnings = "-unused_trait_bound-unused_error_type"
+warnings = "-unused_trait_bound"
 
 formatter(ignore: [ "arith_cache.mbt" ])

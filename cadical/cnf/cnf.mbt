@@ -2,7 +2,7 @@
 
 ///|
 /// exploit_conjunctive_structure
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   exploit_conjunctive_structure_c.set(Ref::{ val: true })
 }
 
@@ -65,7 +65,7 @@ pub fn gconjuncts(x : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
 
 ///|
 /// `propvar`
-pub fn propvar(x10 : Int64) -> @kernel.Term raise {
+pub fn propvar(x10 : Int64) -> @kernel.Term {
   let i = x10
   @kernel.mk_var(("x" + Int64::to_string(i)), @kernel.bool_ty)
 }
@@ -151,7 +151,7 @@ pub fn transvar(x16 : Int64, x17 : @kernel.Term, x18 : @lib.Func[@kernel.Term, @
 
 ///|
 /// `is_atom`
-pub fn is_atom(x21 : @kernel.Term) -> Bool raise {
+pub fn is_atom(x21 : @kernel.Term) -> Bool {
   let tm = x21
   match tm {
     @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("/\\", _), _), _) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("\\/", _), _), _) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("==>", _), _), _) | @kernel.Term::Comb(@kernel.Term::Comb(@kernel.Term::Const("=", @kernel.HolType::Tyapp("fun", More(@kernel.HolType::Tyapp("bool", Empty), tail=More(_, tail=Empty)))), _), _) => false
@@ -162,7 +162,7 @@ pub fn is_atom(x21 : @kernel.Term) -> Bool raise {
 
 ///|
 /// `is_literal`
-pub fn is_literal(x22 : @kernel.Term) -> Bool raise {
+pub fn is_literal(x22 : @kernel.Term) -> Bool {
   let tm = x22
   match tm {
     @kernel.Term::Comb(@kernel.Term::Const("~", _), t) => is_atom(t)
@@ -223,7 +223,7 @@ fn step_3() -> Unit raise {
     let p_2 = @kernel.rand(ip_2)
     @bool.prove_hyp(th_2, @kernel.inst_rule(@list.List([(p_2, p_tm_2), (q_2, q_tm_2)]), pth_2))
   }
-  let definitionalize_1 : (@kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise = fn(x28 : @kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise {
+  let definitionalize_1 : (@kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise = fn(x28 : @kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) {
     let th_3 = x28
     fn(x29 : (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise {
       let (n, tops, defs, lfn) = x29

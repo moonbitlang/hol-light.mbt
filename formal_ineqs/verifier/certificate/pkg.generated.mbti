@@ -8,7 +8,7 @@ import {
 }
 
 // Values
-pub fn domain_str(@list.List[Double], @list.List[Double]) -> String raise
+pub fn domain_str(@list.List[Double], @list.List[Double]) -> String
 
 pub fn dummy_stats() -> CertificateStats
 
@@ -20,9 +20,9 @@ pub fn load_alone() -> Unit
 
 pub fn p_result_size(PResultTree) -> Int64 raise
 
-pub fn path_str(@list.List[(String, Int64)]) -> String raise
+pub fn path_str(@list.List[(String, Int64)]) -> String
 
-pub fn report_stats(CertificateStats) -> Unit raise
+pub fn report_stats(CertificateStats) -> Unit
 
 pub fn result_p_stats(Bool, PResultTree) -> Unit raise
 

@@ -33,7 +33,7 @@ pub fn confluent_diamond_rtc() -> @kernel.Thm {
 
 ///|
 /// Examples/combin.ml:29
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   @printer.parse_as_infix("%", (20L, "left"))
 }
 
@@ -65,7 +65,7 @@ fn step_4() -> Unit raise {
 
 ///|
 /// Examples/combin.ml:37
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   @printer.parse_as_infix("-->", (12L, "right"))
 }
 
@@ -107,7 +107,7 @@ fn step_6() -> Unit raise {
 
 ///|
 /// Examples/combin.ml:49
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   @printer.parse_as_infix("-||->", (12L, "right"))
 }
 
@@ -149,13 +149,13 @@ fn step_8() -> Unit raise {
 
 ///|
 /// Examples/combin.ml:61
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   @printer.parse_as_infix("-->*", (12L, "right"))
 }
 
 ///|
 /// Examples/combin.ml:62
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   @printer.parse_as_infix("-||->*", (12L, "right"))
 }
 
@@ -444,13 +444,13 @@ fn step_27() -> Unit raise {
   let t50 = @meson.meson_tac(@list.List([predn_rules()]))
   let t53 = @tactics.then_tac(@simp.rewrite_tac(@list.List([kxy_predn()])), t50)
   let t49 = @meson.asm_meson_tac(@list.List([kx_predn(), sxy_predn(), predn_rules()]))
-  let t45 = @tactics.subgoal_then(@term_syntax.parse_term("∃ p : Cl, ∃ q : Cl, (y : Cl) == op_pct(op_pct(S, p), q) && op_minus_bar_bar_minus_gt((f : Cl), p) && op_minus_bar_bar_minus_gt((g : Cl), q)"), fn(x42 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t45 = @tactics.subgoal_then(@term_syntax.parse_term("∃ p : Cl, ∃ q : Cl, (y : Cl) == op_pct(op_pct(S, p), q) && op_minus_bar_bar_minus_gt((f : Cl), p) && op_minus_bar_bar_minus_gt((g : Cl), q)"), fn(x42 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s43 = @tactics.mp_tac(x42)
     fn(x44 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s43(x44)
     }
   })
-  let t46 = @tactics.subgoal_then(@term_syntax.parse_term("∃ w : Cl, (y : Cl) == op_pct(K, w) && op_minus_bar_bar_minus_gt((z : Cl), w)"), fn(x39 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t46 = @tactics.subgoal_then(@term_syntax.parse_term("∃ w : Cl, (y : Cl) == op_pct(K, w) && op_minus_bar_bar_minus_gt((z : Cl), w)"), fn(x39 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s40 = @tactics.mp_tac(x39)
     fn(x41 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s40(x41)

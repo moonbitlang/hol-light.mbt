@@ -12,11 +12,11 @@ pub fn abs_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)
 
 pub fn add_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
-pub fn compare0_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> Int64 raise
+pub fn compare0_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> Int64
 
 pub fn compare_interval((Bool, @bigint.BigInt, Int64), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Int64 raise
 
-pub fn dest_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+pub fn dest_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
 
 pub fn div_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
@@ -36,11 +36,11 @@ pub fn mk_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
 
 pub fn mk_num_interval(@num.Num) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
-pub fn mk_small_num_interval(Int64) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+pub fn mk_small_num_interval(Int64) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
 
 pub fn mul_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
-pub fn neg_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+pub fn neg_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
 
 pub fn one_interval() -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
 

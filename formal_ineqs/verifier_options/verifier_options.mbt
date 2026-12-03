@@ -2,7 +2,7 @@
 
 ///|
 /// `report0`
-pub fn report0(x1 : String) -> Unit raise {
+pub fn report0(x1 : String) -> Unit {
   let s = x1
   @pp.std_formatter.print_string(s)
   {
@@ -12,7 +12,7 @@ pub fn report0(x1 : String) -> Unit raise {
 
 ///|
 /// info_print_level
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   info_print_level_c.set(Ref::{ val: 1L })
 }
 
@@ -26,6 +26,6 @@ pub fn info_print_level() -> Ref[Int64] {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
 }

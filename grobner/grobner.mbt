@@ -77,14 +77,14 @@ pub impl @lib.OHash for History with fn ohash_visit(self, h) {
 fn step_1() -> Unit raise {
   let morder_lt : (@list.List[Int64]) -> ((@list.List[Int64]) -> Bool raise) raise = fn(
     x3 : @list.List[Int64],
-  ) -> ((@list.List[Int64]) -> Bool raise) raise {
+  ) -> ((@list.List[Int64]) -> Bool raise) {
     let m1 = x3
     fn(x4 : @list.List[Int64]) -> Bool raise {
       let m2 = x4
       let n1 = @lib.itlist(
         fn(x7 : Int64, x8 : Int64) -> Int64 raise {
-          let s9 = (fn(x5 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x6 : Int64) -> Int64 raise { (x5 + x6) }
+          let s9 = (fn(x5 : Int64) -> ((Int64) -> Int64 raise) {
+            fn(x6 : Int64) -> Int64 { (x5 + x6) }
           })(x7)
           s9(x8)
         },
@@ -93,8 +93,8 @@ fn step_1() -> Unit raise {
       )
       let n2 = @lib.itlist(
         fn(x12 : Int64, x13 : Int64) -> Int64 raise {
-          let s14 = (fn(x10 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x11 : Int64) -> Int64 raise { (x10 + x11) }
+          let s14 = (fn(x10 : Int64) -> ((Int64) -> Int64 raise) {
+            fn(x11 : Int64) -> Int64 { (x10 + x11) }
           })(x12)
           s14(x13)
         },
@@ -110,7 +110,7 @@ fn step_1() -> Unit raise {
     @lib.map(
       fn(
         x15 : (@num.Num, @list.List[Int64]),
-      ) -> (@num.Num, @list.List[Int64]) raise {
+      ) -> (@num.Num, @list.List[Int64]) {
         let (c, m) = x15
         (@num.minus_num(c), m)
       },
@@ -148,7 +148,7 @@ fn step_1() -> Unit raise {
     x19 : @list.List[(@num.Num, @list.List[Int64])],
   ) -> ((@list.List[(@num.Num, @list.List[Int64])]) -> @list.List[
     (@num.Num, @list.List[Int64]),
-  ] raise) raise {
+  ] raise) {
     let l1_3 = x19
     fn(
       x20 : @list.List[(@num.Num, @list.List[Int64])],
@@ -161,7 +161,7 @@ fn step_1() -> Unit raise {
     (@num.Num, @list.List[Int64]),
   ) -> (@num.Num, @list.List[Int64]) raise) raise = fn(
     x21 : (@num.Num, @list.List[Int64]),
-  ) -> (((@num.Num, @list.List[Int64])) -> (@num.Num, @list.List[Int64]) raise) raise {
+  ) -> (((@num.Num, @list.List[Int64])) -> (@num.Num, @list.List[Int64]) raise) {
     let (c1_1, m1_2) = x21
     fn(
       x22 : (@num.Num, @list.List[Int64]),
@@ -169,8 +169,8 @@ fn step_1() -> Unit raise {
       let (c2_1, m2_2) = x22
       let t28 = @lib.map2(
         fn(x25 : Int64, x26 : Int64) -> Int64 raise {
-          let s27 = (fn(x23 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x24 : Int64) -> Int64 raise { (x23 + x24) }
+          let s27 = (fn(x23 : Int64) -> ((Int64) -> Int64 raise) {
+            fn(x24 : Int64) -> Int64 { (x23 + x24) }
           })(x25)
           s27(x26)
         },
@@ -210,7 +210,7 @@ fn step_1() -> Unit raise {
     let l = x34
     match l {
       More((c_2, vs), tail=Empty) if @lib.forall(
-          fn(x35 : Int64) -> Bool raise {
+          fn(x35 : Int64) -> Bool {
             let x = x35
             x == 0L
           },
@@ -230,7 +230,7 @@ fn step_1() -> Unit raise {
     x36 : @list.List[(@num.Num, @list.List[Int64])],
   ) -> ((@list.List[(@num.Num, @list.List[Int64])]) -> @list.List[
     (@num.Num, @list.List[Int64]),
-  ] raise) raise {
+  ] raise) {
     let l1_5 = x36
     fn(
       x37 : @list.List[(@num.Num, @list.List[Int64])],
@@ -238,7 +238,7 @@ fn step_1() -> Unit raise {
       let l2_5 = x37
       match l2_5 {
         More((c_3, l_1), tail=Empty) if @lib.forall(
-            fn(x38 : Int64) -> Bool raise {
+            fn(x38 : Int64) -> Bool {
               let x_1 = x38
               x_1 == 0L
             },
@@ -258,7 +258,7 @@ fn step_1() -> Unit raise {
     @list.List[Int64],
   ) raise) raise = fn(
     x43 : (@num.Num, @list.List[Int64]),
-  ) -> (((@num.Num, @list.List[Int64])) -> (@num.Num, @list.List[Int64]) raise) raise {
+  ) -> (((@num.Num, @list.List[Int64])) -> (@num.Num, @list.List[Int64]) raise) {
     let (c1_2, m1_3) = x43
     fn(
       x44 : (@num.Num, @list.List[Int64]),
@@ -287,7 +287,7 @@ fn step_1() -> Unit raise {
   ) -> (((@list.List[(@num.Num, @list.List[Int64])], History)) -> (
     @list.List[(@num.Num, @list.List[Int64])],
     History,
-  ) raise) raise {
+  ) raise) {
     let cm_1 = x55
     fn(
       x56 : (@list.List[(@num.Num, @list.List[Int64])], History),
@@ -314,7 +314,7 @@ fn step_1() -> Unit raise {
   ) -> ((@list.List[(@list.List[(@num.Num, @list.List[Int64])], History)]) -> (
     @list.List[(@num.Num, @list.List[Int64])],
     History,
-  ) raise) raise {
+  ) raise) {
     let cm_2 = x58
     fn(
       x59 : @list.List[(@list.List[(@num.Num, @list.List[Int64])], History)],
@@ -362,14 +362,14 @@ fn step_1() -> Unit raise {
     x68 : (@num.Num, @list.List[Int64]),
   ) -> (((@list.List[(@num.Num, @list.List[Int64])], History)) -> ((
     (@list.List[(@num.Num, @list.List[Int64])], History),
-  ) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise) raise) raise {
+  ) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise) raise) {
     let cm_4 = x68
     fn(
       x69 : (@list.List[(@num.Num, @list.List[Int64])], History),
     ) -> (((@list.List[(@num.Num, @list.List[Int64])], History)) -> (
       @list.List[(@num.Num, @list.List[Int64])],
       History,
-    ) raise) raise {
+    ) raise) {
       let ph1 = x69
       fn(
         x70 : (@list.List[(@num.Num, @list.List[Int64])], History),
@@ -513,7 +513,7 @@ fn step_1() -> Unit raise {
       fn(
         x116 : @list.List[(@num.Num, @list.List[Int64])],
         x117 : Int64,
-      ) -> (@list.List[(@num.Num, @list.List[Int64])], History) raise {
+      ) -> (@list.List[(@num.Num, @list.List[Int64])], History) {
         let p_10 = x116
         let n_1 = x117
         (p_10, History::Start(n_1))
@@ -524,7 +524,7 @@ fn step_1() -> Unit raise {
     let phists = @lib.filter(
       fn(
         x118 : (@list.List[(@num.Num, @list.List[Int64])], History),
-      ) -> Bool raise {
+      ) -> Bool {
         let (p_11, _) = x118
         p_11 != @list.List([])
       },
@@ -548,7 +548,7 @@ fn step_1() -> Unit raise {
       ) -> (
         (@list.List[(@num.Num, @list.List[Int64])], History),
         (@list.List[(@num.Num, @list.List[Int64])], History),
-      ) raise {
+      ) {
         let x_2 = x120
         let y = x121
         (x_2, y)
@@ -623,7 +623,7 @@ fn step_1() -> Unit raise {
         let (p_14, _) = x127
         Int::to_int64(@lib.length(p_14)) == 1L &&
         @lib.forall(
-          fn(x128 : Int64) -> Bool raise { 0L == x128 },
+          fn(x128 : Int64) -> Bool { 0L == x128 },
           @lib.hd(p_14).1,
         )
       },
@@ -644,7 +644,7 @@ fn step_1() -> Unit raise {
     Int64,
     @num.Num,
     @list.List[(Int64, @list.List[(@num.Num, @list.List[Int64])])],
-  ) raise) raise) raise {
+  ) raise) raise) {
     let vars_4 = x160
     fn(
       x161 : @list.List[@list.List[(@num.Num, @list.List[Int64])]],
@@ -652,7 +652,7 @@ fn step_1() -> Unit raise {
       Int64,
       @num.Num,
       @list.List[(Int64, @list.List[(@num.Num, @list.List[Int64])])],
-    ) raise) raise {
+    ) raise) {
       let pols_4 = x161
       fn(
         x162 : @list.List[(@num.Num, @list.List[Int64])],
@@ -670,7 +670,7 @@ fn step_1() -> Unit raise {
             (
               @num.num_1,
               @lib.map(
-                fn(x163 : @kernel.Term) -> Int64 raise {
+                fn(x163 : @kernel.Term) -> Int64 {
                   let _ = x163
                   0L
                 },
@@ -682,7 +682,7 @@ fn step_1() -> Unit raise {
             (
               @num.num_1,
               @lib.map(
-                fn(x164 : @kernel.Term) -> Int64 raise {
+                fn(x164 : @kernel.Term) -> Int64 {
                   let _ = x164
                   0L
                 },
@@ -696,7 +696,7 @@ fn step_1() -> Unit raise {
             @lib.map(
               fn(
                 x165 : (@num.Num, @list.List[Int64]),
-              ) -> (@num.Num, @list.List[Int64]) raise {
+              ) -> (@num.Num, @list.List[Int64]) {
                 let (c_6, m_5) = x165
                 (c_6, m_5.prepend(0L))
               },
@@ -718,7 +718,7 @@ fn step_1() -> Unit raise {
             ) -> Int64 raise {
               (fn(
                 x175 : @list.List[(@num.Num, @list.List[Int64])],
-              ) -> ((Int64) -> Int64 raise) raise {
+              ) -> ((Int64) -> Int64 raise) {
                 fn(x176 : Int64) -> Int64 raise {
                   ((
                     x173 : @list.List[(@num.Num, @list.List[Int64])],
@@ -732,8 +732,8 @@ fn step_1() -> Unit raise {
                         (fn(
                           x169 : @list.List[Int64],
                         ) -> ((Int64) -> Int64 raise) raise {
-                          (fn(x167 : Int64) -> ((Int64) -> Int64 raise) raise {
-                            fn(x168 : Int64) -> Int64 raise {
+                          (fn(x167 : Int64) -> ((Int64) -> Int64 raise) {
+                            fn(x168 : Int64) -> Int64 {
                               if x167 >= x168 {
                                 x167
                               } else {
@@ -744,7 +744,7 @@ fn step_1() -> Unit raise {
                         })(
                           (fn(
                             x170 : (@num.Num, @list.List[Int64]),
-                          ) -> @list.List[Int64] raise {
+                          ) -> @list.List[Int64] {
                             x170.1
                           })(x171),
                         )(x172)
@@ -757,7 +757,7 @@ fn step_1() -> Unit raise {
               })(
                 (fn(
                   x177 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-                ) -> @list.List[(@num.Num, @list.List[Int64])] raise {
+                ) -> @list.List[(@num.Num, @list.List[Int64])] {
                   x177.1
                 })(x178),
               )(x179)
@@ -793,7 +793,7 @@ fn step_1() -> Unit raise {
                   x183 : @list.List[(@num.Num, @list.List[Int64])],
                 ) -> ((@list.List[(@num.Num, @list.List[Int64])]) -> @list.List[
                   (@num.Num, @list.List[Int64]),
-                ] raise) raise {
+                ] raise) {
                   fn(
                     x184 : @list.List[(@num.Num, @list.List[Int64])],
                   ) -> @list.List[(@num.Num, @list.List[Int64])] raise {
@@ -816,7 +816,7 @@ fn step_1() -> Unit raise {
             @lib.filter(
               fn(
                 x189 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-              ) -> Bool raise {
+              ) -> Bool {
                 let (k, _) = x189
                 k != 0L
               },
@@ -877,7 +877,7 @@ fn step_1() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s193 = @tactics.mp_tac(x192)
       fn(
         x194 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -997,7 +997,7 @@ fn step_1() -> Unit raise {
     let t217 = @simp.gen_rewrite_conv(
       fn(
         x214 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s215 = @equal.redepth_conv(x214)
         fn(x216 : @kernel.Term) -> @kernel.Thm raise { s215(x216) }
       },
@@ -1020,7 +1020,7 @@ fn step_1() -> Unit raise {
       @simp.gen_rewrite_conv(
         fn(
           x210 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s211 = @equal.once_depth_conv(x210)
           fn(x212 : @kernel.Term) -> @kernel.Thm raise { s211(x212) }
         },
@@ -1072,7 +1072,7 @@ fn step_1() -> Unit raise {
     ) => @basics.dest_binop(ring_add_tm, x220)
     let ring_mk_add : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(
       x223 : @kernel.Term,
-    ) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Term raise) {
       fn(x224 : @kernel.Term) -> @kernel.Term raise {
         ((x221 : @kernel.Term, x222 : @kernel.Term) => {
           @basics.mk_binop(ring_add_tm, x221, x222)
@@ -1087,7 +1087,7 @@ fn step_1() -> Unit raise {
     ) => @basics.dest_binop(ring_mul_tm, x226)
     let ring_mk_mul : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(
       x229 : @kernel.Term,
-    ) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Term raise) {
       fn(x230 : @kernel.Term) -> @kernel.Term raise {
         ((x227 : @kernel.Term, x228 : @kernel.Term) => {
           @basics.mk_binop(ring_mul_tm, x227, x228)
@@ -1102,7 +1102,7 @@ fn step_1() -> Unit raise {
     ) => @basics.dest_binop(ring_pow_tm, x232)
     let ring_mk_pow : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(
       x235 : @kernel.Term,
-    ) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Term raise) {
       fn(x236 : @kernel.Term) -> @kernel.Term raise {
         ((x233 : @kernel.Term, x234 : @kernel.Term) => {
           @basics.mk_binop(ring_pow_tm, x233, x234)
@@ -1160,7 +1160,7 @@ fn step_1() -> Unit raise {
             (
               @num.num_1,
               @lib.map(
-                fn(x242 : @kernel.Term) -> Int64 raise {
+                fn(x242 : @kernel.Term) -> Int64 {
                   let i_1 = x242
                   if i_1 == tm_2 {
                     1L
@@ -1184,7 +1184,7 @@ fn step_1() -> Unit raise {
                 (
                   x_6,
                   @lib.map(
-                    fn(x243 : @kernel.Term) -> Int64 raise {
+                    fn(x243 : @kernel.Term) -> Int64 {
                       let _ = x243
                       0L
                     },
@@ -1254,14 +1254,13 @@ fn step_1() -> Unit raise {
               }
             e => raise e
           }
-        e => raise e
       }
     }
     let grobify_equation : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @list.List[
       (@num.Num, @list.List[Int64]),
     ] raise) raise = fn(
       x249 : @list.List[@kernel.Term],
-    ) -> ((@kernel.Term) -> @list.List[(@num.Num, @list.List[Int64])] raise) raise {
+    ) -> ((@kernel.Term) -> @list.List[(@num.Num, @list.List[Int64])] raise) {
       let vars_6 = x249
       fn(
         x250 : @kernel.Term,
@@ -1297,7 +1296,7 @@ fn step_1() -> Unit raise {
         @list.List([]),
       )
       let vars_7 = @lib.sort(
-        fn(x256 : @kernel.Term, x257 : @kernel.Term) -> Bool raise {
+        fn(x256 : @kernel.Term, x257 : @kernel.Term) -> Bool {
           let x_7 = x256
           let y_2 = x257
           @lib.compare(x_7, y_2) < 0
@@ -1321,14 +1320,14 @@ fn step_1() -> Unit raise {
       (@num.Num, @list.List[Int64]),
     ) -> @kernel.Term raise) raise = fn(
       x260 : @list.List[@kernel.Term],
-    ) -> (((@num.Num, @list.List[Int64])) -> @kernel.Term raise) raise {
+    ) -> (((@num.Num, @list.List[Int64])) -> @kernel.Term raise) {
       let vars_8 = x260
       fn(x261 : (@num.Num, @list.List[Int64])) -> @kernel.Term raise {
         let (c_9, m_7) = x261
         let xps = @lib.map(
           holify_varpow,
           @lib.filter(
-            fn(x262 : (@kernel.Term, Int64)) -> Bool raise {
+            fn(x262 : (@kernel.Term, Int64)) -> Bool {
               let (_, n_5) = x262
               n_5 != 0L
             },
@@ -1348,7 +1347,7 @@ fn step_1() -> Unit raise {
       @list.List[(@num.Num, @list.List[Int64])],
     ) -> @kernel.Term raise) raise = fn(
       x266 : @list.List[@kernel.Term],
-    ) -> ((@list.List[(@num.Num, @list.List[Int64])]) -> @kernel.Term raise) raise {
+    ) -> ((@list.List[(@num.Num, @list.List[Int64])]) -> @kernel.Term raise) {
       let vars_9 = x266
       fn(
         x267 : @list.List[(@num.Num, @list.List[Int64])],
@@ -1394,7 +1393,7 @@ fn step_1() -> Unit raise {
     }
     let mk_add : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
       x278 : @kernel.Thm,
-    ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let th1 = x278
       fn(x279 : @kernel.Thm) -> @kernel.Thm raise {
         let th2 = x279
@@ -1405,11 +1404,11 @@ fn step_1() -> Unit raise {
       History,
     ) -> @kernel.Thm raise) raise) raise = fn(
       x280 : @list.List[@kernel.Term],
-    ) -> ((@list.List[@kernel.Thm]) -> ((History) -> @kernel.Thm raise) raise) raise {
+    ) -> ((@list.List[@kernel.Thm]) -> ((History) -> @kernel.Thm raise) raise) {
       let vars_10 = x280
       fn(
         x281 : @list.List[@kernel.Thm],
-      ) -> ((History) -> @kernel.Thm raise) raise {
+      ) -> ((History) -> @kernel.Thm raise) {
         let eths = x281
         fn(x282 : History) -> @kernel.Thm raise {
           let prf_1 = x282
@@ -1421,7 +1420,7 @@ fn step_1() -> Unit raise {
           let sub_eq_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
             fn(
               x283 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               x283
             },
             @list.List([
@@ -1444,7 +1443,7 @@ fn step_1() -> Unit raise {
           )
           let add_rule : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
             x287 : @kernel.Thm,
-          ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
             let th1_2 = x287
             fn(x288 : @kernel.Thm) -> @kernel.Thm raise {
               let th2_2 = x288
@@ -1459,11 +1458,11 @@ fn step_1() -> Unit raise {
             (@num.Num, @list.List[Int64]),
           ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise = fn(
             x290 : @list.List[@kernel.Term],
-          ) -> (((@num.Num, @list.List[Int64])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+          ) -> (((@num.Num, @list.List[Int64])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
             let vars_11 = x290
             fn(
               x291 : (@num.Num, @list.List[Int64]),
-            ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
               let m_8 = x291
               fn(x292 : @kernel.Thm) -> @kernel.Thm raise {
                 let th = x292
@@ -1486,9 +1485,9 @@ fn step_1() -> Unit raise {
             let execache = Ref::{ val: @list.List([]), }
             let memoize : (History) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
               x296 : History,
-            ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
               let prf_2 = x296
-              fn(x297 : @kernel.Thm) -> @kernel.Thm raise {
+              fn(x297 : @kernel.Thm) -> @kernel.Thm {
                 let x_10 = x297
                 {
                   execache.val = execache.val.prepend((prf_2, x_10))
@@ -1524,7 +1523,7 @@ fn step_1() -> Unit raise {
             }
             fn(
               x304 : @list.List[@kernel.Term],
-            ) -> ((History) -> @kernel.Thm raise) raise {
+            ) -> ((History) -> @kernel.Thm raise) {
               let vars_13 = x304
               fn(x305 : History) -> @kernel.Thm raise {
                 let prf_4 = x305
@@ -1542,7 +1541,7 @@ fn step_1() -> Unit raise {
             )
             @pp.std_formatter.print_newline()
             let km = @lib.map(
-              fn(x306 : @kernel.Term) -> Int64 raise {
+              fn(x306 : @kernel.Term) -> Int64 {
                 let _ = x306
                 0L
               },
@@ -1554,11 +1553,11 @@ fn step_1() -> Unit raise {
               @kernel.Thm,
             ) raise) raise = fn(
               x307 : History,
-            ) -> (((@num.Num, @kernel.Thm)) -> (@num.Num, @kernel.Thm) raise) raise {
+            ) -> (((@num.Num, @kernel.Thm)) -> (@num.Num, @kernel.Thm) raise) {
               let prf_5 = x307
               fn(
                 x308 : (@num.Num, @kernel.Thm),
-              ) -> (@num.Num, @kernel.Thm) raise {
+              ) -> (@num.Num, @kernel.Thm) {
                 let x_12 = x308
                 {
                   execache_1.val = execache_1.val.prepend((prf_5, x_12))
@@ -1605,7 +1604,7 @@ fn step_1() -> Unit raise {
             }
             fn(
               x318 : @list.List[@kernel.Term],
-            ) -> ((History) -> @kernel.Thm raise) raise {
+            ) -> ((History) -> @kernel.Thm raise) {
               let vars_15 = x318
               fn(x319 : History) -> @kernel.Thm raise {
                 let prf_7 = x319
@@ -1631,9 +1630,9 @@ fn step_1() -> Unit raise {
         @kernel.assume_rule(tm_5)
       } else {
         let (nths0, eths0) = @lib.partition(
-          fn(x323 : @kernel.Thm) -> Bool raise {
-            (fn(x321 : @kernel.Term) -> Bool raise { @basics.is_neg(x321) })(
-              (fn(x322 : @kernel.Thm) -> @kernel.Term raise {
+          fn(x323 : @kernel.Thm) -> Bool {
+            (fn(x321 : @kernel.Term) -> Bool { @basics.is_neg(x321) })(
+              (fn(x322 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x322)
               })(x323),
             )
@@ -1643,11 +1642,11 @@ fn step_1() -> Unit raise {
         let nths = @lib.filter(
           fn(x327 : @kernel.Thm) -> Bool raise {
             (fn(x325 : @kernel.Term) -> Bool raise {
-              (fn(x324 : @kernel.Term) -> Bool raise { @basics.is_eq(x324) })(
+              (fn(x324 : @kernel.Term) -> Bool { @basics.is_eq(x324) })(
                 @kernel.rand(x325),
               )
             })(
-              (fn(x326 : @kernel.Thm) -> @kernel.Term raise {
+              (fn(x326 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x326)
               })(x327),
             )
@@ -1655,9 +1654,9 @@ fn step_1() -> Unit raise {
           nths0,
         )
         let eths_1 = @lib.filter(
-          fn(x330 : @kernel.Thm) -> Bool raise {
-            (fn(x328 : @kernel.Term) -> Bool raise { @basics.is_eq(x328) })(
-              (fn(x329 : @kernel.Thm) -> @kernel.Term raise {
+          fn(x330 : @kernel.Thm) -> Bool {
+            (fn(x328 : @kernel.Term) -> Bool { @basics.is_eq(x328) })(
+              (fn(x329 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x329)
               })(x330),
             )
@@ -1684,7 +1683,7 @@ fn step_1() -> Unit raise {
           let (vars_16, pols_5) = grobify_equations(
             @bool.list_mk_conj(
               @lib.map(
-                fn(x334 : @kernel.Thm) -> @kernel.Term raise {
+                fn(x334 : @kernel.Thm) -> @kernel.Term {
                   @kernel.concl(x334)
                 },
                 eths_1,
@@ -1698,7 +1697,7 @@ fn step_1() -> Unit raise {
             let (vars_17, pols_6) = grobify_equations(
               @bool.list_mk_conj(
                 @lib.map(
-                  fn(x336 : @kernel.Thm) -> @kernel.Term raise {
+                  fn(x336 : @kernel.Thm) -> @kernel.Term {
                     @kernel.concl(x336)
                   },
                   eths_1,
@@ -1719,7 +1718,7 @@ fn step_1() -> Unit raise {
               nths,
             )
             let t340 = @lib.map(
-              fn(x339 : @kernel.Thm) -> @kernel.Term raise {
+              fn(x339 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x339)
               },
               eths_1,
@@ -1757,12 +1756,12 @@ fn step_1() -> Unit raise {
           let cert_pos = @lib.map(
             fn(
               x343 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-            ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) raise {
+            ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) {
               let (i_2, p_18) = x343
               (
                 i_2,
                 @lib.filter(
-                  fn(x344 : (@num.Num, @list.List[Int64])) -> Bool raise {
+                  fn(x344 : (@num.Num, @list.List[Int64])) -> Bool {
                     let (c_11, _) = x344
                     @num.gt_num(c_11, @num.num_0)
                   },
@@ -1775,19 +1774,19 @@ fn step_1() -> Unit raise {
           let cert_neg = @lib.map(
             fn(
               x345 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-            ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) raise {
+            ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) {
               let (i_3, p_19) = x345
               (
                 i_3,
                 @lib.map(
                   fn(
                     x346 : (@num.Num, @list.List[Int64]),
-                  ) -> (@num.Num, @list.List[Int64]) raise {
+                  ) -> (@num.Num, @list.List[Int64]) {
                     let (c_12, m_13) = x346
                     (@num.minus_num(c_12), m_13)
                   },
                   @lib.filter(
-                    fn(x347 : (@num.Num, @list.List[Int64])) -> Bool raise {
+                    fn(x347 : (@num.Num, @list.List[Int64])) -> Bool {
                       let (c_13, _) = x347
                       @num.lt_num(c_13, @num.num_0)
                     },
@@ -1864,9 +1863,9 @@ fn step_1() -> Unit raise {
     ) -> @kernel.Thm raise {
       let tm_6 = x358
       let avs = @lib.filter(
-        fn(x361 : @kernel.Term) -> Bool raise {
-          (fn(x359 : @kernel.HolType) -> Bool raise { ring_ty == x359 })(
-            (fn(x360 : @kernel.Term) -> @kernel.HolType raise {
+        fn(x361 : @kernel.Term) -> Bool {
+          (fn(x359 : @kernel.HolType) -> Bool { ring_ty == x359 })(
+            (fn(x360 : @kernel.Term) -> @kernel.HolType {
               @kernel.type_of(x360)
             })(x361),
           )
@@ -1917,13 +1916,13 @@ fn step_1() -> Unit raise {
       @kernel.Term,
     ] raise) raise = fn(
       x365 : @list.List[@kernel.Term],
-    ) -> ((@kernel.Term) -> @list.List[@kernel.Term] raise) raise {
+    ) -> ((@kernel.Term) -> @list.List[@kernel.Term] raise) {
       let tms = x365
       fn(x366 : @kernel.Term) -> @list.List[@kernel.Term] raise {
         let tm_7 = x366
         let rawvars_1 = @lib.itlist(grobvars, tms.prepend(tm_7), @list.List([]))
         let vars_20 = @lib.sort(
-          fn(x367 : @kernel.Term, x368 : @kernel.Term) -> Bool raise {
+          fn(x367 : @kernel.Term, x368 : @kernel.Term) -> Bool {
             let x_13 = x367
             let y_5 = x368
             @lib.compare(x_13, y_5) < 0
@@ -2043,7 +2042,7 @@ fn[TB] grob_pow_l(
       (
         @num.num_1,
         @lib.map(
-          fn(x42 : TB) -> Int64 raise {
+          fn(x42 : TB) -> Int64 {
             let _ = x42
             0L
           },
@@ -2067,8 +2066,8 @@ fn[TC : Eq + @lib.OCompare + @lib.OHash, TD, TE] mlcm_l(
     @num.num_1,
     @lib.map2(
       fn(x52 : TC, x53 : TC) -> TC raise {
-        let s54 = (fn(x50 : TC) -> ((TC) -> TC raise) raise {
-          fn(x51 : TC) -> TC raise {
+        let s54 = (fn(x50 : TC) -> ((TC) -> TC raise) {
+          fn(x51 : TC) -> TC {
             if @lib.compare(x50, x51) >= 0 {
               x50
             } else {
@@ -2110,7 +2109,7 @@ fn[TG : Eq + @lib.OCompare + @lib.OHash] monic_l(
     (pol_3, hist_1)
   } else {
     let (c_p, m_p) = @lib.hd(pol_3)
-    let t78 = @lib.map(fn(_ : TG) -> Int64 raise { 0L }, m_p)
+    let t78 = @lib.map(fn(_ : TG) -> Int64 { 0L }, m_p)
     let t79 = History::Mmul((@num.div_num(@num.num_1, c_p), t78), hist_1)
     (
       @lib.map(
@@ -2177,11 +2176,11 @@ fn[TM : Eq + @lib.OCompare + @lib.OHash, TN] align_l(
 fn[TO : Eq + @lib.OCompare + @lib.OHash] poly_eq_l(
   x86 : @list.List[(@num.Num, TO)],
   x87 : @list.List[(@num.Num, TO)],
-) -> Bool raise {
+) -> Bool {
   let p1_1 = x86
   let p2_1 = x87
   @lib.forall2(
-    fn(x88 : (@num.Num, TO), x89 : (@num.Num, TO)) -> Bool raise {
+    fn(x88 : (@num.Num, TO), x89 : (@num.Num, TO)) -> Bool {
       let (c1_6, m1_7) = x88
       let (c2_6, m2_7) = x89
       @num.eq_num(c1_6, c2_6) && m1_7 == m2_7
@@ -2204,13 +2203,13 @@ fn[
   x91 : @list.List[
     ((@list.List[(@num.Num, TP)], TQ), (@list.List[(@num.Num, TR)], TS)),
   ],
-) -> Bool raise {
+) -> Bool {
   let ((p1_2, _), (p2_2, _)) = x90
   let ppairs = x91
   !@lib.exists(
     fn(
       x92 : ((@list.List[(@num.Num, TP)], TQ), (@list.List[(@num.Num, TR)], TS)),
-    ) -> Bool raise {
+    ) -> Bool {
       let ((q1, _), (q2, _)) = x92
       poly_eq_l(p1_2, q1) && poly_eq_l(p2_2, q2)
     },
@@ -2264,7 +2263,7 @@ fn[TV, TW, TX, TY] criterion2_l(
             ) -> (
               (@list.List[(@num.Num, @list.List[Int64])], TW),
               (@list.List[(@num.Num, @list.List[Int64])], TX),
-            ) raise {
+            ) {
               x98.1
             },
             opairs,
@@ -2282,7 +2281,7 @@ fn[TV, TW, TX, TY] criterion2_l(
               ) -> (
                 (@list.List[(@num.Num, @list.List[Int64])], TW),
                 (@list.List[(@num.Num, @list.List[Int64])], TX),
-              ) raise {
+              ) {
                 x100.1
               },
               opairs,
@@ -2308,7 +2307,7 @@ fn[TZ] constant_poly_l(
 ) -> Bool raise {
   let p_6 = x102
   Int::to_int64(@lib.length(p_6)) == 1L &&
-  @lib.forall(fn(x103 : Int64) -> Bool raise { 0L == x103 }, @lib.hd(p_6).1)
+  @lib.forall(fn(x103 : Int64) -> Bool { 0L == x103 }, @lib.hd(p_6).1)
 }
 
 ///|
@@ -2336,7 +2335,7 @@ fn[TBA] resolve_proof_l(
         (
           m_3,
           @list.List([
-            (@num.num_1, @lib.map(fn(_ : TBA) -> Int64 raise { 0L }, vars_1)),
+            (@num.num_1, @lib.map(fn(_ : TBA) -> Int64 { 0L }, vars_1)),
           ]),
         ),
       ])
@@ -2358,7 +2357,7 @@ fn[TBA] resolve_proof_l(
       let t135 = @lib.map(
         fn(
           x134 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-        ) -> Int64 raise {
+        ) -> Int64 {
           x134.0
         },
         lis2,
@@ -2368,7 +2367,7 @@ fn[TBA] resolve_proof_l(
           @lib.map(
             fn(
               x133 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-            ) -> Int64 raise {
+            ) -> Int64 {
               x133.0
             },
             lis1,
@@ -2424,7 +2423,7 @@ fn[TBB] grobner_weak_l(
     ) -> @num.Num raise {
       (fn(
         x148 : @list.List[(@num.Num, @list.List[Int64])],
-      ) -> ((@num.Num) -> @num.Num raise) raise {
+      ) -> ((@num.Num) -> @num.Num raise) {
         fn(x149 : @num.Num) -> @num.Num raise {
           ((x146 : @list.List[(@num.Num, @list.List[Int64])], x147 : @num.Num) => {
             @lib.itlist(
@@ -2432,18 +2431,18 @@ fn[TBB] grobner_weak_l(
                 x144 : (@num.Num, @list.List[Int64]),
                 x145 : @num.Num,
               ) -> @num.Num raise {
-                (fn(x142 : @num.Num) -> ((@num.Num) -> @num.Num raise) raise {
-                  (fn(x139 : @num.Num) -> ((@num.Num) -> @num.Num raise) raise {
+                (fn(x142 : @num.Num) -> ((@num.Num) -> @num.Num raise) {
+                  (fn(x139 : @num.Num) -> ((@num.Num) -> @num.Num raise) {
                     fn(x140 : @num.Num) -> @num.Num raise {
                       @num.lcm_num(x139, x140)
                     }
                   })(
-                    (fn(x141 : @num.Num) -> @num.Num raise {
+                    (fn(x141 : @num.Num) -> @num.Num {
                       @num.denominator(x141)
                     })(x142),
                   )
                 })(
-                  (fn(x143 : (@num.Num, @list.List[Int64])) -> @num.Num raise {
+                  (fn(x143 : (@num.Num, @list.List[Int64])) -> @num.Num {
                     x143.0
                   })(x144),
                 )(x145)
@@ -2456,7 +2455,7 @@ fn[TBB] grobner_weak_l(
       })(
         (fn(
           x150 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-        ) -> @list.List[(@num.Num, @list.List[Int64])] raise {
+        ) -> @list.List[(@num.Num, @list.List[Int64])] {
           x150.1
         })(x151),
       )(x152)
@@ -2469,14 +2468,14 @@ fn[TBB] grobner_weak_l(
     @lib.map(
       fn(
         x153 : (Int64, @list.List[(@num.Num, @list.List[Int64])]),
-      ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) raise {
+      ) -> (Int64, @list.List[(@num.Num, @list.List[Int64])]) {
         let (i, p_16) = x153
         (
           i,
           @lib.map(
             fn(
               x154 : (@num.Num, @list.List[Int64]),
-            ) -> (@num.Num, @list.List[Int64]) raise {
+            ) -> (@num.Num, @list.List[Int64]) {
               let (d, m_4) = x154
               (@num.mult_num(l_7, d), m_4)
             },
@@ -2619,17 +2618,17 @@ fn step_2() -> Unit raise {
   let t376 = @term_syntax.parse_term("op_minus")
   let is_sub : (@kernel.Term) -> Bool raise = fn(
     x378 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x377 : @kernel.Term) => @basics.is_binop(t376, x377))(x378)
   }
   let is_div : (@kernel.Term) -> Bool raise = fn(
     x380 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x379 : @kernel.Term) => @basics.is_binop(div_tm, x379))(x380)
   }
   let is_mod : (@kernel.Term) -> Bool raise = fn(
     x382 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x381 : @kernel.Term) => @basics.is_binop(mod_tm, x381))(x382)
   }
   let is_divmod : (@kernel.Term) -> Bool raise = fn(
@@ -2642,7 +2641,7 @@ fn step_2() -> Unit raise {
     @lib.can(
       (x385 : @kernel.Term) => {
         @basics.find_term(
-          fn(x384 : @kernel.Term) -> Bool raise {
+          fn(x384 : @kernel.Term) -> Bool {
             let t = x384
             @basics.is_forall(t) ||
             @basics.is_exists(t) ||
@@ -2806,7 +2805,7 @@ fn step_2() -> Unit raise {
                   2,
                   fn(
                     x406 : (@kernel.Term) -> @kernel.Thm raise,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                     let s407 = @equal.binder_conv(x406)
                     fn(x408 : @kernel.Term) -> @kernel.Thm raise { s407(x408) }
                   },
@@ -2835,7 +2834,7 @@ fn step_2() -> Unit raise {
   let t415 = @simp.gen_rewrite_conv(
     fn(
       x412 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s413 = @equal.once_depth_conv(x412)
       fn(x414 : @kernel.Term) -> @kernel.Thm raise { s413(x414) }
     },
@@ -2951,7 +2950,7 @@ fn step_3() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s429 = @tactics.subst1_tac(x428)
     fn(
       x430 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3067,7 +3066,7 @@ fn step_3() -> Unit raise {
     @simp.gen_rewrite_conv(
       fn(
         x443 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s444 = @equal.depth_conv(x443)
         fn(x445 : @kernel.Term) -> @kernel.Thm raise { s444(x445) }
       },

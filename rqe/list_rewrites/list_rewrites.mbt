@@ -20,7 +20,7 @@ pub fn not_nil() -> @kernel.Thm {
 
 ///|
 /// LIST_REWRITES
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   list_rewrites_c.set(Ref::{ val: @list.List([@lists.not_cons_nil(), @lists.hd(), @lists.tl(), @lists.cons_11(), @lists.length(), @lists.last(), @lists.list_cases(), not_nil()]) })
 }
 
@@ -50,7 +50,7 @@ pub fn list_simp_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `extend_list_rewrites`
-pub fn extend_list_rewrites(x4 : @list.List[@kernel.Thm]) -> Unit raise {
+pub fn extend_list_rewrites(x4 : @list.List[@kernel.Thm]) -> Unit {
   let l = x4
   {
     list_rewrites().val = (list_rewrites().val).concat(l)
@@ -60,7 +60,7 @@ pub fn extend_list_rewrites(x4 : @list.List[@kernel.Thm]) -> Unit raise {
 
 ///|
 /// Rqe/list_rewrites.ml:36
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   let t5 = @rewrites.basic_rewrites().val
   {
     @rewrites.basic_rewrites().val = (list_rewrites().val).concat(t5)

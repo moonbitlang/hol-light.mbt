@@ -12,13 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @induction.load()
   @theory.begin_theory("Boyer_Moore/counterexample")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Boyer_Moore/counterexample.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -31,12 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Boyer_Moore/counterexample")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Boyer_Moore/counterexample.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

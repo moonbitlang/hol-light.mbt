@@ -46,7 +46,7 @@ pub fn real_mul_rtimes() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_EQ_LMUL
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   real_prop_eq_lmul_c.set(real_mul_ltimes())
 }
 
@@ -61,7 +61,7 @@ pub fn real_prop_eq_lmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_EQ_RMUL
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   real_prop_eq_rmul_c.set(real_mul_rtimes())
 }
 
@@ -76,7 +76,7 @@ pub fn real_prop_eq_rmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_EQ_LMUL_'
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   real_prop_eq_lmul__p_c.set(@real.real_eq_mul_lcancel())
 }
 
@@ -91,7 +91,7 @@ pub fn real_prop_eq_lmul__p() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_EQ_RMUL_'
-fn step_8() -> Unit raise {
+fn step_8() -> Unit {
   real_prop_eq_rmul__p_c.set(@real.real_eq_mul_lcancel())
 }
 
@@ -106,7 +106,7 @@ pub fn real_prop_eq_rmul__p() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_EQ_SQRT
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   real_prop_eq_sqrt_c.set(@real.sqrt_inj())
 }
 
@@ -121,7 +121,7 @@ pub fn real_prop_eq_sqrt() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_LE_SQUARE
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   real_mk_le_square_c.set(@analysis.real_le_square_pow())
 }
 
@@ -168,7 +168,7 @@ pub fn real_mul_rtimes_le() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_LCANCEL
-fn step_13() -> Unit raise {
+fn step_13() -> Unit {
   real_prop_le_lcancel_c.set(real_mul_ltimes_le())
 }
 
@@ -183,7 +183,7 @@ pub fn real_prop_le_lcancel() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_RCANCEL
-fn step_14() -> Unit raise {
+fn step_14() -> Unit {
   real_prop_le_rcancel_c.set(real_mul_rtimes_le())
 }
 
@@ -198,7 +198,7 @@ pub fn real_prop_le_rcancel() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_LMUL
-fn step_15() -> Unit raise {
+fn step_15() -> Unit {
   real_prop_le_lmul_c.set(@real.real_le_lmul())
 }
 
@@ -213,7 +213,7 @@ pub fn real_prop_le_lmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_RMUL
-fn step_16() -> Unit raise {
+fn step_16() -> Unit {
   real_prop_le_rmul_c.set(@real.real_le_rmul())
 }
 
@@ -228,7 +228,7 @@ pub fn real_prop_le_rmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_LRMUL
-fn step_17() -> Unit raise {
+fn step_17() -> Unit {
   real_prop_le_lrmul_c.set(@real.real_le_mul2())
 }
 
@@ -243,7 +243,7 @@ pub fn real_prop_le_lrmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_POW
-fn step_18() -> Unit raise {
+fn step_18() -> Unit {
   real_prop_le_pow_c.set(@analysis.pow_le())
 }
 
@@ -258,7 +258,7 @@ pub fn real_prop_le_pow() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LE_SQRT
-fn step_19() -> Unit raise {
+fn step_19() -> Unit {
   real_prop_le_sqrt_c.set(@real.sqrt_mono_le_eq())
 }
 
@@ -273,7 +273,7 @@ pub fn real_prop_le_sqrt() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_LT_SQUARE
-fn step_20() -> Unit raise {
+fn step_20() -> Unit {
   real_mk_lt_square_c.set(@real.real_lt_square())
 }
 
@@ -288,7 +288,7 @@ pub fn real_mk_lt_square() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LT_LCANCEL
-fn step_21() -> Unit raise {
+fn step_21() -> Unit {
   real_prop_lt_lcancel_c.set(@real.real_lt_lcancel_imp())
 }
 
@@ -303,7 +303,7 @@ pub fn real_prop_lt_lcancel() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LT_RCANCEL
-fn step_22() -> Unit raise {
+fn step_22() -> Unit {
   real_prop_lt_rcancel_c.set(@real.real_lt_rcancel_imp())
 }
 
@@ -318,7 +318,7 @@ pub fn real_prop_lt_rcancel() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LT_LMUL
-fn step_23() -> Unit raise {
+fn step_23() -> Unit {
   real_prop_lt_lmul_c.set(@real.real_lt_lmul())
 }
 
@@ -333,7 +333,7 @@ pub fn real_prop_lt_lmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LT_RMUL
-fn step_24() -> Unit raise {
+fn step_24() -> Unit {
   real_prop_lt_rmul_c.set(@real.real_lt_rmul())
 }
 
@@ -348,7 +348,7 @@ pub fn real_prop_lt_rmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LT_LRMUL
-fn step_25() -> Unit raise {
+fn step_25() -> Unit {
   real_prop_lt_lrmul_c.set(@real.real_lt_mul2())
 }
 
@@ -363,7 +363,7 @@ pub fn real_prop_lt_lrmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_LT_SQRT
-fn step_26() -> Unit raise {
+fn step_26() -> Unit {
   real_prop_lt_sqrt_c.set(@real.sqrt_mono_lt_eq())
 }
 
@@ -378,7 +378,7 @@ pub fn real_prop_lt_sqrt() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_NN_SQUARE
-fn step_27() -> Unit raise {
+fn step_27() -> Unit {
   real_mk_nn_square_c.set(@analysis.real_le_square())
 }
 
@@ -393,7 +393,7 @@ pub fn real_mk_nn_square() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_NN_ABS
-fn step_28() -> Unit raise {
+fn step_28() -> Unit {
   real_mk_nn_abs_c.set(@analysis.abs_pos())
 }
 
@@ -424,7 +424,7 @@ pub fn real_prop_nn_pos() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_ADD2
-fn step_30() -> Unit raise {
+fn step_30() -> Unit {
   real_prop_nn_add2_c.set(@realarith.real_le_add())
 }
 
@@ -439,7 +439,7 @@ pub fn real_prop_nn_add2() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_DOUBLE
-fn step_31() -> Unit raise {
+fn step_31() -> Unit {
   real_prop_nn_double_c.set(@analysis.real_le_double())
 }
 
@@ -486,7 +486,7 @@ pub fn real_prop_nn_lcancel() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_MUL2
-fn step_34() -> Unit raise {
+fn step_34() -> Unit {
   real_prop_nn_mul2_c.set(@analysis.real_le_mul())
 }
 
@@ -501,7 +501,7 @@ pub fn real_prop_nn_mul2() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_POW
-fn step_35() -> Unit raise {
+fn step_35() -> Unit {
   real_prop_nn_pow_c.set(@real.real_pow_le())
 }
 
@@ -516,7 +516,7 @@ pub fn real_prop_nn_pow() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_SQUARE
-fn step_36() -> Unit raise {
+fn step_36() -> Unit {
   real_prop_nn_square_c.set(@real.real_le_pow_2())
 }
 
@@ -531,7 +531,7 @@ pub fn real_prop_nn_square() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_SQRT
-fn step_37() -> Unit raise {
+fn step_37() -> Unit {
   real_prop_nn_sqrt_c.set(@real.sqrt_pos_le())
 }
 
@@ -546,7 +546,7 @@ pub fn real_prop_nn_sqrt() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_INV
-fn step_38() -> Unit raise {
+fn step_38() -> Unit {
   real_prop_nn_inv_c.set(@real.real_le_inv_eq())
 }
 
@@ -561,7 +561,7 @@ pub fn real_prop_nn_inv() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_SIN
-fn step_39() -> Unit raise {
+fn step_39() -> Unit {
   real_prop_nn_sin_c.set(@transc.sin_pos_pi_le())
 }
 
@@ -576,7 +576,7 @@ pub fn real_prop_nn_sin() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NN_ATN
-fn step_40() -> Unit raise {
+fn step_40() -> Unit {
   real_prop_nn_atn_c.set(@transc.atn_pos_le())
 }
 
@@ -591,7 +591,7 @@ pub fn real_prop_nn_atn() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_POS_ABS
-fn step_41() -> Unit raise {
+fn step_41() -> Unit {
   real_mk_pos_abs_c.set(@real.real_abs_nz())
 }
 
@@ -606,7 +606,7 @@ pub fn real_mk_pos_abs() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_POS_EXP
-fn step_42() -> Unit raise {
+fn step_42() -> Unit {
   real_mk_pos_exp_c.set(@transc.real_exp_pos_lt())
 }
 
@@ -621,7 +621,7 @@ pub fn real_mk_pos_exp() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_POS_LN
-fn step_43() -> Unit raise {
+fn step_43() -> Unit {
   real_mk_pos_ln_c.set(@transc.ln_pos_lt())
 }
 
@@ -636,7 +636,7 @@ pub fn real_mk_pos_ln() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_POS_PI
-fn step_44() -> Unit raise {
+fn step_44() -> Unit {
   real_mk_pos_pi_c.set(@transc.pi_pos())
 }
 
@@ -651,7 +651,7 @@ pub fn real_mk_pos_pi() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_ADD2
-fn step_45() -> Unit raise {
+fn step_45() -> Unit {
   real_prop_pos_add2_c.set(@analysis.real_lt_add())
 }
 
@@ -666,7 +666,7 @@ pub fn real_prop_pos_add2() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_LADD
-fn step_46() -> Unit raise {
+fn step_46() -> Unit {
   real_prop_pos_ladd_c.set(@realarith.real_let_add())
 }
 
@@ -681,7 +681,7 @@ pub fn real_prop_pos_ladd() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_RADD
-fn step_47() -> Unit raise {
+fn step_47() -> Unit {
   real_prop_pos_radd_c.set(@analysis.real_lte_add())
 }
 
@@ -696,7 +696,7 @@ pub fn real_prop_pos_radd() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_LMUL
-fn step_48() -> Unit raise {
+fn step_48() -> Unit {
   real_prop_pos_lmul_c.set(@analysis.real_lt_lmul_0())
 }
 
@@ -711,7 +711,7 @@ pub fn real_prop_pos_lmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_RMUL
-fn step_49() -> Unit raise {
+fn step_49() -> Unit {
   real_prop_pos_rmul_c.set(@analysis.real_lt_rmul_0())
 }
 
@@ -726,7 +726,7 @@ pub fn real_prop_pos_rmul() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_MUL2
-fn step_50() -> Unit raise {
+fn step_50() -> Unit {
   real_prop_pos_mul2_c.set(@real.real_lt_mul())
 }
 
@@ -741,7 +741,7 @@ pub fn real_prop_pos_mul2() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_SQRT
-fn step_51() -> Unit raise {
+fn step_51() -> Unit {
   real_prop_pos_sqrt_c.set(@real.sqrt_pos_lt())
 }
 
@@ -756,7 +756,7 @@ pub fn real_prop_pos_sqrt() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_POW
-fn step_52() -> Unit raise {
+fn step_52() -> Unit {
   real_prop_pos_pow_c.set(@real.real_pow_lt())
 }
 
@@ -771,7 +771,7 @@ pub fn real_prop_pos_pow() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_INV
-fn step_53() -> Unit raise {
+fn step_53() -> Unit {
   real_prop_pos_inv_c.set(@real.real_lt_inv())
 }
 
@@ -786,7 +786,7 @@ pub fn real_prop_pos_inv() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_SIN
-fn step_54() -> Unit raise {
+fn step_54() -> Unit {
   real_prop_pos_sin_c.set(@transc.sin_pos_pi())
 }
 
@@ -801,7 +801,7 @@ pub fn real_prop_pos_sin() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_TAN
-fn step_55() -> Unit raise {
+fn step_55() -> Unit {
   real_prop_pos_tan_c.set(@transc.tan_pos_pi2())
 }
 
@@ -816,7 +816,7 @@ pub fn real_prop_pos_tan() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_POS_ATN
-fn step_56() -> Unit raise {
+fn step_56() -> Unit {
   real_prop_pos_atn_c.set(@transc.atn_pos_lt())
 }
 
@@ -831,7 +831,7 @@ pub fn real_prop_pos_atn() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_NZ_POS
-fn step_57() -> Unit raise {
+fn step_57() -> Unit {
   real_mk_nz_pos_c.set(@analysis.real_lt_imp_nz())
 }
 
@@ -846,7 +846,7 @@ pub fn real_mk_nz_pos() -> @kernel.Thm {
 
 ///|
 /// REAL_MK_NZ_EXP
-fn step_58() -> Unit raise {
+fn step_58() -> Unit {
   real_mk_nz_exp_c.set(@transc.real_exp_nz())
 }
 
@@ -877,7 +877,7 @@ pub fn real_prop_nz_abs() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NZ_POW
-fn step_60() -> Unit raise {
+fn step_60() -> Unit {
   real_prop_nz_pow_c.set(@real.real_pow_nz())
 }
 
@@ -892,7 +892,7 @@ pub fn real_prop_nz_pow() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_NZ_INV
-fn step_61() -> Unit raise {
+fn step_61() -> Unit {
   real_prop_nz_inv_c.set(@analysis.real_inv_nz())
 }
 
@@ -907,7 +907,7 @@ pub fn real_prop_nz_inv() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_ABS
-fn step_62() -> Unit raise {
+fn step_62() -> Unit {
   real_prop_zero_abs_c.set(@real.real_abs_zero())
 }
 
@@ -922,7 +922,7 @@ pub fn real_prop_zero_abs() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_NEG
-fn step_63() -> Unit raise {
+fn step_63() -> Unit {
   real_prop_zero_neg_v1_c.set(@real.real_neg_eq_0())
 }
 
@@ -937,7 +937,7 @@ pub fn real_prop_zero_neg_v1() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_INV
-fn step_64() -> Unit raise {
+fn step_64() -> Unit {
   real_prop_zero_inv_c.set(@real.real_inv_eq_0())
 }
 
@@ -952,7 +952,7 @@ pub fn real_prop_zero_inv() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_NEG
-fn step_65() -> Unit raise {
+fn step_65() -> Unit {
   real_prop_zero_neg_c.set(@analysis.real_neg_eq0())
 }
 
@@ -967,7 +967,7 @@ pub fn real_prop_zero_neg() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_SUMSQ
-fn step_66() -> Unit raise {
+fn step_66() -> Unit {
   real_prop_zero_sumsq_c.set(@analysis.real_sumsq())
 }
 
@@ -982,7 +982,7 @@ pub fn real_prop_zero_sumsq() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_POW
-fn step_67() -> Unit raise {
+fn step_67() -> Unit {
   real_prop_zero_pow_c.set(@real.real_pow_eq_0())
 }
 
@@ -997,7 +997,7 @@ pub fn real_prop_zero_pow() -> @kernel.Thm {
 
 ///|
 /// REAL_PROP_ZERO_SQRT
-fn step_68() -> Unit raise {
+fn step_68() -> Unit {
   real_prop_zero_sqrt_c.set(@real.sqrt_eq_0())
 }
 
@@ -1012,7 +1012,7 @@ pub fn real_prop_zero_sqrt() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_LADD_0
-fn step_69() -> Unit raise {
+fn step_69() -> Unit {
   real_sv_ladd_0_c.set(@realax.real_add_lid())
 }
 
@@ -1027,7 +1027,7 @@ pub fn real_sv_ladd_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_INV_0
-fn step_70() -> Unit raise {
+fn step_70() -> Unit {
   real_sv_inv_0_c.set(@realax.real_inv_0())
 }
 
@@ -1042,7 +1042,7 @@ pub fn real_sv_inv_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_RMUL_0
-fn step_71() -> Unit raise {
+fn step_71() -> Unit {
   real_sv_rmul_0_c.set(@analysis.real_mul_rzero())
 }
 
@@ -1057,7 +1057,7 @@ pub fn real_sv_rmul_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_LMUL_0
-fn step_72() -> Unit raise {
+fn step_72() -> Unit {
   real_sv_lmul_0_c.set(@analysis.real_mul_lzero())
 }
 
@@ -1072,7 +1072,7 @@ pub fn real_sv_lmul_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_NEG_0
-fn step_73() -> Unit raise {
+fn step_73() -> Unit {
   real_sv_neg_0_c.set(@analysis.real_neg_0())
 }
 
@@ -1087,7 +1087,7 @@ pub fn real_sv_neg_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_ABS_0
-fn step_74() -> Unit raise {
+fn step_74() -> Unit {
   real_sv_abs_0_c.set(@real.real_abs_0())
 }
 
@@ -1102,7 +1102,7 @@ pub fn real_sv_abs_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_EXP_0
-fn step_75() -> Unit raise {
+fn step_75() -> Unit {
   real_sv_exp_0_c.set(@transc.real_exp_0())
 }
 
@@ -1117,7 +1117,7 @@ pub fn real_sv_exp_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_LN_1
-fn step_76() -> Unit raise {
+fn step_76() -> Unit {
   real_sv_ln_1_c.set(@transc.ln_1())
 }
 
@@ -1132,7 +1132,7 @@ pub fn real_sv_ln_1() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_SQRT_0
-fn step_77() -> Unit raise {
+fn step_77() -> Unit {
   real_sv_sqrt_0_c.set(@real.sqrt_0())
 }
 
@@ -1147,7 +1147,7 @@ pub fn real_sv_sqrt_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_TAN_0
-fn step_78() -> Unit raise {
+fn step_78() -> Unit {
   real_sv_tan_0_c.set(@transc.tan_0())
 }
 
@@ -1162,7 +1162,7 @@ pub fn real_sv_tan_0() -> @kernel.Thm {
 
 ///|
 /// REAL_SV_TAN_PI
-fn step_79() -> Unit raise {
+fn step_79() -> Unit {
   real_sv_tan_pi_c.set(@transc.tan_pi())
 }
 

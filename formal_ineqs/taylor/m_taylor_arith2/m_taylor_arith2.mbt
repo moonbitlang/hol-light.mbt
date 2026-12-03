@@ -2,11 +2,11 @@
 
 ///|
 /// `mk_vars`
-pub fn mk_vars(x1 : Int64, x2 : String, x3 : @kernel.HolType) -> @list.List[@kernel.Term] raise {
+pub fn mk_vars(x1 : Int64, x2 : String, x3 : @kernel.HolType) -> @list.List[@kernel.Term] {
   let n = x1
   let name = x2
   let ty = x3
-  @lib.map(fn(x4 : Int64) -> @kernel.Term raise {
+  @lib.map(fn(x4 : Int64) -> @kernel.Term {
     let i = x4
     @kernel.mk_var((name + Int64::to_string(i)), ty)
   }, @lib.range(1L, n))
@@ -21,7 +21,7 @@ pub fn all_n_components2(x5 : Int64, x6 : @kernel.Thm) -> @list.List[@kernel.Thm
   let (_, list_tm, s_tm) = @m_taylor_arith.dest_all_n(@kernel.concl(all_n_th))
   let list_ty = @kernel.type_of(list_tm)
   let ty = (fn(x8 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x7 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x7 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x7.1
     })(x8))
   })(@kernel.dest_type(list_ty))
@@ -29,7 +29,7 @@ pub fn all_n_components2(x5 : Int64, x6 : @kernel.Thm) -> @list.List[@kernel.Thm
   let a_vars = mk_vars(n, "a", ty)
   let list_tms = @basics.dest_list(list_tm)
   let t9 = (@list.List([(s_tm, s_var)])).concat(@lib.zip(list_tms, a_vars))
-  let th1 = ((x10 : @kernel.Thm) => @kernel.inst_rule(t9, x10))((fn(x12 : @kernel.Thm) -> @kernel.Thm raise {
+  let th1 = ((x10 : @kernel.Thm) => @kernel.inst_rule(t9, x10))((fn(x12 : @kernel.Thm) -> @kernel.Thm {
     ((x11 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x11))(x12)
   })(th0))
   @bool.conjuncts_rule(@kernel.eq_mp(th1, all_n_th))
@@ -50,7 +50,7 @@ pub fn gen_taylor_arith_thm(x13 : @kernel.Thm, x14 : (@kernel.Thm) -> @kernel.Th
   let t19 = @simp.rewrite_rule(@list.List([num1_th]))
   let th0 = (fn(x20 : @kernel.Thm) -> @kernel.Thm raise {
     t19(@bool.disch_all(x20))
-  })((fn(x23 : @kernel.Thm) -> @kernel.Thm raise {
+  })((fn(x23 : @kernel.Thm) -> @kernel.Thm {
     ((x22 : @kernel.Thm) => @kernel.inst_type(t21, x22))(x23)
   })(arith_th))
   let pty = @term_syntax.parse_type("(Real, Real)")
@@ -84,7 +84,7 @@ pub fn gen_taylor_arith_thm(x13 : @kernel.Thm, x14 : (@kernel.Thm) -> @kernel.Th
 
 ///|
 /// gen_add_thm
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   gen_add_thm_c.set((x35 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_add_p(), (x34 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x34), x35))
 }
 
@@ -99,7 +99,7 @@ pub fn gen_add_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_sub_thm
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   gen_sub_thm_c.set((x37 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_sub_p(), (x36 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x36), x37))
 }
 
@@ -114,7 +114,7 @@ pub fn gen_sub_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_mul_thm
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   gen_mul_thm_c.set((x39 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_mul_p(), (x38 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x38), x39))
 }
 
@@ -129,7 +129,7 @@ pub fn gen_mul_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_neg_thm
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   gen_neg_thm_c.set((x41 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_neg_p(), (x40 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x40), x41))
 }
 
@@ -176,7 +176,7 @@ pub fn gen_sqrt_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_exp_thm
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   gen_exp_thm_c.set((x47 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_exp_p(), (x46 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x46), x47))
 }
 
@@ -229,7 +229,7 @@ pub fn gen_atn_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_cos_thm
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   gen_cos_thm_c.set((x57 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_cos_p(), (x56 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x56), x57))
 }
 
@@ -244,7 +244,7 @@ pub fn gen_cos_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_sin_thm
-fn step_11() -> Unit raise {
+fn step_11() -> Unit {
   gen_sin_thm_c.set((x59 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_sin_p(), (x58 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x58), x59))
 }
 
@@ -307,7 +307,7 @@ pub fn gen_asn_thm(x : Int64) -> @kernel.Thm raise {
 
 ///|
 /// gen_matan_thm
-fn step_14() -> Unit raise {
+fn step_14() -> Unit {
   gen_matan_thm_c.set((x75 : Int64) => gen_taylor_arith_thm(@m_taylor_arith.mk_m_taylor_matan_p(), (x74 : @kernel.Thm) => @equal.conv_rule(@equal.all_conv, x74), x75))
 }
 
@@ -500,10 +500,10 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
   let taylor2_th = x95
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
   let (_, diff2_f2_th, lin2_th, second2_th) = @m_taylor.dest_m_taylor_thms(n)(taylor2_th)
-  let f1_tm = @kernel.rand((fn(x96 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x96 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x96)
   })(diff2_f1_th))
-  let f2_tm = @kernel.rand((fn(x97 : @kernel.Thm) -> @kernel.Term raise {
+  let f2_tm = @kernel.rand((fn(x97 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x97)
   })(diff2_f2_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -517,7 +517,7 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let (_, bounds2_th, df2_th) = @m_taylor_arith.m_lin_approx_components(n, lin2_th)
   let bounds_th = @arith_float.float_interval_add(p_lin, bounds1_th, bounds2_th)
-  let bounds_tm = @kernel.rand((fn(x98 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x98 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x98)
   })(bounds_th))
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
@@ -559,12 +559,12 @@ pub fn eval_m_taylor_add2(x91 : Int64, x92 : Int64, x93 : Int64, x94 : @kernel.T
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x125 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x124 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x124 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x124)
     })(x125))
   }, df_ths)
   let dds = @lib.map((x128 : @list.List[@kernel.Thm]) => @lib.map(fn(x127 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x126 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x126 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x126)
     })(x127))
   }, x128), dd_ths)
@@ -597,10 +597,10 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
   let taylor2_th = x148
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
   let (_, diff2_f2_th, lin2_th, second2_th) = @m_taylor.dest_m_taylor_thms(n)(taylor2_th)
-  let f1_tm = @kernel.rand((fn(x149 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x149 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x149)
   })(diff2_f1_th))
-  let f2_tm = @kernel.rand((fn(x150 : @kernel.Thm) -> @kernel.Term raise {
+  let f2_tm = @kernel.rand((fn(x150 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x150)
   })(diff2_f2_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -614,7 +614,7 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let (_, bounds2_th, df2_th) = @m_taylor_arith.m_lin_approx_components(n, lin2_th)
   let bounds_th = @arith_float.float_interval_sub(p_lin, bounds1_th, bounds2_th)
-  let bounds_tm = @kernel.rand((fn(x151 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x151 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x151)
   })(bounds_th))
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
@@ -656,12 +656,12 @@ pub fn eval_m_taylor_sub2(x144 : Int64, x145 : Int64, x146 : Int64, x147 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x178 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x177 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x177 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x177)
     })(x178))
   }, df_ths)
   let dds = @lib.map((x181 : @list.List[@kernel.Thm]) => @lib.map(fn(x180 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x179 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x179 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x179)
     })(x180))
   }, x181), dd_ths)
@@ -694,10 +694,10 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
   let taylor2_th = x201
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
   let (_, diff2_f2_th, lin2_th, second2_th) = @m_taylor.dest_m_taylor_thms(n)(taylor2_th)
-  let f1_tm = @kernel.rand((fn(x202 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x202 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x202)
   })(diff2_f1_th))
-  let f2_tm = @kernel.rand((fn(x203 : @kernel.Thm) -> @kernel.Term raise {
+  let f2_tm = @kernel.rand((fn(x203 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x203)
   })(diff2_f2_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -714,12 +714,12 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let (_, bounds2_th, df2_th) = @m_taylor_arith.m_lin_approx_components(n, lin2_th)
   let bounds_th = @arith_float.float_interval_mul(p_lin)(bounds1_th)(bounds2_th)
-  let bounds_tm = @kernel.rand((fn(x206 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x206 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x206)
   })(bounds_th))
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
   let df2_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df2_th))
-  let (op_star, op_plus) = (@arith_float.float_interval_mul(p_lin), fn(x209 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star, op_plus) = (@arith_float.float_interval_mul(p_lin), fn(x209 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x210 : @kernel.Thm) -> @kernel.Thm raise {
       ((x207 : @kernel.Thm, x208 : @kernel.Thm) => @arith_float.float_interval_add(p_lin, x207, x208))(x209, x210)
     }
@@ -760,7 +760,7 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
       })(@misc_functions.my_beta_rule(x227))
     })(x223)
   }, ns, dd2_p)
-  let (op_star_1, op_plus_1) = (@arith_float.float_interval_mul(p_second), fn(x230 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_1, op_plus_1) = (@arith_float.float_interval_mul(p_second), fn(x230 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x231 : @kernel.Thm) -> @kernel.Thm raise {
       ((x228 : @kernel.Thm, x229 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x228, x229))(x230, x231)
     }
@@ -798,12 +798,12 @@ pub fn eval_m_taylor_mul2(x197 : Int64, x198 : Int64, x199 : Int64, x200 : @kern
     }, @lib.range(1L, i_6))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x248 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x247 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x247 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x247)
     })(x248))
   }, df_ths)
   let dds = @lib.map((x251 : @list.List[@kernel.Thm]) => @lib.map(fn(x250 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x249 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x249 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x249)
     })(x250))
   }, x251), dd_ths)
@@ -833,7 +833,7 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
   let n = x268
   let taylor1_th = x269
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x270 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x270 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x270)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -845,7 +845,7 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
   let domain_var = @kernel.mk_var("domain", @kernel.type_of(domain_tm))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @arith_float.float_interval_neg_v1(bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x271 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x271 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x271)
   })(bounds_th))
   let df1_ths = @lib.map(@misc_functions.my_beta_rule, all_n_components2(n, df1_th))
@@ -877,12 +877,12 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
     }, @lib.range(1L, i_2))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x287 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x286 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x286 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x286)
     })(x287))
   }, df_ths)
   let dds = @lib.map((x290 : @list.List[@kernel.Thm]) => @lib.map(fn(x289 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x288 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x288 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x288)
     })(x289))
   }, x290), dd_ths)
@@ -909,8 +909,8 @@ pub fn eval_m_taylor_neg2_raw(x267 : Bool, x268 : Int64, x269 : @kernel.Thm) -> 
 
 ///|
 /// eval_m_taylor_neg2
-fn step_16() -> Unit raise {
-  eval_m_taylor_neg2_c.set(fn(x306 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+fn step_16() -> Unit {
+  eval_m_taylor_neg2_c.set(fn(x306 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x307 : @kernel.Thm) -> @kernel.Thm raise {
       ((x304 : Int64, x305 : @kernel.Thm) => eval_m_taylor_neg2_raw(true, x304, x305))(x306, x307)
     }
@@ -937,11 +937,11 @@ pub fn eval_m_taylor_abs2(x308 : Int64, x309 : Int64, x310 : @kernel.Thm) -> @ke
     (fn(x313 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       (fn(x311 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rand(x311))
-      })((fn(x312 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      })((fn(x312 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x312.1
       })(x313))
     })(@basics.dest_forall(x314))
-  })((fn(x315 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x315 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x315)
   })(f1_bound0))
   let (cond_th_2, taylor_th, th0, (f1_tm_1, domain_tm_1, y_tm_1, w_tm_1, bounds_tm_1, d_tm_1, dd_tm_1)) = try {
@@ -955,7 +955,7 @@ pub fn eval_m_taylor_abs2(x308 : Int64, x309 : Int64, x310 : @kernel.Thm) -> @ke
       let f1_tm = (fn(x318 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
         (fn(x316 : @kernel.Term) -> @kernel.Term raise {
           @kernel.rator(@kernel.rand(x316))
-        })((fn(x317 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+        })((fn(x317 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
           x317.1
         })(x318))
       })(@kernel.dest_abs(neg_f1_tm))
@@ -976,7 +976,7 @@ pub fn eval_m_taylor_abs2(x308 : Int64, x309 : Int64, x310 : @kernel.Thm) -> @ke
         ((x319 : @kernel.Thm) => @misc_functions.my_prove_hyp(f1_bound0, x319))(((x320 : @kernel.Thm) => @misc_functions.my_prove_hyp(cond_th_2, x320))(x321))
       })(((x322 : @kernel.Thm) => @misc_functions.my_prove_hyp(taylor_th, x322))(x323))
     })(((x324 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f1_tm_1, f_var), (f_bounds_tm, @misc_vars.f_bounds_var()), (domain_tm_1, domain_var), (y_tm_1, y_var), (w_tm_1, w_var), (bounds_tm_1, @misc_vars.bounds_var()), (d_tm_1, @misc_vars.d_bounds_list_var()), (dd_tm_1, @misc_vars.dd_bounds_list_var())]), x324))(x325))
-  })((fn(x328 : @kernel.Thm) -> @kernel.Thm raise {
+  })((fn(x328 : @kernel.Thm) -> @kernel.Thm {
     ((x327 : @kernel.Thm) => @kernel.inst_type(t326, x327))(x328)
   })(th0))
   let eq_th = @m_taylor_arith.unary_beta_gen_eq(f1_tm_1, x_var, @m_taylor_arith.abs_tm())
@@ -991,7 +991,7 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   let p_second = x331
   let taylor1_th = x332
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x333 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x333 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x333)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1006,13 +1006,13 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x336 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x336 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x336)
   })(f1_bound))
   let cond_th = @more_float.check_interval_not_zero(f_bounds_tm)
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @more_float.float_interval_inv(p_lin)(bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x337 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x337 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x337)
   })(bounds_th))
   let t338 = @arith_float.float_interval_mul(p_lin)
@@ -1046,7 +1046,7 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   let t348 = inv_1(op_star_2(f1_bound)(ff))
   let t349 = op_star_2(@more_float.two_interval())(t348)
   let (d1_th0, d2_th0) = (inv_1(ff), t349)
-  let (op_star_3, op_minus) = (@arith_float.float_interval_mul(p_second), fn(x352 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_3, op_minus) = (@arith_float.float_interval_mul(p_second), fn(x352 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x353 : @kernel.Thm) -> @kernel.Thm raise {
       ((x350 : @kernel.Thm, x351 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x350, x351))(x352, x353)
     }
@@ -1054,7 +1054,7 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
   let dd_ths_1 = @lib.map2(fn(x354 : @list.List[@kernel.Thm], x355 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x354
     let di1 = x355
-    @misc_functions.my_map2(fn(x356 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x356 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x356
       fn(x357 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x357
@@ -1079,12 +1079,12 @@ pub fn eval_m_taylor_inv2(x329 : Int64, x330 : Int64, x331 : Int64, x332 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x367 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x366 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x366 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x366)
     })(x367))
   }, df_ths)
   let dds = @lib.map((x370 : @list.List[@kernel.Thm]) => @lib.map(fn(x369 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x368 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x368 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x368)
     })(x369))
   }, x370), dd_ths_1)
@@ -1117,7 +1117,7 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   let p_second = x390
   let taylor1_th = x391
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x392 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x392 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x392)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1132,13 +1132,13 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x395 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x395 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x395)
   })(f1_bound))
   let cond_th = @more_float.check_interval_pos(f_bounds_tm)
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @arith_float.float_interval_sqrt_v1(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x396 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x396 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x396)
   })(bounds_th))
   let t397 = @arith_float.float_interval_mul(p_lin)
@@ -1173,7 +1173,7 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   let t409 = op_star_2(@more_float.two_interval())(f1_bound)
   let t410 = neg(inv_1(op_star_2(two_sqrt_f)(t409)))
   let (d1_th0, d2_th0) = (inv_1(two_sqrt_f), t410)
-  let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x413 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x413 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x414 : @kernel.Thm) -> @kernel.Thm raise {
       ((x411 : @kernel.Thm, x412 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x411, x412))(x413, x414)
     }
@@ -1181,7 +1181,7 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
   let dd_ths_1 = @lib.map2(fn(x415 : @list.List[@kernel.Thm], x416 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x415
     let di1 = x416
-    @misc_functions.my_map2(fn(x417 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x417 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x417
       fn(x418 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x418
@@ -1206,12 +1206,12 @@ pub fn eval_m_taylor_sqrt2(x388 : Int64, x389 : Int64, x390 : Int64, x391 : @ker
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x428 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x427 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x427 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x427)
     })(x428))
   }, df_ths)
   let dds = @lib.map((x431 : @list.List[@kernel.Thm]) => @lib.map(fn(x430 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x429 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x429 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x429)
     })(x430))
   }, x431), dd_ths_1)
@@ -1244,7 +1244,7 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
   let p_second = x451
   let taylor1_th = x452
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x453 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x453 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x453)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1259,12 +1259,12 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x456 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x456 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x456)
   })(f1_bound))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @exp_eval.float_interval_exp(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x457 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x457 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x457)
   })(bounds_th))
   let exp : (@kernel.Thm) -> @kernel.Thm raise = (x458 : @kernel.Thm) => @exp_eval.float_interval_exp(p_lin, x458)
@@ -1294,7 +1294,7 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
   let exp_1 : (@kernel.Thm) -> @kernel.Thm raise = (x467 : @kernel.Thm) => @exp_eval.float_interval_exp(p_second, x467)
   let exp_f = exp_1(f1_bound)
   let (d1_th0, d2_th0) = (exp_f, exp_f)
-  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x470 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x470 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x471 : @kernel.Thm) -> @kernel.Thm raise {
       ((x468 : @kernel.Thm, x469 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x468, x469))(x470, x471)
     }
@@ -1302,7 +1302,7 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
   let dd_ths_1 = @lib.map2(fn(x472 : @list.List[@kernel.Thm], x473 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x472
     let di1 = x473
-    @misc_functions.my_map2(fn(x474 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x474 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x474
       fn(x475 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x475
@@ -1327,12 +1327,12 @@ pub fn eval_m_taylor_exp2(x449 : Int64, x450 : Int64, x451 : Int64, x452 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x485 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x484 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x484 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x484)
     })(x485))
   }, df_ths)
   let dds = @lib.map((x488 : @list.List[@kernel.Thm]) => @lib.map(fn(x487 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x486 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x486 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x486)
     })(x487))
   }, x488), dd_ths_1)
@@ -1363,7 +1363,7 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
   let p_second = x506
   let taylor1_th = x507
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x508 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x508 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x508)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1378,13 +1378,13 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x511 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x511 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x511)
   })(f1_bound))
   let cond_th = @more_float.check_interval_pos(f_bounds_tm)
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @log_eval.float_interval_log(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x512 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x512 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x512)
   })(bounds_th))
   let inv : (@kernel.Thm) -> @kernel.Thm raise = @more_float.float_interval_inv(p_lin)
@@ -1414,7 +1414,7 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
   let (neg, pow2, inv_1) = (@arith_float.float_interval_neg_v1, (x521 : @kernel.Thm) => @float_pow.float_interval_pow(p_second, 2L, x521), @more_float.float_interval_inv(p_second))
   let inv_f = inv_1(f1_bound)
   let (d1_th0, d2_th0) = (inv_f, neg(pow2(inv_f)))
-  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x524 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x524 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x525 : @kernel.Thm) -> @kernel.Thm raise {
       ((x522 : @kernel.Thm, x523 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x522, x523))(x524, x525)
     }
@@ -1422,7 +1422,7 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
   let dd_ths_1 = @lib.map2(fn(x526 : @list.List[@kernel.Thm], x527 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x526
     let di1 = x527
-    @misc_functions.my_map2(fn(x528 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x528 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x528
       fn(x529 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x529
@@ -1447,12 +1447,12 @@ pub fn eval_m_taylor_log2(x504 : Int64, x505 : Int64, x506 : Int64, x507 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x539 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x538 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x538 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x538)
     })(x539))
   }, df_ths)
   let dds = @lib.map((x542 : @list.List[@kernel.Thm]) => @lib.map(fn(x541 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x540 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x540 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x540)
     })(x541))
   }, x542), dd_ths_1)
@@ -1485,7 +1485,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
   let p_second = x562
   let taylor1_th = x563
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x564 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x564 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x564)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1500,16 +1500,16 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x567 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x567 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x567)
   })(f1_bound))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @atn_eval.float_interval_atn(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x568 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x568 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x568)
   })(bounds_th))
   let t573 = @arith_float.float_interval_mul(p_lin)
-  let (inv, op_plus, op_star) = (@more_float.float_interval_inv(p_lin), fn(x571 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (inv, op_plus, op_star) = (@more_float.float_interval_inv(p_lin), fn(x571 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x572 : @kernel.Thm) -> @kernel.Thm raise {
       ((x569 : @kernel.Thm, x570 : @kernel.Thm) => @arith_float.float_interval_add(p_lin, x569, x570))(x571, x572)
     }
@@ -1539,7 +1539,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
     undisch(th0)
   }, @lib.range(1L, n))
   let t588 = @arith_float.float_interval_mul(p_second)
-  let (_, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x585 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (_, inv_1, op_plus_1, op_star_2, pow2) = (@arith_float.float_interval_neg_v1, @more_float.float_interval_inv(p_second), fn(x585 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x586 : @kernel.Thm) -> @kernel.Thm raise {
       ((x583 : @kernel.Thm, x584 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x583, x584))(x585, x586)
     }
@@ -1548,7 +1548,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
   let inv_one_ff = inv_1(op_plus_1(@more_float.one_interval())(t589))
   let t590 = pow2(inv_one_ff)
   let (d1_th0, d2_th0) = (inv_one_ff, op_star_2(op_star_2(@more_float.neg_two_interval())(f1_bound))(t590))
-  let (op_star_3, op_plus_2) = (@arith_float.float_interval_mul(p_second), fn(x593 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_3, op_plus_2) = (@arith_float.float_interval_mul(p_second), fn(x593 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x594 : @kernel.Thm) -> @kernel.Thm raise {
       ((x591 : @kernel.Thm, x592 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x591, x592))(x593, x594)
     }
@@ -1556,7 +1556,7 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
   let dd_ths_1 = @lib.map2(fn(x595 : @list.List[@kernel.Thm], x596 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x595
     let di1 = x596
-    @misc_functions.my_map2(fn(x597 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x597 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x597
       fn(x598 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x598
@@ -1581,12 +1581,12 @@ pub fn eval_m_taylor_atn2(x560 : Int64, x561 : Int64, x562 : Int64, x563 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x608 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x607 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x607 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x607)
     })(x608))
   }, df_ths)
   let dds = @lib.map((x611 : @list.List[@kernel.Thm]) => @lib.map(fn(x610 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x609 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x609 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x609)
     })(x610))
   }, x611), dd_ths_1)
@@ -1617,7 +1617,7 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
   let p_second = x629
   let taylor1_th = x630
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x631 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x631 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x631)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1632,12 +1632,12 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x634 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x634 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x634)
   })(f1_bound))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @cos_eval.float_interval_cos(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x635 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x635 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x635)
   })(bounds_th))
   let (sin, neg) = ((x636 : @kernel.Thm) => @sin_eval.float_interval_sin(p_lin, x636), @arith_float.float_interval_neg_v1)
@@ -1667,7 +1667,7 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
   let (cos, sin_1) = ((x645 : @kernel.Thm) => @cos_eval.float_interval_cos(p_second, x645), (x646 : @kernel.Thm) => @sin_eval.float_interval_sin(p_second, x646))
   let t647 = cos(f1_bound)
   let (d1_th0, d2_th0) = (sin_1(f1_bound), t647)
-  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x650 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x650 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x651 : @kernel.Thm) -> @kernel.Thm raise {
       ((x648 : @kernel.Thm, x649 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x648, x649))(x650, x651)
     }
@@ -1676,7 +1676,7 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
   let dd_ths_1 = @lib.map2(fn(x652 : @list.List[@kernel.Thm], x653 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x652
     let di1 = x653
-    @misc_functions.my_map2(fn(x654 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x654 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x654
       fn(x655 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x655
@@ -1701,12 +1701,12 @@ pub fn eval_m_taylor_cos2(x627 : Int64, x628 : Int64, x629 : Int64, x630 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x665 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x664 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x664 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x664)
     })(x665))
   }, df_ths)
   let dds = @lib.map((x668 : @list.List[@kernel.Thm]) => @lib.map(fn(x667 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x666 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x666 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x666)
     })(x667))
   }, x668), dd_ths_1)
@@ -1737,7 +1737,7 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
   let p_second = x686
   let taylor1_th = x687
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x688 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x688 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x688)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1752,12 +1752,12 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x691 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x691 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x691)
   })(f1_bound))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @sin_eval.float_interval_sin(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x692 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x692 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x692)
   })(bounds_th))
   let cos : (@kernel.Thm) -> @kernel.Thm raise = (x693 : @kernel.Thm) => @cos_eval.float_interval_cos(p_lin, x693)
@@ -1788,7 +1788,7 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
   let neg : (@kernel.Thm) -> @kernel.Thm raise = @arith_float.float_interval_neg_v1
   let t704 = neg(sin(f1_bound))
   let (d1_th0, d2_th0) = (cos_1(f1_bound), t704)
-  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x707 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x707 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x708 : @kernel.Thm) -> @kernel.Thm raise {
       ((x705 : @kernel.Thm, x706 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x705, x706))(x707, x708)
     }
@@ -1796,7 +1796,7 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
   let dd_ths_1 = @lib.map2(fn(x709 : @list.List[@kernel.Thm], x710 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x709
     let di1 = x710
-    @misc_functions.my_map2(fn(x711 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x711 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x711
       fn(x712 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x712
@@ -1821,12 +1821,12 @@ pub fn eval_m_taylor_sin2(x684 : Int64, x685 : Int64, x686 : Int64, x687 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x722 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x721 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x721 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x721)
     })(x722))
   }, df_ths)
   let dds = @lib.map((x725 : @list.List[@kernel.Thm]) => @lib.map(fn(x724 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x723 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x723 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x723)
     })(x724))
   }, x725), dd_ths_1)
@@ -1857,7 +1857,7 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
   let p_second = x743
   let taylor1_th = x744
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x745 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x745 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x745)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -1872,17 +1872,17 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x748 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x748 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x748)
   })(f1_bound))
   let cond_th = @bool.eqt_elim(@more_float.check_interval_iabs(f_bounds_tm, @more_float.one_float()))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @asn_acs_eval.float_interval_asn(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x749 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x749 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x749)
   })(bounds_th))
   let (inv, sqrt) = (@more_float.float_interval_inv(p_lin), (x750 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_lin, x750))
-  let (op_star, op_minus) = (@arith_float.float_interval_mul(p_lin), fn(x753 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star, op_minus) = (@arith_float.float_interval_mul(p_lin), fn(x753 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x754 : @kernel.Thm) -> @kernel.Thm raise {
       ((x751 : @kernel.Thm, x752 : @kernel.Thm) => @arith_float.float_interval_sub(p_lin, x751, x752))(x753, x754)
     }
@@ -1912,11 +1912,11 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
     undisch(th0)
   }, @lib.range(1L, n))
   let (sqrt_1, inv_1) = ((x764 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x764), @more_float.float_interval_inv(p_second))
-  let (op_minus_1, op_star_2, op_slash, pow3) = (fn(x767 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_minus_1, op_star_2, op_slash, pow3) = (fn(x767 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x768 : @kernel.Thm) -> @kernel.Thm raise {
       ((x765 : @kernel.Thm, x766 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x765, x766))(x767, x768)
     }
-  }, @arith_float.float_interval_mul(p_second), fn(x771 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  }, @arith_float.float_interval_mul(p_second), fn(x771 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x772 : @kernel.Thm) -> @kernel.Thm raise {
       ((x769 : @kernel.Thm, x770 : @kernel.Thm) => @arith_float.float_interval_div(p_second, x769, x770))(x771, x772)
     }
@@ -1926,7 +1926,7 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
   let t775 = sqrt_1(pow3(ff_1))
   let t776 = op_slash(f1_bound)(t775)
   let (d1_th0, d2_th0) = (inv_1(sqrt_1(ff_1)), t776)
-  let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x779 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_3, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x779 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x780 : @kernel.Thm) -> @kernel.Thm raise {
       ((x777 : @kernel.Thm, x778 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x777, x778))(x779, x780)
     }
@@ -1934,7 +1934,7 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
   let dd_ths_1 = @lib.map2(fn(x781 : @list.List[@kernel.Thm], x782 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x781
     let di1 = x782
-    @misc_functions.my_map2(fn(x783 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x783 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x783
       fn(x784 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x784
@@ -1959,12 +1959,12 @@ pub fn eval_m_taylor_asn2(x741 : Int64, x742 : Int64, x743 : Int64, x744 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x794 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x793 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x793 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x793)
     })(x794))
   }, df_ths)
   let dds = @lib.map((x797 : @list.List[@kernel.Thm]) => @lib.map(fn(x796 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x795 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x795 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x795)
     })(x796))
   }, x797), dd_ths_1)
@@ -1997,7 +1997,7 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
   let p_second = x817
   let taylor1_th = x818
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x819 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x819 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x819)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -2012,17 +2012,17 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x822 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x822 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x822)
   })(f1_bound))
   let cond_th = @bool.eqt_elim(@more_float.check_interval_iabs(f_bounds_tm, @more_float.one_float()))
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @asn_acs_eval.float_interval_acs(p_lin, bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x823 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x823 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x823)
   })(bounds_th))
   let (inv, sqrt, neg) = (@more_float.float_interval_inv(p_lin), (x824 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_lin, x824), @arith_float.float_interval_neg_v1)
-  let (op_star, op_minus) = (@arith_float.float_interval_mul(p_lin), fn(x827 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star, op_minus) = (@arith_float.float_interval_mul(p_lin), fn(x827 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x828 : @kernel.Thm) -> @kernel.Thm raise {
       ((x825 : @kernel.Thm, x826 : @kernel.Thm) => @arith_float.float_interval_sub(p_lin, x825, x826))(x827, x828)
     }
@@ -2052,11 +2052,11 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
     undisch(th0)
   }, @lib.range(1L, n))
   let (neg_1, sqrt_1, inv_1) = (@arith_float.float_interval_neg_v1, (x838 : @kernel.Thm) => @arith_float.float_interval_sqrt_v1(p_second, x838), @more_float.float_interval_inv(p_second))
-  let (op_minus_1, op_star_2, op_slash, pow3) = (fn(x841 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_minus_1, op_star_2, op_slash, pow3) = (fn(x841 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x842 : @kernel.Thm) -> @kernel.Thm raise {
       ((x839 : @kernel.Thm, x840 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x839, x840))(x841, x842)
     }
-  }, @arith_float.float_interval_mul(p_second), fn(x845 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  }, @arith_float.float_interval_mul(p_second), fn(x845 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x846 : @kernel.Thm) -> @kernel.Thm raise {
       ((x843 : @kernel.Thm, x844 : @kernel.Thm) => @arith_float.float_interval_div(p_second, x843, x844))(x845, x846)
     }
@@ -2066,7 +2066,7 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
   let t849 = sqrt_1(pow3(ff_1))
   let t850 = neg_1(op_slash(f1_bound)(t849))
   let (d1_th0, d2_th0) = (inv_1(sqrt_1(ff_1)), t850)
-  let (op_star_3, op_minus_2) = (@arith_float.float_interval_mul(p_second), fn(x853 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_3, op_minus_2) = (@arith_float.float_interval_mul(p_second), fn(x853 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x854 : @kernel.Thm) -> @kernel.Thm raise {
       ((x851 : @kernel.Thm, x852 : @kernel.Thm) => @arith_float.float_interval_sub(p_second, x851, x852))(x853, x854)
     }
@@ -2074,7 +2074,7 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
   let dd_ths_1 = @lib.map2(fn(x855 : @list.List[@kernel.Thm], x856 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x855
     let di1 = x856
-    @misc_functions.my_map2(fn(x857 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x857 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x857
       fn(x858 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x858
@@ -2099,12 +2099,12 @@ pub fn eval_m_taylor_acs2(x815 : Int64, x816 : Int64, x817 : Int64, x818 : @kern
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x868 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x867 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x867 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x867)
     })(x868))
   }, df_ths)
   let dds = @lib.map((x871 : @list.List[@kernel.Thm]) => @lib.map(fn(x870 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x869 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x869 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x869)
     })(x870))
   }, x871), dd_ths_1)
@@ -2137,7 +2137,7 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
   let p_second = x891
   let taylor1_th = x892
   let (domain_th, diff2_f1_th, lin1_th, second1_th) = @m_taylor.dest_m_taylor_thms(n)(taylor1_th)
-  let f1_tm = @kernel.rand((fn(x893 : @kernel.Thm) -> @kernel.Term raise {
+  let f1_tm = @kernel.rand((fn(x893 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x893)
   })(diff2_f1_th))
   let (domain_tm, y_tm, w_tm) = @m_taylor.dest_m_cell_domain(@kernel.concl(domain_th))
@@ -2152,13 +2152,13 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
   }
   let f1_bound0 = @m_taylor.eval_m_taylor_bound(n)(p_second)(taylor1_th)
   let f1_bound = undisch(f1_bound0)
-  let f_bounds_tm = @kernel.rand((fn(x896 : @kernel.Thm) -> @kernel.Term raise {
+  let f_bounds_tm = @kernel.rand((fn(x896 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x896)
   })(f1_bound))
   let cond_th = @more_float.check_interval_gt(@m_taylor_arith.neg_one_float())(f_bounds_tm)
   let (_, bounds1_th, df1_th) = @m_taylor_arith.m_lin_approx_components(n, lin1_th)
   let bounds_th = @matan_eval.float_interval_matan(p_lin)(bounds1_th)
-  let bounds_tm = @kernel.rand((fn(x897 : @kernel.Thm) -> @kernel.Term raise {
+  let bounds_tm = @kernel.rand((fn(x897 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x897)
   })(bounds_th))
   let u_bounds = @matan_eval.float_interval_dmatan(p_lin)(bounds1_th)
@@ -2186,7 +2186,7 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
   }, @lib.range(1L, n))
   let t906 = @matan_eval.float_interval_ddmatan(p_second, f1_bound)
   let (d1_th0, d2_th0) = (@matan_eval.float_interval_dmatan(p_second)(f1_bound), t906)
-  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x909 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let (op_star_1, op_plus) = (@arith_float.float_interval_mul(p_second), fn(x909 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x910 : @kernel.Thm) -> @kernel.Thm raise {
       ((x907 : @kernel.Thm, x908 : @kernel.Thm) => @arith_float.float_interval_add(p_second, x907, x908))(x909, x910)
     }
@@ -2194,7 +2194,7 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
   let dd_ths_1 = @lib.map2(fn(x911 : @list.List[@kernel.Thm], x912 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
     let dd_list = x911
     let di1 = x912
-    @misc_functions.my_map2(fn(x913 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    @misc_functions.my_map2(fn(x913 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let dd = x913
       fn(x914 : @kernel.Thm) -> @kernel.Thm raise {
         let dj1 = x914
@@ -2219,12 +2219,12 @@ pub fn eval_m_taylor_matan2(x889 : Int64, x890 : Int64, x891 : Int64, x892 : @ke
     }, @lib.range(1L, i_3))
   }, @lib.range(1L, n))
   let dfs = @lib.map(fn(x924 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x923 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x923 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x923)
     })(x924))
   }, df_ths)
   let dds = @lib.map((x927 : @list.List[@kernel.Thm]) => @lib.map(fn(x926 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x925 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x925 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x925)
     })(x926))
   }, x927), dd_ths_1)

@@ -396,7 +396,7 @@ pub fn interpmat_tm() -> @kernel.Term {
 
 ///|
 /// dest_interpmat
-fn step_17() -> Unit raise {
+fn step_17() -> Unit {
   let imat_tm = interpmat_tm()
   dest_interpmat_c.set(fn(x25 : @kernel.Term) -> (@kernel.Term, @kernel.Term, @kernel.Term) raise {
     let tm = x25
@@ -509,7 +509,7 @@ pub fn dest_all2(x35 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Te
 
 ///|
 /// `is_interval`
-pub fn is_interval(x36 : @kernel.Term) -> Bool raise {
+pub fn is_interval(x36 : @kernel.Term) -> Bool {
   let set = x36
   try {
     let (_, bod) = @kernel.dest_abs(set)
@@ -526,7 +526,7 @@ pub fn is_interval(x36 : @kernel.Term) -> Bool raise {
 
 ///|
 /// `is_point`
-pub fn is_point(x40 : @kernel.Term) -> Bool raise {
+pub fn is_point(x40 : @kernel.Term) -> Bool {
   let set = x40
   try {
     let (_, bod) = @kernel.dest_abs(set)
@@ -560,10 +560,10 @@ pub fn reset_vars(x : Unit) -> Unit raise {
 
 ///|
 /// new_var, reset_vars
-fn step_20() -> Unit raise {
+fn step_20() -> Unit {
   let id = Ref::{ val: 0L }
   let pre = "x_"
-  let new_var : (@kernel.HolType) -> @kernel.Term raise = fn(x41 : @kernel.HolType) -> @kernel.Term raise {
+  let new_var : (@kernel.HolType) -> @kernel.Term raise = fn(x41 : @kernel.HolType) -> @kernel.Term {
     let ty = x41
     {
       id.val = (id.val + 1L)
@@ -571,7 +571,7 @@ fn step_20() -> Unit raise {
     }
     @kernel.mk_var((pre + Int64::to_string(id.val)), ty)
   }
-  let reset_vars : (Unit) -> Unit raise = fn(x42 : Unit) -> Unit raise {
+  let reset_vars : (Unit) -> Unit raise = fn(x42 : Unit) -> Unit {
     let _ = x42
     {
       id.val = 0L

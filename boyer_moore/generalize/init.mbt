@@ -12,12 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @counterexample.load()
   @theory.begin_theory("Boyer_Moore/generalize")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Boyer_Moore/generalize.ml failed: " + e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -30,11 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Boyer_Moore/generalize")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Boyer_Moore/generalize.ml failed: " + e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

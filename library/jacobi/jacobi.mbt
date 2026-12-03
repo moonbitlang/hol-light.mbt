@@ -262,7 +262,7 @@ fn step_6() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s36 = @tactics.mp_tac(x35)
       fn(
         x37 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -371,7 +371,7 @@ fn step_7() -> Unit raise {
   let t45 = @simp.gen_rewrite_tac(
     fn(
       x42 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s43 = @equal.land_conv(x42)
       fn(x44 : @kernel.Term) -> @kernel.Thm raise { s43(x44) }
     },
@@ -439,7 +439,7 @@ fn step_8() -> Unit raise {
                 @simp.gen_rewrite_tac(
                   fn(
                     x66 : (@kernel.Term) -> @kernel.Thm raise,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                     let s67 = @equal.land_conv(x66)
                     fn(x68 : @kernel.Term) -> @kernel.Thm raise { s67(x68) }
                   },
@@ -510,7 +510,7 @@ fn step_8() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s59 = @tactics.mp_tac(x58)
       fn(
         x60 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -578,7 +578,7 @@ fn step_8() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s54 = @tactics.mp_tac(x53)
       fn(
         x55 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -670,7 +670,7 @@ fn step_9() -> Unit raise {
   let t92 = @simp.gen_rewrite_tac(
     fn(
       x91 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x91
     },
     @list.List([@class.fun_eq_thm()]),
@@ -745,16 +745,16 @@ fn step_9() -> Unit raise {
   let t85 = @simp.gen_rewrite_tac(
     fn(
       x84 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x78 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s79 = @equal.land_conv(x78)
         fn(x80 : @kernel.Term) -> @kernel.Thm raise { s79(x80) }
       })(
         (fn(
           x81 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s82 = @equal.land_conv(x81)
           fn(x83 : @kernel.Term) -> @kernel.Thm raise { s82(x83) }
         })(x84),
@@ -862,7 +862,7 @@ fn step_11() -> Unit raise {
   let t109 = @simp.gen_rewrite_tac(
     fn(
       x106 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s107 = @equal.land_conv(x106)
       fn(x108 : @kernel.Term) -> @kernel.Thm raise { s107(x108) }
     },
@@ -1103,7 +1103,7 @@ fn step_15() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s164 = @tactics.subst1_tac(x163)
     fn(
       x165 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1231,7 +1231,7 @@ fn step_15() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s147 = @tactics.mp_tac(x146)
       fn(
         x148 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1300,7 +1300,7 @@ fn step_15() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s140 = @tactics.mp_tac(x139)
       fn(
         x141 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1440,7 +1440,7 @@ fn step_16() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     @tactics.all_tac
   })
   let t175 = @simp.asm_simp_tac(@list.List([jacobi_euler()]))
@@ -1504,7 +1504,7 @@ fn step_17() -> Unit raise {
   let t203 = @simp.gen_rewrite_tac(
     fn(
       x200 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s201 = @equal.land_conv(x200)
       fn(x202 : @kernel.Term) -> @kernel.Thm raise { s201(x202) }
     },
@@ -1531,7 +1531,7 @@ fn step_17() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s197 = @tactics.subst1_tac(x196)
       fn(
         x198 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1738,7 +1738,7 @@ fn step_18() -> Unit raise {
   let t240 = @simp.gen_rewrite_tac(
     fn(
       x237 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s238 = @equal.rand_conv(x237)
       fn(x239 : @kernel.Term) -> @kernel.Thm raise { s238(x239) }
     },
@@ -1852,7 +1852,7 @@ fn step_18() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s225 = @tactics.assume_tac(x224)
       fn(
         x226 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1900,7 +1900,7 @@ fn step_18() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     @tactics.all_tac
   })
   let t220 = @simp.rewrite_tac(
@@ -2462,7 +2462,7 @@ fn step_29() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s352 = @tactics.subst_all_tac(x351)
     fn(
       x353 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2662,7 +2662,7 @@ fn step_29() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s333 = @tactics.subst1_tac(x332)
       fn(
         x334 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2736,7 +2736,7 @@ fn step_29() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s324 = @tactics.subst1_tac(x323)
       fn(
         x325 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2805,7 +2805,7 @@ fn step_29() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s318 = @tactics.assume_tac(x317)
       fn(
         x319 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3042,7 +3042,7 @@ fn step_31() -> Unit raise {
     @simp.gen_rewrite_tac(
       fn(
         x503 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s504 = @equal.land_conv(x503)
         fn(x505 : @kernel.Term) -> @kernel.Thm raise { s504(x505) }
       },
@@ -3072,7 +3072,7 @@ fn step_31() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s495 = @tactics.undisch_tac(x494)
       fn(
         x496 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3145,7 +3145,7 @@ fn step_31() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s488 = @tactics.mp_tac(x487)
       fn(
         x489 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3227,7 +3227,7 @@ fn step_31() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s480 = @tactics.mp_tac(x479)
       fn(
         x481 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3320,7 +3320,7 @@ fn step_31() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s466 = @tactics.mp_tac(x465)
         fn(
           x467 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3349,7 +3349,7 @@ fn step_31() -> Unit raise {
         (fn(x471 : @kernel.Thm) -> @kernel.Thm raise {
           (fn(
             x468 : @kernel.Thm,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             fn(x469 : @kernel.Term) -> @kernel.Thm raise {
               @equal.ap_thm(x468, x469)
             }
@@ -3383,7 +3383,7 @@ fn step_31() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s461 = @tactics.mp_tac(x460)
       fn(
         x462 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3459,7 +3459,7 @@ fn step_31() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s454 = @tactics.mp_tac(x453)
       fn(
         x455 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3682,22 +3682,22 @@ fn step_31() -> Unit raise {
       @simp.gen_rewrite_tac(
         fn(
           x426 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           (fn(
             x422 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             (fn(
               x418 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               (fn(
                 x412 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 let s413 = @equal.rator_conv(x412)
                 fn(x414 : @kernel.Term) -> @kernel.Thm raise { s413(x414) }
               })(
                 (fn(
                   x415 : (@kernel.Term) -> @kernel.Thm raise,
-                ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                   let s416 = @equal.land_conv(x415)
                   fn(x417 : @kernel.Term) -> @kernel.Thm raise { s416(x417) }
                 })(x418),
@@ -3705,7 +3705,7 @@ fn step_31() -> Unit raise {
             })(
               (fn(
                 x419 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 let s420 = @equal.land_conv(x419)
                 fn(x421 : @kernel.Term) -> @kernel.Thm raise { s420(x421) }
               })(x422),
@@ -3713,7 +3713,7 @@ fn step_31() -> Unit raise {
           })(
             (fn(
               x423 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               let s424 = @equal.rand_conv(x423)
               fn(x425 : @kernel.Term) -> @kernel.Thm raise { s424(x425) }
             })(x426),
@@ -3811,7 +3811,7 @@ fn step_31() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s397 = @tactics.subst1_tac(x396)
     fn(
       x398 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3926,7 +3926,7 @@ fn step_31() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s382 = @tactics.assume_tac(x381)
       fn(
         x383 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3982,7 +3982,7 @@ fn step_31() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s374 = @tactics.mp_tac(x373)
     fn(
       x375 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4178,7 +4178,7 @@ fn step_32() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s522 = @tactics.subst1_tac(x521)
     fn(
       x523 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4307,7 +4307,7 @@ fn step_32() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s534 = @tactics.subst1_tac(x533)
       fn(
         x535 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4436,7 +4436,7 @@ fn step_32() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s582 = @tactics.subst1_tac(x581)
     fn(
       x583 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4531,7 +4531,7 @@ fn step_32() -> Unit raise {
   let t551 = @simp.gen_rewrite_rule(
     fn(
       x550 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x550
     },
     @list.List([@arith.not_even()]),
@@ -4577,7 +4577,7 @@ fn step_32() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s548 = @tactics.mp_tac(x547)
       fn(
         x549 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4860,7 +4860,7 @@ fn step_33() -> Unit raise {
               ),
               @list.List[@kernel.Thm],
             ) -> @kernel.Thm raise,
-          ) raise) raise {
+          ) raise) {
             let s640 = @tactics.mp_tac(x639)
             fn(
               x641 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4986,7 +4986,7 @@ fn step_33() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s620 = @tactics.subst1_tac(x619)
         fn(
           x621 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5055,7 +5055,7 @@ fn step_33() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s611 = @tactics.subst1_tac(x610)
     fn(
       x612 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5099,7 +5099,7 @@ fn step_33() -> Unit raise {
   let t604 = @simp.gen_rewrite_rule(
     fn(
       x603 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x603
     },
     @list.List([@arith.not_even()]),
@@ -5145,7 +5145,7 @@ fn step_33() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s601 = @tactics.mp_tac(x600)
       fn(
         x602 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5303,7 +5303,7 @@ fn step_34() -> Unit raise {
   let t664 = @simp.gen_rewrite_rule(
     fn(
       x663 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x663
     },
     @list.List([@arith.odd_exists()]),
@@ -5350,7 +5350,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s661 = @tactics.mp_tac(x660)
         fn(
           x662 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5508,7 +5508,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s780 = @tactics.mp_tac(x779)
         fn(
           x781 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5567,7 +5567,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s772 = @tactics.mp_tac(x771)
         fn(
           x773 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5626,7 +5626,7 @@ fn step_34() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s768 = @tactics.mp_tac(x767)
           fn(
             x769 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5688,7 +5688,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s759 = @tactics.exists_tac(x758)
       fn(
         x760 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5746,7 +5746,7 @@ fn step_34() -> Unit raise {
               ),
               @list.List[@kernel.Thm],
             ) -> @kernel.Thm raise,
-          ) raise) raise {
+          ) raise) {
             let s755 = @tactics.subst_all_tac(x754)
             fn(
               x756 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5831,7 +5831,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s747 = @tactics.subst1_tac(x746)
         fn(
           x748 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5877,7 +5877,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s750 = @tactics.mp_tac(x749)
         fn(
           x751 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5969,7 +5969,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s738 = @tactics.mp_tac(x737)
         fn(
           x739 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6099,7 +6099,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s726 = @tactics.mp_tac(x725)
       fn(
         x727 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6149,7 +6149,7 @@ fn step_34() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s723 = @simp.expand_tac(x722)
           fn(
             x724 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6191,16 +6191,16 @@ fn step_34() -> Unit raise {
   let t720 = @simp.gen_rewrite_tac(
     fn(
       x719 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x713 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s714 = @equal.land_conv(x713)
         fn(x715 : @kernel.Term) -> @kernel.Thm raise { s714(x715) }
       })(
         (fn(
           x716 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s717 = @equal.once_depth_conv(x716)
           fn(x718 : @kernel.Term) -> @kernel.Thm raise { s717(x718) }
         })(x719),
@@ -6245,7 +6245,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s708 = @tactics.mp_tac(x707)
       fn(
         x709 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6366,7 +6366,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s693 = @tactics.subst1_tac(x692)
     fn(
       x694 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6413,7 +6413,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s688 = @tactics.subst1_tac(x687)
       fn(
         x689 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6486,7 +6486,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s680 = @tactics.mp_tac(x679)
       fn(
         x681 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6600,7 +6600,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s800 = @tactics.subst1_tac(x799)
     fn(
       x801 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6690,7 +6690,7 @@ fn step_34() -> Unit raise {
   let t835 = @simp.gen_rewrite_rule(
     fn(
       x834 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x834
     },
     @list.List([@lists.pairwise()]),
@@ -6736,7 +6736,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s832 = @tactics.mp_tac(x831)
       fn(
         x833 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6804,7 +6804,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s827 = @tactics.subst1_tac(x826)
       fn(
         x828 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -6880,7 +6880,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s819 = @tactics.mp_tac(x818)
       fn(
         x820 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7036,7 +7036,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s982 = @tactics.subst_all_tac(x981)
         fn(
           x983 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7201,7 +7201,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s961 = @tactics.mp_tac(x960)
       fn(
         x962 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7279,7 +7279,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s952 = @tactics.mp_tac(x951)
       fn(
         x953 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7326,7 +7326,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let th_1 = x948
     @tactics.then_tac(@tactics.mp_tac(th_1), @int.arith_tac)
   })
@@ -7409,7 +7409,7 @@ fn step_34() -> Unit raise {
   let t937 = @simp.gen_rewrite_tac(
     fn(
       x934 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s935 = @equal.rand_conv(x934)
       fn(x936 : @kernel.Term) -> @kernel.Thm raise { s935(x936) }
     },
@@ -7442,7 +7442,7 @@ fn step_34() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s929 = @simp.expand_tac(x928)
           fn(
             x930 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7494,7 +7494,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s924 = @tactics.subst1_tac(x923)
     fn(
       x925 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7545,7 +7545,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s920 = @tactics.subst1_tac(x919)
       fn(
         x921 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7632,7 +7632,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s906 = @tactics.assume_tac(x905)
       fn(
         x907 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7701,7 +7701,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s900 = @tactics.assume_tac(x899)
       fn(
         x901 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7758,7 +7758,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s893 = @tactics.undisch_tac(x892)
       fn(
         x894 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -7814,7 +7814,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     @tactics.all_tac
   })
   let t880 = @simp.simp_tac(@list.List([]))
@@ -7948,7 +7948,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     @tactics.all_tac
   })
   let t860 = @simp.simp_tac(@list.List([]))
@@ -8073,7 +8073,7 @@ fn step_34() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let t = x848
       @tactics.spec_tac(t, t)
     },
@@ -8103,7 +8103,7 @@ fn step_34() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s843 = @tactics.mp_tac(x842)
     fn(
       x844 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -8384,7 +8384,7 @@ fn step_36() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s1000 = @tactics.assume_tac(x999)
       fn(
         x1001 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -8879,7 +8879,7 @@ fn step_47() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s1050 = @tactics.subst1_tac(x1049)
     fn(
       x1051 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -9366,7 +9366,7 @@ fn step_55() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s1113 = @tactics.mp_tac(x1112)
       fn(
         x1114 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -9419,7 +9419,7 @@ fn step_55() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s1106 = @tactics.mp_tac(x1105)
     fn(
       x1107 : (@list.List[(String, @kernel.Thm)], @kernel.Term),

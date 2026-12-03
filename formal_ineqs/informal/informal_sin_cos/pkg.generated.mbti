@@ -60,7 +60,7 @@ pub fn reduction_neg(Int64, Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint
 
 pub fn reduction_pos(Int64, Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
-pub fn[TA, TB] reduction_zero(TA, TB) -> (TA, TB) raise
+pub fn[TA, TB] reduction_zero(TA, TB) -> (TA, TB)
 
 pub fn sin_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 

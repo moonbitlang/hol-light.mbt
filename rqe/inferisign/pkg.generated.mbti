@@ -12,7 +12,7 @@ pub fn get_mp(@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm
 
 pub fn inferisign(@list.List[@kernel.Term], @kernel.Thm, @kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise
 
-pub fn inferisign_v1(@list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise) raise
+pub fn inferisign_v1(@list.List[@kernel.Term]) -> (@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise
 
 pub fn load() -> Unit
 

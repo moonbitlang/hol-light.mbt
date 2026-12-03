@@ -2,7 +2,7 @@
 
 ///|
 /// `substringContains`
-pub fn substringcontains(x1 : String, x2 : String) -> Bool raise {
+pub fn substringcontains(x1 : String, x2 : String) -> Bool {
   x2.contains(x1)
 }
 
@@ -41,7 +41,7 @@ pub fn parsesat(x3 : (String, String), x4 : String) -> @list.List[Int64] raise {
 
 ///|
 /// sat_command
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   sat_command_c.set(Ref::{ val: "undef" })
 }
 
@@ -56,7 +56,7 @@ pub fn sat_command() -> Ref[String] {
 
 ///|
 /// satdir
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   satdir_c.set("")
 }
 
@@ -113,10 +113,10 @@ pub fn invokesat(x7 : @sat_solvers.SatSolver, x8 : String?, x9 : @kernel.Term, x
       } else {
         let model1 = parsesat((start_string, end_string), sat_res)
         let model2 = if only_true {
-          model1.concat(@lib.map(fn(x11 : Int64) -> Int64 raise {
+          model1.concat(@lib.map(fn(x11 : Int64) -> Int64 {
             let n_1 = x11
             (0L - n_1)
-          }, @lib.subtract(@lib.map(fn(x12 : (@kernel.Term, Int64)) -> Int64 raise {
+          }, @lib.subtract(@lib.map(fn(x12 : (@kernel.Term, Int64)) -> Int64 {
             x12.1
           }, @dimacs_tools.showsatvarmap(()).1), model1)))
         } else {

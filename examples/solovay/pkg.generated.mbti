@@ -29,7 +29,7 @@ pub fn forall_length_clauses() -> @kernel.Thm
 
 pub fn gram_schmidt_lemma() -> @kernel.Thm
 
-pub fn is_vector_ty(@kernel.HolType) -> Bool raise
+pub fn is_vector_ty(@kernel.HolType) -> Bool
 
 pub fn itlist2_0_lemma() -> @kernel.Thm
 

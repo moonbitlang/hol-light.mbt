@@ -12,7 +12,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn report0(String) -> Unit raise
+pub fn report0(String) -> Unit
 
 // Errors
 

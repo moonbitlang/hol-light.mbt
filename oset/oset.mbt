@@ -69,7 +69,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for T[TA] with fn ohash_visit(self, h) {
 
 ///|
 /// `height`
-fn[TA] height(x1 : T[TA]) -> Int64 raise {
+fn[TA] height(x1 : T[TA]) -> Int64 {
   match x1 {
     T::Empty => 0L
     T::Node(_, _, _, h) => h
@@ -78,7 +78,7 @@ fn[TA] height(x1 : T[TA]) -> Int64 raise {
 
 ///|
 /// `create`
-fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] raise {
+fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] {
   let l = x2
   let v = x3
   let r = x4
@@ -202,7 +202,7 @@ pub fn[TA] add(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton(x15 : TA) -> T[TA] raise {
+pub fn[TA] singleton(x15 : TA) -> T[TA] {
   let x = x15
   T::Node(T::Empty, x, T::Empty, 1L)
 }
@@ -361,7 +361,7 @@ pub fn[TA] empty() -> T[TA] {
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty(x37 : T[TA]) -> Bool raise {
+pub fn[TA] is_empty(x37 : T[TA]) -> Bool {
   match x37 {
     T::Empty => true
     _ => false
@@ -497,7 +497,7 @@ fn[TA, TB] split_bis(
   let x = x55
   match x56 {
     T::Empty =>
-      SplitBis::Split_absent(T::Empty, fn(x57 : Unit) -> T[TA] raise {
+      SplitBis::Split_absent(T::Empty, fn(x57 : Unit) -> T[TA] {
         let _ = x57
         T::Empty
       })

@@ -2,7 +2,7 @@
 
 ///|
 /// TL_FIX
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   tl_fix_c.set(100L)
 }
 
@@ -62,7 +62,7 @@ pub fn unless() -> @kernel.Thm {
 
 ///|
 /// Unity/mk_unless.ml:54
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   @printer.parse_as_infix("UNLESS", (tl_fix(), "right"))
 }
 

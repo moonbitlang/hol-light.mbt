@@ -388,7 +388,7 @@ pub impl @lib.OHash for CertificateStats with fn ohash_visit(self, h) {
 
 ///|
 /// dummy_stats
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   dummy_stats_c.set(CertificateStats::{ pass: 0L, pass_raw: 0L, pass_mono: 0L, mono: 0L, glue: 0L, glue_convex: 0L })
 }
 
@@ -472,7 +472,7 @@ pub fn result_stats(x5 : ResultTree) -> CertificateStats raise {
 
 ///|
 /// `report_stats`
-pub fn report_stats(x12 : CertificateStats) -> Unit raise {
+pub fn report_stats(x12 : CertificateStats) -> Unit {
   let stats = x12
   let t13 = stats.pass_mono
   let t14 = stats.glue_convex
@@ -519,7 +519,7 @@ pub fn result_p_stats(x18 : Bool, x19 : PResultTree) -> Unit raise {
     }
   }
   let _ = count(p_result)
-  let s_1 = @lib.hashtbl_fold(fn(x22 : Int64, x23 : Int64, x24 : String) -> String raise {
+  let s_1 = @lib.hashtbl_fold(fn(x22 : Int64, x23 : Int64, x24 : String) -> String {
     let p_1 = x22
     let c_1 = x23
     let s = x24
@@ -530,13 +530,13 @@ pub fn result_p_stats(x18 : Bool, x19 : PResultTree) -> Unit raise {
 
 ///|
 /// `domain_str`
-pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String raise {
+pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String {
   let x = x25
   let z = x26
-  let s1 = @lib.map(fn(x27 : Double) -> String raise {
+  let s1 = @lib.map(fn(x27 : Double) -> String {
     @lib.string_of_float(x27)
   }, x)
-  let s2 = @lib.map(fn(x28 : Double) -> String raise {
+  let s2 = @lib.map(fn(x28 : Double) -> String {
     @lib.string_of_float(x28)
   }, z)
   let t29 = @lib.string_concat("; ", s2)
@@ -545,9 +545,9 @@ pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String 
 
 ///|
 /// `path_str`
-pub fn path_str(x30 : @list.List[(String, Int64)]) -> String raise {
+pub fn path_str(x30 : @list.List[(String, Int64)]) -> String {
   let p = x30
-  @lib.string_concat(",", @lib.map(fn(x31 : (String, Int64)) -> String raise {
+  @lib.string_concat(",", @lib.map(fn(x31 : (String, Int64)) -> String {
     let (s, j) = x31
     (((s + "(") + Int64::to_string(j)) + ")")
   }, p))
@@ -560,7 +560,7 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
   let r = x33
   let acc = x34
   let dummy_tree = ResultTree::Result_false((@list.List([]), @list.List([])))
-  let is_ref : (ResultTree) -> Bool raise = fn(x35 : ResultTree) -> Bool raise {
+  let is_ref : (ResultTree) -> Bool raise = fn(x35 : ResultTree) -> Bool {
     let r_1 = x35
     match r_1 {
       ResultTree::Result_pass_ref(_) => true
@@ -573,7 +573,7 @@ pub fn get_results0(x32 : @list.List[(String, Int64)], x33 : ResultTree, x34 : @
     let acc_1 = x38
     match r_2 {
       ResultTree::Result_mono(mono, r1) => {
-        let get_m : (MonoStatus) -> (String, Int64) raise = fn(x39 : MonoStatus) -> (String, Int64) raise {
+        let get_m : (MonoStatus) -> (String, Int64) raise = fn(x39 : MonoStatus) -> (String, Int64) {
           let m = x39
           let t40 = m.variable
           (if m.decr_flag {
@@ -645,10 +645,10 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
   let domain_hash = @lib.hashtbl_create(1000)
   let (find_hash, mem_hash, add_hash) = (fn(x49 : String) -> (@list.List[Double], @list.List[Double]) raise {
     @lib.hashtbl_find(domain_hash, x49)
-  }, fn(x50 : String) -> Bool raise {
+  }, fn(x50 : String) -> Bool {
     @lib.hashtbl_mem(domain_hash, x50)
-  }, fn(x51 : String) -> (((@list.List[Double], @list.List[Double])) -> Unit raise) raise {
-    fn(x52 : (@list.List[Double], @list.List[Double])) -> Unit raise {
+  }, fn(x51 : String) -> (((@list.List[Double], @list.List[Double])) -> Unit raise) {
+    fn(x52 : (@list.List[Double], @list.List[Double])) -> Unit {
       @lib.hashtbl_add(domain_hash, x51, x52)
     }
   })
@@ -668,18 +668,18 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
           } else {
             let j_1 = (j - 1L)
             let domain_p = if ((s == "l") || (s == "r")) {
-              let (op_plus_plus, op_slash) = (fn(x58 : Double) -> ((Double) -> Double raise) raise {
-                fn(x59 : Double) -> Double raise {
+              let (op_plus_plus, op_slash) = (fn(x58 : Double) -> ((Double) -> Double raise) {
+                fn(x59 : Double) -> Double {
                   (x58 + x59)
                 }
-              }, fn(x60 : Double) -> ((Double) -> Double raise) raise {
-                fn(x61 : Double) -> Double raise {
+              }, fn(x60 : Double) -> ((Double) -> Double raise) {
+                fn(x61 : Double) -> Double {
                   (x60 / x61)
                 }
               })
               let t62 = @lib.list_nth(z_1, @lib.int64_to_int(j_1))
               let yj = op_slash(op_plus_plus(@lib.list_nth(x_1, @lib.int64_to_int(j_1)))(t62))(2.0)
-              let delta : (Bool) -> ((@list.List[Double]) -> @list.List[Double] raise) raise = fn(x63 : Bool) -> ((@list.List[Double]) -> @list.List[Double] raise) raise {
+              let delta : (Bool) -> ((@list.List[Double]) -> @list.List[Double] raise) raise = fn(x63 : Bool) -> ((@list.List[Double]) -> @list.List[Double] raise) {
                 let b = x63
                 fn(x64 : @list.List[Double]) -> @list.List[Double] raise {
                   let v = x64
@@ -729,16 +729,16 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
     }
     rec_domain((x, z), path, "")
   }
-  let transform_pass_mono : (@list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise) raise) raise = fn(x77 : @list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise) raise) raise {
+  let transform_pass_mono : (@list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise) raise) raise = fn(x77 : @list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise) raise) {
     let x_3 = x77
-    fn(x78 : @list.List[Double]) -> ((@list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise) raise {
+    fn(x78 : @list.List[Double]) -> ((@list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise) {
       let z_3 = x78
-      fn(x79 : @list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) raise {
+      fn(x79 : @list.List[(@list.List[Double], @list.List[Double])]) -> ((ResultTree) -> ResultTree raise) {
         let domains = x79
         fn(x80 : ResultTree) -> ResultTree raise {
           let r_1 = x80
           let domains_i = @lib.zip(domains, @lib.range(1L, Int::to_int64(@lib.length(domains))))
-          let find_domain : (@list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise) raise = fn(x81 : @list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise) raise {
+          let find_domain : (@list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise) raise = fn(x81 : @list.List[Double]) -> ((@list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise) {
             let x_p_1 = x81
             fn(x82 : @list.List[Double]) -> ((@list.List[Double], @list.List[Double]), Int64) raise {
               let z_p_1 = x82
@@ -753,7 +753,7 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
               }
             }
           }
-          let get_m : (MonoStatus) -> (String, Int64) raise = fn(x84 : MonoStatus) -> (String, Int64) raise {
+          let get_m : (MonoStatus) -> (String, Int64) raise = fn(x84 : MonoStatus) -> (String, Int64) {
             let m = x84
             let t85 = m.variable
             (if m.decr_flag {
@@ -833,7 +833,7 @@ fn[TB] table_l(n : Int64, x54 : (Int64) -> TB raise) -> @list.List[TB] raise {
 fn[TH : Eq + @lib.OCompare + @lib.OHash] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool raise {
   let a = x72
   let b_1 = x73
-  @lib.itlist2(fn(x74 : TH, x75 : TH, x76 : Bool) -> Bool raise {
+  @lib.itlist2(fn(x74 : TH, x75 : TH, x76 : Bool) -> Bool {
     let a_1 = x74
     let b_2 = x75
     let c = x76
@@ -849,6 +849,6 @@ fn[TF : Eq + @lib.OCompare + @lib.OHash, TG : Eq + @lib.OCompare + @lib.OHash] s
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
 }

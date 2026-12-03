@@ -3,7 +3,7 @@
 ///|
 /// GROBNER_REAL_ARITH
 fn step_1() -> Unit raise {
-  let trans_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x1 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let trans_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x1 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s2 = @equal.top_sweep_conv(x1)
     fn(x3 : @kernel.Term) -> @kernel.Thm raise {
       s2(x3)

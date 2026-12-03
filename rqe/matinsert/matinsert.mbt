@@ -4,9 +4,9 @@
 /// ROWINSERT
 fn step_1() -> Unit raise {
   let lxt = @term_syntax.parse_term("(x : Real) => true")
-  rowinsert_c.set(fn(x1 : Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+  rowinsert_c.set(fn(x1 : Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
     let i = x1
-    fn(x2 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    fn(x2 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let const_thm = x2
       fn(x3 : @kernel.Thm) -> @kernel.Thm raise {
         let interpsigns_thm = x3
@@ -104,8 +104,8 @@ fn step_3() -> Unit raise {
   let range = @lib.range(0L, size)
   let suc_tbl = @lib.hashtbl_create(@lib.int64_to_int(size))
   ignore(@lib.map2(fn(x14 : Int64, x15 : @kernel.Thm) -> Unit raise {
-    let s16 = (fn(x12 : Int64) -> ((@kernel.Thm) -> Unit raise) raise {
-      fn(x13 : @kernel.Thm) -> Unit raise {
+    let s16 = (fn(x12 : Int64) -> ((@kernel.Thm) -> Unit raise) {
+      fn(x13 : @kernel.Thm) -> Unit {
         @lib.hashtbl_add(suc_tbl, x12, x13)
       }
     })(x14)
@@ -168,18 +168,18 @@ fn step_5() -> Unit raise {
   let size2 = 20L
   let range1 = @lib.range(0L, size1)
   let range2 = @lib.range(0L, size2)
-  let range = @lib.filter(fn(x21 : (Int64, Int64)) -> Bool raise {
+  let range = @lib.filter(fn(x21 : (Int64, Int64)) -> Bool {
     let (x, y) = x21
     (x <= y)
-  }, @lib.allpairs(fn(x22 : Int64, x23 : Int64) -> (Int64, Int64) raise {
+  }, @lib.allpairs(fn(x22 : Int64, x23 : Int64) -> (Int64, Int64) {
     let x_1 = x22
     let y_1 = x23
     (x_1, y_1)
   }, range1, range2))
   let suc_tbl = @lib.hashtbl_create(@lib.int64_to_int((size1 * size2)))
   ignore(@lib.map2(fn(x26 : (Int64, Int64), x27 : @kernel.Thm) -> Unit raise {
-    let s28 = (fn(x24 : (Int64, Int64)) -> ((@kernel.Thm) -> Unit raise) raise {
-      fn(x25 : @kernel.Thm) -> Unit raise {
+    let s28 = (fn(x24 : (Int64, Int64)) -> ((@kernel.Thm) -> Unit raise) {
+      fn(x25 : @kernel.Thm) -> Unit {
         @lib.hashtbl_add(suc_tbl, x24, x25)
       }
     })(x26)

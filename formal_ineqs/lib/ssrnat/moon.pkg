@@ -23,6 +23,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "ssrnat.mbt" ])

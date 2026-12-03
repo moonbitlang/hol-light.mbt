@@ -590,7 +590,7 @@ pub fn mul_lo_c() -> @ref.Ref[Int64]
 
 pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit
 
 pub fn n1_var_real() -> @kernel.Term
 
@@ -684,13 +684,13 @@ pub fn pre_const() -> @kernel.Term
 
 pub fn print_float(@pp.Formatter, @kernel.Term) -> Unit raise
 
-pub fn print_stat(Unit) -> Unit raise
+pub fn print_stat(Unit) -> Unit
 
 pub fn real_add_comm() -> @kernel.Thm
 
-pub fn reset_cache(Unit) -> Unit raise
+pub fn reset_cache(Unit) -> Unit
 
-pub fn reset_stat(Unit) -> Unit raise
+pub fn reset_stat(Unit) -> Unit
 
 pub fn rule(@kernel.Thm) -> @kernel.Thm raise
 

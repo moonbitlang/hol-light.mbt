@@ -87,18 +87,18 @@ fn step_2() -> Unit raise {
       _ => @kernel.assume_rule(@bool.mk_iff(tm, @sat_common_tools.f_tm()))
     }
   }
-  dualise_c.set(fn(x11 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise {
+  dualise_c.set(fn(x11 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) {
     let lfn = x11
     let instantiate_all_underlying : (@kernel.Thm) -> @kernel.Thm raise = fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x13
       let fvs = @basics.thm_frees(th)
-      let tms = @lib.map(fn(x14 : @kernel.Term) -> @kernel.Term raise {
+      let tms = @lib.map(fn(x14 : @kernel.Term) -> @kernel.Term {
         let v = x14
         @lib.tryapplyd(lfn, v, v)
       }, fvs)
       @kernel.inst_rule(@lib.zip(tms, fvs), th)
     }
-    fn(x15 : @omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise {
+    fn(x15 : @omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) {
       let mcth = x15
       fn(x16 : @kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise {
         let t = x16
@@ -178,11 +178,11 @@ fn step_3() -> Unit raise {
   let pth = @bool.undisch(@class.taut(@term_syntax.parse_term("false → (p : Bool)")))
   let p = @kernel.concl(pth)
   let f_tm = @lib.hd(@kernel.hyp(pth))
-  resolve_c.set(fn(x29 : @kernel.Term) -> ((Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
+  resolve_c.set(fn(x29 : @kernel.Term) -> ((Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) {
     let v = x29
-    fn(x30 : Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+    fn(x30 : Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
       let n0 = x30
-      fn(x31 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+      fn(x31 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         let rth0 = x31
         fn(x32 : @kernel.Thm) -> @kernel.Thm raise {
           let rth1 = x32

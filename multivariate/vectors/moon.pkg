@@ -42,6 +42,6 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_trait_bound-unused_error_type"
+warnings = "-unused_trait_bound"
 
 formatter(ignore: [ "vectors.mbt" ])

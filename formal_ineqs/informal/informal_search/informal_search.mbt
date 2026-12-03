@@ -205,13 +205,13 @@ pub fn update_verified_vol(x : @informal_taylor.MCellDomain) -> Unit raise {
 
 ///|
 /// init_vol, update_verified_vol
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   let compute_vol : (@informal_taylor.MCellDomain) -> Double raise = fn(x27 : @informal_taylor.MCellDomain) -> Double raise {
     let dom = x27
     let fw = @lib.map(@informal_float.float_of_ifloat, dom.w)
     @lib.itlist(fn(x30 : Double, x31 : Double) -> Double raise {
-      let s32 = (fn(x28 : Double) -> ((Double) -> Double raise) raise {
-        fn(x29 : Double) -> Double raise {
+      let s32 = (fn(x28 : Double) -> ((Double) -> Double raise) {
+        fn(x29 : Double) -> Double {
           (x28 * x29)
         }
       })(x30)
@@ -266,7 +266,7 @@ fn step_1() -> Unit raise {
 
 ///|
 /// `check_cell`
-pub fn check_cell(x37 : SearchOptions, x38 : @informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> Result raise) raise {
+pub fn check_cell(x37 : SearchOptions, x38 : @informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> Result raise) {
   let opt = x37
   let dom = x38
   let pp = opt.pp
@@ -374,7 +374,7 @@ pub fn try_mono(x46 : SearchOptions, x47 : @informal_taylor.MCellDomain, x48 : F
       }
     }
   }
-  let restrict : (@certificate.MonoStatus) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MCellDomain raise) raise = fn(x52 : @certificate.MonoStatus) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MCellDomain raise) raise {
+  let restrict : (@certificate.MonoStatus) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MCellDomain raise) raise = fn(x52 : @certificate.MonoStatus) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MCellDomain raise) {
     let status_2 = x52
     fn(x53 : @informal_taylor.MCellDomain) -> @informal_taylor.MCellDomain raise {
       let dom_2 = x53
@@ -399,7 +399,7 @@ pub fn try_mono(x46 : SearchOptions, x47 : @informal_taylor.MCellDomain, x48 : F
 
 ///|
 /// `construct_certificate0`
-pub fn construct_certificate0(x58 : SearchOptions) -> ((@informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> @certificate.ResultTree raise) raise) raise {
+pub fn construct_certificate0(x58 : SearchOptions) -> ((@informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> @certificate.ResultTree raise) raise) {
   let opt_2 = x58
   let pp_2 = opt_2.pp
   fn construct(x60 : Int64, x61 : @informal_taylor.MCellDomain, x62 : @list.List[FunctionInfo]) -> @certificate.ResultTree raise {
@@ -428,7 +428,7 @@ pub fn construct_certificate0(x58 : SearchOptions) -> ((@informal_taylor.MCellDo
       }
     }
   }
-  fn(x63 : @informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> @certificate.ResultTree raise) raise {
+  fn(x63 : @informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> @certificate.ResultTree raise) {
     let dom_4 = x63
     fn(x64 : @list.List[FunctionInfo]) -> @certificate.ResultTree raise {
       let fs_3 = x64
@@ -444,9 +444,9 @@ pub fn construct_certificate(x65 : SearchOptions, x66 : @informal_taylor.MCellDo
   let opt = x65
   let dom = x66
   let fs_informal = x67
-  let mk_f : (((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> FunctionInfo raise) raise = fn(x68 : ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> FunctionInfo raise) raise {
+  let mk_f : (((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> FunctionInfo raise) raise = fn(x68 : ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> FunctionInfo raise) {
     let (f0, ft) = x68
-    fn(x69 : Int64) -> FunctionInfo raise {
+    fn(x69 : Int64) -> FunctionInfo {
       let i = x69
       FunctionInfo::{ eval0: f0, taylor: ft, index: i }
     }
@@ -459,6 +459,6 @@ pub fn construct_certificate(x65 : SearchOptions, x66 : @informal_taylor.MCellDo
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
 }

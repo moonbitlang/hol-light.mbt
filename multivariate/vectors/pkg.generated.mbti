@@ -12,9 +12,9 @@ pub fn abs_drop() -> @kernel.Thm
 
 pub fn add_linear_invariants(@list.List[@kernel.Thm]) -> Unit raise
 
-pub fn add_scaling_theorems(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_scaling_theorems(@list.List[@kernel.Thm]) -> Unit
 
-pub fn add_translation_invariants(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_translation_invariants(@list.List[@kernel.Thm]) -> Unit
 
 pub fn adjoint() -> @kernel.Thm
 

@@ -61,7 +61,7 @@ pub fn interval_1e8() -> @informal_interval.Interval {
 
 ///|
 /// float_1e8
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   float_1e8_c.set(@informal_interval.dest_interval(interval_1e8().0, interval_1e8().1).0)
 }
 
@@ -76,32 +76,32 @@ pub fn float_1e8() -> @informal_float.Ifloat {
 
 ///|
 /// matan_interval
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   let one = @informal_interval.mk_small_num_interval(1L)
   let three = @informal_interval.mk_small_num_interval(3L)
   let five = @informal_interval.mk_small_num_interval(5L)
   let fseven = @informal_float.mk_small_num_float(7L)
   let fone = @informal_float.mk_small_num_float(1L)
-  matan_interval_c.set(fn(x6 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  matan_interval_c.set(fn(x6 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
     let pp = x6
     fn(x7 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       let x = x7
-      let op_star : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x10 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_star : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x10 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x11 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x8 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x9 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(pp, x8, x9))(x10, x11)
         }
       }
-      let op_slash : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x14 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_slash : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x14 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x15 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x12 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x13 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.div_interval(pp, x12, x13))(x14, x15)
         }
       }
-      let op_plus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x18 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_plus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x18 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x19 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x16 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x17 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.add_interval(pp, x16, x17))(x18, x19)
         }
       }
-      let op_minus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x22 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_minus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x22 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x23 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x20 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x21 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sub_interval(pp, x20, x21))(x22, x23)
         }
@@ -146,33 +146,33 @@ pub fn matan_interval(x : Int64) -> ((@informal_interval.Interval) -> @informal_
 
 ///|
 /// dmatan_interval
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   let one = @informal_interval.mk_small_num_interval(1L)
   let two = @informal_interval.mk_small_num_interval(2L)
   let three = @informal_interval.mk_small_num_interval(3L)
   let five = @informal_interval.mk_small_num_interval(5L)
   let ftwo = @informal_float.mk_small_num_float(2L)
   let fone = @informal_float.mk_small_num_float(1L)
-  dmatan_interval_c.set(fn(x26 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  dmatan_interval_c.set(fn(x26 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
     let pp = x26
     fn(x27 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       let x = x27
-      let op_star : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x30 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_star : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x30 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x31 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x28 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x29 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.mul_interval(pp, x28, x29))(x30, x31)
         }
       }
-      let op_slash : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x34 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_slash : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x34 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x35 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x32 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x33 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.div_interval(pp, x32, x33))(x34, x35)
         }
       }
-      let op_plus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x38 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_plus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x38 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x39 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x36 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x37 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.add_interval(pp, x36, x37))(x38, x39)
         }
       }
-      let op_minus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x42 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+      let op_minus : (@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise = fn(x42 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
         fn(x43 : @informal_interval.Interval) -> @informal_interval.Interval raise {
           ((x40 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), x41 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) => @informal_interval.sub_interval(pp, x40, x41))(x42, x43)
         }
@@ -232,7 +232,7 @@ fn step_7() -> Unit raise {
       @informal_interval.round_interval(i, v)
     }
   })
-  ddmatan_interval_c.set(fn(x49 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  ddmatan_interval_c.set(fn(x49 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) {
     let pp = x49
     fn(x50 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       let x = x50

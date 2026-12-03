@@ -10,6 +10,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "tactics_refine.mbt" ])

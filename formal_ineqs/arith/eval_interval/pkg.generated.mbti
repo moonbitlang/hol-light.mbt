@@ -27,7 +27,7 @@ pub fn interval_constants() -> @lib.OHashtbl[@kernel.Term, (Int64) -> @kernel.Th
 
 pub fn interval_to_float_interval(Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
 
-pub fn is_leaf(IntervalFun) -> Bool raise
+pub fn is_leaf(IntervalFun) -> Bool
 
 pub fn load() -> Unit
 

@@ -22,6 +22,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "arith_num.mbt" ])

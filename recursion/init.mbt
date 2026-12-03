@@ -3,8 +3,6 @@
 ///|
 fn init {
   @theory.begin_theory("recursion")
-  load_steps() catch {
-    e => abort("HOL Light: loading recursion.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }

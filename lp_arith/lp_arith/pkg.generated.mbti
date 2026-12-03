@@ -32,7 +32,7 @@ pub fn lp_prover_v1(((@list.List[@kernel.Thm], @list.List[@kernel.Thm], @list.Li
 
 pub fn[TA] take(Int64, @list.List[TA]) -> @list.List[TA] raise
 
-pub fn words(String) -> @list.List[String] raise
+pub fn words(String) -> @list.List[String]
 
 // Errors
 

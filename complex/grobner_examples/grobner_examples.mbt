@@ -479,18 +479,18 @@ fn step_40() -> Unit raise {
   let complex2_ty = @term_syntax.parse_type("(Real, Real)")
   expand_coords_tac_c.set(fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     let (asl, w) = x22
-    let fvs = @lib.filter(fn(x23 : @kernel.Term) -> Bool raise {
+    let fvs = @lib.filter(fn(x23 : @kernel.Term) -> Bool {
       let v = x23
       (@kernel.type_of(v) == complex2_ty)
     }, @kernel.frees(w))
     let t30 = @tactics.repeat_tac(@tactics.gen_tac)
-    let t29 = @simp.gen_rewrite_tac(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    let t29 = @simp.gen_rewrite_tac(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s27 = @equal.depth_conv(x26)
       fn(x28 : @kernel.Term) -> @kernel.Thm raise {
         s27(x28)
       }
     }, @list.List([@pair.forall_pair_thm(), @pair.exists_pair_thm()]))
-    @tactics.then_tac(@tactics.then_tac(@tactics.map_every(fn(x24 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+    @tactics.then_tac(@tactics.then_tac(@tactics.map_every(fn(x24 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let v_1 = x24
       @tactics.spec_tac(v_1, v_1)
     }, fvs), t29), t30)((asl, w))
@@ -525,7 +525,7 @@ pub fn pair_beta_thm() -> @kernel.Thm {
 ///|
 /// GEOM_TAC
 fn step_42() -> Unit raise {
-  geom_tac_c.set(@tactics.then_tac(expand_coords_tac, @simp.gen_rewrite_tac(fn(x32 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  geom_tac_c.set(@tactics.then_tac(expand_coords_tac, @simp.gen_rewrite_tac(fn(x32 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s33 = @equal.top_depth_conv(x32)
     fn(x34 : @kernel.Term) -> @kernel.Thm raise {
       s33(x34)

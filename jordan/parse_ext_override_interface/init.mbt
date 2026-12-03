@@ -12,13 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @tactics_fix.load()
   @theory.begin_theory("Jordan/parse_ext_override_interface")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Jordan/parse_ext_override_interface.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -31,12 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Jordan/parse_ext_override_interface")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Jordan/parse_ext_override_interface.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

@@ -52,7 +52,7 @@ pub fn[TA] for_all((TA) -> Bool raise, T[TA]) -> Bool raise
 
 pub fn[TA, TB] inter((TA) -> ((TB) -> Int64 raise) raise, T[TA], T[TB]) -> T[TA] raise
 
-pub fn[TA] is_empty(T[TA]) -> Bool raise
+pub fn[TA] is_empty(T[TA]) -> Bool
 
 pub fn[TA, TB] iter((TB) -> TA raise, T[TB]) -> Unit raise
 
@@ -72,7 +72,7 @@ pub fn[TA] partition((TA) -> Bool raise, T[TA]) -> (T[TA], T[TA]) raise
 
 pub fn[TA, TB] remove((TB) -> ((TA) -> Int64 raise) raise, TB, T[TA]) -> T[TA] raise
 
-pub fn[TA] singleton(TA) -> T[TA] raise
+pub fn[TA] singleton(TA) -> T[TA]
 
 pub fn[TA, TB] split((TB) -> ((TA) -> Int64 raise) raise, TB, T[TA]) -> (T[TA], Bool, T[TA]) raise
 

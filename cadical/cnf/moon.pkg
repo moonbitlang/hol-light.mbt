@@ -11,6 +11,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "cnf.mbt" ])

@@ -31,11 +31,11 @@ pub fn pdivides_v1(x1 : @list.List[@kernel.Term], x2 : @list.List[@kernel.Thm], 
         let mp_thm3 = @equal.conv_rule(@equal.rand_conv(@equal.rand_conv(@poly_ext.poly_neg_conv)), mp_thm2)
         let ret = (fn(x8 : @kernel.Term) -> @kernel.Term raise {
           (fn(x7 : @kernel.Term) -> @kernel.Term raise {
-            (fn(x6 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+            (fn(x6 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
               x6.1
             })(@rqe_real.dest_plus(x7))
           })(@equal.rhs(x8))
-        })((fn(x9 : @kernel.Thm) -> @kernel.Term raise {
+        })((fn(x9 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x9)
         })(mp_thm3))
         (ret, mp_thm3)
@@ -48,11 +48,11 @@ pub fn pdivides_v1(x1 : @list.List[@kernel.Term], x2 : @list.List[@kernel.Thm], 
           let mp_thm3_1 = @equal.conv_rule(@equal.rand_conv(@equal.rand_conv(@poly_ext.poly_mul_conv(vars))), mp_thm2_1)
           let ret_1 = (fn(x12 : @kernel.Term) -> @kernel.Term raise {
             (fn(x11 : @kernel.Term) -> @kernel.Term raise {
-              (fn(x10 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+              (fn(x10 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
                 x10.1
               })(@rqe_real.dest_plus(x11))
             })(@equal.rhs(x12))
-          })((fn(x13 : @kernel.Thm) -> @kernel.Term raise {
+          })((fn(x13 : @kernel.Thm) -> @kernel.Term {
             @kernel.concl(x13)
           })(mp_thm3_1))
           (ret_1, mp_thm3_1)
@@ -82,6 +82,6 @@ pub fn pdivides(x14 : @list.List[@kernel.Term], x15 : @list.List[@kernel.Thm], x
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

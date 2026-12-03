@@ -17,19 +17,19 @@ pub fn load_alone() -> Unit
 
 pub fn m_cell_pass_subdomain(@informal_taylor.MCellDomain, @informal_taylor.MCellDomain) -> Bool raise
 
-pub fn m_convex_pass(((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Bool raise
+pub fn m_convex_pass(((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Bool
 
 pub fn m_decr_pass(Int64, Int64, @informal_taylor.MTaylorInterval) -> Bool raise
 
 pub fn m_incr_pass(Int64, Int64, @informal_taylor.MTaylorInterval) -> Bool raise
 
-pub fn m_mono_pass_gen(Bool, (Bool, @bigint.BigInt, Int64)) -> Bool raise
+pub fn m_mono_pass_gen(Bool, (Bool, @bigint.BigInt, Int64)) -> Bool
 
 pub fn m_subset_interval(@list.List[(Bool, @bigint.BigInt, Int64)], @list.List[(Bool, @bigint.BigInt, Int64)], @list.List[(Bool, @bigint.BigInt, Int64)], @list.List[(Bool, @bigint.BigInt, Int64)]) -> Bool raise
 
 pub fn m_taylor_cell_pass(Int64, @informal_taylor.MTaylorInterval) -> Bool raise
 
-pub fn m_taylor_cell_pass0(((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Bool raise
+pub fn m_taylor_cell_pass0(((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Bool
 
 pub fn m_verify_list(Int64, Int64, Int64, @list.List[VerificationFuns], @list.List[(@list.List[(String, Int64)], @certificate.ResultTree)], @list.List[(Bool, @bigint.BigInt, Int64)], @list.List[(Bool, @bigint.BigInt, Int64)]) -> @list.List[(@list.List[(String, Int64)], @certificate.PResultTree)] raise
 

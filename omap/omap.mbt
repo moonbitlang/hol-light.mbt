@@ -77,7 +77,7 @@ pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for T[TA, TB] with fn ohas
 
 ///|
 /// `height`
-fn[TA, TB] height(x1 : T[TA, TB]) -> Int64 raise {
+fn[TA, TB] height(x1 : T[TA, TB]) -> Int64 {
   match x1 {
     T::Empty => 0L
     T::Node(_, _, _, _, h) => h
@@ -91,7 +91,7 @@ fn[TA, TB] create(
   x3 : TA,
   x4 : TB,
   x5 : T[TA, TB],
-) -> T[TA, TB] raise {
+) -> T[TA, TB] {
   let l = x2
   let x = x3
   let d = x4
@@ -113,7 +113,7 @@ fn[TA, TB] create(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton(x6 : TA, x7 : TB) -> T[TA, TB] raise {
+pub fn[TA, TB] singleton(x6 : TA, x7 : TB) -> T[TA, TB] {
   let x = x6
   let d = x7
   T::Node(T::Empty, x, d, T::Empty, 1L)
@@ -198,7 +198,7 @@ pub fn[TA, TB] empty() -> T[TA, TB] {
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty(x16 : T[TA, TB]) -> Bool raise {
+pub fn[TA, TB] is_empty(x16 : T[TA, TB]) -> Bool {
   match x16 {
     T::Empty => true
     _ => false

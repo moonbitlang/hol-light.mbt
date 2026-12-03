@@ -104,12 +104,12 @@ pub fn dest_uneg(x : @kernel.Term) -> @kernel.Term raise {
 /// mk_pow
 fn step_6() -> Unit raise {
   let t11 = @term_syntax.parse_term("real_pow")
-  let f : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x14 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+  let f : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x14 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
     fn(x15 : @kernel.Term) -> @kernel.Term raise {
       ((x12 : @kernel.Term, x13 : @kernel.Term) => @basics.mk_binop(t11, x12, x13))(x14, x15)
     }
   }
-  mk_pow_c.set(fn(x16 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+  mk_pow_c.set(fn(x16 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
     let x = x16
     fn(x17 : @kernel.Term) -> @kernel.Term raise {
       let y = x17
@@ -132,7 +132,7 @@ pub fn mk_pow(x : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise 
 /// mk_realvar
 fn step_7() -> Unit raise {
   let real_ty = @term_syntax.parse_type("Real")
-  mk_realvar_c.set(fn(x19 : String) -> @kernel.Term raise {
+  mk_realvar_c.set(fn(x19 : String) -> @kernel.Term {
     let x = x19
     @kernel.mk_var(x, real_ty)
   })
@@ -192,7 +192,7 @@ fn step_8() -> Unit raise {
 /// `lexe`
 pub fn lexe(x24 : String) -> @list.List[String] raise {
   let s = x24
-  @list.List(@lexer.lex(s).map(fn(x25 : @lexer.Lexcode) -> String raise {
+  @list.List(@lexer.lex(s).map(fn(x25 : @lexer.Lexcode) -> String {
     match x25 {
       @lexer.Lexcode::Resword(s_1) => s_1
       @lexer.Lexcode::Ident(s_2) => s_2
@@ -233,16 +233,16 @@ pub fn parse_general_infix(x33 : String) -> (((@list.List[String]) -> (@kernel.T
     mk_pow
   } else {
     let t35 = @lib.assoc(op, maxima_ops())
-    fn(x38 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+    fn(x38 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
       fn(x39 : @kernel.Term) -> @kernel.Term raise {
         ((x36 : @kernel.Term, x37 : @kernel.Term) => @basics.mk_binop(t35, x36, x37))(x38, x39)
       }
     }
   }
   let constr : ((@kernel.Term) -> @kernel.Term raise) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise) raise = if ((op != "^") && (@printer.get_infix_status(op).1 == "right")) {
-    fn(x40 : (@kernel.Term) -> @kernel.Term raise) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise) raise {
+    fn(x40 : (@kernel.Term) -> @kernel.Term raise) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise) {
       let f = x40
-      fn(x41 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+      fn(x41 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
         let e1 = x41
         fn(x42 : @kernel.Term) -> @kernel.Term raise {
           let e2 = x42
@@ -251,9 +251,9 @@ pub fn parse_general_infix(x33 : String) -> (((@list.List[String]) -> (@kernel.T
       }
     }
   } else {
-    fn(x43 : (@kernel.Term) -> @kernel.Term raise) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise) raise {
+    fn(x43 : (@kernel.Term) -> @kernel.Term raise) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise) {
       let f_1 = x43
-      fn(x44 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+      fn(x44 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
         let e1_1 = x44
         fn(x45 : @kernel.Term) -> @kernel.Term raise {
           let e2_1 = x45
@@ -262,9 +262,9 @@ pub fn parse_general_infix(x33 : String) -> (((@list.List[String]) -> (@kernel.T
       }
     }
   }
-  fn(x49 : (@list.List[String]) -> (@kernel.Term, @list.List[String]) raise) -> ((@list.List[String]) -> (@kernel.Term, @list.List[String]) raise) raise {
+  fn(x49 : (@list.List[String]) -> (@kernel.Term, @list.List[String]) raise) -> ((@list.List[String]) -> (@kernel.Term, @list.List[String]) raise) {
     fn(x50 : @list.List[String]) -> (@kernel.Term, @list.List[String]) raise {
-      ((x47 : (@list.List[String]) -> (@kernel.Term, @list.List[String]) raise, x48 : @list.List[String]) => parse_ginfix(op, constr, fn(x46 : @kernel.Term) -> @kernel.Term raise {
+      ((x47 : (@list.List[String]) -> (@kernel.Term, @list.List[String]) raise, x48 : @list.List[String]) => parse_ginfix(op, constr, fn(x46 : @kernel.Term) -> @kernel.Term {
         let x = x46
         x
       }, x47, x48))(x49, x50)
@@ -279,16 +279,16 @@ pub fn parse_atomic_expression(x51 : @list.List[String]) -> ((@kernel.Term, @lis
   match inp {
     Empty => raise Failure("expression expected")
     More("(", tail=rest) => parse_bracketed(parse_expression, rest)
-    More(s, tail=rest_1) if @lib.forall(fn(x52 : String) -> Bool raise {
+    More(s, tail=rest_1) if @lib.forall(fn(x52 : String) -> Bool {
   @printer.isnum(x52)
 }, @lib.explode(s)) => (@calc_int.term_of_rat(@num.num_of_string(s)), rest_1)
-    More(s_1, tail=More("(", tail=rest_2)) if @lib.forall(fn(x53 : String) -> Bool raise {
+    More(s_1, tail=More("(", tail=rest_2)) if @lib.forall(fn(x53 : String) -> Bool {
   @printer.isalnum(x53)
 }, @lib.explode(s_1)) => {
       let (e, rst) = parse_bracketed(parse_expression, rest_2)
       (@kernel.mk_comb(@lib.assoc(s_1, maxima_funs()), e), rst)
     }
-    More(s_2, tail=rest_3) if @lib.forall(fn(x54 : String) -> Bool raise {
+    More(s_2, tail=rest_3) if @lib.forall(fn(x54 : String) -> Bool {
   @printer.isalnum(x54)
 }, @lib.explode(s_2)) => (mk_realvar(s_2), rest_3)
     _ => raise @lib.MatchFailure("tscript.ml:60")
@@ -325,17 +325,17 @@ pub fn parse_expression(x57 : @list.List[String]) -> ((@kernel.Term, @list.List[
     fn(x62 : @list.List[String]) -> (@kernel.Term, @list.List[String]) raise {
       s61(x62)
     }
-  }, @lib.map(fn(x63 : (String, @kernel.Term)) -> String raise {
+  }, @lib.map(fn(x63 : (String, @kernel.Term)) -> String {
     x63.0
   }, maxima_ops()), parse_neg)(inp_3)
 }
 
 ///|
 /// hol_of_string
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   hol_of_string_c.set(fn(x66 : String) -> @kernel.Term raise {
     (fn(x65 : @list.List[String]) -> @kernel.Term raise {
-      (fn(x64 : (@kernel.Term, @list.List[String])) -> @kernel.Term raise {
+      (fn(x64 : (@kernel.Term, @list.List[String])) -> @kernel.Term {
         x64.0
       })(parse_expression(x65))
     })(lexe(x66))
@@ -395,7 +395,7 @@ pub fn antideriv_conv_v1(x68 : @kernel.Term) -> @kernel.Thm raise {
   let t70 = @bool.spec(x, @transc.diff_conv(tm_p))
   let th1 = @equal.conv_rule(@equal.thenc(@calc_num.num_reduce_conv, @calc_rat.real_rat_reduce_conv), t70)
   let th2 = @calc_rat.real_ring(@basics.mk_eq(@equal.lhand(@kernel.concl(th1)), bod))
-  @bool.gen(x, @simp.gen_rewrite_rule(fn(x71 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @bool.gen(x, @simp.gen_rewrite_rule(fn(x71 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s72 = @equal.land_conv(x71)
     fn(x73 : @kernel.Term) -> @kernel.Thm raise {
       s72(x73)
@@ -457,7 +457,7 @@ pub fn antideriv_conv(x84 : @kernel.Term) -> @kernel.Thm raise {
   let th1 = @equal.conv_rule(@equal.thenc(@calc_num.num_reduce_conv, @calc_rat.real_rat_reduce_conv), t86)
   let t87 = trig_ident_tac(x)
   let th2 = @tactics.prove(@basics.mk_eq(@equal.lhand(@kernel.concl(th1)), bod), t87)
-  @bool.gen(x, @simp.gen_rewrite_rule(fn(x88 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @bool.gen(x, @simp.gen_rewrite_rule(fn(x88 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s89 = @equal.land_conv(x88)
     fn(x90 : @kernel.Term) -> @kernel.Thm raise {
       s89(x90)

@@ -16,11 +16,11 @@ pub fn conj_list(Int64, @kernel.Thm) -> @list.List[@kernel.Thm] raise
 
 pub fn conj_undisch(@kernel.Thm) -> @kernel.Thm raise
 
-pub fn defs(Unit) -> @list.List[@list.List[@kernel.Thm]] raise
+pub fn defs(Unit) -> @list.List[@list.List[@kernel.Thm]]
 
-pub fn defs_names(Unit) -> @list.List[String] raise
+pub fn defs_names(Unit) -> @list.List[String]
 
-pub fn gen_lemmas(Unit) -> @list.List[@kernel.Thm] raise
+pub fn gen_lemmas(Unit) -> @list.List[@kernel.Thm]
 
 pub fn get_def(String) -> (Int64, @list.List[(String, @kernel.Thm)]) raise
 
@@ -42,7 +42,7 @@ pub fn new_gen_lemma(@kernel.Thm) -> Unit raise
 
 pub fn new_rewrite_rule(@kernel.Thm) -> Unit raise
 
-pub fn rewrite_rules(Unit) -> @list.List[@kernel.Thm] raise
+pub fn rewrite_rules(Unit) -> @list.List[@kernel.Thm]
 
 pub fn system_defs() -> @ref.Ref[@list.List[(String, (Int64, @list.List[(String, @kernel.Thm)]))]]
 

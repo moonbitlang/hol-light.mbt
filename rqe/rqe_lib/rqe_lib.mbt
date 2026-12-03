@@ -2,7 +2,7 @@
 
 ///|
 /// `+=`
-pub fn op_plus_eq(x1 : Ref[Int64], x2 : Int64) -> Unit raise {
+pub fn op_plus_eq(x1 : Ref[Int64], x2 : Int64) -> Unit {
   let a = x1
   let b = x2
   {
@@ -13,7 +13,7 @@ pub fn op_plus_eq(x1 : Ref[Int64], x2 : Int64) -> Unit raise {
 
 ///|
 /// `+.=`
-pub fn op_plus_dot_eq(x3 : Ref[Double], x4 : Double) -> Unit raise {
+pub fn op_plus_dot_eq(x3 : Ref[Double], x4 : Double) -> Unit {
   let a = x3
   let b = x4
   {
@@ -96,7 +96,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] assoc_list(x16 : @list.List[TB]
 
 ///|
 /// `add_to_list`
-pub fn[TA] add_to_list(x19 : Ref[@list.List[TA]], x20 : @list.List[TA]) -> Unit raise {
+pub fn[TA] add_to_list(x19 : Ref[@list.List[TA]], x20 : @list.List[TA]) -> Unit {
   let l1 = x19
   let l2 = x20
   {
@@ -107,7 +107,7 @@ pub fn[TA] add_to_list(x19 : Ref[@list.List[TA]], x20 : @list.List[TA]) -> Unit 
 
 ///|
 /// `list`
-pub fn[TA] list(x21 : TA) -> @list.List[TA] raise {
+pub fn[TA] list(x21 : TA) -> @list.List[TA] {
   let x = x21
   @list.List([x])
 }
@@ -185,7 +185,7 @@ fn[TB] bindex_l(x34 : (TB) -> Bool raise, x35 : @list.List[TB], x36 : Int64) -> 
 
 ///|
 /// `cons`
-pub fn[TA] cons(x37 : TA, x38 : @list.List[TA]) -> @list.List[TA] raise {
+pub fn[TA] cons(x37 : TA, x38 : @list.List[TA]) -> @list.List[TA] {
   let x = x37
   let y = x38
   y.prepend(x)
@@ -211,28 +211,28 @@ pub fn[TA] swap_lists(x41 : @list.List[@list.List[TA]]) -> @list.List[@list.List
   let l = x41
   let n = Int::to_int64(@lib.length(@lib.hd(l)))
   let l_p = swap_lists_v1(l, @lib.replicate(@list.List([]), @lib.int64_to_int(n)))
-  @lib.map(fn(x42 : @list.List[TA]) -> @list.List[TA] raise {
+  @lib.map(fn(x42 : @list.List[TA]) -> @list.List[TA] {
     @lib.rev(x42)
   }, l_p)
 }
 
 ///|
 /// `fst3`
-pub fn[TA, TB, TC] fst3(x43 : TA, x44 : TB, x45 : TC) -> TA raise {
+pub fn[TA, TB, TC] fst3(x43 : TA, x44 : TB, x45 : TC) -> TA {
   let (a, _, _) = (x43, x44, x45)
   a
 }
 
 ///|
 /// `snd3`
-pub fn[TA, TB, TC] snd3(x46 : TB, x47 : TA, x48 : TC) -> TA raise {
+pub fn[TA, TB, TC] snd3(x46 : TB, x47 : TA, x48 : TC) -> TA {
   let (_, a, _) = (x46, x47, x48)
   a
 }
 
 ///|
 /// `thd3`
-pub fn[TA, TB, TC] thd3(x49 : TB, x50 : TC, x51 : TA) -> TA raise {
+pub fn[TA, TB, TC] thd3(x49 : TB, x50 : TC, x51 : TA) -> TA {
   let (_, _, a) = (x49, x50, x51)
   a
 }
@@ -307,6 +307,6 @@ pub fn get_binop(x59 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Te
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

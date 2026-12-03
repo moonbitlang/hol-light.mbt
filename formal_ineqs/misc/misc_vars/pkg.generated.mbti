@@ -137,7 +137,7 @@ pub fn m_var_num() -> @kernel.Term
 
 pub fn m_var_real() -> @kernel.Term
 
-pub fn mk_names(Int64, String) -> @list.List[String] raise
+pub fn mk_names(Int64, String) -> @list.List[String]
 
 pub fn mk_real_list(@list.List[@kernel.Term]) -> @kernel.Term raise
 

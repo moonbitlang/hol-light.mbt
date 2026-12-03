@@ -2,7 +2,7 @@
 
 ///|
 /// labels_flag
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   labels_flag_c.set(Ref::{ val: false })
 }
 
@@ -17,7 +17,7 @@ pub fn labels_flag() -> Ref[Bool] {
 
 ///|
 /// LABEL_ALL_TAC
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   let mk_label : (@list.List[String]) -> String raise = fn(x1 : @list.List[String]) -> String raise {
     let avoid = x1
     fn mk_one_label(x2 : Int64, x3 : @list.List[String]) -> String raise {
@@ -84,7 +84,7 @@ fn[TB] f_at_i_l(x6 : (TB) -> TB raise, x7 : Int64, x8 : @list.List[TB]) -> @list
 fn[TA] update_label_l(mk_label : (@list.List[String]) -> String raise, x4 : Int64, x5 : @list.List[(String, TA)]) -> @list.List[(String, TA)] raise {
   let i_1 = x4
   let asl = x5
-  let avoid_2 = @lib.map(fn(x9 : (String, TA)) -> String raise {
+  let avoid_2 = @lib.map(fn(x9 : (String, TA)) -> String {
     x9.0
   }, asl)
   let current = @lib.el(@lib.int64_to_int(i_1), avoid_2)
@@ -92,7 +92,7 @@ fn[TA] update_label_l(mk_label : (@list.List[String]) -> String raise, x4 : Int6
   if (Int::to_int64(@lib.string_length(current)) > 0L) {
     asl
   } else {
-    f_at_i_l(fn(x10 : (String, TA)) -> (String, TA) raise {
+    f_at_i_l(fn(x10 : (String, TA)) -> (String, TA) {
       let (_, y) = x10
       (new_label, y)
     }, i_1, asl)
@@ -101,7 +101,7 @@ fn[TA] update_label_l(mk_label : (@list.List[String]) -> String raise, x4 : Int6
 
 ///|
 /// EVERY_STEP_TAC
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   every_step_tac_c.set(Ref::{ val: @tactics.all_tac })
 }
 
@@ -178,7 +178,7 @@ pub fn prove_by_refinement_v1(x18 : @kernel.Term, x19 : @list.List[((@list.List[
 
 ///|
 /// saved_thm
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   saved_thm_c.set(Ref::{ val: @lib.hashtbl_create(300) })
 }
 
@@ -193,7 +193,7 @@ pub fn saved_thm() -> Ref[@lib.OHashtbl[@kernel.Term, @kernel.Thm]] {
 
 ///|
 /// `save_thm`
-pub fn save_thm(x22 : @kernel.Thm) -> Unit raise {
+pub fn save_thm(x22 : @kernel.Thm) -> Unit {
   let thm = x22
   let t23 = @kernel.concl(thm)
   @lib.hashtbl_add(saved_thm().val, t23, thm)
@@ -201,14 +201,14 @@ pub fn save_thm(x22 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `mem_thm`
-pub fn mem_thm(x24 : @kernel.Term) -> Bool raise {
+pub fn mem_thm(x24 : @kernel.Term) -> Bool {
   let tm = x24
   @lib.hashtbl_mem(saved_thm().val, tm)
 }
 
 ///|
 /// `remove_thm`
-pub fn remove_thm(x25 : @kernel.Term) -> Unit raise {
+pub fn remove_thm(x25 : @kernel.Term) -> Unit {
   let tm = x25
   @lib.hashtbl_remove(saved_thm().val, tm)
 }
@@ -222,7 +222,7 @@ pub fn find_thm(x26 : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// old_prove
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   old_prove_c.set(fn(x27 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x27.0, x27.1)
   })
@@ -239,7 +239,7 @@ pub fn old_prove(x : (@kernel.Term, @tactics.Tactic)) -> @kernel.Thm raise {
 
 ///|
 /// old_prove_by_refinement
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   old_prove_by_refinement_c.set(fn(x28 : (@kernel.Term, @list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise])) -> @kernel.Thm raise {
     prove_by_refinement_v1(x28.0, x28.1)
   })
@@ -256,7 +256,7 @@ pub fn old_prove_by_refinement(x : (@kernel.Term, @list.List[@tactics.Tactic])) 
 
 ///|
 /// fast_load
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   fast_load_c.set(Ref::{ val: true })
 }
 
@@ -282,7 +282,7 @@ pub fn set_fast_load(x29 : String) -> Unit raise {
 
 ///|
 /// `set_slow_load`
-pub fn set_slow_load(x30 : Unit) -> Unit raise {
+pub fn set_slow_load(x30 : Unit) -> Unit {
   let _ = x30
   {
     fast_load().val = false

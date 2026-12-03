@@ -12,13 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @m_taylor.load()
   @theory.begin_theory("Formal_ineqs/misc/report")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/misc/report.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -31,12 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Formal_ineqs/misc/report")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/misc/report.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

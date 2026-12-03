@@ -4,7 +4,7 @@
 /// prove_nonconstant
 fn step_1() -> Unit raise {
   let nonconstant_tm = @term_syntax.parse_term("nonconstant")
-  prove_nonconstant_c.set(fn(x1 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  prove_nonconstant_c.set(fn(x1 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let pdiff_thm = x1
     fn(x2 : @kernel.Thm) -> @kernel.Thm raise {
       let normal_thm = x2
@@ -71,7 +71,7 @@ pub fn remove_infinities_v1(x8 : @kernel.Thm) -> @kernel.Thm raise {
 fn step_2() -> Unit raise {
   let pos = @term_syntax.parse_term("Pos")
   let neg = @term_syntax.parse_term("Neg")
-  get_dirs_c.set(fn(x10 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  get_dirs_c.set(fn(x10 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let lb_deriv = x10
     fn(x11 : @kernel.Term) -> @kernel.Thm raise {
       let ub_deriv = x11
@@ -110,7 +110,7 @@ pub fn get_dirs(x : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 fn step_3() -> Unit raise {
   let pos = @term_syntax.parse_term("Pos")
   let neg = @term_syntax.parse_term("Neg")
-  get_sing_dirs_c.set(fn(x12 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  get_sing_dirs_c.set(fn(x12 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let lb_deriv = x12
     fn(x13 : @kernel.Term) -> @kernel.Thm raise {
       let ub_deriv = x13
@@ -182,7 +182,7 @@ pub fn aitmat() -> Ref[@kernel.Thm] {
 
 ///|
 /// aitvars, aitdiff, aitnorm, aitmat
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   let t14 = Ref::{ val: @bool.truth() }
   let t15 = Ref::{ val: @bool.truth() }
   let t16 = Ref::{ val: @bool.truth() }
@@ -203,11 +203,11 @@ fn step_5() -> Unit raise {
   let neg = @term_syntax.parse_term("Neg")
   let sl_ty = @term_syntax.parse_type("List[Sign]")
   let real_ty = @term_syntax.parse_type("Real")
-  add_infinities_v1_c.set(fn(x17 : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise) raise) raise) raise {
+  add_infinities_v1_c.set(fn(x17 : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise) raise) raise) {
     let vars = x17
-    fn(x18 : @kernel.Thm) -> ((@kernel.Thm) -> ((@kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise) raise) raise {
+    fn(x18 : @kernel.Thm) -> ((@kernel.Thm) -> ((@kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise) raise) {
       let diff_thm = x18
-      fn(x19 : @kernel.Thm) -> ((@kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise) raise {
+      fn(x19 : @kernel.Thm) -> ((@kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise) {
         let normal_thm = x19
         fn(x20 : @kernel.Thm) -> (@kernel.Thm, (@kernel.Term, @kernel.Thm), (@kernel.Term, @kernel.Thm)) raise {
           let mat_thm = x20
@@ -383,16 +383,10 @@ pub fn tex() -> Ref[@list.List[(@kernel.Term, @kernel.Thm)]] {
 
 ///|
 /// tvars, tsgns, tdivs, tdiff, tnorm, tcont, tmat, tex
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   let t32 = Ref::{ val: @list.List([]) }
   let t33 = Ref::{ val: @bool.truth() }
-  let t34 = Ref::{ val: fn(x30 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
-    let x = x30
-    fn(x31 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
-      let _ = x31
-      x
-    }
-  } }
+  let t34 : Ref[(@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise] = Ref::{ val: (x30) => (_) => x30 }
   let t35 = Ref::{ val: @bool.truth() }
   let t36 = Ref::{ val: @bool.truth() }
   let t37 = Ref::{ val: @list.List([]) }
@@ -466,7 +460,7 @@ pub fn dedmatrix(x39 : @list.List[@kernel.Term], x40 : @list.List[@kernel.Thm], 
     let t47 = @equal.alpha_conv(@lib.hd(vars))
     let mat_thm8 = @equal.conv_rule(@equal.rator_conv(@equal.rand_conv((x48 : @kernel.Term) => @lists.list_conv(t47, x48))), mat_thm7)
     let ex_pairs = (@list.List([(v1, exthm1), (v2, exthm2)])).concat(new_ex_pairs)
-    let cont_p : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x49 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+    let cont_p : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x49 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
       let mat_thm_1 = x49
       fn(x50 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
         let ex_thms_1 = x50

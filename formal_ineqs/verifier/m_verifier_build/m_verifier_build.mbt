@@ -34,7 +34,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
     }
     @m_taylor.gen_partial_poly(i)(new_f)
   }, @lib.range(1L, n))
-  let get_partial : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x4 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let get_partial : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x4 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let i_1 = x4
     fn(x5 : @kernel.Thm) -> @kernel.Thm raise {
       let eq_th = x5
@@ -42,7 +42,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
       let partial_i = @m_taylor.gen_partial_poly(i_1)(t6)
       let pi = (fn(x7 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rator(@equal.lhand(x7))
-      })((fn(x8 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x8 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x8)
       })(partial_i))
       let t9 = @kernel.trans(@equal.ap_term(pi, eq_th), partial_i)
@@ -73,27 +73,27 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
   let lin_th = @m_taylor.gen_lin_approx_poly_thm(new_f, diff_th, partials)
   let diff2_th = @m_taylor.gen_diff2c_domain_poly(new_f)
   let second_th = @m_taylor.gen_second_bounded_poly_thm(new_f, partials2)
-  let replace_numeral : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x12 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let replace_numeral : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x12 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let i_3 = x12
     fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
       let th_1 = x13
       let t14 = @nums.mk_small_numeral(i_3)
       let t15 = @simp.rewrite_rule(@list.List([@arith_num.num_thm()]))
       let num_eq = t15(@arith_nat.numeral_to_num_conv(t14))
-      @simp.gen_rewrite_rule(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-        (fn(x22 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-          (fn(x16 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      @simp.gen_rewrite_rule(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+        (fn(x22 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+          (fn(x16 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
             let s17 = @equal.land_conv(x16)
             fn(x18 : @kernel.Term) -> @kernel.Thm raise {
               s17(x18)
             }
-          })((fn(x19 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          })((fn(x19 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
             let s20 = @equal.rator_conv(x19)
             fn(x21 : @kernel.Term) -> @kernel.Thm raise {
               s20(x21)
             }
           })(x22))
-        })((fn(x23 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        })((fn(x23 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s24 = @equal.depth_conv(x23)
           fn(x25 : @kernel.Term) -> @kernel.Thm raise {
             s24(x25)
@@ -120,7 +120,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
       @m_taylor.mk_eval_function_eq(pp0, eq_th_2)
     }, @lib.range(1L, i_5))
   }, @lib.range(1L, n))
-  let diff2_f : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x35 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let diff2_f : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(x35 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x36 : @kernel.Term) -> @kernel.Thm raise {
       ((x33 : @kernel.Term, x34 : @kernel.Term) => @m_taylor.eval_diff2_poly(diff2_th, x33, x34))(x35, x36)
     }
@@ -129,7 +129,7 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
   (VerificationFuns::{ taylor: eval_f, f: eval0, df: fn(x37 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
     let i_6 = x37
     @lib.list_nth(eval1, @lib.int64_to_int((i_6 - 1L)))
-  }, ddf: fn(x39 : Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) raise {
+  }, ddf: fn(x39 : Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) {
     let i_7 = x39
     fn(x40 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
       let j_2 = x40
@@ -140,6 +140,6 @@ pub fn mk_verification_functions_poly(x1 : Int64, x2 : @kernel.Term) -> ((Verifi
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

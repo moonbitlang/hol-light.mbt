@@ -2,7 +2,7 @@
 
 ///|
 /// problem_dir
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   problem_dir_c.set(Ref::{ val: "/tmp" })
 }
 
@@ -27,7 +27,7 @@ fn step_2() -> Unit raise {
     let th_1 = x6
     @kernel.eq_mp(@kernel.inst_rule(@list.List([(@kernel.rand(@equal.lhand(@kernel.concl(th_1))), ptm)]), pth), th_1)
   }
-  let orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise = fn(x7 : (Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise {
+  let orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise = fn(x7 : (Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) {
     let (c_2, th_2) = x7
     fn(x8 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise {
       let uths = x8
@@ -37,7 +37,7 @@ fn step_2() -> Unit raise {
   }
   let nth = @bool.spec(ptm, @class.taut(@term_syntax.parse_term("∀ p : Bool, !p == (p == false)")))
   let pth_1 = @bool.spec(ptm, @class.taut(@term_syntax.parse_term("∀ p : Bool, p == (!p == false)")))
-  let equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise = fn(x10 : (Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise {
+  let equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise = fn(x10 : (Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) {
     let (c_3, th_3) = x10
     fn(x11 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise {
       let uths_1 = x11
@@ -54,13 +54,13 @@ fn step_2() -> Unit raise {
   let upth_l = @bool.spec(ptm, @class.taut(@term_syntax.parse_term("∀ p : Bool, (false || p) == p")))
   let upth_r = @bool.spec(ptm, @class.taut(@term_syntax.parse_term("∀ p : Bool, (p || false) == p")))
   let upth_b = @class.taut(@term_syntax.parse_term("(false || false) == false"))
-  lrat_prove_gen_c.set(fn(x12 : (Int64) -> @kernel.Term raise) -> ((String) -> ((String) -> @kernel.Thm raise) raise) raise {
+  lrat_prove_gen_c.set(fn(x12 : (Int64) -> @kernel.Term raise) -> ((String) -> ((String) -> @kernel.Thm raise) raise) {
     let amap = x12
-    fn(x13 : String) -> ((String) -> @kernel.Thm raise) raise {
+    fn(x13 : String) -> ((String) -> @kernel.Thm raise) {
       let cnfname = x13
       fn(x14 : String) -> @kernel.Thm raise {
         let lratname = x14
-        let adjust : (String) -> String raise = fn(x15 : String) -> String raise {
+        let adjust : (String) -> String raise = fn(x15 : String) -> String {
           let s = x15
           if @lib.filename_is_relative(s) {
             @lib.filename_concat(problem_dir().val, s)
@@ -73,15 +73,15 @@ fn step_2() -> Unit raise {
         let prb = @dimacs.read_dimacs(probfile)
         let ctm = @dimacs.term_of_clauses(amap)(prb)
         let nvars = @lib.rev_itlist((x21 : @list.List[Int64], x22 : Int64) => @lib.rev_itlist(fn(x19 : Int64, x20 : Int64) -> Int64 raise {
-          (fn(x16 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x17 : Int64) -> Int64 raise {
+          (fn(x16 : Int64) -> ((Int64) -> Int64 raise) {
+            fn(x17 : Int64) -> Int64 {
               if (x16 >= x17) {
                 x16
               } else {
                 x17
               }
             }
-          })((fn(x18 : Int64) -> Int64 raise {
+          })((fn(x18 : Int64) -> Int64 {
             Int64::abs(x18)
           })(x19))(x20)
         }, x21, x22), prb, 0L)
@@ -125,7 +125,7 @@ fn step_2() -> Unit raise {
           let v_5 = x28
           @kernel.refl(@kernel.rator(@equal.lhand(@kernel.concl(@lib.array_get(upth_r_neg, @lib.int64_to_int(v_5))))))
         })
-        let unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise = fn(x29 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise {
+        let unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise = fn(x29 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) {
           let uths_2 = x29
           fn conv(x31 : @list.List[Int64], x32 : @kernel.Term) -> ((Int64, @kernel.Thm)) raise {
             let (cl_1, tm_1) = (x31, x32)
@@ -214,8 +214,8 @@ fn step_2() -> Unit raise {
                 More(ns, tail=More("d", tail=dnums)) => {
                   let n_2 = @lib.int64_of_string(ns)
                   let cls_p = @lib.rev_itlist(fn(x63 : String, x64 : @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise {
-                    (fn(x60 : Int64) -> ((@lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise) raise {
-                      fn(x61 : @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise {
+                    (fn(x60 : Int64) -> ((@lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise) {
+                      fn(x61 : @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] {
                         @lib.undefine(x60, x61)
                       }
                     })((fn(x62 : String) -> Int64 raise {
@@ -281,7 +281,7 @@ fn[TA] aux_l(x1 : @lib.Func[Int64, (TA, @kernel.Thm)], x2 : Int64, x3 : (@list.L
 }
 
 ///|
-fn[TB : Eq + @lib.OCompare + @lib.OHash] unitprops_l(unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise, equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, x36 : @lib.Func[TB, (@list.List[Int64], @kernel.Thm)]) -> ((@list.List[(Int64, @kernel.Thm)]) -> ((@list.List[TB]) -> @kernel.Thm raise) raise) raise {
+fn[TB : Eq + @lib.OCompare + @lib.OHash] unitprops_l(unitprop : (@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> (((@list.List[Int64], @kernel.Thm)) -> (Int64, @kernel.Thm) raise) raise, equify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, orify : ((Int64, @kernel.Thm)) -> ((@lib.Func[Int64, (@kernel.Thm, @kernel.Thm)]) -> @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)] raise) raise, x36 : @lib.Func[TB, (@list.List[Int64], @kernel.Thm)]) -> ((@list.List[(Int64, @kernel.Thm)]) -> ((@list.List[TB]) -> @kernel.Thm raise) raise) {
   let cls = x36
   fn rule(x38 : @lib.Func[Int64, (@kernel.Thm, @kernel.Thm)], x39 : @list.List[TB]) -> @kernel.Thm raise {
     let uths_3 = x38

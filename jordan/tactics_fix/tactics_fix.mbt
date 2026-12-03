@@ -2,7 +2,7 @@
 
 ///|
 /// hash_of_string
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   let prime200 = 1223L
   let prime = 8831L
   fn hashll(x1 : @list.List[String]) -> Int64 raise {
@@ -33,7 +33,7 @@ pub fn hash_of_string(x : String) -> Int64 raise {
 
 ///|
 /// saved_hashstring
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   saved_hashstring_c.set(Ref::{ val: @lib.hashtbl_create(300) })
 }
 
@@ -56,14 +56,14 @@ pub fn save_hashstring(x4 : String) -> Unit raise {
 
 ///|
 /// `mem_hashstring`
-pub fn mem_hashstring(x6 : String) -> Bool raise {
+pub fn mem_hashstring(x6 : String) -> Bool {
   let s = x6
   @lib.hashtbl_mem(saved_hashstring().val, s)
 }
 
 ///|
 /// `remove_hashstring`
-pub fn remove_hashstring(x7 : String) -> Unit raise {
+pub fn remove_hashstring(x7 : String) -> Unit {
   let s = x7
   @lib.hashtbl_remove(saved_hashstring().val, s)
 }
@@ -103,7 +103,7 @@ pub fn memhash_of_string(x9 : String) -> Int64 raise {
 
 ///|
 /// hash_of_type
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   let prime150 = 863L
   let prime160 = 941L
   let prime180 = 1069L
@@ -154,7 +154,7 @@ fn hasht_l(prime190 : Int64, prime1200 : Int64, prime150 : Int64, prime160 : Int
 
 ///|
 /// `rename_var`
-pub fn rename_var(x14 : Int64, x15 : @kernel.Term) -> @kernel.Term raise {
+pub fn rename_var(x14 : Int64, x15 : @kernel.Term) -> @kernel.Term {
   let n = x14
   let v = x15
   let t16 = @kernel.type_of(v)
@@ -163,7 +163,7 @@ pub fn rename_var(x14 : Int64, x15 : @kernel.Term) -> @kernel.Term raise {
 
 ///|
 /// paform
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   fn raform(x17 : Int64, x18 : @list.List[(@kernel.Term, @kernel.Term)], x19 : @kernel.Term) -> @kernel.Term raise {
     let n = x17
     let env = x18
@@ -195,7 +195,7 @@ pub fn paform(x : @kernel.Term) -> @kernel.Term raise {
 
 ///|
 /// hash_of_term
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   let prime1220 = 9887L
   let prime210 = 1291L
   let prime220 = 1373L
@@ -341,7 +341,7 @@ pub fn print_goalstate_hashed(x35 : Int64, x36 : ((@list.List[@kernel.Term], (@l
       (fn(x39 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> Unit raise {
         print_goal_hashed(x39.0, x39.1)
       })((fn(x42 : Int64) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
-        (fn(x40 : Int64) -> ((@list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise) raise {
+        (fn(x40 : Int64) -> ((@list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise) {
           fn(x41 : @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)]) -> (@list.List[(String, @kernel.Thm)], @kernel.Term) raise {
             @lib.el(@lib.int64_to_int(x40), x41)
           }
@@ -377,7 +377,7 @@ pub fn print_goalstack_hashed(x44 : @list.List[((@list.List[@kernel.Term], (@lis
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

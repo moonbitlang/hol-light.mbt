@@ -33,7 +33,7 @@ pub fn real_field(@kernel.Term) -> @kernel.Thm raise
 
 pub fn real_grow_shrink() -> @kernel.Thm
 
-pub fn real_ideal_cofactors(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @list.List[@kernel.Term] raise) raise
+pub fn real_ideal_cofactors(@list.List[@kernel.Term]) -> (@kernel.Term) -> @list.List[@kernel.Term] raise
 
 pub fn real_ideal_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 

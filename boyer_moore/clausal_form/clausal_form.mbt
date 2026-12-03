@@ -659,7 +659,7 @@ pub fn has_boolean_args_and_result(x75 : @kernel.Term) -> Bool raise {
   let tm = x75
   try {
     let args = @basics.strip_comb(tm).1
-    let t77 = @lib.map(fn(x76 : @kernel.Term) -> @kernel.HolType raise {
+    let t77 = @lib.map(fn(x76 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x76)
     }, args)
     let types = t77.prepend(@kernel.type_of(tm))

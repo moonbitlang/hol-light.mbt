@@ -2,7 +2,7 @@
 
 ///|
 /// points
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   points_c.set(@list.List([((0L, (-1L)), (0L, (-1L)), (2L, 0L)), ((0L, (-1L)), (0L, 0L), (2L, 0L)), ((0L, (-1L)), (0L, 1L), (2L, 0L)), ((0L, (-1L)), (2L, 0L), (0L, (-1L))), ((0L, (-1L)), (2L, 0L), (0L, 0L)), ((0L, (-1L)), (2L, 0L), (0L, 1L)), ((0L, 0L), (0L, (-1L)), (2L, 0L)), ((0L, 0L), (0L, 0L), (2L, 0L)), ((0L, 0L), (0L, 1L), (2L, 0L)), ((0L, 0L), (2L, 0L), ((-2L), 0L)), ((0L, 0L), (2L, 0L), (0L, (-1L))), ((0L, 0L), (2L, 0L), (0L, 0L)), ((0L, 0L), (2L, 0L), (0L, 1L)), ((0L, 0L), (2L, 0L), (2L, 0L)), ((0L, 1L), (0L, (-1L)), (2L, 0L)), ((0L, 1L), (0L, 0L), (2L, 0L)), ((0L, 1L), (0L, 1L), (2L, 0L)), ((0L, 1L), (2L, 0L), (0L, (-1L))), ((0L, 1L), (2L, 0L), (0L, 0L)), ((0L, 1L), (2L, 0L), (0L, 1L)), ((2L, 0L), ((-2L), 0L), (0L, 0L)), ((2L, 0L), (0L, (-1L)), (0L, (-1L))), ((2L, 0L), (0L, (-1L)), (0L, 0L)), ((2L, 0L), (0L, (-1L)), (0L, 1L)), ((2L, 0L), (0L, 0L), ((-2L), 0L)), ((2L, 0L), (0L, 0L), (0L, (-1L))), ((2L, 0L), (0L, 0L), (0L, 0L)), ((2L, 0L), (0L, 0L), (0L, 1L)), ((2L, 0L), (0L, 0L), (2L, 0L)), ((2L, 0L), (0L, 1L), (0L, (-1L))), ((2L, 0L), (0L, 1L), (0L, 0L)), ((2L, 0L), (0L, 1L), (0L, 1L)), ((2L, 0L), (2L, 0L), (0L, 0L))]))
 }
 
@@ -17,10 +17,10 @@ pub fn points() -> @list.List[((Int64, Int64), (Int64, Int64), (Int64, Int64))] 
 
 ///|
 /// ortho
-fn step_2() -> Unit raise {
-  let mult : ((Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise = fn(x1 : (Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise {
+fn step_2() -> Unit {
+  let mult : ((Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise = fn(x1 : (Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) {
     let (x1_1, y1) = x1
-    fn(x2 : (Int64, Int64)) -> (Int64, Int64) raise {
+    fn(x2 : (Int64, Int64)) -> (Int64, Int64) {
       let (x2_1, y2) = x2
       let t4 = (y1 * x2_1)
       let t5 = ((x1_1 * y2) + t4)
@@ -28,15 +28,15 @@ fn step_2() -> Unit raise {
       (((x1_1 * x2_1) + t3), t5)
     }
   }
-  let add : ((Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise = fn(x6 : (Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise {
+  let add : ((Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) raise = fn(x6 : (Int64, Int64)) -> (((Int64, Int64)) -> (Int64, Int64) raise) {
     let (x1_2, y1_1) = x6
-    fn(x7 : (Int64, Int64)) -> (Int64, Int64) raise {
+    fn(x7 : (Int64, Int64)) -> (Int64, Int64) {
       let (x2_2, y2_1) = x7
       let t8 = (y1_1 + y2_1)
       ((x1_2 + x2_2), t8)
     }
   }
-  let dot : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> ((((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise) raise = fn(x9 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> ((((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise) raise {
+  let dot : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> ((((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise) raise = fn(x9 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> ((((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise) {
     let (x1_3, y1_2, z1) = x9
     fn(x10 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (Int64, Int64) raise {
       let (x2_3, y2_2, z2) = x10
@@ -66,7 +66,7 @@ pub fn ortho(x : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int
 ///|
 /// opairs
 fn step_3() -> Unit raise {
-  opairs_c.set(@lib.filter(ortho, @lib.allpairs(fn(x17 : ((Int64, Int64), (Int64, Int64), (Int64, Int64)), x18 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64))) raise {
+  opairs_c.set(@lib.filter(ortho, @lib.allpairs(fn(x17 : ((Int64, Int64), (Int64, Int64), (Int64, Int64)), x18 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64))) {
     let a = x17
     let b = x18
     (a, b)
@@ -88,7 +88,7 @@ fn step_4() -> Unit raise {
   otrips_c.set(@lib.filter(fn(x19 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
     let (a, b, c) = x19
     (ortho((a, b)) && ortho((a, c)))
-  }, @lib.allpairs(fn(x20 : ((Int64, Int64), (Int64, Int64), (Int64, Int64)), x21 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64))) raise {
+  }, @lib.allpairs(fn(x20 : ((Int64, Int64), (Int64, Int64), (Int64, Int64)), x21 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64))) {
     let a_1 = x20
     let (b_1, c_1) = x21
     (a_1, b_1, c_1)
@@ -177,7 +177,7 @@ fn step_8() -> Unit raise {
     let x = x25
     let t30 = @tactics.conv_tac(@calc_rat.real_ring)
     let t29 = @tactics.mp_tac(sqrt_2_pow())
-    let t31 = @tactics.then_tac(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    let t31 = @tactics.then_tac(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s27 = @equal.rand_conv(x26)
       fn(x28 : @kernel.Term) -> @kernel.Thm raise {
         s27(x28)
@@ -258,18 +258,18 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
     let th2 = @kernel.assume_rule(p)
     @tactics.accept_tac(@kernel.eq_mp(@bool.eqf_intro(th1), th2))
   } else {
-    let prf_1 = @lib.filter(fn(x45 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
+    let prf_1 = @lib.filter(fn(x45 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool {
       let (a, _) = x45
       @lib.mem(a, set_0)
     }, opairs())
-    let prf_0 = @lib.filter(fn(x46 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
+    let prf_0 = @lib.filter(fn(x46 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool {
       let (a_1, b_1, _) = x46
       (@lib.mem(a_1, set_1) && @lib.mem(b_1, set_1))
     }, otrips())
-    let new_1 = @lib.map(fn(x47 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) raise {
+    let new_1 = @lib.map(fn(x47 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) {
       x47.1
     }, prf_1)
-    let new_0 = @lib.map(fn(x48 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) raise {
+    let new_0 = @lib.map(fn(x48 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> ((Int64, Int64), (Int64, Int64), (Int64, Int64)) {
       let (_, _, c_1) = x48
       c_1
     }, prf_0)
@@ -280,7 +280,7 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
     if (!@list.List::is_empty(del_0) || !@list.List::is_empty(del_1)) {
       let prv_0 : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise = fn(x49 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         let x = x49
-        let (a_4, b_4, _) = @lib.find(fn(x51 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
+        let (a_4, b_4, _) = @lib.find(fn(x51 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool {
           let (_, _, c_2) = x51
           (c_2 == x)
         }, prf_0)
@@ -288,7 +288,7 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
       }
       let prv_1 : (((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise = fn(x52 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
         let x_1 = x52
-        let (a_6, _) = @lib.find(fn(x54 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise {
+        let (a_6, _) = @lib.find(fn(x54 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool {
           let (_, c_3) = x54
           (c_3 == x_1)
         }, prf_1)
@@ -304,7 +304,7 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
       let t58 = @list.List([@tactics.thenl(@tactics.repeat_tac(@tactics.conj_tac), tacs), @tactics.all_tac])
       @tactics.then_tac(@tactics.thenl(@tactics.subgoal_then(newuns, @tactics.strip_assume_tac), t58), t59)
     } else {
-      let v = @lib.find(fn(x60 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> Bool raise {
+      let v = @lib.find(fn(x60 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> Bool {
         let i = x60
         (!@lib.mem(i, set_0) && !@lib.mem(i, set_1))
       }, points())
@@ -320,7 +320,7 @@ pub fn kochen_specker_tac(x42 : @list.List[((Int64, Int64), (Int64, Int64), (Int
 fn step_11() -> Unit raise {
   let t73 = kochen_specker_tac(@list.List([]), @list.List([]))
   let t72 = @tactics.map_every(fn(x71 : (((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x68 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+    (fn(x68 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s69 = @tactics.assume_tac(x68)
       fn(x70 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         s69(x70)
@@ -328,7 +328,7 @@ fn step_11() -> Unit raise {
     })(prove_orthogonal(x71))
   }, opairs())
   let t67 = @tactics.map_every(fn(x66 : ((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x63 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+    (fn(x63 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s64 = @tactics.assume_tac(x63)
       fn(x65 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         s64(x65)
@@ -368,12 +368,12 @@ pub fn nontrivial_cross() -> @kernel.Thm {
 /// KOCHEN_SPECKER_PARADOX
 fn step_13() -> Unit raise {
   let t86 = @meson.asm_meson_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("!(1 == 0)")), nontrivial_cross(), @Vectors.orthogonal_cross()]))
-  let t85 = @tactics.disch_then(fn(x83 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t85 = @tactics.disch_then(fn(x83 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x83
     @tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(th))
   })
   let t82 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
-  let t81 = @tactics.pop_assum(fn(x78 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t81 = @tactics.pop_assum(fn(x78 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s79 = @tactics.mp_tac(x78)
     fn(x80 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s79(x80)

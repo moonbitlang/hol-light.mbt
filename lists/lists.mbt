@@ -767,16 +767,16 @@ fn step_39() -> Unit raise {
   let t50 = @simp.gen_rewrite_tac(
     fn(
       x49 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x43 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s44 = @equal.rand_conv(x43)
         fn(x45 : @kernel.Term) -> @kernel.Thm raise { s44(x45) }
       })(
         (fn(
           x46 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s47 = @equal.rand_conv(x46)
           fn(x48 : @kernel.Term) -> @kernel.Thm raise { s47(x48) }
         })(x49),
@@ -2101,7 +2101,7 @@ fn step_82() -> Unit raise {
   let t157 = @simp.gen_rewrite_tac(
     fn(
       x154 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s155 = @equal.rand_conv(x154)
       fn(x156 : @kernel.Term) -> @kernel.Thm raise { s155(x156) }
     },
@@ -2618,7 +2618,7 @@ fn step_97() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s195 = @tactics.mp_tac(x194)
       fn(
         x196 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2737,7 +2737,7 @@ fn step_98() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s209 = @tactics.mp_tac(x208)
       fn(
         x210 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3964,7 +3964,7 @@ pub fn mono_all2() -> @kernel.Thm {
 
 ///|
 /// lists.ml:734
-fn step_133() -> Unit raise {
+fn step_133() -> Unit {
   @ind_defs.monotonicity_theorems().val = @list.List([mono_all(), mono_all2()]).concat(
     @ind_defs.monotonicity_theorems().val,
   )
@@ -4003,8 +4003,8 @@ fn step_134() -> Unit raise {
     fn(x317 : @kernel.Term, x318 : @kernel.Term) -> Bool raise {
       let s319 = (fn(
         x315 : @kernel.Term,
-      ) -> ((@kernel.Term) -> Bool raise) raise {
-        fn(x316 : @kernel.Term) -> Bool raise { @lib.compare(x315, x316) < 0 }
+      ) -> ((@kernel.Term) -> Bool raise) {
+        fn(x316 : @kernel.Term) -> Bool { @lib.compare(x315, x316) < 0 }
       })(x317)
       s319(x318)
     },
@@ -4021,7 +4021,7 @@ fn step_134() -> Unit raise {
         ])
         match
           @lib.map(
-            fn(x322 : @kernel.Term) -> @kernel.Term raise {
+            fn(x322 : @kernel.Term) -> @kernel.Term {
               ((x321 : @kernel.Term) => @kernel.inst(tyin, x321))(x322)
             },
             avars,
@@ -4029,7 +4029,7 @@ fn step_134() -> Unit raise {
           More(h_tm, tail=More(n_tm, tail=More(t_tm, tail=Empty))) =>
             match
               @lib.map(
-                fn(x324 : @kernel.Thm) -> @kernel.Thm raise {
+                fn(x324 : @kernel.Thm) -> @kernel.Thm {
                   ((x323 : @kernel.Thm) => @kernel.inst_type(tyin, x323))(x324)
                 },
                 pths,
@@ -4107,8 +4107,8 @@ fn step_135() -> Unit raise {
     fn(x329 : @kernel.Term, x330 : @kernel.Term) -> Bool raise {
       let s331 = (fn(
         x327 : @kernel.Term,
-      ) -> ((@kernel.Term) -> Bool raise) raise {
-        fn(x328 : @kernel.Term) -> Bool raise { @lib.compare(x327, x328) < 0 }
+      ) -> ((@kernel.Term) -> Bool raise) {
+        fn(x328 : @kernel.Term) -> Bool { @lib.compare(x327, x328) < 0 }
       })(x329)
       s331(x330)
     },
@@ -4126,7 +4126,7 @@ fn step_135() -> Unit raise {
         ])
         match
           @lib.map(
-            fn(x334 : @kernel.Term) -> @kernel.Term raise {
+            fn(x334 : @kernel.Term) -> @kernel.Term {
               ((x333 : @kernel.Term) => @kernel.inst(tyin, x333))(x334)
             },
             avars,
@@ -4137,7 +4137,7 @@ fn step_135() -> Unit raise {
           ) =>
             match
               @lib.map(
-                fn(x336 : @kernel.Thm) -> @kernel.Thm raise {
+                fn(x336 : @kernel.Thm) -> @kernel.Thm {
                   ((x335 : @kernel.Thm) => @kernel.inst_type(tyin, x335))(x336)
                 },
                 pths,
@@ -4213,8 +4213,8 @@ fn step_136() -> Unit raise {
     fn(x341 : @kernel.Term, x342 : @kernel.Term) -> Bool raise {
       let s343 = (fn(
         x339 : @kernel.Term,
-      ) -> ((@kernel.Term) -> Bool raise) raise {
-        fn(x340 : @kernel.Term) -> Bool raise { @lib.compare(x339, x340) < 0 }
+      ) -> ((@kernel.Term) -> Bool raise) {
+        fn(x340 : @kernel.Term) -> Bool { @lib.compare(x339, x340) < 0 }
       })(x341)
       s343(x342)
     },
@@ -4229,7 +4229,7 @@ fn step_136() -> Unit raise {
         ])
         match
           @lib.map(
-            fn(x346 : @kernel.Term) -> @kernel.Term raise {
+            fn(x346 : @kernel.Term) -> @kernel.Term {
               ((x345 : @kernel.Term) => @kernel.inst(tyin, x345))(x346)
             },
             avars,
@@ -4237,7 +4237,7 @@ fn step_136() -> Unit raise {
           More(h_tm, tail=More(l_tm, tail=More(t_tm, tail=Empty))) =>
             match
               @lib.map(
-                fn(x348 : @kernel.Thm) -> @kernel.Thm raise {
+                fn(x348 : @kernel.Thm) -> @kernel.Thm {
                   ((x347 : @kernel.Thm) => @kernel.inst_type(tyin, x347))(x348)
                 },
                 pths,
@@ -4310,8 +4310,8 @@ fn step_137() -> Unit raise {
     fn(x353 : @kernel.Term, x354 : @kernel.Term) -> Bool raise {
       let s355 = (fn(
         x351 : @kernel.Term,
-      ) -> ((@kernel.Term) -> Bool raise) raise {
-        fn(x352 : @kernel.Term) -> Bool raise { @lib.compare(x351, x352) < 0 }
+      ) -> ((@kernel.Term) -> Bool raise) {
+        fn(x352 : @kernel.Term) -> Bool { @lib.compare(x351, x352) < 0 }
       })(x353)
       s355(x354)
     },
@@ -4329,7 +4329,7 @@ fn step_137() -> Unit raise {
         ])
         match
           @lib.map(
-            fn(x358 : @kernel.Term) -> @kernel.Term raise {
+            fn(x358 : @kernel.Term) -> @kernel.Term {
               ((x357 : @kernel.Term) => @kernel.inst(tyin, x357))(x358)
             },
             avars,
@@ -4340,7 +4340,7 @@ fn step_137() -> Unit raise {
           ) =>
             match
               @lib.map(
-                fn(x360 : @kernel.Thm) -> @kernel.Thm raise {
+                fn(x360 : @kernel.Thm) -> @kernel.Thm {
                   ((x359 : @kernel.Thm) => @kernel.inst_type(tyin, x359))(x360)
                 },
                 pths,
@@ -4547,7 +4547,7 @@ fn step_140() -> Unit raise {
       raise Failure("code_of_term")
     } else {
       @lib.itlist(
-        fn(x364 : Bool, x365 : Int64) -> Int64 raise {
+        fn(x364 : Bool, x365 : Int64) -> Int64 {
           let b = x364
           let f_1 = x365
           if b {
@@ -4638,7 +4638,7 @@ fn step_140() -> Unit raise {
     x379 : Char,
   ) -> @kernel.Term raise {
     mk_code_1(
-      (fn(x378 : Char) -> Int64 raise { Int::to_int64(Char::to_int(x378)) })(
+      (fn(x378 : Char) -> Int64 { Int::to_int64(Char::to_int(x378)) })(
         x379,
       ),
     )
@@ -4788,7 +4788,7 @@ fn step_140() -> Unit raise {
   }
   let char_distinctness : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
     x420 : @kernel.Term,
-  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let c1 = x420
     fn(x421 : @kernel.Term) -> @kernel.Thm raise {
       let c2 = x421
@@ -4922,7 +4922,7 @@ fn step_140() -> Unit raise {
   }
   let string_distinctness_1 : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
     x439 : @kernel.Term,
-  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x440 : @kernel.Term) -> @kernel.Thm raise {
       string_distinctness(x439, x440)
     }

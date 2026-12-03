@@ -11,6 +11,4 @@ import {
   "moonbitlang/core/bigint",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "informal_matan.mbt" ])

@@ -2,7 +2,7 @@
 
 ///|
 /// copverb
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   copverb_c.set(Ref::{ val: false, })
 }
 
@@ -30,7 +30,7 @@ pub fn[TA, TB, TC] op_percent(
 
 ///|
 /// `const`
-pub fn[TA, TB] const_(x7 : TA, _ : TB) -> TA raise {
+pub fn[TA, TB] const_(x7 : TA, _ : TB) -> TA {
   let x = x7
   x
 }
@@ -80,7 +80,7 @@ fn[TB] go_l(
 /// `nth_rest`
 pub fn[TA] nth_rest(
   x19 : Int64,
-) -> ((@list.List[TA]) -> (TA, (@list.List[TA], @list.List[TA])) raise) raise {
+) -> ((@list.List[TA]) -> (TA, (@list.List[TA], @list.List[TA])) raise) {
   let n = x19
   (x24 : @list.List[TA]) => go_l_1(@list.List([]), n, x24)
 }
@@ -129,7 +129,7 @@ pub fn[TA] insert_at(
 /// `take_drop`
 pub fn[TA] take_drop(
   x30 : Int64,
-) -> ((@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise) raise {
+) -> ((@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise) {
   let n = x30
   (x35 : @list.List[TA]) => go_l_2(@list.List([]), n, x35)
 }
@@ -193,12 +193,12 @@ pub fn[TA, TB] concat_map(
 
 ///|
 /// fsum
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   fsum_c.set(x49 => {
     @lib.fold_left(
       fn(x46 : Double, x47 : Double) -> Double raise {
-        let s48 = (fn(x44 : Double) -> ((Double) -> Double raise) raise {
-          fn(x45 : Double) -> Double raise { x44 + x45 }
+        let s48 = (fn(x44 : Double) -> ((Double) -> Double raise) {
+          fn(x45 : Double) -> Double { x44 + x45 }
         })(x46)
         s48(x47)
       },
@@ -273,7 +273,7 @@ pub fn[TA] fold_right1(
 fn[TA, TB, TC] fold_left_map(
   x58 : (TA) -> ((TC) -> (TA, TB) raise) raise,
   x59 : TA,
-) -> ((@list.List[TC]) -> (TA, @list.List[TB]) raise) raise {
+) -> ((@list.List[TC]) -> (TA, @list.List[TB]) raise) {
   let f = x58
   let acc = x59
   x63 => {
@@ -307,9 +307,9 @@ pub fn[TA, TB, TC] fold_map(
 ///|
 /// `filter_map`
 pub fn[TA, TB] filter_map(
-  x72 : (TB) -> TA? raise,
+  x72 : (TB) -> TA? raise?,
   x73 : @list.List[TB],
-) -> @list.List[TA] raise {
+) -> @list.List[TA] raise? {
   let f = x72
   match x73 {
     Empty => @list.List([])
@@ -383,11 +383,11 @@ fn hol_of_var(x : Int64) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
 
 ///|
 /// reset_vars, fol_of_var, hol_of_var
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   let vstore = Ref::{ val: @list.List([]), }
   let gstore = Ref::{ val: @list.List([]), }
   let vcounter = Ref::{ val: 0L, }
-  let inc_vcounter : (Unit) -> Int64 raise = fn(x78 : Unit) -> Int64 raise {
+  let inc_vcounter : (Unit) -> Int64 raise = fn(x78 : Unit) -> Int64 {
     let _ = x78
     let n = vcounter.val
     let m = (n + 1L)
@@ -397,7 +397,7 @@ fn step_3() -> Unit raise {
     }
     n
   }
-  let reset_vars : (Unit) -> Unit raise = fn(x79 : Unit) -> Unit raise {
+  let reset_vars : (Unit) -> Unit raise = fn(x79 : Unit) -> Unit {
     let _ = x79
     {
       vstore.val = @list.List([])
@@ -445,7 +445,7 @@ fn step_3() -> Unit raise {
   }
   let hol_of_var : (Int64) -> ((@kernel.HolType) -> @kernel.Term raise) raise = fn(
     x83 : Int64,
-  ) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
+  ) -> ((@kernel.HolType) -> @kernel.Term raise) {
     let v_1 = x83
     fn(x84 : @kernel.HolType) -> @kernel.Term raise {
       let ty = x84
@@ -505,7 +505,7 @@ fn hol_of_const(x : Int64) -> @kernel.Term raise {
 
 ///|
 /// reset_consts, fol_of_const, hol_of_const
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   let (reset_consts, fol_of_const, hol_of_const) = (
     @meson.reset_consts, @meson.fol_of_const, @meson.hol_of_const,
   )
@@ -671,7 +671,7 @@ pub fn hol_of_literal(
 
 ///|
 /// fol_of_hol_clauses
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   let fol_of_hol_clause : (@kernel.Thm) -> @list.List[
     (
       (
@@ -701,7 +701,7 @@ fn step_5() -> Unit raise {
     )
     let basics = mk_contraposes_l(0L, th_1, @list.List([]), flits, @list.List([]))
     if @lib.forall(
-        fn(x116 : (Int64, @list.List[@meson.FolTerm])) -> Bool raise {
+        fn(x116 : (Int64, @list.List[@meson.FolTerm])) -> Bool {
           let (p, _) = x116
           p < 0L
         },
@@ -713,7 +713,7 @@ fn step_5() -> Unit raise {
             @lib.map(
               fn(
                 x117 : (Int64, @list.List[@meson.FolTerm]),
-              ) -> (Int64, @list.List[@meson.FolTerm]) raise {
+              ) -> (Int64, @list.List[@meson.FolTerm]) {
                 @meson.mk_negated(x117.0, x117.1)
               },
               flits,
@@ -793,7 +793,7 @@ fn step_5() -> Unit raise {
             ),
             (Int64, @kernel.Thm),
           ),
-        ] raise) raise {
+        ] raise) {
           fn(
             x122 : @list.List[
               (
@@ -812,7 +812,7 @@ fn step_5() -> Unit raise {
               ),
               (Int64, @kernel.Thm),
             ),
-          ] raise {
+          ] {
             ((
               x119 : @list.List[
                 (
@@ -849,14 +849,14 @@ fn step_5() -> Unit raise {
             ),
             (Int64, @kernel.Thm),
           ),
-        ) -> Int64 raise {
+        ) -> Int64 {
           (fn(
             x127 : (
               @list.List[(Int64, @list.List[@meson.FolTerm])],
               (Int64, @list.List[@meson.FolTerm]),
             ),
-          ) -> Int64 raise {
-            (fn(x125 : (Int64, @list.List[@meson.FolTerm])) -> Int64 raise {
+          ) -> Int64 {
+            (fn(x125 : (Int64, @list.List[@meson.FolTerm])) -> Int64 {
               x125.0
             })(
               (fn(
@@ -864,7 +864,7 @@ fn step_5() -> Unit raise {
                   @list.List[(Int64, @list.List[@meson.FolTerm])],
                   (Int64, @list.List[@meson.FolTerm]),
                 ),
-              ) -> (Int64, @list.List[@meson.FolTerm]) raise {
+              ) -> (Int64, @list.List[@meson.FolTerm]) {
                 x126.1
               })(x127),
             )
@@ -880,7 +880,7 @@ fn step_5() -> Unit raise {
             ) -> (
               @list.List[(Int64, @list.List[@meson.FolTerm])],
               (Int64, @list.List[@meson.FolTerm]),
-            ) raise {
+            ) {
               x128.0
             })(x129),
           )
@@ -902,7 +902,7 @@ fn step_5() -> Unit raise {
             (Int64, @kernel.Thm),
           ),
         ],
-      ) raise {
+      ) {
         let t_1 = x130
         (
           t_1,
@@ -915,18 +915,18 @@ fn step_5() -> Unit raise {
                 ),
                 (Int64, @kernel.Thm),
               ),
-            ) -> Bool raise {
+            ) -> Bool {
               (fn(
                 x135 : (
                   @list.List[(Int64, @list.List[@meson.FolTerm])],
                   (Int64, @list.List[@meson.FolTerm]),
                 ),
-              ) -> Bool raise {
-                (fn(x133 : (Int64, @list.List[@meson.FolTerm])) -> Bool raise {
-                  (fn(x131 : Int64) -> Bool raise { t_1 == x131 })(
+              ) -> Bool {
+                (fn(x133 : (Int64, @list.List[@meson.FolTerm])) -> Bool {
+                  (fn(x131 : Int64) -> Bool { t_1 == x131 })(
                     (fn(
                       x132 : (Int64, @list.List[@meson.FolTerm]),
-                    ) -> Int64 raise {
+                    ) -> Int64 {
                       x132.0
                     })(x133),
                   )
@@ -936,7 +936,7 @@ fn step_5() -> Unit raise {
                       @list.List[(Int64, @list.List[@meson.FolTerm])],
                       (Int64, @list.List[@meson.FolTerm]),
                     ),
-                  ) -> (Int64, @list.List[@meson.FolTerm]) raise {
+                  ) -> (Int64, @list.List[@meson.FolTerm]) {
                     x134.1
                   })(x135),
                 )
@@ -952,7 +952,7 @@ fn step_5() -> Unit raise {
                 ) -> (
                   @list.List[(Int64, @list.List[@meson.FolTerm])],
                   (Int64, @list.List[@meson.FolTerm]),
-                ) raise {
+                ) {
                   x136.0
                 })(x137),
               )
@@ -989,7 +989,7 @@ fn step_5() -> Unit raise {
             ),
           ],
         ),
-      ) -> Bool raise {
+      ) -> Bool {
         let (p_1, _) = x138
         let (q, _) = x139
         let t140 = Int64::abs(q)
@@ -1044,7 +1044,7 @@ pub fn fol_of_hol_clauses(
 fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] eqt_l(
   x106 : (TA, (TB, @kernel.Thm)),
   x107 : (TA, (TB, @kernel.Thm)),
-) -> Bool raise {
+) -> Bool {
   let (a1, (b1, c1)) = x106
   let (a2, (b2, c2)) = x107
   a1 == a2 && b1 == b2 && @basics.equals_thm(c1, c2)
@@ -1069,7 +1069,7 @@ fn[TC, TD] mk_contraposes_l(
       let nw = (
         (
           @lib.map(
-            fn(x113 : (Int64, TC)) -> (Int64, TC) raise {
+            fn(x113 : (Int64, TC)) -> (Int64, TC) {
               @meson.mk_negated(x113.0, x113.1)
             },
             used.concat(t),
@@ -1090,7 +1090,7 @@ fn[TC, TD] mk_contraposes_l(
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

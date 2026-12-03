@@ -40,6 +40,6 @@ import {
   "bobzhang/hol_light/testkit",
 } for "test"
 
-warnings = "-unused_error_type-text_segment_excceed"
+warnings = "-text_segment_excceed"
 
 formatter(ignore: [ "lucas_lehmer.mbt" ])

@@ -15,7 +15,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn quat_components_conv((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn quat_components_conv((@kernel.Term) -> @kernel.Thm raise) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn quat_trad_conv(@kernel.Term) -> @kernel.Thm raise
 

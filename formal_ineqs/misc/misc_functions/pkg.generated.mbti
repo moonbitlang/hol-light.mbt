@@ -13,7 +13,7 @@ pub fn[TA] error(String, @list.List[@kernel.Term], @list.List[@kernel.Thm]) -> T
 
 pub fn[TA] error_msg(String) -> TA raise
 
-pub fn[TA] gen_pow((TA) -> ((TA) -> TA raise) raise, TA) -> ((Int64) -> ((TA) -> TA raise) raise) raise
+pub fn[TA] gen_pow((TA) -> ((TA) -> TA raise) raise, TA) -> (Int64) -> ((TA) -> TA raise) raise
 
 pub fn load() -> Unit
 

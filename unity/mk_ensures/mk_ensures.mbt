@@ -32,7 +32,7 @@ pub fn exist_transition() -> @kernel.Thm {
 
 ///|
 /// Unity/mk_ensures.ml:32
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   @printer.parse_as_infix("EXIST_TRANSITION", (@mk_unless.tl_fix(), "right"))
 }
 

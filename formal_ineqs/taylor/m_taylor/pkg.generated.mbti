@@ -8,7 +8,7 @@ import {
 }
 
 // Values
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_to_hash(@lib.OHashtbl[TA, TB], Int64, TA, TB) -> Unit raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_to_hash(@lib.OHashtbl[TA, TB], Int64, TA, TB) -> Unit
 
 pub fn all2_all_zip() -> @kernel.Thm
 

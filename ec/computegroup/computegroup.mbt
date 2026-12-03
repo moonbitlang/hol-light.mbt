@@ -2,7 +2,7 @@
 
 ///|
 /// curve_clauses
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   curve_clauses_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -17,7 +17,7 @@ pub fn curve_clauses() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// curvezero_clauses
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   curvezero_clauses_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -32,7 +32,7 @@ pub fn curvezero_clauses() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// curveneg_clauses
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   curveneg_clauses_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -47,7 +47,7 @@ pub fn curveneg_clauses() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// curveadd_clauses
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   curveadd_clauses_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -62,7 +62,7 @@ pub fn curveadd_clauses() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// ecgroup_carriers
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   ecgroup_carriers_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -77,7 +77,7 @@ pub fn ecgroup_carriers() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// ecgroup_ids
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   ecgroup_ids_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -92,7 +92,7 @@ pub fn ecgroup_ids() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// ecgroup_invs
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   ecgroup_invs_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -107,7 +107,7 @@ pub fn ecgroup_invs() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// ecgroup_muls
-fn step_8() -> Unit raise {
+fn step_8() -> Unit {
   ecgroup_muls_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -122,7 +122,7 @@ pub fn ecgroup_muls() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// `add_curve`
-pub fn add_curve(x1 : @kernel.Thm) -> Unit raise {
+pub fn add_curve(x1 : @kernel.Thm) -> Unit {
   let th = x1
   {
     curve_clauses().val = @lib.insert(th, curve_clauses().val)
@@ -132,7 +132,7 @@ pub fn add_curve(x1 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `add_curvezero`
-pub fn add_curvezero(x2 : @kernel.Thm) -> Unit raise {
+pub fn add_curvezero(x2 : @kernel.Thm) -> Unit {
   let th = x2
   {
     curvezero_clauses().val = @lib.insert(th, curvezero_clauses().val)
@@ -142,7 +142,7 @@ pub fn add_curvezero(x2 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `add_curveneg`
-pub fn add_curveneg(x3 : @kernel.Thm) -> Unit raise {
+pub fn add_curveneg(x3 : @kernel.Thm) -> Unit {
   let th = x3
   {
     curveneg_clauses().val = @lib.insert(th, curveneg_clauses().val)
@@ -152,7 +152,7 @@ pub fn add_curveneg(x3 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `add_curveadd`
-pub fn add_curveadd(x4 : @kernel.Thm) -> Unit raise {
+pub fn add_curveadd(x4 : @kernel.Thm) -> Unit {
   let th = x4
   {
     curveadd_clauses().val = @lib.insert(th, curveadd_clauses().val)
@@ -194,13 +194,13 @@ pub fn ecgroup_carrier_conv(x7 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x7
   let t16 = @equal.depth_conv(@equal.orelsec(@ringtheory.integer_mod_ring_red_conv, @int.int_red_conv))
   let t15 = @simp.rewrite_conv(@list.List([@ringtheory.in_integer_mod_ring_carrier()]))
-  let t14 = @simp.gen_rewrite_conv(fn(x13 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t14 = @simp.gen_rewrite_conv(fn(x13 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x13
   }, curve_clauses().val)
-  let t12 = @simp.gen_rewrite_conv(fn(x11 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t12 = @simp.gen_rewrite_conv(fn(x11 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x11
   }, @list.List([@sets.in_()]))
-  @equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x8 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @equal.thenc(@equal.thenc(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x8 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s9 = @equal.rand_conv(x8)
     fn(x10 : @kernel.Term) -> @kernel.Thm raise {
       s9(x10)
@@ -213,10 +213,10 @@ pub fn ecgroup_carrier_conv(x7 : @kernel.Term) -> @kernel.Thm raise {
 pub fn ecgroup_id_conv(x17 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x17
   let t20 = @equal.depth_conv(@ringtheory.integer_mod_ring_red_conv)
-  let t21 = @equal.try_conv(@equal.thenc(@simp.gen_rewrite_conv(fn(x19 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t21 = @equal.try_conv(@equal.thenc(@simp.gen_rewrite_conv(fn(x19 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x19
   }, curvezero_clauses().val), t20))
-  @equal.thenc(@simp.gen_rewrite_conv(fn(x18 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @equal.thenc(@simp.gen_rewrite_conv(fn(x18 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x18
   }, ecgroup_ids().val), t21)(tm)
 }
@@ -226,10 +226,10 @@ pub fn ecgroup_id_conv(x17 : @kernel.Term) -> @kernel.Thm raise {
 pub fn ecgroup_inv_conv(x22 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x22
   let t28 = @equal.depth_conv(@ringtheory.integer_mod_ring_red_conv)
-  let t27 = @simp.gen_rewrite_conv(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t27 = @simp.gen_rewrite_conv(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x26
   }, curveneg_clauses().val)
-  @equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x23 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x23 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s24 = @equal.rator_conv(x23)
     fn(x25 : @kernel.Term) -> @kernel.Thm raise {
       s24(x25)
@@ -240,7 +240,7 @@ pub fn ecgroup_inv_conv(x22 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// ECGROUP_MUL_CONV
 fn step_9() -> Unit raise {
-  let t30 = @simp.gen_rewrite_conv(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t30 = @simp.gen_rewrite_conv(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x29
   }, @list.List([@class.cond_clauses()]))
   let pconv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.rator_conv(@equal.land_conv(@equal.depth_conv(@equal.orelsec(@ringtheory.integer_mod_ring_red_conv, @int.int_red_conv)))), t30)
@@ -256,16 +256,16 @@ fn step_9() -> Unit raise {
   let bodyconv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@equal.repeatc(condconv), t32), t33)
   ecgroup_mul_conv_c.set(fn(x34 : @kernel.Term) -> @kernel.Thm raise {
     let tm_1 = x34
-    let t43 = @simp.gen_rewrite_conv(fn(x42 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    let t43 = @simp.gen_rewrite_conv(fn(x42 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x42
     }, curveadd_clauses().val)
-    @equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x41 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-      (fn(x35 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    @equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x41 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+      (fn(x35 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s36 = @equal.rator_conv(x35)
         fn(x37 : @kernel.Term) -> @kernel.Thm raise {
           s36(x37)
         }
-      })((fn(x38 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      })((fn(x38 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s39 = @equal.rator_conv(x38)
         fn(x40 : @kernel.Term) -> @kernel.Thm raise {
           s39(x40)
@@ -293,16 +293,16 @@ fn step_10() -> Unit raise {
   let t45 = @simp.rewrite_tac(@list.List([@arith.bit0()]))
   let t47 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.mult_2()])), t45), t46)
   let dth = @tactics.prove(@term_syntax.parse_term("NUMERAL(BIT0((n : Num))) == 2 * NUMERAL(n)"), t47)
-  let num_half_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x48 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let num_half_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x48 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x48
   }, @list.List([dth]))
   let conv_0 : (@kernel.Term) -> @kernel.Thm raise = fn(x49 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x49
-    @equal.thenc(@simp.gen_rewrite_conv(fn(x50 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    @equal.thenc(@simp.gen_rewrite_conv(fn(x50 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x50
     }, @list.List([@bool.conjunct1(@grouptheory.group_pow())])), ecgroup_id_conv)(tm)
   }
-  let conv_1 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x51 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let conv_1 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x51 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x51
   }, @list.List([@bool.conjunct2(@grouptheory.group_pow())]))
   let conv_2 : (@kernel.Term) -> @kernel.Thm raise = @drule.part_match(fn(x52 : @kernel.Term) -> @kernel.Term raise {

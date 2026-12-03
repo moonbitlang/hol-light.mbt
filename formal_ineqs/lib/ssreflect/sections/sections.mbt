@@ -18,7 +18,7 @@ pub fn revert_proof_step(x1 : Unit) -> @tactics.Goalstack raise {
 
 ///|
 /// fast_load_flag
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   fast_load_flag_c.set(Ref::{ val: false })
 }
 
@@ -81,7 +81,7 @@ pub impl @lib.OHash for SectionInfo with fn ohash_visit(self, h) {
 
 ///|
 /// empty_section
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   empty_section_c.set(SectionInfo::{ vars: @list.List([]), hyps: @list.List([]), types: @list.List([]), lemmas: @list.List([]) })
 }
 
@@ -96,7 +96,7 @@ pub fn empty_section() -> SectionInfo {
 
 ///|
 /// section_stack
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   section_stack_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -115,7 +115,7 @@ pub fn begin_section(x2 : String) -> Unit raise {
   let name = x2
   let sections = section_stack().val
   if @lib.can(fn(x5 : String) -> Ref[SectionInfo] raise {
-    (fn(x3 : String) -> ((@list.List[(String, Ref[SectionInfo])]) -> Ref[SectionInfo] raise) raise {
+    (fn(x3 : String) -> ((@list.List[(String, Ref[SectionInfo])]) -> Ref[SectionInfo] raise) {
       fn(x4 : @list.List[(String, Ref[SectionInfo])]) -> Ref[SectionInfo] raise {
         @lib.assoc(x3, x4)
       }
@@ -153,7 +153,7 @@ pub fn end_section(x6 : String) -> Unit raise {
 
 ///|
 /// `end_all_sections`
-pub fn end_all_sections(x7 : Unit) -> Unit raise {
+pub fn end_all_sections(x7 : Unit) -> Unit {
   let _ = x7
   {
     section_stack().val = @list.List([])
@@ -169,7 +169,7 @@ pub fn current_section_vars(x8 : Unit) -> @list.List[@kernel.Term] raise {
     @list.List([])
   } else {
     let t10 = section_stack().val
-    ((fn(x9 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+    ((fn(x9 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
       x9.1
     })(@lib.hd(t10)).val).vars
   }
@@ -183,7 +183,7 @@ pub fn current_section_hyps(x11 : Unit) -> @list.List[(String, @kernel.Term)] ra
     @list.List([])
   } else {
     let t13 = section_stack().val
-    ((fn(x12 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+    ((fn(x12 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
       x12.1
     })(@lib.hd(t13)).val).hyps
   }
@@ -191,9 +191,9 @@ pub fn current_section_hyps(x11 : Unit) -> @list.List[(String, @kernel.Term)] ra
 
 ///|
 /// `section_vars`
-pub fn section_vars(x14 : Unit) -> @list.List[@kernel.Term] raise {
+pub fn section_vars(x14 : Unit) -> @list.List[@kernel.Term] {
   let _ = x14
-  let vars = @lib.map(fn(x15 : (String, Ref[SectionInfo])) -> @list.List[@kernel.Term] raise {
+  let vars = @lib.map(fn(x15 : (String, Ref[SectionInfo])) -> @list.List[@kernel.Term] {
     let (_, s) = x15
     (s.val).vars
   }, section_stack().val)
@@ -202,9 +202,9 @@ pub fn section_vars(x14 : Unit) -> @list.List[@kernel.Term] raise {
 
 ///|
 /// `section_types`
-pub fn section_types(x16 : Unit) -> @list.List[(String, @kernel.HolType)] raise {
+pub fn section_types(x16 : Unit) -> @list.List[(String, @kernel.HolType)] {
   let _ = x16
-  let types = @lib.map(fn(x17 : (String, Ref[SectionInfo])) -> @list.List[(String, @kernel.HolType)] raise {
+  let types = @lib.map(fn(x17 : (String, Ref[SectionInfo])) -> @list.List[(String, @kernel.HolType)] {
     let (_, s) = x17
     (s.val).types
   }, section_stack().val)
@@ -213,9 +213,9 @@ pub fn section_types(x16 : Unit) -> @list.List[(String, @kernel.HolType)] raise 
 
 ///|
 /// `section_hyps`
-pub fn section_hyps(x18 : Unit) -> @list.List[(String, @kernel.Term)] raise {
+pub fn section_hyps(x18 : Unit) -> @list.List[(String, @kernel.Term)] {
   let _ = x18
-  let hyps = @lib.map(fn(x19 : (String, Ref[SectionInfo])) -> @list.List[(String, @kernel.Term)] raise {
+  let hyps = @lib.map(fn(x19 : (String, Ref[SectionInfo])) -> @list.List[(String, @kernel.Term)] {
     let (_, s) = x19
     (s.val).hyps
   }, section_stack().val)
@@ -224,9 +224,9 @@ pub fn section_hyps(x18 : Unit) -> @list.List[(String, @kernel.Term)] raise {
 
 ///|
 /// `section_lemmas`
-pub fn section_lemmas(x20 : Unit) -> @list.List[(String, @kernel.Thm)] raise {
+pub fn section_lemmas(x20 : Unit) -> @list.List[(String, @kernel.Thm)] {
   let _ = x20
-  let lemmas = @lib.map(fn(x21 : (String, Ref[SectionInfo])) -> @list.List[(String, @kernel.Thm)] raise {
+  let lemmas = @lib.map(fn(x21 : (String, Ref[SectionInfo])) -> @list.List[(String, @kernel.Thm)] {
     let (_, s) = x21
     (s.val).lemmas
   }, section_stack().val)
@@ -235,12 +235,12 @@ pub fn section_lemmas(x20 : Unit) -> @list.List[(String, @kernel.Thm)] raise {
 
 ///|
 /// `section_labels`
-pub fn section_labels(x22 : Unit) -> @list.List[String] raise {
+pub fn section_labels(x22 : Unit) -> @list.List[String] {
   let _ = x22
-  let hyp_names = @lib.map(fn(x23 : (String, @kernel.Term)) -> String raise {
+  let hyp_names = @lib.map(fn(x23 : (String, @kernel.Term)) -> String {
     x23.0
   }, section_hyps(()))
-  let lemma_names = @lib.map(fn(x24 : (String, @kernel.Thm)) -> String raise {
+  let lemma_names = @lib.map(fn(x24 : (String, @kernel.Thm)) -> String {
     x24.0
   }, section_lemmas(()))
   hyp_names.concat(lemma_names)
@@ -260,7 +260,7 @@ pub fn inst_section_vars(x25 : @kernel.Term) -> @kernel.Term raise {
       e => raise e
     }
   }
-  let inst_var : ((String, @kernel.HolType)) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x27 : (String, @kernel.HolType)) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+  let inst_var : ((String, @kernel.HolType)) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x27 : (String, @kernel.HolType)) -> ((@kernel.Term) -> @kernel.Term raise) {
     let (name_1, ty_1) = x27
     fn(x28 : @kernel.Term) -> @kernel.Term raise {
       let tm_1 = x28
@@ -338,7 +338,7 @@ pub fn add_section_var(x35 : @kernel.Term) -> Unit raise {
     let (var_name, _) = @kernel.dest_var(var_)
     let t38 = @lib.map(@kernel.dest_var, s_var)
     if @lib.can(fn(x39 : String) -> @kernel.HolType raise {
-      (fn(x36 : String) -> ((@list.List[(String, @kernel.HolType)]) -> @kernel.HolType raise) raise {
+      (fn(x36 : String) -> ((@list.List[(String, @kernel.HolType)]) -> @kernel.HolType raise) {
         fn(x37 : @list.List[(String, @kernel.HolType)]) -> @kernel.HolType raise {
           @lib.assoc(x36, x37)
         }
@@ -346,7 +346,7 @@ pub fn add_section_var(x35 : @kernel.Term) -> Unit raise {
     }, var_name) {
       raise Failure(("A variable with the name " + (var_name + " is already defined")))
     } else {
-      let section = (fn(x40 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+      let section = (fn(x40 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
         x40.1
       })(@lib.hd(sections))
       let t41 = section.val
@@ -369,7 +369,7 @@ pub fn add_section_type(x42 : @kernel.Term) -> Unit raise {
     let s_types = section_types(())
     let (var_name, ty) = @kernel.dest_var(tm)
     if @lib.can(fn(x45 : String) -> @kernel.HolType raise {
-      (fn(x43 : String) -> ((@list.List[(String, @kernel.HolType)]) -> @kernel.HolType raise) raise {
+      (fn(x43 : String) -> ((@list.List[(String, @kernel.HolType)]) -> @kernel.HolType raise) {
         fn(x44 : @list.List[(String, @kernel.HolType)]) -> @kernel.HolType raise {
           @lib.assoc(x43, x44)
         }
@@ -377,7 +377,7 @@ pub fn add_section_type(x42 : @kernel.Term) -> Unit raise {
     }, var_name) {
       raise Failure(("An implicit type for the variable " + (var_name + " is already defined")))
     } else {
-      let section = (fn(x46 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+      let section = (fn(x46 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
         x46.1
       })(@lib.hd(sections))
       let t47 = section.val
@@ -402,7 +402,7 @@ pub fn add_section_lemma(x48 : String, x49 : @kernel.Thm) -> Unit raise {
     if @lib.mem(name, labels) {
       raise Failure(("A lemma (or hypothesis) with the name " + (name + " is already defined")))
     } else {
-      let section = (fn(x50 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+      let section = (fn(x50 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
         x50.1
       })(@lib.hd(sections))
       let t51 = section.val
@@ -432,7 +432,7 @@ pub fn add_section_hyp(x52 : String, x53 : @kernel.Term) -> Unit raise {
       if (@kernel.type_of(hyp1) != @kernel.bool_ty) {
         raise Failure("A boolean term is expected")
       } else {
-        let section = (fn(x54 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+        let section = (fn(x54 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
           x54.1
         })(@lib.hd(sections))
         check_section_term(hyp1)
@@ -454,12 +454,12 @@ pub fn remove_section_var(x56 : String) -> Unit raise {
   if @list.List::is_empty(sections) {
     raise Failure("remove_section_var: No open sections")
   } else {
-    let section = (fn(x57 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+    let section = (fn(x57 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
       x57.1
     })(@lib.hd(sections))
     let new_vars = @lib.filter(fn(x58 : @kernel.Term) -> Bool raise {
       let var_ = x58
-      ((fn(x59 : (String, @kernel.HolType)) -> String raise {
+      ((fn(x59 : (String, @kernel.HolType)) -> String {
         x59.0
       })(@kernel.dest_var(var_)) != var_name)
     }, (section.val).vars)
@@ -478,10 +478,10 @@ pub fn remove_section_type(x60 : String) -> Unit raise {
   if @list.List::is_empty(sections) {
     raise Failure("remove_section_type: No open sections")
   } else {
-    let section = (fn(x61 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+    let section = (fn(x61 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
       x61.1
     })(@lib.hd(sections))
-    let new_types = @lib.filter(fn(x62 : (String, @kernel.HolType)) -> Bool raise {
+    let new_types = @lib.filter(fn(x62 : (String, @kernel.HolType)) -> Bool {
       let (name, _) = x62
       (name != type_name)
     }, (section.val).types)
@@ -500,10 +500,10 @@ pub fn remove_section_lemma(x63 : String) -> Unit raise {
   if @list.List::is_empty(sections) {
     raise Failure("remove_section_lemma: No open sections")
   } else {
-    let section = (fn(x64 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+    let section = (fn(x64 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
       x64.1
     })(@lib.hd(sections))
-    let new_lemmas = @lib.filter(fn(x65 : (String, @kernel.Thm)) -> Bool raise {
+    let new_lemmas = @lib.filter(fn(x65 : (String, @kernel.Thm)) -> Bool {
       let (name, _) = x65
       (name != lemma_name)
     }, (section.val).lemmas)
@@ -522,10 +522,10 @@ pub fn remove_section_hyp(x66 : String) -> Unit raise {
   if @list.List::is_empty(sections) {
     raise Failure("remove_section_hyp: No open sections")
   } else {
-    let section = (fn(x67 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] raise {
+    let section = (fn(x67 : (String, Ref[SectionInfo])) -> Ref[SectionInfo] {
       x67.1
     })(@lib.hd(sections))
-    let new_hyps = @lib.filter(fn(x68 : (String, @kernel.Term)) -> Bool raise {
+    let new_hyps = @lib.filter(fn(x68 : (String, @kernel.Term)) -> Bool {
       let (name, _) = x68
       (name != label)
     }, (section.val).hyps)
@@ -546,7 +546,7 @@ pub fn prepare_goal_term(x69 : @kernel.Term) -> @kernel.Term raise {
   } else {
     let tm0 = inst_section_vars(tm)
     let tm1 = inst_section_types(tm0)
-    let s_hyps = @lib.map(fn(x70 : (String, @kernel.Term)) -> @kernel.Term raise {
+    let s_hyps = @lib.map(fn(x70 : (String, @kernel.Term)) -> @kernel.Term {
       x70.1
     }, section_hyps(()))
     let r = @lib.itlist((x72 : @kernel.Term, x73 : @kernel.Term) => @lib.curry(fn(x71 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
@@ -578,22 +578,22 @@ pub fn prepare_section_proof(x74 : @list.List[String], x75 : @kernel.Term) -> ((
   }, names)
   let g_tm = @bool.list_mk_forall(g_vars, tm)
   let tm0 = prepare_goal_term(g_tm)
-  let hyp_names = @lib.map(fn(x78 : (String, @kernel.Term)) -> String raise {
+  let hyp_names = @lib.map(fn(x78 : (String, @kernel.Term)) -> String {
     x78.0
   }, section_hyps(()))
   let lemmas = section_lemmas(())
   let gen_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.replicate_tac(@lib.length(g_vars), @tactics.gen_tac)
-  let disch_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @lib.itlist(fn(x79 : String, x80 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let disch_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @lib.itlist(fn(x79 : String, x80 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let name_1 = x79
     let tac = x80
-    @tactics.then_tac(@tactics.disch_then(fn(x83 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+    @tactics.then_tac(@tactics.disch_then(fn(x83 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s84 = ((x82 : @kernel.Thm) => @tactics.label_tac(name_1, x82))(x83)
       fn(x85 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         s84(x85)
       }
     }), tac)
   }, hyp_names, @tactics.all_tac)
-  let assume_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @lib.itlist(fn(x86 : (String, @kernel.Thm), x87 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let assume_tac : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @lib.itlist(fn(x86 : (String, @kernel.Thm), x87 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let (name_2, lemma) = x86
     let tac_1 = x87
     @tactics.then_tac(@tactics.label_tac(name_2, lemma), tac_1)
@@ -659,7 +659,7 @@ pub fn section_proof(x94 : @list.List[String], x95 : @kernel.Term, x96 : @list.L
 /// `finalize_theorem`
 pub fn finalize_theorem(x103 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x103
-  let hyps = @lib.map(fn(x104 : (String, @kernel.Term)) -> @kernel.Term raise {
+  let hyps = @lib.map(fn(x104 : (String, @kernel.Term)) -> @kernel.Term {
     x104.1
   }, current_section_hyps(()))
   let th_hyps = @kernel.hyp(th)
@@ -680,7 +680,7 @@ pub fn finalize_theorem(x103 : @kernel.Thm) -> @kernel.Thm raise {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

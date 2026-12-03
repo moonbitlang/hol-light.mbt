@@ -32,6 +32,6 @@ import {
   "bobzhang/hol_light/testkit",
 } for "test"
 
-warnings = "-unused_trait_bound-unused_error_type-text_segment_excceed"
+warnings = "-unused_trait_bound-text_segment_excceed"
 
 formatter(ignore: [ "pocklington.mbt" ])

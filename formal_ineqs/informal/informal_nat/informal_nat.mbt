@@ -6,7 +6,7 @@ pub type Nat = @bigint.BigInt
 
 ///|
 /// arith_base
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   arith_base_c.set(@arith_options.base().val)
 }
 
@@ -33,7 +33,7 @@ pub fn mk_nat(x1 : @num.Num) -> @bigint.BigInt raise {
 
 ///|
 /// `mk_small_nat`
-pub fn mk_small_nat(x2 : Int64) -> @bigint.BigInt raise {
+pub fn mk_small_nat(x2 : Int64) -> @bigint.BigInt {
   let n = x2
   if (n < 0L) {
     @num.zero_big_int
@@ -44,8 +44,8 @@ pub fn mk_small_nat(x2 : Int64) -> @bigint.BigInt raise {
 
 ///|
 /// dest_nat
-fn step_2() -> Unit raise {
-  dest_nat_c.set(fn(x3 : @bigint.BigInt) -> @num.Num raise {
+fn step_2() -> Unit {
+  dest_nat_c.set(fn(x3 : @bigint.BigInt) -> @num.Num {
     @num.num_of_big_int(x3)
   })
 }
@@ -61,9 +61,9 @@ pub fn dest_nat(x : Nat) -> @num.Num raise {
 
 ///|
 /// eq_nat
-fn step_3() -> Unit raise {
-  eq_nat_c.set(fn(x4 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise {
-    fn(x5 : @bigint.BigInt) -> Bool raise {
+fn step_3() -> Unit {
+  eq_nat_c.set(fn(x4 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) {
+    fn(x5 : @bigint.BigInt) -> Bool {
       @num.eq_big_int(x4, x5)
     }
   })
@@ -80,8 +80,8 @@ pub fn eq_nat(x : Nat) -> ((Nat) -> Bool raise) raise {
 
 ///|
 /// suc_nat
-fn step_4() -> Unit raise {
-  suc_nat_c.set(fn(x6 : @bigint.BigInt) -> @bigint.BigInt raise {
+fn step_4() -> Unit {
+  suc_nat_c.set(fn(x6 : @bigint.BigInt) -> @bigint.BigInt {
     @num.succ_big_int(x6)
   })
 }
@@ -97,7 +97,7 @@ pub fn suc_nat(x : Nat) -> Nat raise {
 
 ///|
 /// `pre_nat`
-pub fn pre_nat(x7 : @bigint.BigInt) -> @bigint.BigInt raise {
+pub fn pre_nat(x7 : @bigint.BigInt) -> @bigint.BigInt {
   let n = x7
   let result = @num.pred_big_int(n)
   if (@num.sign_big_int(result) < 0L) {
@@ -109,23 +109,23 @@ pub fn pre_nat(x7 : @bigint.BigInt) -> @bigint.BigInt raise {
 
 ///|
 /// `eq0_nat`
-pub fn eq0_nat(x8 : @bigint.BigInt) -> Bool raise {
+pub fn eq0_nat(x8 : @bigint.BigInt) -> Bool {
   let n = x8
   (@num.sign_big_int(n) == 0L)
 }
 
 ///|
 /// `gt0_nat`
-pub fn gt0_nat(x9 : @bigint.BigInt) -> Bool raise {
+pub fn gt0_nat(x9 : @bigint.BigInt) -> Bool {
   let n = x9
   (@num.sign_big_int(n) > 0L)
 }
 
 ///|
 /// lt_nat
-fn step_5() -> Unit raise {
-  lt_nat_c.set(fn(x10 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise {
-    fn(x11 : @bigint.BigInt) -> Bool raise {
+fn step_5() -> Unit {
+  lt_nat_c.set(fn(x10 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) {
+    fn(x11 : @bigint.BigInt) -> Bool {
       @num.lt_big_int(x10, x11)
     }
   })
@@ -142,9 +142,9 @@ pub fn lt_nat(x : Nat) -> ((Nat) -> Bool raise) raise {
 
 ///|
 /// le_nat
-fn step_6() -> Unit raise {
-  le_nat_c.set(fn(x12 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise {
-    fn(x13 : @bigint.BigInt) -> Bool raise {
+fn step_6() -> Unit {
+  le_nat_c.set(fn(x12 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) {
+    fn(x13 : @bigint.BigInt) -> Bool {
       @num.le_big_int(x12, x13)
     }
   })
@@ -161,9 +161,9 @@ pub fn le_nat(x : Nat) -> ((Nat) -> Bool raise) raise {
 
 ///|
 /// add_nat
-fn step_7() -> Unit raise {
-  add_nat_c.set(fn(x14 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise {
-    fn(x15 : @bigint.BigInt) -> @bigint.BigInt raise {
+fn step_7() -> Unit {
+  add_nat_c.set(fn(x14 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) {
+    fn(x15 : @bigint.BigInt) -> @bigint.BigInt {
       @num.add_big_int(x14, x15)
     }
   })
@@ -180,7 +180,7 @@ pub fn add_nat(x : Nat) -> ((Nat) -> Nat raise) raise {
 
 ///|
 /// `sub_nat`
-pub fn sub_nat(x16 : @bigint.BigInt, x17 : @bigint.BigInt) -> @bigint.BigInt raise {
+pub fn sub_nat(x16 : @bigint.BigInt, x17 : @bigint.BigInt) -> @bigint.BigInt {
   let m = x16
   let n = x17
   let result = @num.sub_big_int(m, n)
@@ -193,7 +193,7 @@ pub fn sub_nat(x16 : @bigint.BigInt, x17 : @bigint.BigInt) -> @bigint.BigInt rai
 
 ///|
 /// `sub_and_le_nat`
-pub fn sub_and_le_nat(x18 : @bigint.BigInt, x19 : @bigint.BigInt) -> ((@bigint.BigInt, Bool)) raise {
+pub fn sub_and_le_nat(x18 : @bigint.BigInt, x19 : @bigint.BigInt) -> ((@bigint.BigInt, Bool)) {
   let m = x18
   let n = x19
   let result = @num.sub_big_int(m, n)
@@ -206,9 +206,9 @@ pub fn sub_and_le_nat(x18 : @bigint.BigInt, x19 : @bigint.BigInt) -> ((@bigint.B
 
 ///|
 /// mul_nat
-fn step_8() -> Unit raise {
-  mul_nat_c.set(fn(x20 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise {
-    fn(x21 : @bigint.BigInt) -> @bigint.BigInt raise {
+fn step_8() -> Unit {
+  mul_nat_c.set(fn(x20 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) {
+    fn(x21 : @bigint.BigInt) -> @bigint.BigInt {
       @num.mult_big_int(x20, x21)
     }
   })
@@ -225,8 +225,8 @@ pub fn mul_nat(x : Nat) -> ((Nat) -> Nat raise) raise {
 
 ///|
 /// div_nat
-fn step_9() -> Unit raise {
-  div_nat_c.set(fn(x22 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise {
+fn step_9() -> Unit {
+  div_nat_c.set(fn(x22 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) {
     fn(x23 : @bigint.BigInt) -> @bigint.BigInt raise {
       @num.div_big_int(x22, x23)
     }
@@ -244,7 +244,7 @@ pub fn div_nat(x : Nat) -> ((Nat) -> Nat raise) raise {
 
 ///|
 /// two_big_int
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   two_big_int_c.set(@num.big_int_of_int(2L))
 }
 
@@ -273,7 +273,7 @@ pub fn odd_nat(x25 : @bigint.BigInt) -> Bool raise {
 
 ///|
 /// base_nat
-fn step_11() -> Unit raise {
+fn step_11() -> Unit {
   base_nat_c.set(mk_small_nat(arith_base()))
 }
 
@@ -288,7 +288,7 @@ pub fn base_nat() -> @bigint.BigInt {
 
 ///|
 /// normalize_nat
-fn step_12() -> Unit raise {
+fn step_12() -> Unit {
   fn normalize(x26 : @bigint.BigInt, x27 : Int64) -> ((@bigint.BigInt, Int64)) raise {
     let n = x26
     let e = x27
@@ -398,7 +398,7 @@ pub fn hi_lt_nat(x42 : Int64, x43 : @bigint.BigInt) -> ((@bigint.BigInt, Int64))
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

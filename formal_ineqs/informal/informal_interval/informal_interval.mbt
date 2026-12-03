@@ -18,7 +18,7 @@ pub fn print_interval_fmt(x1 : @pp.Formatter, x2 : (@informal_float.Ifloat, @inf
 
 ///|
 /// print_interval
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   print_interval_c.set((x3 : (@informal_float.Ifloat, @informal_float.Ifloat)) => print_interval_fmt(@pp.std_formatter, x3))
 }
 
@@ -52,7 +52,7 @@ pub fn mk_num_interval(x6 : @num.Num) -> ((@informal_float.Ifloat, @informal_flo
 
 ///|
 /// `mk_small_num_interval`
-pub fn mk_small_num_interval(x7 : Int64) -> ((@informal_float.Ifloat, @informal_float.Ifloat)) raise {
+pub fn mk_small_num_interval(x7 : Int64) -> ((@informal_float.Ifloat, @informal_float.Ifloat)) {
   let n = x7
   let f = @informal_float.mk_small_num_float(n)
   (f, f)
@@ -60,7 +60,7 @@ pub fn mk_small_num_interval(x7 : Int64) -> ((@informal_float.Ifloat, @informal_
 
 ///|
 /// zero_float
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   zero_float_c.set(@informal_float.mk_small_num_float(0L))
 }
 
@@ -75,7 +75,7 @@ pub fn zero_float() -> @informal_float.Ifloat {
 
 ///|
 /// zero_interval
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   zero_interval_c.set(mk_small_num_interval(0L))
 }
 
@@ -90,7 +90,7 @@ pub fn zero_interval() -> Interval {
 
 ///|
 /// one_interval
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   one_interval_c.set(mk_small_num_interval(1L))
 }
 
@@ -105,7 +105,7 @@ pub fn one_interval() -> Interval {
 
 ///|
 /// two_interval
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   two_interval_c.set(mk_small_num_interval(2L))
 }
 
@@ -120,7 +120,7 @@ pub fn two_interval() -> Interval {
 
 ///|
 /// `dest_interval`
-pub fn dest_interval(x8 : @informal_float.Ifloat, x9 : @informal_float.Ifloat) -> ((@informal_float.Ifloat, @informal_float.Ifloat)) raise {
+pub fn dest_interval(x8 : @informal_float.Ifloat, x9 : @informal_float.Ifloat) -> ((@informal_float.Ifloat, @informal_float.Ifloat)) {
   let (lo, hi) = (x8, x9)
   (lo, hi)
 }
@@ -158,7 +158,7 @@ pub fn abs_interval(x13 : @informal_float.Ifloat, x14 : @informal_float.Ifloat) 
 
 ///|
 /// `neg_interval`
-pub fn neg_interval(x16 : @informal_float.Ifloat, x17 : @informal_float.Ifloat) -> ((@informal_float.Ifloat, @informal_float.Ifloat)) raise {
+pub fn neg_interval(x16 : @informal_float.Ifloat, x17 : @informal_float.Ifloat) -> ((@informal_float.Ifloat, @informal_float.Ifloat)) {
   let (lo, hi) = (x16, x17)
   let t18 = @informal_float.neg_float(lo.0, lo.1, lo.2)
   (@informal_float.neg_float(hi.0, hi.1, hi.2), t18)
@@ -391,7 +391,7 @@ pub fn compare_interval(x55 : @informal_float.Ifloat, x56 : (@informal_float.Ifl
 
 ///|
 /// `compare0_interval`
-pub fn compare0_interval(x57 : @informal_float.Ifloat, x58 : @informal_float.Ifloat) -> Int64 raise {
+pub fn compare0_interval(x57 : @informal_float.Ifloat, x58 : @informal_float.Ifloat) -> Int64 {
   let (lo, hi) = (x57, x58)
   if @informal_float.gt0_float(lo.0, lo.1, lo.2) {
     1L
@@ -405,7 +405,7 @@ pub fn compare0_interval(x57 : @informal_float.Ifloat, x58 : @informal_float.Ifl
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

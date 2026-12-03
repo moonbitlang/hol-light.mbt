@@ -20,7 +20,7 @@ pub fn arith_ss(x1 : @list.List[@kernel.Thm]) -> @simp.Simpset raise {
   let t16 = (@term_syntax.parse_term("NUMERAL((m : Num)) < NUMERAL((n : Num))"), @calc_num.num_rel_conv)
   let t17 = (@term_syntax.parse_term("FACT(NUMERAL((n : Num)))"), @calc_num.num_fact_conv)
   let t18 = (@term_syntax.parse_term("PRE(NUMERAL((n : Num)))"), @calc_num.num_pre_conv)
-  @lib.itlist(fn(x2 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise), x3 : @simp.Simpset) -> @simp.Simpset raise {
+  @lib.itlist(fn(x2 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise), x3 : @simp.Simpset) -> @simp.Simpset {
     let (x, y) = x2
     let ss = x3
     @simp.ss_of_conv(x, y, ss)
@@ -55,8 +55,8 @@ pub fn arith_net(x22 : Unit) -> @nets.Net[@simp.GconvOf[@equal.Conv]] raise {
   let t43 = (@term_syntax.parse_term("FACT(NUMERAL((n : Num)))"), @calc_num.num_fact_conv)
   let t44 = (@term_syntax.parse_term("PRE(NUMERAL((n : Num)))"), @calc_num.num_pre_conv)
   @lib.itlist(fn(x27 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise), x28 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
-    let s29 = ((x26 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x23 : @kernel.Term, x24 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) raise {
-      fn(x25 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
+    let s29 = ((x26 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x23 : @kernel.Term, x24 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) {
+      fn(x25 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] {
         @simp.net_of_conv(x23, x24, x25)
       }
     }, x26))(x27)
@@ -68,7 +68,7 @@ pub fn arith_net(x22 : Unit) -> @nets.Net[@simp.GconvOf[@equal.Conv]] raise {
 /// `ARITH_REWRITE_CONV`
 pub fn arith_rewrite_conv(x46 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
   let thl = x46
-  @simp.general_rewrite_conv(true, fn(x48 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @simp.general_rewrite_conv(true, fn(x48 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s49 = @equal.top_depth_conv(x48)
     fn(x50 : @kernel.Term) -> @kernel.Thm raise {
       s49(x50)
@@ -84,6 +84,6 @@ pub fn arith_simp_tac(x51 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

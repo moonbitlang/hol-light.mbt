@@ -21,6 +21,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "real_ext_geom_series.mbt" ])

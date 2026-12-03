@@ -28,7 +28,7 @@ pub fn current_section_vars(Unit) -> @list.List[@kernel.Term] raise
 
 pub fn empty_section() -> SectionInfo
 
-pub fn end_all_sections(Unit) -> Unit raise
+pub fn end_all_sections(Unit) -> Unit
 
 pub fn end_section(String) -> Unit raise
 
@@ -60,19 +60,19 @@ pub fn remove_section_var(String) -> Unit raise
 
 pub fn revert_proof_step(Unit) -> @list.List[((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise)] raise
 
-pub fn section_hyps(Unit) -> @list.List[(String, @kernel.Term)] raise
+pub fn section_hyps(Unit) -> @list.List[(String, @kernel.Term)]
 
-pub fn section_labels(Unit) -> @list.List[String] raise
+pub fn section_labels(Unit) -> @list.List[String]
 
-pub fn section_lemmas(Unit) -> @list.List[(String, @kernel.Thm)] raise
+pub fn section_lemmas(Unit) -> @list.List[(String, @kernel.Thm)]
 
 pub fn section_proof(@list.List[String], @kernel.Term, @list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]) -> @kernel.Thm raise
 
 pub fn section_stack() -> @ref.Ref[@list.List[(String, @ref.Ref[SectionInfo])]]
 
-pub fn section_types(Unit) -> @list.List[(String, @kernel.HolType)] raise
+pub fn section_types(Unit) -> @list.List[(String, @kernel.HolType)]
 
-pub fn section_vars(Unit) -> @list.List[@kernel.Term] raise
+pub fn section_vars(Unit) -> @list.List[@kernel.Term]
 
 pub fn start_section_proof(@list.List[String], @kernel.Term) -> @list.List[((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise)] raise
 

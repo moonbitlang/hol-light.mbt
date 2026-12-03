@@ -2,7 +2,7 @@
 
 ///|
 /// sat_debugging
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   sat_debugging_c.set(Ref::{ val: false })
 }
 
@@ -65,7 +65,7 @@ pub fn gconjuncts(x : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
 
 ///|
 /// `propvar`
-pub fn propvar(x10 : Int64) -> @kernel.Term raise {
+pub fn propvar(x10 : Int64) -> @kernel.Term {
   let i = x10
   @kernel.mk_var(("x" + Int64::to_string(i)), @kernel.bool_ty)
 }
@@ -151,7 +151,7 @@ pub fn transvar(x16 : Int64, x17 : @kernel.Term, x18 : @lib.Func[@kernel.Term, @
 
 ///|
 /// exploit_conjunctive_structure
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   exploit_conjunctive_structure_c.set(Ref::{ val: true })
 }
 
@@ -212,7 +212,7 @@ fn step_4() -> Unit raise {
     let p_2 = @kernel.rand(ip_2)
     @bool.prove_hyp(th_2, @kernel.inst_rule(@list.List([(p_2, p_tm_2), (q_2, q_tm_2)]), pth_2))
   }
-  let definitionalize_1 : (@kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise = fn(x26 : @kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise {
+  let definitionalize_1 : (@kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise = fn(x26 : @kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) {
     let th_3 = x26
     fn(x27 : (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise {
       let (n, tops, defs, lfn) = x27
@@ -304,7 +304,7 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
   let solver = x35
   let solvername = x36
   let false_tm = @term_syntax.parse_term("false")
-  let presimp_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x38 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let presimp_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x38 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s39 = @equal.depth_conv(x38)
     fn(x40 : @kernel.Term) -> @kernel.Thm raise {
       s39(x40)
@@ -314,18 +314,18 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
   let q_tm = @term_syntax.parse_term("(q : Bool)")
   let pth_triv = @class.taut(@term_syntax.parse_term("(!(p : Bool) == false) == p"))
   let pth_main = @bool.undisch_all(@class.taut(@term_syntax.parse_term("!(p : Bool) == (q : Bool) → (q → false) → p")))
-  let triv_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x41 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let triv_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x41 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let p = x41
     fn(x42 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x42
       @kernel.eq_mp(@kernel.inst_rule(@list.List([(p, p_tm)]), pth_triv), th)
     }
   }
-  let main_rule : (@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = fn(x43 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
+  let main_rule : (@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = fn(x43 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) {
     let p_1 = x43
-    fn(x44 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+    fn(x44 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
       let q = x44
-      fn(x45 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+      fn(x45 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         let sth = x45
         fn(x46 : @kernel.Thm) -> @kernel.Thm raise {
           let th_1 = x46
@@ -335,15 +335,15 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
       }
     }
   }
-  let invoke_minisat : (@lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) raise = fn(x48 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) raise {
+  let invoke_minisat : (@lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) raise = fn(x48 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) {
     let lfn = x48
-    fn(x49 : @omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise {
+    fn(x49 : @omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) {
       let mcth = x49
-      fn(x50 : @kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise {
+      fn(x50 : @kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) {
         let stm = x50
-        fn(x51 : @kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise {
+        fn(x51 : @kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) {
           let t = x51
-          fn(x52 : FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise {
+          fn(x52 : FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) {
             let rcv = x52
             fn(x53 : Int64) -> @kernel.Thm raise {
               let vc = x53
@@ -394,13 +394,13 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
         let s59 = definitionalize(x57)
         s59(x58)
       }, ths, ((-1L), @list.List([]), @lib.undefined(), @lib.undefined()))
-      let defg = @lib.foldl(fn(x60 : @list.List[(@kernel.Term, @kernel.Term)], x61 : @kernel.Term, x62 : @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] raise {
+      let defg = @lib.foldl(fn(x60 : @list.List[(@kernel.Term, @kernel.Term)], x61 : @kernel.Term, x62 : @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] {
         let a = x60
         let t_1 = x61
         let nv = x62
         a.prepend((t_1, nv))
       }, @list.List([]), defs)
-      let mdefs = @lib.filter(fn(x63 : (@kernel.Term, @kernel.Term)) -> Bool raise {
+      let mdefs = @lib.filter(fn(x63 : (@kernel.Term, @kernel.Term)) -> Bool {
         let (r, _) = x63
         !@kernel.is_var(r)
       }, defg)
@@ -408,7 +408,7 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
         let (r_1, l_1) = x64
         @bool.mk_iff(l_1, r_1)
       }, mdefs)
-      let clausify : (@kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise = fn(x65 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise {
+      let clausify : (@kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise = fn(x65 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) {
         let eq = x65
         fn(x66 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise {
           let cls = x66
@@ -433,10 +433,10 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
         @sat_common_tools.add(c, th_3, m)
       }, all_clauses, @sat_common_tools.empty())
       let vc_1 = (n + 1L)
-      let rcv_1 = @lib.array_of_list(@lib.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term raise {
+      let rcv_1 = @lib.array_of_list(@lib.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x74.0
       }, all_clauses))
-      let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x75 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term raise {
+      let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x75 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x75.0
       }, all_clauses))
       let th_4 = invoke_minisat(lfn_1)(mcth_1)(stm_1)(ntdcnf)(rcv_1)(vc_1)
@@ -458,17 +458,17 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
     if (@kernel.type_of(tm_1) != @kernel.bool_ty) {
       raise Failure("GEN_SAT_PROVE")
     } else {
-      let pats = @lib.filter(fn(x80 : @kernel.Term) -> Bool raise {
-        (fn(x78 : Bool) -> Bool raise {
+      let pats = @lib.filter(fn(x80 : @kernel.Term) -> Bool {
+        (fn(x78 : Bool) -> Bool {
           !x78
-        })((fn(x79 : @kernel.Term) -> Bool raise {
+        })((fn(x79 : @kernel.Term) -> Bool {
           @kernel.is_var(x79)
         })(x80))
       }, @basics.atoms(tm_1))
-      let bvs = @lib.map(fn(x83 : @kernel.Term) -> @kernel.Term raise {
-        (fn(x81 : @kernel.HolType) -> @kernel.Term raise {
+      let bvs = @lib.map(fn(x83 : @kernel.Term) -> @kernel.Term {
+        (fn(x81 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x81)
-        })((fn(x82 : @kernel.Term) -> @kernel.HolType raise {
+        })((fn(x82 : @kernel.Term) -> @kernel.HolType {
           @kernel.type_of(x82)
         })(x83))
       }, pats)

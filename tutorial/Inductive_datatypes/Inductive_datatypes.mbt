@@ -54,7 +54,7 @@ fn step_2() -> Unit raise {
 
 ///|
 /// fano_incidence
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   fano_incidence_c.set(@list.List([(1L, 1L), (1L, 2L), (1L, 3L), (2L, 1L), (2L, 4L), (2L, 5L), (3L, 1L), (3L, 6L), (3L, 7L), (4L, 2L), (4L, 4L), (4L, 6L), (5L, 2L), (5L, 5L), (5L, 7L), (6L, 3L), (6L, 4L), (6L, 7L), (7L, 3L), (7L, 5L), (7L, 6L)]))
 }
 
@@ -121,7 +121,7 @@ pub fn fano_clause(x3 : Int64, x4 : Int64) -> @kernel.Term raise {
 
 ///|
 /// Tutorial/Inductive_datatypes.ml:19
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   @printer.parse_as_infix("ON", (11L, "right"))
 }
 
@@ -245,13 +245,13 @@ pub fn exists_line() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t30 = @ind_types.distinctness("line")
   let t31 = @list.List([on_clauses(), @ind_types.distinctness("point"), t30])
-  let t32 = @simp.gen_rewrite_tac(fn(x27 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t32 = @simp.gen_rewrite_tac(fn(x27 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s28 = @equal.depth_conv(x27)
     fn(x29 : @kernel.Term) -> @kernel.Thm raise {
       s28(x29)
     }
   }, @simp.basic_rewrites().concat(t31))
-  fano_tac_c.set(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x24 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  fano_tac_c.set(@tactics.then_tac(@simp.gen_rewrite_tac(fn(x24 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s25 = @equal.depth_conv(x24)
     fn(x26 : @kernel.Term) -> @kernel.Thm raise {
       s25(x26)

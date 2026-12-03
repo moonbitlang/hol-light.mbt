@@ -30,7 +30,7 @@ pub fn load_alone() -> Unit
 
 pub fn localdefs(@kernel.Term, (Int64, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise
 
-pub fn propvar(Int64) -> @kernel.Term raise
+pub fn propvar(Int64) -> @kernel.Term
 
 pub fn sat_debugging() -> @ref.Ref[Bool]
 

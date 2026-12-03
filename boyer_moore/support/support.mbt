@@ -7,16 +7,16 @@ pub fn subst(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3
   let pat = x2
   let th = x3
   let (eqs, vs) = @lib.unzip(thl)
-  let gvs = @lib.map(fn(x6 : @kernel.Term) -> @kernel.Term raise {
-    (fn(x4 : @kernel.HolType) -> @kernel.Term raise {
+  let gvs = @lib.map(fn(x6 : @kernel.Term) -> @kernel.Term {
+    (fn(x4 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x4)
-    })((fn(x5 : @kernel.Term) -> @kernel.HolType raise {
+    })((fn(x5 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x5)
     })(x6))
   }, vs)
   let gpat = @basics.subst(@lib.zip(gvs, vs), pat)
   let (ls, rs) = @lib.unzip(@lib.map(fn(x8 : @kernel.Thm) -> (@kernel.Term, @kernel.Term) raise {
-    @kernel.dest_eq((fn(x7 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.dest_eq((fn(x7 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x7)
     })(x8))
   }, eqs))
@@ -28,12 +28,12 @@ pub fn subst(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Term, x3
   let th1 = @kernel.assume_rule(gpat)
   let th2 = @equal.subs(ths, th1)
   let t12 = @bool.disch(gpat, th2)
-  let th3 = @lib.itlist(@bool.disch, @lib.map(fn(x11 : @kernel.Thm) -> @kernel.Term raise {
+  let th3 = @lib.itlist(@bool.disch, @lib.map(fn(x11 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x11)
   }, ths), t12)
   let th4 = @kernel.inst_rule(@lib.zip(ls, gvs), th3)
   @bool.mp(@lib.rev_itlist(fn(x15 : @kernel.Thm, x16 : @kernel.Thm) -> @kernel.Thm raise {
-    (fn(x13 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    (fn(x13 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       fn(x14 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.mp(x13, x14)
       }
@@ -48,10 +48,10 @@ pub fn subst_conv(x17 : @list.List[(@kernel.Thm, @kernel.Term)], x18 : @kernel.T
   let template = x18
   let tm = x19
   let (thms, vars) = @lib.unzip(thvars)
-  let gvs = @lib.map(fn(x22 : @kernel.Term) -> @kernel.Term raise {
-    (fn(x20 : @kernel.HolType) -> @kernel.Term raise {
+  let gvs = @lib.map(fn(x22 : @kernel.Term) -> @kernel.Term {
+    (fn(x20 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x20)
-    })((fn(x21 : @kernel.Term) -> @kernel.HolType raise {
+    })((fn(x21 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x21)
     })(x22))
   }, vars)
@@ -131,28 +131,28 @@ pub fn[TA, TB, TC, TD] hash(x29 : (TC) -> TA raise, x30 : (TD) -> TB raise, x31 
 pub fn[TA, TB, TC] hashi(x33 : (TC) -> TA raise, x34 : (TC, TB)) -> ((TA, TB)) raise {
   let f = x33
   let (x, y) = x34
-  hash(f, fn(x35 : TB) -> TB raise {
+  hash(f, fn(x35 : TB) -> TB {
     x35
   }, (x, y))
 }
 
 ///|
 /// `fst3`
-pub fn[TA, TB, TC] fst3(x36 : TA, x37 : TB, x38 : TC) -> TA raise {
+pub fn[TA, TB, TC] fst3(x36 : TA, x37 : TB, x38 : TC) -> TA {
   let (x, _, _) = (x36, x37, x38)
   x
 }
 
 ///|
 /// `snd3`
-pub fn[TA, TB, TC] snd3(x39 : TB, x40 : TA, x41 : TC) -> TA raise {
+pub fn[TA, TB, TC] snd3(x39 : TB, x40 : TA, x41 : TC) -> TA {
   let (_, x, _) = (x39, x40, x41)
   x
 }
 
 ///|
 /// `thd3`
-pub fn[TA, TB, TC] thd3(x42 : TB, x43 : TC, x44 : TA) -> TA raise {
+pub fn[TA, TB, TC] thd3(x42 : TB, x43 : TC, x44 : TA) -> TA {
   let (_, _, x) = (x42, x43, x44)
   x
 }
@@ -166,10 +166,10 @@ pub fn[TA, TB] lcombinep(x45 : @list.List[TA], x46 : @list.List[TB]) -> @list.Li
 
 ///|
 /// `lcount`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lcount(x47 : TA, x48 : @list.List[TA]) -> Int64 raise {
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lcount(x47 : TA, x48 : @list.List[TA]) -> Int64 {
   let x = x47
   let l = x48
-  Int::to_int64(@lib.length(@lib.filter(fn(x49 : TA) -> Bool raise {
+  Int::to_int64(@lib.length(@lib.filter(fn(x49 : TA) -> Bool {
     (x == x49)
   }, l)))
 }
@@ -218,7 +218,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] distinct(x57 : @list.List[TA]) -> B
 /// is_T
 fn step_3() -> Unit raise {
   let t = @term_syntax.parse_term("true")
-  is_t_c.set(fn(x59 : @kernel.Term) -> Bool raise {
+  is_t_c.set(fn(x59 : @kernel.Term) -> Bool {
     let tm = x59
     (tm == t)
   })
@@ -237,7 +237,7 @@ pub fn is_t(x : @kernel.Term) -> Bool raise {
 /// is_F
 fn step_4() -> Unit raise {
   let f = @term_syntax.parse_term("false")
-  is_f_c.set(fn(x60 : @kernel.Term) -> Bool raise {
+  is_f_c.set(fn(x60 : @kernel.Term) -> Bool {
     let tm_1 = x60
     (tm_1 == f)
   })

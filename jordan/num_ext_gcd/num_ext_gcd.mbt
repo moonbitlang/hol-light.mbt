@@ -23,7 +23,7 @@ pub fn divide() -> @kernel.Thm {
 
 ///|
 /// Jordan/num_ext_gcd.ml:17
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   @printer.parse_as_infix("||", (16L, "right"))
 }
 
@@ -78,7 +78,7 @@ fn step_6() -> Unit raise {
   let t24 = @tactics.first_x_assum(fn(x7 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let th = x7
     let t12 = @simp.rewrite_tac(@list.List([th]))
-    @tactics.then_tac(@tactics.pop_assum(fn(x9 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+    @tactics.then_tac(@tactics.pop_assum(fn(x9 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s10 = @tactics.mp_tac(x9)
       fn(x11 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         s10(x11)
@@ -378,7 +378,7 @@ pub fn hol_gcd(x102 : Int64, x103 : Int64) -> @kernel.Thm raise {
 
 ///|
 /// Jordan/num_ext_gcd.ml:211
-fn step_13() -> Unit raise {
+fn step_13() -> Unit {
   @preterm.remove_interface("||")
 }
 
@@ -436,7 +436,7 @@ pub fn test_suite_num_ext_gcd() -> Unit {
 
 ///|
 /// divide
-fn step_16() -> Unit raise {
+fn step_16() -> Unit {
   divide_v1_c.set(divide())
 }
 
@@ -451,7 +451,7 @@ pub fn divide_v1() -> @kernel.Thm {
 
 ///|
 /// gcd
-fn step_17() -> Unit raise {
+fn step_17() -> Unit {
   gcd_v1_c.set(gcd())
 }
 
@@ -466,8 +466,8 @@ pub fn gcd_v1() -> @kernel.Thm {
 
 ///|
 /// gcd_conv
-fn step_18() -> Unit raise {
-  gcd_conv_v1_c.set(fn(x110 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+fn step_18() -> Unit {
+  gcd_conv_v1_c.set(fn(x110 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x111 : @kernel.Term) -> @kernel.Thm raise {
       gcd_conv(x110, x111)
     }

@@ -8,7 +8,7 @@ import {
 }
 
 // Values
-pub fn extend_list_rewrites(@list.List[@kernel.Thm]) -> Unit raise
+pub fn extend_list_rewrites(@list.List[@kernel.Thm]) -> Unit
 
 pub fn list_rewrites() -> @ref.Ref[@list.List[@kernel.Thm]]
 

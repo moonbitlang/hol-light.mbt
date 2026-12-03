@@ -9,7 +9,7 @@ import {
 }
 
 // Values
-pub fn behead(@list.List[@kernel.Term], @kernel.Term) -> @kernel.Term raise
+pub fn behead(@list.List[@kernel.Term], @kernel.Term) -> @kernel.Term
 
 pub fn behead3(@list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise
 

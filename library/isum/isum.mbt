@@ -67,7 +67,7 @@ fn step_2() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let s13 = @tactics.mp_tac(x12)
     fn(
       x14 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -139,7 +139,7 @@ fn step_2() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s5 = @tactics.subst1_tac(x4)
       fn(
         x6 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -266,7 +266,7 @@ fn step_3() -> Unit raise {
   let rew_rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
     fn(
       x25 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s26 = @equal.redepth_conv(x25)
       fn(x27 : @kernel.Term) -> @kernel.Thm raise { s26(x27) }
     },
@@ -315,7 +315,7 @@ fn step_3() -> Unit raise {
     } else {
       let ity = @lib.itlist(@basics.mk_fun_ty, tys, int_ty)
       let vs = @lib.map(
-        fn(x31 : @kernel.HolType) -> @kernel.Term raise { @basics.genvar(x31) },
+        fn(x31 : @kernel.HolType) -> @kernel.Term { @basics.genvar(x31) },
         tys,
       )
       @basics.list_mk_abs(
@@ -1862,7 +1862,7 @@ fn step_91() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s51 = @tactics.mp_tac(x50)
       fn(
         x52 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2016,7 +2016,7 @@ fn step_93() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s67 = @tactics.mp_tac(x66)
       fn(
         x68 : (@list.List[(String, @kernel.Thm)], @kernel.Term),

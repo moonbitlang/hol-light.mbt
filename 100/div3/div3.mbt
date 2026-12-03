@@ -26,7 +26,7 @@ pub fn exp_10_cong_3() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t17 = @simp.rewrite_tac(@list.List([@pocklington.cong_refl(), exp_10_cong_3()]))
   let t16 = @tactics.match_mp_tac(@pocklington.cong_mult())
-  let t15 = @simp.gen_rewrite_tac(fn(x12 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t15 = @simp.gen_rewrite_tac(fn(x12 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s13 = @equal.land_conv(x12)
     fn(x14 : @kernel.Term) -> @kernel.Thm raise {
       s13(x14)

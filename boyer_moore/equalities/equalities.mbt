@@ -109,7 +109,7 @@ pub fn disj_eq(x16 : @kernel.Thm, x17 : @kernel.Thm) -> @kernel.Thm raise {
 pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
   let (tm, _ as ind) = (x19, x20)
   try {
-    let checkx : ((@list.List[@kernel.Term], @list.List[@kernel.Term])) -> ((@kernel.Term) -> Bool raise) raise = fn(x21 : (@list.List[@kernel.Term], @list.List[@kernel.Term])) -> ((@kernel.Term) -> Bool raise) raise {
+    let checkx : ((@list.List[@kernel.Term], @list.List[@kernel.Term])) -> ((@kernel.Term) -> Bool raise) raise = fn(x21 : (@list.List[@kernel.Term], @list.List[@kernel.Term])) -> ((@kernel.Term) -> Bool raise) {
       let (tml1, tml2) = x21
       fn(x22 : @kernel.Term) -> Bool raise {
         let t_p = x22
@@ -135,11 +135,11 @@ pub fn use_equality_heuristic(x19 : @kernel.Term, x20 : Bool) -> ((@list.List[(@
     }
     let literals = @support.disj_list(tm)
     match (try {
-      (true, @support.hashi(fn(x37 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+      (true, @support.hashi(fn(x37 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
         @lib.rev(x37)
       }, split_disjuncts(@equal.rhs, @list.List([]), literals)))
     } catch {
-      Failure(_) => (false, @support.hashi(fn(x38 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+      Failure(_) => (false, @support.hashi(fn(x38 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
         @lib.rev(x38)
       }, split_disjuncts(@equal.lhs, @list.List([]), literals)))
       e => raise e

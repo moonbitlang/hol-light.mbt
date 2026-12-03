@@ -4,6 +4,4 @@ import {
   "bobzhang/hol_light/multivariate/realanalysis",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "arith_options.mbt" ])

@@ -49,7 +49,7 @@ pub fn pdiff_tm() -> @kernel.Term
 
 pub fn polynomials(@kernel.Term) -> @list.List[@kernel.Term] raise
 
-pub fn print_counts(Unit) -> (Int64, Int64, Int64, Int64) raise
+pub fn print_counts(Unit) -> (Int64, Int64, Int64, Int64)
 
 pub fn real_qelim_conv(@kernel.Term) -> @kernel.Thm raise
 
@@ -61,7 +61,7 @@ pub fn replace_pol(@kernel.Thm, @kernel.Thm) -> @kernel.Thm raise
 
 pub fn replace_pol_v1(@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
 
-pub fn reset_counts(Unit) -> Unit raise
+pub fn reset_counts(Unit) -> Unit
 
 pub fn rpmat() -> @ref.Ref[@kernel.Thm]
 

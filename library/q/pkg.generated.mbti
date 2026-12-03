@@ -16,7 +16,7 @@ pub fn asm_cases_tac(String) -> (((@list.List[(String, @kernel.Thm)], @kernel.Te
 
 pub fn bool_cases_tac(String) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
-pub fn[TA, TB] bool_context_tac((@kernel.Term) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise, String) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise
+pub fn[TA, TB] bool_context_tac((@kernel.Term) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise, String) -> ((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise
 
 pub fn[TA, TB] context_common((@list.List[(String, @preterm.Pretype)]) -> ((TB) -> TA raise) raise, @list.List[@kernel.Term], @kernel.Term, TB) -> TA raise
 
@@ -26,7 +26,7 @@ pub fn[TA, TB] context_tac((@list.List[(String, @preterm.Pretype)]) -> (((@list.
 
 pub fn exists_tac(String, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
-pub fn force_type(@list.List[(String, @preterm.Pretype)]?) -> ((String) -> ((@kernel.HolType) -> @kernel.Term raise) raise) raise
+pub fn force_type(@list.List[(String, @preterm.Pretype)]?) -> (String) -> ((@kernel.HolType) -> @kernel.Term raise) raise
 
 pub fn gen(String, @kernel.Thm) -> @kernel.Thm raise
 
@@ -38,11 +38,11 @@ pub fn load() -> Unit
 
 pub fn num_ring(String) -> @kernel.Thm raise
 
-pub fn[TA, TB] parse_in_context((@kernel.Term) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise, String) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise
+pub fn[TA, TB] parse_in_context((@kernel.Term) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise, String) -> ((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise
 
 pub fn parse_preterm(String) -> @preterm.Preterm raise
 
-pub fn[TA, TB] parses_in_context((@list.List[@kernel.Term]) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise, @list.List[String]) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise
+pub fn[TA, TB] parses_in_context((@list.List[@kernel.Term]) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise, @list.List[String]) -> ((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise
 
 pub fn real_arith(String) -> @kernel.Thm raise
 
@@ -52,13 +52,13 @@ pub fn real_ring(String) -> @kernel.Thm raise
 
 pub fn spec(String, @kernel.Thm) -> @kernel.Thm raise
 
-pub fn spec_tac(String, String) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
+pub fn spec_tac(String, String) -> ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
 pub fn specl(@list.List[String], @kernel.Thm) -> @kernel.Thm raise
 
-pub fn subgoal_tac(String, String, @list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
+pub fn subgoal_tac(String, String, @list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]) -> ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
-pub fn subgoal_then(String, (@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
+pub fn subgoal_then(String, (@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
 pub fn type_of_forall(@kernel.Term) -> @kernel.HolType raise
 

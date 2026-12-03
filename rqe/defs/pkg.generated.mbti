@@ -41,9 +41,9 @@ pub fn interpsigns_thms2(@kernel.Thm) -> @list.List[@kernel.Thm] raise
 
 pub fn interpsigns_tm() -> @kernel.Term
 
-pub fn is_interval(@kernel.Term) -> Bool raise
+pub fn is_interval(@kernel.Term) -> Bool
 
-pub fn is_point(@kernel.Term) -> Bool raise
+pub fn is_point(@kernel.Term) -> Bool
 
 pub fn load() -> Unit
 

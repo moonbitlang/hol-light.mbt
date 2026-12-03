@@ -7,10 +7,10 @@ pub fn subst_conv(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Ter
   let template = x2
   let tm = x3
   let (thms, vars) = @lib.unzip(thvars)
-  let gvs = @lib.map(fn(x6 : @kernel.Term) -> @kernel.Term raise {
-    (fn(x4 : @kernel.HolType) -> @kernel.Term raise {
+  let gvs = @lib.map(fn(x6 : @kernel.Term) -> @kernel.Term {
+    (fn(x4 : @kernel.HolType) -> @kernel.Term {
       @basics.genvar(x4)
-    })((fn(x5 : @kernel.Term) -> @kernel.HolType raise {
+    })((fn(x5 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x5)
     })(x6))
   }, vars)
@@ -24,7 +24,7 @@ pub fn subst_conv(x1 : @list.List[(@kernel.Thm, @kernel.Term)], x2 : @kernel.Ter
 /// bool_EQ_CONV
 fn step_1() -> Unit raise {
   let boolty = @term_syntax.parse_type("Bool")
-  let check : (@kernel.Term) -> @kernel.Term raise = (x10 : @kernel.Term) => @lib.check(fn(x9 : @kernel.Term) -> Bool raise {
+  let check : (@kernel.Term) -> @kernel.Term raise = (x10 : @kernel.Term) => @lib.check(fn(x9 : @kernel.Term) -> Bool {
     let tm = x9
     (@kernel.type_of(tm) == boolty)
   }, x10)
@@ -40,7 +40,7 @@ fn step_1() -> Unit raise {
     try {
       let t16 = @kernel.dest_eq(tm_1)
       let t17 = check(t16.1)
-      let (l, r) = ((fn(x15 : @kernel.Term) -> @kernel.Term raise {
+      let (l, r) = ((fn(x15 : @kernel.Term) -> @kernel.Term {
         x15
       })(t16.0), t17)
       if (l == r) {
@@ -82,7 +82,7 @@ pub fn rewrite_with_lemmas(x18 : (@list.List[@kernel.Term]) -> ((@list.List[@ker
   let rewrite_hyp : (@kernel.Term) -> @kernel.Thm raise = fn(x22 : @kernel.Term) -> @kernel.Thm raise {
     let h = x22
     try {
-      @bool.eqt_intro(@kernel.assume_rule(@lib.find(fn(x23 : @kernel.Term) -> Bool raise {
+      @bool.eqt_intro(@kernel.assume_rule(@lib.find(fn(x23 : @kernel.Term) -> Bool {
         let tm_1 = x23
         (tm_1 == h)
       }, assumps)))
@@ -338,7 +338,7 @@ pub fn prove_terms_not_eq(x56 : @kernel.Term, x57 : @kernel.Term) -> @kernel.Thm
       let tm_1 = x59
       let (l_1, _) = @kernel.dest_eq(tm_1)
       let t61 = @kernel.type_of(l_1)
-      let ty_name = (fn(x60 : (String, @list.List[@kernel.HolType])) -> String raise {
+      let ty_name = (fn(x60 : (String, @list.List[@kernel.HolType])) -> String {
         x60.0
       })(@kernel.dest_type(t61))
       let ty_info = @shells.sys_shell_info(ty_name)
@@ -476,7 +476,7 @@ pub fn[TA] rewrite_term(x76 : TA, x77 : @list.List[String], x78 : @list.List[@ke
   let assumps = x79
   let tm = x80
   try {
-    @bool.eqt_intro(@kernel.assume_rule(@lib.find(fn(x81 : @kernel.Term) -> Bool raise {
+    @bool.eqt_intro(@kernel.assume_rule(@lib.find(fn(x81 : @kernel.Term) -> Bool {
       let t = x81
       (t == tm)
     }, assumps)))
@@ -490,8 +490,8 @@ pub fn[TA] rewrite_term(x76 : TA, x77 : @list.List[String], x78 : @list.List[@ke
       } catch {
         Failure(_) => {
           try {
-            let rewrite : (@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(x86 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-              fn(x87 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            let rewrite : (@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(x86 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+              fn(x87 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 fn(x88 : @kernel.Term) -> @kernel.Thm raise {
                   ((x83 : @list.List[@kernel.Term], x84 : @list.List[@kernel.Term], x85 : @kernel.Term) => rewrite_term(lit, funcs, x83, x84, x85))(x86, x87, x88)
                 }
@@ -509,10 +509,10 @@ pub fn[TA] rewrite_term(x76 : TA, x77 : @list.List[String], x78 : @list.List[@ke
                   if @basics.is_eq(tm) {
                     rewrite_equality(rewrite, hyp_chain, assumps, tm)
                   } else {
-                    rewrite_application(fn(x89 : TA) -> ((@list.List[String]) -> ((@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) raise {
-                      fn(x90 : @list.List[String]) -> ((@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
-                        fn(x91 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-                          fn(x92 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                    rewrite_application(fn(x89 : TA) -> ((@list.List[String]) -> ((@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) {
+                      fn(x90 : @list.List[String]) -> ((@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) {
+                        fn(x91 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+                          fn(x92 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) {
                             fn(x93 : @kernel.Term) -> @kernel.Thm raise {
                               rewrite_term(x89, x90, x91, x92, x93)
                             }
@@ -668,7 +668,7 @@ pub fn split_clause_on_cond_conv(x117 : Int64, x118 : @kernel.Term) -> @kernel.T
   let n = x117
   let tm = x118
   try {
-    @lib.funpow(@lib.int64_to_int(n), fn(x119 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    @lib.funpow(@lib.int64_to_int(n), fn(x119 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let conv = x119
       @equal.thenc(@equal.rand_conv(conv), (x121 : @kernel.Term) => or_over_ands_conv(@equal.all_conv, x121))
     }, expand_cond_conv)(tm)
@@ -806,14 +806,14 @@ pub fn hl_simplify_clause(x140 : @list.List[@kernel.Thm], x141 : @kernel.Term) -
   try {
     let t144 = @shells.all_accessor_thms(())
     let t145 = @lib.flat(@environment.defs(()))
-    let rules = @lib.itlist(fn(x142 : @list.List[@kernel.Thm], x143 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise {
+    let rules = @lib.itlist(fn(x142 : @list.List[@kernel.Thm], x143 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
       @lib.union(x142, x143)
     }, @list.List([l, @environment.rewrite_rules(()), t145, t144]), @list.List([]))
     let th = @simp.simp_conv(rules)(tm)
     let tm_p = @equal.rhs(@kernel.concl(th))
     let _ = try {
       (fn(x147 : @kernel.Thm) -> @kernel.Term raise {
-        @kernel.rand((fn(x146 : @kernel.Thm) -> @kernel.Term raise {
+        @kernel.rand((fn(x146 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x146)
         })(x147))
       })(@class.cond_elim_conv(tm_p))
@@ -848,7 +848,7 @@ pub fn simplify_heuristic(x155 : @kernel.Term, x156 : Bool) -> ((@list.List[(@ke
       raise Failure("")
     } else {
       @waterfall.proof_print_string_l("-> Simplify Heuristic", ())
-      (@lib.map(fn(x157 : @kernel.Term) -> (@kernel.Term, Bool) raise {
+      (@lib.map(fn(x157 : @kernel.Term) -> (@kernel.Term, Bool) {
         let tm_1 = x157
         (tm_1, ind)
       }, tms), proof)
@@ -870,7 +870,7 @@ pub fn hl_simplify_heuristic(x158 : @list.List[@kernel.Thm], x159 : (@kernel.Ter
       raise Failure("")
     } else {
       @waterfall.proof_print_string_l("-> HL Simplify Heuristic", ())
-      (@lib.map(fn(x160 : @kernel.Term) -> (@kernel.Term, Bool) raise {
+      (@lib.map(fn(x160 : @kernel.Term) -> (@kernel.Term, Bool) {
         let tm_1 = x160
         (tm_1, ind)
       }, tms), proof)
@@ -903,7 +903,7 @@ pub fn not_eq_f() -> @kernel.Thm {
 pub fn subst_heuristic(x163 : @kernel.Term, x164 : Bool) -> ((@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise)) raise {
   let (tm, _ as ind) = (x163, x164)
   try {
-    let checkx : ((@kernel.Term, @kernel.Term)) -> Bool raise = fn(x165 : (@kernel.Term, @kernel.Term)) -> Bool raise {
+    let checkx : ((@kernel.Term, @kernel.Term)) -> Bool raise = fn(x165 : (@kernel.Term, @kernel.Term)) -> Bool {
       let (v, t) = x165
       (@kernel.is_var(v) && !@lib.mem(v, @kernel.frees(t)))
     }

@@ -13,13 +13,7 @@ pub fn load() -> Unit {
   @informal_nat.load()
   @informal_nat.load()
   @theory.begin_theory("Formal_ineqs/informal/informal_float")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_float.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -33,12 +27,6 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @informal_nat.load()
   @theory.begin_theory("Formal_ineqs/informal/informal_float")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_float.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

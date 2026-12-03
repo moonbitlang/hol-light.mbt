@@ -80,13 +80,13 @@ fn step_3() -> Unit raise {
 
 ///|
 /// Tutorial/Semantics_of_programming_languages_deep.ml:16
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   @printer.parse_as_infix(";;", (18L, "right"))
 }
 
 ///|
 /// Tutorial/Semantics_of_programming_languages_deep.ml:17
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   @printer.parse_as_infix(":=", (20L, "right"))
 }
 
@@ -291,13 +291,13 @@ fn step_19() -> Unit raise {
   let t27 = @meson.meson_tac(@list.List([determinism()]))
   let t25 = @ind_types.distinctness("command")
   let t26 = @simp.rewrite_tac(@list.List([@ind_types.injectivity("command"), t25]))
-  let t24 = @simp.gen_rewrite_tac(fn(x23 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t24 = @simp.gen_rewrite_tac(fn(x23 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s18 = @equal.land_conv(x17)
       fn(x19 : @kernel.Term) -> @kernel.Thm raise {
         s18(x19)
       }
-    })((fn(x20 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x20 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s21 = @equal.once_depth_conv(x20)
       fn(x22 : @kernel.Term) -> @kernel.Thm raise {
         s21(x22)

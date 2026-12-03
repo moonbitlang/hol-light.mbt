@@ -68,7 +68,7 @@ pub fn eval_hd(x9 : @kernel.Term) -> @kernel.Thm raise {
   let ty = @kernel.type_of(h_tm)
   let h_var = @kernel.mk_var("h", ty)
   let t_var = @kernel.mk_var("t", list_ty)
-  ((x10 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), x10))((fn(x12 : @kernel.Thm) -> @kernel.Thm raise {
+  ((x10 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var)]), x10))((fn(x12 : @kernel.Thm) -> @kernel.Thm {
     ((x11 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x11))(x12)
   })(hd_a_cons()))
 }
@@ -78,7 +78,7 @@ pub fn eval_hd(x9 : @kernel.Term) -> @kernel.Thm raise {
 pub fn hd_conv(x13 : @kernel.Term) -> @kernel.Thm raise {
   let hd_tm = x13
   if ((fn(x15 : @kernel.Term) -> String raise {
-    (fn(x14 : (String, @kernel.HolType)) -> String raise {
+    (fn(x14 : (String, @kernel.HolType)) -> String {
       x14.0
     })(@kernel.dest_const(x15))
   })(@kernel.rator(hd_tm)) != "HD") {
@@ -111,13 +111,13 @@ pub fn el_0_p() -> @kernel.Thm {
 /// EL_n'
 fn step_5() -> Unit raise {
   let t27 = @simp.asm_rewrite_tac(@list.List([@lists.el(), @lists.tl()]))
-  let t26 = @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.pop_assum(fn(x23 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t26 = @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.pop_assum(fn(x23 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s24 = @tactics.mp_tac(x23)
     fn(x25 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s24(x25)
     }
   })), @int.arith_tac), @tactics.all_tac])
-  let t28 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.strip_tac, @tactics.subgoal_then(@term_syntax.parse_term("(n : Num) == SUC((m : Num))"), fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t28 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.strip_tac, @tactics.subgoal_then(@term_syntax.parse_term("(n : Num) == SUC((m : Num))"), fn(x20 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s21 = @tactics.assume_tac(x20)
     fn(x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s21(x22)
@@ -145,11 +145,11 @@ pub fn eval_el(x30 : @kernel.Term, x31 : @kernel.Term) -> @kernel.Thm raise {
   let list_tm = x31
   let list_ty = @kernel.type_of(list_tm)
   let ty = (fn(x33 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x32 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x32 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x32.1
     })(x33))
   })(@kernel.dest_type(list_ty))
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x35 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x35 : @kernel.Thm) -> @kernel.Thm {
     ((x34 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x34))(x35)
   }
   let t36 = inst_t(el_n_p())
@@ -166,7 +166,7 @@ pub fn eval_el(x30 : @kernel.Term, x31 : @kernel.Term) -> @kernel.Thm raise {
     } else {
       let n_gt0 = @bool.eqt_elim(@arith_nat.raw_gt0_hash_conv(n_tm_1))
       let pre_n = @arith_nat.raw_pre_hash_conv(@kernel.mk_comb(@misc_vars.pre_op_num(), n_tm_1))
-      let m_tm = @kernel.rand((fn(x41 : @kernel.Thm) -> @kernel.Term raise {
+      let m_tm = @kernel.rand((fn(x41 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x41)
       })(pre_n))
       let th0 = (fn(x46 : @kernel.Thm) -> @kernel.Thm raise {
@@ -187,7 +187,7 @@ pub fn el_conv(x47 : @kernel.Term) -> @kernel.Thm raise {
   let el_tm = x47
   let (ltm, list_tm) = @kernel.dest_comb(el_tm)
   let (el, n_tm) = @kernel.dest_comb(ltm)
-  if ((fn(x48 : (String, @kernel.HolType)) -> String raise {
+  if ((fn(x48 : (String, @kernel.HolType)) -> String {
     x48.0
   })(@kernel.dest_const(el)) != "EL") {
     raise Failure("el_conv")
@@ -237,7 +237,7 @@ pub fn fst_conv(x51 : @kernel.Term) -> @kernel.Thm raise {
   let (x_ty, y_ty) = (@kernel.type_of(x_tm), t52)
   let t53 = @kernel.mk_var("y", y_ty)
   let (x_var, y_var) = (@kernel.mk_var("x", x_ty), t53)
-  ((x54 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, x_var), (y_tm, y_var)]), x54))((fn(x56 : @kernel.Thm) -> @kernel.Thm raise {
+  ((x54 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, x_var), (y_tm, y_var)]), x54))((fn(x56 : @kernel.Thm) -> @kernel.Thm {
     ((x55 : @kernel.Thm) => @kernel.inst_type(@list.List([(x_ty, @kernel.aty), (y_ty, @basics.bty)]), x55))(x56)
   })(fst_p()))
 }
@@ -251,7 +251,7 @@ pub fn snd_conv(x57 : @kernel.Term) -> @kernel.Thm raise {
   let (x_ty, y_ty) = (@kernel.type_of(x_tm), t58)
   let t59 = @kernel.mk_var("y", y_ty)
   let (x_var, y_var) = (@kernel.mk_var("x", x_ty), t59)
-  ((x60 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, x_var), (y_tm, y_var)]), x60))((fn(x62 : @kernel.Thm) -> @kernel.Thm raise {
+  ((x60 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, x_var), (y_tm, y_var)]), x60))((fn(x62 : @kernel.Thm) -> @kernel.Thm {
     ((x61 : @kernel.Thm) => @kernel.inst_type(@list.List([(x_ty, @kernel.aty), (y_ty, @basics.bty)]), x61))(x62)
   })(snd_p()))
 }
@@ -297,11 +297,11 @@ pub fn eval_length(x67 : @kernel.Term) -> @kernel.Thm raise {
   let list_tm = x67
   let list_ty = @kernel.type_of(list_tm)
   let ty = (fn(x69 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x68 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x68 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x68.1
     })(x69))
   })(@kernel.dest_type(list_ty))
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x71 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x71 : @kernel.Thm) -> @kernel.Thm {
     ((x70 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x70))(x71)
   }
   let t72 = inst_t(length_cons_p())
@@ -330,7 +330,7 @@ pub fn eval_length(x67 : @kernel.Term) -> @kernel.Thm raise {
 pub fn length_conv(x75 : @kernel.Term) -> @kernel.Thm raise {
   let length_tm = x75
   if ((fn(x77 : @kernel.Term) -> String raise {
-    (fn(x76 : (String, @kernel.HolType)) -> String raise {
+    (fn(x76 : (String, @kernel.HolType)) -> String {
       x76.0
     })(@kernel.dest_const(x77))
   })(@kernel.rator(length_tm)) != "LENGTH") {
@@ -380,16 +380,16 @@ pub fn eval_zip(x80 : @kernel.Term, x81 : @kernel.Term) -> @kernel.Thm raise {
   let list1_ty = @kernel.type_of(list1_tm)
   let list2_ty = @kernel.type_of(list2_tm)
   let ty1 = (fn(x83 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x82 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x82 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x82.1
     })(x83))
   })(@kernel.dest_type(list1_ty))
   let ty2 = (fn(x85 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x84 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x84 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x84.1
     })(x85))
   })(@kernel.dest_type(list2_ty))
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x87 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x87 : @kernel.Thm) -> @kernel.Thm {
     ((x86 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty1, @kernel.aty), (ty2, @basics.bty)]), x86))(x87)
   }
   let t88 = inst_t(zip_cons_p())
@@ -409,7 +409,7 @@ pub fn eval_zip(x80 : @kernel.Term, x81 : @kernel.Term) -> @kernel.Thm raise {
       let th0 = @kernel.inst_rule(@list.List([(h1_tm, h1_var), (t1_tm, t1_var), (h2_tm, h2_var), (t2_tm, t2_var)]), zip_cons)
       let cons_tm = (fn(x94 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rator(@kernel.rand(x94))
-      })((fn(x95 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x95 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x95)
       })(th0))
       let th1_p = zip_conv_rec(t1_tm, t2_tm)
@@ -505,11 +505,11 @@ pub fn all_conv_univ(x106 : (@kernel.Term) -> @kernel.Thm raise, x107 : @kernel.
   let list_ty = @kernel.type_of(list_tm)
   let p_ty = @kernel.type_of(p_tm)
   let ty = (fn(x109 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x108 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x108 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x108.1
     })(x109))
   })(@kernel.dest_type(list_ty))
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x111 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x111 : @kernel.Thm) -> @kernel.Thm {
     ((x110 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x110))(x111)
   }
   let t112 = inst_t(all_cons_f2_p())
@@ -526,11 +526,11 @@ pub fn all_conv_univ(x106 : (@kernel.Term) -> @kernel.Thm raise, x107 : @kernel.
       let h_tm = @kernel.rand(ltm_1)
       let p_th = p_conv(@kernel.mk_comb(p_tm, h_tm))
       let inst : (@kernel.Thm) -> @kernel.Thm raise = (x117 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h_tm, h_var), (t_tm, t_var), (p_tm, p_var)]), x117)
-      if (@kernel.rand((fn(x118 : @kernel.Thm) -> @kernel.Term raise {
+      if (@kernel.rand((fn(x118 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x118)
       })(p_th)) == @misc_vars.t_const()) {
         let all_th = all_conv_rec(t_tm)
-        if (@kernel.rand((fn(x119 : @kernel.Thm) -> @kernel.Term raise {
+        if (@kernel.rand((fn(x119 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x119)
         })(all_th)) == @misc_vars.t_const()) {
           (fn(x122 : @kernel.Thm) -> @kernel.Thm raise {
@@ -634,16 +634,16 @@ pub fn all2_conv_univ(x135 : (@kernel.Term) -> @kernel.Thm raise, x136 : @kernel
   let list2_ty = @kernel.type_of(list2_tm)
   let p_ty = @kernel.type_of(p_tm)
   let ty1 = (fn(x138 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x137 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x137 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x137.1
     })(x138))
   })(@kernel.dest_type(list1_ty))
   let ty2 = (fn(x140 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x139 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x139 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x139.1
     })(x140))
   })(@kernel.dest_type(list2_ty))
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x142 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x142 : @kernel.Thm) -> @kernel.Thm {
     ((x141 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty1, @kernel.aty), (ty2, @basics.bty)]), x141))(x142)
   }
   let t143 = inst_t(all2_cons_f2_p())
@@ -665,11 +665,11 @@ pub fn all2_conv_univ(x135 : (@kernel.Term) -> @kernel.Thm raise, x136 : @kernel
       let (h1_tm, h2_tm) = (@kernel.rand(ltm1), t150)
       let p_th = p_conv(@basics.mk_binop(p_tm, h1_tm, h2_tm))
       let inst : (@kernel.Thm) -> @kernel.Thm raise = (x151 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h1_tm, h1_var), (t1_tm, t1_var), (h2_tm, h2_var), (t2_tm, t2_var), (p_tm, p_var)]), x151)
-      if (@kernel.rand((fn(x152 : @kernel.Thm) -> @kernel.Term raise {
+      if (@kernel.rand((fn(x152 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x152)
       })(p_th)) == @misc_vars.t_const()) {
         let all2_th = all2_conv_rec(t1_tm, t2_tm)
-        if (@kernel.rand((fn(x153 : @kernel.Thm) -> @kernel.Term raise {
+        if (@kernel.rand((fn(x153 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x153)
         })(all2_th)) == @misc_vars.t_const()) {
           (fn(x156 : @kernel.Thm) -> @kernel.Thm raise {
@@ -747,7 +747,7 @@ pub fn eval_mem_univ(x162 : (@kernel.Term) -> @kernel.Thm raise, x163 : @kernel.
   let x_tm = x163
   let list_tm = x164
   let ty = @kernel.type_of(x_tm)
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x166 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x166 : @kernel.Thm) -> @kernel.Thm {
     ((x165 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x165))(x166)
   }
   let t167 = inst_t(mem_a_tl())
@@ -785,7 +785,7 @@ pub fn mem_conv_univ(x171 : (@kernel.Term) -> @kernel.Thm raise, x172 : @kernel.
   let mem_tm = x172
   let (ltm, list_tm) = @kernel.dest_comb(mem_tm)
   let (c_tm, x_tm) = @kernel.dest_comb(ltm)
-  if ((fn(x173 : (String, @kernel.HolType)) -> String raise {
+  if ((fn(x173 : (String, @kernel.HolType)) -> String {
     x173.0
   })(@kernel.dest_const(c_tm)) != "MEM") {
     raise Failure("mem_conv_univ")
@@ -857,11 +857,11 @@ pub fn filter_conv_univ(x181 : (@kernel.Term) -> @kernel.Thm raise, x182 : @kern
   let p_tm = @kernel.rand(ltm)
   let p_ty = @kernel.type_of(p_tm)
   let ty = (fn(x184 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x183 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x183 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x183.1
     })(x184))
   })(@kernel.dest_type(p_ty))
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x186 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x186 : @kernel.Thm) -> @kernel.Thm {
     ((x185 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x185))(x186)
   }
   let t187 = inst_t(filter_a_tl())
@@ -940,7 +940,7 @@ pub fn map_conv_univ(x192 : (@kernel.Term) -> @kernel.Thm raise, x193 : @kernel.
   let h_var = @kernel.mk_var("h", a_type)
   let t_var = @kernel.mk_var("t", @kernel.mk_type("list", @list.List([a_type])))
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x197 : @kernel.Thm) -> @kernel.Thm raise {
-    ((x194 : @kernel.Thm) => @kernel.inst_rule(@list.List([(ftm, f_var)]), x194))((fn(x196 : @kernel.Thm) -> @kernel.Thm raise {
+    ((x194 : @kernel.Thm) => @kernel.inst_rule(@list.List([(ftm, f_var)]), x194))((fn(x196 : @kernel.Thm) -> @kernel.Thm {
       ((x195 : @kernel.Thm) => @kernel.inst_type(@list.List([(a_type, @kernel.aty), (b_type, @basics.bty)]), x195))(x196)
     })(x197))
   }
@@ -1005,7 +1005,7 @@ pub fn get_all(x202 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let list_ty = @kernel.type_of(list_tm)
   let p_ty = @kernel.type_of(p_tm)
   let ty = (fn(x204 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x203 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x203 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x203.1
     })(x204))
   })(@kernel.dest_type(list_ty))
@@ -1013,7 +1013,7 @@ pub fn get_all(x202 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let h_var = @kernel.mk_var("h", ty)
   let t_var = @kernel.mk_var("t", list_ty)
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x208 : @kernel.Thm) -> @kernel.Thm raise {
-    ((x205 : @kernel.Thm) => @kernel.inst_rule(@list.List([(p_tm, p_var)]), x205))((fn(x207 : @kernel.Thm) -> @kernel.Thm raise {
+    ((x205 : @kernel.Thm) => @kernel.inst_rule(@list.List([(p_tm, p_var)]), x205))((fn(x207 : @kernel.Thm) -> @kernel.Thm {
       ((x206 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x206))(x207)
     })(x208))
   }
@@ -1046,7 +1046,7 @@ pub fn select_all(x213 : @kernel.Thm, x214 : @list.List[Int64]) -> @list.List[@k
   let list_ty = @kernel.type_of(list_tm)
   let p_ty = @kernel.type_of(p_tm)
   let ty = (fn(x216 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x215 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x215 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x215.1
     })(x216))
   })(@kernel.dest_type(list_ty))
@@ -1054,7 +1054,7 @@ pub fn select_all(x213 : @kernel.Thm, x214 : @list.List[Int64]) -> @list.List[@k
   let h_var = @kernel.mk_var("h", ty)
   let t_var = @kernel.mk_var("t", list_ty)
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x220 : @kernel.Thm) -> @kernel.Thm raise {
-    ((x217 : @kernel.Thm) => @kernel.inst_rule(@list.List([(p_tm, p_var)]), x217))((fn(x219 : @kernel.Thm) -> @kernel.Thm raise {
+    ((x217 : @kernel.Thm) => @kernel.inst_rule(@list.List([(p_tm, p_var)]), x217))((fn(x219 : @kernel.Thm) -> @kernel.Thm {
       ((x218 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x218))(x219)
     })(x220))
   }
@@ -1139,13 +1139,13 @@ pub fn set_of_list_conv(x230 : @kernel.Term) -> @kernel.Thm raise {
   let list_tm = @kernel.rand(tm)
   let list_ty = @kernel.type_of(list_tm)
   let ty = (fn(x232 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x231 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x231 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x231.1
     })(x232))
   })(@kernel.dest_type(list_ty))
   let h_var = @kernel.mk_var("h", ty)
   let t_var = @kernel.mk_var("t", list_ty)
-  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x234 : @kernel.Thm) -> @kernel.Thm raise {
+  let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x234 : @kernel.Thm) -> @kernel.Thm {
     ((x233 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x233))(x234)
   }
   let t235 = inst_t(set_of_list_a_cons())

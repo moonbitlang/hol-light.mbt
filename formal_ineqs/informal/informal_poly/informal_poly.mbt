@@ -18,7 +18,7 @@ pub fn eval_interval_poly_f(x1 : Int64, x2 : @list.List[@informal_interval.Inter
 
 ///|
 /// eval_high_poly_f_pos_pos
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   let zero = @informal_float.mk_small_num_float(0L)
   let check_pos : (@informal_interval.Interval) -> Unit raise = fn(x4 : @informal_interval.Interval) -> Unit raise {
     let c = x4
@@ -52,8 +52,8 @@ fn step_1() -> Unit raise {
     }
     eval(cs)
   }
-  eval_high_poly_f_pos_pos_c.set(fn(x9 : Int64) -> ((@list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise) raise {
-    fn(x10 : @list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  eval_high_poly_f_pos_pos_c.set(fn(x9 : Int64) -> ((@list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise) {
+    fn(x10 : @list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
       fn(x11 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
         eval_high_poly_f_pos_pos_rec(x9, x10, x11)
       }
@@ -72,7 +72,7 @@ pub fn eval_high_poly_f_pos_pos(x : Int64) -> ((@list.List[@informal_interval.In
 
 ///|
 /// eval_low_poly_f_pos_pos
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   let zero = @informal_float.mk_small_num_float(0L)
   let check_pos : (@informal_interval.Interval) -> Unit raise = fn(x12 : @informal_interval.Interval) -> Unit raise {
     let c = x12
@@ -106,8 +106,8 @@ fn step_2() -> Unit raise {
     }
     eval(cs)
   }
-  eval_low_poly_f_pos_pos_c.set(fn(x17 : Int64) -> ((@list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise) raise {
-    fn(x18 : @list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  eval_low_poly_f_pos_pos_c.set(fn(x17 : Int64) -> ((@list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise) {
+    fn(x18 : @list.List[@informal_interval.Interval]) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
       fn(x19 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
         eval_low_poly_f_pos_pos_rec(x17, x18, x19)
       }
@@ -177,7 +177,7 @@ pub fn eval_pow2_pow4_low(x30 : Int64, x31 : @informal_float.Ifloat) -> ((@infor
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
 }

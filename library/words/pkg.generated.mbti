@@ -622,7 +622,7 @@ pub fn num_shift_add_0() -> @kernel.Thm
 
 pub fn num_shift_add_conv(@kernel.Term) -> @kernel.Thm raise
 
-pub fn num_shift_add_core(@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise
+pub fn num_shift_add_core(@kernel.Term) -> (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
 pub fn num_shift_add_lt() -> @kernel.Thm
 

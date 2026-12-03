@@ -34,7 +34,7 @@ pub fn cnj_quat() -> @kernel.Thm {
 
 ///|
 /// `QUAT_COMPONENTS_CONV`
-pub fn quat_components_conv(x3 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
+pub fn quat_components_conv(x3 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv {
   let conv = x3
   let t5 = @equal.rand_conv(@equal.binop_conv(conv))
   let t6 = @equal.rand_conv(@equal.thenc(@equal.land_conv(conv), t5))
@@ -168,7 +168,7 @@ fn step_8() -> Unit raise {
   let mul = @term_syntax.parse_term("quat_mul")
   let t29 = @simp.rewrite_tac(@list.List([@arith.bit0(), @arith.bit1(), @quaternion.quat_pow(), @quaternion.quat_pow_add()]))
   let t28 = @tactics.repeat_tac(@tactics.disch_then(fn(x27 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
-    (fn(x24 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+    (fn(x24 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
       let s25 = @tactics.subst1_tac(x24)
       fn(x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
         s25(x26)
@@ -279,8 +279,8 @@ fn step_10() -> Unit raise {
   let t48 = (@term_syntax.parse_term("quat((x : (Real, Real, Real, Real))) - quat((y : (Real, Real, Real, Real)))"), rat_quat_sub_conv)
   let t49 = (@term_syntax.parse_term("quat((x : (Real, Real, Real, Real))) + quat((y : (Real, Real, Real, Real)))"), rat_quat_add_conv)
   let gconv_net = @lib.itlist(fn(x41 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise), x42 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
-    let s43 = ((x40 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x37 : @kernel.Term, x38 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) raise {
-      fn(x39 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
+    let s43 = ((x40 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x37 : @kernel.Term, x38 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) {
+      fn(x39 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] {
         @simp.net_of_conv(x37, x38, x39)
       }
     }, x40))(x41)
@@ -300,7 +300,7 @@ pub fn rat_quat_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// RAT_QUAT_REDUCE_CONV
-fn step_11() -> Unit raise {
+fn step_11() -> Unit {
   rat_quat_reduce_conv_c.set(@equal.depth_conv(rat_quat_red_conv))
 }
 
@@ -315,7 +315,7 @@ pub fn rat_quat_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// RAT_QUAT_REDUCE_TAC
-fn step_12() -> Unit raise {
+fn step_12() -> Unit {
   rat_quat_reduce_tac_c.set(@tactics.conv_tac(rat_quat_reduce_conv))
 }
 
@@ -331,7 +331,7 @@ pub fn rat_quat_reduce_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// QUAT_TRAD_CONV
 fn step_13() -> Unit raise {
-  let t54 = @simp.gen_rewrite_conv(fn(x51 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t54 = @simp.gen_rewrite_conv(fn(x51 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s52 = @equal.depth_conv(x51)
     fn(x53 : @kernel.Term) -> @kernel.Thm raise {
       s52(x53)
@@ -352,7 +352,7 @@ pub fn quat_trad_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// RATIONAL_QUAT_CONV
 fn step_14() -> Unit raise {
-  rational_quat_conv_c.set(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x55 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  rational_quat_conv_c.set(@equal.thenc(@equal.thenc(@simp.gen_rewrite_conv(fn(x55 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s56 = @equal.depth_conv(x55)
     fn(x57 : @kernel.Term) -> @kernel.Thm raise {
       s56(x57)

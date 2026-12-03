@@ -101,7 +101,7 @@ pub fn assert_msg(x15 : Bool, x16 : String) -> Unit raise {
 
 ///|
 /// `gen_pow`
-pub fn[TA] gen_pow(x17 : (TA) -> ((TA) -> TA raise) raise, x18 : TA) -> ((Int64) -> ((TA) -> TA raise) raise) raise {
+pub fn[TA] gen_pow(x17 : (TA) -> ((TA) -> TA raise) raise, x18 : TA) -> ((Int64) -> ((TA) -> TA raise) raise) {
   let op = x17
   let id = x18
   let op_star : (TA) -> ((TA) -> TA raise) raise = op
@@ -124,7 +124,7 @@ pub fn[TA] gen_pow(x17 : (TA) -> ((TA) -> TA raise) raise, x18 : TA) -> ((Int64)
       }
     }
   }
-  fn(x23 : Int64) -> ((TA) -> TA raise) raise {
+  fn(x23 : Int64) -> ((TA) -> TA raise) {
     fn(x24 : TA) -> TA raise {
       pow(x23, x24)
     }
@@ -165,6 +165,6 @@ pub fn[TA, TB, TC] my_map2(x27 : (TC) -> ((TB) -> TA raise) raise, x28 : @list.L
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

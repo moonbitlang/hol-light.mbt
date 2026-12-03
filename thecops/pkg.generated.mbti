@@ -18,15 +18,15 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHas
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] bot_of_proof(ReconData, @list.List[(@kernel.Term, @kernel.Thm)], @kernel.Thm, (Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])) -> @kernel.Thm raise
 
-pub fn clause_of_matrix(@list.List[((Unit, @list.List[Int64]), @list.List[Litmat[Unit]])]) -> @list.List[Litmat[Unit]] raise
+pub fn clause_of_matrix(@list.List[((Unit, @list.List[Int64]), @list.List[Litmat[Unit]])]) -> @list.List[Litmat[Unit]]
 
 pub fn[TA] clause_offset(@list.List[Litmat[TA]]) -> Int64 raise
 
-pub fn[TA] concat((Unit) -> ((Unit) -> TA raise) raise) -> ((Unit) -> TA raise) raise
+pub fn[TA] concat((Unit) -> ((Unit) -> TA raise) raise) -> (Unit) -> TA raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] eat_proofs(ReconData) -> (((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])])) -> ((@list.List[@kernel.Thm]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @list.List[@kernel.Thm]) raise) raise) raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] eat_proofs(ReconData) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])])) -> ((@list.List[@kernel.Thm]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @list.List[@kernel.Thm]) raise) raise
 
-pub fn[TA, TB] empty(TB) -> @list.List[TA] raise
+pub fn[TA, TB] empty(TB) -> @list.List[TA]
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eq_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> Bool raise
 
@@ -36,7 +36,7 @@ pub fn[TA] iclause_offset(((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> 
 
 pub fn[TA] inst_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm])) -> (TA, @list.List[@meson.FolTerm]) raise
 
-pub fn integers_from(Int64) -> ((Unit) -> Int64 raise) raise
+pub fn integers_from(Int64) -> (Unit) -> Int64 raise
 
 pub fn[TA, TB] iter((TB) -> TA raise, (Unit) -> TB raise) -> Unit raise
 
@@ -48,7 +48,7 @@ pub fn leancop_tac_v1(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel
 
 pub fn leancop_v1(@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
-pub fn[TA, TB] mapi((Int64) -> ((TB) -> TA raise) raise, (Unit) -> TB raise) -> ((Unit) -> TA raise) raise
+pub fn[TA, TB] mapi((Int64) -> ((TB) -> TA raise) raise, (Unit) -> TB raise) -> (Unit) -> TA raise
 
 pub fn nanocop(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
@@ -58,7 +58,7 @@ pub fn nanocop_tac_v1(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel
 
 pub fn nanocop_v1(@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
-pub fn[TA] offset_iclause(Int64) -> ((((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> ((TA, @list.List[Int64]), @list.List[Litmat[TA]]) raise) raise
+pub fn[TA] offset_iclause(Int64) -> (((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> ((TA, @list.List[Int64]), @list.List[Litmat[TA]]) raise
 
 pub fn[TA] pp_print_matrix_ni(@pp.Formatter, @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]) -> Unit raise
 
@@ -76,13 +76,13 @@ pub fn string_of_iclause_i(((Int64, @list.List[Int64]), @list.List[Litmat[Int64]
 
 pub fn[TA] string_of_matrix(@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]) -> String raise
 
-pub fn[TA] take(Int64, (Unit) -> TA raise) -> ((Unit) -> TA raise) raise
+pub fn[TA] take(Int64, (Unit) -> TA raise) -> (Unit) -> TA raise
 
 pub fn[TA] take_while((TA) -> Bool raise, (Unit) -> TA raise, Unit) -> TA raise
 
 pub fn[TA] to_list((Unit) -> TA raise) -> @list.List[TA] raise
 
-pub fn[TA] to_list_v1(TA) -> TA raise
+pub fn[TA] to_list_v1(TA) -> TA
 
 pub fn[TA, TB] to_list_v2((FixedArray[TA?], TB), @list.List[Int64]) -> @list.List[(Int64, TA)] raise
 

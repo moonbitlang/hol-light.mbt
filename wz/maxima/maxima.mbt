@@ -103,7 +103,7 @@ pub fn wz_maxima_fact() -> @kernel.Term {
 /// `wz_maxima_name`
 pub fn wz_maxima_name(x10 : String) -> String raise {
   let s = x10
-  if ((s != "") && (@lib.forall(fn(x11 : String) -> Bool raise {
+  if ((s != "") && (@lib.forall(fn(x11 : String) -> Bool {
     let c = x11
     (@printer.isalnum(c) || (c == "_"))
   }, @lib.explode(s)) && !@printer.isnum(@lib.hd(@lib.explode(s))))) {
@@ -222,7 +222,7 @@ pub impl @lib.OHash for WzMaximaObject with fn ohash_visit(self, h) {
 /// `wz_maxima_tokens`
 pub fn wz_maxima_tokens(x17 : String) -> @list.List[String] raise {
   let s = x17
-  @list.List(@lexer.lex(s).map(fn(x18 : @lexer.Lexcode) -> String raise {
+  @list.List(@lexer.lex(s).map(fn(x18 : @lexer.Lexcode) -> String {
     match x18 {
       @lexer.Lexcode::Ident(s_1) => s_1
       @lexer.Lexcode::Resword(s_2) => s_2
@@ -380,10 +380,10 @@ pub fn wz_maxima_parse_atom(x34 : @list.List[String]) -> ((@kernel.Term, @list.L
         _ => raise Failure("wz_maxima_parse_atom: expected )")
       }
     }
-    More(s, tail=rst_9) if ((s != "") && @lib.forall(fn(x35 : String) -> Bool raise {
+    More(s, tail=rst_9) if ((s != "") && @lib.forall(fn(x35 : String) -> Bool {
   @printer.isnum(x35)
 }, @lib.explode(s))) => (@calc_int.term_of_rat(@num.num_of_string(s)), rst_9)
-    More(s_1, tail=rst_10) if ((s_1 != "") && @lib.forall(fn(x36 : String) -> Bool raise {
+    More(s_1, tail=rst_10) if ((s_1 != "") && @lib.forall(fn(x36 : String) -> Bool {
   let c = x36
   (@printer.isalnum(c) || (c == "_"))
 }, @lib.explode(s_1))) => {
@@ -451,7 +451,7 @@ pub fn wz_maxima_certificate_of_string(x41 : String) -> ((@kernel.Term, @list.Li
 
 ///|
 /// wz_maxima_executable
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   wz_maxima_executable_c.set(Ref::{ val: "maxima" })
 }
 

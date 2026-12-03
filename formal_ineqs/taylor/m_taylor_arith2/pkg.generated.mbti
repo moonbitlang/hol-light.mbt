@@ -93,7 +93,7 @@ pub fn log_ths_array() -> FixedArray[@kernel.Thm]
 
 pub fn matan_ths_array() -> FixedArray[@kernel.Thm]
 
-pub fn mk_vars(Int64, String, @kernel.HolType) -> @list.List[@kernel.Term] raise
+pub fn mk_vars(Int64, String, @kernel.HolType) -> @list.List[@kernel.Term]
 
 pub fn mul_ths_array() -> FixedArray[@kernel.Thm]
 

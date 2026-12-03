@@ -14,13 +14,7 @@ pub fn load() -> Unit {
   @arith_options.load()
   @arith_num.load()
   @theory.begin_theory("Formal_ineqs/arith/arith_cache")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/arith/arith_cache.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -35,12 +29,6 @@ pub fn load_alone() -> Unit {
   @arith_options.load()
   @arith_num.load()
   @theory.begin_theory("Formal_ineqs/arith/arith_cache")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/arith/arith_cache.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

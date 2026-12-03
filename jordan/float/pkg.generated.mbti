@@ -35,9 +35,9 @@ pub fn dest_unary(@kernel.Term, @kernel.Term) -> @kernel.Term raise
 
 pub fn double_conv_file() -> Bool
 
-pub fn factor_c(Int64) -> ((@num.Num) -> (@num.Num, @num.Num) raise) raise
+pub fn factor_c(Int64) -> (@num.Num) -> (@num.Num, @num.Num) raise
 
-pub fn[TA] falsify_ex((TA) -> Bool raise, TA) -> Bool raise
+pub fn[TA] falsify_ex((TA) -> Bool raise, TA) -> Bool
 
 pub fn float() -> @kernel.Thm
 
@@ -185,7 +185,7 @@ pub fn interval_width() -> @kernel.Thm
 
 pub fn is_bits_format(@kernel.Term) -> Bool raise
 
-pub fn is_comb_of(@kernel.Term, @kernel.Term) -> Bool raise
+pub fn is_comb_of(@kernel.Term, @kernel.Term) -> Bool
 
 pub fn is_decimal_format(@kernel.Term) -> Bool raise
 
@@ -231,7 +231,7 @@ pub fn mk_interval(@kernel.Term, @kernel.Term, @kernel.Term) -> @kernel.Term rai
 
 pub fn mk_pos_decimal(@num.Num) -> @kernel.Term raise
 
-pub fn num_exponent(@num.Num) -> @num.Num raise
+pub fn num_exponent(@num.Num) -> @num.Num
 
 pub fn rat_lemma1_sub() -> @kernel.Thm
 
@@ -277,7 +277,7 @@ pub fn real_ssqrt_square_p() -> @kernel.Thm
 
 pub fn real_sv_ssqrt_0() -> @kernel.Thm
 
-pub fn remove_real_constant(@kernel.Term) -> Unit raise
+pub fn remove_real_constant(@kernel.Term) -> Unit
 
 pub fn round_inward(Int64, @num.Num) -> @num.Num raise
 

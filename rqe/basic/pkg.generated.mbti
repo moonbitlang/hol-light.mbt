@@ -17,7 +17,7 @@ pub fn f_tm() -> @kernel.Term
 
 pub fn imp_and_thm() -> @kernel.Thm
 
-pub fn is_pos(@kernel.Term) -> Bool raise
+pub fn is_pos(@kernel.Term) -> Bool
 
 pub fn load() -> Unit
 

@@ -7,7 +7,7 @@ fn step_1() -> Unit raise {
   let t = @term_syntax.parse_term("true")
   let f = @term_syntax.parse_term("false")
   let nf = @term_syntax.parse_term("!false")
-  psimplify1_conv_c.set(fn(x1 : @kernel.Term) -> @kernel.Thm raise {
+  psimplify1_conv_c.set(fn(x1 : @kernel.Term) -> @kernel.Thm {
     let fm = x1
     try {
       let fm_p = if (fm == nt) {
@@ -211,7 +211,7 @@ pub fn real_leaf_conv(x6 : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// EVALC_CONV
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   evalc_conv_c.set(@equal.depth_conv(real_leaf_conv))
 }
 

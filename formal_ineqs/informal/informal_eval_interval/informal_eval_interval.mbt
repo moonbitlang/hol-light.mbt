@@ -15,61 +15,61 @@ pub fn mk_float_interval_decimal(x1 : Int64, x2 : @kernel.Term) -> @informal_int
 
 ///|
 /// unary_interval_operations
-fn step_1() -> Unit raise {
-  let table = @lib.hashtbl_create(10)
-  @lib.hashtbl_add(table, "real_neg", fn(x5 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+fn step_1() -> Unit {
+  let table : @lib.OHashtbl[String, (Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise] = @lib.hashtbl_create(10)
+  @lib.hashtbl_add(table, "real_neg", (x5) => {
     let _ = x5
-    fn(x7 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval raise {
+    fn(x7 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval {
       @informal_interval.neg_interval(x7.0, x7.1)
     }
   })
-  @lib.hashtbl_add(table, "real_abs", fn(x8 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "real_abs", (x8) => {
     let _ = x8
     fn(x10 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> @informal_interval.Interval raise {
       @informal_interval.abs_interval(x10.0, x10.1)
     }
   })
-  @lib.hashtbl_add(table, "real_inv", fn(x11 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "real_inv", (x11) => {
     fn(x12 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_interval.inv_interval(x11, x12)
     }
   })
-  @lib.hashtbl_add(table, "sqrt", fn(x13 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "sqrt", (x13) => {
     fn(x14 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_interval.sqrt_interval(x13, x14)
     }
   })
-  @lib.hashtbl_add(table, "exp", fn(x15 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "exp", (x15) => {
     fn(x16 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_exp.exp_interval(x15, x16)
     }
   })
-  @lib.hashtbl_add(table, "log", fn(x17 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "log", (x17) => {
     fn(x18 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_log.log_interval(x17, x18)
     }
   })
-  @lib.hashtbl_add(table, "cos", fn(x19 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "cos", (x19) => {
     fn(x20 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_sin_cos.cos_interval(x19, x20)
     }
   })
-  @lib.hashtbl_add(table, "sin", fn(x21 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "sin", (x21) => {
     fn(x22 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_sin_cos.sin_interval(x21, x22)
     }
   })
-  @lib.hashtbl_add(table, "atn", fn(x23 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "atn", (x23) => {
     fn(x24 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_atn.atn_interval(x23, x24)
     }
   })
-  @lib.hashtbl_add(table, "acs", fn(x25 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "acs", (x25) => {
     fn(x26 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_asn_acs.acs_interval(x25, x26)
     }
   })
-  @lib.hashtbl_add(table, "asn", fn(x27 : Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "asn", (x27) => {
     fn(x28 : @informal_interval.Interval) -> @informal_interval.Interval raise {
       @informal_asn_acs.asn_interval(x27, x28)
     }
@@ -91,31 +91,31 @@ pub fn unary_interval_operations() -> @lib.OHashtbl[String, (Int64) -> ((@inform
 
 ///|
 /// binary_interval_operations
-fn step_2() -> Unit raise {
-  let table = @lib.hashtbl_create(10)
-  @lib.hashtbl_add(table, "real_add", fn(x29 : Int64) -> ((@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise {
-    fn(x30 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+fn step_2() -> Unit {
+  let table : @lib.OHashtbl[String, (Int64) -> ((@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise] = @lib.hashtbl_create(10)
+  @lib.hashtbl_add(table, "real_add", (x29) => {
+    (x30) => {
       fn(x31 : @informal_interval.Interval) -> @informal_interval.Interval raise {
         @informal_interval.add_interval(x29, x30, x31)
       }
     }
   })
-  @lib.hashtbl_add(table, "real_sub", fn(x32 : Int64) -> ((@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise {
-    fn(x33 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "real_sub", (x32) => {
+    (x33) => {
       fn(x34 : @informal_interval.Interval) -> @informal_interval.Interval raise {
         @informal_interval.sub_interval(x32, x33, x34)
       }
     }
   })
-  @lib.hashtbl_add(table, "real_mul", fn(x35 : Int64) -> ((@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise {
-    fn(x36 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "real_mul", (x35) => {
+    (x36) => {
       fn(x37 : @informal_interval.Interval) -> @informal_interval.Interval raise {
         @informal_interval.mul_interval(x35, x36, x37)
       }
     }
   })
-  @lib.hashtbl_add(table, "real_div", fn(x38 : Int64) -> ((@informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise {
-    fn(x39 : @informal_interval.Interval) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise {
+  @lib.hashtbl_add(table, "real_div", (x38) => {
+    (x39) => {
       fn(x40 : @informal_interval.Interval) -> @informal_interval.Interval raise {
         @informal_interval.div_interval(x38, x39, x40)
       }
@@ -135,7 +135,7 @@ pub fn binary_interval_operations() -> @lib.OHashtbl[String, (Int64) -> ((@infor
 
 ///|
 /// interval_constants
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   let table = @lib.hashtbl_create(10)
   @lib.hashtbl_add(table, "pi", fn(x41 : Int64) -> @informal_interval.Interval raise {
     let pp = x41
@@ -311,7 +311,7 @@ pub fn eq_ifun(x42 : IntervalFun, x43 : IntervalFun) -> Bool raise {
 
 ///|
 /// eval_interval_fun
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   let u_find : (String) -> ((Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise = fn(x44 : String) -> ((Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise {
     @lib.hashtbl_find(unary_interval_operations(), x44)
   }
@@ -321,11 +321,11 @@ fn step_4() -> Unit raise {
   let c_find : (String) -> ((Int64) -> @informal_interval.Interval raise) raise = fn(x46 : String) -> ((Int64) -> @informal_interval.Interval raise) raise {
     @lib.hashtbl_find(interval_constants(), x46)
   }
-  eval_interval_fun_c.set(fn(x47 : Int64) -> ((IntervalFun) -> ((@list.List[@informal_interval.Interval]) -> ((@list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise) raise) raise) raise {
+  eval_interval_fun_c.set(fn(x47 : Int64) -> ((IntervalFun) -> ((@list.List[@informal_interval.Interval]) -> ((@list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise) raise) raise) {
     let pp = x47
-    fn(x48 : IntervalFun) -> ((@list.List[@informal_interval.Interval]) -> ((@list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise) raise) raise {
+    fn(x48 : IntervalFun) -> ((@list.List[@informal_interval.Interval]) -> ((@list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise) raise) {
       let ifun = x48
-      fn(x49 : @list.List[@informal_interval.Interval]) -> ((@list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise) raise {
+      fn(x49 : @list.List[@informal_interval.Interval]) -> ((@list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise) {
         let vars = x49
         fn(x50 : @list.List[@informal_interval.Interval]) -> @informal_interval.Interval raise {
           let refs = x50
@@ -367,7 +367,7 @@ pub fn eval_interval_fun(x : Int64) -> ((IntervalFun) -> ((@list.List[@informal_
 
 ///|
 /// eval_constants
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   let u_find : (String) -> ((Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise = fn(x55 : String) -> ((Int64) -> ((@informal_interval.Interval) -> @informal_interval.Interval raise) raise) raise {
     @lib.hashtbl_find(unary_interval_operations(), x55)
   }
@@ -377,7 +377,7 @@ fn step_5() -> Unit raise {
   let c_find : (String) -> ((Int64) -> @informal_interval.Interval raise) raise = fn(x57 : String) -> ((Int64) -> @informal_interval.Interval raise) raise {
     @lib.hashtbl_find(interval_constants(), x57)
   }
-  eval_constants_c.set(fn(x58 : Int64) -> ((IntervalFun) -> IntervalFun raise) raise {
+  eval_constants_c.set(fn(x58 : Int64) -> ((IntervalFun) -> IntervalFun raise) {
     let pp = x58
     fn(x59 : IntervalFun) -> IntervalFun raise {
       let ifun = x59
@@ -449,13 +449,13 @@ fn step_6() -> Unit raise {
             IntervalFun::Int_const(@informal_interval.mk_num_interval(n))
           } else {
             let r_fun = rec_build(r_tm)
-            IntervalFun::Int_unary((fn(x63 : (String, @kernel.HolType)) -> String raise {
+            IntervalFun::Int_unary((fn(x63 : (String, @kernel.HolType)) -> String {
               x63.0
             })(@kernel.dest_const(ltm)), r_fun)
           }
         } else {
           let (op, l_tm) = @kernel.dest_comb(ltm)
-          let name = (fn(x64 : (String, @kernel.HolType)) -> String raise {
+          let name = (fn(x64 : (String, @kernel.HolType)) -> String {
             x64.0
           })(@kernel.dest_const(op))
           if (name == "DECIMAL") {
@@ -470,7 +470,7 @@ fn step_6() -> Unit raise {
               } else {
                 let lhs = rec_build(l_tm)
                 let rhs = rec_build(r_tm)
-                IntervalFun::Int_binary((fn(x65 : (String, @kernel.HolType)) -> String raise {
+                IntervalFun::Int_binary((fn(x65 : (String, @kernel.HolType)) -> String {
                   x65.0
                 })(@kernel.dest_const(op)), lhs, rhs)
               }
@@ -524,8 +524,8 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
   }
   let (cs, fs) = @lib.unzip(@lib.map(replace, f_list))
   (@lib.itlist(fn(x73 : Int64, x74 : Int64) -> Int64 raise {
-    let s75 = (fn(x71 : Int64) -> ((Int64) -> Int64 raise) raise {
-      fn(x72 : Int64) -> Int64 raise {
+    let s75 = (fn(x71 : Int64) -> ((Int64) -> Int64 raise) {
+      fn(x72 : Int64) -> Int64 {
         (x71 + x72)
       }
     })(x73)
@@ -535,7 +535,7 @@ pub fn replace_subexpr(x66 : IntervalFun, x67 : Int64, x68 : @list.List[Interval
 
 ///|
 /// `is_leaf`
-pub fn is_leaf(x76 : IntervalFun) -> Bool raise {
+pub fn is_leaf(x76 : IntervalFun) -> Bool {
   let f = x76
   match f {
     IntervalFun::Int_pow(_, _) => false
@@ -635,7 +635,7 @@ pub fn interval_to_float_interval(x94 : Int64, x95 : @kernel.Thm) -> @informal_i
   let int_th = x95
   let (lo_tm, hi_tm) = (fn(x96 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
     @pair.dest_pair(@kernel.rand(x96))
-  })((fn(x97 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x97 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x97)
   })(int_th))
   let f_lo = build_interval_fun(lo_tm)
@@ -653,7 +653,7 @@ pub fn add_constant_interval(x98 : @kernel.Thm) -> Unit raise {
   let int_th = x98
   let c_tm = (fn(x99 : @kernel.Term) -> @kernel.Term raise {
     @kernel.rand(@kernel.rator(x99))
-  })((fn(x100 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x100 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x100)
   })(int_th))
   let _ = (@kernel.is_const(c_tm) || @lib.raise_error(Failure("add_constant_interval: not a constant")))

@@ -39,6 +39,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "martingale_convergence.mbt" ])

@@ -140,7 +140,7 @@ pub fn list_sum_conv(x8 : (@kernel.Term) -> @kernel.Thm raise, x9 : @kernel.Term
   let list_ty = @kernel.type_of(list_tm)
   let f_ty = @kernel.type_of(f_tm)
   let ty = (fn(x11 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x10 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x10 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x10.1
     })(x11))
   })(@kernel.dest_type(list_ty))
@@ -148,7 +148,7 @@ pub fn list_sum_conv(x8 : (@kernel.Term) -> @kernel.Thm raise, x9 : @kernel.Term
   let h_var = @kernel.mk_var("h", ty)
   let t_var = @kernel.mk_var("t", list_ty)
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x15 : @kernel.Thm) -> @kernel.Thm raise {
-    ((x12 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var)]), x12))((fn(x14 : @kernel.Thm) -> @kernel.Thm raise {
+    ((x12 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var)]), x12))((fn(x14 : @kernel.Thm) -> @kernel.Thm {
       ((x13 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty, @kernel.aty)]), x13))(x14)
     })(x15))
   }
@@ -253,12 +253,12 @@ pub fn list_sum2_le_conv(x30 : Int64, x31 : (Int64) -> ((@kernel.Term) -> ((@ker
   let list2_ty = @kernel.type_of(list2_tm)
   let f_ty = @kernel.type_of(f_tm)
   let ty1 = (fn(x34 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x33 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x33 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x33.1
     })(x34))
   })(@kernel.dest_type(list1_ty))
   let ty2 = (fn(x36 : (String, @list.List[@kernel.HolType])) -> @kernel.HolType raise {
-    @lib.hd((fn(x35 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] raise {
+    @lib.hd((fn(x35 : (String, @list.List[@kernel.HolType])) -> @list.List[@kernel.HolType] {
       x35.1
     })(x36))
   })(@kernel.dest_type(list2_ty))
@@ -268,7 +268,7 @@ pub fn list_sum2_le_conv(x30 : Int64, x31 : (Int64) -> ((@kernel.Term) -> ((@ker
   let t38 = @kernel.mk_var("t2", list2_ty)
   let (h2_var, t2_var) = (@kernel.mk_var("h2", ty2), t38)
   let inst_t : (@kernel.Thm) -> @kernel.Thm raise = fn(x42 : @kernel.Thm) -> @kernel.Thm raise {
-    ((x39 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var)]), x39))((fn(x41 : @kernel.Thm) -> @kernel.Thm raise {
+    ((x39 : @kernel.Thm) => @kernel.inst_rule(@list.List([(f_tm, f_var)]), x39))((fn(x41 : @kernel.Thm) -> @kernel.Thm {
       ((x40 : @kernel.Thm) => @kernel.inst_type(@list.List([(ty1, @kernel.aty), (ty2, @basics.bty)]), x40))(x41)
     })(x42))
   }
@@ -282,17 +282,17 @@ pub fn list_sum2_le_conv(x30 : Int64, x31 : (Int64) -> ((@kernel.Term) -> ((@ker
       let (h1_tm, t1_tm) = @basics.dest_cons(list1_tm_1)
       let (h2_tm, t2_tm) = @basics.dest_cons(list2_tm_1)
       let f_le_th = f_le_conv(pp)(h1_tm)(h2_tm)
-      let x_tm = @kernel.rand((fn(x47 : @kernel.Thm) -> @kernel.Term raise {
+      let x_tm = @kernel.rand((fn(x47 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x47)
       })(f_le_th))
       let inst0 : (@kernel.Thm) -> @kernel.Thm raise = (x48 : @kernel.Thm) => @kernel.inst_rule(@list.List([(h1_tm, h1_var), (h2_tm, h2_var), (x_tm, @misc_vars.x_var_real())]), x48)
       if @kernel.is_comb(t1_tm) {
         let sum2_t_th = rec_conv(t1_tm, t2_tm)
-        let y_tm = @kernel.rand((fn(x49 : @kernel.Thm) -> @kernel.Term raise {
+        let y_tm = @kernel.rand((fn(x49 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x49)
         })(sum2_t_th))
         let xy_th = @arith_float.float_add_hi_v1(pp)(x_tm)(y_tm)
-        let z_tm = @kernel.rand((fn(x50 : @kernel.Thm) -> @kernel.Term raise {
+        let z_tm = @kernel.rand((fn(x50 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x50)
         })(xy_th))
         (fn(x57 : @kernel.Thm) -> @kernel.Thm raise {
@@ -353,7 +353,7 @@ pub fn error_mul_f2_le_conv(x61 : Int64, x62 : @kernel.Term, x63 : @kernel.Term)
   let tm2 = x63
   let eq_th = @kernel.inst_rule(@list.List([(tm1, @misc_vars.a_var_real()), (tm2, @misc_vars.int_var())]), error_mul_f2_p())
   let iabs_th = @more_float.float_iabs(tm2)
-  let iabs_tm = @kernel.rand((fn(x64 : @kernel.Thm) -> @kernel.Term raise {
+  let iabs_tm = @kernel.rand((fn(x64 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x64)
   })(iabs_th))
   let mul_th = @arith_float.float_mul_hi_v1(pp)(tm1)(iabs_tm)
@@ -391,11 +391,11 @@ pub fn error_mul_f2_le_conv2(x70 : Int64, x71 : @kernel.Term, x72 : @kernel.Term
   let tm1 = x71
   let tm2 = x72
   let iabs_th = @more_float.float_iabs(tm2)
-  let x_tm = @kernel.rand((fn(x73 : @kernel.Thm) -> @kernel.Term raise {
+  let x_tm = @kernel.rand((fn(x73 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x73)
   })(iabs_th))
   let mul_th = @arith_float.float_mul_hi_v1(pp)(tm1)(x_tm)
-  let y_tm = @kernel.rand((fn(x74 : @kernel.Thm) -> @kernel.Term raise {
+  let y_tm = @kernel.rand((fn(x74 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x74)
   })(mul_th))
   (fn(x77 : @kernel.Thm) -> @kernel.Thm raise {
@@ -475,15 +475,15 @@ pub fn error_mul_f1_le_conv(x82 : @kernel.Term, x83 : Int64, x84 : @kernel.Term,
   let x_tm = x84
   let list_tm = x85
   let sum2_tm = @basics.mk_binop(list_sum2_error2_const(), w_tm, list_tm)
-  let sum2_le_th = list_sum2_le_conv(pp, fn(x86 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-    fn(x87 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let sum2_le_th = list_sum2_le_conv(pp, fn(x86 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+    fn(x87 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
       fn(x88 : @kernel.Term) -> @kernel.Thm raise {
         error_mul_f2_le_conv2(x86, x87, x88)
       }
     }
   }, sum2_tm)
   let ineq_th = @more_float.mul_ineq_pos_const_hi_v1(pp, x_tm, sum2_le_th)
-  let z_tm = @kernel.rand((fn(x89 : @kernel.Thm) -> @kernel.Term raise {
+  let z_tm = @kernel.rand((fn(x89 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x89)
   })(ineq_th))
   ((x90 : @kernel.Thm) => @misc_functions.my_prove_hyp(ineq_th, x90))(((x91 : @kernel.Thm) => @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real()), (z_tm, @misc_vars.z_var_real()), (w_tm, w_var_list()), (list_tm, list_var())]), x91))(error_mul_f1_lemma_p()))

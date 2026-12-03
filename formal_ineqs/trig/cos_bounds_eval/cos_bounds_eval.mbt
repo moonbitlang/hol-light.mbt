@@ -156,7 +156,7 @@ pub fn mk_cos_bound_tables(x44 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kerne
   let t49 = @equal.depth_conv(@equal.first_conv(@list.List([@calc_num.num_suc_conv, @calc_num.num_add_conv, @calc_num.num_mult_conv])))
   let reduce_rule : (@kernel.Thm) -> @kernel.Thm raise = (x50 : @kernel.Thm) => @equal.conv_rule(t49, x50)
   let find_poly_f : (@kernel.Term) -> @list.List[@kernel.Term] raise = fn(x55 : @kernel.Term) -> @list.List[@kernel.Term] raise {
-    (fn(x51 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+    (fn(x51 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
       @lib.rev(x51)
     })(((x54 : @kernel.Term) => @basics.find_terms(fn(x52 : @kernel.Term) -> Bool raise {
       let tm = x52
@@ -169,7 +169,7 @@ pub fn mk_cos_bound_tables(x44 : @kernel.Thm) -> ((Int64) -> ((Int64) -> (@kerne
       }
     }, x54))(x55))
   }
-  fn(x56 : Int64) -> ((Int64) -> (@kernel.Thm, @list.List[(@kernel.Term, @list.List[@poly_eval.PolyCoeff])]) raise) raise {
+  fn(x56 : Int64) -> ((Int64) -> (@kernel.Thm, @list.List[(@kernel.Term, @list.List[@poly_eval.PolyCoeff])]) raise) {
     let pp = x56
     fn(x57 : Int64) -> (@kernel.Thm, @list.List[(@kernel.Term, @list.List[@poly_eval.PolyCoeff])]) raise {
       let n = x57
@@ -243,7 +243,7 @@ pub fn n_of_p_cos(x66 : Double, x67 : Int64, x68 : (Int64) -> Bool raise) -> Int
 /// `mk_cos_upper`
 pub fn mk_cos_upper(x71 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@kernel.Term, @list.List[@poly_eval.PolyCoeff]))) raise {
   let pp = x71
-  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x72 : Int64) -> Bool raise {
+  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x72 : Int64) -> Bool {
     let i = x72
     ((i & 1L) == 0L)
   })
@@ -265,7 +265,7 @@ pub fn mk_cos_upper(x71 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
 /// `mk_cos_lower`
 pub fn mk_cos_lower(x78 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@kernel.Term, @list.List[@poly_eval.PolyCoeff]))) raise {
   let pp = x78
-  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x79 : Int64) -> Bool raise {
+  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x79 : Int64) -> Bool {
     let i = x79
     ((i & 1L) == 1L)
   })
@@ -287,7 +287,7 @@ pub fn mk_cos_lower(x78 : Int64) -> ((@kernel.Thm, (@kernel.Term, @list.List[@po
 /// float_cos_high_raw
 fn step_8() -> Unit raise {
   let cos_upper_table = @lib.array_init(21L, mk_cos_upper)
-  float_cos_high_raw_c.set(fn(x85 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  float_cos_high_raw_c.set(fn(x85 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x85
     fn(x86 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x86
@@ -299,37 +299,37 @@ fn step_8() -> Unit raise {
       let p2_low_th = @poly_eval.eval_low_poly_f_pos_pos(pp_1)(cs2)(x_pow4_low)
       let a_tm = (fn(x87 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rand(x87))
-      })((fn(x88 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x88 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x88)
       })(p1_high_th))
       let b_tm = (fn(x89 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x89))
-      })((fn(x90 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x90 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x90)
       })(p2_low_th))
       let m_tm = (fn(x91 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x91))
-      })((fn(x92 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x92 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x92)
       })(x_pow2_low))
       let n_le_mb_th = @arith_float.float_mul_lo_v1(pp_1)(m_tm)(b_tm)
       let n_tm = (fn(x93 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x93))
-      })((fn(x94 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x94 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x94)
       })(n_le_mb_th))
       let an_le_r_th = @arith_float.float_sub_hi_v1(pp_1)(a_tm)(n_tm)
-      let r_tm = @kernel.rand((fn(x95 : @kernel.Thm) -> @kernel.Term raise {
+      let r_tm = @kernel.rand((fn(x95 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x95)
       })(an_le_r_th))
       let cmp_1 = @arith_float.float_le_v1(r_tm)(@more_float.one_float())
       if ((fn(x98 : @kernel.Term) -> String raise {
         (fn(x97 : @kernel.Term) -> String raise {
-          (fn(x96 : (String, @kernel.HolType)) -> String raise {
+          (fn(x96 : (String, @kernel.HolType)) -> String {
             x96.0
           })(@kernel.dest_const(x97))
         })(@kernel.rand(x98))
-      })((fn(x99 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x99 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x99)
       })(cmp_1)) == "F") {
         @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), cos_high_trivial())
@@ -355,7 +355,7 @@ pub fn float_cos_high_raw(x : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) ra
 fn step_9() -> Unit raise {
   let cos_lower_table = @lib.array_init(21L, mk_cos_lower)
   let neg_one_tm = @arith_float.mk_float((-1L))(0L)
-  float_cos_low_raw_c.set(fn(x100 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  float_cos_low_raw_c.set(fn(x100 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x100
     fn(x101 : @kernel.Term) -> @kernel.Thm raise {
       let x_tm = x101
@@ -367,37 +367,37 @@ fn step_9() -> Unit raise {
       let p2_high_th = @poly_eval.eval_high_poly_f_pos_pos(pp_1)(cs2)(x_pow4_high)
       let a_tm = (fn(x102 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x102))
-      })((fn(x103 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x103 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x103)
       })(p1_low_th))
       let b_tm = (fn(x104 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rand(x104))
-      })((fn(x105 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x105 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x105)
       })(p2_high_th))
       let m_tm = (fn(x106 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rand(x106))
-      })((fn(x107 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x107 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x107)
       })(x_pow2_high))
       let mb_le_n = @arith_float.float_mul_hi_v1(pp_1)(m_tm)(b_tm)
-      let n_tm = @kernel.rand((fn(x108 : @kernel.Thm) -> @kernel.Term raise {
+      let n_tm = @kernel.rand((fn(x108 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x108)
       })(mb_le_n))
       let r_le_an = @arith_float.float_sub_lo_v1(pp_1)(a_tm)(n_tm)
       let r_tm = (fn(x109 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x109))
-      })((fn(x110 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x110 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x110)
       })(r_le_an))
       let cmp_1 = @arith_float.float_le_v1(neg_one_tm)(r_tm)
       if ((fn(x113 : @kernel.Term) -> String raise {
         (fn(x112 : @kernel.Term) -> String raise {
-          (fn(x111 : (String, @kernel.HolType)) -> String raise {
+          (fn(x111 : (String, @kernel.HolType)) -> String {
             x111.0
           })(@kernel.dest_const(x112))
         })(@kernel.rand(x113))
-      })((fn(x114 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x114 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x114)
       })(cmp_1)) == "F") {
         @kernel.inst_rule(@list.List([(x_tm, @misc_vars.x_var_real())]), cos_low_trivial())

@@ -238,7 +238,7 @@ fn step_5() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s13 = @tactics.mp_tac(x12)
       fn(
         x14 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -572,7 +572,7 @@ fn step_15() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s50 = @tactics.mp_tac(x49)
         fn(
           x51 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -652,7 +652,7 @@ fn step_15() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s43 = @tactics.mp_tac(x42)
           fn(
             x44 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -725,7 +725,7 @@ fn step_15() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s37 = @tactics.mp_tac(x36)
       fn(
         x38 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -781,16 +781,16 @@ fn step_16() -> Unit raise {
   let t66 = @simp.gen_rewrite_tac(
     fn(
       x65 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x59 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s60 = @equal.rand_conv(x59)
         fn(x61 : @kernel.Term) -> @kernel.Thm raise { s60(x61) }
       })(
         (fn(
           x62 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s63 = @equal.land_conv(x62)
           fn(x64 : @kernel.Term) -> @kernel.Thm raise { s63(x64) }
         })(x65),
@@ -833,7 +833,7 @@ fn step_17() -> Unit raise {
   let t82 = @simp.gen_rewrite_tac(
     fn(
       x79 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s80 = @equal.rand_conv(x79)
       fn(x81 : @kernel.Term) -> @kernel.Thm raise { s80(x81) }
     },
@@ -845,16 +845,16 @@ fn step_17() -> Unit raise {
   let t77 = @simp.gen_rewrite_tac(
     fn(
       x76 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x70 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s71 = @equal.land_conv(x70)
         fn(x72 : @kernel.Term) -> @kernel.Thm raise { s71(x72) }
       })(
         (fn(
           x73 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s74 = @equal.land_conv(x73)
           fn(x75 : @kernel.Term) -> @kernel.Thm raise { s74(x75) }
         })(x76),
@@ -1081,7 +1081,7 @@ fn step_22() -> Unit raise {
   let t97 = @simp.gen_rewrite_conv(
     fn(
       x96 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x96
     },
     @list.List([tth]),
@@ -1093,7 +1093,7 @@ fn step_22() -> Unit raise {
   let t99 = @simp.gen_rewrite_conv(
     fn(
       x98 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x98
     },
     @list.List([nth]),
@@ -1165,7 +1165,7 @@ fn step_22() -> Unit raise {
         @simp.gen_rewrite_conv(
           fn(
             x108 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x108
           },
           @list.List([pth_le3]),
@@ -1176,7 +1176,7 @@ fn step_22() -> Unit raise {
         @simp.gen_rewrite_conv(
           fn(
             x107 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x107
           },
           @list.List([pth_le2a, pth_le2b]),
@@ -1188,7 +1188,7 @@ fn step_22() -> Unit raise {
           @simp.gen_rewrite_conv(
             fn(
               x106 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               x106
             },
             @list.List([pth_le1]),
@@ -1255,7 +1255,7 @@ fn step_22() -> Unit raise {
             @simp.gen_rewrite_conv(
               fn(
                 x117 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 x117
               },
               @list.List([pth_lt3]),
@@ -1266,7 +1266,7 @@ fn step_22() -> Unit raise {
             @simp.gen_rewrite_conv(
               fn(
                 x116 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 x116
               },
               @list.List([pth_lt2a, pth_lt2b]),
@@ -1278,7 +1278,7 @@ fn step_22() -> Unit raise {
               @simp.gen_rewrite_conv(
                 fn(
                   x115 : (@kernel.Term) -> @kernel.Thm raise,
-                ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                   x115
                 },
                 @list.List([pth_lt1]),
@@ -1346,7 +1346,7 @@ fn step_22() -> Unit raise {
                 @simp.gen_rewrite_conv(
                   fn(
                     x126 : (@kernel.Term) -> @kernel.Thm raise,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                     x126
                   },
                   @list.List([pth_ge3]),
@@ -1357,7 +1357,7 @@ fn step_22() -> Unit raise {
                 @simp.gen_rewrite_conv(
                   fn(
                     x125 : (@kernel.Term) -> @kernel.Thm raise,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                     x125
                   },
                   @list.List([pth_ge2a, pth_ge2b]),
@@ -1369,7 +1369,7 @@ fn step_22() -> Unit raise {
                   @simp.gen_rewrite_conv(
                     fn(
                       x124 : (@kernel.Term) -> @kernel.Thm raise,
-                    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                       x124
                     },
                     @list.List([pth_ge1]),
@@ -1437,7 +1437,7 @@ fn step_22() -> Unit raise {
                     @simp.gen_rewrite_conv(
                       fn(
                         x135 : (@kernel.Term) -> @kernel.Thm raise,
-                      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                         x135
                       },
                       @list.List([pth_gt3]),
@@ -1448,7 +1448,7 @@ fn step_22() -> Unit raise {
                     @simp.gen_rewrite_conv(
                       fn(
                         x134 : (@kernel.Term) -> @kernel.Thm raise,
-                      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                         x134
                       },
                       @list.List([pth_gt2a, pth_gt2b]),
@@ -1460,7 +1460,7 @@ fn step_22() -> Unit raise {
                       @simp.gen_rewrite_conv(
                         fn(
                           x133 : (@kernel.Term) -> @kernel.Thm raise,
-                        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                           x133
                         },
                         @list.List([pth_gt1]),
@@ -1539,7 +1539,7 @@ fn step_22() -> Unit raise {
                         @simp.gen_rewrite_conv(
                           fn(
                             x145 : (@kernel.Term) -> @kernel.Thm raise,
-                          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                             x145
                           },
                           @list.List([pth_eq2a, pth_eq2b]),
@@ -1552,7 +1552,7 @@ fn step_22() -> Unit raise {
                             @simp.gen_rewrite_conv(
                               fn(
                                 x144 : (@kernel.Term) -> @kernel.Thm raise,
-                              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                                 x144
                               },
                               @list.List([pth_eq1a, pth_eq1b]),
@@ -1600,7 +1600,7 @@ fn step_23() -> Unit raise {
     @simp.gen_rewrite_conv(
       fn(
         x148 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x148
       },
       @list.List([pth]),
@@ -1671,7 +1671,7 @@ fn step_24() -> Unit raise {
     @simp.gen_rewrite_conv(
       fn(
         x157 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x157
       },
       @list.List([pth2]),
@@ -1683,7 +1683,7 @@ fn step_24() -> Unit raise {
     @simp.gen_rewrite_conv(
       fn(
         x155 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x155
       },
       @list.List([pth1]),
@@ -1696,7 +1696,7 @@ fn step_24() -> Unit raise {
         @simp.gen_rewrite_conv(
           fn(
             x154 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x154
           },
           @list.List([pth0]),
@@ -1828,7 +1828,7 @@ fn step_25() -> Unit raise {
           @simp.gen_rewrite_conv(
             fn(
               x172 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               x172
             },
             @list.List([pth0]),
@@ -1982,7 +1982,7 @@ fn step_26() -> Unit raise {
         @simp.gen_rewrite_conv(
           fn(
             x178 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x178
           },
           @list.List([@realax.real_sub()]),
@@ -2050,7 +2050,7 @@ fn step_27() -> Unit raise {
   let t189 = @simp.gen_rewrite_conv(
     fn(
       x188 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x188
     },
     @list.List([tth]),
@@ -2064,7 +2064,7 @@ fn step_27() -> Unit raise {
         @simp.gen_rewrite_conv(
           fn(
             x186 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x186
           },
           @list.List([pth2]),
@@ -2089,7 +2089,7 @@ fn step_27() -> Unit raise {
         @simp.gen_rewrite_conv(
           fn(
             x184 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             x184
           },
           @list.List([pth1]),
@@ -2124,7 +2124,7 @@ fn step_28() -> Unit raise {
     @simp.gen_rewrite_conv(
       fn(
         x193 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x193
       },
       @list.List([pth]),
@@ -2200,12 +2200,12 @@ fn step_30() -> Unit raise {
             x206 : (@kernel.Term) -> @kernel.Thm raise,
           ) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[
             @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
-          ] raise) raise {
+          ] raise) {
             fn(
               x207 : @nets.Net[
                 @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
               ],
-            ) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
+            ) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] {
               @simp.net_of_conv(x205, x206, x207)
             }
           },
@@ -2233,7 +2233,7 @@ pub fn real_int_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// REAL_INT_REDUCE_CONV
-fn step_31() -> Unit raise {
+fn step_31() -> Unit {
   real_int_reduce_conv_c.set(@equal.depth_conv(real_int_red_conv))
 }
 
@@ -2250,11 +2250,11 @@ pub fn real_int_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// real_int_compute_add_convs
-fn step_32() -> Unit raise {
+fn step_32() -> Unit {
   let convlist = @lib.map(
     fn(
       x212 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise),
-    ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> (@kernel.Term, Int64, (@kernel.Term) -> @kernel.Thm raise) {
       let (pat, the_conv) = x212
       let (c, args) = @basics.strip_comb(pat)
       (c, Int::to_int64(@lib.length(args)), the_conv)

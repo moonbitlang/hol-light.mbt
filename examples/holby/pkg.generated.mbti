@@ -11,13 +11,13 @@ import {
 // Values
 pub fn abs_p(@kernel.Term, Lazyeq) -> Lazyeq raise
 
-pub fn alpha_eq_p(@kernel.Term, @kernel.Term, Lazyeq) -> Lazyeq raise
+pub fn alpha_eq_p(@kernel.Term, @kernel.Term, Lazyeq) -> Lazyeq
 
 pub fn atominequalities(@kernel.Thm, @kernel.Thm) -> @list.List[@kernel.Thm] raise
 
 pub fn basic_mizarby(@list.List[@kernel.Thm]) -> @kernel.Thm raise
 
-pub fn cache((Unit) -> @kernel.Thm raise) -> ((Unit) -> @kernel.Thm raise) raise
+pub fn cache((Unit) -> @kernel.Thm raise) -> (Unit) -> @kernel.Thm raise
 
 pub fn canonize(Termequivalence, @kernel.Term) -> Lazyeq raise
 
@@ -25,11 +25,11 @@ pub fn[TA] careful_lookup(@kernel.Term, @nets.Net[((@kernel.Term) -> Bool raise,
 
 pub fn ccprove(@list.List[Lazyeq], @kernel.Term) -> Lazyeq raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] check_consistency(@list.List[(TA, TB)]) -> Bool raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] check_consistency(@list.List[(TA, TB)]) -> Bool
 
-pub fn concl_p(Lazyeq) -> (@kernel.Term, @kernel.Term) raise
+pub fn concl_p(Lazyeq) -> (@kernel.Term, @kernel.Term)
 
-pub fn[TA] conditional_enter((@kernel.Term, TA), @nets.Net[TA]) -> @nets.Net[TA] raise
+pub fn[TA] conditional_enter((@kernel.Term, TA), @nets.Net[TA]) -> @nets.Net[TA]
 
 pub fn congruence_closure(@list.List[@kernel.Term], @list.List[Lazyeq]) -> Termequivalence raise
 
@@ -45,7 +45,7 @@ pub fn emerge(Lazyeq, (Termequivalence, @lib.Func[@kernel.Term, @list.List[@kern
 
 pub fn equate(Lazyeq, Termequivalence) -> Termequivalence raise
 
-pub fn equated(Termequivalence) -> @list.List[@kernel.Term] raise
+pub fn equated(Termequivalence) -> @list.List[@kernel.Term]
 
 pub fn equivalence_class(Termequivalence, @kernel.Term) -> @list.List[@kernel.Term] raise
 
@@ -63,7 +63,7 @@ pub fn lazy_eval(Lazyeq) -> @kernel.Thm raise
 
 pub fn load() -> Unit
 
-pub fn[TA] matching_enter(@kernel.Term, TA, @nets.Net[((@kernel.Term) -> Bool raise, TA)]) -> @nets.Net[((@kernel.Term) -> Bool raise, TA)] raise
+pub fn[TA] matching_enter(@kernel.Term, TA, @nets.Net[((@kernel.Term) -> Bool raise, TA)]) -> @nets.Net[((@kernel.Term) -> Bool raise, TA)]
 
 pub fn matchleaves(@list.List[@kernel.Term]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> ((@list.List[(@kernel.Term, @kernel.Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) raise) raise) raise
 
@@ -127,7 +127,7 @@ pub fn prove_equivalent(Termequivalence, @kernel.Term, @kernel.Term) -> @kernel.
 
 pub fn provecongruent(Termequivalence, (@kernel.Term, @kernel.Term)) -> Lazyeq raise
 
-pub fn refl_p(@kernel.Term) -> Lazyeq raise
+pub fn refl_p(@kernel.Term) -> Lazyeq
 
 pub fn refute_leaves(Termequivalence, @list.List[@kernel.Thm], @kernel.Thm) -> @kernel.Thm raise
 
@@ -141,7 +141,7 @@ pub fn successors(@kernel.Term) -> @list.List[@kernel.Term] raise
 
 pub fn supersubterms(@list.List[@kernel.Term], @kernel.Term) -> @list.List[@kernel.Term] raise
 
-pub fn sym_p(Lazyeq) -> Lazyeq raise
+pub fn sym_p(Lazyeq) -> Lazyeq
 
 pub fn term_equivs(Termequivalence, @kernel.Term) -> @list.List[@kernel.Term] raise
 
@@ -149,17 +149,17 @@ pub fn term_fmatch(@list.List[@kernel.Term], @kernel.Term, @kernel.Term, @list.L
 
 pub fn term_universe(@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise
 
-pub fn terminus(Termequivalence) -> ((@kernel.Term) -> (Lazyeq, @list.List[@kernel.Term]) raise) raise
+pub fn terminus(Termequivalence) -> (@kernel.Term) -> (Lazyeq, @list.List[@kernel.Term]) raise
 
 pub fn test_eq(Termequivalence, (@kernel.Term, @kernel.Term), @list.List[(@kernel.Term, @kernel.Term)]) -> Bool raise
 
 pub fn thmlist_contr_rule(@list.List[@kernel.Thm]) -> @kernel.Thm raise
 
-pub fn trans_p(Lazyeq) -> ((Lazyeq) -> Lazyeq raise) raise
+pub fn trans_p(Lazyeq) -> (Lazyeq) -> Lazyeq raise
 
 pub fn tryterminus(Termequivalence, @kernel.Term) -> (Lazyeq, @list.List[@kernel.Term]) raise
 
-pub fn[TA, TB] unconditional_enter((@kernel.Term, TB), @nets.Net[((TA) -> Bool raise, TB)]) -> @nets.Net[((TA) -> Bool raise, TB)] raise
+pub fn[TA, TB] unconditional_enter((@kernel.Term, TB), @nets.Net[((TA) -> Bool raise, TB)]) -> @nets.Net[((TA) -> Bool raise, TB)]
 
 pub fn unequal() -> Termequivalence
 
