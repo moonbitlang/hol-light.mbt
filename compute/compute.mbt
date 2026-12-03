@@ -960,6 +960,8 @@ fn empty_rws(x58 : Unit) -> Compset raise {
 
 ///|
 /// `assoc_clause`
+/// NOTE: Kept `pub` temporarily for downstream one-step reduction workarounds
+/// around `cbv_conv` Wasm stack overflow (see TODO.md).
 pub fn assoc_clause(
   x59 : Compset,
 ) -> ((String) -> Ref[(Db, Int64?)] raise) raise {
@@ -1651,6 +1653,8 @@ fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
 
 ///|
 /// `reduce_cst`
+/// NOTE: Kept `pub` temporarily for downstream one-step reduction workarounds
+/// around `cbv_conv` Wasm stack overflow (see TODO.md).
 pub fn reduce_cst(
   x148 : (@kernel.Thm, CstRec[Db]),
 ) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
@@ -2096,6 +2100,8 @@ fn strong_up(
 
 ///|
 /// `CBV_CONV`
+/// NOTE: Deep recursive reductions can overflow the Wasm call stack (e.g.
+/// recursive tree operations and postorder transitions; see TODO.md).
 pub fn cbv_conv(x169 : Compset) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
   let rws = x169
   fn(x174 : @kernel.Term) -> @kernel.Thm raise {

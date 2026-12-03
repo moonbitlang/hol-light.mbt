@@ -77,6 +77,14 @@ reference and re-embeds its golden.
   the test no longer embeds (`int_big`, `int_too_big`, `max_min`), and
   Examples_prog_ref.expected differs from prog_ref_test.mbt since #133;
   regenerate or delete them.
+- **cbv_conv stack depth on Wasm**: `compute.cbv_conv` grows the Wasm call
+  stack on deep recursive reductions (e.g. `PTree` traversals and postorder
+  transitions in downstream `wasmcert/compcert`). Because of this, downstream
+  currently calls `@compute.assoc_clause`, `@compute.reduce_cst`, and the
+  `Db`/`Fterm`/`CstRec` internals to drive single-step constant reduction
+  externally. Making `cbv_conv` iterative (or adding a small public single-step
+  reduction API) would fix the overflow and allow hiding those `compute`
+  internals.
 - **Native release**: `moon test --release --target native` hits a moonc
   C-backend miscompile; repro in tools/moonbit_bugs/. Retry after a compiler
   update (debug native passes).
