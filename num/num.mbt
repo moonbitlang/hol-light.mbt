@@ -257,7 +257,14 @@ pub extend DivisionByZero with Show::{output, to_string}
 pub extend DivisionByZero with @debug.Debug::{to_repr}
 
 ///|
-pub extend Num with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+// Keep the public method names while using the current Compare methods.
+pub extend Num with Compare::{
+  compare,
+  lt as op_lt,
+  le as op_le,
+  gt as op_gt,
+  ge as op_ge,
+}
 
 ///|
 /// `+/`
