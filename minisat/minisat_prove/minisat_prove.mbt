@@ -430,8 +430,8 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
       let mcth_1 = @lib.itlist(fn(x72 : (@kernel.Term, @kernel.Thm), x73 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> @sorted_map.SortedMap[@kernel.Term, @kernel.Thm] {
         let (c, th_3) = x72
         let m = x73
-        @sat_common_tools.add(c, th_3, m)
-      }, all_clauses, @sat_common_tools.empty())
+        m.insert(c, th_3)
+      }, all_clauses, @sorted_map.SortedMap::empty())
       let vc_1 = (n + 1L)
       let rcv_1 = @lib.array_of_list(@lib.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x74.0

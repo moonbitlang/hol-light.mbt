@@ -4,8 +4,8 @@
 /// `rootc`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Rootc {
-  Rthm(@kernel.Thm, @sat_common_tools.T3, @kernel.Term, @kernel.Thm)
-  Ll(@kernel.Term, @sat_common_tools.T3)
+  Rthm(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)], @kernel.Term, @kernel.Thm)
+  Ll(@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)])
 }
 
 ///|
@@ -25,7 +25,7 @@ pub(all) enum Clause {
   Blank
   Chain(@list.List[(Int64, Int64)], Int64)
   Root(Rootc)
-  Learnt(@kernel.Thm, @sat_common_tools.T3)
+  Learnt(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])
 }
 
 ///|
@@ -214,8 +214,8 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
   let lns = @lib.fold_left(fn(x47 : @sorted_set.SortedSet[(Bool, Int64)], x48 : (Bool, Int64)) -> @sorted_set.SortedSet[(Bool, Int64)] {
     let s = x47
     let e = x48
-    @sat_common_tools.add_v1(e, s)
-  }, @sat_common_tools.empty_v1(), lnl)
+    s.insert(e)
+  }, @sorted_set.SortedSet::empty(), lnl)
   let slnl = @lib.list_sort(fn(x51 : Int64, x52 : Int64) -> Int raise {
     let s53 = (fn(x49 : Int64) -> ((Int64) -> Int64 raise) {
       fn(x50 : Int64) -> Int64 {

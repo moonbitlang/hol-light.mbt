@@ -4,29 +4,17 @@ package "bobzhang/hol_light/minisat/sat_common_tools"
 import {
   "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/lib",
-  "moonbitlang/core/immut/sorted_map",
-  "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
 }
 
 // Values
-pub fn[TA : Compare, TB] add(TA, TB, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB]
-
-pub fn[TA : Compare] add_v1(TA, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA]
-
 pub fn binder_conv((@kernel.Term) -> @kernel.Thm raise) -> (@kernel.Term) -> @kernel.Thm raise
-
-pub fn[TA, TB] empty() -> @sorted_map.SortedMap[TA, TB]
-
-pub fn[TA] empty_v1() -> @sorted_set.SortedSet[TA]
 
 pub fn erc(@kernel.Term, @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] raise
 
 pub fn erewr_conv(@kernel.Thm, @kernel.Term) -> @kernel.Thm raise
 
 pub fn f_tm() -> @kernel.Term
-
-pub fn[TA, TB : Compare] find(TB, @sorted_map.SortedMap[TB, TA]) -> TA raise
 
 pub fn forall_imp_conv(@kernel.Term) -> @kernel.Thm raise
 
@@ -56,23 +44,10 @@ pub fn quant_conv((@kernel.Term) -> @kernel.Thm raise) -> (@kernel.Term) -> @ker
 
 pub fn t_tm() -> @kernel.Term
 
-pub fn[TA, TB] tm_listitems(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
-
 // Errors
 
 // Types and methods
 
 // Type aliases
-pub type Elt = (Bool, Int64)
-
-pub using @kernel {type Term as Key}
-
-pub using @kernel {type Term as T}
-
-pub type T1[TA] = @sorted_map.SortedMap[@kernel.Term, TA]
-
-pub type T2 = (Bool, Int64)
-
-pub type T3 = @sorted_set.SortedSet[(Bool, Int64)]
 
 // Traits
