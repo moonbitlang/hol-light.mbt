@@ -15,10 +15,6 @@ import {
 // Values
 pub fn active(Resolution) -> Active
 
-pub fn[TA] add_v12(Term, TA, @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA]
-
-pub fn add_v13(Term, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
-
 pub fn add_v20(@sorted_set.SortedSet[Formula], Formula) -> @sorted_set.SortedSet[Formula]
 
 pub fn add_v26(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
@@ -53,13 +49,7 @@ pub fn asm_metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.
 
 pub fn binary((String, Int64)) -> Bool raise
 
-pub fn[TA, TB] bindings_v4(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
-
 pub fn bottomupconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
-
-pub fn[TA, TB] cardinal_v7(@sorted_map.SortedMap[TA, TB]) -> Int64
-
-pub fn[TA] cardinal_v8(@sorted_set.SortedSet[TA]) -> Int64
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedconv((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
 
@@ -75,95 +65,21 @@ pub fn checkformula(Int64?, Model, Formula) -> (Int64, Int64) raise
 
 pub fn checkliteral(Int64?, Model, (Bool, (String, @list.List[Term]))) -> (Int64, Int64) raise
 
-pub fn[TA, TB] choose(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_opt(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] choose_opt_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v10(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v11(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v12(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v13(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v14(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v15(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v16(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] choose_opt_v2(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v4(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v6(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA] choose_opt_v8(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA, TB] choose_opt_v9(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] choose_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_v11(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_v13(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_v15(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] choose_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] choose_v8(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] choose_v9(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
 pub fn clausestrictlysubsumes(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Subst? raise
 
-pub fn[TA, TB] compare_v12((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[String, TB], @sorted_map.SortedMap[String, TA]) -> Int64 raise
-
 pub fn compare_v14(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Int64 raise) raise
-
-pub fn[TA, TB] compare_v17((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[(String, Int64), TB], @sorted_map.SortedMap[(String, Int64), TA]) -> Int64 raise
 
 pub fn compare_v19(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Int64 raise) raise
 
 pub fn[TA] compare_v2(Set[TA]) -> (Set[TA]) -> Int64 raise
 
-pub fn[TA, TB] compare_v22((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[Term, TB], @sorted_map.SortedMap[Term, TA]) -> Int64 raise
-
-pub fn compare_v23(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Int64
-
-pub fn[TA, TB] compare_v26((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[(String, @list.List[Term]), TB], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> Int64 raise
-
 pub fn compare_v28(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Int64 raise) raise
 
-pub fn[TA, TB] compare_v31((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[Formula, TB], @sorted_map.SortedMap[Formula, TA]) -> Int64 raise
-
 pub fn compare_v33(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Int64 raise) raise
-
-pub fn[TA, TB] compare_v36((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> Int64 raise
-
-pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v4((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Int64 raise
-
-pub fn[TA, TB] compare_v40((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> Int64 raise
 
 pub fn compare_v42(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Int64 raise) raise
 
 pub fn compare_v43(Thm, Thm) -> Int64 raise
-
-pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v6((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Int64 raise
 
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v9(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise
 
@@ -217,8 +133,6 @@ pub fn[TA] deleterandom_v1(Set[TA]) -> (TA, Set[TA]) raise
 
 pub fn dest_v1(Clause1) -> ClauseInfo
 
-pub fn diff_v3(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
-
 pub fn[TA] difference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] difference_v1(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
@@ -235,29 +149,7 @@ pub fn disjoin(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> For
 
 pub fn[TA] disjoint(Set[TA]) -> (Set[TA]) -> Bool raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] disjoint_v1(@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) -> Bool
-
-pub fn disjoint_v2(@sorted_set.SortedSet[String], @sorted_set.SortedSet[String]) -> Bool
-
-pub fn disjoint_v3(@sorted_set.SortedSet[(String, Int64)], @sorted_set.SortedSet[(String, Int64)]) -> Bool
-
-pub fn disjoint_v4(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Bool
-
-pub fn disjoint_v5(@sorted_set.SortedSet[(String, @list.List[Term])], @sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool
-
-pub fn disjoint_v6(@sorted_set.SortedSet[Formula], @sorted_set.SortedSet[Formula]) -> Bool
-
-pub fn disjoint_v7(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool
-
-pub fn disjoint_v8(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool
-
 pub fn[TA, TB] domain(Map[TA, TB]) -> Set[TA] raise
-
-pub fn[TA] elements_v3(@sorted_set.SortedSet[TA]) -> @list.List[TA]
-
-pub fn[TA, TB] empty_v11() -> @sorted_map.SortedMap[TA, TB]
-
-pub fn[TA] empty_v12() -> @sorted_set.SortedSet[TA]
 
 pub fn[TA] empty_v19() -> @sorted_set.SortedSet[TA]
 
@@ -267,37 +159,17 @@ pub fn[TA] equal_v1(Set[TA]) -> (Set[TA]) -> Bool raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] equal_v10((TA, TB), (TA, TB)) -> Bool
 
-pub fn[TA, TB] equal_v11((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[(String, Int64), TB], @sorted_map.SortedMap[(String, Int64), TA]) -> Bool raise
-
 pub fn equal_v13(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
-
-pub fn[TA, TB] equal_v15((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[Term, TB], @sorted_map.SortedMap[Term, TA]) -> Bool raise
-
-pub fn equal_v16(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Bool
-
-pub fn[TA, TB] equal_v18((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[(String, @list.List[Term]), TB], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> Bool raise
-
-pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v2((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Bool raise
 
 pub fn equal_v20(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) raise
 
 pub fn equal_v21(Formula, Formula) -> Bool raise
 
-pub fn[TA, TB] equal_v22((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[Formula, TB], @sorted_map.SortedMap[Formula, TA]) -> Bool raise
-
 pub fn equal_v24(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise
-
-pub fn[TA, TB] equal_v26((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> Bool raise
-
-pub fn[TA, TB] equal_v29((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> Bool raise
-
-pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v3((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Bool raise
 
 pub fn equal_v31(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v5(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
-
-pub fn[TA, TB] equal_v7((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[String, TB], @sorted_map.SortedMap[String, TA]) -> Bool raise
 
 pub fn equal_v9(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Bool raise) raise
 
@@ -316,10 +188,6 @@ pub fn[TA] exists_v11((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Boo
 pub fn[TA, TB] exists_v13(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
 pub fn[TA] exists_v15((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
-
-pub fn[TA, TB] exists_v16((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA] exists_v17((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Bool raise
 
 pub fn[TA, TB] exists_v19(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
@@ -341,259 +209,19 @@ pub fn[TA] exists_v7((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool
 
 pub fn factor(Thm) -> @list.List[Thm] raise
 
-pub fn[TA, TB, TC] filter_map((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] filter_map_v1((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v10(((String, @list.List[Term])) -> (String, @list.List[Term])? raise, @sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise
-
-pub fn[TA, TB, TC] filter_map_v11((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v12((Formula) -> Formula? raise, @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise
-
-pub fn[TA, TB, TC] filter_map_v13((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v14(((Bool, (String, @list.List[Term]))) -> (Bool, (String, @list.List[Term]))? raise, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise
-
-pub fn[TA, TB, TC] filter_map_v15((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v16((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]? raise, @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] filter_map_v2((TA) -> TA? raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
-pub fn[TA, TB, TC] filter_map_v3((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v4((String) -> String? raise, @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise
-
-pub fn[TA, TB, TC] filter_map_v5((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v6(((String, Int64)) -> (String, Int64)? raise, @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise
-
-pub fn[TA, TB, TC] filter_map_v7((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn filter_map_v8((Term) -> Term? raise, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term] raise
-
-pub fn[TA, TB, TC] filter_map_v9((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
 pub fn[TA] filter_v1((TA) -> Bool raise) -> (Set[TA]) -> Set[TA] raise
 
 pub fn[TA, TB] filter_v11(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
-pub fn[TA, TB] filter_v13((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA] filter_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
 pub fn[TA, TB] filter_v16(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA] filter_v17((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
 pub fn[TA, TB] filter_v19(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v20((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
 pub fn[TA, TB] filter_v22(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA] filter_v23((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
 pub fn[TA, TB] filter_v25(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v26((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
 pub fn[TA, TB] filter_v5(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA] filter_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
-pub fn[TA] filter_v9((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
-pub fn[TA, TB] find_first((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] find_first_opt((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA, TB] find_first_opt_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA] find_first_opt_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_first_opt_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_first_opt_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA, TB] find_first_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] find_first_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_first_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_first_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] find_last((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] find_last_opt((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA, TB] find_last_opt_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA] find_last_opt_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA] find_last_opt_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
-
-pub fn[TA, TB] find_last_opt_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA, TB] find_last_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] find_last_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] find_last_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA, TB] find_last_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] find_opt(TB, @sorted_map.SortedMap[TB, TA]) -> TA?
-
-pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] find_opt_v1(TB, @sorted_map.SortedMap[TB, TA]) -> TA?
-
-pub fn find_opt_v10((String, @list.List[Term]), @sorted_set.SortedSet[(String, @list.List[Term])]) -> (String, @list.List[Term])?
-
-pub fn[TA] find_opt_v11(Formula, @sorted_map.SortedMap[Formula, TA]) -> TA?
-
-pub fn find_opt_v12(Formula, @sorted_set.SortedSet[Formula]) -> Formula?
-
-pub fn[TA] find_opt_v13((Bool, (String, @list.List[Term])), @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> TA?
-
-pub fn find_opt_v14((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (Bool, (String, @list.List[Term]))?
-
-pub fn[TA] find_opt_v15(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> TA?
-
-pub fn find_opt_v16(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]?
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] find_opt_v2(TA, @sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] find_opt_v3(String, @sorted_map.SortedMap[String, TA]) -> TA?
-
-pub fn find_opt_v4(String, @sorted_set.SortedSet[String]) -> String?
-
-pub fn[TA] find_opt_v5((String, Int64), @sorted_map.SortedMap[(String, Int64), TA]) -> TA?
-
-pub fn find_opt_v6((String, Int64), @sorted_set.SortedSet[(String, Int64)]) -> (String, Int64)?
-
-pub fn[TA] find_opt_v7(Term, @sorted_map.SortedMap[Term, TA]) -> TA?
-
-pub fn find_opt_v8(Term, @sorted_set.SortedSet[Term]) -> Term?
-
-pub fn[TA] find_opt_v9((String, @list.List[Term]), @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> TA?
-
-pub fn find_v10(Term, @sorted_set.SortedSet[Term]) -> Term raise
-
-pub fn find_v13((String, @list.List[Term]), @sorted_set.SortedSet[(String, @list.List[Term])]) -> (String, @list.List[Term]) raise
-
-pub fn find_v15(Formula, @sorted_set.SortedSet[Formula]) -> Formula raise
-
-pub fn find_v17((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (Bool, (String, @list.List[Term])) raise
-
-pub fn find_v19(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] find_v3(TA, @sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn find_v5(String, @sorted_set.SortedSet[String]) -> String raise
-
-pub fn find_v7((String, Int64), @sorted_set.SortedSet[(String, Int64)]) -> (String, Int64) raise
-
-pub fn[TA] find_v9(Term, @sorted_map.SortedMap[Term, TA]) -> TA raise
 
 pub fn[TA] findl_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
 
@@ -637,10 +265,6 @@ pub fn fnfunction(Term) -> (String, Int64) raise
 
 pub fn fol_of_const(@kernel.Term) -> Int64 raise
 
-pub fn[TA, TB, TC] fold_v7((TC) -> ((TB) -> ((TA) -> TA raise) raise) raise, @sorted_map.SortedMap[TC, TB], TA) -> TA raise
-
-pub fn[TA, TB] fold_v8((TB) -> ((TA) -> TA raise) raise, @sorted_set.SortedSet[TB], TA) -> TA raise
-
 pub fn[TA, TB] foldl_v12(((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise
 
 pub fn[TA, TB] foldl_v14(((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise
@@ -660,26 +284,6 @@ pub fn[TA, TB, TC] foldr_v13(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_m
 pub fn[TA, TB, TC] foldr_v17(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise
 
 pub fn[TA, TB, TC] foldr_v4(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise
-
-pub fn[TA, TB] for_all((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v1((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v11((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v13((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v15((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v3((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v5((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v7((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
-
-pub fn[TA] for_all_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Bool raise
-
-pub fn[TA, TB] for_all_v9((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
 pub fn freein_v2(String) -> (Formula) -> Bool raise
 
@@ -783,8 +387,6 @@ pub fn[TA] insert_v7(@sorted_map.SortedMap[Formula, TA], (Formula, TA)) -> @sort
 
 pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise)) -> Fixed
 
-pub fn inter_v3(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
-
 pub fn[TA, TB, TC, TD] intersect((((TA, TD), (TA, TC))) -> TB? raise, Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersect_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
@@ -814,10 +416,6 @@ pub fn intersectlist_v4(@list.List[@sorted_set.SortedSet[(String, @list.List[Ter
 pub fn intersectlist_v5(@list.List[@sorted_set.SortedSet[Formula]]) -> @sorted_set.SortedSet[Formula]
 
 pub fn intersectlist_v7(@list.List[@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
-
-pub fn[TA, TB] is_empty_v7(@sorted_map.SortedMap[TA, TB]) -> Bool
-
-pub fn[TA] is_empty_v8(@sorted_set.SortedSet[TA]) -> Bool
 
 pub fn isapp(Term) -> Bool raise
 
@@ -869,40 +467,6 @@ pub fn isunit(Thm) -> Bool raise
 
 pub fn isvar(Term) -> Bool raise
 
-pub fn[TA, TB, TC] iter((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v1((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v10((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v11((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v12((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v13((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v14((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v15((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v16((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v2((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v3((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v4((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v5((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v6((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v7((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] iter_v8((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
-
-pub fn[TA, TB, TC] iter_v9((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
-
 pub fn lhs_v1(Formula) -> Term raise
 
 pub fn lhs_v2(Bool, (String, @list.List[Term])) -> Term raise
@@ -918,42 +482,6 @@ pub fn listmkexists((@list.List[String], Formula)) -> Formula raise
 pub fn loop_(Resolution) -> Decision raise
 
 pub fn[TA, TB] map_v1((TA) -> TB raise) -> (Set[TA]) -> Map[TA, TB] raise
-
-pub fn map_v10((Term) -> Term raise, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term] raise
-
-pub fn map_v12(((String, @list.List[Term])) -> (String, @list.List[Term]) raise, @sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise
-
-pub fn map_v14((Formula) -> Formula raise, @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise
-
-pub fn map_v16(((Bool, (String, @list.List[Term]))) -> (Bool, (String, @list.List[Term])) raise, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise
-
-pub fn map_v18((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise, @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] map_v4((TA) -> TA raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
-
-pub fn map_v6((String) -> String raise, @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise
-
-pub fn map_v8(((String, Int64)) -> (String, Int64) raise, @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise
-
-pub fn[TA, TB, TC] map_v9((TC) -> TB raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v1((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v2((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v3((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v4((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v5((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v6((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v7((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA, TB, TC] mapi_v8((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
 pub fn[TA, TB] mappartial_v1((TA) -> TB? raise) -> (Set[TA]) -> Map[TA, TB] raise
 
@@ -975,78 +503,6 @@ pub fn[TA] matched_v2(LiteralNet[TA]) -> ((Bool, (String, @list.List[Term]))) ->
 
 pub fn matchqtermqterm(Qterm, Qterm) -> Bool raise
 
-pub fn[TA, TB] max_binding(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_opt(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_opt_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] max_binding_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] max_binding_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] max_elt(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_opt(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v1(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v2(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v3(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v4(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v5(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v6(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_opt_v7(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] max_elt_v1(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_v2(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_v3(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_v4(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_v5(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_v6(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] max_elt_v7(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] mem_v7(Term, @sorted_map.SortedMap[Term, TA]) -> Bool
-
-pub fn mem_v8(Term, @sorted_set.SortedSet[Term]) -> Bool
-
 pub fn[TA] member_(TA, Set[TA]) -> Bool raise
 
 pub fn member_v3((String, Int64)) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
@@ -1057,79 +513,9 @@ pub fn member_v7(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (
 
 pub fn[TA, TB, TC, TD] merge((((TA, TD)) -> TB? raise, ((TA, TC)) -> TB? raise, (((TA, TD), (TA, TC))) -> TB? raise), Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
-pub fn[TA, TB, TC] merge_v6((Term) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise, @sorted_map.SortedMap[Term, TC], @sorted_map.SortedMap[Term, TB]) -> @sorted_map.SortedMap[Term, TA] raise
-
 pub fn metis(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
 pub fn metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
-
-pub fn[TA, TB] min_binding(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_opt(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_opt_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
-
-pub fn[TA, TB] min_binding_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA, TB] min_binding_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
-
-pub fn[TA] min_elt(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_opt(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v1(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v2(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v3(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v4(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v5(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v6(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_opt_v7(@sorted_set.SortedSet[TA]) -> TA?
-
-pub fn[TA] min_elt_v1(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_v2(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_v3(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_v4(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_v5(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_v6(@sorted_set.SortedSet[TA]) -> TA raise
-
-pub fn[TA] min_elt_v7(@sorted_set.SortedSet[TA]) -> TA raise
 
 pub fn mk_conjp(@preterm.Preterm, @preterm.Preterm) -> @preterm.Preterm raise
 
@@ -1201,40 +587,6 @@ pub fn parents(Inference1) -> @list.List[Thm]
 
 pub fn[TA] partition_v1((TA) -> Bool raise) -> (Set[TA]) -> (Set[TA], Set[TA]) raise
 
-pub fn[TA] partition_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v11((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v13((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v15((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v17((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v18((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v2((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA, TB] partition_v3((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v5((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v7((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
-pub fn[TA] partition_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
-
-pub fn[TA, TB] partition_v9((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
-
 pub fn pathrule((Term) -> (Term, Thm) raise, (Bool, (String, @list.List[Term])), @list.List[Int64]) -> (Thm) -> Thm raise
 
 pub fn[TA] peek_v1(Set[TA]) -> (TA) -> TA? raise
@@ -1295,10 +647,6 @@ pub fn relations_v1(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -
 
 pub fn[TA] remove_v1(Set[TA]) -> (TA) -> Set[TA] raise
 
-pub fn[TA] remove_v10(Term, @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA]
-
-pub fn remove_v11(Term, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
-
 pub fn repeatliterule(((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise, (Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
 
 pub fn repeatrule((Thm) -> Thm raise, Thm) -> Thm raise
@@ -1330,10 +678,6 @@ pub fn show_types(Unit) -> Unit
 pub fn[TA] singleton_v1((TA) -> ((TA) -> Int64 raise) raise, TA) -> Set[TA] raise
 
 pub fn[TA] singleton_v15(TA) -> @sorted_set.SortedSet[TA]
-
-pub fn[TA, TB] singleton_v16(TA, TB) -> @sorted_map.SortedMap[TA, TB]
-
-pub fn[TA] singleton_v17(TA) -> @sorted_set.SortedSet[TA]
 
 pub fn[TA, TB] singleton_v20(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
@@ -1385,40 +729,6 @@ pub fn[TA] size_v9(@sorted_set.SortedSet[TA]) -> Int64
 
 pub fn specialize(Formula) -> Formula raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] split(TA, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], TB?, @sorted_map.SortedMap[TA, TB])
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] split_v1(TA, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], TB?, @sorted_map.SortedMap[TA, TB])
-
-pub fn split_v10((String, @list.List[Term]), @sorted_set.SortedSet[(String, @list.List[Term])]) -> (@sorted_set.SortedSet[(String, @list.List[Term])], Bool, @sorted_set.SortedSet[(String, @list.List[Term])])
-
-pub fn[TA] split_v12(Formula, @sorted_map.SortedMap[Formula, TA]) -> (@sorted_map.SortedMap[Formula, TA], TA?, @sorted_map.SortedMap[Formula, TA])
-
-pub fn split_v13(Formula, @sorted_set.SortedSet[Formula]) -> (@sorted_set.SortedSet[Formula], Bool, @sorted_set.SortedSet[Formula])
-
-pub fn[TA] split_v14((Bool, (String, @list.List[Term])), @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> (@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], TA?, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA])
-
-pub fn split_v15((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Bool, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))])
-
-pub fn[TA] split_v16(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> (@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], TA?, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA])
-
-pub fn split_v17(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], Bool, @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]])
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] split_v2(TA, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], Bool, @sorted_set.SortedSet[TA])
-
-pub fn[TA] split_v3(String, @sorted_map.SortedMap[String, TA]) -> (@sorted_map.SortedMap[String, TA], TA?, @sorted_map.SortedMap[String, TA])
-
-pub fn split_v4(String, @sorted_set.SortedSet[String]) -> (@sorted_set.SortedSet[String], Bool, @sorted_set.SortedSet[String])
-
-pub fn[TA] split_v5((String, Int64), @sorted_map.SortedMap[(String, Int64), TA]) -> (@sorted_map.SortedMap[(String, Int64), TA], TA?, @sorted_map.SortedMap[(String, Int64), TA])
-
-pub fn split_v6((String, Int64), @sorted_set.SortedSet[(String, Int64)]) -> (@sorted_set.SortedSet[(String, Int64)], Bool, @sorted_set.SortedSet[(String, Int64)])
-
-pub fn[TA] split_v7(Term, @sorted_map.SortedMap[Term, TA]) -> (@sorted_map.SortedMap[Term, TA], TA?, @sorted_map.SortedMap[Term, TA])
-
-pub fn split_v8(Term, @sorted_set.SortedSet[Term]) -> (@sorted_set.SortedSet[Term], Bool, @sorted_set.SortedSet[Term])
-
-pub fn[TA] split_v9((String, @list.List[Term]), @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> (@sorted_map.SortedMap[(String, @list.List[Term]), TA], TA?, @sorted_map.SortedMap[(String, @list.List[Term]), TA])
-
 pub fn splitgoal(Formula) -> @list.List[Formula] raise
 
 pub fn stripconj(Formula) -> @list.List[Formula] raise
@@ -1442,8 +752,6 @@ pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] subset_v2(@sorted_set.Sor
 pub fn subset_v4(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Bool raise) raise
 
 pub fn subset_v6(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
-
-pub fn subset_v7(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Bool
 
 pub fn subset_v9(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) raise
 
@@ -1559,65 +867,27 @@ pub fn[TA, TB] union((((TA, TB), (TA, TB))) -> TB? raise, Map[TA, TB]) -> (Map[T
 
 pub fn[TA] union_v1(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
-pub fn[TA] union_v12(((String, Int64)) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[(String, Int64), TA], @sorted_map.SortedMap[(String, Int64), TA]) -> @sorted_map.SortedMap[(String, Int64), TA] raise
-
-pub fn[TA] union_v16((Term) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[Term, TA], @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA] raise
-
-pub fn union_v17(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
-
-pub fn[TA] union_v19(((String, @list.List[Term])) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[(String, @list.List[Term]), TA], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v2((TA) -> ((TB) -> ((TB) -> TB? raise) raise) raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
 pub fn[TA] union_v20(((((String, @list.List[Term]), TA), ((String, @list.List[Term]), TA))) -> TA? raise, @sorted_map.SortedMap[(String, @list.List[Term]), TA], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
 
 pub fn union_v22(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise) raise
-
-pub fn[TA] union_v23((Formula) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[Formula, TA], @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise
 
 pub fn[TA] union_v24((((Formula, TA), (Formula, TA))) -> TA? raise, @sorted_map.SortedMap[Formula, TA], @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise
 
 pub fn union_v26(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise
 
-pub fn[TA] union_v27(((Bool, (String, @list.List[Term]))) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
-
 pub fn[TA] union_v28(((((Bool, (String, @list.List[Term])), TA), ((Bool, (String, @list.List[Term])), TA))) -> TA? raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
 
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v3((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA] union_v31((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
 pub fn[TA] union_v32((((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA), (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA))) -> TA? raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
 pub fn union_v34(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise) raise
 
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v4((TA) -> ((TB) -> ((TB) -> TB? raise) raise) raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v5((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
 pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v7(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
-pub fn[TA] union_v8((String) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[String, TA], @sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise
-
 pub fn[TA] unionlist(@list.List[Set[TA]]) -> Set[TA] raise
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] update(TA, (TB?) -> TB? raise, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] update_v1(TA, (TB?) -> TB? raise, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
-
-pub fn[TA] update_v2(String, (TA?) -> TA? raise, @sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise
-
-pub fn[TA] update_v3((String, Int64), (TA?) -> TA? raise, @sorted_map.SortedMap[(String, Int64), TA]) -> @sorted_map.SortedMap[(String, Int64), TA] raise
-
-pub fn[TA] update_v4(Term, (TA?) -> TA? raise, @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA] raise
-
-pub fn[TA] update_v5((String, @list.List[Term]), (TA?) -> TA? raise, @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
-
-pub fn[TA] update_v6(Formula, (TA?) -> TA? raise, @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise
-
-pub fn[TA] update_v7((Bool, (String, @list.List[Term])), (TA?) -> TA? raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
-
-pub fn[TA] update_v8(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], (TA?) -> TA? raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
 pub fn[TA, TB] values(Map[TB, TA]) -> @list.List[TA] raise
 
