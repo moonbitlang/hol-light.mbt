@@ -184,32 +184,13 @@ pub extend Term with Eq::{equal, not_equal}
 pub extend Thm with Eq::{equal, not_equal}
 
 ///|
-// Keep the public method names while using the current Compare methods.
-pub extend HolType with Compare::{
-  compare,
-  lt as op_lt,
-  le as op_le,
-  ge as op_ge,
-  gt as op_gt,
-}
+pub extend HolType with Compare::{compare, lt, le, ge, gt}
 
 ///|
-pub extend Term with Compare::{
-  compare,
-  lt as op_lt,
-  le as op_le,
-  ge as op_ge,
-  gt as op_gt,
-}
+pub extend Term with Compare::{compare, lt, le, ge, gt}
 
 ///|
-pub extend Thm with Compare::{
-  compare,
-  lt as op_lt,
-  le as op_le,
-  ge as op_ge,
-  gt as op_gt,
-}
+pub extend Thm with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend HolType with @debug.Debug::{to_repr}

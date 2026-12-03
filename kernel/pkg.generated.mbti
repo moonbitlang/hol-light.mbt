@@ -137,13 +137,13 @@ pub enum HolType {
 }
 pub fn HolType::compare(Self, Self) -> Int32
 pub fn HolType::equal(Self, Self) -> Bool
+pub fn HolType::ge(Self, Self) -> Bool
+pub fn HolType::gt(Self, Self) -> Bool
 pub fn HolType::hash(Self) -> Int32
 pub fn HolType::hash_combine(Self, Hasher) -> Unit
+pub fn HolType::le(Self, Self) -> Bool
+pub fn HolType::lt(Self, Self) -> Bool
 pub fn HolType::not_equal(Self, Self) -> Bool
-pub fn HolType::op_ge(Self, Self) -> Bool
-pub fn HolType::op_gt(Self, Self) -> Bool
-pub fn HolType::op_le(Self, Self) -> Bool
-pub fn HolType::op_lt(Self, Self) -> Bool
 pub fn HolType::to_repr(Self) -> @debug.Repr
 pub impl Compare for HolType
 
@@ -156,13 +156,13 @@ pub enum Term {
 }
 pub fn Term::compare(Self, Self) -> Int32
 pub fn Term::equal(Self, Self) -> Bool
+pub fn Term::ge(Self, Self) -> Bool
+pub fn Term::gt(Self, Self) -> Bool
 pub fn Term::hash(Self) -> Int32
 pub fn Term::hash_combine(Self, Hasher) -> Unit
+pub fn Term::le(Self, Self) -> Bool
+pub fn Term::lt(Self, Self) -> Bool
 pub fn Term::not_equal(Self, Self) -> Bool
-pub fn Term::op_ge(Self, Self) -> Bool
-pub fn Term::op_gt(Self, Self) -> Bool
-pub fn Term::op_le(Self, Self) -> Bool
-pub fn Term::op_lt(Self, Self) -> Bool
 pub fn Term::to_repr(Self) -> @debug.Repr
 pub impl Compare for Term
 
@@ -172,11 +172,11 @@ pub struct Thm {
 }
 pub fn Thm::compare(Self, Self) -> Int32
 pub fn Thm::equal(Self, Self) -> Bool
+pub fn Thm::ge(Self, Self) -> Bool
+pub fn Thm::gt(Self, Self) -> Bool
+pub fn Thm::le(Self, Self) -> Bool
+pub fn Thm::lt(Self, Self) -> Bool
 pub fn Thm::not_equal(Self, Self) -> Bool
-pub fn Thm::op_ge(Self, Self) -> Bool
-pub fn Thm::op_gt(Self, Self) -> Bool
-pub fn Thm::op_le(Self, Self) -> Bool
-pub fn Thm::op_lt(Self, Self) -> Bool
 pub fn Thm::to_repr(Self) -> @debug.Repr
 pub impl Compare for Thm
 

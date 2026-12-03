@@ -176,16 +176,16 @@ pub struct Num {
 pub fn Num::add(Self, Self) -> Self
 pub fn Num::compare(Self, Self) -> Int32
 pub fn Num::equal(Self, Self) -> Bool
+pub fn Num::ge(Self, Self) -> Bool
+pub fn Num::gt(Self, Self) -> Bool
 pub fn Num::hash(Self) -> Int32
 pub fn Num::hash_combine(Self, Hasher) -> Unit
 pub fn Num::is_integer(Self) -> Bool
+pub fn Num::le(Self, Self) -> Bool
+pub fn Num::lt(Self, Self) -> Bool
 pub fn Num::mul(Self, Self) -> Self
 pub fn Num::neg(Self) -> Self
 pub fn Num::not_equal(Self, Self) -> Bool
-pub fn Num::op_ge(Self, Self) -> Bool
-pub fn Num::op_gt(Self, Self) -> Bool
-pub fn Num::op_le(Self, Self) -> Bool
-pub fn Num::op_lt(Self, Self) -> Bool
 pub fn Num::output(Self, &Logger) -> Unit
 pub fn Num::sub(Self, Self) -> Self
 pub fn Num::to_repr(Self) -> @debug.Repr
