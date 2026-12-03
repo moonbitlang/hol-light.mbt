@@ -18,8 +18,8 @@ import {
   "bobzhang/hol_light/canon",
   "bobzhang/hol_light/meson",
   "bobzhang/hol_light/firstorder",
-  "bobzhang/hol_light/omap",
-  "bobzhang/hol_light/oset",
+  "moonbitlang/core/immut/sorted_map",
+  "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
 }
 

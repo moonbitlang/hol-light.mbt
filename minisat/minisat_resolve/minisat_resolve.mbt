@@ -87,7 +87,7 @@ fn step_2() -> Unit raise {
       _ => @kernel.assume_rule(@bool.mk_iff(tm, @sat_common_tools.f_tm()))
     }
   }
-  dualise_c.set(fn(x11 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) {
+  dualise_c.set(fn(x11 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) {
     let lfn = x11
     let instantiate_all_underlying : (@kernel.Thm) -> @kernel.Thm raise = fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x13
@@ -98,7 +98,7 @@ fn step_2() -> Unit raise {
       }, fvs)
       @kernel.inst_rule(@lib.zip(tms, fvs), th)
     }
-    fn(x15 : @omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) {
+    fn(x15 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) {
       let mcth = x15
       fn(x16 : @kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise {
         let t = x16
@@ -110,17 +110,17 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let dualise_c : @lib.Cell[(@lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise] = @lib.Cell::new("dualise")
+let dualise_c : @lib.Cell[(@lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise] = @lib.Cell::new("dualise")
 
 ///|
 /// `dualise`
-pub fn dualise(x : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise {
+pub fn dualise(x : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise {
   (dualise_c.get())(x)
 }
 
 ///|
 /// `prepareRootClause`
-pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @omap.T[@kernel.Term, @kernel.Thm], x20 : FixedArray[@minisat_parse.Clause], x21 : (@kernel.Term, @oset.T[(Bool, Int64)]), x22 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3)) raise {
+pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x20 : FixedArray[@minisat_parse.Clause], x21 : (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]), x22 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3)) raise {
   let lfn = x18
   let mcth = x19
   let cl = x20
@@ -157,7 +157,7 @@ pub fn getrootclause(x23 : FixedArray[@minisat_parse.Clause], x24 : Int64) -> ((
 
 ///|
 /// `getClause`
-pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @omap.T[@kernel.Term, @kernel.Thm], x27 : FixedArray[@minisat_parse.Clause], x28 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3)) raise {
+pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x27 : FixedArray[@minisat_parse.Clause], x28 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3)) raise {
   let lfn = x25
   let mcth = x26
   let cl = x27
@@ -216,7 +216,7 @@ pub fn resolve(x : @kernel.Term) -> ((Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) 
 
 ///|
 /// `resolveClause`
-pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @omap.T[@kernel.Term, @kernel.Thm], x37 : FixedArray[@minisat_parse.Clause], x38 : Int64, x39 : Int64, x40 : (Int64, Int64)) -> Unit raise {
+pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x37 : FixedArray[@minisat_parse.Clause], x38 : Int64, x39 : Int64, x40 : (Int64, Int64)) -> Unit raise {
   let lfn = x35
   let mcth = x36
   let cl = x37
@@ -233,7 +233,7 @@ pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @omap.T[
 
 ///|
 /// `resolveChain`
-pub fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @omap.T[@kernel.Term, @kernel.Thm], x44 : FixedArray[@minisat_parse.Clause], x45 : Int64) -> Unit raise {
+pub fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x44 : FixedArray[@minisat_parse.Clause], x45 : Int64) -> Unit raise {
   let lfn = x42
   let mcth = x43
   let cl = x44
@@ -255,7 +255,7 @@ pub fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @omap.T[@
 
 ///|
 /// `unsatProveResolve`
-pub fn unsatproveresolve(x47 : @lib.Func[@kernel.Term, @kernel.Term], x48 : @omap.T[@kernel.Term, @kernel.Thm], x49 : (FixedArray[@minisat_parse.Clause], @list.List[Int64], Int64)) -> @kernel.Thm raise {
+pub fn unsatproveresolve(x47 : @lib.Func[@kernel.Term, @kernel.Term], x48 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x49 : (FixedArray[@minisat_parse.Clause], @list.List[Int64], Int64)) -> @kernel.Thm raise {
   let lfn = x47
   let mcth = x48
   let (cl, sk, srl) = x49

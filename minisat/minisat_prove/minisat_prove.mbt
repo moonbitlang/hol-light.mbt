@@ -335,9 +335,9 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
       }
     }
   }
-  let invoke_minisat : (@lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) raise = fn(x48 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) {
+  let invoke_minisat : (@lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) raise = fn(x48 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise) {
     let lfn = x48
-    fn(x49 : @omap.T[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) {
+    fn(x49 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) {
       let mcth = x49
       fn(x50 : @kernel.Term) -> ((@kernel.Term) -> ((FixedArray[@kernel.Term]) -> ((Int64) -> @kernel.Thm raise) raise) raise) {
         let stm = x50
@@ -427,7 +427,7 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
         let s71 = clausify(x69)
         s71(x70)
       }, eqs, tops)
-      let mcth_1 = @lib.itlist(fn(x72 : (@kernel.Term, @kernel.Thm), x73 : @omap.T[@kernel.Term, @kernel.Thm]) -> @omap.T[@kernel.Term, @kernel.Thm] raise {
+      let mcth_1 = @lib.itlist(fn(x72 : (@kernel.Term, @kernel.Thm), x73 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> @sorted_map.SortedMap[@kernel.Term, @kernel.Thm] {
         let (c, th_3) = x72
         let m = x73
         @sat_common_tools.add(c, th_3, m)
