@@ -19,13 +19,7 @@ pub fn addlist_v1(Rewrite) -> (@list.List[(Int64, ((Term, Term), Thm))]) -> Rewr
 
 pub fn addlist_v2(Units) -> ((@list.List[((Bool, (String, @list.List[Term])), Thm)]) -> Units raise) raise
 
-pub fn[TA, TB] advanceiterator_v1(Iterator[TA, TB]) -> Iterator[TA, TB]? raise
-
-pub fn[TA] all_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
-
 pub fn allnullary(@sorted_set.SortedSet[(String, Int64)]) -> Bool raise
-
-pub fn[TA] app_v1((TA) -> Unit raise) -> (Set[TA]) -> Unit raise
 
 pub fn asm_metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
@@ -49,41 +43,19 @@ pub fn checkliteral(Int64?, Model, (Bool, (String, @list.List[Term]))) -> (Int64
 
 pub fn clausestrictlysubsumes(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Subst? raise
 
-pub fn[TA] compare_v2(Set[TA]) -> (Set[TA]) -> Int64 raise
-
 pub fn compare_v43(Thm, Thm) -> Int64
 
 pub fn conjoin(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Formula raise
 
 pub fn convrule((Term) -> (Term, Thm) raise) -> (Thm) -> Thm raise
 
-pub fn[TA] count_v1((TA) -> Bool raise) -> (Set[TA]) -> Int64 raise
-
-pub fn[TA] delete_v1(Set[TA]) -> (TA) -> Set[TA] raise
-
-pub fn[TA] deletenth_v1(Set[TA]) -> (Int64) -> (TA, Set[TA]) raise
-
-pub fn[TA] deletepick_v1(Set[TA]) -> (TA, Set[TA]) raise
-
-pub fn[TA] deleterandom_v1(Set[TA]) -> (TA, Set[TA]) raise
-
 pub fn dest_v1(Clause1) -> ClauseInfo
 
-pub fn[TA] difference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
-
 pub fn disjoin(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Formula raise
-
-pub fn[TA] disjoint(Set[TA]) -> (Set[TA]) -> Bool raise
-
-pub fn[TA, TB] domain(Map[TA, TB]) -> Set[TA] raise
-
-pub fn[TA] equal_v1(Set[TA]) -> (Set[TA]) -> Bool raise
 
 pub fn[TA : Compare, TB : Compare] equal_v10((TA, TB), (TA, TB)) -> Bool
 
 pub fn equal_v21(Formula, Formula) -> Bool raise
-
-pub fn[TA, TB] equaldomain(Map[TA, TB], Map[TA, TB]) -> Bool raise
 
 pub fn equalfnqterm(((String, Int64), @list.List[Qterm]), ((String, Int64), @list.List[Qterm])) -> Bool raise
 
@@ -91,19 +63,9 @@ pub fn equations(Rewrite) -> @list.List[((Term, Term), Thm)] raise
 
 pub fn everyrule_v1(@list.List[(Thm) -> Thm raise], Thm) -> Thm raise
 
-pub fn[TA] exists_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
-
 pub fn factor(Thm) -> @list.List[Thm] raise
 
-pub fn[TA] filter_v1((TA) -> Bool raise) -> (Set[TA]) -> Set[TA] raise
-
-pub fn[TA] findl_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
-
-pub fn[TA] findr_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
-
 pub fn firstliterule_v1(@list.List[((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise], (Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
-
-pub fn[TA, TB] firstr_v1((TB) -> TA? raise) -> (Set[TB]) -> TA? raise
 
 pub fn firstrule_v1(@list.List[(Thm) -> Thm raise], Thm) -> Thm raise
 
@@ -116,8 +78,6 @@ pub fn flattenequiv(Formula) -> @list.List[Formula] raise
 pub fn fnfunction(Term) -> (String, Int64) raise
 
 pub fn fol_of_const(@kernel.Term) -> Int64 raise
-
-pub fn[TA, TB] foldl_v2(((TB, TA)) -> TA raise) -> (TA) -> ((Set[TB]) -> TA raise) raise
 
 pub fn[TA] foldr_v10(((String, Term, TA)) -> TA raise, TA, Subst) -> TA raise
 
@@ -134,10 +94,6 @@ pub fn freevarslist_v1(@list.List[Formula]) -> @sorted_set.SortedSet[String] rai
 pub fn freevarslist_v2(@list.List[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[String] raise
 
 pub fn fromformula(Formula) -> (Bool, (String, @list.List[Term])) raise
-
-pub fn[TA, TB] fromlist((TA) -> ((TA) -> Int64 raise) raise, @list.List[(TA, TB)]) -> Map[TA, TB] raise
-
-pub fn[TA] fromlist_v1((TA) -> ((TA) -> Int64 raise) raise, @list.List[TA]) -> Set[TA] raise
 
 pub fn[TA] fromlist_v18(Parameters1, @list.List[(Term, TA)]) -> TermNet[TA] raise
 
@@ -159,8 +115,6 @@ pub fn functions_v5(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -
 
 pub fn generalize(Formula) -> Formula raise
 
-pub fn[TA, TB] get(Map[TB, TA], TB) -> TA raise
-
 pub fn getrelationfixed(Fixed, (String, Int64)) -> (Size) -> (@list.List[Int64]) -> Bool? raise
 
 pub fn hide_types(Unit) -> Unit raise
@@ -168,10 +122,6 @@ pub fn hide_types(Unit) -> Unit raise
 pub fn inferencetothm(Inference1) -> Thm raise
 
 pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise)) -> Fixed
-
-pub fn[TA, TB, TC, TD] intersect((((TA, TD), (TA, TC))) -> TB? raise, Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
-
-pub fn[TA] intersectlist(@list.List[Set[TA]]) -> Set[TA] raise
 
 pub fn isapp(Term) -> Bool raise
 
@@ -237,17 +187,9 @@ pub fn listmkexists((@list.List[String], Formula)) -> Formula raise
 
 pub fn loop_(Resolution) -> Decision raise
 
-pub fn[TA, TB] map_v1((TA) -> TB raise) -> (Set[TA]) -> Map[TA, TB] raise
-
-pub fn[TA, TB] mappartial_v1((TA) -> TB? raise) -> (Set[TA]) -> Map[TA, TB] raise
-
 pub fn[TA] matched_v2(LiteralNet[TA]) -> ((Bool, (String, @list.List[Term]))) -> @list.List[TA] raise
 
 pub fn matchqtermqterm(Qterm, Qterm) -> Bool raise
-
-pub fn[TA] member_(TA, Set[TA]) -> Bool raise
-
-pub fn[TA, TB, TC, TD] merge((((TA, TD)) -> TB? raise, ((TA, TC)) -> TB? raise, (((TA, TD), (TA, TC))) -> TB? raise), Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
 pub fn metis(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
@@ -269,15 +211,11 @@ pub fn mkconst(String) -> Term
 
 pub fn mkirrefl(Term) -> (Bool, (String, @list.List[Term])) raise
 
-pub fn[TA] mkiterator_v1(Set[TA]) -> Iterator[TA, Unit]? raise
-
 pub fn mkneq((Term, Term)) -> Formula raise
 
 pub fn mkrefl_v1(Term) -> Formula raise
 
 pub fn mkrefl_v2(Term) -> (Bool, (String, @list.List[Term])) raise
-
-pub fn[TA] mkreviterator_v1(Set[TA]) -> Iterator[TA, Unit]? raise
 
 pub fn name(String, Int64) -> String
 
@@ -293,23 +231,15 @@ pub fn noliterule((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.
 
 pub fn norule(Thm) -> Thm raise
 
-pub fn[TA] nth_v1(Set[TA]) -> (Int64) -> TA raise
-
 pub fn parents(Inference1) -> @list.List[Thm]
 
-pub fn[TA] partition_v1((TA) -> Bool raise) -> (Set[TA]) -> (Set[TA], Set[TA]) raise
-
 pub fn pathrule((Term) -> (Term, Thm) raise, (Bool, (String, @list.List[Term])), @list.List[Int64]) -> (Thm) -> Thm raise
-
-pub fn[TA] peek_v1(Set[TA]) -> (TA) -> TA? raise
 
 pub fn perturbatom(Model, Valuation, ((String, @list.List[Term]), Bool)) -> Unit raise
 
 pub fn perturbliteral(Model, Valuation, (Bool, (String, @list.List[Term]))) -> Unit raise
 
 pub fn perturbterm(Model, Valuation, (Term, @list.List[Int64])) -> Unit raise
-
-pub fn[TA] pick_v1(Set[TA]) -> TA raise
 
 pub fn print_id_tac(String, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
@@ -318,10 +248,6 @@ pub fn proof(Thm) -> @list.List[(Thm, Inference1)] raise
 pub fn psize(Parameters) -> Int64
 
 pub fn qtermtoterm(Qterm) -> Term raise
-
-pub fn[TA] random_v1(Set[TA]) -> TA raise
-
-pub fn[TA] readiterator_v1(Iterator[TA, Unit]) -> TA
 
 pub fn redexes(Subst) -> @sorted_set.SortedSet[String] raise
 
@@ -336,8 +262,6 @@ pub fn relationnames(Formula) -> @sorted_set.SortedSet[String] raise
 pub fn relations(Formula) -> @sorted_set.SortedSet[(String, Int64)] raise
 
 pub fn relations_v1(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(String, Int64)] raise
-
-pub fn[TA] remove_v1(Set[TA]) -> (TA) -> Set[TA] raise
 
 pub fn repeatliterule(((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise, (Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
 
@@ -367,8 +291,6 @@ pub fn setmkforall(@sorted_set.SortedSet[String], Formula) -> Formula raise
 
 pub fn show_types(Unit) -> Unit
 
-pub fn[TA] singleton_v1((TA) -> ((TA) -> Int64 raise) raise, TA) -> Set[TA] raise
-
 pub fn size_v10(Subst) -> Int64
 
 pub fn size_v23(Rewrite) -> Int64
@@ -387,8 +309,6 @@ pub fn stripexists(Formula) -> (@list.List[String], Formula) raise
 
 pub fn stripneg(Formula) -> (Int64, Formula) raise
 
-pub fn[TA] subset(Set[TA]) -> (Set[TA]) -> Bool raise
-
 pub fn subst_v2(Subst) -> ((Formula) -> Formula raise) raise
 
 pub fn subterms_v2((Bool, (String, @list.List[Term]))) -> @list.List[(@list.List[Int64], Term)] raise
@@ -401,23 +321,13 @@ pub fn symbols_v2(Formula) -> Int64 raise
 
 pub fn symbols_v4(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Int64 raise
 
-pub fn[TA] symmetricdifference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
-
 pub fn termtoatom(Term) -> (String, @list.List[Term]) raise
 
 pub fn ternary((String, Int64)) -> Bool raise
 
 pub fn[TA : Compare] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
 
-pub fn[TA, TB] tolist(Map[TA, TB]) -> @list.List[(TA, TB)] raise
-
-pub fn[TA] tolist_v1(Set[TA]) -> @list.List[TA] raise
-
 pub fn topdownconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
-
-pub fn[TA, TB] tostring(Map[TA, TB]) -> String
-
-pub fn[TA] tostring_v1(Set[TA]) -> String
 
 pub fn[TA] tostring_v10(TermNet[TA]) -> String
 
@@ -439,19 +349,9 @@ pub fn[TA] tostring_v9(TermNet[TA]) -> String
 
 pub fn tostringorientoption(Orient?) -> String
 
-pub fn[TA, TB] transform_v1((TB) -> TA raise) -> ((Set[TB]) -> @list.List[TA] raise) raise
-
 pub fn typecheck(@list.List[(String, @preterm.Pretype)]) -> (@preterm.Preterm) -> @kernel.Term raise
 
 pub fn unary((String, Int64)) -> Bool raise
-
-pub fn[TA, TB] union((((TA, TB), (TA, TB))) -> TB? raise, Map[TA, TB]) -> (Map[TA, TB]) -> Map[TA, TB] raise
-
-pub fn[TA] union_v1(Set[TA]) -> (Set[TA]) -> Set[TA] raise
-
-pub fn[TA] unionlist(@list.List[Set[TA]]) -> Set[TA] raise
-
-pub fn[TA, TB] values(Map[TB, TA]) -> @list.List[TA] raise
 
 pub fn variantnum_v1(@sorted_set.SortedSet[String]) -> (String) -> String raise
 
@@ -635,22 +535,6 @@ pub fn InferenceType::not_equal(Self, Self) -> Bool
 pub fn InferenceType::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum Iterator[TA, TB] {
-  Left_to_right_iterator((TA, TB), Tree[TA, TB], @list.List[Node[TA, TB]])
-  Right_to_left_iterator((TA, TB), Tree[TA, TB], @list.List[Node[TA, TB]])
-}
-pub fn[TA : Compare, TB : Compare] Iterator::compare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : Eq, TB : Eq] Iterator::equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Iterator::ge(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Iterator::gt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Hash, TB : Hash] Iterator::hash(Self[TA, TB]) -> Int32
-pub fn[TA : Hash, TB : Hash] Iterator::hash_combine(Self[TA, TB], Hasher) -> Unit
-pub fn[TA : Compare, TB : Compare] Iterator::le(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Iterator::lt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Eq, TB : Eq] Iterator::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @debug.Debug, TB : @debug.Debug] Iterator::to_repr(Self[TA, TB]) -> @debug.Repr
-
-#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum JoinStatus {
   Joined
   Joinable(Subst)
@@ -705,10 +589,6 @@ pub fn LiteralOrder::lt(Self, Self) -> Bool
 pub fn LiteralOrder::not_equal(Self, Self) -> Bool
 pub fn LiteralOrder::to_repr(Self) -> @debug.Repr
 
-pub(all) enum Map[TA, TB] {
-  Map((TA) -> ((TA) -> Int64 raise) raise, Tree[TA, TB])
-}
-
 pub(all) struct Model {
   sizem : Int64
   fixedfunctions : @sorted_map.SortedMap[(String, Int64), (@list.List[Int64]) -> Int64? raise]
@@ -761,26 +641,6 @@ pub fn[TA : Compare] Net::le(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Compare] Net::lt(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] Net::not_equal(Self[TA], Self[TA]) -> Bool
 pub fn[TA : @debug.Debug] Net::to_repr(Self[TA]) -> @debug.Repr
-
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) struct Node[TA, TB] {
-  size : Int64
-  priority : Int64
-  left : Tree[TA, TB]
-  key : TA
-  value : TB
-  right : Tree[TA, TB]
-}
-pub fn[TA : Compare, TB : Compare] Node::compare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : Eq, TB : Eq] Node::equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Node::ge(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Node::gt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Hash, TB : Hash] Node::hash(Self[TA, TB]) -> Int32
-pub fn[TA : Hash, TB : Hash] Node::hash_combine(Self[TA, TB], Hasher) -> Unit
-pub fn[TA : Compare, TB : Compare] Node::le(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Node::lt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Eq, TB : Eq] Node::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @debug.Debug, TB : @debug.Debug] Node::to_repr(Self[TA, TB]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NonunitT[TA] {
@@ -912,10 +772,6 @@ pub(all) struct RewriteT {
   redexes : TermNet[(Int64, Orient)]
   subterms : TermNet[(Int64, Bool, @list.List[Int64])]
   waiting : @sorted_set.SortedSet[Int64]
-}
-
-pub(all) enum Set[TA] {
-  Set(Map[TA, Unit])
 }
 
 #derive(Compare, Eq, Hash, @debug.Debug)
@@ -1051,22 +907,6 @@ pub fn Thm::not_equal(Self, Self) -> Bool
 pub fn Thm::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum Tree[TA, TB] {
-  Empty
-  Tree(Node[TA, TB])
-}
-pub fn[TA : Compare, TB : Compare] Tree::compare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : Eq, TB : Eq] Tree::equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Tree::ge(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Tree::gt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Hash, TB : Hash] Tree::hash(Self[TA, TB]) -> Int32
-pub fn[TA : Hash, TB : Hash] Tree::hash_combine(Self[TA, TB], Hasher) -> Unit
-pub fn[TA : Compare, TB : Compare] Tree::le(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Tree::lt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Eq, TB : Eq] Tree::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @debug.Debug, TB : @debug.Debug] Tree::to_repr(Self[TA, TB]) -> @debug.Repr
-
-#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Units {
   Units(LiteralNet[((Bool, (String, @list.List[Term])), Thm)])
 }
@@ -1156,7 +996,7 @@ pub type FunctionName = String
 
 pub type FunctionT = (String, Int64)
 
-pub type IdSet = Set[(Int64, Int64)]
+pub type IdSet = @sorted_set.SortedSet[(Int64, Int64)]
 
 pub type Inference = (InferenceType, @list.List[Thm])
 
@@ -1170,8 +1010,6 @@ pub type Path = @list.List[Int64]
 
 pub type Polarity = Bool
 
-pub type Priority = Int64
-
 pub type ReductionOrder = (Term) -> ((Term) -> Int64? raise) raise
 
 pub type RelationName = String
@@ -1183,7 +1021,5 @@ pub type UnitThm = ((Bool, (String, @list.List[Term])), Thm)
 pub type Var = String
 
 pub type Weight1 = Double
-
-pub type Word = Int64
 
 // Traits
