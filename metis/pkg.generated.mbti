@@ -580,9 +580,6 @@ pub fn FixedMap::lt(Self, Self) -> Bool
 pub fn FixedMap::not_equal(Self, Self) -> Bool
 pub fn FixedMap::to_repr(Self) -> @debug.Repr
 
-#alias(Elt5)
-#alias(Key6)
-#alias(T18)
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Formula {
   True
@@ -723,7 +720,6 @@ pub fn LiteralOrder::lt(Self, Self) -> Bool
 pub fn LiteralOrder::not_equal(Self, Self) -> Bool
 pub fn LiteralOrder::to_repr(Self) -> @debug.Repr
 
-#alias(Map1)
 pub(all) enum Map[TA, TB] {
   Map((TA) -> ((TA) -> Int64 raise) raise, Tree[TA, TB])
 }
@@ -856,8 +852,6 @@ pub(all) struct Parameters {
   fixed : Fixed
 }
 
-#alias(Parameters2)
-#alias(Parameters3)
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Parameters1 {
   fifo : Bool
@@ -1039,9 +1033,6 @@ pub(all) struct Tables {
   tablemap : @ref.Ref[@sorted_map.SortedMap[(String, Int64), Table]]
 }
 
-#alias(Elt3)
-#alias(Key4)
-#alias(T12)
 #derive(Eq, Hash, @debug.Debug)
 pub(all) enum Term {
   Var(String)
@@ -1168,11 +1159,7 @@ pub type Clause = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
 pub type ClauseId = Int64
 
-pub type ClauseId1 = Int64
-
 pub type ClauseLength = Int64
-
-pub type Const = String
 
 pub type Conv = (Term) -> (Term, Thm) raise
 
@@ -1180,21 +1167,7 @@ pub type Distance = Double
 
 pub type Element = Int64
 
-pub type Elt = Int64
-
-pub type Elt1 = String
-
-pub type Elt2 = (String, Int64)
-
-pub type Elt4 = (String, @list.List[Term])
-
-pub type Elt6 = (Bool, (String, @list.List[Term]))
-
-pub type Elt7 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
-
 pub type Equation = ((Term, Term), Thm)
-
-pub type Equation1 = ((Term, Term), Thm)
 
 pub type EquationId = Int64
 
@@ -1210,43 +1183,7 @@ pub type IdSet = Set[(Int64, Int64)]
 
 pub type Inference = (InferenceType, @list.List[Thm])
 
-pub type Iterator1[TA] = Iterator[TA, Unit]
-
-pub type Key = Int64
-
-pub type Key1 = String
-
-pub type Key2 = String
-
-pub type Key3 = (String, Int64)
-
-pub type Key5 = (String, @list.List[Term])
-
-pub type Key7 = (Bool, (String, @list.List[Term]))
-
-pub type Key8 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
-
 pub type Literal = (Bool, (String, @list.List[Term]))
-
-pub type Literule = ((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
-
-pub type Map2[TA] = @sorted_map.SortedMap[Int64, TA]
-
-pub type Map3[TA] = @sorted_map.SortedMap[String, TA]
-
-pub type Map4[TA] = @sorted_map.SortedMap[String, TA]
-
-pub type Map5[TA] = @sorted_map.SortedMap[(String, Int64), TA]
-
-pub type Map6[TA] = @sorted_map.SortedMap[(String, @list.List[Term]), TA]
-
-pub type Map7[TA] = @sorted_map.SortedMap[Formula, TA]
-
-pub type Map8[TA] = @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]
-
-pub type Map9[TA] = @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]
-
-pub type ModelClause = (@sorted_set.SortedSet[String], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))])
 
 pub type Name = String
 
@@ -1258,79 +1195,11 @@ pub type Polarity = Bool
 
 pub type Priority = Int64
 
-pub type Proof = @list.List[(Thm, Inference1)]
-
 pub type ReductionOrder = (Term) -> ((Term) -> Int64? raise) raise
-
-pub type Relation = (String, Int64)
 
 pub type RelationName = String
 
 pub type Rule = (Thm) -> Thm raise
-
-pub type Set1 = @sorted_set.SortedSet[Int64]
-
-pub type Set2 = @sorted_set.SortedSet[String]
-
-pub type Set3 = @sorted_set.SortedSet[(String, Int64)]
-
-pub type Set4 = @sorted_set.SortedSet[(String, @list.List[Term])]
-
-pub type Set5 = @sorted_set.SortedSet[Formula]
-
-pub type Set6 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
-
-pub type Set7 = @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
-
-pub type T = Int64
-
-pub type T1[TA] = @sorted_map.SortedMap[Int64, TA]
-
-pub type T10[TA] = @sorted_map.SortedMap[(String, Int64), TA]
-
-pub type T11 = @sorted_set.SortedSet[(String, Int64)]
-
-pub type T13[TA] = @sorted_map.SortedMap[Term, TA]
-
-pub type T14 = @sorted_set.SortedSet[Term]
-
-pub type T15 = (String, @list.List[Term])
-
-pub type T16[TA] = @sorted_map.SortedMap[(String, @list.List[Term]), TA]
-
-pub type T17 = @sorted_set.SortedSet[(String, @list.List[Term])]
-
-pub type T19[TA] = @sorted_map.SortedMap[Formula, TA]
-
-pub type T2 = String
-
-pub type T20 = @sorted_set.SortedSet[Formula]
-
-pub type T21 = (Bool, (String, @list.List[Term]))
-
-pub type T22[TA] = @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]
-
-pub type T23 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
-
-pub type T24 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
-
-pub type T25[TA] = @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]
-
-pub type T26 = @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
-
-pub type T3[TA] = @sorted_map.SortedMap[String, TA]
-
-pub type T4 = Int64
-
-pub type T5 = @sorted_set.SortedSet[Int64]
-
-pub type T6 = String
-
-pub type T7[TA] = @sorted_map.SortedMap[String, TA]
-
-pub type T8 = @sorted_set.SortedSet[String]
-
-pub type T9 = (String, Int64)
 
 pub type UnitThm = ((Bool, (String, @list.List[Term])), Thm)
 

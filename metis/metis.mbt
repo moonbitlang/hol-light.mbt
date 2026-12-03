@@ -2842,18 +2842,14 @@ pub fn[TA, TB] tostring(x437 : Map[TA, TB]) -> String {
 }
 
 ///|
-/// `map`
-pub type Map1[TA, TB] = Map[TA, TB]
-
-///|
 /// `set`
 pub(all) enum Set[TA] {
-  Set(Map1[TA, Unit])
+  Set(Map[TA, Unit])
 }
 
 ///|
 /// `dest`
-fn[TA] dest(x438 : Set[TA]) -> Map1[TA, Unit] {
+fn[TA] dest(x438 : Set[TA]) -> Map[TA, Unit] {
   match x438 {
     Set::Set(m) => m
   }
@@ -3506,10 +3502,6 @@ pub fn[TA] tostring_v1(x561 : Set[TA]) -> String {
 }
 
 ///|
-/// `iterator`
-pub type Iterator1[TA] = Iterator[TA, Unit]
-
-///|
 /// `mkIterator`
 pub fn[TA] mkiterator_v1(x562 : Set[TA]) -> Iterator[TA, Unit]? raise {
   match x562 {
@@ -3542,54 +3534,6 @@ pub fn[TA, TB] advanceiterator_v1(
   let iter = x565
   advanceiterator(iter)
 }
-
-///|
-/// `t`
-pub type T = Int64
-
-///|
-/// `key`
-pub type Key = T
-
-///|
-/// `t`
-pub type T1[TA] = @sorted_map.SortedMap[Key, TA]
-
-///|
-/// `map`
-pub type Map2[TA] = T1[TA]
-
-///|
-/// `t`
-pub type T2 = String
-
-///|
-/// `key`
-pub type Key1 = T2
-
-///|
-/// `t`
-pub type T3[TA] = @sorted_map.SortedMap[Key1, TA]
-
-///|
-/// `map`
-pub type Map3[TA] = T3[TA]
-
-///|
-/// `t`
-pub type T4 = Int64
-
-///|
-/// `elt`
-pub type Elt = T4
-
-///|
-/// `t`
-pub type T5 = @sorted_set.SortedSet[Elt]
-
-///|
-/// `set`
-pub type Set1 = T5
 
 ///|
 /// `exception Empty`
@@ -3896,34 +3840,6 @@ fn fromstring(x952 : String) -> Name {
 }
 
 ///|
-/// `t`
-pub type T6 = Name
-
-///|
-/// `key`
-pub type Key2 = T6
-
-///|
-/// `t`
-pub type T7[TA] = @sorted_map.SortedMap[Key2, TA]
-
-///|
-/// `map`
-pub type Map4[TA] = T7[TA]
-
-///|
-/// `elt`
-pub type Elt1 = T6
-
-///|
-/// `t`
-pub type T8 = @sorted_set.SortedSet[Elt1]
-
-///|
-/// `set`
-pub type Set2 = T8
-
-///|
 /// `nameArity`
 pub type NameArity = (Name, Int64)
 
@@ -4040,22 +3956,6 @@ pub fn[
 }
 
 ///|
-/// `t`
-pub type T9 = NameArity
-
-///|
-/// `key`
-pub type Key3 = T9
-
-///|
-/// `t`
-pub type T10[TA] = @sorted_map.SortedMap[Key3, TA]
-
-///|
-/// `map`
-pub type Map5[TA] = T10[TA]
-
-///|
 /// `compose`
 fn[TA] compose(
   x1310 : @sorted_map.SortedMap[(String, Int64), String],
@@ -4080,18 +3980,6 @@ fn[TA, TB] pk_l(
   let ((_, a), n) = (x1312, x1313)
   m2.get((n, a))
 }
-
-///|
-/// `elt`
-pub type Elt2 = T9
-
-///|
-/// `t`
-pub type T11 = @sorted_set.SortedSet[Elt2]
-
-///|
-/// `set`
-pub type Set3 = T11
 
 ///|
 /// allNullary
@@ -4121,10 +4009,6 @@ pub type FunctionName = Name
 ///|
 /// `function_t`
 pub type FunctionT = (FunctionName, Int64)
-
-///|
-/// `const`
-pub type Const = FunctionName
 
 ///|
 /// `term`
@@ -5012,30 +4896,10 @@ fn tostring_v4(x1528 : Term) -> Name raise {
 }
 
 ///|
-/// `t`
-pub type T12 = Term
-
-///|
-/// `key`
-pub type Key4 = T12
-
-///|
-/// `t`
-pub type T13[TA] = @sorted_map.SortedMap[Key4, TA]
-
-///|
-/// `elt`
-pub type Elt3 = T12
-
-///|
-/// `t`
-pub type T14 = @sorted_set.SortedSet[Elt3]
-
-///|
 /// `subst`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Subst {
-  Subst(Map4[Term])
+  Subst(@sorted_map.SortedMap[Name, Term])
 }
 
 ///|
@@ -5112,7 +4976,7 @@ fn singleton_v18(x1664 : (String, Term)) -> Subst raise {
 
 ///|
 /// `toList`
-fn tolist_v10(x1665 : Subst) -> @list.List[(Key2, Term)] {
+fn tolist_v10(x1665 : Subst) -> @list.List[(Name, Term)] {
   match x1665 {
     Subst::Subst(m) => @list.List(m.to_array())
   }
@@ -5642,10 +5506,6 @@ fn solve_p_l(
 ///|
 /// `relationName`
 pub type RelationName = Name
-
-///|
-/// `relation`
-pub type Relation = (RelationName, Int64)
 
 ///|
 /// `atom`
@@ -6199,34 +6059,6 @@ fn[TB] addtm_l(
   let ((path, tm), acc_1) = (x1815, x1816)
   acc_1.prepend((path.prepend(n), tm))
 }
-
-///|
-/// `t`
-pub type T15 = Atom
-
-///|
-/// `key`
-pub type Key5 = T15
-
-///|
-/// `t`
-pub type T16[TA] = @sorted_map.SortedMap[Key5, TA]
-
-///|
-/// `map`
-pub type Map6[TA] = T16[TA]
-
-///|
-/// `elt`
-pub type Elt4 = T15
-
-///|
-/// `t`
-pub type T17 = @sorted_set.SortedSet[Elt4]
-
-///|
-/// `set`
-pub type Set4 = T17
 
 ///|
 /// `formula`
@@ -7679,34 +7511,6 @@ pub fn splitgoal(x2195 : Formula) -> @list.List[Formula] raise {
 }
 
 ///|
-/// `t`
-pub type T18 = Formula
-
-///|
-/// `key`
-pub type Key6 = T18
-
-///|
-/// `t`
-pub type T19[TA] = @sorted_map.SortedMap[Key6, TA]
-
-///|
-/// `map`
-pub type Map7[TA] = T19[TA]
-
-///|
-/// `elt`
-pub type Elt5 = T18
-
-///|
-/// `t`
-pub type T20 = @sorted_set.SortedSet[Elt5]
-
-///|
-/// `set`
-pub type Set5 = T20
-
-///|
 /// `polarity`
 pub type Polarity = Bool
 
@@ -8175,34 +7979,6 @@ fn tostring_v6(x2500 : (Bool, (String, @list.List[Term]))) -> Name raise {
 }
 
 ///|
-/// `t`
-pub type T21 = Literal
-
-///|
-/// `key`
-pub type Key7 = T21
-
-///|
-/// `t`
-pub type T22[TA] = @sorted_map.SortedMap[Key7, TA]
-
-///|
-/// `map`
-pub type Map8[TA] = T22[TA]
-
-///|
-/// `elt`
-pub type Elt6 = T21
-
-///|
-/// `t`
-pub type T23 = @sorted_set.SortedSet[Elt6]
-
-///|
-/// `set`
-pub type Set6 = T23
-
-///|
 /// `negateMember`
 fn negatemember(
   x2726 : (Bool, (String, @list.List[Term])),
@@ -8462,36 +8238,8 @@ fn tostring_v7(
 }
 
 ///|
-/// `t`
-pub type T24 = Set6
-
-///|
-/// `key`
-pub type Key8 = T24
-
-///|
-/// `t`
-pub type T25[TA] = @sorted_map.SortedMap[Key8, TA]
-
-///|
-/// `map`
-pub type Map9[TA] = T25[TA]
-
-///|
-/// `elt`
-pub type Elt7 = T24
-
-///|
-/// `t`
-pub type T26 = @sorted_set.SortedSet[Elt7]
-
-///|
-/// `set`
-pub type Set7 = T26
-
-///|
 /// `clause`
-pub type Clause = Set6
+pub type Clause = @sorted_set.SortedSet[Literal]
 
 ///|
 /// `inferenceType`
@@ -8592,7 +8340,7 @@ fn iscontradiction(x2979 : Thm) -> Bool {
 
 ///|
 /// `destUnit`
-fn destunit(x2980 : Thm) -> Elt6 raise {
+fn destunit(x2980 : Thm) -> Literal raise {
   match x2980 {
     Thm::Thm(cl, _) =>
       if Int::to_int64(cl.length()) == 1L {
@@ -8841,7 +8589,7 @@ fn equality(
 /// `inference`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Inference1 {
-  Axiom(Set6)
+  Axiom(@sorted_set.SortedSet[Literal])
   Assume(Atom)
   Subst(Subst, Thm)
   Resolve(Atom, Thm, Thm)
@@ -8859,10 +8607,6 @@ pub extend Inference1 with Debug::{to_repr}
 pub extend Inference1 with Compare::{compare, lt, le, ge, gt}
 ///|
 pub extend Inference1 with Hash::{hash, hash_combine}
-///|
-/// `proof`
-pub type Proof = @list.List[(Thm, Inference1)]
-
 ///|
 /// `parents`
 pub fn parents(x3012 : Inference1) -> @list.List[Thm] {
@@ -9918,10 +9662,6 @@ fn h_l(conv : (Term) -> (Term, Thm) raise, x3140 : Term) -> (Term, Thm) raise {
   let tm_2 = x3140
   tryconv((x3141 : Term) => thenconv(conv, f, x3141))(tm_2)
 }
-
-///|
-/// `literule`
-pub type Literule = (Literal) -> (Literal, Thm) raise
 
 ///|
 /// `allLiterule`
@@ -11289,8 +11029,8 @@ pub type FixedRelation = (Size) -> ((@list.List[Element]) -> Bool? raise)
 ///|
 /// `fixed`
 pub(all) struct Fixed {
-  functions : Map5[FixedFunction]
-  relations : Map5[FixedRelation]
+  functions : @sorted_map.SortedMap[NameArity, FixedFunction]
+  relations : @sorted_map.SortedMap[NameArity, FixedRelation]
 }
 
 ///|
@@ -11346,13 +11086,13 @@ fn step_143() -> Unit {
 }
 
 ///|
-let emptyfunctions_c : @lib.Cell[Map5[FixedFunction]] = @lib.Cell::new(
+let emptyfunctions_c : @lib.Cell[@sorted_map.SortedMap[NameArity, FixedFunction]] = @lib.Cell::new(
   "emptyFunctions",
 )
 
 ///|
 /// `emptyFunctions`
-fn emptyfunctions() -> Map5[FixedFunction] {
+fn emptyfunctions() -> @sorted_map.SortedMap[NameArity, FixedFunction] {
   emptyfunctions_c.get()
 }
 
@@ -11363,13 +11103,13 @@ fn step_144() -> Unit {
 }
 
 ///|
-let emptyrelations_c : @lib.Cell[Map5[FixedRelation]] = @lib.Cell::new(
+let emptyrelations_c : @lib.Cell[@sorted_map.SortedMap[NameArity, FixedRelation]] = @lib.Cell::new(
   "emptyRelations",
 )
 
 ///|
 /// `emptyRelations`
-fn emptyrelations() -> Map5[FixedRelation] {
+fn emptyrelations() -> @sorted_map.SortedMap[NameArity, FixedRelation] {
   emptyrelations_c.get()
 }
 
@@ -11630,8 +11370,8 @@ fn basicfixed() -> Fixed {
 /// `fixedMap`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) struct FixedMap {
-  functionmap : Map5[Name]
-  relationmap : Map5[Name]
+  functionmap : @sorted_map.SortedMap[NameArity, Name]
+  relationmap : @sorted_map.SortedMap[NameArity, Name]
 }
 
 ///|
@@ -14108,7 +13848,7 @@ fn listfixed() -> Fixed {
 /// `valuation`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Valuation {
-  Valuation(Map4[Element])
+  Valuation(@sorted_map.SortedMap[Name, Element])
 }
 
 ///|
@@ -14384,7 +14124,7 @@ fn updatetable(
 pub(all) struct Tables {
   domainsize : Int64
   rangesize : Int64
-  tablemap : Ref[Map5[Table]]
+  tablemap : Ref[@sorted_map.SortedMap[NameArity, Table]]
 }
 
 ///|
@@ -14471,8 +14211,8 @@ pub(all) struct Parameters {
 /// `model`
 pub(all) struct Model {
   sizem : Int64
-  fixedfunctions : Map5[(@list.List[Element]) -> Element? raise]
-  fixedrelations : Map5[(@list.List[Element]) -> Bool? raise]
+  fixedfunctions : @sorted_map.SortedMap[NameArity, (@list.List[Element]) -> Element? raise]
+  fixedrelations : @sorted_map.SortedMap[NameArity, (@list.List[Element]) -> Bool? raise]
   randomfunctions : Tables
   randomrelations : Tables
 }
@@ -15653,7 +15393,7 @@ pub extend Parameters1 with Hash::{hash, hash_combine}
 pub(all) enum Net[TA] {
   Result(@list.List[TA])
   Single(Qterm, Net[TA])
-  Multiple(Net[TA]?, Map5[Net[TA]])
+  Multiple(Net[TA]?, @sorted_map.SortedMap[NameArity, Net[TA]])
 }
 
 ///|
@@ -16685,10 +16425,6 @@ pub fn termtoatom(x4149 : Term) -> (Name, @list.List[Term]) raise {
 }
 
 ///|
-/// `parameters`
-pub type Parameters2 = Parameters1
-
-///|
 /// `atomNet`
 pub type AtomNet[TA] = TermNet[TA]
 
@@ -16786,10 +16522,6 @@ fn[TA] unify_v4(
   let atm = x4162
   unify_v3(net, atomtoterm(atm))
 }
-
-///|
-/// `parameters`
-pub type Parameters3 = Parameters2
 
 ///|
 /// `literalNet`
@@ -17160,7 +16892,7 @@ fn idsetintersect(
 #derive(Eq, Compare, Hash, Debug)
 pub(all) struct NonunitT[TA] {
   nextid : ClauseId
-  clauses : Map2[(@list.List[Literal], Clause, TA)]
+  clauses : @sorted_map.SortedMap[Int64, (@list.List[Literal], Clause, TA)]
   fstlits : LiteralNet[(ClauseId, ClauseLength)]
   sndlits : LiteralNet[(ClauseId, ClauseLength)]
 }
@@ -17885,7 +17617,7 @@ fn default_v1() -> Kbo {
 /// `weight`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Weight {
-  Weight(Map4[Int64], Int64)
+  Weight(@sorted_map.SortedMap[Name, Int64], Int64)
 }
 
 ///|
@@ -17905,11 +17637,11 @@ fn step_209() -> Unit {
 }
 
 ///|
-let weightempty_c : @lib.Cell[Map4[Int64]] = @lib.Cell::new("weightEmpty")
+let weightempty_c : @lib.Cell[@sorted_map.SortedMap[Name, Int64]] = @lib.Cell::new("weightEmpty")
 
 ///|
 /// `weightEmpty`
-fn weightempty() -> Map4[Int64] {
+fn weightempty() -> @sorted_map.SortedMap[Name, Int64] {
   weightempty_c.get()
 }
 
@@ -18307,17 +18039,13 @@ pub type ReductionOrder = (Term) -> ((Term) -> Int64? raise) raise
 pub type EquationId = Int64
 
 ///|
-/// `equation`
-pub type Equation1 = Equation
-
-///|
 /// `rewrite_t`
 pub(all) struct RewriteT {
   order : ReductionOrder
-  known : Map2[(Equation1, Orient?)]
+  known : @sorted_map.SortedMap[Int64, (Equation, Orient?)]
   redexes : TermNet[(EquationId, Orient)]
   subterms : TermNet[(EquationId, Bool, Path)]
-  waiting : Set1
+  waiting : @sorted_set.SortedSet[Int64]
 }
 
 ///|
@@ -18347,7 +18075,7 @@ fn updatewaiting(x4359 : Rewrite, x4360 : @sorted_set.SortedSet[Int64]) -> Rewri
 
 ///|
 /// `deleteWaiting`
-fn deletewaiting(x4361 : Rewrite) -> ((Elt) -> Rewrite raise) {
+fn deletewaiting(x4361 : Rewrite) -> ((Int64) -> Rewrite raise) {
   match x4361 {
     Rewrite::Rewrite({ waiting, .. }) as rw =>
       fn(x4362 : Int64) -> Rewrite {
@@ -18378,7 +18106,7 @@ fn newrewrite(
 /// `peek`
 fn peek_v11(
   x4366 : Rewrite,
-) -> ((Key) -> (Equation1, Orient?)? raise) {
+) -> ((Int64) -> (Equation, Orient?)? raise) {
   match x4366 {
     Rewrite::Rewrite({ known, .. }) =>
       fn(x4367 : Int64) -> (((Term, Term), Thm), Orient?)? {
@@ -18398,7 +18126,7 @@ pub fn size_v23(x4368 : Rewrite) -> Int64 {
 
 ///|
 /// `equations`
-pub fn equations(x4369 : Rewrite) -> @list.List[Equation1] raise {
+pub fn equations(x4369 : Rewrite) -> @list.List[Equation] raise {
   match x4369 {
     Rewrite::Rewrite({ known, .. }) =>
       smap_foldr(fn(
@@ -18591,7 +18319,7 @@ fn[TA, TB] addredexes(
 
 ///|
 /// `add`
-fn add_v29(x4406 : Rewrite) -> (((Key, Equation1)) -> Rewrite raise) {
+fn add_v29(x4406 : Rewrite) -> (((Int64, Equation)) -> Rewrite raise) {
   match x4406 {
     Rewrite::Rewrite({ known, .. }) as rw =>
       fn(x4407 : (Int64, ((Term, Term), Thm))) -> Rewrite raise {
@@ -18637,7 +18365,7 @@ fn uncurriedadd_v1(
 /// `addList`
 pub fn addlist_v1(
   x4410 : Rewrite,
-) -> ((@list.List[(Key, Equation1)]) -> Rewrite raise) {
+) -> ((@list.List[(Int64, Equation)]) -> Rewrite raise) {
   let rw = x4410
   (x4413 : @list.List[(Int64, ((Term, Term), Thm))]) => {
     foldl(
@@ -18819,7 +18547,7 @@ fn mkneqconv(
 ///|
 /// `neqConvs`
 pub(all) enum NeqConvs {
-  Neq_convs(Map8[Conv])
+  Neq_convs(@sorted_map.SortedMap[Literal, Conv])
 }
 
 ///|
@@ -19137,7 +18865,7 @@ fn rewriteidrule_p(
 /// `rewrIdConv`
 fn rewridconv(
   x4497 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((Term) -> (
+) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((Term) -> (
   Term,
   Thm,
 ) raise) raise) raise) {
@@ -19173,7 +18901,7 @@ pub fn rewrconv_v1(
 /// `rewriteIdConv`
 fn rewriteidconv(
   x4507 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((Term) -> (
+) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((Term) -> (
   Term,
   Thm,
 ) raise) raise) raise) {
@@ -19203,7 +18931,7 @@ pub fn rewriteconv(
 /// `rewriteIdLiteralsRule`
 fn rewriteidliteralsrule(
   x4514 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((
+) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((
   @sorted_set.SortedSet[Literal],
 ) -> ((Thm) -> Thm raise) raise) raise) raise) {
   match x4514 {
@@ -19250,7 +18978,7 @@ pub fn rewriteliteralsrule(
 /// `rewriteIdRule`
 fn rewriteidrule(
   x4526 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((Thm) -> Thm raise) raise) raise) {
+) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((Thm) -> Thm raise) raise) raise) {
   match x4526 {
     Rewrite::Rewrite({ known, redexes: redexes_1, .. }) =>
       fn(
@@ -19449,7 +19177,7 @@ fn reduce1(
     Rewrite,
     @sorted_set.SortedSet[Int64],
   ),
-) -> (@sorted_set.SortedSet[Key], @sorted_set.SortedSet[Key], @sorted_set.SortedSet[Key], Rewrite, @sorted_set.SortedSet[Key]) raise {
+) -> (@sorted_set.SortedSet[Int64], @sorted_set.SortedSet[Int64], @sorted_set.SortedSet[Int64], Rewrite, @sorted_set.SortedSet[Int64]) raise {
   let newx = x4566
   let id = x4567
   let (eqn0, ort0) = x4568
@@ -19681,7 +19409,7 @@ fn reduceacc(
   x4595 : @sorted_set.SortedSet[Int64],
   x4596 : Rewrite,
   x4597 : @sorted_set.SortedSet[Int64],
-) -> (Rewrite, @list.List[Key]) raise {
+) -> (Rewrite, @list.List[Int64]) raise {
   match (x4593, x4594, x4595, x4596, x4597) {
     (rpl, spl, todo, Rewrite::Rewrite({ known, waiting, .. }) as rw, changed) =>
       match pick_v9(known, todo) {
@@ -19726,7 +19454,7 @@ fn isreduced(x4601 : Rewrite) -> Bool {
 
 ///|
 /// `reduce'`
-fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Key]) raise {
+fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Int64]) raise {
   let rw = x4602
   if isreduced(rw) {
     (rw, @list.List([]))
@@ -19791,13 +19519,13 @@ fn step_212() -> Unit {
 }
 
 ///|
-let rewrite_c : @lib.Cell[(@list.List[Equation1]) -> ((Thm) -> Thm raise) raise] = @lib.Cell::new(
+let rewrite_c : @lib.Cell[(@list.List[Equation]) -> ((Thm) -> Thm raise) raise] = @lib.Cell::new(
   "rewrite",
 )
 
 ///|
 /// `rewrite`
-pub fn rewrite(x : @list.List[Equation1]) -> ((Thm) -> Thm raise) raise {
+pub fn rewrite(x : @list.List[Equation]) -> ((Thm) -> Thm raise) raise {
   rewrite_c.get()(x)
 }
 
@@ -20082,14 +19810,10 @@ pub(all) struct Parameters4 {
 }
 
 ///|
-/// `clauseId`
-pub type ClauseId1 = Int64
-
-///|
 /// `clauseInfo`
 pub(all) struct ClauseInfo {
   parameters : Parameters4
-  id : ClauseId1
+  id : ClauseId
   thm : Thm
 }
 
@@ -20143,7 +19867,7 @@ pub fn dest_v1(x4646 : Clause1) -> ClauseInfo {
 
 ///|
 /// `id`
-fn id(x4647 : Clause1) -> ClauseId1 {
+fn id(x4647 : Clause1) -> ClauseId {
   match x4647 {
     Clause1::Clause({ id: i, .. }) => i
   }
@@ -20337,7 +20061,7 @@ fn[TA] addlit_l(
 
 ///|
 /// `largestLiterals`
-fn largestliterals(x4679 : Clause1) -> @sorted_set.SortedSet[Elt6] raise {
+fn largestliterals(x4679 : Clause1) -> @sorted_set.SortedSet[Literal] raise {
   match x4679 {
     Clause1::Clause({ parameters, thm: thm_1, .. }) => {
       let litset = clause(thm_1)
@@ -20731,7 +20455,7 @@ pub(all) struct Parameters5 {
 /// `active_t`
 pub(all) struct ActiveT {
   parameters : Parameters5
-  clauses : Map2[Clause1]
+  clauses : @sorted_map.SortedMap[Int64, Clause1]
   units : Units
   rewrite : Rewrite
   subsume : Subsume[Clause1]
@@ -21406,7 +21130,7 @@ fn deduce(x4793 : Active, x4794 : Clause1) -> @list.List[Clause1] raise {
 
 ///|
 /// `clause_rewritables`
-fn clause_rewritables(x4798 : Active) -> @sorted_set.SortedSet[Key] raise {
+fn clause_rewritables(x4798 : Active) -> @sorted_set.SortedSet[Int64] raise {
   let active = x4798
   match active {
     Active::Active({ clauses: clauses_1, rewrite: rewrite_1, .. }) =>
@@ -21470,7 +21194,7 @@ fn[TA, TB, TC] unorderedredexresidues(
 fn rewrite_rewritables(
   x4807 : Active,
   x4808 : @list.List[Int64],
-) -> @sorted_set.SortedSet[ClauseId1] raise {
+) -> @sorted_set.SortedSet[ClauseId] raise {
   let active = x4807
   let rewr_ids = x4808
   match active {
@@ -21592,7 +21316,7 @@ fn[TA] choose_clause_rewritables(
 fn rewritables(
   x4822 : Active,
   x4823 : @list.List[Int64],
-) -> @sorted_set.SortedSet[Key] raise {
+) -> @sorted_set.SortedSet[Int64] raise {
   let active = x4822
   let ids = x4823
   if choose_clause_rewritables(active, ids) {
@@ -22056,10 +21780,6 @@ pub fn tostring_v16(x4872 : Waiting) -> String {
   let w = x4872
   "Waiting{" + (Int64::to_string(size_v26(w)) + "}")
 }
-
-///|
-/// `modelClause`
-pub type ModelClause = (Set2, Clause)
 
 ///|
 /// `mkModelClause`
