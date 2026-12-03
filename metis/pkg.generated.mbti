@@ -5,6 +5,7 @@ import {
   "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/preterm",
   "moonbitlang/core/debug",
+  "moonbitlang/core/immut/priority_queue",
   "moonbitlang/core/immut/sorted_map",
   "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
@@ -25,8 +26,6 @@ pub fn[TA] all_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
 pub fn allnullary(@sorted_set.SortedSet[(String, Int64)]) -> Bool raise
 
 pub fn[TA] app_v1((TA) -> Unit raise) -> (Set[TA]) -> Unit raise
-
-pub fn[TA, TB] app_v2((TA) -> TB raise) -> (Heap[TA]) -> Unit raise
 
 pub fn asm_metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
@@ -414,10 +413,6 @@ pub fn[TA, TB] tolist(Map[TA, TB]) -> @list.List[(TA, TB)] raise
 
 pub fn[TA] tolist_v1(Set[TA]) -> @list.List[TA] raise
 
-pub fn[TA] tolist_v5(Heap[TA]) -> @list.List[TA] raise
-
-pub fn[TA] top(Heap[TA]) -> TA raise
-
 pub fn topdownconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
 
 pub fn[TA, TB] tostring(Map[TA, TB]) -> String
@@ -437,8 +432,6 @@ pub fn tostring_v14(Clause1) -> String raise
 pub fn tostring_v15(Active) -> String
 
 pub fn tostring_v16(Waiting) -> String
-
-pub fn[TA] tostring_v2(Heap[TA]) -> String
 
 pub fn tostring_v3(String) -> String
 
@@ -469,10 +462,6 @@ pub fn weightzero() -> Weight
 // Errors
 pub(all) suberror Bug {
   Bug(String)
-}
-
-pub(all) suberror Empty {
-  Empty
 }
 
 pub(all) suberror Unify {
@@ -603,10 +592,6 @@ pub fn Formula::le(Self, Self) -> Bool
 pub fn Formula::lt(Self, Self) -> Bool
 pub fn Formula::not_equal(Self, Self) -> Bool
 pub fn Formula::to_repr(Self) -> @debug.Repr
-
-pub(all) enum Heap[TA] {
-  Heap((TA) -> ((TA) -> Int64 raise) raise, Int64, Node1[TA])
-}
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Inference1 {
@@ -796,22 +781,6 @@ pub fn[TA : Compare, TB : Compare] Node::le(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : Compare, TB : Compare] Node::lt(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : Eq, TB : Eq] Node::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
 pub fn[TA : @debug.Debug, TB : @debug.Debug] Node::to_repr(Self[TA, TB]) -> @debug.Repr
-
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum Node1[TA] {
-  Em
-  Tr(Int64, TA, Node1[TA], Node1[TA])
-}
-pub fn[TA : Compare] Node1::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] Node1::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Node1::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Node1::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] Node1::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] Node1::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] Node1::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Node1::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] Node1::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] Node1::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NonunitT[TA] {
@@ -1133,7 +1102,7 @@ pub(all) enum Waiting {
 
 pub(all) struct WaitingT {
   parameters : Parameters6
-  clauses : Heap[(Double, (Double, Clause1))]
+  clauses : @priority_queue.PriorityQueue[WeightedClause]
   models : @list.List[Model]
 }
 
@@ -1151,6 +1120,14 @@ pub fn Weight::le(Self, Self) -> Bool
 pub fn Weight::lt(Self, Self) -> Bool
 pub fn Weight::not_equal(Self, Self) -> Bool
 pub fn Weight::to_repr(Self) -> @debug.Repr
+
+pub(all) struct WeightedClause {
+  weight : Double
+  dist : Double
+  clause : Clause1
+}
+pub impl Compare for WeightedClause
+pub impl Eq for WeightedClause
 
 // Type aliases
 pub type Atom = (String, @list.List[Term])
