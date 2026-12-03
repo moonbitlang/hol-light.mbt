@@ -2,7 +2,7 @@
 
 ///|
 /// `triple_index`
-pub fn[TA : Compare + Hash] triple_index(x1 : @list.List[TA]) -> Int64 raise {
+pub fn[TA : Compare] triple_index(x1 : @list.List[TA]) -> Int64 raise {
   let l = x1
   match l {
     Empty => raise Failure("triple_index")

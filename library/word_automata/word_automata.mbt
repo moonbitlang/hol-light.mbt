@@ -311,9 +311,9 @@ pub fn reachable_state_tac(
 
 ///|
 fn[
-  TA : Compare + Hash,
+  TA : Compare,
   TB,
-  TC : Compare + Hash,
+  TC : Compare,
   TD,
   TE,
   TF,

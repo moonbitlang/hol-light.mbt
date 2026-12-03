@@ -1572,7 +1572,7 @@ fn unify_tms(
 
 ///|
 /// `unify_lit`
-pub fn[TA : Compare + Hash] unify_lit(
+pub fn[TA : Compare] unify_lit(
   x214 : @list.List[(Int64, @meson.FolTerm)],
   x215 : (TA, @list.List[@meson.FolTerm]),
   x216 : (TA, @list.List[@meson.FolTerm]),
@@ -1743,7 +1743,7 @@ fn eq_terms(
 
 ///|
 /// `eq_lit`
-pub fn[TA : Compare + Hash] eq_lit(
+pub fn[TA : Compare] eq_lit(
   x246 : @list.List[(Int64, @meson.FolTerm)],
   x247 : (TA, @list.List[@meson.FolTerm]),
   x248 : (TA, @list.List[@meson.FolTerm]),
@@ -2134,7 +2134,7 @@ fn eq_tm(
 
 ///|
 /// `eq_lit`
-fn[TA : Compare + Hash] eq_lit_v1(
+fn[TA : Compare] eq_lit_v1(
   x306 : (
     (FixedArray[@meson.FolTerm?], Ref[@list.List[Int64]]),
     @list.List[Int64],
@@ -6052,7 +6052,7 @@ fn[TA, TB] pick(
 
 ///|
 /// `nth_clause`
-fn[TA : Compare + Hash, TB, TC, TD] nth_clause(
+fn[TA : Compare, TB, TC, TD] nth_clause(
   x845 : TA,
   x846 : (((TA, TB), TC), TD),
 ) -> (((TA, TB), TC), TD)? {
@@ -6067,7 +6067,7 @@ fn[TA : Compare + Hash, TB, TC, TD] nth_clause(
 
 ///|
 /// `nth_matrix`
-fn[TA : Compare + Hash, TB] nth_matrix(
+fn[TA : Compare, TB] nth_matrix(
   x847 : TA,
   x848 : Litmat[(TA, TB)],
 ) -> ((TA, TB), Matrix[(TA, TB)])? {

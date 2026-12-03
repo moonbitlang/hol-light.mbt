@@ -31,6 +31,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_trait_bound"
-
 formatter(ignore: [ "poly_ext.mbt" ])

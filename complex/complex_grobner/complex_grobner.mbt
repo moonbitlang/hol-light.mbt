@@ -100,7 +100,7 @@ pub extend History with Compare::{compare, lt, le, ge, gt}
 pub extend History with Hash::{hash, hash_combine}
 ///|
 /// `grob_var`
-pub fn[TA : Compare + Hash] grob_var(x21 : @list.List[TA], x22 : TA) -> @list.List[(@num.Num, @list.List[Int64])] raise {
+pub fn[TA : Compare] grob_var(x21 : @list.List[TA], x22 : TA) -> @list.List[(@num.Num, @list.List[Int64])] raise {
   let vars = x21
   let tm = x22
   let res = @lib.map(fn(x23 : TA) -> Int64 {
@@ -199,7 +199,7 @@ pub fn morder_lt(x : @list.List[Int64]) -> ((@list.List[Int64]) -> Bool raise) r
 }
 
 ///|
-fn[TA : Compare + Hash] lexorder_l(x28 : @list.List[TA], x29 : @list.List[TA]) -> Bool raise {
+fn[TA : Compare] lexorder_l(x28 : @list.List[TA], x29 : @list.List[TA]) -> Bool raise {
   let l1 = x28
   let l2 = x29
   match (l1, l2) {
@@ -357,7 +357,7 @@ pub fn mdiv(x71 : (@num.Num, @list.List[Int64]), x72 : (@num.Num, @list.List[Int
 
 ///|
 /// `mlcm`
-pub fn[TA : Compare + Hash, TB, TC] mlcm(x76 : (TB, @list.List[TA]), x77 : (TC, @list.List[TA])) -> ((@num.Num, @list.List[TA])) raise {
+pub fn[TA : Compare, TB, TC] mlcm(x76 : (TB, @list.List[TA]), x77 : (TC, @list.List[TA])) -> ((@num.Num, @list.List[TA])) raise {
   let (_, m1) = x76
   let (_, m2) = x77
   let t83 = @lib.map2(fn(x80 : TA, x81 : TA) -> TA raise {
@@ -486,7 +486,7 @@ pub fn[TA, TB, TC, TD] forder(x109 : ((TA, @list.List[Int64]), TB), x110 : ((TC,
 
 ///|
 /// `poly_lt`
-pub fn[TA : Compare + Hash] poly_lt(x111 : @list.List[(@num.Num, TA)], x112 : @list.List[(@num.Num, TA)]) -> Bool raise {
+pub fn[TA : Compare] poly_lt(x111 : @list.List[(@num.Num, TA)], x112 : @list.List[(@num.Num, TA)]) -> Bool raise {
   let p = x111
   let q = x112
   match (p, q) {
@@ -498,7 +498,7 @@ pub fn[TA : Compare + Hash] poly_lt(x111 : @list.List[(@num.Num, TA)], x112 : @l
 
 ///|
 /// `align`
-pub fn[TA : Compare + Hash, TB] align(x113 : (@list.List[(@num.Num, TA)], TB), x114 : (@list.List[(@num.Num, TA)], TB)) -> (((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TA)], TB))) raise {
+pub fn[TA : Compare, TB] align(x113 : (@list.List[(@num.Num, TA)], TB), x114 : (@list.List[(@num.Num, TA)], TB)) -> (((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TA)], TB))) raise {
   let ((p, hp), (q, hq)) = (x113, x114)
   if poly_lt(p, q) {
     ((p, hp), (q, hq))
@@ -509,7 +509,7 @@ pub fn[TA : Compare + Hash, TB] align(x113 : (@list.List[(@num.Num, TA)], TB), x
 
 ///|
 /// `poly_eq`
-pub fn[TA : Compare + Hash] poly_eq(x115 : @list.List[(@num.Num, TA)], x116 : @list.List[(@num.Num, TA)]) -> Bool {
+pub fn[TA : Compare] poly_eq(x115 : @list.List[(@num.Num, TA)], x116 : @list.List[(@num.Num, TA)]) -> Bool {
   let p1 = x115
   let p2 = x116
   @lib.forall2(fn(x117 : (@num.Num, TA), x118 : (@num.Num, TA)) -> Bool {
@@ -521,7 +521,7 @@ pub fn[TA : Compare + Hash] poly_eq(x115 : @list.List[(@num.Num, TA)], x116 : @l
 
 ///|
 /// `memx`
-pub fn[TA : Compare + Hash, TB, TC : Compare + Hash, TD, TE, TF] memx(x119 : ((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TC)], TD)), x120 : @list.List[((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))]) -> Bool {
+pub fn[TA : Compare, TB, TC : Compare, TD, TE, TF] memx(x119 : ((@list.List[(@num.Num, TA)], TB), (@list.List[(@num.Num, TC)], TD)), x120 : @list.List[((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))]) -> Bool {
   let ((p1, _), (p2, _)) = x119
   let ppairs = x120
   !@lib.exists(fn(x121 : ((@list.List[(@num.Num, TA)], TE), (@list.List[(@num.Num, TC)], TF))) -> Bool {

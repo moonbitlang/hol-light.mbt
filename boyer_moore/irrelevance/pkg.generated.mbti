@@ -7,7 +7,7 @@ import {
 }
 
 // Values
-pub fn[TA : Compare + Hash] build_disj((@list.List[(@kernel.Term, TA)], @list.List[(@kernel.Term, TA)]), @kernel.Thm) -> @kernel.Thm raise
+pub fn[TA : Compare] build_disj((@list.List[(@kernel.Term, TA)], @list.List[(@kernel.Term, TA)]), @kernel.Thm) -> @kernel.Thm raise
 
 pub fn contains_recursive_fun(@list.List[@kernel.Term]) -> Bool raise
 
@@ -29,9 +29,9 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn[TA, TB : Compare + Hash] merge_numbered_lists(@list.List[(TA, TB)], @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB : Compare] merge_numbered_lists(@list.List[(TA, TB)], @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
 
-pub fn[TA : Compare + Hash] partition_literals(@list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise
+pub fn[TA : Compare] partition_literals(@list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise
 
 // Errors
 

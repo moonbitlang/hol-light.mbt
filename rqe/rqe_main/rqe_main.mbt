@@ -29,13 +29,13 @@ pub fn[TA, TB] trapout(x1 : (TB) -> ((TA) -> @kernel.Thm raise) raise, x2 : TB, 
 
 ///|
 /// `get_repeats`
-pub fn[TA : Compare + Hash] get_repeats(x9 : @list.List[TA]) -> @list.List[Int64] raise {
+pub fn[TA : Compare] get_repeats(x9 : @list.List[TA]) -> @list.List[Int64] raise {
   let l = x9
   get_repeats_l(l, @list.List([]), 0L)
 }
 
 ///|
-fn[TB : Compare + Hash] get_repeats_l(x10 : @list.List[TB], x11 : @list.List[TB], x12 : Int64) -> @list.List[Int64] raise {
+fn[TB : Compare] get_repeats_l(x10 : @list.List[TB], x11 : @list.List[TB], x12 : Int64) -> @list.List[Int64] raise {
   let l_1 = x10
   let seen = x11
   let ind = x12

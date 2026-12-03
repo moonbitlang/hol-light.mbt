@@ -52,7 +52,7 @@ pub fn imp_elim(x : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `partition_literals`
-pub fn[TA : Compare + Hash] partition_literals(x3 : @list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise {
+pub fn[TA : Compare] partition_literals(x3 : @list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise {
   let tmnl = x3
   @lib.map(@support.sort_on_snd, repeated_merge_l(@lib.map(fn(x14 : (@kernel.Term, TA)) -> @list.List[(@kernel.Term, TA)] {
     let tmn = x14
@@ -164,7 +164,7 @@ pub fn is_singleton_rec_app(x22 : @list.List[@kernel.Term]) -> Bool raise {
 
 ///|
 /// `merge_numbered_lists`
-pub fn[TA, TB : Compare + Hash] merge_numbered_lists(x25 : @list.List[(TA, TB)], x26 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
+pub fn[TA, TB : Compare] merge_numbered_lists(x25 : @list.List[(TA, TB)], x26 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
   let xnl1 = x25
   let xnl2 = x26
   if @list.List::is_empty(xnl1) {
@@ -239,7 +239,7 @@ pub fn disj_disch(x32 : @kernel.Term, x33 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `BUILD_DISJ`
-pub fn[TA : Compare + Hash] build_disj(x35 : (@list.List[(@kernel.Term, TA)], @list.List[(@kernel.Term, TA)]), x36 : @kernel.Thm) -> @kernel.Thm raise {
+pub fn[TA : Compare] build_disj(x35 : (@list.List[(@kernel.Term, TA)], @list.List[(@kernel.Term, TA)]), x36 : @kernel.Thm) -> @kernel.Thm raise {
   let (outs, ins) = x35
   let inth = x36
   try {
@@ -267,7 +267,7 @@ pub fn[TA : Compare + Hash] build_disj(x35 : (@list.List[(@kernel.Term, TA)], @l
 }
 
 ///|
-fn[TB : Compare + Hash] rebuild_l(x37 : @list.List[(@kernel.Term, TB)], x38 : @list.List[(@kernel.Term, TB)], x39 : @kernel.Thm) -> @kernel.Thm raise {
+fn[TB : Compare] rebuild_l(x37 : @list.List[(@kernel.Term, TB)], x38 : @list.List[(@kernel.Term, TB)], x39 : @kernel.Thm) -> @kernel.Thm raise {
   let rev_outs = x37
   let rev_ins = x38
   let th = x39

@@ -23,14 +23,14 @@ pub extend SearchOptions with Compare::{compare, lt, le, ge, gt}
 pub extend SearchOptions with Hash::{hash, hash_combine}
 ///|
 /// `find_max`
-pub fn[TA : Compare + Hash] find_max(x1 : @list.List[TA]) -> ((TA, Int64)) raise {
+pub fn[TA : Compare] find_max(x1 : @list.List[TA]) -> ((TA, Int64)) raise {
   let s = x1
   let t6 = @lib.tl(s)
   find_l(@lib.hd(s), 0L, 1L, t6)
 }
 
 ///|
-fn[TB : Compare + Hash] find_l(x2 : TB, x3 : Int64, x4 : Int64, x5 : @list.List[TB]) -> ((TB, Int64)) raise {
+fn[TB : Compare] find_l(x2 : TB, x3 : Int64, x4 : Int64, x5 : @list.List[TB]) -> ((TB, Int64)) raise {
   let m = x2
   let mi = x3
   let i = x4

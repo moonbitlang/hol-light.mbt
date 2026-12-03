@@ -47,7 +47,7 @@ pub fn parse_expression(@list.List[String]) -> (@kernel.Term, @list.List[String]
 
 pub fn parse_general_infix(String) -> (((@list.List[String]) -> (@kernel.Term, @list.List[String]) raise) -> ((@list.List[String]) -> (@kernel.Term, @list.List[String]) raise) raise) raise
 
-pub fn[TA, TB : Compare + Hash, TC] parse_ginfix(TB, ((TC) -> TA raise) -> ((TC) -> ((TC) -> TA raise) raise) raise, (TC) -> TA raise, (@list.List[TB]) -> (TC, @list.List[TB]) raise, @list.List[TB]) -> (TA, @list.List[TB]) raise
+pub fn[TA, TB : Compare, TC] parse_ginfix(TB, ((TC) -> TA raise) -> ((TC) -> ((TC) -> TA raise) raise) raise, (TC) -> TA raise, (@list.List[TB]) -> (TC, @list.List[TB]) raise, @list.List[TB]) -> (TA, @list.List[TB]) raise
 
 pub fn parse_neg(@list.List[String]) -> (@kernel.Term, @list.List[String]) raise
 

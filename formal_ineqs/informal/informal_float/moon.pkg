@@ -9,6 +9,4 @@ import {
   "moonbitlang/core/double",
 }
 
-warnings = "-unused_trait_bound"
-
 formatter(ignore: [ "informal_float.mbt" ])

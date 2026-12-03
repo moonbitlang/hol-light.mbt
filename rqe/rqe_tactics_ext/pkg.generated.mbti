@@ -10,7 +10,7 @@ import {
 // Values
 pub fn auto_theta(@kernel.HolType, @kernel.HolType) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise
 
-pub fn[TA : Compare + Hash] auto_theta_list(@list.List[(TA, @kernel.HolType)], @list.List[(TA, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise
+pub fn[TA : Compare] auto_theta_list(@list.List[(TA, @kernel.HolType)], @list.List[(TA, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise
 
 pub fn auto_type(@kernel.Term, @kernel.Term) -> @kernel.Term raise
 

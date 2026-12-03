@@ -298,7 +298,7 @@ pub fn sign_float(x34 : Bool, x35 : @informal_nat.Nat, x36 : Int64) -> Bool {
 
 ///|
 /// `eq_float`
-pub fn[TA : Compare + Hash, TB : Compare + Hash] eq_float(x37 : (TA, @informal_nat.Nat, TB), x38 : (TA, @informal_nat.Nat, TB)) -> Bool raise {
+pub fn[TA : Compare, TB : Compare] eq_float(x37 : (TA, @informal_nat.Nat, TB), x38 : (TA, @informal_nat.Nat, TB)) -> Bool raise {
   let (s1, n1, e1) = x37
   let (s2, n2, e2) = x38
   ((s1 == s2) && (@informal_nat.eq_nat(n1)(n2) && (e1 == e2)))

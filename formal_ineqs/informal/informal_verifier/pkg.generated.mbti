@@ -36,7 +36,7 @@ pub fn m_verify_raw((Int64, Int64), Int64, Int64, Int64, @list.List[Verification
 
 pub fn m_verify_raw0(Int64, Int64, Int64, @list.List[VerificationFuns], @certificate.ResultTree, @list.List[(Bool, @bigint.BigInt, Int64)], @list.List[(Bool, @bigint.BigInt, Int64)]) -> (@certificate.PResultTree, @list.List[Int64]) raise
 
-pub fn[TA : Compare + Hash] merge_indices(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+pub fn[TA : Compare] merge_indices(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 
 pub fn mk_verification_functions_poly(Int64, @kernel.Term, @list.List[@kernel.Thm], @list.List[@list.List[@kernel.Thm]]) -> VerificationFuns raise
 

@@ -12,7 +12,7 @@ pub fn[TA] add_to_list(@ref.Ref[@list.List[TA]], @list.List[TA]) -> Unit
 
 pub fn[TA, TB] allcombs((TB) -> ((TB) -> TA raise) raise, @list.List[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB : Compare + Hash] assoc_list(@list.List[TB], @list.List[(TB, TA)]) -> @list.List[TA] raise
+pub fn[TA, TB : Compare] assoc_list(@list.List[TB], @list.List[(TB, TA)]) -> @list.List[TA] raise
 
 pub fn[TA] bindex((TA) -> Bool raise, @list.List[TA]) -> Int64 raise
 

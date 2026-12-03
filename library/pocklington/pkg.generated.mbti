@@ -230,7 +230,7 @@ pub fn load() -> Unit
 
 pub fn log2(@num.Num) -> @num.Num raise
 
-pub fn[TA : Compare + Hash] lookup_under_num(@num.Num, @list.List[(@num.Num, TA)]) -> TA raise
+pub fn[TA : Compare] lookup_under_num(@num.Num, @list.List[(@num.Num, TA)]) -> TA raise
 
 pub fn lucas() -> @kernel.Thm
 

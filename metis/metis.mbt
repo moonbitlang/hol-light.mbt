@@ -3560,7 +3560,7 @@ fn compare_v10(x : Name) -> ((Name) -> Int64 raise) raise {
 
 ///|
 /// `equal`
-fn[TA : Compare + Hash] equal_v6(
+fn[TA : Compare] equal_v6(
   x939 : TA,
   x940 : TA,
 ) -> Bool {
@@ -3767,8 +3767,8 @@ fn compare_v15(
 ///|
 /// `equal`
 pub fn[
-  TA : Compare + Hash,
-  TB : Compare + Hash,
+  TA : Compare,
+  TB : Compare,
 ] equal_v10(
   x1190 : (TA, TB),
   x1191 : (TA, TB),
@@ -5434,7 +5434,7 @@ fn mkbinop_v1(x1754 : String, x1755 : (Term, Term)) -> Atom {
 
 ///|
 /// `destBinop`
-fn[TA, TB : Compare + Hash] destbinop_v1(
+fn[TA, TB : Compare] destbinop_v1(
   x1756 : TB,
   x1757 : (TB, @list.List[TA]),
 ) -> (TA, TA) raise {
@@ -5452,7 +5452,7 @@ fn[TA, TB : Compare + Hash] destbinop_v1(
 
 ///|
 /// `isBinop`
-fn[TA : Compare + Hash, TB] isbinop_v1(
+fn[TA : Compare, TB] isbinop_v1(
   x1758 : TA,
 ) -> (((TA, @list.List[TB])) -> Bool raise) {
   let p = x1758
@@ -5660,7 +5660,7 @@ fn subst_v1(
 
 ///|
 /// `matchAtoms`
-fn[TA : Compare + Hash] matchatoms(
+fn[TA : Compare] matchatoms(
   x1790 : Subst,
   x1791 : (TA, @list.List[Term]),
   x1792 : (TA, @list.List[Term]),
@@ -5686,7 +5686,7 @@ fn[TA : Compare + Hash] matchatoms(
 
 ///|
 /// `unify`
-fn[TA : Compare + Hash] unify_v1(
+fn[TA : Compare] unify_v1(
   x1795 : Subst,
   x1796 : (TA, @list.List[Term]),
   x1797 : (TA, @list.List[Term]),
@@ -7500,7 +7500,7 @@ fn symbols_v3(
 
 ///|
 /// `equal`
-fn[TA : Compare + Hash] equal_v25(
+fn[TA : Compare] equal_v25(
   x2459 : (TA, (String, @list.List[Term])),
   x2460 : (TA, (String, @list.List[Term])),
 ) -> Bool raise {
@@ -8620,7 +8620,7 @@ fn reconstructequality(
 }
 
 ///|
-fn[TA : Compare + Hash] recon_l(
+fn[TA : Compare] recon_l(
   sync : (
     Term,
     Term,
@@ -9216,7 +9216,7 @@ fn tryconv(
 
 ///|
 /// `changedConv`
-pub fn[TA : Compare + Hash, TB] changedconv(
+pub fn[TA : Compare, TB] changedconv(
   x3088 : (TA) -> (TA, TB) raise,
   x3089 : TA,
 ) -> (TA, TB) raise {
@@ -9579,7 +9579,7 @@ fn tryliterule(
 
 ///|
 /// `changedLiterule`
-pub fn[TA : Compare + Hash, TB] changedliterule(
+pub fn[TA : Compare, TB] changedliterule(
   x3153 : (TA) -> (TA, TB) raise,
   x3154 : TA,
 ) -> (TA, TB) raise {
@@ -10375,7 +10375,7 @@ fn updateapart(
 
 ///|
 /// `addFactorEdge`
-fn[TA : Compare + Hash] addfactoredge(
+fn[TA : Compare] addfactoredge(
   x3278 : (TA, (String, @list.List[Term])),
   x3279 : ((TA, (String, @list.List[Term])), @list.List[(Subst, Edge)]),
 ) -> @list.List[(Subst, Edge)] raise {
@@ -11153,7 +11153,7 @@ fn[TA, TB] hastypefn(_ : TB, x3363 : @list.List[TA]) -> TA? raise {
 
 ///|
 /// `eqRel`
-fn[TA, TB : Compare + Hash] eqrel(
+fn[TA, TB : Compare] eqrel(
   _ : TA,
   x3365 : @list.List[TB],
 ) -> Bool? raise {
@@ -11862,7 +11862,7 @@ fn[TA] evenrel(_ : TA, x3425 : Int64) -> Bool? raise {
 
 ///|
 /// `geRel`
-fn[TA, TB : Compare + Hash] gerel(
+fn[TA, TB : Compare] gerel(
   _ : TA,
   x3427 : TB,
   x3428 : TB,
@@ -11874,7 +11874,7 @@ fn[TA, TB : Compare + Hash] gerel(
 
 ///|
 /// `gtRel`
-fn[TA, TB : Compare + Hash] gtrel(
+fn[TA, TB : Compare] gtrel(
   _ : TA,
   x3430 : TB,
   x3431 : TB,
@@ -11893,7 +11893,7 @@ fn[TA] iszerorel(_ : TA, x3433 : Int64) -> Bool? {
 
 ///|
 /// `leRel`
-fn[TA, TB : Compare + Hash] lerel(
+fn[TA, TB : Compare] lerel(
   _ : TA,
   x3435 : TB,
   x3436 : TB,
@@ -11905,7 +11905,7 @@ fn[TA, TB : Compare + Hash] lerel(
 
 ///|
 /// `ltRel`
-fn[TA, TB : Compare + Hash] ltrel(
+fn[TA, TB : Compare] ltrel(
   _ : TA,
   x3438 : TB,
   x3439 : TB,
@@ -17967,7 +17967,7 @@ pub fn equations(x4369 : Rewrite) -> @list.List[Equation] raise {
 
 ///|
 /// `termReducible`
-fn[TA : Compare + Hash] termreducible(
+fn[TA : Compare] termreducible(
   x4371 : (Term) -> ((Term) -> Int64? raise) raise,
   x4372 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4373 : TA,
@@ -18043,7 +18043,7 @@ fn[TA] subtermred_l(
 
 ///|
 /// `literalReducible`
-fn[TA : Compare + Hash] literalreducible(
+fn[TA : Compare] literalreducible(
   x4384 : (Term) -> ((Term) -> Int64? raise) raise,
   x4385 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4386 : TA,
@@ -18059,7 +18059,7 @@ fn[TA : Compare + Hash] literalreducible(
 
 ///|
 /// `literalsReducible`
-fn[TA : Compare + Hash] literalsreducible(
+fn[TA : Compare] literalsreducible(
   x4389 : (Term) -> ((Term) -> Int64? raise) raise,
   x4390 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4391 : TA,
@@ -18076,7 +18076,7 @@ fn[TA : Compare + Hash] literalsreducible(
 
 ///|
 /// `thmReducible`
-pub fn[TA : Compare + Hash] thmreducible(
+pub fn[TA : Compare] thmreducible(
   x4394 : (Term) -> ((Term) -> Int64? raise) raise,
   x4395 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
   x4396 : TA,
@@ -18908,7 +18908,7 @@ fn[TA] redexresidues(
 
 ///|
 /// `findReducibles`
-fn[TA : Compare + Hash, TB, TC] findreducibles(
+fn[TA : Compare, TB, TC] findreducibles(
   x4548 : (Term) -> ((Term) -> Int64? raise) raise,
   x4549 : @sorted_map.SortedMap[TA, (((Term, Term), TB), TC)],
   x4550 : TermNet[(TA, Bool, @list.List[Int64])],
@@ -19078,7 +19078,7 @@ fn reduce1(
 
 ///|
 /// `pick`
-fn[TA : Compare + Hash, TB, TC] pick_v9(
+fn[TA : Compare, TB, TC] pick_v9(
   x4571 : @sorted_map.SortedMap[TA, (TB, TC?)],
   x4572 : @sorted_set.SortedSet[TA],
 ) -> (TA, (TB, TC?))? raise {
@@ -19110,7 +19110,7 @@ fn[TA : Compare + Hash, TB, TC] pick_v9(
 
 ///|
 /// `cleanRedexes`
-fn[TA : Compare + Hash, TB] cleanredexes(
+fn[TA : Compare, TB] cleanredexes(
   x4575 : @sorted_map.SortedMap[TA, (((Term, Term), TB), Orient?)],
   x4576 : TermNet[(TA, Orient)],
   x4577 : @sorted_set.SortedSet[TA],
@@ -19139,7 +19139,7 @@ fn[TA : Compare + Hash, TB] cleanredexes(
 }
 
 ///|
-fn[TA : Compare + Hash, TC] filt_l_1(
+fn[TA : Compare, TC] filt_l_1(
   rpl : @sorted_set.SortedSet[TA],
   x4578 : TA,
   x4579 : TC,
@@ -19150,7 +19150,7 @@ fn[TA : Compare + Hash, TC] filt_l_1(
 
 ///|
 /// `cleanSubterms`
-fn[TA : Compare + Hash, TB] cleansubterms(
+fn[TA : Compare, TB] cleansubterms(
   x4582 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), TB)],
   x4583 : TermNet[(TA, Bool, @list.List[Int64])],
   x4584 : @sorted_set.SortedSet[TA],
@@ -19187,7 +19187,7 @@ fn[TA : Compare + Hash, TB] cleansubterms(
 }
 
 ///|
-fn[TA : Compare + Hash, TC, TD] filt_l_2(
+fn[TA : Compare, TC, TD] filt_l_2(
   spl : @sorted_set.SortedSet[TA],
   x4585 : TA,
   x4586 : TC,
@@ -20970,7 +20970,7 @@ fn clause_rewritables(x4798 : Active) -> @sorted_set.SortedSet[Int64] raise {
 }
 
 ///|
-fn[TA : Compare + Hash] rewr_l(
+fn[TA : Compare] rewr_l(
   rewrite_1 : Rewrite,
   x4799 : TA,
   x4800 : Clause1,

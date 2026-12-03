@@ -194,7 +194,7 @@ pub fn is_compl(x37 : Int64, x38 : Int64) -> Bool raise {
 
 ///|
 /// `isSameClause`
-pub fn[TA : Compare + Hash] issameclause(x39 : TA, x40 : TA) -> Bool {
+pub fn[TA : Compare] issameclause(x39 : TA, x40 : TA) -> Bool {
   let (il, sl) = (x39, x40)
   (Int::to_int64(@lib.compare(il, sl)) == 0L)
 }

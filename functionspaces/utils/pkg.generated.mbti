@@ -17,7 +17,7 @@ pub fn eq_not() -> @kernel.Thm
 
 pub fn eq_to_imp() -> @kernel.Thm
 
-pub fn[TA : Compare + Hash] fixpoint((TA) -> TA raise, TA) -> TA raise
+pub fn[TA : Compare] fixpoint((TA) -> TA raise, TA) -> TA raise
 
 pub fn gconv_tac((@kernel.Term) -> @kernel.Thm raise) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
@@ -53,7 +53,7 @@ pub fn mp_rewrite_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel
 
 pub fn pure_mp_rewr_tac(@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
-pub fn[TA : Compare + Hash] simp_horn_conv(@list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise
+pub fn[TA : Compare] simp_horn_conv(@list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise
 
 pub fn simp_horn_conv_v1(@kernel.Term) -> @kernel.Thm raise
 

@@ -949,7 +949,7 @@ pub fn exists_multiple_thm() -> @kernel.Thm {
 
 ///|
 /// `earlier`
-pub fn[TA : Compare + Hash] earlier(x282 : @list.List[TA], x283 : TA, x284 : TA) -> Bool raise {
+pub fn[TA : Compare] earlier(x282 : @list.List[TA], x283 : TA, x284 : TA) -> Bool raise {
   let vars = x282
   let x = x283
   let y = x284

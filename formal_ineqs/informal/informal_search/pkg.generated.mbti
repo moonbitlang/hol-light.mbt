@@ -18,7 +18,7 @@ pub fn construct_certificate0(SearchOptions) -> (@informal_taylor.MCellDomain) -
 
 pub fn[TA] error(String, @informal_taylor.MCellDomain, @list.List[FunctionInfo]) -> TA raise
 
-pub fn[TA : Compare + Hash] find_max(@list.List[TA]) -> (TA, Int64) raise
+pub fn[TA : Compare] find_max(@list.List[TA]) -> (TA, Int64) raise
 
 pub fn init_vol(@informal_taylor.MCellDomain) -> Unit raise
 

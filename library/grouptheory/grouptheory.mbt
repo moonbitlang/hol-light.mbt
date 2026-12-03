@@ -5606,7 +5606,7 @@ pub fn group_rule(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-fn[TA : Compare + Hash] find_rot_l(
+fn[TA : Compare] find_rot_l(
   x432 : @list.List[TA],
   x433 : @list.List[TA],
 ) -> Int64 raise {

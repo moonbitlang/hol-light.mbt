@@ -25763,7 +25763,7 @@ pub fn multifactor(x : @num.Num) -> @list.List[@num.Num] raise {
 }
 
 ///|
-fn[TA : Compare + Hash] multilist_l(
+fn[TA : Compare] multilist_l(
   x2707 : @list.List[(TA, @num.Num)],
 ) -> @list.List[TA] raise {
   let l = x2707
@@ -26020,7 +26020,7 @@ pub fn prime_theorem_cache() -> Ref[@list.List[(@num.Num, @kernel.Thm)]] {
 
 ///|
 /// `lookup_under_num`
-pub fn[TA : Compare + Hash] lookup_under_num(
+pub fn[TA : Compare] lookup_under_num(
   x2739 : @num.Num,
   x2740 : @list.List[(@num.Num, TA)],
 ) -> TA raise {

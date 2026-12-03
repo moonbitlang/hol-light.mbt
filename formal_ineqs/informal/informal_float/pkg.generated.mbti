@@ -22,7 +22,7 @@ pub fn div_float_hi(Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt,
 
 pub fn div_float_lo(Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
-pub fn[TA : Compare + Hash, TB : Compare + Hash] eq_float((TA, @bigint.BigInt, TB), (TA, @bigint.BigInt, TB)) -> Bool raise
+pub fn[TA : Compare, TB : Compare] eq_float((TA, @bigint.BigInt, TB), (TA, @bigint.BigInt, TB)) -> Bool raise
 
 pub fn float0() -> (Bool, @bigint.BigInt, Int64)
 

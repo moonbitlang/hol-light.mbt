@@ -11,9 +11,9 @@ import {
 }
 
 // Values
-pub fn[TA : Compare + Hash] allpermutations(@list.List[TA]) -> @list.List[@list.List[TA]] raise
+pub fn[TA : Compare] allpermutations(@list.List[TA]) -> @list.List[@list.List[TA]] raise
 
-pub fn[TA : Compare + Hash] allvarorders(@list.List[TA]) -> @list.List[(TA) -> Int64 raise] raise
+pub fn[TA : Compare] allvarorders(@list.List[TA]) -> @list.List[(TA) -> Int64 raise] raise
 
 pub fn blocks(@list.List[Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]) -> @list.List[((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])] raise
 
@@ -53,9 +53,9 @@ pub fn degree(@kernel.Term, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num])
 
 pub fn[TA, TB : Compare + Hash] deration(@list.List[(@num.Num, (TA, @lib.Func[TB, @num.Num]))]) -> (@num.Num, @list.List[(@num.Num, (TA, @lib.Func[TB, @num.Num]))]) raise
 
-pub fn[TA : Compare + Hash, TB : Compare + Hash] dest_monomial(@lib.Func[TA, TB]) -> @list.List[(TA, TB)]
+pub fn[TA : Compare, TB : Compare] dest_monomial(@lib.Func[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA : Compare + Hash] dest_poly(@lib.Func[@lib.Func[@kernel.Term, Int64], TA]) -> @list.List[(TA, @list.List[(@kernel.Term, Int64)])] raise
+pub fn[TA : Compare] dest_poly(@lib.Func[@lib.Func[@kernel.Term, Int64], TA]) -> @list.List[(TA, @list.List[(@kernel.Term, Int64)])] raise
 
 pub fn diag(((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])) -> @list.List[(@num.Num, (Int64, @lib.Func[Int64, @num.Num]))] raise
 
@@ -77,9 +77,9 @@ pub fn[TA, TB] epoly_cmul(@num.Num, @lib.Func[TA, @lib.Func[TB, @num.Num]]) -> @
 
 pub fn[TA : Compare + Hash] epoly_of_poly(@lib.Func[TA, @num.Num]) -> @lib.Func[TA, @lib.Func[(Int64, Int64, Int64), @num.Num]]
 
-pub fn[TA : Compare + Hash] epoly_pmul(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]] raise
+pub fn[TA : Compare] epoly_pmul(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]] raise
 
-pub fn[TA : Compare + Hash] equation_add(@lib.Func[TA, @num.Num], @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
+pub fn[TA : Compare] equation_add(@lib.Func[TA, @num.Num], @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
 
 pub fn[TA] equation_cmul(@num.Num, @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
 
@@ -87,9 +87,9 @@ pub fn[TA : Compare + Hash] equation_eval(@lib.Func[TA, @num.Num], @lib.Func[TA,
 
 pub fn eval(@lib.Func[@kernel.Term, @num.Num], @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> @num.Num raise
 
-pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_monomial(@lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise
+pub fn[TA : Compare, TB : Compare] humanorder_monomial(@lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise
 
-pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_varpow((TA, TB), (TA, TB)) -> Bool
+pub fn[TA : Compare, TB : Compare] humanorder_varpow((TA, TB), (TA, TB)) -> Bool
 
 pub fn in_convex_hull(@list.List[@list.List[Int64]], @list.List[Int64]) -> Bool raise
 
@@ -151,7 +151,7 @@ pub fn monomial_pow(@lib.Func[@kernel.Term, Int64], Int64) -> @lib.Func[@kernel.
 
 pub fn monomial_var(@kernel.Term) -> @lib.Func[@kernel.Term, Int64]
 
-pub fn[TA : Compare + Hash, TB : Compare + Hash] monomial_variables(@lib.Func[TA, TB]) -> @list.List[TA]
+pub fn[TA : Compare, TB] monomial_variables(@lib.Func[TA, TB]) -> @list.List[TA]
 
 pub fn multidegree(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> Int64
 

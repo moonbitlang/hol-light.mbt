@@ -61,7 +61,7 @@ pub fn hol_of_literal((@lib.Func[String, @kernel.Term], @lib.Func[String, @kerne
 
 pub fn[TA] hol_of_term((@lib.Func[String, @kernel.Term], TA), @kernel.HolType, Sexp) -> @kernel.Term raise
 
-pub fn[TA : Compare + Hash, TB] is_truevar((@lib.Func[TA, @kernel.Term], TB), @kernel.Term) -> Bool
+pub fn[TA, TB] is_truevar((@lib.Func[TA, @kernel.Term], TB), @kernel.Term) -> Bool
 
 pub fn load() -> Unit
 

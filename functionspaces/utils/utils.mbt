@@ -330,7 +330,7 @@ pub fn conjs(x69 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
 
 ///|
 /// `simp_horn_conv`
-pub fn[TA : Compare + Hash] simp_horn_conv(x : @list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise {
+pub fn[TA : Compare] simp_horn_conv(x : @list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise {
   let f : (@list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise = simp_horn_conv_rec_l
   f(x)
 }
@@ -354,7 +354,7 @@ fn[TD] tl_l(x72 : @list.List[TD]) -> @list.List[TD] {
 }
 
 ///|
-fn[TA : Compare + Hash] simp_horn_conv_rec_l(x73 : @list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise {
+fn[TA : Compare] simp_horn_conv_rec_l(x73 : @list.List[(@list.List[TA], @list.List[TA])]) -> @list.List[(@list.List[TA], @list.List[TA])] raise {
   let l = x73
   let fixpoint = Ref::{ val: true }
   let l_p = @lib.rev_itlist(fn(x74 : (@list.List[TA], @list.List[TA]), x75 : (@list.List[(@list.List[TA], @list.List[TA])], @list.List[(@list.List[TA], @list.List[TA])])) -> (@list.List[(@list.List[TA], @list.List[TA])], @list.List[(@list.List[TA], @list.List[TA])]) raise {
@@ -500,7 +500,7 @@ pub fn simp_horn_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `fixpoint`
-pub fn[TA : Compare + Hash] fixpoint(x106 : (TA) -> TA raise, x107 : TA) -> TA raise {
+pub fn[TA : Compare] fixpoint(x106 : (TA) -> TA raise, x107 : TA) -> TA raise {
   let f = x106
   let x = x107
   let y = f(x)

@@ -14118,7 +14118,7 @@ pub fn num_cancel_conv(x : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-fn[TA : Compare + Hash] minter_l(
+fn[TA : Compare] minter_l(
   x1475 : @list.List[TA],
   x1476 : @list.List[TA],
   x1477 : @list.List[TA],
