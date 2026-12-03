@@ -1,9 +1,0 @@
-import {
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/num",
-  "moonbitlang/core/list",
-}
-
-warnings = "-unused_trait_bound"
-
-formatter(ignore: [ "oset.mbt" ])

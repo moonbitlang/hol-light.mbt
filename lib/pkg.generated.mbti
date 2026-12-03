@@ -6,6 +6,8 @@ import {
   "bobzhang/hol_light/num",
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
+  "moonbitlang/core/immut/sorted_map",
+  "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -512,6 +514,8 @@ pub impl OCompare for @kernel.Term
 pub impl OCompare for @kernel.Thm
 pub impl OCompare for @num.Num
 pub impl OCompare for @bigint.BigInt
+pub impl[K : OCompare, V : OCompare] OCompare for @sorted_map.SortedMap[K, V]
+pub impl[A : OCompare] OCompare for @sorted_set.SortedSet[A]
 pub impl[A : OCompare] OCompare for @list.List[A]
 pub impl[A : OCompare] OCompare for @ref.Ref[A]
 pub impl[A : OCompare, B : OCompare] OCompare for (A, B)
@@ -535,6 +539,8 @@ pub impl OHash for @kernel.Term
 pub impl OHash for @kernel.Thm
 pub impl OHash for @num.Num
 pub impl OHash for @bigint.BigInt
+pub impl[K : OHash, V : OHash] OHash for @sorted_map.SortedMap[K, V]
+pub impl[A : OHash] OHash for @sorted_set.SortedSet[A]
 pub impl[A : OHash] OHash for @list.List[A]
 pub impl[A : OHash] OHash for @ref.Ref[A]
 pub impl[A : OHash, B : OHash] OHash for (A, B)

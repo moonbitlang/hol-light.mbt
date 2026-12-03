@@ -4,10 +4,10 @@ package "bobzhang/hol_light/metis"
 import {
   "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/omap",
-  "bobzhang/hol_light/oset",
   "bobzhang/hol_light/preterm",
   "moonbitlang/core/debug",
+  "moonbitlang/core/immut/sorted_map",
+  "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -15,13 +15,13 @@ import {
 // Values
 pub fn active(Resolution) -> Active
 
-pub fn[TA] add_v12(Term, TA, @omap.T[Term, TA]) -> @omap.T[Term, TA] raise
+pub fn[TA] add_v12(Term, TA, @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA]
 
-pub fn add_v13(Term, @oset.T[Term]) -> @oset.T[Term] raise
+pub fn add_v13(Term, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
 
-pub fn add_v20(@oset.T[Formula], Formula) -> @oset.T[Formula] raise
+pub fn add_v20(@sorted_set.SortedSet[Formula], Formula) -> @sorted_set.SortedSet[Formula]
 
-pub fn add_v26(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]], @oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
+pub fn add_v26(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
 pub fn addlist_v1(Rewrite) -> (@list.List[(Int64, ((Term, Term), Thm))]) -> Rewrite raise
 
@@ -31,19 +31,19 @@ pub fn[TA, TB] advanceiterator_v1(Iterator[TA, TB]) -> Iterator[TA, TB]? raise
 
 pub fn[TA] all_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
 
-pub fn[TA] all_v2((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] all_v2((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA] all_v3((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] all_v3((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA] all_v5((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] all_v5((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA] all_v6((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] all_v6((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA] all_v7((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] all_v7((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA] all_v8((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] all_v8((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn allnullary(@oset.T[(String, Int64)]) -> Bool raise
+pub fn allnullary(@sorted_set.SortedSet[(String, Int64)]) -> Bool raise
 
 pub fn[TA] app_v1((TA) -> Unit raise) -> (Set[TA]) -> Unit raise
 
@@ -53,13 +53,13 @@ pub fn asm_metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.
 
 pub fn binary((String, Int64)) -> Bool raise
 
-pub fn[TA, TB] bindings_v4(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] bindings_v4(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
 pub fn bottomupconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
 
-pub fn[TA, TB] cardinal_v7(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] cardinal_v7(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA] cardinal_v8(@oset.T[TA]) -> Int64 raise
+pub fn[TA] cardinal_v8(@sorted_set.SortedSet[TA]) -> Int64
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedconv((TA) -> (TA, TB) raise, TA) -> (TA, TB) raise
 
@@ -69,145 +69,145 @@ pub fn changedrule((Thm) -> Thm raise, Thm) -> Thm raise
 
 pub fn checkatom(Int64?, Model, (String, @list.List[Term])) -> (Int64, Int64) raise
 
-pub fn checkclause(Int64?, Model, @oset.T[(Bool, (String, @list.List[Term]))]) -> (Int64, Int64) raise
+pub fn checkclause(Int64?, Model, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (Int64, Int64) raise
 
 pub fn checkformula(Int64?, Model, Formula) -> (Int64, Int64) raise
 
 pub fn checkliteral(Int64?, Model, (Bool, (String, @list.List[Term]))) -> (Int64, Int64) raise
 
-pub fn[TA, TB] choose(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_opt(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] choose_opt_v1(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v10(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v10(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v11(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v11(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v12(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v12(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v13(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v13(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v14(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v14(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v15(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v15(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v16(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v16(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] choose_opt_v2(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v2(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v3(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v4(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v4(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v5(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v6(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v6(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v7(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA] choose_opt_v8(@oset.T[TA]) -> TA? raise
+pub fn[TA] choose_opt_v8(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA, TB] choose_opt_v9(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] choose_opt_v9(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] choose_v1(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_v11(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v11(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_v13(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v13(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_v15(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v15(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_v3(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_v5(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] choose_v7(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] choose_v8(@oset.T[TA]) -> TA raise
+pub fn[TA] choose_v8(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] choose_v9(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] choose_v9(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn clausestrictlysubsumes(@oset.T[(Bool, (String, @list.List[Term]))], @oset.T[(Bool, (String, @list.List[Term]))]) -> Subst? raise
+pub fn clausestrictlysubsumes(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Subst? raise
 
-pub fn[TA, TB] compare_v12((TB) -> ((TA) -> Int64 raise) raise, @omap.T[String, TB], @omap.T[String, TA]) -> Int64 raise
+pub fn[TA, TB] compare_v12((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[String, TB], @sorted_map.SortedMap[String, TA]) -> Int64 raise
 
-pub fn compare_v14(@oset.T[String]) -> ((@oset.T[String]) -> Int64 raise) raise
+pub fn compare_v14(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Int64 raise) raise
 
-pub fn[TA, TB] compare_v17((TB) -> ((TA) -> Int64 raise) raise, @omap.T[(String, Int64), TB], @omap.T[(String, Int64), TA]) -> Int64 raise
+pub fn[TA, TB] compare_v17((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[(String, Int64), TB], @sorted_map.SortedMap[(String, Int64), TA]) -> Int64 raise
 
-pub fn compare_v19(@oset.T[(String, Int64)]) -> ((@oset.T[(String, Int64)]) -> Int64 raise) raise
+pub fn compare_v19(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Int64 raise) raise
 
 pub fn[TA] compare_v2(Set[TA]) -> (Set[TA]) -> Int64 raise
 
-pub fn[TA, TB] compare_v22((TB) -> ((TA) -> Int64 raise) raise, @omap.T[Term, TB], @omap.T[Term, TA]) -> Int64 raise
+pub fn[TA, TB] compare_v22((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[Term, TB], @sorted_map.SortedMap[Term, TA]) -> Int64 raise
 
-pub fn compare_v23(@oset.T[Term], @oset.T[Term]) -> Int64 raise
+pub fn compare_v23(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Int64
 
-pub fn[TA, TB] compare_v26((TB) -> ((TA) -> Int64 raise) raise, @omap.T[(String, @list.List[Term]), TB], @omap.T[(String, @list.List[Term]), TA]) -> Int64 raise
+pub fn[TA, TB] compare_v26((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[(String, @list.List[Term]), TB], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> Int64 raise
 
-pub fn compare_v28(@oset.T[(String, @list.List[Term])]) -> ((@oset.T[(String, @list.List[Term])]) -> Int64 raise) raise
+pub fn compare_v28(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Int64 raise) raise
 
-pub fn[TA, TB] compare_v31((TB) -> ((TA) -> Int64 raise) raise, @omap.T[Formula, TB], @omap.T[Formula, TA]) -> Int64 raise
+pub fn[TA, TB] compare_v31((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[Formula, TB], @sorted_map.SortedMap[Formula, TA]) -> Int64 raise
 
-pub fn compare_v33(@oset.T[Formula]) -> ((@oset.T[Formula]) -> Int64 raise) raise
+pub fn compare_v33(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Int64 raise) raise
 
-pub fn[TA, TB] compare_v36((TB) -> ((TA) -> Int64 raise) raise, @omap.T[(Bool, (String, @list.List[Term])), TB], @omap.T[(Bool, (String, @list.List[Term])), TA]) -> Int64 raise
+pub fn[TA, TB] compare_v36((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> Int64 raise
 
-pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash] compare_v4((TB) -> ((TA) -> Int64 raise) raise, @omap.T[TC, TB], @omap.T[TC, TA]) -> Int64 raise
+pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v4((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Int64 raise
 
-pub fn[TA, TB] compare_v40((TB) -> ((TA) -> Int64 raise) raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TB], @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> Int64 raise
+pub fn[TA, TB] compare_v40((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> Int64 raise
 
-pub fn compare_v42(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> Int64 raise) raise
+pub fn compare_v42(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Int64 raise) raise
 
 pub fn compare_v43(Thm, Thm) -> Int64 raise
 
-pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash] compare_v6((TB) -> ((TA) -> Int64 raise) raise, @omap.T[TC, TB], @omap.T[TC, TA]) -> Int64 raise
+pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v6((TB) -> ((TA) -> Int64 raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Int64 raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v9(@oset.T[TA]) -> ((@oset.T[TA]) -> Int64 raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] compare_v9(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise
 
-pub fn conjoin(@oset.T[(Bool, (String, @list.List[Term]))]) -> Formula raise
+pub fn conjoin(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Formula raise
 
 pub fn convrule((Term) -> (Term, Thm) raise) -> (Thm) -> Thm raise
 
 pub fn[TA] count_v1((TA) -> Bool raise) -> (Set[TA]) -> Int64 raise
 
-pub fn[TA] count_v2((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
-pub fn[TA] count_v3((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v3((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
-pub fn[TA] count_v4((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
-pub fn[TA] count_v5((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v5((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
-pub fn[TA] count_v6((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
-pub fn[TA] count_v7((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v7((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
-pub fn[TA] count_v8((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
+pub fn[TA] count_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Int64 raise
 
 pub fn[TA] delete_v1(Set[TA]) -> (TA) -> Set[TA] raise
 
-pub fn delete_v10(@oset.T[(String, @list.List[Term])], (String, @list.List[Term])) -> @oset.T[(String, @list.List[Term])] raise
+pub fn delete_v10(@sorted_set.SortedSet[(String, @list.List[Term])], (String, @list.List[Term])) -> @sorted_set.SortedSet[(String, @list.List[Term])]
 
-pub fn[TA] delete_v11(@omap.T[Formula, TA], Formula) -> @omap.T[Formula, TA] raise
+pub fn[TA] delete_v11(@sorted_map.SortedMap[Formula, TA], Formula) -> @sorted_map.SortedMap[Formula, TA]
 
-pub fn delete_v12(@oset.T[Formula], Formula) -> @oset.T[Formula] raise
+pub fn delete_v12(@sorted_set.SortedSet[Formula], Formula) -> @sorted_set.SortedSet[Formula]
 
-pub fn delete_v16(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]], @oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
+pub fn delete_v16(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] delete_v3(@omap.T[TA, TB], TA) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] delete_v3(@sorted_map.SortedMap[TA, TB], TA) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] delete_v5(@omap.T[String, TA], String) -> @omap.T[String, TA] raise
+pub fn[TA] delete_v5(@sorted_map.SortedMap[String, TA], String) -> @sorted_map.SortedMap[String, TA]
 
-pub fn delete_v6(@oset.T[String], String) -> @oset.T[String] raise
+pub fn delete_v6(@sorted_set.SortedSet[String], String) -> @sorted_set.SortedSet[String]
 
-pub fn[TA] delete_v7(@omap.T[(String, Int64), TA], (String, Int64)) -> @omap.T[(String, Int64), TA] raise
+pub fn[TA] delete_v7(@sorted_map.SortedMap[(String, Int64), TA], (String, Int64)) -> @sorted_map.SortedMap[(String, Int64), TA]
 
-pub fn delete_v8(@oset.T[(String, Int64)], (String, Int64)) -> @oset.T[(String, Int64)] raise
+pub fn delete_v8(@sorted_set.SortedSet[(String, Int64)], (String, Int64)) -> @sorted_set.SortedSet[(String, Int64)]
 
-pub fn[TA] delete_v9(@omap.T[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA] delete_v9(@sorted_map.SortedMap[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA]
 
 pub fn[TA] deletenth_v1(Set[TA]) -> (Int64) -> (TA, Set[TA]) raise
 
@@ -217,89 +217,89 @@ pub fn[TA] deleterandom_v1(Set[TA]) -> (TA, Set[TA]) raise
 
 pub fn dest_v1(Clause1) -> ClauseInfo
 
-pub fn diff_v3(@oset.T[Term], @oset.T[Term]) -> @oset.T[Term] raise
+pub fn diff_v3(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
 
 pub fn[TA] difference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] difference_v1(@oset.T[TA]) -> ((@oset.T[TA]) -> @oset.T[TA] raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] difference_v1(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
-pub fn difference_v3(@oset.T[(String, Int64)]) -> ((@oset.T[(String, Int64)]) -> @oset.T[(String, Int64)] raise) raise
+pub fn difference_v3(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise) raise
 
-pub fn difference_v4(@oset.T[(String, @list.List[Term])]) -> ((@oset.T[(String, @list.List[Term])]) -> @oset.T[(String, @list.List[Term])] raise) raise
+pub fn difference_v4(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise) raise
 
-pub fn difference_v5(@oset.T[Formula]) -> ((@oset.T[Formula]) -> @oset.T[Formula] raise) raise
+pub fn difference_v5(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise
 
-pub fn difference_v7(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise) raise
+pub fn difference_v7(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise) raise
 
-pub fn disjoin(@oset.T[(Bool, (String, @list.List[Term]))]) -> Formula raise
+pub fn disjoin(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Formula raise
 
 pub fn[TA] disjoint(Set[TA]) -> (Set[TA]) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] disjoint_v1(@oset.T[TA], @oset.T[TA]) -> Bool raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] disjoint_v1(@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) -> Bool
 
-pub fn disjoint_v2(@oset.T[String], @oset.T[String]) -> Bool raise
+pub fn disjoint_v2(@sorted_set.SortedSet[String], @sorted_set.SortedSet[String]) -> Bool
 
-pub fn disjoint_v3(@oset.T[(String, Int64)], @oset.T[(String, Int64)]) -> Bool raise
+pub fn disjoint_v3(@sorted_set.SortedSet[(String, Int64)], @sorted_set.SortedSet[(String, Int64)]) -> Bool
 
-pub fn disjoint_v4(@oset.T[Term], @oset.T[Term]) -> Bool raise
+pub fn disjoint_v4(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Bool
 
-pub fn disjoint_v5(@oset.T[(String, @list.List[Term])], @oset.T[(String, @list.List[Term])]) -> Bool raise
+pub fn disjoint_v5(@sorted_set.SortedSet[(String, @list.List[Term])], @sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool
 
-pub fn disjoint_v6(@oset.T[Formula], @oset.T[Formula]) -> Bool raise
+pub fn disjoint_v6(@sorted_set.SortedSet[Formula], @sorted_set.SortedSet[Formula]) -> Bool
 
-pub fn disjoint_v7(@oset.T[(Bool, (String, @list.List[Term]))], @oset.T[(Bool, (String, @list.List[Term]))]) -> Bool raise
+pub fn disjoint_v7(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool
 
-pub fn disjoint_v8(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]], @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> Bool raise
+pub fn disjoint_v8(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool
 
 pub fn[TA, TB] domain(Map[TA, TB]) -> Set[TA] raise
 
-pub fn[TA] elements_v3(@oset.T[TA]) -> @list.List[TA] raise
+pub fn[TA] elements_v3(@sorted_set.SortedSet[TA]) -> @list.List[TA]
 
-pub fn[TA, TB] empty_v11() -> @omap.T[TA, TB]
+pub fn[TA, TB] empty_v11() -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] empty_v12() -> @oset.T[TA]
+pub fn[TA] empty_v12() -> @sorted_set.SortedSet[TA]
 
-pub fn[TA] empty_v19() -> @oset.T[TA]
+pub fn[TA] empty_v19() -> @sorted_set.SortedSet[TA]
 
-pub fn[TA] empty_v25() -> @oset.T[TA]
+pub fn[TA] empty_v25() -> @sorted_set.SortedSet[TA]
 
 pub fn[TA] equal_v1(Set[TA]) -> (Set[TA]) -> Bool raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] equal_v10((TA, TB), (TA, TB)) -> Bool
 
-pub fn[TA, TB] equal_v11((TB) -> ((TA) -> Bool raise) raise, @omap.T[(String, Int64), TB], @omap.T[(String, Int64), TA]) -> Bool raise
+pub fn[TA, TB] equal_v11((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[(String, Int64), TB], @sorted_map.SortedMap[(String, Int64), TA]) -> Bool raise
 
-pub fn equal_v13(@oset.T[(String, Int64)]) -> ((@oset.T[(String, Int64)]) -> Bool raise) raise
+pub fn equal_v13(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
 
-pub fn[TA, TB] equal_v15((TB) -> ((TA) -> Bool raise) raise, @omap.T[Term, TB], @omap.T[Term, TA]) -> Bool raise
+pub fn[TA, TB] equal_v15((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[Term, TB], @sorted_map.SortedMap[Term, TA]) -> Bool raise
 
-pub fn equal_v16(@oset.T[Term], @oset.T[Term]) -> Bool raise
+pub fn equal_v16(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Bool
 
-pub fn[TA, TB] equal_v18((TB) -> ((TA) -> Bool raise) raise, @omap.T[(String, @list.List[Term]), TB], @omap.T[(String, @list.List[Term]), TA]) -> Bool raise
+pub fn[TA, TB] equal_v18((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[(String, @list.List[Term]), TB], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> Bool raise
 
-pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash] equal_v2((TB) -> ((TA) -> Bool raise) raise, @omap.T[TC, TB], @omap.T[TC, TA]) -> Bool raise
+pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v2((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Bool raise
 
-pub fn equal_v20(@oset.T[(String, @list.List[Term])]) -> ((@oset.T[(String, @list.List[Term])]) -> Bool raise) raise
+pub fn equal_v20(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) raise
 
 pub fn equal_v21(Formula, Formula) -> Bool raise
 
-pub fn[TA, TB] equal_v22((TB) -> ((TA) -> Bool raise) raise, @omap.T[Formula, TB], @omap.T[Formula, TA]) -> Bool raise
+pub fn[TA, TB] equal_v22((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[Formula, TB], @sorted_map.SortedMap[Formula, TA]) -> Bool raise
 
-pub fn equal_v24(@oset.T[Formula]) -> ((@oset.T[Formula]) -> Bool raise) raise
+pub fn equal_v24(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise
 
-pub fn[TA, TB] equal_v26((TB) -> ((TA) -> Bool raise) raise, @omap.T[(Bool, (String, @list.List[Term])), TB], @omap.T[(Bool, (String, @list.List[Term])), TA]) -> Bool raise
+pub fn[TA, TB] equal_v26((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> Bool raise
 
-pub fn[TA, TB] equal_v29((TB) -> ((TA) -> Bool raise) raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TB], @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> Bool raise
+pub fn[TA, TB] equal_v29((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> Bool raise
 
-pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash] equal_v3((TB) -> ((TA) -> Bool raise) raise, @omap.T[TC, TB], @omap.T[TC, TA]) -> Bool raise
+pub fn[TA, TB, TC : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v3((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TC, TB], @sorted_map.SortedMap[TC, TA]) -> Bool raise
 
-pub fn equal_v31(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
+pub fn equal_v31(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v5(@oset.T[TA]) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] equal_v5(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] equal_v7((TB) -> ((TA) -> Bool raise) raise, @omap.T[String, TB], @omap.T[String, TA]) -> Bool raise
+pub fn[TA, TB] equal_v7((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[String, TB], @sorted_map.SortedMap[String, TA]) -> Bool raise
 
-pub fn equal_v9(@oset.T[String]) -> ((@oset.T[String]) -> Bool raise) raise
+pub fn equal_v9(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Bool raise) raise
 
 pub fn[TA, TB] equaldomain(Map[TA, TB], Map[TA, TB]) -> Bool raise
 
@@ -311,315 +311,315 @@ pub fn everyrule_v1(@list.List[(Thm) -> Thm raise], Thm) -> Thm raise
 
 pub fn[TA] exists_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
 
-pub fn[TA] exists_v11((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] exists_v11((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v13(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] exists_v13(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
-pub fn[TA] exists_v15((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] exists_v15((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v16((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] exists_v16((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA] exists_v17((TA) -> Bool raise, @oset.T[TA]) -> Bool raise
+pub fn[TA] exists_v17((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Bool raise
 
-pub fn[TA, TB] exists_v19(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] exists_v19(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
-pub fn[TA] exists_v21((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] exists_v21((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v23(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] exists_v23(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
-pub fn[TA] exists_v25((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] exists_v25((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v27(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] exists_v27(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
-pub fn[TA, TB] exists_v31(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] exists_v31(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
-pub fn[TA] exists_v33((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] exists_v33((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v5(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] exists_v5(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> Bool raise
 
-pub fn[TA] exists_v7((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA] exists_v7((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
 pub fn factor(Thm) -> @list.List[Thm] raise
 
-pub fn[TA, TB, TC] filter_map((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] filter_map_v1((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v1((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v10(((String, @list.List[Term])) -> (String, @list.List[Term])? raise, @oset.T[(String, @list.List[Term])]) -> @oset.T[(String, @list.List[Term])] raise
+pub fn filter_map_v10(((String, @list.List[Term])) -> (String, @list.List[Term])? raise, @sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise
 
-pub fn[TA, TB, TC] filter_map_v11((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v11((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v12((Formula) -> Formula? raise, @oset.T[Formula]) -> @oset.T[Formula] raise
+pub fn filter_map_v12((Formula) -> Formula? raise, @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise
 
-pub fn[TA, TB, TC] filter_map_v13((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v13((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v14(((Bool, (String, @list.List[Term]))) -> (Bool, (String, @list.List[Term]))? raise, @oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(Bool, (String, @list.List[Term]))] raise
+pub fn filter_map_v14(((Bool, (String, @list.List[Term]))) -> (Bool, (String, @list.List[Term]))? raise, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise
 
-pub fn[TA, TB, TC] filter_map_v15((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v15((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v16((@oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(Bool, (String, @list.List[Term]))]? raise, @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
+pub fn filter_map_v16((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]? raise, @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] filter_map_v2((TA) -> TA? raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] filter_map_v2((TA) -> TA? raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB, TC] filter_map_v3((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v3((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v4((String) -> String? raise, @oset.T[String]) -> @oset.T[String] raise
+pub fn filter_map_v4((String) -> String? raise, @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise
 
-pub fn[TA, TB, TC] filter_map_v5((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v5((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v6(((String, Int64)) -> (String, Int64)? raise, @oset.T[(String, Int64)]) -> @oset.T[(String, Int64)] raise
+pub fn filter_map_v6(((String, Int64)) -> (String, Int64)? raise, @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise
 
-pub fn[TA, TB, TC] filter_map_v7((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v7((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn filter_map_v8((Term) -> Term? raise, @oset.T[Term]) -> @oset.T[Term] raise
+pub fn filter_map_v8((Term) -> Term? raise, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term] raise
 
-pub fn[TA, TB, TC] filter_map_v9((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] filter_map_v9((TA) -> ((TC) -> TB? raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
 pub fn[TA] filter_v1((TA) -> Bool raise) -> (Set[TA]) -> Set[TA] raise
 
-pub fn[TA, TB] filter_v11(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v11(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v12((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] filter_v13((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v13((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v14((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] filter_v16(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v16(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v17((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v17((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] filter_v19(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v19(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v20((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v20((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] filter_v22(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v22(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v23((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v23((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] filter_v25(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v25(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v26((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v26((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] filter_v5(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] filter_v5(((TA, TB)) -> Bool raise) -> (@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] filter_v6((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA] filter_v9((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA] filter_v9((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn[TA, TB] find_first((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] find_first_opt((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA, TB] find_first_opt_v1((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v10((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v11((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v12((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v13((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v14((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v15((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v16((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] find_first_opt_v2((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v3((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v4((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v5((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v6((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v7((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_first_opt_v8((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_first_opt_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_first_opt_v9((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_first_opt_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA, TB] find_first_v1((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v10((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v11((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v12((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v13((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v14((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v15((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v16((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] find_first_v2((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v3((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v4((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v5((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v6((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v7((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_first_v8((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_first_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_first_v9((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_first_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] find_last((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] find_last_opt((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA, TB] find_last_opt_v1((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v10((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v11((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v12((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v13((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v14((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v15((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v16((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] find_last_opt_v2((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v3((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v4((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v5((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v6((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v7((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA] find_last_opt_v8((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] find_last_opt_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA, TB] find_last_opt_v9((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] find_last_opt_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB)? raise
 
-pub fn[TA, TB] find_last_v1((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v1((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v10((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v11((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v11((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v12((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v13((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v13((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v14((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v15((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v15((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v16((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] find_last_v2((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v3((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v3((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v4((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v5((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v5((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v6((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v7((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v7((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] find_last_v8((TA) -> Bool raise, @oset.T[TA]) -> TA raise
+pub fn[TA] find_last_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA, TB] find_last_v9((TA) -> Bool raise, @omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] find_last_v9((TA) -> Bool raise, @sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] find_opt(TB, @omap.T[TB, TA]) -> TA? raise
+pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] find_opt(TB, @sorted_map.SortedMap[TB, TA]) -> TA?
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] find_opt_v1(TB, @omap.T[TB, TA]) -> TA? raise
+pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] find_opt_v1(TB, @sorted_map.SortedMap[TB, TA]) -> TA?
 
-pub fn find_opt_v10((String, @list.List[Term]), @oset.T[(String, @list.List[Term])]) -> (String, @list.List[Term])? raise
+pub fn find_opt_v10((String, @list.List[Term]), @sorted_set.SortedSet[(String, @list.List[Term])]) -> (String, @list.List[Term])?
 
-pub fn[TA] find_opt_v11(Formula, @omap.T[Formula, TA]) -> TA? raise
+pub fn[TA] find_opt_v11(Formula, @sorted_map.SortedMap[Formula, TA]) -> TA?
 
-pub fn find_opt_v12(Formula, @oset.T[Formula]) -> Formula? raise
+pub fn find_opt_v12(Formula, @sorted_set.SortedSet[Formula]) -> Formula?
 
-pub fn[TA] find_opt_v13((Bool, (String, @list.List[Term])), @omap.T[(Bool, (String, @list.List[Term])), TA]) -> TA? raise
+pub fn[TA] find_opt_v13((Bool, (String, @list.List[Term])), @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> TA?
 
-pub fn find_opt_v14((Bool, (String, @list.List[Term])), @oset.T[(Bool, (String, @list.List[Term]))]) -> (Bool, (String, @list.List[Term]))? raise
+pub fn find_opt_v14((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (Bool, (String, @list.List[Term]))?
 
-pub fn[TA] find_opt_v15(@oset.T[(Bool, (String, @list.List[Term]))], @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> TA? raise
+pub fn[TA] find_opt_v15(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> TA?
 
-pub fn find_opt_v16(@oset.T[(Bool, (String, @list.List[Term]))], @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[(Bool, (String, @list.List[Term]))]? raise
+pub fn find_opt_v16(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]?
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] find_opt_v2(TA, @oset.T[TA]) -> TA? raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] find_opt_v2(TA, @sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] find_opt_v3(String, @omap.T[String, TA]) -> TA? raise
+pub fn[TA] find_opt_v3(String, @sorted_map.SortedMap[String, TA]) -> TA?
 
-pub fn find_opt_v4(String, @oset.T[String]) -> String? raise
+pub fn find_opt_v4(String, @sorted_set.SortedSet[String]) -> String?
 
-pub fn[TA] find_opt_v5((String, Int64), @omap.T[(String, Int64), TA]) -> TA? raise
+pub fn[TA] find_opt_v5((String, Int64), @sorted_map.SortedMap[(String, Int64), TA]) -> TA?
 
-pub fn find_opt_v6((String, Int64), @oset.T[(String, Int64)]) -> (String, Int64)? raise
+pub fn find_opt_v6((String, Int64), @sorted_set.SortedSet[(String, Int64)]) -> (String, Int64)?
 
-pub fn[TA] find_opt_v7(Term, @omap.T[Term, TA]) -> TA? raise
+pub fn[TA] find_opt_v7(Term, @sorted_map.SortedMap[Term, TA]) -> TA?
 
-pub fn find_opt_v8(Term, @oset.T[Term]) -> Term? raise
+pub fn find_opt_v8(Term, @sorted_set.SortedSet[Term]) -> Term?
 
-pub fn[TA] find_opt_v9((String, @list.List[Term]), @omap.T[(String, @list.List[Term]), TA]) -> TA? raise
+pub fn[TA] find_opt_v9((String, @list.List[Term]), @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> TA?
 
-pub fn find_v10(Term, @oset.T[Term]) -> Term raise
+pub fn find_v10(Term, @sorted_set.SortedSet[Term]) -> Term raise
 
-pub fn find_v13((String, @list.List[Term]), @oset.T[(String, @list.List[Term])]) -> (String, @list.List[Term]) raise
+pub fn find_v13((String, @list.List[Term]), @sorted_set.SortedSet[(String, @list.List[Term])]) -> (String, @list.List[Term]) raise
 
-pub fn find_v15(Formula, @oset.T[Formula]) -> Formula raise
+pub fn find_v15(Formula, @sorted_set.SortedSet[Formula]) -> Formula raise
 
-pub fn find_v17((Bool, (String, @list.List[Term])), @oset.T[(Bool, (String, @list.List[Term]))]) -> (Bool, (String, @list.List[Term])) raise
+pub fn find_v17((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (Bool, (String, @list.List[Term])) raise
 
-pub fn find_v19(@oset.T[(Bool, (String, @list.List[Term]))], @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[(Bool, (String, @list.List[Term]))] raise
+pub fn find_v19(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] find_v3(TA, @oset.T[TA]) -> TA raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] find_v3(TA, @sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn find_v5(String, @oset.T[String]) -> String raise
+pub fn find_v5(String, @sorted_set.SortedSet[String]) -> String raise
 
-pub fn find_v7((String, Int64), @oset.T[(String, Int64)]) -> (String, Int64) raise
+pub fn find_v7((String, Int64), @sorted_set.SortedSet[(String, Int64)]) -> (String, Int64) raise
 
-pub fn[TA] find_v9(Term, @omap.T[Term, TA]) -> TA raise
+pub fn[TA] find_v9(Term, @sorted_map.SortedMap[Term, TA]) -> TA raise
 
 pub fn[TA] findl_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
 
-pub fn[TA] findl_v2((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] findl_v2((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] findl_v3((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] findl_v3((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] findl_v4((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] findl_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] findl_v5((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] findl_v5((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] findl_v6((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] findl_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
-pub fn[TA] findl_v8((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
+pub fn[TA] findl_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> TA? raise
 
 pub fn[TA] findr_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
 
-pub fn[TA, TB] firstl_v3((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
+pub fn[TA, TB] firstl_v3((TB) -> TA? raise, @sorted_set.SortedSet[TB]) -> TA? raise
 
-pub fn[TA, TB] firstl_v4((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
+pub fn[TA, TB] firstl_v4((TB) -> TA? raise, @sorted_set.SortedSet[TB]) -> TA? raise
 
-pub fn[TA, TB] firstl_v5((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
+pub fn[TA, TB] firstl_v5((TB) -> TA? raise, @sorted_set.SortedSet[TB]) -> TA? raise
 
-pub fn[TA, TB] firstl_v6((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
+pub fn[TA, TB] firstl_v6((TB) -> TA? raise, @sorted_set.SortedSet[TB]) -> TA? raise
 
-pub fn[TA, TB] firstl_v8((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
+pub fn[TA, TB] firstl_v8((TB) -> TA? raise, @sorted_set.SortedSet[TB]) -> TA? raise
 
 pub fn firstliterule_v1(@list.List[((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise], (Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
 
@@ -637,61 +637,61 @@ pub fn fnfunction(Term) -> (String, Int64) raise
 
 pub fn fol_of_const(@kernel.Term) -> Int64 raise
 
-pub fn[TA, TB, TC] fold_v7((TC) -> ((TB) -> ((TA) -> TA raise) raise) raise, @omap.T[TC, TB], TA) -> TA raise
+pub fn[TA, TB, TC] fold_v7((TC) -> ((TB) -> ((TA) -> TA raise) raise) raise, @sorted_map.SortedMap[TC, TB], TA) -> TA raise
 
-pub fn[TA, TB] fold_v8((TB) -> ((TA) -> TA raise) raise, @oset.T[TB], TA) -> TA raise
+pub fn[TA, TB] fold_v8((TB) -> ((TA) -> TA raise) raise, @sorted_set.SortedSet[TB], TA) -> TA raise
 
-pub fn[TA, TB] foldl_v12(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise
+pub fn[TA, TB] foldl_v12(((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise
 
-pub fn[TA, TB] foldl_v14(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise
+pub fn[TA, TB] foldl_v14(((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise
 
-pub fn[TA, TB] foldl_v18(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise
+pub fn[TA, TB] foldl_v18(((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise
 
 pub fn[TA, TB] foldl_v2(((TB, TA)) -> TA raise) -> (TA) -> ((Set[TB]) -> TA raise) raise
 
-pub fn[TA, TB] foldl_v9(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise
+pub fn[TA, TB] foldl_v9(((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise
 
 pub fn[TA] foldr_v10(((String, Term, TA)) -> TA raise, TA, Subst) -> TA raise
 
-pub fn[TA, TB, TC] foldr_v11(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise
+pub fn[TA, TB, TC] foldr_v11(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise
 
-pub fn[TA, TB, TC] foldr_v13(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise
+pub fn[TA, TB, TC] foldr_v13(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise
 
-pub fn[TA, TB, TC] foldr_v17(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise
+pub fn[TA, TB, TC] foldr_v17(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise
 
-pub fn[TA, TB, TC] foldr_v4(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise
+pub fn[TA, TB, TC] foldr_v4(((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise
 
-pub fn[TA, TB] for_all((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v1((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v1((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v11((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v11((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v13((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v13((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v15((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v15((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v3((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v3((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v5((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v5((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v7((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v7((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
-pub fn[TA] for_all_v8((TA) -> Bool raise, @oset.T[TA]) -> Bool raise
+pub fn[TA] for_all_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> Bool raise
 
-pub fn[TA, TB] for_all_v9((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
+pub fn[TA, TB] for_all_v9((TB) -> ((TA) -> Bool raise) raise, @sorted_map.SortedMap[TB, TA]) -> Bool raise
 
 pub fn freein_v2(String) -> (Formula) -> Bool raise
 
 pub fn freein_v6(String) -> (@list.List[(Thm, Inference1)]) -> Bool raise
 
-pub fn freevars_v1(Subst) -> @oset.T[String] raise
+pub fn freevars_v1(Subst) -> @sorted_set.SortedSet[String] raise
 
-pub fn freevars_v7(@list.List[(Thm, Inference1)]) -> @oset.T[String] raise
+pub fn freevars_v7(@list.List[(Thm, Inference1)]) -> @sorted_set.SortedSet[String] raise
 
-pub fn freevarslist_v1(@list.List[Formula]) -> @oset.T[String] raise
+pub fn freevarslist_v1(@list.List[Formula]) -> @sorted_set.SortedSet[String] raise
 
-pub fn freevarslist_v2(@list.List[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[String] raise
+pub fn freevarslist_v2(@list.List[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[String] raise
 
 pub fn fromformula(Formula) -> (Bool, (String, @list.List[Term])) raise
 
@@ -699,125 +699,125 @@ pub fn[TA, TB] fromlist((TA) -> ((TA) -> Int64 raise) raise, @list.List[(TA, TB)
 
 pub fn[TA] fromlist_v1((TA) -> ((TA) -> Int64 raise) raise, @list.List[TA]) -> Set[TA] raise
 
-pub fn[TA] fromlist_v10(@list.List[((String, @list.List[Term]), TA)]) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA] fromlist_v10(@list.List[((String, @list.List[Term]), TA)]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA]
 
-pub fn fromlist_v11(@list.List[(String, @list.List[Term])]) -> @oset.T[(String, @list.List[Term])] raise
+pub fn fromlist_v11(@list.List[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])]
 
-pub fn[TA] fromlist_v12(@list.List[(Formula, TA)]) -> @omap.T[Formula, TA] raise
+pub fn[TA] fromlist_v12(@list.List[(Formula, TA)]) -> @sorted_map.SortedMap[Formula, TA]
 
-pub fn fromlist_v13(@list.List[Formula]) -> @oset.T[Formula] raise
+pub fn fromlist_v13(@list.List[Formula]) -> @sorted_set.SortedSet[Formula]
 
-pub fn[TA] fromlist_v14(@list.List[((Bool, (String, @list.List[Term])), TA)]) -> @omap.T[(Bool, (String, @list.List[Term])), TA] raise
+pub fn[TA] fromlist_v14(@list.List[((Bool, (String, @list.List[Term])), TA)]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]
 
-pub fn[TA] fromlist_v16(@list.List[(@oset.T[(Bool, (String, @list.List[Term]))], TA)]) -> @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA] raise
+pub fn[TA] fromlist_v16(@list.List[(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]
 
-pub fn fromlist_v17(@list.List[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
+pub fn fromlist_v17(@list.List[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
 pub fn[TA] fromlist_v18(Parameters1, @list.List[(Term, TA)]) -> TermNet[TA] raise
 
 pub fn[TA] fromlist_v19(Parameters1, @list.List[((String, @list.List[Term]), TA)]) -> TermNet[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v2(@list.List[(TA, TB)]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v2(@list.List[(TA, TB)]) -> @sorted_map.SortedMap[TA, TB]
 
 pub fn[TA] fromlist_v20(Parameters1, @list.List[((Bool, (String, @list.List[Term])), TA)]) -> LiteralNet[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v3(@list.List[(TA, TB)]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v3(@list.List[(TA, TB)]) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] fromlist_v4(@list.List[TA]) -> @oset.T[TA] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] fromlist_v4(@list.List[TA]) -> @sorted_set.SortedSet[TA]
 
-pub fn fromlist_v6(@list.List[String]) -> @oset.T[String] raise
+pub fn fromlist_v6(@list.List[String]) -> @sorted_set.SortedSet[String]
 
-pub fn fromlist_v8(@list.List[(String, Int64)]) -> @oset.T[(String, Int64)] raise
+pub fn fromlist_v8(@list.List[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)]
 
 pub fn functioncongruence(String, Int64) -> Thm raise
 
-pub fn functionnames_v2(Formula) -> @oset.T[String] raise
+pub fn functionnames_v2(Formula) -> @sorted_set.SortedSet[String] raise
 
-pub fn functionnames_v3((Bool, (String, @list.List[Term]))) -> @oset.T[String] raise
+pub fn functionnames_v3((Bool, (String, @list.List[Term]))) -> @sorted_set.SortedSet[String] raise
 
-pub fn functions_v1(Subst) -> @oset.T[(String, Int64)] raise
+pub fn functions_v1(Subst) -> @sorted_set.SortedSet[(String, Int64)] raise
 
-pub fn functions_v3(Formula) -> @oset.T[(String, Int64)] raise
+pub fn functions_v3(Formula) -> @sorted_set.SortedSet[(String, Int64)] raise
 
-pub fn functions_v5(@oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(String, Int64)] raise
+pub fn functions_v5(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(String, Int64)] raise
 
 pub fn generalize(Formula) -> Formula raise
 
 pub fn[TA, TB] get(Map[TB, TA], TB) -> TA raise
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] get_v2(@omap.T[TB, TA], TB) -> TA raise
+pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] get_v2(@sorted_map.SortedMap[TB, TA], TB) -> TA raise
 
-pub fn[TA] get_v3(@omap.T[String, TA], String) -> TA raise
+pub fn[TA] get_v3(@sorted_map.SortedMap[String, TA], String) -> TA raise
 
-pub fn[TA] get_v4(@omap.T[(String, Int64), TA], (String, Int64)) -> TA raise
+pub fn[TA] get_v4(@sorted_map.SortedMap[(String, Int64), TA], (String, Int64)) -> TA raise
 
-pub fn[TA] get_v5(@omap.T[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> TA raise
+pub fn[TA] get_v5(@sorted_map.SortedMap[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> TA raise
 
-pub fn[TA] get_v6(@omap.T[Formula, TA], Formula) -> TA raise
+pub fn[TA] get_v6(@sorted_map.SortedMap[Formula, TA], Formula) -> TA raise
 
-pub fn[TA] get_v7(@omap.T[(Bool, (String, @list.List[Term])), TA], (Bool, (String, @list.List[Term]))) -> TA raise
+pub fn[TA] get_v7(@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], (Bool, (String, @list.List[Term]))) -> TA raise
 
-pub fn[TA] get_v8(@omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA], @oset.T[(Bool, (String, @list.List[Term]))]) -> TA raise
+pub fn[TA] get_v8(@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> TA raise
 
 pub fn getrelationfixed(Fixed, (String, Int64)) -> ((Size) -> ((@list.List[Int64]) -> Bool? raise)) raise
 
 pub fn hide_types(Unit) -> Unit raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] indomain_v2(TA) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] indomain_v2(TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise
 
-pub fn[TA] indomain_v4((String, Int64)) -> ((@omap.T[(String, Int64), TA]) -> Bool raise) raise
+pub fn[TA] indomain_v4((String, Int64)) -> ((@sorted_map.SortedMap[(String, Int64), TA]) -> Bool raise) raise
 
-pub fn[TA] indomain_v5((String, @list.List[Term])) -> ((@omap.T[(String, @list.List[Term]), TA]) -> Bool raise) raise
+pub fn[TA] indomain_v5((String, @list.List[Term])) -> ((@sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> Bool raise) raise
 
-pub fn[TA] indomain_v6(Formula) -> ((@omap.T[Formula, TA]) -> Bool raise) raise
+pub fn[TA] indomain_v6(Formula) -> ((@sorted_map.SortedMap[Formula, TA]) -> Bool raise) raise
 
-pub fn[TA] indomain_v7((Bool, (String, @list.List[Term]))) -> ((@omap.T[(Bool, (String, @list.List[Term])), TA]) -> Bool raise) raise
+pub fn[TA] indomain_v7((Bool, (String, @list.List[Term]))) -> ((@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> Bool raise) raise
 
 pub fn inferencetothm(Inference1) -> Thm raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] insert_v2(@omap.T[TA, TB], (TA, TB)) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] insert_v2(@sorted_map.SortedMap[TA, TB], (TA, TB)) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] insert_v6(@omap.T[(String, @list.List[Term]), TA], ((String, @list.List[Term]), TA)) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA] insert_v6(@sorted_map.SortedMap[(String, @list.List[Term]), TA], ((String, @list.List[Term]), TA)) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA]
 
-pub fn[TA] insert_v7(@omap.T[Formula, TA], (Formula, TA)) -> @omap.T[Formula, TA] raise
+pub fn[TA] insert_v7(@sorted_map.SortedMap[Formula, TA], (Formula, TA)) -> @sorted_map.SortedMap[Formula, TA]
 
-pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise)) -> Fixed raise
+pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise)) -> Fixed
 
-pub fn inter_v3(@oset.T[Term], @oset.T[Term]) -> @oset.T[Term] raise
+pub fn inter_v3(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
 
 pub fn[TA, TB, TC, TD] intersect((((TA, TD), (TA, TC))) -> TB? raise, Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] intersect_v2(@oset.T[TA]) -> ((@oset.T[TA]) -> @oset.T[TA] raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersect_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
-pub fn intersect_v3(@oset.T[String]) -> ((@oset.T[String]) -> @oset.T[String] raise) raise
+pub fn intersect_v3(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise) raise
 
-pub fn intersect_v4(@oset.T[(String, Int64)]) -> ((@oset.T[(String, Int64)]) -> @oset.T[(String, Int64)] raise) raise
+pub fn intersect_v4(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise) raise
 
-pub fn intersect_v5(@oset.T[(String, @list.List[Term])]) -> ((@oset.T[(String, @list.List[Term])]) -> @oset.T[(String, @list.List[Term])] raise) raise
+pub fn intersect_v5(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise) raise
 
-pub fn intersect_v6(@oset.T[Formula]) -> ((@oset.T[Formula]) -> @oset.T[Formula] raise) raise
+pub fn intersect_v6(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise
 
-pub fn intersect_v7(@oset.T[(Bool, (String, @list.List[Term]))]) -> ((@oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(Bool, (String, @list.List[Term]))] raise) raise
+pub fn intersect_v7(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise) raise
 
-pub fn intersect_v8(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise) raise
+pub fn intersect_v8(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise) raise
 
 pub fn[TA] intersectlist(@list.List[Set[TA]]) -> Set[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] intersectlist_v1(@list.List[@oset.T[TA]]) -> @oset.T[TA] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] intersectlist_v1(@list.List[@sorted_set.SortedSet[TA]]) -> @sorted_set.SortedSet[TA]
 
-pub fn intersectlist_v2(@list.List[@oset.T[String]]) -> @oset.T[String] raise
+pub fn intersectlist_v2(@list.List[@sorted_set.SortedSet[String]]) -> @sorted_set.SortedSet[String]
 
-pub fn intersectlist_v3(@list.List[@oset.T[(String, Int64)]]) -> @oset.T[(String, Int64)] raise
+pub fn intersectlist_v3(@list.List[@sorted_set.SortedSet[(String, Int64)]]) -> @sorted_set.SortedSet[(String, Int64)]
 
-pub fn intersectlist_v4(@list.List[@oset.T[(String, @list.List[Term])]]) -> @oset.T[(String, @list.List[Term])] raise
+pub fn intersectlist_v4(@list.List[@sorted_set.SortedSet[(String, @list.List[Term])]]) -> @sorted_set.SortedSet[(String, @list.List[Term])]
 
-pub fn intersectlist_v5(@list.List[@oset.T[Formula]]) -> @oset.T[Formula] raise
+pub fn intersectlist_v5(@list.List[@sorted_set.SortedSet[Formula]]) -> @sorted_set.SortedSet[Formula]
 
-pub fn intersectlist_v7(@list.List[@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
+pub fn intersectlist_v7(@list.List[@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
-pub fn[TA, TB] is_empty_v7(@omap.T[TA, TB]) -> Bool
+pub fn[TA, TB] is_empty_v7(@sorted_map.SortedMap[TA, TB]) -> Bool
 
-pub fn[TA] is_empty_v8(@oset.T[TA]) -> Bool
+pub fn[TA] is_empty_v8(@sorted_set.SortedSet[TA]) -> Bool
 
 pub fn isapp(Term) -> Bool raise
 
@@ -859,7 +859,7 @@ pub fn isrefl_v2((Bool, (String, @list.List[Term]))) -> Bool raise
 
 pub fn isrenaming(Subst) -> Bool raise
 
-pub fn[TA] issubsumed(Subsume[TA], @oset.T[(Bool, (String, @list.List[Term]))]) -> Bool raise
+pub fn[TA] issubsumed(Subsume[TA], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise
 
 pub fn istautology_v1(Clause1) -> Bool raise
 
@@ -869,39 +869,39 @@ pub fn isunit(Thm) -> Bool raise
 
 pub fn isvar(Term) -> Bool raise
 
-pub fn[TA, TB, TC] iter((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v1((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v1((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v10((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v10((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v11((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v11((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v12((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v12((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v13((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v13((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v14((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v14((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v15((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v15((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v16((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v16((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v2((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v2((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v3((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v3((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v4((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v4((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v5((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v5((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v6((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v6((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v7((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v7((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
-pub fn[TA, TB] iter_v8((TB) -> TA raise, @oset.T[TB]) -> Unit raise
+pub fn[TA, TB] iter_v8((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> Unit raise
 
-pub fn[TA, TB, TC] iter_v9((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
+pub fn[TA, TB, TC] iter_v9((TC) -> ((TB) -> TA raise) raise, @sorted_map.SortedMap[TC, TB]) -> Unit raise
 
 pub fn lhs_v1(Formula) -> Term raise
 
@@ -919,217 +919,217 @@ pub fn loop_(Resolution) -> Decision raise
 
 pub fn[TA, TB] map_v1((TA) -> TB raise) -> (Set[TA]) -> Map[TA, TB] raise
 
-pub fn map_v10((Term) -> Term raise, @oset.T[Term]) -> @oset.T[Term] raise
+pub fn map_v10((Term) -> Term raise, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term] raise
 
-pub fn map_v12(((String, @list.List[Term])) -> (String, @list.List[Term]) raise, @oset.T[(String, @list.List[Term])]) -> @oset.T[(String, @list.List[Term])] raise
+pub fn map_v12(((String, @list.List[Term])) -> (String, @list.List[Term]) raise, @sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise
 
-pub fn map_v14((Formula) -> Formula raise, @oset.T[Formula]) -> @oset.T[Formula] raise
+pub fn map_v14((Formula) -> Formula raise, @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise
 
-pub fn map_v16(((Bool, (String, @list.List[Term]))) -> (Bool, (String, @list.List[Term])) raise, @oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(Bool, (String, @list.List[Term]))] raise
+pub fn map_v16(((Bool, (String, @list.List[Term]))) -> (Bool, (String, @list.List[Term])) raise, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise
 
-pub fn map_v18((@oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(Bool, (String, @list.List[Term]))] raise, @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
+pub fn map_v18((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise, @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] map_v4((TA) -> TA raise, @oset.T[TA]) -> @oset.T[TA] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] map_v4((TA) -> TA raise, @sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise
 
-pub fn map_v6((String) -> String raise, @oset.T[String]) -> @oset.T[String] raise
+pub fn map_v6((String) -> String raise, @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise
 
-pub fn map_v8(((String, Int64)) -> (String, Int64) raise, @oset.T[(String, Int64)]) -> @oset.T[(String, Int64)] raise
+pub fn map_v8(((String, Int64)) -> (String, Int64) raise, @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise
 
-pub fn[TA, TB, TC] map_v9((TC) -> TB raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] map_v9((TC) -> TB raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v1((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v1((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v2((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v2((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v3((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v3((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v4((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v4((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v5((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v5((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v6((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v6((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v7((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v7((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB, TC] mapi_v8((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA, TB, TC] mapi_v8((TA) -> ((TC) -> TB raise) raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
 pub fn[TA, TB] mappartial_v1((TA) -> TB? raise) -> (Set[TA]) -> Map[TA, TB] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v2(((TA, TC)) -> TB? raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v2(((TA, TC)) -> TB? raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v3(((TA, TC)) -> TB? raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v3(((TA, TC)) -> TB? raise, @sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA, TB] mappartial_v4(((String, TB)) -> TA? raise, @omap.T[String, TB]) -> @omap.T[String, TA] raise
+pub fn[TA, TB] mappartial_v4(((String, TB)) -> TA? raise, @sorted_map.SortedMap[String, TB]) -> @sorted_map.SortedMap[String, TA] raise
 
-pub fn[TA, TB] mappartial_v6((((String, @list.List[Term]), TB)) -> TA? raise, @omap.T[(String, @list.List[Term]), TB]) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA, TB] mappartial_v6((((String, @list.List[Term]), TB)) -> TA? raise, @sorted_map.SortedMap[(String, @list.List[Term]), TB]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
 
-pub fn[TA, TB] mappartial_v7(((Formula, TB)) -> TA? raise, @omap.T[Formula, TB]) -> @omap.T[Formula, TA] raise
+pub fn[TA, TB] mappartial_v7(((Formula, TB)) -> TA? raise, @sorted_map.SortedMap[Formula, TB]) -> @sorted_map.SortedMap[Formula, TA] raise
 
-pub fn[TA, TB] mappartial_v8((((Bool, (String, @list.List[Term])), TB)) -> TA? raise, @omap.T[(Bool, (String, @list.List[Term])), TB]) -> @omap.T[(Bool, (String, @list.List[Term])), TA] raise
+pub fn[TA, TB] mappartial_v8((((Bool, (String, @list.List[Term])), TB)) -> TA? raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
 
-pub fn[TA, TB] mappartial_v9(((@oset.T[(Bool, (String, @list.List[Term]))], TB)) -> TA? raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TB]) -> @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA] raise
+pub fn[TA, TB] mappartial_v9(((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB)) -> TA? raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
 pub fn[TA] matched_v2(LiteralNet[TA]) -> ((Bool, (String, @list.List[Term]))) -> @list.List[TA] raise
 
 pub fn matchqtermqterm(Qterm, Qterm) -> Bool raise
 
-pub fn[TA, TB] max_binding(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_opt(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v1(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v2(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v3(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v4(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v5(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v6(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v7(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_opt_v8(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] max_binding_opt_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] max_binding_v1(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v2(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v3(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v4(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v5(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v6(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v7(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] max_binding_v8(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] max_binding_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] max_elt(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_opt(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v1(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v1(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v2(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v2(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v3(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v3(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v4(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v4(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v5(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v5(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v6(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v6(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_opt_v7(@oset.T[TA]) -> TA? raise
+pub fn[TA] max_elt_opt_v7(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] max_elt_v1(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v1(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_v2(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v2(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_v3(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v3(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_v4(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v4(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_v5(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v5(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_v6(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v6(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] max_elt_v7(@oset.T[TA]) -> TA raise
+pub fn[TA] max_elt_v7(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] mem_v7(Term, @omap.T[Term, TA]) -> Bool raise
+pub fn[TA] mem_v7(Term, @sorted_map.SortedMap[Term, TA]) -> Bool
 
-pub fn mem_v8(Term, @oset.T[Term]) -> Bool raise
+pub fn mem_v8(Term, @sorted_set.SortedSet[Term]) -> Bool
 
 pub fn[TA] member_(TA, Set[TA]) -> Bool raise
 
-pub fn member_v3((String, Int64)) -> ((@oset.T[(String, Int64)]) -> Bool raise) raise
+pub fn member_v3((String, Int64)) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
 
-pub fn member_v5(Formula) -> ((@oset.T[Formula]) -> Bool raise) raise
+pub fn member_v5(Formula) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise
 
-pub fn member_v7(@oset.T[(Bool, (String, @list.List[Term]))]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
+pub fn member_v7(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
 pub fn[TA, TB, TC, TD] merge((((TA, TD)) -> TB? raise, ((TA, TC)) -> TB? raise, (((TA, TD), (TA, TC))) -> TB? raise), Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
-pub fn[TA, TB, TC] merge_v6((Term) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise, @omap.T[Term, TC], @omap.T[Term, TB]) -> @omap.T[Term, TA] raise
+pub fn[TA, TB, TC] merge_v6((Term) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise, @sorted_map.SortedMap[Term, TC], @sorted_map.SortedMap[Term, TB]) -> @sorted_map.SortedMap[Term, TA] raise
 
 pub fn metis(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
 pub fn metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
-pub fn[TA, TB] min_binding(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_opt(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v1(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v2(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v3(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v4(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v5(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v6(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v7(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_opt_v8(@omap.T[TA, TB]) -> (TA, TB)? raise
+pub fn[TA, TB] min_binding_opt_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB)?
 
-pub fn[TA, TB] min_binding_v1(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v1(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v2(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v2(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v3(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v3(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v4(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v4(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v5(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v5(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v6(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v6(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v7(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v7(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] min_binding_v8(@omap.T[TA, TB]) -> (TA, TB) raise
+pub fn[TA, TB] min_binding_v8(@sorted_map.SortedMap[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA] min_elt(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_opt(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v1(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v1(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v2(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v2(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v3(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v3(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v4(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v4(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v5(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v5(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v6(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v6(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_opt_v7(@oset.T[TA]) -> TA? raise
+pub fn[TA] min_elt_opt_v7(@sorted_set.SortedSet[TA]) -> TA?
 
-pub fn[TA] min_elt_v1(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v1(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_v2(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v2(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_v3(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v3(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_v4(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v4(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_v5(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v5(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_v6(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v6(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] min_elt_v7(@oset.T[TA]) -> TA raise
+pub fn[TA] min_elt_v7(@sorted_set.SortedSet[TA]) -> TA raise
 
 pub fn mk_conjp(@preterm.Preterm, @preterm.Preterm) -> @preterm.Preterm raise
 
@@ -1163,11 +1163,11 @@ pub fn name_v2((Bool, (String, @list.List[Term]))) -> String
 
 pub fn negative((Bool, (String, @list.List[Term]))) -> Bool
 
-pub fn[TA, TB] newmap_v2(Unit) -> @omap.T[TA, TB]
+pub fn[TA, TB] newmap_v2(Unit) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA, TB] newmap_v5(Unit) -> @omap.T[TA, TB]
+pub fn[TA, TB] newmap_v5(Unit) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA, TB] newmap_v6(Unit) -> @omap.T[TA, TB]
+pub fn[TA, TB] newmap_v6(Unit) -> @sorted_map.SortedMap[TA, TB]
 
 pub fn newvars(Int64) -> @list.List[Term] raise
 
@@ -1179,73 +1179,73 @@ pub fn norule(Thm) -> Thm raise
 
 pub fn[TA] nth_v1(Set[TA]) -> (Int64) -> TA raise
 
-pub fn[TA] null_v10(@oset.T[TA]) -> Bool
+pub fn[TA] null_v10(@sorted_set.SortedSet[TA]) -> Bool
 
-pub fn[TA, TB] null_v12(@omap.T[TA, TB]) -> Bool
+pub fn[TA, TB] null_v12(@sorted_map.SortedMap[TA, TB]) -> Bool
 
-pub fn[TA] null_v13(@oset.T[TA]) -> Bool
+pub fn[TA] null_v13(@sorted_set.SortedSet[TA]) -> Bool
 
-pub fn[TA, TB] null_v14(@omap.T[TA, TB]) -> Bool
+pub fn[TA, TB] null_v14(@sorted_map.SortedMap[TA, TB]) -> Bool
 
-pub fn[TA] null_v15(@oset.T[TA]) -> Bool
+pub fn[TA] null_v15(@sorted_set.SortedSet[TA]) -> Bool
 
-pub fn[TA, TB] null_v18(@omap.T[TA, TB]) -> Bool
+pub fn[TA, TB] null_v18(@sorted_map.SortedMap[TA, TB]) -> Bool
 
-pub fn[TA] null_v19(@oset.T[TA]) -> Bool
+pub fn[TA] null_v19(@sorted_set.SortedSet[TA]) -> Bool
 
-pub fn[TA, TB] null_v4(@omap.T[TA, TB]) -> Bool
+pub fn[TA, TB] null_v4(@sorted_map.SortedMap[TA, TB]) -> Bool
 
-pub fn[TA] null_v8(@oset.T[TA]) -> Bool
+pub fn[TA] null_v8(@sorted_set.SortedSet[TA]) -> Bool
 
 pub fn parents(Inference1) -> @list.List[Thm]
 
 pub fn[TA] partition_v1((TA) -> Bool raise) -> (Set[TA]) -> (Set[TA], Set[TA]) raise
 
-pub fn[TA] partition_v10((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v10((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v11((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v11((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v12((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v12((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v13((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v13((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v14((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v14((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v15((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v15((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v16((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v16((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v17((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v17((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v18((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v18((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v2((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v2((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA, TB] partition_v3((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v3((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v4((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v4((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v5((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v5((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v6((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v6((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v7((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v7((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
-pub fn[TA] partition_v8((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
+pub fn[TA] partition_v8((TA) -> Bool raise, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], @sorted_set.SortedSet[TA]) raise
 
-pub fn[TA, TB] partition_v9((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
+pub fn[TA, TB] partition_v9((TA) -> ((TB) -> Bool raise) raise, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) raise
 
 pub fn pathrule((Term) -> (Term, Thm) raise, (Bool, (String, @list.List[Term])), @list.List[Int64]) -> (Thm) -> Thm raise
 
 pub fn[TA] peek_v1(Set[TA]) -> (TA) -> TA? raise
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] peek_v3(@omap.T[TB, TA], TB) -> TA? raise
+pub fn[TA, TB : Compare + Eq + @lib.OCompare + @lib.OHash] peek_v3(@sorted_map.SortedMap[TB, TA], TB) -> TA? raise
 
-pub fn[TA] peek_v7(@omap.T[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> TA? raise
+pub fn[TA] peek_v7(@sorted_map.SortedMap[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> TA? raise
 
-pub fn[TA] peek_v8(@omap.T[Formula, TA], Formula) -> TA? raise
+pub fn[TA] peek_v8(@sorted_map.SortedMap[Formula, TA], Formula) -> TA? raise
 
-pub fn[TA] peek_v9(@omap.T[(Bool, (String, @list.List[Term])), TA], (Bool, (String, @list.List[Term]))) -> TA? raise
+pub fn[TA] peek_v9(@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], (Bool, (String, @list.List[Term]))) -> TA? raise
 
 pub fn perturbatom(Model, Valuation, ((String, @list.List[Term]), Bool)) -> Unit raise
 
@@ -1255,17 +1255,17 @@ pub fn perturbterm(Model, Valuation, (Term, @list.List[Int64])) -> Unit raise
 
 pub fn[TA] pick_v1(Set[TA]) -> TA raise
 
-pub fn[TA] pick_v2(@oset.T[TA]) -> TA raise
+pub fn[TA] pick_v2(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] pick_v3(@oset.T[TA]) -> TA raise
+pub fn[TA] pick_v3(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] pick_v4(@oset.T[TA]) -> TA raise
+pub fn[TA] pick_v4(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] pick_v5(@oset.T[TA]) -> TA raise
+pub fn[TA] pick_v5(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] pick_v6(@oset.T[TA]) -> TA raise
+pub fn[TA] pick_v6(@sorted_set.SortedSet[TA]) -> TA raise
 
-pub fn[TA] pick_v8(@oset.T[TA]) -> TA raise
+pub fn[TA] pick_v8(@sorted_set.SortedSet[TA]) -> TA raise
 
 pub fn print_id_tac(String, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
@@ -1279,7 +1279,7 @@ pub fn[TA] random_v1(Set[TA]) -> TA raise
 
 pub fn[TA] readiterator_v1(Iterator[TA, Unit]) -> TA
 
-pub fn redexes(Subst) -> @oset.T[String] raise
+pub fn redexes(Subst) -> @sorted_set.SortedSet[String] raise
 
 pub fn reduce(Rewrite) -> Rewrite raise
 
@@ -1287,17 +1287,17 @@ pub fn reflexivity() -> Thm
 
 pub fn relationcongruence(String, Int64) -> Thm raise
 
-pub fn relationnames(Formula) -> @oset.T[String] raise
+pub fn relationnames(Formula) -> @sorted_set.SortedSet[String] raise
 
-pub fn relations(Formula) -> @oset.T[(String, Int64)] raise
+pub fn relations(Formula) -> @sorted_set.SortedSet[(String, Int64)] raise
 
-pub fn relations_v1(@oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(String, Int64)] raise
+pub fn relations_v1(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[(String, Int64)] raise
 
 pub fn[TA] remove_v1(Set[TA]) -> (TA) -> Set[TA] raise
 
-pub fn[TA] remove_v10(Term, @omap.T[Term, TA]) -> @omap.T[Term, TA] raise
+pub fn[TA] remove_v10(Term, @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA]
 
-pub fn remove_v11(Term, @oset.T[Term]) -> @oset.T[Term] raise
+pub fn remove_v11(Term, @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
 
 pub fn repeatliterule(((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise, (Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
 
@@ -1305,9 +1305,9 @@ pub fn repeatrule((Thm) -> Thm raise, Thm) -> Thm raise
 
 pub fn reset_consts(Unit) -> Unit raise
 
-pub fn residuefreevars(Subst) -> @oset.T[String] raise
+pub fn residuefreevars(Subst) -> @sorted_set.SortedSet[String] raise
 
-pub fn restrict(Subst) -> (@oset.T[String]) -> Subst raise
+pub fn restrict(Subst) -> (@sorted_set.SortedSet[String]) -> Subst raise
 
 pub fn rewrconv_v1(Rewrite, (Term) -> ((Term) -> Int64? raise) raise) -> ((Term) -> (Term, Thm) raise) raise
 
@@ -1315,109 +1315,109 @@ pub fn rewrite(@list.List[((Term, Term), Thm)]) -> ((Thm) -> Thm raise) raise
 
 pub fn rewriteconv(Rewrite, (Term) -> ((Term) -> Int64? raise) raise) -> ((Term) -> (Term, Thm) raise) raise
 
-pub fn rewriteliteralsrule(Rewrite, (Term) -> ((Term) -> Int64? raise) raise) -> ((@oset.T[(Bool, (String, @list.List[Term]))]) -> ((Thm) -> Thm raise) raise) raise
+pub fn rewriteliteralsrule(Rewrite, (Term) -> ((Term) -> Int64? raise) raise) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((Thm) -> Thm raise) raise) raise
 
 pub fn rhs_v1(Formula) -> Term raise
 
 pub fn rhs_v2(Bool, (String, @list.List[Term])) -> Term raise
 
-pub fn setmkexists(@oset.T[String], Formula) -> Formula raise
+pub fn setmkexists(@sorted_set.SortedSet[String], Formula) -> Formula raise
 
-pub fn setmkforall(@oset.T[String], Formula) -> Formula raise
+pub fn setmkforall(@sorted_set.SortedSet[String], Formula) -> Formula raise
 
 pub fn show_types(Unit) -> Unit
 
 pub fn[TA] singleton_v1((TA) -> ((TA) -> Int64 raise) raise, TA) -> Set[TA] raise
 
-pub fn[TA] singleton_v15(TA) -> @oset.T[TA]
+pub fn[TA] singleton_v15(TA) -> @sorted_set.SortedSet[TA]
 
-pub fn[TA, TB] singleton_v16(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v16(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] singleton_v17(TA) -> @oset.T[TA]
+pub fn[TA] singleton_v17(TA) -> @sorted_set.SortedSet[TA]
 
-pub fn[TA, TB] singleton_v20(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v20(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] singleton_v22(TA) -> @oset.T[TA]
+pub fn[TA] singleton_v22(TA) -> @sorted_set.SortedSet[TA]
 
-pub fn[TA, TB] singleton_v24(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v24(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] singleton_v26(TA) -> @oset.T[TA]
+pub fn[TA] singleton_v26(TA) -> @sorted_set.SortedSet[TA]
 
-pub fn[TA, TB] singleton_v28(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v28(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA, TB] singleton_v3(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v3(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA, TB] singleton_v32(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v32(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] singleton_v34(TA) -> @oset.T[TA]
+pub fn[TA] singleton_v34(TA) -> @sorted_set.SortedSet[TA]
 
-pub fn[TA, TB] singleton_v5(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v5(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn[TA] singleton_v7(TA) -> @oset.T[TA]
+pub fn[TA] singleton_v7(TA) -> @sorted_set.SortedSet[TA]
 
-pub fn[TA, TB] singleton_v9(TA, TB) -> @omap.T[TA, TB]
+pub fn[TA, TB] singleton_v9(TA, TB) -> @sorted_map.SortedMap[TA, TB]
 
-pub fn size_v10(Subst) -> Int64 raise
+pub fn size_v10(Subst) -> Int64
 
-pub fn[TA, TB] size_v11(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] size_v11(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA] size_v12(@oset.T[TA]) -> Int64 raise
+pub fn[TA] size_v12(@sorted_set.SortedSet[TA]) -> Int64
 
-pub fn[TA, TB] size_v13(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] size_v13(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA] size_v14(@oset.T[TA]) -> Int64 raise
+pub fn[TA] size_v14(@sorted_set.SortedSet[TA]) -> Int64
 
-pub fn[TA, TB] size_v15(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] size_v15(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA, TB] size_v17(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] size_v17(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA] size_v18(@oset.T[TA]) -> Int64 raise
+pub fn[TA] size_v18(@sorted_set.SortedSet[TA]) -> Int64
 
-pub fn size_v23(Rewrite) -> Int64 raise
+pub fn size_v23(Rewrite) -> Int64
 
-pub fn[TA, TB] size_v3(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] size_v3(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA] size_v4(@oset.T[TA]) -> Int64 raise
+pub fn[TA] size_v4(@sorted_set.SortedSet[TA]) -> Int64
 
-pub fn[TA, TB] size_v8(@omap.T[TA, TB]) -> Int64 raise
+pub fn[TA, TB] size_v8(@sorted_map.SortedMap[TA, TB]) -> Int64
 
-pub fn[TA] size_v9(@oset.T[TA]) -> Int64 raise
+pub fn[TA] size_v9(@sorted_set.SortedSet[TA]) -> Int64
 
 pub fn specialize(Formula) -> Formula raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] split(TA, @omap.T[TA, TB]) -> (@omap.T[TA, TB], TB?, @omap.T[TA, TB]) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] split(TA, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], TB?, @sorted_map.SortedMap[TA, TB])
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] split_v1(TA, @omap.T[TA, TB]) -> (@omap.T[TA, TB], TB?, @omap.T[TA, TB]) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] split_v1(TA, @sorted_map.SortedMap[TA, TB]) -> (@sorted_map.SortedMap[TA, TB], TB?, @sorted_map.SortedMap[TA, TB])
 
-pub fn split_v10((String, @list.List[Term]), @oset.T[(String, @list.List[Term])]) -> (@oset.T[(String, @list.List[Term])], Bool, @oset.T[(String, @list.List[Term])]) raise
+pub fn split_v10((String, @list.List[Term]), @sorted_set.SortedSet[(String, @list.List[Term])]) -> (@sorted_set.SortedSet[(String, @list.List[Term])], Bool, @sorted_set.SortedSet[(String, @list.List[Term])])
 
-pub fn[TA] split_v12(Formula, @omap.T[Formula, TA]) -> (@omap.T[Formula, TA], TA?, @omap.T[Formula, TA]) raise
+pub fn[TA] split_v12(Formula, @sorted_map.SortedMap[Formula, TA]) -> (@sorted_map.SortedMap[Formula, TA], TA?, @sorted_map.SortedMap[Formula, TA])
 
-pub fn split_v13(Formula, @oset.T[Formula]) -> (@oset.T[Formula], Bool, @oset.T[Formula]) raise
+pub fn split_v13(Formula, @sorted_set.SortedSet[Formula]) -> (@sorted_set.SortedSet[Formula], Bool, @sorted_set.SortedSet[Formula])
 
-pub fn[TA] split_v14((Bool, (String, @list.List[Term])), @omap.T[(Bool, (String, @list.List[Term])), TA]) -> (@omap.T[(Bool, (String, @list.List[Term])), TA], TA?, @omap.T[(Bool, (String, @list.List[Term])), TA]) raise
+pub fn[TA] split_v14((Bool, (String, @list.List[Term])), @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> (@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], TA?, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA])
 
-pub fn split_v15((Bool, (String, @list.List[Term])), @oset.T[(Bool, (String, @list.List[Term]))]) -> (@oset.T[(Bool, (String, @list.List[Term]))], Bool, @oset.T[(Bool, (String, @list.List[Term]))]) raise
+pub fn split_v15((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Bool, @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))])
 
-pub fn[TA] split_v16(@oset.T[(Bool, (String, @list.List[Term]))], @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> (@omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA], TA?, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) raise
+pub fn[TA] split_v16(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> (@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], TA?, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA])
 
-pub fn split_v17(@oset.T[(Bool, (String, @list.List[Term]))], @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> (@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]], Bool, @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) raise
+pub fn split_v17(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]], Bool, @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]])
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] split_v2(TA, @oset.T[TA]) -> (@oset.T[TA], Bool, @oset.T[TA]) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] split_v2(TA, @sorted_set.SortedSet[TA]) -> (@sorted_set.SortedSet[TA], Bool, @sorted_set.SortedSet[TA])
 
-pub fn[TA] split_v3(String, @omap.T[String, TA]) -> (@omap.T[String, TA], TA?, @omap.T[String, TA]) raise
+pub fn[TA] split_v3(String, @sorted_map.SortedMap[String, TA]) -> (@sorted_map.SortedMap[String, TA], TA?, @sorted_map.SortedMap[String, TA])
 
-pub fn split_v4(String, @oset.T[String]) -> (@oset.T[String], Bool, @oset.T[String]) raise
+pub fn split_v4(String, @sorted_set.SortedSet[String]) -> (@sorted_set.SortedSet[String], Bool, @sorted_set.SortedSet[String])
 
-pub fn[TA] split_v5((String, Int64), @omap.T[(String, Int64), TA]) -> (@omap.T[(String, Int64), TA], TA?, @omap.T[(String, Int64), TA]) raise
+pub fn[TA] split_v5((String, Int64), @sorted_map.SortedMap[(String, Int64), TA]) -> (@sorted_map.SortedMap[(String, Int64), TA], TA?, @sorted_map.SortedMap[(String, Int64), TA])
 
-pub fn split_v6((String, Int64), @oset.T[(String, Int64)]) -> (@oset.T[(String, Int64)], Bool, @oset.T[(String, Int64)]) raise
+pub fn split_v6((String, Int64), @sorted_set.SortedSet[(String, Int64)]) -> (@sorted_set.SortedSet[(String, Int64)], Bool, @sorted_set.SortedSet[(String, Int64)])
 
-pub fn[TA] split_v7(Term, @omap.T[Term, TA]) -> (@omap.T[Term, TA], TA?, @omap.T[Term, TA]) raise
+pub fn[TA] split_v7(Term, @sorted_map.SortedMap[Term, TA]) -> (@sorted_map.SortedMap[Term, TA], TA?, @sorted_map.SortedMap[Term, TA])
 
-pub fn split_v8(Term, @oset.T[Term]) -> (@oset.T[Term], Bool, @oset.T[Term]) raise
+pub fn split_v8(Term, @sorted_set.SortedSet[Term]) -> (@sorted_set.SortedSet[Term], Bool, @sorted_set.SortedSet[Term])
 
-pub fn[TA] split_v9((String, @list.List[Term]), @omap.T[(String, @list.List[Term]), TA]) -> (@omap.T[(String, @list.List[Term]), TA], TA?, @omap.T[(String, @list.List[Term]), TA]) raise
+pub fn[TA] split_v9((String, @list.List[Term]), @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> (@sorted_map.SortedMap[(String, @list.List[Term]), TA], TA?, @sorted_map.SortedMap[(String, @list.List[Term]), TA])
 
 pub fn splitgoal(Formula) -> @list.List[Formula] raise
 
@@ -1433,19 +1433,19 @@ pub fn stripneg(Formula) -> (Int64, Formula) raise
 
 pub fn[TA] subset(Set[TA]) -> (Set[TA]) -> Bool raise
 
-pub fn subset_v11(@oset.T[Formula]) -> ((@oset.T[Formula]) -> Bool raise) raise
+pub fn subset_v11(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise
 
-pub fn subset_v15(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
+pub fn subset_v15(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] subset_v2(@oset.T[TA]) -> ((@oset.T[TA]) -> Bool raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] subset_v2(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise
 
-pub fn subset_v4(@oset.T[String]) -> ((@oset.T[String]) -> Bool raise) raise
+pub fn subset_v4(@sorted_set.SortedSet[String]) -> ((@sorted_set.SortedSet[String]) -> Bool raise) raise
 
-pub fn subset_v6(@oset.T[(String, Int64)]) -> ((@oset.T[(String, Int64)]) -> Bool raise) raise
+pub fn subset_v6(@sorted_set.SortedSet[(String, Int64)]) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) raise
 
-pub fn subset_v7(@oset.T[Term], @oset.T[Term]) -> Bool raise
+pub fn subset_v7(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> Bool
 
-pub fn subset_v9(@oset.T[(String, @list.List[Term])]) -> ((@oset.T[(String, @list.List[Term])]) -> Bool raise) raise
+pub fn subset_v9(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) raise
 
 pub fn subst_v2(Subst) -> ((Formula) -> Formula raise) raise
 
@@ -1457,7 +1457,7 @@ pub fn sym_v3((Bool, (String, @list.List[Term])), Thm) -> Thm raise
 
 pub fn symbols_v2(Formula) -> Int64 raise
 
-pub fn symbols_v4(@oset.T[(Bool, (String, @list.List[Term]))]) -> Int64 raise
+pub fn symbols_v4(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Int64 raise
 
 pub fn[TA] symmetricdifference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
@@ -1465,35 +1465,35 @@ pub fn termtoatom(Term) -> (String, @list.List[Term]) raise
 
 pub fn ternary((String, Int64)) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @omap.T[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash] thmreducible((Term) -> ((Term) -> Int64? raise) raise, @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)], TA, Thm) -> Bool raise
 
 pub fn[TA, TB] tolist(Map[TA, TB]) -> @list.List[(TA, TB)] raise
 
 pub fn[TA] tolist_v1(Set[TA]) -> @list.List[TA] raise
 
-pub fn[TA, TB] tolist_v11(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v11(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA] tolist_v12(@oset.T[TA]) -> @list.List[TA] raise
+pub fn[TA] tolist_v12(@sorted_set.SortedSet[TA]) -> @list.List[TA]
 
-pub fn[TA, TB] tolist_v13(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v13(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA] tolist_v14(@oset.T[TA]) -> @list.List[TA] raise
+pub fn[TA] tolist_v14(@sorted_set.SortedSet[TA]) -> @list.List[TA]
 
-pub fn[TA, TB] tolist_v15(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v15(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA, TB] tolist_v17(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v17(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA] tolist_v18(@oset.T[TA]) -> @list.List[TA] raise
+pub fn[TA] tolist_v18(@sorted_set.SortedSet[TA]) -> @list.List[TA]
 
-pub fn[TA, TB] tolist_v2(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v2(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA, TB] tolist_v3(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v3(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
 pub fn[TA] tolist_v5(Heap[TA]) -> @list.List[TA] raise
 
-pub fn[TA, TB] tolist_v8(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
+pub fn[TA, TB] tolist_v8(@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA] tolist_v9(@oset.T[TA]) -> @list.List[TA] raise
+pub fn[TA] tolist_v9(@sorted_set.SortedSet[TA]) -> @list.List[TA]
 
 pub fn[TA] top(Heap[TA]) -> TA raise
 
@@ -1507,13 +1507,13 @@ pub fn[TA] tostring_v10(TermNet[TA]) -> String
 
 pub fn[TA] tostring_v11(LiteralNet[TA]) -> String
 
-pub fn[TA] tostring_v12(Subsume[TA]) -> String raise
+pub fn[TA] tostring_v12(Subsume[TA]) -> String
 
 pub fn tostring_v13(Units) -> String
 
 pub fn tostring_v14(Clause1) -> String raise
 
-pub fn tostring_v15(Active) -> String raise
+pub fn tostring_v15(Active) -> String
 
 pub fn tostring_v16(Waiting) -> String
 
@@ -1527,29 +1527,29 @@ pub fn tostringorientoption(Orient?) -> String
 
 pub fn[TA, TB] transform_v1((TB) -> TA raise) -> ((Set[TB]) -> @list.List[TA] raise) raise
 
-pub fn[TA, TB] transform_v10((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] transform_v10((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB, TC] transform_v11((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB, TC] transform_v11((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise
 
-pub fn[TA, TB] transform_v12((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] transform_v12((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB, TC] transform_v13((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB, TC] transform_v13((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise
 
-pub fn[TA, TB] transform_v14((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] transform_v14((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB, TC] transform_v15((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB, TC] transform_v15((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise
 
-pub fn[TA, TB] transform_v16((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] transform_v16((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB, TC] transform_v2((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB, TC] transform_v2((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise
 
-pub fn[TA, TB, TC] transform_v3((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB, TC] transform_v3((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise
 
-pub fn[TA, TB] transform_v6((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] transform_v6((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB] transform_v8((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] transform_v8((TB) -> TA raise, @sorted_set.SortedSet[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB, TC] transform_v9((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB, TC] transform_v9((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise
 
 pub fn typecheck(@list.List[(String, @preterm.Pretype)]) -> (@preterm.Preterm) -> @kernel.Term raise
 
@@ -1559,69 +1559,69 @@ pub fn[TA, TB] union((((TA, TB), (TA, TB))) -> TB? raise, Map[TA, TB]) -> (Map[T
 
 pub fn[TA] union_v1(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
-pub fn[TA] union_v12(((String, Int64)) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[(String, Int64), TA], @omap.T[(String, Int64), TA]) -> @omap.T[(String, Int64), TA] raise
+pub fn[TA] union_v12(((String, Int64)) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[(String, Int64), TA], @sorted_map.SortedMap[(String, Int64), TA]) -> @sorted_map.SortedMap[(String, Int64), TA] raise
 
-pub fn[TA] union_v16((Term) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[Term, TA], @omap.T[Term, TA]) -> @omap.T[Term, TA] raise
+pub fn[TA] union_v16((Term) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[Term, TA], @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA] raise
 
-pub fn union_v17(@oset.T[Term], @oset.T[Term]) -> @oset.T[Term] raise
+pub fn union_v17(@sorted_set.SortedSet[Term], @sorted_set.SortedSet[Term]) -> @sorted_set.SortedSet[Term]
 
-pub fn[TA] union_v19(((String, @list.List[Term])) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[(String, @list.List[Term]), TA], @omap.T[(String, @list.List[Term]), TA]) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA] union_v19(((String, @list.List[Term])) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[(String, @list.List[Term]), TA], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] union_v2((TA) -> ((TB) -> ((TB) -> TB? raise) raise) raise, @omap.T[TA, TB], @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v2((TA) -> ((TB) -> ((TB) -> TB? raise) raise) raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] union_v20(((((String, @list.List[Term]), TA), ((String, @list.List[Term]), TA))) -> TA? raise, @omap.T[(String, @list.List[Term]), TA], @omap.T[(String, @list.List[Term]), TA]) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA] union_v20(((((String, @list.List[Term]), TA), ((String, @list.List[Term]), TA))) -> TA? raise, @sorted_map.SortedMap[(String, @list.List[Term]), TA], @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
 
-pub fn union_v22(@oset.T[(String, @list.List[Term])]) -> ((@oset.T[(String, @list.List[Term])]) -> @oset.T[(String, @list.List[Term])] raise) raise
+pub fn union_v22(@sorted_set.SortedSet[(String, @list.List[Term])]) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[(String, @list.List[Term])] raise) raise
 
-pub fn[TA] union_v23((Formula) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[Formula, TA], @omap.T[Formula, TA]) -> @omap.T[Formula, TA] raise
+pub fn[TA] union_v23((Formula) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[Formula, TA], @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise
 
-pub fn[TA] union_v24((((Formula, TA), (Formula, TA))) -> TA? raise, @omap.T[Formula, TA], @omap.T[Formula, TA]) -> @omap.T[Formula, TA] raise
+pub fn[TA] union_v24((((Formula, TA), (Formula, TA))) -> TA? raise, @sorted_map.SortedMap[Formula, TA], @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise
 
-pub fn union_v26(@oset.T[Formula]) -> ((@oset.T[Formula]) -> @oset.T[Formula] raise) raise
+pub fn union_v26(@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise
 
-pub fn[TA] union_v27(((Bool, (String, @list.List[Term]))) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[(Bool, (String, @list.List[Term])), TA], @omap.T[(Bool, (String, @list.List[Term])), TA]) -> @omap.T[(Bool, (String, @list.List[Term])), TA] raise
+pub fn[TA] union_v27(((Bool, (String, @list.List[Term]))) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
 
-pub fn[TA] union_v28(((((Bool, (String, @list.List[Term])), TA), ((Bool, (String, @list.List[Term])), TA))) -> TA? raise, @omap.T[(Bool, (String, @list.List[Term])), TA], @omap.T[(Bool, (String, @list.List[Term])), TA]) -> @omap.T[(Bool, (String, @list.List[Term])), TA] raise
+pub fn[TA] union_v28(((((Bool, (String, @list.List[Term])), TA), ((Bool, (String, @list.List[Term])), TA))) -> TA? raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA], @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] union_v3((((TA, TB), (TA, TB))) -> TB? raise, @omap.T[TA, TB], @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v3((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] union_v31((@oset.T[(Bool, (String, @list.List[Term]))]) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA], @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA] raise
+pub fn[TA] union_v31((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
-pub fn[TA] union_v32((((@oset.T[(Bool, (String, @list.List[Term]))], TA), (@oset.T[(Bool, (String, @list.List[Term]))], TA))) -> TA? raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA], @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA] raise
+pub fn[TA] union_v32((((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA), (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA))) -> TA? raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA], @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
-pub fn union_v34(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise) raise
+pub fn union_v34(@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] raise) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] union_v4((TA) -> ((TB) -> ((TB) -> TB? raise) raise) raise, @omap.T[TA, TB], @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v4((TA) -> ((TB) -> ((TB) -> TB? raise) raise) raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] union_v5((((TA, TB), (TA, TB))) -> TB? raise, @omap.T[TA, TB], @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] union_v5((((TA, TB), (TA, TB))) -> TB? raise, @sorted_map.SortedMap[TA, TB], @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union_v7(@oset.T[TA]) -> ((@oset.T[TA]) -> @oset.T[TA] raise) raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash] union_v7(@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise
 
-pub fn[TA] union_v8((String) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[String, TA], @omap.T[String, TA]) -> @omap.T[String, TA] raise
+pub fn[TA] union_v8((String) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @sorted_map.SortedMap[String, TA], @sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise
 
 pub fn[TA] unionlist(@list.List[Set[TA]]) -> Set[TA] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] update(TA, (TB?) -> TB? raise, @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] update(TA, (TB?) -> TB? raise, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] update_v1(TA, (TB?) -> TB? raise, @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
+pub fn[TA : Compare + Eq + @lib.OCompare + @lib.OHash, TB] update_v1(TA, (TB?) -> TB? raise, @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise
 
-pub fn[TA] update_v2(String, (TA?) -> TA? raise, @omap.T[String, TA]) -> @omap.T[String, TA] raise
+pub fn[TA] update_v2(String, (TA?) -> TA? raise, @sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise
 
-pub fn[TA] update_v3((String, Int64), (TA?) -> TA? raise, @omap.T[(String, Int64), TA]) -> @omap.T[(String, Int64), TA] raise
+pub fn[TA] update_v3((String, Int64), (TA?) -> TA? raise, @sorted_map.SortedMap[(String, Int64), TA]) -> @sorted_map.SortedMap[(String, Int64), TA] raise
 
-pub fn[TA] update_v4(Term, (TA?) -> TA? raise, @omap.T[Term, TA]) -> @omap.T[Term, TA] raise
+pub fn[TA] update_v4(Term, (TA?) -> TA? raise, @sorted_map.SortedMap[Term, TA]) -> @sorted_map.SortedMap[Term, TA] raise
 
-pub fn[TA] update_v5((String, @list.List[Term]), (TA?) -> TA? raise, @omap.T[(String, @list.List[Term]), TA]) -> @omap.T[(String, @list.List[Term]), TA] raise
+pub fn[TA] update_v5((String, @list.List[Term]), (TA?) -> TA? raise, @sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise
 
-pub fn[TA] update_v6(Formula, (TA?) -> TA? raise, @omap.T[Formula, TA]) -> @omap.T[Formula, TA] raise
+pub fn[TA] update_v6(Formula, (TA?) -> TA? raise, @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise
 
-pub fn[TA] update_v7((Bool, (String, @list.List[Term])), (TA?) -> TA? raise, @omap.T[(Bool, (String, @list.List[Term])), TA]) -> @omap.T[(Bool, (String, @list.List[Term])), TA] raise
+pub fn[TA] update_v7((Bool, (String, @list.List[Term])), (TA?) -> TA? raise, @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise
 
-pub fn[TA] update_v8(@oset.T[(Bool, (String, @list.List[Term]))], (TA?) -> TA? raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]) -> @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA] raise
+pub fn[TA] update_v8(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], (TA?) -> TA? raise, @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise
 
 pub fn[TA, TB] values(Map[TB, TA]) -> @list.List[TA] raise
 
-pub fn variantnum_v1(@oset.T[String]) -> (String) -> String raise
+pub fn variantnum_v1(@sorted_set.SortedSet[String]) -> (String) -> String raise
 
 pub fn waiting(Resolution) -> Waiting
 
@@ -1647,7 +1647,7 @@ pub(all) enum Active {
 
 pub(all) struct ActiveT {
   parameters : Parameters5
-  clauses : @omap.T[Int64, Clause1]
+  clauses : @sorted_map.SortedMap[Int64, Clause1]
   units : Units
   rewrite : Rewrite
   subsume : Subsume[Clause1]
@@ -1712,14 +1712,14 @@ pub impl @lib.OCompare for Edge
 pub impl @lib.OHash for Edge
 
 pub(all) struct Fixed {
-  functions : @omap.T[(String, Int64), (Size) -> (@list.List[Int64]) -> Int64? raise]
-  relations : @omap.T[(String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise]
+  functions : @sorted_map.SortedMap[(String, Int64), (Size) -> (@list.List[Int64]) -> Int64? raise]
+  relations : @sorted_map.SortedMap[(String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise]
 }
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FixedMap {
-  functionmap : @omap.T[(String, Int64), String]
-  relationmap : @omap.T[(String, Int64), String]
+  functionmap : @sorted_map.SortedMap[(String, Int64), String]
+  relationmap : @sorted_map.SortedMap[(String, Int64), String]
 }
 pub fn FixedMap::equal(Self, Self) -> Bool
 pub fn FixedMap::not_equal(Self, Self) -> Bool
@@ -1732,7 +1732,7 @@ pub impl @lib.OHash for FixedMap
 #alias(Elt5)
 #alias(Key6)
 #alias(T18)
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, @debug.Debug)
 pub(all) enum Formula {
   True
   False
@@ -1759,7 +1759,7 @@ pub(all) enum Heap[TA] {
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Inference1 {
-  Axiom(@oset.T[(Bool, (String, @list.List[Term]))])
+  Axiom(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))])
   Assume((String, @list.List[Term]))
   Subst(Subst, Thm)
   Resolve((String, @list.List[Term]), Thm, Thm)
@@ -1858,8 +1858,8 @@ pub(all) enum Map[TA, TB] {
 
 pub(all) struct Model {
   sizem : Int64
-  fixedfunctions : @omap.T[(String, Int64), (@list.List[Int64]) -> Int64? raise]
-  fixedrelations : @omap.T[(String, Int64), (@list.List[Int64]) -> Bool? raise]
+  fixedfunctions : @sorted_map.SortedMap[(String, Int64), (@list.List[Int64]) -> Int64? raise]
+  fixedrelations : @sorted_map.SortedMap[(String, Int64), (@list.List[Int64]) -> Bool? raise]
   randomfunctions : Tables
   randomrelations : Tables
 }
@@ -1886,14 +1886,14 @@ pub impl @lib.OCompare for ModelTerm
 pub impl @lib.OHash for ModelTerm
 
 pub(all) enum NeqConvs {
-  Neq_convs(@omap.T[(Bool, (String, @list.List[Term])), (Term) -> (Term, Thm) raise])
+  Neq_convs(@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), (Term) -> (Term, Thm) raise])
 }
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Net[TA] {
   Result(@list.List[TA])
   Single(Qterm, Net[TA])
-  Multiple(Net[TA]?, @omap.T[(String, Int64), Net[TA]])
+  Multiple(Net[TA]?, @sorted_map.SortedMap[(String, Int64), Net[TA]])
 }
 pub fn[TA : Eq] Net::equal(Self[TA], Self[TA]) -> Bool
 pub fn[TA : Eq] Net::not_equal(Self[TA], Self[TA]) -> Bool
@@ -1936,7 +1936,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for Node1[TA]
 #derive(Eq, @debug.Debug)
 pub(all) struct NonunitT[TA] {
   nextid : Int64
-  clauses : @omap.T[Int64, (@list.List[(Bool, (String, @list.List[Term]))], @oset.T[(Bool, (String, @list.List[Term]))], TA)]
+  clauses : @sorted_map.SortedMap[Int64, (@list.List[(Bool, (String, @list.List[Term]))], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)]
   fstlits : LiteralNet[(Int64, Int64)]
   sndlits : LiteralNet[(Int64, Int64)]
 }
@@ -2046,10 +2046,10 @@ pub(all) enum Rewrite {
 
 pub(all) struct RewriteT {
   order : (Term) -> ((Term) -> Int64? raise) raise
-  known : @omap.T[Int64, (((Term, Term), Thm), Orient?)]
+  known : @sorted_map.SortedMap[Int64, (((Term, Term), Thm), Orient?)]
   redexes : TermNet[(Int64, Orient)]
   subterms : TermNet[(Int64, Bool, @list.List[Int64])]
-  waiting : @oset.T[Int64]
+  waiting : @sorted_set.SortedSet[Int64]
 }
 
 pub(all) enum Set[TA] {
@@ -2089,7 +2089,7 @@ pub(all) enum State {
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Subst {
-  Subst(@omap.T[String, Term])
+  Subst(@sorted_map.SortedMap[String, Term])
 }
 pub fn Subst::equal(Self, Self) -> Bool
 pub fn Subst::not_equal(Self, Self) -> Bool
@@ -2101,8 +2101,8 @@ pub impl @lib.OHash for Subst
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Subsume[TA] {
-  empty : @list.List[(@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA)]
-  unitn : LiteralNet[((Bool, (String, @list.List[Term])), @oset.T[(Bool, (String, @list.List[Term]))], TA)]
+  empty : @list.List[(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Subst, TA)]
+  unitn : LiteralNet[((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)]
   nonunit : NonunitT[TA]
 }
 pub fn[TA : Eq] Subsume::equal(Self[TA], Self[TA]) -> Bool
@@ -2129,7 +2129,7 @@ pub impl @lib.OHash for Table
 pub(all) struct Tables {
   domainsize : Int64
   rangesize : Int64
-  tablemap : @ref.Ref[@omap.T[(String, Int64), Table]]
+  tablemap : @ref.Ref[@sorted_map.SortedMap[(String, Int64), Table]]
 }
 pub fn Tables::ocompare(Self, Self) -> Int32
 pub fn Tables::ohash_visit(Self, @lib.OHasher) -> Unit
@@ -2151,6 +2151,7 @@ pub fn Term::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Term::to_repr(Self) -> @debug.Repr
 pub impl @lib.OCompare for Term
 pub impl @lib.OHash for Term
+pub impl Compare for Term
 
 #alias(AtomNet)
 #derive(Eq, @debug.Debug)
@@ -2167,7 +2168,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for TermNet[TA]
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Thm {
-  Thm(@oset.T[(Bool, (String, @list.List[Term]))], (InferenceType, @list.List[Thm]))
+  Thm(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], (InferenceType, @list.List[Thm]))
 }
 pub fn Thm::equal(Self, Self) -> Bool
 pub fn Thm::not_equal(Self, Self) -> Bool
@@ -2204,7 +2205,7 @@ pub impl @lib.OHash for Units
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Valuation {
-  Valuation(@omap.T[String, Int64])
+  Valuation(@sorted_map.SortedMap[String, Int64])
 }
 pub fn Valuation::equal(Self, Self) -> Bool
 pub fn Valuation::not_equal(Self, Self) -> Bool
@@ -2226,7 +2227,7 @@ pub(all) struct WaitingT {
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Weight {
-  Weight(@omap.T[String, Int64], Int64)
+  Weight(@sorted_map.SortedMap[String, Int64], Int64)
 }
 pub fn Weight::equal(Self, Self) -> Bool
 pub fn Weight::not_equal(Self, Self) -> Bool
@@ -2239,7 +2240,7 @@ pub impl @lib.OHash for Weight
 // Type aliases
 pub type Atom = (String, @list.List[Term])
 
-pub type Clause = @oset.T[(Bool, (String, @list.List[Term]))]
+pub type Clause = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
 pub type ClauseId = Int64
 
@@ -2265,7 +2266,7 @@ pub type Elt4 = (String, @list.List[Term])
 
 pub type Elt6 = (Bool, (String, @list.List[Term]))
 
-pub type Elt7 = @oset.T[(Bool, (String, @list.List[Term]))]
+pub type Elt7 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
 pub type Equation = ((Term, Term), Thm)
 
@@ -2299,29 +2300,29 @@ pub type Key5 = (String, @list.List[Term])
 
 pub type Key7 = (Bool, (String, @list.List[Term]))
 
-pub type Key8 = @oset.T[(Bool, (String, @list.List[Term]))]
+pub type Key8 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
 pub type Literal = (Bool, (String, @list.List[Term]))
 
 pub type Literule = ((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
 
-pub type Map2[TA] = @omap.T[Int64, TA]
+pub type Map2[TA] = @sorted_map.SortedMap[Int64, TA]
 
-pub type Map3[TA] = @omap.T[String, TA]
+pub type Map3[TA] = @sorted_map.SortedMap[String, TA]
 
-pub type Map4[TA] = @omap.T[String, TA]
+pub type Map4[TA] = @sorted_map.SortedMap[String, TA]
 
-pub type Map5[TA] = @omap.T[(String, Int64), TA]
+pub type Map5[TA] = @sorted_map.SortedMap[(String, Int64), TA]
 
-pub type Map6[TA] = @omap.T[(String, @list.List[Term]), TA]
+pub type Map6[TA] = @sorted_map.SortedMap[(String, @list.List[Term]), TA]
 
-pub type Map7[TA] = @omap.T[Formula, TA]
+pub type Map7[TA] = @sorted_map.SortedMap[Formula, TA]
 
-pub type Map8[TA] = @omap.T[(Bool, (String, @list.List[Term])), TA]
+pub type Map8[TA] = @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]
 
-pub type Map9[TA] = @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]
+pub type Map9[TA] = @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]
 
-pub type ModelClause = (@oset.T[String], @oset.T[(Bool, (String, @list.List[Term]))])
+pub type ModelClause = (@sorted_set.SortedSet[String], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))])
 
 pub type Name = String
 
@@ -2343,67 +2344,67 @@ pub type RelationName = String
 
 pub type Rule = (Thm) -> Thm raise
 
-pub type Set1 = @oset.T[Int64]
+pub type Set1 = @sorted_set.SortedSet[Int64]
 
-pub type Set2 = @oset.T[String]
+pub type Set2 = @sorted_set.SortedSet[String]
 
-pub type Set3 = @oset.T[(String, Int64)]
+pub type Set3 = @sorted_set.SortedSet[(String, Int64)]
 
-pub type Set4 = @oset.T[(String, @list.List[Term])]
+pub type Set4 = @sorted_set.SortedSet[(String, @list.List[Term])]
 
-pub type Set5 = @oset.T[Formula]
+pub type Set5 = @sorted_set.SortedSet[Formula]
 
-pub type Set6 = @oset.T[(Bool, (String, @list.List[Term]))]
+pub type Set6 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
-pub type Set7 = @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]
+pub type Set7 = @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
 pub type T = Int64
 
-pub type T1[TA] = @omap.T[Int64, TA]
+pub type T1[TA] = @sorted_map.SortedMap[Int64, TA]
 
-pub type T10[TA] = @omap.T[(String, Int64), TA]
+pub type T10[TA] = @sorted_map.SortedMap[(String, Int64), TA]
 
-pub type T11 = @oset.T[(String, Int64)]
+pub type T11 = @sorted_set.SortedSet[(String, Int64)]
 
-pub type T13[TA] = @omap.T[Term, TA]
+pub type T13[TA] = @sorted_map.SortedMap[Term, TA]
 
-pub type T14 = @oset.T[Term]
+pub type T14 = @sorted_set.SortedSet[Term]
 
 pub type T15 = (String, @list.List[Term])
 
-pub type T16[TA] = @omap.T[(String, @list.List[Term]), TA]
+pub type T16[TA] = @sorted_map.SortedMap[(String, @list.List[Term]), TA]
 
-pub type T17 = @oset.T[(String, @list.List[Term])]
+pub type T17 = @sorted_set.SortedSet[(String, @list.List[Term])]
 
-pub type T19[TA] = @omap.T[Formula, TA]
+pub type T19[TA] = @sorted_map.SortedMap[Formula, TA]
 
 pub type T2 = String
 
-pub type T20 = @oset.T[Formula]
+pub type T20 = @sorted_set.SortedSet[Formula]
 
 pub type T21 = (Bool, (String, @list.List[Term]))
 
-pub type T22[TA] = @omap.T[(Bool, (String, @list.List[Term])), TA]
+pub type T22[TA] = @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]
 
-pub type T23 = @oset.T[(Bool, (String, @list.List[Term]))]
+pub type T23 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
-pub type T24 = @oset.T[(Bool, (String, @list.List[Term]))]
+pub type T24 = @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]
 
-pub type T25[TA] = @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA]
+pub type T25[TA] = @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]
 
-pub type T26 = @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]
+pub type T26 = @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]
 
-pub type T3[TA] = @omap.T[String, TA]
+pub type T3[TA] = @sorted_map.SortedMap[String, TA]
 
 pub type T4 = Int64
 
-pub type T5 = @oset.T[Int64]
+pub type T5 = @sorted_set.SortedSet[Int64]
 
 pub type T6 = String
 
-pub type T7[TA] = @omap.T[String, TA]
+pub type T7[TA] = @sorted_map.SortedMap[String, TA]
 
-pub type T8 = @oset.T[String]
+pub type T8 = @sorted_set.SortedSet[String]
 
 pub type T9 = (String, Int64)
 

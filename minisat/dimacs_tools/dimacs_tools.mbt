@@ -7,11 +7,11 @@ fn step_1() -> Unit {
 }
 
 ///|
-let sat_var_map_c : @lib.Cell[Ref[(Int64, @omap.T[@kernel.Term, (@kernel.Term, Int64)])]] = @lib.Cell::new("sat_var_map")
+let sat_var_map_c : @lib.Cell[Ref[(Int64, @sorted_map.SortedMap[@kernel.Term, (@kernel.Term, Int64)])]] = @lib.Cell::new("sat_var_map")
 
 ///|
 /// `sat_var_map`
-pub fn sat_var_map() -> Ref[(Int64, @omap.T[@kernel.Term, (@kernel.Term, Int64)])] {
+pub fn sat_var_map() -> Ref[(Int64, @sorted_map.SortedMap[@kernel.Term, (@kernel.Term, Int64)])] {
   sat_var_map_c.get()
 }
 
@@ -87,7 +87,7 @@ pub fn lookup_sat_num(x4 : Int64) -> @kernel.Term raise {
 
 ///|
 /// `showSatVarMap`
-pub fn showsatvarmap(x5 : Unit) -> ((Int64, @list.List[(@kernel.Term, Int64)])) raise {
+pub fn showsatvarmap(x5 : Unit) -> ((Int64, @list.List[(@kernel.Term, Int64)])) {
   let _ = x5
   let (c, st) = sat_var_map().val
   (c, @lib.map(fn(x6 : (@kernel.Term, (@kernel.Term, Int64))) -> (@kernel.Term, Int64) {

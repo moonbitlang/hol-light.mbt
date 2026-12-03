@@ -316,7 +316,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] issameclause(x39 : TA, x40 : TA) ->
 
 ///|
 /// `getNextRootClause`
-pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 : Int64, x45 : @list.List[Int64], x46 : FixedArray[@kernel.Term]) -> ((Int64, (@kernel.Term, @oset.T[(Bool, Int64)]))) raise {
+pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 : Int64, x45 : @list.List[Int64], x46 : FixedArray[@kernel.Term]) -> ((Int64, (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]))) raise {
   let scl = x41
   let vc = x42
   let cc = x43
@@ -326,7 +326,7 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
   let rc = @lib.array_get(rcv, @lib.int64_to_int(lr))
   let rcl = @basics.disjuncts(rc)
   let lnl = @lib.map(literaltoint3, rcl)
-  let lns = @lib.fold_left(fn(x47 : @oset.T[(Bool, Int64)], x48 : (Bool, Int64)) -> @oset.T[(Bool, Int64)] raise {
+  let lns = @lib.fold_left(fn(x47 : @sorted_set.SortedSet[(Bool, Int64)], x48 : (Bool, Int64)) -> @sorted_set.SortedSet[(Bool, Int64)] {
     let s = x47
     let e = x48
     @sat_common_tools.add_v1(e, s)

@@ -60,7 +60,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIMES = os.path.join(ROOT, "tools", "test_times.tsv")
 # hol.ml's hand-ported files and the support packages
 QUICK = ["kernel", "lib", "num", "pp", "basics", "nets", "printer", "preterm", "lexer", "parserutil",
-         "equal", "bool", "drule", "tactics", "itab", "simp", "omap", "oset", "testkit", "tests/forall"]
+         "equal", "bool", "drule", "tactics", "itab", "simp", "testkit", "tests/forall"]
 # test packages in subdirectories that check core packages
 CORE_TESTS = ["tests/hol_printer"]
 SKIP_DIRS = {"tools", "_build", "target"}

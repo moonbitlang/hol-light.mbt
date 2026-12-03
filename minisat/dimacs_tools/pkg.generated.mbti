@@ -3,7 +3,7 @@ package "bobzhang/hol_light/minisat/dimacs_tools"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/omap",
+  "moonbitlang/core/immut/sorted_map",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -43,9 +43,9 @@ pub fn read_dimacs(String) -> @kernel.Term raise
 
 pub fn sat_var_arr() -> @ref.Ref[FixedArray[@kernel.Term]]
 
-pub fn sat_var_map() -> @ref.Ref[(Int64, @omap.T[@kernel.Term, (@kernel.Term, Int64)])]
+pub fn sat_var_map() -> @ref.Ref[(Int64, @sorted_map.SortedMap[@kernel.Term, (@kernel.Term, Int64)])]
 
-pub fn showsatvarmap(Unit) -> (Int64, @list.List[(@kernel.Term, Int64)]) raise
+pub fn showsatvarmap(Unit) -> (Int64, @list.List[(@kernel.Term, Int64)])
 
 pub fn termtodimacs(@kernel.Term) -> @list.List[@list.List[(Bool, Int64)]] raise
 

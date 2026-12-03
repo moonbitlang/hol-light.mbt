@@ -642,6 +642,76 @@ impl OHash for RatioRecord with fn ohash_visit(self, h) {
 }
 
 ///|
+pub impl[K : OCompare, V : OCompare] OCompare for @sorted_map.SortedMap[K, V] with fn ocompare(
+  self,
+  other,
+) {
+  let a = self.to_array()
+  let b = other.to_array()
+  let n = @cmp.minimum(a.length(), b.length())
+  for i = 0; i < n; i = i + 1 {
+    let c = a[i].0.ocompare(b[i].0)
+    if c != 0 {
+      return c
+    }
+    let c = a[i].1.ocompare(b[i].1)
+    if c != 0 {
+      return c
+    }
+  }
+  a.length().compare(b.length())
+}
+
+///|
+pub impl[K : OHash, V : OHash] OHash for @sorted_map.SortedMap[K, V] with fn ohash_visit(
+  self,
+  h,
+) {
+  let arr = self.to_array()
+  if arr.is_empty() {
+    h.int(0L)
+  } else {
+    h.block(0, arr.length())
+    for kv in arr {
+      h.field(kv)
+    }
+  }
+}
+
+///|
+pub impl[A : OCompare] OCompare for @sorted_set.SortedSet[A] with fn ocompare(
+  self,
+  other,
+) {
+  let a = self.to_array()
+  let b = other.to_array()
+  let n = @cmp.minimum(a.length(), b.length())
+  for i = 0; i < n; i = i + 1 {
+    let c = a[i].ocompare(b[i])
+    if c != 0 {
+      return c
+    }
+  }
+  a.length().compare(b.length())
+}
+
+///|
+pub impl[A : OHash] OHash for @sorted_set.SortedSet[A] with fn ohash_visit(
+  self,
+  h,
+) {
+  let arr = self.to_array()
+  if arr.is_empty() {
+    h.int(0L)
+  } else {
+    h.block(0, arr.length())
+    for x in arr {
+      h.field(x)
+    }
+  }
+}
+
+///|
 /// `Hashtbl.hash` on `num`, through OCaml's representation (checked
 /// against OCaml for small, large and rational values).
 pub impl OHash for @num.Num with fn ohash_visit(self, h) {
