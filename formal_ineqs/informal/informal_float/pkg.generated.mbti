@@ -9,13 +9,13 @@ import {
 }
 
 // Values
-pub fn[TA, TB, TC] abs_float(TC, TA, TB) -> (Bool, TA, TB) raise
+pub fn[TA, TB, TC] abs_float(TC, TA, TB) -> (Bool, TA, TB)
 
 pub fn add_float_hi(Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
 pub fn add_float_lo(Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
-pub fn badd(Bool, Bool) -> Bool raise
+pub fn badd(Bool, Bool) -> Bool
 
 pub fn dest_float(Bool, @bigint.BigInt, Int64) -> (Bool, @num.Num, Int64) raise
 
@@ -37,9 +37,9 @@ pub fn float4() -> (Bool, @bigint.BigInt, Int64)
 
 pub fn float_of_ifloat((Bool, @bigint.BigInt, Int64)) -> Double raise
 
-pub fn[TA] ge0_float(Bool, @bigint.BigInt, TA) -> Bool raise
+pub fn[TA] ge0_float(Bool, @bigint.BigInt, TA) -> Bool
 
-pub fn[TA] gt0_float(Bool, @bigint.BigInt, TA) -> Bool raise
+pub fn[TA] gt0_float(Bool, @bigint.BigInt, TA) -> Bool
 
 pub fn hi_float(Int64, (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
@@ -49,7 +49,7 @@ pub fn inv_float_hi(Int64, (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigI
 
 pub fn inv_float_lo(Int64, (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
-pub fn[TA] le0_float(Bool, @bigint.BigInt, TA) -> Bool raise
+pub fn[TA] le0_float(Bool, @bigint.BigInt, TA) -> Bool
 
 pub fn le_float((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> Bool raise
 
@@ -59,7 +59,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn[TA] lt0_float(Bool, @bigint.BigInt, TA) -> Bool raise
+pub fn[TA] lt0_float(Bool, @bigint.BigInt, TA) -> Bool
 
 pub fn lt_float((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> Bool raise
 
@@ -75,7 +75,7 @@ pub fn mk_float(Int64, Int64) -> (Bool, @bigint.BigInt, Int64) raise
 
 pub fn mk_num_float(@num.Num) -> (Bool, @bigint.BigInt, Int64) raise
 
-pub fn mk_small_num_float(Int64) -> (Bool, @bigint.BigInt, Int64) raise
+pub fn mk_small_num_float(Int64) -> (Bool, @bigint.BigInt, Int64)
 
 pub fn mul_float_eq((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
@@ -83,7 +83,7 @@ pub fn mul_float_hi(Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt,
 
 pub fn mul_float_lo(Int64, (Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 
-pub fn[TA, TB] neg_float(Bool, TA, TB) -> (Bool, TA, TB) raise
+pub fn[TA, TB] neg_float(Bool, TA, TB) -> (Bool, TA, TB)
 
 pub fn num_exp_add((@bigint.BigInt, Int64)) -> (((@bigint.BigInt, Int64)) -> (@bigint.BigInt, Int64) raise) raise
 
@@ -107,7 +107,7 @@ pub fn print_ifloat((Bool, @bigint.BigInt, Int64)) -> Unit raise
 
 pub fn print_ifloat_fmt(@pp.Formatter, (Bool, @bigint.BigInt, Int64)) -> Unit raise
 
-pub fn sign_float(Bool, @bigint.BigInt, Int64) -> Bool raise
+pub fn sign_float(Bool, @bigint.BigInt, Int64) -> Bool
 
 pub fn sqrt_float_hi(Int64, (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
 

@@ -25,7 +25,7 @@ pub fn inttoprefixedliteral(Int64) -> @kernel.Term raise
 
 pub fn literaltoint(@kernel.Term) -> (Bool, Int64) raise
 
-pub fn literaltostring(Bool, Int64) -> String raise
+pub fn literaltostring(Bool, Int64) -> String
 
 pub fn load() -> Unit
 

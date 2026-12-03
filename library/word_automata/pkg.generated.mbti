@@ -15,7 +15,7 @@ pub fn bit_push_conv(@kernel.Term) -> @kernel.Thm raise
 
 pub fn bit_word_shladd() -> @kernel.Thm
 
-pub fn carrying(@kernel.Term) -> Bool raise
+pub fn carrying(@kernel.Term) -> Bool
 
 pub fn characterize_int_min_tac((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
@@ -31,7 +31,7 @@ pub fn expand_shift_conv(@kernel.Term) -> @kernel.Thm raise
 
 pub fn horn_word_auto_tac((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
-pub fn is_shr(@kernel.Term) -> Bool raise
+pub fn is_shr(@kernel.Term) -> Bool
 
 pub fn ival_lt_0_elim_thm() -> @kernel.Thm
 

@@ -31,7 +31,7 @@ pub fn load_alone() -> Unit
 
 pub fn load_thm(String) -> Unit raise
 
-pub fn mem_thm(@kernel.Term) -> Bool raise
+pub fn mem_thm(@kernel.Term) -> Bool
 
 pub fn old_prove((@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise
 
@@ -43,15 +43,15 @@ pub fn prove_by_refinement(@kernel.Term, @list.List[((@list.List[(String, @kerne
 
 pub fn prove_by_refinement_v1(@kernel.Term, @list.List[((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise]) -> @kernel.Thm raise
 
-pub fn remove_thm(@kernel.Term) -> Unit raise
+pub fn remove_thm(@kernel.Term) -> Unit
 
-pub fn save_thm(@kernel.Thm) -> Unit raise
+pub fn save_thm(@kernel.Thm) -> Unit
 
 pub fn saved_thm() -> @ref.Ref[@lib.OHashtbl[@kernel.Term, @kernel.Thm]]
 
 pub fn set_fast_load(String) -> Unit raise
 
-pub fn set_slow_load(Unit) -> Unit raise
+pub fn set_slow_load(Unit) -> Unit
 
 // Errors
 

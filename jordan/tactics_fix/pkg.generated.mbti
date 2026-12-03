@@ -21,7 +21,7 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mem_hashstring(String) -> Bool raise
+pub fn mem_hashstring(String) -> Bool
 
 pub fn memhash_of_string(String) -> Int64 raise
 
@@ -37,9 +37,9 @@ pub fn[TA] print_hyp(TA, (String, @kernel.Thm)) -> Unit raise
 
 pub fn print_hyps(Int64, @list.List[(String, @kernel.Thm)]) -> Unit raise
 
-pub fn remove_hashstring(String) -> Unit raise
+pub fn remove_hashstring(String) -> Unit
 
-pub fn rename_var(Int64, @kernel.Term) -> @kernel.Term raise
+pub fn rename_var(Int64, @kernel.Term) -> @kernel.Term
 
 pub fn save_hashstring(String) -> Unit raise
 

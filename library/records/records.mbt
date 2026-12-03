@@ -2,7 +2,7 @@
 
 ///|
 /// the_record_types
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   the_record_types_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -118,7 +118,7 @@ fn step_3() -> Unit raise {
         (
           tyname_rec,
           @lib.map(
-            fn(x12 : (String, @kernel.HolType)) -> @kernel.HolType raise {
+            fn(x12 : (String, @kernel.HolType)) -> @kernel.HolType {
               x12.1
             },
             fields,
@@ -135,7 +135,7 @@ fn step_3() -> Unit raise {
       let t14 = @kernel.type_of(left)
       let leftys = @basics.mk_fun_ty(@kernel.type_of(left), t14)
       let fnms = @lib.map(
-        fn(x15 : (String, @kernel.HolType)) -> String raise { x15.0 },
+        fn(x15 : (String, @kernel.HolType)) -> String { x15.0 },
         fields,
       )
       let defs = @lib.map2(
@@ -220,14 +220,14 @@ pub fn get_record_components(
         })(
           (fn(
             x23 : (@list.List[@kernel.Term], @kernel.Term),
-          ) -> @kernel.Term raise {
+          ) -> @kernel.Term {
             x23.1
           })(x24),
         )
       })(
         (fn(
           x25 : @kernel.Term,
-        ) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+        ) -> (@list.List[@kernel.Term], @kernel.Term) {
           @basics.strip_forall(x25)
         })(x26),
       )
@@ -290,7 +290,7 @@ pub fn record_strongly_valid_component_thms(
             @simp.gen_rewrite_tac(
               fn(
                 x35 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 x35
               },
               @list.List([@components.strongly_valid_component()]),
@@ -361,7 +361,7 @@ pub fn record_orthogonality_thms(
   let (ith, cth) = (x49, x50)
   let cmps = get_record_components(cth)
   let dps = @lib.filter(
-    fn(x51 : (@kernel.Term, @kernel.Term)) -> Bool raise {
+    fn(x51 : (@kernel.Term, @kernel.Term)) -> Bool {
       let (a, b) = x51
       a != b
     },
@@ -369,7 +369,7 @@ pub fn record_orthogonality_thms(
       fn(
         x52 : @kernel.Term,
         x53 : @kernel.Term,
-      ) -> (@kernel.Term, @kernel.Term) raise {
+      ) -> (@kernel.Term, @kernel.Term) {
         let a_1 = x52
         let b_1 = x53
         (a_1, b_1)

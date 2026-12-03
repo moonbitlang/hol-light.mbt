@@ -382,13 +382,13 @@ pub fn first(tacl : List[Tactic]) -> Tactic {
 
 ///|
 /// `MAP_EVERY tacf lst`
-pub fn[A] map_every(tacf : (A) -> Tactic raise, lst : List[A]) -> Tactic raise {
+pub fn[A] map_every(tacf : (A) -> Tactic raise?, lst : List[A]) -> Tactic raise? {
   every(@lib.map(tacf, lst))
 }
 
 ///|
 /// `MAP_FIRST tacf lst`
-pub fn[A] map_first(tacf : (A) -> Tactic raise, lst : List[A]) -> Tactic raise {
+pub fn[A] map_first(tacf : (A) -> Tactic raise?, lst : List[A]) -> Tactic raise? {
   first(@lib.map(tacf, lst))
 }
 

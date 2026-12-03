@@ -82,7 +82,7 @@ pub fn translate_interval_const() -> @kernel.Thm {
 /// translate_pi2
 fn step_6() -> Unit raise {
   let c_tm = @term_syntax.parse_term("pi / real_of_num(2)")
-  translate_pi2_c.set(fn(x10 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  translate_pi2_c.set(fn(x10 : Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let pp = x10
     fn(x11 : @kernel.Thm) -> @kernel.Thm raise {
       let x_th = x11

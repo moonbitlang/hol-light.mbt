@@ -162,7 +162,7 @@ pub fn sat_fileopen(x1 : String) -> @lib.InChannel raise {
 
 ///|
 /// `sat_fileclose`
-pub fn sat_fileclose(x2 : @lib.InChannel) -> Unit raise {
+pub fn sat_fileclose(x2 : @lib.InChannel) -> Unit {
   let is_ = x2
   @lib.close_in(is_)
 }
@@ -178,23 +178,23 @@ pub fn sat_getchar(x3 : @lib.InChannel) -> Int raise {
 /// `sat_getint`
 pub fn sat_getint(x4 : @lib.InChannel) -> Int64 raise {
   let is_ = x4
-  let land : (Int) -> ((Int) -> Int raise) raise = fn(x5 : Int) -> ((Int) -> Int raise) raise {
-    fn(x6 : Int) -> Int raise {
+  let land : (Int) -> ((Int) -> Int raise) raise = fn(x5 : Int) -> ((Int) -> Int raise) {
+    fn(x6 : Int) -> Int {
       (x5 & x6)
     }
   }
-  let lor : (Int) -> ((Int) -> Int raise) raise = fn(x7 : Int) -> ((Int) -> Int raise) raise {
-    fn(x8 : Int) -> Int raise {
+  let lor : (Int) -> ((Int) -> Int raise) raise = fn(x7 : Int) -> ((Int) -> Int raise) {
+    fn(x8 : Int) -> Int {
       (x7 | x8)
     }
   }
-  let lsl : (Int) -> ((Int64) -> Int raise) raise = fn(x9 : Int) -> ((Int64) -> Int raise) raise {
-    fn(x10 : Int64) -> Int raise {
+  let lsl : (Int) -> ((Int64) -> Int raise) raise = fn(x9 : Int) -> ((Int64) -> Int raise) {
+    fn(x10 : Int64) -> Int {
       (x9 << @lib.int64_to_int(x10))
     }
   }
-  let lsr : (Int) -> ((Int64) -> Int raise) raise = fn(x11 : Int) -> ((Int64) -> Int raise) raise {
-    fn(x12 : Int64) -> Int raise {
+  let lsr : (Int) -> ((Int64) -> Int raise) raise = fn(x11 : Int) -> ((Int64) -> Int raise) {
+    fn(x12 : Int64) -> Int {
       (x11 >> @lib.int64_to_int(x12))
     }
   }
@@ -309,7 +309,7 @@ pub fn is_compl(x37 : Int64, x38 : Int64) -> Bool raise {
 
 ///|
 /// `isSameClause`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] issameclause(x39 : TA, x40 : TA) -> Bool raise {
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash] issameclause(x39 : TA, x40 : TA) -> Bool {
   let (il, sl) = (x39, x40)
   (Int::to_int64(@lib.compare(il, sl)) == 0L)
 }
@@ -332,13 +332,13 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
     @sat_common_tools.add_v1(e, s)
   }, @sat_common_tools.empty_v1(), lnl)
   let slnl = @lib.list_sort(fn(x51 : Int64, x52 : Int64) -> Int raise {
-    let s53 = (fn(x49 : Int64) -> ((Int64) -> Int64 raise) raise {
-      fn(x50 : Int64) -> Int64 raise {
+    let s53 = (fn(x49 : Int64) -> ((Int64) -> Int64 raise) {
+      fn(x50 : Int64) -> Int64 {
         Int::to_int64(@lib.compare(x49, x50))
       }
     })(x51)
     @lib.int64_to_int(s53(x52))
-  }, @lib.setify(@lib.map(fn(x54 : (Bool, Int64)) -> Int64 raise {
+  }, @lib.setify(@lib.map(fn(x54 : (Bool, Int64)) -> Int64 {
     let (isn, vi) = x54
     if isn {
       ((2L * vi) + 1L)
@@ -525,6 +525,6 @@ pub fn[TA] parseminisatproof(x95 : Int64, x96 : String, x97 : TA, x98 : FixedArr
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

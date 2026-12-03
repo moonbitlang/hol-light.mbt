@@ -81,7 +81,7 @@ pub fn inst_eq_thm(x4 : (@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@
       (fn(x7 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(((x6 : @kernel.Thm) => @bool.specl(insts, x6))(x7))
       })(((x8 : @kernel.Thm) => @bool.genl(vars, x8))(x9))
-    })((fn(x11 : @kernel.Thm) -> @kernel.Thm raise {
+    })((fn(x11 : @kernel.Thm) -> @kernel.Thm {
       ((x10 : @kernel.Thm) => @kernel.inst_type(ty_bind, x10))(x11)
     })(x12))
   })(@bool.disch_all(th))
@@ -91,7 +91,7 @@ pub fn inst_eq_thm(x4 : (@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@
 /// `applicable_rewrites`
 pub fn applicable_rewrites(x13 : @kernel.Term) -> @list.List[@kernel.Thm] raise {
   let tm = x13
-  let applicable_rewrite : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x14 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let applicable_rewrite : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x14 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let tm_1 = x14
     fn(x15 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x15
@@ -113,7 +113,7 @@ pub fn applicable_rewrites(x13 : @kernel.Term) -> @list.List[@kernel.Thm] raise 
   let t19 = @environment.system_rewrites().val
   let t17 = applicable_rewrite(tm)
   @lib.mapfilter(fn(x18 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
-    t17((fn(x16 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
+    t17((fn(x16 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
       x16.1
     })(x18))
   }, t19)
@@ -142,7 +142,7 @@ pub fn assump_inst_hyps(x24 : @list.List[@kernel.Term], x25 : @kernel.Term, x26 
   try {
     let (_, tm_bind, ty_bind) = @drule.term_match(@list.List([]), @lib.hd(hyps), assump)
     let bind = (tm_bind, ty_bind)
-    if @lib.set_eq(vars, @lib.map(fn(x27 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+    if @lib.set_eq(vars, @lib.map(fn(x27 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
       x27.1
     }, bind.0)) {
       bind
@@ -190,7 +190,7 @@ pub fn inst_frees_in_hyps(x31 : @list.List[@kernel.Term], x32 : @kernel.Thm) -> 
   let th = x32
   try {
     let hyps = @kernel.hyp(th)
-    let hyp_frees = @lib.setify(@lib.flat(@lib.map(fn(x33 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+    let hyp_frees = @lib.setify(@lib.flat(@lib.map(fn(x33 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x33)
     }, hyps)))
     let vars = @lib.subtract(hyp_frees, @kernel.frees(@kernel.concl(th)))
@@ -451,7 +451,7 @@ pub fn multi_disj_disch(x66 : (@list.List[@kernel.Term], @list.List[@kernel.Term
       let t68 = @equal.rand_conv(@simp.rewr_conv(or_t()))
       (x69 : @kernel.Thm) => @equal.conv_rule(t68, x69)
     } else {
-      fn(x70 : @kernel.Thm) -> @kernel.Thm raise {
+      fn(x70 : @kernel.Thm) -> @kernel.Thm {
         x70
       }
     }

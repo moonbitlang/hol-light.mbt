@@ -20,7 +20,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] triple_index(x1 : @list.List[TA]) -
 
 ///|
 /// tmp
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   tmp_c.set(Ref::{ val: @bool.truth() })
 }
 

@@ -80,7 +80,7 @@ pub impl @lib.OHash for VerificationParameters with fn ohash_visit(self, h) {
 
 ///|
 /// default_params
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   default_params_c.set(VerificationParameters::{ allow_derivatives: true, convex_flag: false, mono_pass_flag: true, raw_intervals0: true, raw_intervals1: true, adaptive_precision: true, eps: 0.0, eps_width: 1.0e-12, test_certificate: false })
 }
 
@@ -157,7 +157,7 @@ pub fn add_constant_interval(x2 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `test_expression`
-pub fn test_expression(x3 : @list.List[String], x4 : @list.List[String]) -> ((@kernel.Term) -> Bool raise) raise {
+pub fn test_expression(x3 : @list.List[String], x4 : @list.List[String]) -> ((@kernel.Term) -> Bool raise) {
   let bin_ops = x3
   let unary_ops = x4
   let test_vector : (@kernel.Term) -> ((String, @kernel.HolType), Int64) raise = fn(x6 : @kernel.Term) -> ((String, @kernel.HolType), Int64) raise {
@@ -219,7 +219,7 @@ fn test_unary_l(test_vector : (@kernel.Term) -> ((String, @kernel.HolType), Int6
 
 ///|
 /// is_poly
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   let bin_ops = @list.List(["real_add", "real_mul", "real_sub", "real_pow"])
   let unary_ops = @list.List(["real_neg"])
   is_poly_c.set(test_expression(bin_ops, unary_ops))
@@ -236,80 +236,80 @@ pub fn is_poly(x : @kernel.Term) -> Bool raise {
 
 ///|
 /// mk_funs
-fn step_3() -> Unit raise {
-  let bin_ops : @list.List[(String, (Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise)] = @list.List([("real_add", fn(x143 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise {
-    fn(x144 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-      fn(x145 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+fn step_3() -> Unit {
+  let bin_ops : @list.List[(String, (Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise)] = @list.List([("real_add", fn(x143 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) {
+    fn(x144 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+      fn(x145 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
         mk_add_l(x143, x144, x145)
       }
     }
-  }), ("real_sub", fn(x146 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise {
-    fn(x147 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-      fn(x148 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("real_sub", fn(x146 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) {
+    fn(x147 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+      fn(x148 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
         mk_sub_l(x146, x147, x148)
       }
     }
-  }), ("real_mul", fn(x149 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise {
-    fn(x150 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-      fn(x151 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("real_mul", fn(x149 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) {
+    fn(x150 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+      fn(x151 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
         mk_mul_l(x149, x150, x151)
       }
     }
   })])
-  let unary_ops : @list.List[(String, (Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise)] = @list.List([("real_neg", fn(x152 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x153 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  let unary_ops : @list.List[(String, (Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise)] = @list.List([("real_neg", fn(x152 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x153 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_neg_l(x152, x153)
     }
-  }), ("real_abs", fn(x154 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x155 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("real_abs", fn(x154 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x155 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_real_abs_l(x154, x155)
     }
-  }), ("sqrt", fn(x156 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x157 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("sqrt", fn(x156 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x157 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_sqrt_l(x156, x157)
     }
-  }), ("exp", fn(x158 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x159 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("exp", fn(x158 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x159 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_exp_l(x158, x159)
     }
-  }), ("log", fn(x160 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x161 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("log", fn(x160 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x161 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_log_l(x160, x161)
     }
-  }), ("atn", fn(x162 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x163 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("atn", fn(x162 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x163 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_atn_l(x162, x163)
     }
-  }), ("cos", fn(x164 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x165 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("cos", fn(x164 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x165 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_cos_l(x164, x165)
     }
-  }), ("sin", fn(x166 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x167 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("sin", fn(x166 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x167 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_sin_l(x166, x167)
     }
-  }), ("asn", fn(x168 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x169 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("asn", fn(x168 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x169 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_asn_l(x168, x169)
     }
-  }), ("acs", fn(x170 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x171 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("acs", fn(x170 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x171 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_acs_l(x170, x171)
     }
-  }), ("matan", fn(x172 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x173 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("matan", fn(x172 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x173 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_matan_l(x172, x173)
     }
-  }), ("real_inv", fn(x174 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
-    fn(x175 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+  }), ("real_inv", fn(x174 : Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
+    fn(x175 : ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       mk_inv_l(x174, x175)
     }
   })])
   let mk_funs_rec = (x176 : Int64, x177 : Int64, x178 : @kernel.Term) => mk_funs_rec_l(bin_ops, unary_ops, x176, x177, x178)
   let _ = (x180 : Int64, x181 : Int64, x182 : @kernel.Term, x183 : @kernel.Term) => mk_bin_l(bin_ops, unary_ops, x180, x181, x182, x183)
   let _ = (x184 : Int64, x185 : Int64, x186 : @kernel.Term, x187 : @kernel.Term) => mk_unary_l(bin_ops, unary_ops, x184, x185, x186, x187)
-  mk_funs_c.set(fn(x189 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise {
-    fn(x190 : Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise {
+  mk_funs_c.set(fn(x189 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) {
+    fn(x190 : Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) {
       fn(x191 : @kernel.Term) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
         mk_funs_rec(x189, x190, x191)
       }
@@ -327,13 +327,13 @@ pub fn mk_funs(x : Int64) -> ((Int64) -> ((@kernel.Term) -> ((Int64) -> ((Int64)
 }
 
 ///|
-fn[TA, TB] mk_add_l(x11 : Int64, x12 : ((Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise), x13 : ((Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TA, TB] mk_add_l(x11 : Int64, x12 : ((Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise), x13 : ((Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n = x11
   let (f1, ti1) = x12
   let (f2, ti2) = x13
-  (fn(x14 : Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) raise {
+  (fn(x14 : Int64) -> ((Int64) -> ((TA) -> @kernel.Thm raise) raise) {
     let p1 = x14
-    fn(x15 : Int64) -> ((TA) -> @kernel.Thm raise) raise {
+    fn(x15 : Int64) -> ((TA) -> @kernel.Thm raise) {
       let p2 = x15
       fn(x16 : TA) -> @kernel.Thm raise {
         let x = x16
@@ -342,9 +342,9 @@ fn[TA, TB] mk_add_l(x11 : Int64, x12 : ((Int64) -> ((Int64) -> ((TA) -> @kernel.
         @m_taylor_arith2.eval_m_taylor_add2(n, p1, p2, a, b)
       }
     }
-  }, fn(x17 : Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x17 : Int64) -> ((Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_1 = x17
-    fn(x18 : Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x18 : Int64) -> ((TB) -> @informal_taylor.MTaylorInterval raise) {
       let p2_1 = x18
       fn(x19 : TB) -> @informal_taylor.MTaylorInterval raise {
         let x_1 = x19
@@ -357,13 +357,13 @@ fn[TA, TB] mk_add_l(x11 : Int64, x12 : ((Int64) -> ((Int64) -> ((TA) -> @kernel.
 }
 
 ///|
-fn[TC, TD] mk_sub_l(x20 : Int64, x21 : ((Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise), x22 : ((Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TC, TD] mk_sub_l(x20 : Int64, x21 : ((Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise), x22 : ((Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_1 = x20
   let (f1_1, ti1_1) = x21
   let (f2_1, ti2_1) = x22
-  (fn(x23 : Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) raise {
+  (fn(x23 : Int64) -> ((Int64) -> ((TC) -> @kernel.Thm raise) raise) {
     let p1_2 = x23
-    fn(x24 : Int64) -> ((TC) -> @kernel.Thm raise) raise {
+    fn(x24 : Int64) -> ((TC) -> @kernel.Thm raise) {
       let p2_2 = x24
       fn(x25 : TC) -> @kernel.Thm raise {
         let x_2 = x25
@@ -372,9 +372,9 @@ fn[TC, TD] mk_sub_l(x20 : Int64, x21 : ((Int64) -> ((Int64) -> ((TC) -> @kernel.
         @m_taylor_arith2.eval_m_taylor_sub2(n_1, p1_2, p2_2, a_2, b_2)
       }
     }
-  }, fn(x26 : Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x26 : Int64) -> ((Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_3 = x26
-    fn(x27 : Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x27 : Int64) -> ((TD) -> @informal_taylor.MTaylorInterval raise) {
       let p2_3 = x27
       fn(x28 : TD) -> @informal_taylor.MTaylorInterval raise {
         let x_3 = x28
@@ -387,13 +387,13 @@ fn[TC, TD] mk_sub_l(x20 : Int64, x21 : ((Int64) -> ((Int64) -> ((TC) -> @kernel.
 }
 
 ///|
-fn[TE, TF] mk_mul_l(x29 : Int64, x30 : ((Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise), x31 : ((Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TE, TF] mk_mul_l(x29 : Int64, x30 : ((Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise), x31 : ((Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_2 = x29
   let (f1_2, ti1_2) = x30
   let (f2_2, ti2_2) = x31
-  (fn(x32 : Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) raise {
+  (fn(x32 : Int64) -> ((Int64) -> ((TE) -> @kernel.Thm raise) raise) {
     let p1_4 = x32
-    fn(x33 : Int64) -> ((TE) -> @kernel.Thm raise) raise {
+    fn(x33 : Int64) -> ((TE) -> @kernel.Thm raise) {
       let p2_4 = x33
       fn(x34 : TE) -> @kernel.Thm raise {
         let x_4 = x34
@@ -402,9 +402,9 @@ fn[TE, TF] mk_mul_l(x29 : Int64, x30 : ((Int64) -> ((Int64) -> ((TE) -> @kernel.
         @m_taylor_arith2.eval_m_taylor_mul2(n_2, p1_4, p2_4, a_4, b_4)
       }
     }
-  }, fn(x35 : Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x35 : Int64) -> ((Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_5 = x35
-    fn(x36 : Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x36 : Int64) -> ((TF) -> @informal_taylor.MTaylorInterval raise) {
       let p2_5 = x36
       fn(x37 : TF) -> @informal_taylor.MTaylorInterval raise {
         let x_5 = x37
@@ -423,9 +423,9 @@ fn[TG, TH] mk_pow_l(x38 : Int64, x39 : ((Int64) -> ((Int64) -> ((TG) -> @kernel.
   let k = x40
   let eval_pow : (Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = @m_taylor_arith.eval_m_taylor_pow(k)
   let ieval_pow : (Int64) -> ((Int64) -> ((@informal_taylor.MTaylorInterval) -> @informal_taylor.MTaylorInterval raise) raise) raise = @informal_taylor.eval_m_taylor_pow(k)
-  (fn(x41 : Int64) -> ((Int64) -> ((TG) -> @kernel.Thm raise) raise) raise {
+  (fn(x41 : Int64) -> ((Int64) -> ((TG) -> @kernel.Thm raise) raise) {
     let p1_6 = x41
-    fn(x42 : Int64) -> ((TG) -> @kernel.Thm raise) raise {
+    fn(x42 : Int64) -> ((TG) -> @kernel.Thm raise) {
       let p2_6 = x42
       fn(x43 : TG) -> @kernel.Thm raise {
         let x_6 = x43
@@ -433,9 +433,9 @@ fn[TG, TH] mk_pow_l(x38 : Int64, x39 : ((Int64) -> ((Int64) -> ((TG) -> @kernel.
         eval_pow(n_3)(p1_6)(p2_6)(a_6)
       }
     }
-  }, fn(x44 : Int64) -> ((Int64) -> ((TH) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x44 : Int64) -> ((Int64) -> ((TH) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_7 = x44
-    fn(x45 : Int64) -> ((TH) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x45 : Int64) -> ((TH) -> @informal_taylor.MTaylorInterval raise) {
       let p2_7 = x45
       fn(x46 : TH) -> @informal_taylor.MTaylorInterval raise {
         let x_7 = x46
@@ -447,12 +447,12 @@ fn[TG, TH] mk_pow_l(x38 : Int64, x39 : ((Int64) -> ((Int64) -> ((TG) -> @kernel.
 }
 
 ///|
-fn[TI, TJ, TK, TL, TM, TN] mk_neg_l(x47 : Int64, x48 : ((TK) -> ((TJ) -> ((TI) -> @kernel.Thm raise) raise) raise, (TN) -> ((TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((TK) -> ((TJ) -> ((TI) -> @kernel.Thm raise) raise) raise, (TN) -> ((TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TI, TJ, TK, TL, TM, TN] mk_neg_l(x47 : Int64, x48 : ((TK) -> ((TJ) -> ((TI) -> @kernel.Thm raise) raise) raise, (TN) -> ((TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((TK) -> ((TJ) -> ((TI) -> @kernel.Thm raise) raise) raise, (TN) -> ((TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_4 = x47
   let (f1_4, ti1_4) = x48
-  (fn(x49 : TK) -> ((TJ) -> ((TI) -> @kernel.Thm raise) raise) raise {
+  (fn(x49 : TK) -> ((TJ) -> ((TI) -> @kernel.Thm raise) raise) {
     let p1_8 = x49
-    fn(x50 : TJ) -> ((TI) -> @kernel.Thm raise) raise {
+    fn(x50 : TJ) -> ((TI) -> @kernel.Thm raise) {
       let p2_8 = x50
       fn(x51 : TI) -> @kernel.Thm raise {
         let x_8 = x51
@@ -460,9 +460,9 @@ fn[TI, TJ, TK, TL, TM, TN] mk_neg_l(x47 : Int64, x48 : ((TK) -> ((TJ) -> ((TI) -
         @m_taylor_arith2.eval_m_taylor_neg2(n_4)(a_8)
       }
     }
-  }, fn(x52 : TN) -> ((TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x52 : TN) -> ((TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_9 = x52
-    fn(x53 : TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x53 : TM) -> ((TL) -> @informal_taylor.MTaylorInterval raise) {
       let p2_9 = x53
       fn(x54 : TL) -> @informal_taylor.MTaylorInterval raise {
         let x_9 = x54
@@ -474,12 +474,12 @@ fn[TI, TJ, TK, TL, TM, TN] mk_neg_l(x47 : Int64, x48 : ((TK) -> ((TJ) -> ((TI) -
 }
 
 ///|
-fn[TO, TP, TQ, TR] mk_real_abs_l(x55 : Int64, x56 : ((TP) -> ((Int64) -> ((TO) -> @kernel.Thm raise) raise) raise, (TR) -> ((Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((TP) -> ((Int64) -> ((TO) -> @kernel.Thm raise) raise) raise, (TR) -> ((Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TO, TP, TQ, TR] mk_real_abs_l(x55 : Int64, x56 : ((TP) -> ((Int64) -> ((TO) -> @kernel.Thm raise) raise) raise, (TR) -> ((Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((TP) -> ((Int64) -> ((TO) -> @kernel.Thm raise) raise) raise, (TR) -> ((Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_5 = x55
   let (f1_5, ti1_5) = x56
-  (fn(x57 : TP) -> ((Int64) -> ((TO) -> @kernel.Thm raise) raise) raise {
+  (fn(x57 : TP) -> ((Int64) -> ((TO) -> @kernel.Thm raise) raise) {
     let p1_10 = x57
-    fn(x58 : Int64) -> ((TO) -> @kernel.Thm raise) raise {
+    fn(x58 : Int64) -> ((TO) -> @kernel.Thm raise) {
       let p2_10 = x58
       fn(x59 : TO) -> @kernel.Thm raise {
         let x_10 = x59
@@ -487,9 +487,9 @@ fn[TO, TP, TQ, TR] mk_real_abs_l(x55 : Int64, x56 : ((TP) -> ((Int64) -> ((TO) -
         @m_taylor_arith2.eval_m_taylor_abs2(n_5, p2_10, a_10)
       }
     }
-  }, fn(x60 : TR) -> ((Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x60 : TR) -> ((Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_11 = x60
-    fn(x61 : Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x61 : Int64) -> ((TQ) -> @informal_taylor.MTaylorInterval raise) {
       let p2_11 = x61
       fn(x62 : TQ) -> @informal_taylor.MTaylorInterval raise {
         let x_11 = x62
@@ -501,12 +501,12 @@ fn[TO, TP, TQ, TR] mk_real_abs_l(x55 : Int64, x56 : ((TP) -> ((Int64) -> ((TO) -
 }
 
 ///|
-fn[TS, TT] mk_sqrt_l(x63 : Int64, x64 : ((Int64) -> ((Int64) -> ((TS) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TS) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TS, TT] mk_sqrt_l(x63 : Int64, x64 : ((Int64) -> ((Int64) -> ((TS) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TS) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_6 = x63
   let (f1_6, ti1_6) = x64
-  (fn(x65 : Int64) -> ((Int64) -> ((TS) -> @kernel.Thm raise) raise) raise {
+  (fn(x65 : Int64) -> ((Int64) -> ((TS) -> @kernel.Thm raise) raise) {
     let p1_12 = x65
-    fn(x66 : Int64) -> ((TS) -> @kernel.Thm raise) raise {
+    fn(x66 : Int64) -> ((TS) -> @kernel.Thm raise) {
       let p2_12 = x66
       fn(x67 : TS) -> @kernel.Thm raise {
         let x_12 = x67
@@ -514,9 +514,9 @@ fn[TS, TT] mk_sqrt_l(x63 : Int64, x64 : ((Int64) -> ((Int64) -> ((TS) -> @kernel
         @m_taylor_arith2.eval_m_taylor_sqrt2(n_6, p1_12, p2_12, a_12)
       }
     }
-  }, fn(x68 : Int64) -> ((Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x68 : Int64) -> ((Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_13 = x68
-    fn(x69 : Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x69 : Int64) -> ((TT) -> @informal_taylor.MTaylorInterval raise) {
       let p2_13 = x69
       fn(x70 : TT) -> @informal_taylor.MTaylorInterval raise {
         let x_13 = x70
@@ -528,12 +528,12 @@ fn[TS, TT] mk_sqrt_l(x63 : Int64, x64 : ((Int64) -> ((Int64) -> ((TS) -> @kernel
 }
 
 ///|
-fn[TU, TV] mk_inv_l(x71 : Int64, x72 : ((Int64) -> ((Int64) -> ((TU) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TU) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TU, TV] mk_inv_l(x71 : Int64, x72 : ((Int64) -> ((Int64) -> ((TU) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TU) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_7 = x71
   let (f1_7, ti1_7) = x72
-  (fn(x73 : Int64) -> ((Int64) -> ((TU) -> @kernel.Thm raise) raise) raise {
+  (fn(x73 : Int64) -> ((Int64) -> ((TU) -> @kernel.Thm raise) raise) {
     let p1_14 = x73
-    fn(x74 : Int64) -> ((TU) -> @kernel.Thm raise) raise {
+    fn(x74 : Int64) -> ((TU) -> @kernel.Thm raise) {
       let p2_14 = x74
       fn(x75 : TU) -> @kernel.Thm raise {
         let x_14 = x75
@@ -541,9 +541,9 @@ fn[TU, TV] mk_inv_l(x71 : Int64, x72 : ((Int64) -> ((Int64) -> ((TU) -> @kernel.
         @m_taylor_arith2.eval_m_taylor_inv2(n_7, p1_14, p2_14, a_14)
       }
     }
-  }, fn(x76 : Int64) -> ((Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x76 : Int64) -> ((Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_15 = x76
-    fn(x77 : Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x77 : Int64) -> ((TV) -> @informal_taylor.MTaylorInterval raise) {
       let p2_15 = x77
       fn(x78 : TV) -> @informal_taylor.MTaylorInterval raise {
         let x_15 = x78
@@ -555,12 +555,12 @@ fn[TU, TV] mk_inv_l(x71 : Int64, x72 : ((Int64) -> ((Int64) -> ((TU) -> @kernel.
 }
 
 ///|
-fn[TW, TX] mk_exp_l(x79 : Int64, x80 : ((Int64) -> ((Int64) -> ((TW) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TW) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TW, TX] mk_exp_l(x79 : Int64, x80 : ((Int64) -> ((Int64) -> ((TW) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TW) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_8 = x79
   let (f1_8, ti1_8) = x80
-  (fn(x81 : Int64) -> ((Int64) -> ((TW) -> @kernel.Thm raise) raise) raise {
+  (fn(x81 : Int64) -> ((Int64) -> ((TW) -> @kernel.Thm raise) raise) {
     let p1_16 = x81
-    fn(x82 : Int64) -> ((TW) -> @kernel.Thm raise) raise {
+    fn(x82 : Int64) -> ((TW) -> @kernel.Thm raise) {
       let p2_16 = x82
       fn(x83 : TW) -> @kernel.Thm raise {
         let x_16 = x83
@@ -568,9 +568,9 @@ fn[TW, TX] mk_exp_l(x79 : Int64, x80 : ((Int64) -> ((Int64) -> ((TW) -> @kernel.
         @m_taylor_arith2.eval_m_taylor_exp2(n_8, p1_16, p2_16, a_16)
       }
     }
-  }, fn(x84 : Int64) -> ((Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x84 : Int64) -> ((Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_17 = x84
-    fn(x85 : Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x85 : Int64) -> ((TX) -> @informal_taylor.MTaylorInterval raise) {
       let p2_17 = x85
       fn(x86 : TX) -> @informal_taylor.MTaylorInterval raise {
         let x_17 = x86
@@ -582,12 +582,12 @@ fn[TW, TX] mk_exp_l(x79 : Int64, x80 : ((Int64) -> ((Int64) -> ((TW) -> @kernel.
 }
 
 ///|
-fn[TY, TZ] mk_log_l(x87 : Int64, x88 : ((Int64) -> ((Int64) -> ((TY) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TY) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TY, TZ] mk_log_l(x87 : Int64, x88 : ((Int64) -> ((Int64) -> ((TY) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TY) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_9 = x87
   let (f1_9, ti1_9) = x88
-  (fn(x89 : Int64) -> ((Int64) -> ((TY) -> @kernel.Thm raise) raise) raise {
+  (fn(x89 : Int64) -> ((Int64) -> ((TY) -> @kernel.Thm raise) raise) {
     let p1_18 = x89
-    fn(x90 : Int64) -> ((TY) -> @kernel.Thm raise) raise {
+    fn(x90 : Int64) -> ((TY) -> @kernel.Thm raise) {
       let p2_18 = x90
       fn(x91 : TY) -> @kernel.Thm raise {
         let x_18 = x91
@@ -595,9 +595,9 @@ fn[TY, TZ] mk_log_l(x87 : Int64, x88 : ((Int64) -> ((Int64) -> ((TY) -> @kernel.
         @m_taylor_arith2.eval_m_taylor_log2(n_9, p1_18, p2_18, a_18)
       }
     }
-  }, fn(x92 : Int64) -> ((Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x92 : Int64) -> ((Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_19 = x92
-    fn(x93 : Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x93 : Int64) -> ((TZ) -> @informal_taylor.MTaylorInterval raise) {
       let p2_19 = x93
       fn(x94 : TZ) -> @informal_taylor.MTaylorInterval raise {
         let x_19 = x94
@@ -609,12 +609,12 @@ fn[TY, TZ] mk_log_l(x87 : Int64, x88 : ((Int64) -> ((Int64) -> ((TY) -> @kernel.
 }
 
 ///|
-fn[TBA, TBB] mk_atn_l(x95 : Int64, x96 : ((Int64) -> ((Int64) -> ((TBA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TBA, TBB] mk_atn_l(x95 : Int64, x96 : ((Int64) -> ((Int64) -> ((TBA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBA) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_10 = x95
   let (f1_10, ti1_10) = x96
-  (fn(x97 : Int64) -> ((Int64) -> ((TBA) -> @kernel.Thm raise) raise) raise {
+  (fn(x97 : Int64) -> ((Int64) -> ((TBA) -> @kernel.Thm raise) raise) {
     let p1_20 = x97
-    fn(x98 : Int64) -> ((TBA) -> @kernel.Thm raise) raise {
+    fn(x98 : Int64) -> ((TBA) -> @kernel.Thm raise) {
       let p2_20 = x98
       fn(x99 : TBA) -> @kernel.Thm raise {
         let x_20 = x99
@@ -622,9 +622,9 @@ fn[TBA, TBB] mk_atn_l(x95 : Int64, x96 : ((Int64) -> ((Int64) -> ((TBA) -> @kern
         @m_taylor_arith2.eval_m_taylor_atn2(n_10, p1_20, p2_20, a_20)
       }
     }
-  }, fn(x100 : Int64) -> ((Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x100 : Int64) -> ((Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_21 = x100
-    fn(x101 : Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x101 : Int64) -> ((TBB) -> @informal_taylor.MTaylorInterval raise) {
       let p2_21 = x101
       fn(x102 : TBB) -> @informal_taylor.MTaylorInterval raise {
         let x_21 = x102
@@ -636,12 +636,12 @@ fn[TBA, TBB] mk_atn_l(x95 : Int64, x96 : ((Int64) -> ((Int64) -> ((TBA) -> @kern
 }
 
 ///|
-fn[TBC, TBD] mk_cos_l(x103 : Int64, x104 : ((Int64) -> ((Int64) -> ((TBC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TBC, TBD] mk_cos_l(x103 : Int64, x104 : ((Int64) -> ((Int64) -> ((TBC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBC) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_11 = x103
   let (f1_11, ti1_11) = x104
-  (fn(x105 : Int64) -> ((Int64) -> ((TBC) -> @kernel.Thm raise) raise) raise {
+  (fn(x105 : Int64) -> ((Int64) -> ((TBC) -> @kernel.Thm raise) raise) {
     let p1_22 = x105
-    fn(x106 : Int64) -> ((TBC) -> @kernel.Thm raise) raise {
+    fn(x106 : Int64) -> ((TBC) -> @kernel.Thm raise) {
       let p2_22 = x106
       fn(x107 : TBC) -> @kernel.Thm raise {
         let x_22 = x107
@@ -649,9 +649,9 @@ fn[TBC, TBD] mk_cos_l(x103 : Int64, x104 : ((Int64) -> ((Int64) -> ((TBC) -> @ke
         @m_taylor_arith2.eval_m_taylor_cos2(n_11, p1_22, p2_22, a_22)
       }
     }
-  }, fn(x108 : Int64) -> ((Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x108 : Int64) -> ((Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_23 = x108
-    fn(x109 : Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x109 : Int64) -> ((TBD) -> @informal_taylor.MTaylorInterval raise) {
       let p2_23 = x109
       fn(x110 : TBD) -> @informal_taylor.MTaylorInterval raise {
         let x_23 = x110
@@ -663,12 +663,12 @@ fn[TBC, TBD] mk_cos_l(x103 : Int64, x104 : ((Int64) -> ((Int64) -> ((TBC) -> @ke
 }
 
 ///|
-fn[TBE, TBF] mk_sin_l(x111 : Int64, x112 : ((Int64) -> ((Int64) -> ((TBE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TBE, TBF] mk_sin_l(x111 : Int64, x112 : ((Int64) -> ((Int64) -> ((TBE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBE) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_12 = x111
   let (f1_12, ti1_12) = x112
-  (fn(x113 : Int64) -> ((Int64) -> ((TBE) -> @kernel.Thm raise) raise) raise {
+  (fn(x113 : Int64) -> ((Int64) -> ((TBE) -> @kernel.Thm raise) raise) {
     let p1_24 = x113
-    fn(x114 : Int64) -> ((TBE) -> @kernel.Thm raise) raise {
+    fn(x114 : Int64) -> ((TBE) -> @kernel.Thm raise) {
       let p2_24 = x114
       fn(x115 : TBE) -> @kernel.Thm raise {
         let x_24 = x115
@@ -676,9 +676,9 @@ fn[TBE, TBF] mk_sin_l(x111 : Int64, x112 : ((Int64) -> ((Int64) -> ((TBE) -> @ke
         @m_taylor_arith2.eval_m_taylor_sin2(n_12, p1_24, p2_24, a_24)
       }
     }
-  }, fn(x116 : Int64) -> ((Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x116 : Int64) -> ((Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_25 = x116
-    fn(x117 : Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x117 : Int64) -> ((TBF) -> @informal_taylor.MTaylorInterval raise) {
       let p2_25 = x117
       fn(x118 : TBF) -> @informal_taylor.MTaylorInterval raise {
         let x_25 = x118
@@ -690,12 +690,12 @@ fn[TBE, TBF] mk_sin_l(x111 : Int64, x112 : ((Int64) -> ((Int64) -> ((TBE) -> @ke
 }
 
 ///|
-fn[TBG, TBH] mk_acs_l(x119 : Int64, x120 : ((Int64) -> ((Int64) -> ((TBG) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBG) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TBG, TBH] mk_acs_l(x119 : Int64, x120 : ((Int64) -> ((Int64) -> ((TBG) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBG) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_13 = x119
   let (f1_13, ti1_13) = x120
-  (fn(x121 : Int64) -> ((Int64) -> ((TBG) -> @kernel.Thm raise) raise) raise {
+  (fn(x121 : Int64) -> ((Int64) -> ((TBG) -> @kernel.Thm raise) raise) {
     let p1_26 = x121
-    fn(x122 : Int64) -> ((TBG) -> @kernel.Thm raise) raise {
+    fn(x122 : Int64) -> ((TBG) -> @kernel.Thm raise) {
       let p2_26 = x122
       fn(x123 : TBG) -> @kernel.Thm raise {
         let x_26 = x123
@@ -703,9 +703,9 @@ fn[TBG, TBH] mk_acs_l(x119 : Int64, x120 : ((Int64) -> ((Int64) -> ((TBG) -> @ke
         @m_taylor_arith2.eval_m_taylor_acs2(n_13, p1_26, p2_26, a_26)
       }
     }
-  }, fn(x124 : Int64) -> ((Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x124 : Int64) -> ((Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_27 = x124
-    fn(x125 : Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x125 : Int64) -> ((TBH) -> @informal_taylor.MTaylorInterval raise) {
       let p2_27 = x125
       fn(x126 : TBH) -> @informal_taylor.MTaylorInterval raise {
         let x_27 = x126
@@ -717,12 +717,12 @@ fn[TBG, TBH] mk_acs_l(x119 : Int64, x120 : ((Int64) -> ((Int64) -> ((TBG) -> @ke
 }
 
 ///|
-fn[TBI, TBJ] mk_asn_l(x127 : Int64, x128 : ((Int64) -> ((Int64) -> ((TBI) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBI) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TBI, TBJ] mk_asn_l(x127 : Int64, x128 : ((Int64) -> ((Int64) -> ((TBI) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBI) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_14 = x127
   let (f1_14, ti1_14) = x128
-  (fn(x129 : Int64) -> ((Int64) -> ((TBI) -> @kernel.Thm raise) raise) raise {
+  (fn(x129 : Int64) -> ((Int64) -> ((TBI) -> @kernel.Thm raise) raise) {
     let p1_28 = x129
-    fn(x130 : Int64) -> ((TBI) -> @kernel.Thm raise) raise {
+    fn(x130 : Int64) -> ((TBI) -> @kernel.Thm raise) {
       let p2_28 = x130
       fn(x131 : TBI) -> @kernel.Thm raise {
         let x_28 = x131
@@ -730,9 +730,9 @@ fn[TBI, TBJ] mk_asn_l(x127 : Int64, x128 : ((Int64) -> ((Int64) -> ((TBI) -> @ke
         @m_taylor_arith2.eval_m_taylor_asn2(n_14, p1_28, p2_28, a_28)
       }
     }
-  }, fn(x132 : Int64) -> ((Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x132 : Int64) -> ((Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_29 = x132
-    fn(x133 : Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x133 : Int64) -> ((TBJ) -> @informal_taylor.MTaylorInterval raise) {
       let p2_29 = x133
       fn(x134 : TBJ) -> @informal_taylor.MTaylorInterval raise {
         let x_29 = x134
@@ -744,12 +744,12 @@ fn[TBI, TBJ] mk_asn_l(x127 : Int64, x128 : ((Int64) -> ((Int64) -> ((TBI) -> @ke
 }
 
 ///|
-fn[TBK, TBL] mk_matan_l(x135 : Int64, x136 : ((Int64) -> ((Int64) -> ((TBK) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBK) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) raise {
+fn[TBK, TBL] mk_matan_l(x135 : Int64, x136 : ((Int64) -> ((Int64) -> ((TBK) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> (((Int64) -> ((Int64) -> ((TBK) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise) raise)) {
   let n_15 = x135
   let (f1_15, ti1_15) = x136
-  (fn(x137 : Int64) -> ((Int64) -> ((TBK) -> @kernel.Thm raise) raise) raise {
+  (fn(x137 : Int64) -> ((Int64) -> ((TBK) -> @kernel.Thm raise) raise) {
     let p1_30 = x137
-    fn(x138 : Int64) -> ((TBK) -> @kernel.Thm raise) raise {
+    fn(x138 : Int64) -> ((TBK) -> @kernel.Thm raise) {
       let p2_30 = x138
       fn(x139 : TBK) -> @kernel.Thm raise {
         let x_30 = x139
@@ -757,9 +757,9 @@ fn[TBK, TBL] mk_matan_l(x135 : Int64, x136 : ((Int64) -> ((Int64) -> ((TBK) -> @
         @m_taylor_arith2.eval_m_taylor_matan2(n_15, p1_30, p2_30, a_30)
       }
     }
-  }, fn(x140 : Int64) -> ((Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise) raise {
+  }, fn(x140 : Int64) -> ((Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise) {
     let p1_31 = x140
-    fn(x141 : Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) raise {
+    fn(x141 : Int64) -> ((TBL) -> @informal_taylor.MTaylorInterval raise) {
       let p2_31 = x141
       fn(x142 : TBL) -> @informal_taylor.MTaylorInterval raise {
         let x_31 = x142
@@ -822,7 +822,7 @@ fn mk_unary_l(bin_ops : @list.List[(String, (Int64) -> ((((Int64) -> ((Int64) ->
   let x_var_2 = x186
   let tm_1 = x187
   let (op_1, rhs_1) = @kernel.dest_comb(tm_1)
-  let mk_f_1 : (Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise = @lib.assoc((fn(x188 : (String, @kernel.HolType)) -> String raise {
+  let mk_f_1 : (Int64) -> ((((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)) -> ((Int64) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise = @lib.assoc((fn(x188 : (String, @kernel.HolType)) -> String {
     x188.0
   })(@kernel.dest_const(op_1)), unary_ops)
   let funs = mk_funs_rec(n_18, pp_2, @kernel.mk_abs(x_var_2, rhs_1))
@@ -831,10 +831,10 @@ fn mk_unary_l(bin_ops : @list.List[(String, (Int64) -> ((((Int64) -> ((Int64) ->
 
 ///|
 /// mk_verification_functions
-fn step_4() -> Unit raise {
-  mk_verification_functions_c.set(fn(x203 : Ref[VerificationParameters]) -> ((Int64) -> ((@kernel.Term) -> (@m_verifier_build.VerificationFuns, @informal_verifier.VerificationFuns) raise) raise) raise {
+fn step_4() -> Unit {
+  mk_verification_functions_c.set(fn(x203 : Ref[VerificationParameters]) -> ((Int64) -> ((@kernel.Term) -> (@m_verifier_build.VerificationFuns, @informal_verifier.VerificationFuns) raise) raise) {
     let params = x203
-    fn(x204 : Int64) -> ((@kernel.Term) -> (@m_verifier_build.VerificationFuns, @informal_verifier.VerificationFuns) raise) raise {
+    fn(x204 : Int64) -> ((@kernel.Term) -> (@m_verifier_build.VerificationFuns, @informal_verifier.VerificationFuns) raise) {
       let pp_2 = x204
       fn(x205 : @kernel.Term) -> (@m_verifier_build.VerificationFuns, @informal_verifier.VerificationFuns) raise {
         let fun_tm = x205
@@ -850,40 +850,40 @@ fn step_4() -> Unit raise {
             params.val = VerificationParameters::{ ..params.val, convex_flag: false, raw_intervals1: false }
             ()
           }
-          (@m_verifier_build.VerificationFuns::{ taylor: eval_taylor, f: eval0, df: fn(x206 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
-            fn(x207 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-              fn(x208 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          (@m_verifier_build.VerificationFuns::{ taylor: eval_taylor, f: eval0, df: fn(x206 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) {
+            fn(x207 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+              fn(x208 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 fn(x209 : @kernel.Term) -> @kernel.Thm raise {
                   dummy_df_l(x206, x207, x208, x209)
                 }
               }
             }
-          }, ddf: fn(x210 : Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) raise {
-            fn(x211 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
-              fn(x212 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-                fn(x213 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          }, ddf: fn(x210 : Int64) -> ((Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise) {
+            fn(x211 : Int64) -> ((Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) {
+              fn(x212 : Int64) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+                fn(x213 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
                   fn(x214 : @kernel.Term) -> @kernel.Thm raise {
                     dummy_ddf_l(x210, x211, x212, x213, x214)
                   }
                 }
               }
             }
-          }, diff2_f: fn(x215 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          }, diff2_f: fn(x215 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
             fn(x216 : @kernel.Term) -> @kernel.Thm raise {
               dummy_diff2_l(x215, x216)
             }
-          } }, @informal_verifier.VerificationFuns::{ taylor: eval_ti, f: eval0_informal, df: fn(x217 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
-            fn(x218 : Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise {
-              fn(x219 : @list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise {
+          } }, @informal_verifier.VerificationFuns::{ taylor: eval_ti, f: eval0_informal, df: fn(x217 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) {
+            fn(x218 : Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) {
+              fn(x219 : @list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) {
                 fn(x220 : @list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise {
                   dummy_df_l(x217, x218, x219, x220)
                 }
               }
             }
-          }, ddf: fn(x221 : Int64) -> ((Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise) raise {
-            fn(x222 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
-              fn(x223 : Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise {
-                fn(x224 : @list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise {
+          }, ddf: fn(x221 : Int64) -> ((Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise) {
+            fn(x222 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) {
+              fn(x223 : Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) {
+                fn(x224 : @list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) {
                   fn(x225 : @list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise {
                     dummy_ddf_l(x221, x222, x223, x224, x225)
                   }
@@ -945,11 +945,11 @@ pub fn convert_to_float_list(x226 : Int64, x227 : Bool, x228 : @kernel.Term) -> 
     @eval_interval.eval_interval_fun(pp, f, @list.List([]), @list.List([]))
   }, i_funs)
   let t232 = if lo_flag {
-    fn(x230 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+    fn(x230 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
       x230.0
     }
   } else {
-    fn(x231 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+    fn(x231 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
       x231.1
     }
   }
@@ -958,7 +958,7 @@ pub fn convert_to_float_list(x226 : Int64, x227 : Bool, x228 : @kernel.Term) -> 
       (fn(x233 : @kernel.Term) -> @kernel.Term raise {
         t232(@pair.dest_pair(x233))
       })(@kernel.rand(x234))
-    })((fn(x235 : @kernel.Thm) -> @kernel.Term raise {
+    })((fn(x235 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x235)
     })(x236))
   }
@@ -992,12 +992,12 @@ pub fn mk_float_domain(x237 : Int64, x238 : (@kernel.Term, @kernel.Term)) -> ((@
     @bool.conjunct2(t243(x244))
   }, zz_ints)
   let a_vals = @lib.map(fn(x246 : @kernel.Thm) -> @kernel.Term raise {
-    @equal.lhand((fn(x245 : @kernel.Thm) -> @kernel.Term raise {
+    @equal.lhand((fn(x245 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x245)
     })(x246))
   }, xx_ineqs)
   let b_vals = @lib.map(fn(x248 : @kernel.Thm) -> @kernel.Term raise {
-    @kernel.rand((fn(x247 : @kernel.Thm) -> @kernel.Term raise {
+    @kernel.rand((fn(x247 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x247)
     })(x248))
   }, zz_ineqs)
@@ -1026,7 +1026,7 @@ fn step_5() -> Unit raise {
   let lemma_lt = @calc_rat.real_arith(@term_syntax.parse_term("((a : Real) < (b : Real)) == (a - b < real_of_num(0))"))
   let lemma_le = @calc_rat.real_arith(@term_syntax.parse_term("((a : Real) <= (b : Real)) == (a - b <= real_of_num(0))"))
   let lemma_imp = @class.taut(@term_syntax.parse_term("(P : Bool) == (Q : Bool) → Q → P"))
-  mk_standard_ineq_c.set(fn(x262 : @list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  mk_standard_ineq_c.set(fn(x262 : @list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let thms = x262
     fn(x263 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x263
@@ -1039,7 +1039,7 @@ fn step_5() -> Unit raise {
       let th2 = @kernel.trans(th0, th1)
       let ineqs = @lib.striplist(@basics.dest_disj, @kernel.rand(@kernel.concl(th2)))
       let le_flags = @lib.map((x268 : @kernel.Term) => @lib.can((x267 : @kernel.Term) => @basics.dest_binop(@misc_vars.le_op_real(), x267), x268), ineqs)
-      if @lib.exists(fn(x269 : Bool) -> Bool raise {
+      if @lib.exists(fn(x269 : Bool) -> Bool {
         x269
       }, le_flags) {
         let (q_le_tms, q_lt_tms) = @lib.unzip(@lib.map2(fn(x270 : Int64, x271 : Bool) -> (@kernel.Term, @kernel.Term) raise {
@@ -1087,8 +1087,8 @@ fn step_6() -> Unit raise {
   expr_to_vector_fun_c.set(fn(x281 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
     let expr_tm = x281
     let vars = @lib.list_sort(fn(x284 : @kernel.Term, x285 : @kernel.Term) -> Int raise {
-      let s286 = (fn(x282 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise {
-        fn(x283 : @kernel.Term) -> Int64 raise {
+      let s286 = (fn(x282 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) {
+        fn(x283 : @kernel.Term) -> Int64 {
           Int::to_int64(@lib.compare(x282, x283))
         }
       })(x284)
@@ -1130,13 +1130,13 @@ fn step_7() -> Unit raise {
   exprs_to_vector_fun_c.set(fn(x289 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], @kernel.Term) raise {
     let expr_tms = x289
     let vars = @lib.list_sort(fn(x292 : @kernel.Term, x293 : @kernel.Term) -> Int raise {
-      let s294 = (fn(x290 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise {
-        fn(x291 : @kernel.Term) -> Int64 raise {
+      let s294 = (fn(x290 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) {
+        fn(x291 : @kernel.Term) -> Int64 {
           Int::to_int64(@lib.compare(x290, x291))
         }
       })(x292)
       @lib.int64_to_int(s294(x293))
-    }, @lib.unions(@lib.map(fn(x295 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+    }, @lib.unions(@lib.map(fn(x295 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x295)
     }, expr_tms)))
     let n = Int::to_int64(@lib.length(vars))
@@ -1179,7 +1179,7 @@ pub fn mk_ineq(x299 : @kernel.Term, x300 : @list.List[String], x301 : (@kernel.T
   let dom_tm = x301
   let lo_list = @basics.dest_list(dom_tm.0)
   let hi_list = @basics.dest_list(dom_tm.1)
-  let vars = @lib.map(fn(x302 : String) -> @kernel.Term raise {
+  let vars = @lib.map(fn(x302 : String) -> @kernel.Term {
     let name = x302
     @kernel.mk_var(name, @misc_vars.real_ty())
   }, names)
@@ -1213,7 +1213,7 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
   } else {
     let t315 = @simp.pure_rewrite_conv(@list.List([@theorems.imp_imp(), @equal.gsym(@theorems.conj_assoc())]))
     let tm0 = (fn(x314 : @kernel.Thm) -> @kernel.Term raise {
-      @kernel.rand((fn(x313 : @kernel.Thm) -> @kernel.Term raise {
+      @kernel.rand((fn(x313 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x313)
       })(x314))
     })(t315(ineq_tm))
@@ -1229,7 +1229,7 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
       } else {
         lhs
       }
-      let name = (fn(x317 : (String, @kernel.HolType)) -> String raise {
+      let name = (fn(x317 : (String, @kernel.HolType)) -> String {
         x317.0
       })(@kernel.dest_var(t318))
       let val_ref_1 = try {
@@ -1264,11 +1264,11 @@ pub fn dest_ineq(x312 : @kernel.Term) -> ((@kernel.Term, @list.List[String], (@k
       }
     }, conds)
     let (names, bounds0) = @lib.unzip(ineqs.val)
-    let (lo, hi) = @lib.unzip(@lib.map(fn(x320 : Ref[(@kernel.Term, @kernel.Term)]) -> (@kernel.Term, @kernel.Term) raise {
+    let (lo, hi) = @lib.unzip(@lib.map(fn(x320 : Ref[(@kernel.Term, @kernel.Term)]) -> (@kernel.Term, @kernel.Term) {
       let r = x320
       r.val
     }, bounds0))
-    let test_bounds : (@list.List[@kernel.Term]) -> ((String) -> Unit raise) raise = fn(x321 : @list.List[@kernel.Term]) -> ((String) -> Unit raise) raise {
+    let test_bounds : (@list.List[@kernel.Term]) -> ((String) -> Unit raise) raise = fn(x321 : @list.List[@kernel.Term]) -> ((String) -> Unit raise) {
       let bounds = x321
       fn(x322 : String) -> Unit raise {
         let bound_name = x322
@@ -1302,11 +1302,11 @@ pub fn normalize_result(x326 : Bool, x327 : @kernel.Term, x328 : @kernel.Thm, x3
   let th0 = @simp.rewrite_rule(@list.List([@m_verifier.m_cell_pass()]))(pass_thm)
   let n = (fn(x333 : @kernel.Term) -> Int64 raise {
     (fn(x332 : (@kernel.Term, @kernel.Term)) -> Int64 raise {
-      @m_taylor.get_dim((fn(x331 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      @m_taylor.get_dim((fn(x331 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x331.0
       })(x332))
     })(@basics.dest_forall(x333))
-  })((fn(x334 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x334 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x334)
   })(th0))
   let th1 = @bool.spec(v1, th0)
@@ -1343,7 +1343,7 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
   let imp_th1 = mk_standard_ineq(rewrite_thms)(ineq_tm)
   let ineq_tm1 = (fn(x347 : @kernel.Term) -> @kernel.Term raise {
     @equal.lhand(@equal.lhand(x347))
-  })((fn(x348 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x348 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x348)
   })(imp_th1))
   if @list.List::is_empty(@kernel.frees(ineq_tm1)) {
@@ -1357,7 +1357,7 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
   } else {
     let (fun_tm, v1) = expr_to_vector_fun(ineq_tm1)
     let vars = @lib.map(fn(x350 : @kernel.Term) -> String raise {
-      (fn(x349 : (String, @kernel.HolType)) -> String raise {
+      (fn(x349 : (String, @kernel.HolType)) -> String {
         x349.0
       })(@kernel.dest_var(x350))
     }, @m_taylor.dest_vector(v1))
@@ -1374,7 +1374,7 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
     let (xx_1, zz_1) = (@misc_vars.mk_real_list(xx), t353)
     let (domain_sub_th, (xx1, zz1)) = mk_float_domain(pp, (xx_1, zz_1))
     let n = (fn(x355 : (@kernel.Term, @kernel.Term)) -> Int64 raise {
-      @m_taylor.get_dim((fn(x354 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      @m_taylor.get_dim((fn(x354 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x354.0
       })(x355))
     })(@kernel.dest_abs(fun_tm))
@@ -1396,7 +1396,7 @@ pub fn verify_ineq0(x340 : VerificationParameters, x341 : Bool, x342 : Int64, x3
       0L
     }
     let opt0 = @informal_search.SearchOptions::{ raw_intervals0: (params.val).raw_intervals0, max_width: 1.0e-10, max_depth: 200L, mono_depth: t356, pp: pp }
-    let fs_inf = @lib.map(fn(x357 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+    let fs_inf = @lib.map(fn(x357 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       let f = x357
       let t358 = f.taylor
       (f.f, t358)
@@ -1495,20 +1495,20 @@ pub fn normalize_disj_result(x361 : Bool, x362 : @list.List[@kernel.Term], x363 
   let th0 = @simp.rewrite_rule(@list.List([@m_verifier.m_cell_list_pass(), @lists.itlist()]))(append_th1)
   let n = (fn(x369 : @kernel.Term) -> Int64 raise {
     (fn(x368 : (@kernel.Term, @kernel.Term)) -> Int64 raise {
-      @m_taylor.get_dim((fn(x367 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      @m_taylor.get_dim((fn(x367 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x367.0
       })(x368))
     })(@basics.dest_forall(x369))
-  })((fn(x370 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x370 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x370)
   })(th0))
   let th1 = @bool.spec(v1, th0)
   let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))
   let th2 = @simp.rewrite_rule(@list.List([comp_thms]))(th1)
-  let r_tm0 = @kernel.rand((fn(x371 : @kernel.Thm) -> @kernel.Term raise {
+  let r_tm0 = @kernel.rand((fn(x371 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x371)
   })(th2))
-  let r_tm1 = @equal.lhand((fn(x372 : @kernel.Thm) -> @kernel.Term raise {
+  let r_tm1 = @equal.lhand((fn(x372 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x372)
   })(imp_th1))
   let imp_th = @calc_rat.real_arith(@bool.mk_imp(r_tm0, r_tm1))
@@ -1542,7 +1542,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
     (@lib.cpu_time.val)()
   }
   let imp_th1 = mk_standard_ineq(rewrite_thms)(ineq_tm)
-  let ineq_tms = @lib.striplist(@basics.dest_disj, @equal.lhand((fn(x385 : @kernel.Thm) -> @kernel.Term raise {
+  let ineq_tms = @lib.striplist(@basics.dest_disj, @equal.lhand((fn(x385 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x385)
   })(imp_th1)))
   if (Int::to_int64(@lib.length(ineq_tms)) == 1L) {
@@ -1551,7 +1551,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
     let ineq_tms1 = @lib.map(@equal.lhand, ineq_tms)
     let (fun_tms, v1) = exprs_to_vector_fun(ineq_tms1)
     let vars = @lib.map(fn(x387 : @kernel.Term) -> String raise {
-      (fn(x386 : (String, @kernel.HolType)) -> String raise {
+      (fn(x386 : (String, @kernel.HolType)) -> String {
         x386.0
       })(@kernel.dest_var(x387))
     }, @m_taylor.dest_vector(v1))
@@ -1569,7 +1569,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
     let (domain_sub_th, (xx1, zz1)) = mk_float_domain(pp, (xx_1, zz_1))
     let t393 = @lib.hd(fun_tms)
     let n = (fn(x392 : (@kernel.Term, @kernel.Term)) -> Int64 raise {
-      @m_taylor.get_dim((fn(x391 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      @m_taylor.get_dim((fn(x391 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x391.0
       })(x392))
     })(@kernel.dest_abs(t393))
@@ -1604,7 +1604,7 @@ pub fn verify_disj_ineq0(x378 : VerificationParameters, x379 : Bool, x380 : Int6
       true
     }
     let opt0 = @informal_search.SearchOptions::{ raw_intervals0: (params.val).raw_intervals0, max_width: 1.0e-10, max_depth: 200L, mono_depth: 0L, pp: pp }
-    let fs_inf = @lib.map(fn(x394 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise {
+    let fs_inf = @lib.map(fn(x394 : @informal_verifier.VerificationFuns) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) {
       let f = x394
       let t395 = f.taylor
       (f.f, t395)
@@ -1700,9 +1700,9 @@ pub fn verify_ineq_and_rewrite(x398 : @list.List[@kernel.Thm], x399 : Verificati
 
 ///|
 /// verify_ineq
-fn step_8() -> Unit raise {
-  verify_ineq_c.set(fn(x405 : VerificationParameters) -> ((Int64) -> ((@kernel.Term) -> (@kernel.Thm, VerificationStats) raise) raise) raise {
-    fn(x406 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, VerificationStats) raise) raise {
+fn step_8() -> Unit {
+  verify_ineq_c.set(fn(x405 : VerificationParameters) -> ((Int64) -> ((@kernel.Term) -> (@kernel.Thm, VerificationStats) raise) raise) {
+    fn(x406 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, VerificationStats) raise) {
       fn(x407 : @kernel.Term) -> (@kernel.Thm, VerificationStats) raise {
         ((x402 : VerificationParameters, x403 : Int64, x404 : @kernel.Term) => verify_ineq_and_rewrite(@list.List([@real.real_pow_1(), @realax.real_pow()]), x402, x403, x404))(x405, x406, x407)
       }

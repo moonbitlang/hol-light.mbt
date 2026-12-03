@@ -224,7 +224,7 @@ fn step_8() -> Unit raise {
   let t24 = @simp.rewrite_tac(@list.List([@arith.left_add_distrib(), @arith.right_add_distrib(), @arith.mult_clauses()]))
   let t23 = @tactics.try_tac(@int.arith_tac)
   let t22 = @simp.rewrite_tac(@list.List([sizeof_()]))
-  let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t21 = @tactics.pop_assum_list(fn(_ : @list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     @tactics.all_tac
   })
   let t19 = @tactics.first_x_assum(@tactics.match_mp_tac)
@@ -433,7 +433,7 @@ pub fn holds_back() -> @kernel.Thm {
 ///|
 /// COND_CONV
 fn step_19() -> Unit raise {
-  cond_conv_c.set(@simp.gen_rewrite_conv(fn(x59 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  cond_conv_c.set(@simp.gen_rewrite_conv(fn(x59 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x59
   }, @list.List([@class.cond_clauses()])))
 }
@@ -450,7 +450,7 @@ pub fn cond_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// AND_CONV
 fn step_20() -> Unit raise {
-  and_conv_c.set(@simp.gen_rewrite_conv(fn(x60 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  and_conv_c.set(@simp.gen_rewrite_conv(fn(x60 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x60
   }, @list.List([@class.taut(@term_syntax.parse_term("(false && (a : Bool)) == false && (true && a) == a"))])))
 }
@@ -467,7 +467,7 @@ pub fn and_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// OR_CONV
 fn step_21() -> Unit raise {
-  or_conv_c.set(@simp.gen_rewrite_conv(fn(x61 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  or_conv_c.set(@simp.gen_rewrite_conv(fn(x61 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x61
   }, @list.List([@class.taut(@term_syntax.parse_term("(false || (a : Bool)) == a && (true || a) == true"))])))
 }
@@ -525,7 +525,7 @@ fn step_23() -> Unit raise {
 ///|
 /// Tutorial/HOL_as_a_functional_programming_language.ml:176
 fn step_24() -> Unit raise {
-  ignore(@lib.time(@tactics.e, @simp.gen_rewrite_tac(fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  ignore(@lib.time(@tactics.e, @simp.gen_rewrite_tac(fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x81 : @kernel.Term) -> @kernel.Thm raise {
       compute_depth_conv(x80, x81)
     }

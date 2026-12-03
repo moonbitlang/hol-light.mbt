@@ -10,7 +10,7 @@ fn step_1() -> Unit raise {
 /// mk_float_interval_decimal
 fn step_2() -> Unit raise {
   let decimal_p = @bool.spec_all(@calc_rat.decimal())
-  mk_float_interval_decimal_c.set(fn(x1 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  mk_float_interval_decimal_c.set(fn(x1 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x1
     fn(x2 : @kernel.Term) -> @kernel.Thm raise {
       let decimal_tm = x2
@@ -47,7 +47,7 @@ pub fn float_interval_calc(x5 : Int64, x6 : @kernel.Term, x7 : @kernel.Thm) -> @
     let (ltm, r_tm) = @kernel.dest_comb(expr_tm)
     if @kernel.is_comb(ltm) {
       let (op, l_tm) = @kernel.dest_comb(ltm)
-      let name = (fn(x8 : (String, @kernel.HolType)) -> String raise {
+      let name = (fn(x8 : (String, @kernel.HolType)) -> String {
         x8.0
       })(@kernel.dest_const(op))
       match name {
@@ -169,12 +169,12 @@ fn step_3() -> Unit raise {
   let t15 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(n : Num)"), t14]), @float_theory.float_t_neg()))
   let t16 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t15), @calc_rat.real_arith_tac)
   let interval_neg = @tactics.prove(@term_syntax.parse_term("interval_arith((x : Real), ((f : Real), float_num(true, (n : Num), (e : Num)))) → interval_arith(x, (f, real_of_num(0))) && interval_arith(float_num(true, n, e), (x, real_of_num(0)))"), t16)
-  let mk_poly_coeff : (Int64) -> ((@kernel.Term) -> PolyCoeff raise) raise = fn(x17 : Int64) -> ((@kernel.Term) -> PolyCoeff raise) raise {
+  let mk_poly_coeff : (Int64) -> ((@kernel.Term) -> PolyCoeff raise) raise = fn(x17 : Int64) -> ((@kernel.Term) -> PolyCoeff raise) {
     let pp = x17
     fn(x18 : @kernel.Term) -> PolyCoeff raise {
       let cs_tm = x18
       let eq_th = @calc_num.num_reduce_conv(cs_tm)
-      let expr_tm = @kernel.rand((fn(x19 : @kernel.Thm) -> @kernel.Term raise {
+      let expr_tm = @kernel.rand((fn(x19 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x19)
       })(eq_th))
       let t20 = float_interval_const(pp, expr_tm)
@@ -192,7 +192,7 @@ fn step_3() -> Unit raise {
       PolyCoeff::{ c_tm: c_tm, bounds_tm: bounds, interval_th: int_th, sign: sign, sign_high_th: sign_high, sign_low_th: sign_low }
     }
   }
-  mk_poly_coeffs_c.set(fn(x21 : Int64) -> ((@kernel.Term) -> @list.List[PolyCoeff] raise) raise {
+  mk_poly_coeffs_c.set(fn(x21 : Int64) -> ((@kernel.Term) -> @list.List[PolyCoeff] raise) {
     let pp_1 = x21
     fn(x22 : @kernel.Term) -> @list.List[PolyCoeff] raise {
       let list_tm = x22
@@ -218,9 +218,9 @@ fn step_4() -> Unit raise {
   let poly_f_sing_p = @more_float.rule(@poly.poly_f_sing())
   let poly_f_cons_p = @more_float.rule(@poly.poly_f_cons())
   let interval_const = @term_syntax.parse_term("interval_arith")
-  eval_interval_poly_f_c.set(fn(x24 : Int64) -> (((@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+  eval_interval_poly_f_c.set(fn(x24 : Int64) -> (((@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
     let pp = x24
-    fn(x25 : (@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    fn(x25 : (@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let (cs_tm, cs_list) = x25
       fn(x26 : @kernel.Thm) -> @kernel.Thm raise {
         let x_th = x26
@@ -288,9 +288,9 @@ fn step_5() -> Unit raise {
       raise Failure(((("eval_high_poly_f_pos_pos: non-positive coefficient: " + @printer.string_of_term(c.c_tm)) + ", ") + t39))
     }
   }
-  eval_high_poly_f_pos_pos_c.set(fn(x40 : Int64) -> (((@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+  eval_high_poly_f_pos_pos_c.set(fn(x40 : Int64) -> (((@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
     let pp = x40
-    fn(x41 : (@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    fn(x41 : (@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let (cs_tm, cs_list) = x41
       fn(x42 : @kernel.Thm) -> @kernel.Thm raise {
         let x_th = x42
@@ -314,26 +314,26 @@ fn step_5() -> Unit raise {
               let rest_th = eval(t_tm, rest, x_tm, x_th_1)
               let a_tm = (fn(x47 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rand(x47))
-              })((fn(x48 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x48 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x48)
               })(rest_th))
               let t51 = first_1.sign_high_th
               let b_tm = (fn(x49 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rand(x49))
-              })((fn(x50 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x50 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x50)
               })(t51))
               let c_tm = (fn(x52 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rand(x52))
-              })((fn(x53 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x53 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x53)
               })(x_th_1))
               let m_bound_th = @arith_float.float_mul_hi_v1(pp)(c_tm)(a_tm)
-              let m_tm = @kernel.rand((fn(x54 : @kernel.Thm) -> @kernel.Term raise {
+              let m_tm = @kernel.rand((fn(x54 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x54)
               })(m_bound_th))
               let r_bound_th = @arith_float.float_add_hi_v1(pp)(b_tm)(m_tm)
-              let r_tm = @kernel.rand((fn(x55 : @kernel.Thm) -> @kernel.Term raise {
+              let r_tm = @kernel.rand((fn(x55 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x55)
               })(r_bound_th))
               let th0_1 = @kernel.inst_rule(@list.List([(h_tm, @misc_vars.h_var_real()), (t_tm, @misc_vars.t_var_real_list()), (x_tm, @misc_vars.x_var_real()), (a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real()), (c_tm, @misc_vars.c_var_real()), (m_tm, @misc_vars.m_var_real()), (r_tm, @misc_vars.r_var_real())]), poly_f_cons_high_p)
@@ -381,9 +381,9 @@ fn step_6() -> Unit raise {
       raise Failure(((("eval_low_poly_f_pos_pos: non-positive coefficient: " + @printer.string_of_term(c.c_tm)) + ", ") + t62))
     }
   }
-  eval_low_poly_f_pos_pos_c.set(fn(x63 : Int64) -> (((@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+  eval_low_poly_f_pos_pos_c.set(fn(x63 : Int64) -> (((@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
     let pp = x63
-    fn(x64 : (@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    fn(x64 : (@kernel.Term, @list.List[PolyCoeff])) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let (cs_tm, cs_list) = x64
       fn(x65 : @kernel.Thm) -> @kernel.Thm raise {
         let x_th = x65
@@ -399,7 +399,7 @@ fn step_6() -> Unit raise {
               let t72 = first.sign_low_th
               let b_tm = (fn(x70 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rator(x70))
-              })((fn(x71 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x71 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x71)
               })(t72))
               let th0 = @kernel.inst_rule(@list.List([(first.c_tm, @misc_vars.c_var_real()), (b_tm, @misc_vars.b_var_real()), (x_tm, @misc_vars.x_var_real())]), poly_f_sing_low_p)
@@ -412,30 +412,30 @@ fn step_6() -> Unit raise {
               let rest_th = eval(t_tm, rest, x_tm, x_th_1)
               let a_tm = (fn(x73 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rator(x73))
-              })((fn(x74 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x74 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x74)
               })(rest_th))
               let t77 = first_1.sign_low_th
               let b_tm_1 = (fn(x75 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rator(x75))
-              })((fn(x76 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x76 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x76)
               })(t77))
               let c_tm = (fn(x78 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rator(x78))
-              })((fn(x79 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x79 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x79)
               })(x_th_1))
               let m_bound_th = @arith_float.float_mul_lo_v1(pp)(c_tm)(a_tm)
               let m_tm = (fn(x80 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rator(x80))
-              })((fn(x81 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x81 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x81)
               })(m_bound_th))
               let r_bound_th = @arith_float.float_add_lo_v1(pp)(b_tm_1)(m_tm)
               let r_tm = (fn(x82 : @kernel.Term) -> @kernel.Term raise {
                 @kernel.rand(@kernel.rator(x82))
-              })((fn(x83 : @kernel.Thm) -> @kernel.Term raise {
+              })((fn(x83 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x83)
               })(r_bound_th))
               let r_ge0_th = @bool.eqt_elim(@arith_float.float_ge0_v1(r_tm))
@@ -469,12 +469,12 @@ fn step_7() -> Unit raise {
   let pow2_th = @bool.undisch_all((fn(x85 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x85.0, x85.1)
   })(t87))
-  eval_pow2_high_c.set(fn(x88 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  eval_pow2_high_c.set(fn(x88 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x88
     fn(x89 : @kernel.Term) -> @kernel.Thm raise {
       let f_tm = x89
       let mul_th = @arith_float.float_mul_hi_v1(pp)(f_tm)(f_tm)
-      let a_tm = @kernel.rand((fn(x90 : @kernel.Thm) -> @kernel.Term raise {
+      let a_tm = @kernel.rand((fn(x90 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x90)
       })(mul_th))
       let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.x_var_real()), (a_tm, @misc_vars.a_var_real())]), pow2_th)
@@ -500,14 +500,14 @@ fn step_8() -> Unit raise {
   let pow2_th = @bool.undisch_all((fn(x91 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x91.0, x91.1)
   })(t93))
-  eval_pow2_low_c.set(fn(x94 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  eval_pow2_low_c.set(fn(x94 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x94
     fn(x95 : @kernel.Term) -> @kernel.Thm raise {
       let f_tm = x95
       let mul_th = @arith_float.float_mul_lo_v1(pp)(f_tm)(f_tm)
       let a_tm = (fn(x96 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x96))
-      })((fn(x97 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x97 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x97)
       })(mul_th))
       let a_ge0_th = @arith_float.float_ge0_v1(a_tm)
@@ -542,16 +542,16 @@ fn step_9() -> Unit raise {
   let pow4_th = @bool.undisch_all((fn(x98 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x98.0, x98.1)
   })(t108))
-  eval_pow4_high_c.set(fn(x109 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  eval_pow4_high_c.set(fn(x109 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x109
     fn(x110 : @kernel.Term) -> @kernel.Thm raise {
       let f_tm = x110
       let mul1_th = @arith_float.float_mul_hi_v1(pp)(f_tm)(f_tm)
-      let a_tm = @kernel.rand((fn(x111 : @kernel.Thm) -> @kernel.Term raise {
+      let a_tm = @kernel.rand((fn(x111 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x111)
       })(mul1_th))
       let mul2_th = @arith_float.float_mul_hi_v1(pp)(a_tm)(a_tm)
-      let b_tm = @kernel.rand((fn(x112 : @kernel.Thm) -> @kernel.Term raise {
+      let b_tm = @kernel.rand((fn(x112 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x112)
       })(mul2_th))
       let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.x_var_real()), (a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real())]), pow4_th)
@@ -584,20 +584,20 @@ fn step_10() -> Unit raise {
   let pow4_th = @bool.undisch_all((fn(x113 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x113.0, x113.1)
   })(t122))
-  eval_pow4_low_c.set(fn(x123 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  eval_pow4_low_c.set(fn(x123 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let pp = x123
     fn(x124 : @kernel.Term) -> @kernel.Thm raise {
       let f_tm = x124
       let mul1_th = @arith_float.float_mul_lo_v1(pp)(f_tm)(f_tm)
       let a_tm = (fn(x125 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x125))
-      })((fn(x126 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x126 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x126)
       })(mul1_th))
       let mul2_th = @arith_float.float_mul_lo_v1(pp)(a_tm)(a_tm)
       let b_tm = (fn(x127 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x127))
-      })((fn(x128 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x128 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x128)
       })(mul2_th))
       let a_ge0 = @arith_float.float_ge0_v1(a_tm)
@@ -633,18 +633,18 @@ fn step_11() -> Unit raise {
   let pow4_th = @bool.undisch_all((fn(x129 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x129.0, x129.1)
   })(t139))
-  eval_pow2_pow4_high_c.set(fn(x140 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise) raise {
+  eval_pow2_pow4_high_c.set(fn(x140 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise) {
     let pp = x140
     fn(x141 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
       let f_tm = x141
       let pow2_th = eval_pow2_high(pp)(f_tm)
       let a_tm = (fn(x142 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rand(x142))
-      })((fn(x143 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x143 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x143)
       })(pow2_th))
       let mul_th = @arith_float.float_mul_hi_v1(pp)(a_tm)(a_tm)
-      let b_tm = @kernel.rand((fn(x144 : @kernel.Thm) -> @kernel.Term raise {
+      let b_tm = @kernel.rand((fn(x144 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x144)
       })(mul_th))
       let th0 = @kernel.inst_rule(@list.List([(f_tm, @misc_vars.x_var_real()), (a_tm, @misc_vars.a_var_real()), (b_tm, @misc_vars.b_var_real())]), pow4_th)
@@ -677,20 +677,20 @@ fn step_12() -> Unit raise {
   let pow4_th = @bool.undisch_all((fn(x145 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x145.0, x145.1)
   })(t154))
-  eval_pow2_pow4_low_c.set(fn(x155 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise) raise {
+  eval_pow2_pow4_low_c.set(fn(x155 : Int64) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise) {
     let pp = x155
     fn(x156 : @kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise {
       let f_tm = x156
       let pow2_th = eval_pow2_low(pp)(f_tm)
       let a_tm = (fn(x157 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x157))
-      })((fn(x158 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x158 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x158)
       })(pow2_th))
       let mul_th = @arith_float.float_mul_lo_v1(pp)(a_tm)(a_tm)
       let b_tm = (fn(x159 : @kernel.Term) -> @kernel.Term raise {
         @kernel.rand(@kernel.rator(x159))
-      })((fn(x160 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x160 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x160)
       })(mul_th))
       let b_ge0_th = @arith_float.float_ge0_v1(b_tm)

@@ -2,31 +2,31 @@
 
 ///|
 /// Tutorial/Embedding_of_logics_shallow.ml:1
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   @printer.parse_as_prefix("Not")
 }
 
 ///|
 /// Tutorial/Embedding_of_logics_shallow.ml:2
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   @printer.parse_as_infix("&&", (16L, "right"))
 }
 
 ///|
 /// Tutorial/Embedding_of_logics_shallow.ml:3
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   @printer.parse_as_infix("||", (15L, "right"))
 }
 
 ///|
 /// Tutorial/Embedding_of_logics_shallow.ml:4
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   @printer.parse_as_infix("-->", (14L, "right"))
 }
 
 ///|
 /// Tutorial/Embedding_of_logics_shallow.ml:5
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   @printer.parse_as_infix("<->", (13L, "right"))
 }
 
@@ -182,7 +182,7 @@ pub fn next() -> @kernel.Thm {
 
 ///|
 /// Tutorial/Embedding_of_logics_shallow.ml:20
-fn step_16() -> Unit raise {
+fn step_16() -> Unit {
   @printer.parse_as_infix("until", (17L, "right"))
 }
 

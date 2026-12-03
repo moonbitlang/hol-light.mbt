@@ -23,6 +23,4 @@ import {
   "bobzhang/hol_light/testkit",
 } for "test"
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "excluderoots.mbt" ])

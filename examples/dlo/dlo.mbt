@@ -35,7 +35,7 @@ pub fn list_conj(x : @list.List[@kernel.Term]) -> @kernel.Term raise {
 /// mk_lt
 fn step_3() -> Unit raise {
   let t5 = @term_syntax.parse_term("real_lt")
-  mk_lt_c.set(fn(x8 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+  mk_lt_c.set(fn(x8 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
     fn(x9 : @kernel.Term) -> @kernel.Term raise {
       ((x6 : @kernel.Term, x7 : @kernel.Term) => @basics.mk_binop(t5, x6, x7))(x8, x9)
     }
@@ -219,7 +219,7 @@ pub fn dest_cases(x17 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.T
 
 ///|
 /// is_cases
-fn step_11() -> Unit raise {
+fn step_11() -> Unit {
   is_cases_c.set((x18 : @kernel.Term) => @lib.can(dest_cases, x18))
 }
 
@@ -267,7 +267,7 @@ fn step_13() -> Unit raise {
   let t27 = @class.taut(@term_syntax.parse_term("!((p : Bool) || (q : Bool)) == (!p && !q)"))
   let t28 = @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool)) == (!p || !q)"))
   let tauts = @list.List([@class.taut(@term_syntax.parse_term("!!(p : Bool) == p")), t28, t27, t26, t25, @class.not_forall_thm(), @class.not_exists_thm(), @theorems.exists_unique_thm(), not_exists_unique_thm, t24, t23, t22])
-  qe_simplify_conv_c.set(@simp.gen_rewrite_conv(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  qe_simplify_conv_c.set(@simp.gen_rewrite_conv(fn(x29 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s30 = @equal.top_sweep_conv(x29)
     fn(x31 : @kernel.Term) -> @kernel.Thm raise {
       s30(x31)
@@ -289,7 +289,7 @@ pub fn qe_simplify_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_14() -> Unit raise {
   let refl_conj = @kernel.refl(@term_syntax.parse_term("op_slash_bslash"))
   let refl_disj = @kernel.refl(@term_syntax.parse_term("op_bslash_slash"))
-  cnnf_conv_c.set(fn(x32 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  cnnf_conv_c.set(fn(x32 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let lfn_conv = x32
     fn cnnf_conv_1(x34 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x34
@@ -509,7 +509,7 @@ pub fn all_gt_lemma() -> @kernel.Thm {
 ///|
 /// REAL_DENSE
 fn step_21() -> Unit raise {
-  let t66 = @tactics.pop_assum(fn(x63 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t66 = @tactics.pop_assum(fn(x63 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s64 = @tactics.mp_tac(x63)
     fn(x65 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s64(x65)
@@ -701,7 +701,7 @@ pub fn dlo_eq_conv(x79 : @kernel.Term) -> @kernel.Thm raise {
 fn step_30() -> Unit raise {
   let t87 = @meson.meson_tac(@list.List([]))
   let pth_triv = @tactics.prove(@term_syntax.parse_term("(∃ x : _, x == x) == true && (∃ x : _, x == (t : _)) == true && (∃ x : _, t == x) == true && (∃ x : _, x == t && (P : (_) -> Bool)(x)) == P(t) && (∃ x : _, t == x && P(x)) == P(t)"), t87)
-  eq_triv_conv_c.set(@simp.gen_rewrite_conv(fn(x88 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  eq_triv_conv_c.set(@simp.gen_rewrite_conv(fn(x88 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x88
   }, @list.List([pth_triv])))
 }
@@ -720,7 +720,7 @@ pub fn eq_triv_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_31() -> Unit raise {
   let t89 = @meson.meson_tac(@list.List([]))
   let pth_refl = @tactics.prove(@term_syntax.parse_term("(∃ x : _, x == x && (P : (_) -> Bool)(x)) == (∃ x : _, P(x))"), t89)
-  eq_refl_conv_c.set(@simp.gen_rewrite_conv(fn(x90 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  eq_refl_conv_c.set(@simp.gen_rewrite_conv(fn(x90 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x90
   }, @list.List([pth_refl])))
 }
@@ -737,7 +737,7 @@ pub fn eq_refl_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// lt_refl_conv
 fn step_32() -> Unit raise {
-  lt_refl_conv_c.set(@simp.gen_rewrite_conv(fn(x91 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  lt_refl_conv_c.set(@simp.gen_rewrite_conv(fn(x91 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s92 = @equal.depth_conv(x91)
     fn(x93 : @kernel.Term) -> @kernel.Thm raise {
       s92(x93)
@@ -941,7 +941,7 @@ pub fn f_tm() -> @kernel.Term {
 
 ///|
 /// `LIFT_QELIM_CONV`
-pub fn lift_qelim_conv(x102 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x103 : (@kernel.Term) -> @kernel.Thm raise, x104 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+pub fn lift_qelim_conv(x102 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x103 : (@kernel.Term) -> @kernel.Thm raise, x104 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
   let afn_conv = x102
   let nfn_conv = x103
   let qfn_conv = x104
@@ -1010,10 +1010,10 @@ fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term
   let vars_1 = x112
   let p_3 = x113
   let cjs = @basics.conjuncts(p_3)
-  let (ycjs, ncjs) = @lib.partition(fn(x117 : @kernel.Term) -> Bool raise {
-    (fn(x115 : @list.List[@kernel.Term]) -> Bool raise {
+  let (ycjs, ncjs) = @lib.partition(fn(x117 : @kernel.Term) -> Bool {
+    (fn(x115 : @list.List[@kernel.Term]) -> Bool {
       ((x114 : @list.List[@kernel.Term]) => @lib.mem(x_2, x114))(x115)
-    })((fn(x116 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+    })((fn(x116 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x116)
     })(x117))
   }, cjs)
@@ -1038,7 +1038,7 @@ fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term
 /// QELIM_DLO_CONV
 fn step_41() -> Unit raise {
   let t126 = @simp.rewrite_conv(@list.List([]))
-  qelim_dlo_conv_c.set(@equal.thenc(lift_qelim_conv(afn_dlo_conv, @equal.thenc(cnnf_conv(lfn_dlo_conv), @canon.dnf_conv), fn(x124 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  qelim_dlo_conv_c.set(@equal.thenc(lift_qelim_conv(afn_dlo_conv, @equal.thenc(cnnf_conv(lfn_dlo_conv), @canon.dnf_conv), fn(x124 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let _ = x124
     dlobasic_conv
   }), t126))

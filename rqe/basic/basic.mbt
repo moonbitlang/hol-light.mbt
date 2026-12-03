@@ -48,7 +48,7 @@ pub fn f_tm() -> @kernel.Term {
 
 ///|
 /// Rqe/basic.ml:9
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   @printer.parse_as_infix("<>", (12L, "right"))
 }
 
@@ -128,7 +128,7 @@ pub fn and_imp_thm() -> @kernel.Thm {
 
 ///|
 /// `is_pos`
-pub fn is_pos(x5 : @kernel.Term) -> Bool raise {
+pub fn is_pos(x5 : @kernel.Term) -> Bool {
   let tm = x5
   !@basics.is_neg(tm)
 }

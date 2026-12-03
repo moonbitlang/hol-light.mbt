@@ -24,6 +24,4 @@ import {
   "bobzhang/hol_light/basics",
 } for "test"
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "bondy.mbt" ])

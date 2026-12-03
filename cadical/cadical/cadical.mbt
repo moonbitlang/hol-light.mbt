@@ -2,7 +2,7 @@
 
 ///|
 /// cadical_debugging
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   cadical_debugging_c.set(Ref::{ val: false })
 }
 
@@ -71,24 +71,24 @@ fn step_3() -> Unit raise {
   let q_tm = @term_syntax.parse_term("(q : Bool)")
   let pth_triv = @class.taut(@term_syntax.parse_term("(!(p : Bool) == false) == p"))
   let pth_main = @bool.undisch_all(@class.taut(@term_syntax.parse_term("!(p : Bool) == (q : Bool) → (q → false) → p")))
-  let presimp_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x5 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let presimp_conv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(fn(x5 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s6 = @equal.depth_conv(x5)
     fn(x7 : @kernel.Term) -> @kernel.Thm raise {
       s6(x7)
     }
   }, @list.List([@class.not_clauses(), @theorems.and_clauses(), @theorems.or_clauses(), @theorems.imp_clauses(), @theorems.eq_clauses()]))
-  let triv_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x8 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let triv_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x8 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let p = x8
     fn(x9 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x9
       @kernel.eq_mp(@kernel.inst_rule(@list.List([(p, p_tm)]), pth_triv), th)
     }
   }
-  let main_rule : (@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = fn(x10 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
+  let main_rule : (@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = fn(x10 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) {
     let p_1 = x10
-    fn(x11 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
+    fn(x11 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) {
       let q = x11
-      fn(x12 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+      fn(x12 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         let sth = x12
         fn(x13 : @kernel.Thm) -> @kernel.Thm raise {
           let th_1 = x13
@@ -121,13 +121,13 @@ fn step_3() -> Unit raise {
             let s18 = @cnf.definitionalize(x16)
             s18(x17)
           }, ths, ((-1L), @list.List([]), @lib.undefined(), @lib.undefined()))
-          let defg = @lib.foldl(fn(x19 : @list.List[(@kernel.Term, @kernel.Term)], x20 : @kernel.Term, x21 : @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] raise {
+          let defg = @lib.foldl(fn(x19 : @list.List[(@kernel.Term, @kernel.Term)], x20 : @kernel.Term, x21 : @kernel.Term) -> @list.List[(@kernel.Term, @kernel.Term)] {
             let a = x19
             let t = x20
             let nv = x21
             a.prepend((t, nv))
           }, @list.List([]), defs)
-          let mdefs = @lib.filter(fn(x22 : (@kernel.Term, @kernel.Term)) -> Bool raise {
+          let mdefs = @lib.filter(fn(x22 : (@kernel.Term, @kernel.Term)) -> Bool {
             let (r, _) = x22
             !@cnf.is_atom(r)
           }, defg)
@@ -135,7 +135,7 @@ fn step_3() -> Unit raise {
             let (r_1, l) = x23
             @bool.mk_iff(l, r_1)
           }, mdefs)
-          let clausify : (@kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise = fn(x24 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise {
+          let clausify : (@kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) raise = fn(x24 : @kernel.Term) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise) {
             let eq = x24
             fn(x25 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @list.List[(@kernel.Term, @kernel.Thm)] raise {
               let cls = x25
@@ -154,7 +154,7 @@ fn step_3() -> Unit raise {
             let s30 = clausify(x28)
             s30(x29)
           }, eqs, tops)
-          let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x31 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term raise {
+          let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x31 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
             x31.0
           }, all_clauses))
           let expat = @lib.map((x32 : @kernel.Term) => @lib.apply(lfn, x32), @basics.atoms(ntdcnf))
@@ -162,7 +162,7 @@ fn step_3() -> Unit raise {
           let cth = cadical_refute_gen(fn(x33 : Int64) -> @kernel.Term raise {
             @lib.array_get(rar, @lib.int64_to_int(x33))
           }, ntdcnf)
-          let dth = @bool.prove_hyp(@lib.end_itlist(@bool.conj, @lib.map(fn(x34 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm raise {
+          let dth = @bool.prove_hyp(@lib.end_itlist(@bool.conj, @lib.map(fn(x34 : (@kernel.Term, @kernel.Thm)) -> @kernel.Thm {
             x34.1
           }, all_clauses)), cth)
           let fth = main_rule(tm)(stm)(sth_1)(dth)

@@ -48,10 +48,10 @@ pub fn[TA, TB] cannot(x7 : (TB) -> TA raise, x8 : TB) -> Bool raise {
 
 ///|
 /// `new_test_suite`
-pub fn new_test_suite(x9 : Unit) -> ((((String, Bool)) -> Unit raise, (Unit) -> Unit raise)) raise {
+pub fn new_test_suite(x9 : Unit) -> ((((String, Bool)) -> Unit raise, (Unit) -> Unit raise)) {
   let _ = x9
   let t = Ref::{ val: @list.List([]) }
-  let add_test : ((String, Bool)) -> Unit raise = fn(x10 : (String, Bool)) -> Unit raise {
+  let add_test : ((String, Bool)) -> Unit raise = fn(x10 : (String, Bool)) -> Unit {
     let (s, f) = x10
     {
       t.val = (t.val).prepend((s, f))
@@ -94,7 +94,7 @@ pub fn test_(x : Unit) -> Unit raise {
 
 ///|
 /// add_test, test
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   let (add_test, test_) = new_test_suite(())
   add_test_c.set(add_test)
   test__c.set(test_)
@@ -102,7 +102,7 @@ fn step_1() -> Unit raise {
 
 ///|
 /// local_defs
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   local_defs_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -187,10 +187,10 @@ pub fn reduce_local_interface(x22 : String) -> @list.List[Unit] raise {
   @lib.map(fn(x25 : (String, (String, @kernel.Term))) -> Unit raise {
     (fn(x23 : (String, @kernel.Term)) -> Unit raise {
       @preterm.reduce_interface(x23.0, x23.1)
-    })((fn(x24 : (String, (String, @kernel.Term))) -> (String, @kernel.Term) raise {
+    })((fn(x24 : (String, (String, @kernel.Term))) -> (String, @kernel.Term) {
       x24.1
     })(x25))
-  }, @lib.filter(fn(x26 : (String, (String, @kernel.Term))) -> Bool raise {
+  }, @lib.filter(fn(x26 : (String, (String, @kernel.Term))) -> Bool {
     let x = x26
     (x.0 == package_name)
   }, local_defs().val))
@@ -203,17 +203,17 @@ pub fn mk_local_interface(x27 : String) -> @list.List[Unit] raise {
   @lib.map(fn(x30 : (String, (String, @kernel.Term))) -> Unit raise {
     (fn(x28 : (String, @kernel.Term)) -> Unit raise {
       add_interface(x28.0, x28.1)
-    })((fn(x29 : (String, (String, @kernel.Term))) -> (String, @kernel.Term) raise {
+    })((fn(x29 : (String, (String, @kernel.Term))) -> (String, @kernel.Term) {
       x29.1
     })(x30))
-  }, @lib.filter(fn(x31 : (String, (String, @kernel.Term))) -> Bool raise {
+  }, @lib.filter(fn(x31 : (String, (String, @kernel.Term))) -> Bool {
     let x = x31
     (x.0 == package_name)
   }, local_defs().val))
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
 }

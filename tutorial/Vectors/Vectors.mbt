@@ -132,7 +132,7 @@ pub fn orthogonal_vector() -> @kernel.Thm {
 
 ///|
 /// Tutorial/Vectors.ml:68
-fn step_12() -> Unit raise {
+fn step_12() -> Unit {
   @printer.parse_as_infix("cross", (20L, "right"))
 }
 

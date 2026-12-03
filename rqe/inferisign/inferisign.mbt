@@ -13,9 +13,9 @@ fn step_1() -> Unit raise {
   let pos = @term_syntax.parse_term("Pos")
   let zero = @term_syntax.parse_term("Zero")
   let neg = @term_syntax.parse_term("Neg")
-  get_mp_c.set(fn(x1 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
+  get_mp_c.set(fn(x1 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
     let upper_sign = x1
-    fn(x2 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    fn(x2 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let lower_sign = x2
       fn(x3 : @kernel.Term) -> @kernel.Thm raise {
         let deriv_sign = x3
@@ -144,7 +144,7 @@ pub fn tex() -> Ref[@list.List[(@kernel.Term, @kernel.Thm)]] {
 
 ///|
 /// tvars, tdiff, tmat, tex
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   let t4 = Ref::{ val: @list.List([]) }
   let t5 = Ref::{ val: @bool.truth() }
   let t6 = Ref::{ val: @bool.truth() }
@@ -156,11 +156,11 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let inferisign_v1_c : @lib.Cell[(@list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise) raise] = @lib.Cell::new("INFERISIGN")
+let inferisign_v1_c : @lib.Cell[(@list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise)] = @lib.Cell::new("INFERISIGN")
 
 ///|
 /// `INFERISIGN`
-pub fn inferisign_v1(x : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise) raise {
+pub fn inferisign_v1(x : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise) {
   (inferisign_v1_c.get())(x)
 }
 
@@ -278,9 +278,9 @@ fn step_3() -> Unit raise {
       e => raise e
     }
   }
-  let inferisign = fn(x23 : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise) raise {
-    fn(x24 : @kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise {
-      fn(x25 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise {
+  let inferisign = fn(x23 : @list.List[@kernel.Term]) -> ((@kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) raise) {
+    fn(x24 : @kernel.Thm) -> ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) raise) {
+      fn(x25 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise) {
         fn(x26 : @list.List[(@kernel.Term, @kernel.Thm)]) -> (@kernel.Thm, @list.List[(@kernel.Term, @kernel.Thm)]) raise {
           inferisign_rec(x23, x24, x25, x26)
         }

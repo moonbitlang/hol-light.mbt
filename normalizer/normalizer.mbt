@@ -64,7 +64,7 @@ fn step_1() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s21 = @tactics.assume_tac(x20)
       fn(
         x22 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -121,7 +121,7 @@ fn step_1() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s15 = @tactics.assume_tac(x14)
       fn(
         x16 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -177,7 +177,7 @@ fn step_1() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let t = x4
         @tactics.undisch_then(t, fn(
           _ : @kernel.Thm,
@@ -199,7 +199,7 @@ fn step_1() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           @tactics.all_tac
         })
       },
@@ -255,7 +255,7 @@ fn step_1() -> Unit raise {
                                 ),
                                 @list.List[@kernel.Thm],
                               ) -> @kernel.Thm raise,
-                            ) raise) raise {
+                            ) raise) {
                               let s2 = @tactics.mp_tac(x1)
                               fn(
                                 x3 : (
@@ -338,7 +338,7 @@ fn step_1() -> Unit raise {
     (@kernel.Term) -> @kernel.Thm raise,
     (@kernel.Term) -> @kernel.Thm raise,
     (@kernel.Term) -> @kernel.Thm raise,
-  ) raise) raise) raise) raise {
+  ) raise) raise) raise) {
     let sth = x31
     fn(
       x32 : @kernel.Thm,
@@ -356,7 +356,7 @@ fn step_1() -> Unit raise {
       (@kernel.Term) -> @kernel.Thm raise,
       (@kernel.Term) -> @kernel.Thm raise,
       (@kernel.Term) -> @kernel.Thm raise,
-    ) raise) raise) raise {
+    ) raise) raise) {
       let rth = x32
       fn(
         x33 : (
@@ -542,15 +542,22 @@ fn step_1() -> Unit raise {
             }
             let is_add : (@kernel.Term) -> Bool raise = fn(
               x39 : @kernel.Term,
-            ) -> Bool raise {
+            ) -> Bool {
               ((x38 : @kernel.Term) => @basics.is_binop(add_tm, x38))(x39)
             }
             let is_mul : (@kernel.Term) -> Bool raise = fn(
               x41 : @kernel.Term,
-            ) -> Bool raise {
+            ) -> Bool {
               ((x40 : @kernel.Term) => @basics.is_binop(mul_tm, x40))(x41)
             }
-            let (nthm_1_1, nthm_2_1, sub_tm_1, neg_tm_1, dest_sub_1, _) = if @kernel.concl(
+            let (nthm_1_1, nthm_2_1, sub_tm_1, neg_tm_1, dest_sub_1, _) : (
+              @kernel.Thm,
+              @kernel.Thm,
+              @kernel.Term,
+              @kernel.Term,
+              (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise,
+              (@kernel.Term) -> Bool,
+            ) = if @kernel.concl(
                 rth,
               ) ==
               true_tm {
@@ -559,11 +566,8 @@ fn step_1() -> Unit raise {
                 rth,
                 true_tm,
                 true_tm,
-                fn(x42 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
-                  let t_1 = x42
-                  (t_1, t_1)
-                },
-                fn(_ : @kernel.Term) -> Bool raise { false },
+                x42 => (x42, x42),
+                _ => false,
               )
             } else {
               let nthm_1 = @bool.spec(x_tm, @bool.conjunct1(rth))
@@ -578,9 +582,9 @@ fn step_1() -> Unit raise {
               let dest_sub : (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise = (
                 x44 : @kernel.Term,
               ) => @basics.dest_binop(sub_tm, x44)
-              let is_sub : (@kernel.Term) -> Bool raise = fn(
+              let is_sub : (@kernel.Term) -> Bool = fn(
                 x46 : @kernel.Term,
-              ) -> Bool raise {
+              ) -> Bool {
                 ((x45 : @kernel.Term) => @basics.is_binop(sub_tm, x45))(x46)
               }
               (nthm_1, nthm_2, sub_tm, neg_tm, dest_sub, is_sub)
@@ -594,7 +598,7 @@ fn step_1() -> Unit raise {
               (@kernel.Term) -> @kernel.Thm raise,
               (@kernel.Term) -> @kernel.Thm raise,
               (@kernel.Term) -> @kernel.Thm raise,
-            ) raise {
+            ) {
               let variable_order = x47
               let powvar_mul_conv : (@kernel.Term) -> @kernel.Thm raise = fn(
                 x48 : @kernel.Term,
@@ -768,7 +772,7 @@ fn step_1() -> Unit raise {
               }
               let vorder : (@kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise = fn(
                 x55 : @kernel.Term,
-              ) -> ((@kernel.Term) -> Int64 raise) raise {
+              ) -> ((@kernel.Term) -> Int64 raise) {
                 let x_1 = x55
                 fn(x56 : @kernel.Term) -> Int64 raise {
                   let y_1 = x56
@@ -1106,7 +1110,7 @@ fn step_1() -> Unit raise {
               }
               let morder : (@kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise = fn(
                 x70 : @kernel.Term,
-              ) -> ((@kernel.Term) -> Int64 raise) raise {
+              ) -> ((@kernel.Term) -> Int64 raise) {
                 let tm1_11 = x70
                 fn(x71 : @kernel.Term) -> Int64 raise {
                   let tm2_11 = x71
@@ -1119,12 +1123,12 @@ fn step_1() -> Unit raise {
                     ) -> @num.Num raise {
                       (fn(
                         x72 : @num.Num,
-                      ) -> ((@num.Num) -> @num.Num raise) raise {
-                        fn(x73 : @num.Num) -> @num.Num raise {
+                      ) -> ((@num.Num) -> @num.Num raise) {
+                        fn(x73 : @num.Num) -> @num.Num {
                           @num.add_num(x72, x73)
                         }
                       })(
-                        (fn(x74 : (@kernel.Term, @num.Num)) -> @num.Num raise {
+                        (fn(x74 : (@kernel.Term, @num.Num)) -> @num.Num {
                           x74.1
                         })(x75),
                       )(x76)
@@ -1139,12 +1143,12 @@ fn step_1() -> Unit raise {
                     ) -> @num.Num raise {
                       (fn(
                         x77 : @num.Num,
-                      ) -> ((@num.Num) -> @num.Num raise) raise {
-                        fn(x78 : @num.Num) -> @num.Num raise {
+                      ) -> ((@num.Num) -> @num.Num raise) {
+                        fn(x78 : @num.Num) -> @num.Num {
                           @num.add_num(x77, x78)
                         }
                       })(
-                        (fn(x79 : (@kernel.Term, @num.Num)) -> @num.Num raise {
+                        (fn(x79 : (@kernel.Term, @num.Num)) -> @num.Num {
                           x79.1
                         })(x80),
                       )(x81)
@@ -1608,8 +1612,8 @@ fn step_2() -> Unit raise {
     (
       is_semiring_constant, semiring_add_conv, semiring_mul_conv, semiring_pow_conv,
     ),
-  )(fn(x94 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) raise {
-    fn(x95 : @kernel.Term) -> Bool raise { @lib.compare(x94, x95) < 0 }
+  )(fn(x94 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+    fn(x95 : @kernel.Term) -> Bool { @lib.compare(x94, x95) < 0 }
   })
   num_normalize_conv_c.set(num_normalize_conv_1)
 }

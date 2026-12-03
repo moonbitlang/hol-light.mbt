@@ -36,16 +36,16 @@ fn step_1() -> Unit raise {
       @simp.gen_rewrite_tac(
         fn(
           x11 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           (fn(
             x5 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             let s6 = @equal.land_conv(x5)
             fn(x7 : @kernel.Term) -> @kernel.Thm raise { s6(x7) }
           })(
             (fn(
               x8 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               let s9 = @equal.binder_conv(x8)
               fn(x10 : @kernel.Term) -> @kernel.Thm raise { s9(x10) }
             })(x11),
@@ -76,17 +76,17 @@ fn step_1() -> Unit raise {
     let ety = @kernel.type_of(mrt)
     fn(
       x16 : (@kernel.Thm, @kernel.Thm),
-    ) -> ((String) -> ((@kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise) raise) raise {
+    ) -> ((String) -> ((@kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise) raise) {
       let (refl_th, trans_th) = x16
       fn(
         x17 : String,
-      ) -> ((@kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise) raise {
+      ) -> ((@kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise) {
         let fname = x17
         fn(x18 : @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise {
           let wth = x18
           let wtm = @lib.repeat(
             fn(x20 : @kernel.Term) -> @kernel.Term raise {
-              (fn(x19 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+              (fn(x19 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
                 x19.1
               })(@basics.dest_forall(x20))
             },
@@ -95,11 +95,11 @@ fn step_1() -> Unit raise {
           let wfvs = @kernel.frees(wtm)
           let (hyps, con) = try {
             let t23 = @basics.dest_imp(wtm)
-            let t24 = (fn(x22 : @kernel.Term) -> @kernel.Term raise { x22 })(
+            let t24 = (fn(x22 : @kernel.Term) -> @kernel.Term { x22 })(
               t23.1,
             )
             (
-              (fn(x21 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+              (fn(x21 : @kernel.Term) -> @list.List[@kernel.Term] {
                 @basics.conjuncts(x21)
               })(t23.0),
               t24,
@@ -109,7 +109,7 @@ fn step_1() -> Unit raise {
             e => raise e
           }
           let (eqs, rels) = @lib.partition(
-            fn(x25 : @kernel.Term) -> Bool raise { @basics.is_eq(x25) },
+            fn(x25 : @kernel.Term) -> Bool { @basics.is_eq(x25) },
             hyps,
           )
           let rvs = @lib.map(@equal.lhand, rels)
@@ -206,7 +206,7 @@ fn step_1() -> Unit raise {
           } else {
             let (th2a, th2b) = @bool.conj_pair(th1)
             let t38 = @lib.map(
-              fn(x37 : @kernel.Term) -> @kernel.Thm raise { @kernel.refl(x37) },
+              fn(x37 : @kernel.Term) -> @kernel.Thm { @kernel.refl(x37) },
               qvs,
             )
             let ethlist = @bool.conjuncts_rule(th2b).concat(t38)
@@ -219,11 +219,11 @@ fn step_1() -> Unit raise {
                   @lib.find(
                     fn(x44 : @kernel.Thm) -> Bool raise {
                       (fn(x42 : @kernel.Term) -> Bool raise {
-                        (fn(x41 : @kernel.Term) -> Bool raise { t40 == x41 })(
+                        (fn(x41 : @kernel.Term) -> Bool { t40 == x41 })(
                           @equal.lhand(x42),
                         )
                       })(
-                        (fn(x43 : @kernel.Thm) -> @kernel.Term raise {
+                        (fn(x43 : @kernel.Thm) -> @kernel.Term {
                           @kernel.concl(x43)
                         })(x44),
                       )
@@ -251,7 +251,7 @@ fn step_1() -> Unit raise {
               fn(x48 : @kernel.Term) -> @kernel.Thm raise {
                 (fn(
                   x46 : @kernel.Term,
-                ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+                ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
                   fn(x47 : @kernel.Thm) -> @kernel.Thm raise {
                     @bool.spec(x46, x47)
                   }
@@ -336,7 +336,7 @@ fn step_2() -> Unit raise {
     @simp.gen_rewrite_tac(
       fn(
         x77 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         x77
       },
       @list.List([th_1]),
@@ -345,16 +345,16 @@ fn step_2() -> Unit raise {
   let t74 = @simp.gen_rewrite_tac(
     fn(
       x73 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x67 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s68 = @equal.land_conv(x67)
         fn(x69 : @kernel.Term) -> @kernel.Thm raise { s68(x69) }
       })(
         (fn(
           x70 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s71 = @equal.rand_conv(x70)
           fn(x72 : @kernel.Term) -> @kernel.Thm raise { s71(x72) }
         })(x73),
@@ -385,7 +385,7 @@ fn step_2() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s63 = @tactics.subst1_tac(x62)
       fn(
         x64 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -504,7 +504,7 @@ fn step_2() -> Unit raise {
                                   ),
                                   @list.List[@kernel.Thm],
                                 ) -> @kernel.Thm raise,
-                              ) raise) raise {
+                              ) raise) {
                                 let s51 = @tactics.assume_tac(x50)
                                 fn(
                                   x52 : (
@@ -576,7 +576,7 @@ fn step_2() -> Unit raise {
     x82 : (@kernel.Thm, @kernel.Thm),
   ) -> (((@kernel.Thm, @kernel.Thm, @kernel.Thm)) -> ((@list.List[@kernel.Thm]) -> ((
     @kernel.Thm,
-  ) -> @kernel.Thm raise) raise) raise) raise {
+  ) -> @kernel.Thm raise) raise) raise) {
     let tybij = x82
     fn(
       x83 : (@kernel.Thm, @kernel.Thm, @kernel.Thm),

@@ -12,9 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @tactics_refine.load()
   @theory.begin_theory("Jordan/lib_ext")
-  load_steps() catch {
-    e => abort("HOL Light: loading Jordan/lib_ext.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -27,8 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Jordan/lib_ext")
-  load_steps() catch {
-    e => abort("HOL Light: loading Jordan/lib_ext.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }

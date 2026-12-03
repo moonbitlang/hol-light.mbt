@@ -176,11 +176,11 @@ pub fn unmonicize_isign(x32 : @list.List[@kernel.Term], x33 : @kernel.Thm, x34 :
   let (_, _, sign) = @defs.dest_interpsign(isign_thm)
   let const_ = (fn(x37 : @kernel.Term) -> @kernel.Term raise {
     (fn(x36 : @kernel.Term) -> @kernel.Term raise {
-      (fn(x35 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+      (fn(x35 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
         x35.0
       })(@rqe_real.dest_mult(x36))
     })(@equal.lhs(x37))
-  })((fn(x38 : @kernel.Thm) -> @kernel.Term raise {
+  })((fn(x38 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x38)
   })(monic_thm))
   let const_thm = @poly_ext.sign_const(const_)
@@ -248,11 +248,11 @@ pub fn unmonicize_mat_v1(x44 : @list.List[@kernel.Term], x45 : @list.List[@kerne
     let _ = @lib.map(fn(x51 : @kernel.Thm) -> @kernel.Term raise {
       (fn(x49 : @kernel.Term) -> @kernel.Term raise {
         (fn(x48 : @kernel.Term) -> @kernel.Term raise {
-          (fn(x47 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+          (fn(x47 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
             x47.0
           })(@rqe_real.dest_mult(x48))
         })(@equal.lhs(x49))
-      })((fn(x50 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x50 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x50)
       })(x51))
     }, monic_thms)
@@ -360,7 +360,7 @@ pub fn length_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// LAST_NZ_CONV
 fn step_2() -> Unit raise {
   let alast_tm = @term_syntax.parse_term("(LAST : (List[A]) -> A)")
-  last_nz_conv_c.set(fn(x65 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  last_nz_conv_c.set(fn(x65 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let nz_thm = x65
     fn(x66 : @kernel.Term) -> @kernel.Thm raise {
       let tm = x66
@@ -481,7 +481,7 @@ pub fn rpmat() -> Ref[@kernel.Thm] {
 
 ///|
 /// rppeq, rpmat
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   let t77 = Ref::{ val: @bool.truth() }
   let (rppeq, rpmat) = (Ref::{ val: @bool.truth() }, t77)
   rppeq_c.set(rppeq)
@@ -492,7 +492,7 @@ fn step_4() -> Unit raise {
 /// REPLACE_POL
 fn step_5() -> Unit raise {
   let imat_tm = @term_syntax.parse_term("interpmat")
-  replace_pol_v1_c.set(fn(x78 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  replace_pol_v1_c.set(fn(x78 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let peq = x78
     fn(x79 : @kernel.Thm) -> @kernel.Thm raise {
       let mat_thm = x79
@@ -513,14 +513,14 @@ fn step_5() -> Unit raise {
       }
       let thm1 = @rqe_list.el_conv(fn(x80 : @kernel.Term) -> @kernel.Thm raise {
         let x = x80
-        @simp.gen_rewrite_conv(fn(x81 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        @simp.gen_rewrite_conv(fn(x81 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
           x81
         }, @list.List([peq]))(x)
       }, i, pols)
       let t89 = @kernel.refl(sgnll)
       let t90 = @kernel.refl(pts)
       @lib.end_itlist(fn(x87 : @kernel.Thm, x88 : @kernel.Thm) -> @kernel.Thm raise {
-        (fn(x85 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+        (fn(x85 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x86 : @kernel.Thm) -> @kernel.Thm raise {
             ((x83 : @kernel.Thm, x84 : @kernel.Thm) => @lib.curry(fn(x82 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
               @kernel.mk_comb_rule(x82.0, x82.1)
@@ -746,7 +746,7 @@ pub fn monicize_count() -> Ref[Int64] {
 
 ///|
 /// matrix_count, splitzero_count, splitsigns_count, monicize_count
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   let t114 = Ref::{ val: 0L }
   let t115 = Ref::{ val: 0L }
   let t116 = Ref::{ val: 0L }
@@ -759,7 +759,7 @@ fn step_6() -> Unit raise {
 
 ///|
 /// `reset_counts`
-pub fn reset_counts(x117 : Unit) -> Unit raise {
+pub fn reset_counts(x117 : Unit) -> Unit {
   let _ = x117
   {
     matrix_count().val = 0L
@@ -781,7 +781,7 @@ pub fn reset_counts(x117 : Unit) -> Unit raise {
 
 ///|
 /// `print_counts`
-pub fn print_counts(x118 : Unit) -> ((Int64, Int64, Int64, Int64)) raise {
+pub fn print_counts(x118 : Unit) -> ((Int64, Int64, Int64, Int64)) {
   let _ = x118
   let t119 = monicize_count().val
   let t120 = splitsigns_count().val
@@ -821,14 +821,14 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
         let (k, q) = x134
         ((k != 0L) && !@poly_ext.is_constant(vars, q))
       }, kqs) {
-        let t136 = @lib.map(fn(x135 : (Int64, @kernel.Term)) -> @kernel.Term raise {
+        let t136 = @lib.map(fn(x135 : (Int64, @kernel.Term)) -> @kernel.Term {
           x135.1
         }, kqs)
         let pols_p_1 = t136.prepend(@poly_ext.poly_var(@lib.hd(vars)))
-        let _ = @lib.map(fn(x137 : (Int64, @kernel.Term)) -> Int64 raise {
+        let _ = @lib.map(fn(x137 : (Int64, @kernel.Term)) -> Int64 {
           x137.0
         }, kqs)
-        let cont_p_1 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x138 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+        let cont_p_1 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x138 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
           let mat_thm = x138
           fn(x139 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
             let ex_thms_1 = x139
@@ -838,8 +838,8 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
         matrix(vars, pols_p_1, cont_p_1, sgns, ex_thms, fm)
       } else {
         let d = @lib.itlist(fn(x143 : @kernel.Term, x144 : Int64) -> Int64 raise {
-          (fn(x140 : Int64) -> ((Int64) -> Int64 raise) raise {
-            fn(x141 : Int64) -> Int64 raise {
+          (fn(x140 : Int64) -> ((Int64) -> Int64 raise) {
+            fn(x141 : Int64) -> Int64 {
               if (x140 >= x141) {
                 x140
               } else {
@@ -876,7 +876,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
           let mat_thm_1 = x148
           cont(swap_head_col(i_1, mat_thm_1))
         }
-        let dedcont : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x150 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+        let dedcont : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x150 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
           let mat_thm_2 = x150
           fn(x151 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
             let ex_thms_2 = x151
@@ -904,7 +904,7 @@ pub fn[TA] splitzero(x152 : @list.List[@kernel.Term], x153 : @list.List[@kernel.
     Empty => splitsigns(vars_1, @list.List([]), dun, cont_1, sgns_1, ex_thms_3, fm_1)
     More(p_3, tail=ops) => {
       if (p_3 == @rqe_real.rzero()) {
-        let cont_p_3 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x159 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+        let cont_p_3 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x159 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
           let mat_thm_3 = x159
           fn(x160 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
             let ex_thms_4 = x160
@@ -916,37 +916,37 @@ pub fn[TA] splitzero(x152 : @list.List[@kernel.Term], x153 : @list.List[@kernel.
       } else {
         let hp = @poly_ext.behead(vars_1, p_3)
         let h = @poly_ext.head(vars_1, p_3)
-        let tmp : (@list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(x165 : @list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-          fn(x166 : TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        let tmp : (@list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(x165 : @list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+          fn(x166 : TA) -> ((@kernel.Term) -> @kernel.Thm raise) {
             fn(x167 : @kernel.Term) -> @kernel.Thm raise {
               ((x162 : @list.List[@kernel.Thm], x163 : TA, x164 : @kernel.Term) => splitzero(vars_1, dun.concat(@list.List([p_3])), ops, cont_1, x162, x163, x164))(x165, x166, x167)
             }
           }
         }
-        let nzcont : (@list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise = fn(x168 : @list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise {
+        let nzcont : (@list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise = fn(x168 : @list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) {
           let sgns_2 = x168
           fn(x169 : TA) -> @kernel.Thm raise {
             let ex_thms_5 = x169
             tmp(sgns_2)(ex_thms_5)(fm_1)
           }
         }
-        let tmp_1 : ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise = fn(x174 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise {
-          fn(x175 : @list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-            fn(x176 : TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        let tmp_1 : ((@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) raise = fn(x174 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise) -> ((@list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise) {
+          fn(x175 : @list.List[@kernel.Thm]) -> ((TA) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+            fn(x176 : TA) -> ((@kernel.Term) -> @kernel.Thm raise) {
               fn(x177 : @kernel.Term) -> @kernel.Thm raise {
                 ((x170 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise, x171 : @list.List[@kernel.Thm], x172 : TA, x173 : @kernel.Term) => splitzero(vars_1, dun, ops.prepend(hp), x170, x171, x172, x173))(x174, x175, x176, x177)
               }
             }
           }
         }
-        let zcont : (@list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise = fn(x178 : @list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise {
+        let zcont : (@list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise = fn(x178 : @list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) {
           let sgns_3 = x178
           fn(x179 : TA) -> @kernel.Thm raise {
             let ex_thms_6 = x179
             let zthm = @signs.findsign(vars_1)(sgns_3)(h)
             let b_thm = @equal.gsym(@poly_ext.behead_v2(vars_1)(zthm)(p_3))
             let lam_thm = @kernel.abs_rule(@lib.hd(vars_1), b_thm)
-            let cont_p_4 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x180 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+            let cont_p_4 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x180 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
               let mat_thm_4 = x180
               fn(x181 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
                 let ex_thms_7 = x181
@@ -979,7 +979,7 @@ pub fn[TA] splitsigns(x183 : @list.List[@kernel.Term], x184 : @list.List[@kernel
   match pols_2 {
     Empty => monicize(vars_2, dun_1, cont_2, sgns_4, ex_thms_8, fm_2)
     More(p_4, tail=ops_1) => {
-      let cont_p_5 : (@list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise = fn(x190 : @list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise {
+      let cont_p_5 : (@list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) raise = fn(x190 : @list.List[@kernel.Thm]) -> ((TA) -> @kernel.Thm raise) {
         let sgns_5 = x190
         fn(x191 : TA) -> @kernel.Thm raise {
           let ex_thms_9 = x191
@@ -1004,7 +1004,7 @@ pub fn[TA] monicize(x193 : @list.List[@kernel.Term], x194 : @list.List[@kernel.T
   @lib.incr(monicize_count())
   let monic_thms = @lib.map(@poly_ext.monic_conv(vars_3), pols_3)
   let monic_pols = @lib.map(fn(x200 : @kernel.Thm) -> @kernel.Term raise {
-    @equal.rhs((fn(x199 : @kernel.Thm) -> @kernel.Term raise {
+    @equal.rhs((fn(x199 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x199)
     })(x200))
   }, monic_thms)
@@ -1022,7 +1022,7 @@ pub fn[TA] monicize(x193 : @list.List[@kernel.Term], x194 : @list.List[@kernel.T
     let mat_thm_p_1 = duplicate_columns_v2(mat_thm_5, indices)
     unmonicize_mat(vars_3, monic_thms, mat_thm_p_1)
   }
-  let cont_p_6 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x203 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+  let cont_p_6 : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x203 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
     let mat_thm_6 = x203
     fn(x204 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
       let ex_thms_11 = x204
@@ -1069,7 +1069,7 @@ pub fn basic_real_qelim_conv(x214 : @list.List[@kernel.Term], x215 : @kernel.Ter
   let fm = x215
   let (x, bod) = @basics.dest_exists(fm)
   let pols = polynomials(bod)
-  let cont : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x216 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise {
+  let cont : (@kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) raise = fn(x216 : @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise) {
     let mat_thm = x216
     fn(x217 : @list.List[(@kernel.Term, @kernel.Thm)]) -> @kernel.Thm raise {
       let ex_thms = x217
@@ -1102,11 +1102,11 @@ pub fn basic_real_qelim_conv(x214 : @list.List[@kernel.Term], x215 : @kernel.Ter
 pub fn real_qelim_conv(x222 : @kernel.Term) -> @kernel.Thm raise {
   let fm = x222
   reset_counts(())
-  @equal.thenc(@equal.thenc(@lift_qelim.lift_qelim_conv(fn(x223 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  @equal.thenc(@equal.thenc(@lift_qelim.lift_qelim_conv(fn(x223 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x224 : @kernel.Term) -> @kernel.Thm raise {
       @poly_ext.polyatom_conv(x223, x224)
     }
-  }, @equal.thenc(@simplify.evalc_conv, @simplify.simplify_conv), fn(x225 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  }, @equal.thenc(@simplify.evalc_conv, @simplify.simplify_conv), fn(x225 : @list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) {
     fn(x226 : @kernel.Term) -> @kernel.Thm raise {
       basic_real_qelim_conv(x225, x226)
     }

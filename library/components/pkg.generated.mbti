@@ -8,17 +8,17 @@ import {
 }
 
 // Values
-pub fn add_component_orthogonality_thms(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_component_orthogonality_thms(@list.List[@kernel.Thm]) -> Unit
 
-pub fn add_component_read_write_thms(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_component_read_write_thms(@list.List[@kernel.Thm]) -> Unit
 
-pub fn add_extensionally_valid_component_thms(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_extensionally_valid_component_thms(@list.List[@kernel.Thm]) -> Unit
 
-pub fn add_strongly_valid_component_thms(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_strongly_valid_component_thms(@list.List[@kernel.Thm]) -> Unit
 
-pub fn add_valid_component_thms(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_valid_component_thms(@list.List[@kernel.Thm]) -> Unit
 
-pub fn add_weakly_valid_component_thms(@list.List[@kernel.Thm]) -> Unit raise
+pub fn add_weakly_valid_component_thms(@list.List[@kernel.Thm]) -> Unit
 
 pub fn component_alias_thms() -> @ref.Ref[@list.List[@kernel.Thm]]
 

@@ -39,7 +39,7 @@ pub fn bdd_of_term(@lib.Func[@kernel.Term, (Int64, @kernel.Thm)], ((FixedArray[@
 
 pub fn bdd_or(((FixedArray[@kernel.Term], @ref.Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]), (@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]], @ref.Ref[Int64], @ref.Ref[@lib.Func[(Int64, Int64, Int64), Int64]]), (@ref.Ref[@lib.Func[Int64, (Int64, (@kernel.Thm, @list.List[Int64], @list.List[Int64]))]], @ref.Ref[Int64], @ref.Ref[@lib.Func[(Int64, Int64), Int64]]))) -> ((((Int64, @kernel.Thm), (Int64, @kernel.Thm))) -> (Int64, @kernel.Thm) raise) raise
 
-pub fn[TA, TB, TC, TD, TE, TF] bdd_stats(Int64, ((TA, @ref.Ref[Int64], TB), (TC, @ref.Ref[Int64], TD), (TE, @ref.Ref[Int64], TF))) -> Unit raise
+pub fn[TA, TB, TC, TD, TE, TF] bdd_stats(Int64, ((TA, @ref.Ref[Int64], TB), (TC, @ref.Ref[Int64], TD), (TE, @ref.Ref[Int64], TF))) -> Unit
 
 pub fn bdd_taut(@kernel.Term) -> @kernel.Thm raise
 
@@ -53,17 +53,17 @@ pub fn load() -> Unit
 
 pub fn lookup_triple(FixedArray[@kernel.Term], (@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]], @ref.Ref[Int64], @ref.Ref[@lib.Func[(Int64, Int64, Int64), Int64]]), (Int64, Int64, Int64)) -> Int64 raise
 
-pub fn[TA, TB, TC, TD] mk_ctable(Unit) -> (@ref.Ref[@lib.Func[TA, TB]], @ref.Ref[Int64], @ref.Ref[@lib.Func[TC, TD]]) raise
+pub fn[TA, TB, TC, TD] mk_ctable(Unit) -> (@ref.Ref[@lib.Func[TA, TB]], @ref.Ref[Int64], @ref.Ref[@lib.Func[TC, TD]])
 
-pub fn[TA, TB] mk_utable(Unit) -> (@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]], @ref.Ref[Int64], @ref.Ref[@lib.Func[TA, TB]]) raise
+pub fn[TA, TB] mk_utable(Unit) -> (@ref.Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]], @ref.Ref[Int64], @ref.Ref[@lib.Func[TA, TB]])
 
 pub fn mk_vtable(Int64) -> (FixedArray[@kernel.Term], @ref.Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]) raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] num_of_var((FixedArray[TA], @ref.Ref[Int64], @lib.OHashtbl[TA, Int64]), TA) -> Int64 raise
 
-pub fn[TA, TB, TC] tfst(TA, TB, TC) -> TA raise
+pub fn[TA, TB, TC] tfst(TA, TB, TC) -> TA
 
-pub fn[TA, TB, TC] tsnd(TB, TA, TC) -> TA raise
+pub fn[TA, TB, TC] tsnd(TB, TA, TC) -> TA
 
 pub fn[TA] var_of_num(FixedArray[TA], Int64) -> TA raise
 

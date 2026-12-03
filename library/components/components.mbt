@@ -2,7 +2,7 @@
 
 ///|
 /// component_read_write_thms
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   component_read_write_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -21,7 +21,7 @@ pub fn component_read_write_thms() -> Ref[@list.List[@kernel.Thm]] {
 /// `add_component_read_write_thms`
 pub fn add_component_read_write_thms(
   x1 : @list.List[@kernel.Thm],
-) -> Unit raise {
+) -> Unit {
   let l = x1
   component_read_write_thms().val = @lib.union(
     l,
@@ -32,7 +32,7 @@ pub fn add_component_read_write_thms(
 
 ///|
 /// component_alias_thms
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   component_alias_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -49,7 +49,7 @@ pub fn component_alias_thms() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// valid_component_thms
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   valid_component_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -66,7 +66,7 @@ pub fn valid_component_thms() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// `add_valid_component_thms`
-pub fn add_valid_component_thms(x2 : @list.List[@kernel.Thm]) -> Unit raise {
+pub fn add_valid_component_thms(x2 : @list.List[@kernel.Thm]) -> Unit {
   let l = x2
   valid_component_thms().val = @lib.union(l, valid_component_thms().val)
   ()
@@ -74,7 +74,7 @@ pub fn add_valid_component_thms(x2 : @list.List[@kernel.Thm]) -> Unit raise {
 
 ///|
 /// strongly_valid_component_thms
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   strongly_valid_component_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -93,7 +93,7 @@ pub fn strongly_valid_component_thms() -> Ref[@list.List[@kernel.Thm]] {
 /// `add_strongly_valid_component_thms`
 pub fn add_strongly_valid_component_thms(
   x3 : @list.List[@kernel.Thm],
-) -> Unit raise {
+) -> Unit {
   let l = x3
   strongly_valid_component_thms().val = @lib.union(
     l,
@@ -104,7 +104,7 @@ pub fn add_strongly_valid_component_thms(
 
 ///|
 /// weakly_valid_component_thms
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   weakly_valid_component_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -123,7 +123,7 @@ pub fn weakly_valid_component_thms() -> Ref[@list.List[@kernel.Thm]] {
 /// `add_weakly_valid_component_thms`
 pub fn add_weakly_valid_component_thms(
   x4 : @list.List[@kernel.Thm],
-) -> Unit raise {
+) -> Unit {
   let l = x4
   weakly_valid_component_thms().val = @lib.union(
     l,
@@ -134,7 +134,7 @@ pub fn add_weakly_valid_component_thms(
 
 ///|
 /// extensionally_valid_component_thms
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   extensionally_valid_component_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -153,7 +153,7 @@ pub fn extensionally_valid_component_thms() -> Ref[@list.List[@kernel.Thm]] {
 /// `add_extensionally_valid_component_thms`
 pub fn add_extensionally_valid_component_thms(
   x5 : @list.List[@kernel.Thm],
-) -> Unit raise {
+) -> Unit {
   let l = x5
   extensionally_valid_component_thms().val = @lib.union(
     l,
@@ -164,7 +164,7 @@ pub fn add_extensionally_valid_component_thms(
 
 ///|
 /// component_orthogonality_thms
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   component_orthogonality_thms_c.set(Ref::{ val: @list.List([]), })
 }
 
@@ -183,7 +183,7 @@ pub fn component_orthogonality_thms() -> Ref[@list.List[@kernel.Thm]] {
 /// `add_component_orthogonality_thms`
 pub fn add_component_orthogonality_thms(
   x6 : @list.List[@kernel.Thm],
-) -> Unit raise {
+) -> Unit {
   let l = x6
   component_orthogonality_thms().val = @lib.union(
     l,
@@ -484,13 +484,13 @@ pub fn read_write_entirety() -> @kernel.Thm {
 
 ///|
 /// Library/components.ml:112
-fn step_21() -> Unit raise {
+fn step_21() -> Unit {
   add_component_read_write_thms(@list.List([read_write_entirety()]))
 }
 
 ///|
 /// Library/components.ml:118
-fn step_22() -> Unit raise {
+fn step_22() -> Unit {
   @printer.parse_as_infix(":>", (28L, "right"))
 }
 
@@ -829,7 +829,7 @@ pub fn valid_component_entirety() -> @kernel.Thm {
 
 ///|
 /// Library/components.ml:189
-fn step_36() -> Unit raise {
+fn step_36() -> Unit {
   add_valid_component_thms(@list.List([valid_component_entirety()]))
 }
 
@@ -919,7 +919,7 @@ pub fn weakly_valid_component_entirety() -> @kernel.Thm {
 
 ///|
 /// Library/components.ml:210
-fn step_40() -> Unit raise {
+fn step_40() -> Unit {
   add_weakly_valid_component_thms(
     @list.List([weakly_valid_component_entirety()]),
   )
@@ -1028,7 +1028,7 @@ pub fn strongly_valid_component_entirety() -> @kernel.Thm {
 
 ///|
 /// Library/components.ml:236
-fn step_45() -> Unit raise {
+fn step_45() -> Unit {
   add_strongly_valid_component_thms(
     @list.List([strongly_valid_component_entirety()]),
   )
@@ -1129,7 +1129,7 @@ pub fn extensionally_valid_component_entirety() -> @kernel.Thm {
 
 ///|
 /// Library/components.ml:260
-fn step_49() -> Unit raise {
+fn step_49() -> Unit {
   add_extensionally_valid_component_thms(
     @list.List([extensionally_valid_component_entirety()]),
   )

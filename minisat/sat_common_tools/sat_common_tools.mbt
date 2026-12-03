@@ -36,7 +36,7 @@ pub fn[TA, TB] empty() -> @omap.T[TA, TB] {
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty(x6 : @omap.T[TA, TB]) -> Bool raise {
+pub fn[TA, TB] is_empty(x6 : @omap.T[TA, TB]) -> Bool {
   let m = x6
   @omap.is_empty(m)
 }
@@ -69,7 +69,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] update(x12 : TA, x13 : (TB?) ->
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton(x15 : TA, x16 : TB) -> @omap.T[TA, TB] raise {
+pub fn[TA, TB] singleton(x15 : TA, x16 : TB) -> @omap.T[TA, TB] {
   let x = x15
   let d = x16
   @omap.singleton(x, d)
@@ -331,7 +331,7 @@ pub fn[TA] empty_v1() -> @oset.T[TA] {
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v1(x74 : @oset.T[TA]) -> Bool raise {
+pub fn[TA] is_empty_v1(x74 : @oset.T[TA]) -> Bool {
   let s = x74
   @oset.is_empty(s)
 }
@@ -354,7 +354,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v1(x77 : TA, x78 : @oset.T[TA])
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v1(x79 : TA) -> @oset.T[TA] raise {
+pub fn[TA] singleton_v1(x79 : TA) -> @oset.T[TA] {
   let x = x79
   @oset.singleton(x)
 }
@@ -604,11 +604,11 @@ pub fn[TA] find_last_opt_v1(x133 : (TA) -> Bool raise, x134 : @oset.T[TA]) -> TA
 /// `tm_listItems`
 pub fn[TA, TB] tm_listitems(x135 : @omap.T[TA, TB]) -> @list.List[(TA, TB)] raise {
   let m = x135
-  @lib.rev(fold(fn(x136 : TA) -> ((TB) -> ((@list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise) raise) raise {
+  @lib.rev(fold(fn(x136 : TA) -> ((TB) -> ((@list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise) raise) {
     let k = x136
-    fn(x137 : TB) -> ((@list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise) raise {
+    fn(x137 : TB) -> ((@list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise) {
       let v = x137
-      fn(x138 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
+      fn(x138 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] {
         let l = x138
         l.prepend((k, v))
       }
@@ -658,14 +658,14 @@ pub fn input_all(x141 : @lib.InChannel) -> String raise {
 
 ///|
 /// `QUANT_CONV`
-pub fn quant_conv(x143 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
+pub fn quant_conv(x143 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv {
   let conv = x143
   @equal.rand_conv(@equal.abs_conv(conv))
 }
 
 ///|
 /// `BINDER_CONV`
-pub fn binder_conv(x145 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
+pub fn binder_conv(x145 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv {
   let conv = x145
   let t147 = quant_conv(conv)
   @equal.orelsec(@equal.abs_conv(conv), t147)
@@ -784,14 +784,14 @@ pub fn f_tm() -> @kernel.Term {
 
 ///|
 /// `is_T`
-pub fn is_t(x161 : @kernel.Term) -> Bool raise {
+pub fn is_t(x161 : @kernel.Term) -> Bool {
   let tm = x161
   (tm == t_tm())
 }
 
 ///|
 /// `is_F`
-pub fn is_f(x162 : @kernel.Term) -> Bool raise {
+pub fn is_f(x162 : @kernel.Term) -> Bool {
   let tm = x162
   (tm == f_tm())
 }

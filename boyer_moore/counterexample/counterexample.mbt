@@ -2,7 +2,7 @@
 
 ///|
 /// counter_check_num
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   counter_check_num_c.set(Ref::{ val: 500L })
 }
 
@@ -17,7 +17,7 @@ pub fn counter_check_num() -> Ref[Int64] {
 
 ///|
 /// `counter_checks`
-pub fn counter_checks(x1 : Int64) -> Unit raise {
+pub fn counter_checks(x1 : Int64) -> Unit {
   let t = x1
   {
     counter_check_num().val = t
@@ -27,7 +27,7 @@ pub fn counter_checks(x1 : Int64) -> Unit raise {
 
 ///|
 /// counterexamples
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   counterexamples_c.set(Ref::{ val: 0L })
 }
 
@@ -42,7 +42,7 @@ pub fn counterexamples() -> Ref[Int64] {
 
 ///|
 /// `inc_counterexamples`
-pub fn inc_counterexamples(x2 : Unit) -> Unit raise {
+pub fn inc_counterexamples(x2 : Unit) -> Unit {
   let _ = x2
   {
     counterexamples().val = (counterexamples().val + 1L)
@@ -53,7 +53,7 @@ pub fn inc_counterexamples(x2 : Unit) -> Unit raise {
 
 ///|
 /// `inst_type`
-pub fn inst_type(x3 : @list.List[(@kernel.HolType, @kernel.HolType)], x4 : @kernel.HolType) -> @kernel.HolType raise {
+pub fn inst_type(x3 : @list.List[(@kernel.HolType, @kernel.HolType)], x4 : @kernel.HolType) -> @kernel.HolType {
   let ins = x3
   let ty = x4
   let tm = @kernel.mk_var("x", ty)
@@ -73,7 +73,7 @@ pub fn shell_type_match(x5 : @kernel.HolType) -> @list.List[(@kernel.HolType, @k
       Failure(_) => raise Failure(("No shell defined for type '" + (@printer.string_of_type(ty) + "'")))
       e => raise e
     }
-    @lib.itlist(fn(x6 : @list.List[(@kernel.HolType, @kernel.HolType)], x7 : @list.List[(@kernel.HolType, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise {
+    @lib.itlist(fn(x6 : @list.List[(@kernel.HolType, @kernel.HolType)], x7 : @list.List[(@kernel.HolType, @kernel.HolType)]) -> @list.List[(@kernel.HolType, @kernel.HolType)] {
       @lib.union(x6, x7)
     }, @lib.map(shell_type_match, tyargs), @list.List([]))
   } else {
@@ -93,7 +93,7 @@ pub fn hl_rewrite_ground_term(x8 : @kernel.Term) -> @kernel.Term raise {
   if @list.List::is_empty(@kernel.frees(tm)) {
     let numred = try {
       (fn(x10 : @kernel.Thm) -> @kernel.Term raise {
-        @equal.rhs((fn(x9 : @kernel.Thm) -> @kernel.Term raise {
+        @equal.rhs((fn(x9 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x9)
         })(x10))
       })(@calc_num.num_reduce_conv(tm))
@@ -107,7 +107,7 @@ pub fn hl_rewrite_ground_term(x8 : @kernel.Term) -> @kernel.Term raise {
       let t11 = @shells.all_accessor_thms(())
       let rew : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(@lib.union(@environment.rewrite_rules(()), t11))
       (fn(x13 : @kernel.Thm) -> @kernel.Term raise {
-        @equal.rhs((fn(x12 : @kernel.Thm) -> @kernel.Term raise {
+        @equal.rhs((fn(x12 : @kernel.Thm) -> @kernel.Term {
           @kernel.concl(x12)
         })(x13))
       })(rew(tm))
@@ -123,13 +123,13 @@ pub fn hl_rewrite_ground_term_p(x14 : @kernel.Term) -> @kernel.Term raise {
   let tm = x14
   if @list.List::is_empty(@kernel.frees(tm)) {
     let t16 = @shells.all_accessor_thms(())
-    let rules = @lib.union((fn(x15 : @list.List[@list.List[@kernel.Thm]]) -> @list.List[@kernel.Thm] raise {
+    let rules = @lib.union((fn(x15 : @list.List[@list.List[@kernel.Thm]]) -> @list.List[@kernel.Thm] {
       @lib.flat(x15)
     })(@environment.defs(())), t16)
     let arith_rules = @list.List([@arith.pre(), @arith.add(), @arith.mult(), @arith.exp(), @arith.even(), @arith.odd(), @arith.le(), @arith.lt(), @arith.ge(), @arith.gt(), @arith.sub()])
     let rew : (@kernel.Term) -> @kernel.Thm raise = @simp.rewrite_conv(@lib.subtract(rules, arith_rules).prepend(@calc_num.arith()))
     (fn(x18 : @kernel.Thm) -> @kernel.Term raise {
-      @equal.rhs((fn(x17 : @kernel.Thm) -> @kernel.Term raise {
+      @equal.rhs((fn(x17 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x17)
       })(x18))
     })(rew(tm))
@@ -140,7 +140,7 @@ pub fn hl_rewrite_ground_term_p(x14 : @kernel.Term) -> @kernel.Term raise {
 
 ///|
 /// random_example
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   fn random_example_p(x19 : Int64, x20 : Int64, x21 : @kernel.HolType) -> @kernel.Term raise {
     let origdepth = x19
     let maxdepth = x20
@@ -170,7 +170,7 @@ fn step_3() -> Unit raise {
         @kernel.mk_type("fun", @list.List([i, ty_1]))
       }, ty_p, @lib.rev(arglist))
     }
-    let inst_cons = @lib.map(fn(x27 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> (String, @list.List[@kernel.HolType]) raise {
+    let inst_cons = @lib.map(fn(x27 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> (String, @list.List[@kernel.HolType]) {
       let (x_1, y_1, _) = x27
       (x_1, @lib.map((x28 : @kernel.HolType) => inst_type(arg_types_matches, x28), y_1))
     }, ocons)
@@ -185,7 +185,7 @@ fn step_3() -> Unit raise {
       }
     }
     let cons = @lib.map(mk_cons, inst_cons)
-    let (tcons, ntcons) = @lib.partition(fn(x32 : (@kernel.Term, @list.List[@kernel.HolType])) -> Bool raise {
+    let (tcons, ntcons) = @lib.partition(fn(x32 : (@kernel.Term, @list.List[@kernel.HolType])) -> Bool {
       terminal_filter_l(x32.0, x32.1)
     }, cons)
     if (maxdepth > 1L) {
@@ -204,12 +204,12 @@ fn step_3() -> Unit raise {
         @kernel.mk_comb(x_3, y_3)
       }, cconstm, args)
     } else {
-      (fn(x36 : (@kernel.Term, @list.List[@kernel.HolType])) -> @kernel.Term raise {
+      (fn(x36 : (@kernel.Term, @list.List[@kernel.HolType])) -> @kernel.Term {
         x36.0
       })(@lib.hd(tcons))
     }
   }
-  random_example_c.set(fn(x37 : Int64) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
+  random_example_c.set(fn(x37 : Int64) -> ((@kernel.HolType) -> @kernel.Term raise) {
     let maxdepth_1 = x37
     fn(x38 : @kernel.HolType) -> @kernel.Term raise {
       let ty_2 = x38
@@ -228,7 +228,7 @@ pub fn random_example(x : Int64) -> ((@kernel.HolType) -> @kernel.Term raise) ra
 }
 
 ///|
-fn[TA, TB] terminal_filter_l(x30 : TA, x31 : @list.List[TB]) -> Bool raise {
+fn[TA, TB] terminal_filter_l(x30 : TA, x31 : @list.List[TB]) -> Bool {
   let (_, l_1) = (x30, x31)
   @list.List::is_empty(l_1)
 }
@@ -239,7 +239,7 @@ pub fn random_grounding(x39 : Int64, x40 : @kernel.Term) -> @kernel.Term raise {
   let maxdepth = x39
   let tm = x40
   let vars = @kernel.frees(tm)
-  let types = @lib.map(fn(x41 : @kernel.Term) -> @kernel.HolType raise {
+  let types = @lib.map(fn(x41 : @kernel.Term) -> @kernel.HolType {
     @kernel.type_of(x41)
   }, vars)
   let examples = @lib.map(random_example(maxdepth), types)
@@ -295,7 +295,7 @@ pub fn counter_check(x50 : Int64, x51 : @kernel.Term) -> Bool raise {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

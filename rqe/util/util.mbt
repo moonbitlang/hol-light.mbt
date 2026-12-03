@@ -9,10 +9,10 @@ pub fn string_of_char(x1 : Char) -> String raise {
 
 ///|
 /// gensort
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   gensort_c.set((x7 : @list.List[(String, @kernel.HolType)]) => @lib.sort(fn(x4 : (String, @kernel.HolType), x5 : (String, @kernel.HolType)) -> Bool raise {
-    let s6 = (fn(x2 : (String, @kernel.HolType)) -> (((String, @kernel.HolType)) -> Bool raise) raise {
-      fn(x3 : (String, @kernel.HolType)) -> Bool raise {
+    let s6 = (fn(x2 : (String, @kernel.HolType)) -> (((String, @kernel.HolType)) -> Bool raise) {
+      fn(x3 : (String, @kernel.HolType)) -> Bool {
         (@lib.compare(x2, x3) < 0)
       }
     })(x4)
@@ -31,7 +31,7 @@ pub fn gensort(x : @list.List[(String, @kernel.HolType)]) -> @list.List[(String,
 
 ///|
 /// suppress
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   suppress_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -46,7 +46,7 @@ pub fn suppress() -> Ref[@list.List[String]] {
 
 ///|
 /// Rqe/util.ml:17
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   {
     suppress().val = @list.List(["==>", "?", "forall", "/\\", "\\/", ",", "~", "APPEND", "CONS", "HD", "LAST", "NIL", "=", "real_lt", "real_gt", "real_le", "real_ge", "BIT0", "BIT1", "NUMERAL", "real_of_num", "_0", "_1", "real_div", "real_mul", "real_pow", "COND"])
     ()
@@ -110,7 +110,7 @@ pub fn my_print_typel(x13 : @list.List[(String, @kernel.HolType)]) -> Unit raise
 pub fn set_types(x14 : @kernel.Term) -> @list.List[(String, @kernel.HolType)] raise {
   let tm = x14
   (fn(x16 : @list.List[(String, @kernel.HolType)]) -> @list.List[(String, @kernel.HolType)] raise {
-    gensort((fn(x15 : @list.List[(String, @kernel.HolType)]) -> @list.List[(String, @kernel.HolType)] raise {
+    gensort((fn(x15 : @list.List[(String, @kernel.HolType)]) -> @list.List[(String, @kernel.HolType)] {
       @lib.setify(x15)
     })(x16))
   })(get_type_list(tm))
@@ -118,7 +118,7 @@ pub fn set_types(x14 : @kernel.Term) -> @list.List[(String, @kernel.HolType)] ra
 
 ///|
 /// print_term_types
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   print_term_types_c.set(fn(x17 : @kernel.Term) -> Unit raise {
     my_print_typel(set_types(x17))
   })
@@ -145,7 +145,7 @@ pub fn print_thm_types(x18 : @kernel.Thm) -> Unit raise {
 pub fn goal_types(x19 : Unit) -> Unit raise {
   let _ = x19
   (fn(x21 : (@list.List[@kernel.Term], @kernel.Term)) -> Unit raise {
-    print_term_types((fn(x20 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
+    print_term_types((fn(x20 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term {
       x20.1
     })(x21))
   })((fn(_ : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
@@ -158,7 +158,7 @@ pub fn goal_types(x19 : Unit) -> Unit raise {
 pub fn assum(x23 : Int64) -> @kernel.Term raise {
   let i = x23
   (fn(x26 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
-    ((x24 : @list.List[@kernel.Term]) => @rqe_lib.rev_ith(i, x24))((fn(x25 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] raise {
+    ((x24 : @list.List[@kernel.Term]) => @rqe_lib.rev_ith(i, x24))((fn(x25 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] {
       x25.0
     })(x26))
   })((fn(_ : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
@@ -173,7 +173,7 @@ pub fn assum_types(x28 : Int64) -> Unit raise {
   (fn(x32 : (@list.List[@kernel.Term], @kernel.Term)) -> Unit raise {
     (fn(x30 : @list.List[@kernel.Term]) -> Unit raise {
       print_term_types(((x29 : @list.List[@kernel.Term]) => @rqe_lib.rev_ith(i, x29))(x30))
-    })((fn(x31 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] raise {
+    })((fn(x31 : (@list.List[@kernel.Term], @kernel.Term)) -> @list.List[@kernel.Term] {
       x31.0
     })(x32))
   })((fn(_ : Unit) -> (@list.List[@kernel.Term], @kernel.Term) raise {
@@ -197,7 +197,7 @@ pub(all) suberror Empty_stack {
 
 ///|
 /// proof_stack
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   proof_stack_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -286,7 +286,7 @@ pub fn print_trace_thm(x40 : Bool, x41 : String, x42 : @kernel.Thm) -> Unit rais
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

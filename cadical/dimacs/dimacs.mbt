@@ -2,7 +2,7 @@
 
 ///|
 /// list_conjuncts
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   fn aux(x1 : @list.List[@kernel.Term], x2 : @kernel.Term) -> @list.List[@kernel.Term] raise {
     let acc = x1
     let tm = x2
@@ -69,8 +69,8 @@ pub fn[TA] process_lines(x7 : (String) -> @list.List[TA] raise, x8 : (@list.List
     }
     if @list.List::is_empty(l) {
       @lib.rev_itlist(fn(x13 : @list.List[TA], x14 : @list.List[TA]) -> @list.List[TA] raise {
-        let s15 = (fn(x11 : @list.List[TA]) -> ((@list.List[TA]) -> @list.List[TA] raise) raise {
-          fn(x12 : @list.List[TA]) -> @list.List[TA] raise {
+        let s15 = (fn(x11 : @list.List[TA]) -> ((@list.List[TA]) -> @list.List[TA] raise) {
+          fn(x12 : @list.List[TA]) -> @list.List[TA] {
             x11.concat(x12)
           }
         })(x13)
@@ -109,11 +109,11 @@ pub fn parse_clauses(x16 : @list.List[@list.List[Int64]], x17 : @list.List[Int64
 pub fn read_dimacs(x19 : String) -> @list.List[@list.List[Int64]] raise {
   let fname = x19
   let l = process_lines(fn(x24 : String) -> @list.List[String] raise {
-    (fn(x23 : String) -> @list.List[String] raise {
-      (fn(x20 : String) -> @list.List[String] raise {
+    (fn(x23 : String) -> @list.List[String] {
+      (fn(x20 : String) -> @list.List[String] {
         @lib.string_split_on_char(' ', x20)
-      })((fn(x22 : String) -> String raise {
-        @lib.string_map(fn(x21 : Char) -> Char raise {
+      })((fn(x22 : String) -> String {
+        @lib.string_map(fn(x21 : Char) -> Char {
           match x21 {
             '\u{9}' => ' '
             c => c
@@ -121,7 +121,7 @@ pub fn read_dimacs(x19 : String) -> @list.List[@list.List[Int64]] raise {
         }, x22)
       })(x23))
     })(stripcomments(x24))
-  }, fn(x25 : @list.List[String]) -> Bool raise {
+  }, fn(x25 : @list.List[String]) -> Bool {
     match x25 {
       More("p", tail=_) => false
       _ => true
@@ -132,42 +132,42 @@ pub fn read_dimacs(x19 : String) -> @list.List[@list.List[Int64]] raise {
 
 ///|
 /// write_dimacs
-fn step_2() -> Unit raise {
-  let string_of_clause : (@list.List[Int64]) -> String raise = fn(x26 : @list.List[Int64]) -> String raise {
+fn step_2() -> Unit {
+  let string_of_clause : (@list.List[Int64]) -> String raise = fn(x26 : @list.List[Int64]) -> String {
     let cl = x26
-    @lib.itlist(fn(x27 : Int64, x28 : String) -> String raise {
+    @lib.itlist(fn(x27 : Int64, x28 : String) -> String {
       let t = x27
       let s = x28
       let t29 = (" " + s)
       (Int64::to_string(t) + t29)
     }, cl, "0\n")
   }
-  write_dimacs_c.set(fn(x30 : String) -> ((@list.List[@list.List[Int64]]) -> Unit raise) raise {
+  write_dimacs_c.set(fn(x30 : String) -> ((@list.List[@list.List[Int64]]) -> Unit raise) {
     let fname = x30
     fn(x31 : @list.List[@list.List[Int64]]) -> Unit raise {
       let cls = x31
       let fd = @lib.open_out(fname)
       let n = @lib.rev_itlist((x37 : @list.List[Int64], x38 : Int64) => @lib.rev_itlist(fn(x35 : Int64, x36 : Int64) -> Int64 raise {
-        (fn(x32 : Int64) -> ((Int64) -> Int64 raise) raise {
-          fn(x33 : Int64) -> Int64 raise {
+        (fn(x32 : Int64) -> ((Int64) -> Int64 raise) {
+          fn(x33 : Int64) -> Int64 {
             if (x32 >= x33) {
               x32
             } else {
               x33
             }
           }
-        })((fn(x34 : Int64) -> Int64 raise {
+        })((fn(x34 : Int64) -> Int64 {
           Int64::abs(x34)
         })(x35))(x36)
       }, x37, x38), cls, 0L)
-      let m = @lib.rev_itlist(fn(_ : @list.List[Int64], x40 : Int64) -> Int64 raise {
+      let m = @lib.rev_itlist(fn(_ : @list.List[Int64], x40 : Int64) -> Int64 {
         let n_1 = x40
         (n_1 + 1L)
       }, cls, 0L)
       let t41 = (" " + (Int64::to_string(m) + "\n"))
       @lib.output_string(fd, ("p cnf " + (Int64::to_string(n) + t41)))
       @lib.do_list(fn(x43 : @list.List[Int64]) -> Unit raise {
-        (fn(x42 : String) -> Unit raise {
+        (fn(x42 : String) -> Unit {
           @lib.output_string(fd, x42)
         })(string_of_clause(x43))
       }, cls)
@@ -198,7 +198,7 @@ pub fn clauses_of_term(x44 : (@kernel.Term) -> Int64 raise, x45 : @kernel.Term) 
     }
   }
   @lib.map(fn(x49 : @kernel.Term) -> @list.List[Int64] raise {
-    ((x47 : @list.List[@kernel.Term]) => @lib.map(cnf_of_literal, x47))((fn(x48 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+    ((x47 : @list.List[@kernel.Term]) => @lib.map(cnf_of_literal, x47))((fn(x48 : @kernel.Term) -> @list.List[@kernel.Term] {
       @basics.disjuncts(x48)
     })(x49))
   }, list_conjuncts(tm))
@@ -220,7 +220,7 @@ pub fn term_of_literal(x50 : (Int64) -> @kernel.Term raise, x51 : Int64) -> @ker
 /// term_of_clause
 fn step_3() -> Unit raise {
   let false_tm = @term_syntax.parse_term("false")
-  term_of_clause_c.set(fn(x52 : (Int64) -> @kernel.Term raise) -> ((@list.List[Int64]) -> @kernel.Term raise) raise {
+  term_of_clause_c.set(fn(x52 : (Int64) -> @kernel.Term raise) -> ((@list.List[Int64]) -> @kernel.Term raise) {
     let amap = x52
     fn aux(x54 : @kernel.Term, x55 : @list.List[Int64]) -> @kernel.Term raise {
       let tm = x54
@@ -253,7 +253,7 @@ pub fn term_of_clause(x : (Int64) -> @kernel.Term raise) -> ((@list.List[Int64])
 /// term_of_clauses
 fn step_4() -> Unit raise {
   let true_tm = @term_syntax.parse_term("true")
-  term_of_clauses_c.set(fn(x57 : (Int64) -> @kernel.Term raise) -> ((@list.List[@list.List[Int64]]) -> @kernel.Term raise) raise {
+  term_of_clauses_c.set(fn(x57 : (Int64) -> @kernel.Term raise) -> ((@list.List[@list.List[Int64]]) -> @kernel.Term raise) {
     let amap = x57
     fn aux(x59 : @kernel.Term, x60 : @list.List[@list.List[Int64]]) -> @kernel.Term raise {
       let tm = x59
@@ -290,7 +290,7 @@ pub fn dimacs_of_hol(x62 : String, x63 : @kernel.Term) -> Unit raise {
   let m = count_conjuncts(1L, tm)
   let ats = @basics.atoms(tm)
   let n = Int::to_int64(@lib.length(ats))
-  let (_, vmap) = @lib.rev_itlist(fn(x64 : @kernel.Term, x65 : (Int64, @lib.Func[@kernel.Term, Int64])) -> (Int64, @lib.Func[@kernel.Term, Int64]) raise {
+  let (_, vmap) = @lib.rev_itlist(fn(x64 : @kernel.Term, x65 : (Int64, @lib.Func[@kernel.Term, Int64])) -> (Int64, @lib.Func[@kernel.Term, Int64]) {
     let a = x64
     let (n_1, f) = x65
     let t66 = @lib.update(a, n_1, f)
@@ -316,7 +316,7 @@ pub fn dimacs_of_hol(x62 : String, x63 : @kernel.Term) -> Unit raise {
   let t72 = (" " + (Int64::to_string(m) + "\n"))
   @lib.output_string(fd, ("p cnf " + (Int64::to_string(n) + t72)))
   @lib.do_list(fn(x74 : @kernel.Term) -> Unit raise {
-    (fn(x73 : String) -> Unit raise {
+    (fn(x73 : String) -> Unit {
       @lib.output_string(fd, x73)
     })(string_of_clause(x74))
   }, list_conjuncts(tm))

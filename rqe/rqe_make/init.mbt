@@ -49,8 +49,6 @@ pub fn load() -> Unit {
   @pdivides.load()
   @rqe_main.load()
   @theory.begin_theory("Rqe/make")
-  load_steps() catch {
-    e => abort("HOL Light: loading Rqe/make.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }

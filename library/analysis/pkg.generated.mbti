@@ -225,7 +225,7 @@ pub fn exists_and_conv(@kernel.Term) -> @kernel.Thm raise
 
 pub fn exists_unique_conv(@kernel.Term) -> @kernel.Thm raise
 
-pub fn expand_tac(String) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
+pub fn expand_tac(String) -> ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
 pub fn ext_conv(@kernel.Term) -> @kernel.Thm raise
 
@@ -1105,7 +1105,7 @@ pub fn x_beta_conv(@kernel.Term, @kernel.Term) -> @kernel.Thm raise
 
 pub fn x_fun_eq_conv(@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
-pub fn x_skolem_conv(@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn x_skolem_conv(@kernel.Term) -> (@kernel.Term) -> @kernel.Thm raise
 
 // Errors
 

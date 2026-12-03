@@ -8,7 +8,7 @@ fn step_1() -> Unit raise {
 
 ///|
 /// `TRY_RULE`
-pub fn try_rule(x1 : (@kernel.Thm) -> @kernel.Thm raise, x2 : @kernel.Thm) -> @kernel.Thm raise {
+pub fn try_rule(x1 : (@kernel.Thm) -> @kernel.Thm raise, x2 : @kernel.Thm) -> @kernel.Thm {
   let rl = x1
   let t = x2
   try {

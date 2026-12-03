@@ -279,9 +279,9 @@ fn step_2() -> Unit raise {
   let lem1 = @class.taut(@term_syntax.parse_term("(true → (a : Bool)) == a"))
   let lem2 = @class.taut(@term_syntax.parse_term("(true && (x : Bool)) == x"))
   let _ = @term_syntax.parse_term("interpmat")
-  combine_testforms_v1_c.set(fn(x15 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
+  combine_testforms_v1_c.set(fn(x15 : @kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
     let var_ = x15
-    fn(x16 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    fn(x16 : @kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let mat_thm = x16
       fn(x17 : @kernel.Term) -> @kernel.Thm raise {
         let fm = x17
@@ -308,11 +308,11 @@ fn step_2() -> Unit raise {
           let y = x21
           testform(var_, x, y, fm)
         }, isigns_thms, ord_thms)
-        if @lib.exists(fn(x22 : @kernel.Thm) -> Bool raise {
+        if @lib.exists(fn(x22 : @kernel.Thm) -> Bool {
           let x_1 = x22
           @basics.is_forall(@kernel.concl(x_1))
         }, ex_thms) {
-          let witness_thm = @lib.find(fn(x23 : @kernel.Thm) -> Bool raise {
+          let witness_thm = @lib.find(fn(x23 : @kernel.Thm) -> Bool {
             let x_2 = x23
             @basics.is_forall(@kernel.concl(x_2))
           }, ex_thms)

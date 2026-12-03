@@ -31,6 +31,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "m_taylor_arith2.mbt" ])

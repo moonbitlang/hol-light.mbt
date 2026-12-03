@@ -61,7 +61,7 @@ pub fn hol_of_literal((@lib.Func[String, @kernel.Term], @lib.Func[String, @kerne
 
 pub fn[TA] hol_of_term((@lib.Func[String, @kernel.Term], TA), @kernel.HolType, Sexp) -> @kernel.Term raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_truevar((@lib.Func[TA, @kernel.Term], TB), @kernel.Term) -> Bool raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_truevar((@lib.Func[TA, @kernel.Term], TB), @kernel.Term) -> Bool
 
 pub fn load() -> Unit
 
@@ -77,7 +77,7 @@ pub fn parse_proofstep(Sexp) -> (String, Sexp, Sexp) raise
 
 pub fn[TA] process_proofstep(@list.List[@kernel.Thm], (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), @lib.Func[String, @kernel.Thm], (TA, Sexp, Sexp)) -> @kernel.Thm raise
 
-pub fn process_proofsteps(@list.List[@kernel.Thm], (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), @lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)]) -> (@lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)]) raise
+pub fn process_proofsteps(@list.List[@kernel.Thm], (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), @lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)]) -> (@lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)])
 
 pub fn prover9() -> String
 

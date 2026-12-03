@@ -12,13 +12,13 @@ import {
 // Values
 pub fn[TA, TB] concat_map((TB) -> @list.List[TA] raise, @list.List[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB] const_(TA, TB) -> TA raise
+pub fn[TA, TB] const_(TA, TB) -> TA
 
 pub fn copverb() -> @ref.Ref[Bool]
 
 pub fn[TA] exists_unique((TA) -> Bool raise, @list.List[TA]) -> Bool raise
 
-pub fn[TA, TB] filter_map((TB) -> TA? raise, @list.List[TB]) -> @list.List[TA] raise
+pub fn[TA, TB] filter_map((TB) -> TA? raise?, @list.List[TB]) -> @list.List[TA] raise?
 
 pub fn[TA] findi((Int64) -> ((TA) -> Bool raise) raise, @list.List[TA]) -> (Int64, TA) raise
 
@@ -44,7 +44,7 @@ pub fn[TA] list_rest(@list.List[TA]) -> @list.List[(TA, (@list.List[TA], @list.L
 
 pub fn[TA, TB] mapn((TB) -> TA raise, (TB, TB)) -> (TA, TA) raise
 
-pub fn[TA] nth_rest(Int64) -> ((@list.List[TA]) -> (TA, (@list.List[TA], @list.List[TA])) raise) raise
+pub fn[TA] nth_rest(Int64) -> (@list.List[TA]) -> (TA, (@list.List[TA], @list.List[TA])) raise
 
 pub fn[TA, TB] op_gt_gt_eq(TB?, (TB) -> TA? raise) -> TA? raise
 
@@ -54,7 +54,7 @@ pub fn reset_consts(Unit) -> Unit raise
 
 pub fn reset_vars(Unit) -> Unit raise
 
-pub fn[TA] take_drop(Int64) -> ((@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise) raise
+pub fn[TA] take_drop(Int64) -> (@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union1(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
 

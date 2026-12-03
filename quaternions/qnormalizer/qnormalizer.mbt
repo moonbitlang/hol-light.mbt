@@ -25,11 +25,11 @@ fn step_2() -> Unit raise {
     (@kernel.is_comb(tm) && (@kernel.rator(tm) == hx_tm))
   }
   let t3 = @term_syntax.parse_term("(op_plus : (Cart[Real, 4], Cart[Real, 4]) -> Cart[Real, 4])")
-  let is_quat_add : (@kernel.Term) -> Bool raise = fn(x5 : @kernel.Term) -> Bool raise {
+  let is_quat_add : (@kernel.Term) -> Bool raise = fn(x5 : @kernel.Term) -> Bool {
     ((x4 : @kernel.Term) => @basics.is_binop(t3, x4))(x5)
   }
   let t6 = @term_syntax.parse_term("(op_plus : (Cart[Real, 4], Cart[Real, 4]) -> Cart[Real, 4])")
-  let mk_quat_add : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x9 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+  let mk_quat_add : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(x9 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
     fn(x10 : @kernel.Term) -> @kernel.Term raise {
       ((x7 : @kernel.Term, x8 : @kernel.Term) => @basics.mk_binop(t6, x7, x8))(x9, x10)
     }
@@ -37,13 +37,13 @@ fn step_2() -> Unit raise {
   let t11 = @term_syntax.parse_term("(op_plus : (Cart[Real, 4], Cart[Real, 4]) -> Cart[Real, 4])")
   let dest_quat_add : (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise = (x12 : @kernel.Term) => @basics.dest_binop(t11, x12)
   let t13 = @term_syntax.parse_term("quat_mul")
-  let is_quat_mul : (@kernel.Term) -> Bool raise = fn(x15 : @kernel.Term) -> Bool raise {
+  let is_quat_mul : (@kernel.Term) -> Bool raise = fn(x15 : @kernel.Term) -> Bool {
     ((x14 : @kernel.Term) => @basics.is_binop(t13, x14))(x15)
   }
   let t16 = @term_syntax.parse_term("quat_mul")
   let dest_quat_mul : (@kernel.Term) -> (@kernel.Term, @kernel.Term) raise = (x17 : @kernel.Term) => @basics.dest_binop(t16, x17)
   let t18 = @term_syntax.parse_term("quat_pow")
-  let is_quat_pow : (@kernel.Term) -> Bool raise = fn(x20 : @kernel.Term) -> Bool raise {
+  let is_quat_pow : (@kernel.Term) -> Bool raise = fn(x20 : @kernel.Term) -> Bool {
     ((x19 : @kernel.Term) => @basics.is_binop(t18, x19))(x20)
   }
   let t21 = @term_syntax.parse_term("quat_pow")
@@ -53,7 +53,7 @@ fn step_2() -> Unit raise {
   let t25 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_pow_add(), @quaternion.quat_pow_1(), @quaternion.quat_pow_2()])), t24)
   let th1 = @tactics.prove(@term_syntax.parse_term("(∀ x : Cart[Real, 4], ∀ m : Num, ∀ n : Num, quat_mul(quat_pow(x, m), quat_pow(x, n)) == quat_pow(x, m + n)) && (∀ x : Cart[Real, 4], ∀ n : Num, quat_mul(x, quat_pow(x, n)) == quat_pow(x, n + 1)) && (∀ x : Cart[Real, 4], ∀ n : Num, quat_mul(quat_pow(x, n), x) == quat_pow(x, n + 1)) && (∀ x : Cart[Real, 4], quat_mul(x, x) == quat_pow(x, 2))"), t25)
   let t27 = @equal.rand_conv(@normalizer.num_normalize_conv)
-  let pow_mul_fuse_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@simp.gen_rewrite_conv(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let pow_mul_fuse_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@simp.gen_rewrite_conv(fn(x26 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x26
   }, @list.List([th1])), t27)
   let assoc : (@kernel.Term) -> @kernel.Thm raise = @simp.rewr_conv(@quaternion.quat_mul_assoc())
@@ -62,7 +62,7 @@ fn step_2() -> Unit raise {
     let tm_1 = x28
     if @lib.can(fn(x31 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
       (fn(x30 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) raise {
-        dest_quat_mul((fn(x29 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+        dest_quat_mul((fn(x29 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
           x29.1
         })(x30))
       })(dest_quat_mul(x31))
@@ -77,7 +77,7 @@ fn step_2() -> Unit raise {
     let tm_2 = x32
     if @lib.can(fn(x35 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
       (fn(x34 : (@kernel.Term, @kernel.Term)) -> (@kernel.Term, @kernel.Term) raise {
-        dest_quat_mul((fn(x33 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+        dest_quat_mul((fn(x33 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
           x33.0
         })(x34))
       })(dest_quat_mul(x35))
@@ -140,7 +140,7 @@ fn step_2() -> Unit raise {
       e => raise e
     }
   }
-  let pow_compare : (@kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise = fn(x67 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise {
+  let pow_compare : (@kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise = fn(x67 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) {
     let tm1 = x67
     fn(x68 : @kernel.Term) -> Int64 raise {
       let tm2 = x68
@@ -188,7 +188,7 @@ fn step_2() -> Unit raise {
       e => raise e
     }
   }
-  let term_compare : (@kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise = fn(x75 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise {
+  let term_compare : (@kernel.Term) -> ((@kernel.Term) -> Int64 raise) raise = fn(x75 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) {
     let tm1_2 = x75
     fn(x76 : @kernel.Term) -> Int64 raise {
       let tm2_2 = x76
@@ -262,9 +262,9 @@ fn step_2() -> Unit raise {
   let rdistrib_conv_1 : (@kernel.Term) -> @kernel.Thm raise = rdistrib_conv
   let t102 = @simp.rewrite_tac(@list.List([@quaternion.quat_add_ldistrib(), @quaternion.quat_add_rdistrib(), @quaternion.quat_add_ac()]))
   let th_mul = @tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 4], ∀ q : Cart[Real, 4], ∀ r : Cart[Real, 4], ∀ s : Cart[Real, 4], quat_mul(p + q, r + s) == quat_mul(p, r) + (quat_mul(p, s) + quat_mul(q, r) + quat_mul(q, s))"), t102)
-  let binop_conv2 : ((@kernel.Term) -> @kernel.Thm raise) -> (((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(x103 : (@kernel.Term) -> @kernel.Thm raise) -> (((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
+  let binop_conv2 : ((@kernel.Term) -> @kernel.Thm raise) -> (((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise = fn(x103 : (@kernel.Term) -> @kernel.Thm raise) -> (((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
     let conv1_1 = x103
-    fn(x104 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    fn(x104 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let conv2_1 = x104
       let t106 = @equal.rand_conv(conv2_1)
       @equal.thenc(@equal.land_conv(conv1_1), t106)

@@ -303,16 +303,16 @@ fn step_14() -> Unit raise {
   let t28 = @simp.gen_rewrite_tac(
     fn(
       x27 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       (fn(
         x21 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s22 = @equal.land_conv(x21)
         fn(x23 : @kernel.Term) -> @kernel.Thm raise { s22(x23) }
       })(
         (fn(
           x24 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s25 = @equal.land_conv(x24)
           fn(x26 : @kernel.Term) -> @kernel.Thm raise { s25(x26) }
         })(x27),
@@ -538,7 +538,7 @@ fn step_20() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s41 = @tactics.mp_tac(x40)
       fn(
         x42 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1130,7 +1130,7 @@ fn step_30() -> Unit raise {
         let t93 = @equal.lhand(@kernel.concl(th_1))
         (fn(
           x95 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]],
-        ) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
+        ) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] {
           ((x94 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) => {
             @simp.net_of_conv(t93, t92, x94)
           })(x95)
@@ -1167,17 +1167,17 @@ fn step_30() -> Unit raise {
   let xy_ne = @term_syntax.parse_term("!((x : Real) == (y : Real))")
   let is_ge : (@kernel.Term) -> Bool raise = fn(
     x99 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x98 : @kernel.Term) => @basics.is_binop(ge_tm, x98))(x99)
   }
   let is_gt : (@kernel.Term) -> Bool raise = fn(
     x101 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x100 : @kernel.Term) => @basics.is_binop(gt_tm, x100))(x101)
   }
   let is_req : (@kernel.Term) -> Bool raise = fn(
     x103 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x102 : @kernel.Term) => @basics.is_binop(eq_tm, x102))(x103)
   }
   gen_real_arith_v1_c.set(fn(
@@ -1224,7 +1224,7 @@ fn step_30() -> Unit raise {
     ) = x104
     let real_ineq_conv : (@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
       x106 : @kernel.Thm,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let pth_1 = x106
       fn(x107 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x107
@@ -1301,14 +1301,14 @@ fn step_30() -> Unit raise {
                   @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]],
                 ) -> @nets.Net[
                   @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
-                ] raise) raise {
+                ] raise) {
                   fn(
                     x113 : @nets.Net[
                       @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
                     ],
                   ) -> @nets.Net[
                     @simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise],
-                  ] raise {
+                  ] {
                     @simp.net_of_conv(x111, x112, x113)
                   }
                 },
@@ -1393,7 +1393,7 @@ fn step_30() -> Unit raise {
                   @simp.GconvOf[
                     (@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise,
                   ],
-                ] raise) raise {
+                ] raise) {
                   fn(
                     x125 : @nets.Net[
                       @simp.GconvOf[
@@ -1404,7 +1404,7 @@ fn step_30() -> Unit raise {
                     @simp.GconvOf[
                       (@kernel.Term) -> (@kernel.Thm, @kernel.Thm) raise,
                     ],
-                  ] raise {
+                  ] {
                     @simp.net_of_conv(x123, x124, x125)
                   }
                 },
@@ -1489,7 +1489,7 @@ fn step_30() -> Unit raise {
         )
         let emul_rule : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
           x144 : @kernel.Term,
-        ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           let tm_2 = x144
           fn(x145 : @kernel.Thm) -> @kernel.Thm raise {
             let th_7 = x145
@@ -1516,7 +1516,7 @@ fn step_30() -> Unit raise {
             @list.List[@kernel.Thm],
             @list.List[@kernel.Thm],
           ),
-        ) -> ((Positivstellensatz) -> @kernel.Thm raise) raise {
+        ) -> ((Positivstellensatz) -> @kernel.Thm raise) {
           let (eqs, les, lts) = x149
           fn translate(x151 : Positivstellensatz) -> @kernel.Thm raise {
             let prf = x151
@@ -1611,7 +1611,7 @@ fn step_30() -> Unit raise {
               let (eq, ne) = @lib.partition(
                 fn(x161 : @kernel.Thm) -> Bool raise {
                   is_req(
-                    (fn(x160 : @kernel.Thm) -> @kernel.Term raise {
+                    (fn(x160 : @kernel.Thm) -> @kernel.Term {
                       @kernel.concl(x160)
                     })(x161),
                   )
@@ -1621,7 +1621,7 @@ fn step_30() -> Unit raise {
               let (le, nl) = @lib.partition(
                 fn(x163 : @kernel.Thm) -> Bool raise {
                   is_ge(
-                    (fn(x162 : @kernel.Thm) -> @kernel.Term raise {
+                    (fn(x162 : @kernel.Thm) -> @kernel.Term {
                       @kernel.concl(x162)
                     })(x163),
                   )
@@ -1631,7 +1631,7 @@ fn step_30() -> Unit raise {
               let lt = @lib.filter(
                 fn(x165 : @kernel.Thm) -> Bool raise {
                   is_gt(
-                    (fn(x164 : @kernel.Thm) -> @kernel.Term raise {
+                    (fn(x164 : @kernel.Thm) -> @kernel.Term {
                       @kernel.concl(x164)
                     })(x165),
                   )
@@ -1810,19 +1810,19 @@ fn step_31() -> Unit raise {
     @lib.Func[@kernel.Term, @num.Num],
   ) -> @lib.Func[@kernel.Term, @num.Num] raise) raise = fn(
     x177 : @lib.Func[@kernel.Term, @num.Num],
-  ) -> ((@lib.Func[@kernel.Term, @num.Num]) -> @lib.Func[@kernel.Term, @num.Num] raise) raise {
+  ) -> ((@lib.Func[@kernel.Term, @num.Num]) -> @lib.Func[@kernel.Term, @num.Num] raise) {
     fn(
       x178 : @lib.Func[@kernel.Term, @num.Num],
-    ) -> @lib.Func[@kernel.Term, @num.Num] raise {
+    ) -> @lib.Func[@kernel.Term, @num.Num] {
       ((
         x175 : @lib.Func[@kernel.Term, @num.Num],
         x176 : @lib.Func[@kernel.Term, @num.Num],
       ) => {
         @lib.combine(
-          fn(x172 : @num.Num, x173 : @num.Num) -> @num.Num raise {
+          fn(x172 : @num.Num, x173 : @num.Num) -> @num.Num {
             @num.add_num(x172, x173)
           },
-          fn(x174 : @num.Num) -> Bool raise {
+          fn(x174 : @num.Num) -> Bool {
             let z = x174
             @num.eq_num(z, @num.num_0)
           },
@@ -1845,7 +1845,7 @@ fn step_31() -> Unit raise {
     @lib.find(
       (x188 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) => {
         ((x183, x184) => contradictory_l(one_tm, x183, x184))(
-          fn(x187 : @num.Num) -> Bool raise {
+          fn(x187 : @num.Num) -> Bool {
             let x_1 = x187
             @num.gt_num(x_1, @num.num_0)
           },
@@ -1858,7 +1858,7 @@ fn step_31() -> Unit raise {
         @lib.find(
           (x190 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) => {
             ((x183, x184) => contradictory_l(one_tm, x183, x184))(
-              fn(x189 : @num.Num) -> Bool raise {
+              fn(x189 : @num.Num) -> Bool {
                 let x_2 = x189
                 @num.ge_num(x_2, @num.num_0)
               },
@@ -1874,7 +1874,7 @@ fn step_31() -> Unit raise {
               let ineqs = les.concat(lts)
               let blowup : (@kernel.Term) -> Int64 raise = fn(
                 x191 : @kernel.Term,
-              ) -> Int64 raise {
+              ) -> Int64 {
                 let v = x191
                 let t194 = Int::to_int64(
                   @lib.length(
@@ -1884,7 +1884,7 @@ fn step_31() -> Unit raise {
                           @lib.Func[@kernel.Term, @num.Num],
                           Positivstellensatz,
                         ),
-                      ) -> Bool raise {
+                      ) -> Bool {
                         let (e_2, _) = x193
                         @num.lt_num(
                           @lib.tryapplyd(e_2, v, @num.num_0),
@@ -1903,7 +1903,7 @@ fn step_31() -> Unit raise {
                             @lib.Func[@kernel.Term, @num.Num],
                             Positivstellensatz,
                           ),
-                        ) -> Bool raise {
+                        ) -> Bool {
                           let (e_1, _) = x192
                           @num.gt_num(
                             @lib.tryapplyd(e_1, v, @num.num_0),
@@ -1920,7 +1920,7 @@ fn step_31() -> Unit raise {
                     fn(
                       x195 : (@kernel.Term, Int64),
                       x196 : (@kernel.Term, Int64),
-                    ) -> Bool raise {
+                    ) -> Bool {
                       let (_, i) = x195
                       let (_, j) = x196
                       i < j
@@ -1950,7 +1950,7 @@ fn step_31() -> Unit raise {
                 ],
               ) -> @list.List[
                 (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-              ] raise) raise) raise {
+              ] raise) raise) {
                 let (e1, p1) = x198
                 fn(
                   x199 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
@@ -1960,7 +1960,7 @@ fn step_31() -> Unit raise {
                   ],
                 ) -> @list.List[
                   (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ] raise) raise {
+                ] raise) {
                   let (e2, p2) = x199
                   fn(
                     x200 : @list.List[
@@ -1994,7 +1994,7 @@ fn step_31() -> Unit raise {
               let (les0, les1) = @lib.partition(
                 fn(
                   x202 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ) -> Bool raise {
+                ) -> Bool {
                   let (e_3, _) = x202
                   @num.eq_num(@lib.tryapplyd(e_3, v_2, @num.num_0), @num.num_0)
                 },
@@ -2003,7 +2003,7 @@ fn step_31() -> Unit raise {
               let (lts0, lts1) = @lib.partition(
                 fn(
                   x203 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ) -> Bool raise {
+                ) -> Bool {
                   let (e_4, _) = x203
                   @num.eq_num(@lib.tryapplyd(e_4, v_2, @num.num_0), @num.num_0)
                 },
@@ -2012,7 +2012,7 @@ fn step_31() -> Unit raise {
               let (lesp, lesn) = @lib.partition(
                 fn(
                   x204 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ) -> Bool raise {
+                ) -> Bool {
                   let (e_5, _) = x204
                   @num.gt_num(@lib.tryapplyd(e_5, v_2, @num.num_0), @num.num_0)
                 },
@@ -2021,7 +2021,7 @@ fn step_31() -> Unit raise {
               let (ltsp, ltsn) = @lib.partition(
                 fn(
                   x205 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz),
-                ) -> Bool raise {
+                ) -> Bool {
                   let (e_6, _) = x205
                   @num.gt_num(@lib.tryapplyd(e_6, v_2, @num.num_0), @num.num_0)
                 },
@@ -2177,7 +2177,7 @@ fn step_31() -> Unit raise {
     @lib.find(
       (x231 : (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz)) => {
         ((x183, x184) => contradictory_l(one_tm, x183, x184))(
-          fn(x230 : @num.Num) -> Bool raise {
+          fn(x230 : @num.Num) -> Bool {
             let x_3 = x230
             @num.eq_num(x_3, @num.num_0)
           },
@@ -2197,19 +2197,19 @@ fn step_31() -> Unit raise {
                 ) -> @list.List[@kernel.Term] raise {
                   (fn(
                     x235 : @lib.Func[@kernel.Term, @num.Num],
-                  ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) raise {
+                  ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
                     (fn(
                       x232 : @list.List[@kernel.Term],
-                    ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) raise {
+                    ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
                       fn(
                         x233 : @list.List[@kernel.Term],
-                      ) -> @list.List[@kernel.Term] raise {
+                      ) -> @list.List[@kernel.Term] {
                         @lib.union(x232, x233)
                       }
                     })(
                       (fn(
                         x234 : @lib.Func[@kernel.Term, @num.Num],
-                      ) -> @list.List[@kernel.Term] raise {
+                      ) -> @list.List[@kernel.Term] {
                         @lib.dom(x234)
                       })(x235),
                     )
@@ -2219,7 +2219,7 @@ fn step_31() -> Unit raise {
                         @lib.Func[@kernel.Term, @num.Num],
                         Positivstellensatz,
                       ),
-                    ) -> @lib.Func[@kernel.Term, @num.Num] raise {
+                    ) -> @lib.Func[@kernel.Term, @num.Num] {
                       x236.0
                     })(x237),
                   )(x238)
@@ -2291,7 +2291,7 @@ fn step_31() -> Unit raise {
       fn(
         x245 : @lib.Func[@kernel.Term, @num.Num],
         x246 : Int64,
-      ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) raise {
+      ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) {
         let p_2 = x245
         let n = x246
         (p_2, Positivstellensatz::Axiom_eq(n))
@@ -2303,7 +2303,7 @@ fn step_31() -> Unit raise {
       fn(
         x247 : @lib.Func[@kernel.Term, @num.Num],
         x248 : Int64,
-      ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) raise {
+      ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) {
         let p_3 = x247
         let n_1 = x248
         (p_3, Positivstellensatz::Axiom_le(n_1))
@@ -2315,7 +2315,7 @@ fn step_31() -> Unit raise {
       fn(
         x249 : @lib.Func[@kernel.Term, @num.Num],
         x250 : Int64,
-      ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) raise {
+      ) -> (@lib.Func[@kernel.Term, @num.Num], Positivstellensatz) {
         let p_4 = x249
         let n_2 = x250
         (p_4, Positivstellensatz::Axiom_lt(n_2))
@@ -2370,7 +2370,7 @@ fn step_31() -> Unit raise {
   }
   let is_suc_alien : (@kernel.Term) -> Bool raise = fn(
     x254 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     let tm_2 = x254
     match tm_2 {
       @kernel.Term::Comb(
@@ -2416,7 +2416,7 @@ fn step_31() -> Unit raise {
           (fn(x260 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
             lin_of_hol_1(@equal.lhand(x260))
           })(
-            (fn(x261 : @kernel.Thm) -> @kernel.Term raise {
+            (fn(x261 : @kernel.Thm) -> @kernel.Term {
               @kernel.concl(x261)
             })(x262),
           )
@@ -2428,7 +2428,7 @@ fn step_31() -> Unit raise {
           (fn(x263 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
             lin_of_hol_1(@equal.lhand(x263))
           })(
-            (fn(x264 : @kernel.Thm) -> @kernel.Term raise {
+            (fn(x264 : @kernel.Thm) -> @kernel.Term {
               @kernel.concl(x264)
             })(x265),
           )
@@ -2440,7 +2440,7 @@ fn step_31() -> Unit raise {
           (fn(x266 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
             lin_of_hol_1(@equal.lhand(x266))
           })(
-            (fn(x267 : @kernel.Thm) -> @kernel.Term raise {
+            (fn(x267 : @kernel.Thm) -> @kernel.Term {
               @kernel.concl(x267)
             })(x268),
           )
@@ -2456,16 +2456,16 @@ fn step_31() -> Unit raise {
           ) -> @list.List[@kernel.Term] raise {
             (fn(
               x269 : @list.List[@kernel.Term],
-            ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) raise {
+            ) -> ((@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise) {
               fn(
                 x270 : @list.List[@kernel.Term],
-              ) -> @list.List[@kernel.Term] raise {
+              ) -> @list.List[@kernel.Term] {
                 @lib.union(x269, x270)
               }
             })(
               (fn(
                 x271 : @lib.Func[@kernel.Term, @num.Num],
-              ) -> @list.List[@kernel.Term] raise {
+              ) -> @list.List[@kernel.Term] {
                 @lib.dom(x271)
               })(x272),
             )(x273)
@@ -2477,7 +2477,7 @@ fn step_31() -> Unit raise {
       let (suc_aliens, aliens) = @lib.partition(is_suc_alien, all_aliens)
       let le_pols_p = le_pols.concat(
         @lib.map(
-          fn(x274 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
+          fn(x274 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
             let v_3 = x274
             @lib.single(v_3, @num.num_of_int64(1L))
           },
@@ -2486,7 +2486,7 @@ fn step_31() -> Unit raise {
       )
       let lt_pols_p = lt_pols.concat(
         @lib.map(
-          fn(x275 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
+          fn(x275 : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] {
             let v_4 = x275
             @lib.single(v_4, @num.num_of_int64(1L))
           },
@@ -2550,11 +2550,11 @@ pub fn real_linear_prover(
 ///|
 fn[TB] linear_cmul_l(
   x179 : @num.Num,
-) -> ((@lib.Func[TB, @num.Num]) -> @lib.Func[TB, @num.Num] raise) raise {
+) -> ((@lib.Func[TB, @num.Num]) -> @lib.Func[TB, @num.Num] raise) {
   let c = x179
   (x182 : @lib.Func[TB, @num.Num]) => {
     @lib.mapf(
-      fn(x181 : @num.Num) -> @num.Num raise {
+      fn(x181 : @num.Num) -> @num.Num {
         let x = x181
         @num.mult_num(c, x)
       },
@@ -2592,8 +2592,8 @@ fn step_32() -> Unit raise {
       @calc_int.is_realintconst, @calc_int.real_int_add_conv, @calc_int.real_int_mul_conv,
       @calc_int.real_int_pow_conv,
     ),
-  )(fn(x278 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) raise {
-    fn(x279 : @kernel.Term) -> Bool raise { @lib.compare(x278, x279) < 0 }
+  )(fn(x278 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+    fn(x279 : @kernel.Term) -> Bool { @lib.compare(x278, x279) < 0 }
   })
   let rule : (@kernel.Term) -> @kernel.Thm raise = gen_real_arith_v1(
     (
@@ -2630,7 +2630,7 @@ fn step_33() -> Unit raise {
   let absmaxmin_elim_conv1 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
       x282 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x282
     },
     @list.List([
@@ -2689,13 +2689,13 @@ fn step_33() -> Unit raise {
   let t289 = @term_syntax.parse_term("max")
   let is_max : (@kernel.Term) -> Bool raise = fn(
     x291 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x290 : @kernel.Term) => @basics.is_binop(t289, x290))(x291)
   }
   let t292 = @term_syntax.parse_term("min")
   let is_min : (@kernel.Term) -> Bool raise = fn(
     x294 : @kernel.Term,
-  ) -> Bool raise {
+  ) -> Bool {
     ((x293 : @kernel.Term) => @basics.is_binop(t292, x293))(x294)
   }
   let is_abs : (@kernel.Term) -> Bool raise = fn(
@@ -2710,11 +2710,11 @@ fn step_33() -> Unit raise {
     x296 : (@kernel.Term) -> Bool raise,
   ) -> (((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((
     @kernel.Term,
-  ) -> @kernel.Thm raise) raise) raise {
+  ) -> @kernel.Thm raise) raise) {
     let p = x296
     fn(
       x297 : (@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let c = x297
       fn(x298 : @kernel.Term) -> @kernel.Thm raise {
         let tm = x298
@@ -2747,7 +2747,7 @@ fn step_33() -> Unit raise {
   }
   let elim_abs : (@kernel.Term) -> @kernel.Thm raise = eliminate_construct(
     is_abs,
-  )(fn(x301 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  )(fn(x301 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let p_2 = x301
     fn(x302 : @kernel.Term) -> @kernel.Thm raise {
       let ax_1 = x302
@@ -2759,7 +2759,7 @@ fn step_33() -> Unit raise {
   })
   let elim_max : (@kernel.Term) -> @kernel.Thm raise = eliminate_construct(
     is_max,
-  )(fn(x303 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  )(fn(x303 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let p_3 = x303
     fn(x304 : @kernel.Term) -> @kernel.Thm raise {
       let ax_2 = x304
@@ -2772,7 +2772,7 @@ fn step_33() -> Unit raise {
   })
   let elim_min : (@kernel.Term) -> @kernel.Thm raise = eliminate_construct(
     is_min,
-  )(fn(x305 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  )(fn(x305 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let p_4 = x305
     fn(x306 : @kernel.Term) -> @kernel.Thm raise {
       let ax_4 = x306
@@ -2903,8 +2903,8 @@ fn step_34() -> Unit raise {
       @calc_int.is_realintconst, @calc_int.real_int_add_conv, @calc_int.real_int_mul_conv,
       @calc_int.real_int_pow_conv,
     ),
-  )(fn(x309 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) raise {
-    fn(x310 : @kernel.Term) -> Bool raise { @lib.compare(x309, x310) < 0 }
+  )(fn(x309 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+    fn(x310 : @kernel.Term) -> Bool { @lib.compare(x309, x310) < 0 }
   })
   real_arith_c.set(
     gen_real_arith(

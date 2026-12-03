@@ -65,7 +65,7 @@ pub fn is_in_rec_pos(@kernel.Term, @kernel.Term) -> Bool raise
 
 pub fn is_rec_type(@kernel.Term) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(@list.List[TA], TB, @list.List[TA]) -> Bool raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(@list.List[TA], TB, @list.List[TA]) -> Bool
 
 pub fn is_var_in_rec_pos(@kernel.Term, @kernel.Term) -> Bool raise
 

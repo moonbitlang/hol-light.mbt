@@ -6,7 +6,7 @@ pub type Ifloat = (Bool, @informal_nat.Nat, Int64)
 
 ///|
 /// min_exp
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   min_exp_c.set(@arith_options.min_exp().val)
 }
 
@@ -41,7 +41,7 @@ pub fn print_ifloat_fmt(x1 : @pp.Formatter, x2 : (Bool, @informal_nat.Nat, Int64
 
 ///|
 /// print_ifloat
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   print_ifloat_c.set((x3 : (Bool, @informal_nat.Nat, Int64)) => print_ifloat_fmt(@pp.std_formatter, x3))
 }
 
@@ -77,14 +77,14 @@ pub fn mk_num_float(x8 : @num.Num) -> ((Bool, @informal_nat.Nat, Int64)) raise {
 
 ///|
 /// `mk_small_num_float`
-pub fn mk_small_num_float(x9 : Int64) -> ((Bool, @informal_nat.Nat, Int64)) raise {
+pub fn mk_small_num_float(x9 : Int64) -> ((Bool, @informal_nat.Nat, Int64)) {
   let n = x9
   (false, @informal_nat.mk_small_nat(n), min_exp())
 }
 
 ///|
 /// float0
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   float0_c.set(mk_small_num_float(0L))
 }
 
@@ -99,7 +99,7 @@ pub fn float0() -> Ifloat {
 
 ///|
 /// float1
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   float1_c.set(mk_small_num_float(1L))
 }
 
@@ -114,7 +114,7 @@ pub fn float1() -> Ifloat {
 
 ///|
 /// float2
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   float2_c.set(mk_small_num_float(2L))
 }
 
@@ -129,7 +129,7 @@ pub fn float2() -> Ifloat {
 
 ///|
 /// float3
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   float3_c.set(mk_small_num_float(3L))
 }
 
@@ -144,7 +144,7 @@ pub fn float3() -> Ifloat {
 
 ///|
 /// float4
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   float4_c.set(mk_small_num_float(4L))
 }
 
@@ -175,7 +175,7 @@ pub fn make_float(x13 : Bool, x14 : @num.Num, x15 : Int64) -> Ifloat raise {
 
 ///|
 /// num_of_ifloat
-fn step_8() -> Unit raise {
+fn step_8() -> Unit {
   let b = @num.num_of_int64(@informal_nat.arith_base())
   num_of_ifloat_c.set(fn(x16 : (Bool, @informal_nat.Nat, Int64)) -> @num.Num raise {
     let (s, n, e) = x16
@@ -208,7 +208,7 @@ pub fn float_of_ifloat(x18 : (Bool, @informal_nat.Nat, Int64)) -> Double raise {
 
 ///|
 /// ifloat_of_float
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   let b = Int64::to_double(@informal_nat.arith_base())
   let log_b = @lib.float_log(b)
   fn fix(x19 : Double, x20 : Int64) -> ((Double, Int64)) raise {
@@ -262,14 +262,14 @@ fn step_9() -> Unit raise {
       step((k_2 - 1L), t29, t28)
     }
   }
-  let extract : (Int64) -> ((Double) -> @num.Num raise) raise = fn(x30 : Int64) -> ((Double) -> @num.Num raise) raise {
+  let extract : (Int64) -> ((Double) -> @num.Num raise) raise = fn(x30 : Int64) -> ((Double) -> @num.Num raise) {
     let pp = x30
     fn(x31 : Double) -> @num.Num raise {
       let f_2 = x31
       step(pp, f_2, @num.num_of_int64(0L))
     }
   }
-  ifloat_of_float_c.set(fn(x32 : Int64) -> ((Double) -> (Bool, @informal_nat.Nat, Int64) raise) raise {
+  ifloat_of_float_c.set(fn(x32 : Int64) -> ((Double) -> (Bool, @informal_nat.Nat, Int64) raise) {
     let pp_1 = x32
     fn(x33 : Double) -> (Bool, @informal_nat.Nat, Int64) raise {
       let f_3 = x33
@@ -291,7 +291,7 @@ pub fn ifloat_of_float(x : Int64) -> ((Double) -> Ifloat raise) raise {
 
 ///|
 /// `sign_float`
-pub fn sign_float(x34 : Bool, x35 : @informal_nat.Nat, x36 : Int64) -> Bool raise {
+pub fn sign_float(x34 : Bool, x35 : @informal_nat.Nat, x36 : Int64) -> Bool {
   let (s, _, _) = (x34, x35, x36)
   s
 }
@@ -332,9 +332,9 @@ pub fn hi_float(x41 : Int64, x42 : (Bool, @informal_nat.Nat, Int64)) -> ((Bool, 
 
 ///|
 /// num_exp_add
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   let op_plus : (@informal_nat.Nat) -> ((@informal_nat.Nat) -> @informal_nat.Nat raise) raise = @informal_nat.add_nat
-  num_exp_add_c.set(fn(x43 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> (@informal_nat.Nat, Int64) raise) raise {
+  num_exp_add_c.set(fn(x43 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> (@informal_nat.Nat, Int64) raise) {
     let (n1, e1) = x43
     fn(x44 : (@informal_nat.Nat, Int64)) -> (@informal_nat.Nat, Int64) raise {
       let (n2, e2) = x44
@@ -360,13 +360,13 @@ pub fn num_exp_add(x : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int6
 
 ///|
 /// num_exp_sub
-fn step_11() -> Unit raise {
-  let op_minus_minus : (@informal_nat.Nat) -> ((@informal_nat.Nat) -> (@informal_nat.Nat, Bool) raise) raise = fn(x47 : @informal_nat.Nat) -> ((@informal_nat.Nat) -> (@informal_nat.Nat, Bool) raise) raise {
-    fn(x48 : @informal_nat.Nat) -> (@informal_nat.Nat, Bool) raise {
+fn step_11() -> Unit {
+  let op_minus_minus : (@informal_nat.Nat) -> ((@informal_nat.Nat) -> (@informal_nat.Nat, Bool) raise) raise = fn(x47 : @informal_nat.Nat) -> ((@informal_nat.Nat) -> (@informal_nat.Nat, Bool) raise) {
+    fn(x48 : @informal_nat.Nat) -> (@informal_nat.Nat, Bool) {
       @informal_nat.sub_and_le_nat(x47, x48)
     }
   }
-  num_exp_sub_c.set(fn(x49 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> ((@informal_nat.Nat, Int64), Bool) raise) raise {
+  num_exp_sub_c.set(fn(x49 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> ((@informal_nat.Nat, Int64), Bool) raise) {
     let (n1, e1) = x49
     fn(x50 : (@informal_nat.Nat, Int64)) -> ((@informal_nat.Nat, Int64), Bool) raise {
       let (n2, e2) = x50
@@ -396,9 +396,9 @@ pub fn num_exp_sub(x : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int6
 
 ///|
 /// num_exp_le
-fn step_12() -> Unit raise {
+fn step_12() -> Unit {
   let op_lt_eq_slash : (@informal_nat.Nat) -> ((@informal_nat.Nat) -> Bool raise) raise = @informal_nat.le_nat
-  num_exp_le_c.set(fn(x51 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> Bool raise) raise {
+  num_exp_le_c.set(fn(x51 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> Bool raise) {
     let (n1, e1) = x51
     fn(x52 : (@informal_nat.Nat, Int64)) -> Bool raise {
       let (n2, e2) = x52
@@ -423,9 +423,9 @@ pub fn num_exp_le(x : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64
 
 ///|
 /// num_exp_lt
-fn step_13() -> Unit raise {
+fn step_13() -> Unit {
   let op_lt_slash : (@informal_nat.Nat) -> ((@informal_nat.Nat) -> Bool raise) raise = @informal_nat.lt_nat
-  num_exp_lt_c.set(fn(x54 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> Bool raise) raise {
+  num_exp_lt_c.set(fn(x54 : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64)) -> Bool raise) {
     let (n1, e1) = x54
     fn(x55 : (@informal_nat.Nat, Int64)) -> Bool raise {
       let (n2, e2) = x55
@@ -450,21 +450,21 @@ pub fn num_exp_lt(x : (@informal_nat.Nat, Int64)) -> (((@informal_nat.Nat, Int64
 
 ///|
 /// `neg_float`
-pub fn[TA, TB] neg_float(x57 : Bool, x58 : TA, x59 : TB) -> ((Bool, TA, TB)) raise {
+pub fn[TA, TB] neg_float(x57 : Bool, x58 : TA, x59 : TB) -> ((Bool, TA, TB)) {
   let (s, n, e) = (x57, x58, x59)
   (!s, n, e)
 }
 
 ///|
 /// `abs_float`
-pub fn[TA, TB, TC] abs_float(x60 : TC, x61 : TA, x62 : TB) -> ((Bool, TA, TB)) raise {
+pub fn[TA, TB, TC] abs_float(x60 : TC, x61 : TA, x62 : TB) -> ((Bool, TA, TB)) {
   let (_, n, e) = (x60, x61, x62)
   (false, n, e)
 }
 
 ///|
 /// `lt0_float`
-pub fn[TA] lt0_float(x63 : Bool, x64 : @informal_nat.Nat, x65 : TA) -> Bool raise {
+pub fn[TA] lt0_float(x63 : Bool, x64 : @informal_nat.Nat, x65 : TA) -> Bool {
   let (s, n, _) = (x63, x64, x65)
   if !s {
     false
@@ -475,7 +475,7 @@ pub fn[TA] lt0_float(x63 : Bool, x64 : @informal_nat.Nat, x65 : TA) -> Bool rais
 
 ///|
 /// `gt0_float`
-pub fn[TA] gt0_float(x66 : Bool, x67 : @informal_nat.Nat, x68 : TA) -> Bool raise {
+pub fn[TA] gt0_float(x66 : Bool, x67 : @informal_nat.Nat, x68 : TA) -> Bool {
   let (s, n, _) = (x66, x67, x68)
   if s {
     false
@@ -486,7 +486,7 @@ pub fn[TA] gt0_float(x66 : Bool, x67 : @informal_nat.Nat, x68 : TA) -> Bool rais
 
 ///|
 /// `le0_float`
-pub fn[TA] le0_float(x69 : Bool, x70 : @informal_nat.Nat, x71 : TA) -> Bool raise {
+pub fn[TA] le0_float(x69 : Bool, x70 : @informal_nat.Nat, x71 : TA) -> Bool {
   let (s, n, _) = (x69, x70, x71)
   if s {
     true
@@ -497,7 +497,7 @@ pub fn[TA] le0_float(x69 : Bool, x70 : @informal_nat.Nat, x71 : TA) -> Bool rais
 
 ///|
 /// `ge0_float`
-pub fn[TA] ge0_float(x72 : Bool, x73 : @informal_nat.Nat, x74 : TA) -> Bool raise {
+pub fn[TA] ge0_float(x72 : Bool, x73 : @informal_nat.Nat, x74 : TA) -> Bool {
   let (s, n, _) = (x72, x73, x74)
   if s {
     @informal_nat.eq0_nat(n)
@@ -580,7 +580,7 @@ pub fn max_float(x81 : (Bool, @informal_nat.Nat, Int64), x82 : (Bool, @informal_
 
 ///|
 /// `badd`
-pub fn badd(x83 : Bool, x84 : Bool) -> Bool raise {
+pub fn badd(x83 : Bool, x84 : Bool) -> Bool {
   let b1 = x83
   let b2 = x84
   if b1 {
@@ -863,16 +863,16 @@ pub fn sqrt_float_hi(x119 : Int64, x120 : (Bool, @informal_nat.Nat, Int64)) -> (
         @informal_nat.denormalize_nat(x123.0, x123.1)
       })((n1, p2)))
       let f1_p = @num.sqrt_big_int(x)
-      let f1 = @informal_nat.mk_nat((fn(x124 : @bigint.BigInt) -> @num.Num raise {
+      let f1 = @informal_nat.mk_nat((fn(x124 : @bigint.BigInt) -> @num.Num {
         @num.num_of_big_int(x124)
       })(f1_p))
-      let op_star : (@bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise = fn(x125 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise {
-        fn(x126 : @bigint.BigInt) -> @bigint.BigInt raise {
+      let op_star : (@bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise = fn(x125 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) {
+        fn(x126 : @bigint.BigInt) -> @bigint.BigInt {
           @num.mult_big_int(x125, x126)
         }
       }
-      let op_eq_eq : (@bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise = fn(x127 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise {
-        fn(x128 : @bigint.BigInt) -> Bool raise {
+      let op_eq_eq : (@bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise = fn(x127 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) {
+        fn(x128 : @bigint.BigInt) -> Bool {
           @num.eq_big_int(x127, x128)
         }
       }
@@ -1017,7 +1017,7 @@ pub fn pow_float_lo(x142 : Int64, x143 : Int64, x144 : (Bool, @informal_nat.Nat,
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

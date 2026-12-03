@@ -349,7 +349,7 @@ pub fn int_gt_discrete() -> @kernel.Thm
 
 pub fn int_gt_v1() -> @kernel.Thm
 
-pub fn int_ideal_cofactors(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @list.List[@kernel.Term] raise) raise
+pub fn int_ideal_cofactors(@list.List[@kernel.Term]) -> (@kernel.Term) -> @list.List[@kernel.Term] raise
 
 pub fn int_image() -> @kernel.Thm
 

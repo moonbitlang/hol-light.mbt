@@ -179,11 +179,11 @@ pub fn find_primitive_root(@num.Num) -> ((@list.List[@num.Num]) -> ((@num.Num) -
 
 pub fn finite_number_segment() -> @kernel.Thm
 
-pub fn general_certify_prime((@num.Num) -> @list.List[@num.Num] raise) -> ((@num.Num) -> Certificate raise) raise
+pub fn general_certify_prime((@num.Num) -> @list.List[@num.Num] raise) -> (@num.Num) -> Certificate raise
 
-pub fn guided_certify_prime(@list.List[@num.Num]) -> ((@num.Num) -> Certificate raise) raise
+pub fn guided_certify_prime(@list.List[@num.Num]) -> (@num.Num) -> Certificate raise
 
-pub fn guided_prove_prime(@list.List[@num.Num]) -> ((@num.Num) -> @kernel.Thm raise) raise
+pub fn guided_prove_prime(@list.List[@num.Num]) -> (@num.Num) -> @kernel.Thm raise
 
 pub fn injective_exp_modulo() -> @kernel.Thm
 

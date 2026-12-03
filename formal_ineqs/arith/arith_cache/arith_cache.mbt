@@ -2,7 +2,7 @@
 
 ///|
 /// cache_size
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   cache_size_c.set(if @arith_options.cached().val {
     @arith_options.init_cache_size().val
   } else {
@@ -21,7 +21,7 @@ pub fn cache_size() -> Int64 {
 
 ///|
 /// `my_add`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(x1 : @lib.OHashtbl[TA, TB], x2 : TA, x3 : TB) -> Unit raise {
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(x1 : @lib.OHashtbl[TA, TB], x2 : TA, x3 : TB) -> Unit {
   let h = x1
   let key = x2
   let v = x3
@@ -36,7 +36,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(x1 : @lib.OHashtbl[TA, T
 
 ///|
 /// le_table
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
 }
 
@@ -51,7 +51,7 @@ pub fn le_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 
 ///|
 /// add_table
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   add_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
 }
 
@@ -66,7 +66,7 @@ pub fn add_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 
 ///|
 /// sub_table
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   sub_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
 }
 
@@ -81,7 +81,7 @@ pub fn sub_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 
 ///|
 /// sub_le_table
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   sub_le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
 }
 
@@ -96,7 +96,7 @@ pub fn sub_le_table() -> @lib.OHashtbl[String, (@kernel.Thm, @kernel.Thm)] {
 
 ///|
 /// mul_table
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
 }
 
@@ -111,7 +111,7 @@ pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 
 ///|
 /// div_table
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   div_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
 }
 
@@ -126,7 +126,7 @@ pub fn div_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 
 ///|
 /// suc_counter
-fn step_8() -> Unit raise {
+fn step_8() -> Unit {
   suc_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -141,7 +141,7 @@ pub fn suc_counter() -> Ref[Int64] {
 
 ///|
 /// eq0_counter
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   eq0_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -156,7 +156,7 @@ pub fn eq0_counter() -> Ref[Int64] {
 
 ///|
 /// pre_counter
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   pre_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -171,7 +171,7 @@ pub fn pre_counter() -> Ref[Int64] {
 
 ///|
 /// gt0_counter
-fn step_11() -> Unit raise {
+fn step_11() -> Unit {
   gt0_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -186,7 +186,7 @@ pub fn gt0_counter() -> Ref[Int64] {
 
 ///|
 /// lt_counter
-fn step_12() -> Unit raise {
+fn step_12() -> Unit {
   lt_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -201,7 +201,7 @@ pub fn lt_counter() -> Ref[Int64] {
 
 ///|
 /// le_counter
-fn step_13() -> Unit raise {
+fn step_13() -> Unit {
   le_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -216,7 +216,7 @@ pub fn le_counter() -> Ref[Int64] {
 
 ///|
 /// add_counter
-fn step_14() -> Unit raise {
+fn step_14() -> Unit {
   add_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -231,7 +231,7 @@ pub fn add_counter() -> Ref[Int64] {
 
 ///|
 /// sub_counter
-fn step_15() -> Unit raise {
+fn step_15() -> Unit {
   sub_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -246,7 +246,7 @@ pub fn sub_counter() -> Ref[Int64] {
 
 ///|
 /// sub_le_counter
-fn step_16() -> Unit raise {
+fn step_16() -> Unit {
   sub_le_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -261,7 +261,7 @@ pub fn sub_le_counter() -> Ref[Int64] {
 
 ///|
 /// mul_counter
-fn step_17() -> Unit raise {
+fn step_17() -> Unit {
   mul_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -276,7 +276,7 @@ pub fn mul_counter() -> Ref[Int64] {
 
 ///|
 /// div_counter
-fn step_18() -> Unit raise {
+fn step_18() -> Unit {
   div_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -291,7 +291,7 @@ pub fn div_counter() -> Ref[Int64] {
 
 ///|
 /// even_counter
-fn step_19() -> Unit raise {
+fn step_19() -> Unit {
   even_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -306,7 +306,7 @@ pub fn even_counter() -> Ref[Int64] {
 
 ///|
 /// odd_counter
-fn step_20() -> Unit raise {
+fn step_20() -> Unit {
   odd_counter_c.set(Ref::{ val: 0L })
 }
 
@@ -321,7 +321,7 @@ pub fn odd_counter() -> Ref[Int64] {
 
 ///|
 /// `reset_cache`
-pub fn reset_cache(x5 : Unit) -> Unit raise {
+pub fn reset_cache(x5 : Unit) -> Unit {
   let _ = x5
   @lib.hashtbl_clear(le_table())
   @lib.hashtbl_clear(add_table())
@@ -333,7 +333,7 @@ pub fn reset_cache(x5 : Unit) -> Unit raise {
 
 ///|
 /// `reset_stat`
-pub fn reset_stat(x6 : Unit) -> Unit raise {
+pub fn reset_stat(x6 : Unit) -> Unit {
   let _ = x6
   {
     suc_counter().val = 0L
@@ -391,7 +391,7 @@ pub fn reset_stat(x6 : Unit) -> Unit raise {
 
 ///|
 /// `print_stat`
-pub fn print_stat(x7 : Unit) -> Unit raise {
+pub fn print_stat(x7 : Unit) -> Unit {
   let _ = x7
   let t8 = pre_counter().val
   let suc_pre_str = (((("suc = " + Int64::to_string(suc_counter().val)) + "\npre = ") + Int64::to_string(t8)) + "\n")
@@ -421,7 +421,7 @@ pub fn num_tm_hash(x17 : @kernel.Term) -> String raise {
   let tm = x17
   if @kernel.is_comb(tm) {
     let (b_tm, n_tm) = @kernel.dest_comb(tm)
-    let str = (fn(x18 : (String, @kernel.HolType)) -> String raise {
+    let str = (fn(x18 : (String, @kernel.HolType)) -> String {
       x18.0
     })(@kernel.dest_const(b_tm))
     (str + num_tm_hash(n_tm))
@@ -654,7 +654,7 @@ pub fn raw_odd_hash_conv(x37 : @kernel.Term) -> @kernel.Thm raise {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

@@ -18,7 +18,7 @@ pub fn add_funs(@list.List[@kernel.Thm]) -> Unit raise
 
 pub fn add_thms(@list.List[@kernel.Thm], Compset) -> Unit raise
 
-pub fn assoc_clause(Compset) -> ((String) -> @ref.Ref[(Db, Int64?)] raise) raise
+pub fn assoc_clause(Compset) -> (String) -> @ref.Ref[(Db, Int64?)] raise
 
 pub fn auto_import_definitions() -> @ref.Ref[Bool]
 
@@ -26,7 +26,7 @@ pub fn basic_compset(Unit) -> Compset raise
 
 pub fn bool_compset(Unit) -> Compset raise
 
-pub fn cbv_conv(Compset) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn cbv_conv(Compset) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn del_consts(@list.List[@kernel.Term]) -> Unit raise
 
@@ -42,7 +42,7 @@ pub fn listitems(Compset) -> @list.List[(String, @list.List[Transform])] raise
 
 pub fn reduce_cst((@kernel.Thm, CstRec[Db])) -> (Bool, (@kernel.Thm, Fterm[Db])) raise
 
-pub fn restr_eval_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn restr_eval_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn restr_eval_rule(@list.List[@kernel.Term]) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
 
@@ -52,7 +52,7 @@ pub fn rws_of(Compset) -> @list.List[(@kernel.Term, @list.List[@kernel.Thm])] ra
 
 pub fn set_skip(Compset, @kernel.Term, Int64?) -> Unit raise
 
-pub fn weak_cbv_conv(Compset) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn weak_cbv_conv(Compset) -> (@kernel.Term) -> @kernel.Thm raise
 
 // Errors
 

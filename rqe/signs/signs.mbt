@@ -24,7 +24,7 @@ fn step_1() -> Unit raise {
   let p_tm = @term_syntax.parse_term("(p : Real)")
   let c_tm = @term_syntax.parse_term("(c : Real)")
   let t5 = @simp.asm_rewrite_tac(@list.List([@realax.real_mul_assoc(), @realax.real_mul_lid()]))
-  let t6 = @tactics.then_tac(@tactics.disch_then(fn(x3 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t6 = @tactics.then_tac(@tactics.disch_then(fn(x3 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let th = x3
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th))
   }), t5)
@@ -86,7 +86,7 @@ fn step_1() -> Unit raise {
           let th2 = @bool.mp(@bool.mp(@kernel.inst_rule(@list.List([(p_p, p_tm), (c_p, c_tm)]), th1), pth), sth)
           let t14 = @kernel.concl(th2)
           let t12 = @equal.sym(mth)
-          let th3 = @kernel.eq_mp(@equal.land_conv(@equal.rand_conv(fn(_ : @kernel.Term) -> @kernel.Thm raise {
+          let th3 = @kernel.eq_mp(@equal.land_conv(@equal.rand_conv(fn(_ : @kernel.Term) -> @kernel.Thm {
             t12
           }))(t14), th2)
           let th4 = @drule.match_mp(fth)(th3)
@@ -99,8 +99,8 @@ fn step_1() -> Unit raise {
       e => raise e
     }
   }
-  findsign_c.set(fn(x15 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise {
-    fn(x16 : @list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  findsign_c.set(fn(x15 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) {
+    fn(x16 : @list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) {
       fn(x17 : @kernel.Term) -> @kernel.Thm raise {
         findsign_1(x15, x16, x17)
       }
@@ -174,7 +174,7 @@ pub fn assertsign(x18 : @list.List[@kernel.Term], x19 : @list.List[@kernel.Thm],
       sgns
     } else {
       if ((op2 == @rqe_real.rneq()) && ((op1 == @rqe_real.rlt()) || (op1 == @rqe_real.rgt()))) {
-        (@lib.remove(fn(x23 : @kernel.Thm) -> Bool raise {
+        (@lib.remove(fn(x23 : @kernel.Thm) -> Bool {
           (sgn_thm_p_p == x23)
         }, sgns).1).prepend(sgn_thm_p)
       } else {

@@ -15,11 +15,11 @@ pub fn exploit_conjunctive_structure() -> @ref.Ref[Bool]
 
 pub fn gconjuncts(@kernel.Thm) -> @list.List[@kernel.Thm] raise
 
-pub fn is_atom(@kernel.Term) -> Bool raise
+pub fn is_atom(@kernel.Term) -> Bool
 
 pub fn is_clausal(@kernel.Term) -> Bool raise
 
-pub fn is_literal(@kernel.Term) -> Bool raise
+pub fn is_literal(@kernel.Term) -> Bool
 
 pub fn is_strictcnf(@kernel.Term) -> Bool raise
 
@@ -29,7 +29,7 @@ pub fn load_alone() -> Unit
 
 pub fn localdefs(@kernel.Term, (Int64, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise
 
-pub fn propvar(Int64) -> @kernel.Term raise
+pub fn propvar(Int64) -> @kernel.Term
 
 pub fn transvar(Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) -> (Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise
 

@@ -16,7 +16,7 @@ pub fn m_subset_interval(x1 : @list.List[@informal_float.Ifloat], x2 : @list.Lis
   let b = x2
   let c = x3
   let d = x4
-  let prove_le : (@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> Bool raise) raise = fn(x5 : @list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> Bool raise) raise {
+  let prove_le : (@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> Bool raise) raise = fn(x5 : @list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> Bool raise) {
     let l1 = x5
     fn(x6 : @list.List[@informal_float.Ifloat]) -> Bool raise {
       let l2 = x6
@@ -42,15 +42,15 @@ pub fn m_taylor_cell_pass(x10 : Int64, x11 : @informal_taylor.MTaylorInterval) -
 
 ///|
 /// `m_taylor_cell_pass0`
-pub fn m_taylor_cell_pass0(x12 : @informal_interval.Interval) -> Bool raise {
+pub fn m_taylor_cell_pass0(x12 : @informal_interval.Interval) -> Bool {
   let int = x12
-  (fn(x15 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> Bool raise {
-    (fn(x13 : (Bool, @bigint.BigInt, Int64)) -> Bool raise {
+  (fn(x15 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> Bool {
+    (fn(x13 : (Bool, @bigint.BigInt, Int64)) -> Bool {
       @informal_float.lt0_float(x13.0, x13.1, x13.2)
-    })((fn(x14 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat raise {
+    })((fn(x14 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat {
       x14.1
     })(x15))
-  })((fn(x16 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) raise {
+  })((fn(x16 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) {
     @informal_interval.dest_interval(x16.0, x16.1)
   })(int))
 }
@@ -89,15 +89,15 @@ pub fn m_decr_pass(x24 : Int64, x25 : Int64, x26 : @informal_taylor.MTaylorInter
 
 ///|
 /// `m_mono_pass_gen`
-pub fn m_mono_pass_gen(x27 : Bool, x28 : @informal_float.Ifloat) -> Bool raise {
+pub fn m_mono_pass_gen(x27 : Bool, x28 : @informal_float.Ifloat) -> Bool {
   let decr_flag = x27
   let bound = x28
   (if decr_flag {
-    fn(x29 : (Bool, @bigint.BigInt, Int64)) -> Bool raise {
+    fn(x29 : (Bool, @bigint.BigInt, Int64)) -> Bool {
       @informal_float.le0_float(x29.0, x29.1, x29.2)
     }
   } else {
-    fn(x30 : (Bool, @bigint.BigInt, Int64)) -> Bool raise {
+    fn(x30 : (Bool, @bigint.BigInt, Int64)) -> Bool {
       @informal_float.ge0_float(x30.0, x30.1, x30.2)
     }
   })(bound)
@@ -105,15 +105,15 @@ pub fn m_mono_pass_gen(x27 : Bool, x28 : @informal_float.Ifloat) -> Bool raise {
 
 ///|
 /// `m_convex_pass`
-pub fn m_convex_pass(x31 : @informal_interval.Interval) -> Bool raise {
+pub fn m_convex_pass(x31 : @informal_interval.Interval) -> Bool {
   let int = x31
-  (fn(x34 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> Bool raise {
-    (fn(x32 : (Bool, @bigint.BigInt, Int64)) -> Bool raise {
+  (fn(x34 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> Bool {
+    (fn(x32 : (Bool, @bigint.BigInt, Int64)) -> Bool {
       @informal_float.ge0_float(x32.0, x32.1, x32.2)
-    })((fn(x33 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat raise {
+    })((fn(x33 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat {
       x33.0
     })(x34))
-  })((fn(x35 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) raise {
+  })((fn(x35 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) {
     @informal_interval.dest_interval(x35.0, x35.1)
   })(int))
 }
@@ -132,7 +132,7 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
     let i = x40
     let t46 = (i - 1L)
     @informal_taylor.mk_eval_function(pp0, (fn(x43 : @kernel.Thm) -> @kernel.Term raise {
-      @kernel.rand((fn(x42 : @kernel.Thm) -> @kernel.Term raise {
+      @kernel.rand((fn(x42 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x42)
       })(x43))
     })((fn(x45 : Int64) -> @kernel.Thm raise {
@@ -145,7 +145,7 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
       let j = x48
       let t50 = @lib.int64_to_int((j - 1L))
       let d2 = @lib.list_nth(@lib.list_nth(partials2, @lib.int64_to_int((i_1 - 1L))), t50)
-      @informal_taylor.mk_eval_function(pp0, @kernel.rand((fn(x51 : @kernel.Thm) -> @kernel.Term raise {
+      @informal_taylor.mk_eval_function(pp0, @kernel.rand((fn(x51 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x51)
       })(d2)))
     }, @lib.range(1L, i_1))
@@ -153,7 +153,7 @@ pub fn mk_verification_functions_poly(x36 : Int64, x37 : @kernel.Term, x38 : @li
   VerificationFuns::{ taylor: taylor, f: eval0, df: fn(x52 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
     let i_2 = x52
     @lib.list_nth(eval1, @lib.int64_to_int((i_2 - 1L)))
-  }, ddf: fn(x54 : Int64) -> ((Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise) raise {
+  }, ddf: fn(x54 : Int64) -> ((Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise) {
     let i_3 = x54
     fn(x55 : Int64) -> ((Int64) -> ((@list.List[@informal_float.Ifloat]) -> ((@list.List[@informal_float.Ifloat]) -> @informal_interval.Interval raise) raise) raise) raise {
       let j_1 = x55
@@ -242,8 +242,8 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] merge_indices(x75 : @list.List[TA],
   let l1 = x75
   let l2 = x76
   @lib.uniq(@lib.merge(fn(x79 : TA, x80 : TA) -> Bool raise {
-    let s81 = (fn(x77 : TA) -> ((TA) -> Bool raise) raise {
-      fn(x78 : TA) -> Bool raise {
+    let s81 = (fn(x77 : TA) -> ((TA) -> Bool raise) {
+      fn(x78 : TA) -> Bool {
         (@lib.compare(x77, x78) < 0)
       }
     })(x79)
@@ -331,9 +331,9 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
       }
     }
   }
-  let pass_test : (@informal_taylor.MCellDomain) -> (((Int64, Bool)) -> ((Int64) -> Bool raise) raise) raise = fn(x96 : @informal_taylor.MCellDomain) -> (((Int64, Bool)) -> ((Int64) -> Bool raise) raise) raise {
+  let pass_test : (@informal_taylor.MCellDomain) -> (((Int64, Bool)) -> ((Int64) -> Bool raise) raise) raise = fn(x96 : @informal_taylor.MCellDomain) -> (((Int64, Bool)) -> ((Int64) -> Bool raise) raise) {
     let domain = x96
-    fn(x97 : (Int64, Bool)) -> ((Int64) -> Bool raise) raise {
+    fn(x97 : (Int64, Bool)) -> ((Int64) -> Bool raise) {
       let (j, f0_flag) = x97
       fn(x98 : Int64) -> Bool raise {
         let pp = x98
@@ -348,13 +348,13 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
       }
     }
   }
-  let glue_test : (@informal_taylor.MCellDomain) -> ((Int64) -> ((Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise) raise) raise = fn(x101 : @informal_taylor.MCellDomain) -> ((Int64) -> ((Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise) raise) raise {
+  let glue_test : (@informal_taylor.MCellDomain) -> ((Int64) -> ((Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise) raise) raise = fn(x101 : @informal_taylor.MCellDomain) -> ((Int64) -> ((Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise) raise) {
     let domain_1 = x101
-    fn(x102 : Int64) -> ((Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise) raise {
+    fn(x102 : Int64) -> ((Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise) {
       let i = x102
-      fn(x103 : Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) raise {
+      fn(x103 : Bool) -> ((@list.List[Int64]) -> ((Int64) -> Bool raise) raise) {
         let convex_flag = x103
-        fn(x104 : @list.List[Int64]) -> ((Int64) -> Bool raise) raise {
+        fn(x104 : @list.List[Int64]) -> ((Int64) -> Bool raise) {
           let inds = x104
           fn(x105 : Int64) -> Bool raise {
             let pp_1 = x105
@@ -396,7 +396,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
     match certificate_1 {
       @certificate.ResultTree::Result_mono(mono_2, r1) => {
         let _ = if (@verifier_options.info_print_level().val >= 2L) {
-          let mono_strs = @lib.map(fn(x142 : @certificate.MonoStatus) -> String raise {
+          let mono_strs = @lib.map(fn(x142 : @certificate.MonoStatus) -> String {
             let m_3 = x142
             let t143 = m_3.df0_flag
             let t144 = m_3.variable
@@ -523,9 +523,9 @@ fn[TE] mono_test_l(fs_list : @list.List[VerificationFuns], x111 : @list.List[@ce
           let fs_3 = x119
           let t122 = m.variable
           let t123 = (fs_3.df)(t122)(pp_2)(xx)(zz)
-          (fn(x120 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat raise {
+          (fn(x120 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat {
             x120.1
-          })((fn(x121 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) raise {
+          })((fn(x121 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) {
             @informal_interval.dest_interval(x121.0, x121.1)
           })(t123))
         }, fss_1)
@@ -534,9 +534,9 @@ fn[TE] mono_test_l(fs_list : @list.List[VerificationFuns], x111 : @list.List[@ce
           let fs_4 = x124
           let t127 = m.variable
           let t128 = (fs_4.df)(t127)(pp_2)(xx)(zz)
-          (fn(x125 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat raise {
+          (fn(x125 : (@informal_float.Ifloat, @informal_float.Ifloat)) -> @informal_float.Ifloat {
             x125.0
-          })((fn(x126 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) raise {
+          })((fn(x126 : ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> (@informal_float.Ifloat, @informal_float.Ifloat) {
             @informal_interval.dest_interval(x126.0, x126.1)
           })(t128))
         }, fss_1)
@@ -552,7 +552,7 @@ fn[TE] mono_test_l(fs_list : @list.List[VerificationFuns], x111 : @list.List[@ce
     }
   }
   let monos = @lib.map(gen_mono, mono)
-  @lib.rev_itlist(fn(x133 : (@certificate.MonoStatus, @list.List[@informal_float.Ifloat]), x134 : Bool) -> Bool raise {
+  @lib.rev_itlist(fn(x133 : (@certificate.MonoStatus, @list.List[@informal_float.Ifloat]), x134 : Bool) -> Bool {
     let (m_1, bounds) = x133
     let pass = x134
     let flag_1 = m_1.decr_flag
@@ -584,18 +584,18 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
   let xx = x158
   let zz = x159
   let domain_hash = @lib.hashtbl_create(@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)))
-  let (mem, find, add) = (fn(x160 : String) -> Bool raise {
+  let (mem, find, add) = (fn(x160 : String) -> Bool {
     @lib.hashtbl_mem(domain_hash, x160)
   }, fn(x161 : String) -> @informal_taylor.MCellDomain raise {
     @lib.hashtbl_find(domain_hash, x161)
-  }, fn(x162 : String) -> ((@informal_taylor.MCellDomain) -> Unit raise) raise {
-    fn(x163 : @informal_taylor.MCellDomain) -> Unit raise {
+  }, fn(x162 : String) -> ((@informal_taylor.MCellDomain) -> Unit raise) {
+    fn(x163 : @informal_taylor.MCellDomain) -> Unit {
       @lib.hashtbl_add(domain_hash, x162, x163)
     }
   })
-  let get_m_cell_domain : (Int64) -> ((@informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise) raise = fn(x164 : Int64) -> ((@informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise) raise {
+  let get_m_cell_domain : (Int64) -> ((@informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise) raise = fn(x164 : Int64) -> ((@informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise) {
     let pp = x164
-    fn(x165 : @informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise {
+    fn(x165 : @informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) {
       let domain0 = x165
       fn(x166 : @list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise {
         let path = x166
@@ -640,14 +640,14 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
   let k = Ref::{ val: 0L }
   let kk = Ref::{ val: 0L }
   let total_size = @lib.end_itlist(fn(x172 : Int64, x173 : Int64) -> Int64 raise {
-    let s174 = (fn(x170 : Int64) -> ((Int64) -> Int64 raise) raise {
-      fn(x171 : Int64) -> Int64 raise {
+    let s174 = (fn(x170 : Int64) -> ((Int64) -> Int64 raise) {
+      fn(x171 : Int64) -> Int64 {
         (x170 + x171)
       }
     })(x172)
     s174(x173)
   }, @lib.map(fn(x176 : (@list.List[(String, Int64)], @certificate.ResultTree)) -> Int64 raise {
-    @certificate.result_size((fn(x175 : (@list.List[(String, Int64)], @certificate.ResultTree)) -> @certificate.ResultTree raise {
+    @certificate.result_size((fn(x175 : (@list.List[(String, Int64)], @certificate.ResultTree)) -> @certificate.ResultTree {
       x175.1
     })(x176))
   }, certificate_list))
@@ -683,6 +683,6 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

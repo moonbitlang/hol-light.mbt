@@ -22,9 +22,9 @@ pub fn load_alone() -> Unit
 
 pub fn num_shell() -> Shell
 
-pub fn shell_accessor_thms(ShellInfo) -> @list.List[@kernel.Thm] raise
+pub fn shell_accessor_thms(ShellInfo) -> @list.List[@kernel.Thm]
 
-pub fn shell_arg_types(ShellInfo) -> @list.List[@kernel.HolType] raise
+pub fn shell_arg_types(ShellInfo) -> @list.List[@kernel.HolType]
 
 pub fn shell_constructor(String, ShellInfo) -> (@list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)]) raise
 
@@ -32,7 +32,7 @@ pub fn shell_constructor_accessors(String, ShellInfo) -> @list.List[(String, @ke
 
 pub fn shell_constructor_arg_types(String, ShellInfo) -> @list.List[@kernel.HolType] raise
 
-pub fn shell_constructors(ShellInfo) -> @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])] raise
+pub fn shell_constructors(ShellInfo) -> @list.List[(String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])]
 
 pub fn shell_info(@list.List[Shell], String) -> ShellInfo raise
 

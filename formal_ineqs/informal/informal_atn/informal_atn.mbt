@@ -80,11 +80,11 @@ pub fn fact(x11 : @num.Num) -> @num.Num raise {
 pub fn atn_tables(x12 : Int64, x13 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x12
   let n = x13
-  let t1 = @lib.map(fn(x14 : Int64) -> Int64 raise {
+  let t1 = @lib.map(fn(x14 : Int64) -> Int64 {
     let i = x14
     ((4L * i) + 1L)
   }, @lib.range(0L, @lib.div_int64(n, 2L)))
-  let t2 = @lib.map(fn(x15 : Int64) -> Int64 raise {
+  let t2 = @lib.map(fn(x15 : Int64) -> Int64 {
     let i_1 = x15
     ((4L * i_1) + 3L)
   }, @lib.range(0L, (@lib.div_int64((n + 1L), 2L) - 1L)))
@@ -147,7 +147,7 @@ pub fn n_of_p_atn(x21 : Double, x22 : Int64, x23 : (Int64) -> Bool raise) -> Int
 /// `mk_atn_upper`
 pub fn mk_atn_upper(x26 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x26
-  let n = n_of_p_atn(0.125, pp, fn(x27 : Int64) -> Bool raise {
+  let n = n_of_p_atn(0.125, pp, fn(x27 : Int64) -> Bool {
     let i = x27
     ((i & 1L) == 0L)
   })
@@ -158,7 +158,7 @@ pub fn mk_atn_upper(x26 : Int64) -> ((@list.List[@informal_interval.Interval], @
 /// `mk_atn_lower`
 pub fn mk_atn_lower(x28 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x28
-  let n = n_of_p_atn(0.125, pp, fn(x29 : Int64) -> Bool raise {
+  let n = n_of_p_atn(0.125, pp, fn(x29 : Int64) -> Bool {
     let i = x29
     ((i & 1L) == 1L)
   })
@@ -170,7 +170,7 @@ pub fn mk_atn_lower(x28 : Int64) -> ((@list.List[@informal_interval.Interval], @
 fn step_1() -> Unit raise {
   let tables = @lib.array_init(21L, mk_atn_upper)
   let float16 = @informal_float.mk_float(16L, 0L)
-  atn_float_pos_high_c.set(fn(x30 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  atn_float_pos_high_c.set(fn(x30 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x30
     fn(x31 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x31
@@ -208,7 +208,7 @@ pub fn atn_float_pos_high(x : Int64) -> ((@informal_float.Ifloat) -> @informal_f
 fn step_2() -> Unit raise {
   let tables = @lib.array_init(21L, mk_atn_lower)
   let float16 = @informal_float.mk_float(16L, 0L)
-  atn_float_pos_low_c.set(fn(x32 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  atn_float_pos_low_c.set(fn(x32 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x32
     fn(x33 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x33

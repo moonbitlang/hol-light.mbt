@@ -40,6 +40,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "jordan_curve_theorem.mbt" ])

@@ -139,7 +139,7 @@ fn step_6() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s13 = @tactics.assume_tac(x12)
       fn(
         x14 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -185,7 +185,7 @@ fn step_6() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s16 = @tactics.mp_tac(x15)
       fn(
         x17 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -731,7 +731,7 @@ fn step_21() -> Unit raise {
   let t74 = @simp.gen_rewrite_tac(
     fn(
       x71 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s72 = @equal.land_conv(x71)
       fn(x73 : @kernel.Term) -> @kernel.Thm raise { s72(x73) }
     },
@@ -1043,7 +1043,7 @@ pub fn bitsize_div() -> @kernel.Thm {
 
 ///|
 /// BITSIZE_CONV
-fn step_25() -> Unit raise {
+fn step_25() -> Unit {
   fn bitfun(x112 : Int64, x113 : @num.Num) -> Int64 raise {
     let k = x112
     let n = x113

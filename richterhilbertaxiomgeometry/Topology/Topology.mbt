@@ -12980,7 +12980,7 @@ pub fn connected_equivalence_relation() -> @kernel.Thm {
 
 ///|
 /// RichterHilbertAxiomGeometry/Topology.ml:3055
-fn step_670() -> Unit raise {
+fn step_670() -> Unit {
   @printer.parse_as_infix("limit_point_of", (12L, "right"))
 }
 

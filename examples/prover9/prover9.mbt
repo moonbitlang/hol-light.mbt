@@ -2,7 +2,7 @@
 
 ///|
 /// prover9
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   prover9_c.set("prover9")
 }
 
@@ -17,7 +17,7 @@ pub fn prover9() -> String {
 
 ///|
 /// prover9_debugging
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   prover9_debugging_c.set(Ref::{ val: false })
 }
 
@@ -32,7 +32,7 @@ pub fn prover9_debugging() -> Ref[Bool] {
 
 ///|
 /// prover9_options
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   prover9_options_c.set(Ref::{ val: ("clear(auto_inference).\n" + ("clear(auto_denials).\n" + ("clear(auto_limits).\n" + ("set(neg_binary_resolution).\n" + ("set(binary_resolution).\n" + "set(paramodulation).\n"))))) })
 }
 
@@ -272,7 +272,7 @@ pub fn prover9_of_term(x25 : Folterm) -> String raise {
   match tm {
     Folterm::Variable(s) => s
     Folterm::Function(f, Empty) => f
-    Folterm::Function(f_1, args) => (f_1 + ("(" + (@lib.end_itlist(fn(x26 : String, x27 : String) -> String raise {
+    Folterm::Function(f_1, args) => (f_1 + ("(" + (@lib.end_itlist(fn(x26 : String, x27 : String) -> String {
       let s_1 = x26
       let t = x27
       (s_1 + ("," + t))
@@ -302,7 +302,7 @@ pub fn prover9_of_literal(x28 : Literal) -> String raise {
       }) + t30)
     }
     Literal::Literal(s_2, r_2, args) => {
-      let t33 = (r_2 + ("(" + (@lib.end_itlist(fn(x31 : String, x32 : String) -> String raise {
+      let t33 = (r_2 + ("(" + (@lib.end_itlist(fn(x31 : String, x32 : String) -> String {
         let s_3 = x31
         let t = x32
         (s_3 + ("," + t))
@@ -406,7 +406,7 @@ pub fn sexpression(x37 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.
   let inp = x37
   let t39 = @parserutil.a(@lexer.Lexcode::Resword(")"))
   let t38 = @parserutil.many(sexpression)
-  @parserutil.alt(atom, @parserutil.map(@parserutil.seq(@parserutil.seq(@parserutil.a(@lexer.Lexcode::Resword("(")), t38), t39), fn(x40 : ((@lexer.Lexcode, @list.List[Sexp]), @lexer.Lexcode)) -> Sexp raise {
+  @parserutil.alt(atom, @parserutil.map(@parserutil.seq(@parserutil.seq(@parserutil.a(@lexer.Lexcode::Resword("(")), t38), t39), fn(x40 : ((@lexer.Lexcode, @list.List[Sexp]), @lexer.Lexcode)) -> Sexp {
     let ((_, l), _) = x40
     Sexp::List(l)
   }))(inp)
@@ -552,7 +552,7 @@ pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[Strin
 
 ///|
 /// `is_truevar`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool raise {
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool {
   let (bf, _) = x61
   let tm = x62
   (@kernel.is_var(tm) && !@lib.mem(tm, @lib.ran(bf)))
@@ -568,7 +568,7 @@ pub fn hol_of_folclause(x63 : (@lib.Func[String, @kernel.Term], @lib.Func[String
     More(c, tail=Empty) => hol_of_folliteral(trp, c)
     More(_, tail=_) => {
       let rawcls = @lib.map((x65 : Literal) => hol_of_folliteral(trp, x65), cls)
-      let is_truevar_1 : (@kernel.Term) -> Bool raise = fn(x66 : @kernel.Term) -> Bool raise {
+      let is_truevar_1 : (@kernel.Term) -> Bool raise = fn(x66 : @kernel.Term) -> Bool {
         let tm = x66
         (@kernel.is_var(tm) && (!@lib.mem(tm, @lib.ran(trp.0)) && !@lib.mem(tm, @lib.ran(trp.1))))
       }
@@ -647,7 +647,7 @@ pub fn para_subs_conv(x77 : @list.List[Int64], x78 : @kernel.Thm, x79 : @kernel.
     More(n, tail=rpt) => {
       let (_, args) = @basics.strip_comb(tm)
       let t84 = @equal.rand_conv((x83 : @kernel.Term) => para_subs_conv(rpt, eth, x83))
-      @lib.funpow(@lib.int64_to_int((Int::to_int64(@lib.length(args)) - n)), fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      @lib.funpow(@lib.int64_to_int((Int::to_int64(@lib.length(args)) - n)), fn(x80 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s81 = @equal.rator_conv(x80)
         fn(x82 : @kernel.Term) -> @kernel.Thm raise {
           s81(x82)
@@ -660,10 +660,10 @@ pub fn para_subs_conv(x77 : @list.List[Int64], x78 : @kernel.Thm, x79 : @kernel.
 ///|
 /// FRONT1_DISJ_CONV
 fn step_4() -> Unit raise {
-  let t87 = @simp.gen_rewrite_conv(fn(x86 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t87 = @simp.gen_rewrite_conv(fn(x86 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x86
   }, @list.List([@class.taut(@term_syntax.parse_term("((a : Bool) || (b : Bool)) == (b || a)"))]))
-  front1_disj_conv_c.set(@equal.orelsec(@simp.gen_rewrite_conv(fn(x85 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  front1_disj_conv_c.set(@equal.orelsec(@simp.gen_rewrite_conv(fn(x85 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x85
   }, @list.List([@class.taut(@term_syntax.parse_term("((a : Bool) || (b : Bool) || (c : Bool)) == (b || a || c)"))])), t87))
 }
@@ -693,7 +693,7 @@ pub fn front_disj_conv(x88 : @list.List[Sexp], x89 : @kernel.Term) -> @kernel.Th
 /// AP_IMP
 fn step_5() -> Unit raise {
   let pp : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(@class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool)) → (∀ x : Bool, x || a → x || b)")))
-  ap_imp_c.set(fn(x91 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  ap_imp_c.set(fn(x91 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let t = x91
     fn(x94 : @kernel.Thm) -> @kernel.Thm raise {
       ((x93 : @kernel.Thm) => @bool.spec(t, x93))(pp(x94))
@@ -748,7 +748,7 @@ fn step_6() -> Unit raise {
   let resrules = @lib.map(fn(x99 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
     @drule.match_mp(@class.taut(x99))
   }, @list.List([@term_syntax.parse_term("(a : Bool) && !a → false"), t106, t105, t104, t103, t102, t101, t100]))
-  resolve_c.set(fn(x107 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  resolve_c.set(fn(x107 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1 = x107
     fn(x108 : @kernel.Thm) -> @kernel.Thm raise {
       let th2 = x108
@@ -859,7 +859,7 @@ pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[S
       } else {
         @lib.tryfind(fn(x124 : @kernel.Thm) -> @kernel.Thm raise {
           let th = x124
-          @drule.part_match(fn(x125 : @kernel.Term) -> @kernel.Term raise {
+          @drule.part_match(fn(x125 : @kernel.Term) -> @kernel.Term {
             x125
           }, th)(tm)
         }, ths)
@@ -949,7 +949,7 @@ pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[S
 
 ///|
 /// `process_proofsteps`
-pub fn process_proofsteps(x142 : @list.List[@kernel.Thm], x143 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x144 : @lib.Func[String, @kernel.Thm], x145 : @list.List[(String, Sexp, Sexp)]) -> ((@lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)])) raise {
+pub fn process_proofsteps(x142 : @list.List[@kernel.Thm], x143 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x144 : @lib.Func[String, @kernel.Thm], x145 : @list.List[(String, Sexp, Sexp)]) -> ((@lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)])) {
   let ths = x142
   let trp = x143
   let asms = x144
@@ -971,44 +971,44 @@ pub fn process_proofsteps(x142 : @list.List[@kernel.Thm], x143 : (@lib.Func[Stri
 /// `PROVER9_REFUTE`
 pub fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let ths = x146
-  let fvs = @lib.itlist(fn(x147 : @kernel.Thm, x148 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+  let fvs = @lib.itlist(fn(x147 : @kernel.Thm, x148 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
     let th = x147
     let t149 = @kernel.freesl(@kernel.hyp(th))
-    (fn(x151 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+    (fn(x151 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
       ((x150 : @list.List[@kernel.Term]) => @lib.union(t149, x150))(x151)
     })(x148)
   }, ths, @list.List([]))
   let (fovars, functions_1, relations) = signature(fvs, @lib.end_itlist((x153 : @kernel.Term, x154 : @kernel.Term) => @lib.curry(fn(x152 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
     @bool.mk_conj(x152.0, x152.1)
-  }, x153, x154), @lib.map(fn(x155 : @kernel.Thm) -> @kernel.Term raise {
+  }, x153, x154), @lib.map(fn(x155 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x155)
   }, ths)), (@list.List([]), @list.List([]), @list.List([])))
-  let trans_var = @lib.itlist2(fn(x156 : @kernel.Term, x157 : Int64, x158 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] raise {
+  let trans_var = @lib.itlist2(fn(x156 : @kernel.Term, x157 : Int64, x158 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] {
     let f = x156
     let n = x157
     let t159 = ("x" + Int64::to_string(n))
-    (fn(x161 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] raise {
+    (fn(x161 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] {
       ((x160 : @lib.Func[@kernel.Term, String]) => @lib.update(f, t159, x160))(x161)
     })(x158)
   }, fovars, @lib.range(1L, Int::to_int64(@lib.length(fovars))), @lib.undefined())
-  let trans_fun = @lib.itlist2(fn(x162 : @kernel.Term, x163 : Int64, x164 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] raise {
+  let trans_fun = @lib.itlist2(fn(x162 : @kernel.Term, x163 : Int64, x164 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] {
     let f_1 = x162
     let n_1 = x163
     let t165 = ("f" + Int64::to_string(n_1))
-    (fn(x167 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] raise {
+    (fn(x167 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] {
       ((x166 : @lib.Func[@kernel.Term, String]) => @lib.update(f_1, t165, x166))(x167)
     })(x164)
   }, functions_1, @lib.range(1L, Int::to_int64(@lib.length(functions_1))), @lib.undefined())
-  let trans_rel = @lib.itlist2(fn(x168 : @kernel.Term, x169 : Int64, x170 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] raise {
+  let trans_rel = @lib.itlist2(fn(x168 : @kernel.Term, x169 : Int64, x170 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] {
     let f_2 = x168
     let n_2 = x169
     let t171 = ("R" + Int64::to_string(n_2))
-    (fn(x173 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] raise {
+    (fn(x173 : @lib.Func[@kernel.Term, String]) -> @lib.Func[@kernel.Term, String] {
       ((x172 : @lib.Func[@kernel.Term, String]) => @lib.update(f_2, t171, x172))(x173)
     })(x170)
   }, relations, @lib.range(1L, Int::to_int64(@lib.length(relations))), @lib.undefined())
   let cls = @lib.map(fn(x176 : @kernel.Thm) -> @list.List[Literal] raise {
-    ((x174 : @kernel.Term) => translate_clause((trans_var, trans_fun, trans_rel), x174))((fn(x175 : @kernel.Thm) -> @kernel.Term raise {
+    ((x174 : @kernel.Term) => translate_clause((trans_var, trans_fun, trans_rel), x174))((fn(x175 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x175)
     })(x176))
   }, ths)
@@ -1017,8 +1017,8 @@ pub fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
     (prover9_of_clause(c) + ".\n")
   }, cls)
   let t183 = ("formulas(sos).\n" + @lib.itlist(fn(x180 : String, x181 : String) -> String raise {
-    let s182 = (fn(x178 : String) -> ((String) -> String raise) raise {
-      fn(x179 : String) -> String raise {
+    let s182 = (fn(x178 : String) -> ((String) -> String raise) {
+      fn(x179 : String) -> String {
         (x178 + x179)
       }
     })(x180)
@@ -1053,15 +1053,15 @@ pub fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
         } else {
           ()
         }
-        let btrans_fun = @lib.itlist(fn(x188 : (@kernel.Term, String), x189 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] raise {
+        let btrans_fun = @lib.itlist(fn(x188 : (@kernel.Term, String), x189 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] {
           let (x, y) = x188
-          (fn(x191 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] raise {
+          (fn(x191 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] {
             ((x190 : @lib.Func[String, @kernel.Term]) => @lib.update(y, x, x190))(x191)
           })(x189)
         }, @lib.graph(trans_fun), @lib.undefined())
-        let btrans_rel = @lib.itlist(fn(x192 : (@kernel.Term, String), x193 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] raise {
+        let btrans_rel = @lib.itlist(fn(x192 : (@kernel.Term, String), x193 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] {
           let (x_1, y_1) = x192
-          (fn(x195 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] raise {
+          (fn(x195 : @lib.Func[String, @kernel.Term]) -> @lib.Func[String, @kernel.Term] {
             ((x194 : @lib.Func[String, @kernel.Term]) => @lib.update(y_1, x_1, x194))(x195)
           })(x193)
         }, @lib.graph(trans_rel), @lib.undefined())
@@ -1071,7 +1071,7 @@ pub fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
           let th_1 = x196
           let t197 = @kernel.mk_const("F", @list.List([]))
           (@kernel.concl(th_1) == t197)
-        }, @lib.map(fn(x198 : (String, @kernel.Thm)) -> @kernel.Thm raise {
+        }, @lib.map(fn(x198 : (String, @kernel.Thm)) -> @kernel.Thm {
           x198.1
         }, @lib.graph(asms)))
       }
@@ -1086,19 +1086,19 @@ fn step_7() -> Unit raise {
   let prule : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(@class.taut(@term_syntax.parse_term("(!(p : Bool) → false) → p")))
   let false_tm = @term_syntax.parse_term("false")
   let true_tm = @term_syntax.parse_term("true")
-  let t212 = @simp.gen_rewrite_conv(fn(x209 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t212 = @simp.gen_rewrite_conv(fn(x209 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s210 = @equal.top_depth_conv(x209)
     fn(x211 : @kernel.Term) -> @kernel.Thm raise {
       s210(x211)
     }
   }, @list.List([@equal.gsym(@theorems.conj_assoc())]))
-  let t208 = @simp.gen_rewrite_conv(fn(x205 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t208 = @simp.gen_rewrite_conv(fn(x205 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s206 = @equal.top_depth_conv(x205)
     fn(x207 : @kernel.Term) -> @kernel.Thm raise {
       s206(x207)
     }
   }, @list.List([@equal.gsym(@theorems.disj_assoc())]))
-  let t204 = @simp.gen_rewrite_conv(fn(x201 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t204 = @simp.gen_rewrite_conv(fn(x201 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s202 = @equal.redepth_conv(x201)
     fn(x203 : @kernel.Term) -> @kernel.Thm raise {
       s202(x203)
@@ -1121,8 +1121,8 @@ fn step_7() -> Unit raise {
         let (evs, bod) = @basics.strip_exists(itm)
         let ths = @lib.map(@bool.spec_all, @bool.conjuncts_rule(@kernel.assume_rule(bod)))
         let ths_p = @lib.end_itlist(fn(x216 : @list.List[@kernel.Thm], x217 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise {
-          let s218 = (fn(x214 : @list.List[@kernel.Thm]) -> ((@list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise) raise {
-            fn(x215 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise {
+          let s218 = (fn(x214 : @list.List[@kernel.Thm]) -> ((@list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] raise) {
+            fn(x215 : @list.List[@kernel.Thm]) -> @list.List[@kernel.Thm] {
               x214.concat(x215)
             }
           })(x216)

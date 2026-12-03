@@ -2,25 +2,25 @@
 
 ///|
 /// Examples/ste.ml:8
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   @printer.parse_as_infix("&&", (16L, "right"))
 }
 
 ///|
 /// Examples/ste.ml:9
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   @printer.parse_as_infix("<<=", (14L, "right"))
 }
 
 ///|
 /// Examples/ste.ml:10
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   @printer.parse_as_infix(">->", (13L, "right"))
 }
 
 ///|
 /// Examples/ste.ml:11
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   @printer.parse_as_infix(">~~>", (6L, "right"))
 }
 

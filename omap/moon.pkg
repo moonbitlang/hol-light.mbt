@@ -4,8 +4,6 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 import {
   "bobzhang/hol_light/oset",
 } for "test"

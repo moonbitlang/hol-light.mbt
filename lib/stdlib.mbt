@@ -186,7 +186,7 @@ pub fn[A] array_length(a : FixedArray[A]) -> Int32 {
 
 ///|
 /// lib.ml's `(|>)`: `x |> f` is `f x`.
-pub fn[A, B] op_bar_gt(x : A, f : (A) -> B raise) -> B raise {
+pub fn[A, B] op_bar_gt(x : A, f : (A) -> B raise?) -> B raise? {
   f(x)
 }
 

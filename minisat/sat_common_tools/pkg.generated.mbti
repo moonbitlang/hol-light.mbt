@@ -14,7 +14,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add(TA, TB, @omap.T[TA, TB]) ->
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v1(TA, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn binder_conv((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn binder_conv((@kernel.Term) -> @kernel.Thm raise) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn[TA, TB] bindings(@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise
 
@@ -108,13 +108,13 @@ pub fn input_all(@lib.InChannel) -> String raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] inter(@oset.T[TA], @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] is_empty(@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] is_empty(@omap.T[TA, TB]) -> Bool
 
-pub fn[TA] is_empty_v1(@oset.T[TA]) -> Bool raise
+pub fn[TA] is_empty_v1(@oset.T[TA]) -> Bool
 
-pub fn is_f(@kernel.Term) -> Bool raise
+pub fn is_f(@kernel.Term) -> Bool
 
-pub fn is_t(@kernel.Term) -> Bool raise
+pub fn is_t(@kernel.Term) -> Bool
 
 pub fn[TA, TB, TC] iter((TC) -> ((TB) -> TA raise) raise, @omap.T[TC, TB]) -> Unit raise
 
@@ -168,15 +168,15 @@ pub fn print_term(@kernel.Term) -> Unit raise
 
 pub fn print_type(@kernel.HolType) -> Unit raise
 
-pub fn quant_conv((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn quant_conv((@kernel.Term) -> @kernel.Thm raise) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove(TA, @omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] remove_v1(TA, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] singleton(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA] singleton_v1(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v1(TA) -> @oset.T[TA]
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] split(TA, @omap.T[TA, TB]) -> (@omap.T[TA, TB], TB?, @omap.T[TA, TB]) raise
 

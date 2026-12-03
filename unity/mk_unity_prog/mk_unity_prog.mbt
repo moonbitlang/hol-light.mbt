@@ -32,7 +32,7 @@ pub fn bool() -> @kernel.HolType {
 
 ///|
 /// `VAR_TP`
-pub fn var_tp(x1 : String) -> @kernel.HolType raise {
+pub fn var_tp(x1 : String) -> @kernel.HolType {
   let s = x1
   @kernel.mk_vartype(s)
 }
@@ -69,7 +69,7 @@ pub fn fnc(x7 : (@kernel.HolType, @list.List[@kernel.HolType])) -> @kernel.HolTy
 
 ///|
 /// LOC
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   loc_c.set(var_tp("Loc"))
 }
 
@@ -84,7 +84,7 @@ pub fn loc() -> @kernel.HolType {
 
 ///|
 /// VAL
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   val_c.set(var_tp("Val"))
 }
 
@@ -198,7 +198,7 @@ pub fn seq() -> @kernel.HolType {
 
 ///|
 /// t
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   t_c.set(@kernel.mk_vartype("T"))
 }
 
@@ -288,7 +288,7 @@ pub fn var_asg() -> @kernel.Thm {
 
 ///|
 /// loc
-fn step_19() -> Unit raise {
+fn step_19() -> Unit {
   loc_v1_c.set(@kernel.mk_var("loc", loc()))
 }
 
@@ -303,7 +303,7 @@ pub fn loc_v1() -> @kernel.Term {
 
 ///|
 /// s
-fn step_20() -> Unit raise {
+fn step_20() -> Unit {
   s_c.set(@kernel.mk_var("s", sta()))
 }
 
@@ -318,7 +318,7 @@ pub fn s() -> @kernel.Term {
 
 ///|
 /// s0
-fn step_21() -> Unit raise {
+fn step_21() -> Unit {
   s0_c.set(@kernel.mk_var("s0", sta()))
 }
 

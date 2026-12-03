@@ -347,20 +347,20 @@ fn step_19() -> Unit raise {
     (fn(x42 : @kernel.Term) -> @kernel.Term raise {
       (fn(x40 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
         (fn(x38 : @kernel.Term) -> @kernel.Term raise {
-          (fn(x37 : @kernel.Term) -> @kernel.Term raise {
-            (fn(x35 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term raise {
+          (fn(x37 : @kernel.Term) -> @kernel.Term {
+            (fn(x35 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
               x35.0
-            })((fn(x36 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+            })((fn(x36 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
               @basics.strip_comb(x36)
             })(x37))
           })(@equal.lhs(x38))
-        })((fn(x39 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term raise {
+        })((fn(x39 : (@list.List[@kernel.Term], @kernel.Term)) -> @kernel.Term {
           x39.1
         })(x40))
-      })((fn(x41 : @kernel.Term) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+      })((fn(x41 : @kernel.Term) -> (@list.List[@kernel.Term], @kernel.Term) {
         @basics.strip_forall(x41)
       })(x42))
-    })((fn(x43 : @kernel.Thm) -> @kernel.Term raise {
+    })((fn(x43 : @kernel.Thm) -> @kernel.Term {
       @kernel.concl(x43)
     })(x44))
   }
@@ -378,8 +378,8 @@ fn step_19() -> Unit raise {
 
 ///|
 /// mk_nnode
-fn step_20() -> Unit raise {
-  mk_nnode_c.set(fn(x47 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+fn step_20() -> Unit {
+  mk_nnode_c.set(fn(x47 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) {
     fn(x48 : @kernel.Term) -> @kernel.Term raise {
       ((x45 : @kernel.Term, x46 : @kernel.Term) => @basics.mk_binop(nnode_tm(), x45, x46))(x47, x48)
     }
@@ -397,7 +397,7 @@ pub fn mk_nnode(x : @kernel.Term) -> ((@kernel.Term) -> @kernel.Term raise) rais
 
 ///|
 /// mk_small_ntrie
-fn step_21() -> Unit raise {
+fn step_21() -> Unit {
   fn mk_sing(x49 : Int64) -> @kernel.Term raise {
     let n = x49
     if physical_equal(n, 0L) {
@@ -460,7 +460,7 @@ pub fn mk_small_ntrie(values : ArrayView[Int64]) -> @kernel.Term raise {
 
 ///|
 /// mk_ntrie
-fn step_22() -> Unit raise {
+fn step_22() -> Unit {
   fn mk_sing(x57 : @num.Num) -> @kernel.Term raise {
     let n = x57
     if @num.eq_num(n, @num.num_0) {
@@ -547,7 +547,7 @@ pub fn dest_ntrie(x : @kernel.Term) -> @list.List[@num.Num] raise {
 
 ///|
 /// dest_small_ntrie, dest_ntrie
-fn step_23() -> Unit raise {
+fn step_23() -> Unit {
   let ntrie_strip_tag : (@kernel.Term) -> @kernel.Term raise = fn(x66 : @kernel.Term) -> @kernel.Term raise {
     match x66 {
       @kernel.Term::Comb(@kernel.Term::Const("NTRIE", _), tm) => tm
@@ -617,15 +617,15 @@ fn step_23() -> Unit raise {
 
 ///|
 /// pp_print_ntrie
-fn step_24() -> Unit raise {
-  let print_num : (@pp.Formatter) -> ((@num.Num) -> Unit raise) raise = fn(x79 : @pp.Formatter) -> ((@num.Num) -> Unit raise) raise {
+fn step_24() -> Unit {
+  let print_num : (@pp.Formatter) -> ((@num.Num) -> Unit raise) raise = fn(x79 : @pp.Formatter) -> ((@num.Num) -> Unit raise) {
     let fmt = x79
-    fn(x80 : @num.Num) -> Unit raise {
+    fn(x80 : @num.Num) -> Unit {
       let n = x80
       @pp.Formatter::print_string(fmt, @num.string_of_num(n))
     }
   }
-  let print_nums : (@pp.Formatter) -> ((@list.List[@num.Num]) -> Unit raise) raise = fn(x81 : @pp.Formatter) -> ((@list.List[@num.Num]) -> Unit raise) raise {
+  let print_nums : (@pp.Formatter) -> ((@list.List[@num.Num]) -> Unit raise) raise = fn(x81 : @pp.Formatter) -> ((@list.List[@num.Num]) -> Unit raise) {
     let fmt_1 = x81
     fn loop_(x83 : @list.List[@num.Num]) -> Unit raise {
       match x83 {
@@ -649,11 +649,11 @@ fn step_24() -> Unit raise {
       }
     }
   }
-  let print : (@pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise = fn(x85 : @pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise {
+  let print : (@pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise = fn(x85 : @pp.Formatter) -> ((@kernel.Term) -> Unit raise) {
     let fmt_2 = x85
     fn(x86 : @kernel.Term) -> Unit raise {
       let tm = x86
-      let l = @lib.sort(fn(x87 : @num.Num, x88 : @num.Num) -> Bool raise {
+      let l = @lib.sort(fn(x87 : @num.Num, x88 : @num.Num) -> Bool {
         @num.lt_num(x87, x88)
       }, dest_ntrie(tm))
       @pp.Formatter::open_box(fmt_2, 0)
@@ -669,7 +669,7 @@ fn step_24() -> Unit raise {
       }
     }
   }
-  pp_print_ntrie_c.set(fn(x89 : @pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise {
+  pp_print_ntrie_c.set(fn(x89 : @pp.Formatter) -> ((@kernel.Term) -> Unit raise) {
     let fmt_3 = x89
     fn(x90 : @kernel.Term) -> Unit raise {
       match x90 {
@@ -799,7 +799,7 @@ pub fn mk_bit1(x114 : @kernel.Term) -> @kernel.Term raise {
 
 ///|
 /// ntrie_ty
-fn step_32() -> Unit raise {
+fn step_32() -> Unit {
   ntrie_ty_c.set(@kernel.type_of(nempty_tm()))
 }
 
@@ -1079,7 +1079,7 @@ pub fn tvar2() -> @kernel.Term {
 ///|
 /// svar, svar1, svar2, tvar, tvar1, tvar2
 fn step_47() -> Unit raise {
-  match @lib.map(fn(x115 : String) -> @kernel.Term raise {
+  match @lib.map(fn(x115 : String) -> @kernel.Term {
     let s = x115
     @kernel.mk_var(s, ntrie_ty())
   }, @list.List(["s", "s1", "s2", "t", "t1", "t2"])) {
@@ -1113,8 +1113,8 @@ pub fn nvar() -> @kernel.Term {
 
 ///|
 /// STANDARDIZE
-fn step_49() -> Unit raise {
-  let ilist = @lib.map(fn(x116 : @kernel.Term) -> (@kernel.Term, @kernel.Term) raise {
+fn step_49() -> Unit {
+  let ilist = @lib.map(fn(x116 : @kernel.Term) -> (@kernel.Term, @kernel.Term) {
     let x = x116
     (x, x)
   }, @list.List([nempty_tm(), nzero_tm(), nnode_tm(), ntrie_tm(), in_tm(), eq_tm(), subset_tm(), psubset_tm(), disjoint_tm(), insert_tm(), union_tm(), inter_tm(), delete_tm(), diff_tm(), neg_tm(), iff_tm(), conj_tm(), bit0_tm(), bit1_tm(), zero_tm(), nvar(), svar(), svar1(), svar2(), tvar(), tvar1(), tvar2()]))
@@ -1147,7 +1147,7 @@ pub fn standardize(x : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// wellformed
-fn step_50() -> Unit raise {
+fn step_50() -> Unit {
   fn visit(x120 : @kernel.Term) -> Unit raise {
     match x120 {
       @kernel.Term::Const("NEMPTY", _) => ()
@@ -2307,8 +2307,8 @@ pub fn ntrie_decode_conv(x261 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x261
   let l = dest_small_ntrie(tm)
   let tm_p = mk_numset(@lib.map(@nums.mk_small_numeral, @lib.sort(fn(x264 : Int64, x265 : Int64) -> Bool raise {
-    let s266 = (fn(x262 : Int64) -> ((Int64) -> Bool raise) raise {
-      fn(x263 : Int64) -> Bool raise {
+    let s266 = (fn(x262 : Int64) -> ((Int64) -> Bool raise) {
+      fn(x263 : Int64) -> Bool {
         (x262 < x263)
       }
     })(x264)
@@ -2319,7 +2319,7 @@ pub fn ntrie_decode_conv(x261 : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_IN_CONV
-fn step_63() -> Unit raise {
+fn step_63() -> Unit {
   ntrie_in_conv_v1_c.set(ntrie_in_conv)
 }
 
@@ -2334,7 +2334,7 @@ pub fn ntrie_in_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_SUBSET_CONV
-fn step_64() -> Unit raise {
+fn step_64() -> Unit {
   ntrie_subset_conv_v1_c.set(ntrie_subset_conv)
 }
 
@@ -2349,7 +2349,7 @@ pub fn ntrie_subset_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_EQ_CONV
-fn step_65() -> Unit raise {
+fn step_65() -> Unit {
   ntrie_eq_conv_v1_c.set(ntrie_eq_conv)
 }
 
@@ -2364,7 +2364,7 @@ pub fn ntrie_eq_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_SING_CONV
-fn step_66() -> Unit raise {
+fn step_66() -> Unit {
   ntrie_sing_conv_v1_c.set(ntrie_sing_conv)
 }
 
@@ -2379,7 +2379,7 @@ pub fn ntrie_sing_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_INSERT_CONV
-fn step_67() -> Unit raise {
+fn step_67() -> Unit {
   ntrie_insert_conv_v1_c.set(ntrie_insert_conv)
 }
 
@@ -2394,7 +2394,7 @@ pub fn ntrie_insert_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_UNION_CONV
-fn step_68() -> Unit raise {
+fn step_68() -> Unit {
   ntrie_union_conv_v1_c.set(ntrie_union_conv)
 }
 
@@ -2409,7 +2409,7 @@ pub fn ntrie_union_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_INTER_CONV
-fn step_69() -> Unit raise {
+fn step_69() -> Unit {
   ntrie_inter_conv_v1_c.set(ntrie_inter_conv)
 }
 
@@ -2424,7 +2424,7 @@ pub fn ntrie_inter_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_DELETE_CONV
-fn step_70() -> Unit raise {
+fn step_70() -> Unit {
   ntrie_delete_conv_v1_c.set(ntrie_delete_conv)
 }
 
@@ -2439,7 +2439,7 @@ pub fn ntrie_delete_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_DISJOINT_CONV
-fn step_71() -> Unit raise {
+fn step_71() -> Unit {
   ntrie_disjoint_conv_v1_c.set(ntrie_disjoint_conv)
 }
 
@@ -2454,7 +2454,7 @@ pub fn ntrie_disjoint_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_DIFF_CONV
-fn step_72() -> Unit raise {
+fn step_72() -> Unit {
   ntrie_diff_conv_v1_c.set(ntrie_diff_conv)
 }
 
@@ -2469,7 +2469,7 @@ pub fn ntrie_diff_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_ENCODE_CONV
-fn step_73() -> Unit raise {
+fn step_73() -> Unit {
   ntrie_encode_conv_v1_c.set(ntrie_encode_conv)
 }
 
@@ -2484,7 +2484,7 @@ pub fn ntrie_encode_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_DECODE_CONV
-fn step_74() -> Unit raise {
+fn step_74() -> Unit {
   ntrie_decode_conv_v1_c.set(ntrie_decode_conv)
 }
 
@@ -2505,8 +2505,8 @@ fn step_75() -> Unit raise {
   let t275 = (@term_syntax.parse_term("DISJOINT(NTRIE((s : (Num) -> Bool)), NTRIE((t : (Num) -> Bool)))"), ntrie_disjoint_conv_v1)
   let t276 = (@term_syntax.parse_term("SUBSET(NTRIE((s : (Num) -> Bool)), NTRIE((t : (Num) -> Bool)))"), ntrie_subset_conv_v1)
   let gconv_net = @lib.itlist(fn(x271 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise), x272 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
-    let s273 = ((x270 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x267 : @kernel.Term, x268 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) raise {
-      fn(x269 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
+    let s273 = ((x270 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x267 : @kernel.Term, x268 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) {
+      fn(x269 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] {
         @simp.net_of_conv(x267, x268, x269)
       }
     }, x270))(x271)
@@ -2537,8 +2537,8 @@ fn step_76() -> Unit raise {
   let t291 = (@term_syntax.parse_term("DISJOINT(NTRIE((s : (Num) -> Bool)), NTRIE((t : (Num) -> Bool)))"), ntrie_disjoint_conv_v1)
   let t292 = (@term_syntax.parse_term("SUBSET(NTRIE((s : (Num) -> Bool)), NTRIE((t : (Num) -> Bool)))"), ntrie_subset_conv_v1)
   let gconv_net = @lib.itlist(fn(x282 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise), x283 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
-    let s284 = ((x281 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x278 : @kernel.Term, x279 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) raise {
-      fn(x280 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise {
+    let s284 = ((x281 : (@kernel.Term, (@kernel.Term) -> @kernel.Thm raise)) => @lib.uncurry(fn(x278 : @kernel.Term, x279 : (@kernel.Term) -> @kernel.Thm raise) -> ((@nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] raise) {
+      fn(x280 : @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]]) -> @nets.Net[@simp.GconvOf[(@kernel.Term) -> @kernel.Thm raise]] {
         @simp.net_of_conv(x278, x279, x280)
       }
     }, x281))(x282)
@@ -2558,7 +2558,7 @@ pub fn ntrie_red_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_REDUCE_CONV
-fn step_77() -> Unit raise {
+fn step_77() -> Unit {
   ntrie_reduce_conv_c.set(@equal.depth_conv(ntrie_red_conv))
 }
 
@@ -2573,7 +2573,7 @@ pub fn ntrie_reduce_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// NTRIE_REDUCE_TAC
-fn step_78() -> Unit raise {
+fn step_78() -> Unit {
   ntrie_reduce_tac_c.set(@tactics.conv_tac(ntrie_reduce_conv))
 }
 

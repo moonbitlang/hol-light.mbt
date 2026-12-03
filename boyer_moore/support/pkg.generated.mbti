@@ -22,7 +22,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] distinct(@list.List[TA]) -> Bool ra
 
 pub fn find_bm_terms((@kernel.Term) -> Bool raise, @kernel.Term) -> @list.List[@kernel.Term] raise
 
-pub fn[TA, TB, TC] fst3(TA, TB, TC) -> TA raise
+pub fn[TA, TB, TC] fst3(TA, TB, TC) -> TA
 
 pub fn[TA, TB, TC, TD] hash((TC) -> TA raise, (TD) -> TB raise, (TC, TD)) -> (TA, TB) raise
 
@@ -38,7 +38,7 @@ pub fn is_t(@kernel.Term) -> Bool raise
 
 pub fn[TA, TB] lcombinep(@list.List[TA], @list.List[TB]) -> @list.List[(TA, TB)] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lcount(TA, @list.List[TA]) -> Int64 raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lcount(TA, @list.List[TA]) -> Int64
 
 pub fn list_mk_imp(@list.List[@kernel.Term], @kernel.Term) -> @kernel.Term raise
 
@@ -52,7 +52,7 @@ pub fn[TA] number_list(@list.List[TA]) -> @list.List[(TA, Int64)] raise
 
 pub fn[TA] remove_el(Int64, @list.List[TA]) -> (TA, @list.List[TA]) raise
 
-pub fn[TA, TB, TC] snd3(TB, TA, TC) -> TA raise
+pub fn[TA, TB, TC] snd3(TB, TA, TC) -> TA
 
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] sort_on_snd(@list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
 
@@ -60,7 +60,7 @@ pub fn subst(@list.List[(@kernel.Thm, @kernel.Term)], @kernel.Term, @kernel.Thm)
 
 pub fn subst_conv(@list.List[(@kernel.Thm, @kernel.Term)], @kernel.Term, @kernel.Term) -> @kernel.Thm raise
 
-pub fn[TA, TB, TC] thd3(TB, TC, TA) -> TA raise
+pub fn[TA, TB, TC] thd3(TB, TC, TA) -> TA
 
 // Errors
 

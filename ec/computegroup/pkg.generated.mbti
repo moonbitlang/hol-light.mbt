@@ -8,13 +8,13 @@ import {
 }
 
 // Values
-pub fn add_curve(@kernel.Thm) -> Unit raise
+pub fn add_curve(@kernel.Thm) -> Unit
 
-pub fn add_curveadd(@kernel.Thm) -> Unit raise
+pub fn add_curveadd(@kernel.Thm) -> Unit
 
-pub fn add_curveneg(@kernel.Thm) -> Unit raise
+pub fn add_curveneg(@kernel.Thm) -> Unit
 
-pub fn add_curvezero(@kernel.Thm) -> Unit raise
+pub fn add_curvezero(@kernel.Thm) -> Unit
 
 pub fn add_ecgroup(@list.List[@kernel.Thm], @kernel.Thm) -> Unit raise
 

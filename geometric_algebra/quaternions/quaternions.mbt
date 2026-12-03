@@ -25,40 +25,40 @@ fn step_2() -> Unit raise {
   let t28 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.powerset_clauses()])), t27)
   let t29 = @simp.rewrite_tac(@list.List([@tactics.prove(@term_syntax.parse_term("{(s : (Num) -> Bool) | SUBSET(s, {1})} == {{}, {1}}"), t28)]))
   let t26 = @simp.rewrite_tac(@list.List([@geometricalgebra.pdimindex_0(), @geometricalgebra.pdimindex_1(), @arith.add_0(), @arith.add_sym(), @iterate.numseg_sing()]))
-  let t25 = @simp.gen_rewrite_tac(fn(x24 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x20 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-      (fn(x14 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t25 = @simp.gen_rewrite_tac(fn(x24 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x20 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+      (fn(x14 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s15 = @equal.land_conv(x14)
         fn(x16 : @kernel.Term) -> @kernel.Thm raise {
           s15(x16)
         }
-      })((fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      })((fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s18 = @equal.rand_conv(x17)
         fn(x19 : @kernel.Term) -> @kernel.Thm raise {
           s18(x19)
         }
       })(x20))
-    })((fn(x21 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x21 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s22 = @equal.once_depth_conv(x21)
       fn(x23 : @kernel.Term) -> @kernel.Thm raise {
         s22(x23)
       }
     })(x24))
   }, @list.List([@equal.gsym(@geometricalgebra.mvbasis_expansion())]))
-  let t13 = @simp.gen_rewrite_tac(fn(x12 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x8 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-      (fn(x2 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t13 = @simp.gen_rewrite_tac(fn(x12 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x8 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+      (fn(x2 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s3 = @equal.land_conv(x2)
         fn(x4 : @kernel.Term) -> @kernel.Thm raise {
           s3(x4)
         }
-      })((fn(x5 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      })((fn(x5 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s6 = @equal.land_conv(x5)
         fn(x7 : @kernel.Term) -> @kernel.Thm raise {
           s6(x7)
         }
       })(x8))
-    })((fn(x9 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x9 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s10 = @equal.once_depth_conv(x9)
       fn(x11 : @kernel.Term) -> @kernel.Thm raise {
         s10(x11)
@@ -135,13 +135,13 @@ fn step_6() -> Unit raise {
   let t85 = @simp.rewrite_tac(@list.List([@tactics.prove(@term_syntax.parse_term("{(s : (Num) -> Bool) | SUBSET(s, {2, 1})} == {{}, {1}, {2}, {1, 2}}"), t84)]))
   let t68 = @simp.rewrite_tac(@list.List([@calc_num.arith(), @iterate.numseg_sing()]))
   let t67 = @simp.rewrite_tac(@list.List([@iterate.numseg_clauses()]))
-  let t66 = @simp.gen_rewrite_tac(fn(x65 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x59 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t66 = @simp.gen_rewrite_tac(fn(x65 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x59 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s60 = @equal.land_conv(x59)
       fn(x61 : @kernel.Term) -> @kernel.Thm raise {
         s60(x61)
       }
-    })((fn(x62 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x62 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s63 = @equal.once_depth_conv(x62)
       fn(x64 : @kernel.Term) -> @kernel.Thm raise {
         s63(x64)
@@ -149,40 +149,40 @@ fn step_6() -> Unit raise {
     })(x65))
   }, @list.List([@arith.two()]))
   let t58 = @simp.rewrite_tac(@list.List([@geometricalgebra.pdimindex_0(), @geometricalgebra.pdimindex_2(), @arith.add_0(), @arith.add_sym()]))
-  let t57 = @simp.gen_rewrite_tac(fn(x56 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x52 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-      (fn(x46 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t57 = @simp.gen_rewrite_tac(fn(x56 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x52 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+      (fn(x46 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s47 = @equal.land_conv(x46)
         fn(x48 : @kernel.Term) -> @kernel.Thm raise {
           s47(x48)
         }
-      })((fn(x49 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      })((fn(x49 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s50 = @equal.rand_conv(x49)
         fn(x51 : @kernel.Term) -> @kernel.Thm raise {
           s50(x51)
         }
       })(x52))
-    })((fn(x53 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x53 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s54 = @equal.once_depth_conv(x53)
       fn(x55 : @kernel.Term) -> @kernel.Thm raise {
         s54(x55)
       }
     })(x56))
   }, @list.List([@equal.gsym(@geometricalgebra.mvbasis_expansion())]))
-  let t45 = @simp.gen_rewrite_tac(fn(x44 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x40 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-      (fn(x34 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t45 = @simp.gen_rewrite_tac(fn(x44 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x40 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+      (fn(x34 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s35 = @equal.land_conv(x34)
         fn(x36 : @kernel.Term) -> @kernel.Thm raise {
           s35(x36)
         }
-      })((fn(x37 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+      })((fn(x37 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
         let s38 = @equal.land_conv(x37)
         fn(x39 : @kernel.Term) -> @kernel.Thm raise {
           s38(x39)
         }
       })(x40))
-    })((fn(x41 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x41 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s42 = @equal.once_depth_conv(x41)
       fn(x43 : @kernel.Term) -> @kernel.Thm raise {
         s42(x43)

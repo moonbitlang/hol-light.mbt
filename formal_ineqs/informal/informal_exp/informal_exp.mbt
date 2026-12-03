@@ -2,7 +2,7 @@
 
 ///|
 /// exp_max_x
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   exp_max_x_c.set(1.0)
 }
 
@@ -17,7 +17,7 @@ pub fn exp_max_x() -> Double {
 
 ///|
 /// num_1
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   num_1_c.set(@num.num_of_int64(1L))
 }
 
@@ -124,7 +124,7 @@ pub fn n_of_p_exp(x15 : Double, x16 : Int64, x17 : (Int64) -> Bool raise) -> Int
 /// `mk_exp_pos_lower`
 pub fn mk_exp_pos_lower(x20 : Int64) -> @list.List[@informal_interval.Interval] raise {
   let pp = x20
-  let n = n_of_p_exp(exp_max_x(), pp, fn(x21 : Int64) -> Bool raise {
+  let n = n_of_p_exp(exp_max_x(), pp, fn(x21 : Int64) -> Bool {
     let _ = x21
     true
   })
@@ -135,7 +135,7 @@ pub fn mk_exp_pos_lower(x20 : Int64) -> @list.List[@informal_interval.Interval] 
 /// `mk_exp_neg_lower`
 pub fn mk_exp_neg_lower(x22 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x22
-  let n = n_of_p_exp(exp_max_x(), pp, fn(x23 : Int64) -> Bool raise {
+  let n = n_of_p_exp(exp_max_x(), pp, fn(x23 : Int64) -> Bool {
     let i = x23
     ((i & 1L) == 1L)
   })
@@ -146,7 +146,7 @@ pub fn mk_exp_neg_lower(x22 : Int64) -> ((@list.List[@informal_interval.Interval
 /// `mk_exp_neg_upper`
 pub fn mk_exp_neg_upper(x24 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x24
-  let n = n_of_p_exp(exp_max_x(), pp, fn(x25 : Int64) -> Bool raise {
+  let n = n_of_p_exp(exp_max_x(), pp, fn(x25 : Int64) -> Bool {
     let i = x25
     ((i & 1L) == 0L)
   })
@@ -157,7 +157,7 @@ pub fn mk_exp_neg_upper(x24 : Int64) -> ((@list.List[@informal_interval.Interval
 /// exp_pos_low_raw
 fn step_3() -> Unit raise {
   let table = @lib.array_init(21L, mk_exp_pos_lower)
-  exp_pos_low_raw_c.set(fn(x26 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  exp_pos_low_raw_c.set(fn(x26 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x26
     fn(x27 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x27
@@ -186,7 +186,7 @@ pub fn exp_pos_low_raw(x : Int64) -> ((@informal_float.Ifloat) -> @informal_floa
 /// exp_neg_low_raw
 fn step_4() -> Unit raise {
   let table = @lib.array_init(21L, mk_exp_neg_lower)
-  exp_neg_low_raw_c.set(fn(x28 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  exp_neg_low_raw_c.set(fn(x28 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x28
     fn(x29 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x29
@@ -220,7 +220,7 @@ pub fn exp_neg_low_raw(x : Int64) -> ((@informal_float.Ifloat) -> @informal_floa
 /// exp_neg_high_raw
 fn step_5() -> Unit raise {
   let table = @lib.array_init(21L, mk_exp_neg_upper)
-  exp_neg_high_raw_c.set(fn(x30 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  exp_neg_high_raw_c.set(fn(x30 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x30
     fn(x31 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x31

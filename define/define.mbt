@@ -371,7 +371,7 @@ fn step_15() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let th = x24
     @tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(th))
   })
@@ -779,7 +779,7 @@ fn step_24() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s71 = @tactics.exists_tac(x70)
       fn(
         x72 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -898,7 +898,7 @@ fn step_26() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s84 = @tactics.exists_tac(x83)
       fn(
         x85 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -986,7 +986,7 @@ fn step_27() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let th_3 = x140
     @tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(th_3))
   })
@@ -1040,7 +1040,7 @@ fn step_27() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s132 = @tactics.mp_tac(x131)
       fn(
         x133 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1130,7 +1130,7 @@ fn step_27() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s123 = @tactics.exists_tac(x122)
           fn(
             x124 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1268,7 +1268,7 @@ fn step_27() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s103 = @tactics.mp_tac(x102)
         fn(
           x104 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1318,7 +1318,7 @@ fn step_27() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s94 = @tactics.assume_tac(x93)
         fn(
           x95 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1364,7 +1364,7 @@ fn step_27() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s97 = @tactics.mp_tac(x96)
         fn(
           x98 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1531,7 +1531,7 @@ fn step_29() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s155 = @tactics.exists_tac(x154)
       fn(
         x156 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1682,7 +1682,7 @@ fn step_30() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s172 = @tactics.exists_tac(x171)
       fn(
         x173 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1887,7 +1887,7 @@ fn step_32() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     @tactics.all_tac
   })
   let t223 = @simp.asm_rewrite_tac(@list.List([]))
@@ -1911,7 +1911,7 @@ fn step_32() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let th = x213
     let t221 = @tactics.mp_tac(th)
     @tactics.then_tac(
@@ -1937,7 +1937,7 @@ fn step_32() -> Unit raise {
               ),
               @list.List[@kernel.Thm],
             ) -> @kernel.Thm raise,
-          ) raise) raise {
+          ) raise) {
             let s216 = @tactics.mp_tac(x215)
             fn(
               x217 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -1983,7 +1983,7 @@ fn step_32() -> Unit raise {
               ),
               @list.List[@kernel.Thm],
             ) -> @kernel.Thm raise,
-          ) raise) raise {
+          ) raise) {
             let s219 = @tactics.assume_tac(x218)
             fn(
               x220 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2046,7 +2046,7 @@ fn step_32() -> Unit raise {
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s204 = @tactics.exists_tac(x203)
           fn(
             x205 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2102,7 +2102,7 @@ fn step_32() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     @tactics.all_tac
   })
   let t198 = @simp.asm_rewrite_tac(@list.List([]))
@@ -2152,7 +2152,7 @@ fn step_32() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s187 = @tactics.mp_tac(x186)
       fn(
         x188 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2180,11 +2180,11 @@ fn step_32() -> Unit raise {
     })(
       ((x193 : @kernel.Thm) => {
         @lib.check(
-          fn(x192 : @kernel.Thm) -> Bool raise {
-            (fn(x190 : @kernel.Term) -> Bool raise {
+          fn(x192 : @kernel.Thm) -> Bool {
+            (fn(x190 : @kernel.Term) -> Bool {
               ((x189 : @kernel.Term) => @basics.is_binary("ALL", x189))(x190)
             })(
-              (fn(x191 : @kernel.Thm) -> @kernel.Term raise {
+              (fn(x191 : @kernel.Thm) -> @kernel.Term {
                 @kernel.concl(x191)
               })(x192),
             )
@@ -2352,7 +2352,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s251 = @tactics.mp_tac(x250)
         fn(
           x252 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2402,7 +2402,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s244 = @tactics.mp_tac(x243)
         fn(
           x245 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2448,7 +2448,7 @@ fn step_34() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s247 = @tactics.assume_tac(x246)
         fn(
           x248 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2740,7 +2740,7 @@ fn step_38() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s277 = @tactics.mp_tac(x276)
       fn(
         x278 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -2843,7 +2843,7 @@ fn step_38() -> Unit raise {
         let t300 = @simp.gen_rewrite_conv(
           fn(
             x297 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             let s298 = @equal.depth_conv(x297)
             fn(x299 : @kernel.Term) -> @kernel.Thm raise { s298(x299) }
           },
@@ -2887,7 +2887,7 @@ fn step_38() -> Unit raise {
         let t305 = @simp.gen_rewrite_conv(
           fn(
             x302 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             let s303 = @equal.depth_conv(x302)
             fn(x304 : @kernel.Term) -> @kernel.Thm raise { s303(x304) }
           },
@@ -2919,7 +2919,7 @@ fn step_38() -> Unit raise {
   let basecnv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
       x308 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x308
     },
     @list.List([pth]),
@@ -2927,7 +2927,7 @@ fn step_38() -> Unit raise {
   let pushcnv : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
       x309 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x309
     },
     @list.List([@theorems.swap_exists_thm()]),
@@ -3002,7 +3002,7 @@ fn step_38() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s328 = @tactics.mp_tac(x327)
       fn(
         x329 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3071,7 +3071,7 @@ fn step_38() -> Unit raise {
         ),
         @list.List[@kernel.Thm],
       ) -> @kernel.Thm raise,
-    ) raise) raise {
+    ) raise) {
       let s322 = @tactics.mp_tac(x321)
       fn(
         x323 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3141,7 +3141,7 @@ fn step_38() -> Unit raise {
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise {
+      ) raise) {
         let s316 = @tactics.mp_tac(x315)
         fn(
           x317 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3201,7 +3201,7 @@ fn step_38() -> Unit raise {
   )
   let hack_proforma : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
     x339 : Int64,
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let n = x339
     fn(x340 : @kernel.Thm) -> @kernel.Thm raise {
       let th = x340
@@ -3210,7 +3210,7 @@ fn step_38() -> Unit raise {
       } else {
         let mkname : (Int64) -> String raise = fn(
           x341 : Int64,
-        ) -> String raise {
+        ) -> String {
           let i = x341
           "_P" + Int64::to_string(i)
         }
@@ -3225,7 +3225,7 @@ fn step_38() -> Unit raise {
           },
           @lib.map(
             fn(x345 : Int64) -> @kernel.HolType raise {
-              (fn(x344 : String) -> @kernel.HolType raise {
+              (fn(x344 : String) -> @kernel.HolType {
                 @kernel.mk_vartype(x344)
               })(mkname(x345))
             },
@@ -3265,7 +3265,7 @@ fn step_38() -> Unit raise {
   }
   let eack_proforma : (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(
     x349 : Int64,
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let n_1 = x349
     fn(x350 : @kernel.Thm) -> @kernel.Thm raise {
       let th_1 = x350
@@ -3274,7 +3274,7 @@ fn step_38() -> Unit raise {
       } else {
         let mkname_1 : (Int64) -> String raise = fn(
           x351 : Int64,
-        ) -> String raise {
+        ) -> String {
           let i_2 = x351
           "_Q" + Int64::to_string(i_2)
         }
@@ -3289,7 +3289,7 @@ fn step_38() -> Unit raise {
           },
           @lib.map(
             fn(x355 : Int64) -> @kernel.HolType raise {
-              (fn(x354 : String) -> @kernel.HolType raise {
+              (fn(x354 : String) -> @kernel.HolType {
                 @kernel.mk_vartype(x354)
               })(mkname_1(x355))
             },
@@ -3373,7 +3373,7 @@ fn step_38() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let th_2 = x359
     fn(
       x360 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -3407,9 +3407,9 @@ fn step_38() -> Unit raise {
   }
   let is_pattern : (String) -> ((Int64) -> ((@kernel.Term) -> Bool raise) raise) raise = fn(
     x361 : String,
-  ) -> ((Int64) -> ((@kernel.Term) -> Bool raise) raise) raise {
+  ) -> ((Int64) -> ((@kernel.Term) -> Bool raise) raise) {
     let p = x361
-    fn(x362 : Int64) -> ((@kernel.Term) -> Bool raise) raise {
+    fn(x362 : Int64) -> ((@kernel.Term) -> Bool raise) {
       let n_3 = x362
       fn(x363 : @kernel.Term) -> Bool raise {
         let tm_6 = x363
@@ -3701,7 +3701,7 @@ fn step_38() -> Unit raise {
             2,
             fn(
               x382 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               let s383 = @equal.rand_conv(x382)
               fn(x384 : @kernel.Term) -> @kernel.Thm raise { s383(x384) }
             },
@@ -3717,7 +3717,7 @@ fn step_38() -> Unit raise {
   let rewr1 : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
     fn(
       x385 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x385
     },
     @list.List([@equal.gsym(@pair.forall_pair_thm())]),
@@ -3725,14 +3725,14 @@ fn step_38() -> Unit raise {
   let rewr2 : (@kernel.Term) -> @kernel.Thm raise = @simp.gen_rewrite_conv(
     fn(
       x386 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       x386
     },
     @list.List([@class.fun_eq_thm()]),
   )
   let lambda_pair_conv : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise = fn(
     x387 : @list.List[@kernel.Term],
-  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let parms = x387
     fn(x388 : @kernel.Term) -> @kernel.Thm raise {
       let tm_9 = x388
@@ -3766,7 +3766,7 @@ fn step_38() -> Unit raise {
   let rule : (@kernel.Thm) -> @kernel.Thm raise = @simp.gen_rewrite_rule(
     fn(
       x394 : (@kernel.Term) -> @kernel.Thm raise,
-    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s395 = @equal.rand_conv(x394)
       fn(x396 : @kernel.Term) -> @kernel.Thm raise { s395(x396) }
     },
@@ -3774,7 +3774,7 @@ fn step_38() -> Unit raise {
   )
   let forall_pair_conv : (@kernel.Term) -> ((@list.List[@kernel.Term]) -> @kernel.Thm raise) raise = fn(
     x400 : @kernel.Term,
-  ) -> ((@list.List[@kernel.Term]) -> @kernel.Thm raise) raise {
+  ) -> ((@list.List[@kernel.Term]) -> @kernel.Thm raise) {
     let parm_1 = x400
     fn(x401 : @list.List[@kernel.Term]) -> @kernel.Thm raise {
       let parms_1 = x401
@@ -3816,15 +3816,15 @@ fn step_38() -> Unit raise {
           x414 : (@list.List[@kernel.Term], @kernel.Term),
         ) -> ((Int64) -> Int64 raise) raise {
           (fn(x412 : @kernel.Term) -> ((Int64) -> Int64 raise) raise {
-            (fn(x411 : @kernel.Term) -> ((Int64) -> Int64 raise) raise {
+            (fn(x411 : @kernel.Term) -> ((Int64) -> Int64 raise) {
               (fn(
                 x409 : (@kernel.Term, @list.List[@kernel.Term]),
-              ) -> ((Int64) -> Int64 raise) raise {
+              ) -> ((Int64) -> Int64 raise) {
                 (fn(
                   x407 : @list.List[@kernel.Term],
-                ) -> ((Int64) -> Int64 raise) raise {
-                  (fn(x404 : Int64) -> ((Int64) -> Int64 raise) raise {
-                    fn(x405 : Int64) -> Int64 raise {
+                ) -> ((Int64) -> Int64 raise) {
+                  (fn(x404 : Int64) -> ((Int64) -> Int64 raise) {
+                    fn(x405 : Int64) -> Int64 {
                       if x404 >= x405 {
                         x404
                       } else {
@@ -3832,21 +3832,21 @@ fn step_38() -> Unit raise {
                       }
                     }
                   })(
-                    (fn(x406 : @list.List[@kernel.Term]) -> Int64 raise {
+                    (fn(x406 : @list.List[@kernel.Term]) -> Int64 {
                       Int::to_int64(@lib.length(x406))
                     })(x407),
                   )
                 })(
                   (fn(
                     x408 : (@kernel.Term, @list.List[@kernel.Term]),
-                  ) -> @list.List[@kernel.Term] raise {
+                  ) -> @list.List[@kernel.Term] {
                     x408.1
                   })(x409),
                 )
               })(
                 (fn(
                   x410 : @kernel.Term,
-                ) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+                ) -> (@kernel.Term, @list.List[@kernel.Term]) {
                   @basics.strip_comb(x410)
                 })(x411),
               )
@@ -3854,14 +3854,14 @@ fn step_38() -> Unit raise {
           })(
             (fn(
               x413 : (@list.List[@kernel.Term], @kernel.Term),
-            ) -> @kernel.Term raise {
+            ) -> @kernel.Term {
               x413.1
             })(x414),
           )
         })(
           (fn(
             x415 : @kernel.Term,
-          ) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+          ) -> (@list.List[@kernel.Term], @kernel.Term) {
             @basics.strip_forall(x415)
           })(x416),
         )(x417)
@@ -3889,7 +3889,7 @@ fn step_38() -> Unit raise {
       let t421 = @kernel.mk_var(@kernel.dest_var(f_3).0, t420)
       let f_p = @kernel.variant(@kernel.frees(tm_11), t421)
       let gvs = @lib.map(
-        fn(x422 : @kernel.HolType) -> @kernel.Term raise {
+        fn(x422 : @kernel.HolType) -> @kernel.Term {
           @basics.genvar(x422)
         },
         domtys,
@@ -3913,7 +3913,7 @@ fn step_38() -> Unit raise {
       let th2_3 = @simp.gen_rewrite_conv(
         fn(
           x425 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           let s426 = @equal.top_depth_conv(x425)
           fn(x427 : @kernel.Term) -> @kernel.Thm raise { s426(x427) }
         },
@@ -3930,22 +3930,22 @@ fn step_38() -> Unit raise {
   ) -> @kernel.Thm raise {
     let def_1 = x429
     @drule.part_match(
-      fn(x430 : @kernel.Term) -> @kernel.Term raise { x430 },
+      fn(x430 : @kernel.Term) -> @kernel.Term { x430 },
       @theorems.exists_refl(),
     )(def_1) catch {
       Failure(_) => {
         let (f_4, bod_3) = @basics.dest_exists(def_1)
         let cjs = @basics.conjuncts(bod_3)
         let eqs = @lib.map(
-          fn(x433 : @kernel.Term) -> @kernel.Term raise {
+          fn(x433 : @kernel.Term) -> @kernel.Term {
             (fn(
               x431 : (@list.List[@kernel.Term], @kernel.Term),
-            ) -> @kernel.Term raise {
+            ) -> @kernel.Term {
               x431.1
             })(
               (fn(
                 x432 : @kernel.Term,
-              ) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+              ) -> (@list.List[@kernel.Term], @kernel.Term) {
                 @basics.strip_forall(x432)
               })(x433),
             )
@@ -3954,15 +3954,15 @@ fn step_38() -> Unit raise {
         )
         let (lefts, rights) = @lib.unzip(@lib.map(@kernel.dest_eq, eqs))
         let arglists = @lib.map(
-          fn(x436 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+          fn(x436 : @kernel.Term) -> @list.List[@kernel.Term] {
             (fn(
               x434 : (@kernel.Term, @list.List[@kernel.Term]),
-            ) -> @list.List[@kernel.Term] raise {
+            ) -> @list.List[@kernel.Term] {
               x434.1
             })(
               (fn(
                 x435 : @kernel.Term,
-              ) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+              ) -> (@kernel.Term, @list.List[@kernel.Term]) {
                 @basics.strip_comb(x435)
               })(x436),
             )
@@ -4015,33 +4015,33 @@ fn step_38() -> Unit raise {
         let pth_1 = @bool.ispec(clauses, recursion_superadmissible())
         let fiddle_conv : ((@kernel.Term) -> @kernel.Thm raise) -> ((
           @kernel.Term,
-        ) -> @kernel.Thm raise) raise = fn(
+        ) -> @kernel.Thm raise) = fn(
           x478 : (@kernel.Term) -> @kernel.Thm raise,
-        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
           (fn(
             x474 : (@kernel.Term) -> @kernel.Thm raise,
-          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
             (fn(
               x470 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               (fn(
                 x466 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 (fn(
                   x463 : (@kernel.Term) -> @kernel.Thm raise,
-                ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                   (fn(
                     x459 : (@kernel.Term) -> @kernel.Thm raise,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                     (fn(
                       x455 : (@kernel.Term) -> @kernel.Thm raise,
-                    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                       (fn(
                         x451 : (@kernel.Term) -> @kernel.Thm raise,
-                      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                         (fn(
                           x445 : (@kernel.Term) -> @kernel.Thm raise,
-                        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                           let s446 = @equal.land_conv(x445)
                           fn(x447 : @kernel.Term) -> @kernel.Thm raise {
                             s446(x447)
@@ -4049,7 +4049,7 @@ fn step_38() -> Unit raise {
                         })(
                           (fn(
                             x448 : (@kernel.Term) -> @kernel.Thm raise,
-                          ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                          ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                             let s449 = @equal.land_conv(x448)
                             fn(x450 : @kernel.Term) -> @kernel.Thm raise {
                               s449(x450)
@@ -4059,7 +4059,7 @@ fn step_38() -> Unit raise {
                       })(
                         (fn(
                           x452 : (@kernel.Term) -> @kernel.Thm raise,
-                        ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                        ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                           let s453 = @equal.binder_conv(x452)
                           fn(x454 : @kernel.Term) -> @kernel.Thm raise {
                             s453(x454)
@@ -4069,7 +4069,7 @@ fn step_38() -> Unit raise {
                     })(
                       (fn(
                         x456 : (@kernel.Term) -> @kernel.Thm raise,
-                      ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                      ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                         let s457 = @equal.rand_conv(x456)
                         fn(x458 : @kernel.Term) -> @kernel.Thm raise {
                           s457(x458)
@@ -4079,7 +4079,7 @@ fn step_38() -> Unit raise {
                   })(
                     (fn(
                       x460 : (@kernel.Term) -> @kernel.Thm raise,
-                    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                       let s461 = @equal.land_conv(x460)
                       fn(x462 : @kernel.Term) -> @kernel.Thm raise {
                         s461(x462)
@@ -4089,7 +4089,7 @@ fn step_38() -> Unit raise {
                 })(
                   (fn(
                     x464 : (@kernel.Term) -> @kernel.Thm raise,
-                  ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                  ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                     fn(x465 : @kernel.Term) -> @kernel.Thm raise {
                       @pair.gabs_conv(x464, x465)
                     }
@@ -4098,7 +4098,7 @@ fn step_38() -> Unit raise {
               })(
                 (fn(
                   x467 : (@kernel.Term) -> @kernel.Thm raise,
-                ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                   let s468 = @equal.rator_conv(x467)
                   fn(x469 : @kernel.Term) -> @kernel.Thm raise { s468(x469) }
                 })(x470),
@@ -4106,7 +4106,7 @@ fn step_38() -> Unit raise {
             })(
               (fn(
                 x471 : (@kernel.Term) -> @kernel.Thm raise,
-              ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+              ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                 let s472 = @equal.land_conv(x471)
                 fn(x473 : @kernel.Term) -> @kernel.Thm raise { s472(x473) }
               })(x474),
@@ -4114,7 +4114,7 @@ fn step_38() -> Unit raise {
           })(
             (fn(
               x475 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               let s476 = @equal.abs_conv(x475)
               fn(x477 : @kernel.Term) -> @kernel.Thm raise { s476(x477) }
             })(x478),
@@ -4150,7 +4150,7 @@ fn step_38() -> Unit raise {
             2,
             fn(
               x481 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               let s482 = @equal.rand_conv(x481)
               fn(x483 : @kernel.Term) -> @kernel.Thm raise { s482(x483) }
             },
@@ -4175,7 +4175,7 @@ fn step_38() -> Unit raise {
               @bool.gen,
               avs_1,
               @drule.part_match(
-                fn(x491 : @kernel.Term) -> @kernel.Term raise { x491 },
+                fn(x491 : @kernel.Term) -> @kernel.Term { x491 },
                 th_7,
               )(tbod),
             )
@@ -4191,7 +4191,7 @@ fn step_38() -> Unit raise {
             2,
             fn(
               x494 : (@kernel.Term) -> @kernel.Thm raise,
-            ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+            ) -> ((@kernel.Term) -> @kernel.Thm raise) {
               fn(x495 : @kernel.Term) -> @kernel.Thm raise {
                 @pair.gabs_conv(x494, x495)
               }
@@ -4254,15 +4254,15 @@ fn step_38() -> Unit raise {
       let (_, bod_4) = @basics.dest_exists(def_2)
       let cjs_1 = @basics.conjuncts(bod_4)
       let eqs_1 = @lib.map(
-        fn(x503 : @kernel.Term) -> @kernel.Term raise {
+        fn(x503 : @kernel.Term) -> @kernel.Term {
           (fn(
             x501 : (@list.List[@kernel.Term], @kernel.Term),
-          ) -> @kernel.Term raise {
+          ) -> @kernel.Term {
             x501.1
           })(
             (fn(
               x502 : @kernel.Term,
-            ) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+            ) -> (@list.List[@kernel.Term], @kernel.Term) {
               @basics.strip_forall(x502)
             })(x503),
           )
@@ -4271,15 +4271,15 @@ fn step_38() -> Unit raise {
       )
       let (lefts_1, _) = @lib.unzip(@lib.map(@kernel.dest_eq, eqs_1))
       let arglists_1 = @lib.map(
-        fn(x506 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+        fn(x506 : @kernel.Term) -> @list.List[@kernel.Term] {
           (fn(
             x504 : (@kernel.Term, @list.List[@kernel.Term]),
-          ) -> @list.List[@kernel.Term] raise {
+          ) -> @list.List[@kernel.Term] {
             x504.1
           })(
             (fn(
               x505 : @kernel.Term,
-            ) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+            ) -> (@kernel.Term, @list.List[@kernel.Term]) {
               @basics.strip_comb(x505)
             })(x506),
           )
@@ -4293,7 +4293,7 @@ fn step_38() -> Unit raise {
         @list.List([@basics.genvar(@kernel.aty)])
       }
       let wfasm_1 = @lib.find(
-        fn(x507 : @kernel.Term) -> Bool raise { @basics.is_exists(x507) },
+        fn(x507 : @kernel.Term) -> Bool { @basics.is_exists(x507) },
         @kernel.hyp(th1_5),
       )
       let (ord, bod_5) = @basics.dest_exists(wfasm_1)
@@ -4363,7 +4363,7 @@ fn step_38() -> Unit raise {
                 ),
                 @list.List[@kernel.Thm],
               ) -> @kernel.Thm raise,
-            ) raise) raise {
+            ) raise) {
               let v_5 = x517
               @tactics.spec_tac(v_5, v_5)
             },
@@ -4401,7 +4401,7 @@ fn step_38() -> Unit raise {
                   @simp.gen_rewrite_tac(
                     fn(
                       x513 : (@kernel.Term) -> @kernel.Thm raise,
-                    ) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+                    ) -> ((@kernel.Term) -> @kernel.Thm raise) {
                       x513
                     },
                     @list.List([@pair.forall_pair_thm()]),
@@ -4495,7 +4495,7 @@ fn step_38() -> Unit raise {
                 ),
                 @list.List[@kernel.Thm],
               ) -> @kernel.Thm raise,
-            ) raise) raise {
+            ) raise) {
               let (_, w_3) = x523
               @tactics.map_every(
                 fn(
@@ -4518,7 +4518,7 @@ fn step_38() -> Unit raise {
                     ),
                     @list.List[@kernel.Thm],
                   ) -> @kernel.Thm raise,
-                ) raise) raise {
+                ) raise) {
                   let t_6 = x525
                   @tactics.spec_tac(t_6, t_6)
                 },
@@ -4617,7 +4617,7 @@ fn step_38() -> Unit raise {
     let (_, cbod) = @basics.dest_exists(bod_6)
     let process_clause : (Int64) -> ((@kernel.Term) -> @kernel.Term raise) raise = fn(
       x533 : Int64,
-    ) -> ((@kernel.Term) -> @kernel.Term raise) raise {
+    ) -> ((@kernel.Term) -> @kernel.Term raise) {
       let k = x533
       fn(x534 : @kernel.Term) -> @kernel.Term raise {
         let t_7 = x534
@@ -4626,7 +4626,7 @@ fn step_38() -> Unit raise {
         let (fn_, cargs) = @kernel.dest_comb(l_1)
         let (_, args_3) = @basics.strip_comb(cargs)
         let bargs = @lib.filter(
-          fn(x535 : @kernel.Term) -> Bool raise {
+          fn(x535 : @kernel.Term) -> Bool {
             let t_8 = x535
             @kernel.type_of(t_8) == ty_2
           },
@@ -4740,7 +4740,7 @@ fn step_38() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let tac = x544
     fn(
       x545 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -4887,7 +4887,7 @@ fn step_38() -> Unit raise {
       ),
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
-  ) raise) raise {
+  ) raise) {
     let tac_1 = x551
     fn(
       x552 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -5265,7 +5265,7 @@ fn step_38() -> Unit raise {
     let th_12 = pure_prove_recursive_function_exists(etm_1)
     try {
       let wtm = @lib.find(
-        fn(x590 : @kernel.Term) -> Bool raise { @basics.is_exists(x590) },
+        fn(x590 : @kernel.Term) -> Bool { @basics.is_exists(x590) },
         @kernel.hyp(th_12),
       )
       let wth = @tactics.prove(
@@ -5315,7 +5315,7 @@ fn[TA] depair_l(
 
 ///|
 /// define
-fn step_39() -> Unit raise {
+fn step_39() -> Unit {
   let close_definition_clauses : (@kernel.Term) -> (@kernel.Term, @kernel.Thm) raise = fn(
     x591 : @kernel.Term,
   ) -> (@kernel.Term, @kernel.Thm) raise {
@@ -5334,14 +5334,14 @@ fn step_39() -> Unit raise {
           })(
             (fn(
               x594 : (@list.List[@kernel.Term], @kernel.Term),
-            ) -> @kernel.Term raise {
+            ) -> @kernel.Term {
               x594.1
             })(x595),
           )
         })(
           (fn(
             x596 : @kernel.Term,
-          ) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+          ) -> (@list.List[@kernel.Term], @kernel.Term) {
             @basics.strip_forall(x596)
           })(x597),
         )
@@ -5373,7 +5373,7 @@ fn step_39() -> Unit raise {
         let ajs = @lib.map(
           fn(x600 : @kernel.Thm) -> @kernel.Term raise {
             @lib.hd(
-              (fn(x599 : @kernel.Thm) -> @list.List[@kernel.Term] raise {
+              (fn(x599 : @kernel.Thm) -> @list.List[@kernel.Term] {
                 @kernel.hyp(x599)
               })(x600),
             )
@@ -5410,14 +5410,14 @@ fn step_39() -> Unit raise {
           })(
             (fn(
               x605 : (@list.List[@kernel.Term], @kernel.Term),
-            ) -> @kernel.Term raise {
+            ) -> @kernel.Term {
               x605.1
             })(x606),
           )
         })(
           (fn(
             x607 : @kernel.Term,
-          ) -> (@list.List[@kernel.Term], @kernel.Term) raise {
+          ) -> (@list.List[@kernel.Term], @kernel.Term) {
             @basics.strip_forall(x607)
           })(x608),
         )
@@ -5430,7 +5430,7 @@ fn step_39() -> Unit raise {
     } else {
       let fname = @printer.name_of(f_1)
       let f_occurs = @basics.find_terms(
-        fn(x609 : @kernel.Term) -> Bool raise {
+        fn(x609 : @kernel.Term) -> Bool {
           let t_p = x609
           @kernel.is_const(t_p) && @printer.name_of(t_p) == fname && t_p != f_1
         },
@@ -5461,7 +5461,7 @@ fn step_39() -> Unit raise {
           (
             th_1,
             @drule.part_match(
-              fn(x614 : @kernel.Term) -> @kernel.Term raise { x614 },
+              fn(x614 : @kernel.Term) -> @kernel.Term { x614 },
               th_1,
             )(tm_p_1),
           )
@@ -5471,7 +5471,7 @@ fn step_39() -> Unit raise {
       let t616 = @kernel.concl(th_2)
       if @lib.can(
           @drule.part_match(
-            fn(x615 : @kernel.Term) -> @kernel.Term raise { x615 },
+            fn(x615 : @kernel.Term) -> @kernel.Term { x615 },
             th_p,
           ),
           t616,

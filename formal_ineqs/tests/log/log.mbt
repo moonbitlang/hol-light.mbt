@@ -2,7 +2,7 @@
 
 ///|
 /// `get_dir`
-pub fn get_dir(x1 : String) -> String raise {
+pub fn get_dir(x1 : String) -> String {
   let dir_name = x1
   let _ = if @lib.sys_file_exists(dir_name) {
     ()
@@ -59,7 +59,7 @@ pub fn log_fmt(x : String) -> @pp.Formatter? raise {
 
 ///|
 /// open_log, close_log, close_all_logs, append_to_log, log_fmt
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   let logs = Ref::{ val: @list.List([]) }
   let log_for_name : (String) -> (@lib.OutChannel, @pp.Formatter)? raise = fn(x2 : String) -> (@lib.OutChannel, @pp.Formatter)? raise {
     let name = x2
@@ -70,9 +70,9 @@ fn step_1() -> Unit raise {
       e => raise e
     }
   }
-  let add_log : (String) -> (((@lib.OutChannel, @pp.Formatter)) -> Unit raise) raise = fn(x3 : String) -> (((@lib.OutChannel, @pp.Formatter)) -> Unit raise) raise {
+  let add_log : (String) -> (((@lib.OutChannel, @pp.Formatter)) -> Unit raise) raise = fn(x3 : String) -> (((@lib.OutChannel, @pp.Formatter)) -> Unit raise) {
     let name_1 = x3
-    fn(x4 : (@lib.OutChannel, @pp.Formatter)) -> Unit raise {
+    fn(x4 : (@lib.OutChannel, @pp.Formatter)) -> Unit {
       let (c, fmt) = x4
       {
         logs.val = (logs.val).prepend((name_1, (c, fmt)))
@@ -80,10 +80,10 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let delete_log : (String) -> Unit raise = fn(x5 : String) -> Unit raise {
+  let delete_log : (String) -> Unit raise = fn(x5 : String) -> Unit {
     let name_2 = x5
     {
-      logs.val = @lib.filter(fn(x6 : (String, (@lib.OutChannel, @pp.Formatter))) -> Bool raise {
+      logs.val = @lib.filter(fn(x6 : (String, (@lib.OutChannel, @pp.Formatter))) -> Bool {
         let (n, _) = x6
         (n != name_2)
       }, logs.val)
@@ -102,7 +102,7 @@ fn step_1() -> Unit raise {
   }
   let close_all_logs : (Unit) -> Unit raise = fn(x8 : Unit) -> Unit raise {
     let _ = x8
-    let names = @lib.map(fn(x9 : (String, (@lib.OutChannel, @pp.Formatter))) -> String raise {
+    let names = @lib.map(fn(x9 : (String, (@lib.OutChannel, @pp.Formatter))) -> String {
       x9.0
     }, logs.val)
     let _ = @lib.map(close_log, names)
@@ -121,7 +121,7 @@ fn step_1() -> Unit raise {
       }
     }
   }
-  let append_to_log : (String) -> ((String) -> Unit raise) raise = fn(x11 : String) -> ((String) -> Unit raise) raise {
+  let append_to_log : (String) -> ((String) -> Unit raise) raise = fn(x11 : String) -> ((String) -> Unit raise) {
     let name_5 = x11
     fn(x12 : String) -> Unit raise {
       let str = x12
@@ -152,6 +152,6 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
 }

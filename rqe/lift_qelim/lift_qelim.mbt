@@ -2,7 +2,7 @@
 
 ///|
 /// ACI_CONJ
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   fn build(x1 : @list.List[@kernel.Thm], x2 : @kernel.Term) -> @kernel.Thm raise {
     let ths = x1
     let tm = x2
@@ -11,13 +11,13 @@ fn step_1() -> Unit raise {
       let t3 = build(ths, r)
       @bool.conj(build(ths, l), t3)
     } else {
-      @lib.find(fn(x4 : @kernel.Thm) -> Bool raise {
+      @lib.find(fn(x4 : @kernel.Thm) -> Bool {
         let th = x4
         (@kernel.concl(th) == tm)
       }, ths)
     }
   }
-  aci_conj_c.set(fn(x5 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  aci_conj_c.set(fn(x5 : @kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let p = x5
     fn(x6 : @kernel.Term) -> @kernel.Thm raise {
       let p_p = x6
@@ -54,7 +54,7 @@ fn step_2() -> Unit raise {
   let t15 = @class.taut(@term_syntax.parse_term("!((p : Bool) || (q : Bool)) == (!p && !q)"))
   let t16 = @class.taut(@term_syntax.parse_term("!((p : Bool) && (q : Bool)) == (!p || !q)"))
   let tauts = @list.List([@class.taut(@term_syntax.parse_term("!!(p : Bool) == p")), t16, t15, t14, t13, @class.not_forall_thm(), @class.not_exists_thm(), @theorems.exists_unique_thm(), not_exists_unique_thm, t12, t11, t10])
-  qe_simplify_conv_c.set(@simp.gen_rewrite_conv(fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  qe_simplify_conv_c.set(@simp.gen_rewrite_conv(fn(x17 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s18 = @equal.top_sweep_conv(x17)
     fn(x19 : @kernel.Term) -> @kernel.Thm raise {
       s18(x19)
@@ -209,7 +209,7 @@ pub fn f_tm() -> @kernel.Term {
 
 ///|
 /// `LIFT_QELIM_CONV`
-pub fn lift_qelim_conv(x21 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x22 : (@kernel.Term) -> @kernel.Thm raise, x23 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+pub fn lift_qelim_conv(x21 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, x22 : (@kernel.Term) -> @kernel.Thm raise, x23 : (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
   let afn_conv = x21
   let nfn_conv = x22
   let qfn_conv = x23
@@ -282,10 +282,10 @@ fn qelim_l(_ : (@kernel.Term) -> @kernel.Thm raise, _ : (@list.List[@kernel.Term
   let vars_1 = x31
   let p_3 = x32
   let cjs = @basics.conjuncts(p_3)
-  let (ycjs, ncjs) = @lib.partition(fn(x36 : @kernel.Term) -> Bool raise {
-    (fn(x34 : @list.List[@kernel.Term]) -> Bool raise {
+  let (ycjs, ncjs) = @lib.partition(fn(x36 : @kernel.Term) -> Bool {
+    (fn(x34 : @list.List[@kernel.Term]) -> Bool {
       ((x33 : @list.List[@kernel.Term]) => @lib.mem(x_2, x33))(x34)
-    })((fn(x35 : @kernel.Term) -> @list.List[@kernel.Term] raise {
+    })((fn(x35 : @kernel.Term) -> @list.List[@kernel.Term] {
       @kernel.frees(x35)
     })(x36))
   }, cjs)

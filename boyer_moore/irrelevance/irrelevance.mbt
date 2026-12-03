@@ -54,7 +54,7 @@ pub fn imp_elim(x : @kernel.Thm) -> @kernel.Thm raise {
 /// `partition_literals`
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] partition_literals(x3 : @list.List[(@kernel.Term, TA)]) -> @list.List[@list.List[(@kernel.Term, TA)]] raise {
   let tmnl = x3
-  @lib.map(@support.sort_on_snd, repeated_merge_l(@lib.map(fn(x14 : (@kernel.Term, TA)) -> @list.List[(@kernel.Term, TA)] raise {
+  @lib.map(@support.sort_on_snd, repeated_merge_l(@lib.map(fn(x14 : (@kernel.Term, TA)) -> @list.List[(@kernel.Term, TA)] {
     let tmn = x14
     @list.List([tmn])
   }, tmnl)))
@@ -69,14 +69,14 @@ fn[TB] merge_partitions_l(x4 : @list.List[(@kernel.Term, TB)], x5 : @list.List[@
   } else {
     match partitions {
       More(h, tail=t) => {
-        let t12 = (fn(x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+        let t12 = (fn(x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
           @kernel.freesl(x9)
-        })(((x11 : @list.List[(@kernel.Term, TB)]) => @lib.map(fn(x10 : (@kernel.Term, TB)) -> @kernel.Term raise {
+        })(((x11 : @list.List[(@kernel.Term, TB)]) => @lib.map(fn(x10 : (@kernel.Term, TB)) -> @kernel.Term {
           x10.0
         }, x11))(h))
-        if @list.List::is_empty(@lib.intersect((fn(x6 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+        if @list.List::is_empty(@lib.intersect((fn(x6 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
           @kernel.freesl(x6)
-        })(((x8 : @list.List[(@kernel.Term, TB)]) => @lib.map(fn(x7 : (@kernel.Term, TB)) -> @kernel.Term raise {
+        })(((x8 : @list.List[(@kernel.Term, TB)]) => @lib.map(fn(x7 : (@kernel.Term, TB)) -> @kernel.Term {
           x7.0
         }, x8))(partition)), t12)) {
           merge_partitions_l(partition, t).prepend(h)
@@ -113,18 +113,18 @@ fn[TB] repeated_merge_l(x13 : @list.List[@list.List[(@kernel.Term, TB)]]) -> @li
 /// `contains_recursive_fun`
 pub fn contains_recursive_fun(x15 : @list.List[@kernel.Term]) -> Bool raise {
   let tml = x15
-  let consts = @lib.flat(@lib.mapfilter((x17 : @kernel.Term) => @basics.find_terms(fn(x16 : @kernel.Term) -> Bool raise {
+  let consts = @lib.flat(@lib.mapfilter((x17 : @kernel.Term) => @basics.find_terms(fn(x16 : @kernel.Term) -> Bool {
     @kernel.is_const(x16)
   }, x17), tml))
   let names = @lib.setify(@lib.map(fn(x19 : @kernel.Term) -> String raise {
-    (fn(x18 : (String, @kernel.HolType)) -> String raise {
+    (fn(x18 : (String, @kernel.HolType)) -> String {
       x18.0
     })(@kernel.dest_const(x19))
   }, consts))
   @lib.exists(fn(x20 : String) -> Bool raise {
     let name = x20
     !(try {
-      ((fn(x21 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 raise {
+      ((fn(x21 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 {
         x21.0
       })(@environment.get_def(name)) == 0L)
     } catch {
@@ -148,9 +148,9 @@ pub fn is_singleton_rec_app(x22 : @list.List[@kernel.Term]) -> Bool raise {
         }
         let (f, args) = @basics.strip_comb(tm_p)
         let name = @kernel.dest_const(f).0
-        (!(((fn(x23 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 raise {
+        (!(((fn(x23 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 {
           x23.0
-        })(@environment.get_def(name)) == 0L)) && (@lib.forall(fn(x24 : @kernel.Term) -> Bool raise {
+        })(@environment.get_def(name)) == 0L)) && (@lib.forall(fn(x24 : @kernel.Term) -> Bool {
           @kernel.is_var(x24)
         }, args) && @support.distinct(args)))
       }
@@ -205,7 +205,7 @@ pub fn find_irrelevant_literals(x27 : @kernel.Term) -> ((@list.List[(@kernel.Ter
 ///|
 fn[TA] can_be_falsified_l(x28 : @list.List[(@kernel.Term, TA)]) -> Bool raise {
   let tmnl = x28
-  let tml = @lib.map(fn(x29 : (@kernel.Term, TA)) -> @kernel.Term raise {
+  let tml = @lib.map(fn(x29 : (@kernel.Term, TA)) -> @kernel.Term {
     x29.0
   }, tmnl)
   (!contains_recursive_fun(tml) || is_singleton_rec_app(tml))
@@ -244,14 +244,14 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] build_disj(x35 : (@list.List[(@kern
   let inth = x36
   try {
     let last_in = @lib.last(ins).1
-    let (under_outs, over_outs) = @lib.partition(fn(x42 : (@kernel.Term, TA)) -> Bool raise {
+    let (under_outs, over_outs) = @lib.partition(fn(x42 : (@kernel.Term, TA)) -> Bool {
       let (_, n) = x42
       (@lib.compare(n, last_in) > 0)
     }, outs)
     let over_ins = @lib.butlast(ins)
     let th1 = @lib.funpow(@lib.length(over_ins), disj_undisch, inth)
     let th2 = try {
-      @bool.disj1(th1, @bool.list_mk_disj(@lib.map(fn(x43 : (@kernel.Term, TA)) -> @kernel.Term raise {
+      @bool.disj1(th1, @bool.list_mk_disj(@lib.map(fn(x43 : (@kernel.Term, TA)) -> @kernel.Term {
         x43.0
       }, under_outs)))
     } catch {
@@ -313,7 +313,7 @@ pub fn irrelevance_heuristic(x45 : @kernel.Term, x46 : Bool) -> ((@list.List[(@k
     if @list.List::is_empty(outs) {
       raise Failure("irrelevance_heuristic")
     } else {
-      let tm_p = @bool.list_mk_disj(@lib.map(fn(x47 : (@kernel.Term, Int64)) -> @kernel.Term raise {
+      let tm_p = @bool.list_mk_disj(@lib.map(fn(x47 : (@kernel.Term, Int64)) -> @kernel.Term {
         x47.0
       }, ins))
       let proof : (@kernel.Thm) -> @kernel.Thm raise = (x48 : @kernel.Thm) => build_disj((outs, ins), x48)

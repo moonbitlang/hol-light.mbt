@@ -13,7 +13,7 @@ import {
 }
 
 // Values
-pub fn active(Resolution) -> Active raise
+pub fn active(Resolution) -> Active
 
 pub fn[TA] add_v12(Term, TA, @omap.T[Term, TA]) -> @omap.T[Term, TA] raise
 
@@ -23,13 +23,13 @@ pub fn add_v20(@oset.T[Formula], Formula) -> @oset.T[Formula] raise
 
 pub fn add_v26(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]], @oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
 
-pub fn addlist_v1(Rewrite) -> ((@list.List[(Int64, ((Term, Term), Thm))]) -> Rewrite raise) raise
+pub fn addlist_v1(Rewrite) -> (@list.List[(Int64, ((Term, Term), Thm))]) -> Rewrite raise
 
 pub fn addlist_v2(Units) -> ((@list.List[((Bool, (String, @list.List[Term])), Thm)]) -> Units raise) raise
 
 pub fn[TA, TB] advanceiterator_v1(Iterator[TA, TB]) -> Iterator[TA, TB]? raise
 
-pub fn[TA] all_v1((TA) -> Bool raise) -> ((Set[TA]) -> Bool raise) raise
+pub fn[TA] all_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
 
 pub fn[TA] all_v2((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
@@ -45,9 +45,9 @@ pub fn[TA] all_v8((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
 pub fn allnullary(@oset.T[(String, Int64)]) -> Bool raise
 
-pub fn[TA] app_v1((TA) -> Unit raise) -> ((Set[TA]) -> Unit raise) raise
+pub fn[TA] app_v1((TA) -> Unit raise) -> (Set[TA]) -> Unit raise
 
-pub fn[TA, TB] app_v2((TA) -> TB raise) -> ((Heap[TA]) -> Unit raise) raise
+pub fn[TA, TB] app_v2((TA) -> TB raise) -> (Heap[TA]) -> Unit raise
 
 pub fn asm_metis_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
@@ -139,7 +139,7 @@ pub fn[TA, TB] compare_v17((TB) -> ((TA) -> Int64 raise) raise, @omap.T[(String,
 
 pub fn compare_v19(@oset.T[(String, Int64)]) -> ((@oset.T[(String, Int64)]) -> Int64 raise) raise
 
-pub fn[TA] compare_v2(Set[TA]) -> ((Set[TA]) -> Int64 raise) raise
+pub fn[TA] compare_v2(Set[TA]) -> (Set[TA]) -> Int64 raise
 
 pub fn[TA, TB] compare_v22((TB) -> ((TA) -> Int64 raise) raise, @omap.T[Term, TB], @omap.T[Term, TA]) -> Int64 raise
 
@@ -169,9 +169,9 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v9(@oset.T[TA]) -> ((@oset.
 
 pub fn conjoin(@oset.T[(Bool, (String, @list.List[Term]))]) -> Formula raise
 
-pub fn convrule((Term) -> (Term, Thm) raise) -> ((Thm) -> Thm raise) raise
+pub fn convrule((Term) -> (Term, Thm) raise) -> (Thm) -> Thm raise
 
-pub fn[TA] count_v1((TA) -> Bool raise) -> ((Set[TA]) -> Int64 raise) raise
+pub fn[TA] count_v1((TA) -> Bool raise) -> (Set[TA]) -> Int64 raise
 
 pub fn[TA] count_v2((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
 
@@ -187,7 +187,7 @@ pub fn[TA] count_v7((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
 
 pub fn[TA] count_v8((TA) -> Bool raise, @oset.T[TA]) -> Int64 raise
 
-pub fn[TA] delete_v1(Set[TA]) -> ((TA) -> Set[TA] raise) raise
+pub fn[TA] delete_v1(Set[TA]) -> (TA) -> Set[TA] raise
 
 pub fn delete_v10(@oset.T[(String, @list.List[Term])], (String, @list.List[Term])) -> @oset.T[(String, @list.List[Term])] raise
 
@@ -209,17 +209,17 @@ pub fn delete_v8(@oset.T[(String, Int64)], (String, Int64)) -> @oset.T[(String, 
 
 pub fn[TA] delete_v9(@omap.T[(String, @list.List[Term]), TA], (String, @list.List[Term])) -> @omap.T[(String, @list.List[Term]), TA] raise
 
-pub fn[TA] deletenth_v1(Set[TA]) -> ((Int64) -> (TA, Set[TA]) raise) raise
+pub fn[TA] deletenth_v1(Set[TA]) -> (Int64) -> (TA, Set[TA]) raise
 
 pub fn[TA] deletepick_v1(Set[TA]) -> (TA, Set[TA]) raise
 
 pub fn[TA] deleterandom_v1(Set[TA]) -> (TA, Set[TA]) raise
 
-pub fn dest_v1(Clause1) -> ClauseInfo raise
+pub fn dest_v1(Clause1) -> ClauseInfo
 
 pub fn diff_v3(@oset.T[Term], @oset.T[Term]) -> @oset.T[Term] raise
 
-pub fn[TA] difference(Set[TA]) -> ((Set[TA]) -> Set[TA] raise) raise
+pub fn[TA] difference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] difference_v1(@oset.T[TA]) -> ((@oset.T[TA]) -> @oset.T[TA] raise) raise
 
@@ -233,7 +233,7 @@ pub fn difference_v7(@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> ((
 
 pub fn disjoin(@oset.T[(Bool, (String, @list.List[Term]))]) -> Formula raise
 
-pub fn[TA] disjoint(Set[TA]) -> ((Set[TA]) -> Bool raise) raise
+pub fn[TA] disjoint(Set[TA]) -> (Set[TA]) -> Bool raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] disjoint_v1(@oset.T[TA], @oset.T[TA]) -> Bool raise
 
@@ -263,9 +263,9 @@ pub fn[TA] empty_v19() -> @oset.T[TA]
 
 pub fn[TA] empty_v25() -> @oset.T[TA]
 
-pub fn[TA] equal_v1(Set[TA]) -> ((Set[TA]) -> Bool raise) raise
+pub fn[TA] equal_v1(Set[TA]) -> (Set[TA]) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] equal_v10((TA, TB), (TA, TB)) -> Bool raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] equal_v10((TA, TB), (TA, TB)) -> Bool
 
 pub fn[TA, TB] equal_v11((TB) -> ((TA) -> Bool raise) raise, @omap.T[(String, Int64), TB], @omap.T[(String, Int64), TA]) -> Bool raise
 
@@ -309,11 +309,11 @@ pub fn equations(Rewrite) -> @list.List[((Term, Term), Thm)] raise
 
 pub fn everyrule_v1(@list.List[(Thm) -> Thm raise], Thm) -> Thm raise
 
-pub fn[TA] exists_v1((TA) -> Bool raise) -> ((Set[TA]) -> Bool raise) raise
+pub fn[TA] exists_v1((TA) -> Bool raise) -> (Set[TA]) -> Bool raise
 
 pub fn[TA] exists_v11((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v13(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA, TB] exists_v13(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
 
 pub fn[TA] exists_v15((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
@@ -321,21 +321,21 @@ pub fn[TA, TB] exists_v16((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -
 
 pub fn[TA] exists_v17((TA) -> Bool raise, @oset.T[TA]) -> Bool raise
 
-pub fn[TA, TB] exists_v19(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA, TB] exists_v19(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
 
 pub fn[TA] exists_v21((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v23(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA, TB] exists_v23(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
 
 pub fn[TA] exists_v25((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v27(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA, TB] exists_v27(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
 
-pub fn[TA, TB] exists_v31(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA, TB] exists_v31(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
 
 pub fn[TA] exists_v33((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
-pub fn[TA, TB] exists_v5(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> Bool raise) raise
+pub fn[TA, TB] exists_v5(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> Bool raise
 
 pub fn[TA] exists_v7((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise
 
@@ -375,9 +375,9 @@ pub fn filter_map_v8((Term) -> Term? raise, @oset.T[Term]) -> @oset.T[Term] rais
 
 pub fn[TA, TB, TC] filter_map_v9((TA) -> ((TC) -> TB? raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
 
-pub fn[TA] filter_v1((TA) -> Bool raise) -> ((Set[TA]) -> Set[TA] raise) raise
+pub fn[TA] filter_v1((TA) -> Bool raise) -> (Set[TA]) -> Set[TA] raise
 
-pub fn[TA, TB] filter_v11(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB] filter_v11(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA] filter_v12((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
@@ -385,23 +385,23 @@ pub fn[TA, TB] filter_v13((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -
 
 pub fn[TA] filter_v14((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] filter_v16(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB] filter_v16(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA] filter_v17((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] filter_v19(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB] filter_v19(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA] filter_v20((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] filter_v22(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB] filter_v22(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA] filter_v23((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] filter_v25(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB] filter_v25(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA] filter_v26((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
-pub fn[TA, TB] filter_v5(((TA, TB)) -> Bool raise) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise
+pub fn[TA, TB] filter_v5(((TA, TB)) -> Bool raise) -> (@omap.T[TA, TB]) -> @omap.T[TA, TB] raise
 
 pub fn[TA] filter_v6((TA) -> Bool raise, @oset.T[TA]) -> @oset.T[TA] raise
 
@@ -595,7 +595,7 @@ pub fn find_v7((String, Int64), @oset.T[(String, Int64)]) -> (String, Int64) rai
 
 pub fn[TA] find_v9(Term, @omap.T[Term, TA]) -> TA raise
 
-pub fn[TA] findl_v1((TA) -> Bool raise) -> ((Set[TA]) -> TA? raise) raise
+pub fn[TA] findl_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
 
 pub fn[TA] findl_v2((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
 
@@ -609,7 +609,7 @@ pub fn[TA] findl_v6((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
 
 pub fn[TA] findl_v8((TA) -> Bool raise, @oset.T[TA]) -> TA? raise
 
-pub fn[TA] findr_v1((TA) -> Bool raise) -> ((Set[TA]) -> TA? raise) raise
+pub fn[TA] findr_v1((TA) -> Bool raise) -> (Set[TA]) -> TA? raise
 
 pub fn[TA, TB] firstl_v3((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
 
@@ -623,7 +623,7 @@ pub fn[TA, TB] firstl_v8((TB) -> TA? raise, @oset.T[TB]) -> TA? raise
 
 pub fn firstliterule_v1(@list.List[((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise], (Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.List[Term])), Thm) raise
 
-pub fn[TA, TB] firstr_v1((TB) -> TA? raise) -> ((Set[TB]) -> TA? raise) raise
+pub fn[TA, TB] firstr_v1((TB) -> TA? raise) -> (Set[TB]) -> TA? raise
 
 pub fn firstrule_v1(@list.List[(Thm) -> Thm raise], Thm) -> Thm raise
 
@@ -647,7 +647,7 @@ pub fn[TA, TB] foldl_v14(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> T
 
 pub fn[TA, TB] foldl_v18(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise
 
-pub fn[TA, TB] foldl_v2(((TB, TA)) -> TA raise) -> ((TA) -> ((Set[TB]) -> TA raise) raise) raise
+pub fn[TA, TB] foldl_v2(((TB, TA)) -> TA raise) -> (TA) -> ((Set[TB]) -> TA raise) raise
 
 pub fn[TA, TB] foldl_v9(((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise
 
@@ -681,9 +681,9 @@ pub fn[TA] for_all_v8((TA) -> Bool raise, @oset.T[TA]) -> Bool raise
 
 pub fn[TA, TB] for_all_v9((TB) -> ((TA) -> Bool raise) raise, @omap.T[TB, TA]) -> Bool raise
 
-pub fn freein_v2(String) -> ((Formula) -> Bool raise) raise
+pub fn freein_v2(String) -> (Formula) -> Bool raise
 
-pub fn freein_v6(String) -> ((@list.List[(Thm, Inference1)]) -> Bool raise) raise
+pub fn freein_v6(String) -> (@list.List[(Thm, Inference1)]) -> Bool raise
 
 pub fn freevars_v1(Subst) -> @oset.T[String] raise
 
@@ -759,7 +759,7 @@ pub fn[TA] get_v7(@omap.T[(Bool, (String, @list.List[Term])), TA], (Bool, (Strin
 
 pub fn[TA] get_v8(@omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA], @oset.T[(Bool, (String, @list.List[Term]))]) -> TA raise
 
-pub fn getrelationfixed(Fixed, (String, Int64)) -> ((Size) -> ((@list.List[Int64]) -> Bool? raise) raise) raise
+pub fn getrelationfixed(Fixed, (String, Int64)) -> ((Size) -> ((@list.List[Int64]) -> Bool? raise)) raise
 
 pub fn hide_types(Unit) -> Unit raise
 
@@ -781,11 +781,11 @@ pub fn[TA] insert_v6(@omap.T[(String, @list.List[Term]), TA], ((String, @list.Li
 
 pub fn[TA] insert_v7(@omap.T[Formula, TA], (Formula, TA)) -> @omap.T[Formula, TA] raise
 
-pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> ((@list.List[Int64]) -> Bool? raise) raise)) -> Fixed raise
+pub fn insertrelationfixed(Fixed, ((String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise)) -> Fixed raise
 
 pub fn inter_v3(@oset.T[Term], @oset.T[Term]) -> @oset.T[Term] raise
 
-pub fn[TA, TB, TC, TD] intersect((((TA, TD), (TA, TC))) -> TB? raise, Map[TA, TD]) -> ((Map[TA, TC]) -> Map[TA, TB] raise) raise
+pub fn[TA, TB, TC, TD] intersect((((TA, TD), (TA, TC))) -> TB? raise, Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash] intersect_v2(@oset.T[TA]) -> ((@oset.T[TA]) -> @oset.T[TA] raise) raise
 
@@ -815,17 +815,17 @@ pub fn intersectlist_v5(@list.List[@oset.T[Formula]]) -> @oset.T[Formula] raise
 
 pub fn intersectlist_v7(@list.List[@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]]) -> @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]] raise
 
-pub fn[TA, TB] is_empty_v7(@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] is_empty_v7(@omap.T[TA, TB]) -> Bool
 
-pub fn[TA] is_empty_v8(@oset.T[TA]) -> Bool raise
+pub fn[TA] is_empty_v8(@oset.T[TA]) -> Bool
 
 pub fn isapp(Term) -> Bool raise
 
 pub fn isatom(Formula) -> Bool raise
 
-pub fn isbinop(String) -> ((Term) -> Bool raise) raise
+pub fn isbinop(String) -> (Term) -> Bool raise
 
-pub fn isbinop_v2(String) -> (((Bool, (String, @list.List[Term]))) -> Bool raise) raise
+pub fn isbinop_v2(String) -> ((Bool, (String, @list.List[Term]))) -> Bool raise
 
 pub fn isboolean(Formula) -> Bool raise
 
@@ -837,7 +837,7 @@ pub fn iseq_v2((Bool, (String, @list.List[Term]))) -> Bool raise
 
 pub fn isexists(Formula) -> Bool raise
 
-pub fn isfalse(Formula) -> Bool raise
+pub fn isfalse(Formula) -> Bool
 
 pub fn isfn(Term) -> Bool raise
 
@@ -863,7 +863,7 @@ pub fn[TA] issubsumed(Subsume[TA], @oset.T[(Bool, (String, @list.List[Term]))]) 
 
 pub fn istautology_v1(Clause1) -> Bool raise
 
-pub fn istrue(Formula) -> Bool raise
+pub fn istrue(Formula) -> Bool
 
 pub fn isunit(Thm) -> Bool raise
 
@@ -909,7 +909,7 @@ pub fn lhs_v2(Bool, (String, @list.List[Term])) -> Term raise
 
 pub fn list_mk_disjp(@list.List[@preterm.Preterm]) -> @preterm.Preterm raise
 
-pub fn listmkapp(Term, @list.List[Term]) -> Term raise
+pub fn listmkapp(Term, @list.List[Term]) -> Term
 
 pub fn listmkequiv(@list.List[Formula]) -> Formula raise
 
@@ -917,7 +917,7 @@ pub fn listmkexists((@list.List[String], Formula)) -> Formula raise
 
 pub fn loop_(Resolution) -> Decision raise
 
-pub fn[TA, TB] map_v1((TA) -> TB raise) -> ((Set[TA]) -> Map[TA, TB] raise) raise
+pub fn[TA, TB] map_v1((TA) -> TB raise) -> (Set[TA]) -> Map[TA, TB] raise
 
 pub fn map_v10((Term) -> Term raise, @oset.T[Term]) -> @oset.T[Term] raise
 
@@ -955,7 +955,7 @@ pub fn[TA, TB, TC] mapi_v7((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) ->
 
 pub fn[TA, TB, TC] mapi_v8((TA) -> ((TC) -> TB raise) raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
 
-pub fn[TA, TB] mappartial_v1((TA) -> TB? raise) -> ((Set[TA]) -> Map[TA, TB] raise) raise
+pub fn[TA, TB] mappartial_v1((TA) -> TB? raise) -> (Set[TA]) -> Map[TA, TB] raise
 
 pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] mappartial_v2(((TA, TC)) -> TB? raise, @omap.T[TA, TC]) -> @omap.T[TA, TB] raise
 
@@ -971,7 +971,7 @@ pub fn[TA, TB] mappartial_v8((((Bool, (String, @list.List[Term])), TB)) -> TA? r
 
 pub fn[TA, TB] mappartial_v9(((@oset.T[(Bool, (String, @list.List[Term]))], TB)) -> TA? raise, @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TB]) -> @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA] raise
 
-pub fn[TA] matched_v2(LiteralNet[TA]) -> (((Bool, (String, @list.List[Term]))) -> @list.List[TA] raise) raise
+pub fn[TA] matched_v2(LiteralNet[TA]) -> ((Bool, (String, @list.List[Term]))) -> @list.List[TA] raise
 
 pub fn matchqtermqterm(Qterm, Qterm) -> Bool raise
 
@@ -1055,7 +1055,7 @@ pub fn member_v5(Formula) -> ((@oset.T[Formula]) -> Bool raise) raise
 
 pub fn member_v7(@oset.T[(Bool, (String, @list.List[Term]))]) -> ((@oset.T[@oset.T[(Bool, (String, @list.List[Term]))]]) -> Bool raise) raise
 
-pub fn[TA, TB, TC, TD] merge((((TA, TD)) -> TB? raise, ((TA, TC)) -> TB? raise, (((TA, TD), (TA, TC))) -> TB? raise), Map[TA, TD]) -> ((Map[TA, TC]) -> Map[TA, TB] raise) raise
+pub fn[TA, TB, TC, TD] merge((((TA, TD)) -> TB? raise, ((TA, TC)) -> TB? raise, (((TA, TD), (TA, TC))) -> TB? raise), Map[TA, TD]) -> (Map[TA, TC]) -> Map[TA, TB] raise
 
 pub fn[TA, TB, TC] merge_v6((Term) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise, @omap.T[Term, TC], @omap.T[Term, TB]) -> @omap.T[Term, TA] raise
 
@@ -1137,13 +1137,13 @@ pub fn mk_disjp(@preterm.Preterm, @preterm.Preterm) -> @preterm.Preterm raise
 
 pub fn mk_negp(@preterm.Preterm) -> @preterm.Preterm raise
 
-pub fn mkbinop(String, (Term, Term)) -> Term raise
+pub fn mkbinop(String, (Term, Term)) -> Term
 
-pub fn mkbinop_v2(String, (Bool, Term, Term)) -> (Bool, (String, @list.List[Term])) raise
+pub fn mkbinop_v2(String, (Bool, Term, Term)) -> (Bool, (String, @list.List[Term]))
 
-pub fn mkboolean(Bool) -> Formula raise
+pub fn mkboolean(Bool) -> Formula
 
-pub fn mkconst(String) -> Term raise
+pub fn mkconst(String) -> Term
 
 pub fn mkirrefl(Term) -> (Bool, (String, @list.List[Term])) raise
 
@@ -1157,17 +1157,17 @@ pub fn mkrefl_v2(Term) -> (Bool, (String, @list.List[Term])) raise
 
 pub fn[TA] mkreviterator_v1(Set[TA]) -> Iterator[TA, Unit]? raise
 
-pub fn name(String, Int64) -> String raise
+pub fn name(String, Int64) -> String
 
-pub fn name_v2((Bool, (String, @list.List[Term]))) -> String raise
+pub fn name_v2((Bool, (String, @list.List[Term]))) -> String
 
-pub fn negative((Bool, (String, @list.List[Term]))) -> Bool raise
+pub fn negative((Bool, (String, @list.List[Term]))) -> Bool
 
-pub fn[TA, TB] newmap_v2(Unit) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] newmap_v2(Unit) -> @omap.T[TA, TB]
 
-pub fn[TA, TB] newmap_v5(Unit) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] newmap_v5(Unit) -> @omap.T[TA, TB]
 
-pub fn[TA, TB] newmap_v6(Unit) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] newmap_v6(Unit) -> @omap.T[TA, TB]
 
 pub fn newvars(Int64) -> @list.List[Term] raise
 
@@ -1177,29 +1177,29 @@ pub fn noliterule((Bool, (String, @list.List[Term]))) -> ((Bool, (String, @list.
 
 pub fn norule(Thm) -> Thm raise
 
-pub fn[TA] nth_v1(Set[TA]) -> ((Int64) -> TA raise) raise
+pub fn[TA] nth_v1(Set[TA]) -> (Int64) -> TA raise
 
-pub fn[TA] null_v10(@oset.T[TA]) -> Bool raise
+pub fn[TA] null_v10(@oset.T[TA]) -> Bool
 
-pub fn[TA, TB] null_v12(@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] null_v12(@omap.T[TA, TB]) -> Bool
 
-pub fn[TA] null_v13(@oset.T[TA]) -> Bool raise
+pub fn[TA] null_v13(@oset.T[TA]) -> Bool
 
-pub fn[TA, TB] null_v14(@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] null_v14(@omap.T[TA, TB]) -> Bool
 
-pub fn[TA] null_v15(@oset.T[TA]) -> Bool raise
+pub fn[TA] null_v15(@oset.T[TA]) -> Bool
 
-pub fn[TA, TB] null_v18(@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] null_v18(@omap.T[TA, TB]) -> Bool
 
-pub fn[TA] null_v19(@oset.T[TA]) -> Bool raise
+pub fn[TA] null_v19(@oset.T[TA]) -> Bool
 
-pub fn[TA, TB] null_v4(@omap.T[TA, TB]) -> Bool raise
+pub fn[TA, TB] null_v4(@omap.T[TA, TB]) -> Bool
 
-pub fn[TA] null_v8(@oset.T[TA]) -> Bool raise
+pub fn[TA] null_v8(@oset.T[TA]) -> Bool
 
-pub fn parents(Inference1) -> @list.List[Thm] raise
+pub fn parents(Inference1) -> @list.List[Thm]
 
-pub fn[TA] partition_v1((TA) -> Bool raise) -> ((Set[TA]) -> (Set[TA], Set[TA]) raise) raise
+pub fn[TA] partition_v1((TA) -> Bool raise) -> (Set[TA]) -> (Set[TA], Set[TA]) raise
 
 pub fn[TA] partition_v10((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.T[TA]) raise
 
@@ -1235,9 +1235,9 @@ pub fn[TA] partition_v8((TA) -> Bool raise, @oset.T[TA]) -> (@oset.T[TA], @oset.
 
 pub fn[TA, TB] partition_v9((TA) -> ((TB) -> Bool raise) raise, @omap.T[TA, TB]) -> (@omap.T[TA, TB], @omap.T[TA, TB]) raise
 
-pub fn pathrule((Term) -> (Term, Thm) raise, (Bool, (String, @list.List[Term])), @list.List[Int64]) -> ((Thm) -> Thm raise) raise
+pub fn pathrule((Term) -> (Term, Thm) raise, (Bool, (String, @list.List[Term])), @list.List[Int64]) -> (Thm) -> Thm raise
 
-pub fn[TA] peek_v1(Set[TA]) -> ((TA) -> TA? raise) raise
+pub fn[TA] peek_v1(Set[TA]) -> (TA) -> TA? raise
 
 pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] peek_v3(@omap.T[TB, TA], TB) -> TA? raise
 
@@ -1271,13 +1271,13 @@ pub fn print_id_tac(String, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -
 
 pub fn proof(Thm) -> @list.List[(Thm, Inference1)] raise
 
-pub fn psize(Parameters) -> Int64 raise
+pub fn psize(Parameters) -> Int64
 
 pub fn qtermtoterm(Qterm) -> Term raise
 
 pub fn[TA] random_v1(Set[TA]) -> TA raise
 
-pub fn[TA] readiterator_v1(Iterator[TA, Unit]) -> TA raise
+pub fn[TA] readiterator_v1(Iterator[TA, Unit]) -> TA
 
 pub fn redexes(Subst) -> @oset.T[String] raise
 
@@ -1293,7 +1293,7 @@ pub fn relations(Formula) -> @oset.T[(String, Int64)] raise
 
 pub fn relations_v1(@oset.T[(Bool, (String, @list.List[Term]))]) -> @oset.T[(String, Int64)] raise
 
-pub fn[TA] remove_v1(Set[TA]) -> ((TA) -> Set[TA] raise) raise
+pub fn[TA] remove_v1(Set[TA]) -> (TA) -> Set[TA] raise
 
 pub fn[TA] remove_v10(Term, @omap.T[Term, TA]) -> @omap.T[Term, TA] raise
 
@@ -1307,7 +1307,7 @@ pub fn reset_consts(Unit) -> Unit raise
 
 pub fn residuefreevars(Subst) -> @oset.T[String] raise
 
-pub fn restrict(Subst) -> ((@oset.T[String]) -> Subst raise) raise
+pub fn restrict(Subst) -> (@oset.T[String]) -> Subst raise
 
 pub fn rewrconv_v1(Rewrite, (Term) -> ((Term) -> Int64? raise) raise) -> ((Term) -> (Term, Thm) raise) raise
 
@@ -1325,37 +1325,37 @@ pub fn setmkexists(@oset.T[String], Formula) -> Formula raise
 
 pub fn setmkforall(@oset.T[String], Formula) -> Formula raise
 
-pub fn show_types(Unit) -> Unit raise
+pub fn show_types(Unit) -> Unit
 
 pub fn[TA] singleton_v1((TA) -> ((TA) -> Int64 raise) raise, TA) -> Set[TA] raise
 
-pub fn[TA] singleton_v15(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v15(TA) -> @oset.T[TA]
 
-pub fn[TA, TB] singleton_v16(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v16(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA] singleton_v17(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v17(TA) -> @oset.T[TA]
 
-pub fn[TA, TB] singleton_v20(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v20(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA] singleton_v22(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v22(TA) -> @oset.T[TA]
 
-pub fn[TA, TB] singleton_v24(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v24(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA] singleton_v26(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v26(TA) -> @oset.T[TA]
 
-pub fn[TA, TB] singleton_v28(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v28(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA, TB] singleton_v3(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v3(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA, TB] singleton_v32(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v32(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA] singleton_v34(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v34(TA) -> @oset.T[TA]
 
-pub fn[TA, TB] singleton_v5(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v5(TA, TB) -> @omap.T[TA, TB]
 
-pub fn[TA] singleton_v7(TA) -> @oset.T[TA] raise
+pub fn[TA] singleton_v7(TA) -> @oset.T[TA]
 
-pub fn[TA, TB] singleton_v9(TA, TB) -> @omap.T[TA, TB] raise
+pub fn[TA, TB] singleton_v9(TA, TB) -> @omap.T[TA, TB]
 
 pub fn size_v10(Subst) -> Int64 raise
 
@@ -1431,7 +1431,7 @@ pub fn stripexists(Formula) -> (@list.List[String], Formula) raise
 
 pub fn stripneg(Formula) -> (Int64, Formula) raise
 
-pub fn[TA] subset(Set[TA]) -> ((Set[TA]) -> Bool raise) raise
+pub fn[TA] subset(Set[TA]) -> (Set[TA]) -> Bool raise
 
 pub fn subset_v11(@oset.T[Formula]) -> ((@oset.T[Formula]) -> Bool raise) raise
 
@@ -1459,7 +1459,7 @@ pub fn symbols_v2(Formula) -> Int64 raise
 
 pub fn symbols_v4(@oset.T[(Bool, (String, @list.List[Term]))]) -> Int64 raise
 
-pub fn[TA] symmetricdifference(Set[TA]) -> ((Set[TA]) -> Set[TA] raise) raise
+pub fn[TA] symmetricdifference(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
 pub fn termtoatom(Term) -> (String, @list.List[Term]) raise
 
@@ -1499,31 +1499,31 @@ pub fn[TA] top(Heap[TA]) -> TA raise
 
 pub fn topdownconv((Term) -> (Term, Thm) raise, Term) -> (Term, Thm) raise
 
-pub fn[TA, TB] tostring(Map[TA, TB]) -> String raise
+pub fn[TA, TB] tostring(Map[TA, TB]) -> String
 
-pub fn[TA] tostring_v1(Set[TA]) -> String raise
+pub fn[TA] tostring_v1(Set[TA]) -> String
 
-pub fn[TA] tostring_v10(TermNet[TA]) -> String raise
+pub fn[TA] tostring_v10(TermNet[TA]) -> String
 
-pub fn[TA] tostring_v11(LiteralNet[TA]) -> String raise
+pub fn[TA] tostring_v11(LiteralNet[TA]) -> String
 
 pub fn[TA] tostring_v12(Subsume[TA]) -> String raise
 
-pub fn tostring_v13(Units) -> String raise
+pub fn tostring_v13(Units) -> String
 
 pub fn tostring_v14(Clause1) -> String raise
 
 pub fn tostring_v15(Active) -> String raise
 
-pub fn tostring_v16(Waiting) -> String raise
+pub fn tostring_v16(Waiting) -> String
 
-pub fn[TA] tostring_v2(Heap[TA]) -> String raise
+pub fn[TA] tostring_v2(Heap[TA]) -> String
 
-pub fn tostring_v3(String) -> String raise
+pub fn tostring_v3(String) -> String
 
-pub fn[TA] tostring_v9(TermNet[TA]) -> String raise
+pub fn[TA] tostring_v9(TermNet[TA]) -> String
 
-pub fn tostringorientoption(Orient?) -> String raise
+pub fn tostringorientoption(Orient?) -> String
 
 pub fn[TA, TB] transform_v1((TB) -> TA raise) -> ((Set[TB]) -> @list.List[TA] raise) raise
 
@@ -1551,13 +1551,13 @@ pub fn[TA, TB] transform_v8((TB) -> TA raise, @oset.T[TB]) -> @list.List[TA] rai
 
 pub fn[TA, TB, TC] transform_v9((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise
 
-pub fn typecheck(@list.List[(String, @preterm.Pretype)]) -> ((@preterm.Preterm) -> @kernel.Term raise) raise
+pub fn typecheck(@list.List[(String, @preterm.Pretype)]) -> (@preterm.Preterm) -> @kernel.Term raise
 
 pub fn unary((String, Int64)) -> Bool raise
 
-pub fn[TA, TB] union((((TA, TB), (TA, TB))) -> TB? raise, Map[TA, TB]) -> ((Map[TA, TB]) -> Map[TA, TB] raise) raise
+pub fn[TA, TB] union((((TA, TB), (TA, TB))) -> TB? raise, Map[TA, TB]) -> (Map[TA, TB]) -> Map[TA, TB] raise
 
-pub fn[TA] union_v1(Set[TA]) -> ((Set[TA]) -> Set[TA] raise) raise
+pub fn[TA] union_v1(Set[TA]) -> (Set[TA]) -> Set[TA] raise
 
 pub fn[TA] union_v12(((String, Int64)) -> ((TA) -> ((TA) -> TA? raise) raise) raise, @omap.T[(String, Int64), TA], @omap.T[(String, Int64), TA]) -> @omap.T[(String, Int64), TA] raise
 
@@ -1621,9 +1621,9 @@ pub fn[TA] update_v8(@oset.T[(Bool, (String, @list.List[Term]))], (TA?) -> TA? r
 
 pub fn[TA, TB] values(Map[TB, TA]) -> @list.List[TA] raise
 
-pub fn variantnum_v1(@oset.T[String]) -> ((String) -> String raise) raise
+pub fn variantnum_v1(@oset.T[String]) -> (String) -> String raise
 
-pub fn waiting(Resolution) -> Waiting raise
+pub fn waiting(Resolution) -> Waiting
 
 pub fn weightzero() -> Weight
 
@@ -1712,8 +1712,8 @@ pub impl @lib.OCompare for Edge
 pub impl @lib.OHash for Edge
 
 pub(all) struct Fixed {
-  functions : @omap.T[(String, Int64), (Size) -> ((@list.List[Int64]) -> Int64? raise) raise]
-  relations : @omap.T[(String, Int64), (Size) -> ((@list.List[Int64]) -> Bool? raise) raise]
+  functions : @omap.T[(String, Int64), (Size) -> (@list.List[Int64]) -> Int64? raise]
+  relations : @omap.T[(String, Int64), (Size) -> (@list.List[Int64]) -> Bool? raise]
 }
 
 #derive(Eq, @debug.Debug)
@@ -2273,9 +2273,9 @@ pub type Equation1 = ((Term, Term), Thm)
 
 pub type EquationId = Int64
 
-pub type FixedFunction = (Size) -> ((@list.List[Int64]) -> Int64? raise) raise
+pub type FixedFunction = (Size) -> (@list.List[Int64]) -> Int64? raise
 
-pub type FixedRelation = (Size) -> ((@list.List[Int64]) -> Bool? raise) raise
+pub type FixedRelation = (Size) -> (@list.List[Int64]) -> Bool? raise
 
 pub type FunctionName = String
 

@@ -177,7 +177,7 @@ pub fn m_verify_raw0(Int64, Int64, @m_verifier_build.VerificationFuns, @certific
 
 pub fn merge_m_cell_list_pass(Int64, @kernel.Thm) -> @kernel.Thm raise
 
-pub fn mk_real_vars(Int64, String) -> @list.List[@kernel.Term] raise
+pub fn mk_real_vars(Int64, String) -> @list.List[@kernel.Term]
 
 pub fn one_point_interval() -> @kernel.Thm
 

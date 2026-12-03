@@ -2,7 +2,7 @@
 
 ///|
 /// base
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   base_c.set(Ref::{ val: 200L })
 }
 
@@ -17,7 +17,7 @@ pub fn base() -> Ref[Int64] {
 
 ///|
 /// cached
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   cached_c.set(Ref::{ val: true })
 }
 
@@ -32,7 +32,7 @@ pub fn cached() -> Ref[Bool] {
 
 ///|
 /// init_cache_size
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   init_cache_size_c.set(Ref::{ val: 10000L })
 }
 
@@ -47,7 +47,7 @@ pub fn init_cache_size() -> Ref[Int64] {
 
 ///|
 /// max_cache_size
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   max_cache_size_c.set(Ref::{ val: 20000L })
 }
 
@@ -62,7 +62,7 @@ pub fn max_cache_size() -> Ref[Int64] {
 
 ///|
 /// min_exp
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   min_exp_c.set(Ref::{ val: 50L })
 }
 
@@ -77,7 +77,7 @@ pub fn min_exp() -> Ref[Int64] {
 
 ///|
 /// float_cached
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   float_cached_c.set(Ref::{ val: true })
 }
 
@@ -92,7 +92,7 @@ pub fn float_cached() -> Ref[Bool] {
 
 ///|
 /// float_log
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   float_log_c.set(Ref::{ val: false })
 }
 
@@ -106,7 +106,7 @@ pub fn float_log() -> Ref[Bool] {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

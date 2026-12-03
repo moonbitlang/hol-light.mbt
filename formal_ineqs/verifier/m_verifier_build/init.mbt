@@ -18,13 +18,7 @@ pub fn load() -> Unit {
   @verifier_options.load()
   @misc_vars.load()
   @theory.begin_theory("Formal_ineqs/verifier/m_verifier_build")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/verifier/m_verifier_build.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -43,12 +37,6 @@ pub fn load_alone() -> Unit {
   @verifier_options.load()
   @misc_vars.load()
   @theory.begin_theory("Formal_ineqs/verifier/m_verifier_build")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/verifier/m_verifier_build.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

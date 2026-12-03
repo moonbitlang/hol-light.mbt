@@ -17,6 +17,4 @@ import {
   "moonbitlang/core/list",
 }
 
-warnings = "-unused_error_type"
-
 formatter(ignore: [ "m_verifier_build.mbt" ])

@@ -8,13 +8,13 @@ pub fn is_generalizable(x1 : @list.List[String], x2 : @kernel.Term) -> Bool rais
   !((@kernel.is_var(tm) || (@equalities.is_explicit_value_template(tm) || (@basics.is_eq(tm) || (try {
     @lib.mem((fn(x6 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
       (fn(x4 : @kernel.Term) -> String raise {
-        (fn(x3 : (String, @kernel.HolType)) -> String raise {
+        (fn(x3 : (String, @kernel.HolType)) -> String {
           x3.0
         })(@kernel.dest_const(x4))
-      })((fn(x5 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term raise {
+      })((fn(x5 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
         x5.0
       })(x6))
-    })((fn(x7 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+    })((fn(x7 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
       @basics.strip_comb(x7)
     })(tm)), accessors)
   } catch {
@@ -112,10 +112,10 @@ pub fn distinct_var(x21 : @list.List[@kernel.Term], x22 : @kernel.HolType) -> @k
   let letter = try {
     (fn(x26 : (String, @list.List[@kernel.HolType])) -> String raise {
       (fn(x24 : String) -> String raise {
-        @lib.hd((fn(x23 : String) -> @list.List[String] raise {
+        @lib.hd((fn(x23 : String) -> @list.List[String] {
           @lib.explode(x23)
         })(x24))
-      })((fn(x25 : (String, @list.List[@kernel.HolType])) -> String raise {
+      })((fn(x25 : (String, @list.List[@kernel.HolType])) -> String {
         x25.0
       })(x26))
     })(@kernel.dest_type(ty))
@@ -151,7 +151,7 @@ pub fn apply_gen_lemma(x29 : @kernel.Term, x30 : @kernel.Thm) -> @kernel.Thm rai
       let (insts, vars) = @lib.list_split(tm_bind)
       let th_p = (fn(x34 : @kernel.Thm) -> @kernel.Thm raise {
         ((x32 : @kernel.Thm) => @bool.specl(insts, x32))(((x33 : @kernel.Thm) => @bool.genl(vars, x33))(x34))
-      })((fn(x36 : @kernel.Thm) -> @kernel.Thm raise {
+      })((fn(x36 : @kernel.Thm) -> @kernel.Thm {
         ((x35 : @kernel.Thm) => @kernel.inst_type(ty_bind, x35))(x36)
       })(th))
       let t37 = @kernel.concl(th_p)
@@ -209,7 +209,7 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
         _ => raise @lib.MatchFailure("tscript.ml:232")
       }
     }
-    let elim_lemma : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x46 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    let elim_lemma : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x46 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let lemma = x46
       fn(x47 : @kernel.Thm) -> @kernel.Thm raise {
         let th_1 = x47
@@ -218,7 +218,7 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
         @kernel.eq_mp(@equal.conv_rule(@equal.rand_conv(@simp.rewr_conv(@rewrite_rules.f_or())), t48), th_1)
       }
     }
-    let gen_terms = @lib.check(fn(x49 : @list.List[@kernel.Term]) -> Bool raise {
+    let gen_terms = @lib.check(fn(x49 : @list.List[@kernel.Term]) -> Bool {
       let l = x49
       !@list.List::is_empty(l)
     }, terms_to_be_generalized(tm))
@@ -226,11 +226,11 @@ pub fn generalize_heuristic(x43 : @kernel.Term, x44 : Bool) -> ((@list.List[(@ke
     let tm_p = @lib.itlist((x51 : @kernel.Term, x52 : @kernel.Term) => @lib.curry(fn(x50 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
       @bool.mk_disj(x50.0, x50.1)
     }, x51, x52), @lib.map(fn(x54 : @kernel.Thm) -> @kernel.Term raise {
-      @equal.lhs((fn(x53 : @kernel.Thm) -> @kernel.Term raise {
+      @equal.lhs((fn(x53 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x53)
       })(x54))
     }, lemmas), tm)
-    let t56 = @lib.map(fn(x55 : @kernel.Term) -> @kernel.HolType raise {
+    let t56 = @lib.map(fn(x55 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x55)
     }, gen_terms)
     let new_vars = distinct_vars(@kernel.frees(tm_p), t56)
@@ -289,13 +289,13 @@ pub fn is_constructor_eq(x63 : String, x64 : @kernel.Term, x65 : @kernel.Term) -
     }
     let cand_name = (fn(x69 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
       (fn(x67 : @kernel.Term) -> String raise {
-        (fn(x66 : (String, @kernel.HolType)) -> String raise {
+        (fn(x66 : (String, @kernel.HolType)) -> String {
           x66.0
         })(@kernel.dest_const(x67))
-      })((fn(x68 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term raise {
+      })((fn(x68 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
         x68.0
       })(x69))
-    })((fn(x70 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+    })((fn(x70 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
       @basics.strip_comb(x70)
     })(cand_c))
     (constructor_ == cand_name)
@@ -325,13 +325,13 @@ pub fn is_constructor_neq(x71 : String, x72 : @kernel.Term, x73 : @kernel.Term) 
     }
     let cand_name = (fn(x77 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
       (fn(x75 : @kernel.Term) -> String raise {
-        (fn(x74 : (String, @kernel.HolType)) -> String raise {
+        (fn(x74 : (String, @kernel.HolType)) -> String {
           x74.0
         })(@kernel.dest_const(x75))
-      })((fn(x76 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term raise {
+      })((fn(x76 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
         x76.0
       })(x77))
-    })((fn(x78 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+    })((fn(x78 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
       @basics.strip_comb(x78)
     })(cand_c))
     (constructor_ == cand_name)
@@ -354,16 +354,16 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
       @pp.std_formatter.print_newline()
     }
     let t82 = @kernel.type_of(v)
-    let v_ty = (fn(x81 : (String, @list.List[@kernel.HolType])) -> String raise {
+    let v_ty = (fn(x81 : (String, @list.List[@kernel.HolType])) -> String {
       x81.0
     })(@kernel.dest_type(t82))
-    let clist = @lib.map(fn(x83 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> String raise {
+    let clist = @lib.map(fn(x83 : (String, @list.List[@kernel.HolType], @list.List[(String, @kernel.Thm)])) -> String {
       @support.fst3(x83.0, x83.1, x83.2)
     }, @shells.shell_constructors(@shells.sys_shell_info(v_ty)))
     let conjs = @support.conj_list(tm)
-    let check_constructor_eq : (String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise = fn(x84 : String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise {
+    let check_constructor_eq : (String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise = fn(x84 : String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) {
       let c = x84
-      fn(x85 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise {
+      fn(x85 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) {
         let v_1 = x85
         fn(x86 : @list.List[@kernel.Term]) -> Bool raise {
           let tms = x86
@@ -376,9 +376,9 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         }
       }
     }
-    let check_constructor_neq : (String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise = fn(x88 : String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise {
+    let check_constructor_neq : (String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise = fn(x88 : String) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) {
       let c_1 = x88
-      fn(x89 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise {
+      fn(x89 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) {
         let v_2 = x89
         fn(x90 : @list.List[@kernel.Term]) -> Bool raise {
           let tms_1 = x90
@@ -391,11 +391,11 @@ pub fn infer_constructor(x79 : @kernel.Term, x80 : @kernel.Term) -> String raise
         }
       }
     }
-    let check_constructor : (String) -> ((@list.List[String]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise) raise = fn(x92 : String) -> ((@list.List[String]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise) raise {
+    let check_constructor : (String) -> ((@list.List[String]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise) raise = fn(x92 : String) -> ((@list.List[String]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise) {
       let c_2 = x92
-      fn(x93 : @list.List[String]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) raise {
+      fn(x93 : @list.List[String]) -> ((@kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise) {
         let all_constr = x93
-        fn(x94 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) raise {
+        fn(x94 : @kernel.Term) -> ((@list.List[@kernel.Term]) -> Bool raise) {
           let v_3 = x94
           fn(x95 : @list.List[@kernel.Term]) -> Bool raise {
             let tms_2 = x95
@@ -436,10 +436,10 @@ pub fn get_rec_pos_of_fun(x98 : @kernel.Term) -> Int64 raise {
   try {
     (fn(x102 : (String, @kernel.HolType)) -> Int64 raise {
       (fn(x100 : String) -> Int64 raise {
-        (fn(x99 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 raise {
+        (fn(x99 : (Int64, @list.List[(String, @kernel.Thm)])) -> Int64 {
           x99.0
         })(@environment.get_def(x100))
-      })((fn(x101 : (String, @kernel.HolType)) -> String raise {
+      })((fn(x101 : (String, @kernel.HolType)) -> String {
         x101.0
       })(x102))
     })(@kernel.dest_const(f))
@@ -496,7 +496,7 @@ pub fn eliminateselectors(x108 : @kernel.Term) -> @kernel.Term raise {
   try {
     let vars = @kernel.frees(tm)
     let vars_p = @lib.filter(fn(x111 : @kernel.Term) -> Bool raise {
-      (fn(x109 : Bool) -> Bool raise {
+      (fn(x109 : Bool) -> Bool {
         !x109
       })((fn(x110 : @kernel.Term) -> Bool raise {
         let v = x110
@@ -523,21 +523,21 @@ pub fn eliminateselectors(x108 : @kernel.Term) -> @kernel.Term raise {
       }
       let (var__1, constr) = find_candidate(vars_p, tm)
       let t115 = @kernel.type_of(var__1)
-      let v_ty = (fn(x114 : (String, @list.List[@kernel.HolType])) -> String raise {
+      let v_ty = (fn(x114 : (String, @list.List[@kernel.HolType])) -> String {
         x114.0
       })(@kernel.dest_type(t115))
       let s_info = @shells.sys_shell_info(v_ty)
       let new_vars = distinct_vars(vars, @shells.shell_constructor_arg_types(constr, s_info))
       let new_subtm = @basics.list_mk_icomb(constr, new_vars)
       let new_tm = @basics.subst(@list.List([(new_subtm, var__1)]), tm)
-      let t120 = @simp.rewrite_conv(@lib.map(fn(x119 : (String, @kernel.Thm)) -> @kernel.Thm raise {
+      let t120 = @simp.rewrite_conv(@lib.map(fn(x119 : (String, @kernel.Thm)) -> @kernel.Thm {
         x119.1
       }, @shells.shell_constructor_accessors(constr, s_info)))(new_tm)
       (fn(x117 : @kernel.Term) -> @kernel.Term raise {
-        (fn(x116 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise {
+        (fn(x116 : (@kernel.Term, @kernel.Term)) -> @kernel.Term {
           x116.1
         })(@kernel.dest_eq(x117))
-      })((fn(x118 : @kernel.Thm) -> @kernel.Term raise {
+      })((fn(x118 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x118)
       })(t120))
     }
@@ -549,7 +549,7 @@ pub fn eliminateselectors(x108 : @kernel.Term) -> @kernel.Term raise {
 
 ///|
 /// all_variables
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   fn vars(x121 : @list.List[@kernel.Term], x122 : @kernel.Term) -> @list.List[@kernel.Term] raise {
     let (acc, tm) = (x121, x122)
     if @kernel.is_var(tm) {
@@ -585,7 +585,7 @@ pub fn all_variables(x : @kernel.Term) -> @list.List[@kernel.Term] raise {
 
 ///|
 /// all_equations
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   fn eqs(x124 : @list.List[@kernel.Term], x125 : @kernel.Term) -> @list.List[@kernel.Term] raise {
     let (acc, tm) = (x124, x125)
     if @basics.is_eq(tm) {
@@ -635,7 +635,7 @@ pub fn contains_any(x127 : @kernel.Term, x128 : @list.List[String]) -> Bool rais
       false
     } else {
       if @kernel.is_const(tm) {
-        @lib.mem((fn(x129 : (String, @kernel.HolType)) -> String raise {
+        @lib.mem((fn(x129 : (String, @kernel.HolType)) -> String {
           x129.0
         })(@kernel.dest_const(tm)), args)
       } else {
@@ -658,10 +658,10 @@ pub fn is_rec_type(x130 : @kernel.Term) -> Bool raise {
   try {
     let t134 = @shells.shells(())
     @lib.mem((fn(x132 : @kernel.HolType) -> String raise {
-      (fn(x131 : (String, @list.List[@kernel.HolType])) -> String raise {
+      (fn(x131 : (String, @list.List[@kernel.HolType])) -> String {
         x131.0
       })(@kernel.dest_type(x132))
-    })((fn(x133 : @kernel.Term) -> @kernel.HolType raise {
+    })((fn(x133 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x133)
     })(tm)), t134)
   } catch {
@@ -680,14 +680,14 @@ pub fn is_generalizable_subterm(x135 : @list.List[String], x136 : @kernel.Term) 
 
 ///|
 /// `is_suitable_proposal`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(x137 : @list.List[TA], x138 : TB, x139 : @list.List[TA]) -> Bool raise {
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(x137 : @list.List[TA], x138 : TB, x139 : @list.List[TA]) -> Bool {
   let s = x137
   let _ = x138
   let gens = x139
-  (@lib.forall(fn(x140 : TA) -> Bool raise {
+  (@lib.forall(fn(x140 : TA) -> Bool {
     let tm = x140
     @lib.mem(tm, gens)
-  }, s) && @lib.exists(fn(x141 : TA) -> Bool raise {
+  }, s) && @lib.exists(fn(x141 : TA) -> Bool {
     let tm_1 = x141
     (@support.lcount(tm_1, gens) > 1L)
   }, s))
@@ -695,7 +695,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(x137 : @li
 
 ///|
 /// checksuitableeq
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   checksuitableeq_c.set(Ref::{ val: false })
 }
 
@@ -710,7 +710,7 @@ pub fn checksuitableeq() -> Ref[Bool] {
 
 ///|
 /// newisgen
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   newisgen_c.set(Ref::{ val: true })
 }
 
@@ -738,7 +738,7 @@ pub fn is_eq_suitable(x142 : @kernel.Term, x143 : @kernel.Term) -> Bool raise {
       if (@definitions.is_subterm(t, r) && @definitions.is_subterm(t, l)) {
         true
       } else {
-        (Int::to_int64(@lib.length(@support.find_bm_terms(fn(x144 : @kernel.Term) -> Bool raise {
+        (Int::to_int64(@lib.length(@support.find_bm_terms(fn(x144 : @kernel.Term) -> Bool {
           (t == x144)
         }, eq))) > 1L)
       }
@@ -819,14 +819,14 @@ fn[TA, TB] generateproposals_p_l(x147 : TA, x148 : @kernel.Term, x149 : TB, x150
 pub fn proposal_induction_test(x159 : @list.List[@kernel.Term], x160 : @kernel.Term) -> Bool raise {
   let s = x159
   let phi = x160
-  let t162 = @lib.map(fn(x161 : @kernel.Term) -> @kernel.HolType raise {
+  let t162 = @lib.map(fn(x161 : @kernel.Term) -> @kernel.HolType {
     @kernel.type_of(x161)
   }, s)
   let newvars = distinct_vars(@kernel.frees(phi), t162)
   let subs = @lib.list_combine(newvars, s)
   let newterm = @basics.subst(subs, phi)
   let (unfl, fl) = @induction.possible_inductions(newterm)
-  if @lib.exists(fn(x163 : @kernel.Term) -> Bool raise {
+  if @lib.exists(fn(x163 : @kernel.Term) -> Bool {
     let v = x163
     @lib.mem(v, unfl.concat(fl))
   }, newvars) {
@@ -841,17 +841,17 @@ pub fn proposal_induction_test(x159 : @list.List[@kernel.Term], x160 : @kernel.T
 pub fn get_proposal_term_occs(x164 : @list.List[@kernel.Term], x165 : @kernel.Term) -> Int64 raise {
   let s = x164
   let phi = x165
-  let gens = @support.find_bm_terms(fn(x166 : @kernel.Term) -> Bool raise {
+  let gens = @support.find_bm_terms(fn(x166 : @kernel.Term) -> Bool {
     let _ = x166
     true
   }, phi)
-  let scount = @lib.map(fn(x167 : @kernel.Term) -> Int64 raise {
+  let scount = @lib.map(fn(x167 : @kernel.Term) -> Int64 {
     let tm_1 = x167
     @support.lcount(tm_1, gens)
   }, s)
   @lib.itlist(fn(x170 : Int64, x171 : Int64) -> Int64 raise {
-    let s172 = (fn(x168 : Int64) -> ((Int64) -> Int64 raise) raise {
-      fn(x169 : Int64) -> Int64 raise {
+    let s172 = (fn(x168 : Int64) -> ((Int64) -> Int64 raise) {
+      fn(x169 : Int64) -> Int64 {
         (x168 + x169)
       }
     })(x170)
@@ -868,41 +868,41 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
     let prop = x175
     (prop, proposal_induction_test(prop, phi))
   }, s)
-  let indok = @lib.filter(fn(x178 : (@list.List[@kernel.Term], Bool)) -> Bool raise {
-    (fn(x176 : Bool) -> Bool raise {
+  let indok = @lib.filter(fn(x178 : (@list.List[@kernel.Term], Bool)) -> Bool {
+    (fn(x176 : Bool) -> Bool {
       (true == x176)
-    })((fn(x177 : (@list.List[@kernel.Term], Bool)) -> Bool raise {
+    })((fn(x177 : (@list.List[@kernel.Term], Bool)) -> Bool {
       x177.1
     })(x178))
   }, stest)
   let s_p = if @list.List::is_empty(indok) {
-    @waterfall.proof_print_string_l("Weak Generalization", @lib.map(fn(x179 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] raise {
+    @waterfall.proof_print_string_l("Weak Generalization", @lib.map(fn(x179 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] {
       x179.0
     }, stest))
   } else {
-    @lib.map(fn(x180 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] raise {
+    @lib.map(fn(x180 : (@list.List[@kernel.Term], Bool)) -> @list.List[@kernel.Term] {
       x180.0
     }, indok)
   }
   if (Int::to_int64(@lib.length(s_p)) == 1L) {
     @lib.hd(s_p)
   } else {
-    let t183 = @lib.map(fn(x182 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) raise {
+    let t183 = @lib.map(fn(x182 : @list.List[@kernel.Term]) -> (@list.List[@kernel.Term], Int64) {
       let prop_1 = x182
       (prop_1, @support.lcount(prop_1, s_p))
     }, s_p)
-    let scounted = (fn(x181 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] raise {
+    let scounted = (fn(x181 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] {
       @lib.rev(x181)
     })(@support.sort_on_snd(t183))
-    let smax = (fn(x184 : (@list.List[@kernel.Term], Int64)) -> Int64 raise {
+    let smax = (fn(x184 : (@list.List[@kernel.Term], Int64)) -> Int64 {
       x184.1
     })(@lib.hd(scounted))
-    let s_p_p = @lib.map(fn(x185 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] raise {
+    let s_p_p = @lib.map(fn(x185 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] {
       x185.0
-    }, @lib.filter(fn(x188 : (@list.List[@kernel.Term], Int64)) -> Bool raise {
-      (fn(x186 : Int64) -> Bool raise {
+    }, @lib.filter(fn(x188 : (@list.List[@kernel.Term], Int64)) -> Bool {
+      (fn(x186 : Int64) -> Bool {
         (smax == x186)
-      })((fn(x187 : (@list.List[@kernel.Term], Int64)) -> Int64 raise {
+      })((fn(x187 : (@list.List[@kernel.Term], Int64)) -> Int64 {
         x187.1
       })(x188))
     }, scounted))
@@ -913,10 +913,10 @@ pub fn organizeproposals(x173 : @list.List[@list.List[@kernel.Term]], x174 : @ke
         let prop_2 = x190
         (prop_2, get_proposal_term_occs(prop_2, phi))
       }, s_p_p)
-      let soccscounted = (fn(x189 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] raise {
+      let soccscounted = (fn(x189 : @list.List[(@list.List[@kernel.Term], Int64)]) -> @list.List[(@list.List[@kernel.Term], Int64)] {
         @lib.rev(x189)
       })(@support.sort_on_snd(t191))
-      (fn(x192 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] raise {
+      (fn(x192 : (@list.List[@kernel.Term], Int64)) -> @list.List[@kernel.Term] {
         x192.0
       })(@lib.hd(soccscounted))
     }
@@ -932,7 +932,7 @@ pub fn generalizecommonsubterms(x193 : @kernel.Term) -> ((@kernel.Term, @list.Li
     raise Failure("")
   } else {
     let s = organizeproposals(props, tm)
-    let t195 = @lib.map(fn(x194 : @kernel.Term) -> @kernel.HolType raise {
+    let t195 = @lib.map(fn(x194 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x194)
     }, s)
     let newvars = distinct_vars(@kernel.frees(tm), t195)
@@ -949,11 +949,11 @@ pub fn separate(x196 : @kernel.Term, x197 : @kernel.Term, x198 : @kernel.Term, x
   let v_p = x198
   let allrpos = x199
   let tm = x200
-  let replace : (@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> ((Bool) -> @kernel.Term raise) raise) raise) raise = fn(x201 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> ((Bool) -> @kernel.Term raise) raise) raise) raise {
+  let replace : (@kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> ((Bool) -> @kernel.Term raise) raise) raise) raise = fn(x201 : @kernel.Term) -> ((@kernel.Term) -> ((@kernel.Term) -> ((Bool) -> @kernel.Term raise) raise) raise) {
     let tm_1 = x201
-    fn(x202 : @kernel.Term) -> ((@kernel.Term) -> ((Bool) -> @kernel.Term raise) raise) raise {
+    fn(x202 : @kernel.Term) -> ((@kernel.Term) -> ((Bool) -> @kernel.Term raise) raise) {
       let v_1 = x202
-      fn(x203 : @kernel.Term) -> ((Bool) -> @kernel.Term raise) raise {
+      fn(x203 : @kernel.Term) -> ((Bool) -> @kernel.Term raise) {
         let v_p_1 = x203
         fn(x204 : Bool) -> @kernel.Term raise {
           let rpos = x204
@@ -1056,13 +1056,13 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
       let t226 = @environment.defs_names(())
       @lib.mem((fn(x224 : (@kernel.Term, @list.List[@kernel.Term])) -> String raise {
         (fn(x222 : @kernel.Term) -> String raise {
-          (fn(x221 : (String, @kernel.HolType)) -> String raise {
+          (fn(x221 : (String, @kernel.HolType)) -> String {
             x221.0
           })(@kernel.dest_const(x222))
-        })((fn(x223 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term raise {
+        })((fn(x223 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
           x223.0
         })(x224))
-      })((fn(x225 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+      })((fn(x225 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
         @basics.strip_comb(x225)
       })(tm_1)), t226)
     } catch {
@@ -1071,15 +1071,15 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
     }
   }
   let fs = @support.find_bm_terms(is_fun, tm)
-  let dfs = @lib.map(fn(x227 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) raise {
+  let dfs = @lib.map(fn(x227 : @kernel.Term) -> (@kernel.Term, @list.List[@kernel.Term]) {
     @basics.strip_comb(x227)
   }, fs)
-  let find_f : ((@kernel.Term, @list.List[@kernel.Term])) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise) raise = fn(x228 : (@kernel.Term, @list.List[@kernel.Term])) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise) raise {
+  let find_f : ((@kernel.Term, @list.List[@kernel.Term])) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise) raise = fn(x228 : (@kernel.Term, @list.List[@kernel.Term])) -> ((@list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise) {
     let (op, args) = x228
     fn(x229 : @list.List[(@kernel.Term, @list.List[@kernel.Term])]) -> Bool raise {
       let dfs_1 = x229
       let r = get_rec_pos_of_fun(op)
-      let arg_filter : (@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> Bool raise) raise = fn(x230 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> Bool raise) raise {
+      let arg_filter : (@list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> Bool raise) raise = fn(x230 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Term]) -> Bool raise) {
         let args_1 = x230
         fn(x231 : @list.List[@kernel.Term]) -> Bool raise {
           let args_p = x231
@@ -1110,20 +1110,20 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
   if useful_apart_generalization(v_1, v_p, tm, gen) {
     (gen, @list.List([(v_p, v_1)]))
   } else {
-    let pcs = @lib.map(fn(x236 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term raise {
+    let pcs = @lib.map(fn(x236 : (@kernel.Term, @list.List[@kernel.Term])) -> @kernel.Term {
       x236.0
     }, dfs)
     let restpcs = @lib.subtract(pcs, @list.List([f]))
     let recposs = @lib.map(get_rec_pos_of_fun, restpcs)
     let recpos = try {
-      @lib.find(fn(x237 : Int64) -> Bool raise {
+      @lib.find(fn(x237 : Int64) -> Bool {
         (0L < x237)
       }, recposs)
     } catch {
       Failure(_) => 0L
       e => raise e
     }
-    let gen_1 = if @lib.forall(fn(x238 : Int64) -> Bool raise {
+    let gen_1 = if @lib.forall(fn(x238 : Int64) -> Bool {
       let x = x238
       ((x == 0L) || (x == recpos))
     }, recposs) {
@@ -1141,7 +1141,7 @@ pub fn generalize_apart(x219 : @kernel.Term) -> ((@kernel.Term, @list.List[(@ker
 
 ///|
 /// checkgen
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   checkgen_c.set(Ref::{ val: true })
 }
 
@@ -1162,7 +1162,7 @@ pub fn generalize_heuristic_aderhold(x239 : @kernel.Term, x240 : Bool) -> ((@lis
     raise Failure("")
   } else {
     try {
-      let elim_lemma : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x241 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+      let elim_lemma : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x241 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         let lemma = x241
         fn(x242 : @kernel.Thm) -> @kernel.Thm raise {
           let th = x242
@@ -1238,7 +1238,7 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
     raise Failure("")
   } else {
     try {
-      let elim_lemma : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x258 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+      let elim_lemma : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x258 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         let lemma = x258
         fn(x259 : @kernel.Thm) -> @kernel.Thm raise {
           let th = x259
@@ -1256,11 +1256,11 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
       }
       let (new_ap_vars, gen_ap_terms) = @lib.list_split(subs)
       let gen_terms = terms_to_be_generalized(tm_p)
-      let _ = @lib.check(fn(x261 : @list.List[@kernel.Term]) -> Bool raise {
+      let _ = @lib.check(fn(x261 : @list.List[@kernel.Term]) -> Bool {
         let l = x261
         !@list.List::is_empty(l)
       }, gen_ap_terms.concat(gen_terms))
-      let t263 = @lib.map(fn(x262 : @kernel.Term) -> @kernel.HolType raise {
+      let t263 = @lib.map(fn(x262 : @kernel.Term) -> @kernel.HolType {
         @kernel.type_of(x262)
       }, gen_terms)
       let new_vars = distinct_vars(@kernel.frees(tm_p), t263)
@@ -1306,7 +1306,7 @@ pub fn generalize_heuristic_ext(x256 : @kernel.Term, x257 : Bool) -> ((@list.Lis
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

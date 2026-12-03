@@ -12,7 +12,7 @@ import {
 // Values
 pub fn asm_meson_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
-pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash, TD, TE : Eq + @lib.OCompare + @lib.OHash] cacheconts(((TB, (TC, TD, TE))) -> TA raise) -> (((TB, (TC, TD, TE))) -> TA raise) raise
+pub fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash, TD, TE : Eq + @lib.OCompare + @lib.OHash] cacheconts(((TB, (TC, TD, TE))) -> TA raise) -> ((TB, (TC, TD, TE))) -> TA raise
 
 pub fn clear_contrapos_cache(Unit) -> Unit raise
 
@@ -42,7 +42,7 @@ pub fn meson(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
 pub fn meson_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
-pub fn[TA] mk_negated(Int64, TA) -> (Int64, TA) raise
+pub fn[TA] mk_negated(Int64, TA) -> (Int64, TA)
 
 pub fn poly_assume_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 

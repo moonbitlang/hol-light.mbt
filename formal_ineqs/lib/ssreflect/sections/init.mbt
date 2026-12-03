@@ -12,13 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @ssreflect.load()
   @theory.begin_theory("Formal_ineqs/lib/ssreflect/sections")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/lib/ssreflect/sections.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -31,12 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Formal_ineqs/lib/ssreflect/sections")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/lib/ssreflect/sections.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

@@ -11,11 +11,11 @@ import {
 }
 
 // Values
-pub fn check_cell(SearchOptions, @informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> Result raise) raise
+pub fn check_cell(SearchOptions, @informal_taylor.MCellDomain) -> (@list.List[FunctionInfo]) -> Result raise
 
 pub fn construct_certificate(SearchOptions, @informal_taylor.MCellDomain, @list.List[((Int64) -> ((@list.List[(Bool, @bigint.BigInt, Int64)]) -> ((@list.List[(Bool, @bigint.BigInt, Int64)]) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise)]) -> @certificate.ResultTree raise
 
-pub fn construct_certificate0(SearchOptions) -> ((@informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> @certificate.ResultTree raise) raise) raise
+pub fn construct_certificate0(SearchOptions) -> (@informal_taylor.MCellDomain) -> ((@list.List[FunctionInfo]) -> @certificate.ResultTree raise) raise
 
 pub fn[TA] error(String, @informal_taylor.MCellDomain, @list.List[FunctionInfo]) -> TA raise
 

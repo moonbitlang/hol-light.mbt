@@ -45,7 +45,7 @@ pub fn is_cases(@kernel.Term) -> Bool raise
 
 pub fn lfn_dlo_conv(@kernel.Term) -> @kernel.Thm raise
 
-pub fn lift_qelim_conv((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, (@kernel.Term) -> @kernel.Thm raise, (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn lift_qelim_conv((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, (@kernel.Term) -> @kernel.Thm raise, (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn list_conj(@list.List[@kernel.Term]) -> @kernel.Term raise
 

@@ -16,7 +16,7 @@ pub fn clausal_form_heuristic(@kernel.Term, Bool) -> (@list.List[(@kernel.Term, 
 
 pub fn conjuncts_heuristic(@kernel.Term, Bool) -> (@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 
-pub fn[TA] dec_print_depth(TA) -> TA raise
+pub fn[TA] dec_print_depth(TA) -> TA
 
 pub fn filtered_waterfall(@list.List[((@kernel.Term, Bool)) -> (@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise], @list.List[(@kernel.Term, Int64)], (@kernel.Term, Bool)) -> ClauseTree raise
 
@@ -28,7 +28,7 @@ pub fn fproves(@kernel.Thm, @kernel.Term) -> Bool raise
 
 pub fn fringe_of_clause_tree(ClauseTree) -> @list.List[(@kernel.Term, Bool)] raise
 
-pub fn[TA] inc_print_depth(TA) -> TA raise
+pub fn[TA] inc_print_depth(TA) -> TA
 
 pub fn insert_into_inst_tree((@kernel.Term, Int64), InstTree) -> InstTree raise
 
@@ -50,11 +50,11 @@ pub fn proof_print_clausetree(ClauseTree) -> Unit raise
 
 pub fn proof_print_depth() -> @ref.Ref[Int64]
 
-pub fn[TA] proof_print_newline(TA) -> TA raise
+pub fn[TA] proof_print_newline(TA) -> TA
 
-pub fn[TA] proof_print_string(String, TA) -> TA raise
+pub fn[TA] proof_print_string(String, TA) -> TA
 
-pub fn[TA] proof_print_string_l(String, TA) -> TA raise
+pub fn[TA] proof_print_string_l(String, TA) -> TA
 
 pub fn proof_print_term(@kernel.Term) -> @kernel.Term raise
 
@@ -62,7 +62,7 @@ pub fn proof_print_thm(@kernel.Thm) -> Unit raise
 
 pub fn proof_print_tmi(@kernel.Term, Bool) -> (@kernel.Term, Bool) raise
 
-pub fn proof_printer(Bool) -> Bool raise
+pub fn proof_printer(Bool) -> Bool
 
 pub fn proof_printing() -> @ref.Ref[Bool]
 
@@ -74,7 +74,7 @@ pub fn prove_inst_trees(@list.List[InstTree], @list.List[@kernel.Thm]) -> @list.
 
 pub fn prove_pool((@kernel.Term) -> @kernel.Thm raise, @list.List[@kernel.Term]) -> @list.List[@kernel.Thm] raise
 
-pub fn proves(@kernel.Thm, @kernel.Term) -> Bool raise
+pub fn proves(@kernel.Thm, @kernel.Term) -> Bool
 
 pub fn refl_heuristic(@kernel.Term, Bool) -> (@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
 

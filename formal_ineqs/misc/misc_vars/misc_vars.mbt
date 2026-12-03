@@ -47,7 +47,7 @@ pub fn standardize_enable(x : Bool) -> Unit raise {
 
 ///|
 /// standardize, standardize_tm, standardize_list, standardize_reset, standardize_enable
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   let cache = @lib.hashtbl_create(100)
   let enabled = Ref::{ val: true }
   let find : (@kernel.Term) -> @kernel.Term raise = fn(x1 : @kernel.Term) -> @kernel.Term raise {
@@ -81,19 +81,19 @@ fn step_1() -> Unit raise {
     let concl_p = replace(@kernel.concl(th))
     @kernel.eq_mp(@kernel.refl(concl_p), th)
   }
-  let get : (Unit) -> @list.List[@kernel.Term] raise = fn(x6 : Unit) -> @list.List[@kernel.Term] raise {
+  let get : (Unit) -> @list.List[@kernel.Term] raise = fn(x6 : Unit) -> @list.List[@kernel.Term] {
     let _ = x6
-    @lib.hashtbl_fold(fn(_ : @kernel.Term, x8 : @kernel.Term, x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+    @lib.hashtbl_fold(fn(_ : @kernel.Term, x8 : @kernel.Term, x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
       let t_2 = x8
       let ts = x9
       ts.prepend(t_2)
     }, cache, @list.List([]))
   }
-  let reset : (Unit) -> Unit raise = fn(x10 : Unit) -> Unit raise {
+  let reset : (Unit) -> Unit raise = fn(x10 : Unit) -> Unit {
     let _ = x10
     @lib.hashtbl_clear(cache)
   }
-  let enable : (Bool) -> Unit raise = fn(x11 : Bool) -> Unit raise {
+  let enable : (Bool) -> Unit raise = fn(x11 : Bool) -> Unit {
     let flag = x11
     {
       enabled.val = flag
@@ -1961,10 +1961,10 @@ pub fn mk_real_list(x14 : @list.List[@kernel.Term]) -> @kernel.Term raise {
 
 ///|
 /// `mk_names`
-pub fn mk_names(x15 : Int64, x16 : String) -> @list.List[String] raise {
+pub fn mk_names(x15 : Int64, x16 : String) -> @list.List[String] {
   let n = x15
   let prefix = x16
-  @lib.map(fn(x17 : Int64) -> String raise {
+  @lib.map(fn(x17 : Int64) -> String {
     let i = x17
     (prefix + Int64::to_string(i))
   }, @lib.range(1L, n))
@@ -1976,9 +1976,9 @@ pub fn mk_real_vars(x18 : Int64, x19 : String) -> @list.List[@kernel.Term] raise
   let n = x18
   let prefix = x19
   @lib.map(fn(x25 : String) -> @kernel.Term raise {
-    (fn(x23 : String) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
-      fn(x24 : @kernel.HolType) -> @kernel.Term raise {
-        ((x21 : String, x22 : @kernel.HolType) => @lib.curry(fn(x20 : (String, @kernel.HolType)) -> @kernel.Term raise {
+    (fn(x23 : String) -> ((@kernel.HolType) -> @kernel.Term raise) {
+      fn(x24 : @kernel.HolType) -> @kernel.Term {
+        ((x21 : String, x22 : @kernel.HolType) => @lib.curry(fn(x20 : (String, @kernel.HolType)) -> @kernel.Term {
           @kernel.mk_var(x20.0, x20.1)
         }, x21, x22))(x23, x24)
       }

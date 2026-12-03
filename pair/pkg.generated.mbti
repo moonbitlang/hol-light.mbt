@@ -122,7 +122,7 @@ pub fn snd() -> @kernel.Thm
 
 pub fn snd_def() -> @kernel.Thm
 
-pub fn sublet_conv((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn sublet_conv((@kernel.Term) -> @kernel.Thm raise) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn the_definitions() -> @ref.Ref[@list.List[@kernel.Thm]]
 

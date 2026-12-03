@@ -26,7 +26,7 @@ pub fn fixvariables(String, @kernel.Thm) -> @kernel.Thm raise
 
 pub fn fullunify(@list.List[@kernel.Term], (@kernel.Term, @kernel.Term)) -> @list.List[(@kernel.Term, @kernel.Term)] raise
 
-pub fn is_realvar(@list.List[@kernel.Term], @kernel.Term) -> Bool raise
+pub fn is_realvar(@list.List[@kernel.Term], @kernel.Term) -> Bool
 
 pub fn istriv(@list.List[@kernel.Term], @lib.Func[@kernel.Term, @kernel.Term], @kernel.Term, @kernel.Term) -> Bool raise
 

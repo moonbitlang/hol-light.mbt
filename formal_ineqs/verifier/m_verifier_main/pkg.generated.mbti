@@ -46,7 +46,7 @@ pub fn normalize_disj_result(Bool, @list.List[@kernel.Term], @kernel.Term, @kern
 
 pub fn normalize_result(Bool, @kernel.Term, @kernel.Thm, @kernel.Thm, @kernel.Thm) -> @kernel.Thm raise
 
-pub fn test_expression(@list.List[String], @list.List[String]) -> ((@kernel.Term) -> Bool raise) raise
+pub fn test_expression(@list.List[String], @list.List[String]) -> (@kernel.Term) -> Bool raise
 
 pub fn[TA, TB, TC] unzip3(@list.List[(TA, TB, TC)]) -> (@list.List[TA], @list.List[TB], @list.List[TC]) raise
 

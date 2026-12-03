@@ -15,13 +15,7 @@ pub fn load() -> Unit {
   @certificate.load()
   @verifier_options.load()
   @theory.begin_theory("Formal_ineqs/informal/informal_search")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_search.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -37,12 +31,6 @@ pub fn load_alone() -> Unit {
   @certificate.load()
   @verifier_options.load()
   @theory.begin_theory("Formal_ineqs/informal/informal_search")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_search.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

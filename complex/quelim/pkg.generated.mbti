@@ -33,13 +33,13 @@ pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mpoly_add_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn mpoly_add_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn mpoly_base_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
-pub fn mpoly_cmul_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn mpoly_cmul_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
-pub fn mpoly_mul_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn mpoly_mul_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn mpoly_norm_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
@@ -47,11 +47,11 @@ pub fn mpoly_pow_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Th
 
 pub fn mpoly_sub_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
-pub fn mpoly_tadd_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn mpoly_tadd_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
-pub fn mpoly_tcmul_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn mpoly_tcmul_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
-pub fn mpoly_tmul_conv(@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn mpoly_tmul_conv(@list.List[@kernel.Term]) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn nnf_cond_conv(@kernel.Term) -> @kernel.Thm raise
 

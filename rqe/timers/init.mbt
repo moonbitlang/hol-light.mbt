@@ -12,9 +12,7 @@ pub fn load() -> Unit {
   loaded.val = true
   @rqe_list.load()
   @theory.begin_theory("Rqe/timers")
-  load_steps() catch {
-    e => abort("HOL Light: loading Rqe/timers.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -27,8 +25,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Rqe/timers")
-  load_steps() catch {
-    e => abort("HOL Light: loading Rqe/timers.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }

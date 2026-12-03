@@ -30,7 +30,7 @@ pub fn interval_constants() -> @lib.OHashtbl[String, (Int64) -> ((Bool, @bigint.
 
 pub fn interval_to_float_interval(Int64, @kernel.Thm) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
-pub fn is_leaf(IntervalFun) -> Bool raise
+pub fn is_leaf(IntervalFun) -> Bool
 
 pub fn load() -> Unit
 

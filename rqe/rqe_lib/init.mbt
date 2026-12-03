@@ -13,9 +13,7 @@ pub fn load() -> Unit {
   @analysis.load()
   @poly.load()
   @theory.begin_theory("Rqe/rqe_lib")
-  load_steps() catch {
-    e => abort("HOL Light: loading Rqe/rqe_lib.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -28,8 +26,6 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @theory.begin_theory("Rqe/rqe_lib")
-  load_steps() catch {
-    e => abort("HOL Light: loading Rqe/rqe_lib.ml failed: " + e.to_string())
-  }
+  load_steps()
   @theory.end_theory()
 }

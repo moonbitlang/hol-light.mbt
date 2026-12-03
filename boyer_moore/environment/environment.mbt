@@ -2,7 +2,7 @@
 
 ///|
 /// my_gen_terms
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   my_gen_terms_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -17,7 +17,7 @@ pub fn my_gen_terms() -> Ref[@list.List[@kernel.Term]] {
 
 ///|
 /// bm_steps
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   bm_steps_c.set(Ref::{ val: (0L, 0L) })
 }
 
@@ -44,7 +44,7 @@ pub fn gspec(x1 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// LIST_CONJ
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   list_conj_c.set((x2 : @list.List[@kernel.Thm]) => @lib.end_itlist(@bool.conj, x2))
 }
 
@@ -78,7 +78,7 @@ pub fn conj_list(x3 : Int64, x4 : @kernel.Thm) -> @list.List[@kernel.Thm] raise 
 
 ///|
 /// system_defs
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   system_defs_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -114,7 +114,7 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
       let tm_1 = @equal.lhs(@kernel.concl(th_2))
       let (f, args) = @basics.strip_comb(tm_1)
       let name = @kernel.dest_const(f).0
-      let bools = @support.number_list(@lib.map(fn(x10 : @kernel.Term) -> Bool raise {
+      let bools = @support.number_list(@lib.map(fn(x10 : @kernel.Term) -> Bool {
         @kernel.is_var(x10)
       }, args))
       let i_1 = @lib.itlist(fn(x11 : (Bool, Int64), x12 : Int64) -> Int64 raise {
@@ -142,7 +142,7 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
         let ths_p = @lib.map(@bool.spec_all, ths)
         let eqs = @lib.map(make_into_eqn, ths_p)
         let constructs = @lib.map(get_constructor, eqs)
-        let (xl, yl) = @support.hashi(fn(x13 : @list.List[(String, Int64)]) -> @list.List[(String, Int64)] raise {
+        let (xl, yl) = @support.hashi(fn(x13 : @list.List[(String, Int64)]) -> @list.List[(String, Int64)] {
           @lib.setify(x13)
         }, @lib.list_split(constructs))
         let (name_1, i_2) = if (Int::to_int64(@lib.length(xl)) == 1L) {
@@ -166,16 +166,16 @@ pub fn new_def(x7 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `defs`
-pub fn defs(x15 : Unit) -> @list.List[@list.List[@kernel.Thm]] raise {
+pub fn defs(x15 : Unit) -> @list.List[@list.List[@kernel.Thm]] {
   let _ = x15
-  @lib.map(fn(x21 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> @list.List[@kernel.Thm] raise {
-    (fn(x19 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[@kernel.Thm] raise {
-      ((x17 : @list.List[(String, @kernel.Thm)]) => @lib.map(fn(x16 : (String, @kernel.Thm)) -> @kernel.Thm raise {
+  @lib.map(fn(x21 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> @list.List[@kernel.Thm] {
+    (fn(x19 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[@kernel.Thm] {
+      ((x17 : @list.List[(String, @kernel.Thm)]) => @lib.map(fn(x16 : (String, @kernel.Thm)) -> @kernel.Thm {
         x16.1
-      }, x17))((fn(x18 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] raise {
+      }, x17))((fn(x18 : (Int64, @list.List[(String, @kernel.Thm)])) -> @list.List[(String, @kernel.Thm)] {
         x18.1
       })(x19))
-    })((fn(x20 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> (Int64, @list.List[(String, @kernel.Thm)]) raise {
+    })((fn(x20 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> (Int64, @list.List[(String, @kernel.Thm)]) {
       x20.1
     })(x21))
   }, system_defs().val)
@@ -183,9 +183,9 @@ pub fn defs(x15 : Unit) -> @list.List[@list.List[@kernel.Thm]] raise {
 
 ///|
 /// `defs_names`
-pub fn defs_names(x22 : Unit) -> @list.List[String] raise {
+pub fn defs_names(x22 : Unit) -> @list.List[String] {
   let _ = x22
-  @lib.map(fn(x23 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> String raise {
+  @lib.map(fn(x23 : (String, (Int64, @list.List[(String, @kernel.Thm)]))) -> String {
     x23.0
   }, system_defs().val)
 }
@@ -204,7 +204,7 @@ pub fn get_def(x24 : String) -> ((Int64, @list.List[(String, @kernel.Thm)])) rai
 
 ///|
 /// system_rewrites
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   system_rewrites_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -305,16 +305,16 @@ pub fn new_rewrite_rule(x30 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `rewrite_rules`
-pub fn rewrite_rules(x31 : Unit) -> @list.List[@kernel.Thm] raise {
+pub fn rewrite_rules(x31 : Unit) -> @list.List[@kernel.Thm] {
   let _ = x31
-  @lib.map(fn(x32 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm raise {
+  @lib.map(fn(x32 : (@kernel.Thm, @kernel.Thm)) -> @kernel.Thm {
     x32.0
   }, system_rewrites().val)
 }
 
 ///|
 /// system_gen_lemmas
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   system_gen_lemmas_c.set(Ref::{ val: @list.List([]) })
 }
 
@@ -343,7 +343,7 @@ pub fn new_gen_lemma(x33 : @kernel.Thm) -> Unit raise {
 
 ///|
 /// `gen_lemmas`
-pub fn gen_lemmas(x34 : Unit) -> @list.List[@kernel.Thm] raise {
+pub fn gen_lemmas(x34 : Unit) -> @list.List[@kernel.Thm] {
   let _ = x34
   system_gen_lemmas().val
 }
@@ -360,7 +360,7 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
     } else {
       try {
         let (f, args) = @basics.strip_comb(tm)
-        let fn_ = (fn(x36 : (String, @kernel.HolType)) -> String raise {
+        let fn_ = (fn(x36 : (String, @kernel.HolType)) -> String {
           x36.0
         })(@kernel.dest_const(f))
         let t37 = @shells.all_accessors(())
@@ -368,8 +368,8 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
         let l = @lib.flat(@list.List([defs_names(()), t38, t37]))
         if @lib.mem(fn_, l) {
           let x = @lib.itlist(fn(x41 : Int64, x42 : Int64) -> Int64 raise {
-            let s43 = (fn(x39 : Int64) -> ((Int64) -> Int64 raise) raise {
-              fn(x40 : Int64) -> Int64 raise {
+            let s43 = (fn(x39 : Int64) -> ((Int64) -> Int64 raise) {
+              fn(x40 : Int64) -> Int64 {
                 if (x39 >= x40) {
                   x39
                 } else {
@@ -386,8 +386,8 @@ pub fn max_var_depth(x35 : @kernel.Term) -> Int64 raise {
           }
         } else {
           @lib.itlist(fn(x46 : Int64, x47 : Int64) -> Int64 raise {
-            let s48 = (fn(x44 : Int64) -> ((Int64) -> Int64 raise) raise {
-              fn(x45 : Int64) -> Int64 raise {
+            let s48 = (fn(x44 : Int64) -> ((Int64) -> Int64 raise) {
+              fn(x45 : Int64) -> Int64 {
                 if (x44 >= x45) {
                   x44
                 } else {

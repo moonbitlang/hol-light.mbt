@@ -259,7 +259,7 @@ pub fn var_indexvar() -> @kernel.Thm
 
 pub fn var_snd_asg() -> @kernel.Thm
 
-pub fn var_tp(String) -> @kernel.HolType raise
+pub fn var_tp(String) -> @kernel.HolType
 
 pub fn when_par() -> @kernel.Thm
 

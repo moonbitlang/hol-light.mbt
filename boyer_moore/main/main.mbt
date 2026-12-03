@@ -290,10 +290,10 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
     ()
   }
   try {
-    let asl_1 = @lib.map(fn(x69 : (TB, @kernel.Thm)) -> @kernel.Term raise {
-      (fn(x67 : @kernel.Thm) -> @kernel.Term raise {
+    let asl_1 = @lib.map(fn(x69 : (TB, @kernel.Thm)) -> @kernel.Term {
+      (fn(x67 : @kernel.Thm) -> @kernel.Term {
         @kernel.concl(x67)
-      })((fn(x68 : (TB, @kernel.Thm)) -> @kernel.Thm raise {
+      })((fn(x68 : (TB, @kernel.Thm)) -> @kernel.Thm {
         x68.1
       })(x69))
     }, asl)
@@ -305,7 +305,7 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
         @bool.mk_neg(tm)
       }
     }
-    let neg_disj_disch : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x71 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+    let neg_disj_disch : (@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x71 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
       let tm_1 = x71
       fn(x72 : @kernel.Thm) -> @kernel.Thm raise {
         let th = x72
@@ -321,7 +321,7 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
     let tree = @waterfall.proof_print_newline(@waterfall.filtered_waterfall(heuristics.prepend(fn(x74 : (@kernel.Term, Bool)) -> (@list.List[(@kernel.Term, Bool)], (@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       @waterfall.clausal_form_heuristic(x74.0, x74.1)
     }), @list.List([]), (tm_2, false)))
-    let tml = @lib.map(fn(x75 : (@kernel.Term, Bool)) -> @kernel.Term raise {
+    let tml = @lib.map(fn(x75 : (@kernel.Term, Bool)) -> @kernel.Term {
       x75.0
     }, @waterfall.fringe_of_clause_tree(tree))
     let disjsl = @lib.map(@support.disj_list, tml)
@@ -337,7 +337,7 @@ pub fn[TA, TB] heuristic_tac(x65 : @list.List[((@kernel.Term, Bool)) -> (@list.L
         ("", @kernel.assume_rule(tm_3))
       }, asmtms), g)
     }, goals)
-    (@tactics.null_meta, hl_goals, fn(x87 : TA) -> ((@list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
+    (@tactics.null_meta, hl_goals, fn(x87 : TA) -> ((@list.List[@kernel.Thm]) -> @kernel.Thm raise) {
       fn(x88 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
         ((x80, x81) => proof_l(neg_disj_disch, goals, asl_1, tree, x80, x81))(x87, x88)
       }
@@ -548,6 +548,6 @@ pub fn[TA, TB] bm_induct_tac(x155 : (@list.List[(TB, @kernel.Thm)], @kernel.Term
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

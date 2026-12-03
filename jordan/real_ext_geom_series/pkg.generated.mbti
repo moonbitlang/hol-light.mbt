@@ -14,7 +14,7 @@ pub fn load_alone() -> Unit
 
 pub fn real_mul_rtimes() -> @kernel.Thm
 
-pub fn try_rule((@kernel.Thm) -> @kernel.Thm raise, @kernel.Thm) -> @kernel.Thm raise
+pub fn try_rule((@kernel.Thm) -> @kernel.Thm raise, @kernel.Thm) -> @kernel.Thm
 
 // Errors
 

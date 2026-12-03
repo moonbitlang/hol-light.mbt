@@ -33,7 +33,7 @@ pub fn satoracle(@sat_solvers.SatSolver, @kernel.Term) -> @kernel.Thm raise
 
 pub fn satprove(@sat_solvers.SatSolver, @kernel.Term) -> @kernel.Thm raise
 
-pub fn substringcontains(String, String) -> Bool raise
+pub fn substringcontains(String, String) -> Bool
 
 // Errors
 pub(all) suberror Sat_check_error {

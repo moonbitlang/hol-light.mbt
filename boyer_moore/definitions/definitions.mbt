@@ -15,7 +15,7 @@ pub fn recursive_calls(x1 : String, x2 : @kernel.Term) -> @list.List[@kernel.Ter
     }) {
       @list.List([tm])
     } else {
-      @lib.itlist(fn(x3 : @list.List[@kernel.Term], x4 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise {
+      @lib.itlist(fn(x3 : @list.List[@kernel.Term], x4 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
         @lib.list_append(x3, x4)
       }, @lib.map((x5 : @kernel.Term) => recursive_calls(name, x5), args), @list.List([]))
     }
@@ -49,7 +49,7 @@ pub fn no_new_terms(x8 : @kernel.Term, x9 : @kernel.Term) -> Bool raise {
   let tm = x9
   try {
     let args = @basics.strip_comb(app).1
-    @lib.itlist(fn(x10 : Bool, x11 : Bool) -> Bool raise {
+    @lib.itlist(fn(x10 : Bool, x11 : Bool) -> Bool {
       let x = x10
       let y = x11
       (x && y)
@@ -122,7 +122,7 @@ pub fn more_explicit_values(x20 : @kernel.Term, x21 : @kernel.Term) -> Bool rais
 
 ///|
 /// `good_properties`
-pub fn[TA, TB, TC, TD] good_properties(x22 : TA, x23 : TB, x24 : TC, x25 : TD) -> Bool raise {
+pub fn[TA, TB, TC, TD] good_properties(x22 : TA, x23 : TB, x24 : TC, x25 : TD) -> Bool {
   let _ = x22
   let _ = x23
   let _ = x24
@@ -131,6 +131,6 @@ pub fn[TA, TB, TC, TD] good_properties(x22 : TA, x23 : TB, x24 : TC, x25 : TD) -
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

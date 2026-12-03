@@ -2,7 +2,7 @@
 
 ///|
 /// parse_preterm
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   parse_preterm_c.set(@term_syntax.parse_preterm)
 }
 
@@ -32,7 +32,7 @@ pub fn[TA, TB] context_common(
   let vs = @kernel.freesl(hs.prepend(c))
   f(
     @lib.map(
-      fn(x10 : @kernel.Term) -> (String, @preterm.Pretype) raise {
+      fn(x10 : @kernel.Term) -> (String, @preterm.Pretype) {
         let x_1 = x10
         let t11 = @preterm.pretype_of_type(@kernel.type_of(x_1))
         (@printer.name_of(x_1), t11)
@@ -55,9 +55,9 @@ pub fn[TA, TB] context_tac(
   context_common(
     ttac,
     @lib.map(
-      fn(x16 : (TB, @kernel.Thm)) -> @kernel.Term raise {
-        (fn(x14 : @kernel.Thm) -> @kernel.Term raise { @kernel.concl(x14) })(
-          (fn(x15 : (TB, @kernel.Thm)) -> @kernel.Thm raise { x15.1 })(x16),
+      fn(x16 : (TB, @kernel.Thm)) -> @kernel.Term {
+        (fn(x14 : @kernel.Thm) -> @kernel.Term { @kernel.concl(x14) })(
+          (fn(x15 : (TB, @kernel.Thm)) -> @kernel.Thm { x15.1 })(x16),
         )
       },
       asms,
@@ -86,7 +86,7 @@ pub fn[TA, TB] parses_in_context(
     (@list.List[(TB, @kernel.Thm)], @kernel.Term),
   ) -> TA raise) raise,
   x21 : @list.List[String],
-) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise {
+) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) {
   let ttac = x20
   let ss = x21
   (x28 : (@list.List[(TB, @kernel.Thm)], @kernel.Term)) => {
@@ -114,7 +114,7 @@ pub fn[TA, TB] parses_in_context(
 pub fn[TA, TB] parse_in_context(
   x29 : (@kernel.Term) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise,
   x30 : String,
-) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise {
+) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) {
   let tac = x29
   let s = x30
   parses_in_context(
@@ -132,11 +132,11 @@ pub fn[TA, TB] parse_in_context(
 
 ///|
 /// type_of_forall
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   type_of_forall_c.set(fn(x37 : @kernel.Term) -> @kernel.HolType raise {
-    (fn(x36 : (@kernel.Term, @kernel.Term)) -> @kernel.HolType raise {
-      (fn(x34 : @kernel.Term) -> @kernel.HolType raise { @kernel.type_of(x34) })(
-        (fn(x35 : (@kernel.Term, @kernel.Term)) -> @kernel.Term raise { x35.0 })(
+    (fn(x36 : (@kernel.Term, @kernel.Term)) -> @kernel.HolType {
+      (fn(x34 : @kernel.Term) -> @kernel.HolType { @kernel.type_of(x34) })(
+        (fn(x35 : (@kernel.Term, @kernel.Term)) -> @kernel.Term { x35.0 })(
           x36,
         ),
       )
@@ -159,13 +159,13 @@ pub fn type_of_forall(x : @kernel.Term) -> @kernel.HolType raise {
 /// `force_type`
 pub fn force_type(
   x38 : @list.List[(String, @preterm.Pretype)]?,
-) -> ((String) -> ((@kernel.HolType) -> @kernel.Term raise) raise) raise {
+) -> ((String) -> ((@kernel.HolType) -> @kernel.Term raise) raise) {
   let _opt_ = x38
   let env = match _opt_ {
     Some(_sth_) => _sth_
     None => @list.List([])
   }
-  fn(x40 : String) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
+  fn(x40 : String) -> ((@kernel.HolType) -> @kernel.Term raise) {
     let s = x40
     fn(x41 : @kernel.HolType) -> @kernel.Term raise {
       let ty = x41
@@ -180,7 +180,7 @@ pub fn force_type(
 pub fn[TA, TB] bool_context_tac(
   x42 : (@kernel.Term) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise,
   x43 : String,
-) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) raise {
+) -> (((@list.List[(TB, @kernel.Thm)], @kernel.Term)) -> TA raise) {
   let ttac = x42
   let s = x43
   (x47 : (@list.List[(TB, @kernel.Thm)], @kernel.Term)) => {
@@ -219,7 +219,7 @@ pub fn subgoal_then(
       @list.List[@kernel.Thm],
     ) -> @kernel.Thm raise,
   ) raise) raise,
-) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise) raise {
+) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise) {
   let s = x48
   let ttac = x49
   bool_context_tac(
@@ -284,7 +284,7 @@ pub fn subgoal_then(
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise) raise {
+      ) raise) raise) {
         fn(
           x52 : (@kernel.Thm) -> ((
             (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -325,7 +325,7 @@ pub fn subgoal_then(
             ),
             @list.List[@kernel.Thm],
           ) -> @kernel.Thm raise,
-        ) raise) raise {
+        ) raise) {
           let s53 = @tactics.subgoal_then(x51, x52)
           fn(
             x54 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
@@ -383,7 +383,7 @@ pub fn subgoal_tac(
       ) -> @kernel.Thm raise,
     ) raise,
   ],
-) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise) raise {
+) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise) {
   let l = x56
   let s = x57
   let tacs = x58
@@ -451,7 +451,7 @@ pub fn subgoal_tac(
           ),
           @list.List[@kernel.Thm],
         ) -> @kernel.Thm raise,
-      ) raise) raise) raise {
+      ) raise) raise) {
         fn(
           x63 : @list.List[
             ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> (
@@ -549,7 +549,7 @@ pub fn subgoal_tac(
 
 ///|
 /// ABBREV_TAC
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   abbrev_tac_c.set((x67 : String) => bool_context_tac(@simp.abbrev_tac, x67))
 }
 
@@ -566,7 +566,7 @@ pub fn abbrev_tac(x : String) -> @tactics.Tactic raise {
 
 ///|
 /// ASM_CASES_TAC
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   asm_cases_tac_c.set((x68 : String) => {
     bool_context_tac(@class.asm_cases_tac, x68)
   })
@@ -585,7 +585,7 @@ pub fn asm_cases_tac(x : String) -> @tactics.Tactic raise {
 
 ///|
 /// BOOL_CASES_TAC
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   bool_cases_tac_c.set((x69 : String) => {
     bool_context_tac(@class.bool_cases_tac, x69)
   })
@@ -645,7 +645,7 @@ pub fn exists_tac(
 pub fn spec_tac(
   x75 : String,
   x76 : String,
-) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise) raise {
+) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactics.Goalstate raise) {
   let (u, x) = (x75, x76)
   parse_in_context(
     fn(
@@ -713,9 +713,9 @@ pub fn gen(x90 : String, x91 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x91
   @bool.gen(
     @lib.find(
-      fn(x94 : @kernel.Term) -> Bool raise {
-        (fn(x92 : String) -> Bool raise { s == x92 })(
-          (fn(x93 : @kernel.Term) -> String raise { @printer.name_of(x93) })(
+      fn(x94 : @kernel.Term) -> Bool {
+        (fn(x92 : String) -> Bool { s == x92 })(
+          (fn(x93 : @kernel.Term) -> String { @printer.name_of(x93) })(
             x94,
           ),
         )
@@ -730,10 +730,10 @@ pub fn gen(x90 : String, x91 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// GENL
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   genl_c.set(fn(
     x97 : @list.List[String],
-  ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  ) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     fn(x98 : @kernel.Thm) -> @kernel.Thm raise {
       ((x95 : @list.List[String], x96 : @kernel.Thm) => {
         @lib.itlist(gen, x95, x96)
@@ -808,7 +808,7 @@ fn step_7() -> Unit raise {
     @lib.map(
       fn(
         x107 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((String) -> @kernel.Thm raise) raise {
+      ) -> ((String) -> @kernel.Thm raise) {
         fn(x108 : String) -> @kernel.Thm raise {
           ((x105 : (@kernel.Term) -> @kernel.Thm raise, x106 : String) => {
             x105(@term_syntax.parse_term(x106))
@@ -858,7 +858,7 @@ fn step_8() -> Unit raise {
     @lib.map(
       fn(
         x111 : (@kernel.Term) -> @kernel.Thm raise,
-      ) -> ((String) -> @kernel.Thm raise) raise {
+      ) -> ((String) -> @kernel.Thm raise) {
         fn(x112 : String) -> @kernel.Thm raise {
           ((x109 : (@kernel.Term) -> @kernel.Thm raise, x110 : String) => {
             x109(@term_syntax.parse_term(x110))
@@ -878,7 +878,7 @@ fn step_8() -> Unit raise {
 
 ///|
 /// INT_ARITH
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   int_arith_c.set((x113 : String) => {
     @int.int_arith(@term_syntax.parse_term(x113))
   })

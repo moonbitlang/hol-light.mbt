@@ -2,7 +2,7 @@
 
 ///|
 /// testform_timer
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   testform_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -17,7 +17,7 @@ pub fn testform_timer() -> Ref[Double] {
 
 ///|
 /// combine_testforms_timer
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   combine_testforms_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -32,7 +32,7 @@ pub fn combine_testforms_timer() -> Ref[Double] {
 
 ///|
 /// condense_timer
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   condense_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -47,7 +47,7 @@ pub fn condense_timer() -> Ref[Double] {
 
 ///|
 /// inferisign_timer
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   inferisign_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -62,7 +62,7 @@ pub fn inferisign_timer() -> Ref[Double] {
 
 ///|
 /// matinsert_timer
-fn step_5() -> Unit raise {
+fn step_5() -> Unit {
   matinsert_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -77,7 +77,7 @@ pub fn matinsert_timer() -> Ref[Double] {
 
 ///|
 /// inferpsign_timer
-fn step_6() -> Unit raise {
+fn step_6() -> Unit {
   inferpsign_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -92,7 +92,7 @@ pub fn inferpsign_timer() -> Ref[Double] {
 
 ///|
 /// remove_column1_timer
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   remove_column1_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -107,7 +107,7 @@ pub fn remove_column1_timer() -> Ref[Double] {
 
 ///|
 /// add_infinities_timer
-fn step_8() -> Unit raise {
+fn step_8() -> Unit {
   add_infinities_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -122,7 +122,7 @@ pub fn add_infinities_timer() -> Ref[Double] {
 
 ///|
 /// remove_infinities_timer
-fn step_9() -> Unit raise {
+fn step_9() -> Unit {
   remove_infinities_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -137,7 +137,7 @@ pub fn remove_infinities_timer() -> Ref[Double] {
 
 ///|
 /// pdivides_timer
-fn step_10() -> Unit raise {
+fn step_10() -> Unit {
   pdivides_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -152,7 +152,7 @@ pub fn pdivides_timer() -> Ref[Double] {
 
 ///|
 /// duplicate_columns_timer
-fn step_11() -> Unit raise {
+fn step_11() -> Unit {
   duplicate_columns_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -167,7 +167,7 @@ pub fn duplicate_columns_timer() -> Ref[Double] {
 
 ///|
 /// unmonicize_mat_timer
-fn step_12() -> Unit raise {
+fn step_12() -> Unit {
   unmonicize_mat_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -182,7 +182,7 @@ pub fn unmonicize_mat_timer() -> Ref[Double] {
 
 ///|
 /// swap_head_col_timer
-fn step_13() -> Unit raise {
+fn step_13() -> Unit {
   swap_head_col_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -197,7 +197,7 @@ pub fn swap_head_col_timer() -> Ref[Double] {
 
 ///|
 /// replace_pol_timer
-fn step_14() -> Unit raise {
+fn step_14() -> Unit {
   replace_pol_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -212,7 +212,7 @@ pub fn replace_pol_timer() -> Ref[Double] {
 
 ///|
 /// unfactor_mat_timer
-fn step_15() -> Unit raise {
+fn step_15() -> Unit {
   unfactor_mat_timer_c.set(Ref::{ val: 0.0 })
 }
 
@@ -227,7 +227,7 @@ pub fn unfactor_mat_timer() -> Ref[Double] {
 
 ///|
 /// `reset_timers`
-pub fn reset_timers(x1 : Unit) -> Unit raise {
+pub fn reset_timers(x1 : Unit) -> Unit {
   let _ = x1
   {
     testform_timer().val = 0.0
@@ -293,7 +293,7 @@ pub fn reset_timers(x1 : Unit) -> Unit raise {
 
 ///|
 /// `print_timers`
-pub fn print_timers(x2 : Unit) -> Unit raise {
+pub fn print_timers(x2 : Unit) -> Unit {
   let _ = x2
   @pp.std_formatter.print_string("\n----------TIMERS---------\n\n")
   @pp.std_formatter.print_string("TESTFORM: ")
@@ -345,7 +345,7 @@ pub fn print_timers(x2 : Unit) -> Unit raise {
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   step_1()
   step_2()
   step_3()

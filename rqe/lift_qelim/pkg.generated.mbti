@@ -13,7 +13,7 @@ pub fn f_tm() -> @kernel.Term
 
 pub fn forall_thm() -> @kernel.Thm
 
-pub fn lift_qelim_conv((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, (@kernel.Term) -> @kernel.Thm raise, (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn lift_qelim_conv((@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise, (@kernel.Term) -> @kernel.Thm raise, (@list.List[@kernel.Term]) -> ((@kernel.Term) -> @kernel.Thm raise) raise) -> (@kernel.Term) -> @kernel.Thm raise
 
 pub fn load() -> Unit
 

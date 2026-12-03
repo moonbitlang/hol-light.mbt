@@ -42,6 +42,6 @@ pub fn log_interval(x5 : Int64, x6 : @informal_interval.Interval) -> @informal_i
 }
 
 ///|
-fn load_steps() -> Unit raise {
+fn load_steps() -> Unit {
   ()
 }

@@ -262,13 +262,13 @@ fn step_2() -> Unit raise {
   let s_length = @kernel.mk_const("LENGTH", @list.List([(s_ty, @kernel.aty)]))
   let sl_length = @kernel.mk_const("LENGTH", @list.List([(sl_ty, @kernel.aty)]))
   let imat_1 = @term_syntax.parse_term("interpmat")
-  inferpt_c.set(fn(x33 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Thm]) -> ((@kernel.Thm) -> ((@list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) raise {
+  inferpt_c.set(fn(x33 : @list.List[@kernel.Term]) -> ((@list.List[@kernel.Thm]) -> ((@kernel.Thm) -> ((@list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise) {
     let vars = x33
-    fn(x34 : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> ((@list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise) raise) raise {
+    fn(x34 : @list.List[@kernel.Thm]) -> ((@kernel.Thm) -> ((@list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise) raise) {
       let sgns = x34
-      fn(x35 : @kernel.Thm) -> ((@list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise) raise {
+      fn(x35 : @kernel.Thm) -> ((@list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise) {
         let mat_thm = x35
-        fn(x36 : @list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) raise {
+        fn(x36 : @list.List[@kernel.Thm]) -> ((Int64) -> @kernel.Thm raise) {
           let div_thms = x36
           fn(x37 : Int64) -> @kernel.Thm raise {
             let ind = x37
@@ -445,7 +445,7 @@ pub fn itdivs() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// itvars, itsgns, itmat, itdivs
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   let t51 = Ref::{ val: @list.List([]) }
   let t52 = Ref::{ val: @bool.truth() }
   let t53 = Ref::{ val: @list.List([]) }

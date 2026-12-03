@@ -10,9 +10,9 @@ import {
 // Values
 pub fn basic_rewrites() -> @ref.Ref[@list.List[@kernel.Thm]]
 
-pub fn extend_num_rewrites(@list.List[@kernel.Thm]) -> Unit raise
+pub fn extend_num_rewrites(@list.List[@kernel.Thm]) -> Unit
 
-pub fn extend_real_rewrites(@list.List[@kernel.Thm]) -> Unit raise
+pub fn extend_real_rewrites(@list.List[@kernel.Thm]) -> Unit
 
 pub fn load() -> Unit
 

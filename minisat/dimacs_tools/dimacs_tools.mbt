@@ -2,7 +2,7 @@
 
 ///|
 /// sat_var_map
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   sat_var_map_c.set(Ref::{ val: (1L, @sat_common_tools.empty()) })
 }
 
@@ -90,7 +90,7 @@ pub fn lookup_sat_num(x4 : Int64) -> @kernel.Term raise {
 pub fn showsatvarmap(x5 : Unit) -> ((Int64, @list.List[(@kernel.Term, Int64)])) raise {
   let _ = x5
   let (c, st) = sat_var_map().val
-  (c, @lib.map(fn(x6 : (@kernel.Term, (@kernel.Term, Int64))) -> (@kernel.Term, Int64) raise {
+  (c, @lib.map(fn(x6 : (@kernel.Term, (@kernel.Term, Int64))) -> (@kernel.Term, Int64) {
     x6.1
   }, @sat_common_tools.tm_listitems(st)))
 }
@@ -163,7 +163,7 @@ pub fn termtodimacs(x12 : @kernel.Term) -> @list.List[@list.List[(Bool, Int64)]]
 
 ///|
 /// prefix
-fn step_3() -> Unit raise {
+fn step_3() -> Unit {
   prefix_c.set(Ref::{ val: "v" })
 }
 
@@ -226,7 +226,7 @@ pub fn dimacstoterm(x24 : @list.List[Int64]) -> @kernel.Term raise {
 
 ///|
 /// `literalToString`
-pub fn literaltostring(x25 : Bool, x26 : Int64) -> String raise {
+pub fn literaltostring(x25 : Bool, x26 : Int64) -> String {
   let b = x25
   let n = x26
   if b {
@@ -238,7 +238,7 @@ pub fn literaltostring(x25 : Bool, x26 : Int64) -> String raise {
 
 ///|
 /// tmp_name
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   tmp_name_c.set(Ref::{ val: "undefined" })
 }
 
@@ -266,7 +266,7 @@ pub fn termtodimacsfile(x27 : String?, x28 : @kernel.Term, x29 : Int64) -> Strin
     None => (tmp + ".cnf")
   }
   let outstr = @lib.open_out(tmpname)
-  let out : (String) -> Unit raise = fn(x30 : String) -> Unit raise {
+  let out : (String) -> Unit raise = fn(x30 : String) -> Unit {
     let s = x30
     @lib.output_string(outstr, s)
   }

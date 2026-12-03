@@ -13,13 +13,7 @@ pub fn load() -> Unit {
   @informal_interval.load()
   @informal_interval.load()
   @theory.begin_theory("Formal_ineqs/informal/informal_poly")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_poly.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }
 
@@ -33,12 +27,6 @@ pub fn load_alone() -> Unit {
   loaded.val = true
   @informal_interval.load()
   @theory.begin_theory("Formal_ineqs/informal/informal_poly")
-  load_steps() catch {
-    e =>
-      abort(
-        "HOL Light: loading Formal_ineqs/informal/informal_poly.ml failed: " +
-        e.to_string(),
-      )
-  }
+  load_steps()
   @theory.end_theory()
 }

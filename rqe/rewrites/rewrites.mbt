@@ -35,7 +35,7 @@ pub fn num_simp_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `extend_num_rewrites`
-pub fn extend_num_rewrites(x4 : @list.List[@kernel.Thm]) -> Unit raise {
+pub fn extend_num_rewrites(x4 : @list.List[@kernel.Thm]) -> Unit {
   let l = x4
   {
     num_rewrites().val = (num_rewrites().val).concat(l)
@@ -64,7 +64,7 @@ pub fn real_rewrites() -> Ref[@list.List[@kernel.Thm]] {
 
 ///|
 /// REAL_ELIM
-fn step_4() -> Unit raise {
+fn step_4() -> Unit {
   real_elim_c.set(Ref::{ val: @list.List([@real.real_lt_inv(), @realax.real_add_sym(), @realax.real_add_assoc(), @realax.real_mul_sym(), @realax.real_mul_assoc(), @analysis.real_lt_le(), @analysis.real_le_lt(), @realax.real_div()]) })
 }
 
@@ -110,7 +110,7 @@ pub fn real_solve_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `extend_real_rewrites`
-pub fn extend_real_rewrites(x10 : @list.List[@kernel.Thm]) -> Unit raise {
+pub fn extend_real_rewrites(x10 : @list.List[@kernel.Thm]) -> Unit {
   let l = x10
   {
     real_rewrites().val = (real_rewrites().val).concat(l)
@@ -120,7 +120,7 @@ pub fn extend_real_rewrites(x10 : @list.List[@kernel.Thm]) -> Unit raise {
 
 ///|
 /// BASIC_REWRITES
-fn step_7() -> Unit raise {
+fn step_7() -> Unit {
   let t11 = num_rewrites().val
   basic_rewrites_c.set(Ref::{ val: (real_rewrites().val).concat(t11) })
 }

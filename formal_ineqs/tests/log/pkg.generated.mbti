@@ -12,7 +12,7 @@ pub fn close_all_logs(Unit) -> Unit raise
 
 pub fn close_log(String) -> Unit raise
 
-pub fn get_dir(String) -> String raise
+pub fn get_dir(String) -> String
 
 pub fn load() -> Unit
 

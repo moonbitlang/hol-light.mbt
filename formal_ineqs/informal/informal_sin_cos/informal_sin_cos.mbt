@@ -13,7 +13,7 @@ pub fn fact(x1 : @num.Num) -> @num.Num raise {
 
 ///|
 /// one
-fn step_1() -> Unit raise {
+fn step_1() -> Unit {
   one_c.set(@informal_float.mk_small_num_float(1L))
 }
 
@@ -28,7 +28,7 @@ pub fn one() -> @informal_float.Ifloat {
 
 ///|
 /// neg_one
-fn step_2() -> Unit raise {
+fn step_2() -> Unit {
   let t2 = @informal_float.mk_small_num_float(1L)
   neg_one_c.set(@informal_float.neg_float(t2.0, t2.1, t2.2))
 }
@@ -109,7 +109,7 @@ pub fn n_of_p_cos(x12 : Double, x13 : Int64, x14 : (Int64) -> Bool raise) -> Int
 /// `mk_cos_upper`
 pub fn mk_cos_upper(x17 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x17
-  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x18 : Int64) -> Bool raise {
+  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x18 : Int64) -> Bool {
     let i = x18
     ((i & 1L) == 0L)
   })
@@ -120,7 +120,7 @@ pub fn mk_cos_upper(x17 : Int64) -> ((@list.List[@informal_interval.Interval], @
 /// `mk_cos_lower`
 pub fn mk_cos_lower(x19 : Int64) -> ((@list.List[@informal_interval.Interval], @list.List[@informal_interval.Interval])) raise {
   let pp = x19
-  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x20 : Int64) -> Bool raise {
+  let n = n_of_p_cos((2.0 * @lib.float_atan(1.0)), pp, fn(x20 : Int64) -> Bool {
     let i = x20
     ((i & 1L) == 1L)
   })
@@ -132,7 +132,7 @@ pub fn mk_cos_lower(x19 : Int64) -> ((@list.List[@informal_interval.Interval], @
 fn step_3() -> Unit raise {
   let tables = @lib.array_init(21L, mk_cos_upper)
   let one_1 = @informal_float.mk_small_num_float(1L)
-  cos_high_raw_c.set(fn(x21 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  cos_high_raw_c.set(fn(x21 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x21
     fn(x22 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x22
@@ -168,7 +168,7 @@ fn step_4() -> Unit raise {
   let tables = @lib.array_init(21L, mk_cos_lower)
   let t23 = @informal_float.mk_small_num_float(1L)
   let neg_one_1 = @informal_float.neg_float(t23.0, t23.1, t23.2)
-  cos_low_raw_c.set(fn(x24 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) raise {
+  cos_low_raw_c.set(fn(x24 : Int64) -> ((@informal_float.Ifloat) -> @informal_float.Ifloat raise) {
     let pp = x24
     fn(x25 : @informal_float.Ifloat) -> @informal_float.Ifloat raise {
       let x = x25
@@ -396,7 +396,7 @@ pub(all) suberror Correction_failed {
 
 ///|
 /// get_i
-fn step_8() -> Unit raise {
+fn step_8() -> Unit {
   let f_pi = 3.14159265358979323846
   let f_2_pi = 6.28318530717958647693
   get_i_c.set(fn(x44 : @informal_float.Ifloat) -> Int64 raise {
@@ -427,7 +427,7 @@ pub fn get_i(x : @informal_float.Ifloat) -> Int64 raise {
 
 ///|
 /// `reduction_zero`
-pub fn[TA, TB] reduction_zero(x45 : TA, x46 : TB) -> ((TA, TB)) raise {
+pub fn[TA, TB] reduction_zero(x45 : TA, x46 : TB) -> ((TA, TB)) {
   let a = x45
   let b = x46
   (a, b)

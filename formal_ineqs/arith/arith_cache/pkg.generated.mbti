@@ -38,7 +38,7 @@ pub fn mul_counter() -> @ref.Ref[Int64]
 
 pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit raise
+pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit
 
 pub fn num_tm_hash(@kernel.Term) -> String raise
 
@@ -48,7 +48,7 @@ pub fn op_tm_hash(@kernel.Term) -> String raise
 
 pub fn pre_counter() -> @ref.Ref[Int64]
 
-pub fn print_stat(Unit) -> Unit raise
+pub fn print_stat(Unit) -> Unit
 
 pub fn raw_add_conv_hash(@kernel.Term) -> @kernel.Thm raise
 
@@ -76,9 +76,9 @@ pub fn raw_sub_hash_conv(@kernel.Term) -> @kernel.Thm raise
 
 pub fn raw_suc_conv_hash(@kernel.Term) -> @kernel.Thm raise
 
-pub fn reset_cache(Unit) -> Unit raise
+pub fn reset_cache(Unit) -> Unit
 
-pub fn reset_stat(Unit) -> Unit raise
+pub fn reset_stat(Unit) -> Unit
 
 pub fn sub_counter() -> @ref.Ref[Int64]
 

@@ -26,7 +26,7 @@ pub fn matinsert_timer() -> @ref.Ref[Double]
 
 pub fn pdivides_timer() -> @ref.Ref[Double]
 
-pub fn print_timers(Unit) -> Unit raise
+pub fn print_timers(Unit) -> Unit
 
 pub fn remove_column1_timer() -> @ref.Ref[Double]
 
@@ -34,7 +34,7 @@ pub fn remove_infinities_timer() -> @ref.Ref[Double]
 
 pub fn replace_pol_timer() -> @ref.Ref[Double]
 
-pub fn reset_timers(Unit) -> Unit raise
+pub fn reset_timers(Unit) -> Unit
 
 pub fn swap_head_col_timer() -> @ref.Ref[Double]
 

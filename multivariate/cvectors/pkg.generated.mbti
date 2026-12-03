@@ -353,9 +353,9 @@ pub fn cvector_im_vector_to_cvector_im() -> @kernel.Thm
 
 pub fn cvector_im_vector_to_cvector_re_im() -> @kernel.Thm
 
-pub fn cvector_map_property(@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
+pub fn cvector_map_property(@kernel.Term) -> (@kernel.Thm) -> @kernel.Thm raise
 
-pub fn cvector_map_property_v1(@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
+pub fn cvector_map_property_v1(@kernel.Term) -> (@kernel.Thm) -> @kernel.Thm raise
 
 pub fn cvector_mul() -> @kernel.Thm
 

@@ -1214,7 +1214,7 @@ pub fn cx_neg() -> @kernel.Thm {
 /// CX_INV
 fn step_82() -> Unit raise {
   let t29 = @meson.asm_meson_tac(@list.List([@analysis.real_mul_rinv()]))
-  let t28 = @simp.gen_rewrite_tac(fn(x25 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t28 = @simp.gen_rewrite_tac(fn(x25 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s26 = @equal.land_conv(x25)
     fn(x27 : @kernel.Term) -> @kernel.Thm raise {
       s26(x27)
@@ -1584,13 +1584,13 @@ fn step_103() -> Unit raise {
   let t79 = @simp.simp_tac(@list.List([@analysis.real_le_square(), @calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (x : Real) && real_of_num(0) <= (y : Real) → (x + y == real_of_num(0)) == (x == real_of_num(0) && y == real_of_num(0))"))]))
   let t78 = @simp.rewrite_tac(@list.List([complex_eq(), re(), im(), cx_def()]))
   let t77 = @simp.simp_tac(@list.List([@realarith.real_pow_2(), @analysis.real_le_square(), @realarith.real_le_add(), @analysis.real_pos(), @real.sqrt_inj()]))
-  let t76 = @simp.gen_rewrite_tac(fn(x75 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x69 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t76 = @simp.gen_rewrite_tac(fn(x75 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x69 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s70 = @equal.land_conv(x69)
       fn(x71 : @kernel.Term) -> @kernel.Thm raise {
         s70(x71)
       }
-    })((fn(x72 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x72 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s73 = @equal.rand_conv(x72)
       fn(x74 : @kernel.Term) -> @kernel.Thm raise {
         s73(x74)
@@ -1762,7 +1762,7 @@ fn step_112() -> Unit raise {
   let t112 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(((rw : Real) + (rz : Real)) * (rw + rz) + ((iw : Real) + (iz : Real)) * (iw + iz) <= rw * rw + iw * iw + (rz * rz + iz * iz + real_of_num(2) * (other : Real))) == (rw * rz + iw * iz <= other)"))]))
   let t111 = @simp.simp_tac(@list.List([@real.sqrt_pow_2(), @realarith.real_pow_2(), @realarith.real_le_add(), @analysis.real_le_square()]))
   let t110 = @simp.rewrite_tac(@list.List([@equal.gsym(@realarith.real_pow_2())]))
-  let t109 = @simp.gen_rewrite_tac(fn(x106 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t109 = @simp.gen_rewrite_tac(fn(x106 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s107 = @equal.rand_conv(x106)
     fn(x108 : @kernel.Term) -> @kernel.Thm raise {
       s107(x108)
@@ -2085,7 +2085,7 @@ pub fn mk_complex_const(x : @num.Num) -> @kernel.Term raise {
 /// COMPLEX_RAT_MUL_CONV
 fn step_130() -> Unit raise {
   let t143 = @equal.rand_conv(@calc_rat.real_rat_mul_conv)
-  complex_rat_mul_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x142 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  complex_rat_mul_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x142 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x142
   }, @list.List([@equal.gsym(cx_mul())])), t143))
 }
@@ -2103,7 +2103,7 @@ pub fn complex_rat_mul_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// COMPLEX_RAT_ADD_CONV
 fn step_131() -> Unit raise {
   let t145 = @equal.rand_conv(@calc_rat.real_rat_add_conv)
-  complex_rat_add_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x144 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  complex_rat_add_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x144 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x144
   }, @list.List([@equal.gsym(cx_add())])), t145))
 }
@@ -2120,7 +2120,7 @@ pub fn complex_rat_add_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// COMPLEX_RAT_EQ_CONV
 fn step_132() -> Unit raise {
-  complex_rat_eq_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x146 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  complex_rat_eq_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x146 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x146
   }, @list.List([cx_inj()])), @calc_rat.real_rat_eq_conv))
 }
@@ -2252,8 +2252,8 @@ pub fn complex_poly_conv_v1(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// COMPLEX_POLY_NEG_CONV, COMPLEX_POLY_ADD_CONV, COMPLEX_POLY_SUB_CONV, COMPLEX_POLY_MUL_CONV, COMPLEX_POLY_POW_CONV, COMPLEX_POLY_CONV
 fn step_136() -> Unit raise {
-  let (complex_poly_neg_conv, complex_poly_add_conv, complex_poly_sub_conv, complex_poly_mul_conv, complex_poly_pow_conv, complex_poly_conv) = @normalizer.semiring_normalizers_conv(complex_poly_clauses())(complex_poly_neg_clauses())((is_complex_const, complex_rat_add_conv, complex_rat_mul_conv, complex_rat_pow_conv))(fn(x149 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) raise {
-    fn(x150 : @kernel.Term) -> Bool raise {
+  let (complex_poly_neg_conv, complex_poly_add_conv, complex_poly_sub_conv, complex_poly_mul_conv, complex_poly_pow_conv, complex_poly_conv) = @normalizer.semiring_normalizers_conv(complex_poly_clauses())(complex_poly_neg_clauses())((is_complex_const, complex_rat_add_conv, complex_rat_mul_conv, complex_rat_pow_conv))(fn(x149 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
+    fn(x150 : @kernel.Term) -> Bool {
       (@lib.compare(x149, x150) < 0)
     }
   })
@@ -2269,7 +2269,7 @@ fn step_136() -> Unit raise {
 /// COMPLEX_RAT_INV_CONV
 fn step_137() -> Unit raise {
   let t152 = @equal.rand_conv(@calc_rat.real_rat_inv_conv)
-  complex_rat_inv_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x151 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  complex_rat_inv_conv_c.set(@equal.thenc(@simp.gen_rewrite_conv(fn(x151 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     x151
   }, @list.List([@equal.gsym(cx_inv())])), t152))
 }
@@ -2417,13 +2417,13 @@ fn step_141() -> Unit raise {
   let t162 = @tactics.then_tac(@simp.rewrite_tac(@list.List([complex_entire(), simple_complex_arith(@term_syntax.parse_term("(complex_add(complex_mul((w : Complex), (y : Complex)), complex_mul((x : Complex), (z : Complex))) == complex_add(complex_mul(w, z), complex_mul(x, y))) == (complex_mul(complex_sub(w, x), complex_sub(y, z)) == Cx(real_of_num(0)))"))])), simple_complex_arith_tac)
   let complex_integral = @tactics.prove(@term_syntax.parse_term("(∀ x : Complex, complex_mul(Cx(real_of_num(0)), x) == Cx(real_of_num(0))) && (∀ x : Complex, ∀ y : Complex, ∀ z : Complex, (complex_add(x, y) == complex_add(x, z)) == (y == z)) && (∀ w : Complex, ∀ x : Complex, ∀ y : Complex, ∀ z : Complex, (complex_add(complex_mul(w, y), complex_mul(x, z)) == complex_add(complex_mul(w, z), complex_mul(x, y))) == (w == x || y == z))"), t162)
   let t171 = @meson.meson_tac(@list.List([complex_mul_rinv(), complex_mul_lzero(), simple_complex_arith(@term_syntax.parse_term("!(Cx(real_of_num(1)) == Cx(real_of_num(0)))"))]))
-  let t170 = @simp.gen_rewrite_tac(fn(x169 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
-    (fn(x163 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+  let t170 = @simp.gen_rewrite_tac(fn(x169 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+    (fn(x163 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s164 = @equal.land_conv(x163)
       fn(x165 : @kernel.Term) -> @kernel.Thm raise {
         s164(x165)
       }
-    })((fn(x166 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+    })((fn(x166 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s167 = @equal.rand_conv(x166)
       fn(x168 : @kernel.Term) -> @kernel.Thm raise {
         s167(x168)
@@ -2472,7 +2472,7 @@ fn step_143() -> Unit raise {
   let t191 = @tactics.conv_tac(@calc_rat.real_field)
   let t190 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.real_sos_eq_0())]))
   let t189 = @simp.rewrite_tac(@list.List([complex_mul(), complex_inv(), re(), im(), complex_eq(), cx_def()]))
-  let t188 = @tactics.repeat_tac(@tactics.pop_assum(fn(x185 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t188 = @tactics.repeat_tac(@tactics.pop_assum(fn(x185 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s186 = @tactics.mp_tac(x185)
     fn(x187 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s186(x187)
@@ -2538,7 +2538,7 @@ fn step_146() -> Unit raise {
     let t = x203
     @tactics.mp_tac(@bool.spec(t, complex_mul_rinv()))
   }, @list.List([@term_syntax.parse_term("(x : Complex)"), t205]))
-  let t202 = @tactics.pop_assum(fn(x199 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
+  let t202 = @tactics.pop_assum(fn(x199 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) {
     let s200 = @tactics.mp_tac(x199)
     fn(x201 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
       s200(x201)
@@ -2567,7 +2567,7 @@ fn step_147() -> Unit raise {
   let setup_conv : (@kernel.Term) -> @kernel.Thm raise = @equal.thenc(@equal.thenc(@canon.nnf_conv, @canon.weak_cnf_conv), @canon.conj_canon_conv)
   let inv_tm = @term_syntax.parse_term("complex_inv")
   let t211 = @term_syntax.parse_term("complex_div")
-  let is_div : (@kernel.Term) -> Bool raise = fn(x213 : @kernel.Term) -> Bool raise {
+  let is_div : (@kernel.Term) -> Bool raise = fn(x213 : @kernel.Term) -> Bool {
     ((x212 : @kernel.Term) => @basics.is_binop(t211, x212))(x213)
   }
   let is_inv : (@kernel.Term) -> Bool raise = fn(x214 : @kernel.Term) -> Bool raise {
@@ -2576,7 +2576,7 @@ fn step_147() -> Unit raise {
   }
   let lemma_inv = @meson.meson(@list.List([complex_mul_rinv()]), @term_syntax.parse_term("∀ x : Complex, x == Cx(real_of_num(0)) || complex_mul(x, complex_inv(x)) == Cx(real_of_num(1))"))
   let dcases : (@kernel.Thm) -> @kernel.Thm raise = @drule.match_mp(@class.taut(@term_syntax.parse_term("((p : Bool) || (q : Bool)) && ((r : Bool) || (s : Bool)) → (p || r) || q && s")))
-  let cases_rule : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x215 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+  let cases_rule : (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise = fn(x215 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
     let th1 = x215
     fn(x216 : @kernel.Thm) -> @kernel.Thm raise {
       let th2 = x216
@@ -2597,7 +2597,7 @@ fn step_147() -> Unit raise {
         let s221 = cases_rule(x219)
         s221(x220)
       }, @lib.map(fn(x224 : @kernel.Term) -> @kernel.Thm raise {
-        (fn(x222 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+        (fn(x222 : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) {
           fn(x223 : @kernel.Thm) -> @kernel.Thm raise {
             @bool.spec(x222, x223)
           }
