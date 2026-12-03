@@ -17,7 +17,7 @@ pub fn cleanmathfontsforhol_light(x2 : String) -> String raise {
     match lostringpairs {
       Empty => s_1
       More(hd, tail=tl) => {
-        let s_2 = @lib.str_global_replace(@lib.str_regexp(hd.0), hd.1, s_1)
+        let s_2 = s_1.replace_all(old=hd.0, new=hd.1)
         clean(s_2, tl)
       }
     }
@@ -144,7 +144,7 @@ pub fn x_genl_tac(x58 : @list.List[String]) -> @tactics.Tactic raise {
 /// `intro_TAC`
 pub fn intro_tac(x62 : String) -> @tactics.Tactic raise {
   let s = x62
-  @theorems.intro_tac(@lib.str_global_replace(@lib.str_regexp(","), ";", s))
+  @theorems.intro_tac(s.replace_all(old=",", new=";"))
 }
 
 ///|

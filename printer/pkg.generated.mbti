@@ -12,8 +12,6 @@ import {
 // Values
 pub fn binders() -> @list.List[String]
 
-pub fn delete_user_color_printer(String) -> Unit raise
-
 pub fn delete_user_printer(String) -> Unit raise
 
 pub fn formatter_of_out_channel(@lib.OutChannel) -> @pp.Formatter
@@ -21,8 +19,6 @@ pub fn formatter_of_out_channel(@lib.OutChannel) -> @pp.Formatter
 pub fn get_infix_status(String) -> (Int64, String) raise
 
 pub fn infixes() -> @list.List[(String, (Int64, String))]
-
-pub fn install_user_color_printer(String, (@pp.Formatter, @kernel.Term) -> Unit raise) -> Unit
 
 pub fn install_user_printer(String, (@pp.Formatter, @kernel.Term) -> Unit raise) -> Unit
 
@@ -50,27 +46,11 @@ pub fn parse_as_prefix(String) -> Unit
 
 pub fn parses_as_binder(String) -> Bool
 
-pub fn pp_print_colored_binder(@pp.Formatter, String) -> Unit
-
-pub fn pp_print_colored_const(@pp.Formatter, String) -> Unit
-
-pub fn pp_print_colored_infix(@pp.Formatter, String) -> Unit
-
-pub fn pp_print_colored_prefix(@pp.Formatter, String) -> Unit
-
-pub fn pp_print_colored_qterm(@pp.Formatter, @kernel.Term) -> Unit raise
-
-pub fn pp_print_colored_qtype(@pp.Formatter, @kernel.HolType) -> Unit raise
-
 pub fn pp_print_colored_resword(@pp.Formatter, String) -> Unit
 
 pub fn pp_print_colored_term(@pp.Formatter, @kernel.Term) -> Unit raise
 
-pub fn pp_print_colored_thm(@pp.Formatter, @kernel.Thm) -> Unit raise
-
 pub fn pp_print_colored_type(@pp.Formatter, @kernel.HolType) -> Unit raise
-
-pub fn pp_print_colored_tyvar(@pp.Formatter, String) -> Unit
 
 pub fn pp_print_qterm(@pp.Formatter, @kernel.Term) -> Unit raise
 
@@ -94,8 +74,6 @@ pub fn print_thm(@kernel.Thm) -> Unit raise
 
 pub fn[T] print_to_string((@pp.Formatter) -> ((T) -> Unit raise) raise) -> ((T) -> String raise) raise
 
-pub fn print_type(@kernel.HolType) -> Unit raise
-
 pub let print_types_of_subterms : @ref.Ref[Int64]
 
 pub fn string_of_term(@kernel.Term) -> String raise
@@ -108,11 +86,7 @@ pub let the_interface : @ref.Ref[@list.List[(String, (String, @kernel.HolType))]
 
 pub let the_overload_skeletons : @ref.Ref[@list.List[(String, @kernel.HolType)]]
 
-pub fn unparse_as_binder(String) -> Unit
-
 pub fn unparse_as_infix(String) -> Unit
-
-pub fn unparse_as_prefix(String) -> Unit
 
 // Errors
 

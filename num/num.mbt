@@ -133,22 +133,6 @@ pub fn num_of_big_int(n : @bigint.BigInt) -> Num {
 }
 
 ///|
-/// Parse a decimal integer, optionally negative.
-pub fn num_of_decimal(s : String) -> Num raise {
-  let chars : Array[Char] = s.iter().collect()
-  let mut ok = chars.length() > 0
-  for i, c in chars {
-    if !((c >= '0' && c <= '9') || (i == 0 && c == '-' && chars.length() > 1)) {
-      ok = false
-    }
-  }
-  if !ok {
-    raise Failure("num_of_string")
-  }
-  of_big(try! @string.parse_bigint(s))
-}
-
-///|
 pub let num_0 : Num = num_of_int(0)
 
 ///|
@@ -329,12 +313,6 @@ pub fn eq_num(a : Num, b : Num) -> Bool {
 }
 
 ///|
-/// `<>/`
-pub fn ne_num(a : Num, b : Num) -> Bool {
-  a != b
-}
-
-///|
 /// `</`
 pub fn lt_num(a : Num, b : Num) -> Bool {
   a < b
@@ -361,15 +339,6 @@ pub fn ge_num(a : Num, b : Num) -> Bool {
 ///|
 pub fn max_num(a : Num, b : Num) -> Num {
   if a < b {
-    b
-  } else {
-    a
-  }
-}
-
-///|
-pub fn min_num(a : Num, b : Num) -> Num {
-  if a > b {
     b
   } else {
     a

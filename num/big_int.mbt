@@ -149,12 +149,6 @@ pub fn mult_int_big_int(n : Int64, a : @bigint.BigInt) -> @bigint.BigInt {
 }
 
 ///|
-/// `Big_int.add_int_big_int`
-pub fn add_int_big_int(n : Int64, a : @bigint.BigInt) -> @bigint.BigInt {
-  @bigint.BigInt::from_int64(n) + a
-}
-
-///|
 /// `Big_int.mod_big_int`: the remainder of `quomod_big_int` (not negative).
 pub fn mod_big_int(
   a : @bigint.BigInt,
@@ -173,8 +167,3 @@ pub fn abs_big_int(a : @bigint.BigInt) -> @bigint.BigInt {
   }
 }
 
-///|
-/// `Big_int.minus_big_int`
-pub fn minus_big_int(a : @bigint.BigInt) -> @bigint.BigInt {
-  -a
-}

@@ -20,8 +20,7 @@ test "command replay: same shape and inputs, any file names" {
 test "channels on in-memory files" {
   let oc = open_out("/tmp/chan.txt")
   output_string(oc, "p cnf 2 1\n")
-  output_string(oc, "1 -2 0")
-  output_char(oc, '\n')
+  output_string(oc, "1 -2 0\n")
   close_out(oc)
   let ic = open_in("/tmp/chan.txt")
   inspect(input_line(ic), content="p cnf 2 1")
@@ -46,27 +45,6 @@ test "channels on in-memory files" {
 }
 
 ///|
-test "Str on Minisat's uses" {
-  let blank = str_regexp("[ \n\t\r]")
-  inspect(str_split(blank, " a  b c ").to_array().join("|"), content="a||b|c")
-  inspect(str_split(blank, "").to_array().length(), content="0")
-  let sat = str_regexp("SAT")
-  inspect(str_search_forward(sat, "UNSAT SAT", 0L), content="2")
-  inspect(str_search_forward(sat, "UNSAT SAT", 3L), content="6")
-  inspect(str_search_backward(str_regexp("0"), "1 0 2 0", 7L), content="6")
-  inspect(str_string_before("abcdef", 2L), content="ab")
-  inspect(str_string_after("abcdef", 2L), content="cdef")
-  let r = try {
-    ignore(str_regexp("\\(a"))
-    "made"
-  } catch {
-    Failure(m) => m
-    _ => "refused"
-  }
-  inspect(r, content="\\( group not closed by \\)")
-}
-
-///|
 test "command replay: file names inside the files" {
   replay_command(
     "solve <F1> > <F2>",
@@ -86,21 +64,7 @@ test "Filename.quote" {
 }
 
 ///|
-test "Stream and Char.escaped" {
-  let st = stream_of_string("a b")
-  inspect(stream_peek(st) is None, content="false")
-  inspect(stream_next(st), content="a")
-  stream_junk(st)
-  inspect(stream_next(st), content="b")
-  inspect(stream_peek(st) is None, content="true")
-  let r = try {
-    ignore(stream_next(st))
-    "more"
-  } catch {
-    StreamFailure => "Stream.Failure"
-    _ => "other"
-  }
-  inspect(r, content="Stream.Failure")
+test "Char.escaped" {
   inspect(
     char_escaped('a') + char_escaped('\n') + char_escaped('\''),
     content="a\\n\\'",

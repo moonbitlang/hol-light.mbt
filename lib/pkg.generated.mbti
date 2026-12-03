@@ -11,8 +11,6 @@ import {
 }
 
 // Values
-pub fn abs_int(Int32) -> Int32
-
 pub fn[A, B, C] allpairs((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise?
 
 pub fn[K : OCompare + OHash, V] apply(Func[K, V], K) -> V raise
@@ -29,8 +27,6 @@ pub fn[A] array_get(FixedArray[A], Int32) -> A raise
 
 pub fn[A] array_init(Int64, (Int64) -> A raise?) -> FixedArray[A] raise
 
-pub fn[A] array_iter((A) -> Unit raise?, FixedArray[A]) -> Unit raise?
-
 pub fn[A] array_iteri((Int64, A) -> Unit raise?, FixedArray[A]) -> Unit raise?
 
 pub fn[A] array_length(FixedArray[A]) -> Int32
@@ -44,8 +40,6 @@ pub fn[A] array_of_list(@list.List[A]) -> FixedArray[A]
 pub fn[A] array_set(FixedArray[A], Int32, A) -> Unit raise
 
 pub fn[A] array_to_list(FixedArray[A]) -> @list.List[A]
-
-pub fn asr(Int32, Int32) -> Int32
 
 pub fn[A : OCompare, B] assoc(A, @list.List[(A, B)]) -> B raise
 
@@ -78,8 +72,6 @@ pub let cpu_time : @ref.Ref[() -> Double]
 pub fn[A, B, C] curry(((A, B)) -> C raise?, A, B) -> C raise?
 
 pub fn decr(@ref.Ref[Int64]) -> Unit
-
-pub fn[A, B : OCompare] decreasing((A) -> B raise?, A, A) -> Bool raise?
 
 pub fn[K : OCompare + OHash, V] defined(Func[K, V], K) -> Bool
 
@@ -115,8 +107,6 @@ pub fn[A] filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
 
-pub fn[A] find_index((A) -> Bool raise?, @list.List[A]) -> Int64? raise?
-
 pub fn[A] flat(@list.List[@list.List[A]]) -> @list.List[A]
 
 pub fn float_atan(Double) -> Double
@@ -136,8 +126,6 @@ pub fn float_pow(Double, Double) -> Double
 pub fn flush_out(OutChannel) -> Unit
 
 pub fn[A, B] fold_left((A, B) -> A raise?, A, @list.List[B]) -> A raise?
-
-pub fn[A, B, C] fold_left_map((A, B) -> (A, C) raise?, A, @list.List[B]) -> (A, @list.List[C]) raise?
 
 pub fn[K, V, A] foldl((A, K, V) -> A raise?, A, Func[K, V]) -> A raise?
 
@@ -163,11 +151,7 @@ pub fn[K, V] hashtbl_create(Int32) -> OHashtbl[K, V]
 
 pub fn[K : OCompare + OHash, V] hashtbl_find(OHashtbl[K, V], K) -> V raise
 
-pub fn[K : OCompare + OHash, V] hashtbl_find_all(OHashtbl[K, V], K) -> @list.List[V]
-
 pub fn[K, V, A] hashtbl_fold((K, V, A) -> A raise?, OHashtbl[K, V], A) -> A raise?
-
-pub fn[K, V] hashtbl_iter((K, V) -> Unit raise?, OHashtbl[K, V]) -> Unit raise?
 
 pub fn[K, V] hashtbl_length(OHashtbl[K, V]) -> Int32
 
@@ -176,8 +160,6 @@ pub fn[K : OCompare + OHash, V] hashtbl_mem(OHashtbl[K, V], K) -> Bool
 pub fn[K : OCompare + OHash, V] hashtbl_remove(OHashtbl[K, V], K) -> Unit
 
 pub fn[K : OCompare + OHash, V] hashtbl_replace(OHashtbl[K, V], K, V) -> Unit
-
-pub fn[K, V] hashtbl_reset(OHashtbl[K, V]) -> Unit
 
 pub fn[A] hd(@list.List[A]) -> A raise
 
@@ -227,25 +209,13 @@ pub fn[A : OCompare, B] list_assoc(A, @list.List[(A, B)]) -> B raise
 
 pub fn[A, B] list_combine(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
 
-pub fn[A, B] list_concat_map((A) -> @list.List[B] raise?, @list.List[A]) -> @list.List[B] raise?
-
-pub fn[A, B] list_exists2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
-
 pub fn[A] list_filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
-pub fn[A, B] list_filter_map((A) -> B? raise?, @list.List[A]) -> @list.List[B] raise?
-
 pub fn[A] list_find((A) -> Bool raise?, @list.List[A]) -> A raise
-
-pub fn[A] list_find_opt((A) -> Bool raise?, @list.List[A]) -> A? raise?
 
 pub fn[A, B, C] list_fold_left2((A, B, C) -> A raise?, A, @list.List[B], @list.List[C]) -> A raise
 
 pub fn[A, B] list_for_all2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
-
-pub fn[A] list_init(Int32, (Int32) -> A raise?) -> @list.List[A] raise
-
-pub fn[A, B] list_iter2((A, B) -> Unit raise?, @list.List[A], @list.List[B]) -> Unit raise
 
 pub fn[A] list_iteri((Int32, A) -> Unit raise?, @list.List[A]) -> Unit raise?
 
@@ -267,10 +237,6 @@ pub fn[A] list_sort((A, A) -> Int32 raise?, @list.List[A]) -> @list.List[A] rais
 
 pub fn[A, B] list_split(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
 
-pub fn lsl(Int32, Int32) -> Int32
-
-pub fn lsr(Int32, Int32) -> Int32
-
 pub fn lsr_int64(Int64, Int64) -> Int64
 
 pub fn[A, B] map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
@@ -284,8 +250,6 @@ pub fn[A, B] mapfilter((A) -> B raise, @list.List[A]) -> @list.List[B] raise
 pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
 pub fn[A : OCompare] mem(A, @list.List[A]) -> Bool
-
-pub fn[A] mem_eq((A, A) -> Bool raise?, A, @list.List[A]) -> Bool raise?
 
 pub fn[A] merge((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
 
@@ -303,13 +267,9 @@ pub fn open_in(String) -> InChannel raise
 
 pub fn open_out(String) -> OutChannel
 
-pub fn output_char(OutChannel, Char) -> Unit
-
 pub fn output_string(OutChannel, String) -> Unit
 
 pub fn[A] partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
-
-pub fn printexc_to_string(Error) -> String
 
 pub fn[A] qmap((A) -> A raise?, @list.List[A]) -> @list.List[A] raise?
 
@@ -318,8 +278,6 @@ pub fn[T] raise_error(Error) -> T raise
 pub fn[K, V : OCompare] ran(Func[K, V]) -> @list.List[V]
 
 pub fn random_bits() -> Int64
-
-pub fn random_full_init(Array[Int64]) -> Unit
 
 pub fn random_init(Int64) -> Unit
 
@@ -369,50 +327,6 @@ pub fn[A] sort((A, A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A, B] splitlist((A) -> (B, A) raise, A) -> (@list.List[B], A) raise
 
-pub fn str_first_chars(String, Int64) -> String raise
-
-pub fn str_global_replace(StrRegexp, String, String) -> String raise
-
-pub fn str_last_chars(String, Int64) -> String raise
-
-pub fn str_match_beginning(Unit) -> Int64 raise
-
-pub fn str_match_end(Unit) -> Int64 raise
-
-pub fn str_matched_group(Int64, String) -> String raise
-
-pub fn str_matched_string(String) -> String raise
-
-pub fn str_quote(String) -> String
-
-pub fn str_regexp(String) -> StrRegexp raise
-
-pub fn str_regexp_string(String) -> StrRegexp
-
-pub fn str_replace_first(StrRegexp, String, String) -> String raise
-
-pub fn str_search_backward(StrRegexp, String, Int64) -> Int64 raise
-
-pub fn str_search_forward(StrRegexp, String, Int64) -> Int64 raise
-
-pub fn str_split(StrRegexp, String) -> @list.List[String]
-
-pub fn str_string_after(String, Int64) -> String
-
-pub fn str_string_before(String, Int64) -> String
-
-pub fn str_string_match(StrRegexp, String, Int64) -> Bool raise
-
-pub fn[A] stream_junk(Stream[A]) -> Unit
-
-pub fn[A] stream_next(Stream[A]) -> A raise
-
-pub fn stream_of_channel(InChannel) -> Stream[Char]
-
-pub fn stream_of_string(String) -> Stream[Char]
-
-pub fn[A] stream_peek(Stream[A]) -> A?
-
 pub fn string_concat(String, @list.List[String]) -> String
 
 pub fn string_escaped(String) -> String
@@ -428,8 +342,6 @@ pub fn string_map((Char) -> Char raise?, String) -> String raise?
 pub fn string_of_file(String) -> String raise
 
 pub fn string_of_float(Double) -> String
-
-pub fn string_of_int(Int32) -> String
 
 pub fn string_split_on_char(Char, String) -> @list.List[String]
 
@@ -521,10 +433,6 @@ pub(all) suberror NotFound
 pub fn NotFound::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
-pub(all) suberror StreamFailure
-pub fn StreamFailure::to_repr(Self) -> @debug.Repr
-
-#derive(@debug.Debug)
 pub(all) suberror SysError {
   SysError(String)
 }
@@ -582,13 +490,6 @@ pub struct OLazy[T] {
 pub struct OutChannel {
   name : String
   buf : StringBuilder
-}
-
-type StrRegexp
-
-pub struct Stream[A] {
-  items : Array[A]
-  mut pos : Int32
 }
 
 // Type aliases

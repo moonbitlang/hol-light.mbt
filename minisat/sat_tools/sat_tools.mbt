@@ -3,18 +3,7 @@
 ///|
 /// `substringContains`
 pub fn substringcontains(x1 : String, x2 : String) -> Bool raise {
-  let s = x1
-  let ss = x2
-  let re = @lib.str_regexp_string(s)
-  match (try {
-    @lib.str_search_forward(re, ss, 0L)
-  } catch {
-    @lib.NotFound => (-1L)
-    e => raise e
-  }) {
-    (-1L) => false
-    _ => true
-  }
+  x2.contains(x1)
 }
 
 ///|
@@ -22,15 +11,32 @@ pub fn substringcontains(x1 : String, x2 : String) -> Bool raise {
 pub fn parsesat(x3 : (String, String), x4 : String) -> @list.List[Int64] raise {
   let (s1, s2) = x3
   let ss = x4
-  let p1 = @lib.str_search_forward(@lib.str_regexp(s1), ss, 0L)
-  let t5 = Int::to_int64(@lib.string_length(ss))
-  let p2 = @lib.str_search_backward(@lib.str_regexp(s2), ss, t5)
-  let ss1 = @lib.str_string_before(ss, p2)
-  let ss2 = @lib.str_string_after(ss1, (p1 + Int::to_int64(@lib.string_length(s1))))
-  let ssl = @lib.str_split(@lib.str_regexp("[ \n\t\r]"), ss2)
-  @lib.map(fn(x6 : String) -> Int64 raise {
-    @lib.int64_of_string(x6)
-  }, ssl)
+  let p1 = match ss.find(s1) {
+    Some(i) => i
+    None => raise @lib.NotFound
+  }
+  let p2 = match ss.rev_find(s2) {
+    Some(i) => i
+    None => raise @lib.NotFound
+  }
+  let start = p1 + s1.length()
+  let slice = if start >= p2 { "" } else { ss[start:p2].to_owned() }
+  let toks : Array[Int64] = []
+  let mut cur = ""
+  for c in slice {
+    if c == ' ' || c == '\n' || c == '\t' || c == '\r' {
+      if cur != "" {
+        toks.push(@lib.int64_of_string(cur))
+        cur = ""
+      }
+    } else {
+      cur = cur + c.to_string()
+    }
+  }
+  if cur != "" {
+    toks.push(@lib.int64_of_string(cur))
+  }
+  @list.List(toks)
 }
 
 ///|

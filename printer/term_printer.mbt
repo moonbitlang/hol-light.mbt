@@ -890,13 +890,6 @@ pub fn pp_print_qterm(fmt : Formatter, tm : Term) -> Unit raise {
 }
 
 ///|
-pub fn pp_print_colored_qterm(fmt : Formatter, tm : Term) -> Unit raise {
-  fmt.print_string("`")
-  pp_print_colored_term(fmt, tm)
-  fmt.print_string("`")
-}
-
-///|
 fn print_thm_gen(
   use_color : Bool,
   fmt : Formatter,
@@ -932,20 +925,6 @@ fn print_thm_gen(
 ///|
 pub fn pp_print_thm(fmt : Formatter, th : @kernel.Thm) -> Unit raise {
   print_thm_gen(false, fmt, th)
-}
-
-///|
-pub fn pp_print_colored_thm(fmt : Formatter, th : @kernel.Thm) -> Unit raise {
-  print_thm_gen(true, fmt, th)
-}
-
-// ---------------------------------------------------------------------------
-// Printing on standard output and to strings.
-// ---------------------------------------------------------------------------
-
-///|
-pub fn print_type(ty : HolType) -> Unit raise {
-  pp_print_type(@pp.std_formatter, ty)
 }
 
 ///|
@@ -1044,31 +1023,8 @@ pub fn[T] print_to_string(
 }
 
 ///|
-/// printer.ml's `pp_print_colored_const`
-pub fn pp_print_colored_const(fmt : Formatter, s : String) -> Unit {
-  colored_const(fmt, s)
-}
-
-///|
 /// printer.ml's `pp_print_colored_resword`
 pub fn pp_print_colored_resword(fmt : Formatter, s : String) -> Unit {
   colored_resword(fmt, s)
 }
 
-///|
-/// printer.ml's `pp_print_colored_binder`
-pub fn pp_print_colored_binder(fmt : Formatter, s : String) -> Unit {
-  colored_binder(fmt, s)
-}
-
-///|
-/// printer.ml's `pp_print_colored_infix`
-pub fn pp_print_colored_infix(fmt : Formatter, s : String) -> Unit {
-  colored_infix(fmt, s)
-}
-
-///|
-/// printer.ml's `pp_print_colored_prefix`
-pub fn pp_print_colored_prefix(fmt : Formatter, s : String) -> Unit {
-  colored_prefix(fmt, s)
-}

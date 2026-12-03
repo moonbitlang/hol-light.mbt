@@ -13,8 +13,6 @@ pub fn abs_num(Num) -> Num
 
 pub fn add_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
 
-pub fn add_int_big_int(Int64, @bigint.BigInt) -> @bigint.BigInt
-
 pub fn add_num(Num, Num) -> Num
 
 pub fn big_int_of_int(Int64) -> @bigint.BigInt
@@ -65,10 +63,6 @@ pub fn lt_num(Num, Num) -> Bool
 
 pub fn max_num(Num, Num) -> Num
 
-pub fn min_num(Num, Num) -> Num
-
-pub fn minus_big_int(@bigint.BigInt) -> @bigint.BigInt
-
 pub fn minus_num(Num) -> Num
 
 pub fn mod_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt raise
@@ -81,8 +75,6 @@ pub fn mult_int_big_int(Int64, @bigint.BigInt) -> @bigint.BigInt
 
 pub fn mult_num(Num, Num) -> Num
 
-pub fn ne_num(Num, Num) -> Bool
-
 pub fn neq_num(Num, Num) -> Bool
 
 pub let num_0 : Num
@@ -92,8 +84,6 @@ pub let num_1 : Num
 pub let num_2 : Num
 
 pub fn num_of_big_int(@bigint.BigInt) -> Num
-
-pub fn num_of_decimal(String) -> Num raise
 
 pub fn num_of_int(Int32) -> Num
 

@@ -78,35 +78,22 @@ pub fn lin_of_hol(x : @kernel.Term) -> @lib.Func[@kernel.Term, @num.Num] raise {
 ///|
 /// `words`
 pub fn words(x10 : String) -> @list.List[String] raise {
-  let s = x10
-  let stre = @lib.stream_of_string(s)
-  fn sb(x12 : String, x13 : @lib.Stream[Char]) -> @list.List[String] raise {
-    let acc = x12
-    let st_1 = x13
-    if is_empty_l(st_1) {
-      @list.List([acc])
-    } else {
-      let t = @lib.stream_next(st_1)
-      if (t == ' ') {
-        sb("", st_1).prepend(acc)
-      } else {
-        sb((acc + @lib.char_escaped(t)), st_1)
+  let out : Array[String] = []
+  let mut acc = ""
+  for c in x10 {
+    if c == ' ' {
+      if acc != "" {
+        out.push(acc)
+        acc = ""
       }
+    } else {
+      acc = acc + @lib.char_escaped(c)
     }
   }
-  @lib.filter(fn(x14 : String) -> Bool raise {
-    let x = x14
-    (x != "")
-  }, sb("", stre))
-}
-
-///|
-fn[TA] is_empty_l(x11 : @lib.Stream[TA]) -> Bool raise {
-  let st = x11
-  match @lib.stream_peek(st) {
-    None => true
-    Some(_) => false
+  if acc != "" {
+    out.push(acc)
   }
+  @list.List(out)
 }
 
 ///|

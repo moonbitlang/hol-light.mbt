@@ -1628,15 +1628,8 @@ fn string_of_int3(n : Int32) -> String {
 }
 
 ///|
-fn print_goal_gen(color : Bool, fmt : Formatter, g : Goal) -> Unit raise {
+pub fn pp_print_goal(fmt : Formatter, g : Goal) -> Unit raise {
   let (asl, w) = g
-  let qterm = (t : Term) => {
-    if color {
-      @printer.pp_print_colored_qterm(fmt, t)
-    } else {
-      @printer.pp_print_qterm(fmt, t)
-    }
-  }
   fmt.print_newline()
   if !asl.is_empty() {
     let mut n = 0
@@ -1651,7 +1644,7 @@ fn print_goal_gen(color : Bool, fmt : Formatter, g : Goal) -> Unit raise {
         None => ()
         Some(hb) => fmt.set_max_boxes(@lib.int64_to_int(hb))
       }
-      qterm(@kernel.concl(th))
+      @printer.pp_print_qterm(fmt, @kernel.concl(th))
       fmt.set_max_boxes(old_max_boxes)
       fmt.close_box()
       fmt.print_string("]")
@@ -1664,27 +1657,12 @@ fn print_goal_gen(color : Bool, fmt : Formatter, g : Goal) -> Unit raise {
     }
     fmt.print_newline()
   }
-  qterm(w)
+  @printer.pp_print_qterm(fmt, w)
   fmt.print_newline()
 }
 
 ///|
-pub fn pp_print_goal(fmt : Formatter, g : Goal) -> Unit raise {
-  print_goal_gen(false, fmt, g)
-}
-
-///|
-fn pp_print_colored_goal(fmt : Formatter, g : Goal) -> Unit raise {
-  print_goal_gen(true, fmt, g)
-}
-
-///|
-fn print_goalstate(
-  color : Bool,
-  fmt : Formatter,
-  k : Int32,
-  gs : Goalstate,
-) -> Unit raise {
+fn print_goalstate(fmt : Formatter, k : Int32, gs : Goalstate) -> Unit raise {
   let (_, gl, _) = gs
   let n = gl.length()
   let s = if n == 0 {
@@ -1701,36 +1679,22 @@ fn print_goalstate(
   fmt.print_newline()
   if !gl.is_empty() {
     for i in @lib.range(0, (k - 1).to_int64()).rev() {
-      print_goal_gen(color, fmt, @lib.el(i.to_int(), gl))
-    }
-  }
-}
-
-///|
-fn print_goalstack_gen(
-  color : Bool,
-  fmt : Formatter,
-  l : Goalstack,
-) -> Unit raise {
-  match l {
-    Empty => fmt.print_string("Empty goalstack")
-    More(gs, tail=Empty) => print_goalstate(color, fmt, 1, gs)
-    More(gs, tail=More(gs0, tail=_)) => {
-      let p = gs.1.length() - gs0.1.length()
-      let p1 = if p < 1 { 1 } else { p + 1 }
-      print_goalstate(color, fmt, p1, gs)
+      pp_print_goal(fmt, @lib.el(i.to_int(), gl))
     }
   }
 }
 
 ///|
 pub fn pp_print_goalstack(fmt : Formatter, l : Goalstack) -> Unit raise {
-  print_goalstack_gen(false, fmt, l)
-}
-
-///|
-pub fn pp_print_colored_goalstack(fmt : Formatter, l : Goalstack) -> Unit raise {
-  print_goalstack_gen(true, fmt, l)
+  match l {
+    Empty => fmt.print_string("Empty goalstack")
+    More(gs, tail=Empty) => print_goalstate(fmt, 1, gs)
+    More(gs, tail=More(gs0, tail=_)) => {
+      let p = gs.1.length() - gs0.1.length()
+      let p1 = if p < 1 { 1 } else { p + 1 }
+      print_goalstate(fmt, p1, gs)
+    }
+  }
 }
 
 ///|
@@ -1747,13 +1711,6 @@ pub fn print_goalstack(l : Goalstack) -> Unit raise {
 /// `PRINT_GOAL_TAC`
 pub let print_goal_tac : Tactic = gl => {
   print_goal(gl)
-  all_tac(gl)
-}
-
-///|
-/// `PRINT_COLORED_GOAL_TAC`
-pub let print_colored_goal_tac : Tactic = gl => {
-  pp_print_colored_goal(@pp.std_formatter, gl)
   all_tac(gl)
 }
 

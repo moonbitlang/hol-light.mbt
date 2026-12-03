@@ -41,12 +41,6 @@ pub fn output_string(oc : OutChannel, s : String) -> Unit {
 }
 
 ///|
-/// `output_char`
-pub fn output_char(oc : OutChannel, c : Char) -> Unit {
-  oc.buf.write_char(c)
-}
-
-///|
 /// `flush`
 pub fn flush_out(oc : OutChannel) -> Unit {
   virtual_files[oc.name] = oc.buf.to_string()
