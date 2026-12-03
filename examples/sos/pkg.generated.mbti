@@ -11,9 +11,9 @@ import {
 }
 
 // Values
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] allpermutations(@list.List[TA]) -> @list.List[@list.List[TA]] raise
+pub fn[TA : Compare + Hash] allpermutations(@list.List[TA]) -> @list.List[@list.List[TA]] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] allvarorders(@list.List[TA]) -> @list.List[(TA) -> Int64 raise] raise
+pub fn[TA : Compare + Hash] allvarorders(@list.List[TA]) -> @list.List[(TA) -> Int64 raise] raise
 
 pub fn blocks(@list.List[Int64], @lib.Func[(Int64, Int64, Int64), @num.Num]) -> @list.List[((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])] raise
 
@@ -51,11 +51,11 @@ pub fn[TA] deepen((Int64) -> TA raise, Int64) -> TA raise
 
 pub fn degree(@kernel.Term, @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> Int64
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] deration(@list.List[(@num.Num, (TA, @lib.Func[TB, @num.Num]))]) -> (@num.Num, @list.List[(@num.Num, (TA, @lib.Func[TB, @num.Num]))]) raise
+pub fn[TA, TB : Compare + Hash] deration(@list.List[(@num.Num, (TA, @lib.Func[TB, @num.Num]))]) -> (@num.Num, @list.List[(@num.Num, (TA, @lib.Func[TB, @num.Num]))]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] dest_monomial(@lib.Func[TA, TB]) -> @list.List[(TA, TB)]
+pub fn[TA : Compare + Hash, TB : Compare + Hash] dest_monomial(@lib.Func[TA, TB]) -> @list.List[(TA, TB)]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] dest_poly(@lib.Func[@lib.Func[@kernel.Term, Int64], TA]) -> @list.List[(TA, @list.List[(@kernel.Term, Int64)])] raise
+pub fn[TA : Compare + Hash] dest_poly(@lib.Func[@lib.Func[@kernel.Term, Int64], TA]) -> @list.List[(TA, @list.List[(@kernel.Term, Int64)])] raise
 
 pub fn diag(((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])) -> @list.List[(@num.Num, (Int64, @lib.Func[Int64, @num.Num]))] raise
 
@@ -63,11 +63,11 @@ pub fn diagonal((Int64, @lib.Func[Int64, @num.Num])) -> ((Int64, Int64), @lib.Fu
 
 pub fn dimensions(((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])) -> (Int64, Int64)
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] element((TA, @lib.Func[TB, @num.Num]), TB) -> @num.Num
+pub fn[TA, TB : Compare + Hash] element((TA, @lib.Func[TB, @num.Num]), TB) -> @num.Num
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eliminate_all_equations(TA) -> (@list.List[@lib.Func[TA, @num.Num]]) -> (@list.List[TA], @lib.Func[TA, @lib.Func[TA, @num.Num]]) raise
+pub fn[TA : Compare + Hash] eliminate_all_equations(TA) -> (@list.List[@lib.Func[TA, @num.Num]]) -> (@list.List[TA], @lib.Func[TA, @lib.Func[TA, @num.Num]]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] eliminate_equations(TA) -> ((@list.List[TA]) -> ((@list.List[@lib.Func[TA, @num.Num]]) -> (@list.List[TA], @lib.Func[TA, @lib.Func[TA, @num.Num]]) raise) raise) raise
+pub fn[TA : Compare + Hash] eliminate_equations(TA) -> ((@list.List[TA]) -> ((@list.List[@lib.Func[TA, @num.Num]]) -> (@list.List[TA], @lib.Func[TA, @lib.Func[TA, @num.Num]]) raise) raise) raise
 
 pub fn enumerate_monomials(Int64, @list.List[@kernel.Term]) -> @list.List[@lib.Func[@kernel.Term, Int64]] raise
 
@@ -75,21 +75,21 @@ pub fn enumerate_products(Int64, @list.List[(@lib.Func[@lib.Func[@kernel.Term, I
 
 pub fn[TA, TB] epoly_cmul(@num.Num, @lib.Func[TA, @lib.Func[TB, @num.Num]]) -> @lib.Func[TA, @lib.Func[TB, @num.Num]]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] epoly_of_poly(@lib.Func[TA, @num.Num]) -> @lib.Func[TA, @lib.Func[(Int64, Int64, Int64), @num.Num]]
+pub fn[TA : Compare + Hash] epoly_of_poly(@lib.Func[TA, @num.Num]) -> @lib.Func[TA, @lib.Func[(Int64, Int64, Int64), @num.Num]]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] epoly_pmul(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]] raise
+pub fn[TA : Compare + Hash] epoly_pmul(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]], @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]]) -> @lib.Func[@lib.Func[@kernel.Term, Int64], @lib.Func[TA, @num.Num]] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equation_add(@lib.Func[TA, @num.Num], @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
+pub fn[TA : Compare + Hash] equation_add(@lib.Func[TA, @num.Num], @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
 
 pub fn[TA] equation_cmul(@num.Num, @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equation_eval(@lib.Func[TA, @num.Num], @lib.Func[TA, @num.Num]) -> @num.Num raise
+pub fn[TA : Compare + Hash] equation_eval(@lib.Func[TA, @num.Num], @lib.Func[TA, @num.Num]) -> @num.Num raise
 
 pub fn eval(@lib.Func[@kernel.Term, @num.Num], @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> @num.Num raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] humanorder_monomial(@lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_monomial(@lib.Func[TA, TB]) -> ((@lib.Func[TA, TB]) -> Bool raise) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] humanorder_varpow((TA, TB), (TA, TB)) -> Bool
+pub fn[TA : Compare + Hash, TB : Compare + Hash] humanorder_varpow((TA, TB), (TA, TB)) -> Bool
 
 pub fn in_convex_hull(@list.List[@list.List[Int64]], @list.List[Int64]) -> Bool raise
 
@@ -107,7 +107,7 @@ pub fn linear_program_basic(((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num]
 
 pub fn load() -> Unit
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash, TC] mapa((TC) -> @num.Num raise, (TA, @lib.Func[TB, TC])) -> (TA, @lib.Func[TB, @num.Num]) raise
+pub fn[TA, TB : Compare + Hash, TC] mapa((TC) -> @num.Num raise, (TA, @lib.Func[TB, TC])) -> (TA, @lib.Func[TB, @num.Num]) raise
 
 pub fn matrix_0(Int64, Int64) -> ((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])
 
@@ -151,7 +151,7 @@ pub fn monomial_pow(@lib.Func[@kernel.Term, Int64], Int64) -> @lib.Func[@kernel.
 
 pub fn monomial_var(@kernel.Term) -> @lib.Func[@kernel.Term, Int64]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] monomial_variables(@lib.Func[TA, TB]) -> @list.List[TA]
+pub fn[TA : Compare + Hash, TB : Compare + Hash] monomial_variables(@lib.Func[TA, TB]) -> @list.List[TA]
 
 pub fn multidegree(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> Int64
 
@@ -159,9 +159,9 @@ pub fn newton_polytope(@lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]) -> @
 
 pub fn nice_rational(@num.Num, @num.Num) -> @num.Num raise
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] nice_vector(@num.Num) -> ((TA, @lib.Func[TB, @num.Num])) -> (TA, @lib.Func[TB, @num.Num]) raise
+pub fn[TA, TB : Compare + Hash] nice_vector(@num.Num) -> ((TA, @lib.Func[TB, @num.Num])) -> (TA, @lib.Func[TB, @num.Num]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] op_bar_minus_minus_gt(TA, @num.Num, @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
+pub fn[TA : Compare + Hash] op_bar_minus_minus_gt(TA, @num.Num, @lib.Func[TA, @num.Num]) -> @lib.Func[TA, @num.Num]
 
 pub fn parse_csdpoutput(String) -> (Int64, @lib.Func[Int64, @num.Num]) raise
 
@@ -269,7 +269,7 @@ pub fn sdpa_run_succeeded(String) -> Bool raise
 
 pub fn sdpa_v1((Int64, @lib.Func[Int64, @num.Num]), @list.List[((Int64, Int64), @lib.Func[(Int64, Int64), @num.Num])]) -> (Int64, @lib.Func[Int64, @num.Num]) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] solve_equations(TA, @list.List[@lib.Func[TA, @num.Num]]) -> @lib.Func[TA, @num.Num] raise
+pub fn[TA : Compare + Hash] solve_equations(TA, @list.List[@lib.Func[TA, @num.Num]]) -> @lib.Func[TA, @num.Num] raise
 
 pub fn sos_conv(@kernel.Term) -> @kernel.Thm raise
 

@@ -2,7 +2,7 @@
 
 ///|
 /// `m_cell_domain`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct MCellDomain {
   lo : @list.List[@informal_float.Ifloat]
   hi : @list.List[@informal_float.Ifloat]
@@ -17,40 +17,12 @@ pub extend MCellDomain with Eq::{not_equal, equal}
 pub extend MCellDomain with Debug::{to_repr}
 
 ///|
-pub extend MCellDomain with @lib.OCompare::{ocompare}
-
+pub extend MCellDomain with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend MCellDomain with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for MCellDomain with fn ocompare(self, other) {
-  let c = @lib.compare(self.lo, other.lo)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.hi, other.hi)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.y, other.y)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.w, other.w)
-}
-
-///|
-pub impl @lib.OHash for MCellDomain with fn ohash_visit(self, h) {
-  h.block(0, 4)
-  h.field(self.lo)
-  h.field(self.hi)
-  h.field(self.y)
-  h.field(self.w)
-}
-
+pub extend MCellDomain with Hash::{hash, hash_combine}
 ///|
 /// `m_taylor_interval`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct MTaylorInterval {
   n : Int64
   domain : MCellDomain
@@ -66,42 +38,9 @@ pub extend MTaylorInterval with Eq::{not_equal, equal}
 pub extend MTaylorInterval with Debug::{to_repr}
 
 ///|
-pub extend MTaylorInterval with @lib.OCompare::{ocompare}
-
+pub extend MTaylorInterval with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend MTaylorInterval with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for MTaylorInterval with fn ocompare(self, other) {
-  let c = @lib.compare(self.n, other.n)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.domain, other.domain)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.f, other.f)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.df, other.df)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.ddf, other.ddf)
-}
-
-///|
-pub impl @lib.OHash for MTaylorInterval with fn ohash_visit(self, h) {
-  h.block(0, 5)
-  h.field(self.n)
-  h.field(self.domain)
-  h.field(self.f)
-  h.field(self.df)
-  h.field(self.ddf)
-}
-
+pub extend MTaylorInterval with Hash::{hash, hash_combine}
 ///|
 /// float_0
 fn step_1() -> Unit {

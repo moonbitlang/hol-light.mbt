@@ -911,7 +911,7 @@ pub fn real_pos_lt() -> @kernel.Thm {
 
 ///|
 /// `positivstellensatz`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Positivstellensatz {
   Axiom_eq(Int64)
   Axiom_le(Int64)
@@ -932,114 +932,9 @@ pub extend Positivstellensatz with Eq::{not_equal, equal}
 pub extend Positivstellensatz with Debug::{to_repr}
 
 ///|
-pub extend Positivstellensatz with @lib.OCompare::{ocompare}
-
+pub extend Positivstellensatz with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Positivstellensatz with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Positivstellensatz(x : Positivstellensatz) -> Int {
-  match x {
-    Axiom_eq(_) => 1000000
-    Axiom_le(_) => 1000001
-    Axiom_lt(_) => 1000002
-    Rational_eq(_) => 1000003
-    Rational_le(_) => 1000004
-    Rational_lt(_) => 1000005
-    Square(_) => 1000006
-    Eqmul(_, _) => 1000007
-    Sum(_, _) => 1000008
-    Product(_, _) => 1000009
-  }
-}
-
-///|
-pub impl @lib.OCompare for Positivstellensatz with fn ocompare(self, other) {
-  match (self, other) {
-    (Axiom_eq(a0), Axiom_eq(b0)) => @lib.compare(a0, b0)
-    (Axiom_le(a0), Axiom_le(b0)) => @lib.compare(a0, b0)
-    (Axiom_lt(a0), Axiom_lt(b0)) => @lib.compare(a0, b0)
-    (Rational_eq(a0), Rational_eq(b0)) => @lib.compare(a0, b0)
-    (Rational_le(a0), Rational_le(b0)) => @lib.compare(a0, b0)
-    (Rational_lt(a0), Rational_lt(b0)) => @lib.compare(a0, b0)
-    (Square(a0), Square(b0)) => @lib.compare(a0, b0)
-    (Eqmul(a0, a1), Eqmul(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Sum(a0, a1), Sum(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Product(a0, a1), Product(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ =>
-      ocaml_rank_Positivstellensatz(self).compare(
-        ocaml_rank_Positivstellensatz(other),
-      )
-  }
-}
-
-///|
-pub impl @lib.OHash for Positivstellensatz with fn ohash_visit(self, h) {
-  match self {
-    Axiom_eq(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Axiom_le(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    Axiom_lt(a0) => {
-      h.block(2, 1)
-      h.field(a0)
-    }
-    Rational_eq(a0) => {
-      h.block(3, 1)
-      h.field(a0)
-    }
-    Rational_le(a0) => {
-      h.block(4, 1)
-      h.field(a0)
-    }
-    Rational_lt(a0) => {
-      h.block(5, 1)
-      h.field(a0)
-    }
-    Square(a0) => {
-      h.block(6, 1)
-      h.field(a0)
-    }
-    Eqmul(a0, a1) => {
-      h.block(7, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Sum(a0, a1) => {
-      h.block(8, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Product(a0, a1) => {
-      h.block(9, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Positivstellensatz with Hash::{hash, hash_combine}
 ///|
 /// GEN_REAL_ARITH
 fn step_30() -> Unit raise {

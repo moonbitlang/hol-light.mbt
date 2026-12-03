@@ -3,7 +3,6 @@ package "bobzhang/hol_light/library/pocklington"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
@@ -231,7 +230,7 @@ pub fn load() -> Unit
 
 pub fn log2(@num.Num) -> @num.Num raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lookup_under_num(@num.Num, @list.List[(@num.Num, TA)]) -> TA raise
+pub fn[TA : Compare + Hash] lookup_under_num(@num.Num, @list.List[(@num.Num, TA)]) -> TA raise
 
 pub fn lucas() -> @kernel.Thm
 
@@ -472,18 +471,21 @@ pub fn uniq_num(@list.List[@num.Num]) -> @list.List[@num.Num] raise
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Certificate {
   Prime_2
   Primroot_and_factors(((@num.Num, @list.List[@num.Num]), @num.Num, @list.List[(@num.Num, Certificate)]))
 }
+pub fn Certificate::compare(Self, Self) -> Int32
 pub fn Certificate::equal(Self, Self) -> Bool
+pub fn Certificate::ge(Self, Self) -> Bool
+pub fn Certificate::gt(Self, Self) -> Bool
+pub fn Certificate::hash(Self) -> Int32
+pub fn Certificate::hash_combine(Self, Hasher) -> Unit
+pub fn Certificate::le(Self, Self) -> Bool
+pub fn Certificate::lt(Self, Self) -> Bool
 pub fn Certificate::not_equal(Self, Self) -> Bool
-pub fn Certificate::ocompare(Self, Self) -> Int32
-pub fn Certificate::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Certificate::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Certificate
-pub impl @lib.OHash for Certificate
 
 // Type aliases
 

@@ -54,7 +54,7 @@ pub fn gen_variables(x1 : @list.List[String], x2 : @kernel.Term) -> @kernel.Term
 
 ///|
 /// `arg_type`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum ArgType {
   Arg_theorem(@kernel.Thm)
   Arg_term(@kernel.Term)
@@ -68,57 +68,9 @@ pub extend ArgType with Eq::{not_equal, equal}
 pub extend ArgType with Debug::{to_repr}
 
 ///|
-pub extend ArgType with @lib.OCompare::{ocompare}
-
+pub extend ArgType with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend ArgType with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_ArgType(x : ArgType) -> Int {
-  match x {
-    Arg_theorem(_) => 1000000
-    Arg_term(_) => 1000001
-    Arg_type(_) => 1000002
-  }
-}
-
-///|
-pub impl @lib.OCompare for ArgType with fn ocompare(self, other) {
-  match (self, other) {
-    (Arg_theorem(a0), Arg_theorem(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Arg_term(a0), Arg_term(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Arg_type(a0), Arg_type(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    _ => ocaml_rank_ArgType(self).compare(ocaml_rank_ArgType(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for ArgType with fn ohash_visit(self, h) {
-  match self {
-    Arg_theorem(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Arg_term(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-    Arg_type(a0) => {
-      h.block(2, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend ArgType with Hash::{hash, hash_combine}
 ///|
 /// `get_arg_thm`
 pub fn get_arg_thm(x9 : ArgType) -> @kernel.Thm raise {

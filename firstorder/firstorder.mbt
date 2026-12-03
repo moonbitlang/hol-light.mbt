@@ -215,7 +215,7 @@ let fsum_c : @lib.Cell[(@list.List[Double]) -> Double raise] = @lib.Cell::new(
 
 ///|
 /// `union1`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union1(
+pub fn[TA : Compare + Hash] union1(
   x51 : @list.List[TA],
   x52 : @list.List[TA],
 ) -> @list.List[TA] raise {
@@ -234,7 +234,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union1(
 
 ///|
 /// `union2`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union2(
+pub fn[TA : Compare + Hash] union2(
   x53 : @list.List[TA],
   x54 : @list.List[TA],
 ) -> @list.List[TA] raise {
@@ -1041,7 +1041,7 @@ pub fn fol_of_hol_clauses(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] eqt_l(
+fn[TA : Compare + Hash, TB : Compare + Hash] eqt_l(
   x106 : (TA, (TB, @kernel.Thm)),
   x107 : (TA, (TB, @kernel.Thm)),
 ) -> Bool {

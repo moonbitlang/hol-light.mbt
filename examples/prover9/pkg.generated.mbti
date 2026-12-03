@@ -61,7 +61,7 @@ pub fn hol_of_literal((@lib.Func[String, @kernel.Term], @lib.Func[String, @kerne
 
 pub fn[TA] hol_of_term((@lib.Func[String, @kernel.Term], TA), @kernel.HolType, Sexp) -> @kernel.Term raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_truevar((@lib.Func[TA, @kernel.Term], TB), @kernel.Term) -> Bool
+pub fn[TA : Compare + Hash, TB] is_truevar((@lib.Func[TA, @kernel.Term], TB), @kernel.Term) -> Bool
 
 pub fn load() -> Unit
 
@@ -116,43 +116,52 @@ pub fn[TA] translate_term((@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Te
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Folterm {
   Variable(String)
   Function(String, @list.List[Folterm])
 }
+pub fn Folterm::compare(Self, Self) -> Int32
 pub fn Folterm::equal(Self, Self) -> Bool
+pub fn Folterm::ge(Self, Self) -> Bool
+pub fn Folterm::gt(Self, Self) -> Bool
+pub fn Folterm::hash(Self) -> Int32
+pub fn Folterm::hash_combine(Self, Hasher) -> Unit
+pub fn Folterm::le(Self, Self) -> Bool
+pub fn Folterm::lt(Self, Self) -> Bool
 pub fn Folterm::not_equal(Self, Self) -> Bool
-pub fn Folterm::ocompare(Self, Self) -> Int32
-pub fn Folterm::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Folterm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Folterm
-pub impl @lib.OHash for Folterm
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Literal {
   Literal(Bool, String, @list.List[Folterm])
 }
+pub fn Literal::compare(Self, Self) -> Int32
 pub fn Literal::equal(Self, Self) -> Bool
+pub fn Literal::ge(Self, Self) -> Bool
+pub fn Literal::gt(Self, Self) -> Bool
+pub fn Literal::hash(Self) -> Int32
+pub fn Literal::hash_combine(Self, Hasher) -> Unit
+pub fn Literal::le(Self, Self) -> Bool
+pub fn Literal::lt(Self, Self) -> Bool
 pub fn Literal::not_equal(Self, Self) -> Bool
-pub fn Literal::ocompare(Self, Self) -> Int32
-pub fn Literal::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Literal::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Literal
-pub impl @lib.OHash for Literal
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Sexp {
   Atom(String)
   List(@list.List[Sexp])
 }
+pub fn Sexp::compare(Self, Self) -> Int32
 pub fn Sexp::equal(Self, Self) -> Bool
+pub fn Sexp::ge(Self, Self) -> Bool
+pub fn Sexp::gt(Self, Self) -> Bool
+pub fn Sexp::hash(Self) -> Int32
+pub fn Sexp::hash_combine(Self, Hasher) -> Unit
+pub fn Sexp::le(Self, Self) -> Bool
+pub fn Sexp::lt(Self, Self) -> Bool
 pub fn Sexp::not_equal(Self, Self) -> Bool
-pub fn Sexp::ocompare(Self, Self) -> Int32
-pub fn Sexp::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Sexp::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Sexp
-pub impl @lib.OHash for Sexp
 
 // Type aliases
 

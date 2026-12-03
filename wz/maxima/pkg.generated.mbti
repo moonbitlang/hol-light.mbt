@@ -3,7 +3,6 @@ package "bobzhang/hol_light/wz/maxima"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -73,18 +72,21 @@ pub fn wz_maxima_tokens(String) -> @list.List[String] raise
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum WzMaximaObject {
   Wzterm(@kernel.Term)
   Wzlist(@list.List[WzMaximaObject])
 }
+pub fn WzMaximaObject::compare(Self, Self) -> Int32
 pub fn WzMaximaObject::equal(Self, Self) -> Bool
+pub fn WzMaximaObject::ge(Self, Self) -> Bool
+pub fn WzMaximaObject::gt(Self, Self) -> Bool
+pub fn WzMaximaObject::hash(Self) -> Int32
+pub fn WzMaximaObject::hash_combine(Self, Hasher) -> Unit
+pub fn WzMaximaObject::le(Self, Self) -> Bool
+pub fn WzMaximaObject::lt(Self, Self) -> Bool
 pub fn WzMaximaObject::not_equal(Self, Self) -> Bool
-pub fn WzMaximaObject::ocompare(Self, Self) -> Int32
-pub fn WzMaximaObject::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn WzMaximaObject::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for WzMaximaObject
-pub impl @lib.OHash for WzMaximaObject
 
 // Type aliases
 

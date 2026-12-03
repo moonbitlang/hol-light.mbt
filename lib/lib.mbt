@@ -10,7 +10,7 @@
 //   much smaller than OCaml's), but they keep the sharing behaviour of the
 //   originals where it is observable through physical equality.
 // - Equality/ordering on elements is OCaml's polymorphic `compare`
-//   (`OCompare`), never MoonBit's `Compare`.
+//   (`Eq`), never MoonBit's `Compare`.
 // - Some OCaml functions are renamed:
 //   `--` → `range`, `mem'` → `mem_eq` (and likewise for
 //   the other primed set operations), `fail` → `failure`.
@@ -637,10 +637,10 @@ pub fn[A] chop_list(
 }
 
 ///|
-pub fn[A : OCompare] index(x : A, l : @list.List[A]) -> Int32 raise {
+pub fn[A : Eq] index(x : A, l : @list.List[A]) -> Int32 raise {
   let mut i = 0
   for y in l {
-    if x.ocompare(y) == 0 {
+    if x == y {
       return i
     }
     i += 1
@@ -653,9 +653,9 @@ pub fn[A : OCompare] index(x : A, l : @list.List[A]) -> Int32 raise {
 // ---------------------------------------------------------------------------
 
 ///|
-pub fn[A : OCompare] mem(x : A, l : @list.List[A]) -> Bool {
+pub fn[A : Eq] mem(x : A, l : @list.List[A]) -> Bool {
   for h in l {
-    if x.ocompare(h) == 0 {
+    if x == h {
       return true
     }
   }
@@ -663,7 +663,7 @@ pub fn[A : OCompare] mem(x : A, l : @list.List[A]) -> Bool {
 }
 
 ///|
-pub fn[A : OCompare] insert(x : A, l : @list.List[A]) -> @list.List[A] {
+pub fn[A : Eq] insert(x : A, l : @list.List[A]) -> @list.List[A] {
   if mem(x, l) {
     l
   } else {
@@ -673,20 +673,17 @@ pub fn[A : OCompare] insert(x : A, l : @list.List[A]) -> @list.List[A] {
 
 ///|
 /// `union l1 l2 = itlist insert l1 l2`.
-pub fn[A : OCompare] union(
-  l1 : @list.List[A],
-  l2 : @list.List[A],
-) -> @list.List[A] {
+pub fn[A : Eq] union(l1 : @list.List[A], l2 : @list.List[A]) -> @list.List[A] {
   itlist(insert, l1, l2)
 }
 
 ///|
-pub fn[A : OCompare] unions(l : @list.List[@list.List[A]]) -> @list.List[A] {
+pub fn[A : Eq] unions(l : @list.List[@list.List[A]]) -> @list.List[A] {
   itlist(union, l, @list.List([]))
 }
 
 ///|
-pub fn[A : OCompare] intersect(
+pub fn[A : Eq] intersect(
   l1 : @list.List[A],
   l2 : @list.List[A],
 ) -> @list.List[A] {
@@ -694,7 +691,7 @@ pub fn[A : OCompare] intersect(
 }
 
 ///|
-pub fn[A : OCompare] subtract(
+pub fn[A : Eq] subtract(
   l1 : @list.List[A],
   l2 : @list.List[A],
 ) -> @list.List[A] {
@@ -702,12 +699,12 @@ pub fn[A : OCompare] subtract(
 }
 
 ///|
-pub fn[A : OCompare] subset(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
+pub fn[A : Eq] subset(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
   forall(t => mem(t, l2), l1)
 }
 
 ///|
-pub fn[A : OCompare] set_eq(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
+pub fn[A : Eq] set_eq(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
   subset(l1, l2) && subset(l2, l1)
 }
 
@@ -716,9 +713,9 @@ pub fn[A : OCompare] set_eq(l1 : @list.List[A], l2 : @list.List[A]) -> Bool {
 // ---------------------------------------------------------------------------
 
 ///|
-pub fn[A : OCompare, B] assoc(a : A, l : @list.List[(A, B)]) -> B raise {
+pub fn[A : Eq, B] assoc(a : A, l : @list.List[(A, B)]) -> B raise {
   for p in l {
-    if p.0.ocompare(a) == 0 {
+    if p.0 == a {
       return p.1
     }
   }
@@ -726,9 +723,9 @@ pub fn[A : OCompare, B] assoc(a : A, l : @list.List[(A, B)]) -> B raise {
 }
 
 ///|
-pub fn[A, B : OCompare] rev_assoc(a : B, l : @list.List[(A, B)]) -> A raise {
+pub fn[A, B : Eq] rev_assoc(a : B, l : @list.List[(A, B)]) -> A raise {
   for p in l {
-    if p.1.ocompare(a) == 0 {
+    if p.1 == a {
       return p.0
     }
   }
@@ -736,9 +733,9 @@ pub fn[A, B : OCompare] rev_assoc(a : B, l : @list.List[(A, B)]) -> A raise {
 }
 
 ///|
-pub fn[A : OCompare, B] assocd(a : A, l : @list.List[(A, B)], d : B) -> B {
+pub fn[A : Eq, B] assocd(a : A, l : @list.List[(A, B)], d : B) -> B {
   for p in l {
-    if p.0.ocompare(a) == 0 {
+    if p.0 == a {
       return p.1
     }
   }
@@ -746,9 +743,9 @@ pub fn[A : OCompare, B] assocd(a : A, l : @list.List[(A, B)], d : B) -> B {
 }
 
 ///|
-pub fn[A, B : OCompare] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
+pub fn[A, B : Eq] rev_assocd(a : B, l : @list.List[(A, B)], d : A) -> A {
   for p in l {
-    if p.1.ocompare(a) == 0 {
+    if p.1 == a {
       return p.0
     }
   }
@@ -850,7 +847,7 @@ pub fn[A] sort(
 
 ///|
 /// Remove adjacent (NB!) equal elements, sharing unchanged suffixes.
-pub fn[A : OCompare] uniq(l : @list.List[A]) -> @list.List[A] {
+pub fn[A : Eq] uniq(l : @list.List[A]) -> @list.List[A] {
   let suf = suffixes(l)
   let elems = l.to_array()
   let n = elems.length()
@@ -861,7 +858,7 @@ pub fn[A : OCompare] uniq(l : @list.List[A]) -> @list.List[A] {
   let mut acc = suf[n - 1]
   for i = n - 2; i >= 0; i = i - 1 {
     let t = suf[i + 1]
-    if elems[i].ocompare(elems[i + 1]) == 0 {
+    if elems[i] == elems[i + 1] {
       // uniq l = t'
       ()
     } else if physical_equal(acc, t) {
@@ -875,8 +872,8 @@ pub fn[A : OCompare] uniq(l : @list.List[A]) -> @list.List[A] {
 
 ///|
 /// Convert a list into a sorted set (by OCaml `compare`).
-pub fn[A : OCompare] setify(l : @list.List[A]) -> @list.List[A] {
-  uniq(sort((x, y) => x.ocompare(y) <= 0, l))
+pub fn[A : Compare] setify(l : @list.List[A]) -> @list.List[A] {
+  uniq(sort((x, y) => x.compare(y) <= 0, l))
 }
 
 ///|
@@ -940,14 +937,14 @@ pub fn[A] mergesort(
 ///|
 /// `increasing f x y = compare (f x) (f y) < 0`. OCaml evaluates `f y`
 /// first.
-pub fn[A, B : OCompare] increasing(
+pub fn[A, B : Compare] increasing(
   f : (A) -> B raise?,
   x : A,
   y : A,
 ) -> Bool raise? {
   let fy = f(y)
   let fx = f(x)
-  fx.ocompare(fy) < 0
+  fx.compare(fy) < 0
 }
 
 ///|
@@ -1378,13 +1375,13 @@ pub extend NotFound with @debug.Debug::{to_repr}
 
 ///|
 /// `List.assoc`: raises `Not_found` (HOL's `assoc` fails instead).
-pub fn[A : OCompare, B] list_assoc(a : A, l : @list.List[(A, B)]) -> B raise {
+pub fn[A : Eq, B] list_assoc(a : A, l : @list.List[(A, B)]) -> B raise {
   let mut l = l
   while true {
     match l {
       Empty => raise NotFound
       More((k, v), tail=t) => {
-        if k.ocompare(a) == 0 {
+        if k == a {
           return v
         }
         l = t
@@ -1661,20 +1658,20 @@ pub fn[A] list_find(p : (A) -> Bool raise?, l : @list.List[A]) -> A raise {
 
 ///|
 /// `List.mem_assoc a l`
-pub fn[A : OCompare, B] list_mem_assoc(a : A, l : @list.List[(A, B)]) -> Bool {
-  l.iter().any(p => p.0.ocompare(a) == 0)
+pub fn[A : Eq, B] list_mem_assoc(a : A, l : @list.List[(A, B)]) -> Bool {
+  l.iter().any(p => p.0 == a)
 }
 
 ///|
 /// `List.remove_assoc a l`: removes the first binding of `a`.
-pub fn[A : OCompare, B] list_remove_assoc(
+pub fn[A : Eq, B] list_remove_assoc(
   a : A,
   l : @list.List[(A, B)],
 ) -> @list.List[(A, B)] {
   match l {
     Empty => @list.List([])
     More(p, tail=t) =>
-      if p.0.ocompare(a) == 0 {
+      if p.0 == a {
         t
       } else {
         list_remove_assoc(a, t).prepend(p)

@@ -82,7 +82,7 @@ pub fn[TA, TB] allcombs(x13 : (TB) -> ((TB) -> TA raise) raise, x14 : @list.List
 
 ///|
 /// `assoc_list`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] assoc_list(x16 : @list.List[TB], x17 : @list.List[(TB, TA)]) -> @list.List[TA] raise {
+pub fn[TA, TB : Compare + Hash] assoc_list(x16 : @list.List[TB], x17 : @list.List[(TB, TA)]) -> @list.List[TA] raise {
   let keys = x16
   let assl = x17
   match keys {

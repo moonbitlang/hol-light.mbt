@@ -3,7 +3,6 @@ package "bobzhang/hol_light/realarith"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
@@ -81,7 +80,7 @@ pub fn real_sub_lt() -> @kernel.Thm
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Positivstellensatz {
   Axiom_eq(Int64)
   Axiom_le(Int64)
@@ -94,13 +93,16 @@ pub(all) enum Positivstellensatz {
   Sum(Positivstellensatz, Positivstellensatz)
   Product(Positivstellensatz, Positivstellensatz)
 }
+pub fn Positivstellensatz::compare(Self, Self) -> Int32
 pub fn Positivstellensatz::equal(Self, Self) -> Bool
+pub fn Positivstellensatz::ge(Self, Self) -> Bool
+pub fn Positivstellensatz::gt(Self, Self) -> Bool
+pub fn Positivstellensatz::hash(Self) -> Int32
+pub fn Positivstellensatz::hash_combine(Self, Hasher) -> Unit
+pub fn Positivstellensatz::le(Self, Self) -> Bool
+pub fn Positivstellensatz::lt(Self, Self) -> Bool
 pub fn Positivstellensatz::not_equal(Self, Self) -> Bool
-pub fn Positivstellensatz::ocompare(Self, Self) -> Int32
-pub fn Positivstellensatz::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn Positivstellensatz::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Positivstellensatz
-pub impl @lib.OHash for Positivstellensatz
 
 // Type aliases
 

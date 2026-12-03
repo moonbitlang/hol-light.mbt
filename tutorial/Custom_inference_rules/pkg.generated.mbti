@@ -28,7 +28,7 @@ pub fn istriv(@list.List[@kernel.Term], @lib.Func[@kernel.Term, @kernel.Term], @
 
 pub fn left_reducible(@list.List[@kernel.Thm], @kernel.Thm) -> Bool raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lexord((TA) -> ((TA) -> Bool raise) raise, @list.List[TA], @list.List[TA]) -> Bool raise
+pub fn[TA : Compare + Hash] lexord((TA) -> ((TA) -> Bool raise) raise, @list.List[TA], @list.List[TA]) -> Bool raise
 
 pub fn list_mk_comb(@kernel.Term, @list.List[@kernel.Thm]) -> @kernel.Thm raise
 
@@ -50,11 +50,11 @@ pub fn real_strip(@list.List[@kernel.Term], @kernel.Term) -> (@kernel.Term, @lis
 
 pub fn renamepair(@kernel.Thm, @kernel.Thm) -> (@kernel.Thm, @kernel.Thm) raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] status((@list.List[TA], @list.List[TB]), @list.List[TA]) -> Unit raise
+pub fn[TA : Compare + Hash, TB] status((@list.List[TA], @list.List[TB]), @list.List[TA]) -> Unit raise
 
 pub fn unify(@list.List[@kernel.Term], @lib.Func[@kernel.Term, @kernel.Term], (@kernel.Term, @kernel.Term)) -> @lib.Func[@kernel.Term, @kernel.Term] raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] weight(@list.List[TA], (TA, TB), (TA, TB)) -> Bool raise
+pub fn[TA : Compare + Hash, TB : Compare + Hash] weight(@list.List[TA], (TA, TB), (TA, TB)) -> Bool raise
 
 // Errors
 

@@ -101,7 +101,7 @@ pub fn signature(x6 : @list.List[@kernel.Term], x7 : @kernel.Term, x8 : (@list.L
 
 ///|
 /// `folterm`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Folterm {
   Variable(String)
   Function(String, @list.List[Folterm])
@@ -114,55 +114,12 @@ pub extend Folterm with Eq::{not_equal, equal}
 pub extend Folterm with Debug::{to_repr}
 
 ///|
-pub extend Folterm with @lib.OCompare::{ocompare}
-
+pub extend Folterm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Folterm with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Folterm(x : Folterm) -> Int {
-  match x {
-    Variable(_) => 1000000
-    Function(_, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Folterm with fn ocompare(self, other) {
-  match (self, other) {
-    (Variable(a0), Variable(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Function(a0, a1), Function(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Folterm(self).compare(ocaml_rank_Folterm(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Folterm with fn ohash_visit(self, h) {
-  match self {
-    Variable(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Function(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Folterm with Hash::{hash, hash_combine}
 ///|
 /// `literal`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Literal {
   Literal(Bool, String, @list.List[Folterm])
 }
@@ -174,40 +131,9 @@ pub extend Literal with Eq::{not_equal, equal}
 pub extend Literal with Debug::{to_repr}
 
 ///|
-pub extend Literal with @lib.OCompare::{ocompare}
-
+pub extend Literal with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Literal with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for Literal with fn ocompare(self, other) {
-  match (self, other) {
-    (Literal(a0, a1, a2), Literal(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-  }
-}
-
-///|
-pub impl @lib.OHash for Literal with fn ohash_visit(self, h) {
-  match self {
-    Literal(a0, a1, a2) => {
-      h.block(0, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend Literal with Hash::{hash, hash_combine}
 ///|
 /// `translate_term`
 pub fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], TA), x14 : @kernel.Term) -> Folterm raise {
@@ -332,7 +258,7 @@ pub fn prover9_of_clause(x34 : @list.List[Literal]) -> String raise {
 
 ///|
 /// `sexp`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Sexp {
   Atom(String)
   List(@list.List[Sexp])
@@ -345,48 +271,9 @@ pub extend Sexp with Eq::{not_equal, equal}
 pub extend Sexp with Debug::{to_repr}
 
 ///|
-pub extend Sexp with @lib.OCompare::{ocompare}
-
+pub extend Sexp with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Sexp with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Sexp(x : Sexp) -> Int {
-  match x {
-    Atom(_) => 1000000
-    List(_) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Sexp with fn ocompare(self, other) {
-  match (self, other) {
-    (Atom(a0), Atom(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (List(a0), List(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    _ => ocaml_rank_Sexp(self).compare(ocaml_rank_Sexp(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Sexp with fn ohash_visit(self, h) {
-  match self {
-    Atom(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    List(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend Sexp with Hash::{hash, hash_combine}
 ///|
 /// `atom`
 pub fn atom(x36 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {
@@ -552,7 +439,7 @@ pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[Strin
 
 ///|
 /// `is_truevar`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool {
+pub fn[TA : Compare + Hash, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool {
   let (bf, _) = x61
   let tm = x62
   (@kernel.is_var(tm) && !@lib.mem(tm, @lib.ran(bf)))

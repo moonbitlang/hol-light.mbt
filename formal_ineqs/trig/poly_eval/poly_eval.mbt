@@ -100,7 +100,7 @@ pub fn float_interval_const(x9 : Int64, x10 : @kernel.Term) -> @kernel.Thm raise
 
 ///|
 /// `poly_coeff`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct PolyCoeff {
   c_tm : @kernel.Term
   bounds_tm : @kernel.Term
@@ -117,47 +117,9 @@ pub extend PolyCoeff with Eq::{not_equal, equal}
 pub extend PolyCoeff with Debug::{to_repr}
 
 ///|
-pub extend PolyCoeff with @lib.OCompare::{ocompare}
-
+pub extend PolyCoeff with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend PolyCoeff with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for PolyCoeff with fn ocompare(self, other) {
-  let c = @lib.compare(self.c_tm, other.c_tm)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.bounds_tm, other.bounds_tm)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.interval_th, other.interval_th)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.sign, other.sign)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.sign_high_th, other.sign_high_th)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.sign_low_th, other.sign_low_th)
-}
-
-///|
-pub impl @lib.OHash for PolyCoeff with fn ohash_visit(self, h) {
-  h.block(0, 6)
-  h.field(self.c_tm)
-  h.field(self.bounds_tm)
-  h.field(self.interval_th)
-  h.field(self.sign)
-  h.field(self.sign_high_th)
-  h.field(self.sign_low_th)
-}
-
+pub extend PolyCoeff with Hash::{hash, hash_combine}
 ///|
 /// mk_poly_coeffs
 fn step_3() -> Unit raise {

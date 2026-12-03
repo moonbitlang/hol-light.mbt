@@ -166,7 +166,7 @@ pub fn[TA, TB] lcombinep(x45 : @list.List[TA], x46 : @list.List[TB]) -> @list.Li
 
 ///|
 /// `lcount`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] lcount(x47 : TA, x48 : @list.List[TA]) -> Int64 {
+pub fn[TA : Compare + Hash] lcount(x47 : TA, x48 : @list.List[TA]) -> Int64 {
   let x = x47
   let l = x48
   Int::to_int64(@lib.length(@lib.filter(fn(x49 : TA) -> Bool {
@@ -204,7 +204,7 @@ pub fn induct_tac_(x54 : @kernel.Thm) -> @tactics.Tactic raise {
 
 ///|
 /// `distinct`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] distinct(x57 : @list.List[TA]) -> Bool raise {
+pub fn[TA : Compare + Hash] distinct(x57 : @list.List[TA]) -> Bool raise {
   let x = x57
   if @list.List::is_empty(x) {
     true
@@ -300,7 +300,7 @@ fn[TB] number_list_p_l(x64 : Int64, x65 : @list.List[TB]) -> @list.List[(TB, Int
 
 ///|
 /// `insert_on_snd`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] insert_on_snd(x68 : (TA, TB), x69 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
+pub fn[TA, TB : Compare + Hash] insert_on_snd(x68 : (TA, TB), x69 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
   let (x, n) = x68
   let l = x69
   if @list.List::is_empty(l) {
@@ -317,7 +317,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] insert_on_snd(x68 : (TA, TB), x
 
 ///|
 /// `sort_on_snd`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] sort_on_snd(x70 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
+pub fn[TA, TB : Compare + Hash] sort_on_snd(x70 : @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise {
   let l = x70
   if @list.List::is_empty(l) {
     @list.List([])

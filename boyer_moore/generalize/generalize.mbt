@@ -680,7 +680,7 @@ pub fn is_generalizable_subterm(x135 : @list.List[String], x136 : @kernel.Term) 
 
 ///|
 /// `is_suitable_proposal`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] is_suitable_proposal(x137 : @list.List[TA], x138 : TB, x139 : @list.List[TA]) -> Bool {
+pub fn[TA : Compare + Hash, TB] is_suitable_proposal(x137 : @list.List[TA], x138 : TB, x139 : @list.List[TA]) -> Bool {
   let s = x137
   let _ = x138
   let gens = x139

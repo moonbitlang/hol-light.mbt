@@ -51,9 +51,7 @@ fn showf(f : @lib.Func[String, Int32]) -> String {
 }
 
 ///|
-fn[K : @lib.OCompare + @lib.OHash, V] build(
-  l : Array[(K, V)],
-) -> @lib.Func[K, V] {
+fn[K : Compare + Hash, V] build(l : Array[(K, V)]) -> @lib.Func[K, V] {
   @lib.itlist(
     (p : (K, V), f : @lib.Func[K, V]) => @lib.update(p.0, p.1, f),
     @list.List(l),
@@ -470,7 +468,7 @@ test "lib matches lib.ml" {
       #|sort_partial calls: 
       #|mergesort = [1;1;3;4;5]
       #|mergesort calls: 31 41 51 54 11 31 34
-      #|setify = [;a;aa;ab;b]
+      #|setify = [;a;b;aa;ab]
       #|setify calls: 
       #|uniq = [1;2;3;1]
       #|uniq calls: 
@@ -536,13 +534,13 @@ test "lib matches lib.ml" {
       #|funpow calls: 
       #|increasing = false
       #|increasing calls: 2 1
-      #|func_foldl = [e=5;apple=1;zz=7;c=3;b=2;dd=4]
+      #|func_foldl = [e=5;dd=4;b=2;zz=7;c=3;apple=1]
       #|func_foldl calls: 
-      #|func_foldr = e5;apple1;zz7;c3;b2;dd4
+      #|func_foldr = e5;dd4;b2;zz7;c3;apple1
       #|func_foldr calls: 
-      #|func_graph = apple1;b2;c3;dd4;e5;zz7
+      #|func_graph = b2;c3;e5;dd4;zz7;apple1
       #|func_graph calls: 
-      #|func_dom = [apple;b;c;dd;e;zz]
+      #|func_dom = [b;c;e;dd;zz;apple]
       #|func_dom calls: 
       #|func_ran = [1;2;3;4;5;7]
       #|func_ran calls: 
@@ -554,17 +552,17 @@ test "lib matches lib.ml" {
       #|func_apply_bad calls: 
       #|func_defined = truefalse
       #|func_defined calls: 
-      #|func_undefine = [e=5;apple=1;b=2;dd=4]
+      #|func_undefine = [e=5;dd=4;b=2;apple=1]
       #|func_undefine calls: 
-      #|func_combine = [apple=1;zz=7;c=3;q=20;b=12;dd=4;r=1]
+      #|func_combine = [dd=4;q=20;r=1;b=12;zz=7;c=3;apple=1]
       #|func_combine calls: 5+-5 2+10
-      #|func_mapf = [e=50;apple=10;zz=70;c=30;b=20;dd=40]
-      #|func_mapf calls: 4 2 3 7 1 5
-      #|func_int_foldl = [22;15;4;5;12;1;28;38;26;10;14;21;33;37;18;32;19;27;30;3;34;7;40;36;13;39;25;23;11;29;17;16;24;8;35;31;9;6;20;2]
+      #|func_mapf = [e=50;dd=40;b=20;zz=70;c=30;apple=10]
+      #|func_mapf calls: 1 3 7 2 4 5
+      #|func_int_foldl = [7;34;29;3;6;4;28;16;11;17;33;35;25;5;20;40;12;1;13;19;32;38;18;22;23;37;9;36;30;26;2;10;24;8;31;27;39;21;14;15]
       #|func_int_foldl calls: 
-      #|func_choose_int = 2
+      #|func_choose_int = 15
       #|func_choose_int calls: 
-      #|func_term_foldl = x1;z3;y2;w4
+      #|func_term_foldl = x1;w4;z3;y2
       #|func_term_foldl calls: 
       #|single = [k=9]
       #|single calls: 

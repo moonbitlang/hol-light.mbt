@@ -45,7 +45,7 @@ pub fn unary_interval_operations() -> @lib.OHashtbl[String, (Int64) -> ((((Bool,
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum IntervalFun {
   Int_ref(Int64)
   Int_var(Int64)
@@ -56,13 +56,16 @@ pub(all) enum IntervalFun {
   Int_unary(String, IntervalFun)
   Int_binary(String, IntervalFun, IntervalFun)
 }
+pub fn IntervalFun::compare(Self, Self) -> Int32
 pub fn IntervalFun::equal(Self, Self) -> Bool
+pub fn IntervalFun::ge(Self, Self) -> Bool
+pub fn IntervalFun::gt(Self, Self) -> Bool
+pub fn IntervalFun::hash(Self) -> Int32
+pub fn IntervalFun::hash_combine(Self, Hasher) -> Unit
+pub fn IntervalFun::le(Self, Self) -> Bool
+pub fn IntervalFun::lt(Self, Self) -> Bool
 pub fn IntervalFun::not_equal(Self, Self) -> Bool
-pub fn IntervalFun::ocompare(Self, Self) -> Int32
-pub fn IntervalFun::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn IntervalFun::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for IntervalFun
-pub impl @lib.OHash for IntervalFun
 
 // Type aliases
 

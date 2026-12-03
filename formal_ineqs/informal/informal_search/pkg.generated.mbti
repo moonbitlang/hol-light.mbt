@@ -4,7 +4,6 @@ package "bobzhang/hol_light/formal_ineqs/informal/informal_search"
 import {
   "bobzhang/hol_light/formal_ineqs/informal/informal_taylor",
   "bobzhang/hol_light/formal_ineqs/verifier/certificate",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
@@ -19,7 +18,7 @@ pub fn construct_certificate0(SearchOptions) -> (@informal_taylor.MCellDomain) -
 
 pub fn[TA] error(String, @informal_taylor.MCellDomain, @list.List[FunctionInfo]) -> TA raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] find_max(@list.List[TA]) -> (TA, Int64) raise
+pub fn[TA : Compare + Hash] find_max(@list.List[TA]) -> (TA, Int64) raise
 
 pub fn init_vol(@informal_taylor.MCellDomain) -> Unit raise
 
@@ -54,7 +53,7 @@ pub(all) enum Result {
   Cell_pass(Bool, FunctionInfo)
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct SearchOptions {
   raw_intervals0 : Bool
   max_width : Double
@@ -62,13 +61,16 @@ pub(all) struct SearchOptions {
   mono_depth : Int64
   pp : Int64
 }
+pub fn SearchOptions::compare(Self, Self) -> Int32
 pub fn SearchOptions::equal(Self, Self) -> Bool
+pub fn SearchOptions::ge(Self, Self) -> Bool
+pub fn SearchOptions::gt(Self, Self) -> Bool
+pub fn SearchOptions::hash(Self) -> Int32
+pub fn SearchOptions::hash_combine(Self, Hasher) -> Unit
+pub fn SearchOptions::le(Self, Self) -> Bool
+pub fn SearchOptions::lt(Self, Self) -> Bool
 pub fn SearchOptions::not_equal(Self, Self) -> Bool
-pub fn SearchOptions::ocompare(Self, Self) -> Int32
-pub fn SearchOptions::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn SearchOptions::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for SearchOptions
-pub impl @lib.OHash for SearchOptions
 
 // Type aliases
 

@@ -1,6 +1,5 @@
 import {
   "moonbitlang/core/string",
-  "bobzhang/hol_light/kernel",
   "bobzhang/hol_light/num",
   "moonbitlang/core/list",
   "moonbitlang/core/debug",
@@ -8,14 +7,9 @@ import {
   "moonbitlang/core/bigint",
   "moonbitlang/core/math",
   "moonbitlang/core/cmp",
-  "moonbitlang/core/immut/sorted_map",
-  "moonbitlang/core/immut/sorted_set",
 }
 
 import {
-  "moonbitlang/core/double",
-} for "wbtest"
-
-import {
+  "bobzhang/hol_light/kernel",
   "moonbitlang/core/test",
 } for "test"

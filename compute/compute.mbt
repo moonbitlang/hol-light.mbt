@@ -93,80 +93,12 @@ fn body_conjuncts(x12 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
 
 ///|
 /// `stack`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 priv enum Stack[TA, TB, TC] {
   Ztop
   Zrator(TA, Stack[TA, TB, TC])
   Zrand(TB, Stack[TA, TB, TC])
   Zabs(TC, Stack[TA, TB, TC])
-}
-
-///|
-fn[TA, TB, TC] ocaml_rank_Stack(x : Stack[TA, TB, TC]) -> Int {
-  match x {
-    Ztop => 0
-    Zrator(_, _) => 1000000
-    Zrand(_, _) => 1000001
-    Zabs(_, _) => 1000002
-  }
-}
-
-///|
-impl[TA : @lib.OCompare, TB : @lib.OCompare, TC : @lib.OCompare] @lib.OCompare for Stack[
-  TA,
-  TB,
-  TC,
-] with fn ocompare(self, other) {
-  match (self, other) {
-    (Zrator(a0, a1), Zrator(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Zrand(a0, a1), Zrand(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Zabs(a0, a1), Zabs(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Stack(self).compare(ocaml_rank_Stack(other))
-  }
-}
-
-///|
-impl[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash] @lib.OHash for Stack[
-  TA,
-  TB,
-  TC,
-] with fn ohash_visit(self, h) {
-  match self {
-    Ztop => h.int(0L)
-    Zrator(a0, a1) => {
-      h.block(0, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Zrand(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Zabs(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
 }
 
 ///|
@@ -471,7 +403,7 @@ fn eq_intro(x42 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `pattern`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Pattern {
   Pvar(Int64)
   Papp(@kernel.Term, @list.List[Pattern])
@@ -484,49 +416,9 @@ pub extend Pattern with Eq::{not_equal, equal}
 pub extend Pattern with Debug::{to_repr}
 
 ///|
-pub extend Pattern with @lib.OCompare::{ocompare}
-
+pub extend Pattern with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Pattern with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Pattern(x : Pattern) -> Int {
-  match x {
-    Pvar(_) => 1000000
-    Papp(_, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Pattern with fn ocompare(self, other) {
-  match (self, other) {
-    (Pvar(a0), Pvar(b0)) => @lib.compare(a0, b0)
-    (Papp(a0, a1), Papp(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_Pattern(self).compare(ocaml_rank_Pattern(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Pattern with fn ohash_visit(self, h) {
-  match self {
-    Pvar(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Papp(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend Pattern with Hash::{hash, hash_combine}
 ///|
 /// `check_arg_form`
 fn check_arg_form(
@@ -585,75 +477,11 @@ pub(all) struct CstRec[TA] {
   rws : TA
   skip : Int64?
 }
-
-///|
-pub extend CstRec with @lib.OCompare::{ocompare}
-
-///|
-pub extend CstRec with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for CstRec[TA] with fn ocompare(
-  self,
-  other,
-) {
-  let c = @lib.compare(self.head, other.head)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.args, other.args)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.rws, other.rws)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.skip, other.skip)
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for CstRec[TA] with fn ohash_visit(self, h) {
-  h.block(0, 4)
-  h.field(self.head)
-  h.field(self.args)
-  h.field(self.rws)
-  h.field(self.skip)
-}
-
 ///|
 /// `clos_rec`
 pub(all) struct ClosRec[TA] {
   env : @list.List[Fterm[TA]]
   term : Dterm[TA]
-}
-
-///|
-pub extend ClosRec with @lib.OCompare::{ocompare}
-
-///|
-pub extend ClosRec with @lib.OHash::{ohash_visit}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for ClosRec[TA] with fn ocompare(
-  self,
-  other,
-) {
-  let c = @lib.compare(self.env, other.env)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.term, other.term)
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for ClosRec[TA] with fn ohash_visit(
-  self,
-  h,
-) {
-  h.block(0, 2)
-  h.field(self.env)
-  h.field(self.term)
 }
 
 ///|
@@ -663,49 +491,6 @@ pub(all) enum Fterm[TA] {
   Neutr
   Clos(ClosRec[TA])
 }
-
-///|
-pub extend Fterm with @lib.OCompare::{ocompare}
-
-///|
-pub extend Fterm with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_Fterm(x : Fterm[TA]) -> Int {
-  match x {
-    Const(_) => 1000000
-    Neutr => 0
-    Clos(_) => 1000001
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for Fterm[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Const(a0), Const(b0)) => @lib.compare(a0, b0)
-    (Clos(a0), Clos(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Fterm(self).compare(ocaml_rank_Fterm(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for Fterm[TA] with fn ohash_visit(self, h) {
-  match self {
-    Const(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Neutr => h.int(0L)
-    Clos(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-  }
-}
-
 ///|
 /// `dterm`
 pub(all) enum Dterm[TA] {
@@ -714,74 +499,6 @@ pub(all) enum Dterm[TA] {
   Cst(@kernel.Term, Ref[(TA, Int64?)])
   App(Dterm[TA], @list.List[Dterm[TA]])
   Abs(Dterm[TA])
-}
-
-///|
-pub extend Dterm with @lib.OCompare::{ocompare}
-
-///|
-pub extend Dterm with @lib.OHash::{ohash_visit}
-
-///|
-fn[TA] ocaml_rank_Dterm(x : Dterm[TA]) -> Int {
-  match x {
-    Bv(_) => 1000000
-    Fv => 0
-    Cst(_, _) => 1000001
-    App(_, _) => 1000002
-    Abs(_) => 1000003
-  }
-}
-
-///|
-pub impl[TA : @lib.OCompare] @lib.OCompare for Dterm[TA] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Bv(a0), Bv(b0)) => @lib.compare(a0, b0)
-    (Cst(a0, a1), Cst(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (App(a0, a1), App(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Abs(a0), Abs(b0)) => @lib.compare(a0, b0)
-    _ => ocaml_rank_Dterm(self).compare(ocaml_rank_Dterm(other))
-  }
-}
-
-///|
-pub impl[TA : @lib.OHash] @lib.OHash for Dterm[TA] with fn ohash_visit(self, h) {
-  match self {
-    Bv(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Fv => h.int(0L)
-    Cst(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    App(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Abs(a0) => {
-      h.block(3, 1)
-      h.field(a0)
-    }
-  }
 }
 
 ///|

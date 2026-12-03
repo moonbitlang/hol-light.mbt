@@ -2,7 +2,7 @@
 
 ///|
 /// `search_options`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct SearchOptions {
   raw_intervals0 : Bool
   max_width : Double
@@ -18,52 +18,19 @@ pub extend SearchOptions with Eq::{not_equal, equal}
 pub extend SearchOptions with Debug::{to_repr}
 
 ///|
-pub extend SearchOptions with @lib.OCompare::{ocompare}
-
+pub extend SearchOptions with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend SearchOptions with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for SearchOptions with fn ocompare(self, other) {
-  let c = @lib.compare(self.raw_intervals0, other.raw_intervals0)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.max_width, other.max_width)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.max_depth, other.max_depth)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.mono_depth, other.mono_depth)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.pp, other.pp)
-}
-
-///|
-pub impl @lib.OHash for SearchOptions with fn ohash_visit(self, h) {
-  h.block(0, 5)
-  h.field(self.raw_intervals0)
-  h.field(self.max_width)
-  h.field(self.max_depth)
-  h.field(self.mono_depth)
-  h.field(self.pp)
-}
-
+pub extend SearchOptions with Hash::{hash, hash_combine}
 ///|
 /// `find_max`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] find_max(x1 : @list.List[TA]) -> ((TA, Int64)) raise {
+pub fn[TA : Compare + Hash] find_max(x1 : @list.List[TA]) -> ((TA, Int64)) raise {
   let s = x1
   let t6 = @lib.tl(s)
   find_l(@lib.hd(s), 0L, 1L, t6)
 }
 
 ///|
-fn[TB : Eq + @lib.OCompare + @lib.OHash] find_l(x2 : TB, x3 : Int64, x4 : Int64, x5 : @list.List[TB]) -> ((TB, Int64)) raise {
+fn[TB : Compare + Hash] find_l(x2 : TB, x3 : Int64, x4 : Int64, x5 : @list.List[TB]) -> ((TB, Int64)) raise {
   let m = x2
   let mi = x3
   let i = x4

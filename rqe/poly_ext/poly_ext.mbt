@@ -340,7 +340,7 @@ pub fn canon_poly_diff_conv(x : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// `earlier`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] earlier(x98 : @list.List[TA], x99 : TA, x100 : TA) -> Bool raise {
+pub fn[TA : Compare + Hash] earlier(x98 : @list.List[TA], x99 : TA, x100 : TA) -> Bool raise {
   let l = x98
   let x = x99
   let y = x100

@@ -3,7 +3,6 @@ package "bobzhang/hol_light/rqe/rqe_lib"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -13,7 +12,7 @@ pub fn[TA] add_to_list(@ref.Ref[@list.List[TA]], @list.List[TA]) -> Unit
 
 pub fn[TA, TB] allcombs((TB) -> ((TB) -> TA raise) raise, @list.List[TB]) -> @list.List[TA] raise
 
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] assoc_list(@list.List[TB], @list.List[(TB, TA)]) -> @list.List[TA] raise
+pub fn[TA, TB : Compare + Hash] assoc_list(@list.List[TB], @list.List[(TB, TA)]) -> @list.List[TA] raise
 
 pub fn[TA] bindex((TA) -> Bool raise, @list.List[TA]) -> Int64 raise
 

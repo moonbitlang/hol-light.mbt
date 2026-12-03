@@ -192,7 +192,7 @@ pub fn type_abbrevs() -> List[(String, HolType)] {
 // ---------------------------------------------------------------------------
 
 ///|
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Pretype {
   Utv(String) // user type variable
   Ptycon(String, List[Pretype]) // type constructor
@@ -218,7 +218,7 @@ pub fn pretype_of_type(ty : HolType) -> Pretype {
 }
 
 ///|
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Preterm {
   Varp(String, Pretype)
   Constp(String, Pretype)
@@ -724,84 +724,17 @@ pub fn retypecheck(
   solve_preterm(env1, ptm1)
 }
 
-// ---------------------------------------------------------------------------
-// OCaml `compare` on pretypes and preterms (used by the parser's set
-// operations on preterms).
-// ---------------------------------------------------------------------------
+///|
+pub extend Pretype with Compare::{compare, lt, le, ge, gt}
 
 ///|
-fn pretype_tag(t : Pretype) -> Int32 {
-  match t {
-    Utv(_) => 0
-    Ptycon(_) => 1
-    Stv(_) => 2
-  }
-}
+pub extend Pretype with Hash::{hash, hash_combine}
 
 ///|
-pub impl @lib.OCompare for Pretype with fn ocompare(self, other) {
-  match (self, other) {
-    (Utv(a), Utv(b)) => @kernel.compare_string(a, b)
-    (Ptycon(a, xs), Ptycon(b, ys)) => {
-      let c = @kernel.compare_string(a, b)
-      if c != 0 {
-        c
-      } else {
-        @lib.compare(xs, ys)
-      }
-    }
-    (Stv(a), Stv(b)) => a.compare(b)
-    _ => pretype_tag(self).compare(pretype_tag(other))
-  }
-}
+pub extend Preterm with Compare::{compare, lt, le, ge, gt}
 
 ///|
-pub extend Pretype with @lib.OCompare::{ocompare}
-
-///|
-fn preterm_tag(t : Preterm) -> Int32 {
-  match t {
-    Varp(_) => 0
-    Constp(_) => 1
-    Combp(_) => 2
-    Absp(_) => 3
-    Typing(_) => 4
-  }
-}
-
-///|
-pub impl @lib.OCompare for Preterm with fn ocompare(self, other) {
-  match (self, other) {
-    (Varp(a, x), Varp(b, y)) | (Constp(a, x), Constp(b, y)) => {
-      let c = @kernel.compare_string(a, b)
-      if c != 0 {
-        c
-      } else {
-        @lib.compare(x, y)
-      }
-    }
-    (Combp(a, x), Combp(b, y)) | (Absp(a, x), Absp(b, y)) => {
-      let c = @lib.compare(a, b)
-      if c != 0 {
-        c
-      } else {
-        @lib.compare(x, y)
-      }
-    }
-    (Typing(a, x), Typing(b, y)) => {
-      let c = @lib.compare(a, b)
-      if c != 0 {
-        c
-      } else {
-        @lib.compare(x, y)
-      }
-    }
-    _ => preterm_tag(self).compare(preterm_tag(other))
-  }
-}
-
-///|
-pub extend Preterm with @lib.OCompare::{ocompare}
+pub extend Preterm with Hash::{hash, hash_combine}
 
 ///|
 /// The type-variable counter (for differential tests of load order).

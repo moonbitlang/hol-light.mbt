@@ -3,7 +3,6 @@ package "bobzhang/hol_light/preterm"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -69,7 +68,7 @@ pub fn[T] with_pgen_counter_restored(() -> T raise) -> T raise
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Preterm {
   Varp(String, Pretype)
   Constp(String, Pretype)
@@ -77,23 +76,33 @@ pub(all) enum Preterm {
   Absp(Preterm, Preterm)
   Typing(Preterm, Pretype)
 }
+pub fn Preterm::compare(Self, Self) -> Int32
 pub fn Preterm::equal(Self, Self) -> Bool
+pub fn Preterm::ge(Self, Self) -> Bool
+pub fn Preterm::gt(Self, Self) -> Bool
+pub fn Preterm::hash(Self) -> Int32
+pub fn Preterm::hash_combine(Self, Hasher) -> Unit
+pub fn Preterm::le(Self, Self) -> Bool
+pub fn Preterm::lt(Self, Self) -> Bool
 pub fn Preterm::not_equal(Self, Self) -> Bool
-pub fn Preterm::ocompare(Self, Self) -> Int32
 pub fn Preterm::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Preterm
 
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Pretype {
   Utv(String)
   Ptycon(String, @list.List[Pretype])
   Stv(Int64)
 }
+pub fn Pretype::compare(Self, Self) -> Int32
 pub fn Pretype::equal(Self, Self) -> Bool
+pub fn Pretype::ge(Self, Self) -> Bool
+pub fn Pretype::gt(Self, Self) -> Bool
+pub fn Pretype::hash(Self) -> Int32
+pub fn Pretype::hash_combine(Self, Hasher) -> Unit
+pub fn Pretype::le(Self, Self) -> Bool
+pub fn Pretype::lt(Self, Self) -> Bool
 pub fn Pretype::not_equal(Self, Self) -> Bool
-pub fn Pretype::ocompare(Self, Self) -> Int32
 pub fn Pretype::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for Pretype
 
 // Type aliases
 

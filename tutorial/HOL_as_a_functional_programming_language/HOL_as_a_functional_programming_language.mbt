@@ -2,7 +2,7 @@
 
 ///|
 /// `ite`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum Ite {
   False
   True
@@ -17,61 +17,9 @@ pub extend Ite with Eq::{not_equal, equal}
 pub extend Ite with Debug::{to_repr}
 
 ///|
-pub extend Ite with @lib.OCompare::{ocompare}
-
+pub extend Ite with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend Ite with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_Ite(x : Ite) -> Int {
-  match x {
-    False => 0
-    True => 1
-    Atomic(_) => 1000000
-    Ite(_, _, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for Ite with fn ocompare(self, other) {
-  match (self, other) {
-    (Atomic(a0), Atomic(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Ite(a0, a1, a2), Ite(b0, b1, b2)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a2, b2)
-    }
-    _ => ocaml_rank_Ite(self).compare(ocaml_rank_Ite(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for Ite with fn ohash_visit(self, h) {
-  match self {
-    False => h.int(0L)
-    True => h.int(1L)
-    Atomic(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Ite(a0, a1, a2) => {
-      h.block(1, 3)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-    }
-  }
-}
-
+pub extend Ite with Hash::{hash, hash_combine}
 ///|
 /// `norm`
 pub fn norm_v1(x1 : Ite) -> Ite raise {

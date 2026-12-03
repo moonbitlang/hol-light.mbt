@@ -238,7 +238,7 @@ fn[TA] replace_l(x70 : @list.List[TA], x71 : Int64, x72 : TA) -> @list.List[TA] 
 
 ///|
 /// `merge_indices`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] merge_indices(x75 : @list.List[TA], x76 : @list.List[TA]) -> @list.List[TA] raise {
+pub fn[TA : Compare + Hash] merge_indices(x75 : @list.List[TA], x76 : @list.List[TA]) -> @list.List[TA] raise {
   let l1 = x75
   let l2 = x76
   @lib.uniq(@lib.merge(fn(x79 : TA, x80 : TA) -> Bool raise {

@@ -363,9 +363,9 @@ pub fn instantiate_all(i : Instantiation, th : Thm) -> Thm raise {
 
 ///|
 /// `rev_assoc` that distinguishes "not found" (OCaml's `Failure "find"`).
-fn[A, B : @lib.OCompare] rev_assoc_opt(x : B, l : List[(A, B)]) -> A? {
+fn[A, B : Eq] rev_assoc_opt(x : B, l : List[(A, B)]) -> A? {
   for p in l {
-    if p.1.ocompare(x) == 0 {
+    if p.1 == x {
       return Some(p.0)
     }
   }
@@ -390,13 +390,13 @@ fn safe_inserta(
 }
 
 ///|
-fn[A : @lib.OCompare, B : @lib.OCompare] safe_insert(
+fn[A : Eq, B : Eq] safe_insert(
   n : (A, B),
   l : List[(A, B)],
 ) -> List[(A, B)] raise {
   let (y, x) = n
   match rev_assoc_opt(x, l) {
-    Some(z) => if y.ocompare(z) == 0 { l } else { raise Failure("safe_insert") }
+    Some(z) => if y == z { l } else { raise Failure("safe_insert") }
     None => l.prepend(n)
   }
 }

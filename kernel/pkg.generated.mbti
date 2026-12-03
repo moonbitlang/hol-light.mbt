@@ -130,7 +130,7 @@ pub fn vsubst(@list.List[(Term, Term)], Term) -> Term raise
 // Errors
 
 // Types and methods
-#derive(Eq, Hash, @debug.Debug)
+#derive(Eq, @debug.Debug)
 pub enum HolType {
   Tyvar(String)
   Tyapp(String, @list.List[HolType])
@@ -146,8 +146,9 @@ pub fn HolType::lt(Self, Self) -> Bool
 pub fn HolType::not_equal(Self, Self) -> Bool
 pub fn HolType::to_repr(Self) -> @debug.Repr
 pub impl Compare for HolType
+pub impl Hash for HolType
 
-#derive(Eq, Hash, @debug.Debug)
+#derive(Eq, @debug.Debug)
 pub enum Term {
   Var(String, HolType)
   Const(String, HolType)
@@ -165,6 +166,7 @@ pub fn Term::lt(Self, Self) -> Bool
 pub fn Term::not_equal(Self, Self) -> Bool
 pub fn Term::to_repr(Self) -> @debug.Repr
 pub impl Compare for Term
+pub impl Hash for Term
 
 #derive(Eq, @debug.Debug)
 pub struct Thm {
@@ -174,11 +176,14 @@ pub fn Thm::compare(Self, Self) -> Int32
 pub fn Thm::equal(Self, Self) -> Bool
 pub fn Thm::ge(Self, Self) -> Bool
 pub fn Thm::gt(Self, Self) -> Bool
+pub fn Thm::hash(Self) -> Int32
+pub fn Thm::hash_combine(Self, Hasher) -> Unit
 pub fn Thm::le(Self, Self) -> Bool
 pub fn Thm::lt(Self, Self) -> Bool
 pub fn Thm::not_equal(Self, Self) -> Bool
 pub fn Thm::to_repr(Self) -> @debug.Repr
 pub impl Compare for Thm
+pub impl Hash for Thm
 
 // Type aliases
 

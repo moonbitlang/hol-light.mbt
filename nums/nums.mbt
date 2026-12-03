@@ -2303,7 +2303,7 @@ pub fn new_specification(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] check_distinct_l(
+fn[TA : Compare + Hash] check_distinct_l(
   x202 : @list.List[TA],
 ) -> Bool raise {
   let l = x202

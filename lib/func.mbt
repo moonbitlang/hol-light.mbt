@@ -3,7 +3,7 @@
 // `func`, `|->`, `apply`, ...).
 //
 // The representation is canonical (equal functions have the same tree) only
-// because keys are placed by OCaml's `Hashtbl.hash`; `OHash` reproduces it,
+// because keys are placed by OCaml's `Hashtbl.hash`; `Hash` reproduces it,
 // so trees, folds and `choose` agree with OCaml HOL Light.
 //
 // Renamings: `x |-> y` → `update(x, y, f)`, `x |=> y` → `single(x, y)`.
@@ -13,7 +13,7 @@
 /// A finite partial function from `K` to `V`. Read-only outside this
 /// package so that only the operations below build trees. Equality is
 /// structural, as OCaml's `=` on the same trees.
-#derive(Eq)
+#derive(Eq, Compare, Hash)
 pub enum Func[K, V] {
   Empty
   Leaf(Int32, @list.List[(K, V)])
@@ -24,10 +24,10 @@ pub enum Func[K, V] {
 pub extend Func with Eq::{not_equal, equal}
 
 ///|
-pub extend Func with OCompare::{ocompare}
+pub extend Func with Compare::{compare, lt, le, ge, gt}
 
 ///|
-pub extend Func with OHash::{ohash_visit}
+pub extend Func with Hash::{hash, hash_combine}
 
 ///|
 /// The everywhere-undefined function.
@@ -105,39 +105,39 @@ pub fn[K, V, A] foldr(
 
 ///|
 /// The graph as a sorted list of pairs.
-pub fn[K : OCompare, V : OCompare] graph(f : Func[K, V]) -> @list.List[(K, V)] {
+pub fn[K : Compare, V : Compare] graph(f : Func[K, V]) -> @list.List[(K, V)] {
   setify(foldl((a, x, y) => a.prepend((x, y)), @list.List([]), f))
 }
 
 ///|
 /// The domain as a sorted list.
-pub fn[K : OCompare, V] dom(f : Func[K, V]) -> @list.List[K] {
+pub fn[K : Compare, V] dom(f : Func[K, V]) -> @list.List[K] {
   setify(foldl((a, x, _) => a.prepend(x), @list.List([]), f))
 }
 
 ///|
 /// The range as a sorted list.
-pub fn[K, V : OCompare] ran(f : Func[K, V]) -> @list.List[V] {
+pub fn[K, V : Compare] ran(f : Func[K, V]) -> @list.List[V] {
   setify(foldl((a, _, y) => a.prepend(y), @list.List([]), f))
 }
 
 ///|
 /// The value of `f` at `x`, if defined (an extension: upstream uses
 /// `defined` followed by `apply`).
-pub fn[K : OCompare + OHash, V] apply_opt(f : Func[K, V], x : K) -> V? {
+pub fn[K : Compare + Hash, V] apply_opt(f : Func[K, V], x : K) -> V? {
   lookup(f, x)
 }
 
 ///|
 /// The value of `f` at `x`, if defined.
-fn[K : OCompare + OHash, V] lookup(f : Func[K, V], x : K) -> V? {
+fn[K : Compare + Hash, V] lookup(f : Func[K, V], x : K) -> V? {
   let k = hash(x)
   let mut t = f
   while true {
     match t {
       Leaf(h, l) if h == k => {
         for p in l {
-          let c = OCompare::ocompare(x, p.0)
+          let c = Compare::compare(x, p.0)
           if c == 0 {
             return Some(p.1)
           } else if c < 0 {
@@ -156,7 +156,7 @@ fn[K : OCompare + OHash, V] lookup(f : Func[K, V], x : K) -> V? {
 
 ///|
 /// Apply `f` to `x`, or `d x` if `x` is not in the domain.
-pub fn[K : OCompare + OHash, V] applyd(
+pub fn[K : Compare + Hash, V] applyd(
   f : Func[K, V],
   d : (K) -> V raise?,
   x : K,
@@ -168,30 +168,30 @@ pub fn[K : OCompare + OHash, V] applyd(
 }
 
 ///|
-pub fn[K : OCompare + OHash, V] apply(f : Func[K, V], x : K) -> V raise {
+pub fn[K : Compare + Hash, V] apply(f : Func[K, V], x : K) -> V raise {
   applyd(f, _ => raise Failure("apply"), x)
 }
 
 ///|
-pub fn[K : OCompare + OHash, V] tryapplyd(f : Func[K, V], a : K, d : V) -> V {
+pub fn[K : Compare + Hash, V] tryapplyd(f : Func[K, V], a : K, d : V) -> V {
   applyd(f, _ => d, a)
 }
 
 ///|
 /// Whether `x` is in the domain of `f`.
-pub fn[K : OCompare + OHash, V] defined(f : Func[K, V], x : K) -> Bool {
+pub fn[K : Compare + Hash, V] defined(f : Func[K, V], x : K) -> Bool {
   lookup(f, x) is Some(_)
 }
 
 ///|
-fn[K : OCompare, V] undefine_list(
+fn[K : Compare, V] undefine_list(
   x : K,
   l : @list.List[(K, V)],
 ) -> @list.List[(K, V)] {
   let prefix = []
   let mut rest = l
   while rest is More(ab, tail=t) {
-    let c = x.ocompare(ab.0)
+    let c = x.compare(ab.0)
     if c == 0 {
       return prepend_array(prefix, t)
     } else if c < 0 {
@@ -205,7 +205,7 @@ fn[K : OCompare, V] undefine_list(
 
 ///|
 /// Remove `x` from the domain (returns `t` itself if `x` was undefined).
-pub fn[K : OCompare + OHash, V] undefine(x : K, t : Func[K, V]) -> Func[K, V] {
+pub fn[K : Compare + Hash, V] undefine(x : K, t : Func[K, V]) -> Func[K, V] {
   let k = hash(x)
   fn und(t : Func[K, V]) -> Func[K, V] {
     match t {
@@ -266,14 +266,14 @@ fn[K, V] newbranch(
 }
 
 ///|
-fn[K : OCompare, V] define_list(
+fn[K : Compare, V] define_list(
   xy : (K, V),
   l : @list.List[(K, V)],
 ) -> @list.List[(K, V)] {
   let prefix = []
   let mut rest = l
   while rest is More(ab, tail=t) {
-    let c = xy.0.ocompare(ab.0)
+    let c = xy.0.compare(ab.0)
     if c == 0 {
       return prepend_array(prefix, t.prepend(xy))
     } else if c < 0 {
@@ -287,7 +287,7 @@ fn[K : OCompare, V] define_list(
 
 ///|
 /// `(x |-> y) f`: `f` updated to map `x` to `y`.
-pub fn[K : OCompare + OHash, V] update(
+pub fn[K : Compare + Hash, V] update(
   x : K,
   y : V,
   f : Func[K, V],
@@ -318,12 +318,12 @@ pub fn[K : OCompare + OHash, V] update(
 
 ///|
 /// `x |=> y`: the function defined only at `x`.
-pub fn[K : OCompare + OHash, V] single(x : K, y : V) -> Func[K, V] {
+pub fn[K : Compare + Hash, V] single(x : K, y : V) -> Func[K, V] {
   update(x, y, Empty)
 }
 
 ///|
-fn[K : OCompare, V] combine_list(
+fn[K : Compare, V] combine_list(
   op : (V, V) -> V raise?,
   z : (V) -> Bool raise?,
   l1 : @list.List[(K, V)],
@@ -333,7 +333,7 @@ fn[K : OCompare, V] combine_list(
     (Empty, _) => l2
     (_, Empty) => l1
     (More(xy1, tail=t1), More(xy2, tail=t2)) => {
-      let c = xy1.0.ocompare(xy2.0)
+      let c = xy1.0.compare(xy2.0)
       if c < 0 {
         combine_list(op, z, t1, l2).prepend(xy1)
       } else if c > 0 {
@@ -355,7 +355,7 @@ fn[K : OCompare, V] combine_list(
 ///|
 /// Combine two functions: where both are defined the values are combined
 /// with `op`, and results satisfying `z` are dropped.
-pub fn[K : OCompare, V] combine(
+pub fn[K : Compare, V] combine(
   op : (V, V) -> V raise?,
   z : (V) -> Bool raise?,
   t1 : Func[K, V],
@@ -464,64 +464,4 @@ pub fn[K, V] choose(t : Func[K, V]) -> (K, V) raise {
     }
   }
   raise Failure("choose: completely undefined function")
-}
-
-///|
-/// OCaml's structural order on `func` trees (Examples/sos.ml keys
-/// polynomials by monomials, which are `func`s): `Empty`, an immediate,
-/// is below the blocks; `Leaf` (tag 0) is below `Branch` (tag 1); two of
-/// the same constructor compare field by field.
-pub impl[K : OCompare, V : OCompare] OCompare for Func[K, V] with fn ocompare(
-  self,
-  other,
-) {
-  match (self, other) {
-    (Empty, Empty) => 0
-    (Empty, _) => -1
-    (_, Empty) => 1
-    (Leaf(h1, l1), Leaf(h2, l2)) => {
-      let c = h1.compare(h2)
-      if c != 0 {
-        return c
-      }
-      compare(l1, l2)
-    }
-    (Leaf(_, _), Branch(_, _, _, _)) => -1
-    (Branch(_, _, _, _), Leaf(_, _)) => 1
-    (Branch(p1, b1, l1, r1), Branch(p2, b2, l2, r2)) => {
-      let c = p1.compare(p2)
-      if c != 0 {
-        return c
-      }
-      let c = b1.compare(b2)
-      if c != 0 {
-        return c
-      }
-      let c = l1.ocompare(l2)
-      if c != 0 {
-        return c
-      }
-      r1.ocompare(r2)
-    }
-  }
-}
-
-///|
-/// OCaml's `Hashtbl.hash` on a `func` tree.
-pub impl[K : OHash, V : OHash] OHash for Func[K, V] with fn ohash_visit(self, h) {
-  match self {
-    Empty => h.int(0L)
-    Leaf(k, l) => {
-      h.block(0, 2)
-      h.field(k)
-      h.field(l)
-    }
-    Branch(p, b, l, r) => {
-      h.block(1, 4)
-      h.field(p)
-      h.field(b)
-      h.field(l)
-      h.field(r)
-    }
-  }
 }

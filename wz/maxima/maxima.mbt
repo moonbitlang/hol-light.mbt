@@ -163,7 +163,7 @@ pub fn wz_maxima_string_of_term(x12 : @kernel.Term) -> String raise {
 
 ///|
 /// `wz_maxima_object`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum WzMaximaObject {
   Wzterm(@kernel.Term)
   Wzlist(@list.List[WzMaximaObject])
@@ -176,48 +176,9 @@ pub extend WzMaximaObject with Eq::{not_equal, equal}
 pub extend WzMaximaObject with Debug::{to_repr}
 
 ///|
-pub extend WzMaximaObject with @lib.OCompare::{ocompare}
-
+pub extend WzMaximaObject with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend WzMaximaObject with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_WzMaximaObject(x : WzMaximaObject) -> Int {
-  match x {
-    Wzterm(_) => 1000000
-    Wzlist(_) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for WzMaximaObject with fn ocompare(self, other) {
-  match (self, other) {
-    (Wzterm(a0), Wzterm(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    (Wzlist(a0), Wzlist(b0)) => {
-      
-      @lib.compare(a0, b0)
-    }
-    _ => ocaml_rank_WzMaximaObject(self).compare(ocaml_rank_WzMaximaObject(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for WzMaximaObject with fn ohash_visit(self, h) {
-  match self {
-    Wzterm(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Wzlist(a0) => {
-      h.block(1, 1)
-      h.field(a0)
-    }
-  }
-}
-
+pub extend WzMaximaObject with Hash::{hash, hash_combine}
 ///|
 /// `wz_maxima_tokens`
 pub fn wz_maxima_tokens(x17 : String) -> @list.List[String] raise {

@@ -217,8 +217,8 @@ pub fn[A, B, C] list_fold_left2(
 }
 
 ///|
-/// OCaml 4.14's `Hashtbl.t` (not randomized): power-of-two bucket arrays
-/// indexed by `Hashtbl.hash`, newest binding first in its bucket,
+/// OCaml 4.14's `OHashtbl.t` (not randomized): power-of-two bucket arrays
+/// indexed by `OHashtbl.hash`, newest binding first in its bucket,
 /// doubling (order-preserving) when the size exceeds twice the buckets;
 /// `fold`/`iter` visit buckets in index order. Keys are compared with
 /// OCaml's `compare`.
@@ -228,22 +228,22 @@ pub struct OHashtbl[K, V] {
 }
 
 ///|
-/// `Hashtbl.create n`
+/// `OHashtbl.create n`
 pub fn[K, V] hashtbl_create(n : Int32) -> OHashtbl[K, V] {
   let mut s = 16
   while s < n && s * 2 <= 0x3FFFFFFF {
     s = s * 2
   }
-  { size: 0, data: FixedArray::make(s, @list.List([])) }
+  { size: 0, data: FixedArray::make(s, @list.List([])), }
 }
 
 ///|
-fn[K : OHash, V] OHashtbl::index(self : OHashtbl[K, V], k : K) -> Int32 {
+fn[K : Hash, V] OHashtbl::index(self : OHashtbl[K, V], k : K) -> Int32 {
   hash(k) & (self.data.length() - 1)
 }
 
 ///|
-fn[K : OHash, V] OHashtbl::resize(self : OHashtbl[K, V]) -> Unit {
+fn[K : Hash, V] OHashtbl::resize(self : OHashtbl[K, V]) -> Unit {
   let odata = self.data
   let nsize = odata.length() * 2
   let buckets : FixedArray[Array[(K, V)]] = FixedArray::makei(nsize, _ => [])
@@ -260,7 +260,7 @@ fn[K : OHash, V] OHashtbl::resize(self : OHashtbl[K, V]) -> Unit {
 }
 
 ///|
-/// `Hashtbl.clear` (keeps the bucket array)
+/// `OHashtbl.clear` (keeps the bucket array)
 pub fn[K, V] hashtbl_clear(t : OHashtbl[K, V]) -> Unit {
   if t.size > 0 {
     t.size = 0
@@ -269,8 +269,8 @@ pub fn[K, V] hashtbl_clear(t : OHashtbl[K, V]) -> Unit {
 }
 
 ///|
-/// `Hashtbl.add t k v`: shadows the previous binding of `k`.
-pub fn[K : OHash, V] hashtbl_add(t : OHashtbl[K, V], k : K, v : V) -> Unit {
+/// `OHashtbl.add t k v`: shadows the previous binding of `k`.
+pub fn[K : Hash, V] hashtbl_add(t : OHashtbl[K, V], k : K, v : V) -> Unit {
   let i = t.index(k)
   t.data[i] = t.data[i].prepend((k, v))
   t.size += 1
@@ -280,8 +280,8 @@ pub fn[K : OHash, V] hashtbl_add(t : OHashtbl[K, V], k : K, v : V) -> Unit {
 }
 
 ///|
-/// `Hashtbl.replace t k v`: replaces the newest binding of `k`, or adds.
-pub fn[K : OCompare + OHash, V] hashtbl_replace(
+/// `OHashtbl.replace t k v`: replaces the newest binding of `k`, or adds.
+pub fn[K : Eq + Hash, V] hashtbl_replace(
   t : OHashtbl[K, V],
   k : K,
   v : V,
@@ -293,7 +293,7 @@ pub fn[K : OCompare + OHash, V] hashtbl_replace(
     match rest {
       Empty => break
       More((k1, _) as e, tail=r) => {
-        if compare(k1, k) == 0 {
+        if k1 == k {
           let mut l = r.prepend((k, v))
           for j = before.length() - 1; j >= 0; j = j - 1 {
             l = l.prepend(before[j])
@@ -314,11 +314,8 @@ pub fn[K : OCompare + OHash, V] hashtbl_replace(
 }
 
 ///|
-/// `Hashtbl.remove t k`: removes the newest binding of `k`.
-pub fn[K : OCompare + OHash, V] hashtbl_remove(
-  t : OHashtbl[K, V],
-  k : K,
-) -> Unit {
+/// `OHashtbl.remove t k`: removes the newest binding of `k`.
+pub fn[K : Eq + Hash, V] hashtbl_remove(t : OHashtbl[K, V], k : K) -> Unit {
   let i = t.index(k)
   let before = []
   let mut rest = t.data[i]
@@ -326,7 +323,7 @@ pub fn[K : OCompare + OHash, V] hashtbl_remove(
     match rest {
       Empty => return
       More((k1, _) as e, tail=r) => {
-        if compare(k1, k) == 0 {
+        if k1 == k {
           let mut l = r
           for j = before.length() - 1; j >= 0; j = j - 1 {
             l = l.prepend(before[j])
@@ -343,13 +340,10 @@ pub fn[K : OCompare + OHash, V] hashtbl_remove(
 }
 
 ///|
-/// `Hashtbl.find`: the newest binding; raises `Not_found`.
-pub fn[K : OCompare + OHash, V] hashtbl_find(
-  t : OHashtbl[K, V],
-  k : K,
-) -> V raise {
+/// `OHashtbl.find`: the newest binding; raises `Not_found`.
+pub fn[K : Eq + Hash, V] hashtbl_find(t : OHashtbl[K, V], k : K) -> V raise {
   for e in t.data[t.index(k)] {
-    if compare(e.0, k) == 0 {
+    if e.0 == k {
       return e.1
     }
   }
@@ -357,13 +351,10 @@ pub fn[K : OCompare + OHash, V] hashtbl_find(
 }
 
 ///|
-/// `Hashtbl.find_opt`
-fn[K : OCompare + OHash, V] hashtbl_find_opt(
-  t : OHashtbl[K, V],
-  k : K,
-) -> V? {
+/// `OHashtbl.find_opt`
+fn[K : Eq + Hash, V] hashtbl_find_opt(t : OHashtbl[K, V], k : K) -> V? {
   for e in t.data[t.index(k)] {
-    if compare(e.0, k) == 0 {
+    if e.0 == k {
       return Some(e.1)
     }
   }
@@ -371,19 +362,19 @@ fn[K : OCompare + OHash, V] hashtbl_find_opt(
 }
 
 ///|
-/// `Hashtbl.mem`
-pub fn[K : OCompare + OHash, V] hashtbl_mem(t : OHashtbl[K, V], k : K) -> Bool {
+/// `OHashtbl.mem`
+pub fn[K : Eq + Hash, V] hashtbl_mem(t : OHashtbl[K, V], k : K) -> Bool {
   hashtbl_find_opt(t, k) is Some(_)
 }
 
 ///|
-/// `Hashtbl.length`
+/// `OHashtbl.length`
 pub fn[K, V] hashtbl_length(t : OHashtbl[K, V]) -> Int32 {
   t.size
 }
 
 ///|
-/// `Hashtbl.fold f t init`: buckets in index order, each newest first (on
+/// `OHashtbl.fold f t init`: buckets in index order, each newest first (on
 /// the bucket array at the start, as OCaml).
 pub fn[K, V, A] hashtbl_fold(
   f : (K, V, A) -> A raise?,

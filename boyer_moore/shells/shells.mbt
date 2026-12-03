@@ -104,7 +104,7 @@ pub fn shell_constructor(x14 : String, x15 : ShellInfo) -> ((@list.List[@kernel.
 }
 
 ///|
-fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash] shell_constructor_p_l(x16 : TC, x17 : @list.List[(TC, TA, TB)]) -> ((TA, TB)) raise {
+fn[TA, TB, TC : Compare + Hash] shell_constructor_p_l(x16 : TC, x17 : @list.List[(TC, TA, TB)]) -> ((TA, TB)) raise {
   let name_1 = x16
   let triples = x17
   if @list.List::is_empty(triples) {

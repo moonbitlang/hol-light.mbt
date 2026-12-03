@@ -187,19 +187,22 @@ pub fn wlog_tac(((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.L
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum ArgType {
   Arg_theorem(@kernel.Thm)
   Arg_term(@kernel.Term)
   Arg_type(@kernel.HolType)
 }
+pub fn ArgType::compare(Self, Self) -> Int32
 pub fn ArgType::equal(Self, Self) -> Bool
+pub fn ArgType::ge(Self, Self) -> Bool
+pub fn ArgType::gt(Self, Self) -> Bool
+pub fn ArgType::hash(Self) -> Int32
+pub fn ArgType::hash_combine(Self, Hasher) -> Unit
+pub fn ArgType::le(Self, Self) -> Bool
+pub fn ArgType::lt(Self, Self) -> Bool
 pub fn ArgType::not_equal(Self, Self) -> Bool
-pub fn ArgType::ocompare(Self, Self) -> Int32
-pub fn ArgType::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn ArgType::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for ArgType
-pub impl @lib.OHash for ArgType
 
 // Type aliases
 

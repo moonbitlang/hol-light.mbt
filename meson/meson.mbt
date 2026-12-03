@@ -115,7 +115,7 @@ priv suberror Cut {
 
 ///|
 /// `fol_term`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum FolTerm {
   Fvar(Int64)
   Fnapp(Int64, @list.List[FolTerm])
@@ -128,56 +128,16 @@ pub extend FolTerm with Eq::{not_equal, equal}
 pub extend FolTerm with Debug::{to_repr}
 
 ///|
-pub extend FolTerm with @lib.OCompare::{ocompare}
-
+pub extend FolTerm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend FolTerm with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_FolTerm(x : FolTerm) -> Int {
-  match x {
-    Fvar(_) => 1000000
-    Fnapp(_, _) => 1000001
-  }
-}
-
-///|
-pub impl @lib.OCompare for FolTerm with fn ocompare(self, other) {
-  match (self, other) {
-    (Fvar(a0), Fvar(b0)) => @lib.compare(a0, b0)
-    (Fnapp(a0, a1), Fnapp(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_FolTerm(self).compare(ocaml_rank_FolTerm(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for FolTerm with fn ohash_visit(self, h) {
-  match self {
-    Fvar(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Fnapp(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend FolTerm with Hash::{hash, hash_combine}
 ///|
 /// `fol_atom`
 pub type FolAtom = (Int64, @list.List[FolTerm])
 
 ///|
 /// `fol_form`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) enum FolForm {
   Atom(FolAtom)
   Conj(FolForm, FolForm)
@@ -192,78 +152,12 @@ pub extend FolForm with Eq::{not_equal, equal}
 pub extend FolForm with Debug::{to_repr}
 
 ///|
-pub extend FolForm with @lib.OCompare::{ocompare}
-
+pub extend FolForm with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend FolForm with @lib.OHash::{ohash_visit}
-
-///|
-fn ocaml_rank_FolForm(x : FolForm) -> Int {
-  match x {
-    Atom(_) => 1000000
-    Conj(_, _) => 1000001
-    Disj(_, _) => 1000002
-    Forallq(_, _) => 1000003
-  }
-}
-
-///|
-pub impl @lib.OCompare for FolForm with fn ocompare(self, other) {
-  match (self, other) {
-    (Atom(a0), Atom(b0)) => @lib.compare(a0, b0)
-    (Conj(a0, a1), Conj(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Disj(a0, a1), Disj(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    (Forallq(a0, a1), Forallq(b0, b1)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a1, b1)
-    }
-    _ => ocaml_rank_FolForm(self).compare(ocaml_rank_FolForm(other))
-  }
-}
-
-///|
-pub impl @lib.OHash for FolForm with fn ohash_visit(self, h) {
-  match self {
-    Atom(a0) => {
-      h.block(0, 1)
-      h.field(a0)
-    }
-    Conj(a0, a1) => {
-      h.block(1, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Disj(a0, a1) => {
-      h.block(2, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-    Forallq(a0, a1) => {
-      h.block(3, 2)
-      h.field(a0)
-      h.field(a1)
-    }
-  }
-}
-
+pub extend FolForm with Hash::{hash, hash_combine}
 ///|
 /// `fol_goal`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 priv enum FolGoal {
   Subgoal(
     FolAtom,
@@ -272,45 +166,6 @@ priv enum FolGoal {
     Int64,
     @list.List[(FolTerm, Int64)]
   )
-}
-
-///|
-impl @lib.OCompare for FolGoal with fn ocompare(self, other) {
-  match (self, other) {
-    (Subgoal(a0, a1, a2, a3, a4), Subgoal(b0, b1, b2, b3, b4)) => {
-      let c = @lib.compare(a0, b0)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a1, b1)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a2, b2)
-      if c != 0 {
-        return c
-      }
-      let c = @lib.compare(a3, b3)
-      if c != 0 {
-        return c
-      }
-      @lib.compare(a4, b4)
-    }
-  }
-}
-
-///|
-impl @lib.OHash for FolGoal with fn ohash_visit(self, h) {
-  match self {
-    Subgoal(a0, a1, a2, a3, a4) => {
-      h.block(0, 5)
-      h.field(a0)
-      h.field(a1)
-      h.field(a2)
-      h.field(a3)
-      h.field(a4)
-    }
-  }
 }
 
 ///|
@@ -974,7 +829,7 @@ fn fol_eq(
 
 ///|
 /// `fol_atom_eq`
-fn[TA : Eq + @lib.OCompare + @lib.OHash] fol_atom_eq(
+fn[TA : Compare + Hash] fol_atom_eq(
   x70 : @list.List[(FolTerm, Int64)],
   x71 : (TA, @list.List[FolTerm]),
   x72 : (TA, @list.List[FolTerm]),
@@ -995,9 +850,9 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] fol_atom_eq(
 pub fn[
   TA,
   TB,
-  TC : Eq + @lib.OCompare + @lib.OHash,
+  TC : Compare + Hash,
   TD,
-  TE : Eq + @lib.OCompare + @lib.OHash,
+  TE : Compare + Hash,
 ] cacheconts(
   x75 : ((TB, (TC, TD, TE))) -> TA raise,
 ) -> (((TB, (TC, TD, TE))) -> TA raise) {
@@ -2291,7 +2146,7 @@ fn fol_of_hol_clauses(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] eqt_l(
+fn[TA : Compare + Hash, TB : Compare + Hash] eqt_l(
   x155 : (TA, (TB, @kernel.Thm)),
   x156 : (TA, (TB, @kernel.Thm)),
 ) -> Bool {

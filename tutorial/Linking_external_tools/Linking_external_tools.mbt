@@ -213,7 +213,7 @@ pub fn[TA, TB] parse_bracketed(x26 : (TB) -> (TA, @list.List[String]) raise, x27
 
 ///|
 /// `parse_ginfix`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash, TC] parse_ginfix(x28 : TB, x29 : ((TC) -> TA raise) -> ((TC) -> ((TC) -> TA raise) raise) raise, x30 : (TC) -> TA raise, x31 : (@list.List[TB]) -> (TC, @list.List[TB]) raise, x32 : @list.List[TB]) -> ((TA, @list.List[TB])) raise {
+pub fn[TA, TB : Compare + Hash, TC] parse_ginfix(x28 : TB, x29 : ((TC) -> TA raise) -> ((TC) -> ((TC) -> TA raise) raise) raise, x30 : (TC) -> TA raise, x31 : (@list.List[TB]) -> (TC, @list.List[TB]) raise, x32 : @list.List[TB]) -> ((TA, @list.List[TB])) raise {
   let op = x28
   let opup = x29
   let sof = x30

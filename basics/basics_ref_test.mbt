@@ -450,7 +450,7 @@ test "basics matches basics.ml" {
       #|find_path = br
       #|find_path_bad ! rator: Not a combination
       #|follow_path = y:'A
-      #|atoms = [r:bool; ((#=:fun('A,fun('A,bool)) x:'A) y:'A); p:bool; q:bool]
+      #|atoms = [p:bool; ((#=:fun('A,fun('A,bool)) x:'A) y:'A); q:bool; r:bool]
       #|atoms_bad ! atoms: not Boolean
       #|mk_eq_bad ! mk_eq
       #|aconv = true
@@ -458,4 +458,18 @@ test "basics matches basics.ml" {
       #|
     ),
   )
+}
+
+///|
+test "atoms stays fast on exponentially shared term DAGs" {
+  let f_ty = @basics.mk_fun_ty(
+    @kernel.bool_ty,
+    @basics.mk_fun_ty(@kernel.bool_ty, @kernel.bool_ty),
+  )
+  let f = @kernel.mk_var("f", f_ty)
+  let mut t = @kernel.mk_var("p", @kernel.bool_ty)
+  for _ in 0..<100 {
+    t = @kernel.mk_comb(@kernel.mk_comb(f, t), t)
+  }
+  inspect(@basics.atoms(t).length(), content="1")
 }

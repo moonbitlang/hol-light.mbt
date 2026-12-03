@@ -25,7 +25,7 @@ pub fn[TA] careful_lookup(@kernel.Term, @nets.Net[((@kernel.Term) -> Bool raise,
 
 pub fn ccprove(@list.List[Lazyeq], @kernel.Term) -> Lazyeq raise
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB : Eq + @lib.OCompare + @lib.OHash] check_consistency(@list.List[(TA, TB)]) -> Bool
+pub fn[TA : Compare + Hash, TB : Compare + Hash] check_consistency(@list.List[(TA, TB)]) -> Bool
 
 pub fn concl_p(Lazyeq) -> (@kernel.Term, @kernel.Term)
 

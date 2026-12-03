@@ -3,7 +3,6 @@ package "bobzhang/hol_light/formal_ineqs/trig/poly_eval"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
 }
@@ -42,7 +41,7 @@ pub fn mk_poly_coeffs(Int64) -> ((@kernel.Term) -> @list.List[PolyCoeff] raise) 
 // Errors
 
 // Types and methods
-#derive(Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct PolyCoeff {
   c_tm : @kernel.Term
   bounds_tm : @kernel.Term
@@ -51,13 +50,16 @@ pub(all) struct PolyCoeff {
   sign_high_th : @kernel.Thm
   sign_low_th : @kernel.Thm
 }
+pub fn PolyCoeff::compare(Self, Self) -> Int32
 pub fn PolyCoeff::equal(Self, Self) -> Bool
+pub fn PolyCoeff::ge(Self, Self) -> Bool
+pub fn PolyCoeff::gt(Self, Self) -> Bool
+pub fn PolyCoeff::hash(Self) -> Int32
+pub fn PolyCoeff::hash_combine(Self, Hasher) -> Unit
+pub fn PolyCoeff::le(Self, Self) -> Bool
+pub fn PolyCoeff::lt(Self, Self) -> Bool
 pub fn PolyCoeff::not_equal(Self, Self) -> Bool
-pub fn PolyCoeff::ocompare(Self, Self) -> Int32
-pub fn PolyCoeff::ohash_visit(Self, @lib.OHasher) -> Unit
 pub fn PolyCoeff::to_repr(Self) -> @debug.Repr
-pub impl @lib.OCompare for PolyCoeff
-pub impl @lib.OHash for PolyCoeff
 
 // Type aliases
 

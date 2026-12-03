@@ -33,7 +33,7 @@ pub fn fast_load_flag() -> Ref[Bool] {
 
 ///|
 /// `section_info`
-#derive(Eq, Debug)
+#derive(Eq, Compare, Hash, Debug)
 pub(all) struct SectionInfo {
   vars : @list.List[@kernel.Term]
   hyps : @list.List[(String, @kernel.Term)]
@@ -48,37 +48,9 @@ pub extend SectionInfo with Eq::{not_equal, equal}
 pub extend SectionInfo with Debug::{to_repr}
 
 ///|
-pub extend SectionInfo with @lib.OCompare::{ocompare}
-
+pub extend SectionInfo with Compare::{compare, lt, le, ge, gt}
 ///|
-pub extend SectionInfo with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for SectionInfo with fn ocompare(self, other) {
-  let c = @lib.compare(self.vars, other.vars)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.hyps, other.hyps)
-  if c != 0 {
-    return c
-  }
-  let c = @lib.compare(self.types, other.types)
-  if c != 0 {
-    return c
-  }
-  @lib.compare(self.lemmas, other.lemmas)
-}
-
-///|
-pub impl @lib.OHash for SectionInfo with fn ohash_visit(self, h) {
-  h.block(0, 4)
-  h.field(self.vars)
-  h.field(self.hyps)
-  h.field(self.types)
-  h.field(self.lemmas)
-}
-
+pub extend SectionInfo with Hash::{hash, hash_combine}
 ///|
 /// empty_section
 fn step_2() -> Unit {

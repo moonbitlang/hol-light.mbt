@@ -9,7 +9,7 @@
 ///|
 /// HOL types. Read-only outside this package: they can be inspected by
 /// pattern matching but only constructed through `mk_type`/`mk_vartype`.
-#derive(Eq, Hash, Debug)
+#derive(Eq, Debug)
 pub enum HolType {
   Tyvar(String)
   Tyapp(String, @list.List[HolType])
@@ -19,7 +19,7 @@ pub enum HolType {
 /// HOL terms. Read-only outside this package: they can be inspected by
 /// pattern matching but only constructed through the `mk_*` functions,
 /// which guarantee well-typedness.
-#derive(Eq, Hash, Debug)
+#derive(Eq, Debug)
 pub enum Term {
   Var(String, HolType)
   Const(String, HolType)
@@ -174,6 +174,101 @@ pub impl Compare for Thm with fn compare(self, other) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Bounded structural hashing.
+//
+// HOL types, terms and theorems routinely share subexpressions as DAGs (for
+// example `t[n+1] = f t[n] t[n]` has O(n) nodes in memory but O(2^n) tree
+// paths). Each `hash_combine` caps its traversal to a fixed node budget while
+// splitting budget across children, keeping hashing O(1) without heap
+// allocation and preserving `a == b => hash(a) == hash(b)`.
+// ---------------------------------------------------------------------------
+
+///|
+const HASH_BUDGET : Int32 = 32
+
+///|
+fn hash_holtype(ty : HolType, budget : Int32, h : Hasher) -> Int32 {
+  if budget <= 0 {
+    return 0
+  }
+  let mut rem = budget - 1
+  match ty {
+    Tyvar(s) => {
+      h.combine_int(0)
+      h.combine_string(s)
+    }
+    Tyapp(s, args) => {
+      h.combine_int(1)
+      h.combine_string(s)
+      for a in args {
+        if rem <= 0 {
+          break
+        }
+        let share = (rem + 1) / 2
+        let unused = hash_holtype(a, share, h)
+        rem = rem - share + unused
+      }
+    }
+  }
+  rem
+}
+
+///|
+fn hash_term(tm : Term, budget : Int32, h : Hasher) -> Int32 {
+  if budget <= 0 {
+    return 0
+  }
+  let rem = budget - 1
+  match tm {
+    Var(s, ty) => {
+      h.combine_int(0)
+      h.combine_string(s)
+      hash_holtype(ty, rem, h)
+    }
+    Const(s, ty) => {
+      h.combine_int(1)
+      h.combine_string(s)
+      hash_holtype(ty, rem, h)
+    }
+    Comb(l, r) => {
+      h.combine_int(2)
+      let half = rem / 2
+      let r_rem = hash_term(r, half, h)
+      hash_term(l, rem - half + r_rem, h)
+    }
+    Abs(v, b) => {
+      h.combine_int(3)
+      let half = rem / 2
+      let v_rem = hash_term(v, half, h)
+      hash_term(b, rem - half + v_rem, h)
+    }
+  }
+}
+
+///|
+pub impl Hash for HolType with fn hash_combine(self, hasher) {
+  ignore(hash_holtype(self, HASH_BUDGET, hasher))
+}
+
+///|
+pub impl Hash for Term with fn hash_combine(self, hasher) {
+  ignore(hash_term(self, HASH_BUDGET, hasher))
+}
+
+///|
+pub impl Hash for Thm with fn hash_combine(self, hasher) {
+  let mut rem = hash_term(self.concl, 24, hasher) + 8
+  for hyp in self.hyps {
+    if rem <= 0 {
+      break
+    }
+    let share = (rem + 1) / 2
+    let unused = hash_term(hyp, share, hasher)
+    rem = rem - share + unused
+  }
+}
+
 ///|
 pub extend HolType with Eq::{equal, not_equal}
 
@@ -206,3 +301,6 @@ pub extend Term with Hash::{hash, hash_combine}
 
 ///|
 pub extend Thm with @debug.Debug::{to_repr}
+
+///|
+pub extend Thm with Hash::{hash, hash_combine}

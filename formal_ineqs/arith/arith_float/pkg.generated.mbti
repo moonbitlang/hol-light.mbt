@@ -590,7 +590,7 @@ pub fn mul_lo_c() -> @ref.Ref[Int64]
 
 pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm]
 
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit
+pub fn[TA : Compare + Hash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit
 
 pub fn n1_var_real() -> @kernel.Term
 

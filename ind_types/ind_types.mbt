@@ -5757,7 +5757,7 @@ pub fn define_type_raw_v1(
 }
 
 ///|
-fn[TA : Eq + @lib.OCompare + @lib.OHash] munion_l(
+fn[TA : Compare + Hash] munion_l(
   x363 : @list.List[TA],
   x364 : @list.List[TA],
 ) -> @list.List[TA] raise {
@@ -7021,7 +7021,7 @@ pub fn prove_constructors_distinct(x : @kernel.Thm) -> @kernel.Thm raise {
 }
 
 ///|
-fn[TA, TB, TC : Eq + @lib.OCompare + @lib.OHash] allopairs_l(
+fn[TA, TB, TC : Compare + Hash] allopairs_l(
   x825 : (TC) -> ((TB) -> TA raise) raise,
   x826 : @list.List[TC],
   x827 : @list.List[TB],
