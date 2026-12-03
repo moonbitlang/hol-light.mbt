@@ -73,8 +73,6 @@ pub fn[K : OCompare, V] combine((V, V) -> V raise?, (V) -> Bool raise?, Func[K, 
 
 pub fn[T : OCompare] compare(T, T) -> Int32
 
-pub fn[A, B, C] compose((B) -> C raise, (A) -> B raise) -> (A) -> C raise
-
 pub let cpu_time : @ref.Ref[() -> Double]
 
 pub fn[A, B, C] curry(((A, B)) -> C raise?, A, B) -> C raise?
@@ -90,8 +88,6 @@ pub fn div_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
 pub fn[A] do_list((A) -> Unit raise?, @list.List[A]) -> Unit raise?
 
 pub fn[K : OCompare, V] dom(Func[K, V]) -> @list.List[K]
-
-pub fn[A, B] dup((A, A) -> B raise?, A) -> B raise?
 
 pub fn[A] el(Int32, @list.List[A]) -> A raise
 
@@ -122,8 +118,6 @@ pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
 pub fn[A] find_index((A) -> Bool raise?, @list.List[A]) -> Int64? raise?
 
 pub fn[A] flat(@list.List[@list.List[A]]) -> @list.List[A]
-
-pub fn[A, B, C] flip((A, B) -> C raise?, B, A) -> C raise?
 
 pub fn float_atan(Double) -> Double
 
@@ -191,8 +185,6 @@ pub fn[K, V] hashtbl_reset(OHashtbl[K, V]) -> Unit
 
 pub fn[A] hd(@list.List[A]) -> A raise
 
-pub fn[A] id(A) -> A
-
 pub fn implode(@list.List[String]) -> String
 
 pub fn incr(@ref.Ref[Int64]) -> Unit
@@ -224,8 +216,6 @@ pub fn[K, V] is_undefined(Func[K, V]) -> Bool
 pub fn[A, B] itlist((A, B) -> B raise?, @list.List[A], B) -> B raise?
 
 pub fn[A, B, C] itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B], C) -> C raise
-
-pub fn[A, B] konst(A, B) -> A
 
 pub fn[A] last(@list.List[A]) -> A raise
 
@@ -322,8 +312,6 @@ pub fn open_out(String) -> OutChannel
 pub fn output_char(OutChannel, Char) -> Unit
 
 pub fn output_string(OutChannel, String) -> Unit
-
-pub fn[A, B, C, D] pair_map((A) -> C raise?, (B) -> D raise?, (A, B)) -> (C, D) raise?
 
 pub fn[A] partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
 

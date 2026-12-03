@@ -11,9 +11,8 @@
 //   originals where it is observable through physical equality.
 // - Equality/ordering on elements is OCaml's polymorphic `compare`
 //   (`OCompare`), never MoonBit's `Compare`.
-// - Combinators with uppercase or symbolic OCaml names are renamed:
-//   `I` → `id`, `K` → `konst`, `C` → `flip`, `W` → `dup`, `o` → `compose`,
-//   `F_F` → `pair_map`, `--` → `range`, `mem'` → `mem_eq` (and likewise for
+// - Some OCaml functions are renamed:
+//   `--` → `range`, `mem'` → `mem_eq` (and likewise for
 //   the other primed set operations), `fail` → `failure`.
 // ===========================================================================
 
@@ -49,52 +48,6 @@ pub fn[A, B, C] curry(f : ((A, B)) -> C raise?, x : A, y : B) -> C raise? {
 ///|
 pub fn[A, B, C] uncurry(f : (A, B) -> C raise?, p : (A, B)) -> C raise? {
   f(p.0, p.1)
-}
-
-///|
-/// `I`
-pub fn[A] id(x : A) -> A {
-  x
-}
-
-///|
-/// `K`
-pub fn[A, B] konst(x : A, _y : B) -> A {
-  x
-}
-
-///|
-/// `C`
-pub fn[A, B, C] flip(f : (A, B) -> C raise?, x : B, y : A) -> C raise? {
-  f(y, x)
-}
-
-///|
-/// `W`
-pub fn[A, B] dup(f : (A, A) -> B raise?, x : A) -> B raise? {
-  f(x, x)
-}
-
-///|
-/// `o`: function composition.
-pub fn[A, B, C] compose(
-  f : (B) -> C raise,
-  g : (A) -> B raise,
-) -> (A) -> C raise {
-  x => f(g(x))
-}
-
-///|
-/// `F_F`: apply two functions to the components of a pair. As in OCaml,
-/// the second component is computed first.
-pub fn[A, B, C, D] pair_map(
-  f : (A) -> C raise?,
-  g : (B) -> D raise?,
-  p : (A, B),
-) -> (C, D) raise? {
-  let d = g(p.1)
-  let c = f(p.0)
-  (c, d)
 }
 
 // ---------------------------------------------------------------------------
