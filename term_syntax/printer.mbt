@@ -12,9 +12,6 @@ pub(all) suberror Unprintable {
 }
 
 ///|
-pub extend Unprintable with Debug::{to_repr}
-
-///|
 // precedence levels, loosest first, as in the grammar
 const EXPR = 0
 

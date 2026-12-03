@@ -37,7 +37,6 @@ pub fn same_term(@kernel.Term, @kernel.Term) -> Bool
 pub(all) suberror Unprintable {
   Unprintable(String)
 }
-pub fn Unprintable::to_repr(Self) -> @debug.Repr
 
 // Types and methods
 

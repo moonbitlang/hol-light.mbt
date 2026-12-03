@@ -62,32 +62,12 @@ pub(all) enum Clause {
   Root(Rootc)
   Learnt(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])
 }
-pub fn Clause::compare(Self, Self) -> Int32
-pub fn Clause::equal(Self, Self) -> Bool
-pub fn Clause::ge(Self, Self) -> Bool
-pub fn Clause::gt(Self, Self) -> Bool
-pub fn Clause::hash(Self) -> Int32
-pub fn Clause::hash_combine(Self, Hasher) -> Unit
-pub fn Clause::le(Self, Self) -> Bool
-pub fn Clause::lt(Self, Self) -> Bool
-pub fn Clause::not_equal(Self, Self) -> Bool
-pub fn Clause::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Rootc {
   Rthm(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)], @kernel.Term, @kernel.Thm)
   Ll(@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)])
 }
-pub fn Rootc::compare(Self, Self) -> Int32
-pub fn Rootc::equal(Self, Self) -> Bool
-pub fn Rootc::ge(Self, Self) -> Bool
-pub fn Rootc::gt(Self, Self) -> Bool
-pub fn Rootc::hash(Self) -> Int32
-pub fn Rootc::hash_combine(Self, Hasher) -> Unit
-pub fn Rootc::le(Self, Self) -> Bool
-pub fn Rootc::lt(Self, Self) -> Bool
-pub fn Rootc::not_equal(Self, Self) -> Bool
-pub fn Rootc::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

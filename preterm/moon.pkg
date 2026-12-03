@@ -5,5 +5,4 @@ import {
   "bobzhang/hol_light/basics",
   "bobzhang/hol_light/printer",
   "moonbitlang/core/list",
-  "moonbitlang/core/debug",
 }

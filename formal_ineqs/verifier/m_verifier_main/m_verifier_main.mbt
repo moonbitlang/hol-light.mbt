@@ -16,16 +16,6 @@ pub(all) struct VerificationParameters {
 }
 
 ///|
-pub extend VerificationParameters with Eq::{not_equal, equal}
-
-///|
-pub extend VerificationParameters with Debug::{to_repr}
-
-///|
-pub extend VerificationParameters with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend VerificationParameters with Hash::{hash, hash_combine}
-///|
 /// default_params
 fn step_1() -> Unit {
   default_params_c.set(VerificationParameters::{ allow_derivatives: true, convex_flag: false, mono_pass_flag: true, raw_intervals0: true, raw_intervals1: true, adaptive_precision: true, eps: 0.0, eps_width: 1.0e-12, test_certificate: false })
@@ -49,16 +39,6 @@ pub(all) struct VerificationStats {
   certificate : @certificate.CertificateStats
 }
 
-///|
-pub extend VerificationStats with Eq::{not_equal, equal}
-
-///|
-pub extend VerificationStats with Debug::{to_repr}
-
-///|
-pub extend VerificationStats with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend VerificationStats with Hash::{hash, hash_combine}
 ///|
 /// `unzip3`
 pub fn[TA, TB, TC] unzip3(x1 : @list.List[(TA, TB, TC)]) -> ((@list.List[TA], @list.List[TB], @list.List[TC])) raise {

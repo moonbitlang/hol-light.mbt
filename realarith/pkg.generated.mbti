@@ -93,16 +93,6 @@ pub(all) enum Positivstellensatz {
   Sum(Positivstellensatz, Positivstellensatz)
   Product(Positivstellensatz, Positivstellensatz)
 }
-pub fn Positivstellensatz::compare(Self, Self) -> Int32
-pub fn Positivstellensatz::equal(Self, Self) -> Bool
-pub fn Positivstellensatz::ge(Self, Self) -> Bool
-pub fn Positivstellensatz::gt(Self, Self) -> Bool
-pub fn Positivstellensatz::hash(Self) -> Int32
-pub fn Positivstellensatz::hash_combine(Self, Hasher) -> Unit
-pub fn Positivstellensatz::le(Self, Self) -> Bool
-pub fn Positivstellensatz::lt(Self, Self) -> Bool
-pub fn Positivstellensatz::not_equal(Self, Self) -> Bool
-pub fn Positivstellensatz::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

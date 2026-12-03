@@ -43,16 +43,6 @@ pub(all) struct CertificateStats {
   glue : Int64
   glue_convex : Int64
 }
-pub fn CertificateStats::compare(Self, Self) -> Int32
-pub fn CertificateStats::equal(Self, Self) -> Bool
-pub fn CertificateStats::ge(Self, Self) -> Bool
-pub fn CertificateStats::gt(Self, Self) -> Bool
-pub fn CertificateStats::hash(Self) -> Int32
-pub fn CertificateStats::hash_combine(Self, Hasher) -> Unit
-pub fn CertificateStats::le(Self, Self) -> Bool
-pub fn CertificateStats::lt(Self, Self) -> Bool
-pub fn CertificateStats::not_equal(Self, Self) -> Bool
-pub fn CertificateStats::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct MonoStatus {
@@ -61,16 +51,6 @@ pub(all) struct MonoStatus {
   df0_flag : Bool
   ti_flag : Bool
 }
-pub fn MonoStatus::compare(Self, Self) -> Int32
-pub fn MonoStatus::equal(Self, Self) -> Bool
-pub fn MonoStatus::ge(Self, Self) -> Bool
-pub fn MonoStatus::gt(Self, Self) -> Bool
-pub fn MonoStatus::hash(Self) -> Int32
-pub fn MonoStatus::hash_combine(Self, Hasher) -> Unit
-pub fn MonoStatus::le(Self, Self) -> Bool
-pub fn MonoStatus::lt(Self, Self) -> Bool
-pub fn MonoStatus::not_equal(Self, Self) -> Bool
-pub fn MonoStatus::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum PResultTree {
@@ -79,31 +59,11 @@ pub(all) enum PResultTree {
   P_result_glue(PStatus, Int64, Bool, PResultTree, PResultTree)
   P_result_ref(Int64)
 }
-pub fn PResultTree::compare(Self, Self) -> Int32
-pub fn PResultTree::equal(Self, Self) -> Bool
-pub fn PResultTree::ge(Self, Self) -> Bool
-pub fn PResultTree::gt(Self, Self) -> Bool
-pub fn PResultTree::hash(Self) -> Int32
-pub fn PResultTree::hash_combine(Self, Hasher) -> Unit
-pub fn PResultTree::le(Self, Self) -> Bool
-pub fn PResultTree::lt(Self, Self) -> Bool
-pub fn PResultTree::not_equal(Self, Self) -> Bool
-pub fn PResultTree::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct PStatus {
   pp : Int64
 }
-pub fn PStatus::compare(Self, Self) -> Int32
-pub fn PStatus::equal(Self, Self) -> Bool
-pub fn PStatus::ge(Self, Self) -> Bool
-pub fn PStatus::gt(Self, Self) -> Bool
-pub fn PStatus::hash(Self) -> Int32
-pub fn PStatus::hash_combine(Self, Hasher) -> Unit
-pub fn PStatus::le(Self, Self) -> Bool
-pub fn PStatus::lt(Self, Self) -> Bool
-pub fn PStatus::not_equal(Self, Self) -> Bool
-pub fn PStatus::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum ResultTree {
@@ -114,16 +74,6 @@ pub(all) enum ResultTree {
   Result_mono(@list.List[MonoStatus], ResultTree)
   Result_glue((Int64, Bool, ResultTree, ResultTree))
 }
-pub fn ResultTree::compare(Self, Self) -> Int32
-pub fn ResultTree::equal(Self, Self) -> Bool
-pub fn ResultTree::ge(Self, Self) -> Bool
-pub fn ResultTree::gt(Self, Self) -> Bool
-pub fn ResultTree::hash(Self) -> Int32
-pub fn ResultTree::hash_combine(Self, Hasher) -> Unit
-pub fn ResultTree::le(Self, Self) -> Bool
-pub fn ResultTree::lt(Self, Self) -> Bool
-pub fn ResultTree::not_equal(Self, Self) -> Bool
-pub fn ResultTree::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

@@ -57,9 +57,6 @@ pub impl[C] @nets.NetCompare for GconvOf[C] with fn net_compare(self, other) {
 }
 
 ///|
-pub extend GconvOf with @nets.NetCompare::{net_compare}
-
-///|
 /// `REWR_CONV th`: rewrite with the equation `th`.
 pub fn rewr_conv(th : Thm) -> Conv raise {
   @drule.part_match(@equal.lhs, th)

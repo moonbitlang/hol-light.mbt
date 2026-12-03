@@ -2711,16 +2711,6 @@ pub(all) enum DiscrimTree[TA] {
 }
 
 ///|
-pub extend DiscrimTree with Eq::{not_equal, equal}
-
-///|
-pub extend DiscrimTree with Debug::{to_repr}
-
-///|
-pub extend DiscrimTree with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend DiscrimTree with Hash::{hash, hash_combine}
-///|
 /// `map_dt`
 pub fn[TA, TB] map_dt(
   x295 : (TB) -> TA raise,

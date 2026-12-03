@@ -364,35 +364,28 @@ pub fn[A, B] zip(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
 pub(all) suberror AssertFailure {
   AssertFailure(String)
 }
-pub fn AssertFailure::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror Break
-pub fn Break::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror EndOfFile
-pub fn EndOfFile::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror MatchFailure {
   MatchFailure(String)
 }
-pub fn MatchFailure::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror NotFound
-pub fn NotFound::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror SysError {
   SysError(String)
 }
-pub fn SysError::to_repr(Self) -> @debug.Repr
 
 #derive(@debug.Debug)
 pub(all) suberror Unchanged
-pub fn Unchanged::to_repr(Self) -> @debug.Repr
 
 // Types and methods
 pub struct Cell[T] {
@@ -409,15 +402,6 @@ pub enum Func[K, V] {
   Leaf(Int32, @list.List[(K, V)])
   Branch(Int32, Int32, Func[K, V], Func[K, V])
 }
-pub fn[K : Compare, V : Compare] Func::compare(Self[K, V], Self[K, V]) -> Int32
-pub fn[K : Eq, V : Eq] Func::equal(Self[K, V], Self[K, V]) -> Bool
-pub fn[K : Compare, V : Compare] Func::ge(Self[K, V], Self[K, V]) -> Bool
-pub fn[K : Compare, V : Compare] Func::gt(Self[K, V], Self[K, V]) -> Bool
-pub fn[K : Hash, V : Hash] Func::hash(Self[K, V]) -> Int32
-pub fn[K : Hash, V : Hash] Func::hash_combine(Self[K, V], Hasher) -> Unit
-pub fn[K : Compare, V : Compare] Func::le(Self[K, V], Self[K, V]) -> Bool
-pub fn[K : Compare, V : Compare] Func::lt(Self[K, V], Self[K, V]) -> Bool
-pub fn[K : Eq, V : Eq] Func::not_equal(Self[K, V], Self[K, V]) -> Bool
 
 pub struct InChannel {
   text : String

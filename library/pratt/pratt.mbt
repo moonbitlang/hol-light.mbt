@@ -10521,16 +10521,6 @@ pub(all) enum Certificate {
 }
 
 ///|
-pub extend Certificate with Eq::{not_equal, equal}
-
-///|
-pub extend Certificate with Debug::{to_repr}
-
-///|
-pub extend Certificate with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Certificate with Hash::{hash, hash_combine}
-///|
 /// find_primitive_root
 fn step_46() -> Unit {
   fn find_primitive_root_1(

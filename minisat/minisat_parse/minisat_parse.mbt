@@ -9,16 +9,6 @@ pub(all) enum Rootc {
 }
 
 ///|
-pub extend Rootc with Eq::{not_equal, equal}
-
-///|
-pub extend Rootc with Debug::{to_repr}
-
-///|
-pub extend Rootc with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Rootc with Hash::{hash, hash_combine}
-///|
 /// `clause`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Clause {
@@ -28,16 +18,6 @@ pub(all) enum Clause {
   Learnt(@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])
 }
 
-///|
-pub extend Clause with Eq::{not_equal, equal}
-
-///|
-pub extend Clause with Debug::{to_repr}
-
-///|
-pub extend Clause with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Clause with Hash::{hash, hash_combine}
 ///|
 /// `sat_fileopen`
 pub fn sat_fileopen(x1 : String) -> @lib.InChannel raise {

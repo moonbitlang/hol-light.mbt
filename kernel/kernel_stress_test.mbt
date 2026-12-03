@@ -29,7 +29,7 @@ fn exercise(depth : Int32) -> Unit raise {
   let t3 = @kernel.inst(@list.List([(b, a)]), t)
   @test.assert_eq(@kernel.type_vars_in_term(t3).length(), 1)
   @test.assert_eq(@kernel.alphaorder(t, t2) != 0, true)
-  @test.assert_eq(t.compare(t2) != 0, true)
+  @test.assert_eq(Compare::compare(t, t2) != 0, true)
   @test.assert_eq(t == t, true)
   let th = @kernel.refl(t)
   let th2 = @kernel.trans(th, th)

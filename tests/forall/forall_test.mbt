@@ -23,17 +23,18 @@ test "canonical forall preserves the quantifier's precedence in term ordering" {
   for (name, _) in @kernel.constants() {
     let constant = @kernel.mk_const(name, @list.List([]))
     if name == "forall" {
-      assert_eq(quantifier.compare(constant), 0)
+      assert_eq(Compare::compare(quantifier, constant), 0)
     } else {
-      assert_true(quantifier.compare(constant) < 0)
-      assert_true(constant.compare(quantifier) > 0)
+      assert_true(Compare::compare(quantifier, constant) < 0)
+      assert_true(Compare::compare(constant, quantifier) > 0)
       assert_true(@kernel.alphaorder(quantifier, constant) < 0)
     }
   }
   // Ordinary strings and variable names still use lexical ordering.
   assert_true(@kernel.compare_string("forall", "T") > 0)
   assert_true(
-    @kernel.mk_var("forall", @kernel.bool_ty).compare(
+    Compare::compare(
+      @kernel.mk_var("forall", @kernel.bool_ty),
       @kernel.mk_var("T", @kernel.bool_ty),
     ) >
     0,

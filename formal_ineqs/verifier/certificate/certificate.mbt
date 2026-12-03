@@ -11,16 +11,6 @@ pub(all) struct MonoStatus {
 }
 
 ///|
-pub extend MonoStatus with Eq::{not_equal, equal}
-
-///|
-pub extend MonoStatus with Debug::{to_repr}
-
-///|
-pub extend MonoStatus with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend MonoStatus with Hash::{hash, hash_combine}
-///|
 /// `result_tree`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum ResultTree {
@@ -33,32 +23,12 @@ pub(all) enum ResultTree {
 }
 
 ///|
-pub extend ResultTree with Eq::{not_equal, equal}
-
-///|
-pub extend ResultTree with Debug::{to_repr}
-
-///|
-pub extend ResultTree with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend ResultTree with Hash::{hash, hash_combine}
-///|
 /// `p_status`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) struct PStatus {
   pp : Int64
 }
 
-///|
-pub extend PStatus with Eq::{not_equal, equal}
-
-///|
-pub extend PStatus with Debug::{to_repr}
-
-///|
-pub extend PStatus with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend PStatus with Hash::{hash, hash_combine}
 ///|
 /// `p_result_tree`
 #derive(Eq, Compare, Hash, Debug)
@@ -69,16 +39,6 @@ pub(all) enum PResultTree {
   P_result_ref(Int64)
 }
 
-///|
-pub extend PResultTree with Eq::{not_equal, equal}
-
-///|
-pub extend PResultTree with Debug::{to_repr}
-
-///|
-pub extend PResultTree with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend PResultTree with Hash::{hash, hash_combine}
 ///|
 /// `result_size`
 pub fn result_size(x1 : ResultTree) -> Int64 raise {
@@ -123,16 +83,6 @@ pub(all) struct CertificateStats {
   glue_convex : Int64
 }
 
-///|
-pub extend CertificateStats with Eq::{not_equal, equal}
-
-///|
-pub extend CertificateStats with Debug::{to_repr}
-
-///|
-pub extend CertificateStats with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend CertificateStats with Hash::{hash, hash_combine}
 ///|
 /// dummy_stats
 fn step_1() -> Unit {

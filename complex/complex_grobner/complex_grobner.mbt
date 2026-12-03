@@ -89,16 +89,6 @@ pub(all) enum History {
 }
 
 ///|
-pub extend History with Eq::{not_equal, equal}
-
-///|
-pub extend History with Debug::{to_repr}
-
-///|
-pub extend History with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend History with Hash::{hash, hash_combine}
-///|
 /// `grob_var`
 pub fn[TA : Compare] grob_var(x21 : @list.List[TA], x22 : TA) -> @list.List[(@num.Num, @list.List[Int64])] raise {
   let vars = x21

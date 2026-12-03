@@ -10,16 +10,6 @@ pub(all) enum History {
 }
 
 ///|
-pub extend History with Eq::{not_equal, equal}
-
-///|
-pub extend History with Debug::{to_repr}
-
-///|
-pub extend History with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend History with Hash::{hash, hash_combine}
-///|
 /// RING_AND_IDEAL_CONV
 fn step_1() -> Unit raise {
   let morder_lt : (@list.List[Int64]) -> ((@list.List[Int64]) -> Bool raise) raise = fn(

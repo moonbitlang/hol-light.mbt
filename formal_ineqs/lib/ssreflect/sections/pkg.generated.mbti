@@ -85,16 +85,6 @@ pub(all) struct SectionInfo {
   types : @list.List[(String, @kernel.HolType)]
   lemmas : @list.List[(String, @kernel.Thm)]
 }
-pub fn SectionInfo::compare(Self, Self) -> Int32
-pub fn SectionInfo::equal(Self, Self) -> Bool
-pub fn SectionInfo::ge(Self, Self) -> Bool
-pub fn SectionInfo::gt(Self, Self) -> Bool
-pub fn SectionInfo::hash(Self) -> Int32
-pub fn SectionInfo::hash_combine(Self, Hasher) -> Unit
-pub fn SectionInfo::le(Self, Self) -> Bool
-pub fn SectionInfo::lt(Self, Self) -> Bool
-pub fn SectionInfo::not_equal(Self, Self) -> Bool
-pub fn SectionInfo::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

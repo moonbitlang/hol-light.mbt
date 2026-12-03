@@ -21,15 +21,6 @@ pub enum Func[K, V] {
 }
 
 ///|
-pub extend Func with Eq::{not_equal, equal}
-
-///|
-pub extend Func with Compare::{compare, lt, le, ge, gt}
-
-///|
-pub extend Func with Hash::{hash, hash_combine}
-
-///|
 /// The everywhere-undefined function.
 pub fn[K, V] undefined() -> Func[K, V] {
   Empty

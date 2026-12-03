@@ -9,16 +9,10 @@
 pub(all) suberror EndOfFile
 
 ///|
-pub extend EndOfFile with @debug.Debug::{to_repr}
-
-///|
 /// OCaml's `Sys.Break` (an interrupt from the keyboard): matched by code
 /// that cleans up after one (Minisat/sat_tools.ml), never raised here.
 #derive(Debug)
 pub(all) suberror Break
-
-///|
-pub extend Break with @debug.Debug::{to_repr}
 
 ///|
 /// `out_channel`: the file is written when the channel is flushed or closed.

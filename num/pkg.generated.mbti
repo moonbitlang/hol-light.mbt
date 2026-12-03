@@ -140,18 +140,12 @@ pub let zero_big_int : @bigint.BigInt
 // Errors
 #derive(@debug.Debug)
 pub(all) suberror DivisionByZero
-pub fn DivisionByZero::output(Self, &Logger) -> Unit
-pub fn DivisionByZero::to_repr(Self) -> @debug.Repr
-pub fn DivisionByZero::to_string(Self) -> String
 pub impl Show for DivisionByZero
 
 #derive(@debug.Debug)
 pub(all) suberror InvalidArgument {
   InvalidArgument(String)
 }
-pub fn InvalidArgument::output(Self, &Logger) -> Unit
-pub fn InvalidArgument::to_repr(Self) -> @debug.Repr
-pub fn InvalidArgument::to_string(Self) -> String
 pub impl Show for InvalidArgument
 
 // Types and methods
@@ -159,22 +153,7 @@ pub impl Show for InvalidArgument
 pub struct Num {
   // private fields
 }
-pub fn Num::add(Self, Self) -> Self
-pub fn Num::compare(Self, Self) -> Int32
-pub fn Num::equal(Self, Self) -> Bool
-pub fn Num::ge(Self, Self) -> Bool
-pub fn Num::gt(Self, Self) -> Bool
-pub fn Num::hash(Self) -> Int32
-pub fn Num::hash_combine(Self, Hasher) -> Unit
 pub fn Num::is_integer(Self) -> Bool
-pub fn Num::le(Self, Self) -> Bool
-pub fn Num::lt(Self, Self) -> Bool
-pub fn Num::mul(Self, Self) -> Self
-pub fn Num::neg(Self) -> Self
-pub fn Num::not_equal(Self, Self) -> Bool
-pub fn Num::output(Self, &Logger) -> Unit
-pub fn Num::sub(Self, Self) -> Self
-pub fn Num::to_repr(Self) -> @debug.Repr
 pub fn Num::to_string(Self) -> String
 pub impl Add for Num
 pub impl Compare for Num

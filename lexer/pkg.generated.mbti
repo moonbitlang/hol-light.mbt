@@ -18,9 +18,6 @@ pub(all) enum Lexcode {
   Ident(String)
   Resword(String)
 }
-pub fn Lexcode::equal(Self, Self) -> Bool
-pub fn Lexcode::not_equal(Self, Self) -> Bool
-pub fn Lexcode::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

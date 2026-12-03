@@ -15,16 +15,6 @@ pub(all) enum TypeAnnotedTermT {
 }
 
 ///|
-pub extend TypeAnnotedTermT with Eq::{not_equal, equal}
-
-///|
-pub extend TypeAnnotedTermT with Debug::{to_repr}
-
-///|
-pub extend TypeAnnotedTermT with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend TypeAnnotedTermT with Hash::{hash, hash_combine}
-///|
 /// `term_label`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum FoNetsTermLabel {
@@ -35,32 +25,12 @@ pub(all) enum FoNetsTermLabel {
 }
 
 ///|
-pub extend FoNetsTermLabel with Eq::{not_equal, equal}
-
-///|
-pub extend FoNetsTermLabel with Debug::{to_repr}
-
-///|
-pub extend FoNetsTermLabel with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend FoNetsTermLabel with Hash::{hash, hash_combine}
-///|
 /// `t`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum FoNetsT[TA] {
   Netnode(@list.List[(FoNetsTermLabel, FoNetsT[TA])], @list.List[TA])
 }
 
-///|
-pub extend FoNetsT with Eq::{not_equal, equal}
-
-///|
-pub extend FoNetsT with Debug::{to_repr}
-
-///|
-pub extend FoNetsT with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend FoNetsT with Hash::{hash, hash_combine}
 ///|
 /// `t`
 #derive(Eq, Compare, Hash, Debug)
@@ -69,16 +39,6 @@ pub(all) enum VarianceT {
   Contra
 }
 
-///|
-pub extend VarianceT with Eq::{not_equal, equal}
-
-///|
-pub extend VarianceT with Debug::{to_repr}
-
-///|
-pub extend VarianceT with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend VarianceT with Hash::{hash, hash_combine}
 ///|
 /// `imp_conv`
 pub type ImpconvImpConv = (VarianceT) -> ((@kernel.Term) -> @kernel.Thm raise) raise
@@ -101,16 +61,6 @@ pub(all) enum ImpconvAtomic {
   Non_atomic
 }
 
-///|
-pub extend ImpconvAtomic with Eq::{not_equal, equal}
-
-///|
-pub extend ImpconvAtomic with Debug::{to_repr}
-
-///|
-pub extend ImpconvAtomic with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend ImpconvAtomic with Hash::{hash, hash_combine}
 ///|
 /// `annot_conv`
 pub type ImpconvAnnotConv = (@kernel.Term) -> (

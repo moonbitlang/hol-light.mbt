@@ -62,16 +62,6 @@ pub(all) enum ArgType {
 }
 
 ///|
-pub extend ArgType with Eq::{not_equal, equal}
-
-///|
-pub extend ArgType with Debug::{to_repr}
-
-///|
-pub extend ArgType with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend ArgType with Hash::{hash, hash_combine}
-///|
 /// `get_arg_thm`
 pub fn get_arg_thm(x9 : ArgType) -> @kernel.Thm raise {
   let arg = x9

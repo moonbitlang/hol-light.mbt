@@ -33,9 +33,6 @@ pub fn[T] failure() -> T raise {
 #derive(Debug)
 pub(all) suberror Unchanged
 
-///|
-pub extend Unchanged with @debug.Debug::{to_repr}
-
 // ---------------------------------------------------------------------------
 // Combinators.
 // ---------------------------------------------------------------------------
@@ -1190,9 +1187,6 @@ pub(all) suberror MatchFailure {
 }
 
 ///|
-pub extend MatchFailure with @debug.Debug::{to_repr}
-
-///|
 /// Parse an integer string into a 32-bit `Int32`. Fails with `int_of_string`.
 pub fn int_of_string(s : String) -> Int32 raise {
   let v = int64_of_string(s)
@@ -1358,9 +1352,6 @@ pub(all) suberror AssertFailure {
   AssertFailure(String)
 }
 
-///|
-pub extend AssertFailure with @debug.Debug::{to_repr}
-
 // ---------------------------------------------------------------------------
 // Stdlib List functions with OCaml's semantics (for translated code).
 // ---------------------------------------------------------------------------
@@ -1369,9 +1360,6 @@ pub extend AssertFailure with @debug.Debug::{to_repr}
 /// OCaml's `Not_found`.
 #derive(Debug)
 pub(all) suberror NotFound
-
-///|
-pub extend NotFound with @debug.Debug::{to_repr}
 
 ///|
 /// `List.assoc`: raises `Not_found` (HOL's `assoc` fails instead).

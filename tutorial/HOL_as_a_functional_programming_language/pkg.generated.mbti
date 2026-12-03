@@ -67,16 +67,6 @@ pub(all) enum Ite {
   Atomic(Int64)
   Ite(Ite, Ite, Ite)
 }
-pub fn Ite::compare(Self, Self) -> Int32
-pub fn Ite::equal(Self, Self) -> Bool
-pub fn Ite::ge(Self, Self) -> Bool
-pub fn Ite::gt(Self, Self) -> Bool
-pub fn Ite::hash(Self) -> Int32
-pub fn Ite::hash_combine(Self, Hasher) -> Unit
-pub fn Ite::le(Self, Self) -> Bool
-pub fn Ite::lt(Self, Self) -> Bool
-pub fn Ite::not_equal(Self, Self) -> Bool
-pub fn Ite::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

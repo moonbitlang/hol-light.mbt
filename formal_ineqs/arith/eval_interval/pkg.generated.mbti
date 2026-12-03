@@ -52,16 +52,6 @@ pub(all) enum IntervalFun {
   Int_unary(@kernel.Term, IntervalFun)
   Int_binary(@kernel.Term, IntervalFun, IntervalFun)
 }
-pub fn IntervalFun::compare(Self, Self) -> Int32
-pub fn IntervalFun::equal(Self, Self) -> Bool
-pub fn IntervalFun::ge(Self, Self) -> Bool
-pub fn IntervalFun::gt(Self, Self) -> Bool
-pub fn IntervalFun::hash(Self) -> Int32
-pub fn IntervalFun::hash_combine(Self, Hasher) -> Unit
-pub fn IntervalFun::le(Self, Self) -> Bool
-pub fn IntervalFun::lt(Self, Self) -> Bool
-pub fn IntervalFun::not_equal(Self, Self) -> Bool
-pub fn IntervalFun::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

@@ -15,12 +15,6 @@ pub(all) enum Lexcode {
 }
 
 ///|
-pub extend Lexcode with Eq::{equal, not_equal}
-
-///|
-pub extend Lexcode with @debug.Debug::{to_repr}
-
-///|
 /// Whether `n` lexes as a reserved word. The set is fixed: loading a theory
 /// cannot reserve words. `//` starts a comment running to the end of the line.
 pub fn is_reserved_word(n : String) -> Bool {

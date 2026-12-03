@@ -2364,16 +2364,6 @@ pub(all) struct SearchOpts {
 }
 
 ///|
-pub extend SearchOpts with Eq::{not_equal, equal}
-
-///|
-pub extend SearchOpts with Debug::{to_repr}
-
-///|
-pub extend SearchOpts with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend SearchOpts with Hash::{hash, hash_combine}
-///|
 /// search_opts
 fn step_11() -> Unit {
   search_opts_c.set(SearchOpts::{
@@ -3242,16 +3232,6 @@ pub(all) enum Proof[TA, TB] {
   Extension(TB, @list.List[(TA, Proof[TA, TB])])
 }
 
-///|
-pub extend Proof with Eq::{not_equal, equal}
-
-///|
-pub extend Proof with Debug::{to_repr}
-
-///|
-pub extend Proof with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Proof with Hash::{hash, hash_combine}
 ///|
 /// `cut`
 fn[TA] cut_v1(
@@ -4237,16 +4217,6 @@ pub(all) enum Litmat[TA] {
   Mat(Imatrix[TA])
 }
 
-///|
-pub extend Litmat with Eq::{not_equal, equal}
-
-///|
-pub extend Litmat with Debug::{to_repr}
-
-///|
-pub extend Litmat with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Litmat with Hash::{hash, hash_combine}
 ///|
 /// `imatrix`
 pub type Imatrix[TA] = (TA, Matrix[TA])
@@ -5303,16 +5273,6 @@ pub(all) enum Proof1[TA, TB, TC, TD] {
 }
 
 ///|
-pub extend Proof1 with Eq::{not_equal, equal}
-
-///|
-pub extend Proof1 with Debug::{to_repr}
-
-///|
-pub extend Proof1 with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Proof1 with Hash::{hash, hash_combine}
-///|
 /// `pp_print_proof`
 fn[TA, TB, TC, TD, TE] pp_print_proof(
   x760 : ((TB) -> ((TA) -> String raise) raise, (TC) -> String raise),
@@ -5444,16 +5404,6 @@ pub(all) enum LitmatExt[TA] {
   Matext(Int64, (Clause[TA], Clause[TA]), ClauseExt[TA])
 }
 
-///|
-pub extend LitmatExt with Eq::{not_equal, equal}
-
-///|
-pub extend LitmatExt with Debug::{to_repr}
-
-///|
-pub extend LitmatExt with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend LitmatExt with Hash::{hash, hash_combine}
 ///|
 /// `clause_ext`
 pub type ClauseExt[TA] = (

@@ -36,7 +36,6 @@ pub fn[I] some_list((I) -> Bool raise?) -> (@list.List[I]) -> (I, @list.List[I])
 // Errors
 #derive(@debug.Debug)
 pub(all) suberror Noparse
-pub fn Noparse::to_repr(Self) -> @debug.Repr
 
 // Types and methods
 

@@ -77,16 +77,6 @@ pub(all) enum WzMaximaObject {
   Wzterm(@kernel.Term)
   Wzlist(@list.List[WzMaximaObject])
 }
-pub fn WzMaximaObject::compare(Self, Self) -> Int32
-pub fn WzMaximaObject::equal(Self, Self) -> Bool
-pub fn WzMaximaObject::ge(Self, Self) -> Bool
-pub fn WzMaximaObject::gt(Self, Self) -> Bool
-pub fn WzMaximaObject::hash(Self) -> Int32
-pub fn WzMaximaObject::hash_combine(Self, Hasher) -> Unit
-pub fn WzMaximaObject::le(Self, Self) -> Bool
-pub fn WzMaximaObject::lt(Self, Self) -> Bool
-pub fn WzMaximaObject::not_equal(Self, Self) -> Bool
-pub fn WzMaximaObject::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

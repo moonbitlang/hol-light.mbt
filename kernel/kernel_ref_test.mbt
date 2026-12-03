@@ -159,10 +159,10 @@ test "kernel matches upstream fusion.ml" {
         cs("b", "aa"),
         cs("", "a"),
         cs("ab", "a"),
-        x.compare(@kernel.mk_const("=", @list.List([]))),
-        app(g, x).compare(@kernel.mk_abs(x, x)),
-        @kernel.mk_vartype("Z").compare(ind),
-        fn_(a, a).compare(fn_(a, b)),
+        Compare::compare(x, @kernel.mk_const("=", @list.List([]))),
+        Compare::compare(app(g, x), @kernel.mk_abs(x, x)),
+        Compare::compare(@kernel.mk_vartype("Z"), ind),
+        Compare::compare(fn_(a, a), fn_(a, b)),
       ]),
     )
   })
