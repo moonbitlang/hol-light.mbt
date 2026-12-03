@@ -3,7 +3,6 @@ package "bobzhang/hol_light/jordan/tactics_refine"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -47,7 +46,7 @@ pub fn remove_thm(@kernel.Term) -> Unit
 
 pub fn save_thm(@kernel.Thm) -> Unit
 
-pub fn saved_thm() -> @ref.Ref[@lib.OHashtbl[@kernel.Term, @kernel.Thm]]
+pub fn saved_thm() -> @ref.Ref[Map[@kernel.Term, @kernel.Thm]]
 
 pub fn set_fast_load(String) -> Unit raise
 

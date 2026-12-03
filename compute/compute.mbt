@@ -665,14 +665,14 @@ fn[TA] partition_skip(
 ///|
 /// `compset`
 pub(all) enum Compset {
-  Rws(@lib.OHashtbl[String, Ref[(Db, Int64?)]])
+  Rws(Map[String, Ref[(Db, Int64?)]])
 }
 
 ///|
 /// `empty_rws`
 fn empty_rws(x58 : Unit) -> Compset {
   let _ = x58
-  Compset::Rws(@lib.hashtbl_create(100))
+  Compset::Rws(Map([], capacity=100))
 }
 
 ///|
@@ -684,15 +684,15 @@ pub fn assoc_clause(
 ) -> ((String) -> Ref[(Db, Int64?)] raise) {
   match x59 {
     Compset::Rws(rws) =>
-      fn(x60 : String) -> Ref[(Db, Int64?)] raise {
+      fn(x60 : String) -> Ref[(Db, Int64?)] {
         let cst = x60
-        @lib.hashtbl_find(rws, cst) catch {
+        (match rws.get(cst) { Some(v) => v
+ None => raise @lib.NotFound }) catch {
           @lib.NotFound => {
             let mt = Ref::{ val: (Db::End_db, None), }
-            @lib.hashtbl_add(rws, cst, mt)
+            rws.set(cst, mt)
             mt
           }
-          e => raise e
         }
       }
   }
@@ -746,7 +746,7 @@ fn scrub_const(x67 : Compset) -> ((@kernel.Term) -> Unit raise) {
       fn(x68 : @kernel.Term) -> Unit raise {
         let c = x68
         let (name, _) = @kernel.dest_const(c)
-        @lib.hashtbl_remove(htbl, name)
+        htbl.remove(name)
       }
   }
 }
@@ -986,8 +986,7 @@ pub fn rws_of(
 ) -> @list.List[(@kernel.Term, @list.List[@kernel.Thm])] raise {
   match x105 {
     Compset::Rws(htbl) => {
-      let dblist = @lib.hashtbl_fold(
-        fn(
+      let dblist = { let mut acc = @list.List([]); htbl.each((k, v) => acc = (fn(
           _ : String,
           x107 : Ref[(Db, Int64?)],
           x108 : @list.List[Db],
@@ -998,10 +997,7 @@ pub fn rws_of(
               r.prepend(db)
             }
           }
-        },
-        htbl,
-        @list.List([]),
-      )
+        })(k, v, acc)); acc }
       fn get_actions(x109 : Db) -> @list.List[(@kernel.Term, Action)] raise {
         let db_1 = x109
         match db_1 {
@@ -1050,8 +1046,7 @@ fn deplist(
 ) -> @list.List[(String, @list.List[Transform])] raise {
   match x112 {
     Compset::Rws(htbl) => {
-      let dblist = @lib.hashtbl_fold(
-        fn(
+      let dblist = { let mut acc = @list.List([]); htbl.each((k, v) => acc = (fn(
           x113 : String,
           x114 : Ref[(Db, Int64?)],
           x115 : @list.List[(String, Db)],
@@ -1063,10 +1058,7 @@ fn deplist(
               r.prepend((s, db))
             }
           }
-        },
-        htbl,
-        @list.List([]),
-      )
+        })(k, v, acc)); acc }
       fn get_actions(x116 : Db) -> @list.List[Action] raise {
         let db_1 = x116
         match db_1 {

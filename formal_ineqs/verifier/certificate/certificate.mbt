@@ -235,15 +235,16 @@ pub fn report_stats(x12 : CertificateStats) -> Unit {
 pub fn result_p_stats(x18 : Bool, x19 : PResultTree) -> Unit raise {
   let glue_flag = x18
   let p_result = x19
-  let p_table = @lib.hashtbl_create(10)
+  let p_table = Map([], capacity=10)
   let add1 : (Int64) -> Unit raise = fn(x20 : Int64) -> Unit raise {
     let p = x20
-    let c = if @lib.hashtbl_mem(p_table, p) {
-      @lib.hashtbl_find(p_table, p)
+    let c = if p_table.contains(p) {
+      (match p_table.get(p) { Some(v) => v
+ None => raise @lib.NotFound })
     } else {
       0L
     }
-    @lib.hashtbl_replace(p_table, p, (c + 1L))
+    p_table.set(p, (c + 1L))
   }
   fn count(x21 : PResultTree) -> Unit raise {
     let r = x21
@@ -266,12 +267,12 @@ pub fn result_p_stats(x18 : Bool, x19 : PResultTree) -> Unit raise {
     }
   }
   let _ = count(p_result)
-  let s_1 = @lib.hashtbl_fold(fn(x22 : Int64, x23 : Int64, x24 : String) -> String {
+  let s_1 = { let mut acc = ""; p_table.each((k, v) => acc = (fn(x22 : Int64, x23 : Int64, x24 : String) -> String {
     let p_1 = x22
     let c_1 = x23
     let s = x24
     ((((("p = " + Int64::to_string(p_1)) + ": ") + Int64::to_string(c_1)) + "\n") + s)
-  }, p_table, "")
+  })(k, v, acc)); acc }
   @report.report(s_1)
 }
 
@@ -389,14 +390,15 @@ pub fn transform_result(x46 : @list.List[Double], x47 : @list.List[Double], x48 
   let x = x46
   let z = x47
   let r = x48
-  let domain_hash = @lib.hashtbl_create(1000)
+  let domain_hash = Map([], capacity=1000)
   let (find_hash, mem_hash, add_hash) = (fn(x49 : String) -> (@list.List[Double], @list.List[Double]) raise {
-    @lib.hashtbl_find(domain_hash, x49)
+    (match domain_hash.get(x49) { Some(v) => v
+ None => raise @lib.NotFound })
   }, fn(x50 : String) -> Bool {
-    @lib.hashtbl_mem(domain_hash, x50)
+    domain_hash.contains(x50)
   }, fn(x51 : String) -> (((@list.List[Double], @list.List[Double])) -> Unit raise) {
     fn(x52 : (@list.List[Double], @list.List[Double])) -> Unit {
-      @lib.hashtbl_add(domain_hash, x51, x52)
+      domain_hash.set(x51, x52)
     }
   })
   let get_domain : (@list.List[(String, Int64)]) -> (@list.List[Double], @list.List[Double]) raise = fn(x53 : @list.List[(String, Int64)]) -> (@list.List[Double], @list.List[Double]) raise {

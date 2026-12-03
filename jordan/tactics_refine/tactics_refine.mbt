@@ -179,15 +179,15 @@ pub fn prove_by_refinement_v1(x18 : @kernel.Term, x19 : @list.List[((@list.List[
 ///|
 /// saved_thm
 fn step_4() -> Unit {
-  saved_thm_c.set(Ref::{ val: @lib.hashtbl_create(300) })
+  saved_thm_c.set(Ref::{ val: Map([], capacity=300) })
 }
 
 ///|
-let saved_thm_c : @lib.Cell[Ref[@lib.OHashtbl[@kernel.Term, @kernel.Thm]]] = @lib.Cell::new("saved_thm")
+let saved_thm_c : @lib.Cell[Ref[Map[@kernel.Term, @kernel.Thm]]] = @lib.Cell::new("saved_thm")
 
 ///|
 /// `saved_thm`
-pub fn saved_thm() -> Ref[@lib.OHashtbl[@kernel.Term, @kernel.Thm]] {
+pub fn saved_thm() -> Ref[Map[@kernel.Term, @kernel.Thm]] {
   saved_thm_c.get()
 }
 
@@ -196,28 +196,29 @@ pub fn saved_thm() -> Ref[@lib.OHashtbl[@kernel.Term, @kernel.Thm]] {
 pub fn save_thm(x22 : @kernel.Thm) -> Unit {
   let thm = x22
   let t23 = @kernel.concl(thm)
-  @lib.hashtbl_add(saved_thm().val, t23, thm)
+  saved_thm().val.set(t23, thm)
 }
 
 ///|
 /// `mem_thm`
 pub fn mem_thm(x24 : @kernel.Term) -> Bool {
   let tm = x24
-  @lib.hashtbl_mem(saved_thm().val, tm)
+  saved_thm().val.contains(tm)
 }
 
 ///|
 /// `remove_thm`
 pub fn remove_thm(x25 : @kernel.Term) -> Unit {
   let tm = x25
-  @lib.hashtbl_remove(saved_thm().val, tm)
+  saved_thm().val.remove(tm)
 }
 
 ///|
 /// `find_thm`
 pub fn find_thm(x26 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x26
-  @lib.hashtbl_find(saved_thm().val, tm)
+  (match saved_thm().val.get(tm) { Some(v) => v
+ None => raise @lib.NotFound })
 }
 
 ///|

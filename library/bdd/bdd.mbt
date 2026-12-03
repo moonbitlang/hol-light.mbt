@@ -25,12 +25,13 @@ pub fn[TA] var_of_num(x7 : FixedArray[TA], x8 : Int64) -> TA raise {
 ///|
 /// `num_of_var`
 pub fn[TA : Compare + Hash] num_of_var(
-  x9 : (FixedArray[TA], Ref[Int64], @lib.OHashtbl[TA, Int64]),
+  x9 : (FixedArray[TA], Ref[Int64], Map[TA, Int64]),
   x10 : TA,
 ) -> Int64 raise {
   let (varray, vnext, vhash) = x9
   let v = x10
-  @lib.hashtbl_find(vhash, v) catch {
+  (match vhash.get(v) { Some(v) => v
+ None => raise @lib.NotFound }) catch {
     _ => {
       let n = vnext.val
       {
@@ -38,7 +39,7 @@ pub fn[TA : Compare + Hash] num_of_var(
         ()
       }
       @lib.array_set(varray, @lib.int64_to_int(n), v)
-      @lib.hashtbl_add(vhash, v, n)
+      vhash.set(v, n)
       n
     }
   }
@@ -48,9 +49,9 @@ pub fn[TA : Compare + Hash] num_of_var(
 /// `mk_vtable`
 pub fn mk_vtable(
   x11 : Int64,
-) -> (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]) raise {
+) -> (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]) raise {
   let n = x11
-  let t13 = @lib.hashtbl_create(@lib.int64_to_int((n + 1L)))
+  let t13 = Map([], capacity=(if (@lib.int64_to_int((n + 1L))) > 0 { @lib.int64_to_int((n + 1L)) } else { 0 }))
   let t14 = Ref::{ val: 1L, }
   let t12 = @term_syntax.parse_term("true")
   (@lib.array_make((n + 1L), t12), t14, t13)
@@ -1072,7 +1073,7 @@ fn step_9() -> Unit raise {
 let bdd_var_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1096,7 +1097,7 @@ let bdd_var_c : @lib.Cell[
 /// `BDD_VAR`
 pub fn bdd_var(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1145,7 +1146,7 @@ fn step_10() -> Unit raise {
 let bdd_neg_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1169,7 +1170,7 @@ let bdd_neg_c : @lib.Cell[
 /// `BDD_NEG`
 pub fn bdd_neg(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1247,7 +1248,7 @@ fn step_11() -> Unit raise {
 let bdd_and_v1_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1271,7 +1272,7 @@ let bdd_and_v1_c : @lib.Cell[
 /// `BDD_AND`
 pub fn bdd_and_v1(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1320,7 +1321,7 @@ fn step_12() -> Unit raise {
 let bdd_or_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1344,7 +1345,7 @@ let bdd_or_c : @lib.Cell[
 /// `BDD_OR`
 pub fn bdd_or(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1392,7 +1393,7 @@ fn step_13() -> Unit raise {
 let bdd_imp_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1416,7 +1417,7 @@ let bdd_imp_c : @lib.Cell[
 /// `BDD_IMP`
 pub fn bdd_imp(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1470,7 +1471,7 @@ fn step_14() -> Unit raise {
 let bdd_iff_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1494,7 +1495,7 @@ let bdd_iff_c : @lib.Cell[
 /// `BDD_IFF`
 pub fn bdd_iff(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1520,7 +1521,7 @@ pub fn bdd_iff(
 pub fn bdd_of_term(
   x131 : @lib.Func[@kernel.Term, (Int64, @kernel.Thm)],
   x132 : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1635,7 +1636,7 @@ fn step_15() -> Unit raise {
             (
               FixedArray[@kernel.Term],
               Ref[Int64],
-              @lib.OHashtbl[@kernel.Term, Int64],
+              Map[@kernel.Term, Int64],
             ),
             (
               Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
@@ -1740,7 +1741,7 @@ fn step_15() -> Unit raise {
 let bdd_exists_c : @lib.Cell[
   (
     (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],
@@ -1764,7 +1765,7 @@ let bdd_exists_c : @lib.Cell[
 /// `BDD_EXISTS`
 pub fn bdd_exists(
   x : (
-    (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+    (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
     (
       Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
       Ref[Int64],
@@ -1821,7 +1822,7 @@ fn step_16() -> Unit {
   fn bdd_of_defs(
     x169 : @lib.Func[@kernel.Term, (Int64, @kernel.Thm)],
     x170 : (
-      (FixedArray[@kernel.Term], Ref[Int64], @lib.OHashtbl[@kernel.Term, Int64]),
+      (FixedArray[@kernel.Term], Ref[Int64], Map[@kernel.Term, Int64]),
       (
         Ref[@lib.Func[Int64, ((Int64, Int64, Int64), @kernel.Thm)]],
         Ref[Int64],

@@ -34,15 +34,15 @@ pub fn hash_of_string(x : String) -> Int64 raise {
 ///|
 /// saved_hashstring
 fn step_2() -> Unit {
-  saved_hashstring_c.set(Ref::{ val: @lib.hashtbl_create(300) })
+  saved_hashstring_c.set(Ref::{ val: Map([], capacity=300) })
 }
 
 ///|
-let saved_hashstring_c : @lib.Cell[Ref[@lib.OHashtbl[String, Int64]]] = @lib.Cell::new("saved_hashstring")
+let saved_hashstring_c : @lib.Cell[Ref[Map[String, Int64]]] = @lib.Cell::new("saved_hashstring")
 
 ///|
 /// `saved_hashstring`
-pub fn saved_hashstring() -> Ref[@lib.OHashtbl[String, Int64]] {
+pub fn saved_hashstring() -> Ref[Map[String, Int64]] {
   saved_hashstring_c.get()
 }
 
@@ -51,28 +51,29 @@ pub fn saved_hashstring() -> Ref[@lib.OHashtbl[String, Int64]] {
 pub fn save_hashstring(x4 : String) -> Unit raise {
   let string = x4
   let t5 = hash_of_string(string)
-  @lib.hashtbl_add(saved_hashstring().val, string, t5)
+  saved_hashstring().val.set(string, t5)
 }
 
 ///|
 /// `mem_hashstring`
 pub fn mem_hashstring(x6 : String) -> Bool {
   let s = x6
-  @lib.hashtbl_mem(saved_hashstring().val, s)
+  saved_hashstring().val.contains(s)
 }
 
 ///|
 /// `remove_hashstring`
 pub fn remove_hashstring(x7 : String) -> Unit {
   let s = x7
-  @lib.hashtbl_remove(saved_hashstring().val, s)
+  saved_hashstring().val.remove(s)
 }
 
 ///|
 /// `find_hashstring`
 pub fn find_hashstring(x8 : String) -> Int64 raise {
   let s = x8
-  @lib.hashtbl_find(saved_hashstring().val, s)
+  (match saved_hashstring().val.get(s) { Some(v) => v
+ None => raise @lib.NotFound })
 }
 
 ///|

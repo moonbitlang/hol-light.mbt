@@ -3,7 +3,6 @@ package "bobzhang/hol_light/formal_ineqs/arith/arith_num"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
 }
 
@@ -52,9 +51,9 @@ pub fn def_array() -> FixedArray[@kernel.Thm]
 
 pub fn def_basic_array() -> FixedArray[@kernel.Thm]
 
-pub fn def_basic_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn def_basic_table() -> Map[String, @kernel.Thm]
 
-pub fn def_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn def_table() -> Map[String, @kernel.Thm]
 
 pub fn def_thm(Int64) -> @kernel.Thm raise
 
@@ -64,7 +63,7 @@ pub fn dest_numeral_hash(@kernel.Term) -> @num.Num raise
 
 pub fn dest_op(@kernel.Term) -> (@kernel.Term, @kernel.Term) raise
 
-pub fn dest_table_num() -> @lib.OHashtbl[String, @num.Num]
+pub fn dest_table_num() -> Map[String, @num.Num]
 
 pub fn div_base() -> @kernel.Thm
 
@@ -98,7 +97,7 @@ pub fn even_suc_f() -> @kernel.Thm
 
 pub fn even_suc_t() -> @kernel.Thm
 
-pub fn even_thm_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn even_thm_table() -> Map[String, @kernel.Thm]
 
 pub fn even_zero() -> @kernel.Thm
 
@@ -114,7 +113,7 @@ pub fn gen_bi_le_bj(Int64, Int64) -> @kernel.Thm raise
 
 pub fn gen_bi_lt_bj(Int64, Int64) -> @kernel.Thm raise
 
-pub fn gen_mul_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn gen_mul_table() -> Map[String, @kernel.Thm]
 
 pub fn gen_mul_thm(Int64, Int64) -> @kernel.Thm raise
 
@@ -130,7 +129,7 @@ pub fn gt0_b0() -> @kernel.Thm
 
 pub fn gt0_num() -> @kernel.Thm
 
-pub fn gt0_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn gt0_table() -> Map[String, @kernel.Thm]
 
 pub fn gt0_th(Int64) -> @kernel.Thm raise
 
@@ -164,17 +163,17 @@ pub fn mk_numeral_hash(@num.Num) -> @kernel.Term raise
 
 pub fn mk_small_numeral_array(Int64) -> @kernel.Term raise
 
-pub fn mk_table() -> @lib.OHashtbl[@num.Num, @kernel.Term]
+pub fn mk_table() -> Map[@num.Num, @kernel.Term]
 
 pub fn mod_op_num() -> @kernel.Term
 
 pub fn mul1_left_th(@kernel.Thm) -> @kernel.Thm raise
 
-pub fn mul1_left_th_table() -> @lib.OHashtbl[String, (Bool, @kernel.Thm)]
+pub fn mul1_left_th_table() -> Map[String, (Bool, @kernel.Thm)]
 
 pub fn mul1_right_th(Int64, Int64) -> @kernel.Thm raise
 
-pub fn mul1_right_th_table() -> @lib.OHashtbl[String, (Bool, @kernel.Thm)]
+pub fn mul1_right_th_table() -> Map[String, (Bool, @kernel.Thm)]
 
 pub fn mul_0_n() -> @kernel.Thm
 
@@ -196,7 +195,7 @@ pub fn mul_suc_right() -> @kernel.Thm
 
 pub fn mul_t_b0() -> @kernel.Thm
 
-pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn mul_table() -> Map[String, @kernel.Thm]
 
 pub fn mul_th_next_right(@kernel.Thm) -> @kernel.Thm raise
 
@@ -260,7 +259,7 @@ pub fn odd_suc_f() -> @kernel.Thm
 
 pub fn odd_suc_t() -> @kernel.Thm
 
-pub fn odd_thm_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn odd_thm_table() -> Map[String, @kernel.Thm]
 
 pub fn odd_zero() -> @kernel.Thm
 
@@ -348,37 +347,37 @@ pub fn th_add_array() -> FixedArray[@kernel.Thm]
 
 pub fn th_add_right_next(@kernel.Thm) -> @kernel.Thm raise
 
-pub fn th_add_table() -> @lib.OHashtbl[String, (@kernel.Thm, Bool)]
+pub fn th_add_table() -> Map[String, (@kernel.Thm, Bool)]
 
 pub fn th_cadd(Int64, Int64) -> @kernel.Thm raise
 
 pub fn th_cadd_array() -> FixedArray[@kernel.Thm]
 
-pub fn th_cadd_table() -> @lib.OHashtbl[String, (@kernel.Thm, Bool)]
+pub fn th_cadd_table() -> Map[String, (@kernel.Thm, Bool)]
 
 pub fn th_eq0_array() -> FixedArray[@kernel.Thm]
 
-pub fn th_eq0_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_eq0_table() -> Map[String, @kernel.Thm]
 
-pub fn th_eq_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_eq_table() -> Map[String, @kernel.Thm]
 
-pub fn th_le0_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_le0_table() -> Map[String, @kernel.Thm]
 
-pub fn th_le_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_le_table() -> Map[String, @kernel.Thm]
 
-pub fn th_lt0_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_lt0_table() -> Map[String, @kernel.Thm]
 
-pub fn th_lt_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_lt_table() -> Map[String, @kernel.Thm]
 
 pub fn th_num_conv() -> FixedArray[@kernel.Thm]
 
 pub fn th_pre_array() -> FixedArray[@kernel.Thm]
 
-pub fn th_pre_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_pre_table() -> Map[String, @kernel.Thm]
 
 pub fn th_suc_array() -> FixedArray[@kernel.Thm]
 
-pub fn th_suc_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn th_suc_table() -> Map[String, @kernel.Thm]
 
 pub fn zero_eq_zero() -> @kernel.Thm
 

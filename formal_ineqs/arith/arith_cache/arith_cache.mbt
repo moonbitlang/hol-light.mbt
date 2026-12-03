@@ -21,106 +21,106 @@ pub fn cache_size() -> Int64 {
 
 ///|
 /// `my_add`
-pub fn[TA : Compare + Hash, TB] my_add(x1 : @lib.OHashtbl[TA, TB], x2 : TA, x3 : TB) -> Unit {
+pub fn[TA : Compare + Hash, TB] my_add(x1 : Map[TA, TB], x2 : TA, x3 : TB) -> Unit {
   let h = x1
   let key = x2
   let v = x3
   let t4 = @arith_options.max_cache_size().val
-  if (Int::to_int64(@lib.hashtbl_length(h)) >= t4) {
-    @lib.hashtbl_clear(h)
+  if (Int::to_int64(h.length()) >= t4) {
+    h.clear()
   } else {
     ()
   }
-  @lib.hashtbl_add(h, key, v)
+  h.set(key, v)
 }
 
 ///|
 /// le_table
 fn step_2() -> Unit {
-  le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  le_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let le_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("le_table")
+let le_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("le_table")
 
 ///|
 /// `Arith_cache.le_table`
-pub fn le_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn le_table() -> Map[String, @kernel.Thm] {
   le_table_c.get()
 }
 
 ///|
 /// add_table
 fn step_3() -> Unit {
-  add_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  add_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let add_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("add_table")
+let add_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("add_table")
 
 ///|
 /// `Arith_cache.add_table`
-pub fn add_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn add_table() -> Map[String, @kernel.Thm] {
   add_table_c.get()
 }
 
 ///|
 /// sub_table
 fn step_4() -> Unit {
-  sub_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  sub_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let sub_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("sub_table")
+let sub_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("sub_table")
 
 ///|
 /// `Arith_cache.sub_table`
-pub fn sub_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn sub_table() -> Map[String, @kernel.Thm] {
   sub_table_c.get()
 }
 
 ///|
 /// sub_le_table
 fn step_5() -> Unit {
-  sub_le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  sub_le_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let sub_le_table_c : @lib.Cell[@lib.OHashtbl[String, (@kernel.Thm, @kernel.Thm)]] = @lib.Cell::new("sub_le_table")
+let sub_le_table_c : @lib.Cell[Map[String, (@kernel.Thm, @kernel.Thm)]] = @lib.Cell::new("sub_le_table")
 
 ///|
 /// `Arith_cache.sub_le_table`
-pub fn sub_le_table() -> @lib.OHashtbl[String, (@kernel.Thm, @kernel.Thm)] {
+pub fn sub_le_table() -> Map[String, (@kernel.Thm, @kernel.Thm)] {
   sub_le_table_c.get()
 }
 
 ///|
 /// mul_table
 fn step_6() -> Unit {
-  mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  mul_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let mul_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("mul_table")
+let mul_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("mul_table")
 
 ///|
 /// `Arith_cache.mul_table`
-pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn mul_table() -> Map[String, @kernel.Thm] {
   mul_table_c.get()
 }
 
 ///|
 /// div_table
 fn step_7() -> Unit {
-  div_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  div_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let div_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("div_table")
+let div_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("div_table")
 
 ///|
 /// `Arith_cache.div_table`
-pub fn div_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn div_table() -> Map[String, @kernel.Thm] {
   div_table_c.get()
 }
 
@@ -323,12 +323,12 @@ pub fn odd_counter() -> Ref[Int64] {
 /// `reset_cache`
 pub fn reset_cache(x5 : Unit) -> Unit {
   let _ = x5
-  @lib.hashtbl_clear(le_table())
-  @lib.hashtbl_clear(add_table())
-  @lib.hashtbl_clear(sub_table())
-  @lib.hashtbl_clear(sub_le_table())
-  @lib.hashtbl_clear(mul_table())
-  @lib.hashtbl_clear(div_table())
+  le_table().clear()
+  add_table().clear()
+  sub_table().clear()
+  sub_le_table().clear()
+  mul_table().clear()
+  div_table().clear()
 }
 
 ///|
@@ -400,17 +400,17 @@ pub fn print_stat(x7 : Unit) -> Unit {
   let lt_str = (("lt = " + Int64::to_string(lt_counter().val)) + "\n")
   let t10 = odd_counter().val
   let even_odd_str = (((("even = " + Int64::to_string(even_counter().val)) + "\nodd = ") + Int64::to_string(t10)) + "\n")
-  let t11 = Int::to_int64(@lib.hashtbl_length(le_table()))
+  let t11 = Int::to_int64(le_table().length())
   let le_str = (((("le = " + Int64::to_string(le_counter().val)) + " (le_hash = ") + Int64::to_string(t11)) + ")\n")
-  let t12 = Int::to_int64(@lib.hashtbl_length(add_table()))
+  let t12 = Int::to_int64(add_table().length())
   let add_str = (((("add = " + Int64::to_string(add_counter().val)) + " (add_hash = ") + Int64::to_string(t12)) + ")\n")
-  let t13 = Int::to_int64(@lib.hashtbl_length(sub_table()))
+  let t13 = Int::to_int64(sub_table().length())
   let sub_str = (((("sub = " + Int64::to_string(sub_counter().val)) + " (sub_hash = ") + Int64::to_string(t13)) + ")\n")
-  let t14 = Int::to_int64(@lib.hashtbl_length(sub_le_table()))
+  let t14 = Int::to_int64(sub_le_table().length())
   let sub_le_str = (((("sub_le = " + Int64::to_string(sub_le_counter().val)) + " (sub_le_hash = ") + Int64::to_string(t14)) + ")\n")
-  let t15 = Int::to_int64(@lib.hashtbl_length(mul_table()))
+  let t15 = Int::to_int64(mul_table().length())
   let mul_str = (((("mul = " + Int64::to_string(mul_counter().val)) + " (mul_hash = ") + Int64::to_string(t15)) + ")\n")
-  let t16 = Int::to_int64(@lib.hashtbl_length(div_table()))
+  let t16 = Int::to_int64(div_table().length())
   let div_str = (((("div = " + Int64::to_string(div_counter().val)) + " (div_hash = ") + Int64::to_string(t16)) + ")\n")
   @pp.std_formatter.print_string((suc_pre_str + (cmp0_str + (lt_str + (even_odd_str + (le_str + (add_str + (sub_str + (sub_le_str + (mul_str + div_str))))))))))
 }
@@ -514,14 +514,14 @@ pub fn raw_le_hash_conv(x29 : @kernel.Term) -> @kernel.Thm raise {
   }
   let hash = op_tm_hash(tm)
   try {
-    @lib.hashtbl_find(le_table(), hash)
+    (match le_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
   } catch {
     @lib.NotFound => {
       let result = @arith_num.raw_le_hash_conv(tm)
       let _ = my_add(le_table(), hash, result)
       result
     }
-    e => raise e
   }
 }
 
@@ -535,14 +535,14 @@ pub fn raw_add_conv_hash(x30 : @kernel.Term) -> @kernel.Thm raise {
   }
   let hash = op_tm_hash(tm)
   try {
-    @lib.hashtbl_find(add_table(), hash)
+    (match add_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
   } catch {
     @lib.NotFound => {
       let result = @arith_num.raw_add_conv_hash(tm)
       let _ = my_add(add_table(), hash, result)
       result
     }
-    e => raise e
   }
 }
 
@@ -556,14 +556,14 @@ pub fn raw_sub_hash_conv(x31 : @kernel.Term) -> @kernel.Thm raise {
   }
   let hash = op_tm_hash(tm)
   try {
-    @lib.hashtbl_find(sub_table(), hash)
+    (match sub_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
   } catch {
     @lib.NotFound => {
       let result = @arith_num.raw_sub_hash_conv(tm)
       let _ = my_add(sub_table(), hash, result)
       result
     }
-    e => raise e
   }
 }
 
@@ -578,14 +578,14 @@ pub fn raw_sub_and_le_hash_conv(x32 : @kernel.Term, x33 : @kernel.Term) -> ((@ke
   }
   let hash = tm1_tm2_hash(tm1, tm2)
   try {
-    @lib.hashtbl_find(sub_le_table(), hash)
+    (match sub_le_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
   } catch {
     @lib.NotFound => {
       let result = @arith_num.raw_sub_and_le_hash_conv(tm1, tm2)
       let _ = my_add(sub_le_table(), hash, result)
       result
     }
-    e => raise e
   }
 }
 
@@ -599,14 +599,14 @@ pub fn raw_mul_conv_hash(x34 : @kernel.Term) -> @kernel.Thm raise {
   }
   let hash = op_tm_hash(tm)
   try {
-    @lib.hashtbl_find(mul_table(), hash)
+    (match mul_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
   } catch {
     @lib.NotFound => {
       let result = @arith_num.raw_mul_conv_hash(tm)
       let _ = my_add(mul_table(), hash, result)
       result
     }
-    e => raise e
   }
 }
 
@@ -620,14 +620,14 @@ pub fn raw_div_hash_conv(x35 : @kernel.Term) -> @kernel.Thm raise {
   }
   let hash = op_tm_hash(tm)
   try {
-    @lib.hashtbl_find(div_table(), hash)
+    (match div_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
   } catch {
     @lib.NotFound => {
       let result = @arith_num.raw_div_hash_conv(tm)
       let _ = my_add(div_table(), hash, result)
       result
     }
-    e => raise e
   }
 }
 

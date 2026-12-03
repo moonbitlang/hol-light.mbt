@@ -3209,14 +3209,15 @@ pub fn m_verify_list(x1312 : Int64, x1313 : Int64, x1314 : @m_verifier_build.Ver
   let certificate_list = x1315
   let xx = x1316
   let zz = x1317
-  let domain_hash = @lib.hashtbl_create(@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)))
+  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)) } else { 0 }))
   let (mem, find, add) = (fn(x1318 : String) -> Bool {
-    @lib.hashtbl_mem(domain_hash, x1318)
+    domain_hash.contains(x1318)
   }, fn(x1319 : String) -> @kernel.Thm raise {
-    @lib.hashtbl_find(domain_hash, x1319)
+    (match domain_hash.get(x1319) { Some(v) => v
+ None => raise @lib.NotFound })
   }, fn(x1320 : String) -> ((@kernel.Thm) -> Unit raise) {
     fn(x1321 : @kernel.Thm) -> Unit {
-      @lib.hashtbl_add(domain_hash, x1320, x1321)
+      domain_hash.set(x1320, x1321)
     }
   })
   let get_m_cell_domain : (Int64) -> ((Int64) -> ((@kernel.Thm) -> ((@list.List[(String, Int64)]) -> @kernel.Thm raise) raise) raise) raise = fn(x1322 : Int64) -> ((Int64) -> ((@kernel.Thm) -> ((@list.List[(String, Int64)]) -> @kernel.Thm raise) raise) raise) {
@@ -3595,14 +3596,15 @@ pub fn m_p_verify_list(x1401 : Int64, x1402 : Int64, x1403 : @m_verifier_build.V
   let certificate_list = x1404
   let xx = x1405
   let zz = x1406
-  let domain_hash = @lib.hashtbl_create(@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)))
+  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)) } else { 0 }))
   let (mem, find, add) = (fn(x1407 : String) -> Bool {
-    @lib.hashtbl_mem(domain_hash, x1407)
+    domain_hash.contains(x1407)
   }, fn(x1408 : String) -> @kernel.Thm raise {
-    @lib.hashtbl_find(domain_hash, x1408)
+    (match domain_hash.get(x1408) { Some(v) => v
+ None => raise @lib.NotFound })
   }, fn(x1409 : String) -> ((@kernel.Thm) -> Unit raise) {
     fn(x1410 : @kernel.Thm) -> Unit {
-      @lib.hashtbl_add(domain_hash, x1409, x1410)
+      domain_hash.set(x1409, x1410)
     }
   })
   let get_m_cell_domain : (Int64) -> ((Int64) -> ((@kernel.Thm) -> ((@list.List[(String, Int64)]) -> @kernel.Thm raise) raise) raise) raise = fn(x1411 : Int64) -> ((Int64) -> ((@kernel.Thm) -> ((@list.List[(String, Int64)]) -> @kernel.Thm raise) raise) raise) {

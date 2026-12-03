@@ -32,59 +32,59 @@ pub fn mk_float_interval_decimal(x : Int64) -> ((@kernel.Term) -> @kernel.Thm ra
 ///|
 /// unary_interval_operations
 fn step_2() -> Unit raise {
-  let table : @lib.OHashtbl[@kernel.Term, (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise] = @lib.hashtbl_create(10)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("real_neg"), (x5) => {
+  let table : Map[@kernel.Term, (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise] = Map([], capacity=10)
+  table.set(@term_syntax.parse_term("real_neg"), (x5) => {
     let _ = x5
     @arith_float.float_interval_neg_v1
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("real_abs"), (x7) => {
+  table.set(@term_syntax.parse_term("real_abs"), (x7) => {
     let _ = x7
     @arith_float.float_interval_abs
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("inv"), @more_float.float_interval_inv)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("sqrt"), (x9) => {
+  table.set(@term_syntax.parse_term("inv"), @more_float.float_interval_inv)
+  table.set(@term_syntax.parse_term("sqrt"), (x9) => {
     fn(x10 : @kernel.Thm) -> @kernel.Thm raise {
       @arith_float.float_interval_sqrt_v1(x9, x10)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("exp"), (x11) => {
+  table.set(@term_syntax.parse_term("exp"), (x11) => {
     fn(x12 : @kernel.Thm) -> @kernel.Thm raise {
       @exp_eval.float_interval_exp(x11, x12)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("log"), (x13) => {
+  table.set(@term_syntax.parse_term("log"), (x13) => {
     fn(x14 : @kernel.Thm) -> @kernel.Thm raise {
       @log_eval.float_interval_log(x13, x14)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("atn"), (x15) => {
+  table.set(@term_syntax.parse_term("atn"), (x15) => {
     fn(x16 : @kernel.Thm) -> @kernel.Thm raise {
       @atn_eval.float_interval_atn(x15, x16)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("acs"), (x17) => {
+  table.set(@term_syntax.parse_term("acs"), (x17) => {
     fn(x18 : @kernel.Thm) -> @kernel.Thm raise {
       @asn_acs_eval.float_interval_acs(x17, x18)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("asn"), (x19) => {
+  table.set(@term_syntax.parse_term("asn"), (x19) => {
     fn(x20 : @kernel.Thm) -> @kernel.Thm raise {
       @asn_acs_eval.float_interval_asn(x19, x20)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("sin"), (x21) => {
+  table.set(@term_syntax.parse_term("sin"), (x21) => {
     fn(x22 : @kernel.Thm) -> @kernel.Thm raise {
       @sin_eval.float_interval_sin(x21, x22)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("cos"), (x23) => {
+  table.set(@term_syntax.parse_term("cos"), (x23) => {
     fn(x24 : @kernel.Thm) -> @kernel.Thm raise {
       @cos_eval.float_interval_cos(x23, x24)
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("matan"), @matan_eval.float_interval_matan)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("dmatan"), @matan_eval.float_interval_dmatan)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("ddmatan"), (x25) => {
+  table.set(@term_syntax.parse_term("matan"), @matan_eval.float_interval_matan)
+  table.set(@term_syntax.parse_term("dmatan"), @matan_eval.float_interval_dmatan)
+  table.set(@term_syntax.parse_term("ddmatan"), (x25) => {
     fn(x26 : @kernel.Thm) -> @kernel.Thm raise {
       @matan_eval.float_interval_ddmatan(x25, x26)
     }
@@ -93,34 +93,34 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let unary_interval_operations_c : @lib.Cell[@lib.OHashtbl[@kernel.Term, (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise]] = @lib.Cell::new("unary_interval_operations")
+let unary_interval_operations_c : @lib.Cell[Map[@kernel.Term, (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise]] = @lib.Cell::new("unary_interval_operations")
 
 ///|
 /// `Eval_interval.unary_interval_operations`
-pub fn unary_interval_operations() -> @lib.OHashtbl[@kernel.Term, (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise] {
+pub fn unary_interval_operations() -> Map[@kernel.Term, (Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise] {
   unary_interval_operations_c.get()
 }
 
 ///|
 /// binary_interval_operations
 fn step_3() -> Unit raise {
-  let table : @lib.OHashtbl[@kernel.Term, (Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise] = @lib.hashtbl_create(10)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("real_add"), (x27) => {
+  let table : Map[@kernel.Term, (Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise] = Map([], capacity=10)
+  table.set(@term_syntax.parse_term("real_add"), (x27) => {
     (x28) => {
       fn(x29 : @kernel.Thm) -> @kernel.Thm raise {
         @arith_float.float_interval_add(x27, x28, x29)
       }
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("real_sub"), (x30) => {
+  table.set(@term_syntax.parse_term("real_sub"), (x30) => {
     (x31) => {
       fn(x32 : @kernel.Thm) -> @kernel.Thm raise {
         @arith_float.float_interval_sub(x30, x31, x32)
       }
     }
   })
-  @lib.hashtbl_add(table, @term_syntax.parse_term("real_mul"), @arith_float.float_interval_mul)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("op_slash"), (x33) => {
+  table.set(@term_syntax.parse_term("real_mul"), @arith_float.float_interval_mul)
+  table.set(@term_syntax.parse_term("op_slash"), (x33) => {
     (x34) => {
       fn(x35 : @kernel.Thm) -> @kernel.Thm raise {
         @arith_float.float_interval_div(x33, x34, x35)
@@ -131,19 +131,19 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let binary_interval_operations_c : @lib.Cell[@lib.OHashtbl[@kernel.Term, (Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise]] = @lib.Cell::new("binary_interval_operations")
+let binary_interval_operations_c : @lib.Cell[Map[@kernel.Term, (Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise]] = @lib.Cell::new("binary_interval_operations")
 
 ///|
 /// `Eval_interval.binary_interval_operations`
-pub fn binary_interval_operations() -> @lib.OHashtbl[@kernel.Term, (Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise] {
+pub fn binary_interval_operations() -> Map[@kernel.Term, (Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise] {
   binary_interval_operations_c.get()
 }
 
 ///|
 /// interval_constants
 fn step_4() -> Unit raise {
-  let table = @lib.hashtbl_create(10)
-  @lib.hashtbl_add(table, @term_syntax.parse_term("pi"), fn(x36 : Int64) -> @kernel.Thm raise {
+  let table = Map([], capacity=10)
+  table.set(@term_syntax.parse_term("pi"), fn(x36 : Int64) -> @kernel.Thm raise {
     let pp = x36
     @lib.array_get(@atn_eval.pi_approx_array(), @lib.int64_to_int(pp))
   })
@@ -151,11 +151,11 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let interval_constants_c : @lib.Cell[@lib.OHashtbl[@kernel.Term, (Int64) -> @kernel.Thm raise]] = @lib.Cell::new("interval_constants")
+let interval_constants_c : @lib.Cell[Map[@kernel.Term, (Int64) -> @kernel.Thm raise]] = @lib.Cell::new("interval_constants")
 
 ///|
 /// `Eval_interval.interval_constants`
-pub fn interval_constants() -> @lib.OHashtbl[@kernel.Term, (Int64) -> @kernel.Thm raise] {
+pub fn interval_constants() -> Map[@kernel.Term, (Int64) -> @kernel.Thm raise] {
   interval_constants_c.get()
 }
 
@@ -191,13 +191,16 @@ pub fn eval_interval_fun(x37 : Int64, x38 : IntervalFun, x39 : @list.List[(@kern
   let vars = x39
   let refs = x40
   let u_find : (@kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise = fn(x41 : @kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
-    @lib.hashtbl_find(unary_interval_operations(), x41)
+    (match unary_interval_operations().get(x41) { Some(v) => v
+ None => raise @lib.NotFound })
   }
   let b_find : (@kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = fn(x42 : @kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
-    @lib.hashtbl_find(binary_interval_operations(), x42)
+    (match binary_interval_operations().get(x42) { Some(v) => v
+ None => raise @lib.NotFound })
   }
   let c_find : (@kernel.Term) -> ((Int64) -> @kernel.Thm raise) raise = fn(x43 : @kernel.Term) -> ((Int64) -> @kernel.Thm raise) raise {
-    @lib.hashtbl_find(interval_constants(), x43)
+    (match interval_constants().get(x43) { Some(v) => v
+ None => raise @lib.NotFound })
   }
   fn rec_eval(x44 : IntervalFun) -> @kernel.Thm raise {
     let f = x44
@@ -228,13 +231,16 @@ pub fn eval_constants(x48 : Int64, x49 : IntervalFun) -> IntervalFun raise {
   let pp = x48
   let ifun = x49
   let u_find : (@kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise = fn(x50 : @kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise {
-    @lib.hashtbl_find(unary_interval_operations(), x50)
+    (match unary_interval_operations().get(x50) { Some(v) => v
+ None => raise @lib.NotFound })
   }
   let b_find : (@kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise = fn(x51 : @kernel.Term) -> ((Int64) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
-    @lib.hashtbl_find(binary_interval_operations(), x51)
+    (match binary_interval_operations().get(x51) { Some(v) => v
+ None => raise @lib.NotFound })
   }
   let c_find : (@kernel.Term) -> ((Int64) -> @kernel.Thm raise) raise = fn(x52 : @kernel.Term) -> ((Int64) -> @kernel.Thm raise) raise {
-    @lib.hashtbl_find(interval_constants(), x52)
+    (match interval_constants().get(x52) { Some(v) => v
+ None => raise @lib.NotFound })
   }
   fn rec_eval(x53 : IntervalFun) -> IntervalFun raise {
     let f = x53
@@ -511,7 +517,7 @@ pub fn add_constant_interval(x98 : @kernel.Thm) -> Unit raise {
     let i = x99
     @arith_float.float_interval_round(i, th)
   })
-  @lib.hashtbl_add(interval_constants(), c_tm, fn(x100 : Int64) -> @kernel.Thm raise {
+  interval_constants().set(c_tm, fn(x100 : Int64) -> @kernel.Thm raise {
     let pp = x100
     @lib.array_get(approx_array, @lib.int64_to_int(pp))
   })

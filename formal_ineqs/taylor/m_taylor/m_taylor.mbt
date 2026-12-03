@@ -1312,31 +1312,32 @@ pub fn in_tm() -> @kernel.Term {
 
 ///|
 /// `add_to_hash`
-pub fn[TA : Compare + Hash, TB] add_to_hash(x372 : @lib.OHashtbl[TA, TB], x373 : Int64, x374 : TA, x375 : TB) -> Unit {
+pub fn[TA : Compare + Hash, TB] add_to_hash(x372 : Map[TA, TB], x373 : Int64, x374 : TA, x375 : TB) -> Unit {
   let tbl = x372
   let max_size = x373
   let key = x374
   let value = x375
-  let _ = if (Int::to_int64(@lib.hashtbl_length(tbl)) >= max_size) {
-    @lib.hashtbl_clear(tbl)
+  let _ = if (Int::to_int64(tbl.length()) >= max_size) {
+    tbl.clear()
   } else {
     ()
   }
-  @lib.hashtbl_add(tbl, key, value)
+  tbl.set(key, value)
 }
 
 ///|
 /// gen_partial_poly
 fn step_42() -> Unit {
   let max_hash = 1000L
-  let hash = @lib.hashtbl_create(@lib.int64_to_int(max_hash))
+  let hash = Map([], capacity=(if (@lib.int64_to_int(max_hash)) > 0 { @lib.int64_to_int(max_hash) } else { 0 }))
   gen_partial_poly_c.set(fn(x376 : Int64) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let i = x376
     fn(x377 : @kernel.Term) -> @kernel.Thm raise {
       let poly_tm = x377
       let key = (i, poly_tm)
       try {
-        @lib.hashtbl_find(hash, (i, poly_tm))
+        (match hash.get((i, poly_tm)) { Some(v) => v
+ None => raise @lib.NotFound })
       } catch {
         @lib.NotFound => {
           let i_tm = @nums.mk_small_numeral(i)
@@ -1408,7 +1409,6 @@ fn step_42() -> Unit {
           let _ = add_to_hash(hash, max_hash, key, th3)
           th3
         }
-        e => raise e
       }
     }
   })

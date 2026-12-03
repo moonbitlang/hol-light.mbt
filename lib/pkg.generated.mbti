@@ -141,24 +141,6 @@ pub fn[K : Compare, V : Compare] graph(Func[K, V]) -> @list.List[(K, V)]
 
 pub fn[T : Hash] hash(T) -> Int32
 
-pub fn[K : Hash, V] hashtbl_add(OHashtbl[K, V], K, V) -> Unit
-
-pub fn[K, V] hashtbl_clear(OHashtbl[K, V]) -> Unit
-
-pub fn[K, V] hashtbl_create(Int32) -> OHashtbl[K, V]
-
-pub fn[K : Eq + Hash, V] hashtbl_find(OHashtbl[K, V], K) -> V raise
-
-pub fn[K, V, A] hashtbl_fold((K, V, A) -> A raise?, OHashtbl[K, V], A) -> A raise?
-
-pub fn[K, V] hashtbl_length(OHashtbl[K, V]) -> Int32
-
-pub fn[K : Eq + Hash, V] hashtbl_mem(OHashtbl[K, V], K) -> Bool
-
-pub fn[K : Eq + Hash, V] hashtbl_remove(OHashtbl[K, V], K) -> Unit
-
-pub fn[K : Eq + Hash, V] hashtbl_replace(OHashtbl[K, V], K, V) -> Unit
-
 pub fn[A] hd(@list.List[A]) -> A raise
 
 pub fn implode(@list.List[String]) -> String
@@ -468,10 +450,6 @@ pub fn[K : Eq, V : Eq] Func::not_equal(Self[K, V], Self[K, V]) -> Bool
 pub struct InChannel {
   text : String
   mut pos : Int32
-}
-
-pub struct OHashtbl[K, V] {
-  // private fields
 }
 
 pub struct OLazy[T] {
