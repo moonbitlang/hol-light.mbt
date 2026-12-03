@@ -960,7 +960,7 @@ fn empty_rws(x58 : Unit) -> Compset raise {
 
 ///|
 /// `assoc_clause`
-fn assoc_clause(
+pub fn assoc_clause(
   x59 : Compset,
 ) -> ((String) -> Ref[(Db, Int64?)] raise) raise {
   match x59 {
@@ -1651,7 +1651,7 @@ fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
 
 ///|
 /// `reduce_cst`
-fn reduce_cst(
+pub fn reduce_cst(
   x148 : (@kernel.Thm, CstRec[Db]),
 ) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
   match x148 {
