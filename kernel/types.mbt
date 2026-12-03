@@ -184,13 +184,13 @@ pub extend Term with Eq::{equal, not_equal}
 pub extend Thm with Eq::{equal, not_equal}
 
 ///|
-pub extend HolType with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend HolType with Compare::{compare, lt, le, ge, gt}
 
 ///|
-pub extend Term with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Term with Compare::{compare, lt, le, ge, gt}
 
 ///|
-pub extend Thm with Compare::{compare, op_lt, op_le, op_ge, op_gt}
+pub extend Thm with Compare::{compare, lt, le, ge, gt}
 
 ///|
 pub extend HolType with @debug.Debug::{to_repr}

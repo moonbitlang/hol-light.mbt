@@ -257,7 +257,7 @@ pub extend DivisionByZero with Show::{output, to_string}
 pub extend DivisionByZero with @debug.Debug::{to_repr}
 
 ///|
-pub extend Num with Compare::{compare, op_lt, op_le, op_gt, op_ge}
+pub extend Num with Compare::{compare, lt, le, gt, ge}
 
 ///|
 /// `+/`
