@@ -77,7 +77,7 @@ pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for T[TA, TB] with fn ohas
 
 ///|
 /// `height`
-pub fn[TA, TB] height(x1 : T[TA, TB]) -> Int64 raise {
+fn[TA, TB] height(x1 : T[TA, TB]) -> Int64 raise {
   match x1 {
     T::Empty => 0L
     T::Node(_, _, _, _, h) => h
@@ -86,7 +86,7 @@ pub fn[TA, TB] height(x1 : T[TA, TB]) -> Int64 raise {
 
 ///|
 /// `create`
-pub fn[TA, TB] create(
+fn[TA, TB] create(
   x2 : T[TA, TB],
   x3 : TA,
   x4 : TB,
@@ -121,7 +121,7 @@ pub fn[TA, TB] singleton(x6 : TA, x7 : TB) -> T[TA, TB] raise {
 
 ///|
 /// `bal`
-pub fn[TA, TB] bal(
+fn[TA, TB] bal(
   x8 : T[TA, TB],
   x9 : TA,
   x10 : TB,
@@ -269,7 +269,7 @@ pub fn[TA, TB, TC] find(
 
 ///|
 /// `find_first_aux`
-pub fn[TA, TB] find_first_aux(
+fn[TA, TB] find_first_aux(
   x24 : TA,
   x25 : TB,
   x26 : (TA) -> Bool raise,
@@ -309,7 +309,7 @@ pub fn[TA, TB] find_first(
 
 ///|
 /// `find_first_opt_aux`
-pub fn[TA, TB] find_first_opt_aux(
+fn[TA, TB] find_first_opt_aux(
   x30 : TA,
   x31 : TB,
   x32 : (TA) -> Bool raise,
@@ -349,7 +349,7 @@ pub fn[TA, TB] find_first_opt(
 
 ///|
 /// `find_last_aux`
-pub fn[TA, TB] find_last_aux(
+fn[TA, TB] find_last_aux(
   x36 : TA,
   x37 : TB,
   x38 : (TA) -> Bool raise,
@@ -389,7 +389,7 @@ pub fn[TA, TB] find_last(
 
 ///|
 /// `find_last_opt_aux`
-pub fn[TA, TB] find_last_opt_aux(
+fn[TA, TB] find_last_opt_aux(
   x42 : TA,
   x43 : TB,
   x44 : (TA) -> Bool raise,
@@ -509,7 +509,7 @@ pub fn[TA, TB] max_binding_opt(x57 : T[TA, TB]) -> (TA, TB)? raise {
 
 ///|
 /// `remove_min_binding`
-pub fn[TA, TB] remove_min_binding(x58 : T[TA, TB]) -> T[TA, TB] raise {
+fn[TA, TB] remove_min_binding(x58 : T[TA, TB]) -> T[TA, TB] raise {
   match x58 {
     T::Empty => raise @num.InvalidArgument("Map.remove_min_elt")
     T::Node(T::Empty, _, _, r, _) => r
@@ -519,7 +519,7 @@ pub fn[TA, TB] remove_min_binding(x58 : T[TA, TB]) -> T[TA, TB] raise {
 
 ///|
 /// `merge_trees`
-pub fn[TA, TB] merge_trees(x59 : T[TA, TB], x60 : T[TA, TB]) -> T[TA, TB] raise {
+fn[TA, TB] merge_trees(x59 : T[TA, TB], x60 : T[TA, TB]) -> T[TA, TB] raise {
   let t1 = x59
   let t2 = x60
   match (t1, t2) {
@@ -714,7 +714,7 @@ pub fn[TA, TB] exists(
 
 ///|
 /// `add_min_binding`
-pub fn[TA, TB] add_min_binding(
+fn[TA, TB] add_min_binding(
   x82 : TA,
   x83 : TB,
   x84 : T[TA, TB],
@@ -729,7 +729,7 @@ pub fn[TA, TB] add_min_binding(
 
 ///|
 /// `add_max_binding`
-pub fn[TA, TB] add_max_binding(
+fn[TA, TB] add_max_binding(
   x85 : TA,
   x86 : TB,
   x87 : T[TA, TB],
@@ -744,7 +744,7 @@ pub fn[TA, TB] add_max_binding(
 
 ///|
 /// `join`
-pub fn[TA, TB] join(
+fn[TA, TB] join(
   x88 : T[TA, TB],
   x89 : TA,
   x90 : TB,
@@ -770,7 +770,7 @@ pub fn[TA, TB] join(
 
 ///|
 /// `concat`
-pub fn[TA, TB] concat(x92 : T[TA, TB], x93 : T[TA, TB]) -> T[TA, TB] raise {
+fn[TA, TB] concat(x92 : T[TA, TB], x93 : T[TA, TB]) -> T[TA, TB] raise {
   let t1 = x92
   let t2 = x93
   match (t1, t2) {
@@ -785,7 +785,7 @@ pub fn[TA, TB] concat(x92 : T[TA, TB], x93 : T[TA, TB]) -> T[TA, TB] raise {
 
 ///|
 /// `concat_or_join`
-pub fn[TA, TB] concat_or_join(
+fn[TA, TB] concat_or_join(
   x94 : T[TA, TB],
   x95 : TA,
   x96 : TB?,
@@ -1037,7 +1037,7 @@ pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Enumeration[TA, TB] wi
 
 ///|
 /// `cons_enum`
-pub fn[TA, TB] cons_enum(
+fn[TA, TB] cons_enum(
   x123 : T[TA, TB],
   x124 : Enumeration[TA, TB],
 ) -> Enumeration[TA, TB] raise {
@@ -1141,7 +1141,7 @@ pub fn[TA, TB] cardinal(x141 : T[TA, TB]) -> Int64 raise {
 
 ///|
 /// `bindings_aux`
-pub fn[TA, TB] bindings_aux(
+fn[TA, TB] bindings_aux(
   x143 : @list.List[(TA, TB)],
   x144 : T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {

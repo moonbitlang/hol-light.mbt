@@ -151,8 +151,6 @@ pub fn[A] funpow(Int32, (A) -> A raise?, A) -> A raise?
 
 pub fn gcd(Int64, Int64) -> Int64
 
-pub fn gp_factorint(@bigint.BigInt) -> String
-
 pub fn[K : OCompare, V : OCompare] graph(Func[K, V]) -> @list.List[(K, V)]
 
 pub fn[T : OHash] hash(T) -> Int32
@@ -166,8 +164,6 @@ pub fn[K, V] hashtbl_create(Int32) -> OHashtbl[K, V]
 pub fn[K : OCompare + OHash, V] hashtbl_find(OHashtbl[K, V], K) -> V raise
 
 pub fn[K : OCompare + OHash, V] hashtbl_find_all(OHashtbl[K, V], K) -> @list.List[V]
-
-pub fn[K : OCompare + OHash, V] hashtbl_find_opt(OHashtbl[K, V], K) -> V?
 
 pub fn[K, V, A] hashtbl_fold((K, V, A) -> A raise?, OHashtbl[K, V], A) -> A raise?
 
@@ -287,8 +283,6 @@ pub fn[A, B] mapfilter((A) -> B raise, @list.List[A]) -> @list.List[B] raise
 
 pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
 
-pub fn md5(Bytes) -> Bytes
-
 pub fn[A : OCompare] mem(A, @list.List[A]) -> Bool
 
 pub fn[A] mem_eq((A, A) -> Bool raise?, A, @list.List[A]) -> Bool raise?
@@ -378,10 +372,6 @@ pub fn[A, B] splitlist((A) -> (B, A) raise, A) -> (@list.List[B], A) raise
 pub fn str_first_chars(String, Int64) -> String raise
 
 pub fn str_global_replace(StrRegexp, String, String) -> String raise
-
-pub fn str_group_beginning(Int64) -> Int64 raise
-
-pub fn str_group_end(Int64) -> Int64 raise
 
 pub fn str_last_chars(String, Int64) -> String raise
 

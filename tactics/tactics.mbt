@@ -1674,7 +1674,7 @@ pub fn pp_print_goal(fmt : Formatter, g : Goal) -> Unit raise {
 }
 
 ///|
-pub fn pp_print_colored_goal(fmt : Formatter, g : Goal) -> Unit raise {
+fn pp_print_colored_goal(fmt : Formatter, g : Goal) -> Unit raise {
   print_goal_gen(true, fmt, g)
 }
 

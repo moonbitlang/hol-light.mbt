@@ -513,7 +513,7 @@ pub fn str_search_backward(
 
 ///|
 /// `Str.group_beginning n`
-pub fn str_group_beginning(n : Int64) -> Int64 raise {
+fn str_group_beginning(n : Int64) -> Int64 raise {
   let r = last_search_result.val
   if n < 0L || n * 2L >= r.length().to_int64() {
     raise @num.InvalidArgument("Str.group_beginning")
@@ -527,7 +527,7 @@ pub fn str_group_beginning(n : Int64) -> Int64 raise {
 
 ///|
 /// `Str.group_end n`
-pub fn str_group_end(n : Int64) -> Int64 raise {
+fn str_group_end(n : Int64) -> Int64 raise {
   let r = last_search_result.val
   if n < 0L || n * 2L >= r.length().to_int64() {
     raise @num.InvalidArgument("Str.group_end")

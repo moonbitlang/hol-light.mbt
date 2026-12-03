@@ -392,7 +392,7 @@ pub fn[K : OCompare + OHash, V] hashtbl_find(
 
 ///|
 /// `Hashtbl.find_opt`
-pub fn[K : OCompare + OHash, V] hashtbl_find_opt(
+fn[K : OCompare + OHash, V] hashtbl_find_opt(
   t : OHashtbl[K, V],
   k : K,
 ) -> V? {

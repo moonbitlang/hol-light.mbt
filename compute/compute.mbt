@@ -2,7 +2,7 @@
 
 ///|
 /// `with_flag`
-pub fn[TA, TB, TC] with_flag(
+fn[TA, TB, TC] with_flag(
   x1 : (Ref[TB], TB),
   x2 : (TC) -> TA raise,
   x3 : TC,
@@ -20,7 +20,7 @@ pub fn[TA, TB, TC] with_flag(
 
 ///|
 /// `RIGHT_BETA`
-pub fn right_beta(x4 : @kernel.Thm) -> @kernel.Thm raise {
+fn right_beta(x4 : @kernel.Thm) -> @kernel.Thm raise {
   let th = x4
   @kernel.trans(th, @equal.beta_conv(@equal.rhs(@kernel.concl(th)))) catch {
     _ => raise Failure("RIGHT_BETA")
@@ -29,7 +29,7 @@ pub fn right_beta(x4 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `RIGHT_ETA`
-pub fn right_eta(x5 : @kernel.Thm) -> @kernel.Thm raise {
+fn right_eta(x5 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x5
   @kernel.trans(thm, @class.eta_conv(@equal.rhs(@kernel.concl(thm)))) catch {
     _ => raise Failure("RIGHT_ETA")
@@ -38,7 +38,7 @@ pub fn right_eta(x5 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `MK_comb`
-pub fn mk_comb(
+fn mk_comb(
   x6 : @kernel.Thm,
 ) -> (
   @kernel.Thm,
@@ -62,7 +62,7 @@ pub fn mk_comb(
 
 ///|
 /// `MK_abs`
-pub fn mk_abs(
+fn mk_abs(
   x10 : @kernel.Thm,
 ) -> (@kernel.Term, @kernel.Thm, (@kernel.Thm) -> @kernel.Thm raise) raise {
   let th = x10
@@ -79,7 +79,7 @@ pub fn mk_abs(
 
 ///|
 /// `BODY_CONJUNCTS`
-pub fn body_conjuncts(x12 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
+fn body_conjuncts(x12 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   let th = x12
   if @basics.is_forall(@kernel.concl(th)) {
     body_conjuncts(@bool.spec_all(th))
@@ -94,24 +94,12 @@ pub fn body_conjuncts(x12 : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
 ///|
 /// `stack`
 #derive(Eq, Debug)
-pub(all) enum Stack[TA, TB, TC] {
+priv enum Stack[TA, TB, TC] {
   Ztop
   Zrator(TA, Stack[TA, TB, TC])
   Zrand(TB, Stack[TA, TB, TC])
   Zabs(TC, Stack[TA, TB, TC])
 }
-
-///|
-pub extend Stack with Eq::{not_equal, equal}
-
-///|
-pub extend Stack with Debug::{to_repr}
-
-///|
-pub extend Stack with @lib.OCompare::{ocompare}
-
-///|
-pub extend Stack with @lib.OHash::{ohash_visit}
 
 ///|
 fn[TA, TB, TC] ocaml_rank_Stack(x : Stack[TA, TB, TC]) -> Int {
@@ -124,7 +112,7 @@ fn[TA, TB, TC] ocaml_rank_Stack(x : Stack[TA, TB, TC]) -> Int {
 }
 
 ///|
-pub impl[TA : @lib.OCompare, TB : @lib.OCompare, TC : @lib.OCompare] @lib.OCompare for Stack[
+impl[TA : @lib.OCompare, TB : @lib.OCompare, TC : @lib.OCompare] @lib.OCompare for Stack[
   TA,
   TB,
   TC,
@@ -156,7 +144,7 @@ pub impl[TA : @lib.OCompare, TB : @lib.OCompare, TC : @lib.OCompare] @lib.OCompa
 }
 
 ///|
-pub impl[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash] @lib.OHash for Stack[
+impl[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash] @lib.OHash for Stack[
   TA,
   TB,
   TC,
@@ -183,7 +171,7 @@ pub impl[TA : @lib.OHash, TB : @lib.OHash, TC : @lib.OHash] @lib.OHash for Stack
 
 ///|
 /// `exception Dead_code`
-pub(all) suberror Dead_code {
+priv suberror Dead_code {
   Dead_code(String)
 }
 
@@ -204,7 +192,7 @@ let rhs_concl_c : @lib.Cell[(@kernel.Thm) -> @kernel.Term raise] = @lib.Cell::ne
 
 ///|
 /// `rhs_concl`
-pub fn rhs_concl(x : @kernel.Thm) -> @kernel.Term raise {
+fn rhs_concl(x : @kernel.Thm) -> @kernel.Term raise {
   rhs_concl_c.get()(x)
 }
 
@@ -223,7 +211,7 @@ let refl_thm_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell::new
 
 ///|
 /// `refl_thm`
-pub fn refl_thm(x : @kernel.Term) -> @kernel.Thm raise {
+fn refl_thm(x : @kernel.Term) -> @kernel.Thm raise {
   refl_thm_c.get()(x)
 }
 
@@ -244,7 +232,7 @@ let trans_thm_c : @lib.Cell[
 
 ///|
 /// `trans_thm`
-pub fn trans_thm(x : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+fn trans_thm(x : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
   trans_thm_c.get()(x)
 }
 
@@ -261,20 +249,20 @@ let beta_thm_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new(
 
 ///|
 /// `beta_thm`
-pub fn beta_thm(x : @kernel.Thm) -> @kernel.Thm raise {
+fn beta_thm(x : @kernel.Thm) -> @kernel.Thm raise {
   beta_thm_c.get()(x)
 }
 
 ///|
 /// `evaluate`
-pub fn[TA] evaluate(x19 : TA) -> TA raise {
+fn[TA] evaluate(x19 : TA) -> TA raise {
   let th = x19
   th
 }
 
 ///|
 /// `try_eta`
-pub fn try_eta(x20 : @kernel.Thm) -> @kernel.Thm raise {
+fn try_eta(x20 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x20
   right_eta(thm) catch {
     _ => thm
@@ -283,7 +271,7 @@ pub fn try_eta(x20 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `push_in_stk`
-pub fn[TA, TB, TC, TD] push_in_stk(
+fn[TA, TB, TC, TD] push_in_stk(
   x21 : (TD) -> TA raise,
   x22 : TD,
   x23 : (
@@ -317,7 +305,7 @@ pub fn[TA, TB, TC, TD] push_in_stk(
 
 ///|
 /// `push_skip_stk`
-pub fn[TA, TB, TC, TD] push_skip_stk(
+fn[TA, TB, TC, TD] push_skip_stk(
   x24 : (TD) -> TB raise,
   x25 : TD,
   x26 : (
@@ -365,7 +353,7 @@ pub fn[TA, TB, TC, TD] push_skip_stk(
 
 ///|
 /// `push_lam_in_stk`
-pub fn[TA, TB] push_lam_in_stk(
+fn[TA, TB] push_lam_in_stk(
   x29 : @kernel.Thm,
   x30 : Stack[TA, TB, (@kernel.Thm) -> @kernel.Thm raise],
 ) -> (@kernel.Thm, Stack[TA, TB, (@kernel.Thm) -> @kernel.Thm raise]) raise {
@@ -382,7 +370,7 @@ pub fn[TA, TB] push_lam_in_stk(
 
 ///|
 /// `FUNIFY`
-pub fn funify(x32 : @kernel.Thm) -> @kernel.Thm raise {
+fn funify(x32 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x32
   try {
     let x = @kernel.rand(@equal.lhs(@kernel.concl(thm)))
@@ -404,7 +392,7 @@ pub fn funify(x32 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `UNFUNIFY`
-pub fn unfunify(x34 : @kernel.Thm) -> @kernel.Thm raise {
+fn unfunify(x34 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x34
   try {
     let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(thm))
@@ -419,7 +407,7 @@ pub fn unfunify(x34 : @kernel.Thm) -> @kernel.Thm raise {
 
 ///|
 /// `repeat_on_conj`
-pub fn repeat_on_conj(
+fn repeat_on_conj(
   x37 : (@kernel.Thm) -> @kernel.Thm raise,
   x38 : @kernel.Thm,
 ) -> @kernel.Thm raise {
@@ -447,7 +435,7 @@ let lazyfy_thm_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::ne
 
 ///|
 /// `lazyfy_thm`
-pub fn lazyfy_thm(x : @kernel.Thm) -> @kernel.Thm raise {
+fn lazyfy_thm(x : @kernel.Thm) -> @kernel.Thm raise {
   lazyfy_thm_c.get()(x)
 }
 
@@ -464,13 +452,13 @@ let strictify_thm_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell:
 
 ///|
 /// `strictify_thm`
-pub fn strictify_thm(x : @kernel.Thm) -> @kernel.Thm raise {
+fn strictify_thm(x : @kernel.Thm) -> @kernel.Thm raise {
   strictify_thm_c.get()(x)
 }
 
 ///|
 /// `eq_intro`
-pub fn eq_intro(x42 : @kernel.Thm) -> @kernel.Thm raise {
+fn eq_intro(x42 : @kernel.Thm) -> @kernel.Thm raise {
   let thm = x42
   if @basics.is_eq(@kernel.concl(thm)) {
     thm
@@ -541,7 +529,7 @@ pub impl @lib.OHash for Pattern with fn ohash_visit(self, h) {
 
 ///|
 /// `check_arg_form`
-pub fn check_arg_form(
+fn check_arg_form(
   x43 : @kernel.Term,
 ) -> (@list.List[@kernel.Term], @kernel.Term, @list.List[Pattern]) raise {
   let trm = x43
@@ -798,7 +786,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for Dterm[TA] with fn ohash_visit(self, h) 
 
 ///|
 /// `appl`
-pub fn[TA] appl(x47 : (Dterm[TA], Dterm[TA])) -> Dterm[TA] raise {
+fn[TA] appl(x47 : (Dterm[TA], Dterm[TA])) -> Dterm[TA] raise {
   match x47 {
     (Dterm::App(a, l1), arg) => Dterm::App(a, l1.prepend(arg))
     (t, arg_1) => Dterm::App(t, @list.List([arg_1]))
@@ -807,7 +795,7 @@ pub fn[TA] appl(x47 : (Dterm[TA], Dterm[TA])) -> Dterm[TA] raise {
 
 ///|
 /// `inst_type_dterm`
-pub fn[TA] inst_type_dterm(
+fn[TA] inst_type_dterm(
   x48 : (@list.List[(@kernel.HolType, @kernel.HolType)], Dterm[TA]),
 ) -> Dterm[TA] raise {
   match x48 {
@@ -874,7 +862,7 @@ pub(all) enum Rewrite {
 
 ///|
 /// `add_in_db`
-pub fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
+fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
   match x51 {
     (n, cst, act, Db::End_db) => {
       let t53 = Db::Try(TryRec::{ hcst: cst, rws: act, tail: Db::End_db, })
@@ -917,7 +905,7 @@ pub fn add_in_db(x51 : (Int64, @kernel.Term, Action, Db)) -> Db raise {
 
 ///|
 /// `key_of`
-pub fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
+fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
   match x54 {
     Rewrite::Rw({ cst, lhs, .. }) => {
       let (name, _) = @kernel.dest_const(cst)
@@ -928,7 +916,7 @@ pub fn key_of(x54 : Rewrite) -> (String, Int64, @kernel.Term) raise {
 
 ///|
 /// `is_skip`
-pub fn[TA, TB] is_skip(x55 : (TA, Fterm[TB])) -> Bool raise {
+fn[TA, TB] is_skip(x55 : (TA, Fterm[TB])) -> Bool raise {
   match x55 {
     (_, Fterm::Const({ args, skip: Some(n), .. })) =>
       n <= Int::to_int64(@lib.length(args))
@@ -938,7 +926,7 @@ pub fn[TA, TB] is_skip(x55 : (TA, Fterm[TB])) -> Bool raise {
 
 ///|
 /// `partition_skip`
-pub fn[TA] partition_skip(
+fn[TA] partition_skip(
   x56 : Int64?,
   x57 : @list.List[TA],
 ) -> (@list.List[TA], @list.List[TA]) raise {
@@ -965,14 +953,14 @@ pub(all) enum Compset {
 
 ///|
 /// `empty_rws`
-pub fn empty_rws(x58 : Unit) -> Compset raise {
+fn empty_rws(x58 : Unit) -> Compset raise {
   let _ = x58
   Compset::Rws(@lib.hashtbl_create(100))
 }
 
 ///|
 /// `assoc_clause`
-pub fn assoc_clause(
+fn assoc_clause(
   x59 : Compset,
 ) -> ((String) -> Ref[(Db, Int64?)] raise) raise {
   match x59 {
@@ -993,7 +981,7 @@ pub fn assoc_clause(
 
 ///|
 /// `add_in_db_upd`
-pub fn add_in_db_upd(
+fn add_in_db_upd(
   x61 : Compset,
   x62 : (String, Int64, @kernel.Term),
   x63 : Action,
@@ -1011,7 +999,7 @@ pub fn add_in_db_upd(
 
 ///|
 /// `set_skip_name`
-pub fn set_skip_name(
+fn set_skip_name(
   x64 : Compset,
 ) -> ((String) -> ((Int64?) -> Unit raise) raise) raise {
   match x64 {
@@ -1033,7 +1021,7 @@ pub fn set_skip_name(
 
 ///|
 /// `scrub_const`
-pub fn scrub_const(x67 : Compset) -> ((@kernel.Term) -> Unit raise) raise {
+fn scrub_const(x67 : Compset) -> ((@kernel.Term) -> Unit raise) raise {
   match x67 {
     Compset::Rws(htbl) =>
       fn(x68 : @kernel.Term) -> Unit raise {
@@ -1046,7 +1034,7 @@ pub fn scrub_const(x67 : Compset) -> ((@kernel.Term) -> Unit raise) raise {
 
 ///|
 /// `from_term`
-pub fn from_term(
+fn from_term(
   x69 : Compset,
   x70 : @list.List[@kernel.Term],
   x71 : @kernel.Term,
@@ -1134,7 +1122,7 @@ fn up_l(
 
 ///|
 /// `mk_rewrite`
-pub fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
+fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
   let rws = x76
   let eq_thm = x77
   let (lhs, rhs) = @kernel.dest_eq(@kernel.concl(eq_thm))
@@ -1152,7 +1140,7 @@ pub fn mk_rewrite(x76 : Compset, x77 : @kernel.Thm) -> Rewrite raise {
 
 ///|
 /// `unsuitable`
-pub fn unsuitable(x78 : @kernel.Thm) -> Bool raise {
+fn unsuitable(x78 : @kernel.Thm) -> Bool raise {
   let th = x78
   let (l, r) = @kernel.dest_eq(@kernel.concl(th))
   @lib.can((x79 : @kernel.Term) => @drule.term_match(@list.List([]), l, x79), r)
@@ -1160,7 +1148,7 @@ pub fn unsuitable(x78 : @kernel.Thm) -> Bool raise {
 
 ///|
 /// `enter_thm`
-pub fn enter_thm(x80 : Compset, x81 : @kernel.Thm) -> Unit raise {
+fn enter_thm(x80 : Compset, x81 : @kernel.Thm) -> Unit raise {
   let rws = x80
   let thm0 = x81
   let thm = eq_intro(thm0)
@@ -1190,7 +1178,7 @@ pub fn add_thms(x83 : @list.List[@kernel.Thm], x84 : Compset) -> Unit raise {
 
 ///|
 /// `add_extern`
-pub fn add_extern(
+fn add_extern(
   x88 : (@kernel.Term, Int64, (@kernel.Term) -> (@kernel.Thm, Fterm[Db]) raise),
   x89 : Compset,
 ) -> Unit raise {
@@ -1202,7 +1190,7 @@ pub fn add_extern(
 
 ///|
 /// `new_rws`
-pub fn new_rws(x90 : Unit) -> Compset raise {
+fn new_rws(x90 : Unit) -> Compset raise {
   let _ = x90
   let rws = empty_rws(())
   add_thms(@list.List([@theorems.refl_clause()]), rws)
@@ -1211,7 +1199,7 @@ pub fn new_rws(x90 : Unit) -> Compset raise {
 
 ///|
 /// `from_list`
-pub fn from_list(x91 : @list.List[@kernel.Thm]) -> Compset raise {
+fn from_list(x91 : @list.List[@kernel.Thm]) -> Compset raise {
   let lthm = x91
   let rws = new_rws(())
   add_thms(lthm, rws)
@@ -1220,7 +1208,7 @@ pub fn from_list(x91 : @list.List[@kernel.Thm]) -> Compset raise {
 
 ///|
 /// `scrub_thms`
-pub fn scrub_thms(x92 : @list.List[@kernel.Thm], x93 : Compset) -> Unit raise {
+fn scrub_thms(x92 : @list.List[@kernel.Thm], x93 : Compset) -> Unit raise {
   let lthm = x92
   let rws = x93
   let tmlist = @lib.map(
@@ -1338,7 +1326,7 @@ pub(all) enum Transform {
 
 ///|
 /// `deplist`
-pub fn deplist(
+fn deplist(
   x112 : Compset,
 ) -> @list.List[(String, @list.List[Transform])] raise {
   match x112 {
@@ -1406,13 +1394,13 @@ pub fn deplist(
 
 ///|
 /// `exception No_match`
-pub(all) suberror No_match {
+priv suberror No_match {
   No_match
 }
 
 ///|
 /// `match_const`
-pub fn[TA] match_const(
+fn[TA] match_const(
   x121 : (TA, @list.List[(@kernel.HolType, @kernel.HolType)]),
   x122 : @kernel.Term,
   x123 : @kernel.Term,
@@ -1433,7 +1421,7 @@ pub fn[TA] match_const(
 
 ///|
 /// `match_var`
-pub fn[TA, TB] match_var(
+fn[TA, TB] match_var(
   x124 : (FixedArray[(@kernel.Term, TA)?], TB),
   x125 : Int64,
   x126 : (@kernel.Term, TA),
@@ -1455,7 +1443,7 @@ pub fn[TA, TB] match_var(
 
 ///|
 /// `match_list`
-pub fn[TA] match_list(
+fn[TA] match_list(
   x127 : (
     FixedArray[(@kernel.Term, Fterm[TA])?],
     @list.List[(@kernel.HolType, @kernel.HolType)],
@@ -1479,7 +1467,7 @@ pub fn[TA] match_list(
 
 ///|
 /// `match_solve`
-pub fn[TA] match_solve(
+fn[TA] match_solve(
   x130 : (
     FixedArray[(@kernel.Term, Fterm[TA])?],
     @list.List[(@kernel.HolType, @kernel.HolType)],
@@ -1509,7 +1497,7 @@ pub fn[TA] match_solve(
 
 ///|
 /// `rule_inst`
-pub(all) struct RuleInst[TA] {
+priv struct RuleInst[TA] {
   rule : Rewrite
   inst : (
     FixedArray[(@kernel.Term, Fterm[TA])?],
@@ -1519,7 +1507,7 @@ pub(all) struct RuleInst[TA] {
 
 ///|
 /// `try_rwn`
-pub fn[TA] try_rwn(
+fn[TA] try_rwn(
   x134 : @list.List[(@kernel.HolType, @kernel.HolType)],
   x135 : @list.List[(@kernel.Term, Fterm[TA])],
 ) -> ((@list.List[Rewrite]) -> RuleInst[TA] raise) raise {
@@ -1542,7 +1530,7 @@ pub fn[TA] try_rwn(
 
 ///|
 /// `comb_ct`
-pub fn comb_ct(
+fn comb_ct(
   x138 : CstRec[Db],
   x139 : (@kernel.Term, Fterm[Db]),
 ) -> Fterm[Db] raise {
@@ -1565,7 +1553,7 @@ pub fn comb_ct(
 
 ///|
 /// `mk_clos`
-pub fn[TA] mk_clos(
+fn[TA] mk_clos(
   x140 : @list.List[Fterm[TA]],
   x141 : Dterm[TA],
 ) -> Fterm[TA] raise {
@@ -1581,7 +1569,7 @@ pub fn[TA] mk_clos(
 
 ///|
 /// `inst_one_var`
-pub fn[TA] inst_one_var(
+fn[TA] inst_one_var(
   x142 : (@kernel.Thm, @list.List[TA]),
   x143 : (@kernel.Term, TA)?,
 ) -> (@kernel.Thm, @list.List[TA]) raise {
@@ -1594,7 +1582,7 @@ pub fn[TA] inst_one_var(
 
 ///|
 /// `inst_rw`
-pub fn inst_rw(
+fn inst_rw(
   x144 : @kernel.Thm,
   x145 : Bool,
   x146 : RuleInst[Db],
@@ -1640,7 +1628,7 @@ let monitoring_c : @lib.Cell[Ref[((@kernel.Term) -> Bool raise)?]] = @lib.Cell::
 
 ///|
 /// `monitoring`
-pub fn monitoring() -> Ref[((@kernel.Term) -> Bool raise)?] {
+fn monitoring() -> Ref[((@kernel.Term) -> Bool raise)?] {
   monitoring_c.get()
 }
 
@@ -1657,13 +1645,13 @@ let stoppers_c : @lib.Cell[Ref[((@kernel.Term) -> Bool raise)?]] = @lib.Cell::ne
 
 ///|
 /// `stoppers`
-pub fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
+fn stoppers() -> Ref[((@kernel.Term) -> Bool raise)?] {
   stoppers_c.get()
 }
 
 ///|
 /// `reduce_cst`
-pub fn reduce_cst(
+fn reduce_cst(
   x148 : (@kernel.Thm, CstRec[Db]),
 ) -> (Bool, (@kernel.Thm, Fterm[Db])) raise {
   match x148 {
@@ -1757,7 +1745,7 @@ let new_compset_c : @lib.Cell[(@list.List[@kernel.Thm]) -> Compset raise] = @lib
 
 ///|
 /// `new_compset`
-pub fn new_compset(x : @list.List[@kernel.Thm]) -> Compset raise {
+fn new_compset(x : @list.List[@kernel.Thm]) -> Compset raise {
   new_compset_c.get()(x)
 }
 
@@ -1782,7 +1770,7 @@ pub fn listitems(
 
 ///|
 /// `cbv_stack`
-pub type CbvStack = Stack[
+type CbvStack = Stack[
   (
     (@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise,
     (@kernel.Thm, Fterm[Db]),
@@ -1797,7 +1785,7 @@ pub type CbvStack = Stack[
 
 ///|
 /// `stack_out`
-pub fn[TA, TB, TC, TD, TE, TF] stack_out(
+fn[TA, TB, TC, TD, TE, TF] stack_out(
   x149 : (
     TA,
     Stack[
@@ -1819,7 +1807,7 @@ pub fn[TA, TB, TC, TD, TE, TF] stack_out(
 
 ///|
 /// `initial_state`
-pub fn initial_state(
+fn initial_state(
   x150 : Compset,
   x151 : @kernel.Term,
 ) -> ((@kernel.Thm, Fterm[Db]), CbvStack) raise {
@@ -1831,7 +1819,7 @@ pub fn initial_state(
 
 ///|
 /// `cbv_wk`
-pub fn[TA] cbv_wk(
+fn[TA] cbv_wk(
   x153 : (
     (@kernel.Thm, Fterm[Db]),
     Stack[
@@ -1925,7 +1913,7 @@ pub fn[TA] cbv_wk(
 
 ///|
 /// `cbv_up`
-pub fn[TA] cbv_up(
+fn[TA] cbv_up(
   x159 : (
     (@kernel.Thm, Fterm[Db]),
     Stack[
@@ -1982,7 +1970,7 @@ pub fn[TA] cbv_up(
 
 ///|
 /// `strong`
-pub fn strong(
+fn strong(
   x161 : (
     (@kernel.Thm, Fterm[Db]),
     Stack[
@@ -2071,7 +2059,7 @@ pub fn strong(
 
 ///|
 /// `strong_up`
-pub fn strong_up(
+fn strong_up(
   x168 : (
     @kernel.Thm,
     Stack[
@@ -2221,7 +2209,7 @@ pub fn weak_cbv_conv(
 
 ///|
 /// `extern_of_conv`
-pub fn[TA] extern_of_conv(
+fn[TA] extern_of_conv(
   x182 : Compset,
   x183 : (TA) -> @kernel.Thm raise,
   x184 : TA,
@@ -2296,7 +2284,7 @@ let bool_redns_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new(
 
 ///|
 /// `bool_redns`
-pub fn bool_redns() -> @list.List[@kernel.Thm] {
+fn bool_redns() -> @list.List[@kernel.Thm] {
   bool_redns_c.get()
 }
 
@@ -2357,7 +2345,7 @@ let the_compset_c : @lib.Cell[Compset] = @lib.Cell::new("the_compset")
 
 ///|
 /// `the_compset`
-pub fn the_compset() -> Compset {
+fn the_compset() -> Compset {
   the_compset_c.get()
 }
 
@@ -2502,7 +2490,7 @@ pub fn eval_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `same_const`
-pub fn same_const(x209 : @kernel.Term, x210 : @kernel.Term) -> Bool raise {
+fn same_const(x209 : @kernel.Term, x210 : @kernel.Term) -> Bool raise {
   let c1 = x209
   let c2 = x210
   let t211 = @kernel.dest_const(c2).0
@@ -2511,7 +2499,7 @@ pub fn same_const(x209 : @kernel.Term, x210 : @kernel.Term) -> Bool raise {
 
 ///|
 /// `OR`
-pub fn or(
+fn or(
   x212 : @list.List[@kernel.Term],
 ) -> ((@kernel.Term) -> Bool raise) raise {
   match x212 {

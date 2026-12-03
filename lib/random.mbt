@@ -128,7 +128,7 @@ let md5_table : FixedArray[UInt32] = [
 
 ///|
 /// The 16-byte MD5 digest of `data`.
-pub fn md5(data : Bytes) -> Bytes {
+fn md5(data : Bytes) -> Bytes {
   let len = data.length()
   // message, 0x80, zero padding to 56 mod 64, then the bit length (LE)
   let total = (len + 8) / 64 * 64 + 64

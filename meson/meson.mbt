@@ -11,7 +11,7 @@ let meson_depth_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_depth")
 
 ///|
 /// `meson_depth`
-pub fn meson_depth() -> Ref[Bool] {
+fn meson_depth() -> Ref[Bool] {
   meson_depth_c.get()
 }
 
@@ -26,7 +26,7 @@ let meson_prefine_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_prefine")
 
 ///|
 /// `meson_prefine`
-pub fn meson_prefine() -> Ref[Bool] {
+fn meson_prefine() -> Ref[Bool] {
   meson_prefine_c.get()
 }
 
@@ -41,7 +41,7 @@ let meson_dcutin_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("meson_dcutin")
 
 ///|
 /// `meson_dcutin`
-pub fn meson_dcutin() -> Ref[Int64] {
+fn meson_dcutin() -> Ref[Int64] {
   meson_dcutin_c.get()
 }
 
@@ -56,7 +56,7 @@ let meson_skew_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("meson_skew")
 
 ///|
 /// `meson_skew`
-pub fn meson_skew() -> Ref[Int64] {
+fn meson_skew() -> Ref[Int64] {
   meson_skew_c.get()
 }
 
@@ -71,7 +71,7 @@ let meson_brand_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_brand")
 
 ///|
 /// `meson_brand`
-pub fn meson_brand() -> Ref[Bool] {
+fn meson_brand() -> Ref[Bool] {
   meson_brand_c.get()
 }
 
@@ -88,7 +88,7 @@ let meson_split_limit_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new(
 
 ///|
 /// `meson_split_limit`
-pub fn meson_split_limit() -> Ref[Int64] {
+fn meson_split_limit() -> Ref[Int64] {
   meson_split_limit_c.get()
 }
 
@@ -103,13 +103,13 @@ let meson_chatty_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("meson_chatty")
 
 ///|
 /// `meson_chatty`
-pub fn meson_chatty() -> Ref[Bool] {
+fn meson_chatty() -> Ref[Bool] {
   meson_chatty_c.get()
 }
 
 ///|
 /// `exception Cut`
-pub(all) suberror Cut {
+priv suberror Cut {
   Cut
 }
 
@@ -264,7 +264,7 @@ pub impl @lib.OHash for FolForm with fn ohash_visit(self, h) {
 ///|
 /// `fol_goal`
 #derive(Eq, Debug)
-pub(all) enum FolGoal {
+priv enum FolGoal {
   Subgoal(
     FolAtom,
     @list.List[FolGoal],
@@ -275,19 +275,7 @@ pub(all) enum FolGoal {
 }
 
 ///|
-pub extend FolGoal with Eq::{not_equal, equal}
-
-///|
-pub extend FolGoal with Debug::{to_repr}
-
-///|
-pub extend FolGoal with @lib.OCompare::{ocompare}
-
-///|
-pub extend FolGoal with @lib.OHash::{ohash_visit}
-
-///|
-pub impl @lib.OCompare for FolGoal with fn ocompare(self, other) {
+impl @lib.OCompare for FolGoal with fn ocompare(self, other) {
   match (self, other) {
     (Subgoal(a0, a1, a2, a3, a4), Subgoal(b0, b1, b2, b3, b4)) => {
       let c = @lib.compare(a0, b0)
@@ -312,7 +300,7 @@ pub impl @lib.OCompare for FolGoal with fn ocompare(self, other) {
 }
 
 ///|
-pub impl @lib.OHash for FolGoal with fn ohash_visit(self, h) {
+impl @lib.OHash for FolGoal with fn ohash_visit(self, h) {
   match self {
     Subgoal(a0, a1, a2, a3, a4) => {
       h.block(0, 5)
@@ -336,7 +324,7 @@ let offinc_c : @lib.Cell[Int64] = @lib.Cell::new("offinc")
 
 ///|
 /// `offinc`
-pub fn offinc() -> Int64 {
+fn offinc() -> Int64 {
   offinc_c.get()
 }
 
@@ -364,7 +352,7 @@ pub fn[TA] mk_negated(x1 : Int64, x2 : TA) -> (Int64, TA) raise {
 
 ///|
 /// `qpartition`
-pub fn[TA] qpartition(
+fn[TA] qpartition(
   x3 : (TA) -> Bool raise,
   x4 : @list.List[TA],
 ) -> ((@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise) raise {
@@ -433,7 +421,7 @@ let hol_of_var_c : @lib.Cell[(Int64) -> @kernel.Term raise] = @lib.Cell::new(
 
 ///|
 /// `hol_of_var`
-pub fn hol_of_var(x : Int64) -> @kernel.Term raise {
+fn hol_of_var(x : Int64) -> @kernel.Term raise {
   hol_of_var_c.get()(x)
 }
 
@@ -607,7 +595,7 @@ fn step_11() -> Unit raise {
 
 ///|
 /// `fol_of_term`
-pub fn fol_of_term(
+fn fol_of_term(
   x16 : @list.List[@kernel.Term],
   x17 : @list.List[@kernel.Term],
   x18 : @kernel.Term,
@@ -633,7 +621,7 @@ pub fn fol_of_term(
 
 ///|
 /// `fol_of_atom`
-pub fn fol_of_atom(
+fn fol_of_atom(
   x20 : @list.List[@kernel.Term],
   x21 : @list.List[@kernel.Term],
   x22 : @kernel.Term,
@@ -652,7 +640,7 @@ pub fn fol_of_atom(
 
 ///|
 /// `fol_of_literal`
-pub fn fol_of_literal(
+fn fol_of_literal(
   x24 : @list.List[@kernel.Term],
   x25 : @list.List[@kernel.Term],
   x26 : @kernel.Term,
@@ -715,7 +703,7 @@ pub fn fol_of_form(
 
 ///|
 /// `hol_of_term`
-pub fn hol_of_term(x30 : FolTerm) -> @kernel.Term raise {
+fn hol_of_term(x30 : FolTerm) -> @kernel.Term raise {
   let tm = x30
   match tm {
     FolTerm::Fvar(v) => hol_of_var(v)
@@ -728,7 +716,7 @@ pub fn hol_of_term(x30 : FolTerm) -> @kernel.Term raise {
 
 ///|
 /// `hol_of_atom`
-pub fn hol_of_atom(
+fn hol_of_atom(
   x32 : Int64,
   x33 : @list.List[FolTerm],
 ) -> @kernel.Term raise {
@@ -739,7 +727,7 @@ pub fn hol_of_atom(
 
 ///|
 /// `hol_of_literal`
-pub fn hol_of_literal(
+fn hol_of_literal(
   x35 : Int64,
   x36 : @list.List[FolTerm],
 ) -> @kernel.Term raise {
@@ -765,7 +753,7 @@ pub fn fol_free_in(x37 : Int64, x38 : FolTerm) -> Bool raise {
 
 ///|
 /// `fol_subst`
-pub fn fol_subst(
+fn fol_subst(
   x40 : @list.List[(FolTerm, Int64)],
   x41 : FolTerm,
 ) -> FolTerm raise {
@@ -786,7 +774,7 @@ pub fn fol_subst(
 
 ///|
 /// `fol_inst`
-pub fn fol_inst(
+fn fol_inst(
   x43 : @list.List[(FolTerm, Int64)],
   x44 : (Int64, @list.List[FolTerm]),
 ) -> (Int64, @list.List[FolTerm]) raise {
@@ -802,7 +790,7 @@ pub fn fol_inst(
 
 ///|
 /// `fol_subst_bump`
-pub fn fol_subst_bump(
+fn fol_subst_bump(
   x46 : Int64,
   x47 : @list.List[(FolTerm, Int64)],
   x48 : FolTerm,
@@ -834,7 +822,7 @@ pub fn fol_subst_bump(
 
 ///|
 /// `fol_inst_bump`
-pub fn fol_inst_bump(
+fn fol_inst_bump(
   x50 : Int64,
   x51 : @list.List[(FolTerm, Int64)],
   x52 : (Int64, @list.List[FolTerm]),
@@ -855,7 +843,7 @@ pub fn fol_inst_bump(
 
 ///|
 /// `istriv`
-pub fn istriv(
+fn istriv(
   x54 : @list.List[(FolTerm, Int64)],
   x55 : Int64,
   x56 : FolTerm,
@@ -881,7 +869,7 @@ pub fn istriv(
 
 ///|
 /// `fol_unify`
-pub fn fol_unify(
+fn fol_unify(
   x58 : Int64,
   x59 : FolTerm,
   x60 : FolTerm,
@@ -940,7 +928,7 @@ pub fn fol_unify(
 
 ///|
 /// `fol_eq`
-pub fn fol_eq(
+fn fol_eq(
   x65 : @list.List[(FolTerm, Int64)],
   x66 : FolTerm,
   x67 : FolTerm,
@@ -986,7 +974,7 @@ pub fn fol_eq(
 
 ///|
 /// `fol_atom_eq`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] fol_atom_eq(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] fol_atom_eq(
   x70 : @list.List[(FolTerm, Int64)],
   x71 : (TA, @list.List[FolTerm]),
   x72 : (TA, @list.List[FolTerm]),
@@ -1036,7 +1024,7 @@ pub fn[
 
 ///|
 /// `checkan`
-pub fn[TA, TB] checkan(
+fn[TA, TB] checkan(
   x79 : @list.List[(FolTerm, Int64)],
   x80 : (Int64, @list.List[FolTerm]),
   x81 : @list.List[
@@ -1069,7 +1057,7 @@ pub fn[TA, TB] checkan(
 
 ///|
 /// `insertan`
-pub fn[TA] insertan(
+fn[TA] insertan(
   x83 : @list.List[(FolTerm, Int64)],
   x84 : (Int64, @list.List[FolTerm]),
   x85 : @list.List[
@@ -1133,7 +1121,7 @@ pub fn[TA] insertan(
 
 ///|
 /// `fol_subst_partial`
-pub fn fol_subst_partial(
+fn fol_subst_partial(
   x88 : @list.List[(FolTerm, Int64)],
   x89 : FolTerm,
 ) -> FolTerm raise {
@@ -1158,7 +1146,7 @@ pub fn fol_subst_partial(
 
 ///|
 /// `separate_insts`
-pub fn separate_insts(
+fn separate_insts(
   x91 : Int64,
   x92 : @list.List[(FolTerm, Int64)],
   x93 : @list.List[(FolTerm, Int64)],
@@ -1207,7 +1195,7 @@ pub fn separate_insts(
 
 ///|
 /// `meson_single_expand`
-pub fn[TA, TB, TC, TD, TE] meson_single_expand(
+fn[TA, TB, TC, TD, TE] meson_single_expand(
   x99 : Int64,
   x100 : (
     (@list.List[(Int64, @list.List[FolTerm])], (TC, @list.List[FolTerm])),
@@ -1266,7 +1254,7 @@ pub fn[TA, TB, TC, TD, TE] meson_single_expand(
 
 ///|
 /// `meson_expand_cont`
-pub fn[TA, TB, TC, TD, TE, TF] meson_expand_cont(
+fn[TA, TB, TC, TD, TE, TF] meson_expand_cont(
   x107 : Int64,
   x108 : @list.List[
     ((@list.List[(Int64, @list.List[FolTerm])], (TB, @list.List[FolTerm])), TC),
@@ -1313,7 +1301,7 @@ pub fn[TA, TB, TC, TD, TE, TF] meson_expand_cont(
 
 ///|
 /// `meson_expand`
-pub fn[TA, TB] meson_expand(
+fn[TA, TB] meson_expand(
   x113 : @list.List[
     (
       Int64,
@@ -1414,7 +1402,7 @@ pub fn[TA, TB] meson_expand(
 
 ///|
 /// `expand_goal`
-pub fn[TA, TB] expand_goal(
+fn[TA, TB] expand_goal(
   x117 : @list.List[
     (
       Int64,
@@ -1843,7 +1831,7 @@ fn[TB, TC] expand_goals_l(
 
 ///|
 /// `solve_goal`
-pub fn[TA] solve_goal(
+fn[TA] solve_goal(
   x143 : @list.List[
     (
       Int64,
@@ -2286,7 +2274,7 @@ let fol_of_hol_clauses_c : @lib.Cell[
 
 ///|
 /// `fol_of_hol_clauses`
-pub fn fol_of_hol_clauses(
+fn fol_of_hol_clauses(
   x : @list.List[@kernel.Thm],
 ) -> @list.List[
   (
@@ -2433,7 +2421,7 @@ let optimize_rules_c : @lib.Cell[
 
 ///|
 /// `optimize_rules`
-pub fn optimize_rules(
+fn optimize_rules(
   x : @list.List[
     (
       Int64,
@@ -2692,7 +2680,7 @@ let meson_to_hol_c : @lib.Cell[
 
 ///|
 /// `meson_to_hol`
-pub fn meson_to_hol(
+fn meson_to_hol(
   x : @list.List[(FolTerm, Int64)],
 ) -> ((FolGoal) -> @kernel.Thm raise) raise {
   meson_to_hol_c.get()(x)
@@ -3368,7 +3356,7 @@ let perform_brand_modification_c : @lib.Cell[
 
 ///|
 /// `perform_brand_modification`
-pub fn perform_brand_modification(
+fn perform_brand_modification(
   x : @list.List[@kernel.Thm],
 ) -> @list.List[@kernel.Thm] raise {
   perform_brand_modification_c.get()(x)
@@ -3775,7 +3763,7 @@ fn[TB] setify_p_l(
 
 ///|
 /// `SIMPLE_MESON_REFUTE`
-pub fn simple_meson_refute(
+fn simple_meson_refute(
   x396 : Int64,
   x397 : Int64,
   x398 : Int64,
@@ -3856,7 +3844,7 @@ pub fn conjuncts_then_p(
 
 ///|
 /// `PURE_MESON_TAC`
-pub fn pure_meson_tac(
+fn pure_meson_tac(
   x405 : Int64,
   x406 : Int64,
   x407 : Int64,

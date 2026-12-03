@@ -10,15 +10,7 @@ import {
 // Values
 pub fn[TA, TB] add((TA) -> ((TA) -> Int64 raise) raise, TA, TB, T[TA, TB]) -> T[TA, TB] raise
 
-pub fn[TA, TB] add_max_binding(TA, TB, T[TA, TB]) -> T[TA, TB] raise
-
-pub fn[TA, TB] add_min_binding(TA, TB, T[TA, TB]) -> T[TA, TB] raise
-
-pub fn[TA, TB] bal(T[TA, TB], TA, TB, T[TA, TB]) -> T[TA, TB] raise
-
 pub fn[TA, TB] bindings(T[TA, TB]) -> @list.List[(TA, TB)] raise
-
-pub fn[TA, TB] bindings_aux(@list.List[(TA, TB)], T[TA, TB]) -> @list.List[(TA, TB)] raise
 
 pub fn[TA, TB] cardinal(T[TA, TB]) -> Int64 raise
 
@@ -27,14 +19,6 @@ pub fn[TA, TB] choose(T[TA, TB]) -> (TA, TB) raise
 pub fn[TA, TB] choose_opt(T[TA, TB]) -> (TA, TB)? raise
 
 pub fn[TA, TB, TC, TD] compare((TB) -> ((TA) -> Int64 raise) raise, (TD) -> ((TC) -> Int64 raise) raise, T[TB, TD], T[TA, TC]) -> Int64 raise
-
-pub fn[TA, TB] concat(T[TA, TB], T[TA, TB]) -> T[TA, TB] raise
-
-pub fn[TA, TB] concat_or_join(T[TA, TB], TA, TB?, T[TA, TB]) -> T[TA, TB] raise
-
-pub fn[TA, TB] cons_enum(T[TA, TB], Enumeration[TA, TB]) -> Enumeration[TA, TB] raise
-
-pub fn[TA, TB] create(T[TA, TB], TA, TB, T[TA, TB]) -> T[TA, TB] raise
 
 pub fn[TA, TB] empty() -> T[TA, TB]
 
@@ -50,19 +34,11 @@ pub fn[TA, TB, TC] find((TC) -> ((TB) -> Int64 raise) raise, TC, T[TB, TA]) -> T
 
 pub fn[TA, TB] find_first((TA) -> Bool raise, T[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] find_first_aux(TA, TB, (TA) -> Bool raise, T[TA, TB]) -> (TA, TB) raise
-
 pub fn[TA, TB] find_first_opt((TA) -> Bool raise, T[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA, TB] find_first_opt_aux(TA, TB, (TA) -> Bool raise, T[TA, TB]) -> (TA, TB)? raise
 
 pub fn[TA, TB] find_last((TA) -> Bool raise, T[TA, TB]) -> (TA, TB) raise
 
-pub fn[TA, TB] find_last_aux(TA, TB, (TA) -> Bool raise, T[TA, TB]) -> (TA, TB) raise
-
 pub fn[TA, TB] find_last_opt((TA) -> Bool raise, T[TA, TB]) -> (TA, TB)? raise
-
-pub fn[TA, TB] find_last_opt_aux(TA, TB, (TA) -> Bool raise, T[TA, TB]) -> (TA, TB)? raise
 
 pub fn[TA, TB, TC] find_opt((TC) -> ((TB) -> Int64 raise) raise, TC, T[TB, TA]) -> TA? raise
 
@@ -70,13 +46,9 @@ pub fn[TA, TB, TC] fold((TC) -> ((TB) -> ((TA) -> TA raise) raise) raise, T[TC, 
 
 pub fn[TA, TB] for_all((TB) -> ((TA) -> Bool raise) raise, T[TB, TA]) -> Bool raise
 
-pub fn[TA, TB] height(T[TA, TB]) -> Int64 raise
-
 pub fn[TA, TB] is_empty(T[TA, TB]) -> Bool raise
 
 pub fn[TA, TB, TC] iter((TC) -> ((TB) -> TA raise) raise, T[TC, TB]) -> Unit raise
-
-pub fn[TA, TB] join(T[TA, TB], TA, TB, T[TA, TB]) -> T[TA, TB] raise
 
 pub fn[TA, TB, TC] map((TC) -> TB raise, T[TA, TC]) -> T[TA, TB] raise
 
@@ -90,8 +62,6 @@ pub fn[TA, TB, TC] mem((TB) -> ((TA) -> Int64 raise) raise, TB, T[TA, TC]) -> Bo
 
 pub fn[TA, TB, TC, TD] merge((TA) -> ((TA) -> Int64 raise) raise, (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise, T[TA, TD], T[TA, TC]) -> T[TA, TB] raise
 
-pub fn[TA, TB] merge_trees(T[TA, TB], T[TA, TB]) -> T[TA, TB] raise
-
 pub fn[TA, TB] min_binding(T[TA, TB]) -> (TA, TB) raise
 
 pub fn[TA, TB] min_binding_opt(T[TA, TB]) -> (TA, TB)? raise
@@ -99,8 +69,6 @@ pub fn[TA, TB] min_binding_opt(T[TA, TB]) -> (TA, TB)? raise
 pub fn[TA, TB] partition((TA) -> ((TB) -> Bool raise) raise, T[TA, TB]) -> (T[TA, TB], T[TA, TB]) raise
 
 pub fn[TA, TB, TC] remove((TC) -> ((TA) -> Int64 raise) raise, TC, T[TA, TB]) -> T[TA, TB] raise
-
-pub fn[TA, TB] remove_min_binding(T[TA, TB]) -> T[TA, TB] raise
 
 pub fn[TA, TB] singleton(TA, TB) -> T[TA, TB] raise
 

@@ -128,7 +128,7 @@ pub fn parse_as_prefix(n : String) -> Unit {
 }
 
 ///|
-pub fn is_prefix(n : String) -> Bool {
+fn is_prefix(n : String) -> Bool {
   @lib.mem(n, prefix_list.val)
 }
 
@@ -199,31 +199,31 @@ pub let the_overload_skeletons : Ref[List[(String, HolType)]] = Ref::{
 
 ///|
 /// Whether interface/overloading is reversed on printing.
-pub let reverse_interface_mapping : Ref[Bool] = Ref::{ val: true, }
+let reverse_interface_mapping : Ref[Bool] = Ref::{ val: true, }
 
 ///|
 /// Binary operators that print without surrounding spaces.
-pub let unspaced_binops : Ref[List[String]] = Ref::{
+let unspaced_binops : Ref[List[String]] = Ref::{
   val: @list.List([",", "..", "$"]),
 }
 
 ///|
 /// Binary operators to print at the start of a line when breaking.
-pub let prebroken_binops : Ref[List[String]] = Ref::{
+let prebroken_binops : Ref[List[String]] = Ref::{
   val: @list.singleton("==>"),
 }
 
 ///|
 /// Force explicit indication of bound variables in set abstractions.
-pub let print_unambiguous_comprehensions : Ref[Bool] = Ref::{ val: false, }
+let print_unambiguous_comprehensions : Ref[Bool] = Ref::{ val: false, }
 
 ///|
 /// Print the universal set `UNIV:A->bool` as `(:A)`.
-pub let typify_universal_set : Ref[Bool] = Ref::{ val: true, }
+let typify_universal_set : Ref[Bool] = Ref::{ val: true, }
 
 ///|
 /// Whether hypotheses of theorems are printed.
-pub let print_all_thm : Ref[Bool] = Ref::{ val: true, }
+let print_all_thm : Ref[Bool] = Ref::{ val: true, }
 
 ///|
 /// 0: never print types of subterms; 1 (default): only types containing
@@ -244,31 +244,31 @@ pub fn name_of(tm : Term) -> String {
 // ---------------------------------------------------------------------------
 
 ///|
-pub let printer_color_const : Ref[String?] = Ref::{ val: Some("32"), }
+let printer_color_const : Ref[String?] = Ref::{ val: Some("32"), }
 
 ///|
-pub let printer_color_resword : Ref[String?] = Ref::{ val: Some("34"), }
+let printer_color_resword : Ref[String?] = Ref::{ val: Some("34"), }
 
 ///|
-pub let printer_color_binder : Ref[String?] = Ref::{ val: Some("35"), }
+let printer_color_binder : Ref[String?] = Ref::{ val: Some("35"), }
 
 ///|
-pub let printer_color_infix : Ref[String?] = Ref::{ val: None, }
+let printer_color_infix : Ref[String?] = Ref::{ val: None, }
 
 ///|
-pub let printer_color_prefix : Ref[String?] = Ref::{ val: None, }
+let printer_color_prefix : Ref[String?] = Ref::{ val: None, }
 
 ///|
-pub let printer_color_type : Ref[String?] = Ref::{ val: Some("36"), }
+let printer_color_type : Ref[String?] = Ref::{ val: Some("36"), }
 
 ///|
-pub let printer_color_typevar : Ref[String?] = Ref::{ val: Some("34"), }
+let printer_color_typevar : Ref[String?] = Ref::{ val: Some("34"), }
 
 ///|
-pub let printer_color_itypevar : Ref[String?] = Ref::{ val: Some("31"), }
+let printer_color_itypevar : Ref[String?] = Ref::{ val: Some("31"), }
 
 ///|
-pub fn pp_print_colored_string(
+fn pp_print_colored_string(
   colorcode : String?,
   fmt : Formatter,
   contents : String,
@@ -486,12 +486,12 @@ pub fn delete_user_color_printer(s : String) -> Unit raise {
 }
 
 ///|
-pub fn try_user_printer(fmt : Formatter, tm : Term) -> Unit raise {
+fn try_user_printer(fmt : Formatter, tm : Term) -> Unit raise {
   @lib.tryfind((p : UserPrinter) => (p.1)(fmt, tm), user_printers.val)
 }
 
 ///|
-pub fn try_user_color_printer(fmt : Formatter, tm : Term) -> Unit raise {
+fn try_user_color_printer(fmt : Formatter, tm : Term) -> Unit raise {
   @lib.tryfind((p : UserPrinter) => (p.1)(fmt, tm), user_color_printers.val)
 }
 

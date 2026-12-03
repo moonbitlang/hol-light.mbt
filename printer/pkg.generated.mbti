@@ -26,8 +26,6 @@ pub fn install_user_color_printer(String, (@pp.Formatter, @kernel.Term) -> Unit 
 
 pub fn install_user_printer(String, (@pp.Formatter, @kernel.Term) -> Unit raise) -> Unit
 
-pub fn is_prefix(String) -> Bool
-
 pub fn isalnum(String) -> Bool
 
 pub fn isalpha(String) -> Bool
@@ -66,8 +64,6 @@ pub fn pp_print_colored_qtype(@pp.Formatter, @kernel.HolType) -> Unit raise
 
 pub fn pp_print_colored_resword(@pp.Formatter, String) -> Unit
 
-pub fn pp_print_colored_string(String?, @pp.Formatter, String) -> Unit
-
 pub fn pp_print_colored_term(@pp.Formatter, @kernel.Term) -> Unit raise
 
 pub fn pp_print_colored_thm(@pp.Formatter, @kernel.Thm) -> Unit raise
@@ -86,11 +82,7 @@ pub fn pp_print_thm(@pp.Formatter, @kernel.Thm) -> Unit raise
 
 pub fn pp_print_type(@pp.Formatter, @kernel.HolType) -> Unit raise
 
-pub let prebroken_binops : @ref.Ref[@list.List[String]]
-
 pub fn prefixes() -> @list.List[String]
-
-pub let print_all_thm : @ref.Ref[Bool]
 
 pub fn print_qterm(@kernel.Term) -> Unit raise
 
@@ -106,26 +98,6 @@ pub fn print_type(@kernel.HolType) -> Unit raise
 
 pub let print_types_of_subterms : @ref.Ref[Int64]
 
-pub let print_unambiguous_comprehensions : @ref.Ref[Bool]
-
-pub let printer_color_binder : @ref.Ref[String?]
-
-pub let printer_color_const : @ref.Ref[String?]
-
-pub let printer_color_infix : @ref.Ref[String?]
-
-pub let printer_color_itypevar : @ref.Ref[String?]
-
-pub let printer_color_prefix : @ref.Ref[String?]
-
-pub let printer_color_resword : @ref.Ref[String?]
-
-pub let printer_color_type : @ref.Ref[String?]
-
-pub let printer_color_typevar : @ref.Ref[String?]
-
-pub let reverse_interface_mapping : @ref.Ref[Bool]
-
 pub fn string_of_term(@kernel.Term) -> String raise
 
 pub fn string_of_thm(@kernel.Thm) -> String raise
@@ -136,19 +108,11 @@ pub let the_interface : @ref.Ref[@list.List[(String, (String, @kernel.HolType))]
 
 pub let the_overload_skeletons : @ref.Ref[@list.List[(String, @kernel.HolType)]]
 
-pub fn try_user_color_printer(@pp.Formatter, @kernel.Term) -> Unit raise
-
-pub fn try_user_printer(@pp.Formatter, @kernel.Term) -> Unit raise
-
-pub let typify_universal_set : @ref.Ref[Bool]
-
 pub fn unparse_as_binder(String) -> Unit
 
 pub fn unparse_as_infix(String) -> Unit
 
 pub fn unparse_as_prefix(String) -> Unit
-
-pub let unspaced_binops : @ref.Ref[@list.List[String]]
 
 // Errors
 

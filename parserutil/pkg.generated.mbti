@@ -27,8 +27,6 @@ pub fn[X, A] many((X) -> (A, X) raise) -> (X) -> (@list.List[A], X) raise
 
 pub fn[X, A, B, Y] map((X) -> (A, Y) raise, (A) -> B raise?) -> (X) -> (B, Y) raise
 
-pub fn[X, A] nothing(X) -> (@list.List[A], X)
-
 pub fn[X, A] possibly((X) -> (A, X) raise) -> (X) -> (@list.List[A], X) raise
 
 pub fn[X, A, Y, B, Z] seq((X) -> (A, Y) raise, (Y) -> (B, Z) raise) -> (X) -> ((A, B), Z) raise

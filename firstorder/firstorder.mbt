@@ -172,7 +172,7 @@ fn[TB] go_l_2(
 
 ///|
 /// `take`
-pub fn[TA] take(x36 : Int64, x37 : @list.List[TA]) -> @list.List[TA] raise {
+fn[TA] take(x36 : Int64, x37 : @list.List[TA]) -> @list.List[TA] raise {
   let n = x36
   let l = x37
   take_drop(n)(l).0
@@ -307,7 +307,7 @@ pub fn[TA] fold_right1(
 
 ///|
 /// `fold_left_map`
-pub fn[TA, TB, TC] fold_left_map(
+fn[TA, TB, TC] fold_left_map(
   x58 : (TA) -> ((TC) -> (TA, TB) raise) raise,
   x59 : TA,
 ) -> ((@list.List[TC]) -> (TA, @list.List[TB]) raise) raise {
@@ -425,7 +425,7 @@ let fol_of_var_c : @lib.Cell[(@kernel.Term) -> Int64 raise] = @lib.Cell::new(
 
 ///|
 /// `fol_of_var`
-pub fn fol_of_var(x : @kernel.Term) -> Int64 raise {
+fn fol_of_var(x : @kernel.Term) -> Int64 raise {
   fol_of_var_c.get()(x)
 }
 
@@ -436,7 +436,7 @@ let hol_of_var_c : @lib.Cell[
 
 ///|
 /// `hol_of_var`
-pub fn hol_of_var(x : Int64) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
+fn hol_of_var(x : Int64) -> ((@kernel.HolType) -> @kernel.Term raise) raise {
   hol_of_var_c.get()(x)
 }
 
@@ -547,7 +547,7 @@ let fol_of_const_c : @lib.Cell[(@kernel.Term) -> Int64 raise] = @lib.Cell::new(
 
 ///|
 /// `fol_of_const`
-pub fn fol_of_const(x : @kernel.Term) -> Int64 raise {
+fn fol_of_const(x : @kernel.Term) -> Int64 raise {
   fol_of_const_c.get()(x)
 }
 
@@ -558,7 +558,7 @@ let hol_of_const_c : @lib.Cell[(Int64) -> @kernel.Term raise] = @lib.Cell::new(
 
 ///|
 /// `hol_of_const`
-pub fn hol_of_const(x : Int64) -> @kernel.Term raise {
+fn hol_of_const(x : Int64) -> @kernel.Term raise {
   hol_of_const_c.get()(x)
 }
 
@@ -575,7 +575,7 @@ fn step_4() -> Unit raise {
 
 ///|
 /// `fol_of_term`
-pub fn fol_of_term(
+fn fol_of_term(
   x85 : @list.List[@kernel.Term],
   x86 : @list.List[@kernel.Term],
   x87 : @kernel.Term,
@@ -697,7 +697,7 @@ pub fn hol_of_term(
 
 ///|
 /// `hol_of_atom`
-pub fn hol_of_atom(
+fn hol_of_atom(
   x101 : Int64,
   x102 : @list.List[@meson.FolTerm],
 ) -> @kernel.Term raise {
