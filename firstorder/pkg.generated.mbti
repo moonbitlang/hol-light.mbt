@@ -26,19 +26,11 @@ pub fn[TA] findi((Int64) -> ((TA) -> Bool raise) raise, @list.List[TA]) -> (Int6
 
 pub fn fol_of_atom(@list.List[@kernel.Term], @list.List[@kernel.Term], @kernel.Term) -> (Int64, @list.List[@meson.FolTerm]) raise
 
-pub fn fol_of_const(@kernel.Term) -> Int64 raise
-
 pub fn fol_of_form(@list.List[@kernel.Term], @list.List[@kernel.Term], @kernel.Term) -> @meson.FolForm raise
 
 pub fn fol_of_hol_clauses(@list.List[@kernel.Thm]) -> @list.List[(Int64, @list.List[((@list.List[(Int64, @list.List[@meson.FolTerm])], (Int64, @list.List[@meson.FolTerm])), (Int64, @kernel.Thm))])] raise
 
 pub fn fol_of_literal(@list.List[@kernel.Term], @list.List[@kernel.Term], @kernel.Term) -> (Int64, @list.List[@meson.FolTerm]) raise
-
-pub fn fol_of_term(@list.List[@kernel.Term], @list.List[@kernel.Term], @kernel.Term) -> @meson.FolTerm raise
-
-pub fn fol_of_var(@kernel.Term) -> Int64 raise
-
-pub fn[TA, TB, TC] fold_left_map((TA) -> ((TC) -> (TA, TB) raise) raise, TA) -> ((@list.List[TC]) -> (TA, @list.List[TB]) raise) raise
 
 pub fn[TA, TB, TC] fold_map((TA) -> ((TC) -> (TA, TB) raise) raise, TA, @list.List[TC]) -> (TA, @list.List[TB]) raise
 
@@ -48,15 +40,9 @@ pub fn[TA, TB, TC] fold_right_map((TA) -> ((TC) -> (TA, TB) raise) raise, TA, @l
 
 pub fn fsum(@list.List[Double]) -> Double raise
 
-pub fn hol_of_atom(Int64, @list.List[@meson.FolTerm]) -> @kernel.Term raise
-
-pub fn hol_of_const(Int64) -> @kernel.Term raise
-
 pub fn hol_of_literal(Int64, @list.List[@meson.FolTerm]) -> @kernel.Term raise
 
 pub fn hol_of_term(@kernel.HolType, @meson.FolTerm) -> @kernel.Term raise
-
-pub fn hol_of_var(Int64) -> ((@kernel.HolType) -> @kernel.Term raise) raise
 
 pub fn[TA] insert_at(Int64, TA, @list.List[TA]) -> @list.List[TA] raise
 
@@ -77,8 +63,6 @@ pub fn[TA, TB, TC] op_percent_gt((TC) -> TB raise, (TB) -> TA raise, TC) -> TA r
 pub fn reset_consts(Unit) -> Unit raise
 
 pub fn reset_vars(Unit) -> Unit raise
-
-pub fn[TA] take(Int64, @list.List[TA]) -> @list.List[TA] raise
 
 pub fn[TA] take_drop(Int64) -> ((@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise) raise
 

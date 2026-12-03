@@ -17,8 +17,6 @@ pub fn add_int_big_int(Int64, @bigint.BigInt) -> @bigint.BigInt
 
 pub fn add_num(Num, Num) -> Num
 
-pub fn big_gcd(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
-
 pub fn big_int_of_int(Int64) -> @bigint.BigInt
 
 pub fn big_int_of_num(Num) -> @bigint.BigInt raise
@@ -90,8 +88,6 @@ pub fn neq_num(Num, Num) -> Bool
 pub let num_0 : Num
 
 pub let num_1 : Num
-
-pub let num_10 : Num
 
 pub let num_2 : Num
 

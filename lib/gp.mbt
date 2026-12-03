@@ -511,7 +511,7 @@ fn prime_factors(n : @bigint.BigInt, acc : Array[@bigint.BigInt]) -> Unit {
 
 ///|
 /// gp's `print(factorint(n))` for n >= 0.
-pub fn gp_factorint(n : @bigint.BigInt) -> String {
+fn gp_factorint(n : @bigint.BigInt) -> String {
   if n.is_zero() {
     return "Mat([0, 1])"
   }

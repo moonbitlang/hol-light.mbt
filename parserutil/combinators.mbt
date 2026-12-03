@@ -95,7 +95,7 @@ pub fn[X, A, S] listof(
 }
 
 ///|
-pub fn[X, A] nothing(input : X) -> (List[A], X) {
+fn[X, A] nothing(input : X) -> (List[A], X) {
   (@list.List([]), input)
 }
 

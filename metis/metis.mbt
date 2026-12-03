@@ -11,7 +11,7 @@ let metisverb_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("metisverb")
 
 ///|
 /// `metisverb`
-pub fn metisverb() -> Ref[Bool] {
+fn metisverb() -> Ref[Bool] {
   metisverb_c.get()
 }
 
@@ -21,7 +21,7 @@ pub type Word = Int64
 
 ///|
 /// `compare`
-pub fn compare(x1 : Int64, x2 : Int64) -> Int64 raise {
+fn compare(x1 : Int64, x2 : Int64) -> Int64 raise {
   let _ as x = x1
   let _ as y = x2
   Int::to_int64(@lib.compare(x, y))
@@ -29,70 +29,70 @@ pub fn compare(x1 : Int64, x2 : Int64) -> Int64 raise {
 
 ///|
 /// `shiftLeft`
-pub fn shiftleft(x3 : Int64, x4 : Int64) -> Int64 raise {
+fn shiftleft(x3 : Int64, x4 : Int64) -> Int64 raise {
   let (x, y) = (x3, x4)
   (x << Int64::to_int(y))
 }
 
 ///|
 /// `shiftRight`
-pub fn shiftright(x5 : Int64, x6 : Int64) -> Int64 raise {
+fn shiftright(x5 : Int64, x6 : Int64) -> Int64 raise {
   let (x, y) = (x5, x6)
   @lib.lsr_int64(x, y)
 }
 
 ///|
 /// `minus`
-pub fn minus(x7 : Int64, x8 : Int64) -> Int64 raise {
+fn minus(x7 : Int64, x8 : Int64) -> Int64 raise {
   let (x, y) = (x7, x8)
   (x - y)
 }
 
 ///|
 /// `andb`
-pub fn andb(x9 : Int64, x10 : Int64) -> Int64 raise {
+fn andb(x9 : Int64, x10 : Int64) -> Int64 raise {
   let (x, y) = (x9, x10)
   x & y
 }
 
 ///|
 /// `orb`
-pub fn orb(x11 : Int64, x12 : Int64) -> Int64 raise {
+fn orb(x11 : Int64, x12 : Int64) -> Int64 raise {
   let (x, y) = (x11, x12)
   x | y
 }
 
 ///|
 /// `xorb`
-pub fn xorb(x13 : Int64, x14 : Int64) -> Int64 raise {
+fn xorb(x13 : Int64, x14 : Int64) -> Int64 raise {
   let (x, y) = (x13, x14)
   x ^ y
 }
 
 ///|
 /// `notb`
-pub fn notb(x15 : Int64) -> Int64 raise {
+fn notb(x15 : Int64) -> Int64 raise {
   let x = x15
   Int64::lnot(x)
 }
 
 ///|
 /// `toInt`
-pub fn[TA] toint(x16 : TA) -> TA raise {
+fn[TA] toint(x16 : TA) -> TA raise {
   let x = x16
   x
 }
 
 ///|
 /// `fromInt`
-pub fn[TA] fromint(x17 : TA) -> TA raise {
+fn[TA] fromint(x17 : TA) -> TA raise {
   let x = x17
   x
 }
 
 ///|
 /// `foldl`
-pub fn[TA, TB] foldl(
+fn[TA, TB] foldl(
   x18 : ((TB, TA)) -> TA raise,
   x19 : TA,
   x20 : @list.List[TB],
@@ -113,7 +113,7 @@ pub fn[TA, TB] foldl(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr(
+fn[TA, TB] foldr(
   x23 : ((TB, TA)) -> TA raise,
   x24 : TA,
   x25 : @list.List[TB],
@@ -134,7 +134,7 @@ pub fn[TA, TB] foldr(
 
 ///|
 /// `null`
-pub fn[TA] null(x28 : @list.List[TA]) -> Bool raise {
+fn[TA] null(x28 : @list.List[TA]) -> Bool raise {
   match x28 {
     Empty => true
     _ => false
@@ -143,7 +143,7 @@ pub fn[TA] null(x28 : @list.List[TA]) -> Bool raise {
 
 ///|
 /// `tabulate`
-pub fn[TA] tabulate(
+fn[TA] tabulate(
   x29 : Int64,
   x30 : (Int64) -> TA raise,
 ) -> @list.List[TA] raise {
@@ -162,7 +162,7 @@ pub fn[TA] tabulate(
 
 ///|
 /// `find`
-pub fn[TA] find(x33 : (TA) -> Bool raise, x34 : @list.List[TA]) -> TA? raise {
+fn[TA] find(x33 : (TA) -> Bool raise, x34 : @list.List[TA]) -> TA? raise {
   let p = x33
   let l = x34
   Some(@lib.list_find(p, l)) catch {
@@ -173,7 +173,7 @@ pub fn[TA] find(x33 : (TA) -> Bool raise, x34 : @list.List[TA]) -> TA? raise {
 
 ///|
 /// `first`
-pub fn[TA, TB] first(
+fn[TA, TB] first(
   x35 : (TB) -> TA? raise,
   x36 : @list.List[TB],
 ) -> TA? raise {
@@ -190,7 +190,7 @@ pub fn[TA, TB] first(
 
 ///|
 /// `enumerate`
-pub fn[TA] enumerate(x37 : @list.List[TA]) -> @list.List[(Int64, TA)] raise {
+fn[TA] enumerate(x37 : @list.List[TA]) -> @list.List[(Int64, TA)] raise {
   let l = x37
   @lib.mapi(
     fn(x38 : Int, x39 : TA) -> (Int64, TA) raise {
@@ -204,7 +204,7 @@ pub fn[TA] enumerate(x37 : @list.List[TA]) -> @list.List[(Int64, TA)] raise {
 
 ///|
 /// `revDivide`
-pub fn[TA] revdivide(
+fn[TA] revdivide(
   x40 : @list.List[TA],
 ) -> ((Int64) -> (@list.List[TA], @list.List[TA]) raise) raise {
   let l = x40
@@ -229,7 +229,7 @@ fn[TB] revdiv_l(
 
 ///|
 /// `updateNth`
-pub fn[TA] updatenth(
+fn[TA] updatenth(
   x45 : (Int64, TA),
   x46 : @list.List[TA],
 ) -> @list.List[TA] raise {
@@ -244,7 +244,7 @@ pub fn[TA] updatenth(
 
 ///|
 /// `sortMap`
-pub fn[TA, TB] sortmap(
+fn[TA, TB] sortmap(
   x47 : (TA) -> TB raise,
   x48 : (TB) -> ((TB) -> Int64 raise) raise,
   x49 : @list.List[TA],
@@ -286,7 +286,7 @@ fn[TB, TC, TD] ncmp_l(
 
 ///|
 /// `is_some`
-pub fn[TA] is_some(x56 : TA?) -> Bool raise {
+fn[TA] is_some(x56 : TA?) -> Bool raise {
   match x56 {
     Some(_) => true
     None => false
@@ -295,7 +295,7 @@ pub fn[TA] is_some(x56 : TA?) -> Bool raise {
 
 ///|
 /// `bind`
-pub fn[TA, TB] bind(x57 : TB?, x58 : (TB) -> TA? raise) -> TA? raise {
+fn[TA, TB] bind(x57 : TB?, x58 : (TB) -> TA? raise) -> TA? raise {
   let opt = x57
   let f = x58
   match opt {
@@ -306,7 +306,7 @@ pub fn[TA, TB] bind(x57 : TB?, x58 : (TB) -> TA? raise) -> TA? raise {
 
 ///|
 /// `value`
-pub fn[TA] value(x59 : TA?, x60 : TA) -> TA raise {
+fn[TA] value(x59 : TA?, x60 : TA) -> TA raise {
   let opt = x59
   let default = x60
   match opt {
@@ -317,14 +317,14 @@ pub fn[TA] value(x59 : TA?, x60 : TA) -> TA raise {
 
 ///|
 /// `critical`
-pub fn[TA] critical(x61 : TA) -> TA raise {
+fn[TA] critical(x61 : TA) -> TA raise {
   let x = x61
   x
 }
 
 ///|
 /// `isDigit`
-pub fn isdigit(x62 : Char) -> Bool raise {
+fn isdigit(x62 : Char) -> Bool raise {
   let c = x62
   @lib.compare('0', c) <= 0 && @lib.compare(c, '9') <= 0
 }
@@ -337,7 +337,7 @@ pub(all) suberror Bug {
 
 ///|
 /// `total`
-pub fn[TA, TB] total(x63 : (TB) -> TA raise, x64 : TB) -> TA? raise {
+fn[TA, TB] total(x63 : (TB) -> TA raise, x64 : TB) -> TA? raise {
   let f = x63
   let x = x64
   Some(f(x)) catch {
@@ -348,7 +348,7 @@ pub fn[TA, TB] total(x63 : (TB) -> TA raise, x64 : TB) -> TA? raise {
 
 ///|
 /// `exp`
-pub fn[TA] exp(
+fn[TA] exp(
   x65 : ((TA, TA)) -> TA raise,
 ) -> ((TA) -> ((Int64) -> ((TA) -> TA raise) raise) raise) raise {
   let m = x65
@@ -374,7 +374,7 @@ pub fn[TA] exp(
 
 ///|
 /// `revCompare`
-pub fn[TA, TB, TC] revcompare(
+fn[TA, TB, TC] revcompare(
   x75 : (TC) -> ((TB) -> TA raise) raise,
   x76 : TB,
   x77 : TC,
@@ -387,7 +387,7 @@ pub fn[TA, TB, TC] revcompare(
 
 ///|
 /// `prodCompare`
-pub fn[TA, TB, TC, TD] prodcompare(
+fn[TA, TB, TC, TD] prodcompare(
   x78 : (TB) -> ((TA) -> Int64 raise) raise,
   x79 : (TD) -> ((TC) -> Int64 raise) raise,
   x80 : (TB, TD),
@@ -407,7 +407,7 @@ pub fn[TA, TB, TC, TD] prodcompare(
 
 ///|
 /// `lexCompare`
-pub fn[TA, TB] lexcompare(
+fn[TA, TB] lexcompare(
   x82 : (TB) -> ((TA) -> Int64 raise) raise,
 ) -> ((@list.List[TB]) -> ((@list.List[TA]) -> Int64 raise) raise) raise {
   let cmp = x82
@@ -435,7 +435,7 @@ pub fn[TA, TB] lexcompare(
 
 ///|
 /// `boolCompare`
-pub fn boolcompare(x88 : Bool, x89 : Bool) -> Int64 raise {
+fn boolcompare(x88 : Bool, x89 : Bool) -> Int64 raise {
   let x = x88
   let y = x89
   match (x, y) {
@@ -447,7 +447,7 @@ pub fn boolcompare(x88 : Bool, x89 : Bool) -> Int64 raise {
 
 ///|
 /// `intCompare`
-pub fn intcompare(x90 : Int64, x91 : Int64) -> Int64 raise {
+fn intcompare(x90 : Int64, x91 : Int64) -> Int64 raise {
   let _ as x = x90
   let y = x91
   Int::to_int64(@lib.compare(x, y))
@@ -455,7 +455,7 @@ pub fn intcompare(x90 : Int64, x91 : Int64) -> Int64 raise {
 
 ///|
 /// `mkPrefix`
-pub fn mkprefix(x92 : String, x93 : String) -> String raise {
+fn mkprefix(x92 : String, x93 : String) -> String raise {
   let p = x92
   let s = x93
   p + s
@@ -463,7 +463,7 @@ pub fn mkprefix(x92 : String, x93 : String) -> String raise {
 
 ///|
 /// `stripSuffix`
-pub fn stripsuffix(x94 : (Char) -> Bool raise, x95 : String) -> String raise {
+fn stripsuffix(x94 : (Char) -> Bool raise, x95 : String) -> String raise {
   let pred = x94
   let s = x95
   fn strip(x96 : Int64) -> String raise {
@@ -481,7 +481,7 @@ pub fn stripsuffix(x94 : (Char) -> Bool raise, x95 : String) -> String raise {
 
 ///|
 /// `interval`
-pub fn interval(x97 : Int64, x98 : Int64) -> @list.List[Int64] raise {
+fn interval(x97 : Int64, x98 : Int64) -> @list.List[Int64] raise {
   let m = x97
   match x98 {
     0L => @list.List([])
@@ -494,7 +494,7 @@ pub fn interval(x97 : Int64, x98 : Int64) -> @list.List[Int64] raise {
 
 ///|
 /// `divides`
-pub fn divides(x100 : (Int64, Int64)) -> Bool raise {
+fn divides(x100 : (Int64, Int64)) -> Bool raise {
   match x100 {
     (_, 0L) => true
     (0L, _) => false
@@ -521,7 +521,7 @@ let divides_v1_c : @lib.Cell[(Int64) -> ((Int64) -> Bool raise) raise] = @lib.Ce
 
 ///|
 /// `divides`
-pub fn divides_v1(x : Int64) -> ((Int64) -> Bool raise) raise {
+fn divides_v1(x : Int64) -> ((Int64) -> Bool raise) raise {
   divides_v1_c.get()(x)
 }
 
@@ -536,13 +536,13 @@ let generator_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("generator")
 
 ///|
 /// `generator`
-pub fn generator() -> Ref[Int64] {
+fn generator() -> Ref[Int64] {
   generator_c.get()
 }
 
 ///|
 /// `newIntThunk`
-pub fn newintthunk(x105 : Unit) -> Int64 raise {
+fn newintthunk(x105 : Unit) -> Int64 raise {
   let _ = x105
   let n = generator().val
   {
@@ -554,7 +554,7 @@ pub fn newintthunk(x105 : Unit) -> Int64 raise {
 
 ///|
 /// `newIntsThunk`
-pub fn newintsthunk(x106 : Int64, x107 : Unit) -> @list.List[Int64] raise {
+fn newintsthunk(x106 : Int64, x107 : Unit) -> @list.List[Int64] raise {
   let k = x106
   let _ = x107
   let n = generator().val
@@ -567,14 +567,14 @@ pub fn newintsthunk(x106 : Int64, x107 : Unit) -> @list.List[Int64] raise {
 
 ///|
 /// `newInt`
-pub fn newint(x108 : Unit) -> Int64 raise {
+fn newint(x108 : Unit) -> Int64 raise {
   let _ = x108
   newintthunk(())
 }
 
 ///|
 /// `newInts`
-pub fn newints(x109 : Int64) -> @list.List[Int64] raise {
+fn newints(x109 : Int64) -> @list.List[Int64] raise {
   let k = x109
   if k <= 0L {
     @list.List([])
@@ -585,7 +585,7 @@ pub fn newints(x109 : Int64) -> @list.List[Int64] raise {
 
 ///|
 /// `equalKey`
-pub fn[TA, TB] equalkey(
+fn[TA, TB] equalkey(
   x110 : (TB) -> ((TA) -> Int64 raise) raise,
   x111 : TB,
   x112 : TA,
@@ -613,7 +613,7 @@ let randompriority_c : @lib.Cell[(Unit) -> Int64 raise] = @lib.Cell::new(
 
 ///|
 /// `randomPriority`
-pub fn randompriority(x : Unit) -> Int64 raise {
+fn randompriority(x : Unit) -> Int64 raise {
   randompriority_c.get()(x)
 }
 
@@ -632,7 +632,7 @@ let comparepriority_c : @lib.Cell[(Word) -> ((Word) -> Int64 raise) raise] = @li
 
 ///|
 /// `comparePriority`
-pub fn comparepriority(x : Word) -> ((Word) -> Int64 raise) raise {
+fn comparepriority(x : Word) -> ((Word) -> Int64 raise) raise {
   comparepriority_c.get()(x)
 }
 
@@ -757,7 +757,7 @@ pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Node[TA, TB] with fn o
 
 ///|
 /// `lowerPriorityNode`
-pub fn[TA, TB, TC, TD] lowerprioritynode(
+fn[TA, TB, TC, TD] lowerprioritynode(
   x116 : Node[TA, TB],
   x117 : Node[TC, TD],
 ) -> Bool raise {
@@ -773,14 +773,14 @@ pub fn[TA, TB, TC, TD] lowerprioritynode(
 
 ///|
 /// `treeNew`
-pub fn[TA, TB] treenew(x118 : Unit) -> Tree[TA, TB] raise {
+fn[TA, TB] treenew(x118 : Unit) -> Tree[TA, TB] raise {
   let _ = x118
   Tree::Empty
 }
 
 ///|
 /// `nodeSize`
-pub fn[TA, TB] nodesize(x119 : Node[TA, TB]) -> Int64 raise {
+fn[TA, TB] nodesize(x119 : Node[TA, TB]) -> Int64 raise {
   match x119 {
     { size: x, .. } => x
   }
@@ -788,7 +788,7 @@ pub fn[TA, TB] nodesize(x119 : Node[TA, TB]) -> Int64 raise {
 
 ///|
 /// `treeSize`
-pub fn[TA, TB] treesize(x120 : Tree[TA, TB]) -> Int64 raise {
+fn[TA, TB] treesize(x120 : Tree[TA, TB]) -> Int64 raise {
   let tree = x120
   match tree {
     Tree::Empty => 0L
@@ -798,7 +798,7 @@ pub fn[TA, TB] treesize(x120 : Tree[TA, TB]) -> Int64 raise {
 
 ///|
 /// `mkNode`
-pub fn[TA, TB] mknode(
+fn[TA, TB] mknode(
   x121 : Int64,
   x122 : Tree[TA, TB],
   x123 : TA,
@@ -817,7 +817,7 @@ pub fn[TA, TB] mknode(
 
 ///|
 /// `mkTree`
-pub fn[TA, TB] mktree(
+fn[TA, TB] mktree(
   x127 : Int64,
   x128 : Tree[TA, TB],
   x129 : TA,
@@ -835,7 +835,7 @@ pub fn[TA, TB] mktree(
 
 ///|
 /// `treeLeftSpine`
-pub fn[TA, TB] treeleftspine(
+fn[TA, TB] treeleftspine(
   x132 : @list.List[Node[TA, TB]],
   x133 : Tree[TA, TB],
 ) -> @list.List[Node[TA, TB]] raise {
@@ -849,7 +849,7 @@ pub fn[TA, TB] treeleftspine(
 
 ///|
 /// `nodeLeftSpine`
-pub fn[TA, TB] nodeleftspine(
+fn[TA, TB] nodeleftspine(
   x134 : @list.List[Node[TA, TB]],
   x135 : Node[TA, TB],
 ) -> @list.List[Node[TA, TB]] raise {
@@ -862,7 +862,7 @@ pub fn[TA, TB] nodeleftspine(
 
 ///|
 /// `treeRightSpine`
-pub fn[TA, TB] treerightspine(
+fn[TA, TB] treerightspine(
   x136 : @list.List[Node[TA, TB]],
   x137 : Tree[TA, TB],
 ) -> @list.List[Node[TA, TB]] raise {
@@ -876,7 +876,7 @@ pub fn[TA, TB] treerightspine(
 
 ///|
 /// `nodeRightSpine`
-pub fn[TA, TB] noderightspine(
+fn[TA, TB] noderightspine(
   x138 : @list.List[Node[TA, TB]],
   x139 : Node[TA, TB],
 ) -> @list.List[Node[TA, TB]] raise {
@@ -889,7 +889,7 @@ pub fn[TA, TB] noderightspine(
 
 ///|
 /// `mkNodeSingleton`
-pub fn[TA, TB] mknodesingleton(
+fn[TA, TB] mknodesingleton(
   x140 : Int64,
   x141 : TA,
   x142 : TB,
@@ -905,7 +905,7 @@ pub fn[TA, TB] mknodesingleton(
 
 ///|
 /// `nodeSingleton`
-pub fn[TA, TB] nodesingleton(x143 : TA, x144 : TB) -> Node[TA, TB] raise {
+fn[TA, TB] nodesingleton(x143 : TA, x144 : TB) -> Node[TA, TB] raise {
   let (key, value_1) = (x143, x144)
   let priority = randompriority(())
   mknodesingleton(priority, key, value_1)
@@ -913,7 +913,7 @@ pub fn[TA, TB] nodesingleton(x143 : TA, x144 : TB) -> Node[TA, TB] raise {
 
 ///|
 /// `treeSingleton`
-pub fn[TA, TB] treesingleton(x145 : (TA, TB)) -> Tree[TA, TB] raise {
+fn[TA, TB] treesingleton(x145 : (TA, TB)) -> Tree[TA, TB] raise {
   let key_value = x145
   let node = nodesingleton(key_value.0, key_value.1)
   Tree::Tree(node)
@@ -921,7 +921,7 @@ pub fn[TA, TB] treesingleton(x145 : (TA, TB)) -> Tree[TA, TB] raise {
 
 ///|
 /// `treeAppend`
-pub fn[TA, TB] treeappend(
+fn[TA, TB] treeappend(
   x146 : Tree[TA, TB],
   x147 : Tree[TA, TB],
 ) -> Tree[TA, TB] raise {
@@ -961,7 +961,7 @@ pub fn[TA, TB] treeappend(
 
 ///|
 /// `treeCombine`
-pub fn[TA, TB] treecombine(
+fn[TA, TB] treecombine(
   x148 : Tree[TA, TB],
   x149 : Node[TA, TB],
   x150 : Tree[TA, TB],
@@ -975,7 +975,7 @@ pub fn[TA, TB] treecombine(
 
 ///|
 /// `treePeek`
-pub fn[TA, TB, TC] treepeek(
+fn[TA, TB, TC] treepeek(
   x151 : (TC) -> ((TB) -> Int64 raise) raise,
   x152 : TC,
   x153 : Tree[TB, TA],
@@ -991,7 +991,7 @@ pub fn[TA, TB, TC] treepeek(
 
 ///|
 /// `nodePeek`
-pub fn[TA, TB, TC] nodepeek(
+fn[TA, TB, TC] nodepeek(
   x154 : (TC) -> ((TB) -> Int64 raise) raise,
   x155 : TC,
   x156 : Node[TB, TA],
@@ -1015,7 +1015,7 @@ pub fn[TA, TB, TC] nodepeek(
 
 ///|
 /// `treePeekPath`
-pub fn[TA, TB, TC] treepeekpath(
+fn[TA, TB, TC] treepeekpath(
   x157 : (TC) -> ((TA) -> Int64 raise) raise,
   x158 : TC,
   x159 : @list.List[(Bool, Node[TA, TB])],
@@ -1033,7 +1033,7 @@ pub fn[TA, TB, TC] treepeekpath(
 
 ///|
 /// `nodePeekPath`
-pub fn[TA, TB, TC] nodepeekpath(
+fn[TA, TB, TC] nodepeekpath(
   x161 : (TC) -> ((TA) -> Int64 raise) raise,
   x162 : TC,
   x163 : @list.List[(Bool, Node[TA, TB])],
@@ -1064,7 +1064,7 @@ pub fn[TA, TB, TC] nodepeekpath(
 
 ///|
 /// `addSidePath`
-pub fn[TA, TB] addsidepath(
+fn[TA, TB] addsidepath(
   x165 : (Bool, Node[TA, TB]),
   x166 : (Tree[TA, TB], Tree[TA, TB]),
 ) -> (Tree[TA, TB], Tree[TA, TB]) raise {
@@ -1081,7 +1081,7 @@ pub fn[TA, TB] addsidepath(
 
 ///|
 /// `addSidesPath`
-pub fn[TA, TB] addsidespath(
+fn[TA, TB] addsidespath(
   x167 : (Tree[TA, TB], Tree[TA, TB]),
 ) -> ((@list.List[(Bool, Node[TA, TB])]) -> (Tree[TA, TB], Tree[TA, TB]) raise) raise {
   let left_right = x167
@@ -1100,7 +1100,7 @@ pub fn[TA, TB] addsidespath(
 
 ///|
 /// `mkSidesPath`
-pub fn[TA, TB] mksidespath(
+fn[TA, TB] mksidespath(
   x171 : @list.List[(Bool, Node[TA, TB])],
 ) -> (Tree[TA, TB], Tree[TA, TB]) raise {
   let path = x171
@@ -1109,7 +1109,7 @@ pub fn[TA, TB] mksidespath(
 
 ///|
 /// `updateTree`
-pub fn[TA, TB] updatetree(
+fn[TA, TB] updatetree(
   x172 : (Bool, Node[TA, TB]),
   x173 : Tree[TA, TB],
 ) -> Tree[TA, TB] raise {
@@ -1126,7 +1126,7 @@ pub fn[TA, TB] updatetree(
 
 ///|
 /// `updateTreePath`
-pub fn[TA, TB] updatetreepath(
+fn[TA, TB] updatetreepath(
   x174 : Tree[TA, TB],
 ) -> ((@list.List[(Bool, Node[TA, TB])]) -> Tree[TA, TB] raise) raise {
   let tree = x174
@@ -1143,7 +1143,7 @@ pub fn[TA, TB] updatetreepath(
 
 ///|
 /// `insertNodePath`
-pub fn[TA, TB] insertnodepath(
+fn[TA, TB] insertnodepath(
   x178 : Node[TA, TB],
 ) -> ((@list.List[(Bool, Node[TA, TB])]) -> Tree[TA, TB] raise) raise {
   let node = x178
@@ -1176,7 +1176,7 @@ pub fn[TA, TB] insertnodepath(
 
 ///|
 /// `nodePartition`
-pub fn[TA, TB, TC] nodepartition(
+fn[TA, TB, TC] nodepartition(
   x183 : (TC) -> ((TA) -> Int64 raise) raise,
   x184 : TC,
   x185 : Node[TA, TB],
@@ -1202,7 +1202,7 @@ pub fn[TA, TB, TC] nodepartition(
 
 ///|
 /// `treePeekKey`
-pub fn[TA, TB, TC] treepeekkey(
+fn[TA, TB, TC] treepeekkey(
   x186 : (TC) -> ((TA) -> Int64 raise) raise,
   x187 : TC,
   x188 : Tree[TA, TB],
@@ -1218,7 +1218,7 @@ pub fn[TA, TB, TC] treepeekkey(
 
 ///|
 /// `nodePeekKey`
-pub fn[TA, TB, TC] nodepeekkey(
+fn[TA, TB, TC] nodepeekkey(
   x189 : (TC) -> ((TA) -> Int64 raise) raise,
   x190 : TC,
   x191 : Node[TA, TB],
@@ -1242,7 +1242,7 @@ pub fn[TA, TB, TC] nodepeekkey(
 
 ///|
 /// `treeInsert`
-pub fn[TA, TB] treeinsert(
+fn[TA, TB] treeinsert(
   x192 : (TA) -> ((TA) -> Int64 raise) raise,
   x193 : (TA, TB),
   x194 : Tree[TA, TB],
@@ -1276,7 +1276,7 @@ pub fn[TA, TB] treeinsert(
 
 ///|
 /// `treeDelete`
-pub fn[TA, TB, TC] treedelete(
+fn[TA, TB, TC] treedelete(
   x195 : (TC) -> ((TA) -> Int64 raise) raise,
   x196 : TC,
   x197 : Tree[TA, TB],
@@ -1292,7 +1292,7 @@ pub fn[TA, TB, TC] treedelete(
 
 ///|
 /// `nodeDelete`
-pub fn[TA, TB, TC] nodedelete(
+fn[TA, TB, TC] nodedelete(
   x198 : (TC) -> ((TA) -> Int64 raise) raise,
   x199 : TC,
   x200 : Node[TA, TB],
@@ -1336,7 +1336,7 @@ pub fn[TA, TB, TC] nodedelete(
 
 ///|
 /// `treeMapPartial`
-pub fn[TA, TB, TC] treemappartial(
+fn[TA, TB, TC] treemappartial(
   x201 : ((TA, TC)) -> TB? raise,
   x202 : Tree[TA, TC],
 ) -> Tree[TA, TB] raise {
@@ -1350,7 +1350,7 @@ pub fn[TA, TB, TC] treemappartial(
 
 ///|
 /// `nodeMapPartial`
-pub fn[TA, TB, TC] nodemappartial(
+fn[TA, TB, TC] nodemappartial(
   x203 : ((TA, TC)) -> TB? raise,
   x204 : Node[TA, TC],
 ) -> Tree[TA, TB] raise {
@@ -1370,7 +1370,7 @@ pub fn[TA, TB, TC] nodemappartial(
 
 ///|
 /// `treeMap`
-pub fn[TA, TB, TC] treemap(
+fn[TA, TB, TC] treemap(
   x205 : ((TA, TC)) -> TB raise,
   x206 : Tree[TA, TC],
 ) -> Tree[TA, TB] raise {
@@ -1384,7 +1384,7 @@ pub fn[TA, TB, TC] treemap(
 
 ///|
 /// `nodeMap`
-pub fn[TA, TB, TC] nodemap(
+fn[TA, TB, TC] nodemap(
   x207 : ((TA, TC)) -> TB raise,
   x208 : Node[TA, TC],
 ) -> Node[TA, TB] raise {
@@ -1409,7 +1409,7 @@ pub fn[TA, TB, TC] nodemap(
 
 ///|
 /// `treeMerge`
-pub fn[TA, TB, TC, TD] treemerge(
+fn[TA, TB, TC, TD] treemerge(
   x209 : (TA) -> ((TA) -> Int64 raise) raise,
   x210 : ((TA, TC)) -> TB? raise,
   x211 : ((TA, TD)) -> TB? raise,
@@ -1435,7 +1435,7 @@ pub fn[TA, TB, TC, TD] treemerge(
 
 ///|
 /// `nodeMerge`
-pub fn[TA, TB, TC, TD] nodemerge(
+fn[TA, TB, TC, TD] nodemerge(
   x215 : (TA) -> ((TA) -> Int64 raise) raise,
   x216 : ((TA, TC)) -> TB? raise,
   x217 : ((TA, TD)) -> TB? raise,
@@ -1471,7 +1471,7 @@ pub fn[TA, TB, TC, TD] nodemerge(
 
 ///|
 /// `treeUnion`
-pub fn[TA, TB] treeunion(
+fn[TA, TB] treeunion(
   x221 : (TA) -> ((TA) -> Int64 raise) raise,
   x222 : (((TA, TB), (TA, TB))) -> TB? raise,
   x223 : ((TA, TB)) -> TB? raise,
@@ -1495,7 +1495,7 @@ pub fn[TA, TB] treeunion(
 
 ///|
 /// `nodeUnion`
-pub fn[TA, TB] nodeunion(
+fn[TA, TB] nodeunion(
   x226 : (TA) -> ((TA) -> Int64 raise) raise,
   x227 : (((TA, TB), (TA, TB))) -> TB? raise,
   x228 : ((TA, TB)) -> TB? raise,
@@ -1533,7 +1533,7 @@ pub fn[TA, TB] nodeunion(
 
 ///|
 /// `treeIntersect`
-pub fn[TA, TB, TC, TD, TE] treeintersect(
+fn[TA, TB, TC, TD, TE] treeintersect(
   x231 : (TA) -> ((TC) -> Int64 raise) raise,
   x232 : (((TC, TD), (TA, TE))) -> TB? raise,
   x233 : Tree[TC, TD],
@@ -1555,7 +1555,7 @@ pub fn[TA, TB, TC, TD, TE] treeintersect(
 
 ///|
 /// `nodeIntersect`
-pub fn[TA, TB, TC, TD, TE] nodeintersect(
+fn[TA, TB, TC, TD, TE] nodeintersect(
   x235 : (TA) -> ((TC) -> Int64 raise) raise,
   x236 : (((TC, TD), (TA, TE))) -> TB? raise,
   x237 : Node[TC, TD],
@@ -1584,7 +1584,7 @@ pub fn[TA, TB, TC, TD, TE] nodeintersect(
 
 ///|
 /// `treeUnionDomain`
-pub fn[TA, TB] treeuniondomain(
+fn[TA, TB] treeuniondomain(
   x239 : (TA) -> ((TA) -> Int64 raise) raise,
   x240 : Tree[TA, TB],
   x241 : Tree[TA, TB],
@@ -1609,7 +1609,7 @@ pub fn[TA, TB] treeuniondomain(
 
 ///|
 /// `nodeUnionDomain`
-pub fn[TA, TB] nodeuniondomain(
+fn[TA, TB] nodeuniondomain(
   x242 : (TA) -> ((TA) -> Int64 raise) raise,
   x243 : Node[TA, TB],
   x244 : Node[TA, TB],
@@ -1630,7 +1630,7 @@ pub fn[TA, TB] nodeuniondomain(
 
 ///|
 /// `treeIntersectDomain`
-pub fn[TA, TB] treeintersectdomain(
+fn[TA, TB] treeintersectdomain(
   x245 : (TA) -> ((TA) -> Int64 raise) raise,
   x246 : Tree[TA, TB],
   x247 : Tree[TA, TB],
@@ -1655,7 +1655,7 @@ pub fn[TA, TB] treeintersectdomain(
 
 ///|
 /// `nodeIntersectDomain`
-pub fn[TA, TB] nodeintersectdomain(
+fn[TA, TB] nodeintersectdomain(
   x248 : (TA) -> ((TA) -> Int64 raise) raise,
   x249 : Node[TA, TB],
   x250 : Node[TA, TB],
@@ -1679,7 +1679,7 @@ pub fn[TA, TB] nodeintersectdomain(
 
 ///|
 /// `treeDifferenceDomain`
-pub fn[TA, TB] treedifferencedomain(
+fn[TA, TB] treedifferencedomain(
   x251 : (TA) -> ((TA) -> Int64 raise) raise,
   x252 : Tree[TA, TB],
   x253 : Tree[TA, TB],
@@ -1699,7 +1699,7 @@ pub fn[TA, TB] treedifferencedomain(
 
 ///|
 /// `nodeDifferenceDomain`
-pub fn[TA, TB] nodedifferencedomain(
+fn[TA, TB] nodedifferencedomain(
   x254 : (TA) -> ((TA) -> Int64 raise) raise,
   x255 : Node[TA, TB],
   x256 : Node[TA, TB],
@@ -1727,7 +1727,7 @@ pub fn[TA, TB] nodedifferencedomain(
 
 ///|
 /// `treeSubsetDomain`
-pub fn[TA, TB] treesubsetdomain(
+fn[TA, TB] treesubsetdomain(
   x257 : (TA) -> ((TA) -> Int64 raise) raise,
   x258 : Tree[TA, TB],
   x259 : Tree[TA, TB],
@@ -1747,7 +1747,7 @@ pub fn[TA, TB] treesubsetdomain(
 
 ///|
 /// `nodeSubsetDomain`
-pub fn[TA, TB] nodesubsetdomain(
+fn[TA, TB] nodesubsetdomain(
   x260 : (TA) -> ((TA) -> Int64 raise) raise,
   x261 : Node[TA, TB],
   x262 : Node[TA, TB],
@@ -1771,7 +1771,7 @@ pub fn[TA, TB] nodesubsetdomain(
 
 ///|
 /// `nodePick`
-pub fn[TA, TB] nodepick(x263 : Node[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] nodepick(x263 : Node[TA, TB]) -> (TA, TB) raise {
   let node = x263
   match node {
     { key, value: value_1, .. } => (key, value_1)
@@ -1780,7 +1780,7 @@ pub fn[TA, TB] nodepick(x263 : Node[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `treePick`
-pub fn[TA, TB] treepick(x264 : Tree[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] treepick(x264 : Tree[TA, TB]) -> (TA, TB) raise {
   let tree = x264
   match tree {
     Tree::Empty => raise Bug::Bug("Map.treePick")
@@ -1790,7 +1790,7 @@ pub fn[TA, TB] treepick(x264 : Tree[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `nodeDeletePick`
-pub fn[TA, TB] nodedeletepick(
+fn[TA, TB] nodedeletepick(
   x265 : Node[TA, TB],
 ) -> ((TA, TB), Tree[TA, TB]) raise {
   let node = x265
@@ -1802,7 +1802,7 @@ pub fn[TA, TB] nodedeletepick(
 
 ///|
 /// `treeDeletePick`
-pub fn[TA, TB] treedeletepick(
+fn[TA, TB] treedeletepick(
   x266 : Tree[TA, TB],
 ) -> ((TA, TB), Tree[TA, TB]) raise {
   let tree = x266
@@ -1814,7 +1814,7 @@ pub fn[TA, TB] treedeletepick(
 
 ///|
 /// `treeNth`
-pub fn[TA, TB] treenth(x267 : Int64, x268 : Tree[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] treenth(x267 : Int64, x268 : Tree[TA, TB]) -> (TA, TB) raise {
   let n = x267
   let tree = x268
   match tree {
@@ -1825,7 +1825,7 @@ pub fn[TA, TB] treenth(x267 : Int64, x268 : Tree[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `nodeNth`
-pub fn[TA, TB] nodenth(x269 : Int64, x270 : Node[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] nodenth(x269 : Int64, x270 : Node[TA, TB]) -> (TA, TB) raise {
   let n_1 = x269
   let node_1 = x270
   match node_1 {
@@ -1844,7 +1844,7 @@ pub fn[TA, TB] nodenth(x269 : Int64, x270 : Node[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `treeDeleteNth`
-pub fn[TA, TB] treedeletenth(
+fn[TA, TB] treedeletenth(
   x271 : Int64,
   x272 : Tree[TA, TB],
 ) -> ((TA, TB), Tree[TA, TB]) raise {
@@ -1858,7 +1858,7 @@ pub fn[TA, TB] treedeletenth(
 
 ///|
 /// `nodeDeleteNth`
-pub fn[TA, TB] nodedeletenth(
+fn[TA, TB] nodedeletenth(
   x273 : Int64,
   x274 : Node[TA, TB],
 ) -> ((TA, TB), Tree[TA, TB]) raise {
@@ -1982,7 +1982,7 @@ pub impl[TA : @lib.OHash, TB : @lib.OHash] @lib.OHash for Iterator[TA, TB] with 
 
 ///|
 /// `fromSpineLeftToRightIterator`
-pub fn[TA, TB] fromspinelefttorightiterator(
+fn[TA, TB] fromspinelefttorightiterator(
   x275 : @list.List[Node[TA, TB]],
 ) -> Iterator[TA, TB]? raise {
   let nodes = x275
@@ -1995,7 +1995,7 @@ pub fn[TA, TB] fromspinelefttorightiterator(
 
 ///|
 /// `fromSpineRightToLeftIterator`
-pub fn[TA, TB] fromspinerighttoleftiterator(
+fn[TA, TB] fromspinerighttoleftiterator(
   x276 : @list.List[Node[TA, TB]],
 ) -> Iterator[TA, TB]? raise {
   let nodes = x276
@@ -2008,7 +2008,7 @@ pub fn[TA, TB] fromspinerighttoleftiterator(
 
 ///|
 /// `addLeftToRightIterator`
-pub fn[TA, TB] addlefttorightiterator(
+fn[TA, TB] addlefttorightiterator(
   x277 : @list.List[Node[TA, TB]],
   x278 : Tree[TA, TB],
 ) -> Iterator[TA, TB]? raise {
@@ -2019,7 +2019,7 @@ pub fn[TA, TB] addlefttorightiterator(
 
 ///|
 /// `addRightToLeftIterator`
-pub fn[TA, TB] addrighttoleftiterator(
+fn[TA, TB] addrighttoleftiterator(
   x279 : @list.List[Node[TA, TB]],
   x280 : Tree[TA, TB],
 ) -> Iterator[TA, TB]? raise {
@@ -2030,14 +2030,14 @@ pub fn[TA, TB] addrighttoleftiterator(
 
 ///|
 /// `treeMkIterator`
-pub fn[TA, TB] treemkiterator(x281 : Tree[TA, TB]) -> Iterator[TA, TB]? raise {
+fn[TA, TB] treemkiterator(x281 : Tree[TA, TB]) -> Iterator[TA, TB]? raise {
   let tree = x281
   addlefttorightiterator(@list.List([]), tree)
 }
 
 ///|
 /// `treeMkRevIterator`
-pub fn[TA, TB] treemkreviterator(
+fn[TA, TB] treemkreviterator(
   x282 : Tree[TA, TB],
 ) -> Iterator[TA, TB]? raise {
   let tree = x282
@@ -2046,7 +2046,7 @@ pub fn[TA, TB] treemkreviterator(
 
 ///|
 /// `readIterator`
-pub fn[TA, TB] readiterator(x283 : Iterator[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] readiterator(x283 : Iterator[TA, TB]) -> (TA, TB) raise {
   let iter = x283
   match iter {
     Iterator::Left_to_right_iterator(key_value, _, _) => key_value
@@ -2056,7 +2056,7 @@ pub fn[TA, TB] readiterator(x283 : Iterator[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `advanceIterator`
-pub fn[TA, TB] advanceiterator(
+fn[TA, TB] advanceiterator(
   x284 : Iterator[TA, TB],
 ) -> Iterator[TA, TB]? raise {
   let iter = x284
@@ -2070,7 +2070,7 @@ pub fn[TA, TB] advanceiterator(
 
 ///|
 /// `foldIterator`
-pub fn[TA, TB, TC] folditerator(
+fn[TA, TB, TC] folditerator(
   x285 : ((TB, TC, TA)) -> TA raise,
   x286 : TA,
   x287 : Iterator[TB, TC]?,
@@ -2090,7 +2090,7 @@ pub fn[TA, TB, TC] folditerator(
 
 ///|
 /// `findIterator`
-pub fn[TA, TB] finditerator(
+fn[TA, TB] finditerator(
   x289 : ((TA, TB)) -> Bool raise,
   x290 : Iterator[TA, TB]?,
 ) -> (TA, TB)? raise {
@@ -2111,7 +2111,7 @@ pub fn[TA, TB] finditerator(
 
 ///|
 /// `firstIterator`
-pub fn[TA, TB, TC] firstiterator(
+fn[TA, TB, TC] firstiterator(
   x291 : ((TB, TC)) -> TA? raise,
   x292 : Iterator[TB, TC]?,
 ) -> TA? raise {
@@ -2131,7 +2131,7 @@ pub fn[TA, TB, TC] firstiterator(
 
 ///|
 /// `compareIterator`
-pub fn[TA, TB, TC, TD] compareiterator(
+fn[TA, TB, TC, TD] compareiterator(
   x293 : (TB) -> ((TA) -> Int64 raise) raise,
   x294 : (TD) -> ((TC) -> Int64 raise) raise,
   x295 : Iterator[TB, TD]?,
@@ -2167,7 +2167,7 @@ pub fn[TA, TB, TC, TD] compareiterator(
 
 ///|
 /// `equalIterator`
-pub fn[TA, TB, TC, TD] equaliterator(
+fn[TA, TB, TC, TD] equaliterator(
   x297 : (TB) -> ((TA) -> Bool raise) raise,
   x298 : (TD) -> ((TC) -> Bool raise) raise,
   x299 : Iterator[TB, TD]?,
@@ -2204,7 +2204,7 @@ pub(all) enum Map[TA, TB] {
 
 ///|
 /// `newMap`
-pub fn[TA, TB] newmap(
+fn[TA, TB] newmap(
   x301 : (TA) -> ((TA) -> Int64 raise) raise,
 ) -> Map[TA, TB] raise {
   let comparekey = x301
@@ -2214,7 +2214,7 @@ pub fn[TA, TB] newmap(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton(
+fn[TA, TB] singleton(
   x302 : (TA) -> ((TA) -> Int64 raise) raise,
   x303 : (TA, TB),
 ) -> Map[TA, TB] raise {
@@ -2226,7 +2226,7 @@ pub fn[TA, TB] singleton(
 
 ///|
 /// `size`
-pub fn[TA, TB] size(x304 : Map[TA, TB]) -> Int64 raise {
+fn[TA, TB] size(x304 : Map[TA, TB]) -> Int64 raise {
   match x304 {
     Map::Map(_, tree) => treesize(tree)
   }
@@ -2234,14 +2234,14 @@ pub fn[TA, TB] size(x304 : Map[TA, TB]) -> Int64 raise {
 
 ///|
 /// `null`
-pub fn[TA, TB] null_v1(x305 : Map[TA, TB]) -> Bool raise {
+fn[TA, TB] null_v1(x305 : Map[TA, TB]) -> Bool raise {
   let m = x305
   size(m) == 0L
 }
 
 ///|
 /// `peekKey`
-pub fn[TA, TB] peekkey(x306 : Map[TA, TB]) -> ((TA) -> (TA, TB)? raise) raise {
+fn[TA, TB] peekkey(x306 : Map[TA, TB]) -> ((TA) -> (TA, TB)? raise) raise {
   match x306 {
     Map::Map(comparekey, tree) =>
       fn(x307 : TA) -> (TA, TB)? raise {
@@ -2253,7 +2253,7 @@ pub fn[TA, TB] peekkey(x306 : Map[TA, TB]) -> ((TA) -> (TA, TB)? raise) raise {
 
 ///|
 /// `peek`
-pub fn[TA, TB] peek(x308 : Map[TB, TA]) -> ((TB) -> TA? raise) raise {
+fn[TA, TB] peek(x308 : Map[TB, TA]) -> ((TB) -> TA? raise) raise {
   match x308 {
     Map::Map(comparekey, tree) =>
       fn(x309 : TB) -> TA? raise {
@@ -2265,7 +2265,7 @@ pub fn[TA, TB] peek(x308 : Map[TB, TA]) -> ((TB) -> TA? raise) raise {
 
 ///|
 /// `inDomain`
-pub fn[TA, TB] indomain(x310 : TA, x311 : Map[TA, TB]) -> Bool raise {
+fn[TA, TB] indomain(x310 : TA, x311 : Map[TA, TB]) -> Bool raise {
   let key = x310
   let m = x311
   is_some(peek(m)(key))
@@ -2284,7 +2284,7 @@ pub fn[TA, TB] get(x312 : Map[TB, TA], x313 : TB) -> TA raise {
 
 ///|
 /// `pick`
-pub fn[TA, TB] pick(x314 : Map[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] pick(x314 : Map[TA, TB]) -> (TA, TB) raise {
   match x314 {
     Map::Map(_, tree) => treepick(tree)
   }
@@ -2292,7 +2292,7 @@ pub fn[TA, TB] pick(x314 : Map[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `nth`
-pub fn[TA, TB] nth(x315 : Map[TA, TB]) -> ((Int64) -> (TA, TB) raise) raise {
+fn[TA, TB] nth(x315 : Map[TA, TB]) -> ((Int64) -> (TA, TB) raise) raise {
   match x315 {
     Map::Map(_, tree) =>
       fn(x316 : Int64) -> (TA, TB) raise {
@@ -2304,7 +2304,7 @@ pub fn[TA, TB] nth(x315 : Map[TA, TB]) -> ((Int64) -> (TA, TB) raise) raise {
 
 ///|
 /// `random`
-pub fn[TA, TB] random(x317 : Map[TA, TB]) -> (TA, TB) raise {
+fn[TA, TB] random(x317 : Map[TA, TB]) -> (TA, TB) raise {
   let m = x317
   let n = size(m)
   if n == 0L {
@@ -2317,7 +2317,7 @@ pub fn[TA, TB] random(x317 : Map[TA, TB]) -> (TA, TB) raise {
 
 ///|
 /// `insert`
-pub fn[TA, TB] insert(
+fn[TA, TB] insert(
   x319 : Map[TA, TB],
 ) -> (((TA, TB)) -> Map[TA, TB] raise) raise {
   match x319 {
@@ -2332,7 +2332,7 @@ pub fn[TA, TB] insert(
 
 ///|
 /// `insertList`
-pub fn[TA, TB] insertlist(
+fn[TA, TB] insertlist(
   x321 : Map[TA, TB],
 ) -> ((@list.List[(TA, TB)]) -> Map[TA, TB] raise) raise {
   let m = x321
@@ -2355,7 +2355,7 @@ fn[TC, TD] ins_l(x323 : (TC, TD), x324 : Map[TC, TD]) -> Map[TC, TD] raise {
 
 ///|
 /// `delete`
-pub fn[TA, TB] delete(x327 : Map[TA, TB]) -> ((TA) -> Map[TA, TB] raise) raise {
+fn[TA, TB] delete(x327 : Map[TA, TB]) -> ((TA) -> Map[TA, TB] raise) raise {
   match x327 {
     Map::Map(comparekey, tree) =>
       fn(x328 : TA) -> Map[TA, TB] raise {
@@ -2368,7 +2368,7 @@ pub fn[TA, TB] delete(x327 : Map[TA, TB]) -> ((TA) -> Map[TA, TB] raise) raise {
 
 ///|
 /// `remove`
-pub fn[TA, TB] remove(x329 : Map[TA, TB], x330 : TA) -> Map[TA, TB] raise {
+fn[TA, TB] remove(x329 : Map[TA, TB], x330 : TA) -> Map[TA, TB] raise {
   let m = x329
   let key = x330
   if indomain(key, m) {
@@ -2380,7 +2380,7 @@ pub fn[TA, TB] remove(x329 : Map[TA, TB], x330 : TA) -> Map[TA, TB] raise {
 
 ///|
 /// `deletePick`
-pub fn[TA, TB] deletepick(x331 : Map[TA, TB]) -> ((TA, TB), Map[TA, TB]) raise {
+fn[TA, TB] deletepick(x331 : Map[TA, TB]) -> ((TA, TB), Map[TA, TB]) raise {
   match x331 {
     Map::Map(comparekey, tree) => {
       let (key_value, tree_1) = treedeletepick(tree)
@@ -2391,7 +2391,7 @@ pub fn[TA, TB] deletepick(x331 : Map[TA, TB]) -> ((TA, TB), Map[TA, TB]) raise {
 
 ///|
 /// `deleteNth`
-pub fn[TA, TB] deletenth(
+fn[TA, TB] deletenth(
   x332 : Map[TA, TB],
 ) -> ((Int64) -> ((TA, TB), Map[TA, TB]) raise) raise {
   match x332 {
@@ -2406,7 +2406,7 @@ pub fn[TA, TB] deletenth(
 
 ///|
 /// `deleteRandom`
-pub fn[TA, TB] deleterandom(
+fn[TA, TB] deleterandom(
   x334 : Map[TA, TB],
 ) -> ((TA, TB), Map[TA, TB]) raise {
   let m = x334
@@ -2493,7 +2493,7 @@ pub fn[TA, TB, TC, TD] intersect(
 
 ///|
 /// `mkIterator`
-pub fn[TA, TB] mkiterator(x346 : Map[TA, TB]) -> Iterator[TA, TB]? raise {
+fn[TA, TB] mkiterator(x346 : Map[TA, TB]) -> Iterator[TA, TB]? raise {
   match x346 {
     Map::Map(_, tree) => treemkiterator(tree)
   }
@@ -2501,7 +2501,7 @@ pub fn[TA, TB] mkiterator(x346 : Map[TA, TB]) -> Iterator[TA, TB]? raise {
 
 ///|
 /// `mkRevIterator`
-pub fn[TA, TB] mkreviterator(x347 : Map[TA, TB]) -> Iterator[TA, TB]? raise {
+fn[TA, TB] mkreviterator(x347 : Map[TA, TB]) -> Iterator[TA, TB]? raise {
   match x347 {
     Map::Map(_, tree) => treemkreviterator(tree)
   }
@@ -2509,7 +2509,7 @@ pub fn[TA, TB] mkreviterator(x347 : Map[TA, TB]) -> Iterator[TA, TB]? raise {
 
 ///|
 /// `mapPartial`
-pub fn[TA, TB, TC] mappartial(
+fn[TA, TB, TC] mappartial(
   x348 : ((TA, TC)) -> TB? raise,
   x349 : Map[TA, TC],
 ) -> Map[TA, TB] raise {
@@ -2524,7 +2524,7 @@ pub fn[TA, TB, TC] mappartial(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map(
+fn[TA, TB, TC] map(
   x350 : ((TA, TC)) -> TB raise,
   x351 : Map[TA, TC],
 ) -> Map[TA, TB] raise {
@@ -2539,7 +2539,7 @@ pub fn[TA, TB, TC] map(
 
 ///|
 /// `transform`
-pub fn[TA, TB, TC] transform(
+fn[TA, TB, TC] transform(
   x352 : (TC) -> TB raise,
 ) -> ((Map[TA, TC]) -> Map[TA, TB] raise) raise {
   let f = x352
@@ -2556,7 +2556,7 @@ pub fn[TA, TB, TC] transform(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter(
+fn[TA, TB] filter(
   x356 : ((TA, TB)) -> Bool raise,
 ) -> ((Map[TA, TB]) -> Map[TA, TB] raise) raise {
   let pred = x356
@@ -2573,7 +2573,7 @@ pub fn[TA, TB] filter(
 
 ///|
 /// `partition`
-pub fn[TA, TB] partition(
+fn[TA, TB] partition(
   x360 : ((TA, TB)) -> Bool raise,
 ) -> ((Map[TA, TB]) -> (Map[TA, TB], Map[TA, TB]) raise) raise {
   let p = x360
@@ -2590,7 +2590,7 @@ pub fn[TA, TB] partition(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v1(
+fn[TA, TB, TC] foldl_v1(
   x365 : ((TB, TC, TA)) -> TA raise,
   x366 : TA,
   x367 : Map[TB, TC],
@@ -2603,7 +2603,7 @@ pub fn[TA, TB, TC] foldl_v1(
 
 ///|
 /// `foldr`
-pub fn[TA, TB, TC] foldr_v1(
+fn[TA, TB, TC] foldr_v1(
   x368 : ((TB, TC, TA)) -> TA raise,
   x369 : TA,
   x370 : Map[TB, TC],
@@ -2616,7 +2616,7 @@ pub fn[TA, TB, TC] foldr_v1(
 
 ///|
 /// `app`
-pub fn[TA, TB] app(
+fn[TA, TB] app(
   x371 : ((TA, TB)) -> Unit raise,
   x372 : Map[TA, TB],
 ) -> Unit raise {
@@ -2634,7 +2634,7 @@ pub fn[TA, TB] app(
 
 ///|
 /// `findl`
-pub fn[TA, TB] findl(
+fn[TA, TB] findl(
   x374 : ((TA, TB)) -> Bool raise,
   x375 : Map[TA, TB],
 ) -> (TA, TB)? raise {
@@ -2645,7 +2645,7 @@ pub fn[TA, TB] findl(
 
 ///|
 /// `findr`
-pub fn[TA, TB] findr(
+fn[TA, TB] findr(
   x376 : ((TA, TB)) -> Bool raise,
   x377 : Map[TA, TB],
 ) -> (TA, TB)? raise {
@@ -2656,7 +2656,7 @@ pub fn[TA, TB] findr(
 
 ///|
 /// `firstl`
-pub fn[TA, TB, TC] firstl(
+fn[TA, TB, TC] firstl(
   x378 : ((TB, TC)) -> TA? raise,
   x379 : Map[TB, TC],
 ) -> TA? raise {
@@ -2667,7 +2667,7 @@ pub fn[TA, TB, TC] firstl(
 
 ///|
 /// `firstr`
-pub fn[TA, TB, TC] firstr(
+fn[TA, TB, TC] firstr(
   x380 : ((TB, TC)) -> TA? raise,
   x381 : Map[TB, TC],
 ) -> TA? raise {
@@ -2678,7 +2678,7 @@ pub fn[TA, TB, TC] firstr(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists(
+fn[TA, TB] exists(
   x382 : ((TA, TB)) -> Bool raise,
   x383 : Map[TA, TB],
 ) -> Bool raise {
@@ -2689,7 +2689,7 @@ pub fn[TA, TB] exists(
 
 ///|
 /// `all`
-pub fn[TA, TB] all(
+fn[TA, TB] all(
   x384 : ((TA, TB)) -> Bool raise,
 ) -> ((Map[TA, TB]) -> Bool raise) raise {
   let p = x384
@@ -2705,7 +2705,7 @@ pub fn[TA, TB] all(
 
 ///|
 /// `count`
-pub fn[TA, TB] count(
+fn[TA, TB] count(
   x388 : ((TA, TB)) -> Bool raise,
 ) -> ((Map[TA, TB]) -> Int64 raise) raise {
   let pred = x388
@@ -2724,7 +2724,7 @@ pub fn[TA, TB] count(
 
 ///|
 /// `compare`
-pub fn[TA, TB] compare_v1(
+fn[TA, TB] compare_v1(
   x392 : (TA) -> ((TA) -> Int64 raise) raise,
   x393 : Map[TB, TA],
   x394 : Map[TB, TA],
@@ -2753,7 +2753,7 @@ pub fn[TA, TB] compare_v1(
 
 ///|
 /// `equal`
-pub fn[TA, TB] equal(
+fn[TA, TB] equal(
   x396 : (TA) -> ((TA) -> Bool raise) raise,
   x397 : Map[TB, TA],
   x398 : Map[TB, TA],
@@ -2789,7 +2789,7 @@ pub fn[TA, TB] equal(
 
 ///|
 /// `unionDomain`
-pub fn[TA, TB] uniondomain(
+fn[TA, TB] uniondomain(
   x404 : Map[TA, TB],
 ) -> ((Map[TA, TB]) -> Map[TA, TB] raise) raise {
   match x404 {
@@ -2807,7 +2807,7 @@ pub fn[TA, TB] uniondomain(
 
 ///|
 /// `uncurriedUnionDomain`
-pub fn[TA, TB] uncurrieduniondomain(
+fn[TA, TB] uncurrieduniondomain(
   x406 : Map[TA, TB],
   x407 : Map[TA, TB],
 ) -> Map[TA, TB] raise {
@@ -2817,7 +2817,7 @@ pub fn[TA, TB] uncurrieduniondomain(
 
 ///|
 /// `unionListDomain`
-pub fn[TA, TB] unionlistdomain(
+fn[TA, TB] unionlistdomain(
   x408 : @list.List[Map[TA, TB]],
 ) -> Map[TA, TB] raise {
   let ms = x408
@@ -2836,7 +2836,7 @@ pub fn[TA, TB] unionlistdomain(
 
 ///|
 /// `intersectDomain`
-pub fn[TA, TB] intersectdomain(
+fn[TA, TB] intersectdomain(
   x410 : Map[TA, TB],
 ) -> ((Map[TA, TB]) -> Map[TA, TB] raise) raise {
   match x410 {
@@ -2854,7 +2854,7 @@ pub fn[TA, TB] intersectdomain(
 
 ///|
 /// `uncurriedIntersectDomain`
-pub fn[TA, TB] uncurriedintersectdomain(
+fn[TA, TB] uncurriedintersectdomain(
   x412 : Map[TA, TB],
   x413 : Map[TA, TB],
 ) -> Map[TA, TB] raise {
@@ -2864,7 +2864,7 @@ pub fn[TA, TB] uncurriedintersectdomain(
 
 ///|
 /// `intersectListDomain`
-pub fn[TA, TB] intersectlistdomain(
+fn[TA, TB] intersectlistdomain(
   x414 : @list.List[Map[TA, TB]],
 ) -> Map[TA, TB] raise {
   let ms = x414
@@ -2883,7 +2883,7 @@ pub fn[TA, TB] intersectlistdomain(
 
 ///|
 /// `differenceDomain`
-pub fn[TA, TB] differencedomain(
+fn[TA, TB] differencedomain(
   x416 : Map[TA, TB],
 ) -> ((Map[TA, TB]) -> Map[TA, TB] raise) raise {
   match x416 {
@@ -2901,7 +2901,7 @@ pub fn[TA, TB] differencedomain(
 
 ///|
 /// `symmetricDifferenceDomain`
-pub fn[TA, TB] symmetricdifferencedomain(
+fn[TA, TB] symmetricdifferencedomain(
   x418 : Map[TA, TB],
   x419 : Map[TA, TB],
 ) -> Map[TA, TB] raise {
@@ -2930,7 +2930,7 @@ pub fn[TA, TB] equaldomain(
 
 ///|
 /// `subsetDomain`
-pub fn[TA, TB] subsetdomain(
+fn[TA, TB] subsetdomain(
   x425 : Map[TA, TB],
 ) -> ((Map[TA, TB]) -> Bool raise) raise {
   match x425 {
@@ -2945,7 +2945,7 @@ pub fn[TA, TB] subsetdomain(
 
 ///|
 /// `disjointDomain`
-pub fn[TA, TB] disjointdomain(
+fn[TA, TB] disjointdomain(
   x427 : Map[TA, TB],
   x428 : Map[TA, TB],
 ) -> Bool raise {
@@ -2956,7 +2956,7 @@ pub fn[TA, TB] disjointdomain(
 
 ///|
 /// `keys`
-pub fn[TA, TB] keys(x429 : Map[TA, TB]) -> @list.List[TA] raise {
+fn[TA, TB] keys(x429 : Map[TA, TB]) -> @list.List[TA] raise {
   let m = x429
   foldr_v1(
     fn(x430 : (TA, TB, @list.List[TA])) -> @list.List[TA] raise {
@@ -3027,7 +3027,7 @@ pub(all) enum Set[TA] {
 
 ///|
 /// `dest`
-pub fn[TA] dest(x438 : Set[TA]) -> Map1[TA, Unit] raise {
+fn[TA] dest(x438 : Set[TA]) -> Map1[TA, Unit] raise {
   match x438 {
     Set::Set(m) => m
   }
@@ -3076,7 +3076,7 @@ pub fn[TA, TB] domain(x447 : Map[TA, TB]) -> Set[TA] raise {
 
 ///|
 /// `empty`
-pub fn[TA] empty(x449 : (TA) -> ((TA) -> Int64 raise) raise) -> Set[TA] raise {
+fn[TA] empty(x449 : (TA) -> ((TA) -> Int64 raise) raise) -> Set[TA] raise {
   let cmp = x449
   Set::Set(newmap(cmp))
 }
@@ -3094,7 +3094,7 @@ pub fn[TA] singleton_v1(
 
 ///|
 /// `null`
-pub fn[TA] null_v2(x452 : Set[TA]) -> Bool raise {
+fn[TA] null_v2(x452 : Set[TA]) -> Bool raise {
   match x452 {
     Set::Set(m) => null_v1(m)
   }
@@ -3102,7 +3102,7 @@ pub fn[TA] null_v2(x452 : Set[TA]) -> Bool raise {
 
 ///|
 /// `size`
-pub fn[TA] size_v1(x453 : Set[TA]) -> Int64 raise {
+fn[TA] size_v1(x453 : Set[TA]) -> Int64 raise {
   match x453 {
     Set::Set(m) => size(m)
   }
@@ -3169,7 +3169,7 @@ pub fn[TA] random_v1(x461 : Set[TA]) -> TA raise {
 
 ///|
 /// `add`
-pub fn[TA] add(x462 : Set[TA]) -> ((TA) -> Set[TA] raise) raise {
+fn[TA] add(x462 : Set[TA]) -> ((TA) -> Set[TA] raise) raise {
   match x462 {
     Set::Set(m) =>
       fn(x463 : TA) -> Set[TA] raise {
@@ -3182,14 +3182,14 @@ pub fn[TA] add(x462 : Set[TA]) -> ((TA) -> Set[TA] raise) raise {
 
 ///|
 /// `uncurriedAdd`
-pub fn[TA] uncurriedadd(x464 : TA, x465 : Set[TA]) -> Set[TA] raise {
+fn[TA] uncurriedadd(x464 : TA, x465 : Set[TA]) -> Set[TA] raise {
   let (elt, set) = (x464, x465)
   add(set)(elt)
 }
 
 ///|
 /// `addList`
-pub fn[TA] addlist(x466 : Set[TA]) -> ((@list.List[TA]) -> Set[TA] raise) raise {
+fn[TA] addlist(x466 : Set[TA]) -> ((@list.List[TA]) -> Set[TA] raise) raise {
   let set = x466
   (x469 : @list.List[TA]) => {
     foldl(
@@ -3287,7 +3287,7 @@ pub fn[TA] unionlist(x480 : @list.List[Set[TA]]) -> Set[TA] raise {
 
 ///|
 /// `intersect`
-pub fn[TA] intersect_v1(x481 : Set[TA]) -> ((Set[TA]) -> Set[TA] raise) raise {
+fn[TA] intersect_v1(x481 : Set[TA]) -> ((Set[TA]) -> Set[TA] raise) raise {
   match x481 {
     Set::Set(m1) =>
       fn(x482 : Set[TA]) -> Set[TA] raise {
@@ -3411,7 +3411,7 @@ pub fn[TA, TB] foldl_v2(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v2(
+fn[TA, TB] foldr_v2(
   x506 : ((TB, TA)) -> TA raise,
 ) -> ((TA) -> ((Set[TB]) -> TA raise) raise) raise {
   let f = x506
@@ -3475,7 +3475,7 @@ pub fn[TA] findr_v1(
 
 ///|
 /// `firstl`
-pub fn[TA, TB] firstl_v1(
+fn[TA, TB] firstl_v1(
   x519 : (TB) -> TA? raise,
 ) -> ((Set[TB]) -> TA? raise) raise {
   let f = x519
@@ -3558,7 +3558,7 @@ pub fn[TA] count_v1(
 
 ///|
 /// `compareValue`
-pub fn comparevalue(x539 : Unit, x540 : Unit) -> Int64 raise {
+fn comparevalue(x539 : Unit, x540 : Unit) -> Int64 raise {
   let _ = x539
   let _ = x540
   0L
@@ -3566,7 +3566,7 @@ pub fn comparevalue(x539 : Unit, x540 : Unit) -> Int64 raise {
 
 ///|
 /// `equalValue`
-pub fn equalvalue(x541 : Unit, x542 : Unit) -> Bool raise {
+fn equalvalue(x541 : Unit, x542 : Unit) -> Bool raise {
   let _ = x541
   let _ = x542
   true
@@ -3723,7 +3723,7 @@ pub type T = Int64
 
 ///|
 /// `compare`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v3(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v3(
   x : TA,
 ) -> ((TA) -> Int64 raise) raise {
   let f : (TA) -> ((TA) -> Int64 raise) raise = x566 => {
@@ -3742,20 +3742,20 @@ pub type T1[TA] = @omap.T[Key, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v1() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v1() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty(x568 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty(x568 : @omap.T[TA, TB]) -> Bool raise {
   let m = x568
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mem(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mem(
   x569 : TA,
   x570 : @omap.T[TA, TB],
 ) -> Bool raise {
@@ -3766,7 +3766,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mem(
 
 ///|
 /// `add`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_v1(
   x571 : TA,
   x572 : TB,
   x573 : @omap.T[TA, TB],
@@ -3792,7 +3792,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] update(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v2(x577 : TA, x578 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v2(x577 : TA, x578 : TB) -> @omap.T[TA, TB] raise {
   let x = x577
   let d = x578
   @omap.singleton(x, d)
@@ -3800,7 +3800,7 @@ pub fn[TA, TB] singleton_v2(x577 : TA, x578 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove_v2(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove_v2(
   x579 : TA,
   x580 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -3811,7 +3811,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove_v2(
 
 ///|
 /// `merge`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] merge_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] merge_v1(
   x581 : (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise,
   x582 : @omap.T[TA, TD],
   x583 : @omap.T[TA, TC],
@@ -3874,7 +3874,7 @@ pub fn[TA, TB, TC] iter(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold(
+fn[TA, TB, TC] fold(
   x595 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x596 : @omap.T[TC, TB],
   x597 : TA,
@@ -3898,7 +3898,7 @@ pub fn[TA, TB] for_all(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v2(
+fn[TA, TB] exists_v2(
   x600 : (TB) -> ((TA) -> Bool raise) raise,
   x601 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -3909,7 +3909,7 @@ pub fn[TA, TB] exists_v2(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v2(
+fn[TA, TB] filter_v2(
   x602 : (TA) -> ((TB) -> Bool raise) raise,
   x603 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -3942,14 +3942,14 @@ pub fn[TA, TB] partition_v2(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal(x608 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal(x608 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x608
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings(x609 : @omap.T[TA, TB]) -> @list.List[(TA, TB)] raise {
+fn[TA, TB] bindings(x609 : @omap.T[TA, TB]) -> @list.List[(TA, TB)] raise {
   let s = x609
   @omap.bindings(s)
 }
@@ -4009,7 +4009,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] split(
 
 ///|
 /// `find`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] find_v1(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] find_v1(
   x618 : TB,
   x619 : @omap.T[TB, TA],
 ) -> TA raise {
@@ -4075,7 +4075,7 @@ pub fn[TA, TB] find_last_opt(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v2(
+fn[TA, TB, TC] map_v2(
   x630 : (TC) -> TB raise,
   x631 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -4101,14 +4101,14 @@ pub type Map2[TA] = T1[TA]
 
 ///|
 /// `newMap`
-pub fn[TA, TB] newmap_v1(x634 : Unit) -> @omap.T[TA, TB] raise {
+fn[TA, TB] newmap_v1(x634 : Unit) -> @omap.T[TA, TB] raise {
   let _ = x634
   empty_v1()
 }
 
 ///|
 /// `null`
-pub fn[TA, TB] null_v3(x : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] null_v3(x : @omap.T[TA, TB]) -> Bool raise {
   let f : (@omap.T[TA, TB]) -> Bool raise = is_empty
   f(x)
 }
@@ -4122,14 +4122,14 @@ pub fn[TA, TB] singleton_v3(x635 : TA, x636 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `size`
-pub fn[TA, TB] size_v2(x : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] size_v2(x : @omap.T[TA, TB]) -> Int64 raise {
   let f : (@omap.T[TA, TB]) -> Int64 raise = cardinal
   f(x)
 }
 
 ///|
 /// `get`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] get_v1(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] get_v1(
   x637 : @omap.T[TB, TA],
   x638 : TB,
 ) -> TA raise {
@@ -4143,7 +4143,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] get_v1(
 
 ///|
 /// `peek`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] peek_v2(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] peek_v2(
   x639 : @omap.T[TB, TA],
   x640 : TB,
 ) -> TA? raise {
@@ -4157,7 +4157,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] peek_v2(
 
 ///|
 /// `insert`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] insert_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] insert_v1(
   x641 : @omap.T[TA, TB],
   x642 : (TA, TB),
 ) -> @omap.T[TA, TB] raise {
@@ -4191,7 +4191,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v2(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v3(
+fn[TA, TB, TC] foldl_v3(
   x647 : ((TB, TC, TA)) -> TA raise,
   x648 : TA,
   x649 : @omap.T[TB, TC],
@@ -4212,7 +4212,7 @@ pub fn[TA, TB, TC] foldl_v3(
 
 ///|
 /// `foldr`
-pub fn[TA, TB, TC] foldr_v3(
+fn[TA, TB, TC] foldr_v3(
   x : ((TB, TC, TA)) -> TA raise,
 ) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise {
   let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise = x652 => {
@@ -4223,7 +4223,7 @@ pub fn[TA, TB, TC] foldr_v3(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v3(
+fn[TA, TB] filter_v3(
   x655 : ((TA, TB)) -> Bool raise,
 ) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise {
   let f = x655
@@ -4243,7 +4243,7 @@ pub fn[TA, TB] filter_v3(
 
 ///|
 /// `inDomain`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] indomain_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] indomain_v1(
   x : TA,
 ) -> ((@omap.T[TA, TB]) -> Bool raise) raise {
   let f : (TA) -> ((@omap.T[TA, TB]) -> Bool raise) raise = x660 => {
@@ -4293,7 +4293,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] union_v3(
 
 ///|
 /// `delete`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] delete_v2(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] delete_v2(
   x670 : @omap.T[TA, TB],
   x671 : TA,
 ) -> @omap.T[TA, TB] raise {
@@ -4344,7 +4344,7 @@ pub fn[TA, TB, TC] transform_v2(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v3(
+fn[TA, TB] exists_v3(
   x679 : ((TA, TB)) -> Bool raise,
 ) -> ((@omap.T[TA, TB]) -> Bool raise) raise {
   let f = x679
@@ -4368,7 +4368,7 @@ pub type T2 = String
 
 ///|
 /// `compare`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v5(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v5(
   x : TA,
 ) -> ((TA) -> Int64 raise) raise {
   let f : (TA) -> ((TA) -> Int64 raise) raise = x684 => {
@@ -4387,20 +4387,20 @@ pub type T3[TA] = @omap.T[Key1, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v2() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v2() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v1(x686 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v1(x686 : @omap.T[TA, TB]) -> Bool raise {
   let m = x686
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mem_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mem_v1(
   x687 : TA,
   x688 : @omap.T[TA, TB],
 ) -> Bool raise {
@@ -4411,7 +4411,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] mem_v1(
 
 ///|
 /// `add`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_v2(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] add_v2(
   x689 : TA,
   x690 : TB,
   x691 : @omap.T[TA, TB],
@@ -4437,7 +4437,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] update_v1(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v4(x695 : TA, x696 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v4(x695 : TA, x696 : TB) -> @omap.T[TA, TB] raise {
   let x = x695
   let d = x696
   @omap.singleton(x, d)
@@ -4445,7 +4445,7 @@ pub fn[TA, TB] singleton_v4(x695 : TA, x696 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove_v3(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove_v3(
   x697 : TA,
   x698 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -4456,7 +4456,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] remove_v3(
 
 ///|
 /// `merge`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] merge_v2(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC, TD] merge_v2(
   x699 : (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise,
   x700 : @omap.T[TA, TD],
   x701 : @omap.T[TA, TC],
@@ -4519,7 +4519,7 @@ pub fn[TA, TB, TC] iter_v1(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v1(
+fn[TA, TB, TC] fold_v1(
   x713 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x714 : @omap.T[TC, TB],
   x715 : TA,
@@ -4543,7 +4543,7 @@ pub fn[TA, TB] for_all_v1(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v4(
+fn[TA, TB] exists_v4(
   x718 : (TB) -> ((TA) -> Bool raise) raise,
   x719 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -4554,7 +4554,7 @@ pub fn[TA, TB] exists_v4(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v4(
+fn[TA, TB] filter_v4(
   x720 : (TA) -> ((TB) -> Bool raise) raise,
   x721 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -4587,14 +4587,14 @@ pub fn[TA, TB] partition_v3(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v1(x726 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v1(x726 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x726
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v1(
+fn[TA, TB] bindings_v1(
   x727 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x727
@@ -4656,7 +4656,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] split_v1(
 
 ///|
 /// `find`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] find_v2(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] find_v2(
   x736 : TB,
   x737 : @omap.T[TB, TA],
 ) -> TA raise {
@@ -4722,7 +4722,7 @@ pub fn[TA, TB] find_last_opt_v1(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v3(
+fn[TA, TB, TC] map_v3(
   x748 : (TC) -> TB raise,
   x749 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -4838,7 +4838,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] fromlist_v3(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v4(
+fn[TA, TB, TC] foldl_v4(
   x765 : ((TB, TC, TA)) -> TA raise,
   x766 : TA,
   x767 : @omap.T[TB, TC],
@@ -5015,7 +5015,7 @@ pub type T4 = Int64
 
 ///|
 /// `compare`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v7(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v7(
   x : TA,
 ) -> ((TA) -> Int64 raise) raise {
   let f : (TA) -> ((TA) -> Int64 raise) raise = x802 => {
@@ -5034,20 +5034,20 @@ pub type T5 = @oset.T[Elt]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v3() -> @oset.T[TA] {
+fn[TA] empty_v3() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v2(x804 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v2(x804 : @oset.T[TA]) -> Bool raise {
   let s = x804
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] mem_v2(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] mem_v2(
   x805 : TA,
   x806 : @oset.T[TA],
 ) -> Bool raise {
@@ -5058,7 +5058,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] mem_v2(
 
 ///|
 /// `add`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v3(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v3(
   x807 : TA,
   x808 : @oset.T[TA],
 ) -> @oset.T[TA] raise {
@@ -5069,14 +5069,14 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v3(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v6(x809 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v6(x809 : TA) -> @oset.T[TA] raise {
   let x = x809
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] remove_v4(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] remove_v4(
   x810 : TA,
   x811 : @oset.T[TA],
 ) -> @oset.T[TA] raise {
@@ -5087,7 +5087,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] remove_v4(
 
 ///|
 /// `union`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union_v6(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] union_v6(
   x812 : @oset.T[TA],
   x813 : @oset.T[TA],
 ) -> @oset.T[TA] raise {
@@ -5098,7 +5098,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] union_v6(
 
 ///|
 /// `inter`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] inter(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] inter(
   x814 : @oset.T[TA],
   x815 : @oset.T[TA],
 ) -> @oset.T[TA] raise {
@@ -5120,7 +5120,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] disjoint_v1(
 
 ///|
 /// `diff`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] diff(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] diff(
   x818 : @oset.T[TA],
   x819 : @oset.T[TA],
 ) -> @oset.T[TA] raise {
@@ -5131,7 +5131,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] diff(
 
 ///|
 /// `compare`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v8(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v8(
   x820 : @oset.T[TA],
   x821 : @oset.T[TA],
 ) -> Int64 raise {
@@ -5142,7 +5142,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v8(
 
 ///|
 /// `equal`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v4(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v4(
   x822 : @oset.T[TA],
   x823 : @oset.T[TA],
 ) -> Bool raise {
@@ -5153,7 +5153,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v4(
 
 ///|
 /// `subset`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] subset_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] subset_v1(
   x824 : @oset.T[TA],
   x825 : @oset.T[TA],
 ) -> Bool raise {
@@ -5186,7 +5186,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] map_v4(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v2(
+fn[TA, TB] fold_v2(
   x830 : (TB) -> ((TA) -> TA raise) raise,
   x831 : @oset.T[TB],
   x832 : TA,
@@ -5199,7 +5199,7 @@ pub fn[TA, TB] fold_v2(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v2(
+fn[TA] for_all_v2(
   x833 : (TA) -> Bool raise,
   x834 : @oset.T[TA],
 ) -> Bool raise {
@@ -5210,7 +5210,7 @@ pub fn[TA] for_all_v2(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v6(
+fn[TA] exists_v6(
   x835 : (TA) -> Bool raise,
   x836 : @oset.T[TA],
 ) -> Bool raise {
@@ -5254,14 +5254,14 @@ pub fn[TA] partition_v4(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v2(x843 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v2(x843 : @oset.T[TA]) -> Int64 raise {
   let s = x843
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements(x844 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements(x844 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x844
   @oset.elements(s)
 }
@@ -5296,7 +5296,7 @@ pub fn[TA] max_elt_opt(x848 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v2(x849 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v2(x849 : @oset.T[TA]) -> TA raise {
   let s = x849
   @oset.choose(s)
 }
@@ -5402,7 +5402,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] compare_v9(
 
 ///|
 /// `add`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v4(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v4(
   x867 : @oset.T[TA],
   x868 : TA,
 ) -> @oset.T[TA] raise {
@@ -5413,7 +5413,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] add_v4(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v5(
+fn[TA, TB] foldr_v5(
   x869 : ((TB, TA)) -> TA raise,
   x870 : TA,
   x871 : @oset.T[TB],
@@ -5436,7 +5436,7 @@ pub fn[TA, TB] foldr_v5(
 
 ///|
 /// `foldl`
-pub fn[TA, TB] foldl_v5(
+fn[TA, TB] foldl_v5(
   x : ((TB, TA)) -> TA raise,
 ) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise {
   let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise = x874 => {
@@ -5447,7 +5447,7 @@ pub fn[TA, TB] foldl_v5(
 
 ///|
 /// `member`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] member_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] member_v1(
   x : TA,
 ) -> ((@oset.T[TA]) -> Bool raise) raise {
   let f : (TA) -> ((@oset.T[TA]) -> Bool raise) raise = x877 => {
@@ -5458,7 +5458,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] member_v1(
 
 ///|
 /// `empty`
-pub fn[TA] empty_v4() -> @oset.T[TA] {
+fn[TA] empty_v4() -> @oset.T[TA] {
   empty_v3()
 }
 
@@ -5486,7 +5486,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] difference_v1(
 
 ///|
 /// `toList`
-pub fn[TA] tolist_v4(x : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] tolist_v4(x : @oset.T[TA]) -> @list.List[TA] raise {
   let f : (@oset.T[TA]) -> @list.List[TA] raise = elements
   f(x)
 }
@@ -5500,7 +5500,7 @@ pub fn[TA] singleton_v7(x : TA) -> @oset.T[TA] raise {
 
 ///|
 /// `null`
-pub fn[TA] null_v5(x : @oset.T[TA]) -> Bool raise {
+fn[TA] null_v5(x : @oset.T[TA]) -> Bool raise {
   let f : (@oset.T[TA]) -> Bool raise = is_empty_v2
   f(x)
 }
@@ -5552,7 +5552,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] fromlist_v4(
 
 ///|
 /// `delete`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] delete_v4(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] delete_v4(
   x888 : @oset.T[TA],
   x889 : TA,
 ) -> @oset.T[TA] raise {
@@ -5615,7 +5615,7 @@ pub fn[TA] findl_v2(x895 : (TA) -> Bool raise, x896 : @oset.T[TA]) -> TA? raise 
 
 ///|
 /// `firstl`
-pub fn[TA, TB] firstl_v2(
+fn[TA, TB] firstl_v2(
   x899 : (TB) -> TA? raise,
   x900 : @oset.T[TB],
 ) -> TA? raise {
@@ -5637,7 +5637,7 @@ pub fn[TA, TB] firstl_v2(
 
 ///|
 /// `transform`
-pub fn[TA, TB] transform_v4(
+fn[TA, TB] transform_v4(
   x903 : (TB) -> TA raise,
   x904 : @oset.T[TB],
 ) -> @list.List[TA] raise {
@@ -5773,7 +5773,7 @@ pub(all) enum Heap[TA] {
 
 ///|
 /// `rank`
-pub fn[TA] rank(x913 : Node1[TA]) -> Int64 raise {
+fn[TA] rank(x913 : Node1[TA]) -> Int64 raise {
   match x913 {
     Node1::Em => 0L
     Node1::Tr(r, _, _, _) => r
@@ -5782,7 +5782,7 @@ pub fn[TA] rank(x913 : Node1[TA]) -> Int64 raise {
 
 ///|
 /// `makeT`
-pub fn[TA] maket(
+fn[TA] maket(
   x914 : TA,
   x915 : Node1[TA],
   x916 : Node1[TA],
@@ -5798,7 +5798,7 @@ pub fn[TA] maket(
 
 ///|
 /// `merge`
-pub fn[TA] merge_v3(
+fn[TA] merge_v3(
   x918 : (TA) -> ((TA) -> Int64 raise) raise,
 ) -> (((Node1[TA], Node1[TA])) -> Node1[TA] raise) raise {
   let cmp = x918
@@ -5819,7 +5819,7 @@ pub fn[TA] merge_v3(
 
 ///|
 /// `newHeap`
-pub fn[TA] newheap(
+fn[TA] newheap(
   x921 : (TA) -> ((TA) -> Int64 raise) raise,
 ) -> Heap[TA] raise {
   let cmp = x921
@@ -5828,7 +5828,7 @@ pub fn[TA] newheap(
 
 ///|
 /// `add`
-pub fn[TA] add_v5(x922 : Heap[TA]) -> ((TA) -> Heap[TA] raise) raise {
+fn[TA] add_v5(x922 : Heap[TA]) -> ((TA) -> Heap[TA] raise) raise {
   match x922 {
     Heap::Heap(f, n, a) =>
       fn(x923 : TA) -> Heap[TA] raise {
@@ -5842,7 +5842,7 @@ pub fn[TA] add_v5(x922 : Heap[TA]) -> ((TA) -> Heap[TA] raise) raise {
 
 ///|
 /// `size`
-pub fn[TA] size_v5(x926 : Heap[TA]) -> Int64 raise {
+fn[TA] size_v5(x926 : Heap[TA]) -> Int64 raise {
   match x926 {
     Heap::Heap(_, n, _) => n
   }
@@ -5850,7 +5850,7 @@ pub fn[TA] size_v5(x926 : Heap[TA]) -> Int64 raise {
 
 ///|
 /// `null`
-pub fn[TA] null_v6(x927 : Heap[TA]) -> Bool raise {
+fn[TA] null_v6(x927 : Heap[TA]) -> Bool raise {
   let h = x927
   size_v5(h) == 0L
 }
@@ -5866,7 +5866,7 @@ pub fn[TA] top(x928 : Heap[TA]) -> TA raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v5(x929 : Heap[TA]) -> (TA, Heap[TA]) raise {
+fn[TA] remove_v5(x929 : Heap[TA]) -> (TA, Heap[TA]) raise {
   match x929 {
     Heap::Heap(_, _, Node1::Em) => raise Empty::Empty
     Heap::Heap(f, n, Node1::Tr(_, x, a, b)) => {
@@ -5937,13 +5937,13 @@ let compare_v10_c : @lib.Cell[(Name) -> ((Name) -> Int64 raise) raise] = @lib.Ce
 
 ///|
 /// `compare`
-pub fn compare_v10(x : Name) -> ((Name) -> Int64 raise) raise {
+fn compare_v10(x : Name) -> ((Name) -> Int64 raise) raise {
   compare_v10_c.get()(x)
 }
 
 ///|
 /// `equal`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v6(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v6(
   x939 : TA,
   x940 : TA,
 ) -> Bool raise {
@@ -5963,34 +5963,34 @@ let prefix_c : @lib.Cell[String] = @lib.Cell::new("prefix")
 
 ///|
 /// `prefix`
-pub fn prefix() -> String {
+fn prefix() -> String {
   prefix_c.get()
 }
 
 ///|
 /// `numName`
-pub fn numname(x941 : Int64) -> String raise {
+fn numname(x941 : Int64) -> String raise {
   let i = x941
   mkprefix(prefix(), Int64::to_string(i))
 }
 
 ///|
 /// `newName`
-pub fn newname(x942 : Unit) -> String raise {
+fn newname(x942 : Unit) -> String raise {
   let _ = x942
   numname(newint(()))
 }
 
 ///|
 /// `newNames`
-pub fn newnames(x943 : Int64) -> @list.List[String] raise {
+fn newnames(x943 : Int64) -> @list.List[String] raise {
   let n = x943
   @lib.map(numname, newints(n))
 }
 
 ///|
 /// `variantPrime`
-pub fn variantprime(
+fn variantprime(
   x944 : (String) -> Bool raise,
 ) -> ((String) -> String raise) raise {
   let avoid = x944
@@ -6007,7 +6007,7 @@ pub fn variantprime(
 
 ///|
 /// `variantNum`
-pub fn variantnum(x947 : (String) -> Bool raise, x948 : String) -> String raise {
+fn variantnum(x947 : (String) -> Bool raise, x948 : String) -> String raise {
   let avoid = x947
   let n = x948
   let isdigitorprime : (Char) -> Bool raise = fn(x949 : Char) -> Bool raise {
@@ -6040,7 +6040,7 @@ pub fn tostring_v3(x951 : String) -> String raise {
 
 ///|
 /// `fromString`
-pub fn fromstring(x952 : String) -> Name raise {
+fn fromstring(x952 : String) -> Name raise {
   let s = x952
   s
 }
@@ -6062,7 +6062,7 @@ let compare_v11_c : @lib.Cell[(Name) -> ((Name) -> Int64 raise) raise] = @lib.Ce
 
 ///|
 /// `compare`
-pub fn compare_v11(x : Name) -> ((Name) -> Int64 raise) raise {
+fn compare_v11(x : Name) -> ((Name) -> Int64 raise) raise {
   compare_v11_c.get()(x)
 }
 
@@ -6076,20 +6076,20 @@ pub type T7[TA] = @omap.T[Key2, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v5() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v5() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v3(x953 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v3(x953 : @omap.T[TA, TB]) -> Bool raise {
   let m = x953
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA] mem_v3(x954 : String, x955 : @omap.T[String, TA]) -> Bool raise {
+fn[TA] mem_v3(x954 : String, x955 : @omap.T[String, TA]) -> Bool raise {
   let x = x954
   let m = x955
   @omap.mem(compare_v11, x, m)
@@ -6097,7 +6097,7 @@ pub fn[TA] mem_v3(x954 : String, x955 : @omap.T[String, TA]) -> Bool raise {
 
 ///|
 /// `add`
-pub fn[TA] add_v6(
+fn[TA] add_v6(
   x956 : String,
   x957 : TA,
   x958 : @omap.T[String, TA],
@@ -6123,7 +6123,7 @@ pub fn[TA] update_v2(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v8(x962 : TA, x963 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v8(x962 : TA, x963 : TB) -> @omap.T[TA, TB] raise {
   let x = x962
   let d = x963
   @omap.singleton(x, d)
@@ -6131,7 +6131,7 @@ pub fn[TA, TB] singleton_v8(x962 : TA, x963 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v6(
+fn[TA] remove_v6(
   x964 : String,
   x965 : @omap.T[String, TA],
 ) -> @omap.T[Name, TA] raise {
@@ -6142,7 +6142,7 @@ pub fn[TA] remove_v6(
 
 ///|
 /// `merge`
-pub fn[TA, TB, TC] merge_v4(
+fn[TA, TB, TC] merge_v4(
   x966 : (String) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
   x967 : @omap.T[String, TC],
   x968 : @omap.T[String, TB],
@@ -6205,7 +6205,7 @@ pub fn[TA, TB, TC] iter_v3(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v3(
+fn[TA, TB, TC] fold_v3(
   x980 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x981 : @omap.T[TC, TB],
   x982 : TA,
@@ -6229,7 +6229,7 @@ pub fn[TA, TB] for_all_v3(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v8(
+fn[TA, TB] exists_v8(
   x985 : (TB) -> ((TA) -> Bool raise) raise,
   x986 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -6240,7 +6240,7 @@ pub fn[TA, TB] exists_v8(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v7(
+fn[TA, TB] filter_v7(
   x987 : (TA) -> ((TB) -> Bool raise) raise,
   x988 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -6273,14 +6273,14 @@ pub fn[TA, TB] partition_v5(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v3(x993 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v3(x993 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x993
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v2(
+fn[TA, TB] bindings_v2(
   x994 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x994
@@ -6342,7 +6342,7 @@ pub fn[TA] split_v3(
 
 ///|
 /// `find`
-pub fn[TA] find_v4(x1003 : String, x1004 : @omap.T[String, TA]) -> TA raise {
+fn[TA] find_v4(x1003 : String, x1004 : @omap.T[String, TA]) -> TA raise {
   let x = x1003
   let m = x1004
   @omap.find(compare_v11, x, m)
@@ -6405,7 +6405,7 @@ pub fn[TA, TB] find_last_opt_v3(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v5(
+fn[TA, TB, TC] map_v5(
   x1015 : (TC) -> TB raise,
   x1016 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -6431,14 +6431,14 @@ pub type Map4[TA] = T7[TA]
 
 ///|
 /// `newMap`
-pub fn[TA, TB] newmap_v3(x1019 : Unit) -> @omap.T[TA, TB] raise {
+fn[TA, TB] newmap_v3(x1019 : Unit) -> @omap.T[TA, TB] raise {
   let _ = x1019
   empty_v5()
 }
 
 ///|
 /// `null`
-pub fn[TA, TB] null_v7(x : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] null_v7(x : @omap.T[TA, TB]) -> Bool raise {
   let f : (@omap.T[TA, TB]) -> Bool raise = is_empty_v3
   f(x)
 }
@@ -6452,7 +6452,7 @@ pub fn[TA, TB] singleton_v9(x1020 : TA, x1021 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `size`
-pub fn[TA, TB] size_v6(x : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] size_v6(x : @omap.T[TA, TB]) -> Int64 raise {
   let f : (@omap.T[TA, TB]) -> Int64 raise = cardinal_v3
   f(x)
 }
@@ -6470,7 +6470,7 @@ pub fn[TA] get_v3(x1022 : @omap.T[String, TA], x1023 : String) -> TA raise {
 
 ///|
 /// `peek`
-pub fn[TA] peek_v4(x1024 : @omap.T[String, TA], x1025 : String) -> TA? raise {
+fn[TA] peek_v4(x1024 : @omap.T[String, TA], x1025 : String) -> TA? raise {
   let m = x1024
   let k = x1025
   Some(find_v4(k, m)) catch {
@@ -6481,7 +6481,7 @@ pub fn[TA] peek_v4(x1024 : @omap.T[String, TA], x1025 : String) -> TA? raise {
 
 ///|
 /// `insert`
-pub fn[TA] insert_v3(
+fn[TA] insert_v3(
   x1026 : @omap.T[String, TA],
   x1027 : (String, TA),
 ) -> @omap.T[Name, TA] raise {
@@ -6492,14 +6492,14 @@ pub fn[TA] insert_v3(
 
 ///|
 /// `toList`
-pub fn[TA, TB] tolist_v6(x : @omap.T[TA, TB]) -> @list.List[(TA, TB)] raise {
+fn[TA, TB] tolist_v6(x : @omap.T[TA, TB]) -> @list.List[(TA, TB)] raise {
   let f : (@omap.T[TA, TB]) -> @list.List[(TA, TB)] raise = bindings_v2
   f(x)
 }
 
 ///|
 /// `fromList`
-pub fn[TA] fromlist_v5(
+fn[TA] fromlist_v5(
   x1028 : @list.List[(String, TA)],
 ) -> @omap.T[Name, TA] raise {
   let l = x1028
@@ -6518,7 +6518,7 @@ pub fn[TA] fromlist_v5(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v6(
+fn[TA, TB, TC] foldl_v6(
   x1032 : ((TB, TC, TA)) -> TA raise,
   x1033 : TA,
   x1034 : @omap.T[TB, TC],
@@ -6539,7 +6539,7 @@ pub fn[TA, TB, TC] foldl_v6(
 
 ///|
 /// `foldr`
-pub fn[TA, TB, TC] foldr_v6(
+fn[TA, TB, TC] foldr_v6(
   x : ((TB, TC, TA)) -> TA raise,
 ) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise {
   let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise = x1037 => {
@@ -6550,7 +6550,7 @@ pub fn[TA, TB, TC] foldr_v6(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v8(
+fn[TA, TB] filter_v8(
   x1040 : ((TA, TB)) -> Bool raise,
 ) -> ((@omap.T[TA, TB]) -> @omap.T[TA, TB] raise) raise {
   let f = x1040
@@ -6570,7 +6570,7 @@ pub fn[TA, TB] filter_v8(
 
 ///|
 /// `inDomain`
-pub fn[TA] indomain_v3(x : Name) -> ((@omap.T[Name, TA]) -> Bool raise) raise {
+fn[TA] indomain_v3(x : Name) -> ((@omap.T[Name, TA]) -> Bool raise) raise {
   let f : (Name) -> ((@omap.T[Name, TA]) -> Bool raise) raise = (x1045 : String) => {
     x1046 => mem_v3(x1045, x1046)
   }
@@ -6579,7 +6579,7 @@ pub fn[TA] indomain_v3(x : Name) -> ((@omap.T[Name, TA]) -> Bool raise) raise {
 
 ///|
 /// `union`
-pub fn[TA] union_v9(
+fn[TA] union_v9(
   x1047 : (((String, TA), (String, TA))) -> TA? raise,
   x1048 : @omap.T[String, TA],
   x1049 : @omap.T[String, TA],
@@ -6660,7 +6660,7 @@ pub fn[TA, TB] mappartial_v4(
 
 ///|
 /// `transform`
-pub fn[TA, TB, TC] transform_v5(
+fn[TA, TB, TC] transform_v5(
   x : (TC) -> TB raise,
 ) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise {
   let f : ((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise = x1062 => {
@@ -6671,7 +6671,7 @@ pub fn[TA, TB, TC] transform_v5(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v9(
+fn[TA, TB] exists_v9(
   x1064 : ((TA, TB)) -> Bool raise,
 ) -> ((@omap.T[TA, TB]) -> Bool raise) raise {
   let f = x1064
@@ -6699,20 +6699,20 @@ pub type T8 = @oset.T[Elt1]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v6() -> @oset.T[TA] {
+fn[TA] empty_v6() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v4(x1069 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v4(x1069 : @oset.T[TA]) -> Bool raise {
   let s = x1069
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn mem_v4(x1070 : String, x1071 : @oset.T[String]) -> Bool raise {
+fn mem_v4(x1070 : String, x1071 : @oset.T[String]) -> Bool raise {
   let x = x1070
   let s = x1071
   @oset.mem(compare_v11, x, s)
@@ -6720,7 +6720,7 @@ pub fn mem_v4(x1070 : String, x1071 : @oset.T[String]) -> Bool raise {
 
 ///|
 /// `add`
-pub fn add_v7(x1072 : String, x1073 : @oset.T[String]) -> @oset.T[Name] raise {
+fn add_v7(x1072 : String, x1073 : @oset.T[String]) -> @oset.T[Name] raise {
   let x = x1072
   let s = x1073
   @oset.add(compare_v11, x, s)
@@ -6728,14 +6728,14 @@ pub fn add_v7(x1072 : String, x1073 : @oset.T[String]) -> @oset.T[Name] raise {
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v10(x1074 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v10(x1074 : TA) -> @oset.T[TA] raise {
   let x = x1074
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn remove_v7(
+fn remove_v7(
   x1075 : String,
   x1076 : @oset.T[String],
 ) -> @oset.T[Name] raise {
@@ -6746,7 +6746,7 @@ pub fn remove_v7(
 
 ///|
 /// `union`
-pub fn union_v10(
+fn union_v10(
   x1077 : @oset.T[String],
   x1078 : @oset.T[String],
 ) -> @oset.T[Name] raise {
@@ -6757,7 +6757,7 @@ pub fn union_v10(
 
 ///|
 /// `inter`
-pub fn inter_v1(
+fn inter_v1(
   x1079 : @oset.T[String],
   x1080 : @oset.T[String],
 ) -> @oset.T[Name] raise {
@@ -6779,7 +6779,7 @@ pub fn disjoint_v2(
 
 ///|
 /// `diff`
-pub fn diff_v1(
+fn diff_v1(
   x1083 : @oset.T[String],
   x1084 : @oset.T[String],
 ) -> @oset.T[Name] raise {
@@ -6790,7 +6790,7 @@ pub fn diff_v1(
 
 ///|
 /// `compare`
-pub fn compare_v13(
+fn compare_v13(
   x1085 : @oset.T[String],
   x1086 : @oset.T[String],
 ) -> Int64 raise {
@@ -6801,7 +6801,7 @@ pub fn compare_v13(
 
 ///|
 /// `equal`
-pub fn equal_v8(x1087 : @oset.T[String], x1088 : @oset.T[String]) -> Bool raise {
+fn equal_v8(x1087 : @oset.T[String], x1088 : @oset.T[String]) -> Bool raise {
   let s1 = x1087
   let s2 = x1088
   @oset.equal(compare_v11, s1, s2)
@@ -6809,7 +6809,7 @@ pub fn equal_v8(x1087 : @oset.T[String], x1088 : @oset.T[String]) -> Bool raise 
 
 ///|
 /// `subset`
-pub fn subset_v3(
+fn subset_v3(
   x1089 : @oset.T[String],
   x1090 : @oset.T[String],
 ) -> Bool raise {
@@ -6842,7 +6842,7 @@ pub fn map_v6(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v4(
+fn[TA, TB] fold_v4(
   x1095 : (TB) -> ((TA) -> TA raise) raise,
   x1096 : @oset.T[TB],
   x1097 : TA,
@@ -6855,7 +6855,7 @@ pub fn[TA, TB] fold_v4(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v4(
+fn[TA] for_all_v4(
   x1098 : (TA) -> Bool raise,
   x1099 : @oset.T[TA],
 ) -> Bool raise {
@@ -6866,7 +6866,7 @@ pub fn[TA] for_all_v4(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v10(
+fn[TA] exists_v10(
   x1100 : (TA) -> Bool raise,
   x1101 : @oset.T[TA],
 ) -> Bool raise {
@@ -6910,14 +6910,14 @@ pub fn[TA] partition_v6(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v4(x1108 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v4(x1108 : @oset.T[TA]) -> Int64 raise {
   let s = x1108
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements_v1(x1109 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements_v1(x1109 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x1109
   @oset.elements(s)
 }
@@ -6952,7 +6952,7 @@ pub fn[TA] max_elt_opt_v1(x1113 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v4(x1114 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v4(x1114 : @oset.T[TA]) -> TA raise {
   let s = x1114
   @oset.choose(s)
 }
@@ -7062,7 +7062,7 @@ pub fn compare_v14(x : @oset.T[Name]) -> ((@oset.T[Name]) -> Int64 raise) raise 
 
 ///|
 /// `add`
-pub fn add_v8(x1132 : @oset.T[String], x1133 : String) -> @oset.T[Name] raise {
+fn add_v8(x1132 : @oset.T[String], x1133 : String) -> @oset.T[Name] raise {
   let s = x1132
   let x = x1133
   add_v7(x, s)
@@ -7070,7 +7070,7 @@ pub fn add_v8(x1132 : @oset.T[String], x1133 : String) -> @oset.T[Name] raise {
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v7(
+fn[TA, TB] foldr_v7(
   x1134 : ((TB, TA)) -> TA raise,
   x1135 : TA,
   x1136 : @oset.T[TB],
@@ -7093,7 +7093,7 @@ pub fn[TA, TB] foldr_v7(
 
 ///|
 /// `foldl`
-pub fn[TA, TB] foldl_v7(
+fn[TA, TB] foldl_v7(
   x : ((TB, TA)) -> TA raise,
 ) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise {
   let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise = x1139 => {
@@ -7119,13 +7119,13 @@ let member_v2_c : @lib.Cell[(Name) -> ((@oset.T[Name]) -> Bool raise) raise] = @
 
 ///|
 /// `member`
-pub fn member_v2(x : Name) -> ((@oset.T[Name]) -> Bool raise) raise {
+fn member_v2(x : Name) -> ((@oset.T[Name]) -> Bool raise) raise {
   member_v2_c.get()(x)
 }
 
 ///|
 /// `empty`
-pub fn[TA] empty_v7() -> @oset.T[TA] {
+fn[TA] empty_v7() -> @oset.T[TA] {
   empty_v6()
 }
 
@@ -7148,7 +7148,7 @@ let union_v11_c : @lib.Cell[
 
 ///|
 /// `union`
-pub fn union_v11(
+fn union_v11(
   x : @oset.T[Name],
 ) -> ((@oset.T[Name]) -> @oset.T[Name] raise) raise {
   union_v11_c.get()(x)
@@ -7173,7 +7173,7 @@ let difference_v2_c : @lib.Cell[
 
 ///|
 /// `difference`
-pub fn difference_v2(
+fn difference_v2(
   x : @oset.T[Name],
 ) -> ((@oset.T[Name]) -> @oset.T[Name] raise) raise {
   difference_v2_c.get()(x)
@@ -7181,14 +7181,14 @@ pub fn difference_v2(
 
 ///|
 /// `toList`
-pub fn[TA] tolist_v7(x : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] tolist_v7(x : @oset.T[TA]) -> @list.List[TA] raise {
   let f : (@oset.T[TA]) -> @list.List[TA] raise = elements_v1
   f(x)
 }
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v11(x : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v11(x : TA) -> @oset.T[TA] raise {
   let f : (TA) -> @oset.T[TA] raise = singleton_v10
   f(x)
 }
@@ -7202,7 +7202,7 @@ pub fn[TA] null_v8(x : @oset.T[TA]) -> Bool raise {
 
 ///|
 /// `size`
-pub fn[TA] size_v7(x : @oset.T[TA]) -> Int64 raise {
+fn[TA] size_v7(x : @oset.T[TA]) -> Int64 raise {
   let f : (@oset.T[TA]) -> Int64 raise = cardinal_v4
   f(x)
 }
@@ -7435,14 +7435,14 @@ pub fn name(x1178 : String, x1179 : Int64) -> Name raise {
 
 ///|
 /// `arity`
-pub fn arity(x1180 : String, x1181 : Int64) -> Int64 raise {
+fn arity(x1180 : String, x1181 : Int64) -> Int64 raise {
   let (_, i) = (x1180, x1181)
   i
 }
 
 ///|
 /// `nary`
-pub fn nary(x1182 : Int64, x1183 : (String, Int64)) -> Bool raise {
+fn nary(x1182 : Int64, x1183 : (String, Int64)) -> Bool raise {
   let i = x1182
   let n_i = x1183
   arity(n_i.0, n_i.1) == i
@@ -7459,7 +7459,7 @@ let nullary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("nullary")
 
 ///|
 /// `nullary`
-pub fn nullary(x : NameArity) -> Bool raise {
+fn nullary(x : NameArity) -> Bool raise {
   nullary_c.get()(x)
 }
 
@@ -7510,7 +7510,7 @@ pub fn ternary(x : NameArity) -> Bool raise {
 
 ///|
 /// `compare`
-pub fn compare_v15(
+fn compare_v15(
   x1188 : (String, Int64),
   x1189 : (String, Int64),
 ) -> Int64 raise {
@@ -7559,7 +7559,7 @@ let compare_v16_c : @lib.Cell[
 
 ///|
 /// `compare`
-pub fn compare_v16(x : (Name, Int64)) -> (((Name, Int64)) -> Int64 raise) raise {
+fn compare_v16(x : (Name, Int64)) -> (((Name, Int64)) -> Int64 raise) raise {
   compare_v16_c.get()(x)
 }
 
@@ -7573,20 +7573,20 @@ pub type T10[TA] = @omap.T[Key3, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v8() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v8() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v5(x1194 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v5(x1194 : @omap.T[TA, TB]) -> Bool raise {
   let m = x1194
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA] mem_v5(
+fn[TA] mem_v5(
   x1195 : (String, Int64),
   x1196 : @omap.T[(String, Int64), TA],
 ) -> Bool raise {
@@ -7597,7 +7597,7 @@ pub fn[TA] mem_v5(
 
 ///|
 /// `add`
-pub fn[TA] add_v9(
+fn[TA] add_v9(
   x1197 : (String, Int64),
   x1198 : TA,
   x1199 : @omap.T[(String, Int64), TA],
@@ -7623,7 +7623,7 @@ pub fn[TA] update_v3(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v12(x1203 : TA, x1204 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v12(x1203 : TA, x1204 : TB) -> @omap.T[TA, TB] raise {
   let x = x1203
   let d = x1204
   @omap.singleton(x, d)
@@ -7631,7 +7631,7 @@ pub fn[TA, TB] singleton_v12(x1203 : TA, x1204 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v8(
+fn[TA] remove_v8(
   x1205 : (String, Int64),
   x1206 : @omap.T[(String, Int64), TA],
 ) -> @omap.T[(Name, Int64), TA] raise {
@@ -7642,7 +7642,7 @@ pub fn[TA] remove_v8(
 
 ///|
 /// `merge`
-pub fn[TA, TB, TC] merge_v5(
+fn[TA, TB, TC] merge_v5(
   x1207 : ((String, Int64)) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
   x1208 : @omap.T[(String, Int64), TC],
   x1209 : @omap.T[(String, Int64), TB],
@@ -7705,7 +7705,7 @@ pub fn[TA, TB, TC] iter_v5(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v5(
+fn[TA, TB, TC] fold_v5(
   x1221 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x1222 : @omap.T[TC, TB],
   x1223 : TA,
@@ -7729,7 +7729,7 @@ pub fn[TA, TB] for_all_v5(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v12(
+fn[TA, TB] exists_v12(
   x1226 : (TB) -> ((TA) -> Bool raise) raise,
   x1227 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -7740,7 +7740,7 @@ pub fn[TA, TB] exists_v12(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v10(
+fn[TA, TB] filter_v10(
   x1228 : (TA) -> ((TB) -> Bool raise) raise,
   x1229 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -7773,14 +7773,14 @@ pub fn[TA, TB] partition_v7(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v5(x1234 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v5(x1234 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x1234
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v3(
+fn[TA, TB] bindings_v3(
   x1235 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x1235
@@ -7842,7 +7842,7 @@ pub fn[TA] split_v5(
 
 ///|
 /// `find`
-pub fn[TA] find_v6(
+fn[TA] find_v6(
   x1244 : (String, Int64),
   x1245 : @omap.T[(String, Int64), TA],
 ) -> TA raise {
@@ -7908,7 +7908,7 @@ pub fn[TA, TB] find_last_opt_v5(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v7(
+fn[TA, TB, TC] map_v7(
   x1256 : (TC) -> TB raise,
   x1257 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -7934,21 +7934,21 @@ pub type Map5[TA] = T10[TA]
 
 ///|
 /// `newMap`
-pub fn[TA, TB] newmap_v4(x1260 : Unit) -> @omap.T[TA, TB] raise {
+fn[TA, TB] newmap_v4(x1260 : Unit) -> @omap.T[TA, TB] raise {
   let _ = x1260
   empty_v8()
 }
 
 ///|
 /// `null`
-pub fn[TA, TB] null_v9(x : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] null_v9(x : @omap.T[TA, TB]) -> Bool raise {
   let f : (@omap.T[TA, TB]) -> Bool raise = is_empty_v5
   f(x)
 }
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v13(x1261 : TA, x1262 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v13(x1261 : TA, x1262 : TB) -> @omap.T[TA, TB] raise {
   let (k, x) = (x1261, x1262)
   singleton_v12(k, x)
 }
@@ -7976,7 +7976,7 @@ pub fn[TA] get_v4(
 
 ///|
 /// `peek`
-pub fn[TA] peek_v5(
+fn[TA] peek_v5(
   x1265 : @omap.T[(String, Int64), TA],
   x1266 : (String, Int64),
 ) -> TA? raise {
@@ -7990,7 +7990,7 @@ pub fn[TA] peek_v5(
 
 ///|
 /// `insert`
-pub fn[TA] insert_v4(
+fn[TA] insert_v4(
   x1267 : @omap.T[(String, Int64), TA],
   x1268 : ((String, Int64), TA),
 ) -> @omap.T[(Name, Int64), TA] raise {
@@ -8008,7 +8008,7 @@ pub fn[TA, TB] tolist_v8(x : @omap.T[TA, TB]) -> @list.List[(TA, TB)] raise {
 
 ///|
 /// `fromList`
-pub fn[TA] fromlist_v7(
+fn[TA] fromlist_v7(
   x1269 : @list.List[((String, Int64), TA)],
 ) -> @omap.T[(Name, Int64), TA] raise {
   let l = x1269
@@ -8027,7 +8027,7 @@ pub fn[TA] fromlist_v7(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v8(
+fn[TA, TB, TC] foldl_v8(
   x1273 : ((TB, TC, TA)) -> TA raise,
   x1274 : TA,
   x1275 : @omap.T[TB, TC],
@@ -8048,7 +8048,7 @@ pub fn[TA, TB, TC] foldl_v8(
 
 ///|
 /// `foldr`
-pub fn[TA, TB, TC] foldr_v8(
+fn[TA, TB, TC] foldr_v8(
   x : ((TB, TC, TA)) -> TA raise,
 ) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise {
   let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise = x1278 => {
@@ -8090,7 +8090,7 @@ pub fn[TA] indomain_v4(
 
 ///|
 /// `union`
-pub fn[TA] union_v13(
+fn[TA] union_v13(
   x1288 : ((((String, Int64), TA), ((String, Int64), TA))) -> TA? raise,
   x1289 : @omap.T[(String, Int64), TA],
   x1290 : @omap.T[(String, Int64), TA],
@@ -8140,7 +8140,7 @@ pub fn[TA] delete_v7(
 
 ///|
 /// `mapPartial`
-pub fn[TA, TB] mappartial_v5(
+fn[TA, TB] mappartial_v5(
   x1298 : (((String, Int64), TB)) -> TA? raise,
   x1299 : @omap.T[(String, Int64), TB],
 ) -> @omap.T[(Name, Int64), TA] raise {
@@ -8176,7 +8176,7 @@ pub fn[TA, TB] mappartial_v5(
 
 ///|
 /// `transform`
-pub fn[TA, TB, TC] transform_v7(
+fn[TA, TB, TC] transform_v7(
   x : (TC) -> TB raise,
 ) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise {
   let f : ((TC) -> TB raise) -> ((@omap.T[TA, TC]) -> @omap.T[TA, TB] raise) raise = x1303 => {
@@ -8207,7 +8207,7 @@ pub fn[TA, TB] exists_v13(
 
 ///|
 /// `compose`
-pub fn[TA] compose(
+fn[TA] compose(
   x1310 : @omap.T[(String, Int64), String],
   x1311 : @omap.T[(String, Int64), TA],
 ) -> @omap.T[(Name, Int64), TA] raise {
@@ -8241,20 +8241,20 @@ pub type T11 = @oset.T[Elt2]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v9() -> @oset.T[TA] {
+fn[TA] empty_v9() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v6(x1315 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v6(x1315 : @oset.T[TA]) -> Bool raise {
   let s = x1315
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn mem_v6(
+fn mem_v6(
   x1316 : (String, Int64),
   x1317 : @oset.T[(String, Int64)],
 ) -> Bool raise {
@@ -8265,7 +8265,7 @@ pub fn mem_v6(
 
 ///|
 /// `add`
-pub fn add_v10(
+fn add_v10(
   x1318 : (String, Int64),
   x1319 : @oset.T[(String, Int64)],
 ) -> @oset.T[(Name, Int64)] raise {
@@ -8276,14 +8276,14 @@ pub fn add_v10(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v14(x1320 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v14(x1320 : TA) -> @oset.T[TA] raise {
   let x = x1320
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn remove_v9(
+fn remove_v9(
   x1321 : (String, Int64),
   x1322 : @oset.T[(String, Int64)],
 ) -> @oset.T[(Name, Int64)] raise {
@@ -8294,7 +8294,7 @@ pub fn remove_v9(
 
 ///|
 /// `union`
-pub fn union_v14(
+fn union_v14(
   x1323 : @oset.T[(String, Int64)],
   x1324 : @oset.T[(String, Int64)],
 ) -> @oset.T[(Name, Int64)] raise {
@@ -8305,7 +8305,7 @@ pub fn union_v14(
 
 ///|
 /// `inter`
-pub fn inter_v2(
+fn inter_v2(
   x1325 : @oset.T[(String, Int64)],
   x1326 : @oset.T[(String, Int64)],
 ) -> @oset.T[(Name, Int64)] raise {
@@ -8327,7 +8327,7 @@ pub fn disjoint_v3(
 
 ///|
 /// `diff`
-pub fn diff_v2(
+fn diff_v2(
   x1329 : @oset.T[(String, Int64)],
   x1330 : @oset.T[(String, Int64)],
 ) -> @oset.T[(Name, Int64)] raise {
@@ -8338,7 +8338,7 @@ pub fn diff_v2(
 
 ///|
 /// `compare`
-pub fn compare_v18(
+fn compare_v18(
   x1331 : @oset.T[(String, Int64)],
   x1332 : @oset.T[(String, Int64)],
 ) -> Int64 raise {
@@ -8349,7 +8349,7 @@ pub fn compare_v18(
 
 ///|
 /// `equal`
-pub fn equal_v12(
+fn equal_v12(
   x1333 : @oset.T[(String, Int64)],
   x1334 : @oset.T[(String, Int64)],
 ) -> Bool raise {
@@ -8360,7 +8360,7 @@ pub fn equal_v12(
 
 ///|
 /// `subset`
-pub fn subset_v5(
+fn subset_v5(
   x1335 : @oset.T[(String, Int64)],
   x1336 : @oset.T[(String, Int64)],
 ) -> Bool raise {
@@ -8393,7 +8393,7 @@ pub fn map_v8(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v6(
+fn[TA, TB] fold_v6(
   x1341 : (TB) -> ((TA) -> TA raise) raise,
   x1342 : @oset.T[TB],
   x1343 : TA,
@@ -8406,7 +8406,7 @@ pub fn[TA, TB] fold_v6(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v6(
+fn[TA] for_all_v6(
   x1344 : (TA) -> Bool raise,
   x1345 : @oset.T[TA],
 ) -> Bool raise {
@@ -8417,7 +8417,7 @@ pub fn[TA] for_all_v6(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v14(
+fn[TA] exists_v14(
   x1346 : (TA) -> Bool raise,
   x1347 : @oset.T[TA],
 ) -> Bool raise {
@@ -8461,14 +8461,14 @@ pub fn[TA] partition_v8(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v6(x1354 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v6(x1354 : @oset.T[TA]) -> Int64 raise {
   let s = x1354
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements_v2(x1355 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements_v2(x1355 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x1355
   @oset.elements(s)
 }
@@ -8503,7 +8503,7 @@ pub fn[TA] max_elt_opt_v2(x1359 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v6(x1360 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v6(x1360 : @oset.T[TA]) -> TA raise {
   let s = x1360
   @oset.choose(s)
 }
@@ -8623,7 +8623,7 @@ pub fn compare_v19(
 
 ///|
 /// `add`
-pub fn add_v11(
+fn add_v11(
   x1378 : @oset.T[(String, Int64)],
   x1379 : (String, Int64),
 ) -> @oset.T[(Name, Int64)] raise {
@@ -8634,7 +8634,7 @@ pub fn add_v11(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v9(
+fn[TA, TB] foldr_v9(
   x1380 : ((TB, TA)) -> TA raise,
   x1381 : TA,
   x1382 : @oset.T[TB],
@@ -8691,7 +8691,7 @@ pub fn member_v3(
 
 ///|
 /// `empty`
-pub fn[TA] empty_v10() -> @oset.T[TA] {
+fn[TA] empty_v10() -> @oset.T[TA] {
   empty_v9()
 }
 
@@ -8716,7 +8716,7 @@ let union_v15_c : @lib.Cell[
 
 ///|
 /// `union`
-pub fn union_v15(
+fn union_v15(
   x : @oset.T[(Name, Int64)],
 ) -> ((@oset.T[(Name, Int64)]) -> @oset.T[(Name, Int64)] raise) raise {
   union_v15_c.get()(x)
@@ -8970,7 +8970,7 @@ pub fn[TA, TB] transform_v8(
 
 ///|
 /// `all`
-pub fn[TA] all_v4(
+fn[TA] all_v4(
   x : (TA) -> Bool raise,
 ) -> ((@oset.T[TA]) -> Bool raise) raise {
   let f : ((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise = x1418 => {
@@ -9090,7 +9090,7 @@ pub impl @lib.OHash for Term with fn ohash_visit(self, h) {
 
 ///|
 /// `destVar`
-pub fn destvar(x1424 : Term) -> Name raise {
+fn destvar(x1424 : Term) -> Name raise {
   match x1424 {
     Term::Var(v) => v
     Term::Fn(_) => raise Failure("destVar")
@@ -9114,7 +9114,7 @@ pub fn isvar(x : Term) -> Bool raise {
 
 ///|
 /// `equalVar`
-pub fn equalvar(x1426 : String, x1427 : Term) -> Bool raise {
+fn equalvar(x1426 : String, x1427 : Term) -> Bool raise {
   let v = x1426
   match x1427 {
     Term::Var(v_p) => equal_v6(v, v_p)
@@ -9124,7 +9124,7 @@ pub fn equalvar(x1426 : String, x1427 : Term) -> Bool raise {
 
 ///|
 /// `destFn`
-pub fn destfn(x1428 : Term) -> (Name, @list.List[Term]) raise {
+fn destfn(x1428 : Term) -> (Name, @list.List[Term]) raise {
   match x1428 {
     Term::Fn(f) => f
     Term::Var(_) => raise Failure("destFn")
@@ -9148,21 +9148,21 @@ pub fn isfn(x : Term) -> Bool raise {
 
 ///|
 /// `fnName`
-pub fn fnname(x1430 : Term) -> Name raise {
+fn fnname(x1430 : Term) -> Name raise {
   let tm = x1430
   destfn(tm).0
 }
 
 ///|
 /// `fnArguments`
-pub fn fnarguments(x1431 : Term) -> @list.List[Term] raise {
+fn fnarguments(x1431 : Term) -> @list.List[Term] raise {
   let tm = x1431
   destfn(tm).1
 }
 
 ///|
 /// `fnArity`
-pub fn fnarity(x1432 : Term) -> Int64 raise {
+fn fnarity(x1432 : Term) -> Int64 raise {
   let tm = x1432
   Int::to_int64(@lib.length(fnarguments(tm)))
 }
@@ -9177,7 +9177,7 @@ pub fn fnfunction(x1433 : Term) -> (Name, Int64) raise {
 
 ///|
 /// `functions`
-pub fn functions(x1435 : Term) -> @oset.T[(Name, Int64)] raise {
+fn functions(x1435 : Term) -> @oset.T[(Name, Int64)] raise {
   let tm = x1435
   fn letc(
     x1436 : @oset.T[(String, Int64)],
@@ -9196,7 +9196,7 @@ pub fn functions(x1435 : Term) -> @oset.T[(Name, Int64)] raise {
 
 ///|
 /// `functionNames`
-pub fn functionnames(x1438 : Term) -> @oset.T[Name] raise {
+fn functionnames(x1438 : Term) -> @oset.T[Name] raise {
   let tm = x1438
   fn letc(
     x1439 : @oset.T[String],
@@ -9221,7 +9221,7 @@ pub fn mkconst(x1441 : String) -> Term raise {
 
 ///|
 /// `destConst`
-pub fn destconst(x1442 : Term) -> Name raise {
+fn destconst(x1442 : Term) -> Name raise {
   match x1442 {
     Term::Fn((c, Empty)) => c
     _ => raise Failure("destConst")
@@ -9253,7 +9253,7 @@ pub fn mkbinop(x1444 : String, x1445 : (Term, Term)) -> Term raise {
 
 ///|
 /// `destBinop`
-pub fn destbinop(x1446 : String, x1447 : Term) -> (Term, Term) raise {
+fn destbinop(x1446 : String, x1447 : Term) -> (Term, Term) raise {
   let f = x1446
   match x1447 {
     Term::Fn((x, More(a, tail=More(b, tail=Empty)))) =>
@@ -9284,7 +9284,7 @@ let var_symbols_c : @lib.Cell[Int64] = @lib.Cell::new("vAR_SYMBOLS")
 
 ///|
 /// `vAR_SYMBOLS`
-pub fn var_symbols() -> Int64 {
+fn var_symbols() -> Int64 {
   var_symbols_c.get()
 }
 
@@ -9299,13 +9299,13 @@ let fn_symbols_c : @lib.Cell[Int64] = @lib.Cell::new("fN_SYMBOLS")
 
 ///|
 /// `fN_SYMBOLS`
-pub fn fn_symbols() -> Int64 {
+fn fn_symbols() -> Int64 {
   fn_symbols_c.get()
 }
 
 ///|
 /// `symbols`
-pub fn symbols(x1452 : Term) -> Int64 raise {
+fn symbols(x1452 : Term) -> Int64 raise {
   let tm = x1452
   fn sz(x1453 : Int64, x1454 : @list.List[Term]) -> Int64 raise {
     let n = x1453
@@ -9321,7 +9321,7 @@ pub fn symbols(x1452 : Term) -> Int64 raise {
 
 ///|
 /// `compare`
-pub fn compare_v20(x1455 : Term, x1456 : Term) -> Int64 raise {
+fn compare_v20(x1455 : Term, x1456 : Term) -> Int64 raise {
   let tm1 = x1455
   let tm2 = x1456
   fn cmp(x1457 : (@list.List[Term], @list.List[Term])) -> Int64 raise {
@@ -9366,7 +9366,7 @@ pub fn compare_v20(x1455 : Term, x1456 : Term) -> Int64 raise {
 
 ///|
 /// `equal`
-pub fn equal_v14(x1459 : Term, x1460 : Term) -> Bool raise {
+fn equal_v14(x1459 : Term, x1460 : Term) -> Bool raise {
   let tm1 = x1459
   let tm2 = x1460
   compare_v20(tm1, tm2) == 0L
@@ -9378,7 +9378,7 @@ pub type Path = @list.List[Int64]
 
 ///|
 /// `subterm'`
-pub fn subterm_p(x1461 : (Term, @list.List[Int64])) -> Term raise {
+fn subterm_p(x1461 : (Term, @list.List[Int64])) -> Term raise {
   match x1461 {
     (tm, Empty) => tm
     (Term::Var(_), More(_, tail=_)) => raise Failure("Term.subterm: Var")
@@ -9393,7 +9393,7 @@ pub fn subterm_p(x1461 : (Term, @list.List[Int64])) -> Term raise {
 
 ///|
 /// `subterm`
-pub fn subterm(x1462 : Term, x1463 : @list.List[Int64]) -> Term raise {
+fn subterm(x1462 : Term, x1463 : @list.List[Int64]) -> Term raise {
   let s = x1462
   let t = x1463
   subterm_p((s, t))
@@ -9401,7 +9401,7 @@ pub fn subterm(x1462 : Term, x1463 : @list.List[Int64]) -> Term raise {
 
 ///|
 /// `subterms`
-pub fn subterms(x1464 : Term) -> @list.List[(@list.List[Int64], Term)] raise {
+fn subterms(x1464 : Term) -> @list.List[(@list.List[Int64], Term)] raise {
   let tm = x1464
   fn subtms(
     x1465 : (
@@ -9449,7 +9449,7 @@ fn[TA] f_l(
 
 ///|
 /// `replace`
-pub fn replace(x1469 : Term, x1470 : (@list.List[Int64], Term)) -> Term raise {
+fn replace(x1469 : Term, x1470 : (@list.List[Int64], Term)) -> Term raise {
   let tm = x1469
   match x1470 {
     (Empty, res) => if equal_v14(res, tm) { tm } else { res }
@@ -9474,7 +9474,7 @@ pub fn replace(x1469 : Term, x1470 : (@list.List[Int64], Term)) -> Term raise {
 
 ///|
 /// `find`
-pub fn find_v8(
+fn find_v8(
   x1471 : (Term) -> Bool raise,
 ) -> ((Term) -> @list.List[Int64]? raise) raise {
   let pred = x1471
@@ -9511,7 +9511,7 @@ pub fn find_v8(
 
 ///|
 /// `freeIn`
-pub fn freein(x1476 : String, x1477 : Term) -> Bool raise {
+fn freein(x1476 : String, x1477 : Term) -> Bool raise {
   let v = x1476
   let tm = x1477
   fn free(x1478 : String, x1479 : @list.List[Term]) -> Bool raise {
@@ -9549,20 +9549,20 @@ let freevarslist_c : @lib.Cell[(@list.List[Term]) -> @oset.T[Name] raise] = @lib
 
 ///|
 /// `freeVarsList`
-pub fn freevarslist(x : @list.List[Term]) -> @oset.T[Name] raise {
+fn freevarslist(x : @list.List[Term]) -> @oset.T[Name] raise {
   freevarslist_c.get()(x)
 }
 
 ///|
 /// `freeVars`
-pub fn freevars(x1483 : Term) -> @oset.T[Name] raise {
+fn freevars(x1483 : Term) -> @oset.T[Name] raise {
   let tm = x1483
   freevarslist(@list.List([tm]))
 }
 
 ///|
 /// `newVar`
-pub fn newvar(x1484 : Unit) -> Term raise {
+fn newvar(x1484 : Unit) -> Term raise {
   let _ = x1484
   Term::Var(newname(()))
 }
@@ -9582,7 +9582,7 @@ pub fn newvars(x1485 : Int64) -> @list.List[Term] raise {
 
 ///|
 /// `avoid`
-pub fn avoid(x1487 : @oset.T[String], x1488 : String) -> Bool raise {
+fn avoid(x1487 : @oset.T[String], x1488 : String) -> Bool raise {
   let av = x1487
   let n = x1488
   member_v2(n)(av)
@@ -9590,7 +9590,7 @@ pub fn avoid(x1487 : @oset.T[String], x1488 : String) -> Bool raise {
 
 ///|
 /// `variantPrime`
-pub fn variantprime_v1(x1489 : @oset.T[String]) -> ((Name) -> Name raise) raise {
+fn variantprime_v1(x1489 : @oset.T[String]) -> ((Name) -> Name raise) raise {
   let av = x1489
   variantprime((x1491 : String) => avoid(av, x1491))
 }
@@ -9615,7 +9615,7 @@ let hastypefunctionname_c : @lib.Cell[Name] = @lib.Cell::new(
 
 ///|
 /// `hasTypeFunctionName`
-pub fn hastypefunctionname() -> Name {
+fn hastypefunctionname() -> Name {
   hastypefunctionname_c.get()
 }
 
@@ -9632,13 +9632,13 @@ let hastypefunction_c : @lib.Cell[(Name, Int64)] = @lib.Cell::new(
 
 ///|
 /// `hasTypeFunction`
-pub fn hastypefunction() -> (Name, Int64) {
+fn hastypefunction() -> (Name, Int64) {
   hastypefunction_c.get()
 }
 
 ///|
 /// `destFnHasType`
-pub fn destfnhastype(
+fn destfnhastype(
   x1496 : String,
   x1497 : @list.List[Term],
 ) -> (Term, Term) raise {
@@ -9679,7 +9679,7 @@ pub fn isfnhastype(x : (FunctionName, @list.List[Term])) -> Bool raise {
 
 ///|
 /// `isTypedVar`
-pub fn istypedvar(x1500 : Term) -> Bool raise {
+fn istypedvar(x1500 : Term) -> Bool raise {
   let tm = x1500
   match tm {
     Term::Var(_) => true
@@ -9699,7 +9699,7 @@ pub fn istypedvar(x1500 : Term) -> Bool raise {
 
 ///|
 /// `typedSymbols`
-pub fn typedsymbols(x1502 : Term) -> Int64 raise {
+fn typedsymbols(x1502 : Term) -> Int64 raise {
   let tm = x1502
   fn sz(x1503 : Int64, x1504 : @list.List[Term]) -> Int64 raise {
     let n = x1503
@@ -9730,7 +9730,7 @@ pub fn typedsymbols(x1502 : Term) -> Int64 raise {
 
 ///|
 /// `nonVarTypedSubterms`
-pub fn nonvartypedsubterms(
+fn nonvartypedsubterms(
   x1506 : Term,
 ) -> @list.List[(@list.List[Int64], Term)] raise {
   let tm = x1506
@@ -9804,27 +9804,27 @@ let appname_c : @lib.Cell[Name] = @lib.Cell::new("appName")
 
 ///|
 /// `appName`
-pub fn appname() -> Name {
+fn appname() -> Name {
   appname_c.get()
 }
 
 ///|
 /// `mkFnApp`
-pub fn[TA] mkfnapp(x1512 : TA, x1513 : TA) -> (Name, @list.List[TA]) raise {
+fn[TA] mkfnapp(x1512 : TA, x1513 : TA) -> (Name, @list.List[TA]) raise {
   let (ftm, atm) = (x1512, x1513)
   (appname(), @list.List([ftm, atm]))
 }
 
 ///|
 /// `mkApp`
-pub fn mkapp(x1514 : (Term, Term)) -> Term raise {
+fn mkapp(x1514 : (Term, Term)) -> Term raise {
   let f_a = x1514
   Term::Fn(mkfnapp(f_a.0, f_a.1))
 }
 
 ///|
 /// `destFnApp`
-pub fn destfnapp(
+fn destfnapp(
   x1515 : String,
   x1516 : @list.List[Term],
 ) -> (Term, Term) raise {
@@ -9865,7 +9865,7 @@ pub fn isfnapp(x : (Name, @list.List[Term])) -> Bool raise {
 
 ///|
 /// `destApp`
-pub fn destapp(x1519 : Term) -> (Term, Term) raise {
+fn destapp(x1519 : Term) -> (Term, Term) raise {
   let tm = x1519
   match tm {
     Term::Var(_) => raise Failure("Term.destApp")
@@ -9905,7 +9905,7 @@ pub fn listmkapp(x1521 : Term, x1522 : @list.List[Term]) -> Term raise {
 
 ///|
 /// `stripApp`
-pub fn stripapp(x1525 : Term) -> (Term, @list.List[Term]) raise {
+fn stripapp(x1525 : Term) -> (Term, @list.List[Term]) raise {
   let tm = x1525
   fn strip(
     x1526 : @list.List[Term],
@@ -9923,7 +9923,7 @@ pub fn stripapp(x1525 : Term) -> (Term, @list.List[Term]) raise {
 
 ///|
 /// `toString`
-pub fn tostring_v4(x1528 : Term) -> Name raise {
+fn tostring_v4(x1528 : Term) -> Name raise {
   match x1528 {
     Term::Var(v) => v
     Term::Fn((n, Empty)) => n
@@ -9951,7 +9951,7 @@ let compare_v21_c : @lib.Cell[(Term) -> ((Term) -> Int64 raise) raise] = @lib.Ce
 
 ///|
 /// `compare`
-pub fn compare_v21(x : Term) -> ((Term) -> Int64 raise) raise {
+fn compare_v21(x : Term) -> ((Term) -> Int64 raise) raise {
   compare_v21_c.get()(x)
 }
 
@@ -10692,13 +10692,13 @@ let empty_v13_c : @lib.Cell[Subst] = @lib.Cell::new("empty")
 
 ///|
 /// `empty`
-pub fn empty_v13() -> Subst {
+fn empty_v13() -> Subst {
   empty_v13_c.get()
 }
 
 ///|
 /// `null`
-pub fn null_v11(x1658 : Subst) -> Bool raise {
+fn null_v11(x1658 : Subst) -> Bool raise {
   match x1658 {
     Subst::Subst(m) => null_v7(m)
   }
@@ -10714,7 +10714,7 @@ pub fn size_v10(x1659 : Subst) -> Int64 raise {
 
 ///|
 /// `peek`
-pub fn peek_v6(x1660 : Subst) -> ((Name) -> Term? raise) raise {
+fn peek_v6(x1660 : Subst) -> ((Name) -> Term? raise) raise {
   match x1660 {
     Subst::Subst(m) =>
       fn(x1661 : String) -> Term? raise {
@@ -10726,7 +10726,7 @@ pub fn peek_v6(x1660 : Subst) -> ((Name) -> Term? raise) raise {
 
 ///|
 /// `insert`
-pub fn insert_v5(x1662 : Subst) -> (((Name, Term)) -> Subst raise) raise {
+fn insert_v5(x1662 : Subst) -> (((Name, Term)) -> Subst raise) raise {
   match x1662 {
     Subst::Subst(m) =>
       fn(x1663 : (String, Term)) -> Subst raise {
@@ -10738,14 +10738,14 @@ pub fn insert_v5(x1662 : Subst) -> (((Name, Term)) -> Subst raise) raise {
 
 ///|
 /// `singleton`
-pub fn singleton_v18(x1664 : (String, Term)) -> Subst raise {
+fn singleton_v18(x1664 : (String, Term)) -> Subst raise {
   let v_tm = x1664
   insert_v5(empty_v13())(v_tm)
 }
 
 ///|
 /// `toList`
-pub fn tolist_v10(x1665 : Subst) -> @list.List[(Key2, Term)] raise {
+fn tolist_v10(x1665 : Subst) -> @list.List[(Key2, Term)] raise {
   match x1665 {
     Subst::Subst(m) => tolist_v6(m)
   }
@@ -10753,14 +10753,14 @@ pub fn tolist_v10(x1665 : Subst) -> @list.List[(Key2, Term)] raise {
 
 ///|
 /// `fromList`
-pub fn fromlist_v9(x1666 : @list.List[(String, Term)]) -> Subst raise {
+fn fromlist_v9(x1666 : @list.List[(String, Term)]) -> Subst raise {
   let l = x1666
   Subst::Subst(fromlist_v5(l))
 }
 
 ///|
 /// `foldl`
-pub fn[TA] foldl_v10(
+fn[TA] foldl_v10(
   x1667 : ((String, Term, TA)) -> TA raise,
   x1668 : TA,
   x1669 : Subst,
@@ -10788,7 +10788,7 @@ pub fn[TA] foldr_v10(
 
 ///|
 /// `normalize`
-pub fn normalize(x1673 : Subst) -> Subst raise {
+fn normalize(x1673 : Subst) -> Subst raise {
   match x1673 {
     Subst::Subst(m) as sub => {
       let isnotid : ((String, Term)) -> Bool raise = fn(
@@ -10810,7 +10810,7 @@ pub fn normalize(x1673 : Subst) -> Subst raise {
 
 ///|
 /// `subst`
-pub fn subst(x1676 : Subst) -> ((Term) -> Term raise) raise {
+fn subst(x1676 : Subst) -> ((Term) -> Term raise) raise {
   let sub = x1676
   fn tmsub(x1678 : Term) -> Term raise {
     match x1678 {
@@ -10874,7 +10874,7 @@ fn[TA] isrestrictedvar_l(
 
 ///|
 /// `remove`
-pub fn remove_v12(x1686 : Subst) -> ((@oset.T[Name]) -> Subst raise) raise {
+fn remove_v12(x1686 : Subst) -> ((@oset.T[Name]) -> Subst raise) raise {
   match x1686 {
     Subst::Subst(m) as sub =>
       fn(x1687 : @oset.T[String]) -> Subst raise {
@@ -10907,7 +10907,7 @@ fn[TA] isrestrictedvar_l_1(
 
 ///|
 /// `compose`
-pub fn compose_v1(x1692 : Subst) -> ((Subst) -> Subst raise) raise {
+fn compose_v1(x1692 : Subst) -> ((Subst) -> Subst raise) raise {
   match x1692 {
     Subst::Subst(m1) as sub1 =>
       fn(x1693 : Subst) -> Subst raise {
@@ -10930,7 +10930,7 @@ pub fn compose_v1(x1692 : Subst) -> ((Subst) -> Subst raise) raise {
 
 ///|
 /// `union`
-pub fn union_v18(x1696 : Subst) -> ((Subst) -> Subst raise) raise {
+fn union_v18(x1696 : Subst) -> ((Subst) -> Subst raise) raise {
   match x1696 {
     Subst::Subst(m1) as s1 =>
       fn(x1697 : Subst) -> Subst raise {
@@ -10968,7 +10968,7 @@ fn[TA, TB] compatible_l(x1698 : (TA, Term), x1699 : (TB, Term)) -> Term? raise {
 
 ///|
 /// `invert`
-pub fn invert(x1701 : Subst) -> Subst raise {
+fn invert(x1701 : Subst) -> Subst raise {
   match x1701 {
     Subst::Subst(m) => {
       let inv : ((String, Term, @omap.T[String, Term])) -> @omap.T[String, Term] raise = fn(
@@ -11009,7 +11009,7 @@ pub fn isrenaming(x : Subst) -> Bool raise {
 
 ///|
 /// `freshVars`
-pub fn freshvars(x1704 : @oset.T[String]) -> Subst raise {
+fn freshvars(x1704 : @oset.T[String]) -> Subst raise {
   let s = x1704
   let add_1 : ((String, Subst)) -> Subst raise = fn(
     x1705 : (String, Subst),
@@ -11156,7 +11156,7 @@ fn[TA] add_l_2(
 
 ///|
 /// `matchTerms`
-pub fn matchterms(x1727 : Subst, x1728 : Term, x1729 : Term) -> Subst raise {
+fn matchterms(x1727 : Subst, x1728 : Term, x1729 : Term) -> Subst raise {
   let sub = x1727
   let tm1 = x1728
   let tm2 = x1729
@@ -11195,7 +11195,7 @@ pub fn matchterms(x1727 : Subst, x1728 : Term, x1729 : Term) -> Subst raise {
 
 ///|
 /// `unify`
-pub fn unify(x1733 : Subst, x1734 : Term, x1735 : Term) -> Subst raise {
+fn unify(x1733 : Subst, x1734 : Term, x1735 : Term) -> Subst raise {
   let sub = x1733
   let tm1 = x1734
   let tm2 = x1735
@@ -11286,14 +11286,14 @@ pub type Atom = (RelationName, @list.List[Term])
 
 ///|
 /// `name`
-pub fn name_v1(x1743 : String, x1744 : @list.List[Term]) -> RelationName raise {
+fn name_v1(x1743 : String, x1744 : @list.List[Term]) -> RelationName raise {
   let (rel, _) = (x1743, x1744)
   rel
 }
 
 ///|
 /// `arguments`
-pub fn arguments(
+fn arguments(
   x1745 : String,
   x1746 : @list.List[Term],
 ) -> @list.List[Term] raise {
@@ -11303,14 +11303,14 @@ pub fn arguments(
 
 ///|
 /// `arity`
-pub fn arity_v1(x1747 : (String, @list.List[Term])) -> Int64 raise {
+fn arity_v1(x1747 : (String, @list.List[Term])) -> Int64 raise {
   let atm = x1747
   Int::to_int64(@lib.length(arguments(atm.0, atm.1)))
 }
 
 ///|
 /// `relation`
-pub fn relation(
+fn relation(
   x1748 : (String, @list.List[Term]),
 ) -> (RelationName, Int64) raise {
   let atm = x1748
@@ -11342,7 +11342,7 @@ let functions_v2_c : @lib.Cell[(Atom) -> @oset.T[(Name, Int64)] raise] = @lib.Ce
 
 ///|
 /// `functions`
-pub fn functions_v2(x : Atom) -> @oset.T[(Name, Int64)] raise {
+fn functions_v2(x : Atom) -> @oset.T[(Name, Int64)] raise {
   functions_v2_c.get()(x)
 }
 
@@ -11370,13 +11370,13 @@ let functionnames_v1_c : @lib.Cell[(Atom) -> @oset.T[Name] raise] = @lib.Cell::n
 
 ///|
 /// `functionNames`
-pub fn functionnames_v1(x : Atom) -> @oset.T[Name] raise {
+fn functionnames_v1(x : Atom) -> @oset.T[Name] raise {
   functionnames_v1_c.get()(x)
 }
 
 ///|
 /// `mkBinop`
-pub fn mkbinop_v1(x1754 : String, x1755 : (Term, Term)) -> Atom raise {
+fn mkbinop_v1(x1754 : String, x1755 : (Term, Term)) -> Atom raise {
   let p = x1754
   let (a, b) = x1755
   (p, @list.List([a, b]))
@@ -11384,7 +11384,7 @@ pub fn mkbinop_v1(x1754 : String, x1755 : (Term, Term)) -> Atom raise {
 
 ///|
 /// `destBinop`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] destbinop_v1(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] destbinop_v1(
   x1756 : TB,
   x1757 : (TB, @list.List[TA]),
 ) -> (TA, TA) raise {
@@ -11402,7 +11402,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] destbinop_v1(
 
 ///|
 /// `isBinop`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] isbinop_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] isbinop_v1(
   x1758 : TA,
 ) -> (((TA, @list.List[TB])) -> Bool raise) raise {
   let p = x1758
@@ -11413,7 +11413,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] isbinop_v1(
 
 ///|
 /// `symbols`
-pub fn symbols_v1(x1762 : (String, @list.List[Term])) -> Int64 raise {
+fn symbols_v1(x1762 : (String, @list.List[Term])) -> Int64 raise {
   let atm = x1762
   foldl(
     fn(x1763 : (Term, Int64)) -> Int64 raise {
@@ -11427,7 +11427,7 @@ pub fn symbols_v1(x1762 : (String, @list.List[Term])) -> Int64 raise {
 
 ///|
 /// `compare`
-pub fn compare_v24(
+fn compare_v24(
   x1764 : (String, @list.List[Term]),
   x1765 : (String, @list.List[Term]),
 ) -> Int64 raise {
@@ -11445,7 +11445,7 @@ pub fn compare_v24(
 
 ///|
 /// `equal`
-pub fn equal_v17(
+fn equal_v17(
   x1768 : (String, @list.List[Term]),
   x1769 : (String, @list.List[Term]),
 ) -> Bool raise {
@@ -11456,7 +11456,7 @@ pub fn equal_v17(
 
 ///|
 /// `subterm`
-pub fn[TA] subterm_v1(
+fn[TA] subterm_v1(
   x : (TA, @list.List[Term]),
 ) -> ((@list.List[Int64]) -> Term raise) raise {
   let f : ((TA, @list.List[Term])) -> ((@list.List[Int64]) -> Term raise) raise = x1771 => {
@@ -11486,7 +11486,7 @@ fn[TB] subterm_p_l(
 
 ///|
 /// `subterms`
-pub fn subterms_v1(
+fn subterms_v1(
   x1773 : String,
   x1774 : @list.List[Term],
 ) -> @list.List[(@list.List[Int64], Term)] raise {
@@ -11510,7 +11510,7 @@ pub fn subterms_v1(
 
 ///|
 /// `replace`
-pub fn[TA] replace_v1(
+fn[TA] replace_v1(
   x1777 : (TA, @list.List[Term]),
   x1778 : (@list.List[Int64], Term),
 ) -> (TA, @list.List[Term]) raise {
@@ -11534,7 +11534,7 @@ pub fn[TA] replace_v1(
 
 ///|
 /// `find`
-pub fn[TA] find_v11(
+fn[TA] find_v11(
   x1779 : (Term) -> Bool raise,
 ) -> (((TA, @list.List[Term])) -> @list.List[Int64]? raise) raise {
   let pred = x1779
@@ -11555,7 +11555,7 @@ pub fn[TA] find_v11(
 
 ///|
 /// `freeIn`
-pub fn freein_v1(
+fn freein_v1(
   x1783 : String,
   x1784 : (String, @list.List[Term]),
 ) -> Bool raise {
@@ -11588,13 +11588,13 @@ let freevars_v2_c : @lib.Cell[(Atom) -> @oset.T[Name] raise] = @lib.Cell::new(
 
 ///|
 /// `freeVars`
-pub fn freevars_v2(x : Atom) -> @oset.T[Name] raise {
+fn freevars_v2(x : Atom) -> @oset.T[Name] raise {
   freevars_v2_c.get()(x)
 }
 
 ///|
 /// `subst`
-pub fn subst_v1(
+fn subst_v1(
   x1788 : Subst,
   x1789 : (String, @list.List[Term]),
 ) -> Atom raise {
@@ -11610,7 +11610,7 @@ pub fn subst_v1(
 
 ///|
 /// `matchAtoms`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] matchatoms(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] matchatoms(
   x1790 : Subst,
   x1791 : (TA, @list.List[Term]),
   x1792 : (TA, @list.List[Term]),
@@ -11636,7 +11636,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] matchatoms(
 
 ///|
 /// `unify`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] unify_v1(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] unify_v1(
   x1795 : Subst,
   x1796 : (TA, @list.List[Term]),
   x1797 : (TA, @list.List[Term]),
@@ -11671,7 +11671,7 @@ let eqrelationname_c : @lib.Cell[Name] = @lib.Cell::new("eqRelationName")
 
 ///|
 /// `eqRelationName`
-pub fn eqrelationname() -> Name {
+fn eqrelationname() -> Name {
   eqrelationname_c.get()
 }
 
@@ -11686,7 +11686,7 @@ let eqrelationarity_c : @lib.Cell[Int64] = @lib.Cell::new("eqRelationArity")
 
 ///|
 /// `eqRelationArity`
-pub fn eqrelationarity() -> Int64 {
+fn eqrelationarity() -> Int64 {
   eqrelationarity_c.get()
 }
 
@@ -11701,7 +11701,7 @@ let eqrelation_c : @lib.Cell[(Name, Int64)] = @lib.Cell::new("eqRelation")
 
 ///|
 /// `eqRelation`
-pub fn eqrelation() -> (Name, Int64) {
+fn eqrelation() -> (Name, Int64) {
   eqrelation_c.get()
 }
 
@@ -11716,34 +11716,34 @@ let mkeq_c : @lib.Cell[((Term, Term)) -> Atom raise] = @lib.Cell::new("mkEq")
 
 ///|
 /// `mkEq`
-pub fn mkeq(x : (Term, Term)) -> Atom raise {
+fn mkeq(x : (Term, Term)) -> Atom raise {
   mkeq_c.get()(x)
 }
 
 ///|
 /// `destEq`
-pub fn[TA] desteq(x1801 : (String, @list.List[TA])) -> (TA, TA) raise {
+fn[TA] desteq(x1801 : (String, @list.List[TA])) -> (TA, TA) raise {
   let x = x1801
   destbinop_v1(eqrelationname(), x)
 }
 
 ///|
 /// `isEq`
-pub fn[TA] iseq(x1802 : (String, @list.List[TA])) -> Bool raise {
+fn[TA] iseq(x1802 : (String, @list.List[TA])) -> Bool raise {
   let x = x1802
   isbinop_v1(eqrelationname())(x)
 }
 
 ///|
 /// `mkRefl`
-pub fn mkrefl(x1803 : Term) -> Atom raise {
+fn mkrefl(x1803 : Term) -> Atom raise {
   let tm = x1803
   mkeq((tm, tm))
 }
 
 ///|
 /// `destRefl`
-pub fn destrefl(x1804 : (String, @list.List[Term])) -> Term raise {
+fn destrefl(x1804 : (String, @list.List[Term])) -> Term raise {
   let atm = x1804
   let (l, r) = desteq(atm)
   let _ = equal_v14(l, r) || @lib.raise_error(Failure("Atom.destRefl"))
@@ -11752,14 +11752,14 @@ pub fn destrefl(x1804 : (String, @list.List[Term])) -> Term raise {
 
 ///|
 /// `isRefl`
-pub fn isrefl(x1805 : (String, @list.List[Term])) -> Bool raise {
+fn isrefl(x1805 : (String, @list.List[Term])) -> Bool raise {
   let x = x1805
   @lib.can(destrefl, x)
 }
 
 ///|
 /// `sym`
-pub fn sym(x1806 : (String, @list.List[Term])) -> Atom raise {
+fn sym(x1806 : (String, @list.List[Term])) -> Atom raise {
   let atm = x1806
   let (l, r) = desteq(atm)
   let _ = !equal_v14(l, r) || @lib.raise_error(Failure("Atom.sym: refl"))
@@ -11768,21 +11768,21 @@ pub fn sym(x1806 : (String, @list.List[Term])) -> Atom raise {
 
 ///|
 /// `lhs`
-pub fn[TA] lhs(x1807 : (String, @list.List[TA])) -> TA raise {
+fn[TA] lhs(x1807 : (String, @list.List[TA])) -> TA raise {
   let atm = x1807
   desteq(atm).0
 }
 
 ///|
 /// `rhs`
-pub fn[TA] rhs(x1808 : (String, @list.List[TA])) -> TA raise {
+fn[TA] rhs(x1808 : (String, @list.List[TA])) -> TA raise {
   let atm = x1808
   desteq(atm).1
 }
 
 ///|
 /// `typedSymbols`
-pub fn typedsymbols_v1(x1809 : String, x1810 : @list.List[Term]) -> Int64 raise {
+fn typedsymbols_v1(x1809 : String, x1810 : @list.List[Term]) -> Int64 raise {
   let (_, tms) = (x1809, x1810)
   foldl(
     fn(x1811 : (Term, Int64)) -> Int64 raise {
@@ -11796,7 +11796,7 @@ pub fn typedsymbols_v1(x1809 : String, x1810 : @list.List[Term]) -> Int64 raise 
 
 ///|
 /// `nonVarTypedSubterms`
-pub fn[TA] nonvartypedsubterms_v1(
+fn[TA] nonvartypedsubterms_v1(
   x1812 : TA,
   x1813 : @list.List[Term],
 ) -> @list.List[(@list.List[Int64], Term)] raise {
@@ -11856,7 +11856,7 @@ let compare_v25_c : @lib.Cell[
 
 ///|
 /// `compare`
-pub fn compare_v25(
+fn compare_v25(
   x : (Name, @list.List[Term]),
 ) -> (((Name, @list.List[Term])) -> Int64 raise) raise {
   compare_v25_c.get()(x)
@@ -11872,20 +11872,20 @@ pub type T16[TA] = @omap.T[Key5, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v14() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v14() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v9(x1820 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v9(x1820 : @omap.T[TA, TB]) -> Bool raise {
   let m = x1820
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA] mem_v9(
+fn[TA] mem_v9(
   x1821 : (String, @list.List[Term]),
   x1822 : @omap.T[(String, @list.List[Term]), TA],
 ) -> Bool raise {
@@ -11896,7 +11896,7 @@ pub fn[TA] mem_v9(
 
 ///|
 /// `add`
-pub fn[TA] add_v14(
+fn[TA] add_v14(
   x1823 : (String, @list.List[Term]),
   x1824 : TA,
   x1825 : @omap.T[(String, @list.List[Term]), TA],
@@ -11922,7 +11922,7 @@ pub fn[TA] update_v5(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v19(x1829 : TA, x1830 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v19(x1829 : TA, x1830 : TB) -> @omap.T[TA, TB] raise {
   let x = x1829
   let d = x1830
   @omap.singleton(x, d)
@@ -11930,7 +11930,7 @@ pub fn[TA, TB] singleton_v19(x1829 : TA, x1830 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v13(
+fn[TA] remove_v13(
   x1831 : (String, @list.List[Term]),
   x1832 : @omap.T[(String, @list.List[Term]), TA],
 ) -> @omap.T[(Name, @list.List[Term]), TA] raise {
@@ -11941,7 +11941,7 @@ pub fn[TA] remove_v13(
 
 ///|
 /// `merge`
-pub fn[TA, TB, TC] merge_v7(
+fn[TA, TB, TC] merge_v7(
   x1833 : ((String, @list.List[Term])) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
   x1834 : @omap.T[(String, @list.List[Term]), TC],
   x1835 : @omap.T[(String, @list.List[Term]), TB],
@@ -12004,7 +12004,7 @@ pub fn[TA, TB, TC] iter_v9(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v9(
+fn[TA, TB, TC] fold_v9(
   x1847 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x1848 : @omap.T[TC, TB],
   x1849 : TA,
@@ -12028,7 +12028,7 @@ pub fn[TA, TB] for_all_v9(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v18(
+fn[TA, TB] exists_v18(
   x1852 : (TB) -> ((TA) -> Bool raise) raise,
   x1853 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -12039,7 +12039,7 @@ pub fn[TA, TB] exists_v18(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v15(
+fn[TA, TB] filter_v15(
   x1854 : (TA) -> ((TB) -> Bool raise) raise,
   x1855 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -12072,14 +12072,14 @@ pub fn[TA, TB] partition_v11(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v9(x1860 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v9(x1860 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x1860
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v5(
+fn[TA, TB] bindings_v5(
   x1861 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x1861
@@ -12145,7 +12145,7 @@ pub fn[TA] split_v9(
 
 ///|
 /// `find`
-pub fn[TA] find_v12(
+fn[TA] find_v12(
   x1870 : (String, @list.List[Term]),
   x1871 : @omap.T[(String, @list.List[Term]), TA],
 ) -> TA raise {
@@ -12211,7 +12211,7 @@ pub fn[TA, TB] find_last_opt_v9(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v11(
+fn[TA, TB, TC] map_v11(
   x1882 : (TC) -> TB raise,
   x1883 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -12332,7 +12332,7 @@ pub fn[TA] fromlist_v10(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v11(
+fn[TA, TB, TC] foldl_v11(
   x1899 : ((TB, TC, TA)) -> TA raise,
   x1900 : TA,
   x1901 : @omap.T[TB, TC],
@@ -12525,20 +12525,20 @@ pub type T17 = @oset.T[Elt4]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v15() -> @oset.T[TA] {
+fn[TA] empty_v15() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v10(x1936 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v10(x1936 : @oset.T[TA]) -> Bool raise {
   let s = x1936
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn mem_v10(
+fn mem_v10(
   x1937 : (String, @list.List[Term]),
   x1938 : @oset.T[(String, @list.List[Term])],
 ) -> Bool raise {
@@ -12549,7 +12549,7 @@ pub fn mem_v10(
 
 ///|
 /// `add`
-pub fn add_v15(
+fn add_v15(
   x1939 : (String, @list.List[Term]),
   x1940 : @oset.T[(String, @list.List[Term])],
 ) -> @oset.T[(Name, @list.List[Term])] raise {
@@ -12560,14 +12560,14 @@ pub fn add_v15(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v21(x1941 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v21(x1941 : TA) -> @oset.T[TA] raise {
   let x = x1941
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn remove_v14(
+fn remove_v14(
   x1942 : (String, @list.List[Term]),
   x1943 : @oset.T[(String, @list.List[Term])],
 ) -> @oset.T[(Name, @list.List[Term])] raise {
@@ -12578,7 +12578,7 @@ pub fn remove_v14(
 
 ///|
 /// `union`
-pub fn union_v21(
+fn union_v21(
   x1944 : @oset.T[(String, @list.List[Term])],
   x1945 : @oset.T[(String, @list.List[Term])],
 ) -> @oset.T[(Name, @list.List[Term])] raise {
@@ -12589,7 +12589,7 @@ pub fn union_v21(
 
 ///|
 /// `inter`
-pub fn inter_v4(
+fn inter_v4(
   x1946 : @oset.T[(String, @list.List[Term])],
   x1947 : @oset.T[(String, @list.List[Term])],
 ) -> @oset.T[(Name, @list.List[Term])] raise {
@@ -12611,7 +12611,7 @@ pub fn disjoint_v5(
 
 ///|
 /// `diff`
-pub fn diff_v4(
+fn diff_v4(
   x1950 : @oset.T[(String, @list.List[Term])],
   x1951 : @oset.T[(String, @list.List[Term])],
 ) -> @oset.T[(Name, @list.List[Term])] raise {
@@ -12622,7 +12622,7 @@ pub fn diff_v4(
 
 ///|
 /// `compare`
-pub fn compare_v27(
+fn compare_v27(
   x1952 : @oset.T[(String, @list.List[Term])],
   x1953 : @oset.T[(String, @list.List[Term])],
 ) -> Int64 raise {
@@ -12633,7 +12633,7 @@ pub fn compare_v27(
 
 ///|
 /// `equal`
-pub fn equal_v19(
+fn equal_v19(
   x1954 : @oset.T[(String, @list.List[Term])],
   x1955 : @oset.T[(String, @list.List[Term])],
 ) -> Bool raise {
@@ -12644,7 +12644,7 @@ pub fn equal_v19(
 
 ///|
 /// `subset`
-pub fn subset_v8(
+fn subset_v8(
   x1956 : @oset.T[(String, @list.List[Term])],
   x1957 : @oset.T[(String, @list.List[Term])],
 ) -> Bool raise {
@@ -12677,7 +12677,7 @@ pub fn map_v12(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v10(
+fn[TA, TB] fold_v10(
   x1962 : (TB) -> ((TA) -> TA raise) raise,
   x1963 : @oset.T[TB],
   x1964 : TA,
@@ -12690,7 +12690,7 @@ pub fn[TA, TB] fold_v10(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v10(
+fn[TA] for_all_v10(
   x1965 : (TA) -> Bool raise,
   x1966 : @oset.T[TA],
 ) -> Bool raise {
@@ -12701,7 +12701,7 @@ pub fn[TA] for_all_v10(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v20(
+fn[TA] exists_v20(
   x1967 : (TA) -> Bool raise,
   x1968 : @oset.T[TA],
 ) -> Bool raise {
@@ -12745,14 +12745,14 @@ pub fn[TA] partition_v12(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v10(x1975 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v10(x1975 : @oset.T[TA]) -> Int64 raise {
   let s = x1975
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements_v4(x1976 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements_v4(x1976 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x1976
   @oset.elements(s)
 }
@@ -12787,7 +12787,7 @@ pub fn[TA] max_elt_opt_v4(x1980 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v10(x1981 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v10(x1981 : @oset.T[TA]) -> TA raise {
   let s = x1981
   @oset.choose(s)
 }
@@ -12911,7 +12911,7 @@ pub fn compare_v28(
 
 ///|
 /// `add`
-pub fn add_v16(
+fn add_v16(
   x1999 : @oset.T[(String, @list.List[Term])],
   x2000 : (String, @list.List[Term]),
 ) -> @oset.T[(Name, @list.List[Term])] raise {
@@ -12922,7 +12922,7 @@ pub fn add_v16(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v12(
+fn[TA, TB] foldr_v12(
   x2001 : ((TB, TA)) -> TA raise,
   x2002 : TA,
   x2003 : @oset.T[TB],
@@ -12973,7 +12973,7 @@ let member_v4_c : @lib.Cell[
 
 ///|
 /// `member`
-pub fn member_v4(
+fn member_v4(
   x : (Name, @list.List[Term]),
 ) -> ((@oset.T[(Name, @list.List[Term])]) -> Bool raise) raise {
   member_v4_c.get()(x)
@@ -12981,7 +12981,7 @@ pub fn member_v4(
 
 ///|
 /// `empty`
-pub fn[TA] empty_v16() -> @oset.T[TA] {
+fn[TA] empty_v16() -> @oset.T[TA] {
   empty_v15()
 }
 
@@ -13458,7 +13458,7 @@ pub fn mkboolean(x2045 : Bool) -> Formula raise {
 
 ///|
 /// `destBoolean`
-pub fn destboolean(x2046 : Formula) -> Bool raise {
+fn destboolean(x2046 : Formula) -> Bool raise {
   match x2046 {
     Formula::True => true
     Formula::False => false
@@ -13629,7 +13629,7 @@ pub fn relationnames(x2059 : Formula) -> @oset.T[Name] raise {
 
 ///|
 /// `destAtom`
-pub fn destatom(x2062 : Formula) -> Atom raise {
+fn destatom(x2062 : Formula) -> Atom raise {
   match x2062 {
     Formula::Atom(atm) => atm
     _ => raise Failure("Formula.destAtom")
@@ -13653,7 +13653,7 @@ pub fn isatom(x : Formula) -> Bool raise {
 
 ///|
 /// `destNeg`
-pub fn destneg(x2064 : Formula) -> Formula raise {
+fn destneg(x2064 : Formula) -> Formula raise {
   match x2064 {
     Formula::Not(p) => p
     _ => raise Failure("Formula.destNeg")
@@ -13701,7 +13701,7 @@ pub fn stripneg(x : Formula) -> (Int64, Formula) raise {
 
 ///|
 /// `listMkConj`
-pub fn listmkconj(x2069 : @list.List[Formula]) -> Formula raise {
+fn listmkconj(x2069 : @list.List[Formula]) -> Formula raise {
   let fms = x2069
   match @lib.rev(fms) {
     Empty => Formula::True
@@ -13783,7 +13783,7 @@ pub fn flattenconj(x : Formula) -> @list.List[Formula] raise {
 
 ///|
 /// `listMkDisj`
-pub fn listmkdisj(x2077 : @list.List[Formula]) -> Formula raise {
+fn listmkdisj(x2077 : @list.List[Formula]) -> Formula raise {
   let fms = x2077
   match @lib.rev(fms) {
     Empty => Formula::False
@@ -13947,7 +13947,7 @@ pub fn flattenequiv(x : Formula) -> @list.List[Formula] raise {
 
 ///|
 /// `destForall`
-pub fn destforall(x2093 : Formula) -> (Var, Formula) raise {
+fn destforall(x2093 : Formula) -> (Var, Formula) raise {
   match x2093 {
     Formula::Forall(v, f) => (v, f)
     _ => raise Failure("destForall")
@@ -13971,7 +13971,7 @@ pub fn isforall(x : Formula) -> Bool raise {
 
 ///|
 /// `listMkForall`
-pub fn listmkforall(x2095 : (@list.List[String], Formula)) -> Formula raise {
+fn listmkforall(x2095 : (@list.List[String], Formula)) -> Formula raise {
   match x2095 {
     (Empty, body) => body
     (More(v, tail=vs), body_1) => Formula::Forall(v, listmkforall((vs, body_1)))
@@ -14015,13 +14015,13 @@ let stripforall_c : @lib.Cell[(Formula) -> (@list.List[Var], Formula) raise] = @
 
 ///|
 /// `stripForall`
-pub fn stripforall(x : Formula) -> (@list.List[Var], Formula) raise {
+fn stripforall(x : Formula) -> (@list.List[Var], Formula) raise {
   stripforall_c.get()(x)
 }
 
 ///|
 /// `destExists`
-pub fn destexists(x2102 : Formula) -> (Var, Formula) raise {
+fn destexists(x2102 : Formula) -> (Var, Formula) raise {
   match x2102 {
     Formula::Exists(v, f) => (v, f)
     _ => raise Failure("destExists")
@@ -14126,7 +14126,7 @@ pub fn symbols_v2(x2111 : Formula) -> Int64 raise {
 
 ///|
 /// `compare`
-pub fn compare_v29(x2114 : Formula, x2115 : Formula) -> Int64 raise {
+fn compare_v29(x2114 : Formula, x2115 : Formula) -> Int64 raise {
   let fm1 = x2114
   let fm2 = x2115
   fn cmp(x2116 : @list.List[(Formula, Formula)]) -> Int64 raise {
@@ -14245,7 +14245,7 @@ pub fn freein_v2(x2119 : String) -> ((Formula) -> Bool raise) raise {
 
 ///|
 /// `add`
-pub fn add_v17(x2123 : Formula, x2124 : @oset.T[String]) -> @oset.T[Name] raise {
+fn add_v17(x2123 : Formula, x2124 : @oset.T[String]) -> @oset.T[Name] raise {
   let (fm, vs) = (x2123, x2124)
   fn fv(
     x2125 : @oset.T[String],
@@ -14281,7 +14281,7 @@ pub fn add_v17(x2123 : Formula, x2124 : @oset.T[String]) -> @oset.T[Name] raise 
 
 ///|
 /// `freeVars`
-pub fn freevars_v3(x2128 : Formula) -> @oset.T[Name] raise {
+fn freevars_v3(x2128 : Formula) -> @oset.T[Name] raise {
   let fm = x2128
   add_v17(fm, empty_v7())
 }
@@ -14315,7 +14315,7 @@ pub fn generalize(x2132 : Formula) -> Formula raise {
 
 ///|
 /// `substCheck`
-pub fn substcheck(x2133 : Subst, x2134 : Formula) -> Formula raise {
+fn substcheck(x2133 : Subst, x2134 : Formula) -> Formula raise {
   let sub = x2133
   let fm = x2134
   if null_v11(sub) {
@@ -14327,7 +14327,7 @@ pub fn substcheck(x2133 : Subst, x2134 : Formula) -> Formula raise {
 
 ///|
 /// `substFm`
-pub fn substfm(x2135 : Subst, x2136 : Formula) -> Formula raise {
+fn substfm(x2135 : Subst, x2136 : Formula) -> Formula raise {
   let sub_1 = x2135
   let fm_1 = x2136
   match fm_1 {
@@ -14420,7 +14420,7 @@ pub fn substfm(x2135 : Subst, x2136 : Formula) -> Formula raise {
 
 ///|
 /// `substConn`
-pub fn substconn(
+fn substconn(
   x2143 : Subst,
   x2144 : Formula,
   x2145 : ((Formula, Formula)) -> Formula raise,
@@ -14443,7 +14443,7 @@ pub fn substconn(
 
 ///|
 /// `substQuant`
-pub fn substquant(
+fn substquant(
   x2148 : Subst,
   x2149 : Formula,
   x2150 : ((String, Formula)) -> Formula raise,
@@ -14510,14 +14510,14 @@ pub fn subst_v2(x : Subst) -> ((Formula) -> Formula raise) raise {
 
 ///|
 /// `mkEq`
-pub fn mkeq_v1(x2159 : (Term, Term)) -> Formula raise {
+fn mkeq_v1(x2159 : (Term, Term)) -> Formula raise {
   let a_b = x2159
   Formula::Atom(mkeq(a_b))
 }
 
 ///|
 /// `destEq`
-pub fn desteq_v1(x2160 : Formula) -> (Term, Term) raise {
+fn desteq_v1(x2160 : Formula) -> (Term, Term) raise {
   let fm = x2160
   desteq(destatom(fm))
 }
@@ -14546,7 +14546,7 @@ pub fn mkneq(x2162 : (Term, Term)) -> Formula raise {
 
 ///|
 /// `destNeq`
-pub fn destneq(x2163 : Formula) -> (Term, Term) raise {
+fn destneq(x2163 : Formula) -> (Term, Term) raise {
   match x2163 {
     Formula::Not(fm) => desteq_v1(fm)
     _ => raise Failure("Formula.destNeq")
@@ -14577,7 +14577,7 @@ pub fn mkrefl_v1(x2165 : Term) -> Formula raise {
 
 ///|
 /// `destRefl`
-pub fn destrefl_v1(x2166 : Formula) -> Term raise {
+fn destrefl_v1(x2166 : Formula) -> Term raise {
   let fm = x2166
   destrefl(destatom(fm))
 }
@@ -14629,7 +14629,7 @@ let truthname_c : @lib.Cell[Name] = @lib.Cell::new("truthName")
 
 ///|
 /// `truthName`
-pub fn truthname() -> Name {
+fn truthname() -> Name {
   truthname_c.get()
 }
 
@@ -14644,7 +14644,7 @@ let falsityname_c : @lib.Cell[Name] = @lib.Cell::new("falsityName")
 
 ///|
 /// `falsityName`
-pub fn falsityname() -> Name {
+fn falsityname() -> Name {
   falsityname_c.get()
 }
 
@@ -14659,7 +14659,7 @@ let conjunctionname_c : @lib.Cell[Name] = @lib.Cell::new("conjunctionName")
 
 ///|
 /// `conjunctionName`
-pub fn conjunctionname() -> Name {
+fn conjunctionname() -> Name {
   conjunctionname_c.get()
 }
 
@@ -14674,7 +14674,7 @@ let disjunctionname_c : @lib.Cell[Name] = @lib.Cell::new("disjunctionName")
 
 ///|
 /// `disjunctionName`
-pub fn disjunctionname() -> Name {
+fn disjunctionname() -> Name {
   disjunctionname_c.get()
 }
 
@@ -14689,7 +14689,7 @@ let implicationname_c : @lib.Cell[Name] = @lib.Cell::new("implicationName")
 
 ///|
 /// `implicationName`
-pub fn implicationname() -> Name {
+fn implicationname() -> Name {
   implicationname_c.get()
 }
 
@@ -14704,7 +14704,7 @@ let equivalencename_c : @lib.Cell[Name] = @lib.Cell::new("equivalenceName")
 
 ///|
 /// `equivalenceName`
-pub fn equivalencename() -> Name {
+fn equivalencename() -> Name {
   equivalencename_c.get()
 }
 
@@ -14719,7 +14719,7 @@ let universalname_c : @lib.Cell[Name] = @lib.Cell::new("universalName")
 
 ///|
 /// `universalName`
-pub fn universalname() -> Name {
+fn universalname() -> Name {
   universalname_c.get()
 }
 
@@ -14734,13 +14734,13 @@ let existentialname_c : @lib.Cell[Name] = @lib.Cell::new("existentialName")
 
 ///|
 /// `existentialName`
-pub fn existentialname() -> Name {
+fn existentialname() -> Name {
   existentialname_c.get()
 }
 
 ///|
 /// `demote`
-pub fn demote(x2171 : Formula) -> Term raise {
+fn demote(x2171 : Formula) -> Term raise {
   match x2171 {
     Formula::True => Term::Fn((truthname(), @list.List([])))
     Formula::False => Term::Fn((falsityname(), @list.List([])))
@@ -14779,14 +14779,14 @@ pub fn demote(x2171 : Formula) -> Term raise {
 
 ///|
 /// `toString`
-pub fn tostring_v5(x2179 : Formula) -> Name raise {
+fn tostring_v5(x2179 : Formula) -> Name raise {
   let fm = x2179
   tostring_v4(demote(fm))
 }
 
 ///|
 /// `add_asms`
-pub fn add_asms(x2180 : @list.List[Formula], x2181 : Formula) -> Formula raise {
+fn add_asms(x2180 : @list.List[Formula], x2181 : Formula) -> Formula raise {
   let asms = x2180
   let goal = x2181
   if null(asms) {
@@ -14798,7 +14798,7 @@ pub fn add_asms(x2180 : @list.List[Formula], x2181 : Formula) -> Formula raise {
 
 ///|
 /// `add_var_asms`
-pub fn add_var_asms(
+fn add_var_asms(
   x2182 : @list.List[Formula],
   x2183 : String,
   x2184 : Formula,
@@ -14811,7 +14811,7 @@ pub fn add_var_asms(
 
 ///|
 /// `split`
-pub fn split_v11(
+fn split_v11(
   x2185 : @list.List[Formula],
   x2186 : Bool,
   x2187 : Formula,
@@ -14890,7 +14890,7 @@ let compare_v30_c : @lib.Cell[(Formula) -> ((Formula) -> Int64 raise) raise] = @
 
 ///|
 /// `compare`
-pub fn compare_v30(x : Formula) -> ((Formula) -> Int64 raise) raise {
+fn compare_v30(x : Formula) -> ((Formula) -> Int64 raise) raise {
   compare_v30_c.get()(x)
 }
 
@@ -14904,20 +14904,20 @@ pub type T19[TA] = @omap.T[Key6, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v17() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v17() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v11(x2198 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v11(x2198 : @omap.T[TA, TB]) -> Bool raise {
   let m = x2198
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA] mem_v11(x2199 : Formula, x2200 : @omap.T[Formula, TA]) -> Bool raise {
+fn[TA] mem_v11(x2199 : Formula, x2200 : @omap.T[Formula, TA]) -> Bool raise {
   let x = x2199
   let m = x2200
   @omap.mem(compare_v30, x, m)
@@ -14925,7 +14925,7 @@ pub fn[TA] mem_v11(x2199 : Formula, x2200 : @omap.T[Formula, TA]) -> Bool raise 
 
 ///|
 /// `add`
-pub fn[TA] add_v18(
+fn[TA] add_v18(
   x2201 : Formula,
   x2202 : TA,
   x2203 : @omap.T[Formula, TA],
@@ -14951,7 +14951,7 @@ pub fn[TA] update_v6(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v23(x2207 : TA, x2208 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v23(x2207 : TA, x2208 : TB) -> @omap.T[TA, TB] raise {
   let x = x2207
   let d = x2208
   @omap.singleton(x, d)
@@ -14959,7 +14959,7 @@ pub fn[TA, TB] singleton_v23(x2207 : TA, x2208 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v15(
+fn[TA] remove_v15(
   x2209 : Formula,
   x2210 : @omap.T[Formula, TA],
 ) -> @omap.T[Formula, TA] raise {
@@ -14970,7 +14970,7 @@ pub fn[TA] remove_v15(
 
 ///|
 /// `merge`
-pub fn[TA, TB, TC] merge_v8(
+fn[TA, TB, TC] merge_v8(
   x2211 : (Formula) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
   x2212 : @omap.T[Formula, TC],
   x2213 : @omap.T[Formula, TB],
@@ -15033,7 +15033,7 @@ pub fn[TA, TB, TC] iter_v11(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v11(
+fn[TA, TB, TC] fold_v11(
   x2225 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x2226 : @omap.T[TC, TB],
   x2227 : TA,
@@ -15057,7 +15057,7 @@ pub fn[TA, TB] for_all_v11(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v22(
+fn[TA, TB] exists_v22(
   x2230 : (TB) -> ((TA) -> Bool raise) raise,
   x2231 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -15068,7 +15068,7 @@ pub fn[TA, TB] exists_v22(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v18(
+fn[TA, TB] filter_v18(
   x2232 : (TA) -> ((TB) -> Bool raise) raise,
   x2233 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -15101,14 +15101,14 @@ pub fn[TA, TB] partition_v13(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v11(x2238 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v11(x2238 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x2238
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v6(
+fn[TA, TB] bindings_v6(
   x2239 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x2239
@@ -15170,7 +15170,7 @@ pub fn[TA] split_v12(
 
 ///|
 /// `find`
-pub fn[TA] find_v14(x2248 : Formula, x2249 : @omap.T[Formula, TA]) -> TA raise {
+fn[TA] find_v14(x2248 : Formula, x2249 : @omap.T[Formula, TA]) -> TA raise {
   let x = x2248
   let m = x2249
   @omap.find(compare_v30, x, m)
@@ -15233,7 +15233,7 @@ pub fn[TA, TB] find_last_opt_v11(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v13(
+fn[TA, TB, TC] map_v13(
   x2260 : (TC) -> TB raise,
   x2261 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -15346,7 +15346,7 @@ pub fn[TA] fromlist_v12(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v13(
+fn[TA, TB, TC] foldl_v13(
   x2277 : ((TB, TC, TA)) -> TA raise,
   x2278 : TA,
   x2279 : @omap.T[TB, TC],
@@ -15529,20 +15529,20 @@ pub type T20 = @oset.T[Elt5]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v18() -> @oset.T[TA] {
+fn[TA] empty_v18() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v12(x2314 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v12(x2314 : @oset.T[TA]) -> Bool raise {
   let s = x2314
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn mem_v12(x2315 : Formula, x2316 : @oset.T[Formula]) -> Bool raise {
+fn mem_v12(x2315 : Formula, x2316 : @oset.T[Formula]) -> Bool raise {
   let x = x2315
   let s = x2316
   @oset.mem(compare_v30, x, s)
@@ -15550,7 +15550,7 @@ pub fn mem_v12(x2315 : Formula, x2316 : @oset.T[Formula]) -> Bool raise {
 
 ///|
 /// `add`
-pub fn add_v19(
+fn add_v19(
   x2317 : Formula,
   x2318 : @oset.T[Formula],
 ) -> @oset.T[Formula] raise {
@@ -15561,14 +15561,14 @@ pub fn add_v19(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v25(x2319 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v25(x2319 : TA) -> @oset.T[TA] raise {
   let x = x2319
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn remove_v16(
+fn remove_v16(
   x2320 : Formula,
   x2321 : @oset.T[Formula],
 ) -> @oset.T[Formula] raise {
@@ -15579,7 +15579,7 @@ pub fn remove_v16(
 
 ///|
 /// `union`
-pub fn union_v25(
+fn union_v25(
   x2322 : @oset.T[Formula],
   x2323 : @oset.T[Formula],
 ) -> @oset.T[Formula] raise {
@@ -15590,7 +15590,7 @@ pub fn union_v25(
 
 ///|
 /// `inter`
-pub fn inter_v5(
+fn inter_v5(
   x2324 : @oset.T[Formula],
   x2325 : @oset.T[Formula],
 ) -> @oset.T[Formula] raise {
@@ -15612,7 +15612,7 @@ pub fn disjoint_v6(
 
 ///|
 /// `diff`
-pub fn diff_v5(
+fn diff_v5(
   x2328 : @oset.T[Formula],
   x2329 : @oset.T[Formula],
 ) -> @oset.T[Formula] raise {
@@ -15623,7 +15623,7 @@ pub fn diff_v5(
 
 ///|
 /// `compare`
-pub fn compare_v32(
+fn compare_v32(
   x2330 : @oset.T[Formula],
   x2331 : @oset.T[Formula],
 ) -> Int64 raise {
@@ -15634,7 +15634,7 @@ pub fn compare_v32(
 
 ///|
 /// `equal`
-pub fn equal_v23(
+fn equal_v23(
   x2332 : @oset.T[Formula],
   x2333 : @oset.T[Formula],
 ) -> Bool raise {
@@ -15645,7 +15645,7 @@ pub fn equal_v23(
 
 ///|
 /// `subset`
-pub fn subset_v10(
+fn subset_v10(
   x2334 : @oset.T[Formula],
   x2335 : @oset.T[Formula],
 ) -> Bool raise {
@@ -15678,7 +15678,7 @@ pub fn map_v14(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v12(
+fn[TA, TB] fold_v12(
   x2340 : (TB) -> ((TA) -> TA raise) raise,
   x2341 : @oset.T[TB],
   x2342 : TA,
@@ -15691,7 +15691,7 @@ pub fn[TA, TB] fold_v12(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v12(
+fn[TA] for_all_v12(
   x2343 : (TA) -> Bool raise,
   x2344 : @oset.T[TA],
 ) -> Bool raise {
@@ -15702,7 +15702,7 @@ pub fn[TA] for_all_v12(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v24(
+fn[TA] exists_v24(
   x2345 : (TA) -> Bool raise,
   x2346 : @oset.T[TA],
 ) -> Bool raise {
@@ -15746,14 +15746,14 @@ pub fn[TA] partition_v14(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v12(x2353 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v12(x2353 : @oset.T[TA]) -> Int64 raise {
   let s = x2353
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements_v5(x2354 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements_v5(x2354 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x2354
   @oset.elements(s)
 }
@@ -15788,7 +15788,7 @@ pub fn[TA] max_elt_opt_v5(x2358 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v12(x2359 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v12(x2359 : @oset.T[TA]) -> TA raise {
   let s = x2359
   @oset.choose(s)
 }
@@ -15914,7 +15914,7 @@ pub fn add_v20(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v14(
+fn[TA, TB] foldr_v14(
   x2379 : ((TB, TA)) -> TA raise,
   x2380 : TA,
   x2381 : @oset.T[TB],
@@ -16280,7 +16280,7 @@ pub type Literal = (Polarity, Atom)
 
 ///|
 /// `polarity`
-pub fn polarity(
+fn polarity(
   x2423 : Bool,
   x2424 : (String, @list.List[Term]),
 ) -> Polarity raise {
@@ -16290,7 +16290,7 @@ pub fn polarity(
 
 ///|
 /// `atom`
-pub fn atom(x2425 : Bool, x2426 : (String, @list.List[Term])) -> Atom raise {
+fn atom(x2425 : Bool, x2426 : (String, @list.List[Term])) -> Atom raise {
   let (_, atm) = (x2425, x2426)
   atm
 }
@@ -16307,7 +16307,7 @@ pub fn name_v2(
 
 ///|
 /// `arguments`
-pub fn arguments_v1(
+fn arguments_v1(
   x2429 : (Bool, (String, @list.List[Term])),
 ) -> @list.List[Term] raise {
   let lit = x2429
@@ -16317,14 +16317,14 @@ pub fn arguments_v1(
 
 ///|
 /// `arity`
-pub fn arity_v2(x2431 : (Bool, (String, @list.List[Term]))) -> Int64 raise {
+fn arity_v2(x2431 : (Bool, (String, @list.List[Term]))) -> Int64 raise {
   let lit = x2431
   arity_v1(atom(lit.0, lit.1))
 }
 
 ///|
 /// `positive`
-pub fn positive(x2432 : (Bool, (String, @list.List[Term]))) -> Polarity raise {
+fn positive(x2432 : (Bool, (String, @list.List[Term]))) -> Polarity raise {
   let lit = x2432
   polarity(lit.0, lit.1)
 }
@@ -16338,7 +16338,7 @@ pub fn negative(x2433 : (Bool, (String, @list.List[Term]))) -> Bool raise {
 
 ///|
 /// `negate`
-pub fn negate(
+fn negate(
   x2434 : Bool,
   x2435 : (String, @list.List[Term]),
 ) -> Literal raise {
@@ -16348,7 +16348,7 @@ pub fn negate(
 
 ///|
 /// `relation`
-pub fn relation_v1(
+fn relation_v1(
   x2436 : (Bool, (String, @list.List[Term])),
 ) -> (RelationName, Int64) raise {
   let lit = x2436
@@ -16357,7 +16357,7 @@ pub fn relation_v1(
 
 ///|
 /// `functions`
-pub fn functions_v4(
+fn functions_v4(
   x2437 : (Bool, (String, @list.List[Term])),
 ) -> @oset.T[(Name, Int64)] raise {
   let lit = x2437
@@ -16383,7 +16383,7 @@ pub fn mkbinop_v2(x2439 : String, x2440 : (Bool, Term, Term)) -> Literal raise {
 
 ///|
 /// `destBinop`
-pub fn destbinop_v2(
+fn destbinop_v2(
   x2441 : String,
   x2442 : (Bool, (String, @list.List[Term])),
 ) -> (Polarity, Term, Term) raise {
@@ -16408,7 +16408,7 @@ pub fn isbinop_v2(x2443 : String) -> ((Literal) -> Bool raise) raise {
 
 ///|
 /// `toFormula`
-pub fn toformula(x2447 : (Bool, (String, @list.List[Term]))) -> Formula raise {
+fn toformula(x2447 : (Bool, (String, @list.List[Term]))) -> Formula raise {
   match x2447 {
     (true, atm) => Formula::Atom(atm)
     (false, atm_1) => Formula::Not(Formula::Atom(atm_1))
@@ -16427,7 +16427,7 @@ pub fn fromformula(x2448 : Formula) -> (Bool, Atom) raise {
 
 ///|
 /// `symbols`
-pub fn symbols_v3(
+fn symbols_v3(
   x2449 : Bool,
   x2450 : (String, @list.List[Term]),
 ) -> Int64 raise {
@@ -16472,7 +16472,7 @@ let compare_v34_c : @lib.Cell[
 
 ///|
 /// `compare`
-pub fn compare_v34(
+fn compare_v34(
   x : (Bool, (Name, @list.List[Term])),
 ) -> (((Bool, (Name, @list.List[Term]))) -> Int64 raise) raise {
   compare_v34_c.get()(x)
@@ -16480,7 +16480,7 @@ pub fn compare_v34(
 
 ///|
 /// `equal`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v25(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v25(
   x2459 : (TA, (String, @list.List[Term])),
   x2460 : (TA, (String, @list.List[Term])),
 ) -> Bool raise {
@@ -16491,7 +16491,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] equal_v25(
 
 ///|
 /// `subterm`
-pub fn subterm_v2(
+fn subterm_v2(
   x2461 : (Bool, (String, @list.List[Term])),
   x2462 : @list.List[Int64],
 ) -> Term raise {
@@ -16512,7 +16512,7 @@ pub fn subterms_v2(
 
 ///|
 /// `replace`
-pub fn[TA, TB] replace_v2(
+fn[TA, TB] replace_v2(
   x2465 : (TA, (TB, @list.List[Term])),
   x2466 : (@list.List[Int64], Term),
 ) -> (TA, (TB, @list.List[Term])) raise {
@@ -16528,7 +16528,7 @@ pub fn[TA, TB] replace_v2(
 
 ///|
 /// `freeIn`
-pub fn freein_v3(
+fn freein_v3(
   x2467 : String,
   x2468 : (Bool, (String, @list.List[Term])),
 ) -> Bool raise {
@@ -16539,7 +16539,7 @@ pub fn freein_v3(
 
 ///|
 /// `freeVars`
-pub fn freevars_v4(
+fn freevars_v4(
   x2469 : (Bool, (String, @list.List[Term])),
 ) -> @oset.T[Name] raise {
   let lit = x2469
@@ -16548,7 +16548,7 @@ pub fn freevars_v4(
 
 ///|
 /// `subst`
-pub fn subst_v3(
+fn subst_v3(
   x2470 : Subst,
   x2471 : (Bool, (String, @list.List[Term])),
 ) -> Literal raise {
@@ -16564,7 +16564,7 @@ pub fn subst_v3(
 
 ///|
 /// `matchLiterals`
-pub fn matchliterals(
+fn matchliterals(
   x2472 : Subst,
   x2473 : (Bool, (String, @list.List[Term])),
   x2474 : (Bool, (String, @list.List[Term])),
@@ -16578,7 +16578,7 @@ pub fn matchliterals(
 
 ///|
 /// `unify`
-pub fn unify_v2(
+fn unify_v2(
   x2475 : Subst,
   x2476 : (Bool, (String, @list.List[Term])),
   x2477 : (Bool, (String, @list.List[Term])),
@@ -16592,14 +16592,14 @@ pub fn unify_v2(
 
 ///|
 /// `mkEq`
-pub fn mkeq_v2(x2478 : (Term, Term)) -> Literal raise {
+fn mkeq_v2(x2478 : (Term, Term)) -> Literal raise {
   let l_r = x2478
   (true, mkeq(l_r))
 }
 
 ///|
 /// `destEq`
-pub fn desteq_v2(
+fn desteq_v2(
   x2479 : (Bool, (String, @list.List[Term])),
 ) -> (Term, Term) raise {
   match x2479 {
@@ -16627,14 +16627,14 @@ pub fn iseq_v2(x : Literal) -> Bool raise {
 
 ///|
 /// `mkNeq`
-pub fn mkneq_v1(x2481 : (Term, Term)) -> Literal raise {
+fn mkneq_v1(x2481 : (Term, Term)) -> Literal raise {
   let l_r = x2481
   (false, mkeq(l_r))
 }
 
 ///|
 /// `destNeq`
-pub fn destneq_v1(
+fn destneq_v1(
   x2482 : (Bool, (String, @list.List[Term])),
 ) -> (Term, Term) raise {
   match x2482 {
@@ -16656,7 +16656,7 @@ let isneq_v1_c : @lib.Cell[(Literal) -> Bool raise] = @lib.Cell::new("isNeq")
 
 ///|
 /// `isNeq`
-pub fn isneq_v1(x : Literal) -> Bool raise {
+fn isneq_v1(x : Literal) -> Bool raise {
   isneq_v1_c.get()(x)
 }
 
@@ -16669,7 +16669,7 @@ pub fn mkrefl_v2(x2484 : Term) -> (Bool, Atom) raise {
 
 ///|
 /// `destRefl`
-pub fn destrefl_v2(x2485 : (Bool, (String, @list.List[Term]))) -> Term raise {
+fn destrefl_v2(x2485 : (Bool, (String, @list.List[Term]))) -> Term raise {
   match x2485 {
     (true, atm) => destrefl(atm)
     (false, _) => raise Failure("Literal.destRefl")
@@ -16704,7 +16704,7 @@ pub fn mkirrefl(x2487 : Term) -> (Bool, Atom) raise {
 
 ///|
 /// `destIrrefl`
-pub fn destirrefl(x2488 : (Bool, (String, @list.List[Term]))) -> Term raise {
+fn destirrefl(x2488 : (Bool, (String, @list.List[Term]))) -> Term raise {
   match x2488 {
     (true, _) => raise Failure("Literal.destIrrefl")
     (false, atm) => destrefl(atm)
@@ -16732,7 +16732,7 @@ pub fn isirrefl(x : (Bool, (Name, @list.List[Term]))) -> Bool raise {
 
 ///|
 /// `sym`
-pub fn sym_v2(
+fn sym_v2(
   x2490 : Bool,
   x2491 : (String, @list.List[Term]),
 ) -> Literal raise {
@@ -16756,7 +16756,7 @@ pub fn rhs_v2(x2494 : Bool, x2495 : (String, @list.List[Term])) -> Term raise {
 
 ///|
 /// `typedSymbols`
-pub fn typedsymbols_v2(
+fn typedsymbols_v2(
   x2496 : Bool,
   x2497 : (String, @list.List[Term]),
 ) -> Int64 raise {
@@ -16766,7 +16766,7 @@ pub fn typedsymbols_v2(
 
 ///|
 /// `nonVarTypedSubterms`
-pub fn nonvartypedsubterms_v2(
+fn nonvartypedsubterms_v2(
   x2498 : Bool,
   x2499 : (String, @list.List[Term]),
 ) -> @list.List[(@list.List[Int64], Term)] raise {
@@ -16776,7 +16776,7 @@ pub fn nonvartypedsubterms_v2(
 
 ///|
 /// `toString`
-pub fn tostring_v6(x2500 : (Bool, (String, @list.List[Term]))) -> Name raise {
+fn tostring_v6(x2500 : (Bool, (String, @list.List[Term]))) -> Name raise {
   let literal = x2500
   tostring_v5(toformula(literal))
 }
@@ -16798,7 +16798,7 @@ let compare_v35_c : @lib.Cell[
 
 ///|
 /// `compare`
-pub fn compare_v35(
+fn compare_v35(
   x : (Bool, (Name, @list.List[Term])),
 ) -> (((Bool, (Name, @list.List[Term]))) -> Int64 raise) raise {
   compare_v35_c.get()(x)
@@ -16814,20 +16814,20 @@ pub type T22[TA] = @omap.T[Key7, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v20() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v20() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v13(x2501 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v13(x2501 : @omap.T[TA, TB]) -> Bool raise {
   let m = x2501
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA] mem_v13(
+fn[TA] mem_v13(
   x2502 : (Bool, (String, @list.List[Term])),
   x2503 : @omap.T[(Bool, (String, @list.List[Term])), TA],
 ) -> Bool raise {
@@ -16838,7 +16838,7 @@ pub fn[TA] mem_v13(
 
 ///|
 /// `add`
-pub fn[TA] add_v21(
+fn[TA] add_v21(
   x2504 : (Bool, (String, @list.List[Term])),
   x2505 : TA,
   x2506 : @omap.T[(Bool, (String, @list.List[Term])), TA],
@@ -16864,7 +16864,7 @@ pub fn[TA] update_v7(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v27(x2510 : TA, x2511 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v27(x2510 : TA, x2511 : TB) -> @omap.T[TA, TB] raise {
   let x = x2510
   let d = x2511
   @omap.singleton(x, d)
@@ -16872,7 +16872,7 @@ pub fn[TA, TB] singleton_v27(x2510 : TA, x2511 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v17(
+fn[TA] remove_v17(
   x2512 : (Bool, (String, @list.List[Term])),
   x2513 : @omap.T[(Bool, (String, @list.List[Term])), TA],
 ) -> @omap.T[(Bool, (Name, @list.List[Term])), TA] raise {
@@ -16883,7 +16883,7 @@ pub fn[TA] remove_v17(
 
 ///|
 /// `merge`
-pub fn[TA, TB, TC] merge_v9(
+fn[TA, TB, TC] merge_v9(
   x2514 : ((Bool, (String, @list.List[Term]))) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
   x2515 : @omap.T[(Bool, (String, @list.List[Term])), TC],
   x2516 : @omap.T[(Bool, (String, @list.List[Term])), TB],
@@ -16946,7 +16946,7 @@ pub fn[TA, TB, TC] iter_v13(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v13(
+fn[TA, TB, TC] fold_v13(
   x2528 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x2529 : @omap.T[TC, TB],
   x2530 : TA,
@@ -16970,7 +16970,7 @@ pub fn[TA, TB] for_all_v13(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v26(
+fn[TA, TB] exists_v26(
   x2533 : (TB) -> ((TA) -> Bool raise) raise,
   x2534 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -16981,7 +16981,7 @@ pub fn[TA, TB] exists_v26(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v21(
+fn[TA, TB] filter_v21(
   x2535 : (TA) -> ((TB) -> Bool raise) raise,
   x2536 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -17014,14 +17014,14 @@ pub fn[TA, TB] partition_v15(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v13(x2541 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v13(x2541 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x2541
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v7(
+fn[TA, TB] bindings_v7(
   x2542 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x2542
@@ -17087,7 +17087,7 @@ pub fn[TA] split_v14(
 
 ///|
 /// `find`
-pub fn[TA] find_v16(
+fn[TA] find_v16(
   x2551 : (Bool, (String, @list.List[Term])),
   x2552 : @omap.T[(Bool, (String, @list.List[Term])), TA],
 ) -> TA raise {
@@ -17153,7 +17153,7 @@ pub fn[TA, TB] find_last_opt_v13(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v15(
+fn[TA, TB, TC] map_v15(
   x2563 : (TC) -> TB raise,
   x2564 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -17179,14 +17179,14 @@ pub type Map8[TA] = T22[TA]
 
 ///|
 /// `newMap`
-pub fn[TA, TB] newmap_v7(x2567 : Unit) -> @omap.T[TA, TB] raise {
+fn[TA, TB] newmap_v7(x2567 : Unit) -> @omap.T[TA, TB] raise {
   let _ = x2567
   empty_v20()
 }
 
 ///|
 /// `null`
-pub fn[TA, TB] null_v16(x : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] null_v16(x : @omap.T[TA, TB]) -> Bool raise {
   let f : (@omap.T[TA, TB]) -> Bool raise = is_empty_v13
   f(x)
 }
@@ -17235,7 +17235,7 @@ pub fn[TA] peek_v9(
 
 ///|
 /// `insert`
-pub fn[TA] insert_v8(
+fn[TA] insert_v8(
   x2574 : @omap.T[(Bool, (String, @list.List[Term])), TA],
   x2575 : ((Bool, (String, @list.List[Term])), TA),
 ) -> @omap.T[(Bool, (Name, @list.List[Term])), TA] raise {
@@ -17274,7 +17274,7 @@ pub fn[TA] fromlist_v14(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v15(
+fn[TA, TB, TC] foldl_v15(
   x2580 : ((TB, TC, TA)) -> TA raise,
   x2581 : TA,
   x2582 : @omap.T[TB, TC],
@@ -17295,7 +17295,7 @@ pub fn[TA, TB, TC] foldl_v15(
 
 ///|
 /// `foldr`
-pub fn[TA, TB, TC] foldr_v15(
+fn[TA, TB, TC] foldr_v15(
   x : ((TB, TC, TA)) -> TA raise,
 ) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise {
   let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@omap.T[TB, TC]) -> TA raise) raise) raise = x2585 => {
@@ -17385,7 +17385,7 @@ pub fn[TA] union_v28(
 
 ///|
 /// `delete`
-pub fn[TA] delete_v13(
+fn[TA] delete_v13(
   x2603 : @omap.T[(Bool, (String, @list.List[Term])), TA],
   x2604 : (Bool, (String, @list.List[Term])),
 ) -> @omap.T[(Bool, (Name, @list.List[Term])), TA] raise {
@@ -17474,20 +17474,20 @@ pub type T23 = @oset.T[Elt6]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v21() -> @oset.T[TA] {
+fn[TA] empty_v21() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v14(x2617 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v14(x2617 : @oset.T[TA]) -> Bool raise {
   let s = x2617
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn mem_v14(
+fn mem_v14(
   x2618 : (Bool, (String, @list.List[Term])),
   x2619 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Bool raise {
@@ -17498,7 +17498,7 @@ pub fn mem_v14(
 
 ///|
 /// `add`
-pub fn add_v22(
+fn add_v22(
   x2620 : (Bool, (String, @list.List[Term])),
   x2621 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -17509,14 +17509,14 @@ pub fn add_v22(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v29(x2622 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v29(x2622 : TA) -> @oset.T[TA] raise {
   let x = x2622
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn remove_v18(
+fn remove_v18(
   x2623 : (Bool, (String, @list.List[Term])),
   x2624 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -17527,7 +17527,7 @@ pub fn remove_v18(
 
 ///|
 /// `union`
-pub fn union_v29(
+fn union_v29(
   x2625 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2626 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -17538,7 +17538,7 @@ pub fn union_v29(
 
 ///|
 /// `inter`
-pub fn inter_v6(
+fn inter_v6(
   x2627 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2628 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -17560,7 +17560,7 @@ pub fn disjoint_v7(
 
 ///|
 /// `diff`
-pub fn diff_v6(
+fn diff_v6(
   x2631 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2632 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -17571,7 +17571,7 @@ pub fn diff_v6(
 
 ///|
 /// `compare`
-pub fn compare_v37(
+fn compare_v37(
   x2633 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2634 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Int64 raise {
@@ -17582,7 +17582,7 @@ pub fn compare_v37(
 
 ///|
 /// `equal`
-pub fn equal_v27(
+fn equal_v27(
   x2635 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2636 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Bool raise {
@@ -17593,7 +17593,7 @@ pub fn equal_v27(
 
 ///|
 /// `subset`
-pub fn subset_v12(
+fn subset_v12(
   x2637 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2638 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Bool raise {
@@ -17629,7 +17629,7 @@ pub fn map_v16(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v14(
+fn[TA, TB] fold_v14(
   x2643 : (TB) -> ((TA) -> TA raise) raise,
   x2644 : @oset.T[TB],
   x2645 : TA,
@@ -17642,7 +17642,7 @@ pub fn[TA, TB] fold_v14(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v14(
+fn[TA] for_all_v14(
   x2646 : (TA) -> Bool raise,
   x2647 : @oset.T[TA],
 ) -> Bool raise {
@@ -17653,7 +17653,7 @@ pub fn[TA] for_all_v14(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v28(
+fn[TA] exists_v28(
   x2648 : (TA) -> Bool raise,
   x2649 : @oset.T[TA],
 ) -> Bool raise {
@@ -17700,14 +17700,14 @@ pub fn[TA] partition_v16(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v14(x2656 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v14(x2656 : @oset.T[TA]) -> Int64 raise {
   let s = x2656
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements_v6(x2657 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements_v6(x2657 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x2657
   @oset.elements(s)
 }
@@ -17742,7 +17742,7 @@ pub fn[TA] max_elt_opt_v6(x2661 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v14(x2662 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v14(x2662 : @oset.T[TA]) -> TA raise {
   let s = x2662
   @oset.choose(s)
 }
@@ -17860,7 +17860,7 @@ let compare_v38_c : @lib.Cell[
 
 ///|
 /// `compare`
-pub fn compare_v38(
+fn compare_v38(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> Int64 raise) raise {
   compare_v38_c.get()(x)
@@ -17868,7 +17868,7 @@ pub fn compare_v38(
 
 ///|
 /// `add`
-pub fn add_v23(
+fn add_v23(
   x2680 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2681 : (Bool, (String, @list.List[Term])),
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -17879,7 +17879,7 @@ pub fn add_v23(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v16(
+fn[TA, TB] foldr_v16(
   x2682 : ((TB, TA)) -> TA raise,
   x2683 : TA,
   x2684 : @oset.T[TB],
@@ -17902,7 +17902,7 @@ pub fn[TA, TB] foldr_v16(
 
 ///|
 /// `foldl`
-pub fn[TA, TB] foldl_v16(
+fn[TA, TB] foldl_v16(
   x : ((TB, TA)) -> TA raise,
 ) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise {
   let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@oset.T[TB]) -> TA raise) raise) raise = x2687 => {
@@ -17932,7 +17932,7 @@ let member_v6_c : @lib.Cell[
 
 ///|
 /// `member`
-pub fn member_v6(
+fn member_v6(
   x : (Bool, (Name, @list.List[Term])),
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> Bool raise) raise {
   member_v6_c.get()(x)
@@ -17940,7 +17940,7 @@ pub fn member_v6(
 
 ///|
 /// `empty`
-pub fn[TA] empty_v22() -> @oset.T[TA] {
+fn[TA] empty_v22() -> @oset.T[TA] {
   empty_v21()
 }
 
@@ -17969,7 +17969,7 @@ let union_v30_c : @lib.Cell[
 
 ///|
 /// `union`
-pub fn union_v30(
+fn union_v30(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> @oset.T[
   (Bool, (Name, @list.List[Term])),
@@ -18002,7 +18002,7 @@ let difference_v6_c : @lib.Cell[
 
 ///|
 /// `difference`
-pub fn difference_v6(
+fn difference_v6(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> @oset.T[
   (Bool, (Name, @list.List[Term])),
@@ -18012,35 +18012,35 @@ pub fn difference_v6(
 
 ///|
 /// `toList`
-pub fn[TA] tolist_v16(x : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] tolist_v16(x : @oset.T[TA]) -> @list.List[TA] raise {
   let f : (@oset.T[TA]) -> @list.List[TA] raise = elements_v6
   f(x)
 }
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v30(x : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v30(x : TA) -> @oset.T[TA] raise {
   let f : (TA) -> @oset.T[TA] raise = singleton_v29
   f(x)
 }
 
 ///|
 /// `null`
-pub fn[TA] null_v17(x : @oset.T[TA]) -> Bool raise {
+fn[TA] null_v17(x : @oset.T[TA]) -> Bool raise {
   let f : (@oset.T[TA]) -> Bool raise = is_empty_v14
   f(x)
 }
 
 ///|
 /// `size`
-pub fn[TA] size_v16(x : @oset.T[TA]) -> Int64 raise {
+fn[TA] size_v16(x : @oset.T[TA]) -> Int64 raise {
   let f : (@oset.T[TA]) -> Int64 raise = cardinal_v14
   f(x)
 }
 
 ///|
 /// `pick`
-pub fn[TA] pick_v7(x : @oset.T[TA]) -> TA raise {
+fn[TA] pick_v7(x : @oset.T[TA]) -> TA raise {
   let f : (@oset.T[TA]) -> TA raise = choose_v14
   f(x)
 }
@@ -18066,7 +18066,7 @@ let equal_v28_c : @lib.Cell[
 
 ///|
 /// `equal`
-pub fn equal_v28(
+fn equal_v28(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> Bool raise) raise {
   equal_v28_c.get()(x)
@@ -18074,7 +18074,7 @@ pub fn equal_v28(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v29(
+fn[TA] exists_v29(
   x : (TA) -> Bool raise,
 ) -> ((@oset.T[TA]) -> Bool raise) raise {
   let f : ((TA) -> Bool raise) -> ((@oset.T[TA]) -> Bool raise) raise = x2698 => {
@@ -18085,7 +18085,7 @@ pub fn[TA] exists_v29(
 
 ///|
 /// `fromList`
-pub fn fromlist_v15(
+fn fromlist_v15(
   x2700 : @list.List[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
   let l = x2700
@@ -18094,7 +18094,7 @@ pub fn fromlist_v15(
 
 ///|
 /// `delete`
-pub fn delete_v14(
+fn delete_v14(
   x2701 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2702 : (Bool, (String, @list.List[Term])),
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
@@ -18124,7 +18124,7 @@ let subset_v13_c : @lib.Cell[
 
 ///|
 /// `subset`
-pub fn subset_v13(
+fn subset_v13(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> Bool raise) raise {
   subset_v13_c.get()(x)
@@ -18165,7 +18165,7 @@ pub fn intersect_v7(
 
 ///|
 /// `intersectList`
-pub fn intersectlist_v6(
+fn intersectlist_v6(
   x2707 : @list.List[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> @oset.T[(Bool, (Name, @list.List[Term]))] raise {
   match x2707 {
@@ -18176,7 +18176,7 @@ pub fn intersectlist_v6(
 
 ///|
 /// `findl`
-pub fn[TA] findl_v7(
+fn[TA] findl_v7(
   x2708 : (TA) -> Bool raise,
   x2709 : @oset.T[TA],
 ) -> TA? raise {
@@ -18198,7 +18198,7 @@ pub fn[TA] findl_v7(
 
 ///|
 /// `firstl`
-pub fn[TA, TB] firstl_v7(
+fn[TA, TB] firstl_v7(
   x2712 : (TB) -> TA? raise,
   x2713 : @oset.T[TB],
 ) -> TA? raise {
@@ -18277,7 +18277,7 @@ pub fn[TA] count_v7(
 
 ///|
 /// `negateMember`
-pub fn negatemember(
+fn negatemember(
   x2726 : (Bool, (String, @list.List[Term])),
   x2727 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Bool raise {
@@ -18313,7 +18313,7 @@ let negate_v1_c : @lib.Cell[(@oset.T[(Bool, Atom)]) -> @oset.T[Literal] raise] =
 
 ///|
 /// `negate`
-pub fn negate_v1(x : @oset.T[(Bool, Atom)]) -> @oset.T[Literal] raise {
+fn negate_v1(x : @oset.T[(Bool, Atom)]) -> @oset.T[Literal] raise {
   negate_v1_c.get()(x)
 }
 
@@ -18370,7 +18370,7 @@ pub fn functions_v5(x : @oset.T[Literal]) -> @oset.T[(Name, Int64)] raise {
 
 ///|
 /// `freeIn`
-pub fn freein_v4(x2732 : String) -> ((@oset.T[Literal]) -> Bool raise) raise {
+fn freein_v4(x2732 : String) -> ((@oset.T[Literal]) -> Bool raise) raise {
   let v = x2732
   exists_v29((x2734 : (Bool, (String, @list.List[Term]))) => freein_v3(v, x2734))
 }
@@ -18397,7 +18397,7 @@ let freevars_v5_c : @lib.Cell[(@oset.T[Literal]) -> @oset.T[Name] raise] = @lib.
 
 ///|
 /// `freeVars`
-pub fn freevars_v5(x : @oset.T[Literal]) -> @oset.T[Name] raise {
+fn freevars_v5(x : @oset.T[Literal]) -> @oset.T[Name] raise {
   freevars_v5_c.get()(x)
 }
 
@@ -18471,13 +18471,13 @@ let typedsymbols_v3_c : @lib.Cell[(@oset.T[Literal]) -> Int64 raise] = @lib.Cell
 
 ///|
 /// `typedSymbols`
-pub fn typedsymbols_v3(x : @oset.T[Literal]) -> Int64 raise {
+fn typedsymbols_v3(x : @oset.T[Literal]) -> Int64 raise {
   typedsymbols_v3_c.get()(x)
 }
 
 ///|
 /// `subst`
-pub fn subst_v4(
+fn subst_v4(
   x2742 : Subst,
   x2743 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @oset.T[Literal] raise {
@@ -18527,7 +18527,7 @@ pub fn disjoin(
 
 ///|
 /// `toString`
-pub fn tostring_v7(
+fn tostring_v7(
   x2747 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> String raise {
   let cl = x2747
@@ -18553,7 +18553,7 @@ let compare_v39_c : @lib.Cell[
 
 ///|
 /// `compare`
-pub fn compare_v39(
+fn compare_v39(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> Int64 raise) raise {
   compare_v39_c.get()(x)
@@ -18569,20 +18569,20 @@ pub type T25[TA] = @omap.T[Key8, TA]
 
 ///|
 /// `empty`
-pub fn[TA, TB] empty_v23() -> @omap.T[TA, TB] {
+fn[TA, TB] empty_v23() -> @omap.T[TA, TB] {
   @omap.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA, TB] is_empty_v15(x2748 : @omap.T[TA, TB]) -> Bool raise {
+fn[TA, TB] is_empty_v15(x2748 : @omap.T[TA, TB]) -> Bool raise {
   let m = x2748
   @omap.is_empty(m)
 }
 
 ///|
 /// `mem`
-pub fn[TA] mem_v15(
+fn[TA] mem_v15(
   x2749 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2750 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
 ) -> Bool raise {
@@ -18593,7 +18593,7 @@ pub fn[TA] mem_v15(
 
 ///|
 /// `add`
-pub fn[TA] add_v24(
+fn[TA] add_v24(
   x2751 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2752 : TA,
   x2753 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
@@ -18619,7 +18619,7 @@ pub fn[TA] update_v8(
 
 ///|
 /// `singleton`
-pub fn[TA, TB] singleton_v31(x2757 : TA, x2758 : TB) -> @omap.T[TA, TB] raise {
+fn[TA, TB] singleton_v31(x2757 : TA, x2758 : TB) -> @omap.T[TA, TB] raise {
   let x = x2757
   let d = x2758
   @omap.singleton(x, d)
@@ -18627,7 +18627,7 @@ pub fn[TA, TB] singleton_v31(x2757 : TA, x2758 : TB) -> @omap.T[TA, TB] raise {
 
 ///|
 /// `remove`
-pub fn[TA] remove_v19(
+fn[TA] remove_v19(
   x2759 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2760 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
 ) -> @omap.T[@oset.T[(Bool, (Name, @list.List[Term]))], TA] raise {
@@ -18638,7 +18638,7 @@ pub fn[TA] remove_v19(
 
 ///|
 /// `merge`
-pub fn[TA, TB, TC] merge_v10(
+fn[TA, TB, TC] merge_v10(
   x2761 : (@oset.T[(Bool, (String, @list.List[Term]))]) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
   x2762 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TC],
   x2763 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TB],
@@ -18701,7 +18701,7 @@ pub fn[TA, TB, TC] iter_v15(
 
 ///|
 /// `fold`
-pub fn[TA, TB, TC] fold_v15(
+fn[TA, TB, TC] fold_v15(
   x2775 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
   x2776 : @omap.T[TC, TB],
   x2777 : TA,
@@ -18725,7 +18725,7 @@ pub fn[TA, TB] for_all_v15(
 
 ///|
 /// `exists`
-pub fn[TA, TB] exists_v30(
+fn[TA, TB] exists_v30(
   x2780 : (TB) -> ((TA) -> Bool raise) raise,
   x2781 : @omap.T[TB, TA],
 ) -> Bool raise {
@@ -18736,7 +18736,7 @@ pub fn[TA, TB] exists_v30(
 
 ///|
 /// `filter`
-pub fn[TA, TB] filter_v24(
+fn[TA, TB] filter_v24(
   x2782 : (TA) -> ((TB) -> Bool raise) raise,
   x2783 : @omap.T[TA, TB],
 ) -> @omap.T[TA, TB] raise {
@@ -18769,14 +18769,14 @@ pub fn[TA, TB] partition_v17(
 
 ///|
 /// `cardinal`
-pub fn[TA, TB] cardinal_v15(x2788 : @omap.T[TA, TB]) -> Int64 raise {
+fn[TA, TB] cardinal_v15(x2788 : @omap.T[TA, TB]) -> Int64 raise {
   let m = x2788
   @omap.cardinal(m)
 }
 
 ///|
 /// `bindings`
-pub fn[TA, TB] bindings_v8(
+fn[TA, TB] bindings_v8(
   x2789 : @omap.T[TA, TB],
 ) -> @list.List[(TA, TB)] raise {
   let s = x2789
@@ -18842,7 +18842,7 @@ pub fn[TA] split_v16(
 
 ///|
 /// `find`
-pub fn[TA] find_v18(
+fn[TA] find_v18(
   x2798 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2799 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
 ) -> TA raise {
@@ -18908,7 +18908,7 @@ pub fn[TA, TB] find_last_opt_v15(
 
 ///|
 /// `map`
-pub fn[TA, TB, TC] map_v17(
+fn[TA, TB, TC] map_v17(
   x2810 : (TC) -> TB raise,
   x2811 : @omap.T[TA, TC],
 ) -> @omap.T[TA, TB] raise {
@@ -18934,7 +18934,7 @@ pub type Map9[TA] = T25[TA]
 
 ///|
 /// `newMap`
-pub fn[TA, TB] newmap_v8(x2814 : Unit) -> @omap.T[TA, TB] raise {
+fn[TA, TB] newmap_v8(x2814 : Unit) -> @omap.T[TA, TB] raise {
   let _ = x2814
   empty_v23()
 }
@@ -18976,7 +18976,7 @@ pub fn[TA] get_v8(
 
 ///|
 /// `peek`
-pub fn[TA] peek_v10(
+fn[TA] peek_v10(
   x2819 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
   x2820 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> TA? raise {
@@ -18990,7 +18990,7 @@ pub fn[TA] peek_v10(
 
 ///|
 /// `insert`
-pub fn[TA] insert_v9(
+fn[TA] insert_v9(
   x2821 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
   x2822 : (@oset.T[(Bool, (String, @list.List[Term]))], TA),
 ) -> @omap.T[@oset.T[(Bool, (Name, @list.List[Term]))], TA] raise {
@@ -19029,7 +19029,7 @@ pub fn[TA] fromlist_v16(
 
 ///|
 /// `foldl`
-pub fn[TA, TB, TC] foldl_v17(
+fn[TA, TB, TC] foldl_v17(
   x2827 : ((TB, TC, TA)) -> TA raise,
   x2828 : TA,
   x2829 : @omap.T[TB, TC],
@@ -19081,7 +19081,7 @@ pub fn[TA, TB] filter_v25(
 
 ///|
 /// `inDomain`
-pub fn[TA] indomain_v8(
+fn[TA] indomain_v8(
   x : @oset.T[(Bool, (Name, @list.List[Term]))],
 ) -> ((@omap.T[@oset.T[(Bool, (Name, @list.List[Term]))], TA]) -> Bool raise) raise {
   let f : (@oset.T[(Bool, (Name, @list.List[Term]))]) -> ((
@@ -19140,7 +19140,7 @@ pub fn[TA] union_v32(
 
 ///|
 /// `delete`
-pub fn[TA] delete_v15(
+fn[TA] delete_v15(
   x2850 : @omap.T[@oset.T[(Bool, (String, @list.List[Term]))], TA],
   x2851 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @omap.T[@oset.T[(Bool, (Name, @list.List[Term]))], TA] raise {
@@ -19229,20 +19229,20 @@ pub type T26 = @oset.T[Elt7]
 
 ///|
 /// `empty`
-pub fn[TA] empty_v24() -> @oset.T[TA] {
+fn[TA] empty_v24() -> @oset.T[TA] {
   @oset.empty()
 }
 
 ///|
 /// `is_empty`
-pub fn[TA] is_empty_v16(x2864 : @oset.T[TA]) -> Bool raise {
+fn[TA] is_empty_v16(x2864 : @oset.T[TA]) -> Bool raise {
   let s = x2864
   @oset.is_empty(s)
 }
 
 ///|
 /// `mem`
-pub fn mem_v16(
+fn mem_v16(
   x2865 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2866 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> Bool raise {
@@ -19253,7 +19253,7 @@ pub fn mem_v16(
 
 ///|
 /// `add`
-pub fn add_v25(
+fn add_v25(
   x2867 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2868 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> @oset.T[@oset.T[(Bool, (Name, @list.List[Term]))]] raise {
@@ -19264,14 +19264,14 @@ pub fn add_v25(
 
 ///|
 /// `singleton`
-pub fn[TA] singleton_v33(x2869 : TA) -> @oset.T[TA] raise {
+fn[TA] singleton_v33(x2869 : TA) -> @oset.T[TA] raise {
   let x = x2869
   @oset.singleton(x)
 }
 
 ///|
 /// `remove`
-pub fn remove_v20(
+fn remove_v20(
   x2870 : @oset.T[(Bool, (String, @list.List[Term]))],
   x2871 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> @oset.T[@oset.T[(Bool, (Name, @list.List[Term]))]] raise {
@@ -19282,7 +19282,7 @@ pub fn remove_v20(
 
 ///|
 /// `union`
-pub fn union_v33(
+fn union_v33(
   x2872 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
   x2873 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> @oset.T[@oset.T[(Bool, (Name, @list.List[Term]))]] raise {
@@ -19293,7 +19293,7 @@ pub fn union_v33(
 
 ///|
 /// `inter`
-pub fn inter_v7(
+fn inter_v7(
   x2874 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
   x2875 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> @oset.T[@oset.T[(Bool, (Name, @list.List[Term]))]] raise {
@@ -19315,7 +19315,7 @@ pub fn disjoint_v8(
 
 ///|
 /// `diff`
-pub fn diff_v7(
+fn diff_v7(
   x2878 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
   x2879 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> @oset.T[@oset.T[(Bool, (Name, @list.List[Term]))]] raise {
@@ -19326,7 +19326,7 @@ pub fn diff_v7(
 
 ///|
 /// `compare`
-pub fn compare_v41(
+fn compare_v41(
   x2880 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
   x2881 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> Int64 raise {
@@ -19337,7 +19337,7 @@ pub fn compare_v41(
 
 ///|
 /// `equal`
-pub fn equal_v30(
+fn equal_v30(
   x2882 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
   x2883 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> Bool raise {
@@ -19348,7 +19348,7 @@ pub fn equal_v30(
 
 ///|
 /// `subset`
-pub fn subset_v14(
+fn subset_v14(
   x2884 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
   x2885 : @oset.T[@oset.T[(Bool, (String, @list.List[Term]))]],
 ) -> Bool raise {
@@ -19383,7 +19383,7 @@ pub fn map_v18(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v16(
+fn[TA, TB] fold_v16(
   x2890 : (TB) -> ((TA) -> TA raise) raise,
   x2891 : @oset.T[TB],
   x2892 : TA,
@@ -19396,7 +19396,7 @@ pub fn[TA, TB] fold_v16(
 
 ///|
 /// `for_all`
-pub fn[TA] for_all_v16(
+fn[TA] for_all_v16(
   x2893 : (TA) -> Bool raise,
   x2894 : @oset.T[TA],
 ) -> Bool raise {
@@ -19407,7 +19407,7 @@ pub fn[TA] for_all_v16(
 
 ///|
 /// `exists`
-pub fn[TA] exists_v32(
+fn[TA] exists_v32(
   x2895 : (TA) -> Bool raise,
   x2896 : @oset.T[TA],
 ) -> Bool raise {
@@ -19453,14 +19453,14 @@ pub fn[TA] partition_v18(
 
 ///|
 /// `cardinal`
-pub fn[TA] cardinal_v16(x2903 : @oset.T[TA]) -> Int64 raise {
+fn[TA] cardinal_v16(x2903 : @oset.T[TA]) -> Int64 raise {
   let s = x2903
   @oset.cardinal(s)
 }
 
 ///|
 /// `elements`
-pub fn[TA] elements_v7(x2904 : @oset.T[TA]) -> @list.List[TA] raise {
+fn[TA] elements_v7(x2904 : @oset.T[TA]) -> @list.List[TA] raise {
   let s = x2904
   @oset.elements(s)
 }
@@ -19495,7 +19495,7 @@ pub fn[TA] max_elt_opt_v7(x2908 : @oset.T[TA]) -> TA? raise {
 
 ///|
 /// `choose`
-pub fn[TA] choose_v16(x2909 : @oset.T[TA]) -> TA raise {
+fn[TA] choose_v16(x2909 : @oset.T[TA]) -> TA raise {
   let s = x2909
   @oset.choose(s)
 }
@@ -19634,7 +19634,7 @@ pub fn add_v26(
 
 ///|
 /// `foldr`
-pub fn[TA, TB] foldr_v18(
+fn[TA, TB] foldr_v18(
   x2929 : ((TB, TA)) -> TA raise,
   x2930 : TA,
   x2931 : @oset.T[TB],
@@ -20147,7 +20147,7 @@ pub type Inference = (InferenceType, @list.List[Thm])
 
 ///|
 /// `clause`
-pub fn clause(x2973 : Thm) -> Clause raise {
+fn clause(x2973 : Thm) -> Clause raise {
   match x2973 {
     Thm::Thm(cl, _) => cl
   }
@@ -20155,7 +20155,7 @@ pub fn clause(x2973 : Thm) -> Clause raise {
 
 ///|
 /// `inference`
-pub fn inference(x2974 : Thm) -> (InferenceType, @list.List[Thm]) raise {
+fn inference(x2974 : Thm) -> (InferenceType, @list.List[Thm]) raise {
   match x2974 {
     Thm::Thm(_, inf) => inf
   }
@@ -20163,7 +20163,7 @@ pub fn inference(x2974 : Thm) -> (InferenceType, @list.List[Thm]) raise {
 
 ///|
 /// `isTautology`
-pub fn istautology(x2975 : Thm) -> Bool raise {
+fn istautology(x2975 : Thm) -> Bool raise {
   let th = x2975
   let chk : (
     ((Bool, (String, @list.List[Term])), @oset.T[(String, @list.List[Term])]?),
@@ -20193,14 +20193,14 @@ pub fn istautology(x2975 : Thm) -> Bool raise {
 
 ///|
 /// `isContradiction`
-pub fn iscontradiction(x2979 : Thm) -> Bool raise {
+fn iscontradiction(x2979 : Thm) -> Bool raise {
   let th = x2979
   null_v17(clause(th))
 }
 
 ///|
 /// `destUnit`
-pub fn destunit(x2980 : Thm) -> Elt6 raise {
+fn destunit(x2980 : Thm) -> Elt6 raise {
   match x2980 {
     Thm::Thm(cl, _) =>
       if size_v16(cl) == 1L {
@@ -20228,7 +20228,7 @@ pub fn isunit(x : Thm) -> Bool raise {
 
 ///|
 /// `destUnitEq`
-pub fn destuniteq(x2982 : Thm) -> (Term, Term) raise {
+fn destuniteq(x2982 : Thm) -> (Term, Term) raise {
   let th = x2982
   desteq_v2(destunit(th))
 }
@@ -20244,13 +20244,13 @@ let isuniteq_c : @lib.Cell[(Thm) -> Bool raise] = @lib.Cell::new("isUnitEq")
 
 ///|
 /// `isUnitEq`
-pub fn isuniteq(x : Thm) -> Bool raise {
+fn isuniteq(x : Thm) -> Bool raise {
   isuniteq_c.get()(x)
 }
 
 ///|
 /// `member`
-pub fn member_v8(
+fn member_v8(
   x2984 : (Bool, (String, @list.List[Term])),
   x2985 : Thm,
 ) -> Bool raise {
@@ -20262,7 +20262,7 @@ pub fn member_v8(
 
 ///|
 /// `negateMember`
-pub fn negatemember_v1(
+fn negatemember_v1(
   x2986 : (Bool, (String, @list.List[Term])),
   x2987 : Thm,
 ) -> Bool raise {
@@ -20283,7 +20283,7 @@ pub fn compare_v43(x2988 : Thm, x2989 : Thm) -> Int64 raise {
 
 ///|
 /// `equal`
-pub fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool raise {
+fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool raise {
   let th1 = x2991
   let th2 = x2992
   let t2993 = clause(th2)
@@ -20292,7 +20292,7 @@ pub fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool raise {
 
 ///|
 /// `freeIn`
-pub fn freein_v5(x2994 : String, x2995 : Thm) -> Bool raise {
+fn freein_v5(x2994 : String, x2995 : Thm) -> Bool raise {
   let v = x2994
   match x2995 {
     Thm::Thm(cl, _) => freein_v4(v)(cl)
@@ -20301,7 +20301,7 @@ pub fn freein_v5(x2994 : String, x2995 : Thm) -> Bool raise {
 
 ///|
 /// `freeVars`
-pub fn freevars_v6(x2996 : Thm) -> @oset.T[Name] raise {
+fn freevars_v6(x2996 : Thm) -> @oset.T[Name] raise {
   match x2996 {
     Thm::Thm(cl, _) => freevars_v5(cl)
   }
@@ -20309,7 +20309,7 @@ pub fn freevars_v6(x2996 : Thm) -> @oset.T[Name] raise {
 
 ///|
 /// `inferenceTypeToString`
-pub fn inferencetypetostring(x2997 : InferenceType) -> String raise {
+fn inferencetypetostring(x2997 : InferenceType) -> String raise {
   match x2997 {
     InferenceType::Axiom => "axiom"
     InferenceType::Assume => "assume"
@@ -20323,7 +20323,7 @@ pub fn inferencetypetostring(x2997 : InferenceType) -> String raise {
 
 ///|
 /// `toString`
-pub fn tostring_v8(x2998 : Thm) -> String raise {
+fn tostring_v8(x2998 : Thm) -> String raise {
   match x2998 {
     Thm::Thm(cl, (inftype, _)) => {
       let t2999 = ": " + tostring_v7(cl)
@@ -20334,7 +20334,7 @@ pub fn tostring_v8(x2998 : Thm) -> String raise {
 
 ///|
 /// `print_proof`
-pub fn print_proof(x3000 : Thm) -> Unit raise {
+fn print_proof(x3000 : Thm) -> Unit raise {
   match x3000 {
     Thm::Thm(cl, (inftype, ths)) => {
       @pp.std_formatter.print_string(
@@ -20360,14 +20360,14 @@ pub fn print_proof(x3000 : Thm) -> Unit raise {
 
 ///|
 /// `axiom`
-pub fn axiom(x3001 : @oset.T[(Bool, (String, @list.List[Term]))]) -> Thm raise {
+fn axiom(x3001 : @oset.T[(Bool, (String, @list.List[Term]))]) -> Thm raise {
   let cl = x3001
   Thm::Thm(cl, (InferenceType::Axiom, @list.List([])))
 }
 
 ///|
 /// `assume`
-pub fn assume_(x3002 : (Bool, (String, @list.List[Term]))) -> Thm raise {
+fn assume_(x3002 : (Bool, (String, @list.List[Term]))) -> Thm raise {
   let lit = x3002
   Thm::Thm(
     fromlist_v15(@list.List([lit, negate(lit.0, lit.1)])),
@@ -20377,7 +20377,7 @@ pub fn assume_(x3002 : (Bool, (String, @list.List[Term]))) -> Thm raise {
 
 ///|
 /// `subst`
-pub fn subst_v5(x3003 : Subst, x3004 : Thm) -> Thm raise {
+fn subst_v5(x3003 : Subst, x3004 : Thm) -> Thm raise {
   let sub = x3003
   match x3004 {
     Thm::Thm(cl, inf) as th => {
@@ -20396,7 +20396,7 @@ pub fn subst_v5(x3003 : Subst, x3004 : Thm) -> Thm raise {
 
 ///|
 /// `resolve`
-pub fn resolve(
+fn resolve(
   x3005 : (Bool, (String, @list.List[Term])),
   x3006 : Thm,
 ) -> ((Thm) -> Thm raise) raise {
@@ -20420,7 +20420,7 @@ pub fn resolve(
 
 ///|
 /// `refl`
-pub fn refl(x3008 : Term) -> Thm raise {
+fn refl(x3008 : Term) -> Thm raise {
   let tm = x3008
   Thm::Thm(
     singleton_v30((true, mkrefl(tm))),
@@ -20430,7 +20430,7 @@ pub fn refl(x3008 : Term) -> Thm raise {
 
 ///|
 /// `equality`
-pub fn equality(
+fn equality(
   x3009 : (Bool, (String, @list.List[Term])),
   x3010 : @list.List[Int64],
   x3011 : Term,
@@ -20587,7 +20587,7 @@ pub fn inferencetothm(x3013 : Inference1) -> Thm raise {
 
 ///|
 /// `reconstructSubst`
-pub fn reconstructsubst(
+fn reconstructsubst(
   x3014 : @oset.T[(Bool, (String, @list.List[Term]))],
   x3015 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Subst raise {
@@ -20637,7 +20637,7 @@ pub fn reconstructsubst(
 
 ///|
 /// `reconstructResolvant`
-pub fn reconstructresolvant(
+fn reconstructresolvant(
   x3019 : @oset.T[(Bool, (String, @list.List[Term]))],
   x3020 : @oset.T[(Bool, (String, @list.List[Term]))],
   x3021 : @oset.T[(Bool, (String, @list.List[Term]))],
@@ -20664,7 +20664,7 @@ pub fn reconstructresolvant(
 
 ///|
 /// `reconstructEquality`
-pub fn reconstructequality(
+fn reconstructequality(
   x3023 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> ((Polarity, Atom), @list.List[Int64], Term) raise {
   let cl = x3023
@@ -20782,7 +20782,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] recon_l(
 
 ///|
 /// `reconstruct`
-pub fn reconstruct(
+fn reconstruct(
   x3036 : @oset.T[(Bool, (String, @list.List[Term]))],
   x3037 : (InferenceType, @list.List[Thm]),
 ) -> Inference1 raise {
@@ -20825,7 +20825,7 @@ pub fn reconstruct(
 
 ///|
 /// `thmToInference`
-pub fn thmtoinference(x3039 : Thm) -> Inference1 raise {
+fn thmtoinference(x3039 : Thm) -> Inference1 raise {
   let th = x3039
   let cl = clause(th)
   let thminf = inference(th)
@@ -21003,7 +21003,7 @@ let xvarname_c : @lib.Cell[Name] = @lib.Cell::new("xVarName")
 
 ///|
 /// `xVarName`
-pub fn xvarname() -> Name {
+fn xvarname() -> Name {
   xvarname_c.get()
 }
 
@@ -21018,7 +21018,7 @@ let xvar_c : @lib.Cell[Term] = @lib.Cell::new("xVar")
 
 ///|
 /// `xVar`
-pub fn xvar() -> Term {
+fn xvar() -> Term {
   xvar_c.get()
 }
 
@@ -21033,7 +21033,7 @@ let yvarname_c : @lib.Cell[Name] = @lib.Cell::new("yVarName")
 
 ///|
 /// `yVarName`
-pub fn yvarname() -> Name {
+fn yvarname() -> Name {
   yvarname_c.get()
 }
 
@@ -21048,7 +21048,7 @@ let yvar_c : @lib.Cell[Term] = @lib.Cell::new("yVar")
 
 ///|
 /// `yVar`
-pub fn yvar() -> Term {
+fn yvar() -> Term {
   yvar_c.get()
 }
 
@@ -21063,7 +21063,7 @@ let zvarname_c : @lib.Cell[Name] = @lib.Cell::new("zVarName")
 
 ///|
 /// `zVarName`
-pub fn zvarname() -> Name {
+fn zvarname() -> Name {
   zvarname_c.get()
 }
 
@@ -21078,41 +21078,41 @@ let zvar_c : @lib.Cell[Term] = @lib.Cell::new("zVar")
 
 ///|
 /// `zVar`
-pub fn zvar() -> Term {
+fn zvar() -> Term {
   zvar_c.get()
 }
 
 ///|
 /// `xIVarName`
-pub fn xivarname(x3058 : Int64) -> Name raise {
+fn xivarname(x3058 : Int64) -> Name raise {
   let i = x3058
   fromstring("x" + Int64::to_string(i))
 }
 
 ///|
 /// `xIVar`
-pub fn xivar(x3059 : Int64) -> Term raise {
+fn xivar(x3059 : Int64) -> Term raise {
   let i = x3059
   Term::Var(xivarname(i))
 }
 
 ///|
 /// `yIVarName`
-pub fn yivarname(x3060 : Int64) -> Name raise {
+fn yivarname(x3060 : Int64) -> Name raise {
   let i = x3060
   fromstring("y" + Int64::to_string(i))
 }
 
 ///|
 /// `yIVar`
-pub fn yivar(x3061 : Int64) -> Term raise {
+fn yivar(x3061 : Int64) -> Term raise {
   let i = x3061
   Term::Var(yivarname(i))
 }
 
 ///|
 /// `reflexivityRule`
-pub fn reflexivityrule(x3062 : Term) -> Thm raise {
+fn reflexivityrule(x3062 : Term) -> Thm raise {
   let x = x3062
   refl(x)
 }
@@ -21134,7 +21134,7 @@ pub fn reflexivity() -> Thm {
 
 ///|
 /// `symmetryRule`
-pub fn symmetryrule(x3063 : Term, x3064 : Term) -> Thm raise {
+fn symmetryrule(x3063 : Term, x3064 : Term) -> Thm raise {
   let x = x3063
   let y = x3064
   let reflth = reflexivityrule(x)
@@ -21154,7 +21154,7 @@ let symmetry_c : @lib.Cell[Thm] = @lib.Cell::new("symmetry")
 
 ///|
 /// `symmetry`
-pub fn symmetry() -> Thm {
+fn symmetry() -> Thm {
   symmetry_c.get()
 }
 
@@ -21170,13 +21170,13 @@ let transitivity_c : @lib.Cell[Thm] = @lib.Cell::new("transitivity")
 
 ///|
 /// `transitivity`
-pub fn transitivity() -> Thm {
+fn transitivity() -> Thm {
   transitivity_c.get()
 }
 
 ///|
 /// `symEq`
-pub fn symeq(
+fn symeq(
   x3065 : (Bool, (String, @list.List[Term])),
   x3066 : Thm,
 ) -> Thm raise {
@@ -21198,7 +21198,7 @@ pub type Equation = ((Term, Term), Thm)
 
 ///|
 /// `equationLiteral`
-pub fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? raise {
+fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? raise {
   let (t_u, th) = (x3067, x3068)
   let lit = mkeq_v2(t_u)
   let t3069 = clause(th)
@@ -21211,14 +21211,14 @@ pub fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? raise {
 
 ///|
 /// `reflEqn`
-pub fn refleqn(x3070 : Term) -> ((Term, Term), Thm) raise {
+fn refleqn(x3070 : Term) -> ((Term, Term), Thm) raise {
   let t = x3070
   ((t, t), refl(t))
 }
 
 ///|
 /// `symEqn`
-pub fn symeqn(x3071 : ((Term, Term), Thm)) -> ((Term, Term), Thm) raise {
+fn symeqn(x3071 : ((Term, Term), Thm)) -> ((Term, Term), Thm) raise {
   let ((t, u), th) as eqn = x3071
   if equal_v14(t, u) {
     eqn
@@ -21235,7 +21235,7 @@ pub fn symeqn(x3071 : ((Term, Term), Thm)) -> ((Term, Term), Thm) raise {
 
 ///|
 /// `transEqn`
-pub fn transeqn(
+fn transeqn(
   x3072 : ((Term, Term), Thm),
   x3073 : ((Term, Term), Thm),
 ) -> ((Term, Term), Thm) raise {
@@ -21276,7 +21276,7 @@ pub type Conv = (Term) -> (Term, Thm) raise
 
 ///|
 /// `allConv`
-pub fn allconv(x3074 : Term) -> (Term, Thm) raise {
+fn allconv(x3074 : Term) -> (Term, Thm) raise {
   let tm = x3074
   (tm, refl(tm))
 }
@@ -21289,7 +21289,7 @@ pub fn noconv(_ : Term) -> (Term, Thm) raise {
 
 ///|
 /// `thenConvTrans`
-pub fn thenconvtrans(
+fn thenconvtrans(
   x3076 : Term,
   x3077 : (Term, Thm),
   x3078 : (Term, Thm),
@@ -21305,7 +21305,7 @@ pub fn thenconvtrans(
 
 ///|
 /// `thenConv`
-pub fn thenconv(
+fn thenconv(
   x3079 : (Term) -> (Term, Thm) raise,
   x3080 : (Term) -> (Term, Thm) raise,
   x3081 : Term,
@@ -21320,7 +21320,7 @@ pub fn thenconv(
 
 ///|
 /// `orelseConv`
-pub fn orelseconv(
+fn orelseconv(
   x3082 : (Term) -> (Term, Thm) raise,
   x3083 : (Term) -> (Term, Thm) raise,
   x3084 : Term,
@@ -21336,7 +21336,7 @@ pub fn orelseconv(
 
 ///|
 /// `tryConv`
-pub fn tryconv(
+fn tryconv(
   x3085 : (Term) -> (Term, Thm) raise,
 ) -> ((Term) -> (Term, Thm) raise) raise {
   let conv = x3085
@@ -21361,7 +21361,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] changedconv(
 
 ///|
 /// `repeatConv`
-pub fn repeatconv(
+fn repeatconv(
   x3090 : (Term) -> (Term, Thm) raise,
   x3091 : Term,
 ) -> (Term, Thm) raise {
@@ -21374,7 +21374,7 @@ pub fn repeatconv(
 
 ///|
 /// `flip`
-pub fn[TA, TB, TC] flip(
+fn[TA, TB, TC] flip(
   x3094 : (TC) -> ((TB) -> TA raise) raise,
   x3095 : TB,
   x3096 : TC,
@@ -21387,7 +21387,7 @@ pub fn[TA, TB, TC] flip(
 
 ///|
 /// `firstConv`
-pub fn firstconv(
+fn firstconv(
   x3097 : Term,
   x3098 : @list.List[(Term) -> (Term, Thm) raise],
 ) -> (Term, Thm) raise {
@@ -21420,7 +21420,7 @@ pub fn firstconv(
 
 ///|
 /// `firstConv`
-pub fn firstconv_v1(
+fn firstconv_v1(
   x3102 : @list.List[(Term) -> (Term, Thm) raise],
   x3103 : Term,
 ) -> (Term, Thm) raise {
@@ -21431,7 +21431,7 @@ pub fn firstconv_v1(
 
 ///|
 /// `everyConv`
-pub fn everyconv(
+fn everyconv(
   x3104 : Term,
   x3105 : @list.List[(Term) -> (Term, Thm) raise],
 ) -> (Term, Thm) raise {
@@ -21464,7 +21464,7 @@ pub fn everyconv(
 
 ///|
 /// `everyConv`
-pub fn everyconv_v1(
+fn everyconv_v1(
   x3109 : @list.List[(Term) -> (Term, Thm) raise],
   x3110 : Term,
 ) -> (Term, Thm) raise {
@@ -21475,7 +21475,7 @@ pub fn everyconv_v1(
 
 ///|
 /// `rewrConv`
-pub fn rewrconv(
+fn rewrconv(
   x3111 : ((Term, Term), Thm),
   x3112 : @list.List[Int64],
   x3113 : Term,
@@ -21503,7 +21503,7 @@ pub fn rewrconv(
 
 ///|
 /// `pathConv`
-pub fn pathconv(
+fn pathconv(
   x3114 : (Term) -> (Term, Thm) raise,
   x3115 : @list.List[Int64],
   x3116 : Term,
@@ -21518,7 +21518,7 @@ pub fn pathconv(
 
 ///|
 /// `subtermConv`
-pub fn subtermconv(
+fn subtermconv(
   x3117 : (Term) -> (Term, Thm) raise,
   x3118 : Int64,
 ) -> ((Term) -> (Term, Thm) raise) raise {
@@ -21529,7 +21529,7 @@ pub fn subtermconv(
 
 ///|
 /// `subtermsConv`
-pub fn subtermsconv(
+fn subtermsconv(
   x3121 : (Term) -> (Term, Thm) raise,
   x3122 : Term,
 ) -> (Term, Thm) raise {
@@ -21583,7 +21583,7 @@ pub fn topdownconv(
 
 ///|
 /// `repeatTopDownConv`
-pub fn repeattopdownconv(
+fn repeattopdownconv(
   x3134 : (Term) -> (Term, Thm) raise,
 ) -> ((Term) -> (Term, Thm) raise) raise {
   let conv = x3134
@@ -21621,7 +21621,7 @@ pub type Literule = (Literal) -> (Literal, Thm) raise
 
 ///|
 /// `allLiterule`
-pub fn allliterule(
+fn allliterule(
   x3142 : (Bool, (String, @list.List[Term])),
 ) -> (Literal, Thm) raise {
   let lit = x3142
@@ -21638,7 +21638,7 @@ pub fn noliterule(
 
 ///|
 /// `thenLiterule`
-pub fn thenliterule(
+fn thenliterule(
   x3144 : ((Bool, (String, @list.List[Term]))) -> (
     (Bool, (String, @list.List[Term])),
     Thm,
@@ -21676,7 +21676,7 @@ pub fn thenliterule(
 
 ///|
 /// `orelseLiterule`
-pub fn orelseliterule(
+fn orelseliterule(
   x3147 : ((Bool, (String, @list.List[Term]))) -> (
     (Bool, (String, @list.List[Term])),
     Thm,
@@ -21698,7 +21698,7 @@ pub fn orelseliterule(
 
 ///|
 /// `tryLiterule`
-pub fn tryliterule(
+fn tryliterule(
   x3150 : ((Bool, (String, @list.List[Term]))) -> (
     (Bool, (String, @list.List[Term])),
     Thm,
@@ -21750,7 +21750,7 @@ pub fn repeatliterule(
 
 ///|
 /// `firstLiterule`
-pub fn firstliterule(
+fn firstliterule(
   x3159 : (Bool, (String, @list.List[Term])),
   x3160 : @list.List[
     ((Bool, (String, @list.List[Term]))) -> (
@@ -21816,7 +21816,7 @@ pub fn firstliterule_v1(
 
 ///|
 /// `everyLiterule`
-pub fn everyliterule(
+fn everyliterule(
   x3166 : (Bool, (String, @list.List[Term])),
   x3167 : @list.List[
     ((Bool, (String, @list.List[Term]))) -> (
@@ -21866,7 +21866,7 @@ pub fn everyliterule(
 
 ///|
 /// `everyLiterule`
-pub fn everyliterule_v1(
+fn everyliterule_v1(
   x3171 : @list.List[
     ((Bool, (String, @list.List[Term]))) -> (
       (Bool, (String, @list.List[Term])),
@@ -21882,7 +21882,7 @@ pub fn everyliterule_v1(
 
 ///|
 /// `rewrLiterule`
-pub fn rewrliterule(
+fn rewrliterule(
   x3173 : ((Term, Term), Thm),
   x3174 : @list.List[Int64],
   x3175 : (Bool, (String, @list.List[Term])),
@@ -21905,7 +21905,7 @@ pub fn rewrliterule(
 
 ///|
 /// `pathLiterule`
-pub fn pathliterule(
+fn pathliterule(
   x3176 : (Term) -> (Term, Thm) raise,
   x3177 : @list.List[Int64],
   x3178 : (Bool, (String, @list.List[Term])),
@@ -21920,7 +21920,7 @@ pub fn pathliterule(
 
 ///|
 /// `argumentLiterule`
-pub fn argumentliterule(
+fn argumentliterule(
   x3179 : (Term) -> (Term, Thm) raise,
   x3180 : Int64,
 ) -> ((Literal) -> (Literal, Thm) raise) raise {
@@ -21933,7 +21933,7 @@ pub fn argumentliterule(
 
 ///|
 /// `allArgumentsLiterule`
-pub fn allargumentsliterule(
+fn allargumentsliterule(
   x3183 : (Term) -> (Term, Thm) raise,
   x3184 : (Bool, (String, @list.List[Term])),
 ) -> (Literal, Thm) raise {
@@ -21954,7 +21954,7 @@ pub type Rule = (Thm) -> Thm raise
 
 ///|
 /// `allRule`
-pub fn allrule(x3186 : Thm) -> Thm raise {
+fn allrule(x3186 : Thm) -> Thm raise {
   let th = x3186
   th
 }
@@ -21967,7 +21967,7 @@ pub fn norule(_ : Thm) -> Thm raise {
 
 ///|
 /// `thenRule`
-pub fn thenrule(
+fn thenrule(
   x3188 : (Thm) -> Thm raise,
   x3189 : (Thm) -> Thm raise,
   x3190 : Thm,
@@ -21980,7 +21980,7 @@ pub fn thenrule(
 
 ///|
 /// `orelseRule`
-pub fn orelserule(
+fn orelserule(
   x3191 : (Thm) -> Thm raise,
   x3192 : (Thm) -> Thm raise,
   x3193 : Thm,
@@ -21996,7 +21996,7 @@ pub fn orelserule(
 
 ///|
 /// `tryRule`
-pub fn tryrule(x3194 : (Thm) -> Thm raise) -> ((Thm) -> Thm raise) raise {
+fn tryrule(x3194 : (Thm) -> Thm raise) -> ((Thm) -> Thm raise) raise {
   let rule = x3194
   (x3196 : Thm) => orelserule(rule, allrule, x3196)
 }
@@ -22027,7 +22027,7 @@ pub fn repeatrule(x3200 : (Thm) -> Thm raise, x3201 : Thm) -> Thm raise {
 
 ///|
 /// `firstRule`
-pub fn firstrule(
+fn firstrule(
   x3204 : Thm,
   x3205 : @list.List[(Thm) -> Thm raise],
 ) -> Thm raise {
@@ -22069,7 +22069,7 @@ pub fn firstrule_v1(
 
 ///|
 /// `everyRule`
-pub fn everyrule(
+fn everyrule(
   x3211 : Thm,
   x3212 : @list.List[(Thm) -> Thm raise],
 ) -> Thm raise {
@@ -22111,7 +22111,7 @@ pub fn everyrule_v1(
 
 ///|
 /// `literalRule`
-pub fn literalrule(
+fn literalrule(
   x3218 : ((Bool, (String, @list.List[Term]))) -> (
     (Bool, (String, @list.List[Term])),
     Thm,
@@ -22134,7 +22134,7 @@ pub fn literalrule(
 
 ///|
 /// `rewrRule`
-pub fn rewrrule(
+fn rewrrule(
   x3221 : ((Term, Term), Thm),
   x3222 : (Bool, (String, @list.List[Term])),
   x3223 : @list.List[Int64],
@@ -22176,7 +22176,7 @@ pub fn pathrule(
 
 ///|
 /// `literalsRule`
-pub fn literalsrule(
+fn literalsrule(
   x3233 : ((Bool, (String, @list.List[Term]))) -> (
     (Bool, (String, @list.List[Term])),
     Thm,
@@ -22206,7 +22206,7 @@ pub fn literalsrule(
 
 ///|
 /// `allLiteralsRule`
-pub fn allliteralsrule(
+fn allliteralsrule(
   x3238 : ((Bool, (String, @list.List[Term]))) -> (
     (Bool, (String, @list.List[Term])),
     Thm,
@@ -22285,7 +22285,7 @@ pub fn relationcongruence(x3249 : String, x3250 : Int64) -> Thm raise {
 
 ///|
 /// `symNeq`
-pub fn symneq(
+fn symneq(
   x3253 : (Bool, (String, @list.List[Term])),
   x3254 : Thm,
 ) -> Thm raise {
@@ -22318,7 +22318,7 @@ pub fn sym_v3(
 
 ///|
 /// `removeIrrefl`
-pub fn removeirrefl(x3257 : Thm) -> Thm raise {
+fn removeirrefl(x3257 : Thm) -> Thm raise {
   let th = x3257
   let irrefl : (((Bool, (String, @list.List[Term])), Thm)) -> Thm raise = fn(
     x3258 : ((Bool, (String, @list.List[Term])), Thm),
@@ -22341,7 +22341,7 @@ pub fn removeirrefl(x3257 : Thm) -> Thm raise {
 
 ///|
 /// `removeSym`
-pub fn removesym(x3261 : Thm) -> Thm raise {
+fn removesym(x3261 : Thm) -> Thm raise {
   let th = x3261
   let rem : (
     (
@@ -22371,7 +22371,7 @@ pub fn removesym(x3261 : Thm) -> Thm raise {
 
 ///|
 /// `expandAbbrevs`
-pub fn expandabbrevs(x3264 : Thm) -> Thm raise {
+fn expandabbrevs(x3264 : Thm) -> Thm raise {
   let th = x3264
   let expand : ((Bool, (String, @list.List[Term]))) -> Subst raise = fn(
     x3265 : (Bool, (String, @list.List[Term])),
@@ -22397,7 +22397,7 @@ pub fn expandabbrevs(x3264 : Thm) -> Thm raise {
 
 ///|
 /// `simplify`
-pub fn simplify(x3267 : Thm) -> Thm? raise {
+fn simplify(x3267 : Thm) -> Thm? raise {
   let th = x3267
   if istautology(th) {
     None
@@ -22415,7 +22415,7 @@ pub fn simplify(x3267 : Thm) -> Thm? raise {
 
 ///|
 /// `freshVars`
-pub fn freshvars_v1(x3268 : Thm) -> Thm raise {
+fn freshvars_v1(x3268 : Thm) -> Thm raise {
   let th = x3268
   subst_v5(freshvars(freevars_v6(th)), th)
 }
@@ -22537,7 +22537,7 @@ pub impl @lib.OHash for JoinStatus with fn ohash_visit(self, h) {
 
 ///|
 /// `joinEdge`
-pub fn joinedge(x3269 : Subst, x3270 : Edge) -> JoinStatus raise {
+fn joinedge(x3269 : Subst, x3270 : Edge) -> JoinStatus raise {
   let sub = x3269
   let edge = x3270
   let result = match edge {
@@ -22562,7 +22562,7 @@ pub fn joinedge(x3269 : Subst, x3270 : Edge) -> JoinStatus raise {
 
 ///|
 /// `updateApart`
-pub fn updateapart(
+fn updateapart(
   x3273 : Subst,
 ) -> ((@list.List[Edge]) -> @list.List[Edge]? raise) raise {
   let sub = x3273
@@ -22586,7 +22586,7 @@ pub fn updateapart(
 
 ///|
 /// `addFactorEdge`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] addfactoredge(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] addfactoredge(
   x3278 : (TA, (String, @list.List[Term])),
   x3279 : ((TA, (String, @list.List[Term])), @list.List[(Subst, Edge)]),
 ) -> @list.List[(Subst, Edge)] raise {
@@ -22606,7 +22606,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] addfactoredge(
 
 ///|
 /// `addReflEdge`
-pub fn addrefledge(
+fn addrefledge(
   x3280 : ((Bool, (String, @list.List[Term])), @list.List[Edge]),
 ) -> @list.List[Edge] raise {
   match x3280 {
@@ -22644,7 +22644,7 @@ let addrefledge_v1_c : @lib.Cell[
 
 ///|
 /// `addReflEdge`
-pub fn addrefledge_v1(
+fn addrefledge_v1(
   x : (Bool, (Name, @list.List[Term])),
 ) -> ((@list.List[Edge]) -> @list.List[Edge] raise) raise {
   addrefledge_v1_c.get()(x)
@@ -22652,7 +22652,7 @@ pub fn addrefledge_v1(
 
 ///|
 /// `addIrreflEdge`
-pub fn addirrefledge(
+fn addirrefledge(
   x3285 : ((Bool, (String, @list.List[Term])), @list.List[(Subst, Edge)]),
 ) -> @list.List[(Subst, Edge)] raise {
   match x3285 {
@@ -22693,7 +22693,7 @@ let addirrefledge_v1_c : @lib.Cell[
 
 ///|
 /// `addIrreflEdge`
-pub fn addirrefledge_v1(
+fn addirrefledge_v1(
   x : (Bool, (Name, @list.List[Term])),
 ) -> ((@list.List[(Subst, Edge)]) -> @list.List[(Subst, Edge)] raise) raise {
   addirrefledge_v1_c.get()(x)
@@ -22701,7 +22701,7 @@ pub fn addirrefledge_v1(
 
 ///|
 /// `init_edges`
-pub fn init_edges(
+fn init_edges(
   x3290 : @list.List[(@list.List[Edge], Subst, Edge)],
   x3291 : @list.List[Edge],
   x3292 : @list.List[(Subst, Edge)],
@@ -22750,7 +22750,7 @@ fn[TA, TB, TC] init__l(
 
 ///|
 /// `mk_edges`
-pub fn mk_edges(
+fn mk_edges(
   x3296 : @list.List[Edge],
   x3297 : @list.List[(Subst, Edge)],
   x3298 : @list.List[(Bool, (String, @list.List[Term]))],
@@ -22803,7 +22803,7 @@ pub fn mk_edges(
 
 ///|
 /// `fact`
-pub fn fact(
+fn fact(
   x3302 : @list.List[Subst],
   x3303 : @list.List[(@list.List[Edge], Subst, @list.List[Edge])],
 ) -> @list.List[Subst] raise {
@@ -22829,7 +22829,7 @@ pub fn fact(
 
 ///|
 /// `factor'`
-pub fn factor_p(
+fn factor_p(
   x3304 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @list.List[Subst] raise {
   let cl = x3304
@@ -22860,13 +22860,13 @@ let maxspace_c : @lib.Cell[Int64] = @lib.Cell::new("maxSpace")
 
 ///|
 /// `maxSpace`
-pub fn maxspace() -> Int64 {
+fn maxspace() -> Int64 {
   maxspace_c.get()
 }
 
 ///|
 /// `multInt`
-pub fn multint(x3307 : Int64, x3308 : Int64) -> Int64? raise {
+fn multint(x3307 : Int64, x3308 : Int64) -> Int64? raise {
   let x = x3307
   let y = x3308
   let m = (Double::to_int64(
@@ -22881,7 +22881,7 @@ pub fn multint(x3307 : Int64, x3308 : Int64) -> Int64? raise {
 
 ///|
 /// `iexp`
-pub fn iexp(x3309 : Int64, x3310 : Int64, x3311 : Int64) -> Int64? raise {
+fn iexp(x3309 : Int64, x3310 : Int64, x3311 : Int64) -> Int64? raise {
   let x = x3309
   let y = x3310
   let acc = x3311
@@ -22897,7 +22897,7 @@ pub fn iexp(x3309 : Int64, x3310 : Int64, x3311 : Int64) -> Int64? raise {
 
 ///|
 /// `iexp'`
-pub fn iexp_p(x3312 : Int64, x3313 : Int64, x3314 : Int64) -> Int64? raise {
+fn iexp_p(x3312 : Int64, x3313 : Int64, x3314 : Int64) -> Int64? raise {
   let x_1 = x3312
   let y_1 = x3313
   let acc_2 = x3314
@@ -22914,7 +22914,7 @@ pub fn iexp_p(x3312 : Int64, x3313 : Int64, x3314 : Int64) -> Int64? raise {
 
 ///|
 /// `expInt`
-pub fn expint(x3315 : Int64, x3316 : Int64) -> Int64? raise {
+fn expint(x3315 : Int64, x3316 : Int64) -> Int64? raise {
   let x = x3315
   let y = x3316
   if y <= 1L {
@@ -22938,7 +22938,7 @@ pub fn expint(x3315 : Int64, x3316 : Int64) -> Int64? raise {
 
 ///|
 /// `boolToInt`
-pub fn booltoint(x3317 : Bool) -> Int64 raise {
+fn booltoint(x3317 : Bool) -> Int64 raise {
   match x3317 {
     true => 1L
     false => 0L
@@ -22947,7 +22947,7 @@ pub fn booltoint(x3317 : Bool) -> Int64 raise {
 
 ///|
 /// `intToBool`
-pub fn inttobool(x3318 : Int64) -> Bool raise {
+fn inttobool(x3318 : Int64) -> Bool raise {
   match x3318 {
     1L => true
     0L => false
@@ -22957,7 +22957,7 @@ pub fn inttobool(x3318 : Int64) -> Bool raise {
 
 ///|
 /// `minMaxInterval`
-pub fn minmaxinterval(x3319 : Int64, x3320 : Int64) -> @list.List[Int64] raise {
+fn minmaxinterval(x3319 : Int64, x3320 : Int64) -> @list.List[Int64] raise {
   let i = x3319
   let j = x3320
   interval(i, ((1L + j) - i))
@@ -23008,13 +23008,13 @@ let zeroelement_c : @lib.Cell[Int64] = @lib.Cell::new("zeroElement")
 
 ///|
 /// `zeroElement`
-pub fn zeroelement() -> Int64 {
+fn zeroelement() -> Int64 {
   zeroelement_c.get()
 }
 
 ///|
 /// `incrementElement`
-pub fn incrementelement(x3321 : Size) -> ((Int64) -> Int64? raise) raise {
+fn incrementelement(x3321 : Size) -> ((Int64) -> Int64? raise) raise {
   match x3321 {
     { size: n } =>
       fn(x3322 : Int64) -> Int64? raise {
@@ -23031,7 +23031,7 @@ pub fn incrementelement(x3321 : Size) -> ((Int64) -> Int64? raise) raise {
 
 ///|
 /// `elementListSpace`
-pub fn elementlistspace(x3323 : Size) -> ((Int64) -> Int64? raise) raise {
+fn elementlistspace(x3323 : Size) -> ((Int64) -> Int64? raise) raise {
   match x3323 {
     { size: n } =>
       fn(x3324 : Int64) -> Int64? raise {
@@ -23046,7 +23046,7 @@ pub fn elementlistspace(x3323 : Size) -> ((Int64) -> Int64? raise) raise {
 
 ///|
 /// `elementListIndex`
-pub fn elementlistindex(
+fn elementlistindex(
   x3325 : Size,
 ) -> ((@list.List[Int64]) -> Int64 raise) raise {
   match x3325 {
@@ -23097,7 +23097,7 @@ let uselessfixedfunction_c : @lib.Cell[FixedFunction] = @lib.Cell::new(
 
 ///|
 /// `uselessFixedFunction`
-pub fn uselessfixedfunction(
+fn uselessfixedfunction(
   x : Size,
 ) -> ((@list.List[Element]) -> Element? raise) raise {
   uselessfixedfunction_c.get()(x)
@@ -23120,7 +23120,7 @@ let uselessfixedrelation_c : @lib.Cell[FixedRelation] = @lib.Cell::new(
 
 ///|
 /// `uselessFixedRelation`
-pub fn uselessfixedrelation(
+fn uselessfixedrelation(
   x : Size,
 ) -> ((@list.List[Element]) -> Bool? raise) raise {
   uselessfixedrelation_c.get()(x)
@@ -23139,7 +23139,7 @@ let emptyfunctions_c : @lib.Cell[Map5[FixedFunction]] = @lib.Cell::new(
 
 ///|
 /// `emptyFunctions`
-pub fn emptyfunctions() -> Map5[FixedFunction] {
+fn emptyfunctions() -> Map5[FixedFunction] {
   emptyfunctions_c.get()
 }
 
@@ -23156,13 +23156,13 @@ let emptyrelations_c : @lib.Cell[Map5[FixedRelation]] = @lib.Cell::new(
 
 ///|
 /// `emptyRelations`
-pub fn emptyrelations() -> Map5[FixedRelation] {
+fn emptyrelations() -> Map5[FixedRelation] {
   emptyrelations_c.get()
 }
 
 ///|
 /// `fixed0`
-pub fn[TA, TB, TC] fixed0(
+fn[TA, TB, TC] fixed0(
   x3334 : (TB) -> TA raise,
   x3335 : TB,
   x3336 : @list.List[TC],
@@ -23178,7 +23178,7 @@ pub fn[TA, TB, TC] fixed0(
 
 ///|
 /// `fixed1`
-pub fn[TA, TB, TC] fixed1(
+fn[TA, TB, TC] fixed1(
   x3337 : (TC) -> ((TB) -> TA raise) raise,
   x3338 : TC,
   x3339 : @list.List[TB],
@@ -23194,7 +23194,7 @@ pub fn[TA, TB, TC] fixed1(
 
 ///|
 /// `fixed2`
-pub fn[TA, TB, TC] fixed2(
+fn[TA, TB, TC] fixed2(
   x3340 : (TC) -> ((TB) -> ((TB) -> TA raise) raise) raise,
   x3341 : TC,
   x3342 : @list.List[TB],
@@ -23221,13 +23221,13 @@ let emptyfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("emptyFixed")
 
 ///|
 /// `emptyFixed`
-pub fn emptyfixed() -> Fixed {
+fn emptyfixed() -> Fixed {
   emptyfixed_c.get()
 }
 
 ///|
 /// `peekFunctionFixed`
-pub fn peekfunctionfixed(
+fn peekfunctionfixed(
   x3343 : Fixed,
   x3344 : (String, Int64),
 ) -> FixedFunction? raise {
@@ -23240,7 +23240,7 @@ pub fn peekfunctionfixed(
 
 ///|
 /// `peekRelationFixed`
-pub fn peekrelationfixed(
+fn peekrelationfixed(
   x3345 : Fixed,
   x3346 : (String, Int64),
 ) -> FixedRelation? raise {
@@ -23253,7 +23253,7 @@ pub fn peekrelationfixed(
 
 ///|
 /// `getFunctionFixed`
-pub fn getfunctionfixed(
+fn getfunctionfixed(
   x3347 : Fixed,
   x3348 : (String, Int64),
 ) -> FixedFunction raise {
@@ -23281,7 +23281,7 @@ pub fn getrelationfixed(
 
 ///|
 /// `insertFunctionFixed`
-pub fn insertfunctionfixed(
+fn insertfunctionfixed(
   x3353 : Fixed,
   x3354 : (
     (String, Int64),
@@ -23319,13 +23319,13 @@ pub fn insertrelationfixed(
 
 ///|
 /// `union`
-pub fn[TA, TB] union_v35(_ : TB) -> TA raise {
+fn[TA, TB] union_v35(_ : TB) -> TA raise {
   raise Bug::Bug("Model.unionFixed: nameArity clash")
 }
 
 ///|
 /// `unionFixed`
-pub fn unionfixed(x3358 : Fixed, x3359 : Fixed) -> Fixed raise {
+fn unionfixed(x3358 : Fixed, x3359 : Fixed) -> Fixed raise {
   let fix1 = x3358
   let fix2 = x3359
   match fix1 {
@@ -23361,13 +23361,13 @@ let unionlistfixed_c : @lib.Cell[(@list.List[Fixed]) -> Fixed raise] = @lib.Cell
 
 ///|
 /// `unionListFixed`
-pub fn unionlistfixed(x : @list.List[Fixed]) -> Fixed raise {
+fn unionlistfixed(x : @list.List[Fixed]) -> Fixed raise {
   unionlistfixed_c.get()(x)
 }
 
 ///|
 /// `hasTypeFn`
-pub fn[TA, TB] hastypefn(_ : TB, x3363 : @list.List[TA]) -> TA? raise {
+fn[TA, TB] hastypefn(_ : TB, x3363 : @list.List[TA]) -> TA? raise {
   let elts = x3363
   match elts {
     More(x, tail=More(_, tail=Empty)) => Some(x)
@@ -23377,7 +23377,7 @@ pub fn[TA, TB] hastypefn(_ : TB, x3363 : @list.List[TA]) -> TA? raise {
 
 ///|
 /// `eqRel`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] eqrel(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] eqrel(
   _ : TA,
   x3365 : @list.List[TB],
 ) -> Bool? raise {
@@ -23409,7 +23409,7 @@ let basicfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("basicFixed")
 
 ///|
 /// `basicFixed`
-pub fn basicfixed() -> Fixed {
+fn basicfixed() -> Fixed {
   basicfixed_c.get()
 }
 
@@ -23451,7 +23451,7 @@ pub impl @lib.OHash for FixedMap with fn ohash_visit(self, h) {
 
 ///|
 /// `mapFixed`
-pub fn mapfixed(x3370 : FixedMap, x3371 : Fixed) -> Fixed raise {
+fn mapfixed(x3370 : FixedMap, x3371 : Fixed) -> Fixed raise {
   let fixmap = x3370
   let fix = x3371
   match fixmap {
@@ -23477,7 +23477,7 @@ let projectionmin_c : @lib.Cell[Int64] = @lib.Cell::new("projectionMin")
 
 ///|
 /// `projectionMin`
-pub fn projectionmin() -> Int64 {
+fn projectionmin() -> Int64 {
   projectionmin_c.get()
 }
 
@@ -23492,7 +23492,7 @@ let projectionmax_c : @lib.Cell[Int64] = @lib.Cell::new("projectionMax")
 
 ///|
 /// `projectionMax`
-pub fn projectionmax() -> Int64 {
+fn projectionmax() -> Int64 {
   projectionmax_c.get()
 }
 
@@ -23509,13 +23509,13 @@ let projectionlist_c : @lib.Cell[@list.List[Int64]] = @lib.Cell::new(
 
 ///|
 /// `projectionList`
-pub fn projectionlist() -> @list.List[Int64] {
+fn projectionlist() -> @list.List[Int64] {
   projectionlist_c.get()
 }
 
 ///|
 /// `projectionName`
-pub fn projectionname(x3372 : Int64) -> Name raise {
+fn projectionname(x3372 : Int64) -> Name raise {
   let i = x3372
   let _ = projectionmin() <= i ||
     @lib.raise_error(Bug::Bug("Model.projectionName: less than projectionMin"))
@@ -23528,7 +23528,7 @@ pub fn projectionname(x3372 : Int64) -> Name raise {
 
 ///|
 /// `projectionFn`
-pub fn[TA, TB] projectionfn(
+fn[TA, TB] projectionfn(
   x3373 : Int64,
   _ : TB,
   x3375 : @list.List[TA],
@@ -23540,7 +23540,7 @@ pub fn[TA, TB] projectionfn(
 
 ///|
 /// `arityProjectionFixed`
-pub fn arityprojectionfixed(x3376 : Int64) -> Fixed raise {
+fn arityprojectionfixed(x3376 : Int64) -> Fixed raise {
   let arity_1 = x3376
   let fns = ((x3382, x3383) => addproj_l(arity_1, x3382, x3383))(
     projectionmin(),
@@ -23607,7 +23607,7 @@ let projectionfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("projectionFixed")
 
 ///|
 /// `projectionFixed`
-pub fn projectionfixed() -> Fixed {
+fn projectionfixed() -> Fixed {
   projectionfixed_c.get()
 }
 
@@ -23622,7 +23622,7 @@ let numeralmin_c : @lib.Cell[Int64] = @lib.Cell::new("numeralMin")
 
 ///|
 /// `numeralMin`
-pub fn numeralmin() -> Int64 {
+fn numeralmin() -> Int64 {
   numeralmin_c.get()
 }
 
@@ -23637,7 +23637,7 @@ let numeralmax_c : @lib.Cell[Int64] = @lib.Cell::new("numeralMax")
 
 ///|
 /// `numeralMax`
-pub fn numeralmax() -> Int64 {
+fn numeralmax() -> Int64 {
   numeralmax_c.get()
 }
 
@@ -23652,13 +23652,13 @@ let numerallist_c : @lib.Cell[@list.List[Int64]] = @lib.Cell::new("numeralList")
 
 ///|
 /// `numeralList`
-pub fn numerallist() -> @list.List[Int64] {
+fn numerallist() -> @list.List[Int64] {
   numerallist_c.get()
 }
 
 ///|
 /// `numeralName`
-pub fn numeralname(x3385 : Int64) -> Name raise {
+fn numeralname(x3385 : Int64) -> Name raise {
   let i = x3385
   let _ = numeralmin() <= i ||
     @lib.raise_error(Bug::Bug("Model.numeralName: less than numeralMin"))
@@ -23683,7 +23683,7 @@ let addname_c : @lib.Cell[Name] = @lib.Cell::new("addName")
 
 ///|
 /// `addName`
-pub fn addname() -> Name {
+fn addname() -> Name {
   addname_c.get()
 }
 
@@ -23698,7 +23698,7 @@ let divname_c : @lib.Cell[Name] = @lib.Cell::new("divName")
 
 ///|
 /// `divName`
-pub fn divname() -> Name {
+fn divname() -> Name {
   divname_c.get()
 }
 
@@ -23713,7 +23713,7 @@ let dividesname_c : @lib.Cell[Name] = @lib.Cell::new("dividesName")
 
 ///|
 /// `dividesName`
-pub fn dividesname() -> Name {
+fn dividesname() -> Name {
   dividesname_c.get()
 }
 
@@ -23728,7 +23728,7 @@ let evenname_c : @lib.Cell[Name] = @lib.Cell::new("evenName")
 
 ///|
 /// `evenName`
-pub fn evenname() -> Name {
+fn evenname() -> Name {
   evenname_c.get()
 }
 
@@ -23743,7 +23743,7 @@ let expname_c : @lib.Cell[Name] = @lib.Cell::new("expName")
 
 ///|
 /// `expName`
-pub fn expname() -> Name {
+fn expname() -> Name {
   expname_c.get()
 }
 
@@ -23758,7 +23758,7 @@ let gename_c : @lib.Cell[Name] = @lib.Cell::new("geName")
 
 ///|
 /// `geName`
-pub fn gename() -> Name {
+fn gename() -> Name {
   gename_c.get()
 }
 
@@ -23773,7 +23773,7 @@ let gtname_c : @lib.Cell[Name] = @lib.Cell::new("gtName")
 
 ///|
 /// `gtName`
-pub fn gtname() -> Name {
+fn gtname() -> Name {
   gtname_c.get()
 }
 
@@ -23788,7 +23788,7 @@ let iszeroname_c : @lib.Cell[Name] = @lib.Cell::new("isZeroName")
 
 ///|
 /// `isZeroName`
-pub fn iszeroname() -> Name {
+fn iszeroname() -> Name {
   iszeroname_c.get()
 }
 
@@ -23803,7 +23803,7 @@ let lename_c : @lib.Cell[Name] = @lib.Cell::new("leName")
 
 ///|
 /// `leName`
-pub fn lename() -> Name {
+fn lename() -> Name {
   lename_c.get()
 }
 
@@ -23818,7 +23818,7 @@ let ltname_c : @lib.Cell[Name] = @lib.Cell::new("ltName")
 
 ///|
 /// `ltName`
-pub fn ltname() -> Name {
+fn ltname() -> Name {
   ltname_c.get()
 }
 
@@ -23833,7 +23833,7 @@ let modname_c : @lib.Cell[Name] = @lib.Cell::new("modName")
 
 ///|
 /// `modName`
-pub fn modname() -> Name {
+fn modname() -> Name {
   modname_c.get()
 }
 
@@ -23848,7 +23848,7 @@ let multname_c : @lib.Cell[Name] = @lib.Cell::new("multName")
 
 ///|
 /// `multName`
-pub fn multname() -> Name {
+fn multname() -> Name {
   multname_c.get()
 }
 
@@ -23863,7 +23863,7 @@ let negname_c : @lib.Cell[Name] = @lib.Cell::new("negName")
 
 ///|
 /// `negName`
-pub fn negname() -> Name {
+fn negname() -> Name {
   negname_c.get()
 }
 
@@ -23878,7 +23878,7 @@ let oddname_c : @lib.Cell[Name] = @lib.Cell::new("oddName")
 
 ///|
 /// `oddName`
-pub fn oddname() -> Name {
+fn oddname() -> Name {
   oddname_c.get()
 }
 
@@ -23893,7 +23893,7 @@ let prename_c : @lib.Cell[Name] = @lib.Cell::new("preName")
 
 ///|
 /// `preName`
-pub fn prename() -> Name {
+fn prename() -> Name {
   prename_c.get()
 }
 
@@ -23908,7 +23908,7 @@ let subname_c : @lib.Cell[Name] = @lib.Cell::new("subName")
 
 ///|
 /// `subName`
-pub fn subname() -> Name {
+fn subname() -> Name {
   subname_c.get()
 }
 
@@ -23923,13 +23923,13 @@ let sucname_c : @lib.Cell[Name] = @lib.Cell::new("sucName")
 
 ///|
 /// `sucName`
-pub fn sucname() -> Name {
+fn sucname() -> Name {
   sucname_c.get()
 }
 
 ///|
 /// `modN`
-pub fn modn(x3386 : Size) -> ((Int64) -> Int64 raise) raise {
+fn modn(x3386 : Size) -> ((Int64) -> Int64 raise) raise {
   match x3386 {
     { size: n } =>
       fn(x3387 : Int64) -> Int64 raise {
@@ -23941,14 +23941,14 @@ pub fn modn(x3386 : Size) -> ((Int64) -> Int64 raise) raise {
 
 ///|
 /// `oneN`
-pub fn onen(x3388 : Size) -> Int64 raise {
+fn onen(x3388 : Size) -> Int64 raise {
   let sz = x3388
   modn(sz)(1L)
 }
 
 ///|
 /// `multN`
-pub fn multn(x3389 : Size, x3390 : (Int64, Int64)) -> Int64 raise {
+fn multn(x3389 : Size, x3390 : (Int64, Int64)) -> Int64 raise {
   let sz = x3389
   let (x, y) = x3390
   let t3391 = (x * y)
@@ -23957,7 +23957,7 @@ pub fn multn(x3389 : Size, x3390 : (Int64, Int64)) -> Int64 raise {
 
 ///|
 /// `numeralFn`
-pub fn numeralfn(x3392 : Int64, x3393 : Size) -> Int64? raise {
+fn numeralfn(x3392 : Int64, x3393 : Size) -> Int64? raise {
   let i = x3392
   let sz = x3393
   Some(modn(sz)(i))
@@ -23965,7 +23965,7 @@ pub fn numeralfn(x3392 : Int64, x3393 : Size) -> Int64? raise {
 
 ///|
 /// `addFn`
-pub fn addfn(x3394 : Size, x3395 : Int64, x3396 : Int64) -> Int64? raise {
+fn addfn(x3394 : Size, x3395 : Int64, x3396 : Int64) -> Int64? raise {
   let sz = x3394
   let x = x3395
   let y = x3396
@@ -23975,7 +23975,7 @@ pub fn addfn(x3394 : Size, x3395 : Int64, x3396 : Int64) -> Int64? raise {
 
 ///|
 /// `divFn`
-pub fn divfn(
+fn divfn(
   x3398 : Size,
 ) -> ((Int64) -> ((Int64) -> Int64? raise) raise) raise {
   match x3398 {
@@ -23993,7 +23993,7 @@ pub fn divfn(
 
 ///|
 /// `expFn`
-pub fn expfn(x3401 : Size, x3402 : Int64, x3403 : Int64) -> Int64? raise {
+fn expfn(x3401 : Size, x3402 : Int64, x3403 : Int64) -> Int64? raise {
   let sz = x3401
   let x = x3402
   let y = x3403
@@ -24003,7 +24003,7 @@ pub fn expfn(x3401 : Size, x3402 : Int64, x3403 : Int64) -> Int64? raise {
 
 ///|
 /// `modFn`
-pub fn modfn(
+fn modfn(
   x3406 : Size,
 ) -> ((Int64) -> ((Int64) -> Int64? raise) raise) raise {
   match x3406 {
@@ -24021,7 +24021,7 @@ pub fn modfn(
 
 ///|
 /// `multFn`
-pub fn multfn(x3409 : Size, x3410 : Int64, x3411 : Int64) -> Int64? raise {
+fn multfn(x3409 : Size, x3410 : Int64, x3411 : Int64) -> Int64? raise {
   let sz = x3409
   let x = x3410
   let y = x3411
@@ -24030,7 +24030,7 @@ pub fn multfn(x3409 : Size, x3410 : Int64, x3411 : Int64) -> Int64? raise {
 
 ///|
 /// `negFn`
-pub fn negfn(x3412 : Size) -> ((Int64) -> Int64? raise) raise {
+fn negfn(x3412 : Size) -> ((Int64) -> Int64? raise) raise {
   match x3412 {
     { size: n } =>
       fn(x3413 : Int64) -> Int64? raise {
@@ -24042,7 +24042,7 @@ pub fn negfn(x3412 : Size) -> ((Int64) -> Int64? raise) raise {
 
 ///|
 /// `preFn`
-pub fn prefn(x3414 : Size) -> ((Int64) -> Int64? raise) raise {
+fn prefn(x3414 : Size) -> ((Int64) -> Int64? raise) raise {
   match x3414 {
     { size: n } =>
       fn(x3415 : Int64) -> Int64? raise {
@@ -24054,7 +24054,7 @@ pub fn prefn(x3414 : Size) -> ((Int64) -> Int64? raise) raise {
 
 ///|
 /// `subFn`
-pub fn subfn(
+fn subfn(
   x3416 : Size,
 ) -> ((Int64) -> ((Int64) -> Int64? raise) raise) raise {
   match x3416 {
@@ -24077,7 +24077,7 @@ pub fn subfn(
 
 ///|
 /// `sucFn`
-pub fn sucfn(x3419 : Size) -> ((Int64) -> Int64? raise) raise {
+fn sucfn(x3419 : Size) -> ((Int64) -> Int64? raise) raise {
   match x3419 {
     { size: n } =>
       fn(x3420 : Int64) -> Int64? raise {
@@ -24089,7 +24089,7 @@ pub fn sucfn(x3419 : Size) -> ((Int64) -> Int64? raise) raise {
 
 ///|
 /// `dividesRel`
-pub fn[TA] dividesrel(_ : TA, x3422 : Int64, x3423 : Int64) -> Bool? raise {
+fn[TA] dividesrel(_ : TA, x3422 : Int64, x3423 : Int64) -> Bool? raise {
   let x = x3422
   let y = x3423
   Some(divides_v1(x)(y))
@@ -24097,14 +24097,14 @@ pub fn[TA] dividesrel(_ : TA, x3422 : Int64, x3423 : Int64) -> Bool? raise {
 
 ///|
 /// `evenRel`
-pub fn[TA] evenrel(_ : TA, x3425 : Int64) -> Bool? raise {
+fn[TA] evenrel(_ : TA, x3425 : Int64) -> Bool? raise {
   let x = x3425
   Some(@lib.mod_int64(x, 2L) == 0L)
 }
 
 ///|
 /// `geRel`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
   _ : TA,
   x3427 : TB,
   x3428 : TB,
@@ -24116,7 +24116,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gerel(
 
 ///|
 /// `gtRel`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gtrel(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gtrel(
   _ : TA,
   x3430 : TB,
   x3431 : TB,
@@ -24128,14 +24128,14 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] gtrel(
 
 ///|
 /// `isZeroRel`
-pub fn[TA] iszerorel(_ : TA, x3433 : Int64) -> Bool? raise {
+fn[TA] iszerorel(_ : TA, x3433 : Int64) -> Bool? raise {
   let x = x3433
   Some(x == 0L)
 }
 
 ///|
 /// `leRel`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
   _ : TA,
   x3435 : TB,
   x3436 : TB,
@@ -24147,7 +24147,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] lerel(
 
 ///|
 /// `ltRel`
-pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] ltrel(
+fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] ltrel(
   _ : TA,
   x3438 : TB,
   x3439 : TB,
@@ -24159,7 +24159,7 @@ pub fn[TA, TB : Eq + @lib.OCompare + @lib.OHash] ltrel(
 
 ///|
 /// `oddRel`
-pub fn[TA] oddrel(_ : TA, x3441 : Int64) -> Bool? raise {
+fn[TA] oddrel(_ : TA, x3441 : Int64) -> Bool? raise {
   let x = x3441
   Some(@lib.mod_int64(x, 2L) == 1L)
 }
@@ -24489,13 +24489,13 @@ let modularfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("modularFixed")
 
 ///|
 /// `modularFixed`
-pub fn modularfixed() -> Fixed {
+fn modularfixed() -> Fixed {
   modularfixed_c.get()
 }
 
 ///|
 /// `cutN`
-pub fn cutn(x3546 : Size) -> ((Int64) -> Int64 raise) raise {
+fn cutn(x3546 : Size) -> ((Int64) -> Int64 raise) raise {
   match x3546 {
     { size: n } =>
       fn(x3547 : Int64) -> Int64 raise {
@@ -24511,14 +24511,14 @@ pub fn cutn(x3546 : Size) -> ((Int64) -> Int64 raise) raise {
 
 ///|
 /// `oneN`
-pub fn onen_v1(x3548 : Size) -> Int64 raise {
+fn onen_v1(x3548 : Size) -> Int64 raise {
   let sz = x3548
   cutn(sz)(1L)
 }
 
 ///|
 /// `multN`
-pub fn multn_v1(x3549 : Size, x3550 : (Int64, Int64)) -> Int64 raise {
+fn multn_v1(x3549 : Size, x3550 : (Int64, Int64)) -> Int64 raise {
   let sz = x3549
   let (x, y) = x3550
   let t3551 = (x * y)
@@ -24527,7 +24527,7 @@ pub fn multn_v1(x3549 : Size, x3550 : (Int64, Int64)) -> Int64 raise {
 
 ///|
 /// `numeralFn`
-pub fn numeralfn_v1(x3552 : Int64, x3553 : Size) -> Int64? raise {
+fn numeralfn_v1(x3552 : Int64, x3553 : Size) -> Int64? raise {
   let i = x3552
   let sz = x3553
   if i < 0L {
@@ -24539,7 +24539,7 @@ pub fn numeralfn_v1(x3552 : Int64, x3553 : Size) -> Int64? raise {
 
 ///|
 /// `addFn`
-pub fn addfn_v1(x3554 : Size, x3555 : Int64, x3556 : Int64) -> Int64? raise {
+fn addfn_v1(x3554 : Size, x3555 : Int64, x3556 : Int64) -> Int64? raise {
   let sz = x3554
   let x = x3555
   let y = x3556
@@ -24549,7 +24549,7 @@ pub fn addfn_v1(x3554 : Size, x3555 : Int64, x3556 : Int64) -> Int64? raise {
 
 ///|
 /// `divFn`
-pub fn[TA] divfn_v1(_ : TA, x3559 : Int64, x3560 : Int64) -> Int64? raise {
+fn[TA] divfn_v1(_ : TA, x3559 : Int64, x3560 : Int64) -> Int64? raise {
   let x = x3559
   let y = x3560
   if y == 0L {
@@ -24561,7 +24561,7 @@ pub fn[TA] divfn_v1(_ : TA, x3559 : Int64, x3560 : Int64) -> Int64? raise {
 
 ///|
 /// `expFn`
-pub fn expfn_v1(x3561 : Size, x3562 : Int64, x3563 : Int64) -> Int64? raise {
+fn expfn_v1(x3561 : Size, x3562 : Int64, x3563 : Int64) -> Int64? raise {
   let sz = x3561
   let x = x3562
   let y = x3563
@@ -24571,7 +24571,7 @@ pub fn expfn_v1(x3561 : Size, x3562 : Int64, x3563 : Int64) -> Int64? raise {
 
 ///|
 /// `modFn`
-pub fn modfn_v1(
+fn modfn_v1(
   x3566 : Size,
 ) -> ((Int64) -> ((Int64) -> Int64? raise) raise) raise {
   match x3566 {
@@ -24592,7 +24592,7 @@ pub fn modfn_v1(
 
 ///|
 /// `multFn`
-pub fn multfn_v1(x3569 : Size, x3570 : Int64, x3571 : Int64) -> Int64? raise {
+fn multfn_v1(x3569 : Size, x3570 : Int64, x3571 : Int64) -> Int64? raise {
   let sz = x3569
   let x = x3570
   let y = x3571
@@ -24601,7 +24601,7 @@ pub fn multfn_v1(x3569 : Size, x3570 : Int64, x3571 : Int64) -> Int64? raise {
 
 ///|
 /// `negFn`
-pub fn[TA] negfn_v1(_ : TA, x3573 : Int64) -> Int64? raise {
+fn[TA] negfn_v1(_ : TA, x3573 : Int64) -> Int64? raise {
   let x = x3573
   if x == 0L {
     Some(0L)
@@ -24612,7 +24612,7 @@ pub fn[TA] negfn_v1(_ : TA, x3573 : Int64) -> Int64? raise {
 
 ///|
 /// `preFn`
-pub fn[TA] prefn_v1(_ : TA, x3575 : Int64) -> Int64? raise {
+fn[TA] prefn_v1(_ : TA, x3575 : Int64) -> Int64? raise {
   let x = x3575
   if x == 0L {
     None
@@ -24623,7 +24623,7 @@ pub fn[TA] prefn_v1(_ : TA, x3575 : Int64) -> Int64? raise {
 
 ///|
 /// `subFn`
-pub fn subfn_v1(
+fn subfn_v1(
   x3576 : Size,
 ) -> ((Int64) -> ((Int64) -> Int64? raise) raise) raise {
   match x3576 {
@@ -24646,7 +24646,7 @@ pub fn subfn_v1(
 
 ///|
 /// `sucFn`
-pub fn sucfn_v1(x3579 : Size, x3580 : Int64) -> Int64? raise {
+fn sucfn_v1(x3579 : Size, x3580 : Int64) -> Int64? raise {
   let sz = x3579
   let x = x3580
   let t3581 = (x + 1L)
@@ -24655,7 +24655,7 @@ pub fn sucfn_v1(x3579 : Size, x3580 : Int64) -> Int64? raise {
 
 ///|
 /// `dividesRel`
-pub fn dividesrel_v1(
+fn dividesrel_v1(
   x3582 : Size,
 ) -> ((Int64) -> ((Int64) -> Bool? raise) raise) raise {
   match x3582 {
@@ -24680,7 +24680,7 @@ pub fn dividesrel_v1(
 
 ///|
 /// `evenRel`
-pub fn evenrel_v1(x3585 : Size) -> ((Int64) -> Bool? raise) raise {
+fn evenrel_v1(x3585 : Size) -> ((Int64) -> Bool? raise) raise {
   match x3585 {
     { size: n } =>
       fn(x3586 : Int64) -> Bool? raise {
@@ -24696,7 +24696,7 @@ pub fn evenrel_v1(x3585 : Size) -> ((Int64) -> Bool? raise) raise {
 
 ///|
 /// `geRel`
-pub fn gerel_v1(
+fn gerel_v1(
   x3587 : Size,
 ) -> ((Int64) -> ((Int64) -> Bool? raise) raise) raise {
   match x3587 {
@@ -24723,7 +24723,7 @@ pub fn gerel_v1(
 
 ///|
 /// `gtRel`
-pub fn gtrel_v1(
+fn gtrel_v1(
   x3590 : Size,
 ) -> ((Int64) -> ((Int64) -> Bool? raise) raise) raise {
   match x3590 {
@@ -24750,14 +24750,14 @@ pub fn gtrel_v1(
 
 ///|
 /// `isZeroRel`
-pub fn[TA] iszerorel_v1(_ : TA, x3594 : Int64) -> Bool? raise {
+fn[TA] iszerorel_v1(_ : TA, x3594 : Int64) -> Bool? raise {
   let x = x3594
   Some(x == 0L)
 }
 
 ///|
 /// `leRel`
-pub fn lerel_v1(
+fn lerel_v1(
   x3595 : Size,
 ) -> ((Int64) -> ((Int64) -> Bool? raise) raise) raise {
   match x3595 {
@@ -24784,7 +24784,7 @@ pub fn lerel_v1(
 
 ///|
 /// `ltRel`
-pub fn ltrel_v1(
+fn ltrel_v1(
   x3598 : Size,
 ) -> ((Int64) -> ((Int64) -> Bool? raise) raise) raise {
   match x3598 {
@@ -24811,7 +24811,7 @@ pub fn ltrel_v1(
 
 ///|
 /// `oddRel`
-pub fn oddrel_v1(x3601 : Size) -> ((Int64) -> Bool? raise) raise {
+fn oddrel_v1(x3601 : Size) -> ((Int64) -> Bool? raise) raise {
   match x3601 {
     { size: n } =>
       fn(x3602 : Int64) -> Bool? raise {
@@ -25110,7 +25110,7 @@ let overflowfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("overflowFixed")
 
 ///|
 /// `overflowFixed`
-pub fn overflowfixed() -> Fixed {
+fn overflowfixed() -> Fixed {
   overflowfixed_c.get()
 }
 
@@ -25125,7 +25125,7 @@ let cardname_c : @lib.Cell[Name] = @lib.Cell::new("cardName")
 
 ///|
 /// `cardName`
-pub fn cardname() -> Name {
+fn cardname() -> Name {
   cardname_c.get()
 }
 
@@ -25140,7 +25140,7 @@ let complementname_c : @lib.Cell[Name] = @lib.Cell::new("complementName")
 
 ///|
 /// `complementName`
-pub fn complementname() -> Name {
+fn complementname() -> Name {
   complementname_c.get()
 }
 
@@ -25155,7 +25155,7 @@ let differencename_c : @lib.Cell[Name] = @lib.Cell::new("differenceName")
 
 ///|
 /// `differenceName`
-pub fn differencename() -> Name {
+fn differencename() -> Name {
   differencename_c.get()
 }
 
@@ -25170,7 +25170,7 @@ let emptyname_c : @lib.Cell[Name] = @lib.Cell::new("emptyName")
 
 ///|
 /// `emptyName`
-pub fn emptyname() -> Name {
+fn emptyname() -> Name {
   emptyname_c.get()
 }
 
@@ -25185,7 +25185,7 @@ let membername_c : @lib.Cell[Name] = @lib.Cell::new("memberName")
 
 ///|
 /// `memberName`
-pub fn membername() -> Name {
+fn membername() -> Name {
   membername_c.get()
 }
 
@@ -25200,7 +25200,7 @@ let insertname_c : @lib.Cell[Name] = @lib.Cell::new("insertName")
 
 ///|
 /// `insertName`
-pub fn insertname() -> Name {
+fn insertname() -> Name {
   insertname_c.get()
 }
 
@@ -25215,7 +25215,7 @@ let intersectname_c : @lib.Cell[Name] = @lib.Cell::new("intersectName")
 
 ///|
 /// `intersectName`
-pub fn intersectname() -> Name {
+fn intersectname() -> Name {
   intersectname_c.get()
 }
 
@@ -25230,7 +25230,7 @@ let singletonname_c : @lib.Cell[Name] = @lib.Cell::new("singletonName")
 
 ///|
 /// `singletonName`
-pub fn singletonname() -> Name {
+fn singletonname() -> Name {
   singletonname_c.get()
 }
 
@@ -25245,7 +25245,7 @@ let subsetname_c : @lib.Cell[Name] = @lib.Cell::new("subsetName")
 
 ///|
 /// `subsetName`
-pub fn subsetname() -> Name {
+fn subsetname() -> Name {
   subsetname_c.get()
 }
 
@@ -25262,7 +25262,7 @@ let symmetricdifferencename_c : @lib.Cell[Name] = @lib.Cell::new(
 
 ///|
 /// `symmetricDifferenceName`
-pub fn symmetricdifferencename() -> Name {
+fn symmetricdifferencename() -> Name {
   symmetricdifferencename_c.get()
 }
 
@@ -25277,7 +25277,7 @@ let unionname_c : @lib.Cell[Name] = @lib.Cell::new("unionName")
 
 ///|
 /// `unionName`
-pub fn unionname() -> Name {
+fn unionname() -> Name {
   unionname_c.get()
 }
 
@@ -25292,13 +25292,13 @@ let universename_c : @lib.Cell[Name] = @lib.Cell::new("universeName")
 
 ///|
 /// `universeName`
-pub fn universename() -> Name {
+fn universename() -> Name {
   universename_c.get()
 }
 
 ///|
 /// `eltN`
-pub fn eltn(x3697 : Size) -> Int64 raise {
+fn eltn(x3697 : Size) -> Int64 raise {
   match x3697 {
     { size: n } => {
       fn f(x3698 : Int64, x3699 : Int64) -> Int64 raise {
@@ -25318,21 +25318,21 @@ pub fn eltn(x3697 : Size) -> Int64 raise {
 
 ///|
 /// `posN`
-pub fn posn(x3701 : Int64) -> Int64 raise {
+fn posn(x3701 : Int64) -> Int64 raise {
   let i = x3701
   shiftleft(1L, fromint(i))
 }
 
 ///|
 /// `univN`
-pub fn univn(x3702 : Size) -> Int64 raise {
+fn univn(x3702 : Size) -> Int64 raise {
   let sz = x3702
   minus(posn(eltn(sz)), 1L)
 }
 
 ///|
 /// `setN`
-pub fn setn(x3703 : Size, x3704 : Int64) -> Int64 raise {
+fn setn(x3703 : Size, x3704 : Int64) -> Int64 raise {
   let sz = x3703
   let x = x3704
   let t3705 = univn(sz)
@@ -25341,7 +25341,7 @@ pub fn setn(x3703 : Size, x3704 : Int64) -> Int64 raise {
 
 ///|
 /// `cardFn`
-pub fn cardfn(x3706 : Size, x3707 : Int64) -> Int64? raise {
+fn cardfn(x3706 : Size, x3707 : Int64) -> Int64? raise {
   let sz = x3706
   let x = x3707
   fn f(x3708 : Int64, x3709 : Int64) -> Int64 raise {
@@ -25359,7 +25359,7 @@ pub fn cardfn(x3706 : Size, x3707 : Int64) -> Int64? raise {
 
 ///|
 /// `complementFn`
-pub fn complementfn(x3710 : Size, x3711 : Int64) -> Int64? raise {
+fn complementfn(x3710 : Size, x3711 : Int64) -> Int64? raise {
   let sz = x3710
   let x = x3711
   let t3712 = setn(sz, x)
@@ -25368,7 +25368,7 @@ pub fn complementfn(x3710 : Size, x3711 : Int64) -> Int64? raise {
 
 ///|
 /// `differenceFn`
-pub fn differencefn(x3713 : Size, x3714 : Int64, x3715 : Int64) -> Int64? raise {
+fn differencefn(x3713 : Size, x3714 : Int64, x3715 : Int64) -> Int64? raise {
   let sz = x3713
   let x = x3714
   let y = x3715
@@ -25379,13 +25379,13 @@ pub fn differencefn(x3713 : Size, x3714 : Int64, x3715 : Int64) -> Int64? raise 
 
 ///|
 /// `emptyFn`
-pub fn[TA] emptyfn(_ : TA) -> Int64? raise {
+fn[TA] emptyfn(_ : TA) -> Int64? raise {
   Some(0L)
 }
 
 ///|
 /// `insertFn`
-pub fn insertfn(x3717 : Size, x3718 : Int64, x3719 : Int64) -> Int64? raise {
+fn insertfn(x3717 : Size, x3718 : Int64, x3719 : Int64) -> Int64? raise {
   let sz = x3717
   let x = x3718
   let y = x3719
@@ -25396,7 +25396,7 @@ pub fn insertfn(x3717 : Size, x3718 : Int64, x3719 : Int64) -> Int64? raise {
 
 ///|
 /// `intersectFn`
-pub fn intersectfn(x3720 : Size, x3721 : Int64, x3722 : Int64) -> Int64? raise {
+fn intersectfn(x3720 : Size, x3721 : Int64, x3722 : Int64) -> Int64? raise {
   let sz = x3720
   let x = x3721
   let y = x3722
@@ -25406,7 +25406,7 @@ pub fn intersectfn(x3720 : Size, x3721 : Int64, x3722 : Int64) -> Int64? raise {
 
 ///|
 /// `singletonFn`
-pub fn singletonfn(x3724 : Size, x3725 : Int64) -> Int64? raise {
+fn singletonfn(x3724 : Size, x3725 : Int64) -> Int64? raise {
   let sz = x3724
   let x = x3725
   let x_1 = @lib.mod_int64(x, eltn(sz))
@@ -25415,7 +25415,7 @@ pub fn singletonfn(x3724 : Size, x3725 : Int64) -> Int64? raise {
 
 ///|
 /// `symmetricDifferenceFn`
-pub fn symmetricdifferencefn(
+fn symmetricdifferencefn(
   x3726 : Size,
   x3727 : Int64,
   x3728 : Int64,
@@ -25430,7 +25430,7 @@ pub fn symmetricdifferencefn(
 
 ///|
 /// `unionFn`
-pub fn unionfn(x3729 : Size, x3730 : Int64, x3731 : Int64) -> Int64? raise {
+fn unionfn(x3729 : Size, x3730 : Int64, x3731 : Int64) -> Int64? raise {
   let sz = x3729
   let x = x3730
   let y = x3731
@@ -25440,14 +25440,14 @@ pub fn unionfn(x3729 : Size, x3730 : Int64, x3731 : Int64) -> Int64? raise {
 
 ///|
 /// `universeFn`
-pub fn universefn(x3733 : Size) -> Int64? raise {
+fn universefn(x3733 : Size) -> Int64? raise {
   let sz = x3733
   Some(toint(univn(sz)))
 }
 
 ///|
 /// `memberRel`
-pub fn memberrel(x3734 : Size, x3735 : Int64, x3736 : Int64) -> Bool? raise {
+fn memberrel(x3734 : Size, x3735 : Int64, x3736 : Int64) -> Bool? raise {
   let sz = x3734
   let x = x3735
   let y = x3736
@@ -25458,7 +25458,7 @@ pub fn memberrel(x3734 : Size, x3735 : Int64, x3736 : Int64) -> Bool? raise {
 
 ///|
 /// `subsetRel`
-pub fn subsetrel(x3737 : Size, x3738 : Int64, x3739 : Int64) -> Bool? raise {
+fn subsetrel(x3737 : Size, x3738 : Int64, x3739 : Int64) -> Bool? raise {
   let sz = x3737
   let x = x3738
   let y = x3739
@@ -25712,7 +25712,7 @@ let setfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("setFixed")
 
 ///|
 /// `setFixed`
-pub fn setfixed() -> Fixed {
+fn setfixed() -> Fixed {
   setfixed_c.get()
 }
 
@@ -25727,7 +25727,7 @@ let appendname_c : @lib.Cell[Name] = @lib.Cell::new("appendName")
 
 ///|
 /// `appendName`
-pub fn appendname() -> Name {
+fn appendname() -> Name {
   appendname_c.get()
 }
 
@@ -25742,7 +25742,7 @@ let consname_c : @lib.Cell[Name] = @lib.Cell::new("consName")
 
 ///|
 /// `consName`
-pub fn consname() -> Name {
+fn consname() -> Name {
   consname_c.get()
 }
 
@@ -25757,7 +25757,7 @@ let lengthname_c : @lib.Cell[Name] = @lib.Cell::new("lengthName")
 
 ///|
 /// `lengthName`
-pub fn lengthname() -> Name {
+fn lengthname() -> Name {
   lengthname_c.get()
 }
 
@@ -25772,7 +25772,7 @@ let nilname_c : @lib.Cell[Name] = @lib.Cell::new("nilName")
 
 ///|
 /// `nilName`
-pub fn nilname() -> Name {
+fn nilname() -> Name {
   nilname_c.get()
 }
 
@@ -25787,7 +25787,7 @@ let nullname_c : @lib.Cell[Name] = @lib.Cell::new("nullName")
 
 ///|
 /// `nullName`
-pub fn nullname() -> Name {
+fn nullname() -> Name {
   nullname_c.get()
 }
 
@@ -25802,7 +25802,7 @@ let tailname_c : @lib.Cell[Name] = @lib.Cell::new("tailName")
 
 ///|
 /// `tailName`
-pub fn tailname() -> Name {
+fn tailname() -> Name {
   tailname_c.get()
 }
 
@@ -25850,7 +25850,7 @@ let basefix_c : @lib.Cell[Fixed] = @lib.Cell::new("baseFix")
 
 ///|
 /// `baseFix`
-pub fn basefix() -> Fixed {
+fn basefix() -> Fixed {
   basefix_c.get()
 }
 
@@ -25890,7 +25890,7 @@ let fixmap_c : @lib.Cell[FixedMap] = @lib.Cell::new("fixMap")
 
 ///|
 /// `fixMap`
-pub fn fixmap() -> FixedMap {
+fn fixmap() -> FixedMap {
   fixmap_c.get()
 }
 
@@ -25905,7 +25905,7 @@ let listfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("listFixed")
 
 ///|
 /// `listFixed`
-pub fn listfixed() -> Fixed {
+fn listfixed() -> Fixed {
   listfixed_c.get()
 }
 
@@ -25956,13 +25956,13 @@ let emptyvaluation_c : @lib.Cell[Valuation] = @lib.Cell::new("emptyValuation")
 
 ///|
 /// `emptyValuation`
-pub fn emptyvaluation() -> Valuation {
+fn emptyvaluation() -> Valuation {
   emptyvaluation_c.get()
 }
 
 ///|
 /// `insertValuation`
-pub fn insertvaluation(
+fn insertvaluation(
   x3827 : Valuation,
 ) -> (((Name, Element)) -> Valuation raise) raise {
   match x3827 {
@@ -25976,7 +25976,7 @@ pub fn insertvaluation(
 
 ///|
 /// `peekValuation`
-pub fn peekvaluation(x3829 : Valuation) -> ((Name) -> Element? raise) raise {
+fn peekvaluation(x3829 : Valuation) -> ((Name) -> Element? raise) raise {
   match x3829 {
     Valuation::Valuation(m) =>
       fn(x3830 : String) -> Int64? raise {
@@ -25988,7 +25988,7 @@ pub fn peekvaluation(x3829 : Valuation) -> ((Name) -> Element? raise) raise {
 
 ///|
 /// `constantValuation`
-pub fn constantvaluation(
+fn constantvaluation(
   x3831 : Int64,
 ) -> ((@oset.T[Name]) -> Valuation raise) raise {
   let i = x3831
@@ -26014,13 +26014,13 @@ let zerovaluation_c : @lib.Cell[(@oset.T[Name]) -> Valuation raise] = @lib.Cell:
 
 ///|
 /// `zeroValuation`
-pub fn zerovaluation(x : @oset.T[Name]) -> Valuation raise {
+fn zerovaluation(x : @oset.T[Name]) -> Valuation raise {
   zerovaluation_c.get()(x)
 }
 
 ///|
 /// `getValuation`
-pub fn getvaluation(x3834 : Valuation, x3835 : String) -> Element raise {
+fn getvaluation(x3834 : Valuation, x3835 : String) -> Element raise {
   let v_p = x3834
   let v = x3835
   match peekvaluation(v_p)(v) {
@@ -26031,7 +26031,7 @@ pub fn getvaluation(x3834 : Valuation, x3835 : String) -> Element raise {
 
 ///|
 /// `randomValuation`
-pub fn randomvaluation(
+fn randomvaluation(
   x3836 : Size,
 ) -> ((@oset.T[Name]) -> Valuation raise) raise {
   match x3836 {
@@ -26052,7 +26052,7 @@ pub fn randomvaluation(
 
 ///|
 /// `incrementValuation`
-pub fn incrementvaluation(
+fn incrementvaluation(
   x3840 : Size,
   x3841 : @oset.T[String],
 ) -> ((Valuation) -> Valuation? raise) raise {
@@ -26084,7 +26084,7 @@ pub fn incrementvaluation(
 
 ///|
 /// `foldValuation`
-pub fn[TA] foldvaluation(
+fn[TA] foldvaluation(
   x3848 : Size,
   x3849 : @oset.T[String],
   x3850 : ((Valuation, TA)) -> TA raise,
@@ -26117,7 +26117,7 @@ let cunknown_c : @lib.Cell[Int64] = @lib.Cell::new("cUNKNOWN")
 
 ///|
 /// `cUNKNOWN`
-pub fn cunknown() -> Int64 {
+fn cunknown() -> Int64 {
   cunknown_c.get()
 }
 
@@ -26170,7 +26170,7 @@ pub impl @lib.OHash for Table with fn ohash_visit(self, h) {
 
 ///|
 /// `newTable`
-pub fn newtable(x3855 : Int64, x3856 : Int64) -> Table raise {
+fn newtable(x3855 : Int64, x3856 : Int64) -> Table raise {
   let n = x3855
   let arity_1 = x3856
   match elementlistspace(Size::{ size: n, })(arity_1) {
@@ -26181,14 +26181,14 @@ pub fn newtable(x3855 : Int64, x3856 : Int64) -> Table raise {
 
 ///|
 /// `randomResult`
-pub fn randomresult(x3857 : Int64) -> Int64 raise {
+fn randomresult(x3857 : Int64) -> Int64 raise {
   let r = x3857
   @lib.random_int(r)
 }
 
 ///|
 /// `lookupTable`
-pub fn lookuptable(
+fn lookuptable(
   x3858 : Int64,
   x3859 : Int64,
   x3860 : Table,
@@ -26217,7 +26217,7 @@ pub fn lookuptable(
 
 ///|
 /// `updateTable`
-pub fn updatetable(
+fn updatetable(
   x3862 : Int64,
   x3863 : Table,
   x3864 : (@list.List[Int64], Int64),
@@ -26273,7 +26273,7 @@ pub impl @lib.OHash for Tables with fn ohash_visit(self, h) {
 
 ///|
 /// `newTables`
-pub fn newtables(x3865 : Int64, x3866 : Int64) -> Tables raise {
+fn newtables(x3865 : Int64, x3866 : Int64) -> Tables raise {
   let n = x3865
   let vr = x3866
   Tables::{
@@ -26285,7 +26285,7 @@ pub fn newtables(x3865 : Int64, x3866 : Int64) -> Tables raise {
 
 ///|
 /// `getTables`
-pub fn gettables(x3867 : Tables, x3868 : (String, Int64)) -> Table raise {
+fn gettables(x3867 : Tables, x3868 : (String, Int64)) -> Table raise {
   let tables = x3867
   let n_a = x3868
   match tables {
@@ -26312,7 +26312,7 @@ pub fn gettables(x3867 : Tables, x3868 : (String, Int64)) -> Table raise {
 
 ///|
 /// `lookupTables`
-pub fn lookuptables(
+fn lookuptables(
   x3869 : Tables,
   x3870 : (String, @list.List[Int64]),
 ) -> Int64 raise {
@@ -26329,7 +26329,7 @@ pub fn lookuptables(
 
 ///|
 /// `updateTables`
-pub fn updatetables(
+fn updatetables(
   x3871 : Tables,
   x3872 : ((String, @list.List[Int64]), Int64),
 ) -> Unit raise {
@@ -26363,7 +26363,7 @@ pub(all) struct Model {
 
 ///|
 /// `newModel`
-pub fn newmodel(x3873 : Parameters) -> Model raise {
+fn newmodel(x3873 : Parameters) -> Model raise {
   match x3873 {
     { sizep: vn, fixed } =>
       match fixed {
@@ -26396,7 +26396,7 @@ pub fn newmodel(x3873 : Parameters) -> Model raise {
 
 ///|
 /// `msize`
-pub fn msize(x3878 : Model) -> Int64 raise {
+fn msize(x3878 : Model) -> Int64 raise {
   match x3878 {
     { sizem: vn, .. } => vn
   }
@@ -26412,7 +26412,7 @@ pub fn psize(x3879 : Parameters) -> Int64 raise {
 
 ///|
 /// `peekFixedFunction`
-pub fn peekfixedfunction(
+fn peekfixedfunction(
   x3880 : Model,
   x3881 : (String, @list.List[Int64]),
 ) -> Element? raise {
@@ -26429,7 +26429,7 @@ pub fn peekfixedfunction(
 
 ///|
 /// `isFixedFunction`
-pub fn isfixedfunction(
+fn isfixedfunction(
   x3882 : Model,
   x3883 : (String, @list.List[Int64]),
 ) -> Bool raise {
@@ -26440,7 +26440,7 @@ pub fn isfixedfunction(
 
 ///|
 /// `peekFixedRelation`
-pub fn peekfixedrelation(
+fn peekfixedrelation(
   x3884 : Model,
   x3885 : (String, @list.List[Int64]),
 ) -> Bool? raise {
@@ -26457,7 +26457,7 @@ pub fn peekfixedrelation(
 
 ///|
 /// `isFixedRelation`
-pub fn isfixedrelation(
+fn isfixedrelation(
   x3886 : Model,
   x3887 : (String, @list.List[Int64]),
 ) -> Bool raise {
@@ -26477,7 +26477,7 @@ let defaultsize_c : @lib.Cell[Int64] = @lib.Cell::new("defaultSize")
 
 ///|
 /// `defaultSize`
-pub fn defaultsize() -> Int64 {
+fn defaultsize() -> Int64 {
   defaultsize_c.get()
 }
 
@@ -26502,7 +26502,7 @@ let defaultfixed_c : @lib.Cell[Fixed] = @lib.Cell::new("defaultFixed")
 
 ///|
 /// `defaultFixed`
-pub fn defaultfixed() -> Fixed {
+fn defaultfixed() -> Fixed {
   defaultfixed_c.get()
 }
 
@@ -26517,13 +26517,13 @@ let default_c : @lib.Cell[Parameters] = @lib.Cell::new("default")
 
 ///|
 /// `default`
-pub fn default() -> Parameters {
+fn default() -> Parameters {
   default_c.get()
 }
 
 ///|
 /// `destTerm`
-pub fn destterm(x3888 : Term) -> Term raise {
+fn destterm(x3888 : Term) -> Term raise {
   let tm = x3888
   match tm {
     Term::Var(_) => tm
@@ -26538,7 +26538,7 @@ pub fn destterm(x3888 : Term) -> Term raise {
 
 ///|
 /// `interpretFunction`
-pub fn interpretfunction(
+fn interpretfunction(
   x3889 : Model,
   x3890 : (String, @list.List[Int64]),
 ) -> Element raise {
@@ -26555,7 +26555,7 @@ pub fn interpretfunction(
 
 ///|
 /// `interpretRelation`
-pub fn interpretrelation(
+fn interpretrelation(
   x3891 : Model,
   x3892 : (String, @list.List[Int64]),
 ) -> Bool raise {
@@ -26573,7 +26573,7 @@ pub fn interpretrelation(
 
 ///|
 /// `interpretTerm`
-pub fn interpretterm(
+fn interpretterm(
   x3893 : Model,
   x3894 : Valuation,
 ) -> ((Term) -> Element raise) raise {
@@ -26591,7 +26591,7 @@ pub fn interpretterm(
 
 ///|
 /// `interpretAtom`
-pub fn interpretatom(
+fn interpretatom(
   x3897 : Model,
   x3898 : Valuation,
   x3899 : (String, @list.List[Term]),
@@ -26604,7 +26604,7 @@ pub fn interpretatom(
 
 ///|
 /// `interpretFormula`
-pub fn interpretformula(
+fn interpretformula(
   x3900 : Model,
 ) -> ((Valuation) -> ((Formula) -> Bool raise) raise) raise {
   let vm = x3900
@@ -26692,7 +26692,7 @@ fn interpret_p_l(
 
 ///|
 /// `interpretLiteral`
-pub fn interpretliteral(
+fn interpretliteral(
   x3911 : Model,
   x3912 : Valuation,
   x3913 : (Bool, (String, @list.List[Term])),
@@ -26710,7 +26710,7 @@ pub fn interpretliteral(
 
 ///|
 /// `interpretClause`
-pub fn interpretclause(
+fn interpretclause(
   x3914 : Model,
   x3915 : Valuation,
   x3916 : @oset.T[(Bool, (String, @list.List[Term]))],
@@ -26725,7 +26725,7 @@ pub fn interpretclause(
 
 ///|
 /// `check`
-pub fn[TA] check(
+fn[TA] check(
   x3918 : (Model) -> ((Valuation) -> ((TA) -> Bool raise) raise) raise,
   x3919 : Int64?,
   x3920 : Model,
@@ -26870,7 +26870,7 @@ pub fn checkclause(
 
 ///|
 /// `updateFunction`
-pub fn updatefunction(
+fn updatefunction(
   x3946 : Model,
   x3947 : ((String, @list.List[Int64]), Int64),
 ) -> Unit raise {
@@ -26886,7 +26886,7 @@ pub fn updatefunction(
 
 ///|
 /// `updateRelation`
-pub fn updaterelation(
+fn updaterelation(
   x3948 : Model,
   x3949 : ((String, @list.List[Int64]), Bool),
 ) -> Unit raise {
@@ -26961,7 +26961,7 @@ pub impl @lib.OHash for ModelTerm with fn ohash_visit(self, h) {
 
 ///|
 /// `modelTerm`
-pub fn modelterm(
+fn modelterm(
   x3950 : Model,
   x3951 : Valuation,
 ) -> ((Term) -> (ModelTerm, Element) raise) raise {
@@ -27048,7 +27048,7 @@ pub impl @lib.OHash for Perturbation with fn ohash_visit(self, h) {
 
 ///|
 /// `perturb`
-pub fn perturb(x3955 : Model, x3956 : Perturbation) -> Unit raise {
+fn perturb(x3955 : Model, x3956 : Perturbation) -> Unit raise {
   let vm = x3955
   let pert = x3956
   match pert {
@@ -27061,7 +27061,7 @@ pub fn perturb(x3955 : Model, x3956 : Perturbation) -> Unit raise {
 
 ///|
 /// `pertTerm`
-pub fn pertterm(
+fn pertterm(
   x3957 : Model,
   x3958 : @list.List[Int64],
   x3959 : ModelTerm,
@@ -27105,7 +27105,7 @@ pub fn pertterm(
 
 ///|
 /// `pertTerms`
-pub fn pertterms(
+fn pertterms(
   x3963 : Model,
   x3964 : (@list.List[Int64]) -> Bool raise,
 ) -> ((@list.List[ModelTerm]) -> ((@list.List[Element]) -> ((
@@ -27177,7 +27177,7 @@ pub fn pertterms(
 
 ///|
 /// `pertAtom`
-pub fn pertatom(
+fn pertatom(
   x3974 : Model,
   x3975 : Valuation,
   x3976 : Bool,
@@ -27207,7 +27207,7 @@ pub fn pertatom(
 
 ///|
 /// `pertLiteral`
-pub fn pertliteral(
+fn pertliteral(
   x3980 : Model,
   x3981 : Valuation,
   x3982 : ((Bool, (String, @list.List[Term])), @list.List[Perturbation]),
@@ -27220,7 +27220,7 @@ pub fn pertliteral(
 
 ///|
 /// `pertClause`
-pub fn pertclause(
+fn pertclause(
   x3983 : Model,
   x3984 : Valuation,
   x3985 : @oset.T[(Bool, (String, @list.List[Term]))],
@@ -27237,7 +27237,7 @@ pub fn pertclause(
 
 ///|
 /// `pickPerturb`
-pub fn pickperturb(
+fn pickperturb(
   x3988 : Model,
   x3989 : @list.List[Perturbation],
 ) -> Unit raise {
@@ -27297,7 +27297,7 @@ pub fn perturbliteral(
 
 ///|
 /// `perturbClause`
-pub fn perturbclause(
+fn perturbclause(
   x3999 : Model,
   x4000 : Valuation,
   x4001 : @oset.T[(Bool, (String, @list.List[Term]))],
@@ -27319,7 +27319,7 @@ let anonymousname_c : @lib.Cell[Name] = @lib.Cell::new("anonymousName")
 
 ///|
 /// `anonymousName`
-pub fn anonymousname() -> Name {
+fn anonymousname() -> Name {
   anonymousname_c.get()
 }
 
@@ -27334,7 +27334,7 @@ let anonymousvar_c : @lib.Cell[Term] = @lib.Cell::new("anonymousVar")
 
 ///|
 /// `anonymousVar`
-pub fn anonymousvar() -> Term {
+fn anonymousvar() -> Term {
   anonymousvar_c.get()
 }
 
@@ -27394,7 +27394,7 @@ pub impl @lib.OHash for Qterm with fn ohash_visit(self, h) {
 
 ///|
 /// `cmp`
-pub fn cmp(x4002 : @list.List[(Qterm, Qterm)]) -> Int64 raise {
+fn cmp(x4002 : @list.List[(Qterm, Qterm)]) -> Int64 raise {
   match x4002 {
     Empty => 0L
     More((q1, q2) as q1_q2, tail=qs) =>
@@ -27414,7 +27414,7 @@ pub fn cmp(x4002 : @list.List[(Qterm, Qterm)]) -> Int64 raise {
 
 ///|
 /// `fnCmp`
-pub fn fncmp(
+fn fncmp(
   x4003 : ((String, Int64), @list.List[Qterm]),
   x4004 : ((String, Int64), @list.List[Qterm]),
   x4005 : @list.List[(Qterm, Qterm)],
@@ -27432,7 +27432,7 @@ pub fn fncmp(
 
 ///|
 /// `compareQterm`
-pub fn compareqterm(x4006 : Qterm, x4007 : Qterm) -> Int64 raise {
+fn compareqterm(x4006 : Qterm, x4007 : Qterm) -> Int64 raise {
   let q1 = x4006
   let q2 = x4007
   cmp(@list.List([(q1, q2)]))
@@ -27440,7 +27440,7 @@ pub fn compareqterm(x4006 : Qterm, x4007 : Qterm) -> Int64 raise {
 
 ///|
 /// `compareFnQterm`
-pub fn comparefnqterm(
+fn comparefnqterm(
   x4008 : ((String, Int64), @list.List[Qterm]),
   x4009 : ((String, Int64), @list.List[Qterm]),
 ) -> Int64 raise {
@@ -27451,7 +27451,7 @@ pub fn comparefnqterm(
 
 ///|
 /// `equalQterm`
-pub fn equalqterm(x4010 : Qterm, x4011 : Qterm) -> Bool raise {
+fn equalqterm(x4010 : Qterm, x4011 : Qterm) -> Bool raise {
   let q1 = x4010
   let q2 = x4011
   compareqterm(q1, q2) == 0L
@@ -27470,7 +27470,7 @@ pub fn equalfnqterm(
 
 ///|
 /// `termToQterm`
-pub fn termtoqterm(x4014 : Term) -> Qterm raise {
+fn termtoqterm(x4014 : Term) -> Qterm raise {
   match x4014 {
     Term::Var(_) => Qterm::Var
     Term::Fn((f, l)) => {
@@ -27482,7 +27482,7 @@ pub fn termtoqterm(x4014 : Term) -> Qterm raise {
 
 ///|
 /// `qm`
-pub fn qm(x4016 : @list.List[(Qterm, Qterm)]) -> Bool raise {
+fn qm(x4016 : @list.List[(Qterm, Qterm)]) -> Bool raise {
   match x4016 {
     Empty => true
     More((Qterm::Var, _), tail=rest) => qm(rest)
@@ -27502,7 +27502,7 @@ pub fn matchqtermqterm(x4017 : Qterm, x4018 : Qterm) -> Bool raise {
 
 ///|
 /// `qm`
-pub fn qm_v1(x4019 : @list.List[(Qterm, Term)]) -> Bool raise {
+fn qm_v1(x4019 : @list.List[(Qterm, Term)]) -> Bool raise {
   match x4019 {
     Empty => true
     More((Qterm::Var, _), tail=rest) => qm_v1(rest)
@@ -27516,7 +27516,7 @@ pub fn qm_v1(x4019 : @list.List[(Qterm, Term)]) -> Bool raise {
 
 ///|
 /// `matchQtermTerm`
-pub fn matchqtermterm(x4020 : Qterm, x4021 : Term) -> Bool raise {
+fn matchqtermterm(x4020 : Qterm, x4021 : Term) -> Bool raise {
   let qtm = x4020
   let tm = x4021
   qm_v1(@list.List([(qtm, tm)]))
@@ -27524,7 +27524,7 @@ pub fn matchqtermterm(x4020 : Qterm, x4021 : Term) -> Bool raise {
 
 ///|
 /// `qn`
-pub fn qn(
+fn qn(
   x4022 : @omap.T[String, Qterm],
   x4023 : @list.List[(Term, Qterm)],
 ) -> @omap.T[Name, Qterm]? raise {
@@ -27553,7 +27553,7 @@ pub fn qn(
 
 ///|
 /// `matchTermQterm`
-pub fn matchtermqterm(
+fn matchtermqterm(
   x4024 : @omap.T[String, Qterm],
   x4025 : Term,
   x4026 : Qterm,
@@ -27566,7 +27566,7 @@ pub fn matchtermqterm(
 
 ///|
 /// `qv`
-pub fn qv(x4027 : Qterm, x4028 : Qterm) -> Qterm raise {
+fn qv(x4027 : Qterm, x4028 : Qterm) -> Qterm raise {
   let s = x4027
   let t = x4028
   match (s, t) {
@@ -27581,7 +27581,7 @@ pub fn qv(x4027 : Qterm, x4028 : Qterm) -> Qterm raise {
 
 ///|
 /// `qu`
-pub fn qu(
+fn qu(
   x4029 : @omap.T[String, Qterm],
   x4030 : @list.List[(Qterm, Term)],
 ) -> @omap.T[Name, Qterm] raise {
@@ -27607,7 +27607,7 @@ pub fn qu(
 
 ///|
 /// `unifyQtermQterm`
-pub fn unifyqtermqterm(x4031 : Qterm, x4032 : Qterm) -> Qterm? raise {
+fn unifyqtermqterm(x4031 : Qterm, x4032 : Qterm) -> Qterm? raise {
   let qtm = x4031
   let qtm_p = x4032
   total((x4033 : Qterm) => qv(qtm, x4033), qtm_p)
@@ -27615,7 +27615,7 @@ pub fn unifyqtermqterm(x4031 : Qterm, x4032 : Qterm) -> Qterm? raise {
 
 ///|
 /// `unifyQtermTerm`
-pub fn unifyqtermterm(
+fn unifyqtermterm(
   x4034 : @omap.T[String, Qterm],
   x4035 : Qterm,
   x4036 : Term,
@@ -27799,14 +27799,14 @@ pub impl[TA : @lib.OHash] @lib.OHash for TermNet[TA] with fn ohash_visit(
 
 ///|
 /// `newNet`
-pub fn[TA] newnet(x4039 : Parameters1) -> TermNet[TA] raise {
+fn[TA] newnet(x4039 : Parameters1) -> TermNet[TA] raise {
   let parm = x4039
   TermNet::Net(parm, 0L, None)
 }
 
 ///|
 /// `computeSize`
-pub fn[TA] computesize(x4040 : Net[TA]) -> Int64 raise {
+fn[TA] computesize(x4040 : Net[TA]) -> Int64 raise {
   match x4040 {
     Net::Result(l) => Int::to_int64(@lib.length(l))
     Net::Single(_, n) => computesize(n)
@@ -27827,7 +27827,7 @@ pub fn[TA] computesize(x4040 : Net[TA]) -> Int64 raise {
 
 ///|
 /// `netSize`
-pub fn[TA] netsize(x4042 : Net[TA]?) -> (Int64, Net[TA])? raise {
+fn[TA] netsize(x4042 : Net[TA]?) -> (Int64, Net[TA])? raise {
   match x4042 {
     None => None
     Some(n) => Some((computesize(n), n))
@@ -27836,7 +27836,7 @@ pub fn[TA] netsize(x4042 : Net[TA]?) -> (Int64, Net[TA])? raise {
 
 ///|
 /// `size`
-pub fn[TA] size_v19(x4043 : TermNet[TA]) -> Int64 raise {
+fn[TA] size_v19(x4043 : TermNet[TA]) -> Int64 raise {
   match x4043 {
     TermNet::Net(_, _, None) => 0L
     TermNet::Net(_, _, Some((i, _))) => i
@@ -27845,14 +27845,14 @@ pub fn[TA] size_v19(x4043 : TermNet[TA]) -> Int64 raise {
 
 ///|
 /// `null`
-pub fn[TA] null_v20(x4044 : TermNet[TA]) -> Bool raise {
+fn[TA] null_v20(x4044 : TermNet[TA]) -> Bool raise {
   let net = x4044
   size_v19(net) == 0L
 }
 
 ///|
 /// `singles`
-pub fn[TA] singles(x4045 : @list.List[Qterm], x4046 : Net[TA]) -> Net[TA] raise {
+fn[TA] singles(x4045 : @list.List[Qterm], x4046 : Net[TA]) -> Net[TA] raise {
   let qtms = x4045
   let a = x4046
   foldr(
@@ -27867,7 +27867,7 @@ pub fn[TA] singles(x4045 : @list.List[Qterm], x4046 : Net[TA]) -> Net[TA] raise 
 
 ///|
 /// `pre`
-pub fn[TA] pre(x4048 : (Int64, TA)?) -> (Int64, TA?) raise {
+fn[TA] pre(x4048 : (Int64, TA)?) -> (Int64, TA?) raise {
   match x4048 {
     None => (0L, None)
     Some((i, n)) => (i, Some(n))
@@ -27876,7 +27876,7 @@ pub fn[TA] pre(x4048 : (Int64, TA)?) -> (Int64, TA?) raise {
 
 ///|
 /// `add`
-pub fn[TA] add_v27(
+fn[TA] add_v27(
   x4049 : Net[TA],
   x4050 : @list.List[Qterm],
   x4051 : Net[TA],
@@ -27911,7 +27911,7 @@ pub fn[TA] add_v27(
 
 ///|
 /// `oadd`
-pub fn[TA] oadd(
+fn[TA] oadd(
   x4052 : Net[TA],
   x4053 : @list.List[Qterm],
   x4054 : Net[TA]?,
@@ -27926,7 +27926,7 @@ pub fn[TA] oadd(
 
 ///|
 /// `ins`
-pub fn[TA] ins(
+fn[TA] ins(
   x4055 : TA,
   x4056 : Qterm,
   x4057 : (Int64, Net[TA]?),
@@ -27940,7 +27940,7 @@ pub fn[TA] ins(
 
 ///|
 /// `insert`
-pub fn[TA] insert_v10(
+fn[TA] insert_v10(
   x4059 : TermNet[TA],
 ) -> (((Term, TA)) -> TermNet[TA] raise) raise {
   match x4059 {
@@ -27979,7 +27979,7 @@ pub fn[TA] fromlist_v18(
 
 ///|
 /// `filter`
-pub fn[TA] filter_v27(
+fn[TA] filter_v27(
   x4066 : (TA) -> Bool raise,
 ) -> ((TermNet[TA]) -> TermNet[TA] raise) raise {
   let pred = x4066
@@ -28043,7 +28043,7 @@ pub fn[TA] tostring_v9(x4072 : TermNet[TA]) -> String raise {
 
 ///|
 /// `norm`
-pub fn norm(
+fn norm(
   x4073 : (@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm]),
 ) -> (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]) raise {
   match x4073 {
@@ -28057,7 +28057,7 @@ pub fn norm(
 
 ///|
 /// `addQterm`
-pub fn addqterm(
+fn addqterm(
   x4074 : Qterm,
   x4075 : (@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm]),
 ) -> (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]) raise {
@@ -28072,7 +28072,7 @@ pub fn addqterm(
 
 ///|
 /// `addFn`
-pub fn addfn_v2(
+fn addfn_v2(
   x4076 : (String, Int64),
   x4077 : (@list.List[Int64], @list.List[(String, Int64)], @list.List[Qterm]),
 ) -> (@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm]) raise {
@@ -28083,7 +28083,7 @@ pub fn addfn_v2(
 
 ///|
 /// `stackEmpty`
-pub fn[TA, TB, TC] stackempty() -> (
+fn[TA, TB, TC] stackempty() -> (
   @list.List[TA],
   @list.List[TB],
   @list.List[TC],
@@ -28122,7 +28122,7 @@ let stackaddqterm_c : @lib.Cell[
 
 ///|
 /// `stackAddQterm`
-pub fn stackaddqterm(
+fn stackaddqterm(
   x : Qterm,
 ) -> (((@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm])) -> (
   @list.List[Int64],
@@ -28163,7 +28163,7 @@ let stackaddfn_c : @lib.Cell[
 
 ///|
 /// `stackAddFn`
-pub fn stackaddfn(
+fn stackaddfn(
   x : (Name, Int64),
 ) -> (((@list.List[Int64], @list.List[(Name, Int64)], @list.List[Qterm])) -> (
   @list.List[Int64],
@@ -28175,7 +28175,7 @@ pub fn stackaddfn(
 
 ///|
 /// `stackValue`
-pub fn[TA, TB, TC] stackvalue(
+fn[TA, TB, TC] stackvalue(
   x4082 : (@list.List[TB], @list.List[TC], @list.List[TA]),
 ) -> TA raise {
   match x4082 {
@@ -28186,7 +28186,7 @@ pub fn[TA, TB, TC] stackvalue(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v17(
+fn[TA, TB] fold_v17(
   x4083 : ((Qterm, Net[TB], TA)) -> TA raise,
   x4084 : TA,
   x4085 : @list.List[
@@ -28275,7 +28275,7 @@ fn[TC] getfns_l(
 
 ///|
 /// `foldTerms`
-pub fn[TA, TB] foldterms(
+fn[TA, TB] foldterms(
   x4092 : ((Qterm, Net[TB], TA)) -> TA raise,
   x4093 : TA,
   x4094 : Net[TB],
@@ -28288,7 +28288,7 @@ pub fn[TA, TB] foldterms(
 
 ///|
 /// `foldEqualTerms`
-pub fn[TA, TB] foldequalterms(
+fn[TA, TB] foldequalterms(
   x4095 : Qterm,
   x4096 : ((Qterm, Net[TB], TA)) -> TA raise,
   x4097 : TA,
@@ -28326,7 +28326,7 @@ pub fn[TA, TB] foldequalterms(
 
 ///|
 /// `fold`
-pub fn[TA, TB] fold_v18(
+fn[TA, TB] fold_v18(
   x4101 : ((Qterm, Net[TB], TA)) -> TA raise,
   x4102 : TA,
   x4103 : @list.List[
@@ -28446,7 +28446,7 @@ fn[TC] harvest_l(
 
 ///|
 /// `foldUnifiableTerms`
-pub fn[TA, TB] foldunifiableterms(
+fn[TA, TB] foldunifiableterms(
   x4108 : Qterm,
   x4109 : ((Qterm, Net[TB], TA)) -> TA raise,
   x4110 : TA,
@@ -28461,7 +28461,7 @@ pub fn[TA, TB] foldunifiableterms(
 
 ///|
 /// `idwise`
-pub fn[TA, TB] idwise(x4112 : (Int64, TA), x4113 : (Int64, TB)) -> Int64 raise {
+fn[TA, TB] idwise(x4112 : (Int64, TA), x4113 : (Int64, TB)) -> Int64 raise {
   let (m, _) = x4112
   let (n, _) = x4113
   intcompare(m, n)
@@ -28469,7 +28469,7 @@ pub fn[TA, TB] idwise(x4112 : (Int64, TA), x4113 : (Int64, TB)) -> Int64 raise {
 
 ///|
 /// `fifoize`
-pub fn[TA] fifoize(
+fn[TA] fifoize(
   x4114 : Parameters1,
 ) -> ((@list.List[(Int64, TA)]) -> @list.List[(Int64, TA)] raise) raise {
   match x4114 {
@@ -28492,7 +28492,7 @@ pub fn[TA] fifoize(
 
 ///|
 /// `finally`
-pub fn[TA] finally_(
+fn[TA] finally_(
   x4118 : Parameters1,
   x4119 : @list.List[(Int64, TA)],
 ) -> @list.List[TA] raise {
@@ -28503,7 +28503,7 @@ pub fn[TA] finally_(
 
 ///|
 /// `mat`
-pub fn[TA] mat(
+fn[TA] mat(
   x4121 : @list.List[TA],
   x4122 : @list.List[(Net[TA], @list.List[Term])],
 ) -> @list.List[TA] raise {
@@ -28541,7 +28541,7 @@ pub fn[TA] mat(
 
 ///|
 /// `matchNet`
-pub fn[TA] matchnet(x4123 : TermNet[TA], x4124 : Term) -> @list.List[TA] raise {
+fn[TA] matchnet(x4123 : TermNet[TA], x4124 : Term) -> @list.List[TA] raise {
   let x = x4123
   let y = x4124
   match (x, y) {
@@ -28556,7 +28556,7 @@ pub fn[TA] matchnet(x4123 : TermNet[TA], x4124 : Term) -> @list.List[TA] raise {
 
 ///|
 /// `unseenInc`
-pub fn[TA, TB, TC] unseeninc(
+fn[TA, TB, TC] unseeninc(
   x4125 : @omap.T[String, TA],
   x4126 : String,
   x4127 : TC,
@@ -28571,7 +28571,7 @@ pub fn[TA, TB, TC] unseeninc(
 
 ///|
 /// `seenInc`
-pub fn[TA, TB, TC, TD] seeninc(
+fn[TA, TB, TC, TD] seeninc(
   x4129 : TA,
   x4130 : TC,
   x4131 : (TD, TB, @list.List[(TA, TB, TC)]),
@@ -28584,7 +28584,7 @@ pub fn[TA, TB, TC, TD] seeninc(
 
 ///|
 /// `mat`
-pub fn[TA] mat_v1(
+fn[TA] mat_v1(
   x4132 : @list.List[TA],
   x4133 : @list.List[(@omap.T[String, Qterm], Net[TA], @list.List[Term])],
 ) -> @list.List[TA] raise {
@@ -28653,7 +28653,7 @@ pub fn[TA] mat_v1(
 
 ///|
 /// `matched`
-pub fn[TA] matched(x4136 : TermNet[TA], x4137 : Term) -> @list.List[TA] raise {
+fn[TA] matched(x4136 : TermNet[TA], x4137 : Term) -> @list.List[TA] raise {
   let x = x4136
   let tm = x4137
   match x {
@@ -28674,7 +28674,7 @@ pub fn[TA] matched(x4136 : TermNet[TA], x4137 : Term) -> @list.List[TA] raise {
 
 ///|
 /// `inc`
-pub fn[TA, TB, TC] inc(
+fn[TA, TB, TC] inc(
   x4138 : @omap.T[String, TA],
   x4139 : String,
   x4140 : TC,
@@ -28689,7 +28689,7 @@ pub fn[TA, TB, TC] inc(
 
 ///|
 /// `mat`
-pub fn[TA] mat_v2(
+fn[TA] mat_v2(
   x4142 : @list.List[TA],
   x4143 : @list.List[(@omap.T[String, Qterm], Net[TA], @list.List[Term])],
 ) -> @list.List[TA] raise {
@@ -28763,7 +28763,7 @@ pub fn[TA] mat_v2(
 
 ///|
 /// `unify`
-pub fn[TA] unify_v3(x4146 : TermNet[TA], x4147 : Term) -> @list.List[TA] raise {
+fn[TA] unify_v3(x4146 : TermNet[TA], x4147 : Term) -> @list.List[TA] raise {
   let x = x4146
   let tm = x4147
   match x {
@@ -28784,7 +28784,7 @@ pub fn[TA] unify_v3(x4146 : TermNet[TA], x4147 : Term) -> @list.List[TA] raise {
 
 ///|
 /// `atomToTerm`
-pub fn atomtoterm(x4148 : (String, @list.List[Term])) -> Term raise {
+fn atomtoterm(x4148 : (String, @list.List[Term])) -> Term raise {
   let atom_1 = x4148
   Term::Fn(atom_1)
 }
@@ -28808,21 +28808,21 @@ pub type AtomNet[TA] = TermNet[TA]
 
 ///|
 /// `newNet`
-pub fn[TA] newnet_v1(x : Parameters1) -> TermNet[TA] raise {
+fn[TA] newnet_v1(x : Parameters1) -> TermNet[TA] raise {
   let f : (Parameters1) -> TermNet[TA] raise = newnet
   f(x)
 }
 
 ///|
 /// `size`
-pub fn[TA] size_v20(x : TermNet[TA]) -> Int64 raise {
+fn[TA] size_v20(x : TermNet[TA]) -> Int64 raise {
   let f : (TermNet[TA]) -> Int64 raise = size_v19
   f(x)
 }
 
 ///|
 /// `insert`
-pub fn[TA] insert_v11(
+fn[TA] insert_v11(
   x4150 : TermNet[TA],
   x4151 : ((String, @list.List[Term]), TA),
 ) -> TermNet[TA] raise {
@@ -28854,7 +28854,7 @@ pub fn[TA] fromlist_v19(
 
 ///|
 /// `filter`
-pub fn[TA] filter_v28(
+fn[TA] filter_v28(
   x : (TA) -> Bool raise,
 ) -> ((TermNet[TA]) -> TermNet[TA] raise) raise {
   let f : ((TA) -> Bool raise) -> ((TermNet[TA]) -> TermNet[TA] raise) raise = filter_v27
@@ -28870,7 +28870,7 @@ pub fn[TA] tostring_v10(x4156 : TermNet[TA]) -> String raise {
 
 ///|
 /// `matchNet`
-pub fn[TA] matchnet_v1(
+fn[TA] matchnet_v1(
   x4157 : TermNet[TA],
   x4158 : (String, @list.List[Term]),
 ) -> @list.List[TA] raise {
@@ -28881,7 +28881,7 @@ pub fn[TA] matchnet_v1(
 
 ///|
 /// `matched`
-pub fn[TA] matched_v1(
+fn[TA] matched_v1(
   x4159 : TermNet[TA],
   x4160 : (String, @list.List[Term]),
 ) -> @list.List[TA] raise {
@@ -28892,7 +28892,7 @@ pub fn[TA] matched_v1(
 
 ///|
 /// `unify`
-pub fn[TA] unify_v4(
+fn[TA] unify_v4(
   x4161 : TermNet[TA],
   x4162 : (String, @list.List[Term]),
 ) -> @list.List[TA] raise {
@@ -28949,7 +28949,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for LiteralNet[TA] with fn ohash_visit(
 
 ///|
 /// `newNet`
-pub fn[TA] newnet_v2(x4163 : Parameters1) -> LiteralNet[TA] raise {
+fn[TA] newnet_v2(x4163 : Parameters1) -> LiteralNet[TA] raise {
   let parm = x4163
   let t4164 = newnet_v1(parm)
   LiteralNet::{ positive: newnet_v1(parm), negative: t4164, }
@@ -28957,7 +28957,7 @@ pub fn[TA] newnet_v2(x4163 : Parameters1) -> LiteralNet[TA] raise {
 
 ///|
 /// `pos`
-pub fn[TA] pos(x4165 : LiteralNet[TA]) -> Int64 raise {
+fn[TA] pos(x4165 : LiteralNet[TA]) -> Int64 raise {
   match x4165 {
     { positive: positive_1, .. } => size_v20(positive_1)
   }
@@ -28965,7 +28965,7 @@ pub fn[TA] pos(x4165 : LiteralNet[TA]) -> Int64 raise {
 
 ///|
 /// `neg`
-pub fn[TA] neg(x4166 : LiteralNet[TA]) -> Int64 raise {
+fn[TA] neg(x4166 : LiteralNet[TA]) -> Int64 raise {
   match x4166 {
     { negative: negative_1, .. } => size_v20(negative_1)
   }
@@ -28973,7 +28973,7 @@ pub fn[TA] neg(x4166 : LiteralNet[TA]) -> Int64 raise {
 
 ///|
 /// `size`
-pub fn[TA] size_v21(x4167 : LiteralNet[TA]) -> Int64 raise {
+fn[TA] size_v21(x4167 : LiteralNet[TA]) -> Int64 raise {
   let net = x4167
   let t4168 = neg(net)
   (pos(net) + t4168)
@@ -28981,7 +28981,7 @@ pub fn[TA] size_v21(x4167 : LiteralNet[TA]) -> Int64 raise {
 
 ///|
 /// `insert`
-pub fn[TA] insert_v12(
+fn[TA] insert_v12(
   x4169 : LiteralNet[TA],
 ) -> ((((Bool, (Name, @list.List[Term])), TA)) -> LiteralNet[TA] raise) raise {
   match x4169 {
@@ -29027,7 +29027,7 @@ pub fn[TA] fromlist_v20(
 
 ///|
 /// `filter`
-pub fn[TA] filter_v29(
+fn[TA] filter_v29(
   x4174 : (TA) -> Bool raise,
   x4175 : LiteralNet[TA],
 ) -> LiteralNet[TA] raise {
@@ -29049,7 +29049,7 @@ pub fn[TA] tostring_v11(x4177 : LiteralNet[TA]) -> String raise {
 
 ///|
 /// `matchNet`
-pub fn[TA] matchnet_v2(
+fn[TA] matchnet_v2(
   x4178 : LiteralNet[TA],
 ) -> (((Bool, (Name, @list.List[Term]))) -> @list.List[TA] raise) raise {
   match x4178 {
@@ -29081,7 +29081,7 @@ pub fn[TA] matched_v2(
 
 ///|
 /// `unify`
-pub fn[TA] unify_v5(
+fn[TA] unify_v5(
   x4182 : LiteralNet[TA],
 ) -> (((Bool, (Name, @list.List[Term]))) -> @list.List[TA] raise) raise {
   match x4182 {
@@ -29097,7 +29097,7 @@ pub fn[TA] unify_v5(
 
 ///|
 /// `findRest`
-pub fn[TA] findrest(
+fn[TA] findrest(
   x4184 : (TA) -> Bool raise,
 ) -> ((@list.List[TA]) -> (TA, @list.List[TA])? raise) raise {
   let pred = x4184
@@ -29121,7 +29121,7 @@ pub fn[TA] findrest(
 
 ///|
 /// `addSym`
-pub fn addsym(
+fn addsym(
   x4189 : (Bool, (String, @list.List[Term])),
   x4190 : @list.List[(Bool, (String, @list.List[Term]))],
 ) -> @list.List[Literal] raise {
@@ -29142,7 +29142,7 @@ pub fn addsym(
 
 ///|
 /// `clauseSym`
-pub fn clausesym(
+fn clausesym(
   x4192 : @list.List[(Bool, (String, @list.List[Term]))],
 ) -> @list.List[Literal] raise {
   let lits = x4192
@@ -29162,7 +29162,7 @@ pub fn clausesym(
 
 ///|
 /// `sortClause`
-pub fn sortclause(
+fn sortclause(
   x4194 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> @list.List[Literal] raise {
   let cl = x4194
@@ -29190,7 +29190,7 @@ pub fn sortclause(
 
 ///|
 /// `incompatible`
-pub fn incompatible(
+fn incompatible(
   x4202 : (Bool, (String, @list.List[Term])),
 ) -> ((Literal) -> Bool raise) raise {
   let lit = x4202
@@ -29225,7 +29225,7 @@ pub type IdSet = Set[(ClauseId, ClauseLength)]
 
 ///|
 /// `idCompare`
-pub fn idcompare(x4207 : (Int64, Int64), x4208 : (Int64, Int64)) -> Int64 raise {
+fn idcompare(x4207 : (Int64, Int64), x4208 : (Int64, Int64)) -> Int64 raise {
   let (id1, len1) = x4207
   let (id2, len2) = x4208
   let c = intcompare(len1, len2)
@@ -29253,13 +29253,13 @@ let idsetempty_c : @lib.Cell[IdSet] = @lib.Cell::new("idSetEmpty")
 
 ///|
 /// `idSetEmpty`
-pub fn idsetempty() -> IdSet {
+fn idsetempty() -> IdSet {
   idsetempty_c.get()
 }
 
 ///|
 /// `idSetAdd`
-pub fn idsetadd(
+fn idsetadd(
   x4211 : (Int64, Int64),
   x4212 : Set[(Int64, Int64)],
 ) -> IdSet raise {
@@ -29269,7 +29269,7 @@ pub fn idsetadd(
 
 ///|
 /// `idSetAddMax`
-pub fn idsetaddmax(
+fn idsetaddmax(
   x4213 : Int64,
   x4214 : ((Int64, Int64), Set[(Int64, Int64)]),
 ) -> IdSet raise {
@@ -29284,7 +29284,7 @@ pub fn idsetaddmax(
 
 ///|
 /// `idSetIntersect`
-pub fn idsetintersect(
+fn idsetintersect(
   x4215 : Set[(Int64, Int64)],
   x4216 : Set[(Int64, Int64)],
 ) -> IdSet raise {
@@ -29397,7 +29397,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for Subsume[TA] with fn ohash_visit(
 
 ///|
 /// `newSubsume`
-pub fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] raise {
+fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] raise {
   let _ = x4217
   let t4218 = newnet_v2(Parameters1::{ fifo: false, })
   let t4219 = newnet_v2(Parameters1::{ fifo: false, })
@@ -29416,7 +29416,7 @@ pub fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] raise {
 
 ///|
 /// `size`
-pub fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 raise {
+fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 raise {
   match x4221 {
     { empty: empty_1, unitn, nonunit: { clauses, .. } } => {
       let t4223 = size_v2(clauses)
@@ -29428,7 +29428,7 @@ pub fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 raise {
 
 ///|
 /// `insert`
-pub fn[TA] insert_v13(
+fn[TA] insert_v13(
   x4224 : Subsume[TA],
 ) -> (((Clause, TA)) -> Subsume[TA] raise) raise {
   match x4224 {
@@ -29476,7 +29476,7 @@ pub fn[TA] insert_v13(
 
 ///|
 /// `filter`
-pub fn[TA] filter_v30(
+fn[TA] filter_v30(
   x4226 : (TA) -> Bool raise,
   x4227 : Subsume[TA],
 ) -> Subsume[TA] raise {
@@ -29603,7 +29603,7 @@ pub fn[TA] tostring_v12(x4239 : Subsume[TA]) -> String raise {
 
 ///|
 /// `matchLit`
-pub fn matchlit(
+fn matchlit(
   x4240 : (Bool, (String, @list.List[Term])),
   x4241 : ((Bool, (String, @list.List[Term])), @list.List[Subst]),
 ) -> @list.List[Subst] raise {
@@ -29623,7 +29623,7 @@ pub fn matchlit(
 
 ///|
 /// `genClauseSubsumes`
-pub fn[TA, TB] genclausesubsumes(
+fn[TA, TB] genclausesubsumes(
   x4243 : ((TA, Subst, TB)) -> Bool raise,
   x4244 : TA,
   x4245 : @list.List[(Bool, (String, @list.List[Term]))],
@@ -29708,7 +29708,7 @@ pub fn[TA, TB] genclausesubsumes(
 
 ///|
 /// `emptySubsumes`
-pub fn[TA] emptysubsumes(
+fn[TA] emptysubsumes(
   x4256 : (TA) -> Bool raise,
   x4257 : @list.List[TA],
 ) -> TA? raise {
@@ -29719,7 +29719,7 @@ pub fn[TA] emptysubsumes(
 
 ///|
 /// `unitSubsumes`
-pub fn[TA, TB] unitsubsumes(
+fn[TA, TB] unitsubsumes(
   x4258 : ((TA, Subst, TB)) -> Bool raise,
   x4259 : LiteralNet[((Bool, (String, @list.List[Term])), TA, TB)],
 ) -> ((@list.List[(Polarity, (Name, @list.List[Term]))]) -> (TA, Subst, TB)? raise) raise {
@@ -29764,7 +29764,7 @@ pub fn[TA, TB] unitsubsumes(
 
 ///|
 /// `nonunitSubsumes`
-pub fn[TA] nonunitsubsumes(
+fn[TA] nonunitsubsumes(
   x4265 : ((@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA)) -> Bool raise,
   x4266 : NonunitT[TA],
   x4267 : Int64?,
@@ -29839,7 +29839,7 @@ fn[TA, TB] subcl_p_l(
 
 ///|
 /// `genSubsumes`
-pub fn[TA] gensubsumes(
+fn[TA] gensubsumes(
   x4276 : ((@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA)) -> Bool raise,
   x4277 : Subsume[TA],
 ) -> ((ClauseLength?) -> ((@oset.T[Literal]) -> (Clause, Subst, TA)? raise) raise) raise {
@@ -29883,7 +29883,7 @@ pub fn[TA] gensubsumes(
 
 ///|
 /// `subsumes`
-pub fn[TA] subsumes(
+fn[TA] subsumes(
   x4280 : ((@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA)) -> Bool raise,
   x4281 : Subsume[TA],
   x4282 : @oset.T[(Bool, (String, @list.List[Term]))],
@@ -29896,7 +29896,7 @@ pub fn[TA] subsumes(
 
 ///|
 /// `strictlySubsumes`
-pub fn[TA] strictlysubsumes(
+fn[TA] strictlysubsumes(
   x4283 : ((@oset.T[(Bool, (String, @list.List[Term]))], Subst, TA)) -> Bool raise,
   x4284 : Subsume[TA],
   x4285 : @oset.T[(Bool, (String, @list.List[Term]))],
@@ -29931,7 +29931,7 @@ pub fn[TA] issubsumed(
 
 ///|
 /// `isStrictlySubsumed`
-pub fn[TA] isstrictlysubsumed(
+fn[TA] isstrictlysubsumed(
   x4290 : Subsume[TA],
   x4291 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Bool raise {
@@ -29952,7 +29952,7 @@ pub fn[TA] isstrictlysubsumed(
 
 ///|
 /// `clauseSubsumes`
-pub fn clausesubsumes(
+fn clausesubsumes(
   x4293 : @oset.T[(Bool, (String, @list.List[Term]))],
   x4294 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Subst? raise {
@@ -29995,14 +29995,14 @@ pub fn clausestrictlysubsumes(
 
 ///|
 /// `notEqualTerm`
-pub fn notequalterm(x4299 : Term, x4300 : Term) -> Bool raise {
+fn notequalterm(x4299 : Term, x4300 : Term) -> Bool raise {
   let (x, y) = (x4299, x4300)
   !equal_v14(x, y)
 }
 
 ///|
 /// `firstNotEqualTerm`
-pub fn[TA] firstnotequalterm(
+fn[TA] firstnotequalterm(
   x4301 : (Term) -> ((Term) -> TA raise) raise,
   x4302 : @list.List[(Term, Term)],
 ) -> TA raise {
@@ -30038,13 +30038,13 @@ let uniformweight_c : @lib.Cell[(FunctionT) -> Int64 raise] = @lib.Cell::new(
 
 ///|
 /// `uniformWeight`
-pub fn uniformweight(x : FunctionT) -> Int64 raise {
+fn uniformweight(x : FunctionT) -> Int64 raise {
   uniformweight_c.get()(x)
 }
 
 ///|
 /// `arityPrecedence`
-pub fn arityprecedence(
+fn arityprecedence(
   x4305 : (String, Int64),
   x4306 : (String, Int64),
 ) -> Int64 raise {
@@ -30078,7 +30078,7 @@ let default_v1_c : @lib.Cell[Kbo] = @lib.Cell::new("default")
 
 ///|
 /// `default`
-pub fn default_v1() -> Kbo {
+fn default_v1() -> Kbo {
   default_v1_c.get()
 }
 
@@ -30136,7 +30136,7 @@ let weightempty_c : @lib.Cell[Map4[Int64]] = @lib.Cell::new("weightEmpty")
 
 ///|
 /// `weightEmpty`
-pub fn weightempty() -> Map4[Int64] {
+fn weightempty() -> Map4[Int64] {
   weightempty_c.get()
 }
 
@@ -30157,7 +30157,7 @@ pub fn weightzero() -> Weight {
 
 ///|
 /// `weightIsZero`
-pub fn weightiszero(x4309 : Weight) -> Bool raise {
+fn weightiszero(x4309 : Weight) -> Bool raise {
   match x4309 {
     Weight::Weight(m, c) => c == 0L && null_v7(m)
   }
@@ -30165,7 +30165,7 @@ pub fn weightiszero(x4309 : Weight) -> Bool raise {
 
 ///|
 /// `weightNeg`
-pub fn weightneg(x4310 : Weight) -> Weight raise {
+fn weightneg(x4310 : Weight) -> Weight raise {
   match x4310 {
     Weight::Weight(m, c) => {
       let t4312 = (-(c))
@@ -30182,7 +30182,7 @@ pub fn weightneg(x4310 : Weight) -> Weight raise {
 
 ///|
 /// `add`
-pub fn[TA, TB] add_v28(
+fn[TA, TB] add_v28(
   x4313 : (TA, Int64),
   x4314 : (TB, Int64),
 ) -> Int64? raise {
@@ -30197,7 +30197,7 @@ pub fn[TA, TB] add_v28(
 
 ///|
 /// `weightAdd`
-pub fn weightadd(x4315 : Weight) -> ((Weight) -> Weight raise) raise {
+fn weightadd(x4315 : Weight) -> ((Weight) -> Weight raise) raise {
   match x4315 {
     Weight::Weight(m1, c1) =>
       fn(x4316 : Weight) -> Weight raise {
@@ -30222,7 +30222,7 @@ pub fn weightadd(x4315 : Weight) -> ((Weight) -> Weight raise) raise {
 
 ///|
 /// `weightSubtract`
-pub fn weightsubtract(x4319 : Weight, x4320 : Weight) -> Weight raise {
+fn weightsubtract(x4319 : Weight, x4320 : Weight) -> Weight raise {
   let w1 = x4319
   let w2 = x4320
   let t4321 = weightneg(w2)
@@ -30231,7 +30231,7 @@ pub fn weightsubtract(x4319 : Weight, x4320 : Weight) -> Weight raise {
 
 ///|
 /// `weightTerm`
-pub fn weightterm(
+fn weightterm(
   x4322 : ((String, Int64)) -> Int64 raise,
 ) -> ((Term) -> Weight raise) raise {
   let weight = x4322
@@ -30265,7 +30265,7 @@ pub fn weightterm(
 
 ///|
 /// `weightLowerBound`
-pub fn weightlowerbound(x4329 : Weight) -> Int64? raise {
+fn weightlowerbound(x4329 : Weight) -> Int64? raise {
   match x4329 {
     Weight::Weight(m, c) =>
       if exists_v9(fn(x4330 : (String, Int64)) -> Bool raise {
@@ -30281,7 +30281,7 @@ pub fn weightlowerbound(x4329 : Weight) -> Int64? raise {
 
 ///|
 /// `compare`
-pub fn compare_v44(
+fn compare_v44(
   x4331 : Kbo,
 ) -> ((Term) -> ((Term) -> Int64? raise) raise) raise {
   match x4331 {
@@ -30532,7 +30532,7 @@ pub impl @lib.OHash for Orient with fn ohash_visit(self, h) {
 
 ///|
 /// `toStringOrient`
-pub fn tostringorient(x4357 : Orient) -> String raise {
+fn tostringorient(x4357 : Orient) -> String raise {
   let ort = x4357
   match ort {
     Orient::Left_to_right => "-->"
@@ -30580,7 +30580,7 @@ pub(all) enum Rewrite {
 
 ///|
 /// `updateWaiting`
-pub fn updatewaiting(x4359 : Rewrite, x4360 : @oset.T[Int64]) -> Rewrite raise {
+fn updatewaiting(x4359 : Rewrite, x4360 : @oset.T[Int64]) -> Rewrite raise {
   let rw = x4359
   let waiting = x4360
   match rw {
@@ -30599,7 +30599,7 @@ pub fn updatewaiting(x4359 : Rewrite, x4360 : @oset.T[Int64]) -> Rewrite raise {
 
 ///|
 /// `deleteWaiting`
-pub fn deletewaiting(x4361 : Rewrite) -> ((Elt) -> Rewrite raise) raise {
+fn deletewaiting(x4361 : Rewrite) -> ((Elt) -> Rewrite raise) raise {
   match x4361 {
     Rewrite::Rewrite({ waiting, .. }) as rw =>
       fn(x4362 : Int64) -> Rewrite raise {
@@ -30611,7 +30611,7 @@ pub fn deletewaiting(x4361 : Rewrite) -> ((Elt) -> Rewrite raise) raise {
 
 ///|
 /// `newRewrite`
-pub fn newrewrite(
+fn newrewrite(
   x4363 : (Term) -> ((Term) -> Int64? raise) raise,
 ) -> Rewrite raise {
   let order = x4363
@@ -30628,7 +30628,7 @@ pub fn newrewrite(
 
 ///|
 /// `peek`
-pub fn peek_v11(
+fn peek_v11(
   x4366 : Rewrite,
 ) -> ((Key) -> (Equation1, Orient?)? raise) raise {
   match x4366 {
@@ -30668,7 +30668,7 @@ pub fn equations(x4369 : Rewrite) -> @list.List[Equation1] raise {
 
 ///|
 /// `termReducible`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] termreducible(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] termreducible(
   x4371 : (Term) -> ((Term) -> Int64? raise) raise,
   x4372 : @omap.T[TA, (((Term, Term), Thm), Orient?)],
   x4373 : TA,
@@ -30744,7 +30744,7 @@ fn[TA] subtermred_l(
 
 ///|
 /// `literalReducible`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] literalreducible(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] literalreducible(
   x4384 : (Term) -> ((Term) -> Int64? raise) raise,
   x4385 : @omap.T[TA, (((Term, Term), Thm), Orient?)],
   x4386 : TA,
@@ -30760,7 +30760,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] literalreducible(
 
 ///|
 /// `literalsReducible`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] literalsreducible(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] literalsreducible(
   x4389 : (Term) -> ((Term) -> Int64? raise) raise,
   x4390 : @omap.T[TA, (((Term, Term), Thm), Orient?)],
   x4391 : TA,
@@ -30792,7 +30792,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] thmreducible(
 
 ///|
 /// `orderToOrient`
-pub fn ordertoorient(x4398 : Int64?) -> Orient? raise {
+fn ordertoorient(x4398 : Int64?) -> Orient? raise {
   match x4398 {
     Some(0L) => raise Failure("Rewrite.orient: reflexive")
     Some(c) if c > 0L => Some(Orient::Left_to_right)
@@ -30803,7 +30803,7 @@ pub fn ordertoorient(x4398 : Int64?) -> Orient? raise {
 
 ///|
 /// `ins`
-pub fn[TA, TB] ins_v1(
+fn[TA, TB] ins_v1(
   x4399 : TermNet[(TA, TB)],
   x4400 : Term,
   x4401 : TA,
@@ -30818,7 +30818,7 @@ pub fn[TA, TB] ins_v1(
 
 ///|
 /// `addRedexes`
-pub fn[TA, TB] addredexes(
+fn[TA, TB] addredexes(
   x4403 : TA,
   x4404 : (((Term, Term), TB), Orient?),
   x4405 : TermNet[(TA, Orient)],
@@ -30843,7 +30843,7 @@ pub fn[TA, TB] addredexes(
 
 ///|
 /// `add`
-pub fn add_v29(x4406 : Rewrite) -> (((Key, Equation1)) -> Rewrite raise) raise {
+fn add_v29(x4406 : Rewrite) -> (((Key, Equation1)) -> Rewrite raise) raise {
   match x4406 {
     Rewrite::Rewrite({ known, .. }) as rw =>
       fn(x4407 : (Int64, ((Term, Term), Thm))) -> Rewrite raise {
@@ -30877,7 +30877,7 @@ pub fn add_v29(x4406 : Rewrite) -> (((Key, Equation1)) -> Rewrite raise) raise {
 
 ///|
 /// `uncurriedAdd`
-pub fn uncurriedadd_v1(
+fn uncurriedadd_v1(
   x4408 : (Int64, ((Term, Term), Thm)),
   x4409 : Rewrite,
 ) -> Rewrite raise {
@@ -30904,7 +30904,7 @@ pub fn addlist_v1(
 
 ///|
 /// `reorder`
-pub fn[TA, TB] reorder(x4414 : (Int64, TA), x4415 : (Int64, TB)) -> Int64 raise {
+fn[TA, TB] reorder(x4414 : (Int64, TA), x4415 : (Int64, TB)) -> Int64 raise {
   let (i, _) = x4414
   let (j, _) = x4415
   intcompare(j, i)
@@ -30912,7 +30912,7 @@ pub fn[TA, TB] reorder(x4414 : (Int64, TA), x4415 : (Int64, TB)) -> Int64 raise 
 
 ///|
 /// `matchingRedexes`
-pub fn[TA] matchingredexes(
+fn[TA] matchingredexes(
   x4416 : TermNet[(Int64, TA)],
   x4417 : Term,
 ) -> @list.List[(Int64, TA)] raise {
@@ -30928,7 +30928,7 @@ pub fn[TA] matchingredexes(
 
 ///|
 /// `wellOriented`
-pub fn welloriented(x4420 : Orient?, x4421 : Orient) -> Bool raise {
+fn welloriented(x4420 : Orient?, x4421 : Orient) -> Bool raise {
   let x = x4420
   let y = x4421
   match (x, y) {
@@ -30941,7 +30941,7 @@ pub fn welloriented(x4420 : Orient?, x4421 : Orient) -> Bool raise {
 
 ///|
 /// `redexResidue`
-pub fn redexresidue(
+fn redexresidue(
   x4422 : Orient,
   x4423 : ((Term, Term), Thm),
 ) -> (Term, Term) raise {
@@ -30955,7 +30955,7 @@ pub fn redexresidue(
 
 ///|
 /// `orientedEquation`
-pub fn orientedequation(
+fn orientedequation(
   x4424 : Orient,
   x4425 : ((Term, Term), Thm),
 ) -> ((Term, Term), Thm) raise {
@@ -30969,7 +30969,7 @@ pub fn orientedequation(
 
 ///|
 /// `rewrIdConv'`
-pub fn rewridconv_p(
+fn rewridconv_p(
   x4426 : (Term) -> ((Term) -> Int64? raise) raise,
   x4427 : @omap.T[Int64, (((Term, Term), Thm), Orient?)],
   x4428 : TermNet[(Int64, Orient)],
@@ -31012,7 +31012,7 @@ pub fn rewridconv_p(
 
 ///|
 /// `rewriteIdConv'`
-pub fn rewriteidconv_p(
+fn rewriteidconv_p(
   x4434 : (Term) -> ((Term) -> Int64? raise) raise,
   x4435 : @omap.T[Int64, (((Term, Term), Thm), Orient?)],
   x4436 : TermNet[(Int64, Orient)],
@@ -31033,7 +31033,7 @@ pub fn rewriteidconv_p(
 
 ///|
 /// `mkNeqConv`
-pub fn mkneqconv(
+fn mkneqconv(
   x4440 : (Term) -> ((Term) -> Int64? raise) raise,
   x4441 : (Bool, (String, @list.List[Term])),
 ) -> ((Term) -> (Term, Thm) raise) raise {
@@ -31085,13 +31085,13 @@ let neqconvsempty_c : @lib.Cell[NeqConvs] = @lib.Cell::new("neqConvsEmpty")
 
 ///|
 /// `neqConvsEmpty`
-pub fn neqconvsempty() -> NeqConvs {
+fn neqconvsempty() -> NeqConvs {
   neqconvsempty_c.get()
 }
 
 ///|
 /// `neqConvsNull`
-pub fn neqconvsnull(x4445 : NeqConvs) -> Bool raise {
+fn neqconvsnull(x4445 : NeqConvs) -> Bool raise {
   match x4445 {
     NeqConvs::Neq_convs(m) => null_v16(m)
   }
@@ -31099,7 +31099,7 @@ pub fn neqconvsnull(x4445 : NeqConvs) -> Bool raise {
 
 ///|
 /// `neqConvsAdd`
-pub fn neqconvsadd(
+fn neqconvsadd(
   x4446 : (Term) -> ((Term) -> Int64? raise) raise,
   x4447 : NeqConvs,
 ) -> ((Literal) -> NeqConvs? raise) raise {
@@ -31124,7 +31124,7 @@ pub fn neqconvsadd(
 
 ///|
 /// `mkNeqConvs`
-pub fn mkneqconvs(
+fn mkneqconvs(
   x4450 : (Term) -> ((Term) -> Int64? raise) raise,
 ) -> ((@oset.T[Literal]) -> (NeqConvs, @oset.T[Literal]) raise) raise {
   let order = x4450
@@ -31150,7 +31150,7 @@ pub fn mkneqconvs(
 
 ///|
 /// `neqConvsDelete`
-pub fn neqconvsdelete(
+fn neqconvsdelete(
   x4453 : NeqConvs,
 ) -> (((Bool, (Name, @list.List[Term]))) -> NeqConvs raise) raise {
   match x4453 {
@@ -31164,7 +31164,7 @@ pub fn neqconvsdelete(
 
 ///|
 /// `neqConvsToConv`
-pub fn neqconvstoconv(x4455 : NeqConvs) -> ((Term) -> (Term, Thm) raise) raise {
+fn neqconvstoconv(x4455 : NeqConvs) -> ((Term) -> (Term, Thm) raise) raise {
   match x4455 {
     NeqConvs::Neq_convs(m) => {
       let t4458 = foldr_v15(fn(
@@ -31184,7 +31184,7 @@ pub fn neqconvstoconv(x4455 : NeqConvs) -> ((Term) -> (Term, Thm) raise) raise {
 
 ///|
 /// `neqConvsFoldl`
-pub fn[TA] neqconvsfoldl(
+fn[TA] neqconvsfoldl(
   x4460 : (((Bool, (String, @list.List[Term])), TA)) -> TA raise,
   x4461 : TA,
   x4462 : NeqConvs,
@@ -31212,7 +31212,7 @@ pub fn[TA] neqconvsfoldl(
 
 ///|
 /// `neqConvsRewrIdLiterule`
-pub fn neqconvsrewridliterule(
+fn neqconvsrewridliterule(
   x4464 : (Term) -> ((Term) -> Int64? raise) raise,
   x4465 : @omap.T[Int64, (((Term, Term), Thm), Orient?)],
   x4466 : TermNet[(Int64, Orient)],
@@ -31243,7 +31243,7 @@ pub fn neqconvsrewridliterule(
 
 ///|
 /// `rewriteIdEqn'`
-pub fn rewriteideqn_p(
+fn rewriteideqn_p(
   x4473 : (Term) -> ((Term) -> Int64? raise) raise,
   x4474 : @omap.T[Int64, (((Term, Term), Thm), Orient?)],
   x4475 : TermNet[(Int64, Orient)],
@@ -31282,7 +31282,7 @@ pub fn rewriteideqn_p(
 
 ///|
 /// `rewriteIdLiteralsRule'`
-pub fn rewriteidliteralsrule_p(
+fn rewriteidliteralsrule_p(
   x4480 : (Term) -> ((Term) -> Int64? raise) raise,
   x4481 : @omap.T[Int64, (((Term, Term), Thm), Orient?)],
   x4482 : TermNet[(Int64, Orient)],
@@ -31370,7 +31370,7 @@ pub fn rewriteidliteralsrule_p(
 
 ///|
 /// `rewriteIdRule'`
-pub fn rewriteidrule_p(
+fn rewriteidrule_p(
   x4492 : (Term) -> ((Term) -> Int64? raise) raise,
   x4493 : @omap.T[Int64, (((Term, Term), Thm), Orient?)],
   x4494 : TermNet[(Int64, Orient)],
@@ -31387,7 +31387,7 @@ pub fn rewriteidrule_p(
 
 ///|
 /// `rewrIdConv`
-pub fn rewridconv(
+fn rewridconv(
   x4497 : Rewrite,
 ) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((Term) -> (
   Term,
@@ -31423,7 +31423,7 @@ pub fn rewrconv_v1(
 
 ///|
 /// `rewriteIdConv`
-pub fn rewriteidconv(
+fn rewriteidconv(
   x4507 : Rewrite,
 ) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((Term) -> (
   Term,
@@ -31453,7 +31453,7 @@ pub fn rewriteconv(
 
 ///|
 /// `rewriteIdLiteralsRule`
-pub fn rewriteidliteralsrule(
+fn rewriteidliteralsrule(
   x4514 : Rewrite,
 ) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((
   @oset.T[Literal],
@@ -31500,7 +31500,7 @@ pub fn rewriteliteralsrule(
 
 ///|
 /// `rewriteIdRule`
-pub fn rewriteidrule(
+fn rewriteidrule(
   x4526 : Rewrite,
 ) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Key) -> ((Thm) -> Thm raise) raise) raise) raise {
   match x4526 {
@@ -31522,7 +31522,7 @@ pub fn rewriteidrule(
 
 ///|
 /// `rewriteRule`
-pub fn rewriterule(
+fn rewriterule(
   x4533 : Rewrite,
   x4534 : (Term) -> ((Term) -> Int64? raise) raise,
 ) -> ((Thm) -> Thm raise) raise {
@@ -31533,7 +31533,7 @@ pub fn rewriterule(
 
 ///|
 /// `addSubterms`
-pub fn[TA] addsubterms(
+fn[TA] addsubterms(
   x4536 : TA,
   x4537 : ((Term, Term), Thm),
   x4538 : TermNet[(TA, Bool, @list.List[Int64])],
@@ -31577,7 +31577,7 @@ fn[TA, TB, TC] addsubterm_l(
 
 ///|
 /// `sameRedexes`
-pub fn sameredexes(
+fn sameredexes(
   x4543 : Orient?,
   x4544 : (Term, Term),
   x4545 : (Term, Term),
@@ -31594,7 +31594,7 @@ pub fn sameredexes(
 
 ///|
 /// `redexResidues`
-pub fn[TA] redexresidues(
+fn[TA] redexresidues(
   x4546 : Orient?,
   x4547 : (TA, TA),
 ) -> @list.List[(TA, TA, Bool)] raise {
@@ -31609,7 +31609,7 @@ pub fn[TA] redexresidues(
 
 ///|
 /// `findReducibles`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] findreducibles(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] findreducibles(
   x4548 : (Term) -> ((Term) -> Int64? raise) raise,
   x4549 : @omap.T[TA, (((Term, Term), TB), TC)],
   x4550 : TermNet[(TA, Bool, @list.List[Int64])],
@@ -31690,7 +31690,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] findreducibles(
 
 ///|
 /// `reduce1`
-pub fn reduce1(
+fn reduce1(
   x4566 : Bool,
   x4567 : Int64,
   x4568 : (((Term, Term), Thm), Orient?),
@@ -31779,7 +31779,7 @@ pub fn reduce1(
 
 ///|
 /// `pick`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] pick_v9(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] pick_v9(
   x4571 : @omap.T[TA, (TB, TC?)],
   x4572 : @oset.T[TA],
 ) -> (TA, (TB, TC?))? raise {
@@ -31811,7 +31811,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB, TC] pick_v9(
 
 ///|
 /// `cleanRedexes`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] cleanredexes(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] cleanredexes(
   x4575 : @omap.T[TA, (((Term, Term), TB), Orient?)],
   x4576 : TermNet[(TA, Orient)],
   x4577 : @oset.T[TA],
@@ -31851,7 +31851,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash, TC] filt_l_1(
 
 ///|
 /// `cleanSubterms`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] cleansubterms(
+fn[TA : Eq + @lib.OCompare + @lib.OHash, TB] cleansubterms(
   x4582 : @omap.T[TA, (((Term, Term), Thm), TB)],
   x4583 : TermNet[(TA, Bool, @list.List[Int64])],
   x4584 : @oset.T[TA],
@@ -31900,7 +31900,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash, TC, TD] filt_l_2(
 
 ///|
 /// `rebuild`
-pub fn rebuild(
+fn rebuild(
   x4590 : @oset.T[Int64],
   x4591 : @oset.T[Int64],
   x4592 : Rewrite,
@@ -31927,7 +31927,7 @@ pub fn rebuild(
 
 ///|
 /// `reduceAcc`
-pub fn reduceacc(
+fn reduceacc(
   x4593 : @oset.T[Int64],
   x4594 : @oset.T[Int64],
   x4595 : @oset.T[Int64],
@@ -31970,7 +31970,7 @@ pub fn reduceacc(
 
 ///|
 /// `isReduced`
-pub fn isreduced(x4601 : Rewrite) -> Bool raise {
+fn isreduced(x4601 : Rewrite) -> Bool raise {
   match x4601 {
     Rewrite::Rewrite({ waiting, .. }) => null_v5(waiting)
   }
@@ -31978,7 +31978,7 @@ pub fn isreduced(x4601 : Rewrite) -> Bool raise {
 
 ///|
 /// `reduce'`
-pub fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Key]) raise {
+fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Key]) raise {
   let rw = x4602
   if isreduced(rw) {
     (rw, @list.List([]))
@@ -31996,7 +31996,7 @@ pub fn reduce(x4603 : Rewrite) -> Rewrite raise {
 
 ///|
 /// `addEqn`
-pub fn addeqn(
+fn addeqn(
   x4604 : (Int64, ((Term, Term), Thm)),
   x4605 : Rewrite,
 ) -> Rewrite raise {
@@ -32006,7 +32006,7 @@ pub fn addeqn(
 
 ///|
 /// `orderedRewrite`
-pub fn orderedrewrite(
+fn orderedrewrite(
   x4606 : (Term) -> ((Term) -> Int64? raise) raise,
   x4607 : @list.List[((Term, Term), Thm)],
 ) -> ((Thm) -> Thm raise) raise {
@@ -32025,7 +32025,7 @@ pub fn orderedrewrite(
 
 ///|
 /// `order`
-pub fn order(_ : Term, _ : Term) -> Int64? raise {
+fn order(_ : Term, _ : Term) -> Int64? raise {
   Some(1L)
 }
 
@@ -32104,13 +32104,13 @@ let empty_v26_c : @lib.Cell[Units] = @lib.Cell::new("empty")
 
 ///|
 /// `empty`
-pub fn empty_v26() -> Units {
+fn empty_v26() -> Units {
   empty_v26_c.get()
 }
 
 ///|
 /// `size`
-pub fn size_v24(x4616 : Units) -> Int64 raise {
+fn size_v24(x4616 : Units) -> Int64 raise {
   match x4616 {
     Units::Units(net) => size_v21(net)
   }
@@ -32125,7 +32125,7 @@ pub fn tostring_v13(x4617 : Units) -> String raise {
 
 ///|
 /// `add`
-pub fn add_v30(x4618 : Units) -> (((Literal, Thm)) -> Units raise) raise {
+fn add_v30(x4618 : Units) -> (((Literal, Thm)) -> Units raise) raise {
   match x4618 {
     Units::Units(net) =>
       fn(x4619 : ((Bool, (String, @list.List[Term])), Thm)) -> Units raise {
@@ -32206,7 +32206,7 @@ pub fn addlist_v2(
 
 ///|
 /// `matchUnits`
-pub fn matchunits(
+fn matchunits(
   x4630 : Units,
 ) -> (((Polarity, (Name, @list.List[Term]))) -> ((Literal, Thm), Subst)? raise) raise {
   match x4630 {
@@ -32240,7 +32240,7 @@ fn[TA] check_1_l(
 
 ///|
 /// `reduce`
-pub fn reduce_v1(x4634 : Units) -> ((Thm) -> Thm raise) raise {
+fn reduce_v1(x4634 : Units) -> ((Thm) -> Thm raise) raise {
   let units = x4634
   let red1 : (
     (
@@ -32321,7 +32321,7 @@ let newid_c : @lib.Cell[(Unit) -> Int64 raise] = @lib.Cell::new("newId")
 
 ///|
 /// `newId`
-pub fn newid(x : Unit) -> Int64 raise {
+fn newid(x : Unit) -> Int64 raise {
   newid_c.get()(x)
 }
 
@@ -32420,13 +32420,13 @@ let default_v2_c : @lib.Cell[Parameters4] = @lib.Cell::new("default")
 
 ///|
 /// `default`
-pub fn default_v2() -> Parameters4 {
+fn default_v2() -> Parameters4 {
   default_v2_c.get()
 }
 
 ///|
 /// `mk`
-pub fn mk(x4645 : ClauseInfo) -> Clause1 raise {
+fn mk(x4645 : ClauseInfo) -> Clause1 raise {
   let info = x4645
   Clause1::Clause(info)
 }
@@ -32441,7 +32441,7 @@ pub fn dest_v1(x4646 : Clause1) -> ClauseInfo raise {
 
 ///|
 /// `id`
-pub fn id(x4647 : Clause1) -> ClauseId1 raise {
+fn id(x4647 : Clause1) -> ClauseId1 raise {
   match x4647 {
     Clause1::Clause({ id: i, .. }) => i
   }
@@ -32449,7 +32449,7 @@ pub fn id(x4647 : Clause1) -> ClauseId1 raise {
 
 ///|
 /// `thm`
-pub fn thm(x4648 : Clause1) -> Thm raise {
+fn thm(x4648 : Clause1) -> Thm raise {
   match x4648 {
     Clause1::Clause({ thm: th, .. }) => th
   }
@@ -32457,7 +32457,7 @@ pub fn thm(x4648 : Clause1) -> Thm raise {
 
 ///|
 /// `equalThms`
-pub fn equalthms(x4649 : Clause1, x4650 : Clause1) -> Bool raise {
+fn equalthms(x4649 : Clause1, x4650 : Clause1) -> Bool raise {
   let cl = x4649
   let cl_p = x4650
   let t4651 = thm(cl_p)
@@ -32466,7 +32466,7 @@ pub fn equalthms(x4649 : Clause1, x4650 : Clause1) -> Bool raise {
 
 ///|
 /// `newClause`
-pub fn newclause(x4652 : Parameters4, x4653 : Thm) -> Clause1 raise {
+fn newclause(x4652 : Parameters4, x4653 : Thm) -> Clause1 raise {
   let parameters = x4652
   let thm_1 = x4653
   Clause1::Clause(ClauseInfo::{ parameters, id: newid(()), thm: thm_1, })
@@ -32474,7 +32474,7 @@ pub fn newclause(x4652 : Parameters4, x4653 : Thm) -> Clause1 raise {
 
 ///|
 /// `literals`
-pub fn literals(x4654 : Clause1) -> Clause raise {
+fn literals(x4654 : Clause1) -> Clause raise {
   let cl = x4654
   clause(thm(cl))
 }
@@ -32489,7 +32489,7 @@ pub fn istautology_v1(x4655 : Clause1) -> Bool raise {
 
 ///|
 /// `isContradiction`
-pub fn iscontradiction_v1(x4656 : Clause1) -> Bool raise {
+fn iscontradiction_v1(x4656 : Clause1) -> Bool raise {
   match x4656 {
     Clause1::Clause({ thm: thm_1, .. }) => iscontradiction(thm_1)
   }
@@ -32497,7 +32497,7 @@ pub fn iscontradiction_v1(x4656 : Clause1) -> Bool raise {
 
 ///|
 /// `strictlyLess`
-pub fn strictlyless(x4657 : Kbo, x4658 : Term, x4659 : Term) -> Bool raise {
+fn strictlyless(x4657 : Kbo, x4658 : Term, x4659 : Term) -> Bool raise {
   let ordering = x4657
   let x = x4658
   let y = x4659
@@ -32509,7 +32509,7 @@ pub fn strictlyless(x4657 : Kbo, x4658 : Term, x4659 : Term) -> Bool raise {
 
 ///|
 /// `isLargerTerm`
-pub fn islargerterm(
+fn islargerterm(
   x4660 : Parameters4,
 ) -> (((Term, Term)) -> Bool raise) raise {
   match x4660 {
@@ -32523,7 +32523,7 @@ pub fn islargerterm(
 
 ///|
 /// `atomToTerms`
-pub fn atomtoterms(
+fn atomtoterms(
   x4662 : (String, @list.List[Term]),
 ) -> @list.List[Term] raise {
   let atm = x4662
@@ -32535,7 +32535,7 @@ pub fn atomtoterms(
 
 ///|
 /// `notStrictlyLess`
-pub fn notstrictlyless(
+fn notstrictlyless(
   x4663 : Kbo,
   x4664 : (@list.List[Term], @list.List[Term]),
 ) -> Bool raise {
@@ -32556,7 +32556,7 @@ pub fn notstrictlyless(
 
 ///|
 /// `isLargerLiteral`
-pub fn islargerliteral(
+fn islargerliteral(
   x4667 : Parameters4,
 ) -> ((@oset.T[(Bool, (Name, @list.List[Term]))]) -> ((
   (Bool, (Name, @list.List[Term])),
@@ -32635,7 +32635,7 @@ fn[TA] addlit_l(
 
 ///|
 /// `largestLiterals`
-pub fn largestliterals(x4679 : Clause1) -> @oset.T[Elt6] raise {
+fn largestliterals(x4679 : Clause1) -> @oset.T[Elt6] raise {
   match x4679 {
     Clause1::Clause({ parameters, thm: thm_1, .. }) => {
       let litset = clause(thm_1)
@@ -32667,7 +32667,7 @@ pub fn largestliterals(x4679 : Clause1) -> @oset.T[Elt6] raise {
 
 ///|
 /// `largestEquations`
-pub fn largestequations(
+fn largestequations(
   x4681 : Clause1,
 ) -> @list.List[(Literal, Orient, Term)] raise {
   match x4681 {
@@ -32723,7 +32723,7 @@ fn[TA, TB] addeq_l(
 
 ///|
 /// `addLit`
-pub fn addlit(
+fn addlit(
   x4687 : (Bool, (String, @list.List[Term])),
   x4688 : @list.List[
     ((Bool, (String, @list.List[Term])), @list.List[Int64], Term),
@@ -32760,7 +32760,7 @@ fn[TA, TB] addtm_l_1(
 
 ///|
 /// `largestSubterms`
-pub fn largestsubterms(
+fn largestsubterms(
   x4692 : Clause1,
 ) -> @list.List[(Literal, @list.List[Int64], Term)] raise {
   let cl = x4692
@@ -32777,7 +32777,7 @@ pub fn largestsubterms(
 
 ///|
 /// `allSubterms`
-pub fn allsubterms(
+fn allsubterms(
   x4695 : Clause1,
 ) -> @list.List[(Literal, @list.List[Int64], Term)] raise {
   let cl = x4695
@@ -32794,7 +32794,7 @@ pub fn allsubterms(
 
 ///|
 /// `subsumes`
-pub fn subsumes_v1(x4698 : Subsume[Clause1], x4699 : Clause1) -> Bool raise {
+fn subsumes_v1(x4698 : Subsume[Clause1], x4699 : Clause1) -> Bool raise {
   let _ as subs = x4698
   let cl = x4699
   isstrictlysubsumed(subs, literals(cl))
@@ -32802,7 +32802,7 @@ pub fn subsumes_v1(x4698 : Subsume[Clause1], x4699 : Clause1) -> Bool raise {
 
 ///|
 /// `freshVars`
-pub fn freshvars_v2(x4700 : Clause1) -> Clause1 raise {
+fn freshvars_v2(x4700 : Clause1) -> Clause1 raise {
   match x4700 {
     Clause1::Clause({ parameters, id: id_1, thm: thm_1 }) =>
       Clause1::Clause(ClauseInfo::{
@@ -32815,7 +32815,7 @@ pub fn freshvars_v2(x4700 : Clause1) -> Clause1 raise {
 
 ///|
 /// `simplify`
-pub fn simplify_v1(x4701 : Clause1) -> Clause1? raise {
+fn simplify_v1(x4701 : Clause1) -> Clause1? raise {
   match x4701 {
     Clause1::Clause({ parameters, id: id_1, thm: thm_1 }) =>
       match simplify(thm_1) {
@@ -32830,7 +32830,7 @@ pub fn simplify_v1(x4701 : Clause1) -> Clause1? raise {
 
 ///|
 /// `reduce`
-pub fn reduce_v2(x4702 : Units, x4703 : Clause1) -> Clause1 raise {
+fn reduce_v2(x4702 : Units, x4703 : Clause1) -> Clause1 raise {
   let units = x4702
   match x4703 {
     Clause1::Clause({ parameters, id: id_1, thm: thm_1 }) =>
@@ -32844,7 +32844,7 @@ pub fn reduce_v2(x4702 : Units, x4703 : Clause1) -> Clause1 raise {
 
 ///|
 /// `rewrite`
-pub fn rewrite_v1(x4704 : Rewrite, x4705 : Clause1) -> Clause1 raise {
+fn rewrite_v1(x4704 : Rewrite, x4705 : Clause1) -> Clause1 raise {
   let rewr = x4704
   match x4705 {
     Clause1::Clause({ parameters, id: id_1, thm: thm_1 }) => {
@@ -32880,7 +32880,7 @@ pub fn rewrite_v1(x4704 : Rewrite, x4705 : Clause1) -> Clause1 raise {
 
 ///|
 /// `factor`
-pub fn factor_v1(x4707 : Clause1) -> @list.List[Clause1] raise {
+fn factor_v1(x4707 : Clause1) -> @list.List[Clause1] raise {
   match x4707 {
     Clause1::Clause({ parameters, thm: thm_1, .. }) as cl => {
       let lits = largestliterals(cl)
@@ -32897,7 +32897,7 @@ pub fn factor_v1(x4707 : Clause1) -> @list.List[Clause1] raise {
 
 ///|
 /// `resolve`
-pub fn resolve_v1(
+fn resolve_v1(
   x4709 : (Clause1, (Bool, (String, @list.List[Term]))),
   x4710 : (Clause1, (Bool, (String, @list.List[Term]))),
 ) -> Clause1 raise {
@@ -32932,7 +32932,7 @@ pub fn resolve_v1(
 
 ///|
 /// `paramodulate`
-pub fn paramodulate(
+fn paramodulate(
   x4713 : (Clause1, (Bool, (String, @list.List[Term])), Orient, Term),
   x4714 : (Clause1, (Bool, (String, @list.List[Term])), @list.List[Int64], Term),
 ) -> Clause1 raise {
@@ -33088,7 +33088,7 @@ pub(all) enum Active {
 
 ///|
 /// `getSubsume`
-pub fn getsubsume(x4717 : Active) -> Subsume[Clause1] raise {
+fn getsubsume(x4717 : Active) -> Subsume[Clause1] raise {
   match x4717 {
     Active::Active({ subsume: s, .. }) => s
   }
@@ -33096,7 +33096,7 @@ pub fn getsubsume(x4717 : Active) -> Subsume[Clause1] raise {
 
 ///|
 /// `setRewrite`
-pub fn setrewrite(x4718 : Active, x4719 : Rewrite) -> Active raise {
+fn setrewrite(x4718 : Active, x4719 : Rewrite) -> Active raise {
   let active = x4718
   let rewrite_1 = x4719
   match active {
@@ -33138,7 +33138,7 @@ let maxsimplify_c : @lib.Cell[Simplify] = @lib.Cell::new("maxSimplify")
 
 ///|
 /// `maxSimplify`
-pub fn maxsimplify() -> Simplify {
+fn maxsimplify() -> Simplify {
   maxsimplify_c.get()
 }
 
@@ -33157,13 +33157,13 @@ let default_v3_c : @lib.Cell[Parameters5] = @lib.Cell::new("default")
 
 ///|
 /// `default`
-pub fn default_v3() -> Parameters5 {
+fn default_v3() -> Parameters5 {
   default_v3_c.get()
 }
 
 ///|
 /// `empty`
-pub fn empty_v27(x4720 : Parameters5) -> Active raise {
+fn empty_v27(x4720 : Parameters5) -> Active raise {
   let parameters = x4720
   match parameters {
     { clause: clause_1, .. } =>
@@ -33193,7 +33193,7 @@ pub fn empty_v27(x4720 : Parameters5) -> Active raise {
 
 ///|
 /// `size`
-pub fn size_v25(x4727 : Active) -> Int64 raise {
+fn size_v25(x4727 : Active) -> Int64 raise {
   match x4727 {
     Active::Active({ clauses, .. }) => size_v2(clauses)
   }
@@ -33201,7 +33201,7 @@ pub fn size_v25(x4727 : Active) -> Int64 raise {
 
 ///|
 /// `clauses`
-pub fn clauses(x4728 : Active) -> @list.List[Clause1] raise {
+fn clauses(x4728 : Active) -> @list.List[Clause1] raise {
   match x4728 {
     Active::Active({ clauses: cls, .. }) =>
       foldr_v3(fn(
@@ -33224,7 +33224,7 @@ fn[TA, TB] add_l_3(
 
 ///|
 /// `saturation`
-pub fn saturation(x4733 : Active) -> @list.List[Clause1] raise {
+fn saturation(x4733 : Active) -> @list.List[Clause1] raise {
   let active = x4733
   let remove_1 : ((Clause1, (@list.List[Clause1], Subsume[Unit]))) -> (
     @list.List[Clause1],
@@ -33255,7 +33255,7 @@ pub fn tostring_v15(x4735 : Active) -> String raise {
 
 ///|
 /// `simplify`
-pub fn simplify_v2(
+fn simplify_v2(
   x4736 : Simplify,
   x4737 : Units,
   x4738 : Rewrite,
@@ -33308,7 +33308,7 @@ pub fn simplify_v2(
 
 ///|
 /// `simplifyActive`
-pub fn simplifyactive(
+fn simplifyactive(
   x4743 : Simplify,
   x4744 : Active,
 ) -> ((Clause1) -> Clause1? raise) raise {
@@ -33322,7 +33322,7 @@ pub fn simplifyactive(
 
 ///|
 /// `addUnit`
-pub fn addunit(x4746 : Units, x4747 : Clause1) -> Units raise {
+fn addunit(x4746 : Units, x4747 : Clause1) -> Units raise {
   let units = x4746
   let cl = x4747
   let th = thm(cl)
@@ -33334,7 +33334,7 @@ pub fn addunit(x4746 : Units, x4747 : Clause1) -> Units raise {
 
 ///|
 /// `addRewrite`
-pub fn addrewrite(x4748 : Rewrite, x4749 : Clause1) -> Rewrite raise {
+fn addrewrite(x4748 : Rewrite, x4749 : Clause1) -> Rewrite raise {
   let rewrite_1 = x4748
   let cl = x4749
   let th = thm(cl)
@@ -33349,7 +33349,7 @@ pub fn addrewrite(x4748 : Rewrite, x4749 : Clause1) -> Rewrite raise {
 
 ///|
 /// `addSubsume`
-pub fn addsubsume(
+fn addsubsume(
   x4751 : Subsume[Clause1],
   x4752 : Clause1,
 ) -> Subsume[Clause1] raise {
@@ -33361,7 +33361,7 @@ pub fn addsubsume(
 
 ///|
 /// `addLiterals`
-pub fn addliterals(
+fn addliterals(
   x4754 : LiteralNet[(Clause1, (Bool, (String, @list.List[Term])))],
   x4755 : Clause1,
 ) -> LiteralNet[(Clause1, (Polarity, Atom))] raise {
@@ -33391,7 +33391,7 @@ pub fn addliterals(
 
 ///|
 /// `addEquations`
-pub fn addequations(
+fn addequations(
   x4758 : TermNet[(Clause1, (Bool, (String, @list.List[Term])), Orient, Term)],
   x4759 : Clause1,
 ) -> TermNet[(Clause1, Literal, Orient, Term)] raise {
@@ -33423,7 +33423,7 @@ fn[TA, TB] add_1_l(
 
 ///|
 /// `addSubterms`
-pub fn addsubterms_v1(
+fn addsubterms_v1(
   x4763 : TermNet[
     (Clause1, (Bool, (String, @list.List[Term])), @list.List[Int64], Term),
   ],
@@ -33461,7 +33461,7 @@ fn[TA, TB] add_1_l_1(
 
 ///|
 /// `addAllSubterms`
-pub fn addallsubterms(
+fn addallsubterms(
   x4768 : TermNet[(Clause1, Term)],
   x4769 : Clause1,
 ) -> TermNet[(Clause1, Term)] raise {
@@ -33493,7 +33493,7 @@ fn[TA, TB] add_1_l_2(
 
 ///|
 /// `addClause`
-pub fn addclause(x4773 : Active, x4774 : Clause1) -> Active raise {
+fn addclause(x4773 : Active, x4774 : Clause1) -> Active raise {
   let active = x4773
   let cl = x4774
   match active {
@@ -33533,7 +33533,7 @@ pub fn addclause(x4773 : Active, x4774 : Clause1) -> Active raise {
 
 ///|
 /// `addFactorClause`
-pub fn addfactorclause(x4775 : Active, x4776 : Clause1) -> Active raise {
+fn addfactorclause(x4775 : Active, x4776 : Clause1) -> Active raise {
   let active = x4775
   let cl = x4776
   match active {
@@ -33569,7 +33569,7 @@ pub fn addfactorclause(x4775 : Active, x4776 : Clause1) -> Active raise {
 
 ///|
 /// `deduceResolution`
-pub fn deduceresolution(
+fn deduceresolution(
   x4777 : LiteralNet[(Clause1, (Bool, (String, @list.List[Term])))],
   x4778 : Clause1,
   x4779 : ((Bool, (String, @list.List[Term])), @list.List[Clause1]),
@@ -33604,7 +33604,7 @@ pub fn deduceresolution(
 
 ///|
 /// `deduceParamodulationWith`
-pub fn deduceparamodulationwith(
+fn deduceparamodulationwith(
   x4783 : TermNet[
     (Clause1, (Bool, (String, @list.List[Term])), @list.List[Int64], Term),
   ],
@@ -33650,7 +33650,7 @@ pub fn deduceparamodulationwith(
 
 ///|
 /// `deduceParamodulationInto`
-pub fn deduceparamodulationinto(
+fn deduceparamodulationinto(
   x4788 : TermNet[(Clause1, (Bool, (String, @list.List[Term])), Orient, Term)],
   x4789 : Clause1,
   x4790 : (
@@ -33694,7 +33694,7 @@ pub fn deduceparamodulationinto(
 
 ///|
 /// `deduce`
-pub fn deduce(x4793 : Active, x4794 : Clause1) -> @list.List[Clause1] raise {
+fn deduce(x4793 : Active, x4794 : Clause1) -> @list.List[Clause1] raise {
   let active = x4793
   let cl = x4794
   match active {
@@ -33745,7 +33745,7 @@ pub fn deduce(x4793 : Active, x4794 : Clause1) -> @list.List[Clause1] raise {
 
 ///|
 /// `clause_rewritables`
-pub fn clause_rewritables(x4798 : Active) -> @oset.T[Key] raise {
+fn clause_rewritables(x4798 : Active) -> @oset.T[Key] raise {
   let active = x4798
   match active {
     Active::Active({ clauses: clauses_1, rewrite: rewrite_1, .. }) =>
@@ -33779,7 +33779,7 @@ fn[TA : Eq + @lib.OCompare + @lib.OHash] rewr_l(
 
 ///|
 /// `orderedRedexResidues`
-pub fn[TA, TB] orderedredexresidues(
+fn[TA, TB] orderedredexresidues(
   x4803 : ((TA, TA), TB),
   x4804 : Orient?,
 ) -> @list.List[(TA, TA, Bool)] raise {
@@ -33793,7 +33793,7 @@ pub fn[TA, TB] orderedredexresidues(
 
 ///|
 /// `unorderedRedexResidues`
-pub fn[TA, TB, TC] unorderedredexresidues(
+fn[TA, TB, TC] unorderedredexresidues(
   x4805 : ((TA, TA), TB),
   x4806 : TC?,
 ) -> @list.List[(TA, TA, Bool)] raise {
@@ -33806,7 +33806,7 @@ pub fn[TA, TB, TC] unorderedredexresidues(
 
 ///|
 /// `rewrite_rewritables`
-pub fn rewrite_rewritables(
+fn rewrite_rewritables(
   x4807 : Active,
   x4808 : @list.List[Int64],
 ) -> @oset.T[ClauseId1] raise {
@@ -33916,7 +33916,7 @@ pub fn rewrite_rewritables(
 
 ///|
 /// `choose_clause_rewritables`
-pub fn[TA] choose_clause_rewritables(
+fn[TA] choose_clause_rewritables(
   x4819 : Active,
   x4820 : @list.List[TA],
 ) -> Bool raise {
@@ -33928,7 +33928,7 @@ pub fn[TA] choose_clause_rewritables(
 
 ///|
 /// `rewritables`
-pub fn rewritables(
+fn rewritables(
   x4822 : Active,
   x4823 : @list.List[Int64],
 ) -> @oset.T[Key] raise {
@@ -33943,7 +33943,7 @@ pub fn rewritables(
 
 ///|
 /// `delete`
-pub fn delete_v17(x4824 : Active, x4825 : @oset.T[Int64]) -> Active raise {
+fn delete_v17(x4824 : Active, x4825 : @oset.T[Int64]) -> Active raise {
   let active = x4824
   let ids = x4825
   if null_v5(ids) {
@@ -34053,7 +34053,7 @@ fn[TB, TC, TD] cp1_4_l(
 
 ///|
 /// `extract_rewritables`
-pub fn extract_rewritables(
+fn extract_rewritables(
   x4839 : Active,
 ) -> (Active, @list.List[Clause1]) raise {
   match x4839 {
@@ -34075,7 +34075,7 @@ pub fn extract_rewritables(
 
 ///|
 /// `prefactor_simplify`
-pub fn prefactor_simplify(
+fn prefactor_simplify(
   x4841 : Active,
   x4842 : Subsume[Clause1],
 ) -> ((Clause1) -> Clause1? raise) raise {
@@ -34091,7 +34091,7 @@ pub fn prefactor_simplify(
 
 ///|
 /// `postfactor_simplify`
-pub fn postfactor_simplify(
+fn postfactor_simplify(
   x4844 : Active,
   x4845 : Subsume[Clause1],
 ) -> ((Clause1) -> Clause1? raise) raise {
@@ -34134,13 +34134,13 @@ let sort_utilitywise_c : @lib.Cell[
 
 ///|
 /// `sort_utilitywise`
-pub fn sort_utilitywise(x : @list.List[Clause1]) -> @list.List[Clause1] raise {
+fn sort_utilitywise(x : @list.List[Clause1]) -> @list.List[Clause1] raise {
   sort_utilitywise_c.get()(x)
 }
 
 ///|
 /// `post_factor`
-pub fn post_factor(
+fn post_factor(
   x4851 : Clause1,
   x4852 : (Active, Subsume[Clause1], @list.List[Clause1]),
 ) -> (Active, Subsume[Clause1], @list.List[Clause1]) raise {
@@ -34161,7 +34161,7 @@ pub fn post_factor(
 
 ///|
 /// `factor1`
-pub fn factor1(
+fn factor1(
   x4853 : Clause1,
   x4854 : (Active, Subsume[Clause1], @list.List[Clause1]),
 ) -> (Active, Subsume[Clause1], @list.List[Clause1]) raise {
@@ -34180,7 +34180,7 @@ pub fn factor1(
 
 ///|
 /// `pre_factor`
-pub fn pre_factor(
+fn pre_factor(
   x4856 : Clause1,
   x4857 : (Active, Subsume[Clause1], @list.List[Clause1]),
 ) -> (Active, Subsume[Clause1], @list.List[Clause1]) raise {
@@ -34193,7 +34193,7 @@ pub fn pre_factor(
 
 ///|
 /// `factor'`
-pub fn factor_p_v1(
+fn factor_p_v1(
   x4858 : Active,
   x4859 : @list.List[Clause1],
   x4860 : @list.List[Clause1],
@@ -34222,7 +34222,7 @@ pub fn factor_p_v1(
 
 ///|
 /// `factor`
-pub fn factor_v2(
+fn factor_v2(
   x4862 : Active,
   x4863 : @list.List[Clause1],
 ) -> (Active, @list.List[Clause1]) raise {
@@ -34233,7 +34233,7 @@ pub fn factor_v2(
 
 ///|
 /// `mk_clause`
-pub fn mk_clause(x4864 : Parameters4, x4865 : Thm) -> Clause1 raise {
+fn mk_clause(x4864 : Parameters4, x4865 : Thm) -> Clause1 raise {
   let params = x4864
   let th = x4865
   mk(ClauseInfo::{ parameters: params, id: newid(()), thm: th, })
@@ -34241,7 +34241,7 @@ pub fn mk_clause(x4864 : Parameters4, x4865 : Thm) -> Clause1 raise {
 
 ///|
 /// `newActive`
-pub fn newactive(
+fn newactive(
   x4866 : Parameters5,
   x4867 : AxCjThm,
 ) -> (Active, AxCjCl) raise {
@@ -34270,7 +34270,7 @@ pub fn newactive(
 
 ///|
 /// `add`
-pub fn add_v31(
+fn add_v31(
   x4869 : Active,
   x4870 : Clause1,
 ) -> (Active, @list.List[Clause1]) raise {
@@ -34357,7 +34357,7 @@ let defaultmodels_c : @lib.Cell[@list.List[ModelParameters]] = @lib.Cell::new(
 
 ///|
 /// `defaultModels`
-pub fn defaultmodels() -> @list.List[ModelParameters] {
+fn defaultmodels() -> @list.List[ModelParameters] {
   defaultmodels_c.get()
 }
 
@@ -34377,13 +34377,13 @@ let default_v4_c : @lib.Cell[Parameters6] = @lib.Cell::new("default")
 
 ///|
 /// `default`
-pub fn default_v4() -> Parameters6 {
+fn default_v4() -> Parameters6 {
   default_v4_c.get()
 }
 
 ///|
 /// `size`
-pub fn size_v26(x4871 : Waiting) -> Int64 raise {
+fn size_v26(x4871 : Waiting) -> Int64 raise {
   match x4871 {
     Waiting::Waiting({ clauses: clauses_1, .. }) => size_v5(clauses_1)
   }
@@ -34402,7 +34402,7 @@ pub type ModelClause = (Set2, Clause)
 
 ///|
 /// `mkModelClause`
-pub fn mkmodelclause(x4873 : Clause1) -> (@oset.T[Name], Clause) raise {
+fn mkmodelclause(x4873 : Clause1) -> (@oset.T[Name], Clause) raise {
   let cl = x4873
   let lits = literals(cl)
   let fvs = freevars_v5(lits)
@@ -34422,7 +34422,7 @@ let mkmodelclauses_c : @lib.Cell[
 
 ///|
 /// `mkModelClauses`
-pub fn mkmodelclauses(
+fn mkmodelclauses(
   x : @list.List[Clause1],
 ) -> @list.List[(@oset.T[Name], Clause)] raise {
   mkmodelclauses_c.get()(x)
@@ -34430,7 +34430,7 @@ pub fn mkmodelclauses(
 
 ///|
 /// `perturbModel`
-pub fn perturbmodel(
+fn perturbmodel(
   x4875 : Model,
   x4876 : @list.List[
     (@oset.T[String], @oset.T[(Bool, (String, @list.List[Term]))]),
@@ -34468,7 +34468,7 @@ pub fn perturbmodel(
 
 ///|
 /// `initialModel`
-pub fn initialmodel(
+fn initialmodel(
   x4882 : @list.List[
     (@oset.T[String], @oset.T[(Bool, (String, @list.List[Term]))]),
   ],
@@ -34495,7 +34495,7 @@ pub fn initialmodel(
 
 ///|
 /// `checkModels`
-pub fn checkmodels(
+fn checkmodels(
   x4885 : @list.List[ModelParameters],
   x4886 : @list.List[Model],
   x4887 : (@oset.T[String], @oset.T[(Bool, (String, @list.List[Term]))]),
@@ -34539,7 +34539,7 @@ pub fn checkmodels(
 
 ///|
 /// `perturbModels`
-pub fn perturbmodels(
+fn perturbmodels(
   x4893 : @list.List[ModelParameters],
   x4894 : @list.List[Model],
   x4895 : @list.List[
@@ -34562,7 +34562,7 @@ pub fn perturbmodels(
 
 ///|
 /// `clauseSymbols`
-pub fn clausesymbols(
+fn clausesymbols(
   x4897 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Double raise {
   let cl = x4897
@@ -34571,7 +34571,7 @@ pub fn clausesymbols(
 
 ///|
 /// `clauseVariables`
-pub fn clausevariables(
+fn clausevariables(
   x4898 : @oset.T[(Bool, (String, @list.List[Term]))],
 ) -> Double raise {
   let cl = x4898
@@ -34580,21 +34580,21 @@ pub fn clausevariables(
 
 ///|
 /// `clauseLiterals`
-pub fn[TA] clauseliterals(x4899 : @oset.T[TA]) -> Double raise {
+fn[TA] clauseliterals(x4899 : @oset.T[TA]) -> Double raise {
   let cl = x4899
   Int64::to_double(size_v16(cl))
 }
 
 ///|
 /// `clausePriority`
-pub fn clausepriority(x4900 : Clause1) -> Double raise {
+fn clausepriority(x4900 : Clause1) -> Double raise {
   let cl = x4900
   1.0e-12 * Int64::to_double(id(cl))
 }
 
 ///|
 /// `clauseWeight`
-pub fn clauseweight(
+fn clauseweight(
   x4901 : Parameters6,
   x4902 : @list.List[Model],
   x4903 : Double,
@@ -34622,7 +34622,7 @@ pub fn clauseweight(
 
 ///|
 /// `add'`
-pub fn add_p(
+fn add_p(
   x4906 : Waiting,
   x4907 : Double,
   x4908 : @list.List[
@@ -34677,7 +34677,7 @@ pub fn add_p(
 
 ///|
 /// `add`
-pub fn add_v32(
+fn add_v32(
   x4911 : Waiting,
   x4912 : (Double, @list.List[Clause1]),
 ) -> Waiting raise {
@@ -34693,7 +34693,7 @@ pub fn add_v32(
 
 ///|
 /// `cmp`
-pub fn[TA, TB] cmp_v1(
+fn[TA, TB] cmp_v1(
   x4913 : (Double, TA),
   x4914 : (Double, TB),
 ) -> Int64 raise {
@@ -34704,7 +34704,7 @@ pub fn[TA, TB] cmp_v1(
 
 ///|
 /// `empty`
-pub fn empty_v28(
+fn empty_v28(
   x4915 : Parameters6,
   x4916 : @list.List[
     (@oset.T[String], @oset.T[(Bool, (String, @list.List[Term]))]),
@@ -34736,7 +34736,7 @@ pub fn empty_v28(
 
 ///|
 /// `newWaiting`
-pub fn newwaiting(x4921 : Parameters6, x4922 : AxCjCl) -> Waiting raise {
+fn newwaiting(x4921 : Parameters6, x4922 : AxCjCl) -> Waiting raise {
   let parameters = x4921
   match x4922 {
     { axioms_cl, conjecture_cl } => {
@@ -34759,7 +34759,7 @@ pub fn newwaiting(x4921 : Parameters6, x4922 : AxCjCl) -> Waiting raise {
 
 ///|
 /// `remove`
-pub fn remove_v21(x4923 : Waiting) -> ((Distance, Clause1), Waiting)? raise {
+fn remove_v21(x4923 : Waiting) -> ((Distance, Clause1), Waiting)? raise {
   match x4923 {
     Waiting::Waiting({ parameters, clauses: clauses_1, models }) =>
       if null_v6(clauses_1) {
@@ -34811,13 +34811,13 @@ let default_v5_c : @lib.Cell[Parameters7] = @lib.Cell::new("default")
 
 ///|
 /// `default`
-pub fn default_v5() -> Parameters7 {
+fn default_v5() -> Parameters7 {
   default_v5_c.get()
 }
 
 ///|
 /// `newResolution`
-pub fn newresolution(x4924 : Parameters7, x4925 : AxCjThm) -> Resolution raise {
+fn newresolution(x4924 : Parameters7, x4925 : AxCjThm) -> Resolution raise {
   let parameters = x4924
   let ths = x4925
   match parameters {
@@ -34905,7 +34905,7 @@ pub(all) enum State {
 
 ///|
 /// `iterate`
-pub fn iterate(x4928 : Resolution) -> State raise {
+fn iterate(x4928 : Resolution) -> State raise {
   let res = x4928
   match res {
     Resolution::Resolution(
@@ -34945,7 +34945,7 @@ pub fn loop_(x4929 : Resolution) -> Decision raise {
 
 ///|
 /// `loop`
-pub fn loop__v1(x4930 : Resolution) -> Decision? raise {
+fn loop__v1(x4930 : Resolution) -> Decision? raise {
   let res = x4930
   match iterate(res) {
     State::Decided(dec) => Some(dec)
@@ -34955,7 +34955,7 @@ pub fn loop__v1(x4930 : Resolution) -> Decision? raise {
 
 ///|
 /// `run`
-pub fn run(x4931 : @list.List[Thm]) -> Thm raise {
+fn run(x4931 : @list.List[Thm]) -> Thm raise {
   let rules = x4931
   let ths = AxCjThm::{ axioms_thm: rules, conjecture_thm: @list.List([]), }
   let res = newresolution(default_v5(), ths)
@@ -34969,7 +34969,7 @@ pub fn run(x4931 : @list.List[Thm]) -> Thm raise {
 
 ///|
 /// `print_varandtype`
-pub fn print_varandtype(
+fn print_varandtype(
   x4932 : @pp.Formatter,
   x4933 : @kernel.Term,
 ) -> Unit raise {
@@ -35041,7 +35041,7 @@ pub fn mk_negp(x4936 : @preterm.Preterm) -> @preterm.Preterm raise {
 
 ///|
 /// `mk_eqp`
-pub fn mk_eqp(
+fn mk_eqp(
   x4937 : @preterm.Preterm,
   x4938 : @preterm.Preterm,
 ) -> @preterm.Preterm raise {
@@ -35086,7 +35086,7 @@ pub fn mk_disjp(
 
 ///|
 /// `list_mk_combp`
-pub fn list_mk_combp(
+fn list_mk_combp(
   x4943 : @preterm.Preterm,
   x4944 : @list.List[@preterm.Preterm],
 ) -> @preterm.Preterm raise {
@@ -35160,7 +35160,7 @@ pub fn list_mk_disjp(
 
 ///|
 /// `unconst_preterm`
-pub fn unconst_preterm(x4956 : @preterm.Preterm) -> @preterm.Preterm raise {
+fn unconst_preterm(x4956 : @preterm.Preterm) -> @preterm.Preterm raise {
   match x4956 {
     @preterm.Preterm::Varp(s, pty) => @preterm.Preterm::Varp(s, pty)
     @preterm.Preterm::Constp(s_1, pty_1) => @preterm.Preterm::Varp(s_1, pty_1)
@@ -35176,7 +35176,7 @@ pub fn unconst_preterm(x4956 : @preterm.Preterm) -> @preterm.Preterm raise {
 
 ///|
 /// `env_of_preterm`
-pub fn env_of_preterm(
+fn env_of_preterm(
   x4958 : @preterm.Preterm,
 ) -> @list.List[(String, @preterm.Pretype)] raise {
   match x4958 {
@@ -35218,7 +35218,7 @@ let env_of_th_c : @lib.Cell[
 
 ///|
 /// `env_of_th`
-pub fn env_of_th(
+fn env_of_th(
   x : @kernel.Thm,
 ) -> @list.List[(String, @preterm.Pretype)] raise {
   env_of_th_c.get()(x)
@@ -35245,7 +35245,7 @@ let env_of_ths_c : @lib.Cell[
 
 ///|
 /// `env_of_ths`
-pub fn env_of_ths(
+fn env_of_ths(
   x : @list.List[@kernel.Thm],
 ) -> @list.List[(String, @preterm.Pretype)] raise {
   env_of_ths_c.get()(x)
@@ -35280,7 +35280,7 @@ let hol_of_const_c : @lib.Cell[(Int64) -> @kernel.Term raise] = @lib.Cell::new(
 
 ///|
 /// `hol_of_const`
-pub fn hol_of_const(x : Int64) -> @kernel.Term raise {
+fn hol_of_const(x : Int64) -> @kernel.Term raise {
   hol_of_const_c.get()(x)
 }
 
@@ -35316,20 +35316,20 @@ let preterm_of_const_c : @lib.Cell[(String) -> @preterm.Preterm raise] = @lib.Ce
 
 ///|
 /// `preterm_of_const`
-pub fn preterm_of_const(x : String) -> @preterm.Preterm raise {
+fn preterm_of_const(x : String) -> @preterm.Preterm raise {
   preterm_of_const_c.get()(x)
 }
 
 ///|
 /// `prefix`
-pub fn prefix_v1(x4971 : String) -> String raise {
+fn prefix_v1(x4971 : String) -> String raise {
   let s = x4971
   "__" + s
 }
 
 ///|
 /// `preterm_of_fol_term`
-pub fn preterm_of_fol_term(x4972 : Term) -> @preterm.Preterm raise {
+fn preterm_of_fol_term(x4972 : Term) -> @preterm.Preterm raise {
   match x4972 {
     Term::Var(x) => @preterm.Preterm::Varp(prefix_v1(x), @preterm.dpty)
     Term::Fn((f, args)) => {
@@ -35342,7 +35342,7 @@ pub fn preterm_of_fol_term(x4972 : Term) -> @preterm.Preterm raise {
 
 ///|
 /// `preterm_of_predicate`
-pub fn preterm_of_predicate(x4973 : String) -> @preterm.Preterm raise {
+fn preterm_of_predicate(x4973 : String) -> @preterm.Preterm raise {
   match x4973 {
     "=" => @preterm.Preterm::Constp("=", @preterm.dpty)
     p => preterm_of_const(p)
@@ -35351,7 +35351,7 @@ pub fn preterm_of_predicate(x4973 : String) -> @preterm.Preterm raise {
 
 ///|
 /// `preterm_of_atom`
-pub fn preterm_of_atom(
+fn preterm_of_atom(
   x4974 : String,
   x4975 : @list.List[Term],
 ) -> @preterm.Preterm raise {
@@ -35364,7 +35364,7 @@ pub fn preterm_of_atom(
 
 ///|
 /// `preterm_of_literal`
-pub fn preterm_of_literal(
+fn preterm_of_literal(
   x4977 : Bool,
   x4978 : (String, @list.List[Term]),
 ) -> @preterm.Preterm raise {
@@ -35379,7 +35379,7 @@ pub fn preterm_of_literal(
 
 ///|
 /// `preterm_of_eq`
-pub fn preterm_of_eq(x4979 : Term, x4980 : Term) -> @preterm.Preterm raise {
+fn preterm_of_eq(x4979 : Term, x4980 : Term) -> @preterm.Preterm raise {
   let (s, t) = (x4979, x4980)
   let t4981 = preterm_of_fol_term(t)
   mk_eqp(preterm_of_fol_term(s), t4981)
@@ -35402,7 +35402,7 @@ pub fn typecheck(
 
 ///|
 /// `typecheckl`
-pub fn typecheckl(
+fn typecheckl(
   x4987 : @list.List[(String, @preterm.Pretype)],
   x4988 : @list.List[@preterm.Preterm],
 ) -> @list.List[@kernel.Term] raise {
@@ -35422,7 +35422,7 @@ pub fn typecheckl(
 
 ///|
 /// `hol_of_term`
-pub fn hol_of_term(
+fn hol_of_term(
   x4991 : @list.List[(String, @preterm.Pretype)],
 ) -> ((Term) -> @kernel.Term raise) raise {
   let env = x4991
@@ -35432,7 +35432,7 @@ pub fn hol_of_term(
 
 ///|
 /// `hol_of_atom`
-pub fn hol_of_atom(
+fn hol_of_atom(
   x4995 : @list.List[(String, @preterm.Pretype)],
 ) -> (((String, @list.List[Term])) -> @kernel.Term raise) raise {
   let env = x4995
@@ -35448,7 +35448,7 @@ pub fn hol_of_atom(
 
 ///|
 /// `hol_of_literal`
-pub fn hol_of_literal(
+fn hol_of_literal(
   x5000 : @list.List[(String, @preterm.Pretype)],
 ) -> (((Bool, (String, @list.List[Term]))) -> @kernel.Term raise) raise {
   let env = x5000
@@ -35466,7 +35466,7 @@ pub fn hol_of_literal(
 
 ///|
 /// `hol_of_clause`
-pub fn hol_of_clause(
+fn hol_of_clause(
   x5005 : @list.List[(String, @preterm.Pretype)],
 ) -> ((@list.List[(Bool, (String, @list.List[Term]))]) -> @kernel.Term raise) raise {
   let env = x5005
@@ -35493,7 +35493,7 @@ pub fn hol_of_clause(
 
 ///|
 /// `hol_of_substitution`
-pub fn hol_of_substitution(
+fn hol_of_substitution(
   x5012 : @list.List[(String, @preterm.Pretype)],
 ) -> ((@list.List[(Term, Term)]) -> @list.List[(@kernel.Term, @kernel.Term)] raise) raise {
   let env = x5012
@@ -35523,7 +35523,7 @@ pub fn hol_of_substitution(
 
 ///|
 /// `hol_of_term_path`
-pub fn hol_of_term_path(
+fn hol_of_term_path(
   x5020 : Term,
   x5021 : @list.List[Int64],
 ) -> (Term, String) raise {
@@ -35554,7 +35554,7 @@ pub fn hol_of_term_path(
 
 ///|
 /// `hol_of_atom_path`
-pub fn hol_of_atom_path(
+fn hol_of_atom_path(
   x5023 : String,
   x5024 : @list.List[Term],
 ) -> ((@list.List[Int64]) -> (Term, String) raise) raise {
@@ -35565,7 +35565,7 @@ pub fn hol_of_atom_path(
 
 ///|
 /// `hol_of_literal_path`
-pub fn hol_of_literal_path(
+fn hol_of_literal_path(
   x5028 : (Bool, (String, @list.List[Term])),
   x5029 : @list.List[Int64],
 ) -> (Term, String) raise {
@@ -35586,7 +35586,7 @@ let verb_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("verb")
 
 ///|
 /// `verb`
-pub fn verb() -> Ref[Bool] {
+fn verb() -> Ref[Bool] {
   verb_c.get()
 }
 
@@ -35598,7 +35598,7 @@ pub(all) suberror Unify {
 
 ///|
 /// `unify_fo_ho_term`
-pub fn unify_fo_ho_term(
+fn unify_fo_ho_term(
   x5030 : @list.List[@kernel.Term],
   x5031 : Term,
   x5032 : @kernel.Term,
@@ -35704,7 +35704,7 @@ pub fn unify_fo_ho_term(
 
 ///|
 /// `unify_fo_ho_atom`
-pub fn unify_fo_ho_atom(
+fn unify_fo_ho_atom(
   x5041 : @list.List[@kernel.Term],
   x5042 : (String, @list.List[Term]),
   x5043 : @kernel.Term,
@@ -35738,7 +35738,7 @@ pub fn unify_fo_ho_atom(
 
 ///|
 /// `unify_fo_ho_literal`
-pub fn unify_fo_ho_literal(
+fn unify_fo_ho_literal(
   x5048 : @list.List[@kernel.Term],
   x5049 : (Bool, (String, @list.List[Term])),
   x5050 : @kernel.Term,
@@ -35761,7 +35761,7 @@ pub fn unify_fo_ho_literal(
 
 ///|
 /// `FRONT`
-pub fn front(
+fn front(
   x5052 : @kernel.Term,
   x5053 : @kernel.Thm,
 ) -> (@kernel.Thm, @list.List[@kernel.Term]) raise {
@@ -35827,7 +35827,7 @@ let resolve_n_c : @lib.Cell[
 
 ///|
 /// `RESOLVE_N`
-pub fn resolve_n(
+fn resolve_n(
   x : @kernel.Term,
 ) -> (((@list.List[@kernel.Term], @list.List[@kernel.Term])) -> @kernel.Thm raise) raise {
   resolve_n_c.get()(x)
@@ -35835,7 +35835,7 @@ pub fn resolve_n(
 
 ///|
 /// `RESOLVE`
-pub fn resolve_v2(
+fn resolve_v2(
   x5058 : @kernel.Term,
   x5059 : @kernel.Thm,
   x5060 : @kernel.Thm,
@@ -35887,7 +35887,7 @@ let disch_disj_c : @lib.Cell[
 
 ///|
 /// `DISCH_DISJ`
-pub fn disch_disj(
+fn disch_disj(
   x : @kernel.Term,
 ) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
   disch_disj_c.get()(x)
@@ -35895,7 +35895,7 @@ pub fn disch_disj(
 
 ///|
 /// `DISCH_DISJS`
-pub fn disch_disjs(
+fn disch_disjs(
   x5063 : @list.List[@kernel.Term],
   x5064 : @kernel.Thm,
 ) -> @kernel.Thm raise {
@@ -35913,7 +35913,7 @@ pub fn disch_disjs(
 
 ///|
 /// `term_eq_mod_type`
-pub fn term_eq_mod_type(
+fn term_eq_mod_type(
   x5068 : @kernel.Term,
   x5069 : @kernel.Term,
   x5070 : @list.List[(@kernel.HolType, @kernel.HolType)],
@@ -35963,7 +35963,7 @@ pub fn term_eq_mod_type(
 
 ///|
 /// `match_elems`
-pub fn[TA, TB, TC] match_elems(
+fn[TA, TB, TC] match_elems(
   x5075 : (TC) -> ((TB) -> ((TA) -> TA? raise) raise) raise,
   x5076 : TA,
   x5077 : (@list.List[TC], @list.List[TB]),
@@ -36005,7 +36005,7 @@ pub fn[TA, TB, TC] match_elems(
 
 ///|
 /// `match_fo_ho_clause`
-pub fn match_fo_ho_clause(
+fn match_fo_ho_clause(
   x5081 : @list.List[@kernel.Term],
 ) -> (((@list.List[(Bool, (Name, @list.List[Term]))], @list.List[@kernel.Term])) -> @list.List[
   @list.List[(Name, @kernel.Term)],
@@ -36077,7 +36077,7 @@ let string_of_tminst_c : @lib.Cell[
 
 ///|
 /// `string_of_tminst`
-pub fn string_of_tminst(
+fn string_of_tminst(
   x : @list.List[(@kernel.Term, @kernel.Term)],
 ) -> String raise {
   string_of_tminst_c.get()(x)
@@ -36113,7 +36113,7 @@ let string_of_tyinst_c : @lib.Cell[
 
 ///|
 /// `string_of_tyinst`
-pub fn string_of_tyinst(
+fn string_of_tyinst(
   x : @list.List[(@kernel.HolType, @kernel.HolType)],
 ) -> String raise {
   string_of_tyinst_c.get()(x)
@@ -36121,7 +36121,7 @@ pub fn string_of_tyinst(
 
 ///|
 /// `string_of_instantiation`
-pub fn[TA] string_of_instantiation(
+fn[TA] string_of_instantiation(
   x5097 : TA,
   x5098 : @list.List[(@kernel.Term, @kernel.Term)],
   x5099 : @list.List[(@kernel.HolType, @kernel.HolType)],
@@ -36133,7 +36133,7 @@ pub fn[TA] string_of_instantiation(
 
 ///|
 /// `reorient_tysubst`
-pub fn reorient_tysubst(
+fn reorient_tysubst(
   x5101 : @list.List[@kernel.HolType],
   x5102 : @list.List[(@kernel.HolType, @kernel.HolType)],
 ) -> @list.List[(@kernel.HolType, @kernel.HolType)] raise {
@@ -36165,7 +36165,7 @@ pub fn reorient_tysubst(
 
 ///|
 /// `hol_of_thm`
-pub fn hol_of_thm(
+fn hol_of_thm(
   x5105 : @list.List[@kernel.Thm],
   x5106 : Thm,
 ) -> @kernel.Thm raise {
@@ -36649,13 +36649,13 @@ let metis_name_c : @lib.Cell[(Int64) -> String raise] = @lib.Cell::new(
 
 ///|
 /// `metis_name`
-pub fn metis_name(x : Int64) -> String raise {
+fn metis_name(x : Int64) -> String raise {
   metis_name_c.get()(x)
 }
 
 ///|
 /// `metis_of_term`
-pub fn metis_of_term(
+fn metis_of_term(
   x5172 : @list.List[@kernel.Term],
   x5173 : @list.List[@kernel.Term],
   x5174 : @kernel.Term,
@@ -36682,7 +36682,7 @@ pub fn metis_of_term(
 
 ///|
 /// `metis_of_atom`
-pub fn metis_of_atom(
+fn metis_of_atom(
   x5177 : @list.List[@kernel.Term],
   x5178 : @list.List[@kernel.Term],
   x5179 : @kernel.Term,
@@ -36715,7 +36715,7 @@ pub fn metis_of_atom(
 
 ///|
 /// `metis_of_literal`
-pub fn metis_of_literal(
+fn metis_of_literal(
   x5182 : @list.List[@kernel.Term],
   x5183 : @list.List[@kernel.Term],
   x5184 : @kernel.Term,
@@ -36732,7 +36732,7 @@ pub fn metis_of_literal(
 
 ///|
 /// `metis_of_clause`
-pub fn metis_of_clause(x5185 : @kernel.Thm) -> Thm raise {
+fn metis_of_clause(x5185 : @kernel.Thm) -> Thm raise {
   let th = x5185
   let lconsts = @kernel.freesl(@kernel.hyp(th))
   let tm = @kernel.concl(th)
@@ -36760,7 +36760,7 @@ let metis_of_clauses_c : @lib.Cell[
 
 ///|
 /// `metis_of_clauses`
-pub fn metis_of_clauses(x : @list.List[@kernel.Thm]) -> @list.List[Thm] raise {
+fn metis_of_clauses(x : @list.List[@kernel.Thm]) -> @list.List[Thm] raise {
   metis_of_clauses_c.get()(x)
 }
 
@@ -36775,13 +36775,13 @@ let split_limit_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("split_limit")
 
 ///|
 /// `split_limit`
-pub fn split_limit() -> Ref[Int64] {
+fn split_limit() -> Ref[Int64] {
   split_limit_c.get()
 }
 
 ///|
 /// `PRINT_TAC`
-pub fn print_tac(
+fn print_tac(
   x5188 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
 ) -> @tactics.Goalstate raise {
   let g = x5188
@@ -36803,7 +36803,7 @@ pub fn print_id_tac(
 
 ///|
 /// `FOL_PREPARE_TAC`
-pub fn fol_prepare_tac(
+fn fol_prepare_tac(
   x5191 : @list.List[@kernel.Thm],
 ) -> @tactics.Tactic raise {
   let ths = x5191
@@ -37468,7 +37468,7 @@ pub fn fol_prepare_tac(
 
 ///|
 /// `without_warnings`
-pub fn[TA] without_warnings(x5239 : (Unit) -> TA raise) -> TA raise {
+fn[TA] without_warnings(x5239 : (Unit) -> TA raise) -> TA raise {
   let f = x5239
   let tiv = @preterm.type_invention_warning.val
   @preterm.type_invention_warning.val = false
@@ -37480,7 +37480,7 @@ pub fn[TA] without_warnings(x5239 : (Unit) -> TA raise) -> TA raise {
 
 ///|
 /// `SIMPLE_METIS_REFUTE`
-pub fn simple_metis_refute(
+fn simple_metis_refute(
   x5241 : @list.List[@kernel.Thm],
 ) -> @kernel.Thm raise {
   let ths = x5241
@@ -37578,7 +37578,7 @@ pub fn simple_metis_refute(
 
 ///|
 /// `PURE_METIS_TAC`
-pub fn pure_metis_tac(
+fn pure_metis_tac(
   x5250 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
 ) -> @tactics.Goalstate raise {
   let g = x5250
@@ -37785,7 +37785,7 @@ pub fn pure_metis_tac(
 
 ///|
 /// `GEN_METIS_TAC`
-pub fn gen_metis_tac(x5264 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
+fn gen_metis_tac(x5264 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
   let ths = x5264
   @tactics.then_tac(fol_prepare_tac(ths), pure_metis_tac)
 }

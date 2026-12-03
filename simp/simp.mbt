@@ -365,7 +365,7 @@ pub fn augment(pr : Prover, thms : List[Thm]) -> Prover raise {
 
 ///|
 /// `apply_prover pr tm`
-pub fn apply_prover(pr : Prover, tm : Term) -> Thm raise {
+fn apply_prover(pr : Prover, tm : Term) -> Thm raise {
   (pr.apply)(tm)
 }
 
@@ -454,7 +454,7 @@ pub fn ss_of_maker(
 
 ///|
 /// `AUGMENT_SIMPSET cth ss`: add a contextual theorem.
-pub fn augment_simpset(cth : Thm, ss : Simpset) -> Simpset raise {
+fn augment_simpset(cth : Thm, ss : Simpset) -> Simpset raise {
   let provers1 = @lib.map(pr => augment(pr, @list.singleton(cth)), ss.provers)
   let cthms = (ss.rewmaker)(cth, @list.List([]))
   let net1 = @lib.itlist((th, n) => net_of_thm(true, th, n), cthms, ss.net)
@@ -602,7 +602,7 @@ fn gen_sub_conv(
 
 ///|
 /// `ONCE_DEPTH_SQCONV`
-pub fn once_depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
+fn once_depth_sqconv(ss : Simpset, lev : Int32, tm : Term) -> Thm raise {
   let pconvs = @nets.lookup(tm, ss.net)
   imp_rewrites_conv(once_depth_sqconv, ss, lev, pconvs, tm) catch {
     Failure(_) => gen_sub_conv(once_depth_sqconv, ss, lev, pconvs, tm)

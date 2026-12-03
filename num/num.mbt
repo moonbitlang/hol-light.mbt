@@ -75,7 +75,7 @@ fn big_abs(a : @bigint.BigInt) -> @bigint.BigInt {
 
 ///|
 /// Greatest common divisor of two big integers (always nonnegative).
-pub fn big_gcd(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
+fn big_gcd(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
   let mut x = big_abs(a)
   let mut y = big_abs(b)
   while !y.is_zero() {
@@ -158,7 +158,7 @@ pub let num_1 : Num = num_of_int(1)
 pub let num_2 : Num = num_of_int(2)
 
 ///|
-pub let num_10 : Num = num_of_int(10)
+let num_10 : Num = num_of_int(10)
 
 ///|
 pub fn Num::is_integer(self : Num) -> Bool {

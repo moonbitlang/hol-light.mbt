@@ -69,7 +69,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for T[TA] with fn ohash_visit(self, h) {
 
 ///|
 /// `height`
-pub fn[TA] height(x1 : T[TA]) -> Int64 raise {
+fn[TA] height(x1 : T[TA]) -> Int64 raise {
   match x1 {
     T::Empty => 0L
     T::Node(_, _, _, h) => h
@@ -78,7 +78,7 @@ pub fn[TA] height(x1 : T[TA]) -> Int64 raise {
 
 ///|
 /// `create`
-pub fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] raise {
+fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] raise {
   let l = x2
   let v = x3
   let r = x4
@@ -104,7 +104,7 @@ pub fn[TA] create(x2 : T[TA], x3 : TA, x4 : T[TA]) -> T[TA] raise {
 
 ///|
 /// `bal`
-pub fn[TA] bal(x5 : T[TA], x6 : TA, x7 : T[TA]) -> T[TA] raise {
+fn[TA] bal(x5 : T[TA], x6 : TA, x7 : T[TA]) -> T[TA] raise {
   let l = x5
   let v = x6
   let r = x7
@@ -209,7 +209,7 @@ pub fn[TA] singleton(x15 : TA) -> T[TA] raise {
 
 ///|
 /// `add_min_element`
-pub fn[TA] add_min_element(x16 : TA, x17 : T[TA]) -> T[TA] raise {
+fn[TA] add_min_element(x16 : TA, x17 : T[TA]) -> T[TA] raise {
   let x = x16
   match x17 {
     T::Empty => singleton(x)
@@ -219,7 +219,7 @@ pub fn[TA] add_min_element(x16 : TA, x17 : T[TA]) -> T[TA] raise {
 
 ///|
 /// `add_max_element`
-pub fn[TA] add_max_element(x18 : TA, x19 : T[TA]) -> T[TA] raise {
+fn[TA] add_max_element(x18 : TA, x19 : T[TA]) -> T[TA] raise {
   let x = x18
   match x19 {
     T::Empty => singleton(x)
@@ -229,7 +229,7 @@ pub fn[TA] add_max_element(x18 : TA, x19 : T[TA]) -> T[TA] raise {
 
 ///|
 /// `join`
-pub fn[TA] join(x20 : T[TA], x21 : TA, x22 : T[TA]) -> T[TA] raise {
+fn[TA] join(x20 : T[TA], x21 : TA, x22 : T[TA]) -> T[TA] raise {
   let l = x20
   let v = x21
   let r = x22
@@ -289,7 +289,7 @@ pub fn[TA] max_elt_opt(x26 : T[TA]) -> TA? raise {
 
 ///|
 /// `remove_min_elt`
-pub fn[TA] remove_min_elt(x27 : T[TA]) -> T[TA] raise {
+fn[TA] remove_min_elt(x27 : T[TA]) -> T[TA] raise {
   match x27 {
     T::Empty => raise @num.InvalidArgument("Set.remove_min_elt")
     T::Node(T::Empty, _, r, _) => r
@@ -299,7 +299,7 @@ pub fn[TA] remove_min_elt(x27 : T[TA]) -> T[TA] raise {
 
 ///|
 /// `merge`
-pub fn[TA] merge(x28 : T[TA], x29 : T[TA]) -> T[TA] raise {
+fn[TA] merge(x28 : T[TA], x29 : T[TA]) -> T[TA] raise {
   let t1 = x28
   let t2 = x29
   match (t1, t2) {
@@ -314,7 +314,7 @@ pub fn[TA] merge(x28 : T[TA], x29 : T[TA]) -> T[TA] raise {
 
 ///|
 /// `concat`
-pub fn[TA] concat(x31 : T[TA], x32 : T[TA]) -> T[TA] raise {
+fn[TA] concat(x31 : T[TA], x32 : T[TA]) -> T[TA] raise {
   let t1 = x31
   let t2 = x32
   match (t1, t2) {
@@ -488,7 +488,7 @@ pub(all) enum SplitBis[TA] {
 
 ///|
 /// `split_bis`
-pub fn[TA, TB] split_bis(
+fn[TA, TB] split_bis(
   x54 : (TB) -> ((TA) -> Int64 raise) raise,
   x55 : TB,
   x56 : T[TA],
@@ -644,7 +644,7 @@ pub impl[TA : @lib.OHash] @lib.OHash for Enumeration[TA] with fn ohash_visit(
 
 ///|
 /// `cons_enum`
-pub fn[TA] cons_enum(
+fn[TA] cons_enum(
   x67 : T[TA],
   x68 : Enumeration[TA],
 ) -> Enumeration[TA] raise {
@@ -658,7 +658,7 @@ pub fn[TA] cons_enum(
 
 ///|
 /// `compare_aux`
-pub fn[TA, TB] compare_aux(
+fn[TA, TB] compare_aux(
   x69 : (TB) -> ((TA) -> Int64 raise) raise,
   x70 : Enumeration[TB],
   x71 : Enumeration[TA],
@@ -849,7 +849,7 @@ pub fn[TA] cardinal(x99 : T[TA]) -> Int64 raise {
 
 ///|
 /// `elements_aux`
-pub fn[TA] elements_aux(
+fn[TA] elements_aux(
   x101 : @list.List[TA],
   x102 : T[TA],
 ) -> @list.List[TA] raise {
@@ -905,7 +905,7 @@ pub fn[TA, TB] find(
 
 ///|
 /// `find_first_aux`
-pub fn[TA] find_first_aux(
+fn[TA] find_first_aux(
   x107 : TA,
   x108 : (TA) -> Bool raise,
   x109 : T[TA],
@@ -940,7 +940,7 @@ pub fn[TA] find_first(x110 : (TA) -> Bool raise, x111 : T[TA]) -> TA raise {
 
 ///|
 /// `find_first_opt_aux`
-pub fn[TA] find_first_opt_aux(
+fn[TA] find_first_opt_aux(
   x112 : TA,
   x113 : (TA) -> Bool raise,
   x114 : T[TA],
@@ -975,7 +975,7 @@ pub fn[TA] find_first_opt(x115 : (TA) -> Bool raise, x116 : T[TA]) -> TA? raise 
 
 ///|
 /// `find_last_aux`
-pub fn[TA] find_last_aux(
+fn[TA] find_last_aux(
   x117 : TA,
   x118 : (TA) -> Bool raise,
   x119 : T[TA],
@@ -1010,7 +1010,7 @@ pub fn[TA] find_last(x120 : (TA) -> Bool raise, x121 : T[TA]) -> TA raise {
 
 ///|
 /// `find_last_opt_aux`
-pub fn[TA] find_last_opt_aux(
+fn[TA] find_last_opt_aux(
   x122 : TA,
   x123 : (TA) -> Bool raise,
   x124 : T[TA],
@@ -1067,7 +1067,7 @@ pub fn[TA, TB] find_opt(
 
 ///|
 /// `try_join`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] try_join(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] try_join(
   x130 : (TA) -> ((TA) -> Int64 raise) raise,
   x131 : T[TA],
   x132 : TA,
@@ -1118,7 +1118,7 @@ pub fn[TA : Eq + @lib.OCompare + @lib.OHash] map(
 
 ///|
 /// `try_concat`
-pub fn[TA : Eq + @lib.OCompare + @lib.OHash] try_concat(
+fn[TA : Eq + @lib.OCompare + @lib.OHash] try_concat(
   x138 : (TA) -> ((TA) -> Int64 raise) raise,
   x139 : T[TA],
   x140 : T[TA],
