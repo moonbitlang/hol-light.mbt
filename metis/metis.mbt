@@ -3556,419 +3556,8 @@ pub type Key = T
 pub type T1[TA] = @sorted_map.SortedMap[Key, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v1() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty(x568 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x568
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA : Compare + Hash, TB] mem(
-  x569 : TA,
-  x570 : @sorted_map.SortedMap[TA, TB],
-) -> Bool {
-  let x = x569
-  let m = x570
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA : Compare + Hash, TB] add_v1(
-  x571 : TA,
-  x572 : TB,
-  x573 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x571
-  let data = x572
-  let m = x573
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v2(x577 : TA, x578 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x577
-  let d = x578
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA : Compare + Hash, TB] remove_v2(
-  x579 : TA,
-  x580 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x579
-  let m = x580
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA : Compare + Hash, TB, TC, TD] merge_v1(
-  x581 : (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise,
-  x582 : @sorted_map.SortedMap[TA, TD],
-  x583 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x581
-  let s1 = x582
-  let s2 = x583
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold(
-  x595 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x596 : @sorted_map.SortedMap[TC, TB],
-  x597 : TA,
-) -> TA raise {
-  let f = x595
-  let m = x596
-  let accu = x597
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v2(
-  x600 : (TB) -> ((TA) -> Bool raise) raise,
-  x601 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x600
-  let m = x601
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v2(
-  x602 : (TA) -> ((TB) -> Bool raise) raise,
-  x603 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x602
-  let m = x603
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal(x608 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x608
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings(x609 : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let s = x609
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA, TB : Compare + Hash] find_v1(
-  x618 : TB,
-  x619 : @sorted_map.SortedMap[TB, TA],
-) -> TA raise {
-  let x = x618
-  let m = x619
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v2(
-  x630 : (TC) -> TB raise,
-  x631 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x630
-  let m = x631
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map2[TA] = T1[TA]
-
-///|
-/// `newMap`
-fn[TA, TB] newmap_v1(x634 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x634
-  empty_v1()
-}
-
-///|
-/// `null`
-fn[TA, TB] null_v3(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v3(x635 : TA, x636 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x635, x636)
-  singleton_v2(k, x)
-}
-
-///|
-/// `size`
-fn[TA, TB] size_v2(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal
-  f(x)
-}
-
-///|
-/// `get`
-fn[TA, TB : Compare + Hash] get_v1(
-  x637 : @sorted_map.SortedMap[TB, TA],
-  x638 : TB,
-) -> TA raise {
-  let m = x637
-  let k = x638
-  find_v1(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-fn[TA, TB : Compare + Hash] peek_v2(
-  x639 : @sorted_map.SortedMap[TB, TA],
-  x640 : TB,
-) -> TA? raise {
-  let m = x639
-  let k = x640
-  Some(find_v1(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-fn[TA : Compare + Hash, TB] insert_v1(
-  x641 : @sorted_map.SortedMap[TA, TB],
-  x642 : (TA, TB),
-) -> @sorted_map.SortedMap[TA, TB] {
-  let m = x641
-  let (k, v) = x642
-  add_v1(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v2(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA : Compare + Hash, TB] fromlist_v2(
-  x643 : @list.List[(TA, TB)],
-) -> @sorted_map.SortedMap[TA, TB] {
-  let l = x643
-  @lib.itlist(
-    fn(x644 : (TA, TB), x645 : @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] {
-      let (v, tm) = x644
-      ((x646 : @sorted_map.SortedMap[TA, TB]) => add_v1(v, tm, x646))(x645)
-    },
-    l,
-    empty_v1(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v3(
-  x647 : ((TB, TC, TA)) -> TA raise,
-  x648 : TA,
-  x649 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x647
-  let b = x648
-  let m = x649
-  @lib.fold_left(
-    fn(x650 : TA, x651 : (TB, TC)) -> TA raise {
-      let s = x650
-      let (v, tm) = x651
-      f((v, tm, s))
-    },
-    b,
-    bindings(m),
-  )
-}
-
-///|
-/// `foldr`
-fn[TA, TB, TC] foldr_v3(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x652 => {
-    x653 => x654 => foldl_v3(x652, x653, x654)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v3(
-  x655 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x655
-  (x659 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v2(
-      fn(x657 : TA) -> ((TB) -> Bool raise) {
-        let x = x657
-        fn(x658 : TB) -> Bool raise {
-          let y = x658
-          f((x, y))
-        }
-      },
-      x659,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-fn[TA : Compare + Hash, TB] indomain_v1(
-  x : TA,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise {
-  let f : (TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise = x660 => {
-    x661 => mem(x660, x661)
-  }
-  f(x)
-}
-
-///|
-/// `union`
-pub fn[TA : Compare + Hash, TB] union_v3(
-  x662 : (((TA, TB), (TA, TB))) -> TB? raise,
-  x663 : @sorted_map.SortedMap[TA, TB],
-  x664 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x662
-  let m1 = x663
-  let m2 = x664
-  let f_p : (TA) -> (((TB?, TB?)) -> TB? raise) raise = fn(
-    x665 : TA,
-  ) -> (((TB?, TB?)) -> TB? raise) {
-    let k = x665
-    fn(x666 : (TB?, TB?)) -> TB? raise {
-      match x666 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v1(
-    fn(x667 : TA) -> ((TB?) -> ((TB?) -> TB? raise) raise) {
-      let k_1 = x667
-      fn(x668 : TB?) -> ((TB?) -> TB? raise) {
-        let x_2 = x668
-        fn(x669 : TB?) -> TB? raise {
-          let y_2 = x669
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-fn[TA : Compare + Hash, TB] delete_v2(
-  x670 : @sorted_map.SortedMap[TA, TB],
-  x671 : TA,
-) -> @sorted_map.SortedMap[TA, TB] {
-  let m = x670
-  let k = x671
-  remove_v2(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA : Compare + Hash, TB, TC] mappartial_v2(
-  x672 : ((TA, TC)) -> TB? raise,
-  x673 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x672
-  let m = x673
-  fold(
-    fn(
-      x674 : TA,
-    ) -> ((TC) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) raise) {
-      let k = x674
-      fn(x675 : TC) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-        let x = x675
-        fn(x676 : @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise {
-          let acc = x676
-          match f((k, x)) {
-            Some(y) => add_v1(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v1(),
-  )
-}
-
-///|
-/// `transform`
-pub fn[TA, TB, TC] transform_v2(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x677 => {
-    x678 => map_v2(x677, x678)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v3(
-  x679 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x679
-  (x683 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v2(
-      fn(x681 : TA) -> ((TB) -> Bool raise) {
-        let k = x681
-        fn(x682 : TB) -> Bool raise {
-          let m = x682
-          f((k, m))
-        }
-      },
-      x683,
-    )
-  }
-}
 
 ///|
 /// `t`
@@ -3983,421 +3572,8 @@ pub type Key1 = T2
 pub type T3[TA] = @sorted_map.SortedMap[Key1, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v2() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v1(x686 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x686
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA : Compare + Hash, TB] mem_v1(
-  x687 : TA,
-  x688 : @sorted_map.SortedMap[TA, TB],
-) -> Bool {
-  let x = x687
-  let m = x688
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA : Compare + Hash, TB] add_v2(
-  x689 : TA,
-  x690 : TB,
-  x691 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x689
-  let data = x690
-  let m = x691
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v4(x695 : TA, x696 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x695
-  let d = x696
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA : Compare + Hash, TB] remove_v3(
-  x697 : TA,
-  x698 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x697
-  let m = x698
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA : Compare + Hash, TB, TC, TD] merge_v2(
-  x699 : (TA) -> ((TD?) -> ((TC?) -> TB? raise) raise) raise,
-  x700 : @sorted_map.SortedMap[TA, TD],
-  x701 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x699
-  let s1 = x700
-  let s2 = x701
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v1(
-  x713 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x714 : @sorted_map.SortedMap[TC, TB],
-  x715 : TA,
-) -> TA raise {
-  let f = x713
-  let m = x714
-  let accu = x715
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v4(
-  x718 : (TB) -> ((TA) -> Bool raise) raise,
-  x719 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x718
-  let m = x719
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v4(
-  x720 : (TA) -> ((TB) -> Bool raise) raise,
-  x721 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x720
-  let m = x721
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v1(x726 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x726
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v1(
-  x727 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x727
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA, TB : Compare + Hash] find_v2(
-  x736 : TB,
-  x737 : @sorted_map.SortedMap[TB, TA],
-) -> TA raise {
-  let x = x736
-  let m = x737
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v3(
-  x748 : (TC) -> TB raise,
-  x749 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x748
-  let m = x749
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map3[TA] = T3[TA]
-
-///|
-/// `newMap`
-pub fn[TA, TB] newmap_v2(x752 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x752
-  empty_v2()
-}
-
-///|
-/// `null`
-pub fn[TA, TB] null_v4(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v1
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v5(x753 : TA, x754 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x753, x754)
-  singleton_v4(k, x)
-}
-
-///|
-/// `size`
-pub fn[TA, TB] size_v3(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v1
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA, TB : Compare + Hash] get_v2(
-  x755 : @sorted_map.SortedMap[TB, TA],
-  x756 : TB,
-) -> TA raise {
-  let m = x755
-  let k = x756
-  find_v2(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-pub fn[TA, TB : Compare + Hash] peek_v3(
-  x757 : @sorted_map.SortedMap[TB, TA],
-  x758 : TB,
-) -> TA? raise {
-  let m = x757
-  let k = x758
-  Some(find_v2(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-pub fn[TA : Compare + Hash, TB] insert_v2(
-  x759 : @sorted_map.SortedMap[TA, TB],
-  x760 : (TA, TB),
-) -> @sorted_map.SortedMap[TA, TB] {
-  let m = x759
-  let (k, v) = x760
-  add_v2(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v3(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v1
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA : Compare + Hash, TB] fromlist_v3(
-  x761 : @list.List[(TA, TB)],
-) -> @sorted_map.SortedMap[TA, TB] {
-  let l = x761
-  @lib.itlist(
-    fn(x762 : (TA, TB), x763 : @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] {
-      let (v, tm) = x762
-      ((x764 : @sorted_map.SortedMap[TA, TB]) => add_v2(v, tm, x764))(x763)
-    },
-    l,
-    empty_v2(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v4(
-  x765 : ((TB, TC, TA)) -> TA raise,
-  x766 : TA,
-  x767 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x765
-  let b = x766
-  let m = x767
-  @lib.fold_left(
-    fn(x768 : TA, x769 : (TB, TC)) -> TA raise {
-      let s = x768
-      let (v, tm) = x769
-      f((v, tm, s))
-    },
-    b,
-    bindings_v1(m),
-  )
-}
-
-///|
-/// `foldr`
-pub fn[TA, TB, TC] foldr_v4(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x770 => {
-    x771 => x772 => foldl_v4(x770, x771, x772)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-pub fn[TA, TB] filter_v5(
-  x773 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x773
-  (x777 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v4(
-      fn(x775 : TA) -> ((TB) -> Bool raise) {
-        let x = x775
-        fn(x776 : TB) -> Bool raise {
-          let y = x776
-          f((x, y))
-        }
-      },
-      x777,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-pub fn[TA : Compare + Hash, TB] indomain_v2(
-  x : TA,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise {
-  let f : (TA) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) raise = x778 => {
-    x779 => mem_v1(x778, x779)
-  }
-  f(x)
-}
-
-///|
-/// `union`
-pub fn[TA : Compare + Hash, TB] union_v5(
-  x780 : (((TA, TB), (TA, TB))) -> TB? raise,
-  x781 : @sorted_map.SortedMap[TA, TB],
-  x782 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x780
-  let m1 = x781
-  let m2 = x782
-  let f_p : (TA) -> (((TB?, TB?)) -> TB? raise) raise = fn(
-    x783 : TA,
-  ) -> (((TB?, TB?)) -> TB? raise) {
-    let k = x783
-    fn(x784 : (TB?, TB?)) -> TB? raise {
-      match x784 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v2(
-    fn(x785 : TA) -> ((TB?) -> ((TB?) -> TB? raise) raise) {
-      let k_1 = x785
-      fn(x786 : TB?) -> ((TB?) -> TB? raise) {
-        let x_2 = x786
-        fn(x787 : TB?) -> TB? raise {
-          let y_2 = x787
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-pub fn[TA : Compare + Hash, TB] delete_v3(
-  x788 : @sorted_map.SortedMap[TA, TB],
-  x789 : TA,
-) -> @sorted_map.SortedMap[TA, TB] {
-  let m = x788
-  let k = x789
-  remove_v3(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA : Compare + Hash, TB, TC] mappartial_v3(
-  x790 : ((TA, TC)) -> TB? raise,
-  x791 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x790
-  let m = x791
-  fold_v1(
-    fn(
-      x792 : TA,
-    ) -> ((TC) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) raise) {
-      let k = x792
-      fn(x793 : TC) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-        let x = x793
-        fn(x794 : @sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise {
-          let acc = x794
-          match f((k, x)) {
-            Some(y) => add_v2(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v2(),
-  )
-}
-
-///|
-/// `transform`
-pub fn[TA, TB, TC] transform_v3(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x795 => {
-    x796 => map_v3(x795, x796)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA, TB] exists_v5(
-  x797 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x797
-  (x801 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v4(
-      fn(x799 : TA) -> ((TB) -> Bool raise) {
-        let k = x799
-        fn(x800 : TB) -> Bool raise {
-          let m = x800
-          f((k, m))
-        }
-      },
-      x801,
-    )
-  }
-}
 
 ///|
 /// `t`
@@ -4412,499 +3588,8 @@ pub type Elt = T4
 pub type T5 = @sorted_set.SortedSet[Elt]
 
 ///|
-/// `empty`
-fn[TA] empty_v3() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v2(x804 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x804
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA : Compare + Hash] mem_v2(
-  x805 : TA,
-  x806 : @sorted_set.SortedSet[TA],
-) -> Bool {
-  let x = x805
-  let s = x806
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn[TA : Compare + Hash] add_v3(
-  x807 : TA,
-  x808 : @sorted_set.SortedSet[TA],
-) -> @sorted_set.SortedSet[TA] {
-  let x = x807
-  let s = x808
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v6(x809 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x809
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn[TA : Compare + Hash] remove_v4(
-  x810 : TA,
-  x811 : @sorted_set.SortedSet[TA],
-) -> @sorted_set.SortedSet[TA] {
-  let x = x810
-  let s = x811
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn[TA : Compare + Hash] union_v6(
-  x812 : @sorted_set.SortedSet[TA],
-  x813 : @sorted_set.SortedSet[TA],
-) -> @sorted_set.SortedSet[TA] {
-  let s1 = x812
-  let s2 = x813
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn[TA : Compare + Hash] inter(
-  x814 : @sorted_set.SortedSet[TA],
-  x815 : @sorted_set.SortedSet[TA],
-) -> @sorted_set.SortedSet[TA] {
-  let s1 = x814
-  let s2 = x815
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn[TA : Compare + Hash] diff(
-  x818 : @sorted_set.SortedSet[TA],
-  x819 : @sorted_set.SortedSet[TA],
-) -> @sorted_set.SortedSet[TA] {
-  let s1 = x818
-  let s2 = x819
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn[TA : Compare + Hash] compare_v8(
-  x820 : @sorted_set.SortedSet[TA],
-  x821 : @sorted_set.SortedSet[TA],
-) -> Int64 {
-  let s1 = x820
-  let s2 = x821
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn[TA : Compare + Hash] equal_v4(
-  x822 : @sorted_set.SortedSet[TA],
-  x823 : @sorted_set.SortedSet[TA],
-) -> Bool {
-  let s1 = x822
-  let s2 = x823
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn[TA : Compare + Hash] subset_v1(
-  x824 : @sorted_set.SortedSet[TA],
-  x825 : @sorted_set.SortedSet[TA],
-) -> Bool {
-  let s1 = x824
-  let s2 = x825
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v2(
-  x830 : (TB) -> ((TA) -> TA raise) raise,
-  x831 : @sorted_set.SortedSet[TB],
-  x832 : TA,
-) -> TA raise {
-  let f = x830
-  let s = x831
-  let accu = x832
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v2(
-  x833 : (TA) -> Bool raise,
-  x834 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x833
-  let s = x834
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v6(
-  x835 : (TA) -> Bool raise,
-  x836 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x835
-  let s = x836
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v2(x843 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x843
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements(x844 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x844
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v2(x849 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x849
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set1 = T5
-
-///|
-/// `compare`
-pub fn[TA : Compare + Hash] compare_v9(
-  x : @sorted_set.SortedSet[TA],
-) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise {
-  let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Int64 raise) raise = x865 => {
-    x866 => compare_v8(x865, x866)
-  }
-  f(x)
-}
-
-///|
-/// `add`
-fn[TA : Compare + Hash] add_v4(
-  x867 : @sorted_set.SortedSet[TA],
-  x868 : TA,
-) -> @sorted_set.SortedSet[TA] {
-  let s = x867
-  let x = x868
-  add_v3(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v5(
-  x869 : ((TB, TA)) -> TA raise,
-  x870 : TA,
-  x871 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x869
-  let a = x870
-  let s = x871
-  fold_v2(
-    fn(x872 : TB) -> ((TA) -> TA raise) {
-      let x = x872
-      fn(x873 : TA) -> TA raise {
-        let acc = x873
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB] foldl_v5(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x874 => {
-    x875 => x876 => foldr_v5(x874, x875, x876)
-  }
-  f(x)
-}
-
-///|
-/// `member`
-fn[TA : Compare + Hash] member_v1(
-  x : TA,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : (TA) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x877 => {
-    x878 => mem_v2(x877, x878)
-  }
-  f(x)
-}
-
-///|
-/// `empty`
-fn[TA] empty_v4() -> @sorted_set.SortedSet[TA] {
-  empty_v3()
-}
-
-///|
-/// `union`
-pub fn[TA : Compare + Hash] union_v7(
-  x : @sorted_set.SortedSet[TA],
-) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise {
-  let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise = x879 => {
-    x880 => union_v6(x879, x880)
-  }
-  f(x)
-}
-
-///|
-/// `difference`
-pub fn[TA : Compare + Hash] difference_v1(
-  x : @sorted_set.SortedSet[TA],
-) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise {
-  let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise = x881 => {
-    x882 => diff(x881, x882)
-  }
-  f(x)
-}
-
-///|
-/// `toList`
-fn[TA] tolist_v4(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA] singleton_v7(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v6
-  f(x)
-}
-
-///|
-/// `null`
-fn[TA] null_v5(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v2
-  f(x)
-}
-
-///|
-/// `size`
-pub fn[TA] size_v4(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v2
-  f(x)
-}
-
-///|
-/// `pick`
-pub fn[TA] pick_v2(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v2
-  f(x)
-}
-
-///|
-/// `equal`
-pub fn[TA : Compare + Hash] equal_v5(
-  x : @sorted_set.SortedSet[TA],
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x883 => {
-    x884 => equal_v4(x883, x884)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA] exists_v7(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x885 => {
-    x886 => exists_v6(x885, x886)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA : Compare + Hash] fromlist_v4(
-  x887 : @list.List[TA],
-) -> @sorted_set.SortedSet[TA] {
-  let l = x887
-  @lib.itlist(add_v3, l, empty_v3())
-}
-
-///|
-/// `delete`
-fn[TA : Compare + Hash] delete_v4(
-  x888 : @sorted_set.SortedSet[TA],
-  x889 : TA,
-) -> @sorted_set.SortedSet[TA] {
-  let s = x888
-  let x = x889
-  remove_v4(x, s)
-}
-
-///|
-/// `subset`
-pub fn[TA : Compare + Hash] subset_v2(
-  x : @sorted_set.SortedSet[TA],
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x890 => {
-    x891 => subset_v1(x890, x891)
-  }
-  f(x)
-}
-
-///|
-/// `intersect`
-pub fn[TA : Compare + Hash] intersect_v2(
-  x : @sorted_set.SortedSet[TA],
-) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise {
-  let f : (@sorted_set.SortedSet[TA]) -> ((@sorted_set.SortedSet[TA]) -> @sorted_set.SortedSet[TA] raise) raise = x892 => {
-    x893 => inter(x892, x893)
-  }
-  f(x)
-}
-
-///|
-/// `intersectList`
-pub fn[TA : Compare + Hash] intersectlist_v1(
-  x894 : @list.List[@sorted_set.SortedSet[TA]],
-) -> @sorted_set.SortedSet[TA] {
-  match x894 {
-    Empty => empty_v3()
-    More(s, tail=ss) => @lib.itlist(inter, ss, s)
-  }
-}
-
-///|
-/// `findl`
-pub fn[TA] findl_v2(x895 : (TA) -> Bool raise, x896 : @sorted_set.SortedSet[TA]) -> TA? raise {
-  let p = x895
-  let s = x896
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x897 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x897
-    fn(x898 : TA?) -> TA? raise {
-      match x898 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v2(go, s, None)
-}
-
-///|
-/// `firstl`
-fn[TA, TB] firstl_v2(
-  x899 : (TB) -> TA? raise,
-  x900 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x899
-  let s = x900
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x901 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x901
-    fn(x902 : TA?) -> TA? raise {
-      match x902 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v2(go, s, None)
-}
-
-///|
-/// `transform`
-fn[TA, TB] transform_v4(
-  x903 : (TB) -> TA raise,
-  x904 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x903
-  let s = x904
-  fold_v2(
-    fn(x905 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x905
-      fn(x906 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x906
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-pub fn[TA] all_v2(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x907 => {
-    x908 => for_all_v2(x907, x908)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v2(
-  x909 : (TA) -> Bool raise,
-  x910 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x909
-  let s = x910
-  fold_v2(
-    fn(x911 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x911
-      fn(x912 : Int64) -> Int64 raise {
-        let c = x912
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
 
 ///|
 /// `exception Empty`
@@ -5223,412 +3908,8 @@ pub type Key2 = T6
 pub type T7[TA] = @sorted_map.SortedMap[Key2, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v5() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v3(x953 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x953
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA] mem_v3(x954 : String, x955 : @sorted_map.SortedMap[String, TA]) -> Bool {
-  let x = x954
-  let m = x955
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA] add_v6(
-  x956 : String,
-  x957 : TA,
-  x958 : @sorted_map.SortedMap[String, TA],
-) -> @sorted_map.SortedMap[Name, TA] {
-  let x = x956
-  let data = x957
-  let m = x958
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v8(x962 : TA, x963 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x962
-  let d = x963
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA] remove_v6(
-  x964 : String,
-  x965 : @sorted_map.SortedMap[String, TA],
-) -> @sorted_map.SortedMap[Name, TA] {
-  let x = x964
-  let m = x965
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA, TB, TC] merge_v4(
-  x966 : (String) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
-  x967 : @sorted_map.SortedMap[String, TC],
-  x968 : @sorted_map.SortedMap[String, TB],
-) -> @sorted_map.SortedMap[Name, TA] raise {
-  let f = x966
-  let s1 = x967
-  let s2 = x968
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v3(
-  x980 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x981 : @sorted_map.SortedMap[TC, TB],
-  x982 : TA,
-) -> TA raise {
-  let f = x980
-  let m = x981
-  let accu = x982
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v8(
-  x985 : (TB) -> ((TA) -> Bool raise) raise,
-  x986 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x985
-  let m = x986
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v7(
-  x987 : (TA) -> ((TB) -> Bool raise) raise,
-  x988 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x987
-  let m = x988
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v3(x993 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x993
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v2(
-  x994 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x994
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA] find_v4(x1003 : String, x1004 : @sorted_map.SortedMap[String, TA]) -> TA raise {
-  let x = x1003
-  let m = x1004
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v5(
-  x1015 : (TC) -> TB raise,
-  x1016 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x1015
-  let m = x1016
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map4[TA] = T7[TA]
-
-///|
-/// `newMap`
-fn[TA, TB] newmap_v3(x1019 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x1019
-  empty_v5()
-}
-
-///|
-/// `null`
-fn[TA, TB] null_v7(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v3
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v9(x1020 : TA, x1021 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x1020, x1021)
-  singleton_v8(k, x)
-}
-
-///|
-/// `size`
-fn[TA, TB] size_v6(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v3
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA] get_v3(x1022 : @sorted_map.SortedMap[String, TA], x1023 : String) -> TA raise {
-  let m = x1022
-  let k = x1023
-  find_v4(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-fn[TA] peek_v4(x1024 : @sorted_map.SortedMap[String, TA], x1025 : String) -> TA? raise {
-  let m = x1024
-  let k = x1025
-  Some(find_v4(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-fn[TA] insert_v3(
-  x1026 : @sorted_map.SortedMap[String, TA],
-  x1027 : (String, TA),
-) -> @sorted_map.SortedMap[Name, TA] {
-  let m = x1026
-  let (k, v) = x1027
-  add_v6(k, v, m)
-}
-
-///|
-/// `toList`
-fn[TA, TB] tolist_v6(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v2
-  f(x)
-}
-
-///|
-/// `fromList`
-fn[TA] fromlist_v5(
-  x1028 : @list.List[(String, TA)],
-) -> @sorted_map.SortedMap[Name, TA] {
-  let l = x1028
-  @lib.itlist(
-    fn(
-      x1029 : (String, TA),
-      x1030 : @sorted_map.SortedMap[String, TA],
-    ) -> @sorted_map.SortedMap[String, TA] {
-      let (v, tm) = x1029
-      ((x1031 : @sorted_map.SortedMap[String, TA]) => add_v6(v, tm, x1031))(x1030)
-    },
-    l,
-    empty_v5(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v6(
-  x1032 : ((TB, TC, TA)) -> TA raise,
-  x1033 : TA,
-  x1034 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x1032
-  let b = x1033
-  let m = x1034
-  @lib.fold_left(
-    fn(x1035 : TA, x1036 : (TB, TC)) -> TA raise {
-      let s = x1035
-      let (v, tm) = x1036
-      f((v, tm, s))
-    },
-    b,
-    bindings_v2(m),
-  )
-}
-
-///|
-/// `foldr`
-fn[TA, TB, TC] foldr_v6(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x1037 => {
-    x1038 => x1039 => foldl_v6(x1037, x1038, x1039)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v8(
-  x1040 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x1040
-  (x1044 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v7(
-      fn(x1042 : TA) -> ((TB) -> Bool raise) {
-        let x = x1042
-        fn(x1043 : TB) -> Bool raise {
-          let y = x1043
-          f((x, y))
-        }
-      },
-      x1044,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-fn[TA] indomain_v3(x : Name) -> ((@sorted_map.SortedMap[Name, TA]) -> Bool raise) raise {
-  let f : (Name) -> ((@sorted_map.SortedMap[Name, TA]) -> Bool raise) raise = (x1045 : String) => {
-    x1046 => mem_v3(x1045, x1046)
-  }
-  f(x)
-}
-
-///|
-/// `union`
-fn[TA] union_v9(
-  x1047 : (((String, TA), (String, TA))) -> TA? raise,
-  x1048 : @sorted_map.SortedMap[String, TA],
-  x1049 : @sorted_map.SortedMap[String, TA],
-) -> @sorted_map.SortedMap[Name, TA] raise {
-  let f = x1047
-  let m1 = x1048
-  let m2 = x1049
-  let f_p : (String) -> (((TA?, TA?)) -> TA? raise) raise = fn(
-    x1050 : String,
-  ) -> (((TA?, TA?)) -> TA? raise) {
-    let k = x1050
-    fn(x1051 : (TA?, TA?)) -> TA? raise {
-      match x1051 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v4(
-    fn(x1052 : String) -> ((TA?) -> ((TA?) -> TA? raise) raise) {
-      let k_1 = x1052
-      fn(x1053 : TA?) -> ((TA?) -> TA? raise) {
-        let x_2 = x1053
-        fn(x1054 : TA?) -> TA? raise {
-          let y_2 = x1054
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-pub fn[TA] delete_v5(
-  x1055 : @sorted_map.SortedMap[String, TA],
-  x1056 : String,
-) -> @sorted_map.SortedMap[Name, TA] {
-  let m = x1055
-  let k = x1056
-  remove_v6(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA, TB] mappartial_v4(
-  x1057 : ((String, TB)) -> TA? raise,
-  x1058 : @sorted_map.SortedMap[String, TB],
-) -> @sorted_map.SortedMap[Name, TA] raise {
-  let f = x1057
-  let m = x1058
-  fold_v3(
-    fn(
-      x1059 : String,
-    ) -> ((TB) -> ((@sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise) raise) {
-      let k = x1059
-      fn(
-        x1060 : TB,
-      ) -> ((@sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise) {
-        let x = x1060
-        fn(x1061 : @sorted_map.SortedMap[String, TA]) -> @sorted_map.SortedMap[String, TA] raise {
-          let acc = x1061
-          match f((k, x)) {
-            Some(y) => add_v6(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v5(),
-  )
-}
-
-///|
-/// `transform`
-fn[TA, TB, TC] transform_v5(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x1062 => {
-    x1063 => map_v5(x1062, x1063)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v9(
-  x1064 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x1064
-  (x1068 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v8(
-      fn(x1066 : TA) -> ((TB) -> Bool raise) {
-        let k = x1066
-        fn(x1067 : TB) -> Bool raise {
-          let m = x1067
-          f((k, m))
-        }
-      },
-      x1068,
-    )
-  }
-}
 
 ///|
 /// `elt`
@@ -5639,570 +3920,8 @@ pub type Elt1 = T6
 pub type T8 = @sorted_set.SortedSet[Elt1]
 
 ///|
-/// `empty`
-fn[TA] empty_v6() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v4(x1069 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x1069
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn mem_v4(x1070 : String, x1071 : @sorted_set.SortedSet[String]) -> Bool {
-  let x = x1070
-  let s = x1071
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn add_v7(x1072 : String, x1073 : @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[Name] {
-  let x = x1072
-  let s = x1073
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v10(x1074 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x1074
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn remove_v7(
-  x1075 : String,
-  x1076 : @sorted_set.SortedSet[String],
-) -> @sorted_set.SortedSet[Name] {
-  let x = x1075
-  let s = x1076
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn union_v10(
-  x1077 : @sorted_set.SortedSet[String],
-  x1078 : @sorted_set.SortedSet[String],
-) -> @sorted_set.SortedSet[Name] {
-  let s1 = x1077
-  let s2 = x1078
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn inter_v1(
-  x1079 : @sorted_set.SortedSet[String],
-  x1080 : @sorted_set.SortedSet[String],
-) -> @sorted_set.SortedSet[Name] {
-  let s1 = x1079
-  let s2 = x1080
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn diff_v1(
-  x1083 : @sorted_set.SortedSet[String],
-  x1084 : @sorted_set.SortedSet[String],
-) -> @sorted_set.SortedSet[Name] {
-  let s1 = x1083
-  let s2 = x1084
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn compare_v13(
-  x1085 : @sorted_set.SortedSet[String],
-  x1086 : @sorted_set.SortedSet[String],
-) -> Int64 {
-  let s1 = x1085
-  let s2 = x1086
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn equal_v8(x1087 : @sorted_set.SortedSet[String], x1088 : @sorted_set.SortedSet[String]) -> Bool {
-  let s1 = x1087
-  let s2 = x1088
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn subset_v3(
-  x1089 : @sorted_set.SortedSet[String],
-  x1090 : @sorted_set.SortedSet[String],
-) -> Bool {
-  let s1 = x1089
-  let s2 = x1090
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v4(
-  x1095 : (TB) -> ((TA) -> TA raise) raise,
-  x1096 : @sorted_set.SortedSet[TB],
-  x1097 : TA,
-) -> TA raise {
-  let f = x1095
-  let s = x1096
-  let accu = x1097
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v4(
-  x1098 : (TA) -> Bool raise,
-  x1099 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x1098
-  let s = x1099
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v10(
-  x1100 : (TA) -> Bool raise,
-  x1101 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x1100
-  let s = x1101
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v4(x1108 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x1108
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements_v1(x1109 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x1109
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v4(x1114 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x1114
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set2 = T8
-
-///|
-/// compare
-fn step_9() -> Unit {
-  compare_v14_c.set(fn(
-    x1130 : @sorted_set.SortedSet[String],
-  ) -> ((@sorted_set.SortedSet[String]) -> Int64 raise) {
-    fn(x1131 : @sorted_set.SortedSet[String]) -> Int64 { compare_v13(x1130, x1131) }
-  })
-}
-
-///|
-let compare_v14_c : @lib.Cell[
-  (@sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> Int64 raise) raise,
-] = @lib.Cell::new("compare")
-
-///|
-/// `compare`
-pub fn compare_v14(x : @sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> Int64 raise) raise {
-  compare_v14_c.get()(x)
-}
-
-///|
-/// `add`
-fn add_v8(x1132 : @sorted_set.SortedSet[String], x1133 : String) -> @sorted_set.SortedSet[Name] {
-  let s = x1132
-  let x = x1133
-  add_v7(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v7(
-  x1134 : ((TB, TA)) -> TA raise,
-  x1135 : TA,
-  x1136 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x1134
-  let a = x1135
-  let s = x1136
-  fold_v4(
-    fn(x1137 : TB) -> ((TA) -> TA raise) {
-      let x = x1137
-      fn(x1138 : TA) -> TA raise {
-        let acc = x1138
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB] foldl_v7(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x1139 => {
-    x1140 => x1141 => foldr_v7(x1139, x1140, x1141)
-  }
-  f(x)
-}
-
-///|
-/// member
-fn step_10() -> Unit {
-  member_v2_c.set(fn(
-    x1142 : String,
-  ) -> ((@sorted_set.SortedSet[String]) -> Bool raise) {
-    fn(x1143 : @sorted_set.SortedSet[String]) -> Bool { mem_v4(x1142, x1143) }
-  })
-}
-
-///|
-let member_v2_c : @lib.Cell[(Name) -> ((@sorted_set.SortedSet[Name]) -> Bool raise) raise] = @lib.Cell::new(
-  "member",
-)
-
-///|
-/// `member`
-fn member_v2(x : Name) -> ((@sorted_set.SortedSet[Name]) -> Bool raise) raise {
-  member_v2_c.get()(x)
-}
-
-///|
-/// `empty`
-fn[TA] empty_v7() -> @sorted_set.SortedSet[TA] {
-  empty_v6()
-}
-
-///|
-/// union
-fn step_11() -> Unit {
-  union_v11_c.set(fn(
-    x1144 : @sorted_set.SortedSet[String],
-  ) -> ((@sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise) {
-    fn(x1145 : @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] {
-      union_v10(x1144, x1145)
-    }
-  })
-}
-
-///|
-let union_v11_c : @lib.Cell[
-  (@sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> @sorted_set.SortedSet[Name] raise) raise,
-] = @lib.Cell::new("union")
-
-///|
-/// `union`
-fn union_v11(
-  x : @sorted_set.SortedSet[Name],
-) -> ((@sorted_set.SortedSet[Name]) -> @sorted_set.SortedSet[Name] raise) raise {
-  union_v11_c.get()(x)
-}
-
-///|
-/// difference
-fn step_12() -> Unit {
-  difference_v2_c.set(fn(
-    x1146 : @sorted_set.SortedSet[String],
-  ) -> ((@sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise) {
-    fn(x1147 : @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] {
-      diff_v1(x1146, x1147)
-    }
-  })
-}
-
-///|
-let difference_v2_c : @lib.Cell[
-  (@sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> @sorted_set.SortedSet[Name] raise) raise,
-] = @lib.Cell::new("difference")
-
-///|
-/// `difference`
-fn difference_v2(
-  x : @sorted_set.SortedSet[Name],
-) -> ((@sorted_set.SortedSet[Name]) -> @sorted_set.SortedSet[Name] raise) raise {
-  difference_v2_c.get()(x)
-}
-
-///|
-/// `toList`
-fn[TA] tolist_v7(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements_v1
-  f(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v11(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v10
-  f(x)
-}
-
-///|
-/// `null`
-pub fn[TA] null_v8(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v4
-  f(x)
-}
-
-///|
-/// `size`
-fn[TA] size_v7(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v4
-  f(x)
-}
-
-///|
-/// `pick`
-pub fn[TA] pick_v3(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v4
-  f(x)
-}
-
-///|
-/// equal
-fn step_13() -> Unit {
-  equal_v9_c.set(fn(
-    x1148 : @sorted_set.SortedSet[String],
-  ) -> ((@sorted_set.SortedSet[String]) -> Bool raise) {
-    fn(x1149 : @sorted_set.SortedSet[String]) -> Bool { equal_v8(x1148, x1149) }
-  })
-}
-
-///|
-let equal_v9_c : @lib.Cell[
-  (@sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> Bool raise) raise,
-] = @lib.Cell::new("equal")
-
-///|
-/// `equal`
-pub fn equal_v9(x : @sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> Bool raise) raise {
-  equal_v9_c.get()(x)
-}
-
-///|
-/// `exists`
-pub fn[TA] exists_v11(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x1150 => {
-    x1151 => exists_v10(x1150, x1151)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn fromlist_v6(x1152 : @list.List[String]) -> @sorted_set.SortedSet[Name] {
-  let l = x1152
-  @lib.itlist(add_v7, l, empty_v6())
-}
-
-///|
-/// `delete`
-pub fn delete_v6(
-  x1153 : @sorted_set.SortedSet[String],
-  x1154 : String,
-) -> @sorted_set.SortedSet[Name] {
-  let s = x1153
-  let x = x1154
-  remove_v7(x, s)
-}
-
-///|
-/// subset
-fn step_14() -> Unit {
-  subset_v4_c.set(fn(
-    x1155 : @sorted_set.SortedSet[String],
-  ) -> ((@sorted_set.SortedSet[String]) -> Bool raise) {
-    fn(x1156 : @sorted_set.SortedSet[String]) -> Bool { subset_v3(x1155, x1156) }
-  })
-}
-
-///|
-let subset_v4_c : @lib.Cell[
-  (@sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> Bool raise) raise,
-] = @lib.Cell::new("subset")
-
-///|
-/// `subset`
-pub fn subset_v4(x : @sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> Bool raise) raise {
-  subset_v4_c.get()(x)
-}
-
-///|
-/// intersect
-fn step_15() -> Unit {
-  intersect_v3_c.set(fn(
-    x1157 : @sorted_set.SortedSet[String],
-  ) -> ((@sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] raise) {
-    fn(x1158 : @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[String] {
-      inter_v1(x1157, x1158)
-    }
-  })
-}
-
-///|
-let intersect_v3_c : @lib.Cell[
-  (@sorted_set.SortedSet[Name]) -> ((@sorted_set.SortedSet[Name]) -> @sorted_set.SortedSet[Name] raise) raise,
-] = @lib.Cell::new("intersect")
-
-///|
-/// `intersect`
-pub fn intersect_v3(
-  x : @sorted_set.SortedSet[Name],
-) -> ((@sorted_set.SortedSet[Name]) -> @sorted_set.SortedSet[Name] raise) raise {
-  intersect_v3_c.get()(x)
-}
-
-///|
-/// `intersectList`
-pub fn intersectlist_v2(
-  x1159 : @list.List[@sorted_set.SortedSet[String]],
-) -> @sorted_set.SortedSet[Name] {
-  match x1159 {
-    Empty => empty_v6()
-    More(s, tail=ss) => @lib.itlist(inter_v1, ss, s)
-  }
-}
-
-///|
-/// `findl`
-pub fn[TA] findl_v3(
-  x1160 : (TA) -> Bool raise,
-  x1161 : @sorted_set.SortedSet[TA],
-) -> TA? raise {
-  let p = x1160
-  let s = x1161
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x1162 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x1162
-    fn(x1163 : TA?) -> TA? raise {
-      match x1163 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v4(go, s, None)
-}
-
-///|
-/// `firstl`
-pub fn[TA, TB] firstl_v3(
-  x1164 : (TB) -> TA? raise,
-  x1165 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x1164
-  let s = x1165
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x1166 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x1166
-    fn(x1167 : TA?) -> TA? raise {
-      match x1167 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v4(go, s, None)
-}
-
-///|
-/// `transform`
-pub fn[TA, TB] transform_v6(
-  x1168 : (TB) -> TA raise,
-  x1169 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x1168
-  let s = x1169
-  fold_v4(
-    fn(x1170 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x1170
-      fn(x1171 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x1171
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-pub fn[TA] all_v3(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x1172 => {
-    x1173 => for_all_v4(x1172, x1173)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v3(
-  x1174 : (TA) -> Bool raise,
-  x1175 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x1174
-  let s = x1175
-  fold_v4(
-    fn(x1176 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x1176
-      fn(x1177 : Int64) -> Int64 raise {
-        let c = x1177
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
 
 ///|
 /// `nameArity`
@@ -6333,431 +4052,8 @@ pub type Key3 = T9
 pub type T10[TA] = @sorted_map.SortedMap[Key3, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v8() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v5(x1194 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x1194
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA] mem_v5(
-  x1195 : (String, Int64),
-  x1196 : @sorted_map.SortedMap[(String, Int64), TA],
-) -> Bool {
-  let x = x1195
-  let m = x1196
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA] add_v9(
-  x1197 : (String, Int64),
-  x1198 : TA,
-  x1199 : @sorted_map.SortedMap[(String, Int64), TA],
-) -> @sorted_map.SortedMap[(Name, Int64), TA] {
-  let x = x1197
-  let data = x1198
-  let m = x1199
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v12(x1203 : TA, x1204 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x1203
-  let d = x1204
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA] remove_v8(
-  x1205 : (String, Int64),
-  x1206 : @sorted_map.SortedMap[(String, Int64), TA],
-) -> @sorted_map.SortedMap[(Name, Int64), TA] {
-  let x = x1205
-  let m = x1206
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA, TB, TC] merge_v5(
-  x1207 : ((String, Int64)) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
-  x1208 : @sorted_map.SortedMap[(String, Int64), TC],
-  x1209 : @sorted_map.SortedMap[(String, Int64), TB],
-) -> @sorted_map.SortedMap[(Name, Int64), TA] raise {
-  let f = x1207
-  let s1 = x1208
-  let s2 = x1209
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v5(
-  x1221 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x1222 : @sorted_map.SortedMap[TC, TB],
-  x1223 : TA,
-) -> TA raise {
-  let f = x1221
-  let m = x1222
-  let accu = x1223
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v12(
-  x1226 : (TB) -> ((TA) -> Bool raise) raise,
-  x1227 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x1226
-  let m = x1227
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v10(
-  x1228 : (TA) -> ((TB) -> Bool raise) raise,
-  x1229 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x1228
-  let m = x1229
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v5(x1234 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x1234
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v3(
-  x1235 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x1235
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA] find_v6(
-  x1244 : (String, Int64),
-  x1245 : @sorted_map.SortedMap[(String, Int64), TA],
-) -> TA raise {
-  let x = x1244
-  let m = x1245
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v7(
-  x1256 : (TC) -> TB raise,
-  x1257 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x1256
-  let m = x1257
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map5[TA] = T10[TA]
-
-///|
-/// `newMap`
-fn[TA, TB] newmap_v4(x1260 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x1260
-  empty_v8()
-}
-
-///|
-/// `null`
-fn[TA, TB] null_v9(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v5
-  f(x)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v13(x1261 : TA, x1262 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x1261, x1262)
-  singleton_v12(k, x)
-}
-
-///|
-/// `size`
-pub fn[TA, TB] size_v8(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v5
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA] get_v4(
-  x1263 : @sorted_map.SortedMap[(String, Int64), TA],
-  x1264 : (String, Int64),
-) -> TA raise {
-  let m = x1263
-  let k = x1264
-  find_v6(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-fn[TA] peek_v5(
-  x1265 : @sorted_map.SortedMap[(String, Int64), TA],
-  x1266 : (String, Int64),
-) -> TA? raise {
-  let m = x1265
-  let k = x1266
-  Some(find_v6(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-fn[TA] insert_v4(
-  x1267 : @sorted_map.SortedMap[(String, Int64), TA],
-  x1268 : ((String, Int64), TA),
-) -> @sorted_map.SortedMap[(Name, Int64), TA] {
-  let m = x1267
-  let (k, v) = x1268
-  add_v9(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v8(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v3
-  f(x)
-}
-
-///|
-/// `fromList`
-fn[TA] fromlist_v7(
-  x1269 : @list.List[((String, Int64), TA)],
-) -> @sorted_map.SortedMap[(Name, Int64), TA] {
-  let l = x1269
-  @lib.itlist(
-    fn(
-      x1270 : ((String, Int64), TA),
-      x1271 : @sorted_map.SortedMap[(String, Int64), TA],
-    ) -> @sorted_map.SortedMap[(String, Int64), TA] {
-      let (v, tm) = x1270
-      ((x1272 : @sorted_map.SortedMap[(String, Int64), TA]) => add_v9(v, tm, x1272))(x1271)
-    },
-    l,
-    empty_v8(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v8(
-  x1273 : ((TB, TC, TA)) -> TA raise,
-  x1274 : TA,
-  x1275 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x1273
-  let b = x1274
-  let m = x1275
-  @lib.fold_left(
-    fn(x1276 : TA, x1277 : (TB, TC)) -> TA raise {
-      let s = x1276
-      let (v, tm) = x1277
-      f((v, tm, s))
-    },
-    b,
-    bindings_v3(m),
-  )
-}
-
-///|
-/// `foldr`
-fn[TA, TB, TC] foldr_v8(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x1278 => {
-    x1279 => x1280 => foldl_v8(x1278, x1279, x1280)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-pub fn[TA, TB] filter_v11(
-  x1281 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x1281
-  (x1285 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v10(
-      fn(x1283 : TA) -> ((TB) -> Bool raise) {
-        let x = x1283
-        fn(x1284 : TB) -> Bool raise {
-          let y = x1284
-          f((x, y))
-        }
-      },
-      x1285,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-pub fn[TA] indomain_v4(
-  x : (Name, Int64),
-) -> ((@sorted_map.SortedMap[(Name, Int64), TA]) -> Bool raise) raise {
-  let f : ((Name, Int64)) -> ((@sorted_map.SortedMap[(Name, Int64), TA]) -> Bool raise) raise = (
-    x1286 : (String, Int64),
-  ) => x1287 => mem_v5(x1286, x1287)
-  f(x)
-}
-
-///|
-/// `union`
-fn[TA] union_v13(
-  x1288 : ((((String, Int64), TA), ((String, Int64), TA))) -> TA? raise,
-  x1289 : @sorted_map.SortedMap[(String, Int64), TA],
-  x1290 : @sorted_map.SortedMap[(String, Int64), TA],
-) -> @sorted_map.SortedMap[(Name, Int64), TA] raise {
-  let f = x1288
-  let m1 = x1289
-  let m2 = x1290
-  let f_p : ((String, Int64)) -> (((TA?, TA?)) -> TA? raise) raise = fn(
-    x1291 : (String, Int64),
-  ) -> (((TA?, TA?)) -> TA? raise) {
-    let k = x1291
-    fn(x1292 : (TA?, TA?)) -> TA? raise {
-      match x1292 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v5(
-    fn(x1293 : (String, Int64)) -> ((TA?) -> ((TA?) -> TA? raise) raise) {
-      let k_1 = x1293
-      fn(x1294 : TA?) -> ((TA?) -> TA? raise) {
-        let x_2 = x1294
-        fn(x1295 : TA?) -> TA? raise {
-          let y_2 = x1295
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-pub fn[TA] delete_v7(
-  x1296 : @sorted_map.SortedMap[(String, Int64), TA],
-  x1297 : (String, Int64),
-) -> @sorted_map.SortedMap[(Name, Int64), TA] {
-  let m = x1296
-  let k = x1297
-  remove_v8(k, m)
-}
-
-///|
-/// `mapPartial`
-fn[TA, TB] mappartial_v5(
-  x1298 : (((String, Int64), TB)) -> TA? raise,
-  x1299 : @sorted_map.SortedMap[(String, Int64), TB],
-) -> @sorted_map.SortedMap[(Name, Int64), TA] raise {
-  let f = x1298
-  let m = x1299
-  fold_v5(
-    fn(
-      x1300 : (String, Int64),
-    ) -> ((TB) -> ((@sorted_map.SortedMap[(String, Int64), TA]) -> @sorted_map.SortedMap[
-      (String, Int64),
-      TA,
-    ] raise) raise) {
-      let k = x1300
-      fn(
-        x1301 : TB,
-      ) -> ((@sorted_map.SortedMap[(String, Int64), TA]) -> @sorted_map.SortedMap[(String, Int64), TA] raise) {
-        let x = x1301
-        fn(
-          x1302 : @sorted_map.SortedMap[(String, Int64), TA],
-        ) -> @sorted_map.SortedMap[(String, Int64), TA] raise {
-          let acc = x1302
-          match f((k, x)) {
-            Some(y) => add_v9(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v8(),
-  )
-}
-
-///|
-/// `transform`
-fn[TA, TB, TC] transform_v7(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x1303 => {
-    x1304 => map_v7(x1303, x1304)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA, TB] exists_v13(
-  x1305 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x1305
-  (x1309 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v12(
-      fn(x1307 : TA) -> ((TB) -> Bool raise) {
-        let k = x1307
-        fn(x1308 : TB) -> Bool raise {
-          let m = x1308
-          f((k, m))
-        }
-      },
-      x1309,
-    )
-  }
-}
 
 ///|
 /// `compose`
@@ -6767,8 +4063,8 @@ fn[TA] compose(
 ) -> @sorted_map.SortedMap[(Name, Int64), TA] raise {
   let m1 = x1310
   let m2 = x1311
-  mappartial_v5(
-    fn(x1314 : ((String, Int64), String)) -> TA? raise {
+  smap_mappartial(
+    fn(x1314 : ((String, Int64), String)) -> TA? {
       ((x1312, x1313) => pk_l(m2, x1312, x1313))(x1314.0, x1314.1)
     },
     m1,
@@ -6780,9 +4076,9 @@ fn[TA, TB] pk_l(
   m2 : @sorted_map.SortedMap[(String, Int64), TA],
   x1312 : (TB, Int64),
   x1313 : String,
-) -> TA? raise {
+) -> TA? {
   let ((_, a), n) = (x1312, x1313)
-  peek_v5(m2, (n, a))
+  m2.get((n, a))
 }
 
 ///|
@@ -6794,609 +4090,13 @@ pub type Elt2 = T9
 pub type T11 = @sorted_set.SortedSet[Elt2]
 
 ///|
-/// `empty`
-fn[TA] empty_v9() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v6(x1315 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x1315
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn mem_v6(
-  x1316 : (String, Int64),
-  x1317 : @sorted_set.SortedSet[(String, Int64)],
-) -> Bool {
-  let x = x1316
-  let s = x1317
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn add_v10(
-  x1318 : (String, Int64),
-  x1319 : @sorted_set.SortedSet[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let x = x1318
-  let s = x1319
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v14(x1320 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x1320
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn remove_v9(
-  x1321 : (String, Int64),
-  x1322 : @sorted_set.SortedSet[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let x = x1321
-  let s = x1322
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn union_v14(
-  x1323 : @sorted_set.SortedSet[(String, Int64)],
-  x1324 : @sorted_set.SortedSet[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let s1 = x1323
-  let s2 = x1324
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn inter_v2(
-  x1325 : @sorted_set.SortedSet[(String, Int64)],
-  x1326 : @sorted_set.SortedSet[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let s1 = x1325
-  let s2 = x1326
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn diff_v2(
-  x1329 : @sorted_set.SortedSet[(String, Int64)],
-  x1330 : @sorted_set.SortedSet[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let s1 = x1329
-  let s2 = x1330
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn compare_v18(
-  x1331 : @sorted_set.SortedSet[(String, Int64)],
-  x1332 : @sorted_set.SortedSet[(String, Int64)],
-) -> Int64 {
-  let s1 = x1331
-  let s2 = x1332
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn equal_v12(
-  x1333 : @sorted_set.SortedSet[(String, Int64)],
-  x1334 : @sorted_set.SortedSet[(String, Int64)],
-) -> Bool {
-  let s1 = x1333
-  let s2 = x1334
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn subset_v5(
-  x1335 : @sorted_set.SortedSet[(String, Int64)],
-  x1336 : @sorted_set.SortedSet[(String, Int64)],
-) -> Bool {
-  let s1 = x1335
-  let s2 = x1336
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v6(
-  x1341 : (TB) -> ((TA) -> TA raise) raise,
-  x1342 : @sorted_set.SortedSet[TB],
-  x1343 : TA,
-) -> TA raise {
-  let f = x1341
-  let s = x1342
-  let accu = x1343
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v6(
-  x1344 : (TA) -> Bool raise,
-  x1345 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x1344
-  let s = x1345
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v14(
-  x1346 : (TA) -> Bool raise,
-  x1347 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x1346
-  let s = x1347
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v6(x1354 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x1354
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements_v2(x1355 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x1355
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v6(x1360 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x1360
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set3 = T11
 
 ///|
-/// compare
-fn step_21() -> Unit {
-  compare_v19_c.set(fn(
-    x1376 : @sorted_set.SortedSet[(String, Int64)],
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Int64 raise) {
-    fn(x1377 : @sorted_set.SortedSet[(String, Int64)]) -> Int64 {
-      compare_v18(x1376, x1377)
-    }
-  })
-}
-
-///|
-let compare_v19_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, Int64)]) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Int64 raise) raise,
-] = @lib.Cell::new("compare")
-
-///|
-/// `compare`
-pub fn compare_v19(
-  x : @sorted_set.SortedSet[(Name, Int64)],
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Int64 raise) raise {
-  compare_v19_c.get()(x)
-}
-
-///|
-/// `add`
-fn add_v11(
-  x1378 : @sorted_set.SortedSet[(String, Int64)],
-  x1379 : (String, Int64),
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let s = x1378
-  let x = x1379
-  add_v10(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v9(
-  x1380 : ((TB, TA)) -> TA raise,
-  x1381 : TA,
-  x1382 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x1380
-  let a = x1381
-  let s = x1382
-  fold_v6(
-    fn(x1383 : TB) -> ((TA) -> TA raise) {
-      let x = x1383
-      fn(x1384 : TA) -> TA raise {
-        let acc = x1384
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-pub fn[TA, TB] foldl_v9(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x1385 => {
-    x1386 => x1387 => foldr_v9(x1385, x1386, x1387)
-  }
-  f(x)
-}
-
-///|
-/// member
-fn step_22() -> Unit {
-  member_v3_c.set(fn(
-    x1388 : (String, Int64),
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) {
-    fn(x1389 : @sorted_set.SortedSet[(String, Int64)]) -> Bool { mem_v6(x1388, x1389) }
-  })
-}
-
-///|
-let member_v3_c : @lib.Cell[
-  ((Name, Int64)) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Bool raise) raise,
-] = @lib.Cell::new("member")
-
-///|
-/// `member`
-pub fn member_v3(
-  x : (Name, Int64),
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Bool raise) raise {
-  member_v3_c.get()(x)
-}
-
-///|
-/// `empty`
-fn[TA] empty_v10() -> @sorted_set.SortedSet[TA] {
-  empty_v9()
-}
-
-///|
-/// union
-fn step_23() -> Unit {
-  union_v15_c.set(fn(
-    x1390 : @sorted_set.SortedSet[(String, Int64)],
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise) {
-    fn(x1391 : @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] {
-      union_v14(x1390, x1391)
-    }
-  })
-}
-
-///|
-let union_v15_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, Int64)]) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> @sorted_set.SortedSet[
-    (Name, Int64),
-  ] raise) raise,
-] = @lib.Cell::new("union")
-
-///|
-/// `union`
-fn union_v15(
-  x : @sorted_set.SortedSet[(Name, Int64)],
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> @sorted_set.SortedSet[(Name, Int64)] raise) raise {
-  union_v15_c.get()(x)
-}
-
-///|
-/// difference
-fn step_24() -> Unit {
-  difference_v3_c.set(fn(
-    x1392 : @sorted_set.SortedSet[(String, Int64)],
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise) {
-    fn(x1393 : @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] {
-      diff_v2(x1392, x1393)
-    }
-  })
-}
-
-///|
-let difference_v3_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, Int64)]) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> @sorted_set.SortedSet[
-    (Name, Int64),
-  ] raise) raise,
-] = @lib.Cell::new("difference")
-
-///|
-/// `difference`
-pub fn difference_v3(
-  x : @sorted_set.SortedSet[(Name, Int64)],
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> @sorted_set.SortedSet[(Name, Int64)] raise) raise {
-  difference_v3_c.get()(x)
-}
-
-///|
-/// `toList`
-pub fn[TA] tolist_v9(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements_v2
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA] singleton_v15(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v14
-  f(x)
-}
-
-///|
-/// `null`
-pub fn[TA] null_v10(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v6
-  f(x)
-}
-
-///|
-/// `size`
-pub fn[TA] size_v9(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v6
-  f(x)
-}
-
-///|
-/// `pick`
-pub fn[TA] pick_v4(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v6
-  f(x)
-}
-
-///|
-/// equal
-fn step_25() -> Unit {
-  equal_v13_c.set(fn(
-    x1394 : @sorted_set.SortedSet[(String, Int64)],
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) {
-    fn(x1395 : @sorted_set.SortedSet[(String, Int64)]) -> Bool {
-      equal_v12(x1394, x1395)
-    }
-  })
-}
-
-///|
-let equal_v13_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, Int64)]) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Bool raise) raise,
-] = @lib.Cell::new("equal")
-
-///|
-/// `equal`
-pub fn equal_v13(
-  x : @sorted_set.SortedSet[(Name, Int64)],
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Bool raise) raise {
-  equal_v13_c.get()(x)
-}
-
-///|
-/// `exists`
-pub fn[TA] exists_v15(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x1396 => {
-    x1397 => exists_v14(x1396, x1397)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn fromlist_v8(
-  x1398 : @list.List[(String, Int64)],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let l = x1398
-  @lib.itlist(add_v10, l, empty_v9())
-}
-
-///|
-/// `delete`
-pub fn delete_v8(
-  x1399 : @sorted_set.SortedSet[(String, Int64)],
-  x1400 : (String, Int64),
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  let s = x1399
-  let x = x1400
-  remove_v9(x, s)
-}
-
-///|
-/// subset
-fn step_26() -> Unit {
-  subset_v6_c.set(fn(
-    x1401 : @sorted_set.SortedSet[(String, Int64)],
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> Bool raise) {
-    fn(x1402 : @sorted_set.SortedSet[(String, Int64)]) -> Bool {
-      subset_v5(x1401, x1402)
-    }
-  })
-}
-
-///|
-let subset_v6_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, Int64)]) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Bool raise) raise,
-] = @lib.Cell::new("subset")
-
-///|
-/// `subset`
-pub fn subset_v6(
-  x : @sorted_set.SortedSet[(Name, Int64)],
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> Bool raise) raise {
-  subset_v6_c.get()(x)
-}
-
-///|
-/// intersect
-fn step_27() -> Unit {
-  intersect_v4_c.set(fn(
-    x1403 : @sorted_set.SortedSet[(String, Int64)],
-  ) -> ((@sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] raise) {
-    fn(x1404 : @sorted_set.SortedSet[(String, Int64)]) -> @sorted_set.SortedSet[(String, Int64)] {
-      inter_v2(x1403, x1404)
-    }
-  })
-}
-
-///|
-let intersect_v4_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, Int64)]) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> @sorted_set.SortedSet[
-    (Name, Int64),
-  ] raise) raise,
-] = @lib.Cell::new("intersect")
-
-///|
-/// `intersect`
-pub fn intersect_v4(
-  x : @sorted_set.SortedSet[(Name, Int64)],
-) -> ((@sorted_set.SortedSet[(Name, Int64)]) -> @sorted_set.SortedSet[(Name, Int64)] raise) raise {
-  intersect_v4_c.get()(x)
-}
-
-///|
-/// `intersectList`
-pub fn intersectlist_v3(
-  x1405 : @list.List[@sorted_set.SortedSet[(String, Int64)]],
-) -> @sorted_set.SortedSet[(Name, Int64)] {
-  match x1405 {
-    Empty => empty_v9()
-    More(s, tail=ss) => @lib.itlist(inter_v2, ss, s)
-  }
-}
-
-///|
-/// `findl`
-pub fn[TA] findl_v4(
-  x1406 : (TA) -> Bool raise,
-  x1407 : @sorted_set.SortedSet[TA],
-) -> TA? raise {
-  let p = x1406
-  let s = x1407
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x1408 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x1408
-    fn(x1409 : TA?) -> TA? raise {
-      match x1409 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v6(go, s, None)
-}
-
-///|
-/// `firstl`
-pub fn[TA, TB] firstl_v4(
-  x1410 : (TB) -> TA? raise,
-  x1411 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x1410
-  let s = x1411
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x1412 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x1412
-    fn(x1413 : TA?) -> TA? raise {
-      match x1413 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v6(go, s, None)
-}
-
-///|
-/// `transform`
-pub fn[TA, TB] transform_v8(
-  x1414 : (TB) -> TA raise,
-  x1415 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x1414
-  let s = x1415
-  fold_v6(
-    fn(x1416 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x1416
-      fn(x1417 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x1417
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-fn[TA] all_v4(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x1418 => {
-    x1419 => for_all_v6(x1418, x1419)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v4(
-  x1420 : (TA) -> Bool raise,
-  x1421 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x1420
-  let s = x1421
-  fold_v6(
-    fn(x1422 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x1422
-      fn(x1423 : Int64) -> Int64 raise {
-        let c = x1423
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
-
-///|
 /// allNullary
-fn step_28() -> Unit raise {
-  allnullary_c.set(all_v4(nullary))
+fn step_28() -> Unit {
+  allnullary_c.set(sset_all(nullary))
 }
 
 ///|
@@ -7567,10 +4267,10 @@ fn functions(x1435 : Term) -> @sorted_set.SortedSet[(Name, Int64)] raise {
       Empty => fs
       More(Term::Var(_), tail=tms) => letc(fs, tms)
       More(Term::Fn((n, l)), tail=tms_1) =>
-        letc(add_v11(fs, (n, Int::to_int64(@lib.length(l)))), l.concat(tms_1))
+        letc(fs.insert((n, Int::to_int64(@lib.length(l)))), l.concat(tms_1))
     }
   }
-  letc(empty_v10(), @list.List([tm]))
+  letc(@sorted_set.SortedSet::empty(), @list.List([tm]))
 }
 
 ///|
@@ -7585,10 +4285,10 @@ fn functionnames(x1438 : Term) -> @sorted_set.SortedSet[Name] raise {
     match x1440 {
       Empty => fs
       More(Term::Var(_), tail=tms) => letc(fs, tms)
-      More(Term::Fn((n, l)), tail=tms_1) => letc(add_v8(fs, n), l.concat(tms_1))
+      More(Term::Fn((n, l)), tail=tms_1) => letc(fs.insert(n), l.concat(tms_1))
     }
   }
-  letc(empty_v7(), @list.List([tm]))
+  letc(@sorted_set.SortedSet::empty(), @list.List([tm]))
 }
 
 ///|
@@ -7914,11 +4614,11 @@ fn step_34() -> Unit {
     let vs = x1480
     match x1481 {
       Empty => vs
-      More(Term::Var(v), tail=tms) => free(add_v8(vs, v), tms)
+      More(Term::Var(v), tail=tms) => free(vs.insert(v), tms)
       More(Term::Fn((_, args)), tail=tms_1) => free(vs, args.concat(tms_1))
     }
   }
-  freevarslist_c.set((x1482 : @list.List[Term]) => free(empty_v7(), x1482))
+  freevarslist_c.set((x1482 : @list.List[Term]) => free(@sorted_set.SortedSet::empty(), x1482))
 }
 
 ///|
@@ -7961,10 +4661,10 @@ pub fn newvars(x1485 : Int64) -> @list.List[Term] raise {
 
 ///|
 /// `avoid`
-fn avoid(x1487 : @sorted_set.SortedSet[String], x1488 : String) -> Bool raise {
+fn avoid(x1487 : @sorted_set.SortedSet[String], x1488 : String) -> Bool {
   let av = x1487
   let n = x1488
-  member_v2(n)(av)
+  sset_member(n)(av)
 }
 
 ///|
@@ -8351,7 +5051,7 @@ pub extend Subst with Hash::{hash, hash_combine}
 ///|
 /// empty
 fn step_42() -> Unit {
-  empty_v13_c.set(Subst::Subst(newmap_v3(())))
+  empty_v13_c.set(Subst::Subst(@sorted_map.SortedMap::empty()))
 }
 
 ///|
@@ -8367,7 +5067,7 @@ fn empty_v13() -> Subst {
 /// `null`
 fn null_v11(x1658 : Subst) -> Bool {
   match x1658 {
-    Subst::Subst(m) => null_v7(m)
+    Subst::Subst(m) => m.is_empty()
   }
 }
 
@@ -8375,7 +5075,7 @@ fn null_v11(x1658 : Subst) -> Bool {
 /// `size`
 pub fn size_v10(x1659 : Subst) -> Int64 {
   match x1659 {
-    Subst::Subst(m) => size_v6(m)
+    Subst::Subst(m) => Int::to_int64(m.length())
   }
 }
 
@@ -8384,9 +5084,9 @@ pub fn size_v10(x1659 : Subst) -> Int64 {
 fn peek_v6(x1660 : Subst) -> ((Name) -> Term? raise) {
   match x1660 {
     Subst::Subst(m) =>
-      fn(x1661 : String) -> Term? raise {
+      fn(x1661 : String) -> Term? {
         let v = x1661
-        peek_v4(m, v)
+        m.get(v)
       }
   }
 }
@@ -8398,7 +5098,7 @@ fn insert_v5(x1662 : Subst) -> (((Name, Term)) -> Subst raise) {
     Subst::Subst(m) =>
       fn(x1663 : (String, Term)) -> Subst {
         let v_tm = x1663
-        Subst::Subst(insert_v3(m, v_tm))
+        Subst::Subst(smap_insert(m, v_tm))
       }
   }
 }
@@ -8414,7 +5114,7 @@ fn singleton_v18(x1664 : (String, Term)) -> Subst raise {
 /// `toList`
 fn tolist_v10(x1665 : Subst) -> @list.List[(Key2, Term)] {
   match x1665 {
-    Subst::Subst(m) => tolist_v6(m)
+    Subst::Subst(m) => @list.List(m.to_array())
   }
 }
 
@@ -8422,7 +5122,7 @@ fn tolist_v10(x1665 : Subst) -> @list.List[(Key2, Term)] {
 /// `fromList`
 fn fromlist_v9(x1666 : @list.List[(String, Term)]) -> Subst {
   let l = x1666
-  Subst::Subst(fromlist_v5(l))
+  Subst::Subst(smap_fromlist(l))
 }
 
 ///|
@@ -8435,7 +5135,7 @@ fn[TA] foldl_v10(
   let f = x1667
   let b = x1668
   match x1669 {
-    Subst::Subst(m) => foldl_v6(f, b, m)
+    Subst::Subst(m) => smap_foldl(f, b, m)
   }
 }
 
@@ -8449,7 +5149,7 @@ pub fn[TA] foldr_v10(
   let f = x1670
   let b = x1671
   match x1672 {
-    Subst::Subst(m) => foldr_v6(f)(b)(m)
+    Subst::Subst(m) => smap_foldr(f)(b)(m)
   }
 }
 
@@ -8464,9 +5164,9 @@ fn normalize(x1673 : Subst) -> Subst raise {
         let (v, tm) = x1674
         !equalvar(v, tm)
       }
-      let m_p = filter_v8(isnotid)(m)
-      let t1675 = size_v6(m_p)
-      if size_v6(m) == t1675 {
+      let m_p = smap_filter(isnotid)(m)
+      let t1675 = Int::to_int64(m_p.length())
+      if Int::to_int64(m.length()) == t1675 {
         sub
       } else {
         Subst::Subst(m_p)
@@ -8513,14 +5213,14 @@ pub fn restrict(x1680 : Subst) -> ((@sorted_set.SortedSet[Name]) -> Subst raise)
     Subst::Subst(m) as sub =>
       fn(x1681 : @sorted_set.SortedSet[String]) -> Subst raise {
         let varset = x1681
-        let m_p = filter_v8(fn(x1684 : (String, Term)) -> Bool raise {
+        let m_p = smap_filter(fn(x1684 : (String, Term)) -> Bool {
           ((x1682, x1683) => isrestrictedvar_l(varset, x1682, x1683))(
             x1684.0,
             x1684.1,
           )
         })(m)
-        let t1685 = size_v6(m_p)
-        if size_v6(m) == t1685 {
+        let t1685 = Int::to_int64(m_p.length())
+        if Int::to_int64(m.length()) == t1685 {
           sub
         } else {
           Subst::Subst(m_p)
@@ -8534,9 +5234,9 @@ fn[TA] isrestrictedvar_l(
   varset : @sorted_set.SortedSet[String],
   x1682 : String,
   x1683 : TA,
-) -> Bool raise {
+) -> Bool {
   let (v, _) = (x1682, x1683)
-  member_v2(v)(varset)
+  sset_member(v)(varset)
 }
 
 ///|
@@ -8546,14 +5246,14 @@ fn remove_v12(x1686 : Subst) -> ((@sorted_set.SortedSet[Name]) -> Subst raise) {
     Subst::Subst(m) as sub =>
       fn(x1687 : @sorted_set.SortedSet[String]) -> Subst raise {
         let varset = x1687
-        let m_p = filter_v8(fn(x1690 : (String, Term)) -> Bool raise {
+        let m_p = smap_filter(fn(x1690 : (String, Term)) -> Bool {
           ((x1688, x1689) => isrestrictedvar_l_1(varset, x1688, x1689))(
             x1690.0,
             x1690.1,
           )
         })(m)
-        let t1691 = size_v6(m_p)
-        if size_v6(m) == t1691 {
+        let t1691 = Int::to_int64(m_p.length())
+        if Int::to_int64(m.length()) == t1691 {
           sub
         } else {
           Subst::Subst(m_p)
@@ -8567,9 +5267,9 @@ fn[TA] isrestrictedvar_l_1(
   varset : @sorted_set.SortedSet[String],
   x1688 : String,
   x1689 : TA,
-) -> Bool raise {
+) -> Bool {
   let (v, _) = (x1688, x1689)
-  !member_v2(v)(varset)
+  !sset_member(v)(varset)
 }
 
 ///|
@@ -8589,7 +5289,7 @@ fn compose_v1(x1692 : Subst) -> ((Subst) -> Subst raise) {
         if null_v11(sub2) {
           sub1
         } else {
-          foldl_v6(f, sub2, m1)
+          smap_foldl(f, sub2, m1)
         }
       }
   }
@@ -8603,13 +5303,13 @@ fn union_v18(x1696 : Subst) -> ((Subst) -> Subst raise) {
       fn(x1697 : Subst) -> Subst raise {
         match x1697 {
           Subst::Subst(m2) as s2 =>
-            if null_v7(m1) {
+            if m1.is_empty() {
               s2
-            } else if null_v7(m2) {
+            } else if m2.is_empty() {
               s1
             } else {
               Subst::Subst(
-                union_v9(
+                smap_union(
                   fn(x1700 : ((String, Term), (String, Term))) -> Term? raise {
                     compatible_l(x1700.0, x1700.1)
                   },
@@ -8643,16 +5343,16 @@ fn invert(x1701 : Subst) -> Subst raise {
       ) -> @sorted_map.SortedMap[String, Term] raise {
         match x1702 {
           (v, Term::Var(w), s) =>
-            if indomain_v3(w)(s) {
+            if smap_indomain(w)(s) {
               raise Failure("Substitute.invert: non-injective")
             } else {
-              insert_v3(s, (w, Term::Var(v)))
+              smap_insert(s, (w, Term::Var(v)))
             }
           (_, Term::Fn(_), _) =>
             raise Failure("Substitute.invert: non-variable")
         }
       }
-      Subst::Subst(foldl_v6(inv, newmap_v3(()), m))
+      Subst::Subst(smap_foldl(inv, @sorted_map.SortedMap::empty(), m))
     }
   }
 }
@@ -8685,7 +5385,7 @@ fn freshvars(x1704 : @sorted_set.SortedSet[String]) -> Subst raise {
     let t1706 = (v, newvar(()))
     insert_v5(m)(t1706)
   }
-  foldl_v7(add_1)(empty_v13())(s)
+  sset_foldl(add_1)(empty_v13())(s)
 }
 
 ///|
@@ -8696,7 +5396,7 @@ fn step_44() -> Unit {
       fn(x1710 : (String, Term, @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] {
         add_l(x1710.0, x1710.1, x1710.2)
       },
-      empty_v7(),
+      @sorted_set.SortedSet::empty(),
       x1711,
     )
   })
@@ -8720,7 +5420,7 @@ fn[TA] add_l(
   x1709 : @sorted_set.SortedSet[String],
 ) -> @sorted_set.SortedSet[Name] {
   let (v, _, s) = (x1707, x1708, x1709)
-  add_v8(s, v)
+  s.insert(v)
 }
 
 ///|
@@ -8731,7 +5431,7 @@ fn step_45() -> Unit {
       fn(x1716 : (String, Term, @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] raise {
         add_l_1(x1716.0, x1716.1, x1716.2)
       },
-      empty_v7(),
+      @sorted_set.SortedSet::empty(),
       x1717,
     )
   })
@@ -8756,7 +5456,7 @@ fn[TA] add_l_1(
 ) -> @sorted_set.SortedSet[Name] raise {
   let (_, t, s) = (x1712, x1713, x1714)
   let t1715 = freevars(t)
-  union_v11(s)(t1715)
+  sset_union(s)(t1715)
 }
 
 ///|
@@ -8767,9 +5467,9 @@ fn step_46() -> Unit {
   ) -> @sorted_set.SortedSet[String] raise {
     let (v, t, s) = x1718
     let t1719 = freevars(t)
-    union_v11(add_v8(s, v))(t1719)
+    sset_union(s.insert(v))(t1719)
   }
-  freevars_v1_c.set((x1720 : Subst) => foldl_v10(add_1, empty_v7(), x1720))
+  freevars_v1_c.set((x1720 : Subst) => foldl_v10(add_1, @sorted_set.SortedSet::empty(), x1720))
 }
 
 ///|
@@ -8793,7 +5493,7 @@ fn step_47() -> Unit {
       ) -> @sorted_set.SortedSet[(String, Int64)] raise {
         add_l_2(x1725.0, x1725.1, x1725.2)
       },
-      empty_v10(),
+      @sorted_set.SortedSet::empty(),
       x1726,
     )
   })
@@ -8818,7 +5518,7 @@ fn[TA] add_l_2(
 ) -> @sorted_set.SortedSet[(Name, Int64)] raise {
   let (_, t, s) = (x1721, x1722, x1723)
   let t1724 = functions(t)
-  union_v15(s)(t1724)
+  sset_union(s)(t1724)
 }
 
 ///|
@@ -8992,13 +5692,13 @@ fn step_48() -> Unit {
     x1750 : (Term, @sorted_set.SortedSet[(String, Int64)]),
   ) -> @sorted_set.SortedSet[(String, Int64)] raise {
     let (tm, acc) = x1750
-    union_v15(functions(tm))(acc)
+    sset_union(functions(tm))(acc)
   }
   functions_v2_c.set(fn(
     x1751 : (String, @list.List[Term]),
   ) -> @sorted_set.SortedSet[(String, Int64)] raise {
     let atm = x1751
-    foldl(f, empty_v10(), arguments(atm.0, atm.1))
+    foldl(f, @sorted_set.SortedSet::empty(), arguments(atm.0, atm.1))
   })
 }
 
@@ -9020,13 +5720,13 @@ fn step_49() -> Unit {
     x1752 : (Term, @sorted_set.SortedSet[String]),
   ) -> @sorted_set.SortedSet[String] raise {
     let (tm, acc) = x1752
-    union_v11(functionnames(tm))(acc)
+    sset_union(functionnames(tm))(acc)
   }
   functionnames_v1_c.set(fn(
     x1753 : (String, @list.List[Term]),
   ) -> @sorted_set.SortedSet[String] raise {
     let atm = x1753
-    foldl(f, empty_v7(), arguments(atm.0, atm.1))
+    foldl(f, @sorted_set.SortedSet::empty(), arguments(atm.0, atm.1))
   })
 }
 
@@ -9238,13 +5938,13 @@ fn step_50() -> Unit {
     x1786 : (Term, @sorted_set.SortedSet[String]),
   ) -> @sorted_set.SortedSet[String] raise {
     let (tm, acc) = x1786
-    union_v11(freevars(tm))(acc)
+    sset_union(freevars(tm))(acc)
   }
   freevars_v2_c.set(fn(
     x1787 : (String, @list.List[Term]),
   ) -> @sorted_set.SortedSet[String] raise {
     let atm = x1787
-    foldl(f, empty_v7(), arguments(atm.0, atm.1))
+    foldl(f, @sorted_set.SortedSet::empty(), arguments(atm.0, atm.1))
   })
 }
 
@@ -9513,438 +6213,8 @@ pub type Key5 = T15
 pub type T16[TA] = @sorted_map.SortedMap[Key5, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v14() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v9(x1820 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x1820
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA] mem_v9(
-  x1821 : (String, @list.List[Term]),
-  x1822 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-) -> Bool {
-  let x = x1821
-  let m = x1822
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA] add_v14(
-  x1823 : (String, @list.List[Term]),
-  x1824 : TA,
-  x1825 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] {
-  let x = x1823
-  let data = x1824
-  let m = x1825
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v19(x1829 : TA, x1830 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x1829
-  let d = x1830
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA] remove_v13(
-  x1831 : (String, @list.List[Term]),
-  x1832 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] {
-  let x = x1831
-  let m = x1832
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA, TB, TC] merge_v7(
-  x1833 : ((String, @list.List[Term])) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
-  x1834 : @sorted_map.SortedMap[(String, @list.List[Term]), TC],
-  x1835 : @sorted_map.SortedMap[(String, @list.List[Term]), TB],
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] raise {
-  let f = x1833
-  let s1 = x1834
-  let s2 = x1835
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v9(
-  x1847 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x1848 : @sorted_map.SortedMap[TC, TB],
-  x1849 : TA,
-) -> TA raise {
-  let f = x1847
-  let m = x1848
-  let accu = x1849
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v18(
-  x1852 : (TB) -> ((TA) -> Bool raise) raise,
-  x1853 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x1852
-  let m = x1853
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v15(
-  x1854 : (TA) -> ((TB) -> Bool raise) raise,
-  x1855 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x1854
-  let m = x1855
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v9(x1860 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x1860
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v5(
-  x1861 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x1861
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA] find_v12(
-  x1870 : (String, @list.List[Term]),
-  x1871 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-) -> TA raise {
-  let x = x1870
-  let m = x1871
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v11(
-  x1882 : (TC) -> TB raise,
-  x1883 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x1882
-  let m = x1883
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map6[TA] = T16[TA]
-
-///|
-/// `newMap`
-pub fn[TA, TB] newmap_v5(x1886 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x1886
-  empty_v14()
-}
-
-///|
-/// `null`
-pub fn[TA, TB] null_v12(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v9
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v20(x1887 : TA, x1888 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x1887, x1888)
-  singleton_v19(k, x)
-}
-
-///|
-/// `size`
-pub fn[TA, TB] size_v11(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v9
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA] get_v5(
-  x1889 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-  x1890 : (String, @list.List[Term]),
-) -> TA raise {
-  let m = x1889
-  let k = x1890
-  find_v12(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-pub fn[TA] peek_v7(
-  x1891 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-  x1892 : (String, @list.List[Term]),
-) -> TA? raise {
-  let m = x1891
-  let k = x1892
-  Some(find_v12(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-pub fn[TA] insert_v6(
-  x1893 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-  x1894 : ((String, @list.List[Term]), TA),
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] {
-  let m = x1893
-  let (k, v) = x1894
-  add_v14(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v11(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v5
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA] fromlist_v10(
-  x1895 : @list.List[((String, @list.List[Term]), TA)],
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] {
-  let l = x1895
-  @lib.itlist(
-    fn(
-      x1896 : ((String, @list.List[Term]), TA),
-      x1897 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-    ) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] {
-      let (v, tm) = x1896
-      ((x1898 : @sorted_map.SortedMap[(String, @list.List[Term]), TA]) => {
-        add_v14(v, tm, x1898)
-      })(x1897)
-    },
-    l,
-    empty_v14(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v11(
-  x1899 : ((TB, TC, TA)) -> TA raise,
-  x1900 : TA,
-  x1901 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x1899
-  let b = x1900
-  let m = x1901
-  @lib.fold_left(
-    fn(x1902 : TA, x1903 : (TB, TC)) -> TA raise {
-      let s = x1902
-      let (v, tm) = x1903
-      f((v, tm, s))
-    },
-    b,
-    bindings_v5(m),
-  )
-}
-
-///|
-/// `foldr`
-pub fn[TA, TB, TC] foldr_v11(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x1904 => {
-    x1905 => x1906 => foldl_v11(x1904, x1905, x1906)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-pub fn[TA, TB] filter_v16(
-  x1907 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x1907
-  (x1911 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v15(
-      fn(x1909 : TA) -> ((TB) -> Bool raise) {
-        let x = x1909
-        fn(x1910 : TB) -> Bool raise {
-          let y = x1910
-          f((x, y))
-        }
-      },
-      x1911,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-pub fn[TA] indomain_v5(
-  x : (Name, @list.List[Term]),
-) -> ((@sorted_map.SortedMap[(Name, @list.List[Term]), TA]) -> Bool raise) raise {
-  let f : ((Name, @list.List[Term])) -> ((@sorted_map.SortedMap[(Name, @list.List[Term]), TA]) -> Bool raise) raise = (
-    x1912 : (String, @list.List[Term]),
-  ) => x1913 => mem_v9(x1912, x1913)
-  f(x)
-}
-
-///|
-/// `union`
-pub fn[TA] union_v20(
-  x1914 : ((((String, @list.List[Term]), TA), ((String, @list.List[Term]), TA))) -> TA? raise,
-  x1915 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-  x1916 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] raise {
-  let f = x1914
-  let m1 = x1915
-  let m2 = x1916
-  let f_p : ((String, @list.List[Term])) -> (((TA?, TA?)) -> TA? raise) raise = fn(
-    x1917 : (String, @list.List[Term]),
-  ) -> (((TA?, TA?)) -> TA? raise) {
-    let k = x1917
-    fn(x1918 : (TA?, TA?)) -> TA? raise {
-      match x1918 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v7(
-    fn(
-      x1919 : (String, @list.List[Term]),
-    ) -> ((TA?) -> ((TA?) -> TA? raise) raise) {
-      let k_1 = x1919
-      fn(x1920 : TA?) -> ((TA?) -> TA? raise) {
-        let x_2 = x1920
-        fn(x1921 : TA?) -> TA? raise {
-          let y_2 = x1921
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-pub fn[TA] delete_v9(
-  x1922 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-  x1923 : (String, @list.List[Term]),
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] {
-  let m = x1922
-  let k = x1923
-  remove_v13(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA, TB] mappartial_v6(
-  x1924 : (((String, @list.List[Term]), TB)) -> TA? raise,
-  x1925 : @sorted_map.SortedMap[(String, @list.List[Term]), TB],
-) -> @sorted_map.SortedMap[(Name, @list.List[Term]), TA] raise {
-  let f = x1924
-  let m = x1925
-  fold_v9(
-    fn(
-      x1926 : (String, @list.List[Term]),
-    ) -> ((TB) -> ((@sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[
-      (String, @list.List[Term]),
-      TA,
-    ] raise) raise) {
-      let k = x1926
-      fn(
-        x1927 : TB,
-      ) -> ((@sorted_map.SortedMap[(String, @list.List[Term]), TA]) -> @sorted_map.SortedMap[
-        (String, @list.List[Term]),
-        TA,
-      ] raise) {
-        let x = x1927
-        fn(
-          x1928 : @sorted_map.SortedMap[(String, @list.List[Term]), TA],
-        ) -> @sorted_map.SortedMap[(String, @list.List[Term]), TA] raise {
-          let acc = x1928
-          match f((k, x)) {
-            Some(y) => add_v14(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v14(),
-  )
-}
-
-///|
-/// `transform`
-pub fn[TA, TB, TC] transform_v9(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x1929 => {
-    x1930 => map_v11(x1929, x1930)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA, TB] exists_v19(
-  x1931 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x1931
-  (x1935 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v18(
-      fn(x1933 : TA) -> ((TB) -> Bool raise) {
-        let k = x1933
-        fn(x1934 : TB) -> Bool raise {
-          let m = x1934
-          f((k, m))
-        }
-      },
-      x1935,
-    )
-  }
-}
 
 ///|
 /// `elt`
@@ -9955,618 +6225,8 @@ pub type Elt4 = T15
 pub type T17 = @sorted_set.SortedSet[Elt4]
 
 ///|
-/// `empty`
-fn[TA] empty_v15() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v10(x1936 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x1936
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn mem_v10(
-  x1937 : (String, @list.List[Term]),
-  x1938 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> Bool {
-  let x = x1937
-  let s = x1938
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn add_v15(
-  x1939 : (String, @list.List[Term]),
-  x1940 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let x = x1939
-  let s = x1940
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v21(x1941 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x1941
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn remove_v14(
-  x1942 : (String, @list.List[Term]),
-  x1943 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let x = x1942
-  let s = x1943
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn union_v21(
-  x1944 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x1945 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let s1 = x1944
-  let s2 = x1945
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn inter_v4(
-  x1946 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x1947 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let s1 = x1946
-  let s2 = x1947
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn diff_v4(
-  x1950 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x1951 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let s1 = x1950
-  let s2 = x1951
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn compare_v27(
-  x1952 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x1953 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> Int64 {
-  let s1 = x1952
-  let s2 = x1953
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn equal_v19(
-  x1954 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x1955 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> Bool {
-  let s1 = x1954
-  let s2 = x1955
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn subset_v8(
-  x1956 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x1957 : @sorted_set.SortedSet[(String, @list.List[Term])],
-) -> Bool {
-  let s1 = x1956
-  let s2 = x1957
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v10(
-  x1962 : (TB) -> ((TA) -> TA raise) raise,
-  x1963 : @sorted_set.SortedSet[TB],
-  x1964 : TA,
-) -> TA raise {
-  let f = x1962
-  let s = x1963
-  let accu = x1964
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v10(
-  x1965 : (TA) -> Bool raise,
-  x1966 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x1965
-  let s = x1966
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v20(
-  x1967 : (TA) -> Bool raise,
-  x1968 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x1967
-  let s = x1968
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v10(x1975 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x1975
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements_v4(x1976 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x1976
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v10(x1981 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x1981
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set4 = T17
-
-///|
-/// compare
-fn step_56() -> Unit {
-  compare_v28_c.set(fn(
-    x1997 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Int64 raise) {
-    fn(x1998 : @sorted_set.SortedSet[(String, @list.List[Term])]) -> Int64 {
-      compare_v27(x1997, x1998)
-    }
-  })
-}
-
-///|
-let compare_v28_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, @list.List[Term])]) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Int64 raise) raise,
-] = @lib.Cell::new("compare")
-
-///|
-/// `compare`
-pub fn compare_v28(
-  x : @sorted_set.SortedSet[(Name, @list.List[Term])],
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Int64 raise) raise {
-  compare_v28_c.get()(x)
-}
-
-///|
-/// `add`
-fn add_v16(
-  x1999 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x2000 : (String, @list.List[Term]),
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let s = x1999
-  let x = x2000
-  add_v15(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v12(
-  x2001 : ((TB, TA)) -> TA raise,
-  x2002 : TA,
-  x2003 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x2001
-  let a = x2002
-  let s = x2003
-  fold_v10(
-    fn(x2004 : TB) -> ((TA) -> TA raise) {
-      let x = x2004
-      fn(x2005 : TA) -> TA raise {
-        let acc = x2005
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-pub fn[TA, TB] foldl_v12(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x2006 => {
-    x2007 => x2008 => foldr_v12(x2006, x2007, x2008)
-  }
-  f(x)
-}
-
-///|
-/// member
-fn step_57() -> Unit {
-  member_v4_c.set(fn(
-    x2009 : (String, @list.List[Term]),
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) {
-    fn(x2010 : @sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool {
-      mem_v10(x2009, x2010)
-    }
-  })
-}
-
-///|
-let member_v4_c : @lib.Cell[
-  ((Name, @list.List[Term])) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Bool raise) raise,
-] = @lib.Cell::new("member")
-
-///|
-/// `member`
-fn member_v4(
-  x : (Name, @list.List[Term]),
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Bool raise) raise {
-  member_v4_c.get()(x)
-}
-
-///|
-/// `empty`
-fn[TA] empty_v16() -> @sorted_set.SortedSet[TA] {
-  empty_v15()
-}
-
-///|
-/// union
-fn step_58() -> Unit {
-  union_v22_c.set(fn(
-    x2011 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[
-    (String, @list.List[Term]),
-  ] raise) {
-    fn(
-      x2012 : @sorted_set.SortedSet[(String, @list.List[Term])],
-    ) -> @sorted_set.SortedSet[(String, @list.List[Term])] {
-      union_v21(x2011, x2012)
-    }
-  })
-}
-
-///|
-let union_v22_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, @list.List[Term])]) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> @sorted_set.SortedSet[
-    (Name, @list.List[Term]),
-  ] raise) raise,
-] = @lib.Cell::new("union")
-
-///|
-/// `union`
-pub fn union_v22(
-  x : @sorted_set.SortedSet[(Name, @list.List[Term])],
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> @sorted_set.SortedSet[(Name, @list.List[Term])] raise) raise {
-  union_v22_c.get()(x)
-}
-
-///|
-/// difference
-fn step_59() -> Unit {
-  difference_v4_c.set(fn(
-    x2013 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[
-    (String, @list.List[Term]),
-  ] raise) {
-    fn(
-      x2014 : @sorted_set.SortedSet[(String, @list.List[Term])],
-    ) -> @sorted_set.SortedSet[(String, @list.List[Term])] {
-      diff_v4(x2013, x2014)
-    }
-  })
-}
-
-///|
-let difference_v4_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, @list.List[Term])]) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> @sorted_set.SortedSet[
-    (Name, @list.List[Term]),
-  ] raise) raise,
-] = @lib.Cell::new("difference")
-
-///|
-/// `difference`
-pub fn difference_v4(
-  x : @sorted_set.SortedSet[(Name, @list.List[Term])],
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> @sorted_set.SortedSet[(Name, @list.List[Term])] raise) raise {
-  difference_v4_c.get()(x)
-}
-
-///|
-/// `toList`
-pub fn[TA] tolist_v12(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements_v4
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA] singleton_v22(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v21
-  f(x)
-}
-
-///|
-/// `null`
-pub fn[TA] null_v13(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v10
-  f(x)
-}
-
-///|
-/// `size`
-pub fn[TA] size_v12(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v10
-  f(x)
-}
-
-///|
-/// `pick`
-pub fn[TA] pick_v5(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v10
-  f(x)
-}
-
-///|
-/// equal
-fn step_60() -> Unit {
-  equal_v20_c.set(fn(
-    x2015 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) {
-    fn(x2016 : @sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool {
-      equal_v19(x2015, x2016)
-    }
-  })
-}
-
-///|
-let equal_v20_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, @list.List[Term])]) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Bool raise) raise,
-] = @lib.Cell::new("equal")
-
-///|
-/// `equal`
-pub fn equal_v20(
-  x : @sorted_set.SortedSet[(Name, @list.List[Term])],
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Bool raise) raise {
-  equal_v20_c.get()(x)
-}
-
-///|
-/// `exists`
-pub fn[TA] exists_v21(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2017 => {
-    x2018 => exists_v20(x2017, x2018)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn fromlist_v11(
-  x2019 : @list.List[(String, @list.List[Term])],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let l = x2019
-  @lib.itlist(add_v15, l, empty_v15())
-}
-
-///|
-/// `delete`
-pub fn delete_v10(
-  x2020 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  x2021 : (String, @list.List[Term]),
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  let s = x2020
-  let x = x2021
-  remove_v14(x, s)
-}
-
-///|
-/// subset
-fn step_61() -> Unit {
-  subset_v9_c.set(fn(
-    x2022 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool raise) {
-    fn(x2023 : @sorted_set.SortedSet[(String, @list.List[Term])]) -> Bool {
-      subset_v8(x2022, x2023)
-    }
-  })
-}
-
-///|
-let subset_v9_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, @list.List[Term])]) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Bool raise) raise,
-] = @lib.Cell::new("subset")
-
-///|
-/// `subset`
-pub fn subset_v9(
-  x : @sorted_set.SortedSet[(Name, @list.List[Term])],
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> Bool raise) raise {
-  subset_v9_c.get()(x)
-}
-
-///|
-/// intersect
-fn step_62() -> Unit {
-  intersect_v5_c.set(fn(
-    x2024 : @sorted_set.SortedSet[(String, @list.List[Term])],
-  ) -> ((@sorted_set.SortedSet[(String, @list.List[Term])]) -> @sorted_set.SortedSet[
-    (String, @list.List[Term]),
-  ] raise) {
-    fn(
-      x2025 : @sorted_set.SortedSet[(String, @list.List[Term])],
-    ) -> @sorted_set.SortedSet[(String, @list.List[Term])] {
-      inter_v4(x2024, x2025)
-    }
-  })
-}
-
-///|
-let intersect_v5_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Name, @list.List[Term])]) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> @sorted_set.SortedSet[
-    (Name, @list.List[Term]),
-  ] raise) raise,
-] = @lib.Cell::new("intersect")
-
-///|
-/// `intersect`
-pub fn intersect_v5(
-  x : @sorted_set.SortedSet[(Name, @list.List[Term])],
-) -> ((@sorted_set.SortedSet[(Name, @list.List[Term])]) -> @sorted_set.SortedSet[(Name, @list.List[Term])] raise) raise {
-  intersect_v5_c.get()(x)
-}
-
-///|
-/// `intersectList`
-pub fn intersectlist_v4(
-  x2026 : @list.List[@sorted_set.SortedSet[(String, @list.List[Term])]],
-) -> @sorted_set.SortedSet[(Name, @list.List[Term])] {
-  match x2026 {
-    Empty => empty_v15()
-    More(s, tail=ss) => @lib.itlist(inter_v4, ss, s)
-  }
-}
-
-///|
-/// `findl`
-pub fn[TA] findl_v5(
-  x2027 : (TA) -> Bool raise,
-  x2028 : @sorted_set.SortedSet[TA],
-) -> TA? raise {
-  let p = x2027
-  let s = x2028
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x2029 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2029
-    fn(x2030 : TA?) -> TA? raise {
-      match x2030 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v10(go, s, None)
-}
-
-///|
-/// `firstl`
-pub fn[TA, TB] firstl_v5(
-  x2031 : (TB) -> TA? raise,
-  x2032 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x2031
-  let s = x2032
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x2033 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2033
-    fn(x2034 : TA?) -> TA? raise {
-      match x2034 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v10(go, s, None)
-}
-
-///|
-/// `transform`
-pub fn[TA, TB] transform_v10(
-  x2035 : (TB) -> TA raise,
-  x2036 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x2035
-  let s = x2036
-  fold_v10(
-    fn(x2037 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x2037
-      fn(x2038 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x2038
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-pub fn[TA] all_v5(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2039 => {
-    x2040 => for_all_v10(x2039, x2040)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v5(
-  x2041 : (TA) -> Bool raise,
-  x2042 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x2041
-  let s = x2042
-  fold_v10(
-    fn(x2043 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x2043
-      fn(x2044 : Int64) -> Int64 raise {
-        let c = x2044
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
 
 ///|
 /// `formula`
@@ -10664,7 +6324,7 @@ pub fn functions_v3(x2050 : Formula) -> @sorted_set.SortedSet[(Name, Int64)] rai
       More(Formula::True, tail=fms) => funcs(fs, fms)
       More(Formula::False, tail=fms_1) => funcs(fs, fms_1)
       More(Formula::Atom(atm), tail=fms_2) =>
-        funcs(union_v15(functions_v2(atm))(fs), fms_2)
+        funcs(sset_union(functions_v2(atm))(fs), fms_2)
       More(Formula::Not(p), tail=fms_3) => funcs(fs, fms_3.prepend(p))
       More(Formula::And(p_1, q), tail=fms_4) =>
         funcs(fs, fms_4.prepend(q).prepend(p_1))
@@ -10678,7 +6338,7 @@ pub fn functions_v3(x2050 : Formula) -> @sorted_set.SortedSet[(Name, Int64)] rai
       More(Formula::Exists(_, p_6), tail=fms_9) => funcs(fs, fms_9.prepend(p_6))
     }
   }
-  funcs(empty_v10(), @list.List([fm]))
+  funcs(@sorted_set.SortedSet::empty(), @list.List([fm]))
 }
 
 ///|
@@ -10695,7 +6355,7 @@ pub fn functionnames_v2(x2053 : Formula) -> @sorted_set.SortedSet[Name] raise {
       More(Formula::True, tail=fms) => funcs(fs, fms)
       More(Formula::False, tail=fms_1) => funcs(fs, fms_1)
       More(Formula::Atom(atm), tail=fms_2) =>
-        funcs(union_v11(functionnames_v1(atm))(fs), fms_2)
+        funcs(sset_union(functionnames_v1(atm))(fs), fms_2)
       More(Formula::Not(p), tail=fms_3) => funcs(fs, fms_3.prepend(p))
       More(Formula::And(p_1, q), tail=fms_4) =>
         funcs(fs, fms_4.prepend(q).prepend(p_1))
@@ -10709,7 +6369,7 @@ pub fn functionnames_v2(x2053 : Formula) -> @sorted_set.SortedSet[Name] raise {
       More(Formula::Exists(_, p_6), tail=fms_9) => funcs(fs, fms_9.prepend(p_6))
     }
   }
-  funcs(empty_v7(), @list.List([fm]))
+  funcs(@sorted_set.SortedSet::empty(), @list.List([fm]))
 }
 
 ///|
@@ -10726,7 +6386,7 @@ pub fn relations(x2056 : Formula) -> @sorted_set.SortedSet[(Name, Int64)] raise 
       More(Formula::True, tail=fms) => rels(fs, fms)
       More(Formula::False, tail=fms_1) => rels(fs, fms_1)
       More(Formula::Atom(atm), tail=fms_2) =>
-        rels(add_v11(fs, relation(atm)), fms_2)
+        rels(fs.insert(relation(atm)), fms_2)
       More(Formula::Not(p), tail=fms_3) => rels(fs, fms_3.prepend(p))
       More(Formula::And(p_1, q), tail=fms_4) =>
         rels(fs, fms_4.prepend(q).prepend(p_1))
@@ -10740,7 +6400,7 @@ pub fn relations(x2056 : Formula) -> @sorted_set.SortedSet[(Name, Int64)] raise 
       More(Formula::Exists(_, p_6), tail=fms_9) => rels(fs, fms_9.prepend(p_6))
     }
   }
-  rels(empty_v10(), @list.List([fm]))
+  rels(@sorted_set.SortedSet::empty(), @list.List([fm]))
 }
 
 ///|
@@ -10757,7 +6417,7 @@ pub fn relationnames(x2059 : Formula) -> @sorted_set.SortedSet[Name] raise {
       More(Formula::True, tail=fms) => rels(fs, fms)
       More(Formula::False, tail=fms_1) => rels(fs, fms_1)
       More(Formula::Atom(atm), tail=fms_2) =>
-        rels(add_v8(fs, name_v1(atm.0, atm.1)), fms_2)
+        rels(fs.insert(name_v1(atm.0, atm.1)), fms_2)
       More(Formula::Not(p), tail=fms_3) => rels(fs, fms_3.prepend(p))
       More(Formula::And(p_1, q), tail=fms_4) =>
         rels(fs, fms_4.prepend(q).prepend(p_1))
@@ -10771,7 +6431,7 @@ pub fn relationnames(x2059 : Formula) -> @sorted_set.SortedSet[Name] raise {
       More(Formula::Exists(_, p_6), tail=fms_9) => rels(fs, fms_9.prepend(p_6))
     }
   }
-  rels(empty_v7(), @list.List([fm]))
+  rels(@sorted_set.SortedSet::empty(), @list.List([fm]))
 }
 
 ///|
@@ -11129,7 +6789,7 @@ fn listmkforall(x2095 : (@list.List[String], Formula)) -> Formula raise {
 /// `setMkForall`
 pub fn setmkforall(x2096 : @sorted_set.SortedSet[String], x2097 : Formula) -> Formula raise {
   let (vs, body) = (x2096, x2097)
-  foldr_v7(
+  sset_foldr(
     fn(x2098 : (String, Formula)) -> Formula {
       let (x, y) = x2098
       Formula::Forall(x, y)
@@ -11203,7 +6863,7 @@ pub fn listmkexists(x2104 : (@list.List[String], Formula)) -> Formula raise {
 /// `setMkExists`
 pub fn setmkexists(x2105 : @sorted_set.SortedSet[String], x2106 : Formula) -> Formula raise {
   let (vs, body) = (x2105, x2106)
-  foldr_v7(
+  sset_foldr(
     fn(x2107 : (String, Formula)) -> Formula {
       let (x, y) = x2107
       Formula::Exists(x, y)
@@ -11404,8 +7064,8 @@ fn add_v17(x2123 : Formula, x2124 : @sorted_set.SortedSet[String]) -> @sorted_se
       More((_, Formula::True), tail=fms) => fv(vs_1, fms)
       More((_, Formula::False), tail=fms_1) => fv(vs_1, fms_1)
       More((bv, Formula::Atom(atm)), tail=fms_2) => {
-        let t2127 = difference_v2(freevars_v2(atm))(bv)
-        fv(union_v11(vs_1)(t2127), fms_2)
+        let t2127 = sset_difference(freevars_v2(atm))(bv)
+        fv(sset_union(vs_1)(t2127), fms_2)
       }
       More((bv_1, Formula::Not(p)), tail=fms_3) =>
         fv(vs_1, fms_3.prepend((bv_1, p)))
@@ -11418,19 +7078,19 @@ fn add_v17(x2123 : Formula, x2124 : @sorted_set.SortedSet[String]) -> @sorted_se
       More((bv_5, Formula::Iff(p_4, q_3)), tail=fms_7) =>
         fv(vs_1, fms_7.prepend((bv_5, q_3)).prepend((bv_5, p_4)))
       More((bv_6, Formula::Forall(v, p_5)), tail=fms_8) =>
-        fv(vs_1, fms_8.prepend((add_v8(bv_6, v), p_5)))
+        fv(vs_1, fms_8.prepend((bv_6.insert(v), p_5)))
       More((bv_7, Formula::Exists(v_1, p_6)), tail=fms_9) =>
-        fv(vs_1, fms_9.prepend((add_v8(bv_7, v_1), p_6)))
+        fv(vs_1, fms_9.prepend((bv_7.insert(v_1), p_6)))
     }
   }
-  fv(vs, @list.List([(empty_v7(), fm)]))
+  fv(vs, @list.List([(@sorted_set.SortedSet::empty(), fm)]))
 }
 
 ///|
 /// `freeVars`
 fn freevars_v3(x2128 : Formula) -> @sorted_set.SortedSet[Name] raise {
   let fm = x2128
-  add_v17(fm, empty_v7())
+  add_v17(fm, @sorted_set.SortedSet::empty())
 }
 
 ///|
@@ -11441,7 +7101,7 @@ pub fn freevarslist_v1(x2129 : @list.List[Formula]) -> @sorted_set.SortedSet[Nam
     fn(x2130 : (Formula, @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] raise {
       add_v17(x2130.0, x2130.1)
     },
-    empty_v7(),
+    @sorted_set.SortedSet::empty(),
     fms,
   )
 }
@@ -11457,7 +7117,7 @@ pub fn specialize(x2131 : Formula) -> Formula raise {
 /// `generalize`
 pub fn generalize(x2132 : Formula) -> Formula raise {
   let fm = x2132
-  listmkforall((tolist_v7(freevars_v3(fm)), fm))
+  listmkforall((sset_tolist(freevars_v3(fm)), fm))
 }
 
 ///|
@@ -11610,19 +7270,19 @@ fn substquant(
       s
     } else {
       match peek_v6(sub_3)(w) {
-        None => add_v8(s, w)
+        None => s.insert(w)
         Some(tm) => {
           let t2154 = freevars(tm)
-          union_v11(s)(t2154)
+          sset_union(s)(t2154)
         }
       }
     }
   }
   let vars = freevars_v3(p_9)
-  let vars_1 = foldl_v7(f)(empty_v7())(vars)
+  let vars_1 = sset_foldl(f)(@sorted_set.SortedSet::empty())(vars)
   let v_p = variantprime_v1(vars_1)(v_2)
   let sub_4 = if equal_v6(v_2, v_p) {
-    let t2155 = singleton_v11(v_2)
+    let t2155 = @sorted_set.SortedSet::singleton(v_2)
     remove_v12(sub_3)(t2155)
   } else {
     let t2156 = (v_2, Term::Var(v_p))
@@ -12031,414 +7691,8 @@ pub type Key6 = T18
 pub type T19[TA] = @sorted_map.SortedMap[Key6, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v17() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v11(x2198 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x2198
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA] mem_v11(x2199 : Formula, x2200 : @sorted_map.SortedMap[Formula, TA]) -> Bool {
-  let x = x2199
-  let m = x2200
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA] add_v18(
-  x2201 : Formula,
-  x2202 : TA,
-  x2203 : @sorted_map.SortedMap[Formula, TA],
-) -> @sorted_map.SortedMap[Formula, TA] {
-  let x = x2201
-  let data = x2202
-  let m = x2203
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v23(x2207 : TA, x2208 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x2207
-  let d = x2208
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA] remove_v15(
-  x2209 : Formula,
-  x2210 : @sorted_map.SortedMap[Formula, TA],
-) -> @sorted_map.SortedMap[Formula, TA] {
-  let x = x2209
-  let m = x2210
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA, TB, TC] merge_v8(
-  x2211 : (Formula) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
-  x2212 : @sorted_map.SortedMap[Formula, TC],
-  x2213 : @sorted_map.SortedMap[Formula, TB],
-) -> @sorted_map.SortedMap[Formula, TA] raise {
-  let f = x2211
-  let s1 = x2212
-  let s2 = x2213
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v11(
-  x2225 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x2226 : @sorted_map.SortedMap[TC, TB],
-  x2227 : TA,
-) -> TA raise {
-  let f = x2225
-  let m = x2226
-  let accu = x2227
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v22(
-  x2230 : (TB) -> ((TA) -> Bool raise) raise,
-  x2231 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x2230
-  let m = x2231
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v18(
-  x2232 : (TA) -> ((TB) -> Bool raise) raise,
-  x2233 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x2232
-  let m = x2233
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v11(x2238 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x2238
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v6(
-  x2239 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x2239
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA] find_v14(x2248 : Formula, x2249 : @sorted_map.SortedMap[Formula, TA]) -> TA raise {
-  let x = x2248
-  let m = x2249
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v13(
-  x2260 : (TC) -> TB raise,
-  x2261 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x2260
-  let m = x2261
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map7[TA] = T19[TA]
-
-///|
-/// `newMap`
-pub fn[TA, TB] newmap_v6(x2264 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x2264
-  empty_v17()
-}
-
-///|
-/// `null`
-pub fn[TA, TB] null_v14(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v11
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v24(x2265 : TA, x2266 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x2265, x2266)
-  singleton_v23(k, x)
-}
-
-///|
-/// `size`
-pub fn[TA, TB] size_v13(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v11
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA] get_v6(x2267 : @sorted_map.SortedMap[Formula, TA], x2268 : Formula) -> TA raise {
-  let m = x2267
-  let k = x2268
-  find_v14(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-pub fn[TA] peek_v8(x2269 : @sorted_map.SortedMap[Formula, TA], x2270 : Formula) -> TA? raise {
-  let m = x2269
-  let k = x2270
-  Some(find_v14(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-pub fn[TA] insert_v7(
-  x2271 : @sorted_map.SortedMap[Formula, TA],
-  x2272 : (Formula, TA),
-) -> @sorted_map.SortedMap[Formula, TA] {
-  let m = x2271
-  let (k, v) = x2272
-  add_v18(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v13(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v6
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA] fromlist_v12(
-  x2273 : @list.List[(Formula, TA)],
-) -> @sorted_map.SortedMap[Formula, TA] {
-  let l = x2273
-  @lib.itlist(
-    fn(
-      x2274 : (Formula, TA),
-      x2275 : @sorted_map.SortedMap[Formula, TA],
-    ) -> @sorted_map.SortedMap[Formula, TA] {
-      let (v, tm) = x2274
-      ((x2276 : @sorted_map.SortedMap[Formula, TA]) => add_v18(v, tm, x2276))(x2275)
-    },
-    l,
-    empty_v17(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v13(
-  x2277 : ((TB, TC, TA)) -> TA raise,
-  x2278 : TA,
-  x2279 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x2277
-  let b = x2278
-  let m = x2279
-  @lib.fold_left(
-    fn(x2280 : TA, x2281 : (TB, TC)) -> TA raise {
-      let s = x2280
-      let (v, tm) = x2281
-      f((v, tm, s))
-    },
-    b,
-    bindings_v6(m),
-  )
-}
-
-///|
-/// `foldr`
-pub fn[TA, TB, TC] foldr_v13(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x2282 => {
-    x2283 => x2284 => foldl_v13(x2282, x2283, x2284)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-pub fn[TA, TB] filter_v19(
-  x2285 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x2285
-  (x2289 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v18(
-      fn(x2287 : TA) -> ((TB) -> Bool raise) {
-        let x = x2287
-        fn(x2288 : TB) -> Bool raise {
-          let y = x2288
-          f((x, y))
-        }
-      },
-      x2289,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-pub fn[TA] indomain_v6(
-  x : Formula,
-) -> ((@sorted_map.SortedMap[Formula, TA]) -> Bool raise) raise {
-  let f : (Formula) -> ((@sorted_map.SortedMap[Formula, TA]) -> Bool raise) raise = (
-    x2290 : Formula,
-  ) => x2291 => mem_v11(x2290, x2291)
-  f(x)
-}
-
-///|
-/// `union`
-pub fn[TA] union_v24(
-  x2292 : (((Formula, TA), (Formula, TA))) -> TA? raise,
-  x2293 : @sorted_map.SortedMap[Formula, TA],
-  x2294 : @sorted_map.SortedMap[Formula, TA],
-) -> @sorted_map.SortedMap[Formula, TA] raise {
-  let f = x2292
-  let m1 = x2293
-  let m2 = x2294
-  let f_p : (Formula) -> (((TA?, TA?)) -> TA? raise) raise = fn(
-    x2295 : Formula,
-  ) -> (((TA?, TA?)) -> TA? raise) {
-    let k = x2295
-    fn(x2296 : (TA?, TA?)) -> TA? raise {
-      match x2296 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v8(
-    fn(x2297 : Formula) -> ((TA?) -> ((TA?) -> TA? raise) raise) {
-      let k_1 = x2297
-      fn(x2298 : TA?) -> ((TA?) -> TA? raise) {
-        let x_2 = x2298
-        fn(x2299 : TA?) -> TA? raise {
-          let y_2 = x2299
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-pub fn[TA] delete_v11(
-  x2300 : @sorted_map.SortedMap[Formula, TA],
-  x2301 : Formula,
-) -> @sorted_map.SortedMap[Formula, TA] {
-  let m = x2300
-  let k = x2301
-  remove_v15(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA, TB] mappartial_v7(
-  x2302 : ((Formula, TB)) -> TA? raise,
-  x2303 : @sorted_map.SortedMap[Formula, TB],
-) -> @sorted_map.SortedMap[Formula, TA] raise {
-  let f = x2302
-  let m = x2303
-  fold_v11(
-    fn(
-      x2304 : Formula,
-    ) -> ((TB) -> ((@sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise) raise) {
-      let k = x2304
-      fn(
-        x2305 : TB,
-      ) -> ((@sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise) {
-        let x = x2305
-        fn(x2306 : @sorted_map.SortedMap[Formula, TA]) -> @sorted_map.SortedMap[Formula, TA] raise {
-          let acc = x2306
-          match f((k, x)) {
-            Some(y) => add_v18(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v17(),
-  )
-}
-
-///|
-/// `transform`
-pub fn[TA, TB, TC] transform_v11(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x2307 => {
-    x2308 => map_v13(x2307, x2308)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA, TB] exists_v23(
-  x2309 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x2309
-  (x2313 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v22(
-      fn(x2311 : TA) -> ((TB) -> Bool raise) {
-        let k = x2311
-        fn(x2312 : TB) -> Bool raise {
-          let m = x2312
-          f((k, m))
-        }
-      },
-      x2313,
-    )
-  }
-}
 
 ///|
 /// `elt`
@@ -12449,585 +7703,8 @@ pub type Elt5 = T18
 pub type T20 = @sorted_set.SortedSet[Elt5]
 
 ///|
-/// `empty`
-fn[TA] empty_v18() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v12(x2314 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x2314
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn mem_v12(x2315 : Formula, x2316 : @sorted_set.SortedSet[Formula]) -> Bool {
-  let x = x2315
-  let s = x2316
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn add_v19(
-  x2317 : Formula,
-  x2318 : @sorted_set.SortedSet[Formula],
-) -> @sorted_set.SortedSet[Formula] {
-  let x = x2317
-  let s = x2318
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v25(x2319 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x2319
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn remove_v16(
-  x2320 : Formula,
-  x2321 : @sorted_set.SortedSet[Formula],
-) -> @sorted_set.SortedSet[Formula] {
-  let x = x2320
-  let s = x2321
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn union_v25(
-  x2322 : @sorted_set.SortedSet[Formula],
-  x2323 : @sorted_set.SortedSet[Formula],
-) -> @sorted_set.SortedSet[Formula] {
-  let s1 = x2322
-  let s2 = x2323
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn inter_v5(
-  x2324 : @sorted_set.SortedSet[Formula],
-  x2325 : @sorted_set.SortedSet[Formula],
-) -> @sorted_set.SortedSet[Formula] {
-  let s1 = x2324
-  let s2 = x2325
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn diff_v5(
-  x2328 : @sorted_set.SortedSet[Formula],
-  x2329 : @sorted_set.SortedSet[Formula],
-) -> @sorted_set.SortedSet[Formula] {
-  let s1 = x2328
-  let s2 = x2329
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn compare_v32(
-  x2330 : @sorted_set.SortedSet[Formula],
-  x2331 : @sorted_set.SortedSet[Formula],
-) -> Int64 {
-  let s1 = x2330
-  let s2 = x2331
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn equal_v23(
-  x2332 : @sorted_set.SortedSet[Formula],
-  x2333 : @sorted_set.SortedSet[Formula],
-) -> Bool {
-  let s1 = x2332
-  let s2 = x2333
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn subset_v10(
-  x2334 : @sorted_set.SortedSet[Formula],
-  x2335 : @sorted_set.SortedSet[Formula],
-) -> Bool {
-  let s1 = x2334
-  let s2 = x2335
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v12(
-  x2340 : (TB) -> ((TA) -> TA raise) raise,
-  x2341 : @sorted_set.SortedSet[TB],
-  x2342 : TA,
-) -> TA raise {
-  let f = x2340
-  let s = x2341
-  let accu = x2342
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v12(
-  x2343 : (TA) -> Bool raise,
-  x2344 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x2343
-  let s = x2344
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v24(
-  x2345 : (TA) -> Bool raise,
-  x2346 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x2345
-  let s = x2346
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v12(x2353 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x2353
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements_v5(x2354 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x2354
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v12(x2359 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x2359
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set5 = T20
-
-///|
-/// compare
-fn step_90() -> Unit {
-  compare_v33_c.set(fn(
-    x2375 : @sorted_set.SortedSet[Formula],
-  ) -> ((@sorted_set.SortedSet[Formula]) -> Int64 raise) {
-    fn(x2376 : @sorted_set.SortedSet[Formula]) -> Int64 { compare_v32(x2375, x2376) }
-  })
-}
-
-///|
-let compare_v33_c : @lib.Cell[
-  (@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Int64 raise) raise,
-] = @lib.Cell::new("compare")
-
-///|
-/// `compare`
-pub fn compare_v33(
-  x : @sorted_set.SortedSet[Formula],
-) -> ((@sorted_set.SortedSet[Formula]) -> Int64 raise) raise {
-  compare_v33_c.get()(x)
-}
-
-///|
-/// `add`
-pub fn add_v20(
-  x2377 : @sorted_set.SortedSet[Formula],
-  x2378 : Formula,
-) -> @sorted_set.SortedSet[Formula] {
-  let s = x2377
-  let x = x2378
-  add_v19(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v14(
-  x2379 : ((TB, TA)) -> TA raise,
-  x2380 : TA,
-  x2381 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x2379
-  let a = x2380
-  let s = x2381
-  fold_v12(
-    fn(x2382 : TB) -> ((TA) -> TA raise) {
-      let x = x2382
-      fn(x2383 : TA) -> TA raise {
-        let acc = x2383
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-pub fn[TA, TB] foldl_v14(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x2384 => {
-    x2385 => x2386 => foldr_v14(x2384, x2385, x2386)
-  }
-  f(x)
-}
-
-///|
-/// member
-fn step_91() -> Unit {
-  member_v5_c.set(fn(
-    x2387 : Formula,
-  ) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) {
-    fn(x2388 : @sorted_set.SortedSet[Formula]) -> Bool { mem_v12(x2387, x2388) }
-  })
-}
-
-///|
-let member_v5_c : @lib.Cell[
-  (Formula) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise,
-] = @lib.Cell::new("member")
-
-///|
-/// `member`
-pub fn member_v5(x : Formula) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise {
-  member_v5_c.get()(x)
-}
-
-///|
-/// `empty`
-pub fn[TA] empty_v19() -> @sorted_set.SortedSet[TA] {
-  empty_v18()
-}
-
-///|
-/// union
-fn step_92() -> Unit {
-  union_v26_c.set(fn(
-    x2389 : @sorted_set.SortedSet[Formula],
-  ) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) {
-    fn(x2390 : @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] {
-      union_v25(x2389, x2390)
-    }
-  })
-}
-
-///|
-let union_v26_c : @lib.Cell[
-  (@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise,
-] = @lib.Cell::new("union")
-
-///|
-/// `union`
-pub fn union_v26(
-  x : @sorted_set.SortedSet[Formula],
-) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise {
-  union_v26_c.get()(x)
-}
-
-///|
-/// difference
-fn step_93() -> Unit {
-  difference_v5_c.set(fn(
-    x2391 : @sorted_set.SortedSet[Formula],
-  ) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) {
-    fn(x2392 : @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] {
-      diff_v5(x2391, x2392)
-    }
-  })
-}
-
-///|
-let difference_v5_c : @lib.Cell[
-  (@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise,
-] = @lib.Cell::new("difference")
-
-///|
-/// `difference`
-pub fn difference_v5(
-  x : @sorted_set.SortedSet[Formula],
-) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise {
-  difference_v5_c.get()(x)
-}
-
-///|
-/// `toList`
-pub fn[TA] tolist_v14(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements_v5
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA] singleton_v26(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v25
-  f(x)
-}
-
-///|
-/// `null`
-pub fn[TA] null_v15(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v12
-  f(x)
-}
-
-///|
-/// `size`
-pub fn[TA] size_v14(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v12
-  f(x)
-}
-
-///|
-/// `pick`
-pub fn[TA] pick_v6(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v12
-  f(x)
-}
-
-///|
-/// equal
-fn step_94() -> Unit {
-  equal_v24_c.set(fn(
-    x2393 : @sorted_set.SortedSet[Formula],
-  ) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) {
-    fn(x2394 : @sorted_set.SortedSet[Formula]) -> Bool { equal_v23(x2393, x2394) }
-  })
-}
-
-///|
-let equal_v24_c : @lib.Cell[
-  (@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise,
-] = @lib.Cell::new("equal")
-
-///|
-/// `equal`
-pub fn equal_v24(
-  x : @sorted_set.SortedSet[Formula],
-) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise {
-  equal_v24_c.get()(x)
-}
-
-///|
-/// `exists`
-pub fn[TA] exists_v25(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2395 => {
-    x2396 => exists_v24(x2395, x2396)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn fromlist_v13(x2397 : @list.List[Formula]) -> @sorted_set.SortedSet[Formula] {
-  let l = x2397
-  @lib.itlist(add_v19, l, empty_v18())
-}
-
-///|
-/// `delete`
-pub fn delete_v12(
-  x2398 : @sorted_set.SortedSet[Formula],
-  x2399 : Formula,
-) -> @sorted_set.SortedSet[Formula] {
-  let s = x2398
-  let x = x2399
-  remove_v16(x, s)
-}
-
-///|
-/// subset
-fn step_95() -> Unit {
-  subset_v11_c.set(fn(
-    x2400 : @sorted_set.SortedSet[Formula],
-  ) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) {
-    fn(x2401 : @sorted_set.SortedSet[Formula]) -> Bool { subset_v10(x2400, x2401) }
-  })
-}
-
-///|
-let subset_v11_c : @lib.Cell[
-  (@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise,
-] = @lib.Cell::new("subset")
-
-///|
-/// `subset`
-pub fn subset_v11(
-  x : @sorted_set.SortedSet[Formula],
-) -> ((@sorted_set.SortedSet[Formula]) -> Bool raise) raise {
-  subset_v11_c.get()(x)
-}
-
-///|
-/// intersect
-fn step_96() -> Unit {
-  intersect_v6_c.set(fn(
-    x2402 : @sorted_set.SortedSet[Formula],
-  ) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) {
-    fn(x2403 : @sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] {
-      inter_v5(x2402, x2403)
-    }
-  })
-}
-
-///|
-let intersect_v6_c : @lib.Cell[
-  (@sorted_set.SortedSet[Formula]) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise,
-] = @lib.Cell::new("intersect")
-
-///|
-/// `intersect`
-pub fn intersect_v6(
-  x : @sorted_set.SortedSet[Formula],
-) -> ((@sorted_set.SortedSet[Formula]) -> @sorted_set.SortedSet[Formula] raise) raise {
-  intersect_v6_c.get()(x)
-}
-
-///|
-/// `intersectList`
-pub fn intersectlist_v5(
-  x2404 : @list.List[@sorted_set.SortedSet[Formula]],
-) -> @sorted_set.SortedSet[Formula] {
-  match x2404 {
-    Empty => empty_v18()
-    More(s, tail=ss) => @lib.itlist(inter_v5, ss, s)
-  }
-}
-
-///|
-/// `findl`
-pub fn[TA] findl_v6(
-  x2405 : (TA) -> Bool raise,
-  x2406 : @sorted_set.SortedSet[TA],
-) -> TA? raise {
-  let p = x2405
-  let s = x2406
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x2407 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2407
-    fn(x2408 : TA?) -> TA? raise {
-      match x2408 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v12(go, s, None)
-}
-
-///|
-/// `firstl`
-pub fn[TA, TB] firstl_v6(
-  x2409 : (TB) -> TA? raise,
-  x2410 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x2409
-  let s = x2410
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x2411 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2411
-    fn(x2412 : TA?) -> TA? raise {
-      match x2412 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v12(go, s, None)
-}
-
-///|
-/// `transform`
-pub fn[TA, TB] transform_v12(
-  x2413 : (TB) -> TA raise,
-  x2414 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x2413
-  let s = x2414
-  fold_v12(
-    fn(x2415 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x2415
-      fn(x2416 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x2416
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-pub fn[TA] all_v6(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2417 => {
-    x2418 => for_all_v12(x2417, x2418)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v6(
-  x2419 : (TA) -> Bool raise,
-  x2420 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x2419
-  let s = x2420
-  fold_v12(
-    fn(x2421 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x2421
-      fn(x2422 : Int64) -> Int64 raise {
-        let c = x2422
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
 
 ///|
 /// `polarity`
@@ -13510,445 +8187,8 @@ pub type Key7 = T21
 pub type T22[TA] = @sorted_map.SortedMap[Key7, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v20() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v13(x2501 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x2501
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA] mem_v13(
-  x2502 : (Bool, (String, @list.List[Term])),
-  x2503 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-) -> Bool {
-  let x = x2502
-  let m = x2503
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA] add_v21(
-  x2504 : (Bool, (String, @list.List[Term])),
-  x2505 : TA,
-  x2506 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] {
-  let x = x2504
-  let data = x2505
-  let m = x2506
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v27(x2510 : TA, x2511 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x2510
-  let d = x2511
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA] remove_v17(
-  x2512 : (Bool, (String, @list.List[Term])),
-  x2513 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] {
-  let x = x2512
-  let m = x2513
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA, TB, TC] merge_v9(
-  x2514 : ((Bool, (String, @list.List[Term]))) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
-  x2515 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TC],
-  x2516 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB],
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] raise {
-  let f = x2514
-  let s1 = x2515
-  let s2 = x2516
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v13(
-  x2528 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x2529 : @sorted_map.SortedMap[TC, TB],
-  x2530 : TA,
-) -> TA raise {
-  let f = x2528
-  let m = x2529
-  let accu = x2530
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v26(
-  x2533 : (TB) -> ((TA) -> Bool raise) raise,
-  x2534 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x2533
-  let m = x2534
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v21(
-  x2535 : (TA) -> ((TB) -> Bool raise) raise,
-  x2536 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x2535
-  let m = x2536
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v13(x2541 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x2541
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v7(
-  x2542 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x2542
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA] find_v16(
-  x2551 : (Bool, (String, @list.List[Term])),
-  x2552 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-) -> TA raise {
-  let x = x2551
-  let m = x2552
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v15(
-  x2563 : (TC) -> TB raise,
-  x2564 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x2563
-  let m = x2564
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map8[TA] = T22[TA]
-
-///|
-/// `newMap`
-fn[TA, TB] newmap_v7(x2567 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x2567
-  empty_v20()
-}
-
-///|
-/// `null`
-fn[TA, TB] null_v16(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v13
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v28(x2568 : TA, x2569 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x2568, x2569)
-  singleton_v27(k, x)
-}
-
-///|
-/// `size`
-pub fn[TA, TB] size_v15(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v13
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA] get_v7(
-  x2570 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-  x2571 : (Bool, (String, @list.List[Term])),
-) -> TA raise {
-  let m = x2570
-  let k = x2571
-  find_v16(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-pub fn[TA] peek_v9(
-  x2572 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-  x2573 : (Bool, (String, @list.List[Term])),
-) -> TA? raise {
-  let m = x2572
-  let k = x2573
-  Some(find_v16(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-fn[TA] insert_v8(
-  x2574 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-  x2575 : ((Bool, (String, @list.List[Term])), TA),
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] {
-  let m = x2574
-  let (k, v) = x2575
-  add_v21(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v15(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v7
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA] fromlist_v14(
-  x2576 : @list.List[((Bool, (String, @list.List[Term])), TA)],
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] {
-  let l = x2576
-  @lib.itlist(
-    fn(
-      x2577 : ((Bool, (String, @list.List[Term])), TA),
-      x2578 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-    ) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] {
-      let (v, tm) = x2577
-      ((x2579 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) => {
-        add_v21(v, tm, x2579)
-      })(x2578)
-    },
-    l,
-    empty_v20(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v15(
-  x2580 : ((TB, TC, TA)) -> TA raise,
-  x2581 : TA,
-  x2582 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x2580
-  let b = x2581
-  let m = x2582
-  @lib.fold_left(
-    fn(x2583 : TA, x2584 : (TB, TC)) -> TA raise {
-      let s = x2583
-      let (v, tm) = x2584
-      f((v, tm, s))
-    },
-    b,
-    bindings_v7(m),
-  )
-}
-
-///|
-/// `foldr`
-fn[TA, TB, TC] foldr_v15(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x2585 => {
-    x2586 => x2587 => foldl_v15(x2585, x2586, x2587)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-pub fn[TA, TB] filter_v22(
-  x2588 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x2588
-  (x2592 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v21(
-      fn(x2590 : TA) -> ((TB) -> Bool raise) {
-        let x = x2590
-        fn(x2591 : TB) -> Bool raise {
-          let y = x2591
-          f((x, y))
-        }
-      },
-      x2592,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-pub fn[TA] indomain_v7(
-  x : (Bool, (Name, @list.List[Term])),
-) -> ((@sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA]) -> Bool raise) raise {
-  let f : ((Bool, (Name, @list.List[Term]))) -> ((
-    @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA],
-  ) -> Bool raise) raise = (x2593 : (Bool, (String, @list.List[Term]))) => {
-    x2594 => mem_v13(x2593, x2594)
-  }
-  f(x)
-}
-
-///|
-/// `union`
-pub fn[TA] union_v28(
-  x2595 : (
-    (
-      ((Bool, (String, @list.List[Term])), TA),
-      ((Bool, (String, @list.List[Term])), TA),
-    ),
-  ) -> TA? raise,
-  x2596 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-  x2597 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] raise {
-  let f = x2595
-  let m1 = x2596
-  let m2 = x2597
-  let f_p : ((Bool, (String, @list.List[Term]))) -> (((TA?, TA?)) -> TA? raise) raise = fn(
-    x2598 : (Bool, (String, @list.List[Term])),
-  ) -> (((TA?, TA?)) -> TA? raise) {
-    let k = x2598
-    fn(x2599 : (TA?, TA?)) -> TA? raise {
-      match x2599 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v9(
-    fn(
-      x2600 : (Bool, (String, @list.List[Term])),
-    ) -> ((TA?) -> ((TA?) -> TA? raise) raise) {
-      let k_1 = x2600
-      fn(x2601 : TA?) -> ((TA?) -> TA? raise) {
-        let x_2 = x2601
-        fn(x2602 : TA?) -> TA? raise {
-          let y_2 = x2602
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-fn[TA] delete_v13(
-  x2603 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-  x2604 : (Bool, (String, @list.List[Term])),
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] {
-  let m = x2603
-  let k = x2604
-  remove_v17(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA, TB] mappartial_v8(
-  x2605 : (((Bool, (String, @list.List[Term])), TB)) -> TA? raise,
-  x2606 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TB],
-) -> @sorted_map.SortedMap[(Bool, (Name, @list.List[Term])), TA] raise {
-  let f = x2605
-  let m = x2606
-  fold_v13(
-    fn(
-      x2607 : (Bool, (String, @list.List[Term])),
-    ) -> ((TB) -> ((@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[
-      (Bool, (String, @list.List[Term])),
-      TA,
-    ] raise) raise) {
-      let k = x2607
-      fn(
-        x2608 : TB,
-      ) -> ((@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA]) -> @sorted_map.SortedMap[
-        (Bool, (String, @list.List[Term])),
-        TA,
-      ] raise) {
-        let x = x2608
-        fn(
-          x2609 : @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA],
-        ) -> @sorted_map.SortedMap[(Bool, (String, @list.List[Term])), TA] raise {
-          let acc = x2609
-          match f((k, x)) {
-            Some(y) => add_v21(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v20(),
-  )
-}
-
-///|
-/// `transform`
-pub fn[TA, TB, TC] transform_v13(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x2610 => {
-    x2611 => map_v15(x2610, x2611)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA, TB] exists_v27(
-  x2612 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x2612
-  (x2616 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v26(
-      fn(x2614 : TA) -> ((TB) -> Bool raise) {
-        let k = x2614
-        fn(x2615 : TB) -> Bool raise {
-          let m = x2615
-          f((k, m))
-        }
-      },
-      x2616,
-    )
-  }
-}
 
 ///|
 /// `elt`
@@ -13959,647 +8199,23 @@ pub type Elt6 = T21
 pub type T23 = @sorted_set.SortedSet[Elt6]
 
 ///|
-/// `empty`
-fn[TA] empty_v21() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v14(x2617 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x2617
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn mem_v14(
-  x2618 : (Bool, (String, @list.List[Term])),
-  x2619 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Bool {
-  let x = x2618
-  let s = x2619
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn add_v22(
-  x2620 : (Bool, (String, @list.List[Term])),
-  x2621 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let x = x2620
-  let s = x2621
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v29(x2622 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x2622
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn remove_v18(
-  x2623 : (Bool, (String, @list.List[Term])),
-  x2624 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let x = x2623
-  let s = x2624
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn union_v29(
-  x2625 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2626 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let s1 = x2625
-  let s2 = x2626
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn inter_v6(
-  x2627 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2628 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let s1 = x2627
-  let s2 = x2628
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn diff_v6(
-  x2631 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2632 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let s1 = x2631
-  let s2 = x2632
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn compare_v37(
-  x2633 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2634 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Int64 {
-  let s1 = x2633
-  let s2 = x2634
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn equal_v27(
-  x2635 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2636 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Bool {
-  let s1 = x2635
-  let s2 = x2636
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn subset_v12(
-  x2637 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2638 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Bool {
-  let s1 = x2637
-  let s2 = x2638
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v14(
-  x2643 : (TB) -> ((TA) -> TA raise) raise,
-  x2644 : @sorted_set.SortedSet[TB],
-  x2645 : TA,
-) -> TA raise {
-  let f = x2643
-  let s = x2644
-  let accu = x2645
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v14(
-  x2646 : (TA) -> Bool raise,
-  x2647 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x2646
-  let s = x2647
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v28(
-  x2648 : (TA) -> Bool raise,
-  x2649 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x2648
-  let s = x2649
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v14(x2656 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x2656
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements_v6(x2657 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x2657
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v14(x2662 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x2662
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set6 = T23
-
-///|
-/// compare
-fn step_103() -> Unit {
-  compare_v38_c.set(fn(
-    x2678 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Int64 raise) {
-    fn(x2679 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Int64 {
-      compare_v37(x2678, x2679)
-    }
-  })
-}
-
-///|
-let compare_v38_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> Int64 raise) raise,
-] = @lib.Cell::new("compare")
-
-///|
-/// `compare`
-fn compare_v38(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> Int64 raise) raise {
-  compare_v38_c.get()(x)
-}
-
-///|
-/// `add`
-fn add_v23(
-  x2680 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2681 : (Bool, (String, @list.List[Term])),
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let s = x2680
-  let x = x2681
-  add_v22(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v16(
-  x2682 : ((TB, TA)) -> TA raise,
-  x2683 : TA,
-  x2684 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x2682
-  let a = x2683
-  let s = x2684
-  fold_v14(
-    fn(x2685 : TB) -> ((TA) -> TA raise) {
-      let x = x2685
-      fn(x2686 : TA) -> TA raise {
-        let acc = x2686
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB] foldl_v16(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x2687 => {
-    x2688 => x2689 => foldr_v16(x2687, x2688, x2689)
-  }
-  f(x)
-}
-
-///|
-/// member
-fn step_104() -> Unit {
-  member_v6_c.set(fn(
-    x2690 : (Bool, (String, @list.List[Term])),
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise) {
-    fn(x2691 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool {
-      mem_v14(x2690, x2691)
-    }
-  })
-}
-
-///|
-let member_v6_c : @lib.Cell[
-  ((Bool, (Name, @list.List[Term]))) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> Bool raise) raise,
-] = @lib.Cell::new("member")
-
-///|
-/// `member`
-fn member_v6(
-  x : (Bool, (Name, @list.List[Term])),
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> Bool raise) raise {
-  member_v6_c.get()(x)
-}
-
-///|
-/// `empty`
-fn[TA] empty_v22() -> @sorted_set.SortedSet[TA] {
-  empty_v21()
-}
-
-///|
-/// union
-fn step_105() -> Unit {
-  union_v30_c.set(fn(
-    x2692 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[
-    (Bool, (String, @list.List[Term])),
-  ] raise) {
-    fn(
-      x2693 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-    ) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] {
-      union_v29(x2692, x2693)
-    }
-  })
-}
-
-///|
-let union_v30_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] raise) raise,
-] = @lib.Cell::new("union")
-
-///|
-/// `union`
-fn union_v30(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> @sorted_set.SortedSet[
-  (Bool, (Name, @list.List[Term])),
-] raise) raise {
-  union_v30_c.get()(x)
-}
-
-///|
-/// difference
-fn step_106() -> Unit {
-  difference_v6_c.set(fn(
-    x2694 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[
-    (Bool, (String, @list.List[Term])),
-  ] raise) {
-    fn(
-      x2695 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-    ) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] {
-      diff_v6(x2694, x2695)
-    }
-  })
-}
-
-///|
-let difference_v6_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] raise) raise,
-] = @lib.Cell::new("difference")
-
-///|
-/// `difference`
-fn difference_v6(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> @sorted_set.SortedSet[
-  (Bool, (Name, @list.List[Term])),
-] raise) raise {
-  difference_v6_c.get()(x)
-}
-
-///|
-/// `toList`
-fn[TA] tolist_v16(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements_v6
-  f(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v30(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v29
-  f(x)
-}
-
-///|
-/// `null`
-fn[TA] null_v17(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v14
-  f(x)
-}
-
-///|
-/// `size`
-fn[TA] size_v16(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v14
-  f(x)
-}
-
-///|
-/// `pick`
-fn[TA] pick_v7(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v14
-  f(x)
-}
-
-///|
-/// equal
-fn step_107() -> Unit {
-  equal_v28_c.set(fn(
-    x2696 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise) {
-    fn(x2697 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool {
-      equal_v27(x2696, x2697)
-    }
-  })
-}
-
-///|
-let equal_v28_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> Bool raise) raise,
-] = @lib.Cell::new("equal")
-
-///|
-/// `equal`
-fn equal_v28(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> Bool raise) raise {
-  equal_v28_c.get()(x)
-}
-
-///|
-/// `exists`
-fn[TA] exists_v29(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2698 => {
-    x2699 => exists_v28(x2698, x2699)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-fn fromlist_v15(
-  x2700 : @list.List[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let l = x2700
-  @lib.itlist(add_v22, l, empty_v21())
-}
-
-///|
-/// `delete`
-fn delete_v14(
-  x2701 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2702 : (Bool, (String, @list.List[Term])),
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  let s = x2701
-  let x = x2702
-  remove_v18(x, s)
-}
-
-///|
-/// subset
-fn step_108() -> Unit {
-  subset_v13_c.set(fn(
-    x2703 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise) {
-    fn(x2704 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool {
-      subset_v12(x2703, x2704)
-    }
-  })
-}
-
-///|
-let subset_v13_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> Bool raise) raise,
-] = @lib.Cell::new("subset")
-
-///|
-/// `subset`
-fn subset_v13(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> Bool raise) raise {
-  subset_v13_c.get()(x)
-}
-
-///|
-/// intersect
-fn step_109() -> Unit {
-  intersect_v7_c.set(fn(
-    x2705 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> @sorted_set.SortedSet[
-    (Bool, (String, @list.List[Term])),
-  ] raise) {
-    fn(
-      x2706 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-    ) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] {
-      inter_v6(x2705, x2706)
-    }
-  })
-}
-
-///|
-let intersect_v7_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-  ) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] raise) raise,
-] = @lib.Cell::new("intersect")
-
-///|
-/// `intersect`
-pub fn intersect_v7(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> @sorted_set.SortedSet[
-  (Bool, (Name, @list.List[Term])),
-] raise) raise {
-  intersect_v7_c.get()(x)
-}
-
-///|
-/// `intersectList`
-fn intersectlist_v6(
-  x2707 : @list.List[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))] {
-  match x2707 {
-    Empty => empty_v21()
-    More(s, tail=ss) => @lib.itlist(inter_v6, ss, s)
-  }
-}
-
-///|
-/// `findl`
-fn[TA] findl_v7(
-  x2708 : (TA) -> Bool raise,
-  x2709 : @sorted_set.SortedSet[TA],
-) -> TA? raise {
-  let p = x2708
-  let s = x2709
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x2710 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2710
-    fn(x2711 : TA?) -> TA? raise {
-      match x2711 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v14(go, s, None)
-}
-
-///|
-/// `firstl`
-fn[TA, TB] firstl_v7(
-  x2712 : (TB) -> TA? raise,
-  x2713 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x2712
-  let s = x2713
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x2714 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2714
-    fn(x2715 : TA?) -> TA? raise {
-      match x2715 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v14(go, s, None)
-}
-
-///|
-/// `transform`
-pub fn[TA, TB] transform_v14(
-  x2716 : (TB) -> TA raise,
-  x2717 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x2716
-  let s = x2717
-  fold_v14(
-    fn(x2718 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x2718
-      fn(x2719 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x2719
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-pub fn[TA] all_v7(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2720 => {
-    x2721 => for_all_v14(x2720, x2721)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v7(
-  x2722 : (TA) -> Bool raise,
-  x2723 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x2722
-  let s = x2723
-  fold_v14(
-    fn(x2724 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x2724
-      fn(x2725 : Int64) -> Int64 raise {
-        let c = x2725
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
 
 ///|
 /// `negateMember`
 fn negatemember(
   x2726 : (Bool, (String, @list.List[Term])),
   x2727 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Bool raise {
+) -> Bool {
   let lit = x2726
   let set = x2727
-  member_v6(negate(lit.0, lit.1))(set)
+  sset_member(negate(lit.0, lit.1))(set)
 }
 
 ///|
 /// negate
-fn step_110() -> Unit raise {
+fn step_110() -> Unit {
   let f : (
     (
       (Bool, (String, @list.List[Term])),
@@ -14612,9 +8228,9 @@ fn step_110() -> Unit raise {
     ),
   ) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] {
     let (lit, set) = x2728
-    add_v23(set, negate(lit.0, lit.1))
+    set.insert(negate(lit.0, lit.1))
   }
-  negate_v1_c.set(foldl_v16(f)(empty_v22()))
+  negate_v1_c.set(sset_foldl(f)(@sorted_set.SortedSet::empty()))
 }
 
 ///|
@@ -14630,16 +8246,16 @@ fn negate_v1(x : @sorted_set.SortedSet[(Bool, Atom)]) -> @sorted_set.SortedSet[L
 
 ///|
 /// relations
-fn step_111() -> Unit raise {
+fn step_111() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(String, Int64)])) -> @sorted_set.SortedSet[
     (String, Int64),
   ] raise = fn(
     x2729 : ((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(String, Int64)]),
   ) -> @sorted_set.SortedSet[(String, Int64)] {
     let (lit, set) = x2729
-    add_v11(set, relation_v1(lit))
+    set.insert(relation_v1(lit))
   }
-  relations_v1_c.set(foldl_v16(f)(empty_v10()))
+  relations_v1_c.set(sset_foldl(f)(@sorted_set.SortedSet::empty()))
 }
 
 ///|
@@ -14655,7 +8271,7 @@ pub fn relations_v1(x : @sorted_set.SortedSet[Literal]) -> @sorted_set.SortedSet
 
 ///|
 /// functions
-fn step_112() -> Unit raise {
+fn step_112() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(String, Int64)])) -> @sorted_set.SortedSet[
     (String, Int64),
   ] raise = fn(
@@ -14663,9 +8279,9 @@ fn step_112() -> Unit raise {
   ) -> @sorted_set.SortedSet[(String, Int64)] raise {
     let (lit, set) = x2730
     let t2731 = functions_v4(lit)
-    union_v15(set)(t2731)
+    sset_union(set)(t2731)
   }
-  functions_v5_c.set(foldl_v16(f)(empty_v10()))
+  functions_v5_c.set(sset_foldl(f)(@sorted_set.SortedSet::empty()))
 }
 
 ///|
@@ -14681,14 +8297,14 @@ pub fn functions_v5(x : @sorted_set.SortedSet[Literal]) -> @sorted_set.SortedSet
 
 ///|
 /// `freeIn`
-fn freein_v4(x2732 : String) -> ((@sorted_set.SortedSet[Literal]) -> Bool raise) raise {
+fn freein_v4(x2732 : String) -> ((@sorted_set.SortedSet[Literal]) -> Bool raise) {
   let v = x2732
-  exists_v29((x2734 : (Bool, (String, @list.List[Term]))) => freein_v3(v, x2734))
+  sset_exists((x2734 : (Bool, (String, @list.List[Term]))) => freein_v3(v, x2734))
 }
 
 ///|
 /// freeVars
-fn step_113() -> Unit raise {
+fn step_113() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[
     String,
   ] raise = fn(
@@ -14696,9 +8312,9 @@ fn step_113() -> Unit raise {
   ) -> @sorted_set.SortedSet[String] raise {
     let (lit, set) = x2735
     let t2736 = freevars_v4(lit)
-    union_v11(set)(t2736)
+    sset_union(set)(t2736)
   }
-  freevars_v5_c.set(foldl_v16(f)(empty_v7()))
+  freevars_v5_c.set(sset_foldl(f)(@sorted_set.SortedSet::empty()))
 }
 
 ///|
@@ -14722,11 +8338,11 @@ fn step_114() -> Unit {
   ) -> @sorted_set.SortedSet[String] raise {
     let (lits, set) = x2737
     let t2738 = freevars_v5(lits)
-    union_v11(set)(t2738)
+    sset_union(set)(t2738)
   }
   freevarslist_v2_c.set((
     x2739 : @list.List[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) => foldl(f, empty_v7(), x2739))
+  ) => foldl(f, @sorted_set.SortedSet::empty(), x2739))
 }
 
 ///|
@@ -14742,14 +8358,14 @@ pub fn freevarslist_v2(x : @list.List[@sorted_set.SortedSet[Literal]]) -> @sorte
 
 ///|
 /// symbols
-fn step_115() -> Unit raise {
+fn step_115() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), Int64)) -> Int64 raise = fn(
     x2740 : ((Bool, (String, @list.List[Term])), Int64),
   ) -> Int64 raise {
     let (lit, z) = x2740
     (symbols_v3(lit.0, lit.1) + z)
   }
-  symbols_v4_c.set(foldl_v16(f)(0L))
+  symbols_v4_c.set(sset_foldl(f)(0L))
 }
 
 ///|
@@ -14765,14 +8381,14 @@ pub fn symbols_v4(x : @sorted_set.SortedSet[Literal]) -> Int64 raise {
 
 ///|
 /// typedSymbols
-fn step_116() -> Unit raise {
+fn step_116() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), Int64)) -> Int64 raise = fn(
     x2741 : ((Bool, (String, @list.List[Term])), Int64),
   ) -> Int64 raise {
     let (lit, z) = x2741
     (typedsymbols_v2(lit.0, lit.1) + z)
   }
-  typedsymbols_v3_c.set(foldl_v16(f)(0L))
+  typedsymbols_v3_c.set(sset_foldl(f)(0L))
 }
 
 ///|
@@ -14808,9 +8424,9 @@ fn subst_v4(
     let (lit, (eq, lits_p)) = x2744
     let lit_p = subst_v3(sub, lit)
     let eq_1 = eq && physical_equal(lit, lit_p)
-    (eq_1, add_v23(lits_p, lit_p))
+    (eq_1, lits_p.insert(lit_p))
   }
-  let (eq_2, lits_p_1) = foldl_v16(substlit)((true, empty_v22()))(lits)
+  let (eq_2, lits_p_1) = sset_foldl(substlit)((true, @sorted_set.SortedSet::empty()))(lits)
   if eq_2 {
     lits
   } else {
@@ -14824,7 +8440,7 @@ pub fn conjoin(
   x2745 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> Formula raise {
   let set = x2745
-  listmkconj(@lib.map(toformula, tolist_v16(set)))
+  listmkconj(@lib.map(toformula, sset_tolist(set)))
 }
 
 ///|
@@ -14833,7 +8449,7 @@ pub fn disjoin(
   x2746 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> Formula raise {
   let set = x2746
-  listmkdisj(@lib.map(toformula, tolist_v16(set)))
+  listmkdisj(@lib.map(toformula, sset_tolist(set)))
 }
 
 ///|
@@ -14842,7 +8458,7 @@ fn tostring_v7(
   x2747 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> String raise {
   let cl = x2747
-  "{" + (@lib.string_concat(", ", @lib.map(tostring_v6, tolist_v16(cl))) + "}")
+  "{" + (@lib.string_concat(", ", @lib.map(tostring_v6, sset_tolist(cl))) + "}")
 }
 
 ///|
@@ -14858,445 +8474,8 @@ pub type Key8 = T24
 pub type T25[TA] = @sorted_map.SortedMap[Key8, TA]
 
 ///|
-/// `empty`
-fn[TA, TB] empty_v23() -> @sorted_map.SortedMap[TA, TB] {
-  @sorted_map.SortedMap::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA, TB] is_empty_v15(x2748 : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let m = x2748
-  m.is_empty()
-}
-
-///|
-/// `mem`
-fn[TA] mem_v15(
-  x2749 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2750 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-) -> Bool {
-  let x = x2749
-  let m = x2750
-  m.contains(x)
-}
-
-///|
-/// `add`
-fn[TA] add_v24(
-  x2751 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2752 : TA,
-  x2753 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] {
-  let x = x2751
-  let data = x2752
-  let m = x2753
-  m.insert(x, data)
-}
-
-///|
-/// `singleton`
-fn[TA, TB] singleton_v31(x2757 : TA, x2758 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let x = x2757
-  let d = x2758
-  @sorted_map.SortedMap::singleton(x, d)
-}
-
-///|
-/// `remove`
-fn[TA] remove_v19(
-  x2759 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2760 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] {
-  let x = x2759
-  let m = x2760
-  m.remove(x)
-}
-
-///|
-/// `merge`
-fn[TA, TB, TC] merge_v10(
-  x2761 : (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((TC?) -> ((TB?) -> TA? raise) raise) raise,
-  x2762 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TC],
-  x2763 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] raise {
-  let f = x2761
-  let s1 = x2762
-  let s2 = x2763
-  smap_merge(f, s1, s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB, TC] fold_v15(
-  x2775 : (TC) -> ((TB) -> ((TA) -> TA raise) raise) raise,
-  x2776 : @sorted_map.SortedMap[TC, TB],
-  x2777 : TA,
-) -> TA raise {
-  let f = x2775
-  let m = x2776
-  let accu = x2777
-  m.fold(init=accu, (acc, k, v) => f(k)(v)(acc))
-}
-
-///|
-/// `exists`
-fn[TA, TB] exists_v30(
-  x2780 : (TB) -> ((TA) -> Bool raise) raise,
-  x2781 : @sorted_map.SortedMap[TB, TA],
-) -> Bool raise {
-  let p = x2780
-  let m = x2781
-  for kv in m {
-    if p(kv.0)(kv.1) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `filter`
-fn[TA, TB] filter_v24(
-  x2782 : (TA) -> ((TB) -> Bool raise) raise,
-  x2783 : @sorted_map.SortedMap[TA, TB],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let p = x2782
-  let m = x2783
-  m.filter((k, v) => p(k)(v))
-}
-
-///|
-/// `cardinal`
-fn[TA, TB] cardinal_v15(x2788 : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let m = x2788
-  Int::to_int64(m.length())
-}
-
-///|
-/// `bindings`
-fn[TA, TB] bindings_v8(
-  x2789 : @sorted_map.SortedMap[TA, TB],
-) -> @list.List[(TA, TB)] {
-  let s = x2789
-  @list.List(s.to_array())
-}
-
-///|
-/// `find`
-fn[TA] find_v18(
-  x2798 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2799 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-) -> TA raise {
-  let x = x2798
-  let m = x2799
-  match m.get(x) {
-    Some(v) => v
-    None => raise @lib.NotFound
-  }
-}
-
-///|
-/// `map`
-fn[TA, TB, TC] map_v17(
-  x2810 : (TC) -> TB raise,
-  x2811 : @sorted_map.SortedMap[TA, TC],
-) -> @sorted_map.SortedMap[TA, TB] raise {
-  let f = x2810
-  let m = x2811
-  m.map((_, v) => f(v))
-}
-
-///|
 /// `map`
 pub type Map9[TA] = T25[TA]
-
-///|
-/// `newMap`
-fn[TA, TB] newmap_v8(x2814 : Unit) -> @sorted_map.SortedMap[TA, TB] {
-  let _ = x2814
-  empty_v23()
-}
-
-///|
-/// `null`
-pub fn[TA, TB] null_v18(x : @sorted_map.SortedMap[TA, TB]) -> Bool {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Bool = is_empty_v15
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA, TB] singleton_v32(x2815 : TA, x2816 : TB) -> @sorted_map.SortedMap[TA, TB] {
-  let (k, x) = (x2815, x2816)
-  singleton_v31(k, x)
-}
-
-///|
-/// `size`
-pub fn[TA, TB] size_v17(x : @sorted_map.SortedMap[TA, TB]) -> Int64 {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> Int64 = cardinal_v15
-  f(x)
-}
-
-///|
-/// `get`
-pub fn[TA] get_v8(
-  x2817 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-  x2818 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> TA raise {
-  let m = x2817
-  let k = x2818
-  find_v18(k, m) catch {
-    @lib.NotFound => raise Failure("Mmap.get: element not found")
-    e => raise e
-  }
-}
-
-///|
-/// `peek`
-fn[TA] peek_v10(
-  x2819 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-  x2820 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> TA? raise {
-  let m = x2819
-  let k = x2820
-  Some(find_v18(k, m)) catch {
-    @lib.NotFound => None
-    e => raise e
-  }
-}
-
-///|
-/// `insert`
-fn[TA] insert_v9(
-  x2821 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-  x2822 : (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA),
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] {
-  let m = x2821
-  let (k, v) = x2822
-  add_v24(k, v, m)
-}
-
-///|
-/// `toList`
-pub fn[TA, TB] tolist_v17(x : @sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] {
-  let f : (@sorted_map.SortedMap[TA, TB]) -> @list.List[(TA, TB)] = bindings_v8
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn[TA] fromlist_v16(
-  x2823 : @list.List[(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] {
-  let l = x2823
-  @lib.itlist(
-    fn(
-      x2824 : (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA),
-      x2825 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-    ) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] {
-      let (v, tm) = x2824
-      ((x2826 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) => {
-        add_v24(v, tm, x2826)
-      })(x2825)
-    },
-    l,
-    empty_v23(),
-  )
-}
-
-///|
-/// `foldl`
-fn[TA, TB, TC] foldl_v17(
-  x2827 : ((TB, TC, TA)) -> TA raise,
-  x2828 : TA,
-  x2829 : @sorted_map.SortedMap[TB, TC],
-) -> TA raise {
-  let f = x2827
-  let b = x2828
-  let m = x2829
-  @lib.fold_left(
-    fn(x2830 : TA, x2831 : (TB, TC)) -> TA raise {
-      let s = x2830
-      let (v, tm) = x2831
-      f((v, tm, s))
-    },
-    b,
-    bindings_v8(m),
-  )
-}
-
-///|
-/// `foldr`
-pub fn[TA, TB, TC] foldr_v17(
-  x : ((TB, TC, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise {
-  let f : (((TB, TC, TA)) -> TA raise) -> ((TA) -> ((@sorted_map.SortedMap[TB, TC]) -> TA raise) raise) raise = x2832 => {
-    x2833 => x2834 => foldl_v17(x2832, x2833, x2834)
-  }
-  f(x)
-}
-
-///|
-/// `filter`
-pub fn[TA, TB] filter_v25(
-  x2835 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> @sorted_map.SortedMap[TA, TB] raise) {
-  let f = x2835
-  (x2839 : @sorted_map.SortedMap[TA, TB]) => {
-    filter_v24(
-      fn(x2837 : TA) -> ((TB) -> Bool raise) {
-        let x = x2837
-        fn(x2838 : TB) -> Bool raise {
-          let y = x2838
-          f((x, y))
-        }
-      },
-      x2839,
-    )
-  }
-}
-
-///|
-/// `inDomain`
-fn[TA] indomain_v8(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA]) -> Bool raise) raise {
-  let f : (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA],
-  ) -> Bool raise) raise = (x2840 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) => {
-    x2841 => mem_v15(x2840, x2841)
-  }
-  f(x)
-}
-
-///|
-/// `union`
-pub fn[TA] union_v32(
-  x2842 : (
-    (
-      (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA),
-      (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA),
-    ),
-  ) -> TA? raise,
-  x2843 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-  x2844 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] raise {
-  let f = x2842
-  let m1 = x2843
-  let m2 = x2844
-  let f_p : (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> (((TA?, TA?)) -> TA? raise) raise = fn(
-    x2845 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> (((TA?, TA?)) -> TA? raise) {
-    let k = x2845
-    fn(x2846 : (TA?, TA?)) -> TA? raise {
-      match x2846 {
-        (Some(x), Some(y)) => f(((k, x), (k, y)))
-        (Some(x_1), None) => Some(x_1)
-        (None, Some(y_1)) => Some(y_1)
-        (None, None) => None
-      }
-    }
-  }
-  merge_v10(
-    fn(
-      x2847 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-    ) -> ((TA?) -> ((TA?) -> TA? raise) raise) {
-      let k_1 = x2847
-      fn(x2848 : TA?) -> ((TA?) -> TA? raise) {
-        let x_2 = x2848
-        fn(x2849 : TA?) -> TA? raise {
-          let y_2 = x2849
-          f_p(k_1)((x_2, y_2))
-        }
-      }
-    },
-    m1,
-    m2,
-  )
-}
-
-///|
-/// `delete`
-fn[TA] delete_v15(
-  x2850 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-  x2851 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] {
-  let m = x2850
-  let k = x2851
-  remove_v19(k, m)
-}
-
-///|
-/// `mapPartial`
-pub fn[TA, TB] mappartial_v9(
-  x2852 : ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB)) -> TA? raise,
-  x2853 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TB],
-) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], TA] raise {
-  let f = x2852
-  let m = x2853
-  fold_v15(
-    fn(
-      x2854 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-    ) -> ((TB) -> ((@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[
-      @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-      TA,
-    ] raise) raise) {
-      let k = x2854
-      fn(
-        x2855 : TB,
-      ) -> ((@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA]) -> @sorted_map.SortedMap[
-        @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-        TA,
-      ] raise) {
-        let x = x2855
-        fn(
-          x2856 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA],
-        ) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA] raise {
-          let acc = x2856
-          match f((k, x)) {
-            Some(y) => add_v24(k, y, acc)
-            None => acc
-          }
-        }
-      }
-    },
-    m,
-    empty_v23(),
-  )
-}
-
-///|
-/// `transform`
-pub fn[TA, TB, TC] transform_v15(
-  x : (TC) -> TB raise,
-) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise {
-  let f : ((TC) -> TB raise) -> ((@sorted_map.SortedMap[TA, TC]) -> @sorted_map.SortedMap[TA, TB] raise) raise = x2857 => {
-    x2858 => map_v17(x2857, x2858)
-  }
-  f(x)
-}
-
-///|
-/// `exists`
-pub fn[TA, TB] exists_v31(
-  x2859 : ((TA, TB)) -> Bool raise,
-) -> ((@sorted_map.SortedMap[TA, TB]) -> Bool raise) {
-  let f = x2859
-  (x2863 : @sorted_map.SortedMap[TA, TB]) => {
-    exists_v30(
-      fn(x2861 : TA) -> ((TB) -> Bool raise) {
-        let k = x2861
-        fn(x2862 : TB) -> Bool raise {
-          let m = x2862
-          f((k, m))
-        }
-      },
-      x2863,
-    )
-  }
-}
 
 ///|
 /// `elt`
@@ -15307,640 +8486,8 @@ pub type Elt7 = T24
 pub type T26 = @sorted_set.SortedSet[Elt7]
 
 ///|
-/// `empty`
-fn[TA] empty_v24() -> @sorted_set.SortedSet[TA] {
-  @sorted_set.SortedSet::empty()
-}
-
-///|
-/// `is_empty`
-fn[TA] is_empty_v16(x2864 : @sorted_set.SortedSet[TA]) -> Bool {
-  let s = x2864
-  s.is_empty()
-}
-
-///|
-/// `mem`
-fn mem_v16(
-  x2865 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2866 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> Bool {
-  let x = x2865
-  let s = x2866
-  s.contains(x)
-}
-
-///|
-/// `add`
-fn add_v25(
-  x2867 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2868 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let x = x2867
-  let s = x2868
-  s.insert(x)
-}
-
-///|
-/// `singleton`
-fn[TA] singleton_v33(x2869 : TA) -> @sorted_set.SortedSet[TA] {
-  let x = x2869
-  @sorted_set.SortedSet::singleton(x)
-}
-
-///|
-/// `remove`
-fn remove_v20(
-  x2870 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x2871 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let x = x2870
-  let s = x2871
-  s.remove(x)
-}
-
-///|
-/// `union`
-fn union_v33(
-  x2872 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2873 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let s1 = x2872
-  let s2 = x2873
-  s1.union(s2)
-}
-
-///|
-/// `inter`
-fn inter_v7(
-  x2874 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2875 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let s1 = x2874
-  let s2 = x2875
-  s1.intersection(s2)
-}
-
-///|
-/// `diff`
-fn diff_v7(
-  x2878 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2879 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let s1 = x2878
-  let s2 = x2879
-  s1.difference(s2)
-}
-
-///|
-/// `compare`
-fn compare_v41(
-  x2880 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2881 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> Int64 {
-  let s1 = x2880
-  let s2 = x2881
-  sset_compare(s1, s2)
-}
-
-///|
-/// `equal`
-fn equal_v30(
-  x2882 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2883 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> Bool {
-  let s1 = x2882
-  let s2 = x2883
-  s1.equal(s2)
-}
-
-///|
-/// `subset`
-fn subset_v14(
-  x2884 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2885 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> Bool {
-  let s1 = x2884
-  let s2 = x2885
-  s1.is_subset(s2)
-}
-
-///|
-/// `fold`
-fn[TA, TB] fold_v16(
-  x2890 : (TB) -> ((TA) -> TA raise) raise,
-  x2891 : @sorted_set.SortedSet[TB],
-  x2892 : TA,
-) -> TA raise {
-  let f = x2890
-  let s = x2891
-  let accu = x2892
-  s.fold(init=accu, (acc, x) => f(x)(acc))
-}
-
-///|
-/// `for_all`
-fn[TA] for_all_v16(
-  x2893 : (TA) -> Bool raise,
-  x2894 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x2893
-  let s = x2894
-  for x in s {
-    if !p(x) {
-      return false
-    }
-  }
-  true
-}
-
-///|
-/// `exists`
-fn[TA] exists_v32(
-  x2895 : (TA) -> Bool raise,
-  x2896 : @sorted_set.SortedSet[TA],
-) -> Bool raise {
-  let p = x2895
-  let s = x2896
-  for x in s {
-    if p(x) {
-      return true
-    }
-  }
-  false
-}
-
-///|
-/// `cardinal`
-fn[TA] cardinal_v16(x2903 : @sorted_set.SortedSet[TA]) -> Int64 {
-  let s = x2903
-  Int::to_int64(s.length())
-}
-
-///|
-/// `elements`
-fn[TA] elements_v7(x2904 : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let s = x2904
-  @list.List(s.to_array())
-}
-
-///|
-/// `choose`
-fn[TA] choose_v16(x2909 : @sorted_set.SortedSet[TA]) -> TA raise {
-  let s = x2909
-  match s.min_option() {
-    Some(x) => x
-    None => raise @lib.NotFound
-  }
-}
-
-///|
 /// `set`
 pub type Set7 = T26
-
-///|
-/// compare
-fn step_118() -> Unit {
-  compare_v42_c.set(fn(
-    x2925 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Int64 raise) {
-    fn(
-      x2926 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> Int64 {
-      compare_v41(x2925, x2926)
-    }
-  })
-}
-
-///|
-let compare_v42_c : @lib.Cell[
-  (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> Int64 raise) raise,
-] = @lib.Cell::new("compare")
-
-///|
-/// `compare`
-pub fn compare_v42(
-  x : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> Int64 raise) raise {
-  compare_v42_c.get()(x)
-}
-
-///|
-/// `add`
-pub fn add_v26(
-  x2927 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2928 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let s = x2927
-  let x = x2928
-  add_v25(x, s)
-}
-
-///|
-/// `foldr`
-fn[TA, TB] foldr_v18(
-  x2929 : ((TB, TA)) -> TA raise,
-  x2930 : TA,
-  x2931 : @sorted_set.SortedSet[TB],
-) -> TA raise {
-  let f = x2929
-  let a = x2930
-  let s = x2931
-  fold_v16(
-    fn(x2932 : TB) -> ((TA) -> TA raise) {
-      let x = x2932
-      fn(x2933 : TA) -> TA raise {
-        let acc = x2933
-        f((x, acc))
-      }
-    },
-    s,
-    a,
-  )
-}
-
-///|
-/// `foldl`
-pub fn[TA, TB] foldl_v18(
-  x : ((TB, TA)) -> TA raise,
-) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise {
-  let f : (((TB, TA)) -> TA raise) -> ((TA) -> ((@sorted_set.SortedSet[TB]) -> TA raise) raise) raise = x2934 => {
-    x2935 => x2936 => foldr_v18(x2934, x2935, x2936)
-  }
-  f(x)
-}
-
-///|
-/// member
-fn step_119() -> Unit {
-  member_v7_c.set(fn(
-    x2937 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) {
-    fn(
-      x2938 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> Bool {
-      mem_v16(x2937, x2938)
-    }
-  })
-}
-
-///|
-let member_v7_c : @lib.Cell[
-  (@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> Bool raise) raise,
-] = @lib.Cell::new("member")
-
-///|
-/// `member`
-pub fn member_v7(
-  x : @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> Bool raise) raise {
-  member_v7_c.get()(x)
-}
-
-///|
-/// `empty`
-pub fn[TA] empty_v25() -> @sorted_set.SortedSet[TA] {
-  empty_v24()
-}
-
-///|
-/// union
-fn step_120() -> Unit {
-  union_v34_c.set(fn(
-    x2939 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[
-    @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ] raise) {
-    fn(
-      x2940 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] {
-      union_v33(x2939, x2940)
-    }
-  })
-}
-
-///|
-let union_v34_c : @lib.Cell[
-  (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] raise) raise,
-] = @lib.Cell::new("union")
-
-///|
-/// `union`
-pub fn union_v34(
-  x : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> @sorted_set.SortedSet[
-  @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-] raise) raise {
-  union_v34_c.get()(x)
-}
-
-///|
-/// difference
-fn step_121() -> Unit {
-  difference_v7_c.set(fn(
-    x2941 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[
-    @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ] raise) {
-    fn(
-      x2942 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] {
-      diff_v7(x2941, x2942)
-    }
-  })
-}
-
-///|
-let difference_v7_c : @lib.Cell[
-  (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] raise) raise,
-] = @lib.Cell::new("difference")
-
-///|
-/// `difference`
-pub fn difference_v7(
-  x : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> @sorted_set.SortedSet[
-  @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-] raise) raise {
-  difference_v7_c.get()(x)
-}
-
-///|
-/// `toList`
-pub fn[TA] tolist_v18(x : @sorted_set.SortedSet[TA]) -> @list.List[TA] {
-  let f : (@sorted_set.SortedSet[TA]) -> @list.List[TA] = elements_v7
-  f(x)
-}
-
-///|
-/// `singleton`
-pub fn[TA] singleton_v34(x : TA) -> @sorted_set.SortedSet[TA] {
-  let f : (TA) -> @sorted_set.SortedSet[TA] = singleton_v33
-  f(x)
-}
-
-///|
-/// `null`
-pub fn[TA] null_v19(x : @sorted_set.SortedSet[TA]) -> Bool {
-  let f : (@sorted_set.SortedSet[TA]) -> Bool = is_empty_v16
-  f(x)
-}
-
-///|
-/// `size`
-pub fn[TA] size_v18(x : @sorted_set.SortedSet[TA]) -> Int64 {
-  let f : (@sorted_set.SortedSet[TA]) -> Int64 = cardinal_v16
-  f(x)
-}
-
-///|
-/// `pick`
-pub fn[TA] pick_v8(x : @sorted_set.SortedSet[TA]) -> TA raise {
-  let f : (@sorted_set.SortedSet[TA]) -> TA raise = choose_v16
-  f(x)
-}
-
-///|
-/// equal
-fn step_122() -> Unit {
-  equal_v31_c.set(fn(
-    x2943 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) {
-    fn(
-      x2944 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> Bool {
-      equal_v30(x2943, x2944)
-    }
-  })
-}
-
-///|
-let equal_v31_c : @lib.Cell[
-  (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> Bool raise) raise,
-] = @lib.Cell::new("equal")
-
-///|
-/// `equal`
-pub fn equal_v31(
-  x : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> Bool raise) raise {
-  equal_v31_c.get()(x)
-}
-
-///|
-/// `exists`
-pub fn[TA] exists_v33(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2945 => {
-    x2946 => exists_v32(x2945, x2946)
-  }
-  f(x)
-}
-
-///|
-/// `fromList`
-pub fn fromlist_v17(
-  x2947 : @list.List[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let l = x2947
-  @lib.itlist(add_v25, l, empty_v24())
-}
-
-///|
-/// `delete`
-pub fn delete_v16(
-  x2948 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  x2949 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  let s = x2948
-  let x = x2949
-  remove_v20(x, s)
-}
-
-///|
-/// subset
-fn step_123() -> Unit {
-  subset_v15_c.set(fn(
-    x2950 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> Bool raise) {
-    fn(
-      x2951 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> Bool {
-      subset_v14(x2950, x2951)
-    }
-  })
-}
-
-///|
-let subset_v15_c : @lib.Cell[
-  (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> Bool raise) raise,
-] = @lib.Cell::new("subset")
-
-///|
-/// `subset`
-pub fn subset_v15(
-  x : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> Bool raise) raise {
-  subset_v15_c.get()(x)
-}
-
-///|
-/// intersect
-fn step_124() -> Unit {
-  intersect_v8_c.set(fn(
-    x2952 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-  ) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]) -> @sorted_set.SortedSet[
-    @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ] raise) {
-    fn(
-      x2953 : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]],
-    ) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]] {
-      inter_v7(x2952, x2953)
-    }
-  })
-}
-
-///|
-let intersect_v8_c : @lib.Cell[
-  (@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> ((
-    @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-  ) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] raise) raise,
-] = @lib.Cell::new("intersect")
-
-///|
-/// `intersect`
-pub fn intersect_v8(
-  x : @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]],
-) -> ((@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]]) -> @sorted_set.SortedSet[
-  @sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))],
-] raise) raise {
-  intersect_v8_c.get()(x)
-}
-
-///|
-/// `intersectList`
-pub fn intersectlist_v7(
-  x2954 : @list.List[@sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]]],
-) -> @sorted_set.SortedSet[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))]] {
-  match x2954 {
-    Empty => empty_v24()
-    More(s, tail=ss) => @lib.itlist(inter_v7, ss, s)
-  }
-}
-
-///|
-/// `findl`
-pub fn[TA] findl_v8(
-  x2955 : (TA) -> Bool raise,
-  x2956 : @sorted_set.SortedSet[TA],
-) -> TA? raise {
-  let p = x2955
-  let s = x2956
-  let go : (TA) -> ((TA?) -> TA? raise) raise = fn(
-    x2957 : TA,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2957
-    fn(x2958 : TA?) -> TA? raise {
-      match x2958 {
-        Some(_) as s_1 => s_1
-        None => if p(x) { Some(x) } else { None }
-      }
-    }
-  }
-  fold_v16(go, s, None)
-}
-
-///|
-/// `firstl`
-pub fn[TA, TB] firstl_v8(
-  x2959 : (TB) -> TA? raise,
-  x2960 : @sorted_set.SortedSet[TB],
-) -> TA? raise {
-  let f = x2959
-  let s = x2960
-  let go : (TB) -> ((TA?) -> TA? raise) raise = fn(
-    x2961 : TB,
-  ) -> ((TA?) -> TA? raise) {
-    let x = x2961
-    fn(x2962 : TA?) -> TA? raise {
-      match x2962 {
-        Some(_) as s_1 => s_1
-        None => f(x)
-      }
-    }
-  }
-  fold_v16(go, s, None)
-}
-
-///|
-/// `transform`
-pub fn[TA, TB] transform_v16(
-  x2963 : (TB) -> TA raise,
-  x2964 : @sorted_set.SortedSet[TB],
-) -> @list.List[TA] raise {
-  let f = x2963
-  let s = x2964
-  fold_v16(
-    fn(x2965 : TB) -> ((@list.List[TA]) -> @list.List[TA] raise) {
-      let x = x2965
-      fn(x2966 : @list.List[TA]) -> @list.List[TA] raise {
-        let acc = x2966
-        acc.prepend(f(x))
-      }
-    },
-    s,
-    @list.List([]),
-  )
-}
-
-///|
-/// `all`
-pub fn[TA] all_v8(
-  x : (TA) -> Bool raise,
-) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise {
-  let f : ((TA) -> Bool raise) -> ((@sorted_set.SortedSet[TA]) -> Bool raise) raise = x2967 => {
-    x2968 => for_all_v16(x2967, x2968)
-  }
-  f(x)
-}
-
-///|
-/// `count`
-pub fn[TA] count_v8(
-  x2969 : (TA) -> Bool raise,
-  x2970 : @sorted_set.SortedSet[TA],
-) -> Int64 raise {
-  let p = x2969
-  let s = x2970
-  fold_v16(
-    fn(x2971 : TA) -> ((Int64) -> Int64 raise) {
-      let x = x2971
-      fn(x2972 : Int64) -> Int64 raise {
-        let c = x2972
-        if p(x) {
-          (c + 1L)
-        } else {
-          c
-        }
-      }
-    },
-    s,
-    0L,
-  )
-}
 
 ///|
 /// `clause`
@@ -16021,16 +8568,16 @@ fn istautology(x2975 : Thm) -> Bool raise {
     match x2976 {
       (_, None) => None
       ((pol, atm), Some(set)) =>
-        if (pol && isrefl(atm)) || member_v4(atm)(set) {
+        if (pol && isrefl(atm)) || sset_member(atm)(set) {
           None
         } else {
-          Some(add_v16(set, atm))
+          Some(set.insert(atm))
         }
     }
   }
   let t2977 = clause(th)
-  let t2978 = Some(empty_v16())
-  match foldl_v16(chk)(t2978)(t2977) {
+  let t2978 = Some(@sorted_set.SortedSet::empty())
+  match sset_foldl(chk)(t2978)(t2977) {
     Some(_) => false
     None => true
   }
@@ -16040,7 +8587,7 @@ fn istautology(x2975 : Thm) -> Bool raise {
 /// `isContradiction`
 fn iscontradiction(x2979 : Thm) -> Bool {
   let th = x2979
-  null_v17(clause(th))
+  (clause(th)).is_empty()
 }
 
 ///|
@@ -16048,8 +8595,8 @@ fn iscontradiction(x2979 : Thm) -> Bool {
 fn destunit(x2980 : Thm) -> Elt6 raise {
   match x2980 {
     Thm::Thm(cl, _) =>
-      if size_v16(cl) == 1L {
-        pick_v7(cl)
+      if Int::to_int64(cl.length()) == 1L {
+        sset_pick(cl)
       } else {
         raise Failure("Thm.destUnit")
       }
@@ -16098,10 +8645,10 @@ fn isuniteq(x : Thm) -> Bool raise {
 fn member_v8(
   x2984 : (Bool, (String, @list.List[Term])),
   x2985 : Thm,
-) -> Bool raise {
+) -> Bool {
   let lit = x2984
   match x2985 {
-    Thm::Thm(cl, _) => member_v6(lit)(cl)
+    Thm::Thm(cl, _) => sset_member(lit)(cl)
   }
 }
 
@@ -16110,7 +8657,7 @@ fn member_v8(
 fn negatemember_v1(
   x2986 : (Bool, (String, @list.List[Term])),
   x2987 : Thm,
-) -> Bool raise {
+) -> Bool {
   let lit = x2986
   match x2987 {
     Thm::Thm(cl, _) => negatemember(lit, cl)
@@ -16119,20 +8666,20 @@ fn negatemember_v1(
 
 ///|
 /// `compare`
-pub fn compare_v43(x2988 : Thm, x2989 : Thm) -> Int64 raise {
+pub fn compare_v43(x2988 : Thm, x2989 : Thm) -> Int64 {
   let th1 = x2988
   let th2 = x2989
   let t2990 = clause(th2)
-  compare_v38(clause(th1))(t2990)
+  sset_compare_fn(clause(th1))(t2990)
 }
 
 ///|
 /// `equal`
-fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool raise {
+fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool {
   let th1 = x2991
   let th2 = x2992
   let t2993 = clause(th2)
-  equal_v28(clause(th1))(t2993)
+  sset_equal(clause(th1))(t2993)
 }
 
 ///|
@@ -16215,7 +8762,7 @@ fn axiom(x3001 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> T
 fn assume_(x3002 : (Bool, (String, @list.List[Term]))) -> Thm {
   let lit = x3002
   Thm::Thm(
-    fromlist_v15(@list.List([lit, negate(lit.0, lit.1)])),
+    sset_fromlist(@list.List([lit, negate(lit.0, lit.1)])),
     (InferenceType::Assume, @list.List([])),
   )
 }
@@ -16248,13 +8795,13 @@ fn resolve(
   let lit = x3005
   match x3006 {
     Thm::Thm(cl1, _) as th1 =>
-      fn(x3007 : Thm) -> Thm raise {
+      fn(x3007 : Thm) -> Thm {
         match x3007 {
           Thm::Thm(cl2, _) as th2 => {
-            let cl1_p = delete_v14(cl1, lit)
-            let cl2_p = delete_v14(cl2, negate(lit.0, lit.1))
+            let cl1_p = cl1.remove(lit)
+            let cl2_p = cl2.remove(negate(lit.0, lit.1))
             Thm::Thm(
-              union_v30(cl1_p)(cl2_p),
+              sset_union(cl1_p)(cl2_p),
               (InferenceType::Resolve, @list.List([th1, th2])),
             )
           }
@@ -16268,7 +8815,7 @@ fn resolve(
 fn refl(x3008 : Term) -> Thm raise {
   let tm = x3008
   Thm::Thm(
-    singleton_v30((true, mkrefl(tm))),
+    @sorted_set.SortedSet::singleton((true, mkrefl(tm))),
     (InferenceType::Refl, @list.List([])),
   )
 }
@@ -16286,7 +8833,7 @@ fn equality(
   let s = subterm_v2(lit, path)
   let lit_p = replace_v2(lit, (path, t))
   let eqlit = mkneq_v1((s, t))
-  let cl = fromlist_v15(@list.List([eqlit, negate(lit.0, lit.1), lit_p]))
+  let cl = sset_fromlist(@list.List([eqlit, negate(lit.0, lit.1), lit_p]))
   Thm::Thm(cl, (InferenceType::Equality, @list.List([])))
 }
 
@@ -16356,7 +8903,7 @@ fn reconstructsubst(
     match x3016 {
       Empty => raise Bug::Bug("can't reconstruct Subst rule")
       More((Empty, sub), tail=others) =>
-        if equal_v28(subst_v4(sub, cl))(cl_p) {
+        if sset_equal(subst_v4(sub, cl))(cl_p) {
           sub
         } else {
           recon(others)
@@ -16385,11 +8932,11 @@ fn reconstructsubst(
             Some(sub_2) => acc.prepend((lits, sub_2))
           }
         }
-        recon(foldl_v16(checklit)(others_1)(cl_p))
+        recon(sset_foldl(checklit)(others_1)(cl_p))
       }
     }
   }
-  normalize(recon(@list.List([(tolist_v16(cl), empty_v13())])))
+  normalize(recon(@list.List([(sset_tolist(cl), empty_v13())])))
 }
 
 ///|
@@ -16402,17 +8949,17 @@ fn reconstructresolvant(
   let cl1 = x3019
   let cl2 = x3020
   let cl = x3021
-  if !subset_v13(cl1)(cl) {
-    pick_v7(difference_v6(cl1)(cl))
-  } else if !subset_v13(cl2)(cl) {
-    let t3022 = pick_v7(difference_v6(cl2)(cl))
+  if !sset_subset(cl1)(cl) {
+    sset_pick(sset_difference(cl1)(cl))
+  } else if !sset_subset(cl2)(cl) {
+    let t3022 = sset_pick(sset_difference(cl2)(cl))
     negate(t3022.0, t3022.1)
   } else {
     let cl1_p = negate_v1(cl1)
     let cl2_p = negate_v1(cl2)
-    let lits = intersectlist_v6(@list.List([cl1, cl1_p, cl2, cl2_p]))
-    if !null_v17(lits) {
-      pick_v7(lits)
+    let lits = sset_intersectlist(@list.List([cl1, cl1_p, cl2, cl2_p]))
+    if !lits.is_empty() {
+      sset_pick(lits)
     } else {
       raise Bug::Bug("can't reconstruct Resolve rule")
     }
@@ -16469,7 +9016,7 @@ fn reconstructequality(
       }
     }
   }
-  let candidates = match @lib.list_partition(isneq_v1, tolist_v16(cl)) {
+  let candidates = match @lib.list_partition(isneq_v1, sset_tolist(cl)) {
     (More(l1, tail=Empty), More(l2, tail=More(l3, tail=Empty))) =>
       @list.List([(l1, l2, l3), (l1, l3, l2)])
     (More(l1_1, tail=More(l2_1, tail=Empty)), More(l3_1, tail=Empty)) =>
@@ -16547,7 +9094,7 @@ fn reconstruct(
   match x3037 {
     (InferenceType::Axiom, Empty) => Inference1::Axiom(cl)
     (InferenceType::Assume, Empty) =>
-      match findl_v7(x => positive(x), cl) {
+      match sset_findl(x => positive(x), cl) {
         Some((_, atm)) => Inference1::Assume(atm)
         None => raise Bug::Bug("malformed Assume inference")
       }
@@ -16565,7 +9112,7 @@ fn reconstruct(
     }
     (InferenceType::Refl, Empty) =>
       match
-        findl_v7(
+        sset_findl(
           fn(_ : (Bool, (String, @list.List[Term]))) -> Bool { true },
           cl,
         ) {
@@ -16594,14 +9141,14 @@ fn thmtoinference(x3039 : Thm) -> Inference1 raise {
 /// `proof`
 pub fn proof(x3040 : Thm) -> @list.List[(Thm, Inference1)] raise {
   let th = x3040
-  let emptythms = newmap_v8(())
+  let emptythms = @sorted_map.SortedMap::empty()
   fn addthms(
     x3041 : Thm,
     x3042 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
   ) -> @sorted_map.SortedMap[Clause, Thm] raise {
     let (th_1, ths) = (x3041, x3042)
     let cl = clause(th_1)
-    if indomain_v8(cl)(ths) {
+    if smap_indomain(cl)(ths) {
       ths
     } else {
       let (_, pars) = inference(th_1)
@@ -16617,10 +9164,10 @@ pub fn proof(x3040 : Thm) -> @list.List[(Thm, Inference1)] raise {
         ths,
         pars,
       )
-      if indomain_v8(cl)(ths_1) {
+      if smap_indomain(cl)(ths_1) {
         ths_1
       } else {
-        insert_v9(ths_1, (cl, th_1))
+        smap_insert(ths_1, (cl, th_1))
       }
     }
   }
@@ -16645,7 +9192,7 @@ pub fn proof(x3040 : Thm) -> @list.List[(Thm, Inference1)] raise {
   ) raise {
     let (th_3, (ths_2, acc)) = (x3045, x3046)
     let cl_1 = clause(th_3)
-    match peek_v10(ths_2, cl_1) {
+    match ths_2.get(cl_1) {
       None => (ths_2, acc)
       Some(th_4) => {
         let (_, pars_1) = inference(th_4)
@@ -16667,7 +9214,7 @@ pub fn proof(x3040 : Thm) -> @list.List[(Thm, Inference1)] raise {
           (ths_2, acc),
           pars_1,
         )
-        let ths_4 = delete_v15(ths_3, cl_1)
+        let ths_4 = ths_3.remove(cl_1)
         let acc_2 = acc_1.prepend((th_4, thmtoinference(th_4)))
         (ths_4, acc_2)
       }
@@ -16724,17 +9271,17 @@ fn step_127() -> Unit {
       (_, Inference1::Axiom(lits)) => freevars_v5(lits)
       (_, Inference1::Assume(atm)) => freevars_v2(atm)
       (th, Inference1::Subst(_, _)) => freevars_v6(th)
-      (_, Inference1::Resolve(_, _, _)) => empty_v7()
+      (_, Inference1::Resolve(_, _, _)) => @sorted_set.SortedSet::empty()
       (_, Inference1::Refl(tm)) => freevars(tm)
       (_, Inference1::Equality(lit, _, tm_1)) => {
         let t3055 = freevars(tm_1)
-        union_v11(freevars_v4(lit))(t3055)
+        sset_union(freevars_v4(lit))(t3055)
       }
     }
-    union_v11(set)(t3056)
+    sset_union(set)(t3056)
   }
   freevars_v7_c.set((x3057 : @list.List[(Thm, Inference1)]) => {
-    foldl(inc, empty_v7(), x3057)
+    foldl(inc, @sorted_set.SortedSet::empty(), x3057)
   })
 }
 
@@ -16959,7 +9506,7 @@ fn equationliteral(x3067 : (Term, Term), x3068 : Thm) -> Literal? raise {
   let (t_u, th) = (x3067, x3068)
   let lit = mkeq_v2(t_u)
   let t3069 = clause(th)
-  if member_v6(lit)(t3069) {
+  if sset_member(lit)(t3069) {
     Some(lit)
   } else {
     None
@@ -17765,7 +10312,7 @@ pub fn changedrule(x3197 : (Thm) -> Thm raise, x3198 : Thm) -> Thm raise {
   let th = x3198
   let th_p = rule(th)
   let t3199 = clause(th_p)
-  if !equal_v28(clause(th))(t3199) {
+  if !sset_equal(clause(th))(t3199) {
     th_p
   } else {
     raise Failure("changedRule")
@@ -17956,7 +10503,7 @@ fn literalsrule(
     let lits = x3236
     fn(x3237 : Thm) -> Thm raise {
       let th_1 = x3237
-      foldl_v16(f)(th_1)(lits)
+      sset_foldl(f)(th_1)(lits)
     }
   }
 }
@@ -18093,7 +10640,7 @@ fn removeirrefl(x3257 : Thm) -> Thm raise {
     }
   }
   let t3260 = clause(th)
-  foldl_v16(irrefl)(th)(t3260)
+  sset_foldl(irrefl)(th)(t3260)
 }
 
 ///|
@@ -18115,15 +10662,15 @@ fn removesym(x3261 : Thm) -> Thm raise {
     match total(sym, atm) {
       None => (eqs, th_1)
       Some(atm_p) =>
-        if member_v6(lit)(eqs) {
+        if sset_member(lit)(eqs) {
           (eqs, if pol { symeq(lit, th_1) } else { symneq(lit, th_1) })
         } else {
-          (add_v23(eqs, (pol, atm_p)), th_1)
+          (eqs.insert((pol, atm_p)), th_1)
         }
     }
   }
   let t3263 = clause(th)
-  foldl_v16(rem)((empty_v22(), th))(t3263).1
+  sset_foldl(rem)((@sorted_set.SortedSet::empty(), th))(t3263).1
 }
 
 ///|
@@ -18143,7 +10690,7 @@ fn expandabbrevs(x3264 : Thm) -> Thm raise {
     unify(empty_v13(), x, y)
   }
   match
-    firstl_v7(
+    sset_firstl(
       (x3266 : (Bool, (String, @list.List[Term]))) => total(expand, x3266),
       clause(th),
     ) {
@@ -18512,7 +11059,7 @@ fn factor_p(
   x3304 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> @list.List[Subst] raise {
   let cl = x3304
-  let edges = mk_edges(@list.List([]), @list.List([]), tolist_v16(cl))
+  let edges = mk_edges(@list.List([]), @list.List([]), sset_tolist(cl))
   let result = fact(@list.List([]), edges)
   result
 }
@@ -18795,7 +11342,7 @@ fn uselessfixedrelation(
 ///|
 /// emptyFunctions
 fn step_143() -> Unit {
-  emptyfunctions_c.set(newmap_v4(()))
+  emptyfunctions_c.set(@sorted_map.SortedMap::empty())
 }
 
 ///|
@@ -18812,7 +11359,7 @@ fn emptyfunctions() -> Map5[FixedFunction] {
 ///|
 /// emptyRelations
 fn step_144() -> Unit {
-  emptyrelations_c.set(newmap_v4(()))
+  emptyrelations_c.set(@sorted_map.SortedMap::empty())
 }
 
 ///|
@@ -18896,11 +11443,11 @@ fn emptyfixed() -> Fixed {
 fn peekfunctionfixed(
   x3343 : Fixed,
   x3344 : (String, Int64),
-) -> FixedFunction? raise {
+) -> FixedFunction? {
   let fix = x3343
   let name_arity = x3344
   match fix {
-    { functions: fns, .. } => peek_v5(fns, name_arity)
+    { functions: fns, .. } => fns.get(name_arity)
   }
 }
 
@@ -18909,11 +11456,11 @@ fn peekfunctionfixed(
 fn peekrelationfixed(
   x3345 : Fixed,
   x3346 : (String, Int64),
-) -> FixedRelation? raise {
+) -> FixedRelation? {
   let fix = x3345
   let name_arity = x3346
   match fix {
-    { relations: rels, .. } => peek_v5(rels, name_arity)
+    { relations: rels, .. } => rels.get(name_arity)
   }
 }
 
@@ -18922,7 +11469,7 @@ fn peekrelationfixed(
 fn getfunctionfixed(
   x3347 : Fixed,
   x3348 : (String, Int64),
-) -> FixedFunction raise {
+) -> FixedFunction {
   let fix = x3347
   let name_arity = x3348
   match peekfunctionfixed(fix, name_arity) {
@@ -18936,7 +11483,7 @@ fn getfunctionfixed(
 pub fn getrelationfixed(
   x3350 : Fixed,
   x3351 : (String, Int64),
-) -> FixedRelation raise {
+) -> FixedRelation {
   let fix = x3350
   let name_arity = x3351
   match peekrelationfixed(fix, name_arity) {
@@ -18958,7 +11505,7 @@ fn insertfunctionfixed(
   let name_arity_fun = x3354
   match fix {
     { functions: fns, relations: rels } => {
-      let fns_1 = insert_v4(fns, name_arity_fun)
+      let fns_1 = smap_insert(fns, name_arity_fun)
       Fixed::{ functions: fns_1, relations: rels, }
     }
   }
@@ -18977,7 +11524,7 @@ pub fn insertrelationfixed(
   let name_arity_rel = x3356
   match fix {
     { functions: fns, relations: rels } => {
-      let rels_1 = insert_v4(rels, name_arity_rel)
+      let rels_1 = smap_insert(rels, name_arity_rel)
       Fixed::{ functions: fns, relations: rels_1, }
     }
   }
@@ -18998,8 +11545,8 @@ fn unionfixed(x3358 : Fixed, x3359 : Fixed) -> Fixed raise {
     { functions: fns1, relations: rels1 } =>
       match fix2 {
         { functions: fns2, relations: rels2 } => {
-          let fns = union_v13(union_v35, fns1, fns2)
-          let rels = union_v13(union_v35, rels1, rels2)
+          let fns = smap_union(union_v35, fns1, fns2)
+          let rels = smap_union(union_v35, rels1, rels2)
           Fixed::{ functions: fns, relations: rels, }
         }
       }
@@ -19057,12 +11604,12 @@ fn[TA, TB : Compare + Hash] eqrel(
 ///|
 /// basicFixed
 fn step_147() -> Unit {
-  let fns = singleton_v13(hastypefunction(), fn(
+  let fns = @sorted_map.SortedMap::singleton(hastypefunction(), fn(
     x3366 : Size,
   ) -> ((@list.List[Int64]) -> Int64? raise) {
     fn(x3367 : @list.List[Int64]) -> Int64? raise { hastypefn(x3366, x3367) }
   })
-  let rels = singleton_v13(eqrelation(), fn(
+  let rels = @sorted_map.SortedMap::singleton(eqrelation(), fn(
     x3368 : Size,
   ) -> ((@list.List[Int64]) -> Bool? raise) {
     fn(x3369 : @list.List[Int64]) -> Bool? raise { eqrel(x3368, x3369) }
@@ -19237,7 +11784,7 @@ fn[TC, TD] addproj_l(
   if i_1 > arity_1 {
     acc
   } else {
-    let t3384 = insert_v4(acc, (x3377 => mkproj_l(arity_1, x3377))(i_1))
+    let t3384 = smap_insert(acc, (x3377 => mkproj_l(arity_1, x3377))(i_1))
     addproj((i_1 + 1L), t3384)
   }
 }
@@ -19815,7 +12362,7 @@ fn[TA] oddrel(_ : TA, x3441 : Int64) -> Bool? raise {
 ///|
 /// modularFixed
 fn step_172() -> Unit raise {
-  let fns = fromlist_v7(
+  let fns = smap_fromlist(
     @lib.map(
       fn(
         x3442 : Int64,
@@ -19967,7 +12514,7 @@ fn step_172() -> Unit raise {
       ]),
     ),
   )
-  let rels = fromlist_v7(
+  let rels = smap_fromlist(
     @list.List([
       (
         (dividesname(), 2L),
@@ -20476,7 +13023,7 @@ fn oddrel_v1(x3601 : Size) -> ((Int64) -> Bool? raise) {
 ///|
 /// overflowFixed
 fn step_173() -> Unit raise {
-  let fns = fromlist_v7(
+  let fns = smap_fromlist(
     @lib.map(
       fn(
         x3603 : Int64,
@@ -20658,7 +13205,7 @@ fn step_173() -> Unit raise {
       ]),
     ),
   )
-  let rels = fromlist_v7(
+  let rels = smap_fromlist(
     @list.List([
       (
         (dividesname(), 2L),
@@ -21118,7 +13665,7 @@ fn subsetrel(x3737 : Size, x3738 : Int64, x3739 : Int64) -> Bool? raise {
 ///|
 /// setFixed
 fn step_186() -> Unit {
-  let fns = fromlist_v7(
+  let fns = smap_fromlist(
     @list.List([
       (
         (cardname(), 1L),
@@ -21304,7 +13851,7 @@ fn step_186() -> Unit {
       ),
     ]),
   )
-  let rels = fromlist_v7(
+  let rels = smap_fromlist(
     @list.List([
       (
         (membername(), 2L),
@@ -21517,10 +14064,10 @@ fn[TA] suc2fn_l(
 ///|
 /// fixMap
 fn step_194() -> Unit raise {
-  let t3826 = fromlist_v7(@list.List([((nullname(), 1L), iszeroname())]))
+  let t3826 = smap_fromlist(@list.List([((nullname(), 1L), iszeroname())]))
   let t3825 = ((nilname(), 0L), numeralname(0L))
   fixmap_c.set(FixedMap::{
-    functionmap: fromlist_v7(
+    functionmap: smap_fromlist(
       @list.List([
         ((appendname(), 2L), addname()),
         ((consname(), 2L), sucname()),
@@ -21577,7 +14124,7 @@ pub extend Valuation with Hash::{hash, hash_combine}
 ///|
 /// emptyValuation
 fn step_196() -> Unit {
-  emptyvaluation_c.set(Valuation::Valuation(newmap_v3(())))
+  emptyvaluation_c.set(Valuation::Valuation(@sorted_map.SortedMap::empty()))
 }
 
 ///|
@@ -21598,7 +14145,7 @@ fn insertvaluation(
     Valuation::Valuation(m) =>
       fn(x3828 : (String, Int64)) -> Valuation {
         let v_i = x3828
-        Valuation::Valuation(insert_v3(m, v_i))
+        Valuation::Valuation(smap_insert(m, v_i))
       }
   }
 }
@@ -21608,9 +14155,9 @@ fn insertvaluation(
 fn peekvaluation(x3829 : Valuation) -> ((Name) -> Element? raise) {
   match x3829 {
     Valuation::Valuation(m) =>
-      fn(x3830 : String) -> Int64? raise {
+      fn(x3830 : String) -> Int64? {
         let v = x3830
-        peek_v4(m, v)
+        m.get(v)
       }
   }
 }
@@ -21619,7 +14166,7 @@ fn peekvaluation(x3829 : Valuation) -> ((Name) -> Element? raise) {
 /// `constantValuation`
 fn constantvaluation(
   x3831 : Int64,
-) -> ((@sorted_set.SortedSet[Name]) -> Valuation raise) raise {
+) -> ((@sorted_set.SortedSet[Name]) -> Valuation raise) {
   let i = x3831
   let add_1 : ((String, Valuation)) -> Valuation raise = fn(
     x3833 : (String, Valuation),
@@ -21627,12 +14174,12 @@ fn constantvaluation(
     let (v, v_p) = x3833
     insertvaluation(v_p)((v, i))
   }
-  foldl_v7(add_1)(emptyvaluation())
+  sset_foldl(add_1)(emptyvaluation())
 }
 
 ///|
 /// zeroValuation
-fn step_197() -> Unit raise {
+fn step_197() -> Unit {
   zerovaluation_c.set(constantvaluation(zeroelement()))
 }
 
@@ -21674,7 +14221,7 @@ fn randomvaluation(
           let t3839 = (v, @lib.random_int(n))
           insertvaluation(v_p)(t3839)
         }
-        foldl_v7(f)(emptyvaluation())(vs)
+        sset_foldl(f)(emptyvaluation())(vs)
       }
   }
 }
@@ -21707,7 +14254,7 @@ fn incrementvaluation(
       }
     }
   }
-  let t3846 = tolist_v7(vars)
+  let t3846 = sset_tolist(vars)
   (x3847 : Valuation) => inc(t3846, x3847)
 }
 
@@ -21848,7 +14395,7 @@ fn newtables(x3865 : Int64, x3866 : Int64) -> Tables {
   Tables::{
     domainsize: n,
     rangesize: vr,
-    tablemap: Ref::{ val: newmap_v4(()), },
+    tablemap: Ref::{ val: @sorted_map.SortedMap::empty(), },
   }
 }
 
@@ -21860,12 +14407,12 @@ fn gettables(x3867 : Tables, x3868 : (String, Int64)) -> Table raise {
   match tables {
     { domainsize: n, rangesize: _, tablemap: tm } => {
       let m = tm.val
-      match peek_v5(m, n_a) {
+      match m.get(n_a) {
         Some(t) => t
         None => {
           let (_, a) = n_a
           let t_1 = newtable(n, a)
-          let m_1 = insert_v4(m, (n_a, t_1))
+          let m_1 = smap_insert(m, (n_a, t_1))
           match
             ({
               tm.val = m_1
@@ -21937,13 +14484,13 @@ fn newmodel(x3873 : Parameters) -> Model raise {
     { sizep: vn, fixed } =>
       match fixed {
         { functions: fns, relations: rels } => {
-          let fixfns = transform_v7(fn(
+          let fixfns = smap_transform(fn(
             x3874 : (Size) -> ((@list.List[Int64]) -> Int64? raise),
           ) -> ((@list.List[Int64]) -> Int64? raise) {
             let f = x3874
             f(Size::{ size: vn, })
           })(fns)
-          let fixrels = transform_v7(fn(
+          let fixrels = smap_transform(fn(
             x3876 : (Size) -> ((@list.List[Int64]) -> Bool? raise),
           ) -> ((@list.List[Int64]) -> Bool? raise) {
             let r = x3876
@@ -21989,7 +14536,7 @@ fn peekfixedfunction(
   let (n, elts) = x3881
   match vm {
     { fixedfunctions: fixfns, .. } =>
-      match peek_v5(fixfns, (n, Int::to_int64(@lib.length(elts)))) {
+      match fixfns.get((n, Int::to_int64(@lib.length(elts)))) {
         None => None
         Some(fixfn) => fixfn(elts)
       }
@@ -22017,7 +14564,7 @@ fn peekfixedrelation(
   let (n, elts) = x3885
   match vm {
     { fixedrelations: fixrels, .. } =>
-      match peek_v5(fixrels, (n, Int::to_int64(@lib.length(elts)))) {
+      match fixrels.get((n, Int::to_int64(@lib.length(elts)))) {
         None => None
         Some(fixrel) => fixrel(elts)
       }
@@ -22287,7 +14834,7 @@ fn interpretclause(
   let vm = x3914
   let vv = x3915
   let cl = x3916
-  exists_v29((x3917 : (Bool, (String, @list.List[Term]))) => {
+  sset_exists((x3917 : (Bool, (String, @list.List[Term]))) => {
     interpretliteral(vm, vv, x3917)
   })(cl)
 }
@@ -22326,7 +14873,7 @@ fn[TA] check(
   let maxchecks_1 = match maxchecks {
     None => maxchecks
     Some(m) =>
-      match expint(vn, size_v7(fv)) {
+      match expint(vn, Int::to_int64(fv.length())) {
         Some(n) => if n <= m { None } else { maxchecks }
         None => maxchecks
       }
@@ -22711,7 +15258,7 @@ fn pertclause(
   let vv = x3984
   let cl = x3985
   let acc = x3986
-  foldl_v16((
+  sset_foldl((
     x3987 : ((Bool, (String, @list.List[Term])), @list.List[Perturbation]),
   ) => pertliteral(vm, vv, x3987))(acc)(cl)
 }
@@ -22977,8 +15524,8 @@ fn qn(
   match x4023 {
     Empty => Some(qsub)
     More((Term::Var(v), qtm), tail=rest) =>
-      match peek_v4(qsub, v) {
-        None => qn(insert_v3(qsub, (v, qtm)), rest)
+      match qsub.get(v) {
+        None => qn(smap_insert(qsub, (v, qtm)), rest)
         Some(qtm_p) =>
           if equalqterm(qtm, qtm_p) {
             qn(qsub, rest)
@@ -23035,11 +15582,11 @@ fn qu(
     Empty => qsub
     More((Qterm::Var, _), tail=rest) => qu(qsub, rest)
     More((qtm, Term::Var(v)), tail=rest_1) => {
-      let qtm_1 = match peek_v4(qsub, v) {
+      let qtm_1 = match qsub.get(v) {
         None => qtm
         Some(qtm_p) => qv(qtm, qtm_p)
       }
-      qu(insert_v3(qsub, (v, qtm_1)), rest_1)
+      qu(smap_insert(qsub, (v, qtm_1)), rest_1)
     }
     More((Qterm::Fn((f, n), a), Term::Fn((g, b))), tail=rest_2) =>
       if equal_v6(f, g) && n == Int::to_int64(@lib.length(b)) {
@@ -23150,7 +15697,7 @@ fn[TA] computesize(x4040 : Net[TA]) -> Int64 raise {
     Net::Result(l) => Int::to_int64(@lib.length(l))
     Net::Single(_, n) => computesize(n)
     Net::Multiple(vs, fs) =>
-      foldl_v8(
+      smap_foldl(
         fn(x4041 : ((String, Int64), Net[TA], Int64)) -> Int64 raise {
           let (_, n_1, acc) = x4041
           (acc + computesize(n_1))
@@ -23232,16 +15779,16 @@ fn[TA] add_v27(
         add_v27(
           a_1,
           input1,
-          add_v27(n, @list.List([qtm_p]), Net::Multiple(None, newmap_v4(()))),
+          add_v27(n, @list.List([qtm_p]), Net::Multiple(None, @sorted_map.SortedMap::empty())),
         )
       }
     (a_2, More(Qterm::Var, tail=qtms_1), Net::Multiple(vs, fs)) =>
       Net::Multiple(Some(oadd(a_2, qtms_1, vs)), fs)
     (a_3, More(Qterm::Fn(f, l_1), tail=qtms_2), Net::Multiple(vs_1, fs_1)) => {
-      let n_1 = peek_v5(fs_1, f)
+      let n_1 = fs_1.get(f)
       Net::Multiple(
         vs_1,
-        insert_v4(fs_1, (f, oadd(a_3, l_1.concat(qtms_2), n_1))),
+        smap_insert(fs_1, (f, oadd(a_3, l_1.concat(qtms_2), n_1))),
       )
     }
     _ => raise Bug::Bug("Term_net.insert: Match")
@@ -23357,14 +15904,14 @@ fn[TA, TB] filt_l(
       }
     Net::Multiple(vs, fs) => {
       let vs_1 = bind(vs, filt)
-      let fs_1 = mappartial_v5(
+      let fs_1 = smap_mappartial(
         fn(x4070 : ((String, Int64), Net[(TB, TA)])) -> Net[(TB, TA)]? raise {
           let (_, n_2) = x4070
           filt(n_2)
         },
         fs,
       )
-      if !is_some(vs_1) && null_v9(fs_1) {
+      if !is_some(vs_1) && fs_1.is_empty() {
         None
       } else {
         Some(Net::Multiple(vs_1, fs_1))
@@ -23556,7 +16103,7 @@ fn[TA, TB] fold_v17(
       fold_v17(
         inc,
         acc,
-        foldr_v8(fn(
+        smap_foldr(fn(
           x4091 : (
             (String, Int64),
             Net[TB],
@@ -23650,7 +16197,7 @@ fn[TA, TB] foldequalterms(
           Some(net_2) => fold_1((pats_1, net_2))
         }
       (More(Qterm::Fn(f, a), tail=pats_2), Net::Multiple(_, fns)) =>
-        match peek_v5(fns, f) {
+        match fns.get(f) {
           None => acc
           Some(net_3) => fold_1((a.concat(pats_2), net_3))
         }
@@ -23748,7 +16295,7 @@ fn[TA, TB] fold_v18(
         Some(net_3) =>
           rest_3.prepend((pats_2, stackaddqterm(pat_1)(stack_3), net_3))
       }
-      let rest_5 = match peek_v5(fns, f) {
+      let rest_5 = match fns.get(f) {
         None => rest_4
         Some(net_4) =>
           rest_4.prepend((a.concat(pats_2), stackaddfn(f)(stack_3), net_4))
@@ -23867,7 +16414,7 @@ fn[TA] mat(
       let rest_4 = match tm_1 {
         Term::Var(_) => rest_3
         Term::Fn((f, l_1)) =>
-          match peek_v5(fs, (f, Int::to_int64(@lib.length(l_1)))) {
+          match fs.get((f, Int::to_int64(@lib.length(l_1)))) {
             None => rest_3
             Some(n_2) => rest_3.prepend((n_2, l_1.concat(tms_1)))
           }
@@ -23905,7 +16452,7 @@ fn[TA, TB, TC] unseeninc(
   let v = x4126
   let tms = x4127
   let (qtm, net, rest) = x4128
-  rest.prepend((insert_v3(qsub, (v, qtm)), net, tms))
+  rest.prepend((smap_insert(qsub, (v, qtm)), net, tms))
 }
 
 ///|
@@ -23940,7 +16487,7 @@ fn[TA] mat_v1(
       (qsub_2, Net::Multiple(_, _) as net_1, More(Term::Var(v), tail=tms_1)),
       tail=rest_2
     ) =>
-      match peek_v4(qsub_2, v) {
+      match qsub_2.get(v) {
         None =>
           mat_v1(
             acc,
@@ -23980,7 +16527,7 @@ fn[TA] mat_v1(
       (qsub_3, Net::Multiple(_, fns), More(Term::Fn((f, a)), tail=tms_2)),
       tail=rest_3
     ) => {
-      let rest_4 = match peek_v5(fns, (f, Int::to_int64(@lib.length(a)))) {
+      let rest_4 = match fns.get((f, Int::to_int64(@lib.length(a)))) {
         None => rest_3
         Some(net_2) => rest_3.prepend((qsub_3, net_2, a.concat(tms_2)))
       }
@@ -24002,7 +16549,7 @@ fn[TA] matched(x4136 : TermNet[TA], x4137 : Term) -> @list.List[TA] raise {
         parm,
         mat_v1(
           @list.List([]),
-          @list.List([(newmap_v3(()), net, @list.List([tm]))]),
+          @list.List([(@sorted_map.SortedMap::empty(), net, @list.List([tm]))]),
         ),
       ) catch {
         Failure(_) => raise Bug::Bug("Term_net.matched: should never fail")
@@ -24023,7 +16570,7 @@ fn[TA, TB, TC] inc(
   let v = x4139
   let tms = x4140
   let (qtm, net, rest) = x4141
-  rest.prepend((insert_v3(qsub, (v, qtm)), net, tms))
+  rest.prepend((smap_insert(qsub, (v, qtm)), net, tms))
 }
 
 ///|
@@ -24045,7 +16592,7 @@ fn[TA] mat_v2(
       (qsub_2, Net::Multiple(_, _) as net_1, More(Term::Var(v), tail=tms_1)),
       tail=rest_2
     ) =>
-      match peek_v4(qsub_2, v) {
+      match qsub_2.get(v) {
         None =>
           mat_v2(
             acc,
@@ -24090,7 +16637,7 @@ fn[TA] mat_v2(
         None => rest_3
         Some(net_2) => rest_3.prepend((qsub_3, net_2, tms_2))
       }
-      let rest_5 = match peek_v5(fns, (f, Int::to_int64(@lib.length(a)))) {
+      let rest_5 = match fns.get((f, Int::to_int64(@lib.length(a)))) {
         None => rest_4
         Some(net_3) => rest_4.prepend((qsub_3, net_3, a.concat(tms_2)))
       }
@@ -24112,7 +16659,7 @@ fn[TA] unify_v3(x4146 : TermNet[TA], x4147 : Term) -> @list.List[TA] raise {
         parm,
         mat_v2(
           @list.List([]),
-          @list.List([(newmap_v3(()), net, @list.List([tm]))]),
+          @list.List([(@sorted_map.SortedMap::empty(), net, @list.List([tm]))]),
         ),
       ) catch {
         Failure(_) => raise Bug::Bug("Term_net.unify: should never fail")
@@ -24481,7 +17028,7 @@ fn sortclause(
   x4194 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> @list.List[Literal] raise {
   let cl = x4194
-  let lits = tolist_v16(cl)
+  let lits = sset_tolist(cl)
   sortmap(
     fn(x4195 : (Bool, (String, @list.List[Term]))) -> Int64 raise {
       typedsymbols_v2(x4195.0, x4195.1)
@@ -24655,7 +17202,7 @@ fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] {
   let t4219 = newnet_v2(Parameters1::{ fifo: false, })
   let t4220 = NonunitT::{
     nextid: 0L,
-    clauses: newmap_v1(()),
+    clauses: @sorted_map.SortedMap::empty(),
     fstlits: t4219,
     sndlits: t4218,
   }
@@ -24671,7 +17218,7 @@ fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] {
 fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 {
   match x4221 {
     { empty: empty_1, unitn, nonunit: { clauses, .. } } => {
-      let t4223 = size_v2(clauses)
+      let t4223 = Int::to_int64(clauses.length())
       let t4222 = size_v21(unitn)
       ((Int::to_int64(@lib.length(empty_1)) + t4222) + t4223)
     }
@@ -24701,7 +17248,7 @@ fn[TA] insert_v13(
           More(fstlit, tail=More(sndlit, tail=otherlits) as nonfstlits) =>
             match nonunit {
               { nextid, clauses, fstlits, sndlits } => {
-                let id_length = (nextid, size_v16(cl_p))
+                let id_length = (nextid, Int::to_int64(cl_p.length()))
                 let fstlits_1 = insert_v12(fstlits)((fstlit, id_length))
                 let (sndlit_1, otherlits_1) = match
                   findrest(incompatible(fstlit))(nonfstlits) {
@@ -24710,7 +17257,7 @@ fn[TA] insert_v13(
                 }
                 let sndlits_1 = insert_v12(sndlits)((sndlit_1, id_length))
                 let lits_p = otherlits_1.concat(@list.List([fstlit, sndlit_1]))
-                let clauses_1 = insert_v1(clauses, (nextid, (lits_p, cl_p, a)))
+                let clauses_1 = smap_insert(clauses, (nextid, (lits_p, cl_p, a)))
                 let nextid_1 = (nextid + 1L)
                 let nonunit_1 = NonunitT::{
                   nextid: nextid_1,
@@ -24765,7 +17312,7 @@ fn[TA] filter_v30(
       )
       let nonunit_1 = match nonunit {
         { nextid, clauses, fstlits, sndlits } => {
-          let clauses_p = filter_v3(fn(
+          let clauses_p = smap_filter(fn(
             x4233 : (
               Int64,
               (
@@ -24782,12 +17329,12 @@ fn[TA] filter_v30(
               x_1.1.2,
             )
           })(clauses)
-          let t4234 = size_v2(clauses_p)
-          if size_v2(clauses) == t4234 {
+          let t4234 = Int::to_int64(clauses_p.length())
+          if Int::to_int64(clauses.length()) == t4234 {
             nonunit
           } else {
             let fstlits_1 = filter_v29(
-              fn(x4237 : (Int64, Int64)) -> Bool raise {
+              fn(x4237 : (Int64, Int64)) -> Bool {
                 ((x4235, x4236) => predid_l(clauses_p, x4235, x4236))(
                   x4237.0,
                   x4237.1,
@@ -24796,7 +17343,7 @@ fn[TA] filter_v30(
               fstlits,
             )
             let sndlits_1 = filter_v29(
-              fn(x4238 : (Int64, Int64)) -> Bool raise {
+              fn(x4238 : (Int64, Int64)) -> Bool {
                 ((x4235, x4236) => predid_l(clauses_p, x4235, x4236))(
                   x4238.0,
                   x4238.1,
@@ -24841,9 +17388,9 @@ fn[TA, TD] predid_l(
   ],
   x4235 : Int64,
   x4236 : TD,
-) -> Bool raise {
+) -> Bool {
   let (id, _) = (x4235, x4236)
-  indomain_v1(id)(clauses_p)
+  smap_indomain(id)(clauses_p)
 }
 
 ///|
@@ -25085,7 +17632,7 @@ fn[TA, TB] subcl_p_l(
   x4274 : TB,
 ) -> (Clause, Subst, TA)? raise {
   let (id, _) = (x4273, x4274)
-  let (lits_p, cl_p, a) = get_v1(clauses, id)
+  let (lits_p, cl_p, a) = smap_get(clauses, id)
   genclausesubsumes(pred, cl_p, lits_p, cl, a)
 }
 
@@ -25116,7 +17663,7 @@ fn[TA] gensubsumes(
               if max == Some(0L) {
                 None
               } else {
-                let cl_1 = clausesym(tolist_v16(cl))
+                let cl_1 = clausesym(sset_tolist(cl))
                 match unitsubsumes(pred, unitn)(cl_1) {
                   Some(_) as s_1 => s_1
                   None =>
@@ -25156,7 +17703,7 @@ fn[TA] strictlysubsumes(
   let pred = x4283
   let subsume = x4284
   let cl = x4285
-  let t4286 = Some(size_v16(cl))
+  let t4286 = Some(Int::to_int64(cl.length()))
   gensubsumes(pred, subsume)(t4286)(cl)
 }
 
@@ -25211,7 +17758,7 @@ fn clausesubsumes(
   let cl_p = x4293
   let cl = x4294
   let lits_p = sortclause(cl_p)
-  let lits = clausesym(tolist_v16(cl))
+  let lits = clausesym(sset_tolist(cl))
   match
     genclausesubsumes(
       fn(
@@ -25237,8 +17784,8 @@ pub fn clausestrictlysubsumes(
 ) -> Subst? raise {
   let cl_p = x4296
   let cl = x4297
-  let t4298 = size_v16(cl)
-  if size_v16(cl_p) > t4298 {
+  let t4298 = Int::to_int64(cl.length())
+  if Int::to_int64(cl_p.length()) > t4298 {
     None
   } else {
     clausesubsumes(cl_p, cl)
@@ -25354,7 +17901,7 @@ pub extend Weight with Hash::{hash, hash_combine}
 ///|
 /// weightEmpty
 fn step_209() -> Unit {
-  weightempty_c.set(newmap_v3(()))
+  weightempty_c.set(@sorted_map.SortedMap::empty())
 }
 
 ///|
@@ -25385,7 +17932,7 @@ pub fn weightzero() -> Weight {
 /// `weightIsZero`
 fn weightiszero(x4309 : Weight) -> Bool {
   match x4309 {
-    Weight::Weight(m, c) => c == 0L && null_v7(m)
+    Weight::Weight(m, c) => c == 0L && m.is_empty()
   }
 }
 
@@ -25396,7 +17943,7 @@ fn weightneg(x4310 : Weight) -> Weight raise {
     Weight::Weight(m, c) => {
       let t4312 = (-(c))
       Weight::Weight(
-        transform_v5(fn(x4311 : Int64) -> Int64 {
+        smap_transform(fn(x4311 : Int64) -> Int64 {
           let x = x4311
           (-(x))
         })(m),
@@ -25431,7 +17978,7 @@ fn weightadd(x4315 : Weight) -> ((Weight) -> Weight raise) {
           Weight::Weight(m2, c2) => {
             let t4318 = (c1 + c2)
             Weight::Weight(
-              union_v9(
+              smap_union(
                 fn(x4317 : ((String, Int64), (String, Int64))) -> Int64? {
                   add_v28(x4317.0, x4317.1)
                 },
@@ -25471,9 +18018,9 @@ fn weightterm(
     match x4326 {
       Empty => Weight::Weight(m, c)
       More(Term::Var(v), tail=tms) => {
-        let n = value(peek_v4(m, v), 0L)
+        let n = value(m.get(v), 0L)
         let t4327 = (c + 1L)
-        wt(insert_v3(m, (v, (n + 1L))), t4327, tms)
+        wt(smap_insert(m, (v, (n + 1L))), t4327, tms)
       }
       More(Term::Fn((f, a)), tail=tms_1) =>
         wt(
@@ -25494,7 +18041,7 @@ fn weightterm(
 fn weightlowerbound(x4329 : Weight) -> Int64? raise {
   match x4329 {
     Weight::Weight(m, c) =>
-      if exists_v9(fn(x4330 : (String, Int64)) -> Bool {
+      if smap_exists(fn(x4330 : (String, Int64)) -> Bool {
           let (_, n) = x4330
           n < 0L
         })(m) {
@@ -25805,7 +18352,7 @@ fn deletewaiting(x4361 : Rewrite) -> ((Elt) -> Rewrite raise) {
     Rewrite::Rewrite({ waiting, .. }) as rw =>
       fn(x4362 : Int64) -> Rewrite {
         let id = x4362
-        updatewaiting(rw, delete_v4(waiting, id))
+        updatewaiting(rw, waiting.remove(id))
       }
   }
 }
@@ -25820,10 +18367,10 @@ fn newrewrite(
   let t4365 = newnet(Parameters1::{ fifo: false, })
   Rewrite::Rewrite(RewriteT::{
     order,
-    known: newmap_v1(()),
+    known: @sorted_map.SortedMap::empty(),
     redexes: t4365,
     subterms: t4364,
-    waiting: empty_v4(),
+    waiting: @sorted_set.SortedSet::empty(),
   })
 }
 
@@ -25834,9 +18381,9 @@ fn peek_v11(
 ) -> ((Key) -> (Equation1, Orient?)? raise) {
   match x4366 {
     Rewrite::Rewrite({ known, .. }) =>
-      fn(x4367 : Int64) -> (((Term, Term), Thm), Orient?)? raise {
+      fn(x4367 : Int64) -> (((Term, Term), Thm), Orient?)? {
         let id = x4367
-        peek_v2(known, id)
+        known.get(id)
       }
   }
 }
@@ -25845,7 +18392,7 @@ fn peek_v11(
 /// `size`
 pub fn size_v23(x4368 : Rewrite) -> Int64 {
   match x4368 {
-    Rewrite::Rewrite({ known, .. }) => size_v2(known)
+    Rewrite::Rewrite({ known, .. }) => Int::to_int64(known.length())
   }
 }
 
@@ -25854,7 +18401,7 @@ pub fn size_v23(x4368 : Rewrite) -> Int64 {
 pub fn equations(x4369 : Rewrite) -> @list.List[Equation1] raise {
   match x4369 {
     Rewrite::Rewrite({ known, .. }) =>
-      foldr_v3(fn(
+      smap_foldr(fn(
         x4370 : (
           Int64,
           (((Term, Term), Thm), Orient?),
@@ -25927,7 +18474,7 @@ fn[TA] termred_l(
 ) -> Bool raise {
   let subtermred = (x4383 : Term) => subtermred_l(knownred, known, x4383)
   let tm_2 = x4382
-  exists_v3(knownred(tm_2))(known) || subtermred(tm_2)
+  smap_exists(knownred(tm_2))(known) || subtermred(tm_2)
 }
 
 ///|
@@ -25971,7 +18518,7 @@ fn[TA : Compare + Hash] literalsreducible(
   let known = x4390
   let id = x4391
   let lits = x4392
-  exists_v29((x4393 : (Bool, (String, @list.List[Term]))) => {
+  sset_exists((x4393 : (Bool, (String, @list.List[Term]))) => {
     literalreducible(order, known, id, x4393)
   })(lits)
 }
@@ -26049,7 +18596,7 @@ fn add_v29(x4406 : Rewrite) -> (((Key, Equation1)) -> Rewrite raise) {
     Rewrite::Rewrite({ known, .. }) as rw =>
       fn(x4407 : (Int64, ((Term, Term), Thm))) -> Rewrite raise {
         let (id, eqn) = x4407
-        if indomain_v1(id)(known) {
+        if smap_indomain(id)(known) {
           rw
         } else {
           match rw {
@@ -26058,9 +18605,9 @@ fn add_v29(x4406 : Rewrite) -> (((Key, Equation1)) -> Rewrite raise) {
             ) => {
               let (l, r) = eqn.0
               let ort = ordertoorient(order(l)(r))
-              let known_1 = insert_v1(known, (id, (eqn, ort)))
+              let known_1 = smap_insert(known, (id, (eqn, ort)))
               let redexes_2 = addredexes(id, (eqn, ort), redexes_1)
-              let waiting_1 = add_v4(waiting, id)
+              let waiting_1 = waiting.insert(id)
               let rw_1 = Rewrite::Rewrite(RewriteT::{
                 order,
                 known: known_1,
@@ -26187,7 +18734,7 @@ fn rewridconv_p(
   ) -> (Term, Thm) raise {
     let (id_p, lr) = x4431
     let _ = id != id_p || @lib.raise_error(Failure("same theorem"))
-    let (eqn, ort) = get_v1(known, id_p)
+    let (eqn, ort) = smap_get(known, id_p)
     let _ = welloriented(ort, lr) || @lib.raise_error(Failure("orientation"))
     let (l, r) = redexresidue(lr, eqn)
     let sub = normalize(matchterms(empty_v13(), l, tm))
@@ -26223,7 +18770,7 @@ fn rewriteidconv_p(
   let known = x4435
   let redexes_1 = x4436
   let id = x4437
-  if null_v3(known) {
+  if known.is_empty() {
     allconv
   } else {
     repeattopdownconv((x4439 : Term) => {
@@ -26278,7 +18825,7 @@ pub(all) enum NeqConvs {
 ///|
 /// neqConvsEmpty
 fn step_211() -> Unit {
-  neqconvsempty_c.set(NeqConvs::Neq_convs(newmap_v7(())))
+  neqconvsempty_c.set(NeqConvs::Neq_convs(@sorted_map.SortedMap::empty()))
 }
 
 ///|
@@ -26294,7 +18841,7 @@ fn neqconvsempty() -> NeqConvs {
 /// `neqConvsNull`
 fn neqconvsnull(x4445 : NeqConvs) -> Bool {
   match x4445 {
-    NeqConvs::Neq_convs(m) => null_v16(m)
+    NeqConvs::Neq_convs(m) => m.is_empty()
   }
 }
 
@@ -26317,7 +18864,7 @@ fn neqconvsadd(
             lit,
           ) {
           None => None
-          Some(conv) => Some(NeqConvs::Neq_convs(insert_v8(m, (lit, conv))))
+          Some(conv) => Some(NeqConvs::Neq_convs(smap_insert(m, (lit, conv))))
         }
       }
   }
@@ -26327,7 +18874,7 @@ fn neqconvsadd(
 /// `mkNeqConvs`
 fn mkneqconvs(
   x4450 : (Term) -> ((Term) -> Int64? raise) raise,
-) -> ((@sorted_set.SortedSet[Literal]) -> (NeqConvs, @sorted_set.SortedSet[Literal]) raise) raise {
+) -> ((@sorted_set.SortedSet[Literal]) -> (NeqConvs, @sorted_set.SortedSet[Literal]) raise) {
   let order = x4450
   let add_1 : (
     (
@@ -26343,10 +18890,10 @@ fn mkneqconvs(
     let (lit, (neq, lits)) = x4452
     match neqconvsadd(order, neq)(lit) {
       Some(neq_1) => (neq_1, lits)
-      None => (neq, add_v23(lits, lit))
+      None => (neq, lits.insert(lit))
     }
   }
-  foldl_v16(add_1)((neqconvsempty(), empty_v22()))
+  sset_foldl(add_1)((neqconvsempty(), @sorted_set.SortedSet::empty()))
 }
 
 ///|
@@ -26358,7 +18905,7 @@ fn neqconvsdelete(
     NeqConvs::Neq_convs(m) =>
       fn(x4454 : (Bool, (String, @list.List[Term]))) -> NeqConvs {
         let lit = x4454
-        NeqConvs::Neq_convs(delete_v13(m, lit))
+        NeqConvs::Neq_convs(m.remove(lit))
       }
   }
 }
@@ -26368,7 +18915,7 @@ fn neqconvsdelete(
 fn neqconvstoconv(x4455 : NeqConvs) -> ((Term) -> (Term, Thm) raise) raise {
   match x4455 {
     NeqConvs::Neq_convs(m) => {
-      let t4458 = foldr_v15(fn(
+      let t4458 = smap_foldr(fn(
         x4457 : (
           (Bool, (String, @list.List[Term])),
           (Term) -> (Term, Thm) raise,
@@ -26394,7 +18941,7 @@ fn[TA] neqconvsfoldl(
   let b = x4461
   match x4462 {
     NeqConvs::Neq_convs(m) =>
-      foldl_v15(
+      smap_foldl(
         fn(
           x4463 : (
             (Bool, (String, @list.List[Term])),
@@ -26425,7 +18972,7 @@ fn neqconvsrewridliterule(
   let redexes_1 = x4466
   let id = x4467
   let neq = x4468
-  if null_v3(known) && neqconvsnull(neq) {
+  if known.is_empty() && neqconvsnull(neq) {
     x => allliterule(x)
   } else {
     let neq_conv : (Term) -> (Term, Thm) raise = neqconvstoconv(neq)
@@ -26527,7 +19074,7 @@ fn rewriteidliteralsrule_p(
       }
       match neqconvsadd(order, neq_1)(lit_p) {
         Some(neq_2) => (true, neq_2, lits_1, th_2)
-        None => (changed, neq_1, add_v23(lits_1, lit_p), th_2)
+        None => (changed, neq_1, lits_1.insert(lit_p), th_2)
       }
     }
   }
@@ -26566,7 +19113,7 @@ fn rewriteidliteralsrule_p(
       th_6
     }
   }
-  foldl_v16(rewr_lit)(th_5)(lits_5)
+  sset_foldl(rewr_lit)(th_5)(lits_5)
 }
 
 ///|
@@ -26834,7 +19381,7 @@ fn[TA : Compare + Hash, TB, TC] findreducibles(
         let left = x4555
         fn(x4556 : @list.List[Int64]) -> Unit raise {
           let path = x4556
-          let (((x, y), _), _) = get_v1(known, id_p)
+          let (((x, y), _), _) = smap_get(known, id_p)
           let tm = subterm(if left { x } else { y }, path)
           let sub = matchterms(empty_v13(), l, tm)
           if ord {
@@ -26863,9 +19410,9 @@ fn[TA : Compare + Hash, TB, TC] findreducibles(
     ) -> @sorted_set.SortedSet[TA] raise {
       let ((id_p_1, left_1, path_1), todo) = x4559
       if id != id_p_1 &&
-        !member_v1(id_p_1)(todo) &&
+        !sset_member(id_p_1)(todo) &&
         @lib.can(checkvalidrewr(lr)(id_p_1)(left_1), path_1) {
-        add_v4(todo, id_p_1)
+        todo.insert(id_p_1)
       } else {
         todo
       }
@@ -26917,12 +19464,12 @@ fn reduce1(
       let (l, r) = eq
       let identical = equal_v14(l, l0) && equal_v14(r, r0)
       let same_redexes = identical || sameredexes(ort0, eq0, eq)
-      let rpl_1 = if same_redexes { rpl } else { add_v4(rpl, id) }
-      let spl_1 = if newx || identical { spl } else { add_v4(spl, id) }
+      let rpl_1 = if same_redexes { rpl } else { rpl.insert(id) }
+      let spl_1 = if newx || identical { spl } else { spl.insert(id) }
       let changed_1 = if !newx && identical {
         changed
       } else {
-        add_v4(changed, id)
+        changed.insert(id)
       }
       let ort = if same_redexes {
         Some(ort0)
@@ -26932,7 +19479,7 @@ fn reduce1(
       }
       match ort {
         None => {
-          let known_1 = delete_v2(known, id)
+          let known_1 = known.remove(id)
           let rw_1 = Rewrite::Rewrite(RewriteT::{
             order,
             known: known_1,
@@ -26952,7 +19499,7 @@ fn reduce1(
           let known_2 = if identical {
             known
           } else {
-            insert_v1(known, (id, (eqn, ort_1)))
+            smap_insert(known, (id, (eqn, ort_1)))
           }
           let redexes_2 = if same_redexes {
             redexes_1
@@ -26988,25 +19535,25 @@ fn[TA : Compare + Hash, TB, TC] pick_v9(
   let set = x4572
   let oriented : (TA) -> (TA, (TB, TC?))? raise = fn(
     x4573 : TA,
-  ) -> (TA, (TB, TC?))? raise {
+  ) -> (TA, (TB, TC?))? {
     let id = x4573
-    match peek_v2(known, id) {
+    match known.get(id) {
       Some((_, Some(_)) as x) => Some((id, x))
       _ => None
     }
   }
   let any : (TA) -> (TA, (TB, TC?))? raise = fn(
     x4574 : TA,
-  ) -> (TA, (TB, TC?))? raise {
+  ) -> (TA, (TB, TC?))? {
     let id_1 = x4574
-    match peek_v2(known, id_1) {
+    match known.get(id_1) {
       Some(x_1) => Some((id_1, x_1))
       _ => None
     }
   }
-  match firstl_v2(oriented, set) {
+  match sset_firstl(oriented, set) {
     Some(_) as x_2 => x_2
-    None => firstl_v2(any, set)
+    None => sset_firstl(any, set)
   }
 }
 
@@ -27020,22 +19567,22 @@ fn[TA : Compare + Hash, TB] cleanredexes(
   let known = x4575
   let redexes_1 = x4576
   let rpl = x4577
-  if null_v5(rpl) {
+  if rpl.is_empty() {
     redexes_1
   } else {
     let addreds : ((TA, TermNet[(TA, Orient)])) -> TermNet[(TA, Orient)] raise = fn(
       x4580 : (TA, TermNet[(TA, Orient)]),
     ) -> TermNet[(TA, Orient)] raise {
       let (id_1, reds) = x4580
-      match peek_v2(known, id_1) {
+      match known.get(id_1) {
         None => reds
         Some(eqn_ort) => addredexes(id_1, eqn_ort, reds)
       }
     }
-    let redexes_2 = filter_v27(fn(x4581 : (TA, Orient)) -> Bool raise {
+    let redexes_2 = filter_v27(fn(x4581 : (TA, Orient)) -> Bool {
       ((x4578, x4579) => filt_l_1(rpl, x4578, x4579))(x4581.0, x4581.1)
     })(redexes_1)
-    let redexes_3 = foldl_v5(addreds)(redexes_2)(rpl)
+    let redexes_3 = sset_foldl(addreds)(redexes_2)(rpl)
     redexes_3
   }
 }
@@ -27045,9 +19592,9 @@ fn[TA : Compare + Hash, TC] filt_l_1(
   rpl : @sorted_set.SortedSet[TA],
   x4578 : TA,
   x4579 : TC,
-) -> Bool raise {
+) -> Bool {
   let (id, _) = (x4578, x4579)
-  !member_v1(id)(rpl)
+  !sset_member(id)(rpl)
 }
 
 ///|
@@ -27060,7 +19607,7 @@ fn[TA : Compare + Hash, TB] cleansubterms(
   let known = x4582
   let subterms_1 = x4583
   let spl = x4584
-  if null_v5(spl) {
+  if spl.is_empty() {
     subterms_1
   } else {
     let addsubtms : ((TA, TermNet[(TA, Bool, @list.List[Int64])])) -> TermNet[
@@ -27069,21 +19616,21 @@ fn[TA : Compare + Hash, TB] cleansubterms(
       x4588 : (TA, TermNet[(TA, Bool, @list.List[Int64])]),
     ) -> TermNet[(TA, Bool, @list.List[Int64])] raise {
       let (id_1, subtms) = x4588
-      match peek_v2(known, id_1) {
+      match known.get(id_1) {
         None => subtms
         Some((eqn, _)) => addsubterms(id_1, eqn, subtms)
       }
     }
     let subterms_2 = filter_v27(fn(
       x4589 : (TA, Bool, @list.List[Int64]),
-    ) -> Bool raise {
+    ) -> Bool {
       ((x4585, x4586, x4587) => filt_l_2(spl, x4585, x4586, x4587))(
         x4589.0,
         x4589.1,
         x4589.2,
       )
     })(subterms_1)
-    let subterms_3 = foldl_v5(addsubtms)(subterms_2)(spl)
+    let subterms_3 = sset_foldl(addsubtms)(subterms_2)(spl)
     subterms_3
   }
 }
@@ -27094,9 +19641,9 @@ fn[TA : Compare + Hash, TC, TD] filt_l_2(
   x4585 : TA,
   x4586 : TC,
   x4587 : TD,
-) -> Bool raise {
+) -> Bool {
   let (id, _, _) = (x4585, x4586, x4587)
-  !member_v1(id)(spl)
+  !sset_member(id)(spl)
 }
 
 ///|
@@ -27139,7 +19686,7 @@ fn reduceacc(
     (rpl, spl, todo, Rewrite::Rewrite({ known, waiting, .. }) as rw, changed) =>
       match pick_v9(known, todo) {
         Some((id, eqn_ort)) => {
-          let todo_1 = delete_v4(todo, id)
+          let todo_1 = todo.remove(id)
           let t4598 = reduce1(
             false,
             id,
@@ -27161,7 +19708,7 @@ fn reduceacc(
               reduceacc(t4599.0, t4599.1, t4599.2, t4599.3, t4599.4)
             }
             None => {
-              let t4600 = tolist_v4(changed)
+              let t4600 = sset_tolist(changed)
               (rebuild(rpl, spl, rw), t4600)
             }
           }
@@ -27173,7 +19720,7 @@ fn reduceacc(
 /// `isReduced`
 fn isreduced(x4601 : Rewrite) -> Bool {
   match x4601 {
-    Rewrite::Rewrite({ waiting, .. }) => null_v5(waiting)
+    Rewrite::Rewrite({ waiting, .. }) => waiting.is_empty()
   }
 }
 
@@ -27184,7 +19731,7 @@ fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Key]) raise {
   if isreduced(rw) {
     (rw, @list.List([]))
   } else {
-    reduceacc(empty_v4(), empty_v4(), empty_v4(), rw, empty_v4())
+    reduceacc(@sorted_set.SortedSet::empty(), @sorted_set.SortedSet::empty(), @sorted_set.SortedSet::empty(), rw, @sorted_set.SortedSet::empty())
   }
 }
 
@@ -27451,8 +19998,8 @@ fn reduce_v1(x4634 : Units) -> ((Thm) -> Thm raise) {
             let (news_1, th_2) = news_th
             let rth_1 = subst_v5(sub, rth)
             let th_3 = resolve(lit, th_2)(rth_1)
-            let newlits = delete_v14(clause(rth_1), lit_p)
-            let news_2 = union_v30(newlits)(news_1)
+            let newlits = (clause(rth_1)).remove(lit_p)
+            let news_2 = sset_union(newlits)(news_1)
             (news_2, th_3)
           }
         }
@@ -27464,10 +20011,10 @@ fn reduce_v1(x4634 : Units) -> ((Thm) -> Thm raise) {
     x4639 : Thm,
   ) -> Thm raise {
     let (news_3, th_4) = (x4638, x4639)
-    if null_v17(news_3) {
+    if news_3.is_empty() {
       th_4
     } else {
-      let t4640 = foldl_v16(red1)((empty_v22(), th_4))(news_3)
+      let t4640 = sset_foldl(red1)((@sorted_set.SortedSet::empty(), th_4))(news_3)
       red(t4640.0, t4640.1)
     }
   }
@@ -27612,7 +20159,7 @@ fn thm(x4648 : Clause1) -> Thm {
 
 ///|
 /// `equalThms`
-fn equalthms(x4649 : Clause1, x4650 : Clause1) -> Bool raise {
+fn equalthms(x4649 : Clause1, x4650 : Clause1) -> Bool {
   let cl = x4649
   let cl_p = x4650
   let t4651 = thm(cl_p)
@@ -27728,7 +20275,7 @@ fn islargerliteral(
               true
             }
           LiteralOrder::Unsigned_literal_order => {
-            let tms = foldl_v16(fn(
+            let tms = sset_foldl(fn(
               x4673 : ((Bool, (String, @list.List[Term])), @list.List[Term]),
             ) -> @list.List[Term] raise {
               addlit_l(x4673.0, x4673.1)
@@ -27740,7 +20287,7 @@ fn islargerliteral(
           }
           LiteralOrder::Positive_literal_order =>
             match
-              findl_v7(
+              sset_findl(
                 fn(_ : (Bool, (String, @list.List[Term]))) -> Bool {
                   true
                 },
@@ -27763,7 +20310,7 @@ fn islargerliteral(
                     acc_1
                   }
                 }
-                let tms_1 = foldl_v16(addlit)(@list.List([]))(lits)
+                let tms_1 = sset_foldl(addlit)(@list.List([]))(lits)
                 fn(x4678 : (Bool, (String, @list.List[Term]))) -> Bool raise {
                   let (pol_p, atm_p_1) = x4678
                   if pol != pol_p {
@@ -27810,12 +20357,12 @@ fn largestliterals(x4679 : Clause1) -> @sorted_set.SortedSet[Elt6] raise {
       ) -> @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))] raise {
         let (lit, s) = x4680
         if islarger(lit) {
-          add_v23(s, lit)
+          s.insert(lit)
         } else {
           s
         }
       }
-      foldr_v16(addlit, empty_v22(), litset)
+      sset_foldr(addlit, @sorted_set.SortedSet::empty(), litset)
     }
   }
 }
@@ -27852,7 +20399,7 @@ fn largestequations(
           }
         }
       }
-      foldr_v16(addlit, @list.List([]), largestliterals(cl))
+      sset_foldr(addlit, @list.List([]), largestliterals(cl))
     }
   }
 }
@@ -27920,7 +20467,7 @@ fn largestsubterms(
 ) -> @list.List[(Literal, @list.List[Int64], Term)] raise {
   let cl = x4692
   let t4694 = largestliterals(cl)
-  foldl_v16(fn(
+  sset_foldl(fn(
     x4693 : (
       (Bool, (String, @list.List[Term])),
       @list.List[((Bool, (String, @list.List[Term])), @list.List[Int64], Term)],
@@ -27937,7 +20484,7 @@ fn allsubterms(
 ) -> @list.List[(Literal, @list.List[Int64], Term)] raise {
   let cl = x4695
   let t4697 = literals(cl)
-  foldl_v16(fn(
+  sset_foldl(fn(
     x4696 : (
       (Bool, (String, @list.List[Term])),
       @list.List[((Bool, (String, @list.List[Term])), @list.List[Int64], Term)],
@@ -28291,7 +20838,7 @@ fn empty_v27(x4720 : Parameters5) -> Active {
           let t4726 = newrewrite(compare_v44(ordering))
           Active::Active(ActiveT::{
             parameters,
-            clauses: newmap_v1(()),
+            clauses: @sorted_map.SortedMap::empty(),
             units: empty_v26(),
             rewrite: t4726,
             subsume: t4725,
@@ -28309,7 +20856,7 @@ fn empty_v27(x4720 : Parameters5) -> Active {
 /// `size`
 fn size_v25(x4727 : Active) -> Int64 {
   match x4727 {
-    Active::Active({ clauses, .. }) => size_v2(clauses)
+    Active::Active({ clauses, .. }) => Int::to_int64(clauses.length())
   }
 }
 
@@ -28318,7 +20865,7 @@ fn size_v25(x4727 : Active) -> Int64 {
 fn clauses(x4728 : Active) -> @list.List[Clause1] raise {
   match x4728 {
     Active::Active({ clauses: cls, .. }) =>
-      foldr_v3(fn(
+      smap_foldr(fn(
         x4732 : (Int64, Clause1, @list.List[Clause1]),
       ) -> @list.List[Clause1] {
         add_l_3(x4732.0, x4732.1, x4732.2)
@@ -28500,7 +21047,7 @@ fn addliterals(
     }
   }
   let t4757 = largestliterals(cl)
-  foldl_v16(add_1)(literals_1)(t4757)
+  sset_foldl(add_1)(literals_1)(t4757)
 }
 
 ///|
@@ -28624,7 +21171,7 @@ fn addclause(x4773 : Active, x4774 : Clause1) -> Active raise {
         allsubterms: allsubterms_1
       }
     ) => {
-      let clauses_2 = insert_v1(clauses_1, (id(cl), cl))
+      let clauses_2 = smap_insert(clauses_1, (id(cl), cl))
       let subsume_1 = addsubsume(subsume, cl)
       let literals_2 = addliterals(literals_1, cl)
       let equations_2 = addequations(equations_1, cl)
@@ -28828,7 +21375,7 @@ fn deduce(x4793 : Active, x4794 : Clause1) -> @list.List[Clause1] raise {
         largestsubterms(cl)
       }
       let acc = @list.List([])
-      let acc_1 = foldl_v16((
+      let acc_1 = sset_foldl((
         x4795 : ((Bool, (String, @list.List[Term])), @list.List[Clause1]),
       ) => deduceresolution(literals_1, cl, x4795))(acc)(lits)
       let acc_2 = foldl(
@@ -28863,7 +21410,7 @@ fn clause_rewritables(x4798 : Active) -> @sorted_set.SortedSet[Key] raise {
   let active = x4798
   match active {
     Active::Active({ clauses: clauses_1, rewrite: rewrite_1, .. }) =>
-      foldr_v3(fn(
+      smap_foldr(fn(
         x4802 : (Int64, Clause1, @sorted_set.SortedSet[Int64]),
       ) -> @sorted_set.SortedSet[Int64] raise {
         ((x4799, x4800, x4801) => rewr_l(rewrite_1, x4799, x4800, x4801))(
@@ -28871,7 +21418,7 @@ fn clause_rewritables(x4798 : Active) -> @sorted_set.SortedSet[Key] raise {
           x4802.1,
           x4802.2,
         )
-      })(empty_v4())(clauses_1)
+      })(@sorted_set.SortedSet::empty())(clauses_1)
   }
 }
 
@@ -28887,7 +21434,7 @@ fn[TA : Compare + Hash] rewr_l(
   if equalthms(cl, cl_p) {
     ids
   } else {
-    add_v4(ids, id_1)
+    ids.insert(id_1)
   }
 }
 
@@ -28943,10 +21490,10 @@ fn rewrite_rewritables(
           )
           let addrewr : ((Int64, @sorted_set.SortedSet[Int64])) -> @sorted_set.SortedSet[Int64] raise = fn(
             x4809 : (Int64, @sorted_set.SortedSet[Int64]),
-          ) -> @sorted_set.SortedSet[Int64] raise {
+          ) -> @sorted_set.SortedSet[Int64] {
             let (id_1, acc) = x4809
-            if indomain_v1(id_1)(clauses_1) {
-              add_v4(acc, id_1)
+            if smap_indomain(id_1)(clauses_1) {
+              acc.insert(id_1)
             } else {
               acc
             }
@@ -28979,12 +21526,12 @@ fn rewrite_rewritables(
             ) -> @sorted_set.SortedSet[Int64] raise {
               let ((cl, tm_1), acc_2) = x4814
               let id_2 = id(cl)
-              if member_v1(id_2)(acc_2) {
+              if sset_member(id_2)(acc_2) {
                 acc_2
               } else if !isvalidrewr(tm_1) {
                 acc_2
               } else {
-                add_v4(acc_2, id_2)
+                acc_2.insert(id_2)
               }
             }
             foldl(addred, acc_1, matched(allsubterms_1, l))
@@ -29018,7 +21565,7 @@ fn rewrite_rewritables(
               unorderedredexresidues(x4818.0, x4818.1)
             },
           )
-          let ids = empty_v4()
+          let ids = @sorted_set.SortedSet::empty()
           let ids_1 = foldl(addrewr, ids, rewr_ids)
           let ids_2 = foldl(addordered, ids_1, rewr_ids)
           let ids_3 = foldl(addunordered, ids_2, rewr_ids)
@@ -29060,12 +21607,12 @@ fn rewritables(
 fn delete_v17(x4824 : Active, x4825 : @sorted_set.SortedSet[Int64]) -> Active raise {
   let active = x4824
   let ids = x4825
-  if null_v5(ids) {
+  if ids.is_empty() {
     active
   } else {
-    let idpred : (Int64) -> Bool raise = fn(x4826 : Int64) -> Bool raise {
+    let idpred : (Int64) -> Bool raise = fn(x4826 : Int64) -> Bool {
       let id_1 = x4826
-      !member_v1(id_1)(ids)
+      !sset_member(id_1)(ids)
     }
     let clausepred : (Clause1) -> Bool raise = fn(
       x4827 : Clause1,
@@ -29087,7 +21634,7 @@ fn delete_v17(x4824 : Active, x4825 : @sorted_set.SortedSet[Int64]) -> Active ra
           allsubterms: allsubterms_1
         }
       ) => {
-        let clauses_2 = filter_v3(fn(x4834 : (Int64, Clause1)) -> Bool raise {
+        let clauses_2 = smap_filter(fn(x4834 : (Int64, Clause1)) -> Bool raise {
           let x_2 = x4834
           idpred(x_2.0)
         })(clauses_1)
@@ -29178,8 +21725,8 @@ fn extract_rewritables(
         let (rewrite_2, ids) = reduce_p(rewrite_1)
         let active_1 = setrewrite(active, rewrite_2)
         let ids_1 = rewritables(active_1, ids)
-        let cls = transform_v4(
-          (x4840 : Int64) => get_v1(clauses_1, x4840),
+        let cls = sset_transform(
+          (x4840 : Int64) => smap_get(clauses_1, x4840),
           ids_1,
         )
         (delete_v17(active_1, ids_1), cls)
@@ -29224,7 +21771,7 @@ fn postfactor_simplify(
 fn step_219() -> Unit {
   let utility : (Clause1) -> Int64 raise = fn(x4847 : Clause1) -> Int64 raise {
     let cl = x4847
-    match size_v16(literals(cl)) {
+    match Int::to_int64((literals(cl)).length()) {
       0L => -1L
       1L => if isuniteq(thm(cl)) { 0L } else { 1L }
       n => n
@@ -29689,14 +22236,14 @@ fn clausevariables(
   x4898 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> Double raise {
   let cl = x4898
-  Int64::to_double((size_v7(freevars_v5(cl)) + 1L))
+  Int64::to_double((Int::to_int64((freevars_v5(cl)).length()) + 1L))
 }
 
 ///|
 /// `clauseLiterals`
 fn[TA] clauseliterals(x4899 : @sorted_set.SortedSet[TA]) -> Double {
   let cl = x4899
-  Int64::to_double(size_v16(cl))
+  Int64::to_double(Int::to_int64(cl.length()))
 }
 
 ///|
@@ -31263,7 +23810,7 @@ fn hol_of_thm(
   let env = env_of_ths(axioms)
   let hth = match thmtoinference(fth) {
     Inference1::Axiom(clause_1) => {
-      let clausel = tolist_v16(clause_1)
+      let clausel = sset_tolist(clause_1)
       let maxs = @firstorder.concat_map(
         fn(
           x5108 : @kernel.Thm,
@@ -31703,7 +24250,7 @@ fn hol_of_thm(
       ()
     }
     let t5168 = hol_of_clause(env)
-    let hth_p = @lib.op_bar_gt(@lib.op_bar_gt(clause(fth), tolist_v16), t5168)
+    let hth_p = @lib.op_bar_gt(@lib.op_bar_gt(clause(fth), sset_tolist), t5168)
     let t5169 = @printer.string_of_term(hth_p)
     let t5170 = @printer.string_of_term(@kernel.concl(hth_1))
     @pp.std_formatter.print_string(
@@ -31822,7 +24369,7 @@ fn metis_of_clause(x5185 : @kernel.Thm) -> Thm raise {
     (x5186 : @kernel.Term) => metis_of_literal(@list.List([]), lconsts, x5186),
     hlits,
   )
-  let set = fromlist_v15(flits)
+  let set = sset_fromlist(flits)
   axiom(set)
 }
 
@@ -32941,24 +25488,10 @@ fn load_steps() -> Unit raise {
   step_5()
   step_6()
   step_7()
-  step_9()
-  step_10()
-  step_11()
-  step_12()
-  step_13()
-  step_14()
-  step_15()
   step_16()
   step_17()
   step_18()
   step_19()
-  step_21()
-  step_22()
-  step_23()
-  step_24()
-  step_25()
-  step_26()
-  step_27()
   step_28()
   step_29()
   step_30()
@@ -32985,13 +25518,6 @@ fn load_steps() -> Unit raise {
   step_52()
   step_53()
   step_54()
-  step_56()
-  step_57()
-  step_58()
-  step_59()
-  step_60()
-  step_61()
-  step_62()
   step_63()
   step_64()
   step_65()
@@ -33018,24 +25544,10 @@ fn load_steps() -> Unit raise {
   step_86()
   step_87()
   step_88()
-  step_90()
-  step_91()
-  step_92()
-  step_93()
-  step_94()
-  step_95()
-  step_96()
   step_98()
   step_99()
   step_100()
   step_101()
-  step_103()
-  step_104()
-  step_105()
-  step_106()
-  step_107()
-  step_108()
-  step_109()
   step_110()
   step_111()
   step_112()
@@ -33043,13 +25555,6 @@ fn load_steps() -> Unit raise {
   step_114()
   step_115()
   step_116()
-  step_118()
-  step_119()
-  step_120()
-  step_121()
-  step_122()
-  step_123()
-  step_124()
   step_125()
   step_126()
   step_127()
@@ -33238,4 +25743,268 @@ fn[A : Compare] sset_compare(
     }
   }
   0L
+}
+
+// ===========================================================================
+// Unified polymorphic SortedMap / SortedSet helpers (replacing duplicated
+// Map2..Map9 and Set1..Set7 functor wrappers).
+// ===========================================================================
+
+///|
+fn[K : Compare, V] smap_get(m : @sorted_map.SortedMap[K, V], k : K) -> V raise {
+  match m.get(k) {
+    Some(v) => v
+    None => raise Failure("Mmap.get: element not found")
+  }
+}
+
+///|
+fn[K : Compare, V] smap_insert(
+  m : @sorted_map.SortedMap[K, V],
+  kv : (K, V),
+) -> @sorted_map.SortedMap[K, V] {
+  m.insert(kv.0, kv.1)
+}
+
+///|
+fn[K : Compare, V] smap_fromlist(
+  l : @list.List[(K, V)],
+) -> @sorted_map.SortedMap[K, V] {
+  @lib.itlist(
+    (kv : (K, V), acc : @sorted_map.SortedMap[K, V]) => acc.insert(kv.0, kv.1),
+    l,
+    @sorted_map.SortedMap::empty(),
+  )
+}
+
+///|
+fn[K, V, A] smap_foldl(
+  f : ((K, V, A)) -> A raise,
+  b : A,
+  m : @sorted_map.SortedMap[K, V],
+) -> A raise {
+  m.fold(init=b, (acc, k, v) => f((k, v, acc)))
+}
+
+///|
+fn[K, V, A] smap_foldr(
+  f : ((K, V, A)) -> A raise,
+) -> ((A) -> ((@sorted_map.SortedMap[K, V]) -> A raise)) {
+  b => m => smap_foldl(f, b, m)
+}
+
+///|
+fn[K, V] smap_filter(
+  f : ((K, V)) -> Bool raise,
+) -> ((@sorted_map.SortedMap[K, V]) -> @sorted_map.SortedMap[K, V] raise) {
+  m => m.filter((k, v) => f((k, v)))
+}
+
+///|
+fn[K : Compare, V] smap_indomain(
+  k : K,
+) -> ((@sorted_map.SortedMap[K, V]) -> Bool) {
+  m => m.contains(k)
+}
+
+///|
+fn[K : Compare, V] smap_union(
+  f : (((K, V), (K, V))) -> V? raise,
+  m1 : @sorted_map.SortedMap[K, V],
+  m2 : @sorted_map.SortedMap[K, V],
+) -> @sorted_map.SortedMap[K, V] raise {
+  smap_merge(
+    k => x => y => match (x, y) {
+      (Some(vx), Some(vy)) => f(((k, vx), (k, vy)))
+      (Some(vx), None) => Some(vx)
+      (None, Some(vy)) => Some(vy)
+      (None, None) => None
+    },
+    m1,
+    m2,
+  )
+}
+
+///|
+fn[K : Compare, A, B] smap_mappartial(
+  f : ((K, A)) -> B? raise,
+  m : @sorted_map.SortedMap[K, A],
+) -> @sorted_map.SortedMap[K, B] raise {
+  m.fold(init=@sorted_map.SortedMap::empty(), (acc, k, v) => match f((k, v)) {
+    Some(y) => acc.insert(k, y)
+    None => acc
+  })
+}
+
+///|
+fn[K, A, B] smap_transform(
+  f : (A) -> B raise,
+) -> ((@sorted_map.SortedMap[K, A]) -> @sorted_map.SortedMap[K, B] raise) {
+  m => m.map((_, v) => f(v))
+}
+
+///|
+fn[K, V] smap_exists(
+  f : ((K, V)) -> Bool raise,
+) -> ((@sorted_map.SortedMap[K, V]) -> Bool raise) {
+  m => {
+    for kv in m {
+      if f(kv) {
+        return true
+      }
+    }
+    false
+  }
+}
+
+///|
+fn[A : Compare] sset_compare_fn(
+  s1 : @sorted_set.SortedSet[A],
+) -> ((@sorted_set.SortedSet[A]) -> Int64) {
+  s2 => sset_compare(s1, s2)
+}
+
+///|
+fn[A, B] sset_foldr(
+  f : ((A, B)) -> B raise,
+  a : B,
+  s : @sorted_set.SortedSet[A],
+) -> B raise {
+  s.fold(init=a, (acc, x) => f((x, acc)))
+}
+
+///|
+fn[A, B] sset_foldl(
+  f : ((A, B)) -> B raise,
+) -> ((B) -> ((@sorted_set.SortedSet[A]) -> B raise)) {
+  a => s => sset_foldr(f, a, s)
+}
+
+///|
+fn[A : Compare] sset_member(x : A) -> ((@sorted_set.SortedSet[A]) -> Bool) {
+  s => s.contains(x)
+}
+
+///|
+fn[A : Compare] sset_union(
+  s1 : @sorted_set.SortedSet[A],
+) -> ((@sorted_set.SortedSet[A]) -> @sorted_set.SortedSet[A]) {
+  s2 => s1.union(s2)
+}
+
+///|
+fn[A : Compare] sset_difference(
+  s1 : @sorted_set.SortedSet[A],
+) -> ((@sorted_set.SortedSet[A]) -> @sorted_set.SortedSet[A]) {
+  s2 => s1.difference(s2)
+}
+
+///|
+fn[A] sset_tolist(s : @sorted_set.SortedSet[A]) -> @list.List[A] {
+  @list.List(s.to_array())
+}
+
+///|
+fn[A] sset_pick(s : @sorted_set.SortedSet[A]) -> A raise {
+  match s.min_option() {
+    Some(x) => x
+    None => raise @lib.NotFound
+  }
+}
+
+///|
+fn[A : Compare] sset_equal(
+  s1 : @sorted_set.SortedSet[A],
+) -> ((@sorted_set.SortedSet[A]) -> Bool) {
+  s2 => s1.equal(s2)
+}
+
+///|
+fn[A] sset_exists(
+  p : (A) -> Bool raise,
+) -> ((@sorted_set.SortedSet[A]) -> Bool raise) {
+  s => {
+    for x in s {
+      if p(x) {
+        return true
+      }
+    }
+    false
+  }
+}
+
+///|
+fn[A : Compare] sset_fromlist(l : @list.List[A]) -> @sorted_set.SortedSet[A] {
+  @lib.itlist(
+    (x : A, acc : @sorted_set.SortedSet[A]) => acc.insert(x),
+    l,
+    @sorted_set.SortedSet::empty(),
+  )
+}
+
+///|
+fn[A : Compare] sset_subset(
+  s1 : @sorted_set.SortedSet[A],
+) -> ((@sorted_set.SortedSet[A]) -> Bool) {
+  s2 => s1.is_subset(s2)
+}
+
+///|
+fn[A : Compare] sset_intersectlist(
+  l : @list.List[@sorted_set.SortedSet[A]],
+) -> @sorted_set.SortedSet[A] {
+  match l {
+    Empty => @sorted_set.SortedSet::empty()
+    More(s, tail=ss) =>
+      @lib.itlist(
+        (a : @sorted_set.SortedSet[A], b : @sorted_set.SortedSet[A]) => a.intersection(b),
+        ss,
+        s,
+      )
+  }
+}
+
+///|
+fn[A] sset_findl(p : (A) -> Bool raise, s : @sorted_set.SortedSet[A]) -> A? raise {
+  for x in s {
+    if p(x) {
+      return Some(x)
+    }
+  }
+  None
+}
+
+///|
+fn[A, B] sset_firstl(
+  f : (A) -> B? raise,
+  s : @sorted_set.SortedSet[A],
+) -> B? raise {
+  for x in s {
+    if f(x) is Some(r) {
+      return Some(r)
+    }
+  }
+  None
+}
+
+///|
+fn[A, B] sset_transform(
+  f : (A) -> B raise,
+  s : @sorted_set.SortedSet[A],
+) -> @list.List[B] raise {
+  s.fold(init=@list.List([]), (acc, x) => acc.prepend(f(x)))
+}
+
+///|
+fn[A] sset_all(
+  p : (A) -> Bool raise,
+) -> ((@sorted_set.SortedSet[A]) -> Bool raise) {
+  s => {
+    for x in s {
+      if !p(x) {
+        return false
+      }
+    }
+    true
+  }
 }
