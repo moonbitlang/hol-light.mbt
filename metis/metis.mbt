@@ -3536,183 +3536,6 @@ pub fn[TA, TB] advanceiterator_v1(
 }
 
 ///|
-/// `exception Empty`
-pub(all) suberror Empty {
-  Empty
-}
-
-///|
-/// `node`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Node1[TA] {
-  Em
-  Tr(Int64, TA, Node1[TA], Node1[TA])
-}
-
-///|
-pub extend Node1 with Eq::{not_equal, equal}
-
-///|
-pub extend Node1 with Debug::{to_repr}
-
-///|
-pub extend Node1 with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Node1 with Hash::{hash, hash_combine}
-///|
-/// `heap`
-pub(all) enum Heap[TA] {
-  Heap((TA) -> ((TA) -> Int64 raise) raise, Int64, Node1[TA])
-}
-
-///|
-/// `rank`
-fn[TA] rank(x913 : Node1[TA]) -> Int64 {
-  match x913 {
-    Node1::Em => 0L
-    Node1::Tr(r, _, _, _) => r
-  }
-}
-
-///|
-/// `makeT`
-fn[TA] maket(
-  x914 : TA,
-  x915 : Node1[TA],
-  x916 : Node1[TA],
-) -> Node1[TA] {
-  let (x, a, b) = (x914, x915, x916)
-  let t917 = rank(b)
-  if rank(a) >= t917 {
-    Node1::Tr((rank(b) + 1L), x, a, b)
-  } else {
-    Node1::Tr((rank(a) + 1L), x, b, a)
-  }
-}
-
-///|
-/// `merge`
-fn[TA] merge_v3(
-  x918 : (TA) -> ((TA) -> Int64 raise) raise,
-) -> (((Node1[TA], Node1[TA])) -> Node1[TA] raise) {
-  let cmp = x918
-  fn mrg(x920 : (Node1[TA], Node1[TA])) -> Node1[TA] raise {
-    match x920 {
-      (h, Node1::Em) => h
-      (Node1::Em, h_1) => h_1
-      (Node1::Tr(_, x, a1, b1) as h1, Node1::Tr(_, y, a2, b2) as h2) =>
-        if cmp(x)(y) > 0L {
-          maket(y, a2, mrg((h1, b2)))
-        } else {
-          maket(x, a1, mrg((b1, h2)))
-        }
-    }
-  }
-  mrg
-}
-
-///|
-/// `newHeap`
-fn[TA] newheap(
-  x921 : (TA) -> ((TA) -> Int64 raise) raise,
-) -> Heap[TA] {
-  let cmp = x921
-  Heap::Heap(cmp, 0L, Node1::Em)
-}
-
-///|
-/// `add`
-fn[TA] add_v5(x922 : Heap[TA]) -> ((TA) -> Heap[TA] raise) {
-  match x922 {
-    Heap::Heap(f, n, a) =>
-      fn(x923 : TA) -> Heap[TA] raise {
-        let x = x923
-        let t924 = (Node1::Tr(1L, x, Node1::Em, Node1::Em), a)
-        let t925 = merge_v3(f)(t924)
-        Heap::Heap(f, (n + 1L), t925)
-      }
-  }
-}
-
-///|
-/// `size`
-fn[TA] size_v5(x926 : Heap[TA]) -> Int64 {
-  match x926 {
-    Heap::Heap(_, n, _) => n
-  }
-}
-
-///|
-/// `null`
-fn[TA] null_v6(x927 : Heap[TA]) -> Bool {
-  let h = x927
-  size_v5(h) == 0L
-}
-
-///|
-/// `top`
-pub fn[TA] top(x928 : Heap[TA]) -> TA raise {
-  match x928 {
-    Heap::Heap(_, _, Node1::Em) => raise Empty::Empty
-    Heap::Heap(_, _, Node1::Tr(_, x, _, _)) => x
-  }
-}
-
-///|
-/// `remove`
-fn[TA] remove_v5(x929 : Heap[TA]) -> (TA, Heap[TA]) raise {
-  match x929 {
-    Heap::Heap(_, _, Node1::Em) => raise Empty::Empty
-    Heap::Heap(f, n, Node1::Tr(_, x, a, b)) => {
-      let t930 = merge_v3(f)((a, b))
-      (x, Heap::Heap(f, (n - 1L), t930))
-    }
-  }
-}
-
-///|
-/// `app`
-pub fn[TA, TB] app_v2(
-  x931 : (TA) -> TB raise,
-) -> ((Heap[TA]) -> Unit raise) {
-  let f = x931
-  fn ap(x933 : @list.List[Node1[TA]]) -> Unit raise {
-    match x933 {
-      Empty => ()
-      More(Node1::Em, tail=rest) => ap(rest)
-      More(Node1::Tr(_, d, a, b), tail=rest_1) => {
-        ignore(f(d))
-        ap(rest_1.prepend(b).prepend(a))
-      }
-    }
-  }
-  fn(x934 : Heap[TA]) -> Unit raise {
-    match x934 {
-      Heap::Heap(_, _, a_1) => ap(@list.List([a_1]))
-    }
-  }
-}
-
-///|
-/// `toList`
-pub fn[TA] tolist_v5(x935 : Heap[TA]) -> @list.List[TA] raise {
-  let h = x935
-  if null_v6(h) {
-    @list.List([])
-  } else {
-    let (x, h_1) = remove_v5(h)
-    tolist_v5(h_1).prepend(x)
-  }
-}
-
-///|
-/// `toString`
-pub fn[TA] tostring_v2(x936 : Heap[TA]) -> String {
-  let h = x936
-  "Heap[" + ((if null_v6(h) { "" } else { Int64::to_string(size_v5(h)) }) + "]")
-}
-
-///|
 /// `name`
 pub type Name = String
 
@@ -21706,10 +21529,28 @@ pub(all) struct Parameters6 {
 pub type Distance = Double
 
 ///|
+/// Weighted clause entry ordered by ascending `weight` in a max-heap.
+pub(all) struct WeightedClause {
+  weight : Weight1
+  dist : Distance
+  clause : Clause1
+}
+
+///|
+pub impl Eq for WeightedClause with fn equal(self, other) {
+  self.weight.compare(other.weight) == 0
+}
+
+///|
+pub impl Compare for WeightedClause with fn compare(self, other) {
+  other.weight.compare(self.weight)
+}
+
+///|
 /// `waiting_t`
 pub(all) struct WaitingT {
   parameters : Parameters6
-  clauses : Heap[(Weight1, (Distance, Clause1))]
+  clauses : @priority_queue.PriorityQueue[WeightedClause]
   models : @list.List[Model]
 }
 
@@ -21770,7 +21611,8 @@ fn default_v4() -> Parameters6 {
 /// `size`
 fn size_v26(x4871 : Waiting) -> Int64 {
   match x4871 {
-    Waiting::Waiting({ clauses: clauses_1, .. }) => size_v5(clauses_1)
+    Waiting::Waiting({ clauses: clauses_1, .. }) =>
+      Int::to_int64(clauses_1.length())
   }
 }
 
@@ -22027,20 +21869,20 @@ fn add_p(
                 (@sorted_set.SortedSet[String], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]),
                 Clause1,
               ),
-              Heap[(Double, (Double, Clause1))],
+              @priority_queue.PriorityQueue[WeightedClause],
             ),
-          ) -> Heap[(Double, (Double, Clause1))] raise = fn(
+          ) -> @priority_queue.PriorityQueue[WeightedClause] raise = fn(
             x4910 : (
               (
                 (@sorted_set.SortedSet[String], @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]),
                 Clause1,
               ),
-              Heap[(Double, (Double, Clause1))],
+              @priority_queue.PriorityQueue[WeightedClause],
             ),
-          ) -> Heap[(Double, (Double, Clause1))] raise {
+          ) -> @priority_queue.PriorityQueue[WeightedClause] raise {
             let ((mcl, cl), acc) = x4910
             let weight = clauseweight(parameters, models, dist_1, mcl, cl)
-            add_v5(acc)((weight, (dist_1, cl)))
+            acc.push(WeightedClause::{ weight, dist: dist_1, clause: cl })
           }
           let clauses_2 = foldl(addcl, clauses_1, @lib.zip(mcls, cls))
           match perturbmodels(modelparameters, models, mcls) {
@@ -22073,17 +21915,6 @@ fn add_v32(
 }
 
 ///|
-/// `cmp`
-fn[TA, TB] cmp_v1(
-  x4913 : (Double, TA),
-  x4914 : (Double, TB),
-) -> Int64 {
-  let (_ as w1, _) = x4913
-  let (w2, _) = x4914
-  Int::to_int64(@lib.compare(w1, w2))
-}
-
-///|
 /// `empty`
 fn empty_v28(
   x4915 : Parameters6,
@@ -22099,13 +21930,7 @@ fn empty_v28(
   let conjecture = x4917
   match parameters {
     { modelsp: modelparameters, .. } => {
-      let clauses_1 = newheap(fn(
-        x4918 : (Double, (Double, Clause1)),
-      ) -> (((Double, (Double, Clause1))) -> Int64 raise) {
-        fn(x4919 : (Double, (Double, Clause1))) -> Int64 {
-          cmp_v1(x4918, x4919)
-        }
-      })
+      let clauses_1 = @priority_queue.PriorityQueue::empty()
       let models = @lib.map(
         (x4920 : ModelParameters) => initialmodel(axioms, conjecture, x4920),
         modelparameters,
@@ -22140,19 +21965,19 @@ fn newwaiting(x4921 : Parameters6, x4922 : AxCjCl) -> Waiting raise {
 
 ///|
 /// `remove`
-fn remove_v21(x4923 : Waiting) -> ((Distance, Clause1), Waiting)? raise {
+fn remove_v21(x4923 : Waiting) -> ((Distance, Clause1), Waiting)? {
   match x4923 {
     Waiting::Waiting({ parameters, clauses: clauses_1, models }) =>
-      if null_v6(clauses_1) {
-        None
-      } else {
-        let ((_, dcl), clauses_2) = remove_v5(clauses_1)
-        let waiting = Waiting::Waiting(WaitingT::{
-          parameters,
-          clauses: clauses_2,
-          models,
-        })
-        Some((dcl, waiting))
+      match (clauses_1.peek(), clauses_1.pop()) {
+        (Some({ dist, clause, .. }), Some(clauses_2)) => {
+          let waiting = Waiting::Waiting(WaitingT::{
+            parameters,
+            clauses: clauses_2,
+            models,
+          })
+          Some(((dist, clause), waiting))
+        }
+        _ => None
       }
   }
 }
