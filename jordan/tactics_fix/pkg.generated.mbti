@@ -3,7 +3,6 @@ package "bobzhang/hol_light/jordan/tactics_fix"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
 }
@@ -43,7 +42,7 @@ pub fn rename_var(Int64, @kernel.Term) -> @kernel.Term
 
 pub fn save_hashstring(String) -> Unit raise
 
-pub fn saved_hashstring() -> @ref.Ref[@lib.OHashtbl[String, Int64]]
+pub fn saved_hashstring() -> @ref.Ref[Map[String, Int64]]
 
 // Errors
 

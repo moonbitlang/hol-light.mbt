@@ -1377,17 +1377,17 @@ fn[TA, TB] mapentry(
 ///|
 /// db
 fn step_10() -> Unit {
-  db_c.set(@lib.hashtbl_create(10017))
+  db_c.set(Map([], capacity=10017))
 }
 
 ///|
-let db_c : @lib.Cell[@lib.OHashtbl[Int64, @list.List[Contrapositive]]] = @lib.Cell::new(
+let db_c : @lib.Cell[Map[Int64, @list.List[Contrapositive]]] = @lib.Cell::new(
   "db",
 )
 
 ///|
 /// `db`
-fn db() -> @lib.OHashtbl[Int64, @list.List[Contrapositive]] {
+fn db() -> Map[Int64, @list.List[Contrapositive]] {
   db_c.get()
 }
 
@@ -1395,7 +1395,7 @@ fn db() -> @lib.OHashtbl[Int64, @list.List[Contrapositive]] {
 /// `axioms2db`
 fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
   let ths = x189
-  @lib.hashtbl_clear(db())
+  db().clear()
   @lib.op_bar_gt(@firstorder.fol_of_hol_clauses(ths), x193 => {
     @lib.do_list(
       fn(
@@ -1426,7 +1426,7 @@ fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
           },
           l,
         )
-        @lib.hashtbl_add(db(), (-(p)), t192)
+        db().set((-(p)), t192)
       },
       x193,
     )
@@ -1435,11 +1435,11 @@ fn axioms2db(x189 : @list.List[@kernel.Thm]) -> Unit raise {
 
 ///|
 /// `db_entries`
-fn[TA] db_entries(x194 : (Int64, TA)) -> @list.List[Contrapositive] raise {
+fn[TA] db_entries(x194 : (Int64, TA)) -> @list.List[Contrapositive] {
   let lit = x194
-  @lib.hashtbl_find(db(), lit.0) catch {
+  (match db().get(lit.0) { Some(v) => v
+ None => raise @lib.NotFound }) catch {
     @lib.NotFound => @list.List([])
-    e => raise e
   }
 }
 
@@ -5794,24 +5794,24 @@ pub type Contrapositive1[TA] = (
 ///|
 /// db
 fn step_17() -> Unit {
-  db_v1_c.set(@lib.hashtbl_create(10000))
+  db_v1_c.set(Map([], capacity=10000))
 }
 
 ///|
 let db_v1_c : @lib.Cell[
-  @lib.OHashtbl[Int64, @list.List[Contrapositive1[Int64]]],
+  Map[Int64, @list.List[Contrapositive1[Int64]]],
 ] = @lib.Cell::new("db")
 
 ///|
 /// `db`
-fn db_v1() -> @lib.OHashtbl[Int64, @list.List[Contrapositive1[Int64]]] {
+fn db_v1() -> Map[Int64, @list.List[Contrapositive1[Int64]]] {
   db_v1_c.get()
 }
 
 ///|
 /// `insert_db`
 fn[TA : Compare + Hash, TB] insert_db(
-  x823 : @lib.OHashtbl[
+  x823 : Map[
     TA,
     @list.List[
       (
@@ -5858,7 +5858,8 @@ fn[TA : Compare + Hash, TB] insert_db(
   )
   let v = (clext, a, ground, off)
   @lib.op_bar_gt(
-    @lib.op_bar_gt(@lib.hashtbl_find(db_1, p), fn(
+    @lib.op_bar_gt((match db_1.get(p) { Some(v) => v
+ None => raise @lib.NotFound }), fn(
       x826 : @list.List[
         (
           (
@@ -5917,11 +5918,10 @@ fn[TA : Compare + Hash, TB] insert_db(
         ),
       ],
     ) -> Unit {
-      @lib.hashtbl_replace(db_1, p, x827)
+      db_1.set(p, x827)
     },
   ) catch {
-    @lib.NotFound => @lib.hashtbl_add(db_1, p, @list.List([v]))
-    e => raise e
+    @lib.NotFound => db_1.set(p, @list.List([v]))
   }
 }
 
@@ -5932,7 +5932,7 @@ fn matrix2db(
 ) -> Unit raise {
   let m = x828
   let predb = assert_matrix(m)
-  @lib.hashtbl_clear(db_v1())
+  db_v1().clear()
   @lib.do_list(
     (
       x829 : (
@@ -5955,11 +5955,11 @@ fn matrix2db(
 /// `db_entries`
 fn[TA] db_entries_v1(
   x830 : (Int64, TA),
-) -> @list.List[Contrapositive1[Int64]] raise {
+) -> @list.List[Contrapositive1[Int64]] {
   let lit_1 = x830
-  @lib.hashtbl_find(db_v1(), lit_1.0) catch {
+  (match db_v1().get(lit_1.0) { Some(v) => v
+ None => raise @lib.NotFound }) catch {
     @lib.NotFound => @list.List([])
-    e => raise e
   }
 }
 

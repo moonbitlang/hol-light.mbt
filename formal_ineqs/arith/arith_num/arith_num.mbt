@@ -233,30 +233,30 @@ pub fn def_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// def_table
 fn step_15() -> Unit {
-  def_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  def_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let def_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("def_table")
+let def_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("def_table")
 
 ///|
 /// `def_table` (not in the signature of its module)
-pub fn def_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn def_table() -> Map[String, @kernel.Thm] {
   def_table_c.get()
 }
 
 ///|
 /// def_basic_table
 fn step_16() -> Unit {
-  def_basic_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  def_basic_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let def_basic_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("def_basic_table")
+let def_basic_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("def_basic_table")
 
 ///|
 /// `def_basic_table` (not in the signature of its module)
-pub fn def_basic_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn def_basic_table() -> Map[String, @kernel.Thm] {
   def_basic_table_c.get()
 }
 
@@ -273,9 +273,9 @@ fn step_17() -> Unit raise {
     }
     let i = i5.val
     let t7 = @lib.array_get(def_array(), @lib.int64_to_int(i))
-    let _ = @lib.hashtbl_add(def_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t7)
+    let _ = def_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t7)
     let t8 = @lib.array_get(def_basic_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(def_basic_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t8)
+    def_basic_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t8)
     i5.val = (i5.val + 1L)
     ()
   }
@@ -486,15 +486,15 @@ pub fn b0_explicit() -> @kernel.Thm {
 ///|
 /// mk_table
 fn step_29() -> Unit {
-  mk_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  mk_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let mk_table_c : @lib.Cell[@lib.OHashtbl[@num.Num, @kernel.Term]] = @lib.Cell::new("mk_table")
+let mk_table_c : @lib.Cell[Map[@num.Num, @kernel.Term]] = @lib.Cell::new("mk_table")
 
 ///|
 /// `mk_table` (not in the signature of its module)
-pub fn mk_table() -> @lib.OHashtbl[@num.Num, @kernel.Term] {
+pub fn mk_table() -> Map[@num.Num, @kernel.Term] {
   mk_table_c.get()
 }
 
@@ -511,7 +511,7 @@ fn step_30() -> Unit raise {
     }
     let i = i30.val
     let t32 = @lib.array_get(const_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(mk_table(), @num.num_of_int64(i), t32)
+    mk_table().set(@num.num_of_int64(i), t32)
     i30.val = (i30.val + 1L)
     ()
   }
@@ -542,7 +542,8 @@ fn step_32() -> Unit {
       @misc_vars.zero_const()
     } else {
       let m = @num.mod_num(n, max_num())
-      let bit = @lib.hashtbl_find(mk_table(), m)
+      let bit = (match mk_table().get(m) { Some(v) => v
+ None => raise @lib.NotFound })
       @kernel.mk_comb(bit, mk_num(@num.quo_num(n, max_num())))
     }
   }
@@ -632,15 +633,15 @@ pub fn mk_small_numeral_array(x : Int64) -> @kernel.Term raise {
 ///|
 /// dest_table_num
 fn step_35() -> Unit {
-  dest_table_num_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  dest_table_num_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let dest_table_num_c : @lib.Cell[@lib.OHashtbl[String, @num.Num]] = @lib.Cell::new("dest_table_num")
+let dest_table_num_c : @lib.Cell[Map[String, @num.Num]] = @lib.Cell::new("dest_table_num")
 
 ///|
 /// `dest_table_num` (not in the signature of its module)
-pub fn dest_table_num() -> @lib.OHashtbl[String, @num.Num] {
+pub fn dest_table_num() -> Map[String, @num.Num] {
   dest_table_num_c.get()
 }
 
@@ -657,7 +658,7 @@ fn step_36() -> Unit raise {
     }
     let i = i39.val
     let t41 = @num.num_of_int64(i)
-    @lib.hashtbl_add(dest_table_num(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t41)
+    dest_table_num().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t41)
     i39.val = (i39.val + 1L)
     ()
   }
@@ -689,7 +690,8 @@ pub fn raw_dest_hash(x42 : @kernel.Term) -> @num.Num raise {
     let (l, r) = @kernel.dest_comb(tm)
     let n = @num.mult_num(max_num_v1(), raw_dest_hash(r))
     let cn = @kernel.dest_const(l).0
-    @num.add_num(n, @lib.hashtbl_find(dest_table_num(), cn))
+    @num.add_num(n, (match dest_table_num().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
   }
 }
 
@@ -889,7 +891,8 @@ pub fn num_to_numeral_conv(x59 : @kernel.Term) -> @kernel.Thm raise {
       let cb = (fn(x61 : (String, @kernel.HolType)) -> String {
         x61.0
       })(@kernel.dest_const(b_tm))
-      let th0 = @lib.hashtbl_find(def_table(), cb)
+      let th0 = (match def_table().get(cb) { Some(v) => v
+ None => raise @lib.NotFound })
       let th1 = @equal.ap_term(b_tm, n_th)
       let th2 = @kernel.trans(th1, @kernel.inst_rule(@list.List([(n_tm_p, @misc_vars.n_var_num())]), th0))
       let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th2)))
@@ -985,15 +988,15 @@ pub fn th_suc_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// th_suc_table
 fn step_49() -> Unit {
-  th_suc_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  th_suc_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let th_suc_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_suc_table")
+let th_suc_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_suc_table")
 
 ///|
 /// `th_suc_table` (not in the signature of its module)
-pub fn th_suc_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_suc_table() -> Map[String, @kernel.Thm] {
   th_suc_table_c.get()
 }
 
@@ -1010,7 +1013,7 @@ fn step_50() -> Unit raise {
     }
     let i = i70.val
     let t72 = @lib.array_get(th_suc_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(th_suc_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t72)
+    th_suc_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t72)
     i70.val = (i70.val + 1L)
     ()
   }
@@ -1062,7 +1065,8 @@ pub fn raw_suc_conv_hash(x73 : @kernel.Term) -> @kernel.Thm raise {
       let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th)))
       @kernel.trans(th, @equal.ap_term(ltm, raw_suc_conv_hash(rtm)))
     } else {
-      @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_suc_table(), cn))
+      @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), (match th_suc_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
     }
   }
 }
@@ -1183,15 +1187,15 @@ pub fn th_eq0_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// th_eq0_table
 fn step_58() -> Unit {
-  th_eq0_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  th_eq0_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let th_eq0_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_eq0_table")
+let th_eq0_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_eq0_table")
 
 ///|
 /// `th_eq0_table` (not in the signature of its module)
-pub fn th_eq0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_eq0_table() -> Map[String, @kernel.Thm] {
   th_eq0_table_c.get()
 }
 
@@ -1208,7 +1212,7 @@ fn step_59() -> Unit raise {
     }
     let i = i85.val
     let t87 = @lib.array_get(th_eq0_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(th_eq0_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t87)
+    th_eq0_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t87)
     i85.val = (i85.val + 1L)
     ()
   }
@@ -1231,7 +1235,8 @@ pub fn raw_eq0_hash_conv(x88 : @kernel.Term) -> @kernel.Thm raise {
       let th1 = raw_eq0_hash_conv(n_tm)
       @kernel.trans(th0, th1)
     } else {
-      @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_eq0_table(), cn))
+      @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), (match th_eq0_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
     }
   }
 }
@@ -1409,15 +1414,15 @@ pub fn th_pre_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// th_pre_table
 fn step_67() -> Unit {
-  th_pre_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  th_pre_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let th_pre_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_pre_table")
+let th_pre_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_pre_table")
 
 ///|
 /// `th_pre_table` (not in the signature of its module)
-pub fn th_pre_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_pre_table() -> Map[String, @kernel.Thm] {
   th_pre_table_c.get()
 }
 
@@ -1434,7 +1439,7 @@ fn step_68() -> Unit raise {
     }
     let i = i123.val
     let t125 = @lib.array_get(th_pre_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(th_pre_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t125)
+    th_pre_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t125)
     i123.val = (i123.val + 1L)
     ()
   }
@@ -1501,7 +1506,8 @@ pub fn raw_pre_hash_conv(x126 : @kernel.Term) -> @kernel.Thm raise {
           @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), b1_pre_thm())
         }
       } else {
-        @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_pre_table(), cn))
+        @kernel.inst_rule(@list.List([(ntm, @misc_vars.n_var_num())]), (match th_pre_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
       }
     }
   }
@@ -1525,15 +1531,15 @@ pub fn num_pre_hash_conv(x127 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// gt0_table
 fn step_71() -> Unit {
-  gt0_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  gt0_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let gt0_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("gt0_table")
+let gt0_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("gt0_table")
 
 ///|
 /// `gt0_table` (not in the signature of its module)
-pub fn gt0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn gt0_table() -> Map[String, @kernel.Thm] {
   gt0_table_c.get()
 }
 
@@ -1621,7 +1627,7 @@ fn step_75() -> Unit raise {
     }
     let i = i142.val
     let t144 = gt0_th(i)
-    @lib.hashtbl_add(gt0_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), t144)
+    gt0_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), t144)
     i142.val = (i142.val + 1L)
     ()
   }
@@ -1644,7 +1650,8 @@ pub fn raw_gt0_hash_conv(x145 : @kernel.Term) -> @kernel.Thm raise {
       let th1 = raw_gt0_hash_conv(n_tm)
       @kernel.trans(th0, th1)
     } else {
-      @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), @lib.hashtbl_find(gt0_table(), cn))
+      @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), (match gt0_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
     }
   }
 }
@@ -1804,15 +1811,15 @@ pub fn gen_next_eq_thm(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// th_eq_table
 fn step_79() -> Unit {
-  th_eq_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_eq_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let th_eq_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_eq_table")
+let th_eq_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_eq_table")
 
 ///|
 /// `th_eq_table` (not in the signature of its module)
-pub fn th_eq_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_eq_table() -> Map[String, @kernel.Thm] {
   th_eq_table_c.get()
 }
 
@@ -1836,10 +1843,10 @@ fn step_80() -> Unit raise {
     let name_left = @lib.array_get(names_array(), 0)
     let name_right = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let t212 = th.val
-    let _ = @lib.hashtbl_add(th_eq_table(), (name_left + name_right), t212)
+    let _ = th_eq_table().set((name_left + name_right), t212)
     let _ = if (i > 0L) {
       let t213 = sym(th.val)
-      @lib.hashtbl_add(th_eq_table(), (name_right + name_left), t213)
+      th_eq_table().set((name_right + name_left), t213)
     } else {
       ()
     }
@@ -1861,10 +1868,10 @@ fn step_80() -> Unit raise {
         ()
       }
       let t216 = th.val
-      let _ = @lib.hashtbl_add(th_eq_table(), (name_left_1 + name_right_1), t216)
+      let _ = th_eq_table().set((name_left_1 + name_right_1), t216)
       if (y > x) {
         let t217 = sym(th.val)
-        @lib.hashtbl_add(th_eq_table(), (name_right_1 + name_left_1), t217)
+        th_eq_table().set((name_right_1 + name_left_1), t217)
       } else {
         ()
       }
@@ -1919,7 +1926,8 @@ pub fn raw_eq_hash_conv(x222 : @kernel.Term) -> @kernel.Thm raise {
       let cbn = (fn(x224 : (String, @kernel.HolType)) -> String {
         x224.0
       })(@kernel.dest_const(bn_tm))
-      let th0_1 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_eq_table(), (cbm + cbn)))
+      let th0_1 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm, @misc_vars.n_var_num())]), (match th_eq_table().get((cbm + cbn)) { Some(v) => v
+ None => raise @lib.NotFound }))
       if (cbm != cbn) {
         th0_1
       } else {
@@ -2091,15 +2099,15 @@ pub fn gen_0_lt_bi(x251 : Int64) -> @kernel.Thm raise {
 ///|
 /// th_lt0_table
 fn step_88() -> Unit {
-  th_lt0_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  th_lt0_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let th_lt0_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_lt0_table")
+let th_lt0_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_lt0_table")
 
 ///|
 /// `th_lt0_table` (not in the signature of its module)
-pub fn th_lt0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_lt0_table() -> Map[String, @kernel.Thm] {
   th_lt0_table_c.get()
 }
 
@@ -2117,7 +2125,7 @@ fn step_89() -> Unit raise {
     let i = i260.val
     let th = gen_0_lt_bi(i)
     let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(th_lt0_table(), name, th)
+    th_lt0_table().set(name, th)
     i260.val = (i260.val + 1L)
     ()
   }
@@ -2162,15 +2170,15 @@ pub fn gen_next_lt_thm(x266 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// th_lt_table
 fn step_90() -> Unit {
-  th_lt_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_lt_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let th_lt_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_lt_table")
+let th_lt_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_lt_table")
 
 ///|
 /// `th_lt_table` (not in the signature of its module)
-pub fn th_lt_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_lt_table() -> Map[String, @kernel.Thm] {
   th_lt_table_c.get()
 }
 
@@ -2190,7 +2198,7 @@ fn step_91() -> Unit raise {
     let name_left = @lib.array_get(names_array(), 0)
     let name_right = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let t271 = th.val
-    let _ = @lib.hashtbl_add(th_lt_table(), (name_left + name_right), t271)
+    let _ = th_lt_table().set((name_left + name_right), t271)
     let i272 = Ref::{ val: 1L }
     let n273 = ((maximum() - i) - 1L)
     while true {
@@ -2209,7 +2217,7 @@ fn step_91() -> Unit raise {
         ()
       }
       let t274 = th.val
-      @lib.hashtbl_add(th_lt_table(), (name_left_1 + name_right_1), t274)
+      th_lt_table().set((name_left_1 + name_right_1), t274)
       i272.val = (i272.val + 1L)
       ()
     }
@@ -2235,7 +2243,7 @@ fn step_92() -> Unit raise {
     let name_left = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let name_right = @lib.array_get(names_array(), 0)
     let t277 = th.val
-    let _ = @lib.hashtbl_add(th_lt_table(), (name_left + name_right), t277)
+    let _ = th_lt_table().set((name_left + name_right), t277)
     let i278 = Ref::{ val: 1L }
     let n279 = ((maximum() - i) - 1L)
     while true {
@@ -2254,7 +2262,7 @@ fn step_92() -> Unit raise {
         ()
       }
       let t280 = th.val
-      @lib.hashtbl_add(th_lt_table(), (name_left_1 + name_right_1), t280)
+      th_lt_table().set((name_left_1 + name_right_1), t280)
       i278.val = (i278.val + 1L)
       ()
     }
@@ -2290,15 +2298,15 @@ pub fn gen_bi_le_0(x281 : Int64) -> @kernel.Thm raise {
 ///|
 /// th_le0_table
 fn step_93() -> Unit {
-  th_le0_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  th_le0_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let th_le0_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_le0_table")
+let th_le0_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_le0_table")
 
 ///|
 /// `th_le0_table` (not in the signature of its module)
-pub fn th_le0_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_le0_table() -> Map[String, @kernel.Thm] {
   th_le0_table_c.get()
 }
 
@@ -2316,7 +2324,7 @@ fn step_94() -> Unit raise {
     let i = i290.val
     let th = gen_bi_le_0(i)
     let name = @lib.array_get(names_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(th_le0_table(), name, th)
+    th_le0_table().set(name, th)
     i290.val = (i290.val + 1L)
     ()
   }
@@ -2361,15 +2369,15 @@ pub fn gen_next_le_thm(x296 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// th_le_table
 fn step_95() -> Unit {
-  th_le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_le_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let th_le_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("th_le_table")
+let th_le_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("th_le_table")
 
 ///|
 /// `th_le_table` (not in the signature of its module)
-pub fn th_le_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn th_le_table() -> Map[String, @kernel.Thm] {
   th_le_table_c.get()
 }
 
@@ -2389,7 +2397,7 @@ fn step_96() -> Unit raise {
     let name_left = @lib.array_get(names_array(), 0)
     let name_right = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let t301 = th.val
-    let _ = @lib.hashtbl_add(th_le_table(), (name_left + name_right), t301)
+    let _ = th_le_table().set((name_left + name_right), t301)
     let i302 = Ref::{ val: 1L }
     let n303 = ((maximum() - i) - 1L)
     while true {
@@ -2408,7 +2416,7 @@ fn step_96() -> Unit raise {
         ()
       }
       let t304 = th.val
-      @lib.hashtbl_add(th_le_table(), (name_left_1 + name_right_1), t304)
+      th_le_table().set((name_left_1 + name_right_1), t304)
       i302.val = (i302.val + 1L)
       ()
     }
@@ -2434,7 +2442,7 @@ fn step_97() -> Unit raise {
     let name_left = @lib.array_get(names_array(), @lib.int64_to_int(i))
     let name_right = @lib.array_get(names_array(), 0)
     let t307 = th.val
-    let _ = @lib.hashtbl_add(th_le_table(), (name_left + name_right), t307)
+    let _ = th_le_table().set((name_left + name_right), t307)
     let i308 = Ref::{ val: 1L }
     let n309 = ((maximum() - i) - 1L)
     while true {
@@ -2453,7 +2461,7 @@ fn step_97() -> Unit raise {
         ()
       }
       let t310 = th.val
-      @lib.hashtbl_add(th_le_table(), (name_left_1 + name_right_1), t310)
+      th_le_table().set((name_left_1 + name_right_1), t310)
       i308.val = (i308.val + 1L)
       ()
     }
@@ -2477,7 +2485,8 @@ pub fn raw_lt_hash_conv(x311 : @kernel.Term) -> @kernel.Thm raise {
       let cbn = (fn(x312 : (String, @kernel.HolType)) -> String {
         x312.0
       })(@kernel.dest_const(bn_tm))
-      let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_lt0_table(), cbn))
+      let th0 = @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), (match th_lt0_table().get(cbn) { Some(v) => v
+ None => raise @lib.NotFound }))
       if (cbn == b0_name()) {
         let th1 = raw_lt_hash_conv(@kernel.rand(@kernel.concl(th0)))
         @kernel.trans(th0, th1)
@@ -2493,7 +2502,8 @@ pub fn raw_lt_hash_conv(x311 : @kernel.Term) -> @kernel.Thm raise {
       let cbn_1 = (fn(x314 : (String, @kernel.HolType)) -> String {
         x314.0
       })(@kernel.dest_const(bn_tm_1))
-      let th0_1 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm_1, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_lt_table(), (cbm + cbn_1)))
+      let th0_1 = @kernel.inst_rule(@list.List([(m_tm, @misc_vars.m_var_num()), (n_tm_1, @misc_vars.n_var_num())]), (match th_lt_table().get((cbm + cbn_1)) { Some(v) => v
+ None => raise @lib.NotFound }))
       let op = (fn(x319 : @kernel.Term) -> String raise {
         (fn(x318 : @kernel.Term) -> String raise {
           (fn(x317 : @kernel.Term) -> String raise {
@@ -2531,7 +2541,8 @@ pub fn raw_le_hash_conv(x321 : @kernel.Term) -> @kernel.Thm raise {
       let cbn_2 = (fn(x322 : (String, @kernel.HolType)) -> String {
         x322.0
       })(@kernel.dest_const(bn_tm_2))
-      let th0_2 = @kernel.inst_rule(@list.List([(n_tm_2, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_le0_table(), cbn_2))
+      let th0_2 = @kernel.inst_rule(@list.List([(n_tm_2, @misc_vars.n_var_num())]), (match th_le0_table().get(cbn_2) { Some(v) => v
+ None => raise @lib.NotFound }))
       if (cbn_2 == b0_name()) {
         let th1_2 = raw_le_hash_conv(@kernel.rand(@kernel.concl(th0_2)))
         @kernel.trans(th0_2, th1_2)
@@ -2547,7 +2558,8 @@ pub fn raw_le_hash_conv(x321 : @kernel.Term) -> @kernel.Thm raise {
       let cbn_3 = (fn(x324 : (String, @kernel.HolType)) -> String {
         x324.0
       })(@kernel.dest_const(bn_tm_3))
-      let th0_3 = @kernel.inst_rule(@list.List([(m_tm_1, @misc_vars.m_var_num()), (n_tm_3, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_le_table(), (cbm_1 + cbn_3)))
+      let th0_3 = @kernel.inst_rule(@list.List([(m_tm_1, @misc_vars.m_var_num()), (n_tm_3, @misc_vars.n_var_num())]), (match th_le_table().get((cbm_1 + cbn_3)) { Some(v) => v
+ None => raise @lib.NotFound }))
       let op_1 = (fn(x329 : @kernel.Term) -> String raise {
         (fn(x328 : @kernel.Term) -> String raise {
           (fn(x327 : @kernel.Term) -> String raise {
@@ -2705,12 +2717,14 @@ pub fn th_add_right_next(x346 : @kernel.Thm) -> @kernel.Thm raise {
   let (ltm, rtm) = @kernel.dest_comb(rhs)
   let cn = @kernel.dest_const(ltm).0
   let suc_th_1 = @equal.ap_term(@misc_vars.suc_op_num(), th)
-  let th_rhs = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_suc_table(), cn))
+  let th_rhs = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), (match th_suc_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
   let (ltm_1, rarg) = @kernel.dest_comb(lhs)
   let larg = @kernel.rand(ltm_1)
   let th1 = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), suc_add_right())
   let cn_1 = @kernel.dest_const(@kernel.rator(rarg)).0
-  let th2 = @lib.hashtbl_find(th_suc_table(), cn_1)
+  let th2 = (match th_suc_table().get(cn_1) { Some(v) => v
+ None => raise @lib.NotFound })
   let th_lhs = @kernel.trans(th1, @equal.ap_term(ltm_1, th2))
   @kernel.trans(@kernel.trans(@equal.sym(th_lhs), suc_th_1), th_rhs)
 }
@@ -2780,7 +2794,8 @@ pub fn th_cadd(x354 : Int64, x355 : Int64) -> @kernel.Thm raise {
   let (_, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
   let (ltm_1, rtm_1) = @kernel.dest_comb(rtm)
   let cn = @kernel.dest_const(ltm_1).0
-  let suc_th_1 = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_suc_table(), cn))
+  let suc_th_1 = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), (match th_suc_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
   @kernel.trans(th0, suc_th_1)
 }
 
@@ -2835,15 +2850,15 @@ fn step_107() -> Unit raise {
 ///|
 /// th_add_table
 fn step_108() -> Unit {
-  th_add_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_add_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let th_add_table_c : @lib.Cell[@lib.OHashtbl[String, (@kernel.Thm, Bool)]] = @lib.Cell::new("th_add_table")
+let th_add_table_c : @lib.Cell[Map[String, (@kernel.Thm, Bool)]] = @lib.Cell::new("th_add_table")
 
 ///|
 /// `th_add_table` (not in the signature of its module)
-pub fn th_add_table() -> @lib.OHashtbl[String, (@kernel.Thm, Bool)] {
+pub fn th_add_table() -> Map[String, (@kernel.Thm, Bool)] {
   th_add_table_c.get()
 }
 
@@ -2872,7 +2887,7 @@ fn step_109() -> Unit raise {
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t366)
       let th = @lib.array_get(th_add_array(), @lib.int64_to_int(((i * maximum()) + j)))
       let cflag = ((i + j) >= maximum())
-      @lib.hashtbl_add(th_add_table(), name, (th, cflag))
+      th_add_table().set(name, (th, cflag))
       i364.val = (i364.val + 1L)
       ()
     }
@@ -2885,15 +2900,15 @@ fn step_109() -> Unit raise {
 ///|
 /// th_cadd_table
 fn step_110() -> Unit {
-  th_cadd_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  th_cadd_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let th_cadd_table_c : @lib.Cell[@lib.OHashtbl[String, (@kernel.Thm, Bool)]] = @lib.Cell::new("th_cadd_table")
+let th_cadd_table_c : @lib.Cell[Map[String, (@kernel.Thm, Bool)]] = @lib.Cell::new("th_cadd_table")
 
 ///|
 /// `th_cadd_table` (not in the signature of its module)
-pub fn th_cadd_table() -> @lib.OHashtbl[String, (@kernel.Thm, Bool)] {
+pub fn th_cadd_table() -> Map[String, (@kernel.Thm, Bool)] {
   th_cadd_table_c.get()
 }
 
@@ -2922,7 +2937,7 @@ fn step_111() -> Unit raise {
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t371)
       let th = @lib.array_get(th_cadd_array(), @lib.int64_to_int(((i * maximum()) + j)))
       let cflag = (((i + j) + 1L) >= maximum())
-      @lib.hashtbl_add(th_cadd_table(), name, (th, cflag))
+      th_cadd_table().set(name, (th, cflag))
       i369.val = (i369.val + 1L)
       ()
     }
@@ -2948,7 +2963,8 @@ pub fn raw_add_conv_hash(x372 : @kernel.Term) -> @kernel.Thm raise {
       let (rbit, rarg) = @kernel.dest_comb(rtm)
       let t373 = @kernel.dest_const(rbit).0
       let name = (@kernel.dest_const(lbit).0 + t373)
-      let (th0, cflag) = @lib.hashtbl_find(th_add_table(), name)
+      let (th0, cflag) = (match th_add_table().get(name) { Some(v) => v
+ None => raise @lib.NotFound })
       let th = @kernel.inst_rule(@list.List([(larg, @misc_vars.m_var_num()), (rarg, @misc_vars.n_var_num())]), th0)
       let (ltm_1, rtm_1) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th)))
       if cflag {
@@ -2978,7 +2994,8 @@ pub fn raw_adc_conv_hash(x374 : @kernel.Term) -> @kernel.Thm raise {
       let (rbit_1, rarg_1) = @kernel.dest_comb(rtm_2)
       let t375 = @kernel.dest_const(rbit_1).0
       let name_1 = (@kernel.dest_const(lbit_1).0 + t375)
-      let (th0_1, cflag_1) = @lib.hashtbl_find(th_cadd_table(), name_1)
+      let (th0_1, cflag_1) = (match th_cadd_table().get(name_1) { Some(v) => v
+ None => raise @lib.NotFound })
       let th_3 = @kernel.inst_rule(@list.List([(larg_1, @misc_vars.m_var_num()), (rarg_1, @misc_vars.n_var_num())]), th0_1)
       let (ltm_3, rtm_3) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th_3)))
       if cflag_1 {
@@ -3275,7 +3292,8 @@ pub fn mul_th_next_right(x407 : @kernel.Thm) -> @kernel.Thm raise {
   let sum_th = raw_add_conv_hash(@kernel.rand(@kernel.concl(th1)))
   let th2 = @kernel.trans(@kernel.trans(th0, th1), sum_th)
   let cn = @kernel.dest_const(@kernel.rator(rtm)).0
-  let th_suc = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.n_var_num())]), @lib.hashtbl_find(th_suc_table(), cn))
+  let th_suc = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.n_var_num())]), (match th_suc_table().get(cn) { Some(v) => v
+ None => raise @lib.NotFound }))
   let th3 = @equal.ap_term(@kernel.mk_comb(@misc_vars.mul_op_num(), mtm), th_suc)
   @kernel.trans(@equal.sym(th3), th2)
 }
@@ -3333,15 +3351,15 @@ fn step_124() -> Unit raise {
 ///|
 /// mul_table
 fn step_125() -> Unit {
-  mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  mul_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let mul_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("mul_table")
+let mul_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("mul_table")
 
 ///|
 /// `mul_table` (not in the signature of its module)
-pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn mul_table() -> Map[String, @kernel.Thm] {
   mul_table_c.get()
 }
 
@@ -3368,7 +3386,7 @@ fn step_126() -> Unit raise {
       let j = i416.val
       let t419 = @lib.array_get(mul_array(), @lib.int64_to_int(((i * maximum()) + j)))
       let t418 = @lib.array_get(names_array(), @lib.int64_to_int(j))
-      @lib.hashtbl_add(mul_table(), (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t418), t419)
+      mul_table().set((@lib.array_get(names_array(), @lib.int64_to_int(i)) + t418), t419)
       i416.val = (i416.val + 1L)
       ()
     }
@@ -3452,7 +3470,8 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
   let larg_1 = @kernel.rand(@kernel.concl(mul_th))
   let (b_low, b_high) = @kernel.dest_comb(larg_1)
   let rtm = @kernel.rand(rarg)
-  let th_add = @kernel.inst_rule(@list.List([(b_high, @misc_vars.m_var_num()), (rtm, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_add_table(), (@kernel.dest_const(b_low).0 + b0_name())).0)
+  let th_add = @kernel.inst_rule(@list.List([(b_high, @misc_vars.m_var_num()), (rtm, @misc_vars.n_var_num())]), (match th_add_table().get((@kernel.dest_const(b_low).0 + b0_name())) { Some(v) => v
+ None => raise @lib.NotFound }).0)
   if ((i * j) < maximum()) {
     let (_, rtm_1) = dest_op(@kernel.rand(@kernel.rand(@kernel.concl(th_add))))
     let add_0 = @equal.ap_term(b_low, @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num())]), add_0_n()))
@@ -3463,7 +3482,8 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
     let th_assoc = @kernel.inst_rule(@list.List([(larg_2, @misc_vars.m_var_num()), (rarg_1, @misc_vars.n_var_num()), (rtm_3, @misc_vars.p_var_num())]), add_assoc_p())
     let mn = @kernel.rand(rarg_1)
     let b_high_1 = @kernel.rator(b_high)
-    let th_add2_p = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.m_var_num()), (mn, @misc_vars.n_var_num())]), @lib.hashtbl_find(th_add_table(), (@kernel.dest_const(b_high_1).0 + b0_name())).0)
+    let th_add2_p = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.m_var_num()), (mn, @misc_vars.n_var_num())]), (match th_add_table().get((@kernel.dest_const(b_high_1).0 + b0_name())) { Some(v) => v
+ None => raise @lib.NotFound }).0)
     let add_0_1 = @equal.ap_term(b_high_1, @kernel.inst_rule(@list.List([(mn, @misc_vars.n_var_num())]), add_0_n()))
     let th_add2 = @kernel.trans(th_add2_p, add_0_1)
     let th3 = @kernel.trans(th_assoc, @equal.ap_thm(@equal.ap_term(@misc_vars.add_op_num(), th_add2), rtm_3))
@@ -3475,15 +3495,15 @@ pub fn gen_mul_thm(x432 : Int64, x433 : Int64) -> @kernel.Thm raise {
 ///|
 /// gen_mul_table
 fn step_129() -> Unit {
-  gen_mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  gen_mul_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let gen_mul_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("gen_mul_table")
+let gen_mul_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("gen_mul_table")
 
 ///|
 /// `gen_mul_table` (not in the signature of its module)
-pub fn gen_mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn gen_mul_table() -> Map[String, @kernel.Thm] {
   gen_mul_table_c.get()
 }
 
@@ -3510,7 +3530,7 @@ fn step_130() -> Unit raise {
       let j = i436.val
       let t438 = @lib.array_get(names_array(), @lib.int64_to_int(j))
       let name = (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t438)
-      @lib.hashtbl_add(gen_mul_table(), name, gen_mul_thm(i, j))
+      gen_mul_table().set(name, gen_mul_thm(i, j))
       i436.val = (i436.val + 1L)
       ()
     }
@@ -3526,7 +3546,8 @@ pub fn mul1_right_th(x439 : Int64, x440 : Int64) -> @kernel.Thm raise {
   let i = x439
   let j = x440
   let t441 = @lib.array_get(names_array(), @lib.int64_to_int(j))
-  let th0 = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.n_var_num())]), @lib.hashtbl_find(gen_mul_table(), (@lib.array_get(names_array(), @lib.int64_to_int(i)) + t441)))
+  let th0 = @kernel.inst_rule(@list.List([(@misc_vars.zero_const(), @misc_vars.n_var_num())]), (match gen_mul_table().get((@lib.array_get(names_array(), @lib.int64_to_int(i)) + t441)) { Some(v) => v
+ None => raise @lib.NotFound }))
   let (b_low, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
   let (tm1, tm23) = dest_op(rtm)
   let (tm2p, tm3) = @kernel.dest_comb(tm23)
@@ -3584,30 +3605,30 @@ pub fn mul1_left_th(x442 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// mul1_right_th_table
 fn step_132() -> Unit {
-  mul1_right_th_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  mul1_right_th_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let mul1_right_th_table_c : @lib.Cell[@lib.OHashtbl[String, (Bool, @kernel.Thm)]] = @lib.Cell::new("mul1_right_th_table")
+let mul1_right_th_table_c : @lib.Cell[Map[String, (Bool, @kernel.Thm)]] = @lib.Cell::new("mul1_right_th_table")
 
 ///|
 /// `mul1_right_th_table` (not in the signature of its module)
-pub fn mul1_right_th_table() -> @lib.OHashtbl[String, (Bool, @kernel.Thm)] {
+pub fn mul1_right_th_table() -> Map[String, (Bool, @kernel.Thm)] {
   mul1_right_th_table_c.get()
 }
 
 ///|
 /// mul1_left_th_table
 fn step_133() -> Unit {
-  mul1_left_th_table_c.set(@lib.hashtbl_create(@lib.int64_to_int((maximum() * maximum()))))
+  mul1_left_th_table_c.set(Map([], capacity=(if (@lib.int64_to_int((maximum() * maximum()))) > 0 { @lib.int64_to_int((maximum() * maximum())) } else { 0 })))
 }
 
 ///|
-let mul1_left_th_table_c : @lib.Cell[@lib.OHashtbl[String, (Bool, @kernel.Thm)]] = @lib.Cell::new("mul1_left_th_table")
+let mul1_left_th_table_c : @lib.Cell[Map[String, (Bool, @kernel.Thm)]] = @lib.Cell::new("mul1_left_th_table")
 
 ///|
 /// `mul1_left_th_table` (not in the signature of its module)
-pub fn mul1_left_th_table() -> @lib.OHashtbl[String, (Bool, @kernel.Thm)] {
+pub fn mul1_left_th_table() -> Map[String, (Bool, @kernel.Thm)] {
   mul1_left_th_table_c.get()
 }
 
@@ -3638,8 +3659,8 @@ fn step_134() -> Unit raise {
       let name_left = (@lib.array_get(names_array(), @lib.int64_to_int(j)) + t448)
       let th = mul1_right_th(i, j)
       let add_flag = ((i * j) >= maximum())
-      let _ = @lib.hashtbl_add(mul1_right_th_table(), name_right, (add_flag, th))
-      @lib.hashtbl_add(mul1_left_th_table(), name_left, (add_flag, mul1_left_th(th)))
+      let _ = mul1_right_th_table().set(name_right, (add_flag, th))
+      mul1_left_th_table().set(name_left, (add_flag, mul1_left_th(th)))
       i445.val = (i445.val + 1L)
       ()
     }
@@ -3666,9 +3687,11 @@ pub fn raw_mul1_right_hash(x449 : @kernel.Term, x450 : @kernel.Term, x451 : Stri
     } else {
       let name = (cn + tmname)
       if (mtm == @misc_vars.zero_const()) {
-        @lib.hashtbl_find(mul_table(), name)
+        (match mul_table().get(name) { Some(v) => v
+ None => raise @lib.NotFound })
       } else {
-        let (add_flag, th_p) = @lib.hashtbl_find(mul1_right_th_table(), name)
+        let (add_flag, th_p) = (match mul1_right_th_table().get(name) { Some(v) => v
+ None => raise @lib.NotFound })
         let th_1 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num())]), th_p)
         if add_flag {
           let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th_1)))
@@ -3703,9 +3726,11 @@ pub fn raw_mul1_left_hash(x452 : @kernel.Term, x453 : String, x454 : @kernel.Ter
     } else {
       let name = (tmname + cn)
       if (mtm == @misc_vars.zero_const()) {
-        @lib.hashtbl_find(mul_table(), name)
+        (match mul_table().get(name) { Some(v) => v
+ None => raise @lib.NotFound })
       } else {
-        let (add_flag, th_p) = @lib.hashtbl_find(mul1_left_th_table(), name)
+        let (add_flag, th_p) = (match mul1_left_th_table().get(name) { Some(v) => v
+ None => raise @lib.NotFound })
         let th_1 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num())]), th_p)
         if add_flag {
           let (ltm, rtm) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th_1)))
@@ -3751,7 +3776,8 @@ pub fn raw_mul_conv_hash(x455 : @kernel.Term) -> @kernel.Thm raise {
         } else {
           if (ntm == @misc_vars.zero_const()) {
             if (mtm == @misc_vars.zero_const()) {
-              @lib.hashtbl_find(mul_table(), (lcn + rcn))
+              (match mul_table().get((lcn + rcn)) { Some(v) => v
+ None => raise @lib.NotFound })
             } else {
               raw_mul1_right_hash(larg_1, @kernel.mk_comb(rbtm, @misc_vars.zero_const()), rcn)
             }
@@ -3759,7 +3785,8 @@ pub fn raw_mul_conv_hash(x455 : @kernel.Term) -> @kernel.Thm raise {
             if (mtm == @misc_vars.zero_const()) {
               raw_mul1_left_hash(@kernel.mk_comb(lbtm, @misc_vars.zero_const()), lcn, rarg)
             } else {
-              let th0 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num()), (ntm, @misc_vars.n_var_num())]), @lib.hashtbl_find(gen_mul_table(), (lcn + rcn)))
+              let th0 = @kernel.inst_rule(@list.List([(mtm, @misc_vars.m_var_num()), (ntm, @misc_vars.n_var_num())]), (match gen_mul_table().get((lcn + rcn)) { Some(v) => v
+ None => raise @lib.NotFound }))
               let (b_low, expr) = @kernel.dest_comb(@kernel.rand(@kernel.concl(th0)))
               let (ltm_2, _) = @kernel.dest_comb(expr)
               let (b_high, mul0) = @kernel.dest_comb(@kernel.rand(ltm_2))
@@ -4148,22 +4175,22 @@ pub fn next_odd_th(x494 : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// even_thm_table
 fn step_150() -> Unit {
-  even_thm_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  even_thm_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let even_thm_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("even_thm_table")
+let even_thm_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("even_thm_table")
 
 ///|
 /// `even_thm_table` (not in the signature of its module)
-pub fn even_thm_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn even_thm_table() -> Map[String, @kernel.Thm] {
   even_thm_table_c.get()
 }
 
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1491
 fn step_151() -> Unit raise {
-  @lib.hashtbl_add(even_thm_table(), @lib.array_get(names_array(), 0), even_b0())
+  even_thm_table().set(@lib.array_get(names_array(), 0), even_b0())
 }
 
 ///|
@@ -4178,8 +4205,9 @@ fn step_152() -> Unit raise {
       break
     }
     let i = i497.val
-    let th0 = next_even_th(@lib.hashtbl_find(even_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))))
-    @lib.hashtbl_add(even_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
+    let th0 = next_even_th((match even_thm_table().get(@lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))) { Some(v) => v
+ None => raise @lib.NotFound }))
+    even_thm_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
     i497.val = (i497.val + 1L)
     ()
   }
@@ -4189,22 +4217,22 @@ fn step_152() -> Unit raise {
 ///|
 /// odd_thm_table
 fn step_153() -> Unit {
-  odd_thm_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(maximum())))
+  odd_thm_table_c.set(Map([], capacity=(if (@lib.int64_to_int(maximum())) > 0 { @lib.int64_to_int(maximum()) } else { 0 })))
 }
 
 ///|
-let odd_thm_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("odd_thm_table")
+let odd_thm_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("odd_thm_table")
 
 ///|
 /// `odd_thm_table` (not in the signature of its module)
-pub fn odd_thm_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn odd_thm_table() -> Map[String, @kernel.Thm] {
   odd_thm_table_c.get()
 }
 
 ///|
 /// Formal_ineqs/arith/arith_num.hl:1499
 fn step_154() -> Unit raise {
-  @lib.hashtbl_add(odd_thm_table(), @lib.array_get(names_array(), 0), odd_b0())
+  odd_thm_table().set(@lib.array_get(names_array(), 0), odd_b0())
 }
 
 ///|
@@ -4219,8 +4247,9 @@ fn step_155() -> Unit raise {
       break
     }
     let i = i499.val
-    let th0 = next_odd_th(@lib.hashtbl_find(odd_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))))
-    @lib.hashtbl_add(odd_thm_table(), @lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
+    let th0 = next_odd_th((match odd_thm_table().get(@lib.array_get(names_array(), @lib.int64_to_int((i - 1L)))) { Some(v) => v
+ None => raise @lib.NotFound }))
+    odd_thm_table().set(@lib.array_get(names_array(), @lib.int64_to_int(i)), th0)
     i499.val = (i499.val + 1L)
     ()
   }
@@ -4241,9 +4270,10 @@ pub fn raw_even_hash_conv(x501 : @kernel.Term) -> @kernel.Thm raise {
       even_zero()
     } else {
       let (b_tm, n_tm) = @kernel.dest_comb(rtm)
-      let th0 = @lib.hashtbl_find(even_thm_table(), (fn(x503 : (String, @kernel.HolType)) -> String {
+      let th0 = (match even_thm_table().get((fn(x503 : (String, @kernel.HolType)) -> String {
         x503.0
-      })(@kernel.dest_const(b_tm)))
+      })(@kernel.dest_const(b_tm))) { Some(v) => v
+ None => raise @lib.NotFound })
       @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), th0)
     }
   }
@@ -4263,9 +4293,10 @@ pub fn raw_odd_hash_conv(x504 : @kernel.Term) -> @kernel.Thm raise {
       odd_zero()
     } else {
       let (b_tm, n_tm) = @kernel.dest_comb(rtm)
-      let th0 = @lib.hashtbl_find(odd_thm_table(), (fn(x506 : (String, @kernel.HolType)) -> String {
+      let th0 = (match odd_thm_table().get((fn(x506 : (String, @kernel.HolType)) -> String {
         x506.0
-      })(@kernel.dest_const(b_tm)))
+      })(@kernel.dest_const(b_tm))) { Some(v) => v
+ None => raise @lib.NotFound })
       @kernel.inst_rule(@list.List([(n_tm, @misc_vars.n_var_num())]), th0)
     }
   }

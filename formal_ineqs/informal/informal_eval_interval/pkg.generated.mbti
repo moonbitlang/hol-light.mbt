@@ -3,7 +3,6 @@ package "bobzhang/hol_light/formal_ineqs/informal/informal_eval_interval"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/bigint",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
@@ -12,7 +11,7 @@ import {
 // Values
 pub fn add_constant_interval(@kernel.Thm) -> Unit raise
 
-pub fn binary_interval_operations() -> @lib.OHashtbl[String, (Int64) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise) raise]
+pub fn binary_interval_operations() -> Map[String, (Int64) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise) raise]
 
 pub fn build_interval_fun(@kernel.Term) -> IntervalFun raise
 
@@ -26,7 +25,7 @@ pub fn eval_interval_fun_list(Int64, (@list.List[IntervalFun], @list.List[Interv
 
 pub fn find_and_replace_all(@list.List[IntervalFun], @list.List[IntervalFun]) -> (@list.List[IntervalFun], @list.List[IntervalFun]) raise
 
-pub fn interval_constants() -> @lib.OHashtbl[String, (Int64) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise]
+pub fn interval_constants() -> Map[String, (Int64) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise]
 
 pub fn interval_to_float_interval(Int64, @kernel.Thm) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
 
@@ -40,7 +39,7 @@ pub fn mk_float_interval_decimal(Int64, @kernel.Term) -> ((Bool, @bigint.BigInt,
 
 pub fn replace_subexpr(IntervalFun, Int64, @list.List[IntervalFun]) -> (Int64, @list.List[IntervalFun]) raise
 
-pub fn unary_interval_operations() -> @lib.OHashtbl[String, (Int64) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise]
+pub fn unary_interval_operations() -> Map[String, (Int64) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise]
 
 // Errors
 

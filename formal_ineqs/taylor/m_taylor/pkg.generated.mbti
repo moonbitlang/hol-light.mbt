@@ -3,12 +3,11 @@ package "bobzhang/hol_light/formal_ineqs/taylor/m_taylor"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/list",
 }
 
 // Values
-pub fn[TA : Compare + Hash, TB] add_to_hash(@lib.OHashtbl[TA, TB], Int64, TA, TB) -> Unit
+pub fn[TA : Compare + Hash, TB] add_to_hash(Map[TA, TB], Int64, TA, TB) -> Unit
 
 pub fn all2_all_zip() -> @kernel.Thm
 

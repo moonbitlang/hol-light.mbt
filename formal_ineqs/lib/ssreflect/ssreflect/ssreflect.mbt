@@ -1787,46 +1787,46 @@ pub fn option_cases() -> @kernel.Thm {
 ///|
 /// cases_table
 fn step_16() -> Unit {
-  cases_table_c.set(@lib.hashtbl_create(10))
+  cases_table_c.set(Map([], capacity=10))
 }
 
 ///|
-let cases_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("cases_table")
+let cases_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("cases_table")
 
 ///|
 /// `Ssreflect.cases_table`
-pub fn cases_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn cases_table() -> Map[String, @kernel.Thm] {
   cases_table_c.get()
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:893
 fn step_17() -> Unit {
-  @lib.hashtbl_add(cases_table(), "bool", bool_cases())
+  cases_table().set("bool", bool_cases())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:894
 fn step_18() -> Unit {
-  @lib.hashtbl_add(cases_table(), "list", list_cases())
+  cases_table().set("list", list_cases())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:895
 fn step_19() -> Unit {
-  @lib.hashtbl_add(cases_table(), "prod", pair_cases())
+  cases_table().set("prod", pair_cases())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:896
 fn step_20() -> Unit {
-  @lib.hashtbl_add(cases_table(), "num", num_cases())
+  cases_table().set("num", num_cases())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:897
 fn step_21() -> Unit {
-  @lib.hashtbl_add(cases_table(), "option", option_cases())
+  cases_table().set("option", option_cases())
 }
 
 ///|
@@ -1907,46 +1907,46 @@ pub fn option_elim() -> @kernel.Thm {
 ///|
 /// elim_table
 fn step_27() -> Unit {
-  elim_table_c.set(@lib.hashtbl_create(10))
+  elim_table_c.set(Map([], capacity=10))
 }
 
 ///|
-let elim_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("elim_table")
+let elim_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("elim_table")
 
 ///|
 /// `Ssreflect.elim_table`
-pub fn elim_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn elim_table() -> Map[String, @kernel.Thm] {
   elim_table_c.get()
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:908
 fn step_28() -> Unit {
-  @lib.hashtbl_add(elim_table(), "bool", bool_elim())
+  elim_table().set("bool", bool_elim())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:909
 fn step_29() -> Unit {
-  @lib.hashtbl_add(elim_table(), "list", list_elim())
+  elim_table().set("list", list_elim())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:910
 fn step_30() -> Unit {
-  @lib.hashtbl_add(elim_table(), "prod", pair_elim())
+  elim_table().set("prod", pair_elim())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:911
 fn step_31() -> Unit {
-  @lib.hashtbl_add(elim_table(), "num", num_elim())
+  elim_table().set("num", num_elim())
 }
 
 ///|
 /// Formal_ineqs/lib/ssreflect/ssreflect.hl:912
 fn step_32() -> Unit {
-  @lib.hashtbl_add(elim_table(), "option", option_elim())
+  elim_table().set("option", option_elim())
 }
 
 ///|
@@ -1964,7 +1964,8 @@ pub fn case(x410 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactic
       })((fn(x413 : @kernel.Term) -> @kernel.HolType {
         @kernel.type_of(x413)
       })(var_))
-      let case_th = @lib.hashtbl_find(cases_table(), ty_name)
+      let case_th = (match cases_table().get(ty_name) { Some(v) => v
+ None => raise @lib.NotFound })
       let t414 = @tactics.repeat_tac(@tactics.conj_tac)
       @tactics.then_tac(@tactics.match_mp_tac(case_th), t414)(g)
     } else {
@@ -2024,7 +2025,8 @@ pub fn elim(x429 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> @tactic
     })((fn(x432 : @kernel.Term) -> @kernel.HolType {
       @kernel.type_of(x432)
     })(var_))
-    let induct_th = @lib.hashtbl_find(elim_table(), ty_name)
+    let induct_th = (match elim_table().get(ty_name) { Some(v) => v
+ None => raise @lib.NotFound })
     let t433 = @tactics.repeat_tac(@tactics.conj_tac)
     @tactics.then_tac(@tactics.match_mp_tac(induct_th), t433)(g)
   } else {

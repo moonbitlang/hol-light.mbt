@@ -102,11 +102,11 @@ fn step_3() -> Unit raise {
   }
   let size = 100L
   let range = @lib.range(0L, size)
-  let suc_tbl = @lib.hashtbl_create(@lib.int64_to_int(size))
+  let suc_tbl = Map([], capacity=(if (@lib.int64_to_int(size)) > 0 { @lib.int64_to_int(size) } else { 0 }))
   ignore(@lib.map2(fn(x14 : Int64, x15 : @kernel.Thm) -> Unit raise {
     let s16 = (fn(x12 : Int64) -> ((@kernel.Thm) -> Unit raise) {
       fn(x13 : @kernel.Thm) -> Unit {
-        @lib.hashtbl_add(suc_tbl, x12, x13)
+        suc_tbl.set(x12, x13)
       }
     })(x14)
     s16(x15)
@@ -114,7 +114,8 @@ fn step_3() -> Unit raise {
   let mk_suc_1 = fn(x17 : Int64) -> @kernel.Thm raise {
     let n_1 = x17
     try {
-      @lib.hashtbl_find(suc_tbl, n_1)
+      (match suc_tbl.get(n_1) { Some(v) => v
+ None => raise @lib.NotFound })
     } catch {
       _ => f(n_1)
     }
@@ -176,11 +177,11 @@ fn step_5() -> Unit raise {
     let y_1 = x23
     (x_1, y_1)
   }, range1, range2))
-  let suc_tbl = @lib.hashtbl_create(@lib.int64_to_int((size1 * size2)))
+  let suc_tbl = Map([], capacity=(if (@lib.int64_to_int((size1 * size2))) > 0 { @lib.int64_to_int((size1 * size2)) } else { 0 }))
   ignore(@lib.map2(fn(x26 : (Int64, Int64), x27 : @kernel.Thm) -> Unit raise {
     let s28 = (fn(x24 : (Int64, Int64)) -> ((@kernel.Thm) -> Unit raise) {
       fn(x25 : @kernel.Thm) -> Unit {
-        @lib.hashtbl_add(suc_tbl, x24, x25)
+        suc_tbl.set(x24, x25)
       }
     })(x26)
     s28(x27)
@@ -188,7 +189,8 @@ fn step_5() -> Unit raise {
   let mk_lt = fn(x29 : (Int64, Int64)) -> @kernel.Thm raise {
     let (n1_1, n2_1) = x29
     try {
-      @lib.hashtbl_find(suc_tbl, (n1_1, n2_1))
+      (match suc_tbl.get((n1_1, n2_1)) { Some(v) => v
+ None => raise @lib.NotFound })
     } catch {
       _ => f((n1_1, n2_1))
     }

@@ -583,14 +583,15 @@ pub fn m_verify_list(x153 : Int64, x154 : Int64, x155 : Int64, x156 : @list.List
   let certificate_list = x157
   let xx = x158
   let zz = x159
-  let domain_hash = @lib.hashtbl_create(@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)))
+  let domain_hash = Map([], capacity=(if (@lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L))) > 0 { @lib.int64_to_int((Int::to_int64(@lib.length(certificate_list)) * 10L)) } else { 0 }))
   let (mem, find, add) = (fn(x160 : String) -> Bool {
-    @lib.hashtbl_mem(domain_hash, x160)
+    domain_hash.contains(x160)
   }, fn(x161 : String) -> @informal_taylor.MCellDomain raise {
-    @lib.hashtbl_find(domain_hash, x161)
+    (match domain_hash.get(x161) { Some(v) => v
+ None => raise @lib.NotFound })
   }, fn(x162 : String) -> ((@informal_taylor.MCellDomain) -> Unit raise) {
     fn(x163 : @informal_taylor.MCellDomain) -> Unit {
-      @lib.hashtbl_add(domain_hash, x162, x163)
+      domain_hash.set(x162, x163)
     }
   })
   let get_m_cell_domain : (Int64) -> ((@informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise) raise = fn(x164 : Int64) -> ((@informal_taylor.MCellDomain) -> ((@list.List[(String, Int64)]) -> @informal_taylor.MCellDomain raise) raise) {

@@ -48,18 +48,18 @@ pub fn standardize_enable(x : Bool) -> Unit raise {
 ///|
 /// standardize, standardize_tm, standardize_list, standardize_reset, standardize_enable
 fn step_1() -> Unit {
-  let cache = @lib.hashtbl_create(100)
+  let cache = Map([], capacity=100)
   let enabled = Ref::{ val: true }
-  let find : (@kernel.Term) -> @kernel.Term raise = fn(x1 : @kernel.Term) -> @kernel.Term raise {
+  let find : (@kernel.Term) -> @kernel.Term = fn(x1 : @kernel.Term) -> @kernel.Term {
     let t = x1
     try {
-      @lib.hashtbl_find(cache, t)
+      (match cache.get(t) { Some(v) => v
+ None => raise @lib.NotFound })
     } catch {
       @lib.NotFound => {
-        @lib.hashtbl_add(cache, t, t)
+        cache.set(t, t)
         t
       }
-      e => raise e
     }
   }
   fn replace(x2 : @kernel.Term) -> @kernel.Term raise {
@@ -83,15 +83,15 @@ fn step_1() -> Unit {
   }
   let get : (Unit) -> @list.List[@kernel.Term] raise = fn(x6 : Unit) -> @list.List[@kernel.Term] {
     let _ = x6
-    @lib.hashtbl_fold(fn(_ : @kernel.Term, x8 : @kernel.Term, x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
+    { let mut acc = @list.List([]); cache.each((k, v) => acc = (fn(_ : @kernel.Term, x8 : @kernel.Term, x9 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
       let t_2 = x8
       let ts = x9
       ts.prepend(t_2)
-    }, cache, @list.List([]))
+    })(k, v, acc)); acc }
   }
   let reset : (Unit) -> Unit raise = fn(x10 : Unit) -> Unit {
     let _ = x10
-    @lib.hashtbl_clear(cache)
+    cache.clear()
   }
   let enable : (Bool) -> Unit raise = fn(x11 : Bool) -> Unit {
     let flag = x11

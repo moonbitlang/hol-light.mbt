@@ -3,7 +3,6 @@ package "bobzhang/hol_light/compute"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
@@ -68,7 +67,7 @@ pub(all) struct ClosRec[TA] {
 }
 
 pub(all) enum Compset {
-  Rws(@lib.OHashtbl[String, @ref.Ref[(Db, Int64?)]])
+  Rws(Map[String, @ref.Ref[(Db, Int64?)]])
 }
 
 pub(all) struct CstRec[TA] {

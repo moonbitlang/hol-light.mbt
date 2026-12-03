@@ -3,7 +3,6 @@ package "bobzhang/hol_light/formal_ineqs/arith/arith_float"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "bobzhang/hol_light/pp",
   "moonbitlang/core/bigint",
@@ -18,7 +17,7 @@ pub fn add_hi_c() -> @ref.Ref[Int64]
 
 pub fn add_lo_c() -> @ref.Ref[Int64]
 
-pub fn add_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn add_table() -> Map[String, @kernel.Thm]
 
 pub fn approx_interval_p() -> @kernel.Thm
 
@@ -60,7 +59,7 @@ pub fn div_lemma() -> @kernel.Thm
 
 pub fn div_lo_c() -> @ref.Ref[Int64]
 
-pub fn div_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn div_table() -> Map[String, @kernel.Thm]
 
 pub fn even_const() -> @kernel.Term
 
@@ -506,7 +505,7 @@ pub fn hi_num_conv(Int64, @kernel.Term) -> @kernel.Thm raise
 
 pub fn hi_thm_array() -> FixedArray[@kernel.Thm]
 
-pub fn hi_thm_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm]
+pub fn hi_thm_table() -> Map[@kernel.Term, @kernel.Thm]
 
 pub fn init_logs(Unit) -> Unit raise
 
@@ -522,7 +521,7 @@ pub fn le_c() -> @ref.Ref[Int64]
 
 pub fn le_refl_p() -> @kernel.Thm
 
-pub fn le_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn le_table() -> Map[String, @kernel.Thm]
 
 pub fn le_trans_p() -> @kernel.Thm
 
@@ -530,11 +529,11 @@ pub fn lo_num_conv(Int64, @kernel.Term) -> @kernel.Thm raise
 
 pub fn lo_thm2_array() -> FixedArray[@kernel.Thm]
 
-pub fn lo_thm2_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm]
+pub fn lo_thm2_table() -> Map[@kernel.Term, @kernel.Thm]
 
 pub fn lo_thm_array() -> FixedArray[@kernel.Thm]
 
-pub fn lo_thm_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm]
+pub fn lo_thm_table() -> Map[@kernel.Term, @kernel.Thm]
 
 pub fn load() -> Unit
 
@@ -566,7 +565,7 @@ pub fn make_lo_thm2(Int64) -> @kernel.Thm raise
 
 pub fn max_c() -> @ref.Ref[Int64]
 
-pub fn max_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn max_table() -> Map[String, @kernel.Thm]
 
 pub fn min_c() -> @ref.Ref[Int64]
 
@@ -588,9 +587,9 @@ pub fn mul_hi_c() -> @ref.Ref[Int64]
 
 pub fn mul_lo_c() -> @ref.Ref[Int64]
 
-pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn mul_table() -> Map[String, @kernel.Thm]
 
-pub fn[TA : Compare + Hash, TB] my_add(@lib.OHashtbl[TA, TB], TA, TB) -> Unit
+pub fn[TA : Compare + Hash, TB] my_add(Map[TA, TB], TA, TB) -> Unit
 
 pub fn n1_var_real() -> @kernel.Term
 
@@ -700,13 +699,13 @@ pub fn sqrt_hi_c() -> @ref.Ref[Int64]
 
 pub fn sqrt_lo_c() -> @ref.Ref[Int64]
 
-pub fn sqrt_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn sqrt_table() -> Map[String, @kernel.Thm]
 
 pub fn sub_hi_c() -> @ref.Ref[Int64]
 
 pub fn sub_lo_c() -> @ref.Ref[Int64]
 
-pub fn sub_table() -> @lib.OHashtbl[String, @kernel.Thm]
+pub fn sub_table() -> Map[String, @kernel.Thm]
 
 pub fn sym_num_exp_0_p() -> @kernel.Thm
 

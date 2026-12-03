@@ -606,15 +606,15 @@ pub fn lo_thm_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// lo_thm_table
 fn step_25() -> Unit {
-  lo_thm_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(@arith_num.arith_base())))
+  lo_thm_table_c.set(Map([], capacity=(if (@lib.int64_to_int(@arith_num.arith_base())) > 0 { @lib.int64_to_int(@arith_num.arith_base()) } else { 0 })))
 }
 
 ///|
-let lo_thm_table_c : @lib.Cell[@lib.OHashtbl[@kernel.Term, @kernel.Thm]] = @lib.Cell::new("lo_thm_table")
+let lo_thm_table_c : @lib.Cell[Map[@kernel.Term, @kernel.Thm]] = @lib.Cell::new("lo_thm_table")
 
 ///|
 /// `lo_thm_table` (not in the signature of its module)
-pub fn lo_thm_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm] {
+pub fn lo_thm_table() -> Map[@kernel.Term, @kernel.Thm] {
   lo_thm_table_c.get()
 }
 
@@ -631,7 +631,7 @@ fn step_26() -> Unit raise {
     }
     let i = i86.val
     let t88 = @lib.array_get(lo_thm_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(lo_thm_table(), @lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t88)
+    lo_thm_table().set(@lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t88)
     i86.val = (i86.val + 1L)
     ()
   }
@@ -671,15 +671,15 @@ pub fn lo_thm2_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// lo_thm2_table
 fn step_28() -> Unit {
-  lo_thm2_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(@arith_num.arith_base())))
+  lo_thm2_table_c.set(Map([], capacity=(if (@lib.int64_to_int(@arith_num.arith_base())) > 0 { @lib.int64_to_int(@arith_num.arith_base()) } else { 0 })))
 }
 
 ///|
-let lo_thm2_table_c : @lib.Cell[@lib.OHashtbl[@kernel.Term, @kernel.Thm]] = @lib.Cell::new("lo_thm2_table")
+let lo_thm2_table_c : @lib.Cell[Map[@kernel.Term, @kernel.Thm]] = @lib.Cell::new("lo_thm2_table")
 
 ///|
 /// `lo_thm2_table` (not in the signature of its module)
-pub fn lo_thm2_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm] {
+pub fn lo_thm2_table() -> Map[@kernel.Term, @kernel.Thm] {
   lo_thm2_table_c.get()
 }
 
@@ -696,7 +696,7 @@ fn step_29() -> Unit raise {
     }
     let i = i96.val
     let t98 = @lib.array_get(lo_thm2_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(lo_thm2_table(), @lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t98)
+    lo_thm2_table().set(@lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t98)
     i96.val = (i96.val + 1L)
     ()
   }
@@ -736,15 +736,15 @@ pub fn hi_thm_array() -> FixedArray[@kernel.Thm] {
 ///|
 /// hi_thm_table
 fn step_31() -> Unit {
-  hi_thm_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(@arith_num.arith_base())))
+  hi_thm_table_c.set(Map([], capacity=(if (@lib.int64_to_int(@arith_num.arith_base())) > 0 { @lib.int64_to_int(@arith_num.arith_base()) } else { 0 })))
 }
 
 ///|
-let hi_thm_table_c : @lib.Cell[@lib.OHashtbl[@kernel.Term, @kernel.Thm]] = @lib.Cell::new("hi_thm_table")
+let hi_thm_table_c : @lib.Cell[Map[@kernel.Term, @kernel.Thm]] = @lib.Cell::new("hi_thm_table")
 
 ///|
 /// `hi_thm_table` (not in the signature of its module)
-pub fn hi_thm_table() -> @lib.OHashtbl[@kernel.Term, @kernel.Thm] {
+pub fn hi_thm_table() -> Map[@kernel.Term, @kernel.Thm] {
   hi_thm_table_c.get()
 }
 
@@ -761,7 +761,7 @@ fn step_32() -> Unit raise {
     }
     let i = i106.val
     let t108 = @lib.array_get(hi_thm_array(), @lib.int64_to_int(i))
-    @lib.hashtbl_add(hi_thm_table(), @lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t108)
+    hi_thm_table().set(@lib.array_get(@arith_num.const_array(), @lib.int64_to_int(i)), t108)
     i106.val = (i106.val + 1L)
     ()
   }
@@ -814,11 +814,13 @@ pub fn lo_num_conv(x111 : Int64, x112 : @kernel.Term) -> @kernel.Thm raise {
       let n_1 = x113
       let tm_1 = x114
       let (btm, rtm) = @kernel.dest_comb(tm_1)
-      let th0 = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), @lib.hashtbl_find(lo_thm_table(), btm))
+      let th0 = @kernel.inst_rule(@list.List([(rtm, @misc_vars.n_var_num())]), (match lo_thm_table().get(btm) { Some(v) => v
+ None => raise @lib.NotFound }))
       if (n_1 > 1L) {
         let rth = lo_bound((n_1 - 1L), rtm)
         let xtm = @kernel.rand(@kernel.rator(@kernel.concl(rth)))
-        let th1_p = @kernel.inst_rule(@list.List([(xtm, @misc_vars.n_var_num()), (rtm, @misc_vars.m_var_num())]), @lib.hashtbl_find(lo_thm2_table(), btm))
+        let th1_p = @kernel.inst_rule(@list.List([(xtm, @misc_vars.n_var_num()), (rtm, @misc_vars.m_var_num())]), (match lo_thm2_table().get(btm) { Some(v) => v
+ None => raise @lib.NotFound }))
         let th1 = @misc_functions.my_prove_hyp(rth, th1_p)
         th1
       } else {
@@ -926,7 +928,8 @@ pub fn hi_num_conv(x116 : Int64, x117 : @kernel.Term) -> @kernel.Thm raise {
           let (btm_1, rtm_1) = @kernel.dest_comb(tm_2)
           let r_th = hi_bound((n_2 - 1L), rtm_1)
           let xtm = @kernel.rand(@kernel.concl(r_th))
-          let th0 = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num()), (xtm, @misc_vars.m_var_num())]), @lib.hashtbl_find(hi_thm_table(), btm_1))
+          let th0 = @kernel.inst_rule(@list.List([(rtm_1, @misc_vars.n_var_num()), (xtm, @misc_vars.m_var_num())]), (match hi_thm_table().get(btm_1) { Some(v) => v
+ None => raise @lib.NotFound }))
           @misc_functions.my_prove_hyp(r_th, th0)
         } else {
           let th0_1 = @kernel.inst_rule(@list.List([(tm_2, @misc_vars.n_var_num())]), n_lt_suc_v1())
@@ -988,7 +991,8 @@ pub fn hi_lt_num_conv(x123 : Int64, x124 : @kernel.Term) -> @kernel.Thm raise {
           let (btm_1, rtm_3) = @kernel.dest_comb(tm_2)
           let r_th = hi_bound((n_2 - 1L), rtm_3)
           let xtm = @kernel.rand(@kernel.concl(r_th))
-          let th0_2 = @kernel.inst_rule(@list.List([(rtm_3, @misc_vars.n_var_num()), (xtm, @misc_vars.m_var_num())]), @lib.hashtbl_find(hi_thm_table(), btm_1))
+          let th0_2 = @kernel.inst_rule(@list.List([(rtm_3, @misc_vars.n_var_num()), (xtm, @misc_vars.m_var_num())]), (match hi_thm_table().get(btm_1) { Some(v) => v
+ None => raise @lib.NotFound }))
           @misc_functions.my_prove_hyp(r_th, th0_2)
         } else {
           let th0_3 = @kernel.inst_rule(@list.List([(tm_2, @misc_vars.n_var_num())]), n_lt_suc_v1())
@@ -5586,121 +5590,121 @@ pub fn cache_size() -> Int64 {
 
 ///|
 /// `my_add`
-pub fn[TA : Compare + Hash, TB] my_add(x1130 : @lib.OHashtbl[TA, TB], x1131 : TA, x1132 : TB) -> Unit {
+pub fn[TA : Compare + Hash, TB] my_add(x1130 : Map[TA, TB], x1131 : TA, x1132 : TB) -> Unit {
   let h = x1130
   let key = x1131
   let v = x1132
   let t1133 = @arith_options.max_cache_size().val
-  if (Int::to_int64(@lib.hashtbl_length(h)) >= t1133) {
-    @lib.hashtbl_clear(h)
+  if (Int::to_int64(h.length()) >= t1133) {
+    h.clear()
   } else {
     ()
   }
-  @lib.hashtbl_add(h, key, v)
+  h.set(key, v)
 }
 
 ///|
 /// mul_table
 fn step_186() -> Unit {
-  mul_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  mul_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let mul_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("mul_table")
+let mul_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("mul_table")
 
 ///|
 /// `mul_table` (not in the signature of its module)
-pub fn mul_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn mul_table() -> Map[String, @kernel.Thm] {
   mul_table_c.get()
 }
 
 ///|
 /// div_table
 fn step_187() -> Unit {
-  div_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  div_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let div_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("div_table")
+let div_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("div_table")
 
 ///|
 /// `div_table` (not in the signature of its module)
-pub fn div_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn div_table() -> Map[String, @kernel.Thm] {
   div_table_c.get()
 }
 
 ///|
 /// add_table
 fn step_188() -> Unit {
-  add_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  add_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let add_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("add_table")
+let add_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("add_table")
 
 ///|
 /// `add_table` (not in the signature of its module)
-pub fn add_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn add_table() -> Map[String, @kernel.Thm] {
   add_table_c.get()
 }
 
 ///|
 /// sub_table
 fn step_189() -> Unit {
-  sub_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  sub_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let sub_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("sub_table")
+let sub_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("sub_table")
 
 ///|
 /// `sub_table` (not in the signature of its module)
-pub fn sub_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn sub_table() -> Map[String, @kernel.Thm] {
   sub_table_c.get()
 }
 
 ///|
 /// sqrt_table
 fn step_190() -> Unit {
-  sqrt_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  sqrt_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let sqrt_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("sqrt_table")
+let sqrt_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("sqrt_table")
 
 ///|
 /// `sqrt_table` (not in the signature of its module)
-pub fn sqrt_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn sqrt_table() -> Map[String, @kernel.Thm] {
   sqrt_table_c.get()
 }
 
 ///|
 /// le_table
 fn step_191() -> Unit {
-  le_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  le_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let le_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("le_table")
+let le_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("le_table")
 
 ///|
 /// `le_table` (not in the signature of its module)
-pub fn le_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn le_table() -> Map[String, @kernel.Thm] {
   le_table_c.get()
 }
 
 ///|
 /// max_table
 fn step_192() -> Unit {
-  max_table_c.set(@lib.hashtbl_create(@lib.int64_to_int(cache_size())))
+  max_table_c.set(Map([], capacity=(if (@lib.int64_to_int(cache_size())) > 0 { @lib.int64_to_int(cache_size()) } else { 0 })))
 }
 
 ///|
-let max_table_c : @lib.Cell[@lib.OHashtbl[String, @kernel.Thm]] = @lib.Cell::new("max_table")
+let max_table_c : @lib.Cell[Map[String, @kernel.Thm]] = @lib.Cell::new("max_table")
 
 ///|
 /// `max_table` (not in the signature of its module)
-pub fn max_table() -> @lib.OHashtbl[String, @kernel.Thm] {
+pub fn max_table() -> Map[String, @kernel.Thm] {
   max_table_c.get()
 }
 
@@ -5708,13 +5712,13 @@ pub fn max_table() -> @lib.OHashtbl[String, @kernel.Thm] {
 /// `reset_cache`
 pub fn reset_cache(x1134 : Unit) -> Unit {
   let _ = x1134
-  @lib.hashtbl_clear(mul_table())
-  @lib.hashtbl_clear(div_table())
-  @lib.hashtbl_clear(add_table())
-  @lib.hashtbl_clear(sub_table())
-  @lib.hashtbl_clear(sqrt_table())
-  @lib.hashtbl_clear(le_table())
-  @lib.hashtbl_clear(max_table())
+  mul_table().clear()
+  div_table().clear()
+  add_table().clear()
+  sub_table().clear()
+  sqrt_table().clear()
+  le_table().clear()
+  max_table().clear()
 }
 
 ///|
@@ -5810,23 +5814,23 @@ pub fn print_stat(x1136 : Unit) -> Unit {
   let cmp_str2 = (((("le0 = " + Int64::to_string(le0_c().val)) + "\nge0 = ") + Int64::to_string(t1139)) + "\n")
   let t1140 = min_max_c().val
   let cmp_str3 = (((("min = " + Int64::to_string(min_c().val)) + "\nmin_max = ") + Int64::to_string(t1140)) + "\n")
-  let t1141 = Int::to_int64(@lib.hashtbl_length(le_table()))
+  let t1141 = Int::to_int64(le_table().length())
   let le_str = (((("le = " + Int64::to_string(le_c().val)) + " (le_hash = ") + Int64::to_string(t1141)) + ")\n")
-  let t1142 = Int::to_int64(@lib.hashtbl_length(max_table()))
+  let t1142 = Int::to_int64(max_table().length())
   let max_str = (((("max = " + Int64::to_string(max_c().val)) + " (max_hash = ") + Int64::to_string(t1142)) + ")\n")
-  let t1143 = Int::to_int64(@lib.hashtbl_length(mul_table()))
+  let t1143 = Int::to_int64(mul_table().length())
   let t1144 = mul_hi_c().val
   let mul_str = (((((("mul_lo = " + Int64::to_string(mul_lo_c().val)) + ", mul_hi = ") + Int64::to_string(t1144)) + " (mul_hash = ") + Int64::to_string(t1143)) + ")\n")
-  let t1145 = Int::to_int64(@lib.hashtbl_length(div_table()))
+  let t1145 = Int::to_int64(div_table().length())
   let t1146 = div_hi_c().val
   let div_str = (((((("div_lo = " + Int64::to_string(div_lo_c().val)) + ", div_hi = ") + Int64::to_string(t1146)) + " (div_hash = ") + Int64::to_string(t1145)) + ")\n")
-  let t1147 = Int::to_int64(@lib.hashtbl_length(add_table()))
+  let t1147 = Int::to_int64(add_table().length())
   let t1148 = add_hi_c().val
   let add_str = (((((("add_lo = " + Int64::to_string(add_lo_c().val)) + ", add_hi = ") + Int64::to_string(t1148)) + " (add_hash = ") + Int64::to_string(t1147)) + ")\n")
-  let t1149 = Int::to_int64(@lib.hashtbl_length(sub_table()))
+  let t1149 = Int::to_int64(sub_table().length())
   let t1150 = sub_hi_c().val
   let sub_str = (((((("sub_lo = " + Int64::to_string(sub_lo_c().val)) + ", sub_hi = ") + Int64::to_string(t1150)) + " (sub_hash = ") + Int64::to_string(t1149)) + ")\n")
-  let t1151 = Int::to_int64(@lib.hashtbl_length(sqrt_table()))
+  let t1151 = Int::to_int64(sqrt_table().length())
   let t1152 = sqrt_hi_c().val
   let sqrt_str = (((((("sqrt_lo = " + Int64::to_string(sqrt_lo_c().val)) + ", sqrt_hi = ") + Int64::to_string(t1152)) + " (sqrt_hash = ") + Int64::to_string(t1151)) + ")\n")
   @pp.std_formatter.print_string((cmp_str1 + (cmp_str2 + (cmp_str3 + (le_str + (max_str + (mul_str + (div_str + (add_str + (sub_str + sqrt_str))))))))))
@@ -6078,14 +6082,14 @@ fn step_200() -> Unit {
         }
         let hash = float_op_hash(0L, tm1, tm2)
         try {
-          @lib.hashtbl_find(le_table(), hash)
+          (match le_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
         } catch {
           @lib.NotFound => {
             let result = float_le(tm1, tm2)
             let _ = my_add(le_table(), hash, result)
             result
           }
-          e => raise e
         }
       }
     }
@@ -6121,14 +6125,14 @@ fn step_201() -> Unit {
         }
         let hash = float_op_hash(0L, tm1, tm2)
         try {
-          @lib.hashtbl_find(max_table(), hash)
+          (match max_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
         } catch {
           @lib.NotFound => {
             let result = float_max(tm1, tm2)
             let _ = my_add(max_table(), hash, result)
             result
           }
-          e => raise e
         }
       }
     }
@@ -6185,7 +6189,8 @@ fn step_203() -> Unit {
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(mul_table(), hash)
+            (match mul_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_mul_lo(pp, tm1, tm2)
@@ -6197,7 +6202,6 @@ fn step_203() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6252,7 +6256,8 @@ fn step_204() -> Unit {
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(mul_table(), hash)
+            (match mul_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_mul_hi(pp, tm1, tm2)
@@ -6264,7 +6269,6 @@ fn step_204() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6319,7 +6323,8 @@ fn step_205() -> Unit {
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(div_table(), hash)
+            (match div_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_div_lo(pp, tm1, tm2)
@@ -6331,7 +6336,6 @@ fn step_205() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6386,7 +6390,8 @@ fn step_206() -> Unit {
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(div_table(), hash)
+            (match div_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_div_hi(pp, tm1, tm2)
@@ -6398,7 +6403,6 @@ fn step_206() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6453,7 +6457,8 @@ fn step_207() -> Unit {
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(add_table(), hash)
+            (match add_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_add_lo(pp, tm1, tm2)
@@ -6465,7 +6470,6 @@ fn step_207() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6520,7 +6524,8 @@ fn step_208() -> Unit {
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(add_table(), hash)
+            (match add_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_add_hi(pp, tm1, tm2)
@@ -6532,7 +6537,6 @@ fn step_208() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6587,7 +6591,8 @@ fn step_209() -> Unit {
           }
           let hash = ("lo" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(sub_table(), hash)
+            (match sub_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_sub_lo(pp, tm1, tm2)
@@ -6599,7 +6604,6 @@ fn step_209() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6654,7 +6658,8 @@ fn step_210() -> Unit {
           }
           let hash = ("hi" + float_op_hash(pp, tm1, tm2))
           try {
-            @lib.hashtbl_find(sub_table(), hash)
+            (match sub_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
           } catch {
             @lib.NotFound => {
               let result = float_sub_hi(pp, tm1, tm2)
@@ -6666,7 +6671,6 @@ fn step_210() -> Unit {
               }
               result
             }
-            e => raise e
           }
         }
       }
@@ -6719,14 +6723,14 @@ fn step_211() -> Unit {
         }
         let hash = ("lo" + float_op_hash1(pp, tm))
         try {
-          @lib.hashtbl_find(sqrt_table(), hash)
+          (match sqrt_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
         } catch {
           @lib.NotFound => {
             let result = float_sqrt_lo(pp, tm)
             let _ = my_add(sqrt_table(), hash, result)
             result
           }
-          e => raise e
         }
       }
     }
@@ -6762,14 +6766,14 @@ fn step_212() -> Unit {
         }
         let hash = ("hi" + float_op_hash1(pp, tm))
         try {
-          @lib.hashtbl_find(sqrt_table(), hash)
+          (match sqrt_table().get(hash) { Some(v) => v
+ None => raise @lib.NotFound })
         } catch {
           @lib.NotFound => {
             let result = float_sqrt_hi(pp, tm)
             let _ = my_add(sqrt_table(), hash, result)
             result
           }
-          e => raise e
         }
       }
     }

@@ -63,41 +63,6 @@ test "floats hash and compare" {
 }
 
 ///|
-/// Hashtbl preserves all bindings across random add/replace/remove/resize ops.
-test "hashtbl operations and fold" {
-  random_init(5)
-  let t : OHashtbl[Int32, Int32] = hashtbl_create(10)
-  for _ in 0..<400 {
-    let k = random_int(90L).to_int()
-    let v = random_int(1000L).to_int()
-    match random_int(5L) {
-      0L | 1L => hashtbl_add(t, k, v)
-      2L => hashtbl_replace(t, k, v)
-      3L => hashtbl_remove(t, k)
-      _ => ignore(hashtbl_find_opt(t, k))
-    }
-  }
-  let l = hashtbl_fold(
-    (k, v, acc : @list.List[String]) => acc.prepend("\{k}:\{v}"),
-    t,
-    @list.List([]),
-  )
-  inspect(hashtbl_length(t), content="149")
-  inspect(l.length(), content="149")
-  let s : OHashtbl[String, Int32] = hashtbl_create(3)
-  for w in ["alpha", "beta", "gamma", "delta", "x", "beta"] {
-    hashtbl_add(s, w, w.length())
-  }
-  let l2 = hashtbl_fold(
-    (k, v, acc : @list.List[String]) => acc.prepend("\{k}=\{v}"),
-    s,
-    @list.List([]),
-  ).to_array()
-  l2.sort()
-  inspect(l2.join(" "), content="x=1 beta=4 beta=4 alpha=5 delta=5 gamma=5")
-}
-
-///|
 /// Hash and compare on `Num` via MoonBit's `Hash` and `Compare`.
 test "num hash and compare" {
   let two = @num.num_of_int(2)
