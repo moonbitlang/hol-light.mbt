@@ -20,28 +20,28 @@ pub(all) enum Clause {
 
 ///|
 /// `sat_fileopen`
-pub fn sat_fileopen(x1 : String) -> @lib.InChannel raise {
+fn sat_fileopen(x1 : String) -> @lib.InChannel raise {
   let s = x1
   @lib.open_in(s)
 }
 
 ///|
 /// `sat_fileclose`
-pub fn sat_fileclose(x2 : @lib.InChannel) -> Unit {
+fn sat_fileclose(x2 : @lib.InChannel) -> Unit {
   let is_ = x2
   @lib.close_in(is_)
 }
 
 ///|
 /// `sat_getChar`
-pub fn sat_getchar(x3 : @lib.InChannel) -> Int raise {
+fn sat_getchar(x3 : @lib.InChannel) -> Int raise {
   let is_ = x3
   Int64::to_int(@lib.input_byte(is_))
 }
 
 ///|
 /// `sat_getint`
-pub fn sat_getint(x4 : @lib.InChannel) -> Int64 raise {
+fn sat_getint(x4 : @lib.InChannel) -> Int64 raise {
   let is_ = x4
   let land : (Int) -> ((Int) -> Int raise) raise = fn(x5 : Int) -> ((Int) -> Int raise) {
     fn(x6 : Int) -> Int {
@@ -114,7 +114,7 @@ pub fn sat_getint(x4 : @lib.InChannel) -> Int64 raise {
 
 ///|
 /// `isRootClauseIdx`
-pub fn isrootclauseidx(x27 : FixedArray[Clause], x28 : Int64) -> Bool raise {
+fn isrootclauseidx(x27 : FixedArray[Clause], x28 : Int64) -> Bool raise {
   let cl = x27
   let ci = x28
   match @lib.array_get(cl, @lib.int64_to_int(ci)) {
@@ -124,21 +124,8 @@ pub fn isrootclauseidx(x27 : FixedArray[Clause], x28 : Int64) -> Bool raise {
 }
 
 ///|
-/// `literalToInt2`
-pub fn literaltoint2(x29 : @kernel.Term) -> Int64 raise {
-  let p = x29
-  let (sign, vnum) = @dimacs_tools.literaltoint(p)
-  let t30 = if sign {
-    1L
-  } else {
-    0L
-  }
-  ((2L * (vnum - 1L)) + t30)
-}
-
-///|
 /// `literalToInt3`
-pub fn literaltoint3(x31 : @kernel.Term) -> ((Bool, Int64)) raise {
+fn literaltoint3(x31 : @kernel.Term) -> ((Bool, Int64)) raise {
   let p = x31
   let (sign, vnum) = @dimacs_tools.literaltoint(p)
   (sign, (vnum - 1L))
@@ -146,7 +133,7 @@ pub fn literaltoint3(x31 : @kernel.Term) -> ((Bool, Int64)) raise {
 
 ///|
 /// `getIntRoot`
-pub fn getintroot(x32 : @lib.InChannel, x33 : Int64) -> @list.List[Int64] raise {
+fn getintroot(x32 : @lib.InChannel, x33 : Int64) -> @list.List[Int64] raise {
   let fin = x32
   let idx = x33
   fn loop_(x34 : Int64, x35 : @list.List[Int64]) -> @list.List[Int64] raise {
@@ -165,23 +152,15 @@ pub fn getintroot(x32 : @lib.InChannel, x33 : Int64) -> @list.List[Int64] raise 
 }
 
 ///|
-/// `is_compl`
-pub fn is_compl(x37 : Int64, x38 : Int64) -> Bool raise {
-  let l1 = x37
-  let l2 = x38
-  ((Int64::abs((l2 - l1)) == 1L) && (@lib.mod_int64(l1, 2L) == 0L))
-}
-
-///|
 /// `isSameClause`
-pub fn[TA : Compare] issameclause(x39 : TA, x40 : TA) -> Bool {
+fn[TA : Compare] issameclause(x39 : TA, x40 : TA) -> Bool {
   let (il, sl) = (x39, x40)
   (Int::to_int64(Compare::compare(il, sl)) == 0L)
 }
 
 ///|
 /// `getNextRootClause`
-pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 : Int64, x45 : @list.List[Int64], x46 : FixedArray[@kernel.Term]) -> ((Int64, (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]))) raise {
+fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 : Int64, x45 : @list.List[Int64], x46 : FixedArray[@kernel.Term]) -> ((Int64, (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]))) raise {
   let scl = x41
   let vc = x42
   let cc = x43
@@ -221,7 +200,7 @@ pub fn[TA, TB] getnextrootclause(x41 : FixedArray[TA], x42 : TB, x43 : TA, x44 :
 
 ///|
 /// `addClause`
-pub fn[TA] addclause(x55 : FixedArray[Int64], x56 : TA, x57 : Int64, x58 : Int64, x59 : FixedArray[@kernel.Term], x60 : @lib.InChannel, x61 : @list.List[Clause], x62 : Int64) -> ((Int64, Int64, @list.List[Clause])) raise {
+fn[TA] addclause(x55 : FixedArray[Int64], x56 : TA, x57 : Int64, x58 : Int64, x59 : FixedArray[@kernel.Term], x60 : @lib.InChannel, x61 : @list.List[Clause], x62 : Int64) -> ((Int64, Int64, @list.List[Clause])) raise {
   let scl = x55
   let vc = x56
   let cc = x57
@@ -245,7 +224,7 @@ pub fn[TA] addclause(x55 : FixedArray[Int64], x56 : TA, x57 : Int64, x58 : Int64
 
 ///|
 /// `getIntBranch`
-pub fn getintbranch(x65 : @lib.InChannel, x66 : Int64, x67 : Int64) -> ((@list.List[(Int64, Int64)], Int64)) raise {
+fn getintbranch(x65 : @lib.InChannel, x66 : Int64, x67 : Int64) -> ((@list.List[(Int64, Int64)], Int64)) raise {
   let fin = x65
   let id = x66
   let h = x67
@@ -267,7 +246,7 @@ pub fn getintbranch(x65 : @lib.InChannel, x66 : Int64, x67 : Int64) -> ((@list.L
 
 ///|
 /// `addBranch`
-pub fn addbranch(x71 : @lib.InChannel, x72 : @list.List[Clause], x73 : Int64, x74 : Int64, x75 : Int64) -> ((Int64, Bool, @list.List[Clause])) raise {
+fn addbranch(x71 : @lib.InChannel, x72 : @list.List[Clause], x73 : Int64, x74 : Int64, x75 : Int64) -> ((Int64, Bool, @list.List[Clause])) raise {
   let fin = x71
   let sr = x72
   let cc = x73
@@ -285,7 +264,7 @@ pub fn addbranch(x71 : @lib.InChannel, x72 : @list.List[Clause], x73 : Int64, x7
 
 ///|
 /// `readTrace_aux`
-pub fn[TA] readtrace_aux(x77 : FixedArray[Int64], x78 : TA, x79 : Int64, x80 : Int64, x81 : FixedArray[@kernel.Term], x82 : @lib.InChannel, x83 : @list.List[Clause], x84 : Int64) -> ((Int64, @list.List[Clause])) raise {
+fn[TA] readtrace_aux(x77 : FixedArray[Int64], x78 : TA, x79 : Int64, x80 : Int64, x81 : FixedArray[@kernel.Term], x82 : @lib.InChannel, x83 : @list.List[Clause], x84 : Int64) -> ((Int64, @list.List[Clause])) raise {
   let scl = x77
   let vc = x78
   let cc = x79
@@ -319,7 +298,7 @@ pub fn[TA] readtrace_aux(x77 : FixedArray[Int64], x78 : TA, x79 : Int64, x80 : I
 
 ///|
 /// `parseTrace`
-pub fn[TA] parsetrace(x85 : Int64, x86 : String, x87 : TA, x88 : FixedArray[@kernel.Term]) -> ((Int64, @list.List[Clause], FixedArray[Int64])?) raise {
+fn[TA] parsetrace(x85 : Int64, x86 : String, x87 : TA, x88 : FixedArray[@kernel.Term]) -> ((Int64, @list.List[Clause], FixedArray[Int64])?) raise {
   let nr = x85
   let fname = x86
   let vc = x87
@@ -338,7 +317,7 @@ pub fn[TA] parsetrace(x85 : Int64, x86 : String, x87 : TA, x88 : FixedArray[@ker
 
 ///|
 /// `getChain`
-pub fn getchain(x89 : Clause) -> @list.List[(Int64, Int64)] raise {
+fn getchain(x89 : Clause) -> @list.List[(Int64, Int64)] raise {
   match x89 {
     Clause::Chain(vcl, _) => vcl
     _ => raise Failure("getChain: not a Chain")
@@ -347,7 +326,7 @@ pub fn getchain(x89 : Clause) -> @list.List[(Int64, Int64)] raise {
 
 ///|
 /// `mk_sk`
-pub fn mk_sk(x90 : FixedArray[Clause], x91 : FixedArray[Bool], x92 : Int64) -> @list.List[Int64] raise {
+fn mk_sk(x90 : FixedArray[Clause], x91 : FixedArray[Bool], x92 : Int64) -> @list.List[Int64] raise {
   let cl = x90
   let ca = x91
   let ci = x92

@@ -3,54 +3,17 @@ package "bobzhang/hol_light/minisat/minisat_parse"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
   "moonbitlang/core/debug",
   "moonbitlang/core/immut/sorted_set",
   "moonbitlang/core/list",
 }
 
 // Values
-pub fn addbranch(@lib.InChannel, @list.List[Clause], Int64, Int64, Int64) -> (Int64, Bool, @list.List[Clause]) raise
-
-pub fn[TA] addclause(FixedArray[Int64], TA, Int64, Int64, FixedArray[@kernel.Term], @lib.InChannel, @list.List[Clause], Int64) -> (Int64, Int64, @list.List[Clause]) raise
-
-pub fn getchain(Clause) -> @list.List[(Int64, Int64)] raise
-
-pub fn getintbranch(@lib.InChannel, Int64, Int64) -> (@list.List[(Int64, Int64)], Int64) raise
-
-pub fn getintroot(@lib.InChannel, Int64) -> @list.List[Int64] raise
-
-pub fn[TA, TB] getnextrootclause(FixedArray[TA], TB, TA, Int64, @list.List[Int64], FixedArray[@kernel.Term]) -> (Int64, (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)])) raise
-
-pub fn is_compl(Int64, Int64) -> Bool raise
-
-pub fn isrootclauseidx(FixedArray[Clause], Int64) -> Bool raise
-
-pub fn[TA : Compare] issameclause(TA, TA) -> Bool
-
-pub fn literaltoint2(@kernel.Term) -> Int64 raise
-
-pub fn literaltoint3(@kernel.Term) -> (Bool, Int64) raise
-
 pub fn load() -> Unit
 
 pub fn load_alone() -> Unit
 
-pub fn mk_sk(FixedArray[Clause], FixedArray[Bool], Int64) -> @list.List[Int64] raise
-
 pub fn[TA] parseminisatproof(Int64, String, TA, FixedArray[@kernel.Term]) -> (FixedArray[Clause], @list.List[Int64], FixedArray[Int64], Int64, Int64)? raise
-
-pub fn[TA] parsetrace(Int64, String, TA, FixedArray[@kernel.Term]) -> (Int64, @list.List[Clause], FixedArray[Int64])? raise
-
-pub fn[TA] readtrace_aux(FixedArray[Int64], TA, Int64, Int64, FixedArray[@kernel.Term], @lib.InChannel, @list.List[Clause], Int64) -> (Int64, @list.List[Clause]) raise
-
-pub fn sat_fileclose(@lib.InChannel) -> Unit
-
-pub fn sat_fileopen(String) -> @lib.InChannel raise
-
-pub fn sat_getchar(@lib.InChannel) -> Int32 raise
-
-pub fn sat_getint(@lib.InChannel) -> Int64 raise
 
 // Errors
 

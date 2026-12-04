@@ -1,33 +1,10 @@
 // Translated from upstream Minisat/minisat_resolve.ml; edit this file directly.
 
 ///|
-/// `toVar`
-pub fn tovar(x1 : @kernel.Term) -> @kernel.Term raise {
-  let p = x1
-  if @basics.is_neg(p) {
-    @kernel.rand(p)
-  } else {
-    p
-  }
-}
-
-///|
 let not_not_elim_c : @lib.Cell[(@kernel.Thm) -> @kernel.Thm raise] = @lib.Cell::new("NOT_NOT_ELIM")
 
 ///|
-/// `NOT_NOT_ELIM`
-pub fn not_not_elim(x : @kernel.Thm) -> @kernel.Thm raise {
-  (not_not_elim_c.get())(x)
-}
-
-///|
 let not_not_conv_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell::new("NOT_NOT_CONV")
-
-///|
-/// `NOT_NOT_CONV`
-pub fn not_not_conv(x : @kernel.Term) -> @kernel.Thm raise {
-  (not_not_conv_c.get())(x)
-}
 
 ///|
 /// NOT_NOT_ELIM, NOT_NOT_CONV
@@ -47,7 +24,7 @@ fn step_1() -> Unit raise {
 
 ///|
 /// `l2hh`
-pub fn[TA] l2hh(x4 : @list.List[TA]) -> ((TA, TA, @list.List[TA])) raise {
+fn[TA] l2hh(x4 : @list.List[TA]) -> ((TA, TA, @list.List[TA])) raise {
   match x4 {
     More(h0, tail=More(h1, tail=t)) => (h0, h1, t)
     _ => raise Failure("Match failure in l2hh")
@@ -56,19 +33,11 @@ pub fn[TA] l2hh(x4 : @list.List[TA]) -> ((TA, TA, @list.List[TA])) raise {
 
 ///|
 /// `mk_sat_var`
-pub fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @kernel.Term raise {
+fn mk_sat_var(x5 : @lib.Func[@kernel.Term, @kernel.Term], x6 : Int64) -> @kernel.Term raise {
   let lfn = x5
   let n = x6
   let rv = @dimacs_tools.lookup_sat_num((n + 1L))
   @lib.tryapplyd(lfn, rv, rv)
-}
-
-///|
-/// `get_var_num`
-pub fn[TA] get_var_num(x7 : TA, x8 : @kernel.Term) -> Int64 raise {
-  let _ = x7
-  let v = x8
-  (@dimacs_tools.lookup_sat_var(v) - 1L)
 }
 
 ///|
@@ -117,13 +86,13 @@ let dualise_c : @lib.Cell[(@lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_m
 
 ///|
 /// `dualise`
-pub fn dualise(x : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise {
+fn dualise(x : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.SortedMap[@kernel.Term, @kernel.Thm]) -> ((@kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise) raise) raise {
   (dualise_c.get())(x)
 }
 
 ///|
 /// `prepareRootClause`
-pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x20 : FixedArray[@minisat_parse.Clause], x21 : (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]), x22 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])) raise {
+fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x20 : FixedArray[@minisat_parse.Clause], x21 : (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]), x22 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])) raise {
   let lfn = x18
   let mcth = x19
   let cl = x20
@@ -136,31 +105,13 @@ pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @sor
 
 ///|
 /// `exception Fn_get_clause__match`
-pub(all) suberror Fn_get_clause__match {
+priv suberror Fn_get_clause__match {
   Fn_get_clause__match
 }
 
 ///|
-/// `exception Fn_get_root_clause__match`
-pub(all) suberror Fn_get_root_clause__match {
-  Fn_get_root_clause__match
-}
-
-///|
-/// `getRootClause`
-pub fn getrootclause(x23 : FixedArray[@minisat_parse.Clause], x24 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)], @kernel.Term, @kernel.Thm)) raise {
-  let cl = x23
-  let ci = x24
-  let res = match @lib.array_get(cl, @lib.int64_to_int(ci)) {
-    @minisat_parse.Clause::Root(@minisat_parse.Rootc::Rthm(t, lns, dl, cdef)) => (t, lns, dl, cdef)
-    _ => raise Fn_get_root_clause__match::Fn_get_root_clause__match
-  }
-  res
-}
-
-///|
 /// `getClause`
-pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x27 : FixedArray[@minisat_parse.Clause], x28 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])) raise {
+fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x27 : FixedArray[@minisat_parse.Clause], x28 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])) raise {
   let lfn = x25
   let mcth = x26
   let cl = x27
@@ -213,13 +164,13 @@ let resolve_c : @lib.Cell[(@kernel.Term) -> ((Bool) -> ((@kernel.Thm) -> ((@kern
 
 ///|
 /// `resolve`
-pub fn resolve(x : @kernel.Term) -> ((Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
+fn resolve(x : @kernel.Term) -> ((Bool) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise) raise {
   (resolve_c.get())(x)
 }
 
 ///|
 /// `resolveClause`
-pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x37 : FixedArray[@minisat_parse.Clause], x38 : Int64, x39 : Int64, x40 : (Int64, Int64)) -> Unit raise {
+fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x37 : FixedArray[@minisat_parse.Clause], x38 : Int64, x39 : Int64, x40 : (Int64, Int64)) -> Unit raise {
   let lfn = x35
   let mcth = x36
   let cl = x37
@@ -236,7 +187,7 @@ pub fn resolveclause(x35 : @lib.Func[@kernel.Term, @kernel.Term], x36 : @sorted_
 
 ///|
 /// `resolveChain`
-pub fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x44 : FixedArray[@minisat_parse.Clause], x45 : Int64) -> Unit raise {
+fn resolvechain(x42 : @lib.Func[@kernel.Term, @kernel.Term], x43 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x44 : FixedArray[@minisat_parse.Clause], x45 : Int64) -> Unit raise {
   let lfn = x42
   let mcth = x43
   let cl = x44
