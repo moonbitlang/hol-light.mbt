@@ -16172,11 +16172,11 @@ fn typecheckl(
     Empty => @list.List([])
     xs => {
       let t4989 = typecheck(env)
-      @lib.op_bar_gt(@lib.op_bar_gt(list_mk_disjp(xs), t4989), fn(
+      (fn(
         x4990 : @kernel.Term,
       ) -> @list.List[@kernel.Term] {
         @basics.disjuncts(x4990)
-      })
+      })(t4989(list_mk_disjp(xs)))
     }
   }
 }
@@ -16735,8 +16735,9 @@ fn[TA, TB, TC] match_elems(
     (Empty, Empty) => @list.List([m])
     (Empty, _) => @list.List([])
     (More(x, tail=xs), ys) =>
-      @lib.op_bar_gt(
-        @lib.map(
+      (fn(x5080 : @list.List[@list.List[TA]]) -> @list.List[TA] {
+          @lib.flat(x5080)
+        })(@lib.map(
           fn(x5078 : TB) -> @list.List[TA] raise {
             let y = x5078
             match f(x)(y)(m) {
@@ -16756,11 +16757,7 @@ fn[TA, TB, TC] match_elems(
             }
           },
           ys,
-        ),
-        fn(x5080 : @list.List[@list.List[TA]]) -> @list.List[TA] {
-          @lib.flat(x5080)
-        },
-      )
+        ))
   }
 }
 
@@ -16949,9 +16946,9 @@ fn hol_of_thm(
           x5108 : @kernel.Thm,
         ) -> @list.List[(@list.List[(String, @kernel.Term)], @kernel.Thm)] raise {
           let ax = x5108
-          let disjs = @lib.op_bar_gt(@kernel.concl(ax), (x5109 : @kernel.Term) => {
+          let disjs = ((x5109 : @kernel.Term) => {
             @lib.striplist(@basics.dest_disj, x5109)
-          })
+          })(@kernel.concl(ax))
           let tmvars = @kernel.freesl(@kernel.hyp(ax))
           let ms = match_fo_ho_clause(tmvars)((clausel, disjs))
           @lib.map(
@@ -17036,16 +17033,13 @@ fn hol_of_thm(
         ()
       }
       let t5120 = hol_of_substitution(env)
-      let hsub = @lib.op_bar_gt(
-        @lib.map(
+      let hsub = t5120(@lib.map(
           fn(x5119 : (String, Term)) -> (Term, Term) {
             let (v_1, t) = x5119
             (t, Term::Var(v_1))
           },
           fsubl,
-        ),
-        t5120,
-      )
+        ))
       if metisverb().val {
         let t5121 = string_of_tminst(hsub)
         @pp.std_formatter.print_string("subst: " + t5121 + "\n")
@@ -17143,9 +17137,7 @@ fn hol_of_thm(
       } else {
         ()
       }
-      let tm1 = @lib.op_bar_gt(
-        @lib.striplist(@basics.dest_disj, @kernel.concl(th1_1)),
-        x5138 => {
+      let tm1 = (x5138 => {
           @lib.list_filter(
             fn(x5137 : @kernel.Term) -> Bool {
               (fn(x5135 : Bool) -> Bool { !x5135 })(
@@ -17156,17 +17148,13 @@ fn hol_of_thm(
             },
             x5138,
           )
-        },
-      )
-      let tm2 = @lib.op_bar_gt(
-        @lib.op_bar_gt(@lib.striplist(@basics.dest_disj, @kernel.concl(th2)), x5140 => {
+        })(@lib.striplist(@basics.dest_disj, @kernel.concl(th1_1)))
+      let tm2 = (x5141 => @lib.map(@basics.dest_neg, x5141))((x5140 => {
           @lib.list_filter(
             fn(x5139 : @kernel.Term) -> Bool { @basics.is_neg(x5139) },
             x5140,
           )
-        }),
-        x5141 => @lib.map(@basics.dest_neg, x5141),
-      )
+        })(@lib.striplist(@basics.dest_disj, @kernel.concl(th2))))
       if metisverb().val {
         @lib.do_list(
           fn(x5143 : @kernel.Term) -> Unit raise {
@@ -17254,36 +17242,27 @@ fn hol_of_thm(
         raise @lib.AssertFailure("tscript.ml:9848:6")
       }
       let tyinsts = @lib.hd(cands)
-      let tyvars = @lib.op_bar_gt(
-        @lib.op_bar_gt(
-          @lib.op_bar_gt(
-            @lib.map(
-              fn(x5151 : @kernel.Thm) -> @list.List[@kernel.Term] {
-                @kernel.hyp(x5151)
-              },
-              axioms,
-            ),
-            fn(
-              x5152 : @list.List[@list.List[@kernel.Term]],
-            ) -> @list.List[@kernel.Term] {
-              @lib.flat(x5152)
-            },
-          ),
-          (x5154 : @list.List[@kernel.Term]) => {
+      let tyvars = (fn(
+          x5155 : @list.List[@list.List[@kernel.HolType]],
+        ) -> @list.List[@kernel.HolType] {
+          @lib.flat(x5155)
+        })(((x5154 : @list.List[@kernel.Term]) => {
             @lib.map(
               fn(x5153 : @kernel.Term) -> @list.List[@kernel.HolType] {
                 @kernel.type_vars_in_term(x5153)
               },
               x5154,
             )
-          },
-        ),
-        fn(
-          x5155 : @list.List[@list.List[@kernel.HolType]],
-        ) -> @list.List[@kernel.HolType] {
-          @lib.flat(x5155)
-        },
-      )
+          })((fn(
+              x5152 : @list.List[@list.List[@kernel.Term]],
+            ) -> @list.List[@kernel.Term] {
+              @lib.flat(x5152)
+            })(@lib.map(
+              fn(x5151 : @kernel.Thm) -> @list.List[@kernel.Term] {
+                @kernel.hyp(x5151)
+              },
+              axioms,
+            ))))
       if metisverb().val {
         @pp.std_formatter.print_string("Reorienting type substitution ...\n")
         @pp.std_formatter.print_flush()
@@ -17383,7 +17362,7 @@ fn hol_of_thm(
       ()
     }
     let t5168 = hol_of_clause(env)
-    let hth_p = @lib.op_bar_gt(@lib.op_bar_gt(clause(fth), sset_tolist), t5168)
+    let hth_p = t5168(sset_tolist(clause(fth)))
     let t5169 = @printer.string_of_term(hth_p)
     let t5170 = @printer.string_of_term(@kernel.concl(hth_1))
     @pp.std_formatter.print_string(

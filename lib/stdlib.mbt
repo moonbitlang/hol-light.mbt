@@ -167,12 +167,6 @@ pub fn[A] array_set(a : FixedArray[A], i : Int32, x : A) -> Unit raise {
 }
 
 ///|
-/// lib.ml's `(|>)`: `x |> f` is `f x`.
-pub fn[A, B] op_bar_gt(x : A, f : (A) -> B raise?) -> B raise? {
-  f(x)
-}
-
-///|
 /// `List.fold_left2`: raises `Invalid_argument` on a length mismatch,
 /// after folding the common prefix.
 pub fn[A, B, C] list_fold_left2(
