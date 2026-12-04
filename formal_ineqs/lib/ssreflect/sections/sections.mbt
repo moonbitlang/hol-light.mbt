@@ -271,7 +271,7 @@ pub fn check_section_term(x34 : @kernel.Term) -> Unit raise {
   let f_vars = @kernel.frees(tm)
   if @list.List::is_empty(section_stack().val) {
     if !@list.List::is_empty(f_vars) {
-      let str = @lib.string_concat(", ", @lib.map(@printer.string_of_term, f_vars))
+      let str = (@lib.map(@printer.string_of_term, f_vars)).to_array().join(", ")
       raise Failure(("Free variables: " + str))
     } else {
       ()
@@ -280,7 +280,7 @@ pub fn check_section_term(x34 : @kernel.Term) -> Unit raise {
     let s_vars = section_vars(())
     let vars = @lib.subtract(f_vars, s_vars)
     if !@list.List::is_empty(vars) {
-      let str_1 = @lib.string_concat(", ", @lib.map(@printer.string_of_term, vars))
+      let str_1 = (@lib.map(@printer.string_of_term, vars)).to_array().join(", ")
       raise Failure(("Free variables: " + str_1))
     } else {
       ()

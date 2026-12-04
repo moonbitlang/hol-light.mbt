@@ -237,18 +237,18 @@ pub fn domain_str(x25 : @list.List[Double], x26 : @list.List[Double]) -> String 
   let s2 = @lib.map(fn(x28 : Double) -> String {
     @lib.string_of_float(x28)
   }, z)
-  let t29 = @lib.string_concat("; ", s2)
-  (((("[" + @lib.string_concat("; ", s1)) + "], [") + t29) + "]")
+  let t29 = (s2).to_array().join("; ")
+  (((("[" + (s1).to_array().join("; ")) + "], [") + t29) + "]")
 }
 
 ///|
 /// `path_str`
 pub fn path_str(x30 : @list.List[(String, Int64)]) -> String {
   let p = x30
-  @lib.string_concat(",", @lib.map(fn(x31 : (String, Int64)) -> String {
+  (@lib.map(fn(x31 : (String, Int64)) -> String {
     let (s, j) = x31
     (((s + "(") + Int64::to_string(j)) + ")")
-  }, p))
+  }, p)).to_array().join(",")
 }
 
 ///|

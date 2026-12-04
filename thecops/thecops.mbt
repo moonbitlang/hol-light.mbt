@@ -6653,7 +6653,7 @@ fn prove_lit_v1(
       ) raise) raise {
         let (_, args, ground, vars) as contra = x892
         if @firstorder.copverb().val {
-          let t894 = @lib.string_concat(",", @lib.map(string_of_fterm, args))
+          let t894 = (@lib.map(string_of_fterm, args)).to_array().join(",")
           let t895 = string_of_lit(inst_lit_v1(sub.0, lit_1))
           @pp.std_formatter.print_string(
             "Extension try (for lit " +

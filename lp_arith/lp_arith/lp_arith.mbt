@@ -205,19 +205,19 @@ pub fn lp_prover(x20 : @list.List[@lib.Func[@kernel.Term, @num.Num]], x21 : @lis
   let mat = main_rows.concat((@list.List([lt_row])).concat(pos_rows))
   let string_of_row : (@list.List[@num.Num]) -> String raise = fn(x45 : @list.List[@num.Num]) -> String {
     (fn(x42 : @list.List[String]) -> String {
-      @lib.string_concat(" ", x42)
+      (x42).to_array().join(" ")
     })(((x44 : @list.List[@num.Num]) => @lib.map(fn(x43 : @num.Num) -> String {
       @num.string_of_num(x43)
     }, x44))(x45))
   }
-  let t49 = @lib.string_concat(" ", @list.List(["minimize", string_of_row(bvec)]))
-  let t50 = @lib.string_concat("\n", @lib.map(string_of_row, mat))
+  let t49 = (@list.List(["minimize", string_of_row(bvec)])).to_array().join(" ")
+  let t50 = (@lib.map(string_of_row, mat)).to_array().join("\n")
   let t48 = Int64::to_string((nr + 1L))
-  let t51 = @lib.string_concat(" ", @list.List([Int64::to_string(Int::to_int64(@lib.length(mat))), t48, "rational"]))
-  let t47 = (" " + @lib.string_concat(" ", @lib.map(fn(x46 : Int64) -> String {
+  let t51 = (@list.List([Int64::to_string(Int::to_int64(@lib.length(mat))), t48, "rational"])).to_array().join(" ")
+  let t47 = (" " + (@lib.map(fn(x46 : Int64) -> String {
     Int64::to_string(x46)
-  }, @lib.range(1L, Int::to_int64(@lib.length(main_rows))))))
-  let cddlp = @lib.string_concat("\n", @list.List(["H-representation", ("linearity " + (Int64::to_string(Int::to_int64(@lib.length(main_rows))) + t47)), "begin", t51, t50, "end", t49]))
+  }, @lib.range(1L, Int::to_int64(@lib.length(main_rows))))).to_array().join(" "))
+  let cddlp = (@list.List(["H-representation", ("linearity " + (Int64::to_string(Int::to_int64(@lib.length(main_rows))) + t47)), "begin", t51, t50, "end", t49])).to_array().join("\n")
   let outp = cdd(cddlp)
   let res = if (outp == "No Contradiction") {
     raise Failure("No contradiction")

@@ -1433,7 +1433,7 @@ fn tostring_v4(x1528 : Term) -> Name raise {
     Term::Var(v) => v
     Term::Fn((n, Empty)) => n
     Term::Fn((n_1, l)) =>
-      n_1 + ("(" + (@lib.string_concat(", ", @lib.map(tostring_v4, l)) + ")"))
+      n_1 + ("(" + ((@lib.map(tostring_v4, l)).to_array().join(", ") + ")"))
   }
 }
 
@@ -3723,7 +3723,7 @@ fn tostring_v7(
   x2747 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
 ) -> String raise {
   let cl = x2747
-  "{" + (@lib.string_concat(", ", @lib.map(tostring_v6, sset_tolist(cl))) + "}")
+  "{" + ((@lib.map(tostring_v6, sset_tolist(cl))).to_array().join(", ") + "}")
 }
 
 ///|
@@ -16812,7 +16812,7 @@ fn step_233() -> Unit {
     x5091 : @list.List[(@kernel.Term, @kernel.Term)],
   ) -> String raise {
     (fn(x5087 : @list.List[String]) -> String {
-      @lib.string_concat(", ", x5087)
+      (x5087).to_array().join(", ")
     })(
       ((x5090 : @list.List[(@kernel.Term, @kernel.Term)]) => {
         @lib.map(
@@ -16848,7 +16848,7 @@ fn step_234() -> Unit {
     x5096 : @list.List[(@kernel.HolType, @kernel.HolType)],
   ) -> String raise {
     (fn(x5092 : @list.List[String]) -> String {
-      @lib.string_concat(", ", x5092)
+      (x5092).to_array().join(", ")
     })(
       ((x5095 : @list.List[(@kernel.HolType, @kernel.HolType)]) => {
         @lib.map(

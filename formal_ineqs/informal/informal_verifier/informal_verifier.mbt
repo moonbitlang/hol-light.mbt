@@ -406,7 +406,7 @@ pub fn m_verify_raw(x86 : (Int64, Int64), x87 : Int64, x88 : Int64, x89 : Int64,
               ""
             }) + Int64::to_string(t144)) + " (") + Bool::to_string(t143)) + ")")
           }, mono_2)
-          @lib.report((("Mono: [" + @lib.string_concat(";", mono_strs)) + "]"))
+          @lib.report((("Mono: [" + (mono_strs).to_array().join(";")) + "]"))
         } else {
           ()
         }

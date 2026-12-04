@@ -1214,7 +1214,7 @@ pub fn normalize_result(x326 : Bool, x327 : @kernel.Term, x328 : @kernel.Thm, x3
     @kernel.concl(x334)
   })(th0))
   let th1 = @bool.spec(v1, th0)
-  let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))
+  let comp_thms = @lib.end_itlist(@bool.conj, @list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))
   let th2 = @bool.undisch_all(@simp.rewrite_rule(@list.List([comp_thms]))(th1))
   let th3 = @bool.mp(imp_th1, th2)
   let t337 = @simp.rewrite_rule(@list.List([@sets.subset()]))
@@ -1407,7 +1407,7 @@ pub fn normalize_disj_result(x361 : Bool, x362 : @list.List[@kernel.Term], x363 
     @kernel.concl(x370)
   })(th0))
   let th1 = @bool.spec(v1, th0)
-  let comp_thms = @lib.end_itlist(@bool.conj, @lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))
+  let comp_thms = @lib.end_itlist(@bool.conj, @list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))
   let th2 = @simp.rewrite_rule(@list.List([comp_thms]))(th1)
   let r_tm0 = @kernel.rand((fn(x371 : @kernel.Thm) -> @kernel.Term {
     @kernel.concl(x371)

@@ -23,15 +23,9 @@ pub fn[A] array_get(FixedArray[A], Int32) -> A raise
 
 pub fn[A] array_init(Int64, (Int64) -> A raise?) -> FixedArray[A] raise
 
-pub fn[A] array_iteri((Int64, A) -> Unit raise?, FixedArray[A]) -> Unit raise?
-
 pub fn[A] array_make(Int64, A) -> FixedArray[A] raise
 
-pub fn[A] array_of_list(@list.List[A]) -> FixedArray[A]
-
 pub fn[A] array_set(FixedArray[A], Int32, A) -> Unit raise
-
-pub fn[A] array_to_list(FixedArray[A]) -> @list.List[A]
 
 pub fn[A : Eq, B] assoc(A, @list.List[(A, B)]) -> B raise
 
@@ -86,8 +80,6 @@ pub fn file_of_string(String, String) -> Unit
 pub fn filename_basename(String) -> String
 
 pub fn filename_concat(String, String) -> String
-
-pub fn filename_is_relative(String) -> Bool
 
 pub fn filename_quote(String) -> String
 
@@ -283,23 +275,15 @@ pub fn[A] sort((A, A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
 
 pub fn[A, B] splitlist((A) -> (B, A) raise, A) -> (@list.List[B], A) raise
 
-pub fn string_concat(String, @list.List[String]) -> String
-
 pub fn string_escaped(String) -> String
-
-pub fn string_index_opt(String, Char) -> Int64?
 
 pub fn string_length(String) -> Int32
 
 pub fn string_make(Int64, Char) -> String raise
 
-pub fn string_map((Char) -> Char raise?, String) -> String raise?
-
 pub fn string_of_file(String) -> String raise
 
 pub fn string_of_float(Double) -> String
-
-pub fn string_split_on_char(Char, String) -> @list.List[String]
 
 pub fn string_sub(String, Int32, Int32) -> String raise
 

@@ -1509,7 +1509,7 @@ pub fn gen_lin_approx_poly_thm(x412 : @kernel.Term, x413 : @kernel.Thm, x414 : @
     @lib.array_get(x_vars_array(), @lib.int64_to_int(i))
   }, @lib.range(1L, n)))
   let t422 = @simp.rewrite_rule(@list.List([diff_th]))
-  let t420 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(comp_thms_array(), @lib.int64_to_int(n))))
+  let t420 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(comp_thms_array(), @lib.int64_to_int(n))).iter()))
   let th1 = (fn(x421 : @kernel.Thm) -> @kernel.Thm raise {
     t420(((x419 : @kernel.Thm) => @bool.spec(x_vec, x419))(x421))
   })(t422(lin_eq))
@@ -1773,7 +1773,7 @@ pub fn eval_second_bounded(x481 : Int64, x482 : @kernel.Thm) -> ((Int64) -> ((@k
   let th2 = @simp.rewrite_rule(@list.List([@vectors.in_interval(), @lib.array_get(dimindex_array(), @lib.int64_to_int(n))]))(th1)
   let t491 = @equal.gsym(@interval_arith.interval_arith())
   let th3 = @simp.rewrite_rule(@list.List([gen_in_interval(n), t491]))(th2)
-  let t492 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(comp_thms_array(), @lib.int64_to_int(n))))
+  let t492 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(comp_thms_array(), @lib.int64_to_int(n))).iter()))
   let t493 = @simp.rewrite_rule(@list.List([@theorems.conj_aci()]))
   let th4 = t493(t492(th3))
   let t494 = @drule.match_mp(@ssrbool.iffrl_v1())
@@ -2012,7 +2012,7 @@ pub fn mk_eval_function_eq(x563 : Int64, x564 : @kernel.Thm) -> ((Int64) -> ((@k
   let th2 = @simp.rewrite_rule(@list.List([@lib.array_get(dimindex_array(), @lib.int64_to_int(n))]))(th1)
   let t577 = @equal.gsym(@interval_arith.interval_arith())
   let th3 = @simp.rewrite_rule(@list.List([gen_in_interval(n), t577]))(th2)
-  let t578 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(comp_thms_array(), @lib.int64_to_int(n))))
+  let t578 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(comp_thms_array(), @lib.int64_to_int(n))).iter()))
   let t579 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp()), @theorems.conj_aci()]))
   let th4 = t579(t578(th3))
   let t586 = (fn(x580 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {

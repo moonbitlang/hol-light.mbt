@@ -2226,9 +2226,7 @@ fn step_27() -> Unit {
       } else if !(@kernel.frees(c_1) == @list.List([])) {
         raise Failure(
           "new_specification: Free variables in predicate: " +
-          @lib.string_concat(
-            ", ",
-            @lib.map(
+          (@lib.map(
               fn(x216 : @kernel.Term) -> String raise {
                 match x216 {
                   @kernel.Term::Var(name_3, _) => name_3
@@ -2236,8 +2234,7 @@ fn step_27() -> Unit {
                 }
               },
               @kernel.frees(c_1),
-            ),
-          ),
+            )).to_array().join(", "),
         )
       } else {
         let avs = @basics.strip_exists(c_1).0

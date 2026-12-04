@@ -121,21 +121,6 @@ pub fn string_make(n : Int64, c : Char) -> String raise {
 }
 
 ///|
-/// `String.concat sep l`
-pub fn string_concat(sep : String, l : @list.List[String]) -> String {
-  let sb = StringBuilder()
-  let mut first = true
-  for s in l {
-    if !first {
-      sb.write_string(sep)
-    }
-    first = false
-    sb.write_string(s)
-  }
-  sb.to_string()
-}
-
-///|
 /// `Array.make n x`
 pub fn[A] array_make(n : Int64, x : A) -> FixedArray[A] raise {
   // OCaml's Sys.max_array_length (64-bit): beyond it, Invalid_argument
@@ -199,18 +184,6 @@ pub fn char_chr(n : Int32) -> Char raise {
     raise @num.InvalidArgument("Char.chr")
   }
   n.unsafe_to_char()
-}
-
-///|
-/// `Array.of_list`
-pub fn[A] array_of_list(l : @list.List[A]) -> FixedArray[A] {
-  FixedArray::from_array(l.to_array())
-}
-
-///|
-/// `Array.to_list`
-pub fn[A] array_to_list(a : FixedArray[A]) -> @list.List[A] {
-  @list.from_iter(a.iter())
 }
 
 ///|
@@ -283,17 +256,6 @@ pub fn[A] array_init(n : Int64, f : (Int64) -> A raise?) -> FixedArray[A] raise 
     out[i] = f(i.to_int64())
   }
   out
-}
-
-///|
-/// `Array.iteri f a`
-pub fn[A] array_iteri(
-  f : (Int64, A) -> Unit raise?,
-  a : FixedArray[A],
-) -> Unit raise? {
-  for i, x in a {
-    f(i.to_int64(), x)
-  }
 }
 
 ///|

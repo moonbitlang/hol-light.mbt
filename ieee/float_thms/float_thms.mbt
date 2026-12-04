@@ -614,7 +614,7 @@ pub fn dump_ge_info(x183 : @kernel.Thm, x184 : String) -> @tactics.Tactic raise 
   let lbl = x184
   let concat : (String) -> String raise = fn(x186 : String) -> String {
     let s = x186
-    @lib.string_concat("", @list.List([lbl, s]))
+    (@list.List([lbl, s])).to_array().join("")
   }
   let t195 = @tactics.use_then(concat("gebig"), fn(x191 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let gebig = x191
@@ -894,7 +894,7 @@ pub fn dump_gm_info(x360 : @kernel.Thm, x361 : String) -> @tactics.Tactic raise 
   let lbl = x361
   let concat : (String) -> String raise = fn(x363 : String) -> String {
     let s = x363
-    @lib.string_concat("", @list.List([lbl, s]))
+    (@list.List([lbl, s])).to_array().join("")
   }
   let t374 = @tactics.use_then(concat("gmbig"), fn(x370 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let gmbig = x370
@@ -1155,7 +1155,7 @@ pub fn dump_gr_info(x515 : @kernel.Thm, x516 : String) -> @tactics.Tactic raise 
   let lbl = x516
   let concat : (String) -> String raise = fn(x518 : String) -> String {
     let s = x518
-    @lib.string_concat("", @list.List([lbl, s]))
+    (@list.List([lbl, s])).to_array().join("")
   }
   let t522 = @drule.match_mp(float_greatest_r_exists())(xneq0)
   let t523 = @bool.spec(@term_syntax.parse_term("(fmt : Flformat)"), t522)
@@ -1946,7 +1946,7 @@ pub fn real_normalize(x1057 : @kernel.Thm, x1058 : @kernel.Thm, x1059 : String) 
   let lbl = x1059
   let concat : (String) -> String raise = fn(x1061 : String) -> String {
     let s = x1061
-    @lib.string_concat("", @list.List([lbl, s]))
+    (@list.List([lbl, s])).to_array().join("")
   }
   let t1066 = @tactics.remove_then(concat("normed2"), fn(x1063 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let normed2 = x1063
@@ -1965,7 +1965,7 @@ pub fn float_normalize(x1067 : @kernel.Thm, x1068 : @kernel.Thm, x1069 : String)
   let lbl = x1069
   let concat : (String) -> String raise = fn(x1071 : String) -> String {
     let s = x1071
-    @lib.string_concat("", @list.List([lbl, s]))
+    (@list.List([lbl, s])).to_array().join("")
   }
   let t1077 = @tactics.remove_then(concat("normed2"), fn(x1074 : @kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise {
     let normed2 = x1074
