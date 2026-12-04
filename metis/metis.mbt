@@ -1,4 +1,19 @@
 // Translated from upstream metis.ml; edit this file directly.
+//
+// Intentional divergences from upstream metis.ml:
+// - Data structures: OCaml `Map.Make`/`Set.Make` functors, the custom leftist
+//   `Heap`, and the custom randomized treap (`Tree`/`Node`/`Map`/`Set`) have
+//   been replaced with `moonbitlang/core/immut/{sorted_map,sorted_set,priority_queue}`.
+//   (`idsetadd` still consumes one `@lib.random_bits()` per new key to preserve
+//   upstream's shared PRNG state with `Model` perturbations.)
+// - Visibility & dead-code pruning: upstream `metis.ml` was ported wholesale
+//   from the standalone SML Metis prover without `.mli` restrictions, leaving
+//   many library helpers, pretty-printers, and unused solver options
+//   (`Formula.True`/`False`, `InferenceType.Factor`,
+//   `LiteralOrder.No_literal_order`/`Unsigned_literal_order`, and the unused
+//   `Decision.Satisfiable` payload) that HOL Light's `METIS`/`METIS_TAC`/
+//   `ASM_METIS_TAC` entry points never reach. Internal declarations here are
+//   private and those unreachable definitions have been pruned.
 
 ///|
 /// metisverb
