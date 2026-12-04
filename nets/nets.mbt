@@ -24,7 +24,7 @@ pub(open) trait NetCompare {
 
 ///|
 pub impl NetCompare for Int32 with fn net_compare(self, other) {
-  Some(self.compare(other))
+  Some(Compare::compare(self, other))
 }
 
 ///|
@@ -34,12 +34,12 @@ pub impl NetCompare for String with fn net_compare(self, other) {
 
 ///|
 pub impl NetCompare for Term with fn net_compare(self, other) {
-  Some(self.compare(other))
+  Some(Compare::compare(self, other))
 }
 
 ///|
 pub impl NetCompare for @kernel.Thm with fn net_compare(self, other) {
-  Some(self.compare(other))
+  Some(Compare::compare(self, other))
 }
 
 ///|

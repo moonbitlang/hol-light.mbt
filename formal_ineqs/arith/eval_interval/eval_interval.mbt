@@ -174,16 +174,6 @@ pub(all) enum IntervalFun {
 }
 
 ///|
-pub extend IntervalFun with Eq::{not_equal, equal}
-
-///|
-pub extend IntervalFun with Debug::{to_repr}
-
-///|
-pub extend IntervalFun with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend IntervalFun with Hash::{hash, hash_combine}
-///|
 /// `eval_interval_fun`
 pub fn eval_interval_fun(x37 : Int64, x38 : IntervalFun, x39 : @list.List[(@kernel.Term, @kernel.Thm)], x40 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let pp = x37

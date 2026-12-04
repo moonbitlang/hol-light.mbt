@@ -42,16 +42,6 @@ pub(all) struct SectionInfo {
 }
 
 ///|
-pub extend SectionInfo with Eq::{not_equal, equal}
-
-///|
-pub extend SectionInfo with Debug::{to_repr}
-
-///|
-pub extend SectionInfo with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend SectionInfo with Hash::{hash, hash_combine}
-///|
 /// empty_section
 fn step_2() -> Unit {
   empty_section_c.set(SectionInfo::{ vars: @list.List([]), hyps: @list.List([]), types: @list.List([]), lemmas: @list.List([]) })

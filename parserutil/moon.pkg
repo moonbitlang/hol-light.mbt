@@ -1,4 +1,3 @@
 import {
   "moonbitlang/core/list",
-  "moonbitlang/core/debug",
 }

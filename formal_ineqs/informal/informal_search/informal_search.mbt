@@ -12,16 +12,6 @@ pub(all) struct SearchOptions {
 }
 
 ///|
-pub extend SearchOptions with Eq::{not_equal, equal}
-
-///|
-pub extend SearchOptions with Debug::{to_repr}
-
-///|
-pub extend SearchOptions with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend SearchOptions with Hash::{hash, hash_combine}
-///|
 /// `find_max`
 pub fn[TA : Compare] find_max(x1 : @list.List[TA]) -> ((TA, Int64)) raise {
   let s = x1

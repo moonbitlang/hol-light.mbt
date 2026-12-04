@@ -106,32 +106,12 @@ pub(all) enum Litmat[TA] {
   Lit((Int64, @list.List[@meson.FolTerm]))
   Mat((TA, @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]))
 }
-pub fn[TA : Compare] Litmat::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] Litmat::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Litmat::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Litmat::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] Litmat::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] Litmat::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] Litmat::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Litmat::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] Litmat::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] Litmat::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum LitmatExt[TA] {
   Litext((@list.List[Litmat[TA]], @list.List[Litmat[TA]]), @list.List[Litmat[TA]])
   Matext(Int64, (@list.List[Litmat[TA]], @list.List[Litmat[TA]]), ((Int64, @list.List[TA]), (@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])], @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]), LitmatExt[TA]))
 }
-pub fn[TA : Compare] LitmatExt::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] LitmatExt::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] LitmatExt::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] LitmatExt::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] LitmatExt::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] LitmatExt::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] LitmatExt::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] LitmatExt::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] LitmatExt::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] LitmatExt::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Proof[TA, TB] {
@@ -139,16 +119,6 @@ pub(all) enum Proof[TA, TB] {
   Reduction
   Extension(TB, @list.List[(TA, Proof[TA, TB])])
 }
-pub fn[TA : Compare, TB : Compare] Proof::compare(Self[TA, TB], Self[TA, TB]) -> Int32
-pub fn[TA : Eq, TB : Eq] Proof::equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Proof::ge(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Proof::gt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Hash, TB : Hash] Proof::hash(Self[TA, TB]) -> Int32
-pub fn[TA : Hash, TB : Hash] Proof::hash_combine(Self[TA, TB], Hasher) -> Unit
-pub fn[TA : Compare, TB : Compare] Proof::le(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Compare, TB : Compare] Proof::lt(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : Eq, TB : Eq] Proof::not_equal(Self[TA, TB], Self[TA, TB]) -> Bool
-pub fn[TA : @debug.Debug, TB : @debug.Debug] Proof::to_repr(Self[TA, TB]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Proof1[TA, TB, TC, TD] {
@@ -157,16 +127,6 @@ pub(all) enum Proof1[TA, TB, TC, TD] {
   Decomposition(TB, TC, @list.List[(TA, Proof1[TA, TB, TC, TD])])
   Extension(TB, TD, @list.List[(TA, Proof1[TA, TB, TC, TD])])
 }
-pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::compare(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Int32
-pub fn[TA : Eq, TB : Eq, TC : Eq, TD : Eq] Proof1::equal(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::ge(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::gt(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : Hash, TB : Hash, TC : Hash, TD : Hash] Proof1::hash(Self[TA, TB, TC, TD]) -> Int32
-pub fn[TA : Hash, TB : Hash, TC : Hash, TD : Hash] Proof1::hash_combine(Self[TA, TB, TC, TD], Hasher) -> Unit
-pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::le(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : Compare, TB : Compare, TC : Compare, TD : Compare] Proof1::lt(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : Eq, TB : Eq, TC : Eq, TD : Eq] Proof1::not_equal(Self[TA, TB, TC, TD], Self[TA, TB, TC, TD]) -> Bool
-pub fn[TA : @debug.Debug, TB : @debug.Debug, TC : @debug.Debug, TD : @debug.Debug] Proof1::to_repr(Self[TA, TB, TC, TD]) -> @debug.Repr
 
 pub(all) struct ReconData {
   problem : @kernel.Thm
@@ -184,16 +144,6 @@ pub(all) struct SearchOpts {
   improved_regularity : Bool
   add_eq_symmetry : Bool
 }
-pub fn SearchOpts::compare(Self, Self) -> Int32
-pub fn SearchOpts::equal(Self, Self) -> Bool
-pub fn SearchOpts::ge(Self, Self) -> Bool
-pub fn SearchOpts::gt(Self, Self) -> Bool
-pub fn SearchOpts::hash(Self) -> Int32
-pub fn SearchOpts::hash_combine(Self, Hasher) -> Unit
-pub fn SearchOpts::le(Self, Self) -> Bool
-pub fn SearchOpts::lt(Self, Self) -> Bool
-pub fn SearchOpts::not_equal(Self, Self) -> Bool
-pub fn SearchOpts::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 pub type Clause[TA] = @list.List[Litmat[TA]]

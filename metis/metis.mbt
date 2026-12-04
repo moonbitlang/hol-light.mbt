@@ -846,16 +846,6 @@ pub(all) enum Term {
 }
 
 ///|
-pub extend Term with Eq::{not_equal, equal}
-
-///|
-pub extend Term with Debug::{to_repr}
-
-///|
-pub extend Term with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Term with Hash::{hash, hash_combine}
-///|
 pub impl Compare for Term with fn compare(self, other) {
   if physical_equal(self, other) {
     return 0
@@ -1729,16 +1719,6 @@ pub(all) enum Subst {
   Subst(@sorted_map.SortedMap[Name, Term])
 }
 
-///|
-pub extend Subst with Eq::{not_equal, equal}
-
-///|
-pub extend Subst with Debug::{to_repr}
-
-///|
-pub extend Subst with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Subst with Hash::{hash, hash_combine}
 ///|
 /// empty
 fn step_42() -> Unit {
@@ -2903,16 +2883,6 @@ pub(all) enum Formula {
   Exists(Var, Formula)
 }
 
-///|
-pub extend Formula with Eq::{not_equal, equal}
-
-///|
-pub extend Formula with Debug::{to_repr}
-
-///|
-pub extend Formula with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Formula with Hash::{hash, hash_combine}
 ///|
 /// `mkBoolean`
 pub fn mkboolean(x2045 : Bool) -> Formula {
@@ -5082,32 +5052,12 @@ pub(all) enum InferenceType {
 }
 
 ///|
-pub extend InferenceType with Eq::{not_equal, equal}
-
-///|
-pub extend InferenceType with Debug::{to_repr}
-
-///|
-pub extend InferenceType with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend InferenceType with Hash::{hash, hash_combine}
-///|
 /// `thm`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Thm {
   Thm(Clause, (InferenceType, @list.List[Thm]))
 }
 
-///|
-pub extend Thm with Eq::{not_equal, equal}
-
-///|
-pub extend Thm with Debug::{to_repr}
-
-///|
-pub extend Thm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Thm with Hash::{hash, hash_combine}
 ///|
 /// `inference`
 pub type Inference = (InferenceType, @list.List[Thm])
@@ -5424,16 +5374,6 @@ pub(all) enum Inference1 {
   Equality(Literal, Path, Term)
 }
 
-///|
-pub extend Inference1 with Eq::{not_equal, equal}
-
-///|
-pub extend Inference1 with Debug::{to_repr}
-
-///|
-pub extend Inference1 with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Inference1 with Hash::{hash, hash_combine}
 ///|
 /// `parents`
 pub fn parents(x3012 : Inference1) -> @list.List[Thm] {
@@ -7300,16 +7240,6 @@ pub(all) enum Edge {
 }
 
 ///|
-pub extend Edge with Eq::{not_equal, equal}
-
-///|
-pub extend Edge with Debug::{to_repr}
-
-///|
-pub extend Edge with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Edge with Hash::{hash, hash_combine}
-///|
 /// `joinStatus`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum JoinStatus {
@@ -7318,16 +7248,6 @@ pub(all) enum JoinStatus {
   Apart
 }
 
-///|
-pub extend JoinStatus with Eq::{not_equal, equal}
-
-///|
-pub extend JoinStatus with Debug::{to_repr}
-
-///|
-pub extend JoinStatus with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend JoinStatus with Hash::{hash, hash_combine}
 ///|
 /// `joinEdge`
 fn joinedge(x3269 : Subst, x3270 : Edge) -> JoinStatus raise {
@@ -7764,16 +7684,6 @@ pub(all) struct Size {
 }
 
 ///|
-pub extend Size with Eq::{not_equal, equal}
-
-///|
-pub extend Size with Debug::{to_repr}
-
-///|
-pub extend Size with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Size with Hash::{hash, hash_combine}
-///|
 /// `element`
 pub type Element = Int64
 
@@ -8201,16 +8111,6 @@ pub(all) struct FixedMap {
   relationmap : @sorted_map.SortedMap[NameArity, Name]
 }
 
-///|
-pub extend FixedMap with Eq::{not_equal, equal}
-
-///|
-pub extend FixedMap with Debug::{to_repr}
-
-///|
-pub extend FixedMap with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend FixedMap with Hash::{hash, hash_combine}
 ///|
 /// `mapFixed`
 fn mapfixed(x3370 : FixedMap, x3371 : Fixed) -> Fixed raise {
@@ -10679,16 +10579,6 @@ pub(all) enum Valuation {
 }
 
 ///|
-pub extend Valuation with Eq::{not_equal, equal}
-
-///|
-pub extend Valuation with Debug::{to_repr}
-
-///|
-pub extend Valuation with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Valuation with Hash::{hash, hash_combine}
-///|
 /// emptyValuation
 fn step_196() -> Unit {
   emptyvaluation_c.set(Valuation::Valuation(@sorted_map.SortedMap::empty()))
@@ -10871,12 +10761,6 @@ pub(all) enum Table {
   Forgetful_table
   Array_table(FixedArray[Int64])
 }
-
-///|
-pub extend Table with Eq::{not_equal, equal}
-
-///|
-pub extend Table with Debug::{to_repr}
 
 ///|
 /// `newTable`
@@ -11592,16 +11476,6 @@ pub(all) enum ModelTerm {
 }
 
 ///|
-pub extend ModelTerm with Eq::{not_equal, equal}
-
-///|
-pub extend ModelTerm with Debug::{to_repr}
-
-///|
-pub extend ModelTerm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend ModelTerm with Hash::{hash, hash_combine}
-///|
 /// `modelTerm`
 fn modelterm(
   x3950 : Model,
@@ -11631,16 +11505,6 @@ pub(all) enum Perturbation {
   Relation_perturbation((RelationName, @list.List[Element]), Bool)
 }
 
-///|
-pub extend Perturbation with Eq::{not_equal, equal}
-
-///|
-pub extend Perturbation with Debug::{to_repr}
-
-///|
-pub extend Perturbation with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Perturbation with Hash::{hash, hash_combine}
 ///|
 /// `perturb`
 fn perturb(x3955 : Model, x3956 : Perturbation) -> Unit raise {
@@ -11942,16 +11806,6 @@ pub(all) enum Qterm {
 }
 
 ///|
-pub extend Qterm with Eq::{not_equal, equal}
-
-///|
-pub extend Qterm with Debug::{to_repr}
-
-///|
-pub extend Qterm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Qterm with Hash::{hash, hash_combine}
-///|
 /// `cmp`
 fn cmp(x4002 : @list.List[(Qterm, Qterm)]) -> Int64 raise {
   match x4002 {
@@ -12205,16 +12059,6 @@ pub(all) struct Parameters1 {
 }
 
 ///|
-pub extend Parameters1 with Eq::{not_equal, equal}
-
-///|
-pub extend Parameters1 with Debug::{to_repr}
-
-///|
-pub extend Parameters1 with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Parameters1 with Hash::{hash, hash_combine}
-///|
 /// `net`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Net[TA] {
@@ -12224,32 +12068,12 @@ pub(all) enum Net[TA] {
 }
 
 ///|
-pub extend Net with Eq::{not_equal, equal}
-
-///|
-pub extend Net with Debug::{to_repr}
-
-///|
-pub extend Net with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Net with Hash::{hash, hash_combine}
-///|
 /// `termNet`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum TermNet[TA] {
   Net(Parameters1, Int64, (Int64, Net[(Int64, TA)])?)
 }
 
-///|
-pub extend TermNet with Eq::{not_equal, equal}
-
-///|
-pub extend TermNet with Debug::{to_repr}
-
-///|
-pub extend TermNet with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend TermNet with Hash::{hash, hash_combine}
 ///|
 /// `newNet`
 fn[TA] newnet(x4039 : Parameters1) -> TermNet[TA] {
@@ -13359,16 +13183,6 @@ pub(all) struct LiteralNet[TA] {
 }
 
 ///|
-pub extend LiteralNet with Eq::{not_equal, equal}
-
-///|
-pub extend LiteralNet with Debug::{to_repr}
-
-///|
-pub extend LiteralNet with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend LiteralNet with Hash::{hash, hash_combine}
-///|
 /// `newNet`
 fn[TA] newnet_v2(x4163 : Parameters1) -> LiteralNet[TA] {
   let parm = x4163
@@ -13700,16 +13514,6 @@ pub(all) struct NonunitT[TA] {
 }
 
 ///|
-pub extend NonunitT with Eq::{not_equal, equal}
-
-///|
-pub extend NonunitT with Debug::{to_repr}
-
-///|
-pub extend NonunitT with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend NonunitT with Hash::{hash, hash_combine}
-///|
 /// `subsume`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) struct Subsume[TA] {
@@ -13718,16 +13522,6 @@ pub(all) struct Subsume[TA] {
   nonunit : NonunitT[TA]
 }
 
-///|
-pub extend Subsume with Eq::{not_equal, equal}
-
-///|
-pub extend Subsume with Debug::{to_repr}
-
-///|
-pub extend Subsume with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Subsume with Hash::{hash, hash_combine}
 ///|
 /// `newSubsume`
 fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] {
@@ -14421,16 +14215,6 @@ pub(all) enum Weight {
 }
 
 ///|
-pub extend Weight with Eq::{not_equal, equal}
-
-///|
-pub extend Weight with Debug::{to_repr}
-
-///|
-pub extend Weight with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Weight with Hash::{hash, hash_combine}
-///|
 /// weightEmpty
 fn step_209() -> Unit {
   weightempty_c.set(@sorted_map.SortedMap::empty())
@@ -14800,16 +14584,6 @@ pub(all) enum Orient {
   Right_to_left
 }
 
-///|
-pub extend Orient with Eq::{not_equal, equal}
-
-///|
-pub extend Orient with Debug::{to_repr}
-
-///|
-pub extend Orient with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Orient with Hash::{hash, hash_combine}
 ///|
 /// `toStringOrient`
 fn tostringorient(x4357 : Orient) -> String {
@@ -16341,16 +16115,6 @@ pub(all) enum Units {
 }
 
 ///|
-pub extend Units with Eq::{not_equal, equal}
-
-///|
-pub extend Units with Debug::{to_repr}
-
-///|
-pub extend Units with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Units with Hash::{hash, hash_combine}
-///|
 /// empty
 fn step_213() -> Unit {
   empty_v26_c.set(Units::Units(newnet_v2(Parameters1::{ fifo: false, })))
@@ -16591,16 +16355,6 @@ pub(all) enum LiteralOrder {
   Positive_literal_order
 }
 
-///|
-pub extend LiteralOrder with Eq::{not_equal, equal}
-
-///|
-pub extend LiteralOrder with Debug::{to_repr}
-
-///|
-pub extend LiteralOrder with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend LiteralOrder with Hash::{hash, hash_combine}
 ///|
 /// `parameters`
 pub(all) struct Parameters4 {
@@ -17208,16 +16962,6 @@ pub(all) struct AxCjThm {
 }
 
 ///|
-pub extend AxCjThm with Eq::{not_equal, equal}
-
-///|
-pub extend AxCjThm with Debug::{to_repr}
-
-///|
-pub extend AxCjThm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend AxCjThm with Hash::{hash, hash_combine}
-///|
 /// `ax_cj_cl`
 pub(all) struct AxCjCl {
   axioms_cl : @list.List[Clause1]
@@ -17233,16 +16977,6 @@ pub(all) struct Simplify {
   rewrites : Bool
 }
 
-///|
-pub extend Simplify with Eq::{not_equal, equal}
-
-///|
-pub extend Simplify with Debug::{to_repr}
-
-///|
-pub extend Simplify with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Simplify with Hash::{hash, hash_combine}
 ///|
 /// `parameters`
 pub(all) struct Parameters5 {
@@ -19036,16 +18770,6 @@ pub(all) enum Decision {
   Satisfiable(@list.List[Thm])
 }
 
-///|
-pub extend Decision with Eq::{not_equal, equal}
-
-///|
-pub extend Decision with Debug::{to_repr}
-
-///|
-pub extend Decision with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Decision with Hash::{hash, hash_combine}
 ///|
 /// `state`
 pub(all) enum State {

@@ -50,16 +50,6 @@ pub(all) struct PolyCoeff {
   sign_high_th : @kernel.Thm
   sign_low_th : @kernel.Thm
 }
-pub fn PolyCoeff::compare(Self, Self) -> Int32
-pub fn PolyCoeff::equal(Self, Self) -> Bool
-pub fn PolyCoeff::ge(Self, Self) -> Bool
-pub fn PolyCoeff::gt(Self, Self) -> Bool
-pub fn PolyCoeff::hash(Self) -> Int32
-pub fn PolyCoeff::hash_combine(Self, Hasher) -> Unit
-pub fn PolyCoeff::le(Self, Self) -> Bool
-pub fn PolyCoeff::lt(Self, Self) -> Bool
-pub fn PolyCoeff::not_equal(Self, Self) -> Bool
-pub fn PolyCoeff::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

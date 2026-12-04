@@ -1,7 +1,6 @@
 import {
   "bobzhang/hol_light/num",
   "bobzhang/hol_light/printer",
-  "moonbitlang/core/debug",
   "moonbitlang/core/string",
   "moonbitlang/core/encoding/utf8",
 }

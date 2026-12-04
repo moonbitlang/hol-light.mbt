@@ -631,7 +631,7 @@ fn ordav(env : @list.List[(Term, Term)], x1 : Term, x2 : Term) -> Int32 {
       return 1
     }
   }
-  x1.compare(x2)
+  Compare::compare(x1, x2)
 }
 
 ///|
@@ -641,7 +641,7 @@ fn orda(env : @list.List[(Term, Term)], tm1 : Term, tm2 : Term) -> Int32 {
   }
   match (tm1, tm2) {
     (Var(_), Var(_)) => ordav(env, tm1, tm2)
-    (Const(_), Const(_)) => tm1.compare(tm2)
+    (Const(_), Const(_)) => Compare::compare(tm1, tm2)
     (Comb(s1, t1), Comb(s2, t2)) => {
       let c = orda(env, s1, s2)
       if c != 0 {
@@ -651,7 +651,7 @@ fn orda(env : @list.List[(Term, Term)], tm1 : Term, tm2 : Term) -> Int32 {
       }
     }
     (Abs(Var(_, ty1) as x1, t1), Abs(Var(_, ty2) as x2, t2)) => {
-      let c = ty1.compare(ty2)
+      let c = Compare::compare(ty1, ty2)
       if c != 0 {
         c
       } else {
@@ -977,7 +977,7 @@ pub fn new_basic_definition(tm : Term) -> Thm raise {
 /// structurally identical.
 fn sort_types(l : @list.List[HolType]) -> @list.List[HolType] {
   let arr = l.to_array()
-  arr.sort_by((a, b) => a.compare(b))
+  arr.sort_by((a, b) => Compare::compare(a, b))
   @list.List(arr)
 }
 

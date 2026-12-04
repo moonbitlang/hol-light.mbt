@@ -89,16 +89,6 @@ pub(all) struct MCellDomain {
   y : @list.List[(Bool, @bigint.BigInt, Int64)]
   w : @list.List[(Bool, @bigint.BigInt, Int64)]
 }
-pub fn MCellDomain::compare(Self, Self) -> Int32
-pub fn MCellDomain::equal(Self, Self) -> Bool
-pub fn MCellDomain::ge(Self, Self) -> Bool
-pub fn MCellDomain::gt(Self, Self) -> Bool
-pub fn MCellDomain::hash(Self) -> Int32
-pub fn MCellDomain::hash_combine(Self, Hasher) -> Unit
-pub fn MCellDomain::le(Self, Self) -> Bool
-pub fn MCellDomain::lt(Self, Self) -> Bool
-pub fn MCellDomain::not_equal(Self, Self) -> Bool
-pub fn MCellDomain::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct MTaylorInterval {
@@ -108,16 +98,6 @@ pub(all) struct MTaylorInterval {
   df : @list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]
   ddf : @list.List[@list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]]
 }
-pub fn MTaylorInterval::compare(Self, Self) -> Int32
-pub fn MTaylorInterval::equal(Self, Self) -> Bool
-pub fn MTaylorInterval::ge(Self, Self) -> Bool
-pub fn MTaylorInterval::gt(Self, Self) -> Bool
-pub fn MTaylorInterval::hash(Self) -> Int32
-pub fn MTaylorInterval::hash_combine(Self, Hasher) -> Unit
-pub fn MTaylorInterval::le(Self, Self) -> Bool
-pub fn MTaylorInterval::lt(Self, Self) -> Bool
-pub fn MTaylorInterval::not_equal(Self, Self) -> Bool
-pub fn MTaylorInterval::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

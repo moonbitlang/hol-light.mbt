@@ -36,8 +36,8 @@ test "bounded hash stays O(1) on exponentially shared DAGs" {
   for _ in 0..<100 {
     ty = Tyapp("fun", @list.List([ty, ty]))
   }
-  let ty_h = ty.hash()
-  @test.assert_eq(ty_h, ty.hash())
+  let ty_h = Hash::hash(ty)
+  @test.assert_eq(ty_h, Hash::hash(ty))
 
   let f_ty = Tyapp(
     "fun",
@@ -50,7 +50,7 @@ test "bounded hash stays O(1) on exponentially shared DAGs" {
     t1 = Comb(Comb(f, t1), t1)
     t2 = Comb(Comb(f, t2), t2)
   }
-  @test.assert_eq(t1.hash(), t2.hash())
+  @test.assert_eq(Hash::hash(t1), Hash::hash(t2))
   let th = refl(t1)
-  @test.assert_eq(th.hash(), refl(t2).hash())
+  @test.assert_eq(Hash::hash(th), Hash::hash(refl(t2)))
 }

@@ -11,16 +11,6 @@ pub(all) struct MCellDomain {
 }
 
 ///|
-pub extend MCellDomain with Eq::{not_equal, equal}
-
-///|
-pub extend MCellDomain with Debug::{to_repr}
-
-///|
-pub extend MCellDomain with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend MCellDomain with Hash::{hash, hash_combine}
-///|
 /// `m_taylor_interval`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) struct MTaylorInterval {
@@ -31,16 +21,6 @@ pub(all) struct MTaylorInterval {
   ddf : @list.List[@list.List[@informal_interval.Interval]]
 }
 
-///|
-pub extend MTaylorInterval with Eq::{not_equal, equal}
-
-///|
-pub extend MTaylorInterval with Debug::{to_repr}
-
-///|
-pub extend MTaylorInterval with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend MTaylorInterval with Hash::{hash, hash_combine}
 ///|
 /// float_0
 fn step_1() -> Unit {

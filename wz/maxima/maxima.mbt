@@ -170,16 +170,6 @@ pub(all) enum WzMaximaObject {
 }
 
 ///|
-pub extend WzMaximaObject with Eq::{not_equal, equal}
-
-///|
-pub extend WzMaximaObject with Debug::{to_repr}
-
-///|
-pub extend WzMaximaObject with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend WzMaximaObject with Hash::{hash, hash_combine}
-///|
 /// `wz_maxima_tokens`
 pub fn wz_maxima_tokens(x17 : String) -> @list.List[String] raise {
   let s = x17

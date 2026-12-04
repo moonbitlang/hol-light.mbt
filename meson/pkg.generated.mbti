@@ -63,32 +63,12 @@ pub(all) enum FolForm {
   Disj(FolForm, FolForm)
   Forallq(Int64, FolForm)
 }
-pub fn FolForm::compare(Self, Self) -> Int32
-pub fn FolForm::equal(Self, Self) -> Bool
-pub fn FolForm::ge(Self, Self) -> Bool
-pub fn FolForm::gt(Self, Self) -> Bool
-pub fn FolForm::hash(Self) -> Int32
-pub fn FolForm::hash_combine(Self, Hasher) -> Unit
-pub fn FolForm::le(Self, Self) -> Bool
-pub fn FolForm::lt(Self, Self) -> Bool
-pub fn FolForm::not_equal(Self, Self) -> Bool
-pub fn FolForm::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum FolTerm {
   Fvar(Int64)
   Fnapp(Int64, @list.List[FolTerm])
 }
-pub fn FolTerm::compare(Self, Self) -> Int32
-pub fn FolTerm::equal(Self, Self) -> Bool
-pub fn FolTerm::ge(Self, Self) -> Bool
-pub fn FolTerm::gt(Self, Self) -> Bool
-pub fn FolTerm::hash(Self) -> Int32
-pub fn FolTerm::hash_combine(Self, Hasher) -> Unit
-pub fn FolTerm::le(Self, Self) -> Bool
-pub fn FolTerm::lt(Self, Self) -> Bool
-pub fn FolTerm::not_equal(Self, Self) -> Bool
-pub fn FolTerm::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 pub type FolAtom = (Int64, @list.List[FolTerm])

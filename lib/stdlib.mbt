@@ -254,9 +254,6 @@ pub(all) suberror SysError {
 }
 
 ///|
-pub extend SysError with @debug.Debug::{to_repr}
-
-///|
 let temp_file_count : Ref[Int32] = Ref::{ val: 0, }
 
 ///|

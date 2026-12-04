@@ -410,16 +410,6 @@ pub(all) enum Pattern {
 }
 
 ///|
-pub extend Pattern with Eq::{not_equal, equal}
-
-///|
-pub extend Pattern with Debug::{to_repr}
-
-///|
-pub extend Pattern with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Pattern with Hash::{hash, hash_combine}
-///|
 /// `check_arg_form`
 fn check_arg_form(
   x43 : @kernel.Term,

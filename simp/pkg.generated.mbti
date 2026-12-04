@@ -173,7 +173,6 @@ pub struct GconvOf[C] {
   priority : Int32
   conv : C
 }
-pub fn[C] GconvOf::net_compare(Self[C], Self[C]) -> Int32?
 pub impl[C] @nets.NetCompare for GconvOf[C]
 
 pub struct Prover {

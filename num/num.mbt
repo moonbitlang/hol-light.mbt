@@ -33,12 +33,6 @@ pub impl Show for InvalidArgument with fn output(self, logger) {
 }
 
 ///|
-pub extend InvalidArgument with Show::{output, to_string}
-
-///|
-pub extend InvalidArgument with @debug.Debug::{to_repr}
-
-///|
 /// OCaml's `Division_by_zero` exception (not a `Failure`).
 #derive(Debug)
 pub(all) suberror DivisionByZero
@@ -211,39 +205,6 @@ pub impl Compare for Num with fn compare(a, b) {
 }
 
 ///|
-pub extend Num with Eq::{equal, not_equal}
-
-///|
-pub extend Num with Hash::{hash, hash_combine}
-
-///|
-pub extend Num with Show::{output}
-
-///|
-pub extend Num with @debug.Debug::{to_repr}
-
-///|
-pub extend Num with Add::{add}
-
-///|
-pub extend Num with Sub::{sub}
-
-///|
-pub extend Num with Mul::{mul}
-
-///|
-pub extend Num with Neg::{neg}
-
-///|
-pub extend DivisionByZero with Show::{output, to_string}
-
-///|
-pub extend DivisionByZero with @debug.Debug::{to_repr}
-
-///|
-pub extend Num with Compare::{compare, lt, le, gt, ge}
-
-///|
 /// `+/`
 pub fn add_num(a : Num, b : Num) -> Num {
   a + b
@@ -303,7 +264,7 @@ pub fn pred_num(a : Num) -> Num {
 
 ///|
 pub fn compare_num(a : Num, b : Num) -> Int32 {
-  a.compare(b)
+  Compare::compare(a, b)
 }
 
 ///|

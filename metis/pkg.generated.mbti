@@ -395,16 +395,6 @@ pub(all) struct AxCjThm {
   axioms_thm : @list.List[Thm]
   conjecture_thm : @list.List[Thm]
 }
-pub fn AxCjThm::compare(Self, Self) -> Int32
-pub fn AxCjThm::equal(Self, Self) -> Bool
-pub fn AxCjThm::ge(Self, Self) -> Bool
-pub fn AxCjThm::gt(Self, Self) -> Bool
-pub fn AxCjThm::hash(Self) -> Int32
-pub fn AxCjThm::hash_combine(Self, Hasher) -> Unit
-pub fn AxCjThm::le(Self, Self) -> Bool
-pub fn AxCjThm::lt(Self, Self) -> Bool
-pub fn AxCjThm::not_equal(Self, Self) -> Bool
-pub fn AxCjThm::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Clause1 {
   Clause(ClauseInfo)
@@ -421,32 +411,12 @@ pub(all) enum Decision {
   Contradiction(Thm)
   Satisfiable(@list.List[Thm])
 }
-pub fn Decision::compare(Self, Self) -> Int32
-pub fn Decision::equal(Self, Self) -> Bool
-pub fn Decision::ge(Self, Self) -> Bool
-pub fn Decision::gt(Self, Self) -> Bool
-pub fn Decision::hash(Self) -> Int32
-pub fn Decision::hash_combine(Self, Hasher) -> Unit
-pub fn Decision::le(Self, Self) -> Bool
-pub fn Decision::lt(Self, Self) -> Bool
-pub fn Decision::not_equal(Self, Self) -> Bool
-pub fn Decision::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Edge {
   Factor_edge((String, @list.List[Term]), (String, @list.List[Term]))
   Refl_edge(Term, Term)
 }
-pub fn Edge::compare(Self, Self) -> Int32
-pub fn Edge::equal(Self, Self) -> Bool
-pub fn Edge::ge(Self, Self) -> Bool
-pub fn Edge::gt(Self, Self) -> Bool
-pub fn Edge::hash(Self) -> Int32
-pub fn Edge::hash_combine(Self, Hasher) -> Unit
-pub fn Edge::le(Self, Self) -> Bool
-pub fn Edge::lt(Self, Self) -> Bool
-pub fn Edge::not_equal(Self, Self) -> Bool
-pub fn Edge::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Fixed {
   functions : @sorted_map.SortedMap[(String, Int64), (Size) -> (@list.List[Int64]) -> Int64? raise]
@@ -458,16 +428,6 @@ pub(all) struct FixedMap {
   functionmap : @sorted_map.SortedMap[(String, Int64), String]
   relationmap : @sorted_map.SortedMap[(String, Int64), String]
 }
-pub fn FixedMap::compare(Self, Self) -> Int32
-pub fn FixedMap::equal(Self, Self) -> Bool
-pub fn FixedMap::ge(Self, Self) -> Bool
-pub fn FixedMap::gt(Self, Self) -> Bool
-pub fn FixedMap::hash(Self) -> Int32
-pub fn FixedMap::hash_combine(Self, Hasher) -> Unit
-pub fn FixedMap::le(Self, Self) -> Bool
-pub fn FixedMap::lt(Self, Self) -> Bool
-pub fn FixedMap::not_equal(Self, Self) -> Bool
-pub fn FixedMap::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Formula {
@@ -482,16 +442,6 @@ pub(all) enum Formula {
   Forall(String, Formula)
   Exists(String, Formula)
 }
-pub fn Formula::compare(Self, Self) -> Int32
-pub fn Formula::equal(Self, Self) -> Bool
-pub fn Formula::ge(Self, Self) -> Bool
-pub fn Formula::gt(Self, Self) -> Bool
-pub fn Formula::hash(Self) -> Int32
-pub fn Formula::hash_combine(Self, Hasher) -> Unit
-pub fn Formula::le(Self, Self) -> Bool
-pub fn Formula::lt(Self, Self) -> Bool
-pub fn Formula::not_equal(Self, Self) -> Bool
-pub fn Formula::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Inference1 {
@@ -502,16 +452,6 @@ pub(all) enum Inference1 {
   Refl(Term)
   Equality((Bool, (String, @list.List[Term])), @list.List[Int64], Term)
 }
-pub fn Inference1::compare(Self, Self) -> Int32
-pub fn Inference1::equal(Self, Self) -> Bool
-pub fn Inference1::ge(Self, Self) -> Bool
-pub fn Inference1::gt(Self, Self) -> Bool
-pub fn Inference1::hash(Self) -> Int32
-pub fn Inference1::hash_combine(Self, Hasher) -> Unit
-pub fn Inference1::le(Self, Self) -> Bool
-pub fn Inference1::lt(Self, Self) -> Bool
-pub fn Inference1::not_equal(Self, Self) -> Bool
-pub fn Inference1::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum InferenceType {
@@ -523,16 +463,6 @@ pub(all) enum InferenceType {
   Refl
   Equality
 }
-pub fn InferenceType::compare(Self, Self) -> Int32
-pub fn InferenceType::equal(Self, Self) -> Bool
-pub fn InferenceType::ge(Self, Self) -> Bool
-pub fn InferenceType::gt(Self, Self) -> Bool
-pub fn InferenceType::hash(Self) -> Int32
-pub fn InferenceType::hash_combine(Self, Hasher) -> Unit
-pub fn InferenceType::le(Self, Self) -> Bool
-pub fn InferenceType::lt(Self, Self) -> Bool
-pub fn InferenceType::not_equal(Self, Self) -> Bool
-pub fn InferenceType::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum JoinStatus {
@@ -540,16 +470,6 @@ pub(all) enum JoinStatus {
   Joinable(Subst)
   Apart
 }
-pub fn JoinStatus::compare(Self, Self) -> Int32
-pub fn JoinStatus::equal(Self, Self) -> Bool
-pub fn JoinStatus::ge(Self, Self) -> Bool
-pub fn JoinStatus::gt(Self, Self) -> Bool
-pub fn JoinStatus::hash(Self) -> Int32
-pub fn JoinStatus::hash_combine(Self, Hasher) -> Unit
-pub fn JoinStatus::le(Self, Self) -> Bool
-pub fn JoinStatus::lt(Self, Self) -> Bool
-pub fn JoinStatus::not_equal(Self, Self) -> Bool
-pub fn JoinStatus::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Kbo {
   weight : ((String, Int64)) -> Int64 raise
@@ -561,16 +481,6 @@ pub(all) struct LiteralNet[TA] {
   positive : TermNet[TA]
   negative : TermNet[TA]
 }
-pub fn[TA : Compare] LiteralNet::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] LiteralNet::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] LiteralNet::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] LiteralNet::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] LiteralNet::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] LiteralNet::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] LiteralNet::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] LiteralNet::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] LiteralNet::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] LiteralNet::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum LiteralOrder {
@@ -578,16 +488,6 @@ pub(all) enum LiteralOrder {
   Unsigned_literal_order
   Positive_literal_order
 }
-pub fn LiteralOrder::compare(Self, Self) -> Int32
-pub fn LiteralOrder::equal(Self, Self) -> Bool
-pub fn LiteralOrder::ge(Self, Self) -> Bool
-pub fn LiteralOrder::gt(Self, Self) -> Bool
-pub fn LiteralOrder::hash(Self) -> Int32
-pub fn LiteralOrder::hash_combine(Self, Hasher) -> Unit
-pub fn LiteralOrder::le(Self, Self) -> Bool
-pub fn LiteralOrder::lt(Self, Self) -> Bool
-pub fn LiteralOrder::not_equal(Self, Self) -> Bool
-pub fn LiteralOrder::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Model {
   sizem : Int64
@@ -610,16 +510,6 @@ pub(all) enum ModelTerm {
   Model_var
   Model_fn(String, @list.List[ModelTerm], @list.List[Int64])
 }
-pub fn ModelTerm::compare(Self, Self) -> Int32
-pub fn ModelTerm::equal(Self, Self) -> Bool
-pub fn ModelTerm::ge(Self, Self) -> Bool
-pub fn ModelTerm::gt(Self, Self) -> Bool
-pub fn ModelTerm::hash(Self) -> Int32
-pub fn ModelTerm::hash_combine(Self, Hasher) -> Unit
-pub fn ModelTerm::le(Self, Self) -> Bool
-pub fn ModelTerm::lt(Self, Self) -> Bool
-pub fn ModelTerm::not_equal(Self, Self) -> Bool
-pub fn ModelTerm::to_repr(Self) -> @debug.Repr
 
 pub(all) enum NeqConvs {
   Neq_convs(@sorted_map.SortedMap[(Bool, (String, @list.List[Term])), (Term) -> (Term, Thm) raise])
@@ -631,16 +521,6 @@ pub(all) enum Net[TA] {
   Single(Qterm, Net[TA])
   Multiple(Net[TA]?, @sorted_map.SortedMap[(String, Int64), Net[TA]])
 }
-pub fn[TA : Compare] Net::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] Net::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Net::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Net::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] Net::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] Net::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] Net::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Net::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] Net::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] Net::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct NonunitT[TA] {
@@ -649,32 +529,12 @@ pub(all) struct NonunitT[TA] {
   fstlits : LiteralNet[(Int64, Int64)]
   sndlits : LiteralNet[(Int64, Int64)]
 }
-pub fn[TA : Compare] NonunitT::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] NonunitT::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] NonunitT::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] NonunitT::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] NonunitT::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] NonunitT::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] NonunitT::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] NonunitT::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] NonunitT::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] NonunitT::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Orient {
   Left_to_right
   Right_to_left
 }
-pub fn Orient::compare(Self, Self) -> Int32
-pub fn Orient::equal(Self, Self) -> Bool
-pub fn Orient::ge(Self, Self) -> Bool
-pub fn Orient::gt(Self, Self) -> Bool
-pub fn Orient::hash(Self) -> Int32
-pub fn Orient::hash_combine(Self, Hasher) -> Unit
-pub fn Orient::le(Self, Self) -> Bool
-pub fn Orient::lt(Self, Self) -> Bool
-pub fn Orient::not_equal(Self, Self) -> Bool
-pub fn Orient::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Parameters {
   sizep : Int64
@@ -685,16 +545,6 @@ pub(all) struct Parameters {
 pub(all) struct Parameters1 {
   fifo : Bool
 }
-pub fn Parameters1::compare(Self, Self) -> Int32
-pub fn Parameters1::equal(Self, Self) -> Bool
-pub fn Parameters1::ge(Self, Self) -> Bool
-pub fn Parameters1::gt(Self, Self) -> Bool
-pub fn Parameters1::hash(Self) -> Int32
-pub fn Parameters1::hash_combine(Self, Hasher) -> Unit
-pub fn Parameters1::le(Self, Self) -> Bool
-pub fn Parameters1::lt(Self, Self) -> Bool
-pub fn Parameters1::not_equal(Self, Self) -> Bool
-pub fn Parameters1::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Parameters4 {
   ordering : Kbo
@@ -725,32 +575,12 @@ pub(all) enum Perturbation {
   Function_perturbation((String, @list.List[Int64]), Int64)
   Relation_perturbation((String, @list.List[Int64]), Bool)
 }
-pub fn Perturbation::compare(Self, Self) -> Int32
-pub fn Perturbation::equal(Self, Self) -> Bool
-pub fn Perturbation::ge(Self, Self) -> Bool
-pub fn Perturbation::gt(Self, Self) -> Bool
-pub fn Perturbation::hash(Self) -> Int32
-pub fn Perturbation::hash_combine(Self, Hasher) -> Unit
-pub fn Perturbation::le(Self, Self) -> Bool
-pub fn Perturbation::lt(Self, Self) -> Bool
-pub fn Perturbation::not_equal(Self, Self) -> Bool
-pub fn Perturbation::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Qterm {
   Var
   Fn((String, Int64), @list.List[Qterm])
 }
-pub fn Qterm::compare(Self, Self) -> Int32
-pub fn Qterm::equal(Self, Self) -> Bool
-pub fn Qterm::ge(Self, Self) -> Bool
-pub fn Qterm::gt(Self, Self) -> Bool
-pub fn Qterm::hash(Self) -> Int32
-pub fn Qterm::hash_combine(Self, Hasher) -> Unit
-pub fn Qterm::le(Self, Self) -> Bool
-pub fn Qterm::lt(Self, Self) -> Bool
-pub fn Qterm::not_equal(Self, Self) -> Bool
-pub fn Qterm::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Resolution {
   Resolution(ResolutionT)
@@ -780,31 +610,11 @@ pub(all) struct Simplify {
   reduce : Bool
   rewrites : Bool
 }
-pub fn Simplify::compare(Self, Self) -> Int32
-pub fn Simplify::equal(Self, Self) -> Bool
-pub fn Simplify::ge(Self, Self) -> Bool
-pub fn Simplify::gt(Self, Self) -> Bool
-pub fn Simplify::hash(Self) -> Int32
-pub fn Simplify::hash_combine(Self, Hasher) -> Unit
-pub fn Simplify::le(Self, Self) -> Bool
-pub fn Simplify::lt(Self, Self) -> Bool
-pub fn Simplify::not_equal(Self, Self) -> Bool
-pub fn Simplify::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Size {
   size : Int64
 }
-pub fn Size::compare(Self, Self) -> Int32
-pub fn Size::equal(Self, Self) -> Bool
-pub fn Size::ge(Self, Self) -> Bool
-pub fn Size::gt(Self, Self) -> Bool
-pub fn Size::hash(Self) -> Int32
-pub fn Size::hash_combine(Self, Hasher) -> Unit
-pub fn Size::le(Self, Self) -> Bool
-pub fn Size::lt(Self, Self) -> Bool
-pub fn Size::not_equal(Self, Self) -> Bool
-pub fn Size::to_repr(Self) -> @debug.Repr
 
 pub(all) enum State {
   Decided(Decision)
@@ -815,16 +625,6 @@ pub(all) enum State {
 pub(all) enum Subst {
   Subst(@sorted_map.SortedMap[String, Term])
 }
-pub fn Subst::compare(Self, Self) -> Int32
-pub fn Subst::equal(Self, Self) -> Bool
-pub fn Subst::ge(Self, Self) -> Bool
-pub fn Subst::gt(Self, Self) -> Bool
-pub fn Subst::hash(Self) -> Int32
-pub fn Subst::hash_combine(Self, Hasher) -> Unit
-pub fn Subst::le(Self, Self) -> Bool
-pub fn Subst::lt(Self, Self) -> Bool
-pub fn Subst::not_equal(Self, Self) -> Bool
-pub fn Subst::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct Subsume[TA] {
@@ -832,25 +632,12 @@ pub(all) struct Subsume[TA] {
   unitn : LiteralNet[((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], TA)]
   nonunit : NonunitT[TA]
 }
-pub fn[TA : Compare] Subsume::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] Subsume::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Subsume::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Subsume::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] Subsume::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] Subsume::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] Subsume::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] Subsume::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] Subsume::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] Subsume::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Table {
   Forgetful_table
   Array_table(FixedArray[Int64])
 }
-pub fn Table::equal(Self, Self) -> Bool
-pub fn Table::not_equal(Self, Self) -> Bool
-pub fn Table::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Tables {
   domainsize : Int64
@@ -863,16 +650,6 @@ pub(all) enum Term {
   Var(String)
   Fn((String, @list.List[Term]))
 }
-pub fn Term::compare(Self, Self) -> Int32
-pub fn Term::equal(Self, Self) -> Bool
-pub fn Term::ge(Self, Self) -> Bool
-pub fn Term::gt(Self, Self) -> Bool
-pub fn Term::hash(Self) -> Int32
-pub fn Term::hash_combine(Self, Hasher) -> Unit
-pub fn Term::le(Self, Self) -> Bool
-pub fn Term::lt(Self, Self) -> Bool
-pub fn Term::not_equal(Self, Self) -> Bool
-pub fn Term::to_repr(Self) -> @debug.Repr
 pub impl Compare for Term
 
 #alias(AtomNet)
@@ -880,61 +657,21 @@ pub impl Compare for Term
 pub(all) enum TermNet[TA] {
   Net(Parameters1, Int64, (Int64, Net[(Int64, TA)])?)
 }
-pub fn[TA : Compare] TermNet::compare(Self[TA], Self[TA]) -> Int32
-pub fn[TA : Eq] TermNet::equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] TermNet::ge(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] TermNet::gt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Hash] TermNet::hash(Self[TA]) -> Int32
-pub fn[TA : Hash] TermNet::hash_combine(Self[TA], Hasher) -> Unit
-pub fn[TA : Compare] TermNet::le(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Compare] TermNet::lt(Self[TA], Self[TA]) -> Bool
-pub fn[TA : Eq] TermNet::not_equal(Self[TA], Self[TA]) -> Bool
-pub fn[TA : @debug.Debug] TermNet::to_repr(Self[TA]) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Thm {
   Thm(@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], (InferenceType, @list.List[Thm]))
 }
-pub fn Thm::compare(Self, Self) -> Int32
-pub fn Thm::equal(Self, Self) -> Bool
-pub fn Thm::ge(Self, Self) -> Bool
-pub fn Thm::gt(Self, Self) -> Bool
-pub fn Thm::hash(Self) -> Int32
-pub fn Thm::hash_combine(Self, Hasher) -> Unit
-pub fn Thm::le(Self, Self) -> Bool
-pub fn Thm::lt(Self, Self) -> Bool
-pub fn Thm::not_equal(Self, Self) -> Bool
-pub fn Thm::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Units {
   Units(LiteralNet[((Bool, (String, @list.List[Term])), Thm)])
 }
-pub fn Units::compare(Self, Self) -> Int32
-pub fn Units::equal(Self, Self) -> Bool
-pub fn Units::ge(Self, Self) -> Bool
-pub fn Units::gt(Self, Self) -> Bool
-pub fn Units::hash(Self) -> Int32
-pub fn Units::hash_combine(Self, Hasher) -> Unit
-pub fn Units::le(Self, Self) -> Bool
-pub fn Units::lt(Self, Self) -> Bool
-pub fn Units::not_equal(Self, Self) -> Bool
-pub fn Units::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum Valuation {
   Valuation(@sorted_map.SortedMap[String, Int64])
 }
-pub fn Valuation::compare(Self, Self) -> Int32
-pub fn Valuation::equal(Self, Self) -> Bool
-pub fn Valuation::ge(Self, Self) -> Bool
-pub fn Valuation::gt(Self, Self) -> Bool
-pub fn Valuation::hash(Self) -> Int32
-pub fn Valuation::hash_combine(Self, Hasher) -> Unit
-pub fn Valuation::le(Self, Self) -> Bool
-pub fn Valuation::lt(Self, Self) -> Bool
-pub fn Valuation::not_equal(Self, Self) -> Bool
-pub fn Valuation::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Waiting {
   Waiting(WaitingT)
@@ -950,16 +687,6 @@ pub(all) struct WaitingT {
 pub(all) enum Weight {
   Weight(@sorted_map.SortedMap[String, Int64], Int64)
 }
-pub fn Weight::compare(Self, Self) -> Int32
-pub fn Weight::equal(Self, Self) -> Bool
-pub fn Weight::ge(Self, Self) -> Bool
-pub fn Weight::gt(Self, Self) -> Bool
-pub fn Weight::hash(Self) -> Int32
-pub fn Weight::hash_combine(Self, Hasher) -> Unit
-pub fn Weight::le(Self, Self) -> Bool
-pub fn Weight::lt(Self, Self) -> Bool
-pub fn Weight::not_equal(Self, Self) -> Bool
-pub fn Weight::to_repr(Self) -> @debug.Repr
 
 pub(all) struct WeightedClause {
   weight : Double

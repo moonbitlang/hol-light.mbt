@@ -108,32 +108,12 @@ pub(all) enum Folterm {
 }
 
 ///|
-pub extend Folterm with Eq::{not_equal, equal}
-
-///|
-pub extend Folterm with Debug::{to_repr}
-
-///|
-pub extend Folterm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Folterm with Hash::{hash, hash_combine}
-///|
 /// `literal`
 #derive(Eq, Compare, Hash, Debug)
 pub(all) enum Literal {
   Literal(Bool, String, @list.List[Folterm])
 }
 
-///|
-pub extend Literal with Eq::{not_equal, equal}
-
-///|
-pub extend Literal with Debug::{to_repr}
-
-///|
-pub extend Literal with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Literal with Hash::{hash, hash_combine}
 ///|
 /// `translate_term`
 pub fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], TA), x14 : @kernel.Term) -> Folterm raise {
@@ -264,16 +244,6 @@ pub(all) enum Sexp {
   List(@list.List[Sexp])
 }
 
-///|
-pub extend Sexp with Eq::{not_equal, equal}
-
-///|
-pub extend Sexp with Debug::{to_repr}
-
-///|
-pub extend Sexp with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Sexp with Hash::{hash, hash_combine}
 ///|
 /// `atom`
 pub fn atom(x36 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {

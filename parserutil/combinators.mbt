@@ -13,9 +13,6 @@ using @list {type List}
 pub(all) suberror Noparse
 
 ///|
-pub extend Noparse with @debug.Debug::{to_repr}
-
-///|
 /// `p1 ||| p2`. The combinators are as polymorphic as parser.ml's: the
 /// input and what is left of it are any types (Examples/sos.ml has a
 /// function generic in them).

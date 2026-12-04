@@ -2,7 +2,6 @@ import {
   "moonbitlang/core/string",
   "bobzhang/hol_light/num",
   "moonbitlang/core/list",
-  "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/bigint",
   "moonbitlang/core/cmp",
@@ -12,3 +11,7 @@ import {
   "bobzhang/hol_light/kernel",
   "moonbitlang/core/test",
 } for "test"
+
+import {
+  "moonbitlang/core/debug",
+} for "wbtest"

@@ -926,16 +926,6 @@ pub(all) enum Positivstellensatz {
 }
 
 ///|
-pub extend Positivstellensatz with Eq::{not_equal, equal}
-
-///|
-pub extend Positivstellensatz with Debug::{to_repr}
-
-///|
-pub extend Positivstellensatz with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Positivstellensatz with Hash::{hash, hash_combine}
-///|
 /// GEN_REAL_ARITH
 fn step_30() -> Unit raise {
   let t78 = @meson.meson_tac(@list.List([@realax.real_le_antisym()]))

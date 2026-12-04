@@ -200,12 +200,6 @@ pub(all) enum Pretype {
 }
 
 ///|
-pub extend Pretype with Eq::{equal, not_equal}
-
-///|
-pub extend Pretype with @debug.Debug::{to_repr}
-
-///|
 /// Dummy pretype for the parser to use before typing.
 pub let dpty : Pretype = Ptycon("", @list.List([]))
 
@@ -226,12 +220,6 @@ pub(all) enum Preterm {
   Absp(Preterm, Preterm)
   Typing(Preterm, Pretype)
 }
-
-///|
-pub extend Preterm with Eq::{equal, not_equal}
-
-///|
-pub extend Preterm with @debug.Debug::{to_repr}
 
 ///|
 pub fn preterm_of_term(tm : Term) -> Preterm {
@@ -723,18 +711,6 @@ pub fn retypecheck(
   }
   solve_preterm(env1, ptm1)
 }
-
-///|
-pub extend Pretype with Compare::{compare, lt, le, ge, gt}
-
-///|
-pub extend Pretype with Hash::{hash, hash_combine}
-
-///|
-pub extend Preterm with Compare::{compare, lt, le, ge, gt}
-
-///|
-pub extend Preterm with Hash::{hash, hash_combine}
 
 ///|
 /// The type-variable counter (for differential tests of load order).

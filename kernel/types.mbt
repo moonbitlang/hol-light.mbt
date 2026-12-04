@@ -102,7 +102,7 @@ pub impl Compare for HolType with fn compare(self, other) {
       if c != 0 {
         c
       } else {
-        compare_list(l, m, HolType::compare)
+        compare_list(l, m, Compare::compare)
       }
     }
   }
@@ -140,7 +140,7 @@ pub impl Compare for Term with fn compare(self, other) {
       if c != 0 {
         c
       } else {
-        ty.compare(uy)
+        Compare::compare(ty, uy)
       }
     }
     (Var(s, ty), Var(t, uy)) => {
@@ -148,15 +148,15 @@ pub impl Compare for Term with fn compare(self, other) {
       if c != 0 {
         c
       } else {
-        ty.compare(uy)
+        Compare::compare(ty, uy)
       }
     }
     (Comb(s1, t1), Comb(s2, t2)) | (Abs(s1, t1), Abs(s2, t2)) => {
-      let c = s1.compare(s2)
+      let c = Compare::compare(s1, s2)
       if c != 0 {
         c
       } else {
-        t1.compare(t2)
+        Compare::compare(t1, t2)
       }
     }
     _ => term_tag(self).compare(term_tag(other))
@@ -166,11 +166,11 @@ pub impl Compare for Term with fn compare(self, other) {
 ///|
 /// OCaml `compare` on theorems: hypotheses first, then conclusion.
 pub impl Compare for Thm with fn compare(self, other) {
-  let c = compare_list(self.hyps, other.hyps, Term::compare)
+  let c = compare_list(self.hyps, other.hyps, Compare::compare)
   if c != 0 {
     c
   } else {
-    self.concl.compare(other.concl)
+    Compare::compare(self.concl, other.concl)
   }
 }
 
@@ -269,38 +269,3 @@ pub impl Hash for Thm with fn hash_combine(self, hasher) {
   }
 }
 
-///|
-pub extend HolType with Eq::{equal, not_equal}
-
-///|
-pub extend Term with Eq::{equal, not_equal}
-
-///|
-pub extend Thm with Eq::{equal, not_equal}
-
-///|
-pub extend HolType with Compare::{compare, lt, le, ge, gt}
-
-///|
-pub extend Term with Compare::{compare, lt, le, ge, gt}
-
-///|
-pub extend Thm with Compare::{compare, lt, le, ge, gt}
-
-///|
-pub extend HolType with @debug.Debug::{to_repr}
-
-///|
-pub extend HolType with Hash::{hash, hash_combine}
-
-///|
-pub extend Term with @debug.Debug::{to_repr}
-
-///|
-pub extend Term with Hash::{hash, hash_combine}
-
-///|
-pub extend Thm with @debug.Debug::{to_repr}
-
-///|
-pub extend Thm with Hash::{hash, hash_combine}

@@ -122,16 +122,6 @@ pub(all) enum FolTerm {
 }
 
 ///|
-pub extend FolTerm with Eq::{not_equal, equal}
-
-///|
-pub extend FolTerm with Debug::{to_repr}
-
-///|
-pub extend FolTerm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend FolTerm with Hash::{hash, hash_combine}
-///|
 /// `fol_atom`
 pub type FolAtom = (Int64, @list.List[FolTerm])
 
@@ -145,16 +135,6 @@ pub(all) enum FolForm {
   Forallq(Int64, FolForm)
 }
 
-///|
-pub extend FolForm with Eq::{not_equal, equal}
-
-///|
-pub extend FolForm with Debug::{to_repr}
-
-///|
-pub extend FolForm with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend FolForm with Hash::{hash, hash_combine}
 ///|
 /// `fol_goal`
 #derive(Eq, Compare, Hash, Debug)

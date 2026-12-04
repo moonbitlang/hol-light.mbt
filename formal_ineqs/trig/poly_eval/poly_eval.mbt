@@ -111,16 +111,6 @@ pub(all) struct PolyCoeff {
 }
 
 ///|
-pub extend PolyCoeff with Eq::{not_equal, equal}
-
-///|
-pub extend PolyCoeff with Debug::{to_repr}
-
-///|
-pub extend PolyCoeff with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend PolyCoeff with Hash::{hash, hash_combine}
-///|
 /// mk_poly_coeffs
 fn step_3() -> Unit raise {
   let t11 = @term_syntax.parse_term("(e : Num)")

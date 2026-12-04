@@ -72,16 +72,6 @@ pub(all) struct VerificationParameters {
   eps_width : Double
   test_certificate : Bool
 }
-pub fn VerificationParameters::compare(Self, Self) -> Int32
-pub fn VerificationParameters::equal(Self, Self) -> Bool
-pub fn VerificationParameters::ge(Self, Self) -> Bool
-pub fn VerificationParameters::gt(Self, Self) -> Bool
-pub fn VerificationParameters::hash(Self) -> Int32
-pub fn VerificationParameters::hash_combine(Self, Hasher) -> Unit
-pub fn VerificationParameters::le(Self, Self) -> Bool
-pub fn VerificationParameters::lt(Self, Self) -> Bool
-pub fn VerificationParameters::not_equal(Self, Self) -> Bool
-pub fn VerificationParameters::to_repr(Self) -> @debug.Repr
 
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) struct VerificationStats {
@@ -89,16 +79,6 @@ pub(all) struct VerificationStats {
   formal_verification_time : Double
   certificate : @certificate.CertificateStats
 }
-pub fn VerificationStats::compare(Self, Self) -> Int32
-pub fn VerificationStats::equal(Self, Self) -> Bool
-pub fn VerificationStats::ge(Self, Self) -> Bool
-pub fn VerificationStats::gt(Self, Self) -> Bool
-pub fn VerificationStats::hash(Self) -> Int32
-pub fn VerificationStats::hash_combine(Self, Hasher) -> Unit
-pub fn VerificationStats::le(Self, Self) -> Bool
-pub fn VerificationStats::lt(Self, Self) -> Bool
-pub fn VerificationStats::not_equal(Self, Self) -> Bool
-pub fn VerificationStats::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

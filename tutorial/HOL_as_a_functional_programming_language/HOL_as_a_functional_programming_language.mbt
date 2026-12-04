@@ -11,16 +11,6 @@ pub(all) enum Ite {
 }
 
 ///|
-pub extend Ite with Eq::{not_equal, equal}
-
-///|
-pub extend Ite with Debug::{to_repr}
-
-///|
-pub extend Ite with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend Ite with Hash::{hash, hash_combine}
-///|
 /// `norm`
 pub fn norm_v1(x1 : Ite) -> Ite raise {
   let e = x1

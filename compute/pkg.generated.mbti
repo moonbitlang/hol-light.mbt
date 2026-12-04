@@ -102,16 +102,6 @@ pub(all) enum Pattern {
   Pvar(Int64)
   Papp(@kernel.Term, @list.List[Pattern])
 }
-pub fn Pattern::compare(Self, Self) -> Int32
-pub fn Pattern::equal(Self, Self) -> Bool
-pub fn Pattern::ge(Self, Self) -> Bool
-pub fn Pattern::gt(Self, Self) -> Bool
-pub fn Pattern::hash(Self) -> Int32
-pub fn Pattern::hash_combine(Self, Hasher) -> Unit
-pub fn Pattern::le(Self, Self) -> Bool
-pub fn Pattern::lt(Self, Self) -> Bool
-pub fn Pattern::not_equal(Self, Self) -> Bool
-pub fn Pattern::to_repr(Self) -> @debug.Repr
 
 pub(all) enum Rewrite {
   Rw(RewriteRec)

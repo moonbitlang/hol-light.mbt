@@ -61,16 +61,6 @@ pub(all) struct SearchOptions {
   mono_depth : Int64
   pp : Int64
 }
-pub fn SearchOptions::compare(Self, Self) -> Int32
-pub fn SearchOptions::equal(Self, Self) -> Bool
-pub fn SearchOptions::ge(Self, Self) -> Bool
-pub fn SearchOptions::gt(Self, Self) -> Bool
-pub fn SearchOptions::hash(Self) -> Int32
-pub fn SearchOptions::hash_combine(Self, Hasher) -> Unit
-pub fn SearchOptions::le(Self, Self) -> Bool
-pub fn SearchOptions::lt(Self, Self) -> Bool
-pub fn SearchOptions::not_equal(Self, Self) -> Bool
-pub fn SearchOptions::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

@@ -168,16 +168,6 @@ pub(all) enum IntervalFun {
 }
 
 ///|
-pub extend IntervalFun with Eq::{not_equal, equal}
-
-///|
-pub extend IntervalFun with Debug::{to_repr}
-
-///|
-pub extend IntervalFun with Compare::{compare, lt, le, ge, gt}
-///|
-pub extend IntervalFun with Hash::{hash, hash_combine}
-///|
 /// `eq_ifun`
 pub fn eq_ifun(x42 : IntervalFun, x43 : IntervalFun) -> Bool raise {
   let ifun1 = x42
