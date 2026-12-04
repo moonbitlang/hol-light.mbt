@@ -5,7 +5,7 @@ import {
   "moonbitlang/hol_light/define",
   "moonbitlang/hol_light/drule",
   "moonbitlang/hol_light/equal",
-  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/kernel",
   "moonbitlang/hol_light/term_syntax",
   "moonbitlang/hol_light_library/words",
   "moonbitlang/hol_light/nums",
