@@ -7,15 +7,9 @@ import {
 }
 
 // Values
-pub fn abs_big_int(@bigint.BigInt) -> @bigint.BigInt
-
 pub fn abs_num(Num) -> Num
 
-pub fn add_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
-
 pub fn add_num(Num, Num) -> Num
-
-pub fn big_int_of_int(Int64) -> @bigint.BigInt
 
 pub fn big_int_of_num(Num) -> @bigint.BigInt raise
 
@@ -28,8 +22,6 @@ pub fn denominator(Num) -> Num
 pub fn div_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt raise
 
 pub fn div_num(Num, Num) -> Num raise
-
-pub fn eq_big_int(@bigint.BigInt, @bigint.BigInt) -> Bool
 
 pub fn eq_num(Num, Num) -> Bool
 
@@ -53,11 +45,7 @@ pub fn is_integer_num(Num) -> Bool
 
 pub fn lcm_num(Num, Num) -> Num raise
 
-pub fn le_big_int(@bigint.BigInt, @bigint.BigInt) -> Bool
-
 pub fn le_num(Num, Num) -> Bool
-
-pub fn lt_big_int(@bigint.BigInt, @bigint.BigInt) -> Bool
 
 pub fn lt_num(Num, Num) -> Bool
 
@@ -68,10 +56,6 @@ pub fn minus_num(Num) -> Num
 pub fn mod_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt raise
 
 pub fn mod_num(Num, Num) -> Num raise
-
-pub fn mult_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
-
-pub fn mult_int_big_int(Int64, @bigint.BigInt) -> @bigint.BigInt
 
 pub fn mult_num(Num, Num) -> Num
 
@@ -105,8 +89,6 @@ pub fn power_int_positive_int(Int64, Int64) -> @bigint.BigInt raise
 
 pub fn power_num(Num, Num) -> Num raise
 
-pub fn pred_big_int(@bigint.BigInt) -> @bigint.BigInt
-
 pub fn pred_num(Num) -> Num
 
 pub fn quo_num(Num, Num) -> Num raise
@@ -127,15 +109,9 @@ pub fn string_of_num_hex(Num) -> String raise
 
 pub fn string_of_num_nary(Int32, Num) -> String raise
 
-pub fn sub_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt
-
 pub fn sub_num(Num, Num) -> Num
 
-pub fn succ_big_int(@bigint.BigInt) -> @bigint.BigInt
-
 pub fn succ_num(Num) -> Num
-
-pub let zero_big_int : @bigint.BigInt
 
 // Errors
 #derive(@debug.Debug)

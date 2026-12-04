@@ -5018,8 +5018,8 @@ pub fn p_var_num() -> @kernel.Term {
 pub fn get_big_int_digits(x1087 : Int64, x1088 : @bigint.BigInt) -> @list.List[@bigint.BigInt] raise {
   let b = x1087
   let n = x1088
-  let bb = @num.big_int_of_int(b)
-  if @num.le_big_int(n, @num.zero_big_int) {
+  let bb = @bigint.BigInt::from_int64(b)
+  if (n <= 0N) {
     @list.List([])
   } else {
     let (q, r) = @num.quomod_big_int(n, bb)
@@ -5037,10 +5037,10 @@ pub fn big_int_from_list(x1089 : Int64, x1090 : @list.List[@bigint.BigInt]) -> @
     let list_1 = x1092
     match list_1 {
       Empty => acc
-      More(h, tail=t) => proc(@num.add_big_int(h, @num.mult_int_big_int(b, acc)), t)
+      More(h, tail=t) => proc((h + (@bigint.BigInt::from_int64(b) * acc)), t)
     }
   }
-  proc(@num.zero_big_int, list)
+  proc(0N, list)
 }
 
 ///|
@@ -5072,7 +5072,7 @@ pub fn big_int_round_lo(x1095 : Int64, x1096 : Int64, x1097 : @bigint.BigInt) ->
     n
   } else {
     let m = big_int_from_list(base, take(pp, digits))
-    @num.mult_big_int(@num.power_int_positive_int(base, (n_digits - pp)), m)
+    (@num.power_int_positive_int(base, (n_digits - pp)) * m)
   }
 }
 
@@ -5089,12 +5089,12 @@ pub fn big_int_round_hi(x1098 : Int64, x1099 : Int64, x1100 : @bigint.BigInt) ->
   } else {
     let (l1, l2) = @lib.chop_list(@lib.int64_to_int(pp), digits)
     if @lib.forall(fn(x1102 : @bigint.BigInt) -> Bool {
-      ((x1101 : @bigint.BigInt) => @num.eq_big_int(@num.zero_big_int, x1101))(x1102)
+      ((x1101 : @bigint.BigInt) => (0N == x1101))(x1102)
     }, l2) {
       n
     } else {
-      let m = @num.succ_big_int(big_int_from_list(base, l1))
-      @num.mult_big_int(@num.power_int_positive_int(base, (n_digits - pp)), m)
+      let m = (big_int_from_list(base, l1) + 1N)
+      (@num.power_int_positive_int(base, (n_digits - pp)) * m)
     }
   }
 }
@@ -5199,10 +5199,10 @@ pub fn float_sqrt_hi(x1109 : Int64, x1110 : @kernel.Term) -> @kernel.Thm raise {
       let x = @arith_nat.raw_dest_hash(x_tm)
       let x_p = @num.big_int_of_num(x)
       let f1_p = @num.sqrt_big_int(x_p)
-      let t1117 = if @num.eq_big_int(@num.mult_big_int(f1_p, f1_p), x_p) {
+      let t1117 = if ((f1_p * f1_p) == x_p) {
         f1_p
       } else {
-        @num.succ_big_int(f1_p)
+        (f1_p + 1N)
       }
       let f1 = (fn(x1115 : @bigint.BigInt) -> @num.Num {
         @num.num_of_big_int(x1115)

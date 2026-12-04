@@ -1,45 +1,5 @@
-// The Num library's Big_int module, as far as upstream's files use it
-// (Formal_ineqs/arith/arith_float.hl): arbitrary-precision integers.
-
-///|
-/// `Big_int.zero_big_int`
-pub let zero_big_int : @bigint.BigInt = 0N
-
-///|
-/// `Big_int.big_int_of_int`
-pub fn big_int_of_int(n : Int64) -> @bigint.BigInt {
-  @bigint.BigInt::from_int64(n)
-}
-
-///|
-/// `Big_int.add_big_int`
-pub fn add_big_int(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
-  a + b
-}
-
-///|
-/// `Big_int.sub_big_int`
-pub fn sub_big_int(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
-  a - b
-}
-
-///|
-/// `Big_int.mult_big_int`
-pub fn mult_big_int(a : @bigint.BigInt, b : @bigint.BigInt) -> @bigint.BigInt {
-  a * b
-}
-
-///|
-/// `Big_int.succ_big_int`
-pub fn succ_big_int(a : @bigint.BigInt) -> @bigint.BigInt {
-  a + 1N
-}
-
-///|
-/// `Big_int.pred_big_int`
-pub fn pred_big_int(a : @bigint.BigInt) -> @bigint.BigInt {
-  a - 1N
-}
+// Non-trivial OCaml `Big_int` operations used by `formal_ineqs/`
+// (Euclidean division, integer square root, sign, and integer power).
 
 ///|
 /// `Big_int.quomod_big_int`: Euclidean division (the remainder is not
@@ -74,21 +34,12 @@ pub fn div_big_int(
 }
 
 ///|
-/// `Big_int.eq_big_int`
-pub fn eq_big_int(a : @bigint.BigInt, b : @bigint.BigInt) -> Bool {
-  a == b
-}
-
-///|
-/// `Big_int.lt_big_int`
-pub fn lt_big_int(a : @bigint.BigInt, b : @bigint.BigInt) -> Bool {
-  a < b
-}
-
-///|
-/// `Big_int.le_big_int`
-pub fn le_big_int(a : @bigint.BigInt, b : @bigint.BigInt) -> Bool {
-  a <= b
+/// `Big_int.mod_big_int`: the remainder of `quomod_big_int` (not negative).
+pub fn mod_big_int(
+  a : @bigint.BigInt,
+  b : @bigint.BigInt,
+) -> @bigint.BigInt raise {
+  quomod_big_int(a, b).1
 }
 
 ///|
@@ -140,30 +91,5 @@ pub fn power_int_positive_int(a : Int64, n : Int64) -> @bigint.BigInt raise {
     e = e / 2L
   }
   r
-}
-
-///|
-/// `Big_int.mult_int_big_int`
-pub fn mult_int_big_int(n : Int64, a : @bigint.BigInt) -> @bigint.BigInt {
-  @bigint.BigInt::from_int64(n) * a
-}
-
-///|
-/// `Big_int.mod_big_int`: the remainder of `quomod_big_int` (not negative).
-pub fn mod_big_int(
-  a : @bigint.BigInt,
-  b : @bigint.BigInt,
-) -> @bigint.BigInt raise {
-  quomod_big_int(a, b).1
-}
-
-///|
-/// `Big_int.abs_big_int`
-pub fn abs_big_int(a : @bigint.BigInt) -> @bigint.BigInt {
-  if a < big_zero {
-    -a
-  } else {
-    a
-  }
 }
 
