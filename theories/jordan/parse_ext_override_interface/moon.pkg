@@ -12,7 +12,7 @@ import {
 }
 
 import {
-  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/kernel",
 } for "test"
 
 formatter(ignore: [ "parse_ext_override_interface.mbt" ])

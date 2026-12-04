@@ -3,7 +3,6 @@ name = "moonbitlang/hol_light_solvers"
 version = "0.1.0"
 
 import {
-  "moonbitlang/hol_light_kernel@0.1.0",
   "moonbitlang/hol_light@0.1.0",
   "moonbitlang/hol_light_library@0.1.0",
 }

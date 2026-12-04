@@ -55,5 +55,5 @@ fn check_ntrie_term_construction() -> Unit raise {
   // Compact output remains an explicit display helper, not a parsing format.
   assert_eq(@ntrie.string_of_ntrie(@ntrie.mk_small_ntrie(values)), "%%(0 1 2)")
   let ordinary = parse("`%%`(0)")
-  assert_true(@kernel.frees(ordinary).any(v => v is @kernel.Var("%%", _)))
+  assert_true(@kernel.frees(ordinary).any(v => v is Var("%%", _)))
 }

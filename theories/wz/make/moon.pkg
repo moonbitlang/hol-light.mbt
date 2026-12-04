@@ -6,7 +6,7 @@ warnings = "-text_segment_excceed"
 
 import {
   "moonbitlang/hol_light/term_syntax",
-  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/kernel",
   "moonbitlang/hol_light_theories/wz/wz",
   "moonbitlang/hol_light_theories/wz/maxima",
   "moonbitlang/hol_light/testkit",

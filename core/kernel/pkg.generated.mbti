@@ -1,0 +1,141 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/kernel"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abs_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn alphaorder(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Int32
+
+pub fn assume_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub let aty : @hol_light_kernel.HolType
+
+pub fn axioms() -> @list.List[@hol_light_kernel.Thm]
+
+pub fn beta(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub let bool_ty : @hol_light_kernel.HolType
+
+pub fn compare_string(String, String) -> Int32
+
+pub fn concl(@hol_light_kernel.Thm) -> @hol_light_kernel.Term
+
+pub fn constants() -> @list.List[(String, @hol_light_kernel.HolType)]
+
+pub fn deduct_antisym_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm
+
+pub fn definitions() -> @list.List[@hol_light_kernel.Thm]
+
+pub fn dest_abs(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_comb(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_const(@hol_light_kernel.Term) -> (String, @hol_light_kernel.HolType) raise
+
+pub fn dest_eq(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_thm(@hol_light_kernel.Thm) -> (@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term)
+
+pub fn dest_type(@hol_light_kernel.HolType) -> (String, @list.List[@hol_light_kernel.HolType]) raise
+
+pub fn dest_var(@hol_light_kernel.Term) -> (String, @hol_light_kernel.HolType) raise
+
+pub fn dest_vartype(@hol_light_kernel.HolType) -> String raise
+
+pub fn eq_mp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn frees(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term]
+
+pub fn freesin(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> Bool
+
+pub fn freesl(@list.List[@hol_light_kernel.Term]) -> @list.List[@hol_light_kernel.Term]
+
+pub fn get_const_type(String) -> @hol_light_kernel.HolType raise
+
+pub fn get_type_arity(String) -> Int64 raise
+
+pub fn hyp(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Term]
+
+pub fn inst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @hol_light_kernel.Term) -> @hol_light_kernel.Term
+
+pub fn inst_rule(@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn inst_type(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm
+
+pub fn is_abs(@hol_light_kernel.Term) -> Bool
+
+pub fn is_comb(@hol_light_kernel.Term) -> Bool
+
+pub fn is_const(@hol_light_kernel.Term) -> Bool
+
+pub fn is_type(@hol_light_kernel.HolType) -> Bool
+
+pub fn is_var(@hol_light_kernel.Term) -> Bool
+
+pub fn is_vartype(@hol_light_kernel.HolType) -> Bool
+
+pub fn mk_abs(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_comb(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_comb_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_const(String, @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]) -> @hol_light_kernel.Term raise
+
+pub fn mk_type(String, @list.List[@hol_light_kernel.HolType]) -> @hol_light_kernel.HolType raise
+
+pub fn mk_var(String, @hol_light_kernel.HolType) -> @hol_light_kernel.Term
+
+pub fn mk_vartype(String) -> @hol_light_kernel.HolType
+
+pub fn new_axiom(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn new_basic_definition(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn new_basic_type_definition(String, String, String, @hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn new_constant(String, @hol_light_kernel.HolType) -> Unit raise
+
+pub fn new_type(String, Int64) -> Unit raise
+
+pub fn rand(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn rator(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn refl(@hol_light_kernel.Term) -> @hol_light_kernel.Thm
+
+pub fn trans(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn type_of(@hol_light_kernel.Term) -> @hol_light_kernel.HolType
+
+pub fn type_subst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @hol_light_kernel.HolType) -> @hol_light_kernel.HolType
+
+pub fn type_vars_in_term(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.HolType]
+
+pub fn types() -> @list.List[(String, Int64)]
+
+pub fn tyvars(@hol_light_kernel.HolType) -> @list.List[@hol_light_kernel.HolType]
+
+pub fn variant(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn vfree_in(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool
+
+pub fn vsubst(@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @hol_light_kernel {type HolType}
+
+pub using @hol_light_kernel {type Term}
+
+pub using @hol_light_kernel {type Thm}
+
+// Traits

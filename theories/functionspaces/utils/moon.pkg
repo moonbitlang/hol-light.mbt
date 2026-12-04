@@ -1,6 +1,6 @@
 import {
   "moonbitlang/hol_light/term_syntax",
-  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/kernel",
   "moonbitlang/hol_light/lib",
   "moonbitlang/hol_light/basics",
   "moonbitlang/hol_light/theory",

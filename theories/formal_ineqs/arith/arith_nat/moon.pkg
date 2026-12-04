@@ -1,5 +1,5 @@
 import {
-  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/kernel",
   "moonbitlang/hol_light/lib",
   "moonbitlang/hol_light/num",
   "moonbitlang/hol_light/theory",
