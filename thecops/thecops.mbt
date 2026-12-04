@@ -540,11 +540,11 @@ fn mark_assums(x : @tactics.Goal) -> @tactics.Goalstate raise {
 
 ///|
 /// `strom`
-pub type Strom[TA] = (Unit) -> TA raise
+type Strom[TA] = (Unit) -> TA raise
 
 ///|
 /// `exception End_of_strom`
-pub(all) suberror End_of_strom {
+priv suberror End_of_strom {
   End_of_strom
 }
 
@@ -627,46 +627,6 @@ fn[TA] of_list(x48 : @list.List[TA]) -> ((Unit) -> TA raise) {
 }
 
 ///|
-/// `to_list`
-pub fn[TA] to_list(x51 : (Unit) -> TA raise) -> @list.List[TA] raise {
-  let l = x51
-  try {
-    let x = l(())
-    to_list(l).prepend(x)
-  } catch {
-    End_of_strom::End_of_strom => @list.List([])
-    e => raise e
-  }
-}
-
-///|
-/// `iter`
-pub fn[TA, TB] iter(
-  x52 : (TB) -> TA raise,
-  x53 : (Unit) -> TB raise,
-) -> Unit raise {
-  let f = x52
-  let l = x53
-  (x54 => iter_1_l(l, f, x54))(()) catch {
-    End_of_strom::End_of_strom => ()
-    e => raise e
-  }
-}
-
-///|
-fn[TA, TB, TC] iter_1_l(
-  l : (Unit) -> TB raise,
-  f : (TB) -> TA raise,
-  x54 : Unit,
-) -> TC raise {
-  let iter_1 = (x54 : Unit) => iter_1_l(l, f, x54)
-  let _ = x54
-  let x = l(())
-  ignore(f(x))
-  iter_1(())
-}
-
-///|
 /// `map`
 fn[TA, TB] map(
   x55 : (TB) -> TA raise,
@@ -677,62 +637,6 @@ fn[TA, TB] map(
   let _ as l = x56
   let _ = x57
   f(l(()))
-}
-
-///|
-/// `mapi`
-pub fn[TA, TB] mapi(
-  x58 : (Int64) -> ((TB) -> TA raise) raise,
-  x59 : (Unit) -> TB raise,
-) -> ((Unit) -> TA raise) {
-  let _ as f = x58
-  let _ as l = x59
-  let i = Ref::{ val: 0L, }
-  fn(x61 : Unit) -> TA raise {
-    let _ = x61
-    let h = i.val
-    i.val += 1L
-    let t62 = l(())
-    f(h)(t62)
-  }
-}
-
-///|
-/// `take`
-pub fn[TA] take(
-  x63 : Int64,
-  x64 : (Unit) -> TA raise,
-) -> ((Unit) -> TA raise) {
-  let n = x63
-  let l = x64
-  let i = Ref::{ val: n, }
-  fn(x66 : Unit) -> TA raise {
-    let _ = x66
-    if i.val == 0L {
-      raise End_of_strom::End_of_strom
-    } else {
-      i.val -= 1L
-      l(())
-    }
-  }
-}
-
-///|
-/// `take_while`
-pub fn[TA] take_while(
-  x67 : (TA) -> Bool raise,
-  x68 : (Unit) -> TA raise,
-  x69 : Unit,
-) -> TA raise {
-  let p = x67
-  let l = x68
-  let _ = x69
-  let x = l(())
-  if p(x) {
-    x
-  } else {
-    raise End_of_strom::End_of_strom
-  }
 }
 
 ///|
@@ -767,29 +671,6 @@ fn[TA, TB] filter_map(
     None => filter_map(f, l, ())
     Some(y) => y
   }
-}
-
-///|
-/// `concat`
-pub fn[TA] concat(
-  x76 : (Unit) -> ((Unit) -> TA raise) raise,
-) -> ((Unit) -> TA raise) {
-  let _ as ls = x76
-  let last = Ref::{ val: nil, }
-  fn concat_1(x78 : Unit) -> TA raise {
-    let _ = x78
-    (last.val)(()) catch {
-      End_of_strom::End_of_strom => {
-        {
-          last.val = ls(())
-          ()
-        }
-        concat_1(())
-      }
-      e => raise e
-    }
-  }
-  concat_1
 }
 
 ///|
@@ -885,19 +766,6 @@ fn[TA] cut(
         e => raise e
       }
     }
-  }
-}
-
-///|
-/// `integers_from`
-pub fn integers_from(x91 : Int64) -> ((Unit) -> Int64 raise) {
-  let n = x91
-  let i = Ref::{ val: n, }
-  fn(x93 : Unit) -> Int64 {
-    let _ = x93
-    let h = i.val
-    i.val += 1L
-    h
   }
 }
 
@@ -1340,7 +1208,7 @@ fn string_of_lits(
 
 ///|
 /// `contrapositive`
-pub type Contrapositive = (
+type Contrapositive = (
   @list.List[@meson.FolTerm],
   @list.List[@meson.FolAtom],
   Int64,
@@ -1445,11 +1313,11 @@ fn[TA] db_entries(x194 : (Int64, TA)) -> @list.List[Contrapositive] {
 
 ///|
 /// `lit`
-pub type Lit = (Int64, @list.List[@meson.FolTerm])
+type Lit = (Int64, @list.List[@meson.FolTerm])
 
 ///|
 /// `iterm`
-pub type Iterm = @meson.FolTerm
+type Iterm = @meson.FolTerm
 
 ///|
 /// `offset_term`
@@ -1479,13 +1347,9 @@ fn[TA] offset_lit(
 
 ///|
 /// `exception Unify`
-pub(all) suberror Unify {
+priv suberror Unify {
   Unify
 }
-
-///|
-/// `t`
-pub type T = @list.List[(Int64, Iterm)]
 
 ///|
 /// `istriv`
@@ -1568,23 +1432,6 @@ fn unify_tms(
   let l1 = x212
   let l2 = x213
   @lib.list_fold_left2(unify_tm, sub_1, l1, l2)
-}
-
-///|
-/// `unify_lit`
-pub fn[TA : Compare] unify_lit(
-  x214 : @list.List[(Int64, @meson.FolTerm)],
-  x215 : (TA, @list.List[@meson.FolTerm]),
-  x216 : (TA, @list.List[@meson.FolTerm]),
-) -> @list.List[(Int64, @meson.FolTerm)] raise {
-  let env = x214
-  let (h1, l1) = x215
-  let (h2, l2) = x216
-  if h1 != h2 {
-    raise Unify::Unify
-  } else {
-    unify_tms(env, l1, l2)
-  }
 }
 
 ///|
@@ -1742,105 +1589,12 @@ fn eq_terms(
 }
 
 ///|
-/// `eq_lit`
-pub fn[TA : Compare] eq_lit(
-  x246 : @list.List[(Int64, @meson.FolTerm)],
-  x247 : (TA, @list.List[@meson.FolTerm]),
-  x248 : (TA, @list.List[@meson.FolTerm]),
-) -> Bool raise {
-  let sub = x246
-  let (p, pa) = x247
-  let (q, qa) = x248
-  p == q && eq_terms(sub)(pa)(qa)
-}
-
-///|
-/// `inst_tm`
-fn inst_tm(
-  x249 : @list.List[(Int64, @meson.FolTerm)],
-  x250 : @meson.FolTerm,
-) -> @meson.FolTerm raise {
-  let sub = x249
-  match x250 {
-    @meson.FolTerm::Fvar(v) =>
-      try {
-        let t = @lib.list_assoc(v, sub)
-        inst_tm(sub, t)
-      } catch {
-        @lib.NotFound => @meson.FolTerm::Fvar(v)
-        e => raise e
-      }
-    @meson.FolTerm::Fnapp(f, args) =>
-      @meson.FolTerm::Fnapp(
-        f,
-        @lib.map((x251 : @meson.FolTerm) => inst_tm(sub, x251), args),
-      )
-  }
-}
-
-///|
-/// `inst_lit`
-pub fn[TA] inst_lit(
-  x252 : @list.List[(Int64, @meson.FolTerm)],
-  x253 : (TA, @list.List[@meson.FolTerm]),
-) -> (TA, @list.List[@meson.FolTerm]) raise {
-  let sub = x252
-  let (p, l) = x253
-  (p, @lib.map((x254 : @meson.FolTerm) => inst_tm(sub, x254), l))
-}
-
-///|
-/// `ground_tm`
-fn ground_tm(
-  x255 : @list.List[(Int64, @meson.FolTerm)],
-  x256 : @meson.FolTerm,
-) -> Bool raise {
-  let sub = x255
-  match x256 {
-    @meson.FolTerm::Fvar(v) =>
-      try {
-        let t = @lib.list_assoc(v, sub)
-        ground_tm(sub, t)
-      } catch {
-        @lib.NotFound => false
-        e => raise e
-      }
-    @meson.FolTerm::Fnapp(_, args) =>
-      @lib.forall((x257 : @meson.FolTerm) => ground_tm(sub, x257), args)
-  }
-}
-
-///|
-/// `ground_lit`
-pub fn[TA] ground_lit(
-  x258 : @list.List[(Int64, @meson.FolTerm)],
-  x259 : (TA, @list.List[@meson.FolTerm]),
-) -> Bool raise {
-  let sub = x258
-  let (_, l) = x259
-  @lib.forall((x260 : @meson.FolTerm) => ground_tm(sub, x260), l)
-}
-
-///|
-/// `empty`
-pub fn[TA, TB] empty(_ : TB) -> @list.List[TA] {
-  @list.List([])
-}
-
-///|
-/// `to_list`
-pub fn[TA] to_list_v1(x262 : TA) -> TA {
-  let sub = x262
-  sub
-}
-
-///|
 /// `t`
-pub type T1 = ((FixedArray[Iterm?], Ref[@list.List[Int64]]), @list.List[Int64])
+type T1 = ((FixedArray[Iterm?], Ref[@list.List[Int64]]), @list.List[Int64])
 
 ///|
 /// `exception Unify`
-pub(all) suberror Unify1 {
+priv suberror Unify1 {
   Unify
 }
 
@@ -2170,25 +1924,6 @@ fn[TA, TB] empty_v1(
 }
 
 ///|
-/// `to_list`
-pub fn[TA, TB] to_list_v2(
-  x312 : (FixedArray[TA?], TB),
-  x313 : @list.List[Int64],
-) -> @list.List[(Int64, TA)] raise {
-  let ((suba, _), subl) = (x312, x313)
-  @lib.map(
-    fn(x314 : Int64) -> (Int64, TA) raise {
-      let v = x314
-      match @lib.array_get(suba, @lib.int64_to_int(v)) {
-        None => raise Failure("convert_subst")
-        Some(t) => (v, t)
-      }
-    },
-    subl,
-  )
-}
-
-///|
 /// `inst_term`
 fn inst_term(
   x315 : FixedArray[@meson.FolTerm?],
@@ -2352,8 +2087,7 @@ fn[TA, TB] unify_rename(
 
 ///|
 /// `search_opts`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct SearchOpts {
+priv struct SearchOpts {
   cut1 : Bool
   cut2 : Bool
   cut3 : Bool
@@ -3226,7 +2960,7 @@ fn prepare_cop_tac(x402 : @list.List[@kernel.Thm]) -> @tactics.Tactic raise {
 ///|
 /// `proof`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Proof[TA, TB] {
+priv enum Proof[TA, TB] {
   Lemma
   Reduction
   Extension(TB, @list.List[(TA, Proof[TA, TB])])
@@ -4203,26 +3937,26 @@ pub fn leancop(
 ///|
 /// `litmat`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Litmat[TA] {
+priv enum Litmat[TA] {
   Lit(Lit)
   Mat(Imatrix[TA])
 }
 
 ///|
 /// `imatrix`
-pub type Imatrix[TA] = (TA, Matrix[TA])
+type Imatrix[TA] = (TA, Matrix[TA])
 
 ///|
 /// `matrix`
-pub type Matrix[TA] = @list.List[Iclause[TA]]
+type Matrix[TA] = @list.List[Iclause[TA]]
 
 ///|
 /// `iclause`
-pub type Iclause[TA] = ((TA, @list.List[Int64]), Clause[TA])
+type Iclause[TA] = ((TA, @list.List[Int64]), Clause[TA])
 
 ///|
 /// `clause`
-pub type Clause[TA] = @list.List[Litmat[TA]]
+type Clause[TA] = @list.List[Litmat[TA]]
 
 ///|
 /// `map_litmat`
@@ -4269,17 +4003,6 @@ fn[TA] lit_of_litmat(x559 : Litmat[TA]) -> Lit? {
 fn[TA] clause_lits(x560 : @list.List[Litmat[TA]]) -> @list.List[Lit] {
   let c = x560
   @firstorder.filter_map(lit_of_litmat, c)
-}
-
-///|
-/// `clause_of_matrix`
-pub fn clause_of_matrix(
-  x561 : @list.List[((Unit, @list.List[Int64]), @list.List[Litmat[Unit]])],
-) -> Clause[Unit] {
-  match x561 {
-    More(((_, Empty), c), tail=Empty) => c
-    lm => @list.List([Litmat::Mat(((), lm))])
-  }
 }
 
 ///|
@@ -4420,22 +4143,6 @@ fn[TA] clause_max_var_v1(
     acc_4,
     c_1,
   )
-}
-
-///|
-/// `clause_offset`
-pub fn[TA] clause_offset(x588 : @list.List[Litmat[TA]]) -> Int64 raise {
-  let c = x588
-  (1L + clause_max_var_v1(-1L, c))
-}
-
-///|
-/// `iclause_offset`
-pub fn[TA] iclause_offset(
-  x589 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
-) -> Int64 raise {
-  let c = x589
-  (1L + iclause_max_var(-1L, c))
 }
 
 ///|
@@ -4844,20 +4551,6 @@ fn[TA] map_clause_vars(
 }
 
 ///|
-/// `offset_iclause`
-pub fn[TA] offset_iclause(
-  x664 : Int64,
-) -> ((Iclause[TA]) -> Iclause[TA] raise) {
-  let off = x664
-  (x667 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]])) => {
-    map_iclause_vars(
-      fn(x666 : Int64) -> Int64 { (off + x666) },
-      x667,
-    )
-  }
-}
-
-///|
 /// `offset_clause`
 fn[TA] offset_clause(
   x668 : Int64,
@@ -5060,32 +4753,6 @@ fn[TA] string_of_litmat(x715 : Litmat[TA]) -> String raise {
 }
 
 ///|
-/// `string_of_iclause`
-pub fn[TA] string_of_iclause(
-  x722 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
-) -> String raise {
-  let c = x722
-  @printer.print_to_string(fn(
-    x727 : @pp.Formatter,
-  ) -> ((((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> Unit raise) {
-    fn(x728 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> Unit raise {
-      ((
-        x725 : @pp.Formatter,
-        x726 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
-      ) => {
-        pp_print_iclause(
-          fn(x723 : @pp.Formatter) -> ((TA) -> Unit raise) {
-            fn(x724 : TA) -> Unit { pp_print_null(x723, x724) }
-          },
-          x725,
-          x726,
-        )
-      })(x727, x728)
-    }
-  })(c)
-}
-
-///|
 /// string_of_iclause_i
 fn step_14() -> Unit raise {
   string_of_iclause_i_c.set(
@@ -5110,12 +4777,6 @@ let string_of_iclause_i_c : @lib.Cell[(Iclause[Int64]) -> String raise] = @lib.C
 )
 
 ///|
-/// `string_of_iclause_i`
-pub fn string_of_iclause_i(x : Iclause[Int64]) -> String raise {
-  string_of_iclause_i_c.get()(x)
-}
-
-///|
 /// `string_of_nclause`
 fn[TA] string_of_nclause(x733 : @list.List[Litmat[TA]]) -> String raise {
   let c = x733
@@ -5124,64 +4785,6 @@ fn[TA] string_of_nclause(x733 : @list.List[Litmat[TA]]) -> String raise {
       fn(x735 : TA) -> Unit { pp_print_null(x734, x735) }
     }),
   )(c)
-}
-
-///|
-/// `string_of_matrix`
-pub fn[TA] string_of_matrix(
-  x736 : @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])],
-) -> String raise {
-  let m = x736
-  @printer.print_to_string(
-    pp_print_matrix(fn(x737 : @pp.Formatter) -> ((TA) -> Unit raise) {
-      fn(x738 : TA) -> Unit { pp_print_null(x737, x738) }
-    }),
-  )(m)
-}
-
-///|
-/// `pp_print_matrix_ni`
-pub fn[TA] pp_print_matrix_ni(
-  x739 : @pp.Formatter,
-  x740 : @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])],
-) -> Unit raise {
-  let fmt = x739
-  let x = x740
-  pp_print_matrix(fn(x741 : @pp.Formatter) -> ((TA) -> Unit raise) {
-    fn(x742 : TA) -> Unit { pp_print_null(x741, x742) }
-  })(fmt)(x)
-}
-
-///|
-/// `print_iclause`
-pub fn[TA] print_iclause(
-  x743 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
-) -> Unit raise {
-  let c = x743
-  pp_nl(
-    fn(
-      x748 : @pp.Formatter,
-    ) -> ((((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> Unit raise) {
-      fn(
-        x749 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
-      ) -> Unit raise {
-        ((
-          x746 : @pp.Formatter,
-          x747 : ((TA, @list.List[Int64]), @list.List[Litmat[TA]]),
-        ) => {
-          pp_print_iclause(
-            fn(x744 : @pp.Formatter) -> ((TA) -> Unit raise) {
-              fn(x745 : TA) -> Unit { pp_print_null(x744, x745) }
-            },
-            x746,
-            x747,
-          )
-        })(x748, x749)
-      }
-    },
-    @pp.std_formatter,
-    c,
-  )
 }
 
 ///|
@@ -5215,25 +4818,6 @@ let print_iclause_i_c : @lib.Cell[(Iclause[Int64]) -> Unit raise] = @lib.Cell::n
 )
 
 ///|
-/// `print_iclause_i`
-pub fn print_iclause_i(x : Iclause[Int64]) -> Unit raise {
-  print_iclause_i_c.get()(x)
-}
-
-///|
-/// `print_nclause`
-pub fn[TA] print_nclause(x755 : @list.List[Litmat[TA]]) -> Unit raise {
-  let c = x755
-  pp_nl(
-    pp_print_nclause(fn(x756 : @pp.Formatter) -> ((TA) -> Unit raise) {
-      fn(x757 : TA) -> Unit { pp_print_null(x756, x757) }
-    }),
-    @pp.std_formatter,
-    c,
-  )
-}
-
-///|
 /// print_matrix_i
 fn step_16() -> Unit {
   let t758 = pp_print_matrix(pp_print_index)
@@ -5256,7 +4840,7 @@ fn print_matrix_i(x : Matrix[Int64]) -> Unit raise {
 ///|
 /// `proof`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Proof1[TA, TB, TC, TD] {
+priv enum Proof1[TA, TB, TC, TD] {
   Lemma
   Reduction
   Decomposition(TB, TC, @list.List[(TA, Proof1[TA, TB, TC, TD])])
@@ -5390,14 +4974,14 @@ fn[TA, TB, TC, TD, TE] print_proof_def(
 ///|
 /// `litmat_ext`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum LitmatExt[TA] {
+priv enum LitmatExt[TA] {
   Litext((Clause[TA], Clause[TA]), Clause[TA])
   Matext(Int64, (Clause[TA], Clause[TA]), ClauseExt[TA])
 }
 
 ///|
 /// `clause_ext`
-pub type ClauseExt[TA] = (
+type ClauseExt[TA] = (
   (Int64, @list.List[TA]),
   (Matrix[TA], Matrix[TA]),
   LitmatExt[TA],
@@ -5719,7 +5303,7 @@ fn assert_matrix(
 
 ///|
 /// `contrapositive`
-pub type Contrapositive1[TA] = (
+type Contrapositive1[TA] = (
   ClauseExt[TA],
   @list.List[@meson.FolTerm],
   Bool,
@@ -8334,7 +7918,7 @@ fn spec_vars(
 
 ///|
 /// `recon_data`
-pub(all) struct ReconData {
+priv struct ReconData {
   problem : @kernel.Thm
   mapping : @list.List[(Int64, Int64)]
   sub : T1
@@ -8442,7 +8026,7 @@ fn prefix_problem(
 
 ///|
 /// `eat_proofs`
-pub fn[
+fn[
   TA : Compare + Hash,
   TB : Compare + Hash,
 ] eat_proofs(
@@ -8737,7 +8321,7 @@ pub fn[
 
 ///|
 /// `bot_of_clause_ext`
-pub fn[
+fn[
   TA : Compare + Hash,
   TB : Compare + Hash,
 ] bot_of_clause_ext(
@@ -8825,7 +8409,7 @@ pub fn[
 
 ///|
 /// `bot_of_litmat_ext`
-pub fn[
+fn[
   TA : Compare + Hash,
   TB : Compare + Hash,
 ] bot_of_litmat_ext(
@@ -8926,7 +8510,7 @@ pub fn[
 
 ///|
 /// `bot_of_proof`
-pub fn[
+fn[
   TA : Compare + Hash,
   TB : Compare + Hash,
 ] bot_of_proof(
@@ -9588,36 +9172,6 @@ fn nanocop_deepen(
     raise @lib.AssertFailure("tscript.ml:1457:2")
   }
   bot
-}
-
-///|
-/// `PRINT_TAC`
-fn print_tac(
-  x1099 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-) -> @tactics.Goalstate raise {
-  let g = x1099
-  if @firstorder.copverb().val {
-    @tactics.print_goal(g)
-  } else {
-    ()
-  }
-  @tactics.all_tac(g)
-}
-
-///|
-/// `PRINT_ID_TAC`
-pub fn print_id_tac(
-  x1100 : String,
-  x1101 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-) -> @tactics.Goalstate raise {
-  let s = x1100
-  let g = x1101
-  if @firstorder.copverb().val {
-    @pp.print_string(s + "\n")
-  } else {
-    ()
-  }
-  print_tac(g)
 }
 
 ///|

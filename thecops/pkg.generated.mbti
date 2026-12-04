@@ -3,42 +3,10 @@ package "bobzhang/hol_light/thecops"
 
 import {
   "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/meson",
-  "bobzhang/hol_light/pp",
-  "moonbitlang/core/debug",
   "moonbitlang/core/list",
-  "moonbitlang/core/ref",
 }
 
 // Values
-pub fn[TA : Compare + Hash, TB : Compare + Hash] bot_of_clause_ext(ReconData, ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]), (@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) raise
-
-pub fn[TA : Compare + Hash, TB : Compare + Hash] bot_of_litmat_ext(ReconData, (@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm, LitmatExt[Int64]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @kernel.Thm) raise
-
-pub fn[TA : Compare + Hash, TB : Compare + Hash] bot_of_proof(ReconData, @list.List[(@kernel.Term, @kernel.Thm)], @kernel.Thm, (Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])) -> @kernel.Thm raise
-
-pub fn clause_of_matrix(@list.List[((Unit, @list.List[Int64]), @list.List[Litmat[Unit]])]) -> @list.List[Litmat[Unit]]
-
-pub fn[TA] clause_offset(@list.List[Litmat[TA]]) -> Int64 raise
-
-pub fn[TA] concat((Unit) -> ((Unit) -> TA raise) raise) -> (Unit) -> TA raise
-
-pub fn[TA : Compare + Hash, TB : Compare + Hash] eat_proofs(ReconData) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])])) -> ((@list.List[@kernel.Thm]) -> ((@list.List[(@kernel.Term, @kernel.Thm)], @list.List[(Litmat[TA], Proof1[Litmat[TA], @list.List[Litmat[TA]], ((Int64, TB), @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), Int64)], ((Int64, @list.List[Int64]), (@list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])], @list.List[((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])]), LitmatExt[Int64]))])]), @list.List[@kernel.Thm]) raise) raise
-
-pub fn[TA, TB] empty(TB) -> @list.List[TA]
-
-pub fn[TA : Compare] eq_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> Bool raise
-
-pub fn[TA] ground_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm])) -> Bool raise
-
-pub fn[TA] iclause_offset(((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> Int64 raise
-
-pub fn[TA] inst_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm])) -> (TA, @list.List[@meson.FolTerm]) raise
-
-pub fn integers_from(Int64) -> (Unit) -> Int64 raise
-
-pub fn[TA, TB] iter((TB) -> TA raise, (Unit) -> TB raise) -> Unit raise
-
 pub fn leancop(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
 pub fn leancop_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
@@ -46,8 +14,6 @@ pub fn leancop_tac(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Th
 pub fn leancop_tac_v1(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
 
 pub fn leancop_v1(@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
-
-pub fn[TA, TB] mapi((Int64) -> ((TB) -> TA raise) raise, (Unit) -> TB raise) -> (Unit) -> TA raise
 
 pub fn nanocop(@list.List[@kernel.Thm], @kernel.Term) -> @kernel.Thm raise
 
@@ -57,117 +23,10 @@ pub fn nanocop_tac_v1(@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel
 
 pub fn nanocop_v1(@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
 
-pub fn[TA] offset_iclause(Int64) -> (((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> ((TA, @list.List[Int64]), @list.List[Litmat[TA]]) raise
-
-pub fn[TA] pp_print_matrix_ni(@pp.Formatter, @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]) -> Unit raise
-
-pub fn[TA] print_iclause(((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> Unit raise
-
-pub fn print_iclause_i(((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])) -> Unit raise
-
-pub fn print_id_tac(String, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
-
-pub fn[TA] print_nclause(@list.List[Litmat[TA]]) -> Unit raise
-
-pub fn[TA] string_of_iclause(((TA, @list.List[Int64]), @list.List[Litmat[TA]])) -> String raise
-
-pub fn string_of_iclause_i(((Int64, @list.List[Int64]), @list.List[Litmat[Int64]])) -> String raise
-
-pub fn[TA] string_of_matrix(@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]) -> String raise
-
-pub fn[TA] take(Int64, (Unit) -> TA raise) -> (Unit) -> TA raise
-
-pub fn[TA] take_while((TA) -> Bool raise, (Unit) -> TA raise, Unit) -> TA raise
-
-pub fn[TA] to_list((Unit) -> TA raise) -> @list.List[TA] raise
-
-pub fn[TA] to_list_v1(TA) -> TA
-
-pub fn[TA, TB] to_list_v2((FixedArray[TA?], TB), @list.List[Int64]) -> @list.List[(Int64, TA)] raise
-
-pub fn[TA : Compare] unify_lit(@list.List[(Int64, @meson.FolTerm)], (TA, @list.List[@meson.FolTerm]), (TA, @list.List[@meson.FolTerm])) -> @list.List[(Int64, @meson.FolTerm)] raise
-
 // Errors
-pub(all) suberror End_of_strom {
-  End_of_strom
-}
-
-pub(all) suberror Unify {
-  Unify
-}
-
-pub(all) suberror Unify1 {
-  Unify
-}
 
 // Types and methods
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum Litmat[TA] {
-  Lit((Int64, @list.List[@meson.FolTerm]))
-  Mat((TA, @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]))
-}
-
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum LitmatExt[TA] {
-  Litext((@list.List[Litmat[TA]], @list.List[Litmat[TA]]), @list.List[Litmat[TA]])
-  Matext(Int64, (@list.List[Litmat[TA]], @list.List[Litmat[TA]]), ((Int64, @list.List[TA]), (@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])], @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]), LitmatExt[TA]))
-}
-
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum Proof[TA, TB] {
-  Lemma
-  Reduction
-  Extension(TB, @list.List[(TA, Proof[TA, TB])])
-}
-
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) enum Proof1[TA, TB, TC, TD] {
-  Lemma
-  Reduction
-  Decomposition(TB, TC, @list.List[(TA, Proof1[TA, TB, TC, TD])])
-  Extension(TB, TD, @list.List[(TA, Proof1[TA, TB, TC, TD])])
-}
-
-pub(all) struct ReconData {
-  problem : @kernel.Thm
-  mapping : @list.List[(Int64, Int64)]
-  sub : ((FixedArray[@meson.FolTerm?], @ref.Ref[@list.List[Int64]]), @list.List[Int64])
-}
-
-#derive(Compare, Eq, Hash, @debug.Debug)
-pub(all) struct SearchOpts {
-  cut1 : Bool
-  cut2 : Bool
-  cut3 : Bool
-  comp : Int64
-  improved_lemmas : Bool
-  improved_regularity : Bool
-  add_eq_symmetry : Bool
-}
 
 // Type aliases
-pub type Clause[TA] = @list.List[Litmat[TA]]
-
-pub type ClauseExt[TA] = ((Int64, @list.List[TA]), (@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])], @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]), LitmatExt[TA])
-
-pub type Contrapositive = (@list.List[@meson.FolTerm], @list.List[(Int64, @list.List[@meson.FolTerm])], Int64, (Int64, @kernel.Thm))
-
-pub type Contrapositive1[TA] = (((Int64, @list.List[TA]), (@list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])], @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]), LitmatExt[TA]), @list.List[@meson.FolTerm], Bool, Int64)
-
-pub type Iclause[TA] = ((TA, @list.List[Int64]), @list.List[Litmat[TA]])
-
-pub type Imatrix[TA] = (TA, @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])])
-
-pub using @meson {type FolTerm as Iterm}
-
-pub type Lit = (Int64, @list.List[@meson.FolTerm])
-
-pub type Matrix[TA] = @list.List[((TA, @list.List[Int64]), @list.List[Litmat[TA]])]
-
-pub type Strom[TA] = (Unit) -> TA raise
-
-pub type T = @list.List[(Int64, @meson.FolTerm)]
-
-pub type T1 = ((FixedArray[@meson.FolTerm?], @ref.Ref[@list.List[Int64]]), @list.List[Int64])
 
 // Traits

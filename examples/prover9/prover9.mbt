@@ -11,7 +11,7 @@ let prover9_c : @lib.Cell[String] = @lib.Cell::new("prover9")
 
 ///|
 /// `prover9`
-pub fn prover9() -> String {
+fn prover9() -> String {
   prover9_c.get()
 }
 
@@ -26,7 +26,7 @@ let prover9_debugging_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("prover9_debuggi
 
 ///|
 /// `prover9_debugging`
-pub fn prover9_debugging() -> Ref[Bool] {
+fn prover9_debugging() -> Ref[Bool] {
   prover9_debugging_c.get()
 }
 
@@ -41,13 +41,13 @@ let prover9_options_c : @lib.Cell[Ref[String]] = @lib.Cell::new("prover9_options
 
 ///|
 /// `prover9_options`
-pub fn prover9_options() -> Ref[String] {
+fn prover9_options() -> Ref[String] {
   prover9_options_c.get()
 }
 
 ///|
 /// `functions`
-pub fn[TA] functions(x1 : @list.List[@kernel.Term], x2 : @kernel.Term, x3 : (@list.List[@kernel.Term], @list.List[@kernel.Term], TA)) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term], TA)) raise {
+fn[TA] functions(x1 : @list.List[@kernel.Term], x2 : @kernel.Term, x3 : (@list.List[@kernel.Term], @list.List[@kernel.Term], TA)) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term], TA)) raise {
   let fvs = x1
   let tm = x2
   let (vacc, facc, racc) as acc = x3
@@ -69,7 +69,7 @@ pub fn[TA] functions(x1 : @list.List[@kernel.Term], x2 : @kernel.Term, x3 : (@li
 
 ///|
 /// `signature`
-pub fn signature(x6 : @list.List[@kernel.Term], x7 : @kernel.Term, x8 : (@list.List[@kernel.Term], @list.List[@kernel.Term], @list.List[@kernel.Term])) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term], @list.List[@kernel.Term])) raise {
+fn signature(x6 : @list.List[@kernel.Term], x7 : @kernel.Term, x8 : (@list.List[@kernel.Term], @list.List[@kernel.Term], @list.List[@kernel.Term])) -> ((@list.List[@kernel.Term], @list.List[@kernel.Term], @list.List[@kernel.Term])) raise {
   let fvs = x6
   let tm = x7
   let (vacc, facc, racc) as acc = x8
@@ -102,21 +102,20 @@ pub fn signature(x6 : @list.List[@kernel.Term], x7 : @kernel.Term, x8 : (@list.L
 ///|
 /// `folterm`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Folterm {
+priv enum Folterm {
   Variable(String)
   Function(String, @list.List[Folterm])
 }
 
 ///|
 /// `literal`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Literal {
+priv enum Literal {
   Literal(Bool, String, @list.List[Folterm])
 }
 
 ///|
 /// `translate_term`
-pub fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], TA), x14 : @kernel.Term) -> Folterm raise {
+fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], TA), x14 : @kernel.Term) -> Folterm raise {
   let (trans_var, trans_fun, _) as trp = x13
   let tm = x14
   let (f, args) = @basics.strip_comb(tm)
@@ -139,7 +138,7 @@ pub fn[TA] translate_term(x13 : (@lib.Func[@kernel.Term, String], @lib.Func[@ker
 
 ///|
 /// `translate_atom`
-pub fn translate_atom(x17 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String]), x18 : @kernel.Term) -> Literal raise {
+fn translate_atom(x17 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String]), x18 : @kernel.Term) -> Literal raise {
   let (_, _, trans_rel) as trp = x17
   let tm = x18
   if @basics.is_eq(tm) {
@@ -154,7 +153,7 @@ pub fn translate_atom(x17 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.
 
 ///|
 /// `translate_clause`
-pub fn translate_clause(x22 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String]), x23 : @kernel.Term) -> @list.List[Literal] raise {
+fn translate_clause(x22 : (@lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String], @lib.Func[@kernel.Term, String]), x23 : @kernel.Term) -> @list.List[Literal] raise {
   let trp = x22
   let tm = x23
   if @basics.is_disj(tm) {
@@ -173,7 +172,7 @@ pub fn translate_clause(x22 : (@lib.Func[@kernel.Term, String], @lib.Func[@kerne
 
 ///|
 /// `prover9_of_term`
-pub fn prover9_of_term(x25 : Folterm) -> String raise {
+fn prover9_of_term(x25 : Folterm) -> String raise {
   let tm = x25
   match tm {
     Folterm::Variable(s) => s
@@ -188,7 +187,7 @@ pub fn prover9_of_term(x25 : Folterm) -> String raise {
 
 ///|
 /// `prover9_of_literal`
-pub fn prover9_of_literal(x28 : Literal) -> String raise {
+fn prover9_of_literal(x28 : Literal) -> String raise {
   let lit = x28
   match lit {
     Literal::Literal(s, r, Empty) => {
@@ -224,7 +223,7 @@ pub fn prover9_of_literal(x28 : Literal) -> String raise {
 
 ///|
 /// `prover9_of_clause`
-pub fn prover9_of_clause(x34 : @list.List[Literal]) -> String raise {
+fn prover9_of_clause(x34 : @list.List[Literal]) -> String raise {
   let cls = x34
   match cls {
     Empty => raise Failure("prover9_of_clause: empty clause")
@@ -239,14 +238,14 @@ pub fn prover9_of_clause(x34 : @list.List[Literal]) -> String raise {
 ///|
 /// `sexp`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Sexp {
+priv enum Sexp {
   Atom(String)
   List(@list.List[Sexp])
 }
 
 ///|
 /// `atom`
-pub fn atom(x36 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {
+fn atom(x36 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {
   let inp = x36
   match inp {
     [@lexer.Lexcode::Resword("("), .._] => raise @parserutil.Noparse
@@ -259,7 +258,7 @@ pub fn atom(x36 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode
 
 ///|
 /// `sexpression`
-pub fn sexpression(x37 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {
+fn sexpression(x37 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.Lexcode])) raise {
   let inp = x37
   let t39 = @parserutil.a(@lexer.Lexcode::Resword(")"))
   let t38 = @parserutil.many(sexpression)
@@ -271,7 +270,7 @@ pub fn sexpression(x37 : ArrayView[@lexer.Lexcode]) -> ((Sexp, ArrayView[@lexer.
 
 ///|
 /// `skipheader`
-pub fn skipheader(x41 : Int64, x42 : String) -> String raise {
+fn skipheader(x41 : Int64, x42 : String) -> String raise {
   let i = x41
   let s = x42
   if (@lib.string_sub(s, @lib.int64_to_int(i), 28) == ";; BEGINNING OF PROOF OBJECT") {
@@ -284,7 +283,7 @@ pub fn skipheader(x41 : Int64, x42 : String) -> String raise {
 
 ///|
 /// `parse_proofstep`
-pub fn parse_proofstep(x44 : Sexp) -> ((String, Sexp, Sexp)) raise {
+fn parse_proofstep(x44 : Sexp) -> ((String, Sexp, Sexp)) raise {
   let ps = x44
   match ps {
     Sexp::List(More(Sexp::Atom(id), tail=More(just, tail=More(formula, tail=More(Sexp::Atom("NIL"), tail=Empty))))) => (id, just, formula)
@@ -294,7 +293,7 @@ pub fn parse_proofstep(x44 : Sexp) -> ((String, Sexp, Sexp)) raise {
 
 ///|
 /// `folterm_of_sexp`
-pub fn folterm_of_sexp(x45 : Sexp) -> Folterm raise {
+fn folterm_of_sexp(x45 : Sexp) -> Folterm raise {
   let sexp = x45
   match sexp {
     Sexp::Atom(s) if (@lib.string_sub(s, 0, 1) == "v") => Folterm::Variable(s)
@@ -306,7 +305,7 @@ pub fn folterm_of_sexp(x45 : Sexp) -> Folterm raise {
 
 ///|
 /// `folatom_of_sexp`
-pub fn folatom_of_sexp(x46 : Sexp) -> Literal raise {
+fn folatom_of_sexp(x46 : Sexp) -> Literal raise {
   let sexp = x46
   match sexp {
     Sexp::Atom(r) => Literal::Literal(true, r, @list.List([]))
@@ -317,7 +316,7 @@ pub fn folatom_of_sexp(x46 : Sexp) -> Literal raise {
 
 ///|
 /// `folliteral_of_sexp`
-pub fn folliteral_of_sexp(x47 : Sexp) -> Literal raise {
+fn folliteral_of_sexp(x47 : Sexp) -> Literal raise {
   let sexp = x47
   match sexp {
     Sexp::List(More(Sexp::Atom("not"), tail=More(sex, tail=Empty))) => {
@@ -331,7 +330,7 @@ pub fn folliteral_of_sexp(x47 : Sexp) -> Literal raise {
 
 ///|
 /// `folclause_of_sexp`
-pub fn folclause_of_sexp(x48 : Sexp) -> @list.List[Literal] raise {
+fn folclause_of_sexp(x48 : Sexp) -> @list.List[Literal] raise {
   let sexp = x48
   match sexp {
     Sexp::List(More(Sexp::Atom("or"), tail=More(sex1, tail=More(sex2, tail=Empty)))) => {
@@ -344,7 +343,7 @@ pub fn folclause_of_sexp(x48 : Sexp) -> @list.List[Literal] raise {
 
 ///|
 /// `hol_of_folterm`
-pub fn[TA] hol_of_folterm(x50 : (@lib.Func[String, @kernel.Term], TA), x51 : @kernel.HolType, x52 : Folterm) -> @kernel.Term raise {
+fn[TA] hol_of_folterm(x50 : (@lib.Func[String, @kernel.Term], TA), x51 : @kernel.HolType, x52 : Folterm) -> @kernel.Term raise {
   let (btrans_fun, _) as trp = x50
   let ty = x51
   let tm = x52
@@ -363,7 +362,7 @@ pub fn[TA] hol_of_folterm(x50 : (@lib.Func[String, @kernel.Term], TA), x51 : @ke
 
 ///|
 /// `hol_of_folliteral`
-pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x57 : Literal) -> @kernel.Term raise {
+fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x57 : Literal) -> @kernel.Term raise {
   let (_, btrans_rel) as trp = x56
   let lit = x57
   match lit {
@@ -408,16 +407,8 @@ pub fn hol_of_folliteral(x56 : (@lib.Func[String, @kernel.Term], @lib.Func[Strin
 }
 
 ///|
-/// `is_truevar`
-pub fn[TA, TB] is_truevar(x61 : (@lib.Func[TA, @kernel.Term], TB), x62 : @kernel.Term) -> Bool {
-  let (bf, _) = x61
-  let tm = x62
-  (@kernel.is_var(tm) && !@lib.mem(tm, @lib.ran(bf)))
-}
-
-///|
 /// `hol_of_folclause`
-pub fn hol_of_folclause(x63 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x64 : @list.List[Literal]) -> @kernel.Term raise {
+fn hol_of_folclause(x63 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x64 : @list.List[Literal]) -> @kernel.Term raise {
   let trp = x63
   let cls = x64
   match cls {
@@ -464,7 +455,7 @@ pub fn hol_of_folclause(x63 : (@lib.Func[String, @kernel.Term], @lib.Func[String
 
 ///|
 /// `hol_of_term`
-pub fn[TA] hol_of_term(x70 : (@lib.Func[String, @kernel.Term], TA), x71 : @kernel.HolType, x72 : Sexp) -> @kernel.Term raise {
+fn[TA] hol_of_term(x70 : (@lib.Func[String, @kernel.Term], TA), x71 : @kernel.HolType, x72 : Sexp) -> @kernel.Term raise {
   let trp = x70
   let ty = x71
   let sexp = x72
@@ -472,16 +463,8 @@ pub fn[TA] hol_of_term(x70 : (@lib.Func[String, @kernel.Term], TA), x71 : @kerne
 }
 
 ///|
-/// `hol_of_literal`
-pub fn hol_of_literal(x73 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x74 : Sexp) -> @kernel.Term raise {
-  let trp = x73
-  let sexp = x74
-  hol_of_folliteral(trp, folliteral_of_sexp(sexp))
-}
-
-///|
 /// `hol_of_clause`
-pub fn hol_of_clause(x75 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x76 : Sexp) -> @kernel.Term raise {
+fn hol_of_clause(x75 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x76 : Sexp) -> @kernel.Term raise {
   let trp = x75
   let sexp = x76
   hol_of_folclause(trp, folclause_of_sexp(sexp))
@@ -489,7 +472,7 @@ pub fn hol_of_clause(x75 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @
 
 ///|
 /// `PARA_SUBS_CONV`
-pub fn para_subs_conv(x77 : @list.List[Int64], x78 : @kernel.Thm, x79 : @kernel.Term) -> @kernel.Thm raise {
+fn para_subs_conv(x77 : @list.List[Int64], x78 : @kernel.Thm, x79 : @kernel.Term) -> @kernel.Thm raise {
   let path = x77
   let eth = x78
   let tm = x79
@@ -530,13 +513,13 @@ let front1_disj_conv_c : @lib.Cell[@equal.Conv] = @lib.Cell::new("FRONT1_DISJ_CO
 
 ///|
 /// `FRONT1_DISJ_CONV`
-pub fn front1_disj_conv(x : @kernel.Term) -> @kernel.Thm raise {
+fn front1_disj_conv(x : @kernel.Term) -> @kernel.Thm raise {
   (front1_disj_conv_c.get())(x)
 }
 
 ///|
 /// `FRONT_DISJ_CONV`
-pub fn front_disj_conv(x88 : @list.List[Sexp], x89 : @kernel.Term) -> @kernel.Thm raise {
+fn front_disj_conv(x88 : @list.List[Sexp], x89 : @kernel.Term) -> @kernel.Thm raise {
   let l = x88
   let tm = x89
   match l {
@@ -563,13 +546,13 @@ let ap_imp_c : @lib.Cell[(@kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) 
 
 ///|
 /// `AP_IMP`
-pub fn ap_imp(x : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+fn ap_imp(x : @kernel.Term) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
   (ap_imp_c.get())(x)
 }
 
 ///|
 /// `PARA_BACK_CONV`
-pub fn para_back_conv(x95 : @list.List[Sexp], x96 : @kernel.Term) -> @kernel.Thm raise {
+fn para_back_conv(x95 : @list.List[Sexp], x96 : @kernel.Term) -> @kernel.Thm raise {
   let eqdir = x95
   let tm = x96
   match eqdir {
@@ -623,13 +606,13 @@ let resolve_c : @lib.Cell[(@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) 
 
 ///|
 /// `RESOLVE`
-pub fn resolve(x : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
+fn resolve(x : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
   (resolve_c.get())(x)
 }
 
 ///|
 /// `ACI_CORRECT`
-pub fn aci_correct(x110 : @kernel.Thm, x111 : @kernel.Term) -> @kernel.Thm raise {
+fn aci_correct(x110 : @kernel.Thm, x111 : @kernel.Term) -> @kernel.Thm raise {
   let th = x110
   let tm = x111
   try {
@@ -674,7 +657,7 @@ pub fn aci_correct(x110 : @kernel.Thm, x111 : @kernel.Term) -> @kernel.Thm raise
 
 ///|
 /// `PROVER9_PATH_CONV`
-pub fn prover9_path_conv(x115 : @list.List[Sexp], x116 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
+fn prover9_path_conv(x115 : @list.List[Sexp], x116 : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
   let l = x115
   let conv = x116
   match l {
@@ -687,7 +670,7 @@ pub fn prover9_path_conv(x115 : @list.List[Sexp], x116 : (@kernel.Term) -> @kern
 
 ///|
 /// `PROVER9_FLIP_CONV`
-pub fn prover9_flip_conv(x118 : @kernel.Term) -> @kernel.Thm raise {
+fn prover9_flip_conv(x118 : @kernel.Term) -> @kernel.Thm raise {
   let tm = x118
   if @basics.is_neg(tm) {
     @equal.rand_conv(@equal.sym_conv)(tm)
@@ -698,7 +681,7 @@ pub fn prover9_flip_conv(x118 : @kernel.Term) -> @kernel.Thm raise {
 
 ///|
 /// `process_proofstep`
-pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x121 : @lib.Func[String, @kernel.Thm], x122 : (TA, Sexp, Sexp)) -> @kernel.Thm raise {
+fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x121 : @lib.Func[String, @kernel.Thm], x122 : (TA, Sexp, Sexp)) -> @kernel.Thm raise {
   let ths = x119
   let trp = x120
   let asms = x121
@@ -806,7 +789,7 @@ pub fn[TA] process_proofstep(x119 : @list.List[@kernel.Thm], x120 : (@lib.Func[S
 
 ///|
 /// `process_proofsteps`
-pub fn process_proofsteps(x142 : @list.List[@kernel.Thm], x143 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x144 : @lib.Func[String, @kernel.Thm], x145 : @list.List[(String, Sexp, Sexp)]) -> ((@lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)])) {
+fn process_proofsteps(x142 : @list.List[@kernel.Thm], x143 : (@lib.Func[String, @kernel.Term], @lib.Func[String, @kernel.Term]), x144 : @lib.Func[String, @kernel.Thm], x145 : @list.List[(String, Sexp, Sexp)]) -> ((@lib.Func[String, @kernel.Thm], @list.List[(String, Sexp, Sexp)])) {
   let ths = x142
   let trp = x143
   let asms = x144
@@ -826,7 +809,7 @@ pub fn process_proofsteps(x142 : @list.List[@kernel.Thm], x143 : (@lib.Func[Stri
 
 ///|
 /// `PROVER9_REFUTE`
-pub fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
+fn prover9_refute(x146 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
   let ths = x146
   let fvs = @lib.itlist(fn(x147 : @kernel.Thm, x148 : @list.List[@kernel.Term]) -> @list.List[@kernel.Term] {
     let th = x147

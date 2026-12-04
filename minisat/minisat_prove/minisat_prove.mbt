@@ -11,7 +11,7 @@ let sat_debugging_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("sat_debugging")
 
 ///|
 /// `sat_debugging`
-pub fn sat_debugging() -> Ref[Bool] {
+fn sat_debugging() -> Ref[Bool] {
   sat_debugging_c.get()
 }
 
@@ -59,20 +59,20 @@ let gconjuncts_c : @lib.Cell[(@kernel.Thm) -> @list.List[@kernel.Thm] raise] = @
 
 ///|
 /// `GCONJUNCTS`
-pub fn gconjuncts(x : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
+fn gconjuncts(x : @kernel.Thm) -> @list.List[@kernel.Thm] raise {
   (gconjuncts_c.get())(x)
 }
 
 ///|
 /// `propvar`
-pub fn propvar(x10 : Int64) -> @kernel.Term {
+fn propvar(x10 : Int64) -> @kernel.Term {
   let i = x10
   @kernel.mk_var(("x" + Int64::to_string(i)), @kernel.bool_ty)
 }
 
 ///|
 /// `localdefs`
-pub fn localdefs(x11 : @kernel.Term, x12 : (Int64, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> ((Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) raise {
+fn localdefs(x11 : @kernel.Term, x12 : (Int64, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> ((Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) raise {
   let tm = x11
   let (n, defs, lfn) = x12
   if @basics.is_neg(tm) {
@@ -123,7 +123,7 @@ pub fn localdefs(x11 : @kernel.Term, x12 : (Int64, @lib.Func[@kernel.Term, @kern
 
 ///|
 /// `transvar`
-pub fn transvar(x16 : Int64, x17 : @kernel.Term, x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) raise {
+fn transvar(x16 : Int64, x17 : @kernel.Term, x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @lib.Func[@kernel.Term, @kernel.Term]) -> ((Int64, @kernel.Term, @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) raise {
   let (n, tm, vdefs, lfn) = (x16, x17, x18, x19)
   if @basics.is_neg(tm) {
     let (n1, tm1, vdefs1, lfn1) = transvar(n, @kernel.rand(tm), vdefs, lfn)
@@ -160,20 +160,20 @@ let exploit_conjunctive_structure_c : @lib.Cell[Ref[Bool]] = @lib.Cell::new("exp
 
 ///|
 /// `exploit_conjunctive_structure`
-pub fn exploit_conjunctive_structure() -> Ref[Bool] {
+fn exploit_conjunctive_structure() -> Ref[Bool] {
   exploit_conjunctive_structure_c.get()
 }
 
 ///|
 /// `is_literal`
-pub fn is_literal(x21 : @kernel.Term) -> Bool raise {
+fn is_literal(x21 : @kernel.Term) -> Bool raise {
   let tm = x21
   (@kernel.is_var(tm) || (@basics.is_neg(tm) && @kernel.is_var(@kernel.rand(tm))))
 }
 
 ///|
 /// `is_clausal`
-pub fn is_clausal(x22 : @kernel.Term) -> Bool raise {
+fn is_clausal(x22 : @kernel.Term) -> Bool raise {
   let tm = x22
   let djs = @basics.disjuncts(tm)
   (@lib.forall(is_literal, djs) && (@bool.list_mk_disj(djs) == tm))
@@ -261,19 +261,19 @@ let definitionalize_c : @lib.Cell[(@kernel.Thm) -> (((Int64, @list.List[(@kernel
 
 ///|
 /// `definitionalize`
-pub fn definitionalize(x : @kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise {
+fn definitionalize(x : @kernel.Thm) -> (((Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term])) -> (Int64, @list.List[(@kernel.Term, @kernel.Thm)], @lib.Func[@kernel.Term, @kernel.Term], @lib.Func[@kernel.Term, @kernel.Term]) raise) raise {
   (definitionalize_c.get())(x)
 }
 
 ///|
 /// `exception Sat_counterexample`
-pub(all) suberror Sat_counterexample {
+priv suberror Sat_counterexample {
   Sat_counterexample(@kernel.Thm)
 }
 
 ///|
 /// `CLEANUP`
-pub fn cleanup(x32 : String, x33 : String) -> Unit raise {
+fn cleanup(x32 : String, x33 : String) -> Unit raise {
   let fname = x32
   let solvername = x33
   let delete : (String) -> Unit raise = fn(x34 : String) -> Unit raise {
@@ -300,7 +300,7 @@ pub fn cleanup(x32 : String, x33 : String) -> Unit raise {
 
 ///|
 /// `GEN_SAT_PROVE`
-pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
+fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Term) -> @kernel.Thm raise) raise {
   let solver = x35
   let solvername = x36
   let false_tm = @term_syntax.parse_term("false")
@@ -512,12 +512,6 @@ fn step_6() -> Unit raise {
 
 ///|
 let zsat_prove_c : @lib.Cell[(@kernel.Term) -> @kernel.Thm raise] = @lib.Cell::new("ZSAT_PROVE")
-
-///|
-/// `ZSAT_PROVE`
-pub fn zsat_prove(x : @kernel.Term) -> @kernel.Thm raise {
-  (zsat_prove_c.get())(x)
-}
 
 ///|
 fn load_steps() -> Unit raise {
