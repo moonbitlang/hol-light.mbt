@@ -4,7 +4,6 @@ import {
   "bobzhang/hol_light/basics",
   "bobzhang/hol_light/theory",
   "moonbitlang/core/immut/sorted_set",
-  "bobzhang/hol_light/minisat/sat_common_tools",
   "bobzhang/hol_light/minisat/dimacs_tools",
   "bobzhang/hol_light/minisat/sat_tools",
   "moonbitlang/core/list",

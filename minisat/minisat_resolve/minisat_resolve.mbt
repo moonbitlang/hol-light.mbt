@@ -102,7 +102,10 @@ fn step_2() -> Unit raise {
       let mcth = x15
       fn(x16 : @kernel.Term) -> (@kernel.Thm, @kernel.Term, @kernel.Thm) raise {
         let t = x16
-        let t17 = @sat_common_tools.find(t, mcth)
+        let t17 = match mcth.get(t) {
+          Some(v) => v
+          None => raise @lib.NotFound
+        }
         (@kernel.eq_mp(instantiate_all_underlying(refute_disj(t)), t17), @sat_common_tools.t_tm(), @bool.truth())
       }
     }
@@ -120,7 +123,7 @@ pub fn dualise(x : @lib.Func[@kernel.Term, @kernel.Term]) -> ((@sorted_map.Sorte
 
 ///|
 /// `prepareRootClause`
-pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x20 : FixedArray[@minisat_parse.Clause], x21 : (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]), x22 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3)) raise {
+pub fn preparerootclause(x18 : @lib.Func[@kernel.Term, @kernel.Term], x19 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x20 : FixedArray[@minisat_parse.Clause], x21 : (@kernel.Term, @sorted_set.SortedSet[(Bool, Int64)]), x22 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])) raise {
   let lfn = x18
   let mcth = x19
   let cl = x20
@@ -145,7 +148,7 @@ pub(all) suberror Fn_get_root_clause__match {
 
 ///|
 /// `getRootClause`
-pub fn getrootclause(x23 : FixedArray[@minisat_parse.Clause], x24 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3, @kernel.Term, @kernel.Thm)) raise {
+pub fn getrootclause(x23 : FixedArray[@minisat_parse.Clause], x24 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)], @kernel.Term, @kernel.Thm)) raise {
   let cl = x23
   let ci = x24
   let res = match @lib.array_get(cl, @lib.int64_to_int(ci)) {
@@ -157,7 +160,7 @@ pub fn getrootclause(x23 : FixedArray[@minisat_parse.Clause], x24 : Int64) -> ((
 
 ///|
 /// `getClause`
-pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x27 : FixedArray[@minisat_parse.Clause], x28 : Int64) -> ((@kernel.Thm, @sat_common_tools.T3)) raise {
+pub fn getclause(x25 : @lib.Func[@kernel.Term, @kernel.Term], x26 : @sorted_map.SortedMap[@kernel.Term, @kernel.Thm], x27 : FixedArray[@minisat_parse.Clause], x28 : Int64) -> ((@kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])) raise {
   let lfn = x25
   let mcth = x26
   let cl = x27

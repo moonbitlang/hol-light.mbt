@@ -8,8 +8,6 @@ import {
   "bobzhang/hol_light/pp",
   "bobzhang/hol_light/equal",
   "bobzhang/hol_light/bool",
-  "moonbitlang/core/immut/sorted_map",
-  "moonbitlang/core/immut/sorted_set",
   "bobzhang/hol_light/define",
   "moonbitlang/core/list",
 }

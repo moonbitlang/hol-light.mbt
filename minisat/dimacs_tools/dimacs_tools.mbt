@@ -3,7 +3,7 @@
 ///|
 /// sat_var_map
 fn step_1() -> Unit {
-  sat_var_map_c.set(Ref::{ val: (1L, @sat_common_tools.empty()) })
+  sat_var_map_c.set(Ref::{ val: (1L, @sorted_map.SortedMap::empty()) })
 }
 
 ///|
@@ -35,7 +35,7 @@ pub fn sat_var_arr() -> Ref[FixedArray[@kernel.Term]] {
 pub fn initsatvarmap(x1 : Int64) -> Unit raise {
   let var_count = x1
   {
-    sat_var_map().val = (1L, @sat_common_tools.empty())
+    sat_var_map().val = (1L, @sorted_map.SortedMap::empty())
     ()
   }
   {
@@ -49,16 +49,12 @@ pub fn initsatvarmap(x1 : Int64) -> Unit raise {
 pub fn lookup_sat_var(x2 : @kernel.Term) -> Int64 raise {
   let s = x2
   let (c, svm) = sat_var_map().val
-  (try {
-    @sat_common_tools.find(s, svm)
-  } catch {
-    @lib.NotFound => {
-      let svm_p = @sat_common_tools.add(s, (s, c), svm)
-      let _ = {
-        sat_var_map().val = ((c + 1L), svm_p)
-        ()
-      }
-      let _ = try {
+  match svm.get(s) {
+    Some(v) => v.1
+    None => {
+      let svm_p = svm.insert(s, (s, c))
+      sat_var_map().val = (c + 1L, svm_p)
+      try {
         @lib.array_set(sat_var_arr().val, @lib.int64_to_int(c), s)
       } catch {
         @num.InvalidArgument(_) => {
@@ -67,10 +63,9 @@ pub fn lookup_sat_var(x2 : @kernel.Term) -> Int64 raise {
         }
         e => raise e
       }
-      (@sat_common_tools.t_tm(), c)
+      c
     }
-    e => raise e
-  }).1
+  }
 }
 
 ///|
@@ -92,7 +87,7 @@ pub fn showsatvarmap(x5 : Unit) -> ((Int64, @list.List[(@kernel.Term, Int64)])) 
   let (c, st) = sat_var_map().val
   (c, @lib.map(fn(x6 : (@kernel.Term, (@kernel.Term, Int64))) -> (@kernel.Term, Int64) {
     x6.1
-  }, @sat_common_tools.tm_listitems(st)))
+  }, @list.List(st.to_array())))
 }
 
 ///|
