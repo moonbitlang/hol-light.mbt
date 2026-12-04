@@ -1,0 +1,216 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ieee/float_thms"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn closer_between_3() -> @hol_light_kernel.Thm
+
+pub fn closer_between_4() -> @hol_light_kernel.Thm
+
+pub fn closer_between_5() -> @hol_light_kernel.Thm
+
+pub fn closest_lemma_1() -> @hol_light_kernel.Thm
+
+pub fn closest_lemma_2() -> @hol_light_kernel.Thm
+
+pub fn dump_fl_ge_info(@hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_fl_gm_info(@hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_fl_gr_info(@hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_flformat_conv(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_float_defn(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_ge_info(@hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_gm_info(@hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn dump_gr_info(@hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn fl_is_closest() -> @hol_light_kernel.Thm
+
+pub fn fl_norm_frac() -> @hol_light_kernel.Thm
+
+pub fn fl_to_even() -> @hol_light_kernel.Thm
+
+pub fn fl_to_ninf() -> @hol_light_kernel.Thm
+
+pub fn fl_to_pinf() -> @hol_light_kernel.Thm
+
+pub fn fl_to_zero() -> @hol_light_kernel.Thm
+
+pub fn flformat_prec_exp_eq_ipow() -> @hol_light_kernel.Thm
+
+pub fn flformat_prec_ipow_eq_exp() -> @hol_light_kernel.Thm
+
+pub fn flformat_prec_lt_0() -> @hol_light_kernel.Thm
+
+pub fn flformat_prec_lt_1() -> @hol_light_kernel.Thm
+
+pub fn flformat_prec_minus_1() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_even() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_ipow_add_exp() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_ipow_le_0() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_ipow_lt_0() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_ipow_neq_0() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_le_2() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_lt_0() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_lt_1() -> @hol_light_kernel.Thm
+
+pub fn flformat_radix_ne_0() -> @hol_light_kernel.Thm
+
+pub fn flformat_split() -> @hol_light_kernel.Thm
+
+pub fn flformat_to_fformat() -> @hol_light_kernel.Thm
+
+pub fn flformat_to_fformat_2() -> @hol_light_kernel.Thm
+
+pub fn flformat_valid() -> @hol_light_kernel.Thm
+
+pub fn flformat_valid_imp_prec_lt_1() -> @hol_light_kernel.Thm
+
+pub fn flformat_valid_imp_radix_even() -> @hol_light_kernel.Thm
+
+pub fn flformat_valid_imp_radix_lt_1() -> @hol_light_kernel.Thm
+
+pub fn float_between() -> @hol_light_kernel.Thm
+
+pub fn float_eq_ipow() -> @hol_light_kernel.Thm
+
+pub fn float_eq_ipow_r_0() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_e_exists() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_e_neg() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_e_of() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_e_unique() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_m_exists() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_m_neg() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_m_unique() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_r_exists() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_r_le_0() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_r_le_0_2() -> @hol_light_kernel.Thm
+
+pub fn float_greatest_r_neg() -> @hol_light_kernel.Thm
+
+pub fn float_ipow_le_real() -> @hol_light_kernel.Thm
+
+pub fn float_ipow_le_real_2() -> @hol_light_kernel.Thm
+
+pub fn float_is_closest_fixed() -> @hol_light_kernel.Thm
+
+pub fn float_m_pow_e_is_float() -> @hol_light_kernel.Thm
+
+pub fn float_neg() -> @hol_light_kernel.Thm
+
+pub fn float_neg_is_float() -> @hol_light_kernel.Thm
+
+pub fn float_norm_frac() -> @hol_light_kernel.Thm
+
+pub fn float_norm_greatest() -> @hol_light_kernel.Thm
+
+pub fn float_norm_m() -> @hol_light_kernel.Thm
+
+pub fn float_normalize(@hol_light_kernel.Thm, @hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn float_normalize_float() -> @hol_light_kernel.Thm
+
+pub fn float_normalize_real() -> @hol_light_kernel.Thm
+
+pub fn float_not_zero() -> @hol_light_kernel.Thm
+
+pub fn float_plus_fixed_is_float() -> @hol_light_kernel.Thm
+
+pub fn float_plus_fixed_is_float_2() -> @hol_light_kernel.Thm
+
+pub fn float_rd_is_float() -> @hol_light_kernel.Thm
+
+pub fn float_rd_le_0() -> @hol_light_kernel.Thm
+
+pub fn float_rd_le_0_2() -> @hol_light_kernel.Thm
+
+pub fn float_rd_mono() -> @hol_light_kernel.Thm
+
+pub fn float_rd_near_abs_err() -> @hol_light_kernel.Thm
+
+pub fn float_rd_near_rel_delta() -> @hol_light_kernel.Thm
+
+pub fn float_rd_near_rel_error() -> @hol_light_kernel.Thm
+
+pub fn float_rd_nearest_closest() -> @hol_light_kernel.Thm
+
+pub fn float_rd_nearest_even() -> @hol_light_kernel.Thm
+
+pub fn float_rd_ninf_abs_err() -> @hol_light_kernel.Thm
+
+pub fn float_rd_ninf_exists() -> @hol_light_kernel.Thm
+
+pub fn float_rd_ninf_rel_delta() -> @hol_light_kernel.Thm
+
+pub fn float_rd_ninf_rel_error() -> @hol_light_kernel.Thm
+
+pub fn float_rd_pinf_abs_err() -> @hol_light_kernel.Thm
+
+pub fn float_rd_pinf_exists() -> @hol_light_kernel.Thm
+
+pub fn float_rd_pinf_rel_delta() -> @hol_light_kernel.Thm
+
+pub fn float_rd_pinf_rel_error() -> @hol_light_kernel.Thm
+
+pub fn float_rd_zero_abs_err() -> @hol_light_kernel.Thm
+
+pub fn float_rd_zero_exists() -> @hol_light_kernel.Thm
+
+pub fn float_rd_zero_rel_delta() -> @hol_light_kernel.Thm
+
+pub fn float_rd_zero_rel_error() -> @hol_light_kernel.Thm
+
+pub fn float_reverse_normalize_float() -> @hol_light_kernel.Thm
+
+pub fn float_reverse_normalize_le() -> @hol_light_kernel.Thm
+
+pub fn float_reverse_normalize_le_2() -> @hol_light_kernel.Thm
+
+pub fn is_greatest_e() -> @hol_light_kernel.Thm
+
+pub fn is_greatest_m() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn old_dump_ge_gm_gr_info(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn old_dump_ge_gm_info(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn real_normalize(@hol_light_kernel.Thm, @hol_light_kernel.Thm, String) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

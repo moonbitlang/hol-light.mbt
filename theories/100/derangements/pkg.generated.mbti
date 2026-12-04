@@ -1,0 +1,114 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/derangements"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn compose() -> @hol_light_kernel.Thm
+
+pub fn converse() -> @hol_light_kernel.Thm
+
+pub fn converse_compose() -> @hol_light_kernel.Thm
+
+pub fn converse_converse() -> @hol_light_kernel.Thm
+
+pub fn derangement_add1() -> @hol_light_kernel.Thm
+
+pub fn derangement_add2() -> @hol_light_kernel.Thm
+
+pub fn derangement_empty() -> @hol_light_kernel.Thm
+
+pub fn derangement_induct() -> @hol_light_kernel.Thm
+
+pub fn derangement_sing() -> @hol_light_kernel.Thm
+
+pub fn derangements() -> @hol_light_kernel.Thm
+
+pub fn derangements_exp() -> @hol_light_kernel.Thm
+
+pub fn derangements_exp_v1() -> @hol_light_kernel.Thm
+
+pub fn derangements_v1() -> @hol_light_kernel.Thm
+
+pub fn deranges() -> @hol_light_kernel.Thm
+
+pub fn domain() -> @hol_light_kernel.Thm
+
+pub fn id() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn number_of_derangements() -> @hol_light_kernel.Thm
+
+pub fn number_of_pairings() -> @hol_light_kernel.Thm
+
+pub fn number_of_permutations() -> @hol_light_kernel.Thm
+
+pub fn pair_beta_thm() -> @hol_light_kernel.Thm
+
+pub fn pairsup() -> @hol_light_kernel.Thm
+
+pub fn pairsup_cofunctional() -> @hol_light_kernel.Thm
+
+pub fn pairsup_compose() -> @hol_light_kernel.Thm
+
+pub fn pairsup_converse() -> @hol_light_kernel.Thm
+
+pub fn pairsup_domran() -> @hol_light_kernel.Thm
+
+pub fn pairsup_empty() -> @hol_light_kernel.Thm
+
+pub fn pairsup_explicit() -> @hol_light_kernel.Thm
+
+pub fn pairsup_functional() -> @hol_light_kernel.Thm
+
+pub fn pairsup_id() -> @hol_light_kernel.Thm
+
+pub fn pairsup_insert() -> @hol_light_kernel.Thm
+
+pub fn permutes() -> @hol_light_kernel.Thm
+
+pub fn permutes_cofunctional() -> @hol_light_kernel.Thm
+
+pub fn permutes_compose() -> @hol_light_kernel.Thm
+
+pub fn permutes_converse() -> @hol_light_kernel.Thm
+
+pub fn permutes_domran() -> @hol_light_kernel.Thm
+
+pub fn permutes_explicit() -> @hol_light_kernel.Thm
+
+pub fn permutes_functional() -> @hol_light_kernel.Thm
+
+pub fn permutes_id() -> @hol_light_kernel.Thm
+
+pub fn permutes_swap() -> @hol_light_kernel.Thm
+
+pub fn range() -> @hol_light_kernel.Thm
+
+pub fn rel_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn rel_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn round() -> @hol_light_kernel.Thm
+
+pub fn round_works() -> @hol_light_kernel.Thm
+
+pub fn sum_1() -> @hol_light_kernel.Thm
+
+pub fn sum_2() -> @hol_light_kernel.Thm
+
+pub fn swap() -> @hol_light_kernel.Thm
+
+pub fn the_derangements_formula() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

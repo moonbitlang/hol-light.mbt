@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/tutorial/Vectors"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn cross() -> @hol_light_kernel.Thm
+
+pub fn dot_vector() -> @hol_light_kernel.Thm
+
+pub fn forall_3() -> @hol_light_kernel.Thm
+
+pub fn lemma_0() -> @hol_light_kernel.Thm
+
+pub fn lemma_1() -> @hol_light_kernel.Thm
+
+pub fn lemma_2() -> @hol_light_kernel.Thm
+
+pub fn lemma_3() -> @hol_light_kernel.Thm
+
+pub fn lemma_4() -> @hol_light_kernel.Thm
+
+pub fn lemma_5() -> @hol_light_kernel.Thm
+
+pub fn lemma_6() -> @hol_light_kernel.Thm
+
+pub fn lemma_7() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn normal_exists() -> @hol_light_kernel.Thm
+
+pub fn orthogonal_cross() -> @hol_light_kernel.Thm
+
+pub fn orthogonal_vector() -> @hol_light_kernel.Thm
+
+pub fn sum_3() -> @hol_light_kernel.Thm
+
+pub fn vec3_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn vec3_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn vector_3() -> @hol_light_kernel.Thm
+
+pub fn vector_zero() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

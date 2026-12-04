@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/wz/maxima"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn wz_maxima_binom() -> @hol_light_kernel.Term
+
+pub fn wz_maxima_binops() -> @list.List[(@hol_light_kernel.Term, String)]
+
+pub fn wz_maxima_certificate(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (@hol_light_kernel.Term, @list.List[@hol_light_kernel.Term]) raise
+
+pub fn wz_maxima_certificate_of_string(String) -> (@hol_light_kernel.Term, @list.List[@hol_light_kernel.Term]) raise
+
+pub fn wz_maxima_executable() -> @ref.Ref[String]
+
+pub fn wz_maxima_fact() -> @hol_light_kernel.Term
+
+pub fn wz_maxima_mk_neg(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn wz_maxima_mk_pow(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn wz_maxima_name(String) -> String raise
+
+pub fn wz_maxima_neg() -> @hol_light_kernel.Term
+
+pub fn wz_maxima_output(String) -> String raise
+
+pub fn wz_maxima_parse_atom(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_difference(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_difference_tail(@hol_light_kernel.Term, @list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_expression(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_list(@list.List[WzMaximaObject], @list.List[String]) -> (WzMaximaObject, @list.List[String]) raise
+
+pub fn wz_maxima_parse_object(@list.List[String]) -> (WzMaximaObject, @list.List[String]) raise
+
+pub fn wz_maxima_parse_power(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_product(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_quotient(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_quotient_tail(@hol_light_kernel.Term, @list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_sum(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_parse_unary(@list.List[String]) -> (@hol_light_kernel.Term, @list.List[String]) raise
+
+pub fn wz_maxima_prove(@hol_light_kernel.Term, @hol_light_kernel.Term, @list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Thm raise
+
+pub fn wz_maxima_rbinom() -> @hol_light_kernel.Term
+
+pub fn wz_maxima_real_of_num() -> @hol_light_kernel.Term
+
+pub fn wz_maxima_string_of_term(@hol_light_kernel.Term) -> String raise
+
+pub fn wz_maxima_tokens(String) -> @list.List[String] raise
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum WzMaximaObject {
+  Wzterm(@hol_light_kernel.Term)
+  Wzlist(@list.List[WzMaximaObject])
+}
+
+// Type aliases
+
+// Traits

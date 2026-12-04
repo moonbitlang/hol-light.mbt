@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/inferpsign"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn inferpsign(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn inferpsign2(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn inferpsign_row(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm, @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn inferpsign_v1(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn inferpt(@list.List[@hol_light_kernel.Term]) -> ((@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> ((@list.List[@hol_light_kernel.Thm]) -> ((Int64) -> @hol_light_kernel.Thm raise) raise) raise) raise) raise
+
+pub fn inferpts(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn insert_unknown_col(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn isign_eq_zero(@hol_light_kernel.Thm) -> Bool raise
+
+pub fn isign_gt_zero(@hol_light_kernel.Thm) -> Bool raise
+
+pub fn isign_lt_zero(@hol_light_kernel.Thm) -> Bool raise
+
+pub fn itdivs() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
+
+pub fn itmat() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn itsgns() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
+
+pub fn itvars() -> @ref.Ref[@list.List[@hol_light_kernel.Term]]
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mk_rep(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn prove_nonzero(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn remove_qs(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn split_interpsigns(@hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn split_list(Int64, @hol_light_kernel.Term, @hol_light_kernel.HolType) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

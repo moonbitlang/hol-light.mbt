@@ -1,0 +1,182 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/padics"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn card_eq_padic() -> @hol_light_kernel.Thm
+
+pub fn closure_of_prational() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_padic_add() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_padic_addition() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_padic_mul() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_padic_multiplication() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_padic_neg() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_padic_sub() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_prational() -> @hol_light_kernel.Thm
+
+pub fn forall_in_padic_closure_of() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_padic_topology() -> @hol_light_kernel.Thm
+
+pub fn image_padic_of_rational_rational() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mcomplete_padic_metric() -> @hol_light_kernel.Thm
+
+pub fn mspace_padic_metric() -> @hol_light_kernel.Thm
+
+pub fn padic_add_assoc() -> @hol_light_kernel.Thm
+
+pub fn padic_add_ldistrib() -> @hol_light_kernel.Thm
+
+pub fn padic_add_lid() -> @hol_light_kernel.Thm
+
+pub fn padic_add_linv() -> @hol_light_kernel.Thm
+
+pub fn padic_add_of_rational() -> @hol_light_kernel.Thm
+
+pub fn padic_add_sym() -> @hol_light_kernel.Thm
+
+pub fn padic_entire() -> @hol_light_kernel.Thm
+
+pub fn padic_inv() -> @hol_light_kernel.Thm
+
+pub fn padic_inv_0() -> @hol_light_kernel.Thm
+
+pub fn padic_metric() -> @hol_light_kernel.Thm
+
+pub fn padic_mul_assoc() -> @hol_light_kernel.Thm
+
+pub fn padic_mul_lid() -> @hol_light_kernel.Thm
+
+pub fn padic_mul_linv() -> @hol_light_kernel.Thm
+
+pub fn padic_mul_of_rational() -> @hol_light_kernel.Thm
+
+pub fn padic_mul_rinv() -> @hol_light_kernel.Thm
+
+pub fn padic_mul_sym() -> @hol_light_kernel.Thm
+
+pub fn padic_neg() -> @hol_light_kernel.Thm
+
+pub fn padic_neg_of_rational() -> @hol_light_kernel.Thm
+
+pub fn padic_of_num() -> @hol_light_kernel.Thm
+
+pub fn padic_of_rational() -> @hol_light_kernel.Thm
+
+pub fn padic_sub() -> @hol_light_kernel.Thm
+
+pub fn padic_sub_of_rational() -> @hol_light_kernel.Thm
+
+pub fn padic_topology() -> @hol_light_kernel.Thm
+
+pub fn padic_tybij() -> @hol_light_kernel.Thm
+
+pub fn pdist() -> @hol_light_kernel.Thm
+
+pub fn pdist_alt() -> @hol_light_kernel.Thm
+
+pub fn pdist_eq_0() -> @hol_light_kernel.Thm
+
+pub fn pdist_gen() -> @hol_light_kernel.Thm
+
+pub fn pdist_pnorm() -> @hol_light_kernel.Thm
+
+pub fn pdist_pos_le() -> @hol_light_kernel.Thm
+
+pub fn pdist_refl() -> @hol_light_kernel.Thm
+
+pub fn pdist_sym() -> @hol_light_kernel.Thm
+
+pub fn pdist_triangle() -> @hol_light_kernel.Thm
+
+pub fn pdist_ultra() -> @hol_light_kernel.Thm
+
+pub fn pdist_v1() -> @hol_light_kernel.Thm
+
+pub fn pnorm() -> @hol_light_kernel.Thm
+
+pub fn pnorm_0() -> @hol_light_kernel.Thm
+
+pub fn pnorm_0_v1() -> @hol_light_kernel.Thm
+
+pub fn pnorm_1() -> @hol_light_kernel.Thm
+
+pub fn pnorm_eq_0() -> @hol_light_kernel.Thm
+
+pub fn pnorm_inv() -> @hol_light_kernel.Thm
+
+pub fn pnorm_mul() -> @hol_light_kernel.Thm
+
+pub fn pnorm_neg() -> @hol_light_kernel.Thm
+
+pub fn pnorm_pos_le() -> @hol_light_kernel.Thm
+
+pub fn pnorm_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn pnorm_rational() -> @hol_light_kernel.Thm
+
+pub fn pnorm_triangle() -> @hol_light_kernel.Thm
+
+pub fn pnorm_ultra() -> @hol_light_kernel.Thm
+
+pub fn prational() -> @hol_light_kernel.Thm
+
+pub fn qadic_metric() -> @hol_light_kernel.Thm
+
+pub fn qadic_metric_v1() -> @hol_light_kernel.Thm
+
+pub fn qadic_ultrametric() -> @hol_light_kernel.Thm
+
+pub fn qnorm() -> @hol_light_kernel.Thm
+
+pub fn qnorm_0() -> @hol_light_kernel.Thm
+
+pub fn qnorm_1() -> @hol_light_kernel.Thm
+
+pub fn qnorm_abs() -> @hol_light_kernel.Thm
+
+pub fn qnorm_def() -> @hol_light_kernel.Thm
+
+pub fn qnorm_eq_0() -> @hol_light_kernel.Thm
+
+pub fn qnorm_inv() -> @hol_light_kernel.Thm
+
+pub fn qnorm_mul() -> @hol_light_kernel.Thm
+
+pub fn qnorm_neg() -> @hol_light_kernel.Thm
+
+pub fn qnorm_pos_le() -> @hol_light_kernel.Thm
+
+pub fn qnorm_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn qnorm_triangle() -> @hol_light_kernel.Thm
+
+pub fn qnorm_ultra() -> @hol_light_kernel.Thm
+
+pub fn rational_of_padic() -> @hol_light_kernel.Thm
+
+pub fn simple_padic_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn topspace_padic_topology() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

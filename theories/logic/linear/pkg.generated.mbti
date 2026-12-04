@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/linear"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn all2_butlast() -> @hol_light_kernel.Thm
+
+pub fn all2_mem() -> @hol_light_kernel.Thm
+
+pub fn linear_resolution_complete() -> @hol_light_kernel.Thm
+
+pub fn linearization() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lpresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn lpresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn lpresproof_mono() -> @hol_light_kernel.Thm
+
+pub fn lpresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn lresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn lresproof_clause() -> @hol_light_kernel.Thm
+
+pub fn lresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn lresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn negate_literal() -> @hol_light_kernel.Thm
+
+pub fn not_suffix_tail() -> @hol_light_kernel.Thm
+
+pub fn ppresproof() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_allnegative() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_clause() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_consequence() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn ppresproof_sound() -> @hol_light_kernel.Thm
+
+pub fn presproof_clause() -> @hol_light_kernel.Thm
+
+pub fn resolve_clause() -> @hol_light_kernel.Thm
+
+pub fn resolve_mono() -> @hol_light_kernel.Thm
+
+pub fn resolve_sym() -> @hol_light_kernel.Thm
+
+pub fn resolve_taut_l() -> @hol_light_kernel.Thm
+
+pub fn resolve_taut_r() -> @hol_light_kernel.Thm
+
+pub fn subset_taut() -> @hol_light_kernel.Thm
+
+pub fn suffix() -> @hol_light_kernel.Thm
+
+pub fn suffix_antisym() -> @hol_light_kernel.Thm
+
+pub fn suffix_butlast() -> @hol_light_kernel.Thm
+
+pub fn suffix_cons() -> @hol_light_kernel.Thm
+
+pub fn suffix_length() -> @hol_light_kernel.Thm
+
+pub fn suffix_mem() -> @hol_light_kernel.Thm
+
+pub fn suffix_refl() -> @hol_light_kernel.Thm
+
+pub fn suffix_trans() -> @hol_light_kernel.Thm
+
+pub fn symmetry_lemma_1() -> @hol_light_kernel.Thm
+
+pub fn symmetry_lemma_2() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/excluderoots"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn exclude_modular_cubic_roots(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn exclude_modular_cubic_roots_tac(@hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn load() -> Unit
+
+pub fn num_modinv(@num.Num) -> ((@num.Num) -> @num.Num raise) raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

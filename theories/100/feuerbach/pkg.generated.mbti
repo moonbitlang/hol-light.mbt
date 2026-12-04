@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/feuerbach"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn circles_tangent() -> @hol_light_kernel.Thm
+
+pub fn feuerbach() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn nine_point_circle_1() -> @hol_light_kernel.Thm
+
+pub fn nine_point_circle_2() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

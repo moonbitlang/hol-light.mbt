@@ -1,0 +1,26 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/lists",
+  "moonbitlang/hol_light_solvers/rqe/rqe_lib",
+  "moonbitlang/hol_light_solvers/rqe/rqe_tactics_ext",
+  "moonbitlang/hol_light_solvers/rqe/basic",
+  "moonbitlang/hol_light_solvers/rqe/rqe_real",
+  "moonbitlang/hol_light_solvers/rqe/timers",
+  "moonbitlang/hol_light_solvers/rqe/rol",
+  "moonbitlang/hol_light_solvers/rqe/lift_qelim",
+  "moonbitlang/hol_light_solvers/rqe/defs",
+  "moonbitlang/hol_light_solvers/rqe/testform_thms",
+  "moonbitlang/hol_light_solvers/rqe/work_thms",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "testform.mbt" ])

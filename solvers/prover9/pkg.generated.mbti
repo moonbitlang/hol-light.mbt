@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/prover9"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn conway_1() -> @hol_light_kernel.Thm
+
+pub fn conway_2() -> @hol_light_kernel.Thm
+
+pub fn double_distrib() -> @hol_light_kernel.Thm
+
+pub fn eckman_hilton_1() -> @hol_light_kernel.Thm
+
+pub fn eckman_hilton_2() -> @hol_light_kernel.Thm
+
+pub fn eckman_hilton_3() -> @hol_light_kernel.Thm
+
+pub fn eckman_hilton_4() -> @hol_light_kernel.Thm
+
+pub fn friend_0() -> @hol_light_kernel.Thm
+
+pub fn friend_1() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn los() -> @hol_light_kernel.Thm
+
+pub fn moore_penrose_pseudoinverse_unique() -> @hol_light_kernel.Thm
+
+pub fn prover9_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

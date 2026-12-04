@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/drule"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn betas_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn deep_alpha(@list.List[(String, String)], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn gen_part_match((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise, @hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn higher_rewrite_conv(@list.List[@hol_light_kernel.Thm]) -> ((Bool) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise)) raise
+
+pub fn instantiate((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn instantiate_all((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn instantiate_rule((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn match_mp(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn mk_conj_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_disj_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_exists_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_forall_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_thm(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn mp_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn new_definition(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn part_match((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise, @hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn term_match(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term, @hol_light_kernel.Term) -> (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]) raise
+
+pub fn term_type_unify(@hol_light_kernel.Term, @hol_light_kernel.Term, (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])) -> (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]) raise
+
+pub fn term_unify(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term, @hol_light_kernel.Term) -> (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]) raise
+
+pub fn type_unify(@hol_light_kernel.HolType, @hol_light_kernel.HolType, @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]) -> @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)] raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub type Instantiation = (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])
+
+// Traits

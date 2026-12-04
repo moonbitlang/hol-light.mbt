@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_solvers/minisat/dimacs_tools",
+}
+
+formatter(ignore: [ "sat_solvers.mbt" ])

@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/permutation/permutation"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn count_revperm() -> @hol_light_kernel.Thm
+
+pub fn delete1_revperm() -> @hol_light_kernel.Thm
+
+pub fn list_uniq_mem_permutation() -> @hol_light_kernel.Thm
+
+pub fn list_uniq_permuted_set_of_list() -> @hol_light_kernel.Thm
+
+pub fn list_uniq_revperm() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mem_permutation() -> @hol_light_kernel.Thm
+
+pub fn mem_revperm() -> @hol_light_kernel.Thm
+
+pub fn permutation() -> @hol_light_kernel.Thm
+
+pub fn permutation_count() -> @hol_light_kernel.Thm
+
+pub fn permutation_list_uniq() -> @hol_light_kernel.Thm
+
+pub fn permutation_mem() -> @hol_light_kernel.Thm
+
+pub fn permutation_nil() -> @hol_light_kernel.Thm
+
+pub fn permutation_set_of_list() -> @hol_light_kernel.Thm
+
+pub fn permutation_uniq_lt() -> @hol_light_kernel.Thm
+
+pub fn permuted_length_mem() -> @hol_light_kernel.Thm
+
+pub fn revperm() -> @hol_light_kernel.Thm
+
+pub fn set_of_list_revperm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

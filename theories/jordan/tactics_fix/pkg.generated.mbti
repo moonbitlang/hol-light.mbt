@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/jordan/tactics_fix"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn find_hashstring(String) -> Int64 raise
+
+pub fn hash_of_string(String) -> Int64 raise
+
+pub fn hash_of_term(@hol_light_kernel.Term) -> Int64 raise
+
+pub fn hash_of_type(@hol_light_kernel.HolType) -> Int64 raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mem_hashstring(String) -> Bool
+
+pub fn memhash_of_string(String) -> Int64 raise
+
+pub fn paform(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn print_goal_hashed(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term) -> Unit raise
+
+pub fn print_goalstack_hashed(@list.List[((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise)]) -> Unit raise
+
+pub fn print_goalstate_hashed(Int64, ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise)) -> Unit raise
+
+pub fn[TA] print_hyp(TA, (String, @hol_light_kernel.Thm)) -> Unit raise
+
+pub fn print_hyps(Int64, @list.List[(String, @hol_light_kernel.Thm)]) -> Unit raise
+
+pub fn remove_hashstring(String) -> Unit
+
+pub fn rename_var(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Term
+
+pub fn save_hashstring(String) -> Unit raise
+
+pub fn saved_hashstring() -> @ref.Ref[Map[String, Int64]]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

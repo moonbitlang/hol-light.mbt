@@ -1,0 +1,25 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/canon",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/sets",
+  "moonbitlang/hol_light_solvers/gl/modal",
+  "moonbitlang/hol_light_solvers/gl/gl",
+  "moonbitlang/hol_light_solvers/gl/completeness",
+  "moonbitlang/hol_light_solvers/gl/k4lr",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "decid.mbt" ])

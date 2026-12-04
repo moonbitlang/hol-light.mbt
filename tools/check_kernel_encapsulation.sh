@@ -4,12 +4,12 @@
 # error of an expected code located in the probe file itself.
 set -u
 cd "$(dirname "$0")/.."
-probe_dir=_kernel_probe
+probe_dir=core/_kernel_probe
 status=0
 run_probe() {
   name=$1; body=$2; codes=$3
   rm -rf "$probe_dir"; mkdir -p "$probe_dir"
-  printf 'import {\n  "bobzhang/hol_light/kernel",\n  "moonbitlang/core/list",\n}\n' > "$probe_dir/moon.pkg"
+  printf 'import {\n  "moonbitlang/hol_light_kernel" @kernel,\n  "moonbitlang/core/list",\n}\n' > "$probe_dir/moon.pkg"
   printf '%s\n' "$body" > "$probe_dir/probe.mbt"
   out=$(moon check --target wasm --output-json "$probe_dir" 2>/dev/null)
   rc=$?

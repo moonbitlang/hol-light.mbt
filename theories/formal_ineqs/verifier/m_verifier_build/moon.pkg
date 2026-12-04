@@ -1,0 +1,20 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/nums",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_vars",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_num",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_nat",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/more_float",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/eval_interval",
+  "moonbitlang/hol_light_theories/formal_ineqs/taylor/theory/multivariate_taylor_compiled",
+  "moonbitlang/hol_light_theories/formal_ineqs/taylor/m_taylor",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier_options",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_verifier",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "m_verifier_build.mbt" ])

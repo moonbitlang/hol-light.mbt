@@ -1,0 +1,345 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/autoformalization/sarkovskii"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn adjacent_interval_cover() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_cover_between() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_cover_bound() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_cover_convex() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_cover_minmax() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_cover_range() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_cover_range_reverse() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_path_bound() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_1() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_bound() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_convex() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_path() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_prepend() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_self() -> @hol_light_kernel.Thm
+
+pub fn adjacent_interval_reachable_trans() -> @hol_light_kernel.Thm
+
+pub fn divides_not_sub() -> @hol_light_kernel.Thm
+
+pub fn even_pos_imp_gt_1() -> @hol_light_kernel.Thm
+
+pub fn finite_ascending_chain_stabilizes() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_4_two_cycle() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_closed_interval() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_crossing() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_reachable_all() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_selfcover_exit() -> @hol_light_kernel.Thm
+
+pub fn finite_index_enumeration() -> @hol_light_kernel.Thm
+
+pub fn finite_injective_index_bound() -> @hol_light_kernel.Thm
+
+pub fn finite_odd_cyclic_return() -> @hol_light_kernel.Thm
+
+pub fn finite_odd_cyclic_return_cycle() -> @hol_light_kernel.Thm
+
+pub fn finite_odd_cyclic_shortest_cycle() -> @hol_light_kernel.Thm
+
+pub fn finite_orbit_transition_iter() -> @hol_light_kernel.Thm
+
+pub fn finite_path_next_cover() -> @hol_light_kernel.Thm
+
+pub fn finite_path_next_outside() -> @hol_light_kernel.Thm
+
+pub fn finite_path_terminal_even_cycles() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_down() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_left() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_left_start() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_left_terminal() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_right() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_right_start() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_right_terminal() -> @hol_light_kernel.Thm
+
+pub fn finite_path_zigzag_up() -> @hol_light_kernel.Thm
+
+pub fn finite_real_cycle_descent() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_cycle_length() -> @hol_light_kernel.Thm
+
+pub fn finite_strictly_increasing_inj() -> @hol_light_kernel.Thm
+
+pub fn has_period() -> @hol_light_kernel.Thm
+
+pub fn has_period_extension_eq() -> @hol_light_kernel.Thm
+
+pub fn has_period_imp_period_1() -> @hol_light_kernel.Thm
+
+pub fn has_period_iter() -> @hol_light_kernel.Thm
+
+pub fn has_period_iter_power2_imp_multiple() -> @hol_light_kernel.Thm
+
+pub fn has_period_on() -> @hol_light_kernel.Thm
+
+pub fn has_period_on_conjugate() -> @hol_light_kernel.Thm
+
+pub fn has_period_ordered_cycle() -> @hol_light_kernel.Thm
+
+pub fn has_period_pos() -> @hol_light_kernel.Thm
+
+pub fn has_period_power2_mono() -> @hol_light_kernel.Thm
+
+pub fn has_period_power2_multiple_imp_iter() -> @hol_light_kernel.Thm
+
+pub fn has_period_power2_suc_imp_power2() -> @hol_light_kernel.Thm
+
+pub fn has_period_square_cases() -> @hol_light_kernel.Thm
+
+pub fn has_period_square_imp_double() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_homeomorphic_closed() -> @hol_light_kernel.Thm
+
+pub fn iter_conjugate_on() -> @hol_light_kernel.Thm
+
+pub fn iter_eq_on_extension() -> @hol_light_kernel.Thm
+
+pub fn least_odd_period_imp_even_periods() -> @hol_light_kernel.Thm
+
+pub fn least_odd_period_imp_even_periods_indexed() -> @hol_light_kernel.Thm
+
+pub fn least_odd_period_ordered_cycle() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn minimal_period() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_conjugate_on() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_divides() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_divisibility() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_eq_on_extension() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_iter() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_iter_inj() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_iter_inj_le() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_iterate() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_orbit_card() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_orbit_image() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_orbit_minimal() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_ordered_orbit() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_ordered_orbit_transition() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_ordered_orbit_transition_minimal() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_periodic() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_pos() -> @hol_light_kernel.Thm
+
+pub fn minimal_period_unique() -> @hol_light_kernel.Thm
+
+pub fn odd_factor_period_imp_later_period() -> @hol_light_kernel.Thm
+
+pub fn odd_gt_1_imp_gt_2() -> @hol_light_kernel.Thm
+
+pub fn odd_period_imp_even_period() -> @hol_light_kernel.Thm
+
+pub fn odd_period_imp_larger_nonmultiple_period() -> @hol_light_kernel.Thm
+
+pub fn odd_period_imp_larger_period() -> @hol_light_kernel.Thm
+
+pub fn odd_period_ordered_simple_cycle() -> @hol_light_kernel.Thm
+
+pub fn odd_pos() -> @hol_light_kernel.Thm
+
+pub fn odd_power2_factor_le() -> @hol_light_kernel.Thm
+
+pub fn odd_power2_factor_unique() -> @hol_light_kernel.Thm
+
+pub fn path_first_return_cycle() -> @hol_light_kernel.Thm
+
+pub fn path_shortest_simple_cycle() -> @hol_light_kernel.Thm
+
+pub fn path_simple_cycle() -> @hol_light_kernel.Thm
+
+pub fn path_simple_cycle_wait() -> @hol_light_kernel.Thm
+
+pub fn path_simple_cycle_waits() -> @hol_light_kernel.Thm
+
+pub fn path_terminal_tail_cycle() -> @hol_light_kernel.Thm
+
+pub fn period_3_imp_all_periods() -> @hol_light_kernel.Thm
+
+pub fn period_3_imp_all_periods_on_realinterval() -> @hol_light_kernel.Thm
+
+pub fn period_4_imp_period_2() -> @hol_light_kernel.Thm
+
+pub fn periodic_point() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_0() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_imp_minimal_period() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_in_extension_range() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_iter() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_iter_add() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_iter_eq() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_iter_mod() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_iterate() -> @hol_light_kernel.Thm
+
+pub fn periodic_point_multiple() -> @hol_light_kernel.Thm
+
+pub fn periodic_points_image_inj() -> @hol_light_kernel.Thm
+
+pub fn periodic_points_iter_inj() -> @hol_light_kernel.Thm
+
+pub fn power2_split() -> @hol_light_kernel.Thm
+
+pub fn real_affinity_homeomorphism() -> @hol_light_kernel.Thm
+
+pub fn real_compact_levelset() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_extension_into_realinterval() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_eq_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_iter() -> @hol_light_kernel.Thm
+
+pub fn real_exp_homeomorphism() -> @hol_light_kernel.Thm
+
+pub fn real_homeomorphism() -> @hol_light_kernel.Thm
+
+pub fn real_interval_adjacent_intersection() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cover_chain() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cover_cycle() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cover_cycle_minimal_period() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cover_cycle_minimal_period_gen() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cover_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cover_subinterval() -> @hol_light_kernel.Thm
+
+pub fn real_interval_cyclic_selfcover() -> @hol_light_kernel.Thm
+
+pub fn real_interval_endpoints_cover() -> @hol_light_kernel.Thm
+
+pub fn real_interval_endpoints_subinterval() -> @hol_light_kernel.Thm
+
+pub fn real_interval_ordered_cover() -> @hol_light_kernel.Thm
+
+pub fn real_interval_ordered_first_return_cycle() -> @hol_light_kernel.Thm
+
+pub fn real_interval_ordered_first_return_cycle_nonmultiple() -> @hol_light_kernel.Thm
+
+pub fn real_interval_ordered_simple_cycle() -> @hol_light_kernel.Thm
+
+pub fn real_interval_ordered_two_cycle() -> @hol_light_kernel.Thm
+
+pub fn real_left_open_interval_homeomorphic_nonnegative() -> @hol_light_kernel.Thm
+
+pub fn real_normalize_left_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_normalize_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_normalize_right_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_open_interval_homeomorphic_univ() -> @hol_light_kernel.Thm
+
+pub fn real_open_lower_ray_homeomorphic_univ() -> @hol_light_kernel.Thm
+
+pub fn real_open_upper_ray_homeomorphic_univ() -> @hol_light_kernel.Thm
+
+pub fn real_right_open_interval_homeomorphic_nonnegative() -> @hol_light_kernel.Thm
+
+pub fn real_shrink_nonnegative_homeomorphism() -> @hol_light_kernel.Thm
+
+pub fn real_unit_halfopen_homeomorphic_nonnegative() -> @hol_light_kernel.Thm
+
+pub fn real_unit_open_homeomorphic_univ() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_1_precedes() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_3_precedes() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_1() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_3() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_asymmetric() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_imp_period() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_irreflexive() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_odd_factors() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_pos() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_transitive() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_precedes_trichotomy() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_theorem() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_theorem_closed_realinterval() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_theorem_homeomorphic_closed() -> @hol_light_kernel.Thm
+
+pub fn sarkovskii_theorem_on_realinterval() -> @hol_light_kernel.Thm
+
+pub fn sub_not_divides() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

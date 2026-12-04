@@ -1,283 +1,283 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/rstc"
+package "moonbitlang/hol_light_library/rstc"
 
 import {
-  "bobzhang/hol_light/kernel",
   "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn inv() -> @kernel.Thm
+pub fn inv() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn rc_cases() -> @kernel.Thm
+pub fn rc_cases() -> @hol_light_kernel.Thm
 
-pub fn rc_closed() -> @kernel.Thm
+pub fn rc_closed() -> @hol_light_kernel.Thm
 
-pub fn rc_explicit() -> @kernel.Thm
+pub fn rc_explicit() -> @hol_light_kernel.Thm
 
-pub fn rc_idemp() -> @kernel.Thm
+pub fn rc_idemp() -> @hol_light_kernel.Thm
 
-pub fn rc_inc() -> @kernel.Thm
+pub fn rc_inc() -> @hol_light_kernel.Thm
 
-pub fn rc_induct() -> @kernel.Thm
+pub fn rc_induct() -> @hol_light_kernel.Thm
 
-pub fn rc_inv() -> @kernel.Thm
+pub fn rc_inv() -> @hol_light_kernel.Thm
 
-pub fn rc_mono() -> @kernel.Thm
+pub fn rc_mono() -> @hol_light_kernel.Thm
 
-pub fn rc_refl() -> @kernel.Thm
+pub fn rc_refl() -> @hol_light_kernel.Thm
 
-pub fn rc_rules() -> @kernel.Thm
+pub fn rc_rules() -> @hol_light_kernel.Thm
 
-pub fn rc_sc() -> @kernel.Thm
+pub fn rc_sc() -> @hol_light_kernel.Thm
 
-pub fn rc_sym() -> @kernel.Thm
+pub fn rc_sym() -> @hol_light_kernel.Thm
 
-pub fn rc_tc() -> @kernel.Thm
+pub fn rc_tc() -> @hol_light_kernel.Thm
 
-pub fn rc_trans() -> @kernel.Thm
+pub fn rc_trans() -> @hol_light_kernel.Thm
 
-pub fn relpow() -> @kernel.Thm
+pub fn relpow() -> @hol_light_kernel.Thm
 
-pub fn relpow_m() -> @kernel.Thm
+pub fn relpow_m() -> @hol_light_kernel.Thm
 
-pub fn relpow_r() -> @kernel.Thm
+pub fn relpow_r() -> @hol_light_kernel.Thm
 
-pub fn relpow_sequence() -> @kernel.Thm
+pub fn relpow_sequence() -> @hol_light_kernel.Thm
 
-pub fn rsc() -> @kernel.Thm
+pub fn rsc() -> @hol_light_kernel.Thm
 
-pub fn rsc_cases() -> @kernel.Thm
+pub fn rsc_cases() -> @hol_light_kernel.Thm
 
-pub fn rsc_closed() -> @kernel.Thm
+pub fn rsc_closed() -> @hol_light_kernel.Thm
 
-pub fn rsc_idemp() -> @kernel.Thm
+pub fn rsc_idemp() -> @hol_light_kernel.Thm
 
-pub fn rsc_inc() -> @kernel.Thm
+pub fn rsc_inc() -> @hol_light_kernel.Thm
 
-pub fn rsc_inc_rc() -> @kernel.Thm
+pub fn rsc_inc_rc() -> @hol_light_kernel.Thm
 
-pub fn rsc_inc_sc() -> @kernel.Thm
+pub fn rsc_inc_sc() -> @hol_light_kernel.Thm
 
-pub fn rsc_induct() -> @kernel.Thm
+pub fn rsc_induct() -> @hol_light_kernel.Thm
 
-pub fn rsc_inv() -> @kernel.Thm
+pub fn rsc_inv() -> @hol_light_kernel.Thm
 
-pub fn rsc_mono() -> @kernel.Thm
+pub fn rsc_mono() -> @hol_light_kernel.Thm
 
-pub fn rsc_refl() -> @kernel.Thm
+pub fn rsc_refl() -> @hol_light_kernel.Thm
 
-pub fn rsc_sym() -> @kernel.Thm
+pub fn rsc_sym() -> @hol_light_kernel.Thm
 
-pub fn rstc() -> @kernel.Thm
+pub fn rstc() -> @hol_light_kernel.Thm
 
-pub fn rstc_cases() -> @kernel.Thm
+pub fn rstc_cases() -> @hol_light_kernel.Thm
 
-pub fn rstc_cases_l() -> @kernel.Thm
+pub fn rstc_cases_l() -> @hol_light_kernel.Thm
 
-pub fn rstc_cases_r() -> @kernel.Thm
+pub fn rstc_cases_r() -> @hol_light_kernel.Thm
 
-pub fn rstc_closed() -> @kernel.Thm
+pub fn rstc_closed() -> @hol_light_kernel.Thm
 
-pub fn rstc_idemp() -> @kernel.Thm
+pub fn rstc_idemp() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc() -> @kernel.Thm
+pub fn rstc_inc() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc_rc() -> @kernel.Thm
+pub fn rstc_inc_rc() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc_rsc() -> @kernel.Thm
+pub fn rstc_inc_rsc() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc_rtc() -> @kernel.Thm
+pub fn rstc_inc_rtc() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc_sc() -> @kernel.Thm
+pub fn rstc_inc_sc() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc_stc() -> @kernel.Thm
+pub fn rstc_inc_stc() -> @hol_light_kernel.Thm
 
-pub fn rstc_inc_tc() -> @kernel.Thm
+pub fn rstc_inc_tc() -> @hol_light_kernel.Thm
 
-pub fn rstc_induct() -> @kernel.Thm
+pub fn rstc_induct() -> @hol_light_kernel.Thm
 
-pub fn rstc_inv() -> @kernel.Thm
+pub fn rstc_inv() -> @hol_light_kernel.Thm
 
-pub fn rstc_mono() -> @kernel.Thm
+pub fn rstc_mono() -> @hol_light_kernel.Thm
 
-pub fn rstc_refl() -> @kernel.Thm
+pub fn rstc_refl() -> @hol_light_kernel.Thm
 
-pub fn rstc_rules() -> @kernel.Thm
+pub fn rstc_rules() -> @hol_light_kernel.Thm
 
-pub fn rstc_sym() -> @kernel.Thm
+pub fn rstc_sym() -> @hol_light_kernel.Thm
 
-pub fn rstc_trans() -> @kernel.Thm
+pub fn rstc_trans() -> @hol_light_kernel.Thm
 
-pub fn rstc_trans_l() -> @kernel.Thm
+pub fn rstc_trans_l() -> @hol_light_kernel.Thm
 
-pub fn rstc_trans_r() -> @kernel.Thm
+pub fn rstc_trans_r() -> @hol_light_kernel.Thm
 
-pub fn rtc() -> @kernel.Thm
+pub fn rtc() -> @hol_light_kernel.Thm
 
-pub fn rtc_cases() -> @kernel.Thm
+pub fn rtc_cases() -> @hol_light_kernel.Thm
 
-pub fn rtc_cases_l() -> @kernel.Thm
+pub fn rtc_cases_l() -> @hol_light_kernel.Thm
 
-pub fn rtc_cases_r() -> @kernel.Thm
+pub fn rtc_cases_r() -> @hol_light_kernel.Thm
 
-pub fn rtc_closed() -> @kernel.Thm
+pub fn rtc_closed() -> @hol_light_kernel.Thm
 
-pub fn rtc_idemp() -> @kernel.Thm
+pub fn rtc_idemp() -> @hol_light_kernel.Thm
 
-pub fn rtc_inc() -> @kernel.Thm
+pub fn rtc_inc() -> @hol_light_kernel.Thm
 
-pub fn rtc_inc_rc() -> @kernel.Thm
+pub fn rtc_inc_rc() -> @hol_light_kernel.Thm
 
-pub fn rtc_inc_tc() -> @kernel.Thm
+pub fn rtc_inc_tc() -> @hol_light_kernel.Thm
 
-pub fn rtc_induct() -> @kernel.Thm
+pub fn rtc_induct() -> @hol_light_kernel.Thm
 
-pub fn rtc_induct_l() -> @kernel.Thm
+pub fn rtc_induct_l() -> @hol_light_kernel.Thm
 
-pub fn rtc_induct_r() -> @kernel.Thm
+pub fn rtc_induct_r() -> @hol_light_kernel.Thm
 
-pub fn rtc_inv() -> @kernel.Thm
+pub fn rtc_inv() -> @hol_light_kernel.Thm
 
-pub fn rtc_mono() -> @kernel.Thm
+pub fn rtc_mono() -> @hol_light_kernel.Thm
 
-pub fn rtc_ne_imp_tc() -> @kernel.Thm
+pub fn rtc_ne_imp_tc() -> @hol_light_kernel.Thm
 
-pub fn rtc_refl() -> @kernel.Thm
+pub fn rtc_refl() -> @hol_light_kernel.Thm
 
-pub fn rtc_relpow() -> @kernel.Thm
+pub fn rtc_relpow() -> @hol_light_kernel.Thm
 
-pub fn rtc_rules() -> @kernel.Thm
+pub fn rtc_rules() -> @hol_light_kernel.Thm
 
-pub fn rtc_stutter() -> @kernel.Thm
+pub fn rtc_stutter() -> @hol_light_kernel.Thm
 
-pub fn rtc_sym() -> @kernel.Thm
+pub fn rtc_sym() -> @hol_light_kernel.Thm
 
-pub fn rtc_trans() -> @kernel.Thm
+pub fn rtc_trans() -> @hol_light_kernel.Thm
 
-pub fn rtc_trans_l() -> @kernel.Thm
+pub fn rtc_trans_l() -> @hol_light_kernel.Thm
 
-pub fn rtc_trans_r() -> @kernel.Thm
+pub fn rtc_trans_r() -> @hol_light_kernel.Thm
 
-pub fn rule_induct_tac(@kernel.Thm) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise
+pub fn rule_induct_tac(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn sc_cases() -> @kernel.Thm
+pub fn sc_cases() -> @hol_light_kernel.Thm
 
-pub fn sc_closed() -> @kernel.Thm
+pub fn sc_closed() -> @hol_light_kernel.Thm
 
-pub fn sc_explicit() -> @kernel.Thm
+pub fn sc_explicit() -> @hol_light_kernel.Thm
 
-pub fn sc_idemp() -> @kernel.Thm
+pub fn sc_idemp() -> @hol_light_kernel.Thm
 
-pub fn sc_inc() -> @kernel.Thm
+pub fn sc_inc() -> @hol_light_kernel.Thm
 
-pub fn sc_induct() -> @kernel.Thm
+pub fn sc_induct() -> @hol_light_kernel.Thm
 
-pub fn sc_inv() -> @kernel.Thm
+pub fn sc_inv() -> @hol_light_kernel.Thm
 
-pub fn sc_inv_strong() -> @kernel.Thm
+pub fn sc_inv_strong() -> @hol_light_kernel.Thm
 
-pub fn sc_mono() -> @kernel.Thm
+pub fn sc_mono() -> @hol_light_kernel.Thm
 
-pub fn sc_rc() -> @kernel.Thm
+pub fn sc_rc() -> @hol_light_kernel.Thm
 
-pub fn sc_refl() -> @kernel.Thm
+pub fn sc_refl() -> @hol_light_kernel.Thm
 
-pub fn sc_rules() -> @kernel.Thm
+pub fn sc_rules() -> @hol_light_kernel.Thm
 
-pub fn sc_sym() -> @kernel.Thm
+pub fn sc_sym() -> @hol_light_kernel.Thm
 
-pub fn sc_tc() -> @kernel.Thm
+pub fn sc_tc() -> @hol_light_kernel.Thm
 
-pub fn stc() -> @kernel.Thm
+pub fn stc() -> @hol_light_kernel.Thm
 
-pub fn stc_cases() -> @kernel.Thm
+pub fn stc_cases() -> @hol_light_kernel.Thm
 
-pub fn stc_cases_l() -> @kernel.Thm
+pub fn stc_cases_l() -> @hol_light_kernel.Thm
 
-pub fn stc_cases_r() -> @kernel.Thm
+pub fn stc_cases_r() -> @hol_light_kernel.Thm
 
-pub fn stc_closed() -> @kernel.Thm
+pub fn stc_closed() -> @hol_light_kernel.Thm
 
-pub fn stc_idemp() -> @kernel.Thm
+pub fn stc_idemp() -> @hol_light_kernel.Thm
 
-pub fn stc_inc() -> @kernel.Thm
+pub fn stc_inc() -> @hol_light_kernel.Thm
 
-pub fn stc_inc_sc() -> @kernel.Thm
+pub fn stc_inc_sc() -> @hol_light_kernel.Thm
 
-pub fn stc_inc_tc() -> @kernel.Thm
+pub fn stc_inc_tc() -> @hol_light_kernel.Thm
 
-pub fn stc_induct() -> @kernel.Thm
+pub fn stc_induct() -> @hol_light_kernel.Thm
 
-pub fn stc_inv() -> @kernel.Thm
+pub fn stc_inv() -> @hol_light_kernel.Thm
 
-pub fn stc_mono() -> @kernel.Thm
+pub fn stc_mono() -> @hol_light_kernel.Thm
 
-pub fn stc_refl() -> @kernel.Thm
+pub fn stc_refl() -> @hol_light_kernel.Thm
 
-pub fn stc_sym() -> @kernel.Thm
+pub fn stc_sym() -> @hol_light_kernel.Thm
 
-pub fn stc_trans() -> @kernel.Thm
+pub fn stc_trans() -> @hol_light_kernel.Thm
 
-pub fn stc_trans_l() -> @kernel.Thm
+pub fn stc_trans_l() -> @hol_light_kernel.Thm
 
-pub fn stc_trans_r() -> @kernel.Thm
+pub fn stc_trans_r() -> @hol_light_kernel.Thm
 
-pub fn sym_alt() -> @kernel.Thm
+pub fn sym_alt() -> @hol_light_kernel.Thm
 
-pub fn tc_cases() -> @kernel.Thm
+pub fn tc_cases() -> @hol_light_kernel.Thm
 
-pub fn tc_cases_l() -> @kernel.Thm
+pub fn tc_cases_l() -> @hol_light_kernel.Thm
 
-pub fn tc_cases_r() -> @kernel.Thm
+pub fn tc_cases_r() -> @hol_light_kernel.Thm
 
-pub fn tc_closed() -> @kernel.Thm
+pub fn tc_closed() -> @hol_light_kernel.Thm
 
-pub fn tc_idemp() -> @kernel.Thm
+pub fn tc_idemp() -> @hol_light_kernel.Thm
 
-pub fn tc_inc() -> @kernel.Thm
+pub fn tc_inc() -> @hol_light_kernel.Thm
 
-pub fn tc_induct() -> @kernel.Thm
+pub fn tc_induct() -> @hol_light_kernel.Thm
 
-pub fn tc_induct_l() -> @kernel.Thm
+pub fn tc_induct_l() -> @hol_light_kernel.Thm
 
-pub fn tc_induct_r() -> @kernel.Thm
+pub fn tc_induct_r() -> @hol_light_kernel.Thm
 
-pub fn tc_inv() -> @kernel.Thm
+pub fn tc_inv() -> @hol_light_kernel.Thm
 
-pub fn tc_mono() -> @kernel.Thm
+pub fn tc_mono() -> @hol_light_kernel.Thm
 
-pub fn tc_rc() -> @kernel.Thm
+pub fn tc_rc() -> @hol_light_kernel.Thm
 
-pub fn tc_refl() -> @kernel.Thm
+pub fn tc_refl() -> @hol_light_kernel.Thm
 
-pub fn tc_relpow() -> @kernel.Thm
+pub fn tc_relpow() -> @hol_light_kernel.Thm
 
-pub fn tc_rtc_cases_l() -> @kernel.Thm
+pub fn tc_rtc_cases_l() -> @hol_light_kernel.Thm
 
-pub fn tc_rtc_cases_r() -> @kernel.Thm
+pub fn tc_rtc_cases_r() -> @hol_light_kernel.Thm
 
-pub fn tc_rtc_tc_cases() -> @kernel.Thm
+pub fn tc_rtc_tc_cases() -> @hol_light_kernel.Thm
 
-pub fn tc_rules() -> @kernel.Thm
+pub fn tc_rules() -> @hol_light_kernel.Thm
 
-pub fn tc_sc() -> @kernel.Thm
+pub fn tc_sc() -> @hol_light_kernel.Thm
 
-pub fn tc_sym() -> @kernel.Thm
+pub fn tc_sym() -> @hol_light_kernel.Thm
 
-pub fn tc_tc_rtc_cases() -> @kernel.Thm
+pub fn tc_tc_rtc_cases() -> @hol_light_kernel.Thm
 
-pub fn tc_trans() -> @kernel.Thm
+pub fn tc_trans() -> @hol_light_kernel.Thm
 
-pub fn tc_trans_l() -> @kernel.Thm
+pub fn tc_trans_l() -> @hol_light_kernel.Thm
 
-pub fn tc_trans_r() -> @kernel.Thm
+pub fn tc_trans_r() -> @hol_light_kernel.Thm
 
-pub fn trans_alt() -> @kernel.Thm
+pub fn trans_alt() -> @hol_light_kernel.Thm
 
-pub fn wf_tc() -> @kernel.Thm
+pub fn wf_tc() -> @hol_light_kernel.Thm
 
 // Errors
 

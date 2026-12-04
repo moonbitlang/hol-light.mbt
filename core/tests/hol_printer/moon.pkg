@@ -1,0 +1,5 @@
+import {
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light/define",
+} for "test"

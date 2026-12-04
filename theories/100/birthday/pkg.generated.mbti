@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/birthday"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn birthday_thm() -> @hol_light_kernel.Thm
+
+pub fn birthday_thm_explicit() -> @hol_light_kernel.Thm
+
+pub fn fact_div_mult() -> @hol_light_kernel.Thm
+
+pub fn fact_div_simp() -> @hol_light_kernel.Thm
+
+pub fn fact_divides() -> @hol_light_kernel.Thm
+
+pub fn funspace() -> @hol_light_kernel.Thm
+
+pub fn funspace_empty() -> @hol_light_kernel.Thm
+
+pub fn has_size_diff() -> @hol_light_kernel.Thm
+
+pub fn has_size_funspace() -> @hol_light_kernel.Thm
+
+pub fn has_size_funspace_injective() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

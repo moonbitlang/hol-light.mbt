@@ -1,230 +1,230 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/pocklington"
+package "moonbitlang/hol_light_library/pocklington"
 
 import {
-  "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/num",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
   "moonbitlang/core/ref",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
 pub fn certify_prime(@num.Num) -> Certificate raise
 
-pub fn check_certificate(Certificate) -> @kernel.Thm raise
+pub fn check_certificate(Certificate) -> @hol_light_kernel.Thm raise
 
-pub fn chinese_remainder_coprime_count() -> @kernel.Thm
+pub fn chinese_remainder_coprime_count() -> @hol_light_kernel.Thm
 
-pub fn chinese_remainder_coprime_unique() -> @kernel.Thm
+pub fn chinese_remainder_coprime_unique() -> @hol_light_kernel.Thm
 
-pub fn chinese_remainder_count() -> @kernel.Thm
+pub fn chinese_remainder_count() -> @hol_light_kernel.Thm
 
-pub fn chinese_remainder_unique() -> @kernel.Thm
+pub fn chinese_remainder_unique() -> @hol_light_kernel.Thm
 
-pub fn chinese_remainder_usual() -> @kernel.Thm
+pub fn chinese_remainder_usual() -> @hol_light_kernel.Thm
 
-pub fn cong_0() -> @kernel.Thm
+pub fn cong_0() -> @hol_light_kernel.Thm
 
-pub fn cong_0_divides() -> @kernel.Thm
+pub fn cong_0_divides() -> @hol_light_kernel.Thm
 
-pub fn cong_1_divides() -> @kernel.Thm
+pub fn cong_1_divides() -> @hol_light_kernel.Thm
 
-pub fn cong_1_divides_eq() -> @kernel.Thm
+pub fn cong_1_divides_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_add() -> @kernel.Thm
+pub fn cong_add() -> @hol_light_kernel.Thm
 
-pub fn cong_add_lcancel() -> @kernel.Thm
+pub fn cong_add_lcancel() -> @hol_light_kernel.Thm
 
-pub fn cong_add_lcancel_eq() -> @kernel.Thm
+pub fn cong_add_lcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_add_lcancel_eq_0() -> @kernel.Thm
+pub fn cong_add_lcancel_eq_0() -> @hol_light_kernel.Thm
 
-pub fn cong_add_rcancel() -> @kernel.Thm
+pub fn cong_add_rcancel() -> @hol_light_kernel.Thm
 
-pub fn cong_add_rcancel_eq() -> @kernel.Thm
+pub fn cong_add_rcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_add_rcancel_eq_0() -> @kernel.Thm
+pub fn cong_add_rcancel_eq_0() -> @hol_light_kernel.Thm
 
-pub fn cong_case() -> @kernel.Thm
+pub fn cong_case() -> @hol_light_kernel.Thm
 
-pub fn cong_cases() -> @kernel.Thm
+pub fn cong_cases() -> @hol_light_kernel.Thm
 
-pub fn cong_chinese() -> @kernel.Thm
+pub fn cong_chinese() -> @hol_light_kernel.Thm
 
-pub fn cong_chinese_eq() -> @kernel.Thm
+pub fn cong_chinese_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn cong_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn cong_coprime() -> @kernel.Thm
+pub fn cong_coprime() -> @hol_light_kernel.Thm
 
-pub fn cong_div() -> @kernel.Thm
+pub fn cong_div() -> @hol_light_kernel.Thm
 
-pub fn cong_div_coprime() -> @kernel.Thm
+pub fn cong_div_coprime() -> @hol_light_kernel.Thm
 
-pub fn cong_divides() -> @kernel.Thm
+pub fn cong_divides() -> @hol_light_kernel.Thm
 
-pub fn cong_divides_modulus() -> @kernel.Thm
+pub fn cong_divides_modulus() -> @hol_light_kernel.Thm
 
-pub fn cong_exp() -> @kernel.Thm
+pub fn cong_exp() -> @hol_light_kernel.Thm
 
-pub fn cong_exp_1() -> @kernel.Thm
+pub fn cong_exp_1() -> @hol_light_kernel.Thm
 
-pub fn cong_gcd_left() -> @kernel.Thm
+pub fn cong_gcd_left() -> @hol_light_kernel.Thm
 
-pub fn cong_gcd_right() -> @kernel.Thm
+pub fn cong_gcd_right() -> @hol_light_kernel.Thm
 
-pub fn cong_imp_eq() -> @kernel.Thm
+pub fn cong_imp_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_le() -> @kernel.Thm
+pub fn cong_le() -> @hol_light_kernel.Thm
 
-pub fn cong_lmul() -> @kernel.Thm
+pub fn cong_lmul() -> @hol_light_kernel.Thm
 
-pub fn cong_lt() -> @kernel.Thm
+pub fn cong_lt() -> @hol_light_kernel.Thm
 
-pub fn cong_minus1() -> @kernel.Thm
+pub fn cong_minus1() -> @hol_light_kernel.Thm
 
-pub fn cong_minus1_squared() -> @kernel.Thm
+pub fn cong_minus1_squared() -> @hol_light_kernel.Thm
 
-pub fn cong_mod() -> @kernel.Thm
+pub fn cong_mod() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_0() -> @kernel.Thm
+pub fn cong_mod_0() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_1() -> @kernel.Thm
+pub fn cong_mod_1() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_2() -> @kernel.Thm
+pub fn cong_mod_2() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_2_alt() -> @kernel.Thm
+pub fn cong_mod_2_alt() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_lt() -> @kernel.Thm
+pub fn cong_mod_lt() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_squarefree() -> @kernel.Thm
+pub fn cong_mod_squarefree() -> @hol_light_kernel.Thm
 
-pub fn cong_mod_squarefree_eq() -> @kernel.Thm
+pub fn cong_mod_squarefree_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_mult() -> @kernel.Thm
+pub fn cong_mult() -> @hol_light_kernel.Thm
 
-pub fn cong_mult_1() -> @kernel.Thm
+pub fn cong_mult_1() -> @hol_light_kernel.Thm
 
-pub fn cong_mult_lcancel() -> @kernel.Thm
+pub fn cong_mult_lcancel() -> @hol_light_kernel.Thm
 
-pub fn cong_mult_lcancel_all() -> @kernel.Thm
+pub fn cong_mult_lcancel_all() -> @hol_light_kernel.Thm
 
-pub fn cong_mult_lcancel_eq() -> @kernel.Thm
+pub fn cong_mult_lcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_mult_rcancel() -> @kernel.Thm
+pub fn cong_mult_rcancel() -> @hol_light_kernel.Thm
 
-pub fn cong_mult_rcancel_eq() -> @kernel.Thm
+pub fn cong_mult_rcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_refl() -> @kernel.Thm
+pub fn cong_refl() -> @hol_light_kernel.Thm
 
-pub fn cong_rmul() -> @kernel.Thm
+pub fn cong_rmul() -> @hol_light_kernel.Thm
 
-pub fn cong_solve() -> @kernel.Thm
+pub fn cong_solve() -> @hol_light_kernel.Thm
 
-pub fn cong_solve_eq() -> @kernel.Thm
+pub fn cong_solve_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_solve_lt_eq() -> @kernel.Thm
+pub fn cong_solve_lt_eq() -> @hol_light_kernel.Thm
 
-pub fn cong_solve_unique() -> @kernel.Thm
+pub fn cong_solve_unique() -> @hol_light_kernel.Thm
 
-pub fn cong_solve_unique_nontrivial() -> @kernel.Thm
+pub fn cong_solve_unique_nontrivial() -> @hol_light_kernel.Thm
 
-pub fn cong_square_1_prime_power() -> @kernel.Thm
+pub fn cong_square_1_prime_power() -> @hol_light_kernel.Thm
 
-pub fn cong_sub() -> @kernel.Thm
+pub fn cong_sub() -> @hol_light_kernel.Thm
 
-pub fn cong_sub_cases() -> @kernel.Thm
+pub fn cong_sub_cases() -> @hol_light_kernel.Thm
 
-pub fn cong_sym() -> @kernel.Thm
+pub fn cong_sym() -> @hol_light_kernel.Thm
 
-pub fn cong_to_1() -> @kernel.Thm
+pub fn cong_to_1() -> @hol_light_kernel.Thm
 
-pub fn cong_trans() -> @kernel.Thm
+pub fn cong_trans() -> @hol_light_kernel.Thm
 
-pub fn cong_unique_inverse_prime() -> @kernel.Thm
+pub fn cong_unique_inverse_prime() -> @hol_light_kernel.Thm
 
-pub fn coprime_order() -> @kernel.Thm
+pub fn coprime_order() -> @hol_light_kernel.Thm
 
-pub fn count_cong_solve() -> @kernel.Thm
+pub fn count_cong_solve() -> @hol_light_kernel.Thm
 
-pub fn count_cong_solve_gen() -> @kernel.Thm
+pub fn count_cong_solve_gen() -> @hol_light_kernel.Thm
 
-pub fn count_cong_solve_simple() -> @kernel.Thm
+pub fn count_cong_solve_simple() -> @hol_light_kernel.Thm
 
-pub fn count_roots_modulo_coprime() -> @kernel.Thm
+pub fn count_roots_modulo_coprime() -> @hol_light_kernel.Thm
 
-pub fn eq_imp_cong() -> @kernel.Thm
+pub fn eq_imp_cong() -> @hol_light_kernel.Thm
 
-pub fn even_mod_2() -> @kernel.Thm
+pub fn even_mod_2() -> @hol_light_kernel.Thm
 
 pub fn even_num(@num.Num) -> Bool raise
 
-pub fn even_phi() -> @kernel.Thm
+pub fn even_phi() -> @hol_light_kernel.Thm
 
-pub fn even_phi_eq() -> @kernel.Thm
+pub fn even_phi_eq() -> @hol_light_kernel.Thm
 
-pub fn exp_iter() -> @kernel.Thm
+pub fn exp_iter() -> @hol_light_kernel.Thm
 
 pub fn extract_primes_from_certificate(@num.Num) -> @list.List[String] raise
 
 pub fn factor(@num.Num) -> @list.List[(@num.Num, @num.Num)] raise
 
-pub fn fermat_little() -> @kernel.Thm
+pub fn fermat_little() -> @hol_light_kernel.Thm
 
-pub fn fermat_little_prime() -> @kernel.Thm
+pub fn fermat_little_prime() -> @hol_light_kernel.Thm
 
 pub fn find_primitive_root(@num.Num) -> ((@list.List[@num.Num]) -> ((@num.Num) -> @num.Num raise) raise) raise
 
-pub fn finite_number_segment() -> @kernel.Thm
+pub fn finite_number_segment() -> @hol_light_kernel.Thm
 
 pub fn general_certify_prime((@num.Num) -> @list.List[@num.Num] raise) -> (@num.Num) -> Certificate raise
 
 pub fn guided_certify_prime(@list.List[@num.Num]) -> (@num.Num) -> Certificate raise
 
-pub fn guided_prove_prime(@list.List[@num.Num]) -> (@num.Num) -> @kernel.Thm raise
+pub fn guided_prove_prime(@list.List[@num.Num]) -> (@num.Num) -> @hol_light_kernel.Thm raise
 
-pub fn injective_exp_modulo() -> @kernel.Thm
+pub fn injective_exp_modulo() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod() -> @kernel.Thm
+pub fn inverse_mod() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_1() -> @kernel.Thm
+pub fn inverse_mod_1() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_bound() -> @kernel.Thm
+pub fn inverse_mod_bound() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_bound_le() -> @kernel.Thm
+pub fn inverse_mod_bound_le() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_cong() -> @kernel.Thm
+pub fn inverse_mod_cong() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn inverse_mod_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn inverse_mod_inverse_mod() -> @kernel.Thm
+pub fn inverse_mod_inverse_mod() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_inverse_mod_cong() -> @kernel.Thm
+pub fn inverse_mod_inverse_mod_cong() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_inversion() -> @kernel.Thm
+pub fn inverse_mod_inversion() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_lmul() -> @kernel.Thm
+pub fn inverse_mod_lmul() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_lmul_eq() -> @kernel.Thm
+pub fn inverse_mod_lmul_eq() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_lmul_gen() -> @kernel.Thm
+pub fn inverse_mod_lmul_gen() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_nonzero() -> @kernel.Thm
+pub fn inverse_mod_nonzero() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_nonzero_alt() -> @kernel.Thm
+pub fn inverse_mod_nonzero_alt() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_rmul() -> @kernel.Thm
+pub fn inverse_mod_rmul() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_rmul_eq() -> @kernel.Thm
+pub fn inverse_mod_rmul_eq() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_rmul_gen() -> @kernel.Thm
+pub fn inverse_mod_rmul_gen() -> @hol_light_kernel.Thm
 
-pub fn inverse_mod_unique() -> @kernel.Thm
+pub fn inverse_mod_unique() -> @hol_light_kernel.Thm
 
-pub fn iterate_iterate_divisors() -> @kernel.Thm
+pub fn iterate_iterate_divisors() -> @hol_light_kernel.Thm
 
-pub fn iterate_over_coprime() -> @kernel.Thm
+pub fn iterate_over_coprime() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
@@ -232,27 +232,27 @@ pub fn log2(@num.Num) -> @num.Num raise
 
 pub fn[TA : Compare] lookup_under_num(@num.Num, @list.List[(@num.Num, TA)]) -> TA raise
 
-pub fn lucas() -> @kernel.Thm
+pub fn lucas() -> @hol_light_kernel.Thm
 
-pub fn lucas_coprime_lemma() -> @kernel.Thm
+pub fn lucas_coprime_lemma() -> @hol_light_kernel.Thm
 
-pub fn lucas_primefact() -> @kernel.Thm
+pub fn lucas_primefact() -> @hol_light_kernel.Thm
 
-pub fn lucas_weak() -> @kernel.Thm
+pub fn lucas_weak() -> @hol_light_kernel.Thm
 
-pub fn mod_mult_cong() -> @kernel.Thm
+pub fn mod_mult_cong() -> @hol_light_kernel.Thm
 
-pub fn mod_unique() -> @kernel.Thm
+pub fn mod_unique() -> @hol_light_kernel.Thm
 
 pub fn multifactor(@num.Num) -> @list.List[@num.Num] raise
 
-pub fn nat_mod() -> @kernel.Thm
+pub fn nat_mod() -> @hol_light_kernel.Thm
 
-pub fn nat_mod_lemma() -> @kernel.Thm
+pub fn nat_mod_lemma() -> @hol_light_kernel.Thm
 
-pub fn nproduct_cmul() -> @kernel.Thm
+pub fn nproduct_cmul() -> @hol_light_kernel.Thm
 
-pub fn nproduct_mod() -> @kernel.Thm
+pub fn nproduct_mod() -> @hol_light_kernel.Thm
 
 pub fn num_0() -> @num.Num
 
@@ -260,211 +260,211 @@ pub fn num_1() -> @num.Num
 
 pub fn num_2() -> @num.Num
 
-pub fn odd_mod_2() -> @kernel.Thm
+pub fn odd_mod_2() -> @hol_light_kernel.Thm
 
 pub fn odd_num(@num.Num) -> Bool raise
 
-pub fn odd_phi_eq() -> @kernel.Thm
+pub fn odd_phi_eq() -> @hol_light_kernel.Thm
 
-pub fn order() -> @kernel.Thm
+pub fn order() -> @hol_light_kernel.Thm
 
-pub fn order_1() -> @kernel.Thm
+pub fn order_1() -> @hol_light_kernel.Thm
 
-pub fn order_cong() -> @kernel.Thm
+pub fn order_cong() -> @hol_light_kernel.Thm
 
-pub fn order_divides() -> @kernel.Thm
+pub fn order_divides() -> @hol_light_kernel.Thm
 
-pub fn order_divides_expdiff() -> @kernel.Thm
+pub fn order_divides_expdiff() -> @hol_light_kernel.Thm
 
-pub fn order_divides_maximal() -> @kernel.Thm
+pub fn order_divides_maximal() -> @hol_light_kernel.Thm
 
-pub fn order_divides_phi() -> @kernel.Thm
+pub fn order_divides_phi() -> @hol_light_kernel.Thm
 
-pub fn order_eq_0() -> @kernel.Thm
+pub fn order_eq_0() -> @hol_light_kernel.Thm
 
-pub fn order_eq_1() -> @kernel.Thm
+pub fn order_eq_1() -> @hol_light_kernel.Thm
 
-pub fn order_exp() -> @kernel.Thm
+pub fn order_exp() -> @hol_light_kernel.Thm
 
-pub fn order_exp_gen() -> @kernel.Thm
+pub fn order_exp_gen() -> @hol_light_kernel.Thm
 
-pub fn order_inverse_mod() -> @kernel.Thm
+pub fn order_inverse_mod() -> @hol_light_kernel.Thm
 
-pub fn order_lcm_exists() -> @kernel.Thm
+pub fn order_lcm_exists() -> @hol_light_kernel.Thm
 
-pub fn order_le_phi() -> @kernel.Thm
+pub fn order_le_phi() -> @hol_light_kernel.Thm
 
-pub fn order_minimal() -> @kernel.Thm
+pub fn order_minimal() -> @hol_light_kernel.Thm
 
-pub fn order_mod() -> @kernel.Thm
+pub fn order_mod() -> @hol_light_kernel.Thm
 
-pub fn order_mul_divides() -> @kernel.Thm
+pub fn order_mul_divides() -> @hol_light_kernel.Thm
 
-pub fn order_mul_eq() -> @kernel.Thm
+pub fn order_mul_eq() -> @hol_light_kernel.Thm
 
-pub fn order_mul_lcm() -> @kernel.Thm
+pub fn order_mul_lcm() -> @hol_light_kernel.Thm
 
-pub fn order_unique() -> @kernel.Thm
+pub fn order_unique() -> @hol_light_kernel.Thm
 
-pub fn order_unique_alt() -> @kernel.Thm
+pub fn order_unique_alt() -> @hol_light_kernel.Thm
 
-pub fn order_unique_prime() -> @kernel.Thm
+pub fn order_unique_prime() -> @hol_light_kernel.Thm
 
-pub fn order_v1() -> @kernel.Thm
+pub fn order_v1() -> @hol_light_kernel.Thm
 
-pub fn order_works() -> @kernel.Thm
+pub fn order_works() -> @hol_light_kernel.Thm
 
 pub fn pari_threshold() -> @num.Num
 
-pub fn phi() -> @kernel.Thm
+pub fn phi() -> @hol_light_kernel.Thm
 
-pub fn phi_0() -> @kernel.Thm
+pub fn phi_0() -> @hol_light_kernel.Thm
 
-pub fn phi_1() -> @kernel.Thm
+pub fn phi_1() -> @hol_light_kernel.Thm
 
-pub fn phi_2() -> @kernel.Thm
+pub fn phi_2() -> @hol_light_kernel.Thm
 
-pub fn phi_alt() -> @kernel.Thm
+pub fn phi_alt() -> @hol_light_kernel.Thm
 
-pub fn phi_another() -> @kernel.Thm
+pub fn phi_another() -> @hol_light_kernel.Thm
 
-pub fn phi_eq_0() -> @kernel.Thm
+pub fn phi_eq_0() -> @hol_light_kernel.Thm
 
-pub fn phi_eq_prime() -> @kernel.Thm
+pub fn phi_eq_prime() -> @hol_light_kernel.Thm
 
-pub fn phi_finite_lemma() -> @kernel.Thm
+pub fn phi_finite_lemma() -> @hol_light_kernel.Thm
 
-pub fn phi_limit() -> @kernel.Thm
+pub fn phi_limit() -> @hol_light_kernel.Thm
 
-pub fn phi_limit_composite() -> @kernel.Thm
+pub fn phi_limit_composite() -> @hol_light_kernel.Thm
 
-pub fn phi_limit_strong() -> @kernel.Thm
+pub fn phi_limit_strong() -> @hol_light_kernel.Thm
 
-pub fn phi_lowerbound_1() -> @kernel.Thm
+pub fn phi_lowerbound_1() -> @hol_light_kernel.Thm
 
-pub fn phi_lowerbound_1_strong() -> @kernel.Thm
+pub fn phi_lowerbound_1_strong() -> @hol_light_kernel.Thm
 
-pub fn phi_lowerbound_2() -> @kernel.Thm
+pub fn phi_lowerbound_2() -> @hol_light_kernel.Thm
 
-pub fn phi_multiplicative() -> @kernel.Thm
+pub fn phi_multiplicative() -> @hol_light_kernel.Thm
 
-pub fn phi_prime() -> @kernel.Thm
+pub fn phi_prime() -> @hol_light_kernel.Thm
 
-pub fn phi_prime_eq() -> @kernel.Thm
+pub fn phi_prime_eq() -> @hol_light_kernel.Thm
 
-pub fn phi_primepow() -> @kernel.Thm
+pub fn phi_primepow() -> @hol_light_kernel.Thm
 
-pub fn phi_primepow_alt() -> @kernel.Thm
+pub fn phi_primepow_alt() -> @hol_light_kernel.Thm
 
-pub fn phi_primepow_suc() -> @kernel.Thm
+pub fn phi_primepow_suc() -> @hol_light_kernel.Thm
 
-pub fn pocklington() -> @kernel.Thm
+pub fn pocklington() -> @hol_light_kernel.Thm
 
-pub fn pocklington_alt() -> @kernel.Thm
+pub fn pocklington_alt() -> @hol_light_kernel.Thm
 
-pub fn pocklington_lemma() -> @kernel.Thm
+pub fn pocklington_lemma() -> @hol_light_kernel.Thm
 
-pub fn pocklington_primefact() -> @kernel.Thm
+pub fn pocklington_primefact() -> @hol_light_kernel.Thm
 
-pub fn power_residue_modulo_coprime() -> @kernel.Thm
+pub fn power_residue_modulo_coprime() -> @hol_light_kernel.Thm
 
-pub fn power_residue_modulo_prime() -> @kernel.Thm
+pub fn power_residue_modulo_prime() -> @hol_light_kernel.Thm
 
 pub fn powermod(@num.Num, @num.Num, @num.Num) -> @num.Num raise
 
-pub fn primafact_contains() -> @kernel.Thm
+pub fn primafact_contains() -> @hol_light_kernel.Thm
 
-pub fn prime_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn prime_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn prime_divisor_sqrt() -> @kernel.Thm
+pub fn prime_divisor_sqrt() -> @hol_light_kernel.Thm
 
-pub fn prime_imp_squarefree() -> @kernel.Thm
+pub fn prime_imp_squarefree() -> @hol_light_kernel.Thm
 
-pub fn prime_prime_factor_sqrt() -> @kernel.Thm
+pub fn prime_prime_factor_sqrt() -> @hol_light_kernel.Thm
 
-pub fn prime_rule(@list.List[String]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn prime_rule(@list.List[String]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn prime_test(@kernel.Term) -> @kernel.Thm raise
+pub fn prime_test(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn prime_theorem_cache() -> @ref.Ref[@list.List[(@num.Num, @kernel.Thm)]]
+pub fn prime_theorem_cache() -> @ref.Ref[@list.List[(@num.Num, @hol_light_kernel.Thm)]]
 
-pub fn primefact() -> @kernel.Thm
+pub fn primefact() -> @hol_light_kernel.Thm
 
-pub fn primefact_v1() -> @kernel.Thm
+pub fn primefact_v1() -> @hol_light_kernel.Thm
 
-pub fn primefact_variant() -> @kernel.Thm
+pub fn primefact_variant() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_image() -> @kernel.Thm
+pub fn primitive_root_image() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_image_prime() -> @kernel.Thm
+pub fn primitive_root_image_prime() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_imp_coprime() -> @kernel.Thm
+pub fn primitive_root_imp_coprime() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_imp_prime() -> @kernel.Thm
+pub fn primitive_root_imp_prime() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_surjective() -> @kernel.Thm
+pub fn primitive_root_surjective() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_surjective_alt() -> @kernel.Thm
+pub fn primitive_root_surjective_alt() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_surjective_prime() -> @kernel.Thm
+pub fn primitive_root_surjective_prime() -> @hol_light_kernel.Thm
 
-pub fn primitive_root_surjective_prime_alt() -> @kernel.Thm
+pub fn primitive_root_surjective_prime_alt() -> @hol_light_kernel.Thm
 
-pub fn prove_prime(@num.Num) -> @kernel.Thm raise
+pub fn prove_prime(@num.Num) -> @hol_light_kernel.Thm raise
 
-pub fn prove_primefact(@num.Num) -> @kernel.Thm raise
+pub fn prove_primefact(@num.Num) -> @hol_light_kernel.Thm raise
 
 pub fn setify_num(@list.List[@num.Num]) -> @list.List[@num.Num] raise
 
 pub fn split_factors(@num.Num, @list.List[@num.Num], @list.List[@num.Num], @num.Num) -> (@list.List[@num.Num], @list.List[@num.Num]) raise
 
-pub fn squarefree() -> @kernel.Thm
+pub fn squarefree() -> @hol_light_kernel.Thm
 
-pub fn squarefree_0() -> @kernel.Thm
+pub fn squarefree_0() -> @hol_light_kernel.Thm
 
-pub fn squarefree_1() -> @kernel.Thm
+pub fn squarefree_1() -> @hol_light_kernel.Thm
 
-pub fn squarefree_alt() -> @kernel.Thm
+pub fn squarefree_alt() -> @hol_light_kernel.Thm
 
-pub fn squarefree_coprime() -> @kernel.Thm
+pub fn squarefree_coprime() -> @hol_light_kernel.Thm
 
-pub fn squarefree_coprime_divisors() -> @kernel.Thm
+pub fn squarefree_coprime_divisors() -> @hol_light_kernel.Thm
 
-pub fn squarefree_decomposition() -> @kernel.Thm
+pub fn squarefree_decomposition() -> @hol_light_kernel.Thm
 
-pub fn squarefree_divexp() -> @kernel.Thm
+pub fn squarefree_divexp() -> @hol_light_kernel.Thm
 
-pub fn squarefree_divexp_eq() -> @kernel.Thm
+pub fn squarefree_divexp_eq() -> @hol_light_kernel.Thm
 
-pub fn squarefree_divides() -> @kernel.Thm
+pub fn squarefree_divides() -> @hol_light_kernel.Thm
 
-pub fn squarefree_divisor() -> @kernel.Thm
+pub fn squarefree_divisor() -> @hol_light_kernel.Thm
 
-pub fn squarefree_exp() -> @kernel.Thm
+pub fn squarefree_exp() -> @hol_light_kernel.Thm
 
-pub fn squarefree_expand() -> @kernel.Thm
+pub fn squarefree_expand() -> @hol_light_kernel.Thm
 
-pub fn squarefree_expand_eq() -> @kernel.Thm
+pub fn squarefree_expand_eq() -> @hol_light_kernel.Thm
 
-pub fn squarefree_gcd() -> @kernel.Thm
+pub fn squarefree_gcd() -> @hol_light_kernel.Thm
 
-pub fn squarefree_gcd_square() -> @kernel.Thm
+pub fn squarefree_gcd_square() -> @hol_light_kernel.Thm
 
-pub fn squarefree_imp_nz() -> @kernel.Thm
+pub fn squarefree_imp_nz() -> @hol_light_kernel.Thm
 
-pub fn squarefree_index() -> @kernel.Thm
+pub fn squarefree_index() -> @hol_light_kernel.Thm
 
-pub fn squarefree_mul() -> @kernel.Thm
+pub fn squarefree_mul() -> @hol_light_kernel.Thm
 
-pub fn squarefree_nproduct() -> @kernel.Thm
+pub fn squarefree_nproduct() -> @hol_light_kernel.Thm
 
-pub fn squarefree_prime() -> @kernel.Thm
+pub fn squarefree_prime() -> @hol_light_kernel.Thm
 
-pub fn squarefree_prime_divisor() -> @kernel.Thm
+pub fn squarefree_prime_divisor() -> @hol_light_kernel.Thm
 
-pub fn squarefree_prime_index() -> @kernel.Thm
+pub fn squarefree_prime_index() -> @hol_light_kernel.Thm
 
-pub fn squarefree_v1() -> @kernel.Thm
+pub fn squarefree_v1() -> @hol_light_kernel.Thm
 
 pub fn uniq_num(@list.List[@num.Num]) -> @list.List[@num.Num] raise
 

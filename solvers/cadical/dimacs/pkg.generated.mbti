@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/cadical/dimacs"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn clauses_of_term((@hol_light_kernel.Term) -> Int64 raise, @hol_light_kernel.Term) -> @list.List[@list.List[Int64]] raise
+
+pub fn count_conjuncts(Int64, @hol_light_kernel.Term) -> Int64 raise
+
+pub fn dimacs_of_hol(String, @hol_light_kernel.Term) -> Unit raise
+
+pub fn list_conjuncts(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn parse_clauses(@list.List[@list.List[Int64]], @list.List[Int64], @list.List[String]) -> @list.List[@list.List[Int64]] raise
+
+pub fn[TA] process_lines((String) -> @list.List[TA] raise, (@list.List[TA]) -> Bool raise, String) -> @list.List[TA] raise
+
+pub fn read_dimacs(String) -> @list.List[@list.List[Int64]] raise
+
+pub fn stripcomments(String) -> String raise
+
+pub fn term_of_clause((Int64) -> @hol_light_kernel.Term raise) -> ((@list.List[Int64]) -> @hol_light_kernel.Term raise) raise
+
+pub fn term_of_clauses((Int64) -> @hol_light_kernel.Term raise) -> ((@list.List[@list.List[Int64]]) -> @hol_light_kernel.Term raise) raise
+
+pub fn term_of_literal((Int64) -> @hol_light_kernel.Term raise, Int64) -> @hol_light_kernel.Term raise
+
+pub fn write_dimacs(String) -> ((@list.List[@list.List[Int64]]) -> Unit raise) raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

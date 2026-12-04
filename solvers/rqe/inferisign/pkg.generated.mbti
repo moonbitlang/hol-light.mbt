@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/inferisign"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn get_mp(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn inferisign(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> (@hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) raise
+
+pub fn inferisign_v1(@list.List[@hol_light_kernel.Term]) -> (@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> (@hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) raise) raise) raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn tdiff() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn tex() -> @ref.Ref[@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]]
+
+pub fn tmat() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn tvars() -> @ref.Ref[@list.List[@hol_light_kernel.Term]]
+
+// Errors
+pub(all) suberror Isign {
+  Isign((@hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]))
+}
+
+// Types and methods
+
+// Type aliases
+
+// Traits

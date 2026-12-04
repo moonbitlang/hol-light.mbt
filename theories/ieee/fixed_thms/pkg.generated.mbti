@@ -1,0 +1,208 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ieee/fixed_thms"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn closer_between_1() -> @hol_light_kernel.Thm
+
+pub fn closer_between_2() -> @hol_light_kernel.Thm
+
+pub fn closer_eq() -> @hol_light_kernel.Thm
+
+pub fn closer_higher() -> @hol_light_kernel.Thm
+
+pub fn closer_lower() -> @hol_light_kernel.Thm
+
+pub fn closer_neg() -> @hol_light_kernel.Thm
+
+pub fn closer_trans() -> @hol_light_kernel.Thm
+
+pub fn closer_trans_2() -> @hol_light_kernel.Thm
+
+pub fn dump_glb_lub_info(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn fformat_prec_ipow_eq_exp() -> @hol_light_kernel.Thm
+
+pub fn fformat_prec_lt_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_prec_minus_1() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_even() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_ipow_add_exp() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_ipow_le_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_ipow_lt_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_ipow_neq_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_lt_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_lt_1() -> @hol_light_kernel.Thm
+
+pub fn fformat_radix_ne_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_split() -> @hol_light_kernel.Thm
+
+pub fn fformat_valid() -> @hol_light_kernel.Thm
+
+pub fn fformat_valid_imp_prec_lt_0() -> @hol_light_kernel.Thm
+
+pub fn fformat_valid_imp_radix_even() -> @hol_light_kernel.Thm
+
+pub fn fformat_valid_imp_radix_lt_1() -> @hol_light_kernel.Thm
+
+pub fn fixed_corr() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_finf() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_le() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_lt() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_neg() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_rep() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_unique() -> @hol_light_kernel.Thm
+
+pub fn fixed_ff_zero() -> @hol_light_kernel.Thm
+
+pub fn fixed_finf_bounds() -> @hol_light_kernel.Thm
+
+pub fn fixed_finf_in_fixed() -> @hol_light_kernel.Thm
+
+pub fn fixed_finite() -> @hol_light_kernel.Thm
+
+pub fn fixed_frac_lt_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_fulp_distance() -> @hol_light_kernel.Thm
+
+pub fn fixed_fulp_in_fixed() -> @hol_light_kernel.Thm
+
+pub fn fixed_fulp_le_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_fulp_le_finf() -> @hol_light_kernel.Thm
+
+pub fn fixed_fulp_lt_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_is_fixed() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_le_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_le_0_2() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_lub_bounds() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_lub_discrete() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_lub_dist() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_lub_dist_2() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_lub_frac() -> @hol_light_kernel.Thm
+
+pub fn fixed_glb_unique() -> @hol_light_kernel.Thm
+
+pub fn fixed_in_image() -> @hol_light_kernel.Thm
+
+pub fn fixed_lub_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_lub_is_fixed() -> @hol_light_kernel.Thm
+
+pub fn fixed_lub_le_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_lub_le_0_2() -> @hol_light_kernel.Thm
+
+pub fn fixed_lub_unique() -> @hol_light_kernel.Thm
+
+pub fn fixed_neg_sym() -> @hol_light_kernel.Thm
+
+pub fn fixed_nonempty() -> @hol_light_kernel.Thm
+
+pub fn fixed_plus_fulp_neg() -> @hol_light_kernel.Thm
+
+pub fn fixed_plus_fulp_nneg() -> @hol_light_kernel.Thm
+
+pub fn fixed_preimage() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_eq_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_is_fixed() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_is_glb_lub() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_is_glb_lub_2() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_le_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_le_0_2() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_mono() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_mono_2() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_abs_error() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_closest() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_even() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_rel_error() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_to_0() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_to_glb() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_nearest_to_lub() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_ninf_abs_error() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_ninf_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_pinf_abs_error() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_pinf_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_zero_abs_error() -> @hol_light_kernel.Thm
+
+pub fn fixed_rd_zero_exists() -> @hol_light_kernel.Thm
+
+pub fn fixed_zero_in_fixed() -> @hol_light_kernel.Thm
+
+pub fn glb_fixed_proof((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn is_closest() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lub_fixed_proof((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn to_even() -> @hol_light_kernel.Thm
+
+pub fn to_ninf() -> @hol_light_kernel.Thm
+
+pub fn to_pinf() -> @hol_light_kernel.Thm
+
+pub fn to_zero() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

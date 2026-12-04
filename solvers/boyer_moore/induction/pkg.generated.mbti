@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/induction"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn conv_of_rconv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn conv_of_thm(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn depth_forall_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn induction_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn is_rec_const_app(@hol_light_kernel.Term) -> Bool raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn possible_inductions(@hol_light_kernel.Term) -> (@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term]) raise
+
+pub fn right_imp_forall_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

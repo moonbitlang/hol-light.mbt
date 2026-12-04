@@ -1,0 +1,741 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/polytope"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn aff_dim_simplex() -> @hol_light_kernel.Thm
+
+pub fn affine_hull_face_of_disjoint_relative_interior() -> @hol_light_kernel.Thm
+
+pub fn affine_imp_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn card_faces_of_simplex() -> @hol_light_kernel.Thm
+
+pub fn cell_complex_disjoint_relative_interiors() -> @hol_light_kernel.Thm
+
+pub fn cell_complex_subdivision_exists() -> @hol_light_kernel.Thm
+
+pub fn choose_polytope() -> @hol_light_kernel.Thm
+
+pub fn choose_simplex() -> @hol_light_kernel.Thm
+
+pub fn choose_surrounding_simplex() -> @hol_light_kernel.Thm
+
+pub fn choose_surrounding_simplex_full() -> @hol_light_kernel.Thm
+
+pub fn closed_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn closed_conic_hull_strong() -> @hol_light_kernel.Thm
+
+pub fn closed_convex_cone_hull() -> @hol_light_kernel.Thm
+
+pub fn closed_convex_cone_hull_strong() -> @hol_light_kernel.Thm
+
+pub fn closed_extreme_points_2d() -> @hol_light_kernel.Thm
+
+pub fn closed_in_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn closure_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn collinear_extreme_points() -> @hol_light_kernel.Thm
+
+pub fn conic_closure() -> @hol_light_kernel.Thm
+
+pub fn conic_hull_diff() -> @hol_light_kernel.Thm
+
+pub fn conic_hull_inter() -> @hol_light_kernel.Thm
+
+pub fn conic_hull_relative_frontier() -> @hol_light_kernel.Thm
+
+pub fn conic_hull_relative_interior() -> @hol_light_kernel.Thm
+
+pub fn conic_hull_relative_interior_subset() -> @hol_light_kernel.Thm
+
+pub fn conic_interior() -> @hol_light_kernel.Thm
+
+pub fn conic_interior_insert() -> @hol_light_kernel.Thm
+
+pub fn conic_relative_interior() -> @hol_light_kernel.Thm
+
+pub fn conic_relative_interior_insert() -> @hol_light_kernel.Thm
+
+pub fn conic_subset_as_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn convex_facial_partition() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_insert_redundant_point() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_redundant_point() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_redundant_subset() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_redundant_subset_gen() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_redundant_subset_rev() -> @hol_light_kernel.Thm
+
+pub fn convex_inner_approximation() -> @hol_light_kernel.Thm
+
+pub fn convex_inner_polytope() -> @hol_light_kernel.Thm
+
+pub fn convex_outer_approximation() -> @hol_light_kernel.Thm
+
+pub fn convex_outer_polytope() -> @hol_light_kernel.Thm
+
+pub fn convex_relative_boundary_subset_of_proper_face() -> @hol_light_kernel.Thm
+
+pub fn convex_symdiff_close_to_frontier() -> @hol_light_kernel.Thm
+
+pub fn convex_unions_fulldim_cells() -> @hol_light_kernel.Thm
+
+pub fn edge_of() -> @hol_light_kernel.Thm
+
+pub fn edge_of_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn edge_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn edge_of_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn empty_exposed_face_of() -> @hol_light_kernel.Thm
+
+pub fn empty_face_of() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_imp_face_of() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_inter() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_inter_supporting_hyperplane_ge() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_inter_supporting_hyperplane_le() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_inters() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_parallel() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_refl() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_refl_eq() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_sums() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn exposed_face_of_v1() -> @hol_light_kernel.Thm
+
+pub fn exposed_facet_of() -> @hol_light_kernel.Thm
+
+pub fn exposed_point_of_furthest_point() -> @hol_light_kernel.Thm
+
+pub fn exposed_point_of_inter_supporting_hyperplane_ge() -> @hol_light_kernel.Thm
+
+pub fn exposed_point_of_inter_supporting_hyperplane_le() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_exists_convex() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_in_frontier() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_in_relative_frontier() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_not_in_interior() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_not_in_relative_interior() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_cball() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_conic() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull_2() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull_affine_independent() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull_convex_independent() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull_eq() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull_insert() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_convex_hull_insert_eq() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_empty() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_face() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_inter() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_inter_gen() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_inter_supporting_hyperplane_ge() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_inter_supporting_hyperplane_le() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_midpoint() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_segment() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_sing() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_stillconvex() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_stillconvex_imp() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_of_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn extreme_point_relative_frontier() -> @hol_light_kernel.Thm
+
+pub fn extreme_points_of_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn extreme_points_of_convex_hull_affine_independent() -> @hol_light_kernel.Thm
+
+pub fn extreme_points_of_convex_hull_eq() -> @hol_light_kernel.Thm
+
+pub fn extreme_points_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn extreme_points_of_stillconvex() -> @hol_light_kernel.Thm
+
+pub fn extreme_points_of_translation() -> @hol_light_kernel.Thm
+
+pub fn face_of() -> @hol_light_kernel.Thm
+
+pub fn face_of_aff_dim_0() -> @hol_light_kernel.Thm
+
+pub fn face_of_aff_dim_lt() -> @hol_light_kernel.Thm
+
+pub fn face_of_affine_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_affine_trivial() -> @hol_light_kernel.Thm
+
+pub fn face_of_conic() -> @hol_light_kernel.Thm
+
+pub fn face_of_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn face_of_conic_hull_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_conic_hull_rev() -> @hol_light_kernel.Thm
+
+pub fn face_of_convex_hull_affine_independent() -> @hol_light_kernel.Thm
+
+pub fn face_of_convex_hull_insert() -> @hol_light_kernel.Thm
+
+pub fn face_of_convex_hull_insert_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_convex_hull_subset() -> @hol_light_kernel.Thm
+
+pub fn face_of_convex_hulls() -> @hol_light_kernel.Thm
+
+pub fn face_of_disjoint_interior() -> @hol_light_kernel.Thm
+
+pub fn face_of_disjoint_relative_interior() -> @hol_light_kernel.Thm
+
+pub fn face_of_empty() -> @hol_light_kernel.Thm
+
+pub fn face_of_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_face() -> @hol_light_kernel.Thm
+
+pub fn face_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn face_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn face_of_imp_closed() -> @hol_light_kernel.Thm
+
+pub fn face_of_imp_compact() -> @hol_light_kernel.Thm
+
+pub fn face_of_imp_convex() -> @hol_light_kernel.Thm
+
+pub fn face_of_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_as_inter_of_face() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_inter() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_subface() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_supporting_hyperplane_ge() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_supporting_hyperplane_ge_strong() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_supporting_hyperplane_le() -> @hol_light_kernel.Thm
+
+pub fn face_of_inter_supporting_hyperplane_le_strong() -> @hol_light_kernel.Thm
+
+pub fn face_of_inters() -> @hol_light_kernel.Thm
+
+pub fn face_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn face_of_pcross() -> @hol_light_kernel.Thm
+
+pub fn face_of_pcross_decomp() -> @hol_light_kernel.Thm
+
+pub fn face_of_pcross_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn face_of_polyhedron_explicit() -> @hol_light_kernel.Thm
+
+pub fn face_of_polyhedron_face_of_facet() -> @hol_light_kernel.Thm
+
+pub fn face_of_polyhedron_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn face_of_polyhedron_subset_explicit() -> @hol_light_kernel.Thm
+
+pub fn face_of_polyhedron_subset_facet() -> @hol_light_kernel.Thm
+
+pub fn face_of_polytope_insert_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_polytope_polytope() -> @hol_light_kernel.Thm
+
+pub fn face_of_refl() -> @hol_light_kernel.Thm
+
+pub fn face_of_refl_eq() -> @hol_light_kernel.Thm
+
+pub fn face_of_simplex_subset() -> @hol_light_kernel.Thm
+
+pub fn face_of_sing() -> @hol_light_kernel.Thm
+
+pub fn face_of_slice() -> @hol_light_kernel.Thm
+
+pub fn face_of_stillconvex() -> @hol_light_kernel.Thm
+
+pub fn face_of_subset() -> @hol_light_kernel.Thm
+
+pub fn face_of_subset_frontier_aff_dim() -> @hol_light_kernel.Thm
+
+pub fn face_of_subset_relative_boundary() -> @hol_light_kernel.Thm
+
+pub fn face_of_subset_relative_frontier() -> @hol_light_kernel.Thm
+
+pub fn face_of_subset_relative_frontier_aff_dim() -> @hol_light_kernel.Thm
+
+pub fn face_of_trans() -> @hol_light_kernel.Thm
+
+pub fn face_of_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn faces_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn faces_of_simplex() -> @hol_light_kernel.Thm
+
+pub fn faces_of_translation() -> @hol_light_kernel.Thm
+
+pub fn facet_of() -> @hol_light_kernel.Thm
+
+pub fn facet_of_convex_hull_affine_independent() -> @hol_light_kernel.Thm
+
+pub fn facet_of_convex_hull_affine_independent_alt() -> @hol_light_kernel.Thm
+
+pub fn facet_of_empty() -> @hol_light_kernel.Thm
+
+pub fn facet_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn facet_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn facet_of_imp_face_of() -> @hol_light_kernel.Thm
+
+pub fn facet_of_imp_proper() -> @hol_light_kernel.Thm
+
+pub fn facet_of_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn facet_of_linear_image() -> @hol_light_kernel.Thm
+
+pub fn facet_of_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn facet_of_polyhedron_explicit() -> @hol_light_kernel.Thm
+
+pub fn facet_of_refl() -> @hol_light_kernel.Thm
+
+pub fn facet_of_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn facets_of_polyhedron_explicit_distinct() -> @hol_light_kernel.Thm
+
+pub fn farkas_lemma() -> @hol_light_kernel.Thm
+
+pub fn farkas_lemma_alt() -> @hol_light_kernel.Thm
+
+pub fn fine_simplicial_subdivision_of_cell_complex() -> @hol_light_kernel.Thm
+
+pub fn fine_triangular_subdivision_of_cell_complex() -> @hol_light_kernel.Thm
+
+pub fn finite_faces_of_simplex() -> @hol_light_kernel.Thm
+
+pub fn finite_polyhedron_exposed_faces() -> @hol_light_kernel.Thm
+
+pub fn finite_polyhedron_extreme_points() -> @hol_light_kernel.Thm
+
+pub fn finite_polyhedron_faces() -> @hol_light_kernel.Thm
+
+pub fn finite_polyhedron_facets() -> @hol_light_kernel.Thm
+
+pub fn finite_polytope_faces() -> @hol_light_kernel.Thm
+
+pub fn finite_polytope_facets() -> @hol_light_kernel.Thm
+
+pub fn finitely_generated_conic_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_convex_closed() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_triangle() -> @hol_light_kernel.Thm
+
+pub fn has_size_faces_of_simplex() -> @hol_light_kernel.Thm
+
+pub fn hausdist_frontiers_convex() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_inside() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_inside_interior() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_nonempty_interior() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_outside() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_same_place() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_same_place_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_same_place_conic_hull_strong() -> @hol_light_kernel.Thm
+
+pub fn hausdist_still_same_place_strong() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_face_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_face_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_facet_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_facet_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn in_relative_interior_of_face() -> @hol_light_kernel.Thm
+
+pub fn in_relative_interior_of_unique_face() -> @hol_light_kernel.Thm
+
+pub fn inside_of_triangle() -> @hol_light_kernel.Thm
+
+pub fn inter_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn inter_conic_hull_subsets_convex_relative_frontier() -> @hol_light_kernel.Thm
+
+pub fn interior_of_triangle() -> @hol_light_kernel.Thm
+
+pub fn inters_faces_finite_altbound() -> @hol_light_kernel.Thm
+
+pub fn inters_faces_finite_bound() -> @hol_light_kernel.Thm
+
+pub fn krein_milman() -> @hol_light_kernel.Thm
+
+pub fn krein_milman_eq() -> @hol_light_kernel.Thm
+
+pub fn krein_milman_minkowski() -> @hol_light_kernel.Thm
+
+pub fn krein_milman_polytope() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn not_in_affine_hull_surface_triangulation() -> @hol_light_kernel.Thm
+
+pub fn open_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn open_in_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn open_in_relative_frontier_interior_facet() -> @hol_light_kernel.Thm
+
+pub fn open_in_same_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn polyhedral_convex_cone() -> @hol_light_kernel.Thm
+
+pub fn polyhedron() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_affine_hull() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_as_cone_plus_conv() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_conic_hull_polytope() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_convex_cone_hull() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_convex_cone_hull_polytope() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_empty() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_eq_finite_exposed_faces() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_eq_finite_faces() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_hyperplane() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_imp_closed() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_imp_convex() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inter() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inter_affine() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inter_affine_minimal() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inter_affine_parallel() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inter_affine_parallel_minimal() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inter_polytope() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_inters() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_interval() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_linear_image() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_linear_image_eq() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_linear_preimage() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_minimal_lemma() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_negations() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_polytope_sums() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_positive_orthant() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_ridge_two_facets() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_sums() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_univ() -> @hol_light_kernel.Thm
+
+pub fn polyhedron_v1() -> @hol_light_kernel.Thm
+
+pub fn polytope() -> @hol_light_kernel.Thm
+
+pub fn polytope_1() -> @hol_light_kernel.Thm
+
+pub fn polytope_aff_dim_1() -> @hol_light_kernel.Thm
+
+pub fn polytope_affinity() -> @hol_light_kernel.Thm
+
+pub fn polytope_affinity_eq() -> @hol_light_kernel.Thm
+
+pub fn polytope_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn polytope_empty() -> @hol_light_kernel.Thm
+
+pub fn polytope_eq_bounded_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn polytope_facet_exists() -> @hol_light_kernel.Thm
+
+pub fn polytope_facet_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn polytope_imp_bounded() -> @hol_light_kernel.Thm
+
+pub fn polytope_imp_closed() -> @hol_light_kernel.Thm
+
+pub fn polytope_imp_compact() -> @hol_light_kernel.Thm
+
+pub fn polytope_imp_convex() -> @hol_light_kernel.Thm
+
+pub fn polytope_imp_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn polytope_inter() -> @hol_light_kernel.Thm
+
+pub fn polytope_inter_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn polytope_interval() -> @hol_light_kernel.Thm
+
+pub fn polytope_linear_image() -> @hol_light_kernel.Thm
+
+pub fn polytope_linear_image_eq() -> @hol_light_kernel.Thm
+
+pub fn polytope_lowdim_imp_simplex() -> @hol_light_kernel.Thm
+
+pub fn polytope_negations() -> @hol_light_kernel.Thm
+
+pub fn polytope_pcross() -> @hol_light_kernel.Thm
+
+pub fn polytope_pcross_eq() -> @hol_light_kernel.Thm
+
+pub fn polytope_scaling() -> @hol_light_kernel.Thm
+
+pub fn polytope_scaling_eq() -> @hol_light_kernel.Thm
+
+pub fn polytope_segment() -> @hol_light_kernel.Thm
+
+pub fn polytope_sing() -> @hol_light_kernel.Thm
+
+pub fn polytope_sums() -> @hol_light_kernel.Thm
+
+pub fn polytope_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn polytope_union_convex_hull_facets() -> @hol_light_kernel.Thm
+
+pub fn polytope_vertex_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn regular_closed_unions_fat_cells_univ() -> @hol_light_kernel.Thm
+
+pub fn relative_boundary_of_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn relative_boundary_of_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn relative_boundary_of_triangle() -> @hol_light_kernel.Thm
+
+pub fn relative_boundary_point_in_exposed_face() -> @hol_light_kernel.Thm
+
+pub fn relative_boundary_point_in_proper_face() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_facial_partition() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_facial_partition_alt() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_of_convex_closed() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_of_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_of_polyhedron_alt() -> @hol_light_kernel.Thm
+
+pub fn relative_frontier_of_triangle() -> @hol_light_kernel.Thm
+
+pub fn relative_interior_conic_hull() -> @hol_light_kernel.Thm
+
+pub fn relative_interior_conic_hull_0() -> @hol_light_kernel.Thm
+
+pub fn relative_interior_of_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn relative_interior_polyhedron_explicit() -> @hol_light_kernel.Thm
+
+pub fn relative_interior_subset_of_proper_face() -> @hol_light_kernel.Thm
+
+pub fn segment_edge_of() -> @hol_light_kernel.Thm
+
+pub fn segment_face_of() -> @hol_light_kernel.Thm
+
+pub fn separating_hyperplane_polyhedra() -> @hol_light_kernel.Thm
+
+pub fn simplex() -> @hol_light_kernel.Thm
+
+pub fn simplex_0_not_in_affine_hull() -> @hol_light_kernel.Thm
+
+pub fn simplex_alt() -> @hol_light_kernel.Thm
+
+pub fn simplex_alt1() -> @hol_light_kernel.Thm
+
+pub fn simplex_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn simplex_dim_ge() -> @hol_light_kernel.Thm
+
+pub fn simplex_empty() -> @hol_light_kernel.Thm
+
+pub fn simplex_extreme_points() -> @hol_light_kernel.Thm
+
+pub fn simplex_extreme_points_nonempty() -> @hol_light_kernel.Thm
+
+pub fn simplex_face_of_simplex() -> @hol_light_kernel.Thm
+
+pub fn simplex_imp_closed() -> @hol_light_kernel.Thm
+
+pub fn simplex_imp_compact() -> @hol_light_kernel.Thm
+
+pub fn simplex_imp_convex() -> @hol_light_kernel.Thm
+
+pub fn simplex_imp_polyhedron() -> @hol_light_kernel.Thm
+
+pub fn simplex_imp_polytope() -> @hol_light_kernel.Thm
+
+pub fn simplex_insert() -> @hol_light_kernel.Thm
+
+pub fn simplex_insert_dimplus1() -> @hol_light_kernel.Thm
+
+pub fn simplex_linear_image_eq() -> @hol_light_kernel.Thm
+
+pub fn simplex_minus_1() -> @hol_light_kernel.Thm
+
+pub fn simplex_segment() -> @hol_light_kernel.Thm
+
+pub fn simplex_segment_cases() -> @hol_light_kernel.Thm
+
+pub fn simplex_sing() -> @hol_light_kernel.Thm
+
+pub fn simplex_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn simplex_v1() -> @hol_light_kernel.Thm
+
+pub fn simplex_vertices_unique() -> @hol_light_kernel.Thm
+
+pub fn simplex_zero() -> @hol_light_kernel.Thm
+
+pub fn simplicial_complex() -> @hol_light_kernel.Thm
+
+pub fn simplicial_complex_disjoint_relative_interiors() -> @hol_light_kernel.Thm
+
+pub fn simplicial_complex_imp_triangulation() -> @hol_light_kernel.Thm
+
+pub fn simplicial_complex_linear_image() -> @hol_light_kernel.Thm
+
+pub fn simplicial_complex_translation() -> @hol_light_kernel.Thm
+
+pub fn simplicial_subdivision_of_cell_complex() -> @hol_light_kernel.Thm
+
+pub fn simplicial_subdivision_of_cell_complex_lowdim() -> @hol_light_kernel.Thm
+
+pub fn subset_face_of_simplex() -> @hol_light_kernel.Thm
+
+pub fn subset_of_face_of() -> @hol_light_kernel.Thm
+
+pub fn subset_of_face_of_affine_hull() -> @hol_light_kernel.Thm
+
+pub fn triangular_subdivision_of_cell_complex() -> @hol_light_kernel.Thm
+
+pub fn triangulation() -> @hol_light_kernel.Thm
+
+pub fn triangulation_disjoint_relative_interiors() -> @hol_light_kernel.Thm
+
+pub fn triangulation_inter_simplex() -> @hol_light_kernel.Thm
+
+pub fn triangulation_linear_image() -> @hol_light_kernel.Thm
+
+pub fn triangulation_simplex_faces() -> @hol_light_kernel.Thm
+
+pub fn triangulation_simplex_facets() -> @hol_light_kernel.Thm
+
+pub fn triangulation_simplicial_complex() -> @hol_light_kernel.Thm
+
+pub fn triangulation_subfaces() -> @hol_light_kernel.Thm
+
+pub fn triangulation_subset() -> @hol_light_kernel.Thm
+
+pub fn triangulation_translation() -> @hol_light_kernel.Thm
+
+pub fn triangulation_union() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

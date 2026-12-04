@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/hol_light/arith",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/calc_num",
+  "moonbitlang/hol_light/define",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_library/words",
+  "moonbitlang/hol_light/nums",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/recursion",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/core/list",
+} for "test"

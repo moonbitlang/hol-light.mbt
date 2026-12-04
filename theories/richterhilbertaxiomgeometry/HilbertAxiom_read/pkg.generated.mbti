@@ -1,0 +1,425 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/richterhilbertaxiomgeometry/HilbertAxiom_read"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn aas() -> @hol_light_kernel.Thm
+
+pub fn alternateconversecrossbar() -> @hol_light_kernel.Thm
+
+pub fn alternateinteriorangles() -> @hol_light_kernel.Thm
+
+pub fn ama() -> @hol_light_kernel.Thm
+
+pub fn amb() -> @hol_light_kernel.Thm
+
+pub fn amc() -> @hol_light_kernel.Thm
+
+pub fn amd() -> @hol_light_kernel.Thm
+
+pub fn angle() -> @hol_light_kernel.Thm
+
+pub fn angle_def() -> @hol_light_kernel.Thm
+
+pub fn angleaddition() -> @hol_light_kernel.Thm
+
+pub fn anglebisector() -> @hol_light_kernel.Thm
+
+pub fn angleordering() -> @hol_light_kernel.Thm
+
+pub fn angleordering_def() -> @hol_light_kernel.Thm
+
+pub fn angleorderinguse() -> @hol_light_kernel.Thm
+
+pub fn angleordertransitivity() -> @hol_light_kernel.Thm
+
+pub fn anglesubtraction() -> @hol_light_kernel.Thm
+
+pub fn anglesymmetry() -> @hol_light_kernel.Thm
+
+pub fn angletrichotomy() -> @hol_light_kernel.Thm
+
+pub fn angletrichotomy1() -> @hol_light_kernel.Thm
+
+pub fn angletrichotomy2() -> @hol_light_kernel.Thm
+
+pub fn angletrichotomy3() -> @hol_light_kernel.Thm
+
+pub fn asa() -> @hol_light_kernel.Thm
+
+pub fn atmost2sides() -> @hol_light_kernel.Thm
+
+pub fn b1() -> @hol_light_kernel.Thm
+
+pub fn b1_p() -> @hol_light_kernel.Thm
+
+pub fn b2() -> @hol_light_kernel.Thm
+
+pub fn b2_p() -> @hol_light_kernel.Thm
+
+pub fn b3() -> @hol_light_kernel.Thm
+
+pub fn b3_p() -> @hol_light_kernel.Thm
+
+pub fn b4() -> @hol_light_kernel.Thm
+
+pub fn b4_p() -> @hol_light_kernel.Thm
+
+pub fn b4_p_p() -> @hol_light_kernel.Thm
+
+pub fn betweenlinear() -> @hol_light_kernel.Thm
+
+pub fn c1() -> @hol_light_kernel.Thm
+
+pub fn c1oppositeray() -> @hol_light_kernel.Thm
+
+pub fn c2reflexive() -> @hol_light_kernel.Thm
+
+pub fn c2symmetric() -> @hol_light_kernel.Thm
+
+pub fn c2transitive() -> @hol_light_kernel.Thm
+
+pub fn c3() -> @hol_light_kernel.Thm
+
+pub fn c4() -> @hol_light_kernel.Thm
+
+pub fn c4oppositeside() -> @hol_light_kernel.Thm
+
+pub fn c4uniqueness() -> @hol_light_kernel.Thm
+
+pub fn c4withc1() -> @hol_light_kernel.Thm
+
+pub fn c5reflexive() -> @hol_light_kernel.Thm
+
+pub fn c5symmetric() -> @hol_light_kernel.Thm
+
+pub fn c5transitive() -> @hol_light_kernel.Thm
+
+pub fn c6() -> @hol_light_kernel.Thm
+
+pub fn circleconvex2_thm() -> @hol_light_kernel.Thm
+
+pub fn collinear_def() -> @hol_light_kernel.Thm
+
+pub fn collinearlinear() -> @hol_light_kernel.Thm
+
+pub fn collinearsymmetry() -> @hol_light_kernel.Thm
+
+pub fn congrightimpliesright() -> @hol_light_kernel.Thm
+
+pub fn conversealternateinteriorangles() -> @hol_light_kernel.Thm
+
+pub fn conversecrossbar() -> @hol_light_kernel.Thm
+
+pub fn convex() -> @hol_light_kernel.Thm
+
+pub fn conveximpliesquad() -> @hol_light_kernel.Thm
+
+pub fn convexquad_def() -> @hol_light_kernel.Thm
+
+pub fn convexquadimpliesdiagonalsintersect() -> @hol_light_kernel.Thm
+
+pub fn crossbar_thm() -> @hol_light_kernel.Thm
+
+pub fn diagonalsintersectimpliesconvexquad() -> @hol_light_kernel.Thm
+
+pub fn disjointlinesimplysameside() -> @hol_light_kernel.Thm
+
+pub fn disjointonenotother() -> @hol_light_kernel.Thm
+
+pub fn doublenotsimimpliesdiagonalsintersect() -> @hol_light_kernel.Thm
+
+pub fn dropperpendiculartoline() -> @hol_light_kernel.Thm
+
+pub fn easyemptyintersectionstetralateral() -> @hol_light_kernel.Thm
+
+pub fn easyemptyintersectionstetralateralhelp() -> @hol_light_kernel.Thm
+
+pub fn endpointinray() -> @hol_light_kernel.Thm
+
+pub fn equivintersection() -> @hol_light_kernel.Thm
+
+pub fn equivintersectionhelp() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_11() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_13() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_14() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_16() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_17() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_18() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_19() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_20() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_21() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_24() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_24help() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_25() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_28() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_6() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_7() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_7help() -> @hol_light_kernel.Thm
+
+pub fn euclidpropositioni_7short() -> @hol_light_kernel.Thm
+
+pub fn existsnewpointonline() -> @hol_light_kernel.Thm
+
+pub fn existspointoffline() -> @hol_light_kernel.Thm
+
+pub fn exteriorangle() -> @hol_light_kernel.Thm
+
+pub fn fivechoicesquadrilateral() -> @hol_light_kernel.Thm
+
+pub fn fourchoicestetralateral() -> @hol_light_kernel.Thm
+
+pub fn fourchoicestetralateralhelp() -> @hol_light_kernel.Thm
+
+pub fn fourchoicestetralateralhelp_v1() -> @hol_light_kernel.Thm
+
+pub fn fourpointsorder() -> @hol_light_kernel.Thm
+
+pub fn halfplaneconvexnonempty() -> @hol_light_kernel.Thm
+
+pub fn hilbertaxiomredundantbymoore() -> @hol_light_kernel.Thm
+
+pub fn hilberttrianglesum() -> @hol_light_kernel.Thm
+
+pub fn i1() -> @hol_light_kernel.Thm
+
+pub fn i1uniqueness() -> @hol_light_kernel.Thm
+
+pub fn i2() -> @hol_light_kernel.Thm
+
+pub fn i3() -> @hol_light_kernel.Thm
+
+pub fn in_interiorangle() -> @hol_light_kernel.Thm
+
+pub fn in_interiorcircle() -> @hol_light_kernel.Thm
+
+pub fn in_interiortriangle() -> @hol_light_kernel.Thm
+
+pub fn in_interval() -> @hol_light_kernel.Thm
+
+pub fn in_planecomplement() -> @hol_light_kernel.Thm
+
+pub fn in_ray() -> @hol_light_kernel.Thm
+
+pub fn inter_tensor() -> @hol_light_kernel.Thm
+
+pub fn interiorangle_def() -> @hol_light_kernel.Thm
+
+pub fn interioranglesymmetry() -> @hol_light_kernel.Thm
+
+pub fn interiorcircle_def() -> @hol_light_kernel.Thm
+
+pub fn interiorcircleconvex() -> @hol_light_kernel.Thm
+
+pub fn interiorcircleconvexhelp() -> @hol_light_kernel.Thm
+
+pub fn interiorezhelp() -> @hol_light_kernel.Thm
+
+pub fn interioropposite() -> @hol_light_kernel.Thm
+
+pub fn interiorreflectioninterior() -> @hol_light_kernel.Thm
+
+pub fn interiorsdisjointsupplement() -> @hol_light_kernel.Thm
+
+pub fn interiortransitivity() -> @hol_light_kernel.Thm
+
+pub fn interiortriangle_def() -> @hol_light_kernel.Thm
+
+pub fn interiortrianglesymmetry() -> @hol_light_kernel.Thm
+
+pub fn interioruse() -> @hol_light_kernel.Thm
+
+pub fn interiorwelldefined() -> @hol_light_kernel.Thm
+
+pub fn interval2sides2aline() -> @hol_light_kernel.Thm
+
+pub fn interval2sides2alinehelp() -> @hol_light_kernel.Thm
+
+pub fn interval_def() -> @hol_light_kernel.Thm
+
+pub fn intervalray() -> @hol_light_kernel.Thm
+
+pub fn intervalrayez() -> @hol_light_kernel.Thm
+
+pub fn intervalsareconvex() -> @hol_light_kernel.Thm
+
+pub fn intervalsymmetry() -> @hol_light_kernel.Thm
+
+pub fn intervaltransitivity() -> @hol_light_kernel.Thm
+
+pub fn isoscelescongbaseangles() -> @hol_light_kernel.Thm
+
+pub fn isoscelesexists() -> @hol_light_kernel.Thm
+
+pub fn lineunionof2rays() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn midpointexists() -> @hol_light_kernel.Thm
+
+pub fn noncollinearimpliesdistinct() -> @hol_light_kernel.Thm
+
+pub fn noncollinearityextendstoline() -> @hol_light_kernel.Thm
+
+pub fn noncollinearraa() -> @hol_light_kernel.Thm
+
+pub fn notin() -> @hol_light_kernel.Thm
+
+pub fn oppositeanglescongimpliesparallelogram() -> @hol_light_kernel.Thm
+
+pub fn oppositeanglescongimpliesparallelogramhelp() -> @hol_light_kernel.Thm
+
+pub fn oppositeraysintersect1point() -> @hol_light_kernel.Thm
+
+pub fn oppositeraysintersect1pointhelp() -> @hol_light_kernel.Thm
+
+pub fn oppositerightangleslinear() -> @hol_light_kernel.Thm
+
+pub fn oppositesidescongimpliesparallelogram() -> @hol_light_kernel.Thm
+
+pub fn ordered_def() -> @hol_light_kernel.Thm
+
+pub fn orderedcongruentangles() -> @hol_light_kernel.Thm
+
+pub fn orderedcongruentsegments() -> @hol_light_kernel.Thm
+
+pub fn origininray() -> @hol_light_kernel.Thm
+
+pub fn p() -> @hol_light_kernel.Thm
+
+pub fn parallel() -> @hol_light_kernel.Thm
+
+pub fn parallelogram_def() -> @hol_light_kernel.Thm
+
+pub fn parallelsymmetry() -> @hol_light_kernel.Thm
+
+pub fn planecomplement_def() -> @hol_light_kernel.Thm
+
+pub fn planeseparation() -> @hol_light_kernel.Thm
+
+pub fn quadrilateral_def() -> @hol_light_kernel.Thm
+
+pub fn quadrilateralsymmetry() -> @hol_light_kernel.Thm
+
+pub fn ray() -> @hol_light_kernel.Thm
+
+pub fn ray_def() -> @hol_light_kernel.Thm
+
+pub fn rayline() -> @hol_light_kernel.Thm
+
+pub fn raysameside() -> @hol_light_kernel.Thm
+
+pub fn raywelldefined() -> @hol_light_kernel.Thm
+
+pub fn raywelldefinedhalfway() -> @hol_light_kernel.Thm
+
+pub fn reverse4order() -> @hol_light_kernel.Thm
+
+pub fn rightangle_def() -> @hol_light_kernel.Thm
+
+pub fn rightanglescongruent() -> @hol_light_kernel.Thm
+
+pub fn rightanglescongruenthelp() -> @hol_light_kernel.Thm
+
+pub fn rightimpliesangle() -> @hol_light_kernel.Thm
+
+pub fn rightimpliessupplright() -> @hol_light_kernel.Thm
+
+pub fn sameside_def() -> @hol_light_kernel.Thm
+
+pub fn samesidereflexive() -> @hol_light_kernel.Thm
+
+pub fn samesidesymmetric() -> @hol_light_kernel.Thm
+
+pub fn samesidetransitive() -> @hol_light_kernel.Thm
+
+pub fn sas() -> @hol_light_kernel.Thm
+
+pub fn segment() -> @hol_light_kernel.Thm
+
+pub fn segment_def() -> @hol_light_kernel.Thm
+
+pub fn segmentordering_def() -> @hol_light_kernel.Thm
+
+pub fn segmentorderinguse() -> @hol_light_kernel.Thm
+
+pub fn segmentordertransitivity() -> @hol_light_kernel.Thm
+
+pub fn segmentsamesideoppositeline() -> @hol_light_kernel.Thm
+
+pub fn segmentsubtraction() -> @hol_light_kernel.Thm
+
+pub fn segmentsymmetry() -> @hol_light_kernel.Thm
+
+pub fn segmenttrichotomy() -> @hol_light_kernel.Thm
+
+pub fn segmenttrichotomy1() -> @hol_light_kernel.Thm
+
+pub fn segmenttrichotomy2() -> @hol_light_kernel.Thm
+
+pub fn segmenttrichotomy3() -> @hol_light_kernel.Thm
+
+pub fn sss() -> @hol_light_kernel.Thm
+
+pub fn supplementaryangles_def() -> @hol_light_kernel.Thm
+
+pub fn supplementexists() -> @hol_light_kernel.Thm
+
+pub fn supplementimpliesangle() -> @hol_light_kernel.Thm
+
+pub fn supplementsconganglescong() -> @hol_light_kernel.Thm
+
+pub fn supplementsymmetry() -> @hol_light_kernel.Thm
+
+pub fn supplementunique() -> @hol_light_kernel.Thm
+
+pub fn tetralateral_def() -> @hol_light_kernel.Thm
+
+pub fn tetralateralsymmetry() -> @hol_light_kernel.Thm
+
+pub fn transitivitybetweenness() -> @hol_light_kernel.Thm
+
+pub fn transitivitybetweennesshelp() -> @hol_light_kernel.Thm
+
+pub fn transitivitybetweennessvariant() -> @hol_light_kernel.Thm
+
+pub fn trianglecong_def() -> @hol_light_kernel.Thm
+
+pub fn trianglecongsymmetry() -> @hol_light_kernel.Thm
+
+pub fn trianglesum() -> @hol_light_kernel.Thm
+
+pub fn twosidestriangle1intersection() -> @hol_light_kernel.Thm
+
+pub fn twosidestriangle2aline() -> @hol_light_kernel.Thm
+
+pub fn verticalanglescong() -> @hol_light_kernel.Thm
+
+pub fn wholerayinterior() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

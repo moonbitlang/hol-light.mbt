@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/core/string",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/core/list",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/cmp",
+}
+
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/core/test",
+} for "test"
+
+import {
+  "moonbitlang/core/debug",
+} for "wbtest"

@@ -1,282 +1,282 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/poly"
+package "moonbitlang/hol_light_library/poly"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn degree() -> @kernel.Thm
+pub fn degree() -> @hol_light_kernel.Thm
 
-pub fn degree_zero() -> @kernel.Thm
+pub fn degree_zero() -> @hol_light_kernel.Thm
 
-pub fn divides() -> @kernel.Thm
+pub fn divides() -> @hol_light_kernel.Thm
 
-pub fn finite_lemma() -> @kernel.Thm
+pub fn finite_lemma() -> @hol_light_kernel.Thm
 
-pub fn hd_poly_add() -> @kernel.Thm
+pub fn hd_poly_add() -> @hol_light_kernel.Thm
 
-pub fn hd_poly_cmul() -> @kernel.Thm
+pub fn hd_poly_cmul() -> @hol_light_kernel.Thm
 
-pub fn hd_poly_exp() -> @kernel.Thm
+pub fn hd_poly_exp() -> @hol_light_kernel.Thm
 
-pub fn hd_poly_exp_x_suc() -> @kernel.Thm
+pub fn hd_poly_exp_x_suc() -> @hol_light_kernel.Thm
 
-pub fn hd_poly_mul() -> @kernel.Thm
+pub fn hd_poly_mul() -> @hol_light_kernel.Thm
 
-pub fn hd_poly_mul_x() -> @kernel.Thm
+pub fn hd_poly_mul_x() -> @hol_light_kernel.Thm
 
-pub fn iterate_radd_polyadd() -> @kernel.Thm
+pub fn iterate_radd_polyadd() -> @hol_light_kernel.Thm
 
-pub fn length_poly_diff() -> @kernel.Thm
+pub fn length_poly_diff() -> @hol_light_kernel.Thm
 
-pub fn length_poly_diff_aux() -> @kernel.Thm
+pub fn length_poly_diff_aux() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn monoidal_poly_add() -> @kernel.Thm
+pub fn monoidal_poly_add() -> @hol_light_kernel.Thm
 
-pub fn normalize() -> @kernel.Thm
+pub fn normalize() -> @hol_light_kernel.Thm
 
-pub fn not_poly_cmul_nil() -> @kernel.Thm
+pub fn not_poly_cmul_nil() -> @hol_light_kernel.Thm
 
-pub fn not_poly_exp_nil() -> @kernel.Thm
+pub fn not_poly_exp_nil() -> @hol_light_kernel.Thm
 
-pub fn not_poly_exp_x_nil() -> @kernel.Thm
+pub fn not_poly_exp_x_nil() -> @hol_light_kernel.Thm
 
-pub fn not_poly_mul_nil() -> @kernel.Thm
+pub fn not_poly_mul_nil() -> @hol_light_kernel.Thm
 
-pub fn order() -> @kernel.Thm
+pub fn order() -> @hol_light_kernel.Thm
 
-pub fn order_decomp() -> @kernel.Thm
+pub fn order_decomp() -> @hol_light_kernel.Thm
 
-pub fn order_diff() -> @kernel.Thm
+pub fn order_diff() -> @hol_light_kernel.Thm
 
-pub fn order_divides() -> @kernel.Thm
+pub fn order_divides() -> @hol_light_kernel.Thm
 
-pub fn order_mul() -> @kernel.Thm
+pub fn order_mul() -> @hol_light_kernel.Thm
 
-pub fn order_poly() -> @kernel.Thm
+pub fn order_poly() -> @hol_light_kernel.Thm
 
-pub fn order_root() -> @kernel.Thm
+pub fn order_root() -> @hol_light_kernel.Thm
 
-pub fn order_thm() -> @kernel.Thm
+pub fn order_thm() -> @hol_light_kernel.Thm
 
-pub fn order_unique() -> @kernel.Thm
+pub fn order_unique() -> @hol_light_kernel.Thm
 
-pub fn order_v1() -> @kernel.Thm
+pub fn order_v1() -> @hol_light_kernel.Thm
 
-pub fn poly() -> @kernel.Thm
+pub fn poly() -> @hol_light_kernel.Thm
 
-pub fn poly_add() -> @kernel.Thm
+pub fn poly_add() -> @hol_light_kernel.Thm
 
-pub fn poly_add_assoc() -> @kernel.Thm
+pub fn poly_add_assoc() -> @hol_light_kernel.Thm
 
-pub fn poly_add_clauses() -> @kernel.Thm
+pub fn poly_add_clauses() -> @hol_light_kernel.Thm
 
-pub fn poly_add_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn poly_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_add_ident() -> @kernel.Thm
+pub fn poly_add_ident() -> @hol_light_kernel.Thm
 
-pub fn poly_add_length() -> @kernel.Thm
+pub fn poly_add_length() -> @hol_light_kernel.Thm
 
-pub fn poly_add_neutral() -> @kernel.Thm
+pub fn poly_add_neutral() -> @hol_light_kernel.Thm
 
-pub fn poly_add_rzero() -> @kernel.Thm
+pub fn poly_add_rzero() -> @hol_light_kernel.Thm
 
-pub fn poly_add_sym() -> @kernel.Thm
+pub fn poly_add_sym() -> @hol_light_kernel.Thm
 
-pub fn poly_add_v1() -> @kernel.Thm
+pub fn poly_add_v1() -> @hol_light_kernel.Thm
 
-pub fn poly_cmul() -> @kernel.Thm
+pub fn poly_cmul() -> @hol_light_kernel.Thm
 
-pub fn poly_cmul_clauses() -> @kernel.Thm
+pub fn poly_cmul_clauses() -> @hol_light_kernel.Thm
 
-pub fn poly_cmul_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn poly_cmul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_cmul_length() -> @kernel.Thm
+pub fn poly_cmul_length() -> @hol_light_kernel.Thm
 
-pub fn poly_cmul_lid() -> @kernel.Thm
+pub fn poly_cmul_lid() -> @hol_light_kernel.Thm
 
-pub fn poly_cmul_poly_diff() -> @kernel.Thm
+pub fn poly_cmul_poly_diff() -> @hol_light_kernel.Thm
 
-pub fn poly_cmul_v1() -> @kernel.Thm
+pub fn poly_cmul_v1() -> @hol_light_kernel.Thm
 
-pub fn poly_const() -> @kernel.Thm
+pub fn poly_const() -> @hol_light_kernel.Thm
 
-pub fn poly_cont() -> @kernel.Thm
+pub fn poly_cont() -> @hol_light_kernel.Thm
 
-pub fn poly_diff() -> @kernel.Thm
+pub fn poly_diff() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_add() -> @kernel.Thm
+pub fn poly_diff_add() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux() -> @kernel.Thm
+pub fn poly_diff_aux() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_add() -> @kernel.Thm
+pub fn poly_diff_aux_add() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_add_lemma() -> @kernel.Thm
+pub fn poly_diff_aux_add_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_cmul() -> @kernel.Thm
+pub fn poly_diff_aux_cmul() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_iszero() -> @kernel.Thm
+pub fn poly_diff_aux_iszero() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_mul_lemma() -> @kernel.Thm
+pub fn poly_diff_aux_mul_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_neg() -> @kernel.Thm
+pub fn poly_diff_aux_neg() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_aux_poly_cmul() -> @kernel.Thm
+pub fn poly_diff_aux_poly_cmul() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_clauses() -> @kernel.Thm
+pub fn poly_diff_clauses() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_cmul() -> @kernel.Thm
+pub fn poly_diff_cmul() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn poly_diff_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_diff_exp() -> @kernel.Thm
+pub fn poly_diff_exp() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_exp_prime() -> @kernel.Thm
+pub fn poly_diff_exp_prime() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_iszero() -> @kernel.Thm
+pub fn poly_diff_iszero() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_lemma() -> @kernel.Thm
+pub fn poly_diff_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_mul() -> @kernel.Thm
+pub fn poly_diff_mul() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_mul_lemma() -> @kernel.Thm
+pub fn poly_diff_mul_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_neg() -> @kernel.Thm
+pub fn poly_diff_neg() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_v1() -> @kernel.Thm
+pub fn poly_diff_v1() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_welldef() -> @kernel.Thm
+pub fn poly_diff_welldef() -> @hol_light_kernel.Thm
 
-pub fn poly_diff_zero() -> @kernel.Thm
+pub fn poly_diff_zero() -> @hol_light_kernel.Thm
 
-pub fn poly_differentiable() -> @kernel.Thm
+pub fn poly_differentiable() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_add() -> @kernel.Thm
+pub fn poly_divides_add() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_exp() -> @kernel.Thm
+pub fn poly_divides_exp() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_refl() -> @kernel.Thm
+pub fn poly_divides_refl() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_sub() -> @kernel.Thm
+pub fn poly_divides_sub() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_sub2() -> @kernel.Thm
+pub fn poly_divides_sub2() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_trans() -> @kernel.Thm
+pub fn poly_divides_trans() -> @hol_light_kernel.Thm
 
-pub fn poly_divides_zero() -> @kernel.Thm
+pub fn poly_divides_zero() -> @hol_light_kernel.Thm
 
-pub fn poly_entire() -> @kernel.Thm
+pub fn poly_entire() -> @hol_light_kernel.Thm
 
-pub fn poly_entire_lemma() -> @kernel.Thm
+pub fn poly_entire_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_exp() -> @kernel.Thm
+pub fn poly_exp() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_add() -> @kernel.Thm
+pub fn poly_exp_add() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_divides() -> @kernel.Thm
+pub fn poly_exp_divides() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_eq_0() -> @kernel.Thm
+pub fn poly_exp_eq_0() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_prime_eq_0() -> @kernel.Thm
+pub fn poly_exp_prime_eq_0() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_v1() -> @kernel.Thm
+pub fn poly_exp_v1() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_x_length() -> @kernel.Thm
+pub fn poly_exp_x_length() -> @hol_light_kernel.Thm
 
-pub fn poly_exp_x_rec() -> @kernel.Thm
+pub fn poly_exp_x_rec() -> @hol_light_kernel.Thm
 
-pub fn poly_ivt_neg() -> @kernel.Thm
+pub fn poly_ivt_neg() -> @hol_light_kernel.Thm
 
-pub fn poly_ivt_pos() -> @kernel.Thm
+pub fn poly_ivt_pos() -> @hol_light_kernel.Thm
 
-pub fn poly_length_mul() -> @kernel.Thm
+pub fn poly_length_mul() -> @hol_light_kernel.Thm
 
-pub fn poly_linear_divides() -> @kernel.Thm
+pub fn poly_linear_divides() -> @hol_light_kernel.Thm
 
-pub fn poly_linear_rem() -> @kernel.Thm
+pub fn poly_linear_rem() -> @hol_light_kernel.Thm
 
-pub fn poly_mono() -> @kernel.Thm
+pub fn poly_mono() -> @hol_light_kernel.Thm
 
-pub fn poly_mul() -> @kernel.Thm
+pub fn poly_mul() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_assoc() -> @kernel.Thm
+pub fn poly_mul_assoc() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_clauses() -> @kernel.Thm
+pub fn poly_mul_clauses() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn poly_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_mul_lcancel() -> @kernel.Thm
+pub fn poly_mul_lcancel() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_length() -> @kernel.Thm
+pub fn poly_mul_length() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_length2() -> @kernel.Thm
+pub fn poly_mul_length2() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_lid() -> @kernel.Thm
+pub fn poly_mul_lid() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_rid() -> @kernel.Thm
+pub fn poly_mul_rid() -> @hol_light_kernel.Thm
 
-pub fn poly_mul_v1() -> @kernel.Thm
+pub fn poly_mul_v1() -> @hol_light_kernel.Thm
 
-pub fn poly_mvt() -> @kernel.Thm
+pub fn poly_mvt() -> @hol_light_kernel.Thm
 
-pub fn poly_mvt_add() -> @kernel.Thm
+pub fn poly_mvt_add() -> @hol_light_kernel.Thm
 
-pub fn poly_neg() -> @kernel.Thm
+pub fn poly_neg() -> @hol_light_kernel.Thm
 
-pub fn poly_neg_clauses() -> @kernel.Thm
+pub fn poly_neg_clauses() -> @hol_light_kernel.Thm
 
-pub fn poly_neg_v1() -> @kernel.Thm
+pub fn poly_neg_v1() -> @hol_light_kernel.Thm
 
-pub fn poly_normalize() -> @kernel.Thm
+pub fn poly_normalize() -> @hol_light_kernel.Thm
 
-pub fn poly_normalize_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn poly_normalize_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn poly_order() -> @kernel.Thm
+pub fn poly_order() -> @hol_light_kernel.Thm
 
-pub fn poly_order_exists() -> @kernel.Thm
+pub fn poly_order_exists() -> @hol_light_kernel.Thm
 
-pub fn poly_prime_eq_0() -> @kernel.Thm
+pub fn poly_prime_eq_0() -> @hol_light_kernel.Thm
 
-pub fn poly_primes() -> @kernel.Thm
+pub fn poly_primes() -> @hol_light_kernel.Thm
 
-pub fn poly_roots_finite() -> @kernel.Thm
+pub fn poly_roots_finite() -> @hol_light_kernel.Thm
 
-pub fn poly_roots_finite_lemma() -> @kernel.Thm
+pub fn poly_roots_finite_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_roots_finite_set() -> @kernel.Thm
+pub fn poly_roots_finite_set() -> @hol_light_kernel.Thm
 
-pub fn poly_roots_index_lemma() -> @kernel.Thm
+pub fn poly_roots_index_lemma() -> @hol_light_kernel.Thm
 
-pub fn poly_roots_index_length() -> @kernel.Thm
+pub fn poly_roots_index_length() -> @hol_light_kernel.Thm
 
-pub fn poly_squarefree_decomp() -> @kernel.Thm
+pub fn poly_squarefree_decomp() -> @hol_light_kernel.Thm
 
-pub fn poly_squarefree_decomp_order() -> @kernel.Thm
+pub fn poly_squarefree_decomp_order() -> @hol_light_kernel.Thm
 
-pub fn poly_sum_equiv() -> @kernel.Thm
+pub fn poly_sum_equiv() -> @hol_light_kernel.Thm
 
-pub fn poly_x() -> @kernel.Thm
+pub fn poly_x() -> @hol_light_kernel.Thm
 
-pub fn poly_zero() -> @kernel.Thm
+pub fn poly_zero() -> @hol_light_kernel.Thm
 
-pub fn poly_zero_lemma() -> @kernel.Thm
+pub fn poly_zero_lemma() -> @hol_light_kernel.Thm
 
-pub fn polydiff_add() -> @kernel.Thm
+pub fn polydiff_add() -> @hol_light_kernel.Thm
 
-pub fn rsquarefree() -> @kernel.Thm
+pub fn rsquarefree() -> @hol_light_kernel.Thm
 
-pub fn rsquarefree_decomp() -> @kernel.Thm
+pub fn rsquarefree_decomp() -> @hol_light_kernel.Thm
 
-pub fn rsquarefree_roots() -> @kernel.Thm
+pub fn rsquarefree_roots() -> @hol_light_kernel.Thm
 
-pub fn tl_poly_cmul() -> @kernel.Thm
+pub fn tl_poly_cmul() -> @hol_light_kernel.Thm
 
-pub fn tl_poly_exp_x_suc() -> @kernel.Thm
+pub fn tl_poly_exp_x_suc() -> @hol_light_kernel.Thm
 
-pub fn tl_poly_mul_x() -> @kernel.Thm
+pub fn tl_poly_mul_x() -> @hol_light_kernel.Thm
 
 // Errors
 

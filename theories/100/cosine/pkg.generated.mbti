@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/cosine"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn angle() -> @hol_light_kernel.Thm
+
+pub fn angle_eq_pi() -> @hol_light_kernel.Thm
+
+pub fn angle_range() -> @hol_light_kernel.Thm
+
+pub fn angle_refl() -> @hol_light_kernel.Thm
+
+pub fn angle_refl_mid() -> @hol_light_kernel.Thm
+
+pub fn angle_sym() -> @hol_light_kernel.Thm
+
+pub fn angle_v1() -> @hol_light_kernel.Thm
+
+pub fn cos_minus1_lemma() -> @hol_light_kernel.Thm
+
+pub fn law_of_cosines() -> @hol_light_kernel.Thm
+
+pub fn law_of_sines() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn orthogonal_vangle() -> @hol_light_kernel.Thm
+
+pub fn sin_angle_pos() -> @hol_light_kernel.Thm
+
+pub fn triangle_angle_sum() -> @hol_light_kernel.Thm
+
+pub fn triangle_angle_sum_lemma() -> @hol_light_kernel.Thm
+
+pub fn vangle() -> @hol_light_kernel.Thm
+
+pub fn vangle_eq_pi() -> @hol_light_kernel.Thm
+
+pub fn vangle_range() -> @hol_light_kernel.Thm
+
+pub fn vangle_v1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

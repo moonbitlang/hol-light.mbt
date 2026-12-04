@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/tarski"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn tarski_axiom_10_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_11_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_1_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_2_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_3_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_4_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_5_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_6_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_7_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_8_euclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_9_euclidean() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

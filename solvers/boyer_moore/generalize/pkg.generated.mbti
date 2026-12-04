@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/generalize"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn all_equations(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn all_variables(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn applicable_gen_lemmas(@list.List[@hol_light_kernel.Term]) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn apply_gen_lemma(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn checkgen() -> @ref.Ref[Bool]
+
+pub fn checksuitableeq() -> @ref.Ref[Bool]
+
+pub fn contains_any(@hol_light_kernel.Term, @list.List[String]) -> Bool raise
+
+pub fn distinct_var(@list.List[@hol_light_kernel.Term], @hol_light_kernel.HolType) -> @hol_light_kernel.Term raise
+
+pub fn distinct_vars(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.HolType]) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn eliminateselectors(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn generalizable_subterms(@list.List[String], @hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn generalize_apart(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]) raise
+
+pub fn generalize_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn generalize_heuristic_aderhold(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn generalize_heuristic_ext(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn generalizecommonsubterms(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]) raise
+
+pub fn generalized_apart_successfully(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn generateproposals(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @list.List[@list.List[@hol_light_kernel.Term]] raise
+
+pub fn get_proposal_term_occs(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> Int64 raise
+
+pub fn get_rec_pos_of_fun(@hol_light_kernel.Term) -> Int64 raise
+
+pub fn infer_constructor(@hol_light_kernel.Term, @hol_light_kernel.Term) -> String raise
+
+pub fn is_constructor_eq(String, @hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn is_constructor_neq(String, @hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn is_eq_suitable(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn is_generalizable(@list.List[String], @hol_light_kernel.Term) -> Bool raise
+
+pub fn is_generalizable_subterm(@list.List[String], @hol_light_kernel.Term) -> Bool raise
+
+pub fn is_in_rec_pos(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn is_rec_type(@hol_light_kernel.Term) -> Bool raise
+
+pub fn[TA : Compare, TB] is_suitable_proposal(@list.List[TA], TB, @list.List[TA]) -> Bool
+
+pub fn is_var_in_rec_pos(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn minimal_common_subterms(@list.List[@hol_light_kernel.Term]) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn newisgen() -> @ref.Ref[Bool]
+
+pub fn organizeproposals(@list.List[@list.List[@hol_light_kernel.Term]], @hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn proposal_induction_test(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> Bool raise
+
+pub fn separate(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, Bool, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn terms_to_be_generalized(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn to_be_generalized(@hol_light_kernel.Term, @list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> Bool raise
+
+pub fn useful_apart_generalization(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

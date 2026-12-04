@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/lexer"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn is_reserved_word(String) -> Bool
+
+pub fn lex(String) -> Array[Lexcode] raise
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Lexcode {
+  Ident(String)
+  Resword(String)
+}
+
+// Type aliases
+
+// Traits

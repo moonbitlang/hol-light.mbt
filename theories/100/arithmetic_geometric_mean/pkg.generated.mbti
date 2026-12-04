@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/arithmetic_geometric_mean"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn agm() -> @hol_light_kernel.Thm
+
+pub fn agm_root() -> @hol_light_kernel.Thm
+
+pub fn lemma_1() -> @hol_light_kernel.Thm
+
+pub fn lemma_2() -> @hol_light_kernel.Thm
+
+pub fn lemma_3() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

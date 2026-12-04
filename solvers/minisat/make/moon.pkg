@@ -1,0 +1,16 @@
+import {
+  "moonbitlang/hol_light_solvers/minisat/minisat_prove",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_solvers/minisat/sat_common_tools",
+  "moonbitlang/hol_light_solvers/minisat/dimacs_tools",
+  "moonbitlang/hol_light_solvers/minisat/sat_solvers",
+  "moonbitlang/hol_light_solvers/minisat/sat_script",
+  "moonbitlang/hol_light_solvers/minisat/sat_tools",
+  "moonbitlang/hol_light_solvers/minisat/minisat_parse",
+  "moonbitlang/hol_light_solvers/minisat/minisat_resolve",
+  "moonbitlang/hol_light/testkit",
+} for "test"

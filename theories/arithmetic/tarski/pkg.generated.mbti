@@ -1,0 +1,95 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/arithmetic/tarski"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn arith_diagonalize() -> @hol_light_kernel.Thm
+
+pub fn arith_gnumeral() -> @hol_light_kernel.Thm
+
+pub fn arith_gnumeral1() -> @hol_light_kernel.Thm
+
+pub fn arith_gnumeral1_p() -> @hol_light_kernel.Thm
+
+pub fn arith_gnumeral1_p_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_gnumeral1_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_gnumeral_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_qdiag() -> @hol_light_kernel.Thm
+
+pub fn arith_qdiag_v1() -> @hol_light_kernel.Thm
+
+pub fn carnap() -> @hol_light_kernel.Thm
+
+pub fn definable() -> @hol_light_kernel.Thm
+
+pub fn definable_by() -> @hol_light_kernel.Thm
+
+pub fn denumber() -> @hol_light_kernel.Thm
+
+pub fn diagonalize() -> @hol_light_kernel.Thm
+
+pub fn fixpoint() -> @hol_light_kernel.Thm
+
+pub fn fv_diagonalize() -> @hol_light_kernel.Thm
+
+pub fn fv_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn fv_gnumeral() -> @hol_light_kernel.Thm
+
+pub fn fv_gnumeral1() -> @hol_light_kernel.Thm
+
+pub fn fv_gnumeral1_p() -> @hol_light_kernel.Thm
+
+pub fn fv_qdiag() -> @hol_light_kernel.Thm
+
+pub fn gform() -> @hol_light_kernel.Thm
+
+pub fn gform_cases() -> @hol_light_kernel.Thm
+
+pub fn gform_inj() -> @hol_light_kernel.Thm
+
+pub fn gnumeral() -> @hol_light_kernel.Thm
+
+pub fn gterm() -> @hol_light_kernel.Thm
+
+pub fn gterm_cases() -> @hol_light_kernel.Thm
+
+pub fn gterm_inj() -> @hol_light_kernel.Thm
+
+pub fn holds_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn holds_iff_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn holds_qdiag() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn number() -> @hol_light_kernel.Thm
+
+pub fn number_denumber() -> @hol_light_kernel.Thm
+
+pub fn number_inj() -> @hol_light_kernel.Thm
+
+pub fn number_surj() -> @hol_light_kernel.Thm
+
+pub fn qdiag() -> @hol_light_kernel.Thm
+
+pub fn qdiag_fv() -> @hol_light_kernel.Thm
+
+pub fn tarski_theorem() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,216 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ntrie/ntrie"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bit0_tm() -> @hol_light_kernel.Term
+
+pub fn bit1_tm() -> @hol_light_kernel.Term
+
+pub fn comb_numeral(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn conj_tm() -> @hol_light_kernel.Term
+
+pub fn delete_tm() -> @hol_light_kernel.Term
+
+pub fn dest_ntrie(@hol_light_kernel.Term) -> @list.List[@num.Num] raise
+
+pub fn dest_small_ntrie(@hol_light_kernel.Term) -> @list.List[Int64] raise
+
+pub fn diff_tm() -> @hol_light_kernel.Term
+
+pub fn disjoint_tm() -> @hol_light_kernel.Term
+
+pub fn empty_tm() -> @hol_light_kernel.Term
+
+pub fn eq_tm() -> @hol_light_kernel.Term
+
+pub fn iff_tm() -> @hol_light_kernel.Term
+
+pub fn image_eq_ntrie_image() -> @hol_light_kernel.Thm
+
+pub fn in_tm() -> @hol_light_kernel.Term
+
+pub fn insert_tm() -> @hol_light_kernel.Term
+
+pub fn inter_tm() -> @hol_light_kernel.Term
+
+pub fn load() -> Unit
+
+pub fn mk_bit0(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_bit1(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_nnode(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise
+
+pub fn mk_nnode_rule((@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @hol_light_kernel.Thm raise
+
+pub fn mk_ntrie(@list.List[@num.Num]) -> @hol_light_kernel.Term raise
+
+pub fn mk_numset(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
+
+pub fn mk_small_ntrie(ArrayView[Int64]) -> @hol_light_kernel.Term raise
+
+pub fn neg_tm() -> @hol_light_kernel.Term
+
+pub fn nempty() -> @hol_light_kernel.Thm
+
+pub fn nempty_tm() -> @hol_light_kernel.Term
+
+pub fn nnode() -> @hol_light_kernel.Thm
+
+pub fn nnode_tm() -> @hol_light_kernel.Term
+
+pub fn ntrie() -> @hol_light_kernel.Thm
+
+pub fn ntrie_choose_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_decode_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_decode_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_delete() -> @hol_light_kernel.Thm
+
+pub fn ntrie_delete_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_delete_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_delete_zero(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_diff() -> @hol_light_kernel.Thm
+
+pub fn ntrie_diff_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_diff_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_disjoint() -> @hol_light_kernel.Thm
+
+pub fn ntrie_disjoint_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_disjoint_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_encode_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_encode_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_eq() -> @hol_light_kernel.Thm
+
+pub fn ntrie_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_eq_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_image() -> @hol_light_kernel.Thm
+
+pub fn ntrie_image_def() -> @hol_light_kernel.Thm
+
+pub fn ntrie_in() -> @hol_light_kernel.Thm
+
+pub fn ntrie_in_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_in_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_insert() -> @hol_light_kernel.Thm
+
+pub fn ntrie_insert_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_insert_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_insert_rule((@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_inter() -> @hol_light_kernel.Thm
+
+pub fn ntrie_inter_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_inter_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_nnode_delete_zero((@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_red_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_reduce_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_reduce_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn ntrie_rel_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_relations() -> @hol_light_kernel.Thm
+
+pub fn ntrie_sing() -> @hol_light_kernel.Thm
+
+pub fn ntrie_sing_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_sing_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_sing_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_subset() -> @hol_light_kernel.Thm
+
+pub fn ntrie_subset_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_subset_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_tm() -> @hol_light_kernel.Term
+
+pub fn ntrie_ty() -> @hol_light_kernel.HolType
+
+pub fn ntrie_union() -> @hol_light_kernel.Thm
+
+pub fn ntrie_union_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_union_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ntrie_zero_in_rule(@hol_light_kernel.Term) -> (Bool, @hol_light_kernel.Thm) raise
+
+pub fn num_nz_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn numeral_tm() -> @hol_light_kernel.Term
+
+pub fn nvar() -> @hol_light_kernel.Term
+
+pub fn nzero() -> @hol_light_kernel.Thm
+
+pub fn nzero_tm() -> @hol_light_kernel.Term
+
+pub fn pp_print_ntrie(@pp.Formatter) -> ((@hol_light_kernel.Term) -> Unit raise) raise
+
+pub fn print_ntrie(@hol_light_kernel.Term) -> Unit raise
+
+pub fn psubset_tm() -> @hol_light_kernel.Term
+
+pub fn standardize(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn string_of_ntrie(@hol_light_kernel.Term) -> String raise
+
+pub fn subset_tm() -> @hol_light_kernel.Term
+
+pub fn svar() -> @hol_light_kernel.Term
+
+pub fn svar1() -> @hol_light_kernel.Term
+
+pub fn svar2() -> @hol_light_kernel.Term
+
+pub fn tvar() -> @hol_light_kernel.Term
+
+pub fn tvar1() -> @hol_light_kernel.Term
+
+pub fn tvar2() -> @hol_light_kernel.Term
+
+pub fn union_tm() -> @hol_light_kernel.Term
+
+pub fn wellformed(@hol_light_kernel.Term) -> Bool raise
+
+pub fn zero_tm() -> @hol_light_kernel.Term
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

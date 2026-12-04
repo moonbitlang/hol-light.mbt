@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/trig/cos_bounds_eval"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+  "moonbitlang/hol_light_theories/formal_ineqs/trig/poly_eval",
+}
+
+// Values
+pub fn bound_high_transformation() -> @hol_light_kernel.Thm
+
+pub fn bound_low_transformation() -> @hol_light_kernel.Thm
+
+pub fn case_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn cos_high_trivial() -> @hol_light_kernel.Thm
+
+pub fn cos_low_trivial() -> @hol_light_kernel.Thm
+
+pub fn float_cos_high_raw(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn float_cos_low_raw(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mk_cos_bound_tables(@hol_light_kernel.Thm) -> ((Int64) -> ((Int64) -> (@hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff])]) raise) raise) raise
+
+pub fn mk_cos_lower(Int64) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff])) raise
+
+pub fn mk_cos_upper(Int64) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff])) raise
+
+pub fn n_of_p_cos(Double, Int64, (Int64) -> Bool raise) -> Int64 raise
+
+pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn x_pow_over_fact(Double, Int64) -> Double raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

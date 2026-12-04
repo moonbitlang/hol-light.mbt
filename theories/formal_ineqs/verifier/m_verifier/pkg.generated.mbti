@@ -1,0 +1,202 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/verifier/m_verifier"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier/certificate",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier/m_verifier_build",
+}
+
+// Values
+pub fn bounded_interval_arith_imp_hi_p() -> @hol_light_kernel.Thm
+
+pub fn bounded_interval_arith_imp_lo_p() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_acc_elim() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_acc_intro() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_acc_rev() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_move1() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_move2() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_nil1() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_nil2() -> @hol_light_kernel.Thm
+
+pub fn cell_list_pass_same_hd() -> @hol_light_kernel.Thm
+
+pub fn convex_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn decr_gen_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn decr_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn dest_m_cell_list_pass(@hol_light_kernel.Term) -> (@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) raise
+
+pub fn dest_m_cell_pass(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn diff2_domain_imp_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn eval_interval_arith_hi(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eval_interval_arith_lo(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eval_subset_refl(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn eval_subset_trans(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn gen_convex_max_lemma(Int64, Int64) -> @hol_light_kernel.Thm raise
+
+pub fn gen_decreasing_lemma(Int64, Int64) -> @hol_light_kernel.Thm raise
+
+pub fn gen_glue_lemma(Int64, Int64) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn gen_increasing_lemma(Int64, Int64) -> @hol_light_kernel.Thm raise
+
+pub fn gen_mono_lemma0(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn gen_restrict_lemma(Int64, Int64, Bool) -> @hol_light_kernel.Thm raise
+
+pub fn gen_subset_interval_lemma(Int64) -> @hol_light_kernel.Thm raise
+
+pub fn glue_lemma() -> @hol_light_kernel.Thm
+
+pub fn glue_thms_array() -> FixedArray[FixedArray[(@hol_light_kernel.Thm, @hol_light_kernel.Thm)]]
+
+pub fn incr_gen_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn incr_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn itlist_disj_append() -> @hol_light_kernel.Thm
+
+pub fn itlist_disj_exists() -> @hol_light_kernel.Thm
+
+pub fn left_restrict_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn m_cell_convex_pass_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_decreasing_pass_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_increasing_pass_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_decreasing_pass_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_increasing_pass_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass1_interval_lemma_p() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass1_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass1_lemma_p() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass_alt() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass_append() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass_glue_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_list_pass_subdomain(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_cell_list_pass_subdomain_p() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_eq_list_pass1() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_glue_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_imp_list_pass1() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_interval_lemma_p() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_lemma_p() -> @hol_light_kernel.Thm
+
+pub fn m_cell_pass_subdomain(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_cell_pass_subdomain_p() -> @hol_light_kernel.Thm
+
+pub fn m_cell_sup() -> @hol_light_kernel.Thm
+
+pub fn m_convex_pass(Int64, Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_decr_pass(Int64, Int64, Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_glue_cells(Int64, Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_glue_cells_list(Int64, Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_incr_pass(Int64, Int64, Int64, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_mono_pass_gen(Int64, Int64, Bool, @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_p_verify_disj_raw((Int64, Int64), Int64, Int64, @list.List[@m_verifier_build.VerificationFuns], @certificate.PResultTree, @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn m_p_verify_disj_raw0(Int64, Int64, @list.List[@m_verifier_build.VerificationFuns], @certificate.PResultTree, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn m_p_verify_list(Int64, Int64, @m_verifier_build.VerificationFuns, @list.List[(@list.List[(String, Int64)], @certificate.PResultTree)], @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn m_p_verify_raw((Int64, Int64), Int64, Int64, @m_verifier_build.VerificationFuns, @certificate.PResultTree, @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn m_p_verify_raw0(Int64, Int64, @m_verifier_build.VerificationFuns, @certificate.PResultTree, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn m_restrict_left_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_restrict_right_lemma() -> @hol_light_kernel.Thm
+
+pub fn m_subset_interval(Int64, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn m_taylor_cell_list_pass(Int64, Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_taylor_cell_list_pass0(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_taylor_cell_pass(Int64, Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_taylor_cell_pass0(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn m_verify_disj_raw((Int64, Int64), Int64, Int64, @list.List[@m_verifier_build.VerificationFuns], @certificate.ResultTree, @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn m_verify_disj_raw0(Int64, Int64, @list.List[@m_verifier_build.VerificationFuns], @certificate.ResultTree, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn m_verify_list(Int64, Int64, @m_verifier_build.VerificationFuns, @list.List[(@list.List[(String, Int64)], @certificate.ResultTree)], @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn m_verify_raw((Int64, Int64), Int64, Int64, @m_verifier_build.VerificationFuns, @certificate.ResultTree, @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn m_verify_raw0(Int64, Int64, @m_verifier_build.VerificationFuns, @certificate.ResultTree, @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn merge_m_cell_list_pass(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_real_vars(Int64, String) -> @list.List[@hol_light_kernel.Term]
+
+pub fn one_point_interval() -> @hol_light_kernel.Thm
+
+pub fn restrict_domain(Int64, Int64, Bool, @hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn right_restrict_thms_array() -> FixedArray[FixedArray[@hol_light_kernel.Thm]]
+
+pub fn split_domain(Int64, Int64, Int64, @hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn subset_interval_imp() -> @hol_light_kernel.Thm
+
+pub fn subset_interval_thms_array() -> FixedArray[@hol_light_kernel.Thm]
+
+pub fn zero_eq_zero_const() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

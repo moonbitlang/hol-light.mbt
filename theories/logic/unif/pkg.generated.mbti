@@ -1,0 +1,201 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/unif"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn all_adhoc() -> @hol_light_kernel.Thm
+
+pub fn badloop_ununifiable() -> @hol_light_kernel.Thm
+
+pub fn callorder() -> @hol_light_kernel.Thm
+
+pub fn conflictfree() -> @hol_light_kernel.Thm
+
+pub fn cright() -> @hol_light_kernel.Thm
+
+pub fn eqv() -> @hol_light_kernel.Thm
+
+pub fn eqv_imp_occ() -> @hol_light_kernel.Thm
+
+pub fn ex_adhoc() -> @hol_light_kernel.Thm
+
+pub fn formsubst_termsubst_lemma() -> @hol_light_kernel.Thm
+
+pub fn goodloop_unifiable() -> @hol_light_kernel.Thm
+
+pub fn ismgu() -> @hol_light_kernel.Thm
+
+pub fn ismgu_mgu() -> @hol_light_kernel.Thm
+
+pub fn ismgu_v1() -> @hol_light_kernel.Thm
+
+pub fn istriv() -> @hol_light_kernel.Thm
+
+pub fn istriv_exists() -> @hol_light_kernel.Thm
+
+pub fn istriv_raw() -> @hol_light_kernel.Thm
+
+pub fn istriv_works() -> @hol_light_kernel.Thm
+
+pub fn itlist_valmod_lemma() -> @hol_light_kernel.Thm
+
+pub fn left_and_ex_thm() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn loop_break() -> @hol_light_kernel.Thm
+
+pub fn loopcheck() -> @hol_light_kernel.Thm
+
+pub fn loopcheck_exists() -> @hol_light_kernel.Thm
+
+pub fn loopcheck_raw() -> @hol_light_kernel.Thm
+
+pub fn loopcheck_v1() -> @hol_light_kernel.Thm
+
+pub fn loopfree() -> @hol_light_kernel.Thm
+
+pub fn loopfree_preserve() -> @hol_light_kernel.Thm
+
+pub fn loopfree_preserve_eq() -> @hol_light_kernel.Thm
+
+pub fn loopfree_wf() -> @hol_light_kernel.Thm
+
+pub fn loopfree_wf_term() -> @hol_light_kernel.Thm
+
+pub fn mgu() -> @hol_light_kernel.Thm
+
+pub fn mgu_exists() -> @hol_light_kernel.Thm
+
+pub fn mgu_v1() -> @hol_light_kernel.Thm
+
+pub fn mleft() -> @hol_light_kernel.Thm
+
+pub fn multiset_filtereq() -> @hol_light_kernel.Thm
+
+pub fn occ() -> @hol_light_kernel.Thm
+
+pub fn option_distinct() -> @hol_light_kernel.Thm
+
+pub fn option_inj() -> @hol_light_kernel.Thm
+
+pub fn paired_eta_thm() -> @hol_light_kernel.Thm
+
+pub fn renaming() -> @hol_light_kernel.Thm
+
+pub fn renaming_v1() -> @hol_light_kernel.Thm
+
+pub fn retval_distinct() -> @hol_light_kernel.Thm
+
+pub fn retval_induct() -> @hol_light_kernel.Thm
+
+pub fn retval_recursion() -> @hol_light_kernel.Thm
+
+pub fn rightsubst() -> @hol_light_kernel.Thm
+
+pub fn rtc_sub1() -> @hol_light_kernel.Thm
+
+pub fn solve() -> @hol_light_kernel.Thm
+
+pub fn solve_exists() -> @hol_light_kernel.Thm
+
+pub fn solve_preserves_conflictfree() -> @hol_light_kernel.Thm
+
+pub fn solve_preserves_conflictfree_lemma() -> @hol_light_kernel.Thm
+
+pub fn solve_preserves_defree() -> @hol_light_kernel.Thm
+
+pub fn solve_preserves_loopfree() -> @hol_light_kernel.Thm
+
+pub fn solve_preserves_loopfree_lemma() -> @hol_light_kernel.Thm
+
+pub fn solve_preserves_unifiers() -> @hol_light_kernel.Thm
+
+pub fn solve_v1() -> @hol_light_kernel.Thm
+
+pub fn solve_works() -> @hol_light_kernel.Thm
+
+pub fn solve_works_general() -> @hol_light_kernel.Thm
+
+pub fn solvec_raw() -> @hol_light_kernel.Thm
+
+pub fn sub1() -> @hol_light_kernel.Thm
+
+pub fn tc_rev() -> @hol_light_kernel.Thm
+
+pub fn tc_sub1_irrefl() -> @hol_light_kernel.Thm
+
+pub fn termcases() -> @hol_light_kernel.Thm
+
+pub fn the() -> @hol_light_kernel.Thm
+
+pub fn tpcases() -> @hol_light_kernel.Thm
+
+pub fn tpcases_def() -> @hol_light_kernel.Thm
+
+pub fn unifier() -> @hol_light_kernel.Thm
+
+pub fn unifier_formpair_termlist() -> @hol_light_kernel.Thm
+
+pub fn unifier_mgu() -> @hol_light_kernel.Thm
+
+pub fn unifier_subterms() -> @hol_light_kernel.Thm
+
+pub fn unifier_works() -> @hol_light_kernel.Thm
+
+pub fn unifies() -> @hol_light_kernel.Thm
+
+pub fn unifies_def() -> @hol_light_kernel.Thm
+
+pub fn unifies_v1() -> @hol_light_kernel.Thm
+
+pub fn unify() -> @hol_light_kernel.Thm
+
+pub fn unify_exists_raw() -> @hol_light_kernel.Thm
+
+pub fn unify_occurs() -> @hol_light_kernel.Thm
+
+pub fn unify_occurs_proper() -> @hol_light_kernel.Thm
+
+pub fn unify_raw() -> @hol_light_kernel.Thm
+
+pub fn unify_works() -> @hol_light_kernel.Thm
+
+pub fn unify_works_raw() -> @hol_light_kernel.Thm
+
+pub fn unify_works_simple() -> @hol_light_kernel.Thm
+
+pub fn wf_alternation() -> @hol_light_kernel.Thm
+
+pub fn wf_callorder() -> @hol_light_kernel.Thm
+
+pub fn wf_cright() -> @hol_light_kernel.Thm
+
+pub fn wf_descent() -> @hol_light_kernel.Thm
+
+pub fn wf_disj() -> @hol_light_kernel.Thm
+
+pub fn wf_finite_lemma() -> @hol_light_kernel.Thm
+
+pub fn wf_measure_or_noninc() -> @hol_light_kernel.Thm
+
+pub fn wf_multizip() -> @hol_light_kernel.Thm
+
+pub fn wf_proj_eq() -> @hol_light_kernel.Thm
+
+pub fn wf_sub1() -> @hol_light_kernel.Thm
+
+pub fn wf_subcomponent() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

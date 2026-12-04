@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/inferpsign_thms"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn even_div_lem() -> @hol_light_kernel.Thm
+
+pub fn gt_div_lem() -> @hol_light_kernel.Thm
+
+pub fn ips_gt_nz_thm() -> @hol_light_kernel.Thm
+
+pub fn ips_lt_nz_thm() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn neg_odd_lem() -> @hol_light_kernel.Thm
+
+pub fn neq_mult_gt_lem() -> @hol_light_kernel.Thm
+
+pub fn neq_mult_lt_lem() -> @hol_light_kernel.Thm
+
+pub fn neq_odd_lem() -> @hol_light_kernel.Thm
+
+pub fn unknown_thm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

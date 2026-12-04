@@ -1,0 +1,26 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/realarith",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light_library/analysis",
+  "moonbitlang/hol_light_library/poly",
+  "moonbitlang/hol_light_solvers/rqe/rqe_lib",
+  "moonbitlang/hol_light_solvers/rqe/rqe_tactics_ext",
+  "moonbitlang/hol_light_solvers/rqe/rewrites",
+  "moonbitlang/hol_light_solvers/rqe/rqe_real",
+  "moonbitlang/hol_light_solvers/rqe/condense_thms",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "inferisign_thms.mbt" ])

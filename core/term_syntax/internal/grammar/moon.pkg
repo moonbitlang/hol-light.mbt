@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/string",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "grammar.mbt" ])

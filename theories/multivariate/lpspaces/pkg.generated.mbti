@@ -1,0 +1,141 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/lpspaces"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn cx_drop_integral() -> @hol_light_kernel.Thm
+
+pub fn cxdrop_linear() -> @hol_light_kernel.Thm
+
+pub fn hoelder_bound() -> @hol_light_kernel.Thm
+
+pub fn hoelder_inequality() -> @hol_light_kernel.Thm
+
+pub fn hoelder_inequality_full() -> @hol_light_kernel.Thm
+
+pub fn integral_lnorm_rpow() -> @hol_light_kernel.Thm
+
+pub fn l2_cnj_product_integrable() -> @hol_light_kernel.Thm
+
+pub fn lnorm() -> @hol_light_kernel.Thm
+
+pub fn lnorm_0() -> @hol_light_kernel.Thm
+
+pub fn lnorm_const() -> @hol_light_kernel.Thm
+
+pub fn lnorm_eq_0() -> @hol_light_kernel.Thm
+
+pub fn lnorm_mono() -> @hol_light_kernel.Thm
+
+pub fn lnorm_mul() -> @hol_light_kernel.Thm
+
+pub fn lnorm_neg() -> @hol_light_kernel.Thm
+
+pub fn lnorm_norm() -> @hol_light_kernel.Thm
+
+pub fn lnorm_pos_le() -> @hol_light_kernel.Thm
+
+pub fn lnorm_rpow() -> @hol_light_kernel.Thm
+
+pub fn lnorm_triangle() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn lproduct() -> @hol_light_kernel.Thm
+
+pub fn lproduct_cauchy_schwarz() -> @hol_light_kernel.Thm
+
+pub fn lproduct_l2lim() -> @hol_light_kernel.Thm
+
+pub fn lproduct_l2lim_rslot() -> @hol_light_kernel.Thm
+
+pub fn lproduct_lmul() -> @hol_light_kernel.Thm
+
+pub fn lproduct_lsub() -> @hol_light_kernel.Thm
+
+pub fn lproduct_lsum() -> @hol_light_kernel.Thm
+
+pub fn lproduct_rmul() -> @hol_light_kernel.Thm
+
+pub fn lproduct_rsum() -> @hol_light_kernel.Thm
+
+pub fn lproduct_self() -> @hol_light_kernel.Thm
+
+pub fn lproduct_self_lnorm() -> @hol_light_kernel.Thm
+
+pub fn lproduct_sym() -> @hol_light_kernel.Thm
+
+pub fn lspace() -> @hol_light_kernel.Thm
+
+pub fn lspace_0() -> @hol_light_kernel.Thm
+
+pub fn lspace_1() -> @hol_light_kernel.Thm
+
+pub fn lspace_add() -> @hol_light_kernel.Thm
+
+pub fn lspace_alt() -> @hol_light_kernel.Thm
+
+pub fn lspace_approximate_bounded() -> @hol_light_kernel.Thm
+
+pub fn lspace_approximate_continuous() -> @hol_light_kernel.Thm
+
+pub fn lspace_approximate_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn lspace_bounded_measurable() -> @hol_light_kernel.Thm
+
+pub fn lspace_bounded_measurable_simple() -> @hol_light_kernel.Thm
+
+pub fn lspace_cmul() -> @hol_light_kernel.Thm
+
+pub fn lspace_cnj() -> @hol_light_kernel.Thm
+
+pub fn lspace_complex_lmul() -> @hol_light_kernel.Thm
+
+pub fn lspace_const() -> @hol_light_kernel.Thm
+
+pub fn lspace_dominated_convergence() -> @hol_light_kernel.Thm
+
+pub fn lspace_imp_integrable() -> @hol_light_kernel.Thm
+
+pub fn lspace_inclusion() -> @hol_light_kernel.Thm
+
+pub fn lspace_integrable_product() -> @hol_light_kernel.Thm
+
+pub fn lspace_max() -> @hol_light_kernel.Thm
+
+pub fn lspace_min() -> @hol_light_kernel.Thm
+
+pub fn lspace_mono() -> @hol_light_kernel.Thm
+
+pub fn lspace_neg() -> @hol_light_kernel.Thm
+
+pub fn lspace_norm() -> @hol_light_kernel.Thm
+
+pub fn lspace_sub() -> @hol_light_kernel.Thm
+
+pub fn lspace_subset() -> @hol_light_kernel.Thm
+
+pub fn lspace_summable() -> @hol_light_kernel.Thm
+
+pub fn lspace_summable_univ() -> @hol_light_kernel.Thm
+
+pub fn lspace_vsum() -> @hol_light_kernel.Thm
+
+pub fn lspace_zero() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_cnj() -> @hol_light_kernel.Thm
+
+pub fn riesz_fischer() -> @hol_light_kernel.Thm
+
+pub fn vsum_lnorm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

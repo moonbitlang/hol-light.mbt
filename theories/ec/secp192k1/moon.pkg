@@ -1,0 +1,40 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/arith",
+  "moonbitlang/hol_light/calc_num",
+  "moonbitlang/hol_light/ind_types",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/sets",
+  "moonbitlang/hol_light/define",
+  "moonbitlang/hol_light_library/prime",
+  "moonbitlang/hol_light_library/pocklington",
+  "moonbitlang/hol_light_library/integer",
+  "moonbitlang/hol_light_library/grouptheory",
+  "moonbitlang/hol_light_library/ringtheory",
+  "moonbitlang/hol_light_theories/ec/misc",
+  "moonbitlang/hol_light_theories/ec/weierstrass",
+  "moonbitlang/hol_light_theories/ec/excluderoots",
+  "moonbitlang/hol_light_theories/ec/computegroup",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+warnings = "-text_segment_excceed"
+
+formatter(ignore: [ "secp192k1.mbt" ])

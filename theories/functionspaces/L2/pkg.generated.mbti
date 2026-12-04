@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/functionspaces/L2"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abs_pow_2() -> @hol_light_kernel.Thm
+
+pub fn alomst_zero_zero() -> @hol_light_kernel.Thm
+
+pub fn cfun_almost_zero() -> @hol_light_kernel.Thm
+
+pub fn complex_measurable() -> @hol_light_kernel.Thm
+
+pub fn frechet_real_derivative_unique_within_closed_interval() -> @hol_light_kernel.Thm
+
+pub fn is_almost_zero() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn r_inprod() -> @hol_light_kernel.Thm
+
+pub fn real_integra_zero_subintervals() -> @hol_light_kernel.Thm
+
+pub fn real_pow2_0() -> @hol_light_kernel.Thm
+
+pub fn rinprod_almost_zero() -> @hol_light_kernel.Thm
+
+pub fn rinprod_cnj() -> @hol_light_kernel.Thm
+
+pub fn rinprod_ladd() -> @hol_light_kernel.Thm
+
+pub fn rinprod_rsmul() -> @hol_light_kernel.Thm
+
+pub fn rinprod_self_pos() -> @hol_light_kernel.Thm
+
+pub fn rinprod_zero_eq() -> @hol_light_kernel.Thm
+
+pub fn sq_integrable() -> @hol_light_kernel.Thm
+
+pub fn sq_integrable_inner_space() -> @hol_light_kernel.Thm
+
+pub fn sq_integrable_subspace() -> @hol_light_kernel.Thm
+
+pub fn sq_rule() -> @hol_light_kernel.Thm
+
+pub fn sq_rule_sub() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

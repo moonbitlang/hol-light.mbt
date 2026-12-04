@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/tutorial/Inductive_definitions"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn impossibility_b() -> @hol_light_kernel.Thm
+
+pub fn indinv() -> @hol_light_kernel.Thm
+
+pub fn inductive_invariant() -> @hol_light_kernel.Thm
+
+pub fn init_() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn move_() -> @hol_light_kernel.Thm
+
+pub fn move_invariant() -> @hol_light_kernel.Thm
+
+pub fn mutex() -> @hol_light_kernel.Thm
+
+pub fn mutex_v1() -> @hol_light_kernel.Thm
+
+pub fn oriented_area() -> @hol_light_kernel.Thm
+
+pub fn reachable_cases() -> @hol_light_kernel.Thm
+
+pub fn reachable_induct() -> @hol_light_kernel.Thm
+
+pub fn reachable_invariant() -> @hol_light_kernel.Thm
+
+pub fn reachable_rules() -> @hol_light_kernel.Thm
+
+pub fn trans() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

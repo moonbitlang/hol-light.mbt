@@ -1,0 +1,197 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/autoformalization/three_squares"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn adj_preimage() -> @hol_light_kernel.Thm
+
+pub fn binary_disc1() -> @hol_light_kernel.Thm
+
+pub fn binary_hermite() -> @hol_light_kernel.Thm
+
+pub fn cong_1_mod_4() -> @hol_light_kernel.Thm
+
+pub fn cong_1_mod_8() -> @hol_light_kernel.Thm
+
+pub fn cong_2_mod_4() -> @hol_light_kernel.Thm
+
+pub fn cong_3_mod_4() -> @hol_light_kernel.Thm
+
+pub fn cong_3_mod_8() -> @hol_light_kernel.Thm
+
+pub fn cong_mod_8_imp_mod_4() -> @hol_light_kernel.Thm
+
+pub fn conj_min() -> @hol_light_kernel.Thm
+
+pub fn conj_reps() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet_18() -> @hol_light_kernel.Thm
+
+pub fn coprime_from_multp1() -> @hol_light_kernel.Thm
+
+pub fn cube_ge_8() -> @hol_light_kernel.Thm
+
+pub fn descent_not_form() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_18() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_1mod8() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_5mod8() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_cong() -> @hol_light_kernel.Thm
+
+pub fn disc_g() -> @hol_light_kernel.Thm
+
+pub fn div4_less() -> @hol_light_kernel.Thm
+
+pub fn gauss_tri_from_3sq() -> @hol_light_kernel.Thm
+
+pub fn gauss_triangular() -> @hol_light_kernel.Thm
+
+pub fn gauss_triangular_sum() -> @hol_light_kernel.Thm
+
+pub fn hermite_a1() -> @hol_light_kernel.Thm
+
+pub fn hermite_cube() -> @hol_light_kernel.Thm
+
+pub fn hermite_lower() -> @hol_light_kernel.Thm
+
+pub fn int_balanced_rem() -> @hol_light_kernel.Thm
+
+pub fn int_gcd3_exists() -> @hol_light_kernel.Thm
+
+pub fn int_odd_form() -> @hol_light_kernel.Thm
+
+pub fn int_tri_nat() -> @hol_light_kernel.Thm
+
+pub fn jacobi_2_1mod8() -> @hol_light_kernel.Thm
+
+pub fn jacobi_2_3mod8() -> @hol_light_kernel.Thm
+
+pub fn jacobi_flip_1mod4() -> @hol_light_kernel.Thm
+
+pub fn jacobi_flip_3mod4() -> @hol_light_kernel.Thm
+
+pub fn jacobi_m1_1mod4() -> @hol_light_kernel.Thm
+
+pub fn jacobi_m1_3mod4() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg_1mod4() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg_3mod4() -> @hol_light_kernel.Thm
+
+pub fn jacobi_negative_square() -> @hol_light_kernel.Thm
+
+pub fn jacobi_p_dprime() -> @hol_light_kernel.Thm
+
+pub fn legendre_tail() -> @hol_light_kernel.Thm
+
+pub fn legendre_tail_2p() -> @hol_light_kernel.Thm
+
+pub fn legendre_three_squares() -> @hol_light_kernel.Thm
+
+pub fn lemma_1_7() -> @hol_light_kernel.Thm
+
+pub fn lemma_1_7_cong() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn min_primitive() -> @hol_light_kernel.Thm
+
+pub fn mod8_04_div4() -> @hol_light_kernel.Thm
+
+pub fn mod8_7_form() -> @hol_light_kernel.Thm
+
+pub fn not_three_squares() -> @hol_light_kernel.Thm
+
+pub fn odd_of_1mod4() -> @hol_light_kernel.Thm
+
+pub fn odd_of_3mod4() -> @hol_light_kernel.Thm
+
+pub fn odd_pred_even() -> @hol_light_kernel.Thm
+
+pub fn odd_sq_mod_8() -> @hol_light_kernel.Thm
+
+pub fn posdef_binary_criterion() -> @hol_light_kernel.Thm
+
+pub fn posdef_minor2() -> @hol_light_kernel.Thm
+
+pub fn qr_lift_2p() -> @hol_light_kernel.Thm
+
+pub fn qr_mod_p() -> @hol_light_kernel.Thm
+
+pub fn qr_mod_p_18() -> @hol_light_kernel.Thm
+
+pub fn qr_mod_p_1mod4() -> @hol_light_kernel.Thm
+
+pub fn qr_mod_p_5mod8() -> @hol_light_kernel.Thm
+
+pub fn rem_8_cases() -> @hol_light_kernel.Thm
+
+pub fn sl3_extend() -> @hol_light_kernel.Thm
+
+pub fn sq_bound() -> @hol_light_kernel.Thm
+
+pub fn sq_mod_8() -> @hol_light_kernel.Thm
+
+pub fn square_mod_8() -> @hol_light_kernel.Thm
+
+pub fn sum3_mod8_core() -> @hol_light_kernel.Thm
+
+pub fn ternary_complete() -> @hol_light_kernel.Thm
+
+pub fn ternary_min() -> @hol_light_kernel.Thm
+
+pub fn ternary_posdef() -> @hol_light_kernel.Thm
+
+pub fn three_sq_1mod8() -> @hol_light_kernel.Thm
+
+pub fn three_sq_1mod8_num() -> @hol_light_kernel.Thm
+
+pub fn three_sq_2mod4() -> @hol_light_kernel.Thm
+
+pub fn three_sq_2mod4_num() -> @hol_light_kernel.Thm
+
+pub fn three_sq_3mod8() -> @hol_light_kernel.Thm
+
+pub fn three_sq_3mod8_num() -> @hol_light_kernel.Thm
+
+pub fn three_sq_5mod8() -> @hol_light_kernel.Thm
+
+pub fn three_sq_5mod8_num() -> @hol_light_kernel.Thm
+
+pub fn three_sq_all_odd() -> @hol_light_kernel.Thm
+
+pub fn three_sq_double() -> @hol_light_kernel.Thm
+
+pub fn three_sq_int_to_num() -> @hol_light_kernel.Thm
+
+pub fn three_sq_not_form() -> @hol_light_kernel.Thm
+
+pub fn three_sq_residue_num() -> @hol_light_kernel.Thm
+
+pub fn three_squares_4_lemma() -> @hol_light_kernel.Thm
+
+pub fn three_squares_mod_8() -> @hol_light_kernel.Thm
+
+pub fn triangular() -> @hol_light_kernel.Thm
+
+pub fn tsq_disc1() -> @hol_light_kernel.Thm
+
+pub fn tsq_disc1_a11_1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/cadical/ldrup"
+
+import {
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lrat_prove((Int64) -> @hol_light_kernel.Term raise, String) -> @hol_light_kernel.Thm raise
+
+pub fn lrat_prove_gen((Int64) -> @hol_light_kernel.Term raise) -> ((String) -> ((String) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn lrat_refute((Int64) -> @hol_light_kernel.Term raise, String) -> @hol_light_kernel.Thm raise
+
+pub fn lrat_refute_gen((Int64) -> @hol_light_kernel.Term raise, String, String) -> @hol_light_kernel.Thm raise
+
+pub fn problem_dir() -> @ref.Ref[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

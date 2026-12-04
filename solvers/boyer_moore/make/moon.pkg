@@ -1,0 +1,23 @@
+import {
+  "moonbitlang/hol_light_solvers/boyer_moore/main",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_solvers/boyer_moore/support",
+  "moonbitlang/hol_light_solvers/boyer_moore/struct_equal",
+  "moonbitlang/hol_light_solvers/boyer_moore/shells",
+  "moonbitlang/hol_light_solvers/boyer_moore/environment",
+  "moonbitlang/hol_light_solvers/boyer_moore/clausal_form",
+  "moonbitlang/hol_light_solvers/boyer_moore/waterfall",
+  "moonbitlang/hol_light_solvers/boyer_moore/rewrite_rules",
+  "moonbitlang/hol_light_solvers/boyer_moore/definitions",
+  "moonbitlang/hol_light_solvers/boyer_moore/terms_and_clauses",
+  "moonbitlang/hol_light_solvers/boyer_moore/equalities",
+  "moonbitlang/hol_light_solvers/boyer_moore/induction",
+  "moonbitlang/hol_light_solvers/boyer_moore/counterexample",
+  "moonbitlang/hol_light_solvers/boyer_moore/generalize",
+  "moonbitlang/hol_light_solvers/boyer_moore/irrelevance",
+  "moonbitlang/hol_light/testkit",
+} for "test"

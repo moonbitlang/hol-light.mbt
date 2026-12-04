@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier/certificate",
+}
+
+formatter(ignore: [ "verifier_options.mbt" ])

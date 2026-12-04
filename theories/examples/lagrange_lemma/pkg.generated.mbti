@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/lagrange_lemma"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn lagrange_4() -> @hol_light_kernel.Thm
+
+pub fn lagrange_4_v1() -> @hol_light_kernel.Thm
+
+pub fn lagrange_4_v2() -> @hol_light_kernel.Thm
+
+pub fn lagrange_8() -> @hol_light_kernel.Thm
+
+pub fn lagrange_8_v1() -> @hol_light_kernel.Thm
+
+pub fn lagrange_8_v2() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

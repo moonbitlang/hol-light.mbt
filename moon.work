@@ -1,0 +1,7 @@
+members = [
+  "./kernel",
+  "./core",
+  "./library",
+  "./solvers",
+  "./theories",
+]

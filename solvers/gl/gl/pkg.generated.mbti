@@ -1,0 +1,315 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/gl/gl"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn gl_add_assum() -> @hol_light_kernel.Thm
+
+pub fn gl_and() -> @hol_light_kernel.Thm
+
+pub fn gl_and_assoc() -> @hol_light_kernel.Thm
+
+pub fn gl_and_assoc_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_comm() -> @hol_light_kernel.Thm
+
+pub fn gl_and_comm_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_elim() -> @hol_light_kernel.Thm
+
+pub fn gl_and_eq_or() -> @hol_light_kernel.Thm
+
+pub fn gl_and_intro() -> @hol_light_kernel.Thm
+
+pub fn gl_and_left_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_left_true_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_or_distr() -> @hol_light_kernel.Thm
+
+pub fn gl_and_or_distr_equiv() -> @hol_light_kernel.Thm
+
+pub fn gl_and_or_distr_inv() -> @hol_light_kernel.Thm
+
+pub fn gl_and_or_distr_inv_prelim() -> @hol_light_kernel.Thm
+
+pub fn gl_and_or_ldistrib_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_pair_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_right_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_rigth_true_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_subst() -> @hol_light_kernel.Thm
+
+pub fn gl_and_subst_left_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_subst_right_th() -> @hol_light_kernel.Thm
+
+pub fn gl_and_subst_th() -> @hol_light_kernel.Thm
+
+pub fn gl_ante_conj() -> @hol_light_kernel.Thm
+
+pub fn gl_ante_disj() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_addimp() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_and() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_boximp() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_distribimp() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_doubleneg() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_iffimp1() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_iffimp2() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_impiff() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_lob() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_not() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_or() -> @hol_light_kernel.Thm
+
+pub fn gl_axiom_true() -> @hol_light_kernel.Thm
+
+pub fn gl_bool_cases() -> @hol_light_kernel.Thm
+
+pub fn gl_box_and() -> @hol_light_kernel.Thm
+
+pub fn gl_box_and_inv() -> @hol_light_kernel.Thm
+
+pub fn gl_box_and_inv_th() -> @hol_light_kernel.Thm
+
+pub fn gl_box_and_th() -> @hol_light_kernel.Thm
+
+pub fn gl_box_iff() -> @hol_light_kernel.Thm
+
+pub fn gl_box_iff_th() -> @hol_light_kernel.Thm
+
+pub fn gl_box_moduspones() -> @hol_light_kernel.Thm
+
+pub fn gl_box_subst() -> @hol_light_kernel.Thm
+
+pub fn gl_consistent() -> @hol_light_kernel.Thm
+
+pub fn gl_contrad() -> @hol_light_kernel.Thm
+
+pub fn gl_contrapos() -> @hol_light_kernel.Thm
+
+pub fn gl_contrapos_eq() -> @hol_light_kernel.Thm
+
+pub fn gl_contrapos_eq_th() -> @hol_light_kernel.Thm
+
+pub fn gl_contrapos_th() -> @hol_light_kernel.Thm
+
+pub fn gl_crysippus_th() -> @hol_light_kernel.Thm
+
+pub fn gl_de_morgan_and_th() -> @hol_light_kernel.Thm
+
+pub fn gl_de_morgan_or_th() -> @hol_light_kernel.Thm
+
+pub fn gl_disj_imp() -> @hol_light_kernel.Thm
+
+pub fn gl_dot_box() -> @hol_light_kernel.Thm
+
+pub fn gl_doubleneg() -> @hol_light_kernel.Thm
+
+pub fn gl_doubleneg_cl() -> @hol_light_kernel.Thm
+
+pub fn gl_ex_falso() -> @hol_light_kernel.Thm
+
+pub fn gl_ex_falso_th() -> @hol_light_kernel.Thm
+
+pub fn gl_frege() -> @hol_light_kernel.Thm
+
+pub fn gl_iff() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_def() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_def_th() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_imp1() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_imp2() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_mp() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_refl_th() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_subst() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_sym() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_sym_th() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_sym_th_v1() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_trans() -> @hol_light_kernel.Thm
+
+pub fn gl_iff_true_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_add_assum() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_antisym() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_box() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_clauses() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_contr_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_false_rule() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_insert() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_mono() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_mono_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_mono_th_v1() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_refl_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_subst() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_swap() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_swap_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_trans() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_trans2() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_trans_chain_2() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_trans_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_true_rule() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_truefalse_th() -> @hol_light_kernel.Thm
+
+pub fn gl_imp_unduplicate() -> @hol_light_kernel.Thm
+
+pub fn gl_itf_valid() -> @hol_light_kernel.Thm
+
+pub fn gl_modusponens() -> @hol_light_kernel.Thm
+
+pub fn gl_modusponens_th() -> @hol_light_kernel.Thm
+
+pub fn gl_nc() -> @hol_light_kernel.Thm
+
+pub fn gl_nc_th() -> @hol_light_kernel.Thm
+
+pub fn gl_necessitation() -> @hol_light_kernel.Thm
+
+pub fn gl_not_def() -> @hol_light_kernel.Thm
+
+pub fn gl_not_not_false_th() -> @hol_light_kernel.Thm
+
+pub fn gl_not_not_th() -> @hol_light_kernel.Thm
+
+pub fn gl_not_subst() -> @hol_light_kernel.Thm
+
+pub fn gl_not_true_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_and_distr() -> @hol_light_kernel.Thm
+
+pub fn gl_or_and_distr_equiv() -> @hol_light_kernel.Thm
+
+pub fn gl_or_and_distr_inv() -> @hol_light_kernel.Thm
+
+pub fn gl_or_assoc() -> @hol_light_kernel.Thm
+
+pub fn gl_or_assoc_left_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_assoc_right_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_assoc_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_comm() -> @hol_light_kernel.Thm
+
+pub fn gl_or_elim() -> @hol_light_kernel.Thm
+
+pub fn gl_or_introl() -> @hol_light_kernel.Thm
+
+pub fn gl_or_intror() -> @hol_light_kernel.Thm
+
+pub fn gl_or_left_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_lid_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_rid_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_right_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_subst_right() -> @hol_light_kernel.Thm
+
+pub fn gl_or_subst_th() -> @hol_light_kernel.Thm
+
+pub fn gl_or_transl() -> @hol_light_kernel.Thm
+
+pub fn gl_or_transr() -> @hol_light_kernel.Thm
+
+pub fn gl_schema_4() -> @hol_light_kernel.Thm
+
+pub fn gl_shunt() -> @hol_light_kernel.Thm
+
+pub fn gl_tnd_th() -> @hol_light_kernel.Thm
+
+pub fn gl_transnt_valid() -> @hol_light_kernel.Thm
+
+pub fn gl_truth_th() -> @hol_light_kernel.Thm
+
+pub fn glaxiom_cases() -> @hol_light_kernel.Thm
+
+pub fn glaxiom_induct() -> @hol_light_kernel.Thm
+
+pub fn glaxiom_rules() -> @hol_light_kernel.Thm
+
+pub fn glaxioms_transnt_valid() -> @hol_light_kernel.Thm
+
+pub fn glimp_add_concl() -> @hol_light_kernel.Thm
+
+pub fn glproves_cases() -> @hol_light_kernel.Thm
+
+pub fn glproves_induct() -> @hol_light_kernel.Thm
+
+pub fn glproves_rules() -> @hol_light_kernel.Thm
+
+pub fn itf() -> @hol_light_kernel.Thm
+
+pub fn itf_nt() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lob_imp_transnt() -> @hol_light_kernel.Thm
+
+pub fn subst() -> @hol_light_kernel.Thm
+
+pub fn subst_iff() -> @hol_light_kernel.Thm
+
+pub fn subst_imp() -> @hol_light_kernel.Thm
+
+pub fn substitution_lemma() -> @hol_light_kernel.Thm
+
+pub fn transnt_eq_lob() -> @hol_light_kernel.Thm
+
+pub fn transnt_imp_lob() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,133 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/fole"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn compact_ls_norm() -> @hol_light_kernel.Thm
+
+pub fn compact_ls_norm_lemma1() -> @hol_light_kernel.Thm
+
+pub fn compact_ls_norm_lemma2() -> @hol_light_kernel.Thm
+
+pub fn compact_ls_norm_lemma2a() -> @hol_light_kernel.Thm
+
+pub fn downfrom() -> @hol_light_kernel.Thm
+
+pub fn eqaxiom_func() -> @hol_light_kernel.Thm
+
+pub fn eqaxiom_pred() -> @hol_light_kernel.Thm
+
+pub fn eqaxioms_def() -> @hol_light_kernel.Thm
+
+pub fn eqaxioms_subset() -> @hol_light_kernel.Thm
+
+pub fn eqaxioms_union() -> @hol_light_kernel.Thm
+
+pub fn equal_def() -> @hol_light_kernel.Thm
+
+pub fn forall2_forall() -> @hol_light_kernel.Thm
+
+pub fn forall2_varpairs() -> @hol_light_kernel.Thm
+
+pub fn forall_downfrom() -> @hol_light_kernel.Thm
+
+pub fn forall_terms_indexed() -> @hol_light_kernel.Thm
+
+pub fn forall_terms_raw() -> @hol_light_kernel.Thm
+
+pub fn forall_terms_strong() -> @hol_light_kernel.Thm
+
+pub fn forall_varpairs() -> @hol_light_kernel.Thm
+
+pub fn functions_eqaxiom() -> @hol_light_kernel.Thm
+
+pub fn functions_eqaxiom_func() -> @hol_light_kernel.Thm
+
+pub fn functions_eqaxiom_pred() -> @hol_light_kernel.Thm
+
+pub fn functions_eqconj() -> @hol_light_kernel.Thm
+
+pub fn functions_form_fnv1() -> @hol_light_kernel.Thm
+
+pub fn functions_form_fnv2() -> @hol_light_kernel.Thm
+
+pub fn functions_form_uclose() -> @hol_light_kernel.Thm
+
+pub fn functions_form_uclose_v1() -> @hol_light_kernel.Thm
+
+pub fn functions_insert() -> @hol_light_kernel.Thm
+
+pub fn functions_subset() -> @hol_light_kernel.Thm
+
+pub fn functions_term_fnv1() -> @hol_light_kernel.Thm
+
+pub fn functions_term_fnv2() -> @hol_light_kernel.Thm
+
+pub fn functions_union() -> @hol_light_kernel.Thm
+
+pub fn holds_ands() -> @hol_light_kernel.Thm
+
+pub fn holds_uclose_all() -> @hol_light_kernel.Thm
+
+pub fn holds_uclose_all_eq() -> @hol_light_kernel.Thm
+
+pub fn holds_uclose_any() -> @hol_light_kernel.Thm
+
+pub fn in_eqaxioms() -> @hol_light_kernel.Thm
+
+pub fn interpretation_eqaxioms() -> @hol_light_kernel.Thm
+
+pub fn interpretation_modify_language() -> @hol_light_kernel.Thm
+
+pub fn interpretation_restrict_language() -> @hol_light_kernel.Thm
+
+pub fn length_varpairs() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn map_fst_varpairs() -> @hol_light_kernel.Thm
+
+pub fn map_indexed() -> @hol_light_kernel.Thm
+
+pub fn map_snd_varpairs() -> @hol_light_kernel.Thm
+
+pub fn mult_div_lemma() -> @hol_light_kernel.Thm
+
+pub fn normal() -> @hol_light_kernel.Thm
+
+pub fn normal_thm() -> @hol_light_kernel.Thm
+
+pub fn pair_lemma() -> @hol_light_kernel.Thm
+
+pub fn predicates_form_uclose() -> @hol_light_kernel.Thm
+
+pub fn predicates_union() -> @hol_light_kernel.Thm
+
+pub fn reconstruct_termval() -> @hol_light_kernel.Thm
+
+pub fn satisfies_not() -> @hol_light_kernel.Thm
+
+pub fn satisfies_union() -> @hol_light_kernel.Thm
+
+pub fn terms_subset() -> @hol_light_kernel.Thm
+
+pub fn uclose() -> @hol_light_kernel.Thm
+
+pub fn uclose_closed() -> @hol_light_kernel.Thm
+
+pub fn uclose_fv_lemma() -> @hol_light_kernel.Thm
+
+pub fn varpairs_def() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/define",
+  "moonbitlang/hol_light_theories/ieee/float_thms",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "ieee.mbt" ])

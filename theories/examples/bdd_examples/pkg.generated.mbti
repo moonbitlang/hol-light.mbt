@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/bdd_examples"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn rip02_be() -> @hol_light_kernel.Term
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

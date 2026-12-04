@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/rqe_main"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn basic_real_qelim_conv(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn duplicate_columns(@list.List[Int64], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn duplicate_columns_v1(@hol_light_kernel.Thm, @list.List[Int64]) -> @hol_light_kernel.Thm raise
+
+pub fn duplicate_columns_v2(@hol_light_kernel.Thm, @list.List[Int64]) -> @hol_light_kernel.Thm raise
+
+pub fn[TA, TB] first((TB) -> TA raise, @list.List[TB]) -> TA raise
+
+pub fn gen_poly_diff_conv(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn[TA : Compare] get_repeats(@list.List[TA]) -> @list.List[Int64] raise
+
+pub fn last_nz_conv(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn length_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn[TA] matrix(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], (@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise) raise, @list.List[@hol_light_kernel.Thm], TA, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn matrix_count() -> @ref.Ref[Int64]
+
+pub fn[TA, TB] message_time(String, (TB) -> TA raise, TB) -> TA raise
+
+pub fn[TA] monicize(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], (@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise) raise, @list.List[@hol_light_kernel.Thm], TA, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn monicize_count() -> @ref.Ref[Int64]
+
+pub fn neq_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn normal_list_conv(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn pdiff_tm() -> @hol_light_kernel.Term
+
+pub fn polynomials(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn print_counts(Unit) -> (Int64, Int64, Int64, Int64)
+
+pub fn real_qelim_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn remove_column(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn remove_column_v1(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn replace_pol(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn replace_pol_v1(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn reset_counts(Unit) -> Unit
+
+pub fn rpmat() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn rppeq() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn setify_conv(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn[TA] splitsigns(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], (@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise) raise, @list.List[@hol_light_kernel.Thm], TA, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn splitsigns_count() -> @ref.Ref[Int64]
+
+pub fn[TA] splitzero(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], (@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise) raise, @list.List[@hol_light_kernel.Thm], TA, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn splitzero_count() -> @ref.Ref[Int64]
+
+pub fn subtract_index(@list.List[Int64]) -> @list.List[Int64] raise
+
+pub fn swap_head_col(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn swap_head_col_row(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn swap_head_col_v1(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn[TA, TB] trapout((TB) -> ((TA) -> @hol_light_kernel.Thm raise) raise, TB, TA, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn unfactor_isign(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unfactor_isigns(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unfactor_mat(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unfactor_mat_v1(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unmonicize_isign(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unmonicize_isigns(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unmonicize_mat(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn unmonicize_mat_v1(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

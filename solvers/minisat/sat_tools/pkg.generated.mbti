@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/minisat/sat_tools"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+  "moonbitlang/hol_light_solvers/minisat/sat_solvers",
+}
+
+// Values
+pub fn eqf_imp1() -> @hol_light_kernel.Thm
+
+pub fn eqt_imp1() -> @hol_light_kernel.Thm
+
+pub fn eqt_imp2() -> @hol_light_kernel.Thm
+
+pub fn invokesat(@sat_solvers.SatSolver, String?, @hol_light_kernel.Term, Int64?) -> @list.List[@hol_light_kernel.Term]? raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn parsesat((String, String), String) -> @list.List[Int64] raise
+
+pub fn sat_command() -> @ref.Ref[String]
+
+pub fn satcheck(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn satdir() -> String
+
+pub fn satoracle(@sat_solvers.SatSolver, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn satprove(@sat_solvers.SatSolver, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn substringcontains(String, String) -> Bool
+
+// Errors
+pub(all) suberror Sat_check_error {
+  Sat_check_error
+}
+
+pub(all) suberror Sat_prove_error {
+  Sat_prove_error
+}
+
+// Types and methods
+
+// Type aliases
+
+// Traits

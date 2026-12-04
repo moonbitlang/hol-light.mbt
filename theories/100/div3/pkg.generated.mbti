@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/div3"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn divisibility_by_3() -> @hol_light_kernel.Thm
+
+pub fn exp_10_cong_3() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn sum_cong_3() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

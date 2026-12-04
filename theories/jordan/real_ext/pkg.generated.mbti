@@ -1,0 +1,178 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/jordan/real_ext"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn real_lmul_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn real_mk_le_square() -> @hol_light_kernel.Thm
+
+pub fn real_mk_lt_square() -> @hol_light_kernel.Thm
+
+pub fn real_mk_nn_abs() -> @hol_light_kernel.Thm
+
+pub fn real_mk_nn_square() -> @hol_light_kernel.Thm
+
+pub fn real_mk_nz_exp() -> @hol_light_kernel.Thm
+
+pub fn real_mk_nz_pos() -> @hol_light_kernel.Thm
+
+pub fn real_mk_pos_abs() -> @hol_light_kernel.Thm
+
+pub fn real_mk_pos_exp() -> @hol_light_kernel.Thm
+
+pub fn real_mk_pos_ln() -> @hol_light_kernel.Thm
+
+pub fn real_mk_pos_pi() -> @hol_light_kernel.Thm
+
+pub fn real_mul_ltimes() -> @hol_light_kernel.Thm
+
+pub fn real_mul_ltimes_le() -> @hol_light_kernel.Thm
+
+pub fn real_mul_rtimes() -> @hol_light_kernel.Thm
+
+pub fn real_mul_rtimes_le() -> @hol_light_kernel.Thm
+
+pub fn real_prop_eq_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_eq_lmul__p() -> @hol_light_kernel.Thm
+
+pub fn real_prop_eq_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_eq_rmul__p() -> @hol_light_kernel.Thm
+
+pub fn real_prop_eq_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_lcancel() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_lrmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_pow() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_rcancel() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_le_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_prop_lt_lcancel() -> @hol_light_kernel.Thm
+
+pub fn real_prop_lt_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_lt_lrmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_lt_rcancel() -> @hol_light_kernel.Thm
+
+pub fn real_prop_lt_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_lt_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_add2() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_atn() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_double() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_inv() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_lcancel() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_mul2() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_pos() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_pow() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_rcancel() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_sin() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nn_square() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nz_abs() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nz_inv() -> @hol_light_kernel.Thm
+
+pub fn real_prop_nz_pow() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_add2() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_atn() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_inv() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_ladd() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_mul2() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_pow() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_radd() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_sin() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_prop_pos_tan() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_abs() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_inv() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_neg() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_neg_v1() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_pow() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_prop_zero_sumsq() -> @hol_light_kernel.Thm
+
+pub fn real_rmul_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn real_sv_abs_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_exp_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_inv_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_ladd_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_lmul_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_ln_1() -> @hol_light_kernel.Thm
+
+pub fn real_sv_neg_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_rmul_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_sqrt_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_tan_0() -> @hol_light_kernel.Thm
+
+pub fn real_sv_tan_pi() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

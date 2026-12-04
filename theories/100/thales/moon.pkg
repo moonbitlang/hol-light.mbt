@@ -1,0 +1,29 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/calc_num",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/sets",
+  "moonbitlang/hol_light/cart",
+  "moonbitlang/hol_light_theories/multivariate/vectors",
+  "moonbitlang/hol_light_theories/multivariate/convex",
+  "moonbitlang/hol_light_solvers/sos",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+warnings = "-text_segment_excceed"
+
+formatter(ignore: [ "thales.mbt" ])

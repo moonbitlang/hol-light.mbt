@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/hol_light_theories/arithmetic/sigmacomplete",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/arithmetic/fol",
+  "moonbitlang/hol_light_theories/arithmetic/definability",
+  "moonbitlang/hol_light_theories/arithmetic/tarski",
+  "moonbitlang/hol_light_theories/arithmetic/arithprov",
+  "moonbitlang/hol_light_theories/arithmetic/godel",
+  "moonbitlang/hol_light_theories/arithmetic/derived",
+  "moonbitlang/hol_light/testkit",
+} for "test"

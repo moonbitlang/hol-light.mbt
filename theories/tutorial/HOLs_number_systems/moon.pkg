@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light_theories/examples/cooper",
+  "moonbitlang/hol_light_solvers/rqe/rqe_main",
+  "moonbitlang/hol_light_solvers/rqe/rqe_make",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+formatter(ignore: [ "HOLs_number_systems.mbt" ])

@@ -1,0 +1,699 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/complexes"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bilinear_complex_mul() -> @hol_light_kernel.Thm
+
+pub fn cnj() -> @hol_light_kernel.Thm
+
+pub fn cnj_add() -> @hol_light_kernel.Thm
+
+pub fn cnj_cnj() -> @hol_light_kernel.Thm
+
+pub fn cnj_cproduct() -> @hol_light_kernel.Thm
+
+pub fn cnj_cx() -> @hol_light_kernel.Thm
+
+pub fn cnj_div() -> @hol_light_kernel.Thm
+
+pub fn cnj_eq_0() -> @hol_light_kernel.Thm
+
+pub fn cnj_eq_cx() -> @hol_light_kernel.Thm
+
+pub fn cnj_ii() -> @hol_light_kernel.Thm
+
+pub fn cnj_inj() -> @hol_light_kernel.Thm
+
+pub fn cnj_inv() -> @hol_light_kernel.Thm
+
+pub fn cnj_mul() -> @hol_light_kernel.Thm
+
+pub fn cnj_neg() -> @hol_light_kernel.Thm
+
+pub fn cnj_pow() -> @hol_light_kernel.Thm
+
+pub fn cnj_sub() -> @hol_light_kernel.Thm
+
+pub fn cnj_vsum() -> @hol_light_kernel.Thm
+
+pub fn complex() -> @hol_light_kernel.Thm
+
+pub fn complex_add() -> @hol_light_kernel.Thm
+
+pub fn complex_add2_sub2() -> @hol_light_kernel.Thm
+
+pub fn complex_add_ac() -> @hol_light_kernel.Thm
+
+pub fn complex_add_assoc() -> @hol_light_kernel.Thm
+
+pub fn complex_add_cnj() -> @hol_light_kernel.Thm
+
+pub fn complex_add_ldistrib() -> @hol_light_kernel.Thm
+
+pub fn complex_add_lid() -> @hol_light_kernel.Thm
+
+pub fn complex_add_linv() -> @hol_light_kernel.Thm
+
+pub fn complex_add_rdistrib() -> @hol_light_kernel.Thm
+
+pub fn complex_add_rid() -> @hol_light_kernel.Thm
+
+pub fn complex_add_rinv() -> @hol_light_kernel.Thm
+
+pub fn complex_add_sub() -> @hol_light_kernel.Thm
+
+pub fn complex_add_sub2() -> @hol_light_kernel.Thm
+
+pub fn complex_add_sym() -> @hol_light_kernel.Thm
+
+pub fn complex_basis() -> @hol_light_kernel.Thm
+
+pub fn complex_cauchy_schwarz_eq() -> @hol_light_kernel.Thm
+
+pub fn complex_cmul() -> @hol_light_kernel.Thm
+
+pub fn complex_diffsq() -> @hol_light_kernel.Thm
+
+pub fn complex_div() -> @hol_light_kernel.Thm
+
+pub fn complex_div_1() -> @hol_light_kernel.Thm
+
+pub fn complex_div_cnj() -> @hol_light_kernel.Thm
+
+pub fn complex_div_eq_0() -> @hol_light_kernel.Thm
+
+pub fn complex_div_lmul() -> @hol_light_kernel.Thm
+
+pub fn complex_div_pow() -> @hol_light_kernel.Thm
+
+pub fn complex_div_pow2() -> @hol_light_kernel.Thm
+
+pub fn complex_div_refl() -> @hol_light_kernel.Thm
+
+pub fn complex_div_rmul() -> @hol_light_kernel.Thm
+
+pub fn complex_entire() -> @hol_light_kernel.Thm
+
+pub fn complex_eq() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_0() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_add_lcancel() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_add_lcancel_0() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_add_rcancel() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_add_rcancel_0() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_inv2() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_mul_lcancel() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_mul_rcancel() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_neg2() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_sub_ladd() -> @hol_light_kernel.Thm
+
+pub fn complex_eq_sub_radd() -> @hol_light_kernel.Thm
+
+pub fn complex_expand() -> @hol_light_kernel.Thm
+
+pub fn complex_field(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_ideal_cofactors(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise) raise
+
+pub fn complex_inv() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_0() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_1() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_cnj() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_div() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_eq_0() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_eq_1() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_ii() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_inv() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_mul() -> @hol_light_kernel.Thm
+
+pub fn complex_inv_neg() -> @hol_light_kernel.Thm
+
+pub fn complex_l1_le_norm() -> @hol_light_kernel.Thm
+
+pub fn complex_linear() -> @hol_light_kernel.Thm
+
+pub fn complex_linear_alt() -> @hol_light_kernel.Thm
+
+pub fn complex_lneg_uniq() -> @hol_light_kernel.Thm
+
+pub fn complex_mul() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_2() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_ac() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_assoc() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_cnj() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_lid() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_linv() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_lneg() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_lzero() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_rid() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_rinv() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_rneg() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_rzero() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_sym() -> @hol_light_kernel.Thm
+
+pub fn complex_neg() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_0() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_add() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_eq_0() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_inv() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_lmul() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_minus1() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_mul2() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_neg() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_rmul() -> @hol_light_kernel.Thm
+
+pub fn complex_neg_sub() -> @hol_light_kernel.Thm
+
+pub fn complex_norm() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_0() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_abs_norm() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_cnj() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_cx() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_div() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_ge_re_im() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_ii() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_inv() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_le_re_im() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_mul() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_num() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_nz() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_pow() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_pow_2() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_triangle_sub() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_vsum_bound() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_vsum_bound_subset() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_vsum_sum_re() -> @hol_light_kernel.Thm
+
+pub fn complex_norm_zero() -> @hol_light_kernel.Thm
+
+pub fn complex_orthogonal_rotation() -> @hol_light_kernel.Thm
+
+pub fn complex_orthogonal_rotoinversion() -> @hol_light_kernel.Thm
+
+pub fn complex_orthogonal_transformation() -> @hol_light_kernel.Thm
+
+pub fn complex_poly_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_poly_clauses() -> @hol_light_kernel.Thm
+
+pub fn complex_poly_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_poly_conv_v1(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_poly_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_poly_neg_clauses() -> @hol_light_kernel.Thm
+
+pub fn complex_poly_neg_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_poly_pow_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_poly_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_polyfun_eq_0() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_eq_const() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_extremal() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_extremal_lemma() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_finite_roots() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_linear_factor() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_linear_factor_root() -> @hol_light_kernel.Thm
+
+pub fn complex_polyfun_rootbound() -> @hol_light_kernel.Thm
+
+pub fn complex_pow() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_1() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_2() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_add() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_div() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_eq_0() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_eq_1() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_ii_2() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_inv() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_mul() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_neg() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_one() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_pow() -> @hol_light_kernel.Thm
+
+pub fn complex_pow_zero() -> @hol_light_kernel.Thm
+
+pub fn complex_rat_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_rat_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_rat_inv_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_rat_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_rat_pow_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_ring(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn complex_rneg_uniq() -> @hol_light_kernel.Thm
+
+pub fn complex_sqnorm() -> @hol_light_kernel.Thm
+
+pub fn complex_sub() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_0() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_add() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_add2() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_ldistrib() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_lneg() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_lzero() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_neg2() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_polyfun() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_polyfun_alt() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_pow() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_pow_l1() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_pow_r1() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_rdistrib() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_refl() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_rneg() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_rzero() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_sub() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_sub2() -> @hol_light_kernel.Thm
+
+pub fn complex_sub_triangle() -> @hol_light_kernel.Thm
+
+pub fn complex_trad() -> @hol_light_kernel.Thm
+
+pub fn complex_v1() -> @hol_light_kernel.Thm
+
+pub fn complex_vec_0() -> @hol_light_kernel.Thm
+
+pub fn convex_real() -> @hol_light_kernel.Thm
+
+pub fn cproduct() -> @hol_light_kernel.Thm
+
+pub fn cproduct_1() -> @hol_light_kernel.Thm
+
+pub fn cproduct_clauses() -> @hol_light_kernel.Thm
+
+pub fn cproduct_clauses_left() -> @hol_light_kernel.Thm
+
+pub fn cproduct_clauses_numseg() -> @hol_light_kernel.Thm
+
+pub fn cproduct_clauses_right() -> @hol_light_kernel.Thm
+
+pub fn cproduct_const() -> @hol_light_kernel.Thm
+
+pub fn cproduct_const_numseg() -> @hol_light_kernel.Thm
+
+pub fn cproduct_eq() -> @hol_light_kernel.Thm
+
+pub fn cproduct_eq_0() -> @hol_light_kernel.Thm
+
+pub fn cproduct_eq_1() -> @hol_light_kernel.Thm
+
+pub fn cproduct_image() -> @hol_light_kernel.Thm
+
+pub fn cproduct_inv() -> @hol_light_kernel.Thm
+
+pub fn cproduct_mul() -> @hol_light_kernel.Thm
+
+pub fn cproduct_offset() -> @hol_light_kernel.Thm
+
+pub fn cproduct_pair() -> @hol_light_kernel.Thm
+
+pub fn cproduct_pow() -> @hol_light_kernel.Thm
+
+pub fn cproduct_reflect() -> @hol_light_kernel.Thm
+
+pub fn cproduct_sing() -> @hol_light_kernel.Thm
+
+pub fn cproduct_superset() -> @hol_light_kernel.Thm
+
+pub fn cproduct_union() -> @hol_light_kernel.Thm
+
+pub fn csqrt() -> @hol_light_kernel.Thm
+
+pub fn csqrt_0() -> @hol_light_kernel.Thm
+
+pub fn csqrt_1() -> @hol_light_kernel.Thm
+
+pub fn csqrt_cx() -> @hol_light_kernel.Thm
+
+pub fn csqrt_eq_0() -> @hol_light_kernel.Thm
+
+pub fn csqrt_principal() -> @hol_light_kernel.Thm
+
+pub fn csqrt_unique() -> @hol_light_kernel.Thm
+
+pub fn csqrt_v1() -> @hol_light_kernel.Thm
+
+pub fn cx_abs() -> @hol_light_kernel.Thm
+
+pub fn cx_add() -> @hol_light_kernel.Thm
+
+pub fn cx_def() -> @hol_light_kernel.Thm
+
+pub fn cx_div() -> @hol_light_kernel.Thm
+
+pub fn cx_im_cnj() -> @hol_light_kernel.Thm
+
+pub fn cx_inj() -> @hol_light_kernel.Thm
+
+pub fn cx_inv() -> @hol_light_kernel.Thm
+
+pub fn cx_mul() -> @hol_light_kernel.Thm
+
+pub fn cx_neg() -> @hol_light_kernel.Thm
+
+pub fn cx_pow() -> @hol_light_kernel.Thm
+
+pub fn cx_product() -> @hol_light_kernel.Thm
+
+pub fn cx_re_cnj() -> @hol_light_kernel.Thm
+
+pub fn cx_sqrt() -> @hol_light_kernel.Thm
+
+pub fn cx_sub() -> @hol_light_kernel.Thm
+
+pub fn dest_complex_const(@hol_light_kernel.Term) -> @num.Num raise
+
+pub fn dim_real() -> @hol_light_kernel.Thm
+
+pub fn dist_cx() -> @hol_light_kernel.Thm
+
+pub fn dot_cnj() -> @hol_light_kernel.Thm
+
+pub fn dot_complex_mul_cnj() -> @hol_light_kernel.Thm
+
+pub fn exists_cnj() -> @hol_light_kernel.Thm
+
+pub fn exists_complex() -> @hol_light_kernel.Thm
+
+pub fn exists_real() -> @hol_light_kernel.Thm
+
+pub fn forall_cnj() -> @hol_light_kernel.Thm
+
+pub fn forall_complex() -> @hol_light_kernel.Thm
+
+pub fn forall_real() -> @hol_light_kernel.Thm
+
+pub fn ii() -> @hol_light_kernel.Thm
+
+pub fn ii_nz() -> @hol_light_kernel.Thm
+
+pub fn im() -> @hol_light_kernel.Thm
+
+pub fn im_add() -> @hol_light_kernel.Thm
+
+pub fn im_cmul() -> @hol_light_kernel.Thm
+
+pub fn im_cnj() -> @hol_light_kernel.Thm
+
+pub fn im_complex_div_eq_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_div_ge_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_div_gt_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_div_le_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_div_lt_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_inv_eq_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_inv_ge_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_inv_gt_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_inv_le_0() -> @hol_light_kernel.Thm
+
+pub fn im_complex_inv_lt_0() -> @hol_light_kernel.Thm
+
+pub fn im_cx() -> @hol_light_kernel.Thm
+
+pub fn im_def() -> @hol_light_kernel.Thm
+
+pub fn im_div_cx() -> @hol_light_kernel.Thm
+
+pub fn im_ii() -> @hol_light_kernel.Thm
+
+pub fn im_mul_cx() -> @hol_light_kernel.Thm
+
+pub fn im_mul_ii() -> @hol_light_kernel.Thm
+
+pub fn im_neg() -> @hol_light_kernel.Thm
+
+pub fn im_sub() -> @hol_light_kernel.Thm
+
+pub fn im_vsum() -> @hol_light_kernel.Thm
+
+pub fn image_cx() -> @hol_light_kernel.Thm
+
+pub fn in_segment_cx() -> @hol_light_kernel.Thm
+
+pub fn in_segment_cx_gen() -> @hol_light_kernel.Thm
+
+pub fn interior_real() -> @hol_light_kernel.Thm
+
+pub fn is_complex_const(@hol_light_kernel.Term) -> Bool raise
+
+pub fn linear_cnj() -> @hol_light_kernel.Thm
+
+pub fn linear_complex_lmul() -> @hol_light_kernel.Thm
+
+pub fn linear_complex_mul() -> @hol_light_kernel.Thm
+
+pub fn linear_complex_rmul() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mk_complex_const(@num.Num) -> @hol_light_kernel.Term raise
+
+pub fn monoidal_complex_mul() -> @hol_light_kernel.Thm
+
+pub fn neutral_complex_mul() -> @hol_light_kernel.Thm
+
+pub fn norm_cproduct() -> @hol_light_kernel.Thm
+
+pub fn orthogonal_transformation_cnj() -> @hol_light_kernel.Thm
+
+pub fn orthogonal_transformation_complex_mul() -> @hol_light_kernel.Thm
+
+pub fn pow_2_csqrt() -> @hol_light_kernel.Thm
+
+pub fn prioritize_complex(Unit) -> Unit raise
+
+pub fn re() -> @hol_light_kernel.Thm
+
+pub fn re_add() -> @hol_light_kernel.Thm
+
+pub fn re_cmul() -> @hol_light_kernel.Thm
+
+pub fn re_cnj() -> @hol_light_kernel.Thm
+
+pub fn re_complex_div_eq_0() -> @hol_light_kernel.Thm
+
+pub fn re_complex_div_ge_0() -> @hol_light_kernel.Thm
+
+pub fn re_complex_div_gt_0() -> @hol_light_kernel.Thm
+
+pub fn re_complex_div_le_0() -> @hol_light_kernel.Thm
+
+pub fn re_complex_div_lt_0() -> @hol_light_kernel.Thm
+
+pub fn re_complex_inv_ge_0() -> @hol_light_kernel.Thm
+
+pub fn re_complex_inv_gt_0() -> @hol_light_kernel.Thm
+
+pub fn re_csqrt() -> @hol_light_kernel.Thm
+
+pub fn re_cx() -> @hol_light_kernel.Thm
+
+pub fn re_def() -> @hol_light_kernel.Thm
+
+pub fn re_div_cx() -> @hol_light_kernel.Thm
+
+pub fn re_ii() -> @hol_light_kernel.Thm
+
+pub fn re_mul_cx() -> @hol_light_kernel.Thm
+
+pub fn re_mul_ii() -> @hol_light_kernel.Thm
+
+pub fn re_neg() -> @hol_light_kernel.Thm
+
+pub fn re_pos_segment() -> @hol_light_kernel.Thm
+
+pub fn re_sub() -> @hol_light_kernel.Thm
+
+pub fn re_vsum() -> @hol_light_kernel.Thm
+
+pub fn real() -> @hol_light_kernel.Thm
+
+pub fn real_add() -> @hol_light_kernel.Thm
+
+pub fn real_cnj() -> @hol_light_kernel.Thm
+
+pub fn real_cx() -> @hol_light_kernel.Thm
+
+pub fn real_div() -> @hol_light_kernel.Thm
+
+pub fn real_exists() -> @hol_light_kernel.Thm
+
+pub fn real_imp_cnj() -> @hol_light_kernel.Thm
+
+pub fn real_inv() -> @hol_light_kernel.Thm
+
+pub fn real_inv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_mul() -> @hol_light_kernel.Thm
+
+pub fn real_mul_cnj() -> @hol_light_kernel.Thm
+
+pub fn real_mul_cx() -> @hol_light_kernel.Thm
+
+pub fn real_neg() -> @hol_light_kernel.Thm
+
+pub fn real_norm() -> @hol_light_kernel.Thm
+
+pub fn real_norm_pos() -> @hol_light_kernel.Thm
+
+pub fn real_pow() -> @hol_light_kernel.Thm
+
+pub fn real_segment() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_im_complex_div() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_re_complex_div() -> @hol_light_kernel.Thm
+
+pub fn real_sub() -> @hol_light_kernel.Thm
+
+pub fn real_v1() -> @hol_light_kernel.Thm
+
+pub fn real_vsum() -> @hol_light_kernel.Thm
+
+pub fn sgn_re_complex_inv() -> @hol_light_kernel.Thm
+
+pub fn simple_complex_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn simple_complex_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn subspace_real() -> @hol_light_kernel.Thm
+
+pub fn vsum_complex_lmul() -> @hol_light_kernel.Thm
+
+pub fn vsum_complex_rmul() -> @hol_light_kernel.Thm
+
+pub fn vsum_cx() -> @hol_light_kernel.Thm
+
+pub fn vsum_cx_numseg() -> @hol_light_kernel.Thm
+
+pub fn vsum_gp() -> @hol_light_kernel.Thm
+
+pub fn vsum_gp_basic() -> @hol_light_kernel.Thm
+
+pub fn vsum_gp_multiplied() -> @hol_light_kernel.Thm
+
+pub fn vsum_gp_offset() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

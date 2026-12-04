@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/probability/random_variables"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn distribution() -> @hol_light_kernel.Thm
+
+pub fn distribution_countably_additive() -> @hol_light_kernel.Thm
+
+pub fn distribution_empty() -> @hol_light_kernel.Thm
+
+pub fn distribution_in_events() -> @hol_light_kernel.Thm
+
+pub fn distribution_le_1() -> @hol_light_kernel.Thm
+
+pub fn distribution_mono() -> @hol_light_kernel.Thm
+
+pub fn distribution_pos() -> @hol_light_kernel.Thm
+
+pub fn distribution_univ() -> @hol_light_kernel.Thm
+
+pub fn increasing_a0_disjoint_diffs() -> @hol_light_kernel.Thm
+
+pub fn increasing_mono() -> @hol_light_kernel.Thm
+
+pub fn increasing_union_decomp() -> @hol_light_kernel.Thm
+
+pub fn indicator_fn() -> @hol_light_kernel.Thm
+
+pub fn joint_distribution_fn() -> @hol_light_kernel.Thm
+
+pub fn joint_distribution_sym() -> @hol_light_kernel.Thm
+
+pub fn joint_rectangle_in_events() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn prob_continuity_from_above() -> @hol_light_kernel.Thm
+
+pub fn prob_continuity_from_below() -> @hol_light_kernel.Thm
+
+pub fn prob_finite_indexed_union_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_finite_subadditive() -> @hol_light_kernel.Thm
+
+pub fn prob_indexed_inter_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_indexed_union_in_events() -> @hol_light_kernel.Thm
+
+pub fn random_variable() -> @hol_light_kernel.Thm
+
+pub fn random_variable_borel_measurable_compose() -> @hol_light_kernel.Thm
+
+pub fn random_variable_const() -> @hol_light_kernel.Thm
+
+pub fn random_variable_continuous_map_compose() -> @hol_light_kernel.Thm
+
+pub fn random_variable_gt_sufficient() -> @hol_light_kernel.Thm
+
+pub fn random_variable_limit() -> @hol_light_kernel.Thm
+
+pub fn random_variable_neg() -> @hol_light_kernel.Thm
+
+pub fn random_variable_preimage_borel_in() -> @hol_light_kernel.Thm
+
+pub fn random_variable_scale() -> @hol_light_kernel.Thm
+
+pub fn real_open_countable_union_real_interval() -> @hol_light_kernel.Thm
+
+pub fn rv_limit_gt_eq() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_ge() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_gt() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_le() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_lt() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_lt_eq_unions() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_real_interval() -> @hol_light_kernel.Thm
+
+pub fn rv_preimage_real_open() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

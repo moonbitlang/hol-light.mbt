@@ -1,0 +1,312 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/lists"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn all() -> @hol_light_kernel.Thm
+
+pub fn all2() -> @hol_light_kernel.Thm
+
+pub fn all2_all() -> @hol_light_kernel.Thm
+
+pub fn all2_and_right() -> @hol_light_kernel.Thm
+
+pub fn all2_def() -> @hol_light_kernel.Thm
+
+pub fn all2_map() -> @hol_light_kernel.Thm
+
+pub fn all2_map2() -> @hol_light_kernel.Thm
+
+pub fn all_append() -> @hol_light_kernel.Thm
+
+pub fn all_el() -> @hol_light_kernel.Thm
+
+pub fn all_eq() -> @hol_light_kernel.Thm
+
+pub fn all_filter() -> @hol_light_kernel.Thm
+
+pub fn all_imp() -> @hol_light_kernel.Thm
+
+pub fn all_map() -> @hol_light_kernel.Thm
+
+pub fn all_mem() -> @hol_light_kernel.Thm
+
+pub fn all_mp() -> @hol_light_kernel.Thm
+
+pub fn all_t() -> @hol_light_kernel.Thm
+
+pub fn allpairs() -> @hol_light_kernel.Thm
+
+pub fn allpairs_eq() -> @hol_light_kernel.Thm
+
+pub fn allpairs_map() -> @hol_light_kernel.Thm
+
+pub fn allpairs_mem() -> @hol_light_kernel.Thm
+
+pub fn allpairs_sym() -> @hol_light_kernel.Thm
+
+pub fn and_all() -> @hol_light_kernel.Thm
+
+pub fn and_all2() -> @hol_light_kernel.Thm
+
+pub fn append() -> @hol_light_kernel.Thm
+
+pub fn append_assoc() -> @hol_light_kernel.Thm
+
+pub fn append_butlast_last() -> @hol_light_kernel.Thm
+
+pub fn append_eq_nil() -> @hol_light_kernel.Thm
+
+pub fn append_lcancel() -> @hol_light_kernel.Thm
+
+pub fn append_nil() -> @hol_light_kernel.Thm
+
+pub fn append_rcancel() -> @hol_light_kernel.Thm
+
+pub fn append_sing() -> @hol_light_kernel.Thm
+
+pub fn assoc() -> @hol_light_kernel.Thm
+
+pub fn butlast() -> @hol_light_kernel.Thm
+
+pub fn butlast_append() -> @hol_light_kernel.Thm
+
+pub fn butlast_clauses() -> @hol_light_kernel.Thm
+
+pub fn char_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn char_induct() -> @hol_light_kernel.Thm
+
+pub fn char_recursion() -> @hol_light_kernel.Thm
+
+pub fn cons_11() -> @hol_light_kernel.Thm
+
+pub fn cons_hd_tl() -> @hol_light_kernel.Thm
+
+pub fn dest_char(@hol_light_kernel.Term) -> Char raise
+
+pub fn dest_string(@hol_light_kernel.Term) -> String raise
+
+pub fn el() -> @hol_light_kernel.Thm
+
+pub fn el_append() -> @hol_light_kernel.Thm
+
+pub fn el_cons() -> @hol_light_kernel.Thm
+
+pub fn el_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn el_list_of_seq() -> @hol_light_kernel.Thm
+
+pub fn el_map() -> @hol_light_kernel.Thm
+
+pub fn el_map2() -> @hol_light_kernel.Thm
+
+pub fn el_tl() -> @hol_light_kernel.Thm
+
+pub fn ex() -> @hol_light_kernel.Thm
+
+pub fn ex_imp() -> @hol_light_kernel.Thm
+
+pub fn ex_map() -> @hol_light_kernel.Thm
+
+pub fn ex_mem() -> @hol_light_kernel.Thm
+
+pub fn exists_ex() -> @hol_light_kernel.Thm
+
+pub fn filter() -> @hol_light_kernel.Thm
+
+pub fn filter_append() -> @hol_light_kernel.Thm
+
+pub fn filter_map() -> @hol_light_kernel.Thm
+
+pub fn forall_all() -> @hol_light_kernel.Thm
+
+pub fn hd() -> @hol_light_kernel.Thm
+
+pub fn hd_append() -> @hol_light_kernel.Thm
+
+pub fn hd_reverse() -> @hol_light_kernel.Thm
+
+pub fn injective_map() -> @hol_light_kernel.Thm
+
+pub fn itlist() -> @hol_light_kernel.Thm
+
+pub fn itlist2() -> @hol_light_kernel.Thm
+
+pub fn itlist2_def() -> @hol_light_kernel.Thm
+
+pub fn itlist_append() -> @hol_light_kernel.Thm
+
+pub fn itlist_extra() -> @hol_light_kernel.Thm
+
+pub fn last() -> @hol_light_kernel.Thm
+
+pub fn last_append() -> @hol_light_kernel.Thm
+
+pub fn last_clauses() -> @hol_light_kernel.Thm
+
+pub fn last_el() -> @hol_light_kernel.Thm
+
+pub fn last_reverse() -> @hol_light_kernel.Thm
+
+pub fn length() -> @hol_light_kernel.Thm
+
+pub fn length_append() -> @hol_light_kernel.Thm
+
+pub fn length_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn length_eq_cons() -> @hol_light_kernel.Thm
+
+pub fn length_eq_list_of_seq() -> @hol_light_kernel.Thm
+
+pub fn length_eq_nil() -> @hol_light_kernel.Thm
+
+pub fn length_filter() -> @hol_light_kernel.Thm
+
+pub fn length_list_of_seq() -> @hol_light_kernel.Thm
+
+pub fn length_map() -> @hol_light_kernel.Thm
+
+pub fn length_map2() -> @hol_light_kernel.Thm
+
+pub fn length_replicate() -> @hol_light_kernel.Thm
+
+pub fn length_reverse() -> @hol_light_kernel.Thm
+
+pub fn length_tl() -> @hol_light_kernel.Thm
+
+pub fn length_zip() -> @hol_light_kernel.Thm
+
+pub fn list_cases() -> @hol_light_kernel.Thm
+
+pub fn list_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn list_eq() -> @hol_light_kernel.Thm
+
+pub fn list_induct_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn list_of_seq() -> @hol_light_kernel.Thm
+
+pub fn list_of_seq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn list_of_seq_eq_nil() -> @hol_light_kernel.Thm
+
+pub fn list_of_seq_eq_self() -> @hol_light_kernel.Thm
+
+pub fn list_of_seq_v1() -> @hol_light_kernel.Thm
+
+pub fn map() -> @hol_light_kernel.Thm
+
+pub fn map2() -> @hol_light_kernel.Thm
+
+pub fn map2_def() -> @hol_light_kernel.Thm
+
+pub fn map_append() -> @hol_light_kernel.Thm
+
+pub fn map_eq() -> @hol_light_kernel.Thm
+
+pub fn map_eq_all2() -> @hol_light_kernel.Thm
+
+pub fn map_eq_degen() -> @hol_light_kernel.Thm
+
+pub fn map_eq_nil() -> @hol_light_kernel.Thm
+
+pub fn map_fst_zip() -> @hol_light_kernel.Thm
+
+pub fn map_i() -> @hol_light_kernel.Thm
+
+pub fn map_id() -> @hol_light_kernel.Thm
+
+pub fn map_list_of_seq() -> @hol_light_kernel.Thm
+
+pub fn map_o() -> @hol_light_kernel.Thm
+
+pub fn map_reverse() -> @hol_light_kernel.Thm
+
+pub fn map_snd_zip() -> @hol_light_kernel.Thm
+
+pub fn mem() -> @hol_light_kernel.Thm
+
+pub fn mem_append() -> @hol_light_kernel.Thm
+
+pub fn mem_append_decompose() -> @hol_light_kernel.Thm
+
+pub fn mem_append_decompose_left() -> @hol_light_kernel.Thm
+
+pub fn mem_assoc() -> @hol_light_kernel.Thm
+
+pub fn mem_el() -> @hol_light_kernel.Thm
+
+pub fn mem_exists_el() -> @hol_light_kernel.Thm
+
+pub fn mem_filter() -> @hol_light_kernel.Thm
+
+pub fn mem_map() -> @hol_light_kernel.Thm
+
+pub fn mem_replicate() -> @hol_light_kernel.Thm
+
+pub fn mk_char(Char) -> @hol_light_kernel.Term raise
+
+pub fn mk_cons(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_flist(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
+
+pub fn mk_list(@list.List[@hol_light_kernel.Term], @hol_light_kernel.HolType) -> @hol_light_kernel.Term raise
+
+pub fn mk_string(String) -> @hol_light_kernel.Term raise
+
+pub fn mono_all() -> @hol_light_kernel.Thm
+
+pub fn mono_all2() -> @hol_light_kernel.Thm
+
+pub fn not_all() -> @hol_light_kernel.Thm
+
+pub fn not_cons_nil() -> @hol_light_kernel.Thm
+
+pub fn not_ex() -> @hol_light_kernel.Thm
+
+pub fn null() -> @hol_light_kernel.Thm
+
+pub fn pairwise() -> @hol_light_kernel.Thm
+
+pub fn pairwise_append() -> @hol_light_kernel.Thm
+
+pub fn pairwise_implies() -> @hol_light_kernel.Thm
+
+pub fn pairwise_map() -> @hol_light_kernel.Thm
+
+pub fn pairwise_transitive() -> @hol_light_kernel.Thm
+
+pub fn replicate() -> @hol_light_kernel.Thm
+
+pub fn reverse() -> @hol_light_kernel.Thm
+
+pub fn reverse_append() -> @hol_light_kernel.Thm
+
+pub fn reverse_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn reverse_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn reverse_reverse() -> @hol_light_kernel.Thm
+
+pub fn string_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn surjective_map() -> @hol_light_kernel.Thm
+
+pub fn tl() -> @hol_light_kernel.Thm
+
+pub fn zip() -> @hol_light_kernel.Thm
+
+pub fn zip_def() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

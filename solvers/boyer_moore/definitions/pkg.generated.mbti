@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/definitions"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn[TA, TB, TC, TD] good_properties(TA, TB, TC, TD) -> Bool
+
+pub fn hide_fun_call(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn is_explicit_value(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_subterm(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn more_explicit_values(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn no_new_terms(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise
+
+pub fn recursive_calls(String, @hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

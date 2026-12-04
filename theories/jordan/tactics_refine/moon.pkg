@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light_library/analysis",
+  "moonbitlang/hol_light_library/transc",
+  "moonbitlang/hol_light_theories/examples/polylog",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "tactics_refine.mbt" ])

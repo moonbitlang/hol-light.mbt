@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/kernel"
+package "moonbitlang/hol_light_kernel"
 
 import {
   "moonbitlang/core/debug",

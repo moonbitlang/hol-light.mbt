@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/gcd"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn egcd() -> @hol_light_kernel.Thm
+
+pub fn egcd_gcd() -> @hol_light_kernel.Thm
+
+pub fn egcd_invariant() -> @hol_light_kernel.Thm
+
+pub fn egcd_v1() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/independence"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn between_collinear_ddist_eq() -> @hol_light_kernel.Thm
+
+pub fn between_kleinify_moebius() -> @hol_light_kernel.Thm
+
+pub fn collinear_kleinify_moebius() -> @hol_light_kernel.Thm
+
+pub fn continuous_at_lift_ddist() -> @hol_light_kernel.Thm
+
+pub fn ddist() -> @hol_light_kernel.Thm
+
+pub fn ddist_congruent_triples_0() -> @hol_light_kernel.Thm
+
+pub fn ddist_eq_0() -> @hol_light_kernel.Thm
+
+pub fn ddist_eq_origin() -> @hol_light_kernel.Thm
+
+pub fn ddist_increases_online() -> @hol_light_kernel.Thm
+
+pub fn ddist_kleinify() -> @hol_light_kernel.Thm
+
+pub fn ddist_kleinify_eq() -> @hol_light_kernel.Thm
+
+pub fn ddist_kleinify_moebius() -> @hol_light_kernel.Thm
+
+pub fn ddist_pos_le() -> @hol_light_kernel.Thm
+
+pub fn ddist_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn ddist_refl() -> @hol_light_kernel.Thm
+
+pub fn ddist_sym() -> @hol_light_kernel.Thm
+
+pub fn dest_plane_eq() -> @hol_light_kernel.Thm
+
+pub fn dest_plane_norm_lt() -> @hol_light_kernel.Thm
+
+pub fn exists_dest_plane() -> @hol_light_kernel.Thm
+
+pub fn forall_dest_plane() -> @hol_light_kernel.Thm
+
+pub fn hyperbolic_isometry() -> @hol_light_kernel.Thm
+
+pub fn hyperbolic_midpoint() -> @hol_light_kernel.Thm
+
+pub fn hyperbolic_translation() -> @hol_light_kernel.Thm
+
+pub fn kleinify() -> @hol_light_kernel.Thm
+
+pub fn kleinify_0() -> @hol_light_kernel.Thm
+
+pub fn kleinify_poincarify() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn norm_kleinify() -> @hol_light_kernel.Thm
+
+pub fn norm_kleinify_lt() -> @hol_light_kernel.Thm
+
+pub fn norm_kleinify_moebius_lt() -> @hol_light_kernel.Thm
+
+pub fn norm_poincarify_lt() -> @hol_light_kernel.Thm
+
+pub fn not_tarski_axiom_10_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn pbetween() -> @hol_light_kernel.Thm
+
+pub fn pdist() -> @hol_light_kernel.Thm
+
+pub fn plane_tybij() -> @hol_light_kernel.Thm
+
+pub fn poincarify() -> @hol_light_kernel.Thm
+
+pub fn poincarify_0() -> @hol_light_kernel.Thm
+
+pub fn poincarify_kleinify() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_11_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_1_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_2_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_3_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_4_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_5_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_6_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_7_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_8_noneuclidean() -> @hol_light_kernel.Thm
+
+pub fn tarski_axiom_9_noneuclidean() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

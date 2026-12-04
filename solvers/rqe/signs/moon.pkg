@@ -1,0 +1,26 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/calc_int",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light_solvers/rqe/rqe_lib",
+  "moonbitlang/hol_light_solvers/rqe/rqe_tactics_ext",
+  "moonbitlang/hol_light_solvers/rqe/basic",
+  "moonbitlang/hol_light_solvers/rqe/rqe_real",
+  "moonbitlang/hol_light_solvers/rqe/poly_ext",
+  "moonbitlang/hol_light_solvers/rqe/signs_thms",
+  "moonbitlang/hol_light_solvers/rqe/matinsert",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "signs.mbt" ])

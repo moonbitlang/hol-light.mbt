@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/nets",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/core/list",
+  "moonbitlang/core/encoding/utf8",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+} for "test"

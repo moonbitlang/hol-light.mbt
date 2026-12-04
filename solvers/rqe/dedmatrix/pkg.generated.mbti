@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/dedmatrix"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn add_infinities(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @hol_light_kernel.Thm), (@hol_light_kernel.Term, @hol_light_kernel.Thm)) raise
+
+pub fn add_infinities_v1(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @hol_light_kernel.Thm), (@hol_light_kernel.Term, @hol_light_kernel.Thm)) raise) raise) raise) raise
+
+pub fn aitdiff() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn aitmat() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn aitnorm() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn aitvars() -> @ref.Ref[@list.List[@hol_light_kernel.Term]]
+
+pub fn appendize(@hol_light_kernel.Term, Int64) -> @hol_light_kernel.Thm raise
+
+pub fn dedmatrix(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm], @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm, @hol_light_kernel.Thm, (@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise) raise, @hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise
+
+pub fn get_dirs(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn get_sing_dirs(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn prove_nonconstant(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn remove_column1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn remove_column1_v1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn remove_infinities(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn remove_infinities_v1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn tcont() -> @ref.Ref[(@hol_light_kernel.Thm) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]) -> @hol_light_kernel.Thm raise) raise]
+
+pub fn tdiff() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn tdivs() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
+
+pub fn tex() -> @ref.Ref[@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)]]
+
+pub fn tmat() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn tnorm() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn tsgns() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
+
+pub fn tvars() -> @ref.Ref[@list.List[@hol_light_kernel.Term]]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

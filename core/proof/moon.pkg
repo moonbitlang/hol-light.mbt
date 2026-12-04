@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/holby",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/bool",
+} for "test"

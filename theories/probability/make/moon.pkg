@@ -1,0 +1,20 @@
+import {
+  "moonbitlang/hol_light_theories/probability/distributions",
+}
+
+warnings = "-text_segment_excceed"
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/probability/probability_measure",
+  "moonbitlang/hol_light_theories/probability/random_variables",
+  "moonbitlang/hol_light_theories/probability/independence",
+  "moonbitlang/hol_light_theories/probability/expectation",
+  "moonbitlang/hol_light_theories/probability/martingales",
+  "moonbitlang/hol_light_theories/probability/martingale_convergence",
+  "moonbitlang/hol_light_theories/probability/characteristic_functions",
+  "moonbitlang/hol_light_theories/probability/clt",
+  "moonbitlang/hol_light_theories/probability/ergodic",
+  "moonbitlang/hol_light/testkit",
+} for "test"

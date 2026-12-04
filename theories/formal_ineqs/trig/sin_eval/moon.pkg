@@ -1,0 +1,23 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light_theories/multivariate/transcendentals",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_functions",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_vars",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/interval_arith",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_float",
+  "moonbitlang/hol_light_theories/formal_ineqs/trig/atn_eval",
+  "moonbitlang/hol_light_theories/formal_ineqs/trig/cos_eval",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "sin_eval.mbt" ])

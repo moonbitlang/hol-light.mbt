@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/term_syntax/internal/grammar",
+  "moonbitlang/core/list",
+  "moonbitlang/core/debug",
+}
+
+import {
+  "moonbitlang/hol_light/define",
+} for "test"

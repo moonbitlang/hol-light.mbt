@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/irrelevance"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn[TA : Compare] build_disj((@list.List[(@hol_light_kernel.Term, TA)], @list.List[(@hol_light_kernel.Term, TA)]), @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn contains_recursive_fun(@list.List[@hol_light_kernel.Term]) -> Bool raise
+
+pub fn disj_disch(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disj_imp(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disj_undisch(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn find_irrelevant_literals(@hol_light_kernel.Term) -> (@list.List[(@hol_light_kernel.Term, Int64)], @list.List[(@hol_light_kernel.Term, Int64)]) raise
+
+pub fn imp_elim(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn irrelevance_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn is_singleton_rec_app(@list.List[@hol_light_kernel.Term]) -> Bool raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn[TA, TB : Compare] merge_numbered_lists(@list.List[(TA, TB)], @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
+
+pub fn[TA : Compare] partition_literals(@list.List[(@hol_light_kernel.Term, TA)]) -> @list.List[@list.List[(@hol_light_kernel.Term, TA)]] raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,24 +1,24 @@
 import {
-  "bobzhang/hol_light/term_syntax",
-  "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/basics",
-  "bobzhang/hol_light/printer",
-  "bobzhang/hol_light/preterm",
-  "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/bool",
-  "bobzhang/hol_light/tactics",
-  "bobzhang/hol_light/simp",
-  "bobzhang/hol_light/class",
-  "bobzhang/hol_light/grobner",
-  "bobzhang/hol_light/calc_rat",
-  "bobzhang/hol_light/int",
-  "bobzhang/hol_light/define",
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/grobner",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/define",
   "moonbitlang/core/list",
 }
 
 import {
-  "bobzhang/hol_light/testkit",
+  "moonbitlang/hol_light/testkit",
 } for "test"
 
 formatter(ignore: [ "q.mbt" ])

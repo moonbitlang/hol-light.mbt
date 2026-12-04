@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/cantor"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn cantor() -> @hol_light_kernel.Thm
+
+pub fn cantor_johnstone() -> @hol_light_kernel.Thm
+
+pub fn cantor_lawvere() -> @hol_light_kernel.Thm
+
+pub fn cantor_taylor() -> @hol_light_kernel.Thm
+
+pub fn cantor_thm_inj() -> @hol_light_kernel.Thm
+
+pub fn cantor_thm_inj_p() -> @hol_light_kernel.Thm
+
+pub fn cantor_thm_surj() -> @hol_light_kernel.Thm
+
+pub fn cantor_v1() -> @hol_light_kernel.Thm
+
+pub fn injective_surjective_preimage() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn surjective_compose() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

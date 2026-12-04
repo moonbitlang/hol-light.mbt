@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/isoperimetric"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn green_area_theorem() -> @hol_light_kernel.Thm
+
+pub fn isoperimetric_convexification() -> @hol_light_kernel.Thm
+
+pub fn isoperimetric_convexification_1() -> @hol_light_kernel.Thm
+
+pub fn isoperimetric_theorem() -> @hol_light_kernel.Thm
+
+pub fn isoperimetric_theorem_convex() -> @hol_light_kernel.Thm
+
+pub fn lemma1() -> @hol_light_kernel.Thm
+
+pub fn lemma2() -> @hol_light_kernel.Thm
+
+pub fn lemma3() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn real_hoelder_bound_2() -> @hol_light_kernel.Thm
+
+pub fn scaled_wirtinger_inequality() -> @hol_light_kernel.Thm
+
+pub fn step_lemma() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_inequality() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

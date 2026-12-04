@@ -1,0 +1,22 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/realarith",
+  "moonbitlang/hol_light/real",
+  "moonbitlang/hol_light_library/analysis",
+  "moonbitlang/hol_light_library/transc",
+  "moonbitlang/hol_light_theories/jordan/tactics_refine",
+  "moonbitlang/hol_light_theories/jordan/parse_ext_override_interface",
+  "moonbitlang/hol_light_theories/jordan/real_ext_geom_series",
+  "moonbitlang/hol_light_solvers/rqe/num_calc_simp",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "real_ext.mbt" ])

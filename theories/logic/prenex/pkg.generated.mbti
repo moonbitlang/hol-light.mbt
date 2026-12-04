@@ -1,0 +1,113 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/prenex"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn formsubst_structure_exists() -> @hol_light_kernel.Thm
+
+pub fn formsubst_structure_lemma() -> @hol_light_kernel.Thm
+
+pub fn formsubst_structure_not() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn ppat() -> @hol_light_kernel.Thm
+
+pub fn ppat_def() -> @hol_light_kernel.Thm
+
+pub fn prenex() -> @hol_light_kernel.Thm
+
+pub fn prenex_cases() -> @hol_light_kernel.Thm
+
+pub fn prenex_def() -> @hol_light_kernel.Thm
+
+pub fn prenex_distinct() -> @hol_light_kernel.Thm
+
+pub fn prenex_duality_lemmas() -> @hol_light_kernel.Thm
+
+pub fn prenex_formsubst() -> @hol_light_kernel.Thm
+
+pub fn prenex_formsubst_lemma() -> @hol_light_kernel.Thm
+
+pub fn prenex_induct() -> @hol_light_kernel.Thm
+
+pub fn prenex_induct_not() -> @hol_light_kernel.Thm
+
+pub fn prenex_left() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_existence() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_exists() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_exists_fv() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_exists_language() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_forall() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_forall_fv() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_forall_language() -> @hol_light_kernel.Thm
+
+pub fn prenex_left_thm() -> @hol_light_kernel.Thm
+
+pub fn prenex_lemma_exists() -> @hol_light_kernel.Thm
+
+pub fn prenex_lemma_forall() -> @hol_light_kernel.Thm
+
+pub fn prenex_right() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_existence() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_exists() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_exists_fv() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_exists_language() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_forall() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_forall_fv() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_forall_language() -> @hol_light_kernel.Thm
+
+pub fn prenex_right_thm() -> @hol_light_kernel.Thm
+
+pub fn prenex_rules() -> @hol_light_kernel.Thm
+
+pub fn prenex_thm() -> @hol_light_kernel.Thm
+
+pub fn qfree() -> @hol_light_kernel.Thm
+
+pub fn qfree_bv_empty() -> @hol_light_kernel.Thm
+
+pub fn qfree_formsubst() -> @hol_light_kernel.Thm
+
+pub fn qfree_v1() -> @hol_light_kernel.Thm
+
+pub fn size() -> @hol_light_kernel.Thm
+
+pub fn size_formsubst() -> @hol_light_kernel.Thm
+
+pub fn size_rec() -> @hol_light_kernel.Thm
+
+pub fn size_v1() -> @hol_light_kernel.Thm
+
+pub fn universal_cases() -> @hol_light_kernel.Thm
+
+pub fn universal_induct() -> @hol_light_kernel.Thm
+
+pub fn universal_rules() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

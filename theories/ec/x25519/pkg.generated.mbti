@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/x25519"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn curve25519x() -> @hol_light_kernel.Thm
+
+pub fn curve25519x_curve25519() -> @hol_light_kernel.Thm
+
+pub fn curve25519x_curve25519_group() -> @hol_light_kernel.Thm
+
+pub fn curve25519x_group() -> @hol_light_kernel.Thm
+
+pub fn curve25519x_group_gen() -> @hol_light_kernel.Thm
+
+pub fn curve25519x_group_v1() -> @hol_light_kernel.Thm
+
+pub fn field_quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn field_sqintmod_field() -> @hol_light_kernel.Thm
+
+pub fn group_pow_curve25519x_torsion() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn montgomery_nonsingular_curve25519x() -> @hol_light_kernel.Thm
+
+pub fn montgomery_nonsingular_curve25519x_gen() -> @hol_light_kernel.Thm
+
+pub fn purex25519() -> @hol_light_kernel.Thm
+
+pub fn purex25519_bound() -> @hol_light_kernel.Thm
+
+pub fn purex25519_def() -> @hol_light_kernel.Thm
+
+pub fn purex25519_ladder() -> @hol_light_kernel.Thm
+
+pub fn purex25519_mod() -> @hol_light_kernel.Thm
+
+pub fn purex25519_unique() -> @hol_light_kernel.Thm
+
+pub fn purex25519_unique_imp() -> @hol_light_kernel.Thm
+
+pub fn purex25519_v1() -> @hol_light_kernel.Thm
+
+pub fn quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn quadratic_extension_v1() -> @hol_light_kernel.Thm
+
+pub fn rfcx25519() -> @hol_light_kernel.Thm
+
+pub fn rfcx25519_base_nonzero() -> @hol_light_kernel.Thm
+
+pub fn rfcx25519_purex25519() -> @hol_light_kernel.Thm
+
+pub fn ring_char_quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn ring_char_sqintmod_field() -> @hol_light_kernel.Thm
+
+pub fn ring_homomorphism_into_quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn ring_monomorphism_into_quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn ring_of_int_quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn ring_of_num_quadratic_extension() -> @hol_light_kernel.Thm
+
+pub fn specially_nonsingular_curve25519x() -> @hol_light_kernel.Thm
+
+pub fn sqintmod_field() -> @hol_light_kernel.Thm
+
+pub fn square_roots_sqintmod_field() -> @hol_light_kernel.Thm
+
+pub fn x25519_ladder() -> @hol_light_kernel.Thm
+
+pub fn x25519_ladderstep() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

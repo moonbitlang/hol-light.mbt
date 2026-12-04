@@ -1,0 +1,145 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/birkhoff"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn all2_sym() -> @hol_light_kernel.Thm
+
+pub fn aprovable_cases() -> @hol_light_kernel.Thm
+
+pub fn aprovable_induct() -> @hol_light_kernel.Thm
+
+pub fn aprovable_rules() -> @hol_light_kernel.Thm
+
+pub fn cprovable_cases() -> @hol_light_kernel.Thm
+
+pub fn cprovable_induct() -> @hol_light_kernel.Thm
+
+pub fn cprovable_provable() -> @hol_light_kernel.Thm
+
+pub fn cprovable_provable_lemma() -> @hol_light_kernel.Thm
+
+pub fn cprovable_rules() -> @hol_light_kernel.Thm
+
+pub fn eqaxiom_pred_imp() -> @hol_light_kernel.Thm
+
+pub fn eqclause_eqaxiom_func() -> @hol_light_kernel.Thm
+
+pub fn eqclause_func() -> @hol_light_kernel.Thm
+
+pub fn eqclause_pred() -> @hol_light_kernel.Thm
+
+pub fn eqclauses_def() -> @hol_light_kernel.Thm
+
+pub fn eqclauses_definite() -> @hol_light_kernel.Thm
+
+pub fn eqclauses_eqaxioms() -> @hol_light_kernel.Thm
+
+pub fn eqlogic_complete() -> @hol_light_kernel.Thm
+
+pub fn eqlogic_sound() -> @hol_light_kernel.Thm
+
+pub fn equal_inj() -> @hol_light_kernel.Thm
+
+pub fn equal_inj_alt() -> @hol_light_kernel.Thm
+
+pub fn esubterms() -> @hol_light_kernel.Thm
+
+pub fn esubterms_trivial_l() -> @hol_light_kernel.Thm
+
+pub fn esubterms_trivial_r() -> @hol_light_kernel.Thm
+
+pub fn formsubst_eq() -> @hol_light_kernel.Thm
+
+pub fn functions_eqclauses() -> @hol_light_kernel.Thm
+
+pub fn functions_form_eqclause_func() -> @hol_light_kernel.Thm
+
+pub fn functions_form_eqclause_pred() -> @hol_light_kernel.Thm
+
+pub fn functions_form_not_uclose() -> @hol_light_kernel.Thm
+
+pub fn functions_form_pred_varpairs() -> @hol_light_kernel.Thm
+
+pub fn functions_insert_not_uclose() -> @hol_light_kernel.Thm
+
+pub fn functions_term_fn_varpairs() -> @hol_light_kernel.Thm
+
+pub fn functions_univ() -> @hol_light_kernel.Thm
+
+pub fn functions_vareqlist() -> @hol_light_kernel.Thm
+
+pub fn language_insert_not_uclose() -> @hol_light_kernel.Thm
+
+pub fn language_univ() -> @hol_light_kernel.Thm
+
+pub fn lemma() -> @hol_light_kernel.Thm
+
+pub fn lemma1() -> @hol_light_kernel.Thm
+
+pub fn lemma2() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn map_eq_all2() -> @hol_light_kernel.Thm
+
+pub fn predicates_form_not_uclose() -> @hol_light_kernel.Thm
+
+pub fn predicates_insert_not_uclose() -> @hol_light_kernel.Thm
+
+pub fn predicates_univ() -> @hol_light_kernel.Thm
+
+pub fn provable_cases() -> @hol_light_kernel.Thm
+
+pub fn provable_induct() -> @hol_light_kernel.Thm
+
+pub fn provable_rules() -> @hol_light_kernel.Thm
+
+pub fn scprovable_cases() -> @hol_light_kernel.Thm
+
+pub fn scprovable_cprovable() -> @hol_light_kernel.Thm
+
+pub fn scprovable_cprovable_lemma() -> @hol_light_kernel.Thm
+
+pub fn scprovable_induct() -> @hol_light_kernel.Thm
+
+pub fn scprovable_provable() -> @hol_light_kernel.Thm
+
+pub fn scprovable_rules() -> @hol_light_kernel.Thm
+
+pub fn scprovable_subterms() -> @hol_light_kernel.Thm
+
+pub fn subterms() -> @hol_light_kernel.Thm
+
+pub fn subterms_refl() -> @hol_light_kernel.Thm
+
+pub fn subtermsa() -> @hol_light_kernel.Thm
+
+pub fn subtermss() -> @hol_light_kernel.Thm
+
+pub fn terms_univ() -> @hol_light_kernel.Thm
+
+pub fn wcprovable_cases() -> @hol_light_kernel.Thm
+
+pub fn wcprovable_induct() -> @hol_light_kernel.Thm
+
+pub fn wcprovable_inst() -> @hol_light_kernel.Thm
+
+pub fn wcprovable_provable() -> @hol_light_kernel.Thm
+
+pub fn wcprovable_rules() -> @hol_light_kernel.Thm
+
+pub fn wcprovable_sym() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

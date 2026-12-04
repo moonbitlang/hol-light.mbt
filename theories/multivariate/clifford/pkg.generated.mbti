@@ -1,0 +1,253 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/clifford"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bilinear_eq_mbasis() -> @hol_light_kernel.Thm
+
+pub fn bilinear_geom() -> @hol_light_kernel.Thm
+
+pub fn bilinear_inner() -> @hol_light_kernel.Thm
+
+pub fn bilinear_outer() -> @hol_light_kernel.Thm
+
+pub fn bilinear_product() -> @hol_light_kernel.Thm
+
+pub fn card_add_symdiff_inter() -> @hol_light_kernel.Thm
+
+pub fn card_diff_inter() -> @hol_light_kernel.Thm
+
+pub fn card_union_lemma() -> @hol_light_kernel.Thm
+
+pub fn codeset() -> @hol_light_kernel.Thm
+
+pub fn codeset_setcode_bijections() -> @hol_light_kernel.Thm
+
+pub fn dest_mk_multivector() -> @hol_light_kernel.Thm
+
+pub fn dimindex_multivector() -> @hol_light_kernel.Thm
+
+pub fn exists_swap() -> @hol_light_kernel.Thm
+
+pub fn finite_cart_subset_lemma() -> @hol_light_kernel.Thm
+
+pub fn finite_multivector() -> @hol_light_kernel.Thm
+
+pub fn forall_multivector() -> @hol_light_kernel.Thm
+
+pub fn forall_setcode() -> @hol_light_kernel.Thm
+
+pub fn geom_assoc() -> @hol_light_kernel.Thm
+
+pub fn geom_ladd() -> @hol_light_kernel.Thm
+
+pub fn geom_lmul() -> @hol_light_kernel.Thm
+
+pub fn geom_lneg() -> @hol_light_kernel.Thm
+
+pub fn geom_lzero() -> @hol_light_kernel.Thm
+
+pub fn geom_mbasis() -> @hol_light_kernel.Thm
+
+pub fn geom_mbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn geom_mul() -> @hol_light_kernel.Thm
+
+pub fn geom_radd() -> @hol_light_kernel.Thm
+
+pub fn geom_rmul() -> @hol_light_kernel.Thm
+
+pub fn geom_rneg() -> @hol_light_kernel.Thm
+
+pub fn geom_rzero() -> @hol_light_kernel.Thm
+
+pub fn grade() -> @hol_light_kernel.Thm
+
+pub fn grade_add() -> @hol_light_kernel.Thm
+
+pub fn grade_cmul() -> @hol_light_kernel.Thm
+
+pub fn has_size_multivector() -> @hol_light_kernel.Thm
+
+pub fn inner() -> @hol_light_kernel.Thm
+
+pub fn inner_ladd() -> @hol_light_kernel.Thm
+
+pub fn inner_lmul() -> @hol_light_kernel.Thm
+
+pub fn inner_lneg() -> @hol_light_kernel.Thm
+
+pub fn inner_lzero() -> @hol_light_kernel.Thm
+
+pub fn inner_radd() -> @hol_light_kernel.Thm
+
+pub fn inner_rmul() -> @hol_light_kernel.Thm
+
+pub fn inner_rneg() -> @hol_light_kernel.Thm
+
+pub fn inner_rzero() -> @hol_light_kernel.Thm
+
+pub fn lambdas() -> @hol_light_kernel.Thm
+
+pub fn linear_eq_mbasis() -> @hol_light_kernel.Thm
+
+pub fn linear_property() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mbasis() -> @hol_light_kernel.Thm
+
+pub fn mbasis_component() -> @hol_light_kernel.Thm
+
+pub fn mbasis_eq_0() -> @hol_light_kernel.Thm
+
+pub fn mbasis_expansion() -> @hol_light_kernel.Thm
+
+pub fn mbasis_extension() -> @hol_light_kernel.Thm
+
+pub fn mbasis_group_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn mbasis_merge_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn mbasis_nonzero() -> @hol_light_kernel.Thm
+
+pub fn mbasis_split() -> @hol_light_kernel.Thm
+
+pub fn mbasis_split_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn minimal_in_insert() -> @hol_light_kernel.Thm
+
+pub fn multivec() -> @hol_light_kernel.Thm
+
+pub fn multivector() -> @hol_light_kernel.Thm
+
+pub fn multivector_add_component() -> @hol_light_kernel.Thm
+
+pub fn multivector_beta() -> @hol_light_kernel.Thm
+
+pub fn multivector_eq() -> @hol_light_kernel.Thm
+
+pub fn multivector_eta() -> @hol_light_kernel.Thm
+
+pub fn multivector_grade() -> @hol_light_kernel.Thm
+
+pub fn multivector_image() -> @hol_light_kernel.Thm
+
+pub fn multivector_mul_component() -> @hol_light_kernel.Thm
+
+pub fn multivector_tybij() -> @hol_light_kernel.Thm
+
+pub fn multivector_tybij_th() -> @hol_light_kernel.Thm
+
+pub fn multivector_unique() -> @hol_light_kernel.Thm
+
+pub fn multivector_vec_component() -> @hol_light_kernel.Thm
+
+pub fn multivector_vsum() -> @hol_light_kernel.Thm
+
+pub fn multivector_vsum_component() -> @hol_light_kernel.Thm
+
+pub fn neutral_outer() -> @hol_light_kernel.Thm
+
+pub fn outer() -> @hol_light_kernel.Thm
+
+pub fn outer_aci() -> @hol_light_kernel.Thm
+
+pub fn outer_assoc() -> @hol_light_kernel.Thm
+
+pub fn outer_canon_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn outer_ladd() -> @hol_light_kernel.Thm
+
+pub fn outer_lmul() -> @hol_light_kernel.Thm
+
+pub fn outer_lneg() -> @hol_light_kernel.Thm
+
+pub fn outer_lzero() -> @hol_light_kernel.Thm
+
+pub fn outer_mbasis() -> @hol_light_kernel.Thm
+
+pub fn outer_mbasis_lscalar() -> @hol_light_kernel.Thm
+
+pub fn outer_mbasis_refl() -> @hol_light_kernel.Thm
+
+pub fn outer_mbasis_rscalar() -> @hol_light_kernel.Thm
+
+pub fn outer_mbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn outer_mbasis_skewsym() -> @hol_light_kernel.Thm
+
+pub fn outer_radd() -> @hol_light_kernel.Thm
+
+pub fn outer_rmul() -> @hol_light_kernel.Thm
+
+pub fn outer_rneg() -> @hol_light_kernel.Thm
+
+pub fn outer_rzero() -> @hol_light_kernel.Thm
+
+pub fn outer_v1() -> @hol_light_kernel.Thm
+
+pub fn outermorphism() -> @hol_light_kernel.Thm
+
+pub fn outermorphism_mbasis() -> @hol_light_kernel.Thm
+
+pub fn outermorphism_mbasis_empty() -> @hol_light_kernel.Thm
+
+pub fn product_associative() -> @hol_light_kernel.Thm
+
+pub fn product_def() -> @hol_light_kernel.Thm
+
+pub fn product_ladd() -> @hol_light_kernel.Thm
+
+pub fn product_lmul() -> @hol_light_kernel.Thm
+
+pub fn product_lneg() -> @hol_light_kernel.Thm
+
+pub fn product_lzero() -> @hol_light_kernel.Thm
+
+pub fn product_mbasis() -> @hol_light_kernel.Thm
+
+pub fn product_mbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn product_radd() -> @hol_light_kernel.Thm
+
+pub fn product_rmul() -> @hol_light_kernel.Thm
+
+pub fn product_rneg() -> @hol_light_kernel.Thm
+
+pub fn product_rzero() -> @hol_light_kernel.Thm
+
+pub fn reversion() -> @hol_light_kernel.Thm
+
+pub fn seqiterate() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_clauses() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_exists() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_iterate() -> @hol_light_kernel.Thm
+
+pub fn setcode() -> @hol_light_kernel.Thm
+
+pub fn setcode_bounds() -> @hol_light_kernel.Thm
+
+pub fn setenum_norm_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn sindex() -> @hol_light_kernel.Thm
+
+pub fn skip_load() -> Unit
+
+pub fn span_mbasis() -> @hol_light_kernel.Thm
+
+pub fn symdiff_parity_lemma() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

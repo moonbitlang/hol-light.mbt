@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/firstorder"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn[TA, TB] concat_map((TB) -> @list.List[TA] raise, @list.List[TB]) -> @list.List[TA] raise
+
+pub fn[TA, TB] const_(TA, TB) -> TA
+
+pub fn copverb() -> @ref.Ref[Bool]
+
+pub fn[TA] exists_unique((TA) -> Bool raise, @list.List[TA]) -> Bool raise
+
+pub fn[TA, TB] filter_map((TB) -> TA? raise?, @list.List[TB]) -> @list.List[TA] raise?
+
+pub fn[TA] findi((Int64) -> ((TA) -> Bool raise) raise, @list.List[TA]) -> (Int64, TA) raise
+
+pub fn fol_of_atom(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> (Int64, @list.List[@meson.FolTerm]) raise
+
+pub fn fol_of_form(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @meson.FolForm raise
+
+pub fn fol_of_hol_clauses(@list.List[@hol_light_kernel.Thm]) -> @list.List[(Int64, @list.List[((@list.List[(Int64, @list.List[@meson.FolTerm])], (Int64, @list.List[@meson.FolTerm])), (Int64, @hol_light_kernel.Thm))])] raise
+
+pub fn fol_of_literal(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> (Int64, @list.List[@meson.FolTerm]) raise
+
+pub fn[TA, TB, TC] fold_map((TA) -> ((TC) -> (TA, TB) raise) raise, TA, @list.List[TC]) -> (TA, @list.List[TB]) raise
+
+pub fn[TA] fold_right1((TA) -> ((TA) -> TA raise) raise, @list.List[TA]) -> TA raise
+
+pub fn hol_of_literal(Int64, @list.List[@meson.FolTerm]) -> @hol_light_kernel.Term raise
+
+pub fn hol_of_term(@hol_light_kernel.HolType, @meson.FolTerm) -> @hol_light_kernel.Term raise
+
+pub fn[TA] insert_at(Int64, TA, @list.List[TA]) -> @list.List[TA] raise
+
+pub fn[TA] list_rest(@list.List[TA]) -> @list.List[(TA, (@list.List[TA], @list.List[TA]))] raise
+
+pub fn[TA, TB] mapn((TB) -> TA raise, (TB, TB)) -> (TA, TA) raise
+
+pub fn[TA] nth_rest(Int64) -> (@list.List[TA]) -> (TA, (@list.List[TA], @list.List[TA])) raise
+
+pub fn[TA, TB] op_gt_gt_eq(TB?, (TB) -> TA? raise) -> TA? raise
+
+pub fn[TA, TB, TC] op_percent((TB) -> TA raise, (TC) -> TB raise, TC) -> TA raise
+
+pub fn reset_consts(Unit) -> Unit raise
+
+pub fn reset_vars(Unit) -> Unit raise
+
+pub fn[TA] take_drop(Int64) -> (@list.List[TA]) -> (@list.List[TA], @list.List[TA]) raise
+
+pub fn[TA : Compare] union1(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+
+pub fn[TA : Compare] union2(@list.List[TA], @list.List[TA]) -> @list.List[TA] raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

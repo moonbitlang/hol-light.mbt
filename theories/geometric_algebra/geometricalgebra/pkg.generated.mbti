@@ -1,0 +1,545 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/geometric_algebra/geometricalgebra"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bilinear_eq_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn bilinear_geomga() -> @hol_light_kernel.Thm
+
+pub fn bilinear_innerga() -> @hol_light_kernel.Thm
+
+pub fn bilinear_lcinner() -> @hol_light_kernel.Thm
+
+pub fn bilinear_outerga() -> @hol_light_kernel.Thm
+
+pub fn bilinear_productga() -> @hol_light_kernel.Thm
+
+pub fn bilinear_rcinner() -> @hol_light_kernel.Thm
+
+pub fn bilinear_scalarinner() -> @hol_light_kernel.Thm
+
+pub fn blade() -> @hol_light_kernel.Thm
+
+pub fn conjugation() -> @hol_light_kernel.Thm
+
+pub fn conjugation_linear() -> @hol_light_kernel.Thm
+
+pub fn conjugation_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn cross_product() -> @hol_light_kernel.Thm
+
+pub fn define_pseudo_finite_type(Int64) -> @hol_light_kernel.Thm raise
+
+pub fn dest_mk_geomalg() -> @hol_light_kernel.Thm
+
+pub fn dimindex_geomalg() -> @hol_light_kernel.Thm
+
+pub fn dimindex_has_size_triple_finite_sum() -> @hol_light_kernel.Thm
+
+pub fn dimindex_triple_finite_sum() -> @hol_light_kernel.Thm
+
+pub fn dot_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn dot_mvbasis_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn dot_mvbasis_mvbasis_unequal() -> @hol_light_kernel.Thm
+
+pub fn dual() -> @hol_light_kernel.Thm
+
+pub fn even_pow_eq() -> @hol_light_kernel.Thm
+
+pub fn finite_cart_subset_lemma1() -> @hol_light_kernel.Thm
+
+pub fn finite_geomalg() -> @hol_light_kernel.Thm
+
+pub fn finite_powerset_cart_subset_lemma() -> @hol_light_kernel.Thm
+
+pub fn forall_geomalg() -> @hol_light_kernel.Thm
+
+pub fn forall_multivectorga_vec0() -> @hol_light_kernel.Thm
+
+pub fn g_p_q_r_with_g_n() -> @hol_light_kernel.Thm
+
+pub fn ga_geom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn geom_aci() -> @hol_light_kernel.Thm
+
+pub fn geom_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn geom_canon_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn geom_mbasis_lid() -> @hol_light_kernel.Thm
+
+pub fn geom_mbasis_refl() -> @hol_light_kernel.Thm
+
+pub fn geom_mbasis_rid() -> @hol_light_kernel.Thm
+
+pub fn geom_mbasis_skewsym() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis_lid() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis_merge_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn geom_mvbasis_refl() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis_rid() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis_skewsym() -> @hol_light_kernel.Thm
+
+pub fn geom_mvbasis_split_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn geom_outer_mvbasis_eq() -> @hol_light_kernel.Thm
+
+pub fn geomalg_add_component() -> @hol_light_kernel.Thm
+
+pub fn geomalg_beta() -> @hol_light_kernel.Thm
+
+pub fn geomalg_eq() -> @hol_light_kernel.Thm
+
+pub fn geomalg_eta() -> @hol_light_kernel.Thm
+
+pub fn geomalg_grade() -> @hol_light_kernel.Thm
+
+pub fn geomalg_image() -> @hol_light_kernel.Thm
+
+pub fn geomalg_mul_component() -> @hol_light_kernel.Thm
+
+pub fn geomalg_tybij() -> @hol_light_kernel.Thm
+
+pub fn geomalg_tybij_th() -> @hol_light_kernel.Thm
+
+pub fn geomalg_unique() -> @hol_light_kernel.Thm
+
+pub fn geomalg_vec_component() -> @hol_light_kernel.Thm
+
+pub fn geomalg_vsum() -> @hol_light_kernel.Thm
+
+pub fn geomalg_vsum_component() -> @hol_light_kernel.Thm
+
+pub fn geomga_assoc() -> @hol_light_kernel.Thm
+
+pub fn geomga_ladd() -> @hol_light_kernel.Thm
+
+pub fn geomga_lmul() -> @hol_light_kernel.Thm
+
+pub fn geomga_lneg() -> @hol_light_kernel.Thm
+
+pub fn geomga_lzero() -> @hol_light_kernel.Thm
+
+pub fn geomga_mul() -> @hol_light_kernel.Thm
+
+pub fn geomga_radd() -> @hol_light_kernel.Thm
+
+pub fn geomga_rmul() -> @hol_light_kernel.Thm
+
+pub fn geomga_rneg() -> @hol_light_kernel.Thm
+
+pub fn geomga_rzero() -> @hol_light_kernel.Thm
+
+pub fn grade_add_geomalg() -> @hol_light_kernel.Thm
+
+pub fn grade_cmul_geomalg() -> @hol_light_kernel.Thm
+
+pub fn grade_geomalg() -> @hol_light_kernel.Thm
+
+pub fn has_pseudo_size_0() -> @hol_light_kernel.Thm
+
+pub fn has_pseudo_size_1() -> @hol_light_kernel.Thm
+
+pub fn has_pseudo_size_2() -> @hol_light_kernel.Thm
+
+pub fn has_pseudo_size_3() -> @hol_light_kernel.Thm
+
+pub fn has_pseudo_size_4() -> @hol_light_kernel.Thm
+
+pub fn has_size_geomalg() -> @hol_light_kernel.Thm
+
+pub fn in_span_image_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn independent_stdmvbasis() -> @hol_light_kernel.Thm
+
+pub fn independent_stdmvbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn inner_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn inner_mvbasis_refl() -> @hol_light_kernel.Thm
+
+pub fn inner_mvbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn inner_mvbasis_skewsym() -> @hol_light_kernel.Thm
+
+pub fn innerga() -> @hol_light_kernel.Thm
+
+pub fn innerga_ladd() -> @hol_light_kernel.Thm
+
+pub fn innerga_lmul() -> @hol_light_kernel.Thm
+
+pub fn innerga_lneg() -> @hol_light_kernel.Thm
+
+pub fn innerga_lzero() -> @hol_light_kernel.Thm
+
+pub fn innerga_radd() -> @hol_light_kernel.Thm
+
+pub fn innerga_rmul() -> @hol_light_kernel.Thm
+
+pub fn innerga_rneg() -> @hol_light_kernel.Thm
+
+pub fn innerga_rzero() -> @hol_light_kernel.Thm
+
+pub fn is_blade() -> @hol_light_kernel.Thm
+
+pub fn is_null() -> @hol_light_kernel.Thm
+
+pub fn is_versor() -> @hol_light_kernel.Thm
+
+pub fn lambdaset() -> @hol_light_kernel.Thm
+
+pub fn lcinner() -> @hol_light_kernel.Thm
+
+pub fn lcinner_ladd() -> @hol_light_kernel.Thm
+
+pub fn lcinner_lmul() -> @hol_light_kernel.Thm
+
+pub fn lcinner_lneg() -> @hol_light_kernel.Thm
+
+pub fn lcinner_lzero() -> @hol_light_kernel.Thm
+
+pub fn lcinner_radd() -> @hol_light_kernel.Thm
+
+pub fn lcinner_rmul() -> @hol_light_kernel.Thm
+
+pub fn lcinner_rneg() -> @hol_light_kernel.Thm
+
+pub fn lcinner_rzero() -> @hol_light_kernel.Thm
+
+pub fn linear_eq_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn linear_multivect() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn meet() -> @hol_light_kernel.Thm
+
+pub fn multivect() -> @hol_light_kernel.Thm
+
+pub fn multivect_0() -> @hol_light_kernel.Thm
+
+pub fn multivect_add() -> @hol_light_kernel.Thm
+
+pub fn multivect_basis() -> @hol_light_kernel.Thm
+
+pub fn multivect_eq() -> @hol_light_kernel.Thm
+
+pub fn multivect_eq_0() -> @hol_light_kernel.Thm
+
+pub fn multivect_mul() -> @hol_light_kernel.Thm
+
+pub fn multivectorga() -> @hol_light_kernel.Thm
+
+pub fn mv_left_right_inverse() -> @hol_light_kernel.Thm
+
+pub fn mvbasis() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_basis() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_component() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_eq_0() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_expansion() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_extension() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_inj() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_inj_sing() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_inner_geom() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_merge_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn mvbasis_nonzero() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_outer_geom() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_split() -> @hol_light_kernel.Thm
+
+pub fn mvbasis_split_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn mvbasis_split_geom() -> @hol_light_kernel.Thm
+
+pub fn mvinverse() -> @hol_light_kernel.Thm
+
+pub fn mvinverse_geom() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_eq_lmul() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_geom() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_left_inverse() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_mvinverse() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_right_inverse() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_vector_eq() -> @hol_light_kernel.Thm
+
+pub fn mvinvertible_versor() -> @hol_light_kernel.Thm
+
+pub fn neutral_geomga() -> @hol_light_kernel.Thm
+
+pub fn neutral_outerga() -> @hol_light_kernel.Thm
+
+pub fn norm_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn outer_geom_mvbasis_lassoc() -> @hol_light_kernel.Thm
+
+pub fn outer_geom_mvbasis_rassoc() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis_lscalar() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis_refl() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis_rscalar() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis_sing_eq_0() -> @hol_light_kernel.Thm
+
+pub fn outer_mvbasis_skewsym() -> @hol_light_kernel.Thm
+
+pub fn outer_seqiterate_sym() -> @hol_light_kernel.Thm
+
+pub fn outerga() -> @hol_light_kernel.Thm
+
+pub fn outerga_aci() -> @hol_light_kernel.Thm
+
+pub fn outerga_assoc() -> @hol_light_kernel.Thm
+
+pub fn outerga_canon_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn outerga_ladd() -> @hol_light_kernel.Thm
+
+pub fn outerga_lmul() -> @hol_light_kernel.Thm
+
+pub fn outerga_lneg() -> @hol_light_kernel.Thm
+
+pub fn outerga_lzero() -> @hol_light_kernel.Thm
+
+pub fn outerga_radd() -> @hol_light_kernel.Thm
+
+pub fn outerga_rmul() -> @hol_light_kernel.Thm
+
+pub fn outerga_rneg() -> @hol_light_kernel.Thm
+
+pub fn outerga_rzero() -> @hol_light_kernel.Thm
+
+pub fn outerga_vector_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn outergamorphism() -> @hol_light_kernel.Thm
+
+pub fn outermorphism_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn outermorphism_mvbasis_empty() -> @hol_light_kernel.Thm
+
+pub fn pdimindex() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_0() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_1() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_2() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_3() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_4() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_le_imp_dimindex_le() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_lt_dimindex() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_suc_dimindex() -> @hol_light_kernel.Thm
+
+pub fn pdimindex_unique() -> @hol_light_kernel.Thm
+
+pub fn productga_associative() -> @hol_light_kernel.Thm
+
+pub fn productga_def() -> @hol_light_kernel.Thm
+
+pub fn productga_ladd() -> @hol_light_kernel.Thm
+
+pub fn productga_lmul() -> @hol_light_kernel.Thm
+
+pub fn productga_lneg() -> @hol_light_kernel.Thm
+
+pub fn productga_lzero() -> @hol_light_kernel.Thm
+
+pub fn productga_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn productga_mvbasis_sing() -> @hol_light_kernel.Thm
+
+pub fn productga_radd() -> @hol_light_kernel.Thm
+
+pub fn productga_rmul() -> @hol_light_kernel.Thm
+
+pub fn productga_rneg() -> @hol_light_kernel.Thm
+
+pub fn productga_rzero() -> @hol_light_kernel.Thm
+
+pub fn project() -> @hol_light_kernel.Thm
+
+pub fn pseudoscalar() -> @hol_light_kernel.Thm
+
+pub fn rcinner() -> @hol_light_kernel.Thm
+
+pub fn rcinner_ladd() -> @hol_light_kernel.Thm
+
+pub fn rcinner_lmul() -> @hol_light_kernel.Thm
+
+pub fn rcinner_lneg() -> @hol_light_kernel.Thm
+
+pub fn rcinner_lzero() -> @hol_light_kernel.Thm
+
+pub fn rcinner_radd() -> @hol_light_kernel.Thm
+
+pub fn rcinner_rmul() -> @hol_light_kernel.Thm
+
+pub fn rcinner_rneg() -> @hol_light_kernel.Thm
+
+pub fn rcinner_rzero() -> @hol_light_kernel.Thm
+
+pub fn reject() -> @hol_light_kernel.Thm
+
+pub fn reversion_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn reversion_mbasis() -> @hol_light_kernel.Thm
+
+pub fn reversion_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn reversion_outerga() -> @hol_light_kernel.Thm
+
+pub fn reversion_seqiterate_outerga() -> @hol_light_kernel.Thm
+
+pub fn reversion_vector() -> @hol_light_kernel.Thm
+
+pub fn reversion_vector_outer() -> @hol_light_kernel.Thm
+
+pub fn reversionga() -> @hol_light_kernel.Thm
+
+pub fn reversionga_linear() -> @hol_light_kernel.Thm
+
+pub fn scalarinner() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_ladd() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_lmul() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_lneg() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_lzero() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_radd() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_rmul() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_rneg() -> @hol_light_kernel.Thm
+
+pub fn scalarinner_rzero() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_add_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_dependent_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_geomga_lrec() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_geomga_rrec() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_identical_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_mul_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_numseg_image() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_numseg_suc() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_operation_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_outerga_eq_0() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_outerga_lrec() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_outerga_numseg_eq() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_outerga_rrec() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_outerga_split3() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_outerga_vsum() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_span_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_split_numseg_geomga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_split_numseg_outerga() -> @hol_light_kernel.Thm
+
+pub fn seqiterate_zero_outerga() -> @hol_light_kernel.Thm
+
+pub fn setindex() -> @hol_light_kernel.Thm
+
+pub fn span_mvbasis() -> @hol_light_kernel.Thm
+
+pub fn superpose_transform() -> @hol_light_kernel.Thm
+
+pub fn swappair() -> @hol_light_kernel.Thm
+
+pub fn symdiff() -> @hol_light_kernel.Thm
+
+pub fn symdiff_assoc() -> @hol_light_kernel.Thm
+
+pub fn symdiff_comm() -> @hol_light_kernel.Thm
+
+pub fn symdiff_empty() -> @hol_light_kernel.Thm
+
+pub fn symdiff_subset() -> @hol_light_kernel.Thm
+
+pub fn transform() -> @hol_light_kernel.Thm
+
+pub fn trip_fin_sum_tybij() -> @hol_light_kernel.Thm
+
+pub fn triple_finite_sum_image() -> @hol_light_kernel.Thm
+
+pub fn vector_geom_eq_outer_add_inner() -> @hol_light_kernel.Thm
+
+pub fn vector_geomga_inner_refl_eq() -> @hol_light_kernel.Thm
+
+pub fn vector_geomga_refl() -> @hol_light_kernel.Thm
+
+pub fn vector_innerga_refl() -> @hol_light_kernel.Thm
+
+pub fn vector_outerga_refl() -> @hol_light_kernel.Thm
+
+pub fn vector_outerga_skewsym() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

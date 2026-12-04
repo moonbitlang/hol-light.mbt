@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith_options",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_num",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_cache",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "arith_nat.mbt" ])

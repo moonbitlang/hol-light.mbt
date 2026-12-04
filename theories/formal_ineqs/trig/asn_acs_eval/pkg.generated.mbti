@@ -1,0 +1,57 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/trig/asn_acs_eval"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn acs_hi_th() -> @hol_light_kernel.Thm
+
+pub fn acs_interval() -> @hol_light_kernel.Thm
+
+pub fn acs_interval2() -> @hol_light_kernel.Thm
+
+pub fn acs_lo_th() -> @hol_light_kernel.Thm
+
+pub fn asn_interval() -> @hol_light_kernel.Thm
+
+pub fn asn_neg_hi_th() -> @hol_light_kernel.Thm
+
+pub fn asn_neg_lo_th() -> @hol_light_kernel.Thm
+
+pub fn asn_pos_hi_th() -> @hol_light_kernel.Thm
+
+pub fn asn_pos_lo_th() -> @hol_light_kernel.Thm
+
+pub fn float_acs_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_acs_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_asn_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_asn_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_interval_acs(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn float_interval_acs2(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn float_interval_asn(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn float_neg1_eq() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn neg_one_float() -> @hol_light_kernel.Term
+
+pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

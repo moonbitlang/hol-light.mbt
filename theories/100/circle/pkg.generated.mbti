@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/circle"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn area_ball() -> @hol_light_kernel.Thm
+
+pub fn area_cball() -> @hol_light_kernel.Thm
+
+pub fn area_unit_cball() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn volume_ball() -> @hol_light_kernel.Thm
+
+pub fn volume_cball() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

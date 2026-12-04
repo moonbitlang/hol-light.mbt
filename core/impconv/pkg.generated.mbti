@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/impconv"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn case_rewrite_tac(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn hint_exists_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn imp_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn seq_imp_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn target_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) raise
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum FoNetsT[TA] {
+  Netnode(@list.List[(FoNetsTermLabel, FoNetsT[TA])], @list.List[TA])
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum FoNetsTermLabel {
+  Vnet(Int64)
+  Lcnet(String, Int64)
+  Cnet(String, Int64)
+  Lnet(Int64)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum ImpconvAtomic {
+  Atomic
+  Non_atomic
+}
+
+pub(all) enum ImpconvWithContext[TA] {
+  With_context(TA, (@list.List[@hol_light_kernel.Term]) -> ImpconvWithContext[TA] raise, (@hol_light_kernel.Term) -> ImpconvWithContext[TA] raise)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum TypeAnnotedTermT {
+  Var_(String, @hol_light_kernel.HolType)
+  Const_(String, @hol_light_kernel.HolType, @hol_light_kernel.Term)
+  Comb_(TypeAnnotedTermT, TypeAnnotedTermT, @hol_light_kernel.HolType)
+  Abs_(TypeAnnotedTermT, TypeAnnotedTermT, @hol_light_kernel.HolType)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum VarianceT {
+  Co
+  Contra
+}
+
+// Type aliases
+pub type ImpconvAnnotConv = (@hol_light_kernel.Term) -> (@hol_light_kernel.Thm, @hol_light_kernel.Term?, @list.List[@hol_light_kernel.Term]) raise
+
+pub type ImpconvAnnotMconv = (@hol_light_kernel.Term) -> @list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term?, @list.List[@hol_light_kernel.Term])] raise
+
+pub type ImpconvImpConv = (VarianceT) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub type ImpconvImpMconv = (VarianceT) -> ((@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Thm] raise) raise
+
+pub type TsetT = @list.List[@hol_light_kernel.Term]
+
+// Traits

@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/triangular"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn real_triangle() -> @hol_light_kernel.Thm
+
+pub fn triangle() -> @hol_light_kernel.Thm
+
+pub fn triangle_converges() -> @hol_light_kernel.Thm
+
+pub fn triangle_converges_p() -> @hol_light_kernel.Thm
+
+pub fn triangle_finite_sum() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

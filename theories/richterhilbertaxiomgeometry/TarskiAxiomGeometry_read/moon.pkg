@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light_theories/richterhilbertaxiomgeometry/readable",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+formatter(ignore: [ "TarskiAxiomGeometry_read.mbt" ])

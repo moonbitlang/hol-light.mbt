@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_eval_interval"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn add_constant_interval(@hol_light_kernel.Thm) -> Unit raise
+
+pub fn binary_interval_operations() -> Map[String, (Int64) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise) raise]
+
+pub fn build_interval_fun(@hol_light_kernel.Term) -> IntervalFun raise
+
+pub fn eq_ifun(IntervalFun, IntervalFun) -> Bool raise
+
+pub fn eval_constants(Int64) -> ((IntervalFun) -> IntervalFun raise) raise
+
+pub fn eval_interval_fun(Int64) -> ((IntervalFun) -> ((@list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]) -> ((@list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise) raise) raise
+
+pub fn eval_interval_fun_list(Int64, (@list.List[IntervalFun], @list.List[IntervalFun]), @list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))]) -> @list.List[((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))] raise
+
+pub fn find_and_replace_all(@list.List[IntervalFun], @list.List[IntervalFun]) -> (@list.List[IntervalFun], @list.List[IntervalFun]) raise
+
+pub fn interval_constants() -> Map[String, (Int64) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise]
+
+pub fn interval_to_float_interval(Int64, @hol_light_kernel.Thm) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn is_leaf(IntervalFun) -> Bool
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mk_float_interval_decimal(Int64, @hol_light_kernel.Term) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn replace_subexpr(IntervalFun, Int64, @list.List[IntervalFun]) -> (Int64, @list.List[IntervalFun]) raise
+
+pub fn unary_interval_operations() -> Map[String, (Int64) -> ((((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise) raise]
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum IntervalFun {
+  Int_ref(Int64)
+  Int_var(Int64)
+  Int_const(((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)))
+  Int_decimal_const(@hol_light_kernel.Term)
+  Int_named_const(String)
+  Int_pow(Int64, IntervalFun)
+  Int_unary(String, IntervalFun)
+  Int_binary(String, IntervalFun, IntervalFun)
+}
+
+// Type aliases
+
+// Traits

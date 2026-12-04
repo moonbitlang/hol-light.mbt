@@ -1,0 +1,144 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/num"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn abs_num(Num) -> Num
+
+pub fn add_num(Num, Num) -> Num
+
+pub fn big_int_of_num(Num) -> @bigint.BigInt raise
+
+pub fn ceiling_num(Num) -> Num
+
+pub fn compare_num(Num, Num) -> Int32
+
+pub fn denominator(Num) -> Num
+
+pub fn div_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt raise
+
+pub fn div_num(Num, Num) -> Num raise
+
+pub fn eq_num(Num, Num) -> Bool
+
+pub fn float_of_num(Num) -> Double
+
+pub fn floor_num(Num) -> Num
+
+pub fn gcd_num(Num, Num) -> Num raise
+
+pub fn ge_num(Num, Num) -> Bool
+
+pub fn gt_num(Num, Num) -> Bool
+
+pub fn int64_of_num(Num) -> Int64 raise
+
+pub fn int_of_num(Num) -> Int32 raise
+
+pub fn integer_num(Num) -> Num
+
+pub fn is_integer_num(Num) -> Bool
+
+pub fn lcm_num(Num, Num) -> Num raise
+
+pub fn le_num(Num, Num) -> Bool
+
+pub fn lt_num(Num, Num) -> Bool
+
+pub fn max_num(Num, Num) -> Num
+
+pub fn minus_num(Num) -> Num
+
+pub fn mod_big_int(@bigint.BigInt, @bigint.BigInt) -> @bigint.BigInt raise
+
+pub fn mod_num(Num, Num) -> Num raise
+
+pub fn mult_num(Num, Num) -> Num
+
+pub fn neq_num(Num, Num) -> Bool
+
+pub let num_0 : Num
+
+pub let num_1 : Num
+
+pub let num_2 : Num
+
+pub fn num_of_big_int(@bigint.BigInt) -> Num
+
+pub fn num_of_int(Int32) -> Num
+
+pub fn num_of_int64(Int64) -> Num
+
+pub fn num_of_string(String) -> Num raise
+
+pub fn numdom(Num) -> (Num, Num)
+
+pub fn numerator(Num) -> Num
+
+pub fn nums_num_of_string(String) -> Num raise
+
+pub fn pow10(Int32) -> Num raise
+
+pub fn pow2(Int32) -> Num raise
+
+pub fn power_int_positive_int(Int64, Int64) -> @bigint.BigInt raise
+
+pub fn power_num(Num, Num) -> Num raise
+
+pub fn pred_num(Num) -> Num
+
+pub fn quo_num(Num, Num) -> Num raise
+
+pub fn quomod_big_int(@bigint.BigInt, @bigint.BigInt) -> (@bigint.BigInt, @bigint.BigInt) raise
+
+pub fn round_num(Num) -> Num
+
+pub fn sign_big_int(@bigint.BigInt) -> Int64
+
+pub fn sign_num(Num) -> Int32
+
+pub fn sqrt_big_int(@bigint.BigInt) -> @bigint.BigInt raise
+
+pub fn string_of_num(Num) -> String
+
+pub fn string_of_num_hex(Num) -> String raise
+
+pub fn string_of_num_nary(Int32, Num) -> String raise
+
+pub fn sub_num(Num, Num) -> Num
+
+pub fn succ_num(Num) -> Num
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror DivisionByZero
+pub impl Show for DivisionByZero
+
+#derive(@debug.Debug)
+pub(all) suberror InvalidArgument {
+  InvalidArgument(String)
+}
+pub impl Show for InvalidArgument
+
+// Types and methods
+#derive(Eq, Hash)
+pub struct Num {
+  // private fields
+}
+pub fn Num::is_integer(Self) -> Bool
+pub fn Num::to_string(Self) -> String
+pub impl Add for Num
+pub impl Compare for Num
+pub impl Mul for Num
+pub impl Neg for Num
+pub impl Show for Num
+pub impl Sub for Num
+pub impl @debug.Debug for Num
+
+// Type aliases
+
+// Traits

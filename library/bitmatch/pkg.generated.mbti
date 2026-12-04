@@ -1,158 +1,158 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/bitmatch"
+package "moonbitlang/hol_light_library/bitmatch"
 
 import {
-  "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/num",
-  "bobzhang/hol_light/pp",
   "moonbitlang/core/debug",
   "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn _bitmatch() -> @kernel.Thm
+pub fn _bitmatch() -> @hol_light_kernel.Thm
 
-pub fn _elsepattern() -> @kernel.Thm
+pub fn _elsepattern() -> @hol_light_kernel.Thm
 
-pub fn bit0_word1() -> @kernel.Thm
+pub fn bit0_word1() -> @hol_light_kernel.Thm
 
-pub fn bitmatch_asm_cases_tac((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn bitmatch_asm_cases_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn bitmatch_cases_tac((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn bitmatch_cases_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn bitmatch_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn bitmatch_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bitmatch_elsepattern() -> @kernel.Thm
+pub fn bitmatch_elsepattern() -> @hol_light_kernel.Thm
 
-pub fn bitmatch_seq_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn bitmatch_seq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bitmatch_seqpattern() -> @kernel.Thm
+pub fn bitmatch_seqpattern() -> @hol_light_kernel.Thm
 
-pub fn bitmatch_seqpattern2() -> @kernel.Thm
+pub fn bitmatch_seqpattern2() -> @hol_light_kernel.Thm
 
-pub fn bitmatch_simp_conv(@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn bitmatch_simp_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn bitpat() -> @kernel.Thm
+pub fn bitpat() -> @hol_light_kernel.Thm
 
-pub fn bitpat_down() -> @kernel.Thm
+pub fn bitpat_down() -> @hol_light_kernel.Thm
 
-pub fn bitpat_inverts() -> @kernel.Thm
+pub fn bitpat_inverts() -> @hol_light_kernel.Thm
 
-pub fn bitpat_inverts_comp() -> @kernel.Thm
+pub fn bitpat_inverts_comp() -> @hol_light_kernel.Thm
 
-pub fn bitpat_irrefutable(@kernel.Term) -> Bool raise
+pub fn bitpat_irrefutable(@hol_light_kernel.Term) -> Bool raise
 
-pub fn bitpat_irrefutable_thm(@kernel.Term) -> @kernel.Thm raise
+pub fn bitpat_irrefutable_thm(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bitpat_matches(@kernel.Term, @num.Num) -> Int64? raise
+pub fn bitpat_matches(@hol_light_kernel.Term, @num.Num) -> Int64? raise
 
-pub fn bm_add_pos(DiscrimTree[@kernel.Thm], @kernel.Term) -> DiscrimTree[(@kernel.Thm, @list.List[@kernel.Thm])] raise
+pub fn bm_add_pos(DiscrimTree[@hol_light_kernel.Thm], @hol_light_kernel.Term) -> DiscrimTree[(@hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm])] raise
 
-pub fn bm_analyze_clauses(Int64, @kernel.Term) -> @list.List[FixedArray[Bool?]] raise
+pub fn bm_analyze_clauses(Int64, @hol_light_kernel.Term) -> @list.List[FixedArray[Bool?]] raise
 
-pub fn bm_analyze_pat(Int64) -> ((@kernel.Term) -> FixedArray[Bool?] raise) raise
+pub fn bm_analyze_pat(Int64) -> ((@hol_light_kernel.Term) -> FixedArray[Bool?] raise) raise
 
-pub fn bm_build_pos_tree(@kernel.Term) -> (@list.List[FixedArray[Bool?]], DiscrimTree[(@kernel.Thm, @list.List[@kernel.Thm])]) raise
+pub fn bm_build_pos_tree(@hol_light_kernel.Term) -> (@list.List[FixedArray[Bool?]], DiscrimTree[(@hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm])]) raise
 
-pub fn bm_build_tree(@kernel.Term) -> (@list.List[FixedArray[Bool?]], DiscrimTree[@kernel.Thm]) raise
+pub fn bm_build_tree(@hol_light_kernel.Term) -> (@list.List[FixedArray[Bool?]], DiscrimTree[@hol_light_kernel.Thm]) raise
 
-pub fn bm_build_tree_p(Int64) -> ((@list.List[FixedArray[Bool?]]) -> ((@kernel.Term) -> DiscrimTree[@kernel.Thm] raise) raise) raise
+pub fn bm_build_tree_p(Int64) -> ((@list.List[FixedArray[Bool?]]) -> ((@hol_light_kernel.Term) -> DiscrimTree[@hol_light_kernel.Thm] raise) raise) raise
 
-pub fn bm_cases(@kernel.Term) -> @list.List[@kernel.Thm] raise
+pub fn bm_cases(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Thm] raise
 
-pub fn bm_check_disjointness(@kernel.Term) -> Unit raise
+pub fn bm_check_disjointness(@hol_light_kernel.Term) -> Unit raise
 
-pub fn bm_first_case_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn bm_first_case_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bm_if_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn bm_if_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn bm_seq_numeral(@kernel.Term) -> ((@num.Num) -> (@kernel.Term, @kernel.Thm) raise) raise
+pub fn bm_seq_numeral(@hol_light_kernel.Term) -> ((@num.Num) -> (@hol_light_kernel.Term, @hol_light_kernel.Thm) raise) raise
 
-pub fn bm_skip_clause((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn bm_skip_clause((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn build_inverts(@kernel.Term) -> @list.List[(@kernel.Term, @kernel.Thm)] raise
+pub fn build_inverts(@hol_light_kernel.Term) -> @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Thm)] raise
 
-pub fn conspat() -> @kernel.Thm
+pub fn conspat() -> @hol_light_kernel.Thm
 
-pub fn conspat_down_inverts() -> @kernel.Thm
+pub fn conspat_down_inverts() -> @hol_light_kernel.Thm
 
-pub fn conspat_pat_set() -> @kernel.Thm
+pub fn conspat_pat_set() -> @hol_light_kernel.Thm
 
-pub fn conspat_pat_size() -> @kernel.Thm
+pub fn conspat_pat_size() -> @hol_light_kernel.Thm
 
-pub fn conspat_word1_inverts() -> @kernel.Thm
+pub fn conspat_word1_inverts() -> @hol_light_kernel.Thm
 
-pub fn conspat_word_inverts() -> @kernel.Thm
+pub fn conspat_word_inverts() -> @hol_light_kernel.Thm
 
-pub fn dest_word_ty(@kernel.HolType) -> @kernel.HolType raise
+pub fn dest_word_ty(@hol_light_kernel.HolType) -> @hol_light_kernel.HolType raise
 
-pub fn[TA] get_dt(FixedArray[Bool?], DiscrimTree[TA]) -> (@list.List[(Bool, @kernel.Term)], TA) raise
+pub fn[TA] get_dt(FixedArray[Bool?], DiscrimTree[TA]) -> (@list.List[(Bool, @hol_light_kernel.Term)], TA) raise
 
-pub fn inst_bitpat_numeral(@kernel.Term) -> ((@num.Num) -> (@list.List[(@kernel.Term, @kernel.Term)], @kernel.Thm) raise) raise
+pub fn inst_bitpat_numeral(@hol_light_kernel.Term) -> ((@num.Num) -> (@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol_light_kernel.Thm) raise) raise
 
 pub fn load() -> Unit
 
 pub fn[TA, TB] map_dt((TB) -> TA raise, DiscrimTree[TB]) -> DiscrimTree[TA] raise
 
-pub fn match_elsepattern() -> @kernel.Thm
+pub fn match_elsepattern() -> @hol_light_kernel.Thm
 
-pub fn match_eq() -> @kernel.Thm
+pub fn match_eq() -> @hol_light_kernel.Thm
 
-pub fn match_seqpattern() -> @kernel.Thm
+pub fn match_seqpattern() -> @hol_light_kernel.Thm
 
-pub fn mk_bitmatch(@kernel.Term, ArrayView[(@kernel.Term, @kernel.Term)], default? : @kernel.Term) -> @kernel.Term raise
+pub fn mk_bitmatch(@hol_light_kernel.Term, ArrayView[(@hol_light_kernel.Term, @hol_light_kernel.Term)], default? : @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
-pub fn mk_bitpat(ArrayView[@kernel.Term]) -> @kernel.Term raise
+pub fn mk_bitpat(ArrayView[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
 
-pub fn nilpat() -> @kernel.Thm
+pub fn nilpat() -> @hol_light_kernel.Thm
 
-pub fn nilpat_pat_set() -> @kernel.Thm
+pub fn nilpat_pat_set() -> @hol_light_kernel.Thm
 
-pub fn nilpat_pat_size() -> @kernel.Thm
+pub fn nilpat_pat_size() -> @hol_light_kernel.Thm
 
-pub fn only_bitmatch_cases_then((@list.List[@kernel.Thm]) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise) -> ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn only_bitmatch_cases_then((@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn pat_extract() -> @kernel.Thm
+pub fn pat_extract() -> @hol_light_kernel.Thm
 
-pub fn pat_extract_thm((@kernel.Term, @kernel.Term)) -> @kernel.Thm raise
+pub fn pat_extract_thm((@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @hol_light_kernel.Thm raise
 
-pub fn pat_set() -> @kernel.Thm
+pub fn pat_set() -> @hol_light_kernel.Thm
 
-pub fn pat_set_lt() -> @kernel.Thm
+pub fn pat_set_lt() -> @hol_light_kernel.Thm
 
-pub fn pat_size() -> @kernel.Thm
+pub fn pat_size() -> @hol_light_kernel.Thm
 
-pub fn pat_thm() -> @kernel.Thm
+pub fn pat_thm() -> @hol_light_kernel.Thm
 
-pub fn pat_to_bit(Bool) -> ((@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise) raise
+pub fn pat_to_bit(Bool) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn pp_print_bitmatch(@pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise
+pub fn pp_print_bitmatch(@pp.Formatter) -> ((@hol_light_kernel.Term) -> Unit raise) raise
 
-pub fn pp_print_bitpat(@pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise
+pub fn pp_print_bitpat(@pp.Formatter) -> ((@hol_light_kernel.Term) -> Unit raise) raise
 
-pub fn pp_print_colored_bitmatch(@pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise
+pub fn pp_print_colored_bitmatch(@pp.Formatter) -> ((@hol_light_kernel.Term) -> Unit raise) raise
 
-pub fn pp_print_colored_bitpat(@pp.Formatter) -> ((@kernel.Term) -> Unit raise) raise
+pub fn pp_print_colored_bitpat(@pp.Formatter) -> ((@hol_light_kernel.Term) -> Unit raise) raise
 
-pub fn print_bitmatch(@kernel.Term) -> Unit raise
+pub fn print_bitmatch(@hol_light_kernel.Term) -> Unit raise
 
-pub fn print_bitpat(@kernel.Term) -> Unit raise
+pub fn print_bitpat(@hol_light_kernel.Term) -> Unit raise
 
-pub fn split_if(@kernel.Term) -> ((@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise) raise
+pub fn split_if(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise) raise
 
-pub fn string_of_bitmatch(@kernel.Term) -> String raise
+pub fn string_of_bitmatch(@hol_light_kernel.Term) -> String raise
 
-pub fn string_of_bitpat(@kernel.Term) -> String raise
+pub fn string_of_bitpat(@hol_light_kernel.Term) -> String raise
 
-pub fn triv_choose(@kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise
+pub fn triv_choose(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
 
-pub fn val_word1() -> @kernel.Thm
+pub fn val_word1() -> @hol_light_kernel.Thm
 
-pub fn with_goal((@kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise) raise, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn with_goal((@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn word1() -> @kernel.Thm
+pub fn word1() -> @hol_light_kernel.Thm
 
-pub fn word1_odd() -> @kernel.Thm
+pub fn word1_odd() -> @hol_light_kernel.Thm
 
 // Errors
 
@@ -160,7 +160,7 @@ pub fn word1_odd() -> @kernel.Thm
 #derive(Compare, Eq, Hash, @debug.Debug)
 pub(all) enum DiscrimTree[TA] {
   Leaf_dt(TA)
-  Split_dt(Int64, @kernel.Term, DiscrimTree[TA], DiscrimTree[TA])
+  Split_dt(Int64, @hol_light_kernel.Term, DiscrimTree[TA], DiscrimTree[TA])
 }
 
 // Type aliases

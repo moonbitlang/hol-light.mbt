@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/trig/atn_eval"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+  "moonbitlang/hol_light_theories/formal_ineqs/trig/poly_eval",
+}
+
+// Values
+pub fn atn_high0() -> @hol_light_kernel.Thm
+
+pub fn atn_interval_th() -> @hol_light_kernel.Thm
+
+pub fn atn_low0() -> @hol_light_kernel.Thm
+
+pub fn atn_low_trivial() -> @hol_light_kernel.Thm
+
+pub fn atn_neg_high() -> @hol_light_kernel.Thm
+
+pub fn atn_neg_low() -> @hol_light_kernel.Thm
+
+pub fn bound_high_transformation() -> @hol_light_kernel.Thm
+
+pub fn bound_low_transformation() -> @hol_light_kernel.Thm
+
+pub fn eval_halfatn4_pos_hi(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eval_halfatn4_pos_lo(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eval_halfatn_pos_hi(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eval_halfatn_pos_lo(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn float16() -> @hol_light_kernel.Term
+
+pub fn float16_eq() -> @hol_light_kernel.Thm
+
+pub fn float_atn_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_atn_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_atn_pos_high(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn float_atn_pos_low(Int64) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn float_interval_atn(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn halfatn4_eq() -> @hol_light_kernel.Thm
+
+pub fn halfatn_pos_hi_th() -> @hol_light_kernel.Thm
+
+pub fn halfatn_pos_lo_th() -> @hol_light_kernel.Thm
+
+pub fn interval_pos_th() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mk_atn_lower(Int64) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff])) raise
+
+pub fn mk_atn_upper(Int64) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff]), (@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff])) raise
+
+pub fn mk_bound_tables(@hol_light_kernel.Thm) -> ((Int64) -> ((Int64) -> (@hol_light_kernel.Thm, @list.List[(@hol_light_kernel.Term, @list.List[@poly_eval.PolyCoeff])]) raise) raise) raise
+
+pub fn n_of_p_atn(Double, Int64, (Int64) -> Bool raise) -> Int64 raise
+
+pub fn pi2_approx_array() -> FixedArray[@hol_light_kernel.Thm]
+
+pub fn pi_approx_array() -> FixedArray[@hol_light_kernel.Thm]
+
+pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

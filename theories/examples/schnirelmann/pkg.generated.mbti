@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/schnirelmann"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn card_inter_0_1() -> @hol_light_kernel.Thm
+
+pub fn count() -> @hol_light_kernel.Thm
+
+pub fn count_bound() -> @hol_light_kernel.Thm
+
+pub fn count_insensitive() -> @hol_light_kernel.Thm
+
+pub fn count_mono() -> @hol_light_kernel.Thm
+
+pub fn count_univ() -> @hol_light_kernel.Thm
+
+pub fn enumeration_lemma() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn monoidal_sumset() -> @hol_light_kernel.Thm
+
+pub fn neutral_sumset() -> @hol_light_kernel.Thm
+
+pub fn schnirelman_lemma() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_bounds() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_direct() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_eq_1() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_insensitive() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_lbound() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_mono() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_sensitive() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_sensitive_1() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_sumset() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_sumset_gen() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_sumset_pow() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_theorem() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_theorem_2() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_ubound() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_ubound_mul() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_univ() -> @hol_light_kernel.Thm
+
+pub fn schnirelmann_v1() -> @hol_light_kernel.Thm
+
+pub fn sumset() -> @hol_light_kernel.Thm
+
+pub fn sumset_0() -> @hol_light_kernel.Thm
+
+pub fn sumset_0_iter() -> @hol_light_kernel.Thm
+
+pub fn sumset_assoc() -> @hol_light_kernel.Thm
+
+pub fn sumset_superset_lzero() -> @hol_light_kernel.Thm
+
+pub fn sumset_superset_rzero() -> @hol_light_kernel.Thm
+
+pub fn sumset_sym() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,21 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light_theories/jordan/tactics_refine",
+  "moonbitlang/hol_light_theories/jordan/lib_ext",
+  "moonbitlang/hol_light_theories/jordan/tactics_fix",
+  "moonbitlang/hol_light_theories/jordan/parse_ext_override_interface",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "tactics_ext.mbt" ])

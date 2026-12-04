@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_interval"
+
+import {
+  "moonbitlang/core/bigint",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/pp",
+}
+
+// Values
+pub fn abs_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn add_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn compare0_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> Int64
+
+pub fn compare_interval((Bool, @bigint.BigInt, Int64), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Int64 raise
+
+pub fn dest_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+pub fn div_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn[TA] ge_interval((Bool, @bigint.BigInt, Int64), (TA, (Bool, @bigint.BigInt, Int64))) -> Bool raise
+
+pub fn iabs_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> (Bool, @bigint.BigInt, Int64) raise
+
+pub fn inv_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn[TA] le_interval((Bool, @bigint.BigInt, Int64), ((Bool, @bigint.BigInt, Int64), TA)) -> Bool raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mk_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn mk_num_interval(@num.Num) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn mk_small_num_interval(Int64) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+pub fn mul_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn neg_interval((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+pub fn one_interval() -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+pub fn pow_interval(Int64, Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn print_interval(((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Unit raise
+
+pub fn print_interval_fmt(@pp.Formatter, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> Unit raise
+
+pub fn round_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn sqrt_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn sub_interval(Int64, ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)), ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))) -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64)) raise
+
+pub fn two_interval() -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+pub fn zero_float() -> (Bool, @bigint.BigInt, Int64)
+
+pub fn zero_interval() -> ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub type Interval = ((Bool, @bigint.BigInt, Int64), (Bool, @bigint.BigInt, Int64))
+
+// Traits

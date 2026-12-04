@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/division_algebras"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn alternative_division_algebra_has_identity() -> @hol_light_kernel.Thm
+
+pub fn alternative_division_algebra_is_quadratic() -> @hol_light_kernel.Thm
+
+pub fn associative_division_algebra() -> @hol_light_kernel.Thm
+
+pub fn associative_division_algebra_has_identity() -> @hol_light_kernel.Thm
+
+pub fn commutative_division_algebra() -> @hol_light_kernel.Thm
+
+pub fn commutative_division_algebra_gen() -> @hol_light_kernel.Thm
+
+pub fn division_algebra() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/condense"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn condense(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn condense_v1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn tmp() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn[TA : Compare] triple_index(@list.List[TA]) -> Int64 raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

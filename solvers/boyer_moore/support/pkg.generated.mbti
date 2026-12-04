@@ -1,0 +1,70 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/support"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn conj_list(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn conj_list_v1(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn contrapos(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disj_list(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn disj_list_v1(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn[TA : Compare] distinct(@list.List[TA]) -> Bool raise
+
+pub fn find_bm_terms((@hol_light_kernel.Term) -> Bool raise, @hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn[TA, TB, TC] fst3(TA, TB, TC) -> TA
+
+pub fn[TA, TB, TC, TD] hash((TC) -> TA raise, (TD) -> TB raise, (TC, TD)) -> (TA, TB) raise
+
+pub fn[TA, TB, TC] hashi((TC) -> TA raise, (TC, TB)) -> (TA, TB) raise
+
+pub fn induct_tac_(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn[TA, TB : Compare] insert_on_snd((TA, TB), @list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
+
+pub fn is_f(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_t(@hol_light_kernel.Term) -> Bool raise
+
+pub fn[TA, TB] lcombinep(@list.List[TA], @list.List[TB]) -> @list.List[(TA, TB)] raise
+
+pub fn[TA : Compare] lcount(TA, @list.List[TA]) -> Int64
+
+pub fn list_mk_imp(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn not_eq_sym(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn[TA] number_list(@list.List[TA]) -> @list.List[(TA, Int64)] raise
+
+pub fn[TA] remove_el(Int64, @list.List[TA]) -> (TA, @list.List[TA]) raise
+
+pub fn[TA, TB, TC] snd3(TB, TA, TC) -> TA
+
+pub fn[TA, TB : Compare] sort_on_snd(@list.List[(TA, TB)]) -> @list.List[(TA, TB)] raise
+
+pub fn subst(@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term)], @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn subst_conv(@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term)], @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn[TA, TB, TC] thd3(TB, TC, TA) -> TA
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

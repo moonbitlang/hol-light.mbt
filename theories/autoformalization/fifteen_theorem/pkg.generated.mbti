@@ -1,0 +1,2169 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/autoformalization/fifteen_theorem"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn binary_disc10() -> @hol_light_kernel.Thm
+
+pub fn binary_disc3() -> @hol_light_kernel.Thm
+
+pub fn binary_disc5() -> @hol_light_kernel.Thm
+
+pub fn binary_disc7() -> @hol_light_kernel.Thm
+
+pub fn binary_hermite_primitive() -> @hol_light_kernel.Thm
+
+pub fn cong_14j1_7() -> @hol_light_kernel.Thm
+
+pub fn cong_1_mod_5_case_125() -> @hol_light_kernel.Thm
+
+pub fn cong_1_mod_7_case_disc7() -> @hol_light_kernel.Thm
+
+pub fn cong_2_mod_5_case() -> @hol_light_kernel.Thm
+
+pub fn cong_2_mod_7_case_disc7() -> @hol_light_kernel.Thm
+
+pub fn cong_3_mod_5_case() -> @hol_light_kernel.Thm
+
+pub fn cong_4_mod_5_case_125() -> @hol_light_kernel.Thm
+
+pub fn cong_4_mod_7_case_disc7() -> @hol_light_kernel.Thm
+
+pub fn cong_6j1_3() -> @hol_light_kernel.Thm
+
+pub fn cong_a_3_test() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_1mod5_125_five() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_2mod5_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_3mod4_125() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_3mod5_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_3mod8_125_double() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_4mod5_125_five() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_neg5_125() -> @hol_light_kernel.Thm
+
+pub fn cong_beta_neg5_125_double() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_g_rhs_3() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_p_1_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_p_2() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_p_3() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_p_4_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_p_mod8_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn cong_dickson_rhs_3() -> @hol_light_kernel.Thm
+
+pub fn cong_disc7_offset_7() -> @hol_light_kernel.Thm
+
+pub fn cong_half_1_mod5() -> @hol_light_kernel.Thm
+
+pub fn cong_half_1_mod7() -> @hol_light_kernel.Thm
+
+pub fn cong_half_1_or_4_mod5() -> @hol_light_kernel.Thm
+
+pub fn cong_half_2_mod7() -> @hol_light_kernel.Thm
+
+pub fn cong_half_4_mod5() -> @hol_light_kernel.Thm
+
+pub fn cong_half_4_mod7() -> @hol_light_kernel.Thm
+
+pub fn cong_neg3_6j1() -> @hol_light_kernel.Thm
+
+pub fn cong_neg7_14j1() -> @hol_light_kernel.Thm
+
+pub fn cong_p_1mod4_113() -> @hol_light_kernel.Thm
+
+pub fn cong_p_1mod8_disc7() -> @hol_light_kernel.Thm
+
+pub fn cong_quarter_1_mod7() -> @hol_light_kernel.Thm
+
+pub fn cong_quarter_2_mod7() -> @hol_light_kernel.Thm
+
+pub fn cong_quarter_4_mod7() -> @hol_light_kernel.Thm
+
+pub fn conj_type1() -> @hol_light_kernel.Thm
+
+pub fn conj_type5() -> @hol_light_kernel.Thm
+
+pub fn conj_type6() -> @hol_light_kernel.Thm
+
+pub fn coprime_10_beta_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn coprime_10_of_odd_not5() -> @hol_light_kernel.Thm
+
+pub fn coprime_125_double_offset_160() -> @hol_light_kernel.Thm
+
+pub fn coprime_125_double_offset_a() -> @hol_light_kernel.Thm
+
+pub fn coprime_125_offset_80() -> @hol_light_kernel.Thm
+
+pub fn coprime_125_offset_a() -> @hol_light_kernel.Thm
+
+pub fn coprime_3_6j1() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_10j3() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_2() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_20j1() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_3() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_beta_125_five() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_of_10() -> @hol_light_kernel.Thm
+
+pub fn coprime_5_of_cong_2_or_3() -> @hol_light_kernel.Thm
+
+pub fn coprime_7_14j1() -> @hol_light_kernel.Thm
+
+pub fn coprime_a_24() -> @hol_light_kernel.Thm
+
+pub fn coprime_a_n() -> @hol_light_kernel.Thm
+
+pub fn coprime_beta_10j3() -> @hol_light_kernel.Thm
+
+pub fn coprime_beta_20j1() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet_113() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet_113_3() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet_125() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet_125_double() -> @hol_light_kernel.Thm
+
+pub fn coprime_dirichlet_disc7() -> @hol_light_kernel.Thm
+
+pub fn coprime_disc7_offset_112() -> @hol_light_kernel.Thm
+
+pub fn coprime_disc7_offset_n() -> @hol_light_kernel.Thm
+
+pub fn coprime_p_h_113() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_1_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_1_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_3_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_3_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_3_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_4_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_4_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_4_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_6_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_6_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_6_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_7_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_7_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_0_neg1_7_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_2_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_2_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_3_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_3_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_4_rep_of_1226() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_4_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_5_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_5_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_5_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_6_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_6_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_6_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_even_large() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_even_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_odd_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_odd_large() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_odd_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_odd_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_small() -> @hol_light_kernel.Thm
+
+pub fn cross124_10_7_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_2_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_2_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_3_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_3_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_4_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_4_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_4_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_6_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_6_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_6_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_7_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_7_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_1_neg1_7_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_315_residue_selector() -> @hol_light_kernel.Thm
+
+pub fn cross124_90_finite_shift_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cross124_90_residue_selector() -> @hol_light_kernel.Thm
+
+pub fn cross124_base_tac(Int64, Int64, Int64, Int64) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn cross124_bounded_finite_shift_selector_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cross124_cert_tac(Int64, Int64, Int64, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cross124_child_rep() -> @hol_light_kernel.Thm
+
+pub fn cross124_child_rep_regular() -> @hol_light_kernel.Thm
+
+pub fn cross124_child_rep_scale() -> @hol_light_kernel.Thm
+
+pub fn cross124_contr_false_assum_tac(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cross124_det() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag1_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag1_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag2_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag2_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag4_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag4_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag5_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag5_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag6_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag6_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag7_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_diag7_universal() -> @hol_light_kernel.Thm
+
+pub fn cross124_eoe_not_mod4_01() -> @hol_light_kernel.Thm
+
+pub fn cross124_finite_shift_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cross124_generic_child() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_data() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_rep_large() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_rep_large_of_finite() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_rep_of_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_rep_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_universal_of_finite_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_child_universal_of_maybe_base() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_offset() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_offset_finite_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_generic_offset_shift() -> @hol_light_kernel.Thm
+
+pub fn cross124_maybe_check() -> @hol_light_kernel.Thm
+
+pub fn cross124_needs_check() -> @hol_light_kernel.Thm
+
+pub fn cross124_needs_imp_maybe_check() -> @hol_light_kernel.Thm
+
+pub fn cross124_num_of_int(Int64) -> @num.Num raise
+
+pub fn cross124_ooe_not_mod4_01() -> @hol_light_kernel.Thm
+
+pub fn cross124_quotient_base_tac(Int64, Int64, Int64, Int64) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn cross124_to_diag7_y_even() -> @hol_light_kernel.Thm
+
+pub fn cross124_to_diag7_yz() -> @hol_light_kernel.Thm
+
+pub fn cross124_universal_child_tac(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn cross125_00_admissible() -> @hol_light_kernel.Thm
+
+pub fn cross125_0_neg1_admissible() -> @hol_light_kernel.Thm
+
+pub fn cross125_0_neg2_admissible() -> @hol_light_kernel.Thm
+
+pub fn cross125_10_admissible() -> @hol_light_kernel.Thm
+
+pub fn cross125_1_neg1_admissible() -> @hol_light_kernel.Thm
+
+pub fn cross125_admissible() -> @hol_light_kernel.Thm
+
+pub fn cross125_admissible_almost15() -> @hol_light_kernel.Thm
+
+pub fn cross125_admissible_base() -> @hol_light_kernel.Thm
+
+pub fn cross125_admissible_data() -> @hol_light_kernel.Thm
+
+pub fn cross125_base_case_tac(Int64, Int64, Int64, Int64, Int64) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn cross125_cert_tac(Int64, Int64, Int64, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cross125_child_almost15() -> @hol_light_kernel.Thm
+
+pub fn cross125_child_rep() -> @hol_light_kernel.Thm
+
+pub fn cross125_child_rep_regular() -> @hol_light_kernel.Thm
+
+pub fn cross125_child_rep_residue7() -> @hol_light_kernel.Thm
+
+pub fn cross125_child_rep_scale4() -> @hol_light_kernel.Thm
+
+pub fn cross125_det() -> @hol_light_kernel.Thm
+
+pub fn cross125_num_of_int(Int64) -> @num.Num raise
+
+pub fn cross125_universal_child_tac(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn cube_ge_27() -> @hol_light_kernel.Thm
+
+pub fn descent_113_not_form() -> @hol_light_kernel.Thm
+
+pub fn diag7_eeo_not_mod4_01() -> @hol_light_kernel.Thm
+
+pub fn diag7_mod4_parity() -> @hol_light_kernel.Thm
+
+pub fn diag7_ooe_not_mod4_01() -> @hol_light_kernel.Thm
+
+pub fn diag7_to_117_double() -> @hol_light_kernel.Thm
+
+pub fn diag7_to_cross124_xz() -> @hol_light_kernel.Thm
+
+pub fn diag7_to_cross124_yz() -> @hol_light_kernel.Thm
+
+pub fn dickson_c_125_g_five_minus() -> @hol_light_kernel.Thm
+
+pub fn dickson_c_125_g_five_plus() -> @hol_light_kernel.Thm
+
+pub fn dickson_c_125_t_five_minus() -> @hol_light_kernel.Thm
+
+pub fn dickson_c_125_t_five_plus() -> @hol_light_kernel.Thm
+
+pub fn dickson_data_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn dickson_data_125_t_five() -> @hol_light_kernel.Thm
+
+pub fn dickson_norm_125_g_five_minus() -> @hol_light_kernel.Thm
+
+pub fn dickson_norm_125_g_five_plus() -> @hol_light_kernel.Thm
+
+pub fn dickson_odd_residue_lift_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn dickson_residue_lift_125_five() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_113() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_113_3() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_125() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_125_double() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_disc7() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_prime_disc7_multiple() -> @hol_light_kernel.Thm
+
+pub fn disc10_block3_even_value() -> @hol_light_kernel.Thm
+
+pub fn disc10_block4_not6mod16() -> @hol_light_kernel.Thm
+
+pub fn disc10_block5_not6mod16() -> @hol_light_kernel.Thm
+
+pub fn disc10_min2_excluded() -> @hol_light_kernel.Thm
+
+pub fn disc5_block2_false() -> @hol_light_kernel.Thm
+
+pub fn disc5_min2_excluded() -> @hol_light_kernel.Thm
+
+pub fn disc7_block2_type1_false() -> @hol_light_kernel.Thm
+
+pub fn disc7_both_regular_mod4() -> @hol_light_kernel.Thm
+
+pub fn disc7_cross124_regular() -> @hol_light_kernel.Thm
+
+pub fn disc7_cross124_regular_mod3() -> @hol_light_kernel.Thm
+
+pub fn disc7_descent_not_exception() -> @hol_light_kernel.Thm
+
+pub fn disc7_dirichlet_genus_represents() -> @hol_light_kernel.Thm
+
+pub fn disc7_dirichlet_type1() -> @hol_light_kernel.Thm
+
+pub fn disc7_double_mod3_witness() -> @hol_light_kernel.Thm
+
+pub fn disc7_even_type1() -> @hol_light_kernel.Thm
+
+pub fn disc7_exception() -> @hol_light_kernel.Thm
+
+pub fn disc7_exception_base() -> @hol_light_kernel.Thm
+
+pub fn disc7_exception_mod49() -> @hol_light_kernel.Thm
+
+pub fn disc7_exception_mul49() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_coprime7() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_regular() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_rep_descend49() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_rep_mul4() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_rep_mul49() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_represents_7_core() -> @hol_light_kernel.Thm
+
+pub fn disc7_genus_represents_7_squareclass() -> @hol_light_kernel.Thm
+
+pub fn disc7_matrix_genus_represents() -> @hol_light_kernel.Thm
+
+pub fn disc7_min2_excluded() -> @hol_light_kernel.Thm
+
+pub fn disc7_mod4_witness() -> @hol_light_kernel.Thm
+
+pub fn disc7_not_exception_of_mod49() -> @hol_light_kernel.Thm
+
+pub fn disc7_odd_type1() -> @hol_light_kernel.Thm
+
+pub fn disc7_oddpart_not_div4() -> @hol_light_kernel.Thm
+
+pub fn disc7_oddpart_squareclass() -> @hol_light_kernel.Thm
+
+pub fn disc7_quarter_squareclass() -> @hol_light_kernel.Thm
+
+pub fn disc7_squareclass_offset() -> @hol_light_kernel.Thm
+
+pub fn div49_less() -> @hol_light_kernel.Thm
+
+pub fn div49_pos() -> @hol_light_kernel.Thm
+
+pub fn div9_less() -> @hol_light_kernel.Thm
+
+pub fn exp_125_scale25() -> @hol_light_kernel.Thm
+
+pub fn fifteen_theorem() -> @hol_light_kernel.Thm
+
+pub fn finite_qindex() -> @hol_light_kernel.Thm
+
+pub fn hermite_cube_disc10() -> @hol_light_kernel.Thm
+
+pub fn hermite_cube_disc3() -> @hol_light_kernel.Thm
+
+pub fn hermite_cube_disc5() -> @hol_light_kernel.Thm
+
+pub fn hermite_cube_disc7() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc10_le2() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc10_min2_pair() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc3_a1() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc5_a1() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc5_le2() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc5_min2_pair() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc7_le2() -> @hol_light_kernel.Thm
+
+pub fn hermite_disc7_min2_pair() -> @hol_light_kernel.Thm
+
+pub fn int123_cert_tac(Int64, Int64, Int64, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn int123_num_of_int(Int64) -> @num.Num raise
+
+pub fn int124_cert_tac(Int64, Int64, Int64, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn int124_num_of_int(Int64) -> @num.Num raise
+
+pub fn int125_base_tac(Int64, Int64, Int64, Int64, Int64) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn int125_cert_tac(Int64, Int64, Int64, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn int125_child_rep() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_diag() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_of_ternary() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_rb1() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_rb1_rc1() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_rb1_rc2() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_rc1() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_rc2() -> @hol_light_kernel.Thm
+
+pub fn int125_child_rep_scale25() -> @hol_light_kernel.Thm
+
+pub fn int125_num_of_int(Int64) -> @num.Num raise
+
+pub fn int_112_all_even_ne_16q10() -> @hol_light_kernel.Thm
+
+pub fn int_112_all_even_ne_16q2() -> @hol_light_kernel.Thm
+
+pub fn int_112_not_14() -> @hol_light_kernel.Thm
+
+pub fn int_112_opposite_halves_ne_16q10() -> @hol_light_kernel.Thm
+
+pub fn int_112_opposite_halves_ne_16q2() -> @hol_light_kernel.Thm
+
+pub fn int_112_opposite_halves_sym_ne_16q10() -> @hol_light_kernel.Thm
+
+pub fn int_112_opposite_halves_sym_ne_16q2() -> @hol_light_kernel.Thm
+
+pub fn int_113_not_6() -> @hol_light_kernel.Thm
+
+pub fn int_117_bad_rem3() -> @hol_light_kernel.Thm
+
+pub fn int_117_pair_to_127() -> @hol_light_kernel.Thm
+
+pub fn int_122_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_123_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_124_not_14() -> @hol_light_kernel.Thm
+
+pub fn int_125_child_not_10_tac(@hol_light_kernel.Term, @hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn int_125_double_two_mul() -> @hol_light_kernel.Thm
+
+pub fn int_125_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_127_double_parity() -> @hol_light_kernel.Thm
+
+pub fn int_2q2_add_2q_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_2sq_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_2sq_not_7_core() -> @hol_light_kernel.Thm
+
+pub fn int_2sq_two_odd_not_8() -> @hol_light_kernel.Thm
+
+pub fn int_3_divides_sum_squares() -> @hol_light_kernel.Thm
+
+pub fn int_3_divides_sum_three_squares() -> @hol_light_kernel.Thm
+
+pub fn int_3q2_add_2q_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_3q2_sub_2q_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_6_divides_of_2_3() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_125_child_of_regular() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_diag125() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_diag125_rep() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rb1_125() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rb1_125_rep() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rb1_rc1_125() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rb1_rc1_125_rep() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rb1_rc2_125() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rb1_rc2_125_rep() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rc1_125() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rc1_125_rep() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rc2_125() -> @hol_light_kernel.Thm
+
+pub fn int_almost_universal_rc2_125_rep() -> @hol_light_kernel.Thm
+
+pub fn int_block5_canonical_not6mod16() -> @hol_light_kernel.Thm
+
+pub fn int_char_binary_even() -> @hol_light_kernel.Thm
+
+pub fn int_characteristic_values_cong8() -> @hol_light_kernel.Thm
+
+pub fn int_coprime3_of_sum_three_squares() -> @hol_light_kernel.Thm
+
+pub fn int_coprime_3_2() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_0_neg1_2_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_10_7_table2_identity() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_1_neg1_8_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_binary_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_binary_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_child_det_identity() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_child_shift7() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_offset_coerce() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_orthogonal_value() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_reduced_norm_not_div7() -> @hol_light_kernel.Thm
+
+pub fn int_cross124_remainder() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_1_neg1_8_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_child_det_identity() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_child_offset_coerce() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_child_shift9() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_not_7() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_offset_coerce() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_orthogonal_value() -> @hol_light_kernel.Thm
+
+pub fn int_cross125_remainder() -> @hol_light_kernel.Thm
+
+pub fn int_crossb122_assemble() -> @hol_light_kernel.Thm
+
+pub fn int_crossb122_shift_num() -> @hol_light_kernel.Thm
+
+pub fn int_dc123_not_10_7() -> @hol_light_kernel.Thm
+
+pub fn int_dc2_124_not_14() -> @hol_light_kernel.Thm
+
+pub fn int_dc2_124_not_14_11() -> @hol_light_kernel.Thm
+
+pub fn int_dc2_124_not_14_12() -> @hol_light_kernel.Thm
+
+pub fn int_dc2_124_not_14_7() -> @hol_light_kernel.Thm
+
+pub fn int_dc2_124_not_14_8() -> @hol_light_kernel.Thm
+
+pub fn int_dc2_124_not_14_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn int_disc10_not_first3() -> @hol_light_kernel.Thm
+
+pub fn int_disc3_offdiag_odd() -> @hol_light_kernel.Thm
+
+pub fn int_disc7_block_characteristic() -> @hol_light_kernel.Thm
+
+pub fn int_disc7_block_oddity5() -> @hol_light_kernel.Thm
+
+pub fn int_disc7_dirichlet_a11_parity() -> @hol_light_kernel.Thm
+
+pub fn int_disc7_not_first3() -> @hol_light_kernel.Thm
+
+pub fn int_div2_decomp() -> @hol_light_kernel.Thm
+
+pub fn int_div2_qr() -> @hol_light_kernel.Thm
+
+pub fn int_div3_decomp() -> @hol_light_kernel.Thm
+
+pub fn int_div4_balanced() -> @hol_light_kernel.Thm
+
+pub fn int_div5_balanced() -> @hol_light_kernel.Thm
+
+pub fn int_divides_square() -> @hol_light_kernel.Thm
+
+pub fn int_divides_sub_of_rem_eq() -> @hol_light_kernel.Thm
+
+pub fn int_double_shift_sq_bound_14() -> @hol_light_kernel.Thm
+
+pub fn int_double_shift_sq_bound_28() -> @hol_light_kernel.Thm
+
+pub fn int_double_two_mul() -> @hol_light_kernel.Thm
+
+pub fn int_even_even_odd_squares_ne_double() -> @hol_light_kernel.Thm
+
+pub fn int_even_odd_even_squares_ne_double() -> @hol_light_kernel.Thm
+
+pub fn int_exists_pattern123() -> @hol_light_kernel.Thm
+
+pub fn int_neg_rem2() -> @hol_light_kernel.Thm
+
+pub fn int_not_2_divides_5_125() -> @hol_light_kernel.Thm
+
+pub fn int_odd_det_kernel_mod2() -> @hol_light_kernel.Thm
+
+pub fn int_odd_sq_sq_10_not_6mod8() -> @hol_light_kernel.Thm
+
+pub fn int_odd_square_8_witness() -> @hol_light_kernel.Thm
+
+pub fn int_oddity1_mod8() -> @hol_light_kernel.Thm
+
+pub fn int_one_odd_squares_ne_double() -> @hol_light_kernel.Thm
+
+pub fn int_pair_half() -> @hol_light_kernel.Thm
+
+pub fn int_parity_disc_even() -> @hol_light_kernel.Thm
+
+pub fn int_parity_witness() -> @hol_light_kernel.Thm
+
+pub fn int_pattern123_of_slots() -> @hol_light_kernel.Thm
+
+pub fn int_quad2_rem_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_quad2_rem_nonneg_125() -> @hol_light_kernel.Thm
+
+pub fn int_quad4_balanced_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_quad5_balanced_nonneg() -> @hol_light_kernel.Thm
+
+pub fn int_rb1_rc0_k7_125_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_rb1_rc0_k8_125_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_rb1_rc1_k4_125_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_rb1_rc1_k8_125_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_rb1_rc2_k7_125_not_10() -> @hol_light_kernel.Thm
+
+pub fn int_rc2_124_not_14_1() -> @hol_light_kernel.Thm
+
+pub fn int_rc2_124_not_14_7() -> @hol_light_kernel.Thm
+
+pub fn int_rc2_124_not_14_7_9() -> @hol_light_kernel.Thm
+
+pub fn int_rc2_124_not_14_9() -> @hol_light_kernel.Thm
+
+pub fn int_rc2_124_not_14_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn int_rem_3_cases() -> @hol_light_kernel.Thm
+
+pub fn int_rem_8mul_add6() -> @hol_light_kernel.Thm
+
+pub fn int_repr123_core() -> @hol_light_kernel.Thm
+
+pub fn int_repr123_of_pattern() -> @hol_light_kernel.Thm
+
+pub fn int_repr123_three_mul() -> @hol_light_kernel.Thm
+
+pub fn int_repr_133_one_mod3_num() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_odd() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_odd_second_16q10() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_odd_second_16q2() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_of_legendre() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_scale4_num() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_twice_8q_mod() -> @hol_light_kernel.Thm
+
+pub fn int_represents_112_two() -> @hol_light_kernel.Thm
+
+pub fn int_represents_122_avoids() -> @hol_light_kernel.Thm
+
+pub fn int_represents_123_child_scale4() -> @hol_light_kernel.Thm
+
+pub fn int_represents_124_child_scale4() -> @hol_light_kernel.Thm
+
+pub fn int_represents_124_odd() -> @hol_light_kernel.Thm
+
+pub fn int_represents_124_of_legendre() -> @hol_light_kernel.Thm
+
+pub fn int_represents_124_scale4() -> @hol_light_kernel.Thm
+
+pub fn int_represents_125_child_scale25() -> @hol_light_kernel.Thm
+
+pub fn int_represents_125_scale25() -> @hol_light_kernel.Thm
+
+pub fn int_represents_cross112_bad() -> @hol_light_kernel.Thm
+
+pub fn int_represents_cross124_child_shift7() -> @hol_light_kernel.Thm
+
+pub fn int_represents_cross125_child_scale4() -> @hol_light_kernel.Thm
+
+pub fn int_represents_cross125_child_shift9() -> @hol_light_kernel.Thm
+
+pub fn int_represents_cross125_of_legendre() -> @hol_light_kernel.Thm
+
+pub fn int_represents_crossb122_w1() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_shift_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_10() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_2() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_3() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_4() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_5() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_6() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_8() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc123_small_9() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc1_124_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc1_124_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc1_124_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc2_124_large() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc2_124_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc2_124_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_dc2_124_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_det3_complement() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag123_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag123_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag123_small_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag124_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag124_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag124_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag125_base() -> @hol_light_kernel.Thm
+
+pub fn int_represents_diag125_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rb1_125_base() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rb1_125_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rb1_rc1_125_base() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rb1_rc1_125_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rb1_rc2_125_base() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rb1_rc2_125_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc1_125_base() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc1_125_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_13() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_5() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_large() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_large_all() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_124_special() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_125_base() -> @hol_light_kernel.Thm
+
+pub fn int_represents_rc2_125_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc123_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc123_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc123_shift_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc123_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc124_large() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc124_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc124_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_yc124_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc123_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc123_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc123_shift_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc123_small() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc124_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc124_shift() -> @hol_light_kernel.Thm
+
+pub fn int_represents_zc124_small() -> @hol_light_kernel.Thm
+
+pub fn int_same_parity_half() -> @hol_light_kernel.Thm
+
+pub fn int_same_rem_mod3_divides_sub() -> @hol_light_kernel.Thm
+
+pub fn int_sign_mod3_1() -> @hol_light_kernel.Thm
+
+pub fn int_sign_mod3_2() -> @hol_light_kernel.Thm
+
+pub fn int_sign_normalize_mod3() -> @hol_light_kernel.Thm
+
+pub fn int_sq_eq_one() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_10_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_14_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_20_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_28_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_2_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_30_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_3_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_50_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_5_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_le_7_cases() -> @hol_light_kernel.Thm
+
+pub fn int_sq_sq_5_not_3mod8() -> @hol_light_kernel.Thm
+
+pub fn int_sq_sub_self_even() -> @hol_light_kernel.Thm
+
+pub fn int_square_1mod3_decomp() -> @hol_light_kernel.Thm
+
+pub fn int_three_odd_squares_ne_double() -> @hol_light_kernel.Thm
+
+pub fn int_three_parity_pair() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_4mul_8q_mod() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_7mod8_core() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_8q_mod() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_mod3_pair() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_not_7mod8() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_of_legendre() -> @hol_light_kernel.Thm
+
+pub fn int_three_squares_of_mod() -> @hol_light_kernel.Thm
+
+pub fn int_two_mul_ne_one() -> @hol_light_kernel.Thm
+
+pub fn int_universal_123_child_of_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_universal_124_child_of_mod16() -> @hol_light_kernel.Thm
+
+pub fn int_universal_cross112_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_cross113_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_crossa122_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_crossa122_z_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_crossb122_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_dc123_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_dc1_124_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_dc2_124_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_diag113_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_diag123_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_diag124_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_rc2_124_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_yc123_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_yc124_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_zc123_num() -> @hol_light_kernel.Thm
+
+pub fn int_universal_zc124_num() -> @hol_light_kernel.Thm
+
+pub fn int_yc123_not_10_4() -> @hol_light_kernel.Thm
+
+pub fn int_yc123_not_10_8() -> @hol_light_kernel.Thm
+
+pub fn int_yc124_not_14() -> @hol_light_kernel.Thm
+
+pub fn int_yc124_not_14_11() -> @hol_light_kernel.Thm
+
+pub fn int_yc124_not_14_12() -> @hol_light_kernel.Thm
+
+pub fn int_yc124_not_14_7() -> @hol_light_kernel.Thm
+
+pub fn int_yc124_not_14_8() -> @hol_light_kernel.Thm
+
+pub fn int_yc124_not_14_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn iq_111_corner_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_112_mod16_core() -> @hol_light_kernel.Thm
+
+pub fn iq_112_parameters() -> @hol_light_kernel.Thm
+
+pub fn iq_113_mod9_core() -> @hol_light_kernel.Thm
+
+pub fn iq_122_mod8_core() -> @hol_light_kernel.Thm
+
+pub fn iq_122_parameters() -> @hol_light_kernel.Thm
+
+pub fn iq_123_mod16_core() -> @hol_light_kernel.Thm
+
+pub fn iq_124_mod16_core() -> @hol_light_kernel.Thm
+
+pub fn iq_124_reduced_k_bounds() -> @hol_light_kernel.Thm
+
+pub fn iq_124_reduced_k_nonneg() -> @hol_light_kernel.Thm
+
+pub fn iq_124_reduced_k_nonzero() -> @hol_light_kernel.Thm
+
+pub fn iq_124_reduced_k_upper() -> @hol_light_kernel.Thm
+
+pub fn iq_124_reduced_represents_14() -> @hol_light_kernel.Thm
+
+pub fn iq_124_zero_forces_rb() -> @hol_light_kernel.Thm
+
+pub fn iq_124_zero_forces_rc() -> @hol_light_kernel.Thm
+
+pub fn iq_125_child_rep_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_125_reduced_k_bounds() -> @hol_light_kernel.Thm
+
+pub fn iq_125_reduced_k_nonneg() -> @hol_light_kernel.Thm
+
+pub fn iq_125_reduced_k_nonzero() -> @hol_light_kernel.Thm
+
+pub fn iq_125_reduced_k_upper() -> @hol_light_kernel.Thm
+
+pub fn iq_125_reduced_represents_10() -> @hol_light_kernel.Thm
+
+pub fn iq_125_zero_forces_rb() -> @hol_light_kernel.Thm
+
+pub fn iq_125_zero_forces_rc() -> @hol_light_kernel.Thm
+
+pub fn iq_12_parameters() -> @hol_light_kernel.Thm
+
+pub fn iq_corner_11_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross113_corner_lower() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_00_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_0_neg1_2_not_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_0_neg1_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_10_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_1_neg1_8_not_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_1_neg1_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_child_rep_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_det_constraints() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_det_le_49() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_det_nonneg() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_det_positive() -> @hol_light_kernel.Thm
+
+pub fn iq_cross124_reduced_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_00_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_0_neg1_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_0_neg2_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_10_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_1_neg1_8_not_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_1_neg1_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_child_rep_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_det_constraints() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_det_le_63() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_det_nonneg() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_det_nonzero_of_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_det_not_div8_of_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_det_positive() -> @hol_light_kernel.Thm
+
+pub fn iq_cross125_reduced_represents_7() -> @hol_light_kernel.Thm
+
+pub fn iq_dc123_corner_lower() -> @hol_light_kernel.Thm
+
+pub fn iq_dc123_not_represents_10_7() -> @hol_light_kernel.Thm
+
+pub fn iq_dc123_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_dc2_124_not_embeds_1() -> @hol_light_kernel.Thm
+
+pub fn iq_dc2_124_not_represents_14() -> @hol_light_kernel.Thm
+
+pub fn iq_dc2_124_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_diag4_111c_representation_step() -> @hol_light_kernel.Thm
+
+pub fn iq_diag4_112c_representation_step() -> @hol_light_kernel.Thm
+
+pub fn iq_diag4_representation_scale4() -> @hol_light_kernel.Thm
+
+pub fn iq_diag4_representation_scale4_num() -> @hol_light_kernel.Thm
+
+pub fn iq_embedded_nonneg() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_1122_in_1111() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_121_to_112() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_12x1_to_111() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_binary() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_11() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_111() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_112() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_113() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_12() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_122() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_123() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_cross124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_cross125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_clear_unit2() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_congruence() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_cross124_10_1_embeds_111() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_cross124_select013() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_eq() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_113() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_123() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_124_neg1() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_124_neg2() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_125_neg1() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_125_neg2() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_cross124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_flip_cross125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_mat4_diag() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_one() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_112() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_113() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_122() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_123() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_124_raw() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_125_raw() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_cross124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_cross124_raw() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_cross125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_quaternary_cross125_raw() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_represents_flip_cross124() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_represents_flip_cross125() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_ternary() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_ternary_11() -> @hol_light_kernel.Thm
+
+pub fn iq_embeds_ternary_12() -> @hol_light_kernel.Thm
+
+pub fn iq_escalate_mat2() -> @hol_light_kernel.Thm
+
+pub fn iq_escalate_mat3() -> @hol_light_kernel.Thm
+
+pub fn iq_escalation_step() -> @hol_light_kernel.Thm
+
+pub fn iq_flip_cross125_01() -> @hol_light_kernel.Thm
+
+pub fn iq_flip_cross125_02() -> @hol_light_kernel.Thm
+
+pub fn iq_flip_cross125_neg10() -> @hol_light_kernel.Thm
+
+pub fn iq_flip_cross125_neg11() -> @hol_light_kernel.Thm
+
+pub fn iq_nonzero() -> @hol_light_kernel.Thm
+
+pub fn iq_positive() -> @hol_light_kernel.Thm
+
+pub fn iq_positive_bilin_sq_le() -> @hol_light_kernel.Thm
+
+pub fn iq_positive_imp_nonneg() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc0_125_not_represents_10() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc0_125_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc1_125_not_represents_10() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc1_125_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc2_125_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc2_k1_125_not_embeds() -> @hol_light_kernel.Thm
+
+pub fn iq_rb1_rc2_k7_125_not_represents_10() -> @hol_light_kernel.Thm
+
+pub fn iq_rc2_124_not_represents_14_1() -> @hol_light_kernel.Thm
+
+pub fn iq_rc2_124_not_represents_14_7_9() -> @hol_light_kernel.Thm
+
+pub fn iq_rc2_124_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_rem_9_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_represents() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_diag4() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_124() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_124_neg1() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_124_neg2() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_125() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_125_neg1() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_125_neg2() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_cross124() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_flip_cross125() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_of_embeds() -> @hol_light_kernel.Thm
+
+pub fn iq_represents_reduced_123() -> @hol_light_kernel.Thm
+
+pub fn iq_sq_mod_16() -> @hol_light_kernel.Thm
+
+pub fn iq_sq_mod_9() -> @hol_light_kernel.Thm
+
+pub fn iq_square_rem_16_of_mod8() -> @hol_light_kernel.Thm
+
+pub fn iq_symmetric() -> @hol_light_kernel.Thm
+
+pub fn iq_universal() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1111() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1112() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1112_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1113() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1113_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1114() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1114_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1115() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1115_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1116() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1116_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1117() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1117_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1121() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11210() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11210_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11211() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11211_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11212() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11212_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11213() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11213_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11214() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_11214_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1121_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1122() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1122_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1123() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1123_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1124() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1125() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1125_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1126() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1126_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1127() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1127_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1128() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1128_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1129() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1129_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_112_odd_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_112c_num_of_bad() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1221() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1221_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1222() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1223() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1224() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1225() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1226() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_1227() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_122c_of_111c() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_123_child_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_124_child_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_cross112_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_cross113_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_cross113_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossa122_y_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossa122_z_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossb122_2() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossb122_3() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossb122_6() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossb122_7() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_crossb122_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_dc123_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_dc1_124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_dc2_124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_diag113_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_diag123_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_diag124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_diag4_of_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat1222() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat1223() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat1224() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat1225() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat1226() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat1227() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_mat4_diag() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_125_child_almost15() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross112_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross113_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross124_00_3_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross124_0_neg1_5_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross124_10_1_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross124_1_neg1_5_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross124_rep_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_cross125_admissible_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_crossa122_y_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_crossa122_z_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_crossb122_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_dc123_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_dc1_124_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_dc2_124_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag111_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag112_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag113_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag122_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag123_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag124_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_diag125_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_111() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_112() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_113() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_122() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_123() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_124() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_125() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_cross124() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_embeds_cross125() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_rb1_125_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_rb1_rc1_125_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_rb1_rc2_125_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_rc1_125_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_rc2_124_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_rc2_125_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_represents_up_to_15() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_yc123_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_yc124_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_zc123_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_of_zc124_child() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_rc2_124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_yc123_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_yc124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_zc123_num() -> @hol_light_kernel.Thm
+
+pub fn iq_universal_zc124_num() -> @hol_light_kernel.Thm
+
+pub fn iq_yc123_corner_lower() -> @hol_light_kernel.Thm
+
+pub fn iq_yc123_not_represents_10_4() -> @hol_light_kernel.Thm
+
+pub fn iq_yc123_not_represents_10_8() -> @hol_light_kernel.Thm
+
+pub fn iq_yc123_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_yc124_not_represents_14() -> @hol_light_kernel.Thm
+
+pub fn iq_yc124_parameter_cases() -> @hol_light_kernel.Thm
+
+pub fn iq_zc123_corner_lower() -> @hol_light_kernel.Thm
+
+pub fn iqappend() -> @hol_light_kernel.Thm
+
+pub fn iqappend_lt() -> @hol_light_kernel.Thm
+
+pub fn iqappend_refl() -> @hol_light_kernel.Thm
+
+pub fn iqbilin() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_eq_on_index() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_isum_l() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_isum_r() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_ladd() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_lmul() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_mat2() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_mat3() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_mat4() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_pullback() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_radd() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_rmul() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_sq_le() -> @hol_light_kernel.Thm
+
+pub fn iqbilin_sym() -> @hol_light_kernel.Thm
+
+pub fn iqclear11() -> @hol_light_kernel.Thm
+
+pub fn iqclear111() -> @hol_light_kernel.Thm
+
+pub fn iqclear112() -> @hol_light_kernel.Thm
+
+pub fn iqclear113() -> @hol_light_kernel.Thm
+
+pub fn iqclear12() -> @hol_light_kernel.Thm
+
+pub fn iqclear122() -> @hol_light_kernel.Thm
+
+pub fn iqclear123() -> @hol_light_kernel.Thm
+
+pub fn iqclear124() -> @hol_light_kernel.Thm
+
+pub fn iqclear125() -> @hol_light_kernel.Thm
+
+pub fn iqclear2() -> @hol_light_kernel.Thm
+
+pub fn iqclear_cross124() -> @hol_light_kernel.Thm
+
+pub fn iqclear_cross125() -> @hol_light_kernel.Thm
+
+pub fn iqcombine() -> @hol_light_kernel.Thm
+
+pub fn iqcross1() -> @hol_light_kernel.Thm
+
+pub fn iqdiag() -> @hol_light_kernel.Thm
+
+pub fn iqdiag4() -> @hol_light_kernel.Thm
+
+pub fn iqembed1122in1111() -> @hol_light_kernel.Thm
+
+pub fn iqeval() -> @hol_light_kernel.Thm
+
+pub fn iqeval_combo() -> @hol_light_kernel.Thm
+
+pub fn iqeval_diag4() -> @hol_light_kernel.Thm
+
+pub fn iqeval_eq_on_index() -> @hol_light_kernel.Thm
+
+pub fn iqeval_iqdiag() -> @hol_light_kernel.Thm
+
+pub fn iqeval_mat3() -> @hol_light_kernel.Thm
+
+pub fn iqeval_mat4() -> @hol_light_kernel.Thm
+
+pub fn iqeval_pullback() -> @hol_light_kernel.Thm
+
+pub fn iqeval_zero_on_index() -> @hol_light_kernel.Thm
+
+pub fn iqflip113() -> @hol_light_kernel.Thm
+
+pub fn iqflip123() -> @hol_light_kernel.Thm
+
+pub fn iqflip124() -> @hol_light_kernel.Thm
+
+pub fn iqflip125() -> @hol_light_kernel.Thm
+
+pub fn iqflip_cross124() -> @hol_light_kernel.Thm
+
+pub fn iqflip_cross125() -> @hol_light_kernel.Thm
+
+pub fn iqgram() -> @hol_light_kernel.Thm
+
+pub fn iqgram_swap() -> @hol_light_kernel.Thm
+
+pub fn iqmat2() -> @hol_light_kernel.Thm
+
+pub fn iqmat3() -> @hol_light_kernel.Thm
+
+pub fn iqmat4() -> @hol_light_kernel.Thm
+
+pub fn iqrows2() -> @hol_light_kernel.Thm
+
+pub fn iqrows3() -> @hol_light_kernel.Thm
+
+pub fn iqrows4() -> @hol_light_kernel.Thm
+
+pub fn iqselect013() -> @hol_light_kernel.Thm
+
+pub fn iqselect111_cross124() -> @hol_light_kernel.Thm
+
+pub fn iqswap12() -> @hol_light_kernel.Thm
+
+pub fn iqsym() -> @hol_light_kernel.Thm
+
+pub fn jacobi_2_5() -> @hol_light_kernel.Thm
+
+pub fn jacobi_2_7() -> @hol_light_kernel.Thm
+
+pub fn jacobi_3_5() -> @hol_light_kernel.Thm
+
+pub fn jacobi_3_6j1() -> @hol_light_kernel.Thm
+
+pub fn jacobi_4_5() -> @hol_light_kernel.Thm
+
+pub fn jacobi_4_7() -> @hol_light_kernel.Thm
+
+pub fn jacobi_5_10j3() -> @hol_light_kernel.Thm
+
+pub fn jacobi_5_20j1() -> @hol_light_kernel.Thm
+
+pub fn jacobi_5_beta_125_five() -> @hol_light_kernel.Thm
+
+pub fn jacobi_5_beta_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn jacobi_5_beta_of_3mod8() -> @hol_light_kernel.Thm
+
+pub fn jacobi_5_beta_of_3mod8_neg() -> @hol_light_kernel.Thm
+
+pub fn jacobi_7_14j1() -> @hol_light_kernel.Thm
+
+pub fn jacobi_7_odd_squareclass() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_10j3() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_20j1() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_5_125_five() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_5_125_five_minus() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_5_125_five_plus() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_5_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_5_125_g_five_minus() -> @hol_light_kernel.Thm
+
+pub fn jacobi_beta_5_125_g_five_plus() -> @hol_light_kernel.Thm
+
+pub fn jacobi_disc7_squareclass() -> @hol_light_kernel.Thm
+
+pub fn jacobi_k_beta_125_double() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg3_6j1() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg40_of_3mod8() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg40t_beta_125_five() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg7_14j1() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg80_of_3mod8() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg80t_beta_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn jacobi_neg8k_beta_125_double() -> @hol_light_kernel.Thm
+
+pub fn jacobi_negk_beta_125() -> @hol_light_kernel.Thm
+
+pub fn jacobi_one_imp_coprime() -> @hol_light_kernel.Thm
+
+pub fn jacobi_p_oddpart_disc7() -> @hol_light_kernel.Thm
+
+pub fn jacobi_q_113_3() -> @hol_light_kernel.Thm
+
+pub fn lemma_113() -> @hol_light_kernel.Thm
+
+pub fn lemma_113_3() -> @hol_light_kernel.Thm
+
+pub fn lemma_125() -> @hol_light_kernel.Thm
+
+pub fn lemma_125_double() -> @hol_light_kernel.Thm
+
+pub fn lemma_125_g_five_minus() -> @hol_light_kernel.Thm
+
+pub fn lemma_125_g_five_plus() -> @hol_light_kernel.Thm
+
+pub fn lemma_125_t_five() -> @hol_light_kernel.Thm
+
+pub fn lemma_125_t_five_minus() -> @hol_light_kernel.Thm
+
+pub fn lemma_125_t_five_plus() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mod16_2_cases() -> @hol_light_kernel.Thm
+
+pub fn mod2_of_mod4() -> @hol_light_kernel.Thm
+
+pub fn mod32_14_cases() -> @hol_light_kernel.Thm
+
+pub fn mod32_7_cases() -> @hol_light_kernel.Thm
+
+pub fn mod4_cases() -> @hol_light_kernel.Thm
+
+pub fn mod64_14_cases() -> @hol_light_kernel.Thm
+
+pub fn mod7_squareclass_disc7() -> @hol_light_kernel.Thm
+
+pub fn mod7_zero_disc7_div49() -> @hol_light_kernel.Thm
+
+pub fn mod9_3_rep_113() -> @hol_light_kernel.Thm
+
+pub fn mod9_6_form_113() -> @hol_light_kernel.Thm
+
+pub fn mod9_coprime3() -> @hol_light_kernel.Thm
+
+pub fn no_square_3_mod_5() -> @hol_light_kernel.Thm
+
+pub fn not_divides_5_of_cong_2_or_3() -> @hol_light_kernel.Thm
+
+pub fn num_113_form_sub2_avoids() -> @hol_light_kernel.Thm
+
+pub fn num_113_form_sub2_residue() -> @hol_light_kernel.Thm
+
+pub fn num_123_exception_mod16() -> @hol_light_kernel.Thm
+
+pub fn num_124_exception_mod16() -> @hol_light_kernel.Thm
+
+pub fn num_124_half_avoids_122() -> @hol_light_kernel.Thm
+
+pub fn num_125_child_descent() -> @hol_light_kernel.Thm
+
+pub fn num_125_exception() -> @hol_light_kernel.Thm
+
+pub fn num_125_exception_mod25() -> @hol_light_kernel.Thm
+
+pub fn num_125_exception_not_div25() -> @hol_light_kernel.Thm
+
+pub fn num_125_exception_scale25() -> @hol_light_kernel.Thm
+
+pub fn num_125_high_power_mod25() -> @hol_light_kernel.Thm
+
+pub fn num_125_shift_good() -> @hol_light_kernel.Thm
+
+pub fn num_125_shift_good_one_or_four() -> @hol_light_kernel.Thm
+
+pub fn num_125_unit_allowed() -> @hol_light_kernel.Thm
+
+pub fn num_6m_avoids_three_square_form() -> @hol_light_kernel.Thm
+
+pub fn num_6m_eq_16t_imp_div4() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_113_mul9() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_113_of_mod9() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_123_of_mod16() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_123_sub_of_residue() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_123_sub_small() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_124_sub_of_residue() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_125_sub_of_residues() -> @hol_light_kernel.Thm
+
+pub fn num_avoids_125_sub_one_or_four() -> @hol_light_kernel.Thm
+
+pub fn num_cross112_target_avoids() -> @hol_light_kernel.Thm
+
+pub fn num_cross124_good_residues() -> @hol_light_kernel.Thm
+
+pub fn num_cross125_sub_avoids() -> @hol_light_kernel.Thm
+
+pub fn num_crossa122_target_odd() -> @hol_light_kernel.Thm
+
+pub fn num_crossb122_shift2() -> @hol_light_kernel.Thm
+
+pub fn num_crossb122_shift6() -> @hol_light_kernel.Thm
+
+pub fn num_crossb122_w1_3() -> @hol_light_kernel.Thm
+
+pub fn num_crossb122_w1_7() -> @hol_light_kernel.Thm
+
+pub fn num_dc2_124_k_lower() -> @hol_light_kernel.Thm
+
+pub fn num_dc2_124_offset_choice() -> @hol_light_kernel.Thm
+
+pub fn num_decompose_mod() -> @hol_light_kernel.Thm
+
+pub fn num_descent_not_124_form() -> @hol_light_kernel.Thm
+
+pub fn num_diag113_shift_lt6() -> @hol_light_kernel.Thm
+
+pub fn num_diag124_offset_choice() -> @hol_light_kernel.Thm
+
+pub fn num_diag125_shift_coeff() -> @hol_light_kernel.Thm
+
+pub fn num_div4_of_mod16_0_or_8() -> @hol_light_kernel.Thm
+
+pub fn num_interval_cases_then(@hol_light_kernel.Term, Int64, Int64, ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn num_le_16q14_of_le_184() -> @hol_light_kernel.Thm
+
+pub fn num_le_16q14_of_le_216() -> @hol_light_kernel.Thm
+
+pub fn num_le_16q14_of_le_52() -> @hol_light_kernel.Thm
+
+pub fn num_mod2_of_mod16_14() -> @hol_light_kernel.Thm
+
+pub fn num_mod2_sub_odd() -> @hol_light_kernel.Thm
+
+pub fn num_mod4_1_avoids() -> @hol_light_kernel.Thm
+
+pub fn num_mod4_nonzero_nonodd() -> @hol_light_kernel.Thm
+
+pub fn num_mod_sub_exact() -> @hol_light_kernel.Thm
+
+pub fn num_mul5_mod25_2() -> @hol_light_kernel.Thm
+
+pub fn num_mul5_mod25_3() -> @hol_light_kernel.Thm
+
+pub fn num_range_cases_tac(@hol_light_kernel.Term, Int64) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn num_range_cases_then(@hol_light_kernel.Term, Int64, ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn num_rb1_125_shift_coeff() -> @hol_light_kernel.Thm
+
+pub fn num_rb1_rc1_125_shift_coeff() -> @hol_light_kernel.Thm
+
+pub fn num_rb1_rc2_125_shift_coeff() -> @hol_light_kernel.Thm
+
+pub fn num_rc1_125_shift_coeff() -> @hol_light_kernel.Thm
+
+pub fn num_rc2_124_k_pos() -> @hol_light_kernel.Thm
+
+pub fn num_rc2_124_offset_choice() -> @hol_light_kernel.Thm
+
+pub fn num_rc2_124_reduced_range() -> @hol_light_kernel.Thm
+
+pub fn num_rc2_125_shift_coeff() -> @hol_light_kernel.Thm
+
+pub fn num_shift_rem() -> @hol_light_kernel.Thm
+
+pub fn num_triple_eq_16b14_mod16() -> @hol_light_kernel.Thm
+
+pub fn num_yc124_k_pos() -> @hol_light_kernel.Thm
+
+pub fn num_yc124_offset_choice() -> @hol_light_kernel.Thm
+
+pub fn num_zc123_offset_residue() -> @hol_light_kernel.Thm
+
+pub fn odd_num_sq_cong_1_mod8() -> @hol_light_kernel.Thm
+
+pub fn qindex() -> @hol_light_kernel.Thm
+
+pub fn qr_113() -> @hol_light_kernel.Thm
+
+pub fn qr_113_3() -> @hol_light_kernel.Thm
+
+pub fn qr_125() -> @hol_light_kernel.Thm
+
+pub fn qr_125_double() -> @hol_light_kernel.Thm
+
+pub fn qr_125_g_five() -> @hol_light_kernel.Thm
+
+pub fn qr_125_t_five() -> @hol_light_kernel.Thm
+
+pub fn qr_disc7() -> @hol_light_kernel.Thm
+
+pub fn qr_disc7_multiple_core() -> @hol_light_kernel.Thm
+
+pub fn regular_113_3mod9() -> @hol_light_kernel.Thm
+
+pub fn regular_113_coprime3() -> @hol_light_kernel.Thm
+
+pub fn regular_113_not_form() -> @hol_light_kernel.Thm
+
+pub fn regular_123_not_form() -> @hol_light_kernel.Thm
+
+pub fn regular_125_coprime10() -> @hol_light_kernel.Thm
+
+pub fn regular_125_double_coprime5() -> @hol_light_kernel.Thm
+
+pub fn regular_125_not_exception() -> @hol_light_kernel.Thm
+
+pub fn regular_125_not_exception_not25() -> @hol_light_kernel.Thm
+
+pub fn regular_125_odd_five() -> @hol_light_kernel.Thm
+
+pub fn regular_125_odd_five_minus() -> @hol_light_kernel.Thm
+
+pub fn regular_125_odd_five_plus() -> @hol_light_kernel.Thm
+
+pub fn regular_t_125_five() -> @hol_light_kernel.Thm
+
+pub fn regular_t_125_five_minus() -> @hol_light_kernel.Thm
+
+pub fn regular_t_125_five_plus() -> @hol_light_kernel.Thm
+
+pub fn rep_113_descend9() -> @hol_light_kernel.Thm
+
+pub fn rep_113_mul9() -> @hol_light_kernel.Thm
+
+pub fn rep_125_double_of_t() -> @hol_light_kernel.Thm
+
+pub fn repr_112_of_three_squares() -> @hol_light_kernel.Thm
+
+pub fn repr_122_of_three_squares() -> @hol_light_kernel.Thm
+
+pub fn repr_127_of_117_mod3() -> @hol_light_kernel.Thm
+
+pub fn repr_cross124_of_127_double() -> @hol_light_kernel.Thm
+
+pub fn repr_cross124_of_diag7_mod4() -> @hol_light_kernel.Thm
+
+pub fn repr_cross125_of_three_squares() -> @hol_light_kernel.Thm
+
+pub fn repr_diag7_of_cross124_mod4() -> @hol_light_kernel.Thm
+
+pub fn residue_113() -> @hol_light_kernel.Thm
+
+pub fn residue_113_3() -> @hol_light_kernel.Thm
+
+pub fn residue_125() -> @hol_light_kernel.Thm
+
+pub fn residue_125_double() -> @hol_light_kernel.Thm
+
+pub fn residue_disc7() -> @hol_light_kernel.Thm
+
+pub fn residue_disc7_multiple_core() -> @hol_light_kernel.Thm
+
+pub fn square_mod_5() -> @hol_light_kernel.Thm
+
+pub fn ternary_characteristic() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc10_type6_a11_1() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc10_type6_special() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc3_type5() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc3_type5_a11_1() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc5_a11_1_global() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc5_a11_1_second() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc5_double() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc5_second() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc7_a11_1() -> @hol_light_kernel.Thm
+
+pub fn ternary_disc7_type1() -> @hol_light_kernel.Thm
+
+pub fn ternary_type1() -> @hol_light_kernel.Thm
+
+pub fn ternary_type1_of_characteristic() -> @hol_light_kernel.Thm
+
+pub fn ternary_type5() -> @hol_light_kernel.Thm
+
+pub fn ternary_type5_model() -> @hol_light_kernel.Thm
+
+pub fn ternary_type5_model_3() -> @hol_light_kernel.Thm
+
+pub fn ternary_type5_of_characteristic() -> @hol_light_kernel.Thm
+
+pub fn ternary_type6() -> @hol_light_kernel.Thm
+
+pub fn ternary_type6_dickson() -> @hol_light_kernel.Thm
+
+pub fn ternary_type6_dickson_g_five() -> @hol_light_kernel.Thm
+
+pub fn ternary_type6_of_characteristic() -> @hol_light_kernel.Thm
+
+pub fn three_squares_avoids_four_mul() -> @hol_light_kernel.Thm
+
+pub fn three_squares_avoids_of_mod() -> @hol_light_kernel.Thm
+
+pub fn three_squares_avoids_sub2() -> @hol_light_kernel.Thm
+
+pub fn tqbilin() -> @hol_light_kernel.Thm
+
+pub fn tqeval() -> @hol_light_kernel.Thm
+
+pub fn type5_disc3_binary_primitive() -> @hol_light_kernel.Thm
+
+pub fn type6_disc10_binary_second() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

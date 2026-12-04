@@ -1,0 +1,32 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/define",
+  "moonbitlang/hol_light_library/grouptheory",
+  "moonbitlang/hol_light_library/ringtheory",
+  "moonbitlang/hol_light_theories/ec/montgomery",
+  "moonbitlang/hol_light_theories/ec/edmont",
+  "moonbitlang/hol_light_theories/ec/montwe",
+  "moonbitlang/hol_light_theories/ec/edwards25519",
+  "moonbitlang/hol_light_theories/ec/curve25519",
+  "moonbitlang/hol_light_theories/ec/wei25519",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+warnings = "-text_segment_excceed"
+
+formatter(ignore: [ "family25519.mbt" ])

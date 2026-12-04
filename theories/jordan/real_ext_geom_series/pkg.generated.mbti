@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/jordan/real_ext_geom_series"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn geometric_sum() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn real_mul_rtimes() -> @hol_light_kernel.Thm
+
+pub fn try_rule((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

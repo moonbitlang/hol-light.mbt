@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/core/immut/sorted_set",
+  "moonbitlang/hol_light_solvers/minisat/dimacs_tools",
+  "moonbitlang/hol_light_solvers/minisat/sat_tools",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "minisat_parse.mbt" ])

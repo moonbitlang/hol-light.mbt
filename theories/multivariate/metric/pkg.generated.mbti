@@ -1,0 +1,5236 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/metric"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn alexander_subbase_theorem() -> @hol_light_kernel.Thm
+
+pub fn alexander_subbase_theorem_alt() -> @hol_light_kernel.Thm
+
+pub fn alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn alexandroff_compactification_dense() -> @hol_light_kernel.Thm
+
+pub fn alexandroff_compactification_unique() -> @hol_light_kernel.Thm
+
+pub fn alexandroff_hausdorff() -> @hol_light_kernel.Thm
+
+pub fn always_eventually() -> @hol_light_kernel.Thm
+
+pub fn always_within_eventually() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_abs_inv_offset() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_inv() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_inv1() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_inv_offset() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_le() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_lt() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_pow() -> @hol_light_kernel.Thm
+
+pub fn arch_eventually_pow_inv() -> @hol_light_kernel.Thm
+
+pub fn asm_metric_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn atpointof() -> @hol_light_kernel.Thm
+
+pub fn atpointof_subtopology() -> @hol_light_kernel.Thm
+
+pub fn atpointof_v1() -> @hol_light_kernel.Thm
+
+pub fn atpointof_within_topspace() -> @hol_light_kernel.Thm
+
+pub fn atpointof_within_trivial() -> @hol_light_kernel.Thm
+
+pub fn baire_category() -> @hol_light_kernel.Thm
+
+pub fn baire_category_alt() -> @hol_light_kernel.Thm
+
+pub fn banach_fixpoint_thm() -> @hol_light_kernel.Thm
+
+pub fn bijective_closed_imp_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn bijective_closed_imp_open_map() -> @hol_light_kernel.Thm
+
+pub fn bijective_open_imp_closed_map() -> @hol_light_kernel.Thm
+
+pub fn bijective_open_imp_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn bolzano_weierstrass_property() -> @hol_light_kernel.Thm
+
+pub fn borel_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn borel_in_cases() -> @hol_light_kernel.Thm
+
+pub fn borel_in_complement() -> @hol_light_kernel.Thm
+
+pub fn borel_in_complement_eq() -> @hol_light_kernel.Thm
+
+pub fn borel_in_continuous_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn borel_in_diff() -> @hol_light_kernel.Thm
+
+pub fn borel_in_empty() -> @hol_light_kernel.Thm
+
+pub fn borel_in_homeomorphic_map_image() -> @hol_light_kernel.Thm
+
+pub fn borel_in_homeomorphic_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn borel_in_homeomorphic_maps_image_eq() -> @hol_light_kernel.Thm
+
+pub fn borel_in_induct() -> @hol_light_kernel.Thm
+
+pub fn borel_in_inter() -> @hol_light_kernel.Thm
+
+pub fn borel_in_inter_subtopology() -> @hol_light_kernel.Thm
+
+pub fn borel_in_inters() -> @hol_light_kernel.Thm
+
+pub fn borel_in_rules() -> @hol_light_kernel.Thm
+
+pub fn borel_in_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn borel_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn borel_in_subtopology_eq() -> @hol_light_kernel.Thm
+
+pub fn borel_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn borel_in_union() -> @hol_light_kernel.Thm
+
+pub fn borel_in_unions() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_closed_in() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_compose() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_const() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_eq() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_id() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_image_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_into_subtopology() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_limit() -> @hol_light_kernel.Thm
+
+pub fn borel_measurable_map_open_in() -> @hol_light_kernel.Thm
+
+pub fn boundary_bumping_theorem() -> @hol_light_kernel.Thm
+
+pub fn boundary_bumping_theorem_closed() -> @hol_light_kernel.Thm
+
+pub fn boundary_bumping_theorem_closed_gen() -> @hol_light_kernel.Thm
+
+pub fn boundary_bumping_theorem_gen() -> @hol_light_kernel.Thm
+
+pub fn bounded_equivalent_metric() -> @hol_light_kernel.Thm
+
+pub fn cantor_map() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_closed_image() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_closed_in_interval() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_continuous() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_embedding() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_ge_partial_sum() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_image_subset_interval() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_injective() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_le_one() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_partial_sum_bound() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_pos() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_range() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_strict_lt() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_summable() -> @hol_light_kernel.Thm
+
+pub fn cantor_map_sums() -> @hol_light_kernel.Thm
+
+pub fn cantor_partial_sum_diff_at_k() -> @hol_light_kernel.Thm
+
+pub fn cantor_partial_sum_mono() -> @hol_light_kernel.Thm
+
+pub fn cantor_set() -> @hol_light_kernel.Thm
+
+pub fn cantor_set_subset_interval() -> @hol_light_kernel.Thm
+
+pub fn cantor_space() -> @hol_light_kernel.Thm
+
+pub fn cantor_space_homeomorphic_cantor_set() -> @hol_light_kernel.Thm
+
+pub fn cantor_term() -> @hol_light_kernel.Thm
+
+pub fn cantor_term_bound() -> @hol_light_kernel.Thm
+
+pub fn cantor_term_continuous() -> @hol_light_kernel.Thm
+
+pub fn cantor_term_pos() -> @hol_light_kernel.Thm
+
+pub fn capped_metric() -> @hol_light_kernel.Thm
+
+pub fn capped_metric_v1() -> @hol_light_kernel.Thm
+
+pub fn card_eq_open_closed_in_sets() -> @hol_light_kernel.Thm
+
+pub fn card_frontier_of_realinterval() -> @hol_light_kernel.Thm
+
+pub fn card_ge_perfect_set() -> @hol_light_kernel.Thm
+
+pub fn card_le_connected_components_alt() -> @hol_light_kernel.Thm
+
+pub fn card_le_connected_components_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn card_le_connnected_components_connected_in() -> @hol_light_kernel.Thm
+
+pub fn card_le_pairwise_separated_connected_in() -> @hol_light_kernel.Thm
+
+pub fn card_le_path_components_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn card_le_quasi_components_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn card_le_topspace_closed_sets() -> @hol_light_kernel.Thm
+
+pub fn card_le_topspace_open_sets() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_compose() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_const() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_eq() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_extends_to_closure_of() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_extends_to_continuous_closure_of() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_extends_to_continuous_intermediate_closure_of() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_extends_to_intermediate_closure_of() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_from_submetric() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_from_submetric_mono() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_fst() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_id() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_into_submetric() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_mdist() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_on_intermediate_closure() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_paired() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_pairwise() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_abs() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_add() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_const() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_div() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_inv() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_lmul() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_max() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_min() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_mul() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_multiplication() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_neg() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_pow() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_rmul() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_real_sub() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_snd() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_sqrt() -> @hol_light_kernel.Thm
+
+pub fn cauchy_continuous_map_sum() -> @hol_light_kernel.Thm
+
+pub fn cauchy_eq_uniformly_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn cauchy_imp_uniformly_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_capped_metric() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_const() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_convergent_subsequence() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_imp_mbounded() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_interleaving() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_interleaving_gen() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_offset() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_submetric() -> @hol_light_kernel.Thm
+
+pub fn cauchy_in_subsequence() -> @hol_light_kernel.Thm
+
+pub fn centre_in_mball() -> @hol_light_kernel.Thm
+
+pub fn centre_in_mball_eq() -> @hol_light_kernel.Thm
+
+pub fn centre_in_mcball() -> @hol_light_kernel.Thm
+
+pub fn centre_in_mcball_eq() -> @hol_light_kernel.Thm
+
+pub fn cfunspace() -> @hol_light_kernel.Thm
+
+pub fn cfunspace_imp_bounded2() -> @hol_light_kernel.Thm
+
+pub fn cfunspace_mdist_le() -> @hol_light_kernel.Thm
+
+pub fn cfunspace_mdist_lt() -> @hol_light_kernel.Thm
+
+pub fn cfunspace_subset_funspace() -> @hol_light_kernel.Thm
+
+pub fn cfunspace_v1() -> @hol_light_kernel.Thm
+
+pub fn chain_from_open_cover() -> @hol_light_kernel.Thm
+
+pub fn chain_hierarchy() -> @hol_light_kernel.Thm
+
+pub fn chain_in_open_connected_set() -> @hol_light_kernel.Thm
+
+pub fn chain_refinement_step() -> @hol_light_kernel.Thm
+
+pub fn claim_tac(String, @hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn clopen_in_complement() -> @hol_light_kernel.Thm
+
+pub fn clopen_in_eq_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn closed_compact_in() -> @hol_light_kernel.Thm
+
+pub fn closed_eq_continuous_inverse_map() -> @hol_light_kernel.Thm
+
+pub fn closed_imp_borel_in() -> @hol_light_kernel.Thm
+
+pub fn closed_imp_fsigma_in() -> @hol_light_kernel.Thm
+
+pub fn closed_imp_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn closed_in() -> @hol_light_kernel.Thm
+
+pub fn closed_in_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn closed_in_alexandroff_compactification_image_inl() -> @hol_light_kernel.Thm
+
+pub fn closed_in_cantor_set() -> @hol_light_kernel.Thm
+
+pub fn closed_in_cantor_set_interval() -> @hol_light_kernel.Thm
+
+pub fn closed_in_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn closed_in_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_in_closure_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_compact_space() -> @hol_light_kernel.Thm
+
+pub fn closed_in_compact_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_in_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_connected_component_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_in_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_contains_derived_set() -> @hol_light_kernel.Thm
+
+pub fn closed_in_continuous_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn closed_in_continuous_map_preimage_gen() -> @hol_light_kernel.Thm
+
+pub fn closed_in_continuous_maps_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_in_cross() -> @hol_light_kernel.Thm
+
+pub fn closed_in_derived_set() -> @hol_light_kernel.Thm
+
+pub fn closed_in_derived_set_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_derived_set_of_gen() -> @hol_light_kernel.Thm
+
+pub fn closed_in_diff() -> @hol_light_kernel.Thm
+
+pub fn closed_in_discrete_space() -> @hol_light_kernel.Thm
+
+pub fn closed_in_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn closed_in_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn closed_in_empty() -> @hol_light_kernel.Thm
+
+pub fn closed_in_eq_mcomplete() -> @hol_light_kernel.Thm
+
+pub fn closed_in_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn closed_in_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_hausdorff_finite() -> @hol_light_kernel.Thm
+
+pub fn closed_in_hausdorff_finite_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_in_hausdorff_sing() -> @hol_light_kernel.Thm
+
+pub fn closed_in_hausdorff_sing_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_in_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn closed_in_inter() -> @hol_light_kernel.Thm
+
+pub fn closed_in_inter_closure_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_inters() -> @hol_light_kernel.Thm
+
+pub fn closed_in_kification() -> @hol_light_kernel.Thm
+
+pub fn closed_in_kification_finer() -> @hol_light_kernel.Thm
+
+pub fn closed_in_locally_finite_unions() -> @hol_light_kernel.Thm
+
+pub fn closed_in_mcball() -> @hol_light_kernel.Thm
+
+pub fn closed_in_mcomplete_imp_mcomplete() -> @hol_light_kernel.Thm
+
+pub fn closed_in_metric() -> @hol_light_kernel.Thm
+
+pub fn closed_in_mspace() -> @hol_light_kernel.Thm
+
+pub fn closed_in_path_component_of_locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn closed_in_path_components_of_locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn closed_in_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn closed_in_relative_to() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subset() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subset_trans() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_alt() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_borel_in() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_diff_open() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_empty() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_inter_closed() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_inter_closed_in() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_inter_subset() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_refl() -> @hol_light_kernel.Thm
+
+pub fn closed_in_subtopology_union() -> @hol_light_kernel.Thm
+
+pub fn closed_in_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn closed_in_sum_topology_alt() -> @hol_light_kernel.Thm
+
+pub fn closed_in_t1_sing() -> @hol_light_kernel.Thm
+
+pub fn closed_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn closed_in_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn closed_in_trans() -> @hol_light_kernel.Thm
+
+pub fn closed_in_trans_full() -> @hol_light_kernel.Thm
+
+pub fn closed_in_union() -> @hol_light_kernel.Thm
+
+pub fn closed_in_unions() -> @hol_light_kernel.Thm
+
+pub fn closed_in_unions_locally_finite_closures() -> @hol_light_kernel.Thm
+
+pub fn closed_injective_imp_proper_map() -> @hol_light_kernel.Thm
+
+pub fn closed_inter_closed_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_inter_compact_in() -> @hol_light_kernel.Thm
+
+pub fn closed_map() -> @hol_light_kernel.Thm
+
+pub fn closed_map_closure_of_image() -> @hol_light_kernel.Thm
+
+pub fn closed_map_component_injection() -> @hol_light_kernel.Thm
+
+pub fn closed_map_compose() -> @hol_light_kernel.Thm
+
+pub fn closed_map_const() -> @hol_light_kernel.Thm
+
+pub fn closed_map_diag_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_map_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_map_fibre_neighbourhood() -> @hol_light_kernel.Thm
+
+pub fn closed_map_from_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_map_from_composition_left() -> @hol_light_kernel.Thm
+
+pub fn closed_map_from_composition_right() -> @hol_light_kernel.Thm
+
+pub fn closed_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_map_fst() -> @hol_light_kernel.Thm
+
+pub fn closed_map_id() -> @hol_light_kernel.Thm
+
+pub fn closed_map_imp_closed_graph() -> @hol_light_kernel.Thm
+
+pub fn closed_map_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn closed_map_imp_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn closed_map_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_map_inclusion() -> @hol_light_kernel.Thm
+
+pub fn closed_map_inclusion_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_map_into_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn closed_map_into_k_space() -> @hol_light_kernel.Thm
+
+pub fn closed_map_into_k_space_eq() -> @hol_light_kernel.Thm
+
+pub fn closed_map_into_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closed_map_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn closed_map_kolmogorov_quotient_explicit() -> @hol_light_kernel.Thm
+
+pub fn closed_map_kolmogorov_quotient_gen() -> @hol_light_kernel.Thm
+
+pub fn closed_map_on_empty() -> @hol_light_kernel.Thm
+
+pub fn closed_map_paired() -> @hol_light_kernel.Thm
+
+pub fn closed_map_paired_closed_map_left() -> @hol_light_kernel.Thm
+
+pub fn closed_map_paired_closed_map_right() -> @hol_light_kernel.Thm
+
+pub fn closed_map_paired_continuous_map_left() -> @hol_light_kernel.Thm
+
+pub fn closed_map_paired_continuous_map_right() -> @hol_light_kernel.Thm
+
+pub fn closed_map_paired_gen() -> @hol_light_kernel.Thm
+
+pub fn closed_map_pairwise() -> @hol_light_kernel.Thm
+
+pub fn closed_map_preimage_neighbourhood() -> @hol_light_kernel.Thm
+
+pub fn closed_map_prod() -> @hol_light_kernel.Thm
+
+pub fn closed_map_product() -> @hol_light_kernel.Thm
+
+pub fn closed_map_restriction() -> @hol_light_kernel.Thm
+
+pub fn closed_map_snd() -> @hol_light_kernel.Thm
+
+pub fn closure_of() -> @hol_light_kernel.Thm
+
+pub fn closure_of_alt() -> @hol_light_kernel.Thm
+
+pub fn closure_of_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn closure_of_closed_in() -> @hol_light_kernel.Thm
+
+pub fn closure_of_closure_of() -> @hol_light_kernel.Thm
+
+pub fn closure_of_complement() -> @hol_light_kernel.Thm
+
+pub fn closure_of_cross() -> @hol_light_kernel.Thm
+
+pub fn closure_of_dyadic_rationals_in_unit_interval() -> @hol_light_kernel.Thm
+
+pub fn closure_of_empty() -> @hol_light_kernel.Thm
+
+pub fn closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn closure_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn closure_of_eq_empty_gen() -> @hol_light_kernel.Thm
+
+pub fn closure_of_eq_univ() -> @hol_light_kernel.Thm
+
+pub fn closure_of_hull() -> @hol_light_kernel.Thm
+
+pub fn closure_of_interior_of() -> @hol_light_kernel.Thm
+
+pub fn closure_of_interior_of_idemp() -> @hol_light_kernel.Thm
+
+pub fn closure_of_interior_of_realinterval() -> @hol_light_kernel.Thm
+
+pub fn closure_of_locally_finite_unions() -> @hol_light_kernel.Thm
+
+pub fn closure_of_minimal() -> @hol_light_kernel.Thm
+
+pub fn closure_of_minimal_eq() -> @hol_light_kernel.Thm
+
+pub fn closure_of_mono() -> @hol_light_kernel.Thm
+
+pub fn closure_of_open_in_inter_closure_of() -> @hol_light_kernel.Thm
+
+pub fn closure_of_open_in_inter_superset() -> @hol_light_kernel.Thm
+
+pub fn closure_of_open_in_subtopology_inter_closure_of() -> @hol_light_kernel.Thm
+
+pub fn closure_of_real_interval() -> @hol_light_kernel.Thm
+
+pub fn closure_of_restrict() -> @hol_light_kernel.Thm
+
+pub fn closure_of_sequentially() -> @hol_light_kernel.Thm
+
+pub fn closure_of_sing() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subset() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subset_eq() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subset_inter() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subset_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subtopology_mono() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subtopology_open() -> @hol_light_kernel.Thm
+
+pub fn closure_of_subtopology_subset() -> @hol_light_kernel.Thm
+
+pub fn closure_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn closure_of_union() -> @hol_light_kernel.Thm
+
+pub fn closure_of_unions() -> @hol_light_kernel.Thm
+
+pub fn closure_of_unions_subset() -> @hol_light_kernel.Thm
+
+pub fn closure_of_unique() -> @hol_light_kernel.Thm
+
+pub fn closure_of_univ() -> @hol_light_kernel.Thm
+
+pub fn closure_of_v1() -> @hol_light_kernel.Thm
+
+pub fn compact_closure_of_eq_bolzano_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn compact_closure_of_imp_bolzano_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn compact_closure_of_imp_totally_bounded_in() -> @hol_light_kernel.Thm
+
+pub fn compact_connected_locally_connected_imp_path_connected() -> @hol_light_kernel.Thm
+
+pub fn compact_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn compact_hausdorff_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn compact_hausdorff_or_regular_imp_normal_space() -> @hol_light_kernel.Thm
+
+pub fn compact_hausdorff_space_optimal() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_compact_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_k_space() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_lindelof_space() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_locally_compact_space() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_paracompact_space() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_perfect_map() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_proper_map() -> @hol_light_kernel.Thm
+
+pub fn compact_imp_proper_map_gen() -> @hol_light_kernel.Thm
+
+pub fn compact_in() -> @hol_light_kernel.Thm
+
+pub fn compact_in_absolute() -> @hol_light_kernel.Thm
+
+pub fn compact_in_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn compact_in_contractive() -> @hol_light_kernel.Thm
+
+pub fn compact_in_cross() -> @hol_light_kernel.Thm
+
+pub fn compact_in_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn compact_in_empty() -> @hol_light_kernel.Thm
+
+pub fn compact_in_eq_bolzano_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn compact_in_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn compact_in_euclideanreal_interval() -> @hol_light_kernel.Thm
+
+pub fn compact_in_fip() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_bolzano_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_closed_in() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_closed_in_gen() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_mbounded() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_mcomplete() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_totally_bounded_in() -> @hol_light_kernel.Thm
+
+pub fn compact_in_imp_totally_bounded_in_explicit() -> @hol_light_kernel.Thm
+
+pub fn compact_in_inter() -> @hol_light_kernel.Thm
+
+pub fn compact_in_kification() -> @hol_light_kernel.Thm
+
+pub fn compact_in_locally_connected_eq_fccoverable_space() -> @hol_light_kernel.Thm
+
+pub fn compact_in_locally_connected_eq_fccoverable_space_alt() -> @hol_light_kernel.Thm
+
+pub fn compact_in_locally_connected_imp_fccoverable_space() -> @hol_light_kernel.Thm
+
+pub fn compact_in_locally_connected_imp_ulc_space() -> @hol_light_kernel.Thm
+
+pub fn compact_in_locally_connected_imp_ulc_space_alt() -> @hol_light_kernel.Thm
+
+pub fn compact_in_mspace_cfunspace() -> @hol_light_kernel.Thm
+
+pub fn compact_in_path_image() -> @hol_light_kernel.Thm
+
+pub fn compact_in_proper_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn compact_in_sequence_with_limit() -> @hol_light_kernel.Thm
+
+pub fn compact_in_sequentially() -> @hol_light_kernel.Thm
+
+pub fn compact_in_sing() -> @hol_light_kernel.Thm
+
+pub fn compact_in_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn compact_in_subspace() -> @hol_light_kernel.Thm
+
+pub fn compact_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn compact_in_subtopology_imp_compact() -> @hol_light_kernel.Thm
+
+pub fn compact_in_union() -> @hol_light_kernel.Thm
+
+pub fn compact_in_unions() -> @hol_light_kernel.Thm
+
+pub fn compact_inter_closed_in() -> @hol_light_kernel.Thm
+
+pub fn compact_kc_eq_maximal_compact_space() -> @hol_light_kernel.Thm
+
+pub fn compact_lf_open_neighborhood() -> @hol_light_kernel.Thm
+
+pub fn compact_locally_connected_nearby_path() -> @hol_light_kernel.Thm
+
+pub fn compact_metrizable_locally_connected_imp_locally_path_connected() -> @hol_light_kernel.Thm
+
+pub fn compact_metrizable_peano_imp_path_connected() -> @hol_light_kernel.Thm
+
+pub fn compact_nested_inters() -> @hol_light_kernel.Thm
+
+pub fn compact_quasi_eq_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn compact_space() -> @hol_light_kernel.Thm
+
+pub fn compact_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn compact_space_alt() -> @hol_light_kernel.Thm
+
+pub fn compact_space_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn compact_space_contractive() -> @hol_light_kernel.Thm
+
+pub fn compact_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn compact_space_eq_bolzano_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn compact_space_eq_mcomplete_totally_bounded_in() -> @hol_light_kernel.Thm
+
+pub fn compact_space_fip() -> @hol_light_kernel.Thm
+
+pub fn compact_space_imp_bolzano_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn compact_space_imp_mcomplete() -> @hol_light_kernel.Thm
+
+pub fn compact_space_imp_nest() -> @hol_light_kernel.Thm
+
+pub fn compact_space_kification() -> @hol_light_kernel.Thm
+
+pub fn compact_space_nest() -> @hol_light_kernel.Thm
+
+pub fn compact_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn compact_space_perfect_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn compact_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn compact_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn compact_space_proper_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn compact_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn compact_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn compact_space_sequentially() -> @hol_light_kernel.Thm
+
+pub fn compact_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn compact_space_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn compact_space_v1() -> @hol_light_kernel.Thm
+
+pub fn compact_tube_cover() -> @hol_light_kernel.Thm
+
+pub fn complement_connected_components_of_unions() -> @hol_light_kernel.Thm
+
+pub fn complement_path_components_of_unions() -> @hol_light_kernel.Thm
+
+pub fn complement_quasi_components_of_unions() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_connected_locally_connected_imp_path_connected() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_imp_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_locally_path_connected_eq_locally_connected() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_closed_in() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_eq_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_gdelta_in_alt() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_imp_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_open_in() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn completely_metrizable_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_eq_regular_space() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_alt() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_cube_embedding() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_cube_embedding_explicit() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_gen() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_gen_alt() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn completely_regular_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn component_le_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn conj_list(@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn connected_component_in_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn connected_component_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_disjoint() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_eq() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_eq_overlap() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_eq_wellchained() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_equiv() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_imp_wellchained() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_maximal() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_mono() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_nonoverlap() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_overlap() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_pair() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_product_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_refl() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_set() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_subtopology_eq() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_sym() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_trans() -> @hol_light_kernel.Thm
+
+pub fn connected_component_of_unique() -> @hol_light_kernel.Thm
+
+pub fn connected_component_subset_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_connected_space() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_disjoint() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_empty_space() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_eq_sing() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_maximal() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_overlap() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_product_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_subset() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn connected_components_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn connected_eq_wellchained_in() -> @hol_light_kernel.Thm
+
+pub fn connected_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn connected_imp_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in() -> @hol_light_kernel.Thm
+
+pub fn connected_in_absolute() -> @hol_light_kernel.Thm
+
+pub fn connected_in_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn connected_in_chain() -> @hol_light_kernel.Thm
+
+pub fn connected_in_chain_gen() -> @hol_light_kernel.Thm
+
+pub fn connected_in_chain_unions() -> @hol_light_kernel.Thm
+
+pub fn connected_in_clopen_cases() -> @hol_light_kernel.Thm
+
+pub fn connected_in_closed_in() -> @hol_light_kernel.Thm
+
+pub fn connected_in_closure_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn connected_in_cross() -> @hol_light_kernel.Thm
+
+pub fn connected_in_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_in_empty() -> @hol_light_kernel.Thm
+
+pub fn connected_in_eq_not_separated() -> @hol_light_kernel.Thm
+
+pub fn connected_in_eq_not_separated_subset() -> @hol_light_kernel.Thm
+
+pub fn connected_in_eq_subset_separated_union() -> @hol_light_kernel.Thm
+
+pub fn connected_in_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn connected_in_euclideanreal_interval() -> @hol_light_kernel.Thm
+
+pub fn connected_in_iff_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in_imp_perfect() -> @hol_light_kernel.Thm
+
+pub fn connected_in_imp_perfect_gen() -> @hol_light_kernel.Thm
+
+pub fn connected_in_imp_wellchained() -> @hol_light_kernel.Thm
+
+pub fn connected_in_inter_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in_intermediate_closure_of() -> @hol_light_kernel.Thm
+
+pub fn connected_in_monotone_quotient_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn connected_in_nest() -> @hol_light_kernel.Thm
+
+pub fn connected_in_nest_gen() -> @hol_light_kernel.Thm
+
+pub fn connected_in_nonseparated_union() -> @hol_light_kernel.Thm
+
+pub fn connected_in_path_image() -> @hol_light_kernel.Thm
+
+pub fn connected_in_separation() -> @hol_light_kernel.Thm
+
+pub fn connected_in_separation_alt() -> @hol_light_kernel.Thm
+
+pub fn connected_in_sing() -> @hol_light_kernel.Thm
+
+pub fn connected_in_subset_separated_union() -> @hol_light_kernel.Thm
+
+pub fn connected_in_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn connected_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn connected_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn connected_in_union() -> @hol_light_kernel.Thm
+
+pub fn connected_in_unions() -> @hol_light_kernel.Thm
+
+pub fn connected_in_unions_strong() -> @hol_light_kernel.Thm
+
+pub fn connected_in_v1() -> @hol_light_kernel.Thm
+
+pub fn connected_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_space() -> @hol_light_kernel.Thm
+
+pub fn connected_space_clopen_in() -> @hol_light_kernel.Thm
+
+pub fn connected_space_closed_in() -> @hol_light_kernel.Thm
+
+pub fn connected_space_closed_in_eq() -> @hol_light_kernel.Thm
+
+pub fn connected_space_closures() -> @hol_light_kernel.Thm
+
+pub fn connected_space_connected_component_set() -> @hol_light_kernel.Thm
+
+pub fn connected_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_space_eq() -> @hol_light_kernel.Thm
+
+pub fn connected_space_eq_frontier_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn connected_space_eq_not_separated() -> @hol_light_kernel.Thm
+
+pub fn connected_space_eq_not_separated_subset() -> @hol_light_kernel.Thm
+
+pub fn connected_space_frontier_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn connected_space_iff_components_eq() -> @hol_light_kernel.Thm
+
+pub fn connected_space_iff_components_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn connected_space_iff_connected_component() -> @hol_light_kernel.Thm
+
+pub fn connected_space_iff_quasi_component() -> @hol_light_kernel.Thm
+
+pub fn connected_space_iff_quasi_components_eq() -> @hol_light_kernel.Thm
+
+pub fn connected_space_iff_quasi_components_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_card_ge() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_card_ge_alt() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_card_ge_gen() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_infinite() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_infinite_alt() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_infinite_gen() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_separated_between_trivial() -> @hol_light_kernel.Thm
+
+pub fn connected_space_imp_uncountable() -> @hol_light_kernel.Thm
+
+pub fn connected_space_monotone_quotient_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn connected_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn connected_space_quasi_component_set() -> @hol_light_kernel.Thm
+
+pub fn connected_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn connected_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn connected_space_separated_between() -> @hol_light_kernel.Thm
+
+pub fn connected_space_subconnected() -> @hol_light_kernel.Thm
+
+pub fn connected_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn connected_space_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn connected_subset_quasi_components_of_pointwise() -> @hol_light_kernel.Thm
+
+pub fn continuous_closed_imp_perfect_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_closed_imp_proper_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_closed_imp_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_closed_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_compose_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_compose_quotient_map_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_eq_cauchy_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_eq_uniformly_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_extension_of_proper_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_borel_measurable_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_cauchy_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_closed_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_closed_map_gen() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_embedding_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_pefect_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_proper_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_uniformly_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_inverse_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_atpointof() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_cases() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_cases_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_cases_function() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_cases_le() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_cases_lt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_closed_in() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_closure_preimage_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_component_injection() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_componentwise() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_componentwise_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_componentwise_univ() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_const() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_closure_preimage_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_closure_preimage_subset_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_image_closure_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_image_closure_subset_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_image_closure_subset_gen() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_interior_preimage_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_interior_preimage_subset_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_eq_topcontinuous_at() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_euclidean_space_add() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_euclidean_space_sub() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_extension_pointwise() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_extension_pointwise_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_from_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_from_k_space() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_from_kification() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_from_metric() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_from_subtopology_mono() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_frontier_frontier_preimage_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_fst() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_fst_of() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_id() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_image_closure_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_image_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_imp_closed_graph() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_inf() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_inl() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_interior_preimage_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_empty() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_fulltopology() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_kification() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_subtopology() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_topology_base() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_topology_base_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_topology_subbase() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_into_topology_subbase_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_kification() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_limit() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_mdist() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_mdist_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_metric() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_nsphere_reflection() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_of_fst() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_of_snd() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_on_empty() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_on_intermediate_closure_of() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_on_intermediate_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_paired() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_pairwise() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_prod() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_product() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_product_projection() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_abs() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_add() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_const() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_div() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_grow() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_inv() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_lmul() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_max() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_min() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_mul() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_neg() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_pow() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_product() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_rmul() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_shrink() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_real_sub() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_separated_union() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_snd() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_snd_of() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_sqrt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_square_root() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_sum() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_sum_locally_finite() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_sup() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_to_metric() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_uniform_limit() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_uniform_limit_alt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_uniformly_cauchy_limit() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_upper_lower_semicontinuous_le() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_upper_lower_semicontinuous_le_gen() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_upper_lower_semicontinuous_lt() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_upper_lower_semicontinuous_lt_gen() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_upper_lower_semicontinuous_lte() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_upper_lower_semicontinuous_lte_gen() -> @hol_light_kernel.Thm
+
+pub fn continuous_map_v1() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_mdist() -> @hol_light_kernel.Thm
+
+pub fn continuous_open_imp_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn continuous_open_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn contractible_eq_homotopy_equivalent_singleton_subtopology() -> @hol_light_kernel.Thm
+
+pub fn contractible_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn contractible_imp_connected_space() -> @hol_light_kernel.Thm
+
+pub fn contractible_imp_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn contractible_space() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_alt() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_empty() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_lower_hemisphere() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_sing() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_subtopology_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_subtopology_sing() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_upper_hemisphere() -> @hol_light_kernel.Thm
+
+pub fn contractible_space_v1() -> @hol_light_kernel.Thm
+
+pub fn contraction_imp_unique_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn convergent_eq_zero_oscillation_gen() -> @hol_light_kernel.Thm
+
+pub fn convergent_imp_cauchy_in() -> @hol_light_kernel.Thm
+
+pub fn countable_imp_lindelof_space() -> @hol_light_kernel.Thm
+
+pub fn countable_imp_sigma_locally_finite_in() -> @hol_light_kernel.Thm
+
+pub fn cut_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn cut_wire_fence_theorem() -> @hol_light_kernel.Thm
+
+pub fn cut_wire_fence_theorem_gen() -> @hol_light_kernel.Thm
+
+pub fn deformation_retract_imp_homotopy_equivalent_space() -> @hol_light_kernel.Thm
+
+pub fn deformation_retract_of_space() -> @hol_light_kernel.Thm
+
+pub fn deformation_retraction_imp_homotopy_equivalent_space() -> @hol_light_kernel.Thm
+
+pub fn dense_function_on_dyadic() -> @hol_light_kernel.Thm
+
+pub fn dense_intersects_open() -> @hol_light_kernel.Thm
+
+pub fn dense_locally_compact_open_in_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_derived_set_subset() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_derived_set_subset_gen() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_empty() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_finite() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_infinite_mball() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_infinite_mcball() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_infinite_open_in() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_infinite_open_in_metric() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_mono() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_restrict() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sequentially() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sequentially_alt() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sequentially_decreasing() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sequentially_decreasing_alt() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sequentially_inj() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sequentially_inj_alt() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_sing() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_subset_closure_of() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_subset_subtopology() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_trivial_limit() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_union() -> @hol_light_kernel.Thm
+
+pub fn derived_set_of_unions() -> @hol_light_kernel.Thm
+
+pub fn derived_set_subset() -> @hol_light_kernel.Thm
+
+pub fn derived_set_subset_gen() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_0_neighbourhood_base_of_clopen() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_bound() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_cases() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_eq_subtopology() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_induct() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_mono() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_neighbourhood_base() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_rules() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_subtopologies() -> @hol_light_kernel.Thm
+
+pub fn dimension_le_subtopology() -> @hol_light_kernel.Thm
+
+pub fn discrete_compact_in_eq_finite() -> @hol_light_kernel.Thm
+
+pub fn discrete_compact_space_eq_finite() -> @hol_light_kernel.Thm
+
+pub fn discrete_metric() -> @hol_light_kernel.Thm
+
+pub fn discrete_metric_v1() -> @hol_light_kernel.Thm
+
+pub fn discrete_space() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_closed() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_closed_eq() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_closed_map_image() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_open() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_open_eq() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_open_map_image() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_unique() -> @hol_light_kernel.Thm
+
+pub fn discrete_space_v1() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_cartesian_product_eq() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_closure_of() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_interior_of() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_unique() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_unique_alt() -> @hol_light_kernel.Thm
+
+pub fn discrete_topology_unique_derived_set() -> @hol_light_kernel.Thm
+
+pub fn discrete_ultrametric() -> @hol_light_kernel.Thm
+
+pub fn disjoint_mball() -> @hol_light_kernel.Thm
+
+pub fn embedding_eq_section_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_closed_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_closed_map_eq() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_injective_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_monotone_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_open_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_imp_open_map_eq() -> @hol_light_kernel.Thm
+
+pub fn embedding_into_metrizable_imp_metrizable() -> @hol_light_kernel.Thm
+
+pub fn embedding_map() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_component_injection() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_compose() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_eq() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_graph() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_imp_homeomorphic_space() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_inl() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_into_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_on_dense_subtopology() -> @hol_light_kernel.Thm
+
+pub fn embedding_map_on_empty() -> @hol_light_kernel.Thm
+
+pub fn epsilon_absorbing_imp_clopen() -> @hol_light_kernel.Thm
+
+pub fn euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_closure_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_closure_of_halfspace_gt() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_closure_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_closure_of_halfspace_lt() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_closure_of_irrational() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_closure_of_rational() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_frontier_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_frontier_of_halfspace_gt() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_frontier_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_frontier_of_halfspace_lt() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_interior_of_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_interior_of_halfspace_gt() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_interior_of_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn euclideanreal_interior_of_halfspace_lt() -> @hol_light_kernel.Thm
+
+pub fn eventually() -> @hol_light_kernel.Thm
+
+pub fn eventually_and() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_metric() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_sequentially_decreasing() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_sequentially_inj() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_within_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_within_sequentially_decreasing() -> @hol_light_kernel.Thm
+
+pub fn eventually_atpointof_within_sequentially_inj() -> @hol_light_kernel.Thm
+
+pub fn eventually_eq_mp() -> @hol_light_kernel.Thm
+
+pub fn eventually_false() -> @hol_light_kernel.Thm
+
+pub fn eventually_forall() -> @hol_light_kernel.Thm
+
+pub fn eventually_happens() -> @hol_light_kernel.Thm
+
+pub fn eventually_happens_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_iff() -> @hol_light_kernel.Thm
+
+pub fn eventually_imp_within() -> @hol_light_kernel.Thm
+
+pub fn eventually_in_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_lbound_le_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_mono() -> @hol_light_kernel.Thm
+
+pub fn eventually_mp() -> @hol_light_kernel.Thm
+
+pub fn eventually_no_subsequence() -> @hol_light_kernel.Thm
+
+pub fn eventually_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_sequentially_within() -> @hol_light_kernel.Thm
+
+pub fn eventually_subsequence() -> @hol_light_kernel.Thm
+
+pub fn eventually_trivial() -> @hol_light_kernel.Thm
+
+pub fn eventually_true() -> @hol_light_kernel.Thm
+
+pub fn eventually_ubound_le_sequentially() -> @hol_light_kernel.Thm
+
+pub fn eventually_within_imp() -> @hol_light_kernel.Thm
+
+pub fn eventually_within_inter_imp() -> @hol_light_kernel.Thm
+
+pub fn eventually_within_subset() -> @hol_light_kernel.Thm
+
+pub fn exists_closed_in() -> @hol_light_kernel.Thm
+
+pub fn exists_closed_in_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn exists_completely_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn exists_connected_component_of_superset() -> @hol_light_kernel.Thm
+
+pub fn exists_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn exists_open_in() -> @hol_light_kernel.Thm
+
+pub fn exists_open_in_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn exists_path_component_of_superset() -> @hol_light_kernel.Thm
+
+pub fn expansion_set_contains() -> @hol_light_kernel.Thm
+
+pub fn expansion_set_open() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_in() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_in_compact_locally_connected() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_in_imp_fccoverable_space_submetric() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_in_imp_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_space() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_space_eq_fccoverable_in_mspace() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_space_imp_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn fccoverable_space_intermediate_closure() -> @hol_light_kernel.Thm
+
+pub fn finite_connected_components_clopen_union() -> @hol_light_kernel.Thm
+
+pub fn finite_connected_components_compact_locally_connected() -> @hol_light_kernel.Thm
+
+pub fn finite_connected_components_of_finite() -> @hol_light_kernel.Thm
+
+pub fn finite_imp_compact_in() -> @hol_light_kernel.Thm
+
+pub fn finite_imp_compact_in_eq() -> @hol_light_kernel.Thm
+
+pub fn finite_imp_locally_finite_in() -> @hol_light_kernel.Thm
+
+pub fn finite_imp_totally_bounded_in() -> @hol_light_kernel.Thm
+
+pub fn finite_path_components_of_finite() -> @hol_light_kernel.Thm
+
+pub fn finite_quasi_components_of_finite() -> @hol_light_kernel.Thm
+
+pub fn finite_t1_space_imp_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn finite_topspace_imp_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn first_countable() -> @hol_light_kernel.Thm
+
+pub fn first_countable_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn first_countable_mtopology() -> @hol_light_kernel.Thm
+
+pub fn first_countable_neighbourhood_base() -> @hol_light_kernel.Thm
+
+pub fn first_countable_neighbourhood_base_alt() -> @hol_light_kernel.Thm
+
+pub fn first_countable_open_map_image() -> @hol_light_kernel.Thm
+
+pub fn first_countable_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn first_countable_subtopology() -> @hol_light_kernel.Thm
+
+pub fn forall_closed_in() -> @hol_light_kernel.Thm
+
+pub fn forall_closed_in_homeomorphic_image() -> @hol_light_kernel.Thm
+
+pub fn forall_closed_in_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn forall_completely_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn forall_discrete_spaces() -> @hol_light_kernel.Thm
+
+pub fn forall_eventually() -> @hol_light_kernel.Thm
+
+pub fn forall_in_closure_of() -> @hol_light_kernel.Thm
+
+pub fn forall_in_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn forall_in_closure_of_gen() -> @hol_light_kernel.Thm
+
+pub fn forall_in_closure_of_univ() -> @hol_light_kernel.Thm
+
+pub fn forall_mcomplete_topology() -> @hol_light_kernel.Thm
+
+pub fn forall_metric_topology() -> @hol_light_kernel.Thm
+
+pub fn forall_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn forall_open_in() -> @hol_light_kernel.Thm
+
+pub fn forall_open_in_homeomorphic_image() -> @hol_light_kernel.Thm
+
+pub fn forall_open_in_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn frontier_of() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_closures() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_complement() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_disjoint_eq() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_disjoint_eq_alt() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_empty() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_frontier_of_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_frontier_of_subset() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_inter() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_inter_closed_in() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_inter_subset() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_locally_connected_subspace_component() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_open_in() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_open_in_straddle_inter() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_restrict() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subset_closed_in() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subset_eq() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subset_subtopology() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subtopology_mono() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subtopology_open() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_subtopology_subset() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_union_subset() -> @hol_light_kernel.Thm
+
+pub fn frontier_of_unions_subset() -> @hol_light_kernel.Thm
+
+pub fn fsigma_imp_borel_in() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_ascending() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_diff() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_empty() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_fsigma_subtopology() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_inter() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_relative_to() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_subset() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_union() -> @hol_light_kernel.Thm
+
+pub fn fsigma_in_unions() -> @hol_light_kernel.Thm
+
+pub fn funspace() -> @hol_light_kernel.Thm
+
+pub fn funspace_imp_bounded() -> @hol_light_kernel.Thm
+
+pub fn funspace_imp_bounded2() -> @hol_light_kernel.Thm
+
+pub fn funspace_imp_bounded_image() -> @hol_light_kernel.Thm
+
+pub fn funspace_imp_extensional() -> @hol_light_kernel.Thm
+
+pub fn funspace_imp_welldefined() -> @hol_light_kernel.Thm
+
+pub fn funspace_mdist_le() -> @hol_light_kernel.Thm
+
+pub fn funspace_v1() -> @hol_light_kernel.Thm
+
+pub fn gdelta_homeomorphic_space_closed_in_product() -> @hol_light_kernel.Thm
+
+pub fn gdelta_imp_borel_in() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_alt() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_descending() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_diff() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_empty() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_eq_completely_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_fsigma_in() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_gdelta_subtopology() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_inter() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_inters() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_points_of_convergence_within() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_relative_to() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_subset() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn gdelta_in_union() -> @hol_light_kernel.Thm
+
+pub fn hahn_mazurkiewicz() -> @hol_light_kernel.Thm
+
+pub fn hahn_mazurkiewicz_imp() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_imp_kc_space() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_imp_t0_space() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_imp_t1_space() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_normal_space_closed_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_alexandroff_compactification_asymmetric_prod() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_closed_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_closed_continuous_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_closed_in_diagonal() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_closed_neighbourhood() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_compact_separation() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_compact_sets() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_continuous_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_discrete_compact_in() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_expansive() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_finite_topspace() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_injective_preimage() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_one_point_compactification() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_one_point_compactification_asymmetric_prod() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_proper_map_image() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_sing_inters_closed() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_sing_inters_opens() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn hausdorff_space_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn hereditarily() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_inc() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_mono() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_normal_separation() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_normal_separation_pairwise() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_normal_space() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_normal_space_continuous_closed_map_image() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_normal_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_normal_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_subtopology() -> @hol_light_kernel.Thm
+
+pub fn hereditarily_v1() -> @hol_light_kernel.Thm
+
+pub fn hereditary_imp_retractive_property() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_compact_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_completely_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_completely_regular_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_connected_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_discrete_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_discrete_spaces() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_empty_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_empty_space_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_eq_everything_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_eq_injective_perfect_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_euclidean_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_hereditarily_normal_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_closed_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_homotopy_equivalent_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_injective_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_monotone_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_open_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_perfect_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_proper_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_retraction_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_retraction_maps() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_section_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_imp_surjective_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_k_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_kc_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_locally_compact_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_closedness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_closedness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_closure_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_compactness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_compactness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_compose() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_connectedness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_connectedness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_derived_set_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_fsigmaness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_fsigmaness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_gdeltaness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_gdeltaness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_i() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_id() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_imp_homeomorphic_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_interior_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_involution() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_maps() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_openness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_openness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_path_component_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_path_components_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_path_connectedness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_path_connectedness_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_separation() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_subtopologies() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_subtopologies_alt() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_map_swap() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_compose() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_graph() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_i() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_id() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_imp_homeomorphic_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_imp_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_involution() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_map() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_prod() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_real_shrink() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_subtopologies() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_subtopologies_alt() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_swap() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_maps_sym() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_normal_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_paracompact_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_regular_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_separable_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_contractibility() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_countability() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_dimension_le() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_finiteness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_first_countability() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_imp_card_eq() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_infiniteness() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_prod_topology_sing() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_prod_topology_swap() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_refl() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_second_countability() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_singleton_product() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_sym() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_trans() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_space_v1() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_t0_space() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_t1_space() -> @hol_light_kernel.Thm
+
+pub fn homotopic_compose_continuous_map_left() -> @hol_light_kernel.Thm
+
+pub fn homotopic_compose_continuous_map_right() -> @hol_light_kernel.Thm
+
+pub fn homotopic_constant_maps() -> @hol_light_kernel.Thm
+
+pub fn homotopic_from_contractible_space() -> @hol_light_kernel.Thm
+
+pub fn homotopic_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn homotopic_into_contractible_space() -> @hol_light_kernel.Thm
+
+pub fn homotopic_on_empty() -> @hol_light_kernel.Thm
+
+pub fn homotopic_through_contractible_space() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_compose_continuous_map_left() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_compose_continuous_map_right() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_eq() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_equal() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_imp_continuous_maps() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_imp_property() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_product_topology() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_refl() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_sym() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_trans() -> @hol_light_kernel.Thm
+
+pub fn homotopic_with_v1() -> @hol_light_kernel.Thm
+
+pub fn homotopy_dominated_contractibility() -> @hol_light_kernel.Thm
+
+pub fn homotopy_equivalent_space() -> @hol_light_kernel.Thm
+
+pub fn homotopy_equivalent_space_contractibility() -> @hol_light_kernel.Thm
+
+pub fn homotopy_equivalent_space_refl() -> @hol_light_kernel.Thm
+
+pub fn homotopy_equivalent_space_sym() -> @hol_light_kernel.Thm
+
+pub fn homotopy_equivalent_space_trans() -> @hol_light_kernel.Thm
+
+pub fn image_compact_in() -> @hol_light_kernel.Thm
+
+pub fn in_closure_of() -> @hol_light_kernel.Thm
+
+pub fn in_closure_of_imp_subset_mcball() -> @hol_light_kernel.Thm
+
+pub fn in_derived_set_of() -> @hol_light_kernel.Thm
+
+pub fn in_interior_of_mball() -> @hol_light_kernel.Thm
+
+pub fn in_interior_of_mcball() -> @hol_light_kernel.Thm
+
+pub fn in_mball() -> @hol_light_kernel.Thm
+
+pub fn in_mcball() -> @hol_light_kernel.Thm
+
+pub fn in_prod_topology_closure_of() -> @hol_light_kernel.Thm
+
+pub fn in_product_topology_closure_of() -> @hol_light_kernel.Thm
+
+pub fn infinite_perfect_set() -> @hol_light_kernel.Thm
+
+pub fn infinite_perfect_set_gen() -> @hol_light_kernel.Thm
+
+pub fn injective_closed_imp_embedding_map() -> @hol_light_kernel.Thm
+
+pub fn injective_eq_monotone_map() -> @hol_light_kernel.Thm
+
+pub fn injective_eq_real_open_map_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn injective_imp_monotone_map() -> @hol_light_kernel.Thm
+
+pub fn injective_imp_proper_eq_closed_map() -> @hol_light_kernel.Thm
+
+pub fn injective_open_imp_embedding_map() -> @hol_light_kernel.Thm
+
+pub fn injective_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn interior_in_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn interior_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_closed_in_union_empty_interior_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_closure_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_closure_of_idemp() -> @hol_light_kernel.Thm
+
+pub fn interior_of_closure_of_realinterval() -> @hol_light_kernel.Thm
+
+pub fn interior_of_complement() -> @hol_light_kernel.Thm
+
+pub fn interior_of_cross() -> @hol_light_kernel.Thm
+
+pub fn interior_of_empty() -> @hol_light_kernel.Thm
+
+pub fn interior_of_eq() -> @hol_light_kernel.Thm
+
+pub fn interior_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn interior_of_eq_empty_alt() -> @hol_light_kernel.Thm
+
+pub fn interior_of_eq_empty_complement() -> @hol_light_kernel.Thm
+
+pub fn interior_of_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_frontier_of_empty() -> @hol_light_kernel.Thm
+
+pub fn interior_of_inter() -> @hol_light_kernel.Thm
+
+pub fn interior_of_interior_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_inters_subset() -> @hol_light_kernel.Thm
+
+pub fn interior_of_locally_connected_subspace_component() -> @hol_light_kernel.Thm
+
+pub fn interior_of_maximal() -> @hol_light_kernel.Thm
+
+pub fn interior_of_maximal_eq() -> @hol_light_kernel.Thm
+
+pub fn interior_of_mono() -> @hol_light_kernel.Thm
+
+pub fn interior_of_open_in() -> @hol_light_kernel.Thm
+
+pub fn interior_of_real_interval() -> @hol_light_kernel.Thm
+
+pub fn interior_of_restrict() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subset() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subset_closure_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subset_subtopology() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subtopology_mono() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subtopology_open() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subtopology_subset() -> @hol_light_kernel.Thm
+
+pub fn interior_of_subtopology_subsets() -> @hol_light_kernel.Thm
+
+pub fn interior_of_topspace() -> @hol_light_kernel.Thm
+
+pub fn interior_of_union_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn interior_of_union_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn interior_of_unions_open_in_subsets() -> @hol_light_kernel.Thm
+
+pub fn interior_of_unique() -> @hol_light_kernel.Thm
+
+pub fn intermediate_continuum_exists() -> @hol_light_kernel.Thm
+
+pub fn is_metric_space() -> @hol_light_kernel.Thm
+
+pub fn is_metric_space_subspace() -> @hol_light_kernel.Thm
+
+pub fn is_metric_space_v1() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_closure_of() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_interior_of() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_interior_segment() -> @hol_light_kernel.Thm
+
+pub fn is_topology_metric_topology() -> @hol_light_kernel.Thm
+
+pub fn isometry_imp_embedding_map() -> @hol_light_kernel.Thm
+
+pub fn isometry_imp_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn istopology() -> @hol_light_kernel.Thm
+
+pub fn istopology_base() -> @hol_light_kernel.Thm
+
+pub fn istopology_base_alt() -> @hol_light_kernel.Thm
+
+pub fn istopology_base_eq() -> @hol_light_kernel.Thm
+
+pub fn istopology_open_in() -> @hol_light_kernel.Thm
+
+pub fn istopology_relative_to() -> @hol_light_kernel.Thm
+
+pub fn istopology_subbase() -> @hol_light_kernel.Thm
+
+pub fn istopology_subbase_univ() -> @hol_light_kernel.Thm
+
+pub fn istopology_subtopology() -> @hol_light_kernel.Thm
+
+pub fn k_kc_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn k_space() -> @hol_light_kernel.Thm
+
+pub fn k_space_alt() -> @hol_light_kernel.Thm
+
+pub fn k_space_as_quotient() -> @hol_light_kernel.Thm
+
+pub fn k_space_as_quotient_explicit() -> @hol_light_kernel.Thm
+
+pub fn k_space_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn k_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn k_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn k_space_kification() -> @hol_light_kernel.Thm
+
+pub fn k_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn k_space_open() -> @hol_light_kernel.Thm
+
+pub fn k_space_open_subtopology() -> @hol_light_kernel.Thm
+
+pub fn k_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn k_space_perfect_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn k_space_prod_topology_left() -> @hol_light_kernel.Thm
+
+pub fn k_space_prod_topology_right() -> @hol_light_kernel.Thm
+
+pub fn k_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn k_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn k_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn k_space_subtopology_open() -> @hol_light_kernel.Thm
+
+pub fn k_space_v1() -> @hol_light_kernel.Thm
+
+pub fn kc_imp_t1_space() -> @hol_light_kernel.Thm
+
+pub fn kc_locally_compact_space() -> @hol_light_kernel.Thm
+
+pub fn kc_space() -> @hol_light_kernel.Thm
+
+pub fn kc_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn kc_space_as_compactification_unique() -> @hol_light_kernel.Thm
+
+pub fn kc_space_as_compactification_unique_explicit() -> @hol_light_kernel.Thm
+
+pub fn kc_space_closed_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn kc_space_closed_continuous_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn kc_space_compact_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn kc_space_compact_subtopologies() -> @hol_light_kernel.Thm
+
+pub fn kc_space_continuous_injective_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn kc_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn kc_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn kc_space_expansive() -> @hol_light_kernel.Thm
+
+pub fn kc_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn kc_space_one_point_compactification() -> @hol_light_kernel.Thm
+
+pub fn kc_space_one_point_compactification_gen() -> @hol_light_kernel.Thm
+
+pub fn kc_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn kc_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn kc_space_prod_topology_alt() -> @hol_light_kernel.Thm
+
+pub fn kc_space_prod_topology_gen() -> @hol_light_kernel.Thm
+
+pub fn kc_space_prod_topology_left() -> @hol_light_kernel.Thm
+
+pub fn kc_space_prod_topology_right() -> @hol_light_kernel.Thm
+
+pub fn kc_space_proper_map_image() -> @hol_light_kernel.Thm
+
+pub fn kc_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn kc_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn kification() -> @hol_light_kernel.Thm
+
+pub fn kification_eq_self() -> @hol_light_kernel.Thm
+
+pub fn kification_kification() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_eq() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_eq_alt() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_id() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_idemp() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_in_closed() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_in_open() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn kolmogorov_quotient_lift_exists() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_component_number_invariance() -> @hol_light_kernel.Thm
+
+pub fn label_abbrev_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn label_induct_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn lavrentiev_extension() -> @hol_light_kernel.Thm
+
+pub fn lavrentiev_extension_gen() -> @hol_light_kernel.Thm
+
+pub fn lebesgue_covering_lemma() -> @hol_light_kernel.Thm
+
+pub fn lebesgue_covering_lemma_gen() -> @hol_light_kernel.Thm
+
+pub fn lebesgue_number() -> @hol_light_kernel.Thm
+
+pub fn lf_closed_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn lf_covering_imp_lf_closed() -> @hol_light_kernel.Thm
+
+pub fn lf_covering_imp_lf_open() -> @hol_light_kernel.Thm
+
+pub fn limit() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_metric() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_self() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_sequentially() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_sequentially_decreasing() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_sequentially_inj() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_sequentially_within() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_sequentially_within_decreasing() -> @hol_light_kernel.Thm
+
+pub fn limit_atpointof_sequentially_within_inj() -> @hol_light_kernel.Thm
+
+pub fn limit_componentwise() -> @hol_light_kernel.Thm
+
+pub fn limit_const() -> @hol_light_kernel.Thm
+
+pub fn limit_const_eq() -> @hol_light_kernel.Thm
+
+pub fn limit_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn limit_continuous_map_within() -> @hol_light_kernel.Thm
+
+pub fn limit_eventually() -> @hol_light_kernel.Thm
+
+pub fn limit_hausdorff_unique() -> @hol_light_kernel.Thm
+
+pub fn limit_imp_within() -> @hol_light_kernel.Thm
+
+pub fn limit_in_closed_in() -> @hol_light_kernel.Thm
+
+pub fn limit_in_mspace() -> @hol_light_kernel.Thm
+
+pub fn limit_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn limit_inf() -> @hol_light_kernel.Thm
+
+pub fn limit_kc_unique() -> @hol_light_kernel.Thm
+
+pub fn limit_metric() -> @hol_light_kernel.Thm
+
+pub fn limit_metric_dist_null() -> @hol_light_kernel.Thm
+
+pub fn limit_metric_sequentially() -> @hol_light_kernel.Thm
+
+pub fn limit_metric_unique() -> @hol_light_kernel.Thm
+
+pub fn limit_null_real() -> @hol_light_kernel.Thm
+
+pub fn limit_null_real_abs() -> @hol_light_kernel.Thm
+
+pub fn limit_null_real_comparison() -> @hol_light_kernel.Thm
+
+pub fn limit_null_real_harmonic_offset() -> @hol_light_kernel.Thm
+
+pub fn limit_pairwise() -> @hol_light_kernel.Thm
+
+pub fn limit_product() -> @hol_light_kernel.Thm
+
+pub fn limit_real_abs() -> @hol_light_kernel.Thm
+
+pub fn limit_real_add() -> @hol_light_kernel.Thm
+
+pub fn limit_real_const() -> @hol_light_kernel.Thm
+
+pub fn limit_real_div() -> @hol_light_kernel.Thm
+
+pub fn limit_real_inv() -> @hol_light_kernel.Thm
+
+pub fn limit_real_lmul() -> @hol_light_kernel.Thm
+
+pub fn limit_real_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn limit_real_max() -> @hol_light_kernel.Thm
+
+pub fn limit_real_min() -> @hol_light_kernel.Thm
+
+pub fn limit_real_mul() -> @hol_light_kernel.Thm
+
+pub fn limit_real_neg() -> @hol_light_kernel.Thm
+
+pub fn limit_real_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn limit_real_rmul() -> @hol_light_kernel.Thm
+
+pub fn limit_real_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn limit_real_sub() -> @hol_light_kernel.Thm
+
+pub fn limit_sequentially() -> @hol_light_kernel.Thm
+
+pub fn limit_sequentially_offset() -> @hol_light_kernel.Thm
+
+pub fn limit_sequentially_offset_rev() -> @hol_light_kernel.Thm
+
+pub fn limit_submetric_iff() -> @hol_light_kernel.Thm
+
+pub fn limit_subsequence() -> @hol_light_kernel.Thm
+
+pub fn limit_subtopology() -> @hol_light_kernel.Thm
+
+pub fn limit_sum() -> @hol_light_kernel.Thm
+
+pub fn limit_sup() -> @hol_light_kernel.Thm
+
+pub fn limit_transform_eventually() -> @hol_light_kernel.Thm
+
+pub fn limit_trivial() -> @hol_light_kernel.Thm
+
+pub fn limit_within_subset() -> @hol_light_kernel.Thm
+
+pub fn lindelof_hausdorff_regular_eq_paracompact() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_alt() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_closed_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_perfect_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_proper_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_subtopology_subset() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn lindelof_space_unions() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_coefficient_pos() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_compose() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_const() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_eq() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_extends_to_closure_of() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_extends_to_intermediate_closure_of() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_from_submetric() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_from_submetric_mono() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_fst() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_id() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_into_submetric() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_mdist() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_metric() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_on_intermediate_closure() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_paired() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_pairwise() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_pos() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_projections() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_abs() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_absolute_value() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_add() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_addition() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_div() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_inv() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_left_multiplication() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_lmul() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_max() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_maximum() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_min() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_minimum() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_mul() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_neg() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_negation() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_right_multiplication() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_rmul() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_sub() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_real_subtraction() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_snd() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_continuous_map_sum() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_imp_cauchy_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_imp_uniformly_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn locally_cauchy_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_connected_imp_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_hausdorff_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_hausdorff_or_regular() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_imp_completely_metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_imp_k_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_imp_kc_eq_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_kc_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_kc_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_kc_space_alt() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_locally_connected_imp_locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_locally_path_connected_eq_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_regular_imp_completely_regular_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_regular_space_neighbourhood_base() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_closed_subset() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_compact_closed_compact() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_compact_closed_in() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_compact_closure_of() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_continuous_open_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_imp_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_neighbourhood_base() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_neighbourhood_base_closed_in() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_neighbourhood_base_closure_of() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_neighbourhood_base_open_closure_of() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_open_subset() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_perfect_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_perfect_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_space_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_subspace_closed_inter_open_in() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_subspace_closed_inter_open_in_eq() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_subspace_open_in_closure_of() -> @hol_light_kernel.Thm
+
+pub fn locally_compact_subspace_open_in_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_at() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_continuum_space() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_is_realinterval() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_not_countable_closed_union() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_real_interval() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_alt() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_eq_open_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_im_kleinen() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_open_connected_components() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_open_subset() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_connected_space_v1() -> @hol_light_kernel.Thm
+
+pub fn locally_constant_refinement() -> @hol_light_kernel.Thm
+
+pub fn locally_fccoverable_space() -> @hol_light_kernel.Thm
+
+pub fn locally_fccoverable_space_chain() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_cover_of_compact_space() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_cover_of_lindelof_space() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in_closures() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in_homeomorphic_image() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in_refinement() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in_subset() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_in_subtopology_eq() -> @hol_light_kernel.Thm
+
+pub fn locally_finite_product_tubes() -> @hol_light_kernel.Thm
+
+pub fn locally_lipschitz_continuous_map_real_inversion() -> @hol_light_kernel.Thm
+
+pub fn locally_lipschitz_continuous_map_real_multiplication() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_at() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_imp_locally_connected_at() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_imp_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_is_realinterval() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_real_interval() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_alt() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_eq_open_path_component_of() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_im_kleinen() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_open_path_components() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_open_subset() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn locally_path_connected_space_v1() -> @hol_light_kernel.Thm
+
+pub fn mball() -> @hol_light_kernel.Thm
+
+pub fn mball_empty() -> @hol_light_kernel.Thm
+
+pub fn mball_empty_alt() -> @hol_light_kernel.Thm
+
+pub fn mball_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn mball_inter_dseparated_singleton() -> @hol_light_kernel.Thm
+
+pub fn mball_prod_metric_subset() -> @hol_light_kernel.Thm
+
+pub fn mball_real_interval() -> @hol_light_kernel.Thm
+
+pub fn mball_submetric() -> @hol_light_kernel.Thm
+
+pub fn mball_submetric_eq() -> @hol_light_kernel.Thm
+
+pub fn mball_subset() -> @hol_light_kernel.Thm
+
+pub fn mball_subset_concentric() -> @hol_light_kernel.Thm
+
+pub fn mball_subset_mcball() -> @hol_light_kernel.Thm
+
+pub fn mball_subset_mspace() -> @hol_light_kernel.Thm
+
+pub fn mball_subset_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn mbounded() -> @hol_light_kernel.Thm
+
+pub fn mbounded_alt() -> @hol_light_kernel.Thm
+
+pub fn mbounded_alt_pos() -> @hol_light_kernel.Thm
+
+pub fn mbounded_and_mdiameter_le() -> @hol_light_kernel.Thm
+
+pub fn mbounded_closure_of() -> @hol_light_kernel.Thm
+
+pub fn mbounded_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn mbounded_cross() -> @hol_light_kernel.Thm
+
+pub fn mbounded_discrete_metric() -> @hol_light_kernel.Thm
+
+pub fn mbounded_empty() -> @hol_light_kernel.Thm
+
+pub fn mbounded_imp_in_mspace() -> @hol_light_kernel.Thm
+
+pub fn mbounded_insert() -> @hol_light_kernel.Thm
+
+pub fn mbounded_inter() -> @hol_light_kernel.Thm
+
+pub fn mbounded_lipschitz_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn mbounded_mball() -> @hol_light_kernel.Thm
+
+pub fn mbounded_mcball() -> @hol_light_kernel.Thm
+
+pub fn mbounded_pos() -> @hol_light_kernel.Thm
+
+pub fn mbounded_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn mbounded_real_euclidean_metric() -> @hol_light_kernel.Thm
+
+pub fn mbounded_submetric() -> @hol_light_kernel.Thm
+
+pub fn mbounded_subset() -> @hol_light_kernel.Thm
+
+pub fn mbounded_subset_mspace() -> @hol_light_kernel.Thm
+
+pub fn mbounded_union() -> @hol_light_kernel.Thm
+
+pub fn mbounded_unions() -> @hol_light_kernel.Thm
+
+pub fn mbounded_v1() -> @hol_light_kernel.Thm
+
+pub fn mcball() -> @hol_light_kernel.Thm
+
+pub fn mcball_empty() -> @hol_light_kernel.Thm
+
+pub fn mcball_empty_alt() -> @hol_light_kernel.Thm
+
+pub fn mcball_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn mcball_prod_metric_subset() -> @hol_light_kernel.Thm
+
+pub fn mcball_real_interval() -> @hol_light_kernel.Thm
+
+pub fn mcball_submetric() -> @hol_light_kernel.Thm
+
+pub fn mcball_submetric_eq() -> @hol_light_kernel.Thm
+
+pub fn mcball_subset() -> @hol_light_kernel.Thm
+
+pub fn mcball_subset_concentric() -> @hol_light_kernel.Thm
+
+pub fn mcball_subset_mball() -> @hol_light_kernel.Thm
+
+pub fn mcball_subset_mball_concentric() -> @hol_light_kernel.Thm
+
+pub fn mcball_subset_mspace() -> @hol_light_kernel.Thm
+
+pub fn mcball_subset_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn mcomplete() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_alt() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_capped_metric() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_cfunspace() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_connected_locally_connected_imp_path_connected() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_connected_locally_connected_imp_path_connected_in() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_discrete_metric() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_dyadic_approximation() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_empty_mspace() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_fip() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_fip_sing() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_funspace() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_imbedding_in_lc_continuum() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_imbedding_in_lc_continuum_in() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_imp_closed_in() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_in_locally_compact_imp_locally_compact() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_inter() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_inters() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_locally_connected_imp_locally_path_connected() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_locally_path_connected_eq_locally_connected() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_nest() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_nest_sing() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_real_euclidean_metric() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_submetric_empty() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_submetric_real_euclidean_metric() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_union() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_unions() -> @hol_light_kernel.Thm
+
+pub fn mcomplete_v1() -> @hol_light_kernel.Thm
+
+pub fn mdiameter() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_bounded() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_bounded_bound() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_closure() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_compact_attained() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_empty() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_eq_0() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_le() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_pos_le() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_sing() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_submetric() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_subset() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_subset_mball() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_subset_mcball() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_subset_mcball_nonempty() -> @hol_light_kernel.Thm
+
+pub fn mdiameter_union_le() -> @hol_light_kernel.Thm
+
+pub fn mdist() -> @hol_light_kernel.Thm
+
+pub fn mdist_0() -> @hol_light_kernel.Thm
+
+pub fn mdist_capped() -> @hol_light_kernel.Thm
+
+pub fn mdist_cfunspace_eq_mdist_funspace() -> @hol_light_kernel.Thm
+
+pub fn mdist_cfunspace_imp_mdist_le() -> @hol_light_kernel.Thm
+
+pub fn mdist_cfunspace_le() -> @hol_light_kernel.Thm
+
+pub fn mdist_pos_eq() -> @hol_light_kernel.Thm
+
+pub fn mdist_pos_le() -> @hol_light_kernel.Thm
+
+pub fn mdist_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn mdist_refl() -> @hol_light_kernel.Thm
+
+pub fn mdist_reverse_triangle() -> @hol_light_kernel.Thm
+
+pub fn mdist_sym() -> @hol_light_kernel.Thm
+
+pub fn mdist_triangle() -> @hol_light_kernel.Thm
+
+pub fn mdist_triangle_lt() -> @hol_light_kernel.Thm
+
+pub fn mdist_v1() -> @hol_light_kernel.Thm
+
+pub fn metric() -> @hol_light_kernel.Thm
+
+pub fn metric_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn metric_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn metric_baire_category() -> @hol_light_kernel.Thm
+
+pub fn metric_baire_category_alt() -> @hol_light_kernel.Thm
+
+pub fn metric_closed_in_iff_sequentially_closed() -> @hol_light_kernel.Thm
+
+pub fn metric_closure_of() -> @hol_light_kernel.Thm
+
+pub fn metric_closure_of_alt() -> @hol_light_kernel.Thm
+
+pub fn metric_completion() -> @hol_light_kernel.Thm
+
+pub fn metric_completion_explicit() -> @hol_light_kernel.Thm
+
+pub fn metric_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn metric_cover_sigma_locally_finite() -> @hol_light_kernel.Thm
+
+pub fn metric_derived_set_of() -> @hol_light_kernel.Thm
+
+pub fn metric_injective_image() -> @hol_light_kernel.Thm
+
+pub fn metric_interior_of() -> @hol_light_kernel.Thm
+
+pub fn metric_interior_of_alt() -> @hol_light_kernel.Thm
+
+pub fn metric_tybij() -> @hol_light_kernel.Thm
+
+pub fn metrizable_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_completely_regular_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_first_countable() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_hereditarily_normal_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_k_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_kc_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_normal_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_paracompact_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_imp_t1_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_product_euclideanreal_num() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_completion() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_separation() -> @hol_light_kernel.Thm
+
+pub fn metrizable_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn michael_lemma() -> @hol_light_kernel.Thm
+
+pub fn minimal_topology_base() -> @hol_light_kernel.Thm
+
+pub fn minimal_topology_subbase() -> @hol_light_kernel.Thm
+
+pub fn monotone_closed_map() -> @hol_light_kernel.Thm
+
+pub fn monotone_map() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_euclideanreal_alt() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_into_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_into_euclideanreal_alt() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_restriction() -> @hol_light_kernel.Thm
+
+pub fn monotone_map_v1() -> @hol_light_kernel.Thm
+
+pub fn monotone_open_map() -> @hol_light_kernel.Thm
+
+pub fn mspace() -> @hol_light_kernel.Thm
+
+pub fn mspace_v1() -> @hol_light_kernel.Thm
+
+pub fn msphere() -> @hol_light_kernel.Thm
+
+pub fn mtopology() -> @hol_light_kernel.Thm
+
+pub fn mtopology_base() -> @hol_light_kernel.Thm
+
+pub fn mtopology_capped_metric() -> @hol_light_kernel.Thm
+
+pub fn mtopology_discrete_metric() -> @hol_light_kernel.Thm
+
+pub fn mtopology_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn mtopology_real_euclidean_metric() -> @hol_light_kernel.Thm
+
+pub fn mtopology_submetric() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_at() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_at_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_at_mono() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_at_topology_base() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_at_unlocalized() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_at_with_subset() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_imp_locally_compact_space() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_closed_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_closed_in() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_mono() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_open_subset() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_topology_base() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_unlocalized() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_v1() -> @hol_light_kernel.Thm
+
+pub fn neighbourhood_base_of_with_subset() -> @hol_light_kernel.Thm
+
+pub fn nested_compact_approx() -> @hol_light_kernel.Thm
+
+pub fn net() -> @hol_light_kernel.Thm
+
+pub fn net_tybij() -> @hol_light_kernel.Thm
+
+pub fn net_within_univ() -> @hol_light_kernel.Thm
+
+pub fn netfilter() -> @hol_light_kernel.Thm
+
+pub fn netlimit() -> @hol_light_kernel.Thm
+
+pub fn netlimit_atpointof() -> @hol_light_kernel.Thm
+
+pub fn netlimits() -> @hol_light_kernel.Thm
+
+pub fn netlimits_atpointof() -> @hol_light_kernel.Thm
+
+pub fn netlimits_sequentially() -> @hol_light_kernel.Thm
+
+pub fn netlimits_within() -> @hol_light_kernel.Thm
+
+pub fn nonempty_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn nonempty_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn nonempty_nsphere() -> @hol_light_kernel.Thm
+
+pub fn nonempty_path_components_of() -> @hol_light_kernel.Thm
+
+pub fn nonempty_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn nonempty_topspace_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn nontrivial_limit_within() -> @hol_light_kernel.Thm
+
+pub fn normal_hausdorff_space_closed_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn normal_imp_completely_regular_space() -> @hol_light_kernel.Thm
+
+pub fn normal_imp_completely_regular_space_gen() -> @hol_light_kernel.Thm
+
+pub fn normal_space() -> @hol_light_kernel.Thm
+
+pub fn normal_space_alt() -> @hol_light_kernel.Thm
+
+pub fn normal_space_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn normal_space_closures() -> @hol_light_kernel.Thm
+
+pub fn normal_space_continuous_closed_map_image() -> @hol_light_kernel.Thm
+
+pub fn normal_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn normal_space_disjoint_closures() -> @hol_light_kernel.Thm
+
+pub fn normal_space_dual() -> @hol_light_kernel.Thm
+
+pub fn normal_space_eq_tietze() -> @hol_light_kernel.Thm
+
+pub fn normal_space_eq_urysohn() -> @hol_light_kernel.Thm
+
+pub fn normal_space_eq_urysohn_alt() -> @hol_light_kernel.Thm
+
+pub fn normal_space_eq_urysohn_gen() -> @hol_light_kernel.Thm
+
+pub fn normal_space_eq_urysohn_gen_alt() -> @hol_light_kernel.Thm
+
+pub fn normal_space_fsigma_subtopology() -> @hol_light_kernel.Thm
+
+pub fn normal_space_fsigmas() -> @hol_light_kernel.Thm
+
+pub fn normal_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn normal_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn normal_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn normal_space_v1() -> @hol_light_kernel.Thm
+
+pub fn normal_t1_eq_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn normal_t1_imp_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn normal_t1_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn not_compact_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn not_eventually() -> @hol_light_kernel.Thm
+
+pub fn not_locally_compact_space_irrational() -> @hol_light_kernel.Thm
+
+pub fn not_locally_compact_space_irrational_gen() -> @hol_light_kernel.Thm
+
+pub fn not_locally_compact_space_rational() -> @hol_light_kernel.Thm
+
+pub fn not_locally_compact_space_rational_gen() -> @hol_light_kernel.Thm
+
+pub fn not_real_bounded_univ() -> @hol_light_kernel.Thm
+
+pub fn not_real_compact_univ() -> @hol_light_kernel.Thm
+
+pub fn nsphere() -> @hol_light_kernel.Thm
+
+pub fn nsphere_v1() -> @hol_light_kernel.Thm
+
+pub fn nullhomotopic_from_contractible_space() -> @hol_light_kernel.Thm
+
+pub fn nullhomotopic_into_contractible_space() -> @hol_light_kernel.Thm
+
+pub fn nullhomotopic_nonsurjective_sphere_map() -> @hol_light_kernel.Thm
+
+pub fn nullhomotopic_through_contractible_space() -> @hol_light_kernel.Thm
+
+pub fn one_point_compactification_dense() -> @hol_light_kernel.Thm
+
+pub fn one_point_compactification_interior() -> @hol_light_kernel.Thm
+
+pub fn open_connected_fine_cover() -> @hol_light_kernel.Thm
+
+pub fn open_eq_continuous_inverse_map() -> @hol_light_kernel.Thm
+
+pub fn open_homeomorphic_space_closed_in_product() -> @hol_light_kernel.Thm
+
+pub fn open_imp_borel_in() -> @hol_light_kernel.Thm
+
+pub fn open_imp_fsigma_in() -> @hol_light_kernel.Thm
+
+pub fn open_imp_gdelta_in() -> @hol_light_kernel.Thm
+
+pub fn open_in_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn open_in_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn open_in_cartesian_product_gen() -> @hol_light_kernel.Thm
+
+pub fn open_in_clauses() -> @hol_light_kernel.Thm
+
+pub fn open_in_closed_in() -> @hol_light_kernel.Thm
+
+pub fn open_in_closed_in_eq() -> @hol_light_kernel.Thm
+
+pub fn open_in_connected_component_of_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_connected_components_of_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_continuous_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn open_in_continuous_map_preimage_gen() -> @hol_light_kernel.Thm
+
+pub fn open_in_cross() -> @hol_light_kernel.Thm
+
+pub fn open_in_diff() -> @hol_light_kernel.Thm
+
+pub fn open_in_discrete_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn open_in_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn open_in_empty() -> @hol_light_kernel.Thm
+
+pub fn open_in_finite_connected_components() -> @hol_light_kernel.Thm
+
+pub fn open_in_finite_quasi_components() -> @hol_light_kernel.Thm
+
+pub fn open_in_hausdorff_delete() -> @hol_light_kernel.Thm
+
+pub fn open_in_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn open_in_inter() -> @hol_light_kernel.Thm
+
+pub fn open_in_inter_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn open_in_inter_closure_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn open_in_inter_closure_of_subset() -> @hol_light_kernel.Thm
+
+pub fn open_in_inter_derived_set_of_eq() -> @hol_light_kernel.Thm
+
+pub fn open_in_inter_derived_set_of_subset() -> @hol_light_kernel.Thm
+
+pub fn open_in_interior_of() -> @hol_light_kernel.Thm
+
+pub fn open_in_inters() -> @hol_light_kernel.Thm
+
+pub fn open_in_kification() -> @hol_light_kernel.Thm
+
+pub fn open_in_kification_finer() -> @hol_light_kernel.Thm
+
+pub fn open_in_mball() -> @hol_light_kernel.Thm
+
+pub fn open_in_mspace() -> @hol_light_kernel.Thm
+
+pub fn open_in_mtopology() -> @hol_light_kernel.Thm
+
+pub fn open_in_mtopology_mcball() -> @hol_light_kernel.Thm
+
+pub fn open_in_open_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_in_path_component_of_locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_path_components_of_locally_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn open_in_prod_topology_alt() -> @hol_light_kernel.Thm
+
+pub fn open_in_product_topology() -> @hol_light_kernel.Thm
+
+pub fn open_in_product_topology_alt() -> @hol_light_kernel.Thm
+
+pub fn open_in_product_topology_alt_expand() -> @hol_light_kernel.Thm
+
+pub fn open_in_product_topology_empty() -> @hol_light_kernel.Thm
+
+pub fn open_in_quasi_component_of_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_quasi_components_of_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn open_in_relative_to() -> @hol_light_kernel.Thm
+
+pub fn open_in_subbase() -> @hol_light_kernel.Thm
+
+pub fn open_in_subopen() -> @hol_light_kernel.Thm
+
+pub fn open_in_subset() -> @hol_light_kernel.Thm
+
+pub fn open_in_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn open_in_subset_topspace_eq() -> @hol_light_kernel.Thm
+
+pub fn open_in_subset_trans() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_alt() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_borel_in() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_diff_closed() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_empty() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_inter_open() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_inter_open_in() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_inter_subset() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_refl() -> @hol_light_kernel.Thm
+
+pub fn open_in_subtopology_union() -> @hol_light_kernel.Thm
+
+pub fn open_in_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn open_in_sum_topology_alt() -> @hol_light_kernel.Thm
+
+pub fn open_in_topology_base_unique() -> @hol_light_kernel.Thm
+
+pub fn open_in_topology_neighbourhood_base_unique() -> @hol_light_kernel.Thm
+
+pub fn open_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn open_in_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn open_in_trans() -> @hol_light_kernel.Thm
+
+pub fn open_in_trans_full() -> @hol_light_kernel.Thm
+
+pub fn open_in_union() -> @hol_light_kernel.Thm
+
+pub fn open_in_unions() -> @hol_light_kernel.Thm
+
+pub fn open_inter_open_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_map() -> @hol_light_kernel.Thm
+
+pub fn open_map_component_injection() -> @hol_light_kernel.Thm
+
+pub fn open_map_compose() -> @hol_light_kernel.Thm
+
+pub fn open_map_eq() -> @hol_light_kernel.Thm
+
+pub fn open_map_from_composition_left() -> @hol_light_kernel.Thm
+
+pub fn open_map_from_composition_right() -> @hol_light_kernel.Thm
+
+pub fn open_map_from_open_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_map_fst() -> @hol_light_kernel.Thm
+
+pub fn open_map_id() -> @hol_light_kernel.Thm
+
+pub fn open_map_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn open_map_imp_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn open_map_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_map_inclusion() -> @hol_light_kernel.Thm
+
+pub fn open_map_inclusion_eq() -> @hol_light_kernel.Thm
+
+pub fn open_map_inl() -> @hol_light_kernel.Thm
+
+pub fn open_map_interior_of_image_subset() -> @hol_light_kernel.Thm
+
+pub fn open_map_interior_of_image_subset_alt() -> @hol_light_kernel.Thm
+
+pub fn open_map_interior_of_image_subset_gen() -> @hol_light_kernel.Thm
+
+pub fn open_map_into_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn open_map_into_k_space() -> @hol_light_kernel.Thm
+
+pub fn open_map_into_k_space_eq() -> @hol_light_kernel.Thm
+
+pub fn open_map_into_subtopology() -> @hol_light_kernel.Thm
+
+pub fn open_map_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn open_map_kolmogorov_quotient_explicit() -> @hol_light_kernel.Thm
+
+pub fn open_map_kolmogorov_quotient_gen() -> @hol_light_kernel.Thm
+
+pub fn open_map_on_empty() -> @hol_light_kernel.Thm
+
+pub fn open_map_preimage_neighbourhood() -> @hol_light_kernel.Thm
+
+pub fn open_map_prod() -> @hol_light_kernel.Thm
+
+pub fn open_map_product() -> @hol_light_kernel.Thm
+
+pub fn open_map_product_projection() -> @hol_light_kernel.Thm
+
+pub fn open_map_restriction() -> @hol_light_kernel.Thm
+
+pub fn open_map_snd() -> @hol_light_kernel.Thm
+
+pub fn open_neighbourhood_base_at() -> @hol_light_kernel.Thm
+
+pub fn open_neighbourhood_base_of() -> @hol_light_kernel.Thm
+
+pub fn open_quasi_eq_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn pairwise_disjoint_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn pairwise_disjoint_path_components_of() -> @hol_light_kernel.Thm
+
+pub fn pairwise_disjoint_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn pairwise_separated_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn pairwise_separated_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn paracompact_hausdorff_closure_refinement() -> @hol_light_kernel.Thm
+
+pub fn paracompact_hausdorff_expansion_lemma() -> @hol_light_kernel.Thm
+
+pub fn paracompact_hausdorff_imp_normal_space() -> @hol_light_kernel.Thm
+
+pub fn paracompact_hausdorff_imp_regular_space() -> @hol_light_kernel.Thm
+
+pub fn paracompact_hausdorff_indexed_shrinking() -> @hol_light_kernel.Thm
+
+pub fn paracompact_partition_of_unity() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_closed_subset() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_eq_closed_refinement() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_eq_locally_finite_refinement() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_fsigma_subset() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_perfect_map_preimage() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_product_compact_left() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_product_compact_right() -> @hol_light_kernel.Thm
+
+pub fn paracompact_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn pasting_lemma() -> @hol_light_kernel.Thm
+
+pub fn pasting_lemma_closed() -> @hol_light_kernel.Thm
+
+pub fn pasting_lemma_exists() -> @hol_light_kernel.Thm
+
+pub fn pasting_lemma_exists_closed() -> @hol_light_kernel.Thm
+
+pub fn pasting_lemma_exists_locally_finite() -> @hol_light_kernel.Thm
+
+pub fn pasting_lemma_locally_finite() -> @hol_light_kernel.Thm
+
+pub fn path_component_eq_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_component_in_path_components_of() -> @hol_light_kernel.Thm
+
+pub fn path_component_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn path_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_disjoint() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_eq() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_eq_overlap() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_equiv() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_maximal() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_mono() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_nonoverlap() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_overlap() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_pair() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_product_topology() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_refl() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_set() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_set_alt() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_subtopology_eq() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_sym() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_trans() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_unique() -> @hol_light_kernel.Thm
+
+pub fn path_component_of_v1() -> @hol_light_kernel.Thm
+
+pub fn path_component_subset_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_component_subset_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_components_eq_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn path_components_of() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_disjoint() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_empty_space() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_eq_sing() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_maximal() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_overlap() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_product_topology() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_subset() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn path_components_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn path_connected_eq_connected_space() -> @hol_light_kernel.Thm
+
+pub fn path_connected_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn path_connected_imp_connected_space() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_absolute() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_cross() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_empty() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_euclideanreal_interval() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_imp_connected_in() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_path_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_path_components_of() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_path_image() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_sing() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_union() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_unions() -> @hol_light_kernel.Thm
+
+pub fn path_connected_in_v1() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_iff_components_eq() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_iff_components_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_iff_path_component() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_imp_card_ge() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_imp_path_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_imp_uncountable() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_path_component_set() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_subconnected() -> @hol_light_kernel.Thm
+
+pub fn path_connected_space_topspace_empty() -> @hol_light_kernel.Thm
+
+pub fn path_finish_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn path_image_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn path_imp_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_imp_quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn path_in() -> @hol_light_kernel.Thm
+
+pub fn path_in_compose() -> @hol_light_kernel.Thm
+
+pub fn path_in_const() -> @hol_light_kernel.Thm
+
+pub fn path_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn path_start_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn peano_gap_filling_extension() -> @hol_light_kernel.Thm
+
+pub fn perfect_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn perfect_cantor_space_eq() -> @hol_light_kernel.Thm
+
+pub fn perfect_imp_closed_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_imp_proper_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_imp_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_imp_surjective_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_injective_eq_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_map() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_compose() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_from_composition_left() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_from_composition_right() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_from_composition_right_inj() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_from_kification() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_fst() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_id() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_restriction() -> @hol_light_kernel.Thm
+
+pub fn perfect_map_snd() -> @hol_light_kernel.Thm
+
+pub fn prod_metric() -> @hol_light_kernel.Thm
+
+pub fn prod_metric_le_components() -> @hol_light_kernel.Thm
+
+pub fn prod_metric_v1() -> @hol_light_kernel.Thm
+
+pub fn prod_topology() -> @hol_light_kernel.Thm
+
+pub fn prod_topology_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn prod_topology_eq() -> @hol_light_kernel.Thm
+
+pub fn prod_topology_homeomorphic_space_left() -> @hol_light_kernel.Thm
+
+pub fn prod_topology_homeomorphic_space_right() -> @hol_light_kernel.Thm
+
+pub fn prod_topology_subtopology() -> @hol_light_kernel.Thm
+
+pub fn product_topology() -> @hol_light_kernel.Thm
+
+pub fn product_topology_base_alt() -> @hol_light_kernel.Thm
+
+pub fn product_topology_empty() -> @hol_light_kernel.Thm
+
+pub fn product_topology_empty_discrete() -> @hol_light_kernel.Thm
+
+pub fn product_topology_eq() -> @hol_light_kernel.Thm
+
+pub fn product_topology_homeomorphic_component() -> @hol_light_kernel.Thm
+
+pub fn product_topology_subbase_alt() -> @hol_light_kernel.Thm
+
+pub fn proper_eq_compact_map() -> @hol_light_kernel.Thm
+
+pub fn proper_imp_closed_map() -> @hol_light_kernel.Thm
+
+pub fn proper_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn proper_map() -> @hol_light_kernel.Thm
+
+pub fn proper_map_alt() -> @hol_light_kernel.Thm
+
+pub fn proper_map_compose() -> @hol_light_kernel.Thm
+
+pub fn proper_map_const() -> @hol_light_kernel.Thm
+
+pub fn proper_map_diag_eq() -> @hol_light_kernel.Thm
+
+pub fn proper_map_from_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn proper_map_from_composition_left() -> @hol_light_kernel.Thm
+
+pub fn proper_map_from_composition_right() -> @hol_light_kernel.Thm
+
+pub fn proper_map_from_composition_right_inj() -> @hol_light_kernel.Thm
+
+pub fn proper_map_from_kification() -> @hol_light_kernel.Thm
+
+pub fn proper_map_from_subtopology() -> @hol_light_kernel.Thm
+
+pub fn proper_map_fst() -> @hol_light_kernel.Thm
+
+pub fn proper_map_id() -> @hol_light_kernel.Thm
+
+pub fn proper_map_imp_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn proper_map_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn proper_map_inclusion() -> @hol_light_kernel.Thm
+
+pub fn proper_map_into_k_space() -> @hol_light_kernel.Thm
+
+pub fn proper_map_into_k_space_eq() -> @hol_light_kernel.Thm
+
+pub fn proper_map_into_subtopology() -> @hol_light_kernel.Thm
+
+pub fn proper_map_on_empty() -> @hol_light_kernel.Thm
+
+pub fn proper_map_paired() -> @hol_light_kernel.Thm
+
+pub fn proper_map_paired_closed_map_left() -> @hol_light_kernel.Thm
+
+pub fn proper_map_paired_closed_map_right() -> @hol_light_kernel.Thm
+
+pub fn proper_map_paired_continuous_map_left() -> @hol_light_kernel.Thm
+
+pub fn proper_map_paired_continuous_map_right() -> @hol_light_kernel.Thm
+
+pub fn proper_map_pairwise() -> @hol_light_kernel.Thm
+
+pub fn proper_map_prod() -> @hol_light_kernel.Thm
+
+pub fn proper_map_restriction() -> @hol_light_kernel.Thm
+
+pub fn proper_map_snd() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_as_connected_component_unions() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_in_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_in_topspace() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_nonseparated() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_alt() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_clopen_cases() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_disjoint() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_eq() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_eq_overlap() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_equiv() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_mono() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_nonoverlap() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_overlap() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_refl() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_separated() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_set() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_subset_topspace() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_subtopology() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_sym() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_trans() -> @hol_light_kernel.Thm
+
+pub fn quasi_component_of_v1() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_as_connected_components_unions() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_connected_space() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_disjoint() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_empty_space() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_eq_sing() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_overlap() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_set() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_subset() -> @hol_light_kernel.Thm
+
+pub fn quasi_components_of_subset_sing() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_component_of() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_component_of_eq() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_components_of_alt() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_components_of_inclusion() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_components_of_pointwise() -> @hol_light_kernel.Thm
+
+pub fn quasi_eq_connected_components_of_pointwise_alt() -> @hol_light_kernel.Thm
+
+pub fn quasi_subset_connected_components_of_pointwise() -> @hol_light_kernel.Thm
+
+pub fn quotient_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn quotient_imp_surjective_map() -> @hol_light_kernel.Thm
+
+pub fn quotient_map() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_compose() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_compose_eq() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_eq() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_from_composition() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_fst() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_into_k_space() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_into_k_space_eq() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_kolmogorov_quotient_gen() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_lift_exists() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_onto_image() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_prod() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_prod_left() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_prod_right() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_product_projection() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_restriction() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_saturated_closed() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_saturated_open() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_snd() -> @hol_light_kernel.Thm
+
+pub fn quotient_map_v1() -> @hol_light_kernel.Thm
+
+pub fn real_abs_mdist() -> @hol_light_kernel.Thm
+
+pub fn real_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_pos() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_shrink() -> @hol_light_kernel.Thm
+
+pub fn real_closed() -> @hol_light_kernel.Thm
+
+pub fn real_closed_contains_inf() -> @hol_light_kernel.Thm
+
+pub fn real_closed_contains_sup() -> @hol_light_kernel.Thm
+
+pub fn real_closed_diff() -> @hol_light_kernel.Thm
+
+pub fn real_closed_empty() -> @hol_light_kernel.Thm
+
+pub fn real_closed_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn real_closed_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn real_closed_in() -> @hol_light_kernel.Thm
+
+pub fn real_closed_inter() -> @hol_light_kernel.Thm
+
+pub fn real_closed_inters() -> @hol_light_kernel.Thm
+
+pub fn real_closed_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_closed_sing() -> @hol_light_kernel.Thm
+
+pub fn real_closed_union() -> @hol_light_kernel.Thm
+
+pub fn real_closed_unions() -> @hol_light_kernel.Thm
+
+pub fn real_closed_univ() -> @hol_light_kernel.Thm
+
+pub fn real_compact_attains_inf() -> @hol_light_kernel.Thm
+
+pub fn real_compact_attains_sup() -> @hol_light_kernel.Thm
+
+pub fn real_compact_contains_inf() -> @hol_light_kernel.Thm
+
+pub fn real_compact_contains_sup() -> @hol_light_kernel.Thm
+
+pub fn real_compact_def() -> @hol_light_kernel.Thm
+
+pub fn real_compact_eq_bounded_closed() -> @hol_light_kernel.Thm
+
+pub fn real_compact_imp_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_compact_imp_closed() -> @hol_light_kernel.Thm
+
+pub fn real_compact_interval() -> @hol_light_kernel.Thm
+
+pub fn real_compact_is_realinterval() -> @hol_light_kernel.Thm
+
+pub fn real_compact_union() -> @hol_light_kernel.Thm
+
+pub fn real_euclidean_metric() -> @hol_light_kernel.Thm
+
+pub fn real_euclidean_metric_v1() -> @hol_light_kernel.Thm
+
+pub fn real_infsum() -> @hol_light_kernel.Thm
+
+pub fn real_open() -> @hol_light_kernel.Thm
+
+pub fn real_open_diff() -> @hol_light_kernel.Thm
+
+pub fn real_open_empty() -> @hol_light_kernel.Thm
+
+pub fn real_open_halfspace_gt() -> @hol_light_kernel.Thm
+
+pub fn real_open_halfspace_lt() -> @hol_light_kernel.Thm
+
+pub fn real_open_in() -> @hol_light_kernel.Thm
+
+pub fn real_open_inter() -> @hol_light_kernel.Thm
+
+pub fn real_open_inters() -> @hol_light_kernel.Thm
+
+pub fn real_open_real_closed() -> @hol_light_kernel.Thm
+
+pub fn real_open_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_open_subreal_open() -> @hol_light_kernel.Thm
+
+pub fn real_open_subset_closure_of_realinterval() -> @hol_light_kernel.Thm
+
+pub fn real_open_subset_closure_of_realinterval_alt() -> @hol_light_kernel.Thm
+
+pub fn real_open_union() -> @hol_light_kernel.Thm
+
+pub fn real_open_unions() -> @hol_light_kernel.Thm
+
+pub fn real_open_univ() -> @hol_light_kernel.Thm
+
+pub fn real_series_from() -> @hol_light_kernel.Thm
+
+pub fn real_series_le() -> @hol_light_kernel.Thm
+
+pub fn real_sierpinski_lemma() -> @hol_light_kernel.Thm
+
+pub fn real_summable() -> @hol_light_kernel.Thm
+
+pub fn real_summable_cauchy() -> @hol_light_kernel.Thm
+
+pub fn real_summable_comparison() -> @hol_light_kernel.Thm
+
+pub fn real_sums() -> @hol_light_kernel.Thm
+
+pub fn real_sums_infsum() -> @hol_light_kernel.Thm
+
+pub fn real_sums_summable() -> @hol_light_kernel.Thm
+
+pub fn reallim() -> @hol_light_kernel.Thm
+
+pub fn reallim_const() -> @hol_light_kernel.Thm
+
+pub fn reallim_lbound() -> @hol_light_kernel.Thm
+
+pub fn reallim_le() -> @hol_light_kernel.Thm
+
+pub fn reallim_sequentially() -> @hol_light_kernel.Thm
+
+pub fn reallim_sub() -> @hol_light_kernel.Thm
+
+pub fn reallim_ubound() -> @hol_light_kernel.Thm
+
+pub fn regular_closed_in() -> @hol_light_kernel.Thm
+
+pub fn regular_closure_of_imp_thin_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn regular_closure_of_interior_of() -> @hol_light_kernel.Thm
+
+pub fn regular_closure_refinement_covers() -> @hol_light_kernel.Thm
+
+pub fn regular_interior_of_closure_of() -> @hol_light_kernel.Thm
+
+pub fn regular_interior_of_imp_thin_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn regular_lindelof_imp_normal_space() -> @hol_light_kernel.Thm
+
+pub fn regular_lindelof_imp_paracompact_space() -> @hol_light_kernel.Thm
+
+pub fn regular_open_in() -> @hol_light_kernel.Thm
+
+pub fn regular_second_countable_hausdorff_imp_normal_space() -> @hol_light_kernel.Thm
+
+pub fn regular_second_countable_imp_hereditarily_normal_space() -> @hol_light_kernel.Thm
+
+pub fn regular_space() -> @hol_light_kernel.Thm
+
+pub fn regular_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn regular_space_compact_closed_separation() -> @hol_light_kernel.Thm
+
+pub fn regular_space_compact_closed_sets() -> @hol_light_kernel.Thm
+
+pub fn regular_space_continuous_proper_map_image() -> @hol_light_kernel.Thm
+
+pub fn regular_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn regular_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn regular_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn regular_space_one_point_compactification() -> @hol_light_kernel.Thm
+
+pub fn regular_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn regular_space_perfect_map_image_eq() -> @hol_light_kernel.Thm
+
+pub fn regular_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn regular_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn regular_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn regular_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn regular_space_v1() -> @hol_light_kernel.Thm
+
+pub fn regular_t0_eq_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn regular_t0_imp_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn regular_t1_eq_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn regular_t1_imp_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn restriction_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_clopen() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_empty() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_imp_closed_in() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_imp_nonempty() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_kolmogorov_quotient_image() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_retraction_maps() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_section_map() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_sing() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_topspace() -> @hol_light_kernel.Thm
+
+pub fn retract_of_space_trans() -> @hol_light_kernel.Thm
+
+pub fn retraction_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn retraction_imp_quotient_map() -> @hol_light_kernel.Thm
+
+pub fn retraction_imp_surjective_map() -> @hol_light_kernel.Thm
+
+pub fn retraction_map() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_compose() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_eq() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_fst() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_into_subtopology() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_product_projection() -> @hol_light_kernel.Thm
+
+pub fn retraction_map_snd() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps_compose() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps_eq() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps_section_image() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps_subtopologies() -> @hol_light_kernel.Thm
+
+pub fn retraction_maps_to_retract_maps() -> @hol_light_kernel.Thm
+
+pub fn second_countable() -> @hol_light_kernel.Thm
+
+pub fn second_countable_closed_map_image() -> @hol_light_kernel.Thm
+
+pub fn second_countable_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn second_countable_imp_first_countable() -> @hol_light_kernel.Thm
+
+pub fn second_countable_imp_lindelof_space() -> @hol_light_kernel.Thm
+
+pub fn second_countable_imp_separable_space() -> @hol_light_kernel.Thm
+
+pub fn second_countable_locally_compact_hausdorff_imp_paracompact() -> @hol_light_kernel.Thm
+
+pub fn second_countable_neighbourhood_base() -> @hol_light_kernel.Thm
+
+pub fn second_countable_neighbourhood_base_alt() -> @hol_light_kernel.Thm
+
+pub fn second_countable_open_map_image() -> @hol_light_kernel.Thm
+
+pub fn second_countable_regular_imp_paracompact_space() -> @hol_light_kernel.Thm
+
+pub fn second_countable_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn second_countable_subtopology() -> @hol_light_kernel.Thm
+
+pub fn second_countable_v1() -> @hol_light_kernel.Thm
+
+pub fn section_and_retraction_eq_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn section_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn section_imp_embedding_map() -> @hol_light_kernel.Thm
+
+pub fn section_imp_injective_map() -> @hol_light_kernel.Thm
+
+pub fn section_imp_monotone_map() -> @hol_light_kernel.Thm
+
+pub fn section_map() -> @hol_light_kernel.Thm
+
+pub fn section_map_compose() -> @hol_light_kernel.Thm
+
+pub fn section_map_eq() -> @hol_light_kernel.Thm
+
+pub fn semi_locally_connected_compact_space() -> @hol_light_kernel.Thm
+
+pub fn semi_locally_connected_connected() -> @hol_light_kernel.Thm
+
+pub fn semi_locally_connected_gen_space() -> @hol_light_kernel.Thm
+
+pub fn separable_metrizable_imp_second_countable() -> @hol_light_kernel.Thm
+
+pub fn separable_space() -> @hol_light_kernel.Thm
+
+pub fn separable_space_continuous_map_image() -> @hol_light_kernel.Thm
+
+pub fn separable_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn separable_space_open_subset() -> @hol_light_kernel.Thm
+
+pub fn separable_space_quotient_map_image() -> @hol_light_kernel.Thm
+
+pub fn separable_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn separated_between() -> @hol_light_kernel.Thm
+
+pub fn separated_between_alt() -> @hol_light_kernel.Thm
+
+pub fn separated_between_closure_of() -> @hol_light_kernel.Thm
+
+pub fn separated_between_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn separated_between_compact_connected_component() -> @hol_light_kernel.Thm
+
+pub fn separated_between_compact_quasi_component() -> @hol_light_kernel.Thm
+
+pub fn separated_between_empty() -> @hol_light_kernel.Thm
+
+pub fn separated_between_eq_separated_in() -> @hol_light_kernel.Thm
+
+pub fn separated_between_from_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn separated_between_from_closed_subtopology_frontier() -> @hol_light_kernel.Thm
+
+pub fn separated_between_from_frontier_of_closed_subtopology() -> @hol_light_kernel.Thm
+
+pub fn separated_between_frontier_of() -> @hol_light_kernel.Thm
+
+pub fn separated_between_frontier_of_eq() -> @hol_light_kernel.Thm
+
+pub fn separated_between_full() -> @hol_light_kernel.Thm
+
+pub fn separated_between_imp_disjoint() -> @hol_light_kernel.Thm
+
+pub fn separated_between_imp_separated_in() -> @hol_light_kernel.Thm
+
+pub fn separated_between_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn separated_between_mono() -> @hol_light_kernel.Thm
+
+pub fn separated_between_point_quasi_component() -> @hol_light_kernel.Thm
+
+pub fn separated_between_pointwise_left() -> @hol_light_kernel.Thm
+
+pub fn separated_between_pointwise_right() -> @hol_light_kernel.Thm
+
+pub fn separated_between_quasi_component_compact() -> @hol_light_kernel.Thm
+
+pub fn separated_between_quasi_component_point() -> @hol_light_kernel.Thm
+
+pub fn separated_between_quasi_component_pointwise_left() -> @hol_light_kernel.Thm
+
+pub fn separated_between_quasi_component_pointwise_right() -> @hol_light_kernel.Thm
+
+pub fn separated_between_quasi_components() -> @hol_light_kernel.Thm
+
+pub fn separated_between_refl() -> @hol_light_kernel.Thm
+
+pub fn separated_between_sings() -> @hol_light_kernel.Thm
+
+pub fn separated_between_sym() -> @hol_light_kernel.Thm
+
+pub fn separated_between_union() -> @hol_light_kernel.Thm
+
+pub fn separated_between_v1() -> @hol_light_kernel.Thm
+
+pub fn separated_eq_distinguishable() -> @hol_light_kernel.Thm
+
+pub fn separated_in() -> @hol_light_kernel.Thm
+
+pub fn separated_in_closed_sets() -> @hol_light_kernel.Thm
+
+pub fn separated_in_complement() -> @hol_light_kernel.Thm
+
+pub fn separated_in_diffs() -> @hol_light_kernel.Thm
+
+pub fn separated_in_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn separated_in_empty() -> @hol_light_kernel.Thm
+
+pub fn separated_in_full() -> @hol_light_kernel.Thm
+
+pub fn separated_in_imp_disjoint() -> @hol_light_kernel.Thm
+
+pub fn separated_in_mono() -> @hol_light_kernel.Thm
+
+pub fn separated_in_open_sets() -> @hol_light_kernel.Thm
+
+pub fn separated_in_refl() -> @hol_light_kernel.Thm
+
+pub fn separated_in_sing() -> @hol_light_kernel.Thm
+
+pub fn separated_in_subtopology() -> @hol_light_kernel.Thm
+
+pub fn separated_in_sym() -> @hol_light_kernel.Thm
+
+pub fn separated_in_union() -> @hol_light_kernel.Thm
+
+pub fn separated_in_unions() -> @hol_light_kernel.Thm
+
+pub fn separating_functions_injective() -> @hol_light_kernel.Thm
+
+pub fn separation_by_closed_intermediates_count() -> @hol_light_kernel.Thm
+
+pub fn separation_by_closed_intermediates_eq_count() -> @hol_light_kernel.Thm
+
+pub fn separation_by_closed_intermediates_eq_gen() -> @hol_light_kernel.Thm
+
+pub fn separation_by_closed_intermediates_gen() -> @hol_light_kernel.Thm
+
+pub fn separation_closed_in_union_gen() -> @hol_light_kernel.Thm
+
+pub fn separation_open_in_union_gen() -> @hol_light_kernel.Thm
+
+pub fn sequentially() -> @hol_light_kernel.Thm
+
+pub fn sequentially_closed_in_mcomplete_imp_mcomplete() -> @hol_light_kernel.Thm
+
+pub fn sequentially_v1() -> @hol_light_kernel.Thm
+
+pub fn sigma_locally_finite_imp_locally_finite_covering() -> @hol_light_kernel.Thm
+
+pub fn sigma_locally_finite_in() -> @hol_light_kernel.Thm
+
+pub fn skip_load() -> Unit
+
+pub fn subbase_subtopology_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn submetric() -> @hol_light_kernel.Thm
+
+pub fn submetric_mspace() -> @hol_light_kernel.Thm
+
+pub fn submetric_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn submetric_restrict() -> @hol_light_kernel.Thm
+
+pub fn submetric_submetric() -> @hol_light_kernel.Thm
+
+pub fn submetric_univ() -> @hol_light_kernel.Thm
+
+pub fn submetric_v1() -> @hol_light_kernel.Thm
+
+pub fn subset_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn subset_interior_of_eq() -> @hol_light_kernel.Thm
+
+pub fn subtopology() -> @hol_light_kernel.Thm
+
+pub fn subtopology_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn subtopology_cross() -> @hol_light_kernel.Thm
+
+pub fn subtopology_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology_empty() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology_eq() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology_finite() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology_gen() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology_gen_finite() -> @hol_light_kernel.Thm
+
+pub fn subtopology_eq_discrete_topology_sing() -> @hol_light_kernel.Thm
+
+pub fn subtopology_kification_compact() -> @hol_light_kernel.Thm
+
+pub fn subtopology_kification_finer() -> @hol_light_kernel.Thm
+
+pub fn subtopology_mspace() -> @hol_light_kernel.Thm
+
+pub fn subtopology_nsphere_equator() -> @hol_light_kernel.Thm
+
+pub fn subtopology_restrict() -> @hol_light_kernel.Thm
+
+pub fn subtopology_subtopology() -> @hol_light_kernel.Thm
+
+pub fn subtopology_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn subtopology_superset() -> @hol_light_kernel.Thm
+
+pub fn subtopology_topspace() -> @hol_light_kernel.Thm
+
+pub fn subtopology_univ() -> @hol_light_kernel.Thm
+
+pub fn sum_topology() -> @hol_light_kernel.Thm
+
+pub fn sum_twothirds() -> @hol_light_kernel.Thm
+
+pub fn sup_metric_cartesian_product() -> @hol_light_kernel.Thm
+
+pub fn surjective_embedding_map() -> @hol_light_kernel.Thm
+
+pub fn surjective_retraction_or_section_map() -> @hol_light_kernel.Thm
+
+pub fn surjective_section_eq_homeomorphic_map() -> @hol_light_kernel.Thm
+
+pub fn t0_space() -> @hol_light_kernel.Thm
+
+pub fn t0_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn t0_space_closure_of_sing() -> @hol_light_kernel.Thm
+
+pub fn t0_space_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn t0_space_expansive() -> @hol_light_kernel.Thm
+
+pub fn t0_space_kolmogorov_quotient() -> @hol_light_kernel.Thm
+
+pub fn t0_space_one_point_compactification() -> @hol_light_kernel.Thm
+
+pub fn t0_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn t0_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn t0_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn t0_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn t0_space_v1() -> @hol_light_kernel.Thm
+
+pub fn t1_eq_symmetric_t0_space() -> @hol_light_kernel.Thm
+
+pub fn t1_eq_symmetric_t0_space_alt() -> @hol_light_kernel.Thm
+
+pub fn t1_imp_t0_space() -> @hol_light_kernel.Thm
+
+pub fn t1_or_hausdorff_space() -> @hol_light_kernel.Thm
+
+pub fn t1_space() -> @hol_light_kernel.Thm
+
+pub fn t1_space_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn t1_space_alt() -> @hol_light_kernel.Thm
+
+pub fn t1_space_closed_in_finite() -> @hol_light_kernel.Thm
+
+pub fn t1_space_closed_in_sing() -> @hol_light_kernel.Thm
+
+pub fn t1_space_closed_map_image() -> @hol_light_kernel.Thm
+
+pub fn t1_space_derived_set_of_finite() -> @hol_light_kernel.Thm
+
+pub fn t1_space_derived_set_of_infinite_open_in() -> @hol_light_kernel.Thm
+
+pub fn t1_space_derived_set_of_sing() -> @hol_light_kernel.Thm
+
+pub fn t1_space_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn t1_space_expansive() -> @hol_light_kernel.Thm
+
+pub fn t1_space_inters_open_supersets() -> @hol_light_kernel.Thm
+
+pub fn t1_space_mtopology() -> @hol_light_kernel.Thm
+
+pub fn t1_space_one_point_compactification() -> @hol_light_kernel.Thm
+
+pub fn t1_space_open_in_delete() -> @hol_light_kernel.Thm
+
+pub fn t1_space_open_in_delete_alt() -> @hol_light_kernel.Thm
+
+pub fn t1_space_perfect_map_image() -> @hol_light_kernel.Thm
+
+pub fn t1_space_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn t1_space_product_topology() -> @hol_light_kernel.Thm
+
+pub fn t1_space_retraction_map_image() -> @hol_light_kernel.Thm
+
+pub fn t1_space_separated_in() -> @hol_light_kernel.Thm
+
+pub fn t1_space_sing_inters_open() -> @hol_light_kernel.Thm
+
+pub fn t1_space_subtopology() -> @hol_light_kernel.Thm
+
+pub fn tendsto_real_def() -> @hol_light_kernel.Thm
+
+pub fn tendsto_real_eps_delta() -> @hol_light_kernel.Thm
+
+pub fn thin_frontier_of_cic() -> @hol_light_kernel.Thm
+
+pub fn thin_frontier_of_ici() -> @hol_light_kernel.Thm
+
+pub fn thin_frontier_of_subset() -> @hol_light_kernel.Thm
+
+pub fn tietze_extension_closed_real_interval() -> @hol_light_kernel.Thm
+
+pub fn tietze_extension_completely_regular() -> @hol_light_kernel.Thm
+
+pub fn tietze_extension_realinterval() -> @hol_light_kernel.Thm
+
+pub fn topcontinuous_at() -> @hol_light_kernel.Thm
+
+pub fn topcontinuous_at_atpointof() -> @hol_light_kernel.Thm
+
+pub fn topological_property_of_prod_component() -> @hol_light_kernel.Thm
+
+pub fn topological_property_of_product_component() -> @hol_light_kernel.Thm
+
+pub fn topological_property_of_sum_component() -> @hol_light_kernel.Thm
+
+pub fn topology_base_unique() -> @hol_light_kernel.Thm
+
+pub fn topology_bases_eq() -> @hol_light_kernel.Thm
+
+pub fn topology_eq() -> @hol_light_kernel.Thm
+
+pub fn topology_eq_alt() -> @hol_light_kernel.Thm
+
+pub fn topology_finer_closed_id() -> @hol_light_kernel.Thm
+
+pub fn topology_finer_closed_in() -> @hol_light_kernel.Thm
+
+pub fn topology_finer_continuous_id() -> @hol_light_kernel.Thm
+
+pub fn topology_finer_open_id() -> @hol_light_kernel.Thm
+
+pub fn topology_finer_subtopology() -> @hol_light_kernel.Thm
+
+pub fn topology_tybij() -> @hol_light_kernel.Thm
+
+pub fn topology_tybij_th() -> @hol_light_kernel.Thm
+
+pub fn topspace() -> @hol_light_kernel.Thm
+
+pub fn topspace_alexandroff_compactification() -> @hol_light_kernel.Thm
+
+pub fn topspace_alexandroff_compactification_delete() -> @hol_light_kernel.Thm
+
+pub fn topspace_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn topspace_discrete_topology() -> @hol_light_kernel.Thm
+
+pub fn topspace_euclidean_space() -> @hol_light_kernel.Thm
+
+pub fn topspace_euclideanreal() -> @hol_light_kernel.Thm
+
+pub fn topspace_euclideanreal_subtopology() -> @hol_light_kernel.Thm
+
+pub fn topspace_kification() -> @hol_light_kernel.Thm
+
+pub fn topspace_mtopology() -> @hol_light_kernel.Thm
+
+pub fn topspace_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn topspace_product_topology() -> @hol_light_kernel.Thm
+
+pub fn topspace_product_topology_alt() -> @hol_light_kernel.Thm
+
+pub fn topspace_product_topology_empty() -> @hol_light_kernel.Thm
+
+pub fn topspace_subbase() -> @hol_light_kernel.Thm
+
+pub fn topspace_subtopology() -> @hol_light_kernel.Thm
+
+pub fn topspace_subtopology_is_subset() -> @hol_light_kernel.Thm
+
+pub fn topspace_subtopology_subset() -> @hol_light_kernel.Thm
+
+pub fn topspace_sum_topology() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_imp_discrete_finite() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_absolute() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_cauchy_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_cauchy_sequence() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_closure_of() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_closure_of_eq() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_cross() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_discrete_metric() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_empty() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_eq_compact_closure_of() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_imp_mbounded() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_prod_metric() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_sequentially() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_sing() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_submetric() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_subset() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_union() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_in_unions() -> @hol_light_kernel.Thm
+
+pub fn totally_bounded_ulc_space_imp_fccoverable_space() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_atpointof() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_atpointof_within() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_sequentially() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_sequentially_within() -> @hol_light_kernel.Thm
+
+pub fn tube_lemma_left() -> @hol_light_kernel.Thm
+
+pub fn tube_lemma_right() -> @hol_light_kernel.Thm
+
+pub fn twothirds_sums() -> @hol_light_kernel.Thm
+
+pub fn ulc_space() -> @hol_light_kernel.Thm
+
+pub fn ulc_space_imp_locally_connected_space() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_imp_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_compose() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_const() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_eq() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_extends_to_closure_of() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_extends_to_intermediate_closure_of() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_from_submetric() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_from_submetric_mono() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_fst() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_id() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_into_submetric() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_mdist() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_on_intermediate_closure() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_paired() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_pairwise() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_abs() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_add() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_const() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_div() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_inv() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_lmul() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_max() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_min() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_mul() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_neg() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_rmul() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_real_sub() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_sequentially() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_sequentially_alt() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_snd() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_sqrt() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_square_root() -> @hol_light_kernel.Thm
+
+pub fn uniformly_continuous_map_sum() -> @hol_light_kernel.Thm
+
+pub fn uniformly_imp_cauchy_continuous_map() -> @hol_light_kernel.Thm
+
+pub fn union_interior_of_subset() -> @hol_light_kernel.Thm
+
+pub fn unions_connected_components_of() -> @hol_light_kernel.Thm
+
+pub fn unions_path_components_of() -> @hol_light_kernel.Thm
+
+pub fn unions_quasi_components_of() -> @hol_light_kernel.Thm
+
+pub fn urysohn_completely_regular_closed_compact() -> @hol_light_kernel.Thm
+
+pub fn urysohn_completely_regular_compact_closed() -> @hol_light_kernel.Thm
+
+pub fn urysohn_completely_regular_compact_closed_alt() -> @hol_light_kernel.Thm
+
+pub fn urysohn_lemma() -> @hol_light_kernel.Thm
+
+pub fn urysohn_lemma_alt() -> @hol_light_kernel.Thm
+
+pub fn urysohn_metrization() -> @hol_light_kernel.Thm
+
+pub fn urysohn_metrization_eq() -> @hol_light_kernel.Thm
+
+pub fn wallace_theorem_prod_topology() -> @hol_light_kernel.Thm
+
+pub fn weakly_hereditary_imp_retractive_property() -> @hol_light_kernel.Thm
+
+pub fn weakly_locally_connected_at() -> @hol_light_kernel.Thm
+
+pub fn weakly_locally_connected_at_v1() -> @hol_light_kernel.Thm
+
+pub fn weakly_locally_path_connected_at() -> @hol_light_kernel.Thm
+
+pub fn weakly_locally_path_connected_at_v1() -> @hol_light_kernel.Thm
+
+pub fn weakly_locally_path_connected_imp_weakly_locally_connected_at() -> @hol_light_kernel.Thm
+
+pub fn wellchained_elements() -> @hol_light_kernel.Thm
+
+pub fn wellchained_inters() -> @hol_light_kernel.Thm
+
+pub fn wellchained_sets() -> @hol_light_kernel.Thm
+
+pub fn wilder_locally_compact_component_thm() -> @hol_light_kernel.Thm
+
+pub fn within() -> @hol_light_kernel.Thm
+
+pub fn within_v1() -> @hol_light_kernel.Thm
+
+pub fn within_within() -> @hol_light_kernel.Thm
+
+pub fn zero_dimensional_cantor_space() -> @hol_light_kernel.Thm
+
+pub fn zero_dimensional_imp_completely_regular_space() -> @hol_light_kernel.Thm
+
+pub fn zero_dimensional_imp_regular_space() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

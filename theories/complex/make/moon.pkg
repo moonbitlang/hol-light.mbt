@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/hol_light_theories/complex/grobner_examples",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/complex/complexnumbers",
+  "moonbitlang/hol_light_theories/complex/complex_transc",
+  "moonbitlang/hol_light_theories/complex/cpoly",
+  "moonbitlang/hol_light_theories/complex/fundamental",
+  "moonbitlang/hol_light_theories/complex/quelim",
+  "moonbitlang/hol_light_theories/complex/complex_grobner",
+  "moonbitlang/hol_light_theories/complex/complex_real",
+  "moonbitlang/hol_light_theories/complex/quelim_examples",
+  "moonbitlang/hol_light/testkit",
+} for "test"

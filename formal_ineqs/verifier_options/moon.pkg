@@ -1,8 +1,0 @@
-import {
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/pp",
-  "bobzhang/hol_light/formal_ineqs/verifier/certificate",
-}
-
-formatter(ignore: [ "verifier_options.mbt" ])

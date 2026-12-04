@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/machin"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn atn_add() -> @hol_light_kernel.Thm
+
+pub fn atn_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn atn_add_small() -> @hol_light_kernel.Thm
+
+pub fn atn_add_small_lemma() -> @hol_light_kernel.Thm
+
+pub fn atn_add_small_lemma_pos() -> @hol_light_kernel.Thm
+
+pub fn atn_approx_conv(Int64) -> ((@num.Num) -> @num.Num raise) raise
+
+pub fn atn_approx_conv_v1(Int64) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn atn_cmul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn atn_expand_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn atn_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn bound_sumprod_rule((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> @hol_light_kernel.Thm raise
+
+pub fn bound_sumprod_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn euler() -> @hol_light_kernel.Thm
+
+pub fn gauss_machin() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn machin_1() -> @hol_light_kernel.Thm
+
+pub fn machin_2() -> @hol_light_kernel.Thm
+
+pub fn machin_3() -> @hol_light_kernel.Thm
+
+pub fn machin_4() -> @hol_light_kernel.Thm
+
+pub fn machin_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn machin_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn machinlike_1() -> @hol_light_kernel.Thm
+
+pub fn machinlike_2() -> @hol_light_kernel.Thm
+
+pub fn machinlike_3() -> @hol_light_kernel.Thm
+
+pub fn machinlike_4() -> @hol_light_kernel.Thm
+
+pub fn machinlike_5() -> @hol_light_kernel.Thm
+
+pub fn mclaurin_atn_approx() -> @hol_light_kernel.Thm
+
+pub fn mclaurin_atn_rule(Int64) -> ((Int64) -> @list.List[@num.Num] raise) raise
+
+pub fn mclaurin_atn_rule_v1(Int64) -> ((Int64) -> @hol_light_kernel.Thm raise) raise
+
+pub fn mclaurin_atn_simple() -> @hol_light_kernel.Thm
+
+pub fn pi_approx_binary_rule(Int64) -> @num.Num raise
+
+pub fn pi_approx_binary_rule_v1(Int64) -> @hol_light_kernel.Thm raise
+
+pub fn pi_approx_rule(Int64) -> @num.Num raise
+
+pub fn pi_approx_rule_v1(Int64) -> @hol_light_kernel.Thm raise
+
+pub fn poly(@list.List[@num.Num], @num.Num) -> @num.Num raise
+
+pub fn real_atn_powser() -> @hol_light_kernel.Thm
+
+pub fn real_atn_powser_diffl() -> @hol_light_kernel.Thm
+
+pub fn real_atn_powser_diffs_diffs_summable() -> @hol_light_kernel.Thm
+
+pub fn real_atn_powser_diffs_sum() -> @hol_light_kernel.Thm
+
+pub fn real_atn_powser_diffs_summable() -> @hol_light_kernel.Thm
+
+pub fn real_atn_powser_summable() -> @hol_light_kernel.Thm
+
+pub fn real_le_1_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_1_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_pow2_clauses() -> @hol_light_kernel.Thm
+
+pub fn real_pow2_thm() -> @hol_light_kernel.Thm
+
+pub fn strassnitzky_machin() -> @hol_light_kernel.Thm
+
+pub fn tan_add_atn_sidecond() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

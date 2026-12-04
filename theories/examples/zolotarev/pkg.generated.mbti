@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/zolotarev"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn jacobi_eq_zolotarev() -> @hol_light_kernel.Thm
+
+pub fn jacobi_eq_zolotarev_primepow() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn permutation_zolotarev() -> @hol_light_kernel.Thm
+
+pub fn permutation_zolotarevu() -> @hol_light_kernel.Thm
+
+pub fn permutes_zolotarev() -> @hol_light_kernel.Thm
+
+pub fn permutes_zolotarev_alt() -> @hol_light_kernel.Thm
+
+pub fn permutes_zolotarevu() -> @hol_light_kernel.Thm
+
+pub fn zolatarev_eq_zolatarevu() -> @hol_light_kernel.Thm
+
+pub fn zolatarev_mod() -> @hol_light_kernel.Thm
+
+pub fn zolatarevu_mod() -> @hol_light_kernel.Thm
+
+pub fn zolotarev() -> @hol_light_kernel.Thm
+
+pub fn zolotarev_1() -> @hol_light_kernel.Thm
+
+pub fn zolotarev_cong() -> @hol_light_kernel.Thm
+
+pub fn zolotarevu() -> @hol_light_kernel.Thm
+
+pub fn zolotarevu_primitive() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,151 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/unity/mk_unless"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn conj_imply_thm() -> @hol_light_kernel.Thm
+
+pub fn hejifeng_lemma() -> @hol_light_kernel.Thm
+
+pub fn hejifeng_lemma1() -> @hol_light_kernel.Thm
+
+pub fn hejifeng_lemma2() -> @hol_light_kernel.Thm
+
+pub fn hejifeng_lemma_f() -> @hol_light_kernel.Thm
+
+pub fn imp_imp_conjimp_lemma() -> @hol_light_kernel.Thm
+
+pub fn invariant() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn not_not_or_lemma() -> @hol_light_kernel.Thm
+
+pub fn p() -> @hol_light_kernel.Term
+
+pub fn p_v1() -> @hol_light_kernel.Term
+
+pub fn q() -> @hol_light_kernel.Term
+
+pub fn r() -> @hol_light_kernel.Term
+
+pub fn s() -> @hol_light_kernel.Term
+
+pub fn stable() -> @hol_light_kernel.Thm
+
+pub fn stable_stmt() -> @hol_light_kernel.Thm
+
+pub fn tl_fix() -> Int64
+
+pub fn unless() -> @hol_light_kernel.Thm
+
+pub fn unless_cor1() -> @hol_light_kernel.Thm
+
+pub fn unless_cor10() -> @hol_light_kernel.Thm
+
+pub fn unless_cor11() -> @hol_light_kernel.Thm
+
+pub fn unless_cor12() -> @hol_light_kernel.Thm
+
+pub fn unless_cor13() -> @hol_light_kernel.Thm
+
+pub fn unless_cor14() -> @hol_light_kernel.Thm
+
+pub fn unless_cor15() -> @hol_light_kernel.Thm
+
+pub fn unless_cor15_lem1() -> @hol_light_kernel.Thm
+
+pub fn unless_cor15_lem2() -> @hol_light_kernel.Thm
+
+pub fn unless_cor15_lem3() -> @hol_light_kernel.Thm
+
+pub fn unless_cor16() -> @hol_light_kernel.Thm
+
+pub fn unless_cor17() -> @hol_light_kernel.Thm
+
+pub fn unless_cor18() -> @hol_light_kernel.Thm
+
+pub fn unless_cor19() -> @hol_light_kernel.Thm
+
+pub fn unless_cor2() -> @hol_light_kernel.Thm
+
+pub fn unless_cor20() -> @hol_light_kernel.Thm
+
+pub fn unless_cor21() -> @hol_light_kernel.Thm
+
+pub fn unless_cor22() -> @hol_light_kernel.Thm
+
+pub fn unless_cor23() -> @hol_light_kernel.Thm
+
+pub fn unless_cor3() -> @hol_light_kernel.Thm
+
+pub fn unless_cor3a() -> @hol_light_kernel.Thm
+
+pub fn unless_cor3b() -> @hol_light_kernel.Thm
+
+pub fn unless_cor4() -> @hol_light_kernel.Thm
+
+pub fn unless_cor5() -> @hol_light_kernel.Thm
+
+pub fn unless_cor6() -> @hol_light_kernel.Thm
+
+pub fn unless_cor7() -> @hol_light_kernel.Thm
+
+pub fn unless_cor8() -> @hol_light_kernel.Thm
+
+pub fn unless_cor9() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_cor15() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_cor18() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm0() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm1() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm2() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm3() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm4() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm5() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm5_lemma1() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm5_lemma2() -> @hol_light_kernel.Thm
+
+pub fn unless_stmt_thm6() -> @hol_light_kernel.Thm
+
+pub fn unless_term() -> @hol_light_kernel.Term
+
+pub fn unless_thm1() -> @hol_light_kernel.Thm
+
+pub fn unless_thm2() -> @hol_light_kernel.Thm
+
+pub fn unless_thm3() -> @hol_light_kernel.Thm
+
+pub fn unless_thm4() -> @hol_light_kernel.Thm
+
+pub fn unless_thm5() -> @hol_light_kernel.Thm
+
+pub fn unless_thm6() -> @hol_light_kernel.Thm
+
+pub fn unless_thm7() -> @hol_light_kernel.Thm
+
+pub fn unless_thm8() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

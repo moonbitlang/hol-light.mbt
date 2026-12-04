@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/ceva"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn between_metrical() -> @hol_light_kernel.Thm
+
+pub fn between_sym() -> @hol_light_kernel.Thm
+
+pub fn between_thm() -> @hol_light_kernel.Thm
+
+pub fn ceva() -> @hol_light_kernel.Thm
+
+pub fn ceva_weak() -> @hol_light_kernel.Thm
+
+pub fn collinear() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn norm_cross() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
