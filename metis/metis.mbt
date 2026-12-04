@@ -130,25 +130,6 @@ fn[TA] null(x28 : @list.List[TA]) -> Bool {
 }
 
 ///|
-/// `tabulate`
-fn[TA] tabulate(
-  x29 : Int64,
-  x30 : (Int64) -> TA raise,
-) -> @list.List[TA] raise {
-  let (n, f) = (x29, x30)
-  fn go(x31 : Int64) -> @list.List[TA] raise {
-    let i = x31
-    if physical_equal(i, n) {
-      @list.List([])
-    } else {
-      let t32 = go((i + 1L))
-      t32.prepend(f(i))
-    }
-  }
-  go(0L)
-}
-
-///|
 /// `find`
 fn[TA] find(x33 : (TA) -> Bool raise, x34 : @list.List[TA]) -> TA? raise {
   let p = x33
@@ -311,15 +292,8 @@ fn[TA] critical(x61 : TA) -> TA {
 }
 
 ///|
-/// `isDigit`
-fn isdigit(x62 : Char) -> Bool {
-  let c = x62
-  Compare::compare('0', c) <= 0 && Compare::compare(c, '9') <= 0
-}
-
-///|
 /// `exception Bug`
-pub(all) suberror Bug {
+priv suberror Bug {
   Bug(String)
 }
 
@@ -418,24 +392,6 @@ fn mkprefix(x92 : String, x93 : String) -> String {
 }
 
 ///|
-/// `stripSuffix`
-fn stripsuffix(x94 : (Char) -> Bool raise, x95 : String) -> String raise {
-  let pred = x94
-  let s = x95
-  fn strip(x96 : Int64) -> String raise {
-    let pos = x96
-    if pos < 0L {
-      ""
-    } else if pred(@lib.ocaml_string_get(s, @lib.int64_to_int(pos))) {
-      strip((pos - 1L))
-    } else {
-      @lib.string_sub(s, 0, @lib.int64_to_int((pos + 1L)))
-    }
-  }
-  strip((Int::to_int64(@lib.string_length(s)) - 1L))
-}
-
-///|
 /// `interval`
 fn interval(x97 : Int64, x98 : Int64) -> @list.List[Int64] raise {
   let m = x97
@@ -509,19 +465,6 @@ fn newintthunk(x105 : Unit) -> Int64 {
 }
 
 ///|
-/// `newIntsThunk`
-fn newintsthunk(x106 : Int64, x107 : Unit) -> @list.List[Int64] raise {
-  let k = x106
-  let _ = x107
-  let n = generator().val
-  {
-    generator().val = (n + k)
-    ()
-  }
-  interval(n, k)
-}
-
-///|
 /// `newInt`
 fn newint(x108 : Unit) -> Int64 {
   let _ = x108
@@ -529,19 +472,8 @@ fn newint(x108 : Unit) -> Int64 {
 }
 
 ///|
-/// `newInts`
-fn newints(x109 : Int64) -> @list.List[Int64] raise {
-  let k = x109
-  if k <= 0L {
-    @list.List([])
-  } else {
-    newintsthunk(k, ())
-  }
-}
-
-///|
 /// `name`
-pub type Name = String
+type Name = String
 
 ///|
 /// compare
@@ -603,13 +535,6 @@ fn newname(x942 : Unit) -> String {
 }
 
 ///|
-/// `newNames`
-fn newnames(x943 : Int64) -> @list.List[String] raise {
-  let n = x943
-  @lib.map(numname, newints(n))
-}
-
-///|
 /// `variantPrime`
 fn variantprime(
   x944 : (String) -> Bool raise,
@@ -627,39 +552,6 @@ fn variantprime(
 }
 
 ///|
-/// `variantNum`
-fn variantnum(x947 : (String) -> Bool raise, x948 : String) -> String raise {
-  let avoid = x947
-  let n = x948
-  let isdigitorprime : (Char) -> Bool raise = fn(x949 : Char) -> Bool {
-    let c = x949
-    c == '\'' || isdigit(c)
-  }
-  if !avoid(n) {
-    n
-  } else {
-    let n_1 = stripsuffix(isdigitorprime, n)
-    fn variant(x950 : Int64) -> String raise {
-      let i = x950
-      let n_i = n_1 + Int64::to_string(i)
-      if avoid(n_i) {
-        variant((i + 1L))
-      } else {
-        n_i
-      }
-    }
-    variant(0L)
-  }
-}
-
-///|
-/// `toString`
-pub fn tostring_v3(x951 : String) -> String {
-  let s = x951
-  s
-}
-
-///|
 /// `fromString`
 fn fromstring(x952 : String) -> Name {
   let s = x952
@@ -668,14 +560,7 @@ fn fromstring(x952 : String) -> Name {
 
 ///|
 /// `nameArity`
-pub type NameArity = (Name, Int64)
-
-///|
-/// `name`
-pub fn name(x1178 : String, x1179 : Int64) -> Name {
-  let (n, _) = (x1178, x1179)
-  n
-}
+type NameArity = (Name, Int64)
 
 ///|
 /// `arity`
@@ -717,12 +602,6 @@ fn step_17() -> Unit {
 let unary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("unary")
 
 ///|
-/// `unary`
-pub fn unary(x : NameArity) -> Bool raise {
-  unary_c.get()(x)
-}
-
-///|
 /// binary
 fn step_18() -> Unit {
   binary_c.set((x1186 : (String, Int64)) => nary(2L, x1186))
@@ -732,12 +611,6 @@ fn step_18() -> Unit {
 let binary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("binary")
 
 ///|
-/// `binary`
-pub fn binary(x : NameArity) -> Bool raise {
-  binary_c.get()(x)
-}
-
-///|
 /// ternary
 fn step_19() -> Unit {
   ternary_c.set((x1187 : (String, Int64)) => nary(3L, x1187))
@@ -745,12 +618,6 @@ fn step_19() -> Unit {
 
 ///|
 let ternary_c : @lib.Cell[(NameArity) -> Bool raise] = @lib.Cell::new("ternary")
-
-///|
-/// `ternary`
-pub fn ternary(x : NameArity) -> Bool raise {
-  ternary_c.get()(x)
-}
 
 ///|
 /// `compare`
@@ -770,7 +637,7 @@ fn compare_v15(
 
 ///|
 /// `equal`
-pub fn[
+fn[
   TA : Compare,
   TB : Compare,
 ] equal_v10(
@@ -820,33 +687,27 @@ let allnullary_c : @lib.Cell[(@sorted_set.SortedSet[NameArity]) -> Bool raise] =
 )
 
 ///|
-/// `allNullary`
-pub fn allnullary(x : @sorted_set.SortedSet[NameArity]) -> Bool raise {
-  allnullary_c.get()(x)
-}
-
-///|
 /// `var`
-pub type Var = Name
+type Var = Name
 
 ///|
 /// `functionName`
-pub type FunctionName = Name
+type FunctionName = Name
 
 ///|
 /// `function_t`
-pub type FunctionT = (FunctionName, Int64)
+type FunctionT = (FunctionName, Int64)
 
 ///|
 /// `term`
 #derive(Eq, Hash, Debug)
-pub(all) enum Term {
+priv enum Term {
   Var(Name)
   Fn((Name, @list.List[Term]))
 }
 
 ///|
-pub impl Compare for Term with fn compare(self, other) {
+impl Compare for Term with fn compare(self, other) {
   if physical_equal(self, other) {
     return 0
   }
@@ -887,12 +748,6 @@ fn step_29() -> Unit {
 let isvar_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isVar")
 
 ///|
-/// `isVar`
-pub fn isvar(x : Term) -> Bool raise {
-  isvar_c.get()(x)
-}
-
-///|
 /// `equalVar`
 fn equalvar(x1426 : String, x1427 : Term) -> Bool {
   let v = x1426
@@ -919,41 +774,6 @@ fn step_30() -> Unit {
 
 ///|
 let isfn_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isFn")
-
-///|
-/// `isFn`
-pub fn isfn(x : Term) -> Bool raise {
-  isfn_c.get()(x)
-}
-
-///|
-/// `fnName`
-fn fnname(x1430 : Term) -> Name raise {
-  let tm = x1430
-  destfn(tm).0
-}
-
-///|
-/// `fnArguments`
-fn fnarguments(x1431 : Term) -> @list.List[Term] raise {
-  let tm = x1431
-  destfn(tm).1
-}
-
-///|
-/// `fnArity`
-fn fnarity(x1432 : Term) -> Int64 raise {
-  let tm = x1432
-  Int::to_int64(@lib.length(fnarguments(tm)))
-}
-
-///|
-/// `fnFunction`
-pub fn fnfunction(x1433 : Term) -> (Name, Int64) raise {
-  let tm = x1433
-  let t1434 = fnarity(tm)
-  (fnname(tm), t1434)
-}
 
 ///|
 /// `functions`
@@ -993,13 +813,6 @@ fn functionnames(x1438 : Term) -> @sorted_set.SortedSet[Name] raise {
 }
 
 ///|
-/// `mkConst`
-pub fn mkconst(x1441 : String) -> Term {
-  let c = x1441
-  Term::Fn((c, @list.List([])))
-}
-
-///|
 /// `destConst`
 fn destconst(x1442 : Term) -> Name raise {
   match x1442 {
@@ -1016,42 +829,6 @@ fn step_31() -> Unit {
 
 ///|
 let isconst_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isConst")
-
-///|
-/// `isConst`
-pub fn isconst(x : Term) -> Bool raise {
-  isconst_c.get()(x)
-}
-
-///|
-/// `mkBinop`
-pub fn mkbinop(x1444 : String, x1445 : (Term, Term)) -> Term {
-  let f = x1444
-  let (a, b) = x1445
-  Term::Fn((f, @list.List([a, b])))
-}
-
-///|
-/// `destBinop`
-fn destbinop(x1446 : String, x1447 : Term) -> (Term, Term) raise {
-  let f = x1446
-  match x1447 {
-    Term::Fn((x, More(a, tail=More(b, tail=Empty)))) =>
-      if equal_v6(x, f) {
-        (a, b)
-      } else {
-        raise Failure("Term.destBinop: wrong binop")
-      }
-    _ => raise Failure("Term.destBinop: not a binop")
-  }
-}
-
-///|
-/// `isBinop`
-pub fn isbinop(x1448 : String) -> ((Term) -> Bool raise) {
-  let f = x1448
-  (x1451 : Term) => @lib.can((x1450 : Term) => destbinop(f, x1450), x1451)
-}
 
 ///|
 /// vAR_SYMBOLS
@@ -1154,7 +931,7 @@ fn equal_v14(x1459 : Term, x1460 : Term) -> Bool raise {
 
 ///|
 /// `path`
-pub type Path = @list.List[Int64]
+type Path = @list.List[Int64]
 
 ///|
 /// `subterm'`
@@ -1348,19 +1125,6 @@ fn newvar(x1484 : Unit) -> Term {
 }
 
 ///|
-/// `newVars`
-pub fn newvars(x1485 : Int64) -> @list.List[Term] raise {
-  let n = x1485
-  @lib.map(
-    fn(x1486 : String) -> Term {
-      let x = x1486
-      Term::Var(x)
-    },
-    newnames(n),
-  )
-}
-
-///|
 /// `avoid`
 fn avoid(x1487 : @sorted_set.SortedSet[String], x1488 : String) -> Bool {
   let av = x1487
@@ -1373,13 +1137,6 @@ fn avoid(x1487 : @sorted_set.SortedSet[String], x1488 : String) -> Bool {
 fn variantprime_v1(x1489 : @sorted_set.SortedSet[String]) -> ((Name) -> Name raise) {
   let av = x1489
   variantprime((x1491 : String) => avoid(av, x1491))
-}
-
-///|
-/// `variantNum`
-pub fn variantnum_v1(x1492 : @sorted_set.SortedSet[String]) -> ((Name) -> Name raise) {
-  let av = x1492
-  (x1495 : String) => variantnum((x1494 : String) => avoid(av, x1494), x1495)
 }
 
 ///|
@@ -1450,12 +1207,6 @@ fn step_37() -> Unit {
 let isfnhastype_c : @lib.Cell[((FunctionName, @list.List[Term])) -> Bool raise] = @lib.Cell::new(
   "isFnHasType",
 )
-
-///|
-/// `isFnHasType`
-pub fn isfnhastype(x : (FunctionName, @list.List[Term])) -> Bool raise {
-  isfnhastype_c.get()(x)
-}
 
 ///|
 /// `isTypedVar`
@@ -1589,20 +1340,6 @@ fn appname() -> Name {
 }
 
 ///|
-/// `mkFnApp`
-fn[TA] mkfnapp(x1512 : TA, x1513 : TA) -> (Name, @list.List[TA]) {
-  let (ftm, atm) = (x1512, x1513)
-  (appname(), @list.List([ftm, atm]))
-}
-
-///|
-/// `mkApp`
-fn mkapp(x1514 : (Term, Term)) -> Term {
-  let f_a = x1514
-  Term::Fn(mkfnapp(f_a.0, f_a.1))
-}
-
-///|
 /// `destFnApp`
 fn destfnapp(
   x1515 : String,
@@ -1638,12 +1375,6 @@ let isfnapp_c : @lib.Cell[((Name, @list.List[Term])) -> Bool raise] = @lib.Cell:
 )
 
 ///|
-/// `isFnApp`
-pub fn isfnapp(x : (Name, @list.List[Term])) -> Bool raise {
-  isfnapp_c.get()(x)
-}
-
-///|
 /// `destApp`
 fn destapp(x1519 : Term) -> (Term, Term) raise {
   let tm = x1519
@@ -1661,27 +1392,6 @@ fn step_40() -> Unit {
 
 ///|
 let isapp_c : @lib.Cell[(Term) -> Bool raise] = @lib.Cell::new("isApp")
-
-///|
-/// `isApp`
-pub fn isapp(x : Term) -> Bool raise {
-  isapp_c.get()(x)
-}
-
-///|
-/// `listMkApp`
-pub fn listmkapp(x1521 : Term, x1522 : @list.List[Term]) -> Term {
-  let (f, l) = (x1521, x1522)
-  @lib.fold_left(
-    fn(x1523 : Term, x1524 : Term) -> Term {
-      let acc = x1523
-      let x = x1524
-      mkapp((x, acc))
-    },
-    f,
-    l,
-  )
-}
 
 ///|
 /// `stripApp`
@@ -1714,8 +1424,7 @@ fn tostring_v4(x1528 : Term) -> Name raise {
 
 ///|
 /// `subst`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Subst {
+priv enum Subst {
   Subst(@sorted_map.SortedMap[Name, Term])
 }
 
@@ -1739,14 +1448,6 @@ fn empty_v13() -> Subst {
 fn null_v11(x1658 : Subst) -> Bool {
   match x1658 {
     Subst::Subst(m) => m.is_empty()
-  }
-}
-
-///|
-/// `size`
-pub fn size_v10(x1659 : Subst) -> Int64 {
-  match x1659 {
-    Subst::Subst(m) => Int::to_int64(m.length())
   }
 }
 
@@ -1811,20 +1512,6 @@ fn[TA] foldl_v10(
 }
 
 ///|
-/// `foldr`
-pub fn[TA] foldr_v10(
-  x1670 : ((String, Term, TA)) -> TA raise,
-  x1671 : TA,
-  x1672 : Subst,
-) -> TA raise {
-  let f = x1670
-  let b = x1671
-  match x1672 {
-    Subst::Subst(m) => smap_foldr(f)(b)(m)
-  }
-}
-
-///|
 /// `normalize`
 fn normalize(x1673 : Subst) -> Subst raise {
   match x1673 {
@@ -1875,39 +1562,6 @@ fn subst(x1676 : Subst) -> ((Term) -> Term raise) {
       tmsub(tm_2)
     }
   }
-}
-
-///|
-/// `restrict`
-pub fn restrict(x1680 : Subst) -> ((@sorted_set.SortedSet[Name]) -> Subst raise) {
-  match x1680 {
-    Subst::Subst(m) as sub =>
-      fn(x1681 : @sorted_set.SortedSet[String]) -> Subst raise {
-        let varset = x1681
-        let m_p = smap_filter(fn(x1684 : (String, Term)) -> Bool {
-          ((x1682, x1683) => isrestrictedvar_l(varset, x1682, x1683))(
-            x1684.0,
-            x1684.1,
-          )
-        })(m)
-        let t1685 = Int::to_int64(m_p.length())
-        if Int::to_int64(m.length()) == t1685 {
-          sub
-        } else {
-          Subst::Subst(m_p)
-        }
-      }
-  }
-}
-
-///|
-fn[TA] isrestrictedvar_l(
-  varset : @sorted_set.SortedSet[String],
-  x1682 : String,
-  x1683 : TA,
-) -> Bool {
-  let (v, _) = (x1682, x1683)
-  sset_member(v)(varset)
 }
 
 ///|
@@ -2040,12 +1694,6 @@ let isrenaming_c : @lib.Cell[(Subst) -> Bool raise] = @lib.Cell::new(
 )
 
 ///|
-/// `isRenaming`
-pub fn isrenaming(x : Subst) -> Bool raise {
-  isrenaming_c.get()(x)
-}
-
-///|
 /// `freshVars`
 fn freshvars(x1704 : @sorted_set.SortedSet[String]) -> Subst raise {
   let s = x1704
@@ -2079,12 +1727,6 @@ let redexes_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[Name] raise] = @lib.C
 )
 
 ///|
-/// `redexes`
-pub fn redexes(x : Subst) -> @sorted_set.SortedSet[Name] raise {
-  redexes_c.get()(x)
-}
-
-///|
 fn[TA] add_l(
   x1707 : String,
   x1708 : TA,
@@ -2112,12 +1754,6 @@ fn step_45() -> Unit {
 let residuefreevars_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[Name] raise] = @lib.Cell::new(
   "residueFreeVars",
 )
-
-///|
-/// `residueFreeVars`
-pub fn residuefreevars(x : Subst) -> @sorted_set.SortedSet[Name] raise {
-  residuefreevars_c.get()(x)
-}
 
 ///|
 fn[TA] add_l_1(
@@ -2149,12 +1785,6 @@ let freevars_v1_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[Name] raise] = @l
 )
 
 ///|
-/// `freeVars`
-pub fn freevars_v1(x : Subst) -> @sorted_set.SortedSet[Name] raise {
-  freevars_v1_c.get()(x)
-}
-
-///|
 /// functions
 fn step_47() -> Unit {
   functions_v1_c.set((x1726 : Subst) => {
@@ -2174,12 +1804,6 @@ fn step_47() -> Unit {
 let functions_v1_c : @lib.Cell[(Subst) -> @sorted_set.SortedSet[(Name, Int64)] raise] = @lib.Cell::new(
   "functions",
 )
-
-///|
-/// `functions`
-pub fn functions_v1(x : Subst) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-  functions_v1_c.get()(x)
-}
 
 ///|
 fn[TA] add_l_2(
@@ -2312,11 +1936,11 @@ fn solve_p_l(
 
 ///|
 /// `relationName`
-pub type RelationName = Name
+type RelationName = Name
 
 ///|
 /// `atom`
-pub type Atom = (RelationName, @list.List[Term])
+type Atom = (RelationName, @list.List[Term])
 
 ///|
 /// `name`
@@ -2401,12 +2025,6 @@ fn step_49() -> Unit {
 let functionnames_v1_c : @lib.Cell[(Atom) -> @sorted_set.SortedSet[Name] raise] = @lib.Cell::new(
   "functionNames",
 )
-
-///|
-/// `functionNames`
-fn functionnames_v1(x : Atom) -> @sorted_set.SortedSet[Name] raise {
-  functionnames_v1_c.get()(x)
-}
 
 ///|
 /// `mkBinop`
@@ -2519,30 +2137,6 @@ fn[TB] subterm_p_l(
 }
 
 ///|
-/// `subterms`
-fn subterms_v1(
-  x1773 : String,
-  x1774 : @list.List[Term],
-) -> @list.List[(@list.List[Int64], Term)] raise {
-  let (_, tms) = (x1773, x1774)
-  let f : (((Int64, Term), @list.List[(@list.List[Int64], Term)])) -> @list.List[
-    (@list.List[Int64], Term),
-  ] raise = fn(
-    x1775 : ((Int64, Term), @list.List[(@list.List[Int64], Term)]),
-  ) -> @list.List[(@list.List[Int64], Term)] raise {
-    let ((n, tm), l) = x1775
-    @lib.map(
-      fn(x1776 : (@list.List[Int64], Term)) -> (@list.List[Int64], Term) {
-        let (p, s) = x1776
-        (p.prepend(n), s)
-      },
-      subterms(tm),
-    ).concat(l)
-  }
-  foldl(f, @list.List([]), enumerate(tms))
-}
-
-///|
 /// `replace`
 fn[TA] replace_v1(
   x1777 : (TA, @list.List[Term]),
@@ -2585,17 +2179,6 @@ fn[TA] find_v11(
     let (_, tms) = x1782
     first(f, enumerate(tms))
   }
-}
-
-///|
-/// `freeIn`
-fn freein_v1(
-  x1783 : String,
-  x1784 : (String, @list.List[Term]),
-) -> Bool raise {
-  let v = x1783
-  let atm = x1784
-  @lib.exists((x1785 : Term) => freein(v, x1785), arguments(atm.0, atm.1))
 }
 
 ///|
@@ -2801,20 +2384,6 @@ fn sym(x1806 : (String, @list.List[Term])) -> Atom raise {
 }
 
 ///|
-/// `lhs`
-fn[TA] lhs(x1807 : (String, @list.List[TA])) -> TA raise {
-  let atm = x1807
-  desteq(atm).0
-}
-
-///|
-/// `rhs`
-fn[TA] rhs(x1808 : (String, @list.List[TA])) -> TA raise {
-  let atm = x1808
-  desteq(atm).1
-}
-
-///|
 /// `typedSymbols`
 fn typedsymbols_v1(x1809 : String, x1810 : @list.List[Term]) -> Int64 raise {
   let (_, tms) = (x1809, x1810)
@@ -2870,9 +2439,7 @@ fn[TB] addtm_l(
 ///|
 /// `formula`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Formula {
-  True
-  False
+priv enum Formula {
   Atom(Atom)
   Not(Formula)
   And(Formula, Formula)
@@ -2884,22 +2451,9 @@ pub(all) enum Formula {
 }
 
 ///|
-/// `mkBoolean`
-pub fn mkboolean(x2045 : Bool) -> Formula {
-  match x2045 {
-    true => Formula::True
-    false => Formula::False
-  }
-}
-
-///|
 /// `destBoolean`
-fn destboolean(x2046 : Formula) -> Bool raise {
-  match x2046 {
-    Formula::True => true
-    Formula::False => false
-    _ => raise Failure("destBoolean")
-  }
+fn destboolean(_x2046 : Formula) -> Bool raise {
+  raise Failure("destBoolean")
 }
 
 ///|
@@ -2912,156 +2466,6 @@ fn step_63() -> Unit {
 let isboolean_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new(
   "isBoolean",
 )
-
-///|
-/// `isBoolean`
-pub fn isboolean(x : Formula) -> Bool raise {
-  isboolean_c.get()(x)
-}
-
-///|
-/// `isTrue`
-pub fn istrue(x2048 : Formula) -> Bool {
-  let fm = x2048
-  match fm {
-    Formula::True => true
-    _ => false
-  }
-}
-
-///|
-/// `isFalse`
-pub fn isfalse(x2049 : Formula) -> Bool {
-  let fm = x2049
-  match fm {
-    Formula::False => true
-    _ => false
-  }
-}
-
-///|
-/// `functions`
-pub fn functions_v3(x2050 : Formula) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-  let fm = x2050
-  fn funcs(
-    x2051 : @sorted_set.SortedSet[(String, Int64)],
-    x2052 : @list.List[Formula],
-  ) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-    let fs = x2051
-    match x2052 {
-      Empty => fs
-      More(Formula::True, tail=fms) => funcs(fs, fms)
-      More(Formula::False, tail=fms_1) => funcs(fs, fms_1)
-      More(Formula::Atom(atm), tail=fms_2) =>
-        funcs(sset_union(functions_v2(atm))(fs), fms_2)
-      More(Formula::Not(p), tail=fms_3) => funcs(fs, fms_3.prepend(p))
-      More(Formula::And(p_1, q), tail=fms_4) =>
-        funcs(fs, fms_4.prepend(q).prepend(p_1))
-      More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        funcs(fs, fms_5.prepend(q_1).prepend(p_2))
-      More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        funcs(fs, fms_6.prepend(q_2).prepend(p_3))
-      More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        funcs(fs, fms_7.prepend(q_3).prepend(p_4))
-      More(Formula::Forall(_, p_5), tail=fms_8) => funcs(fs, fms_8.prepend(p_5))
-      More(Formula::Exists(_, p_6), tail=fms_9) => funcs(fs, fms_9.prepend(p_6))
-    }
-  }
-  funcs(@sorted_set.SortedSet::empty(), @list.List([fm]))
-}
-
-///|
-/// `functionNames`
-pub fn functionnames_v2(x2053 : Formula) -> @sorted_set.SortedSet[Name] raise {
-  let fm = x2053
-  fn funcs(
-    x2054 : @sorted_set.SortedSet[String],
-    x2055 : @list.List[Formula],
-  ) -> @sorted_set.SortedSet[Name] raise {
-    let fs = x2054
-    match x2055 {
-      Empty => fs
-      More(Formula::True, tail=fms) => funcs(fs, fms)
-      More(Formula::False, tail=fms_1) => funcs(fs, fms_1)
-      More(Formula::Atom(atm), tail=fms_2) =>
-        funcs(sset_union(functionnames_v1(atm))(fs), fms_2)
-      More(Formula::Not(p), tail=fms_3) => funcs(fs, fms_3.prepend(p))
-      More(Formula::And(p_1, q), tail=fms_4) =>
-        funcs(fs, fms_4.prepend(q).prepend(p_1))
-      More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        funcs(fs, fms_5.prepend(q_1).prepend(p_2))
-      More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        funcs(fs, fms_6.prepend(q_2).prepend(p_3))
-      More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        funcs(fs, fms_7.prepend(q_3).prepend(p_4))
-      More(Formula::Forall(_, p_5), tail=fms_8) => funcs(fs, fms_8.prepend(p_5))
-      More(Formula::Exists(_, p_6), tail=fms_9) => funcs(fs, fms_9.prepend(p_6))
-    }
-  }
-  funcs(@sorted_set.SortedSet::empty(), @list.List([fm]))
-}
-
-///|
-/// `relations`
-pub fn relations(x2056 : Formula) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-  let fm = x2056
-  fn rels(
-    x2057 : @sorted_set.SortedSet[(String, Int64)],
-    x2058 : @list.List[Formula],
-  ) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-    let fs = x2057
-    match x2058 {
-      Empty => fs
-      More(Formula::True, tail=fms) => rels(fs, fms)
-      More(Formula::False, tail=fms_1) => rels(fs, fms_1)
-      More(Formula::Atom(atm), tail=fms_2) =>
-        rels(fs.insert(relation(atm)), fms_2)
-      More(Formula::Not(p), tail=fms_3) => rels(fs, fms_3.prepend(p))
-      More(Formula::And(p_1, q), tail=fms_4) =>
-        rels(fs, fms_4.prepend(q).prepend(p_1))
-      More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        rels(fs, fms_5.prepend(q_1).prepend(p_2))
-      More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        rels(fs, fms_6.prepend(q_2).prepend(p_3))
-      More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        rels(fs, fms_7.prepend(q_3).prepend(p_4))
-      More(Formula::Forall(_, p_5), tail=fms_8) => rels(fs, fms_8.prepend(p_5))
-      More(Formula::Exists(_, p_6), tail=fms_9) => rels(fs, fms_9.prepend(p_6))
-    }
-  }
-  rels(@sorted_set.SortedSet::empty(), @list.List([fm]))
-}
-
-///|
-/// `relationNames`
-pub fn relationnames(x2059 : Formula) -> @sorted_set.SortedSet[Name] raise {
-  let fm = x2059
-  fn rels(
-    x2060 : @sorted_set.SortedSet[String],
-    x2061 : @list.List[Formula],
-  ) -> @sorted_set.SortedSet[Name] raise {
-    let fs = x2060
-    match x2061 {
-      Empty => fs
-      More(Formula::True, tail=fms) => rels(fs, fms)
-      More(Formula::False, tail=fms_1) => rels(fs, fms_1)
-      More(Formula::Atom(atm), tail=fms_2) =>
-        rels(fs.insert(name_v1(atm.0, atm.1)), fms_2)
-      More(Formula::Not(p), tail=fms_3) => rels(fs, fms_3.prepend(p))
-      More(Formula::And(p_1, q), tail=fms_4) =>
-        rels(fs, fms_4.prepend(q).prepend(p_1))
-      More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        rels(fs, fms_5.prepend(q_1).prepend(p_2))
-      More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        rels(fs, fms_6.prepend(q_2).prepend(p_3))
-      More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        rels(fs, fms_7.prepend(q_3).prepend(p_4))
-      More(Formula::Forall(_, p_5), tail=fms_8) => rels(fs, fms_8.prepend(p_5))
-      More(Formula::Exists(_, p_6), tail=fms_9) => rels(fs, fms_9.prepend(p_6))
-    }
-  }
-  rels(@sorted_set.SortedSet::empty(), @list.List([fm]))
-}
 
 ///|
 /// `destAtom`
@@ -3082,12 +2486,6 @@ fn step_64() -> Unit {
 let isatom_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isAtom")
 
 ///|
-/// `isAtom`
-pub fn isatom(x : Formula) -> Bool raise {
-  isatom_c.get()(x)
-}
-
-///|
 /// `destNeg`
 fn destneg(x2064 : Formula) -> Formula raise {
   match x2064 {
@@ -3104,12 +2502,6 @@ fn step_65() -> Unit {
 
 ///|
 let isneg_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isNeg")
-
-///|
-/// `isNeg`
-pub fn isneg(x : Formula) -> Bool raise {
-  isneg_c.get()(x)
-}
 
 ///|
 /// stripNeg
@@ -3130,30 +2522,6 @@ let stripneg_c : @lib.Cell[(Formula) -> (Int64, Formula) raise] = @lib.Cell::new
 )
 
 ///|
-/// `stripNeg`
-pub fn stripneg(x : Formula) -> (Int64, Formula) raise {
-  stripneg_c.get()(x)
-}
-
-///|
-/// `listMkConj`
-fn listmkconj(x2069 : @list.List[Formula]) -> Formula raise {
-  let fms = x2069
-  match @lib.rev(fms) {
-    Empty => Formula::True
-    More(fm, tail=fms_1) =>
-      foldl(
-        fn(x2070 : (Formula, Formula)) -> Formula {
-          let (x, y) = x2070
-          Formula::And(x, y)
-        },
-        fm,
-        fms_1,
-      )
-  }
-}
-
-///|
 /// stripConj
 fn step_67() -> Unit {
   fn strip(
@@ -3168,7 +2536,6 @@ fn step_67() -> Unit {
   }
   stripconj_c.set(fn(x2073 : Formula) -> @list.List[Formula] raise {
     match x2073 {
-      Formula::True => @list.List([])
       fm_1 => strip(@list.List([]), fm_1)
     }
   })
@@ -3178,12 +2545,6 @@ fn step_67() -> Unit {
 let stripconj_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Cell::new(
   "stripConj",
 )
-
-///|
-/// `stripConj`
-pub fn stripconj(x : Formula) -> @list.List[Formula] raise {
-  stripconj_c.get()(x)
-}
 
 ///|
 /// flattenConj
@@ -3196,7 +2557,6 @@ fn step_68() -> Unit {
     match x2075 {
       Empty => acc
       More(Formula::And(p, q), tail=fms) => flat(acc, fms.prepend(p).prepend(q))
-      More(Formula::True, tail=fms_1) => flat(acc, fms_1)
       More(fm, tail=fms_2) => flat(acc.prepend(fm), fms_2)
     }
   }
@@ -3210,30 +2570,6 @@ fn step_68() -> Unit {
 let flattenconj_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Cell::new(
   "flattenConj",
 )
-
-///|
-/// `flattenConj`
-pub fn flattenconj(x : Formula) -> @list.List[Formula] raise {
-  flattenconj_c.get()(x)
-}
-
-///|
-/// `listMkDisj`
-fn listmkdisj(x2077 : @list.List[Formula]) -> Formula raise {
-  let fms = x2077
-  match @lib.rev(fms) {
-    Empty => Formula::False
-    More(fm, tail=fms_1) =>
-      foldl(
-        fn(x2078 : (Formula, Formula)) -> Formula {
-          let (x, y) = x2078
-          Formula::Or(x, y)
-        },
-        fm,
-        fms_1,
-      )
-  }
-}
 
 ///|
 /// stripDisj
@@ -3250,7 +2586,6 @@ fn step_69() -> Unit {
   }
   stripdisj_c.set(fn(x2081 : Formula) -> @list.List[Formula] raise {
     match x2081 {
-      Formula::False => @list.List([])
       fm_1 => strip(@list.List([]), fm_1)
     }
   })
@@ -3260,12 +2595,6 @@ fn step_69() -> Unit {
 let stripdisj_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Cell::new(
   "stripDisj",
 )
-
-///|
-/// `stripDisj`
-pub fn stripdisj(x : Formula) -> @list.List[Formula] raise {
-  stripdisj_c.get()(x)
-}
 
 ///|
 /// flattenDisj
@@ -3278,7 +2607,6 @@ fn step_70() -> Unit {
     match x2083 {
       Empty => acc
       More(Formula::Or(p, q), tail=fms) => flat(acc, fms.prepend(p).prepend(q))
-      More(Formula::False, tail=fms_1) => flat(acc, fms_1)
       More(fm, tail=fms_2) => flat(acc.prepend(fm), fms_2)
     }
   }
@@ -3292,30 +2620,6 @@ fn step_70() -> Unit {
 let flattendisj_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Cell::new(
   "flattenDisj",
 )
-
-///|
-/// `flattenDisj`
-pub fn flattendisj(x : Formula) -> @list.List[Formula] raise {
-  flattendisj_c.get()(x)
-}
-
-///|
-/// `listMkEquiv`
-pub fn listmkequiv(x2085 : @list.List[Formula]) -> Formula raise {
-  let fms = x2085
-  match @lib.rev(fms) {
-    Empty => Formula::True
-    More(fm, tail=fms_1) =>
-      foldl(
-        fn(x2086 : (Formula, Formula)) -> Formula {
-          let (x, y) = x2086
-          Formula::Iff(x, y)
-        },
-        fm,
-        fms_1,
-      )
-  }
-}
 
 ///|
 /// stripEquiv
@@ -3332,7 +2636,6 @@ fn step_71() -> Unit {
   }
   stripequiv_c.set(fn(x2089 : Formula) -> @list.List[Formula] raise {
     match x2089 {
-      Formula::True => @list.List([])
       fm_1 => strip(@list.List([]), fm_1)
     }
   })
@@ -3342,12 +2645,6 @@ fn step_71() -> Unit {
 let stripequiv_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Cell::new(
   "stripEquiv",
 )
-
-///|
-/// `stripEquiv`
-pub fn stripequiv(x : Formula) -> @list.List[Formula] raise {
-  stripequiv_c.get()(x)
-}
 
 ///|
 /// flattenEquiv
@@ -3360,7 +2657,6 @@ fn step_72() -> Unit {
     match x2091 {
       Empty => acc
       More(Formula::Iff(p, q), tail=fms) => flat(acc, fms.prepend(p).prepend(q))
-      More(Formula::True, tail=fms_1) => flat(acc, fms_1)
       More(fm, tail=fms_2) => flat(acc.prepend(fm), fms_2)
     }
   }
@@ -3374,12 +2670,6 @@ fn step_72() -> Unit {
 let flattenequiv_c : @lib.Cell[(Formula) -> @list.List[Formula] raise] = @lib.Cell::new(
   "flattenEquiv",
 )
-
-///|
-/// `flattenEquiv`
-pub fn flattenequiv(x : Formula) -> @list.List[Formula] raise {
-  flattenequiv_c.get()(x)
-}
 
 ///|
 /// `destForall`
@@ -3398,35 +2688,6 @@ fn step_73() -> Unit {
 
 ///|
 let isforall_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isForall")
-
-///|
-/// `isForall`
-pub fn isforall(x : Formula) -> Bool raise {
-  isforall_c.get()(x)
-}
-
-///|
-/// `listMkForall`
-fn listmkforall(x2095 : (@list.List[String], Formula)) -> Formula raise {
-  match x2095 {
-    (Empty, body) => body
-    (More(v, tail=vs), body_1) => Formula::Forall(v, listmkforall((vs, body_1)))
-  }
-}
-
-///|
-/// `setMkForall`
-pub fn setmkforall(x2096 : @sorted_set.SortedSet[String], x2097 : Formula) -> Formula raise {
-  let (vs, body) = (x2096, x2097)
-  sset_foldr(
-    fn(x2098 : (String, Formula)) -> Formula {
-      let (x, y) = x2098
-      Formula::Forall(x, y)
-    },
-    body,
-    vs,
-  )
-}
 
 ///|
 /// stripForall
@@ -3450,12 +2711,6 @@ let stripforall_c : @lib.Cell[(Formula) -> (@list.List[Var], Formula) raise] = @
 )
 
 ///|
-/// `stripForall`
-fn stripforall(x : Formula) -> (@list.List[Var], Formula) raise {
-  stripforall_c.get()(x)
-}
-
-///|
 /// `destExists`
 fn destexists(x2102 : Formula) -> (Var, Formula) raise {
   match x2102 {
@@ -3472,35 +2727,6 @@ fn step_75() -> Unit {
 
 ///|
 let isexists_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isExists")
-
-///|
-/// `isExists`
-pub fn isexists(x : Formula) -> Bool raise {
-  isexists_c.get()(x)
-}
-
-///|
-/// `listMkExists`
-pub fn listmkexists(x2104 : (@list.List[String], Formula)) -> Formula raise {
-  match x2104 {
-    (Empty, body) => body
-    (More(v, tail=vs), body_1) => Formula::Exists(v, listmkexists((vs, body_1)))
-  }
-}
-
-///|
-/// `setMkExists`
-pub fn setmkexists(x2105 : @sorted_set.SortedSet[String], x2106 : Formula) -> Formula raise {
-  let (vs, body) = (x2105, x2106)
-  sset_foldr(
-    fn(x2107 : (String, Formula)) -> Formula {
-      let (x, y) = x2107
-      Formula::Exists(x, y)
-    },
-    body,
-    vs,
-  )
-}
 
 ///|
 /// stripExists
@@ -3524,162 +2750,6 @@ let stripexists_c : @lib.Cell[(Formula) -> (@list.List[Var], Formula) raise] = @
 )
 
 ///|
-/// `stripExists`
-pub fn stripexists(x : Formula) -> (@list.List[Var], Formula) raise {
-  stripexists_c.get()(x)
-}
-
-///|
-/// `symbols`
-pub fn symbols_v2(x2111 : Formula) -> Int64 raise {
-  let fm = x2111
-  fn sz(x2112 : Int64, x2113 : @list.List[Formula]) -> Int64 raise {
-    let n = x2112
-    match x2113 {
-      Empty => n
-      More(Formula::True, tail=fms) => sz((n + 1L), fms)
-      More(Formula::False, tail=fms_1) => sz((n + 1L), fms_1)
-      More(Formula::Atom(atm), tail=fms_2) =>
-        sz((n + symbols_v1(atm)), fms_2)
-      More(Formula::Not(p), tail=fms_3) =>
-        sz((n + 1L), fms_3.prepend(p))
-      More(Formula::And(p_1, q), tail=fms_4) =>
-        sz((n + 1L), fms_4.prepend(q).prepend(p_1))
-      More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        sz((n + 1L), fms_5.prepend(q_1).prepend(p_2))
-      More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        sz((n + 1L), fms_6.prepend(q_2).prepend(p_3))
-      More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        sz((n + 1L), fms_7.prepend(q_3).prepend(p_4))
-      More(Formula::Forall(_, p_5), tail=fms_8) =>
-        sz((n + 1L), fms_8.prepend(p_5))
-      More(Formula::Exists(_, p_6), tail=fms_9) =>
-        sz((n + 1L), fms_9.prepend(p_6))
-    }
-  }
-  sz(0L, @list.List([fm]))
-}
-
-///|
-/// `compare`
-fn compare_v29(x2114 : Formula, x2115 : Formula) -> Int64 raise {
-  let fm1 = x2114
-  let fm2 = x2115
-  fn cmp(x2116 : @list.List[(Formula, Formula)]) -> Int64 raise {
-    match x2116 {
-      Empty => 0L
-      More((f1, f2) as f1_f2, tail=fs) =>
-        if physical_equal(f1, f2) {
-          cmp(fs)
-        } else {
-          match f1_f2 {
-            (Formula::True, Formula::True) => cmp(fs)
-            (Formula::True, _) => -1L
-            (_, Formula::True) => 1L
-            (Formula::False, Formula::False) => cmp(fs)
-            (Formula::False, _) => -1L
-            (_, Formula::False) => 1L
-            (Formula::Atom(atm1), Formula::Atom(atm2)) => {
-              let c = compare_v24(atm1, atm2)
-              if c != 0L {
-                c
-              } else {
-                cmp(fs)
-              }
-            }
-            (Formula::Atom(_), _) => -1L
-            (_, Formula::Atom(_)) => 1L
-            (Formula::Not(p1), Formula::Not(p2)) => cmp(fs.prepend((p1, p2)))
-            (Formula::Not(_), _) => -1L
-            (_, Formula::Not(_)) => 1L
-            (Formula::And(p1_1, q1), Formula::And(p2_1, q2)) =>
-              cmp(fs.prepend((q1, q2)).prepend((p1_1, p2_1)))
-            (Formula::And(_, _), _) => -1L
-            (_, Formula::And(_, _)) => 1L
-            (Formula::Or(p1_2, q1_1), Formula::Or(p2_2, q2_1)) =>
-              cmp(fs.prepend((q1_1, q2_1)).prepend((p1_2, p2_2)))
-            (Formula::Or(_, _), _) => -1L
-            (_, Formula::Or(_, _)) => 1L
-            (Formula::Imp(p1_3, q1_2), Formula::Imp(p2_3, q2_2)) =>
-              cmp(fs.prepend((q1_2, q2_2)).prepend((p1_3, p2_3)))
-            (Formula::Imp(_, _), _) => -1L
-            (_, Formula::Imp(_, _)) => 1L
-            (Formula::Iff(p1_4, q1_3), Formula::Iff(p2_4, q2_3)) =>
-              cmp(fs.prepend((q1_3, q2_3)).prepend((p1_4, p2_4)))
-            (Formula::Iff(_, _), _) => -1L
-            (_, Formula::Iff(_, _)) => 1L
-            (Formula::Forall(v1, p1_5), Formula::Forall(v2, p2_5)) => {
-              let c_1 = compare_v10(v1)(v2)
-              if c_1 != 0L {
-                c_1
-              } else {
-                cmp(fs.prepend((p1_5, p2_5)))
-              }
-            }
-            (Formula::Forall(_, _), Formula::Exists(_, _)) => -1L
-            (Formula::Exists(_, _), Formula::Forall(_, _)) => 1L
-            (Formula::Exists(v1_1, p1_6), Formula::Exists(v2_1, p2_6)) => {
-              let c_2 = compare_v10(v1_1)(v2_1)
-              if c_2 != 0L {
-                c_2
-              } else {
-                cmp(fs.prepend((p1_6, p2_6)))
-              }
-            }
-          }
-        }
-    }
-  }
-  cmp(@list.List([(fm1, fm2)]))
-}
-
-///|
-/// `equal`
-pub fn equal_v21(x2117 : Formula, x2118 : Formula) -> Bool raise {
-  let fm1 = x2117
-  let fm2 = x2118
-  compare_v29(fm1, fm2) == 0L
-}
-
-///|
-/// `freeIn`
-pub fn freein_v2(x2119 : String) -> ((Formula) -> Bool raise) {
-  let v = x2119
-  fn f(x2121 : @list.List[Formula]) -> Bool raise {
-    match x2121 {
-      Empty => false
-      More(Formula::True, tail=fms) => f(fms)
-      More(Formula::False, tail=fms_1) => f(fms_1)
-      More(Formula::Atom(atm), tail=fms_2) => freein_v1(v, atm) || f(fms_2)
-      More(Formula::Not(p), tail=fms_3) => f(fms_3.prepend(p))
-      More(Formula::And(p_1, q), tail=fms_4) => f(fms_4.prepend(q).prepend(p_1))
-      More(Formula::Or(p_2, q_1), tail=fms_5) =>
-        f(fms_5.prepend(q_1).prepend(p_2))
-      More(Formula::Imp(p_3, q_2), tail=fms_6) =>
-        f(fms_6.prepend(q_2).prepend(p_3))
-      More(Formula::Iff(p_4, q_3), tail=fms_7) =>
-        f(fms_7.prepend(q_3).prepend(p_4))
-      More(Formula::Forall(w, p_5), tail=fms_8) =>
-        if equal_v6(v, w) {
-          f(fms_8)
-        } else {
-          f(fms_8.prepend(p_5))
-        }
-      More(Formula::Exists(w_1, p_6), tail=fms_9) =>
-        if equal_v6(v, w_1) {
-          f(fms_9)
-        } else {
-          f(fms_9.prepend(p_6))
-        }
-    }
-  }
-  fn(x2122 : Formula) -> Bool raise {
-    let fm = x2122
-    f(@list.List([fm]))
-  }
-}
-
-///|
 /// `add`
 fn add_v17(x2123 : Formula, x2124 : @sorted_set.SortedSet[String]) -> @sorted_set.SortedSet[Name] raise {
   let (fm, vs) = (x2123, x2124)
@@ -3690,8 +2760,6 @@ fn add_v17(x2123 : Formula, x2124 : @sorted_set.SortedSet[String]) -> @sorted_se
     let vs_1 = x2125
     match x2126 {
       Empty => vs_1
-      More((_, Formula::True), tail=fms) => fv(vs_1, fms)
-      More((_, Formula::False), tail=fms_1) => fv(vs_1, fms_1)
       More((bv, Formula::Atom(atm)), tail=fms_2) => {
         let t2127 = sset_difference(freevars_v2(atm))(bv)
         fv(sset_union(vs_1)(t2127), fms_2)
@@ -3723,33 +2791,6 @@ fn freevars_v3(x2128 : Formula) -> @sorted_set.SortedSet[Name] raise {
 }
 
 ///|
-/// `freeVarsList`
-pub fn freevarslist_v1(x2129 : @list.List[Formula]) -> @sorted_set.SortedSet[Name] raise {
-  let fms = x2129
-  foldl(
-    fn(x2130 : (Formula, @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] raise {
-      add_v17(x2130.0, x2130.1)
-    },
-    @sorted_set.SortedSet::empty(),
-    fms,
-  )
-}
-
-///|
-/// `specialize`
-pub fn specialize(x2131 : Formula) -> Formula raise {
-  let fm = x2131
-  stripforall(fm).1
-}
-
-///|
-/// `generalize`
-pub fn generalize(x2132 : Formula) -> Formula raise {
-  let fm = x2132
-  listmkforall((sset_tolist(freevars_v3(fm)), fm))
-}
-
-///|
 /// `substCheck`
 fn substcheck(x2133 : Subst, x2134 : Formula) -> Formula raise {
   let sub = x2133
@@ -3767,8 +2808,6 @@ fn substfm(x2135 : Subst, x2136 : Formula) -> Formula raise {
   let sub_1 = x2135
   let fm_1 = x2136
   match fm_1 {
-    Formula::True => fm_1
-    Formula::False => fm_1
     Formula::Atom((p, tms)) => {
       let tms_p = @lib.map(subst(sub_1), tms)
       if physical_equal(tms, tms_p) {
@@ -3939,19 +2978,6 @@ let subst_v2_c : @lib.Cell[(Subst) -> ((Formula) -> Formula raise) raise] = @lib
 )
 
 ///|
-/// `subst`
-pub fn subst_v2(x : Subst) -> ((Formula) -> Formula raise) raise {
-  subst_v2_c.get()(x)
-}
-
-///|
-/// `mkEq`
-fn mkeq_v1(x2159 : (Term, Term)) -> Formula raise {
-  let a_b = x2159
-  Formula::Atom(mkeq(a_b))
-}
-
-///|
 /// `destEq`
 fn desteq_v1(x2160 : Formula) -> (Term, Term) raise {
   let fm = x2160
@@ -3966,19 +2992,6 @@ fn step_78() -> Unit {
 
 ///|
 let iseq_v1_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isEq")
-
-///|
-/// `isEq`
-pub fn iseq_v1(x : Formula) -> Bool raise {
-  iseq_v1_c.get()(x)
-}
-
-///|
-/// `mkNeq`
-pub fn mkneq(x2162 : (Term, Term)) -> Formula raise {
-  let a_b = x2162
-  Formula::Not(mkeq_v1(a_b))
-}
 
 ///|
 /// `destNeq`
@@ -3999,19 +3012,6 @@ fn step_79() -> Unit {
 let isneq_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isNeq")
 
 ///|
-/// `isNeq`
-pub fn isneq(x : Formula) -> Bool raise {
-  isneq_c.get()(x)
-}
-
-///|
-/// `mkRefl`
-pub fn mkrefl_v1(x2165 : Term) -> Formula raise {
-  let tm = x2165
-  Formula::Atom(mkrefl(tm))
-}
-
-///|
 /// `destRefl`
 fn destrefl_v1(x2166 : Formula) -> Term raise {
   let fm = x2166
@@ -4028,33 +3028,6 @@ fn step_80() -> Unit {
 let isrefl_v1_c : @lib.Cell[(Formula) -> Bool raise] = @lib.Cell::new("isRefl")
 
 ///|
-/// `isRefl`
-pub fn isrefl_v1(x : Formula) -> Bool raise {
-  isrefl_v1_c.get()(x)
-}
-
-///|
-/// `sym`
-pub fn sym_v1(x2168 : Formula) -> Formula raise {
-  let fm = x2168
-  Formula::Atom(sym(destatom(fm)))
-}
-
-///|
-/// `lhs`
-pub fn lhs_v1(x2169 : Formula) -> Term raise {
-  let fm = x2169
-  desteq_v1(fm).0
-}
-
-///|
-/// `rhs`
-pub fn rhs_v1(x2170 : Formula) -> Term raise {
-  let fm = x2170
-  desteq_v1(fm).1
-}
-
-///|
 /// truthName
 fn step_81() -> Unit {
   truthname_c.set(fromstring("T"))
@@ -4064,12 +3037,6 @@ fn step_81() -> Unit {
 let truthname_c : @lib.Cell[Name] = @lib.Cell::new("truthName")
 
 ///|
-/// `truthName`
-fn truthname() -> Name {
-  truthname_c.get()
-}
-
-///|
 /// falsityName
 fn step_82() -> Unit {
   falsityname_c.set(fromstring("F"))
@@ -4077,12 +3044,6 @@ fn step_82() -> Unit {
 
 ///|
 let falsityname_c : @lib.Cell[Name] = @lib.Cell::new("falsityName")
-
-///|
-/// `falsityName`
-fn falsityname() -> Name {
-  falsityname_c.get()
-}
 
 ///|
 /// conjunctionName
@@ -4178,8 +3139,6 @@ fn existentialname() -> Name {
 /// `demote`
 fn demote(x2171 : Formula) -> Term raise {
   match x2171 {
-    Formula::True => Term::Fn((truthname(), @list.List([])))
-    Formula::False => Term::Fn((falsityname(), @list.List([])))
     Formula::Atom((p, tms)) => Term::Fn((p, tms))
     Formula::Not(p_1) => {
       let s = "~"
@@ -4221,99 +3180,12 @@ fn tostring_v5(x2179 : Formula) -> Name raise {
 }
 
 ///|
-/// `add_asms`
-fn add_asms(x2180 : @list.List[Formula], x2181 : Formula) -> Formula raise {
-  let asms = x2180
-  let goal = x2181
-  if null(asms) {
-    goal
-  } else {
-    Formula::Imp(listmkconj(@lib.rev(asms)), goal)
-  }
-}
-
-///|
-/// `add_var_asms`
-fn add_var_asms(
-  x2182 : @list.List[Formula],
-  x2183 : String,
-  x2184 : Formula,
-) -> Formula raise {
-  let asms = x2182
-  let v = x2183
-  let goal = x2184
-  add_asms(asms, Formula::Forall(v, goal))
-}
-
-///|
-/// `split`
-fn split_v11(
-  x2185 : @list.List[Formula],
-  x2186 : Bool,
-  x2187 : Formula,
-) -> @list.List[Formula] raise {
-  let asms = x2185
-  let pol = x2186
-  let fm = x2187
-  match (pol, fm) {
-    (true, Formula::True) => @list.List([])
-    (true, Formula::Not(f)) => split_v11(asms, false, f)
-    (true, Formula::And(f1, f2)) => {
-      let t2188 = split_v11(asms.prepend(f1), true, f2)
-      split_v11(asms, true, f1).concat(t2188)
-    }
-    (true, Formula::Or(f1_1, f2_1)) =>
-      split_v11(asms.prepend(Formula::Not(f1_1)), true, f2_1)
-    (true, Formula::Imp(f1_2, f2_2)) =>
-      split_v11(asms.prepend(f1_2), true, f2_2)
-    (true, Formula::Iff(f1_3, f2_3)) => {
-      let t2189 = split_v11(asms.prepend(f2_3), true, f1_3)
-      split_v11(asms.prepend(f1_3), true, f2_3).concat(t2189)
-    }
-    (true, Formula::Forall(v, f_1)) =>
-      @lib.map(
-        (x2190 : Formula) => add_var_asms(asms, v, x2190),
-        split_v11(@list.List([]), true, f_1),
-      )
-    (false, Formula::False) => @list.List([])
-    (false, Formula::Not(f_2)) => split_v11(asms, true, f_2)
-    (false, Formula::And(f1_4, f2_4)) =>
-      split_v11(asms.prepend(f1_4), false, f2_4)
-    (false, Formula::Or(f1_5, f2_5)) => {
-      let t2191 = split_v11(asms.prepend(Formula::Not(f1_5)), false, f2_5)
-      split_v11(asms, false, f1_5).concat(t2191)
-    }
-    (false, Formula::Imp(f1_6, f2_6)) => {
-      let t2192 = split_v11(asms.prepend(f1_6), false, f2_6)
-      split_v11(asms, true, f1_6).concat(t2192)
-    }
-    (false, Formula::Iff(f1_7, f2_7)) => {
-      let t2193 = split_v11(asms.prepend(Formula::Not(f2_7)), true, f1_7)
-      split_v11(asms.prepend(f1_7), false, f2_7).concat(t2193)
-    }
-    (false, Formula::Exists(v_1, f_3)) =>
-      @lib.map(
-        (x2194 : Formula) => add_var_asms(asms, v_1, x2194),
-        split_v11(@list.List([]), false, f_3),
-      )
-    _ => @list.List([add_asms(asms, if pol { fm } else { Formula::Not(fm) })])
-  }
-}
-
-///|
-/// `splitGoal`
-pub fn splitgoal(x2195 : Formula) -> @list.List[Formula] raise {
-  let fm = x2195
-  split_v11(@list.List([]), true, fm)
-}
-
-///|
 /// `polarity`
-pub type Polarity = Bool
+type Polarity = Bool
 
 ///|
 /// `literal`
-pub type Literal = (Polarity, Atom)
+type Literal = (Polarity, Atom)
 
 ///|
 /// `polarity`
@@ -4333,26 +3205,6 @@ fn atom(x2425 : Bool, x2426 : (String, @list.List[Term])) -> Atom {
 }
 
 ///|
-/// `name`
-pub fn name_v2(
-  x2427 : (Bool, (String, @list.List[Term])),
-) -> RelationName {
-  let lit = x2427
-  let t2428 = atom(lit.0, lit.1)
-  name_v1(t2428.0, t2428.1)
-}
-
-///|
-/// `arguments`
-fn arguments_v1(
-  x2429 : (Bool, (String, @list.List[Term])),
-) -> @list.List[Term] {
-  let lit = x2429
-  let t2430 = atom(lit.0, lit.1)
-  arguments(t2430.0, t2430.1)
-}
-
-///|
 /// `arity`
 fn arity_v2(x2431 : (Bool, (String, @list.List[Term]))) -> Int64 {
   let lit = x2431
@@ -4364,13 +3216,6 @@ fn arity_v2(x2431 : (Bool, (String, @list.List[Term]))) -> Int64 {
 fn positive(x2432 : (Bool, (String, @list.List[Term]))) -> Polarity {
   let lit = x2432
   polarity(lit.0, lit.1)
-}
-
-///|
-/// `negative`
-pub fn negative(x2433 : (Bool, (String, @list.List[Term]))) -> Bool {
-  let lit = x2433
-  !polarity(lit.0, lit.1)
 }
 
 ///|
@@ -4402,63 +3247,11 @@ fn functions_v4(
 }
 
 ///|
-/// `functionNames`
-pub fn functionnames_v3(
-  x2438 : (Bool, (String, @list.List[Term])),
-) -> @sorted_set.SortedSet[Name] raise {
-  let lit = x2438
-  functionnames_v1(atom(lit.0, lit.1))
-}
-
-///|
-/// `mkBinop`
-pub fn mkbinop_v2(x2439 : String, x2440 : (Bool, Term, Term)) -> Literal {
-  let rel = x2439
-  let (pol, a, b) = x2440
-  (pol, mkbinop_v1(rel, (a, b)))
-}
-
-///|
-/// `destBinop`
-fn destbinop_v2(
-  x2441 : String,
-  x2442 : (Bool, (String, @list.List[Term])),
-) -> (Polarity, Term, Term) raise {
-  let rel = x2441
-  let (pol, atm) = x2442
-  match destbinop_v1(rel, atm) {
-    (a, b) => (pol, a, b)
-  }
-}
-
-///|
-/// `isBinop`
-pub fn isbinop_v2(x2443 : String) -> ((Literal) -> Bool raise) {
-  let rel = x2443
-  (x2446 : (Bool, (String, @list.List[Term]))) => {
-    @lib.can(
-      (x2445 : (Bool, (String, @list.List[Term]))) => destbinop_v2(rel, x2445),
-      x2446,
-    )
-  }
-}
-
-///|
 /// `toFormula`
 fn toformula(x2447 : (Bool, (String, @list.List[Term]))) -> Formula {
   match x2447 {
     (true, atm) => Formula::Atom(atm)
     (false, atm_1) => Formula::Not(Formula::Atom(atm_1))
-  }
-}
-
-///|
-/// `fromFormula`
-pub fn fromformula(x2448 : Formula) -> (Bool, Atom) raise {
-  match x2448 {
-    Formula::Atom(atm) => (true, atm)
-    Formula::Not(Formula::Atom(atm_1)) => (false, atm_1)
-    _ => raise Failure("Literal.fromFormula")
   }
 }
 
@@ -4495,16 +3288,6 @@ fn subterm_v2(
 }
 
 ///|
-/// `subterms`
-pub fn subterms_v2(
-  x2463 : (Bool, (String, @list.List[Term])),
-) -> @list.List[(@list.List[Int64], Term)] raise {
-  let lit = x2463
-  let t2464 = atom(lit.0, lit.1)
-  subterms_v1(t2464.0, t2464.1)
-}
-
-///|
 /// `replace`
 fn[TA, TB] replace_v2(
   x2465 : (TA, (TB, @list.List[Term])),
@@ -4518,17 +3301,6 @@ fn[TA, TB] replace_v2(
   } else {
     (pol, atm_p)
   }
-}
-
-///|
-/// `freeIn`
-fn freein_v3(
-  x2467 : String,
-  x2468 : (Bool, (String, @list.List[Term])),
-) -> Bool raise {
-  let v = x2467
-  let lit = x2468
-  freein_v1(v, atom(lit.0, lit.1))
 }
 
 ///|
@@ -4614,12 +3386,6 @@ fn step_98() -> Unit {
 let iseq_v2_c : @lib.Cell[(Literal) -> Bool raise] = @lib.Cell::new("isEq")
 
 ///|
-/// `isEq`
-pub fn iseq_v2(x : Literal) -> Bool raise {
-  iseq_v2_c.get()(x)
-}
-
-///|
 /// `mkNeq`
 fn mkneq_v1(x2481 : (Term, Term)) -> Literal raise {
   let l_r = x2481
@@ -4655,13 +3421,6 @@ fn isneq_v1(x : Literal) -> Bool raise {
 }
 
 ///|
-/// `mkRefl`
-pub fn mkrefl_v2(x2484 : Term) -> (Bool, Atom) raise {
-  let tm = x2484
-  (true, mkrefl(tm))
-}
-
-///|
 /// `destRefl`
 fn destrefl_v2(x2485 : (Bool, (String, @list.List[Term]))) -> Term raise {
   match x2485 {
@@ -4682,19 +3441,6 @@ fn step_100() -> Unit {
 let isrefl_v2_c : @lib.Cell[((Bool, (Name, @list.List[Term]))) -> Bool raise] = @lib.Cell::new(
   "isRefl",
 )
-
-///|
-/// `isRefl`
-pub fn isrefl_v2(x : (Bool, (Name, @list.List[Term]))) -> Bool raise {
-  isrefl_v2_c.get()(x)
-}
-
-///|
-/// `mkIrrefl`
-pub fn mkirrefl(x2487 : Term) -> (Bool, Atom) raise {
-  let tm = x2487
-  (false, mkrefl(tm))
-}
 
 ///|
 /// `destIrrefl`
@@ -4719,12 +3465,6 @@ let isirrefl_c : @lib.Cell[((Bool, (Name, @list.List[Term]))) -> Bool raise] = @
 )
 
 ///|
-/// `isIrrefl`
-pub fn isirrefl(x : (Bool, (Name, @list.List[Term]))) -> Bool raise {
-  isirrefl_c.get()(x)
-}
-
-///|
 /// `sym`
 fn sym_v2(
   x2490 : Bool,
@@ -4732,20 +3472,6 @@ fn sym_v2(
 ) -> Literal raise {
   let (pol, atm) = (x2490, x2491)
   (pol, sym(atm))
-}
-
-///|
-/// `lhs`
-pub fn lhs_v2(x2492 : Bool, x2493 : (String, @list.List[Term])) -> Term raise {
-  let (_, atm) = (x2492, x2493)
-  lhs(atm)
-}
-
-///|
-/// `rhs`
-pub fn rhs_v2(x2494 : Bool, x2495 : (String, @list.List[Term])) -> Term raise {
-  let (_, atm) = (x2494, x2495)
-  rhs(atm)
 }
 
 ///|
@@ -4837,12 +3563,6 @@ let relations_v1_c : @lib.Cell[
 ] = @lib.Cell::new("relations")
 
 ///|
-/// `relations`
-pub fn relations_v1(x : @sorted_set.SortedSet[Literal]) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-  relations_v1_c.get()(x)
-}
-
-///|
 /// functions
 fn step_112() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), @sorted_set.SortedSet[(String, Int64)])) -> @sorted_set.SortedSet[
@@ -4861,19 +3581,6 @@ fn step_112() -> Unit {
 let functions_v5_c : @lib.Cell[
   (@sorted_set.SortedSet[Literal]) -> @sorted_set.SortedSet[(Name, Int64)] raise,
 ] = @lib.Cell::new("functions")
-
-///|
-/// `functions`
-pub fn functions_v5(x : @sorted_set.SortedSet[Literal]) -> @sorted_set.SortedSet[(Name, Int64)] raise {
-  functions_v5_c.get()(x)
-}
-
-///|
-/// `freeIn`
-fn freein_v4(x2732 : String) -> ((@sorted_set.SortedSet[Literal]) -> Bool raise) {
-  let v = x2732
-  sset_exists((x2734 : (Bool, (String, @list.List[Term]))) => freein_v3(v, x2734))
-}
 
 ///|
 /// freeVars
@@ -4924,12 +3631,6 @@ let freevarslist_v2_c : @lib.Cell[
 ] = @lib.Cell::new("freeVarsList")
 
 ///|
-/// `freeVarsList`
-pub fn freevarslist_v2(x : @list.List[@sorted_set.SortedSet[Literal]]) -> @sorted_set.SortedSet[Name] raise {
-  freevarslist_v2_c.get()(x)
-}
-
-///|
 /// symbols
 fn step_115() -> Unit {
   let f : (((Bool, (String, @list.List[Term])), Int64)) -> Int64 raise = fn(
@@ -4945,12 +3646,6 @@ fn step_115() -> Unit {
 let symbols_v4_c : @lib.Cell[(@sorted_set.SortedSet[Literal]) -> Int64 raise] = @lib.Cell::new(
   "symbols",
 )
-
-///|
-/// `symbols`
-pub fn symbols_v4(x : @sorted_set.SortedSet[Literal]) -> Int64 raise {
-  symbols_v4_c.get()(x)
-}
 
 ///|
 /// typedSymbols
@@ -5008,24 +3703,6 @@ fn subst_v4(
 }
 
 ///|
-/// `conjoin`
-pub fn conjoin(
-  x2745 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Formula raise {
-  let set = x2745
-  listmkconj(@lib.map(toformula, sset_tolist(set)))
-}
-
-///|
-/// `disjoin`
-pub fn disjoin(
-  x2746 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Formula raise {
-  let set = x2746
-  listmkdisj(@lib.map(toformula, sset_tolist(set)))
-}
-
-///|
 /// `toString`
 fn tostring_v7(
   x2747 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
@@ -5036,16 +3713,15 @@ fn tostring_v7(
 
 ///|
 /// `clause`
-pub type Clause = @sorted_set.SortedSet[Literal]
+type Clause = @sorted_set.SortedSet[Literal]
 
 ///|
 /// `inferenceType`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum InferenceType {
+priv enum InferenceType {
   Axiom
   Assume
   Subst
-  Factor
   Resolve
   Refl
   Equality
@@ -5054,13 +3730,9 @@ pub(all) enum InferenceType {
 ///|
 /// `thm`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Thm {
+priv enum Thm {
   Thm(Clause, (InferenceType, @list.List[Thm]))
 }
-
-///|
-/// `inference`
-pub type Inference = (InferenceType, @list.List[Thm])
 
 ///|
 /// `clause`
@@ -5138,12 +3810,6 @@ fn step_125() -> Unit {
 let isunit_c : @lib.Cell[(Thm) -> Bool raise] = @lib.Cell::new("isUnit")
 
 ///|
-/// `isUnit`
-pub fn isunit(x : Thm) -> Bool raise {
-  isunit_c.get()(x)
-}
-
-///|
 /// `destUnitEq`
 fn destuniteq(x2982 : Thm) -> (Term, Term) raise {
   let th = x2982
@@ -5190,30 +3856,12 @@ fn negatemember_v1(
 }
 
 ///|
-/// `compare`
-pub fn compare_v43(x2988 : Thm, x2989 : Thm) -> Int64 {
-  let th1 = x2988
-  let th2 = x2989
-  let t2990 = clause(th2)
-  sset_compare_fn(clause(th1))(t2990)
-}
-
-///|
 /// `equal`
 fn equal_v32(x2991 : Thm, x2992 : Thm) -> Bool {
   let th1 = x2991
   let th2 = x2992
   let t2993 = clause(th2)
   sset_equal(clause(th1))(t2993)
-}
-
-///|
-/// `freeIn`
-fn freein_v5(x2994 : String, x2995 : Thm) -> Bool raise {
-  let v = x2994
-  match x2995 {
-    Thm::Thm(cl, _) => freein_v4(v)(cl)
-  }
 }
 
 ///|
@@ -5231,7 +3879,6 @@ fn inferencetypetostring(x2997 : InferenceType) -> String {
     InferenceType::Axiom => "axiom"
     InferenceType::Assume => "assume"
     InferenceType::Subst => "subst"
-    InferenceType::Factor => "factor"
     InferenceType::Resolve => "resolve"
     InferenceType::Refl => "refl"
     InferenceType::Equality => "equality"
@@ -5364,40 +4011,13 @@ fn equality(
 
 ///|
 /// `inference`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Inference1 {
+priv enum Inference1 {
   Axiom(@sorted_set.SortedSet[Literal])
   Assume(Atom)
   Subst(Subst, Thm)
   Resolve(Atom, Thm, Thm)
   Refl(Term)
   Equality(Literal, Path, Term)
-}
-
-///|
-/// `parents`
-pub fn parents(x3012 : Inference1) -> @list.List[Thm] {
-  match x3012 {
-    Inference1::Axiom(_) => @list.List([])
-    Inference1::Assume(_) => @list.List([])
-    Inference1::Subst(_, th) => @list.List([th])
-    Inference1::Resolve(_, th_1, th_p) => @list.List([th_1, th_p])
-    Inference1::Refl(_) => @list.List([])
-    Inference1::Equality(_, _, _) => @list.List([])
-  }
-}
-
-///|
-/// `inferenceToThm`
-pub fn inferencetothm(x3013 : Inference1) -> Thm raise {
-  match x3013 {
-    Inference1::Axiom(cl) => axiom(cl)
-    Inference1::Assume(atm) => assume_((true, atm))
-    Inference1::Subst(sub, th) => subst_v5(sub, th)
-    Inference1::Resolve(atm_1, th_1, th_p) => resolve((true, atm_1), th_1)(th_p)
-    Inference1::Refl(tm) => refl(tm)
-    Inference1::Equality(lit, path, r) => equality(lit, path, r)
-  }
 }
 
 ///|
@@ -5649,129 +4269,6 @@ fn thmtoinference(x3039 : Thm) -> Inference1 raise {
 }
 
 ///|
-/// `proof`
-pub fn proof(x3040 : Thm) -> @list.List[(Thm, Inference1)] raise {
-  let th = x3040
-  let emptythms = @sorted_map.SortedMap::empty()
-  fn addthms(
-    x3041 : Thm,
-    x3042 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
-  ) -> @sorted_map.SortedMap[Clause, Thm] raise {
-    let (th_1, ths) = (x3041, x3042)
-    let cl = clause(th_1)
-    if smap_indomain(cl)(ths) {
-      ths
-    } else {
-      let (_, pars) = inference(th_1)
-      let ths_1 = foldl(
-        fn(
-          x3043 : (
-            Thm,
-            @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
-          ),
-        ) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm] raise {
-          addthms(x3043.0, x3043.1)
-        },
-        ths,
-        pars,
-      )
-      if smap_indomain(cl)(ths_1) {
-        ths_1
-      } else {
-        smap_insert(ths_1, (cl, th_1))
-      }
-    }
-  }
-  let mkthms : (Thm) -> @sorted_map.SortedMap[
-    @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-    Thm,
-  ] raise = fn(
-    x3044 : Thm,
-  ) -> @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm] raise {
-    let th_2 = x3044
-    addthms(th_2, emptythms)
-  }
-  fn addproof(
-    x3045 : Thm,
-    x3046 : (
-      @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
-      @list.List[(Thm, Inference1)],
-    ),
-  ) -> (
-    @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (Name, @list.List[Term]))], Thm],
-    @list.List[(Thm, Inference1)],
-  ) raise {
-    let (th_3, (ths_2, acc)) = (x3045, x3046)
-    let cl_1 = clause(th_3)
-    match ths_2.get(cl_1) {
-      None => (ths_2, acc)
-      Some(th_4) => {
-        let (_, pars_1) = inference(th_4)
-        let (ths_3, acc_1) = foldl(
-          fn(
-            x3047 : (
-              Thm,
-              (
-                @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
-                @list.List[(Thm, Inference1)],
-              ),
-            ),
-          ) -> (
-            @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
-            @list.List[(Thm, Inference1)],
-          ) raise {
-            addproof(x3047.0, x3047.1)
-          },
-          (ths_2, acc),
-          pars_1,
-        )
-        let ths_4 = ths_3.remove(cl_1)
-        let acc_2 = acc_1.prepend((th_4, thmtoinference(th_4)))
-        (ths_4, acc_2)
-      }
-    }
-  }
-  let mkproof : (@sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm]) -> ((
-    Thm,
-  ) -> @list.List[(Thm, Inference1)] raise) raise = fn(
-    x3048 : @sorted_map.SortedMap[@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Thm],
-  ) -> ((Thm) -> @list.List[(Thm, Inference1)] raise) {
-    let ths_5 = x3048
-    fn(x3049 : Thm) -> @list.List[(Thm, Inference1)] raise {
-      let th_5 = x3049
-      let (_, acc_3) = addproof(th_5, (ths_5, @list.List([])))
-      @lib.rev(acc_3)
-    }
-  }
-  let ths_7 = mkthms(th)
-  let infs = mkproof(ths_7)(th)
-  infs
-}
-
-///|
-/// `freeIn`
-pub fn freein_v6(
-  x3050 : String,
-) -> ((@list.List[(Thm, Inference1)]) -> Bool raise) {
-  let v = x3050
-  let free : ((Thm, Inference1)) -> Bool raise = fn(
-    x3052 : (Thm, Inference1),
-  ) -> Bool raise {
-    let th_inf = x3052
-    match th_inf {
-      (_, Inference1::Axiom(lits)) => freein_v4(v)(lits)
-      (_, Inference1::Assume(atm)) => freein_v1(v, atm)
-      (th, Inference1::Subst(_, _)) => freein_v5(v, th)
-      (_, Inference1::Resolve(_, _, _)) => false
-      (_, Inference1::Refl(tm)) => freein(v, tm)
-      (_, Inference1::Equality(lit, _, tm_1)) =>
-        freein_v3(v, lit) || freein(v, tm_1)
-    }
-  }
-  x3053 => @lib.exists(free, x3053)
-}
-
-///|
 /// freeVars
 fn step_127() -> Unit {
   let inc : (((Thm, Inference1), @sorted_set.SortedSet[String])) -> @sorted_set.SortedSet[String] raise = fn(
@@ -5800,12 +4297,6 @@ fn step_127() -> Unit {
 let freevars_v7_c : @lib.Cell[
   (@list.List[(Thm, Inference1)]) -> @sorted_set.SortedSet[Name] raise,
 ] = @lib.Cell::new("freeVars")
-
-///|
-/// `freeVars`
-pub fn freevars_v7(x : @list.List[(Thm, Inference1)]) -> @sorted_set.SortedSet[Name] raise {
-  freevars_v7_c.get()(x)
-}
 
 ///|
 /// xVarName
@@ -5898,34 +4389,6 @@ fn zvar() -> Term {
 }
 
 ///|
-/// `xIVarName`
-fn xivarname(x3058 : Int64) -> Name {
-  let i = x3058
-  fromstring("x" + Int64::to_string(i))
-}
-
-///|
-/// `xIVar`
-fn xivar(x3059 : Int64) -> Term {
-  let i = x3059
-  Term::Var(xivarname(i))
-}
-
-///|
-/// `yIVarName`
-fn yivarname(x3060 : Int64) -> Name {
-  let i = x3060
-  fromstring("y" + Int64::to_string(i))
-}
-
-///|
-/// `yIVar`
-fn yivar(x3061 : Int64) -> Term {
-  let i = x3061
-  Term::Var(yivarname(i))
-}
-
-///|
 /// `reflexivityRule`
 fn reflexivityrule(x3062 : Term) -> Thm raise {
   let x = x3062
@@ -5940,12 +4403,6 @@ fn step_134() -> Unit raise {
 
 ///|
 let reflexivity_c : @lib.Cell[Thm] = @lib.Cell::new("reflexivity")
-
-///|
-/// `reflexivity`
-pub fn reflexivity() -> Thm {
-  reflexivity_c.get()
-}
 
 ///|
 /// `symmetryRule`
@@ -6009,7 +4466,7 @@ fn symeq(
 
 ///|
 /// `equation`
-pub type Equation = ((Term, Term), Thm)
+type Equation = ((Term, Term), Thm)
 
 ///|
 /// `equationLiteral`
@@ -6087,19 +4544,13 @@ fn transeqn(
 
 ///|
 /// `conv`
-pub type Conv = (Term) -> (Term, Thm) raise
+type Conv = (Term) -> (Term, Thm) raise
 
 ///|
 /// `allConv`
 fn allconv(x3074 : Term) -> (Term, Thm) raise {
   let tm = x3074
   (tm, refl(tm))
-}
-
-///|
-/// `noConv`
-pub fn noconv(_ : Term) -> (Term, Thm) raise {
-  raise Failure("noConv")
 }
 
 ///|
@@ -6156,22 +4607,6 @@ fn tryconv(
 ) -> ((Term) -> (Term, Thm) raise) {
   let conv = x3085
   (x3087 : Term) => orelseconv(conv, allconv, x3087)
-}
-
-///|
-/// `changedConv`
-pub fn[TA : Compare, TB] changedconv(
-  x3088 : (TA) -> (TA, TB) raise,
-  x3089 : TA,
-) -> (TA, TB) raise {
-  let conv = x3088
-  let tm = x3089
-  let (tm_p, _) as res = conv(tm)
-  if tm == tm_p {
-    raise Failure("changedConv")
-  } else {
-    res
-  }
 }
 
 ///|
@@ -6363,40 +4798,6 @@ fn subtermsconv(
 }
 
 ///|
-/// `bottomUpConv`
-pub fn bottomupconv(
-  x3124 : (Term) -> (Term, Thm) raise,
-  x3125 : Term,
-) -> (Term, Thm) raise {
-  let conv = x3124
-  let tm = x3125
-  thenconv(
-    (x3127 : Term) => {
-      subtermsconv((x3126 : Term) => bottomupconv(conv, x3126), x3127)
-    },
-    (x3128 : Term) => repeatconv(conv, x3128),
-    tm,
-  )
-}
-
-///|
-/// `topDownConv`
-pub fn topdownconv(
-  x3129 : (Term) -> (Term, Thm) raise,
-  x3130 : Term,
-) -> (Term, Thm) raise {
-  let conv = x3129
-  let tm = x3130
-  thenconv(
-    (x3131 : Term) => repeatconv(conv, x3131),
-    (x3133 : Term) => {
-      subtermsconv((x3132 : Term) => topdownconv(conv, x3132), x3133)
-    },
-    tm,
-  )
-}
-
-///|
 /// `repeatTopDownConv`
 fn repeattopdownconv(
   x3134 : (Term) -> (Term, Thm) raise,
@@ -6440,14 +4841,6 @@ fn allliterule(
 }
 
 ///|
-/// `noLiterule`
-pub fn noliterule(
-  _ : (Bool, (String, @list.List[Term])),
-) -> (Literal, Thm) raise {
-  raise Failure("noLiterule")
-}
-
-///|
 /// `thenLiterule`
 fn thenliterule(
   x3144 : ((Bool, (String, @list.List[Term]))) -> (
@@ -6483,146 +4876,6 @@ fn thenliterule(
       },
     )
   }
-}
-
-///|
-/// `orelseLiterule`
-fn orelseliterule(
-  x3147 : ((Bool, (String, @list.List[Term]))) -> (
-    (Bool, (String, @list.List[Term])),
-    Thm,
-  ) raise,
-  x3148 : ((Bool, (String, @list.List[Term]))) -> (
-    (Bool, (String, @list.List[Term])),
-    Thm,
-  ) raise,
-  x3149 : (Bool, (String, @list.List[Term])),
-) -> (Literal, Thm) raise {
-  let _ as literule1 = x3147
-  let literule2 = x3148
-  let lit = x3149
-  literule1(lit) catch {
-    Failure(_) => literule2(lit)
-    e => raise e
-  }
-}
-
-///|
-/// `tryLiterule`
-fn tryliterule(
-  x3150 : ((Bool, (String, @list.List[Term]))) -> (
-    (Bool, (String, @list.List[Term])),
-    Thm,
-  ) raise,
-) -> ((Literal) -> (Literal, Thm) raise) {
-  let literule = x3150
-  (x3152 : (Bool, (String, @list.List[Term]))) => {
-    orelseliterule(literule, x => allliterule(x), x3152)
-  }
-}
-
-///|
-/// `changedLiterule`
-pub fn[TA : Compare, TB] changedliterule(
-  x3153 : (TA) -> (TA, TB) raise,
-  x3154 : TA,
-) -> (TA, TB) raise {
-  let literule = x3153
-  let lit = x3154
-  let (lit_p, _) as res = literule(lit)
-  if lit == lit_p {
-    raise Failure("changedLiterule")
-  } else {
-    res
-  }
-}
-
-///|
-/// `repeatLiterule`
-pub fn repeatliterule(
-  x3155 : ((Bool, (String, @list.List[Term]))) -> (
-    (Bool, (String, @list.List[Term])),
-    Thm,
-  ) raise,
-  x3156 : (Bool, (String, @list.List[Term])),
-) -> (Literal, Thm) raise {
-  let literule = x3155
-  let lit = x3156
-  tryliterule((x3158 : (Bool, (String, @list.List[Term]))) => {
-    thenliterule(
-      literule,
-      (x3157 : (Bool, (String, @list.List[Term]))) => {
-        repeatliterule(literule, x3157)
-      },
-      x3158,
-    )
-  })(lit)
-}
-
-///|
-/// `firstLiterule`
-fn firstliterule(
-  x3159 : (Bool, (String, @list.List[Term])),
-  x3160 : @list.List[
-    ((Bool, (String, @list.List[Term]))) -> (
-      (Bool, (String, @list.List[Term])),
-      Thm,
-    ) raise,
-  ],
-) -> (Literal, Thm) raise {
-  let lit = x3159
-  match x3160 {
-    Empty => raise Failure("firstLiterule")
-    More(literule, tail=Empty) => literule(lit)
-    More(literule_1, tail=literules) =>
-      orelseliterule(
-        literule_1,
-        (x3163 : (Bool, (String, @list.List[Term]))) => {
-          flip(
-            fn(
-              x3161 : (Bool, (String, @list.List[Term])),
-            ) -> ((
-              @list.List[
-                ((Bool, (String, @list.List[Term]))) -> (
-                  (Bool, (String, @list.List[Term])),
-                  Thm,
-                ) raise,
-              ],
-            ) -> ((Bool, (String, @list.List[Term])), Thm) raise) {
-              fn(
-                x3162 : @list.List[
-                  ((Bool, (String, @list.List[Term]))) -> (
-                    (Bool, (String, @list.List[Term])),
-                    Thm,
-                  ) raise,
-                ],
-              ) -> ((Bool, (String, @list.List[Term])), Thm) raise {
-                firstliterule(x3161, x3162)
-              }
-            },
-            literules,
-            x3163,
-          )
-        },
-        lit,
-      )
-  }
-}
-
-///|
-/// `firstLiterule`
-pub fn firstliterule_v1(
-  x3164 : @list.List[
-    ((Bool, (String, @list.List[Term]))) -> (
-      (Bool, (String, @list.List[Term])),
-      Thm,
-    ) raise,
-  ],
-  x3165 : (Bool, (String, @list.List[Term])),
-) -> (Literal, Thm) raise {
-  let literules = x3164
-  let lit = x3165
-  firstliterule(lit, literules)
 }
 
 ///|
@@ -6760,167 +5013,6 @@ fn allargumentsliterule(
 }
 
 ///|
-/// `rule`
-pub type Rule = (Thm) -> Thm raise
-
-///|
-/// `allRule`
-fn allrule(x3186 : Thm) -> Thm {
-  let th = x3186
-  th
-}
-
-///|
-/// `noRule`
-pub fn norule(_ : Thm) -> Thm raise {
-  raise Failure("noRule")
-}
-
-///|
-/// `thenRule`
-fn thenrule(
-  x3188 : (Thm) -> Thm raise,
-  x3189 : (Thm) -> Thm raise,
-  x3190 : Thm,
-) -> Thm raise {
-  let _ as rule1 = x3188
-  let _ as rule2 = x3189
-  let th = x3190
-  rule1(rule2(th))
-}
-
-///|
-/// `orelseRule`
-fn orelserule(
-  x3191 : (Thm) -> Thm raise,
-  x3192 : (Thm) -> Thm raise?,
-  x3193 : Thm,
-) -> Thm raise {
-  let _ as rule1 = x3191
-  let rule2 = x3192
-  let th = x3193
-  rule1(th) catch {
-    Failure(_) => rule2(th)
-    e => raise e
-  }
-}
-
-///|
-/// `tryRule`
-fn tryrule(x3194 : (Thm) -> Thm raise) -> ((Thm) -> Thm raise) {
-  let rule = x3194
-  (x3196 : Thm) => orelserule(rule, allrule, x3196)
-}
-
-///|
-/// `changedRule`
-pub fn changedrule(x3197 : (Thm) -> Thm raise, x3198 : Thm) -> Thm raise {
-  let rule = x3197
-  let th = x3198
-  let th_p = rule(th)
-  let t3199 = clause(th_p)
-  if !sset_equal(clause(th))(t3199) {
-    th_p
-  } else {
-    raise Failure("changedRule")
-  }
-}
-
-///|
-/// `repeatRule`
-pub fn repeatrule(x3200 : (Thm) -> Thm raise, x3201 : Thm) -> Thm raise {
-  let rule = x3200
-  let lit = x3201
-  tryrule((x3203 : Thm) => {
-    thenrule(rule, (x3202 : Thm) => repeatrule(rule, x3202), x3203)
-  })(lit)
-}
-
-///|
-/// `firstRule`
-fn firstrule(
-  x3204 : Thm,
-  x3205 : @list.List[(Thm) -> Thm raise],
-) -> Thm raise {
-  let th = x3204
-  match x3205 {
-    Empty => raise Failure("firstRule")
-    More(rule, tail=Empty) => rule(th)
-    More(rule_1, tail=rules) =>
-      orelserule(
-        rule_1,
-        (x3208 : Thm) => {
-          flip(
-            fn(
-              x3206 : Thm,
-            ) -> ((@list.List[(Thm) -> Thm raise]) -> Thm raise) {
-              fn(x3207 : @list.List[(Thm) -> Thm raise]) -> Thm raise {
-                firstrule(x3206, x3207)
-              }
-            },
-            rules,
-            x3208,
-          )
-        },
-        th,
-      )
-  }
-}
-
-///|
-/// `firstRule`
-pub fn firstrule_v1(
-  x3209 : @list.List[(Thm) -> Thm raise],
-  x3210 : Thm,
-) -> Thm raise {
-  let rules = x3209
-  let th = x3210
-  firstrule(th, rules)
-}
-
-///|
-/// `everyRule`
-fn everyrule(
-  x3211 : Thm,
-  x3212 : @list.List[(Thm) -> Thm raise],
-) -> Thm raise {
-  let th = x3211
-  match x3212 {
-    Empty => allrule(th)
-    More(rule, tail=Empty) => rule(th)
-    More(rule_1, tail=rules) =>
-      thenrule(
-        rule_1,
-        (x3215 : Thm) => {
-          flip(
-            fn(
-              x3213 : Thm,
-            ) -> ((@list.List[(Thm) -> Thm raise]) -> Thm raise) {
-              fn(x3214 : @list.List[(Thm) -> Thm raise]) -> Thm raise {
-                everyrule(x3213, x3214)
-              }
-            },
-            rules,
-            x3215,
-          )
-        },
-        th,
-      )
-  }
-}
-
-///|
-/// `everyRule`
-pub fn everyrule_v1(
-  x3216 : @list.List[(Thm) -> Thm raise],
-  x3217 : Thm,
-) -> Thm raise {
-  let rules = x3216
-  let th = x3217
-  everyrule(th, rules)
-}
-
-///|
 /// `literalRule`
 fn literalrule(
   x3218 : ((Bool, (String, @list.List[Term]))) -> (
@@ -6965,136 +5057,6 @@ fn rewrrule(
 }
 
 ///|
-/// `pathRule`
-pub fn pathrule(
-  x3227 : (Term) -> (Term, Thm) raise,
-  x3228 : (Bool, (String, @list.List[Term])),
-  x3229 : @list.List[Int64],
-) -> ((Thm) -> Thm raise) {
-  let conv = x3227
-  let lit = x3228
-  let path = x3229
-  (x3232 : Thm) => {
-    literalrule(
-      (x3231 : (Bool, (String, @list.List[Term]))) => {
-        pathliterule(conv, path, x3231)
-      },
-      lit,
-      x3232,
-    )
-  }
-}
-
-///|
-/// `literalsRule`
-fn literalsrule(
-  x3233 : ((Bool, (String, @list.List[Term]))) -> (
-    (Bool, (String, @list.List[Term])),
-    Thm,
-  ) raise,
-) -> ((@sorted_set.SortedSet[(Bool, Atom)]) -> ((Thm) -> Thm raise) raise) {
-  let literule = x3233
-  let f : (((Bool, (String, @list.List[Term])), Thm)) -> Thm raise = fn(
-    x3235 : ((Bool, (String, @list.List[Term])), Thm),
-  ) -> Thm raise {
-    let (lit, th) = x3235
-    if member_v8(lit, th) {
-      literalrule(literule, lit, th)
-    } else {
-      th
-    }
-  }
-  fn(
-    x3236 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  ) -> ((Thm) -> Thm raise) {
-    let lits = x3236
-    fn(x3237 : Thm) -> Thm raise {
-      let th_1 = x3237
-      sset_foldl(f)(th_1)(lits)
-    }
-  }
-}
-
-///|
-/// `allLiteralsRule`
-fn allliteralsrule(
-  x3238 : ((Bool, (String, @list.List[Term]))) -> (
-    (Bool, (String, @list.List[Term])),
-    Thm,
-  ) raise,
-  x3239 : Thm,
-) -> Thm raise {
-  let literule = x3238
-  let th = x3239
-  let t3240 = clause(th)
-  literalsrule(literule)(t3240)(th)
-}
-
-///|
-/// `convRule`
-pub fn convrule(
-  x3241 : (Term) -> (Term, Thm) raise,
-) -> ((Thm) -> Thm raise) {
-  let conv = x3241
-  (x3244 : Thm) => {
-    allliteralsrule(
-      (x3243 : (Bool, (String, @list.List[Term]))) => {
-        allargumentsliterule(conv, x3243)
-      },
-      x3244,
-    )
-  }
-}
-
-///|
-/// `functionCongruence`
-pub fn functioncongruence(x3245 : String, x3246 : Int64) -> Thm raise {
-  let (f, n) = (x3245, x3246)
-  let xs = tabulate(n, x => xivar(x))
-  let ys = tabulate(n, x => yivar(x))
-  let cong : (((Int64, Term), (Thm, (Bool, (String, @list.List[Term]))))) -> (
-    Thm,
-    (Bool, (String, @list.List[Term])),
-  ) raise = fn(
-    x3247 : ((Int64, Term), (Thm, (Bool, (String, @list.List[Term])))),
-  ) -> (Thm, (Bool, (String, @list.List[Term]))) raise {
-    let ((i, yi), (th, lit)) = x3247
-    let path = @list.List([1L, i])
-    let t3248 = equality(lit, path, yi)
-    let th_1 = resolve(lit, th)(t3248)
-    let lit_1 = replace_v2(lit, (path, yi))
-    (th_1, lit_1)
-  }
-  let reflth = refl(Term::Fn((f, xs)))
-  let refllit = destunit(reflth)
-  foldl(cong, (reflth, refllit), enumerate(ys)).0
-}
-
-///|
-/// `relationCongruence`
-pub fn relationcongruence(x3249 : String, x3250 : Int64) -> Thm raise {
-  let (r, n) = (x3249, x3250)
-  let xs = tabulate(n, x => xivar(x))
-  let ys = tabulate(n, x => yivar(x))
-  let cong : (((Int64, Term), (Thm, (Bool, (String, @list.List[Term]))))) -> (
-    Thm,
-    (Bool, (String, @list.List[Term])),
-  ) raise = fn(
-    x3251 : ((Int64, Term), (Thm, (Bool, (String, @list.List[Term])))),
-  ) -> (Thm, (Bool, (String, @list.List[Term]))) raise {
-    let ((i, yi), (th, lit)) = x3251
-    let path = @list.List([i])
-    let t3252 = equality(lit, path, yi)
-    let th_1 = resolve(lit, th)(t3252)
-    let lit_1 = replace_v2(lit, (path, yi))
-    (th_1, lit_1)
-  }
-  let assumelit = (false, (r, xs))
-  let assumeth = assume_(assumelit)
-  foldl(cong, (assumeth, assumelit), enumerate(ys)).0
-}
-
-///|
 /// `symNeq`
 fn symneq(
   x3253 : (Bool, (String, @list.List[Term])),
@@ -7109,21 +5071,6 @@ fn symneq(
     let sub = fromlist_v9(@list.List([(xvarname(), y), (yvarname(), x)]))
     let symth = subst_v5(sub, symmetry())
     resolve(lit, th)(symth)
-  }
-}
-
-///|
-/// `sym`
-pub fn sym_v3(
-  x3255 : (Bool, (String, @list.List[Term])),
-  x3256 : Thm,
-) -> Thm raise {
-  let (pol, _) as lit = x3255
-  let th = x3256
-  if pol {
-    symeq(lit, th)
-  } else {
-    symneq(lit, th)
   }
 }
 
@@ -7233,16 +5180,14 @@ fn freshvars_v1(x3268 : Thm) -> Thm raise {
 
 ///|
 /// `edge`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Edge {
+priv enum Edge {
   Factor_edge(Atom, Atom)
   Refl_edge(Term, Term)
 }
 
 ///|
 /// `joinStatus`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum JoinStatus {
+priv enum JoinStatus {
   Joined
   Joinable(Subst)
   Apart
@@ -7552,17 +5497,6 @@ fn factor_p(
 }
 
 ///|
-/// `factor`
-pub fn factor(x3305 : Thm) -> @list.List[Thm] raise {
-  let th = x3305
-  let fact_1 : (Subst) -> Thm raise = fn(x3306 : Subst) -> Thm raise {
-    let sub = x3306
-    removeirrefl(removesym(subst_v5(sub, th)))
-  }
-  @lib.map(fact_1, factor_p(clause(th)))
-}
-
-///|
 /// maxSpace
 fn step_139() -> Unit {
   maxspace_c.set(1000L)
@@ -7678,14 +5612,13 @@ fn minmaxinterval(x3319 : Int64, x3320 : Int64) -> @list.List[Int64] raise {
 
 ///|
 /// `size`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct Size {
+priv struct Size {
   size : Int64
 }
 
 ///|
 /// `element`
-pub type Element = Int64
+type Element = Int64
 
 ///|
 /// zeroElement
@@ -7757,15 +5690,15 @@ fn elementlistindex(
 
 ///|
 /// `fixedFunction`
-pub type FixedFunction = (Size) -> ((@list.List[Element]) -> Element? raise)
+type FixedFunction = (Size) -> ((@list.List[Element]) -> Element? raise)
 
 ///|
 /// `fixedRelation`
-pub type FixedRelation = (Size) -> ((@list.List[Element]) -> Bool? raise)
+type FixedRelation = (Size) -> ((@list.List[Element]) -> Bool? raise)
 
 ///|
 /// `fixed`
-pub(all) struct Fixed {
+priv struct Fixed {
   functions : @sorted_map.SortedMap[NameArity, FixedFunction]
   relations : @sorted_map.SortedMap[NameArity, FixedRelation]
 }
@@ -7807,14 +5740,6 @@ fn step_142() -> Unit {
 let uselessfixedrelation_c : @lib.Cell[FixedRelation] = @lib.Cell::new(
   "uselessFixedRelation",
 )
-
-///|
-/// `uselessFixedRelation`
-fn uselessfixedrelation(
-  x : Size,
-) -> ((@list.List[Element]) -> Bool? raise) {
-  uselessfixedrelation_c.get()(x)
-}
 
 ///|
 /// emptyFunctions
@@ -7929,19 +5854,6 @@ fn peekfunctionfixed(
 }
 
 ///|
-/// `peekRelationFixed`
-fn peekrelationfixed(
-  x3345 : Fixed,
-  x3346 : (String, Int64),
-) -> FixedRelation? {
-  let fix = x3345
-  let name_arity = x3346
-  match fix {
-    { relations: rels, .. } => rels.get(name_arity)
-  }
-}
-
-///|
 /// `getFunctionFixed`
 fn getfunctionfixed(
   x3347 : Fixed,
@@ -7952,20 +5864,6 @@ fn getfunctionfixed(
   match peekfunctionfixed(fix, name_arity) {
     Some(f) => f
     None => uselessfixedfunction
-  }
-}
-
-///|
-/// `getRelationFixed`
-pub fn getrelationfixed(
-  x3350 : Fixed,
-  x3351 : (String, Int64),
-) -> FixedRelation {
-  let fix = x3350
-  let name_arity = x3351
-  match peekrelationfixed(fix, name_arity) {
-    Some(rel) => rel
-    None => uselessfixedrelation
   }
 }
 
@@ -7984,25 +5882,6 @@ fn insertfunctionfixed(
     { functions: fns, relations: rels } => {
       let fns_1 = smap_insert(fns, name_arity_fun)
       Fixed::{ functions: fns_1, relations: rels, }
-    }
-  }
-}
-
-///|
-/// `insertRelationFixed`
-pub fn insertrelationfixed(
-  x3355 : Fixed,
-  x3356 : (
-    (String, Int64),
-    (Size) -> ((@list.List[Int64]) -> Bool? raise),
-  ),
-) -> Fixed {
-  let fix = x3355
-  let name_arity_rel = x3356
-  match fix {
-    { functions: fns, relations: rels } => {
-      let rels_1 = smap_insert(rels, name_arity_rel)
-      Fixed::{ functions: fns, relations: rels_1, }
     }
   }
 }
@@ -8105,8 +5984,7 @@ fn basicfixed() -> Fixed {
 
 ///|
 /// `fixedMap`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct FixedMap {
+priv struct FixedMap {
   functionmap : @sorted_map.SortedMap[NameArity, Name]
   relationmap : @sorted_map.SortedMap[NameArity, Name]
 }
@@ -10573,8 +8451,7 @@ fn listfixed() -> Fixed {
 
 ///|
 /// `valuation`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Valuation {
+priv enum Valuation {
   Valuation(@sorted_map.SortedMap[Name, Element])
 }
 
@@ -10756,8 +8633,7 @@ fn cunknown() -> Int64 {
 
 ///|
 /// `table`
-#derive(Eq, Debug)
-pub(all) enum Table {
+priv enum Table {
   Forgetful_table
   Array_table(FixedArray[Int64])
 }
@@ -10832,7 +8708,7 @@ fn updatetable(
 
 ///|
 /// `tables`
-pub(all) struct Tables {
+priv struct Tables {
   domainsize : Int64
   rangesize : Int64
   tablemap : Ref[@sorted_map.SortedMap[NameArity, Table]]
@@ -10913,14 +8789,14 @@ fn updatetables(
 
 ///|
 /// `parameters`
-pub(all) struct Parameters {
+priv struct Parameters {
   sizep : Int64
   fixed : Fixed
 }
 
 ///|
 /// `model`
-pub(all) struct Model {
+priv struct Model {
   sizem : Int64
   fixedfunctions : @sorted_map.SortedMap[NameArity, (@list.List[Element]) -> Element? raise]
   fixedrelations : @sorted_map.SortedMap[NameArity, (@list.List[Element]) -> Bool? raise]
@@ -10966,14 +8842,6 @@ fn newmodel(x3873 : Parameters) -> Model raise {
 fn msize(x3878 : Model) -> Int64 {
   match x3878 {
     { sizem: vn, .. } => vn
-  }
-}
-
-///|
-/// `psize`
-pub fn psize(x3879 : Parameters) -> Int64 {
-  match x3879 {
-    { sizep: vn, .. } => vn
   }
 }
 
@@ -11170,27 +9038,6 @@ fn interpretatom(
 }
 
 ///|
-/// `interpretFormula`
-fn interpretformula(
-  x3900 : Model,
-) -> ((Valuation) -> ((Formula) -> Bool raise) raise) {
-  let vm = x3900
-  let vn = msize(vm)
-  let interpret = (x3902 : Valuation, x3903 : Formula) => {
-    interpret_l(vm, vn, x3902, x3903)
-  }
-  let _ = (
-    x3905 : Valuation,
-    x3906 : Formula,
-    x3907 : String,
-    x3908 : Int64,
-  ) => interpret_p_l(vm, vn, x3905, x3906, x3907, x3908)
-  fn(x3909 : Valuation) -> ((Formula) -> Bool raise) {
-    fn(x3910 : Formula) -> Bool raise { interpret(x3909, x3910) }
-  }
-}
-
-///|
 fn interpret_l(
   vm : Model,
   vn : Int64,
@@ -11209,8 +9056,6 @@ fn interpret_l(
   let vv = x3902
   let fm = x3903
   match fm {
-    Formula::True => true
-    Formula::False => false
     Formula::Atom(atm) => interpretatom(vm, vv, atm)
     Formula::Not(p) => !interpret(vv, p)
     Formula::Or(p_1, q) => interpret(vv, p_1) || interpret(vv, q)
@@ -11336,106 +9181,6 @@ fn[TA] check(
 }
 
 ///|
-/// `checkAtom`
-pub fn checkatom(
-  x3925 : Int64?,
-  x3926 : Model,
-  x3927 : (String, @list.List[Term]),
-) -> (Int64, Int64) raise {
-  let maxchecks = x3925
-  let vm = x3926
-  let atm = x3927
-  check(
-    fn(
-      x3928 : Model,
-    ) -> ((Valuation) -> (((String, @list.List[Term])) -> Bool raise) raise) {
-      fn(
-        x3929 : Valuation,
-      ) -> (((String, @list.List[Term])) -> Bool raise) {
-        fn(x3930 : (String, @list.List[Term])) -> Bool raise {
-          interpretatom(x3928, x3929, x3930)
-        }
-      }
-    },
-    maxchecks,
-    vm,
-    freevars_v2(atm),
-    atm,
-  )
-}
-
-///|
-/// `checkFormula`
-pub fn checkformula(
-  x3931 : Int64?,
-  x3932 : Model,
-  x3933 : Formula,
-) -> (Int64, Int64) raise {
-  let maxchecks = x3931
-  let vm = x3932
-  let fm = x3933
-  check(x => interpretformula(x), maxchecks, vm, freevars_v3(fm), fm)
-}
-
-///|
-/// `checkLiteral`
-pub fn checkliteral(
-  x3934 : Int64?,
-  x3935 : Model,
-  x3936 : (Bool, (String, @list.List[Term])),
-) -> (Int64, Int64) raise {
-  let maxchecks = x3934
-  let vm = x3935
-  let lit = x3936
-  check(
-    fn(
-      x3937 : Model,
-    ) -> ((Valuation) -> (((Bool, (String, @list.List[Term]))) -> Bool raise) raise) {
-      fn(
-        x3938 : Valuation,
-      ) -> (((Bool, (String, @list.List[Term]))) -> Bool raise) {
-        fn(x3939 : (Bool, (String, @list.List[Term]))) -> Bool raise {
-          interpretliteral(x3937, x3938, x3939)
-        }
-      }
-    },
-    maxchecks,
-    vm,
-    freevars_v4(lit),
-    lit,
-  )
-}
-
-///|
-/// `checkClause`
-pub fn checkclause(
-  x3940 : Int64?,
-  x3941 : Model,
-  x3942 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> (Int64, Int64) raise {
-  let maxchecks = x3940
-  let vm = x3941
-  let cl = x3942
-  check(
-    fn(
-      x3943 : Model,
-    ) -> ((Valuation) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise) raise) {
-      fn(
-        x3944 : Valuation,
-      ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise) {
-        fn(x3945 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> Bool raise {
-          interpretclause(x3943, x3944, x3945)
-        }
-      }
-    },
-    maxchecks,
-    vm,
-    freevars_v5(cl),
-    cl,
-  )
-}
-
-///|
 /// `updateFunction`
 fn updatefunction(
   x3946 : Model,
@@ -11470,7 +9215,7 @@ fn updaterelation(
 ///|
 /// `modelTerm`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum ModelTerm {
+priv enum ModelTerm {
   Model_var
   Model_fn(FunctionName, @list.List[ModelTerm], @list.List[Int64])
 }
@@ -11499,8 +9244,7 @@ fn modelterm(
 
 ///|
 /// `perturbation`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Perturbation {
+priv enum Perturbation {
   Function_perturbation((FunctionName, @list.List[Element]), Element)
   Relation_perturbation((RelationName, @list.List[Element]), Bool)
 }
@@ -11716,45 +9460,6 @@ fn pickperturb(
 }
 
 ///|
-/// `perturbTerm`
-pub fn perturbterm(
-  x3990 : Model,
-  x3991 : Valuation,
-  x3992 : (Term, @list.List[Int64]),
-) -> Unit raise {
-  let vm = x3990
-  let vv = x3991
-  let (tm, target) = x3992
-  pickperturb(vm, pertterm(vm, target, modelterm(vm, vv)(tm).0, @list.List([])))
-}
-
-///|
-/// `perturbAtom`
-pub fn perturbatom(
-  x3993 : Model,
-  x3994 : Valuation,
-  x3995 : ((String, @list.List[Term]), Bool),
-) -> Unit raise {
-  let vm = x3993
-  let vv = x3994
-  let (atm, target) = x3995
-  pickperturb(vm, pertatom(vm, vv, target, atm, @list.List([])))
-}
-
-///|
-/// `perturbLiteral`
-pub fn perturbliteral(
-  x3996 : Model,
-  x3997 : Valuation,
-  x3998 : (Bool, (String, @list.List[Term])),
-) -> Unit raise {
-  let vm = x3996
-  let vv = x3997
-  let lit = x3998
-  pickperturb(vm, pertliteral(vm, vv, (lit, @list.List([]))))
-}
-
-///|
 /// `perturbClause`
 fn perturbclause(
   x3999 : Model,
@@ -11792,15 +9497,9 @@ fn step_203() -> Unit {
 let anonymousvar_c : @lib.Cell[Term] = @lib.Cell::new("anonymousVar")
 
 ///|
-/// `anonymousVar`
-fn anonymousvar() -> Term {
-  anonymousvar_c.get()
-}
-
-///|
 /// `qterm`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Qterm {
+priv enum Qterm {
   Var
   Fn(NameArity, @list.List[Qterm])
 }
@@ -11852,33 +9551,11 @@ fn compareqterm(x4006 : Qterm, x4007 : Qterm) -> Int64 raise {
 }
 
 ///|
-/// `compareFnQterm`
-fn comparefnqterm(
-  x4008 : ((String, Int64), @list.List[Qterm]),
-  x4009 : ((String, Int64), @list.List[Qterm]),
-) -> Int64 raise {
-  let f1 = x4008
-  let f2 = x4009
-  fncmp(f1, f2, @list.List([]))
-}
-
-///|
 /// `equalQterm`
 fn equalqterm(x4010 : Qterm, x4011 : Qterm) -> Bool raise {
   let q1 = x4010
   let q2 = x4011
   compareqterm(q1, q2) == 0L
-}
-
-///|
-/// `equalFnQterm`
-pub fn equalfnqterm(
-  x4012 : ((String, Int64), @list.List[Qterm]),
-  x4013 : ((String, Int64), @list.List[Qterm]),
-) -> Bool raise {
-  let f1 = x4012
-  let f2 = x4013
-  comparefnqterm(f1, f2) == 0L
 }
 
 ///|
@@ -11891,26 +9568,6 @@ fn termtoqterm(x4014 : Term) -> Qterm raise {
       Qterm::Fn((f, Int::to_int64(@lib.length(l))), t4015)
     }
   }
-}
-
-///|
-/// `qm`
-fn qm(x4016 : @list.List[(Qterm, Qterm)]) -> Bool raise {
-  match x4016 {
-    Empty => true
-    More((Qterm::Var, _), tail=rest) => qm(rest)
-    More((Qterm::Fn(_, _), Qterm::Var), tail=_) => false
-    More((Qterm::Fn(f, a), Qterm::Fn(g, b)), tail=rest_1) =>
-      equal_v10(f, g) && qm(@lib.zip(a, b).concat(rest_1))
-  }
-}
-
-///|
-/// `matchQtermQterm`
-pub fn matchqtermqterm(x4017 : Qterm, x4018 : Qterm) -> Bool raise {
-  let qtm = x4017
-  let qtm_p = x4018
-  qm(@list.List([(qtm, qtm_p)]))
 }
 
 ///|
@@ -12043,25 +9700,15 @@ fn unifyqtermterm(
 }
 
 ///|
-/// `qtermToTerm`
-pub fn qtermtoterm(x4038 : Qterm) -> Term raise {
-  match x4038 {
-    Qterm::Var => anonymousvar()
-    Qterm::Fn((f, _), l) => Term::Fn((f, @lib.map(qtermtoterm, l)))
-  }
-}
-
-///|
 /// `parameters`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct Parameters1 {
+priv struct Parameters1 {
   fifo : Bool
 }
 
 ///|
 /// `net`
 #derive(Eq, Compare, Hash, Debug)
-pub(all) enum Net[TA] {
+priv enum Net[TA] {
   Result(@list.List[TA])
   Single(Qterm, Net[TA])
   Multiple(Net[TA]?, @sorted_map.SortedMap[NameArity, Net[TA]])
@@ -12069,8 +9716,7 @@ pub(all) enum Net[TA] {
 
 ///|
 /// `termNet`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum TermNet[TA] {
+priv enum TermNet[TA] {
   Net(Parameters1, Int64, (Int64, Net[(Int64, TA)])?)
 }
 
@@ -12237,24 +9883,6 @@ fn[TA] insert_v10(
 }
 
 ///|
-/// `fromList`
-pub fn[TA] fromlist_v18(
-  x4063 : Parameters1,
-  x4064 : @list.List[(Term, TA)],
-) -> TermNet[TA] raise {
-  let parm = x4063
-  let l = x4064
-  foldl(
-    fn(x4065 : ((Term, TA), TermNet[TA])) -> TermNet[TA] raise {
-      let (tm_a, n) = x4065
-      insert_v10(n)(tm_a)
-    },
-    newnet(parm),
-    l,
-  )
-}
-
-///|
 /// `filter`
 fn[TA] filter_v27(
   x4066 : (TA) -> Bool raise,
@@ -12309,13 +9937,6 @@ fn[TA, TB] filt_l(
       }
     }
   }
-}
-
-///|
-/// `toString`
-pub fn[TA] tostring_v9(x4072 : TermNet[TA]) -> String {
-  let net = x4072
-  "Term_net[" + (Int64::to_string(size_v19(net)) + "]")
 }
 
 ///|
@@ -13067,29 +10688,13 @@ fn atomtoterm(x4148 : (String, @list.List[Term])) -> Term {
 }
 
 ///|
-/// `termToAtom`
-pub fn termtoatom(x4149 : Term) -> (Name, @list.List[Term]) raise {
-  match x4149 {
-    Term::Var(_) => raise Bug::Bug("Atom_net.termToAtom")
-    Term::Fn(atom_1) => atom_1
-  }
-}
-
-///|
 /// `atomNet`
-pub type AtomNet[TA] = TermNet[TA]
+type AtomNet[TA] = TermNet[TA]
 
 ///|
 /// `newNet`
 fn[TA] newnet_v1(x : Parameters1) -> TermNet[TA] {
   let f : (Parameters1) -> TermNet[TA] = newnet
-  f(x)
-}
-
-///|
-/// `size`
-fn[TA] size_v20(x : TermNet[TA]) -> Int64 {
-  let f : (TermNet[TA]) -> Int64 = size_v19
   f(x)
 }
 
@@ -13106,39 +10711,12 @@ fn[TA] insert_v11(
 }
 
 ///|
-/// `fromList`
-pub fn[TA] fromlist_v19(
-  x4153 : Parameters1,
-  x4154 : @list.List[((String, @list.List[Term]), TA)],
-) -> TermNet[TA] raise {
-  let parm = x4153
-  let l = x4154
-  foldl(
-    fn(
-      x4155 : (((String, @list.List[Term]), TA), TermNet[TA]),
-    ) -> TermNet[TA] raise {
-      let (atm_a, n) = x4155
-      insert_v11(n, atm_a)
-    },
-    newnet_v1(parm),
-    l,
-  )
-}
-
-///|
 /// `filter`
 fn[TA] filter_v28(
   x : (TA) -> Bool raise,
 ) -> ((TermNet[TA]) -> TermNet[TA] raise) {
   let f : ((TA) -> Bool raise) -> ((TermNet[TA]) -> TermNet[TA] raise) = filter_v27
   f(x)
-}
-
-///|
-/// `toString`
-pub fn[TA] tostring_v10(x4156 : TermNet[TA]) -> String {
-  let net = x4156
-  "Atom_net[" + (Int64::to_string(size_v20(net)) + "]")
 }
 
 ///|
@@ -13150,17 +10728,6 @@ fn[TA] matchnet_v1(
   let net = x4157
   let atm = x4158
   matchnet(net, atomtoterm(atm))
-}
-
-///|
-/// `matched`
-fn[TA] matched_v1(
-  x4159 : TermNet[TA],
-  x4160 : (String, @list.List[Term]),
-) -> @list.List[TA] raise {
-  let net = x4159
-  let atm = x4160
-  matched(net, atomtoterm(atm))
 }
 
 ///|
@@ -13176,8 +10743,7 @@ fn[TA] unify_v4(
 
 ///|
 /// `literalNet`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct LiteralNet[TA] {
+priv struct LiteralNet[TA] {
   positive : AtomNet[TA]
   negative : AtomNet[TA]
 }
@@ -13188,30 +10754,6 @@ fn[TA] newnet_v2(x4163 : Parameters1) -> LiteralNet[TA] {
   let parm = x4163
   let t4164 = newnet_v1(parm)
   LiteralNet::{ positive: newnet_v1(parm), negative: t4164, }
-}
-
-///|
-/// `pos`
-fn[TA] pos(x4165 : LiteralNet[TA]) -> Int64 {
-  match x4165 {
-    { positive: positive_1, .. } => size_v20(positive_1)
-  }
-}
-
-///|
-/// `neg`
-fn[TA] neg(x4166 : LiteralNet[TA]) -> Int64 {
-  match x4166 {
-    { negative: negative_1, .. } => size_v20(negative_1)
-  }
-}
-
-///|
-/// `size`
-fn[TA] size_v21(x4167 : LiteralNet[TA]) -> Int64 {
-  let net = x4167
-  let t4168 = neg(net)
-  (pos(net) + t4168)
 }
 
 ///|
@@ -13241,26 +10783,6 @@ fn[TA] insert_v12(
 }
 
 ///|
-/// `fromList`
-pub fn[TA] fromlist_v20(
-  x4171 : Parameters1,
-  x4172 : @list.List[((Bool, (String, @list.List[Term])), TA)],
-) -> LiteralNet[TA] raise {
-  let parm = x4171
-  let l = x4172
-  foldl(
-    fn(
-      x4173 : (((Bool, (String, @list.List[Term])), TA), LiteralNet[TA]),
-    ) -> LiteralNet[TA] raise {
-      let (lit_a, n) = x4173
-      insert_v12(n)(lit_a)
-    },
-    newnet_v2(parm),
-    l,
-  )
-}
-
-///|
 /// `filter`
 fn[TA] filter_v29(
   x4174 : (TA) -> Bool raise,
@@ -13276,13 +10798,6 @@ fn[TA] filter_v29(
 }
 
 ///|
-/// `toString`
-pub fn[TA] tostring_v11(x4177 : LiteralNet[TA]) -> String {
-  let net = x4177
-  "Literal_net[" + (Int64::to_string(size_v21(net)) + "]")
-}
-
-///|
 /// `matchNet`
 fn[TA] matchnet_v2(
   x4178 : LiteralNet[TA],
@@ -13293,22 +10808,6 @@ fn[TA] matchnet_v2(
         match x4179 {
           (true, atm) => matchnet_v1(positive_1, atm)
           (false, atm_1) => matchnet_v1(negative_1, atm_1)
-        }
-      }
-  }
-}
-
-///|
-/// `matched`
-pub fn[TA] matched_v2(
-  x4180 : LiteralNet[TA],
-) -> (((Bool, (Name, @list.List[Term]))) -> @list.List[TA] raise) {
-  match x4180 {
-    { positive: positive_1, negative: negative_1 } =>
-      fn(x4181 : (Bool, (String, @list.List[Term]))) -> @list.List[TA] raise {
-        match x4181 {
-          (true, atm) => matched_v1(positive_1, atm)
-          (false, atm_1) => matched_v1(negative_1, atm_1)
         }
       }
   }
@@ -13448,15 +10947,15 @@ fn incompatible(
 
 ///|
 /// `clauseId`
-pub type ClauseId = Int64
+type ClauseId = Int64
 
 ///|
 /// `clauseLength`
-pub type ClauseLength = Int64
+type ClauseLength = Int64
 
 ///|
 /// `idSet` — stored as `(ClauseLength, ClauseId)` so `SortedSet` orders by length then id.
-pub type IdSet = @sorted_set.SortedSet[(ClauseLength, ClauseId)]
+type IdSet = @sorted_set.SortedSet[(ClauseLength, ClauseId)]
 
 ///|
 /// `idSetEmpty`
@@ -13505,8 +11004,7 @@ fn idsetintersect(
 
 ///|
 /// `nonunit_t`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct NonunitT[TA] {
+priv struct NonunitT[TA] {
   nextid : ClauseId
   clauses : @sorted_map.SortedMap[Int64, (@list.List[Literal], Clause, TA)]
   fstlits : LiteralNet[(ClauseId, ClauseLength)]
@@ -13515,8 +11013,7 @@ pub(all) struct NonunitT[TA] {
 
 ///|
 /// `subsume`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct Subsume[TA] {
+priv struct Subsume[TA] {
   empty : @list.List[(Clause, Subst, TA)]
   unitn : LiteralNet[(Literal, Clause, TA)]
   nonunit : NonunitT[TA]
@@ -13538,18 +11035,6 @@ fn[TA] newsubsume(x4217 : Unit) -> Subsume[TA] {
     empty: @list.List([]),
     unitn: newnet_v2(Parameters1::{ fifo: false, }),
     nonunit: t4220,
-  }
-}
-
-///|
-/// `size`
-fn[TA] size_v22(x4221 : Subsume[TA]) -> Int64 {
-  match x4221 {
-    { empty: empty_1, unitn, nonunit: { clauses, .. } } => {
-      let t4223 = Int::to_int64(clauses.length())
-      let t4222 = size_v21(unitn)
-      ((Int::to_int64(@lib.length(empty_1)) + t4222) + t4223)
-    }
   }
 }
 
@@ -13719,13 +11204,6 @@ fn[TA, TD] predid_l(
 ) -> Bool {
   let (id, _) = (x4235, x4236)
   smap_indomain(id)(clauses_p)
-}
-
-///|
-/// `toString`
-pub fn[TA] tostring_v12(x4239 : Subsume[TA]) -> String {
-  let subsume = x4239
-  "Subsume{" + (Int64::to_string(size_v22(subsume)) + "}")
 }
 
 ///|
@@ -14007,19 +11485,6 @@ fn[TA] gensubsumes(
 }
 
 ///|
-/// `subsumes`
-fn[TA] subsumes(
-  x4280 : ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Subst, TA)) -> Bool raise,
-  x4281 : Subsume[TA],
-  x4282 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> (Clause, Subst, TA)? raise {
-  let pred = x4280
-  let subsume = x4281
-  let cl = x4282
-  gensubsumes(pred, subsume)(None)(cl)
-}
-
-///|
 /// `strictlySubsumes`
 fn[TA] strictlysubsumes(
   x4283 : ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Subst, TA)) -> Bool raise,
@@ -14031,27 +11496,6 @@ fn[TA] strictlysubsumes(
   let cl = x4285
   let t4286 = Some(Int::to_int64(cl.length()))
   gensubsumes(pred, subsume)(t4286)(cl)
-}
-
-///|
-/// `isSubsumed`
-pub fn[TA] issubsumed(
-  x4287 : Subsume[TA],
-  x4288 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Bool raise {
-  let subs = x4287
-  let cl = x4288
-  is_some(
-    subsumes(
-      fn(
-        _ : (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Subst, TA),
-      ) -> Bool {
-        true
-      },
-      subs,
-      cl,
-    ),
-  )
 }
 
 ///|
@@ -14073,49 +11517,6 @@ fn[TA] isstrictlysubsumed(
       cl,
     ),
   )
-}
-
-///|
-/// `clauseSubsumes`
-fn clausesubsumes(
-  x4293 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x4294 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Subst? raise {
-  let cl_p = x4293
-  let cl = x4294
-  let lits_p = sortclause(cl_p)
-  let lits = clausesym(sset_tolist(cl))
-  match
-    genclausesubsumes(
-      fn(
-        _ : (@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))], Subst, Unit),
-      ) -> Bool {
-        true
-      },
-      cl_p,
-      lits_p,
-      lits,
-      (),
-    ) {
-    Some((_, sub, _)) => Some(sub)
-    None => None
-  }
-}
-
-///|
-/// `clauseStrictlySubsumes`
-pub fn clausestrictlysubsumes(
-  x4296 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-  x4297 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Subst? raise {
-  let cl_p = x4296
-  let cl = x4297
-  let t4298 = Int::to_int64(cl.length())
-  if Int::to_int64(cl_p.length()) > t4298 {
-    None
-  } else {
-    clausesubsumes(cl_p, cl)
-  }
 }
 
 ///|
@@ -14145,7 +11546,7 @@ fn[TA] firstnotequalterm(
 
 ///|
 /// `kbo`
-pub(all) struct Kbo {
+priv struct Kbo {
   weight : (FunctionT) -> Int64 raise
   precedence : (FunctionT) -> ((FunctionT) -> Int64 raise) raise
 }
@@ -14209,8 +11610,7 @@ fn default_v1() -> Kbo {
 
 ///|
 /// `weight`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Weight {
+priv enum Weight {
   Weight(@sorted_map.SortedMap[Name, Int64], Int64)
 }
 
@@ -14237,12 +11637,6 @@ fn step_210() -> Unit {
 
 ///|
 let weightzero_c : @lib.Cell[Weight] = @lib.Cell::new("weightZero")
-
-///|
-/// `weightZero`
-pub fn weightzero() -> Weight {
-  weightzero_c.get()
-}
 
 ///|
 /// `weightIsZero`
@@ -14578,43 +11972,22 @@ fn precedencecmp_l(
 
 ///|
 /// `orient`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Orient {
+priv enum Orient {
   Left_to_right
   Right_to_left
 }
 
 ///|
-/// `toStringOrient`
-fn tostringorient(x4357 : Orient) -> String {
-  let ort = x4357
-  match ort {
-    Orient::Left_to_right => "-->"
-    Orient::Right_to_left => "<--"
-  }
-}
-
-///|
-/// `toStringOrientOption`
-pub fn tostringorientoption(x4358 : Orient?) -> String {
-  let orto = x4358
-  match orto {
-    Some(ort) => tostringorient(ort)
-    None => "<->"
-  }
-}
-
-///|
 /// `reductionOrder`
-pub type ReductionOrder = (Term) -> ((Term) -> Int64? raise) raise
+type ReductionOrder = (Term) -> ((Term) -> Int64? raise) raise
 
 ///|
 /// `equationId`
-pub type EquationId = Int64
+type EquationId = Int64
 
 ///|
 /// `rewrite_t`
-pub(all) struct RewriteT {
+priv struct RewriteT {
   order : ReductionOrder
   known : @sorted_map.SortedMap[Int64, (Equation, Orient?)]
   redexes : TermNet[(EquationId, Orient)]
@@ -14624,7 +11997,7 @@ pub(all) struct RewriteT {
 
 ///|
 /// `rewrite`
-pub(all) enum Rewrite {
+priv enum Rewrite {
   Rewrite(RewriteT)
 }
 
@@ -14691,84 +12064,6 @@ fn peek_v11(
 }
 
 ///|
-/// `size`
-pub fn size_v23(x4368 : Rewrite) -> Int64 {
-  match x4368 {
-    Rewrite::Rewrite({ known, .. }) => Int::to_int64(known.length())
-  }
-}
-
-///|
-/// `equations`
-pub fn equations(x4369 : Rewrite) -> @list.List[Equation] raise {
-  match x4369 {
-    Rewrite::Rewrite({ known, .. }) =>
-      smap_foldr(fn(
-        x4370 : (
-          Int64,
-          (((Term, Term), Thm), Orient?),
-          @list.List[((Term, Term), Thm)],
-        ),
-      ) -> @list.List[((Term, Term), Thm)] {
-        let (_, (eqn, _), eqns) = x4370
-        eqns.prepend(eqn)
-      })(@list.List([]))(known)
-  }
-}
-
-///|
-/// `termReducible`
-fn[TA : Compare] termreducible(
-  x4371 : (Term) -> ((Term) -> Int64? raise) raise,
-  x4372 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
-  x4373 : TA,
-) -> ((Term) -> Bool raise) {
-  let order = x4371
-  let known = x4372
-  let id = x4373
-  let knownred : (Term) -> (((TA, (((Term, Term), Thm), Orient?))) -> Bool raise) raise = fn(
-    x4380 : Term,
-  ) -> (((TA, (((Term, Term), Thm), Orient?))) -> Bool raise) {
-    let tm_1 = x4380
-    fn(x4381 : (TA, (((Term, Term), Thm), Orient?))) -> Bool raise {
-      let (eqnid, (eqn, ort)) = x4381
-      eqnid != id &&
-      (
-        (
-          ort != Some(Orient::Right_to_left) &&
-          ((x4375, x4376) => eqnred_l(order, x4375, x4376))(eqn, tm_1)
-        ) ||
-        (
-          ort != Some(Orient::Left_to_right) &&
-          ((x4375, x4376) => eqnred_l(order, x4375, x4376))(symeqn(eqn), tm_1)
-        )
-      )
-    }
-  }
-  let termred = (x4382 : Term) => termred_l(knownred, known, x4382)
-  let _ = (x4383 : Term) => subtermred_l(knownred, known, x4383)
-  termred
-}
-
-///|
-fn[TB] eqnred_l(
-  order : (Term) -> ((Term) -> Int64? raise) raise,
-  x4375 : ((Term, Term), TB),
-  x4376 : Term,
-) -> Bool raise {
-  let ((l, r), _) = x4375
-  let tm = x4376
-  match total((x4377 : Term) => matchterms(empty_v13(), l, x4377), tm) {
-    None => false
-    Some(sub) => {
-      let t4379 = Some(1L)
-      let t4378 = subst(normalize(sub))(r)
-      order(tm)(t4378) == t4379
-    }
-  }
-}
-
-///|
 fn[TA] termred_l(
   knownred : (Term) -> (((TA, (((Term, Term), Thm), Orient?))) -> Bool raise) raise,
   known : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
@@ -14790,54 +12085,6 @@ fn[TA] subtermred_l(
     Term::Var(_) => false
     Term::Fn((_, tms)) => @lib.exists(termred, tms)
   }
-}
-
-///|
-/// `literalReducible`
-fn[TA : Compare] literalreducible(
-  x4384 : (Term) -> ((Term) -> Int64? raise) raise,
-  x4385 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
-  x4386 : TA,
-  x4387 : (Bool, (String, @list.List[Term])),
-) -> Bool raise {
-  let order = x4384
-  let known = x4385
-  let id = x4386
-  let lit = x4387
-  let t4388 = arguments_v1(lit)
-  @lib.exists(termreducible(order, known, id), t4388)
-}
-
-///|
-/// `literalsReducible`
-fn[TA : Compare] literalsreducible(
-  x4389 : (Term) -> ((Term) -> Int64? raise) raise,
-  x4390 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
-  x4391 : TA,
-  x4392 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-) -> Bool raise {
-  let order = x4389
-  let known = x4390
-  let id = x4391
-  let lits = x4392
-  sset_exists((x4393 : (Bool, (String, @list.List[Term]))) => {
-    literalreducible(order, known, id, x4393)
-  })(lits)
-}
-
-///|
-/// `thmReducible`
-pub fn[TA : Compare] thmreducible(
-  x4394 : (Term) -> ((Term) -> Int64? raise) raise,
-  x4395 : @sorted_map.SortedMap[TA, (((Term, Term), Thm), Orient?)],
-  x4396 : TA,
-  x4397 : Thm,
-) -> Bool raise {
-  let order = x4394
-  let known = x4395
-  let id = x4396
-  let th = x4397
-  literalsreducible(order, known, id, clause(th))
 }
 
 ///|
@@ -14922,33 +12169,6 @@ fn add_v29(x4406 : Rewrite) -> (((Int64, Equation)) -> Rewrite raise) {
           }
         }
       }
-  }
-}
-
-///|
-/// `uncurriedAdd`
-fn uncurriedadd_v1(
-  x4408 : (Int64, ((Term, Term), Thm)),
-  x4409 : Rewrite,
-) -> Rewrite raise {
-  let (eqn, rw) = (x4408, x4409)
-  add_v29(rw)(eqn)
-}
-
-///|
-/// `addList`
-pub fn addlist_v1(
-  x4410 : Rewrite,
-) -> ((@list.List[(Int64, Equation)]) -> Rewrite raise) {
-  let rw = x4410
-  (x4413 : @list.List[(Int64, ((Term, Term), Thm))]) => {
-    foldl(
-      fn(x4412 : ((Int64, ((Term, Term), Thm)), Rewrite)) -> Rewrite raise {
-        uncurriedadd_v1(x4412.0, x4412.1)
-      },
-      rw,
-      x4413,
-    )
   }
 }
 
@@ -15061,27 +12281,6 @@ fn rewridconv_p(
 }
 
 ///|
-/// `rewriteIdConv'`
-fn rewriteidconv_p(
-  x4434 : (Term) -> ((Term) -> Int64? raise) raise,
-  x4435 : @sorted_map.SortedMap[Int64, (((Term, Term), Thm), Orient?)],
-  x4436 : TermNet[(Int64, Orient)],
-  x4437 : Int64,
-) -> ((Term) -> (Term, Thm) raise) {
-  let order = x4434
-  let known = x4435
-  let redexes_1 = x4436
-  let id = x4437
-  if known.is_empty() {
-    allconv
-  } else {
-    repeattopdownconv((x4439 : Term) => {
-      rewridconv_p(order, known, redexes_1, id, x4439)
-    })
-  }
-}
-
-///|
 /// `mkNeqConv`
 fn mkneqconv(
   x4440 : (Term) -> ((Term) -> Int64? raise) raise,
@@ -15120,7 +12319,7 @@ fn mkneqconv(
 
 ///|
 /// `neqConvs`
-pub(all) enum NeqConvs {
+priv enum NeqConvs {
   Neq_convs(@sorted_map.SortedMap[Literal, Conv])
 }
 
@@ -15433,119 +12632,6 @@ fn rewriteidrule_p(
   let id = x4495
   let th = x4496
   rewriteidliteralsrule_p(order, known, redexes_1, id, clause(th), th)
-}
-
-///|
-/// `rewrIdConv`
-fn rewridconv(
-  x4497 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((Term) -> (
-  Term,
-  Thm,
-) raise) raise) raise) {
-  match x4497 {
-    Rewrite::Rewrite({ known, redexes: redexes_1, .. }) =>
-      fn(
-        x4498 : (Term) -> ((Term) -> Int64? raise) raise,
-      ) -> ((Int64) -> ((Term) -> (Term, Thm) raise) raise) {
-        let order = x4498
-        fn(x4502 : Int64) -> ((Term) -> (Term, Thm) raise) {
-          fn(x4503 : Term) -> (Term, Thm) raise {
-            ((x4500 : Int64, x4501 : Term) => {
-              rewridconv_p(order, known, redexes_1, x4500, x4501)
-            })(x4502, x4503)
-          }
-        }
-      }
-  }
-}
-
-///|
-/// `rewrConv`
-pub fn rewrconv_v1(
-  x4504 : Rewrite,
-  x4505 : (Term) -> ((Term) -> Int64? raise) raise,
-) -> ((Term) -> (Term, Thm) raise) raise {
-  let rewrite = x4504
-  let order = x4505
-  rewridconv(rewrite)(order)(-1L)
-}
-
-///|
-/// `rewriteIdConv`
-fn rewriteidconv(
-  x4507 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((Term) -> (
-  Term,
-  Thm,
-) raise) raise) raise) {
-  match x4507 {
-    Rewrite::Rewrite({ known, redexes: redexes_1, .. }) =>
-      fn(
-        x4508 : (Term) -> ((Term) -> Int64? raise) raise,
-      ) -> ((Int64) -> ((Term) -> (Term, Thm) raise) raise) {
-        let order = x4508
-        (x4510 : Int64) => rewriteidconv_p(order, known, redexes_1, x4510)
-      }
-  }
-}
-
-///|
-/// `rewriteConv`
-pub fn rewriteconv(
-  x4511 : Rewrite,
-  x4512 : (Term) -> ((Term) -> Int64? raise) raise,
-) -> ((Term) -> (Term, Thm) raise) raise {
-  let rewrite = x4511
-  let order = x4512
-  rewriteidconv(rewrite)(order)(-1L)
-}
-
-///|
-/// `rewriteIdLiteralsRule`
-fn rewriteidliteralsrule(
-  x4514 : Rewrite,
-) -> (((Term) -> ((Term) -> Int64? raise) raise) -> ((Int64) -> ((
-  @sorted_set.SortedSet[Literal],
-) -> ((Thm) -> Thm raise) raise) raise) raise) {
-  match x4514 {
-    Rewrite::Rewrite({ known, redexes: redexes_1, .. }) =>
-      fn(
-        x4515 : (Term) -> ((Term) -> Int64? raise) raise,
-      ) -> ((Int64) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((Thm) -> Thm raise) raise) raise) {
-        let order = x4515
-        fn(
-          x4520 : Int64,
-        ) -> ((@sorted_set.SortedSet[(Bool, (String, @list.List[Term]))]) -> ((Thm) -> Thm raise) raise) {
-          fn(
-            x4521 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-          ) -> ((Thm) -> Thm raise) {
-            fn(x4522 : Thm) -> Thm raise {
-              ((
-                x4517 : Int64,
-                x4518 : @sorted_set.SortedSet[(Bool, (String, @list.List[Term]))],
-                x4519 : Thm,
-              ) => {
-                rewriteidliteralsrule_p(
-                  order, known, redexes_1, x4517, x4518, x4519,
-                )
-              })(x4520, x4521, x4522)
-            }
-          }
-        }
-      }
-  }
-}
-
-///|
-/// `rewriteLiteralsRule`
-pub fn rewriteliteralsrule(
-  x4523 : Rewrite,
-  x4524 : (Term) -> ((Term) -> Int64? raise) raise,
-) -> ((@sorted_set.SortedSet[Literal]) -> ((Thm) -> Thm raise) raise) raise {
-  let rewrite = x4523
-  let order = x4524
-  rewriteidliteralsrule(rewrite)(order)(-1L)
 }
 
 ///|
@@ -16038,13 +13124,6 @@ fn reduce_p(x4602 : Rewrite) -> (Rewrite, @list.List[Int64]) raise {
 }
 
 ///|
-/// `reduce`
-pub fn reduce(x4603 : Rewrite) -> Rewrite raise {
-  let rw = x4603
-  reduce_p(rw).0
-}
-
-///|
 /// `addEqn`
 fn addeqn(
   x4604 : (Int64, ((Term, Term), Thm)),
@@ -16098,19 +13177,12 @@ let rewrite_c : @lib.Cell[(@list.List[Equation]) -> ((Thm) -> Thm raise) raise] 
 )
 
 ///|
-/// `rewrite`
-pub fn rewrite(x : @list.List[Equation]) -> ((Thm) -> Thm raise) raise {
-  rewrite_c.get()(x)
-}
-
-///|
 /// `unitThm`
-pub type UnitThm = (Literal, Thm)
+type UnitThm = (Literal, Thm)
 
 ///|
 /// `units`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Units {
+priv enum Units {
   Units(LiteralNet[UnitThm])
 }
 
@@ -16127,21 +13199,6 @@ let empty_v26_c : @lib.Cell[Units] = @lib.Cell::new("empty")
 /// `empty`
 fn empty_v26() -> Units {
   empty_v26_c.get()
-}
-
-///|
-/// `size`
-fn size_v24(x4616 : Units) -> Int64 {
-  match x4616 {
-    Units::Units(net) => size_v21(net)
-  }
-}
-
-///|
-/// `toString`
-pub fn tostring_v13(x4617 : Units) -> String {
-  let units = x4617
-  "U{" + (Int64::to_string(size_v24(units)) + "}")
 }
 
 ///|
@@ -16216,14 +13273,6 @@ fn step_214() -> Unit {
 let addlist_v2_c : @lib.Cell[
   (Units) -> ((@list.List[(Literal, Thm)]) -> Units raise) raise,
 ] = @lib.Cell::new("addList")
-
-///|
-/// `addList`
-pub fn addlist_v2(
-  x : Units,
-) -> ((@list.List[(Literal, Thm)]) -> Units raise) raise {
-  addlist_v2_c.get()(x)
-}
 
 ///|
 /// `matchUnits`
@@ -16348,16 +13397,13 @@ fn newid(x : Unit) -> Int64 raise {
 
 ///|
 /// `literalOrder`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum LiteralOrder {
-  No_literal_order
-  Unsigned_literal_order
+priv enum LiteralOrder {
   Positive_literal_order
 }
 
 ///|
 /// `parameters`
-pub(all) struct Parameters4 {
+priv struct Parameters4 {
   ordering : Kbo
   orderliterals : LiteralOrder
   orderterms : Bool
@@ -16365,7 +13411,7 @@ pub(all) struct Parameters4 {
 
 ///|
 /// `clauseInfo`
-pub(all) struct ClauseInfo {
+priv struct ClauseInfo {
   parameters : Parameters4
   id : ClauseId
   thm : Thm
@@ -16373,16 +13419,8 @@ pub(all) struct ClauseInfo {
 
 ///|
 /// `clause`
-pub(all) enum Clause1 {
+priv enum Clause1 {
   Clause(ClauseInfo)
-}
-
-///|
-/// `toString`
-pub fn tostring_v14(x4644 : Clause1) -> String raise {
-  match x4644 {
-    Clause1::Clause({ id: _, thm, .. }) => tostring_v8(thm)
-  }
 }
 
 ///|
@@ -16409,14 +13447,6 @@ fn default_v2() -> Parameters4 {
 fn mk(x4645 : ClauseInfo) -> Clause1 {
   let info = x4645
   Clause1::Clause(info)
-}
-
-///|
-/// `dest`
-pub fn dest_v1(x4646 : Clause1) -> ClauseInfo {
-  match x4646 {
-    Clause1::Clause(info) => info
-  }
 }
 
 ///|
@@ -16457,14 +13487,6 @@ fn newclause(x4652 : Parameters4, x4653 : Thm) -> Clause1 raise {
 fn literals(x4654 : Clause1) -> Clause {
   let cl = x4654
   clause(thm(cl))
-}
-
-///|
-/// `isTautology`
-pub fn istautology_v1(x4655 : Clause1) -> Bool raise {
-  match x4655 {
-    Clause1::Clause({ thm: thm_1, .. }) => istautology(thm_1)
-  }
 }
 
 ///|
@@ -16548,21 +13570,6 @@ fn islargerliteral(
       ) -> (((Bool, (String, @list.List[Term]))) -> Bool raise) raise {
         let lits = x4668
         match orderliterals {
-          LiteralOrder::No_literal_order =>
-            fn(_ : (Bool, (String, @list.List[Term]))) -> Bool {
-              true
-            }
-          LiteralOrder::Unsigned_literal_order => {
-            let tms = sset_foldl(fn(
-              x4673 : ((Bool, (String, @list.List[Term])), @list.List[Term]),
-            ) -> @list.List[Term] raise {
-              addlit_l(x4673.0, x4673.1)
-            })(@list.List([]))(lits)
-            fn(x4674 : (Bool, (String, @list.List[Term]))) -> Bool raise {
-              let (_, atm_p) = x4674
-              notstrictlyless(ordering, (atomtoterms(atm_p), tms))
-            }
-          }
           LiteralOrder::Positive_literal_order =>
             match
               sset_findl(
@@ -16602,15 +13609,6 @@ fn islargerliteral(
         }
       }
   }
-}
-
-///|
-fn[TA] addlit_l(
-  x4671 : (TA, (String, @list.List[Term])),
-  x4672 : @list.List[Term],
-) -> @list.List[Term] raise {
-  let ((_, atm), acc) = (x4671, x4672)
-  atomtoterms(atm).concat(acc)
 }
 
 ///|
@@ -16955,23 +13953,21 @@ fn paramodulate(
 
 ///|
 /// `ax_cj_thm`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct AxCjThm {
+priv struct AxCjThm {
   axioms_thm : @list.List[Thm]
   conjecture_thm : @list.List[Thm]
 }
 
 ///|
 /// `ax_cj_cl`
-pub(all) struct AxCjCl {
+priv struct AxCjCl {
   axioms_cl : @list.List[Clause1]
   conjecture_cl : @list.List[Clause1]
 }
 
 ///|
 /// `simplify`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) struct Simplify {
+priv struct Simplify {
   subsumes : Bool
   reduce : Bool
   rewrites : Bool
@@ -16979,7 +13975,7 @@ pub(all) struct Simplify {
 
 ///|
 /// `parameters`
-pub(all) struct Parameters5 {
+priv struct Parameters5 {
   clause : Parameters4
   prefactor : Simplify
   postfactor : Simplify
@@ -16987,7 +13983,7 @@ pub(all) struct Parameters5 {
 
 ///|
 /// `active_t`
-pub(all) struct ActiveT {
+priv struct ActiveT {
   parameters : Parameters5
   clauses : @sorted_map.SortedMap[Int64, Clause1]
   units : Units
@@ -17001,7 +13997,7 @@ pub(all) struct ActiveT {
 
 ///|
 /// `active`
-pub(all) enum Active {
+priv enum Active {
   Active(ActiveT)
 }
 
@@ -17116,60 +14112,6 @@ fn size_v25(x4727 : Active) -> Int64 {
   match x4727 {
     Active::Active({ clauses, .. }) => Int::to_int64(clauses.length())
   }
-}
-
-///|
-/// `clauses`
-fn clauses(x4728 : Active) -> @list.List[Clause1] raise {
-  match x4728 {
-    Active::Active({ clauses: cls, .. }) =>
-      smap_foldr(fn(
-        x4732 : (Int64, Clause1, @list.List[Clause1]),
-      ) -> @list.List[Clause1] {
-        add_l_3(x4732.0, x4732.1, x4732.2)
-      })(@list.List([]))(cls)
-  }
-}
-
-///|
-fn[TA, TB] add_l_3(
-  x4729 : TB,
-  x4730 : TA,
-  x4731 : @list.List[TA],
-) -> @list.List[TA] {
-  let (_, cl, acc) = (x4729, x4730, x4731)
-  acc.prepend(cl)
-}
-
-///|
-/// `saturation`
-fn saturation(x4733 : Active) -> @list.List[Clause1] raise {
-  let active = x4733
-  let remove_1 : ((Clause1, (@list.List[Clause1], Subsume[Unit]))) -> (
-    @list.List[Clause1],
-    Subsume[Unit],
-  ) raise = fn(
-    x4734 : (Clause1, (@list.List[Clause1], Subsume[Unit])),
-  ) -> (@list.List[Clause1], Subsume[Unit]) raise {
-    let (cl, (cls, subs)) = x4734
-    let lits = literals(cl)
-    if isstrictlysubsumed(subs, lits) {
-      (cls, subs)
-    } else {
-      (cls.prepend(cl), insert_v13(subs)((lits, ())))
-    }
-  }
-  let cls_1 = clauses(active)
-  let (cls_2, _) = foldl(remove_1, (@list.List([]), newsubsume(())), cls_1)
-  let (cls_3, _) = foldl(remove_1, (@list.List([]), newsubsume(())), cls_2)
-  cls_3
-}
-
-///|
-/// `toString`
-pub fn tostring_v15(x4735 : Active) -> String {
-  let active = x4735
-  "Active{" + (Int64::to_string(size_v25(active)) + "}")
 }
 
 ///|
@@ -18214,11 +15156,11 @@ fn add_v31(
 
 ///|
 /// `weight`
-pub type Weight1 = Double
+type Weight1 = Double
 
 ///|
 /// `modelParameters`
-pub(all) struct ModelParameters {
+priv struct ModelParameters {
   model : Parameters
   initialperturbations : Int64
   maxchecks : Int64?
@@ -18228,7 +15170,7 @@ pub(all) struct ModelParameters {
 
 ///|
 /// `parameters`
-pub(all) struct Parameters6 {
+priv struct Parameters6 {
   symbolsweight : Weight1
   variablesweight : Weight1
   literalsweight : Weight1
@@ -18237,29 +15179,29 @@ pub(all) struct Parameters6 {
 
 ///|
 /// `distance`
-pub type Distance = Double
+type Distance = Double
 
 ///|
 /// Weighted clause entry ordered by ascending `weight` in a max-heap.
-pub(all) struct WeightedClause {
+priv struct WeightedClause {
   weight : Weight1
   dist : Distance
   clause : Clause1
 }
 
 ///|
-pub impl Eq for WeightedClause with fn equal(self, other) {
+impl Eq for WeightedClause with fn equal(self, other) {
   self.weight.compare(other.weight) == 0
 }
 
 ///|
-pub impl Compare for WeightedClause with fn compare(self, other) {
+impl Compare for WeightedClause with fn compare(self, other) {
   other.weight.compare(self.weight)
 }
 
 ///|
 /// `waiting_t`
-pub(all) struct WaitingT {
+priv struct WaitingT {
   parameters : Parameters6
   clauses : @priority_queue.PriorityQueue[WeightedClause]
   models : @list.List[Model]
@@ -18267,7 +15209,7 @@ pub(all) struct WaitingT {
 
 ///|
 /// `waiting`
-pub(all) enum Waiting {
+priv enum Waiting {
   Waiting(WaitingT)
 }
 
@@ -18316,22 +15258,6 @@ let default_v4_c : @lib.Cell[Parameters6] = @lib.Cell::new("default")
 /// `default`
 fn default_v4() -> Parameters6 {
   default_v4_c.get()
-}
-
-///|
-/// `size`
-fn size_v26(x4871 : Waiting) -> Int64 {
-  match x4871 {
-    Waiting::Waiting({ clauses: clauses_1, .. }) =>
-      Int::to_int64(clauses_1.length())
-  }
-}
-
-///|
-/// `toString`
-pub fn tostring_v16(x4872 : Waiting) -> String {
-  let w = x4872
-  "Waiting{" + (Int64::to_string(size_v26(w)) + "}")
 }
 
 ///|
@@ -18695,14 +15621,14 @@ fn remove_v21(x4923 : Waiting) -> ((Distance, Clause1), Waiting)? {
 
 ///|
 /// `parameters`
-pub(all) struct Parameters7 {
+priv struct Parameters7 {
   activep : Parameters5
   waitingp : Parameters6
 }
 
 ///|
 /// `resolution_t`
-pub(all) struct ResolutionT {
+priv struct ResolutionT {
   parameters : Parameters7
   active : Active
   waiting : Waiting
@@ -18710,7 +15636,7 @@ pub(all) struct ResolutionT {
 
 ///|
 /// `resolution`
-pub(all) enum Resolution {
+priv enum Resolution {
   Resolution(ResolutionT)
 }
 
@@ -18747,32 +15673,15 @@ fn newresolution(x4924 : Parameters7, x4925 : AxCjThm) -> Resolution raise {
 }
 
 ///|
-/// `active`
-pub fn active(x4926 : Resolution) -> Active {
-  match x4926 {
-    Resolution::Resolution({ active: a, .. }) => a
-  }
-}
-
-///|
-/// `waiting`
-pub fn waiting(x4927 : Resolution) -> Waiting {
-  match x4927 {
-    Resolution::Resolution({ waiting: w, .. }) => w
-  }
-}
-
-///|
 /// `decision`
-#derive(Eq, Compare, Hash, Debug)
-pub(all) enum Decision {
+priv enum Decision {
   Contradiction(Thm)
-  Satisfiable(@list.List[Thm])
+  Satisfiable
 }
 
 ///|
 /// `state`
-pub(all) enum State {
+priv enum State {
   Decided(Decision)
   Undecided(Resolution)
 }
@@ -18786,10 +15695,7 @@ fn iterate(x4928 : Resolution) -> State raise {
       { parameters, active: active_1, waiting: waiting_1 }
     ) =>
       match remove_v21(waiting_1) {
-        None => {
-          let sat = Decision::Satisfiable(@lib.map(thm, saturation(active_1)))
-          State::Decided(sat)
-        }
+        None => State::Decided(Decision::Satisfiable)
         Some(((d, cl), waiting_2)) =>
           if iscontradiction_v1(cl) {
             State::Decided(Decision::Contradiction(thm(cl)))
@@ -18804,16 +15710,6 @@ fn iterate(x4928 : Resolution) -> State raise {
             State::Undecided(res_1)
           }
       }
-  }
-}
-
-///|
-/// `loop`
-pub fn loop_(x4929 : Resolution) -> Decision raise {
-  let res = x4929
-  match iterate(res) {
-    State::Decided(dec) => dec
-    State::Undecided(res_1) => loop_(res_1)
   }
 }
 
@@ -18836,7 +15732,7 @@ fn run(x4931 : @list.List[Thm]) -> Thm raise {
   match loop__v1(res) {
     None => raise Failure("metis: timeout")
     Some(Decision::Contradiction(thm_1)) => thm_1
-    Some(Decision::Satisfiable(_)) =>
+    Some(Decision::Satisfiable) =>
       raise Failure("metis: found satisfiable assignment")
   }
 }
@@ -18869,21 +15765,9 @@ let show_types_c : @lib.Cell[(Unit) -> Unit] = @lib.Cell::new(
 )
 
 ///|
-/// `show_types`
-pub fn show_types(x : Unit) -> Unit {
-  show_types_c.get()(x)
-}
-
-///|
 let hide_types_c : @lib.Cell[(Unit) -> Unit raise] = @lib.Cell::new(
   "hide_types",
 )
-
-///|
-/// `hide_types`
-pub fn hide_types(x : Unit) -> Unit raise {
-  hide_types_c.get()(x)
-}
 
 ///|
 /// show_types, hide_types
@@ -19131,21 +16015,9 @@ let reset_consts_c : @lib.Cell[(Unit) -> Unit raise] = @lib.Cell::new(
 )
 
 ///|
-/// `reset_consts`
-pub fn reset_consts(x : Unit) -> Unit raise {
-  reset_consts_c.get()(x)
-}
-
-///|
 let fol_of_const_c : @lib.Cell[(@kernel.Term) -> Int64 raise] = @lib.Cell::new(
   "fol_of_const",
 )
-
-///|
-/// `fol_of_const`
-pub fn fol_of_const(x : @kernel.Term) -> Int64 raise {
-  fol_of_const_c.get()(x)
-}
 
 ///|
 let hol_of_const_c : @lib.Cell[(Int64) -> @kernel.Term raise] = @lib.Cell::new(
@@ -19466,7 +16338,7 @@ fn verb() -> Ref[Bool] {
 
 ///|
 /// `exception Unify`
-pub(all) suberror Unify {
+priv suberror Unify {
   Unify
 }
 
@@ -20651,28 +17523,6 @@ let split_limit_c : @lib.Cell[Ref[Int64]] = @lib.Cell::new("split_limit")
 /// `split_limit`
 fn split_limit() -> Ref[Int64] {
   split_limit_c.get()
-}
-
-///|
-/// `PRINT_TAC`
-fn print_tac(
-  x5188 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-) -> @tactics.Goalstate raise {
-  let g = x5188
-  @tactics.print_goal(g)
-  @tactics.all_tac(g)
-}
-
-///|
-/// `PRINT_ID_TAC`
-pub fn print_id_tac(
-  x5189 : String,
-  x5190 : (@list.List[(String, @kernel.Thm)], @kernel.Term),
-) -> @tactics.Goalstate raise {
-  let s = x5189
-  let g = x5190
-  @pp.print_string(s + "\n")
-  print_tac(g)
 }
 
 ///|
@@ -21966,34 +18816,6 @@ fn[K : Compare, A, B, C] smap_merge(
 }
 
 ///|
-fn[A : Compare] sset_compare(
-  s1 : @sorted_set.SortedSet[A],
-  s2 : @sorted_set.SortedSet[A],
-) -> Int64 {
-  let it1 = s1.iter()
-  let it2 = s2.iter()
-  while true {
-    match (it1.next(), it2.next()) {
-      (None, None) => return 0L
-      (None, Some(_)) => return -1L
-      (Some(_), None) => return 1L
-      (Some(a), Some(b)) => {
-        let c = a.compare(b)
-        if c != 0 {
-          return Int::to_int64(c)
-        }
-      }
-    }
-  }
-  0L
-}
-
-// ===========================================================================
-// Unified polymorphic SortedMap / SortedSet helpers (replacing duplicated
-// Map2..Map9 and Set1..Set7 functor wrappers).
-// ===========================================================================
-
-///|
 fn[K : Compare, V] smap_get(m : @sorted_map.SortedMap[K, V], k : K) -> V raise {
   match m.get(k) {
     Some(v) => v
@@ -22098,13 +18920,6 @@ fn[K, V] smap_exists(
     }
     false
   }
-}
-
-///|
-fn[A : Compare] sset_compare_fn(
-  s1 : @sorted_set.SortedSet[A],
-) -> ((@sorted_set.SortedSet[A]) -> Int64) {
-  s2 => sset_compare(s1, s2)
 }
 
 ///|
