@@ -99,17 +99,6 @@ pub fn close_in(_ic : InChannel) -> Unit {
 }
 
 ///|
-/// `String.index_opt s c`
-pub fn string_index_opt(s : String, c : Char) -> Int64? {
-  for i in 0..<s.length() {
-    if s[i].to_int() == c.to_int() {
-      return Some(i.to_int64())
-    }
-  }
-  None
-}
-
-///|
 /// hol.ml's `temp_path`: where the files handed to external programs go.
 pub let temp_path : Ref[String] = Ref::{ val: "/tmp", }
 
@@ -121,38 +110,6 @@ pub fn filename_concat(dir : String, file : String) -> String {
   } else {
     dir + "/" + file
   }
-}
-
-///|
-/// `String.split_on_char c s`: the pieces of `s` between occurrences of `c`
-/// (empty ones too; never an empty list).
-pub fn string_split_on_char(c : Char, s : String) -> @list.List[String] {
-  let parts : Array[String] = []
-  let mut start = 0
-  for i in 0..<s.length() {
-    if s[i].to_int() == c.to_int() {
-      parts.push(s[start:i].to_owned())
-      start = i + 1
-    }
-  }
-  parts.push(s[start:].to_owned())
-  @list.List(parts)
-}
-
-///|
-/// `String.map f s`
-pub fn string_map(f : (Char) -> Char raise?, s : String) -> String raise? {
-  let b = StringBuilder()
-  for c in s {
-    b.write_char(f(c))
-  }
-  b.to_string()
-}
-
-///|
-/// `Filename.is_relative`
-pub fn filename_is_relative(name : String) -> Bool {
-  !name.has_prefix("/")
 }
 
 ///|

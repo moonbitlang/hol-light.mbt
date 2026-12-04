@@ -212,7 +212,7 @@ pub fn gen_subset_interval_lemma(x58 : Int64) -> @kernel.Thm raise {
   let th0 = @bool.spec_all(((x59 : @kernel.Thm) => @bool.ispecl(@list.List([a_tm, b_tm, c_tm, d_tm]), x59))(subset_interval_imp()))
   let t60 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.in_numseg(), t60, @calc_num.arith()]))(th0)
-  let th2 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))(th1)
+  let th2 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))(th1)
   @m_taylor.my_rule(th2)
 }
 
@@ -427,7 +427,7 @@ pub fn gen_restrict_lemma(x141 : Int64, x142 : Int64, x143 : Bool) -> @kernel.Th
   let th0 = @bool.spec_all(((x149 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, y_tm, w_tm, u_tm, y_p_tm, w_p_tm]), x149))(t150))
   let t151 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.in_numseg(), t151, @calc_num.arith()]))(th0)
-  let th2 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))(th1)
+  let th2 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))(th1)
   @m_taylor.my_rule_float(th2)
 }
 
@@ -1132,7 +1132,7 @@ pub fn gen_glue_lemma(x371 : Int64, x372 : Int64) -> ((@kernel.Thm, @kernel.Thm)
     let th0 = @bool.spec_all(((x378 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, v_tm, u_tm]), x378))(lemma))
     let t379 = @m_taylor.gen_in_interval(n)
     let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), t379, @calc_num.arith()]))(th0)
-    let th2 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))(th1)
+    let th2 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))(th1)
     @m_taylor.my_rule(th2)
   }
   let t380 = gen_th(m_cell_list_pass_glue_lemma())
@@ -2323,7 +2323,7 @@ pub fn gen_increasing_lemma(x1036 : Int64, x1037 : Int64) -> @kernel.Thm raise {
   let th0 = @bool.spec_all(((x1042 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, u_tm]), x1042))(m_cell_increasing_pass_lemma()))
   let t1043 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.in_numseg(), t1043, @calc_num.arith()]))(th0)
-  let th2 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))(th1)
+  let th2 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))(th1)
   let th3 = @m_taylor.my_rule_num(th2)
   let t1046 = @lib.last(@kernel.hyp(th3))
   let t1044 = @simp.once_rewrite_rule(@list.List([@equal.gsym(zero_eq_zero_const())]))
@@ -2428,7 +2428,7 @@ pub fn gen_decreasing_lemma(x1058 : Int64, x1059 : Int64) -> @kernel.Thm raise {
   let th0 = @bool.spec_all(((x1064 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, u_tm]), x1064))(m_cell_decreasing_pass_lemma()))
   let t1065 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.in_numseg(), t1065, @calc_num.arith()]))(th0)
-  let th2 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))(th1)
+  let th2 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))(th1)
   let th3 = @m_taylor.my_rule_num(th2)
   let t1068 = @lib.last(@kernel.hyp(th3))
   let t1066 = @simp.once_rewrite_rule(@list.List([@equal.gsym(zero_eq_zero_const())]))
@@ -2518,7 +2518,7 @@ pub fn gen_convex_max_lemma(x1074 : Int64, x1075 : Int64) -> @kernel.Thm raise {
   let th0 = @bool.spec_all(((x1080 : @kernel.Thm) => @bool.ispecl(@list.List([j_tm, x_tm, z_tm, u_tm, v_tm]), x1080))(m_cell_convex_pass_lemma()))
   let t1081 = @m_taylor.gen_in_interval(n)
   let th1 = @simp.rewrite_rule(@list.List([@lib.array_get(@m_taylor.dimindex_array(), @lib.int64_to_int(n)), @iterate.in_numseg(), t1081, @calc_num.arith()]))(th0)
-  let th2 = @simp.rewrite_rule(@lib.array_to_list(@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))))(th1)
+  let th2 = @simp.rewrite_rule(@list.from_iter((@lib.array_get(@m_taylor.comp_thms_array(), @lib.int64_to_int(n))).iter()))(th1)
   let th3 = @m_taylor.my_rule_num(th2)
   let t1084 = @lib.last(@kernel.hyp(th3))
   let t1082 = @simp.once_rewrite_rule(@list.List([@equal.gsym(zero_eq_zero_const())]))
@@ -3013,7 +3013,7 @@ fn rec_verify_l(k : Ref[Int64], r_size : Int64, kk : Ref[Int64], r_size2 : Doubl
             ""
           }) + Int64::to_string(t1279)) + " (") + Bool::to_string(t1278)) + ")")
         }, mono_1)
-        @lib.report((("Mono: [" + @lib.string_concat(";", mono_strs)) + "]"))
+        @lib.report((("Mono: [" + (mono_strs).to_array().join(";")) + "]"))
         true
       }
       verify_mono(mono_1, domain_th, r1)
@@ -3386,7 +3386,7 @@ fn rec_verify_l_1(k : Ref[Int64], kk : Ref[Int64], r_size : Int64, r_size2 : Dou
             ""
           }) + Int64::to_string(t1357)) + " (") + Bool::to_string(t1356)) + ")")
         }, mono_1)
-        @lib.report((("Mono: [" + @lib.string_concat(";", mono_strs)) + "]"))
+        @lib.report((("Mono: [" + (mono_strs).to_array().join(";")) + "]"))
         true
       }
       verify_mono(p_stat, mono_1, domain_th, r1)

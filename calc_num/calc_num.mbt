@@ -1618,15 +1618,15 @@ fn step_22() -> Unit raise {
         }
       }
       let (l1, l2) = @lib.unzip(@lib.map(mkclauses(false), starts))
-      let t138 = @lib.array_of_list(l2)
+      let t138 = FixedArray::from_array((l2).to_array())
       let (add_clauses, add_flags) = (
-        @lib.array_of_list(@lib.map(standardize, l1)),
+        FixedArray::from_array((@lib.map(standardize, l1)).to_array()),
         t138,
       )
       let (l1_1, l2_1) = @lib.unzip(@lib.map(mkclauses(true), starts))
-      let t139 = @lib.array_of_list(l2_1)
+      let t139 = FixedArray::from_array((l2_1).to_array())
       let (adc_clauses, adc_flags) = (
-        @lib.array_of_list(@lib.map(standardize, l1_1)),
+        FixedArray::from_array((@lib.map(standardize, l1_1)).to_array()),
         t139,
       )
       let num_add_rule = (x140 : @kernel.Term, x141 : @kernel.Term) => {
@@ -2052,7 +2052,7 @@ fn step_22() -> Unit raise {
       let pths_1 = (fn(x178 : @kernel.Thm) -> FixedArray[@kernel.Thm] raise {
         (fn(x177 : @kernel.Thm) -> FixedArray[@kernel.Thm] raise {
           (fn(x176 : @list.List[@kernel.Thm]) -> FixedArray[@kernel.Thm] {
-            @lib.array_of_list(x176)
+            FixedArray::from_array((x176).to_array())
           })(@bool.conjuncts_rule(x177))
         })(standardize(x178))
       })(
@@ -2255,7 +2255,7 @@ fn step_22() -> Unit raise {
       let pths_0 = (fn(x199 : @kernel.Thm) -> FixedArray[@kernel.Thm] raise {
         (fn(x198 : @kernel.Thm) -> FixedArray[@kernel.Thm] raise {
           (fn(x197 : @list.List[@kernel.Thm]) -> FixedArray[@kernel.Thm] {
-            @lib.array_of_list(x197)
+            FixedArray::from_array((x197).to_array())
           })(@bool.conjuncts_rule(x198))
         })(standardize(x199))
       })(
@@ -2829,7 +2829,7 @@ fn step_22() -> Unit raise {
       let puths_1 = (fn(x253 : @kernel.Thm) -> FixedArray[@kernel.Thm] raise {
         (fn(x252 : @kernel.Thm) -> FixedArray[@kernel.Thm] raise {
           (fn(x251 : @list.List[@kernel.Thm]) -> FixedArray[@kernel.Thm] {
-            @lib.array_of_list(x251)
+            FixedArray::from_array((x251).to_array())
           })(@bool.conjuncts_rule(x252))
         })(standardize(x253))
       })(
@@ -2860,8 +2860,7 @@ fn step_22() -> Unit raise {
           @tactics.prove(x254.0, x254.1)
         })(t272),
       )
-      let puths_2 = @lib.array_of_list(
-        @lib.map(
+      let puths_2 = FixedArray::from_array((@lib.map(
           fn(x273 : Int64) -> @kernel.Thm raise {
             let i_1 = x273
             let th1_7 = @lib.array_get(
@@ -2884,8 +2883,7 @@ fn step_22() -> Unit raise {
             standardize(th3_6)
           },
           @lib.range(0L, 255L),
-        ),
-      )
+        )).to_array())
       fn num_unshift_conv(x277 : @kernel.Term) -> @kernel.Thm raise {
         let tm_8 = x277
         match tm_8 {

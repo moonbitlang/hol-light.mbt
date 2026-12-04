@@ -433,9 +433,9 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
         m.insert(c, th_3)
       }, all_clauses, @sorted_map.SortedMap::empty())
       let vc_1 = (n + 1L)
-      let rcv_1 = @lib.array_of_list(@lib.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
+      let rcv_1 = FixedArray::from_array((@lib.map(fn(x74 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x74.0
-      }, all_clauses))
+      }, all_clauses)).to_array())
       let ntdcnf = @bool.list_mk_conj(@lib.map(fn(x75 : (@kernel.Term, @kernel.Thm)) -> @kernel.Term {
         x75.0
       }, all_clauses))

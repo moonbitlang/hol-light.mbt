@@ -35,13 +35,6 @@ test "channels on in-memory files" {
   }
   inspect(end, content="End_of_file")
   close_in(ic)
-  @debug.debug_inspect(string_index_opt("a.b", '.'), content="Some(1)")
-  @debug.debug_inspect(string_index_opt("ab", '.'), content="None")
-  inspect(
-    string_split_on_char(' ', "1 -2  0").to_array().join("|"),
-    content="1|-2||0",
-  )
-  inspect(string_split_on_char(' ', "").to_array().length(), content="1")
 }
 
 ///|

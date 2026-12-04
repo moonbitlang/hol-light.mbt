@@ -4627,7 +4627,7 @@ fn step_140() -> Unit raise {
       ascii_tm,
     )
   }
-  let codes = @lib.array_of_list(@lib.range(0L, 255L)).map(mk_code)
+  let codes = FixedArray::from_array((@lib.range(0L, 255L)).to_array()).map(mk_code)
   let mk_code_1 : (Int64) -> @kernel.Term raise = fn(
     x377 : Int64,
   ) -> @kernel.Term raise {

@@ -41,8 +41,8 @@ pub fn count_conjuncts(x4 : Int64, x5 : @kernel.Term) -> Int64 raise {
 /// `stripcomments`
 pub fn stripcomments(x6 : String) -> String raise {
   let s = x6
-  match @lib.string_index_opt(s, 'c') {
-    Some(i) => @lib.string_sub(s, 0, @lib.int64_to_int(i))
+  match s.find("c") {
+    Some(i) => @lib.string_sub(s, 0, i)
     None => s
   }
 }
@@ -109,18 +109,11 @@ pub fn parse_clauses(x16 : @list.List[@list.List[Int64]], x17 : @list.List[Int64
 pub fn read_dimacs(x19 : String) -> @list.List[@list.List[Int64]] raise {
   let fname = x19
   let l = process_lines(fn(x24 : String) -> @list.List[String] raise {
-    (fn(x23 : String) -> @list.List[String] {
-      (fn(x20 : String) -> @list.List[String] {
-        @lib.string_split_on_char(' ', x20)
-      })((fn(x22 : String) -> String {
-        @lib.string_map(fn(x21 : Char) -> Char {
-          match x21 {
-            '\u{9}' => ' '
-            c => c
-          }
-        }, x22)
-      })(x23))
-    })(stripcomments(x24))
+    @list.from_iter(
+      stripcomments(x24).replace_all(old="\u{9}", new=" ").split(" ").map(
+        StringView::to_owned,
+      ),
+    )
   }, fn(x25 : @list.List[String]) -> Bool {
     match x25 {
       More("p", tail=_) => false

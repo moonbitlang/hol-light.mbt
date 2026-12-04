@@ -2866,20 +2866,16 @@ fn step_41() -> Unit raise {
               let analysis = @lib.array_make(sz, Some((0L, 0L)))
               let _ = @lib.do_list(
                 fn(x316 : FixedArray[Bool?]) -> Unit raise {
-                  @lib.array_iteri(
-                    fn(x314 : Int64, x315 : Bool?) -> Unit raise {
-                      let i_1 = x314
-                      let a_1 = x315
-                      @lib.array_set(
-                        analysis,
-                        @lib.int64_to_int(i_1),
-                        amerge(@lib.array_get(analysis, @lib.int64_to_int(i_1)))(
-                          a_1,
-                        ),
-                      )
-                    },
-                    x316,
-                  )
+                  for i_idx, a_1 in x316 {
+                    let i_1 = i_idx.to_int64()
+                    @lib.array_set(
+                      analysis,
+                      @lib.int64_to_int(i_1),
+                      amerge(@lib.array_get(analysis, @lib.int64_to_int(i_1)))(
+                        a_1,
+                      ),
+                    )
+                  }
                 },
                 cls_1,
               )
@@ -2906,13 +2902,10 @@ fn step_41() -> Unit raise {
                   }
                 }
               }
-              @lib.array_iteri(
-                fn(x319 : Int64, x320 : (Int64, Int64)?) -> Unit raise {
-                  let s321 = f(x319)
-                  s321(x320)
-                },
-                analysis,
-              )
+              for i_idx, x320 in analysis {
+                let s321 = f(i_idx.to_int64())
+                s321(x320)
+              }
               let r_2 = r_1.val
               match r_2 {
                 None => DiscrimTree::Leaf_dt(eqth)
@@ -5277,26 +5270,22 @@ pub fn bitmatch_simp_conv(x552 : @list.List[@kernel.Thm]) -> @equal.Conv raise {
                             let h = @kernel.concl(th_3)
                             let a_p = bm_analyze_pat(sz)(h)
                             let r = Ref::{ val: None, }
-                            @lib.array_iteri(
-                              fn(x564 : Int64, x565 : Bool?) -> Unit raise {
-                                let i = x564
-                                let x = x565
-                                let t566 = @lib.array_get(
-                                  a_p,
-                                  @lib.int64_to_int(i),
-                                )
-                                match (x, t566, r.val) {
-                                  (Some(b), Some(c_2), None) if !physical_equal(
-                                      b, c_2,
-                                    ) => {
-                                    r.val = Some(i)
-                                    ()
-                                  }
-                                  _ => ()
+                            for i_idx, x in a {
+                              let i = i_idx.to_int64()
+                              let t566 = @lib.array_get(
+                                a_p,
+                                @lib.int64_to_int(i),
+                              )
+                              match (x, t566, r.val) {
+                                (Some(b), Some(c_2), None) if !physical_equal(
+                                    b, c_2,
+                                  ) => {
+                                  r.val = Some(i)
+                                  ()
                                 }
-                              },
-                              a,
-                            )
+                                _ => ()
+                              }
+                            }
                             let i_2 = match r.val {
                               Some(i_1) =>
                                 @nums.mk_numeral(@num.num_of_int64(i_1))

@@ -62,7 +62,7 @@ fn step_2() -> Unit raise {
         let lratname = x14
         let adjust : (String) -> String raise = fn(x15 : String) -> String {
           let s = x15
-          if @lib.filename_is_relative(s) {
+          if !s.has_prefix("/") {
             @lib.filename_concat(problem_dir().val, s)
           } else {
             s
@@ -210,7 +210,7 @@ fn step_2() -> Unit raise {
             e => raise e
           }) {
             Some(s_1) => {
-              match @lib.string_split_on_char(' ', s_1) {
+              match @list.from_iter(s_1.split(" ").map(StringView::to_owned)) {
                 More(ns, tail=More("d", tail=dnums)) => {
                   let n_2 = @lib.int64_of_string(ns)
                   let cls_p = @lib.rev_itlist(fn(x63 : String, x64 : @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)]) -> @lib.Func[Int64, (@list.List[Int64], @kernel.Thm)] raise {

@@ -42,7 +42,7 @@ fn step_2() -> Unit raise {
   let false_tm = @term_syntax.parse_term("false")
   cadical_refute_c.set(fn(x3 : @kernel.Term) -> @kernel.Thm raise {
     let tm = x3
-    let aar = @lib.array_of_list(@basics.atoms(tm).prepend(false_tm))
+    let aar = FixedArray::from_array((@basics.atoms(tm).prepend(false_tm)).to_array())
     let th = cadical_refute_gen(fn(x4 : Int64) -> @kernel.Term raise {
       @lib.array_get(aar, @lib.int64_to_int(x4))
     }, tm)
@@ -158,7 +158,7 @@ fn step_3() -> Unit raise {
             x31.0
           }, all_clauses))
           let expat = @lib.map((x32 : @kernel.Term) => @lib.apply(lfn, x32), @basics.atoms(ntdcnf))
-          let rar = @lib.array_of_list(expat.prepend(false_tm))
+          let rar = FixedArray::from_array((expat.prepend(false_tm)).to_array())
           let cth = cadical_refute_gen(fn(x33 : Int64) -> @kernel.Term raise {
             @lib.array_get(rar, @lib.int64_to_int(x33))
           }, ntdcnf)
