@@ -6827,7 +6827,7 @@ fn step_213() -> Unit {
         let n2 = x1275
         fn(x1276 : @num.Num) -> Int64 raise {
           let e2 = x1276
-          if (@lib.compare(e1, e2) <= 0) {
+          if (Compare::compare(e1, e2) <= 0) {
             let t1277 = @num.sub_num(e2, e1)
             Int::to_int64(@num.compare_num(n1, denorm(n2)(t1277)))
           } else {

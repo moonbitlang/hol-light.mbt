@@ -1357,7 +1357,7 @@ pub fn merge_m_cell_list_pass(x390 : Int64, x391 : @kernel.Thm) -> @kernel.Thm r
       } else {
         let (h1_tm, t1_tm) = @basics.dest_binary("CONS", fs1_tm)
         let (h2_tm, t2_tm) = @basics.dest_binary("CONS", fs2_tm_1)
-        let th1_4 = match Int::to_int64(@lib.compare(h1_tm, h2_tm)) {
+        let th1_4 = match Int::to_int64(Compare::compare(h1_tm, h2_tm)) {
           (-1L) => @kernel.inst_rule(@list.List([(h1_tm, h_var), (t1_tm, fs1_var), (fs2_tm_1, fs2_var), (acc_tm_1, acc_var), (dom_tm, dom_var)]), pass_move1)
           1L => @kernel.inst_rule(@list.List([(h2_tm, h_var), (t2_tm, fs2_var), (fs1_tm, fs1_var), (acc_tm_1, acc_var), (dom_tm, dom_var)]), pass_move2)
           _ => @kernel.inst_rule(@list.List([(h1_tm, h_var), (t1_tm, fs1_var), (t2_tm, fs2_var), (acc_tm_1, acc_var), (dom_tm, dom_var)]), same_hd)

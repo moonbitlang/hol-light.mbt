@@ -1246,7 +1246,7 @@ fn step_1() -> Unit raise {
         fn(x256 : @kernel.Term, x257 : @kernel.Term) -> Bool {
           let x_7 = x256
           let y_2 = x257
-          @lib.compare(x_7, y_2) < 0
+          Compare::compare(x_7, y_2) < 0
         },
         @lib.setify(rawvars),
       )
@@ -1872,7 +1872,7 @@ fn step_1() -> Unit raise {
           fn(x367 : @kernel.Term, x368 : @kernel.Term) -> Bool {
             let x_13 = x367
             let y_5 = x368
-            @lib.compare(x_13, y_5) < 0
+            Compare::compare(x_13, y_5) < 0
           },
           @lib.setify(rawvars_1),
         )
@@ -1959,7 +1959,7 @@ fn[TA : Compare] lexorder_l(
   match (l1, l2) {
     (Empty, Empty) => false
     (More(x1_1, tail=o1), More(x2_1, tail=o2)) =>
-      @lib.compare(x1_1, x2_1) > 0 || (x1_1 == x2_1 && lexorder_l(o1, o2))
+      Compare::compare(x1_1, x2_1) > 0 || (x1_1 == x2_1 && lexorder_l(o1, o2))
     _ => raise Failure("morder: inconsistent monomial lengths")
   }
 }
@@ -2015,7 +2015,7 @@ fn[TC : Compare, TD, TE] mlcm_l(
       fn(x52 : TC, x53 : TC) -> TC raise {
         let s54 = (fn(x50 : TC) -> ((TC) -> TC raise) {
           fn(x51 : TC) -> TC {
-            if @lib.compare(x50, x51) >= 0 {
+            if Compare::compare(x50, x51) >= 0 {
               x50
             } else {
               x51
@@ -2099,7 +2099,7 @@ fn[TL : Compare] poly_lt_l(
       (
         @num.eq_num(c1_5, c2_5) &&
         (
-          @lib.compare(m1_6, m2_6) < 0 ||
+          Compare::compare(m1_6, m2_6) < 0 ||
           (m1_6 == m2_6 && poly_lt_l(o1_2, o2_2))
         )
       )

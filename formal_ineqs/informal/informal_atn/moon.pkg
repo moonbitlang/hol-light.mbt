@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/math",
   "bobzhang/hol_light/lib",
   "bobzhang/hol_light/num",
   "bobzhang/hol_light/theory",

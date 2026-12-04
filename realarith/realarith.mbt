@@ -2488,7 +2488,7 @@ fn step_32() -> Unit raise {
       @calc_int.real_int_pow_conv,
     ),
   )(fn(x278 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
-    fn(x279 : @kernel.Term) -> Bool { @lib.compare(x278, x279) < 0 }
+    fn(x279 : @kernel.Term) -> Bool { Compare::compare(x278, x279) < 0 }
   })
   let rule : (@kernel.Term) -> @kernel.Thm raise = gen_real_arith_v1(
     (
@@ -2799,7 +2799,7 @@ fn step_34() -> Unit raise {
       @calc_int.real_int_pow_conv,
     ),
   )(fn(x309 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
-    fn(x310 : @kernel.Term) -> Bool { @lib.compare(x309, x310) < 0 }
+    fn(x310 : @kernel.Term) -> Bool { Compare::compare(x309, x310) < 0 }
   })
   real_arith_c.set(
     gen_real_arith(

@@ -244,7 +244,7 @@ pub fn[TA : Compare] merge_indices(x75 : @list.List[TA], x76 : @list.List[TA]) -
   @lib.uniq(@lib.merge(fn(x79 : TA, x80 : TA) -> Bool raise {
     let s81 = (fn(x77 : TA) -> ((TA) -> Bool raise) {
       fn(x78 : TA) -> Bool {
-        (@lib.compare(x77, x78) < 0)
+        (Compare::compare(x77, x78) < 0)
       }
     })(x79)
     s81(x80)

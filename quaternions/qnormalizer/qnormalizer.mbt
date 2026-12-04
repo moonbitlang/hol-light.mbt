@@ -146,11 +146,11 @@ fn step_2() -> Unit raise {
       let tm2 = x68
       let (b1, e1) = dest_literal_quat_pow(tm1)
       let (b2, e2) = dest_literal_quat_pow(tm2)
-      let c = Int::to_int64(@lib.compare(b1, b2))
+      let c = Int::to_int64(Compare::compare(b1, b2))
       if (c != 0L) {
         c
       } else {
-        Int::to_int64(@lib.compare(e1, e2))
+        Int::to_int64(Compare::compare(e1, e2))
       }
     }
   }

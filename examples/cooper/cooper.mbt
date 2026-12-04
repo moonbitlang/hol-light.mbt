@@ -965,7 +965,7 @@ pub fn[TA : Compare] earlier(x282 : @list.List[TA], x283 : TA, x284 : TA) -> Boo
         }
       }
     }
-    Empty => (@lib.compare(x, y) < 0)
+    Empty => (Compare::compare(x, y) < 0)
   }
 }
 

@@ -38,7 +38,7 @@ fn[TB : Compare] find_l(x2 : TB, x3 : Int64, x4 : Int64, x5 : @list.List[TB]) ->
   match s_1 {
     Empty => (m, mi)
     More(x, tail=t) => {
-      if (@lib.compare(x, m) > 0) {
+      if (Compare::compare(x, m) > 0) {
         find_l(x, i, (i + 1L), t)
       } else {
         find_l(m, mi, (i + 1L), t)
@@ -205,7 +205,7 @@ fn step_1() -> Unit {
   }
   let update_verified_vol : (@informal_taylor.MCellDomain) -> Unit raise = fn(x34 : @informal_taylor.MCellDomain) -> Unit raise {
     let dom_2 = x34
-    if ((@verifier_options.info_print_level().val > 0L) && (@lib.compare(total_vol.val, 0.0) > 0)) {
+    if ((@verifier_options.info_print_level().val > 0L) && (Compare::compare(total_vol.val, 0.0) > 0)) {
       let t35 = compute_vol(dom_2)
       let _ = {
         verified_vol.val = (verified_vol.val + t35)

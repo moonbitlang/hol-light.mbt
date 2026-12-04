@@ -5581,7 +5581,7 @@ fn step_121() -> Unit raise {
               x474 : @kernel.Term,
             ) -> ((@kernel.Term) -> Bool raise) {
               fn(x475 : @kernel.Term) -> Bool {
-                @lib.compare(x474, x475) < 0
+                Compare::compare(x474, x475) < 0
               }
             })(x476)
             s478(x477)

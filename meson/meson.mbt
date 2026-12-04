@@ -864,7 +864,7 @@ pub fn[
         fn(x78 : (TB, (TC, TD, TE))) -> Bool {
           let (_, (insts_p, _, size_p)) = x78
           insts == insts_p &&
-          (@lib.compare(size, size_p) <= 0 || meson_depth().val)
+          (Compare::compare(size, size_p) <= 0 || meson_depth().val)
         },
         memory.val,
       ) {
@@ -3367,7 +3367,7 @@ fn step_19() -> Unit {
             fn(x369 : @kernel.Thm) -> Bool {
               let th_p = x369
               let t370 = @kernel.dest_thm(th_p)
-              @lib.compare(@kernel.dest_thm(th_1), t370) <= 0
+              Compare::compare(@kernel.dest_thm(th_1), t370) <= 0
             }
           },
           fn(x371 : @kernel.Thm) -> ((@kernel.Thm) -> Bool raise) {

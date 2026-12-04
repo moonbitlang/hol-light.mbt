@@ -307,7 +307,7 @@ pub fn[TA, TB : Compare] insert_on_snd(x68 : (TA, TB), x69 : @list.List[(TA, TB)
     @list.List([(x, n)])
   } else {
     let h = @lib.hd(l)
-    if (@lib.compare(n, h.1) < 0) {
+    if (Compare::compare(n, h.1) < 0) {
       l.prepend((x, n))
     } else {
       insert_on_snd((x, n), @lib.tl(l)).prepend(h)

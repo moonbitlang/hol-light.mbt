@@ -1613,7 +1613,7 @@ fn step_2() -> Unit raise {
       is_semiring_constant, semiring_add_conv, semiring_mul_conv, semiring_pow_conv,
     ),
   )(fn(x94 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
-    fn(x95 : @kernel.Term) -> Bool { @lib.compare(x94, x95) < 0 }
+    fn(x95 : @kernel.Term) -> Bool { Compare::compare(x94, x95) < 0 }
   })
   num_normalize_conv_c.set(num_normalize_conv_1)
 }

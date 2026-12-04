@@ -933,7 +933,7 @@ pub fn poly_variables(x226 : @lib.Func[@lib.Func[@kernel.Term, Int64], @num.Num]
 pub fn[TA : Compare, TB : Compare] humanorder_varpow(x233 : (TA, TB), x234 : (TA, TB)) -> Bool {
   let (x1, k1) = x233
   let (x2, k2) = x234
-  ((@lib.compare(x1, x2) < 0) || ((x1 == x2) && (@lib.compare(k1, k2) > 0)))
+  ((Compare::compare(x1, x2) < 0) || ((x1 == x2) && (Compare::compare(k1, k2) > 0)))
 }
 
 ///|
@@ -1797,10 +1797,10 @@ pub fn[TA, TB] scale_then(x : (Vector) -> ((@list.List[@lib.Func[TB, @num.Num]])
       let obj_p = vec_cmul(cd2, obj)
       let max1 = @lib.itlist(maximal_element_l, mats_p, @num.num_of_int64(0L))
       let max2 = maximal_element_l(obj_p.1, @num.num_of_int64(0L))
-      let t437 = @lib.float_log(2.0)
-      let scal1 = @num.pow2(@lib.int64_to_int((20L - (Double::to_int64((@lib.float_log(@num.float_of_num(max1)) / t437))))))
-      let t438 = @lib.float_log(2.0)
-      let scal2 = @num.pow2(@lib.int64_to_int((20L - (Double::to_int64((@lib.float_log(@num.float_of_num(max2)) / t438))))))
+      let t437 = @math.ln(2.0)
+      let scal1 = @num.pow2(@lib.int64_to_int((20L - (Double::to_int64((@math.ln(@num.float_of_num(max1)) / t437))))))
+      let t438 = @math.ln(2.0)
+      let scal2 = @num.pow2(@lib.int64_to_int((20L - (Double::to_int64((@math.ln(@num.float_of_num(max2)) / t438))))))
       let mats_p_p = @lib.map(x440 => @lib.mapf(fn(x439 : @num.Num) -> @num.Num {
         let x_1 = x439
         @num.mult_num(x_1, scal1)
@@ -3120,16 +3120,16 @@ fn[TA : Compare, TB : Compare] lexorder_l(x832 : @list.List[(TA, TB)], x833 : @l
     (_, Empty) => false
     (Empty, _) => true
     (More((x1, n1), tail=vs1), More((x2, n2), tail=vs2)) => {
-      if (@lib.compare(x1, x2) < 0) {
+      if (Compare::compare(x1, x2) < 0) {
         true
       } else {
-        if (@lib.compare(x2, x1) < 0) {
+        if (Compare::compare(x2, x1) < 0) {
           false
         } else {
-          if (@lib.compare(n1, n2) < 0) {
+          if (Compare::compare(n1, n2) < 0) {
             false
           } else {
-            if (@lib.compare(n2, n1) < 0) {
+            if (Compare::compare(n2, n1) < 0) {
               true
             } else {
               lexorder_l(vs1, vs2)

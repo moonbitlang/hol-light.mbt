@@ -26,7 +26,7 @@ pub fn lex_smaller_term(x2 : @kernel.Term, x3 : @kernel.Term) -> Bool raise {
         let (name1, type1) = @kernel.dest_const(tm1)
         let (name2, type2) = @kernel.dest_const(tm2)
         if (type1 == type2) {
-          (@lib.compare(name1, name2) < 0)
+          (Compare::compare(name1, name2) < 0)
         } else {
           raise Failure("")
         }
@@ -42,7 +42,7 @@ pub fn lex_smaller_term(x2 : @kernel.Term, x3 : @kernel.Term) -> Bool raise {
             let (name1_1, type1_1) = @kernel.dest_var(tm1)
             let (name2_1, type2_1) = @kernel.dest_var(tm2)
             if (type1_1 == type2_1) {
-              (@lib.compare(name1_1, name2_1) < 0)
+              (Compare::compare(name1_1, name2_1) < 0)
             } else {
               raise Failure("")
             }

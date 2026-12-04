@@ -1013,7 +1013,7 @@ fn step_6() -> Unit raise {
     let vars = @lib.list_sort(fn(x284 : @kernel.Term, x285 : @kernel.Term) -> Int raise {
       let s286 = (fn(x282 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) {
         fn(x283 : @kernel.Term) -> Int64 {
-          Int::to_int64(@lib.compare(x282, x283))
+          Int::to_int64(Compare::compare(x282, x283))
         }
       })(x284)
       @lib.int64_to_int(s286(x285))
@@ -1056,7 +1056,7 @@ fn step_7() -> Unit raise {
     let vars = @lib.list_sort(fn(x292 : @kernel.Term, x293 : @kernel.Term) -> Int raise {
       let s294 = (fn(x290 : @kernel.Term) -> ((@kernel.Term) -> Int64 raise) {
         fn(x291 : @kernel.Term) -> Int64 {
-          Int::to_int64(@lib.compare(x290, x291))
+          Int::to_int64(Compare::compare(x290, x291))
         }
       })(x292)
       @lib.int64_to_int(s294(x293))

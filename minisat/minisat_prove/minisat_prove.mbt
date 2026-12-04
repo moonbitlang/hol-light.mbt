@@ -347,7 +347,7 @@ pub fn gen_sat_prove(x35 : @sat_solvers.SatSolver, x36 : String) -> ((@kernel.Te
             let rcv = x52
             fn(x53 : Int64) -> @kernel.Thm raise {
               let vc = x53
-              let nr = Int::to_int64(@lib.array_length(rcv))
+              let nr = Int::to_int64(rcv.length())
               let res = match @sat_tools.invokesat(solver, None, t, Some(vc)) {
                 Some(model) => {
                   let model2 = @lib.mapfilter(fn(x54 : @kernel.Term) -> @kernel.Term raise {

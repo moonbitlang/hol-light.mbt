@@ -14051,7 +14051,7 @@ fn step_259() -> Unit raise {
           x1490 : @kernel.Term,
         ) -> ((@kernel.Term) -> Bool raise) {
           fn(x1491 : @kernel.Term) -> Bool {
-            @lib.compare(x1490, x1491) <= 0
+            Compare::compare(x1490, x1491) <= 0
           }
         })(x1492)
         s1494(x1493)
@@ -14064,7 +14064,7 @@ fn step_259() -> Unit raise {
           x1495 : @kernel.Term,
         ) -> ((@kernel.Term) -> Bool raise) {
           fn(x1496 : @kernel.Term) -> Bool {
-            @lib.compare(x1495, x1496) <= 0
+            Compare::compare(x1495, x1496) <= 0
           }
         })(x1497)
         s1499(x1498)
@@ -14140,7 +14140,7 @@ fn[TA : Compare] minter_l(
     if h1 == h2 {
       let t1480 = @lib.tl(l2)
       minter_l(i.prepend(h1), l1_p, l2_p, @lib.tl(l1), t1480)
-    } else if @lib.compare(h1, h2) < 0 {
+    } else if Compare::compare(h1, h2) < 0 {
       minter_l(i, l1_p.prepend(h1), l2_p, @lib.tl(l1), l2)
     } else {
       minter_l(i, l1_p, l2_p.prepend(h2), l1, @lib.tl(l2))

@@ -586,7 +586,7 @@ fn[TH : Compare] le_l(x72 : @list.List[TH], x73 : @list.List[TH]) -> Bool raise 
     let a_1 = x74
     let b_2 = x75
     let c = x76
-    (c && (@lib.compare(a_1, b_2) <= 0))
+    (c && (Compare::compare(a_1, b_2) <= 0))
   }, a, b_1, true)
 }
 

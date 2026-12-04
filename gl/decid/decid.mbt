@@ -430,7 +430,7 @@ pub fn rank(x133 : @kernel.Term) -> ((Int64, @kernel.Term)) raise {
 pub fn lt(x134 : @kernel.Term, x135 : @kernel.Term) -> Bool raise {
   let tm1 = x134
   let tm2 = x135
-  let c1 = Int::to_int64(@lib.compare(tm1, tm2))
+  let c1 = Int::to_int64(Compare::compare(tm1, tm2))
   if (c1 == 0L) {
     false
   } else {
@@ -439,7 +439,7 @@ pub fn lt(x134 : @kernel.Term, x135 : @kernel.Term) -> Bool raise {
     if (r1 != r2) {
       (r1 < r2)
     } else {
-      let c2 = Int::to_int64(@lib.compare(x1, x2))
+      let c2 = Int::to_int64(Compare::compare(x1, x2))
       if (c2 == 0L) {
         (c1 > 0L)
       } else {

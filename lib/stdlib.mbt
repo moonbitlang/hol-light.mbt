@@ -50,18 +50,6 @@ pub fn float_ldexp(x : Double, n : Int64) -> Double {
 }
 
 ///|
-/// `log` (natural logarithm)
-pub fn float_log(x : Double) -> Double {
-  @math.ln(x)
-}
-
-///|
-/// `**`
-pub fn float_pow(x : Double, y : Double) -> Double {
-  @math.pow(x, y)
-}
-
-///|
 /// `String.length`: the number of UTF-8 bytes.
 pub fn string_length(s : String) -> Int32 {
   @utf8.encode(s).length()
@@ -179,12 +167,6 @@ pub fn[A] array_set(a : FixedArray[A], i : Int32, x : A) -> Unit raise {
 }
 
 ///|
-/// `Array.length a`
-pub fn[A] array_length(a : FixedArray[A]) -> Int32 {
-  a.length()
-}
-
-///|
 /// lib.ml's `(|>)`: `x |> f` is `f x`.
 pub fn[A, B] op_bar_gt(x : A, f : (A) -> B raise?) -> B raise? {
   f(x)
@@ -217,90 +199,12 @@ pub fn[A, B, C] list_fold_left2(
 }
 
 ///|
-/// `Array.fold_left f init a`
-pub fn[A, B] array_fold_left(
-  f : (A, B) -> A raise?,
-  init : A,
-  a : FixedArray[B],
-) -> A raise? {
-  let mut acc = init
-  for x in a {
-    acc = f(acc, x)
-  }
-  acc
-}
-
-///|
-/// OCaml's `Lazy.t`: forced at most once; an exception raised while
-/// forcing is raised again by every later force.
-pub struct OLazy[T] {
-  priv mut state : LazyState[T]
-}
-
-///|
-priv enum LazyState[T] {
-  Pending(() -> T raise)
-  Forcing
-  Done(T)
-  Failed(Error)
-}
-
-///|
-/// OCaml's `Lazy.Undefined` (a lazy value forced while being forced).
-#derive(Debug)
-pub(all) suberror LazyUndefined
-
-///|
-pub extend LazyUndefined with @debug.Debug::{to_repr}
-
-///|
-/// `lazy e`
-pub fn[T] lazy_new(f : () -> T raise) -> OLazy[T] {
-  { state: Pending(f), }
-}
-
-///|
-/// `Lazy.force`
-pub fn[T] lazy_force(l : OLazy[T]) -> T raise {
-  match l.state {
-    Done(v) => v
-    Failed(e) => raise e
-    Forcing => raise LazyUndefined
-    Pending(f) => {
-      l.state = Forcing
-      let r : Result[T, Error] = Ok(f()) catch { e => Err(e) }
-      let v = match r {
-        Ok(v) => v
-        Err(e) => {
-          l.state = Failed(e)
-          raise e
-        }
-      }
-      l.state = Done(v)
-      v
-    }
-  }
-}
-
-///|
 /// `Char.chr`: raises `Invalid_argument` outside 0..255.
 pub fn char_chr(n : Int32) -> Char raise {
   if n < 0 || n > 255 {
     raise @num.InvalidArgument("Char.chr")
   }
   n.unsafe_to_char()
-}
-
-///|
-/// `incr r`
-pub fn incr(r : Ref[Int64]) -> Unit {
-  r.val += 1L
-}
-
-///|
-/// `decr r`
-pub fn decr(r : Ref[Int64]) -> Unit {
-  r.val -= 1L
 }
 
 ///|
@@ -340,22 +244,6 @@ pub fn string_escaped(s : String) -> String {
     }
   }
   buf.to_string()
-}
-
-///|
-/// `Array.map f a` (applies `f` left to right)
-pub fn[A, B] array_map(
-  f : (A) -> B raise?,
-  a : FixedArray[A],
-) -> FixedArray[B] raise? {
-  if a.length() == 0 {
-    return []
-  }
-  let out = FixedArray::make(a.length(), f(a[0]))
-  for i in 1..<a.length() {
-    out[i] = f(a[i])
-  }
-  out
 }
 
 ///|
@@ -434,12 +322,6 @@ pub fn[A] array_fill(
 }
 
 ///|
-/// `atan`
-pub fn float_atan(x : Double) -> Double {
-  @math.atan(x)
-}
-
-///|
 /// `Printf`'s `%.0f`: the nearest integer, a tie to the even one.
 pub fn float_fixed0(x : Double) -> String {
   if x.is_nan() {
@@ -461,12 +343,6 @@ pub fn float_fixed0(x : Double) -> String {
   } else {
     digits
   }
-}
-
-///|
-/// `Unix.mkdir`: directories are not kept (files are in memory).
-pub fn unix_mkdir(_name : String, _perm : Int64) -> Unit {
-
 }
 
 ///|

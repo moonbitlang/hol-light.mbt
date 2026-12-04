@@ -4004,7 +4004,7 @@ fn step_134() -> Unit raise {
       let s319 = (fn(
         x315 : @kernel.Term,
       ) -> ((@kernel.Term) -> Bool raise) {
-        fn(x316 : @kernel.Term) -> Bool { @lib.compare(x315, x316) < 0 }
+        fn(x316 : @kernel.Term) -> Bool { Compare::compare(x315, x316) < 0 }
       })(x317)
       s319(x318)
     },
@@ -4108,7 +4108,7 @@ fn step_135() -> Unit raise {
       let s331 = (fn(
         x327 : @kernel.Term,
       ) -> ((@kernel.Term) -> Bool raise) {
-        fn(x328 : @kernel.Term) -> Bool { @lib.compare(x327, x328) < 0 }
+        fn(x328 : @kernel.Term) -> Bool { Compare::compare(x327, x328) < 0 }
       })(x329)
       s331(x330)
     },
@@ -4214,7 +4214,7 @@ fn step_136() -> Unit raise {
       let s343 = (fn(
         x339 : @kernel.Term,
       ) -> ((@kernel.Term) -> Bool raise) {
-        fn(x340 : @kernel.Term) -> Bool { @lib.compare(x339, x340) < 0 }
+        fn(x340 : @kernel.Term) -> Bool { Compare::compare(x339, x340) < 0 }
       })(x341)
       s343(x342)
     },
@@ -4311,7 +4311,7 @@ fn step_137() -> Unit raise {
       let s355 = (fn(
         x351 : @kernel.Term,
       ) -> ((@kernel.Term) -> Bool raise) {
-        fn(x352 : @kernel.Term) -> Bool { @lib.compare(x351, x352) < 0 }
+        fn(x352 : @kernel.Term) -> Bool { Compare::compare(x351, x352) < 0 }
       })(x353)
       s355(x354)
     },
@@ -4627,7 +4627,7 @@ fn step_140() -> Unit raise {
       ascii_tm,
     )
   }
-  let codes = @lib.array_map(mk_code, @lib.array_of_list(@lib.range(0L, 255L)))
+  let codes = @lib.array_of_list(@lib.range(0L, 255L)).map(mk_code)
   let mk_code_1 : (Int64) -> @kernel.Term raise = fn(
     x377 : Int64,
   ) -> @kernel.Term raise {
@@ -4932,7 +4932,7 @@ fn step_140() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm_1 = x441
     let (c1_2, c2_3) = @kernel.dest_eq(tm_1)
-    if Int::to_int64(@lib.compare(c1_2, c2_3)) == 0L {
+    if Int::to_int64(Compare::compare(c1_2, c2_3)) == 0L {
       @bool.eqt_intro(@kernel.refl(c1_2))
     } else {
       char_distinctness(c1_2)(c2_3)
@@ -4943,7 +4943,7 @@ fn step_140() -> Unit raise {
   ) -> @kernel.Thm raise {
     let tm_2 = x442
     let (ltm, rtm) = @kernel.dest_eq(tm_2)
-    if Int::to_int64(@lib.compare(ltm, rtm)) == 0L {
+    if Int::to_int64(Compare::compare(ltm, rtm)) == 0L {
       @bool.eqt_intro(@kernel.refl(ltm))
     } else {
       string_distinctness_1(ltm)(rtm)

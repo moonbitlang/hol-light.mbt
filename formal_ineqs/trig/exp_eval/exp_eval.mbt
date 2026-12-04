@@ -391,7 +391,7 @@ pub fn n_of_p_exp(x146 : Double, x147 : Int64, x148 : (Int64) -> Bool raise) -> 
   let pp = x147
   let cond = x148
   let t149 = Int64::to_double(((-(pp)) - 1L))
-  let t = @lib.float_pow(Int64::to_double(@arith_num.arith_base()), t149)
+  let t = @math.pow(Int64::to_double(@arith_num.arith_base()), t149)
   fn try_i(x150 : Int64) -> Int64 raise {
     let i = x150
     let _ = if (i > 50L) {
@@ -401,7 +401,7 @@ pub fn n_of_p_exp(x146 : Double, x147 : Int64, x148 : (Int64) -> Bool raise) -> 
     }
     if cond(i) {
       let r = x_pow_over_fact(x, i)
-      if (@lib.compare(r, t) <= 0) {
+      if (Compare::compare(r, t) <= 0) {
         i
       } else {
         try_i((i + 1L))
@@ -750,7 +750,7 @@ pub fn mk_float_eq(x : Int64) -> @kernel.Thm raise {
 pub fn reduce_float(x218 : @kernel.Term) -> ((Bool, Int64, @kernel.Thm)) raise {
   let x_tm = x218
   let f = Double::abs(@more_float.float_of_float_tm(x_tm))
-  if (@lib.compare(f, exp_max_x()) <= 0) {
+  if (Compare::compare(f, exp_max_x()) <= 0) {
     (false, 0L, @bool.truth())
   } else {
     let k = ((Double::to_int64(Double::floor((f / exp_max_x())))) + 1L)

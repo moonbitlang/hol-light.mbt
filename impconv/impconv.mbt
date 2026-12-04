@@ -406,7 +406,7 @@ fn step_1() -> Unit raise {
     let _ as th1 = x62
     fn(x63 : @kernel.Thm) -> Bool {
       let th2 = x63
-      @lib.compare(th1, th2) < 0
+      Compare::compare(th1, th2) < 0
     }
   }
   let t64 = @simp.rewr_conv(
@@ -579,7 +579,7 @@ fn step_1() -> Unit raise {
     let _ as x_8 = x96
     fn(x97 : @kernel.Term) -> Int64 {
       let y_2 = x97
-      Int::to_int64(@lib.compare(x_8, y_2))
+      Int::to_int64(Compare::compare(x_8, y_2))
     }
   }
   let lt : (@kernel.Term) -> ((@kernel.Term) -> Bool raise) raise = fn(
@@ -588,7 +588,7 @@ fn step_1() -> Unit raise {
     let _ as x_9 = x98
     fn(x99 : @kernel.Term) -> Bool {
       let y_3 = x99
-      Int::to_int64(@lib.compare(x_9, y_3)) < 0L
+      Int::to_int64(Compare::compare(x_9, y_3)) < 0L
     }
   }
   let of_list : (@list.List[@kernel.Term]) -> @list.List[@kernel.Term] raise = (x100 => {
@@ -995,7 +995,7 @@ fn step_1() -> Unit raise {
           eth,
         )
         let tm_p = partfn(@kernel.concl(fth))
-        if Int::to_int64(@lib.compare(tm_p, tm)) == 0L {
+        if Int::to_int64(Compare::compare(tm_p, tm)) == 0L {
           fth
         } else {
           @equal.subs(@list.List([@equal.alpha_rule(tm_p, tm)]), fth) catch {

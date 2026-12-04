@@ -131,7 +131,7 @@ fn dyn_order(top : Term, tm1 : Term, tm2 : Term) -> Bool {
   } else if f1 == top {
     true
   } else {
-    @lib.compare(f1, f2) > 0
+    Compare::compare(f1, f2) > 0
   }
 }
 

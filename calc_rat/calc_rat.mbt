@@ -2231,7 +2231,7 @@ fn step_29() -> Unit raise {
       @calc_int.is_ratconst, real_rat_add_conv, real_rat_mul_conv, real_rat_pow_conv,
     ),
   )(fn(x234 : @kernel.Term) -> ((@kernel.Term) -> Bool raise) {
-    fn(x235 : @kernel.Term) -> Bool { @lib.compare(x234, x235) < 0 }
+    fn(x235 : @kernel.Term) -> Bool { Compare::compare(x234, x235) < 0 }
   })
   real_poly_neg_conv_c.set(real_poly_neg_conv)
   real_poly_add_conv_c.set(real_poly_add_conv)

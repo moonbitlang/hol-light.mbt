@@ -314,7 +314,7 @@ fn[TA] critical(x61 : TA) -> TA {
 /// `isDigit`
 fn isdigit(x62 : Char) -> Bool {
   let c = x62
-  @lib.compare('0', c) <= 0 && @lib.compare(c, '9') <= 0
+  Compare::compare('0', c) <= 0 && Compare::compare(c, '9') <= 0
 }
 
 ///|
@@ -406,7 +406,7 @@ fn[TA, TB] lexcompare(
 fn intcompare(x90 : Int64, x91 : Int64) -> Int64 {
   let _ as x = x90
   let y = x91
-  Int::to_int64(@lib.compare(x, y))
+  Int::to_int64(Compare::compare(x, y))
 }
 
 ///|
@@ -547,7 +547,7 @@ pub type Name = String
 /// compare
 fn step_6() -> Unit {
   compare_v10_c.set(fn(x937 : String) -> ((String) -> Int64 raise) {
-    fn(x938 : String) -> Int64 { Int::to_int64(@lib.compare(x937, x938)) }
+    fn(x938 : String) -> Int64 { Int::to_int64(Compare::compare(x937, x938)) }
   })
 }
 
@@ -8873,7 +8873,7 @@ fn[TA, TB : Compare] gerel(
 ) -> Bool? {
   let x = x3427
   let y = x3428
-  Some(@lib.compare(x, y) >= 0)
+  Some(Compare::compare(x, y) >= 0)
 }
 
 ///|
@@ -8885,7 +8885,7 @@ fn[TA, TB : Compare] gtrel(
 ) -> Bool? {
   let x = x3430
   let y = x3431
-  Some(@lib.compare(x, y) > 0)
+  Some(Compare::compare(x, y) > 0)
 }
 
 ///|
@@ -8904,7 +8904,7 @@ fn[TA, TB : Compare] lerel(
 ) -> Bool? {
   let x = x3435
   let y = x3436
-  Some(@lib.compare(x, y) <= 0)
+  Some(Compare::compare(x, y) <= 0)
 }
 
 ///|
@@ -8916,7 +8916,7 @@ fn[TA, TB : Compare] ltrel(
 ) -> Bool? {
   let x = x3438
   let y = x3439
-  Some(@lib.compare(x, y) < 0)
+  Some(Compare::compare(x, y) < 0)
 }
 
 ///|
@@ -18729,7 +18729,7 @@ fn checkmodels(
           fv,
           cl,
         )
-        let t4892 = @lib.float_pow(Int64::to_double((vt + vf)), weight)
+        let t4892 = @math.pow(Int64::to_double((vt + vf)), weight)
         (1.0 + Int64::to_double(vt) / t4892) * z
       }
     }
@@ -18809,9 +18809,9 @@ fn clauseweight(
   match parm {
     { symbolsweight, variablesweight, literalsweight, modelsp } => {
       let lits = literals(cl)
-      let symbolsw = @lib.float_pow(clausesymbols(lits), symbolsweight)
-      let variablesw = @lib.float_pow(clausevariables(lits), variablesweight)
-      let literalsw = @lib.float_pow(clauseliterals(lits), literalsweight)
+      let symbolsw = @math.pow(clausesymbols(lits), symbolsweight)
+      let variablesw = @math.pow(clausevariables(lits), variablesweight)
+      let literalsw = @math.pow(clauseliterals(lits), literalsweight)
       let modelsw = checkmodels(modelsp, mods, mcl)
       let weight = dist * symbolsw * variablesw * literalsw * modelsw
       let weight_1 = weight + clausepriority(cl)
@@ -18839,7 +18839,7 @@ fn add_p(
       match parameters {
         { modelsp: modelparameters, .. } => {
           let dist_1 = dist +
-            @lib.float_log(Int64::to_double(Int::to_int64(@lib.length(cls))))
+            @math.ln(Int64::to_double(Int::to_int64(@lib.length(cls))))
           let addcl : (
             (
               (

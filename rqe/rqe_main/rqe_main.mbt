@@ -798,7 +798,7 @@ pub fn[TA] matrix(x122 : @list.List[@kernel.Term], x123 : @list.List[@kernel.Ter
   let sgns = x125
   let ex_thms = x126
   let fm = x127
-  @lib.incr(matrix_count())
+  matrix_count().val += 1L
   if @list.List::is_empty(pols) {
     trapout(cont, @main_thms.empty_mat(), @list.List([]), fm)
   } else {
@@ -899,7 +899,7 @@ pub fn[TA] splitzero(x152 : @list.List[@kernel.Term], x153 : @list.List[@kernel.
   let sgns_1 = x156
   let ex_thms_3 = x157
   let fm_1 = x158
-  @lib.incr(splitzero_count())
+  splitzero_count().val += 1L
   match pols_1 {
     Empty => splitsigns(vars_1, @list.List([]), dun, cont_1, sgns_1, ex_thms_3, fm_1)
     More(p_3, tail=ops) => {
@@ -975,7 +975,7 @@ pub fn[TA] splitsigns(x183 : @list.List[@kernel.Term], x184 : @list.List[@kernel
   let sgns_4 = x187
   let ex_thms_8 = x188
   let fm_2 = x189
-  @lib.incr(splitsigns_count())
+  splitsigns_count().val += 1L
   match pols_2 {
     Empty => monicize(vars_2, dun_1, cont_2, sgns_4, ex_thms_8, fm_2)
     More(p_4, tail=ops_1) => {
@@ -1001,7 +1001,7 @@ pub fn[TA] monicize(x193 : @list.List[@kernel.Term], x194 : @list.List[@kernel.T
   let sgns_6 = x196
   let ex_thms_10 = x197
   let fm_3 = x198
-  @lib.incr(monicize_count())
+  monicize_count().val += 1L
   let monic_thms = @lib.map(@poly_ext.monic_conv(vars_3), pols_3)
   let monic_pols = @lib.map(fn(x200 : @kernel.Thm) -> @kernel.Term raise {
     @equal.rhs((fn(x199 : @kernel.Thm) -> @kernel.Term {

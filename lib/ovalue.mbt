@@ -1,13 +1,6 @@
 // ===========================================================================
-// Polymorphic comparison and hashing, delegating to MoonBit's `Compare` and
-// `Hash` traits.
+// Deterministic hashing via MoonBit's `Hash` trait.
 // ===========================================================================
-
-///|
-/// Structural comparison (`Compare::compare`).
-pub fn[T : Compare] compare(x : T, y : T) -> Int32 {
-  x.compare(y)
-}
 
 ///|
 /// Deterministic nonnegative 30-bit hash (`Hash::hash_combine` with fixed
