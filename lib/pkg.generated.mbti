@@ -219,8 +219,6 @@ pub fn[A, B, C] nsplit((A) -> (B, A) raise?, @list.List[C], A) -> (@list.List[B]
 
 pub fn ocaml_string_get(String, Int32) -> Char raise
 
-pub fn[A, B] op_bar_gt(A, (A) -> B raise?) -> B raise?
-
 pub fn open_in(String) -> InChannel raise
 
 pub fn open_out(String) -> OutChannel
