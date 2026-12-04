@@ -868,12 +868,12 @@ pub fn sqrt_float_hi(x119 : Int64, x120 : (Bool, @informal_nat.Nat, Int64)) -> (
       })(f1_p))
       let op_star : (@bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) raise = fn(x125 : @bigint.BigInt) -> ((@bigint.BigInt) -> @bigint.BigInt raise) {
         fn(x126 : @bigint.BigInt) -> @bigint.BigInt {
-          @num.mult_big_int(x125, x126)
+          (x125 * x126)
         }
       }
       let op_eq_eq : (@bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) raise = fn(x127 : @bigint.BigInt) -> ((@bigint.BigInt) -> Bool raise) {
         fn(x128 : @bigint.BigInt) -> Bool {
-          @num.eq_big_int(x127, x128)
+          (x127 == x128)
         }
       }
       let t129 = if op_eq_eq(op_star(f1_p)(f1_p))(x) {
