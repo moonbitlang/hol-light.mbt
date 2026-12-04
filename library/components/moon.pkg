@@ -1,22 +1,22 @@
 import {
-  "bobzhang/hol_light/term_syntax",
-  "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/printer",
-  "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/tactics",
-  "bobzhang/hol_light/simp",
-  "bobzhang/hol_light/class",
-  "bobzhang/hol_light/trivia",
-  "bobzhang/hol_light/meson",
-  "bobzhang/hol_light/pair",
-  "bobzhang/hol_light/define",
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/trivia",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/define",
   "moonbitlang/core/list",
 }
 
 import {
-  "bobzhang/hol_light/testkit",
-  "bobzhang/hol_light/basics",
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
 } for "test"
 
 formatter(ignore: [ "components.mbt" ])

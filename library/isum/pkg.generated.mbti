@@ -1,202 +1,202 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/isum"
+package "moonbitlang/hol_light_library/isum"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn admissible_isum() -> @kernel.Thm
+pub fn admissible_isum() -> @hol_light_kernel.Thm
 
-pub fn card_eq_isum() -> @kernel.Thm
+pub fn card_eq_isum() -> @hol_light_kernel.Thm
 
-pub fn expand_isum_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn expand_isum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn int_isum() -> @kernel.Thm
+pub fn int_isum() -> @hol_light_kernel.Thm
 
-pub fn int_of_real_thm(@kernel.Thm) -> @kernel.Thm raise
+pub fn int_of_real_thm(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn int_sub_pow() -> @kernel.Thm
+pub fn int_sub_pow() -> @hol_light_kernel.Thm
 
-pub fn int_sub_pow_l1() -> @kernel.Thm
+pub fn int_sub_pow_l1() -> @hol_light_kernel.Thm
 
-pub fn int_sub_pow_r1() -> @kernel.Thm
+pub fn int_sub_pow_r1() -> @hol_light_kernel.Thm
 
-pub fn isum_0() -> @kernel.Thm
+pub fn isum_0() -> @hol_light_kernel.Thm
 
-pub fn isum_abs() -> @kernel.Thm
+pub fn isum_abs() -> @hol_light_kernel.Thm
 
-pub fn isum_abs_bound() -> @kernel.Thm
+pub fn isum_abs_bound() -> @hol_light_kernel.Thm
 
-pub fn isum_abs_le() -> @kernel.Thm
+pub fn isum_abs_le() -> @hol_light_kernel.Thm
 
-pub fn isum_abs_numseg() -> @kernel.Thm
+pub fn isum_abs_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_add() -> @kernel.Thm
+pub fn isum_add() -> @hol_light_kernel.Thm
 
-pub fn isum_add_numseg() -> @kernel.Thm
+pub fn isum_add_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_add_split() -> @kernel.Thm
+pub fn isum_add_split() -> @hol_light_kernel.Thm
 
-pub fn isum_bijection() -> @kernel.Thm
+pub fn isum_bijection() -> @hol_light_kernel.Thm
 
-pub fn isum_bound() -> @kernel.Thm
+pub fn isum_bound() -> @hol_light_kernel.Thm
 
-pub fn isum_bound_lt() -> @kernel.Thm
+pub fn isum_bound_lt() -> @hol_light_kernel.Thm
 
-pub fn isum_bound_lt_all() -> @kernel.Thm
+pub fn isum_bound_lt_all() -> @hol_light_kernel.Thm
 
-pub fn isum_cases() -> @kernel.Thm
+pub fn isum_cases() -> @hol_light_kernel.Thm
 
-pub fn isum_clauses_left() -> @kernel.Thm
+pub fn isum_clauses_left() -> @hol_light_kernel.Thm
 
-pub fn isum_clauses_numseg() -> @kernel.Thm
+pub fn isum_clauses_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_clauses_right() -> @kernel.Thm
+pub fn isum_clauses_right() -> @hol_light_kernel.Thm
 
-pub fn isum_closed() -> @kernel.Thm
+pub fn isum_closed() -> @hol_light_kernel.Thm
 
-pub fn isum_closed_nonempty() -> @kernel.Thm
+pub fn isum_closed_nonempty() -> @hol_light_kernel.Thm
 
-pub fn isum_combine_l() -> @kernel.Thm
+pub fn isum_combine_l() -> @hol_light_kernel.Thm
 
-pub fn isum_combine_r() -> @kernel.Thm
+pub fn isum_combine_r() -> @hol_light_kernel.Thm
 
-pub fn isum_const() -> @kernel.Thm
+pub fn isum_const() -> @hol_light_kernel.Thm
 
-pub fn isum_const_numseg() -> @kernel.Thm
+pub fn isum_const_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_delete() -> @kernel.Thm
+pub fn isum_delete() -> @hol_light_kernel.Thm
 
-pub fn isum_delete_cases() -> @kernel.Thm
+pub fn isum_delete_cases() -> @hol_light_kernel.Thm
 
-pub fn isum_delta() -> @kernel.Thm
+pub fn isum_delta() -> @hol_light_kernel.Thm
 
-pub fn isum_diff() -> @kernel.Thm
+pub fn isum_diff() -> @hol_light_kernel.Thm
 
-pub fn isum_diffs() -> @kernel.Thm
+pub fn isum_diffs() -> @hol_light_kernel.Thm
 
-pub fn isum_eq() -> @kernel.Thm
+pub fn isum_eq() -> @hol_light_kernel.Thm
 
-pub fn isum_eq_0() -> @kernel.Thm
+pub fn isum_eq_0() -> @hol_light_kernel.Thm
 
-pub fn isum_eq_0_numseg() -> @kernel.Thm
+pub fn isum_eq_0_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_eq_general() -> @kernel.Thm
+pub fn isum_eq_general() -> @hol_light_kernel.Thm
 
-pub fn isum_eq_general_inverses() -> @kernel.Thm
+pub fn isum_eq_general_inverses() -> @hol_light_kernel.Thm
 
-pub fn isum_eq_numseg() -> @kernel.Thm
+pub fn isum_eq_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_eq_superset() -> @kernel.Thm
+pub fn isum_eq_superset() -> @hol_light_kernel.Thm
 
-pub fn isum_group() -> @kernel.Thm
+pub fn isum_group() -> @hol_light_kernel.Thm
 
-pub fn isum_image() -> @kernel.Thm
+pub fn isum_image() -> @hol_light_kernel.Thm
 
-pub fn isum_image_gen() -> @kernel.Thm
+pub fn isum_image_gen() -> @hol_light_kernel.Thm
 
-pub fn isum_image_le() -> @kernel.Thm
+pub fn isum_image_le() -> @hol_light_kernel.Thm
 
-pub fn isum_image_nonzero() -> @kernel.Thm
+pub fn isum_image_nonzero() -> @hol_light_kernel.Thm
 
-pub fn isum_incl_excl() -> @kernel.Thm
+pub fn isum_incl_excl() -> @hol_light_kernel.Thm
 
-pub fn isum_injection() -> @kernel.Thm
+pub fn isum_injection() -> @hol_light_kernel.Thm
 
-pub fn isum_isum_product() -> @kernel.Thm
+pub fn isum_isum_product() -> @hol_light_kernel.Thm
 
-pub fn isum_isum_restrict() -> @kernel.Thm
+pub fn isum_isum_restrict() -> @hol_light_kernel.Thm
 
-pub fn isum_le() -> @kernel.Thm
+pub fn isum_le() -> @hol_light_kernel.Thm
 
-pub fn isum_le_included() -> @kernel.Thm
+pub fn isum_le_included() -> @hol_light_kernel.Thm
 
-pub fn isum_le_numseg() -> @kernel.Thm
+pub fn isum_le_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_lmul() -> @kernel.Thm
+pub fn isum_lmul() -> @hol_light_kernel.Thm
 
-pub fn isum_lt() -> @kernel.Thm
+pub fn isum_lt() -> @hol_light_kernel.Thm
 
-pub fn isum_lt_all() -> @kernel.Thm
+pub fn isum_lt_all() -> @hol_light_kernel.Thm
 
-pub fn isum_multicount() -> @kernel.Thm
+pub fn isum_multicount() -> @hol_light_kernel.Thm
 
-pub fn isum_multicount_gen() -> @kernel.Thm
+pub fn isum_multicount_gen() -> @hol_light_kernel.Thm
 
-pub fn isum_neg() -> @kernel.Thm
+pub fn isum_neg() -> @hol_light_kernel.Thm
 
-pub fn isum_offset() -> @kernel.Thm
+pub fn isum_offset() -> @hol_light_kernel.Thm
 
-pub fn isum_offset_0() -> @kernel.Thm
+pub fn isum_offset_0() -> @hol_light_kernel.Thm
 
-pub fn isum_partial_pre() -> @kernel.Thm
+pub fn isum_partial_pre() -> @hol_light_kernel.Thm
 
-pub fn isum_partial_suc() -> @kernel.Thm
+pub fn isum_partial_suc() -> @hol_light_kernel.Thm
 
-pub fn isum_pos_bound() -> @kernel.Thm
+pub fn isum_pos_bound() -> @hol_light_kernel.Thm
 
-pub fn isum_pos_eq_0() -> @kernel.Thm
+pub fn isum_pos_eq_0() -> @hol_light_kernel.Thm
 
-pub fn isum_pos_eq_0_numseg() -> @kernel.Thm
+pub fn isum_pos_eq_0_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_pos_le() -> @kernel.Thm
+pub fn isum_pos_le() -> @hol_light_kernel.Thm
 
-pub fn isum_pos_le_numseg() -> @kernel.Thm
+pub fn isum_pos_le_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_related() -> @kernel.Thm
+pub fn isum_related() -> @hol_light_kernel.Thm
 
-pub fn isum_related_nonempty() -> @kernel.Thm
+pub fn isum_related_nonempty() -> @hol_light_kernel.Thm
 
-pub fn isum_restrict() -> @kernel.Thm
+pub fn isum_restrict() -> @hol_light_kernel.Thm
 
-pub fn isum_restrict_set() -> @kernel.Thm
+pub fn isum_restrict_set() -> @hol_light_kernel.Thm
 
-pub fn isum_rmul() -> @kernel.Thm
+pub fn isum_rmul() -> @hol_light_kernel.Thm
 
-pub fn isum_sing() -> @kernel.Thm
+pub fn isum_sing() -> @hol_light_kernel.Thm
 
-pub fn isum_sing_numseg() -> @kernel.Thm
+pub fn isum_sing_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_sub() -> @kernel.Thm
+pub fn isum_sub() -> @hol_light_kernel.Thm
 
-pub fn isum_sub_numseg() -> @kernel.Thm
+pub fn isum_sub_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_subset() -> @kernel.Thm
+pub fn isum_subset() -> @hol_light_kernel.Thm
 
-pub fn isum_subset_simple() -> @kernel.Thm
+pub fn isum_subset_simple() -> @hol_light_kernel.Thm
 
-pub fn isum_superset() -> @kernel.Thm
+pub fn isum_superset() -> @hol_light_kernel.Thm
 
-pub fn isum_support() -> @kernel.Thm
+pub fn isum_support() -> @hol_light_kernel.Thm
 
-pub fn isum_swap() -> @kernel.Thm
+pub fn isum_swap() -> @hol_light_kernel.Thm
 
-pub fn isum_swap_numseg() -> @kernel.Thm
+pub fn isum_swap_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_triv_numseg() -> @kernel.Thm
+pub fn isum_triv_numseg() -> @hol_light_kernel.Thm
 
-pub fn isum_union() -> @kernel.Thm
+pub fn isum_union() -> @hol_light_kernel.Thm
 
-pub fn isum_union_eq() -> @kernel.Thm
+pub fn isum_union_eq() -> @hol_light_kernel.Thm
 
-pub fn isum_union_lzero() -> @kernel.Thm
+pub fn isum_union_lzero() -> @hol_light_kernel.Thm
 
-pub fn isum_union_nonzero() -> @kernel.Thm
+pub fn isum_union_nonzero() -> @hol_light_kernel.Thm
 
-pub fn isum_union_rzero() -> @kernel.Thm
+pub fn isum_union_rzero() -> @hol_light_kernel.Thm
 
-pub fn isum_unions_nonzero() -> @kernel.Thm
+pub fn isum_unions_nonzero() -> @hol_light_kernel.Thm
 
-pub fn isum_univ() -> @kernel.Thm
+pub fn isum_univ() -> @hol_light_kernel.Thm
 
-pub fn isum_zero_exists() -> @kernel.Thm
+pub fn isum_zero_exists() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn real_of_num_isum() -> @kernel.Thm
+pub fn real_of_num_isum() -> @hol_light_kernel.Thm
 
-pub fn real_of_num_isum_numseg() -> @kernel.Thm
+pub fn real_of_num_isum_numseg() -> @hol_light_kernel.Thm
 
 // Errors
 

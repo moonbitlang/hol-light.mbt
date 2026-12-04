@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/unity/mk_gen_induct"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn gen_induct_thm() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

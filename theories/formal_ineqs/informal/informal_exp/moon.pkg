@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/core/math",
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_nat",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_float",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_interval",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_poly",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "informal_exp.mbt" ])

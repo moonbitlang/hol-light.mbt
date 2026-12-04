@@ -1,0 +1,140 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/term_syntax/internal/grammar"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub let clause_mark : String
+
+pub fn defines_type(String) -> Bool
+
+pub fn escape(String) -> String?
+
+pub let generated_mark : String
+
+pub let no_guard_mark : String
+
+pub fn pretype(Array[(Token, Int32, Int32)], initial_pos? : Int32) -> @preterm.Pretype raise ParseError
+
+pub fn record_definition(Array[(Token, Int32, Int32)], initial_pos? : Int32) -> (String, String, @list.List[(String, @preterm.Pretype)]) raise ParseError
+
+pub let set_abs_mark : String
+
+pub let set_compr_mark : String
+
+pub fn take_error() -> String?
+
+pub fn term(Array[(Token, Int32, Int32)], initial_pos? : Int32) -> @preterm.Preterm raise ParseError
+
+pub fn type_abbreviation(String) -> @hol_light_kernel.HolType?
+
+pub fn type_definition(Array[(Token, Int32, Int32)], initial_pos? : Int32) -> @list.List[(String, String, @list.List[(String, @list.List[@preterm.Pretype])])] raise ParseError
+
+pub fn unescape(String) -> String
+
+pub fn[T] with_defined_types(Array[String], () -> T raise) -> T raise
+
+// Errors
+#derive(@debug.Debug)
+pub suberror ParseError {
+  UnexpectedToken(Token, (Int32, Int32), Array[TokenKind])
+  UnexpectedEndOfInput(Int32, Array[TokenKind])
+}
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) enum Token {
+  LIDENT(String)
+  UIDENT(String)
+  RAWIDENT(String)
+  VERBATIM(String)
+  INT(String)
+  INFIX1(String)
+  INFIX3(String)
+  DOT_LIDENT(String)
+  TRUE
+  FALSE
+  IF
+  ELSE
+  FN
+  MATCH
+  ENUM
+  STRUCT
+  FORALL
+  EXISTS
+  IMPLIES
+  BARBAR
+  BAR
+  AMPERAMPER
+  PLUS
+  MINUS
+  STAR
+  EXCLAMATION
+  LPAREN
+  RPAREN
+  LBRACKET
+  RBRACKET
+  LBRACE
+  RBRACE
+  COMMA
+  COLON
+  SEMI
+  FAT_ARROW
+  THIN_ARROW
+  UNDERSCORE
+  EOF
+}
+pub fn Token::kind(Self) -> TokenKind
+
+pub(all) enum TokenKind {
+  TK_LIDENT
+  TK_UIDENT
+  TK_RAWIDENT
+  TK_VERBATIM
+  TK_INT
+  TK_INFIX1
+  TK_INFIX3
+  TK_DOT_LIDENT
+  TK_TRUE
+  TK_FALSE
+  TK_IF
+  TK_ELSE
+  TK_FN
+  TK_MATCH
+  TK_ENUM
+  TK_STRUCT
+  TK_FORALL
+  TK_EXISTS
+  TK_IMPLIES
+  TK_BARBAR
+  TK_BAR
+  TK_AMPERAMPER
+  TK_PLUS
+  TK_MINUS
+  TK_STAR
+  TK_EXCLAMATION
+  TK_LPAREN
+  TK_RPAREN
+  TK_LBRACKET
+  TK_RBRACKET
+  TK_LBRACE
+  TK_RBRACE
+  TK_COMMA
+  TK_COLON
+  TK_SEMI
+  TK_FAT_ARROW
+  TK_THIN_ARROW
+  TK_UNDERSCORE
+  TK_EOF
+}
+pub impl Show for TokenKind
+pub impl @debug.Debug for TokenKind
+
+// Type aliases
+
+// Traits

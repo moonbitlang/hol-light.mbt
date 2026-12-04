@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/fol_prop"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn compact_disj() -> @hol_light_kernel.Thm
+
+pub fn compact_prop() -> @hol_light_kernel.Thm
+
+pub fn compact_prop_alt() -> @hol_light_kernel.Thm
+
+pub fn finite_disj_lemma() -> @hol_light_kernel.Thm
+
+pub fn finsat() -> @hol_light_kernel.Thm
+
+pub fn finsat_deduction() -> @hol_light_kernel.Thm
+
+pub fn finsat_extend() -> @hol_light_kernel.Thm
+
+pub fn finsat_max() -> @hol_light_kernel.Thm
+
+pub fn finsat_max_complete() -> @hol_light_kernel.Thm
+
+pub fn finsat_max_complete_strong() -> @hol_light_kernel.Thm
+
+pub fn finsat_max_consistent() -> @hol_light_kernel.Thm
+
+pub fn finsat_max_homo() -> @hol_light_kernel.Thm
+
+pub fn finsat_mono() -> @hol_light_kernel.Thm
+
+pub fn finsat_satisfiable() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn pholds() -> @hol_light_kernel.Thm
+
+pub fn pholds_v1() -> @hol_light_kernel.Thm
+
+pub fn psatisfiable() -> @hol_light_kernel.Thm
+
+pub fn psatisfiable_mono() -> @hol_light_kernel.Thm
+
+pub fn psatisfies() -> @hol_light_kernel.Thm
+
+pub fn satisfiable_mono() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

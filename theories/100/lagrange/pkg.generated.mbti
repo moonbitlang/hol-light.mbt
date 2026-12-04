@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/lagrange"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn group() -> @hol_light_kernel.Thm
+
+pub fn group_lagrange() -> @hol_light_kernel.Thm
+
+pub fn group_lagrange_cosets() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn subgroup() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

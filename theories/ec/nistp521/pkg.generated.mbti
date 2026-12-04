@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/nistp521"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abelian_p521_group() -> @hol_light_kernel.Thm
+
+pub fn b_521() -> @hol_light_kernel.Thm
+
+pub fn c_521() -> @hol_light_kernel.Thm
+
+pub fn cyclic_p521_group() -> @hol_light_kernel.Thm
+
+pub fn finite_group_carrier_p521() -> @hol_light_kernel.Thm
+
+pub fn g_521() -> @hol_light_kernel.Thm
+
+pub fn generated_p521_group() -> @hol_light_kernel.Thm
+
+pub fn generator_in_group_carrier_521() -> @hol_light_kernel.Thm
+
+pub fn group_element_order_g521() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn n_521() -> @hol_light_kernel.Thm
+
+pub fn nistp521() -> @hol_light_kernel.Thm
+
+pub fn no_roots_p521() -> @hol_light_kernel.Thm
+
+pub fn p521_group() -> @hol_light_kernel.Thm
+
+pub fn p521_group_element_order() -> @hol_light_kernel.Thm
+
+pub fn p521_group_order() -> @hol_light_kernel.Thm
+
+pub fn p521_group_v1() -> @hol_light_kernel.Thm
+
+pub fn p_521() -> @hol_light_kernel.Thm
+
+pub fn p_521_v1() -> @hol_light_kernel.Thm
+
+pub fn prime_n521() -> @hol_light_kernel.Thm
+
+pub fn prime_p521() -> @hol_light_kernel.Thm
+
+pub fn sanity_check_521() -> @hol_light_kernel.Thm
+
+pub fn seed_521() -> @hol_light_kernel.Thm
+
+pub fn size_p521_group() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

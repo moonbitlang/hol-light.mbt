@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_solvers/boyer_moore/support",
+  "moonbitlang/hol_light_solvers/boyer_moore/shells",
+  "moonbitlang/hol_light_solvers/boyer_moore/rewrite_rules",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "definitions.mbt" ])

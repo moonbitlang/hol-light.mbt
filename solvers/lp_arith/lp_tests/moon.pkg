@@ -1,0 +1,16 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_solvers/lp_arith/lp_arith",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+warnings = "-text_segment_excceed"
+
+formatter(ignore: [ "lp_tests.mbt" ])

@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/quartic"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn quartic_1() -> @hol_light_kernel.Thm
+
+pub fn quartic_1_p() -> @hol_light_kernel.Thm
+
+pub fn quartic_1_v1() -> @hol_light_kernel.Thm
+
+pub fn quartic_1_v2() -> @hol_light_kernel.Thm
+
+pub fn quartic_2() -> @hol_light_kernel.Thm
+
+pub fn quartic_2_p() -> @hol_light_kernel.Thm
+
+pub fn quartic_3() -> @hol_light_kernel.Thm
+
+pub fn quartic_3_p() -> @hol_light_kernel.Thm
+
+pub fn quartic_4() -> @hol_light_kernel.Thm
+
+pub fn quartic_4_p() -> @hol_light_kernel.Thm
+
+pub fn quartic_cases() -> @hol_light_kernel.Thm
+
+pub fn quartic_cases_v1() -> @hol_light_kernel.Thm
+
+pub fn quartic_cases_v2() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

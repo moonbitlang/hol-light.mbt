@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/report",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "certificate.mbt" ])

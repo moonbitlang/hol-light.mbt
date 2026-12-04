@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/leibniz"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn alternating_sum_bound() -> @hol_light_kernel.Thm
+
+pub fn alternating_sum_bounds() -> @hol_light_kernel.Thm
+
+pub fn leibniz_pi() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn real_atn_powser_alt() -> @hol_light_kernel.Thm
+
+pub fn sum_bound_lemma() -> @hol_light_kernel.Thm
+
+pub fn sum_bounds_lemma() -> @hol_light_kernel.Thm
+
+pub fn sum_differences() -> @hol_light_kernel.Thm
+
+pub fn sum_rearrange_lemma() -> @hol_light_kernel.Thm
+
+pub fn summable_alternating() -> @hol_light_kernel.Thm
+
+pub fn summable_leibniz() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

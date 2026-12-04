@@ -1,0 +1,36 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/lists",
+  "moonbitlang/hol_light/real",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light_theories/multivariate/vectors",
+  "moonbitlang/hol_light_library/analysis",
+  "moonbitlang/hol_light_solvers/rqe/rqe_tactics_ext",
+  "moonbitlang/hol_light_theories/tutorial/Vectors",
+  "moonbitlang/hol_light_library/products",
+  "moonbitlang/hol_light_library/iter",
+  "moonbitlang/hol_light_theories/multivariate/metric",
+  "moonbitlang/hol_light_library/frag",
+  "moonbitlang/hol_light_library/prime",
+  "moonbitlang/hol_light_library/grouptheory",
+  "moonbitlang/hol_light_theories/multivariate/homology",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+} for "test"
+
+formatter(ignore: [ "Custom_tactics.mbt" ])

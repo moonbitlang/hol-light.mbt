@@ -1,312 +1,312 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/permutations"
+package "moonbitlang/hol_light_library/permutations"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn card_even_permutations() -> @kernel.Thm
+pub fn card_even_permutations() -> @hol_light_kernel.Thm
 
-pub fn card_permutations() -> @kernel.Thm
+pub fn card_permutations() -> @hol_light_kernel.Thm
 
-pub fn evenperm() -> @kernel.Thm
+pub fn evenperm() -> @hol_light_kernel.Thm
 
-pub fn evenperm_compose() -> @kernel.Thm
+pub fn evenperm_compose() -> @hol_light_kernel.Thm
 
-pub fn evenperm_cyclic() -> @kernel.Thm
+pub fn evenperm_cyclic() -> @hol_light_kernel.Thm
 
-pub fn evenperm_cyclic_n() -> @kernel.Thm
+pub fn evenperm_cyclic_n() -> @hol_light_kernel.Thm
 
-pub fn evenperm_i() -> @kernel.Thm
+pub fn evenperm_i() -> @hol_light_kernel.Thm
 
-pub fn evenperm_id() -> @kernel.Thm
+pub fn evenperm_id() -> @hol_light_kernel.Thm
 
-pub fn evenperm_inverse() -> @kernel.Thm
+pub fn evenperm_inverse() -> @hol_light_kernel.Thm
 
-pub fn evenperm_swap() -> @kernel.Thm
+pub fn evenperm_swap() -> @hol_light_kernel.Thm
 
-pub fn evenperm_transfer() -> @kernel.Thm
+pub fn evenperm_transfer() -> @hol_light_kernel.Thm
 
-pub fn evenperm_unique() -> @kernel.Thm
+pub fn evenperm_unique() -> @hol_light_kernel.Thm
 
-pub fn finite_permutations() -> @kernel.Thm
+pub fn finite_permutations() -> @hol_light_kernel.Thm
 
-pub fn fixing_swapseq_decrease() -> @kernel.Thm
+pub fn fixing_swapseq_decrease() -> @hol_light_kernel.Thm
 
-pub fn has_size_permutations() -> @kernel.Thm
+pub fn has_size_permutations() -> @hol_light_kernel.Thm
 
-pub fn image_compose_permutations_l() -> @kernel.Thm
+pub fn image_compose_permutations_l() -> @hol_light_kernel.Thm
 
-pub fn image_compose_permutations_r() -> @kernel.Thm
+pub fn image_compose_permutations_r() -> @hol_light_kernel.Thm
 
-pub fn image_inverse_permutations() -> @kernel.Thm
+pub fn image_inverse_permutations() -> @hol_light_kernel.Thm
 
-pub fn injective_inverse() -> @kernel.Thm
+pub fn injective_inverse() -> @hol_light_kernel.Thm
 
-pub fn injective_inverse_o() -> @kernel.Thm
+pub fn injective_inverse_o() -> @hol_light_kernel.Thm
 
-pub fn inverse() -> @kernel.Thm
+pub fn inverse() -> @hol_light_kernel.Thm
 
-pub fn inverse_i() -> @kernel.Thm
+pub fn inverse_i() -> @hol_light_kernel.Thm
 
-pub fn inverse_swap() -> @kernel.Thm
+pub fn inverse_swap() -> @hol_light_kernel.Thm
 
-pub fn inverse_unique_alt() -> @kernel.Thm
+pub fn inverse_unique_alt() -> @hol_light_kernel.Thm
 
-pub fn inverse_unique_o() -> @kernel.Thm
+pub fn inverse_unique_o() -> @hol_light_kernel.Thm
 
-pub fn involution_moves_2_is_swap() -> @kernel.Thm
+pub fn involution_moves_2_is_swap() -> @hol_light_kernel.Thm
 
-pub fn involution_size_2_is_swap() -> @kernel.Thm
+pub fn involution_size_2_is_swap() -> @hol_light_kernel.Thm
 
-pub fn iterate_permute() -> @kernel.Thm
+pub fn iterate_permute() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn nsum_permute() -> @kernel.Thm
+pub fn nsum_permute() -> @hol_light_kernel.Thm
 
-pub fn nsum_permute_numseg() -> @kernel.Thm
+pub fn nsum_permute_numseg() -> @hol_light_kernel.Thm
 
-pub fn permset_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn permset_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn permutation() -> @kernel.Thm
+pub fn permutation() -> @hol_light_kernel.Thm
 
-pub fn permutation_bijective() -> @kernel.Thm
+pub fn permutation_bijective() -> @hol_light_kernel.Thm
 
-pub fn permutation_compose() -> @kernel.Thm
+pub fn permutation_compose() -> @hol_light_kernel.Thm
 
-pub fn permutation_compose_eq() -> @kernel.Thm
+pub fn permutation_compose_eq() -> @hol_light_kernel.Thm
 
-pub fn permutation_compose_swap() -> @kernel.Thm
+pub fn permutation_compose_swap() -> @hol_light_kernel.Thm
 
-pub fn permutation_cyclic() -> @kernel.Thm
+pub fn permutation_cyclic() -> @hol_light_kernel.Thm
 
-pub fn permutation_cyclic_n() -> @kernel.Thm
+pub fn permutation_cyclic_n() -> @hol_light_kernel.Thm
 
-pub fn permutation_finite_support() -> @kernel.Thm
+pub fn permutation_finite_support() -> @hol_light_kernel.Thm
 
-pub fn permutation_i() -> @kernel.Thm
+pub fn permutation_i() -> @hol_light_kernel.Thm
 
-pub fn permutation_inverse() -> @kernel.Thm
+pub fn permutation_inverse() -> @hol_light_kernel.Thm
 
-pub fn permutation_inverse_compose() -> @kernel.Thm
+pub fn permutation_inverse_compose() -> @hol_light_kernel.Thm
 
-pub fn permutation_inverse_works() -> @kernel.Thm
+pub fn permutation_inverse_works() -> @hol_light_kernel.Thm
 
-pub fn permutation_lemma() -> @kernel.Thm
+pub fn permutation_lemma() -> @hol_light_kernel.Thm
 
-pub fn permutation_permutes() -> @kernel.Thm
+pub fn permutation_permutes() -> @hol_light_kernel.Thm
 
-pub fn permutation_restrict() -> @kernel.Thm
+pub fn permutation_restrict() -> @hol_light_kernel.Thm
 
-pub fn permutation_swap() -> @kernel.Thm
+pub fn permutation_swap() -> @hol_light_kernel.Thm
 
-pub fn permutation_v1() -> @kernel.Thm
+pub fn permutation_v1() -> @hol_light_kernel.Thm
 
-pub fn permutes() -> @kernel.Thm
+pub fn permutes() -> @hol_light_kernel.Thm
 
-pub fn permutes_alt() -> @kernel.Thm
+pub fn permutes_alt() -> @hol_light_kernel.Thm
 
-pub fn permutes_bijections() -> @kernel.Thm
+pub fn permutes_bijections() -> @hol_light_kernel.Thm
 
-pub fn permutes_cartesian_product() -> @kernel.Thm
+pub fn permutes_cartesian_product() -> @hol_light_kernel.Thm
 
-pub fn permutes_compose() -> @kernel.Thm
+pub fn permutes_compose() -> @hol_light_kernel.Thm
 
-pub fn permutes_cyclic() -> @kernel.Thm
+pub fn permutes_cyclic() -> @hol_light_kernel.Thm
 
-pub fn permutes_cyclic_n() -> @kernel.Thm
+pub fn permutes_cyclic_n() -> @hol_light_kernel.Thm
 
-pub fn permutes_empty() -> @kernel.Thm
+pub fn permutes_empty() -> @hol_light_kernel.Thm
 
-pub fn permutes_finite_injective() -> @kernel.Thm
+pub fn permutes_finite_injective() -> @hol_light_kernel.Thm
 
-pub fn permutes_finite_surjective() -> @kernel.Thm
+pub fn permutes_finite_surjective() -> @hol_light_kernel.Thm
 
-pub fn permutes_i() -> @kernel.Thm
+pub fn permutes_i() -> @hol_light_kernel.Thm
 
-pub fn permutes_id() -> @kernel.Thm
+pub fn permutes_id() -> @hol_light_kernel.Thm
 
-pub fn permutes_image() -> @kernel.Thm
+pub fn permutes_image() -> @hol_light_kernel.Thm
 
-pub fn permutes_in_image() -> @kernel.Thm
+pub fn permutes_in_image() -> @hol_light_kernel.Thm
 
-pub fn permutes_in_numseg() -> @kernel.Thm
+pub fn permutes_in_numseg() -> @hol_light_kernel.Thm
 
-pub fn permutes_induct() -> @kernel.Thm
+pub fn permutes_induct() -> @hol_light_kernel.Thm
 
-pub fn permutes_induct_strong() -> @kernel.Thm
+pub fn permutes_induct_strong() -> @hol_light_kernel.Thm
 
-pub fn permutes_injective() -> @kernel.Thm
+pub fn permutes_injective() -> @hol_light_kernel.Thm
 
-pub fn permutes_insert() -> @kernel.Thm
+pub fn permutes_insert() -> @hol_light_kernel.Thm
 
-pub fn permutes_insert_lemma() -> @kernel.Thm
+pub fn permutes_insert_lemma() -> @hol_light_kernel.Thm
 
-pub fn permutes_inverse() -> @kernel.Thm
+pub fn permutes_inverse() -> @hol_light_kernel.Thm
 
-pub fn permutes_inverse_eq() -> @kernel.Thm
+pub fn permutes_inverse_eq() -> @hol_light_kernel.Thm
 
-pub fn permutes_inverse_function() -> @kernel.Thm
+pub fn permutes_inverse_function() -> @hol_light_kernel.Thm
 
-pub fn permutes_inverse_inverse() -> @kernel.Thm
+pub fn permutes_inverse_inverse() -> @hol_light_kernel.Thm
 
-pub fn permutes_inverses() -> @kernel.Thm
+pub fn permutes_inverses() -> @hol_light_kernel.Thm
 
-pub fn permutes_inverses_o() -> @kernel.Thm
+pub fn permutes_inverses_o() -> @hol_light_kernel.Thm
 
-pub fn permutes_involution() -> @kernel.Thm
+pub fn permutes_involution() -> @hol_light_kernel.Thm
 
-pub fn permutes_numset_ge() -> @kernel.Thm
+pub fn permutes_numset_ge() -> @hol_light_kernel.Thm
 
-pub fn permutes_numset_le() -> @kernel.Thm
+pub fn permutes_numset_le() -> @hol_light_kernel.Thm
 
-pub fn permutes_restrict() -> @kernel.Thm
+pub fn permutes_restrict() -> @hol_light_kernel.Thm
 
-pub fn permutes_restrict_set() -> @kernel.Thm
+pub fn permutes_restrict_set() -> @hol_light_kernel.Thm
 
-pub fn permutes_sing() -> @kernel.Thm
+pub fn permutes_sing() -> @hol_light_kernel.Thm
 
-pub fn permutes_subset() -> @kernel.Thm
+pub fn permutes_subset() -> @hol_light_kernel.Thm
 
-pub fn permutes_superset() -> @kernel.Thm
+pub fn permutes_superset() -> @hol_light_kernel.Thm
 
-pub fn permutes_surjective() -> @kernel.Thm
+pub fn permutes_surjective() -> @hol_light_kernel.Thm
 
-pub fn permutes_swap() -> @kernel.Thm
+pub fn permutes_swap() -> @hol_light_kernel.Thm
 
-pub fn permutes_three_cycle() -> @kernel.Thm
+pub fn permutes_three_cycle() -> @hol_light_kernel.Thm
 
-pub fn permutes_transfer() -> @kernel.Thm
+pub fn permutes_transfer() -> @hol_light_kernel.Thm
 
-pub fn permutes_transfer_bijections() -> @kernel.Thm
+pub fn permutes_transfer_bijections() -> @hol_light_kernel.Thm
 
-pub fn permutes_univ() -> @kernel.Thm
+pub fn permutes_univ() -> @hol_light_kernel.Thm
 
-pub fn real_abs_sign() -> @kernel.Thm
+pub fn real_abs_sign() -> @hol_light_kernel.Thm
 
-pub fn real_sgn_sign() -> @kernel.Thm
+pub fn real_sgn_sign() -> @hol_light_kernel.Thm
 
-pub fn restrict_compose() -> @kernel.Thm
+pub fn restrict_compose() -> @hol_light_kernel.Thm
 
-pub fn restrict_i() -> @kernel.Thm
+pub fn restrict_i() -> @hol_light_kernel.Thm
 
-pub fn restrict_inverse() -> @kernel.Thm
+pub fn restrict_inverse() -> @hol_light_kernel.Thm
 
-pub fn restrict_permutes_subset() -> @kernel.Thm
+pub fn restrict_permutes_subset() -> @hol_light_kernel.Thm
 
-pub fn restrict_swap() -> @kernel.Thm
+pub fn restrict_swap() -> @hol_light_kernel.Thm
 
-pub fn sign() -> @kernel.Thm
+pub fn sign() -> @hol_light_kernel.Thm
 
-pub fn sign_cartesian_product() -> @kernel.Thm
+pub fn sign_cartesian_product() -> @hol_light_kernel.Thm
 
-pub fn sign_compose() -> @kernel.Thm
+pub fn sign_compose() -> @hol_light_kernel.Thm
 
-pub fn sign_cyclic() -> @kernel.Thm
+pub fn sign_cyclic() -> @hol_light_kernel.Thm
 
-pub fn sign_cyclic_n() -> @kernel.Thm
+pub fn sign_cyclic_n() -> @hol_light_kernel.Thm
 
-pub fn sign_i() -> @kernel.Thm
+pub fn sign_i() -> @hol_light_kernel.Thm
 
-pub fn sign_id() -> @kernel.Thm
+pub fn sign_id() -> @hol_light_kernel.Thm
 
-pub fn sign_idempotent() -> @kernel.Thm
+pub fn sign_idempotent() -> @hol_light_kernel.Thm
 
-pub fn sign_inverse() -> @kernel.Thm
+pub fn sign_inverse() -> @hol_light_kernel.Thm
 
-pub fn sign_involution() -> @kernel.Thm
+pub fn sign_involution() -> @hol_light_kernel.Thm
 
-pub fn sign_nz() -> @kernel.Thm
+pub fn sign_nz() -> @hol_light_kernel.Thm
 
-pub fn sign_swap() -> @kernel.Thm
+pub fn sign_swap() -> @hol_light_kernel.Thm
 
-pub fn sign_transfer() -> @kernel.Thm
+pub fn sign_transfer() -> @hol_light_kernel.Thm
 
-pub fn sum_over_permutations_insert() -> @kernel.Thm
+pub fn sum_over_permutations_insert() -> @hol_light_kernel.Thm
 
-pub fn sum_over_permutations_numseg() -> @kernel.Thm
+pub fn sum_over_permutations_numseg() -> @hol_light_kernel.Thm
 
-pub fn sum_permutations_compose_l() -> @kernel.Thm
+pub fn sum_permutations_compose_l() -> @hol_light_kernel.Thm
 
-pub fn sum_permutations_compose_r() -> @kernel.Thm
+pub fn sum_permutations_compose_r() -> @hol_light_kernel.Thm
 
-pub fn sum_permutations_inverse() -> @kernel.Thm
+pub fn sum_permutations_inverse() -> @hol_light_kernel.Thm
 
-pub fn sum_permute() -> @kernel.Thm
+pub fn sum_permute() -> @hol_light_kernel.Thm
 
-pub fn sum_permute_numseg() -> @kernel.Thm
+pub fn sum_permute_numseg() -> @hol_light_kernel.Thm
 
-pub fn surjective_inverse() -> @kernel.Thm
+pub fn surjective_inverse() -> @hol_light_kernel.Thm
 
-pub fn surjective_inverse_o() -> @kernel.Thm
+pub fn surjective_inverse_o() -> @hol_light_kernel.Thm
 
-pub fn swap() -> @kernel.Thm
+pub fn swap() -> @hol_light_kernel.Thm
 
-pub fn swap_common() -> @kernel.Thm
+pub fn swap_common() -> @hol_light_kernel.Thm
 
-pub fn swap_common_p() -> @kernel.Thm
+pub fn swap_common_p() -> @hol_light_kernel.Thm
 
-pub fn swap_conjugate() -> @kernel.Thm
+pub fn swap_conjugate() -> @hol_light_kernel.Thm
 
-pub fn swap_galois() -> @kernel.Thm
+pub fn swap_galois() -> @hol_light_kernel.Thm
 
-pub fn swap_general() -> @kernel.Thm
+pub fn swap_general() -> @hol_light_kernel.Thm
 
-pub fn swap_idempotent() -> @kernel.Thm
+pub fn swap_idempotent() -> @hol_light_kernel.Thm
 
-pub fn swap_independent() -> @kernel.Thm
+pub fn swap_independent() -> @hol_light_kernel.Thm
 
-pub fn swap_left() -> @kernel.Thm
+pub fn swap_left() -> @hol_light_kernel.Thm
 
-pub fn swap_other() -> @kernel.Thm
+pub fn swap_other() -> @hol_light_kernel.Thm
 
-pub fn swap_refl() -> @kernel.Thm
+pub fn swap_refl() -> @hol_light_kernel.Thm
 
-pub fn swap_right() -> @kernel.Thm
+pub fn swap_right() -> @hol_light_kernel.Thm
 
-pub fn swap_sym() -> @kernel.Thm
+pub fn swap_sym() -> @hol_light_kernel.Thm
 
-pub fn swap_triple() -> @kernel.Thm
+pub fn swap_triple() -> @hol_light_kernel.Thm
 
-pub fn swap_triple_alt() -> @kernel.Thm
+pub fn swap_triple_alt() -> @hol_light_kernel.Thm
 
-pub fn swapseq_cases() -> @kernel.Thm
+pub fn swapseq_cases() -> @hol_light_kernel.Thm
 
-pub fn swapseq_compose() -> @kernel.Thm
+pub fn swapseq_compose() -> @hol_light_kernel.Thm
 
-pub fn swapseq_endswap() -> @kernel.Thm
+pub fn swapseq_endswap() -> @hol_light_kernel.Thm
 
-pub fn swapseq_even_even() -> @kernel.Thm
+pub fn swapseq_even_even() -> @hol_light_kernel.Thm
 
-pub fn swapseq_i() -> @kernel.Thm
+pub fn swapseq_i() -> @hol_light_kernel.Thm
 
-pub fn swapseq_identity_even() -> @kernel.Thm
+pub fn swapseq_identity_even() -> @hol_light_kernel.Thm
 
-pub fn swapseq_induct() -> @kernel.Thm
+pub fn swapseq_induct() -> @hol_light_kernel.Thm
 
-pub fn swapseq_inverse() -> @kernel.Thm
+pub fn swapseq_inverse() -> @hol_light_kernel.Thm
 
-pub fn swapseq_inverse_exists() -> @kernel.Thm
+pub fn swapseq_inverse_exists() -> @hol_light_kernel.Thm
 
-pub fn swapseq_rules() -> @kernel.Thm
+pub fn swapseq_rules() -> @hol_light_kernel.Thm
 
-pub fn swapseq_swap() -> @kernel.Thm
+pub fn swapseq_swap() -> @hol_light_kernel.Thm
 
-pub fn symmetry_lemma() -> @kernel.Thm
+pub fn symmetry_lemma() -> @hol_light_kernel.Thm
 
-pub fn three_cycle() -> @kernel.Thm
+pub fn three_cycle() -> @hol_light_kernel.Thm
 
-pub fn three_cycle_as_commutator() -> @kernel.Thm
+pub fn three_cycle_as_commutator() -> @hol_light_kernel.Thm
 
-pub fn three_cycle_commutator() -> @kernel.Thm
+pub fn three_cycle_commutator() -> @hol_light_kernel.Thm
 
-pub fn three_cycle_compose_reverse() -> @kernel.Thm
+pub fn three_cycle_compose_reverse() -> @hol_light_kernel.Thm
 
-pub fn three_cycle_inverse() -> @kernel.Thm
+pub fn three_cycle_inverse() -> @hol_light_kernel.Thm
 
-pub fn three_cycle_not_i() -> @kernel.Thm
+pub fn three_cycle_not_i() -> @hol_light_kernel.Thm
 
 // Errors
 

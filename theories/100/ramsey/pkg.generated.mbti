@@ -1,0 +1,404 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/ramsey"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn ac_conv(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn ac_rule((@hol_light_kernel.Thm, @hol_light_kernel.Thm)) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn and1_thm() -> @hol_light_kernel.Thm
+
+pub fn and2_thm() -> @hol_light_kernel.Thm
+
+pub fn and_forall_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn and_imp_intro() -> @hol_light_kernel.Thm
+
+pub fn and_intro_thm() -> @hol_light_kernel.Thm
+
+pub fn ante_conj_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ante_res_then((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise, @hol_light_kernel.Thm) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn body_conjuncts(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn bool_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn bool_eq_distinct() -> @hol_light_kernel.Thm
+
+pub fn cases_thenl(@list.List[(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise]) -> ((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) raise
+
+pub fn check_assume_tac(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn colouring_lemma() -> @hol_light_kernel.Thm
+
+pub fn colouring_thm() -> @hol_light_kernel.Thm
+
+pub fn cond_cases_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cond_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn conj_disch(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn conj_dischl(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn conj_list(Int64, @hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn conj_set_conv(@list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Thm raise
+
+pub fn conjuncts_conv(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn conv_of_rconv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn conv_of_thm(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn dest_neg_imp(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn discard_tac(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn disj_cases_union(@hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disj_imp(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eq_expand() -> @hol_light_kernel.Thm
+
+pub fn eq_imp_thm() -> @hol_light_kernel.Thm
+
+pub fn exists_and_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn exists_eq(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn exists_imp(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn exists_unique_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn f_imp() -> @hol_light_kernel.Thm
+
+pub fn fact_less() -> @hol_light_kernel.Thm
+
+pub fn falsity() -> @hol_light_kernel.Thm
+
+pub fn filter_asm_rewrite_rule((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn filter_asm_rewrite_tac((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn filter_disch_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn filter_disch_then((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise, @hol_light_kernel.Term, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn filter_gen_tac(@hol_light_kernel.Term, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn filter_once_asm_rewrite_rule((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn filter_once_asm_rewrite_tac((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn filter_pure_asm_rewrite_rule((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn filter_pure_asm_rewrite_tac((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn filter_pure_once_asm_rewrite_rule((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn filter_pure_once_asm_rewrite_tac((@hol_light_kernel.Term) -> Bool raise, @list.List[@hol_light_kernel.Thm], (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn filter_strip_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn filter_strip_then((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise, @hol_light_kernel.Term) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn find_match(@hol_light_kernel.Term) -> (@hol_light_kernel.Term) -> (@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]) raise
+
+pub fn forall_eq(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn forall_imp_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn front_conj_conv(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn fun_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn greater() -> @hol_light_kernel.Thm
+
+pub fn greater_eq() -> @hol_light_kernel.Thm
+
+pub fn gspec(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn half_mk_abs(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn image_wop_lemma() -> @hol_light_kernel.Thm
+
+pub fn imp_canon(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn imp_conj(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn imp_disj_thm() -> @hol_light_kernel.Thm
+
+pub fn imp_elim(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn imp_f() -> @hol_light_kernel.Thm
+
+pub fn imp_f_eq_f() -> @hol_light_kernel.Thm
+
+pub fn imp_res_tac(@hol_light_kernel.Thm, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn imp_res_then((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise, @hol_light_kernel.Thm) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn imp_res_then_v1((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) -> ((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) raise
+
+pub fn infinite_choose() -> @hol_light_kernel.Thm
+
+pub fn infinite_delete() -> @hol_light_kernel.Thm
+
+pub fn infinite_finite_choice() -> @hol_light_kernel.Thm
+
+pub fn infinite_insert() -> @hol_light_kernel.Thm
+
+pub fn infinite_member() -> @hol_light_kernel.Thm
+
+pub fn inst_ty_term((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn inv_suc_eq() -> @hol_light_kernel.Thm
+
+pub fn is_constant(String) -> Bool raise
+
+pub fn is_neg_imp(@hol_light_kernel.Term) -> Bool
+
+pub fn is_type(String) -> Bool raise
+
+pub fn left_and_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn left_and_over_or() -> @hol_light_kernel.Thm
+
+pub fn left_imp_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn left_or_over_and() -> @hol_light_kernel.Thm
+
+pub fn less_0() -> @hol_light_kernel.Thm
+
+pub fn less_0_cases() -> @hol_light_kernel.Thm
+
+pub fn less_add_1() -> @hol_light_kernel.Thm
+
+pub fn less_add_suc() -> @hol_light_kernel.Thm
+
+pub fn less_cases() -> @hol_light_kernel.Thm
+
+pub fn less_cases_imp() -> @hol_light_kernel.Thm
+
+pub fn less_eq() -> @hol_light_kernel.Thm
+
+pub fn less_eq_0() -> @hol_light_kernel.Thm
+
+pub fn less_eq_add() -> @hol_light_kernel.Thm
+
+pub fn less_eq_cases() -> @hol_light_kernel.Thm
+
+pub fn less_eq_exists() -> @hol_light_kernel.Thm
+
+pub fn less_eq_imp_less_suc() -> @hol_light_kernel.Thm
+
+pub fn less_eq_less_trans() -> @hol_light_kernel.Thm
+
+pub fn less_eq_mono() -> @hol_light_kernel.Thm
+
+pub fn less_eq_refl() -> @hol_light_kernel.Thm
+
+pub fn less_eq_suc() -> @hol_light_kernel.Thm
+
+pub fn less_eq_suc_refl() -> @hol_light_kernel.Thm
+
+pub fn less_eq_trans() -> @hol_light_kernel.Thm
+
+pub fn less_equal_add() -> @hol_light_kernel.Thm
+
+pub fn less_equal_antisym() -> @hol_light_kernel.Thm
+
+pub fn less_imp_less_or_eq() -> @hol_light_kernel.Thm
+
+pub fn less_lemma1() -> @hol_light_kernel.Thm
+
+pub fn less_less_cases() -> @hol_light_kernel.Thm
+
+pub fn less_less_eq_trans() -> @hol_light_kernel.Thm
+
+pub fn less_mono_add() -> @hol_light_kernel.Thm
+
+pub fn less_mono_add_eq() -> @hol_light_kernel.Thm
+
+pub fn less_mono_eq() -> @hol_light_kernel.Thm
+
+pub fn less_mono_mult() -> @hol_light_kernel.Thm
+
+pub fn less_mult2() -> @hol_light_kernel.Thm
+
+pub fn less_mult_mono() -> @hol_light_kernel.Thm
+
+pub fn less_or() -> @hol_light_kernel.Thm
+
+pub fn less_or_eq() -> @hol_light_kernel.Thm
+
+pub fn less_refl() -> @hol_light_kernel.Thm
+
+pub fn less_suc() -> @hol_light_kernel.Thm
+
+pub fn less_suc_refl() -> @hol_light_kernel.Thm
+
+pub fn less_thm() -> @hol_light_kernel.Thm
+
+pub fn less_trans() -> @hol_light_kernel.Thm
+
+pub fn list_beta_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn list_conj(@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn list_mk_exists(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn list_mp(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn load() -> Unit
+
+pub fn match_mp_tac(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn mk_abs(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_exists(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_primed_var(String, @hol_light_kernel.HolType) -> @hol_light_kernel.Term raise
+
+pub fn not_and() -> @hol_light_kernel.Thm
+
+pub fn not_eq_sym(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn not_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn not_f() -> @hol_light_kernel.Thm
+
+pub fn not_forall_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn not_less() -> @hol_light_kernel.Thm
+
+pub fn not_less_0() -> @hol_light_kernel.Thm
+
+pub fn not_less_equal() -> @hol_light_kernel.Thm
+
+pub fn not_mp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn not_suc_less_eq() -> @hol_light_kernel.Thm
+
+pub fn[TA] null(@list.List[TA]) -> Bool
+
+pub fn or_elim_thm() -> @hol_light_kernel.Thm
+
+pub fn or_imp_thm() -> @hol_light_kernel.Thm
+
+pub fn or_intro_thm1() -> @hol_light_kernel.Thm
+
+pub fn or_intro_thm2() -> @hol_light_kernel.Thm
+
+pub fn or_less() -> @hol_light_kernel.Thm
+
+pub fn prove((@hol_light_kernel.Term, ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise)) -> @hol_light_kernel.Thm raise
+
+pub fn prove_abs_fn_one_one(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn prove_abs_fn_onto(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn prove_rep_fn_one_one(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn prove_rep_fn_onto(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn prove_thm(String, @hol_light_kernel.Term, ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) -> @hol_light_kernel.Thm raise
+
+pub fn ramsey() -> @hol_light_kernel.Thm
+
+pub fn ramsey_lemma1() -> @hol_light_kernel.Thm
+
+pub fn ramsey_lemma2() -> @hol_light_kernel.Thm
+
+pub fn ramsey_lemma3() -> @hol_light_kernel.Thm
+
+pub fn res_canon(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn res_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn res_then((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn right_and_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn right_and_over_or() -> @hol_light_kernel.Thm
+
+pub fn right_beta(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn right_conv_rule((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn right_imp_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn right_list_beta(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn right_or_over_and() -> @hol_light_kernel.Thm
+
+pub fn select_eq(@hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn single_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn size_delete() -> @hol_light_kernel.Thm
+
+pub fn size_exists() -> @hol_light_kernel.Thm
+
+pub fn size_insert() -> @hol_light_kernel.Thm
+
+pub fn skolem_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn sub() -> @hol_light_kernel.Thm
+
+pub fn sub_eq_eq_0() -> @hol_light_kernel.Thm
+
+pub fn sub_equal_0() -> @hol_light_kernel.Thm
+
+pub fn sub_left_greater_eq() -> @hol_light_kernel.Thm
+
+pub fn sub_left_less_eq() -> @hol_light_kernel.Thm
+
+pub fn sub_less_eq() -> @hol_light_kernel.Thm
+
+pub fn sub_mono_eq() -> @hol_light_kernel.Thm
+
+pub fn sub_sub() -> @hol_light_kernel.Thm
+
+pub fn subset_delete() -> @hol_light_kernel.Thm
+
+pub fn subset_finite() -> @hol_light_kernel.Thm
+
+pub fn subst(@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term)], @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn subst_conv(@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term)], @hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn subst_match(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn subst_occs(@list.List[@list.List[Int64]]) -> ((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise) raise
+
+pub fn suc_not() -> @hol_light_kernel.Thm
+
+pub fn suc_sub1() -> @hol_light_kernel.Thm
+
+pub fn type_tyvars(@hol_light_kernel.HolType) -> @list.List[@hol_light_kernel.HolType] raise
+
+pub fn x_cases_then(@list.List[@list.List[@hol_light_kernel.Term]], (@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) -> ((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) raise
+
+pub fn x_cases_thenl(@list.List[@list.List[@hol_light_kernel.Term]], @list.List[(@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise]) -> ((@hol_light_kernel.Thm) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise) raise
+
+pub fn x_fun_eq_conv(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn x_skolem_conv(@hol_light_kernel.Term) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn zero_less_eq() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

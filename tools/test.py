@@ -59,11 +59,42 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIMES = os.path.join(ROOT, "tools", "test_times.tsv")
 # hol.ml's hand-ported files and the support packages
-QUICK = ["kernel", "lib", "num", "pp", "basics", "nets", "printer", "preterm", "lexer", "parserutil",
-         "equal", "bool", "drule", "tactics", "itab", "simp", "testkit", "tests/forall"]
+QUICK = [
+    "kernel", "core/lib", "core/num", "core/pp", "core/basics", "core/nets",
+    "core/printer", "core/preterm", "core/lexer", "core/parserutil",
+    "core/equal", "core/bool", "core/drule", "core/tactics", "core/itab",
+    "core/simp", "core/testkit", "core/tests/forall",
+]
 # test packages in subdirectories that check core packages
-CORE_TESTS = ["tests/hol_printer"]
+CORE_TESTS = ["core/tests/hol_printer"]
 SKIP_DIRS = {"tools", "_build", "target"}
+
+
+def workspace_members():
+    """Map member directory (e.g. 'core') to its MoonBit module name (e.g. 'moonbitlang/hol_light')."""
+    work = os.path.join(ROOT, "moon.work")
+    if not os.path.isfile(work):
+        return {}
+    out = {}
+    for raw in re.findall(r'"([^"]+)"', open(work).read()):
+        member = os.path.normpath(raw)
+        mod_file = os.path.join(ROOT, member, "moon.mod")
+        if os.path.isfile(mod_file):
+            m = re.search(r'^\s*name\s*=\s*"([^"]+)"', open(mod_file).read(), re.M)
+            if m:
+                out[member] = m.group(1)
+    return out
+
+
+def artifact_dir(out, pkg, members):
+    """Directory under `_build/<target>/debug/test` holding `pkg`'s test artifacts."""
+    for member, mod_name in members.items():
+        if pkg == member:
+            return os.path.join(out, mod_name)
+        prefix = member + "/"
+        if pkg.startswith(prefix):
+            return os.path.join(out, mod_name, pkg[len(prefix):])
+    return os.path.join(out, pkg)
 
 
 def packages():
@@ -81,9 +112,12 @@ def packages():
 def tier_of(pkg):
     if pkg in QUICK:
         return "quick"
-    if "/" in pkg and pkg not in CORE_TESTS:
-        return pkg.split("/")[0]
-    return "core"
+    if pkg == "kernel" or pkg.startswith("core/") or pkg in CORE_TESTS:
+        return "core"
+    parts = pkg.split("/")
+    if parts[0] in ("solvers", "theories") and len(parts) >= 2:
+        return parts[1]
+    return parts[0]
 
 
 # package -> the test files selected in it (all of them when absent)
@@ -100,14 +134,16 @@ def select(names, pkgs):
         elif n == "all":
             sel = pkgs
         elif n == "core":
-            sel = [p for p in pkgs if "/" not in p or p in QUICK or p in CORE_TESTS]
+            sel = [p for p in pkgs if p == "kernel" or p.startswith("core/")]
         elif n in pkgs:
             sel = [n]
+        elif any(p.startswith(n + "/") for p in pkgs):
+            sel = [p for p in pkgs if p.startswith(n + "/")]
         else:
             sel = [p for p in pkgs if tier_of(p) == n]
         if not sel:
-            sys.exit(f"no tier or package {n!r}; tiers: quick core " +
-                     " ".join(sorted({tier_of(p) for p in pkgs if '/' in p})) + " all")
+            tiers = sorted({tier_of(p) for p in pkgs} | {p.split("/")[0] for p in pkgs if "/" in p})
+            sys.exit(f"no tier or package {n!r}; tiers: " + " ".join(tiers) + " all")
         out += [p for p in sel if p not in out]
     return out
 
@@ -220,9 +256,11 @@ def run_wasm(target, ps, a):
         print(f"   build failed: {os.path.relpath(logf, ROOT)}")
         return False
     out = os.path.join(ROOT, "_build", target, "debug", "test")
+    members = workspace_members()
     jobs = []  # (package, kind, executable, test-args)
     for p in ps:
-        for info in sorted(glob.glob(os.path.join(out, p, "__*_test_info.json"))):
+        pkg_out = artifact_dir(out, p, members)
+        for info in sorted(glob.glob(os.path.join(pkg_out, "__*_test_info.json"))):
             kind = os.path.basename(info)[2:].split("_test_info")[0]
             with open(info) as manifest:
                 tests = json.load(manifest)["tests"]
@@ -237,7 +275,7 @@ def run_wasm(target, ps, a):
                       if p not in ONLY or f in ONLY[p]]
             if not ranges:
                 continue
-            exe = glob.glob(os.path.join(out, p, f"*.{kind}_test.wasm"))
+            exe = glob.glob(os.path.join(pkg_out, f"*.{kind}_test.wasm"))
             if len(exe) != 1:
                 print(f"   {p}: no {kind} test executable")
                 return False

@@ -1,0 +1,406 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/unity/mk_leadsto"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn eqmetric() -> @hol_light_kernel.Thm
+
+pub fn in_() -> @hol_light_kernel.Thm
+
+pub fn ismonoleadsto2() -> @hol_light_kernel.Thm
+
+pub fn leadsto() -> @hol_light_kernel.Thm
+
+pub fn leadsto2() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm0() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm1() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2a() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2b() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2c() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2d() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2d_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm2e() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm3() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm3_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm3a() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm4() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm4_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm4_lemma1a() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm4_lemma2() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm4_lemma3() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm4_lemma4() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm5() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm6() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm7() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm7_lemma() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm7_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto2_thm8() -> @hol_light_kernel.Thm
+
+pub fn leadsto2eq() -> @hol_light_kernel.Thm
+
+pub fn leadsto2eqs() -> @hol_light_kernel.Thm
+
+pub fn leadsto2fam() -> @hol_light_kernel.Thm
+
+pub fn leadsto2fn() -> @hol_light_kernel.Thm
+
+pub fn leadsto2fn_eq_leadsto2fam() -> @hol_light_kernel.Thm
+
+pub fn leadsto2imply1() -> @hol_light_kernel.Thm
+
+pub fn leadsto2imply2() -> @hol_light_kernel.Thm
+
+pub fn leadsto2imply_1() -> @hol_light_kernel.Thm
+
+pub fn leadsto2inductthm() -> @hol_light_kernel.Thm
+
+pub fn leadsto2minfixthm() -> @hol_light_kernel.Thm
+
+pub fn leadsto2th() -> @hol_light_kernel.Thm
+
+pub fn leadsto2thm1_1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor10() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor11() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor12() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor13() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor13_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor14() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor15() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor16() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor16_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor4() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor5() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor6() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor7() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor8() -> @hol_light_kernel.Thm
+
+pub fn leadsto_cor9() -> @hol_light_kernel.Thm
+
+pub fn leadsto_eq_leadsto2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_eq_leadsto2a() -> @hol_light_kernel.Thm
+
+pub fn leadsto_eq_leadsto2b() -> @hol_light_kernel.Thm
+
+pub fn leadsto_eq_leadsto2b_lemma() -> @hol_light_kernel.Thm
+
+pub fn leadsto_eq_leadsto2c() -> @hol_light_kernel.Thm
+
+pub fn leadsto_eq_leadsto2d() -> @hol_light_kernel.Thm
+
+pub fn leadsto_induct0_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn leadsto_thm0() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm11() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm12() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm13() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm14() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm15() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm16() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm17() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm18() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm19() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm20() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm21() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm22() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm23() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm23_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm23_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm24() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm24_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm25() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm26() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm27() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm28() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05_1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05_2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05_3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05_4() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05_5() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma05_6() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm29_lemma06() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm2a() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma02() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma03() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma04() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma05() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm30_lemma06() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm31() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm32() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm33() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34a() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34a_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34a_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34a_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34a_lemma2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34a_lemma3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm34b() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_10() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_4() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_5() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_6() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_7() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_8() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01_9() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm35_lemma01a() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma02() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma03() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma04() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma05() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma06() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma07() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma08() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma09() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma10() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma10s() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma11() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma11s() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm36_lemma12() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm37() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm37_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm37_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm37_lemma02() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm38() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm39() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm39_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm39_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3a() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3c() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3c_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3c_lemma02() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3c_lemma03() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm3c_lemma04() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm4() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm40() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm41() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm42() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm42_lemma00() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm42_lemma01() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm42_lemma02() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm43() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm4_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm4_lemma1a() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm4_lemma2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm4_lemma3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm5() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm5_lemma1() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm5_lemma2() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm5_lemma3() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm6() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm7() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm8() -> @hol_light_kernel.Thm
+
+pub fn leadsto_thm9() -> @hol_light_kernel.Thm
+
+pub fn leadstorel() -> @hol_light_kernel.Thm
+
+pub fn lessmetric() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lub() -> @hol_light_kernel.Thm
+
+pub fn struct_lemma0() -> @hol_light_kernel.Thm
+
+pub fn struct_lemma00() -> @hol_light_kernel.Thm
+
+pub fn struct_lemma01() -> @hol_light_kernel.Thm
+
+pub fn struct_lemma1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,441 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/probability/distributions"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bernoulli_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_is_binomial_1() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_rv() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_rv_expectation() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_rv_prob_zero() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_rv_variance() -> @hol_light_kernel.Thm
+
+pub fn binom_diag() -> @hol_light_kernel.Thm
+
+pub fn binom_kbinom_identity() -> @hol_light_kernel.Thm
+
+pub fn binom_kbinom_identity2() -> @hol_light_kernel.Thm
+
+pub fn binom_le_pow() -> @hol_light_kernel.Thm
+
+pub fn binom_pascal_add() -> @hol_light_kernel.Thm
+
+pub fn binom_symm_add() -> @hol_light_kernel.Thm
+
+pub fn binomial_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn binomial_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn binomial_rv() -> @hol_light_kernel.Thm
+
+pub fn binomial_rv_expectation() -> @hol_light_kernel.Thm
+
+pub fn binomial_rv_variance() -> @hol_light_kernel.Thm
+
+pub fn char_fn_im_binomial_rv() -> @hol_light_kernel.Thm
+
+pub fn char_fn_im_exponential_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_im_geometric_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_im_normal_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_im_poisson_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_im_uniform_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_re_binomial_rv() -> @hol_light_kernel.Thm
+
+pub fn char_fn_re_exponential_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_re_geometric_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_re_normal_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_re_poisson_dist() -> @hol_light_kernel.Thm
+
+pub fn char_fn_re_uniform_dist() -> @hol_light_kernel.Thm
+
+pub fn cos_has_real_integral() -> @hol_light_kernel.Thm
+
+pub fn exp_cos_antideriv() -> @hol_light_kernel.Thm
+
+pub fn exp_cos_integral_interval() -> @hol_light_kernel.Thm
+
+pub fn exp_sin_antideriv() -> @hol_light_kernel.Thm
+
+pub fn exp_sin_integral_interval() -> @hol_light_kernel.Thm
+
+pub fn expectation_exponential_dist() -> @hol_light_kernel.Thm
+
+pub fn expectation_geometric_dist() -> @hol_light_kernel.Thm
+
+pub fn expectation_normal_dist() -> @hol_light_kernel.Thm
+
+pub fn expectation_poisson_dist() -> @hol_light_kernel.Thm
+
+pub fn expectation_uniform_dist() -> @hol_light_kernel.Thm
+
+pub fn exponential_cdf() -> @hol_light_kernel.Thm
+
+pub fn exponential_cdf_le_1() -> @hol_light_kernel.Thm
+
+pub fn exponential_cdf_nonneg() -> @hol_light_kernel.Thm
+
+pub fn exponential_cdf_zero() -> @hol_light_kernel.Thm
+
+pub fn exponential_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn exponential_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn exponential_density() -> @hol_light_kernel.Thm
+
+pub fn exponential_density_integrable_nonneg() -> @hol_light_kernel.Thm
+
+pub fn exponential_density_integral() -> @hol_light_kernel.Thm
+
+pub fn exponential_density_nonneg() -> @hol_light_kernel.Thm
+
+pub fn exponential_density_pos() -> @hol_light_kernel.Thm
+
+pub fn exponential_density_zero() -> @hol_light_kernel.Thm
+
+pub fn exponential_distributed() -> @hol_light_kernel.Thm
+
+pub fn exponential_has_real_derivative() -> @hol_light_kernel.Thm
+
+pub fn exponential_has_real_derivative_within() -> @hol_light_kernel.Thm
+
+pub fn exponential_integrable_interval() -> @hol_light_kernel.Thm
+
+pub fn exponential_integral_interval() -> @hol_light_kernel.Thm
+
+pub fn exponential_integral_seq_tends_1() -> @hol_light_kernel.Thm
+
+pub fn exponential_limit_posinfinity() -> @hol_light_kernel.Thm
+
+pub fn exponential_linear_decay_seq() -> @hol_light_kernel.Thm
+
+pub fn exponential_mean() -> @hol_light_kernel.Thm
+
+pub fn exponential_mean_antideriv() -> @hol_light_kernel.Thm
+
+pub fn exponential_mean_integral() -> @hol_light_kernel.Thm
+
+pub fn exponential_mean_integral_interval() -> @hol_light_kernel.Thm
+
+pub fn exponential_mean_seq_tends() -> @hol_light_kernel.Thm
+
+pub fn exponential_memoryless() -> @hol_light_kernel.Thm
+
+pub fn exponential_product_decay_seq() -> @hol_light_kernel.Thm
+
+pub fn exponential_quadratic_decay_seq() -> @hol_light_kernel.Thm
+
+pub fn exponential_real_continuous() -> @hol_light_kernel.Thm
+
+pub fn exponential_second_moment() -> @hol_light_kernel.Thm
+
+pub fn exponential_second_moment_antideriv() -> @hol_light_kernel.Thm
+
+pub fn exponential_second_moment_integral() -> @hol_light_kernel.Thm
+
+pub fn exponential_second_moment_integral_interval() -> @hol_light_kernel.Thm
+
+pub fn exponential_second_moment_seq_tends() -> @hol_light_kernel.Thm
+
+pub fn exponential_variance_integral() -> @hol_light_kernel.Thm
+
+pub fn geometric_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn geometric_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn geometric_distributed() -> @hol_light_kernel.Thm
+
+pub fn geometric_is_neg_binomial_1() -> @hol_light_kernel.Thm
+
+pub fn geometric_mean_series() -> @hol_light_kernel.Thm
+
+pub fn geometric_pmf() -> @hol_light_kernel.Thm
+
+pub fn geometric_pmf_pos() -> @hol_light_kernel.Thm
+
+pub fn geometric_pmf_sums() -> @hol_light_kernel.Thm
+
+pub fn geometric_second_factorial_moment() -> @hol_light_kernel.Thm
+
+pub fn geometric_second_moment() -> @hol_light_kernel.Thm
+
+pub fn geometric_variance_series() -> @hol_light_kernel.Thm
+
+pub fn has_density() -> @hol_light_kernel.Thm
+
+pub fn has_density_integrable() -> @hol_light_kernel.Thm
+
+pub fn has_density_integral_one() -> @hol_light_kernel.Thm
+
+pub fn has_density_interval_prob() -> @hol_light_kernel.Thm
+
+pub fn has_density_nonneg() -> @hol_light_kernel.Thm
+
+pub fn has_density_rv() -> @hol_light_kernel.Thm
+
+pub fn has_pmf() -> @hol_light_kernel.Thm
+
+pub fn has_pmf_nonneg() -> @hol_light_kernel.Thm
+
+pub fn has_pmf_prob() -> @hol_light_kernel.Thm
+
+pub fn has_pmf_rv() -> @hol_light_kernel.Thm
+
+pub fn has_pmf_sums_one() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_affinity_univ() -> @hol_light_kernel.Thm
+
+pub fn identity_has_real_integral() -> @hol_light_kernel.Thm
+
+pub fn indicator_bernoulli() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lotus_bounded_continuous() -> @hol_light_kernel.Thm
+
+pub fn lotus_continuous() -> @hol_light_kernel.Thm
+
+pub fn lotus_cos() -> @hol_light_kernel.Thm
+
+pub fn lotus_nonneg_continuous() -> @hol_light_kernel.Thm
+
+pub fn lotus_pmf_cos() -> @hol_light_kernel.Thm
+
+pub fn lotus_pmf_integrable() -> @hol_light_kernel.Thm
+
+pub fn lotus_pmf_sin() -> @hol_light_kernel.Thm
+
+pub fn lotus_sin() -> @hol_light_kernel.Thm
+
+pub fn nb_series() -> @hol_light_kernel.Thm
+
+pub fn nb_series_telescoping() -> @hol_light_kernel.Thm
+
+pub fn neg_binomial_mean_series() -> @hol_light_kernel.Thm
+
+pub fn neg_binomial_pmf() -> @hol_light_kernel.Thm
+
+pub fn neg_binomial_pmf_pos() -> @hol_light_kernel.Thm
+
+pub fn neg_binomial_pmf_sums() -> @hol_light_kernel.Thm
+
+pub fn neg_binomial_second_factorial_moment() -> @hol_light_kernel.Thm
+
+pub fn neg_binomial_variance_series() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_bounds() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_complement() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_continuous() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_limit_neg() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_limit_pos() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_mean() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_mono() -> @hol_light_kernel.Thm
+
+pub fn normal_cdf_standard() -> @hol_light_kernel.Thm
+
+pub fn normal_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn normal_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn normal_density() -> @hol_light_kernel.Thm
+
+pub fn normal_density_integrable() -> @hol_light_kernel.Thm
+
+pub fn normal_density_integral() -> @hol_light_kernel.Thm
+
+pub fn normal_density_nonneg() -> @hol_light_kernel.Thm
+
+pub fn normal_density_pos() -> @hol_light_kernel.Thm
+
+pub fn normal_density_standard() -> @hol_light_kernel.Thm
+
+pub fn normal_density_standardize() -> @hol_light_kernel.Thm
+
+pub fn normal_density_sym() -> @hol_light_kernel.Thm
+
+pub fn normal_distributed() -> @hol_light_kernel.Thm
+
+pub fn normal_mean() -> @hol_light_kernel.Thm
+
+pub fn normal_mean_helper() -> @hol_light_kernel.Thm
+
+pub fn normal_mean_integral() -> @hol_light_kernel.Thm
+
+pub fn normal_shifted_cos_integral() -> @hol_light_kernel.Thm
+
+pub fn normal_shifted_sin_integral() -> @hol_light_kernel.Thm
+
+pub fn normal_variance() -> @hol_light_kernel.Thm
+
+pub fn normal_variance_integral() -> @hol_light_kernel.Thm
+
+pub fn numerator_limit() -> @hol_light_kernel.Thm
+
+pub fn poisson_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn poisson_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn poisson_distributed() -> @hol_light_kernel.Thm
+
+pub fn poisson_limit() -> @hol_light_kernel.Thm
+
+pub fn poisson_mean_series() -> @hol_light_kernel.Thm
+
+pub fn poisson_pmf() -> @hol_light_kernel.Thm
+
+pub fn poisson_pmf_pos() -> @hol_light_kernel.Thm
+
+pub fn poisson_pmf_recursion() -> @hol_light_kernel.Thm
+
+pub fn poisson_pmf_sums() -> @hol_light_kernel.Thm
+
+pub fn poisson_second_factorial_moment() -> @hol_light_kernel.Thm
+
+pub fn poisson_second_moment() -> @hol_light_kernel.Thm
+
+pub fn poisson_variance_series() -> @hol_light_kernel.Thm
+
+pub fn poly_identity() -> @hol_light_kernel.Thm
+
+pub fn pow_pred() -> @hol_light_kernel.Thm
+
+pub fn real_exp_converges() -> @hol_light_kernel.Thm
+
+pub fn real_exp_quadratic_bound() -> @hol_light_kernel.Thm
+
+pub fn real_pow_offset2() -> @hol_light_kernel.Thm
+
+pub fn real_sums_kk1x_pow() -> @hol_light_kernel.Thm
+
+pub fn real_sums_kx_pow() -> @hol_light_kernel.Thm
+
+pub fn reallim_binom_over_npower() -> @hol_light_kernel.Thm
+
+pub fn reallim_binom_pown() -> @hol_light_kernel.Thm
+
+pub fn reallim_n_times_pown() -> @hol_light_kernel.Thm
+
+pub fn reallim_nsquared_times_pown() -> @hol_light_kernel.Thm
+
+pub fn reallim_pow_exp_neg_p() -> @hol_light_kernel.Thm
+
+pub fn reallim_pow_times_pown() -> @hol_light_kernel.Thm
+
+pub fn reallim_ratio_to_1() -> @hol_light_kernel.Thm
+
+pub fn reallim_shift_suc() -> @hol_light_kernel.Thm
+
+pub fn sin_has_real_integral() -> @hol_light_kernel.Thm
+
+pub fn square_has_real_integral() -> @hol_light_kernel.Thm
+
+pub fn std_normal_cdf_complement() -> @hol_light_kernel.Thm
+
+pub fn std_normal_cdf_limit_neg() -> @hol_light_kernel.Thm
+
+pub fn std_normal_cdf_limit_pos() -> @hol_light_kernel.Thm
+
+pub fn std_normal_cdf_seq_tends_1() -> @hol_light_kernel.Thm
+
+pub fn std_normal_cdf_zero() -> @hol_light_kernel.Thm
+
+pub fn std_normal_integral_interval_tends_1() -> @hol_light_kernel.Thm
+
+pub fn sum_binomial_first_moment() -> @hol_light_kernel.Thm
+
+pub fn sum_binomial_second_moment() -> @hol_light_kernel.Thm
+
+pub fn sum_binomial_second_raw_moment() -> @hol_light_kernel.Thm
+
+pub fn sum_gp_derivative() -> @hol_light_kernel.Thm
+
+pub fn sum_gp_second_derivative() -> @hol_light_kernel.Thm
+
+pub fn sum_kk1x_pow() -> @hol_light_kernel.Thm
+
+pub fn sum_kx_pow() -> @hol_light_kernel.Thm
+
+pub fn uniform_cdf() -> @hol_light_kernel.Thm
+
+pub fn uniform_cdf_bounds() -> @hol_light_kernel.Thm
+
+pub fn uniform_cdf_left() -> @hol_light_kernel.Thm
+
+pub fn uniform_cdf_mono() -> @hol_light_kernel.Thm
+
+pub fn uniform_cdf_right() -> @hol_light_kernel.Thm
+
+pub fn uniform_char_fn_im() -> @hol_light_kernel.Thm
+
+pub fn uniform_char_fn_re() -> @hol_light_kernel.Thm
+
+pub fn uniform_density() -> @hol_light_kernel.Thm
+
+pub fn uniform_density_integrable() -> @hol_light_kernel.Thm
+
+pub fn uniform_density_integral() -> @hol_light_kernel.Thm
+
+pub fn uniform_density_nonneg() -> @hol_light_kernel.Thm
+
+pub fn uniform_density_pos() -> @hol_light_kernel.Thm
+
+pub fn uniform_density_value() -> @hol_light_kernel.Thm
+
+pub fn uniform_density_zero() -> @hol_light_kernel.Thm
+
+pub fn uniform_distributed() -> @hol_light_kernel.Thm
+
+pub fn uniform_mean() -> @hol_light_kernel.Thm
+
+pub fn uniform_mean_integral() -> @hol_light_kernel.Thm
+
+pub fn uniform_second_moment() -> @hol_light_kernel.Thm
+
+pub fn uniform_second_moment_integral() -> @hol_light_kernel.Thm
+
+pub fn uniform_variance_integral() -> @hol_light_kernel.Thm
+
+pub fn variance_exponential_dist() -> @hol_light_kernel.Thm
+
+pub fn variance_geometric_dist() -> @hol_light_kernel.Thm
+
+pub fn variance_normal_dist() -> @hol_light_kernel.Thm
+
+pub fn variance_poisson_dist() -> @hol_light_kernel.Thm
+
+pub fn variance_uniform_dist() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

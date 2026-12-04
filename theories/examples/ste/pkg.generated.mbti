@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/ste"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn choice() -> @hol_light_kernel.Thm
+
+pub fn defseq() -> @hol_light_kernel.Thm
+
+pub fn defseq_minimal() -> @hol_light_kernel.Thm
+
+pub fn deftraj() -> @hol_light_kernel.Thm
+
+pub fn deftraj_defseq() -> @hol_light_kernel.Thm
+
+pub fn deftraj_minimal() -> @hol_light_kernel.Thm
+
+pub fn eval() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn monotonic() -> @hol_light_kernel.Thm
+
+pub fn node_induct() -> @hol_light_kernel.Thm
+
+pub fn node_recursion() -> @hol_light_kernel.Thm
+
+pub fn propform_induct() -> @hol_light_kernel.Thm
+
+pub fn propform_recursion() -> @hol_light_kernel.Thm
+
+pub fn qjoin() -> @hol_light_kernel.Thm
+
+pub fn qle() -> @hol_light_kernel.Thm
+
+pub fn qle_choice() -> @hol_light_kernel.Thm
+
+pub fn qle_ljoin() -> @hol_light_kernel.Thm
+
+pub fn qle_refl() -> @hol_light_kernel.Thm
+
+pub fn qle_rjoin() -> @hol_light_kernel.Thm
+
+pub fn qle_trans() -> @hol_light_kernel.Thm
+
+pub fn quat_distinct() -> @hol_light_kernel.Thm
+
+pub fn quat_induct() -> @hol_light_kernel.Thm
+
+pub fn quat_recursion() -> @hol_light_kernel.Thm
+
+pub fn ste() -> @hol_light_kernel.Thm
+
+pub fn ste_thm() -> @hol_light_kernel.Thm
+
+pub fn tholds() -> @hol_light_kernel.Thm
+
+pub fn trajectory() -> @hol_light_kernel.Thm
+
+pub fn trajectory_deftraj() -> @hol_light_kernel.Thm
+
+pub fn trajform_induct() -> @hol_light_kernel.Thm
+
+pub fn trajform_recursion() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

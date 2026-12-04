@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light_solvers/minisat/sat_solvers",
+}
+
+formatter(ignore: [ "sat_script.mbt" ])

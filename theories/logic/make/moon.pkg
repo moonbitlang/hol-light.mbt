@@ -1,0 +1,26 @@
+import {
+  "moonbitlang/hol_light_theories/logic/lpo",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/logic/fol",
+  "moonbitlang/hol_light_theories/logic/prenex",
+  "moonbitlang/hol_light_theories/logic/skolem",
+  "moonbitlang/hol_light_theories/logic/fol_prop",
+  "moonbitlang/hol_light_theories/logic/logic_canon",
+  "moonbitlang/hol_light_theories/logic/herbrand",
+  "moonbitlang/hol_light_theories/logic/fole",
+  "moonbitlang/hol_light_theories/logic/unif",
+  "moonbitlang/hol_light_theories/logic/resolution",
+  "moonbitlang/hol_light_theories/logic/given",
+  "moonbitlang/hol_light_theories/logic/linear",
+  "moonbitlang/hol_light_theories/logic/support",
+  "moonbitlang/hol_light_theories/logic/positive",
+  "moonbitlang/hol_light_theories/logic/givensem",
+  "moonbitlang/hol_light_theories/logic/prolog",
+  "moonbitlang/hol_light_theories/logic/birkhoff",
+  "moonbitlang/hol_light_theories/logic/trs",
+  "moonbitlang/hol_light/testkit",
+} for "test"

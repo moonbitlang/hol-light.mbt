@@ -1,0 +1,24 @@
+import {
+  "moonbitlang/hol_light_theories/jordan/jordan_curve_theorem",
+}
+
+warnings = "-text_segment_excceed"
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/jordan/tactics_refine",
+  "moonbitlang/hol_light_theories/jordan/lib_ext",
+  "moonbitlang/hol_light_theories/jordan/tactics_fix",
+  "moonbitlang/hol_light_theories/jordan/parse_ext_override_interface",
+  "moonbitlang/hol_light_theories/jordan/tactics_ext",
+  "moonbitlang/hol_light_theories/jordan/num_ext_gcd",
+  "moonbitlang/hol_light_theories/jordan/num_ext_nabs",
+  "moonbitlang/hol_light_theories/jordan/real_ext_geom_series",
+  "moonbitlang/hol_light_theories/jordan/real_ext",
+  "moonbitlang/hol_light_theories/jordan/float",
+  "moonbitlang/hol_light_theories/jordan/tactics_ext2",
+  "moonbitlang/hol_light_theories/jordan/misc_defs_and_lemmas",
+  "moonbitlang/hol_light_theories/jordan/metric_spaces",
+  "moonbitlang/hol_light/testkit",
+} for "test"

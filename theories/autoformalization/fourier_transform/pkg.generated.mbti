@@ -1,0 +1,721 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/autoformalization/fourier_transform"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abs_diff_translation_integrable() -> @hol_light_kernel.Thm
+
+pub fn abs_eps_eq() -> @hol_light_kernel.Thm
+
+pub fn abs_mul_bound() -> @hol_light_kernel.Thm
+
+pub fn abs_sin_eq() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_translation_univ() -> @hol_light_kernel.Thm
+
+pub fn affine_chain() -> @hol_light_kernel.Thm
+
+pub fn affine_chain_step() -> @hol_light_kernel.Thm
+
+pub fn affine_deriv() -> @hol_light_kernel.Thm
+
+pub fn affine_image_univ() -> @hol_light_kernel.Thm
+
+pub fn affine_weight_bound() -> @hol_light_kernel.Thm
+
+pub fn affine_xpow_bound() -> @hol_light_kernel.Thm
+
+pub fn binv_lift_lim() -> @hol_light_kernel.Thm
+
+pub fn boundary_term_neg() -> @hol_light_kernel.Thm
+
+pub fn boundary_term_pos() -> @hol_light_kernel.Thm
+
+pub fn bounded_support_cont() -> @hol_light_kernel.Thm
+
+pub fn bump_chain() -> @hol_light_kernel.Thm
+
+pub fn bump_deriv_all() -> @hol_light_kernel.Thm
+
+pub fn bump_deriv_neg() -> @hol_light_kernel.Thm
+
+pub fn bump_deriv_pos() -> @hol_light_kernel.Thm
+
+pub fn bump_deriv_pos_core() -> @hol_light_kernel.Thm
+
+pub fn bump_deriv_step() -> @hol_light_kernel.Thm
+
+pub fn bump_factor1() -> @hol_light_kernel.Thm
+
+pub fn bump_factor2() -> @hol_light_kernel.Thm
+
+pub fn bump_step() -> @hol_light_kernel.Thm
+
+pub fn bumpp() -> @hol_light_kernel.Thm
+
+pub fn bumpp_cphi() -> @hol_light_kernel.Thm
+
+pub fn cexp_combine() -> @hol_light_kernel.Thm
+
+pub fn cexp_endpoint_id() -> @hol_light_kernel.Thm
+
+pub fn cexp_fst_continuous() -> @hol_light_kernel.Thm
+
+pub fn cexp_fstsnd_continuous() -> @hol_light_kernel.Thm
+
+pub fn cexp_ib_vector_deriv() -> @hol_light_kernel.Thm
+
+pub fn cexp_ii_diff_bound() -> @hol_light_kernel.Thm
+
+pub fn cexp_interval_integral() -> @hol_light_kernel.Thm
+
+pub fn cexp_kernel_vector_deriv() -> @hol_light_kernel.Thm
+
+pub fn cexp_prod_rearr() -> @hol_light_kernel.Thm
+
+pub fn cexp_restrict_integrable() -> @hol_light_kernel.Thm
+
+pub fn cexp_restrict_integral() -> @hol_light_kernel.Thm
+
+pub fn ch_reshape() -> @hol_light_kernel.Thm
+
+pub fn chain_support() -> @hol_light_kernel.Thm
+
+pub fn cmul_deriv() -> @hol_light_kernel.Thm
+
+pub fn cmul_lift_swap() -> @hol_light_kernel.Thm
+
+pub fn cmul_pred_deriv() -> @hol_light_kernel.Thm
+
+pub fn cnj_fourier() -> @hol_light_kernel.Thm
+
+pub fn cnj_reflect_absint() -> @hol_light_kernel.Thm
+
+pub fn compact_support_smooth_imp_schwartz() -> @hol_light_kernel.Thm
+
+pub fn complex_combine_sub() -> @hol_light_kernel.Thm
+
+pub fn complex_frac_combine() -> @hol_light_kernel.Thm
+
+pub fn complex_mul_cond_vec0() -> @hol_light_kernel.Thm
+
+pub fn const_chain_deriv() -> @hol_light_kernel.Thm
+
+pub fn const_window_integrable() -> @hol_light_kernel.Thm
+
+pub fn conv283m_inner() -> @hol_light_kernel.Thm
+
+pub fn convol() -> @hol_light_kernel.Thm
+
+pub fn convol_absint() -> @hol_light_kernel.Thm
+
+pub fn convol_continuous() -> @hol_light_kernel.Thm
+
+pub fn convol_integrand_absint() -> @hol_light_kernel.Thm
+
+pub fn convol_integrand_integrable() -> @hol_light_kernel.Thm
+
+pub fn convol_lipschitz() -> @hol_light_kernel.Thm
+
+pub fn convol_norm_bound() -> @hol_light_kernel.Thm
+
+pub fn convol_schwartz_eq() -> @hol_light_kernel.Thm
+
+pub fn cphi() -> @hol_light_kernel.Thm
+
+pub fn cphi_rphi() -> @hol_light_kernel.Thm
+
+pub fn cpsi_rpsi() -> @hol_light_kernel.Thm
+
+pub fn cx_2inv_measurable() -> @hol_light_kernel.Thm
+
+pub fn cx_inv_2pi_cancel() -> @hol_light_kernel.Thm
+
+pub fn cx_inv_2pi_sqrt() -> @hol_light_kernel.Thm
+
+pub fn cx_real_integral_bridge() -> @hol_light_kernel.Thm
+
+pub fn cx_rpsi_cont() -> @hol_light_kernel.Thm
+
+pub fn cx_sin_h_integrable() -> @hol_light_kernel.Thm
+
+pub fn cx_sin_stretch_continuous() -> @hol_light_kernel.Thm
+
+pub fn cx_vector_deriv_bridge() -> @hol_light_kernel.Thm
+
+pub fn dct_part() -> @hol_light_kernel.Thm
+
+pub fn decay_arith() -> @hol_light_kernel.Thm
+
+pub fn diff_under_integral() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_phi_absint() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_phi_bound() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_phi_measurable() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_sine_limit_seq() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_sininv_integrable() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_sininv_value() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_sinphi_integrable() -> @hol_light_kernel.Thm
+
+pub fn dominator_integrable() -> @hol_light_kernel.Thm
+
+pub fn dominator_sq_integrable() -> @hol_light_kernel.Thm
+
+pub fn double_transform() -> @hol_light_kernel.Thm
+
+pub fn dq_dominated() -> @hol_light_kernel.Thm
+
+pub fn dq_integral() -> @hol_light_kernel.Thm
+
+pub fn dq_ptwise() -> @hol_light_kernel.Thm
+
+pub fn eta() -> @hol_light_kernel.Thm
+
+pub fn eta_bounds() -> @hol_light_kernel.Thm
+
+pub fn eta_chain() -> @hol_light_kernel.Thm
+
+pub fn eta_one() -> @hol_light_kernel.Thm
+
+pub fn eta_support() -> @hol_light_kernel.Thm
+
+pub fn etap_schwartz() -> @hol_light_kernel.Thm
+
+pub fn f_reflect_translate_absint() -> @hol_light_kernel.Thm
+
+pub fn far_region_bound() -> @hol_light_kernel.Thm
+
+pub fn ff_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn ffy_deriv() -> @hol_light_kernel.Thm
+
+pub fn fhat_domination_bound() -> @hol_light_kernel.Thm
+
+pub fn fhat_times_l1_absint() -> @hol_light_kernel.Thm
+
+pub fn fourier() -> @hol_light_kernel.Thm
+
+pub fn fourier_0() -> @hol_light_kernel.Thm
+
+pub fn fourier_283ch() -> @hol_light_kernel.Thm
+
+pub fn fourier_283ch_raw() -> @hol_light_kernel.Thm
+
+pub fn fourier_283ci() -> @hol_light_kernel.Thm
+
+pub fn fourier_283ci_raw() -> @hol_light_kernel.Thm
+
+pub fn fourier_283h_raw() -> @hol_light_kernel.Thm
+
+pub fn fourier_283i() -> @hol_light_kernel.Thm
+
+pub fn fourier_283i_raw() -> @hol_light_kernel.Thm
+
+pub fn fourier_283j() -> @hol_light_kernel.Thm
+
+pub fn fourier_283k() -> @hol_light_kernel.Thm
+
+pub fn fourier_283o() -> @hol_light_kernel.Thm
+
+pub fn fourier_283o_2d_absint() -> @hol_light_kernel.Thm
+
+pub fn fourier_283o_dir1() -> @hol_light_kernel.Thm
+
+pub fn fourier_283o_dir2() -> @hol_light_kernel.Thm
+
+pub fn fourier_284c_inversion() -> @hol_light_kernel.Thm
+
+pub fn fourier_add() -> @hol_light_kernel.Thm
+
+pub fn fourier_bound() -> @hol_light_kernel.Thm
+
+pub fn fourier_bound_uniform() -> @hol_light_kernel.Thm
+
+pub fn fourier_cnj_reflect() -> @hol_light_kernel.Thm
+
+pub fn fourier_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn fourier_continuous_seq() -> @hol_light_kernel.Thm
+
+pub fn fourier_convolution() -> @hol_light_kernel.Thm
+
+pub fn fourier_dilation() -> @hol_light_kernel.Thm
+
+pub fn fourier_ibp_finite() -> @hol_light_kernel.Thm
+
+pub fn fourier_integral_continuous() -> @hol_light_kernel.Thm
+
+pub fn fourier_inv_modulated_integrable() -> @hol_light_kernel.Thm
+
+pub fn fourier_inv_neg() -> @hol_light_kernel.Thm
+
+pub fn fourier_karg_lim() -> @hol_light_kernel.Thm
+
+pub fn fourier_kernel() -> @hol_light_kernel.Thm
+
+pub fn fourier_kernel_norm() -> @hol_light_kernel.Thm
+
+pub fn fourier_kval_lim() -> @hol_light_kernel.Thm
+
+pub fn fourier_l2_rep() -> @hol_light_kernel.Thm
+
+pub fn fourier_lmul() -> @hol_light_kernel.Thm
+
+pub fn fourier_modulate_absint() -> @hol_light_kernel.Thm
+
+pub fn fourier_modulated_integrable() -> @hol_light_kernel.Thm
+
+pub fn fourier_modulation() -> @hol_light_kernel.Thm
+
+pub fn fourier_modulation_absint() -> @hol_light_kernel.Thm
+
+pub fn fourier_reflect() -> @hol_light_kernel.Thm
+
+pub fn fourier_schwartz_chain() -> @hol_light_kernel.Thm
+
+pub fn fourier_schwartz_deriv() -> @hol_light_kernel.Thm
+
+pub fn fourier_schwartz_diff() -> @hol_light_kernel.Thm
+
+pub fn fourier_schwartz_ymul_u() -> @hol_light_kernel.Thm
+
+pub fn fourier_schwartz_ypow_bound() -> @hol_light_kernel.Thm
+
+pub fn fourier_shift() -> @hol_light_kernel.Thm
+
+pub fn fourier_sin_absint() -> @hol_light_kernel.Thm
+
+pub fn fourier_sin_diff_bound() -> @hol_light_kernel.Thm
+
+pub fn fourier_sin_double() -> @hol_light_kernel.Thm
+
+pub fn fourier_sin_half_period() -> @hol_light_kernel.Thm
+
+pub fn fourier_sub_schwartz() -> @hol_light_kernel.Thm
+
+pub fn gg_dom() -> @hol_light_kernel.Thm
+
+pub fn ggy0_absint() -> @hol_light_kernel.Thm
+
+pub fn gpart_integrable() -> @hol_light_kernel.Thm
+
+pub fn gpart_integrand_rewrite() -> @hol_light_kernel.Thm
+
+pub fn gpart_limit() -> @hol_light_kernel.Thm
+
+pub fn gpart_limit_full() -> @hol_light_kernel.Thm
+
+pub fn gpart_value() -> @hol_light_kernel.Thm
+
+pub fn h283i_absint() -> @hol_light_kernel.Thm
+
+pub fn h283i_measurable() -> @hol_light_kernel.Thm
+
+pub fn h283i_pointwise_bound() -> @hol_light_kernel.Thm
+
+pub fn halfline_delete() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_translation_univ() -> @hol_light_kernel.Thm
+
+pub fn has_vderiv_glue() -> @hol_light_kernel.Thm
+
+pub fn has_vderiv_vsum() -> @hol_light_kernel.Thm
+
+pub fn ii_cx_sq() -> @hol_light_kernel.Thm
+
+pub fn im_component_bridge() -> @hol_light_kernel.Thm
+
+pub fn im_h_absint() -> @hol_light_kernel.Thm
+
+pub fn image_add_left_univ() -> @hol_light_kernel.Thm
+
+pub fn incr_bound() -> @hol_light_kernel.Thm
+
+pub fn inner_int_fourier() -> @hol_light_kernel.Thm
+
+pub fn inner_lmul() -> @hol_light_kernel.Thm
+
+pub fn integrable_cx_drop_compose() -> @hol_light_kernel.Thm
+
+pub fn integrable_dilate_univ() -> @hol_light_kernel.Thm
+
+pub fn integrable_tendsto_posinfinity_zero() -> @hol_light_kernel.Thm
+
+pub fn integral_dilate_univ() -> @hol_light_kernel.Thm
+
+pub fn integral_norm_translation_univ() -> @hol_light_kernel.Thm
+
+pub fn integral_reflect_r() -> @hol_light_kernel.Thm
+
+pub fn integral_stretch_r() -> @hol_light_kernel.Thm
+
+pub fn integral_translation_r() -> @hol_light_kernel.Thm
+
+pub fn integrand_split_283i() -> @hol_light_kernel.Thm
+
+pub fn inv_abs_lim() -> @hol_light_kernel.Thm
+
+pub fn inv_sq_interval_integral() -> @hol_light_kernel.Thm
+
+pub fn inv_sq_real_integrable() -> @hol_light_kernel.Thm
+
+pub fn ipsi_pos() -> @hol_light_kernel.Thm
+
+pub fn junction_arith() -> @hol_light_kernel.Thm
+
+pub fn junction_diff() -> @hol_light_kernel.Thm
+
+pub fn junction_left() -> @hol_light_kernel.Thm
+
+pub fn junction_limit() -> @hol_light_kernel.Thm
+
+pub fn junction_right() -> @hol_light_kernel.Thm
+
+pub fn junction_right_agree() -> @hol_light_kernel.Thm
+
+pub fn junction_right_limit() -> @hol_light_kernel.Thm
+
+pub fn kernel_deriv_y() -> @hol_light_kernel.Thm
+
+pub fn kernel_lmul_integral() -> @hol_light_kernel.Thm
+
+pub fn kernel_times_ff_integrable() -> @hol_light_kernel.Thm
+
+pub fn l2lim_norm() -> @hol_light_kernel.Thm
+
+pub fn leib_term() -> @hol_light_kernel.Thm
+
+pub fn leib_valeq() -> @hol_light_kernel.Thm
+
+pub fn leibniz_chain() -> @hol_light_kernel.Thm
+
+pub fn leibniz_deriv() -> @hol_light_kernel.Thm
+
+pub fn lhs_inner() -> @hol_light_kernel.Thm
+
+pub fn lhs_outer_integrand() -> @hol_light_kernel.Thm
+
+pub fn lhs_side() -> @hol_light_kernel.Thm
+
+pub fn lin_limit_0() -> @hol_light_kernel.Thm
+
+pub fn lnorm_rev() -> @hol_light_kernel.Thm
+
+pub fn lnorm_sub_sym() -> @hol_light_kernel.Thm
+
+pub fn lnorm_supported() -> @hol_light_kernel.Thm
+
+pub fn lnorm_triangle_sub() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn lspace_approximate_compact_support() -> @hol_light_kernel.Thm
+
+pub fn lspace_approximate_schwartz() -> @hol_light_kernel.Thm
+
+pub fn maxpow_le() -> @hol_light_kernel.Thm
+
+pub fn modint() -> @hol_light_kernel.Thm
+
+pub fn mul_swap3() -> @hol_light_kernel.Thm
+
+pub fn mulx_chain_deriv() -> @hol_light_kernel.Thm
+
+pub fn mulx_deriv_step() -> @hol_light_kernel.Thm
+
+pub fn near_region_bound() -> @hol_light_kernel.Thm
+
+pub fn neg_inv_sin_integral() -> @hol_light_kernel.Thm
+
+pub fn norm_cont_bridge() -> @hol_light_kernel.Thm
+
+pub fn norm_cx_2inv_mul() -> @hol_light_kernel.Thm
+
+pub fn parseval_schwartz() -> @hol_light_kernel.Thm
+
+pub fn parseval_schwartz_bilinear() -> @hol_light_kernel.Thm
+
+pub fn pascal_vsum() -> @hol_light_kernel.Thm
+
+pub fn peel_n() -> @hol_light_kernel.Thm
+
+pub fn peel_pascal() -> @hol_light_kernel.Thm
+
+pub fn phi_is_fourier() -> @hol_light_kernel.Thm
+
+pub fn phi_master_bound() -> @hol_light_kernel.Thm
+
+pub fn plancherel_diff() -> @hol_light_kernel.Thm
+
+pub fn plancherel_lnorm_schwartz() -> @hol_light_kernel.Thm
+
+pub fn plateau_chain() -> @hol_light_kernel.Thm
+
+pub fn poly_chain() -> @hol_light_kernel.Thm
+
+pub fn poly_growth_bound() -> @hol_light_kernel.Thm
+
+pub fn poly_growth_mulcase() -> @hol_light_kernel.Thm
+
+pub fn poly_growth_sumcase() -> @hol_light_kernel.Thm
+
+pub fn poly_times_exp_neg_decay() -> @hol_light_kernel.Thm
+
+pub fn pow_add_2bound() -> @hol_light_kernel.Thm
+
+pub fn pow_over_exp_limit() -> @hol_light_kernel.Thm
+
+pub fn pow_times_exp_neg_limit() -> @hol_light_kernel.Thm
+
+pub fn psi_chain() -> @hol_light_kernel.Thm
+
+pub fn rderiv_eq() -> @hol_light_kernel.Thm
+
+pub fn re_component_bridge() -> @hol_light_kernel.Thm
+
+pub fn re_h_absint() -> @hol_light_kernel.Thm
+
+pub fn real_exp_monomial_le() -> @hol_light_kernel.Thm
+
+pub fn real_exp_series() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_translation_univ() -> @hol_light_kernel.Thm
+
+pub fn real_integral_sin() -> @hol_light_kernel.Thm
+
+pub fn real_integral_translation_univ() -> @hol_light_kernel.Thm
+
+pub fn real_translation_continuity() -> @hol_light_kernel.Thm
+
+pub fn reallim_inv_at_posinfinity() -> @hol_light_kernel.Thm
+
+pub fn regroup() -> @hol_light_kernel.Thm
+
+pub fn rhs_inner() -> @hol_light_kernel.Thm
+
+pub fn rhs_side() -> @hol_light_kernel.Thm
+
+pub fn riemann_lebesgue_rline() -> @hol_light_kernel.Thm
+
+pub fn riemann_lebesgue_rline_complex() -> @hol_light_kernel.Thm
+
+pub fn rlpart_limit() -> @hol_light_kernel.Thm
+
+pub fn rpf_drop() -> @hol_light_kernel.Thm
+
+pub fn rphi() -> @hol_light_kernel.Thm
+
+pub fn rpsi() -> @hol_light_kernel.Thm
+
+pub fn rpsi_int_half() -> @hol_light_kernel.Thm
+
+pub fn rpsi_lower() -> @hol_light_kernel.Thm
+
+pub fn rpsi_pos() -> @hol_light_kernel.Thm
+
+pub fn rpsi_real_cont() -> @hol_light_kernel.Thm
+
+pub fn rpsi_real_int() -> @hol_light_kernel.Thm
+
+pub fn rpsi_support() -> @hol_light_kernel.Thm
+
+pub fn rpsi_zero_left() -> @hol_light_kernel.Thm
+
+pub fn rtheta() -> @hol_light_kernel.Thm
+
+pub fn rtheta_bounds() -> @hol_light_kernel.Thm
+
+pub fn rtheta_chain() -> @hol_light_kernel.Thm
+
+pub fn rtheta_deriv() -> @hol_light_kernel.Thm
+
+pub fn rtheta_deriv_neg() -> @hol_light_kernel.Thm
+
+pub fn rtheta_deriv_pos() -> @hol_light_kernel.Thm
+
+pub fn rtheta_int_half() -> @hol_light_kernel.Thm
+
+pub fn rtheta_lam() -> @hol_light_kernel.Thm
+
+pub fn rtheta_one() -> @hol_light_kernel.Thm
+
+pub fn rtheta_zero() -> @hol_light_kernel.Thm
+
+pub fn scalar_quotient_bound() -> @hol_light_kernel.Thm
+
+pub fn schwartz() -> @hol_light_kernel.Thm
+
+pub fn schwartz_absint() -> @hol_light_kernel.Thm
+
+pub fn schwartz_add() -> @hol_light_kernel.Thm
+
+pub fn schwartz_affine() -> @hol_light_kernel.Thm
+
+pub fn schwartz_bounded() -> @hol_light_kernel.Thm
+
+pub fn schwartz_chain_all() -> @hol_light_kernel.Thm
+
+pub fn schwartz_cmul() -> @hol_light_kernel.Thm
+
+pub fn schwartz_cont() -> @hol_light_kernel.Thm
+
+pub fn schwartz_decay_domination() -> @hol_light_kernel.Thm
+
+pub fn schwartz_deriv() -> @hol_light_kernel.Thm
+
+pub fn schwartz_fhat_absint() -> @hol_light_kernel.Thm
+
+pub fn schwartz_fourier() -> @hol_light_kernel.Thm
+
+pub fn schwartz_fourier_l2() -> @hol_light_kernel.Thm
+
+pub fn schwartz_l2() -> @hol_light_kernel.Thm
+
+pub fn schwartz_lipschitz() -> @hol_light_kernel.Thm
+
+pub fn schwartz_measurable_bounded() -> @hol_light_kernel.Thm
+
+pub fn schwartz_mod_absint() -> @hol_light_kernel.Thm
+
+pub fn schwartz_mod_int() -> @hol_light_kernel.Thm
+
+pub fn schwartz_modaffine() -> @hol_light_kernel.Thm
+
+pub fn schwartz_modulate() -> @hol_light_kernel.Thm
+
+pub fn schwartz_mul_x() -> @hol_light_kernel.Thm
+
+pub fn schwartz_neg() -> @hol_light_kernel.Thm
+
+pub fn schwartz_ortho_disjoint_fhat() -> @hol_light_kernel.Thm
+
+pub fn schwartz_psi() -> @hol_light_kernel.Thm
+
+pub fn schwartz_reflect() -> @hol_light_kernel.Thm
+
+pub fn schwartz_seq() -> @hol_light_kernel.Thm
+
+pub fn schwartz_shift() -> @hol_light_kernel.Thm
+
+pub fn schwartz_sub() -> @hol_light_kernel.Thm
+
+pub fn schwartz_tail_arith() -> @hol_light_kernel.Thm
+
+pub fn schwartz_tendsto_neg() -> @hol_light_kernel.Thm
+
+pub fn schwartz_tendsto_pos() -> @hol_light_kernel.Thm
+
+pub fn schwartz_vanish() -> @hol_light_kernel.Thm
+
+pub fn schwartz_vanish_neg() -> @hol_light_kernel.Thm
+
+pub fn sin_bx_over_x_limit() -> @hol_light_kernel.Thm
+
+pub fn sin_bx_over_x_limit_pos() -> @hol_light_kernel.Thm
+
+pub fn sin_bx_over_x_reflect() -> @hol_light_kernel.Thm
+
+pub fn sin_half_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn sin_mvt() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_bound() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_integrable() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_integrable_univ() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_limit_posinf() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_limit_posinf_half() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_reflect_half() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_sample() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_sample_limit() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_stretch_image() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_subst() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_tail_diff() -> @hol_light_kernel.Thm
+
+pub fn sin_over_x_two_sided() -> @hol_light_kernel.Thm
+
+pub fn sin_stretch_over_x_integrable() -> @hol_light_kernel.Thm
+
+pub fn sin_stretch_over_x_integrable_all() -> @hol_light_kernel.Thm
+
+pub fn sin_sub_pi() -> @hol_light_kernel.Thm
+
+pub fn sinc() -> @hol_light_kernel.Thm
+
+pub fn sinc_continuous() -> @hol_light_kernel.Thm
+
+pub fn sinc_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn sinc_integrable() -> @hol_light_kernel.Thm
+
+pub fn sinc_stretch_integrable() -> @hol_light_kernel.Thm
+
+pub fn sqrt_2pi_pos() -> @hol_light_kernel.Thm
+
+pub fn sqrt_scale_id() -> @hol_light_kernel.Thm
+
+pub fn strip_fubini_swap() -> @hol_light_kernel.Thm
+
+pub fn strip_inner_norm_integral() -> @hol_light_kernel.Thm
+
+pub fn strip_integrand_absint() -> @hol_light_kernel.Thm
+
+pub fn strip_integrand_measurable() -> @hol_light_kernel.Thm
+
+pub fn strip_integrand_norm() -> @hol_light_kernel.Thm
+
+pub fn strip_measurable() -> @hol_light_kernel.Thm
+
+pub fn strip_slice_absint() -> @hol_light_kernel.Thm
+
+pub fn strip_step_integrable() -> @hol_light_kernel.Thm
+
+pub fn subst_integral_limit() -> @hol_light_kernel.Thm
+
+pub fn subst_reflect_integral_univ() -> @hol_light_kernel.Thm
+
+pub fn substituted_rhs() -> @hol_light_kernel.Thm
+
+pub fn sum1eq() -> @hol_light_kernel.Thm
+
+pub fn symmetric_interval_limit() -> @hol_light_kernel.Thm
+
+pub fn tail_arith_helper() -> @hol_light_kernel.Thm
+
+pub fn trunc_in_lspace() -> @hol_light_kernel.Thm
+
+pub fn trunc_lnorm_lim() -> @hol_light_kernel.Thm
+
+pub fn trunc_window_measurable() -> @hol_light_kernel.Thm
+
+pub fn vderiv_eq() -> @hol_light_kernel.Thm
+
+pub fn vsum_shift_suc() -> @hol_light_kernel.Thm
+
+pub fn xpow_schwartz_seq() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

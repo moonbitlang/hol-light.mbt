@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/permutation/nummax"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn le_max() -> @hol_light_kernel.Thm
+
+pub fn le_maxl() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn lt_max() -> @hol_light_kernel.Thm
+
+pub fn lt_maxl() -> @hol_light_kernel.Thm
+
+pub fn max_0() -> @hol_light_kernel.Thm
+
+pub fn max_aci() -> @hol_light_kernel.Thm
+
+pub fn max_assoc() -> @hol_light_kernel.Thm
+
+pub fn max_le() -> @hol_light_kernel.Thm
+
+pub fn max_lt() -> @hol_light_kernel.Thm
+
+pub fn max_sym() -> @hol_light_kernel.Thm
+
+pub fn maxl() -> @hol_light_kernel.Thm
+
+pub fn maxl_le() -> @hol_light_kernel.Thm
+
+pub fn mem_maxl() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,38 +1,38 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/iter"
+package "moonbitlang/hol_light_library/iter"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn iter() -> @kernel.Thm
+pub fn iter() -> @hol_light_kernel.Thm
 
-pub fn iter_1() -> @kernel.Thm
+pub fn iter_1() -> @hol_light_kernel.Thm
 
-pub fn iter_add() -> @kernel.Thm
+pub fn iter_add() -> @hol_light_kernel.Thm
 
-pub fn iter_add_pointless() -> @kernel.Thm
+pub fn iter_add_pointless() -> @hol_light_kernel.Thm
 
-pub fn iter_alt() -> @kernel.Thm
+pub fn iter_alt() -> @hol_light_kernel.Thm
 
-pub fn iter_alt_pointless() -> @kernel.Thm
+pub fn iter_alt_pointless() -> @hol_light_kernel.Thm
 
-pub fn iter_fixpoint() -> @kernel.Thm
+pub fn iter_fixpoint() -> @hol_light_kernel.Thm
 
-pub fn iter_mul() -> @kernel.Thm
+pub fn iter_mul() -> @hol_light_kernel.Thm
 
-pub fn iter_pointless() -> @kernel.Thm
+pub fn iter_pointless() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn order_existence_card() -> @kernel.Thm
+pub fn order_existence_card() -> @hol_light_kernel.Thm
 
-pub fn order_existence_finite() -> @kernel.Thm
+pub fn order_existence_finite() -> @hol_light_kernel.Thm
 
-pub fn order_existence_gen() -> @kernel.Thm
+pub fn order_existence_gen() -> @hol_light_kernel.Thm
 
-pub fn order_existence_iter() -> @kernel.Thm
+pub fn order_existence_iter() -> @hol_light_kernel.Thm
 
 pub fn skip_load() -> Unit
 

@@ -1,0 +1,23 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/nums",
+  "moonbitlang/hol_light/arith",
+  "moonbitlang/hol_light/calc_num",
+  "moonbitlang/hol_light/normalizer",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light_theories/quaternions/quaternion",
+  "moonbitlang/hol_light_theories/quaternions/qcalc",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "qnormalizer.mbt" ])

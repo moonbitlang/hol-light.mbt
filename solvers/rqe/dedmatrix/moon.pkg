@@ -1,0 +1,25 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/lists",
+  "moonbitlang/hol_light_solvers/rqe/rqe_lib",
+  "moonbitlang/hol_light_solvers/rqe/timers",
+  "moonbitlang/hol_light_solvers/rqe/asym",
+  "moonbitlang/hol_light_solvers/rqe/poly_ext",
+  "moonbitlang/hol_light_solvers/rqe/defs",
+  "moonbitlang/hol_light_solvers/rqe/work_thms",
+  "moonbitlang/hol_light_solvers/rqe/condense",
+  "moonbitlang/hol_light_solvers/rqe/inferisign",
+  "moonbitlang/hol_light_solvers/rqe/inferpsign",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "dedmatrix.mbt" ])

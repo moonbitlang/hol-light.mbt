@@ -1,70 +1,70 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/binomial"
+package "moonbitlang/hol_light_library/binomial"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn appell_sequence() -> @kernel.Thm
+pub fn appell_sequence() -> @hol_light_kernel.Thm
 
-pub fn binom() -> @kernel.Thm
+pub fn binom() -> @hol_light_kernel.Thm
 
-pub fn binom_0() -> @kernel.Thm
+pub fn binom_0() -> @hol_light_kernel.Thm
 
-pub fn binom_1() -> @kernel.Thm
+pub fn binom_1() -> @hol_light_kernel.Thm
 
-pub fn binom_both_step() -> @kernel.Thm
+pub fn binom_both_step() -> @hol_light_kernel.Thm
 
-pub fn binom_both_step_down() -> @kernel.Thm
+pub fn binom_both_step_down() -> @hol_light_kernel.Thm
 
-pub fn binom_both_step_real() -> @kernel.Thm
+pub fn binom_both_step_real() -> @hol_light_kernel.Thm
 
-pub fn binom_bottom_step() -> @kernel.Thm
+pub fn binom_bottom_step() -> @hol_light_kernel.Thm
 
-pub fn binom_bottom_step_real() -> @kernel.Thm
+pub fn binom_bottom_step_real() -> @hol_light_kernel.Thm
 
-pub fn binom_eq_0() -> @kernel.Thm
+pub fn binom_eq_0() -> @hol_light_kernel.Thm
 
-pub fn binom_fact() -> @kernel.Thm
+pub fn binom_fact() -> @hol_light_kernel.Thm
 
-pub fn binom_ge_top() -> @kernel.Thm
+pub fn binom_ge_top() -> @hol_light_kernel.Thm
 
-pub fn binom_lt() -> @kernel.Thm
+pub fn binom_lt() -> @hol_light_kernel.Thm
 
-pub fn binom_mul_shift() -> @kernel.Thm
+pub fn binom_mul_shift() -> @hol_light_kernel.Thm
 
-pub fn binom_penult() -> @kernel.Thm
+pub fn binom_penult() -> @hol_light_kernel.Thm
 
-pub fn binom_refl() -> @kernel.Thm
+pub fn binom_refl() -> @hol_light_kernel.Thm
 
-pub fn binom_sym() -> @kernel.Thm
+pub fn binom_sym() -> @hol_light_kernel.Thm
 
-pub fn binom_top_step() -> @kernel.Thm
+pub fn binom_top_step() -> @hol_light_kernel.Thm
 
-pub fn binom_top_step_real() -> @kernel.Thm
+pub fn binom_top_step_real() -> @hol_light_kernel.Thm
 
-pub fn binom_v1() -> @kernel.Thm
+pub fn binom_v1() -> @hol_light_kernel.Thm
 
-pub fn binomial_theorem() -> @kernel.Thm
+pub fn binomial_theorem() -> @hol_light_kernel.Thm
 
-pub fn card_restricted_powerset() -> @kernel.Thm
+pub fn card_restricted_powerset() -> @hol_light_kernel.Thm
 
-pub fn divides_coprime_binom() -> @kernel.Thm
+pub fn divides_coprime_binom() -> @hol_light_kernel.Thm
 
-pub fn divides_gcd_binom() -> @kernel.Thm
+pub fn divides_gcd_binom() -> @hol_light_kernel.Thm
 
-pub fn divides_prime_binom() -> @kernel.Thm
+pub fn divides_prime_binom() -> @hol_light_kernel.Thm
 
-pub fn has_size_restricted_powerset() -> @kernel.Thm
+pub fn has_size_restricted_powerset() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn num_binom_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn num_binom_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_binomial_theorem() -> @kernel.Thm
+pub fn real_binomial_theorem() -> @hol_light_kernel.Thm
 
-pub fn real_of_num_binom() -> @kernel.Thm
+pub fn real_of_num_binom() -> @hol_light_kernel.Thm
 
 // Errors
 

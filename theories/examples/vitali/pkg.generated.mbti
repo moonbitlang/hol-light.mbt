@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/vitali"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn non_measurable_set() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

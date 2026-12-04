@@ -1,0 +1,38 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/arith",
+  "moonbitlang/hol_light/calc_num",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/realarith",
+  "moonbitlang/hol_light/real",
+  "moonbitlang/hol_light/calc_rat",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/sets",
+  "moonbitlang/hol_light/iterate",
+  "moonbitlang/hol_light/cart",
+  "moonbitlang/hol_light_theories/multivariate/vectors",
+  "moonbitlang/hol_light_theories/multivariate/topology",
+  "moonbitlang/hol_light_theories/multivariate/integration",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+} for "test"
+
+warnings = "-text_segment_excceed"
+
+formatter(ignore: [ "cubedissection.mbt" ])

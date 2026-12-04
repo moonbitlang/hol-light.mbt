@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith_options",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_functions",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_vars",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier_options",
+  "moonbitlang/core/bigint",
+}
+
+formatter(ignore: [ "informal_nat.mbt" ])

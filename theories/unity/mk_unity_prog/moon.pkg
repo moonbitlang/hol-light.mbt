@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/nums",
+  "moonbitlang/hol_light/recursion",
+  "moonbitlang/hol_light/ind_types",
+  "moonbitlang/hol_light_theories/unity/mk_comp_unity",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "mk_unity_prog.mbt" ])

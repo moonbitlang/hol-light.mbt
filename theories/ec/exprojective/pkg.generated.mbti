@@ -1,0 +1,73 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/exprojective"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn edwards_excurve() -> @hol_light_kernel.Thm
+
+pub fn edwards_excurve_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojadd() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojadd4() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojadd4_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojadd_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojaddn() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojaddn_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojdouble() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojdouble_exprojadd() -> @hol_light_kernel.Thm
+
+pub fn edwards_exprojdouble_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_pcurve() -> @hol_light_kernel.Thm
+
+pub fn edwards_pcurve_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_prexprojdouble() -> @hol_light_kernel.Thm
+
+pub fn edwards_prexprojdouble_exprojadd() -> @hol_light_kernel.Thm
+
+pub fn edwards_prexprojdouble_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_prexprojdoublen() -> @hol_light_kernel.Thm
+
+pub fn edwards_prexprojdoublen_exprojaddn() -> @hol_light_kernel.Thm
+
+pub fn edwards_prexprojdoublen_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards_projdouble() -> @hol_light_kernel.Thm
+
+pub fn edwards_projdouble_v1() -> @hol_light_kernel.Thm
+
+pub fn exprojective() -> @hol_light_kernel.Thm
+
+pub fn exprojective_alt() -> @hol_light_kernel.Thm
+
+pub fn exprojective_projective() -> @hol_light_kernel.Thm
+
+pub fn exprojective_projective_alt() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn projective() -> @hol_light_kernel.Thm
+
+pub fn projective_alt() -> @hol_light_kernel.Thm
+
+pub fn projective_exprojective() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

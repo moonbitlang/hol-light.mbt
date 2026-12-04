@@ -1,0 +1,404 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/misc"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abs_square_eq_1() -> @hol_light_kernel.Thm
+
+pub fn abs_square_le_1() -> @hol_light_kernel.Thm
+
+pub fn abs_square_lt_1() -> @hol_light_kernel.Thm
+
+pub fn approachable_lt_le() -> @hol_light_kernel.Thm
+
+pub fn arbitrary_intersection_of_relative_to() -> @hol_light_kernel.Thm
+
+pub fn arbitrary_union_of_nonempty_finite_intersection() -> @hol_light_kernel.Thm
+
+pub fn arbitrary_union_of_relative_to() -> @hol_light_kernel.Thm
+
+pub fn assert_tac(@hol_light_kernel.Term) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn back_and_forth() -> @hol_light_kernel.Thm
+
+pub fn back_and_forth_2() -> @hol_light_kernel.Thm
+
+pub fn back_and_forth_alt() -> @hol_light_kernel.Thm
+
+pub fn card_eq_integer() -> @hol_light_kernel.Thm
+
+pub fn card_eq_rational() -> @hol_light_kernel.Thm
+
+pub fn card_suslin_eq() -> @hol_light_kernel.Thm
+
+pub fn card_suslin_le() -> @hol_light_kernel.Thm
+
+pub fn closed_real_interval() -> @hol_light_kernel.Thm
+
+pub fn convergent_bounded_increasing() -> @hol_light_kernel.Thm
+
+pub fn convergent_bounded_monotone() -> @hol_light_kernel.Thm
+
+pub fn countable_integer() -> @hol_light_kernel.Thm
+
+pub fn countable_integer_coordinates() -> @hol_light_kernel.Thm
+
+pub fn countable_intersection_of_relative_to() -> @hol_light_kernel.Thm
+
+pub fn countable_intersection_of_relative_to_alt() -> @hol_light_kernel.Thm
+
+pub fn countable_local_maxima() -> @hol_light_kernel.Thm
+
+pub fn countable_local_minima() -> @hol_light_kernel.Thm
+
+pub fn countable_rational() -> @hol_light_kernel.Thm
+
+pub fn countable_rational_coordinates() -> @hol_light_kernel.Thm
+
+pub fn countable_strict_local_maxima() -> @hol_light_kernel.Thm
+
+pub fn countable_strict_local_minima() -> @hol_light_kernel.Thm
+
+pub fn countable_union_of_relative_to() -> @hol_light_kernel.Thm
+
+pub fn empty_as_real_interval() -> @hol_light_kernel.Thm
+
+pub fn ends_in_real_interval() -> @hol_light_kernel.Thm
+
+pub fn ends_in_unit_real_interval() -> @hol_light_kernel.Thm
+
+pub fn epsilon_delta_minimal() -> @hol_light_kernel.Thm
+
+pub fn eq_trans_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn exists_diff() -> @hol_light_kernel.Thm
+
+pub fn exists_matrify() -> @hol_light_kernel.Thm
+
+pub fn exists_vectorize() -> @hol_light_kernel.Thm
+
+pub fn finite_index_numseg_special() -> @hol_light_kernel.Thm
+
+pub fn finite_inter_numseg() -> @hol_light_kernel.Thm
+
+pub fn finite_intersection_of_relative_to() -> @hol_light_kernel.Thm
+
+pub fn finite_intersection_of_relative_to_alt() -> @hol_light_kernel.Thm
+
+pub fn finite_union_of_relative_to() -> @hol_light_kernel.Thm
+
+pub fn forall_diff() -> @hol_light_kernel.Thm
+
+pub fn forall_diff_alt() -> @hol_light_kernel.Thm
+
+pub fn forall_diff_gen() -> @hol_light_kernel.Thm
+
+pub fn forall_matrify() -> @hol_light_kernel.Thm
+
+pub fn forall_pos_mono() -> @hol_light_kernel.Thm
+
+pub fn forall_pos_mono_1() -> @hol_light_kernel.Thm
+
+pub fn forall_pos_mono_1_eq() -> @hol_light_kernel.Thm
+
+pub fn forall_pos_mono_eq() -> @hol_light_kernel.Thm
+
+pub fn forall_relative_to() -> @hol_light_kernel.Thm
+
+pub fn forall_suc() -> @hol_light_kernel.Thm
+
+pub fn forall_vectorize() -> @hol_light_kernel.Thm
+
+pub fn from() -> @hol_light_kernel.Thm
+
+pub fn from_0() -> @hol_light_kernel.Thm
+
+pub fn from_inter_numseg() -> @hol_light_kernel.Thm
+
+pub fn from_inter_numseg_gen() -> @hol_light_kernel.Thm
+
+pub fn from_inter_numseg_max() -> @hol_light_kernel.Thm
+
+pub fn from_mono() -> @hol_light_kernel.Thm
+
+pub fn from_nonempty() -> @hol_light_kernel.Thm
+
+pub fn ge_refl() -> @hol_light_kernel.Thm
+
+pub fn general_reduction_theorem() -> @hol_light_kernel.Thm
+
+pub fn general_reduction_theorem_2() -> @hol_light_kernel.Thm
+
+pub fn has_size_1_exists() -> @hol_light_kernel.Thm
+
+pub fn horner_sum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn hull() -> @hol_light_kernel.Thm
+
+pub fn hull_antimono() -> @hol_light_kernel.Thm
+
+pub fn hull_eq() -> @hol_light_kernel.Thm
+
+pub fn hull_hull() -> @hol_light_kernel.Thm
+
+pub fn hull_image() -> @hol_light_kernel.Thm
+
+pub fn hull_image_galois() -> @hol_light_kernel.Thm
+
+pub fn hull_image_subset() -> @hol_light_kernel.Thm
+
+pub fn hull_inc() -> @hol_light_kernel.Thm
+
+pub fn hull_induct() -> @hol_light_kernel.Thm
+
+pub fn hull_insert() -> @hol_light_kernel.Thm
+
+pub fn hull_inter_subset() -> @hol_light_kernel.Thm
+
+pub fn hull_inters_subset() -> @hol_light_kernel.Thm
+
+pub fn hull_minimal() -> @hol_light_kernel.Thm
+
+pub fn hull_mono() -> @hol_light_kernel.Thm
+
+pub fn hull_p() -> @hol_light_kernel.Thm
+
+pub fn hull_p_and_q() -> @hol_light_kernel.Thm
+
+pub fn hull_redundant() -> @hol_light_kernel.Thm
+
+pub fn hull_redundant_eq() -> @hol_light_kernel.Thm
+
+pub fn hull_subset() -> @hol_light_kernel.Thm
+
+pub fn hull_union() -> @hol_light_kernel.Thm
+
+pub fn hull_union_left() -> @hol_light_kernel.Thm
+
+pub fn hull_union_right() -> @hol_light_kernel.Thm
+
+pub fn hull_union_subset() -> @hol_light_kernel.Thm
+
+pub fn hull_unions_subset() -> @hol_light_kernel.Thm
+
+pub fn hull_unique() -> @hol_light_kernel.Thm
+
+pub fn hull_univ() -> @hol_light_kernel.Thm
+
+pub fn hulls_eq() -> @hol_light_kernel.Thm
+
+pub fn in_from() -> @hol_light_kernel.Thm
+
+pub fn in_real_interval() -> @hol_light_kernel.Thm
+
+pub fn in_real_interval_reflect() -> @hol_light_kernel.Thm
+
+pub fn infinite_enumerate_eq_alt() -> @hol_light_kernel.Thm
+
+pub fn infinite_enumerate_weak() -> @hol_light_kernel.Thm
+
+pub fn infinite_from() -> @hol_light_kernel.Thm
+
+pub fn infinite_irrational_in_range() -> @hol_light_kernel.Thm
+
+pub fn inter_real_interval() -> @hol_light_kernel.Thm
+
+pub fn irrational_approximation() -> @hol_light_kernel.Thm
+
+pub fn irrational_approximation_above() -> @hol_light_kernel.Thm
+
+pub fn irrational_approximation_below() -> @hol_light_kernel.Thm
+
+pub fn irrational_approximation_straddle() -> @hol_light_kernel.Thm
+
+pub fn irrational_between() -> @hol_light_kernel.Thm
+
+pub fn irrational_between_eq() -> @hol_light_kernel.Thm
+
+pub fn is_hull() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_contains_interval() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_empty() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_inter() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_interval() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_shrink() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_sing() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_union() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_univ() -> @hol_light_kernel.Thm
+
+pub fn lambda_skolem() -> @hol_light_kernel.Thm
+
+pub fn linear_equations_1_eq() -> @hol_light_kernel.Thm
+
+pub fn linear_equations_2_eq() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn lower_bound_finite_set() -> @hol_light_kernel.Thm
+
+pub fn lower_bound_finite_set_real() -> @hol_light_kernel.Thm
+
+pub fn matrify() -> @hol_light_kernel.Thm
+
+pub fn matrify_component() -> @hol_light_kernel.Thm
+
+pub fn matrify_eq() -> @hol_light_kernel.Thm
+
+pub fn matrify_vectorize() -> @hol_light_kernel.Thm
+
+pub fn monotone_bigger() -> @hol_light_kernel.Thm
+
+pub fn monotone_subsequence() -> @hol_light_kernel.Thm
+
+pub fn open_real_interval() -> @hol_light_kernel.Thm
+
+pub fn p_hull() -> @hol_light_kernel.Thm
+
+pub fn real_arch_rdiv_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_closed_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_convex_sum_bound_le() -> @hol_light_kernel.Thm
+
+pub fn real_convex_sum_bound_lt() -> @hol_light_kernel.Thm
+
+pub fn real_half() -> @hol_light_kernel.Thm
+
+pub fn real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_interval_eq_empty() -> @hol_light_kernel.Thm
+
+pub fn real_interval_ne_empty() -> @hol_light_kernel.Thm
+
+pub fn real_interval_open_subset_closed() -> @hol_light_kernel.Thm
+
+pub fn real_interval_sing() -> @hol_light_kernel.Thm
+
+pub fn real_le_between() -> @hol_light_kernel.Thm
+
+pub fn real_let_between() -> @hol_light_kernel.Thm
+
+pub fn real_lt_between() -> @hol_light_kernel.Thm
+
+pub fn real_lt_between_gen() -> @hol_light_kernel.Thm
+
+pub fn real_lte_between() -> @hol_light_kernel.Thm
+
+pub fn real_non_monotone() -> @hol_light_kernel.Thm
+
+pub fn real_open_closed_interval() -> @hol_light_kernel.Thm
+
+pub fn recursion_on_dyadic_fractions() -> @hol_light_kernel.Thm
+
+pub fn reflect_real_interval() -> @hol_light_kernel.Thm
+
+pub fn relative_to() -> @hol_light_kernel.Thm
+
+pub fn relative_to_compl() -> @hol_light_kernel.Thm
+
+pub fn relative_to_imp_subset() -> @hol_light_kernel.Thm
+
+pub fn relative_to_inc() -> @hol_light_kernel.Thm
+
+pub fn relative_to_inter() -> @hol_light_kernel.Thm
+
+pub fn relative_to_mono() -> @hol_light_kernel.Thm
+
+pub fn relative_to_relative_to() -> @hol_light_kernel.Thm
+
+pub fn relative_to_subset() -> @hol_light_kernel.Thm
+
+pub fn relative_to_subset_inc() -> @hol_light_kernel.Thm
+
+pub fn relative_to_subset_trans() -> @hol_light_kernel.Thm
+
+pub fn relative_to_union() -> @hol_light_kernel.Thm
+
+pub fn relative_to_univ() -> @hol_light_kernel.Thm
+
+pub fn relative_to_v1() -> @hol_light_kernel.Thm
+
+pub fn seq_mono_lemma() -> @hol_light_kernel.Thm
+
+pub fn strictly_decreasing_alt() -> @hol_light_kernel.Thm
+
+pub fn strictly_increasing_alt() -> @hol_light_kernel.Thm
+
+pub fn subsequence_diagonalization_lemma() -> @hol_light_kernel.Thm
+
+pub fn subsequence_imp_injective() -> @hol_light_kernel.Thm
+
+pub fn subsequence_stepwise() -> @hol_light_kernel.Thm
+
+pub fn subset_hull() -> @hol_light_kernel.Thm
+
+pub fn subset_real_interval() -> @hol_light_kernel.Thm
+
+pub fn sum_gp() -> @hol_light_kernel.Thm
+
+pub fn sum_gp_basic() -> @hol_light_kernel.Thm
+
+pub fn sum_gp_multiplied() -> @hol_light_kernel.Thm
+
+pub fn sum_gp_offset() -> @hol_light_kernel.Thm
+
+pub fn suslin() -> @hol_light_kernel.Thm
+
+pub fn suslin_inc() -> @hol_light_kernel.Thm
+
+pub fn suslin_inter() -> @hol_light_kernel.Thm
+
+pub fn suslin_inters() -> @hol_light_kernel.Thm
+
+pub fn suslin_mono() -> @hol_light_kernel.Thm
+
+pub fn suslin_operation() -> @hol_light_kernel.Thm
+
+pub fn suslin_regular() -> @hol_light_kernel.Thm
+
+pub fn suslin_subset() -> @hol_light_kernel.Thm
+
+pub fn suslin_superset() -> @hol_light_kernel.Thm
+
+pub fn suslin_suslin() -> @hol_light_kernel.Thm
+
+pub fn suslin_union() -> @hol_light_kernel.Thm
+
+pub fn suslin_unions() -> @hol_light_kernel.Thm
+
+pub fn triangle_lemma() -> @hol_light_kernel.Thm
+
+pub fn upper_bound_finite_set() -> @hol_light_kernel.Thm
+
+pub fn upper_bound_finite_set_real() -> @hol_light_kernel.Thm
+
+pub fn vectorize() -> @hol_light_kernel.Thm
+
+pub fn vectorize_component() -> @hol_light_kernel.Thm
+
+pub fn vectorize_eq() -> @hol_light_kernel.Thm
+
+pub fn vectorize_gspec() -> @hol_light_kernel.Thm
+
+pub fn vectorize_matrify() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

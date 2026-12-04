@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light_solvers/cadical/cadical",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_solvers/cadical/dimacs",
+  "moonbitlang/hol_light_solvers/cadical/cnf",
+  "moonbitlang/hol_light_solvers/cadical/ldrup",
+  "moonbitlang/hol_light/testkit",
+} for "test"

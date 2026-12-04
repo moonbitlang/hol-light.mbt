@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/core/list",
+  "moonbitlang/core/immut/hashmap",
+}

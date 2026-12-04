@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/minisat/minisat_parse"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/immut/sorted_set",
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn[TA] parseminisatproof(Int64, String, TA, FixedArray[@hol_light_kernel.Term]) -> (FixedArray[Clause], @list.List[Int64], FixedArray[Int64], Int64, Int64)? raise
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Clause {
+  Blank
+  Chain(@list.List[(Int64, Int64)], Int64)
+  Root(Rootc)
+  Learnt(@hol_light_kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)])
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Rootc {
+  Rthm(@hol_light_kernel.Thm, @sorted_set.SortedSet[(Bool, Int64)], @hol_light_kernel.Term, @hol_light_kernel.Thm)
+  Ll(@hol_light_kernel.Term, @sorted_set.SortedSet[(Bool, Int64)])
+}
+
+// Type aliases
+
+// Traits

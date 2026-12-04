@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/hol_light_theories/model/semantics",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/model/syntax",
+  "moonbitlang/hol_light_theories/model/modelset",
+  "moonbitlang/hol_light/testkit",
+} for "test"

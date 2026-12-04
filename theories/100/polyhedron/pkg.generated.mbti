@@ -1,0 +1,133 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/polyhedron"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn cell_subset_cellcomplex() -> @hol_light_kernel.Thm
+
+pub fn disjoint_hyperplane_cells() -> @hol_light_kernel.Thm
+
+pub fn disjoint_hyperplane_cells_eq() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_cell() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_cell_unions() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_cellcomplex_union() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_cellcomplex_unions() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_empty() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_inclusion_exclusion() -> @hol_light_kernel.Thm
+
+pub fn euler_characteristic_v1() -> @hol_light_kernel.Thm
+
+pub fn euler_characterstic_invariant() -> @hol_light_kernel.Thm
+
+pub fn euler_characterstic_lemma() -> @hol_light_kernel.Thm
+
+pub fn euler_poincare_full() -> @hol_light_kernel.Thm
+
+pub fn euler_poincare_lemma() -> @hol_light_kernel.Thm
+
+pub fn euler_poincare_special() -> @hol_light_kernel.Thm
+
+pub fn euler_polyhedral_cone() -> @hol_light_kernel.Thm
+
+pub fn euler_relation() -> @hol_light_kernel.Thm
+
+pub fn finite_hyperplane_cellcomplexes() -> @hol_light_kernel.Thm
+
+pub fn finite_hyperplane_cells() -> @hol_light_kernel.Thm
+
+pub fn finite_restrict_hyperplane_cellcomplexes() -> @hol_light_kernel.Thm
+
+pub fn finite_restrict_hyperplane_cells() -> @hol_light_kernel.Thm
+
+pub fn finite_set_of_hyperplane_cells() -> @hol_light_kernel.Thm
+
+pub fn finite_set_of_hyperplane_cells_v1() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_cellcomplex() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_convex() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_empty() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_inter() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_inter_open_affine() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_inters() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_relative_interior() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_relatively_open() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_sing() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_sing_cases() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_union() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cell_v1() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_compl() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_diff() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_empty() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_inter() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_inters() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_mono() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_union() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_unions() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cellcomplex_univ() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_cells_distinct_lemma() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_equiv() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_equiv_refl() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_equiv_sym() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_equiv_trans() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_equiv_union() -> @hol_light_kernel.Thm
+
+pub fn hyperplane_side() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn nonempty_hyperplane_cell() -> @hol_light_kernel.Thm
+
+pub fn not_hyperplane_cell_empty() -> @hol_light_kernel.Thm
+
+pub fn pairwise_disjoint_hyperplane_cells() -> @hol_light_kernel.Thm
+
+pub fn unions_hyperplane_cells() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

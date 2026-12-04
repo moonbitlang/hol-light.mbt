@@ -1,7 +1,0 @@
-import {
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/multivariate/realanalysis",
-}
-
-formatter(ignore: [ "arith_options.mbt" ])

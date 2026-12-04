@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/ratcountable"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn countable() -> @hol_light_kernel.Thm
+
+pub fn countable_rationals() -> @hol_light_kernel.Thm
+
+pub fn denumerable() -> @hol_light_kernel.Thm
+
+pub fn denumerable_rationals() -> @hol_light_kernel.Thm
+
+pub fn denumerable_rationals_expand() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn rational() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

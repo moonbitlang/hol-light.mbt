@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/verifier/m_verifier_main"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_taylor",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_verifier",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier/certificate",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier/m_verifier_build",
+}
+
+// Values
+pub fn add_constant_interval(@hol_light_kernel.Thm) -> Unit raise
+
+pub fn convert_to_float_list(Int64, Bool, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn default_params() -> VerificationParameters
+
+pub fn dest_ineq(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @list.List[String], (@hol_light_kernel.Term, @hol_light_kernel.Term)) raise
+
+pub fn expr_to_vector_fun(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn exprs_to_vector_fun(@list.List[@hol_light_kernel.Term]) -> (@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) raise
+
+pub fn is_poly(@hol_light_kernel.Term) -> Bool raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn mk_float_domain(Int64, (@hol_light_kernel.Term, @hol_light_kernel.Term)) -> (@hol_light_kernel.Thm, (@hol_light_kernel.Term, @hol_light_kernel.Term)) raise
+
+pub fn mk_funs(Int64) -> ((Int64) -> ((@hol_light_kernel.Term) -> ((Int64) -> ((Int64) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise) raise, (Int64) -> ((Int64) -> ((@informal_taylor.MCellDomain) -> @informal_taylor.MTaylorInterval raise) raise) raise) raise) raise) raise
+
+pub fn mk_ineq(@hol_light_kernel.Term, @list.List[String], (@hol_light_kernel.Term, @hol_light_kernel.Term)) -> @hol_light_kernel.Term raise
+
+pub fn mk_standard_ineq(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn mk_verification_functions(@ref.Ref[VerificationParameters]) -> ((Int64) -> ((@hol_light_kernel.Term) -> (@m_verifier_build.VerificationFuns, @informal_verifier.VerificationFuns) raise) raise) raise
+
+pub fn normalize_disj_result(Bool, @list.List[@hol_light_kernel.Term], @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn normalize_result(Bool, @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn test_expression(@list.List[String], @list.List[String]) -> (@hol_light_kernel.Term) -> Bool raise
+
+pub fn[TA, TB, TC] unzip3(@list.List[(TA, TB, TC)]) -> (@list.List[TA], @list.List[TB], @list.List[TC]) raise
+
+pub fn verify_disj_ineq0(VerificationParameters, Bool, Int64, @hol_light_kernel.Term, @list.List[String], (@hol_light_kernel.Term, @hol_light_kernel.Term), @list.List[@hol_light_kernel.Thm]) -> (@hol_light_kernel.Thm, VerificationStats) raise
+
+pub fn verify_ineq(VerificationParameters) -> ((Int64) -> ((@hol_light_kernel.Term) -> (@hol_light_kernel.Thm, VerificationStats) raise) raise) raise
+
+pub fn verify_ineq0(VerificationParameters, Bool, Int64, @hol_light_kernel.Term, @list.List[String], (@hol_light_kernel.Term, @hol_light_kernel.Term), @list.List[@hol_light_kernel.Thm]) -> (@hol_light_kernel.Thm, VerificationStats) raise
+
+pub fn verify_ineq_and_rewrite(@list.List[@hol_light_kernel.Thm], VerificationParameters, Int64, @hol_light_kernel.Term) -> (@hol_light_kernel.Thm, VerificationStats) raise
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VerificationParameters {
+  allow_derivatives : Bool
+  convex_flag : Bool
+  mono_pass_flag : Bool
+  raw_intervals0 : Bool
+  raw_intervals1 : Bool
+  adaptive_precision : Bool
+  eps : Double
+  eps_width : Double
+  test_certificate : Bool
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct VerificationStats {
+  total_time : Double
+  formal_verification_time : Double
+  certificate : @certificate.CertificateStats
+}
+
+// Type aliases
+
+// Traits

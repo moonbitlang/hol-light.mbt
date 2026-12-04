@@ -1,8 +1,0 @@
-import {
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/formal_ineqs/misc/report",
-  "moonbitlang/core/list",
-}
-
-formatter(ignore: [ "certificate.mbt" ])

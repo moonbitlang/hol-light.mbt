@@ -1,0 +1,111 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/equal"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abs_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn all_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn alpha_conv(@hol_light_kernel.Term) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn alpha_rule(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ap_term(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn ap_thm(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn beta_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn beta_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn binder_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn binop2_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn binop_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn cache_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn changed_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn comb2_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn comb_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn conv_rule((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn depth_binop_conv(@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn every_conv(@list.List[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn first_conv(@list.List[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn gen_alpha_conv(@hol_light_kernel.Term) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn gsym(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn land_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn lhand(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn lhs(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_binop_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn mk_primed_var(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn no_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn once_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn orelsec((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn pat_conv(@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn path_conv(String, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn print_term_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn rand_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn rator_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn redepth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn repeatc((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn rhs(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn sub_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn subs(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn subs_conv(@list.List[@hol_light_kernel.Thm]) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn sym(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn sym_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn thenc((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn top_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn top_sweep_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn try_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub type Conv = (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Traits

@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/digit_serial_methods"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bound_theorem_div() -> @hol_light_kernel.Thm
+
+pub fn bound_theorem_sqrt() -> @hol_light_kernel.Thm
+
+pub fn bounds_instatiation(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> ((Int64) -> ((Int64) -> @hol_light_kernel.Thm raise) raise) raise) raise) raise) raise
+
+pub fn corollary_v_3() -> @hol_light_kernel.Thm
+
+pub fn full_corollary() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn posynomial() -> @hol_light_kernel.Thm
+
+pub fn posynomial_0() -> @hol_light_kernel.Thm
+
+pub fn posynomial_1() -> @hol_light_kernel.Thm
+
+pub fn posynomial_add() -> @hol_light_kernel.Thm
+
+pub fn posynomial_cmul() -> @hol_light_kernel.Thm
+
+pub fn posynomial_const() -> @hol_light_kernel.Thm
+
+pub fn posynomial_mul() -> @hol_light_kernel.Thm
+
+pub fn posynomial_sum() -> @hol_light_kernel.Thm
+
+pub fn posynomial_v() -> @hol_light_kernel.Thm
+
+pub fn posynomial_vdiv() -> @hol_light_kernel.Thm
+
+pub fn posynomial_vmul() -> @hol_light_kernel.Thm
+
+pub fn posynomial_vpowmul() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_posynomial() -> @hol_light_kernel.Thm
+
+pub fn table_part_1() -> @hol_light_kernel.Thm
+
+pub fn table_part_2() -> @hol_light_kernel.Thm
+
+pub fn table_part_3() -> @hol_light_kernel.Thm
+
+pub fn table_part_4() -> @hol_light_kernel.Thm
+
+pub fn theorem_v_1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

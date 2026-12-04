@@ -1,0 +1,89 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/preterm"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub let dpty : Pretype
+
+pub fn make_overloadable(String, @hol_light_kernel.HolType) -> Unit raise
+
+pub fn new_type_abbrev(String, @hol_light_kernel.HolType) -> Unit
+
+pub fn new_type_var() -> Pretype
+
+pub fn overload_interface(String, @hol_light_kernel.Term) -> Unit raise
+
+pub let overload_registry : @ref.Ref[@list.List[(String, (String, @hol_light_kernel.HolType))]]
+
+pub fn override_interface(String, @hol_light_kernel.Term) -> Unit raise
+
+pub fn pfrees(Preterm) -> @list.List[Preterm] raise
+
+pub fn pgen_count() -> Int32
+
+pub fn pmk_pattern_binding(((Preterm, @list.List[Preterm]), Preterm), () -> @list.List[Preterm] raise) -> Preterm raise
+
+pub fn pmk_setabs(Preterm, Preterm) -> Preterm raise
+
+pub fn pmk_setcompr(Preterm, @list.List[Preterm], Preterm) -> Preterm
+
+pub fn preterm_of_term(@hol_light_kernel.Term) -> Preterm
+
+pub fn pretype_of_type(@hol_light_kernel.HolType) -> Pretype
+
+pub fn prioritize_overload(@hol_light_kernel.HolType) -> Unit raise
+
+pub fn reduce_interface(String, @hol_light_kernel.Term) -> Unit raise
+
+pub fn remove_interface(String) -> Unit
+
+pub fn remove_type_abbrev(String) -> Unit
+
+pub fn retypecheck(@list.List[(String, Pretype)], Preterm) -> Preterm raise
+
+pub fn skip_pgenvars(Int32) -> Unit
+
+pub fn term_of_preterm(Preterm) -> @hol_light_kernel.Term raise
+
+pub fn type_abbrevs() -> @list.List[(String, @hol_light_kernel.HolType)]
+
+pub let type_invention_error : @ref.Ref[Bool]
+
+pub let type_invention_warning : @ref.Ref[Bool]
+
+pub fn type_of_pretype(Pretype) -> @hol_light_kernel.HolType raise
+
+pub fn type_var_counter() -> Int64
+
+pub fn[T] with_interface_restored(() -> T raise) -> T raise
+
+pub fn[T] with_pgen_counter_restored(() -> T raise) -> T raise
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Preterm {
+  Varp(String, Pretype)
+  Constp(String, Pretype)
+  Combp(Preterm, Preterm)
+  Absp(Preterm, Preterm)
+  Typing(Preterm, Pretype)
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum Pretype {
+  Utv(String)
+  Ptycon(String, @list.List[Pretype])
+  Stv(Int64)
+}
+
+// Type aliases
+
+// Traits

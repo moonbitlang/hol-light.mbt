@@ -1,0 +1,221 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/model/modelset"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abstract_() -> @hol_light_kernel.Thm
+
+pub fn abstract_eq() -> @hol_light_kernel.Thm
+
+pub fn abstract_in_funspace() -> @hol_light_kernel.Thm
+
+pub fn apply_abstract() -> @hol_light_kernel.Thm
+
+pub fn apply_def() -> @hol_light_kernel.Thm
+
+pub fn apply_in_ranspace() -> @hol_light_kernel.Thm
+
+pub fn boolean() -> @hol_light_kernel.Thm
+
+pub fn boolean_eq() -> @hol_light_kernel.Thm
+
+pub fn boolean_eq_true() -> @hol_light_kernel.Thm
+
+pub fn boolean_in_boolset() -> @hol_light_kernel.Thm
+
+pub fn boolset() -> @hol_light_kernel.Thm
+
+pub fn card_bool_lt_i() -> @hol_light_kernel.Thm
+
+pub fn cartesian_exists() -> @hol_light_kernel.Thm
+
+pub fn cartproduct() -> @hol_light_kernel.Thm
+
+pub fn cartproduct_inhabited() -> @hol_light_kernel.Thm
+
+pub fn ch() -> @hol_light_kernel.Thm
+
+pub fn comprehension_exists() -> @hol_light_kernel.Thm
+
+pub fn dest_mk_pair() -> @hol_light_kernel.Thm
+
+pub fn droplevel() -> @hol_light_kernel.Thm
+
+pub fn element() -> @hol_light_kernel.Thm
+
+pub fn element_in_level() -> @hol_light_kernel.Thm
+
+pub fn empty_exists() -> @hol_light_kernel.Thm
+
+pub fn empty_set() -> @hol_light_kernel.Thm
+
+pub fn extensionality_level() -> @hol_light_kernel.Thm
+
+pub fn extensionality_nonempty() -> @hol_light_kernel.Thm
+
+pub fn false_def() -> @hol_light_kernel.Thm
+
+pub fn forall_valmod() -> @hol_light_kernel.Thm
+
+pub fn fst_def() -> @hol_light_kernel.Thm
+
+pub fn funspace() -> @hol_light_kernel.Thm
+
+pub fn funspace_inhabited() -> @hol_light_kernel.Thm
+
+pub fn holds() -> @hol_light_kernel.Thm
+
+pub fn i_axiom() -> @hol_light_kernel.Thm
+
+pub fn i_bool() -> @hol_light_kernel.Thm
+
+pub fn i_bool_exists() -> @hol_light_kernel.Thm
+
+pub fn i_ind() -> @hol_light_kernel.Thm
+
+pub fn i_ind_exists() -> @hol_light_kernel.Thm
+
+pub fn i_infinite() -> @hol_light_kernel.Thm
+
+pub fn i_pair() -> @hol_light_kernel.Thm
+
+pub fn i_pair_exists() -> @hol_light_kernel.Thm
+
+pub fn i_set() -> @hol_light_kernel.Thm
+
+pub fn i_set_exists() -> @hol_light_kernel.Thm
+
+pub fn i_set_setlevel() -> @hol_light_kernel.Thm
+
+pub fn in_bool() -> @hol_light_kernel.Thm
+
+pub fn in_cartproduct() -> @hol_light_kernel.Thm
+
+pub fn in_comprehension() -> @hol_light_kernel.Thm
+
+pub fn in_powerset() -> @hol_light_kernel.Thm
+
+pub fn in_set_element() -> @hol_light_kernel.Thm
+
+pub fn inacc_tybij() -> @hol_light_kernel.Thm
+
+pub fn inacc_tybij_th() -> @hol_light_kernel.Thm
+
+pub fn ind_model_tybij() -> @hol_light_kernel.Thm
+
+pub fn ind_model_tybij_th() -> @hol_light_kernel.Thm
+
+pub fn indset() -> @hol_light_kernel.Thm
+
+pub fn indset_ind_model() -> @hol_light_kernel.Thm
+
+pub fn indset_inhabited() -> @hol_light_kernel.Thm
+
+pub fn inj_lemma() -> @hol_light_kernel.Thm
+
+pub fn inset() -> @hol_light_kernel.Thm
+
+pub fn isaset() -> @hol_light_kernel.Thm
+
+pub fn isasetlevel() -> @hol_light_kernel.Thm
+
+pub fn level() -> @hol_light_kernel.Thm
+
+pub fn level_nonempty() -> @hol_light_kernel.Thm
+
+pub fn level_pair() -> @hol_light_kernel.Thm
+
+pub fn level_set_exists() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn members_isaset() -> @hol_light_kernel.Thm
+
+pub fn mk_v_clauses() -> @hol_light_kernel.Thm
+
+pub fn mk_v_set() -> @hol_light_kernel.Thm
+
+pub fn pair() -> @hol_light_kernel.Thm
+
+pub fn pair_clauses() -> @hol_light_kernel.Thm
+
+pub fn pair_in_level() -> @hol_light_kernel.Thm
+
+pub fn pair_inj() -> @hol_light_kernel.Thm
+
+pub fn powerset() -> @hol_light_kernel.Thm
+
+pub fn powerset_exists() -> @hol_light_kernel.Thm
+
+pub fn set() -> @hol_light_kernel.Thm
+
+pub fn set_decomp() -> @hol_light_kernel.Thm
+
+pub fn set_subset_setlevel() -> @hol_light_kernel.Thm
+
+pub fn set_v1() -> @hol_light_kernel.Thm
+
+pub fn setlevel() -> @hol_light_kernel.Thm
+
+pub fn setlevel_card() -> @hol_light_kernel.Thm
+
+pub fn setlevel_distinct() -> @hol_light_kernel.Thm
+
+pub fn setlevel_exists() -> @hol_light_kernel.Thm
+
+pub fn setlevel_induct() -> @hol_light_kernel.Thm
+
+pub fn setlevel_inj() -> @hol_light_kernel.Thm
+
+pub fn setlevel_recursion() -> @hol_light_kernel.Thm
+
+pub fn setunion() -> @hol_light_kernel.Thm
+
+pub fn snd_def() -> @hol_light_kernel.Thm
+
+pub fn subset_alt() -> @hol_light_kernel.Thm
+
+pub fn subset_antisym_level() -> @hol_light_kernel.Thm
+
+pub fn subset_def() -> @hol_light_kernel.Thm
+
+pub fn suchthat() -> @hol_light_kernel.Thm
+
+pub fn true_def() -> @hol_light_kernel.Thm
+
+pub fn true_ne_false() -> @hol_light_kernel.Thm
+
+pub fn union_exists() -> @hol_light_kernel.Thm
+
+pub fn universe() -> @hol_light_kernel.Thm
+
+pub fn v_tybij() -> @hol_light_kernel.Thm
+
+pub fn v_tybij_th() -> @hol_light_kernel.Thm
+
+pub fn v_tybij_v1() -> @hol_light_kernel.Thm
+
+pub fn valmod() -> @hol_light_kernel.Thm
+
+pub fn valmod_basic() -> @hol_light_kernel.Thm
+
+pub fn valmod_repeat() -> @hol_light_kernel.Thm
+
+pub fn valmod_swap() -> @hol_light_kernel.Thm
+
+pub fn valmod_v1() -> @hol_light_kernel.Thm
+
+pub fn valmod_valmod_basic() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

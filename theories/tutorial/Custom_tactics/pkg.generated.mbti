@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/tutorial/Custom_tactics"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn deduce_point_tac(@list.List[((Int64, Int64), (Int64, Int64), (Int64, Int64))]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn hol_of_point(((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @hol_light_kernel.Term raise
+
+pub fn hol_of_value((Int64, Int64)) -> @hol_light_kernel.Term raise
+
+pub fn kochen_specker_lemma() -> @hol_light_kernel.Thm
+
+pub fn kochen_specker_paradox() -> @hol_light_kernel.Thm
+
+pub fn kochen_specker_tac(@list.List[((Int64, Int64), (Int64, Int64), (Int64, Int64))], @list.List[((Int64, Int64), (Int64, Int64), (Int64, Int64))]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn load() -> Unit
+
+pub fn nontrivial_cross() -> @hol_light_kernel.Thm
+
+pub fn opairs() -> @list.List[(((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))]
+
+pub fn ortho((((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> Bool raise
+
+pub fn otrips() -> @list.List[(((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))]
+
+pub fn points() -> @list.List[((Int64, Int64), (Int64, Int64), (Int64, Int64))]
+
+pub fn ppoint(((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @hol_light_kernel.Term raise
+
+pub fn prove_nontrivial(((Int64, Int64), (Int64, Int64), (Int64, Int64))) -> @hol_light_kernel.Thm raise
+
+pub fn prove_orthogonal((((Int64, Int64), (Int64, Int64), (Int64, Int64)), ((Int64, Int64), (Int64, Int64), (Int64, Int64)))) -> @hol_light_kernel.Thm raise
+
+pub fn sqrt_2_pow() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,10 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith_options",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "misc_functions.mbt" ])

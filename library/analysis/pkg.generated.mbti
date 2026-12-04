@@ -1,1111 +1,1111 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/analysis"
+package "moonbitlang/hol_light_library/analysis"
 
 import {
-  "bobzhang/hol_light/kernel",
   "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn abs_0() -> @kernel.Thm
+pub fn abs_0() -> @hol_light_kernel.Thm
 
-pub fn abs_1() -> @kernel.Thm
+pub fn abs_1() -> @hol_light_kernel.Thm
 
-pub fn abs_abs() -> @kernel.Thm
+pub fn abs_abs() -> @hol_light_kernel.Thm
 
-pub fn abs_between() -> @kernel.Thm
+pub fn abs_between() -> @hol_light_kernel.Thm
 
-pub fn abs_between1() -> @kernel.Thm
+pub fn abs_between1() -> @hol_light_kernel.Thm
 
-pub fn abs_between2() -> @kernel.Thm
+pub fn abs_between2() -> @hol_light_kernel.Thm
 
-pub fn abs_bound() -> @kernel.Thm
+pub fn abs_bound() -> @hol_light_kernel.Thm
 
-pub fn abs_bounds() -> @kernel.Thm
+pub fn abs_bounds() -> @hol_light_kernel.Thm
 
-pub fn abs_cases() -> @kernel.Thm
+pub fn abs_cases() -> @hol_light_kernel.Thm
 
-pub fn abs_circle() -> @kernel.Thm
+pub fn abs_circle() -> @hol_light_kernel.Thm
 
-pub fn abs_div() -> @kernel.Thm
+pub fn abs_div() -> @hol_light_kernel.Thm
 
-pub fn abs_inv() -> @kernel.Thm
+pub fn abs_inv() -> @hol_light_kernel.Thm
 
-pub fn abs_le() -> @kernel.Thm
+pub fn abs_le() -> @hol_light_kernel.Thm
 
-pub fn abs_lt_mul2() -> @kernel.Thm
+pub fn abs_lt_mul2() -> @hol_light_kernel.Thm
 
-pub fn abs_mul() -> @kernel.Thm
+pub fn abs_mul() -> @hol_light_kernel.Thm
 
-pub fn abs_n() -> @kernel.Thm
+pub fn abs_n() -> @hol_light_kernel.Thm
 
-pub fn abs_neg() -> @kernel.Thm
+pub fn abs_neg() -> @hol_light_kernel.Thm
 
-pub fn abs_neg_lemma() -> @kernel.Thm
+pub fn abs_neg_lemma() -> @hol_light_kernel.Thm
 
-pub fn abs_nz() -> @kernel.Thm
+pub fn abs_nz() -> @hol_light_kernel.Thm
 
-pub fn abs_pos() -> @kernel.Thm
+pub fn abs_pos() -> @hol_light_kernel.Thm
 
-pub fn abs_pow2() -> @kernel.Thm
+pub fn abs_pow2() -> @hol_light_kernel.Thm
 
-pub fn abs_refl() -> @kernel.Thm
+pub fn abs_refl() -> @hol_light_kernel.Thm
 
-pub fn abs_sign() -> @kernel.Thm
+pub fn abs_sign() -> @hol_light_kernel.Thm
 
-pub fn abs_sign2() -> @kernel.Thm
+pub fn abs_sign2() -> @hol_light_kernel.Thm
 
-pub fn abs_stillnz() -> @kernel.Thm
+pub fn abs_stillnz() -> @hol_light_kernel.Thm
 
-pub fn abs_sub() -> @kernel.Thm
+pub fn abs_sub() -> @hol_light_kernel.Thm
 
-pub fn abs_sub_abs() -> @kernel.Thm
+pub fn abs_sub_abs() -> @hol_light_kernel.Thm
 
-pub fn abs_sum() -> @kernel.Thm
+pub fn abs_sum() -> @hol_light_kernel.Thm
 
-pub fn abs_triangle() -> @kernel.Thm
+pub fn abs_triangle() -> @hol_light_kernel.Thm
 
-pub fn abs_zero() -> @kernel.Thm
+pub fn abs_zero() -> @hol_light_kernel.Thm
 
-pub fn and_forall_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn and_forall_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn ball() -> @kernel.Thm
+pub fn ball() -> @hol_light_kernel.Thm
 
-pub fn ball_neigh() -> @kernel.Thm
+pub fn ball_neigh() -> @hol_light_kernel.Thm
 
-pub fn ball_open() -> @kernel.Thm
+pub fn ball_open() -> @hol_light_kernel.Thm
 
-pub fn bolzano_lemma() -> @kernel.Thm
+pub fn bolzano_lemma() -> @hol_light_kernel.Thm
 
-pub fn bolzano_lemma_alt() -> @kernel.Thm
+pub fn bolzano_lemma_alt() -> @hol_light_kernel.Thm
 
-pub fn bounded() -> @kernel.Thm
+pub fn bounded() -> @hol_light_kernel.Thm
 
-pub fn cauchy() -> @kernel.Thm
+pub fn cauchy() -> @hol_light_kernel.Thm
 
-pub fn closed() -> @kernel.Thm
+pub fn closed() -> @hol_light_kernel.Thm
 
-pub fn closed_limpt() -> @kernel.Thm
+pub fn closed_limpt() -> @hol_light_kernel.Thm
 
-pub fn compl_mem() -> @kernel.Thm
+pub fn compl_mem() -> @hol_light_kernel.Thm
 
-pub fn cont_abs() -> @kernel.Thm
+pub fn cont_abs() -> @hol_light_kernel.Thm
 
-pub fn cont_add() -> @kernel.Thm
+pub fn cont_add() -> @hol_light_kernel.Thm
 
-pub fn cont_attains() -> @kernel.Thm
+pub fn cont_attains() -> @hol_light_kernel.Thm
 
-pub fn cont_attains2() -> @kernel.Thm
+pub fn cont_attains2() -> @hol_light_kernel.Thm
 
-pub fn cont_attains_all() -> @kernel.Thm
+pub fn cont_attains_all() -> @hol_light_kernel.Thm
 
-pub fn cont_bounded() -> @kernel.Thm
+pub fn cont_bounded() -> @hol_light_kernel.Thm
 
-pub fn cont_bounded_abs() -> @kernel.Thm
+pub fn cont_bounded_abs() -> @hol_light_kernel.Thm
 
-pub fn cont_compose() -> @kernel.Thm
+pub fn cont_compose() -> @hol_light_kernel.Thm
 
-pub fn cont_const() -> @kernel.Thm
+pub fn cont_const() -> @hol_light_kernel.Thm
 
-pub fn cont_div() -> @kernel.Thm
+pub fn cont_div() -> @hol_light_kernel.Thm
 
-pub fn cont_hassup() -> @kernel.Thm
+pub fn cont_hassup() -> @hol_light_kernel.Thm
 
-pub fn cont_inj_lemma() -> @kernel.Thm
+pub fn cont_inj_lemma() -> @hol_light_kernel.Thm
 
-pub fn cont_inj_lemma2() -> @kernel.Thm
+pub fn cont_inj_lemma2() -> @hol_light_kernel.Thm
 
-pub fn cont_inj_range() -> @kernel.Thm
+pub fn cont_inj_range() -> @hol_light_kernel.Thm
 
-pub fn cont_inv() -> @kernel.Thm
+pub fn cont_inv() -> @hol_light_kernel.Thm
 
-pub fn cont_inverse() -> @kernel.Thm
+pub fn cont_inverse() -> @hol_light_kernel.Thm
 
-pub fn cont_mul() -> @kernel.Thm
+pub fn cont_mul() -> @hol_light_kernel.Thm
 
-pub fn cont_neg() -> @kernel.Thm
+pub fn cont_neg() -> @hol_light_kernel.Thm
 
-pub fn cont_sub() -> @kernel.Thm
+pub fn cont_sub() -> @hol_light_kernel.Thm
 
-pub fn cont_uniform() -> @kernel.Thm
+pub fn cont_uniform() -> @hol_light_kernel.Thm
 
-pub fn cont_uniform_strong() -> @kernel.Thm
+pub fn cont_uniform_strong() -> @hol_light_kernel.Thm
 
-pub fn cont_x() -> @kernel.Thm
+pub fn cont_x() -> @hol_light_kernel.Thm
 
-pub fn contl() -> @kernel.Thm
+pub fn contl() -> @hol_light_kernel.Thm
 
-pub fn contl_lim() -> @kernel.Thm
+pub fn contl_lim() -> @hol_light_kernel.Thm
 
-pub fn contl_seq() -> @kernel.Thm
+pub fn contl_seq() -> @hol_light_kernel.Thm
 
-pub fn contl_v1() -> @kernel.Thm
+pub fn contl_v1() -> @hol_light_kernel.Thm
 
-pub fn conv_of_rconv((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn conv_of_rconv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn conv_of_thm(@kernel.Thm) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn conv_of_thm(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn convergent() -> @kernel.Thm
+pub fn convergent() -> @hol_light_kernel.Thm
 
-pub fn dest_neg_imp(@kernel.Term) -> (@kernel.Term, @kernel.Term) raise
+pub fn dest_neg_imp(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
 
-pub fn diff_add() -> @kernel.Thm
+pub fn diff_add() -> @hol_light_kernel.Thm
 
-pub fn diff_carat() -> @kernel.Thm
+pub fn diff_carat() -> @hol_light_kernel.Thm
 
-pub fn diff_chain() -> @kernel.Thm
+pub fn diff_chain() -> @hol_light_kernel.Thm
 
-pub fn diff_cmul() -> @kernel.Thm
+pub fn diff_cmul() -> @hol_light_kernel.Thm
 
-pub fn diff_const() -> @kernel.Thm
+pub fn diff_const() -> @hol_light_kernel.Thm
 
-pub fn diff_cont() -> @kernel.Thm
+pub fn diff_cont() -> @hol_light_kernel.Thm
 
-pub fn diff_div() -> @kernel.Thm
+pub fn diff_div() -> @hol_light_kernel.Thm
 
-pub fn diff_inv() -> @kernel.Thm
+pub fn diff_inv() -> @hol_light_kernel.Thm
 
-pub fn diff_inverse() -> @kernel.Thm
+pub fn diff_inverse() -> @hol_light_kernel.Thm
 
-pub fn diff_inverse_lt() -> @kernel.Thm
+pub fn diff_inverse_lt() -> @hol_light_kernel.Thm
 
-pub fn diff_isconst() -> @kernel.Thm
+pub fn diff_isconst() -> @hol_light_kernel.Thm
 
-pub fn diff_isconst_all() -> @kernel.Thm
+pub fn diff_isconst_all() -> @hol_light_kernel.Thm
 
-pub fn diff_isconst_end() -> @kernel.Thm
+pub fn diff_isconst_end() -> @hol_light_kernel.Thm
 
-pub fn diff_isconst_end_simple() -> @kernel.Thm
+pub fn diff_isconst_end_simple() -> @hol_light_kernel.Thm
 
-pub fn diff_lconst() -> @kernel.Thm
+pub fn diff_lconst() -> @hol_light_kernel.Thm
 
-pub fn diff_ldec() -> @kernel.Thm
+pub fn diff_ldec() -> @hol_light_kernel.Thm
 
-pub fn diff_linc() -> @kernel.Thm
+pub fn diff_linc() -> @hol_light_kernel.Thm
 
-pub fn diff_lmax() -> @kernel.Thm
+pub fn diff_lmax() -> @hol_light_kernel.Thm
 
-pub fn diff_lmin() -> @kernel.Thm
+pub fn diff_lmin() -> @hol_light_kernel.Thm
 
-pub fn diff_mul() -> @kernel.Thm
+pub fn diff_mul() -> @hol_light_kernel.Thm
 
-pub fn diff_neg() -> @kernel.Thm
+pub fn diff_neg() -> @hol_light_kernel.Thm
 
-pub fn diff_pow() -> @kernel.Thm
+pub fn diff_pow() -> @hol_light_kernel.Thm
 
-pub fn diff_sub() -> @kernel.Thm
+pub fn diff_sub() -> @hol_light_kernel.Thm
 
-pub fn diff_sum() -> @kernel.Thm
+pub fn diff_sum() -> @hol_light_kernel.Thm
 
-pub fn diff_uniq() -> @kernel.Thm
+pub fn diff_uniq() -> @hol_light_kernel.Thm
 
-pub fn diff_x() -> @kernel.Thm
+pub fn diff_x() -> @hol_light_kernel.Thm
 
-pub fn diff_xm1() -> @kernel.Thm
+pub fn diff_xm1() -> @hol_light_kernel.Thm
 
-pub fn differentiable() -> @kernel.Thm
+pub fn differentiable() -> @hol_light_kernel.Thm
 
-pub fn diffl() -> @kernel.Thm
+pub fn diffl() -> @hol_light_kernel.Thm
 
-pub fn dorder() -> @kernel.Thm
+pub fn dorder() -> @hol_light_kernel.Thm
 
-pub fn dorder_lemma() -> @kernel.Thm
+pub fn dorder_lemma() -> @hol_light_kernel.Thm
 
-pub fn dorder_nge() -> @kernel.Thm
+pub fn dorder_nge() -> @hol_light_kernel.Thm
 
-pub fn dorder_tendsto() -> @kernel.Thm
+pub fn dorder_tendsto() -> @hol_light_kernel.Thm
 
-pub fn[TA] dorder_then((@kernel.Thm) -> TA raise, @kernel.Thm) -> TA raise
+pub fn[TA] dorder_then((@hol_light_kernel.Thm) -> TA raise, @hol_light_kernel.Thm) -> TA raise
 
-pub fn equal_tac((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn equal_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn exact_conv(@list.List[@kernel.Thm]) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn exact_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn exists_and_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn exists_and_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn exists_unique_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn exists_unique_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn expand_tac(String) -> ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn expand_tac(String) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn ext_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn ext_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn f_imp() -> @kernel.Thm
+pub fn f_imp() -> @hol_light_kernel.Thm
 
-pub fn forall_imp_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn forall_imp_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn fun_eq_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn fun_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn gp() -> @kernel.Thm
+pub fn gp() -> @hol_light_kernel.Thm
 
-pub fn gp_finite() -> @kernel.Thm
+pub fn gp_finite() -> @hol_light_kernel.Thm
 
-pub fn habs_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn habs_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn half_mk_abs(@kernel.Thm) -> @kernel.Thm raise
+pub fn half_mk_abs(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn imp_subst_tac(@kernel.Thm, (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise
+pub fn imp_subst_tac(@hol_light_kernel.Thm, (@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
 
-pub fn inst_ty_term((@list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @kernel.Thm) -> @kernel.Thm raise
+pub fn inst_ty_term((@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn interval_abs() -> @kernel.Thm
+pub fn interval_abs() -> @hol_light_kernel.Thm
 
-pub fn interval_lemma() -> @kernel.Thm
+pub fn interval_lemma() -> @hol_light_kernel.Thm
 
-pub fn interval_lemma_lt() -> @kernel.Thm
+pub fn interval_lemma_lt() -> @hol_light_kernel.Thm
 
-pub fn ismet() -> @kernel.Thm
+pub fn ismet() -> @hol_light_kernel.Thm
 
-pub fn ismet_r1() -> @kernel.Thm
+pub fn ismet_r1() -> @hol_light_kernel.Thm
 
-pub fn istopology() -> @kernel.Thm
+pub fn istopology() -> @hol_light_kernel.Thm
 
-pub fn ivt() -> @kernel.Thm
+pub fn ivt() -> @hol_light_kernel.Thm
 
-pub fn ivt2() -> @kernel.Thm
+pub fn ivt2() -> @hol_light_kernel.Thm
 
-pub fn ivt_derivative_0() -> @kernel.Thm
+pub fn ivt_derivative_0() -> @hol_light_kernel.Thm
 
-pub fn ivt_derivative_neg() -> @kernel.Thm
+pub fn ivt_derivative_neg() -> @hol_light_kernel.Thm
 
-pub fn ivt_derivative_pos() -> @kernel.Thm
+pub fn ivt_derivative_pos() -> @hol_light_kernel.Thm
 
-pub fn left_and_exists_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn left_and_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn left_and_over_or() -> @kernel.Thm
+pub fn left_and_over_or() -> @hol_light_kernel.Thm
 
-pub fn left_imp_exists_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn left_imp_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn less_0_cases() -> @kernel.Thm
+pub fn less_0_cases() -> @hol_light_kernel.Thm
 
-pub fn less_add_1() -> @kernel.Thm
+pub fn less_add_1() -> @hol_light_kernel.Thm
 
-pub fn less_add_suc() -> @kernel.Thm
+pub fn less_add_suc() -> @hol_light_kernel.Thm
 
-pub fn less_cases_imp() -> @kernel.Thm
+pub fn less_cases_imp() -> @hol_light_kernel.Thm
 
-pub fn less_eq_imp_less_suc() -> @kernel.Thm
+pub fn less_eq_imp_less_suc() -> @hol_light_kernel.Thm
 
-pub fn less_eq_suc_refl() -> @kernel.Thm
+pub fn less_eq_suc_refl() -> @hol_light_kernel.Thm
 
-pub fn less_equal_add() -> @kernel.Thm
+pub fn less_equal_add() -> @hol_light_kernel.Thm
 
-pub fn less_equal_antisym() -> @kernel.Thm
+pub fn less_equal_antisym() -> @hol_light_kernel.Thm
 
-pub fn less_lemma1() -> @kernel.Thm
+pub fn less_lemma1() -> @hol_light_kernel.Thm
 
-pub fn less_less_cases() -> @kernel.Thm
+pub fn less_less_cases() -> @hol_light_kernel.Thm
 
-pub fn less_mono_add() -> @kernel.Thm
+pub fn less_mono_add() -> @hol_light_kernel.Thm
 
-pub fn less_or() -> @kernel.Thm
+pub fn less_or() -> @hol_light_kernel.Thm
 
-pub fn less_suc() -> @kernel.Thm
+pub fn less_suc() -> @hol_light_kernel.Thm
 
-pub fn less_suc_refl() -> @kernel.Thm
+pub fn less_suc_refl() -> @hol_light_kernel.Thm
 
-pub fn lim() -> @kernel.Thm
+pub fn lim() -> @hol_light_kernel.Thm
 
-pub fn lim_add() -> @kernel.Thm
+pub fn lim_add() -> @hol_light_kernel.Thm
 
-pub fn lim_const() -> @kernel.Thm
+pub fn lim_const() -> @hol_light_kernel.Thm
 
-pub fn lim_div() -> @kernel.Thm
+pub fn lim_div() -> @hol_light_kernel.Thm
 
-pub fn lim_equal() -> @kernel.Thm
+pub fn lim_equal() -> @hol_light_kernel.Thm
 
-pub fn lim_inv() -> @kernel.Thm
+pub fn lim_inv() -> @hol_light_kernel.Thm
 
-pub fn lim_mul() -> @kernel.Thm
+pub fn lim_mul() -> @hol_light_kernel.Thm
 
-pub fn lim_neg() -> @kernel.Thm
+pub fn lim_neg() -> @hol_light_kernel.Thm
 
-pub fn lim_null() -> @kernel.Thm
+pub fn lim_null() -> @hol_light_kernel.Thm
 
-pub fn lim_sub() -> @kernel.Thm
+pub fn lim_sub() -> @hol_light_kernel.Thm
 
-pub fn lim_sum() -> @kernel.Thm
+pub fn lim_sum() -> @hol_light_kernel.Thm
 
-pub fn lim_tends() -> @kernel.Thm
+pub fn lim_tends() -> @hol_light_kernel.Thm
 
-pub fn lim_tends2() -> @kernel.Thm
+pub fn lim_tends2() -> @hol_light_kernel.Thm
 
-pub fn lim_transform() -> @kernel.Thm
+pub fn lim_transform() -> @hol_light_kernel.Thm
 
-pub fn lim_uniq() -> @kernel.Thm
+pub fn lim_uniq() -> @hol_light_kernel.Thm
 
-pub fn lim_v1() -> @kernel.Thm
+pub fn lim_v1() -> @hol_light_kernel.Thm
 
-pub fn lim_x() -> @kernel.Thm
+pub fn lim_x() -> @hol_light_kernel.Thm
 
-pub fn limpt() -> @kernel.Thm
+pub fn limpt() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn max_lemma() -> @kernel.Thm
+pub fn max_lemma() -> @hol_light_kernel.Thm
 
-pub fn metric_ismet() -> @kernel.Thm
+pub fn metric_ismet() -> @hol_light_kernel.Thm
 
-pub fn metric_nz() -> @kernel.Thm
+pub fn metric_nz() -> @hol_light_kernel.Thm
 
-pub fn metric_pos() -> @kernel.Thm
+pub fn metric_pos() -> @hol_light_kernel.Thm
 
-pub fn metric_same() -> @kernel.Thm
+pub fn metric_same() -> @hol_light_kernel.Thm
 
-pub fn metric_sym() -> @kernel.Thm
+pub fn metric_sym() -> @hol_light_kernel.Thm
 
-pub fn metric_triangle() -> @kernel.Thm
+pub fn metric_triangle() -> @hol_light_kernel.Thm
 
-pub fn metric_tybij() -> @kernel.Thm
+pub fn metric_tybij() -> @hol_light_kernel.Thm
 
-pub fn metric_zero() -> @kernel.Thm
+pub fn metric_zero() -> @hol_light_kernel.Thm
 
-pub fn mk_abs(@kernel.Thm) -> @kernel.Thm raise
+pub fn mk_abs(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn mono() -> @kernel.Thm
+pub fn mono() -> @hol_light_kernel.Thm
 
-pub fn mono_suc() -> @kernel.Thm
+pub fn mono_suc() -> @hol_light_kernel.Thm
 
-pub fn mr1() -> @kernel.Thm
+pub fn mr1() -> @hol_light_kernel.Thm
 
-pub fn mr1_add() -> @kernel.Thm
+pub fn mr1_add() -> @hol_light_kernel.Thm
 
-pub fn mr1_add_le() -> @kernel.Thm
+pub fn mr1_add_le() -> @hol_light_kernel.Thm
 
-pub fn mr1_add_lt() -> @kernel.Thm
+pub fn mr1_add_lt() -> @hol_light_kernel.Thm
 
-pub fn mr1_between1() -> @kernel.Thm
+pub fn mr1_between1() -> @hol_light_kernel.Thm
 
-pub fn mr1_bounded() -> @kernel.Thm
+pub fn mr1_bounded() -> @hol_light_kernel.Thm
 
-pub fn mr1_def() -> @kernel.Thm
+pub fn mr1_def() -> @hol_light_kernel.Thm
 
-pub fn mr1_limpt() -> @kernel.Thm
+pub fn mr1_limpt() -> @hol_light_kernel.Thm
 
-pub fn mr1_sub() -> @kernel.Thm
+pub fn mr1_sub() -> @hol_light_kernel.Thm
 
-pub fn mr1_sub_le() -> @kernel.Thm
+pub fn mr1_sub_le() -> @hol_light_kernel.Thm
 
-pub fn mr1_sub_lt() -> @kernel.Thm
+pub fn mr1_sub_lt() -> @hol_light_kernel.Thm
 
-pub fn mtop() -> @kernel.Thm
+pub fn mtop() -> @hol_light_kernel.Thm
 
-pub fn mtop_istopology() -> @kernel.Thm
+pub fn mtop_istopology() -> @hol_light_kernel.Thm
 
-pub fn mtop_limpt() -> @kernel.Thm
+pub fn mtop_limpt() -> @hol_light_kernel.Thm
 
-pub fn mtop_open() -> @kernel.Thm
+pub fn mtop_open() -> @hol_light_kernel.Thm
 
-pub fn mtop_tends() -> @kernel.Thm
+pub fn mtop_tends() -> @hol_light_kernel.Thm
 
-pub fn mtop_tends_uniq() -> @kernel.Thm
+pub fn mtop_tends_uniq() -> @hol_light_kernel.Thm
 
-pub fn mvt() -> @kernel.Thm
+pub fn mvt() -> @hol_light_kernel.Thm
 
-pub fn mvt_alt() -> @kernel.Thm
+pub fn mvt_alt() -> @hol_light_kernel.Thm
 
-pub fn mvt_lemma() -> @kernel.Thm
+pub fn mvt_lemma() -> @hol_light_kernel.Thm
 
-pub fn neigh() -> @kernel.Thm
+pub fn neigh() -> @hol_light_kernel.Thm
 
-pub fn nest_lemma() -> @kernel.Thm
+pub fn nest_lemma() -> @hol_light_kernel.Thm
 
-pub fn nest_lemma_uniq() -> @kernel.Thm
+pub fn nest_lemma_uniq() -> @hol_light_kernel.Thm
 
-pub fn net_abs() -> @kernel.Thm
+pub fn net_abs() -> @hol_light_kernel.Thm
 
-pub fn net_add() -> @kernel.Thm
+pub fn net_add() -> @hol_light_kernel.Thm
 
-pub fn net_conv_bounded() -> @kernel.Thm
+pub fn net_conv_bounded() -> @hol_light_kernel.Thm
 
-pub fn net_conv_ibounded() -> @kernel.Thm
+pub fn net_conv_ibounded() -> @hol_light_kernel.Thm
 
-pub fn net_conv_nz() -> @kernel.Thm
+pub fn net_conv_nz() -> @hol_light_kernel.Thm
 
-pub fn net_div() -> @kernel.Thm
+pub fn net_div() -> @hol_light_kernel.Thm
 
-pub fn net_inv() -> @kernel.Thm
+pub fn net_inv() -> @hol_light_kernel.Thm
 
-pub fn net_le() -> @kernel.Thm
+pub fn net_le() -> @hol_light_kernel.Thm
 
-pub fn net_mul() -> @kernel.Thm
+pub fn net_mul() -> @hol_light_kernel.Thm
 
-pub fn net_neg() -> @kernel.Thm
+pub fn net_neg() -> @hol_light_kernel.Thm
 
-pub fn net_null() -> @kernel.Thm
+pub fn net_null() -> @hol_light_kernel.Thm
 
-pub fn net_null_add() -> @kernel.Thm
+pub fn net_null_add() -> @hol_light_kernel.Thm
 
-pub fn net_null_cmul() -> @kernel.Thm
+pub fn net_null_cmul() -> @hol_light_kernel.Thm
 
-pub fn net_null_mul() -> @kernel.Thm
+pub fn net_null_mul() -> @hol_light_kernel.Thm
 
-pub fn net_sub() -> @kernel.Thm
+pub fn net_sub() -> @hol_light_kernel.Thm
 
-pub fn net_sum() -> @kernel.Thm
+pub fn net_sum() -> @hol_light_kernel.Thm
 
-pub fn not_exists_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn not_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn not_forall_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn not_forall_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn not_less_0() -> @kernel.Thm
+pub fn not_less_0() -> @hol_light_kernel.Thm
 
-pub fn not_mp(@kernel.Thm, @kernel.Thm) -> @kernel.Thm raise
+pub fn not_mp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn not_suc_less_eq() -> @kernel.Thm
+pub fn not_suc_less_eq() -> @hol_light_kernel.Thm
 
-pub fn old_skolem_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn old_skolem_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn open_neigh() -> @kernel.Thm
+pub fn open_neigh() -> @hol_light_kernel.Thm
 
-pub fn open_own_neigh() -> @kernel.Thm
+pub fn open_own_neigh() -> @hol_light_kernel.Thm
 
-pub fn open_subopen() -> @kernel.Thm
+pub fn open_subopen() -> @hol_light_kernel.Thm
 
-pub fn open_unopen() -> @kernel.Thm
+pub fn open_unopen() -> @hol_light_kernel.Thm
 
-pub fn or_less() -> @kernel.Thm
+pub fn or_less() -> @hol_light_kernel.Thm
 
-pub fn pow() -> @kernel.Thm
+pub fn pow() -> @hol_light_kernel.Thm
 
-pub fn pow_0() -> @kernel.Thm
+pub fn pow_0() -> @hol_light_kernel.Thm
 
-pub fn pow_1() -> @kernel.Thm
+pub fn pow_1() -> @hol_light_kernel.Thm
 
-pub fn pow_2() -> @kernel.Thm
+pub fn pow_2() -> @hol_light_kernel.Thm
 
-pub fn pow_2_le1() -> @kernel.Thm
+pub fn pow_2_le1() -> @hol_light_kernel.Thm
 
-pub fn pow_2_lt() -> @kernel.Thm
+pub fn pow_2_lt() -> @hol_light_kernel.Thm
 
-pub fn pow_abs() -> @kernel.Thm
+pub fn pow_abs() -> @hol_light_kernel.Thm
 
-pub fn pow_add() -> @kernel.Thm
+pub fn pow_add() -> @hol_light_kernel.Thm
 
-pub fn pow_inv() -> @kernel.Thm
+pub fn pow_inv() -> @hol_light_kernel.Thm
 
-pub fn pow_le() -> @kernel.Thm
+pub fn pow_le() -> @hol_light_kernel.Thm
 
-pub fn pow_m1() -> @kernel.Thm
+pub fn pow_m1() -> @hol_light_kernel.Thm
 
-pub fn pow_minus1() -> @kernel.Thm
+pub fn pow_minus1() -> @hol_light_kernel.Thm
 
-pub fn pow_mul() -> @kernel.Thm
+pub fn pow_mul() -> @hol_light_kernel.Thm
 
-pub fn pow_nz() -> @kernel.Thm
+pub fn pow_nz() -> @hol_light_kernel.Thm
 
-pub fn pow_plus1() -> @kernel.Thm
+pub fn pow_plus1() -> @hol_light_kernel.Thm
 
-pub fn pow_pos() -> @kernel.Thm
+pub fn pow_pos() -> @hol_light_kernel.Thm
 
-pub fn pow_pos_lt() -> @kernel.Thm
+pub fn pow_pos_lt() -> @hol_light_kernel.Thm
 
-pub fn psum_sum() -> @kernel.Thm
+pub fn psum_sum() -> @hol_light_kernel.Thm
 
-pub fn psum_sum_numseg() -> @kernel.Thm
+pub fn psum_sum_numseg() -> @hol_light_kernel.Thm
 
-pub fn re_compl() -> @kernel.Thm
+pub fn re_compl() -> @hol_light_kernel.Thm
 
-pub fn re_intersect() -> @kernel.Thm
+pub fn re_intersect() -> @hol_light_kernel.Thm
 
-pub fn re_null() -> @kernel.Thm
+pub fn re_null() -> @hol_light_kernel.Thm
 
-pub fn re_subset() -> @kernel.Thm
+pub fn re_subset() -> @hol_light_kernel.Thm
 
-pub fn re_union() -> @kernel.Thm
+pub fn re_union() -> @hol_light_kernel.Thm
 
-pub fn re_union_v1() -> @kernel.Thm
+pub fn re_union_v1() -> @hol_light_kernel.Thm
 
-pub fn re_universe() -> @kernel.Thm
+pub fn re_universe() -> @hol_light_kernel.Thm
 
-pub fn real() -> @kernel.Thm
+pub fn real() -> @hol_light_kernel.Thm
 
-pub fn real_10() -> @kernel.Thm
+pub fn real_10() -> @hol_light_kernel.Thm
 
-pub fn real_add() -> @kernel.Thm
+pub fn real_add() -> @hol_light_kernel.Thm
 
-pub fn real_add_lid_uniq() -> @kernel.Thm
+pub fn real_add_lid_uniq() -> @hol_light_kernel.Thm
 
-pub fn real_add_rid_uniq() -> @kernel.Thm
+pub fn real_add_rid_uniq() -> @hol_light_kernel.Thm
 
-pub fn real_arch() -> @kernel.Thm
+pub fn real_arch() -> @hol_light_kernel.Thm
 
-pub fn real_arch_least() -> @kernel.Thm
+pub fn real_arch_least() -> @hol_light_kernel.Thm
 
-pub fn real_arch_pow() -> @kernel.Thm
+pub fn real_arch_pow() -> @hol_light_kernel.Thm
 
-pub fn real_arch_pow2() -> @kernel.Thm
+pub fn real_arch_pow2() -> @hol_light_kernel.Thm
 
-pub fn real_arch_simple() -> @kernel.Thm
+pub fn real_arch_simple() -> @hol_light_kernel.Thm
 
-pub fn real_div_lzero() -> @kernel.Thm
+pub fn real_div_lzero() -> @hol_light_kernel.Thm
 
-pub fn real_div_mul2() -> @kernel.Thm
+pub fn real_div_mul2() -> @hol_light_kernel.Thm
 
-pub fn real_double() -> @kernel.Thm
+pub fn real_double() -> @hol_light_kernel.Thm
 
-pub fn real_eq_ladd() -> @kernel.Thm
+pub fn real_eq_ladd() -> @hol_light_kernel.Thm
 
-pub fn real_eq_lmul() -> @kernel.Thm
+pub fn real_eq_lmul() -> @hol_light_kernel.Thm
 
-pub fn real_eq_lmul2() -> @kernel.Thm
+pub fn real_eq_lmul2() -> @hol_light_kernel.Thm
 
-pub fn real_eq_lmul_imp() -> @kernel.Thm
+pub fn real_eq_lmul_imp() -> @hol_light_kernel.Thm
 
-pub fn real_eq_neg() -> @kernel.Thm
+pub fn real_eq_neg() -> @hol_light_kernel.Thm
 
-pub fn real_eq_radd() -> @kernel.Thm
+pub fn real_eq_radd() -> @hol_light_kernel.Thm
 
-pub fn real_eq_rmul() -> @kernel.Thm
+pub fn real_eq_rmul() -> @hol_light_kernel.Thm
 
-pub fn real_eq_rmul_imp() -> @kernel.Thm
+pub fn real_eq_rmul_imp() -> @hol_light_kernel.Thm
 
-pub fn real_fact_nz() -> @kernel.Thm
+pub fn real_fact_nz() -> @hol_light_kernel.Thm
 
-pub fn real_half_double() -> @kernel.Thm
+pub fn real_half_double() -> @hol_light_kernel.Thm
 
-pub fn real_horner_sum_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn real_horner_sum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_inj() -> @kernel.Thm
+pub fn real_inj() -> @hol_light_kernel.Thm
 
-pub fn real_inv1() -> @kernel.Thm
+pub fn real_inv1() -> @hol_light_kernel.Thm
 
-pub fn real_inv_1over() -> @kernel.Thm
+pub fn real_inv_1over() -> @hol_light_kernel.Thm
 
-pub fn real_inv_lt1() -> @kernel.Thm
+pub fn real_inv_lt1() -> @hol_light_kernel.Thm
 
-pub fn real_inv_mul_weak() -> @kernel.Thm
+pub fn real_inv_mul_weak() -> @hol_light_kernel.Thm
 
-pub fn real_inv_nz() -> @kernel.Thm
+pub fn real_inv_nz() -> @hol_light_kernel.Thm
 
-pub fn real_inv_pos() -> @kernel.Thm
+pub fn real_inv_pos() -> @hol_light_kernel.Thm
 
-pub fn real_invinv() -> @kernel.Thm
+pub fn real_invinv() -> @hol_light_kernel.Thm
 
-pub fn real_ldistrib() -> @kernel.Thm
+pub fn real_ldistrib() -> @hol_light_kernel.Thm
 
-pub fn real_le() -> @kernel.Thm
+pub fn real_le() -> @hol_light_kernel.Thm
 
-pub fn real_le1_pow2() -> @kernel.Thm
+pub fn real_le1_pow2() -> @hol_light_kernel.Thm
 
-pub fn real_le_double() -> @kernel.Thm
+pub fn real_le_double() -> @hol_light_kernel.Thm
 
-pub fn real_le_ladd() -> @kernel.Thm
+pub fn real_le_ladd() -> @hol_light_kernel.Thm
 
-pub fn real_le_ldiv() -> @kernel.Thm
+pub fn real_le_ldiv() -> @hol_light_kernel.Thm
 
-pub fn real_le_lmul_imp() -> @kernel.Thm
+pub fn real_le_lmul_imp() -> @hol_light_kernel.Thm
 
-pub fn real_le_lmul_local() -> @kernel.Thm
+pub fn real_le_lmul_local() -> @hol_light_kernel.Thm
 
-pub fn real_le_lt() -> @kernel.Thm
+pub fn real_le_lt() -> @hol_light_kernel.Thm
 
-pub fn real_le_mul() -> @kernel.Thm
+pub fn real_le_mul() -> @hol_light_kernel.Thm
 
-pub fn real_le_mul2v() -> @kernel.Thm
+pub fn real_le_mul2v() -> @hol_light_kernel.Thm
 
-pub fn real_le_neg2() -> @kernel.Thm
+pub fn real_le_neg2() -> @hol_light_kernel.Thm
 
-pub fn real_le_negl() -> @kernel.Thm
+pub fn real_le_negl() -> @hol_light_kernel.Thm
 
-pub fn real_le_negr() -> @kernel.Thm
+pub fn real_le_negr() -> @hol_light_kernel.Thm
 
-pub fn real_le_negtotal() -> @kernel.Thm
+pub fn real_le_negtotal() -> @hol_light_kernel.Thm
 
-pub fn real_le_radd() -> @kernel.Thm
+pub fn real_le_radd() -> @hol_light_kernel.Thm
 
-pub fn real_le_rdiv() -> @kernel.Thm
+pub fn real_le_rdiv() -> @hol_light_kernel.Thm
 
-pub fn real_le_refl() -> @kernel.Thm
+pub fn real_le_refl() -> @hol_light_kernel.Thm
 
-pub fn real_le_rmul_eq() -> @kernel.Thm
+pub fn real_le_rmul_eq() -> @hol_light_kernel.Thm
 
-pub fn real_le_rmul_imp() -> @kernel.Thm
+pub fn real_le_rmul_imp() -> @hol_light_kernel.Thm
 
-pub fn real_le_square() -> @kernel.Thm
+pub fn real_le_square() -> @hol_light_kernel.Thm
 
-pub fn real_le_square_pow() -> @kernel.Thm
+pub fn real_le_square_pow() -> @hol_light_kernel.Thm
 
-pub fn real_le_sub_ladd() -> @kernel.Thm
+pub fn real_le_sub_ladd() -> @hol_light_kernel.Thm
 
-pub fn real_le_sub_radd() -> @kernel.Thm
+pub fn real_le_sub_radd() -> @hol_light_kernel.Thm
 
-pub fn real_le_total() -> @kernel.Thm
+pub fn real_le_total() -> @hol_light_kernel.Thm
 
-pub fn real_le_trans() -> @kernel.Thm
+pub fn real_le_trans() -> @hol_light_kernel.Thm
 
-pub fn real_le_v1() -> @kernel.Thm
+pub fn real_le_v1() -> @hol_light_kernel.Thm
 
-pub fn real_linv_uniq() -> @kernel.Thm
+pub fn real_linv_uniq() -> @hol_light_kernel.Thm
 
-pub fn real_lneg_uniq() -> @kernel.Thm
+pub fn real_lneg_uniq() -> @hol_light_kernel.Thm
 
-pub fn real_lt() -> @kernel.Thm
+pub fn real_lt() -> @hol_light_kernel.Thm
 
-pub fn real_lt1_pow2() -> @kernel.Thm
+pub fn real_lt1_pow2() -> @hol_light_kernel.Thm
 
-pub fn real_lt_01() -> @kernel.Thm
+pub fn real_lt_01() -> @hol_light_kernel.Thm
 
-pub fn real_lt_1() -> @kernel.Thm
+pub fn real_lt_1() -> @hol_light_kernel.Thm
 
-pub fn real_lt_add() -> @kernel.Thm
+pub fn real_lt_add() -> @hol_light_kernel.Thm
 
-pub fn real_lt_add1() -> @kernel.Thm
+pub fn real_lt_add1() -> @hol_light_kernel.Thm
 
-pub fn real_lt_add2() -> @kernel.Thm
+pub fn real_lt_add2() -> @hol_light_kernel.Thm
 
-pub fn real_lt_add_sub() -> @kernel.Thm
+pub fn real_lt_add_sub() -> @hol_light_kernel.Thm
 
-pub fn real_lt_addneg() -> @kernel.Thm
+pub fn real_lt_addneg() -> @hol_light_kernel.Thm
 
-pub fn real_lt_addneg2() -> @kernel.Thm
+pub fn real_lt_addneg2() -> @hol_light_kernel.Thm
 
-pub fn real_lt_antisym() -> @kernel.Thm
+pub fn real_lt_antisym() -> @hol_light_kernel.Thm
 
-pub fn real_lt_fraction() -> @kernel.Thm
+pub fn real_lt_fraction() -> @hol_light_kernel.Thm
 
-pub fn real_lt_fraction_0() -> @kernel.Thm
+pub fn real_lt_fraction_0() -> @hol_light_kernel.Thm
 
-pub fn real_lt_gt() -> @kernel.Thm
+pub fn real_lt_gt() -> @hol_light_kernel.Thm
 
-pub fn real_lt_half1() -> @kernel.Thm
+pub fn real_lt_half1() -> @hol_light_kernel.Thm
 
-pub fn real_lt_half2() -> @kernel.Thm
+pub fn real_lt_half2() -> @hol_light_kernel.Thm
 
-pub fn real_lt_iadd() -> @kernel.Thm
+pub fn real_lt_iadd() -> @hol_light_kernel.Thm
 
-pub fn real_lt_imp_le() -> @kernel.Thm
+pub fn real_lt_imp_le() -> @hol_light_kernel.Thm
 
-pub fn real_lt_imp_ne() -> @kernel.Thm
+pub fn real_lt_imp_ne() -> @hol_light_kernel.Thm
 
-pub fn real_lt_imp_nz() -> @kernel.Thm
+pub fn real_lt_imp_nz() -> @hol_light_kernel.Thm
 
-pub fn real_lt_ladd() -> @kernel.Thm
+pub fn real_lt_ladd() -> @hol_light_kernel.Thm
 
-pub fn real_lt_le() -> @kernel.Thm
+pub fn real_lt_le() -> @hol_light_kernel.Thm
 
-pub fn real_lt_lmul_0() -> @kernel.Thm
+pub fn real_lt_lmul_0() -> @hol_light_kernel.Thm
 
-pub fn real_lt_lmul_eq() -> @kernel.Thm
+pub fn real_lt_lmul_eq() -> @hol_light_kernel.Thm
 
-pub fn real_lt_lmul_imp() -> @kernel.Thm
+pub fn real_lt_lmul_imp() -> @hol_light_kernel.Thm
 
-pub fn real_lt_mul2_alt() -> @kernel.Thm
+pub fn real_lt_mul2_alt() -> @hol_light_kernel.Thm
 
-pub fn real_lt_multiple() -> @kernel.Thm
+pub fn real_lt_multiple() -> @hol_light_kernel.Thm
 
-pub fn real_lt_neg2() -> @kernel.Thm
+pub fn real_lt_neg2() -> @hol_light_kernel.Thm
 
-pub fn real_lt_negtotal() -> @kernel.Thm
+pub fn real_lt_negtotal() -> @hol_light_kernel.Thm
 
-pub fn real_lt_nz() -> @kernel.Thm
+pub fn real_lt_nz() -> @hol_light_kernel.Thm
 
-pub fn real_lt_radd() -> @kernel.Thm
+pub fn real_lt_radd() -> @hol_light_kernel.Thm
 
-pub fn real_lt_rdiv() -> @kernel.Thm
+pub fn real_lt_rdiv() -> @hol_light_kernel.Thm
 
-pub fn real_lt_rdiv_0() -> @kernel.Thm
+pub fn real_lt_rdiv_0() -> @hol_light_kernel.Thm
 
-pub fn real_lt_rmul_0() -> @kernel.Thm
+pub fn real_lt_rmul_0() -> @hol_light_kernel.Thm
 
-pub fn real_lt_rmul_eq() -> @kernel.Thm
+pub fn real_lt_rmul_eq() -> @hol_light_kernel.Thm
 
-pub fn real_lt_rmul_imp() -> @kernel.Thm
+pub fn real_lt_rmul_imp() -> @hol_light_kernel.Thm
 
-pub fn real_lt_sub_ladd() -> @kernel.Thm
+pub fn real_lt_sub_ladd() -> @hol_light_kernel.Thm
 
-pub fn real_lt_sub_radd() -> @kernel.Thm
+pub fn real_lt_sub_radd() -> @hol_light_kernel.Thm
 
-pub fn real_lte_add() -> @kernel.Thm
+pub fn real_lte_add() -> @hol_light_kernel.Thm
 
-pub fn real_lte_add2() -> @kernel.Thm
+pub fn real_lte_add2() -> @hol_light_kernel.Thm
 
-pub fn real_lte_trans() -> @kernel.Thm
+pub fn real_lte_trans() -> @hol_light_kernel.Thm
 
-pub fn real_mean() -> @kernel.Thm
+pub fn real_mean() -> @hol_light_kernel.Thm
 
-pub fn real_middle1() -> @kernel.Thm
+pub fn real_middle1() -> @hol_light_kernel.Thm
 
-pub fn real_middle2() -> @kernel.Thm
+pub fn real_middle2() -> @hol_light_kernel.Thm
 
-pub fn real_mul() -> @kernel.Thm
+pub fn real_mul() -> @hol_light_kernel.Thm
 
-pub fn real_mul_lzero() -> @kernel.Thm
+pub fn real_mul_lzero() -> @hol_light_kernel.Thm
 
-pub fn real_mul_rid() -> @kernel.Thm
+pub fn real_mul_rid() -> @hol_light_kernel.Thm
 
-pub fn real_mul_rinv() -> @kernel.Thm
+pub fn real_mul_rinv() -> @hol_light_kernel.Thm
 
-pub fn real_mul_rzero() -> @kernel.Thm
+pub fn real_mul_rzero() -> @hol_light_kernel.Thm
 
-pub fn real_neg_0() -> @kernel.Thm
+pub fn real_neg_0() -> @hol_light_kernel.Thm
 
-pub fn real_neg_add() -> @kernel.Thm
+pub fn real_neg_add() -> @hol_light_kernel.Thm
 
-pub fn real_neg_eq() -> @kernel.Thm
+pub fn real_neg_eq() -> @hol_light_kernel.Thm
 
-pub fn real_neg_eq0() -> @kernel.Thm
+pub fn real_neg_eq0() -> @hol_light_kernel.Thm
 
-pub fn real_neg_ge0() -> @kernel.Thm
+pub fn real_neg_ge0() -> @hol_light_kernel.Thm
 
-pub fn real_neg_gt0() -> @kernel.Thm
+pub fn real_neg_gt0() -> @hol_light_kernel.Thm
 
-pub fn real_neg_inv() -> @kernel.Thm
+pub fn real_neg_inv() -> @hol_light_kernel.Thm
 
-pub fn real_neg_le0() -> @kernel.Thm
+pub fn real_neg_le0() -> @hol_light_kernel.Thm
 
-pub fn real_neg_lmul() -> @kernel.Thm
+pub fn real_neg_lmul() -> @hol_light_kernel.Thm
 
-pub fn real_neg_lt0() -> @kernel.Thm
+pub fn real_neg_lt0() -> @hol_light_kernel.Thm
 
-pub fn real_neg_minus1() -> @kernel.Thm
+pub fn real_neg_minus1() -> @hol_light_kernel.Thm
 
-pub fn real_neg_mul2() -> @kernel.Thm
+pub fn real_neg_mul2() -> @hol_light_kernel.Thm
 
-pub fn real_neg_neg() -> @kernel.Thm
+pub fn real_neg_neg() -> @hol_light_kernel.Thm
 
-pub fn real_neg_rmul() -> @kernel.Thm
+pub fn real_neg_rmul() -> @hol_light_kernel.Thm
 
-pub fn real_neg_sub() -> @kernel.Thm
+pub fn real_neg_sub() -> @hol_light_kernel.Thm
 
-pub fn real_not_le() -> @kernel.Thm
+pub fn real_not_le() -> @hol_light_kernel.Thm
 
-pub fn real_not_lt() -> @kernel.Thm
+pub fn real_not_lt() -> @hol_light_kernel.Thm
 
-pub fn real_nz_imp_lt() -> @kernel.Thm
+pub fn real_nz_imp_lt() -> @hol_light_kernel.Thm
 
-pub fn real_pos() -> @kernel.Thm
+pub fn real_pos() -> @hol_light_kernel.Thm
 
-pub fn real_possq() -> @kernel.Thm
+pub fn real_possq() -> @hol_light_kernel.Thm
 
-pub fn real_pow_lbound() -> @kernel.Thm
+pub fn real_pow_lbound() -> @hol_light_kernel.Thm
 
-pub fn real_rdistrib() -> @kernel.Thm
+pub fn real_rdistrib() -> @hol_light_kernel.Thm
 
-pub fn real_rinv_uniq() -> @kernel.Thm
+pub fn real_rinv_uniq() -> @hol_light_kernel.Thm
 
-pub fn real_rneg_uniq() -> @kernel.Thm
+pub fn real_rneg_uniq() -> @hol_light_kernel.Thm
 
-pub fn real_sub_0() -> @kernel.Thm
+pub fn real_sub_0() -> @hol_light_kernel.Thm
 
-pub fn real_sub_abs() -> @kernel.Thm
+pub fn real_sub_abs() -> @hol_light_kernel.Thm
 
-pub fn real_sub_add() -> @kernel.Thm
+pub fn real_sub_add() -> @hol_light_kernel.Thm
 
-pub fn real_sub_add2() -> @kernel.Thm
+pub fn real_sub_add2() -> @hol_light_kernel.Thm
 
-pub fn real_sub_inv2() -> @kernel.Thm
+pub fn real_sub_inv2() -> @hol_light_kernel.Thm
 
-pub fn real_sub_ldistrib() -> @kernel.Thm
+pub fn real_sub_ldistrib() -> @hol_light_kernel.Thm
 
-pub fn real_sub_le() -> @kernel.Thm
+pub fn real_sub_le() -> @hol_light_kernel.Thm
 
-pub fn real_sub_lneg() -> @kernel.Thm
+pub fn real_sub_lneg() -> @hol_light_kernel.Thm
 
-pub fn real_sub_lt() -> @kernel.Thm
+pub fn real_sub_lt() -> @hol_light_kernel.Thm
 
-pub fn real_sub_lzero() -> @kernel.Thm
+pub fn real_sub_lzero() -> @hol_light_kernel.Thm
 
-pub fn real_sub_neg2() -> @kernel.Thm
+pub fn real_sub_neg2() -> @hol_light_kernel.Thm
 
-pub fn real_sub_rdistrib() -> @kernel.Thm
+pub fn real_sub_rdistrib() -> @hol_light_kernel.Thm
 
-pub fn real_sub_refl() -> @kernel.Thm
+pub fn real_sub_refl() -> @hol_light_kernel.Thm
 
-pub fn real_sub_rneg() -> @kernel.Thm
+pub fn real_sub_rneg() -> @hol_light_kernel.Thm
 
-pub fn real_sub_rzero() -> @kernel.Thm
+pub fn real_sub_rzero() -> @hol_light_kernel.Thm
 
-pub fn real_sub_sub() -> @kernel.Thm
+pub fn real_sub_sub() -> @hol_light_kernel.Thm
 
-pub fn real_sub_sub2() -> @kernel.Thm
+pub fn real_sub_sub2() -> @hol_light_kernel.Thm
 
-pub fn real_sub_triangle() -> @kernel.Thm
+pub fn real_sub_triangle() -> @hol_light_kernel.Thm
 
-pub fn real_sum_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn real_sum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn real_sumsq() -> @kernel.Thm
+pub fn real_sumsq() -> @hol_light_kernel.Thm
 
-pub fn real_sup() -> @kernel.Thm
+pub fn real_sup() -> @hol_light_kernel.Thm
 
-pub fn real_sup_exists() -> @kernel.Thm
+pub fn real_sup_exists() -> @hol_light_kernel.Thm
 
-pub fn real_sup_le() -> @kernel.Thm
+pub fn real_sup_le() -> @hol_light_kernel.Thm
 
-pub fn real_sup_ubound() -> @kernel.Thm
+pub fn real_sup_ubound() -> @hol_light_kernel.Thm
 
-pub fn real_sup_ubound_le() -> @kernel.Thm
+pub fn real_sup_ubound_le() -> @hol_light_kernel.Thm
 
-pub fn right_and_exists_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn right_and_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn right_and_over_or() -> @kernel.Thm
+pub fn right_and_over_or() -> @hol_light_kernel.Thm
 
-pub fn right_imp_exists_conv(@kernel.Term) -> @kernel.Thm raise
+pub fn right_imp_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn rolle() -> @kernel.Thm
+pub fn rolle() -> @hol_light_kernel.Thm
 
-pub fn seq() -> @kernel.Thm
+pub fn seq() -> @hol_light_kernel.Thm
 
-pub fn seq_abs() -> @kernel.Thm
+pub fn seq_abs() -> @hol_light_kernel.Thm
 
-pub fn seq_abs_imp() -> @kernel.Thm
+pub fn seq_abs_imp() -> @hol_light_kernel.Thm
 
-pub fn seq_add() -> @kernel.Thm
+pub fn seq_add() -> @hol_light_kernel.Thm
 
-pub fn seq_bconv() -> @kernel.Thm
+pub fn seq_bconv() -> @hol_light_kernel.Thm
 
-pub fn seq_bounded() -> @kernel.Thm
+pub fn seq_bounded() -> @hol_light_kernel.Thm
 
-pub fn seq_bounded_2() -> @kernel.Thm
+pub fn seq_bounded_2() -> @hol_light_kernel.Thm
 
-pub fn seq_cauchy() -> @kernel.Thm
+pub fn seq_cauchy() -> @hol_light_kernel.Thm
 
-pub fn seq_cbounded() -> @kernel.Thm
+pub fn seq_cbounded() -> @hol_light_kernel.Thm
 
-pub fn seq_const() -> @kernel.Thm
+pub fn seq_const() -> @hol_light_kernel.Thm
 
-pub fn seq_cont_uniform() -> @kernel.Thm
+pub fn seq_cont_uniform() -> @hol_light_kernel.Thm
 
-pub fn seq_direct() -> @kernel.Thm
+pub fn seq_direct() -> @hol_light_kernel.Thm
 
-pub fn seq_div() -> @kernel.Thm
+pub fn seq_div() -> @hol_light_kernel.Thm
 
-pub fn seq_harmonic() -> @kernel.Thm
+pub fn seq_harmonic() -> @hol_light_kernel.Thm
 
-pub fn seq_iconv() -> @kernel.Thm
+pub fn seq_iconv() -> @hol_light_kernel.Thm
 
-pub fn seq_inv() -> @kernel.Thm
+pub fn seq_inv() -> @hol_light_kernel.Thm
 
-pub fn seq_inv0() -> @kernel.Thm
+pub fn seq_inv0() -> @hol_light_kernel.Thm
 
-pub fn seq_le() -> @kernel.Thm
+pub fn seq_le() -> @hol_light_kernel.Thm
 
-pub fn seq_le_0() -> @kernel.Thm
+pub fn seq_le_0() -> @hol_light_kernel.Thm
 
-pub fn seq_lim() -> @kernel.Thm
+pub fn seq_lim() -> @hol_light_kernel.Thm
 
-pub fn seq_monosub() -> @kernel.Thm
+pub fn seq_monosub() -> @hol_light_kernel.Thm
 
-pub fn seq_mul() -> @kernel.Thm
+pub fn seq_mul() -> @hol_light_kernel.Thm
 
-pub fn seq_neg() -> @kernel.Thm
+pub fn seq_neg() -> @hol_light_kernel.Thm
 
-pub fn seq_neg_bounded() -> @kernel.Thm
+pub fn seq_neg_bounded() -> @hol_light_kernel.Thm
 
-pub fn seq_neg_conv() -> @kernel.Thm
+pub fn seq_neg_conv() -> @hol_light_kernel.Thm
 
-pub fn seq_null() -> @kernel.Thm
+pub fn seq_null() -> @hol_light_kernel.Thm
 
-pub fn seq_pow() -> @kernel.Thm
+pub fn seq_pow() -> @hol_light_kernel.Thm
 
-pub fn seq_power() -> @kernel.Thm
+pub fn seq_power() -> @hol_light_kernel.Thm
 
-pub fn seq_power_abs() -> @kernel.Thm
+pub fn seq_power_abs() -> @hol_light_kernel.Thm
 
-pub fn seq_sbounded() -> @kernel.Thm
+pub fn seq_sbounded() -> @hol_light_kernel.Thm
 
-pub fn seq_sub() -> @kernel.Thm
+pub fn seq_sub() -> @hol_light_kernel.Thm
 
-pub fn seq_suble() -> @kernel.Thm
+pub fn seq_suble() -> @hol_light_kernel.Thm
 
-pub fn seq_subseq() -> @kernel.Thm
+pub fn seq_subseq() -> @hol_light_kernel.Thm
 
-pub fn seq_suc() -> @kernel.Thm
+pub fn seq_suc() -> @hol_light_kernel.Thm
 
-pub fn seq_sum() -> @kernel.Thm
+pub fn seq_sum() -> @hol_light_kernel.Thm
 
-pub fn seq_tends() -> @kernel.Thm
+pub fn seq_tends() -> @hol_light_kernel.Thm
 
-pub fn seq_transform() -> @kernel.Thm
+pub fn seq_transform() -> @hol_light_kernel.Thm
 
-pub fn seq_truncation() -> @kernel.Thm
+pub fn seq_truncation() -> @hol_light_kernel.Thm
 
-pub fn seq_uniq() -> @kernel.Thm
+pub fn seq_uniq() -> @hol_light_kernel.Thm
 
-pub fn ser_0() -> @kernel.Thm
+pub fn ser_0() -> @hol_light_kernel.Thm
 
-pub fn ser_abs() -> @kernel.Thm
+pub fn ser_abs() -> @hol_light_kernel.Thm
 
-pub fn ser_aconv() -> @kernel.Thm
+pub fn ser_aconv() -> @hol_light_kernel.Thm
 
-pub fn ser_add() -> @kernel.Thm
+pub fn ser_add() -> @hol_light_kernel.Thm
 
-pub fn ser_cauchy() -> @kernel.Thm
+pub fn ser_cauchy() -> @hol_light_kernel.Thm
 
-pub fn ser_cdiv() -> @kernel.Thm
+pub fn ser_cdiv() -> @hol_light_kernel.Thm
 
-pub fn ser_cmul() -> @kernel.Thm
+pub fn ser_cmul() -> @hol_light_kernel.Thm
 
-pub fn ser_compar() -> @kernel.Thm
+pub fn ser_compar() -> @hol_light_kernel.Thm
 
-pub fn ser_compara() -> @kernel.Thm
+pub fn ser_compara() -> @hol_light_kernel.Thm
 
-pub fn ser_compara_uniform() -> @kernel.Thm
+pub fn ser_compara_uniform() -> @hol_light_kernel.Thm
 
-pub fn ser_compara_uniform_weak() -> @kernel.Thm
+pub fn ser_compara_uniform_weak() -> @hol_light_kernel.Thm
 
-pub fn ser_group() -> @kernel.Thm
+pub fn ser_group() -> @hol_light_kernel.Thm
 
-pub fn ser_le() -> @kernel.Thm
+pub fn ser_le() -> @hol_light_kernel.Thm
 
-pub fn ser_le2() -> @kernel.Thm
+pub fn ser_le2() -> @hol_light_kernel.Thm
 
-pub fn ser_neg() -> @kernel.Thm
+pub fn ser_neg() -> @hol_light_kernel.Thm
 
-pub fn ser_offset() -> @kernel.Thm
+pub fn ser_offset() -> @hol_light_kernel.Thm
 
-pub fn ser_offset_rev() -> @kernel.Thm
+pub fn ser_offset_rev() -> @hol_light_kernel.Thm
 
-pub fn ser_pair() -> @kernel.Thm
+pub fn ser_pair() -> @hol_light_kernel.Thm
 
-pub fn ser_pos_le() -> @kernel.Thm
+pub fn ser_pos_le() -> @hol_light_kernel.Thm
 
-pub fn ser_pos_lt() -> @kernel.Thm
+pub fn ser_pos_lt() -> @hol_light_kernel.Thm
 
-pub fn ser_pos_lt_pair() -> @kernel.Thm
+pub fn ser_pos_lt_pair() -> @hol_light_kernel.Thm
 
-pub fn ser_ratio() -> @kernel.Thm
+pub fn ser_ratio() -> @hol_light_kernel.Thm
 
-pub fn ser_sub() -> @kernel.Thm
+pub fn ser_sub() -> @hol_light_kernel.Thm
 
-pub fn ser_uniq() -> @kernel.Thm
+pub fn ser_uniq() -> @hol_light_kernel.Thm
 
-pub fn ser_zero() -> @kernel.Thm
+pub fn ser_zero() -> @hol_light_kernel.Thm
 
-pub fn setok_le_lt() -> @kernel.Thm
+pub fn setok_le_lt() -> @hol_light_kernel.Thm
 
-pub fn single_depth_conv((@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn single_depth_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn sub_eq_eq_0() -> @kernel.Thm
+pub fn sub_eq_eq_0() -> @hol_light_kernel.Thm
 
-pub fn sub_left_greater_eq() -> @kernel.Thm
+pub fn sub_left_greater_eq() -> @hol_light_kernel.Thm
 
-pub fn sub_left_less_eq() -> @kernel.Thm
+pub fn sub_left_less_eq() -> @hol_light_kernel.Thm
 
-pub fn sub_less_eq() -> @kernel.Thm
+pub fn sub_less_eq() -> @hol_light_kernel.Thm
 
-pub fn sub_old() -> @kernel.Thm
+pub fn sub_old() -> @hol_light_kernel.Thm
 
-pub fn sub_sub() -> @kernel.Thm
+pub fn sub_sub() -> @hol_light_kernel.Thm
 
-pub fn subseq() -> @kernel.Thm
+pub fn subseq() -> @hol_light_kernel.Thm
 
-pub fn subseq_suc() -> @kernel.Thm
+pub fn subseq_suc() -> @hol_light_kernel.Thm
 
-pub fn subseta_antisym() -> @kernel.Thm
+pub fn subseta_antisym() -> @hol_light_kernel.Thm
 
-pub fn subseta_refl() -> @kernel.Thm
+pub fn subseta_refl() -> @hol_light_kernel.Thm
 
-pub fn subseta_trans() -> @kernel.Thm
+pub fn subseta_trans() -> @hol_light_kernel.Thm
 
-pub fn subst(@list.List[(@kernel.Thm, @kernel.Term)], @kernel.Term, @kernel.Thm) -> @kernel.Thm raise
+pub fn subst(@list.List[(@hol_light_kernel.Thm, @hol_light_kernel.Term)], @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
-pub fn suc_sub1() -> @kernel.Thm
+pub fn suc_sub1() -> @hol_light_kernel.Thm
 
-pub fn sum() -> @kernel.Thm
+pub fn sum() -> @hol_light_kernel.Thm
 
-pub fn sum_0() -> @kernel.Thm
+pub fn sum_0() -> @hol_light_kernel.Thm
 
-pub fn sum_1() -> @kernel.Thm
+pub fn sum_1() -> @hol_light_kernel.Thm
 
-pub fn sum_2() -> @kernel.Thm
+pub fn sum_2() -> @hol_light_kernel.Thm
 
-pub fn sum_abs() -> @kernel.Thm
+pub fn sum_abs() -> @hol_light_kernel.Thm
 
-pub fn sum_abs_le() -> @kernel.Thm
+pub fn sum_abs_le() -> @hol_light_kernel.Thm
 
-pub fn sum_add() -> @kernel.Thm
+pub fn sum_add() -> @hol_light_kernel.Thm
 
-pub fn sum_bound() -> @kernel.Thm
+pub fn sum_bound() -> @hol_light_kernel.Thm
 
-pub fn sum_cancel() -> @kernel.Thm
+pub fn sum_cancel() -> @hol_light_kernel.Thm
 
-pub fn sum_cmul() -> @kernel.Thm
+pub fn sum_cmul() -> @hol_light_kernel.Thm
 
-pub fn sum_const() -> @kernel.Thm
+pub fn sum_const() -> @hol_light_kernel.Thm
 
-pub fn sum_def() -> @kernel.Thm
+pub fn sum_def() -> @hol_light_kernel.Thm
 
-pub fn sum_diff() -> @kernel.Thm
+pub fn sum_diff() -> @hol_light_kernel.Thm
 
-pub fn sum_differences_eq() -> @kernel.Thm
+pub fn sum_differences_eq() -> @hol_light_kernel.Thm
 
-pub fn sum_eq() -> @kernel.Thm
+pub fn sum_eq() -> @hol_light_kernel.Thm
 
-pub fn sum_eq_0() -> @kernel.Thm
+pub fn sum_eq_0() -> @hol_light_kernel.Thm
 
-pub fn sum_exists() -> @kernel.Thm
+pub fn sum_exists() -> @hol_light_kernel.Thm
 
-pub fn sum_group() -> @kernel.Thm
+pub fn sum_group() -> @hol_light_kernel.Thm
 
-pub fn sum_horner() -> @kernel.Thm
+pub fn sum_horner() -> @hol_light_kernel.Thm
 
-pub fn sum_le() -> @kernel.Thm
+pub fn sum_le() -> @hol_light_kernel.Thm
 
-pub fn sum_moreterms_eq() -> @kernel.Thm
+pub fn sum_moreterms_eq() -> @hol_light_kernel.Thm
 
-pub fn sum_neg() -> @kernel.Thm
+pub fn sum_neg() -> @hol_light_kernel.Thm
 
-pub fn sum_nsub() -> @kernel.Thm
+pub fn sum_nsub() -> @hol_light_kernel.Thm
 
-pub fn sum_offset() -> @kernel.Thm
+pub fn sum_offset() -> @hol_light_kernel.Thm
 
-pub fn sum_pos() -> @kernel.Thm
+pub fn sum_pos() -> @hol_light_kernel.Thm
 
-pub fn sum_pos_gen() -> @kernel.Thm
+pub fn sum_pos_gen() -> @hol_light_kernel.Thm
 
-pub fn sum_reindex() -> @kernel.Thm
+pub fn sum_reindex() -> @hol_light_kernel.Thm
 
-pub fn sum_split() -> @kernel.Thm
+pub fn sum_split() -> @hol_light_kernel.Thm
 
-pub fn sum_sub() -> @kernel.Thm
+pub fn sum_sub() -> @hol_light_kernel.Thm
 
-pub fn sum_subst() -> @kernel.Thm
+pub fn sum_subst() -> @hol_light_kernel.Thm
 
-pub fn sum_summable() -> @kernel.Thm
+pub fn sum_summable() -> @hol_light_kernel.Thm
 
-pub fn sum_swap() -> @kernel.Thm
+pub fn sum_swap() -> @hol_light_kernel.Thm
 
-pub fn sum_two() -> @kernel.Thm
+pub fn sum_two() -> @hol_light_kernel.Thm
 
-pub fn sum_uniq() -> @kernel.Thm
+pub fn sum_uniq() -> @hol_light_kernel.Thm
 
-pub fn sum_zero() -> @kernel.Thm
+pub fn sum_zero() -> @hol_light_kernel.Thm
 
-pub fn suminf() -> @kernel.Thm
+pub fn suminf() -> @hol_light_kernel.Thm
 
-pub fn summable() -> @kernel.Thm
+pub fn summable() -> @hol_light_kernel.Thm
 
-pub fn summable_sum() -> @kernel.Thm
+pub fn summable_sum() -> @hol_light_kernel.Thm
 
-pub fn sums() -> @kernel.Thm
+pub fn sums() -> @hol_light_kernel.Thm
 
-pub fn sup() -> @kernel.Thm
+pub fn sup() -> @hol_light_kernel.Thm
 
-pub fn sup_def() -> @kernel.Thm
+pub fn sup_def() -> @hol_light_kernel.Thm
 
-pub fn sup_interval() -> @kernel.Thm
+pub fn sup_interval() -> @hol_light_kernel.Thm
 
-pub fn sym_canon_conv(@kernel.Thm, ((@kernel.Term, @kernel.Term)) -> Bool raise) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn sym_canon_conv(@hol_light_kernel.Thm, ((@hol_light_kernel.Term, @hol_light_kernel.Term)) -> Bool raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn tends() -> @kernel.Thm
+pub fn tends() -> @hol_light_kernel.Thm
 
-pub fn tends_num_real() -> @kernel.Thm
+pub fn tends_num_real() -> @hol_light_kernel.Thm
 
-pub fn tends_real_real() -> @kernel.Thm
+pub fn tends_real_real() -> @hol_light_kernel.Thm
 
-pub fn tendsto() -> @kernel.Thm
+pub fn tendsto() -> @hol_light_kernel.Thm
 
-pub fn topology() -> @kernel.Thm
+pub fn topology() -> @hol_light_kernel.Thm
 
-pub fn topology_tybij() -> @kernel.Thm
+pub fn topology_tybij() -> @hol_light_kernel.Thm
 
-pub fn topology_union() -> @kernel.Thm
+pub fn topology_union() -> @hol_light_kernel.Thm
 
-pub fn x_beta_conv(@kernel.Term, @kernel.Term) -> @kernel.Thm raise
+pub fn x_beta_conv(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn x_fun_eq_conv(@kernel.Term) -> ((@kernel.Term) -> @kernel.Thm raise) raise
+pub fn x_fun_eq_conv(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
 
-pub fn x_skolem_conv(@kernel.Term) -> (@kernel.Term) -> @kernel.Thm raise
+pub fn x_skolem_conv(@hol_light_kernel.Term) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
 // Errors
 

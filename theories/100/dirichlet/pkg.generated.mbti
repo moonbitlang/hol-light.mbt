@@ -1,0 +1,163 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/dirichlet"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn agm_special() -> @hol_light_kernel.Thm
+
+pub fn bounded_diff_logmul() -> @hol_light_kernel.Thm
+
+pub fn bounded_dirichlet_mangoldt_lemma() -> @hol_light_kernel.Thm
+
+pub fn bounded_dirichlet_mangoldt_nonprincipal() -> @hol_light_kernel.Thm
+
+pub fn bounded_dirichlet_mangoldt_nonzero() -> @hol_light_kernel.Thm
+
+pub fn bounded_dirichlet_mangoldt_principal() -> @hol_light_kernel.Thm
+
+pub fn bounded_dirichlet_mangoldt_principal_lemma() -> @hol_light_kernel.Thm
+
+pub fn bounded_dirichlet_mangoldt_zero() -> @hol_light_kernel.Thm
+
+pub fn bounded_lfunction_dirichlet_mangoldt() -> @hol_light_kernel.Thm
+
+pub fn bounded_lfunction_dirichlet_mangoldt_lemma() -> @hol_light_kernel.Thm
+
+pub fn bounded_lfunction_partial_sums() -> @hol_light_kernel.Thm
+
+pub fn bounded_sum_over_dirichlet_characters() -> @hol_light_kernel.Thm
+
+pub fn character_extend_from_subgroup() -> @hol_light_kernel.Thm
+
+pub fn chi_0() -> @hol_light_kernel.Thm
+
+pub fn cnj_chi_0() -> @hol_light_kernel.Thm
+
+pub fn decreasing_log_over_n() -> @hol_light_kernel.Thm
+
+pub fn dirichlet() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_0() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_1() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_chi_0() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_cnj() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_cong() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_discriminator() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_divisorsum_eq_1() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_divisorsum_pos() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_divisorsum_primepow_pos() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_eq_0() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_eq_1() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_eq_principal() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_groupinv() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_groupmul() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_mul() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_mul_cnj() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_nonprincipal() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_nonprincipal_nontrivial() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_norm() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_periodic() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_periodic_gen() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_pow() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_real_cases() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_root() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_sum_mod() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_sum_over_characters() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_sum_over_characters_inexplicit() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_sum_over_characters_pos() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_sum_over_characters_weak() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_sum_over_numbers() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_zerosum() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_character_zerosum_mul() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_mangoldt() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_mangoldt_explicit() -> @hol_light_kernel.Thm
+
+pub fn dirichlet_strong() -> @hol_light_kernel.Thm
+
+pub fn divisorsum_primepow() -> @hol_light_kernel.Thm
+
+pub fn divisorvsum_primepow() -> @hol_light_kernel.Thm
+
+pub fn exists_complex_root_nontrivial() -> @hol_light_kernel.Thm
+
+pub fn finite_dirichlet_characters() -> @hol_light_kernel.Thm
+
+pub fn lemma() -> @hol_light_kernel.Thm
+
+pub fn lfunction() -> @hol_light_kernel.Thm
+
+pub fn lfunction_cnj() -> @hol_light_kernel.Thm
+
+pub fn lfunction_def() -> @hol_light_kernel.Thm
+
+pub fn lfunction_nonzero_nonprincipal() -> @hol_light_kernel.Thm
+
+pub fn lfunction_nonzero_real() -> @hol_light_kernel.Thm
+
+pub fn lfunction_partial_sum() -> @hol_light_kernel.Thm
+
+pub fn lfunction_partial_sum_strong() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mangoldt_log_sum() -> @hol_light_kernel.Thm
+
+pub fn product_pow_nsum() -> @hol_light_kernel.Thm
+
+pub fn product_special() -> @hol_light_kernel.Thm
+
+pub fn real_exp_1_le_4() -> @hol_light_kernel.Thm
+
+pub fn sum_log_over_x_bound() -> @hol_light_kernel.Thm
+
+pub fn sum_of_numbers() -> @hol_light_kernel.Thm
+
+pub fn summable_character_log_over_n() -> @hol_light_kernel.Thm
+
+pub fn vsum_vsum_divisors() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

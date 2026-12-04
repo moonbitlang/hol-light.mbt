@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/secp192k1"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abelian_p192k1_group() -> @hol_light_kernel.Thm
+
+pub fn cyclic_p192k1_group() -> @hol_light_kernel.Thm
+
+pub fn finite_group_carrier_p192k1() -> @hol_light_kernel.Thm
+
+pub fn g_192k1() -> @hol_light_kernel.Thm
+
+pub fn generated_p192k1_group() -> @hol_light_kernel.Thm
+
+pub fn generator_in_group_carrier_192k1() -> @hol_light_kernel.Thm
+
+pub fn group_element_order_g192k1() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn n_192k1() -> @hol_light_kernel.Thm
+
+pub fn no_roots_192k1() -> @hol_light_kernel.Thm
+
+pub fn p192k1_group() -> @hol_light_kernel.Thm
+
+pub fn p192k1_group_element_order() -> @hol_light_kernel.Thm
+
+pub fn p192k1_group_order() -> @hol_light_kernel.Thm
+
+pub fn p192k1_group_v1() -> @hol_light_kernel.Thm
+
+pub fn p_192k1() -> @hol_light_kernel.Thm
+
+pub fn p_192k1_alt() -> @hol_light_kernel.Thm
+
+pub fn p_192k1_v1() -> @hol_light_kernel.Thm
+
+pub fn prime_n192k1() -> @hol_light_kernel.Thm
+
+pub fn prime_p192k1() -> @hol_light_kernel.Thm
+
+pub fn size_p192k1_group() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

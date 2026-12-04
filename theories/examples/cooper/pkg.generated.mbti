@@ -1,0 +1,219 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/cooper"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn adjustcoeff_conv(@list.List[@hol_light_kernel.Term]) -> ((@num.Num) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn alldivide() -> @hol_light_kernel.Thm
+
+pub fn alldivide_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn alldivide_mirror() -> @hol_light_kernel.Thm
+
+pub fn aset() -> @hol_light_kernel.Thm
+
+pub fn basic_cooper_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn bdisj_repeats_lemma() -> @hol_light_kernel.Thm
+
+pub fn bset() -> @hol_light_kernel.Thm
+
+pub fn bset_mirror() -> @hol_light_kernel.Thm
+
+pub fn canon_interp_add(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn cform_induct() -> @hol_light_kernel.Thm
+
+pub fn cform_recursion() -> @hol_light_kernel.Thm
+
+pub fn coefficient(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @num.Num raise
+
+pub fn cooper_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn cooper_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn dest_add(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_add_v1(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_int_const(@hol_light_kernel.Term) -> @num.Num raise
+
+pub fn dest_mul(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_mul_v1(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_num_const(@hol_light_kernel.Term) -> @num.Num raise
+
+pub fn dest_pow(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_sub(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn divides() -> @hol_light_kernel.Thm
+
+pub fn divides_add() -> @hol_light_kernel.Thm
+
+pub fn divides_add_revl() -> @hol_light_kernel.Thm
+
+pub fn divides_add_revr() -> @hol_light_kernel.Thm
+
+pub fn divides_lmul() -> @hol_light_kernel.Thm
+
+pub fn divides_lneg() -> @hol_light_kernel.Thm
+
+pub fn divides_rneg() -> @hol_light_kernel.Thm
+
+pub fn divides_sub() -> @hol_light_kernel.Thm
+
+pub fn dplcm(@hol_light_kernel.Term) -> @num.Num raise
+
+pub fn[TA : Compare] earlier(@list.List[TA], TA, TA) -> Bool raise
+
+pub fn eval_constant_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn exists_in_bset_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn exists_mod_eq() -> @hol_light_kernel.Thm
+
+pub fn exists_mod_imp() -> @hol_light_kernel.Thm
+
+pub fn exists_multiple_thm() -> @hol_light_kernel.Thm
+
+pub fn exists_multiple_thm_1() -> @hol_light_kernel.Thm
+
+pub fn exists_neg() -> @hol_light_kernel.Thm
+
+pub fn expand_int_cases_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn forall_neg() -> @hol_light_kernel.Thm
+
+pub fn formlcm(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @num.Num raise
+
+pub fn int_add_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_cooper(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_divides_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_divides_num() -> @hol_light_kernel.Thm
+
+pub fn int_divides_pos_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_down2() -> @hol_light_kernel.Thm
+
+pub fn int_down_mul_lt() -> @hol_light_kernel.Thm
+
+pub fn int_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_exists_cases() -> @hol_light_kernel.Thm
+
+pub fn int_ge_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_gt_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_le_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_lt_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_mod_lemma() -> @hol_light_kernel.Thm
+
+pub fn int_mul_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_neg_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_pow_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn int_sub_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn interp() -> @hol_light_kernel.Thm
+
+pub fn interp_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn interp_mirror() -> @hol_light_kernel.Thm
+
+pub fn interp_mirror_lemma() -> @hol_light_kernel.Thm
+
+pub fn is_add(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_int_const(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_mul(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_num_const(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_pow(@hol_light_kernel.Term) -> Bool raise
+
+pub fn is_sub(@hol_light_kernel.Term) -> Bool raise
+
+pub fn lcm_num(@num.Num, @num.Num) -> @num.Num raise
+
+pub fn linear_cmul(@list.List[@hol_light_kernel.Term]) -> ((@num.Num) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn linearize_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn load() -> Unit
+
+pub fn mainthm_a() -> @hol_light_kernel.Thm
+
+pub fn mainthm_b() -> @hol_light_kernel.Thm
+
+pub fn minusinf() -> @hol_light_kernel.Thm
+
+pub fn minusinf_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn minusinf_lemma() -> @hol_light_kernel.Thm
+
+pub fn minusinf_mirror() -> @hol_light_kernel.Thm
+
+pub fn minusinf_repeats() -> @hol_light_kernel.Thm
+
+pub fn mirror() -> @hol_light_kernel.Thm
+
+pub fn mk_int_const(@num.Num) -> @hol_light_kernel.Term raise
+
+pub fn mk_num_const(@num.Num) -> @hol_light_kernel.Term raise
+
+pub fn multiply_1_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn nnf_posineq_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn nominimal_equiv() -> @hol_light_kernel.Thm
+
+pub fn normalize_coeff_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn plusinf() -> @hol_light_kernel.Thm
+
+pub fn plusinf_mirror() -> @hol_light_kernel.Thm
+
+pub fn polynomial_add_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn polynomial_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn polynomial_mul_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn polynomial_neg_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn polynomial_normalizers(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn polynomial_pow_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn polynomial_sub_conv(@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn prove_divides_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn prove_divides_conv_pos(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn shadow_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

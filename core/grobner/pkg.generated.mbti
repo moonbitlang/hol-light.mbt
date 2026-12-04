@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/grobner"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn ideal_cofactors(((@hol_light_kernel.Term) -> @num.Num raise, (@num.Num) -> @hol_light_kernel.Term raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise)) -> ((@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise) raise) raise
+
+pub fn num_ring(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn num_simplify_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn ring(((@hol_light_kernel.Term) -> @num.Num raise, (@num.Num) -> @hol_light_kernel.Term raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise)) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn ring_and_ideal_conv(((@hol_light_kernel.Term) -> @num.Num raise, (@num.Num) -> @hol_light_kernel.Term raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise)) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term] raise) raise) raise
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum History {
+  Start(Int64)
+  Mmul((@num.Num, @list.List[Int64]), History)
+  Add(History, History)
+}
+
+// Type aliases
+
+// Traits

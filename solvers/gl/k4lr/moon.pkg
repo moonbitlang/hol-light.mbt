@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/ind_defs",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light_solvers/gl/gl",
+  "moonbitlang/hol_light_solvers/gl/completeness",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "k4lr.mbt" ])

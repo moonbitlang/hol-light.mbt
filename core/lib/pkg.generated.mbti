@@ -1,0 +1,400 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/lib"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light/num",
+}
+
+// Values
+pub fn[A, B, C] allpairs((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise?
+
+pub fn[K : Compare + Hash, V] apply(Func[K, V], K) -> V raise
+
+pub fn[K : Compare + Hash, V] apply_opt(Func[K, V], K) -> V?
+
+pub fn[K : Compare + Hash, V] applyd(Func[K, V], (K) -> V raise?, K) -> V raise?
+
+pub fn[A] array_fill(FixedArray[A], Int32, Int32, A) -> Unit raise
+
+pub fn[A] array_get(FixedArray[A], Int32) -> A raise
+
+pub fn[A] array_init(Int64, (Int64) -> A raise?) -> FixedArray[A] raise
+
+pub fn[A] array_make(Int64, A) -> FixedArray[A] raise
+
+pub fn[A] array_set(FixedArray[A], Int32, A) -> Unit raise
+
+pub fn[A : Eq, B] assoc(A, @list.List[(A, B)]) -> B raise
+
+pub fn[A : Eq, B] assocd(A, @list.List[(A, B)], B) -> B
+
+pub fn[A] butlast(@list.List[A]) -> @list.List[A] raise
+
+pub fn[A, B] can((A) -> B raise, A) -> Bool raise
+
+pub fn char_chr(Int32) -> Char raise
+
+pub fn char_escaped(Char) -> String
+
+pub fn[A] check((A) -> Bool raise?, A) -> A raise
+
+pub fn[K, V] choose(Func[K, V]) -> (K, V) raise
+
+pub fn[A] chop_list(Int32, @list.List[A]) -> (@list.List[A], @list.List[A]) raise
+
+pub fn close_in(InChannel) -> Unit
+
+pub fn close_out(OutChannel) -> Unit
+
+pub fn[K : Compare, V] combine((V, V) -> V raise?, (V) -> Bool raise?, Func[K, V], Func[K, V]) -> Func[K, V] raise?
+
+pub let cpu_time : @ref.Ref[() -> Double]
+
+pub fn[A, B, C] curry(((A, B)) -> C raise?, A, B) -> C raise?
+
+pub fn[K : Compare + Hash, V] defined(Func[K, V], K) -> Bool
+
+pub fn div_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
+
+pub fn[A] do_list((A) -> Unit raise?, @list.List[A]) -> Unit raise?
+
+pub fn[K : Compare, V] dom(Func[K, V]) -> @list.List[K]
+
+pub fn[A] el(Int32, @list.List[A]) -> A raise
+
+pub fn[A] end_itlist((A, A) -> A raise?, @list.List[A]) -> A raise
+
+pub fn[A] exists((A) -> Bool raise?, @list.List[A]) -> Bool raise?
+
+pub fn explode(String) -> @list.List[String]
+
+pub fn[T] failure() -> T raise
+
+pub fn[T] failwith(String) -> T raise
+
+pub fn file_of_string(String, String) -> Unit
+
+pub fn filename_basename(String) -> String
+
+pub fn filename_concat(String, String) -> String
+
+pub fn filename_quote(String) -> String
+
+pub fn[A] filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
+
+pub fn[A] find((A) -> Bool raise?, @list.List[A]) -> A raise
+
+pub fn[A] flat(@list.List[@list.List[A]]) -> @list.List[A]
+
+pub fn float_fixed0(Double) -> String
+
+pub fn float_frexp(Double) -> (Double, Int64)
+
+pub fn float_ldexp(Double, Int64) -> Double
+
+pub fn float_neg(Double) -> Double
+
+pub fn flush_out(OutChannel) -> Unit
+
+pub fn[A, B] fold_left((A, B) -> A raise?, A, @list.List[B]) -> A raise?
+
+pub fn[K, V, A] foldl((A, K, V) -> A raise?, A, Func[K, V]) -> A raise?
+
+pub fn[K, V, A] foldr((K, V, A) -> A raise?, Func[K, V], A) -> A raise?
+
+pub fn[A] forall((A) -> Bool raise?, @list.List[A]) -> Bool raise?
+
+pub fn[A, B] forall2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise?
+
+pub fn[A] funpow(Int32, (A) -> A raise?, A) -> A raise?
+
+pub fn gcd(Int64, Int64) -> Int64
+
+pub fn[K : Compare, V : Compare] graph(Func[K, V]) -> @list.List[(K, V)]
+
+pub fn[T : Hash] hash(T) -> Int32
+
+pub fn[A] hd(@list.List[A]) -> A raise
+
+pub fn implode(@list.List[String]) -> String
+
+pub fn[A, B : Compare] increasing((A) -> B raise?, A, A) -> Bool raise?
+
+pub fn[A : Eq] index(A, @list.List[A]) -> Int32 raise
+
+pub fn input_byte(InChannel) -> Int64 raise
+
+pub fn input_char(InChannel) -> Char raise
+
+pub fn input_line(InChannel) -> String raise
+
+pub fn[A : Eq] insert(A, @list.List[A]) -> @list.List[A]
+
+pub fn[A] insert_eq((A, A) -> Bool raise?, A, @list.List[A]) -> @list.List[A] raise?
+
+pub fn int64_of_string(String) -> Int64 raise
+
+pub fn int64_to_int(Int64) -> Int32
+
+pub fn int_of_string(String) -> Int32 raise
+
+pub fn[A : Eq] intersect(@list.List[A], @list.List[A]) -> @list.List[A]
+
+pub fn[K, V] is_undefined(Func[K, V]) -> Bool
+
+pub fn[A, B] itlist((A, B) -> B raise?, @list.List[A], B) -> B raise?
+
+pub fn[A, B, C] itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B], C) -> C raise
+
+pub fn[A] last(@list.List[A]) -> A raise
+
+pub fn[A] length(@list.List[A]) -> Int32
+
+pub fn[A] list_append(@list.List[A], @list.List[A]) -> @list.List[A]
+
+pub fn[A : Eq, B] list_assoc(A, @list.List[(A, B)]) -> B raise
+
+pub fn[A, B] list_combine(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
+
+pub fn[A] list_filter((A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
+
+pub fn[A] list_find((A) -> Bool raise?, @list.List[A]) -> A raise
+
+pub fn[A, B, C] list_fold_left2((A, B, C) -> A raise?, A, @list.List[B], @list.List[C]) -> A raise
+
+pub fn[A, B] list_for_all2((A, B) -> Bool raise?, @list.List[A], @list.List[B]) -> Bool raise
+
+pub fn[A] list_iteri((Int32, A) -> Unit raise?, @list.List[A]) -> Unit raise?
+
+pub fn[A, B, C] list_map2((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise
+
+pub fn[A, B] list_mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
+
+pub fn[A : Eq, B] list_mem_assoc(A, @list.List[(A, B)]) -> Bool
+
+pub fn[A] list_nth(@list.List[A], Int32) -> A raise
+
+pub fn[A] list_partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
+
+pub fn[A : Eq, B] list_remove_assoc(A, @list.List[(A, B)]) -> @list.List[(A, B)]
+
+pub fn[A, B] list_rev_map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
+
+pub fn[A] list_sort((A, A) -> Int32 raise?, @list.List[A]) -> @list.List[A] raise?
+
+pub fn[A, B] list_split(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
+
+pub fn lsr_int64(Int64, Int64) -> Int64
+
+pub fn[A, B] map((A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
+
+pub fn[A, B, C] map2((A, B) -> C raise?, @list.List[A], @list.List[B]) -> @list.List[C] raise
+
+pub fn[K, V, W] mapf((V) -> W raise?, Func[K, V]) -> Func[K, W] raise?
+
+pub fn[A, B] mapfilter((A) -> B raise, @list.List[A]) -> @list.List[B] raise
+
+pub fn[A, B] mapi((Int32, A) -> B raise?, @list.List[A]) -> @list.List[B] raise?
+
+pub fn[A : Eq] mem(A, @list.List[A]) -> Bool
+
+pub fn[A] merge((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
+
+pub fn[A] mergesort((A, A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
+
+pub fn mod_int64(Int64, Int64) -> Int64 raise @num.DivisionByZero
+
+pub fn[A, B, C] nsplit((A) -> (B, A) raise?, @list.List[C], A) -> (@list.List[B], A) raise?
+
+pub fn ocaml_string_get(String, Int32) -> Char raise
+
+pub fn open_in(String) -> InChannel raise
+
+pub fn open_out(String) -> OutChannel
+
+pub fn output_string(OutChannel, String) -> Unit
+
+pub fn[A] partition((A) -> Bool raise?, @list.List[A]) -> (@list.List[A], @list.List[A]) raise?
+
+pub fn[A] qmap((A) -> A raise?, @list.List[A]) -> @list.List[A] raise?
+
+pub fn[T] raise_error(Error) -> T raise
+
+pub fn[K, V : Compare] ran(Func[K, V]) -> @list.List[V]
+
+pub fn random_bits() -> Int64
+
+pub fn random_init(Int64) -> Unit
+
+pub fn random_int(Int64) -> Int64 raise
+
+pub fn range(Int64, Int64) -> @list.List[Int64]
+
+pub fn remark(String) -> Unit
+
+pub fn[A] remove((A) -> Bool raise?, @list.List[A]) -> (A, @list.List[A]) raise
+
+pub fn[A] repeat((A) -> A raise, A) -> A raise
+
+pub fn replay_command(String, Array[String?], Int32, Array[(Int32, String)]) -> Unit
+
+pub fn[A] replicate(A, Int32) -> @list.List[A]
+
+pub fn report(String) -> Unit
+
+pub let report_sink : @ref.Ref[(String) -> Unit]
+
+pub let report_timing : @ref.Ref[Bool]
+
+pub fn[A] rev(@list.List[A]) -> @list.List[A]
+
+pub fn[A] rev_append(@list.List[A], @list.List[A]) -> @list.List[A]
+
+pub fn[A, B : Eq] rev_assoc(B, @list.List[(A, B)]) -> A raise
+
+pub fn[A, B : Eq] rev_assocd(B, @list.List[(A, B)], A) -> A
+
+pub fn[A, B] rev_itlist((A, B) -> B raise?, @list.List[A], B) -> B raise?
+
+pub fn[A, B, C] rev_itlist2((A, B, C) -> C raise?, @list.List[A], @list.List[B], C) -> C raise
+
+pub fn[A, B] rev_splitlist((A) -> (A, B) raise, A) -> (A, @list.List[B]) raise
+
+pub fn[A : Eq] set_eq(@list.List[A], @list.List[A]) -> Bool
+
+pub fn[A : Compare] setify(@list.List[A]) -> @list.List[A]
+
+pub fn[A, B] shareout(@list.List[@list.List[A]], @list.List[B]) -> @list.List[@list.List[B]] raise
+
+pub fn[K : Compare + Hash, V] single(K, V) -> Func[K, V]
+
+pub fn[A] sort((A, A) -> Bool raise?, @list.List[A]) -> @list.List[A] raise?
+
+pub fn[A, B] splitlist((A) -> (B, A) raise, A) -> (@list.List[B], A) raise
+
+pub fn string_escaped(String) -> String
+
+pub fn string_length(String) -> Int32
+
+pub fn string_make(Int64, Char) -> String raise
+
+pub fn string_of_file(String) -> String raise
+
+pub fn string_of_float(Double) -> String
+
+pub fn string_sub(String, Int32, Int32) -> String raise
+
+pub fn strings_of_file(String) -> @list.List[String] raise
+
+pub fn[A] striplist((A) -> (A, A) raise, A) -> @list.List[A] raise
+
+pub fn[A : Eq] subset(@list.List[A], @list.List[A]) -> Bool
+
+pub fn[A : Eq] subtract(@list.List[A], @list.List[A]) -> @list.List[A]
+
+pub fn[A] subtract_eq((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
+
+pub fn sys_command(String) -> Int32
+
+pub fn sys_file_exists(String) -> Bool
+
+pub fn sys_remove(String) -> Unit raise
+
+pub fn temp_file(String, String) -> String
+
+pub let temp_path : @ref.Ref[String]
+
+pub fn[A, B] time((A) -> B raise, A) -> B raise
+
+pub fn[A] tl(@list.List[A]) -> @list.List[A] raise
+
+pub fn[K : Compare + Hash, V] tryapplyd(Func[K, V], K, V) -> V
+
+pub fn[A, B] tryfind((A) -> B raise, @list.List[A]) -> B raise
+
+pub fn[A, B, C] uncurry((A, B) -> C raise?, (A, B)) -> C raise?
+
+pub fn[K : Compare + Hash, V] undefine(K, Func[K, V]) -> Func[K, V]
+
+pub fn[K, V] undefined() -> Func[K, V]
+
+pub fn[A : Eq] union(@list.List[A], @list.List[A]) -> @list.List[A]
+
+pub fn[A] union_eq((A, A) -> Bool raise?, @list.List[A], @list.List[A]) -> @list.List[A] raise?
+
+pub fn[A : Eq] unions(@list.List[@list.List[A]]) -> @list.List[A]
+
+pub fn[A] unions_eq((A, A) -> Bool raise?, @list.List[@list.List[A]]) -> @list.List[A] raise?
+
+pub fn[A : Eq] uniq(@list.List[A]) -> @list.List[A]
+
+pub fn[A, B] unzip(@list.List[(A, B)]) -> (@list.List[A], @list.List[B])
+
+pub fn[K : Compare + Hash, V] update(K, V, Func[K, V]) -> Func[K, V]
+
+pub let verbose : @ref.Ref[Bool]
+
+pub fn warn(Bool, String) -> Unit
+
+pub fn[A, B] zip(@list.List[A], @list.List[B]) -> @list.List[(A, B)] raise
+
+// Errors
+#derive(@debug.Debug)
+pub(all) suberror AssertFailure {
+  AssertFailure(String)
+}
+
+#derive(@debug.Debug)
+pub(all) suberror Break
+
+#derive(@debug.Debug)
+pub(all) suberror EndOfFile
+
+#derive(@debug.Debug)
+pub(all) suberror MatchFailure {
+  MatchFailure(String)
+}
+
+#derive(@debug.Debug)
+pub(all) suberror NotFound
+
+#derive(@debug.Debug)
+pub(all) suberror SysError {
+  SysError(String)
+}
+
+#derive(@debug.Debug)
+pub(all) suberror Unchanged
+
+// Types and methods
+pub struct Cell[T] {
+  // private fields
+}
+pub fn[T] Cell::get(Self[T]) -> T
+pub fn[T] Cell::is_set(Self[T]) -> Bool
+pub fn[T] Cell::new(String) -> Self[T]
+pub fn[T] Cell::set(Self[T], T) -> Unit
+
+#derive(Compare, Eq, Hash)
+pub enum Func[K, V] {
+  Empty
+  Leaf(Int32, @list.List[(K, V)])
+  Branch(Int32, Int32, Func[K, V], Func[K, V])
+}
+
+pub struct InChannel {
+  text : String
+  mut pos : Int32
+}
+
+pub struct OutChannel {
+  name : String
+  buf : StringBuilder
+}
+
+// Type aliases
+
+// Traits

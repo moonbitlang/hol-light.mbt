@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/trig/exp_log"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn exp_alt_sign_lemma() -> @hol_light_kernel.Thm
+
+pub fn exp_full_reduce() -> @hol_light_kernel.Thm
+
+pub fn exp_ge1() -> @hol_light_kernel.Thm
+
+pub fn exp_neg_poly_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn exp_neg_poly_upper_bound() -> @hol_light_kernel.Thm
+
+pub fn exp_pos_poly_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn exp_reduce() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn log_alt_sign_lemma() -> @hol_light_kernel.Thm
+
+pub fn log_poly_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn log_poly_upper_bound() -> @hol_light_kernel.Thm
+
+pub fn log_reduce_neg_pow() -> @hol_light_kernel.Thm
+
+pub fn log_reduce_pos_pow() -> @hol_light_kernel.Thm
+
+pub fn n_le_fact() -> @hol_light_kernel.Thm
+
+pub fn neg_exp_infsum() -> @hol_light_kernel.Thm
+
+pub fn neg_exp_le1() -> @hol_light_kernel.Thm
+
+pub fn neg_exp_series() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

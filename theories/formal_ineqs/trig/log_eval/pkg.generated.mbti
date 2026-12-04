@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/trig/log_eval"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn float_interval_log(Int64, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn float_log_hi(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn float_log_lo(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn log_interval() -> @hol_light_kernel.Thm
+
+pub fn log_reduce() -> @hol_light_kernel.Thm
+
+pub fn log_reduce_exp_high() -> @hol_light_kernel.Thm
+
+pub fn log_reduce_exp_low() -> @hol_light_kernel.Thm
+
+pub fn log_reduce_simple_high() -> @hol_light_kernel.Thm
+
+pub fn log_reduce_simple_low() -> @hol_light_kernel.Thm
+
+pub fn th_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

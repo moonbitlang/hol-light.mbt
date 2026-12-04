@@ -1,0 +1,23 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/arith",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light/iterate",
+  "moonbitlang/hol_light_theories/multivariate/vectors",
+  "moonbitlang/hol_light_theories/multivariate/derivatives",
+  "moonbitlang/hol_light_theories/quaternions/quaternions_misc",
+  "moonbitlang/hol_light_theories/quaternions/quaternion",
+  "moonbitlang/hol_light_theories/quaternions/qanal",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "qderivative.mbt" ])

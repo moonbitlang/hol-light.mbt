@@ -1,0 +1,193 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/formal_ineqs/lib/ssrfun"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn associative() -> @hol_light_kernel.Thm
+
+pub fn bij_can_bij() -> @hol_light_kernel.Thm
+
+pub fn bij_can_bij_v1() -> @hol_light_kernel.Thm
+
+pub fn bij_can_eq() -> @hol_light_kernel.Thm
+
+pub fn bij_can_eq_v1() -> @hol_light_kernel.Thm
+
+pub fn bij_can_sym() -> @hol_light_kernel.Thm
+
+pub fn bij_can_sym_v1() -> @hol_light_kernel.Thm
+
+pub fn bij_comp() -> @hol_light_kernel.Thm
+
+pub fn bij_comp_v1() -> @hol_light_kernel.Thm
+
+pub fn bij_inj() -> @hol_light_kernel.Thm
+
+pub fn bij_inj_v1() -> @hol_light_kernel.Thm
+
+pub fn bijective() -> @hol_light_kernel.Thm
+
+pub fn can_comp() -> @hol_light_kernel.Thm
+
+pub fn can_comp_v1() -> @hol_light_kernel.Thm
+
+pub fn can_inj() -> @hol_light_kernel.Thm
+
+pub fn can_inj_v1() -> @hol_light_kernel.Thm
+
+pub fn can_pcan() -> @hol_light_kernel.Thm
+
+pub fn can_pcan_v1() -> @hol_light_kernel.Thm
+
+pub fn cancel() -> @hol_light_kernel.Thm
+
+pub fn canlr() -> @hol_light_kernel.Thm
+
+pub fn canlr_v1() -> @hol_light_kernel.Thm
+
+pub fn canrl() -> @hol_light_kernel.Thm
+
+pub fn canrl_v1() -> @hol_light_kernel.Thm
+
+pub fn commutative() -> @hol_light_kernel.Thm
+
+pub fn congr1() -> @hol_light_kernel.Thm
+
+pub fn congr2() -> @hol_light_kernel.Thm
+
+pub fn eq_bij() -> @hol_light_kernel.Thm
+
+pub fn eq_bij_v1() -> @hol_light_kernel.Thm
+
+pub fn eq_can() -> @hol_light_kernel.Thm
+
+pub fn eq_can_v1() -> @hol_light_kernel.Thm
+
+pub fn eq_ext() -> @hol_light_kernel.Thm
+
+pub fn eq_inj() -> @hol_light_kernel.Thm
+
+pub fn eq_inj_v1() -> @hol_light_kernel.Thm
+
+pub fn eq_sym() -> @hol_light_kernel.Thm
+
+pub fn eq_trans() -> @hol_light_kernel.Thm
+
+pub fn erefl() -> @hol_light_kernel.Thm
+
+pub fn esym() -> @hol_light_kernel.Thm
+
+pub fn etrans() -> @hol_light_kernel.Thm
+
+pub fn f_equal() -> @hol_light_kernel.Thm
+
+pub fn f_equal2() -> @hol_light_kernel.Thm
+
+pub fn idempotent() -> @hol_light_kernel.Thm
+
+pub fn inj_can_eq() -> @hol_light_kernel.Thm
+
+pub fn inj_can_eq_v1() -> @hol_light_kernel.Thm
+
+pub fn inj_can_sym() -> @hol_light_kernel.Thm
+
+pub fn inj_can_sym_v1() -> @hol_light_kernel.Thm
+
+pub fn inj_comp() -> @hol_light_kernel.Thm
+
+pub fn inj_comp_v1() -> @hol_light_kernel.Thm
+
+pub fn inj_id() -> @hol_light_kernel.Thm
+
+pub fn inj_id_v1() -> @hol_light_kernel.Thm
+
+pub fn injective() -> @hol_light_kernel.Thm
+
+pub fn inv_bij() -> @hol_light_kernel.Thm
+
+pub fn inv_bij_v1() -> @hol_light_kernel.Thm
+
+pub fn inv_inj() -> @hol_light_kernel.Thm
+
+pub fn inv_inj_v1() -> @hol_light_kernel.Thm
+
+pub fn involutive() -> @hol_light_kernel.Thm
+
+pub fn left_commutative() -> @hol_light_kernel.Thm
+
+pub fn left_distributive() -> @hol_light_kernel.Thm
+
+pub fn left_id() -> @hol_light_kernel.Thm
+
+pub fn left_injective() -> @hol_light_kernel.Thm
+
+pub fn left_inverse() -> @hol_light_kernel.Thm
+
+pub fn left_loop() -> @hol_light_kernel.Thm
+
+pub fn left_zero() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn oapp() -> @hol_light_kernel.Thm
+
+pub fn obind() -> @hol_light_kernel.Thm
+
+pub fn obind_alt() -> @hol_light_kernel.Thm
+
+pub fn ocancel() -> @hol_light_kernel.Thm
+
+pub fn odflt() -> @hol_light_kernel.Thm
+
+pub fn odflt_alt() -> @hol_light_kernel.Thm
+
+pub fn omap() -> @hol_light_kernel.Thm
+
+pub fn omap_alt() -> @hol_light_kernel.Thm
+
+pub fn pcan_inj() -> @hol_light_kernel.Thm
+
+pub fn pcan_inj_v1() -> @hol_light_kernel.Thm
+
+pub fn pcan_pcomp() -> @hol_light_kernel.Thm
+
+pub fn pcan_pcomp_v1() -> @hol_light_kernel.Thm
+
+pub fn pcancel() -> @hol_light_kernel.Thm
+
+pub fn pcomp() -> @hol_light_kernel.Thm
+
+pub fn rev_left_loop() -> @hol_light_kernel.Thm
+
+pub fn rev_right_loop() -> @hol_light_kernel.Thm
+
+pub fn right_commutative() -> @hol_light_kernel.Thm
+
+pub fn right_distributive() -> @hol_light_kernel.Thm
+
+pub fn right_id() -> @hol_light_kernel.Thm
+
+pub fn right_injective() -> @hol_light_kernel.Thm
+
+pub fn right_inverse() -> @hol_light_kernel.Thm
+
+pub fn right_loop() -> @hol_light_kernel.Thm
+
+pub fn right_zero() -> @hol_light_kernel.Thm
+
+pub fn self_inverse() -> @hol_light_kernel.Thm
+
+pub fn some_inj() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

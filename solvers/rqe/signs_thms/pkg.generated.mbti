@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/signs_thms"
+
+import {
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn pth_0g() -> @hol_light_kernel.Thm
+
+pub fn pth_0l() -> @hol_light_kernel.Thm
+
+pub fn pth_gg() -> @hol_light_kernel.Thm
+
+pub fn pth_gl() -> @hol_light_kernel.Thm
+
+pub fn pth_lg() -> @hol_light_kernel.Thm
+
+pub fn pth_ll() -> @hol_light_kernel.Thm
+
+pub fn pth_nzg() -> @hol_light_kernel.Thm
+
+pub fn pth_nzl() -> @hol_light_kernel.Thm
+
+pub fn pull_cases_thm() -> @hol_light_kernel.Thm
+
+pub fn pull_cases_thm_nz() -> @hol_light_kernel.Thm
+
+pub fn signs_lem0002() -> @hol_light_kernel.Thm
+
+pub fn signs_lem0003() -> @hol_light_kernel.Thm
+
+pub fn signs_lem002() -> @hol_light_kernel.Thm
+
+pub fn signs_lem003() -> @hol_light_kernel.Thm
+
+pub fn signs_lem01() -> @hol_light_kernel.Thm
+
+pub fn signs_lem02() -> @hol_light_kernel.Thm
+
+pub fn signs_lem03() -> @hol_light_kernel.Thm
+
+pub fn signs_lem04() -> @hol_light_kernel.Thm
+
+pub fn signs_lem05() -> @hol_light_kernel.Thm
+
+pub fn signs_lem06() -> @hol_light_kernel.Thm
+
+pub fn signs_lem07() -> @hol_light_kernel.Thm
+
+pub fn signs_lem08() -> @hol_light_kernel.Thm
+
+pub fn sz_nz_thm() -> @ref.Ref[@hol_light_kernel.Thm]
+
+pub fn sz_z_thm() -> @ref.Ref[@hol_light_kernel.Thm]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

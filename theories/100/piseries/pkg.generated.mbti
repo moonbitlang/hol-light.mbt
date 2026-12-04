@@ -1,0 +1,194 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/piseries"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn cot() -> @hol_light_kernel.Thm
+
+pub fn cot_alt_powser() -> @hol_light_kernel.Thm
+
+pub fn cot_half_knopp() -> @hol_light_kernel.Thm
+
+pub fn cot_half_multiple() -> @hol_light_kernel.Thm
+
+pub fn cot_half_neg() -> @hol_light_kernel.Thm
+
+pub fn cot_half_pos() -> @hol_light_kernel.Thm
+
+pub fn cot_half_tan() -> @hol_light_kernel.Thm
+
+pub fn cot_limit_lemma() -> @hol_light_kernel.Thm
+
+pub fn cot_limit_lemma1() -> @hol_light_kernel.Thm
+
+pub fn cot_partial_fractions() -> @hol_light_kernel.Thm
+
+pub fn cot_partial_fractions_from1() -> @hol_light_kernel.Thm
+
+pub fn cot_partial_fractions_subterm() -> @hol_light_kernel.Thm
+
+pub fn cot_powser_squared_form() -> @hol_light_kernel.Thm
+
+pub fn cot_powser_squaredagain() -> @hol_light_kernel.Thm
+
+pub fn cot_tan() -> @hol_light_kernel.Thm
+
+pub fn cot_type_series_converges() -> @hol_light_kernel.Thm
+
+pub fn cot_x_bound_lemma() -> @hol_light_kernel.Thm
+
+pub fn cot_x_bound_lemma_pos() -> @hol_light_kernel.Thm
+
+pub fn cot_x_limit() -> @hol_light_kernel.Thm
+
+pub fn cot_x_powser() -> @hol_light_kernel.Thm
+
+pub fn diff_chain_tan() -> @hol_light_kernel.Thm
+
+pub fn diff_chain_tan_tanpolys() -> @hol_light_kernel.Thm
+
+pub fn euler_harmonic_sum() -> @hol_light_kernel.Thm
+
+pub fn even_poly_diff() -> @hol_light_kernel.Thm
+
+pub fn harmonic_sums() -> @hol_light_kernel.Thm
+
+pub fn harmonicsums_tannumber() -> @hol_light_kernel.Thm
+
+pub fn iter_diffs_lemma() -> @hol_light_kernel.Thm
+
+pub fn knopp_term_bound() -> @hol_light_kernel.Thm
+
+pub fn knopp_term_bound_lemma() -> @hol_light_kernel.Thm
+
+pub fn knopp_term_equivalent() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mclaurin_sin() -> @hol_light_kernel.Thm
+
+pub fn mk_harmonic(Int64) -> @hol_light_kernel.Thm raise
+
+pub fn not_integer_div_pow2() -> @hol_light_kernel.Thm
+
+pub fn not_integer_lemma() -> @hol_light_kernel.Thm
+
+pub fn odd_poly_diff() -> @hol_light_kernel.Thm
+
+pub fn pi_approx_25_bits() -> @hol_light_kernel.Thm
+
+pub fn polymerize_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn real_integer_closures() -> @hol_light_kernel.Thm
+
+pub fn real_le_1_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_1_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_pow2_clauses() -> @hol_light_kernel.Thm
+
+pub fn seq_ge_const() -> @hol_light_kernel.Thm
+
+pub fn seq_le_const() -> @hol_light_kernel.Thm
+
+pub fn ser_insertzeros() -> @hol_light_kernel.Thm
+
+pub fn ser_swapdouble_pos() -> @hol_light_kernel.Thm
+
+pub fn sin_abs_lemma() -> @hol_light_kernel.Thm
+
+pub fn sin_eq_lemma() -> @hol_light_kernel.Thm
+
+pub fn sin_linear_above() -> @hol_light_kernel.Thm
+
+pub fn sin_linear_below() -> @hol_light_kernel.Thm
+
+pub fn sin_sumdiff_lemma() -> @hol_light_kernel.Thm
+
+pub fn sin_x_limit() -> @hol_light_kernel.Thm
+
+pub fn sin_x_range() -> @hol_light_kernel.Thm
+
+pub fn sin_x_x_range() -> @hol_light_kernel.Thm
+
+pub fn sin_zero_lemma() -> @hol_light_kernel.Thm
+
+pub fn sum_permute_0() -> @hol_light_kernel.Thm
+
+pub fn sum_reverse() -> @hol_light_kernel.Thm
+
+pub fn sum_reverse_0() -> @hol_light_kernel.Thm
+
+pub fn sum_swap() -> @hol_light_kernel.Thm
+
+pub fn sum_swap_0() -> @hol_light_kernel.Thm
+
+pub fn summable_inverse_powers() -> @hol_light_kernel.Thm
+
+pub fn summable_inverse_squares() -> @hol_light_kernel.Thm
+
+pub fn summable_inverse_squares_lemma() -> @hol_light_kernel.Thm
+
+pub fn tan_cot_double() -> @hol_light_kernel.Thm
+
+pub fn tan_deriv_powser() -> @hol_light_kernel.Thm
+
+pub fn tan_powser() -> @hol_light_kernel.Thm
+
+pub fn tan_powser_weak() -> @hol_light_kernel.Thm
+
+pub fn tannumber() -> @hol_light_kernel.Thm
+
+pub fn tannumber_bound() -> @hol_light_kernel.Thm
+
+pub fn tannumber_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn tannumber_even() -> @hol_light_kernel.Thm
+
+pub fn tannumber_harmonicsums() -> @hol_light_kernel.Thm
+
+pub fn tannumbers_rule(Int64) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn tanpoly() -> @hol_light_kernel.Thm
+
+pub fn tanpoly_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn tanpoly_odd_even() -> @hol_light_kernel.Thm
+
+pub fn tanpolys_rule(Int64) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn taylor_cot_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_cot_bound_general() -> @hol_light_kernel.Thm
+
+pub fn taylor_cotx_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_cotxx_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_cotxx_sqrt_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_tan_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_tan_bound_general() -> @hol_light_kernel.Thm
+
+pub fn taylor_tan_converges() -> @hol_light_kernel.Thm
+
+pub fn taylor_tanx_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_tanx_sqrt_bound() -> @hol_light_kernel.Thm
+
+pub fn taylor_x_cot_converges() -> @hol_light_kernel.Thm
+
+pub fn termdiff_alt() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

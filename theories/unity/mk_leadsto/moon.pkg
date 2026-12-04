@@ -1,0 +1,23 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/nums",
+  "moonbitlang/hol_light_theories/examples/hol88",
+  "moonbitlang/hol_light_theories/unity/aux_definitions",
+  "moonbitlang/hol_light_theories/unity/mk_state_logic",
+  "moonbitlang/hol_light_theories/unity/mk_unless",
+  "moonbitlang/hol_light_theories/unity/mk_ensures",
+  "moonbitlang/hol_light_theories/unity/mk_gen_induct",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "mk_leadsto.mbt" ])

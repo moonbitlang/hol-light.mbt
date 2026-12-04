@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/hol_light_theories/ieee/ieee_thms",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/ieee/common",
+  "moonbitlang/hol_light_theories/ieee/fixed",
+  "moonbitlang/hol_light_theories/ieee/fixed_thms",
+  "moonbitlang/hol_light_theories/ieee/float",
+  "moonbitlang/hol_light_theories/ieee/float_thms",
+  "moonbitlang/hol_light_theories/ieee/ieee",
+  "moonbitlang/hol_light/testkit",
+} for "test"

@@ -1,0 +1,28 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/lists",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/calc_int",
+  "moonbitlang/hol_light/real",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_functions",
+  "moonbitlang/hol_light_theories/formal_ineqs/misc/misc_vars",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_nat",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/float_theory",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/arith_float",
+  "moonbitlang/hol_light_theories/formal_ineqs/arith/more_float",
+  "moonbitlang/hol_light_theories/formal_ineqs/list/list_conversions",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "list_float.mbt" ])

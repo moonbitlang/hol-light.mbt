@@ -1,0 +1,63 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/complex/fundamental"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bolzano_weierstrass_complex_disc() -> @hol_light_kernel.Thm
+
+pub fn constant() -> @hol_light_kernel.Thm
+
+pub fn fundamental_theorem_of_algebra() -> @hol_light_kernel.Thm
+
+pub fn fundamental_theorem_of_algebra_alt() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn metric_bound_lemma() -> @hol_light_kernel.Thm
+
+pub fn nonconstant_length() -> @hol_light_kernel.Thm
+
+pub fn poly_0() -> @hol_light_kernel.Thm
+
+pub fn poly_bound_exists() -> @hol_light_kernel.Thm
+
+pub fn poly_cmul_map() -> @hol_light_kernel.Thm
+
+pub fn poly_cont() -> @hol_light_kernel.Thm
+
+pub fn poly_decompose() -> @hol_light_kernel.Thm
+
+pub fn poly_decompose_lemma() -> @hol_light_kernel.Thm
+
+pub fn poly_infinity() -> @hol_light_kernel.Thm
+
+pub fn poly_minimum_modulus() -> @hol_light_kernel.Thm
+
+pub fn poly_minimum_modulus_disc() -> @hol_light_kernel.Thm
+
+pub fn poly_offset() -> @hol_light_kernel.Thm
+
+pub fn poly_offset_lemma() -> @hol_light_kernel.Thm
+
+pub fn poly_replicate_append() -> @hol_light_kernel.Thm
+
+pub fn reduce_poly_simple() -> @hol_light_kernel.Thm
+
+pub fn sqrt_sos_eq_1() -> @hol_light_kernel.Thm
+
+pub fn sqrt_sos_lt_1() -> @hol_light_kernel.Thm
+
+pub fn unimodular_reduce_norm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/formulary_jacobian"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn j0_dbl_2009_l() -> @hol_light_kernel.Thm
+
+pub fn j0_dbl_2009_l_p() -> @hol_light_kernel.Thm
+
+pub fn j0_dbl_2009_l_v1() -> @hol_light_kernel.Thm
+
+pub fn j3_dbl_2001_b() -> @hol_light_kernel.Thm
+
+pub fn j3_dbl_2001_b_p() -> @hol_light_kernel.Thm
+
+pub fn j3_dbl_2001_b_v1() -> @hol_light_kernel.Thm
+
+pub fn ja_add_2007_bl() -> @hol_light_kernel.Thm
+
+pub fn ja_add_2007_bl_v1() -> @hol_light_kernel.Thm
+
+pub fn ja_dbl_2007_bl() -> @hol_light_kernel.Thm
+
+pub fn ja_dbl_2007_bl_p() -> @hol_light_kernel.Thm
+
+pub fn ja_dbl_2007_bl_v1() -> @hol_light_kernel.Thm
+
+pub fn ja_madd_2007_bl() -> @hol_light_kernel.Thm
+
+pub fn ja_madd_2007_bl_v1() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

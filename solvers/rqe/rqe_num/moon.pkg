@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/pair",
+  "moonbitlang/hol_light/nums",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light_solvers/rqe/rqe_lib",
+  "moonbitlang/hol_light_solvers/rqe/basic",
+}
+
+formatter(ignore: [ "rqe_num.mbt" ])

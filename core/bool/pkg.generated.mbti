@@ -1,0 +1,146 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/bool"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn add_assum(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn and_def() -> @hol_light_kernel.Thm
+
+pub fn choose_rule(@hol_light_kernel.Term, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn conj(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn conj_pair(@hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn conjunct1(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn conjunct2(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn conjuncts_rule(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn contr(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn dest_iff(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn disch(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disch_all(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disj1(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn disj2(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn disj_cases(@hol_light_kernel.Thm, @hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eq_imp_rule(@hol_light_kernel.Thm) -> (@hol_light_kernel.Thm, @hol_light_kernel.Thm) raise
+
+pub fn eqf_elim(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eqf_intro(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eqt_elim(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn eqt_intro(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn existence(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn exists_def() -> @hol_light_kernel.Thm
+
+pub fn exists_rule(@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn exists_unique_def() -> @hol_light_kernel.Thm
+
+pub fn f_def() -> @hol_light_kernel.Thm
+
+pub fn forall_def() -> @hol_light_kernel.Thm
+
+pub fn gen(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn gen_all(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn genl(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn imp_antisym_rule(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn imp_def() -> @hol_light_kernel.Thm
+
+pub fn imp_trans(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn is_iff(@hol_light_kernel.Term) -> Bool
+
+pub fn ispec(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn ispecl(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn list_mk_conj(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
+
+pub fn list_mk_disj(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
+
+pub fn list_mk_exists(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn list_mk_forall(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_conj(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_disj(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_exists(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_forall(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_iff(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_imp(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_neg(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mk_uexists(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn mp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn not_def() -> @hol_light_kernel.Thm
+
+pub fn not_elim(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn not_intro(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn or_def() -> @hol_light_kernel.Thm
+
+pub fn pinst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn prove_hyp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn simple_choose(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn simple_disj_cases(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn simple_exists(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn spec(@hol_light_kernel.Term, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn spec_all(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn spec_var(@hol_light_kernel.Thm) -> (@hol_light_kernel.Term, @hol_light_kernel.Thm) raise
+
+pub fn specl(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn t_def() -> @hol_light_kernel.Thm
+
+pub fn truth() -> @hol_light_kernel.Thm
+
+pub fn undisch(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn undisch_all(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

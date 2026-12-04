@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/dlo"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn[TA] afn_dlo_conv(TA) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn all_gt_lemma() -> @hol_light_kernel.Thm
+
+pub fn all_lt_lemma() -> @hol_light_kernel.Thm
+
+pub fn beq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn cases_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn cnnf_conv((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn dest_binop_op(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dest_cases(@hol_light_kernel.Term) -> (@hol_light_kernel.Term, @hol_light_kernel.Term, @hol_light_kernel.Term) raise
+
+pub fn dlo_eq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn dlobasic_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn double_neg_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn eq_refl_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn eq_triv_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn expand_all(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn f_tm() -> @hol_light_kernel.Term
+
+pub fn forall_thm() -> @hol_light_kernel.Thm
+
+pub fn imp_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn is_cases(@hol_light_kernel.Term) -> Bool raise
+
+pub fn lfn_dlo_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn lift_qelim_conv((@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, (@list.List[@hol_light_kernel.Term]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise) -> (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn list_conj(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
+
+pub fn load() -> Unit
+
+pub fn lt_refl_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn max_lt() -> @hol_light_kernel.Thm
+
+pub fn maxl() -> @hol_light_kernel.Thm
+
+pub fn min_gt() -> @hol_light_kernel.Thm
+
+pub fn minl() -> @hol_light_kernel.Thm
+
+pub fn mk_lt(@hol_light_kernel.Term) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Term raise) raise
+
+pub fn mk_rlist(@list.List[@hol_light_kernel.Term]) -> @hol_light_kernel.Term raise
+
+pub fn neg_and_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn neg_beq_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn neg_imp_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn neg_or_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn not_tm() -> @hol_light_kernel.Term
+
+pub fn or_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn or_tm() -> @hol_light_kernel.Term
+
+pub fn proforma_both() -> @hol_light_kernel.Thm
+
+pub fn proforma_left() -> @hol_light_kernel.Thm
+
+pub fn proforma_right() -> @hol_light_kernel.Thm
+
+pub fn push_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn qe_simplify_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn qelim_dlo_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn real_dense() -> @hol_light_kernel.Thm
+
+pub fn real_gt_exists() -> @hol_light_kernel.Thm
+
+pub fn real_lt_exists() -> @hol_light_kernel.Thm
+
+pub fn t_tm() -> @hol_light_kernel.Term
+
+pub fn tests() -> @list.List[@hol_light_kernel.Term]
+
+pub fn triv_exists_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

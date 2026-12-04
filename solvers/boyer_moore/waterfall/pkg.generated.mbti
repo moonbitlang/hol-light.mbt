@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/waterfall"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn[TA] apply_fproof(String, (@list.List[@hol_light_kernel.Thm]) -> TA raise, @list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm]) -> TA raise
+
+pub fn[TA] apply_proof((@list.List[@hol_light_kernel.Thm]) -> TA raise, @list.List[@hol_light_kernel.Term], @list.List[@hol_light_kernel.Thm]) -> TA raise
+
+pub fn clausal_form_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn conjuncts_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn[TA] dec_print_depth(TA) -> TA
+
+pub fn filtered_waterfall(@list.List[((@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise], @list.List[(@hol_light_kernel.Term, Int64)], (@hol_light_kernel.Term, Bool)) -> ClauseTree raise
+
+pub fn filtered_waterfall_v1(@list.List[((@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise], ((@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise, @list.List[(@hol_light_kernel.Term, Int64)], (@hol_light_kernel.Term, Bool)) -> @hol_light_kernel.Thm raise
+
+pub fn fprove_clause_tree(ClauseTree, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn fproves(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> Bool raise
+
+pub fn fringe_of_clause_tree(ClauseTree) -> @list.List[(@hol_light_kernel.Term, Bool)] raise
+
+pub fn[TA] inc_print_depth(TA) -> TA
+
+pub fn insert_into_inst_tree((@hol_light_kernel.Term, Int64), InstTree) -> InstTree raise
+
+pub fn insert_into_inst_trees((@hol_light_kernel.Term, Int64, (@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise), @list.List[(InstTree, (@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise)]) -> @list.List[(InstTree, (@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise)] raise
+
+pub fn inst_of(@hol_light_kernel.Term, @hol_light_kernel.Term) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn meson_heuristic(@list.List[@hol_light_kernel.Thm], (@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn mk_inst_trees(@list.List[(@hol_light_kernel.Term, Int64)]) -> @list.List[InstTree] raise
+
+pub fn[TA] nth_tail(Int64, @list.List[TA]) -> @list.List[TA] raise
+
+pub fn proof_print_clausetree(ClauseTree) -> Unit raise
+
+pub fn proof_print_depth() -> @ref.Ref[Int64]
+
+pub fn[TA] proof_print_newline(TA) -> TA
+
+pub fn[TA] proof_print_string(String, TA) -> TA
+
+pub fn[TA] proof_print_string_l(String, TA) -> TA
+
+pub fn proof_print_term(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn proof_print_thm(@hol_light_kernel.Thm) -> Unit raise
+
+pub fn proof_print_tmi(@hol_light_kernel.Term, Bool) -> (@hol_light_kernel.Term, Bool) raise
+
+pub fn proof_printer(Bool) -> Bool
+
+pub fn proof_printing() -> @ref.Ref[Bool]
+
+pub fn prove_clause_tree(ClauseTree, @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise
+
+pub fn prove_inst_tree(InstTree, @hol_light_kernel.Thm) -> @list.List[(@hol_light_kernel.Thm, Int64)] raise
+
+pub fn prove_inst_trees(@list.List[InstTree], @list.List[@hol_light_kernel.Thm]) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn prove_pool((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, @list.List[@hol_light_kernel.Term]) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn proves(@hol_light_kernel.Thm, @hol_light_kernel.Term) -> Bool
+
+pub fn refl_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn roots_of_inst_trees(@list.List[InstTree]) -> @list.List[@hol_light_kernel.Term] raise
+
+pub fn setify_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn taut_heuristic(@hol_light_kernel.Term, Bool) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn waterfall(@list.List[((@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise], (@hol_light_kernel.Term, Bool)) -> ClauseTree raise
+
+pub fn waterfall_v1(@list.List[((@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise], ((@hol_light_kernel.Term, Bool)) -> (@list.List[(@hol_light_kernel.Term, Bool)], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise, (@hol_light_kernel.Term, Bool)) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+pub(all) enum ClauseTree {
+  Clause((@hol_light_kernel.Term, Bool))
+  Clause_proved(@hol_light_kernel.Thm)
+  Clause_split(@list.List[ClauseTree], (@list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise)
+}
+
+pub(all) enum InstTree {
+  No_insts((@hol_light_kernel.Term, Int64))
+  Insts((@hol_light_kernel.Term, Int64, @list.List[(InstTree, (@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise)]))
+}
+
+// Type aliases
+
+// Traits

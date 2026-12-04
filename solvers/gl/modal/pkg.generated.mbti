@@ -1,0 +1,92 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/gl/modal"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bisimilar() -> @hol_light_kernel.Thm
+
+pub fn bisimilar_holds() -> @hol_light_kernel.Thm
+
+pub fn bisimilar_holds_in() -> @hol_light_kernel.Thm
+
+pub fn bisimilar_in() -> @hol_light_kernel.Thm
+
+pub fn bisimilar_valid() -> @hol_light_kernel.Thm
+
+pub fn bisimimulation() -> @hol_light_kernel.Thm
+
+pub fn bisimimulation_holds() -> @hol_light_kernel.Thm
+
+pub fn countable_form() -> @hol_light_kernel.Thm
+
+pub fn diam_def() -> @hol_light_kernel.Thm
+
+pub fn dotbox_def() -> @hol_light_kernel.Thm
+
+pub fn finite_subformula() -> @hol_light_kernel.Thm
+
+pub fn finite_subset_subformulas_lemma() -> @hol_light_kernel.Thm
+
+pub fn form_cases() -> @hol_light_kernel.Thm
+
+pub fn form_distinct() -> @hol_light_kernel.Thm
+
+pub fn form_induct() -> @hol_light_kernel.Thm
+
+pub fn form_inj() -> @hol_light_kernel.Thm
+
+pub fn form_recursion() -> @hol_light_kernel.Thm
+
+pub fn holds() -> @hol_light_kernel.Thm
+
+pub fn holds_forall_lemma() -> @hol_light_kernel.Thm
+
+pub fn holds_in() -> @hol_light_kernel.Thm
+
+pub fn in_minor_cases() -> @hol_light_kernel.Thm
+
+pub fn in_minor_induct() -> @hol_light_kernel.Thm
+
+pub fn in_minor_rules() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn minor_clauses() -> @hol_light_kernel.Thm
+
+pub fn modal_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn modal_schema_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn modal_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn modal_trans() -> @hol_light_kernel.Thm
+
+pub fn subformula() -> @hol_light_kernel.Thm
+
+pub fn subformula_cases_l() -> @hol_light_kernel.Thm
+
+pub fn subformula_inversion() -> @hol_light_kernel.Thm
+
+pub fn subformula_list() -> @hol_light_kernel.Thm
+
+pub fn subformula_refl() -> @hol_light_kernel.Thm
+
+pub fn subformula_trans() -> @hol_light_kernel.Thm
+
+pub fn transnt() -> @hol_light_kernel.Thm
+
+pub fn valid() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/edwards448"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abelian_edwards448_group() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edwards448_group() -> @hol_light_kernel.Thm
+
+pub fn d_448() -> @hol_light_kernel.Thm
+
+pub fn e_448() -> @hol_light_kernel.Thm
+
+pub fn e_448_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards448_group() -> @hol_light_kernel.Thm
+
+pub fn edwards448_group_v1() -> @hol_light_kernel.Thm
+
+pub fn edwards448_order_1() -> @hol_light_kernel.Thm
+
+pub fn edwards448_order_2() -> @hol_light_kernel.Thm
+
+pub fn edwards448_order_4() -> @hol_light_kernel.Thm
+
+pub fn edwards448_order_8() -> @hol_light_kernel.Thm
+
+pub fn edwards_nonsingular_448() -> @hol_light_kernel.Thm
+
+pub fn ee_448() -> @hol_light_kernel.Thm
+
+pub fn f_448() -> @hol_light_kernel.Thm
+
+pub fn finite_group_carrier_edwards448() -> @hol_light_kernel.Thm
+
+pub fn fullgenerator_in_group_carrier_edwards448() -> @hol_light_kernel.Thm
+
+pub fn generated_edwards448_group() -> @hol_light_kernel.Thm
+
+pub fn generator_in_group_carrier_edwards448() -> @hol_light_kernel.Thm
+
+pub fn generator_in_group_carrier_f448() -> @hol_light_kernel.Thm
+
+pub fn generator_in_group_carrier_h448() -> @hol_light_kernel.Thm
+
+pub fn group_element_order_edwards448_e448() -> @hol_light_kernel.Thm
+
+pub fn group_element_order_edwards448_ee448() -> @hol_light_kernel.Thm
+
+pub fn group_element_order_edwards448_f448() -> @hol_light_kernel.Thm
+
+pub fn group_element_order_edwards448_h448() -> @hol_light_kernel.Thm
+
+pub fn h_448() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn n_448() -> @hol_light_kernel.Thm
+
+pub fn n_448_v1() -> @hol_light_kernel.Thm
+
+pub fn p_448() -> @hol_light_kernel.Thm
+
+pub fn p_448_v1() -> @hol_light_kernel.Thm
+
+pub fn prime_n448() -> @hol_light_kernel.Thm
+
+pub fn prime_p448() -> @hol_light_kernel.Thm
+
+pub fn size_edwards448_group() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

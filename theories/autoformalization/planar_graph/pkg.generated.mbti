@@ -1,0 +1,3912 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/autoformalization/planar_graph"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn arc_at_most_two_incident_components() -> @hol_light_kernel.Thm
+
+pub fn arc_between_complement_component_frontier_points() -> @hol_light_kernel.Thm
+
+pub fn arc_between_plane_graph_carrier_frontier_points() -> @hol_light_kernel.Thm
+
+pub fn arc_component_frontier_propagation() -> @hol_light_kernel.Thm
+
+pub fn arc_ends_in_closure_middle() -> @hol_light_kernel.Thm
+
+pub fn arc_ends_in_frontier_middle() -> @hol_light_kernel.Thm
+
+pub fn arc_join_linepath_from_sphere() -> @hol_light_kernel.Thm
+
+pub fn arc_join_linepath_to_sphere() -> @hol_light_kernel.Thm
+
+pub fn arc_middle_outside_disjoint_cballs() -> @hol_light_kernel.Thm
+
+pub fn arc_pair_boundary_subset_closure_inside() -> @hol_light_kernel.Thm
+
+pub fn arc_pair_outside_component_of_intermediate_carrier() -> @hol_light_kernel.Thm
+
+pub fn arc_pair_outside_face_vertices_cycle() -> @hol_light_kernel.Thm
+
+pub fn arc_radialize_between_disjoint_cballs() -> @hol_light_kernel.Thm
+
+pub fn arc_subpath_to_frontier() -> @hol_light_kernel.Thm
+
+pub fn base_subset_relative_rooted_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn bezier_arc_point() -> @hol_light_kernel.Thm
+
+pub fn bezier_arc_point_in_refined_cycle() -> @hol_light_kernel.Thm
+
+pub fn bezier_arc_tangent() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_parameter() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_parameter_bounds() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_parameter_mono() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_point() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_point_0() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_point_interior() -> @hol_light_kernel.Thm
+
+pub fn bezier_chain_point_last() -> @hol_light_kernel.Thm
+
+pub fn bezier_parameter() -> @hol_light_kernel.Thm
+
+pub fn bezier_parameter_bounds() -> @hol_light_kernel.Thm
+
+pub fn bezier_parameter_inj() -> @hol_light_kernel.Thm
+
+pub fn bezier_parameter_mono() -> @hol_light_kernel.Thm
+
+pub fn bezier_refined_cycle() -> @hol_light_kernel.Thm
+
+pub fn bezier_refined_cycle_arc_point() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_chordless_last_offset() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_cong() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_cyclic_darts_eq() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_cyclic_fan() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_cyclic_fan_invariant() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_fan_delete_last() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_full_fan() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_imp_cyclic_face_successors() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_insert_edge_away_from_boundary() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_last_oriented_neighbor_enumeration() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_last_rotation_step() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_maximal_extension() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_no_alternating_chords() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_nonboundary_face_disjoint() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_of_cyclic_face_successors() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_of_cyclic_fan_invariant() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_offset() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_offset_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_reverse_dart_nonfixed() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_two_fans() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_two_fans_singleton() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_rotation_two_fans_strict() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_triangle_rotation() -> @hol_light_kernel.Thm
+
+pub fn boundary_euler_triangle_rotation_exists() -> @hol_light_kernel.Thm
+
+pub fn boundary_neighbor_of_last_without_chord() -> @hol_light_kernel.Thm
+
+pub fn boundary_neighbors_of_last_without_chord() -> @hol_light_kernel.Thm
+
+pub fn branch_split_subdivide_selected_set() -> @hol_light_kernel.Thm
+
+pub fn branch_split_subdivide_set() -> @hol_light_kernel.Thm
+
+pub fn card_complete_bipartite_edges() -> @hol_light_kernel.Thm
+
+pub fn card_complete_graph_darts_le_2() -> @hol_light_kernel.Thm
+
+pub fn card_complete_graph_edges() -> @hol_light_kernel.Thm
+
+pub fn card_component_add_pair_delete_gt() -> @hol_light_kernel.Thm
+
+pub fn card_component_add_pair_delete_gt_gen() -> @hol_light_kernel.Thm
+
+pub fn card_cyclic_indices() -> @hol_light_kernel.Thm
+
+pub fn card_cyclic_vertices() -> @hol_light_kernel.Thm
+
+pub fn card_delete_in() -> @hol_light_kernel.Thm
+
+pub fn card_graph_darts() -> @hol_light_kernel.Thm
+
+pub fn card_graph_darts_as_degree_sum() -> @hol_light_kernel.Thm
+
+pub fn card_graph_darts_as_face_sum() -> @hol_light_kernel.Thm
+
+pub fn card_graph_darts_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_dart_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_delete_consecutive_edge() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_delete_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_insert_edge_distinct() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_insert_pendant() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_rotation_split_distinct_faces() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_rotation_split_same_face() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_singleton_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_split() -> @hol_light_kernel.Thm
+
+pub fn card_graph_faces_suppress_subdivision() -> @hol_light_kernel.Thm
+
+pub fn card_graph_split_face_permutation() -> @hol_light_kernel.Thm
+
+pub fn card_insert_notin() -> @hol_light_kernel.Thm
+
+pub fn card_involution_conjugate_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn card_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn card_permutation_orbits_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn card_permutation_orbits_insert_fixed() -> @hol_light_kernel.Thm
+
+pub fn card_permutation_orbits_swap_composition() -> @hol_light_kernel.Thm
+
+pub fn card_replace_one() -> @hol_light_kernel.Thm
+
+pub fn card_restricted_permutation_transport_orbits() -> @hol_light_kernel.Thm
+
+pub fn card_rotation_split_edges() -> @hol_light_kernel.Thm
+
+pub fn card_rotation_split_vertices() -> @hol_light_kernel.Thm
+
+pub fn card_subdivided_edge_set() -> @hol_light_kernel.Thm
+
+pub fn card_subdivision_tail_swap_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn card_subset_pair_le_2() -> @hol_light_kernel.Thm
+
+pub fn card_triple_eq_3() -> @hol_light_kernel.Thm
+
+pub fn card_union_add_inter_finite() -> @hol_light_kernel.Thm
+
+pub fn closed_edge_polygonal_obstacles() -> @hol_light_kernel.Thm
+
+pub fn closed_empty_interior_jordan_side_dense() -> @hol_light_kernel.Thm
+
+pub fn closed_empty_interior_jordan_side_incident_component() -> @hol_light_kernel.Thm
+
+pub fn closure_inter_unions_components() -> @hol_light_kernel.Thm
+
+pub fn compact_embedding_vertex_obstacles() -> @hol_light_kernel.Thm
+
+pub fn complement_component_persists_with_frontier() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_not_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_not_euler_planar_rotation() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_not_planar() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_subdivision_vertex_degree_le_3() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_subgraph_obstructs_planarity() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_topological_subgraph_obstructs_euler_planarity() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_3_3_topological_subgraph_obstructs_planarity() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_alternating_cycle_edges() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_alternating_remainder_subset() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_alternating_six_subset() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_dart() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_edges() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_face_successor_cube_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_face_successor_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_face_successor_no_fixedpoint_dart() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_face_successor_square_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_face_successor_square_no_fixedpoint_dart() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_face_successor_switches_parts() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_graph_connected() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_graph_face_card_at_least_4() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_graph_face_count_le_4() -> @hol_light_kernel.Thm
+
+pub fn complete_bipartite_kuratowski_obstruction() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_4_all_faces_card_at_least_3() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_4_face_sum() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_branch_split_k33() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_face_count_le_6() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_not_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_not_euler_planar_rotation() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_not_planar() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_not_recursive_planar() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_not_straight_line_planar() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_subdivision_source_vertex_degree() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_subgraph_obstructs_planarity() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_topological_subgraph_obstructs_euler_planarity() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_5_topological_subgraph_obstructs_planarity() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_branch_split_bipartite_edges() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_connected() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_dart() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_edges() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_edges_3() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_edges_four_subset() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_edges_subset_induced() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_face_card_at_least_3() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_face_successor_square_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_face_successor_square_no_fixedpoint_dart() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_five_spokes_remainder_subset() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_five_spokes_subset() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_kuratowski_obstruction() -> @hol_light_kernel.Thm
+
+pub fn complete_graph_vertex_degree() -> @hol_light_kernel.Thm
+
+pub fn component_frontier_of_connected_approach() -> @hol_light_kernel.Thm
+
+pub fn component_frontier_of_subset_away_from_difference() -> @hol_light_kernel.Thm
+
+pub fn component_of_carrier_union_inside() -> @hol_light_kernel.Thm
+
+pub fn component_subset_of_superset_component() -> @hol_light_kernel.Thm
+
+pub fn compose_apply_eq() -> @hol_light_kernel.Thm
+
+pub fn compose_image_fresh_inj_on() -> @hol_light_kernel.Thm
+
+pub fn conjugate_fst_preserves() -> @hol_light_kernel.Thm
+
+pub fn connected_closed_cover_meets_inter() -> @hol_light_kernel.Thm
+
+pub fn connected_complement_component_delete_2() -> @hol_light_kernel.Thm
+
+pub fn connected_crosscut_split() -> @hol_light_kernel.Thm
+
+pub fn connected_crosscut_split_away_from_frontier() -> @hol_light_kernel.Thm
+
+pub fn connected_euler_planar_graph_imp_recursive_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn connected_euler_planar_graph_rotation() -> @hol_light_kernel.Thm
+
+pub fn connected_euler_planar_rotation_imp_euler_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn connected_euler_planar_rotation_imp_graph() -> @hol_light_kernel.Thm
+
+pub fn connected_finite_closed_cover_crossing() -> @hol_light_kernel.Thm
+
+pub fn connected_finite_simple_graph_not_2_connected_cut_vertex() -> @hol_light_kernel.Thm
+
+pub fn connected_finite_simple_graph_pair_edge() -> @hol_light_kernel.Thm
+
+pub fn connected_frontier_incident_inside() -> @hol_light_kernel.Thm
+
+pub fn connected_graph() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_component() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_component_edges() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_contract() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_crossing_edge() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_cut_component_complement() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_cut_component_side() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_cycle_external_neighbor() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_delete_component_neighbor() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_delete_edge_of_alternate_path() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_delete_triangle_edge() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_delete_vertex_of_connected_neighbors() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_delete_vertex_of_cyclic_neighbors() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_delete_vertex_of_neighbor_chain() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_empty_edges_singleton() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_face_cyclic_walk() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_fan_delete_prefix_of_delete_vertex() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_fan_delete_prefix_of_delete_vertex_data() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_induced_contract() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_induced_contract_away() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_induced_image() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_induced_union_edge() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_induced_vertex_edge() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_insert_edge_vertex() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_map_faces_euler_bound() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_mono() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_nonempty_edge_outgoing_dart() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_outgoing_darts_injective() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_pendant_other_dart() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_relative_rooted_edge_list() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_relative_rooted_edge_set() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_reverse_rotation_euler_bound() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_rooted_edge_list() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_singleton() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_triangle_high_degree_vertex() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_two_distinct_neighbors() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_union_shared_vertex() -> @hol_light_kernel.Thm
+
+pub fn connected_graph_vertex_has_outgoing_dart() -> @hol_light_kernel.Thm
+
+pub fn connected_k4_branches_not_cofacial() -> @hol_light_kernel.Thm
+
+pub fn connected_maximal_euler_planar_rotation_recursive_disk() -> @hol_light_kernel.Thm
+
+pub fn connected_simple_graph_face_card_at_least_3() -> @hol_light_kernel.Thm
+
+pub fn connected_simple_graph_face_sum_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn connected_simple_graph_face_vertices_card_at_least_3() -> @hol_light_kernel.Thm
+
+pub fn connected_small_euler_rotation() -> @hol_light_kernel.Thm
+
+pub fn connected_subset_graph_component() -> @hol_light_kernel.Thm
+
+pub fn connected_subset_inside_or_outside() -> @hol_light_kernel.Thm
+
+pub fn connected_subset_of_component() -> @hol_light_kernel.Thm
+
+pub fn connected_subset_open_union() -> @hol_light_kernel.Thm
+
+pub fn contract_split_side() -> @hol_light_kernel.Thm
+
+pub fn contract_split_side_subset_neighbors() -> @hol_light_kernel.Thm
+
+pub fn contract_split_side_swap_subset_complement() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_insert_bezier_refined_cycle() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_insert_eq() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_subset_plane_orientation_ge() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_subset_plane_orientation_le() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_union_eq() -> @hol_light_kernel.Thm
+
+pub fn convex_plane_orientation_ge() -> @hol_light_kernel.Thm
+
+pub fn convex_plane_orientation_le() -> @hol_light_kernel.Thm
+
+pub fn crosscut_other_path_not_in_closure() -> @hol_light_kernel.Thm
+
+pub fn cyclic_chain_endpoint_pair_to_neighbor_path() -> @hol_light_kernel.Thm
+
+pub fn cyclic_chord_to_last_not_edge() -> @hol_light_kernel.Thm
+
+pub fn cyclic_closing_path() -> @hol_light_kernel.Thm
+
+pub fn cyclic_closing_path_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_closing_path_values() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_cong() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_distinct() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_entering_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_nowrap() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_offset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_penultimate() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_split_left_chord() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_split_left_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_split_left_prefix() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_split_right_chord() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_split_right_first() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_split_right_prefix() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_third_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_dart_zero() -> @hol_light_kernel.Thm
+
+pub fn cyclic_darts() -> @hol_light_kernel.Thm
+
+pub fn cyclic_darts_3() -> @hol_light_kernel.Thm
+
+pub fn cyclic_darts_offset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_darts_subset_graph_darts() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_bezier_boundary() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_chain() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_chain_index() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_chain_index_bound() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_chain_index_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_chain_index_value() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_face_successors_of_local() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_after_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_chain() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_chain_suc() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_chain_zero() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_p_dart() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_path() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_path_dart() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_prefix_dart() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_fan_prefix_successor() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_first() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_image() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_penultimate() -> @hol_light_kernel.Thm
+
+pub fn cyclic_delete_last_prefix() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edge_has_size() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edge_subset_vertices() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_3() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_chain_and_closing() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_chain_closing() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_cong() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_image() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_offset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_reverse_subset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_split_left_oriented() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_split_right_explicit() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_subset_cyclic_k4_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_subset_four_indexed_paths() -> @hol_light_kernel.Thm
+
+pub fn cyclic_edges_subset_of_chain_and_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successor_not_reverse() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_cong() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_imp_graph_face() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_iter() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_of_prefix_and_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_offset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_prefix() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_split() -> @hol_light_kernel.Thm
+
+pub fn cyclic_face_successors_third_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_four_path_data() -> @hol_light_kernel.Thm
+
+pub fn cyclic_four_path_fresh_with_two_outside() -> @hol_light_kernel.Thm
+
+pub fn cyclic_graph_connected() -> @hol_light_kernel.Thm
+
+pub fn cyclic_incident_edges_neighbor_enumeration() -> @hol_light_kernel.Thm
+
+pub fn cyclic_index_has_predecessor() -> @hol_light_kernel.Thm
+
+pub fn cyclic_index_images_eq() -> @hol_light_kernel.Thm
+
+pub fn cyclic_index_last_case() -> @hol_light_kernel.Thm
+
+pub fn cyclic_indices() -> @hol_light_kernel.Thm
+
+pub fn cyclic_indices_2() -> @hol_light_kernel.Thm
+
+pub fn cyclic_indices_3() -> @hol_light_kernel.Thm
+
+pub fn cyclic_injective_index() -> @hol_light_kernel.Thm
+
+pub fn cyclic_injective_index_eq() -> @hol_light_kernel.Thm
+
+pub fn cyclic_injective_ne() -> @hol_light_kernel.Thm
+
+pub fn cyclic_interval_rotate_boundary() -> @hol_light_kernel.Thm
+
+pub fn cyclic_k4_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_k4_edges_subset_chords_union_cyclic() -> @hol_light_kernel.Thm
+
+pub fn cyclic_k4_subdivision() -> @hol_light_kernel.Thm
+
+pub fn cyclic_k4_subdivision_raw() -> @hol_light_kernel.Thm
+
+pub fn cyclic_k4_vertices() -> @hol_light_kernel.Thm
+
+pub fn cyclic_k4_vertices_eq() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_pair_to_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_path() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_path_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_predicate_nonempty() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_sub() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_successor() -> @hol_light_kernel.Thm
+
+pub fn cyclic_offset_zero() -> @hol_light_kernel.Thm
+
+pub fn cyclic_prefix_path_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_reverse() -> @hol_light_kernel.Thm
+
+pub fn cyclic_reverse_chain() -> @hol_light_kernel.Thm
+
+pub fn cyclic_reverse_endpoints() -> @hol_light_kernel.Thm
+
+pub fn cyclic_reverse_offset_rotation_steps() -> @hol_light_kernel.Thm
+
+pub fn cyclic_second_successor_ne() -> @hol_light_kernel.Thm
+
+pub fn cyclic_sparse_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_boundary_edges_disjoint() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_boundary_edges_union() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_after_chord() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_chord_endpoints() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_image() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_oriented() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_oriented_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_left_whole_next() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_after_chord() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_chord_endpoints() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_edges() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_image() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_inj() -> @hol_light_kernel.Thm
+
+pub fn cyclic_split_right_whole_next() -> @hol_light_kernel.Thm
+
+pub fn cyclic_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn cyclic_subset_index_card() -> @hol_light_kernel.Thm
+
+pub fn cyclic_successor_ne() -> @hol_light_kernel.Thm
+
+pub fn cyclic_successor_no_two_cycle() -> @hol_light_kernel.Thm
+
+pub fn cyclic_three_path_data() -> @hol_light_kernel.Thm
+
+pub fn cyclic_three_path_fresh_with_two_outside() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertex_not_in_four() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertex_not_in_offset_path() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertex_not_in_prefix_path() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertex_not_in_three() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_2() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_3() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_bezier_refined_subset_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_cong() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_cyclic_delete_last() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_image() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_image_subset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_mono() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_offset() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_reverse() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_split_left_oriented() -> @hol_light_kernel.Thm
+
+pub fn cyclic_vertices_split_union() -> @hol_light_kernel.Thm
+
+pub fn dart_edge() -> @hol_light_kernel.Thm
+
+pub fn dart_edge_eq_distinct() -> @hol_light_kernel.Thm
+
+pub fn dart_edge_pair() -> @hol_light_kernel.Thm
+
+pub fn dart_edge_reverse() -> @hol_light_kernel.Thm
+
+pub fn delete_singleton_union() -> @hol_light_kernel.Thm
+
+pub fn delete_vertex_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn disjoint_graph_rotation_tail() -> @hol_light_kernel.Thm
+
+pub fn disjoint_image_injective() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union_iter_left() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union_iter_right() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union_orbit_left() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union_orbit_right() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union_permutes() -> @hol_light_kernel.Thm
+
+pub fn disjoint_permutation_union_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn disjoint_sets_points_distinct() -> @hol_light_kernel.Thm
+
+pub fn disjoint_union_graph_rotation_orbit_left() -> @hol_light_kernel.Thm
+
+pub fn disjoint_union_graph_rotation_orbit_right() -> @hol_light_kernel.Thm
+
+pub fn distinct_component_closures_inter_subset_frontiers() -> @hol_light_kernel.Thm
+
+pub fn distinct_edge_darts_disjoint() -> @hol_light_kernel.Thm
+
+pub fn distinct_graph_faces_disjoint() -> @hol_light_kernel.Thm
+
+pub fn distinct_standard_plane_points() -> @hol_light_kernel.Thm
+
+pub fn dot_vsum_affine() -> @hol_light_kernel.Thm
+
+pub fn double_delete_inserts() -> @hol_light_kernel.Thm
+
+pub fn double_delete_subset() -> @hol_light_kernel.Thm
+
+pub fn edge_darts() -> @hol_light_kernel.Thm
+
+pub fn edge_darts_has_size_2() -> @hol_light_kernel.Thm
+
+pub fn edge_darts_pair() -> @hol_light_kernel.Thm
+
+pub fn edge_image_unions_subset_plane_graph_carrier() -> @hol_light_kernel.Thm
+
+pub fn edge_polygonal_obstacles() -> @hol_light_kernel.Thm
+
+pub fn edge_polygonal_obstacles_contains_cball() -> @hol_light_kernel.Thm
+
+pub fn edge_polygonal_obstacles_contains_vertices() -> @hol_light_kernel.Thm
+
+pub fn edge_star_image_mem() -> @hol_light_kernel.Thm
+
+pub fn edge_subdivision_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn embedded_dart_middle_avoids_vertices() -> @hol_light_kernel.Thm
+
+pub fn embedded_dart_middle_outside_disjoint_cballs() -> @hol_light_kernel.Thm
+
+pub fn embedded_dart_radialized_arc() -> @hol_light_kernel.Thm
+
+pub fn embedded_middle_arcs_disjoint() -> @hol_light_kernel.Thm
+
+pub fn embedding_edge_subset_vertex_obstacles() -> @hol_light_kernel.Thm
+
+pub fn embedding_vertex_disjoint_balls() -> @hol_light_kernel.Thm
+
+pub fn embedding_vertex_disjoint_closed_balls() -> @hol_light_kernel.Thm
+
+pub fn embedding_vertex_not_in_obstacles() -> @hol_light_kernel.Thm
+
+pub fn embedding_vertex_obstacle_ball() -> @hol_light_kernel.Thm
+
+pub fn embedding_vertex_obstacle_balls() -> @hol_light_kernel.Thm
+
+pub fn embedding_vertex_obstacles() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_complete_graph_4_face_card_eq_3() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_complete_graph_4_face_count() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_complete_graph_4_face_vertices_card_le_3() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_5_degenerate() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_bridge_components() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_componentwise() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_componentwise_eq() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_connected() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_connected_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_contract_edge() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_edge_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_eq_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_eq_recursive_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_eq_straight_line_planar() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_finite_simple() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_image() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_image_eq() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_imp_kuratowski_free() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_imp_recursive_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_low_degree() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_minor() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_singleton_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_subgraph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_graph_subset_edges() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_bridge_connected() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_bridge_disjoint() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_connected() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_connected_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_connected_empty() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_connected_subgraph() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_connected_subgraph_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_connected_subgraph_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_delete_edge_connected() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_delete_edge_face_count() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_delete_pendant() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_delete_pendant_induced() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_delete_pendant_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_delete_pendant_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_base() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_delete_last() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_delete_prefix() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_delete_prefix_graph_data() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_delete_prefix_of_delete_vertex() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_delete_prefix_of_delete_vertex_graph_data() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_index() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_fan_step() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_insert_pendant() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_k4_subdivision_not_cofacial() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_maximizes_faces() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_nonseparating_edge_distinct_faces() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_nonseparating_edge_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_nonseparating_edge_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_relative_rooted_restrict() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_relative_rooted_restrict_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_relative_rooted_restrict_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_single_edge() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_singleton_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_singleton_i() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_subdivision_imp() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_subdivision_preserves_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_subset_connected() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_subset_connected_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_subset_connected_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_suppress_subdivision() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_suppress_subdivision_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_suppress_subdivision_preserves_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_rotation_vertex_split_distinct_faces() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_triangle_rotation() -> @hol_light_kernel.Thm
+
+pub fn euler_planar_triangle_rotation_exists() -> @hol_light_kernel.Thm
+
+pub fn expand_fan_rotation_invariant_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn expand_fan_rotation_statement_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn face_sum_eq_twice_edges() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_chain_dart_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_chain_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_chain_successor_at_splice() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_delete_vertex_dart_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_earlier_exits_cofacial() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_edge_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_edge_removed() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_edges() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_face_successor_nonincident() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_face_successor_nonincident_from() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_forward_spoke_successor_of_delete_vertex() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_graph_neighbors_last() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_induced_subgraph_edges() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_last_cyclic_face_successors() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_last_edges() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_last_nonincident_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_next_edge_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_nonincident_dart_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_nonincident_edge_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_pendant_chain_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_pendant_nonincident_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_pendant_predecessor_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_pendant_remainder_nonempty() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_pendant_tail_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_predecessor_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_predecessor_successor_at_first() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_reverse_spoke_successor_of_delete_vertex() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_rotation() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_spoke_darts_remain() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_spoke_successor_remains() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_tail_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_delete_undeleted_triangle() -> @hol_light_kernel.Thm
+
+pub fn fan_edge_fresh() -> @hol_light_kernel.Thm
+
+pub fn fan_edge_in() -> @hol_light_kernel.Thm
+
+pub fn fan_edges() -> @hol_light_kernel.Thm
+
+pub fn fan_edges_cyclic_vertices() -> @hol_light_kernel.Thm
+
+pub fn fan_edges_explicit() -> @hol_light_kernel.Thm
+
+pub fn fan_edges_mono() -> @hol_light_kernel.Thm
+
+pub fn fan_graph_darts_mono() -> @hol_light_kernel.Thm
+
+pub fn fan_path_dart_distinct() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_cyclic_face_successors() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_cyclic_last_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_cyclic_penultimate_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_cyclic_predecessor_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_cyclic_prefix_successor() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_induction_statement() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_invariant() -> @hol_light_kernel.Thm
+
+pub fn fan_rotation_invariant_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn fan_rotation_statement_rule(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn fan_source_dart() -> @hol_light_kernel.Thm
+
+pub fn fan_source_dart_last() -> @hol_light_kernel.Thm
+
+pub fn fary() -> @hol_light_kernel.Thm
+
+pub fn fary_reduction_to_large_recursive_triangulations() -> @hol_light_kernel.Thm
+
+pub fn fary_reduction_to_recursive_triangulations() -> @hol_light_kernel.Thm
+
+pub fn finite_card_four_subset_split() -> @hol_light_kernel.Thm
+
+pub fn finite_card_insert_le_one() -> @hol_light_kernel.Thm
+
+pub fn finite_card_one_singleton() -> @hol_light_kernel.Thm
+
+pub fn finite_complement_component_frontier_cover() -> @hol_light_kernel.Thm
+
+pub fn finite_complement_components_plane_graph_carrier() -> @hol_light_kernel.Thm
+
+pub fn finite_complete_graph_edges() -> @hol_light_kernel.Thm
+
+pub fn finite_connected_degree_2_relation_spanning_path() -> @hol_light_kernel.Thm
+
+pub fn finite_contract_split_side() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_darts() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_edges() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_indices() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_permutation() -> @hol_light_kernel.Thm
+
+pub fn finite_cyclic_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_disjoint_arcs_polygonalize() -> @hol_light_kernel.Thm
+
+pub fn finite_disjoint_compact_open_neighbourhoods() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_component() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_darts() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_deleted_component() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_face() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_faces() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_neighbors() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_rotation_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_graph_two_distinct_neighbors_card() -> @hol_light_kernel.Thm
+
+pub fn finite_maximal_element() -> @hol_light_kernel.Thm
+
+pub fn finite_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn finite_permutation_one_orbit_transitive() -> @hol_light_kernel.Thm
+
+pub fn finite_permutation_orbit() -> @hol_light_kernel.Thm
+
+pub fn finite_permutation_orbit_successor_eq() -> @hol_light_kernel.Thm
+
+pub fn finite_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn finite_permutes_least_period() -> @hol_light_kernel.Thm
+
+pub fn finite_permutes_periodic() -> @hol_light_kernel.Thm
+
+pub fn finite_plane_graph_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_plane_graph_incident_faces() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_append() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_coverage_card() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_cyclic_chain() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_cyclic_offset() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_endpoints_related() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_endpoints_related_at_either() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_endpoints_related_at_first() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_length_le() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_prepend() -> @hol_light_kernel.Thm
+
+pub fn finite_relation_path_reverse() -> @hol_light_kernel.Thm
+
+pub fn finite_relative_rooted_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_rooted_edge_set() -> @hol_light_kernel.Thm
+
+pub fn finite_rooted_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_rotation_split_edges() -> @hol_light_kernel.Thm
+
+pub fn finite_rotation_split_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_complete_bipartite_graph() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_complete_graph() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_adjacent_separator_component() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_branch_split() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_card_4_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_card_le_2_embedding() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_card_le_2_imp_straight_line_planar() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_card_le_3_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_component() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_contract() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_cycle_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_cyclic() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_dart() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_dart_fst() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_delete_vertex_edges() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_delete_vertex_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_disjoint_darts() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_disjoint_edges() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_component() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_darts() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_delete_nonempty_pair_proper() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_delete_pair_cases() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_eq_of_members() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_subdivision() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_subset() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_subset_component_union() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_subset_eq() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_through_member() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_through_vertex() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_endpoint_functions() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_eq() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_fresh_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_fresh_no_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_handshaking() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_has_rotation() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_image() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_image_inj() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_incident_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_induced_subgraph_self() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_insert_pendant() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_insert_star_card() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_insert_star_delete() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_insert_star_neighbors() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_insert_vertex_star() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_kuratowski_free_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_maximal_adjacent_separator_component() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_neighbor() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_neighbors_subset_delete() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_nonempty_edge_has_vertex() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_pendant_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_pendant_remainder() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_shared_darts() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_shared_edge_distinct() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_shared_edge_intersection() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_shared_outgoing_left() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_shared_outgoing_right() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_single_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_singleton_edges_empty() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_singleton_inter_darts_disjoint() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_singleton_inter_darts_shared_tail() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_singleton_inter_edges_disjoint() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_split_card() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_subdivided_edge() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_subset_edges() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_triangular_cycle_recursive() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_two_incident_edges_neighbors() -> @hol_light_kernel.Thm
+
+pub fn finite_simple_graph_union() -> @hol_light_kernel.Thm
+
+pub fn finite_small_subset_split() -> @hol_light_kernel.Thm
+
+pub fn finite_transitive_permutation_cycle() -> @hol_light_kernel.Thm
+
+pub fn five_distinct_graph_facts() -> @hol_light_kernel.Thm
+
+pub fn four_distinct_graph_facts() -> @hol_light_kernel.Thm
+
+pub fn four_indexed_paths_subset_cyclic_k4_edges() -> @hol_light_kernel.Thm
+
+pub fn four_path_edges() -> @hol_light_kernel.Thm
+
+pub fn four_path_edges_contain_paths() -> @hol_light_kernel.Thm
+
+pub fn four_path_extension_edges() -> @hol_light_kernel.Thm
+
+pub fn four_path_extension_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn four_path_extension_vertices() -> @hol_light_kernel.Thm
+
+pub fn four_path_vertices() -> @hol_light_kernel.Thm
+
+pub fn four_vertex_split_edges_distinct() -> @hol_light_kernel.Thm
+
+pub fn frontier_point_of_subset_in_closure() -> @hol_light_kernel.Thm
+
+pub fn fst_inj_on_pair_false_image() -> @hol_light_kernel.Thm
+
+pub fn fst_reverse_dart() -> @hol_light_kernel.Thm
+
+pub fn fst_rotation_split_dart() -> @hol_light_kernel.Thm
+
+pub fn fst_rotation_split_vertex() -> @hol_light_kernel.Thm
+
+pub fn fst_swap_same() -> @hol_light_kernel.Thm
+
+pub fn graph_adjacent_separator_component() -> @hol_light_kernel.Thm
+
+pub fn graph_adjacent_separator_component_data() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_compose() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_cong() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_contract() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_contract_source() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_image() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_image_eq() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_image_v1() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_imp_minor() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_refl() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_restrict() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_model_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_split_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_split_edges_subdivide_away() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_split_edges_subdivide_incident_selected() -> @hol_light_kernel.Thm
+
+pub fn graph_branch_split_edges_subdivide_incident_unselected() -> @hol_light_kernel.Thm
+
+pub fn graph_component() -> @hol_light_kernel.Thm
+
+pub fn graph_component_add_adjacent_pair_connected() -> @hol_light_kernel.Thm
+
+pub fn graph_component_add_vertex_connected() -> @hol_light_kernel.Thm
+
+pub fn graph_component_closed() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges_connected() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges_eq() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges_insert_bridge_merged() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges_insert_bridge_outside() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges_mono_induced() -> @hol_light_kernel.Thm
+
+pub fn graph_component_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_component_eq() -> @hol_light_kernel.Thm
+
+pub fn graph_component_insert_bridge() -> @hol_light_kernel.Thm
+
+pub fn graph_component_insert_bridge_merged() -> @hol_light_kernel.Thm
+
+pub fn graph_component_insert_bridge_outside() -> @hol_light_kernel.Thm
+
+pub fn graph_component_insert_bridge_outside_closed() -> @hol_light_kernel.Thm
+
+pub fn graph_component_mono() -> @hol_light_kernel.Thm
+
+pub fn graph_component_refl() -> @hol_light_kernel.Thm
+
+pub fn graph_component_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_components_disjoint() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_branch_sets() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_complete_graph_5_subdivision_lift_k33() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edge_homomorphism() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edge_incident_spoke() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edge_spoke_boundary_index() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edge_spoke_forward() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edges_induced_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_edges_old_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subdivision_lift_complement_one_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subdivision_lift_empty() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subdivision_lift_full_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subdivision_lift_one() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subdivision_lift_small_degree() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_branch_split_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_edge_away() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_lift_empty_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_lift_full_swap_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_lift_one_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_missing_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_split_data() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_subgraph_swap_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_vertex() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_vertex_away() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_vertex_branch_member() -> @hol_light_kernel.Thm
+
+pub fn graph_contract_vertex_left() -> @hol_light_kernel.Thm
+
+pub fn graph_dart_ne_fresh_vertex() -> @hol_light_kernel.Thm
+
+pub fn graph_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_inter() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_mono() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_reverse() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_rotation_split_edges() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_single_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_subdivision_no_old_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_subdivision_retained_endpoints() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_subdivision_tail_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_subset_cross() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_union() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_unions_edge_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_darts_unions_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_degenerate() -> @hol_light_kernel.Thm
+
+pub fn graph_degenerate_mono() -> @hol_light_kernel.Thm
+
+pub fn graph_degree() -> @hol_light_kernel.Thm
+
+pub fn graph_degree_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_degree_le_card() -> @hol_light_kernel.Thm
+
+pub fn graph_degree_le_card_delete() -> @hol_light_kernel.Thm
+
+pub fn graph_degree_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_degree_outside() -> @hol_light_kernel.Thm
+
+pub fn graph_delete_rotation() -> @hol_light_kernel.Thm
+
+pub fn graph_delete_rotation_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_delete_rotation_tail() -> @hol_light_kernel.Thm
+
+pub fn graph_delete_rotation_v1() -> @hol_light_kernel.Thm
+
+pub fn graph_deleted_component_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_connected_pair() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_imp_reachable() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_branch_split() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_branch_split_incident() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_contract() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_image() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_imp_minor() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_new_vertex_degree() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_new_vertex_neighbors() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_old_vertex_degree() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_old_vertex_neighbors() -> @hol_light_kernel.Thm
+
+pub fn graph_edge_subdivision_source_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_euler_formula() -> @hol_light_kernel.Thm
+
+pub fn graph_euler_formula_delete_pendant_counts() -> @hol_light_kernel.Thm
+
+pub fn graph_euler_formula_eq_saturates_bound() -> @hol_light_kernel.Thm
+
+pub fn graph_euler_formula_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_euler_formula_insert_pendant() -> @hol_light_kernel.Thm
+
+pub fn graph_euler_formula_single_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_face() -> @hol_light_kernel.Thm
+
+pub fn graph_face_as_permutation_orbit() -> @hol_light_kernel.Thm
+
+pub fn graph_face_cyclic_walk() -> @hol_light_kernel.Thm
+
+pub fn graph_face_delete_consecutive_edge_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn graph_face_delete_edge_merges_distinct_faces() -> @hol_light_kernel.Thm
+
+pub fn graph_face_delete_edge_preserves_cofacial() -> @hol_light_kernel.Thm
+
+pub fn graph_face_eq() -> @hol_light_kernel.Thm
+
+pub fn graph_face_imp_cyclic_face_successors() -> @hol_light_kernel.Thm
+
+pub fn graph_face_refl() -> @hol_light_kernel.Thm
+
+pub fn graph_face_reverse_rotation_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn graph_face_single_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_face_subset_complete_face_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_face_subset_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_dart() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_dart_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_consecutive_edge_as_delete_two() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_as_cross_delete() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_forward_splice() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_forward_splice_value() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_reverse_splice() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_reverse_splice_value() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_unchanged() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_delete_edge_unchanged_value() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_image() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_in() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_in_face() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_insert_edge_unchanged() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_insert_edge_values() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_insert_pendant() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_insert_pendant_unchanged() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_insert_pendant_values() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_pair() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_pendant() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_single_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_split() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_split_last_boundary() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_split_left() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_split_left_boundary() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_split_right() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_split_right_boundary() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_square_fixed() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_square_no_fixedpoint_connected() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_square_no_fixedpoint_connected_dart() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_subdivision_values() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_suppress_conjugate() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_suppress_conjugate_formula() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_suppress_delete_two() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_tail() -> @hol_light_kernel.Thm
+
+pub fn graph_face_successor_triangle_outer() -> @hol_light_kernel.Thm
+
+pub fn graph_face_sym() -> @hol_light_kernel.Thm
+
+pub fn graph_face_tails_eq_vertices() -> @hol_light_kernel.Thm
+
+pub fn graph_face_trans() -> @hol_light_kernel.Thm
+
+pub fn graph_face_triangle_outer() -> @hol_light_kernel.Thm
+
+pub fn graph_faces() -> @hol_light_kernel.Thm
+
+pub fn graph_faces_as_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn graph_faces_single_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_free_rotated_spoke_patterns() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_free_sparse_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_free_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_free_spoke_patterns() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_alternating_spokes() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_card_at_least_5() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_common_spokes() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_contract_imp() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_four_alternating_spokes() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_imp_wagner() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_k33() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_k33_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_k33_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_k5() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_k5_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_k5_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_mono() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_three_common_spokes() -> @hol_light_kernel.Thm
+
+pub fn graph_kuratowski_obstruction_transfer_across_inserted_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_map_faces() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_branch_model() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_branch_model_data() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_cases() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_contract() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_data() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_finite_simple() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_image() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_image_eq() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_imp_branch_model() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_induct() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_kuratowski_obstruction() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_refl() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_rules() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_minor_trans() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_as_incident_edge_image() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_complete_bipartite() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_complete_graph() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_image_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_subset_delete() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_swap_fresh() -> @hol_light_kernel.Thm
+
+pub fn graph_neighbors_sym() -> @hol_light_kernel.Thm
+
+pub fn graph_outgoing_dart_neighbor_card_pos() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_chain_from_first() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_closed() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_closed_set() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_empty() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_homomorphism() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_imp_simple_indexed_path() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_imp_simple_indexed_path_in() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_mono() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_nontrivial_vertices() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_refl() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_sym() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_trans() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_vertex() -> @hol_light_kernel.Thm
+
+pub fn graph_reachable_vertices() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_extension_orbit_bound() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_in() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_involution() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_out() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_preserves_vertex_set() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_subset_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_dart_union_orbit_bound() -> @hol_light_kernel.Thm
+
+pub fn graph_reverse_rotation_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_card_faces_one_cofacial() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_face_tails_eq_vertices() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_face_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_fixed_dart_at_tail() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_image_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_in() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_insert_pendant() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_iter() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_neighbor_enumeration() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_neighbor_enumeration_phased() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_neighbor_enumeration_steps() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_of_restricted_outgoing() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_orbit() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_orbit_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_orbits_as_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_restricted_outgoing_nonfixed() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_restricted_outgoing_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_restricted_outgoing_transitive() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_restricted_tail() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_restricted_transitive() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_rotation_split() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_same_tail_orbit() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_single_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_singleton_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_subdivision_retained_darts_invariant() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_subdivision_vertex_values() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_successive_heads_cofacial() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_successive_neighbor_face_of_triangular_face() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_successive_neighbor_triangular_face() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_suppress_finish_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn graph_rotation_suppress_permutation_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn graph_rotation_suppress_setup_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn graph_rotation_suppress_subdivision() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_suppress_tail_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn graph_rotation_suppress_transitive_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn graph_rotation_suppress_transport_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn graph_rotation_tail() -> @hol_light_kernel.Thm
+
+pub fn graph_rotation_tail_all() -> @hol_light_kernel.Thm
+
+pub fn graph_separator_component_complement_connected() -> @hol_light_kernel.Thm
+
+pub fn graph_separator_component_edge_decomposition() -> @hol_light_kernel.Thm
+
+pub fn graph_split_dart_partition() -> @hol_light_kernel.Thm
+
+pub fn graph_split_face_permutation() -> @hol_light_kernel.Thm
+
+pub fn graph_split_face_permutation_left() -> @hol_light_kernel.Thm
+
+pub fn graph_split_face_permutation_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_split_face_permutation_right() -> @hol_light_kernel.Thm
+
+pub fn graph_split_face_permutation_swap_right() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_left_at_left() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_left_at_right() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_left_away() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_permutes() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_right_at_left() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_right_at_right() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_right_away() -> @hol_light_kernel.Thm
+
+pub fn graph_split_local_rotation_transitive() -> @hol_light_kernel.Thm
+
+pub fn graph_split_reverse_left_not_right() -> @hol_light_kernel.Thm
+
+pub fn graph_split_reverse_right_not_left() -> @hol_light_kernel.Thm
+
+pub fn graph_split_rotation() -> @hol_light_kernel.Thm
+
+pub fn graph_split_rotation_v1() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_branch_split() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_cases() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_edges_subset_induced() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_extend_edge_by_indexed_path() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_extend_edge_by_indexed_path_length() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_extend_four_cycle_edges_by_paths() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_extend_three_cycle_edges_by_paths() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_finite_simple() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_image() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_imp_minor() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_induct() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_internal_vertex_degree() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_k4_from_four_paths() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_nonsource_vertex_degree_le_2() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_replace_edge_by_indexed_path() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_replace_edge_by_indexed_path_length() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_rules() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_source_subset() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_source_vertex_degree() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_step() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_swap() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_trans() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_transfer_across_inserted_edge() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_vertex_degrees() -> @hol_light_kernel.Thm
+
+pub fn graph_subdivision_vertex_structure() -> @hol_light_kernel.Thm
+
+pub fn graph_subgraph_imp_topological_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_suppress_subdivision_preserves_cofacial_darts() -> @hol_light_kernel.Thm
+
+pub fn graph_suppress_subdivision_preserves_cofacial_set() -> @hol_light_kernel.Thm
+
+pub fn graph_suppress_subdivision_rotation() -> @hol_light_kernel.Thm
+
+pub fn graph_topological_subgraph() -> @hol_light_kernel.Thm
+
+pub fn graph_topological_subgraph_imp_minor() -> @hol_light_kernel.Thm
+
+pub fn graph_vertex_separator() -> @hol_light_kernel.Thm
+
+pub fn graph_vertex_separator_component_proper() -> @hol_light_kernel.Thm
+
+pub fn graph_vertex_separator_component_witnesses() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_branch_obstruction() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_branch_obstruction_eq() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_branch_obstruction_imp_wagner() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_obstruction() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_obstruction_eq_kuratowski() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_obstruction_imp_branch_obstruction() -> @hol_light_kernel.Thm
+
+pub fn graph_wagner_obstruction_imp_kuratowski() -> @hol_light_kernel.Thm
+
+pub fn has_size_3_other() -> @hol_light_kernel.Thm
+
+pub fn has_size_5_other_two() -> @hol_light_kernel.Thm
+
+pub fn image_complete_bipartite_edges() -> @hol_light_kernel.Thm
+
+pub fn image_complete_graph_edges_injective() -> @hol_light_kernel.Thm
+
+pub fn image_edge_star_delete() -> @hol_light_kernel.Thm
+
+pub fn image_fst_cyclic_darts() -> @hol_light_kernel.Thm
+
+pub fn image_fst_pair_false() -> @hol_light_kernel.Thm
+
+pub fn image_graph_contract_vertex() -> @hol_light_kernel.Thm
+
+pub fn image_image_fst_pair_false() -> @hol_light_kernel.Thm
+
+pub fn image_image_left_inverse() -> @hol_light_kernel.Thm
+
+pub fn image_inter_inj_on() -> @hol_light_kernel.Thm
+
+pub fn image_restricted_injective_eq() -> @hol_light_kernel.Thm
+
+pub fn image_set_injective() -> @hol_light_kernel.Thm
+
+pub fn image_star_image() -> @hol_light_kernel.Thm
+
+pub fn image_subset_straight_edge() -> @hol_light_kernel.Thm
+
+pub fn image_swap_fix_set() -> @hol_light_kernel.Thm
+
+pub fn image_swap_replace() -> @hol_light_kernel.Thm
+
+pub fn image_swap_replace_fresh() -> @hol_light_kernel.Thm
+
+pub fn in_complete_bipartite_edges() -> @hol_light_kernel.Thm
+
+pub fn in_complete_graph_edges() -> @hol_light_kernel.Thm
+
+pub fn in_contract_split_side() -> @hol_light_kernel.Thm
+
+pub fn in_convex_hull_supporting_hyperplane_ge() -> @hol_light_kernel.Thm
+
+pub fn in_convex_hull_supporting_plane_orientation() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_darts() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_darts_cyclic_dart() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_edges() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_indices() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_split_left_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_split_right_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn in_cyclic_vertices() -> @hol_light_kernel.Thm
+
+pub fn in_graph_branch_split_edges() -> @hol_light_kernel.Thm
+
+pub fn in_graph_component() -> @hol_light_kernel.Thm
+
+pub fn in_graph_component_edges() -> @hol_light_kernel.Thm
+
+pub fn in_graph_contract_edges() -> @hol_light_kernel.Thm
+
+pub fn in_graph_darts() -> @hol_light_kernel.Thm
+
+pub fn in_graph_face() -> @hol_light_kernel.Thm
+
+pub fn in_graph_faces() -> @hol_light_kernel.Thm
+
+pub fn in_graph_neighbors() -> @hol_light_kernel.Thm
+
+pub fn in_image_involution() -> @hol_light_kernel.Thm
+
+pub fn in_indexed_path_edges() -> @hol_light_kernel.Thm
+
+pub fn in_indexed_path_vertices() -> @hol_light_kernel.Thm
+
+pub fn in_induced_subgraph_edges() -> @hol_light_kernel.Thm
+
+pub fn in_open_unit_horizontal_segment() -> @hol_light_kernel.Thm
+
+pub fn in_outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn in_outgoing_darts_pair() -> @hol_light_kernel.Thm
+
+pub fn in_permutation_orbit() -> @hol_light_kernel.Thm
+
+pub fn in_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn in_unions_closure_inter() -> @hol_light_kernel.Thm
+
+pub fn in_unit_horizontal_segment() -> @hol_light_kernel.Thm
+
+pub fn incident_edges_equal_of_other_endpoint() -> @hol_light_kernel.Thm
+
+pub fn indexed_closing_edges_subset_cyclic() -> @hol_light_kernel.Thm
+
+pub fn indexed_closing_vertices_subset_cyclic() -> @hol_light_kernel.Thm
+
+pub fn indexed_offset_edges_subset_cyclic() -> @hol_light_kernel.Thm
+
+pub fn indexed_offset_vertices_subset_cyclic() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_avoids_other_branch_edge() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_edge_on_branch_vertices() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_edges() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_edges_0() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_edges_suc() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_vertices() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_vertices_0() -> @hol_light_kernel.Thm
+
+pub fn indexed_path_vertices_suc() -> @hol_light_kernel.Thm
+
+pub fn indexed_prefix_edges_subset_cyclic() -> @hol_light_kernel.Thm
+
+pub fn indexed_prefix_vertices_subset_cyclic() -> @hol_light_kernel.Thm
+
+pub fn induced_graph_contract_edges_away() -> @hol_light_kernel.Thm
+
+pub fn induced_graph_contract_edges_delete_merged() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_contract_away_subset() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_insert_deleted_pair() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_insert_included() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_mono() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_mono_vertices() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_union() -> @hol_light_kernel.Thm
+
+pub fn induced_subgraph_edges_vertex_mono() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_delete_last() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_delete_last_imp_inj_chain() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_indices_3() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_indices_cong() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_indices_mono() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_indices_ne() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_offset() -> @hol_light_kernel.Thm
+
+pub fn inj_cyclic_reverse() -> @hol_light_kernel.Thm
+
+pub fn inj_on_compose() -> @hol_light_kernel.Thm
+
+pub fn inj_on_subset() -> @hol_light_kernel.Thm
+
+pub fn inj_union_straight_line_embeddings_along_edge() -> @hol_light_kernel.Thm
+
+pub fn inter_edge_of_carrier_eq() -> @hol_light_kernel.Thm
+
+pub fn inter_subset_carrier_eq() -> @hol_light_kernel.Thm
+
+pub fn interior_union_eq_empty_left_closed() -> @hol_light_kernel.Thm
+
+pub fn involution_conjugate_fst_transitive() -> @hol_light_kernel.Thm
+
+pub fn involution_conjugate_reachable() -> @hol_light_kernel.Thm
+
+pub fn involution_image_conjugate_permutation_orbit() -> @hol_light_kernel.Thm
+
+pub fn involution_image_conjugate_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn involution_image_injective() -> @hol_light_kernel.Thm
+
+pub fn involution_image_permutation_orbit() -> @hol_light_kernel.Thm
+
+pub fn involution_image_permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn involution_iter_swap_composition() -> @hol_light_kernel.Thm
+
+pub fn iter_agrees_on() -> @hol_light_kernel.Thm
+
+pub fn iter_conjugate_involution() -> @hol_light_kernel.Thm
+
+pub fn iter_mod_periodic_point() -> @hol_light_kernel.Thm
+
+pub fn jordan_outside_component_of_intermediate_carrier() -> @hol_light_kernel.Thm
+
+pub fn k33_branch_model_obstructs_planarity() -> @hol_light_kernel.Thm
+
+pub fn k5_branch_model_obstructs_planarity() -> @hol_light_kernel.Thm
+
+pub fn kuratowski() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_alternating_edges() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_alternating_vertices() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_common_edges() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_common_vertices() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_euler() -> @hol_light_kernel.Thm
+
+pub fn kuratowski_straight_line() -> @hol_light_kernel.Thm
+
+pub fn linear_sparse_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn linear_spoke_interval() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn local_half_ball_component_frontier() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_cyclic_darts_eq() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_delete_ear() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_delete_last() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_delete_last_boundary() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_delete_last_boundary_internal() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_delete_last_chordless() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_delete_last_chordless_internal() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_fan_remainder() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_imp_boundary() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_internal_cofacial_heads_adjacent() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_internal_face_vertices_card_eq_3() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_internal_face_vertices_card_le_3() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_internal_face_vertices_card_le_4() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_internal_face_vertices_clique() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_last_internal_neighbor_faces() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_last_neighbor_chain() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_last_neighbor_cycle() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_last_neighbor_faces() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_last_oriented_neighbor_path() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_offset() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_recursive_triangulated_disk() -> @hol_light_kernel.Thm
+
+pub fn maximal_boundary_euler_rotation_triangle_high_degree_last() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_boundary_rotation() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_graph_extension() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_graph_extension_connected() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_cofacial_dart_heads_adjacent() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_extension() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_extension_connected() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_face_vertices_card_eq_3() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_face_vertices_card_le_3() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_face_vertices_card_le_4() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_face_vertices_clique() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_neighbor_cycle() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_nonempty_neighbor_cycle() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_oriented_neighbor_cycle() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_successive_neighbor_face() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_successive_neighbor_face_next() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_successive_neighbors_edge() -> @hol_light_kernel.Thm
+
+pub fn maximal_euler_planar_rotation_triangular_boundary() -> @hol_light_kernel.Thm
+
+pub fn maximal_kuratowski_free_graph_extension() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_card_3_recursive() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_cofacial_adjacent() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_edges_nonempty() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_every_face_triangular() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_every_face_triangular_cycle() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_extension() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_face_vertices_card_eq_3() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_face_vertices_card_le_3() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_face_vertices_clique() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_large_recursive() -> @hol_light_kernel.Thm
+
+pub fn maximal_planar_graph_plane_triangulated_disk() -> @hol_light_kernel.Thm
+
+pub fn mod_add_left_reduce() -> @hol_light_kernel.Thm
+
+pub fn mod_add_wrap_sub() -> @hol_light_kernel.Thm
+
+pub fn neighbor_path_from_reversed_cyclic_chain() -> @hol_light_kernel.Thm
+
+pub fn non_euler_planar_imp_non_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn nonoutside_component_subset_inside() -> @hol_light_kernel.Thm
+
+pub fn nsum_card_4_minimum_3_eq() -> @hol_light_kernel.Thm
+
+pub fn num_add_sub_right() -> @hol_light_kernel.Thm
+
+pub fn num_closing_interior_bound() -> @hol_light_kernel.Thm
+
+pub fn num_offset_bound() -> @hol_light_kernel.Thm
+
+pub fn open_connected_polygonal_connection() -> @hol_light_kernel.Thm
+
+pub fn open_connected_subset_eq_of_frontier_disjoint() -> @hol_light_kernel.Thm
+
+pub fn open_jordan_complement_component_eq_side() -> @hol_light_kernel.Thm
+
+pub fn open_polygonal_connection() -> @hol_light_kernel.Thm
+
+pub fn open_polygonal_connection_complement() -> @hol_light_kernel.Thm
+
+pub fn outgoing_dart_heads() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_empty_outside_vertices() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_eq_singleton_neighbor() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_fresh_vertex() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_insert_edge_left() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_insert_edge_right() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_subdivision_vertex() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_subset() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_tail_unique() -> @hol_light_kernel.Thm
+
+pub fn outgoing_darts_union() -> @hol_light_kernel.Thm
+
+pub fn pair_edge_image_in() -> @hol_light_kernel.Thm
+
+pub fn pair_edge_ne() -> @hol_light_kernel.Thm
+
+pub fn pair_false_inj() -> @hol_light_kernel.Thm
+
+pub fn pair_has_size_2() -> @hol_light_kernel.Thm
+
+pub fn pair_not_in_edge_star_image() -> @hol_light_kernel.Thm
+
+pub fn pair_set_eq() -> @hol_light_kernel.Thm
+
+pub fn pair_set_eq_cross() -> @hol_light_kernel.Thm
+
+pub fn pair_set_eq_distinct() -> @hol_light_kernel.Thm
+
+pub fn pair_set_eq_left() -> @hol_light_kernel.Thm
+
+pub fn pair_set_sym() -> @hol_light_kernel.Thm
+
+pub fn pair_true_not_in_false_image() -> @hol_light_kernel.Thm
+
+pub fn pairwise_adjacent_complete_graph_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn pairwise_disjoint_graph_faces() -> @hol_light_kernel.Thm
+
+pub fn paste_functions_on_two_point_intersection() -> @hol_light_kernel.Thm
+
+pub fn path_image_avoids_centre_from_sphere() -> @hol_light_kernel.Thm
+
+pub fn path_image_avoids_centre_to_sphere() -> @hol_light_kernel.Thm
+
+pub fn path_image_inter_cball_from_sphere() -> @hol_light_kernel.Thm
+
+pub fn path_image_inter_cball_to_sphere() -> @hol_light_kernel.Thm
+
+pub fn path_image_radialize() -> @hol_light_kernel.Thm
+
+pub fn path_image_radialized_edge() -> @hol_light_kernel.Thm
+
+pub fn path_image_subset_interior_until_finish() -> @hol_light_kernel.Thm
+
+pub fn permutation_cycle_splice() -> @hol_light_kernel.Thm
+
+pub fn permutation_cycle_splice_permutes() -> @hol_light_kernel.Thm
+
+pub fn permutation_cycle_splice_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_cycle_splice_transitive() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_apply() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_apply_in() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_fix() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_fixed_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_iter_off_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_permutes() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_transitive() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_transitive_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_after_consecutive_swap() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_after_swap() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_apply_in_different_keys() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_known_predecessors() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_permutes() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_preserves_old_orbit() -> @hol_light_kernel.Thm
+
+pub fn permutation_delete_two_transitive_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_orbit_transitive() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_permutes() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_preserves_key_transitive() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_transitive() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_transitive_restricted() -> @hol_light_kernel.Thm
+
+pub fn permutation_insert_two_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn permutation_iter_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_disjoint_union_distinct() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_disjoint_union_left() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_disjoint_union_right() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_eq() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_eq_if_agree() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_eq_on_permuted_set() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_fixed() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_image() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_membership_invariant() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_refl() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_subset() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_successor() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_sym() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_trans() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbit_two_cycle_subset() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_disjoint_union_transitive() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_distinct_by_invariant() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_eq_on() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_insert_fixed() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_swap_distinct() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_swap_le() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_swap_same() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_swap_subset() -> @hol_light_kernel.Thm
+
+pub fn permutation_orbits_two_point_surgery_le() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_affected_orbit_hits() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_coalesces_distinct_orbits() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_merged_affected_orbit() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_merged_orbits() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_merges_distinct_orbits() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_permutes() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_preserves_or_merges_orbit() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_splits_same_orbit() -> @hol_light_kernel.Thm
+
+pub fn permutation_swap_unaffected_orbit() -> @hol_light_kernel.Thm
+
+pub fn permutes_commutes_swap_outside() -> @hol_light_kernel.Thm
+
+pub fn permutes_iter() -> @hol_light_kernel.Thm
+
+pub fn permutes_iter_equal_imp_period() -> @hol_light_kernel.Thm
+
+pub fn planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_5_degenerate() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_componentwise_eq() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_contract_edge() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_edge_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_edge_subdivision_imp() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_euler_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_euler_rotations() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_polygonal() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_polygonally_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_recursive_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_recursive_triangulation() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_straight_line() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_eq_straight_line_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_image() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_image_eq() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_imp_euler_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_imp_polygonally_planar() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_imp_recursive_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_insert_cofacial_edge() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_low_degree() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_minor() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_singleton_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_subdivision_imp() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_subgraph() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_subset_edges() -> @hol_light_kernel.Thm
+
+pub fn planar_graph_topological_subgraph() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_anr() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_closed() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_compact() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_complement_frontier_cover() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_delete_vertex_point_on_incident_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_delete_vertex_subset_obstacles() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_edge_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_empty_interior() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_enr() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_mono() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_point_incident_component() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_union() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_carrier_vertex_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_closed_side_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_closed_side_vertices_inter() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_closed_side_vertices_union() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_cycle_carrier_decomposition() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_component_adjoins_point() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_incident_component_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_incident_components_merge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_incident_edge_remainder_connected() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_incident_face_vertex() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_new_face_vertex_old_face() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_other_component_persists() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_point_away_from_removed_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_delete_vertex_removed_carrier_subset_component() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_chord_boundary_arcs() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_chord_explicit_cycle_carriers() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_chord_explicit_side_boundaries() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_chord_explicit_theta() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_chord_inter_cycle_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_chordless_cycle_induced_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_closed_side_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_closed_side_edge_partition() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_closed_side_induced_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_closed_side_induced_carriers() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_closed_side_induced_edge_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_carrier_subset_closed_side_induced_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_carrier_vertex_set() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_chain_endpoints() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_chain_inter_closing() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_chain_inter_closing_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_chain_paths() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_prefix_arc() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_prefix_inter_next() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_vertices_subset_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_cycle_vertices_subset_closed_side() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_dart_path() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_delete_vertex_point_outside_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_disjoint_polygonal_middles() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_disjoint_radialized_darts() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_disjoint_radialized_edges() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_disjoint_trimmed_polygonal_middles() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_at_most_two_incident_components() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_at_most_two_incident_faces() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_compact() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_component_frontier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_connected() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_empty_interior() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_endpoint_member() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_endpoints() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_incident_component_frontier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_incident_face() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_incident_face_choice() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_inter() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_inter_cycle_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_inter_delete_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_inter_delete_vertex_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_interior_nonempty() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_member_point() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edge_unions_inter() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edges_inter_empty() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_edges_inter_sing() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_face_contains_edge_interior() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_face_frontier_subset_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_face_frontier_subset_induced_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_face_vertices_card_ge_2() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_face_vertices_subset_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_frontier_edge_subset_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_imp_polygonal_embedding() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_insert_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_jordan_side_incident_component() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_k4_branch_intersections() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_k4_has_interior_vertex() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_k4_interior_vertex_not_cofacial() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_k4_not_cofacial() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_other_incident_face_unique() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_simple_cycle_jordan_exact() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_subset_edges() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_triangular_face_edge_frontier() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_triangular_face_frontier_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_triangular_face_jordan_side() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_triangular_face_opposite_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_two_edge_arc() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_vertex_incident_component() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_embedding_vertex_on_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_adjacent_at() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_adjacent_at_irrefl() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_adjacent_at_sym() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_adjacent_cycle_edge_selection() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_adjacent_cycle_edges_inj() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_component_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_vertices_restrict() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_face_vertices_subset_closed_side() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_incident_faces() -> @hol_light_kernel.Thm
+
+pub fn plane_graph_theta_closed_side_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_bezier_arc_tangent_arc() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_cyclic() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_cyclic2() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_dot() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_eq_0_collinear() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_first_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_last_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_pair() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_pair_pos() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_right() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_right_pos() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_tangent() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_tangent_control() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_tangent_curve() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_tangent_pos() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_triple() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_quadratic_bezier_triple_pos() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_refl() -> @hol_light_kernel.Thm
+
+pub fn plane_orientation_swap() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_boundary_chord_inter_inside() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_boundary_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_card_3_recursive() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_carrier_subset_closed_inside() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_explicit_side_components() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_explicit_side_disks() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_explicit_side_outer_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_explicit_side_partitions() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_explicit_split() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_inter_inside() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_split_unbounded_recursive_step() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chord_unbounded_recursive_step() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chordless_outer_frontier_edges_at_last() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_chordless_unbounded_recursive_step() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_common_face_adjacent_or_boundary() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_last_chordless() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_last_large_incident_face_cycle() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_last_outer_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_last_two_incident_faces() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_last_with_neighbor_path() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_boundary_neighbors_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_face_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_incident_face_closure_cover() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_incident_face_subset() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_incident_face_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_other_face_triangular() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_delete_vertex_outer_component() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_edge_outer_frontier_small() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_adjacency_connected() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_adjacency_degree_2() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_adjacency_spanning_cycle_outer() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_adjacency_spanning_path() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_adjacency_spanning_path_outer() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_cycle_edges_enumerate() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_cycle_neighbor_path() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_cycle_outer_edge_pair() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_degree_at_least_2() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_edge_cycle_outer() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_frontier_edge_choice() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_opposites_distinct() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_patch_intersection_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_path_endpoints_adjacent() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_path_endpoints_adjacent_chordless() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_shared_two_edges_exhaust() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_shared_two_edges_neighbors() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_face_spanning_cycle_outer_chordless() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_incident_faces_cross_partition() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_indexed_boundary_chord_inter_inside() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_induced_closed_side() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_internal_face_incident_edge_endpoints_adjacent() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_internal_face_two_edge_adjacencies() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_internal_incident_face_degree_at_least_2() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_invariants() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_last_incident_faces_card_at_least_2() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_nonincident_face_persists() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_offset() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_edge_opposite_face_frontier() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_eq_jordan_side() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_face_two_edge_adjacencies_frontier() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_frontier_edge_at_last() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_frontier_subset_induced_carrier() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_incident_face() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_outer_jordan_side() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_triangular_boundary_two_faces_vertices() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_triangular_face_opposite_edge() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_two_faces_boundary_length() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_two_incident_faces_data() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_unbounded_recursive() -> @hol_light_kernel.Thm
+
+pub fn plane_triangulated_disk_unbounded_recursive_step_guarded() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_imp_arc() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_in_open_connected() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_linepath() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_middle_outside_disjoint_cballs() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_radialize_between_disjoint_cballs() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_radialized_edge() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_reversepath() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_subpath() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_subpath_to_frontier() -> @hol_light_kernel.Thm
+
+pub fn polygonal_arc_subset_union() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_ball() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_imp_in() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_linepath() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_mono() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_refl() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_sym() -> @hol_light_kernel.Thm
+
+pub fn polygonal_connection_trans() -> @hol_light_kernel.Thm
+
+pub fn polygonal_plane_graph_embedding() -> @hol_light_kernel.Thm
+
+pub fn polygonally_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn polygonally_planar_imp_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn prescribed_triangle_straight_line_embedding() -> @hol_light_kernel.Thm
+
+pub fn quadratic_bezier() -> @hol_light_kernel.Thm
+
+pub fn quadratic_bezier_0() -> @hol_light_kernel.Thm
+
+pub fn quadratic_bezier_1() -> @hol_light_kernel.Thm
+
+pub fn quadratic_bezier_in_convex_hull_3() -> @hol_light_kernel.Thm
+
+pub fn quadratic_bezier_tangent() -> @hol_light_kernel.Thm
+
+pub fn radial_segment_at_graph_vertex_inter_vertices() -> @hol_light_kernel.Thm
+
+pub fn radial_segment_disjoint_edge_middle() -> @hol_light_kernel.Thm
+
+pub fn radial_segment_disjoint_set_at_other_sphere_point() -> @hol_light_kernel.Thm
+
+pub fn radial_segment_disjoint_set_outside_cball() -> @hol_light_kernel.Thm
+
+pub fn radial_segment_inter_sphere() -> @hol_light_kernel.Thm
+
+pub fn radial_segment_subset_cball() -> @hol_light_kernel.Thm
+
+pub fn radial_segments_at_graph_vertices_inter() -> @hol_light_kernel.Thm
+
+pub fn radial_segments_inter() -> @hol_light_kernel.Thm
+
+pub fn radialized_edge() -> @hol_light_kernel.Thm
+
+pub fn radialized_edge_endpoints() -> @hol_light_kernel.Thm
+
+pub fn radialized_edge_incident_pair() -> @hol_light_kernel.Thm
+
+pub fn radialized_edge_inter_vertices() -> @hol_light_kernel.Thm
+
+pub fn radialized_edge_other_endpoint() -> @hol_light_kernel.Thm
+
+pub fn radialized_edge_other_endpoint_pair() -> @hol_light_kernel.Thm
+
+pub fn radialized_edges_inter() -> @hol_light_kernel.Thm
+
+pub fn radialized_middle_avoids_edge_polygonal_obstacles() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_eq_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_eq_straight_line_planar() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_image() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_image_eq() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_imp_straight_line_planar() -> @hol_light_kernel.Thm
+
+pub fn recursive_planar_graph_subset_edges() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_3_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_3_exposed_plane_disk() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_3_imp_straight_line_planar() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_3_maximal_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_boundary_cycle() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_boundary_euler_rotation() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_boundary_euler_rotation_exists() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_cap() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_cases() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_cong() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_delete_boundary_vertex() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_delete_last_image() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_edge_count() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_embedding_strong() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_image() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_image_insert() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_image_insert_rule() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_image_split_rule() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_image_union() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_induct() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_insert_boundary_subset() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_insert_image_inj() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_invariants() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_offset() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_offset_fresh() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_rules() -> @hol_light_kernel.Thm
+
+pub fn recursive_triangulated_disk_straight_line_embedding() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list_head_neighbors() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list_head_remainder() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list_new_edge() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list_new_edge_not_in_base() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list_tail() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_list_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_set_endpoints() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_set_subset() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_set_with_base_subset() -> @hol_light_kernel.Thm
+
+pub fn relative_rooted_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn relpow_imp_simple_indexed_path() -> @hol_light_kernel.Thm
+
+pub fn restricted_graph_split_rotation() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_image() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_iter() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_outgoing_image() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_permutes() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transitive() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transitive_on() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport_image() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport_iter() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport_orbit() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport_orbits() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport_outside() -> @hol_light_kernel.Thm
+
+pub fn restricted_permutation_transport_permutes() -> @hol_light_kernel.Thm
+
+pub fn reverse_dart() -> @hol_light_kernel.Thm
+
+pub fn reverse_dart_avoids_subdivision_pairs() -> @hol_light_kernel.Thm
+
+pub fn reverse_dart_involution() -> @hol_light_kernel.Thm
+
+pub fn reverse_dart_no_fixedpoint() -> @hol_light_kernel.Thm
+
+pub fn reverse_dart_pair() -> @hol_light_kernel.Thm
+
+pub fn root_in_rooted_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_list() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_list_card_edges() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_list_card_vertices() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_list_new_edge() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_list_tail() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_list_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_next_dart_orbits_distinct() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_reversal() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_reversal_eq_graph_reverse_dart() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_reversal_orbit_count() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_reversal_preserves_vertices() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_reversal_rotation_permutes() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_rotation_preserves_vertices() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_set() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_set_endpoints() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_set_subset() -> @hol_light_kernel.Thm
+
+pub fn rooted_edge_vertices() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_base_reachable() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_dart() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_dart_endpoints_distinct() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_dart_injective() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_dart_reverse() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_edge() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_edges() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_permutation() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_permutation_covers_vertex() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_permutation_orbits_distinct() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_permutation_permutes() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_permutation_tail() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_rotation() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_vertex() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_vertex_fiber_transitive() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_vertex_invariant() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_vertex_reaches_base() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_vertices() -> @hol_light_kernel.Thm
+
+pub fn rotation_split_vertices_eq() -> @hol_light_kernel.Thm
+
+pub fn rtc_stays_in_single_edge_endpoints() -> @hol_light_kernel.Thm
+
+pub fn segment_inter_convex_hull_supporting_edge_orientation() -> @hol_light_kernel.Thm
+
+pub fn segment_inter_convex_hull_supporting_plane_orientation() -> @hol_light_kernel.Thm
+
+pub fn segment_inter_convex_hull_supporting_plane_orientation_le() -> @hol_light_kernel.Thm
+
+pub fn set_subset_delete_union() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_3_distinct_vertices_edge() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_3_induced_edges() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_3_two_edges_at_vertex() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_carrier_subset_induced_carrier() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_chain_edge_ne_closing() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_chain_edges_distinct() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_closing_edge() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_cong() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_consecutive_edge() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_cyclic_dart() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_cyclic_darts_eq_offset() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_cyclic_delete_last() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_delete_last_induced() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_delete_last_induced_of_chain() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_insert_last_vertex() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_last_boundary_data() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_mono() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_no_chords_eq_induced_edges() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_offset() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_split_left() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_split_left_oriented() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_split_right() -> @hol_light_kernel.Thm
+
+pub fn simple_graph_cycle_union_split() -> @hol_light_kernel.Thm
+
+pub fn snd_reverse_dart() -> @hol_light_kernel.Thm
+
+pub fn snd_rotation_split_dart() -> @hol_light_kernel.Thm
+
+pub fn sparse_spoke_exclusive_point() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_apex() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_delete_last() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_injective() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_last() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_one_vertices_superset() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_outside_vertex() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_penultimate() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_prefix() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_zero() -> @hol_light_kernel.Thm
+
+pub fn split_fan_boundary_zero_vertices_subset() -> @hol_light_kernel.Thm
+
+pub fn spoke_exclusive_point() -> @hol_light_kernel.Thm
+
+pub fn standard_triangle_strictly_convex() -> @hol_light_kernel.Thm
+
+pub fn standard_triangle_support() -> @hol_light_kernel.Thm
+
+pub fn straight_edge() -> @hol_light_kernel.Thm
+
+pub fn straight_edge_pair() -> @hol_light_kernel.Thm
+
+pub fn straight_edge_subset_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_edge_chord_endpoint() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_eq_on_vertices() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_imp_plane_graph_embedding() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_imp_polygonal_plane_graph_embedding() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_insert_vertex_bezier_chain() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_insert_vertex_star() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_insert_vertex_star_outside_hull() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_ray_inter_edge() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_subset_edges() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_supporting_unbounded_face() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_triangle() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_union() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_union_along_edge() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embedding_union_strictly_convex_cycle_split() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embeddings_along_edge_cross_inj() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embeddings_along_edge_inter_edges() -> @hol_light_kernel.Thm
+
+pub fn straight_line_embeddings_along_edge_inter_vertices() -> @hol_light_kernel.Thm
+
+pub fn straight_line_graph_carrier_subset_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_5_degenerate() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_componentwise_eq() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_contract_edge() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_delete_edge() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_edge_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_edge_bound() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_image() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_image_eq() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_induced_subgraph() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_low_degree() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_minor() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_singleton_amalgamation() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_graph_subgraph() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_imp_planar_graph() -> @hol_light_kernel.Thm
+
+pub fn straight_line_planar_imp_polygonally_planar() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_3_exists() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_arc_tangent_at_old_vertex() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_arc_tangent_control() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_chain_control_pair() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_chain_fan_hull() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_chain_fan_inter() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_control_outside_hull_general() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_fan_hull() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_first_endpoint_eq() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_first_endpoint_fan_hull() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_first_endpoint_side() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_last_endpoint_eq() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_last_endpoint_fan_hull() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_last_endpoint_side() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_tangent_eq() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_tangent_side() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_uniform() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_zero_chord_eq() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_zero_chord_side() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_bezier_refined_zero_endpoint_fan_hull() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_last_triangle() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_quadratic_bezier_orientations() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_quadratic_bezier_pair() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_quadratic_bezier_right() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_quadratic_bezier_tangent_at_old_vertex() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_quadratic_bezier_triple() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_hulls_inter() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_left() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_left_orientation() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_left_side() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_right() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_right_orientation() -> @hol_light_kernel.Thm
+
+pub fn strictly_convex_cycle_split_right_side() -> @hol_light_kernel.Thm
+
+pub fn subdivision_darts_distinct() -> @hol_light_kernel.Thm
+
+pub fn subdivision_new_edges_disjoint() -> @hol_light_kernel.Thm
+
+pub fn subdivision_pair_set_eq() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_fst() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_image() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_involution() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_involution_apply() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_other() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_reverse_retained() -> @hol_light_kernel.Thm
+
+pub fn subdivision_tail_swap_values() -> @hol_light_kernel.Thm
+
+pub fn subdivision_vertices_distinct() -> @hol_light_kernel.Thm
+
+pub fn swap_injective() -> @hol_light_kernel.Thm
+
+pub fn swap_involution_apply() -> @hol_light_kernel.Thm
+
+pub fn swap_permutation_delete_cancel() -> @hol_light_kernel.Thm
+
+pub fn swap_permutation_delete_splice() -> @hol_light_kernel.Thm
+
+pub fn swap_preserves_key() -> @hol_light_kernel.Thm
+
+pub fn theta_split_closed_sides() -> @hol_light_kernel.Thm
+
+pub fn three_ordered_indices() -> @hol_light_kernel.Thm
+
+pub fn three_path_extension_edges() -> @hol_light_kernel.Thm
+
+pub fn three_path_extension_edges_subset() -> @hol_light_kernel.Thm
+
+pub fn three_path_extension_vertices() -> @hol_light_kernel.Thm
+
+pub fn triangle_cyclic_edge_at_0() -> @hol_light_kernel.Thm
+
+pub fn triangle_cyclic_edge_at_1() -> @hol_light_kernel.Thm
+
+pub fn triangle_cyclic_edge_at_2() -> @hol_light_kernel.Thm
+
+pub fn triangle_incident_edge_choice() -> @hol_light_kernel.Thm
+
+pub fn triangle_offset_last() -> @hol_light_kernel.Thm
+
+pub fn triangle_rotation() -> @hol_light_kernel.Thm
+
+pub fn triangle_rotation_values() -> @hol_light_kernel.Thm
+
+pub fn triangular_cycle_delete_vertex_neighbors() -> @hol_light_kernel.Thm
+
+pub fn triangular_simple_graph_cycle_clique() -> @hol_light_kernel.Thm
+
+pub fn two_choices_cover() -> @hol_light_kernel.Thm
+
+pub fn two_edge_path_reverse() -> @hol_light_kernel.Thm
+
+pub fn two_element_set_disjoint() -> @hol_light_kernel.Thm
+
+pub fn two_point_transitive_values() -> @hol_light_kernel.Thm
+
+pub fn two_standard_plane_points_has_size() -> @hol_light_kernel.Thm
+
+pub fn two_vertex_neighbor_path() -> @hol_light_kernel.Thm
+
+pub fn unbounded_connected_frontier_avoids_jordan_inside() -> @hol_light_kernel.Thm
+
+pub fn unbounded_connected_frontier_avoids_two_arc_inside() -> @hol_light_kernel.Thm
+
+pub fn union3_inter_union3() -> @hol_light_kernel.Thm
+
+pub fn unions_cyclic_split_boundary_edges_inter() -> @hol_light_kernel.Thm
+
+pub fn unions_cyclic_split_left_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn unions_cyclic_split_right_boundary_edges() -> @hol_light_kernel.Thm
+
+pub fn unions_graph_faces() -> @hol_light_kernel.Thm
+
+pub fn unit_horizontal_segment_at_most_two_incident_components() -> @hol_light_kernel.Thm
+
+pub fn unit_horizontal_segment_frontier() -> @hol_light_kernel.Thm
+
+pub fn unit_horizontal_segment_frontier_locally() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_delete_rotation_exit_dart() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_delete_vertex_exits_cofacial() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_delete_vertex_neighbors_on_face_cycle() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_euler_planar_face_cyclic_walk() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_euler_planar_rotation_face_tail_injective() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_component_neighbor() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_component_path() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_component_path_in() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_delete_vertex() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_edges_nonempty() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_not_3_connected_separator_pair() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_separator_component_complement() -> @hol_light_kernel.Thm
+
+pub fn vertex_2_connected_graph_separator_component_side() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_euler_planar_delete_vertex_face_cycle() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_euler_planar_graph_eq_kuratowski_free() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_component_add_pair_delete_connected() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_contract_2_connected() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_contract_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_contract_small_separator() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_contractible_edge() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_delete_pair() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_delete_vertex_2_connected() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_failed_contraction_separator() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_has_adjacent_separator_component() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_minimum_degree() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_neighbor_away() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_graph_separator_component_neighbor() -> @hol_light_kernel.Thm
+
+pub fn vertex_3_connected_kuratowski_free_euler_planar() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_card() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_connected() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_contract() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_delete_lt() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_eq_no_small_separator() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_finite_simple() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_has_edge() -> @hol_light_kernel.Thm
+
+pub fn vertex_k_connected_graph_mono() -> @hol_light_kernel.Thm
+
+pub fn wagner() -> @hol_light_kernel.Thm
+
+pub fn wagner_branch() -> @hol_light_kernel.Thm
+
+pub fn wagner_branch_euler() -> @hol_light_kernel.Thm
+
+pub fn wagner_branch_straight_line() -> @hol_light_kernel.Thm
+
+pub fn wagner_euler() -> @hol_light_kernel.Thm
+
+pub fn wagner_straight_line() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

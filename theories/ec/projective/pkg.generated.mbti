@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/projective"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn projective_0() -> @hol_light_kernel.Thm
+
+pub fn projective_add() -> @hol_light_kernel.Thm
+
+pub fn projective_curve() -> @hol_light_kernel.Thm
+
+pub fn projective_curve_add() -> @hol_light_kernel.Thm
+
+pub fn projective_curve_imp_point() -> @hol_light_kernel.Thm
+
+pub fn projective_curve_neg() -> @hol_light_kernel.Thm
+
+pub fn projective_eq() -> @hol_light_kernel.Thm
+
+pub fn projective_eq_add() -> @hol_light_kernel.Thm
+
+pub fn projective_eq_neg() -> @hol_light_kernel.Thm
+
+pub fn projective_neg() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_add() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_curve() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_curve_eq() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_eq() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_neg() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_of_projective() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_point() -> @hol_light_kernel.Thm
+
+pub fn projective_of_weierstrass_point_eq() -> @hol_light_kernel.Thm
+
+pub fn projective_point() -> @hol_light_kernel.Thm
+
+pub fn projective_point_add() -> @hol_light_kernel.Thm
+
+pub fn projective_point_neg() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_add() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_add_of_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_curve() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_eq() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_neg() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_neg_of_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_of_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn weierstrass_of_projective_point() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/safetyliveness"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn liveness() -> @hol_light_kernel.Thm
+
+pub fn liveness_v1() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn safety() -> @hol_light_kernel.Thm
+
+pub fn safety_liveness_decomposition() -> @hol_light_kernel.Thm
+
+pub fn safety_v1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

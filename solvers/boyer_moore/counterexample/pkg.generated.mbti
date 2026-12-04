@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/boyer_moore/counterexample"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn counter_check(Int64, @hol_light_kernel.Term) -> Bool raise
+
+pub fn counter_check_n(Int64, Int64, @hol_light_kernel.Term) -> Bool raise
+
+pub fn counter_check_num() -> @ref.Ref[Int64]
+
+pub fn counter_check_once(Int64, @hol_light_kernel.Term) -> Bool raise
+
+pub fn counter_checks(Int64) -> Unit
+
+pub fn counterexamples() -> @ref.Ref[Int64]
+
+pub fn hl_rewrite_ground_term(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn hl_rewrite_ground_term_p(@hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn inc_counterexamples(Unit) -> Unit
+
+pub fn inst_type(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @hol_light_kernel.HolType) -> @hol_light_kernel.HolType
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn random_example(Int64) -> ((@hol_light_kernel.HolType) -> @hol_light_kernel.Term raise) raise
+
+pub fn random_grounding(Int64, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
+
+pub fn shell_type_match(@hol_light_kernel.HolType) -> @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)] raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/complex/complex_real"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn grobner_real_arith(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

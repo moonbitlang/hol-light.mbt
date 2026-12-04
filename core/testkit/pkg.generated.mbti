@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/testkit"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn check_axioms() -> Unit raise
+
+pub fn normalize_counters(String) -> String
+
+pub fn normalize_times(String) -> String
+
+pub fn ocaml_escaped(String) -> String
+
+pub fn release_output() -> Unit
+
+pub fn start_trace() -> Unit
+
+pub fn sthm(@hol_light_kernel.Thm) -> String
+
+pub fn stm(@hol_light_kernel.Term) -> String
+
+pub fn sty(@hol_light_kernel.HolType) -> String
+
+// Errors
+
+// Types and methods
+pub struct Log {
+  // private fields
+}
+pub fn Log::attempt(Self, String, () -> String raise) -> Unit
+pub fn Log::capture_reports(Self) -> Unit
+pub fn Log::capture_stdout(Self) -> Unit
+pub fn Log::contents(Self) -> String
+pub fn Log::new() -> Self
+pub fn Log::out(Self, String) -> Unit
+pub fn Log::probe_counters(Self) -> Unit
+pub fn Log::show_theory_output(Self, String) -> Unit
+pub fn Log::show_theory_trace(Self, String) -> Unit
+pub fn Log::show_trace(Self, String) -> Unit
+
+// Type aliases
+
+// Traits

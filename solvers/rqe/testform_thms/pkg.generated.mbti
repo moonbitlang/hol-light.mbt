@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/testform_thms"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn and_thm_nn() -> @hol_light_kernel.Thm
+
+pub fn and_thm_np() -> @hol_light_kernel.Thm
+
+pub fn and_thm_pn() -> @hol_light_kernel.Thm
+
+pub fn and_thm_pp() -> @hol_light_kernel.Thm
+
+pub fn eq_ge_thm() -> @hol_light_kernel.Thm
+
+pub fn eq_gt_thm() -> @hol_light_kernel.Thm
+
+pub fn eq_le_thm() -> @hol_light_kernel.Thm
+
+pub fn eq_lt_thm() -> @hol_light_kernel.Thm
+
+pub fn f_thm() -> @hol_light_kernel.Thm
+
+pub fn gt_eq_thm() -> @hol_light_kernel.Thm
+
+pub fn gt_ge_thm() -> @hol_light_kernel.Thm
+
+pub fn gt_le_thm() -> @hol_light_kernel.Thm
+
+pub fn gt_lt_thm() -> @hol_light_kernel.Thm
+
+pub fn iff_thm_nn() -> @hol_light_kernel.Thm
+
+pub fn iff_thm_np() -> @hol_light_kernel.Thm
+
+pub fn iff_thm_pn() -> @hol_light_kernel.Thm
+
+pub fn iff_thm_pp() -> @hol_light_kernel.Thm
+
+pub fn imp_thm_n() -> @hol_light_kernel.Thm
+
+pub fn imp_thm_pn() -> @hol_light_kernel.Thm
+
+pub fn imp_thm_pp() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn lt_eq_thm() -> @hol_light_kernel.Thm
+
+pub fn lt_ge_thm() -> @hol_light_kernel.Thm
+
+pub fn lt_gt_thm() -> @hol_light_kernel.Thm
+
+pub fn lt_le_thm() -> @hol_light_kernel.Thm
+
+pub fn neg_thm_n() -> @hol_light_kernel.Thm
+
+pub fn neg_thm_p() -> @hol_light_kernel.Thm
+
+pub fn not_exists_conj_thm() -> @hol_light_kernel.Thm
+
+pub fn or_thm_nn() -> @hol_light_kernel.Thm
+
+pub fn or_thm_p() -> @hol_light_kernel.Thm
+
+pub fn or_thm_q() -> @hol_light_kernel.Thm
+
+pub fn t_thm() -> @hol_light_kernel.Thm
+
+pub fn testform_itlem() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

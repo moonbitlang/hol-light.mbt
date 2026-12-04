@@ -1,0 +1,107 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/pick"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn arc_polygonal_path_imp_distinct() -> @hol_light_kernel.Thm
+
+pub fn collinear_imp_negligible() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_3_0() -> @hol_light_kernel.Thm
+
+pub fn distinguishing_rotation_exists() -> @hol_light_kernel.Thm
+
+pub fn distinguishing_rotation_exists_pair() -> @hol_light_kernel.Thm
+
+pub fn distinguishing_rotation_exists_polygon() -> @hol_light_kernel.Thm
+
+pub fn finite_bounded_integer_points() -> @hol_light_kernel.Thm
+
+pub fn finite_triangle_integer_points() -> @hol_light_kernel.Thm
+
+pub fn integral_basis_unimodular() -> @hol_light_kernel.Thm
+
+pub fn integral_vector() -> @hol_light_kernel.Thm
+
+pub fn integral_vector_add() -> @hol_light_kernel.Thm
+
+pub fn integral_vector_add_lcancel() -> @hol_light_kernel.Thm
+
+pub fn integral_vector_stdbasis() -> @hol_light_kernel.Thm
+
+pub fn integral_vector_sub() -> @hol_light_kernel.Thm
+
+pub fn integral_vector_vec() -> @hol_light_kernel.Thm
+
+pub fn interior_convex_hull_3_0() -> @hol_light_kernel.Thm
+
+pub fn linear_integral_vector() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn measure_convex_hull_2_trivial() -> @hol_light_kernel.Thm
+
+pub fn negligible_segment_2() -> @hol_light_kernel.Thm
+
+pub fn parity_lemma() -> @hol_light_kernel.Thm
+
+pub fn path_image_polygonal_path_rotate() -> @hol_light_kernel.Thm
+
+pub fn path_image_polygonal_path_subset_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn path_image_polygonal_path_subset_segments() -> @hol_light_kernel.Thm
+
+pub fn path_polygonal_path() -> @hol_light_kernel.Thm
+
+pub fn pathfinish_polygonal_path() -> @hol_light_kernel.Thm
+
+pub fn pathstart_polygonal_path() -> @hol_light_kernel.Thm
+
+pub fn pick() -> @hol_light_kernel.Thm
+
+pub fn pick_elementary_triangle() -> @hol_light_kernel.Thm
+
+pub fn pick_elementary_triangle_0() -> @hol_light_kernel.Thm
+
+pub fn pick_triangle() -> @hol_light_kernel.Thm
+
+pub fn pick_triangle_alt() -> @hol_light_kernel.Thm
+
+pub fn pick_triangle_flat() -> @hol_light_kernel.Thm
+
+pub fn polygon_chop_in_two() -> @hol_light_kernel.Thm
+
+pub fn polygonal_path() -> @hol_light_kernel.Thm
+
+pub fn polygonal_path_cons_cons() -> @hol_light_kernel.Thm
+
+pub fn polygonal_path_linear_image() -> @hol_light_kernel.Thm
+
+pub fn polygonal_path_translation() -> @hol_light_kernel.Thm
+
+pub fn properties_polygonal_path_snoc() -> @hol_light_kernel.Thm
+
+pub fn rotate_list_to_front_0() -> @hol_light_kernel.Thm
+
+pub fn rotate_list_to_front_1() -> @hol_light_kernel.Thm
+
+pub fn set_of_list_polygonal_path_rotate() -> @hol_light_kernel.Thm
+
+pub fn simple_path_polygonal_path_rotate() -> @hol_light_kernel.Thm
+
+pub fn triangle_additive_decomposition() -> @hol_light_kernel.Thm
+
+pub fn triangle_decomposition() -> @hol_light_kernel.Thm
+
+pub fn vertices_in_path_image_polygonal_path() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

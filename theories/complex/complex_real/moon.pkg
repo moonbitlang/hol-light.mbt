@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light_theories/complex/complexnumbers",
+  "moonbitlang/hol_light_theories/complex/complex_grobner",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "complex_real.mbt" ])

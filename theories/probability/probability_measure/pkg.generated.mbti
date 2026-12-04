@@ -1,0 +1,201 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/probability/probability_measure"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn absolutely_continuous() -> @hol_light_kernel.Thm
+
+pub fn absolutely_continuous_jordan() -> @hol_light_kernel.Thm
+
+pub fn absolutely_continuous_subset() -> @hol_light_kernel.Thm
+
+pub fn bayes_theorem() -> @hol_light_kernel.Thm
+
+pub fn borel_in_sigma_algebra() -> @hol_light_kernel.Thm
+
+pub fn cond_prob() -> @hol_light_kernel.Thm
+
+pub fn cond_prob_bounds() -> @hol_light_kernel.Thm
+
+pub fn extract_positive_subset() -> @hol_light_kernel.Thm
+
+pub fn hahn_decomposition() -> @hol_light_kernel.Thm
+
+pub fn hahn_pos_set() -> @hol_light_kernel.Thm
+
+pub fn hahn_pos_set_works() -> @hol_light_kernel.Thm
+
+pub fn image_numseg_in_events() -> @hol_light_kernel.Thm
+
+pub fn inters_compl_unions() -> @hol_light_kernel.Thm
+
+pub fn jordan_decomposition() -> @hol_light_kernel.Thm
+
+pub fn jordan_neg() -> @hol_light_kernel.Thm
+
+pub fn jordan_neg_absolutely_continuous() -> @hol_light_kernel.Thm
+
+pub fn jordan_neg_nonneg() -> @hol_light_kernel.Thm
+
+pub fn jordan_neg_signed_measure() -> @hol_light_kernel.Thm
+
+pub fn jordan_pos() -> @hol_light_kernel.Thm
+
+pub fn jordan_pos_absolutely_continuous() -> @hol_light_kernel.Thm
+
+pub fn jordan_pos_nonneg() -> @hol_light_kernel.Thm
+
+pub fn jordan_pos_signed_measure() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn negative_set() -> @hol_light_kernel.Thm
+
+pub fn negative_set_empty() -> @hol_light_kernel.Thm
+
+pub fn negative_set_subset() -> @hol_light_kernel.Thm
+
+pub fn negative_set_union() -> @hol_light_kernel.Thm
+
+pub fn not_positive_has_neg_inv() -> @hol_light_kernel.Thm
+
+pub fn positive_set() -> @hol_light_kernel.Thm
+
+pub fn positive_set_countable_union() -> @hol_light_kernel.Thm
+
+pub fn positive_set_empty() -> @hol_light_kernel.Thm
+
+pub fn positive_set_monotone() -> @hol_light_kernel.Thm
+
+pub fn positive_set_subset() -> @hol_light_kernel.Thm
+
+pub fn positive_set_union() -> @hol_light_kernel.Thm
+
+pub fn prob() -> @hol_light_kernel.Thm
+
+pub fn prob_additive() -> @hol_light_kernel.Thm
+
+pub fn prob_carrier() -> @hol_light_kernel.Thm
+
+pub fn prob_carrier_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_compl() -> @hol_light_kernel.Thm
+
+pub fn prob_compl_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_countable_inters_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_countable_union_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_countably_additive() -> @hol_light_kernel.Thm
+
+pub fn prob_diff() -> @hol_light_kernel.Thm
+
+pub fn prob_diff_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_diff_subset() -> @hol_light_kernel.Thm
+
+pub fn prob_empty() -> @hol_light_kernel.Thm
+
+pub fn prob_empty_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_event_subset() -> @hol_light_kernel.Thm
+
+pub fn prob_events() -> @hol_light_kernel.Thm
+
+pub fn prob_finite_union_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_inclusion_exclusion() -> @hol_light_kernel.Thm
+
+pub fn prob_inter_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_inter_lower_bound() -> @hol_light_kernel.Thm
+
+pub fn prob_is_signed_measure() -> @hol_light_kernel.Thm
+
+pub fn prob_le_1() -> @hol_light_kernel.Thm
+
+pub fn prob_mono() -> @hol_light_kernel.Thm
+
+pub fn prob_one_inter() -> @hol_light_kernel.Thm
+
+pub fn prob_one_union() -> @hol_light_kernel.Thm
+
+pub fn prob_positive() -> @hol_light_kernel.Thm
+
+pub fn prob_space() -> @hol_light_kernel.Thm
+
+pub fn prob_space_extract() -> @hol_light_kernel.Thm
+
+pub fn prob_space_sigma_algebra() -> @hol_light_kernel.Thm
+
+pub fn prob_space_tybij() -> @hol_light_kernel.Thm
+
+pub fn prob_subadditive() -> @hol_light_kernel.Thm
+
+pub fn prob_subadditive_3() -> @hol_light_kernel.Thm
+
+pub fn prob_subadditive_finite() -> @hol_light_kernel.Thm
+
+pub fn prob_symmetric_difference() -> @hol_light_kernel.Thm
+
+pub fn prob_total_two() -> @hol_light_kernel.Thm
+
+pub fn prob_union() -> @hol_light_kernel.Thm
+
+pub fn prob_union_3() -> @hol_light_kernel.Thm
+
+pub fn prob_union_in_events() -> @hol_light_kernel.Thm
+
+pub fn prob_zero_inter() -> @hol_light_kernel.Thm
+
+pub fn prob_zero_union() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_carrier() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_compl() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_diff() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_empty() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_inter() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_inters_countable() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_inters_finite() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_subset() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_sym_diff() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_union() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_union_countable() -> @hol_light_kernel.Thm
+
+pub fn sigma_algebra_unions_finite() -> @hol_light_kernel.Thm
+
+pub fn signed_measure() -> @hol_light_kernel.Thm
+
+pub fn signed_measure_diff() -> @hol_light_kernel.Thm
+
+pub fn signed_measure_empty() -> @hol_light_kernel.Thm
+
+pub fn signed_measure_finitely_additive() -> @hol_light_kernel.Thm
+
+pub fn sup_positive_measure_bounded() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

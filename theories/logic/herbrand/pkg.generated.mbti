@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/herbrand"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn herbase_cases() -> @hol_light_kernel.Thm
+
+pub fn herbase_functions() -> @hol_light_kernel.Thm
+
+pub fn herbase_induct() -> @hol_light_kernel.Thm
+
+pub fn herbase_nonempty() -> @hol_light_kernel.Thm
+
+pub fn herbase_rules() -> @hol_light_kernel.Thm
+
+pub fn herbase_subset_terms() -> @hol_light_kernel.Thm
+
+pub fn herbrand() -> @hol_light_kernel.Thm
+
+pub fn herbrand_herbrand_of_prop() -> @hol_light_kernel.Thm
+
+pub fn herbrand_interpretation() -> @hol_light_kernel.Thm
+
+pub fn herbrand_nonempty() -> @hol_light_kernel.Thm
+
+pub fn herbrand_of_prop() -> @hol_light_kernel.Thm
+
+pub fn herbrand_theorem() -> @hol_light_kernel.Thm
+
+pub fn holds_herbrand_of_prop() -> @hol_light_kernel.Thm
+
+pub fn holds_herbrand_of_prop_general() -> @hol_light_kernel.Thm
+
+pub fn interpretation_herbrand_of_prop() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn prop_of_herbrand_of_prop() -> @hol_light_kernel.Thm
+
+pub fn psatisfies_herbrand_instances() -> @hol_light_kernel.Thm
+
+pub fn satisfies_subset() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

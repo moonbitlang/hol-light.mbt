@@ -1,0 +1,187 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/msum"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn matrix_norm() -> @hol_light_kernel.Thm
+
+pub fn monoidal_matrix_add() -> @hol_light_kernel.Thm
+
+pub fn msum() -> @hol_light_kernel.Thm
+
+pub fn msum_0() -> @hol_light_kernel.Thm
+
+pub fn msum_1() -> @hol_light_kernel.Thm
+
+pub fn msum_2() -> @hol_light_kernel.Thm
+
+pub fn msum_3() -> @hol_light_kernel.Thm
+
+pub fn msum_4() -> @hol_light_kernel.Thm
+
+pub fn msum_add() -> @hol_light_kernel.Thm
+
+pub fn msum_add_gen() -> @hol_light_kernel.Thm
+
+pub fn msum_add_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_add_split() -> @hol_light_kernel.Thm
+
+pub fn msum_bijection() -> @hol_light_kernel.Thm
+
+pub fn msum_cases() -> @hol_light_kernel.Thm
+
+pub fn msum_cases_1() -> @hol_light_kernel.Thm
+
+pub fn msum_clauses() -> @hol_light_kernel.Thm
+
+pub fn msum_clauses_left() -> @hol_light_kernel.Thm
+
+pub fn msum_clauses_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_clauses_right() -> @hol_light_kernel.Thm
+
+pub fn msum_cmul_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_combine_l() -> @hol_light_kernel.Thm
+
+pub fn msum_combine_r() -> @hol_light_kernel.Thm
+
+pub fn msum_component() -> @hol_light_kernel.Thm
+
+pub fn msum_const() -> @hol_light_kernel.Thm
+
+pub fn msum_const_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_delete() -> @hol_light_kernel.Thm
+
+pub fn msum_delete_cases() -> @hol_light_kernel.Thm
+
+pub fn msum_delta() -> @hol_light_kernel.Thm
+
+pub fn msum_diff() -> @hol_light_kernel.Thm
+
+pub fn msum_diffs() -> @hol_light_kernel.Thm
+
+pub fn msum_diffs_alt() -> @hol_light_kernel.Thm
+
+pub fn msum_eq() -> @hol_light_kernel.Thm
+
+pub fn msum_eq_0() -> @hol_light_kernel.Thm
+
+pub fn msum_eq_general() -> @hol_light_kernel.Thm
+
+pub fn msum_eq_general_inverses() -> @hol_light_kernel.Thm
+
+pub fn msum_eq_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_eq_superset() -> @hol_light_kernel.Thm
+
+pub fn msum_group() -> @hol_light_kernel.Thm
+
+pub fn msum_group_relation() -> @hol_light_kernel.Thm
+
+pub fn msum_image() -> @hol_light_kernel.Thm
+
+pub fn msum_image_gen() -> @hol_light_kernel.Thm
+
+pub fn msum_image_nonzero() -> @hol_light_kernel.Thm
+
+pub fn msum_incl_excl() -> @hol_light_kernel.Thm
+
+pub fn msum_injection() -> @hol_light_kernel.Thm
+
+pub fn msum_lmul() -> @hol_light_kernel.Thm
+
+pub fn msum_matrix_lmul() -> @hol_light_kernel.Thm
+
+pub fn msum_matrix_rmul() -> @hol_light_kernel.Thm
+
+pub fn msum_msum_product() -> @hol_light_kernel.Thm
+
+pub fn msum_neg() -> @hol_light_kernel.Thm
+
+pub fn msum_norm() -> @hol_light_kernel.Thm
+
+pub fn msum_norm_bound() -> @hol_light_kernel.Thm
+
+pub fn msum_norm_le() -> @hol_light_kernel.Thm
+
+pub fn msum_norm_triangle() -> @hol_light_kernel.Thm
+
+pub fn msum_offset() -> @hol_light_kernel.Thm
+
+pub fn msum_offset_0() -> @hol_light_kernel.Thm
+
+pub fn msum_pair() -> @hol_light_kernel.Thm
+
+pub fn msum_pair_0() -> @hol_light_kernel.Thm
+
+pub fn msum_partial_pre() -> @hol_light_kernel.Thm
+
+pub fn msum_partial_suc() -> @hol_light_kernel.Thm
+
+pub fn msum_reflect() -> @hol_light_kernel.Thm
+
+pub fn msum_restrict() -> @hol_light_kernel.Thm
+
+pub fn msum_restrict_set() -> @hol_light_kernel.Thm
+
+pub fn msum_rmul() -> @hol_light_kernel.Thm
+
+pub fn msum_row() -> @hol_light_kernel.Thm
+
+pub fn msum_sing() -> @hol_light_kernel.Thm
+
+pub fn msum_sing_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_sub() -> @hol_light_kernel.Thm
+
+pub fn msum_sub_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_suc() -> @hol_light_kernel.Thm
+
+pub fn msum_superset() -> @hol_light_kernel.Thm
+
+pub fn msum_support() -> @hol_light_kernel.Thm
+
+pub fn msum_support_explicit() -> @hol_light_kernel.Thm
+
+pub fn msum_swap() -> @hol_light_kernel.Thm
+
+pub fn msum_swap_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_triv_numseg() -> @hol_light_kernel.Thm
+
+pub fn msum_union() -> @hol_light_kernel.Thm
+
+pub fn msum_union_lzero() -> @hol_light_kernel.Thm
+
+pub fn msum_union_nonzero() -> @hol_light_kernel.Thm
+
+pub fn msum_union_rzero() -> @hol_light_kernel.Thm
+
+pub fn msum_unions_nonzero() -> @hol_light_kernel.Thm
+
+pub fn msum_univ() -> @hol_light_kernel.Thm
+
+pub fn msum_v1() -> @hol_light_kernel.Thm
+
+pub fn msum_vmul() -> @hol_light_kernel.Thm
+
+pub fn neutral_matrix_add() -> @hol_light_kernel.Thm
+
+pub fn vectorize_msum() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

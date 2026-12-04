@@ -1,0 +1,199 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/given"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn allntresolvents() -> @hol_light_kernel.Thm
+
+pub fn allntresolvents_step() -> @hol_light_kernel.Thm
+
+pub fn allntresolvents_union() -> @hol_light_kernel.Thm
+
+pub fn allresolvents() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_clause() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_finite() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_step() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_subsume() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_subsume_l() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_subsume_r() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_sym() -> @hol_light_kernel.Thm
+
+pub fn allresolvents_union() -> @hol_light_kernel.Thm
+
+pub fn break_() -> @hol_light_kernel.Thm
+
+pub fn break_mono() -> @hol_light_kernel.Thm
+
+pub fn clause_diff() -> @hol_light_kernel.Thm
+
+pub fn clause_subset() -> @hol_light_kernel.Thm
+
+pub fn clause_union() -> @hol_light_kernel.Thm
+
+pub fn firstn() -> @hol_light_kernel.Thm
+
+pub fn firstn_empty() -> @hol_light_kernel.Thm
+
+pub fn firstn_short() -> @hol_light_kernel.Thm
+
+pub fn firstn_sublist() -> @hol_light_kernel.Thm
+
+pub fn firstn_suc() -> @hol_light_kernel.Thm
+
+pub fn firstn_trivial() -> @hol_light_kernel.Thm
+
+pub fn formsubst_formsubst() -> @hol_light_kernel.Thm
+
+pub fn formsubst_termsubst_eq() -> @hol_light_kernel.Thm
+
+pub fn given() -> @hol_light_kernel.Thm
+
+pub fn given_invariant() -> @hol_light_kernel.Thm
+
+pub fn image_clause_eq() -> @hol_light_kernel.Thm
+
+pub fn incorporate() -> @hol_light_kernel.Thm
+
+pub fn incorporate_clause() -> @hol_light_kernel.Thm
+
+pub fn incorporate_clause_el() -> @hol_light_kernel.Thm
+
+pub fn incorporate_fromnew() -> @hol_light_kernel.Thm
+
+pub fn incorporate_subsumes_self() -> @hol_light_kernel.Thm
+
+pub fn incorporate_v1() -> @hol_light_kernel.Thm
+
+pub fn insert_def() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_clause() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_finite() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_subsume() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_subsume_l() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_subsume_r() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_sym() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_tautology_l() -> @hol_light_kernel.Thm
+
+pub fn isaresolvent_tautology_r() -> @hol_light_kernel.Thm
+
+pub fn itlist_incorporate_fromnew() -> @hol_light_kernel.Thm
+
+pub fn length_incorporate() -> @hol_light_kernel.Thm
+
+pub fn length_replace() -> @hol_light_kernel.Thm
+
+pub fn length_unused_change() -> @hol_light_kernel.Thm
+
+pub fn length_unused_zero() -> @hol_light_kernel.Thm
+
+pub fn level() -> @hol_light_kernel.Thm
+
+pub fn level_0() -> @hol_light_kernel.Thm
+
+pub fn level_clause() -> @hol_light_kernel.Thm
+
+pub fn level_fromnew() -> @hol_light_kernel.Thm
+
+pub fn level_mono() -> @hol_light_kernel.Thm
+
+pub fn level_mono_subset() -> @hol_light_kernel.Thm
+
+pub fn level_step() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn nontautologous_subsumes() -> @hol_light_kernel.Thm
+
+pub fn replace() -> @hol_light_kernel.Thm
+
+pub fn replace_clause() -> @hol_light_kernel.Thm
+
+pub fn replace_fromnew() -> @hol_light_kernel.Thm
+
+pub fn replace_subsumes_self() -> @hol_light_kernel.Thm
+
+pub fn replace_v1() -> @hol_light_kernel.Thm
+
+pub fn resolvents() -> @hol_light_kernel.Thm
+
+pub fn set_of_list_filter() -> @hol_light_kernel.Thm
+
+pub fn set_of_list_insert() -> @hol_light_kernel.Thm
+
+pub fn step() -> @hol_light_kernel.Thm
+
+pub fn step_v1() -> @hol_light_kernel.Thm
+
+pub fn sub_def() -> @hol_light_kernel.Thm
+
+pub fn sub_fromnew() -> @hol_light_kernel.Thm
+
+pub fn sub_mono() -> @hol_light_kernel.Thm
+
+pub fn sub_mono_subset() -> @hol_light_kernel.Thm
+
+pub fn sub_subsumes_unused() -> @hol_light_kernel.Thm
+
+pub fn subsumes() -> @hol_light_kernel.Thm
+
+pub fn subsumes_clauses() -> @hol_light_kernel.Thm
+
+pub fn subsumes_refl() -> @hol_light_kernel.Thm
+
+pub fn subsumes_refl_v1() -> @hol_light_kernel.Thm
+
+pub fn subsumes_subset() -> @hol_light_kernel.Thm
+
+pub fn subsumes_subset_refl() -> @hol_light_kernel.Thm
+
+pub fn subsumes_trans() -> @hol_light_kernel.Thm
+
+pub fn subsumes_trans_v1() -> @hol_light_kernel.Thm
+
+pub fn subsumes_union() -> @hol_light_kernel.Thm
+
+pub fn subsumes_v1() -> @hol_light_kernel.Thm
+
+pub fn tautologous() -> @hol_light_kernel.Thm
+
+pub fn tautologous_instance() -> @hol_light_kernel.Thm
+
+pub fn tautologous_subsumes() -> @hol_light_kernel.Thm
+
+pub fn termsubst_termsubst_o() -> @hol_light_kernel.Thm
+
+pub fn unused_def() -> @hol_light_kernel.Thm
+
+pub fn unused_fromnew() -> @hol_light_kernel.Thm
+
+pub fn unused_subsumes_self() -> @hol_light_kernel.Thm
+
+pub fn used_def() -> @hol_light_kernel.Thm
+
+pub fn used_sub() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,19 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/core/immut/sorted_map",
+  "moonbitlang/core/immut/sorted_set",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light_solvers/minisat/sat_common_tools",
+  "moonbitlang/hol_light_solvers/minisat/dimacs_tools",
+  "moonbitlang/hol_light_solvers/minisat/sat_script",
+  "moonbitlang/hol_light_solvers/minisat/minisat_parse",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "minisat_resolve.mbt" ])

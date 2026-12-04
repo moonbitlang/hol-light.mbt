@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/rqe/rqe_num"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn even_tm() -> @hol_light_kernel.Term
+
+pub fn even_tm_v1() -> @hol_light_kernel.Term
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn neq() -> @hol_light_kernel.Term
+
+pub fn nge() -> @hol_light_kernel.Term
+
+pub fn ngt() -> @hol_light_kernel.Term
+
+pub fn nle() -> @hol_light_kernel.Term
+
+pub fn nlt() -> @hol_light_kernel.Term
+
+pub fn nm() -> @hol_light_kernel.Term
+
+pub fn nmax() -> @hol_light_kernel.Thm
+
+pub fn np() -> @hol_light_kernel.Term
+
+pub fn nzero() -> @hol_light_kernel.Term
+
+pub fn odd_tm() -> @hol_light_kernel.Term
+
+pub fn odd_tm_v1() -> @hol_light_kernel.Term
+
+pub fn parity_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn suc_1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

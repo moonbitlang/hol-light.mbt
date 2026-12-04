@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/wlog_examples"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn aff_ge_def() -> @hol_light_kernel.Thm
+
+pub fn aff_ge_injective_linear_image() -> @hol_light_kernel.Thm
+
+pub fn aff_ge_translation() -> @hol_light_kernel.Thm
+
+pub fn aff_gt_def() -> @hol_light_kernel.Thm
+
+pub fn aff_gt_injective_linear_image() -> @hol_light_kernel.Thm
+
+pub fn aff_gt_translation() -> @hol_light_kernel.Thm
+
+pub fn aff_le_def() -> @hol_light_kernel.Thm
+
+pub fn aff_le_injective_linear_image() -> @hol_light_kernel.Thm
+
+pub fn aff_le_translation() -> @hol_light_kernel.Thm
+
+pub fn aff_lt_def() -> @hol_light_kernel.Thm
+
+pub fn aff_lt_injective_linear_image() -> @hol_light_kernel.Thm
+
+pub fn aff_lt_translation() -> @hol_light_kernel.Thm
+
+pub fn affine_plane() -> @hol_light_kernel.Thm
+
+pub fn affsign() -> @hol_light_kernel.Thm
+
+pub fn affsign_alt() -> @hol_light_kernel.Thm
+
+pub fn affsign_injective_linear_image() -> @hol_light_kernel.Thm
+
+pub fn affsign_translation() -> @hol_light_kernel.Thm
+
+pub fn affsign_v1() -> @hol_light_kernel.Thm
+
+pub fn affsign_v2() -> @hol_light_kernel.Thm
+
+pub fn in_affsign() -> @hol_light_kernel.Thm
+
+pub fn in_affsign_translation() -> @hol_light_kernel.Thm
+
+pub fn in_affsign_v1() -> @hol_light_kernel.Thm
+
+pub fn lemma() -> @hol_light_kernel.Thm
+
+pub fn lemma_v1() -> @hol_light_kernel.Thm
+
+pub fn lemma_v2() -> @hol_light_kernel.Thm
+
+pub fn lin_combo() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn not_coplanar_not_collinear() -> @hol_light_kernel.Thm
+
+pub fn opposite() -> @hol_light_kernel.Thm
+
+pub fn opposite_linear_image_eq() -> @hol_light_kernel.Thm
+
+pub fn opposite_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn sgn_ge() -> @hol_light_kernel.Thm
+
+pub fn sgn_gt() -> @hol_light_kernel.Thm
+
+pub fn sgn_le() -> @hol_light_kernel.Thm
+
+pub fn sgn_lt() -> @hol_light_kernel.Thm
+
+pub fn theorem() -> @hol_light_kernel.Thm
+
+pub fn truong_1() -> @hol_light_kernel.Thm
+
+pub fn truong_opposite_lemma() -> @hol_light_kernel.Thm
+
+pub fn truong_opposite_thm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,96 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/tutorial/Semantics_of_programming_languages_shallow"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn assert_def() -> @hol_light_kernel.Thm
+
+pub fn assign() -> @hol_light_kernel.Thm
+
+pub fn correct() -> @hol_light_kernel.Thm
+
+pub fn correct_assign() -> @hol_light_kernel.Thm
+
+pub fn correct_if() -> @hol_light_kernel.Thm
+
+pub fn correct_ite() -> @hol_light_kernel.Thm
+
+pub fn correct_postweak() -> @hol_light_kernel.Thm
+
+pub fn correct_prestrength() -> @hol_light_kernel.Thm
+
+pub fn correct_seq() -> @hol_light_kernel.Thm
+
+pub fn correct_seq_vc() -> @hol_light_kernel.Thm
+
+pub fn correct_while() -> @hol_light_kernel.Thm
+
+pub fn correct_while_vc() -> @hol_light_kernel.Thm
+
+pub fn if_def() -> @hol_light_kernel.Thm
+
+pub fn ite_def() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mono_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn monotonic() -> @hol_light_kernel.Thm
+
+pub fn monotonic_assert() -> @hol_light_kernel.Thm
+
+pub fn monotonic_assign() -> @hol_light_kernel.Thm
+
+pub fn monotonic_if() -> @hol_light_kernel.Thm
+
+pub fn monotonic_ite() -> @hol_light_kernel.Thm
+
+pub fn monotonic_seq() -> @hol_light_kernel.Thm
+
+pub fn monotonic_variant() -> @hol_light_kernel.Thm
+
+pub fn monotonic_while() -> @hol_light_kernel.Thm
+
+pub fn refines() -> @hol_light_kernel.Thm
+
+pub fn refines_correct() -> @hol_light_kernel.Thm
+
+pub fn refines_refl() -> @hol_light_kernel.Thm
+
+pub fn refines_specification() -> @hol_light_kernel.Thm
+
+pub fn refines_trans() -> @hol_light_kernel.Thm
+
+pub fn refines_while() -> @hol_light_kernel.Thm
+
+pub fn sequence() -> @hol_light_kernel.Thm
+
+pub fn specification() -> @hol_light_kernel.Thm
+
+pub fn variant_def() -> @hol_light_kernel.Thm
+
+pub fn vc_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn while_cases() -> @hol_light_kernel.Thm
+
+pub fn while_def() -> @hol_light_kernel.Thm
+
+pub fn while_fix() -> @hol_light_kernel.Thm
+
+pub fn while_induct() -> @hol_light_kernel.Thm
+
+pub fn while_rules() -> @hol_light_kernel.Thm
+
+pub fn while_thm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

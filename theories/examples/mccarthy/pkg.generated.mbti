@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/mccarthy"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn c_def() -> @hol_light_kernel.Thm
+
+pub fn cell_induct() -> @hol_light_kernel.Thm
+
+pub fn cell_recursion() -> @hol_light_kernel.Thm
+
+pub fn cellth() -> @hol_light_kernel.Thm
+
+pub fn correctness_theorem() -> @hol_light_kernel.Thm
+
+pub fn e_def() -> @hol_light_kernel.Thm
+
+pub fn exp_induct() -> @hol_light_kernel.Thm
+
+pub fn exp_recursion() -> @hol_light_kernel.Thm
+
+pub fn inst_induct() -> @hol_light_kernel.Thm
+
+pub fn inst_recursion() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn s_def() -> @hol_light_kernel.Thm
+
+pub fn s_p_append() -> @hol_light_kernel.Thm
+
+pub fn s_p_def() -> @hol_light_kernel.Thm
+
+pub fn string_induct() -> @hol_light_kernel.Thm
+
+pub fn string_recursion() -> @hol_light_kernel.Thm
+
+pub fn update_def() -> @hol_light_kernel.Thm
+
+pub fn update_different() -> @hol_light_kernel.Thm
+
+pub fn update_same() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

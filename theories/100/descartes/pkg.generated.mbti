@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/descartes"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn arthan_lemma() -> @hol_light_kernel.Thm
+
+pub fn descartes_rule_of_signs() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn multiplicity() -> @hol_light_kernel.Thm
+
+pub fn multiplicity_other_root() -> @hol_light_kernel.Thm
+
+pub fn multiplicity_unique() -> @hol_light_kernel.Thm
+
+pub fn multiplicity_works() -> @hol_light_kernel.Thm
+
+pub fn odd_variation_positive_root() -> @hol_light_kernel.Thm
+
+pub fn opposite_signs() -> @hol_light_kernel.Thm
+
+pub fn real_polyfun_has_positive_root() -> @hol_light_kernel.Thm
+
+pub fn real_polyfun_sgn_at_infinity() -> @hol_light_kernel.Thm
+
+pub fn variation() -> @hol_light_kernel.Thm
+
+pub fn variation_1() -> @hol_light_kernel.Thm
+
+pub fn variation_2() -> @hol_light_kernel.Thm
+
+pub fn variation_3() -> @hol_light_kernel.Thm
+
+pub fn variation_eq() -> @hol_light_kernel.Thm
+
+pub fn variation_offset() -> @hol_light_kernel.Thm
+
+pub fn variation_opposite_ends() -> @hol_light_kernel.Thm
+
+pub fn variation_positive_root_factor() -> @hol_light_kernel.Thm
+
+pub fn variation_positive_root_multiple_factor() -> @hol_light_kernel.Thm
+
+pub fn variation_positive_root_multiplicity_factor() -> @hol_light_kernel.Thm
+
+pub fn variation_set_finite() -> @hol_light_kernel.Thm
+
+pub fn variation_split() -> @hol_light_kernel.Thm
+
+pub fn variation_split_numseg() -> @hol_light_kernel.Thm
+
+pub fn variation_subset() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,6 +1,6 @@
 import {
-  "bobzhang/hol_light/kernel",
-  "bobzhang/hol_light/basics",
-  "bobzhang/hol_light/term_syntax",
-  "bobzhang/hol_light/library/word_automata",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_library/word_automata",
 } for "test"

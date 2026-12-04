@@ -1,0 +1,13 @@
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light_library/analysis",
+  "moonbitlang/hol_light_library/poly",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "rqe_lib.mbt" ])

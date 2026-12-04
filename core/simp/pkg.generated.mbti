@@ -1,0 +1,195 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/simp"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light/nets",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abbrev_tac(@hol_light_kernel.Term) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn asm_rewrite_rule(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn asm_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn asm_simp_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn augment(Prover, @list.List[@hol_light_kernel.Thm]) -> Prover raise
+
+pub fn basic_congs() -> @list.List[@hol_light_kernel.Thm]
+
+pub fn basic_convs() -> @list.List[(String, (@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise))]
+
+pub fn basic_net() -> @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]]
+
+pub fn basic_prover((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> (Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn basic_rewrites() -> @list.List[@hol_light_kernel.Thm]
+
+pub fn basic_ss(@list.List[@hol_light_kernel.Thm]) -> Simpset raise
+
+pub fn depth_sqconv(Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub let empty_ss : Simpset
+
+pub fn[C] enter_gconv(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term, (Int64, C), @nets.Net[GconvOf[C]]) -> @nets.Net[GconvOf[C]]
+
+pub fn expand_tac(String) -> ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn extend_basic_congs(@list.List[@hol_light_kernel.Thm]) -> Unit
+
+pub fn extend_basic_convs(String, (@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise)) -> Unit raise
+
+pub fn extend_basic_rewrites(@list.List[@hol_light_kernel.Thm]) -> Unit raise
+
+pub fn[C] gconv_pairs(@list.List[GconvOf[C]]) -> @list.List[(Int64, C)]
+
+pub fn gen_rewrite_conv(((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise?, @list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn gen_rewrite_rule(((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise?, @list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn gen_rewrite_tac(((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise?, @list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn gen_simplify_conv((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, Simpset, Int32, @list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn general_rewrite_conv(Bool, ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise?, @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]], @list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn imp_rewr_conv(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn[S] mk_prover((S) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise, (S, @list.List[@hol_light_kernel.Thm]) -> S raise) -> (S) -> Prover raise
+
+pub fn mk_rewrites(Bool, @hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @list.List[@hol_light_kernel.Thm] raise
+
+pub fn net_of_cong(@hol_light_kernel.Thm, @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]]) -> @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]] raise
+
+pub fn[C] net_of_conv(@hol_light_kernel.Term, C, @nets.Net[GconvOf[C]]) -> @nets.Net[GconvOf[C]]
+
+pub fn net_of_thm(Bool, @hol_light_kernel.Thm, @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]]) -> @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]] raise
+
+pub fn once_asm_rewrite_rule(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn once_asm_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn once_asm_simp_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn once_rewrite_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn once_rewrite_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn once_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn once_simp_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn once_simp_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn once_simp_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn once_simplify_conv(Simpset, @list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn ordered_imp_rewr_conv((@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise, @hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn ordered_rewr_conv((@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool raise, @hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_asm_rewrite_rule(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn pure_asm_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn pure_asm_simp_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn pure_once_asm_rewrite_rule(@list.List[@hol_light_kernel.Thm], @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn pure_once_asm_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn pure_once_rewrite_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_once_rewrite_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_once_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn pure_rewrite_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_rewrite_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn pure_simp_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_simp_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn pure_simp_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn redepth_sqconv(Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn rewr_conv(@hol_light_kernel.Thm) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn rewrite_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn rewrite_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn rewrite_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn[B] rewrites_conv(@nets.Net[GconvOf[(@hol_light_kernel.Term) -> B raise]]) -> (@hol_light_kernel.Term) -> B raise
+
+pub fn set_basic_congs(@list.List[@hol_light_kernel.Thm]) -> Unit
+
+pub fn set_basic_convs(@list.List[(String, (@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise))]) -> Unit raise
+
+pub fn set_basic_rewrites(@list.List[@hol_light_kernel.Thm]) -> Unit raise
+
+pub fn simp_conv(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn simp_rule(@list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise) raise
+
+pub fn simp_tac(@list.List[@hol_light_kernel.Thm]) -> (((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise) raise
+
+pub fn simplify_conv(Simpset, @list.List[@hol_light_kernel.Thm]) -> ((@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+
+pub fn simpset(@nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]], ((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise, @list.List[Prover], (@hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @list.List[@hol_light_kernel.Thm] raise) -> Simpset
+
+pub fn ss_of_congs(@list.List[@hol_light_kernel.Thm], Simpset) -> Simpset raise
+
+pub fn ss_of_conv(@hol_light_kernel.Term, (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise, Simpset) -> Simpset
+
+pub fn ss_of_maker((@hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @list.List[@hol_light_kernel.Thm] raise, Simpset) -> Simpset
+
+pub fn ss_of_prover(((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise, Simpset) -> Simpset
+
+pub fn ss_of_provers(@list.List[Prover], Simpset) -> Simpset
+
+pub fn ss_of_thms(@list.List[@hol_light_kernel.Thm], Simpset) -> Simpset raise
+
+pub fn term_order(@hol_light_kernel.Term, @hol_light_kernel.Term) -> Bool
+
+pub fn top_depth_sqconv(Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn top_sweep_sqconv(Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Errors
+
+// Types and methods
+pub struct GconvOf[C] {
+  priority : Int32
+  conv : C
+}
+pub impl[C] @nets.NetCompare for GconvOf[C]
+
+pub struct Prover {
+  apply : (@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+  aug : (@list.List[@hol_light_kernel.Thm]) -> Prover raise
+}
+
+pub struct Simpset {
+  net : @nets.Net[GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]]
+  prover : ((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) -> ((Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise) raise
+  provers : @list.List[Prover]
+  rewmaker : (@hol_light_kernel.Thm, @list.List[@hol_light_kernel.Thm]) -> @list.List[@hol_light_kernel.Thm] raise
+}
+
+// Type aliases
+pub type Gconv = GconvOf[(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise]
+
+pub type Strategy = (Simpset, Int32, @hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+// Traits

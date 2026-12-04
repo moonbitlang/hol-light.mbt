@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/divharmonic"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn harmonic_diverges() -> @hol_light_kernel.Thm
+
+pub fn harmonic_diverges_p() -> @hol_light_kernel.Thm
+
+pub fn harmonic_lemma() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn log_bound() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

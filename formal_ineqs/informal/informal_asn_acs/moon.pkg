@@ -1,9 +1,0 @@
-import {
-  "bobzhang/hol_light/lib",
-  "bobzhang/hol_light/theory",
-  "bobzhang/hol_light/formal_ineqs/informal/informal_float",
-  "bobzhang/hol_light/formal_ineqs/informal/informal_interval",
-  "bobzhang/hol_light/formal_ineqs/informal/informal_atn",
-}
-
-formatter(ignore: [ "informal_asn_acs.mbt" ])

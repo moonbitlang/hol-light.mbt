@@ -1,0 +1,59 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/examples/miller_rabin"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn absolute_miller_rabin_pseudoprime() -> @hol_light_kernel.Thm
+
+pub fn bound_power_residues_modulo_odd_coprime() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn miller_rabin_composite() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_composite_imp_composite() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_composite_imp_composite_alt() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_eq_fermat_pseudoprime_explicit() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_imp_fermat_pseudoprime_explicit() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_1() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_bound() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_bound_gen() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_bound_lt() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_bound_phi() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_cong() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_imp_coprime() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_inverse_mod() -> @hol_light_kernel.Thm
+
+pub fn miller_rabin_pseudoprime_mod_1() -> @hol_light_kernel.Thm
+
+pub fn not_miller_rabin_composite() -> @hol_light_kernel.Thm
+
+pub fn not_miller_rabin_pseudoprime() -> @hol_light_kernel.Thm
+
+pub fn prime_imp_miller_rabin_pseudoprime() -> @hol_light_kernel.Thm
+
+pub fn prime_imp_miller_rabin_pseudoprime_alt() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

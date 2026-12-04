@@ -1,0 +1,104 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/cross"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn bilinear_cross() -> @hol_light_kernel.Thm
+
+pub fn continuous_cross() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_cross() -> @hol_light_kernel.Thm
+
+pub fn cross() -> @hol_light_kernel.Thm
+
+pub fn cross_0() -> @hol_light_kernel.Thm
+
+pub fn cross_basis() -> @hol_light_kernel.Thm
+
+pub fn cross_basis_nonzero() -> @hol_light_kernel.Thm
+
+pub fn cross_components() -> @hol_light_kernel.Thm
+
+pub fn cross_cross_det() -> @hol_light_kernel.Thm
+
+pub fn cross_dot_cancel() -> @hol_light_kernel.Thm
+
+pub fn cross_eq_0() -> @hol_light_kernel.Thm
+
+pub fn cross_eq_self() -> @hol_light_kernel.Thm
+
+pub fn cross_jacobi() -> @hol_light_kernel.Thm
+
+pub fn cross_ladd() -> @hol_light_kernel.Thm
+
+pub fn cross_lagrange() -> @hol_light_kernel.Thm
+
+pub fn cross_linear_image() -> @hol_light_kernel.Thm
+
+pub fn cross_linear_image_weak() -> @hol_light_kernel.Thm
+
+pub fn cross_lmul() -> @hol_light_kernel.Thm
+
+pub fn cross_lneg() -> @hol_light_kernel.Thm
+
+pub fn cross_lsub() -> @hol_light_kernel.Thm
+
+pub fn cross_lzero() -> @hol_light_kernel.Thm
+
+pub fn cross_matrix_mul() -> @hol_light_kernel.Thm
+
+pub fn cross_orthogonal_matrix() -> @hol_light_kernel.Thm
+
+pub fn cross_orthogonal_transformation() -> @hol_light_kernel.Thm
+
+pub fn cross_radd() -> @hol_light_kernel.Thm
+
+pub fn cross_refl() -> @hol_light_kernel.Thm
+
+pub fn cross_rmul() -> @hol_light_kernel.Thm
+
+pub fn cross_rneg() -> @hol_light_kernel.Thm
+
+pub fn cross_rotation_matrix() -> @hol_light_kernel.Thm
+
+pub fn cross_rotoinversion_matrix() -> @hol_light_kernel.Thm
+
+pub fn cross_rsub() -> @hol_light_kernel.Thm
+
+pub fn cross_rzero() -> @hol_light_kernel.Thm
+
+pub fn cross_skew() -> @hol_light_kernel.Thm
+
+pub fn cross_triple() -> @hol_light_kernel.Thm
+
+pub fn dot_cross() -> @hol_light_kernel.Thm
+
+pub fn dot_cross_det() -> @hol_light_kernel.Thm
+
+pub fn dot_cross_self() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn norm_and_cross_eq_0() -> @hol_light_kernel.Thm
+
+pub fn norm_cross() -> @hol_light_kernel.Thm
+
+pub fn norm_cross_dot() -> @hol_light_kernel.Thm
+
+pub fn orthogonal_cross() -> @hol_light_kernel.Thm
+
+pub fn vec3_rule(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn vec3_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

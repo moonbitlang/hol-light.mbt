@@ -1,0 +1,985 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/cauchy"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn absolutely_continuous_rectifiable_valid_path() -> @hol_light_kernel.Thm
+
+pub fn analytic_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn analytic_continuation() -> @hol_light_kernel.Thm
+
+pub fn analytic_higher_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn analytic_iff_power_series() -> @hol_light_kernel.Thm
+
+pub fn arc_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn ball_biholomorphism_exists() -> @hol_light_kernel.Thm
+
+pub fn ball_biholomorphism_moebius_function() -> @hol_light_kernel.Thm
+
+pub fn bloch() -> @hol_light_kernel.Thm
+
+pub fn bloch_corollary() -> @hol_light_kernel.Thm
+
+pub fn bloch_lemma() -> @hol_light_kernel.Thm
+
+pub fn bloch_unit() -> @hol_light_kernel.Thm
+
+pub fn borsukian_eq_simply_connected() -> @hol_light_kernel.Thm
+
+pub fn borsukian_separation_open_closed() -> @hol_light_kernel.Thm
+
+pub fn bounded_valid_path_image() -> @hol_light_kernel.Thm
+
+pub fn caratheodory_conformal_extension_lemma() -> @hol_light_kernel.Thm
+
+pub fn caratheodory_conformal_extension_theorem() -> @hol_light_kernel.Thm
+
+pub fn casorati_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn catn_converges() -> @hol_light_kernel.Thm
+
+pub fn catn_converges_strong() -> @hol_light_kernel.Thm
+
+pub fn cauchy_derivative_integral_circlepath() -> @hol_light_kernel.Thm
+
+pub fn cauchy_has_path_integral_higher_derivative_circlepath() -> @hol_light_kernel.Thm
+
+pub fn cauchy_higher_complex_derivative_bound() -> @hol_light_kernel.Thm
+
+pub fn cauchy_higher_derivative_integral_circlepath() -> @hol_light_kernel.Thm
+
+pub fn cauchy_inequality() -> @hol_light_kernel.Thm
+
+pub fn cauchy_integral_circlepath() -> @hol_light_kernel.Thm
+
+pub fn cauchy_integral_circlepath_simple() -> @hol_light_kernel.Thm
+
+pub fn cauchy_integral_formula_convex() -> @hol_light_kernel.Thm
+
+pub fn cauchy_integral_formula_convex_simple() -> @hol_light_kernel.Thm
+
+pub fn cauchy_integral_formula_global() -> @hol_light_kernel.Thm
+
+pub fn cauchy_integral_formula_weak() -> @hol_light_kernel.Thm
+
+pub fn cauchy_next_derivative() -> @hol_light_kernel.Thm
+
+pub fn cauchy_next_derivative_circlepath() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_convex() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_convex_simple() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_disc() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_disc_simple() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_flat() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_flat_lemma() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_global() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_global_outside() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_homotopic_loops() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_homotopic_paths() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_null_homotopic() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_primitive() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_quadrisection() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_simply_connected() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_starlike() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_starlike_simple() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_triangle() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_triangle_cofinite() -> @hol_light_kernel.Thm
+
+pub fn cauchy_theorem_triangle_interior() -> @hol_light_kernel.Thm
+
+pub fn ccot_converges() -> @hol_light_kernel.Thm
+
+pub fn cexp_limit() -> @hol_light_kernel.Thm
+
+pub fn circlepath() -> @hol_light_kernel.Thm
+
+pub fn circlepath_v1() -> @hol_light_kernel.Thm
+
+pub fn clog_converges() -> @hol_light_kernel.Thm
+
+pub fn clog_converges_strong() -> @hol_light_kernel.Thm
+
+pub fn closed_path() -> @hol_light_kernel.Thm
+
+pub fn closed_valid_path_image() -> @hol_light_kernel.Thm
+
+pub fn compact_valid_path_image() -> @hol_light_kernel.Thm
+
+pub fn complex_integer() -> @hol_light_kernel.Thm
+
+pub fn complex_integer_v1() -> @hol_light_kernel.Thm
+
+pub fn connected_complement_iff_simply_connected_components() -> @hol_light_kernel.Thm
+
+pub fn connected_valid_path_image() -> @hol_light_kernel.Thm
+
+pub fn continuous_at_winding_number() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_winding_number() -> @hol_light_kernel.Thm
+
+pub fn contractible_eq_simply_connected_2d() -> @hol_light_kernel.Thm
+
+pub fn convex_hull_subset() -> @hol_light_kernel.Thm
+
+pub fn covering_space_lift_holomorphic() -> @hol_light_kernel.Thm
+
+pub fn covering_space_lift_is_holomorphic() -> @hol_light_kernel.Thm
+
+pub fn covering_space_pow_punctured_plane() -> @hol_light_kernel.Thm
+
+pub fn covering_space_square_punctured_plane() -> @hol_light_kernel.Thm
+
+pub fn ctan_converges() -> @hol_light_kernel.Thm
+
+pub fn cx_2pii_nz() -> @hol_light_kernel.Thm
+
+pub fn differentiable_imp_piecewise_differentiable() -> @hol_light_kernel.Thm
+
+pub fn differentiable_on_imp_piecewise_differentiable() -> @hol_light_kernel.Thm
+
+pub fn differentiable_piecewise_differentiable_compose() -> @hol_light_kernel.Thm
+
+pub fn exp_limit() -> @hol_light_kernel.Thm
+
+pub fn finite_fundamental_group_imp_borsukian() -> @hol_light_kernel.Thm
+
+pub fn finite_order_fundamental_group_imp_borsukian() -> @hol_light_kernel.Thm
+
+pub fn first_cartan_thm_dim_1() -> @hol_light_kernel.Thm
+
+pub fn frontier_proper_holomorphic_image() -> @hol_light_kernel.Thm
+
+pub fn fta() -> @hol_light_kernel.Thm
+
+pub fn great_picard() -> @hol_light_kernel.Thm
+
+pub fn great_picard_alt() -> @hol_light_kernel.Thm
+
+pub fn great_picard_infinite() -> @hol_light_kernel.Thm
+
+pub fn hadamard_three_circle() -> @hol_light_kernel.Thm
+
+pub fn hadamard_three_circle_explicit() -> @hol_light_kernel.Thm
+
+pub fn hadamard_three_line_explicit_im() -> @hol_light_kernel.Thm
+
+pub fn hadamard_three_line_explicit_re() -> @hol_light_kernel.Thm
+
+pub fn hadamard_three_line_im() -> @hol_light_kernel.Thm
+
+pub fn hadamard_three_line_re() -> @hol_light_kernel.Thm
+
+pub fn has_chain_integral_chain_integral() -> @hol_light_kernel.Thm
+
+pub fn has_complex_derivative_higher_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn has_complex_derivative_iter_1() -> @hol_light_kernel.Thm
+
+pub fn has_complex_derivative_locally_injective() -> @hol_light_kernel.Thm
+
+pub fn has_complex_derivative_locally_invertible() -> @hol_light_kernel.Thm
+
+pub fn has_complex_derivative_uniform_limit() -> @hol_light_kernel.Thm
+
+pub fn has_complex_derivative_uniform_sequence() -> @hol_light_kernel.Thm
+
+pub fn has_integral_localized_vector_derivative() -> @hol_light_kernel.Thm
+
+pub fn has_integral_path_integral_subpath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_0() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_add() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_bound_circlepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_bound_circlepath_strong() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_bound_linepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_bound_linepath_strong() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_bound_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_bound_partcirclepath_strong() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_complex_div() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_complex_lmul() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_complex_rmul() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_const_linepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_eq() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_integrable() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_integrable_integral() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_integral() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_is_0() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_join() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_linepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_midpoint() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_neg() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_reverse_linepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_reversepath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_shiftpath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_shiftpath_eq() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_split() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_sub() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_subpath() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_subpath_refl() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_trivial() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_unique() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_v1() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_vsum() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_winding_number() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_winding_number_ac() -> @hol_light_kernel.Thm
+
+pub fn has_residue_integral() -> @hol_light_kernel.Thm
+
+pub fn has_residue_integral_integer() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_circlepath() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_linepath_at() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_linepath_within() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_add() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_add_at() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_alt() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_comp_iter_lemma() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_comp_lemma() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_compose_linear() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_const() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_eq_iter() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_higher_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_id() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_iter_top_lemma() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_linear() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_mul() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_mul_at() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_neg() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_neg_at() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_power_series() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_sub() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_sub_at() -> @hol_light_kernel.Thm
+
+pub fn higher_complex_derivative_transform_within_open() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_constant_norm() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_constant_on_frontier() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_constant_on_sphere_segment() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_convex_primitive() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_derivative() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_factor_order_of_zero() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_factor_order_of_zero_strong() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_factor_zero_nonconstant() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_fun_eq_0_on_ball() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_fun_eq_0_on_connected() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_fun_eq_const_on_connected() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_fun_eq_on_ball() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_fun_eq_on_connected() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_function_entire() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_function_entire_product() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_higher_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_iff_power_series() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_injective_imp_regular() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_involution_point() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_lower_bound_difference() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_nonzero_constant_norm_on_frontier() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_on_extend_bounded() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_on_extend_lim() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_on_inverse() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_on_paste_across_line() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_periodic_fixpoint() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_point_small_triangle() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_power_series() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_starlike_primitive() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_subordination() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_uniform_limit() -> @hol_light_kernel.Thm
+
+pub fn holomorphic_uniform_sequence() -> @hol_light_kernel.Thm
+
+pub fn homeomorphic_inside_simple_path_ball() -> @hol_light_kernel.Thm
+
+pub fn homotopic_loops_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn hurwitz_injective() -> @hol_light_kernel.Thm
+
+pub fn hurwitz_no_zeros() -> @hol_light_kernel.Thm
+
+pub fn im_linepath_cx() -> @hol_light_kernel.Thm
+
+pub fn in_path_image_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn integer_winding_number() -> @hol_light_kernel.Thm
+
+pub fn integer_winding_number_eq() -> @hol_light_kernel.Thm
+
+pub fn isolated_zeros() -> @hol_light_kernel.Thm
+
+pub fn jordan_schoenflies() -> @hol_light_kernel.Thm
+
+pub fn jordan_schoenflies_circle() -> @hol_light_kernel.Thm
+
+pub fn jordan_schoenflies_s2() -> @hol_light_kernel.Thm
+
+pub fn landau_picard() -> @hol_light_kernel.Thm
+
+pub fn lim_logplus1_over_x() -> @hol_light_kernel.Thm
+
+pub fn lim_n_mul_sub_clog() -> @hol_light_kernel.Thm
+
+pub fn lim_sub_clog() -> @hol_light_kernel.Thm
+
+pub fn linepath_cx() -> @hol_light_kernel.Thm
+
+pub fn linepath_in_path() -> @hol_light_kernel.Thm
+
+pub fn liouville_polynomial() -> @hol_light_kernel.Thm
+
+pub fn liouville_theorem() -> @hol_light_kernel.Thm
+
+pub fn liouville_weak() -> @hol_light_kernel.Thm
+
+pub fn liouville_weak_inverse() -> @hol_light_kernel.Thm
+
+pub fn little_picard() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn log2_approx_32() -> @hol_light_kernel.Thm
+
+pub fn maximum_modulus_bounded_function() -> @hol_light_kernel.Thm
+
+pub fn maximum_modulus_frontier() -> @hol_light_kernel.Thm
+
+pub fn maximum_modulus_limit_atinfinity() -> @hol_light_kernel.Thm
+
+pub fn maximum_modulus_principle() -> @hol_light_kernel.Thm
+
+pub fn maximum_real_frontier() -> @hol_light_kernel.Thm
+
+pub fn moebius_function() -> @hol_light_kernel.Thm
+
+pub fn moebius_function_compose() -> @hol_light_kernel.Thm
+
+pub fn moebius_function_eq_zero() -> @hol_light_kernel.Thm
+
+pub fn moebius_function_holomorphic() -> @hol_light_kernel.Thm
+
+pub fn moebius_function_norm_lt_1() -> @hol_light_kernel.Thm
+
+pub fn moebius_function_of_zero() -> @hol_light_kernel.Thm
+
+pub fn moebius_function_simple() -> @hol_light_kernel.Thm
+
+pub fn monodromy_continuous_log() -> @hol_light_kernel.Thm
+
+pub fn montel() -> @hol_light_kernel.Thm
+
+pub fn montel_omitting() -> @hol_light_kernel.Thm
+
+pub fn morera_local_triangle() -> @hol_light_kernel.Thm
+
+pub fn morera_local_triangle_gen() -> @hol_light_kernel.Thm
+
+pub fn morera_triangle() -> @hol_light_kernel.Thm
+
+pub fn negligible_valid_path_image() -> @hol_light_kernel.Thm
+
+pub fn no_bounded_connected_component_imp_winding_number_zero() -> @hol_light_kernel.Thm
+
+pub fn no_bounded_path_component_imp_winding_number_zero() -> @hol_light_kernel.Thm
+
+pub fn no_isolated_singularity() -> @hol_light_kernel.Thm
+
+pub fn norm_sum_lemma() -> @hol_light_kernel.Thm
+
+pub fn not_in_interior_convex_hull_3() -> @hol_light_kernel.Thm
+
+pub fn open_mapping_thm() -> @hol_light_kernel.Thm
+
+pub fn open_winding_number_levelsets() -> @hol_light_kernel.Thm
+
+pub fn partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn path_circlepath() -> @hol_light_kernel.Thm
+
+pub fn path_image_circlepath() -> @hol_light_kernel.Thm
+
+pub fn path_image_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn path_image_partcirclepath_subset() -> @hol_light_kernel.Thm
+
+pub fn path_image_partcirclepath_subset_abs() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_add() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_complex_div() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_complex_lmul() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_complex_rmul() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_continuous_circlepath() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_continuous_linepath() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_continuous_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_eq() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_holomorphic() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_holomorphic_simple() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_inversediff() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_join() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_neg() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_on() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_on_v1() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_reversepath() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_reversepath_eq() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_sub() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_subpath() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_subpath_refl() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_vsum() -> @hol_light_kernel.Thm
+
+pub fn path_integral() -> @hol_light_kernel.Thm
+
+pub fn path_integral_0() -> @hol_light_kernel.Thm
+
+pub fn path_integral_add() -> @hol_light_kernel.Thm
+
+pub fn path_integral_bound_exists() -> @hol_light_kernel.Thm
+
+pub fn path_integral_bound_linepath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_complex_div() -> @hol_light_kernel.Thm
+
+pub fn path_integral_complex_lmul() -> @hol_light_kernel.Thm
+
+pub fn path_integral_complex_rmul() -> @hol_light_kernel.Thm
+
+pub fn path_integral_const_linepath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_eq() -> @hol_light_kernel.Thm
+
+pub fn path_integral_eq_0() -> @hol_light_kernel.Thm
+
+pub fn path_integral_integral() -> @hol_light_kernel.Thm
+
+pub fn path_integral_join() -> @hol_light_kernel.Thm
+
+pub fn path_integral_local_primitive() -> @hol_light_kernel.Thm
+
+pub fn path_integral_local_primitive_any() -> @hol_light_kernel.Thm
+
+pub fn path_integral_local_primitive_lemma() -> @hol_light_kernel.Thm
+
+pub fn path_integral_midpoint() -> @hol_light_kernel.Thm
+
+pub fn path_integral_nearby_ends() -> @hol_light_kernel.Thm
+
+pub fn path_integral_nearby_loop() -> @hol_light_kernel.Thm
+
+pub fn path_integral_neg() -> @hol_light_kernel.Thm
+
+pub fn path_integral_primitive() -> @hol_light_kernel.Thm
+
+pub fn path_integral_primitive_lemma() -> @hol_light_kernel.Thm
+
+pub fn path_integral_reverse_linepath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_reversepath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_shiftpath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_split() -> @hol_light_kernel.Thm
+
+pub fn path_integral_split_linepath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_sub() -> @hol_light_kernel.Thm
+
+pub fn path_integral_subpath_combine() -> @hol_light_kernel.Thm
+
+pub fn path_integral_subpath_integral() -> @hol_light_kernel.Thm
+
+pub fn path_integral_subpath_refl() -> @hol_light_kernel.Thm
+
+pub fn path_integral_swap() -> @hol_light_kernel.Thm
+
+pub fn path_integral_trivial() -> @hol_light_kernel.Thm
+
+pub fn path_integral_uniform_limit() -> @hol_light_kernel.Thm
+
+pub fn path_integral_uniform_limit_circlepath() -> @hol_light_kernel.Thm
+
+pub fn path_integral_unique() -> @hol_light_kernel.Thm
+
+pub fn path_integral_vsum() -> @hol_light_kernel.Thm
+
+pub fn path_length_circlepath() -> @hol_light_kernel.Thm
+
+pub fn path_length_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn path_length_valid_path() -> @hol_light_kernel.Thm
+
+pub fn path_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn pathfinish_circlepath() -> @hol_light_kernel.Thm
+
+pub fn pathfinish_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn pathintegral_convex_primitive() -> @hol_light_kernel.Thm
+
+pub fn pathstart_circlepath() -> @hol_light_kernel.Thm
+
+pub fn pathstart_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_add() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_affine() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_cases() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_compose() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_neg() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_on() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_on_imp_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_on_subset() -> @hol_light_kernel.Thm
+
+pub fn piecewise_differentiable_sub() -> @hol_light_kernel.Thm
+
+pub fn points_in_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn pole_at_infinity() -> @hol_light_kernel.Thm
+
+pub fn pole_lemma() -> @hol_light_kernel.Thm
+
+pub fn pole_lemma_open() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_0() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_analytic() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_analytic_0() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_analytic_open_superset() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_analytic_open_superset_0() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_open() -> @hol_light_kernel.Thm
+
+pub fn pole_theorem_open_0() -> @hol_light_kernel.Thm
+
+pub fn power_series_analytic() -> @hol_light_kernel.Thm
+
+pub fn power_series_and_derivative() -> @hol_light_kernel.Thm
+
+pub fn power_series_and_derivative_0() -> @hol_light_kernel.Thm
+
+pub fn power_series_holomorphic() -> @hol_light_kernel.Thm
+
+pub fn proper_map_complex_polyfun() -> @hol_light_kernel.Thm
+
+pub fn proper_map_complex_polyfun_eq() -> @hol_light_kernel.Thm
+
+pub fn proper_map_complex_polyfun_univ() -> @hol_light_kernel.Thm
+
+pub fn re_linepath_cx() -> @hol_light_kernel.Thm
+
+pub fn re_winding_number() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_loop_frontier_convex() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_loop_relative_frontier_convex() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_path_circlepath() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_path_frontier_convex() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_path_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_valid_path() -> @hol_light_kernel.Thm
+
+pub fn riemann_mapping_theorem() -> @hol_light_kernel.Thm
+
+pub fn schottky() -> @hol_light_kernel.Thm
+
+pub fn schwarz_lemma() -> @hol_light_kernel.Thm
+
+pub fn schwarz_reflection() -> @hol_light_kernel.Thm
+
+pub fn schwarz_reflection_unique() -> @hol_light_kernel.Thm
+
+pub fn second_cartan_thm_dim_1() -> @hol_light_kernel.Thm
+
+pub fn segments_subset_convex_hull() -> @hol_light_kernel.Thm
+
+pub fn series_and_derivative_comparison() -> @hol_light_kernel.Thm
+
+pub fn series_and_derivative_comparison_complex() -> @hol_light_kernel.Thm
+
+pub fn series_and_derivative_comparison_local() -> @hol_light_kernel.Thm
+
+pub fn series_differentiable_comparison_complex() -> @hol_light_kernel.Thm
+
+pub fn shiftpath_circlepath() -> @hol_light_kernel.Thm
+
+pub fn simple_closed_path_abs_winding_number_inside() -> @hol_light_kernel.Thm
+
+pub fn simple_closed_path_norm_winding_number_inside() -> @hol_light_kernel.Thm
+
+pub fn simple_closed_path_winding_number_cases() -> @hol_light_kernel.Thm
+
+pub fn simple_closed_path_winding_number_inside() -> @hol_light_kernel.Thm
+
+pub fn simple_closed_path_winding_number_pos() -> @hol_light_kernel.Thm
+
+pub fn simple_path_circlepath() -> @hol_light_kernel.Thm
+
+pub fn simple_path_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_component_path_complement() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_biholomorphic_to_disc() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_borsukian() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_continuous_log() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_continuous_sqrt() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_empty_inside() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_frontier_properties() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_global_primitive() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_holomorphic_log() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_holomorphic_sqrt() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_homeomorphic_to_disc() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_injective_holomorphic_sqrt() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_path_integral_zero() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_unbounded_complement_components() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_eq_winding_number_zero() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_iff_simple() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_imp_winding_number_zero() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_inside_simple_path() -> @hol_light_kernel.Thm
+
+pub fn simply_connected_inter() -> @hol_light_kernel.Thm
+
+pub fn starlike_convex_subset() -> @hol_light_kernel.Thm
+
+pub fn taylor_catn() -> @hol_light_kernel.Thm
+
+pub fn taylor_clog() -> @hol_light_kernel.Thm
+
+pub fn taylor_clog_neg() -> @hol_light_kernel.Thm
+
+pub fn torhorst_conformal_extension_theorem() -> @hol_light_kernel.Thm
+
+pub fn triangle_linear_has_chain_integral() -> @hol_light_kernel.Thm
+
+pub fn triangle_path_integrals_convex_primitive() -> @hol_light_kernel.Thm
+
+pub fn triangle_path_integrals_starlike_primitive() -> @hol_light_kernel.Thm
+
+pub fn triangle_points_closer() -> @hol_light_kernel.Thm
+
+pub fn valid_path() -> @hol_light_kernel.Thm
+
+pub fn valid_path_circlepath() -> @hol_light_kernel.Thm
+
+pub fn valid_path_compose() -> @hol_light_kernel.Thm
+
+pub fn valid_path_eq() -> @hol_light_kernel.Thm
+
+pub fn valid_path_imp_path() -> @hol_light_kernel.Thm
+
+pub fn valid_path_join() -> @hol_light_kernel.Thm
+
+pub fn valid_path_join_eq() -> @hol_light_kernel.Thm
+
+pub fn valid_path_linear_image_eq() -> @hol_light_kernel.Thm
+
+pub fn valid_path_linepath() -> @hol_light_kernel.Thm
+
+pub fn valid_path_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn valid_path_reversepath() -> @hol_light_kernel.Thm
+
+pub fn valid_path_shiftpath() -> @hol_light_kernel.Thm
+
+pub fn valid_path_subpath() -> @hol_light_kernel.Thm
+
+pub fn valid_path_sym() -> @hol_light_kernel.Thm
+
+pub fn valid_path_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn valid_path_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn vector_derivative_circlepath() -> @hol_light_kernel.Thm
+
+pub fn vector_derivative_linepath_at() -> @hol_light_kernel.Thm
+
+pub fn vector_derivative_linepath_within() -> @hol_light_kernel.Thm
+
+pub fn vector_derivative_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn vector_derivative_within_interior() -> @hol_light_kernel.Thm
+
+pub fn winding_number() -> @hol_light_kernel.Thm
+
+pub fn winding_number_ahlfors() -> @hol_light_kernel.Thm
+
+pub fn winding_number_ahlfors_full() -> @hol_light_kernel.Thm
+
+pub fn winding_number_ahlfors_lemma() -> @hol_light_kernel.Thm
+
+pub fn winding_number_around_inside() -> @hol_light_kernel.Thm
+
+pub fn winding_number_as_continuous_logarithm() -> @hol_light_kernel.Thm
+
+pub fn winding_number_big_meets() -> @hol_light_kernel.Thm
+
+pub fn winding_number_circlepath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_compose_cexp() -> @hol_light_kernel.Thm
+
+pub fn winding_number_constant() -> @hol_light_kernel.Thm
+
+pub fn winding_number_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_eq_1() -> @hol_light_kernel.Thm
+
+pub fn winding_number_equal() -> @hol_light_kernel.Thm
+
+pub fn winding_number_from_innerpath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_loops() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_loops_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_loops_null_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_paths() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_paths_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_paths_null_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_homotopic_paths_null_explicit_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_ivt_abs() -> @hol_light_kernel.Thm
+
+pub fn winding_number_ivt_neg() -> @hol_light_kernel.Thm
+
+pub fn winding_number_ivt_pos() -> @hol_light_kernel.Thm
+
+pub fn winding_number_join() -> @hol_light_kernel.Thm
+
+pub fn winding_number_join_pos_combined() -> @hol_light_kernel.Thm
+
+pub fn winding_number_le_half() -> @hol_light_kernel.Thm
+
+pub fn winding_number_linepath_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn winding_number_loops_linear_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_lt_1() -> @hol_light_kernel.Thm
+
+pub fn winding_number_lt_half() -> @hol_light_kernel.Thm
+
+pub fn winding_number_lt_half_linepath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_nearby_loops_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_nearby_paths_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_offset() -> @hol_light_kernel.Thm
+
+pub fn winding_number_partcirclepath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_partcirclepath_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn winding_number_paths_linear_eq() -> @hol_light_kernel.Thm
+
+pub fn winding_number_pos_le() -> @hol_light_kernel.Thm
+
+pub fn winding_number_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn winding_number_pos_lt_lemma() -> @hol_light_kernel.Thm
+
+pub fn winding_number_pos_meets() -> @hol_light_kernel.Thm
+
+pub fn winding_number_reversepath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_shiftpath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_split_linepath() -> @hol_light_kernel.Thm
+
+pub fn winding_number_strong() -> @hol_light_kernel.Thm
+
+pub fn winding_number_subpath_combine() -> @hol_light_kernel.Thm
+
+pub fn winding_number_subpath_continuous() -> @hol_light_kernel.Thm
+
+pub fn winding_number_triangle() -> @hol_light_kernel.Thm
+
+pub fn winding_number_trivial() -> @hol_light_kernel.Thm
+
+pub fn winding_number_unique() -> @hol_light_kernel.Thm
+
+pub fn winding_number_unique_loop() -> @hol_light_kernel.Thm
+
+pub fn winding_number_v1() -> @hol_light_kernel.Thm
+
+pub fn winding_number_valid_path() -> @hol_light_kernel.Thm
+
+pub fn winding_number_zero_atinfinity() -> @hol_light_kernel.Thm
+
+pub fn winding_number_zero_in_outside() -> @hol_light_kernel.Thm
+
+pub fn winding_number_zero_outside() -> @hol_light_kernel.Thm
+
+pub fn winding_number_zero_point() -> @hol_light_kernel.Thm
+
+pub fn zbyexpm1_converges() -> @hol_light_kernel.Thm
+
+pub fn zbyexpm1_converges_alt() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

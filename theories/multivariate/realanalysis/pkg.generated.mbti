@@ -1,0 +1,2813 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/multivariate/realanalysis"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/core/ref",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn absolute_real_integration_by_parts() -> @hol_light_kernel.Thm
+
+pub fn absolute_real_integration_by_parts_sum() -> @hol_light_kernel.Thm
+
+pub fn absolutely_integrable_change_of_variables_1_alt() -> @hol_light_kernel.Thm
+
+pub fn absolutely_integrable_on_mul_bernoulli_frac() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_0() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_abs() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_absolutely_real_integrable_bound() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_absolutely_real_integrable_lbound() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_absolutely_real_integrable_ubound() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_add() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_bounded_measurable_product() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_const() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_continuous() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_decreasing() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_decreasing_product() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_imp_integrable() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_improper_simple() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_increasing() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_increasing_product() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_inf() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_integrable_bound() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_le() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_linear() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_lmul() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_max() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_min() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_neg() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_on() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_on_empty() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_on_subinterval() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_on_v1() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_real_measurable() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_restrict_univ() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_rmul() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_sub() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_sum() -> @hol_light_kernel.Thm
+
+pub fn absolutely_real_integrable_sup() -> @hol_light_kernel.Thm
+
+pub fn add_real_differentiation_theorems(@list.List[@hol_light_kernel.Thm]) -> Unit raise
+
+pub fn agm() -> @hol_light_kernel.Thm
+
+pub fn agm_2() -> @hol_light_kernel.Thm
+
+pub fn agm_gen() -> @hol_light_kernel.Thm
+
+pub fn agm_root() -> @hol_light_kernel.Thm
+
+pub fn agm_rpow() -> @hol_light_kernel.Thm
+
+pub fn agm_sqrt() -> @hol_light_kernel.Thm
+
+pub fn alternating_sum_bound() -> @hol_light_kernel.Thm
+
+pub fn alternating_sum_bounds() -> @hol_light_kernel.Thm
+
+pub fn atreal() -> @hol_light_kernel.Thm
+
+pub fn atreal_v1() -> @hol_light_kernel.Thm
+
+pub fn bernoulli() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_1() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_1_0() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_add() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_alt() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_bound() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn bernoulli_even_bound() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_expansion() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_half() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_number() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_number_alt() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_number_eq_0() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_number_v1() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_number_zero() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_raabe_2() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_reflect() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_sub_add1() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_unique() -> @hol_light_kernel.Thm
+
+pub fn bernoulli_v1() -> @hol_light_kernel.Thm
+
+pub fn bernstein() -> @hol_light_kernel.Thm
+
+pub fn bernstein_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn bernstein_lemma() -> @hol_light_kernel.Thm
+
+pub fn bernstein_pos() -> @hol_light_kernel.Thm
+
+pub fn bernstein_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn bounded_partial_real_sums() -> @hol_light_kernel.Thm
+
+pub fn bounded_slice() -> @hol_light_kernel.Thm
+
+pub fn cauchy_hadamard_radius() -> @hol_light_kernel.Thm
+
+pub fn cauchy_hadamard_radius_absconv() -> @hol_light_kernel.Thm
+
+pub fn cauchy_hadamard_radius_absconv_derivative() -> @hol_light_kernel.Thm
+
+pub fn cauchy_hadamard_radius_derivative() -> @hol_light_kernel.Thm
+
+pub fn cauchy_hadamard_radius_uniform() -> @hol_light_kernel.Thm
+
+pub fn cauchy_hadamard_radius_uniform_derivative() -> @hol_light_kernel.Thm
+
+pub fn closed_algebraic_variety() -> @hol_light_kernel.Thm
+
+pub fn closed_real_segment() -> @hol_light_kernel.Thm
+
+pub fn closed_slice() -> @hol_light_kernel.Thm
+
+pub fn compact_slice() -> @hol_light_kernel.Thm
+
+pub fn complex_euler_maclaurin_antiderivative() -> @hol_light_kernel.Thm
+
+pub fn complex_stone_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn complex_stone_weierstrass_alt() -> @hol_light_kernel.Thm
+
+pub fn connected_open_vector_polynomial_connected() -> @hol_light_kernel.Thm
+
+pub fn continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_atreal_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_atreal_sqrt_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_atreal_v1() -> @hol_light_kernel.Thm
+
+pub fn continuous_atreal_withinreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_componentwise() -> @hol_light_kernel.Thm
+
+pub fn continuous_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_cx_atreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_cx_withinreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_real_measurable_on() -> @hol_light_kernel.Thm
+
+pub fn continuous_imp_real_measurable_on_closed_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_const_dyadic_rationals() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn continuous_real_continuous_at_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_real_continuous_atreal_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_real_continuous_within_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_real_continuous_withinreal_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_transform_withinreal_set_imp() -> @hol_light_kernel.Thm
+
+pub fn continuous_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn continuous_withinreal_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_withinreal_sqrt_compose() -> @hol_light_kernel.Thm
+
+pub fn continuous_withinreal_subset() -> @hol_light_kernel.Thm
+
+pub fn continuous_withinreal_v1() -> @hol_light_kernel.Thm
+
+pub fn convergent_real_bounded_monotone() -> @hol_light_kernel.Thm
+
+pub fn convex_on_real_pow() -> @hol_light_kernel.Thm
+
+pub fn convex_slice() -> @hol_light_kernel.Thm
+
+pub fn decreasing_left_limit() -> @hol_light_kernel.Thm
+
+pub fn decreasing_right_limit() -> @hol_light_kernel.Thm
+
+pub fn differentiable_norm_at() -> @hol_light_kernel.Thm
+
+pub fn differentiable_on_norm() -> @hol_light_kernel.Thm
+
+pub fn differentiable_on_real_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn differentiable_on_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn differentiable_real_polynomial_function_at() -> @hol_light_kernel.Thm
+
+pub fn differentiable_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn empty_interior_algebraic_variety() -> @hol_light_kernel.Thm
+
+pub fn ends_in_real_segment() -> @hol_light_kernel.Thm
+
+pub fn eventually_atreal() -> @hol_light_kernel.Thm
+
+pub fn eventually_withinreal() -> @hol_light_kernel.Thm
+
+pub fn eventually_withinreal_le() -> @hol_light_kernel.Thm
+
+pub fn floor_continuous_monotone_floor() -> @hol_light_kernel.Thm
+
+pub fn fubini_closed_interval() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_alt() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_compact() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_compact_strong() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_convex() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_convex_strong() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_lemma() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_open() -> @hol_light_kernel.Thm
+
+pub fn fubini_simple_open_strong() -> @hol_light_kernel.Thm
+
+pub fn has_absolute_integral_change_of_variables_1_alt() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_affinity2_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_affinity_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_countable_discontinuities() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_darboux() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_darboux_strict() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_darboux_strong() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_left_limit() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_abs() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_add() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_combine() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_empty() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_imp_bounded_on_interval() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_lmul() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_max() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_min() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_mul() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_neg() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_null() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_rmul() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_sub() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_on_subset() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_reflect2_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_reflect_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_reflect_eq_interval() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_right_limit() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_translation() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_translation2_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn has_bounded_real_variation_translation_eq_interval() -> @hol_light_kernel.Thm
+
+pub fn has_complex_real_derivative_at() -> @hol_light_kernel.Thm
+
+pub fn has_complex_real_derivative_at_gen() -> @hol_light_kernel.Thm
+
+pub fn has_complex_real_derivative_within() -> @hol_light_kernel.Thm
+
+pub fn has_complex_real_derivative_within_gen() -> @hol_light_kernel.Thm
+
+pub fn has_liminf() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_at() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_at_reallim_inf() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_eventually_lbound() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_imp_lbound_le() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_lbound() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_le() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_not_lbound() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_sequentially() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_sequentially_imp_reallim_inf() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_sequentially_reallim_inf() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_sequentially_within() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_transform() -> @hol_light_kernel.Thm
+
+pub fn has_liminf_v1() -> @hol_light_kernel.Thm
+
+pub fn has_limsup() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_at() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_at_reallim_sup() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_eventually_ubound() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_imp_ubound_le() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_le() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_mul_reallim_left() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_mul_reallim_right() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_not_ubound() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_sequentially() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_sequentially_imp_reallim_sup() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_sequentially_reallim_sup() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_sequentially_within() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_sequentially_within_lbound_zero() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_transform() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_ubound() -> @hol_light_kernel.Thm
+
+pub fn has_limsup_v1() -> @hol_light_kernel.Thm
+
+pub fn has_real_complex_derivative_at() -> @hol_light_kernel.Thm
+
+pub fn has_real_complex_derivative_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_acs() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_acs_sin() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_add() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_asn() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_asn_cos() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_atn() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_atreal_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_bernoulli() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_caratheodory_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_caratheodory_withinreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_cdiv_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_cdiv_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_chain() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_chain_univ() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_const() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_cos() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_derivative() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_differentiable() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_div_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_div_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_exp() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_frac() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_from_complex_at() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_id() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_imp_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_imp_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_increasing() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_increasing_imp() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_indefinite_integral() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_inv_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_inv_basic() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_inv_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_inverse_basic() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_inverse_strong() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_inverse_strong_x() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_lmul_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_lmul_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_log() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_mul_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_mul_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_neg() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_pow_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_pow_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_rmul_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_rmul_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_rpow() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_rpow_right() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_sequence() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_series() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_sin() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_sqrt() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_strictly_increasing_imp() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_sub() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_sum() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_tan() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_transform_atreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_transform_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_within_real_open() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_within_subset() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_withinreal() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_zero_constant() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_zero_unique() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_zero_unique_strong_convex() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_zero_unique_strong_interval() -> @hol_light_kernel.Thm
+
+pub fn has_real_frechet_derivative_at() -> @hol_light_kernel.Thm
+
+pub fn has_real_frechet_derivative_within() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_0() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_0_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_add() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_affinity() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_alt() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_area_under_curve() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_area_under_curve_univ() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_bernoulli() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_bound() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_combine() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_const() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_empty() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_empty_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_eq_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_integrable() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_integrable_integral() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_integral() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_is_0() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_isneg() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_lbound() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_le() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_linear() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_lmul() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_neg() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_negligible() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_negligible_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_null() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_null_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_on_superset() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_open_interval() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_pos() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_refl() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_reflect() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_reflect_gen() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_reflect_lemma() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_restrict() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_restrict_inter() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_restrict_univ() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_rmul() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_finite() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_finite_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_interior() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_interior_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_set() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_spike_set_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_straddle_null() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_stretch() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_sub() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_subset_le() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_substitution() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_substitution_simple() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_substitution_strong() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_sum() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_ubound() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_union() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_unions() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_unique() -> @hol_light_kernel.Thm
+
+pub fn has_real_integral_v1() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_0() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_affinity() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_almost() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_almost_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_countable_real_negligible_unions() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_countable_real_negligible_unions_bounded() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_diff_real_negligible() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_diff_real_negligible_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_diff_subset() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_disjoint_unions() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_disjoint_unions_image() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_disjoint_unions_image_strong() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_empty() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_has_measure() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_imp_real_measurable() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_inner_outer() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_inner_outer_le() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_measure() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_nested_unions() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_pos_le() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_interval() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_measurable_real_measure() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_negligible_symdiff() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_negligible_union() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_negligible_unions() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_negligible_unions_image() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_real_negligible_unions_image_strong() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_scaling() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_scaling_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_subset() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_translation() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_union_real_negligible() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_union_real_negligible_eq() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_unique() -> @hol_light_kernel.Thm
+
+pub fn has_real_measure_v1() -> @hol_light_kernel.Thm
+
+pub fn has_real_vector_derivative_at() -> @hol_light_kernel.Thm
+
+pub fn has_real_vector_derivative_within() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn higher_real_derivative() -> @hol_light_kernel.Thm
+
+pub fn hoelder() -> @hol_light_kernel.Thm
+
+pub fn image_affinity_real_interval() -> @hol_light_kernel.Thm
+
+pub fn image_lift_real_segment() -> @hol_light_kernel.Thm
+
+pub fn image_stretch_real_interval() -> @hol_light_kernel.Thm
+
+pub fn in_real_segment() -> @hol_light_kernel.Thm
+
+pub fn in_slice() -> @hol_light_kernel.Thm
+
+pub fn increasing_bounded_real_variation() -> @hol_light_kernel.Thm
+
+pub fn increasing_left_limit() -> @hol_light_kernel.Thm
+
+pub fn increasing_real_variation() -> @hol_light_kernel.Thm
+
+pub fn increasing_right_limit() -> @hol_light_kernel.Thm
+
+pub fn integrable_imp_real_measurable() -> @hol_light_kernel.Thm
+
+pub fn integrable_subintervals_imp_real_measurable() -> @hol_light_kernel.Thm
+
+pub fn interval_inter_hyperplane() -> @hol_light_kernel.Thm
+
+pub fn is_real_interval_cases() -> @hol_light_kernel.Thm
+
+pub fn is_real_interval_contains_segment() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_clauses() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_connected() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_contains_segment_eq() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_contains_segment_imp() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_convex() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_convex_complex() -> @hol_light_kernel.Thm
+
+pub fn is_realinterval_segment() -> @hol_light_kernel.Thm
+
+pub fn lebesgue_density_theorem() -> @hol_light_kernel.Thm
+
+pub fn lhospital() -> @hol_light_kernel.Thm
+
+pub fn lim_atreal() -> @hol_light_kernel.Thm
+
+pub fn lim_atreal_at() -> @hol_light_kernel.Thm
+
+pub fn lim_atreal_atcomplex() -> @hol_light_kernel.Thm
+
+pub fn lim_atreal_withinreal() -> @hol_light_kernel.Thm
+
+pub fn lim_atreal_zero() -> @hol_light_kernel.Thm
+
+pub fn lim_componentwise() -> @hol_light_kernel.Thm
+
+pub fn lim_cong_atreal() -> @hol_light_kernel.Thm
+
+pub fn lim_cong_withinreal() -> @hol_light_kernel.Thm
+
+pub fn lim_null_complex_pow_eq() -> @hol_light_kernel.Thm
+
+pub fn lim_null_rpow() -> @hol_light_kernel.Thm
+
+pub fn lim_real_continuous_function() -> @hol_light_kernel.Thm
+
+pub fn lim_transform_withinreal_set() -> @hol_light_kernel.Thm
+
+pub fn lim_transform_withinreal_set_imp() -> @hol_light_kernel.Thm
+
+pub fn lim_within_real_open() -> @hol_light_kernel.Thm
+
+pub fn lim_withinreal() -> @hol_light_kernel.Thm
+
+pub fn lim_withinreal_le() -> @hol_light_kernel.Thm
+
+pub fn lim_withinreal_subset() -> @hol_light_kernel.Thm
+
+pub fn lim_withinreal_within() -> @hol_light_kernel.Thm
+
+pub fn lim_withinreal_withincomplex() -> @hol_light_kernel.Thm
+
+pub fn lim_zero_neginfinity() -> @hol_light_kernel.Thm
+
+pub fn lim_zero_posinfinity() -> @hol_light_kernel.Thm
+
+pub fn liminf_exists() -> @hol_light_kernel.Thm
+
+pub fn limsup_exists() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_real_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn lipschitz_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn log_convex_add() -> @hol_light_kernel.Thm
+
+pub fn log_convex_const() -> @hol_light_kernel.Thm
+
+pub fn log_convex_imp_convex() -> @hol_light_kernel.Thm
+
+pub fn log_convex_imp_pos() -> @hol_light_kernel.Thm
+
+pub fn log_convex_mul() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on_convex() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on_empty() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on_eq() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on_sing() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on_subset() -> @hol_light_kernel.Thm
+
+pub fn log_convex_on_v1() -> @hol_light_kernel.Thm
+
+pub fn log_convex_product() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_clog() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_complex_div() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_complex_inv() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_complex_mul() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_cpow() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_cproduct() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_lift_rpow() -> @hol_light_kernel.Thm
+
+pub fn measurable_outer_intervals_bounded_explicit_special() -> @hol_light_kernel.Thm
+
+pub fn midpoint_log_convex() -> @hol_light_kernel.Thm
+
+pub fn midpoint_real_log_convex() -> @hol_light_kernel.Thm
+
+pub fn negligible_algebraic_variety() -> @hol_light_kernel.Thm
+
+pub fn negligible_real() -> @hol_light_kernel.Thm
+
+pub fn netlimit_atreal() -> @hol_light_kernel.Thm
+
+pub fn netlimit_withinreal() -> @hol_light_kernel.Thm
+
+pub fn nonnegative_absolutely_real_integrable() -> @hol_light_kernel.Thm
+
+pub fn nowhere_dense_algebraic_variety() -> @hol_light_kernel.Thm
+
+pub fn open_real_segment() -> @hol_light_kernel.Thm
+
+pub fn open_slice() -> @hol_light_kernel.Thm
+
+pub fn path_approx_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn path_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_bernoulli() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_drop() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_lift() -> @hol_light_kernel.Thm
+
+pub fn power_real_series_conv_imp_absconv_weak() -> @hol_light_kernel.Thm
+
+pub fn real_abel_lemma() -> @hol_light_kernel.Thm
+
+pub fn real_abel_limit_theorem() -> @hol_light_kernel.Thm
+
+pub fn real_absolute_integral_imp_ae_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_antiderivative_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_antiderivative_integral_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_beppo_levi_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_beppo_levi_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_beppo_levi_monotone_convergence_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_beppo_levi_monotone_convergence_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_subset() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_subset_closed_interval() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_subset_closed_interval_symmetric() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_subset_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_subset_open_interval_symmetric() -> @hol_light_kernel.Thm
+
+pub fn real_bounded_union() -> @hol_light_kernel.Thm
+
+pub fn real_cauchy_hadamard_radius() -> @hol_light_kernel.Thm
+
+pub fn real_cauchy_hadamard_radius_absconv() -> @hol_light_kernel.Thm
+
+pub fn real_cauchy_hadamard_radius_absconv_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_cauchy_hadamard_radius_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_cauchy_hadamard_radius_uniform() -> @hol_light_kernel.Thm
+
+pub fn real_cauchy_hadamard_radius_uniform_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_closed() -> @hol_light_kernel.Thm
+
+pub fn real_compact() -> @hol_light_kernel.Thm
+
+pub fn real_compact_continuous_image() -> @hol_light_kernel.Thm
+
+pub fn real_compact_uniformly_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_complex_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_complex_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_complex_measurable_on() -> @hol_light_kernel.Thm
+
+pub fn real_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_abs() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_add() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_additive_extend() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_additive_imp_linear() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_additive_imp_linear_interval() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_ae_imp_measurable_on_lebesgue_measurable_subset() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_agree_on_closure_interval() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_acs() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_arg() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_asn() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_atn() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_component() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_cos() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_exp() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_id() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_linear_image() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_log() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_rpow() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_rpow_right() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_sin() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_sqrt_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_tan() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_translation() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_v1() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_at_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_atreal_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_atreal_sqrt_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_atreal_v1() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_atreal_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_attains_inf() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_attains_sup() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_complex_components_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_complex_components_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_const() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous1() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous_at_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous_atreal_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous_within_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_continuous_withinreal_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_dist_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_dist_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_div() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_div_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_div_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_div_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_div_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_floor() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_frac() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_imp_real_measurable_on_closed_subset() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_injective_iff_monotonic() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_inv() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_inv_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_inv_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_inv_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_inv_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_max() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_measure_in_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_midpoint_convex() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_min() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_mul() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_neg() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_norm_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_norm_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_abs() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_acs() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_add() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_asn() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_atn() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_bernoulli() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_cases() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_cases_open() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_compose_frac() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_const() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_const_dyadic_rationals() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_cos() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_div() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_eq() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_eq_continuous_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_eq_real_continuous_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_exp() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_id() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_inv() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_log() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_max() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_min() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_mul() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_neg() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_pow() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_product() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_rpow() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_sin() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_sub() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_subset() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_sum() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_tan() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_union() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_union_open() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_on_v1() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_polynomial_function_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_polynomial_function_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_pow() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_product() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_real_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_real_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_real_polymonial_function() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_rpow_compose_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_sub() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_sum() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_transform_at() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_transform_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_transform_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_transform_within_set_imp() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_transform_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_transform_withinreal_set_imp() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_trivial_limit() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_acs() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_acs_strong() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_asn() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_asn_strong() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_atn() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_cos() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_exp() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_id() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_log() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_rpow() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_sin() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_sqrt_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_subset() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_tan() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_within_v1() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_withinreal_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_withinreal_sqrt_compose() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_withinreal_subset() -> @hol_light_kernel.Thm
+
+pub fn real_continuous_withinreal_v1() -> @hol_light_kernel.Thm
+
+pub fn real_convergent_imp_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_convex() -> @hol_light_kernel.Thm
+
+pub fn real_convex_add() -> @hol_light_kernel.Thm
+
+pub fn real_convex_alt() -> @hol_light_kernel.Thm
+
+pub fn real_convex_compose() -> @hol_light_kernel.Thm
+
+pub fn real_convex_convex_compose() -> @hol_light_kernel.Thm
+
+pub fn real_convex_distance() -> @hol_light_kernel.Thm
+
+pub fn real_convex_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_convex_local_global_minimum() -> @hol_light_kernel.Thm
+
+pub fn real_convex_lower() -> @hol_light_kernel.Thm
+
+pub fn real_convex_lower_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_convex_lower_real_segment() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_asym() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_const() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_derivative_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_derivative_increasing_imp() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_derivative_secant() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_derivative_secant_imp() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_derivatives() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_derivatives_imp() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_empty() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_eq() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_exp() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_imp_jensen() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_jensen() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_left_secant() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_left_secant_mul() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_log() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_real_inv() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_real_pow() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_right_secant() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_right_secant_mul() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_rpow() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_rpow_integer() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_rpow_neg() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_secant_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_secant_derivative_imp() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_second_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_sing() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_subset() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_sum() -> @hol_light_kernel.Thm
+
+pub fn real_convex_on_v1() -> @hol_light_kernel.Thm
+
+pub fn real_convex_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_ivt_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_ivt_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_neg_left_maximum() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_neg_right_minimum() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_pos_left_minimum() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_pos_right_maximum() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_unique_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_derivative_zero_maxmin() -> @hol_light_kernel.Thm
+
+pub fn real_diff_chain_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_diff_chain_within() -> @hol_light_kernel.Thm
+
+pub fn real_diff_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn real_diff_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn real_differentiable() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_add() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_acs() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_asn() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_atn() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_cos() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_exp() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_log() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_rpow() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_rpow_right() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_sin() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_at_tan() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_atreal_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_bound() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_caratheodory_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_caratheodory_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_compose_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_compose_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_const() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_div_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_div_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_eq() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_frac() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_from_complex_at() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_id() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_imp_continuous_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_imp_continuous_withinreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_inv_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_inv_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_mul_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_mul_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_neg() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_add() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_bernoulli() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_compose() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_const() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_differentiable() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_div() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_id() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_imp_differentiable_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_imp_differentiable_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_imp_real_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_inv() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_mul() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_neg() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_pow() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_real_open() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_sub() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_subset() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_sum() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_on_v1() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_polynomial_function_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_polynomial_function_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_pow_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_pow_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_sub() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn real_differentiable_transform() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_transform_atreal() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_transform_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_acs() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_asn() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_atn() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_cos() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_exp() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_log() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_sin() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_subset() -> @hol_light_kernel.Thm
+
+pub fn real_differentiable_within_tan() -> @hol_light_kernel.Thm
+
+pub fn real_differentiation_theorems() -> @ref.Ref[@list.List[@hol_light_kernel.Thm]]
+
+pub fn real_dini() -> @hol_light_kernel.Thm
+
+pub fn real_dominated_convergence() -> @hol_light_kernel.Thm
+
+pub fn real_euler_maclaurin() -> @hol_light_kernel.Thm
+
+pub fn real_euler_maclaurin_antiderivative() -> @hol_light_kernel.Thm
+
+pub fn real_exp_limit_rpow_le() -> @hol_light_kernel.Thm
+
+pub fn real_exp_limit_rpow_lt() -> @hol_light_kernel.Thm
+
+pub fn real_fundamental_theorem_of_calculus() -> @hol_light_kernel.Thm
+
+pub fn real_fundamental_theorem_of_calculus_interior() -> @hol_light_kernel.Thm
+
+pub fn real_fundamental_theorem_of_calculus_interior_strong() -> @hol_light_kernel.Thm
+
+pub fn real_fundamental_theorem_of_calculus_strong() -> @hol_light_kernel.Thm
+
+pub fn real_indefinite_integral_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_indefinite_integral_continuous_left() -> @hol_light_kernel.Thm
+
+pub fn real_indefinite_integral_continuous_right() -> @hol_light_kernel.Thm
+
+pub fn real_infsum() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_0() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_add() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_complex() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_eq() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_even() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_neg() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_odd() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_restrict() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_sub() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_unique() -> @hol_light_kernel.Thm
+
+pub fn real_infsum_v1() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_0() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_add() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_affinity() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_by_parts() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_by_parts_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_combine() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_const() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_decreasing_product() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_decreasing_product_univ() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_increasing_product() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_increasing_product_univ() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_integral() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_linear() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_neg() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_empty() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_little_subintervals() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_null() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_refl() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_subinterval() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_subinterval_gen() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_superset() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_on_v1() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_real_bounded_variation_product() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_reflect() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_reflect_gen() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_restrict_inter() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_restrict_univ() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_spike() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_spike_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_spike_finite() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_spike_interior() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_spike_set() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_spike_set_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_straddle() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_stretch() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_sub() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_subinterval() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_sum() -> @hol_light_kernel.Thm
+
+pub fn real_integrable_uniform_limit() -> @hol_light_kernel.Thm
+
+pub fn real_integral() -> @hol_light_kernel.Thm
+
+pub fn real_integral_0() -> @hol_light_kernel.Thm
+
+pub fn real_integral_abs_bound_integral() -> @hol_light_kernel.Thm
+
+pub fn real_integral_add() -> @hol_light_kernel.Thm
+
+pub fn real_integral_combine() -> @hol_light_kernel.Thm
+
+pub fn real_integral_const() -> @hol_light_kernel.Thm
+
+pub fn real_integral_empty() -> @hol_light_kernel.Thm
+
+pub fn real_integral_eq() -> @hol_light_kernel.Thm
+
+pub fn real_integral_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_integral_eq_has_integral() -> @hol_light_kernel.Thm
+
+pub fn real_integral_has_real_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_integral_has_real_derivative_pointwise() -> @hol_light_kernel.Thm
+
+pub fn real_integral_lbound() -> @hol_light_kernel.Thm
+
+pub fn real_integral_le() -> @hol_light_kernel.Thm
+
+pub fn real_integral_linear() -> @hol_light_kernel.Thm
+
+pub fn real_integral_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_integral_neg() -> @hol_light_kernel.Thm
+
+pub fn real_integral_null() -> @hol_light_kernel.Thm
+
+pub fn real_integral_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_integral_pos() -> @hol_light_kernel.Thm
+
+pub fn real_integral_real_measure() -> @hol_light_kernel.Thm
+
+pub fn real_integral_real_measure_univ() -> @hol_light_kernel.Thm
+
+pub fn real_integral_refl() -> @hol_light_kernel.Thm
+
+pub fn real_integral_reflect() -> @hol_light_kernel.Thm
+
+pub fn real_integral_reflect_gen() -> @hol_light_kernel.Thm
+
+pub fn real_integral_restrict() -> @hol_light_kernel.Thm
+
+pub fn real_integral_restrict_inter() -> @hol_light_kernel.Thm
+
+pub fn real_integral_restrict_univ() -> @hol_light_kernel.Thm
+
+pub fn real_integral_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_integral_spike() -> @hol_light_kernel.Thm
+
+pub fn real_integral_spike_set() -> @hol_light_kernel.Thm
+
+pub fn real_integral_sub() -> @hol_light_kernel.Thm
+
+pub fn real_integral_subset_le() -> @hol_light_kernel.Thm
+
+pub fn real_integral_substitution() -> @hol_light_kernel.Thm
+
+pub fn real_integral_substitution_simple() -> @hol_light_kernel.Thm
+
+pub fn real_integral_sum() -> @hol_light_kernel.Thm
+
+pub fn real_integral_ubound() -> @hol_light_kernel.Thm
+
+pub fn real_integral_unique() -> @hol_light_kernel.Thm
+
+pub fn real_integral_v1() -> @hol_light_kernel.Thm
+
+pub fn real_integration_by_parts() -> @hol_light_kernel.Thm
+
+pub fn real_integration_by_parts_simple() -> @hol_light_kernel.Thm
+
+pub fn real_interval_subset_real_segment() -> @hol_light_kernel.Thm
+
+pub fn real_interval_translation() -> @hol_light_kernel.Thm
+
+pub fn real_ivt_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_ivt_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_le_abs_sinh() -> @hol_light_kernel.Thm
+
+pub fn real_le_x_sinh() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_differentiation_theorem() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_differentiation_theorem_alt() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_differentiation_theorem_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_differentiation_theorem_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_closed() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_compact() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_compl() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_countable_inters() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_countable_inters_explicit() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_countable_unions() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_countable_unions_explicit() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_diff() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_empty() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_iff_measurable() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_inter() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_inters() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_interval() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_on_subintervals() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_open() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_preimage_closed() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_preimage_open() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_union() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_unions() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_univ() -> @hol_light_kernel.Thm
+
+pub fn real_lebesgue_measurable_v1() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_add() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_const() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_imp_convex() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_imp_pos() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_lim() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_log_convex() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_mul() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on_convex() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on_empty() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on_eq() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on_sing() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on_subset() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_on_v1() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_product() -> @hol_light_kernel.Thm
+
+pub fn real_log_convex_rpow_right() -> @hol_light_kernel.Thm
+
+pub fn real_measurable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_almost() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_bounded_ae_by_integrable_imp_integrable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_bounded_by_integrable_imp_absolutely_integrable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_bounded_by_integrable_imp_integrable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_compact() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_countable_inters() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_countable_unions() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_countable_unions_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_countable_unions_strong() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_diff() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_empty() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_imp_real_lebesgue_measurable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_inner_outer() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_inter() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_measurable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_nested_unions() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_0() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_abs() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_add() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_cases() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_compose_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_compose_continuous_0() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_compose_continuous_closed_set() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_compose_continuous_closed_set_0() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_compose_continuous_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_const() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_decreasing_univ() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_div() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_increasing_univ() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_inv() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_lebesgue_measurable_subset() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_limit() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_max() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_measurable_subset() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_min() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_mul() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_neg() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_closed() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_closed_interval() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_halfspace_ge() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_halfspace_gt() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_halfspace_le() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_halfspace_lt() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_open() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_preimage_open_interval() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_restrict() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_rpow() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_simple_function_limit() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_spike_set() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_sub() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_on_univ() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_open() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_real_integrable() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_real_measure_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_real_measure_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_real_negligible_symdiff() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_real_segment() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_scaling() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_scaling_eq() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_translation() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_union() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_unions() -> @hol_light_kernel.Thm
+
+pub fn real_measurable_v1() -> @hol_light_kernel.Thm
+
+pub fn real_measure() -> @hol_light_kernel.Thm
+
+pub fn real_measure_diff_subset() -> @hol_light_kernel.Thm
+
+pub fn real_measure_disjoint_union() -> @hol_light_kernel.Thm
+
+pub fn real_measure_disjoint_unions() -> @hol_light_kernel.Thm
+
+pub fn real_measure_disjoint_unions_image() -> @hol_light_kernel.Thm
+
+pub fn real_measure_disjoint_unions_image_strong() -> @hol_light_kernel.Thm
+
+pub fn real_measure_empty() -> @hol_light_kernel.Thm
+
+pub fn real_measure_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_measure_measure() -> @hol_light_kernel.Thm
+
+pub fn real_measure_pos_le() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_integral() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_integral_univ() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_negligible_symdiff() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_negligible_union() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_negligible_unions() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_negligible_unions_image() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_negligible_unions_image_strong() -> @hol_light_kernel.Thm
+
+pub fn real_measure_real_segment() -> @hol_light_kernel.Thm
+
+pub fn real_measure_scaling() -> @hol_light_kernel.Thm
+
+pub fn real_measure_subset() -> @hol_light_kernel.Thm
+
+pub fn real_measure_translation() -> @hol_light_kernel.Thm
+
+pub fn real_measure_union() -> @hol_light_kernel.Thm
+
+pub fn real_measure_union_le() -> @hol_light_kernel.Thm
+
+pub fn real_measure_unions_le() -> @hol_light_kernel.Thm
+
+pub fn real_measure_unions_le_image() -> @hol_light_kernel.Thm
+
+pub fn real_measure_unique() -> @hol_light_kernel.Thm
+
+pub fn real_midpoint_in_convex() -> @hol_light_kernel.Thm
+
+pub fn real_monotone_convergence_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_monotone_convergence_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_monotone_convergence_increasing_ae() -> @hol_light_kernel.Thm
+
+pub fn real_mvt() -> @hol_light_kernel.Thm
+
+pub fn real_mvt_cauchy() -> @hol_light_kernel.Thm
+
+pub fn real_mvt_simple() -> @hol_light_kernel.Thm
+
+pub fn real_mvt_very_simple() -> @hol_light_kernel.Thm
+
+pub fn real_negligible() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_countable() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_countable_unions() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_diff() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_empty() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_finite() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_frontier_interval() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_insert() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_inter() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_on_intervals() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_outer() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_outer_le() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_real_interval() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_sing() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_subset() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_translation() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_translation_eq() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_translation_rev() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_union() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_union_eq() -> @hol_light_kernel.Thm
+
+pub fn real_negligible_unions() -> @hol_light_kernel.Thm
+
+pub fn real_open() -> @hol_light_kernel.Thm
+
+pub fn real_open_exists_rational() -> @hol_light_kernel.Thm
+
+pub fn real_open_not_real_negligible() -> @hol_light_kernel.Thm
+
+pub fn real_open_rational() -> @hol_light_kernel.Thm
+
+pub fn real_open_set_exists_rational() -> @hol_light_kernel.Thm
+
+pub fn real_open_set_rational() -> @hol_light_kernel.Thm
+
+pub fn real_partial_sums_le_infsum() -> @hol_light_kernel.Thm
+
+pub fn real_partial_sums_le_infsum_gen() -> @hol_light_kernel.Thm
+
+pub fn real_poly_derivative() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_1() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_add() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_cases() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_drop() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_explicit() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_explicit_nz() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_explicit_univ() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_induct() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_mul() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_neg() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_pow() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_product() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_rules() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_sub() -> @hol_light_kernel.Thm
+
+pub fn real_polynomial_function_sum() -> @hol_light_kernel.Thm
+
+pub fn real_power_series_conv_imp_absconv() -> @hol_light_kernel.Thm
+
+pub fn real_rolle() -> @hol_light_kernel.Thm
+
+pub fn real_rolle_simple() -> @hol_light_kernel.Thm
+
+pub fn real_second_mean_value_theorem() -> @hol_light_kernel.Thm
+
+pub fn real_second_mean_value_theorem_bonnet() -> @hol_light_kernel.Thm
+
+pub fn real_second_mean_value_theorem_bonnet_full() -> @hol_light_kernel.Thm
+
+pub fn real_second_mean_value_theorem_full() -> @hol_light_kernel.Thm
+
+pub fn real_second_mean_value_theorem_gen() -> @hol_light_kernel.Thm
+
+pub fn real_second_mean_value_theorem_gen_full() -> @hol_light_kernel.Thm
+
+pub fn real_segment() -> @hol_light_kernel.Thm
+
+pub fn real_segment_interval() -> @hol_light_kernel.Thm
+
+pub fn real_segment_segment() -> @hol_light_kernel.Thm
+
+pub fn real_seq_offset() -> @hol_light_kernel.Thm
+
+pub fn real_seq_offset_rev() -> @hol_light_kernel.Thm
+
+pub fn real_series_0() -> @hol_light_kernel.Thm
+
+pub fn real_series_absconv_imp_conv() -> @hol_light_kernel.Thm
+
+pub fn real_series_add() -> @hol_light_kernel.Thm
+
+pub fn real_series_bound() -> @hol_light_kernel.Thm
+
+pub fn real_series_cauchy() -> @hol_light_kernel.Thm
+
+pub fn real_series_cauchy_uniform() -> @hol_light_kernel.Thm
+
+pub fn real_series_comparison() -> @hol_light_kernel.Thm
+
+pub fn real_series_comparison_bound() -> @hol_light_kernel.Thm
+
+pub fn real_series_comparison_uniform() -> @hol_light_kernel.Thm
+
+pub fn real_series_diffs() -> @hol_light_kernel.Thm
+
+pub fn real_series_dirichlet() -> @hol_light_kernel.Thm
+
+pub fn real_series_even() -> @hol_light_kernel.Thm
+
+pub fn real_series_finite() -> @hol_light_kernel.Thm
+
+pub fn real_series_finite_support() -> @hol_light_kernel.Thm
+
+pub fn real_series_from() -> @hol_light_kernel.Thm
+
+pub fn real_series_goestozero() -> @hol_light_kernel.Thm
+
+pub fn real_series_le() -> @hol_light_kernel.Thm
+
+pub fn real_series_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_series_mul() -> @hol_light_kernel.Thm
+
+pub fn real_series_mul_unique() -> @hol_light_kernel.Thm
+
+pub fn real_series_neg() -> @hol_light_kernel.Thm
+
+pub fn real_series_odd() -> @hol_light_kernel.Thm
+
+pub fn real_series_pos() -> @hol_light_kernel.Thm
+
+pub fn real_series_ratio() -> @hol_light_kernel.Thm
+
+pub fn real_series_restrict() -> @hol_light_kernel.Thm
+
+pub fn real_series_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_series_root_test() -> @hol_light_kernel.Thm
+
+pub fn real_series_sub() -> @hol_light_kernel.Thm
+
+pub fn real_series_subset() -> @hol_light_kernel.Thm
+
+pub fn real_series_sum() -> @hol_light_kernel.Thm
+
+pub fn real_series_terms_tozero() -> @hol_light_kernel.Thm
+
+pub fn real_series_trivial() -> @hol_light_kernel.Thm
+
+pub fn real_series_unique() -> @hol_light_kernel.Thm
+
+pub fn real_steinhaus() -> @hol_light_kernel.Thm
+
+pub fn real_stone_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn real_stone_weierstrass_alt() -> @hol_light_kernel.Thm
+
+pub fn real_stone_weierstrass_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn real_sum_integral_bounds_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_sum_integral_bounds_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_sum_integral_lbound_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_sum_integral_lbound_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_sum_integral_ubound_decreasing() -> @hol_light_kernel.Thm
+
+pub fn real_sum_integral_ubound_increasing() -> @hol_light_kernel.Thm
+
+pub fn real_summable() -> @hol_light_kernel.Thm
+
+pub fn real_summable_0() -> @hol_light_kernel.Thm
+
+pub fn real_summable_add() -> @hol_light_kernel.Thm
+
+pub fn real_summable_alternating_series() -> @hol_light_kernel.Thm
+
+pub fn real_summable_cauchy() -> @hol_light_kernel.Thm
+
+pub fn real_summable_comparison() -> @hol_light_kernel.Thm
+
+pub fn real_summable_complex() -> @hol_light_kernel.Thm
+
+pub fn real_summable_eq() -> @hol_light_kernel.Thm
+
+pub fn real_summable_eq_cofinite() -> @hol_light_kernel.Thm
+
+pub fn real_summable_eq_eventually() -> @hol_light_kernel.Thm
+
+pub fn real_summable_even() -> @hol_light_kernel.Thm
+
+pub fn real_summable_finite() -> @hol_light_kernel.Thm
+
+pub fn real_summable_from_elsewhere() -> @hol_light_kernel.Thm
+
+pub fn real_summable_from_elsewhere_eq() -> @hol_light_kernel.Thm
+
+pub fn real_summable_gp() -> @hol_light_kernel.Thm
+
+pub fn real_summable_iff() -> @hol_light_kernel.Thm
+
+pub fn real_summable_iff_cofinite() -> @hol_light_kernel.Thm
+
+pub fn real_summable_iff_eventually() -> @hol_light_kernel.Thm
+
+pub fn real_summable_imp_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_summable_imp_real_sums_bounded() -> @hol_light_kernel.Thm
+
+pub fn real_summable_imp_tozero() -> @hol_light_kernel.Thm
+
+pub fn real_summable_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_summable_mul_left() -> @hol_light_kernel.Thm
+
+pub fn real_summable_mul_right() -> @hol_light_kernel.Thm
+
+pub fn real_summable_neg() -> @hol_light_kernel.Thm
+
+pub fn real_summable_odd() -> @hol_light_kernel.Thm
+
+pub fn real_summable_pos_subset() -> @hol_light_kernel.Thm
+
+pub fn real_summable_restrict() -> @hol_light_kernel.Thm
+
+pub fn real_summable_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_summable_sub() -> @hol_light_kernel.Thm
+
+pub fn real_summable_subset() -> @hol_light_kernel.Thm
+
+pub fn real_summable_trivial() -> @hol_light_kernel.Thm
+
+pub fn real_summable_v1() -> @hol_light_kernel.Thm
+
+pub fn real_summable_zeta() -> @hol_light_kernel.Thm
+
+pub fn real_summable_zeta_integer() -> @hol_light_kernel.Thm
+
+pub fn real_sums() -> @hol_light_kernel.Thm
+
+pub fn real_sums_complex() -> @hol_light_kernel.Thm
+
+pub fn real_sums_eq() -> @hol_light_kernel.Thm
+
+pub fn real_sums_finite_diff() -> @hol_light_kernel.Thm
+
+pub fn real_sums_finite_union() -> @hol_light_kernel.Thm
+
+pub fn real_sums_gp() -> @hol_light_kernel.Thm
+
+pub fn real_sums_iff() -> @hol_light_kernel.Thm
+
+pub fn real_sums_im() -> @hol_light_kernel.Thm
+
+pub fn real_sums_infsum() -> @hol_light_kernel.Thm
+
+pub fn real_sums_offset() -> @hol_light_kernel.Thm
+
+pub fn real_sums_offset_rev() -> @hol_light_kernel.Thm
+
+pub fn real_sums_re() -> @hol_light_kernel.Thm
+
+pub fn real_sums_reindex() -> @hol_light_kernel.Thm
+
+pub fn real_sums_summable() -> @hol_light_kernel.Thm
+
+pub fn real_sums_v1() -> @hol_light_kernel.Thm
+
+pub fn real_taylor() -> @hol_light_kernel.Thm
+
+pub fn real_taylor_mvt_neg() -> @hol_light_kernel.Thm
+
+pub fn real_taylor_mvt_pos() -> @hol_light_kernel.Thm
+
+pub fn real_tendsto() -> @hol_light_kernel.Thm
+
+pub fn real_tietze_periodic_interval() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_imp_real_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_add() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_compose() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_const() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_id() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_neg() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_sequentially() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_sub() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_subset() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_sum() -> @hol_light_kernel.Thm
+
+pub fn real_uniformly_continuous_on_v1() -> @hol_light_kernel.Thm
+
+pub fn real_variation() -> @hol_light_kernel.Thm
+
+pub fn real_variation_affinity() -> @hol_light_kernel.Thm
+
+pub fn real_variation_affinity2() -> @hol_light_kernel.Thm
+
+pub fn real_variation_combine() -> @hol_light_kernel.Thm
+
+pub fn real_variation_continuous() -> @hol_light_kernel.Thm
+
+pub fn real_variation_continuous_left() -> @hol_light_kernel.Thm
+
+pub fn real_variation_continuous_right() -> @hol_light_kernel.Thm
+
+pub fn real_variation_ge_abs_function() -> @hol_light_kernel.Thm
+
+pub fn real_variation_ge_function() -> @hol_light_kernel.Thm
+
+pub fn real_variation_minus_function_monotone() -> @hol_light_kernel.Thm
+
+pub fn real_variation_monotone() -> @hol_light_kernel.Thm
+
+pub fn real_variation_neg() -> @hol_light_kernel.Thm
+
+pub fn real_variation_pos_le() -> @hol_light_kernel.Thm
+
+pub fn real_variation_reflect() -> @hol_light_kernel.Thm
+
+pub fn real_variation_reflect2() -> @hol_light_kernel.Thm
+
+pub fn real_variation_reflect_interval() -> @hol_light_kernel.Thm
+
+pub fn real_variation_translation() -> @hol_light_kernel.Thm
+
+pub fn real_variation_translation2() -> @hol_light_kernel.Thm
+
+pub fn real_variation_translation_interval() -> @hol_light_kernel.Thm
+
+pub fn real_variation_triangle() -> @hol_light_kernel.Thm
+
+pub fn real_vector_polynomial_function_o() -> @hol_light_kernel.Thm
+
+pub fn reallim() -> @hol_light_kernel.Thm
+
+pub fn reallim_1_over_log() -> @hol_light_kernel.Thm
+
+pub fn reallim_1_over_n() -> @hol_light_kernel.Thm
+
+pub fn reallim_1_over_n_offset() -> @hol_light_kernel.Thm
+
+pub fn reallim_1_over_pow() -> @hol_light_kernel.Thm
+
+pub fn reallim_abs() -> @hol_light_kernel.Thm
+
+pub fn reallim_add() -> @hol_light_kernel.Thm
+
+pub fn reallim_at() -> @hol_light_kernel.Thm
+
+pub fn reallim_at_infinity() -> @hol_light_kernel.Thm
+
+pub fn reallim_at_infinity_complex_0() -> @hol_light_kernel.Thm
+
+pub fn reallim_at_neginfinity() -> @hol_light_kernel.Thm
+
+pub fn reallim_at_posinfinity() -> @hol_light_kernel.Thm
+
+pub fn reallim_at_within() -> @hol_light_kernel.Thm
+
+pub fn reallim_at_zero() -> @hol_light_kernel.Thm
+
+pub fn reallim_atreal() -> @hol_light_kernel.Thm
+
+pub fn reallim_atreal_at() -> @hol_light_kernel.Thm
+
+pub fn reallim_atreal_id() -> @hol_light_kernel.Thm
+
+pub fn reallim_atreal_withinreal() -> @hol_light_kernel.Thm
+
+pub fn reallim_atreal_zero() -> @hol_light_kernel.Thm
+
+pub fn reallim_complex() -> @hol_light_kernel.Thm
+
+pub fn reallim_compose_at() -> @hol_light_kernel.Thm
+
+pub fn reallim_compose_within() -> @hol_light_kernel.Thm
+
+pub fn reallim_cong_at() -> @hol_light_kernel.Thm
+
+pub fn reallim_cong_atreal() -> @hol_light_kernel.Thm
+
+pub fn reallim_cong_within() -> @hol_light_kernel.Thm
+
+pub fn reallim_cong_withinreal() -> @hol_light_kernel.Thm
+
+pub fn reallim_const() -> @hol_light_kernel.Thm
+
+pub fn reallim_const_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_continuous_function() -> @hol_light_kernel.Thm
+
+pub fn reallim_div() -> @hol_light_kernel.Thm
+
+pub fn reallim_eventually() -> @hol_light_kernel.Thm
+
+pub fn reallim_eventually_lbound() -> @hol_light_kernel.Thm
+
+pub fn reallim_eventually_ubound() -> @hol_light_kernel.Thm
+
+pub fn reallim_im() -> @hol_light_kernel.Thm
+
+pub fn reallim_imp_has_liminf() -> @hol_light_kernel.Thm
+
+pub fn reallim_imp_has_limsup() -> @hol_light_kernel.Thm
+
+pub fn reallim_inv() -> @hol_light_kernel.Thm
+
+pub fn reallim_lbound() -> @hol_light_kernel.Thm
+
+pub fn reallim_le() -> @hol_light_kernel.Thm
+
+pub fn reallim_lmul() -> @hol_light_kernel.Thm
+
+pub fn reallim_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_log_over_n() -> @hol_light_kernel.Thm
+
+pub fn reallim_max() -> @hol_light_kernel.Thm
+
+pub fn reallim_min() -> @hol_light_kernel.Thm
+
+pub fn reallim_mul() -> @hol_light_kernel.Thm
+
+pub fn reallim_neg() -> @hol_light_kernel.Thm
+
+pub fn reallim_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_null() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_abs() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_add() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_comparison() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_lmul() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_neg() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_pow() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_pow_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_rmul() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_sub() -> @hol_light_kernel.Thm
+
+pub fn reallim_null_sum() -> @hol_light_kernel.Thm
+
+pub fn reallim_posinfinity_sequentially() -> @hol_light_kernel.Thm
+
+pub fn reallim_pow() -> @hol_light_kernel.Thm
+
+pub fn reallim_pown() -> @hol_light_kernel.Thm
+
+pub fn reallim_re() -> @hol_light_kernel.Thm
+
+pub fn reallim_real_continuous_function() -> @hol_light_kernel.Thm
+
+pub fn reallim_rmul() -> @hol_light_kernel.Thm
+
+pub fn reallim_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_root_refl() -> @hol_light_kernel.Thm
+
+pub fn reallim_rpow() -> @hol_light_kernel.Thm
+
+pub fn reallim_rpow_compose() -> @hol_light_kernel.Thm
+
+pub fn reallim_sequentially() -> @hol_light_kernel.Thm
+
+pub fn reallim_sequentially_within() -> @hol_light_kernel.Thm
+
+pub fn reallim_sin_over_x() -> @hol_light_kernel.Thm
+
+pub fn reallim_sub() -> @hol_light_kernel.Thm
+
+pub fn reallim_sum() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_eq() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_eventually() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_straddle() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_within_set() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_within_set_imp() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_withinreal_set() -> @hol_light_kernel.Thm
+
+pub fn reallim_transform_withinreal_set_imp() -> @hol_light_kernel.Thm
+
+pub fn reallim_trivial() -> @hol_light_kernel.Thm
+
+pub fn reallim_ubound() -> @hol_light_kernel.Thm
+
+pub fn reallim_unique() -> @hol_light_kernel.Thm
+
+pub fn reallim_within() -> @hol_light_kernel.Thm
+
+pub fn reallim_within_le() -> @hol_light_kernel.Thm
+
+pub fn reallim_within_open() -> @hol_light_kernel.Thm
+
+pub fn reallim_within_real_open() -> @hol_light_kernel.Thm
+
+pub fn reallim_within_subset() -> @hol_light_kernel.Thm
+
+pub fn reallim_withinreal() -> @hol_light_kernel.Thm
+
+pub fn reallim_withinreal_id() -> @hol_light_kernel.Thm
+
+pub fn reallim_withinreal_le() -> @hol_light_kernel.Thm
+
+pub fn reallim_withinreal_subset() -> @hol_light_kernel.Thm
+
+pub fn reallim_withinreal_within() -> @hol_light_kernel.Thm
+
+pub fn reallim_x_times_log() -> @hol_light_kernel.Thm
+
+pub fn reallim_zero_neginfinity() -> @hol_light_kernel.Thm
+
+pub fn reallim_zero_posinfinity() -> @hol_light_kernel.Thm
+
+pub fn rectifiable_path_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn rpow_minus1_quotient_le() -> @hol_light_kernel.Thm
+
+pub fn rpow_minus1_quotient_lt() -> @hol_light_kernel.Thm
+
+pub fn segment_real_segment() -> @hol_light_kernel.Thm
+
+pub fn series_normconv_imp_conv() -> @hol_light_kernel.Thm
+
+pub fn series_root_test() -> @hol_light_kernel.Thm
+
+pub fn slice() -> @hol_light_kernel.Thm
+
+pub fn slice_ball() -> @hol_light_kernel.Thm
+
+pub fn slice_cball() -> @hol_light_kernel.Thm
+
+pub fn slice_diff() -> @hol_light_kernel.Thm
+
+pub fn slice_empty() -> @hol_light_kernel.Thm
+
+pub fn slice_inter() -> @hol_light_kernel.Thm
+
+pub fn slice_interval() -> @hol_light_kernel.Thm
+
+pub fn slice_subset() -> @hol_light_kernel.Thm
+
+pub fn slice_union() -> @hol_light_kernel.Thm
+
+pub fn slice_unions() -> @hol_light_kernel.Thm
+
+pub fn slice_univ() -> @hol_light_kernel.Thm
+
+pub fn steinhaus_trivial() -> @hol_light_kernel.Thm
+
+pub fn stone_weierstrass() -> @hol_light_kernel.Thm
+
+pub fn stone_weierstrass_alt() -> @hol_light_kernel.Thm
+
+pub fn stone_weierstrass_real_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn stone_weierstrass_vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn stone_weierstrass_vector_polynomial_function_affine() -> @hol_light_kernel.Thm
+
+pub fn stone_weierstrass_vector_polynomial_function_subspace() -> @hol_light_kernel.Thm
+
+pub fn sum_bernstein() -> @hol_light_kernel.Thm
+
+pub fn sum_of_powers() -> @hol_light_kernel.Thm
+
+pub fn tendsto_real() -> @hol_light_kernel.Thm
+
+pub fn tendsto_real_v1() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_atreal() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_within_realinterval() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_withinreal_within() -> @hol_light_kernel.Thm
+
+pub fn trivial_limit_withinreal_withincomplex() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_add() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_cmul() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_component() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_const() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_id() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_lift() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_mul() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_neg() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_o() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_reflect() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_sub() -> @hol_light_kernel.Thm
+
+pub fn vector_polynomial_function_vsum() -> @hol_light_kernel.Thm
+
+pub fn withinreal_univ() -> @hol_light_kernel.Thm
+
+pub fn young_inequality() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

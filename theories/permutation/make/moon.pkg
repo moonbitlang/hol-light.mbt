@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/hol_light_theories/permutation/qsort",
+}
+
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light_theories/permutation/morelist",
+  "moonbitlang/hol_light_theories/permutation/permuted",
+  "moonbitlang/hol_light_theories/permutation/permutation",
+  "moonbitlang/hol_light/testkit",
+} for "test"

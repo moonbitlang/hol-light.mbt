@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/calc_num",
+  "moonbitlang/hol_light_library/words",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light/basics",
+} for "test"
+
+formatter(ignore: [ "bitblast.mbt" ])

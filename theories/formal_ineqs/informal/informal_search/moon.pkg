@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier/certificate",
+  "moonbitlang/hol_light_theories/formal_ineqs/verifier_options",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_float",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_interval",
+  "moonbitlang/hol_light_theories/formal_ineqs/informal/informal_taylor",
+  "moonbitlang/hol_light_theories/formal_ineqs/taylor/m_taylor_arith2",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "informal_search.mbt" ])

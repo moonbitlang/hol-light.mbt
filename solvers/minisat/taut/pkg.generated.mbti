@@ -1,0 +1,146 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_solvers/minisat/taut"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn add1_be() -> @hol_light_kernel.Term
+
+pub fn add2_be() -> @hol_light_kernel.Term
+
+pub fn add3_be() -> @hol_light_kernel.Term
+
+pub fn add4_be() -> @hol_light_kernel.Term
+
+pub fn ahb_arb_8() -> @hol_light_kernel.Term
+
+pub fn aim_100_1_6_no_3() -> @hol_light_kernel.Term
+
+pub fn aim_100_2_0_no_1() -> @hol_light_kernel.Term
+
+pub fn aim_100_2_0_no_2() -> @hol_light_kernel.Term
+
+pub fn aim_50_1_6_no_1() -> @hol_light_kernel.Term
+
+pub fn aim_50_1_6_no_2() -> @hol_light_kernel.Term
+
+pub fn aim_50_1_6_no_3() -> @hol_light_kernel.Term
+
+pub fn aim_50_1_6_no_4() -> @hol_light_kernel.Term
+
+pub fn aim_50_2_0_no_1() -> @hol_light_kernel.Term
+
+pub fn aim_50_2_0_no_2() -> @hol_light_kernel.Term
+
+pub fn aim_50_2_0_no_3() -> @hol_light_kernel.Term
+
+pub fn aim_50_2_0_no_4() -> @hol_light_kernel.Term
+
+pub fn all_taut() -> @list.List[(@hol_light_kernel.Term, String)]
+
+pub fn counter_be() -> @hol_light_kernel.Term
+
+pub fn dc2_be() -> @hol_light_kernel.Term
+
+pub fn dk17_be() -> @hol_light_kernel.Term
+
+pub fn dk27_be() -> @hol_light_kernel.Term
+
+pub fn dubois20() -> @hol_light_kernel.Term
+
+pub fn ex2_be() -> @hol_light_kernel.Term
+
+pub fn f51m_be() -> @hol_light_kernel.Term
+
+pub fn gra001_1() -> @hol_light_kernel.Term
+
+pub fn hostint1_be() -> @hol_light_kernel.Term
+
+pub fn jnh211() -> @hol_light_kernel.Term
+
+pub fn load() -> Unit
+
+pub fn misg_be() -> @hol_light_kernel.Term
+
+pub fn mjcg_yes() -> @hol_light_kernel.Term
+
+pub fn msc006_1() -> @hol_light_kernel.Term
+
+pub fn msc007_1_008() -> @hol_light_kernel.Term
+
+pub fn mul03_be() -> @hol_light_kernel.Term
+
+pub fn mul_be() -> @hol_light_kernel.Term
+
+pub fn prv001_1() -> @hol_light_kernel.Term
+
+pub fn puz014_1() -> @hol_light_kernel.Term
+
+pub fn puz030_1() -> @hol_light_kernel.Term
+
+pub fn puz030_2() -> @hol_light_kernel.Term
+
+pub fn rip02_be() -> @hol_light_kernel.Term
+
+pub fn rip04_be() -> @hol_light_kernel.Term
+
+pub fn rip06_be() -> @hol_light_kernel.Term
+
+pub fn rip08_be() -> @hol_light_kernel.Term
+
+pub fn risc_be() -> @hol_light_kernel.Term
+
+pub fn sqn_be() -> @hol_light_kernel.Term
+
+pub fn ssa() -> @hol_light_kernel.Term
+
+pub fn ssa0432_003() -> @hol_light_kernel.Term
+
+pub fn syn011_1() -> @hol_light_kernel.Term
+
+pub fn syn029_1() -> @hol_light_kernel.Term
+
+pub fn syn030_1() -> @hol_light_kernel.Term
+
+pub fn syn032_1() -> @hol_light_kernel.Term
+
+pub fn syn044_1() -> @hol_light_kernel.Term
+
+pub fn syn051_1() -> @hol_light_kernel.Term
+
+pub fn syn052_1() -> @hol_light_kernel.Term
+
+pub fn syn054_1() -> @hol_light_kernel.Term
+
+pub fn syn071_1() -> @hol_light_kernel.Term
+
+pub fn syn072_1() -> @hol_light_kernel.Term
+
+pub fn syn321_1() -> @hol_light_kernel.Term
+
+pub fn syn323_1() -> @hol_light_kernel.Term
+
+pub fn transp_be() -> @hol_light_kernel.Term
+
+pub fn u5() -> @hol_light_kernel.Term
+
+pub fn vg2_be() -> @hol_light_kernel.Term
+
+pub fn x1dn_be() -> @hol_light_kernel.Term
+
+pub fn z4_be() -> @hol_light_kernel.Term
+
+pub fn ztwaalf1_be() -> @hol_light_kernel.Term
+
+pub fn ztwaalf2_be() -> @hol_light_kernel.Term
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

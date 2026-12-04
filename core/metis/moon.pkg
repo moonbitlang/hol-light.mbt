@@ -1,0 +1,32 @@
+import {
+  "moonbitlang/core/math",
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/num",
+  "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/canon",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/firstorder",
+  "moonbitlang/core/immut/priority_queue",
+  "moonbitlang/core/immut/sorted_map",
+  "moonbitlang/core/immut/sorted_set",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light/testkit",
+} for "test"
+
+formatter(ignore: [ "metis.mbt" ])

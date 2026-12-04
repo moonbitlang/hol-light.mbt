@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/stirling"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn ln_lim_bound() -> @hol_light_kernel.Thm
+
+pub fn ln_lim_lemma() -> @hol_light_kernel.Thm
+
+pub fn ln_wallis() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn oddeven_induct() -> @hol_light_kernel.Thm
+
+pub fn other_deriv_lemma() -> @hol_light_kernel.Thm
+
+pub fn pi2_le() -> @hol_light_kernel.Thm
+
+pub fn pi2_lt() -> @hol_light_kernel.Thm
+
+pub fn pi2_nz() -> @hol_light_kernel.Thm
+
+pub fn positive_diff_lemma() -> @hol_light_kernel.Thm
+
+pub fn stirling() -> @hol_light_kernel.Thm
+
+pub fn stirling_converges() -> @hol_light_kernel.Thm
+
+pub fn stirling_decreases() -> @hol_light_kernel.Thm
+
+pub fn stirling_delta_deriv() -> @hol_light_kernel.Thm
+
+pub fn stirling_delta_limit() -> @hol_light_kernel.Thm
+
+pub fn stirling_diff() -> @hol_light_kernel.Thm
+
+pub fn stirling_increases() -> @hol_light_kernel.Thm
+
+pub fn stirling_lowerbound() -> @hol_light_kernel.Thm
+
+pub fn stirling_mono() -> @hol_light_kernel.Thm
+
+pub fn stirling_upperbound() -> @hol_light_kernel.Thm
+
+pub fn stirling_v1() -> @hol_light_kernel.Thm
+
+pub fn wallis() -> @hol_light_kernel.Thm
+
+pub fn wallis_0() -> @hol_light_kernel.Thm
+
+pub fn wallis_1() -> @hol_light_kernel.Thm
+
+pub fn wallis_bounds() -> @hol_light_kernel.Thm
+
+pub fn wallis_even() -> @hol_light_kernel.Thm
+
+pub fn wallis_lt() -> @hol_light_kernel.Thm
+
+pub fn wallis_mono() -> @hol_light_kernel.Thm
+
+pub fn wallis_nz() -> @hol_light_kernel.Thm
+
+pub fn wallis_odd() -> @hol_light_kernel.Thm
+
+pub fn wallis_parts() -> @hol_light_kernel.Thm
+
+pub fn wallis_parts_p() -> @hol_light_kernel.Thm
+
+pub fn wallis_quotient() -> @hol_light_kernel.Thm
+
+pub fn wallis_quotient_p() -> @hol_light_kernel.Thm
+
+pub fn wallis_ratio_bounds() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

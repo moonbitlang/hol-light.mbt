@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/printer",
+  "moonbitlang/hol_light/preterm",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/pp",
+  "moonbitlang/hol_light/realax",
+  "moonbitlang/hol_light/int",
+  "moonbitlang/hol_light_theories/jordan/tactics_fix",
+  "moonbitlang/core/list",
+}
+
+import {
+  "moonbitlang/hol_light_kernel" @kernel,
+} for "test"
+
+formatter(ignore: [ "parse_ext_override_interface.mbt" ])

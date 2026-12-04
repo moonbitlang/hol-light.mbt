@@ -3,6 +3,7 @@ import {
 }
 
 import {
+  "moonbitlang/hol_light_kernel" @kernel,
   "moonbitlang/core/list",
   "moonbitlang/core/test",
 } for "test"

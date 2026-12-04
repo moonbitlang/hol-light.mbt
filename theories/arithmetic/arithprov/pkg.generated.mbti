@@ -1,0 +1,173 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/arithmetic/arithprov"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn alln() -> @hol_light_kernel.Thm
+
+pub fn alln_def() -> @hol_light_kernel.Thm
+
+pub fn arith_axiom() -> @hol_light_kernel.Thm
+
+pub fn arith_axiom_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_form() -> @hol_light_kernel.Thm
+
+pub fn arith_form1() -> @hol_light_kernel.Thm
+
+pub fn arith_form1_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_form_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_freeform() -> @hol_light_kernel.Thm
+
+pub fn arith_freeform1() -> @hol_light_kernel.Thm
+
+pub fn arith_freeform1_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_freeform_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_freeterm() -> @hol_light_kernel.Thm
+
+pub fn arith_freeterm1() -> @hol_light_kernel.Thm
+
+pub fn arith_freeterm1_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_freeterm_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_prov() -> @hol_light_kernel.Thm
+
+pub fn arith_prov1() -> @hol_light_kernel.Thm
+
+pub fn arith_prov1_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_prov1_v2() -> @hol_light_kernel.Thm
+
+pub fn arith_prov_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_term() -> @hol_light_kernel.Thm
+
+pub fn arith_term1() -> @hol_light_kernel.Thm
+
+pub fn arith_term1_v1() -> @hol_light_kernel.Thm
+
+pub fn arith_term_v1() -> @hol_light_kernel.Thm
+
+pub fn axiom() -> @hol_light_kernel.Thm
+
+pub fn axiom_formula() -> @hol_light_kernel.Thm
+
+pub fn axiom_thm() -> @hol_light_kernel.Thm
+
+pub fn axiom_thm_strong() -> @hol_light_kernel.Thm
+
+pub fn form() -> @hol_light_kernel.Thm
+
+pub fn form1() -> @hol_light_kernel.Thm
+
+pub fn form_lemma1() -> @hol_light_kernel.Thm
+
+pub fn form_lemma2() -> @hol_light_kernel.Thm
+
+pub fn form_thm() -> @hol_light_kernel.Thm
+
+pub fn freeform() -> @hol_light_kernel.Thm
+
+pub fn freeform1() -> @hol_light_kernel.Thm
+
+pub fn freeform_lemma1() -> @hol_light_kernel.Thm
+
+pub fn freeform_lemma2() -> @hol_light_kernel.Thm
+
+pub fn freeform_thm() -> @hol_light_kernel.Thm
+
+pub fn freeterm() -> @hol_light_kernel.Thm
+
+pub fn freeterm1() -> @hol_light_kernel.Thm
+
+pub fn freeterm_lemma1() -> @hol_light_kernel.Thm
+
+pub fn freeterm_lemma2() -> @hol_light_kernel.Thm
+
+pub fn freeterm_thm() -> @hol_light_kernel.Thm
+
+pub fn fv_axiom() -> @hol_light_kernel.Thm
+
+pub fn fv_form() -> @hol_light_kernel.Thm
+
+pub fn fv_form1() -> @hol_light_kernel.Thm
+
+pub fn fv_freeform() -> @hol_light_kernel.Thm
+
+pub fn fv_freeform1() -> @hol_light_kernel.Thm
+
+pub fn fv_freeterm() -> @hol_light_kernel.Thm
+
+pub fn fv_freeterm1() -> @hol_light_kernel.Thm
+
+pub fn fv_prov() -> @hol_light_kernel.Thm
+
+pub fn fv_prov1() -> @hol_light_kernel.Thm
+
+pub fn fv_term() -> @hol_light_kernel.Thm
+
+pub fn fv_term1() -> @hol_light_kernel.Thm
+
+pub fn gform_cases_alt() -> @hol_light_kernel.Thm
+
+pub fn godel_crude() -> @hol_light_kernel.Thm
+
+pub fn gterm_cases_alt() -> @hol_light_kernel.Thm
+
+pub fn isafform() -> @hol_light_kernel.Thm
+
+pub fn isafform_v1() -> @hol_light_kernel.Thm
+
+pub fn isafterm() -> @hol_light_kernel.Thm
+
+pub fn isafterm_v1() -> @hol_light_kernel.Thm
+
+pub fn isagform() -> @hol_light_kernel.Thm
+
+pub fn isagterm() -> @hol_light_kernel.Thm
+
+pub fn isaprove() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn prov() -> @hol_light_kernel.Thm
+
+pub fn prov1() -> @hol_light_kernel.Thm
+
+pub fn prov_definable() -> @hol_light_kernel.Thm
+
+pub fn prov_lemma1() -> @hol_light_kernel.Thm
+
+pub fn prov_lemma2() -> @hol_light_kernel.Thm
+
+pub fn prov_thm() -> @hol_light_kernel.Thm
+
+pub fn prov_thm_strong() -> @hol_light_kernel.Thm
+
+pub fn term() -> @hol_light_kernel.Thm
+
+pub fn term1() -> @hol_light_kernel.Thm
+
+pub fn term_lemma1() -> @hol_light_kernel.Thm
+
+pub fn term_lemma2() -> @hol_light_kernel.Thm
+
+pub fn term_thm() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

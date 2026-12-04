@@ -1,453 +1,453 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/integer"
+package "moonbitlang/hol_light_library/integer"
 
 import {
-  "bobzhang/hol_light/kernel",
   "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn even_square_mod4() -> @kernel.Thm
+pub fn even_square_mod4() -> @hol_light_kernel.Thm
 
-pub fn int_abs_gcd() -> @kernel.Thm
+pub fn int_abs_gcd() -> @hol_light_kernel.Thm
 
-pub fn int_abs_lcm() -> @kernel.Thm
+pub fn int_abs_lcm() -> @hol_light_kernel.Thm
 
-pub fn int_bezout_prime() -> @kernel.Thm
+pub fn int_bezout_prime() -> @hol_light_kernel.Thm
 
-pub fn int_chinese_remainder() -> @kernel.Thm
+pub fn int_chinese_remainder() -> @hol_light_kernel.Thm
 
-pub fn int_chinese_remainder_coprime() -> @kernel.Thm
+pub fn int_chinese_remainder_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_chinese_remainder_coprime_unique() -> @kernel.Thm
+pub fn int_chinese_remainder_coprime_unique() -> @hol_light_kernel.Thm
 
-pub fn int_chinese_remainder_usual() -> @kernel.Thm
+pub fn int_chinese_remainder_usual() -> @hol_light_kernel.Thm
 
-pub fn int_cong() -> @kernel.Thm
+pub fn int_cong() -> @hol_light_kernel.Thm
 
-pub fn int_cong_0_divides() -> @kernel.Thm
+pub fn int_cong_0_divides() -> @hol_light_kernel.Thm
 
-pub fn int_cong_1_divides() -> @kernel.Thm
+pub fn int_cong_1_divides() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add() -> @kernel.Thm
+pub fn int_cong_add() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add_lcancel() -> @kernel.Thm
+pub fn int_cong_add_lcancel() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add_lcancel_eq() -> @kernel.Thm
+pub fn int_cong_add_lcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add_lcancel_eq_0() -> @kernel.Thm
+pub fn int_cong_add_lcancel_eq_0() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add_rcancel() -> @kernel.Thm
+pub fn int_cong_add_rcancel() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add_rcancel_eq() -> @kernel.Thm
+pub fn int_cong_add_rcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn int_cong_add_rcancel_eq_0() -> @kernel.Thm
+pub fn int_cong_add_rcancel_eq_0() -> @hol_light_kernel.Thm
 
-pub fn int_cong_chinese() -> @kernel.Thm
+pub fn int_cong_chinese() -> @hol_light_kernel.Thm
 
-pub fn int_cong_coprime() -> @kernel.Thm
+pub fn int_cong_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_cong_div() -> @kernel.Thm
+pub fn int_cong_div() -> @hol_light_kernel.Thm
 
-pub fn int_cong_div_coprime() -> @kernel.Thm
+pub fn int_cong_div_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_cong_divides() -> @kernel.Thm
+pub fn int_cong_divides() -> @hol_light_kernel.Thm
 
-pub fn int_cong_gcd_left() -> @kernel.Thm
+pub fn int_cong_gcd_left() -> @hol_light_kernel.Thm
 
-pub fn int_cong_gcd_right() -> @kernel.Thm
+pub fn int_cong_gcd_right() -> @hol_light_kernel.Thm
 
-pub fn int_cong_imp_eq() -> @kernel.Thm
+pub fn int_cong_imp_eq() -> @hol_light_kernel.Thm
 
-pub fn int_cong_int_divides_modulus() -> @kernel.Thm
+pub fn int_cong_int_divides_modulus() -> @hol_light_kernel.Thm
 
-pub fn int_cong_lmul() -> @kernel.Thm
+pub fn int_cong_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mod_0() -> @kernel.Thm
+pub fn int_cong_mod_0() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mod_1() -> @kernel.Thm
+pub fn int_cong_mod_1() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mod_abs() -> @kernel.Thm
+pub fn int_cong_mod_abs() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mul() -> @kernel.Thm
+pub fn int_cong_mul() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mul_1() -> @kernel.Thm
+pub fn int_cong_mul_1() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mul_lcancel() -> @kernel.Thm
+pub fn int_cong_mul_lcancel() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mul_lcancel_eq() -> @kernel.Thm
+pub fn int_cong_mul_lcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mul_rcancel() -> @kernel.Thm
+pub fn int_cong_mul_rcancel() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mul_rcancel_eq() -> @kernel.Thm
+pub fn int_cong_mul_rcancel_eq() -> @hol_light_kernel.Thm
 
-pub fn int_cong_mult_lcancel_all() -> @kernel.Thm
+pub fn int_cong_mult_lcancel_all() -> @hol_light_kernel.Thm
 
-pub fn int_cong_pow() -> @kernel.Thm
+pub fn int_cong_pow() -> @hol_light_kernel.Thm
 
-pub fn int_cong_pow_1() -> @kernel.Thm
+pub fn int_cong_pow_1() -> @hol_light_kernel.Thm
 
-pub fn int_cong_refl() -> @kernel.Thm
+pub fn int_cong_refl() -> @hol_light_kernel.Thm
 
-pub fn int_cong_rmul() -> @kernel.Thm
+pub fn int_cong_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_cong_solve() -> @kernel.Thm
+pub fn int_cong_solve() -> @hol_light_kernel.Thm
 
-pub fn int_cong_solve_eq() -> @kernel.Thm
+pub fn int_cong_solve_eq() -> @hol_light_kernel.Thm
 
-pub fn int_cong_solve_pos() -> @kernel.Thm
+pub fn int_cong_solve_pos() -> @hol_light_kernel.Thm
 
-pub fn int_cong_solve_unique() -> @kernel.Thm
+pub fn int_cong_solve_unique() -> @hol_light_kernel.Thm
 
-pub fn int_cong_sub() -> @kernel.Thm
+pub fn int_cong_sub() -> @hol_light_kernel.Thm
 
-pub fn int_cong_sym() -> @kernel.Thm
+pub fn int_cong_sym() -> @hol_light_kernel.Thm
 
-pub fn int_cong_to_1() -> @kernel.Thm
+pub fn int_cong_to_1() -> @hol_light_kernel.Thm
 
-pub fn int_cong_trans() -> @kernel.Thm
+pub fn int_cong_trans() -> @hol_light_kernel.Thm
 
-pub fn int_coprime() -> @kernel.Thm
+pub fn int_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_0() -> @kernel.Thm
+pub fn int_coprime_0() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_1() -> @kernel.Thm
+pub fn int_coprime_1() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_abs() -> @kernel.Thm
+pub fn int_coprime_abs() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_alt() -> @kernel.Thm
+pub fn int_coprime_alt() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_bezout() -> @kernel.Thm
+pub fn int_coprime_bezout() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_bezout_alt() -> @kernel.Thm
+pub fn int_coprime_bezout_alt() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_divisors() -> @kernel.Thm
+pub fn int_coprime_divisors() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_divprod() -> @kernel.Thm
+pub fn int_coprime_divprod() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_gcd() -> @kernel.Thm
+pub fn int_coprime_gcd() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_labs() -> @kernel.Thm
+pub fn int_coprime_labs() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_lmul() -> @kernel.Thm
+pub fn int_coprime_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_lmul2() -> @kernel.Thm
+pub fn int_coprime_lmul2() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_lneg() -> @kernel.Thm
+pub fn int_coprime_lneg() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_lpow() -> @kernel.Thm
+pub fn int_coprime_lpow() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_lrem() -> @kernel.Thm
+pub fn int_coprime_lrem() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_minus1() -> @kernel.Thm
+pub fn int_coprime_minus1() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_mul() -> @kernel.Thm
+pub fn int_coprime_mul() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_neg() -> @kernel.Thm
+pub fn int_coprime_neg() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_plus1() -> @kernel.Thm
+pub fn int_coprime_plus1() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_pow() -> @kernel.Thm
+pub fn int_coprime_pow() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_pow2() -> @kernel.Thm
+pub fn int_coprime_pow2() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_pow_abs() -> @kernel.Thm
+pub fn int_coprime_pow_abs() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_pow_divprod() -> @kernel.Thm
+pub fn int_coprime_pow_divprod() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_pow_imp() -> @kernel.Thm
+pub fn int_coprime_pow_imp() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_pow_odd() -> @kernel.Thm
+pub fn int_coprime_pow_odd() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_prime() -> @kernel.Thm
+pub fn int_coprime_prime() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_prime_eq() -> @kernel.Thm
+pub fn int_coprime_prime_eq() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_primepow() -> @kernel.Thm
+pub fn int_coprime_primepow() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_rabs() -> @kernel.Thm
+pub fn int_coprime_rabs() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_refl() -> @kernel.Thm
+pub fn int_coprime_refl() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_rmul() -> @kernel.Thm
+pub fn int_coprime_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_rmul2() -> @kernel.Thm
+pub fn int_coprime_rmul2() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_rneg() -> @kernel.Thm
+pub fn int_coprime_rneg() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_rpow() -> @kernel.Thm
+pub fn int_coprime_rpow() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_rrem() -> @kernel.Thm
+pub fn int_coprime_rrem() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_sos() -> @kernel.Thm
+pub fn int_coprime_sos() -> @hol_light_kernel.Thm
 
-pub fn int_coprime_sym() -> @kernel.Thm
+pub fn int_coprime_sym() -> @hol_light_kernel.Thm
 
-pub fn int_crt_strong() -> @kernel.Thm
+pub fn int_crt_strong() -> @hol_light_kernel.Thm
 
-pub fn int_crt_strong_iff() -> @kernel.Thm
+pub fn int_crt_strong_iff() -> @hol_light_kernel.Thm
 
-pub fn int_distinct_prime_coprime() -> @kernel.Thm
+pub fn int_distinct_prime_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_divides_0() -> @kernel.Thm
+pub fn int_divides_0() -> @hol_light_kernel.Thm
 
-pub fn int_divides_1() -> @kernel.Thm
+pub fn int_divides_1() -> @hol_light_kernel.Thm
 
-pub fn int_divides_add() -> @kernel.Thm
+pub fn int_divides_add() -> @hol_light_kernel.Thm
 
-pub fn int_divides_add_revl() -> @kernel.Thm
+pub fn int_divides_add_revl() -> @hol_light_kernel.Thm
 
-pub fn int_divides_add_revr() -> @kernel.Thm
+pub fn int_divides_add_revr() -> @hol_light_kernel.Thm
 
-pub fn int_divides_antisym() -> @kernel.Thm
+pub fn int_divides_antisym() -> @hol_light_kernel.Thm
 
-pub fn int_divides_antisym_abs() -> @kernel.Thm
+pub fn int_divides_antisym_abs() -> @hol_light_kernel.Thm
 
-pub fn int_divides_antisym_associated() -> @kernel.Thm
+pub fn int_divides_antisym_associated() -> @hol_light_kernel.Thm
 
-pub fn int_divides_antisym_divisors() -> @kernel.Thm
+pub fn int_divides_antisym_divisors() -> @hol_light_kernel.Thm
 
-pub fn int_divides_antisym_multiples() -> @kernel.Thm
+pub fn int_divides_antisym_multiples() -> @hol_light_kernel.Thm
 
-pub fn int_divides_antisym_pos() -> @kernel.Thm
+pub fn int_divides_antisym_pos() -> @hol_light_kernel.Thm
 
-pub fn int_divides_cmul2() -> @kernel.Thm
+pub fn int_divides_cmul2() -> @hol_light_kernel.Thm
 
-pub fn int_divides_fact() -> @kernel.Thm
+pub fn int_divides_fact() -> @hol_light_kernel.Thm
 
-pub fn int_divides_fact_prime() -> @kernel.Thm
+pub fn int_divides_fact_prime() -> @hol_light_kernel.Thm
 
-pub fn int_divides_gcd() -> @kernel.Thm
+pub fn int_divides_gcd() -> @hol_light_kernel.Thm
 
-pub fn int_divides_gcd_left() -> @kernel.Thm
+pub fn int_divides_gcd_left() -> @hol_light_kernel.Thm
 
-pub fn int_divides_gcd_right() -> @kernel.Thm
+pub fn int_divides_gcd_right() -> @hol_light_kernel.Thm
 
-pub fn int_divides_lcm() -> @kernel.Thm
+pub fn int_divides_lcm() -> @hol_light_kernel.Thm
 
-pub fn int_divides_le() -> @kernel.Thm
+pub fn int_divides_le() -> @hol_light_kernel.Thm
 
-pub fn int_divides_lmul() -> @kernel.Thm
+pub fn int_divides_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_divides_lmul2() -> @kernel.Thm
+pub fn int_divides_lmul2() -> @hol_light_kernel.Thm
 
-pub fn int_divides_lmul2_eq() -> @kernel.Thm
+pub fn int_divides_lmul2_eq() -> @hol_light_kernel.Thm
 
-pub fn int_divides_lneg() -> @kernel.Thm
+pub fn int_divides_lneg() -> @hol_light_kernel.Thm
 
-pub fn int_divides_mul() -> @kernel.Thm
+pub fn int_divides_mul() -> @hol_light_kernel.Thm
 
-pub fn int_divides_mul2() -> @kernel.Thm
+pub fn int_divides_mul2() -> @hol_light_kernel.Thm
 
-pub fn int_divides_mul_l() -> @kernel.Thm
+pub fn int_divides_mul_l() -> @hol_light_kernel.Thm
 
-pub fn int_divides_mul_r() -> @kernel.Thm
+pub fn int_divides_mul_r() -> @hol_light_kernel.Thm
 
-pub fn int_divides_one() -> @kernel.Thm
+pub fn int_divides_one() -> @hol_light_kernel.Thm
 
-pub fn int_divides_one_abs() -> @kernel.Thm
+pub fn int_divides_one_abs() -> @hol_light_kernel.Thm
 
-pub fn int_divides_one_pos() -> @kernel.Thm
+pub fn int_divides_one_pos() -> @hol_light_kernel.Thm
 
-pub fn int_divides_pow() -> @kernel.Thm
+pub fn int_divides_pow() -> @hol_light_kernel.Thm
 
-pub fn int_divides_pow2() -> @kernel.Thm
+pub fn int_divides_pow2() -> @hol_light_kernel.Thm
 
-pub fn int_divides_pow2_eq() -> @kernel.Thm
+pub fn int_divides_pow2_eq() -> @hol_light_kernel.Thm
 
-pub fn int_divides_pow2_rev() -> @kernel.Thm
+pub fn int_divides_pow2_rev() -> @hol_light_kernel.Thm
 
-pub fn int_divides_pow_le() -> @kernel.Thm
+pub fn int_divides_pow_le() -> @hol_light_kernel.Thm
 
-pub fn int_divides_pow_le_imp() -> @kernel.Thm
+pub fn int_divides_pow_le_imp() -> @hol_light_kernel.Thm
 
-pub fn int_divides_prime_pow_le() -> @kernel.Thm
+pub fn int_divides_prime_pow_le() -> @hol_light_kernel.Thm
 
-pub fn int_divides_prime_prime() -> @kernel.Thm
+pub fn int_divides_prime_prime() -> @hol_light_kernel.Thm
 
-pub fn int_divides_refl() -> @kernel.Thm
+pub fn int_divides_refl() -> @hol_light_kernel.Thm
 
-pub fn int_divides_rmul() -> @kernel.Thm
+pub fn int_divides_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_divides_rmul2() -> @kernel.Thm
+pub fn int_divides_rmul2() -> @hol_light_kernel.Thm
 
-pub fn int_divides_rmul2_eq() -> @kernel.Thm
+pub fn int_divides_rmul2_eq() -> @hol_light_kernel.Thm
 
-pub fn int_divides_rneg() -> @kernel.Thm
+pub fn int_divides_rneg() -> @hol_light_kernel.Thm
 
-pub fn int_divides_rpow() -> @kernel.Thm
+pub fn int_divides_rpow() -> @hol_light_kernel.Thm
 
-pub fn int_divides_rpow_suc() -> @kernel.Thm
+pub fn int_divides_rpow_suc() -> @hol_light_kernel.Thm
 
-pub fn int_divides_sub() -> @kernel.Thm
+pub fn int_divides_sub() -> @hol_light_kernel.Thm
 
-pub fn int_divides_trans() -> @kernel.Thm
+pub fn int_divides_trans() -> @hol_light_kernel.Thm
 
-pub fn int_divides_zero() -> @kernel.Thm
+pub fn int_divides_zero() -> @hol_light_kernel.Thm
 
-pub fn int_division_decomp() -> @kernel.Thm
+pub fn int_division_decomp() -> @hol_light_kernel.Thm
 
-pub fn int_eq_imp_cong() -> @kernel.Thm
+pub fn int_eq_imp_cong() -> @hol_light_kernel.Thm
 
-pub fn int_eq_prime_pow_abs() -> @kernel.Thm
+pub fn int_eq_prime_pow_abs() -> @hol_light_kernel.Thm
 
-pub fn int_eq_prime_pow_pos() -> @kernel.Thm
+pub fn int_eq_prime_pow_pos() -> @hol_light_kernel.Thm
 
-pub fn int_euclid() -> @kernel.Thm
+pub fn int_euclid() -> @hol_light_kernel.Thm
 
-pub fn int_euclid_bound() -> @kernel.Thm
+pub fn int_euclid_bound() -> @hol_light_kernel.Thm
 
-pub fn int_gcd() -> @kernel.Thm
+pub fn int_gcd() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_0() -> @kernel.Thm
+pub fn int_gcd_0() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_1() -> @kernel.Thm
+pub fn int_gcd_1() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_abs() -> @kernel.Thm
+pub fn int_gcd_abs() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_abs_v1() -> @kernel.Thm
+pub fn int_gcd_abs_v1() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_add() -> @kernel.Thm
+pub fn int_gcd_add() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_assoc() -> @kernel.Thm
+pub fn int_gcd_assoc() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_bezout() -> @kernel.Thm
+pub fn int_gcd_bezout() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_coprime() -> @kernel.Thm
+pub fn int_gcd_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_coprime_divides_lmul() -> @kernel.Thm
+pub fn int_gcd_coprime_divides_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_coprime_divides_rmul() -> @kernel.Thm
+pub fn int_gcd_coprime_divides_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_coprime_exists() -> @kernel.Thm
+pub fn int_gcd_coprime_exists() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_coprime_lmul() -> @kernel.Thm
+pub fn int_gcd_coprime_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_coprime_rmul() -> @kernel.Thm
+pub fn int_gcd_coprime_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_divides() -> @kernel.Thm
+pub fn int_gcd_divides() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_eq() -> @kernel.Thm
+pub fn int_gcd_eq() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_eq_0() -> @kernel.Thm
+pub fn int_gcd_eq_0() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_labs() -> @kernel.Thm
+pub fn int_gcd_labs() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_lmul() -> @kernel.Thm
+pub fn int_gcd_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_lneg() -> @kernel.Thm
+pub fn int_gcd_lneg() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_multiple() -> (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)
+pub fn int_gcd_multiple() -> (@hol_light_kernel.Term, ((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise)
 
-pub fn int_gcd_neg() -> @kernel.Thm
+pub fn int_gcd_neg() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_pos() -> @kernel.Thm
+pub fn int_gcd_pos() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_pow() -> @kernel.Thm
+pub fn int_gcd_pow() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_rabs() -> @kernel.Thm
+pub fn int_gcd_rabs() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_refl() -> @kernel.Thm
+pub fn int_gcd_refl() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_rmul() -> @kernel.Thm
+pub fn int_gcd_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_rneg() -> @kernel.Thm
+pub fn int_gcd_rneg() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_sub() -> @kernel.Thm
+pub fn int_gcd_sub() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_sym() -> @kernel.Thm
+pub fn int_gcd_sym() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_unique() -> @kernel.Thm
+pub fn int_gcd_unique() -> @hol_light_kernel.Thm
 
-pub fn int_gcd_unique_abs() -> @kernel.Thm
+pub fn int_gcd_unique_abs() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_0() -> @kernel.Thm
+pub fn int_lcm_0() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_1() -> @kernel.Thm
+pub fn int_lcm_1() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_abs() -> @kernel.Thm
+pub fn int_lcm_abs() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_assoc() -> @kernel.Thm
+pub fn int_lcm_assoc() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_eq() -> @kernel.Thm
+pub fn int_lcm_eq() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_eq_0() -> @kernel.Thm
+pub fn int_lcm_eq_0() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_labs() -> @kernel.Thm
+pub fn int_lcm_labs() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_lmul() -> @kernel.Thm
+pub fn int_lcm_lmul() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_lneg() -> @kernel.Thm
+pub fn int_lcm_lneg() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_neg() -> @kernel.Thm
+pub fn int_lcm_neg() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_pow() -> @kernel.Thm
+pub fn int_lcm_pow() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_rabs() -> @kernel.Thm
+pub fn int_lcm_rabs() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_refl() -> @kernel.Thm
+pub fn int_lcm_refl() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_rmul() -> @kernel.Thm
+pub fn int_lcm_rmul() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_rneg() -> @kernel.Thm
+pub fn int_lcm_rneg() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_sym() -> @kernel.Thm
+pub fn int_lcm_sym() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_unique() -> @kernel.Thm
+pub fn int_lcm_unique() -> @hol_light_kernel.Thm
 
-pub fn int_lcm_unique_abs() -> @kernel.Thm
+pub fn int_lcm_unique_abs() -> @hol_light_kernel.Thm
 
-pub fn int_linear_cong_pos() -> @kernel.Thm
+pub fn int_linear_cong_pos() -> @hol_light_kernel.Thm
 
-pub fn int_pow_mul_exists() -> @kernel.Thm
+pub fn int_pow_mul_exists() -> @hol_light_kernel.Thm
 
-pub fn int_prime() -> @kernel.Thm
+pub fn int_prime() -> @hol_light_kernel.Thm
 
-pub fn int_prime_0() -> @kernel.Thm
+pub fn int_prime_0() -> @hol_light_kernel.Thm
 
-pub fn int_prime_1() -> @kernel.Thm
+pub fn int_prime_1() -> @hol_light_kernel.Thm
 
-pub fn int_prime_2() -> @kernel.Thm
+pub fn int_prime_2() -> @hol_light_kernel.Thm
 
-pub fn int_prime_abs() -> @kernel.Thm
+pub fn int_prime_abs() -> @hol_light_kernel.Thm
 
-pub fn int_prime_coprime() -> @kernel.Thm
+pub fn int_prime_coprime() -> @hol_light_kernel.Thm
 
-pub fn int_prime_coprime_cases() -> @kernel.Thm
+pub fn int_prime_coprime_cases() -> @hol_light_kernel.Thm
 
-pub fn int_prime_coprime_eq() -> @kernel.Thm
+pub fn int_prime_coprime_eq() -> @hol_light_kernel.Thm
 
-pub fn int_prime_coprime_lt() -> @kernel.Thm
+pub fn int_prime_coprime_lt() -> @hol_light_kernel.Thm
 
-pub fn int_prime_divpow() -> @kernel.Thm
+pub fn int_prime_divpow() -> @hol_light_kernel.Thm
 
-pub fn int_prime_divpow_n() -> @kernel.Thm
+pub fn int_prime_divpow_n() -> @hol_light_kernel.Thm
 
-pub fn int_prime_divprod() -> @kernel.Thm
+pub fn int_prime_divprod() -> @hol_light_kernel.Thm
 
-pub fn int_prime_divprod_eq() -> @kernel.Thm
+pub fn int_prime_divprod_eq() -> @hol_light_kernel.Thm
 
-pub fn int_prime_divprod_pow() -> @kernel.Thm
+pub fn int_prime_divprod_pow() -> @hol_light_kernel.Thm
 
-pub fn int_prime_factor() -> @kernel.Thm
+pub fn int_prime_factor() -> @hol_light_kernel.Thm
 
-pub fn int_prime_factor_induct() -> @kernel.Thm
+pub fn int_prime_factor_induct() -> @hol_light_kernel.Thm
 
-pub fn int_prime_factor_lt() -> @kernel.Thm
+pub fn int_prime_factor_lt() -> @hol_light_kernel.Thm
 
-pub fn int_prime_ge_2() -> @kernel.Thm
+pub fn int_prime_ge_2() -> @hol_light_kernel.Thm
 
-pub fn int_prime_imp_nz() -> @kernel.Thm
+pub fn int_prime_imp_nz() -> @hol_light_kernel.Thm
 
-pub fn int_prime_neg() -> @kernel.Thm
+pub fn int_prime_neg() -> @hol_light_kernel.Thm
 
-pub fn int_primes_infinite() -> @kernel.Thm
+pub fn int_primes_infinite() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn odd_square_mod4() -> @kernel.Thm
+pub fn odd_square_mod4() -> @hol_light_kernel.Thm
 
-pub fn solvable_gcd() -> @kernel.Thm
+pub fn solvable_gcd() -> @hol_light_kernel.Thm
 
 // Errors
 

@@ -1,0 +1,105 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/logic/support"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn load_alone() -> Unit
+
+pub fn negate_literal() -> @hol_light_kernel.Thm
+
+pub fn npresproof() -> @hol_light_kernel.Thm
+
+pub fn npresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn npresproof_clause() -> @hol_light_kernel.Thm
+
+pub fn npresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn npresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn presproof_clause() -> @hol_light_kernel.Thm
+
+pub fn presproof_sound() -> @hol_light_kernel.Thm
+
+pub fn psatisfies_image_lemma() -> @hol_light_kernel.Thm
+
+pub fn psresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn psresproof_clause() -> @hol_light_kernel.Thm
+
+pub fn psresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn psresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn resolve_clause() -> @hol_light_kernel.Thm
+
+pub fn resolve_mono() -> @hol_light_kernel.Thm
+
+pub fn resolve_sym() -> @hol_light_kernel.Thm
+
+pub fn resolve_taut_l() -> @hol_light_kernel.Thm
+
+pub fn resolve_taut_r() -> @hol_light_kernel.Thm
+
+pub fn sos_given() -> @hol_light_kernel.Thm
+
+pub fn sos_given_general() -> @hol_light_kernel.Thm
+
+pub fn sos_resolution_complete() -> @hol_light_kernel.Thm
+
+pub fn spresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn spresproof_clause() -> @hol_light_kernel.Thm
+
+pub fn spresproof_clause_nontaut() -> @hol_light_kernel.Thm
+
+pub fn spresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn spresproof_mono() -> @hol_light_kernel.Thm
+
+pub fn spresproof_mono_sos() -> @hol_light_kernel.Thm
+
+pub fn spresproof_psresproof() -> @hol_light_kernel.Thm
+
+pub fn spresproof_refutation_complete() -> @hol_light_kernel.Thm
+
+pub fn spresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn sresproof_cases() -> @hol_light_kernel.Thm
+
+pub fn sresproof_clause() -> @hol_light_kernel.Thm
+
+pub fn sresproof_induct() -> @hol_light_kernel.Thm
+
+pub fn sresproof_rules() -> @hol_light_kernel.Thm
+
+pub fn subset_taut() -> @hol_light_kernel.Thm
+
+pub fn subsumes_empty() -> @hol_light_kernel.Thm
+
+pub fn support() -> @hol_light_kernel.Thm
+
+pub fn support_asymmetric() -> @hol_light_kernel.Thm
+
+pub fn support_induct() -> @hol_light_kernel.Thm
+
+pub fn support_induct_lemma() -> @hol_light_kernel.Thm
+
+pub fn support_lemma() -> @hol_light_kernel.Thm
+
+pub fn support_symmetric() -> @hol_light_kernel.Thm
+
+pub fn tautologous_satisfied() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

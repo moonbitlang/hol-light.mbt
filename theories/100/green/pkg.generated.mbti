@@ -1,0 +1,249 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/green"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn absolutely_integrable_cauchy_path_product() -> @hol_light_kernel.Thm
+
+pub fn absolutely_integrable_cpow() -> @hol_light_kernel.Thm
+
+pub fn absolutely_integrable_dbar_kernel() -> @hol_light_kernel.Thm
+
+pub fn angular_ftc() -> @hol_light_kernel.Thm
+
+pub fn angular_integral_ii_zero() -> @hol_light_kernel.Thm
+
+pub fn angular_integral_zero() -> @hol_light_kernel.Thm
+
+pub fn bounded_support_translate() -> @hol_light_kernel.Thm
+
+pub fn cauchy_kernel_absolutely_integrable() -> @hol_light_kernel.Thm
+
+pub fn cauchy_kernel_norm_trunc_continuous() -> @hol_light_kernel.Thm
+
+pub fn cauchy_kernel_norm_trunc_converges() -> @hol_light_kernel.Thm
+
+pub fn cauchy_kernel_norm_trunc_integrable() -> @hol_light_kernel.Thm
+
+pub fn cauchy_kernel_norm_uniform_bound() -> @hol_light_kernel.Thm
+
+pub fn cauchy_kernel_weighted_measurable() -> @hol_light_kernel.Thm
+
+pub fn cauchy_transform_dbar_translation() -> @hol_light_kernel.Thm
+
+pub fn cauchy_transform_inverts_dbar() -> @hol_light_kernel.Thm
+
+pub fn cexp_0ii() -> @hol_light_kernel.Thm
+
+pub fn cexp_2pii() -> @hol_light_kernel.Thm
+
+pub fn complex_green() -> @hol_light_kernel.Thm
+
+pub fn complex_green_alt() -> @hol_light_kernel.Thm
+
+pub fn complex_green_area() -> @hol_light_kernel.Thm
+
+pub fn complex_green_area_abs() -> @hol_light_kernel.Thm
+
+pub fn complex_green_cnj() -> @hol_light_kernel.Thm
+
+pub fn complex_green_i() -> @hol_light_kernel.Thm
+
+pub fn complex_green_inside() -> @hol_light_kernel.Thm
+
+pub fn cont_cexp_polar() -> @hol_light_kernel.Thm
+
+pub fn cont_ii_cx_drop() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_cexp_sndcart() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_complex_lmul_fn() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_f_polar() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_f_radial() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_polar_pastecart() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_polar_path() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_polar_path_interval() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_radial_path() -> @hol_light_kernel.Thm
+
+pub fn continuous_on_translate_univ() -> @hol_light_kernel.Thm
+
+pub fn drop_pos_of_nonneg_nz() -> @hol_light_kernel.Thm
+
+pub fn frechet_continuous_on_joint() -> @hol_light_kernel.Thm
+
+pub fn frechet_derivative_cx_lmul() -> @hol_light_kernel.Thm
+
+pub fn frechet_derivative_zero_outside() -> @hol_light_kernel.Thm
+
+pub fn frechet_wirtinger() -> @hol_light_kernel.Thm
+
+pub fn fubini_path_area() -> @hol_light_kernel.Thm
+
+pub fn green_area() -> @hol_light_kernel.Thm
+
+pub fn green_area_abs() -> @hol_light_kernel.Thm
+
+pub fn green_area_abs_alt() -> @hol_light_kernel.Thm
+
+pub fn green_area_alt() -> @hol_light_kernel.Thm
+
+pub fn green_theorem_curl() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_affine_mul() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_cexp_polar() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_cnj() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_cx_drop() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_ii_cx_drop() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_polar_path() -> @hol_light_kernel.Thm
+
+pub fn has_derivative_radial_path() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_cnj() -> @hol_light_kernel.Thm
+
+pub fn has_path_integral_i_closed() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_hermite_at_0() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_hermite_at_1() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_hermite_explicit() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_hermite_interior() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_hermite_left() -> @hol_light_kernel.Thm
+
+pub fn has_real_derivative_hermite_right() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_f_polar() -> @hol_light_kernel.Thm
+
+pub fn has_vector_derivative_f_radial() -> @hol_light_kernel.Thm
+
+pub fn hc_shifted_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn hcd_shifted_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_chi_has_derivative() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_continuous() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_deriv() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_deriv_continuous() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_differentiable() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_differentiable_on() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_ge_1() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_le_0() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_nonneg() -> @hol_light_kernel.Thm
+
+pub fn hermite_cutoff_shifted_has_derivative() -> @hol_light_kernel.Thm
+
+pub fn inner_integral_simplify() -> @hol_light_kernel.Thm
+
+pub fn integrable_winding_dbar_product() -> @hol_light_kernel.Thm
+
+pub fn integral_const_2pi() -> @hol_light_kernel.Thm
+
+pub fn integral_if_const() -> @hol_light_kernel.Thm
+
+pub fn inv_absolutely_integrable_bounded() -> @hol_light_kernel.Thm
+
+pub fn inv_cexp_ii() -> @hol_light_kernel.Thm
+
+pub fn inv_two_times_two_pi() -> @hol_light_kernel.Thm
+
+pub fn jacobian_cnj() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn lspace_complex_inv() -> @hol_light_kernel.Thm
+
+pub fn measurable_on_fubini_integrand() -> @hol_light_kernel.Thm
+
+pub fn negligible_absolutely_continuous_path_image() -> @hol_light_kernel.Thm
+
+pub fn negligible_graph_product() -> @hol_light_kernel.Thm
+
+pub fn norm_cpow_complex() -> @hol_light_kernel.Thm
+
+pub fn path_integrable_continuous_absolutely_continuous() -> @hol_light_kernel.Thm
+
+pub fn phi_shifted_continuous_on() -> @hol_light_kernel.Thm
+
+pub fn piecewise_has_derivative_local() -> @hol_light_kernel.Thm
+
+pub fn piecewise_has_real_derivative_local() -> @hol_light_kernel.Thm
+
+pub fn polar_cexp_simplify() -> @hol_light_kernel.Thm
+
+pub fn polar_fubini_swap() -> @hol_light_kernel.Thm
+
+pub fn polar_integral_decomposition() -> @hol_light_kernel.Thm
+
+pub fn polar_point_norm_bound() -> @hol_light_kernel.Thm
+
+pub fn polar_simplify() -> @hol_light_kernel.Thm
+
+pub fn poly_continuous_real1() -> @hol_light_kernel.Thm
+
+pub fn radial_ftc() -> @hol_light_kernel.Thm
+
+pub fn radial_integral_neg_fw() -> @hol_light_kernel.Thm
+
+pub fn smooth_extension_from_open() -> @hol_light_kernel.Thm
+
+pub fn support_bounded_outside() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_bounded_support() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_cnj() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_continuous() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_eq_zero() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_frechet() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_frechet_polar() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dbar_i() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dz() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dz_complex_derivative() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dz_continuous() -> @hol_light_kernel.Thm
+
+pub fn wirtinger_dz_frechet() -> @hol_light_kernel.Thm
+
+pub fn zero_outside_support_ball() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

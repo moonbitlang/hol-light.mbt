@@ -1,26 +1,26 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/agm"
+package "moonbitlang/hol_light_library/agm"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn agm() -> @kernel.Thm
+pub fn agm() -> @hol_light_kernel.Thm
 
-pub fn agm_2() -> @kernel.Thm
+pub fn agm_2() -> @hol_light_kernel.Thm
 
-pub fn cauchy_induct() -> @kernel.Thm
+pub fn cauchy_induct() -> @hol_light_kernel.Thm
 
-pub fn forall_2() -> @kernel.Thm
+pub fn forall_2() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn numseg_2() -> @kernel.Thm
+pub fn numseg_2() -> @hol_light_kernel.Thm
 
-pub fn product_split_2() -> @kernel.Thm
+pub fn product_split_2() -> @hol_light_kernel.Thm
 
-pub fn sum_split_2() -> @kernel.Thm
+pub fn sum_split_2() -> @hol_light_kernel.Thm
 
 // Errors
 

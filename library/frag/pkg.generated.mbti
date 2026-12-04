@@ -1,108 +1,108 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/frag"
+package "moonbitlang/hol_light_library/frag"
 
 import {
-  "bobzhang/hol_light/kernel",
+  "moonbitlang/hol_light_kernel",
 }
 
 // Values
-pub fn dest_frag_0() -> @kernel.Thm
+pub fn dest_frag_0() -> @hol_light_kernel.Thm
 
-pub fn dest_frag_add() -> @kernel.Thm
+pub fn dest_frag_add() -> @hol_light_kernel.Thm
 
-pub fn dest_frag_cmul() -> @kernel.Thm
+pub fn dest_frag_cmul() -> @hol_light_kernel.Thm
 
-pub fn dest_frag_neg() -> @kernel.Thm
+pub fn dest_frag_neg() -> @hol_light_kernel.Thm
 
-pub fn dest_frag_of() -> @kernel.Thm
+pub fn dest_frag_of() -> @hol_light_kernel.Thm
 
-pub fn dest_frag_sub() -> @kernel.Thm
+pub fn dest_frag_sub() -> @hol_light_kernel.Thm
 
-pub fn finite_frag_support() -> @kernel.Thm
+pub fn finite_frag_support() -> @hol_light_kernel.Thm
 
-pub fn frag_0() -> @kernel.Thm
+pub fn frag_0() -> @hol_light_kernel.Thm
 
-pub fn frag_add() -> @kernel.Thm
+pub fn frag_add() -> @hol_light_kernel.Thm
 
-pub fn frag_add_eq_0() -> @kernel.Thm
+pub fn frag_add_eq_0() -> @hol_light_kernel.Thm
 
-pub fn frag_closure_sub_cmul() -> @kernel.Thm
+pub fn frag_closure_sub_cmul() -> @hol_light_kernel.Thm
 
-pub fn frag_cmul() -> @kernel.Thm
+pub fn frag_cmul() -> @hol_light_kernel.Thm
 
-pub fn frag_cmul_sum() -> @kernel.Thm
+pub fn frag_cmul_sum() -> @hol_light_kernel.Thm
 
-pub fn frag_eq() -> @kernel.Thm
+pub fn frag_eq() -> @hol_light_kernel.Thm
 
-pub fn frag_expansion() -> @kernel.Thm
+pub fn frag_expansion() -> @hol_light_kernel.Thm
 
-pub fn frag_extend() -> @kernel.Thm
+pub fn frag_extend() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_0() -> @kernel.Thm
+pub fn frag_extend_0() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_add() -> @kernel.Thm
+pub fn frag_extend_add() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_cmul() -> @kernel.Thm
+pub fn frag_extend_cmul() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_compose() -> @kernel.Thm
+pub fn frag_extend_compose() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_eq() -> @kernel.Thm
+pub fn frag_extend_eq() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_eq_0() -> @kernel.Thm
+pub fn frag_extend_eq_0() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_neg() -> @kernel.Thm
+pub fn frag_extend_neg() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_of() -> @kernel.Thm
+pub fn frag_extend_of() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_sub() -> @kernel.Thm
+pub fn frag_extend_sub() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_sum() -> @kernel.Thm
+pub fn frag_extend_sum() -> @hol_light_kernel.Thm
 
-pub fn frag_extend_v1() -> @kernel.Thm
+pub fn frag_extend_v1() -> @hol_light_kernel.Thm
 
-pub fn frag_induction() -> @kernel.Thm
+pub fn frag_induction() -> @hol_light_kernel.Thm
 
-pub fn frag_module(@kernel.Term) -> @kernel.Thm raise
+pub fn frag_module(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
 
-pub fn frag_neg() -> @kernel.Thm
+pub fn frag_neg() -> @hol_light_kernel.Thm
 
-pub fn frag_of() -> @kernel.Thm
+pub fn frag_of() -> @hol_light_kernel.Thm
 
-pub fn frag_of_eq() -> @kernel.Thm
+pub fn frag_of_eq() -> @hol_light_kernel.Thm
 
-pub fn frag_of_nonzero() -> @kernel.Thm
+pub fn frag_of_nonzero() -> @hol_light_kernel.Thm
 
-pub fn frag_split() -> @kernel.Thm
+pub fn frag_split() -> @hol_light_kernel.Thm
 
-pub fn frag_sub() -> @kernel.Thm
+pub fn frag_sub() -> @hol_light_kernel.Thm
 
-pub fn frag_support() -> @kernel.Thm
+pub fn frag_support() -> @hol_light_kernel.Thm
 
-pub fn frag_support_0() -> @kernel.Thm
+pub fn frag_support_0() -> @hol_light_kernel.Thm
 
-pub fn frag_support_add() -> @kernel.Thm
+pub fn frag_support_add() -> @hol_light_kernel.Thm
 
-pub fn frag_support_cmul() -> @kernel.Thm
+pub fn frag_support_cmul() -> @hol_light_kernel.Thm
 
-pub fn frag_support_eq_empty() -> @kernel.Thm
+pub fn frag_support_eq_empty() -> @hol_light_kernel.Thm
 
-pub fn frag_support_frag_extend() -> @kernel.Thm
+pub fn frag_support_frag_extend() -> @hol_light_kernel.Thm
 
-pub fn frag_support_neg() -> @kernel.Thm
+pub fn frag_support_neg() -> @hol_light_kernel.Thm
 
-pub fn frag_support_of() -> @kernel.Thm
+pub fn frag_support_of() -> @hol_light_kernel.Thm
 
-pub fn frag_support_sub() -> @kernel.Thm
+pub fn frag_support_sub() -> @hol_light_kernel.Thm
 
-pub fn frag_support_sum() -> @kernel.Thm
+pub fn frag_support_sum() -> @hol_light_kernel.Thm
 
-pub fn frag_tybij() -> @kernel.Thm
+pub fn frag_tybij() -> @hol_light_kernel.Thm
 
 pub fn load() -> Unit
 
-pub fn monoidal_frag_add() -> @kernel.Thm
+pub fn monoidal_frag_add() -> @hol_light_kernel.Thm
 
-pub fn neutral_frag_add() -> @kernel.Thm
+pub fn neutral_frag_add() -> @hol_light_kernel.Thm
 
 pub fn skip_load() -> Unit
 

@@ -1,0 +1,849 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/autoformalization/hilbert_waring"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn abs_int_has_size() -> @hol_light_kernel.Thm
+
+pub fn abs_seg_card_le() -> @hol_light_kernel.Thm
+
+pub fn abs_seg_finite() -> @hol_light_kernel.Thm
+
+pub fn aconv_count_gen() -> @hol_light_kernel.Thm
+
+pub fn adiag_count() -> @hol_light_kernel.Thm
+
+pub fn afiber_card() -> @hol_light_kernel.Thm
+
+pub fn afiber_card_gen() -> @hol_light_kernel.Thm
+
+pub fn agen_fold() -> @hol_light_kernel.Thm
+
+pub fn aijoin_head() -> @hol_light_kernel.Thm
+
+pub fn aijoin_tail() -> @hol_light_kernel.Thm
+
+pub fn amcount() -> @hol_light_kernel.Thm
+
+pub fn amcount_vanish() -> @hol_light_kernel.Thm
+
+pub fn amgm2() -> @hol_light_kernel.Thm
+
+pub fn amreps() -> @hol_light_kernel.Thm
+
+pub fn amreps_finite() -> @hol_light_kernel.Thm
+
+pub fn ap_card_arith() -> @hol_light_kernel.Thm
+
+pub fn ap_card_le_lmul() -> @hol_light_kernel.Thm
+
+pub fn ap_count() -> @hol_light_kernel.Thm
+
+pub fn ap_subset_image() -> @hol_light_kernel.Thm
+
+pub fn aq_exact() -> @hol_light_kernel.Thm
+
+pub fn arg_ii() -> @hol_light_kernel.Thm
+
+pub fn argmax_abs() -> @hol_light_kernel.Thm
+
+pub fn bbox_lower() -> @hol_light_kernel.Thm
+
+pub fn blk() -> @hol_light_kernel.Thm
+
+pub fn blk_full() -> @hol_light_kernel.Thm
+
+pub fn blk_riffle_preimage() -> @hol_light_kernel.Thm
+
+pub fn block_arith3() -> @hol_light_kernel.Thm
+
+pub fn block_image_eq() -> @hol_light_kernel.Thm
+
+pub fn block_in_wbox() -> @hol_light_kernel.Thm
+
+pub fn block_inj_arith() -> @hol_light_kernel.Thm
+
+pub fn block_map_inj() -> @hol_light_kernel.Thm
+
+pub fn block_peel_card() -> @hol_light_kernel.Thm
+
+pub fn block_ub() -> @hol_light_kernel.Thm
+
+pub fn blocksum_jsplit() -> @hol_light_kernel.Thm
+
+pub fn box_card_le() -> @hol_light_kernel.Thm
+
+pub fn box_fiber_partition() -> @hol_light_kernel.Thm
+
+pub fn box_h_card() -> @hol_light_kernel.Thm
+
+pub fn box_hm1_card() -> @hol_light_kernel.Thm
+
+pub fn boxreps() -> @hol_light_kernel.Thm
+
+pub fn boxreps_finite() -> @hol_light_kernel.Thm
+
+pub fn boxreps_image() -> @hol_light_kernel.Thm
+
+pub fn boxreps_subset_numseg() -> @hol_light_kernel.Thm
+
+pub fn boxreps_subset_sumpow() -> @hol_light_kernel.Thm
+
+pub fn boxsum() -> @hol_light_kernel.Thm
+
+pub fn boxsum_bound() -> @hol_light_kernel.Thm
+
+pub fn boxtuples() -> @hol_light_kernel.Thm
+
+pub fn boxtuples_card() -> @hol_light_kernel.Thm
+
+pub fn boxtuples_finite() -> @hol_light_kernel.Thm
+
+pub fn cancel_a_le() -> @hol_light_kernel.Thm
+
+pub fn card2_nonempty() -> @hol_light_kernel.Thm
+
+pub fn card_2e_gt2() -> @hol_light_kernel.Thm
+
+pub fn card_boxreps_le() -> @hol_light_kernel.Thm
+
+pub fn card_diff_lab() -> @hol_light_kernel.Thm
+
+pub fn card_fibered_bnd() -> @hol_light_kernel.Thm
+
+pub fn card_findiffset_pairs_dp() -> @hol_light_kernel.Thm
+
+pub fn card_ibox_bnd() -> @hol_light_kernel.Thm
+
+pub fn card_image_lab() -> @hol_light_kernel.Thm
+
+pub fn card_intseg_3a() -> @hol_light_kernel.Thm
+
+pub fn cardpow_cast() -> @hol_light_kernel.Thm
+
+pub fn case_a_inj() -> @hol_light_kernel.Thm
+
+pub fn case_a_unit() -> @hol_light_kernel.Thm
+
+pub fn case_b_arith() -> @hol_light_kernel.Thm
+
+pub fn case_b_core() -> @hol_light_kernel.Thm
+
+pub fn cb_fact() -> @hol_light_kernel.Thm
+
+pub fn cb_pow() -> @hol_light_kernel.Thm
+
+pub fn childfam() -> @hol_light_kernel.Thm
+
+pub fn childfam_sgnrelab() -> @hol_light_kernel.Thm
+
+pub fn chq() -> @hol_light_kernel.Thm
+
+pub fn chsg() -> @hol_light_kernel.Thm
+
+pub fn chsg_pres() -> @hol_light_kernel.Thm
+
+pub fn cnt_div_bound() -> @hol_light_kernel.Thm
+
+pub fn coeffbox_finite() -> @hol_light_kernel.Thm
+
+pub fn coprime_ah_delta() -> @hol_light_kernel.Thm
+
+pub fn coprime_lincount_div() -> @hol_light_kernel.Thm
+
+pub fn count_key_bound() -> @hol_light_kernel.Thm
+
+pub fn count_mono_n() -> @hol_light_kernel.Thm
+
+pub fn count_sumpow_ge1() -> @hol_light_kernel.Thm
+
+pub fn dec_fact() -> @hol_light_kernel.Thm
+
+pub fn delta_exists() -> @hol_light_kernel.Thm
+
+pub fn delta_ge1() -> @hol_light_kernel.Thm
+
+pub fn delta_inv() -> @hol_light_kernel.Thm
+
+pub fn delta_step_arith() -> @hol_light_kernel.Thm
+
+pub fn delta_tail() -> @hol_light_kernel.Thm
+
+pub fn delta_tail_int() -> @hol_light_kernel.Thm
+
+pub fn density_pos() -> @hol_light_kernel.Thm
+
+pub fn density_pos_from_fund() -> @hol_light_kernel.Thm
+
+pub fn diag_head_le_fdfs() -> @hol_light_kernel.Thm
+
+pub fn diag_signed_eq() -> @hol_light_kernel.Thm
+
+pub fn diag_signfam() -> @hol_light_kernel.Thm
+
+pub fn diag_tail_le_fdfs() -> @hol_light_kernel.Thm
+
+pub fn div_pow_ddm1_le() -> @hol_light_kernel.Thm
+
+pub fn div_pow_mul_le() -> @hol_light_kernel.Thm
+
+pub fn dp_fiber_close_w() -> @hol_light_kernel.Thm
+
+pub fn dp_psi_fibersum_bnd_w() -> @hol_light_kernel.Thm
+
+pub fn dp_red_to_close_ge2() -> @hol_light_kernel.Thm
+
+pub fn dp_red_to_close_wide() -> @hol_light_kernel.Thm
+
+pub fn dpwih2() -> @hol_light_kernel.Thm
+
+pub fn dpwih2_all() -> @hol_light_kernel.Thm
+
+pub fn dpwih2_base() -> @hol_light_kernel.Thm
+
+pub fn dpwih2_step() -> @hol_light_kernel.Thm
+
+pub fn epowers() -> @hol_light_kernel.Thm
+
+pub fn epowers_0() -> @hol_light_kernel.Thm
+
+pub fn epowers_1() -> @hol_light_kernel.Thm
+
+pub fn exact_box_card() -> @hol_light_kernel.Thm
+
+pub fn exact_int_interval_card() -> @hol_light_kernel.Thm
+
+pub fn exists_max_pow() -> @hol_light_kernel.Thm
+
+pub fn exp_2_le() -> @hol_light_kernel.Thm
+
+pub fn exp_combine_ge2() -> @hol_light_kernel.Thm
+
+pub fn exp_id_msupp_ge2() -> @hol_light_kernel.Thm
+
+pub fn family_nonhomog_bnd() -> @hol_light_kernel.Thm
+
+pub fn family_nonhomog_le() -> @hol_light_kernel.Thm
+
+pub fn family_split() -> @hol_light_kernel.Thm
+
+pub fn ff() -> @hol_light_kernel.Thm
+
+pub fn ff_blk_image() -> @hol_light_kernel.Thm
+
+pub fn ff_fibre_eq() -> @hol_light_kernel.Thm
+
+pub fn ff_pair() -> @hol_light_kernel.Thm
+
+pub fn fiber_as_psisum() -> @hol_light_kernel.Thm
+
+pub fn fiber_card_bound() -> @hol_light_kernel.Thm
+
+pub fn fiber_card_bound_int() -> @hol_light_kernel.Thm
+
+pub fn fiber_eq_image() -> @hol_light_kernel.Thm
+
+pub fn fiber_g_eq() -> @hol_light_kernel.Thm
+
+pub fn fiber_imgset() -> @hol_light_kernel.Thm
+
+pub fn fiber_le_lincount() -> @hol_light_kernel.Thm
+
+pub fn fiber_linsum_partition() -> @hol_light_kernel.Thm
+
+pub fn fiber_permute() -> @hol_light_kernel.Thm
+
+pub fn fiber_psifam() -> @hol_light_kernel.Thm
+
+pub fn fiber_rescale() -> @hol_light_kernel.Thm
+
+pub fn fibersum_bp_inv() -> @hol_light_kernel.Thm
+
+pub fn fibersum_to_psi() -> @hol_light_kernel.Thm
+
+pub fn fibre_has_size_g() -> @hol_light_kernel.Thm
+
+pub fn findiffset_as_pairs_dp() -> @hol_light_kernel.Thm
+
+pub fn findiffset_dp() -> @hol_light_kernel.Thm
+
+pub fn findiffset_fibersum_dp() -> @hol_light_kernel.Thm
+
+pub fn finite_gbox() -> @hol_light_kernel.Thm
+
+pub fn flat_from_leaf_riffle() -> @hol_light_kernel.Thm
+
+pub fn flat_leaf_bnd_w() -> @hol_light_kernel.Thm
+
+pub fn fold_to_signfam() -> @hol_light_kernel.Thm
+
+pub fn four_exp_step() -> @hol_light_kernel.Thm
+
+pub fn free_x_split() -> @hol_light_kernel.Thm
+
+pub fn freex_fiber_size() -> @hol_light_kernel.Thm
+
+pub fn fund_lemma_cf() -> @hol_light_kernel.Thm
+
+pub fn funspace_bound() -> @hol_light_kernel.Thm
+
+pub fn gcd_img_subset() -> @hol_light_kernel.Thm
+
+pub fn gen_fold() -> @hol_light_kernel.Thm
+
+pub fn gjoin() -> @hol_light_kernel.Thm
+
+pub fn gjoin_headtail() -> @hol_light_kernel.Thm
+
+pub fn glue() -> @hol_light_kernel.Thm
+
+pub fn glue_inj() -> @hol_light_kernel.Thm
+
+pub fn gn_unif_bnd_gen() -> @hol_light_kernel.Thm
+
+pub fn group_mult_gen_dp_w() -> @hol_light_kernel.Thm
+
+pub fn grouped_to_3factor_unif() -> @hol_light_kernel.Thm
+
+pub fn grouped_to_target_arith_wide() -> @hol_light_kernel.Thm
+
+pub fn gtail() -> @hol_light_kernel.Thm
+
+pub fn gtail_fiber_card_v() -> @hol_light_kernel.Thm
+
+pub fn gtail_in() -> @hol_light_kernel.Thm
+
+pub fn gtail_sum_v() -> @hol_light_kernel.Thm
+
+pub fn head_isum_ijoin() -> @hol_light_kernel.Thm
+
+pub fn head_isum_w() -> @hol_light_kernel.Thm
+
+pub fn head_pred_inv() -> @hol_light_kernel.Thm
+
+pub fn head_split() -> @hol_light_kernel.Thm
+
+pub fn headsum_signfam() -> @hol_light_kernel.Thm
+
+pub fn hilbert_waring() -> @hol_light_kernel.Thm
+
+pub fn hilbert_waring_repr() -> @hol_light_kernel.Thm
+
+pub fn homog_scale_eq() -> @hol_light_kernel.Thm
+
+pub fn hs_le_card_hm() -> @hol_light_kernel.Thm
+
+pub fn ibox() -> @hol_light_kernel.Thm
+
+pub fn ibox_0() -> @hol_light_kernel.Thm
+
+pub fn ibox_finite() -> @hol_light_kernel.Thm
+
+pub fn ibox_perm_mem() -> @hol_light_kernel.Thm
+
+pub fn ibox_pull() -> @hol_light_kernel.Thm
+
+pub fn ibox_pull_inj() -> @hol_light_kernel.Thm
+
+pub fn ihead() -> @hol_light_kernel.Thm
+
+pub fn ihead_in() -> @hol_light_kernel.Thm
+
+pub fn ihead_in_add() -> @hol_light_kernel.Thm
+
+pub fn ihead_in_le() -> @hol_light_kernel.Thm
+
+pub fn ihead_sum_v() -> @hol_light_kernel.Thm
+
+pub fn ihstep_findiff_dp() -> @hol_light_kernel.Thm
+
+pub fn ijoin() -> @hol_light_kernel.Thm
+
+pub fn ijoin_headtail() -> @hol_light_kernel.Thm
+
+pub fn ijoin_in() -> @hol_light_kernel.Thm
+
+pub fn ijoin_inj() -> @hol_light_kernel.Thm
+
+pub fn image_ibox_perm() -> @hol_light_kernel.Thm
+
+pub fn image_lab_eq_tset() -> @hol_light_kernel.Thm
+
+pub fn image_mp_le() -> @hol_light_kernel.Thm
+
+pub fn image_rstx_ibox() -> @hol_light_kernel.Thm
+
+pub fn in_blk() -> @hol_light_kernel.Thm
+
+pub fn inner_coprime_bound() -> @hol_light_kernel.Thm
+
+pub fn inner_fiber_bound() -> @hol_light_kernel.Thm
+
+pub fn inner_fiber_endgame() -> @hol_light_kernel.Thm
+
+pub fn inner_img_subset() -> @hol_light_kernel.Thm
+
+pub fn inner_reindex() -> @hol_light_kernel.Thm
+
+pub fn int_finite_max_element() -> @hol_light_kernel.Thm
+
+pub fn int_finite_min_element() -> @hol_light_kernel.Thm
+
+pub fn int_interval_card_le() -> @hol_light_kernel.Thm
+
+pub fn int_interval_image() -> @hol_light_kernel.Thm
+
+pub fn int_le_rmul_cancel() -> @hol_light_kernel.Thm
+
+pub fn int_one_le_mul() -> @hol_light_kernel.Thm
+
+pub fn intseg_card_bnd() -> @hol_light_kernel.Thm
+
+pub fn inv_le_div() -> @hol_light_kernel.Thm
+
+pub fn ipoly() -> @hol_light_kernel.Thm
+
+pub fn ipoly1() -> @hol_light_kernel.Thm
+
+pub fn ipoly_abs_bound() -> @hol_light_kernel.Thm
+
+pub fn ipoly_monom() -> @hol_light_kernel.Thm
+
+pub fn ipoly_shift_sum() -> @hol_light_kernel.Thm
+
+pub fn ipoly_suc() -> @hol_light_kernel.Thm
+
+pub fn isum_12() -> @hol_light_kernel.Thm
+
+pub fn isum_block_regroup() -> @hol_light_kernel.Thm
+
+pub fn isum_const_lincount() -> @hol_light_kernel.Thm
+
+pub fn isum_couple() -> @hol_light_kernel.Thm
+
+pub fn isum_permute() -> @hol_light_kernel.Thm
+
+pub fn isum_split_h() -> @hol_light_kernel.Thm
+
+pub fn isum_tailshift() -> @hol_light_kernel.Thm
+
+pub fn itail() -> @hol_light_kernel.Thm
+
+pub fn itail_in() -> @hol_light_kernel.Thm
+
+pub fn jsplit() -> @hol_light_kernel.Thm
+
+pub fn jsplit_coord_lo() -> @hol_light_kernel.Thm
+
+pub fn jsplit_hdtl() -> @hol_light_kernel.Thm
+
+pub fn jsplit_in() -> @hol_light_kernel.Thm
+
+pub fn jsplit_inj() -> @hol_light_kernel.Thm
+
+pub fn jtl() -> @hol_light_kernel.Thm
+
+pub fn jtl_in() -> @hol_light_kernel.Thm
+
+pub fn kq_lb() -> @hol_light_kernel.Thm
+
+pub fn kq_ub() -> @hol_light_kernel.Thm
+
+pub fn lab_inj_lemma() -> @hol_light_kernel.Thm
+
+pub fn labinv_exists() -> @hol_light_kernel.Thm
+
+pub fn lastblock_isum() -> @hol_light_kernel.Thm
+
+pub fn leaf_block_inj() -> @hol_light_kernel.Thm
+
+pub fn leaf_block_perm() -> @hol_light_kernel.Thm
+
+pub fn leaf_block_reindex() -> @hol_light_kernel.Thm
+
+pub fn leaf_block_reindex_sk() -> @hol_light_kernel.Thm
+
+pub fn leaf_count_reshape() -> @hol_light_kernel.Thm
+
+pub fn leaf_parta_eq() -> @hol_light_kernel.Thm
+
+pub fn leaf_perhh_wbnd_w() -> @hol_light_kernel.Thm
+
+pub fn leaf_perx_bnd() -> @hol_light_kernel.Thm
+
+pub fn leaf_riffle_grouped_bnd_w() -> @hol_light_kernel.Thm
+
+pub fn leaf_summand_bp() -> @hol_light_kernel.Thm
+
+pub fn leaf_summed_wbnd_w() -> @hol_light_kernel.Thm
+
+pub fn leafidx() -> @hol_light_kernel.Thm
+
+pub fn leafidx_bp_trans() -> @hol_light_kernel.Thm
+
+pub fn leafidx_ff() -> @hol_light_kernel.Thm
+
+pub fn leafidx_ff_count() -> @hol_light_kernel.Thm
+
+pub fn leafidx_ff_image() -> @hol_light_kernel.Thm
+
+pub fn leafidx_ff_rec() -> @hol_light_kernel.Thm
+
+pub fn leafidx_ff_regroup() -> @hol_light_kernel.Thm
+
+pub fn leafidx_into_tset() -> @hol_light_kernel.Thm
+
+pub fn leafidx_regroup_residual_ff_clean() -> @hol_light_kernel.Thm
+
+pub fn leafsg() -> @hol_light_kernel.Thm
+
+pub fn leafsg_bp_inv() -> @hol_light_kernel.Thm
+
+pub fn leafsg_ff_balance() -> @hol_light_kernel.Thm
+
+pub fn leafsg_ff_fibre_split() -> @hol_light_kernel.Thm
+
+pub fn leafsg_ff_regroup() -> @hol_light_kernel.Thm
+
+pub fn leafsg_ff_sign_on_fibre() -> @hol_light_kernel.Thm
+
+pub fn leafsg_ff_step() -> @hol_light_kernel.Thm
+
+pub fn lemma1_lincount() -> @hol_light_kernel.Thm
+
+pub fn lemma1_lincount_3a() -> @hol_light_kernel.Thm
+
+pub fn lemma2_base_case() -> @hol_light_kernel.Thm
+
+pub fn lemma2_card2() -> @hol_light_kernel.Thm
+
+pub fn lemma2_case_a() -> @hol_light_kernel.Thm
+
+pub fn lemma2_case_b() -> @hol_light_kernel.Thm
+
+pub fn lemma2_lincount() -> @hol_light_kernel.Thm
+
+pub fn lemma2_wf() -> @hol_light_kernel.Thm
+
+pub fn lemma3_homog_family_1() -> @hol_light_kernel.Thm
+
+pub fn lemma4() -> @hol_light_kernel.Thm
+
+pub fn lin2_embed() -> @hol_light_kernel.Thm
+
+pub fn lincount() -> @hol_light_kernel.Thm
+
+pub fn lincount2() -> @hol_light_kernel.Thm
+
+pub fn lincount_scale() -> @hol_light_kernel.Thm
+
+pub fn lincount_translate() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn lval() -> @hol_light_kernel.Thm
+
+pub fn lval_0() -> @hol_light_kernel.Thm
+
+pub fn lval_lt() -> @hol_light_kernel.Thm
+
+pub fn lval_rec() -> @hol_light_kernel.Thm
+
+pub fn master_count_bound() -> @hol_light_kernel.Thm
+
+pub fn maxmult_arith_bnd() -> @hol_light_kernel.Thm
+
+pub fn mblock_fiber_card() -> @hol_light_kernel.Thm
+
+pub fn mcount_split_dp() -> @hol_light_kernel.Thm
+
+pub fn mcount_uniform_w() -> @hol_light_kernel.Thm
+
+pub fn mfb_coeff_bnd() -> @hol_light_kernel.Thm
+
+pub fn mono_findiff_lead_bnd() -> @hol_light_kernel.Thm
+
+pub fn monom() -> @hol_light_kernel.Thm
+
+pub fn mp_abs_bound() -> @hol_light_kernel.Thm
+
+pub fn mvf() -> @hol_light_kernel.Thm
+
+pub fn mvf_head() -> @hol_light_kernel.Thm
+
+pub fn mvf_head_diag() -> @hol_light_kernel.Thm
+
+pub fn mvf_tail() -> @hol_light_kernel.Thm
+
+pub fn mvf_tail_diag() -> @hol_light_kernel.Thm
+
+pub fn nat_mul_sub1_le() -> @hol_light_kernel.Thm
+
+pub fn neg_ipoly() -> @hol_light_kernel.Thm
+
+pub fn nonzero_family() -> @hol_light_kernel.Thm
+
+pub fn nonzero_witness() -> @hol_light_kernel.Thm
+
+pub fn nprod_maxmult() -> @hol_light_kernel.Thm
+
+pub fn nsum_fiber_permute() -> @hol_light_kernel.Thm
+
+pub fn nsum_ibox_perm() -> @hol_light_kernel.Thm
+
+pub fn numsetmax_eq() -> @hol_light_kernel.Thm
+
+pub fn outer_reindex() -> @hol_light_kernel.Thm
+
+pub fn pair_coprime() -> @hol_light_kernel.Thm
+
+pub fn pairset_fibersum_dp() -> @hol_light_kernel.Thm
+
+pub fn pairset_finite_dp() -> @hol_light_kernel.Thm
+
+pub fn per_group_mult_bnd_w() -> @hol_light_kernel.Thm
+
+pub fn per_group_wbnd_w() -> @hol_light_kernel.Thm
+
+pub fn perdn_bound() -> @hol_light_kernel.Thm
+
+pub fn perhh_mblock_bnd() -> @hol_light_kernel.Thm
+
+pub fn perm_extend() -> @hol_light_kernel.Thm
+
+pub fn perterm() -> @hol_light_kernel.Thm
+
+pub fn pgen_tower() -> @hol_light_kernel.Thm
+
+pub fn phi_pack_e() -> @hol_light_kernel.Thm
+
+pub fn phi_pack_lead_bnd() -> @hol_light_kernel.Thm
+
+pub fn pigeonhole_boxreps() -> @hol_light_kernel.Thm
+
+pub fn pleaf() -> @hol_light_kernel.Thm
+
+pub fn pleaf_agrees() -> @hol_light_kernel.Thm
+
+pub fn pleaf_cons() -> @hol_light_kernel.Thm
+
+pub fn pleaf_sgnrelab() -> @hol_light_kernel.Thm
+
+pub fn poly_reindex() -> @hol_light_kernel.Thm
+
+pub fn pow_msupp_combine_ge2() -> @hol_light_kernel.Thm
+
+pub fn power_gap() -> @hol_light_kernel.Thm
+
+pub fn power_sum_le() -> @hol_light_kernel.Thm
+
+pub fn proj1_inj_2_dp() -> @hol_light_kernel.Thm
+
+pub fn ps_fiber_card_dp() -> @hol_light_kernel.Thm
+
+pub fn psi_flat_fold_reduction_lr() -> @hol_light_kernel.Thm
+
+pub fn psi_leaf_regroup_w() -> @hol_light_kernel.Thm
+
+pub fn psifam_uniform() -> @hol_light_kernel.Thm
+
+pub fn qj_nz() -> @hol_light_kernel.Thm
+
+pub fn qle_abs() -> @hol_light_kernel.Thm
+
+pub fn rbox() -> @hol_light_kernel.Thm
+
+pub fn rcount() -> @hol_light_kernel.Thm
+
+pub fn rcount_le_sym() -> @hol_light_kernel.Thm
+
+pub fn redtup_bibound() -> @hol_light_kernel.Thm
+
+pub fn redtup_nz() -> @hol_light_kernel.Thm
+
+pub fn redtup_props() -> @hol_light_kernel.Thm
+
+pub fn reparam() -> @hol_light_kernel.Thm
+
+pub fn reparam_cond_dp() -> @hol_light_kernel.Thm
+
+pub fn reparam_in() -> @hol_light_kernel.Thm
+
+pub fn reparam_inj() -> @hol_light_kernel.Thm
+
+pub fn rhswide_rstx_inv() -> @hol_light_kernel.Thm
+
+pub fn riffle() -> @hol_light_kernel.Thm
+
+pub fn riffle_blk() -> @hol_light_kernel.Thm
+
+pub fn riffle_inj() -> @hol_light_kernel.Thm
+
+pub fn riffle_permutes() -> @hol_light_kernel.Thm
+
+pub fn riffle_shift() -> @hol_light_kernel.Thm
+
+pub fn riffle_val() -> @hol_light_kernel.Thm
+
+pub fn rstx() -> @hol_light_kernel.Thm
+
+pub fn rstx_in_rbox() -> @hol_light_kernel.Thm
+
+pub fn self_le_exp() -> @hol_light_kernel.Thm
+
+pub fn setcoprime() -> @hol_light_kernel.Thm
+
+pub fn setcoprime_q() -> @hol_light_kernel.Thm
+
+pub fn setgcd() -> @hol_light_kernel.Thm
+
+pub fn setgcd_exists() -> @hol_light_kernel.Thm
+
+pub fn setgcd_v1() -> @hol_light_kernel.Thm
+
+pub fn setlt_suc() -> @hol_light_kernel.Thm
+
+pub fn setmax_char() -> @hol_light_kernel.Thm
+
+pub fn setmaxabs() -> @hol_light_kernel.Thm
+
+pub fn setmaxabs_bounds() -> @hol_light_kernel.Thm
+
+pub fn setmaxabs_pos() -> @hol_light_kernel.Thm
+
+pub fn setmaxabs_v1() -> @hol_light_kernel.Thm
+
+pub fn sgnf() -> @hol_light_kernel.Thm
+
+pub fn sgnf_abs() -> @hol_light_kernel.Thm
+
+pub fn sgnf_ipoly() -> @hol_light_kernel.Thm
+
+pub fn sgnf_lead() -> @hol_light_kernel.Thm
+
+pub fn sgnrelab() -> @hol_light_kernel.Thm
+
+pub fn sgnrelab_compose() -> @hol_light_kernel.Thm
+
+pub fn sgnrelab_id() -> @hol_light_kernel.Thm
+
+pub fn shell_card() -> @hol_light_kernel.Thm
+
+pub fn shell_count_bound() -> @hol_light_kernel.Thm
+
+pub fn shell_eq() -> @hol_light_kernel.Thm
+
+pub fn sigma_exists() -> @hol_light_kernel.Thm
+
+pub fn signed_fam() -> @hol_light_kernel.Thm
+
+pub fn signed_group_mult_w() -> @hol_light_kernel.Thm
+
+pub fn smallp_core_bnd() -> @hol_light_kernel.Thm
+
+pub fn solset_finite() -> @hol_light_kernel.Thm
+
+pub fn spacing_div() -> @hol_light_kernel.Thm
+
+pub fn subadd_id() -> @hol_light_kernel.Thm
+
+pub fn subset_image_lab() -> @hol_light_kernel.Thm
+
+pub fn succ_pow_le() -> @hol_light_kernel.Thm
+
+pub fn sucn_nm1() -> @hol_light_kernel.Thm
+
+pub fn sumpow() -> @hol_light_kernel.Thm
+
+pub fn sumpow_0() -> @hol_light_kernel.Thm
+
+pub fn sumpow_basis() -> @hol_light_kernel.Thm
+
+pub fn sumpow_contains_small() -> @hol_light_kernel.Thm
+
+pub fn sumpow_nsum_epowers() -> @hol_light_kernel.Thm
+
+pub fn sumpow_repr() -> @hol_light_kernel.Thm
+
+pub fn sumpow_suc() -> @hol_light_kernel.Thm
+
+pub fn t_bounds() -> @hol_light_kernel.Thm
+
+pub fn tail_isum_ijoin() -> @hol_light_kernel.Thm
+
+pub fn tail_isum_jsplit() -> @hol_light_kernel.Thm
+
+pub fn tail_isum_jtl() -> @hol_light_kernel.Thm
+
+pub fn tail_isum_w() -> @hol_light_kernel.Thm
+
+pub fn tail_split() -> @hol_light_kernel.Thm
+
+pub fn tailsum_signfam() -> @hol_light_kernel.Thm
+
+pub fn telescope_close_ge2() -> @hol_light_kernel.Thm
+
+pub fn tower_arith() -> @hol_light_kernel.Thm
+
+pub fn trunc_fiber_eq() -> @hol_light_kernel.Thm
+
+pub fn tset() -> @hol_light_kernel.Thm
+
+pub fn tset_card() -> @hol_light_kernel.Thm
+
+pub fn tset_eq_blk() -> @hol_light_kernel.Thm
+
+pub fn tset_in_range() -> @hol_light_kernel.Thm
+
+pub fn tset_shift_in_range() -> @hol_light_kernel.Thm
+
+pub fn twob_facts() -> @hol_light_kernel.Thm
+
+pub fn twoexp_suc_half() -> @hol_light_kernel.Thm
+
+pub fn vac_if_sum() -> @hol_light_kernel.Thm
+
+pub fn wacl_leaf_bound_from_flat() -> @hol_light_kernel.Thm
+
+pub fn wacl_leaf_bound_w() -> @hol_light_kernel.Thm
+
+pub fn waring_0() -> @hol_light_kernel.Thm
+
+pub fn waring_add() -> @hol_light_kernel.Thm
+
+pub fn waring_fold() -> @hol_light_kernel.Thm
+
+pub fn waring_mono() -> @hol_light_kernel.Thm
+
+pub fn waring_of_sumpow() -> @hol_light_kernel.Thm
+
+pub fn waring_psi_fiber_tower_w() -> @hol_light_kernel.Thm
+
+pub fn waring_repr() -> @hol_light_kernel.Thm
+
+pub fn weighted_linear_bnd() -> @hol_light_kernel.Thm
+
+pub fn wide_core_bnd_w() -> @hol_light_kernel.Thm
+
+pub fn wide_linfac_factor() -> @hol_light_kernel.Thm
+
+pub fn wnsum_fold() -> @hol_light_kernel.Thm
+
+pub fn wtail() -> @hol_light_kernel.Thm
+
+pub fn zerofn_lincount_le() -> @hol_light_kernel.Thm
+
+pub fn zeroterm_bound() -> @hol_light_kernel.Thm
+
+pub fn zeroterm_final() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

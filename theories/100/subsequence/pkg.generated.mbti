@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/100/subsequence"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn erdos_szekeres() -> @hol_light_kernel.Thm
+
+pub fn lemma() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn mono_on() -> @hol_light_kernel.Thm
+
+pub fn mono_on_subset() -> @hol_light_kernel.Thm
+
+pub fn pigeonhole_lemma() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

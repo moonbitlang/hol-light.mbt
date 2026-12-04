@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "bobzhang/hol_light/library/word_automata/unit"
+package "moonbitlang/hol_light_library/word_automata/unit"
 
 // Values
 

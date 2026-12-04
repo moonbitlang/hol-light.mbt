@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/theory"
+
+import {
+  "moonbitlang/core/ref",
+}
+
+// Values
+pub fn begin_theory(String) -> Unit
+
+pub fn end_theory() -> Unit
+
+pub fn is_loading(String) -> Bool
+
+pub let quotation_trace : @ref.Ref[Array[String]?]
+
+pub fn record_quotation(String) -> Unit
+
+pub fn theory_output(String) -> Array[String]
+
+pub fn theory_trace(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

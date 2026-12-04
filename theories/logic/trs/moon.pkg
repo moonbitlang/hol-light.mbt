@@ -1,0 +1,22 @@
+import {
+  "moonbitlang/hol_light/term_syntax",
+  "moonbitlang/hol_light_kernel" @kernel,
+  "moonbitlang/hol_light/lib",
+  "moonbitlang/hol_light/theory",
+  "moonbitlang/hol_light/equal",
+  "moonbitlang/hol_light/bool",
+  "moonbitlang/hol_light/drule",
+  "moonbitlang/hol_light/tactics",
+  "moonbitlang/hol_light/simp",
+  "moonbitlang/hol_light/theorems",
+  "moonbitlang/hol_light/ind_defs",
+  "moonbitlang/hol_light/class",
+  "moonbitlang/hol_light/meson",
+  "moonbitlang/hol_light/wf",
+  "moonbitlang/hol_light_library/rstc",
+  "moonbitlang/hol_light_theories/examples/reduct",
+  "moonbitlang/hol_light_theories/logic/birkhoff",
+  "moonbitlang/core/list",
+}
+
+formatter(ignore: [ "trs.mbt" ])

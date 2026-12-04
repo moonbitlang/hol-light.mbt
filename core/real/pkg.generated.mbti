@@ -1,0 +1,684 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/real"
+
+import {
+  "moonbitlang/core/list",
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn pow_2_sqrt() -> @hol_light_kernel.Thm
+
+pub fn pow_2_sqrt_abs() -> @hol_light_kernel.Thm
+
+pub fn real_abs_0() -> @hol_light_kernel.Thm
+
+pub fn real_abs_1() -> @hol_light_kernel.Thm
+
+pub fn real_abs_abs() -> @hol_light_kernel.Thm
+
+pub fn real_abs_between() -> @hol_light_kernel.Thm
+
+pub fn real_abs_between1() -> @hol_light_kernel.Thm
+
+pub fn real_abs_between2() -> @hol_light_kernel.Thm
+
+pub fn real_abs_bound() -> @hol_light_kernel.Thm
+
+pub fn real_abs_bounds() -> @hol_light_kernel.Thm
+
+pub fn real_abs_cases() -> @hol_light_kernel.Thm
+
+pub fn real_abs_circle() -> @hol_light_kernel.Thm
+
+pub fn real_abs_div() -> @hol_light_kernel.Thm
+
+pub fn real_abs_inv() -> @hol_light_kernel.Thm
+
+pub fn real_abs_le() -> @hol_light_kernel.Thm
+
+pub fn real_abs_le_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_abs_le_sqrt_pos() -> @hol_light_kernel.Thm
+
+pub fn real_abs_mul() -> @hol_light_kernel.Thm
+
+pub fn real_abs_nz() -> @hol_light_kernel.Thm
+
+pub fn real_abs_pos() -> @hol_light_kernel.Thm
+
+pub fn real_abs_pow() -> @hol_light_kernel.Thm
+
+pub fn real_abs_refl() -> @hol_light_kernel.Thm
+
+pub fn real_abs_sgn() -> @hol_light_kernel.Thm
+
+pub fn real_abs_sign() -> @hol_light_kernel.Thm
+
+pub fn real_abs_sign2() -> @hol_light_kernel.Thm
+
+pub fn real_abs_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_abs_stillnz() -> @hol_light_kernel.Thm
+
+pub fn real_abs_sub() -> @hol_light_kernel.Thm
+
+pub fn real_abs_sub_abs() -> @hol_light_kernel.Thm
+
+pub fn real_abs_triangle() -> @hol_light_kernel.Thm
+
+pub fn real_abs_triangle_le() -> @hol_light_kernel.Thm
+
+pub fn real_abs_triangle_lt() -> @hol_light_kernel.Thm
+
+pub fn real_abs_zero() -> @hol_light_kernel.Thm
+
+pub fn real_add2_sub2() -> @hol_light_kernel.Thm
+
+pub fn real_add_rdistrib() -> @hol_light_kernel.Thm
+
+pub fn real_add_sub() -> @hol_light_kernel.Thm
+
+pub fn real_add_sub2() -> @hol_light_kernel.Thm
+
+pub fn real_arch() -> @hol_light_kernel.Thm
+
+pub fn real_arch_inv() -> @hol_light_kernel.Thm
+
+pub fn real_arch_lt() -> @hol_light_kernel.Thm
+
+pub fn real_arch_pow() -> @hol_light_kernel.Thm
+
+pub fn real_arch_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_arch_pow_inv() -> @hol_light_kernel.Thm
+
+pub fn real_arch_simple() -> @hol_light_kernel.Thm
+
+pub fn real_arith_tac((@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)) -> ((@list.List[@hol_light_kernel.Term], (@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)])), @list.List[(@list.List[(String, @hol_light_kernel.Thm)], @hol_light_kernel.Term)], ((@list.List[(Int64, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)]), @list.List[@hol_light_kernel.Thm]) -> @hol_light_kernel.Thm raise) raise
+
+pub fn real_bounds_le() -> @hol_light_kernel.Thm
+
+pub fn real_bounds_lt() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bound2_le() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bound2_lt() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bound_ge() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bound_gt() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bound_le() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bound_lt() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bounds_le() -> @hol_light_kernel.Thm
+
+pub fn real_convex_bounds_lt() -> @hol_light_kernel.Thm
+
+pub fn real_diffsq() -> @hol_light_kernel.Thm
+
+pub fn real_div_1() -> @hol_light_kernel.Thm
+
+pub fn real_div_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_div_eq_1() -> @hol_light_kernel.Thm
+
+pub fn real_div_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_div_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_div_pow2_alt() -> @hol_light_kernel.Thm
+
+pub fn real_div_refl() -> @hol_light_kernel.Thm
+
+pub fn real_div_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_div_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_down() -> @hol_light_kernel.Thm
+
+pub fn real_down2() -> @hol_light_kernel.Thm
+
+pub fn real_eq_add_lcancel_0() -> @hol_light_kernel.Thm
+
+pub fn real_eq_add_rcancel_0() -> @hol_light_kernel.Thm
+
+pub fn real_eq_imp_le() -> @hol_light_kernel.Thm
+
+pub fn real_eq_inv2() -> @hol_light_kernel.Thm
+
+pub fn real_eq_lcancel_imp() -> @hol_light_kernel.Thm
+
+pub fn real_eq_ldiv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_eq_mul_lcancel() -> @hol_light_kernel.Thm
+
+pub fn real_eq_mul_rcancel() -> @hol_light_kernel.Thm
+
+pub fn real_eq_neg2() -> @hol_light_kernel.Thm
+
+pub fn real_eq_rcancel_imp() -> @hol_light_kernel.Thm
+
+pub fn real_eq_rdiv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_eq_sgn_abs() -> @hol_light_kernel.Thm
+
+pub fn real_eq_square_abs() -> @hol_light_kernel.Thm
+
+pub fn real_eq_sub_ladd() -> @hol_light_kernel.Thm
+
+pub fn real_eq_sub_radd() -> @hol_light_kernel.Thm
+
+pub fn real_evenpow_abs() -> @hol_light_kernel.Thm
+
+pub fn real_inv_1() -> @hol_light_kernel.Thm
+
+pub fn real_inv_1_le() -> @hol_light_kernel.Thm
+
+pub fn real_inv_1_lt() -> @hol_light_kernel.Thm
+
+pub fn real_inv_div() -> @hol_light_kernel.Thm
+
+pub fn real_inv_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_inv_eq_1() -> @hol_light_kernel.Thm
+
+pub fn real_inv_inv() -> @hol_light_kernel.Thm
+
+pub fn real_inv_le_1() -> @hol_light_kernel.Thm
+
+pub fn real_inv_lt_1() -> @hol_light_kernel.Thm
+
+pub fn real_inv_mul() -> @hol_light_kernel.Thm
+
+pub fn real_inv_neg() -> @hol_light_kernel.Thm
+
+pub fn real_inv_pow() -> @hol_light_kernel.Thm
+
+pub fn real_inv_sgn() -> @hol_light_kernel.Thm
+
+pub fn real_le_01() -> @hol_light_kernel.Thm
+
+pub fn real_le_add2() -> @hol_light_kernel.Thm
+
+pub fn real_le_addl() -> @hol_light_kernel.Thm
+
+pub fn real_le_addr() -> @hol_light_kernel.Thm
+
+pub fn real_le_div() -> @hol_light_kernel.Thm
+
+pub fn real_le_div2_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_double() -> @hol_light_kernel.Thm
+
+pub fn real_le_imp(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn real_le_inv() -> @hol_light_kernel.Thm
+
+pub fn real_le_inv2() -> @hol_light_kernel.Thm
+
+pub fn real_le_inv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_ladd() -> @hol_light_kernel.Thm
+
+pub fn real_le_lcancel_imp() -> @hol_light_kernel.Thm
+
+pub fn real_le_ldiv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_linv() -> @hol_light_kernel.Thm
+
+pub fn real_le_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_le_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_lsqrt() -> @hol_light_kernel.Thm
+
+pub fn real_le_max() -> @hol_light_kernel.Thm
+
+pub fn real_le_min() -> @hol_light_kernel.Thm
+
+pub fn real_le_mul2() -> @hol_light_kernel.Thm
+
+pub fn real_le_mul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_negl() -> @hol_light_kernel.Thm
+
+pub fn real_le_negr() -> @hol_light_kernel.Thm
+
+pub fn real_le_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_le_pow_2() -> @hol_light_kernel.Thm
+
+pub fn real_le_radd() -> @hol_light_kernel.Thm
+
+pub fn real_le_rcancel_imp() -> @hol_light_kernel.Thm
+
+pub fn real_le_rdiv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_rinv() -> @hol_light_kernel.Thm
+
+pub fn real_le_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_le_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_le_rsqrt() -> @hol_light_kernel.Thm
+
+pub fn real_le_square_abs() -> @hol_light_kernel.Thm
+
+pub fn real_le_sub_ladd() -> @hol_light_kernel.Thm
+
+pub fn real_le_sub_radd() -> @hol_light_kernel.Thm
+
+pub fn real_let_add2() -> @hol_light_kernel.Thm
+
+pub fn real_let_antisym() -> @hol_light_kernel.Thm
+
+pub fn real_let_imp(@hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
+
+pub fn real_lneg_uniq() -> @hol_light_kernel.Thm
+
+pub fn real_lsqrt_le() -> @hol_light_kernel.Thm
+
+pub fn real_lt_01() -> @hol_light_kernel.Thm
+
+pub fn real_lt_add1() -> @hol_light_kernel.Thm
+
+pub fn real_lt_add2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_add_sub() -> @hol_light_kernel.Thm
+
+pub fn real_lt_addl() -> @hol_light_kernel.Thm
+
+pub fn real_lt_addneg() -> @hol_light_kernel.Thm
+
+pub fn real_lt_addneg2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_addr() -> @hol_light_kernel.Thm
+
+pub fn real_lt_antisym() -> @hol_light_kernel.Thm
+
+pub fn real_lt_div() -> @hol_light_kernel.Thm
+
+pub fn real_lt_div2_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_gt() -> @hol_light_kernel.Thm
+
+pub fn real_lt_imp_ne() -> @hol_light_kernel.Thm
+
+pub fn real_lt_imp_nz() -> @hol_light_kernel.Thm
+
+pub fn real_lt_inv() -> @hol_light_kernel.Thm
+
+pub fn real_lt_inv2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_inv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_ladd() -> @hol_light_kernel.Thm
+
+pub fn real_lt_ladd_imp() -> @hol_light_kernel.Thm
+
+pub fn real_lt_lcancel_imp() -> @hol_light_kernel.Thm
+
+pub fn real_lt_ldiv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_linv() -> @hol_light_kernel.Thm
+
+pub fn real_lt_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_lt_lmul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_lneg() -> @hol_light_kernel.Thm
+
+pub fn real_lt_lsqrt() -> @hol_light_kernel.Thm
+
+pub fn real_lt_max() -> @hol_light_kernel.Thm
+
+pub fn real_lt_min() -> @hol_light_kernel.Thm
+
+pub fn real_lt_mul() -> @hol_light_kernel.Thm
+
+pub fn real_lt_mul2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_mul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_neg2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_negtotal() -> @hol_light_kernel.Thm
+
+pub fn real_lt_pow2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_pow_2() -> @hol_light_kernel.Thm
+
+pub fn real_lt_radd() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rcancel_imp() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rdiv_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rinv() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rmul_eq() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rneg() -> @hol_light_kernel.Thm
+
+pub fn real_lt_rsqrt() -> @hol_light_kernel.Thm
+
+pub fn real_lt_square() -> @hol_light_kernel.Thm
+
+pub fn real_lt_square_abs() -> @hol_light_kernel.Thm
+
+pub fn real_lt_sub_ladd() -> @hol_light_kernel.Thm
+
+pub fn real_lt_sub_radd() -> @hol_light_kernel.Thm
+
+pub fn real_lt_total() -> @hol_light_kernel.Thm
+
+pub fn real_lte_add2() -> @hol_light_kernel.Thm
+
+pub fn real_max_aci() -> @hol_light_kernel.Thm
+
+pub fn real_max_assoc() -> @hol_light_kernel.Thm
+
+pub fn real_max_le() -> @hol_light_kernel.Thm
+
+pub fn real_max_lt() -> @hol_light_kernel.Thm
+
+pub fn real_max_max() -> @hol_light_kernel.Thm
+
+pub fn real_max_min() -> @hol_light_kernel.Thm
+
+pub fn real_max_sym() -> @hol_light_kernel.Thm
+
+pub fn real_min_aci() -> @hol_light_kernel.Thm
+
+pub fn real_min_assoc() -> @hol_light_kernel.Thm
+
+pub fn real_min_le() -> @hol_light_kernel.Thm
+
+pub fn real_min_lt() -> @hol_light_kernel.Thm
+
+pub fn real_min_max() -> @hol_light_kernel.Thm
+
+pub fn real_min_min() -> @hol_light_kernel.Thm
+
+pub fn real_min_sym() -> @hol_light_kernel.Thm
+
+pub fn real_mul_2() -> @hol_light_kernel.Thm
+
+pub fn real_mul_ac() -> @hol_light_kernel.Thm
+
+pub fn real_mul_linv_uniq() -> @hol_light_kernel.Thm
+
+pub fn real_mul_pos_le() -> @hol_light_kernel.Thm
+
+pub fn real_mul_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn real_mul_rinv() -> @hol_light_kernel.Thm
+
+pub fn real_mul_rinv_uniq() -> @hol_light_kernel.Thm
+
+pub fn real_neg_eq() -> @hol_light_kernel.Thm
+
+pub fn real_neg_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_neg_ge0() -> @hol_light_kernel.Thm
+
+pub fn real_neg_gt0() -> @hol_light_kernel.Thm
+
+pub fn real_neg_le0() -> @hol_light_kernel.Thm
+
+pub fn real_neg_lmul() -> @hol_light_kernel.Thm
+
+pub fn real_neg_lt0() -> @hol_light_kernel.Thm
+
+pub fn real_neg_minus1() -> @hol_light_kernel.Thm
+
+pub fn real_neg_mul2() -> @hol_light_kernel.Thm
+
+pub fn real_neg_rmul() -> @hol_light_kernel.Thm
+
+pub fn real_not_eq() -> @hol_light_kernel.Thm
+
+pub fn real_not_le() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_clauses() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_div() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_ge() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_gt() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_lt() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_max() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_min() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_mod() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_sub() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_sub_cases() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_suc() -> @hol_light_kernel.Thm
+
+pub fn real_pos_eq_square() -> @hol_light_kernel.Thm
+
+pub fn real_pow2_abs() -> @hol_light_kernel.Thm
+
+pub fn real_pow_1() -> @hol_light_kernel.Thm
+
+pub fn real_pow_1_le() -> @hol_light_kernel.Thm
+
+pub fn real_pow_1_lt() -> @hol_light_kernel.Thm
+
+pub fn real_pow_add() -> @hol_light_kernel.Thm
+
+pub fn real_pow_div() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_1() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_1_imp() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_abs() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_eq() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_odd() -> @hol_light_kernel.Thm
+
+pub fn real_pow_eq_odd_eq() -> @hol_light_kernel.Thm
+
+pub fn real_pow_inv() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lbound() -> @hol_light_kernel.Thm
+
+pub fn real_pow_le() -> @hol_light_kernel.Thm
+
+pub fn real_pow_le2() -> @hol_light_kernel.Thm
+
+pub fn real_pow_le2_odd() -> @hol_light_kernel.Thm
+
+pub fn real_pow_le2_odd_eq() -> @hol_light_kernel.Thm
+
+pub fn real_pow_le2_rev() -> @hol_light_kernel.Thm
+
+pub fn real_pow_le_1() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lt() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lt2() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lt2_odd() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lt2_odd_eq() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lt2_rev() -> @hol_light_kernel.Thm
+
+pub fn real_pow_lt_1() -> @hol_light_kernel.Thm
+
+pub fn real_pow_mono() -> @hol_light_kernel.Thm
+
+pub fn real_pow_mono_inv() -> @hol_light_kernel.Thm
+
+pub fn real_pow_mono_lt() -> @hol_light_kernel.Thm
+
+pub fn real_pow_mul() -> @hol_light_kernel.Thm
+
+pub fn real_pow_nz() -> @hol_light_kernel.Thm
+
+pub fn real_pow_one() -> @hol_light_kernel.Thm
+
+pub fn real_pow_pow() -> @hol_light_kernel.Thm
+
+pub fn real_pow_sub() -> @hol_light_kernel.Thm
+
+pub fn real_pow_zero() -> @hol_light_kernel.Thm
+
+pub fn real_rneg_uniq() -> @hol_light_kernel.Thm
+
+pub fn real_rsqrt_le() -> @hol_light_kernel.Thm
+
+pub fn real_sgn() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_0() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_abs() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_abs_alt() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_cases() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_div() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_eq() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_eq_ineq() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_ineqs() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_inv() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_mul() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_neg() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_pow() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_pow_2() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_real_sgn() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_sqrt() -> @hol_light_kernel.Thm
+
+pub fn real_sgn_v1() -> @hol_light_kernel.Thm
+
+pub fn real_sgns_eq() -> @hol_light_kernel.Thm
+
+pub fn real_sgns_eq_alt() -> @hol_light_kernel.Thm
+
+pub fn real_sos_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_sqrt_pow_2() -> @hol_light_kernel.Thm
+
+pub fn real_sub_abs() -> @hol_light_kernel.Thm
+
+pub fn real_sub_add() -> @hol_light_kernel.Thm
+
+pub fn real_sub_add2() -> @hol_light_kernel.Thm
+
+pub fn real_sub_inv() -> @hol_light_kernel.Thm
+
+pub fn real_sub_ldistrib() -> @hol_light_kernel.Thm
+
+pub fn real_sub_lneg() -> @hol_light_kernel.Thm
+
+pub fn real_sub_lzero() -> @hol_light_kernel.Thm
+
+pub fn real_sub_neg2() -> @hol_light_kernel.Thm
+
+pub fn real_sub_rdistrib() -> @hol_light_kernel.Thm
+
+pub fn real_sub_refl() -> @hol_light_kernel.Thm
+
+pub fn real_sub_rneg() -> @hol_light_kernel.Thm
+
+pub fn real_sub_rzero() -> @hol_light_kernel.Thm
+
+pub fn real_sub_sub() -> @hol_light_kernel.Thm
+
+pub fn real_sub_sub2() -> @hol_light_kernel.Thm
+
+pub fn real_sub_triangle() -> @hol_light_kernel.Thm
+
+pub fn real_wlog_le() -> @hol_light_kernel.Thm
+
+pub fn real_wlog_le_3() -> @hol_light_kernel.Thm
+
+pub fn real_wlog_lt() -> @hol_light_kernel.Thm
+
+pub fn sqrt() -> @hol_light_kernel.Thm
+
+pub fn sqrt_0() -> @hol_light_kernel.Thm
+
+pub fn sqrt_1() -> @hol_light_kernel.Thm
+
+pub fn sqrt_div() -> @hol_light_kernel.Thm
+
+pub fn sqrt_eq_0() -> @hol_light_kernel.Thm
+
+pub fn sqrt_eq_1() -> @hol_light_kernel.Thm
+
+pub fn sqrt_even_pow2() -> @hol_light_kernel.Thm
+
+pub fn sqrt_inj() -> @hol_light_kernel.Thm
+
+pub fn sqrt_inv() -> @hol_light_kernel.Thm
+
+pub fn sqrt_le_0() -> @hol_light_kernel.Thm
+
+pub fn sqrt_lt_0() -> @hol_light_kernel.Thm
+
+pub fn sqrt_mono_le() -> @hol_light_kernel.Thm
+
+pub fn sqrt_mono_le_eq() -> @hol_light_kernel.Thm
+
+pub fn sqrt_mono_lt() -> @hol_light_kernel.Thm
+
+pub fn sqrt_mono_lt_eq() -> @hol_light_kernel.Thm
+
+pub fn sqrt_mul() -> @hol_light_kernel.Thm
+
+pub fn sqrt_neg() -> @hol_light_kernel.Thm
+
+pub fn sqrt_pos_le() -> @hol_light_kernel.Thm
+
+pub fn sqrt_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn sqrt_pow2() -> @hol_light_kernel.Thm
+
+pub fn sqrt_pow_2() -> @hol_light_kernel.Thm
+
+pub fn sqrt_unique() -> @hol_light_kernel.Thm
+
+pub fn sqrt_unique_gen() -> @hol_light_kernel.Thm
+
+pub fn sqrt_works() -> @hol_light_kernel.Thm
+
+pub fn sqrt_works_gen() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

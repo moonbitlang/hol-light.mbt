@@ -1,0 +1,681 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light/iterate"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn card_eq_nsum() -> @hol_light_kernel.Thm
+
+pub fn card_eq_sum() -> @hol_light_kernel.Thm
+
+pub fn card_numseg() -> @hol_light_kernel.Thm
+
+pub fn card_numseg_1() -> @hol_light_kernel.Thm
+
+pub fn card_numseg_lemma() -> @hol_light_kernel.Thm
+
+pub fn card_unions() -> @hol_light_kernel.Thm
+
+pub fn card_unions_image() -> @hol_light_kernel.Thm
+
+pub fn cong_nsum() -> @hol_light_kernel.Thm
+
+pub fn disjoint_numseg() -> @hol_light_kernel.Thm
+
+pub fn empty_numseg() -> @hol_light_kernel.Thm
+
+pub fn expand_nsum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn expand_sum_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn finite_index_numbers() -> @hol_light_kernel.Thm
+
+pub fn finite_index_numseg() -> @hol_light_kernel.Thm
+
+pub fn finite_int_seg() -> @hol_light_kernel.Thm
+
+pub fn finite_numseg() -> @hol_light_kernel.Thm
+
+pub fn finite_subset_numseg() -> @hol_light_kernel.Thm
+
+pub fn finite_support() -> @hol_light_kernel.Thm
+
+pub fn finite_support_delta() -> @hol_light_kernel.Thm
+
+pub fn has_size_numseg() -> @hol_light_kernel.Thm
+
+pub fn has_size_numseg_1() -> @hol_light_kernel.Thm
+
+pub fn in_numseg() -> @hol_light_kernel.Thm
+
+pub fn in_numseg_0() -> @hol_light_kernel.Thm
+
+pub fn in_support() -> @hol_light_kernel.Thm
+
+pub fn inter_numseg() -> @hol_light_kernel.Thm
+
+pub fn iproduct() -> @hol_light_kernel.Thm
+
+pub fn iproduct_clauses() -> @hol_light_kernel.Thm
+
+pub fn isum() -> @hol_light_kernel.Thm
+
+pub fn isum_clauses() -> @hol_light_kernel.Thm
+
+pub fn iterate() -> @hol_light_kernel.Thm
+
+pub fn iterate_bijection() -> @hol_light_kernel.Thm
+
+pub fn iterate_cases() -> @hol_light_kernel.Thm
+
+pub fn iterate_clauses() -> @hol_light_kernel.Thm
+
+pub fn iterate_clauses_gen() -> @hol_light_kernel.Thm
+
+pub fn iterate_clauses_numseg() -> @hol_light_kernel.Thm
+
+pub fn iterate_clauses_numseg_le() -> @hol_light_kernel.Thm
+
+pub fn iterate_clauses_numseg_lt() -> @hol_light_kernel.Thm
+
+pub fn iterate_closed() -> @hol_light_kernel.Thm
+
+pub fn iterate_closed_nonempty() -> @hol_light_kernel.Thm
+
+pub fn iterate_delete() -> @hol_light_kernel.Thm
+
+pub fn iterate_delta() -> @hol_light_kernel.Thm
+
+pub fn iterate_diff() -> @hol_light_kernel.Thm
+
+pub fn iterate_diff_gen() -> @hol_light_kernel.Thm
+
+pub fn iterate_eq() -> @hol_light_kernel.Thm
+
+pub fn iterate_eq_general() -> @hol_light_kernel.Thm
+
+pub fn iterate_eq_general_inverses() -> @hol_light_kernel.Thm
+
+pub fn iterate_eq_neutral() -> @hol_light_kernel.Thm
+
+pub fn iterate_expand_cases() -> @hol_light_kernel.Thm
+
+pub fn iterate_image() -> @hol_light_kernel.Thm
+
+pub fn iterate_image_gen() -> @hol_light_kernel.Thm
+
+pub fn iterate_image_nonzero() -> @hol_light_kernel.Thm
+
+pub fn iterate_incl_excl() -> @hol_light_kernel.Thm
+
+pub fn iterate_injection() -> @hol_light_kernel.Thm
+
+pub fn iterate_iterate_product() -> @hol_light_kernel.Thm
+
+pub fn iterate_op() -> @hol_light_kernel.Thm
+
+pub fn iterate_op_gen() -> @hol_light_kernel.Thm
+
+pub fn iterate_pair() -> @hol_light_kernel.Thm
+
+pub fn iterate_reflect() -> @hol_light_kernel.Thm
+
+pub fn iterate_related() -> @hol_light_kernel.Thm
+
+pub fn iterate_related_nonempty() -> @hol_light_kernel.Thm
+
+pub fn iterate_restrict_set() -> @hol_light_kernel.Thm
+
+pub fn iterate_sing() -> @hol_light_kernel.Thm
+
+pub fn iterate_superset() -> @hol_light_kernel.Thm
+
+pub fn iterate_support() -> @hol_light_kernel.Thm
+
+pub fn iterate_swap() -> @hol_light_kernel.Thm
+
+pub fn iterate_union() -> @hol_light_kernel.Thm
+
+pub fn iterate_union_gen() -> @hol_light_kernel.Thm
+
+pub fn iterate_union_nonzero() -> @hol_light_kernel.Thm
+
+pub fn iterate_univ() -> @hol_light_kernel.Thm
+
+pub fn iterato() -> @hol_light_kernel.Thm
+
+pub fn iterato_clauses() -> @hol_light_kernel.Thm
+
+pub fn iterato_clauses_exists() -> @hol_light_kernel.Thm
+
+pub fn iterato_clauses_gen() -> @hol_light_kernel.Thm
+
+pub fn iterato_clauses_numseg_left() -> @hol_light_kernel.Thm
+
+pub fn iterato_closed() -> @hol_light_kernel.Thm
+
+pub fn iterato_eq() -> @hol_light_kernel.Thm
+
+pub fn iterato_expand_cases() -> @hol_light_kernel.Thm
+
+pub fn iterato_induct() -> @hol_light_kernel.Thm
+
+pub fn iterato_iterate() -> @hol_light_kernel.Thm
+
+pub fn iterato_support() -> @hol_light_kernel.Thm
+
+pub fn mod_nsum_mod() -> @hol_light_kernel.Thm
+
+pub fn mod_nsum_mod_numseg() -> @hol_light_kernel.Thm
+
+pub fn monoidal() -> @hol_light_kernel.Thm
+
+pub fn monoidal_ac() -> @hol_light_kernel.Thm
+
+pub fn monoidal_add() -> @hol_light_kernel.Thm
+
+pub fn monoidal_int_add() -> @hol_light_kernel.Thm
+
+pub fn monoidal_int_mul() -> @hol_light_kernel.Thm
+
+pub fn monoidal_mul() -> @hol_light_kernel.Thm
+
+pub fn monoidal_real_add() -> @hol_light_kernel.Thm
+
+pub fn monoidal_real_mul() -> @hol_light_kernel.Thm
+
+pub fn neutral() -> @hol_light_kernel.Thm
+
+pub fn neutral_add() -> @hol_light_kernel.Thm
+
+pub fn neutral_int_add() -> @hol_light_kernel.Thm
+
+pub fn neutral_int_mul() -> @hol_light_kernel.Thm
+
+pub fn neutral_mul() -> @hol_light_kernel.Thm
+
+pub fn neutral_real_add() -> @hol_light_kernel.Thm
+
+pub fn neutral_real_mul() -> @hol_light_kernel.Thm
+
+pub fn nproduct() -> @hol_light_kernel.Thm
+
+pub fn nproduct_clauses() -> @hol_light_kernel.Thm
+
+pub fn nsum() -> @hol_light_kernel.Thm
+
+pub fn nsum_0() -> @hol_light_kernel.Thm
+
+pub fn nsum_add() -> @hol_light_kernel.Thm
+
+pub fn nsum_add_gen() -> @hol_light_kernel.Thm
+
+pub fn nsum_add_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_add_split() -> @hol_light_kernel.Thm
+
+pub fn nsum_bijection() -> @hol_light_kernel.Thm
+
+pub fn nsum_bound() -> @hol_light_kernel.Thm
+
+pub fn nsum_bound_gen() -> @hol_light_kernel.Thm
+
+pub fn nsum_bound_lt() -> @hol_light_kernel.Thm
+
+pub fn nsum_bound_lt_all() -> @hol_light_kernel.Thm
+
+pub fn nsum_bound_lt_gen() -> @hol_light_kernel.Thm
+
+pub fn nsum_cases() -> @hol_light_kernel.Thm
+
+pub fn nsum_clauses() -> @hol_light_kernel.Thm
+
+pub fn nsum_clauses_left() -> @hol_light_kernel.Thm
+
+pub fn nsum_clauses_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_clauses_numseg_le() -> @hol_light_kernel.Thm
+
+pub fn nsum_clauses_numseg_lt() -> @hol_light_kernel.Thm
+
+pub fn nsum_clauses_right() -> @hol_light_kernel.Thm
+
+pub fn nsum_closed() -> @hol_light_kernel.Thm
+
+pub fn nsum_closed_nonempty() -> @hol_light_kernel.Thm
+
+pub fn nsum_const() -> @hol_light_kernel.Thm
+
+pub fn nsum_const_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_degenerate() -> @hol_light_kernel.Thm
+
+pub fn nsum_delete() -> @hol_light_kernel.Thm
+
+pub fn nsum_delta() -> @hol_light_kernel.Thm
+
+pub fn nsum_diff() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_0() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_0_iff() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_0_iff_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_0_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_general() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_general_inverses() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_eq_superset() -> @hol_light_kernel.Thm
+
+pub fn nsum_group() -> @hol_light_kernel.Thm
+
+pub fn nsum_group_relation() -> @hol_light_kernel.Thm
+
+pub fn nsum_image() -> @hol_light_kernel.Thm
+
+pub fn nsum_image_gen() -> @hol_light_kernel.Thm
+
+pub fn nsum_image_nonzero() -> @hol_light_kernel.Thm
+
+pub fn nsum_incl_excl() -> @hol_light_kernel.Thm
+
+pub fn nsum_injection() -> @hol_light_kernel.Thm
+
+pub fn nsum_le() -> @hol_light_kernel.Thm
+
+pub fn nsum_le_gen() -> @hol_light_kernel.Thm
+
+pub fn nsum_le_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_lmul() -> @hol_light_kernel.Thm
+
+pub fn nsum_lt() -> @hol_light_kernel.Thm
+
+pub fn nsum_lt_all() -> @hol_light_kernel.Thm
+
+pub fn nsum_mul_bound() -> @hol_light_kernel.Thm
+
+pub fn nsum_multicount() -> @hol_light_kernel.Thm
+
+pub fn nsum_multicount_gen() -> @hol_light_kernel.Thm
+
+pub fn nsum_nsum_product() -> @hol_light_kernel.Thm
+
+pub fn nsum_nsum_restrict() -> @hol_light_kernel.Thm
+
+pub fn nsum_offset() -> @hol_light_kernel.Thm
+
+pub fn nsum_offset_0() -> @hol_light_kernel.Thm
+
+pub fn nsum_pair() -> @hol_light_kernel.Thm
+
+pub fn nsum_pos_bound() -> @hol_light_kernel.Thm
+
+pub fn nsum_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn nsum_pos_lt_all() -> @hol_light_kernel.Thm
+
+pub fn nsum_reflect() -> @hol_light_kernel.Thm
+
+pub fn nsum_related() -> @hol_light_kernel.Thm
+
+pub fn nsum_related_nonempty() -> @hol_light_kernel.Thm
+
+pub fn nsum_restrict() -> @hol_light_kernel.Thm
+
+pub fn nsum_restrict_set() -> @hol_light_kernel.Thm
+
+pub fn nsum_rmul() -> @hol_light_kernel.Thm
+
+pub fn nsum_sing() -> @hol_light_kernel.Thm
+
+pub fn nsum_sing_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_subset() -> @hol_light_kernel.Thm
+
+pub fn nsum_subset_simple() -> @hol_light_kernel.Thm
+
+pub fn nsum_superset() -> @hol_light_kernel.Thm
+
+pub fn nsum_support() -> @hol_light_kernel.Thm
+
+pub fn nsum_swap() -> @hol_light_kernel.Thm
+
+pub fn nsum_swap_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_triv_numseg() -> @hol_light_kernel.Thm
+
+pub fn nsum_union() -> @hol_light_kernel.Thm
+
+pub fn nsum_union_eq() -> @hol_light_kernel.Thm
+
+pub fn nsum_union_lzero() -> @hol_light_kernel.Thm
+
+pub fn nsum_union_nonzero() -> @hol_light_kernel.Thm
+
+pub fn nsum_union_rzero() -> @hol_light_kernel.Thm
+
+pub fn nsum_unions_nonzero() -> @hol_light_kernel.Thm
+
+pub fn nsum_univ() -> @hol_light_kernel.Thm
+
+pub fn numseg() -> @hol_light_kernel.Thm
+
+pub fn numseg_add_split() -> @hol_light_kernel.Thm
+
+pub fn numseg_clauses() -> @hol_light_kernel.Thm
+
+pub fn numseg_combine_l() -> @hol_light_kernel.Thm
+
+pub fn numseg_combine_r() -> @hol_light_kernel.Thm
+
+pub fn numseg_conv(@hol_light_kernel.Term) -> @hol_light_kernel.Thm raise
+
+pub fn numseg_empty() -> @hol_light_kernel.Thm
+
+pub fn numseg_le() -> @hol_light_kernel.Thm
+
+pub fn numseg_lrec() -> @hol_light_kernel.Thm
+
+pub fn numseg_lt() -> @hol_light_kernel.Thm
+
+pub fn numseg_offset_image() -> @hol_light_kernel.Thm
+
+pub fn numseg_rec() -> @hol_light_kernel.Thm
+
+pub fn numseg_rrec() -> @hol_light_kernel.Thm
+
+pub fn numseg_sing() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_add() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_const() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_finite_roots() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_i() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_id() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_induct() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_lmul() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_mul() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_neg() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_o() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_pow() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_rmul() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_sub() -> @hol_light_kernel.Thm
+
+pub fn polynomial_function_sum() -> @hol_light_kernel.Thm
+
+pub fn product() -> @hol_light_kernel.Thm
+
+pub fn product_clauses() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_sum() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_sum_gen() -> @hol_light_kernel.Thm
+
+pub fn real_of_num_sum_numseg() -> @hol_light_kernel.Thm
+
+pub fn real_polyfun_eq_0() -> @hol_light_kernel.Thm
+
+pub fn real_polyfun_eq_const() -> @hol_light_kernel.Thm
+
+pub fn real_polyfun_finite_roots() -> @hol_light_kernel.Thm
+
+pub fn real_polyfun_rootbound() -> @hol_light_kernel.Thm
+
+pub fn real_sub_polyfun() -> @hol_light_kernel.Thm
+
+pub fn real_sub_polyfun_alt() -> @hol_light_kernel.Thm
+
+pub fn real_sub_pow() -> @hol_light_kernel.Thm
+
+pub fn real_sub_pow_l1() -> @hol_light_kernel.Thm
+
+pub fn real_sub_pow_r1() -> @hol_light_kernel.Thm
+
+pub fn subset_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum() -> @hol_light_kernel.Thm
+
+pub fn sum_0() -> @hol_light_kernel.Thm
+
+pub fn sum_abs() -> @hol_light_kernel.Thm
+
+pub fn sum_abs_bound() -> @hol_light_kernel.Thm
+
+pub fn sum_abs_le() -> @hol_light_kernel.Thm
+
+pub fn sum_abs_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_add() -> @hol_light_kernel.Thm
+
+pub fn sum_add_gen() -> @hol_light_kernel.Thm
+
+pub fn sum_add_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_add_split() -> @hol_light_kernel.Thm
+
+pub fn sum_bijection() -> @hol_light_kernel.Thm
+
+pub fn sum_bound() -> @hol_light_kernel.Thm
+
+pub fn sum_bound_gen() -> @hol_light_kernel.Thm
+
+pub fn sum_bound_lt() -> @hol_light_kernel.Thm
+
+pub fn sum_bound_lt_all() -> @hol_light_kernel.Thm
+
+pub fn sum_bound_lt_gen() -> @hol_light_kernel.Thm
+
+pub fn sum_cases() -> @hol_light_kernel.Thm
+
+pub fn sum_cases_1() -> @hol_light_kernel.Thm
+
+pub fn sum_clauses() -> @hol_light_kernel.Thm
+
+pub fn sum_clauses_left() -> @hol_light_kernel.Thm
+
+pub fn sum_clauses_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_clauses_numseg_le() -> @hol_light_kernel.Thm
+
+pub fn sum_clauses_numseg_lt() -> @hol_light_kernel.Thm
+
+pub fn sum_clauses_right() -> @hol_light_kernel.Thm
+
+pub fn sum_closed() -> @hol_light_kernel.Thm
+
+pub fn sum_closed_nonempty() -> @hol_light_kernel.Thm
+
+pub fn sum_combine_l() -> @hol_light_kernel.Thm
+
+pub fn sum_combine_r() -> @hol_light_kernel.Thm
+
+pub fn sum_const() -> @hol_light_kernel.Thm
+
+pub fn sum_const_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_degenerate() -> @hol_light_kernel.Thm
+
+pub fn sum_delete() -> @hol_light_kernel.Thm
+
+pub fn sum_delete_cases() -> @hol_light_kernel.Thm
+
+pub fn sum_delta() -> @hol_light_kernel.Thm
+
+pub fn sum_diff() -> @hol_light_kernel.Thm
+
+pub fn sum_diffs() -> @hol_light_kernel.Thm
+
+pub fn sum_diffs_alt() -> @hol_light_kernel.Thm
+
+pub fn sum_eq() -> @hol_light_kernel.Thm
+
+pub fn sum_eq_0() -> @hol_light_kernel.Thm
+
+pub fn sum_eq_0_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_eq_general() -> @hol_light_kernel.Thm
+
+pub fn sum_eq_general_inverses() -> @hol_light_kernel.Thm
+
+pub fn sum_eq_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_eq_superset() -> @hol_light_kernel.Thm
+
+pub fn sum_group() -> @hol_light_kernel.Thm
+
+pub fn sum_group_relation() -> @hol_light_kernel.Thm
+
+pub fn sum_image() -> @hol_light_kernel.Thm
+
+pub fn sum_image_gen() -> @hol_light_kernel.Thm
+
+pub fn sum_image_le() -> @hol_light_kernel.Thm
+
+pub fn sum_image_nonzero() -> @hol_light_kernel.Thm
+
+pub fn sum_incl_excl() -> @hol_light_kernel.Thm
+
+pub fn sum_injection() -> @hol_light_kernel.Thm
+
+pub fn sum_le() -> @hol_light_kernel.Thm
+
+pub fn sum_le_included() -> @hol_light_kernel.Thm
+
+pub fn sum_le_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_lmul() -> @hol_light_kernel.Thm
+
+pub fn sum_lt() -> @hol_light_kernel.Thm
+
+pub fn sum_lt_all() -> @hol_light_kernel.Thm
+
+pub fn sum_mul_bound() -> @hol_light_kernel.Thm
+
+pub fn sum_multicount() -> @hol_light_kernel.Thm
+
+pub fn sum_multicount_gen() -> @hol_light_kernel.Thm
+
+pub fn sum_neg() -> @hol_light_kernel.Thm
+
+pub fn sum_offset() -> @hol_light_kernel.Thm
+
+pub fn sum_offset_0() -> @hol_light_kernel.Thm
+
+pub fn sum_pair() -> @hol_light_kernel.Thm
+
+pub fn sum_partial_pre() -> @hol_light_kernel.Thm
+
+pub fn sum_partial_suc() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_bound() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_eq_0() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_eq_0_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_le() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_le_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_lt() -> @hol_light_kernel.Thm
+
+pub fn sum_pos_lt_all() -> @hol_light_kernel.Thm
+
+pub fn sum_reflect() -> @hol_light_kernel.Thm
+
+pub fn sum_related() -> @hol_light_kernel.Thm
+
+pub fn sum_related_nonempty() -> @hol_light_kernel.Thm
+
+pub fn sum_restrict() -> @hol_light_kernel.Thm
+
+pub fn sum_restrict_set() -> @hol_light_kernel.Thm
+
+pub fn sum_rmul() -> @hol_light_kernel.Thm
+
+pub fn sum_sing() -> @hol_light_kernel.Thm
+
+pub fn sum_sing_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_sub() -> @hol_light_kernel.Thm
+
+pub fn sum_sub_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_subset() -> @hol_light_kernel.Thm
+
+pub fn sum_subset_simple() -> @hol_light_kernel.Thm
+
+pub fn sum_sum_product() -> @hol_light_kernel.Thm
+
+pub fn sum_sum_restrict() -> @hol_light_kernel.Thm
+
+pub fn sum_superset() -> @hol_light_kernel.Thm
+
+pub fn sum_support() -> @hol_light_kernel.Thm
+
+pub fn sum_swap() -> @hol_light_kernel.Thm
+
+pub fn sum_swap_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_triv_numseg() -> @hol_light_kernel.Thm
+
+pub fn sum_union() -> @hol_light_kernel.Thm
+
+pub fn sum_union_eq() -> @hol_light_kernel.Thm
+
+pub fn sum_union_lzero() -> @hol_light_kernel.Thm
+
+pub fn sum_union_nonzero() -> @hol_light_kernel.Thm
+
+pub fn sum_union_rzero() -> @hol_light_kernel.Thm
+
+pub fn sum_unions_nonzero() -> @hol_light_kernel.Thm
+
+pub fn sum_univ() -> @hol_light_kernel.Thm
+
+pub fn sum_zero_exists() -> @hol_light_kernel.Thm
+
+pub fn support() -> @hol_light_kernel.Thm
+
+pub fn support_clauses() -> @hol_light_kernel.Thm
+
+pub fn support_delta() -> @hol_light_kernel.Thm
+
+pub fn support_empty() -> @hol_light_kernel.Thm
+
+pub fn support_subset() -> @hol_light_kernel.Thm
+
+pub fn support_support() -> @hol_light_kernel.Thm
+
+pub fn topological_sort() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

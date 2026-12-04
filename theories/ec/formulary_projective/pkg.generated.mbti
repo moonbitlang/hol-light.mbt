@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/ec/formulary_projective"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn load() -> Unit
+
+pub fn p0_dbl_2007_bl() -> @hol_light_kernel.Thm
+
+pub fn p0_dbl_2007_bl_v1() -> @hol_light_kernel.Thm
+
+pub fn p3_dbl_2007_bl_2() -> @hol_light_kernel.Thm
+
+pub fn p3_dbl_2007_bl_2_v1() -> @hol_light_kernel.Thm
+
+pub fn pr_add_1998_cmo_2() -> @hol_light_kernel.Thm
+
+pub fn pr_add_1998_cmo_2_v1() -> @hol_light_kernel.Thm
+
+pub fn pr_dbl_2007_bl() -> @hol_light_kernel.Thm
+
+pub fn pr_dbl_2007_bl_v1() -> @hol_light_kernel.Thm
+
+pub fn pr_madd_1998_cmo() -> @hol_light_kernel.Thm
+
+pub fn pr_madd_1998_cmo_v1() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitlang/hol_light_theories/richterhilbertaxiomgeometry/UniversalPropCartProd"
+
+import {
+  "moonbitlang/hol_light_kernel",
+}
+
+// Values
+pub fn cartesianfstsnd() -> @hol_light_kernel.Thm
+
+pub fn cartesianproduct() -> @hol_light_kernel.Thm
+
+pub fn fun() -> @hol_light_kernel.Thm
+
+pub fn function() -> @hol_light_kernel.Thm
+
+pub fn function_eq() -> @hol_light_kernel.Thm
+
+pub fn functioncomposition() -> @hol_light_kernel.Thm
+
+pub fn functionspace() -> @hol_light_kernel.Thm
+
+pub fn functionspaceonoffsource() -> @hol_light_kernel.Thm
+
+pub fn functionspaceonsource() -> @hol_light_kernel.Thm
+
+pub fn funfunctionspaceimplyfunction() -> @hol_light_kernel.Thm
+
+pub fn impliestruncatedfunctionspace() -> @hol_light_kernel.Thm
+
+pub fn in_cartesianproduct() -> @hol_light_kernel.Thm
+
+pub fn in_cartesianproduct_v1() -> @hol_light_kernel.Thm
+
+pub fn in_functionspace() -> @hol_light_kernel.Thm
+
+pub fn load() -> Unit
+
+pub fn makefunction() -> @hol_light_kernel.Thm
+
+pub fn makefunction_eq() -> @hol_light_kernel.Thm
+
+pub fn makefunctioneq() -> @hol_light_kernel.Thm
+
+pub fn makefunctionyieldsfun() -> @hol_light_kernel.Thm
+
+pub fn notin() -> @hol_light_kernel.Thm
+
+pub fn pairprojectionfunctions() -> @hol_light_kernel.Thm
+
+pub fn projection1function() -> @hol_light_kernel.Thm
+
+pub fn projection2function() -> @hol_light_kernel.Thm
+
+pub fn source() -> @hol_light_kernel.Thm
+
+pub fn target() -> @hol_light_kernel.Thm
+
+pub fn universalpropertyproduct() -> @hol_light_kernel.Thm
+
+pub fn usefunctioncomposition() -> @hol_light_kernel.Thm
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
