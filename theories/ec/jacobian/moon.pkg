@@ -16,12 +16,6 @@ import {
   "moonbitlang/hol_light_theories/ec/weierstrass",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-  "moonbitlang/hol_light/basics",
-} for "test"
-
 warnings = "-text_segment_excceed"
 
 formatter(ignore: [ "jacobian.mbt" ])

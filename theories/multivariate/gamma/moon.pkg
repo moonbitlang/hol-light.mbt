@@ -47,11 +47,6 @@ import {
   "moonbitlang/hol_light_theories/multivariate/cauchy",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 warnings = "-text_segment_excceed"
 
 formatter(ignore: [ "gamma.mbt" ])

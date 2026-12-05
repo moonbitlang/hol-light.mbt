@@ -22,10 +22,4 @@ import {
   "moonbitlang/hol_light_library/transc",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-  "moonbitlang/hol_light/basics",
-} for "test"
-
 formatter(ignore: [ "polylog.mbt" ])

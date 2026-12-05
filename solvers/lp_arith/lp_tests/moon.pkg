@@ -8,7 +8,6 @@ import {
 
 import {
   "moonbitlang/hol_light/testkit",
-  "moonbitlang/hol_light/basics",
 } for "test"
 
 warnings = "-text_segment_excceed"
