@@ -1,0 +1,17 @@
+///|
+test "Library/grouptheory fast_load restores theorems, lists, and tactics" {
+  @theory.fast_load.val = true
+  load()
+  let trusted = @kernel.trusted_theories()
+  assert_true(trusted.any(n => n == "Library/grouptheory"))
+  assert_true(trusted.any(n => n == "Library/prime"))
+  assert_eq(group_properties().length(), 8)
+  assert_true(@kernel.hyp(group_mul_assoc()).is_empty())
+  // Prove a fresh theorem using group_tac on top of fast-loaded grouptheory.
+  let goal = @term_syntax.parse_term(
+    "∀ G : Group[A], ∀ x : A, IN(x, group_carrier(G)) → group_mul(G, x, group_id(G)) == x",
+  )
+  let th = @tactics.prove(goal, group_tac)
+  assert_true(@kernel.hyp(th).is_empty())
+  assert_eq(@kernel.concl(th), goal)
+}

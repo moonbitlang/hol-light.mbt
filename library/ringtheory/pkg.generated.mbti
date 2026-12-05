@@ -257,6 +257,8 @@ pub fn euclidean_ring_v1() -> @hol_light_kernel.Thm
 
 pub fn exists_fun_from_1() -> @hol_light_kernel.Thm
 
+pub fn export_artifact() -> Bytes
+
 pub fn field() -> @hol_light_kernel.Thm
 
 pub fn field_10() -> @hol_light_kernel.Thm
