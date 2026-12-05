@@ -1,9 +1,13 @@
 ///|
 test "Library/ringtheory fast_load restores theorems and ring_rule" {
+  let has_rt = (@theory.lookup_artifact("Library/ringtheory") catch {
+      _ => None
+    })
+    is Some(_)
   @theory.fast_load.val = true
   load()
   let trusted = @kernel.trusted_theories()
-  assert_true(trusted.any(n => n == "Library/ringtheory"))
+  assert_eq(trusted.any(n => n == "Library/ringtheory"), has_rt)
   assert_true(@kernel.hyp(ring_add_assoc()).is_empty())
   // Prove a fresh ring identity using ring_rule on top of fast-loaded ringtheory.
   let goal = @term_syntax.parse_term(

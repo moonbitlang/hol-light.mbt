@@ -1308,8 +1308,11 @@ pub fn export_artifact() -> Bytes {
 }
 
 ///|
-fn load_artifact() -> Unit raise {
-  let bytes = @theory.decode_base64(artifact_b64)
+fn load_artifact() -> Bool raise {
+  let bytes = match @theory.lookup_artifact("Library/grouptheory") {
+    Some(b) => b
+    None => return false
+  }
   let thms = @kernel.import_theory(bytes)
   fn req(name : String) -> @kernel.Thm raise {
     match thms.get(name) {
@@ -2598,4 +2601,5 @@ fn load_artifact() -> Unit raise {
   step_121()
   step_122()
   step_127()
+  true
 }

@@ -14,13 +14,15 @@ pub fn load() -> Unit {
   @pocklington.load()
   @card.load()
   if @theory.fast_load.val {
-    load_artifact() catch {
+    let hit = load_artifact() catch {
       e =>
         abort(
           "HOL Light: fast-loading Library/ringtheory failed: " + e.to_string(),
         )
     }
-    return
+    if hit {
+      return
+    }
   }
   artifact_mark.val = Some(@kernel.mark_theory())
   artifact_pair_defs_len.val = @pair.the_definitions().val.length()
