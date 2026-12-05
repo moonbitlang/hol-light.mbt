@@ -49,6 +49,8 @@ pub fn dest_vartype(@hol_light_kernel.HolType) -> String raise
 
 pub fn eq_mp(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub fn export_theory(String, @hol_light_kernel.TheoryMark, ArrayView[(String, @hol_light_kernel.Thm)]) -> Bytes
+
 pub fn frees(@hol_light_kernel.Term) -> @list.List[@hol_light_kernel.Term]
 
 pub fn freesin(@list.List[@hol_light_kernel.Term], @hol_light_kernel.Term) -> Bool
@@ -60,6 +62,8 @@ pub fn get_const_type(String) -> @hol_light_kernel.HolType raise
 pub fn get_type_arity(String) -> Int64 raise
 
 pub fn hyp(@hol_light_kernel.Thm) -> @list.List[@hol_light_kernel.Term]
+
+pub fn import_theory(Bytes) -> Map[String, @hol_light_kernel.Thm] raise
 
 pub fn inst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @hol_light_kernel.Term) -> @hol_light_kernel.Term
 
@@ -78,6 +82,8 @@ pub fn is_type(@hol_light_kernel.HolType) -> Bool
 pub fn is_var(@hol_light_kernel.Term) -> Bool
 
 pub fn is_vartype(@hol_light_kernel.HolType) -> Bool
+
+pub fn mark_theory() -> @hol_light_kernel.TheoryMark
 
 pub fn mk_abs(@hol_light_kernel.Term, @hol_light_kernel.Term) -> @hol_light_kernel.Term raise
 
@@ -111,6 +117,8 @@ pub fn refl(@hol_light_kernel.Term) -> @hol_light_kernel.Thm
 
 pub fn trans(@hol_light_kernel.Thm, @hol_light_kernel.Thm) -> @hol_light_kernel.Thm raise
 
+pub fn trusted_theories() -> @list.List[String]
+
 pub fn type_of(@hol_light_kernel.Term) -> @hol_light_kernel.HolType
 
 pub fn type_subst(@list.List[(@hol_light_kernel.HolType, @hol_light_kernel.HolType)], @hol_light_kernel.HolType) -> @hol_light_kernel.HolType
@@ -135,6 +143,8 @@ pub fn vsubst(@list.List[(@hol_light_kernel.Term, @hol_light_kernel.Term)], @hol
 pub using @hol_light_kernel {type HolType}
 
 pub using @hol_light_kernel {type Term}
+
+pub using @hol_light_kernel {type TheoryMark}
 
 pub using @hol_light_kernel {type Thm}
 

@@ -279,6 +279,8 @@ pub fn exact_sequence_sum_lemma() -> @hol_light_kernel.Thm
 
 pub fn exists_in_group_carrier_inv() -> @hol_light_kernel.Thm
 
+pub fn export_artifact() -> Bytes
+
 pub fn extremely_short_exact_sequence() -> @hol_light_kernel.Thm
 
 pub fn finite_abelian_group_structure() -> @hol_light_kernel.Thm

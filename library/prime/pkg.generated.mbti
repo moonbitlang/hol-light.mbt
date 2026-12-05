@@ -238,6 +238,8 @@ pub fn exp_index_divides() -> @hol_light_kernel.Thm
 
 pub fn exp_mult_exists() -> @hol_light_kernel.Thm
 
+pub fn export_artifact() -> Bytes
+
 pub fn factorization_index() -> @hol_light_kernel.Thm
 
 pub fn finite_divisors() -> @hol_light_kernel.Thm

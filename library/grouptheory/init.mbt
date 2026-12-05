@@ -16,6 +16,19 @@ pub fn load() -> Unit {
   if skipped.val {
     return
   }
+  if @theory.fast_load.val {
+    let hit = load_artifact() catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Library/grouptheory failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  artifact_mark.val = Some(@kernel.mark_theory())
+  artifact_pair_defs_len.val = @pair.the_definitions().val.length()
   @theory.begin_theory("Library/grouptheory")
   load_steps() catch {
     e =>

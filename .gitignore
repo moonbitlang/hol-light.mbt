@@ -7,3 +7,4 @@ target/
 .port/
 
 __pycache__/
+core/theory/cache_embed.generated.mbt

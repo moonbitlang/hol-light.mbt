@@ -17,6 +17,19 @@ pub fn load() -> Unit {
   if skipped.val {
     return
   }
+  if @theory.fast_load.val {
+    let hit = load_artifact() catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Library/prime failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  artifact_mark.val = Some(@kernel.mark_theory())
+  artifact_pair_defs_len.val = @pair.the_definitions().val.length()
   @theory.begin_theory("Library/prime")
   load_steps() catch {
     e => abort("HOL Light: loading Library/prime.ml failed: " + e.to_string())
