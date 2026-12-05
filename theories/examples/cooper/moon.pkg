@@ -28,9 +28,4 @@ import {
   "moonbitlang/hol_light/define",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 formatter(ignore: [ "cooper.mbt" ])

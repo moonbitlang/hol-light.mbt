@@ -27,10 +27,4 @@ import {
   "moonbitlang/hol_light/define",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-  "moonbitlang/hol_light/basics",
-} for "test"
-
 formatter(ignore: [ "products.mbt" ])

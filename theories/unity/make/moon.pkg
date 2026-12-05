@@ -13,4 +13,5 @@ import {
   "moonbitlang/hol_light_theories/unity/mk_leadsto",
   "moonbitlang/hol_light_theories/unity/mk_comp_unity",
   "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light_theories/examples/hol88",
 } for "test"

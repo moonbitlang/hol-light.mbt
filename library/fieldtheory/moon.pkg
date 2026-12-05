@@ -31,11 +31,6 @@ import {
   "moonbitlang/hol_light_library/ringtheory",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 warnings = "-text_segment_excceed"
 
 formatter(ignore: [ "fieldtheory.mbt" ])

@@ -22,9 +22,4 @@ import {
   "moonbitlang/hol_light_library/card",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 formatter(ignore: [ "matroids.mbt" ])

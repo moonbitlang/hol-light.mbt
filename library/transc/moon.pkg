@@ -28,9 +28,4 @@ import {
   "moonbitlang/hol_light_library/analysis",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 formatter(ignore: [ "transc.mbt" ])

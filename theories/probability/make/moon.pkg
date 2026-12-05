@@ -17,4 +17,5 @@ import {
   "moonbitlang/hol_light_theories/probability/clt",
   "moonbitlang/hol_light_theories/probability/ergodic",
   "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light_theories/100/inclusion_exclusion",
 } for "test"

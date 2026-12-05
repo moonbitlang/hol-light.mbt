@@ -44,11 +44,6 @@ import {
   "moonbitlang/hol_light_theories/100/fourier",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 warnings = "-text_segment_excceed"
 
 formatter(ignore: [ "fourier_transform.mbt" ])

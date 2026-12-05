@@ -35,9 +35,4 @@ import {
   "moonbitlang/hol_light_library/wo",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-} for "test"
-
 formatter(ignore: [ "card.mbt" ])

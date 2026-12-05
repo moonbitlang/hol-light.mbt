@@ -21,4 +21,5 @@ import {
   "moonbitlang/hol_light_theories/jordan/misc_defs_and_lemmas",
   "moonbitlang/hol_light_theories/jordan/metric_spaces",
   "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light_theories/examples/polylog",
 } for "test"

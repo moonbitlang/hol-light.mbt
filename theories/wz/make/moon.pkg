@@ -10,4 +10,5 @@ import {
   "moonbitlang/hol_light_theories/wz/wz",
   "moonbitlang/hol_light_theories/wz/maxima",
   "moonbitlang/hol_light/testkit",
+  "moonbitlang/hol_light_theories/multivariate/gamma",
 } for "test"

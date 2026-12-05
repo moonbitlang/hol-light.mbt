@@ -28,10 +28,4 @@ import {
   "moonbitlang/hol_light_theories/multivariate/homology",
   "moonbitlang/core/list",
 }
-
-import {
-  "moonbitlang/hol_light/testkit",
-  "moonbitlang/hol_light/basics",
-} for "test"
-
 formatter(ignore: [ "Vectors.mbt" ])
