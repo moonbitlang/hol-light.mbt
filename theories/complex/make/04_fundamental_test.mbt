@@ -5,6 +5,7 @@
 ///|
 test "Complex/fundamental matches Complex/fundamental.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Complex/fundamental")
   @fundamental.load()
   let log = @testkit.Log::new()
   log.capture_reports()

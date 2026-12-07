@@ -5,6 +5,7 @@
 ///|
 test "Probability/distributions matches Probability/distributions.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/distributions")
   @distributions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

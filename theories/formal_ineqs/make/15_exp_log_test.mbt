@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/trig/exp_log matches Formal_ineqs/trig/exp_log.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/trig/exp_log")
   @exp_log.load()
   let log = @testkit.Log::new()
   log.capture_reports()

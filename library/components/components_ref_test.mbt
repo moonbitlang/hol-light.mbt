@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/components matches Library/components.ml" {
+  @testkit.force_prove("Library/components")
   @components.load()
   let log = @testkit.Log::new()
   log.capture_reports()

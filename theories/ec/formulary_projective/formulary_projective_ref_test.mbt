@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/formulary_projective matches EC/formulary_projective.ml" {
+  @testkit.force_prove("EC/formulary_projective")
   @formulary_projective.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/counterexample matches Boyer_Moore/counterexample.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/counterexample")
   @counterexample.load()
   let log = @testkit.Log::new()
   log.capture_reports()

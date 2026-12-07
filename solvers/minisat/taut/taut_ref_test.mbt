@@ -3,6 +3,7 @@
 
 ///|
 test "Minisat/taut matches Minisat/taut.ml" {
+  @testkit.force_prove("Minisat/taut")
   @taut.load()
   let log = @testkit.Log::new()
   log.capture_reports()

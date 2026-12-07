@@ -5,6 +5,7 @@
 ///|
 test "Logic/prenex matches Logic/prenex.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/prenex")
   @prenex.load()
   let log = @testkit.Log::new()
   log.capture_reports()

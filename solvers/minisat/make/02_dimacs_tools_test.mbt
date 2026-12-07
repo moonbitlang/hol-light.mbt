@@ -5,6 +5,7 @@
 ///|
 test "Minisat/dimacs_tools matches Minisat/dimacs_tools.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Minisat/dimacs_tools")
   @dimacs_tools.load()
   let log = @testkit.Log::new()
   log.capture_reports()

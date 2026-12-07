@@ -5,6 +5,7 @@
 ///|
 test "Jordan/tactics_ext2 matches Jordan/tactics_ext2.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/tactics_ext2")
   @tactics_ext2.load()
   let log = @testkit.Log::new()
   log.capture_reports()

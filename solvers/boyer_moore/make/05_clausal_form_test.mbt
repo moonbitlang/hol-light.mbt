@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/clausal_form matches Boyer_Moore/clausal_form.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/clausal_form")
   @clausal_form.load()
   let log = @testkit.Log::new()
   log.capture_reports()

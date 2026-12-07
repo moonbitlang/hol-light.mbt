@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/bitmatch matches Library/bitmatch.ml" {
+  @testkit.force_prove("Library/bitmatch")
   @bitmatch.load()
   let log = @testkit.Log::new()
   log.capture_reports()

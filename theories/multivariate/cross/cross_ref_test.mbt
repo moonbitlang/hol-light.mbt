@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/cross matches Multivariate/cross.ml" {
+  @testkit.force_prove("Multivariate/cross")
   @cross.load()
   let log = @testkit.Log::new()
   log.capture_reports()

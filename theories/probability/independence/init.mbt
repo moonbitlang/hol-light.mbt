@@ -12,6 +12,18 @@ pub fn load() -> Unit {
   loaded.val = true
   @random_variables.load()
   @random_variables.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Probability/independence failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Probability/independence")
   load_steps() catch {
     e =>
@@ -21,6 +33,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -32,6 +45,18 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @random_variables.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Probability/independence failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Probability/independence")
   load_steps() catch {
     e =>
@@ -41,4 +66,5 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

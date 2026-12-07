@@ -5,6 +5,7 @@
 ///|
 test "Logic/skolem matches Logic/skolem.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/skolem")
   @skolem.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/harmonicsum matches Examples/harmonicsum.ml" {
+  @testkit.force_prove("Examples/harmonicsum")
   @harmonicsum.load()
   let log = @testkit.Log::new()
   log.capture_reports()

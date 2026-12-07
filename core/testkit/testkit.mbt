@@ -351,6 +351,13 @@ let approved_axioms : Array[String] = [
 ]
 
 ///|
+/// Force `theory` to prove from scratch even when `@theory.fast_load` is on,
+/// while allowing all of its cached dependencies to fast-load.
+pub fn force_prove(theory : String) -> Unit {
+  @theory.force_prove(theory)
+}
+
+///|
 /// Check whether `s` at `[pos, end)` is a 5+ digit decimal number.
 fn is_genvar_digits(cs : Array[Char], pos : Int, end : Int) -> Bool {
   if end - pos < 5 {

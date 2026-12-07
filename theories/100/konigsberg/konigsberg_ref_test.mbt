@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/konigsberg matches 100/konigsberg.ml" {
+  @testkit.force_prove("100/konigsberg")
   @konigsberg.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/multiwf matches Examples/multiwf.ml" {
+  @testkit.force_prove("Examples/multiwf")
   @multiwf.load()
   let log = @testkit.Log::new()
   log.capture_reports()

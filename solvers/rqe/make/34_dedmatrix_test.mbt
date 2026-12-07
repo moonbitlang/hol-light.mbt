@@ -5,6 +5,7 @@
 ///|
 test "Rqe/dedmatrix matches Rqe/dedmatrix.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/dedmatrix")
   @dedmatrix.load()
   let log = @testkit.Log::new()
   log.capture_reports()

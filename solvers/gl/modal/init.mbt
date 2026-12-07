@@ -11,11 +11,24 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @misc.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading GL/modal failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("GL/modal")
   load_steps() catch {
     e => abort("HOL Light: loading GL/modal.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -26,9 +39,39 @@ pub fn load_alone() -> Unit {
     return
   }
   loaded.val = true
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading GL/modal failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("GL/modal")
   load_steps() catch {
     e => abort("HOL Light: loading GL/modal.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
+  step_2()
+  step_3()
+  step_4()
+  step_5()
+  step_6()
+  step_13()
+  step_15()
+  step_17()
+  step_22()
+  step_31()
+  step_40()
+  step_41()
 }

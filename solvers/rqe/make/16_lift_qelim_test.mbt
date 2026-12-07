@@ -5,6 +5,7 @@
 ///|
 test "Rqe/lift_qelim matches Rqe/lift_qelim.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/lift_qelim")
   @lift_qelim.load()
   let log = @testkit.Log::new()
   log.capture_reports()

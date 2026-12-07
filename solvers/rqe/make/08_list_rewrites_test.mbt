@@ -5,6 +5,7 @@
 ///|
 test "Rqe/list_rewrites matches Rqe/list_rewrites.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/list_rewrites")
   @list_rewrites.load()
   let log = @testkit.Log::new()
   log.capture_reports()

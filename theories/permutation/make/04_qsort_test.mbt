@@ -5,6 +5,7 @@
 ///|
 test "Permutation/qsort matches Permutation/qsort.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Permutation/qsort")
   @qsort.load()
   let log = @testkit.Log::new()
   log.capture_reports()

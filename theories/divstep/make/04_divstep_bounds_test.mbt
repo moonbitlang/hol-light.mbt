@@ -5,6 +5,7 @@
 ///|
 test "Divstep/divstep_bounds matches Divstep/divstep_bounds.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Divstep/divstep_bounds")
   @divstep_bounds.load()
   let log = @testkit.Log::new()
   log.capture_reports()

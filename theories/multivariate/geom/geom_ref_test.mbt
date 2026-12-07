@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/geom matches Multivariate/geom.ml" {
+  @testkit.force_prove("Multivariate/geom")
   @geom.load()
   let log = @testkit.Log::new()
   log.capture_reports()

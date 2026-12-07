@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/perfect matches 100/perfect.ml" {
+  @testkit.force_prove("100/perfect")
   @perfect.load()
   let log = @testkit.Log::new()
   log.capture_reports()

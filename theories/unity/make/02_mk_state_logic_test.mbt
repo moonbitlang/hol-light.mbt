@@ -5,6 +5,7 @@
 ///|
 test "Unity/mk_state_logic matches Unity/mk_state_logic.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/mk_state_logic")
   @mk_state_logic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Rqe/pdivides_thms matches Rqe/pdivides_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/pdivides_thms")
   @pdivides_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

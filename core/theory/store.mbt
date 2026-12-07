@@ -12,7 +12,7 @@ pub struct Store {
   priv thms : Map[String, @kernel.Thm]
   priv thm_lists : Map[String, @list.List[@kernel.Thm]]
   priv mut proof_mark : @kernel.TheoryMark?
-  priv mut pair_defs_len : Int32
+  priv mut state_mark : StateMark?
 }
 
 ///|
@@ -29,7 +29,7 @@ pub fn store(theory : String) -> Store {
         thms: Map([]),
         thm_lists: Map([]),
         proof_mark: None,
-        pair_defs_len: 0,
+        state_mark: None,
       }
       stores_registry[theory] = s
       s

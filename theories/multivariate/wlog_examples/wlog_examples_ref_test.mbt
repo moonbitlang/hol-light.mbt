@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/wlog_examples matches Multivariate/wlog_examples.ml" {
+  @testkit.force_prove("Multivariate/wlog_examples")
   @wlog_examples.load()
   let log = @testkit.Log::new()
   log.capture_reports()

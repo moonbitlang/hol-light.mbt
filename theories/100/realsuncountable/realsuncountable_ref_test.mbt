@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/realsuncountable matches 100/realsuncountable.ml" {
+  @testkit.force_prove("100/realsuncountable")
   @realsuncountable.load()
   let log = @testkit.Log::new()
   log.capture_reports()

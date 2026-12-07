@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/iter matches Library/iter.ml" {
+  @testkit.force_prove("Library/iter")
   @iter.load()
   let log = @testkit.Log::new()
   log.capture_reports()

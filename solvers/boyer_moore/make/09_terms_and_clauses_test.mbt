@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/terms_and_clauses matches Boyer_Moore/terms_and_clauses.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/terms_and_clauses")
   @terms_and_clauses.load()
   let log = @testkit.Log::new()
   log.capture_reports()

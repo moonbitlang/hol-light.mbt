@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "RichterHilbertAxiomGeometry/readable matches RichterHilbertAxiomGeometry/readable.ml" {
+  @testkit.force_prove("RichterHilbertAxiomGeometry/readable")
   @readable.load()
   let log = @testkit.Log::new()
   log.capture_reports()

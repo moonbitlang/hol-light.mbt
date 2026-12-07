@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/gcd matches 100/gcd.ml" {
+  @testkit.force_prove("100/gcd")
   @gcd.load()
   let log = @testkit.Log::new()
   log.capture_reports()

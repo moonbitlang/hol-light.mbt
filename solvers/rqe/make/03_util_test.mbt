@@ -5,6 +5,7 @@
 ///|
 test "Rqe/util matches Rqe/util.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/util")
   @util.load()
   let log = @testkit.Log::new()
   log.capture_reports()

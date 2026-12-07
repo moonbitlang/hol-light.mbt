@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/struct_equal matches Boyer_Moore/struct_equal.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/struct_equal")
   @struct_equal.load()
   let log = @testkit.Log::new()
   log.capture_reports()

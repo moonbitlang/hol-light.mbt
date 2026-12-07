@@ -11,5 +11,4 @@ fn init {
     e => abort("HOL Light: loading pair.ml failed: " + e.to_string())
   }
   @theory.end_theory()
-  @theory.register_pair_defs(the_definitions())
 }

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/curve25519 matches EC/curve25519.ml" {
+  @testkit.force_prove("EC/curve25519")
   @curve25519.load()
   let log = @testkit.Log::new()
   log.capture_reports()

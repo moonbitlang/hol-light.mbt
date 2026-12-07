@@ -5,6 +5,7 @@
 ///|
 test "Logic/unif matches Logic/unif.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/unif")
   @unif.load()
   let log = @testkit.Log::new()
   log.capture_reports()

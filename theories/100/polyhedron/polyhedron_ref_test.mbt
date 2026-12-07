@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/polyhedron matches 100/polyhedron.ml" {
+  @testkit.force_prove("100/polyhedron")
   @polyhedron.load()
   let log = @testkit.Log::new()
   log.capture_reports()

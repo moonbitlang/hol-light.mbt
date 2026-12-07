@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/secp192k1 matches EC/secp192k1.ml" {
+  @testkit.force_prove("EC/secp192k1")
   @secp192k1.load()
   let log = @testkit.Log::new()
   log.capture_reports()

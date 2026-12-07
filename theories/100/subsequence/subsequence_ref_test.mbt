@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/subsequence matches 100/subsequence.ml" {
+  @testkit.force_prove("100/subsequence")
   @subsequence.load()
   let log = @testkit.Log::new()
   log.capture_reports()

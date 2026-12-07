@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/planar_graph matches Autoformalization/planar_graph.ml" {
+  @testkit.force_prove("Autoformalization/planar_graph")
   @planar_graph.load()
   let log = @testkit.Log::new()
   log.capture_reports()

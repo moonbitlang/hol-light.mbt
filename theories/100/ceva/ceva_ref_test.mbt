@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/ceva matches 100/ceva.ml" {
+  @testkit.force_prove("100/ceva")
   @ceva.load()
   let log = @testkit.Log::new()
   log.capture_reports()

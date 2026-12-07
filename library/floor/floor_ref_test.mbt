@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/floor matches Library/floor.ml" {
+  @testkit.force_prove("Library/floor")
   @floor.load()
   let log = @testkit.Log::new()
   log.capture_reports()

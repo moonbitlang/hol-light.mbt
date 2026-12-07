@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/cubedissection matches 100/cubedissection.ml" {
+  @testkit.force_prove("100/cubedissection")
   @cubedissection.load()
   let log = @testkit.Log::new()
   log.capture_reports()

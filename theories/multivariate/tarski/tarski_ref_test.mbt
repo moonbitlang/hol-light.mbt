@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/tarski matches Multivariate/tarski.ml" {
+  @testkit.force_prove("Multivariate/tarski")
   @tarski.load()
   let log = @testkit.Log::new()
   log.capture_reports()

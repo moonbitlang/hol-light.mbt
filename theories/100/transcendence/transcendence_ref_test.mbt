@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/transcendence matches 100/transcendence.ml" {
+  @testkit.force_prove("100/transcendence")
   @transcendence.load()
   let log = @testkit.Log::new()
   log.capture_reports()

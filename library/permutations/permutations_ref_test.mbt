@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/permutations matches Library/permutations.ml" {
+  @testkit.force_prove("Library/permutations")
   @permutations.load()
   let log = @testkit.Log::new()
   log.capture_reports()

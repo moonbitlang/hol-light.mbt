@@ -5,6 +5,7 @@
 ///|
 test "Jordan/float matches Jordan/float.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/float")
   @float.load()
   let log = @testkit.Log::new()
   log.capture_reports()

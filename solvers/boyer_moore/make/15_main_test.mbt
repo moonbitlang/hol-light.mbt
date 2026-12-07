@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/main matches Boyer_Moore/main.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/main")
   @main.load()
   let log = @testkit.Log::new()
   log.capture_reports()

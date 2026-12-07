@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/trig/poly matches Formal_ineqs/trig/poly.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/trig/poly")
   @poly.load()
   let log = @testkit.Log::new()
   log.capture_reports()

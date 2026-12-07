@@ -5,6 +5,7 @@
 ///|
 test "IEEE/float matches IEEE/float.ml" {
   @testkit.release_output()
+  @testkit.force_prove("IEEE/float")
   @float.load()
   let log = @testkit.Log::new()
   log.capture_reports()

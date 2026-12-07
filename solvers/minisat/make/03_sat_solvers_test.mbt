@@ -5,6 +5,7 @@
 ///|
 test "Minisat/sat_solvers matches Minisat/sat_solvers.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Minisat/sat_solvers")
   @sat_solvers.load()
   let log = @testkit.Log::new()
   log.capture_reports()

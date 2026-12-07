@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/ratcountable matches 100/ratcountable.ml" {
+  @testkit.force_prove("100/ratcountable")
   @ratcountable.load()
   let log = @testkit.Log::new()
   log.capture_reports()

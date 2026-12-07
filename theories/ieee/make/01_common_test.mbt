@@ -5,6 +5,7 @@
 ///|
 test "IEEE/common matches IEEE/common.ml" {
   @testkit.release_output()
+  @testkit.force_prove("IEEE/common")
   @common.load()
   let log = @testkit.Log::new()
   log.capture_reports()

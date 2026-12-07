@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/binomial matches Library/binomial.ml" {
+  @testkit.force_prove("Library/binomial")
   @binomial.load()
   let log = @testkit.Log::new()
   log.capture_reports()

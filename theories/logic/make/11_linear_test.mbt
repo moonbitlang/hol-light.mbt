@@ -5,6 +5,7 @@
 ///|
 test "Logic/linear matches Logic/linear.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/linear")
   @linear.load()
   let log = @testkit.Log::new()
   log.capture_reports()

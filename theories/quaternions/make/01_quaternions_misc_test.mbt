@@ -5,6 +5,7 @@
 ///|
 test "Quaternions/misc matches Quaternions/misc.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Quaternions/misc")
   @quaternions_misc.load()
   let log = @testkit.Log::new()
   log.capture_reports()

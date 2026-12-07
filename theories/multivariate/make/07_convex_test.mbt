@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/convex matches Multivariate/convex.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/convex")
   @convex.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/calc_real matches Library/calc_real.ml" {
+  @testkit.force_prove("Library/calc_real")
   @calc_real.load()
   let log = @testkit.Log::new()
   log.capture_reports()

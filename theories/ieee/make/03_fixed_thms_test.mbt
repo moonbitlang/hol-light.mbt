@@ -5,6 +5,7 @@
 ///|
 test "IEEE/fixed_thms matches IEEE/fixed_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("IEEE/fixed_thms")
   @fixed_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

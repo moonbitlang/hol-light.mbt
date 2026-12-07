@@ -5,6 +5,7 @@
 ///|
 test "Unity/aux_definitions matches Unity/aux_definitions.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/aux_definitions")
   @aux_definitions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Arithmetic/fol matches Arithmetic/fol.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Arithmetic/fol")
   @fol.load()
   let log = @testkit.Log::new()
   log.capture_reports()

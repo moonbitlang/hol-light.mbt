@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/misc matches Multivariate/misc.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/misc")
   @misc.load()
   let log = @testkit.Log::new()
   log.capture_reports()

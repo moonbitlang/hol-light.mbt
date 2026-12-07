@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/arithmetic_geometric_mean matches 100/arithmetic_geometric_mean.ml" {
+  @testkit.force_prove("100/arithmetic_geometric_mean")
   @arithmetic_geometric_mean.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/primitive matches Library/primitive.ml" {
+  @testkit.force_prove("Library/primitive")
   @primitive.load()
   let log = @testkit.Log::new()
   log.capture_reports()

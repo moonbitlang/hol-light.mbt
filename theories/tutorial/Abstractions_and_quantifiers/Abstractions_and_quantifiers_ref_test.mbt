@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Abstractions_and_quantifiers matches Tutorial/Abstractions_and_quantifiers.ml" {
+  @testkit.force_prove("Tutorial/Abstractions_and_quantifiers")
   @Abstractions_and_quantifiers.load()
   let log = @testkit.Log::new()
   log.capture_reports()

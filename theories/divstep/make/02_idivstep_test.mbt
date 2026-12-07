@@ -5,6 +5,7 @@
 ///|
 test "Divstep/idivstep matches Divstep/idivstep.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Divstep/idivstep")
   @idivstep.load()
   let log = @testkit.Log::new()
   log.capture_reports()

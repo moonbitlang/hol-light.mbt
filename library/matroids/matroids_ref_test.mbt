@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/matroids matches Library/matroids.ml" {
+  @testkit.force_prove("Library/matroids")
   @matroids.load()
   let log = @testkit.Log::new()
   log.capture_reports()

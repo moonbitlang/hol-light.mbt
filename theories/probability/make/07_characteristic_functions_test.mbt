@@ -5,6 +5,7 @@
 ///|
 test "Probability/characteristic_functions matches Probability/characteristic_functions.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/characteristic_functions")
   @characteristic_functions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

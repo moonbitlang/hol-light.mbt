@@ -5,6 +5,7 @@
 ///|
 test "Rqe/matinsert matches Rqe/matinsert.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/matinsert")
   @matinsert.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/morley matches 100/morley.ml" {
+  @testkit.force_prove("100/morley")
   @morley.load()
   let log = @testkit.Log::new()
   log.capture_reports()

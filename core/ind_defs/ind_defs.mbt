@@ -1076,27 +1076,20 @@ fn[TA : Compare, TB : Compare] getequs_l(
 ///|
 /// monotonicity_theorems
 fn step_5() -> Unit {
-  monotonicity_theorems_c.set(Ref::{
-    val: @list.List([
-      @theorems.thm("MONO_AND"),
-      @theorems.thm("MONO_OR"),
-      @theorems.thm("MONO_IMP"),
-      @theorems.thm("MONO_NOT"),
-      @theorems.thm("MONO_EXISTS"),
-      @theorems.thm("MONO_FORALL"),
-    ]),
-  })
+  @theory.monotonicity_theorems.val = @list.List([
+    @theorems.thm("MONO_AND"),
+    @theorems.thm("MONO_OR"),
+    @theorems.thm("MONO_IMP"),
+    @theorems.thm("MONO_NOT"),
+    @theorems.thm("MONO_EXISTS"),
+    @theorems.thm("MONO_FORALL"),
+  ])
 }
-
-///|
-let monotonicity_theorems_c : @lib.Cell[Ref[@list.List[@kernel.Thm]]] = @lib.Cell::new(
-  "monotonicity_theorems",
-)
 
 ///|
 /// `monotonicity_theorems`
 pub fn monotonicity_theorems() -> Ref[@list.List[@kernel.Thm]] {
-  monotonicity_theorems_c.get()
+  @theory.monotonicity_theorems
 }
 
 ///|
@@ -1697,20 +1690,15 @@ pub fn prove_monotonicity_hyps(x : @kernel.Thm) -> @kernel.Thm raise {
 ///|
 /// the_inductive_definitions
 fn step_8() -> Unit {
-  the_inductive_definitions_c.set(Ref::{ val: @list.List([]), })
+  @theory.the_inductive_definitions.val = @list.List([])
 }
-
-///|
-let the_inductive_definitions_c : @lib.Cell[
-  Ref[@list.List[(@kernel.Thm, @kernel.Thm, @kernel.Thm)]],
-] = @lib.Cell::new("the_inductive_definitions")
 
 ///|
 /// `the_inductive_definitions`
 pub fn the_inductive_definitions() -> Ref[
   @list.List[(@kernel.Thm, @kernel.Thm, @kernel.Thm)],
 ] {
-  the_inductive_definitions_c.get()
+  @theory.the_inductive_definitions
 }
 
 ///|

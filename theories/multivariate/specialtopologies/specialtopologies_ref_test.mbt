@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/specialtopologies matches Multivariate/specialtopologies.ml" {
+  @testkit.force_prove("Multivariate/specialtopologies")
   @specialtopologies.load()
   let log = @testkit.Log::new()
   log.capture_reports()

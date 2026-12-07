@@ -5,6 +5,7 @@
 ///|
 test "Cadical/cnf matches Cadical/cnf.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Cadical/cnf")
   @cnf.load()
   let log = @testkit.Log::new()
   log.capture_reports()

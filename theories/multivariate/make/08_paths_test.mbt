@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/paths matches Multivariate/paths.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/paths")
   @paths.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Arithmetic/tarski matches Arithmetic/tarski.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Arithmetic/tarski")
   @tarski.load()
   let log = @testkit.Log::new()
   log.capture_reports()

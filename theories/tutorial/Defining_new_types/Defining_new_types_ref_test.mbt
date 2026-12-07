@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Defining_new_types matches Tutorial/Defining_new_types.ml" {
+  @testkit.force_prove("Tutorial/Defining_new_types")
   @Defining_new_types.load()
   let log = @testkit.Log::new()
   log.capture_reports()

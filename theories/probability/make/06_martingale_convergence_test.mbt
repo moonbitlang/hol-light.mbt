@@ -5,6 +5,7 @@
 ///|
 test "Probability/martingale_convergence matches Probability/martingale_convergence.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/martingale_convergence")
   @martingale_convergence.load()
   let log = @testkit.Log::new()
   log.capture_reports()

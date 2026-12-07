@@ -11,9 +11,22 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @misc.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading EC/weierstrass failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("EC/weierstrass")
   load_steps() catch {
     e => abort("HOL Light: loading EC/weierstrass.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

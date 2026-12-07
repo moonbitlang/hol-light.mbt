@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/moretop matches Multivariate/moretop.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/moretop")
   @moretop.load()
   let log = @testkit.Log::new()
   log.capture_reports()

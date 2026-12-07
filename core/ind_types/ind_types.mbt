@@ -6898,39 +6898,27 @@ pub fn basic_rectype_net() -> Ref[
 ///|
 /// distinctness_store
 fn step_48() -> Unit raise {
-  distinctness_store_c.set(Ref::{
-    val: @list.List([
-      ("bool", @class.taut(@term_syntax.parse_term("(true == false) == false"))),
-    ]),
-  })
+  @theory.distinctness_store.val = @list.List([
+    ("bool", @class.taut(@term_syntax.parse_term("(true == false) == false"))),
+  ])
 }
-
-///|
-let distinctness_store_c : @lib.Cell[Ref[@list.List[(String, @kernel.Thm)]]] = @lib.Cell::new(
-  "distinctness_store",
-)
 
 ///|
 /// `distinctness_store`
 pub fn distinctness_store() -> Ref[@list.List[(String, @kernel.Thm)]] {
-  distinctness_store_c.get()
+  @theory.distinctness_store
 }
 
 ///|
 /// injectivity_store
 fn step_49() -> Unit {
-  injectivity_store_c.set(Ref::{ val: @list.List([]), })
+  @theory.injectivity_store.val = @list.List([])
 }
-
-///|
-let injectivity_store_c : @lib.Cell[Ref[@list.List[(String, @kernel.Thm)]]] = @lib.Cell::new(
-  "injectivity_store",
-)
 
 ///|
 /// `injectivity_store`
 pub fn injectivity_store() -> Ref[@list.List[(String, @kernel.Thm)]] {
-  injectivity_store_c.get()
+  @theory.injectivity_store
 }
 
 ///|
@@ -8816,26 +8804,19 @@ fn[TD, TE] modify_clause_l(
 ///|
 /// the_inductive_types
 fn step_58() -> Unit {
-  the_inductive_types_c.set(Ref::{
-    val: @list.List([
-      ("list = NIL | CONS A list", (thm_store.get("list_INDUCT"), thm_store.get("list_RECURSION"))),
-      ("option = NONE | SOME A", (thm_store.get("option_INDUCT"), thm_store.get("option_RECURSION"))),
-      ("sum = INL A | INR B", (thm_store.get("sum_INDUCT"), thm_store.get("sum_RECURSION"))),
-    ]),
-  })
+  @theory.the_inductive_types.val = @list.List([
+    ("list = NIL | CONS A list", (thm_store.get("list_INDUCT"), thm_store.get("list_RECURSION"))),
+    ("option = NONE | SOME A", (thm_store.get("option_INDUCT"), thm_store.get("option_RECURSION"))),
+    ("sum = INL A | INR B", (thm_store.get("sum_INDUCT"), thm_store.get("sum_RECURSION"))),
+  ])
 }
-
-///|
-let the_inductive_types_c : @lib.Cell[
-  Ref[@list.List[(String, (@kernel.Thm, @kernel.Thm))]],
-] = @lib.Cell::new("the_inductive_types")
 
 ///|
 /// `the_inductive_types`
 pub fn the_inductive_types() -> Ref[
   @list.List[(String, (@kernel.Thm, @kernel.Thm))],
 ] {
-  the_inductive_types_c.get()
+  @theory.the_inductive_types
 }
 
 ///|

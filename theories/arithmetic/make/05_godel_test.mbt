@@ -5,6 +5,7 @@
 ///|
 test "Arithmetic/godel matches Arithmetic/godel.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Arithmetic/godel")
   @godel.load()
   let log = @testkit.Log::new()
   log.capture_reports()

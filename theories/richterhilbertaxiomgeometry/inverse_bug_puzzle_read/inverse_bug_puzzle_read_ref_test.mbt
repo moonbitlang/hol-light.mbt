@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "RichterHilbertAxiomGeometry/inverse_bug_puzzle_read matches RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml" {
+  @testkit.force_prove("RichterHilbertAxiomGeometry/inverse_bug_puzzle_read")
   @inverse_bug_puzzle_read.load()
   let log = @testkit.Log::new()
   log.capture_reports()

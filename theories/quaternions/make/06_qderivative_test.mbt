@@ -5,6 +5,7 @@
 ///|
 test "Quaternions/qderivative matches Quaternions/qderivative.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Quaternions/qderivative")
   @qderivative.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "LP_arith/lp_tests matches LP_arith/lp_tests.ml" {
+  @testkit.force_prove("LP_arith/lp_tests")
   @lp_tests.load()
   let log = @testkit.Log::new()
   log.capture_reports()

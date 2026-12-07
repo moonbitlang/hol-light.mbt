@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/lib/ssrnat matches Formal_ineqs/lib/ssrnat.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/lib/ssrnat")
   @ssrnat.load()
   let log = @testkit.Log::new()
   log.capture_reports()

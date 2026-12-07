@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/topology matches Multivariate/topology.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/topology")
   @topology.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Rqe/matinsert_thms matches Rqe/matinsert_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/matinsert_thms")
   @matinsert_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

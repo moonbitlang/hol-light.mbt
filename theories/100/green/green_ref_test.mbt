@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/green matches 100/green.ml" {
+  @testkit.force_prove("100/green")
   @green.load()
   let log = @testkit.Log::new()
   log.capture_reports()

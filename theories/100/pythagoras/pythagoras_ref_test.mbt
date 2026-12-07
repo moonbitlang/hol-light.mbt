@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/pythagoras matches 100/pythagoras.ml" {
+  @testkit.force_prove("100/pythagoras")
   @pythagoras.load()
   let log = @testkit.Log::new()
   log.capture_reports()

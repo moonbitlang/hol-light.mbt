@@ -5,6 +5,7 @@
 ///|
 test "Cadical/dimacs matches Cadical/dimacs.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Cadical/dimacs")
   @dimacs.load()
   let log = @testkit.Log::new()
   log.capture_reports()

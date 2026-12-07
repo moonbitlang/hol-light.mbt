@@ -5,6 +5,7 @@
 ///|
 test "Rqe/rqe_lib matches Rqe/rqe_lib.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/rqe_lib")
   @rqe_lib.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/leibniz matches 100/leibniz.ml" {
+  @testkit.force_prove("100/leibniz")
   @leibniz.load()
   let log = @testkit.Log::new()
   log.capture_reports()

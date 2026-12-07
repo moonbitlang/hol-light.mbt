@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/pnt matches 100/pnt.ml" {
+  @testkit.force_prove("100/pnt")
   @pnt.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -3,6 +3,7 @@
 
 ///|
 test "Library/bdd matches Library/bdd.ml" {
+  @testkit.force_prove("Library/bdd")
   @bdd.load()
   let log = @testkit.Log::new()
   log.capture_reports()

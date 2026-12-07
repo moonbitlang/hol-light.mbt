@@ -3,6 +3,7 @@
 
 ///|
 test "Examples/sos matches Examples/sos.ml" {
+  @testkit.force_prove("Examples/sos")
   @sos.load()
   let log = @testkit.Log::new()
   log.capture_reports()

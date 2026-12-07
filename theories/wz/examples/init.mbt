@@ -12,11 +12,24 @@ pub fn load() -> Unit {
   loaded.val = true
   @maxima.load()
   @maxima.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading WZ/examples failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("WZ/examples")
   load_steps() catch {
     e => abort("HOL Light: loading WZ/examples.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -28,9 +41,22 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @maxima.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading WZ/examples failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("WZ/examples")
   load_steps() catch {
     e => abort("HOL Light: loading WZ/examples.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

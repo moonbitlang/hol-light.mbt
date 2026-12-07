@@ -5,6 +5,7 @@
 ///|
 test "Rqe/simplify matches Rqe/simplify.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/simplify")
   @simplify.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "IEEE/ieee_thms matches IEEE/ieee_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("IEEE/ieee_thms")
   @ieee_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

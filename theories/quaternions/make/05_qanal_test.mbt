@@ -5,6 +5,7 @@
 ///|
 test "Quaternions/qanal matches Quaternions/qanal.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Quaternions/qanal")
   @qanal.load()
   let log = @testkit.Log::new()
   log.capture_reports()

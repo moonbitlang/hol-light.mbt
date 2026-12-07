@@ -5,6 +5,7 @@
 ///|
 test "Unity/mk_ensures matches Unity/mk_ensures.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/mk_ensures")
   @mk_ensures.load()
   let log = @testkit.Log::new()
   log.capture_reports()

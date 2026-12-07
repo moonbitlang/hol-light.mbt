@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/lpspaces matches Multivariate/lpspaces.ml" {
+  @testkit.force_prove("Multivariate/lpspaces")
   @lpspaces.load()
   let log = @testkit.Log::new()
   log.capture_reports()

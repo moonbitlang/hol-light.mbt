@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/polytope matches Multivariate/polytope.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/polytope")
   @polytope.load()
   let log = @testkit.Log::new()
   log.capture_reports()

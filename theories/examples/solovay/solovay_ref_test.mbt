@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/solovay matches Examples/solovay.ml" {
+  @testkit.force_prove("Examples/solovay")
   @solovay.load()
   let log = @testkit.Log::new()
   log.capture_reports()

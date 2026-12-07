@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/derivatives matches Multivariate/derivatives.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/derivatives")
   @derivatives.load()
   let log = @testkit.Log::new()
   log.capture_reports()

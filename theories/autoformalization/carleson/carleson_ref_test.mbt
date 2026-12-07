@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/carleson matches Autoformalization/carleson.ml" {
+  @testkit.force_prove("Autoformalization/carleson")
   @carleson.load()
   let log = @testkit.Log::new()
   log.capture_reports()

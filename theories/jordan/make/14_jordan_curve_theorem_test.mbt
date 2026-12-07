@@ -5,6 +5,7 @@
 ///|
 test "Jordan/jordan_curve_theorem matches Jordan/jordan_curve_theorem.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/jordan_curve_theorem")
   @jordan_curve_theorem.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Logic/canon matches Logic/canon.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/canon")
   @logic_canon.load()
   let log = @testkit.Log::new()
   log.capture_reports()

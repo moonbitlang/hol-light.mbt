@@ -5,6 +5,7 @@
 ///|
 test "Logic/fol_prop matches Logic/fol_prop.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/fol_prop")
   @fol_prop.load()
   let log = @testkit.Log::new()
   log.capture_reports()

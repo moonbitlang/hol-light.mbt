@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/shells matches Boyer_Moore/shells.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/shells")
   @shells.load()
   let log = @testkit.Log::new()
   log.capture_reports()

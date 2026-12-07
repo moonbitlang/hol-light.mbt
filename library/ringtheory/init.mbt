@@ -31,18 +31,22 @@ pub fn load() -> Unit {
       abort("HOL Light: loading Library/ringtheory.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
 fn load_hooks() -> Unit raise {
   step_166()
   step_201()
+  step_332()
   step_592()
   step_593()
   step_594()
   step_595()
+  step_720()
   step_873()
   step_874()
+  step_875()
   step_1456()
   step_1478()
   step_1479()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/dirichlet matches 100/dirichlet.ml" {
+  @testkit.force_prove("100/dirichlet")
   @dirichlet.load()
   let log = @testkit.Log::new()
   log.capture_reports()

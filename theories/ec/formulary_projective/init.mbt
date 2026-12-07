@@ -11,6 +11,18 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @projective.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading EC/formulary_projective failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("EC/formulary_projective")
   load_steps() catch {
     e =>
@@ -19,4 +31,5 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

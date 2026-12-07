@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/verifier/m_verifier matches Formal_ineqs/verifier/m_verifier.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/verifier/m_verifier")
   @m_verifier.load()
   let log = @testkit.Log::new()
   log.capture_reports()

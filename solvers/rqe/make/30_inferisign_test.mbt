@@ -5,6 +5,7 @@
 ///|
 test "Rqe/inferisign matches Rqe/inferisign.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/inferisign")
   @inferisign.load()
   let log = @testkit.Log::new()
   log.capture_reports()

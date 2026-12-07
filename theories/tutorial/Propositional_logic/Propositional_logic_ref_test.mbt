@@ -3,6 +3,7 @@
 
 ///|
 test "Tutorial/Propositional_logic matches Tutorial/Propositional_logic.ml" {
+  @testkit.force_prove("Tutorial/Propositional_logic")
   @Propositional_logic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

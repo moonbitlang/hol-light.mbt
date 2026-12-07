@@ -16,6 +16,18 @@ pub fn load() -> Unit {
   @interval_arith.load()
   @atn_eval.load()
   @cos_bounds_eval.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/trig/cos_eval failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/trig/cos_eval")
   load_steps() catch {
     e =>
@@ -25,6 +37,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -40,6 +53,18 @@ pub fn load_alone() -> Unit {
   @interval_arith.load()
   @atn_eval.load()
   @cos_bounds_eval.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/trig/cos_eval failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/trig/cos_eval")
   load_steps() catch {
     e =>
@@ -49,4 +74,21 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
+  step_2()
+  step_3()
+  step_4()
+  step_5()
+  step_6()
+  step_7()
+  step_8()
+  step_9()
+  step_10()
+  step_11()
+  step_60()
 }

@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/environment matches Boyer_Moore/environment.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/environment")
   @environment.load()
   let log = @testkit.Log::new()
   log.capture_reports()

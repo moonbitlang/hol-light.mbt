@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/reciprocity matches 100/reciprocity.ml" {
+  @testkit.force_prove("100/reciprocity")
   @reciprocity.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -837,43 +837,36 @@ fn step_28() -> Unit raise {
 ///|
 /// the_definitions
 fn step_29() -> Unit {
-  the_definitions_c.set(Ref::{
-    val: @list.List([
-      thm_store.get("SND_DEF"),
-      thm_store.get("FST_DEF"),
-      thm_store.get("COMMA_DEF"),
-      thm_store.get("mk_pair_def"),
-      thm_store.get("GEQ_DEF"),
-      thm_store.get("GABS_DEF"),
-      thm_store.get("LET_END_DEF"),
-      thm_store.get("LET_DEF"),
-      @trivia.thm("one_DEF"),
-      @trivia.thm("I_DEF"),
-      @trivia.thm("o_DEF"),
-      @class.thm("COND_DEF"),
-      @tactics.thm("_FALSITY_"),
-      @bool.thm("EXISTS_UNIQUE_DEF"),
-      @bool.thm("NOT_DEF"),
-      @bool.thm("F_DEF"),
-      @bool.thm("OR_DEF"),
-      @bool.thm("EXISTS_DEF"),
-      @bool.thm("FORALL_DEF"),
-      @bool.thm("IMP_DEF"),
-      @bool.thm("AND_DEF"),
-      @bool.thm("T_DEF"),
-    ]),
-  })
+  @theory.the_definitions.val = @list.List([
+    thm_store.get("SND_DEF"),
+    thm_store.get("FST_DEF"),
+    thm_store.get("COMMA_DEF"),
+    thm_store.get("mk_pair_def"),
+    thm_store.get("GEQ_DEF"),
+    thm_store.get("GABS_DEF"),
+    thm_store.get("LET_END_DEF"),
+    thm_store.get("LET_DEF"),
+    @trivia.thm("one_DEF"),
+    @trivia.thm("I_DEF"),
+    @trivia.thm("o_DEF"),
+    @class.thm("COND_DEF"),
+    @tactics.thm("_FALSITY_"),
+    @bool.thm("EXISTS_UNIQUE_DEF"),
+    @bool.thm("NOT_DEF"),
+    @bool.thm("F_DEF"),
+    @bool.thm("OR_DEF"),
+    @bool.thm("EXISTS_DEF"),
+    @bool.thm("FORALL_DEF"),
+    @bool.thm("IMP_DEF"),
+    @bool.thm("AND_DEF"),
+    @bool.thm("T_DEF"),
+  ])
 }
-
-///|
-let the_definitions_c : @lib.Cell[Ref[@list.List[@kernel.Thm]]] = @lib.Cell::new(
-  "the_definitions",
-)
 
 ///|
 /// `the_definitions`
 pub fn the_definitions() -> Ref[@list.List[@kernel.Thm]] {
-  the_definitions_c.get()
+  @theory.the_definitions
 }
 
 ///|

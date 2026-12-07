@@ -5,6 +5,7 @@
 ///|
 test "Arithmetic/sigmacomplete matches Arithmetic/sigmacomplete.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Arithmetic/sigmacomplete")
   @sigmacomplete.load()
   let log = @testkit.Log::new()
   log.capture_reports()

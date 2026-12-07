@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/gcdrecurrence matches Examples/gcdrecurrence.ml" {
+  @testkit.force_prove("Examples/gcdrecurrence")
   @gcdrecurrence.load()
   let log = @testkit.Log::new()
   log.capture_reports()

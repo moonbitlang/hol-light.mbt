@@ -5,6 +5,7 @@
 ///|
 test "Probability/ergodic matches Probability/ergodic.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Probability/ergodic")
   @ergodic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

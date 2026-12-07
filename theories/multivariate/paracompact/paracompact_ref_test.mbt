@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/paracompact matches Multivariate/paracompact.ml" {
+  @testkit.force_prove("Multivariate/paracompact")
   @paracompact.load()
   let log = @testkit.Log::new()
   log.capture_reports()

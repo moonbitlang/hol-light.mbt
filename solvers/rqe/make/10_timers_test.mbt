@@ -5,6 +5,7 @@
 ///|
 test "Rqe/timers matches Rqe/timers.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/timers")
   @timers.load()
   let log = @testkit.Log::new()
   log.capture_reports()

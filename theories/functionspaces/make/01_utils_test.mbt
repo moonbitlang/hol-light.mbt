@@ -5,6 +5,7 @@
 ///|
 test "Functionspaces/utils matches Functionspaces/utils.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Functionspaces/utils")
   @utils.load()
   let log = @testkit.Log::new()
   log.capture_reports()

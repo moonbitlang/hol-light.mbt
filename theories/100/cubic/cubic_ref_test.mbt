@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/cubic matches 100/cubic.ml" {
+  @testkit.force_prove("100/cubic")
   @cubic.load()
   let log = @testkit.Log::new()
   log.capture_reports()

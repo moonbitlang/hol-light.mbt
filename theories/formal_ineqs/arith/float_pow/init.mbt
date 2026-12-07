@@ -12,6 +12,18 @@ pub fn load() -> Unit {
   loaded.val = true
   @more_float.load()
   @arith_float.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/arith/float_pow failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/arith/float_pow")
   load_steps() catch {
     e =>
@@ -21,6 +33,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -32,6 +45,18 @@ pub fn load_alone() -> Unit {
   }
   loaded.val = true
   @arith_float.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Formal_ineqs/arith/float_pow failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Formal_ineqs/arith/float_pow")
   load_steps() catch {
     e =>
@@ -41,4 +66,15 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
+  step_2()
+  step_3()
+  step_4()
+  step_5()
+  step_6()
 }

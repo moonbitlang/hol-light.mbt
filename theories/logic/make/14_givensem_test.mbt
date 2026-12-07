@@ -5,6 +5,7 @@
 ///|
 test "Logic/givensem matches Logic/givensem.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/givensem")
   @givensem.load()
   let log = @testkit.Log::new()
   log.capture_reports()

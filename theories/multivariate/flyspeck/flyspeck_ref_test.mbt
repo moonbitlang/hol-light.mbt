@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Multivariate/flyspeck matches Multivariate/flyspeck.ml" {
+  @testkit.force_prove("Multivariate/flyspeck")
   @flyspeck.load()
   let log = @testkit.Log::new()
   log.capture_reports()

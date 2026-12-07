@@ -5,6 +5,7 @@
 ///|
 test "Quaternions/qnormalizer matches Quaternions/qnormalizer.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Quaternions/qnormalizer")
   @qnormalizer.load()
   let log = @testkit.Log::new()
   log.capture_reports()

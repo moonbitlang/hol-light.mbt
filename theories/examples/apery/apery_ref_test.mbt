@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/apery matches Examples/apery.ml" {
+  @testkit.force_prove("Examples/apery")
   @apery.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/lucas_lehmer matches Examples/lucas_lehmer.ml" {
+  @testkit.force_prove("Examples/lucas_lehmer")
   @lucas_lehmer.load()
   let log = @testkit.Log::new()
   log.capture_reports()

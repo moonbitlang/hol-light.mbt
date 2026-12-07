@@ -11,12 +11,25 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @testform_thms.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Rqe/condense_thms failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Rqe/condense_thms")
   load_steps() catch {
     e =>
       abort("HOL Light: loading Rqe/condense_thms.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -27,10 +40,23 @@ pub fn load_alone() -> Unit {
     return
   }
   loaded.val = true
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Rqe/condense_thms failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Rqe/condense_thms")
   load_steps() catch {
     e =>
       abort("HOL Light: loading Rqe/condense_thms.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

@@ -5,6 +5,7 @@
 ///|
 test "Rqe/rqe_real matches Rqe/rqe_real.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/rqe_real")
   @rqe_real.load()
   let log = @testkit.Log::new()
   log.capture_reports()

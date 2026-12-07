@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/fourier_transform matches Autoformalization/fourier_transform.ml" {
+  @testkit.force_prove("Autoformalization/fourier_transform")
   @fourier_transform.load()
   let log = @testkit.Log::new()
   log.capture_reports()

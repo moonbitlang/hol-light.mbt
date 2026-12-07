@@ -5,6 +5,7 @@
 ///|
 test "WZ/examples matches WZ/examples.ml" {
   @testkit.release_output()
+  @testkit.force_prove("WZ/examples")
   @examples.load()
   let log = @testkit.Log::new()
   log.capture_reports()

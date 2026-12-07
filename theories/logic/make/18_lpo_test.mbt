@@ -5,6 +5,7 @@
 ///|
 test "Logic/lpo matches Logic/lpo.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/lpo")
   @lpo.load()
   let log = @testkit.Log::new()
   log.capture_reports()

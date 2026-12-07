@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/clifford matches Multivariate/clifford.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/clifford")
   @clifford.load()
   let log = @testkit.Log::new()
   log.capture_reports()

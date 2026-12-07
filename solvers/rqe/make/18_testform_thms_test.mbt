@@ -5,6 +5,7 @@
 ///|
 test "Rqe/testform_thms matches Rqe/testform_thms.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Rqe/testform_thms")
   @testform_thms.load()
   let log = @testkit.Log::new()
   log.capture_reports()

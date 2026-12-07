@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/bitsize matches Library/bitsize.ml" {
+  @testkit.force_prove("Library/bitsize")
   @bitsize.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Formal_ineqs/verifier/m_verifier_main matches Formal_ineqs/verifier/m_verifier_main.ml" {
+  @testkit.force_prove("Formal_ineqs/verifier/m_verifier_main")
   @m_verifier_main.load()
   let log = @testkit.Log::new()
   log.capture_reports()

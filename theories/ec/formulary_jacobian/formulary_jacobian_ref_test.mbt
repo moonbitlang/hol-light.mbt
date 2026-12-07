@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/formulary_jacobian matches EC/formulary_jacobian.ml" {
+  @testkit.force_prove("EC/formulary_jacobian")
   @formulary_jacobian.load()
   let log = @testkit.Log::new()
   log.capture_reports()

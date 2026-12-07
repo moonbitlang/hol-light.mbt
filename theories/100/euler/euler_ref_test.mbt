@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/euler matches 100/euler.ml" {
+  @testkit.force_prove("100/euler")
   @euler.load()
   let log = @testkit.Log::new()
   log.capture_reports()

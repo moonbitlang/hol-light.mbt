@@ -36,6 +36,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -54,4 +55,7 @@ fn load_hooks() -> Unit raise {
   step_121()
   step_122()
   step_127()
+  step_190()
+  step_438()
+  step_676()
 }

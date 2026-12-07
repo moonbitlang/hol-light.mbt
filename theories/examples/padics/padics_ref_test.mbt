@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/padics matches Examples/padics.ml" {
+  @testkit.force_prove("Examples/padics")
   @padics.load()
   let log = @testkit.Log::new()
   log.capture_reports()

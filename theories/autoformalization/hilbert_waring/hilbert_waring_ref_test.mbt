@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Autoformalization/hilbert_waring matches Autoformalization/hilbert_waring.ml" {
+  @testkit.force_prove("Autoformalization/hilbert_waring")
   @hilbert_waring.load()
   let log = @testkit.Log::new()
   log.capture_reports()

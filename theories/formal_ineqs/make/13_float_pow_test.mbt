@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/arith/float_pow matches Formal_ineqs/arith/float_pow.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/arith/float_pow")
   @float_pow.load()
   let log = @testkit.Log::new()
   log.capture_reports()

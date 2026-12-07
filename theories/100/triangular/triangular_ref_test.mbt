@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "100/triangular matches 100/triangular.ml" {
+  @testkit.force_prove("100/triangular")
   @triangular.load()
   let log = @testkit.Log::new()
   log.capture_reports()

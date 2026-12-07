@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Library/agm matches Library/agm.ml" {
+  @testkit.force_prove("Library/agm")
   @agm.load()
   let log = @testkit.Log::new()
   log.capture_reports()

@@ -5,6 +5,7 @@
 ///|
 test "Unity/mk_unless matches Unity/mk_unless.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Unity/mk_unless")
   @mk_unless.load()
   let log = @testkit.Log::new()
   log.capture_reports()

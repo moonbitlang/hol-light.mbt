@@ -5,6 +5,7 @@
 ///|
 test "Jordan/lib_ext matches Jordan/lib_ext.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Jordan/lib_ext")
   @lib_ext.load()
   let log = @testkit.Log::new()
   log.capture_reports()

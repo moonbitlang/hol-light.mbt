@@ -5,6 +5,7 @@
 ///|
 test "Formal_ineqs/taylor/theory/multivariate_taylor-compiled matches Formal_ineqs/taylor/theory/multivariate_taylor-compiled.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Formal_ineqs/taylor/theory/multivariate_taylor-compiled")
   @multivariate_taylor_compiled.load()
   let log = @testkit.Log::new()
   log.capture_reports()

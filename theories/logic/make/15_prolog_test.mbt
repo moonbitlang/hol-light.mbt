@@ -5,6 +5,7 @@
 ///|
 test "Logic/prolog matches Logic/prolog.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Logic/prolog")
   @prolog.load()
   let log = @testkit.Log::new()
   log.capture_reports()

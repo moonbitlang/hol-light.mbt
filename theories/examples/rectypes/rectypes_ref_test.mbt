@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/rectypes matches Examples/rectypes.ml" {
+  @testkit.force_prove("Examples/rectypes")
   @rectypes.load()
   let log = @testkit.Log::new()
   log.capture_reports()

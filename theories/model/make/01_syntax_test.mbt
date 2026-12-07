@@ -5,6 +5,7 @@
 ///|
 test "Model/syntax matches Model/syntax.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Model/syntax")
   @syntax.load()
   let log = @testkit.Log::new()
   log.capture_reports()

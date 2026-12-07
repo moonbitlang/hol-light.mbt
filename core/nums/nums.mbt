@@ -1918,20 +1918,15 @@ pub fn is_numeral(x : @kernel.Term) -> Bool raise {
 ///|
 /// the_specifications
 fn step_26() -> Unit {
-  the_specifications_c.set(Ref::{ val: @list.List([]), })
+  @theory.the_specifications.val = @list.List([])
 }
-
-///|
-let the_specifications_c : @lib.Cell[
-  Ref[@list.List[((@list.List[String], @kernel.Thm), @kernel.Thm)]],
-] = @lib.Cell::new("the_specifications")
 
 ///|
 /// `the_specifications`
 pub fn the_specifications() -> Ref[
   @list.List[((@list.List[String], @kernel.Thm), @kernel.Thm)],
 ] {
-  the_specifications_c.get()
+  @theory.the_specifications
 }
 
 ///|

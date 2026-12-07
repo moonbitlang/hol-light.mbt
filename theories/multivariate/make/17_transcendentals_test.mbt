@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/transcendentals matches Multivariate/transcendentals.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/transcendentals")
   @transcendentals.load()
   let log = @testkit.Log::new()
   log.capture_reports()

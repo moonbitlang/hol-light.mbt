@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Examples/complexpolygon matches Examples/complexpolygon.ml" {
+  @testkit.force_prove("Examples/complexpolygon")
   @complexpolygon.load()
   let log = @testkit.Log::new()
   log.capture_reports()

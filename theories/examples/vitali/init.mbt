@@ -11,9 +11,22 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @realanalysis.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(() => ()) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Examples/vitali failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Examples/vitali")
   load_steps() catch {
     e => abort("HOL Light: loading Examples/vitali.ml failed: " + e.to_string())
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }

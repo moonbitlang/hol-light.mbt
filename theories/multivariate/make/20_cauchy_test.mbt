@@ -5,6 +5,7 @@
 ///|
 test "Multivariate/cauchy matches Multivariate/cauchy.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Multivariate/cauchy")
   @cauchy.load()
   let log = @testkit.Log::new()
   log.capture_reports()

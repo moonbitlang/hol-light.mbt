@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "EC/weierstrass matches EC/weierstrass.ml" {
+  @testkit.force_prove("EC/weierstrass")
   @weierstrass.load()
   let log = @testkit.Log::new()
   log.capture_reports()

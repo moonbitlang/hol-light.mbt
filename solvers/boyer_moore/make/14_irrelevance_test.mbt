@@ -5,6 +5,7 @@
 ///|
 test "Boyer_Moore/irrelevance matches Boyer_Moore/irrelevance.ml" {
   @testkit.release_output()
+  @testkit.force_prove("Boyer_Moore/irrelevance")
   @irrelevance.load()
   let log = @testkit.Log::new()
   log.capture_reports()

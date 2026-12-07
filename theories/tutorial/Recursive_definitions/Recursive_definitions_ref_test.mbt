@@ -6,6 +6,7 @@ using @testkit {sthm}
 
 ///|
 test "Tutorial/Recursive_definitions matches Tutorial/Recursive_definitions.ml" {
+  @testkit.force_prove("Tutorial/Recursive_definitions")
   @Recursive_definitions.load()
   let log = @testkit.Log::new()
   log.capture_reports()

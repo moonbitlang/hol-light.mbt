@@ -11,6 +11,18 @@ pub fn load() -> Unit {
   }
   loaded.val = true
   @tactics_ext2.load()
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Jordan/misc_defs_and_lemmas failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Jordan/misc_defs_and_lemmas")
   load_steps() catch {
     e =>
@@ -20,6 +32,7 @@ pub fn load() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
 }
 
 ///|
@@ -30,6 +43,18 @@ pub fn load_alone() -> Unit {
     return
   }
   loaded.val = true
+  if @theory.fast_load.val {
+    let hit = thm_store.try_fast_load(load_hooks) catch {
+      e =>
+        abort(
+          "HOL Light: fast-loading Jordan/misc_defs_and_lemmas failed: " + e.to_string(),
+        )
+    }
+    if hit {
+      return
+    }
+  }
+  thm_store.mark_proof_start()
   @theory.begin_theory("Jordan/misc_defs_and_lemmas")
   load_steps() catch {
     e =>
@@ -39,4 +64,46 @@ pub fn load_alone() -> Unit {
       )
   }
   @theory.end_theory()
+  thm_store.mark_proof_end()
+}
+
+///|
+fn load_hooks() -> Unit raise {
+  step_1()
+  step_97()
+  step_99()
+  step_112()
+  step_113()
+  step_114()
+  step_115()
+  step_117()
+  step_118()
+  step_120()
+  step_121()
+  step_158()
+  step_159()
+  step_160()
+  step_161()
+  step_162()
+  step_163()
+  step_164()
+  step_165()
+  step_166()
+  step_167()
+  step_168()
+  step_169()
+  step_170()
+  step_171()
+  step_172()
+  step_173()
+  step_174()
+  step_175()
+  step_176()
+  step_177()
+  step_178()
+  step_191()
+  step_192()
+  step_195()
+  step_204()
+  step_205()
 }

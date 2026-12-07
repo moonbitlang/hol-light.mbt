@@ -3,6 +3,7 @@
 
 ///|
 test "Tutorial/Custom_inference_rules matches Tutorial/Custom_inference_rules.ml" {
+  @testkit.force_prove("Tutorial/Custom_inference_rules")
   @Custom_inference_rules.load()
   let log = @testkit.Log::new()
   log.capture_reports()
