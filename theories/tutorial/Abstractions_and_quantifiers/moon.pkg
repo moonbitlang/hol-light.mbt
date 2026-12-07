@@ -10,7 +10,6 @@ import {
 
 import {
   "moonbitlang/hol_light/testkit",
-  "moonbitlang/hol_light/basics",
 } for "test"
 
 formatter(ignore: [ "Abstractions_and_quantifiers.mbt" ])

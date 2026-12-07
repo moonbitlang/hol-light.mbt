@@ -8,7 +8,6 @@ import {
 import {
   "moonbitlang/hol_light/testkit",
   "moonbitlang/hol_light/kernel",
-  "moonbitlang/hol_light/basics",
 } for "test"
 
 formatter(ignore: [ "bitblast_generic.mbt" ])

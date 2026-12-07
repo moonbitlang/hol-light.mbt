@@ -67,6 +67,18 @@ QUICK = [
 ]
 # test packages in subdirectories that check core packages
 CORE_TESTS = ["core/tests/hol_printer"]
+# packages whose tests invoke external OS solver binaries (csdp / cadical /
+# minisat) that cannot run inside the wasm / wasm-gc moonrun sandbox
+WASM_EXTERNAL_SOLVER_SKIP = {
+    "solvers/cadical/test",
+    "solvers/minisat/minisat_prove",
+    "theories/100/ceva",
+    "theories/100/thales",
+    "theories/examples/solovay",
+    "theories/tutorial/Custom_tactics",
+    "theories/tutorial/Defining_new_types",
+    "theories/tutorial/Vectors",
+}
 SKIP_DIRS = {"tools", "_build", "target"}
 
 
@@ -426,6 +438,18 @@ def main():
         if quick:
             runs.append(("wasm", quick))
         runs.append(("wasm-gc", sel))
+    # Skip external-solver packages on wasm/wasm-gc unless explicitly requested by exact path
+    explicit_pkgs = {n.rstrip("/") for n in a.tiers}
+    filtered_runs = []
+    for target, ps in runs:
+        if target in ("wasm", "wasm-gc"):
+            skipped = [p for p in ps if p in WASM_EXTERNAL_SOLVER_SKIP and p not in explicit_pkgs]
+            if skipped:
+                print(f"   skipping {len(skipped)} external-solver package(s) on {target}: " + ", ".join(skipped), flush=True)
+            ps = [p for p in ps if p not in skipped]
+        if ps:
+            filtered_runs.append((target, ps))
+    runs = filtered_runs
     if a.list:
         for target, ps in runs:
             print(f"{target}: {len(ps)} packages, {sum(w[p] for p in ps):.0f}s of tests "
