@@ -1,6 +1,9 @@
 // Translated from upstream 100/reciprocity.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/reciprocity")
+
+///|
 /// 100/reciprocity.ml:9
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -10,16 +13,13 @@ fn step_1() -> Unit raise {
 /// IN_NUMSEG_1
 fn step_2() -> Unit raise {
   let t1 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.in_numseg()])), @int.arith_tac)
-  in_numseg_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ i : Num, IN(i, op_dot_dot(1, p - 1)) == (0 < i && i < p)"), t1))
+  thm_store.set("IN_NUMSEG_1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ i : Num, IN(i, op_dot_dot(1, p - 1)) == (0 < i && i < p)"), t1))
 }
-
-///|
-let in_numseg_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_NUMSEG_1")
 
 ///|
 /// `IN_NUMSEG_1`
 pub fn in_numseg_1() -> @kernel.Thm {
-  in_numseg_1_c.get()
+  thm_store.get("IN_NUMSEG_1")
 }
 
 ///|
@@ -29,16 +29,13 @@ fn step_3() -> Unit raise {
   let t3 = @drule.match_mp(@arith.division())(t2)
   let t4 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), t3))
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@arith.even_mod()]))), t4), @int.arith_tac)
-  even_div_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) == (n == 2 * DIV(n, 2))"), t5))
+  thm_store.set("EVEN_DIV", @tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) == (n == 2 * DIV(n, 2))"), t5))
 }
-
-///|
-let even_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_DIV")
 
 ///|
 /// `EVEN_DIV`
 pub fn even_div() -> @kernel.Thm {
-  even_div_c.get()
+  thm_store.get("EVEN_DIV")
 }
 
 ///|
@@ -54,16 +51,13 @@ fn step_4() -> Unit raise {
   let t7 = @simp.rewrite_tac(@list.List([@int.cong(), @pocklington.nat_mod(), @int.arith_rule(@term_syntax.parse_term("2 + (x : Num) - 1 == x + 1"))]))
   let t6 = @tactics.repeat_tac(@tactics.strip_tac)
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@arith.le_exists(), @theorems.left_imp_exists_thm()])), t6), t7), t12), @int.arith_tac)
-  cong_minus1_square_c.set(@tactics.prove(@term_syntax.parse_term("2 <= (p : Num) → op_eq_eq((p - 1) * (p - 1), 1, mod(p))"), t13))
+  thm_store.set("CONG_MINUS1_SQUARE", @tactics.prove(@term_syntax.parse_term("2 <= (p : Num) → op_eq_eq((p - 1) * (p - 1), 1, mod(p))"), t13))
 }
-
-///|
-let cong_minus1_square_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_MINUS1_SQUARE")
 
 ///|
 /// `CONG_MINUS1_SQUARE`
 pub fn cong_minus1_square() -> @kernel.Thm {
-  cong_minus1_square_c.get()
+  thm_store.get("CONG_MINUS1_SQUARE")
 }
 
 ///|
@@ -76,16 +70,13 @@ fn step_5() -> Unit raise {
   let t15 = @tactics.match_mp_tac(@pocklington.cong_trans())
   let t14 = @simp.rewrite_tac(@list.List([@arith.exp(), @calc_num.arith(), @pocklington.cong_refl()]))
   let t20 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), @tactics.gen_tac), @tactics.disch_tac), @nums.induct_tac), t14), t15), t16), t17), t18), t19)
-  cong_exp_minus1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ n : Num, 2 <= p → op_eq_eq(EXP(p - 1, n), if EVEN(n) { 1 } else { p - 1 }, mod(p))"), t20))
+  thm_store.set("CONG_EXP_MINUS1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ n : Num, 2 <= p → op_eq_eq(EXP(p - 1, n), if EVEN(n) { 1 } else { p - 1 }, mod(p))"), t20))
 }
-
-///|
-let cong_exp_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_EXP_MINUS1")
 
 ///|
 /// `CONG_EXP_MINUS1`
 pub fn cong_exp_minus1() -> @kernel.Thm {
-  cong_exp_minus1_c.get()
+  thm_store.get("CONG_EXP_MINUS1")
 }
 
 ///|
@@ -117,16 +108,13 @@ fn step_6() -> Unit raise {
     }
   })
   let t41 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t24), t40)
-  not_cong_minus1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, 3 <= p → !op_eq_eq(p - 1, 1, mod(p))"), t41))
+  thm_store.set("NOT_CONG_MINUS1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, 3 <= p → !op_eq_eq(p - 1, 1, mod(p))"), t41))
 }
-
-///|
-let not_cong_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_CONG_MINUS1")
 
 ///|
 /// `NOT_CONG_MINUS1`
 pub fn not_cong_minus1() -> @kernel.Thm {
-  not_cong_minus1_c.get()
+  thm_store.get("NOT_CONG_MINUS1")
 }
 
 ///|
@@ -135,16 +123,13 @@ fn step_7() -> Unit raise {
   let t43 = @meson.asm_meson_tac(@list.List([@pocklington.cong_sym(), not_cong_minus1()]))
   let t42 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t42), t43)
-  cong_cond_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Bool, ∀ y : Bool, 3 <= p && op_eq_eq(if x { 1 } else { p - 1 }, if y { 1 } else { p - 1 }, mod(p)) → x == y"), t44))
+  thm_store.set("CONG_COND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Bool, ∀ y : Bool, 3 <= p && op_eq_eq(if x { 1 } else { p - 1 }, if y { 1 } else { p - 1 }, mod(p)) → x == y"), t44))
 }
-
-///|
-let cong_cond_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_COND_LEMMA")
 
 ///|
 /// `CONG_COND_LEMMA`
 pub fn cong_cond_lemma() -> @kernel.Thm {
-  cong_cond_lemma_c.get()
+  thm_store.get("CONG_COND_LEMMA")
 }
 
 ///|
@@ -154,16 +139,13 @@ fn step_8() -> Unit raise {
   let t46 = @tactics.exists_tac(@term_syntax.parse_term("CROSS((s : (A) -> Bool), (t : (B) -> Bool))"))
   let t45 = @tactics.match_mp_tac(@sets.finite_subset())
   let t48 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t45), t46), t47)
-  finite_subcross_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → FINITE({((x : A), (y : B)) | IN(x, s) && IN(y, t) && (P : (A, B) -> Bool)(x, y)})"), t48))
+  thm_store.set("FINITE_SUBCROSS", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) → FINITE({((x : A), (y : B)) | IN(x, s) && IN(y, t) && (P : (A, B) -> Bool)(x, y)})"), t48))
 }
-
-///|
-let finite_subcross_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBCROSS")
 
 ///|
 /// `FINITE_SUBCROSS`
 pub fn finite_subcross() -> @kernel.Thm {
-  finite_subcross_c.get()
+  thm_store.get("FINITE_SUBCROSS")
 }
 
 ///|
@@ -177,16 +159,13 @@ fn step_9() -> Unit raise {
   let t50 = @tactics.match_mp_tac(@sets.card_image_inj_eq())
   let t49 = @tactics.conv_tac(@equal.sym_conv)
   let t56 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t49), t50), t51), t52), t53), t54), t55)
-  card_subcross_determinate_c.set(@tactics.prove(@term_syntax.parse_term("FINITE((s : (A) -> Bool)) && FINITE((t : (B) -> Bool)) && (∀ x : A, IN(x, s) && (p : (A) -> Bool)(x) → IN((f : (A) -> B)(x), t)) → CARD({((x : A), (y : B)) | IN(x, s) && IN(y, t) && y == f(x) && p(x)}) == CARD({(x : A) | IN(x, s) && p(x)})"), t56))
+  thm_store.set("CARD_SUBCROSS_DETERMINATE", @tactics.prove(@term_syntax.parse_term("FINITE((s : (A) -> Bool)) && FINITE((t : (B) -> Bool)) && (∀ x : A, IN(x, s) && (p : (A) -> Bool)(x) → IN((f : (A) -> B)(x), t)) → CARD({((x : A), (y : B)) | IN(x, s) && IN(y, t) && y == f(x) && p(x)}) == CARD({(x : A) | IN(x, s) && p(x)})"), t56))
 }
-
-///|
-let card_subcross_determinate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_SUBCROSS_DETERMINATE")
 
 ///|
 /// `CARD_SUBCROSS_DETERMINATE`
 pub fn card_subcross_determinate() -> @kernel.Thm {
-  card_subcross_determinate_c.get()
+  thm_store.get("CARD_SUBCROSS_DETERMINATE")
 }
 
 ///|
@@ -199,16 +178,13 @@ fn step_10() -> Unit raise {
   let t58 = @tactics.exists_tac(@term_syntax.parse_term("GABS((f : ((Num, Num)) -> (Num, Num)) => ∀ x : Num, ∀ y : Num, GEQ(f((x, y)), (y, x)))"))
   let t57 = @tactics.match_mp_tac(@sets.card_image_inj_eq())
   let t63 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t57), t58), t59), t60), t61), t62)
-  card_subcross_swap_c.set(@tactics.prove(@term_syntax.parse_term("CARD({((y : Num), (x : Num)) | IN(y, op_dot_dot(1, (m : Num))) && IN(x, op_dot_dot(1, (n : Num))) && (P : (Num, Num) -> Bool)(x, y)}) == CARD({((x : Num), (y : Num)) | IN(x, op_dot_dot(1, n)) && IN(y, op_dot_dot(1, m)) && P(x, y)})"), t63))
+  thm_store.set("CARD_SUBCROSS_SWAP", @tactics.prove(@term_syntax.parse_term("CARD({((y : Num), (x : Num)) | IN(y, op_dot_dot(1, (m : Num))) && IN(x, op_dot_dot(1, (n : Num))) && (P : (Num, Num) -> Bool)(x, y)}) == CARD({((x : Num), (y : Num)) | IN(x, op_dot_dot(1, n)) && IN(y, op_dot_dot(1, m)) && P(x, y)})"), t63))
 }
-
-///|
-let card_subcross_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_SUBCROSS_SWAP")
 
 ///|
 /// `CARD_SUBCROSS_SWAP`
 pub fn card_subcross_swap() -> @kernel.Thm {
-  card_subcross_swap_c.get()
+  thm_store.get("CARD_SUBCROSS_SWAP")
 }
 
 ///|
@@ -220,16 +196,13 @@ fn step_11() -> Unit {
 ///|
 /// is_quadratic_residue
 fn step_12() -> Unit raise {
-  is_quadratic_residue_c.set(@pair.new_definition(@term_syntax.parse_term("(is_quadratic_residue : (Num, (Num, Num) -> Bool) -> Bool)((y : Num), (rel : (Num, Num) -> Bool)) == (∃ x : Num, op_eq_eq(EXP(x, 2), y, rel))")))
+  thm_store.set("is_quadratic_residue", @pair.new_definition(@term_syntax.parse_term("(is_quadratic_residue : (Num, (Num, Num) -> Bool) -> Bool)((y : Num), (rel : (Num, Num) -> Bool)) == (∃ x : Num, op_eq_eq(EXP(x, 2), y, rel))")))
 }
-
-///|
-let is_quadratic_residue_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_quadratic_residue")
 
 ///|
 /// `is_quadratic_residue`
 pub fn is_quadratic_residue() -> @kernel.Thm {
-  is_quadratic_residue_c.get()
+  thm_store.get("is_quadratic_residue")
 }
 
 ///|
@@ -245,16 +218,13 @@ fn step_13() -> Unit raise {
   let t65 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])
   let t64 = @simp.rewrite_tac(@list.List([is_quadratic_residue(), @arith.exp_2()]))
   let t74 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t64), @tactics.disch_tac), @tactics.eq_tac), t65), t68), t69), t70), @tactics.conj_tac), t73)
-  is_quadratic_residue_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, !(p == 0) && !divides(p, a) → is_quadratic_residue(a, mod(p)) == (∃ x : Num, 0 < x && x < p && op_eq_eq(EXP(x, 2), a, mod(p)))"), t74))
+  thm_store.set("IS_QUADRATIC_RESIDUE", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, !(p == 0) && !divides(p, a) → is_quadratic_residue(a, mod(p)) == (∃ x : Num, 0 < x && x < p && op_eq_eq(EXP(x, 2), a, mod(p)))"), t74))
 }
-
-///|
-let is_quadratic_residue_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IS_QUADRATIC_RESIDUE")
 
 ///|
 /// `IS_QUADRATIC_RESIDUE`
 pub fn is_quadratic_residue_v1() -> @kernel.Thm {
-  is_quadratic_residue_v1_c.get()
+  thm_store.get("IS_QUADRATIC_RESIDUE")
 }
 
 ///|
@@ -263,16 +233,13 @@ fn step_14() -> Unit raise {
   let t76 = @meson.asm_meson_tac(@list.List([@prime.coprime_prime(), @prime.divides_refl(), @prime.prime_0()]))
   let t75 = @tactics.match_mp_tac(is_quadratic_residue_v1())
   let t77 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t75), t76)
-  is_quadratic_residue_common_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && coprime((a, p)) → is_quadratic_residue(a, mod(p)) == (∃ x : Num, 0 < x && x < p && op_eq_eq(EXP(x, 2), a, mod(p)))"), t77))
+  thm_store.set("IS_QUADRATIC_RESIDUE_COMMON", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && coprime((a, p)) → is_quadratic_residue(a, mod(p)) == (∃ x : Num, 0 < x && x < p && op_eq_eq(EXP(x, 2), a, mod(p)))"), t77))
 }
-
-///|
-let is_quadratic_residue_common_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IS_QUADRATIC_RESIDUE_COMMON")
 
 ///|
 /// `IS_QUADRATIC_RESIDUE_COMMON`
 pub fn is_quadratic_residue_common() -> @kernel.Thm {
-  is_quadratic_residue_common_c.get()
+  thm_store.get("IS_QUADRATIC_RESIDUE_COMMON")
 }
 
 ///|
@@ -280,16 +247,13 @@ pub fn is_quadratic_residue_common() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t78 = @simp.simp_tac(@list.List([@pocklington.cong_add_rcancel_eq_0(), @pocklington.cong_0(), @prime.prime_divprod_eq(), @arith.add_sym()]))
   let t79 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@grobner.num_ring(@term_syntax.parse_term("EXP((x : Num) + (y : Num), 2) == y * (y + 2 * x) + EXP(x, 2)"))])), t78)
-  quadratic_residue_pair_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Num, ∀ y : Num, prime(p) → op_eq_eq(EXP(x + y, 2), EXP(x, 2), mod(p)) == (divides(p, y) || divides(p, 2 * x + y))"), t79))
+  thm_store.set("QUADRATIC_RESIDUE_PAIR_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Num, ∀ y : Num, prime(p) → op_eq_eq(EXP(x + y, 2), EXP(x, 2), mod(p)) == (divides(p, y) || divides(p, 2 * x + y))"), t79))
 }
-
-///|
-let quadratic_residue_pair_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUADRATIC_RESIDUE_PAIR_ADD")
 
 ///|
 /// `QUADRATIC_RESIDUE_PAIR_ADD`
 pub fn quadratic_residue_pair_add() -> @kernel.Thm {
-  quadratic_residue_pair_add_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_PAIR_ADD")
 }
 
 ///|
@@ -303,16 +267,13 @@ fn step_16() -> Unit raise {
   let t81 = @simp.rewrite_tac(@list.List([@arith.le_exists()]))
   let t80 = @list.List([@meson.meson_tac(@list.List([@realax.dist_sym(), @pocklington.cong_sym(), @arith.add_sym()])), @tactics.all_tac])
   let t87 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@arith.wlog_le())), @tactics.conj_tac), t80), t81), t82), t83), t84), t85), t86)
-  quadratic_residue_pair_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Num, ∀ y : Num, prime(p) → op_eq_eq(EXP(x, 2), EXP(y, 2), mod(p)) == (divides(p, x + y) || divides(p, dist((x, y))))"), t87))
+  thm_store.set("QUADRATIC_RESIDUE_PAIR", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Num, ∀ y : Num, prime(p) → op_eq_eq(EXP(x, 2), EXP(y, 2), mod(p)) == (divides(p, x + y) || divides(p, dist((x, y))))"), t87))
 }
-
-///|
-let quadratic_residue_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUADRATIC_RESIDUE_PAIR")
 
 ///|
 /// `QUADRATIC_RESIDUE_PAIR`
 pub fn quadratic_residue_pair() -> @kernel.Thm {
-  quadratic_residue_pair_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_PAIR")
 }
 
 ///|
@@ -378,16 +339,13 @@ fn step_17() -> Unit raise {
   let t89 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])
   let t88 = @tactics.repeat_tac(@tactics.strip_tac)
   let t134 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([is_quadratic_residue_common()])), t88), @tactics.eq_tac), t89), t90), t95), t96), t97), t103), t133)
-  is_quadratic_residue_pair_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && coprime((a, p)) → is_quadratic_residue(a, mod(p)) == (∃ x : Num, ∃ y : Num, 0 < x && x < p && 0 < y && y < p && x + y == p && op_eq_eq(EXP(x, 2), a, mod(p)) && op_eq_eq(EXP(y, 2), a, mod(p)) && (∀ z : Num, 0 < z && z < p && op_eq_eq(EXP(z, 2), a, mod(p)) → z == x || z == y))"), t134))
+  thm_store.set("IS_QUADRATIC_RESIDUE_PAIR", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && coprime((a, p)) → is_quadratic_residue(a, mod(p)) == (∃ x : Num, ∃ y : Num, 0 < x && x < p && 0 < y && y < p && x + y == p && op_eq_eq(EXP(x, 2), a, mod(p)) && op_eq_eq(EXP(y, 2), a, mod(p)) && (∀ z : Num, 0 < z && z < p && op_eq_eq(EXP(z, 2), a, mod(p)) → z == x || z == y))"), t134))
 }
-
-///|
-let is_quadratic_residue_pair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IS_QUADRATIC_RESIDUE_PAIR")
 
 ///|
 /// `IS_QUADRATIC_RESIDUE_PAIR`
 pub fn is_quadratic_residue_pair() -> @kernel.Thm {
-  is_quadratic_residue_pair_c.get()
+  thm_store.get("IS_QUADRATIC_RESIDUE_PAIR")
 }
 
 ///|
@@ -414,46 +372,37 @@ fn step_18() -> Unit raise {
     })(((x139 : @kernel.Thm) => @bool.mp(t138, x139))(x140))
   })
   let t151 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t141), t145), t150)
-  quadratic_residue_pair_product_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Num, 0 < x && x < p && op_eq_eq(EXP(x, 2), (a : Num), mod(p)) → op_eq_eq(x * (p - x), (p - 1) * a, mod(p))"), t151))
+  thm_store.set("QUADRATIC_RESIDUE_PAIR_PRODUCT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Num, 0 < x && x < p && op_eq_eq(EXP(x, 2), (a : Num), mod(p)) → op_eq_eq(x * (p - x), (p - 1) * a, mod(p))"), t151))
 }
-
-///|
-let quadratic_residue_pair_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUADRATIC_RESIDUE_PAIR_PRODUCT")
 
 ///|
 /// `QUADRATIC_RESIDUE_PAIR_PRODUCT`
 pub fn quadratic_residue_pair_product() -> @kernel.Thm {
-  quadratic_residue_pair_product_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_PAIR_PRODUCT")
 }
 
 ///|
 /// legendre
 fn step_19() -> Unit raise {
-  legendre_c.set(@pair.new_definition(@term_syntax.parse_term("(legendre : ((Num, Num)) -> Int)(((a : Num), (p : Num))) == (if !coprime((a, p)) { int_of_num(0) } else { if is_quadratic_residue(a, mod(p)) { int_of_num(1) } else { -int_of_num(1) } })")))
+  thm_store.set("legendre", @pair.new_definition(@term_syntax.parse_term("(legendre : ((Num, Num)) -> Int)(((a : Num), (p : Num))) == (if !coprime((a, p)) { int_of_num(0) } else { if is_quadratic_residue(a, mod(p)) { int_of_num(1) } else { -int_of_num(1) } })")))
 }
-
-///|
-let legendre_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("legendre")
 
 ///|
 /// `legendre`
 pub fn legendre() -> @kernel.Thm {
-  legendre_c.get()
+  thm_store.get("legendre")
 }
 
 ///|
 /// nproduct
 fn step_20() -> Unit raise {
-  nproduct_c.set(@pair.new_definition(@term_syntax.parse_term("(nproduct : ((_) -> Bool, (_) -> Num) -> Num) == (iterate : ((Num, Num) -> Num, (_) -> Bool, (_) -> Num) -> Num)(op_star)")))
+  thm_store.set("nproduct", @pair.new_definition(@term_syntax.parse_term("(nproduct : ((_) -> Bool, (_) -> Num) -> Num) == (iterate : ((Num, Num) -> Num, (_) -> Bool, (_) -> Num) -> Num)(op_star)")))
 }
-
-///|
-let nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nproduct")
 
 ///|
 /// `nproduct`
 pub fn nproduct() -> @kernel.Thm {
-  nproduct_c.get()
+  thm_store.get("nproduct")
 }
 
 ///|
@@ -462,16 +411,13 @@ fn step_21() -> Unit raise {
   let t153 = @simp.simp_tac(@list.List([@pocklington.cong_refl(), @pocklington.cong_mult()]))
   let t152 = @tactics.match_mp_tac(@drule.match_mp(@iterate.iterate_related())(@iterate.monoidal_mul()))
   let t154 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([nproduct()])), t152), t153)
-  cong_nproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Num, ∀ g : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → op_eq_eq(f(x), g(x), mod((n : Num)))) → op_eq_eq(nproduct(s, f), nproduct(s, g), mod(n))"), t154))
+  thm_store.set("CONG_NPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Num, ∀ g : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → op_eq_eq(f(x), g(x), mod((n : Num)))) → op_eq_eq(nproduct(s, f), nproduct(s, g), mod(n))"), t154))
 }
-
-///|
-let cong_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_NPRODUCT")
 
 ///|
 /// `CONG_NPRODUCT`
 pub fn cong_nproduct() -> @kernel.Thm {
-  cong_nproduct_c.get()
+  thm_store.get("CONG_NPRODUCT")
 }
 
 ///|
@@ -487,16 +433,13 @@ fn step_22() -> Unit raise {
   let t160 = @tactics.repeat_tac(@tactics.strip_tac)
   let t159 = @simp.simp_tac(@list.List([@iterate.nproduct_clauses(), @sets.card_clauses(), @arith.exp(), @sets.not_in_empty(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | false} == {}")), lemma1]))
   let t162 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@sets.finite_induct_strong())), t159), t160), @class.cond_cases_tac), t161)
-  nproduct_delta_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Num, ∀ s : (_) -> Bool, FINITE(s) → nproduct(s, (x : _) => if (p : (_) -> Bool)(x) { c } else { 1 }) == EXP(c, CARD({(x : _) | IN(x, s) && p(x)}))"), t162))
+  thm_store.set("NPRODUCT_DELTA_CONST", @tactics.prove(@term_syntax.parse_term("∀ c : Num, ∀ s : (_) -> Bool, FINITE(s) → nproduct(s, (x : _) => if (p : (_) -> Bool)(x) { c } else { 1 }) == EXP(c, CARD({(x : _) | IN(x, s) && p(x)}))"), t162))
 }
-
-///|
-let nproduct_delta_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_DELTA_CONST")
 
 ///|
 /// `NPRODUCT_DELTA_CONST`
 pub fn nproduct_delta_const() -> @kernel.Thm {
-  nproduct_delta_const_c.get()
+  thm_store.get("NPRODUCT_DELTA_CONST")
 }
 
 ///|
@@ -506,16 +449,13 @@ fn step_23() -> Unit raise {
   let t164 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t163 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t163), t164), t165)
-  coprime_nproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Num, ∀ p : Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → coprime((p, f(x)))) → coprime((p, nproduct(s, f)))"), t166))
+  thm_store.set("COPRIME_NPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Num, ∀ p : Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ x : _, IN(x, s) → coprime((p, f(x)))) → coprime((p, nproduct(s, f)))"), t166))
 }
-
-///|
-let coprime_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_NPRODUCT")
 
 ///|
 /// `COPRIME_NPRODUCT`
 pub fn coprime_nproduct() -> @kernel.Thm {
-  coprime_nproduct_c.get()
+  thm_store.get("COPRIME_NPRODUCT")
 }
 
 ///|
@@ -524,16 +464,13 @@ fn step_24() -> Unit raise {
   let t168 = @simp.rewrite_tac(@list.List([@iterate.in_numseg()]))
   let t167 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))")), @iterate.nproduct_clauses(), @iterate.finite_numseg()]))
   let t169 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.fact(), @iterate.numseg_clauses(), @calc_num.arith(), @iterate.nproduct_clauses()]))), t167), t168), @int.arith_tac)
-  fact_nproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, FACT(n) == nproduct(op_dot_dot(1, n), (i : Num) => i)"), t169))
+  thm_store.set("FACT_NPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, FACT(n) == nproduct(op_dot_dot(1, n), (i : Num) => i)"), t169))
 }
-
-///|
-let fact_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_NPRODUCT")
 
 ///|
 /// `FACT_NPRODUCT`
 pub fn fact_nproduct() -> @kernel.Thm {
-  fact_nproduct_c.get()
+  thm_store.get("FACT_NPRODUCT")
 }
 
 ///|
@@ -690,16 +627,13 @@ fn step_25() -> Unit raise {
   let t171 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t170 = @tactics.match_mp_tac(@arith.num_wf())
   let t284 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t170), t171), @tactics.disch_tac), t172), @tactics.gen_tac), t173), t174), t175), t176), @tactics.strip_tac), t182), t189), t190), t197), t198), t199), t200), t208), t213), t214), @tactics.ants_tac), t264), @tactics.disch_tac), t265), t272), t273), t274), t280), t281), @tactics.disch_tac), t282), t283)
-  nproduct_pairup_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ r : Num, ∀ n : Num, ∀ s : (A) -> Bool, ∀ k : Num, HAS_SIZE(s, 2 * n) && (∀ x : A, IN(x, s) → existsunique((y : A) => IN(y, s) && !(y == x) && op_eq_eq(f(x) * f(y), k, mod(r)))) → op_eq_eq(nproduct(s, f), EXP(k, n), mod(r))"), t284))
+  thm_store.set("NPRODUCT_PAIRUP_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ r : Num, ∀ n : Num, ∀ s : (A) -> Bool, ∀ k : Num, HAS_SIZE(s, 2 * n) && (∀ x : A, IN(x, s) → existsunique((y : A) => IN(y, s) && !(y == x) && op_eq_eq(f(x) * f(y), k, mod(r)))) → op_eq_eq(nproduct(s, f), EXP(k, n), mod(r))"), t284))
 }
-
-///|
-let nproduct_pairup_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_PAIRUP_INDUCT")
 
 ///|
 /// `NPRODUCT_PAIRUP_INDUCT`
 pub fn nproduct_pairup_induct() -> @kernel.Thm {
-  nproduct_pairup_induct_c.get()
+  thm_store.get("NPRODUCT_PAIRUP_INDUCT")
 }
 
 ///|
@@ -736,16 +670,13 @@ fn step_26() -> Unit raise {
   let t286 = @simp.once_rewrite_tac(@list.List([@pocklington.cong_sym()]))
   let t285 = @simp.rewrite_tac(@list.List([fact_nproduct()]))
   let t311 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t285), t286), t287), @tactics.conj_tac), t297), t298), t299), t301), t302), t305), t306), t307), t308), @tactics.ap_term_tac), t309), t310)
-  quadratic_nonresidue_fact_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && ODD(p) && coprime((a, p)) && !is_quadratic_residue(a, mod(p)) → op_eq_eq(EXP(a, DIV(p - 1, 2)), FACT(p - 1), mod(p))"), t311))
+  thm_store.set("QUADRATIC_NONRESIDUE_FACT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && ODD(p) && coprime((a, p)) && !is_quadratic_residue(a, mod(p)) → op_eq_eq(EXP(a, DIV(p - 1, 2)), FACT(p - 1), mod(p))"), t311))
 }
-
-///|
-let quadratic_nonresidue_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUADRATIC_NONRESIDUE_FACT")
 
 ///|
 /// `QUADRATIC_NONRESIDUE_FACT`
 pub fn quadratic_nonresidue_fact() -> @kernel.Thm {
-  quadratic_nonresidue_fact_c.get()
+  thm_store.get("QUADRATIC_NONRESIDUE_FACT")
 }
 
 ///|
@@ -823,16 +754,13 @@ fn step_27() -> Unit raise {
   let t313 = @tactics.subgoal_then(@term_syntax.parse_term("3 <= (p : Num) && !(p == 0)"), @tactics.strip_assume_tac)
   let t312 = @simp.once_rewrite_tac(@list.List([@pocklington.cong_sym()]))
   let t373 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t312), t313), t323), t324), t325), t327), @tactics.strip_tac), t331), t332), t337), @tactics.ants_tac), t356), t358), t359), t365), t366), t369), t370), t371), t372)
-  quadratic_residue_fact_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && ODD(p) && coprime((a, p)) && is_quadratic_residue(a, mod(p)) → op_eq_eq(EXP(a, DIV(p - 1, 2)), FACT(p - 2), mod(p))"), t373))
+  thm_store.set("QUADRATIC_RESIDUE_FACT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && ODD(p) && coprime((a, p)) && is_quadratic_residue(a, mod(p)) → op_eq_eq(EXP(a, DIV(p - 1, 2)), FACT(p - 2), mod(p))"), t373))
 }
-
-///|
-let quadratic_residue_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUADRATIC_RESIDUE_FACT")
 
 ///|
 /// `QUADRATIC_RESIDUE_FACT`
 pub fn quadratic_residue_fact() -> @kernel.Thm {
-  quadratic_residue_fact_c.get()
+  thm_store.get("QUADRATIC_RESIDUE_FACT")
 }
 
 ///|
@@ -860,16 +788,13 @@ fn step_28() -> Unit raise {
   })
   let t374 = @simp.once_rewrite_tac(@list.List([@pocklington.cong_sym()]))
   let t390 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t374), t384), t386), t388), t389)
-  wilson_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → op_eq_eq(FACT(p - 2), 1, mod(p))"), t390))
+  thm_store.set("WILSON_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → op_eq_eq(FACT(p - 2), 1, mod(p))"), t390))
 }
-
-///|
-let wilson_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WILSON_LEMMA")
 
 ///|
 /// `WILSON_LEMMA`
 pub fn wilson_lemma() -> @kernel.Thm {
-  wilson_lemma_c.get()
+  thm_store.get("WILSON_LEMMA")
 }
 
 ///|
@@ -877,16 +802,13 @@ pub fn wilson_lemma() -> @kernel.Thm {
 fn step_29() -> Unit raise {
   let t391 = @meson.meson_tac(@list.List([@pocklington.cong_mult(), @arith.mult_clauses(), wilson_lemma(), @pocklington.cong_refl()]))
   let t392 = @tactics.then_tac(@simp.simp_tac(@list.List([@arith.fact(), @prime.prime_ge_2(), @int.arith_rule(@term_syntax.parse_term("2 <= (p : Num) → p - 1 == SUC(p - 2)"))])), t391)
-  wilson_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t392))
+  thm_store.set("WILSON_IMP", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t392))
 }
-
-///|
-let wilson_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WILSON_IMP")
 
 ///|
 /// `WILSON_IMP`
 pub fn wilson_imp() -> @kernel.Thm {
-  wilson_imp_c.get()
+  thm_store.get("WILSON_IMP")
 }
 
 ///|
@@ -955,16 +877,13 @@ fn step_30() -> Unit raise {
   })
   let t393 = @simp.simp_tac(@list.List([wilson_imp()]))
   let t441 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)")), @tactics.disch_tac), @tactics.eq_tac), t393), t399), t400), t406), t407), t408), t410), t411), t412), t413), t419), t420), t423), t427), t431), @tactics.disch_tac), t435), t440)
-  wilson_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, !(p == 1) → prime(p) == op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t441))
+  thm_store.set("WILSON", @tactics.prove(@term_syntax.parse_term("∀ p : Num, !(p == 1) → prime(p) == op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t441))
 }
-
-///|
-let wilson_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WILSON")
 
 ///|
 /// `WILSON`
 pub fn wilson() -> @kernel.Thm {
-  wilson_c.get()
+  thm_store.get("WILSON")
 }
 
 ///|
@@ -989,16 +908,13 @@ fn step_31() -> Unit raise {
     t449(t448(x450))
   })
   let t455 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t451), t452), t453), t454)
-  euler_criterion_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && coprime((a, p)) → op_eq_eq(EXP(a, DIV(p - 1, 2)), if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 }, mod(p))"), t455))
+  thm_store.set("EULER_CRITERION", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && coprime((a, p)) → op_eq_eq(EXP(a, DIV(p - 1, 2)), if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 }, mod(p))"), t455))
 }
-
-///|
-let euler_criterion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_CRITERION")
 
 ///|
 /// `EULER_CRITERION`
 pub fn euler_criterion() -> @kernel.Thm {
-  euler_criterion_c.get()
+  thm_store.get("EULER_CRITERION")
 }
 
 ///|
@@ -1121,16 +1037,13 @@ fn step_32() -> Unit raise {
     })(t459(x460))
   })
   let t545 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t461), t469), t470), t471), t472), t473), t474), @tactics.conj_tac), t488), t490), t491), t492), t493), t494), t495), t496), t497), t503), t504), t508), t509), t521), t522), t523), t529), t530), @tactics.strip_tac), t531), t537), t538), t544), @int.arith_tac)
-  gauss_lemma_1_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → nproduct(op_dot_dot(1, r), (x : Num) => LET((b : Num) => LET_END(if b <= r { b } else { p - b }), MOD(a * x, p))) == nproduct(op_dot_dot(1, r), (x : Num) => x)"), t545))
+  thm_store.set("GAUSS_LEMMA_1", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → nproduct(op_dot_dot(1, r), (x : Num) => LET((b : Num) => LET_END(if b <= r { b } else { p - b }), MOD(a * x, p))) == nproduct(op_dot_dot(1, r), (x : Num) => x)"), t545))
 }
-
-///|
-let gauss_lemma_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA_1")
 
 ///|
 /// `GAUSS_LEMMA_1`
 pub fn gauss_lemma_1() -> @kernel.Thm {
-  gauss_lemma_1_c.get()
+  thm_store.get("GAUSS_LEMMA_1")
 }
 
 ///|
@@ -1199,16 +1112,13 @@ fn step_33() -> Unit raise {
   let t547 = @tactics.match_mp_tac(@pocklington.cong_trans())
   let t546 = @simp.abbrev_tac(@term_syntax.parse_term("(s : (Num) -> Bool) == {(x : Num) | IN(x, op_dot_dot(1, (r : Num))) && MOD((a : Num) * x, (p : Num)) <= r}"))
   let t598 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t546), t547), t548), @tactics.conj_tac), t584), t585), t586), @tactics.conj_tac), t592), t593), t594), @tactics.conj_tac), t597)
-  gauss_lemma_2_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → op_eq_eq(nproduct(op_dot_dot(1, r), (x : Num) => LET((b : Num) => LET_END(if b <= r { b } else { p - b }), MOD(a * x, p))), EXP(p - 1, CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)})) * (EXP(a, r) * nproduct(op_dot_dot(1, r), (x : Num) => x)), mod(p))"), t598))
+  thm_store.set("GAUSS_LEMMA_2", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → op_eq_eq(nproduct(op_dot_dot(1, r), (x : Num) => LET((b : Num) => LET_END(if b <= r { b } else { p - b }), MOD(a * x, p))), EXP(p - 1, CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)})) * (EXP(a, r) * nproduct(op_dot_dot(1, r), (x : Num) => x)), mod(p))"), t598))
 }
-
-///|
-let gauss_lemma_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA_2")
 
 ///|
 /// `GAUSS_LEMMA_2`
 pub fn gauss_lemma_2() -> @kernel.Thm {
-  gauss_lemma_2_c.get()
+  thm_store.get("GAUSS_LEMMA_2")
 }
 
 ///|
@@ -1236,16 +1146,13 @@ fn step_34() -> Unit raise {
   let t600 = @tactics.exists_tac(@term_syntax.parse_term("EXP((p : Num) - 1, CARD({(x : Num) | IN(x, op_dot_dot(1, (r : Num))) && r < MOD((a : Num) * x, p)})) * EXP(a, r)"))
   let t599 = @tactics.match_mp_tac(@pocklington.cong_trans())
   let t619 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t599), t600), t601), @tactics.conj_tac), t607), t608), t609), t611), t612), t613), t614), t615), t616), t617), t618), @int.asm_arith_tac)
-  gauss_lemma_3_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → op_eq_eq(EXP(p - 1, CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)})) * (if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 }), 1, mod(p))"), t619))
+  thm_store.set("GAUSS_LEMMA_3", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → op_eq_eq(EXP(p - 1, CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)})) * (if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 }), 1, mod(p))"), t619))
 }
-
-///|
-let gauss_lemma_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA_3")
 
 ///|
 /// `GAUSS_LEMMA_3`
 pub fn gauss_lemma_3() -> @kernel.Thm {
-  gauss_lemma_3_c.get()
+  thm_store.get("GAUSS_LEMMA_3")
 }
 
 ///|
@@ -1257,16 +1164,13 @@ fn step_35() -> Unit raise {
   let t621 = @tactics.exists_tac(@term_syntax.parse_term("EXP((p : Num) - 1, CARD({(x : Num) | IN(x, op_dot_dot(1, (r : Num))) && r < MOD((a : Num) * x, p)})) * (if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 })"))
   let t620 = @tactics.match_mp_tac(@pocklington.cong_trans())
   let t625 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t620), t621), t622), t623), t624)
-  gauss_lemma_4_c.set(@tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → op_eq_eq((if EVEN(CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)})) { 1 } else { p - 1 }) * (if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 }), 1, mod(p))"), t625))
+  thm_store.set("GAUSS_LEMMA_4", @tactics.prove(@term_syntax.parse_term("prime((p : Num)) && coprime(((a : Num), p)) && 2 * (r : Num) + 1 == p → op_eq_eq((if EVEN(CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)})) { 1 } else { p - 1 }) * (if is_quadratic_residue(a, mod(p)) { 1 } else { p - 1 }), 1, mod(p))"), t625))
 }
-
-///|
-let gauss_lemma_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA_4")
 
 ///|
 /// `GAUSS_LEMMA_4`
 pub fn gauss_lemma_4() -> @kernel.Thm {
-  gauss_lemma_4_c.get()
+  thm_store.get("GAUSS_LEMMA_4")
 }
 
 ///|
@@ -1297,16 +1201,13 @@ fn step_36() -> Unit raise {
   let t627 = @tactics.exists_tac(@term_syntax.parse_term("(p : Num)"))
   let t626 = @tactics.match_mp_tac(cong_cond_lemma())
   let t645 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t626), t627), @tactics.conj_tac), t644)
-  gauss_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, ∀ r : Num, prime(p) && coprime((a, p)) && 2 * r + 1 == p → is_quadratic_residue(a, mod(p)) == EVEN(CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)}))"), t645))
+  thm_store.set("GAUSS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ p : Num, ∀ r : Num, prime(p) && coprime((a, p)) && 2 * r + 1 == p → is_quadratic_residue(a, mod(p)) == EVEN(CARD({(x : Num) | IN(x, op_dot_dot(1, r)) && r < MOD(a * x, p)}))"), t645))
 }
-
-///|
-let gauss_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA")
 
 ///|
 /// `GAUSS_LEMMA`
 pub fn gauss_lemma() -> @kernel.Thm {
-  gauss_lemma_c.get()
+  thm_store.get("GAUSS_LEMMA")
 }
 
 ///|
@@ -1441,16 +1342,13 @@ fn step_37() -> Unit raise {
   let t649 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(q : Num)"), t648, t647]), gauss_lemma()))
   let t646 = @tactics.repeat_tac(@tactics.strip_tac)
   let t743 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@prime.coprime_sym()])), t646), t649), t650), t652), @tactics.ap_term_tac), t653), t654), @tactics.conj_tac), t742)
-  gauss_lemma_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ s : Num, prime(p) && prime(q) && coprime((p, q)) && 2 * r + 1 == p && 2 * s + 1 == q → is_quadratic_residue(q, mod(p)) == EVEN(CARD({((x : Num), (y : Num)) | IN(x, op_dot_dot(1, r)) && IN(y, op_dot_dot(1, s)) && q * x < p * y && p * y <= q * x + r}))"), t743))
+  thm_store.set("GAUSS_LEMMA_SYM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ s : Num, prime(p) && prime(q) && coprime((p, q)) && 2 * r + 1 == p && 2 * s + 1 == q → is_quadratic_residue(q, mod(p)) == EVEN(CARD({((x : Num), (y : Num)) | IN(x, op_dot_dot(1, r)) && IN(y, op_dot_dot(1, s)) && q * x < p * y && p * y <= q * x + r}))"), t743))
 }
-
-///|
-let gauss_lemma_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA_SYM")
 
 ///|
 /// `GAUSS_LEMMA_SYM`
 pub fn gauss_lemma_sym() -> @kernel.Thm {
-  gauss_lemma_sym_c.get()
+  thm_store.get("GAUSS_LEMMA_SYM")
 }
 
 ///|
@@ -1477,16 +1375,13 @@ fn step_38() -> Unit raise {
   let t746 = @term_syntax.parse_term("(p : Num)")
   let t747 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(q : Num)"), t746, t745, t744]), gauss_lemma_sym()))
   let t760 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t747), t748), t749), t753), @tactics.ap_term_tac), t757), @tactics.ap_term_tac), t758), t759)
-  gauss_lemma_sym_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ s : Num, prime(p) && prime(q) && coprime((p, q)) && 2 * r + 1 == p && 2 * s + 1 == q → is_quadratic_residue(p, mod(q)) == EVEN(CARD({((x : Num), (y : Num)) | IN(x, op_dot_dot(1, r)) && IN(y, op_dot_dot(1, s)) && p * y < q * x && q * x <= p * y + s}))"), t760))
+  thm_store.set("GAUSS_LEMMA_SYM'", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ s : Num, prime(p) && prime(q) && coprime((p, q)) && 2 * r + 1 == p && 2 * s + 1 == q → is_quadratic_residue(p, mod(q)) == EVEN(CARD({((x : Num), (y : Num)) | IN(x, op_dot_dot(1, r)) && IN(y, op_dot_dot(1, s)) && p * y < q * x && q * x <= p * y + s}))"), t760))
 }
-
-///|
-let gauss_lemma_sym_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GAUSS_LEMMA_SYM'")
 
 ///|
 /// `GAUSS_LEMMA_SYM'`
 pub fn gauss_lemma_sym_p() -> @kernel.Thm {
-  gauss_lemma_sym_p_c.get()
+  thm_store.get("GAUSS_LEMMA_SYM'")
 }
 
 ///|
@@ -1544,16 +1439,13 @@ fn step_39() -> Unit raise {
     @tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@equal.ap_term(@term_syntax.parse_term("EVEN"), th)), t763), t764)
   })
   let t799 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t765), t766), t776), t783), t784), t789), t796), t797), t798)
-  reciprocity_set_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : ((Num, Num)) -> Bool, ∀ b : ((Num, Num)) -> Bool, ∀ c : ((Num, Num)) -> Bool, ∀ d : ((Num, Num)) -> Bool, ∀ r : Num, ∀ s : Num, UNION(a, UNION(b, UNION(c, d))) == CROSS(op_dot_dot(1, r), op_dot_dot(1, s)) && PAIRWISE(DISJOINT, [a, b, c, d]) && CARD(b) == CARD(c) → (EVEN(CARD(a)) == EVEN(CARD(d))) == !(ODD(r) && ODD(s))"), t799))
+  thm_store.set("RECIPROCITY_SET_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : ((Num, Num)) -> Bool, ∀ b : ((Num, Num)) -> Bool, ∀ c : ((Num, Num)) -> Bool, ∀ d : ((Num, Num)) -> Bool, ∀ r : Num, ∀ s : Num, UNION(a, UNION(b, UNION(c, d))) == CROSS(op_dot_dot(1, r), op_dot_dot(1, s)) && PAIRWISE(DISJOINT, [a, b, c, d]) && CARD(b) == CARD(c) → (EVEN(CARD(a)) == EVEN(CARD(d))) == !(ODD(r) && ODD(s))"), t799))
 }
-
-///|
-let reciprocity_set_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RECIPROCITY_SET_LEMMA")
 
 ///|
 /// `RECIPROCITY_SET_LEMMA`
 pub fn reciprocity_set_lemma() -> @kernel.Thm {
-  reciprocity_set_lemma_c.get()
+  thm_store.get("RECIPROCITY_SET_LEMMA")
 }
 
 ///|
@@ -1635,16 +1527,13 @@ fn step_40() -> Unit raise {
   let t802 = @term_syntax.parse_term("(q : Num)")
   let t803 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Num)"), t802, t801, t800]), gauss_lemma_sym()))
   let t864 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t803), t807), t808), t809), t810), t814), t815), t816), t817), t818), t819), t863)
-  reciprocity_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ s : Num, prime(p) && prime(q) && coprime((p, q)) && 2 * r + 1 == p && 2 * s + 1 == q → (is_quadratic_residue(q, mod(p)) == is_quadratic_residue(p, mod(q))) == !(ODD(r) && ODD(s))"), t864))
+  thm_store.set("RECIPROCITY_SIMPLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ r : Num, ∀ s : Num, prime(p) && prime(q) && coprime((p, q)) && 2 * r + 1 == p && 2 * s + 1 == q → (is_quadratic_residue(q, mod(p)) == is_quadratic_residue(p, mod(q))) == !(ODD(r) && ODD(s))"), t864))
 }
-
-///|
-let reciprocity_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RECIPROCITY_SIMPLE")
 
 ///|
 /// `RECIPROCITY_SIMPLE`
 pub fn reciprocity_simple() -> @kernel.Thm {
-  reciprocity_simple_c.get()
+  thm_store.get("RECIPROCITY_SIMPLE")
 }
 
 ///|
@@ -1683,16 +1572,13 @@ fn step_41() -> Unit raise {
     }
   }, @list.List([@term_syntax.parse_term("ODD((q : Num))"), t868]))
   let t893 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t869), t870), t872), t873), t877), t878), t882), t883), t884), t886), t887), t888), t890), t891), t892)
-  reciprocity_legendre_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, prime(p) && prime(q) && ODD(p) && ODD(q) && !(p == q) → legendre((p, q)) * legendre((q, p)) == pow(-int_of_num(1), DIV(p - 1, 2) * DIV(q - 1, 2))"), t893))
+  thm_store.set("RECIPROCITY_LEGENDRE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, prime(p) && prime(q) && ODD(p) && ODD(q) && !(p == q) → legendre((p, q)) * legendre((q, p)) == pow(-int_of_num(1), DIV(p - 1, 2) * DIV(q - 1, 2))"), t893))
 }
-
-///|
-let reciprocity_legendre_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RECIPROCITY_LEGENDRE")
 
 ///|
 /// `RECIPROCITY_LEGENDRE`
 pub fn reciprocity_legendre() -> @kernel.Thm {
-  reciprocity_legendre_c.get()
+  thm_store.get("RECIPROCITY_LEGENDRE")
 }
 
 ///|

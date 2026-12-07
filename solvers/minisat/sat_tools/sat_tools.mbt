@@ -1,6 +1,9 @@
 // Translated from upstream Minisat/sat_tools.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Minisat/sat_tools")
+
+///|
 /// `substringContains`
 pub fn substringcontains(x1 : String, x2 : String) -> Bool {
   x2.contains(x1)
@@ -143,46 +146,37 @@ pub fn satoracle(x13 : @sat_solvers.SatSolver, x14 : @kernel.Term) -> @kernel.Th
 ///|
 /// EQT_Imp1
 fn step_3() -> Unit raise {
-  eqt_imp1_c.set(@class.taut(@term_syntax.parse_term("∀ b : Bool, b → b == true")))
+  thm_store.set("EQT_Imp1", @class.taut(@term_syntax.parse_term("∀ b : Bool, b → b == true")))
 }
-
-///|
-let eqt_imp1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQT_Imp1")
 
 ///|
 /// `EQT_Imp1`
 pub fn eqt_imp1() -> @kernel.Thm {
-  eqt_imp1_c.get()
+  thm_store.get("EQT_Imp1")
 }
 
 ///|
 /// EQF_Imp1
 fn step_4() -> Unit raise {
-  eqf_imp1_c.set(@class.taut(@term_syntax.parse_term("∀ b : Bool, !b → b == false")))
+  thm_store.set("EQF_Imp1", @class.taut(@term_syntax.parse_term("∀ b : Bool, !b → b == false")))
 }
-
-///|
-let eqf_imp1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQF_Imp1")
 
 ///|
 /// `EQF_Imp1`
 pub fn eqf_imp1() -> @kernel.Thm {
-  eqf_imp1_c.get()
+  thm_store.get("EQF_Imp1")
 }
 
 ///|
 /// EQT_Imp2
 fn step_5() -> Unit raise {
-  eqt_imp2_c.set(@class.taut(@term_syntax.parse_term("∀ b : Bool, b == true → b")))
+  thm_store.set("EQT_Imp2", @class.taut(@term_syntax.parse_term("∀ b : Bool, b == true → b")))
 }
-
-///|
-let eqt_imp2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQT_Imp2")
 
 ///|
 /// `EQT_Imp2`
 pub fn eqt_imp2() -> @kernel.Thm {
-  eqt_imp2_c.get()
+  thm_store.get("EQT_Imp2")
 }
 
 ///|

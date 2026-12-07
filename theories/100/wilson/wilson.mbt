@@ -1,6 +1,9 @@
 // Translated from upstream 100/wilson.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/wilson")
+
+///|
 /// 100/wilson.ml:8
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -12,16 +15,13 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@iterate.in_numseg()]))
   let t1 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))")), @iterate.nproduct_clauses(), @iterate.finite_numseg()]))
   let t3 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.fact(), @iterate.numseg_clauses(), @calc_num.arith(), @iterate.nproduct_clauses()]))), t1), t2), @int.arith_tac)
-  fact_nproduct_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, FACT(n) == nproduct(op_dot_dot(1, n), (i : Num) => i)"), t3))
+  thm_store.set("FACT_NPRODUCT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, FACT(n) == nproduct(op_dot_dot(1, n), (i : Num) => i)"), t3))
 }
-
-///|
-let fact_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_NPRODUCT")
 
 ///|
 /// `FACT_NPRODUCT`
 pub fn fact_nproduct() -> @kernel.Thm {
-  fact_nproduct_c.get()
+  thm_store.get("FACT_NPRODUCT")
 }
 
 ///|
@@ -33,16 +33,13 @@ fn step_3() -> Unit raise {
   let t5 = @simp.asm_rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), @iterate.numseg_clauses()]))
   let t4 = @tactics.disj_cases_tac(@int.arith_rule(@term_syntax.parse_term("(n : Num) == 0 || 1 <= n")))
   let t9 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([fact_nproduct()]))), t4), t5), t6), t7), t8), @int.arith_tac)
-  fact_nproduct_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, FACT(n) == nproduct(op_dot_dot(2, n), (i : Num) => i)"), t9))
+  thm_store.set("FACT_NPRODUCT_ALT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, FACT(n) == nproduct(op_dot_dot(2, n), (i : Num) => i)"), t9))
 }
-
-///|
-let fact_nproduct_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_NPRODUCT_ALT")
 
 ///|
 /// `FACT_NPRODUCT_ALT`
 pub fn fact_nproduct_alt() -> @kernel.Thm {
-  fact_nproduct_alt_c.get()
+  thm_store.get("FACT_NPRODUCT_ALT")
 }
 
 ///|
@@ -159,16 +156,13 @@ fn step_4() -> Unit raise {
   let t11 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t10 = @tactics.match_mp_tac(@arith.num_wf())
   let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t10), t11), @tactics.disch_tac), t12), t13), t14), @tactics.strip_tac), t15), t16), t22), t29), t30), t37), t38), t39), t40), t47), @tactics.ants_tac), t86), @tactics.disch_tac), t90), t91), t92), t93), t94), t95), t96), t97)
-  nproduct_pairup_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ r : Num, ∀ n : Num, ∀ s : (A) -> Bool, FINITE(s) && CARD(s) == n && (∀ x : A, IN(x, s) → existsunique((y : A) => IN(y, s) && !(y == x) && op_eq_eq(f(x) * f(y), 1, mod(r)))) → op_eq_eq(nproduct(s, f), 1, mod(r))"), t98))
+  thm_store.set("NPRODUCT_PAIRUP_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ r : Num, ∀ n : Num, ∀ s : (A) -> Bool, FINITE(s) && CARD(s) == n && (∀ x : A, IN(x, s) → existsunique((y : A) => IN(y, s) && !(y == x) && op_eq_eq(f(x) * f(y), 1, mod(r)))) → op_eq_eq(nproduct(s, f), 1, mod(r))"), t98))
 }
-
-///|
-let nproduct_pairup_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_PAIRUP_INDUCT")
 
 ///|
 /// `NPRODUCT_PAIRUP_INDUCT`
 pub fn nproduct_pairup_induct() -> @kernel.Thm {
-  nproduct_pairup_induct_c.get()
+  thm_store.get("NPRODUCT_PAIRUP_INDUCT")
 }
 
 ///|
@@ -178,16 +172,13 @@ fn step_5() -> Unit raise {
   let t100 = @tactics.exists_tac(@term_syntax.parse_term("CARD((s : (A) -> Bool))"))
   let t99 = @tactics.match_mp_tac(nproduct_pairup_induct())
   let t102 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t99), t100), t101)
-  nproduct_pairup_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ r : Num, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → existsunique((y : A) => IN(y, s) && !(y == x) && op_eq_eq(f(x) * f(y), 1, mod(r)))) → op_eq_eq(nproduct(s, f), 1, mod(r))"), t102))
+  thm_store.set("NPRODUCT_PAIRUP", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Num, ∀ r : Num, ∀ s : (A) -> Bool, FINITE(s) && (∀ x : A, IN(x, s) → existsunique((y : A) => IN(y, s) && !(y == x) && op_eq_eq(f(x) * f(y), 1, mod(r)))) → op_eq_eq(nproduct(s, f), 1, mod(r))"), t102))
 }
-
-///|
-let nproduct_pairup_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NPRODUCT_PAIRUP")
 
 ///|
 /// `NPRODUCT_PAIRUP`
 pub fn nproduct_pairup() -> @kernel.Thm {
-  nproduct_pairup_c.get()
+  thm_store.get("NPRODUCT_PAIRUP")
 }
 
 ///|
@@ -352,16 +343,13 @@ fn step_6() -> Unit raise {
   let t104 = @list.List([@meson.asm_meson_tac(@list.List([@prime.prime_0()])), @tactics.all_tac])
   let t103 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Num) == 0"))
   let t230 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t103), t104), t105), t106), t107), t110), t114), t117), t121), t122), t123), t124), t125), t126), t127), @tactics.strip_tac), t129), t130), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t131), t132), @tactics.conj_tac), t136), t137), t138), t139), t229)
-  wilson_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t230))
+  thm_store.set("WILSON", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t230))
 }
-
-///|
-let wilson_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WILSON")
 
 ///|
 /// `WILSON`
 pub fn wilson() -> @kernel.Thm {
-  wilson_c.get()
+  thm_store.get("WILSON")
 }
 
 ///|
@@ -430,16 +418,13 @@ fn step_7() -> Unit raise {
   })
   let t231 = @simp.simp_tac(@list.List([wilson()]))
   let t279 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)")), @tactics.disch_tac), @tactics.eq_tac), t231), t237), t238), t244), t245), t246), t248), t249), t250), t251), t257), t258), t261), t265), t269), @tactics.disch_tac), t273), t278)
-  wilson_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, !(p == 1) → prime(p) == op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t279))
+  thm_store.set("WILSON_EQ", @tactics.prove(@term_syntax.parse_term("∀ p : Num, !(p == 1) → prime(p) == op_eq_eq(FACT(p - 1), p - 1, mod(p))"), t279))
 }
-
-///|
-let wilson_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WILSON_EQ")
 
 ///|
 /// `WILSON_EQ`
 pub fn wilson_eq() -> @kernel.Thm {
-  wilson_eq_c.get()
+  thm_store.get("WILSON_EQ")
 }
 
 ///|

@@ -1,18 +1,18 @@
 // Translated from upstream Multivariate/lpspaces.ml; edit this file directly.
 
 ///|
-/// lspace
-fn step_1() -> Unit raise {
-  lspace_c.set(@pair.new_definition(@term_syntax.parse_term("(lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)((s : (Cart[Real, M]) -> Bool), (p : Real)) == {(f : (Cart[Real, M]) -> Cart[Real, N]) | measurable_on(f, s) && integrable_on((x : Cart[Real, M]) => lift(rpow(norm(f(x)), p)), s)}")))
-}
+let thm_store : @theory.Store = @theory.store("Multivariate/lpspaces")
 
 ///|
-let lspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lspace")
+/// lspace
+fn step_1() -> Unit raise {
+  thm_store.set("lspace", @pair.new_definition(@term_syntax.parse_term("(lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)((s : (Cart[Real, M]) -> Bool), (p : Real)) == {(f : (Cart[Real, M]) -> Cart[Real, N]) | measurable_on(f, s) && integrable_on((x : Cart[Real, M]) => lift(rpow(norm(f(x)), p)), s)}")))
+}
 
 ///|
 /// `lspace`
 pub fn lspace() -> @kernel.Thm {
-  lspace_c.get()
+  thm_store.get("lspace")
 }
 
 ///|
@@ -20,16 +20,13 @@ pub fn lspace() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([@integration.absolutely_integrable_eq_integrable_pos(), @vectors.lift_drop(), @transcendentals.rpow_pos_le(), @vectors.norm_pos_le()]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([lspace()])), t1)
-  lspace_alt_c.set(@tactics.prove(@term_syntax.parse_term("lspace((s : (Cart[Real, M]) -> Bool), (p : Real)) == {(f : (Cart[Real, M]) -> Cart[Real, N]) | measurable_on(f, s) && absolutely_integrable_on((x : Cart[Real, M]) => lift(rpow(norm(f(x)), p)), s)}"), t2))
+  thm_store.set("LSPACE_ALT", @tactics.prove(@term_syntax.parse_term("lspace((s : (Cart[Real, M]) -> Bool), (p : Real)) == {(f : (Cart[Real, M]) -> Cart[Real, N]) | measurable_on(f, s) && absolutely_integrable_on((x : Cart[Real, M]) => lift(rpow(norm(f(x)), p)), s)}"), t2))
 }
-
-///|
-let lspace_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_ALT")
 
 ///|
 /// `LSPACE_ALT`
 pub fn lspace_alt() -> @kernel.Thm {
-  lspace_alt_c.get()
+  thm_store.get("LSPACE_ALT")
 }
 
 ///|
@@ -40,32 +37,26 @@ fn step_3() -> Unit raise {
   let t4 = @class.asm_cases_tac(@term_syntax.parse_term("measurable((s : (Cart[Real, M]) -> Bool))"))
   let t3 = @simp.rewrite_tac(@list.List([@measure.integrable_on_const(), @vectors.vec_eq(), @calc_num.arith_eq()]))
   let t7 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @transcendentals.rpow_pow(), @realax.real_pow(), @vectors.norm_0(), @vectors.lift_num()])), @tactics.gen_tac), t3), t4), t5), t6)
-  lspace_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, lspace(s, real_of_num(0)) == (if measurable(s) { {(f : (Cart[Real, M]) -> Cart[Real, N]) | measurable_on(f, s)} } else { {} })"), t7))
+  thm_store.set("LSPACE_ZERO", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, lspace(s, real_of_num(0)) == (if measurable(s) { {(f : (Cart[Real, M]) -> Cart[Real, N]) | measurable_on(f, s)} } else { {} })"), t7))
 }
-
-///|
-let lspace_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_ZERO")
 
 ///|
 /// `LSPACE_ZERO`
 pub fn lspace_zero() -> @kernel.Thm {
-  lspace_zero_c.get()
+  thm_store.get("LSPACE_ZERO")
 }
 
 ///|
 /// LSPACE_CONST
 fn step_4() -> Unit raise {
   let t8 = @simp.simp_tac(@list.List([lspace(), @sets.in_elim_thm(), @measure.integrable_on_const(), @measure.integrable_imp_measurable()]))
-  lspace_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ c : Cart[Real, _], measurable(s) → IN((x : Cart[Real, _]) => c, lspace(s, p))"), t8))
+  thm_store.set("LSPACE_CONST", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ c : Cart[Real, _], measurable(s) → IN((x : Cart[Real, _]) => c, lspace(s, p))"), t8))
 }
-
-///|
-let lspace_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_CONST")
 
 ///|
 /// `LSPACE_CONST`
 pub fn lspace_const() -> @kernel.Thm {
-  lspace_const_c.get()
+  thm_store.get("LSPACE_CONST")
 }
 
 ///|
@@ -73,16 +64,13 @@ pub fn lspace_const() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t9 = @simp.simp_tac(@list.List([@measure.integrable_imp_measurable(), @integration.integrable_0()]))
   let t10 = @tactics.then_tac(@simp.simp_tac(@list.List([lspace(), @sets.in_elim_thm(), @vectors.norm_0(), @transcendentals.rpow_zero(), @vectors.lift_num()])), t9)
-  lspace_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, !(p == real_of_num(0)) → (IN : ((Cart[Real, _]) -> Cart[Real, _], ((Cart[Real, _]) -> Cart[Real, _]) -> Bool) -> Bool)((x : Cart[Real, _]) => (vec : (Num) -> Cart[Real, _])(0), (lspace : ((Cart[Real, _]) -> Bool, Real, (Cart[Real, _]) -> Cart[Real, _]) -> Bool)(s, p))"), t10))
+  thm_store.set("LSPACE_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, !(p == real_of_num(0)) → (IN : ((Cart[Real, _]) -> Cart[Real, _], ((Cart[Real, _]) -> Cart[Real, _]) -> Bool) -> Bool)((x : Cart[Real, _]) => (vec : (Num) -> Cart[Real, _])(0), (lspace : ((Cart[Real, _]) -> Bool, Real, (Cart[Real, _]) -> Cart[Real, _]) -> Bool)(s, p))"), t10))
 }
-
-///|
-let lspace_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_0")
 
 ///|
 /// `LSPACE_0`
 pub fn lspace_0() -> @kernel.Thm {
-  lspace_0_c.get()
+  thm_store.get("LSPACE_0")
 }
 
 ///|
@@ -92,32 +80,26 @@ fn step_6() -> Unit raise {
   let t12 = @simp.simp_tac(@list.List([@vectors.norm_mul(), @transcendentals.rpow_mul(), @vectors.norm_pos_le(), @vectors.lift_cmul()]))
   let t11 = @simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()]))
   let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t11), t12), t13)
-  lspace_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ c : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) → IN((x : Cart[Real, M]) => op_pct(c, f(x)), lspace(s, p))"), t14))
+  thm_store.set("LSPACE_CMUL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ c : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) → IN((x : Cart[Real, M]) => op_pct(c, f(x)), lspace(s, p))"), t14))
 }
-
-///|
-let lspace_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_CMUL")
 
 ///|
 /// `LSPACE_CMUL`
 pub fn lspace_cmul() -> @kernel.Thm {
-  lspace_cmul_c.get()
+  thm_store.get("LSPACE_CMUL")
 }
 
 ///|
 /// LSPACE_NEG
 fn step_7() -> Unit raise {
   let t15 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("-(x : Cart[Real, N]) == op_pct(-real_of_num(1), x)")), lspace_cmul()]))
-  lspace_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) → IN((x : Cart[Real, M]) => -f(x), lspace(s, p))"), t15))
+  thm_store.set("LSPACE_NEG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) → IN((x : Cart[Real, M]) => -f(x), lspace(s, p))"), t15))
 }
-
-///|
-let lspace_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_NEG")
 
 ///|
 /// `LSPACE_NEG`
 pub fn lspace_neg() -> @kernel.Thm {
-  lspace_neg_c.get()
+  thm_store.get("LSPACE_NEG")
 }
 
 ///|
@@ -175,48 +157,39 @@ fn step_8() -> Unit raise {
   let t17 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Real) == real_of_num(0)"))
   let t16 = @simp.rewrite_tac(@list.List([@realarith.real_le_lt()]))
   let t65 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t16), t17), t18), t21), t22), t23), t24), t25), t26), t27), t28), t64)
-  lspace_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) <= p && IN(f, lspace(s, p)) && IN(g, lspace(s, p)) → IN((x : Cart[Real, M]) => f(x) + g(x), lspace(s, p))"), t65))
+  thm_store.set("LSPACE_ADD", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) <= p && IN(f, lspace(s, p)) && IN(g, lspace(s, p)) → IN((x : Cart[Real, M]) => f(x) + g(x), lspace(s, p))"), t65))
 }
-
-///|
-let lspace_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_ADD")
 
 ///|
 /// `LSPACE_ADD`
 pub fn lspace_add() -> @kernel.Thm {
-  lspace_add_c.get()
+  thm_store.get("LSPACE_ADD")
 }
 
 ///|
 /// LSPACE_SUB
 fn step_9() -> Unit raise {
   let t66 = @simp.simp_tac(@list.List([@vectors.vector_sub_v1(), lspace_add(), lspace_neg()]))
-  lspace_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) <= p && IN(f, lspace(s, p)) && IN(g, lspace(s, p)) → IN((x : Cart[Real, M]) => f(x) - g(x), lspace(s, p))"), t66))
+  thm_store.set("LSPACE_SUB", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) <= p && IN(f, lspace(s, p)) && IN(g, lspace(s, p)) → IN((x : Cart[Real, M]) => f(x) - g(x), lspace(s, p))"), t66))
 }
-
-///|
-let lspace_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_SUB")
 
 ///|
 /// `LSPACE_SUB`
 pub fn lspace_sub() -> @kernel.Thm {
-  lspace_sub_c.get()
+  thm_store.get("LSPACE_SUB")
 }
 
 ///|
 /// LSPACE_IMP_INTEGRABLE
 fn step_10() -> Unit raise {
   let t67 = @simp.simp_tac(@list.List([lspace(), @sets.in_elim_thm()]))
-  lspace_imp_integrable_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], IN(f, lspace(s, p)) → integrable_on((x : Cart[Real, _]) => lift(rpow(norm(f(x)), p)), s)"), t67))
+  thm_store.set("LSPACE_IMP_INTEGRABLE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], IN(f, lspace(s, p)) → integrable_on((x : Cart[Real, _]) => lift(rpow(norm(f(x)), p)), s)"), t67))
 }
-
-///|
-let lspace_imp_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_IMP_INTEGRABLE")
 
 ///|
 /// `LSPACE_IMP_INTEGRABLE`
 pub fn lspace_imp_integrable() -> @kernel.Thm {
-  lspace_imp_integrable_c.get()
+  thm_store.get("LSPACE_IMP_INTEGRABLE")
 }
 
 ///|
@@ -224,16 +197,13 @@ pub fn lspace_imp_integrable() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t68 = @simp.simp_tac(@list.List([@vectors.norm_lift(), @vectors.real_abs_norm(), @measure.measurable_on_norm()]))
   let t69 = @tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t68)
-  lspace_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], IN(f, lspace(s, p)) → IN((x : Cart[Real, _]) => lift(norm(f(x))), lspace(s, p))"), t69))
+  thm_store.set("LSPACE_NORM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], IN(f, lspace(s, p)) → IN((x : Cart[Real, _]) => lift(norm(f(x))), lspace(s, p))"), t69))
 }
-
-///|
-let lspace_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_NORM")
 
 ///|
 /// `LSPACE_NORM`
 pub fn lspace_norm() -> @kernel.Thm {
-  lspace_norm_c.get()
+  thm_store.get("LSPACE_NORM")
 }
 
 ///|
@@ -244,16 +214,13 @@ fn step_12() -> Unit raise {
   let t71 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t70 = @tactics.repeat_tac(@tactics.gen_tac)
   let t74 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), t70), @tactics.disch_tac), @tactics.gen_tac), t71), t72), t73)
-  lspace_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (A, Cart[Real, M]) -> Cart[Real, N], ∀ t : (A) -> Bool, real_of_num(0) < p && FINITE(t) && (∀ i : A, IN(i, t) → IN(f(i), lspace(s, p))) → IN((x : Cart[Real, M]) => vsum(t, (i : A) => f(i, x)), lspace(s, p))"), t74))
+  thm_store.set("LSPACE_VSUM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (A, Cart[Real, M]) -> Cart[Real, N], ∀ t : (A) -> Bool, real_of_num(0) < p && FINITE(t) && (∀ i : A, IN(i, t) → IN(f(i), lspace(s, p))) → IN((x : Cart[Real, M]) => vsum(t, (i : A) => f(i, x)), lspace(s, p))"), t74))
 }
-
-///|
-let lspace_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_VSUM")
 
 ///|
 /// `LSPACE_VSUM`
 pub fn lspace_vsum() -> @kernel.Thm {
-  lspace_vsum_c.get()
+  thm_store.get("LSPACE_VSUM")
 }
 
 ///|
@@ -322,16 +289,13 @@ fn step_13() -> Unit raise {
   let t76 = @simp.asm_simp_tac(@list.List([@measure.measurable_on_max()]))
   let t75 = @tactics.repeat_tac(@tactics.strip_tac)
   let t122 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t75), t76), t77), t78), t79), @tactics.conj_tac), t121)
-  lspace_max_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ k : _, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(f, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(g, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && real_of_num(0) < p → (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)((x : Cart[Real, M]) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => max((op_dollar : (Cart[Real, N], Num) -> Real)(f(x), i), (op_dollar : (Cart[Real, N], Num) -> Real)(g(x), i))), (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p))"), t122))
+  thm_store.set("LSPACE_MAX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ k : _, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(f, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(g, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && real_of_num(0) < p → (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)((x : Cart[Real, M]) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => max((op_dollar : (Cart[Real, N], Num) -> Real)(f(x), i), (op_dollar : (Cart[Real, N], Num) -> Real)(g(x), i))), (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p))"), t122))
 }
-
-///|
-let lspace_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_MAX")
 
 ///|
 /// `LSPACE_MAX`
 pub fn lspace_max() -> @kernel.Thm {
-  lspace_max_c.get()
+  thm_store.get("LSPACE_MAX")
 }
 
 ///|
@@ -400,16 +364,13 @@ fn step_14() -> Unit raise {
   let t124 = @simp.asm_simp_tac(@list.List([@measure.measurable_on_min()]))
   let t123 = @tactics.repeat_tac(@tactics.strip_tac)
   let t170 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t123), t124), t125), t126), t127), @tactics.conj_tac), t169)
-  lspace_min_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ k : _, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(f, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(g, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && real_of_num(0) < p → (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)((x : Cart[Real, M]) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => min((op_dollar : (Cart[Real, N], Num) -> Real)(f(x), i), (op_dollar : (Cart[Real, N], Num) -> Real)(g(x), i))), (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p))"), t170))
+  thm_store.set("LSPACE_MIN", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ k : _, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(f, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)(g, (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p)) && real_of_num(0) < p → (IN : ((Cart[Real, M]) -> Cart[Real, N], ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)((x : Cart[Real, M]) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => min((op_dollar : (Cart[Real, N], Num) -> Real)(f(x), i), (op_dollar : (Cart[Real, N], Num) -> Real)(g(x), i))), (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p))"), t170))
 }
-
-///|
-let lspace_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_MIN")
 
 ///|
 /// `LSPACE_MIN`
 pub fn lspace_min() -> @kernel.Thm {
-  lspace_min_c.get()
+  thm_store.get("LSPACE_MIN")
 }
 
 ///|
@@ -425,16 +386,13 @@ fn step_15() -> Unit raise {
   let t172 = @tactics.match_mp_tac(@measure.measurable_bounded_by_integrable_imp_integrable())
   let t171 = @simp.asm_rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()]))
   let t180 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t171), t172), t173), t174), t175), t176), t177), t178), t179)
-  lspace_bounded_measurable_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, P], real_of_num(0) < p && measurable_on(f, s) && IN(g, lspace(s, p)) && (∀ x : Cart[Real, M], IN(x, s) → norm(f(x)) <= norm(g(x))) → IN(f, lspace(s, p))"), t180))
+  thm_store.set("LSPACE_BOUNDED_MEASURABLE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, P], real_of_num(0) < p && measurable_on(f, s) && IN(g, lspace(s, p)) && (∀ x : Cart[Real, M], IN(x, s) → norm(f(x)) <= norm(g(x))) → IN(f, lspace(s, p))"), t180))
 }
-
-///|
-let lspace_bounded_measurable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_BOUNDED_MEASURABLE")
 
 ///|
 /// `LSPACE_BOUNDED_MEASURABLE`
 pub fn lspace_bounded_measurable() -> @kernel.Thm {
-  lspace_bounded_measurable_c.get()
+  thm_store.get("LSPACE_BOUNDED_MEASURABLE")
 }
 
 ///|
@@ -459,16 +417,13 @@ fn step_16() -> Unit raise {
   let t181 = @term_syntax.parse_type("P")
   let t182 = @tactics.match_mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("1"), t181)]), lspace_bounded_measurable()))
   let t195 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t182), t183), t184), t191), t192), t193), t194)
-  lspace_bounded_measurable_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && measurable_on(f, s) && measurable(s) && bounded(IMAGE(f, s)) → IN(f, lspace(s, p))"), t195))
+  thm_store.set("LSPACE_BOUNDED_MEASURABLE_SIMPLE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && measurable_on(f, s) && measurable(s) && bounded(IMAGE(f, s)) → IN(f, lspace(s, p))"), t195))
 }
-
-///|
-let lspace_bounded_measurable_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_BOUNDED_MEASURABLE_SIMPLE")
 
 ///|
 /// `LSPACE_BOUNDED_MEASURABLE_SIMPLE`
 pub fn lspace_bounded_measurable_simple() -> @kernel.Thm {
-  lspace_bounded_measurable_simple_c.get()
+  thm_store.get("LSPACE_BOUNDED_MEASURABLE_SIMPLE")
 }
 
 ///|
@@ -513,16 +468,13 @@ fn step_17() -> Unit raise {
   let t197 = @tactics.match_mp_tac(@measure.measurable_bounded_by_integrable_imp_integrable())
   let t196 = @tactics.repeat_tac(@tactics.strip_tac)
   let t226 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t196), t197), t198), t199), t200), t225)
-  lspace_integrable_product_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && real_of_num(0) < q && inv(p) + inv(q) == real_of_num(1) && IN(f, lspace(s, p)) && IN(g, lspace(s, q)) → integrable_on((x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))), s)"), t226))
+  thm_store.set("LSPACE_INTEGRABLE_PRODUCT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && real_of_num(0) < q && inv(p) + inv(q) == real_of_num(1) && IN(f, lspace(s, p)) && IN(g, lspace(s, q)) → integrable_on((x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))), s)"), t226))
 }
-
-///|
-let lspace_integrable_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_INTEGRABLE_PRODUCT")
 
 ///|
 /// `LSPACE_INTEGRABLE_PRODUCT`
 pub fn lspace_integrable_product() -> @kernel.Thm {
-  lspace_integrable_product_c.get()
+  thm_store.get("LSPACE_INTEGRABLE_PRODUCT")
 }
 
 ///|
@@ -530,16 +482,13 @@ pub fn lspace_integrable_product() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t227 = @simp.rewrite_tac(@list.List([@transcendentals.rpow_pow(), @real.real_pow_1()]))
   let t228 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@measure.absolutely_integrable_measurable(), lspace(), @sets.in_elim_thm()])), t227)
-  lspace_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, IN(f, lspace(s, real_of_num(1))) == absolutely_integrable_on(f, s)"), t228))
+  thm_store.set("LSPACE_1", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, IN(f, lspace(s, real_of_num(1))) == absolutely_integrable_on(f, s)"), t228))
 }
-
-///|
-let lspace_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_1")
 
 ///|
 /// `LSPACE_1`
 pub fn lspace_1() -> @kernel.Thm {
-  lspace_1_c.get()
+  thm_store.get("LSPACE_1")
 }
 
 ///|
@@ -567,16 +516,13 @@ fn step_19() -> Unit raise {
   let t230 = @simp.asm_rewrite_tac(@list.List([]))
   let t229 = @tactics.repeat_tac(@tactics.strip_tac)
   let t250 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t229), t230), t231), t232), t233), @tactics.conj_tac), t249)
-  lspace_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, IN(f, lspace(s, q)) && measurable(s) && real_of_num(0) < p && p <= q → IN(f, lspace(s, p))"), t250))
+  thm_store.set("LSPACE_MONO", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, IN(f, lspace(s, q)) && measurable(s) && real_of_num(0) < p && p <= q → IN(f, lspace(s, p))"), t250))
 }
-
-///|
-let lspace_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_MONO")
 
 ///|
 /// `LSPACE_MONO`
 pub fn lspace_mono() -> @kernel.Thm {
-  lspace_mono_c.get()
+  thm_store.get("LSPACE_MONO")
 }
 
 ///|
@@ -587,16 +533,13 @@ fn step_20() -> Unit raise {
   let t252 = @tactics.match_mp_tac(lspace_mono())
   let t251 = @tactics.repeat_tac(@tactics.strip_tac)
   let t255 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset()])), t251), t252), t253), t254)
-  lspace_inclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, measurable(s) && real_of_num(0) < p && p <= q → (SUBSET : (((Cart[Real, M]) -> Cart[Real, N]) -> Bool, ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)((lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, q), (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p))"), t255))
+  thm_store.set("LSPACE_INCLUSION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, measurable(s) && real_of_num(0) < p && p <= q → (SUBSET : (((Cart[Real, M]) -> Cart[Real, N]) -> Bool, ((Cart[Real, M]) -> Cart[Real, N]) -> Bool) -> Bool)((lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, q), (lspace : ((Cart[Real, M]) -> Bool, Real, (Cart[Real, M]) -> Cart[Real, N]) -> Bool)(s, p))"), t255))
 }
-
-///|
-let lspace_inclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_INCLUSION")
 
 ///|
 /// `LSPACE_INCLUSION`
 pub fn lspace_inclusion() -> @kernel.Thm {
-  lspace_inclusion_c.get()
+  thm_store.get("LSPACE_INCLUSION")
 }
 
 ///|
@@ -605,31 +548,25 @@ fn step_21() -> Unit raise {
   let t257 = @meson.asm_meson_tac(@list.List([@measure.measurable_on_lebesgue_measurable_subset(), @measure.absolutely_integrable_on_lebesgue_measurable_subset()]))
   let t256 = @tactics.repeat_tac(@tactics.strip_tac)
   let t258 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace_alt(), @sets.in_elim_thm()])), t256), t257)
-  lspace_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, ∀ p : Real, IN(f, lspace(t, p)) && lebesgue_measurable(s) && SUBSET(s, t) → IN(f, lspace(s, p))"), t258))
+  thm_store.set("LSPACE_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, ∀ p : Real, IN(f, lspace(t, p)) && lebesgue_measurable(s) && SUBSET(s, t) → IN(f, lspace(s, p))"), t258))
 }
-
-///|
-let lspace_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_SUBSET")
 
 ///|
 /// `LSPACE_SUBSET`
 pub fn lspace_subset() -> @kernel.Thm {
-  lspace_subset_c.get()
+  thm_store.get("LSPACE_SUBSET")
 }
 
 ///|
 /// lnorm
 fn step_22() -> Unit raise {
-  lnorm_c.set(@pair.new_definition(@term_syntax.parse_term("(lnorm : ((Cart[Real, _]) -> Bool, Real, (Cart[Real, _]) -> Cart[Real, _]) -> Real)((s : (Cart[Real, _]) -> Bool), (p : Real), (f : (Cart[Real, _]) -> Cart[Real, _])) == rpow(drop(integral(s, (x : Cart[Real, _]) => lift(rpow(norm(f(x)), p)))), inv(p))")))
+  thm_store.set("lnorm", @pair.new_definition(@term_syntax.parse_term("(lnorm : ((Cart[Real, _]) -> Bool, Real, (Cart[Real, _]) -> Cart[Real, _]) -> Real)((s : (Cart[Real, _]) -> Bool), (p : Real), (f : (Cart[Real, _]) -> Cart[Real, _])) == rpow(drop(integral(s, (x : Cart[Real, _]) => lift(rpow(norm(f(x)), p)))), inv(p))")))
 }
-
-///|
-let lnorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lnorm")
 
 ///|
 /// `lnorm`
 pub fn lnorm() -> @kernel.Thm {
-  lnorm_c.get()
+  thm_store.get("lnorm")
 }
 
 ///|
@@ -638,16 +575,13 @@ fn step_23() -> Unit raise {
   let t260 = @simp.asm_rewrite_tac(@list.List([@vectors.lift_num(), @integration.integral_0(), @vectors.drop_vec(), @transcendentals.rpow_zero(), @real.real_inv_eq_0()]))
   let t259 = @simp.asm_rewrite_tac(@list.List([lnorm(), @vectors.norm_0(), @transcendentals.rpow_zero()]))
   let t261 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t259), t260)
-  lnorm_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, !(p == real_of_num(0)) → (lnorm : ((Cart[Real, _]) -> Bool, Real, (Cart[Real, _]) -> Cart[Real, _]) -> Real)(s, p, (x : Cart[Real, _]) => (vec : (Num) -> Cart[Real, _])(0)) == real_of_num(0)"), t261))
+  thm_store.set("LNORM_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, !(p == real_of_num(0)) → (lnorm : ((Cart[Real, _]) -> Bool, Real, (Cart[Real, _]) -> Cart[Real, _]) -> Real)(s, p, (x : Cart[Real, _]) => (vec : (Num) -> Cart[Real, _])(0)) == real_of_num(0)"), t261))
 }
-
-///|
-let lnorm_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_0")
 
 ///|
 /// `LNORM_0`
 pub fn lnorm_0() -> @kernel.Thm {
-  lnorm_0_c.get()
+  thm_store.get("LNORM_0")
 }
 
 ///|
@@ -656,16 +590,13 @@ fn step_24() -> Unit raise {
   let t263 = @simp.simp_tac(@list.List([@real.real_mul_rinv(), @real.real_lt_imp_nz(), @transcendentals.rpow_pow(), @real.real_pow_1()]))
   let t262 = @simp.simp_tac(@list.List([@transcendentals.rpow_rpow(), @vectors.norm_pos_le(), @transcendentals.rpow_mul()]))
   let t264 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([lnorm(), @measure.integral_const_gen(), @vectors.drop_cmul(), @vectors.lift_drop()])), t262), t263)
-  lnorm_const_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ c : Cart[Real, N], measurable(s) && real_of_num(0) < p → lnorm(s, p, (x : Cart[Real, M]) => c) == rpow(measure(s), inv(p)) * norm(c)"), t264))
+  thm_store.set("LNORM_CONST", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ c : Cart[Real, N], measurable(s) && real_of_num(0) < p → lnorm(s, p, (x : Cart[Real, M]) => c) == rpow(measure(s), inv(p)) * norm(c)"), t264))
 }
-
-///|
-let lnorm_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_CONST")
 
 ///|
 /// `LNORM_CONST`
 pub fn lnorm_const() -> @kernel.Thm {
-  lnorm_const_c.get()
+  thm_store.get("LNORM_CONST")
 }
 
 ///|
@@ -680,32 +611,26 @@ fn step_25() -> Unit raise {
   let t266 = @tactics.match_mp_tac(@transcendentals.rpow_le2())
   let t265 = @tactics.repeat_tac(@tactics.strip_tac)
   let t273 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), lnorm(), @sets.in_elim_thm()])), t265), t266), t267), t268), t269), t270), t271), t272)
-  lnorm_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, P], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, ∀ p : Real, real_of_num(0) <= p && IN(f, lspace(s, p)) && IN(g, lspace(s, p)) && negligible(t) && (∀ x : Cart[Real, M], IN(x, DIFF(s, t)) → norm(f(x)) <= norm(g(x))) → lnorm(s, p, f) <= lnorm(s, p, g)"), t273))
+  thm_store.set("LNORM_MONO", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, P], ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Cart[Real, M]) -> Bool, ∀ p : Real, real_of_num(0) <= p && IN(f, lspace(s, p)) && IN(g, lspace(s, p)) && negligible(t) && (∀ x : Cart[Real, M], IN(x, DIFF(s, t)) → norm(f(x)) <= norm(g(x))) → lnorm(s, p, f) <= lnorm(s, p, g)"), t273))
 }
-
-///|
-let lnorm_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_MONO")
 
 ///|
 /// `LNORM_MONO`
 pub fn lnorm_mono() -> @kernel.Thm {
-  lnorm_mono_c.get()
+  thm_store.get("LNORM_MONO")
 }
 
 ///|
 /// LNORM_NEG
 fn step_26() -> Unit raise {
   let t274 = @simp.rewrite_tac(@list.List([lnorm(), @vectors.norm_neg()]))
-  lnorm_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], lnorm(s, p, (x : Cart[Real, M]) => -f(x)) == lnorm(s, p, f)"), t274))
+  thm_store.set("LNORM_NEG", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], lnorm(s, p, (x : Cart[Real, M]) => -f(x)) == lnorm(s, p, f)"), t274))
 }
-
-///|
-let lnorm_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_NEG")
 
 ///|
 /// `LNORM_NEG`
 pub fn lnorm_neg() -> @kernel.Thm {
-  lnorm_neg_c.get()
+  thm_store.get("LNORM_NEG")
 }
 
 ///|
@@ -717,16 +642,13 @@ fn step_27() -> Unit raise {
   let t276 = @simp.asm_simp_tac(@list.List([@integration.integral_cmul(), lspace_imp_integrable()]))
   let t275 = @simp.rewrite_tac(@list.List([lnorm(), @vectors.norm_mul(), @transcendentals.rpow_mul(), @vectors.lift_cmul()]))
   let t280 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t275), t276), t277), @tactics.ap_thm_tac), @tactics.ap_term_tac), t278), t279)
-  lnorm_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ c : Real, IN(f, lspace(s, p)) && !(p == real_of_num(0)) → lnorm(s, p, (x : Cart[Real, _]) => op_pct(c, f(x))) == abs(c) * lnorm(s, p, f)"), t280))
+  thm_store.set("LNORM_MUL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ c : Real, IN(f, lspace(s, p)) && !(p == real_of_num(0)) → lnorm(s, p, (x : Cart[Real, _]) => op_pct(c, f(x))) == abs(c) * lnorm(s, p, f)"), t280))
 }
-
-///|
-let lnorm_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_MUL")
 
 ///|
 /// `LNORM_MUL`
 pub fn lnorm_mul() -> @kernel.Thm {
-  lnorm_mul_c.get()
+  thm_store.get("LNORM_MUL")
 }
 
 ///|
@@ -744,16 +666,13 @@ fn step_28() -> Unit raise {
   let t282 = @simp.asm_simp_tac(@list.List([lnorm(), @transcendentals.rpow_eq_0(), @real.real_inv_eq_0()]))
   let t281 = @tactics.repeat_tac(@tactics.strip_tac)
   let t291 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t281), t282), t283), t284), t285), @tactics.ap_term_tac), t287), t288), t289), t290)
-  lnorm_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], !(p == real_of_num(0)) && IN(f, lspace(s, p)) → (lnorm(s, p, f) == real_of_num(0)) == negligible({(x : Cart[Real, _]) | IN(x, s) && !(f(x) == vec(0))})"), t291))
+  thm_store.set("LNORM_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], !(p == real_of_num(0)) && IN(f, lspace(s, p)) → (lnorm(s, p, f) == real_of_num(0)) == negligible({(x : Cart[Real, _]) | IN(x, s) && !(f(x) == vec(0))})"), t291))
 }
-
-///|
-let lnorm_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_EQ_0")
 
 ///|
 /// `LNORM_EQ_0`
 pub fn lnorm_eq_0() -> @kernel.Thm {
-  lnorm_eq_0_c.get()
+  thm_store.get("LNORM_EQ_0")
 }
 
 ///|
@@ -764,32 +683,26 @@ fn step_29() -> Unit raise {
   let t293 = @tactics.match_mp_tac(@transcendentals.rpow_pos_le())
   let t292 = @tactics.repeat_tac(@tactics.strip_tac)
   let t296 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([lspace(), @sets.in_elim_thm(), lnorm()])), t292), t293), t294), t295)
-  lnorm_pos_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], IN(f, lspace(s, p)) → real_of_num(0) <= lnorm(s, p, f)"), t296))
+  thm_store.set("LNORM_POS_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], IN(f, lspace(s, p)) → real_of_num(0) <= lnorm(s, p, f)"), t296))
 }
-
-///|
-let lnorm_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_POS_LE")
 
 ///|
 /// `LNORM_POS_LE`
 pub fn lnorm_pos_le() -> @kernel.Thm {
-  lnorm_pos_le_c.get()
+  thm_store.get("LNORM_POS_LE")
 }
 
 ///|
 /// LNORM_NORM
 fn step_30() -> Unit raise {
   let t297 = @simp.rewrite_tac(@list.List([lnorm(), @vectors.norm_lift(), @vectors.real_abs_norm()]))
-  lnorm_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], lnorm(s, p, (x : Cart[Real, _]) => lift(norm(f(x)))) == lnorm(s, p, f)"), t297))
+  thm_store.set("LNORM_NORM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, _]) -> Cart[Real, _], lnorm(s, p, (x : Cart[Real, _]) => lift(norm(f(x)))) == lnorm(s, p, f)"), t297))
 }
-
-///|
-let lnorm_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_NORM")
 
 ///|
 /// `LNORM_NORM`
 pub fn lnorm_norm() -> @kernel.Thm {
-  lnorm_norm_c.get()
+  thm_store.get("LNORM_NORM")
 }
 
 ///|
@@ -799,32 +712,26 @@ fn step_31() -> Unit raise {
   let t299 = @simp.asm_simp_tac(@list.List([@integration.integral_drop_pos(), @vectors.lift_drop(), @vectors.norm_pos_le(), @transcendentals.rpow_rpow(), lspace_imp_integrable(), @transcendentals.rpow_pos_le()]))
   let t298 = @simp.rewrite_tac(@list.List([lnorm()]))
   let t301 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t298), t299), t300)
-  lnorm_rpow_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) && !(p == real_of_num(0)) → rpow(lnorm(s, p, f), p) == drop(integral(s, (x : Cart[Real, M]) => lift(rpow(norm(f(x)), p))))"), t301))
+  thm_store.set("LNORM_RPOW", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) && !(p == real_of_num(0)) → rpow(lnorm(s, p, f), p) == drop(integral(s, (x : Cart[Real, M]) => lift(rpow(norm(f(x)), p))))"), t301))
 }
-
-///|
-let lnorm_rpow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_RPOW")
 
 ///|
 /// `LNORM_RPOW`
 pub fn lnorm_rpow() -> @kernel.Thm {
-  lnorm_rpow_c.get()
+  thm_store.get("LNORM_RPOW")
 }
 
 ///|
 /// INTEGRAL_LNORM_RPOW
 fn step_32() -> Unit raise {
   let t302 = @simp.simp_tac(@list.List([@equal.gsym(@vectors.drop_eq()), @vectors.lift_drop(), lnorm_rpow()]))
-  integral_lnorm_rpow_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) && !(p == real_of_num(0)) → integral(s, (x : Cart[Real, M]) => lift(rpow(norm(f(x)), p))) == lift(rpow(lnorm(s, p, f), p))"), t302))
+  thm_store.set("INTEGRAL_LNORM_RPOW", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) && !(p == real_of_num(0)) → integral(s, (x : Cart[Real, M]) => lift(rpow(norm(f(x)), p))) == lift(rpow(lnorm(s, p, f), p))"), t302))
 }
-
-///|
-let integral_lnorm_rpow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRAL_LNORM_RPOW")
 
 ///|
 /// `INTEGRAL_LNORM_RPOW`
 pub fn integral_lnorm_rpow() -> @kernel.Thm {
-  integral_lnorm_rpow_c.get()
+  thm_store.get("INTEGRAL_LNORM_RPOW")
 }
 
 ///|
@@ -911,16 +818,13 @@ fn step_33() -> Unit raise {
   })
   let t303 = @tactics.repeat_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.mono_forall()), @tactics.gen_tac))
   let t371 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(lspace_integrable_product()), t303), t306), t307), @tactics.disch_tac), t311), t313), t337), t341), t342), t343), t344), t345), t346), t347), t348), @tactics.conj_tac), t370)
-  hoelder_inequality_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && real_of_num(0) < q && inv(p) + inv(q) == real_of_num(1) && IN(f, lspace(s, p)) && IN(g, lspace(s, q)) → drop(integral(s, (x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))))) <= lnorm(s, p, f) * lnorm(s, q, g)"), t371))
+  thm_store.set("HOELDER_INEQUALITY", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && real_of_num(0) < q && inv(p) + inv(q) == real_of_num(1) && IN(f, lspace(s, p)) && IN(g, lspace(s, q)) → drop(integral(s, (x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))))) <= lnorm(s, p, f) * lnorm(s, q, g)"), t371))
 }
-
-///|
-let hoelder_inequality_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOELDER_INEQUALITY")
 
 ///|
 /// `HOELDER_INEQUALITY`
 pub fn hoelder_inequality() -> @kernel.Thm {
-  hoelder_inequality_c.get()
+  thm_store.get("HOELDER_INEQUALITY")
 }
 
 ///|
@@ -937,16 +841,13 @@ fn step_34() -> Unit raise {
     })(t375(x376))
   })
   let t379 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t377), t378)
-  hoelder_inequality_full_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && real_of_num(0) < q && inv(p) + inv(q) == real_of_num(1) && IN(f, lspace(s, p)) && IN(g, lspace(s, q)) → integrable_on((x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))), s) && drop(integral(s, (x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))))) <= lnorm(s, p, f) * lnorm(s, q, g)"), t379))
+  thm_store.set("HOELDER_INEQUALITY_FULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ q : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], real_of_num(0) < p && real_of_num(0) < q && inv(p) + inv(q) == real_of_num(1) && IN(f, lspace(s, p)) && IN(g, lspace(s, q)) → integrable_on((x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))), s) && drop(integral(s, (x : Cart[Real, M]) => lift(norm(f(x)) * norm(g(x))))) <= lnorm(s, p, f) * lnorm(s, q, g)"), t379))
 }
-
-///|
-let hoelder_inequality_full_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOELDER_INEQUALITY_FULL")
 
 ///|
 /// `HOELDER_INEQUALITY_FULL`
 pub fn hoelder_inequality_full() -> @kernel.Thm {
-  hoelder_inequality_full_c.get()
+  thm_store.get("HOELDER_INEQUALITY_FULL")
 }
 
 ///|
@@ -1082,16 +983,13 @@ fn step_35() -> Unit raise {
   }), t386), t387), t388), t389), t390), t391), t392), t393), t394), @tactics.all_tac])
   let t380 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Real) == real_of_num(1)"))
   let t487 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t380), t395), t399), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t403), t409), t410), t411), t412), t420), t422), t424), t425), t426), t427), t432), t437), t439), t440), @tactics.conj_tac), t450), t451), t452), @tactics.strip_tac), t458), t460), t464), t473), t474), t475), t476), @tactics.conj_tac), t486)
-  lnorm_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) && IN(g, lspace(s, p)) && real_of_num(1) <= p → lnorm(s, p, (x : Cart[Real, M]) => f(x) + g(x)) <= lnorm(s, p, f) + lnorm(s, p, g)"), t487))
+  thm_store.set("LNORM_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], IN(f, lspace(s, p)) && IN(g, lspace(s, p)) && real_of_num(1) <= p → lnorm(s, p, (x : Cart[Real, M]) => f(x) + g(x)) <= lnorm(s, p, f) + lnorm(s, p, g)"), t487))
 }
-
-///|
-let lnorm_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LNORM_TRIANGLE")
 
 ///|
 /// `LNORM_TRIANGLE`
 pub fn lnorm_triangle() -> @kernel.Thm {
-  lnorm_triangle_c.get()
+  thm_store.get("LNORM_TRIANGLE")
 }
 
 ///|
@@ -1140,16 +1038,13 @@ fn step_36() -> Unit raise {
       })(x514))
     })(x515)(x515)
   }), t516)
-  vsum_lnorm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (A, Cart[Real, M]) -> Cart[Real, N], ∀ t : (A) -> Bool, real_of_num(1) <= p && FINITE(t) && (∀ i : A, IN(i, t) → IN(f(i), lspace(s, p))) → lnorm(s, p, (x : Cart[Real, M]) => vsum(t, (i : A) => f(i, x))) <= sum(t, (i : A) => lnorm(s, p, f(i)))"), t517))
+  thm_store.set("VSUM_LNORM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ f : (A, Cart[Real, M]) -> Cart[Real, N], ∀ t : (A) -> Bool, real_of_num(1) <= p && FINITE(t) && (∀ i : A, IN(i, t) → IN(f(i), lspace(s, p))) → lnorm(s, p, (x : Cart[Real, M]) => vsum(t, (i : A) => f(i, x))) <= sum(t, (i : A) => lnorm(s, p, f(i)))"), t517))
 }
-
-///|
-let vsum_lnorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VSUM_LNORM")
 
 ///|
 /// `VSUM_LNORM`
 pub fn vsum_lnorm() -> @kernel.Thm {
-  vsum_lnorm_c.get()
+  thm_store.get("VSUM_LNORM")
 }
 
 ///|
@@ -1212,31 +1107,25 @@ fn step_37() -> Unit raise {
   let t519 = @class.asm_cases_tac(@term_syntax.parse_term("(p : Real) == real_of_num(1)"))
   let t518 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(1) <= (p : Real)) == (p == real_of_num(1) || real_of_num(1) < p)"))]))
   let t567 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t518), t519), t520), t526), t527), @tactics.conj_tac), t531), t536), t537), @tactics.ants_tac), t541), t548), t557), t559), t560), @tactics.conj_tac), t566)
-  hoelder_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, real_of_num(1) <= p && measurable(s) && IN(f, lspace(s, p)) → absolutely_integrable_on(f, s) && rpow(norm(integral(s, f)), p) <= rpow(measure(s), p - real_of_num(1)) * norm(integral(s, (x : Cart[Real, M]) => lift(rpow(norm(f(x)), p))))"), t567))
+  thm_store.set("HOELDER_BOUND", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, real_of_num(1) <= p && measurable(s) && IN(f, lspace(s, p)) → absolutely_integrable_on(f, s) && rpow(norm(integral(s, f)), p) <= rpow(measure(s), p - real_of_num(1)) * norm(integral(s, (x : Cart[Real, M]) => lift(rpow(norm(f(x)), p))))"), t567))
 }
-
-///|
-let hoelder_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOELDER_BOUND")
 
 ///|
 /// `HOELDER_BOUND`
 pub fn hoelder_bound() -> @kernel.Thm {
-  hoelder_bound_c.get()
+  thm_store.get("HOELDER_BOUND")
 }
 
 ///|
 /// lproduct
 fn step_38() -> Unit raise {
-  lproduct_c.set(@pair.new_definition(@term_syntax.parse_term("(lproduct : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Cart[Real, 2], (Cart[Real, N]) -> Cart[Real, 2]) -> Cart[Real, 2])((s : (Cart[Real, N]) -> Bool), (f : (Cart[Real, N]) -> Cart[Real, 2]), (g : (Cart[Real, N]) -> Cart[Real, 2])) == integral(s, (x : Cart[Real, N]) => f(x) * cnj(g(x)))")))
+  thm_store.set("lproduct", @pair.new_definition(@term_syntax.parse_term("(lproduct : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Cart[Real, 2], (Cart[Real, N]) -> Cart[Real, 2]) -> Cart[Real, 2])((s : (Cart[Real, N]) -> Bool), (f : (Cart[Real, N]) -> Cart[Real, 2]), (g : (Cart[Real, N]) -> Cart[Real, 2])) == integral(s, (x : Cart[Real, N]) => f(x) * cnj(g(x)))")))
 }
-
-///|
-let lproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lproduct")
 
 ///|
 /// `lproduct`
 pub fn lproduct() -> @kernel.Thm {
-  lproduct_c.get()
+  thm_store.get("lproduct")
 }
 
 ///|
@@ -1263,16 +1152,13 @@ fn step_39() -> Unit raise {
   })
   let t568 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t584 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t568), t572), t574), t577), t578), t582), t583)
-  lproduct_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s) → lproduct(s, f, g) == cnj(lproduct(s, g, f))"), t584))
+  thm_store.set("LPRODUCT_SYM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s) → lproduct(s, f, g) == cnj(lproduct(s, g, f))"), t584))
 }
-
-///|
-let lproduct_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_SYM")
 
 ///|
 /// `LPRODUCT_SYM`
 pub fn lproduct_sym() -> @kernel.Thm {
-  lproduct_sym_c.get()
+  thm_store.get("LPRODUCT_SYM")
 }
 
 ///|
@@ -1280,16 +1166,13 @@ pub fn lproduct_sym() -> @kernel.Thm {
 fn step_40() -> Unit raise {
   let t585 = @tactics.conv_tac(@complexes.complex_ring)
   let t586 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.linear(), @vectors.drop_add(), @vectors.drop_cmul(), @complexes.complex_cmul(), @complexes.cx_add(), @complexes.cx_mul()])), t585)
-  cxdrop_linear_c.set(@tactics.prove(@term_syntax.parse_term("linear((y : Cart[Real, Unit]) => Cx(drop(y)))"), t586))
+  thm_store.set("CXDROP_LINEAR", @tactics.prove(@term_syntax.parse_term("linear((y : Cart[Real, Unit]) => Cx(drop(y)))"), t586))
 }
-
-///|
-let cxdrop_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CXDROP_LINEAR")
 
 ///|
 /// `CXDROP_LINEAR`
 pub fn cxdrop_linear() -> @kernel.Thm {
-  cxdrop_linear_c.get()
+  thm_store.get("CXDROP_LINEAR")
 }
 
 ///|
@@ -1300,16 +1183,13 @@ fn step_41() -> Unit raise {
   let t588 = @term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)")
   let t589 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(gg : (Cart[Real, N]) -> Cart[Real, Unit])"), t588, t587]), @integration.integral_linear()))
   let t591 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t589), t590)
-  cx_drop_integral_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ gg : (Cart[Real, N]) -> Cart[Real, Unit], integrable_on(gg, s) → integral(s, (x : Cart[Real, N]) => Cx(drop(gg(x)))) == Cx(drop(integral(s, gg)))"), t591))
+  thm_store.set("CX_DROP_INTEGRAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ gg : (Cart[Real, N]) -> Cart[Real, Unit], integrable_on(gg, s) → integral(s, (x : Cart[Real, N]) => Cx(drop(gg(x)))) == Cx(drop(integral(s, gg)))"), t591))
 }
-
-///|
-let cx_drop_integral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CX_DROP_INTEGRAL")
 
 ///|
 /// `CX_DROP_INTEGRAL`
 pub fn cx_drop_integral() -> @kernel.Thm {
-  cx_drop_integral_c.get()
+  thm_store.get("CX_DROP_INTEGRAL")
 }
 
 ///|
@@ -1325,16 +1205,13 @@ fn step_42() -> Unit raise {
   })
   let t592 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t599 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t592), t596), t597), t598)
-  lproduct_self_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], integrable_on((x : Cart[Real, N]) => lift(pow(norm(f(x)), 2)), s) → lproduct(s, f, f) == Cx(drop(integral(s, (x : Cart[Real, N]) => lift(pow(norm(f(x)), 2)))))"), t599))
+  thm_store.set("LPRODUCT_SELF", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], integrable_on((x : Cart[Real, N]) => lift(pow(norm(f(x)), 2)), s) → lproduct(s, f, f) == Cx(drop(integral(s, (x : Cart[Real, N]) => lift(pow(norm(f(x)), 2)))))"), t599))
 }
-
-///|
-let lproduct_self_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_SELF")
 
 ///|
 /// `LPRODUCT_SELF`
 pub fn lproduct_self() -> @kernel.Thm {
-  lproduct_self_c.get()
+  thm_store.get("LPRODUCT_SELF")
 }
 
 ///|
@@ -1371,16 +1248,13 @@ fn step_43() -> Unit raise {
     }
   })
   let t622 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t603), t610), t611), @tactics.ap_term_tac), t614), t615), t616), t621), @tactics.refl_tac)
-  lproduct_self_lnorm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], IN(f, lspace(s, real_of_num(2))) → lproduct(s, f, f) == Cx(pow(lnorm(s, real_of_num(2), f), 2))"), t622))
+  thm_store.set("LPRODUCT_SELF_LNORM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], IN(f, lspace(s, real_of_num(2))) → lproduct(s, f, f) == Cx(pow(lnorm(s, real_of_num(2), f), 2))"), t622))
 }
-
-///|
-let lproduct_self_lnorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_SELF_LNORM")
 
 ///|
 /// `LPRODUCT_SELF_LNORM`
 pub fn lproduct_self_lnorm() -> @kernel.Thm {
-  lproduct_self_lnorm_c.get()
+  thm_store.get("LPRODUCT_SELF_LNORM")
 }
 
 ///|
@@ -1408,16 +1282,13 @@ fn step_44() -> Unit raise {
   let t624 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t623 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t644 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t623), t624), t625), @tactics.conj_tac), t643)
-  lproduct_cauchy_schwarz_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], IN(f, lspace(s, real_of_num(2))) && IN(g, lspace(s, real_of_num(2))) && integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s) → norm(lproduct(s, f, g)) <= lnorm(s, real_of_num(2), f) * lnorm(s, real_of_num(2), g)"), t644))
+  thm_store.set("LPRODUCT_CAUCHY_SCHWARZ", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], IN(f, lspace(s, real_of_num(2))) && IN(g, lspace(s, real_of_num(2))) && integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s) → norm(lproduct(s, f, g)) <= lnorm(s, real_of_num(2), f) * lnorm(s, real_of_num(2), g)"), t644))
 }
-
-///|
-let lproduct_cauchy_schwarz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_CAUCHY_SCHWARZ")
 
 ///|
 /// `LPRODUCT_CAUCHY_SCHWARZ`
 pub fn lproduct_cauchy_schwarz() -> @kernel.Thm {
-  lproduct_cauchy_schwarz_c.get()
+  thm_store.get("LPRODUCT_CAUCHY_SCHWARZ")
 }
 
 ///|
@@ -1434,16 +1305,13 @@ fn step_45() -> Unit raise {
   })
   let t645 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t653 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t645), t649), t651), t652)
-  lproduct_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * cnj(h(x)), s) → lproduct(s, f, (x : Cart[Real, N]) => c * h(x)) == cnj(c) * lproduct(s, f, h)"), t653))
+  thm_store.set("LPRODUCT_RMUL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * cnj(h(x)), s) → lproduct(s, f, (x : Cart[Real, N]) => c * h(x)) == cnj(c) * lproduct(s, f, h)"), t653))
 }
-
-///|
-let lproduct_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_RMUL")
 
 ///|
 /// `LPRODUCT_RMUL`
 pub fn lproduct_rmul() -> @kernel.Thm {
-  lproduct_rmul_c.get()
+  thm_store.get("LPRODUCT_RMUL")
 }
 
 ///|
@@ -1464,16 +1332,13 @@ fn step_46() -> Unit raise {
   })
   let t654 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t666 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t654), t658), t661), t664), t665)
-  lproduct_rsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (A, Cart[Real, N]) -> Cart[Real, 2], ∀ k : (A) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(i, x)), s)) → lproduct(s, f, (x : Cart[Real, N]) => vsum(k, (i : A) => g(i, x))) == vsum(k, (i : A) => lproduct(s, f, g(i)))"), t666))
+  thm_store.set("LPRODUCT_RSUM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (A, Cart[Real, N]) -> Cart[Real, 2], ∀ k : (A) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(i, x)), s)) → lproduct(s, f, (x : Cart[Real, N]) => vsum(k, (i : A) => g(i, x))) == vsum(k, (i : A) => lproduct(s, f, g(i)))"), t666))
 }
-
-///|
-let lproduct_rsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_RSUM")
 
 ///|
 /// `LPRODUCT_RSUM`
 pub fn lproduct_rsum() -> @kernel.Thm {
-  lproduct_rsum_c.get()
+  thm_store.get("LPRODUCT_RSUM")
 }
 
 ///|
@@ -1490,16 +1355,13 @@ fn step_47() -> Unit raise {
   })
   let t667 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t675 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t667), t671), t673), t674)
-  lproduct_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s) → lproduct(s, (x : Cart[Real, N]) => c * f(x), g) == c * lproduct(s, f, g)"), t675))
+  thm_store.set("LPRODUCT_LMUL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s) → lproduct(s, (x : Cart[Real, N]) => c * f(x), g) == c * lproduct(s, f, g)"), t675))
 }
-
-///|
-let lproduct_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_LMUL")
 
 ///|
 /// `LPRODUCT_LMUL`
 pub fn lproduct_lmul() -> @kernel.Thm {
-  lproduct_lmul_c.get()
+  thm_store.get("LPRODUCT_LMUL")
 }
 
 ///|
@@ -1520,16 +1382,13 @@ fn step_48() -> Unit raise {
   })
   let t676 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t688 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t676), t680), t683), t686), t687)
-  lproduct_lsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ g : (A, Cart[Real, N]) -> Cart[Real, 2], ∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ k : (A) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → integrable_on((x : Cart[Real, N]) => g(i, x) * cnj(h(x)), s)) → lproduct(s, (x : Cart[Real, N]) => vsum(k, (i : A) => g(i, x)), h) == vsum(k, (i : A) => lproduct(s, g(i), h))"), t688))
+  thm_store.set("LPRODUCT_LSUM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ g : (A, Cart[Real, N]) -> Cart[Real, 2], ∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ k : (A) -> Bool, FINITE(k) && (∀ i : A, IN(i, k) → integrable_on((x : Cart[Real, N]) => g(i, x) * cnj(h(x)), s)) → lproduct(s, (x : Cart[Real, N]) => vsum(k, (i : A) => g(i, x)), h) == vsum(k, (i : A) => lproduct(s, g(i), h))"), t688))
 }
-
-///|
-let lproduct_lsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_LSUM")
 
 ///|
 /// `LPRODUCT_LSUM`
 pub fn lproduct_lsum() -> @kernel.Thm {
-  lproduct_lsum_c.get()
+  thm_store.get("LPRODUCT_LSUM")
 }
 
 ///|
@@ -1548,16 +1407,13 @@ fn step_49() -> Unit raise {
   let t691 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.measurable_on_complex_mul()), t690), @tactics.all_tac])
   let t689 = @simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()]))
   let t699 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t689), @tactics.strip_tac), @tactics.conj_tac), t691), t695), t696), t697), t698)
-  lspace_complex_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ p : Real, IN(h, lspace(UNIV, p)) → IN((x : Cart[Real, N]) => c * h(x), lspace(UNIV, p))"), t699))
+  thm_store.set("LSPACE_COMPLEX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ p : Real, IN(h, lspace(UNIV, p)) → IN((x : Cart[Real, N]) => c * h(x), lspace(UNIV, p))"), t699))
 }
-
-///|
-let lspace_complex_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_COMPLEX_LMUL")
 
 ///|
 /// `LSPACE_COMPLEX_LMUL`
 pub fn lspace_complex_lmul() -> @kernel.Thm {
-  lspace_complex_lmul_c.get()
+  thm_store.get("LSPACE_COMPLEX_LMUL")
 }
 
 ///|
@@ -1578,16 +1434,13 @@ fn step_50() -> Unit raise {
   let t701 = @simp.rewrite_tac(@list.List([]))
   let t700 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@measure.measurable_on_univ())]))
   let t712 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t700), t701), t705), t707), t708), t709), t710), t711)
-  measurable_on_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, measurable_on(g, s) → measurable_on((x : Cart[Real, N]) => cnj(g(x)), s)"), t712))
+  thm_store.set("MEASURABLE_ON_CNJ", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, measurable_on(g, s) → measurable_on((x : Cart[Real, N]) => cnj(g(x)), s)"), t712))
 }
-
-///|
-let measurable_on_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURABLE_ON_CNJ")
 
 ///|
 /// `MEASURABLE_ON_CNJ`
 pub fn measurable_on_cnj() -> @kernel.Thm {
-  measurable_on_cnj_c.get()
+  thm_store.get("MEASURABLE_ON_CNJ")
 }
 
 ///|
@@ -1613,16 +1466,13 @@ fn step_51() -> Unit raise {
   let t714 = @tactics.match_mp_tac(@measure.measurable_bounded_by_integrable_imp_absolutely_integrable())
   let t713 = @tactics.match_mp_tac(@integration.absolutely_integrable_imp_integrable())
   let t732 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t713), t714), t715), t716), t731)
-  l2_cnj_product_integrable_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], IN(f, lspace(s, real_of_num(2))) && IN(g, lspace(s, real_of_num(2))) → integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s)"), t732))
+  thm_store.set("L2_CNJ_PRODUCT_INTEGRABLE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], IN(f, lspace(s, real_of_num(2))) && IN(g, lspace(s, real_of_num(2))) → integrable_on((x : Cart[Real, N]) => f(x) * cnj(g(x)), s)"), t732))
 }
-
-///|
-let l2_cnj_product_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("L2_CNJ_PRODUCT_INTEGRABLE")
 
 ///|
 /// `L2_CNJ_PRODUCT_INTEGRABLE`
 pub fn l2_cnj_product_integrable() -> @kernel.Thm {
-  l2_cnj_product_integrable_c.get()
+  thm_store.get("L2_CNJ_PRODUCT_INTEGRABLE")
 }
 
 ///|
@@ -1631,16 +1481,13 @@ fn step_52() -> Unit raise {
   let t734 = @simp.asm_simp_tac(@list.List([measurable_on_cnj(), @complexes.complex_norm_cnj()]))
   let t733 = @tactics.repeat_tac(@tactics.strip_tac)
   let t735 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lspace(), @sets.in_elim_thm()])), t733), t734)
-  lspace_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, IN(f, lspace(s, real_of_num(2))) → IN((x : Cart[Real, N]) => cnj(f(x)), lspace(s, real_of_num(2)))"), t735))
+  thm_store.set("LSPACE_CNJ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, IN(f, lspace(s, real_of_num(2))) → IN((x : Cart[Real, N]) => cnj(f(x)), lspace(s, real_of_num(2)))"), t735))
 }
-
-///|
-let lspace_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_CNJ")
 
 ///|
 /// `LSPACE_CNJ`
 pub fn lspace_cnj() -> @kernel.Thm {
-  lspace_cnj_c.get()
+  thm_store.get("LSPACE_CNJ")
 }
 
 ///|
@@ -1660,16 +1507,13 @@ fn step_53() -> Unit raise {
   let t739 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t738, t737]), l2_cnj_product_integrable()))
   let t736 = @simp.rewrite_tac(@list.List([lproduct()]))
   let t749 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t736), t739), t740), @tactics.disch_tac), t743), t744), @tactics.disch_tac), t745), t746), t747), @tactics.disch_tac), t748), @complexes.simple_complex_arith_tac)
-  lproduct_lsub_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Cart[Real, N]) -> Cart[Real, 2], ∀ b : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, IN(a, lspace(s, real_of_num(2))) && IN(b, lspace(s, real_of_num(2))) && IN(c, lspace(s, real_of_num(2))) → lproduct(s, a, c) - lproduct(s, b, c) == lproduct(s, (x : Cart[Real, N]) => a(x) - b(x), c)"), t749))
+  thm_store.set("LPRODUCT_LSUB", @tactics.prove(@term_syntax.parse_term("∀ a : (Cart[Real, N]) -> Cart[Real, 2], ∀ b : (Cart[Real, N]) -> Cart[Real, 2], ∀ c : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, IN(a, lspace(s, real_of_num(2))) && IN(b, lspace(s, real_of_num(2))) && IN(c, lspace(s, real_of_num(2))) → lproduct(s, a, c) - lproduct(s, b, c) == lproduct(s, (x : Cart[Real, N]) => a(x) - b(x), c)"), t749))
 }
-
-///|
-let lproduct_lsub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_LSUB")
 
 ///|
 /// `LPRODUCT_LSUB`
 pub fn lproduct_lsub() -> @kernel.Thm {
-  lproduct_lsub_c.get()
+  thm_store.get("LPRODUCT_LSUB")
 }
 
 ///|
@@ -1737,16 +1581,13 @@ fn step_54() -> Unit raise {
   let t751 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t750 = @simp.rewrite_tac(@list.List([@topology.lim_sequentially(), @vectors.dist()]))
   let t802 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t750), t751), @tactics.disch_tac), t755), t756), t760), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t767), t768), t771), t772), t773), @tactics.disch_tac), t777), t779), t780), t781), @tactics.conj_tac), t801)
-  lproduct_l2lim_c.set(@tactics.prove(@term_syntax.parse_term("∀ gn : (Num, Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, (∀ n : Num, IN(gn(n), lspace(s, real_of_num(2)))) && IN(g, lspace(s, real_of_num(2))) && IN(h, lspace(s, real_of_num(2))) && (∀ e : Real, real_of_num(0) < e → (∃ M : Num, ∀ n : Num, n >= M → lnorm(s, real_of_num(2), (x : Cart[Real, N]) => gn(n, x) - g(x)) < e)) → op_minus_minus_gt((n : Num) => lproduct(s, gn(n), h), lproduct(s, g, h), sequentially)"), t802))
+  thm_store.set("LPRODUCT_L2LIM", @tactics.prove(@term_syntax.parse_term("∀ gn : (Num, Cart[Real, N]) -> Cart[Real, 2], ∀ g : (Cart[Real, N]) -> Cart[Real, 2], ∀ h : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, (∀ n : Num, IN(gn(n), lspace(s, real_of_num(2)))) && IN(g, lspace(s, real_of_num(2))) && IN(h, lspace(s, real_of_num(2))) && (∀ e : Real, real_of_num(0) < e → (∃ M : Num, ∀ n : Num, n >= M → lnorm(s, real_of_num(2), (x : Cart[Real, N]) => gn(n, x) - g(x)) < e)) → op_minus_minus_gt((n : Num) => lproduct(s, gn(n), h), lproduct(s, g, h), sequentially)"), t802))
 }
-
-///|
-let lproduct_l2lim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_L2LIM")
 
 ///|
 /// `LPRODUCT_L2LIM`
 pub fn lproduct_l2lim() -> @kernel.Thm {
-  lproduct_l2lim_c.get()
+  thm_store.get("LPRODUCT_L2LIM")
 }
 
 ///|
@@ -1776,16 +1617,13 @@ fn step_55() -> Unit raise {
     }
   })
   let t822 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t806), t811), t815), t818), t819), t820), t821)
-  lproduct_l2lim_rslot_c.set(@tactics.prove(@term_syntax.parse_term("∀ mn : (Num, Cart[Real, N]) -> Cart[Real, 2], ∀ m : (Cart[Real, N]) -> Cart[Real, 2], ∀ d : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, (∀ n : Num, IN(mn(n), lspace(s, real_of_num(2)))) && IN(m, lspace(s, real_of_num(2))) && IN(d, lspace(s, real_of_num(2))) && (∀ e : Real, real_of_num(0) < e → (∃ M : Num, ∀ n : Num, n >= M → lnorm(s, real_of_num(2), (x : Cart[Real, N]) => mn(n, x) - m(x)) < e)) → op_minus_minus_gt((n : Num) => lproduct(s, d, mn(n)), lproduct(s, d, m), sequentially)"), t822))
+  thm_store.set("LPRODUCT_L2LIM_RSLOT", @tactics.prove(@term_syntax.parse_term("∀ mn : (Num, Cart[Real, N]) -> Cart[Real, 2], ∀ m : (Cart[Real, N]) -> Cart[Real, 2], ∀ d : (Cart[Real, N]) -> Cart[Real, 2], ∀ s : (Cart[Real, N]) -> Bool, (∀ n : Num, IN(mn(n), lspace(s, real_of_num(2)))) && IN(m, lspace(s, real_of_num(2))) && IN(d, lspace(s, real_of_num(2))) && (∀ e : Real, real_of_num(0) < e → (∃ M : Num, ∀ n : Num, n >= M → lnorm(s, real_of_num(2), (x : Cart[Real, N]) => mn(n, x) - m(x)) < e)) → op_minus_minus_gt((n : Num) => lproduct(s, d, mn(n)), lproduct(s, d, m), sequentially)"), t822))
 }
-
-///|
-let lproduct_l2lim_rslot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LPRODUCT_L2LIM_RSLOT")
 
 ///|
 /// `LPRODUCT_L2LIM_RSLOT`
 pub fn lproduct_l2lim_rslot() -> @kernel.Thm {
-  lproduct_l2lim_rslot_c.get()
+  thm_store.get("LPRODUCT_L2LIM_RSLOT")
 }
 
 ///|
@@ -2182,16 +2020,13 @@ fn step_56() -> Unit raise {
     })(t827(x828))
   })
   let t1143 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t829), t830), @tactics.disch_tac), t831), t835), t861), t865), t870), t874), t879), t881), t882), @tactics.ants_tac), t911), t912), t914), @tactics.strip_tac), t915), t919), t940), t944), t951), t952), t960), t961), t962), t963), @tactics.disch_tac), t967), t987), t991), t997), t998), @tactics.conj_tac), t1035), t1039), t1040), t1044), t1049), t1053), t1054), @tactics.ants_tac), t1142)
-  lspace_summable_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ p : Real, ∀ s : (Cart[Real, M]) -> Bool, real_of_num(1) <= p && (∀ i : Num, IN(f(i), lspace(s, p))) && real_summable(UNIV, (i : Num) => lnorm(s, p, f(i))) → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && (∀ e : Real, real_of_num(0) < e → eventually((n : Num) => lnorm(s, p, (x : Cart[Real, M]) => vsum(op_dot_dot(0, n), (i : Num) => f(i, x)) - g(x)) < e, sequentially)))"), t1143))
+  thm_store.set("LSPACE_SUMMABLE_UNIV", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ p : Real, ∀ s : (Cart[Real, M]) -> Bool, real_of_num(1) <= p && (∀ i : Num, IN(f(i), lspace(s, p))) && real_summable(UNIV, (i : Num) => lnorm(s, p, f(i))) → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && (∀ e : Real, real_of_num(0) < e → eventually((n : Num) => lnorm(s, p, (x : Cart[Real, M]) => vsum(op_dot_dot(0, n), (i : Num) => f(i, x)) - g(x)) < e, sequentially)))"), t1143))
 }
-
-///|
-let lspace_summable_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_SUMMABLE_UNIV")
 
 ///|
 /// `LSPACE_SUMMABLE_UNIV`
 pub fn lspace_summable_univ() -> @kernel.Thm {
-  lspace_summable_univ_c.get()
+  thm_store.get("LSPACE_SUMMABLE_UNIV")
 }
 
 ///|
@@ -2246,16 +2081,13 @@ fn step_57() -> Unit raise {
   let t1145 = @simp.rewrite_tac(@list.List([]))
   let t1144 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@realanalysis.real_summable_restrict())]))
   let t1188 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1144), t1145), @tactics.strip_tac), t1148), t1149), @tactics.ants_tac), t1187)
-  lspace_summable_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ p : Real, ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Num) -> Bool, real_of_num(1) <= p && (∀ i : Num, IN(i, t) → IN(f(i), lspace(s, p))) && real_summable(t, (i : Num) => lnorm(s, p, f(i))) → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && op_minus_minus_minus_gt((n : Num) => lnorm(s, p, (x : Cart[Real, M]) => vsum(INTER(t, op_dot_dot(0, n)), (i : Num) => f(i, x)) - g(x)), real_of_num(0), sequentially))"), t1188))
+  thm_store.set("LSPACE_SUMMABLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ p : Real, ∀ s : (Cart[Real, M]) -> Bool, ∀ t : (Num) -> Bool, real_of_num(1) <= p && (∀ i : Num, IN(i, t) → IN(f(i), lspace(s, p))) && real_summable(t, (i : Num) => lnorm(s, p, f(i))) → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && op_minus_minus_minus_gt((n : Num) => lnorm(s, p, (x : Cart[Real, M]) => vsum(INTER(t, op_dot_dot(0, n)), (i : Num) => f(i, x)) - g(x)), real_of_num(0), sequentially))"), t1188))
 }
-
-///|
-let lspace_summable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_SUMMABLE")
 
 ///|
 /// `LSPACE_SUMMABLE`
 pub fn lspace_summable() -> @kernel.Thm {
-  lspace_summable_c.get()
+  thm_store.get("LSPACE_SUMMABLE")
 }
 
 ///|
@@ -2407,16 +2239,13 @@ fn step_58() -> Unit raise {
   }), t1199), t1202), t1204), t1205), t1206), t1207), t1208), t1209), @tactics.conj_tac), t1211), @nums.induct_tac), t1212), @int.arith_tac), @tactics.all_tac])
   let t1189 = @tactics.subgoal_then(@term_syntax.parse_term("∃ k : (Num) -> Num, (∀ n : Num, k(n) < k(SUC(n))) && (∀ n : Num, lnorm((s : (Cart[Real, M]) -> Bool), (p : Real), (x : Cart[Real, M]) => (f : (Num, Cart[Real, M]) -> Cart[Real, N])(k(SUC(n)), x) - f(k(n), x)) < inv(pow(real_of_num(2), n)))"), @tactics.strip_assume_tac)
   let t1311 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1189), t1213), t1216), t1217), @tactics.ants_tac), t1310)
-  riesz_fischer_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ p : Real, ∀ s : (Cart[Real, M]) -> Bool, real_of_num(1) <= p && (∀ n : Num, IN(f(n), lspace(s, p))) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ m : Num, ∀ n : Num, m >= N && n >= N → lnorm(s, p, (x : Cart[Real, M]) => f(m, x) - f(n, x)) < e)) → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, n >= N → lnorm(s, p, (x : Cart[Real, M]) => f(n, x) - g(x)) < e)))"), t1311))
+  thm_store.set("RIESZ_FISCHER", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ p : Real, ∀ s : (Cart[Real, M]) -> Bool, real_of_num(1) <= p && (∀ n : Num, IN(f(n), lspace(s, p))) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ m : Num, ∀ n : Num, m >= N && n >= N → lnorm(s, p, (x : Cart[Real, M]) => f(m, x) - f(n, x)) < e)) → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, n >= N → lnorm(s, p, (x : Cart[Real, M]) => f(n, x) - g(x)) < e)))"), t1311))
 }
-
-///|
-let riesz_fischer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RIESZ_FISCHER")
 
 ///|
 /// `RIESZ_FISCHER`
 pub fn riesz_fischer() -> @kernel.Thm {
-  riesz_fischer_c.get()
+  thm_store.get("RIESZ_FISCHER")
 }
 
 ///|
@@ -2700,16 +2529,13 @@ fn step_59() -> Unit raise {
   let t1314 = @term_syntax.parse_term("(x : Cart[Real, M]) => lift(rpow(norm((g : (Cart[Real, M]) -> Cart[Real, N])(x)), (p : Real)))")
   let t1315 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => (x : Cart[Real, M]) => lift(rpow(norm((f : (Num, Cart[Real, M]) -> Cart[Real, N])(n, x)), (p : Real)))"), t1314, t1313, t1312]), @integration.dominated_convergence()))
   let t1533 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1315), t1316), @tactics.ants_tac), t1383), t1384), @tactics.conj_tac), t1398), t1402), t1409), t1413), t1414), @tactics.ants_tac), t1499), t1500), t1509), t1510), t1511), @tactics.ants_tac), t1522), t1523), t1524), t1525), t1526), t1527), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t1528), t1531), t1532)
-  lspace_dominated_convergence_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], ∀ h : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ k : (Cart[Real, M]) -> Bool, real_of_num(0) < p && (∀ n : Num, IN(f(n), lspace(s, p))) && IN(h, lspace(s, p)) && (∀ n : Num, ∀ x : Cart[Real, M], IN(x, s) → norm(f(n, x)) <= norm(h(x))) && negligible(k) && (∀ x : Cart[Real, M], IN(x, DIFF(s, k)) → op_minus_minus_gt((n : Num) => f(n, x), g(x), sequentially)) → IN(g, lspace(s, p)) && op_minus_minus_minus_gt((n : Num) => lnorm(s, p, (x : Cart[Real, M]) => f(n, x) - g(x)), real_of_num(0), sequentially)"), t1533))
+  thm_store.set("LSPACE_DOMINATED_CONVERGENCE", @tactics.prove(@term_syntax.parse_term("∀ f : (Num, Cart[Real, M]) -> Cart[Real, N], ∀ g : (Cart[Real, M]) -> Cart[Real, N], ∀ h : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ k : (Cart[Real, M]) -> Bool, real_of_num(0) < p && (∀ n : Num, IN(f(n), lspace(s, p))) && IN(h, lspace(s, p)) && (∀ n : Num, ∀ x : Cart[Real, M], IN(x, s) → norm(f(n, x)) <= norm(h(x))) && negligible(k) && (∀ x : Cart[Real, M], IN(x, DIFF(s, k)) → op_minus_minus_gt((n : Num) => f(n, x), g(x), sequentially)) → IN(g, lspace(s, p)) && op_minus_minus_minus_gt((n : Num) => lnorm(s, p, (x : Cart[Real, M]) => f(n, x) - g(x)), real_of_num(0), sequentially)"), t1533))
 }
-
-///|
-let lspace_dominated_convergence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_DOMINATED_CONVERGENCE")
 
 ///|
 /// `LSPACE_DOMINATED_CONVERGENCE`
 pub fn lspace_dominated_convergence() -> @kernel.Thm {
-  lspace_dominated_convergence_c.get()
+  thm_store.get("LSPACE_DOMINATED_CONVERGENCE")
 }
 
 ///|
@@ -2853,16 +2679,13 @@ fn step_60() -> Unit raise {
   let t1538 = @term_syntax.parse_term("(f : (Cart[Real, M]) -> Cart[Real, N])")
   let t1539 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => (x : Cart[Real, M]) => (lambda : ((Num) -> Real) -> Cart[Real, N])((i : Num) => max(-real_of_num(n), min(real_of_num(n), (op_dollar : (Cart[Real, N], Num) -> Real)((f : (Cart[Real, M]) -> Cart[Real, N])(x), i))))"), t1538, t1537, t1536, t1535, t1534]), lspace_dominated_convergence()))
   let t1642 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1539), t1540), t1541), t1542), t1641)
-  lspace_approximate_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ e : Real, real_of_num(0) < p && measurable(s) && IN(f, lspace(s, p)) && real_of_num(0) < e → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && bounded(IMAGE(g, s)) && lnorm(s, p, (x : Cart[Real, M]) => f(x) - g(x)) < e)"), t1642))
+  thm_store.set("LSPACE_APPROXIMATE_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ e : Real, real_of_num(0) < p && measurable(s) && IN(f, lspace(s, p)) && real_of_num(0) < e → (∃ g : (Cart[Real, M]) -> Cart[Real, N], IN(g, lspace(s, p)) && bounded(IMAGE(g, s)) && lnorm(s, p, (x : Cart[Real, M]) => f(x) - g(x)) < e)"), t1642))
 }
-
-///|
-let lspace_approximate_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_APPROXIMATE_BOUNDED")
 
 ///|
 /// `LSPACE_APPROXIMATE_BOUNDED`
 pub fn lspace_approximate_bounded() -> @kernel.Thm {
-  lspace_approximate_bounded_c.get()
+  thm_store.get("LSPACE_APPROXIMATE_BOUNDED")
 }
 
 ///|
@@ -3082,16 +2905,13 @@ fn step_61() -> Unit raise {
       })(x1809))
     })(x1810)(x1810)
   }), t1811), t1812), t1813)
-  lspace_approximate_continuous_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ e : Real, real_of_num(1) <= p && measurable(s) && IN(f, lspace(s, p)) && real_of_num(0) < e → (∃ g : (Cart[Real, M]) -> Cart[Real, N], continuous_on(g, UNIV) && IN(g, lspace(s, p)) && lnorm(s, p, (x : Cart[Real, M]) => f(x) - g(x)) < e)"), t1814))
+  thm_store.set("LSPACE_APPROXIMATE_CONTINUOUS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ e : Real, real_of_num(1) <= p && measurable(s) && IN(f, lspace(s, p)) && real_of_num(0) < e → (∃ g : (Cart[Real, M]) -> Cart[Real, N], continuous_on(g, UNIV) && IN(g, lspace(s, p)) && lnorm(s, p, (x : Cart[Real, M]) => f(x) - g(x)) < e)"), t1814))
 }
-
-///|
-let lspace_approximate_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_APPROXIMATE_CONTINUOUS")
 
 ///|
 /// `LSPACE_APPROXIMATE_CONTINUOUS`
 pub fn lspace_approximate_continuous() -> @kernel.Thm {
-  lspace_approximate_continuous_c.get()
+  thm_store.get("LSPACE_APPROXIMATE_CONTINUOUS")
 }
 
 ///|
@@ -3177,16 +2997,13 @@ fn step_62() -> Unit raise {
   let t1817 = @term_syntax.parse_term("(s : (Cart[Real, M]) -> Bool)")
   let t1818 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Cart[Real, M]) -> Cart[Real, N])"), t1817, t1816, t1815]), lspace_approximate_continuous()))
   let t1883 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1818), t1819), t1820), @tactics.strip_tac), t1823), t1824), @tactics.ants_tac), t1832), t1833), @tactics.conj_tac), t1842), t1844), @tactics.conj_tac), t1860), t1862), @tactics.conj_tac), t1882)
-  lspace_approximate_vector_polynomial_function_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ e : Real, real_of_num(1) <= p && bounded(s) && measurable(s) && IN(f, lspace(s, p)) && real_of_num(0) < e → (∃ g : (Cart[Real, M]) -> Cart[Real, N], vector_polynomial_function(g) && IN(g, lspace(s, p)) && lnorm(s, p, (x : Cart[Real, M]) => f(x) - g(x)) < e)"), t1883))
+  thm_store.set("LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ s : (Cart[Real, M]) -> Bool, ∀ p : Real, ∀ e : Real, real_of_num(1) <= p && bounded(s) && measurable(s) && IN(f, lspace(s, p)) && real_of_num(0) < e → (∃ g : (Cart[Real, M]) -> Cart[Real, N], vector_polynomial_function(g) && IN(g, lspace(s, p)) && lnorm(s, p, (x : Cart[Real, M]) => f(x) - g(x)) < e)"), t1883))
 }
-
-///|
-let lspace_approximate_vector_polynomial_function_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION")
 
 ///|
 /// `LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION`
 pub fn lspace_approximate_vector_polynomial_function() -> @kernel.Thm {
-  lspace_approximate_vector_polynomial_function_c.get()
+  thm_store.get("LSPACE_APPROXIMATE_VECTOR_POLYNOMIAL_FUNCTION")
 }
 
 ///|

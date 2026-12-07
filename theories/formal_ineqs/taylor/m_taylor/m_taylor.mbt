@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/taylor/m_taylor.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/taylor/m_taylor")
+
+///|
 /// MY_RULE
 fn step_1() -> Unit raise {
   let t1 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
@@ -110,16 +113,13 @@ pub fn float0() -> @kernel.Term {
 ///|
 /// interval0
 fn step_6() -> Unit raise {
-  interval0_c.set(@arith_float.mk_float_interval_small_num(0L))
+  thm_store.set("interval0", @arith_float.mk_float_interval_small_num(0L))
 }
-
-///|
-let interval0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval0")
 
 ///|
 /// `M_taylor.interval0`
 pub fn interval0() -> @kernel.Thm {
-  interval0_c.get()
+  thm_store.get("interval0")
 }
 
 ///|
@@ -519,16 +519,13 @@ fn step_23() -> Unit raise {
   let t61 = @simp.rewrite_tac(@list.List([@cart.vector()]))
   let t60 = @tactics.repeat_tac(@tactics.gen_tac)
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.in_numseg()])), t60), @tactics.disch_tac), t61), t62), t63)
-  vector_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar : (Cart[A, N], Num) -> A)((vector : (List[A]) -> Cart[A, N])(l), i) == EL(i - 1, l)"), t64))
+  thm_store.set("VECTOR_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ l : List[A], ∀ i : Num, IN(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (op_dollar : (Cart[A, N], Num) -> A)((vector : (List[A]) -> Cart[A, N])(l), i) == EL(i - 1, l)"), t64))
 }
-
-///|
-let vector_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR_COMPONENT")
 
 ///|
 /// `M_taylor.VECTOR_COMPONENT`
 pub fn vector_component() -> @kernel.Thm {
-  vector_component_c.get()
+  thm_store.get("VECTOR_COMPONENT")
 }
 
 ///|
@@ -593,16 +590,13 @@ fn step_25() -> Unit raise {
   })
   let t80 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@lists.length(), @theorems.eq_sym_eq(), @lists.length_eq_nil()]))), t78), t79), @tactics.all_tac])
   let t90 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t80), @lists.list_induct_tac), t81), @list.List([@int.arith_tac, @tactics.all_tac])), t82), @tactics.disch_tac), t83), t88), t89)
-  all2_all_zip_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) == LENGTH(l2) → ALL2(P, l1, l2) == ALL((p : (A, B)) => P(FST(p), SND(p)), ZIP(l1, l2))"), t90))
+  thm_store.set("ALL2_ALL_ZIP", @tactics.prove(@term_syntax.parse_term("∀ P : (A, B) -> Bool, ∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) == LENGTH(l2) → ALL2(P, l1, l2) == ALL((p : (A, B)) => P(FST(p), SND(p)), ZIP(l1, l2))"), t90))
 }
-
-///|
-let all2_all_zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_ALL_ZIP")
 
 ///|
 /// `M_taylor.ALL2_ALL_ZIP`
 pub fn all2_all_zip() -> @kernel.Thm {
-  all2_all_zip_c.get()
+  thm_store.get("ALL2_ALL_ZIP")
 }
 
 ///|
@@ -615,16 +609,13 @@ fn step_26() -> Unit raise {
   let t92 = @tactics.try_tac(@int.arith_tac)
   let t91 = @simp.rewrite_tac(@list.List([@lists.zip(), @lists.length()]))
   let t97 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @lists.list_induct_tac), t91), t92), @ssreflect.case), t93), @tactics.gen_tac), t94), @tactics.strip_tac), t95), t96)
-  el_zip_c.set(@tactics.prove(@term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[B], ∀ i : Num, LENGTH(l1) == LENGTH(l2) && i < LENGTH(l1) → EL(i, ZIP(l1, l2)) == (EL(i, l1), EL(i, l2))"), t97))
+  thm_store.set("EL_ZIP", @tactics.prove(@term_syntax.parse_term("∀ l1 : List[A], ∀ l2 : List[B], ∀ i : Num, LENGTH(l1) == LENGTH(l2) && i < LENGTH(l1) → EL(i, ZIP(l1, l2)) == (EL(i, l1), EL(i, l2))"), t97))
 }
-
-///|
-let el_zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EL_ZIP")
 
 ///|
 /// `M_taylor.EL_ZIP`
 pub fn el_zip() -> @kernel.Thm {
-  el_zip_c.get()
+  thm_store.get("EL_ZIP")
 }
 
 ///|
@@ -636,31 +627,25 @@ fn step_27() -> Unit raise {
   let t99 = @tactics.try_tac(@int.arith_tac)
   let t98 = @simp.rewrite_tac(@list.List([@lists.zip(), @lists.length()]))
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @lists.list_induct_tac), t98), t99), t100), @tactics.disch_tac), t101), t102)
-  length_zip_c.set(@tactics.prove(@term_syntax.parse_term("∀ l1 : List[_], ∀ l2 : List[_], LENGTH(l1) == LENGTH(l2) → LENGTH(ZIP(l1, l2)) == LENGTH(l1)"), t103))
+  thm_store.set("LENGTH_ZIP", @tactics.prove(@term_syntax.parse_term("∀ l1 : List[_], ∀ l2 : List[_], LENGTH(l1) == LENGTH(l2) → LENGTH(ZIP(l1, l2)) == LENGTH(l1)"), t103))
 }
-
-///|
-let length_zip_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LENGTH_ZIP")
 
 ///|
 /// `M_taylor.LENGTH_ZIP`
 pub fn length_zip() -> @kernel.Thm {
-  length_zip_c.get()
+  thm_store.get("LENGTH_ZIP")
 }
 
 ///|
 /// test_domain_xi
 fn step_28() -> Unit raise {
-  test_domain_xi_c.set(@pair.new_definition(@term_syntax.parse_term("(test_domain_xi : ((Real, Real), (Real, Real)) -> Bool)((xz : (Real, Real)), (yw : (Real, Real))) == (FST(xz) <= FST(yw) && FST(yw) <= SND(xz) && FST(yw) - FST(xz) <= SND(yw) && SND(xz) - FST(yw) <= SND(yw))")))
+  thm_store.set("test_domain_xi", @pair.new_definition(@term_syntax.parse_term("(test_domain_xi : ((Real, Real), (Real, Real)) -> Bool)((xz : (Real, Real)), (yw : (Real, Real))) == (FST(xz) <= FST(yw) && FST(yw) <= SND(xz) && FST(yw) - FST(xz) <= SND(yw) && SND(xz) - FST(yw) <= SND(yw))")))
 }
-
-///|
-let test_domain_xi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("test_domain_xi")
 
 ///|
 /// `M_taylor.test_domain_xi`
 pub fn test_domain_xi() -> @kernel.Thm {
-  test_domain_xi_c.get()
+  thm_store.get("test_domain_xi")
 }
 
 ///|
@@ -723,16 +708,13 @@ fn step_29() -> Unit raise {
     }
   })
   let t154 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t107), t111), t116), (x117 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.rewrite(@list.List([]), @list.List([]), all2_all_zip(), x117)), t118), @tactics.disch_tac), t119), @tactics.gen_tac), @tactics.disch_tac), t121), t122), t123), t127), t136), t143), t144), (x145 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.rewrite(@list.List([]), @list.List([]), length_zip(), x145)), t146), (x147 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.rewrite(@list.List([]), @list.List([]), el_zip(), x147)), t148), t149), t150), t152), t153), @int.arith_tac)
-  mk_cell_domain_c.set(@tactics.prove(@term_syntax.parse_term("∀ xz : List[(Real, Real)], ∀ yw : List[(Real, Real)], ∀ x : List[Real], ∀ z : List[Real], ∀ y : List[Real], ∀ w : List[Real], LENGTH(x) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && LENGTH(z) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && LENGTH(y) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && LENGTH(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && ZIP(y, w) == yw && ZIP(x, z) == xz && ALL2(test_domain_xi, xz, yw) → (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)(((vector : (List[Real]) -> Cart[Real, N])(x), (vector : (List[Real]) -> Cart[Real, N])(z)), (vector : (List[Real]) -> Cart[Real, N])(y), (vector : (List[Real]) -> Cart[Real, N])(w))"), t154))
+  thm_store.set("MK_CELL_DOMAIN", @tactics.prove(@term_syntax.parse_term("∀ xz : List[(Real, Real)], ∀ yw : List[(Real, Real)], ∀ x : List[Real], ∀ z : List[Real], ∀ y : List[Real], ∀ w : List[Real], LENGTH(x) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && LENGTH(z) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && LENGTH(y) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && LENGTH(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && ZIP(y, w) == yw && ZIP(x, z) == xz && ALL2(test_domain_xi, xz, yw) → (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)(((vector : (List[Real]) -> Cart[Real, N])(x), (vector : (List[Real]) -> Cart[Real, N])(z)), (vector : (List[Real]) -> Cart[Real, N])(y), (vector : (List[Real]) -> Cart[Real, N])(w))"), t154))
 }
-
-///|
-let mk_cell_domain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_CELL_DOMAIN")
 
 ///|
 /// `M_taylor.MK_CELL_DOMAIN`
 pub fn mk_cell_domain() -> @kernel.Thm {
-  mk_cell_domain_c.get()
+  thm_store.get("MK_CELL_DOMAIN")
 }
 
 ///|
@@ -799,7 +781,7 @@ pub fn mk_m_domain_array() -> FixedArray[@kernel.Thm] {
 fn step_31() -> Unit raise {
   let t176 = @tactics.then_tac(@simp.simp_tac(@list.List([test_domain_xi()])), @calc_rat.real_arith_tac)
   let t177 = (@term_syntax.parse_term("(xz : (Real, Real)) == ((x : Real), (z : Real)) && (yw : (Real, Real)) == ((y : Real), (w : Real)) && x <= y && y <= z && y - x <= (w1 : Real) && z - y <= (w2 : Real) && w1 <= w && w2 <= w → test_domain_xi(xz, yw)"), t176)
-  test_domain_xi_p_c.set((fn(x174 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("TEST_DOMAIN_XI'", (fn(x174 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.eqt_intro(@more_float.rule(x174))
   })((fn(x175 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x175.0, x175.1)
@@ -807,12 +789,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let test_domain_xi_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TEST_DOMAIN_XI'")
-
-///|
 /// `M_taylor.TEST_DOMAIN_XI'`
 pub fn test_domain_xi_p() -> @kernel.Thm {
-  test_domain_xi_p_c.get()
+  thm_store.get("TEST_DOMAIN_XI'")
 }
 
 ///|
@@ -974,18 +953,15 @@ pub fn mk_m_center_domain(x202 : Int64, x203 : Int64, x204 : @kernel.Term, x205 
 /// MK_M_TAYLOR_INTERVAL'
 fn step_32() -> Unit raise {
   let t254 = @drule.match_mp(@ssrbool.iffrl_v1())
-  mk_m_taylor_interval_p_c.set((fn(x255 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_INTERVAL'", (fn(x255 : @kernel.Thm) -> @kernel.Thm raise {
     @more_float.rule(t254(x255))
   })(@bool.spec_all(@multivariate_taylor_compiled.m_taylor_interval())))
 }
 
 ///|
-let mk_m_taylor_interval_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_INTERVAL'")
-
-///|
 /// `M_taylor.MK_M_TAYLOR_INTERVAL'`
 pub fn mk_m_taylor_interval_p() -> @kernel.Thm {
-  mk_m_taylor_interval_p_c.get()
+  thm_store.get("MK_M_TAYLOR_INTERVAL'")
 }
 
 ///|
@@ -1055,16 +1031,13 @@ fn step_34() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t277 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t268), t270), (x271 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.partial_uni_compose_v1(), x271)), t274), (x275 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @taylor_interval_compiled.derivative_pow_v2(), x275)), t276), @calc_rat.real_arith_tac)
-  partial_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ f : (Cart[Real, N]) -> Real, ∀ n : Num, ∀ y : Cart[Real, N], differentiable(o(lift, f), at(y)) → partial(i, (x : Cart[Real, N]) => pow(f(x), n), y) == real_of_num(n) * (pow(f(y), n - 1) * partial(i, f, y))"), t277))
+  thm_store.set("partial_pow", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ f : (Cart[Real, N]) -> Real, ∀ n : Num, ∀ y : Cart[Real, N], differentiable(o(lift, f), at(y)) → partial(i, (x : Cart[Real, N]) => pow(f(x), n), y) == real_of_num(n) * (pow(f(y), n - 1) * partial(i, f, y))"), t277))
 }
-
-///|
-let partial_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_pow")
 
 ///|
 /// `M_taylor.partial_pow`
 pub fn partial_pow() -> @kernel.Thm {
-  partial_pow_c.get()
+  thm_store.get("partial_pow")
 }
 
 ///|
@@ -1083,16 +1056,13 @@ fn step_35() -> Unit raise {
   let t279 = @tactics.exists_tac(@term_syntax.parse_term("(UNIV : (Real) -> Bool)"))
   let t278 = @tactics.repeat_tac(@tactics.gen_tac)
   let t294 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@taylor_interval_compiled.nth_diff_strong2_eq_v1()])), t278), t279), t280), @tactics.gen_tac), (x281 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @realanalysis.real_differentiable_pow_atreal(), x281)), t282), t283), t284), t285), t286), (x287 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @realanalysis.real_differentiable_mul_atreal(), x287)), t288), t290), @tactics.gen_tac), (x291 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @taylor_interval_compiled.derivative_pow_v2(), x291)), t292), t293)
-  nth_diff2_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ y : Real, nth_diff_strong(2, (x : Real) => pow(x, n), y)"), t294))
+  thm_store.set("nth_diff2_pow", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ y : Real, nth_diff_strong(2, (x : Real) => pow(x, n), y)"), t294))
 }
-
-///|
-let nth_diff2_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff2_pow")
 
 ///|
 /// `M_taylor.nth_diff2_pow`
 pub fn nth_diff2_pow() -> @kernel.Thm {
-  nth_diff2_pow_c.get()
+  thm_store.get("nth_diff2_pow")
 }
 
 ///|
@@ -1131,16 +1101,13 @@ fn step_36() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t325 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t297), t299), (x300 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.diff2c_uni_compose_v3(), x300)), t301), t302), t306), t310), t311), t315), t320), t321), t322), t323), t324)
-  diff2c_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ n : Num, ∀ x : Cart[Real, N], diff2c(f, x) → diff2c((x : Cart[Real, N]) => pow(f(x), n), x)"), t325))
+  thm_store.set("diff2c_pow", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ n : Num, ∀ x : Cart[Real, N], diff2c(f, x) → diff2c((x : Cart[Real, N]) => pow(f(x), n), x)"), t325))
 }
-
-///|
-let diff2c_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_pow")
 
 ///|
 /// `M_taylor.diff2c_pow`
 pub fn diff2c_pow() -> @kernel.Thm {
-  diff2c_pow_c.get()
+  thm_store.get("diff2c_pow")
 }
 
 ///|
@@ -1149,16 +1116,13 @@ fn step_37() -> Unit raise {
   let t327 = @simp.asm_simp_tac(@list.List([diff2c_pow()]))
   let t326 = @tactics.repeat_tac(@tactics.strip_tac)
   let t328 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.diff2c_domain()])), t326), t327)
-  diff2c_domain_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Real, ∀ n : Num, ∀ domain : (Cart[Real, _], Cart[Real, _]), diff2c_domain(domain, f) → diff2c_domain(domain, (x : Cart[Real, _]) => pow(f(x), n))"), t328))
+  thm_store.set("diff2c_domain_pow", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Real, ∀ n : Num, ∀ domain : (Cart[Real, _], Cart[Real, _]), diff2c_domain(domain, f) → diff2c_domain(domain, (x : Cart[Real, _]) => pow(f(x), n))"), t328))
 }
-
-///|
-let diff2c_domain_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2c_domain_pow")
 
 ///|
 /// `M_taylor.diff2c_domain_pow`
 pub fn diff2c_domain_pow() -> @kernel.Thm {
-  diff2c_domain_pow_c.get()
+  thm_store.get("diff2c_domain_pow")
 }
 
 ///|
@@ -1454,16 +1418,13 @@ pub fn eval_diff2_poly(x402 : @kernel.Thm, x403 : @kernel.Term, x404 : @kernel.T
 ///|
 /// CONST_INTERVAL'
 fn step_43() -> Unit raise {
-  const_interval_p_c.set(@more_float.rule(@interval_arith.const_interval()))
+  thm_store.set("CONST_INTERVAL'", @more_float.rule(@interval_arith.const_interval()))
 }
-
-///|
-let const_interval_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONST_INTERVAL'")
 
 ///|
 /// `M_taylor.CONST_INTERVAL'`
 pub fn const_interval_p() -> @kernel.Thm {
-  const_interval_p_c.get()
+  thm_store.get("CONST_INTERVAL'")
 }
 
 ///|
@@ -2127,16 +2088,13 @@ fn step_46() -> Unit raise {
   let t615 = @tactics.try_tac(@int.arith_tac)
   let t614 = @simp.rewrite_tac(@list.List([@lists.length(), @lists.itlist2_def()]))
   let t639 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), @lists.list_induct_tac), t614), t615), t617), t618), @tactics.disch_tac), t625), t626), t629), t630), (x631 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @iterate.sum_add_split(), x631)), t632), t633), t634), t635), t636), t637), @tactics.disch_tac), t638)
-  itlist2_eq_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A, B) -> Real, ∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) <= LENGTH(l2) → ITLIST2((x : A) => (y : B) => (z : Real) => f(x, y) + z, l1, l2, real_of_num(0)) == sum(op_dot_dot(1, LENGTH(l1)), (i : Num) => f(EL(i - 1, l1), EL(i - 1, l2)))"), t639))
+  thm_store.set("ITLIST2_EQ_SUM", @tactics.prove(@term_syntax.parse_term("∀ f : (A, B) -> Real, ∀ l1 : List[A], ∀ l2 : List[B], LENGTH(l1) <= LENGTH(l2) → ITLIST2((x : A) => (y : B) => (z : Real) => f(x, y) + z, l1, l2, real_of_num(0)) == sum(op_dot_dot(1, LENGTH(l1)), (i : Num) => f(EL(i - 1, l1), EL(i - 1, l2)))"), t639))
 }
-
-///|
-let itlist2_eq_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITLIST2_EQ_SUM")
 
 ///|
 /// `M_taylor.ITLIST2_EQ_SUM`
 pub fn itlist2_eq_sum() -> @kernel.Thm {
-  itlist2_eq_sum_c.get()
+  thm_store.get("ITLIST2_EQ_SUM")
 }
 
 ///|
@@ -2144,16 +2102,13 @@ pub fn itlist2_eq_sum() -> @kernel.Thm {
 fn step_47() -> Unit raise {
   let t640 = @simp.rewrite_tac(@list.List([@interval_arith.interval_arith(), @more_float.iabs_p()]))
   let t641 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @ssreflect.case), t640), @calc_rat.real_arith_tac)
-  interval_arith_abs_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ int : (Real, Real), ∀ y : Real, interval_arith(x, int) → iabs(int) <= y → abs(x) <= y"), t641))
+  thm_store.set("interval_arith_abs_le", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ int : (Real, Real), ∀ y : Real, interval_arith(x, int) → iabs(int) <= y → abs(x) <= y"), t641))
 }
-
-///|
-let interval_arith_abs_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_abs_le")
 
 ///|
 /// `M_taylor.interval_arith_abs_le`
 pub fn interval_arith_abs_le() -> @kernel.Thm {
-  interval_arith_abs_le_c.get()
+  thm_store.get("interval_arith_abs_le")
 }
 
 ///|
@@ -2181,16 +2136,13 @@ fn step_48() -> Unit raise {
   let t644 = @simp.rewrite_tac(@list.List([@lists.length(), @lists.all2()]))
   let t642 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.all_n(), @lists.not_cons_nil()]))
   let t663 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), @tactics.gen_tac), t642), (x643 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @more_list.l_seq_cons(), x643)), t644), t645), t650), t651), t652), t654), @ssreflect.case), t655), t656), t658), t659), t662)
-  all_n_all2_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ l : List[A], ∀ i0 : Num, all_n(i0, l, P) == (if l == NIL { true } else { ALL2(P, l_seq(i0, i0 + LENGTH(l) - 1), l) })"), t663))
+  thm_store.set("ALL_N_ALL2", @tactics.prove(@term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ l : List[A], ∀ i0 : Num, all_n(i0, l, P) == (if l == NIL { true } else { ALL2(P, l_seq(i0, i0 + LENGTH(l) - 1), l) })"), t663))
 }
-
-///|
-let all_n_all2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_N_ALL2")
 
 ///|
 /// `M_taylor.ALL_N_ALL2`
 pub fn all_n_all2() -> @kernel.Thm {
-  all_n_all2_c.get()
+  thm_store.get("ALL_N_ALL2")
 }
 
 ///|
@@ -2224,16 +2176,13 @@ fn step_49() -> Unit raise {
   let t666 = @tactics.spec_tac(@term_syntax.parse_term("(l : List[A])"), t665)
   let t664 = @simp.rewrite_tac(@list.List([all_n_all2()]))
   let t695 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t664), t666), @ssreflect.case), t667), t668), (x669 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), all2_all_zip(), x669)), t670), t671), (x672 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), length_zip(), x672)), t673), t674), @tactics.eq_tac), t675), t687), (x688 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), el_zip(), x688)), t689), t690), (x691 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @more_list.el_l_seq(), x691)), t692), t693), t694)
-  all_n_el_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ l : List[A], ∀ i0 : Num, all_n(i0, l, P) == (∀ i : Num, i < LENGTH(l) → P(i0 + i, EL(i, l)))"), t695))
+  thm_store.set("ALL_N_EL", @tactics.prove(@term_syntax.parse_term("∀ P : (Num, A) -> Bool, ∀ l : List[A], ∀ i0 : Num, all_n(i0, l, P) == (∀ i : Num, i < LENGTH(l) → P(i0 + i, EL(i, l)))"), t695))
 }
-
-///|
-let all_n_el_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_N_EL")
 
 ///|
 /// `M_taylor.ALL_N_EL`
 pub fn all_n_el() -> @kernel.Thm {
-  all_n_el_c.get()
+  thm_store.get("ALL_N_EL")
 }
 
 ///|
@@ -2527,16 +2476,13 @@ fn step_50() -> Unit raise {
   let t697 = @term_syntax.parse_term("ITLIST2((_1 : (_, _, _) -> _), (_2 : List[_]), (_3 : List[_]), (_4 : _))")
   let t696 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.second_bounded()]))
   let t923 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t696), (x698 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.set_tac("s", t697, x698)), t699), t700), t701), t706), t722), t723), t724), t725), t726), (x727 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), itlist2_eq_sum(), x727)), t728), t729), t730), t731), t732), t738), t739), t740), t745), t769), (x770 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), itlist2_eq_sum(), x770)), t771), t780), t781), @tactics.conj_tac), t835), t836), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t837), t838), t839), t840), t845), t854), t855), t861), t862), t863), t870), t871), t878), @tactics.ants_tac), t883), t890), @tactics.ants_tac), t895), t898), t902), t903), t909), t910), (x911 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @more_list.el_butlast(), x911)), t921), t922)
-  m_taylor_error_itlist2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ y : Cart[Real, N], ∀ w : List[Real], ∀ dd_bounds_list : List[List[(Real, Real)]], ∀ error : Real, (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)(domain, y, (vector : (List[Real]) -> Cart[Real, N])(w)) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) → (second_bounded : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), List[List[(Real, Real)]]) -> Bool)(f, domain, dd_bounds_list) → (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (LENGTH : (List[List[(Real, Real)]]) -> Num)(dd_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (all_n : (Num, List[List[(Real, Real)]], (Num, List[(Real, Real)]) -> Bool) -> Bool)(1, dd_bounds_list, (i : Num) => (list : List[(Real, Real)]) => (LENGTH : (List[(Real, Real)]) -> Num)(list) == i) → (ITLIST2 : ((List[(Real, Real)], Real, Real) -> Real, List[List[(Real, Real)]], List[Real], Real) -> Real)((list : List[(Real, Real)]) => (x : Real) => (z : Real) => x * (x * iabs((LAST : (List[(Real, Real)]) -> (Real, Real))(list)) + real_of_num(2) * (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, (BUTLAST : (List[(Real, Real)]) -> List[(Real, Real)])(list), w, real_of_num(0))) + z, dd_bounds_list, w, real_of_num(0)) <= error → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), error)"), t923))
+  thm_store.set("M_TAYLOR_ERROR_ITLIST2", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ y : Cart[Real, N], ∀ w : List[Real], ∀ dd_bounds_list : List[List[(Real, Real)]], ∀ error : Real, (m_cell_domain : ((Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N]) -> Bool)(domain, y, (vector : (List[Real]) -> Cart[Real, N])(w)) → (diff2c_domain : ((Cart[Real, N], Cart[Real, N]), (Cart[Real, N]) -> Real) -> Bool)(domain, f) → (second_bounded : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), List[List[(Real, Real)]]) -> Bool)(f, domain, dd_bounds_list) → (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (LENGTH : (List[List[(Real, Real)]]) -> Num)(dd_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (all_n : (Num, List[List[(Real, Real)]], (Num, List[(Real, Real)]) -> Bool) -> Bool)(1, dd_bounds_list, (i : Num) => (list : List[(Real, Real)]) => (LENGTH : (List[(Real, Real)]) -> Num)(list) == i) → (ITLIST2 : ((List[(Real, Real)], Real, Real) -> Real, List[List[(Real, Real)]], List[Real], Real) -> Real)((list : List[(Real, Real)]) => (x : Real) => (z : Real) => x * (x * iabs((LAST : (List[(Real, Real)]) -> (Real, Real))(list)) + real_of_num(2) * (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, (BUTLAST : (List[(Real, Real)]) -> List[(Real, Real)])(list), w, real_of_num(0))) + z, dd_bounds_list, w, real_of_num(0)) <= error → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), error)"), t923))
 }
-
-///|
-let m_taylor_error_itlist2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_ERROR_ITLIST2")
 
 ///|
 /// `M_taylor.M_TAYLOR_ERROR_ITLIST2`
 pub fn m_taylor_error_itlist2() -> @kernel.Thm {
-  m_taylor_error_itlist2_c.get()
+  thm_store.get("M_TAYLOR_ERROR_ITLIST2")
 }
 
 ///|
@@ -2546,31 +2492,25 @@ fn step_51() -> Unit raise {
   let t925 = @tactics.mp_tac(@bool.spec_all(m_taylor_error_itlist2()))
   let t924 = @tactics.repeat_tac(@tactics.strip_tac)
   let t927 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval()])), t924), t925), t926)
-  m_taylor_error_itlist2_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ y : Cart[Real, N], ∀ w : List[Real], ∀ f_lo : Real, ∀ f_hi : Real, ∀ d_bounds_list : List[(Real, Real)], ∀ dd_bounds_list : List[List[(Real, Real)]], ∀ error : Real, (m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)(f, domain, y, (vector : (List[Real]) -> Cart[Real, N])(w), (f_lo, f_hi), d_bounds_list, dd_bounds_list) → (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (LENGTH : (List[List[(Real, Real)]]) -> Num)(dd_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (all_n : (Num, List[List[(Real, Real)]], (Num, List[(Real, Real)]) -> Bool) -> Bool)(1, dd_bounds_list, (i : Num) => (list : List[(Real, Real)]) => (LENGTH : (List[(Real, Real)]) -> Num)(list) == i) → (ITLIST2 : ((List[(Real, Real)], Real, Real) -> Real, List[List[(Real, Real)]], List[Real], Real) -> Real)((list : List[(Real, Real)]) => (x : Real) => (z : Real) => x * (x * iabs((LAST : (List[(Real, Real)]) -> (Real, Real))(list)) + real_of_num(2) * (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, (BUTLAST : (List[(Real, Real)]) -> List[(Real, Real)])(list), w, real_of_num(0))) + z, dd_bounds_list, w, real_of_num(0)) <= error → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), error)"), t927))
+  thm_store.set("M_TAYLOR_ERROR_ITLIST2_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ domain : (Cart[Real, N], Cart[Real, N]), ∀ y : Cart[Real, N], ∀ w : List[Real], ∀ f_lo : Real, ∀ f_hi : Real, ∀ d_bounds_list : List[(Real, Real)], ∀ dd_bounds_list : List[List[(Real, Real)]], ∀ error : Real, (m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)(f, domain, y, (vector : (List[Real]) -> Cart[Real, N])(w), (f_lo, f_hi), d_bounds_list, dd_bounds_list) → (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (LENGTH : (List[List[(Real, Real)]]) -> Num)(dd_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (all_n : (Num, List[List[(Real, Real)]], (Num, List[(Real, Real)]) -> Bool) -> Bool)(1, dd_bounds_list, (i : Num) => (list : List[(Real, Real)]) => (LENGTH : (List[(Real, Real)]) -> Num)(list) == i) → (ITLIST2 : ((List[(Real, Real)], Real, Real) -> Real, List[List[(Real, Real)]], List[Real], Real) -> Real)((list : List[(Real, Real)]) => (x : Real) => (z : Real) => x * (x * iabs((LAST : (List[(Real, Real)]) -> (Real, Real))(list)) + real_of_num(2) * (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, (BUTLAST : (List[(Real, Real)]) -> List[(Real, Real)])(list), w, real_of_num(0))) + z, dd_bounds_list, w, real_of_num(0)) <= error → (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), error)"), t927))
 }
-
-///|
-let m_taylor_error_itlist2_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_ERROR_ITLIST2_ALT")
 
 ///|
 /// `M_taylor.M_TAYLOR_ERROR_ITLIST2_ALT`
 pub fn m_taylor_error_itlist2_alt() -> @kernel.Thm {
-  m_taylor_error_itlist2_alt_c.get()
+  thm_store.get("M_TAYLOR_ERROR_ITLIST2_ALT")
 }
 
 ///|
 /// M_TAYLOR_INTERVAL'
 fn step_52() -> Unit raise {
-  m_taylor_interval_p_c.set(my_rule(@multivariate_taylor_compiled.m_taylor_interval()))
+  thm_store.set("M_TAYLOR_INTERVAL'", my_rule(@multivariate_taylor_compiled.m_taylor_interval()))
 }
-
-///|
-let m_taylor_interval_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_INTERVAL'")
 
 ///|
 /// `M_taylor.M_TAYLOR_INTERVAL'`
 pub fn m_taylor_interval_p() -> @kernel.Thm {
-  m_taylor_interval_p_c.get()
+  thm_store.get("M_TAYLOR_INTERVAL'")
 }
 
 ///|
@@ -2695,16 +2635,13 @@ fn step_53() -> Unit raise {
   })
   let t934 = @term_syntax.parse_term("ITLIST2((_1 : (_, _, _) -> _), (_2 : List[_]), (_3 : List[_]), (_4 : _))")
   let t1010 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@multivariate_taylor_compiled.m_bounded_on_int()), @multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), all_n_el()])), (x935 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.set_tac("s", t934, x935)), @tactics.strip_tac), t939), t941), (x942 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.m_taylor_bounds_v1(), x942)), t951), t952), t953), t954), t955), t956), t957), t958), t959), t960), t961), t962), (x963 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), itlist2_eq_sum(), x963)), t964), t965), t966), t967), t968), t969), @tactics.conj_tac), t981), t988), @tactics.ants_tac), t993), t999), t1002), t1007), t1008), t1009)
-  m_taylor_bound_p_c.set(@tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), ((f_lo : Real), (f_hi : Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), (error : Real)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, d_bounds_list, w, real_of_num(0)) <= (b : Real) && b + inv(real_of_num(2)) * error <= (a : Real) && (lo : Real) <= f_lo - a && f_hi + a <= (hi : Real) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → interval_arith(f(x), (lo, hi)))"), t1010))
+  thm_store.set("M_TAYLOR_BOUND'", @tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), ((f_lo : Real), (f_hi : Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), (error : Real)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, d_bounds_list, w, real_of_num(0)) <= (b : Real) && b + inv(real_of_num(2)) * error <= (a : Real) && (lo : Real) <= f_lo - a && f_hi + a <= (hi : Real) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → interval_arith(f(x), (lo, hi)))"), t1010))
 }
-
-///|
-let m_taylor_bound_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_BOUND'")
 
 ///|
 /// `M_taylor.M_TAYLOR_BOUND'`
 pub fn m_taylor_bound_p() -> @kernel.Thm {
-  m_taylor_bound_p_c.get()
+  thm_store.get("M_TAYLOR_BOUND'")
 }
 
 ///|
@@ -2713,16 +2650,13 @@ fn step_54() -> Unit raise {
   let t1012 = @simp.asm_simp_tac(@list.List([@interval_arith.interval_arith(), @realax.real_le_refl()]))
   let t1011 = @term_syntax.parse_term("(lo : Real)")
   let t1013 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("(f_lo : Real) - (a : Real)"), t1011)]), m_taylor_bound_p()))), t1012)
-  m_taylor_upper_bound_p_c.set(@tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), ((f_lo : Real), (f_hi : Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), (error : Real)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, d_bounds_list, w, real_of_num(0)) <= (b : Real) && b + inv(real_of_num(2)) * error <= (a : Real) && f_hi + a <= (hi : Real) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → f(p) <= hi)"), t1013))
+  thm_store.set("M_TAYLOR_UPPER_BOUND'", @tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), ((f_lo : Real), (f_hi : Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), (error : Real)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, d_bounds_list, w, real_of_num(0)) <= (b : Real) && b + inv(real_of_num(2)) * error <= (a : Real) && f_hi + a <= (hi : Real) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → f(p) <= hi)"), t1013))
 }
-
-///|
-let m_taylor_upper_bound_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_UPPER_BOUND'")
 
 ///|
 /// `M_taylor.M_TAYLOR_UPPER_BOUND'`
 pub fn m_taylor_upper_bound_p() -> @kernel.Thm {
-  m_taylor_upper_bound_p_c.get()
+  thm_store.get("M_TAYLOR_UPPER_BOUND'")
 }
 
 ///|
@@ -2731,16 +2665,13 @@ fn step_55() -> Unit raise {
   let t1015 = @simp.asm_simp_tac(@list.List([@interval_arith.interval_arith(), @realax.real_le_refl()]))
   let t1014 = @term_syntax.parse_term("(hi : Real)")
   let t1016 = @tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("(f_hi : Real) + (a : Real)"), t1014)]), m_taylor_bound_p()))), t1015)
-  m_taylor_lower_bound_p_c.set(@tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), ((f_lo : Real), (f_hi : Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), (error : Real)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, d_bounds_list, w, real_of_num(0)) <= (b : Real) && b + inv(real_of_num(2)) * error <= (a : Real) && (lo : Real) <= f_lo - a && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo <= f(p))"), t1016))
+  thm_store.set("M_TAYLOR_LOWER_BOUND'", @tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), ((f_lo : Real), (f_hi : Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (m_taylor_error : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Real) -> Bool)(f, domain, (vector : (List[Real]) -> Cart[Real, N])(w), (error : Real)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, d_bounds_list, w, real_of_num(0)) <= (b : Real) && b + inv(real_of_num(2)) * error <= (a : Real) && (lo : Real) <= f_lo - a && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∀ p : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(p, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo <= f(p))"), t1016))
 }
-
-///|
-let m_taylor_lower_bound_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_LOWER_BOUND'")
 
 ///|
 /// `M_taylor.M_TAYLOR_LOWER_BOUND'`
 pub fn m_taylor_lower_bound_p() -> @kernel.Thm {
-  m_taylor_lower_bound_p_c.get()
+  thm_store.get("M_TAYLOR_LOWER_BOUND'")
 }
 
 ///|
@@ -3165,16 +3096,13 @@ fn step_62() -> Unit raise {
   let t1123 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1121 = @term_syntax.parse_term("ITLIST2((_1 : (_, _, _) -> _), (_2 : List[_]), (_3 : List[_]), (_4 : _))")
   let t1220 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), all_n_el(), @equal.gsym(@multivariate_taylor_compiled.m_bounded_on_int())])), (x1122 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.set_tac("s", t1121, x1122)), t1123), t1128), t1129), t1133), t1135), t1136), (x1137 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.apply_tac(@multivariate_taylor_compiled.m_taylor_partial_bounds_v1(), x1137)), t1145), t1146), t1153), t1154), t1155), t1158), t1159), t1160), t1161), t1162), t1163), t1164), (x1165 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), itlist2_eq_sum(), x1165)), t1166), t1167), t1168), t1169), t1170), t1171), @tactics.conj_tac), t1183), t1190), t1191), t1198), t1202), t1203), @tactics.disch_tac), t1204), t1206), t1212), @class.cond_cases_tac), t1214), (x1215 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @multivariate_taylor_compiled.mixed_second_partials_v1(), x1215)), t1217), t1218), t1219)
-  m_taylor_partial_bound_p_c.set(@tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (EL : (Num, List[(Real, Real)]) -> (Real, Real))(i - 1, d_bounds_list) == ((df_lo : Real), (df_hi : Real)) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (all_n : (Num, List[(Real, Real)], (Num, (Real, Real)) -> Bool) -> Bool)(1, (dd_list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(if j <= i { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x) } else { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, j, f, x) }, int))) && (LENGTH : (List[(Real, Real)]) -> Num)(dd_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, dd_list, w, real_of_num(0)) <= (error : Real) && df_hi + error <= (hi : Real) → (lo : Real) <= df_lo - error → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → interval_arith((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, x), (lo, hi)))"), t1220))
+  thm_store.set("M_TAYLOR_PARTIAL_BOUND'", @tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (EL : (Num, List[(Real, Real)]) -> (Real, Real))(i - 1, d_bounds_list) == ((df_lo : Real), (df_hi : Real)) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (all_n : (Num, List[(Real, Real)], (Num, (Real, Real)) -> Bool) -> Bool)(1, (dd_list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(if j <= i { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x) } else { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, j, f, x) }, int))) && (LENGTH : (List[(Real, Real)]) -> Num)(dd_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, dd_list, w, real_of_num(0)) <= (error : Real) && df_hi + error <= (hi : Real) → (lo : Real) <= df_lo - error → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → interval_arith((partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, x), (lo, hi)))"), t1220))
 }
-
-///|
-let m_taylor_partial_bound_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_PARTIAL_BOUND'")
 
 ///|
 /// `M_taylor.M_TAYLOR_PARTIAL_BOUND'`
 pub fn m_taylor_partial_bound_p() -> @kernel.Thm {
-  m_taylor_partial_bound_p_c.get()
+  thm_store.get("M_TAYLOR_PARTIAL_BOUND'")
 }
 
 ///|
@@ -3185,16 +3113,13 @@ fn step_63() -> Unit raise {
   let t1221 = @term_syntax.parse_term("(lo : Real)")
   let t1222 = @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("(df_lo : Real) - (error : Real)"), t1221)]), m_taylor_partial_bound_p()))
   let t1225 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1222), t1223), t1224)
-  m_taylor_partial_upper_p_c.set(@tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (EL : (Num, List[(Real, Real)]) -> (Real, Real))(i - 1, d_bounds_list) == ((df_lo : Real), (df_hi : Real)) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (all_n : (Num, List[(Real, Real)], (Num, (Real, Real)) -> Bool) -> Bool)(1, (dd_list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(if j <= i { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x) } else { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, j, f, x) }, int))) && (LENGTH : (List[(Real, Real)]) -> Num)(dd_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, dd_list, w, real_of_num(0)) <= (error : Real) && df_hi + error <= (hi : Real) → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, x) <= hi)"), t1225))
+  thm_store.set("M_TAYLOR_PARTIAL_UPPER'", @tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (EL : (Num, List[(Real, Real)]) -> (Real, Real))(i - 1, d_bounds_list) == ((df_lo : Real), (df_hi : Real)) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (all_n : (Num, List[(Real, Real)], (Num, (Real, Real)) -> Bool) -> Bool)(1, (dd_list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(if j <= i { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x) } else { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, j, f, x) }, int))) && (LENGTH : (List[(Real, Real)]) -> Num)(dd_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, dd_list, w, real_of_num(0)) <= (error : Real) && df_hi + error <= (hi : Real) → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, x) <= hi)"), t1225))
 }
-
-///|
-let m_taylor_partial_upper_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_PARTIAL_UPPER'")
 
 ///|
 /// `M_taylor.M_TAYLOR_PARTIAL_UPPER'`
 pub fn m_taylor_partial_upper_p() -> @kernel.Thm {
-  m_taylor_partial_upper_p_c.get()
+  thm_store.get("M_TAYLOR_PARTIAL_UPPER'")
 }
 
 ///|
@@ -3205,16 +3130,13 @@ fn step_64() -> Unit raise {
   let t1226 = @term_syntax.parse_term("(hi : Real)")
   let t1227 = @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("(df_hi : Real) + (error : Real)"), t1226)]), m_taylor_partial_bound_p()))
   let t1230 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1227), t1228), t1229)
-  m_taylor_partial_lower_p_c.set(@tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (EL : (Num, List[(Real, Real)]) -> (Real, Real))(i - 1, d_bounds_list) == ((df_lo : Real), (df_hi : Real)) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (all_n : (Num, List[(Real, Real)], (Num, (Real, Real)) -> Bool) -> Bool)(1, (dd_list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(if j <= i { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x) } else { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, j, f, x) }, int))) && (LENGTH : (List[(Real, Real)]) -> Num)(dd_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, dd_list, w, real_of_num(0)) <= (error : Real) && (lo : Real) <= df_lo - error → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo <= (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, x))"), t1230))
+  thm_store.set("M_TAYLOR_PARTIAL_LOWER'", @tactics.prove(@term_syntax.parse_term("(m_taylor_interval : ((Cart[Real, N]) -> Real, (Cart[Real, N], Cart[Real, N]), Cart[Real, N], Cart[Real, N], (Real, Real), List[(Real, Real)], List[List[(Real, Real)]]) -> Bool)((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (vector : (List[Real]) -> Cart[Real, N])((w : List[Real])), (f_bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) && (IN : (Num, (Num) -> Bool) -> Bool)((i : Num), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && (EL : (Num, List[(Real, Real)]) -> (Real, Real))(i - 1, d_bounds_list) == ((df_lo : Real), (df_hi : Real)) && (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → (all_n : (Num, List[(Real, Real)], (Num, (Real, Real)) -> Bool) -> Bool)(1, (dd_list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(if j <= i { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(j, i, f, x) } else { (partial2 : (Num, Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, j, f, x) }, int))) && (LENGTH : (List[(Real, Real)]) -> Num)(dd_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[(Real, Real)]) -> Num)(d_bounds_list) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (LENGTH : (List[Real]) -> Num)(w) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (ITLIST2 : (((Real, Real), Real, Real) -> Real, List[(Real, Real)], List[Real], Real) -> Real)((a : (Real, Real)) => (b : Real) => (c : Real) => b * iabs(a) + c, dd_list, w, real_of_num(0)) <= (error : Real) && (lo : Real) <= df_lo - error → (∀ x : Cart[Real, N], (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([domain])) → lo <= (partial : (Num, (Cart[Real, N]) -> Real, Cart[Real, N]) -> Real)(i, f, x))"), t1230))
 }
-
-///|
-let m_taylor_partial_lower_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("M_TAYLOR_PARTIAL_LOWER'")
 
 ///|
 /// `M_taylor.M_TAYLOR_PARTIAL_LOWER'`
 pub fn m_taylor_partial_lower_p() -> @kernel.Thm {
-  m_taylor_partial_lower_p_c.get()
+  thm_store.get("M_TAYLOR_PARTIAL_LOWER'")
 }
 
 ///|

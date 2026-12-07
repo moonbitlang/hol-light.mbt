@@ -1,6 +1,9 @@
 // Translated from upstream Examples/division_algebras.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/division_algebras")
+
+///|
 /// DIVISION_ALGEBRA
 fn step_1() -> Unit raise {
   let t71 = @simp.asm_simp_tac(@list.List([@vectors.basis_component(), @calc_num.arith(), @vectors.vec_component()]))
@@ -98,16 +101,13 @@ fn step_1() -> Unit raise {
   let t2 = @class.asm_cases_tac(@term_syntax.parse_term("(dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1"))
   let t1 = @tactics.repeat_tac(@tactics.strip_tac)
   let t76 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.eta_ax(), @vectors.bilinear(), @vectors.linear(), @theorems.forall_and_thm()])), t1), t2), t3), t9), t10), @tactics.disch_tac), t11), t12), t23), t32), t33), @tactics.conj_tac), t75)
-  division_algebra_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], (bilinear : ((Cart[Real, N], Cart[Real, N]) -> Cart[Real, N]) -> Bool)(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == (vec : (Num) -> Cart[Real, N])(0) → x == (vec : (Num) -> Cart[Real, N])(0) || y == (vec : (Num) -> Cart[Real, N])(0)) → (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 || EVEN((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t76))
+  thm_store.set("DIVISION_ALGEBRA", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], (bilinear : ((Cart[Real, N], Cart[Real, N]) -> Cart[Real, N]) -> Bool)(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == (vec : (Num) -> Cart[Real, N])(0) → x == (vec : (Num) -> Cart[Real, N])(0) || y == (vec : (Num) -> Cart[Real, N])(0)) → (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 || EVEN((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t76))
 }
-
-///|
-let division_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVISION_ALGEBRA")
 
 ///|
 /// `DIVISION_ALGEBRA`
 pub fn division_algebra() -> @kernel.Thm {
-  division_algebra_c.get()
+  thm_store.get("DIVISION_ALGEBRA")
 }
 
 ///|
@@ -389,16 +389,13 @@ fn step_2() -> Unit raise {
   let t78 = @tactics.subgoal_then(@term_syntax.parse_term("(∀ x : Cart[Real, N], ∀ y : Cart[Real, N], ∀ c : Real, (m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])(x, op_pct(c, y)) == op_pct(c, m(x, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], ∀ z : Cart[Real, N], m(x, y + z) == m(x, y) + m(x, z))"), @tactics.strip_assume_tac)
   let t77 = @tactics.repeat_tac(@tactics.strip_tac)
   let t304 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((n : Num) <= 2) == !(3 <= n)"))])), t77), t78), t80), t81), t84), t85), t89), t92), t93), t303)
-  commutative_division_algebra_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, bilinear(m) && subspace(s) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], IN(x, s) && IN(y, s) → IN(m(x, y), s) && m(x, y) == m(y, x)) → dim(s) <= 2"), t304))
+  thm_store.set("COMMUTATIVE_DIVISION_ALGEBRA_GEN", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, bilinear(m) && subspace(s) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], IN(x, s) && IN(y, s) → IN(m(x, y), s) && m(x, y) == m(y, x)) → dim(s) <= 2"), t304))
 }
-
-///|
-let commutative_division_algebra_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMMUTATIVE_DIVISION_ALGEBRA_GEN")
 
 ///|
 /// `COMMUTATIVE_DIVISION_ALGEBRA_GEN`
 pub fn commutative_division_algebra_gen() -> @kernel.Thm {
-  commutative_division_algebra_gen_c.get()
+  thm_store.get("COMMUTATIVE_DIVISION_ALGEBRA_GEN")
 }
 
 ///|
@@ -412,16 +409,13 @@ fn step_3() -> Unit raise {
   let t306 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 <= (n : Num) && n <= 2 → n == 1 || n == 2")))
   let t305 = @simp.rewrite_tac(@list.List([@sets.in_insert(), @sets.not_in_empty()]))
   let t312 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t305), t306), t307), t308), t309), t310), t311)
-  commutative_division_algebra_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], (bilinear : ((Cart[Real, N], Cart[Real, N]) -> Cart[Real, N]) -> Bool)(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == m(y, x)) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == (vec : (Num) -> Cart[Real, N])(0) → x == (vec : (Num) -> Cart[Real, N])(0) || y == (vec : (Num) -> Cart[Real, N])(0)) → (IN : (Num, (Num) -> Bool) -> Bool)((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), {1, 2})"), t312))
+  thm_store.set("COMMUTATIVE_DIVISION_ALGEBRA", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], (bilinear : ((Cart[Real, N], Cart[Real, N]) -> Cart[Real, N]) -> Bool)(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == m(y, x)) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == (vec : (Num) -> Cart[Real, N])(0) → x == (vec : (Num) -> Cart[Real, N])(0) || y == (vec : (Num) -> Cart[Real, N])(0)) → (IN : (Num, (Num) -> Bool) -> Bool)((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), {1, 2})"), t312))
 }
-
-///|
-let commutative_division_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMMUTATIVE_DIVISION_ALGEBRA")
 
 ///|
 /// `COMMUTATIVE_DIVISION_ALGEBRA`
 pub fn commutative_division_algebra() -> @kernel.Thm {
-  commutative_division_algebra_c.get()
+  thm_store.get("COMMUTATIVE_DIVISION_ALGEBRA")
 }
 
 ///|
@@ -485,16 +479,13 @@ fn step_4() -> Unit raise {
     })(t317(x318))
   })
   let t358 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t319), t320), @tactics.strip_tac), t324), t325), t329), t338), t339), t340), t341), t342), t346), t348), t349), t351), t354), @tactics.gen_tac), @tactics.conj_tac), t355), t356), t357)
-  alternative_division_algebra_has_identity_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], bilinear(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, x), y) == m(x, m(x, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, y), y) == m(x, m(y, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) → (∃ e : Cart[Real, N], (∀ x : Cart[Real, N], m(e, x) == x) && (∀ x : Cart[Real, N], m(x, e) == x))"), t358))
+  thm_store.set("ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], bilinear(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, x), y) == m(x, m(x, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, y), y) == m(x, m(y, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) → (∃ e : Cart[Real, N], (∀ x : Cart[Real, N], m(e, x) == x) && (∀ x : Cart[Real, N], m(x, e) == x))"), t358))
 }
-
-///|
-let alternative_division_algebra_has_identity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY")
 
 ///|
 /// `ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY`
 pub fn alternative_division_algebra_has_identity() -> @kernel.Thm {
-  alternative_division_algebra_has_identity_c.get()
+  thm_store.get("ALTERNATIVE_DIVISION_ALGEBRA_HAS_IDENTITY")
 }
 
 ///|
@@ -503,16 +494,13 @@ fn step_5() -> Unit raise {
   let t360 = @simp.asm_rewrite_tac(@list.List([]))
   let t359 = @tactics.match_mp_tac(alternative_division_algebra_has_identity())
   let t361 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t359), t360)
-  associative_division_algebra_has_identity_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], bilinear(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], ∀ z : Cart[Real, N], m(m(x, y), z) == m(x, m(y, z))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) → (∃ e : Cart[Real, N], (∀ x : Cart[Real, N], m(e, x) == x) && (∀ x : Cart[Real, N], m(x, e) == x))"), t361))
+  thm_store.set("ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], bilinear(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], ∀ z : Cart[Real, N], m(m(x, y), z) == m(x, m(y, z))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) → (∃ e : Cart[Real, N], (∀ x : Cart[Real, N], m(e, x) == x) && (∀ x : Cart[Real, N], m(x, e) == x))"), t361))
 }
-
-///|
-let associative_division_algebra_has_identity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY")
 
 ///|
 /// `ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY`
 pub fn associative_division_algebra_has_identity() -> @kernel.Thm {
-  associative_division_algebra_has_identity_c.get()
+  thm_store.get("ASSOCIATIVE_DIVISION_ALGEBRA_HAS_IDENTITY")
 }
 
 ///|
@@ -824,16 +812,13 @@ fn step_6() -> Unit raise {
   })
   let t362 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])"), alternative_division_algebra_has_identity()))
   let t602 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t362), t369), t370), @tactics.strip_tac), t371), t372), t373), @tactics.strip_tac), t374), t378), t386), t390), t483), t484), t485), t498), t504), t505), t506), t509), t514), t515), @tactics.disch_tac), t519), t520), t522), t523), @tactics.ants_tac), t601)
-  alternative_division_algebra_is_quadratic_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], bilinear(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, x), y) == m(x, m(x, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, y), y) == m(x, m(y, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) → (∃ e : Cart[Real, N], (∀ x : Cart[Real, N], m(e, x) == x) && (∀ x : Cart[Real, N], m(x, e) == x) && (∀ x : Cart[Real, N], IN(m(x, x), span({e, x}))))"), t602))
+  thm_store.set("ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], bilinear(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, x), y) == m(x, m(x, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(m(x, y), y) == m(x, m(y, y))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == vec(0) → x == vec(0) || y == vec(0)) → (∃ e : Cart[Real, N], (∀ x : Cart[Real, N], m(e, x) == x) && (∀ x : Cart[Real, N], m(x, e) == x) && (∀ x : Cart[Real, N], IN(m(x, x), span({e, x}))))"), t602))
 }
-
-///|
-let alternative_division_algebra_is_quadratic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC")
 
 ///|
 /// `ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC`
 pub fn alternative_division_algebra_is_quadratic() -> @kernel.Thm {
-  alternative_division_algebra_is_quadratic_c.get()
+  thm_store.get("ALTERNATIVE_DIVISION_ALGEBRA_IS_QUADRATIC")
 }
 
 ///|
@@ -1314,16 +1299,13 @@ fn step_7() -> Unit raise {
   })
   let t603 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])"), associative_division_algebra_has_identity()))
   let t993 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t603), t610), t611), @tactics.strip_tac), t612), t613), t617), t623), t624), t634), t640), t643), t648), t703), t707), t708), t709), t710), t712), t716), t718), t722), t726), t730), t759), t760), t816), t820), t829), t833), t834), t838), t843), t852), t856), t878), t879), t880), t891), t893), t894), t898), t906), t910), t931), t932), t933), @tactics.disch_tac), @tactics.disj2_tac), @tactics.disj1_tac), t934), t943), t944), t945), t949), t950), t954), t964), t967), t968), t985), t986), t987), t988), t989), t990), t991), t992)
-  associative_division_algebra_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], (bilinear : ((Cart[Real, N], Cart[Real, N]) -> Cart[Real, N]) -> Bool)(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], ∀ z : Cart[Real, N], m(m(x, y), z) == m(x, m(y, z))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == (vec : (Num) -> Cart[Real, N])(0) → x == (vec : (Num) -> Cart[Real, N])(0) || y == (vec : (Num) -> Cart[Real, N])(0)) → (IN : (Num, (Num) -> Bool) -> Bool)((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), {1, 2, 4})"), t993))
+  thm_store.set("ASSOCIATIVE_DIVISION_ALGEBRA", @tactics.prove(@term_syntax.parse_term("∀ m : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], (bilinear : ((Cart[Real, N], Cart[Real, N]) -> Cart[Real, N]) -> Bool)(m) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], ∀ z : Cart[Real, N], m(m(x, y), z) == m(x, m(y, z))) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], m(x, y) == (vec : (Num) -> Cart[Real, N])(0) → x == (vec : (Num) -> Cart[Real, N])(0) || y == (vec : (Num) -> Cart[Real, N])(0)) → (IN : (Num, (Num) -> Bool) -> Bool)((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), {1, 2, 4})"), t993))
 }
-
-///|
-let associative_division_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASSOCIATIVE_DIVISION_ALGEBRA")
 
 ///|
 /// `ASSOCIATIVE_DIVISION_ALGEBRA`
 pub fn associative_division_algebra() -> @kernel.Thm {
-  associative_division_algebra_c.get()
+  thm_store.get("ASSOCIATIVE_DIVISION_ALGEBRA")
 }
 
 ///|

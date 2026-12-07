@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/Abstractions_and_quantifiers.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/Abstractions_and_quantifiers")
+
+///|
 /// Tutorial/Abstractions_and_quantifiers.ml:1
 fn step_1() -> Unit raise {
   ignore(@meson.meson(@list.List([]), @term_syntax.parse_term("((∃ x : _, ∀ y : _, (P : (_) -> Bool)(x) == P(y)) == ((∃ x : _, (Q : (_) -> Bool)(x)) == (∀ y : _, Q(y)))) == ((∃ x : _, ∀ y : _, Q(x) == Q(y)) == ((∃ x : _, P(x)) == (∀ y : _, P(y))))")))
@@ -15,31 +18,25 @@ fn step_2() -> Unit raise {
 ///|
 /// ewd1062
 fn step_3() -> Unit raise {
-  ewd1062_v1_c.set(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : Num, x <= x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x <= y && y <= z → x <= z) && (∀ x : Num, ∀ y : Num, ((f : (Num) -> Num)(x) <= y) == (x <= (g : (Num) -> Num)(y))) → (∀ x : Num, ∀ y : Num, x <= y → f(x) <= f(y)) && (∀ x : Num, ∀ y : Num, x <= y → g(x) <= g(y))")))
+  thm_store.set("ewd1062#v1", @meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : Num, x <= x) && (∀ x : Num, ∀ y : Num, ∀ z : Num, x <= y && y <= z → x <= z) && (∀ x : Num, ∀ y : Num, ((f : (Num) -> Num)(x) <= y) == (x <= (g : (Num) -> Num)(y))) → (∀ x : Num, ∀ y : Num, x <= y → f(x) <= f(y)) && (∀ x : Num, ∀ y : Num, x <= y → g(x) <= g(y))")))
 }
-
-///|
-let ewd1062_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ewd1062")
 
 ///|
 /// `ewd1062`
 pub fn ewd1062_v1() -> @kernel.Thm {
-  ewd1062_v1_c.get()
+  thm_store.get("ewd1062#v1")
 }
 
 ///|
 /// ewd1062
 fn step_4() -> Unit raise {
-  ewd1062_c.set(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, (R : (_, _) -> Bool)(x, x)) && (∀ x : _, ∀ y : _, ∀ z : _, R(x, y) && R(y, z) → R(x, z)) && (∀ x : _, ∀ y : _, R((f : (_) -> _)(x), y) == R(x, (g : (_) -> _)(y))) → (∀ x : _, ∀ y : _, R(x, y) → R(f(x), f(y))) && (∀ x : _, ∀ y : _, R(x, y) → R(g(x), g(y)))")))
+  thm_store.set("ewd1062", @meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, (R : (_, _) -> Bool)(x, x)) && (∀ x : _, ∀ y : _, ∀ z : _, R(x, y) && R(y, z) → R(x, z)) && (∀ x : _, ∀ y : _, R((f : (_) -> _)(x), y) == R(x, (g : (_) -> _)(y))) → (∀ x : _, ∀ y : _, R(x, y) → R(f(x), f(y))) && (∀ x : _, ∀ y : _, R(x, y) → R(g(x), g(y)))")))
 }
-
-///|
-let ewd1062_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ewd1062")
 
 ///|
 /// `ewd1062`
 pub fn ewd1062() -> @kernel.Thm {
-  ewd1062_c.get()
+  thm_store.get("ewd1062")
 }
 
 ///|

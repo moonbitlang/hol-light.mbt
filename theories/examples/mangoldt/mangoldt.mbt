@@ -1,6 +1,9 @@
 // Translated from upstream Examples/mangoldt.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/mangoldt")
+
+///|
 /// Examples/mangoldt.ml:8
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -13,16 +16,13 @@ fn step_2() -> Unit raise {
   let t2 = @simp.asm_rewrite_tac(@list.List([@arith.add1()]))
   let t1 = @simp.simp_tac(@list.List([@equal.gsym(@realax.real_of_num_mul()), @transcendentals.log_mul(), @real.real_of_num_lt(), @arith.fact_lt(), @arith.lt_0()]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.simp_tac(@list.List([@arith.fact(), @iterate.sum_clauses_numseg(), @transcendentals.log_1(), @calc_num.arith(), @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))]))), t1), t2), t3)
-  log_fact_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, log(real_of_num(FACT(n))) == sum(op_dot_dot(1, n), (d : Num) => log(real_of_num(d)))"), t4))
+  thm_store.set("LOG_FACT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, log(real_of_num(FACT(n))) == sum(op_dot_dot(1, n), (d : Num) => log(real_of_num(d)))"), t4))
 }
-
-///|
-let log_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOG_FACT")
 
 ///|
 /// `LOG_FACT`
 pub fn log_fact() -> @kernel.Thm {
-  log_fact_c.get()
+  thm_store.get("LOG_FACT")
 }
 
 ///|
@@ -72,16 +72,13 @@ fn step_3() -> Unit raise {
   let t6 = @simp.simp_tac(@list.List([@equal.gsym(@iterate.sum_restrict_set()), @iterate.finite_numseg(), @iterate.sum_const(), @sets.finite_restrict(), @realarith.real_mul_rid(), @realax.real_of_num_eq()]))
   let t5 = @simp.asm_simp_tac(@list.List([@floor.floor_div_div()]))
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5), t6), t10), t11), t16), t17), t18), @tactics.conj_tac), t19), t24), t25), t33), t34), t35)
-  sum_divisors_floor_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Num, !(d == 0) → sum(op_dot_dot(1, n), (m : Num) => if divides(d, m) { real_of_num(1) } else { real_of_num(0) }) == floor(real_of_num(n) / real_of_num(d))"), t36))
+  thm_store.set("SUM_DIVISORS_FLOOR_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ d : Num, !(d == 0) → sum(op_dot_dot(1, n), (m : Num) => if divides(d, m) { real_of_num(1) } else { real_of_num(0) }) == floor(real_of_num(n) / real_of_num(d))"), t36))
 }
-
-///|
-let sum_divisors_floor_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_DIVISORS_FLOOR_LEMMA")
 
 ///|
 /// `SUM_DIVISORS_FLOOR_LEMMA`
 pub fn sum_divisors_floor_lemma() -> @kernel.Thm {
-  sum_divisors_floor_lemma_c.get()
+  thm_store.get("SUM_DIVISORS_FLOOR_LEMMA")
 }
 
 ///|
@@ -106,16 +103,13 @@ fn step_4() -> Unit raise {
       s38(x39)
     }
   }, @list.List([@equal.gsym(@transcendentals.log_exp())])), t40), t45])), t46), t47), t48), t49), t50)
-  log_2_bounds_c.set(@tactics.prove(@term_syntax.parse_term("real_of_num(1) / real_of_num(2) <= log(real_of_num(2)) && log(real_of_num(2)) <= real_of_num(1)"), t51))
+  thm_store.set("LOG_2_BOUNDS", @tactics.prove(@term_syntax.parse_term("real_of_num(1) / real_of_num(2) <= log(real_of_num(2)) && log(real_of_num(2)) <= real_of_num(1)"), t51))
 }
-
-///|
-let log_2_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOG_2_BOUNDS")
 
 ///|
 /// `LOG_2_BOUNDS`
 pub fn log_2_bounds() -> @kernel.Thm {
-  log_2_bounds_c.get()
+  thm_store.get("LOG_2_BOUNDS")
 }
 
 ///|
@@ -139,16 +133,13 @@ fn step_5() -> Unit raise {
   }, @list.List([@calc_rat.real_arith(@term_syntax.parse_term("(n : Real) == real_of_num(1) + (n - real_of_num(1))"))]))
   let t52 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(x : Real) <= (y : Real) - real_of_num(1) → x <= y")))
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t52), t60), t61), t62), t63), @int.arith_tac)
-  log_le_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → log(real_of_num(n)) <= real_of_num(n)"), t64))
+  thm_store.set("LOG_LE_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → log(real_of_num(n)) <= real_of_num(n)"), t64))
 }
-
-///|
-let log_le_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOG_LE_REFL")
 
 ///|
 /// `LOG_LE_REFL`
 pub fn log_le_refl() -> @kernel.Thm {
-  log_le_refl_c.get()
+  thm_store.get("LOG_LE_REFL")
 }
 
 ///|
@@ -285,31 +276,25 @@ fn step_6() -> Unit raise {
   let t67 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), @arith.fact()])), t66), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t65 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))
   let t178 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t65), t67), t68), t69), @tactics.conj_tac), t138), t139), t140), t143), t146), t147), t148), t177)
-  log_fact_bounds_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → abs(log(real_of_num(FACT(n))) - (real_of_num(n) * log(real_of_num(n)) - real_of_num(n) + real_of_num(1))) <= real_of_num(2) * log(real_of_num(n))"), t178))
+  thm_store.set("LOG_FACT_BOUNDS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → abs(log(real_of_num(FACT(n))) - (real_of_num(n) * log(real_of_num(n)) - real_of_num(n) + real_of_num(1))) <= real_of_num(2) * log(real_of_num(n))"), t178))
 }
-
-///|
-let log_fact_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOG_FACT_BOUNDS")
 
 ///|
 /// `LOG_FACT_BOUNDS`
 pub fn log_fact_bounds() -> @kernel.Thm {
-  log_fact_bounds_c.get()
+  thm_store.get("LOG_FACT_BOUNDS")
 }
 
 ///|
 /// mangoldt
 fn step_7() -> Unit raise {
-  mangoldt_c.set(@pair.new_definition(@term_syntax.parse_term("(mangoldt : (Num) -> Real)((n : Num)) == (if (∃ p : Num, ∃ k : Num, 1 <= k && prime(p) && n == EXP(p, k)) { log(real_of_num(select((p : Num) => prime(p) && divides(p, n)))) } else { real_of_num(0) })")))
+  thm_store.set("mangoldt", @pair.new_definition(@term_syntax.parse_term("(mangoldt : (Num) -> Real)((n : Num)) == (if (∃ p : Num, ∃ k : Num, 1 <= k && prime(p) && n == EXP(p, k)) { log(real_of_num(select((p : Num) => prime(p) && divides(p, n)))) } else { real_of_num(0) })")))
 }
-
-///|
-let mangoldt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mangoldt")
 
 ///|
 /// `mangoldt`
 pub fn mangoldt() -> @kernel.Thm {
-  mangoldt_c.get()
+  thm_store.get("mangoldt")
 }
 
 ///|
@@ -331,16 +316,13 @@ fn step_8() -> Unit raise {
     })(x185))
   }, @list.List([@theorems.eq_sym_eq()]))
   let t189 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mangoldt()])), t186), t187), t188)
-  mangoldt_1_c.set(@tactics.prove(@term_syntax.parse_term("mangoldt(1) == real_of_num(0)"), t189))
+  thm_store.set("MANGOLDT_1", @tactics.prove(@term_syntax.parse_term("mangoldt(1) == real_of_num(0)"), t189))
 }
-
-///|
-let mangoldt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MANGOLDT_1")
 
 ///|
 /// `MANGOLDT_1`
 pub fn mangoldt_1() -> @kernel.Thm {
-  mangoldt_1_c.get()
+  thm_store.get("MANGOLDT_1")
 }
 
 ///|
@@ -357,16 +339,13 @@ fn step_9() -> Unit raise {
   let t191 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool)) == !(a && b → !c)"))]))
   let t190 = @simp.asm_rewrite_tac(@list.List([mangoldt()]))
   let t200 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t190), t191), t192), t193), t194), @class.cond_cases_tac), t195), t196), t197), t198), t199)
-  mangoldt_primepow_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) → mangoldt(EXP(p, k)) == (if 1 <= k { log(real_of_num(p)) } else { real_of_num(0) })"), t200))
+  thm_store.set("MANGOLDT_PRIMEPOW", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) → mangoldt(EXP(p, k)) == (if 1 <= k { log(real_of_num(p)) } else { real_of_num(0) })"), t200))
 }
-
-///|
-let mangoldt_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MANGOLDT_PRIMEPOW")
 
 ///|
 /// `MANGOLDT_PRIMEPOW`
 pub fn mangoldt_primepow() -> @kernel.Thm {
-  mangoldt_primepow_c.get()
+  thm_store.get("MANGOLDT_PRIMEPOW")
 }
 
 ///|
@@ -387,16 +366,13 @@ fn step_10() -> Unit raise {
   let t201 = @simp.asm_simp_tac(@list.List([mangoldt_primepow()]))
   let t211 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.repeat_tcl(@tactics.choose_then)(@tactics.strip_assume_tac)), t201), t202), t203), t209), @int.arith_tac), t210])
   let t212 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("∃ p : Num, ∃ k : Num, 1 <= k && prime(p) && (n : Num) == EXP(p, k)"))), t211)
-  mangoldt_pos_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(0) <= mangoldt(n)"), t212))
+  thm_store.set("MANGOLDT_POS_LE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, real_of_num(0) <= mangoldt(n)"), t212))
 }
-
-///|
-let mangoldt_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MANGOLDT_POS_LE")
 
 ///|
 /// `MANGOLDT_POS_LE`
 pub fn mangoldt_pos_le() -> @kernel.Thm {
-  mangoldt_pos_le_c.get()
+  thm_store.get("MANGOLDT_POS_LE")
 }
 
 ///|
@@ -460,16 +436,13 @@ fn step_11() -> Unit raise {
   let t225 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@transcendentals.log_1(), @int.divides_one(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | x == (a : _)} == {a}"))])), t214), t222), t223), t224), @tactics.all_tac])
   let t213 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 1"))
   let t262 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t213), t225), t229), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t231), t233), t234), t235), t252), t253), t254), t255), t256), t257), t258), t259), t260), t261)
-  log_mangoldt_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → log(real_of_num(n)) == sum({(d : Num) | divides(d, n)}, (d : Num) => mangoldt(d))"), t262))
+  thm_store.set("LOG_MANGOLDT_SUM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → log(real_of_num(n)) == sum({(d : Num) | divides(d, n)}, (d : Num) => mangoldt(d))"), t262))
 }
-
-///|
-let log_mangoldt_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOG_MANGOLDT_SUM")
 
 ///|
 /// `LOG_MANGOLDT_SUM`
 pub fn log_mangoldt_sum() -> @kernel.Thm {
-  log_mangoldt_sum_c.get()
+  thm_store.get("LOG_MANGOLDT_SUM")
 }
 
 ///|
@@ -505,16 +478,13 @@ fn step_12() -> Unit raise {
   let t264 = @tactics.exists_tac(@term_syntax.parse_term("sum(op_dot_dot(1, (n : Num)), (m : Num) => sum({(d : Num) | divides(d, m)}, (d : Num) => mangoldt(d)))"))
   let t263 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t287 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([log_fact()]))), t263), t264), t265), t266), t267), @tactics.conj_tac), t286)
-  mangoldt_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, log(real_of_num(FACT(n))) == sum(op_dot_dot(1, n), (d : Num) => mangoldt(d) * floor(real_of_num(n) / real_of_num(d)))"), t287))
+  thm_store.set("MANGOLDT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, log(real_of_num(FACT(n))) == sum(op_dot_dot(1, n), (d : Num) => mangoldt(d) * floor(real_of_num(n) / real_of_num(d)))"), t287))
 }
-
-///|
-let mangoldt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MANGOLDT")
 
 ///|
 /// `MANGOLDT`
 pub fn mangoldt_v1() -> @kernel.Thm {
-  mangoldt_v1_c.get()
+  thm_store.get("MANGOLDT")
 }
 
 ///|
@@ -609,16 +579,13 @@ fn step_13() -> Unit raise {
   let t289 = @tactics.exists_tac(@term_syntax.parse_term("sum(op_dot_dot((n : Num) + 1, 2 * n), (d : Num) => mangoldt(d))"))
   let t288 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t364 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t288), t289), @tactics.conj_tac), t297), t298), t299), @tactics.conj_tac), t315), t316), t317), @tactics.conj_tac), t328), t329), t330), t331), t332), @tactics.conj_tac), t338), t339), t348), t349), t350), t351), t352), t353), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t354), t355), @tactics.conj_tac), t362), t363), @calc_rat.real_arith_tac)
-  psi_bound_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → sum(op_dot_dot(1, 2 * n), (d : Num) => mangoldt(d)) - sum(op_dot_dot(1, n), (d : Num) => mangoldt(d)) <= real_of_num(9) * real_of_num(n)"), t364))
+  thm_store.set("PSI_BOUND_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → sum(op_dot_dot(1, 2 * n), (d : Num) => mangoldt(d)) - sum(op_dot_dot(1, n), (d : Num) => mangoldt(d)) <= real_of_num(9) * real_of_num(n)"), t364))
 }
-
-///|
-let psi_bound_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSI_BOUND_INDUCT")
 
 ///|
 /// `PSI_BOUND_INDUCT`
 pub fn psi_bound_induct() -> @kernel.Thm {
-  psi_bound_induct_c.get()
+  thm_store.get("PSI_BOUND_INDUCT")
 }
 
 ///|
@@ -632,16 +599,13 @@ fn step_14() -> Unit raise {
   })
   let t365 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_mul())]))
   let t371 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.simp_tac(@list.List([@arith.exp(), @iterate.sum_sing_numseg(), mangoldt_1(), @realax.real_le_mul(), @realarith.real_pos()]))), t365), t368), t369), t370)
-  psi_bound_exp_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, sum(op_dot_dot(1, EXP(2, n)), (d : Num) => mangoldt(d)) <= real_of_num(9) * real_of_num(EXP(2, n))"), t371))
+  thm_store.set("PSI_BOUND_EXP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, sum(op_dot_dot(1, EXP(2, n)), (d : Num) => mangoldt(d)) <= real_of_num(9) * real_of_num(EXP(2, n))"), t371))
 }
-
-///|
-let psi_bound_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSI_BOUND_EXP")
 
 ///|
 /// `PSI_BOUND_EXP`
 pub fn psi_bound_exp() -> @kernel.Thm {
-  psi_bound_exp_c.get()
+  thm_store.get("PSI_BOUND_EXP")
 }
 
 ///|
@@ -691,16 +655,13 @@ fn step_15() -> Unit raise {
   let t372 = @tactics.exists_tac(@term_syntax.parse_term("sum(op_dot_dot(1, 1), (d : Num) => mangoldt(d))"))
   let t376 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realax.real_le_trans()), t372), @tactics.conj_tac), t373), t374), t375), @int.asm_arith_tac), @tactics.all_tac])
   let t408 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) <= 1"))), t376), t377), t381), t382), t383), @tactics.conj_tac), t407)
-  psi_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, sum(op_dot_dot(1, n), (d : Num) => mangoldt(d)) <= real_of_num(18) * real_of_num(n)"), t408))
+  thm_store.set("PSI_BOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, sum(op_dot_dot(1, n), (d : Num) => mangoldt(d)) <= real_of_num(18) * real_of_num(n)"), t408))
 }
-
-///|
-let psi_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSI_BOUND")
 
 ///|
 /// `PSI_BOUND`
 pub fn psi_bound() -> @kernel.Thm {
-  psi_bound_c.get()
+  thm_store.get("PSI_BOUND")
 }
 
 ///|
@@ -767,16 +728,13 @@ fn step_16() -> Unit raise {
   let t410 = @tactics.exists_tac(@term_syntax.parse_term("real_of_num((n : Num))"))
   let t409 = @tactics.match_mp_tac(@real.real_le_lcancel_imp())
   let t459 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t409), t410), t411), t419), t421), t427), t428), t429), @tactics.conj_tac), t431), t432), t433), t434), t435), t436), t437), @tactics.conj_tac), t454), t455), t456), t457), t458)
-  mertens_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → abs(sum(op_dot_dot(1, n), (d : Num) => mangoldt(d) / real_of_num(d)) - log(real_of_num(n))) <= real_of_num(21)"), t459))
+  thm_store.set("MERTENS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → abs(sum(op_dot_dot(1, n), (d : Num) => mangoldt(d) / real_of_num(d)) - log(real_of_num(n))) <= real_of_num(21)"), t459))
 }
-
-///|
-let mertens_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MERTENS_LEMMA")
 
 ///|
 /// `MERTENS_LEMMA`
 pub fn mertens_lemma() -> @kernel.Thm {
-  mertens_lemma_c.get()
+  thm_store.get("MERTENS_LEMMA")
 }
 
 ///|
@@ -1146,16 +1104,13 @@ fn step_17() -> Unit raise {
   let t466 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@iterate.numseg_clauses(), @calc_num.arith(), @sets.subset_empty()])), t464), t465), @calc_rat.real_arith_tac), @tactics.disch_tac])
   let t460 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t765 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t460), t466), t467), t468), @tactics.conj_tac), t495), t499), t501), t505), t546), t547), @tactics.conj_tac), t553), t554), t555), @tactics.conj_tac), t591), t592), t593), t594), @tactics.conj_tac), t617), t618), t619), @tactics.conj_tac), t624), t625), t626), @tactics.conj_tac), t634), t635), t637), t638), t639), t640), t641), @tactics.conj_tac), t642), t643), t645), t646), t647), t651), t652), t653), @tactics.ants_tac), t748), t749), t750), @tactics.conj_tac), t751), t756), t757), t758), t759), t760), t761), t762), t764)
-  mertens_mangoldt_versus_log_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, n)) → abs(sum(s, (d : Num) => mangoldt(d) / real_of_num(d)) - sum({(p : Num) | prime(p) && IN(p, s)}, (p : Num) => log(real_of_num(p)) / real_of_num(p))) <= real_of_num(3)"), t765))
+  thm_store.set("MERTENS_MANGOLDT_VERSUS_LOG", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : (Num) -> Bool, SUBSET(s, op_dot_dot(1, n)) → abs(sum(s, (d : Num) => mangoldt(d) / real_of_num(d)) - sum({(p : Num) | prime(p) && IN(p, s)}, (p : Num) => log(real_of_num(p)) / real_of_num(p))) <= real_of_num(3)"), t765))
 }
-
-///|
-let mertens_mangoldt_versus_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MERTENS_MANGOLDT_VERSUS_LOG")
 
 ///|
 /// `MERTENS_MANGOLDT_VERSUS_LOG`
 pub fn mertens_mangoldt_versus_log() -> @kernel.Thm {
-  mertens_mangoldt_versus_log_c.get()
+  thm_store.get("MERTENS_MANGOLDT_VERSUS_LOG")
 }
 
 ///|
@@ -1184,16 +1139,13 @@ fn step_18() -> Unit raise {
     })(t769(x770))
   })
   let t783 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t771), t772), t773), t777), t782)
-  mertens_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → abs(sum({(p : Num) | prime(p) && p <= n}, (p : Num) => log(real_of_num(p)) / real_of_num(p)) - log(real_of_num(n))) <= real_of_num(24)"), t783))
+  thm_store.set("MERTENS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(n == 0) → abs(sum({(p : Num) | prime(p) && p <= n}, (p : Num) => log(real_of_num(p)) / real_of_num(p)) - log(real_of_num(n))) <= real_of_num(24)"), t783))
 }
-
-///|
-let mertens_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MERTENS")
 
 ///|
 /// `MERTENS`
 pub fn mertens() -> @kernel.Thm {
-  mertens_c.get()
+  thm_store.get("MERTENS")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Examples/vitali.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/vitali")
+
+///|
 /// NON_MEASURABLE_SET
 fn step_1() -> Unit raise {
   let t149 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
@@ -198,16 +201,13 @@ fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(V : (Real) -> Bool) == IMAGE((canonize : (Real) -> Real), {(x : Real) | real_of_num(0) <= x && x < real_of_num(1)})")
   let t2 = @term_syntax.parse_term("(canonize : (Real) -> Real) == ((x : Real) => select((y : Real) => (equiv : (Real, Real) -> Bool)(x, y)))")
   let t152 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.map_every(@simp.abbrev_tac, @list.List([@term_syntax.parse_term("(equiv : (Real, Real) -> Bool) == ((x : Real) => (y : Real) => real_of_num(0) <= x && x < real_of_num(1) && real_of_num(0) <= y && y < real_of_num(1) && rational(x - y))"), t2, t1])), t6), t8), t12), t14), t18), t20), t24), t27), t31), t46), t47), @tactics.conj_tac), t51), t58), t64), t65), t72), t151)
-  non_measurable_set_c.set(@tactics.prove(@term_syntax.parse_term("∃ s : (Real) -> Bool, real_bounded(s) && !real_measurable(s)"), t152))
+  thm_store.set("NON_MEASURABLE_SET", @tactics.prove(@term_syntax.parse_term("∃ s : (Real) -> Bool, real_bounded(s) && !real_measurable(s)"), t152))
 }
-
-///|
-let non_measurable_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NON_MEASURABLE_SET")
 
 ///|
 /// `NON_MEASURABLE_SET`
 pub fn non_measurable_set() -> @kernel.Thm {
-  non_measurable_set_c.get()
+  thm_store.get("NON_MEASURABLE_SET")
 }
 
 ///|

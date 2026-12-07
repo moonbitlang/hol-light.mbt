@@ -1,34 +1,31 @@
 // Translated from upstream Rqe/main_thms.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Rqe/main_thms")
+
+///|
 /// empty_mat
 fn step_1() -> Unit raise {
   let t1 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpmat(), @rol.rol_empty(), @defs.interpsigns(), @lists.all2(), @defs.partition_line()]))])
-  empty_mat_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpmat(NIL, NIL, [NIL])"), t1))
+  thm_store.set("empty_mat", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpmat(NIL, NIL, [NIL])"), t1))
 }
-
-///|
-let empty_mat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("empty_mat")
 
 ///|
 /// `empty_mat`
 pub fn empty_mat() -> @kernel.Thm {
-  empty_mat_c.get()
+  thm_store.get("empty_mat")
 }
 
 ///|
 /// empty_sgns
 fn step_2() -> Unit raise {
-  empty_sgns_c.set(@list.List([@int.arith_rule(@term_syntax.parse_term("real_of_num(1) > real_of_num(0)"))]))
+  thm_store.set_list("empty_sgns", @list.List([@int.arith_rule(@term_syntax.parse_term("real_of_num(1) > real_of_num(0)"))]))
 }
-
-///|
-let empty_sgns_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new("empty_sgns")
 
 ///|
 /// `empty_sgns`
 pub fn empty_sgns() -> @list.List[@kernel.Thm] {
-  empty_sgns_c.get()
+  thm_store.get_list("empty_sgns")
 }
 
 ///|
@@ -61,70 +58,49 @@ fn step_3() -> Unit raise {
   })
   let t2 = @tactics.repeat_tac(@tactics.strip_tac)
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@defs.interpsign()])), t2), t7), t11), t19), t20), @calc_rat.real_arith_tac)
-  monic_isign_lem_c.set(@tactics.prove(@term_syntax.parse_term("(∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c > real_of_num(0) → interpsign(s, mp, Pos) → interpsign(s, p, Pos)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c < real_of_num(0) → interpsign(s, mp, Pos) → interpsign(s, p, Neg)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c > real_of_num(0) → interpsign(s, mp, Neg) → interpsign(s, p, Neg)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c < real_of_num(0) → interpsign(s, mp, Neg) → interpsign(s, p, Pos)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c > real_of_num(0) → interpsign(s, mp, Zero) → interpsign(s, p, Zero)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c < real_of_num(0) → interpsign(s, mp, Zero) → interpsign(s, p, Zero))"), t21))
+  thm_store.set("monic_isign_lem", @tactics.prove(@term_syntax.parse_term("(∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c > real_of_num(0) → interpsign(s, mp, Pos) → interpsign(s, p, Pos)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c < real_of_num(0) → interpsign(s, mp, Pos) → interpsign(s, p, Neg)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c > real_of_num(0) → interpsign(s, mp, Neg) → interpsign(s, p, Neg)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c < real_of_num(0) → interpsign(s, mp, Neg) → interpsign(s, p, Pos)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c > real_of_num(0) → interpsign(s, mp, Zero) → interpsign(s, p, Zero)) && (∀ s : (Real) -> Bool, ∀ c : Real, ∀ mp : (Real) -> Real, ∀ p : (Real) -> Real, (∀ x : Real, c * p(x) == mp(x)) → c < real_of_num(0) → interpsign(s, mp, Zero) → interpsign(s, p, Zero))"), t21))
 }
-
-///|
-let monic_isign_lem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("monic_isign_lem")
 
 ///|
 /// `monic_isign_lem`
 pub fn monic_isign_lem() -> @kernel.Thm {
-  monic_isign_lem_c.get()
+  thm_store.get("monic_isign_lem")
 }
-
-///|
-let gtpos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gtpos")
 
 ///|
 /// `gtpos`
 pub fn gtpos() -> @kernel.Thm {
-  gtpos_c.get()
+  thm_store.get("gtpos")
 }
-
-///|
-let ltpos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ltpos")
 
 ///|
 /// `ltpos`
 pub fn ltpos() -> @kernel.Thm {
-  ltpos_c.get()
+  thm_store.get("ltpos")
 }
-
-///|
-let gtneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gtneg")
 
 ///|
 /// `gtneg`
 pub fn gtneg() -> @kernel.Thm {
-  gtneg_c.get()
+  thm_store.get("gtneg")
 }
-
-///|
-let ltneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ltneg")
 
 ///|
 /// `ltneg`
 pub fn ltneg() -> @kernel.Thm {
-  ltneg_c.get()
+  thm_store.get("ltneg")
 }
-
-///|
-let gtzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gtzero")
 
 ///|
 /// `gtzero`
 pub fn gtzero() -> @kernel.Thm {
-  gtzero_c.get()
+  thm_store.get("gtzero")
 }
-
-///|
-let ltzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ltzero")
 
 ///|
 /// `ltzero`
 pub fn ltzero() -> @kernel.Thm {
-  ltzero_c.get()
+  thm_store.get("ltzero")
 }
 
 ///|
@@ -132,12 +108,12 @@ pub fn ltzero() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   match @bool.conjuncts_rule(monic_isign_lem()) {
     More(gtpos, tail=More(ltpos, tail=More(gtneg, tail=More(ltneg, tail=More(gtzero, tail=More(ltzero, tail=Empty)))))) => {
-      gtpos_c.set(gtpos)
-      ltpos_c.set(ltpos)
-      gtneg_c.set(gtneg)
-      ltneg_c.set(ltneg)
-      gtzero_c.set(gtzero)
-      ltzero_c.set(ltzero)
+      thm_store.set("gtpos", gtpos)
+      thm_store.set("ltpos", ltpos)
+      thm_store.set("gtneg", gtneg)
+      thm_store.set("ltneg", ltneg)
+      thm_store.set("gtzero", gtzero)
+      thm_store.set("ltzero", ltzero)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:31:4")
@@ -148,48 +124,39 @@ fn step_4() -> Unit raise {
 /// main_lem000
 fn step_5() -> Unit raise {
   let t22 = @list.List([@lists.list_induct_tac, @simp.rewrite_tac(@list.List([@lists.length()])), @int.arith_tac, @int.arith_tac])
-  main_lem000_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ l : List[_], ∀ n : Num, LENGTH(l) == SUC(n) → 0 < LENGTH(l)"), t22))
+  thm_store.set("main_lem000", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ l : List[_], ∀ n : Num, LENGTH(l) == SUC(n) → 0 < LENGTH(l)"), t22))
 }
-
-///|
-let main_lem000_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("main_lem000")
 
 ///|
 /// `main_lem000`
 pub fn main_lem000() -> @kernel.Thm {
-  main_lem000_c.get()
+  thm_store.get("main_lem000")
 }
 
 ///|
 /// main_lem001
 fn step_6() -> Unit raise {
   let t23 = @list.List([@meson.meson_tac(@list.List([]))])
-  main_lem001_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("op_lt_gt((x : Real), real_of_num(0)) → LAST((l : List[Real])) == x → op_lt_gt(LAST(l), real_of_num(0))"), t23))
+  thm_store.set("main_lem001", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("op_lt_gt((x : Real), real_of_num(0)) → LAST((l : List[Real])) == x → op_lt_gt(LAST(l), real_of_num(0))"), t23))
 }
-
-///|
-let main_lem001_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("main_lem001")
 
 ///|
 /// `main_lem001`
 pub fn main_lem001() -> @kernel.Thm {
-  main_lem001_c.get()
+  thm_store.get("main_lem001")
 }
 
 ///|
 /// main_lem002
 fn step_7() -> Unit raise {
   let t24 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@basic.neq()])), @calc_rat.real_arith_tac)])
-  main_lem002_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(op_lt_gt((x : Real), (y : Real)) → op_lt_gt(x, y)) && (x < y → op_lt_gt(x, y)) && (x > y → op_lt_gt(x, y)) && (!(x >= y) → op_lt_gt(x, y)) && (!(x <= y) → op_lt_gt(x, y)) && (!(x == y) → op_lt_gt(x, y))"), t24))
+  thm_store.set("main_lem002", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("(op_lt_gt((x : Real), (y : Real)) → op_lt_gt(x, y)) && (x < y → op_lt_gt(x, y)) && (x > y → op_lt_gt(x, y)) && (!(x >= y) → op_lt_gt(x, y)) && (!(x <= y) → op_lt_gt(x, y)) && (!(x == y) → op_lt_gt(x, y))"), t24))
 }
-
-///|
-let main_lem002_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("main_lem002")
 
 ///|
 /// `main_lem002`
 pub fn main_lem002() -> @kernel.Thm {
-  main_lem002_c.get()
+  thm_store.get("main_lem002")
 }
 
 ///|
@@ -221,16 +188,13 @@ fn step_8() -> Unit raise {
   })
   let t39 = @tactics.repeat_tac(@tactics.strip_tac)
   let t40 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t39, t38, t37, t36, t35, @tactics.disj2_tac, t34])
-  factor_pos_pos_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Pos) → interpsign(s, (p : (Real) -> Real), Pos) → (∀ x : Real, pow(x, (k : Num)) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Pos)"), t40))
+  thm_store.set("factor_pos_pos", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Pos) → interpsign(s, (p : (Real) -> Real), Pos) → (∀ x : Real, pow(x, (k : Num)) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Pos)"), t40))
 }
-
-///|
-let factor_pos_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_pos_pos")
 
 ///|
 /// `factor_pos_pos`
 pub fn factor_pos_pos() -> @kernel.Thm {
-  factor_pos_pos_c.get()
+  thm_store.get("factor_pos_pos")
 }
 
 ///|
@@ -262,16 +226,13 @@ fn step_9() -> Unit raise {
   })
   let t55 = @tactics.repeat_tac(@tactics.strip_tac)
   let t56 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t55, t54, t53, t52, t51, @tactics.disj2_tac, t50])
-  factor_pos_neg_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Pos) → interpsign(s, (p : (Real) -> Real), Neg) → (∀ x : Real, pow(x, (k : Num)) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Neg)"), t56))
+  thm_store.set("factor_pos_neg", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Pos) → interpsign(s, (p : (Real) -> Real), Neg) → (∀ x : Real, pow(x, (k : Num)) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Neg)"), t56))
 }
-
-///|
-let factor_pos_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_pos_neg")
 
 ///|
 /// `factor_pos_neg`
 pub fn factor_pos_neg() -> @kernel.Thm {
-  factor_pos_neg_c.get()
+  thm_store.get("factor_pos_neg")
 }
 
 ///|
@@ -302,16 +263,13 @@ fn step_10() -> Unit raise {
   })
   let t70 = @tactics.repeat_tac(@tactics.strip_tac)
   let t71 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t70, t69, t68, t67, t66])
-  factor_pos_zero_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Pos) → interpsign(s, (p : (Real) -> Real), Zero) → (∀ x : Real, pow(x, (k : Num)) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t71))
+  thm_store.set("factor_pos_zero", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Pos) → interpsign(s, (p : (Real) -> Real), Zero) → (∀ x : Real, pow(x, (k : Num)) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t71))
 }
-
-///|
-let factor_pos_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_pos_zero")
 
 ///|
 /// `factor_pos_zero`
 pub fn factor_pos_zero() -> @kernel.Thm {
-  factor_pos_zero_c.get()
+  thm_store.get("factor_pos_zero")
 }
 
 ///|
@@ -343,16 +301,13 @@ fn step_11() -> Unit raise {
   })
   let t86 = @tactics.repeat_tac(@tactics.strip_tac)
   let t87 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t86, t85, t84, t83, t82, @tactics.disj1_tac, t81])
-  factor_zero_pos_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Zero) → interpsign(s, (p : (Real) -> Real), Pos) → !((k : Num) == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t87))
+  thm_store.set("factor_zero_pos", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Zero) → interpsign(s, (p : (Real) -> Real), Pos) → !((k : Num) == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t87))
 }
-
-///|
-let factor_zero_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_zero_pos")
 
 ///|
 /// `factor_zero_pos`
 pub fn factor_zero_pos() -> @kernel.Thm {
-  factor_zero_pos_c.get()
+  thm_store.get("factor_zero_pos")
 }
 
 ///|
@@ -384,16 +339,13 @@ fn step_12() -> Unit raise {
   })
   let t102 = @tactics.repeat_tac(@tactics.strip_tac)
   let t103 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t102, t101, t100, t99, t98, @tactics.disj1_tac, t97])
-  factor_zero_neg_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Zero) → interpsign(s, (p : (Real) -> Real), Neg) → !((k : Num) == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t103))
+  thm_store.set("factor_zero_neg", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Zero) → interpsign(s, (p : (Real) -> Real), Neg) → !((k : Num) == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t103))
 }
-
-///|
-let factor_zero_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_zero_neg")
 
 ///|
 /// `factor_zero_neg`
 pub fn factor_zero_neg() -> @kernel.Thm {
-  factor_zero_neg_c.get()
+  thm_store.get("factor_zero_neg")
 }
 
 ///|
@@ -423,16 +375,13 @@ fn step_13() -> Unit raise {
   })
   let t116 = @tactics.repeat_tac(@tactics.strip_tac)
   let t117 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t116, t115, t114, t113, @calc_rat.real_arith_tac])
-  factor_zero_zero_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Zero) → interpsign(s, (p : (Real) -> Real), Zero) → !((k : Num) == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t117))
+  thm_store.set("factor_zero_zero", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Zero) → interpsign(s, (p : (Real) -> Real), Zero) → !((k : Num) == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t117))
 }
-
-///|
-let factor_zero_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_zero_zero")
 
 ///|
 /// `factor_zero_zero`
 pub fn factor_zero_zero() -> @kernel.Thm {
-  factor_zero_zero_c.get()
+  thm_store.get("factor_zero_zero")
 }
 
 ///|
@@ -464,16 +413,13 @@ fn step_14() -> Unit raise {
   })
   let t132 = @tactics.repeat_tac(@tactics.strip_tac)
   let t133 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t132, t131, t130, t129, t128, @tactics.disj2_tac, t127])
-  factor_neg_even_pos_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Pos) → EVEN((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Pos)"), t133))
+  thm_store.set("factor_neg_even_pos", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Pos) → EVEN((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Pos)"), t133))
 }
-
-///|
-let factor_neg_even_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_neg_even_pos")
 
 ///|
 /// `factor_neg_even_pos`
 pub fn factor_neg_even_pos() -> @kernel.Thm {
-  factor_neg_even_pos_c.get()
+  thm_store.get("factor_neg_even_pos")
 }
 
 ///|
@@ -505,16 +451,13 @@ fn step_15() -> Unit raise {
   })
   let t148 = @tactics.repeat_tac(@tactics.strip_tac)
   let t149 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t148, t147, t146, t145, t144, @tactics.disj2_tac, t143])
-  factor_neg_even_neg_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Neg) → EVEN((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Neg)"), t149))
+  thm_store.set("factor_neg_even_neg", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Neg) → EVEN((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Neg)"), t149))
 }
-
-///|
-let factor_neg_even_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_neg_even_neg")
 
 ///|
 /// `factor_neg_even_neg`
 pub fn factor_neg_even_neg() -> @kernel.Thm {
-  factor_neg_even_neg_c.get()
+  thm_store.get("factor_neg_even_neg")
 }
 
 ///|
@@ -545,16 +488,13 @@ fn step_16() -> Unit raise {
   })
   let t163 = @tactics.repeat_tac(@tactics.strip_tac)
   let t164 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t163, t162, t161, t160, t159])
-  factor_neg_even_zero_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Zero) → EVEN((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t164))
+  thm_store.set("factor_neg_even_zero", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Zero) → EVEN((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t164))
 }
-
-///|
-let factor_neg_even_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_neg_even_zero")
 
 ///|
 /// `factor_neg_even_zero`
 pub fn factor_neg_even_zero() -> @kernel.Thm {
-  factor_neg_even_zero_c.get()
+  thm_store.get("factor_neg_even_zero")
 }
 
 ///|
@@ -586,16 +526,13 @@ fn step_17() -> Unit raise {
   })
   let t179 = @tactics.repeat_tac(@tactics.strip_tac)
   let t180 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t179, t178, t177, t176, t175, @tactics.disj1_tac, t174])
-  factor_neg_odd_pos_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Pos) → ODD((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Neg)"), t180))
+  thm_store.set("factor_neg_odd_pos", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Pos) → ODD((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Neg)"), t180))
 }
-
-///|
-let factor_neg_odd_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_neg_odd_pos")
 
 ///|
 /// `factor_neg_odd_pos`
 pub fn factor_neg_odd_pos() -> @kernel.Thm {
-  factor_neg_odd_pos_c.get()
+  thm_store.get("factor_neg_odd_pos")
 }
 
 ///|
@@ -627,16 +564,13 @@ fn step_18() -> Unit raise {
   })
   let t195 = @tactics.repeat_tac(@tactics.strip_tac)
   let t196 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t195, t194, t193, t192, t191, @tactics.disj1_tac, t190])
-  factor_neg_odd_neg_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Neg) → ODD((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Pos)"), t196))
+  thm_store.set("factor_neg_odd_neg", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Neg) → ODD((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Pos)"), t196))
 }
-
-///|
-let factor_neg_odd_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_neg_odd_neg")
 
 ///|
 /// `factor_neg_odd_neg`
 pub fn factor_neg_odd_neg() -> @kernel.Thm {
-  factor_neg_odd_neg_c.get()
+  thm_store.get("factor_neg_odd_neg")
 }
 
 ///|
@@ -667,16 +601,13 @@ fn step_19() -> Unit raise {
   })
   let t210 = @tactics.repeat_tac(@tactics.strip_tac)
   let t211 = @list.List([@simp.rewrite_tac(@list.List([@defs.interpsign(), @realax.real_add_lid(), @analysis.real_mul_rid()])), t210, t209, t208, t207, t206])
-  factor_neg_odd_zero_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Zero) → ODD((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t211))
+  thm_store.set("factor_neg_odd_zero", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("interpsign((s : (Real) -> Bool), (x : Real) => real_of_num(0) + x * real_of_num(1), Neg) → interpsign(s, (p : (Real) -> Real), Zero) → ODD((k : Num)) → !(k == 0) → (∀ x : Real, pow(x, k) * p(x) == (q : (Real) -> Real)(x)) → interpsign(s, q, Zero)"), t211))
 }
-
-///|
-let factor_neg_odd_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("factor_neg_odd_zero")
 
 ///|
 /// `factor_neg_odd_zero`
 pub fn factor_neg_odd_zero() -> @kernel.Thm {
-  factor_neg_odd_zero_c.get()
+  thm_store.get("factor_neg_odd_zero")
 }
 
 ///|

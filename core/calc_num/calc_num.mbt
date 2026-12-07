@@ -1,6 +1,9 @@
 // Translated from upstream calc_num.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("calc_num")
+
+///|
 /// DENUMERAL
 fn step_1() -> Unit raise {
   denumeral_c.set(
@@ -33,7 +36,7 @@ fn step_2() -> Unit raise {
   let t4 = @simp.rewrite_tac(
     @list.List([@nums.numeral(), @arith.bit0(), denumeral(@arith.add_clauses())]),
   )
-  arith_zero_c.set(
+  thm_store.set("ARITH_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("NUMERAL(0) == 0 && BIT0(_0) == _0"),
       t4,
@@ -42,44 +45,35 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let arith_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_ZERO")
-
-///|
 /// `ARITH_ZERO`
 pub fn arith_zero() -> @kernel.Thm {
-  arith_zero_c.get()
+  thm_store.get("ARITH_ZERO")
 }
 
 ///|
 /// BIT0_0
 fn step_3() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([@nums.numeral(), arith_zero()]))
-  bit0_0_c.set(@tactics.prove(@term_syntax.parse_term("BIT0(0) == 0"), t5))
+  thm_store.set("BIT0_0", @tactics.prove(@term_syntax.parse_term("BIT0(0) == 0"), t5))
 }
-
-///|
-let bit0_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIT0_0")
 
 ///|
 /// `BIT0_0`
 pub fn bit0_0() -> @kernel.Thm {
-  bit0_0_c.get()
+  thm_store.get("BIT0_0")
 }
 
 ///|
 /// BIT1_0
 fn step_4() -> Unit raise {
   let t6 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
-  bit1_0_c.set(@tactics.prove(@term_syntax.parse_term("BIT1(0) == 1"), t6))
+  thm_store.set("BIT1_0", @tactics.prove(@term_syntax.parse_term("BIT1(0) == 1"), t6))
 }
-
-///|
-let bit1_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIT1_0")
 
 ///|
 /// `BIT1_0`
 pub fn bit1_0() -> @kernel.Thm {
-  bit1_0_c.get()
+  thm_store.get("BIT1_0")
 }
 
 ///|
@@ -93,7 +87,7 @@ fn step_5() -> Unit raise {
       denumeral(@arith.add_clauses()),
     ]),
   )
-  arith_suc_c.set(
+  thm_store.set("ARITH_SUC",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, SUC(NUMERAL(n)) == NUMERAL(SUC(n))) && SUC(_0) == BIT1(_0) && (∀ n : Num, SUC(BIT0(n)) == BIT1(n)) && (∀ n : Num, SUC(BIT1(n)) == BIT0(SUC(n)))"),
       t7,
@@ -102,12 +96,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let arith_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_SUC")
-
-///|
 /// `ARITH_SUC`
 pub fn arith_suc() -> @kernel.Thm {
-  arith_suc_c.get()
+  thm_store.get("ARITH_SUC")
 }
 
 ///|
@@ -132,7 +123,7 @@ fn step_6() -> Unit raise {
     ),
     t10,
   )
-  arith_pre_c.set(
+  thm_store.set("ARITH_PRE",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, PRE(NUMERAL(n)) == NUMERAL(PRE(n))) && PRE(_0) == _0 && (∀ n : Num, PRE(BIT0(n)) == (if n == _0 { _0 } else { BIT1(PRE(n)) })) && (∀ n : Num, PRE(BIT1(n)) == BIT0(n))"),
       t11,
@@ -141,12 +132,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let arith_pre_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_PRE")
-
-///|
 /// `ARITH_PRE`
 pub fn arith_pre() -> @kernel.Thm {
-  arith_pre_c.get()
+  thm_store.get("ARITH_PRE")
 }
 
 ///|
@@ -165,7 +153,7 @@ fn step_7() -> Unit raise {
     ),
     t12,
   )
-  arith_add_c.set(
+  thm_store.set("ARITH_ADD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, NUMERAL(m) + NUMERAL(n) == NUMERAL(m + n)) && _0 + _0 == _0 && (∀ n : Num, _0 + BIT0(n) == BIT0(n)) && (∀ n : Num, _0 + BIT1(n) == BIT1(n)) && (∀ n : Num, BIT0(n) + _0 == BIT0(n)) && (∀ n : Num, BIT1(n) + _0 == BIT1(n)) && (∀ m : Num, ∀ n : Num, BIT0(m) + BIT0(n) == BIT0(m + n)) && (∀ m : Num, ∀ n : Num, BIT0(m) + BIT1(n) == BIT1(m + n)) && (∀ m : Num, ∀ n : Num, BIT1(m) + BIT0(n) == BIT1(m + n)) && (∀ m : Num, ∀ n : Num, BIT1(m) + BIT1(n) == BIT0(SUC(m + n)))"),
       t13,
@@ -174,12 +162,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let arith_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_ADD")
-
-///|
 /// `ARITH_ADD`
 pub fn arith_add() -> @kernel.Thm {
-  arith_add_c.get()
+  thm_store.get("ARITH_ADD")
 }
 
 ///|
@@ -206,7 +191,7 @@ fn step_8() -> Unit raise {
     ),
     t15,
   )
-  arith_mult_c.set(
+  thm_store.set("ARITH_MULT",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, NUMERAL(m) * NUMERAL(n) == NUMERAL(m * n)) && _0 * _0 == _0 && (∀ n : Num, _0 * BIT0(n) == _0) && (∀ n : Num, _0 * BIT1(n) == _0) && (∀ n : Num, BIT0(n) * _0 == _0) && (∀ n : Num, BIT1(n) * _0 == _0) && (∀ m : Num, ∀ n : Num, BIT0(m) * BIT0(n) == BIT0(BIT0(m * n))) && (∀ m : Num, ∀ n : Num, BIT0(m) * BIT1(n) == BIT0(m) + BIT0(BIT0(m * n))) && (∀ m : Num, ∀ n : Num, BIT1(m) * BIT0(n) == BIT0(n) + BIT0(BIT0(m * n))) && (∀ m : Num, ∀ n : Num, BIT1(m) * BIT1(n) == BIT1(m) + (BIT0(n) + BIT0(BIT0(m * n))))"),
       t16,
@@ -215,12 +200,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let arith_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_MULT")
-
-///|
 /// `ARITH_MULT`
 pub fn arith_mult() -> @kernel.Thm {
-  arith_mult_c.get()
+  thm_store.get("ARITH_MULT")
 }
 
 ///|
@@ -260,7 +242,7 @@ fn step_9() -> Unit raise {
     ),
     t27,
   )
-  arith_exp_c.set(
+  thm_store.set("ARITH_EXP",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, EXP(NUMERAL(m), NUMERAL(n)) == NUMERAL(EXP(m, n))) && EXP(_0, _0) == BIT1(_0) && (∀ m : Num, EXP(BIT0(m), _0) == BIT1(_0)) && (∀ m : Num, EXP(BIT1(m), _0) == BIT1(_0)) && (∀ n : Num, EXP(_0, BIT0(n)) == EXP(_0, n) * EXP(_0, n)) && (∀ m : Num, ∀ n : Num, EXP(BIT0(m), BIT0(n)) == EXP(BIT0(m), n) * EXP(BIT0(m), n)) && (∀ m : Num, ∀ n : Num, EXP(BIT1(m), BIT0(n)) == EXP(BIT1(m), n) * EXP(BIT1(m), n)) && (∀ n : Num, EXP(_0, BIT1(n)) == _0) && (∀ m : Num, ∀ n : Num, EXP(BIT0(m), BIT1(n)) == BIT0(m) * (EXP(BIT0(m), n) * EXP(BIT0(m), n))) && (∀ m : Num, ∀ n : Num, EXP(BIT1(m), BIT1(n)) == BIT1(m) * (EXP(BIT1(m), n) * EXP(BIT1(m), n)))"),
       t28,
@@ -269,12 +251,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let arith_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_EXP")
-
-///|
 /// `ARITH_EXP`
 pub fn arith_exp() -> @kernel.Thm {
-  arith_exp_c.get()
+  thm_store.get("ARITH_EXP")
 }
 
 ///|
@@ -289,7 +268,7 @@ fn step_10() -> Unit raise {
       @arith.even_add(),
     ]),
   )
-  arith_even_c.set(
+  thm_store.set("ARITH_EVEN",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, EVEN(NUMERAL(n)) == EVEN(n)) && EVEN(_0) == true && (∀ n : Num, EVEN(BIT0(n)) == true) && (∀ n : Num, EVEN(BIT1(n)) == false)"),
       t29,
@@ -298,12 +277,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let arith_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_EVEN")
-
-///|
 /// `ARITH_EVEN`
 pub fn arith_even() -> @kernel.Thm {
-  arith_even_c.get()
+  thm_store.get("ARITH_EVEN")
 }
 
 ///|
@@ -318,7 +294,7 @@ fn step_11() -> Unit raise {
       @arith.odd_add(),
     ]),
   )
-  arith_odd_c.set(
+  thm_store.set("ARITH_ODD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, ODD(NUMERAL(n)) == ODD(n)) && ODD(_0) == false && (∀ n : Num, ODD(BIT0(n)) == false) && (∀ n : Num, ODD(BIT1(n)) == true)"),
       t30,
@@ -327,12 +303,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let arith_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_ODD")
-
-///|
 /// `ARITH_ODD`
 pub fn arith_odd() -> @kernel.Thm {
-  arith_odd_c.get()
+  thm_store.get("ARITH_ODD")
 }
 
 ///|
@@ -562,7 +535,7 @@ fn step_12() -> Unit raise {
     ),
     t58,
   )
-  arith_le_c.set(
+  thm_store.set("ARITH_LE",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, (NUMERAL(m) <= NUMERAL(n)) == (m <= n)) && (_0 <= _0) == true && (∀ n : Num, (BIT0(n) <= _0) == (n <= _0)) && (∀ n : Num, (BIT1(n) <= _0) == false) && (∀ n : Num, (_0 <= BIT0(n)) == true) && (∀ n : Num, (_0 <= BIT1(n)) == true) && (∀ m : Num, ∀ n : Num, (BIT0(m) <= BIT0(n)) == (m <= n)) && (∀ m : Num, ∀ n : Num, (BIT0(m) <= BIT1(n)) == (m <= n)) && (∀ m : Num, ∀ n : Num, (BIT1(m) <= BIT0(n)) == (m < n)) && (∀ m : Num, ∀ n : Num, (BIT1(m) <= BIT1(n)) == (m <= n))"),
       t59,
@@ -571,12 +544,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let arith_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_LE")
-
-///|
 /// `ARITH_LE`
 pub fn arith_le() -> @kernel.Thm {
-  arith_le_c.get()
+  thm_store.get("ARITH_LE")
 }
 
 ///|
@@ -589,7 +559,7 @@ fn step_13() -> Unit raise {
     ),
     t60,
   )
-  arith_lt_c.set(
+  thm_store.set("ARITH_LT",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, (NUMERAL(m) < NUMERAL(n)) == (m < n)) && (_0 < _0) == false && (∀ n : Num, (BIT0(n) < _0) == false) && (∀ n : Num, (BIT1(n) < _0) == false) && (∀ n : Num, (_0 < BIT0(n)) == (_0 < n)) && (∀ n : Num, (_0 < BIT1(n)) == true) && (∀ m : Num, ∀ n : Num, (BIT0(m) < BIT0(n)) == (m < n)) && (∀ m : Num, ∀ n : Num, (BIT0(m) < BIT1(n)) == (m <= n)) && (∀ m : Num, ∀ n : Num, (BIT1(m) < BIT0(n)) == (m < n)) && (∀ m : Num, ∀ n : Num, (BIT1(m) < BIT1(n)) == (m < n))"),
       t61,
@@ -598,48 +568,39 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let arith_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_LT")
-
-///|
 /// `ARITH_LT`
 pub fn arith_lt() -> @kernel.Thm {
-  arith_lt_c.get()
+  thm_store.get("ARITH_LT")
 }
 
 ///|
 /// ARITH_GE
 fn step_14() -> Unit raise {
   let t62 = @equal.gsym(@arith.gt())
-  arith_ge_c.set(
+  thm_store.set("ARITH_GE",
     @simp.rewrite_rule(@list.List([@equal.gsym(@arith.ge()), t62]))(arith_le()),
   )
 }
 
 ///|
-let arith_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_GE")
-
-///|
 /// `ARITH_GE`
 pub fn arith_ge() -> @kernel.Thm {
-  arith_ge_c.get()
+  thm_store.get("ARITH_GE")
 }
 
 ///|
 /// ARITH_GT
 fn step_15() -> Unit raise {
   let t63 = @equal.gsym(@arith.gt())
-  arith_gt_c.set(
+  thm_store.set("ARITH_GT",
     @simp.rewrite_rule(@list.List([@equal.gsym(@arith.ge()), t63]))(arith_lt()),
   )
 }
 
 ///|
-let arith_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_GT")
-
-///|
 /// `ARITH_GT`
 pub fn arith_gt() -> @kernel.Thm {
-  arith_gt_c.get()
+  thm_store.get("ARITH_GT")
 }
 
 ///|
@@ -658,7 +619,7 @@ fn step_16() -> Unit raise {
     ),
     t64,
   )
-  arith_eq_c.set(
+  thm_store.set("ARITH_EQ",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, (NUMERAL(m) == NUMERAL(n)) == (m == n)) && (_0 == _0) == true && (∀ n : Num, (BIT0(n) == _0) == (n == _0)) && (∀ n : Num, (BIT1(n) == _0) == false) && (∀ n : Num, (_0 == BIT0(n)) == (_0 == n)) && (∀ n : Num, (_0 == BIT1(n)) == false) && (∀ m : Num, ∀ n : Num, (BIT0(m) == BIT0(n)) == (m == n)) && (∀ m : Num, ∀ n : Num, (BIT0(m) == BIT1(n)) == false) && (∀ m : Num, ∀ n : Num, (BIT1(m) == BIT0(n)) == false) && (∀ m : Num, ∀ n : Num, (BIT1(m) == BIT1(n)) == (m == n))"),
       t65,
@@ -667,12 +628,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let arith_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_EQ")
-
-///|
 /// `ARITH_EQ`
 pub fn arith_eq() -> @kernel.Thm {
-  arith_eq_c.get()
+  thm_store.get("ARITH_EQ")
 }
 
 ///|
@@ -810,7 +768,7 @@ fn step_17() -> Unit raise {
     ),
     t81,
   )
-  arith_sub_c.set(
+  thm_store.set("ARITH_SUB",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, NUMERAL(m) - NUMERAL(n) == NUMERAL(m - n)) && _0 - _0 == _0 && (∀ n : Num, _0 - BIT0(n) == _0) && (∀ n : Num, _0 - BIT1(n) == _0) && (∀ n : Num, BIT0(n) - _0 == BIT0(n)) && (∀ n : Num, BIT1(n) - _0 == BIT1(n)) && (∀ m : Num, ∀ n : Num, BIT0(m) - BIT0(n) == BIT0(m - n)) && (∀ m : Num, ∀ n : Num, BIT0(m) - BIT1(n) == PRE(BIT0(m - n))) && (∀ m : Num, ∀ n : Num, BIT1(m) - BIT0(n) == (if n <= m { BIT1(m - n) } else { _0 })) && (∀ m : Num, ∀ n : Num, BIT1(m) - BIT1(n) == BIT0(m - n))"),
       t82,
@@ -819,18 +777,15 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let arith_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH_SUB")
-
-///|
 /// `ARITH_SUB`
 pub fn arith_sub() -> @kernel.Thm {
-  arith_sub_c.get()
+  thm_store.get("ARITH_SUB")
 }
 
 ///|
 /// ARITH
 fn step_18() -> Unit raise {
-  arith_c.set(
+  thm_store.set("ARITH",
     @lib.end_itlist(
       @bool.conj,
       @list.List([
@@ -854,30 +809,24 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let arith_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARITH")
-
-///|
 /// `ARITH`
 pub fn arith() -> @kernel.Thm {
-  arith_c.get()
+  thm_store.get("ARITH")
 }
 
 ///|
 /// EXP_2_NE_0
 fn step_19() -> Unit raise {
   let t83 = @simp.rewrite_tac(@list.List([@arith.exp_eq_0(), arith_eq()]))
-  exp_2_ne_0_c.set(
+  thm_store.set("EXP_2_NE_0",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, !(EXP(2, n) == 0)"), t83),
   )
 }
 
 ///|
-let exp_2_ne_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXP_2_NE_0")
-
-///|
 /// `EXP_2_NE_0`
 pub fn exp_2_ne_0() -> @kernel.Thm {
-  exp_2_ne_0_c.get()
+  thm_store.get("EXP_2_NE_0")
 }
 
 ///|

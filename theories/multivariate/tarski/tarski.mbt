@@ -1,48 +1,42 @@
 // Translated from upstream Multivariate/tarski.ml; edit this file directly.
 
 ///|
-/// TARSKI_AXIOM_1_EUCLIDEAN
-fn step_1() -> Unit raise {
-  tarski_axiom_1_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], distance((a, b)) == distance((b, a))"), @vectors.norm_arith_tac))
-}
+let thm_store : @theory.Store = @theory.store("Multivariate/tarski")
 
 ///|
-let tarski_axiom_1_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_1_EUCLIDEAN")
+/// TARSKI_AXIOM_1_EUCLIDEAN
+fn step_1() -> Unit raise {
+  thm_store.set("TARSKI_AXIOM_1_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], distance((a, b)) == distance((b, a))"), @vectors.norm_arith_tac))
+}
 
 ///|
 /// `TARSKI_AXIOM_1_EUCLIDEAN`
 pub fn tarski_axiom_1_euclidean() -> @kernel.Thm {
-  tarski_axiom_1_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_1_EUCLIDEAN")
 }
 
 ///|
 /// TARSKI_AXIOM_2_EUCLIDEAN
 fn step_2() -> Unit raise {
-  tarski_axiom_2_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ p : Cart[Real, _], ∀ q : Cart[Real, _], ∀ r : Cart[Real, _], ∀ s : Cart[Real, _], distance((a, b)) == distance((p, q)) && distance((a, b)) == distance((r, s)) → distance((p, q)) == distance((r, s))"), @calc_rat.real_arith_tac))
+  thm_store.set("TARSKI_AXIOM_2_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ p : Cart[Real, _], ∀ q : Cart[Real, _], ∀ r : Cart[Real, _], ∀ s : Cart[Real, _], distance((a, b)) == distance((p, q)) && distance((a, b)) == distance((r, s)) → distance((p, q)) == distance((r, s))"), @calc_rat.real_arith_tac))
 }
-
-///|
-let tarski_axiom_2_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_2_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_2_EUCLIDEAN`
 pub fn tarski_axiom_2_euclidean() -> @kernel.Thm {
-  tarski_axiom_2_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_2_EUCLIDEAN")
 }
 
 ///|
 /// TARSKI_AXIOM_3_EUCLIDEAN
 fn step_3() -> Unit raise {
-  tarski_axiom_3_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ c : Cart[Real, _], distance((a, b)) == distance((c, c)) → a == b"), @vectors.norm_arith_tac))
+  thm_store.set("TARSKI_AXIOM_3_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], ∀ c : Cart[Real, _], distance((a, b)) == distance((c, c)) → a == b"), @vectors.norm_arith_tac))
 }
-
-///|
-let tarski_axiom_3_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_3_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_3_EUCLIDEAN`
 pub fn tarski_axiom_3_euclidean() -> @kernel.Thm {
-  tarski_axiom_3_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_3_EUCLIDEAN")
 }
 
 ///|
@@ -59,16 +53,13 @@ fn step_4() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@vectors.dist_0()]))
   let t1 = @tactics.repeat_tac(@tactics.gen_tac)
   let t11 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@determinants.geom_origin_tac(@term_syntax.parse_term("(a : Cart[Real, 2])")), t1), t2), t3), t10)
-  tarski_axiom_4_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ q : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∃ x : Cart[Real, 2], between(a, (q, x)) && distance((a, x)) == distance((b, c))"), t11))
+  thm_store.set("TARSKI_AXIOM_4_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ q : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∃ x : Cart[Real, 2], between(a, (q, x)) && distance((a, x)) == distance((b, c))"), t11))
 }
-
-///|
-let tarski_axiom_4_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_4_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_4_EUCLIDEAN`
 pub fn tarski_axiom_4_euclidean() -> @kernel.Thm {
-  tarski_axiom_4_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_4_EUCLIDEAN")
 }
 
 ///|
@@ -134,32 +125,26 @@ fn step_5() -> Unit raise {
   let t28 = @term_syntax.parse_term("(b : Cart[Real, 2])")
   let t29 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(a : Cart[Real, 2])"), t28, t27, t26, t25, t24]), @convex.rigid_transformation_between_3()))
   let t57 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t29), @tactics.ants_tac), t30), t39), t43), t47), t53), t55), t56)
-  tarski_axiom_5_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ a' : Cart[Real, 2], ∀ b' : Cart[Real, 2], ∀ c' : Cart[Real, 2], ∀ x' : Cart[Real, 2], !(a == b) && distance((a, b)) == distance((a', b')) && distance((a, c)) == distance((a', c')) && distance((b, c)) == distance((b', c')) && between(b, (a, x)) && between(b', (a', x')) && distance((b, x)) == distance((b', x')) → distance((c, x)) == distance((c', x'))"), t57))
+  thm_store.set("TARSKI_AXIOM_5_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ a' : Cart[Real, 2], ∀ b' : Cart[Real, 2], ∀ c' : Cart[Real, 2], ∀ x' : Cart[Real, 2], !(a == b) && distance((a, b)) == distance((a', b')) && distance((a, c)) == distance((a', c')) && distance((b, c)) == distance((b', c')) && between(b, (a, x)) && between(b', (a', x')) && distance((b, x)) == distance((b', x')) → distance((c, x)) == distance((c', x'))"), t57))
 }
-
-///|
-let tarski_axiom_5_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_5_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_5_EUCLIDEAN`
 pub fn tarski_axiom_5_euclidean() -> @kernel.Thm {
-  tarski_axiom_5_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_5_EUCLIDEAN")
 }
 
 ///|
 /// TARSKI_AXIOM_6_EUCLIDEAN
 fn step_6() -> Unit raise {
   let t58 = @simp.simp_tac(@list.List([@vectors.between_refl_eq()]))
-  tarski_axiom_6_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], between(b, (a, a)) → a == b"), t58))
+  thm_store.set("TARSKI_AXIOM_6_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ b : Cart[Real, _], between(b, (a, a)) → a == b"), t58))
 }
-
-///|
-let tarski_axiom_6_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_6_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_6_EUCLIDEAN`
 pub fn tarski_axiom_6_euclidean() -> @kernel.Thm {
-  tarski_axiom_6_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_6_EUCLIDEAN")
 }
 
 ///|
@@ -251,16 +236,13 @@ fn step_7() -> Unit raise {
   let t64 = @list.List([@meson.asm_meson_tac(@list.List([@vectors.between_refl(), @vectors.between_sym()])), t63])
   let t59 = @class.asm_cases_tac(@term_syntax.parse_term("(q : Cart[Real, 2]) == (c : Cart[Real, 2])"))
   let t127 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t59), t64), t65), t70), t71), t72), @tactics.conj_tac), t75), (x77 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_basis_multiple_tac(1L, t76, x77)), t78), @tactics.gen_tac), t80), t81), t82), t83), @tactics.disch_tac), @tactics.disch_tac), t92), t93), t94), @tactics.strip_tac), t95), t96), t100), t126)
-  tarski_axiom_7_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ p : Cart[Real, 2], ∀ q : Cart[Real, 2], between(p, (a, c)) && between(q, (b, c)) → (∃ x : Cart[Real, 2], between(x, (p, b)) && between(x, (q, a)))"), t127))
+  thm_store.set("TARSKI_AXIOM_7_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ p : Cart[Real, 2], ∀ q : Cart[Real, 2], between(p, (a, c)) && between(q, (b, c)) → (∃ x : Cart[Real, 2], between(x, (p, b)) && between(x, (q, a)))"), t127))
 }
-
-///|
-let tarski_axiom_7_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_7_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_7_EUCLIDEAN`
 pub fn tarski_axiom_7_euclidean() -> @kernel.Thm {
-  tarski_axiom_7_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_7_EUCLIDEAN")
 }
 
 ///|
@@ -279,16 +261,13 @@ fn step_8() -> Unit raise {
   let t129 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.collinear_between_cases()), @vectors.collinear_3_2d()]))
   let t128 = @simp.once_rewrite_tac(@list.List([@vectors.between_sym()]))
   let t138 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@class.de_morgan_thm())])), t128), t129), t135), t136), t137)
-  tarski_axiom_8_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∃ a : Cart[Real, 2], ∃ b : Cart[Real, 2], ∃ c : Cart[Real, 2], !between(b, (a, c)) && !between(c, (b, a)) && !between(a, (c, b))"), t138))
+  thm_store.set("TARSKI_AXIOM_8_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∃ a : Cart[Real, 2], ∃ b : Cart[Real, 2], ∃ c : Cart[Real, 2], !between(b, (a, c)) && !between(c, (b, a)) && !between(a, (c, b))"), t138))
 }
-
-///|
-let tarski_axiom_8_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_8_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_8_EUCLIDEAN`
 pub fn tarski_axiom_8_euclidean() -> @kernel.Thm {
-  tarski_axiom_8_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_8_EUCLIDEAN")
 }
 
 ///|
@@ -302,16 +281,13 @@ fn step_9() -> Unit raise {
   let t140 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.collinear_between_cases())]))
   let t139 = @simp.once_rewrite_tac(@list.List([@vectors.between_sym()]))
   let t146 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t139), t140), t141), t142), t143), t144), t145)
-  tarski_axiom_9_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 2], ∀ q : Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], !(p == q) && distance((a, p)) == distance((a, q)) && distance((b, p)) == distance((b, q)) && distance((c, p)) == distance((c, q)) → between(b, (a, c)) || between(c, (b, a)) || between(a, (c, b))"), t146))
+  thm_store.set("TARSKI_AXIOM_9_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ p : Cart[Real, 2], ∀ q : Cart[Real, 2], ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], !(p == q) && distance((a, p)) == distance((a, q)) && distance((b, p)) == distance((b, q)) && distance((c, p)) == distance((c, q)) → between(b, (a, c)) || between(c, (b, a)) || between(a, (c, b))"), t146))
 }
-
-///|
-let tarski_axiom_9_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_9_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_9_EUCLIDEAN`
 pub fn tarski_axiom_9_euclidean() -> @kernel.Thm {
-  tarski_axiom_9_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_9_EUCLIDEAN")
 }
 
 ///|
@@ -338,16 +314,13 @@ fn step_10() -> Unit raise {
   let t148 = @tactics.repeat_tac(@tactics.strip_tac)
   let t147 = @determinants.geom_origin_tac(@term_syntax.parse_term("(a : Cart[Real, N])"))
   let t165 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t147), t148), t151), t152), t153), @tactics.strip_tac), t158), t159), t160), t161), t162), t164), @calc_rat.real_arith_tac)
-  tarski_axiom_10_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], ∀ t : Cart[Real, N], between(d, (a, t)) && between(d, (b, c)) && !(a == d) → (∃ x : Cart[Real, N], ∃ y : Cart[Real, N], between(b, (a, x)) && between(c, (a, y)) && between(t, (x, y)))"), t165))
+  thm_store.set("TARSKI_AXIOM_10_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], ∀ t : Cart[Real, N], between(d, (a, t)) && between(d, (b, c)) && !(a == d) → (∃ x : Cart[Real, N], ∃ y : Cart[Real, N], between(b, (a, x)) && between(c, (a, y)) && between(t, (x, y)))"), t165))
 }
-
-///|
-let tarski_axiom_10_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_10_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_10_EUCLIDEAN`
 pub fn tarski_axiom_10_euclidean() -> @kernel.Thm {
-  tarski_axiom_10_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_10_EUCLIDEAN")
 }
 
 ///|
@@ -477,16 +450,13 @@ fn step_11() -> Unit raise {
   let t167 = @tactics.repeat_tac(@tactics.gen_tac)
   let t166 = @determinants.geom_origin_tac(@term_syntax.parse_term("(a : Cart[Real, 2])"))
   let t270 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()])), t166), t167), t168), t173), t174), t175), t180), t185), (x187 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @determinants.geom_basis_multiple_tac(1L, t186, x187)), t188), @tactics.disch_tac), t189), @tactics.disch_tac), @tactics.disch_tac), t190), t191), t196), t200), t269)
-  tarski_axiom_11_euclidean_c.set(@tactics.prove(@term_syntax.parse_term("∀ X : (Cart[Real, 2]) -> Bool, ∀ Y : (Cart[Real, 2]) -> Bool, (∃ a : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], IN(x, X) && IN(y, Y) → between(x, (a, y))) → (∃ b : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], IN(x, X) && IN(y, Y) → between(b, (x, y)))"), t270))
+  thm_store.set("TARSKI_AXIOM_11_EUCLIDEAN", @tactics.prove(@term_syntax.parse_term("∀ X : (Cart[Real, 2]) -> Bool, ∀ Y : (Cart[Real, 2]) -> Bool, (∃ a : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], IN(x, X) && IN(y, Y) → between(x, (a, y))) → (∃ b : Cart[Real, 2], ∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], IN(x, X) && IN(y, Y) → between(b, (x, y)))"), t270))
 }
-
-///|
-let tarski_axiom_11_euclidean_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARSKI_AXIOM_11_EUCLIDEAN")
 
 ///|
 /// `TARSKI_AXIOM_11_EUCLIDEAN`
 pub fn tarski_axiom_11_euclidean() -> @kernel.Thm {
-  tarski_axiom_11_euclidean_c.get()
+  thm_store.get("TARSKI_AXIOM_11_EUCLIDEAN")
 }
 
 ///|

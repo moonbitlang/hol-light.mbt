@@ -1,6 +1,9 @@
 // Translated from upstream EC/misc.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("EC/misc")
+
+///|
 /// FINITE_QUADRATIC_CURVE
 fn step_1() -> Unit raise {
   let t26 = @tactics.asm_tac(@metis.metis_tac)(@list.List([]))
@@ -34,16 +37,13 @@ fn step_1() -> Unit raise {
   let t2 = @tactics.match_mp_tac(@sets.finite_card_le_subset())
   let t1 = @simp.once_rewrite_tac(@list.List([@arith.mult_sym()]))
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1), t2), t3), @tactics.conj_tac), t7), t8), @tactics.disch_tac), t9), t10), t11), t12), t13), t14), t18), t22), t23), t24), t25), t26)
-  finite_quadratic_curve_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> A, integral_domain(r) && FINITE(ring_carrier(r)) → FINITE({((x : A), (y : A)) | IN(x, ring_carrier(r)) && IN(y, ring_carrier(r)) && ring_pow(r, y, 2) == h(x)}) && CARD({((x : A), (y : A)) | IN(x, ring_carrier(r)) && IN(y, ring_carrier(r)) && ring_pow(r, y, 2) == h(x)}) <= 2 * CARD(ring_carrier(r))"), t27))
+  thm_store.set("FINITE_QUADRATIC_CURVE", @tactics.prove(@term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> A, integral_domain(r) && FINITE(ring_carrier(r)) → FINITE({((x : A), (y : A)) | IN(x, ring_carrier(r)) && IN(y, ring_carrier(r)) && ring_pow(r, y, 2) == h(x)}) && CARD({((x : A), (y : A)) | IN(x, ring_carrier(r)) && IN(y, ring_carrier(r)) && ring_pow(r, y, 2) == h(x)}) <= 2 * CARD(ring_carrier(r))"), t27))
 }
-
-///|
-let finite_quadratic_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_QUADRATIC_CURVE")
 
 ///|
 /// `FINITE_QUADRATIC_CURVE`
 pub fn finite_quadratic_curve() -> @kernel.Thm {
-  finite_quadratic_curve_c.get()
+  thm_store.get("FINITE_QUADRATIC_CURVE")
 }
 
 ///|
@@ -81,48 +81,39 @@ pub fn not_ring_char_divides_tac(x : @tactics.Goal) -> @tactics.Goalstate raise 
 /// FIELD_CHAR_NOT2
 fn step_3() -> Unit raise {
   let t36 = @meson.meson_tac(@list.List([@ringtheory.ring_char_divides_prime(), @prime.prime_2()]))
-  field_char_not2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Bool, (field(f) && !(ring_char(f) == 2) && P) == (field(f) && !divides(ring_char(f), 2) && P)"), t36))
+  thm_store.set("FIELD_CHAR_NOT2", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Bool, (field(f) && !(ring_char(f) == 2) && P) == (field(f) && !divides(ring_char(f), 2) && P)"), t36))
 }
-
-///|
-let field_char_not2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIELD_CHAR_NOT2")
 
 ///|
 /// `FIELD_CHAR_NOT2`
 pub fn field_char_not2() -> @kernel.Thm {
-  field_char_not2_c.get()
+  thm_store.get("FIELD_CHAR_NOT2")
 }
 
 ///|
 /// FIELD_CHAR_NOT3
 fn step_4() -> Unit raise {
   let t37 = @meson.meson_tac(@list.List([@ringtheory.ring_char_divides_prime(), @pocklington.prime_conv(@term_syntax.parse_term("prime(3)"))]))
-  field_char_not3_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Bool, (field(f) && !(ring_char(f) == 3) && P) == (field(f) && !divides(ring_char(f), 3) && P)"), t37))
+  thm_store.set("FIELD_CHAR_NOT3", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Bool, (field(f) && !(ring_char(f) == 3) && P) == (field(f) && !divides(ring_char(f), 3) && P)"), t37))
 }
-
-///|
-let field_char_not3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIELD_CHAR_NOT3")
 
 ///|
 /// `FIELD_CHAR_NOT3`
 pub fn field_char_not3() -> @kernel.Thm {
-  field_char_not3_c.get()
+  thm_store.get("FIELD_CHAR_NOT3")
 }
 
 ///|
 /// FIELD_CHAR_NOT23
 fn step_5() -> Unit raise {
   let t38 = @meson.meson_tac(@list.List([@ringtheory.ring_char_divides_prime(), @prime.prime_2(), @pocklington.prime_conv(@term_syntax.parse_term("prime(3)"))]))
-  field_char_not23_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Bool, (field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && P) == (field(f) && !divides(ring_char(f), 2) && !divides(ring_char(f), 3) && P)"), t38))
+  thm_store.set("FIELD_CHAR_NOT23", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Bool, (field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && P) == (field(f) && !divides(ring_char(f), 2) && !divides(ring_char(f), 3) && P)"), t38))
 }
-
-///|
-let field_char_not23_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FIELD_CHAR_NOT23")
 
 ///|
 /// `FIELD_CHAR_NOT23`
 pub fn field_char_not23() -> @kernel.Thm {
-  field_char_not23_c.get()
+  thm_store.get("FIELD_CHAR_NOT23")
 }
 
 ///|
@@ -131,16 +122,13 @@ fn step_6() -> Unit raise {
   let t40 = @simp.asm_rewrite_tac(@list.List([@prime.prime_2(), @prime.divides_2()]))
   let t39 = @tactics.match_mp_tac(@grouptheory.cauchy_group_theorem())
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t39), t40)
-  cauchy_group_theorem_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : Group[A], FINITE(group_carrier(G)) && EVEN(CARD(group_carrier(G))) → (∃ x : A, IN(x, group_carrier(G)) && group_element_order(G, x) == 2)"), t41))
+  thm_store.set("CAUCHY_GROUP_THEOREM_2", @tactics.prove(@term_syntax.parse_term("∀ G : Group[A], FINITE(group_carrier(G)) && EVEN(CARD(group_carrier(G))) → (∃ x : A, IN(x, group_carrier(G)) && group_element_order(G, x) == 2)"), t41))
 }
-
-///|
-let cauchy_group_theorem_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CAUCHY_GROUP_THEOREM_2")
 
 ///|
 /// `CAUCHY_GROUP_THEOREM_2`
 pub fn cauchy_group_theorem_2() -> @kernel.Thm {
-  cauchy_group_theorem_2_c.get()
+  thm_store.get("CAUCHY_GROUP_THEOREM_2")
 }
 
 ///|
@@ -184,16 +172,13 @@ fn step_7() -> Unit raise {
   let t44 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(G : Group[A])"), t43]), @grouptheory.group_element_order_divides_group_order()))
   let t42 = @tactics.repeat_tac(@tactics.strip_tac)
   let t73 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@sets.has_size()])), t42), t44), t45), t46), t47), t48), t49), t50), t51), t52), @tactics.disch_tac), t72)
-  group_adhoc_order_unique_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ G : Group[A], ∀ a : A, ∀ p : Num, FINITE(group_carrier(G)) && CARD(group_carrier(G)) < 3 * p && (∀ x : A, IN(x, group_carrier(G)) && group_inv(G, x) == x → x == group_id(G)) && IN(a, group_carrier(G)) && group_element_order(G, a) == p → HAS_SIZE(group_carrier(G), p)"), t73))
+  thm_store.set("GROUP_ADHOC_ORDER_UNIQUE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ G : Group[A], ∀ a : A, ∀ p : Num, FINITE(group_carrier(G)) && CARD(group_carrier(G)) < 3 * p && (∀ x : A, IN(x, group_carrier(G)) && group_inv(G, x) == x → x == group_id(G)) && IN(a, group_carrier(G)) && group_element_order(G, a) == p → HAS_SIZE(group_carrier(G), p)"), t73))
 }
-
-///|
-let group_adhoc_order_unique_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ADHOC_ORDER_UNIQUE_LEMMA")
 
 ///|
 /// `GROUP_ADHOC_ORDER_UNIQUE_LEMMA`
 pub fn group_adhoc_order_unique_lemma() -> @kernel.Thm {
-  group_adhoc_order_unique_lemma_c.get()
+  thm_store.get("GROUP_ADHOC_ORDER_UNIQUE_LEMMA")
 }
 
 ///|
@@ -210,16 +195,13 @@ fn step_8() -> Unit raise {
   let t75 = @simp.asm_simp_tac(@list.List([]))
   let t74 = @class.asm_cases_tac(@term_syntax.parse_term("(eq : (A, A) -> Bool)((x : A), (y : A))"))
   let t84 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t74), t75), t76), t77), t78), t79), t80), t81), t82), t83)
-  symmetry_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ eq : (A, A) -> Bool, ∀ add : (A, A) -> A, (∀ x : A, ∀ y : A, P(x) && P(y) && eq(x, y) → eq(y, x)) && (∀ x : A, ∀ y : A, P(x) && P(y) → P(add(x, y))) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(x, y) == add(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) && (eq(x, y) || eq(add(x, y), z)) → add(x, add(y, z)) == add(add(x, y), z)) && (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) && !eq(x, y) && !eq(y, z) && !eq(x, z) && !eq(add(x, y), z) && !eq(add(y, z), x) → add(x, add(y, z)) == add(add(x, y), z)) → (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) → add(x, add(y, z)) == add(add(x, y), z))"), t84))
+  thm_store.set("SYMMETRY_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ eq : (A, A) -> Bool, ∀ add : (A, A) -> A, (∀ x : A, ∀ y : A, P(x) && P(y) && eq(x, y) → eq(y, x)) && (∀ x : A, ∀ y : A, P(x) && P(y) → P(add(x, y))) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(x, y) == add(y, x)) && (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) && (eq(x, y) || eq(add(x, y), z)) → add(x, add(y, z)) == add(add(x, y), z)) && (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) && !eq(x, y) && !eq(y, z) && !eq(x, z) && !eq(add(x, y), z) && !eq(add(y, z), x) → add(x, add(y, z)) == add(add(x, y), z)) → (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) → add(x, add(y, z)) == add(add(x, y), z))"), t84))
 }
-
-///|
-let symmetry_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYMMETRY_LEMMA")
 
 ///|
 /// `SYMMETRY_LEMMA`
 pub fn symmetry_lemma() -> @kernel.Thm {
-  symmetry_lemma_c.get()
+  thm_store.get("SYMMETRY_LEMMA")
 }
 
 ///|
@@ -279,16 +261,13 @@ fn step_9() -> Unit raise {
   let t86 = @tactics.repeat_tac(@tactics.gen_tac)
   let t85 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm(), @theorems.forall_unwind_thm1()]))
   let t135 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool) → (r : Bool) && (s : Bool) → (t : Bool)) == (r → s → p && q → t)"))])), t85), t86), @tactics.strip_tac), t87), t88), t89), t90), t108), t109), t113), t114), t124), t126), @tactics.conj_tac), t127), t129), @tactics.conj_tac), t130), t133), t134)
-  associativity_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ add : (A, A) -> A, ∀ neg : (A) -> A, ∀ id : A, P(id) && (∀ x : A, P(x) → P(neg(x))) && (∀ x : A, ∀ y : A, P(x) && P(y) → P(add(x, y))) && (∀ x : A, P(x) → add(id, x) == x) && (∀ x : A, P(x) → add(neg(x), x) == id) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(x, y) == add(y, x)) && (∀ x : A, P(x) → neg(neg(x)) == x) && (∀ x : A, ∀ y : A, P(x) && P(y) → neg(add(x, y)) == add(neg(x), neg(y))) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(x, add(x, y)) == add(add(x, x), y)) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(neg(x), add(x, y)) == y) && (∀ x : A, ∀ y : A, ∀ z : A, ∀ u : A, ∀ v : A, P(x) && P(y) && P(z) && P(u) && P(v) → !(x == id) && !(y == id) && !(z == id) && !(u == id) && !(v == id) && !(y == x || y == neg(x)) && !(z == y || z == neg(y)) && !(z == x || z == neg(x)) && !(z == u || z == neg(u)) && !(x == v || x == neg(v)) → add(x, y) == u && add(y, z) == v → add(x, v) == add(u, z)) → (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) → add(x, add(y, z)) == add(add(x, y), z))"), t135))
+  thm_store.set("ASSOCIATIVITY_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, ∀ add : (A, A) -> A, ∀ neg : (A) -> A, ∀ id : A, P(id) && (∀ x : A, P(x) → P(neg(x))) && (∀ x : A, ∀ y : A, P(x) && P(y) → P(add(x, y))) && (∀ x : A, P(x) → add(id, x) == x) && (∀ x : A, P(x) → add(neg(x), x) == id) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(x, y) == add(y, x)) && (∀ x : A, P(x) → neg(neg(x)) == x) && (∀ x : A, ∀ y : A, P(x) && P(y) → neg(add(x, y)) == add(neg(x), neg(y))) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(x, add(x, y)) == add(add(x, x), y)) && (∀ x : A, ∀ y : A, P(x) && P(y) → add(neg(x), add(x, y)) == y) && (∀ x : A, ∀ y : A, ∀ z : A, ∀ u : A, ∀ v : A, P(x) && P(y) && P(z) && P(u) && P(v) → !(x == id) && !(y == id) && !(z == id) && !(u == id) && !(v == id) && !(y == x || y == neg(x)) && !(z == y || z == neg(y)) && !(z == x || z == neg(x)) && !(z == u || z == neg(u)) && !(x == v || x == neg(v)) → add(x, y) == u && add(y, z) == v → add(x, v) == add(u, z)) → (∀ x : A, ∀ y : A, ∀ z : A, P(x) && P(y) && P(z) → add(x, add(y, z)) == add(add(x, y), z))"), t135))
 }
-
-///|
-let associativity_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASSOCIATIVITY_LEMMA")
 
 ///|
 /// `ASSOCIATIVITY_LEMMA`
 pub fn associativity_lemma() -> @kernel.Thm {
-  associativity_lemma_c.get()
+  thm_store.get("ASSOCIATIVITY_LEMMA")
 }
 
 ///|
@@ -310,16 +289,13 @@ fn step_10() -> Unit raise {
   let t137 = @simp.rewrite_tac(@list.List([@int.int_exists_pos()]))
   let t136 = @equal.gsym(@int.int_of_num_pow())
   let t152 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.num_congruent(), @equal.gsym(@int.int_of_num_rem()), t136])), t137), t138), t139), t140), t151)
-  integer_mod_ring_root_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, (∃ b : Int, IN(b, ring_carrier(integer_mod_ring(n))) && ring_pow(integer_mod_ring(n), b, k) == int_of_num(a)) == ((n == 0 || a < n) && (∃ b : Num, op_eq_eq(EXP(b, k), a, mod(n))))"), t152))
+  thm_store.set("INTEGER_MOD_RING_ROOT_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ k : Num, (∃ b : Int, IN(b, ring_carrier(integer_mod_ring(n))) && ring_pow(integer_mod_ring(n), b, k) == int_of_num(a)) == ((n == 0 || a < n) && (∃ b : Num, op_eq_eq(EXP(b, k), a, mod(n))))"), t152))
 }
-
-///|
-let integer_mod_ring_root_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGER_MOD_RING_ROOT_EXISTS")
 
 ///|
 /// `INTEGER_MOD_RING_ROOT_EXISTS`
 pub fn integer_mod_ring_root_exists() -> @kernel.Thm {
-  integer_mod_ring_root_exists_c.get()
+  thm_store.get("INTEGER_MOD_RING_ROOT_EXISTS")
 }
 
 ///|

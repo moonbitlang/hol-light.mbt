@@ -1,29 +1,26 @@
 // Translated from upstream Rqe/defs.ml; edit this file directly.
 
 ///|
-let sign_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sign_INDUCT")
+let thm_store : @theory.Store = @theory.store("Rqe/defs")
 
 ///|
 /// `sign_INDUCT`
 pub fn sign_induct() -> @kernel.Thm {
-  sign_induct_c.get()
+  thm_store.get("sign_INDUCT")
 }
-
-///|
-let sign_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sign_RECURSION")
 
 ///|
 /// `sign_RECURSION`
 pub fn sign_recursion() -> @kernel.Thm {
-  sign_recursion_c.get()
+  thm_store.get("sign_RECURSION")
 }
 
 ///|
 /// sign_INDUCT, sign_RECURSION
 fn step_1() -> Unit raise {
   let (sign_induct, sign_recursion) = @ind_types.define_type("enum Sign { Zero; Pos; Neg; Nonzero; Unknown }")
-  sign_induct_c.set(sign_induct)
-  sign_recursion_c.set(sign_recursion)
+  thm_store.set("sign_INDUCT", sign_induct)
+  thm_store.set("sign_RECURSION", sign_recursion)
 }
 
 ///|
@@ -31,16 +28,13 @@ fn step_1() -> Unit raise {
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([]))
   let t2 = @list.List([@tactics.match_mp_tac(sign_induct()), t1])
-  sign_cases_c.set(@rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ s : Sign, s == Pos || s == Neg || s == Zero || s == Nonzero || s == Unknown"), t2))
+  thm_store.set("SIGN_CASES", @rqe_tactics_ext.prove_by_refinement(@term_syntax.parse_term("∀ s : Sign, s == Pos || s == Neg || s == Zero || s == Nonzero || s == Unknown"), t2))
 }
-
-///|
-let sign_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGN_CASES")
 
 ///|
 /// `SIGN_CASES`
 pub fn sign_cases() -> @kernel.Thm {
-  sign_cases_c.get()
+  thm_store.get("SIGN_CASES")
 }
 
 ///|
@@ -107,16 +101,13 @@ fn step_3() -> Unit raise {
 /// interpsign
 fn step_4() -> Unit raise {
   let t7 = @term_syntax.parse_term("(interpsign : ((Real) -> Bool, (Real) -> Real, Sign) -> Bool)((set : (Real) -> Bool), (ply : (Real) -> Real), Zero) == (∀ x : Real, set(x) → ply(x) == real_of_num(0)) && interpsign(set, ply, Pos) == (∀ x : Real, set(x) → ply(x) > real_of_num(0)) && interpsign(set, ply, Neg) == (∀ x : Real, set(x) → ply(x) < real_of_num(0)) && interpsign(set, ply, Nonzero) == (∀ x : Real, set(x) → op_lt_gt(ply(x), real_of_num(0))) && interpsign(set, ply, Unknown) == (∀ x : Real, set(x) → ply(x) == ply(x))")
-  interpsign_c.set(@recursion.new_recursive_definition(sign_recursion())(t7))
+  thm_store.set("interpsign", @recursion.new_recursive_definition(sign_recursion())(t7))
 }
-
-///|
-let interpsign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interpsign")
 
 ///|
 /// `interpsign`
 pub fn interpsign() -> @kernel.Thm {
-  interpsign_c.get()
+  thm_store.get("interpsign")
 }
 
 ///|
@@ -154,31 +145,25 @@ pub fn dest_interpsign(x8 : @kernel.Thm) -> ((@kernel.Term, @kernel.Term, @kerne
 ///|
 /// interpsigns
 fn step_6() -> Unit raise {
-  interpsigns_c.set(@pair.new_definition(@term_syntax.parse_term("(interpsigns : (List[(Real) -> Real], (Real) -> Bool, List[Sign]) -> Bool)((polyl : List[(Real) -> Real]), (set : (Real) -> Bool), (signl : List[Sign])) == ALL2(interpsign(set), polyl, signl)")))
+  thm_store.set("interpsigns", @pair.new_definition(@term_syntax.parse_term("(interpsigns : (List[(Real) -> Real], (Real) -> Bool, List[Sign]) -> Bool)((polyl : List[(Real) -> Real]), (set : (Real) -> Bool), (signl : List[Sign])) == ALL2(interpsign(set), polyl, signl)")))
 }
-
-///|
-let interpsigns_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interpsigns")
 
 ///|
 /// `interpsigns`
 pub fn interpsigns() -> @kernel.Thm {
-  interpsigns_c.get()
+  thm_store.get("interpsigns")
 }
 
 ///|
 /// t0
 fn step_7() -> Unit raise {
-  t0_c.set(@class.taut(@term_syntax.parse_term("((a : Bool) && true) == a")))
+  thm_store.set("t0", @class.taut(@term_syntax.parse_term("((a : Bool) && true) == a")))
 }
-
-///|
-let t0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("t0")
 
 ///|
 /// `t0`
 pub fn t0() -> @kernel.Thm {
-  t0_c.get()
+  thm_store.get("t0")
 }
 
 ///|
@@ -232,32 +217,26 @@ pub fn dest_interpsigns(x12 : @kernel.Thm) -> ((@kernel.Term, @kernel.Term, @ker
 /// interp_sing
 fn step_9() -> Unit raise {
   let t14 = @simp.rewrite_tac(@list.List([interpsigns(), @lists.all2()]))
-  interp_sing_c.set(@tactics.prove(@term_syntax.parse_term("interpsign((set : (Real) -> Bool), (p : (Real) -> Real), (s : Sign)) == interpsigns([p], set, [s])"), t14))
+  thm_store.set("interp_sing", @tactics.prove(@term_syntax.parse_term("interpsign((set : (Real) -> Bool), (p : (Real) -> Real), (s : Sign)) == interpsigns([p], set, [s])"), t14))
 }
-
-///|
-let interp_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interp_sing")
 
 ///|
 /// `interp_sing`
 pub fn interp_sing() -> @kernel.Thm {
-  interp_sing_c.get()
+  thm_store.get("interp_sing")
 }
 
 ///|
 /// interp_doub
 fn step_10() -> Unit raise {
   let t15 = @meson.asm_meson_tac(@list.List([interpsigns(), @lists.all2()]))
-  interp_doub_c.set(@tactics.prove(@term_syntax.parse_term("interpsigns([(p1 : (Real) -> Real)], (set : (Real) -> Bool), [(s1 : Sign)]) → interpsigns((pl : List[(Real) -> Real]), set, (sl : List[Sign])) → interpsigns(CONS(p1, pl), set, CONS(s1, sl))"), t15))
+  thm_store.set("interp_doub", @tactics.prove(@term_syntax.parse_term("interpsigns([(p1 : (Real) -> Real)], (set : (Real) -> Bool), [(s1 : Sign)]) → interpsigns((pl : List[(Real) -> Real]), set, (sl : List[Sign])) → interpsigns(CONS(p1, pl), set, CONS(s1, sl))"), t15))
 }
-
-///|
-let interp_doub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interp_doub")
 
 ///|
 /// `interp_doub`
 pub fn interp_doub() -> @kernel.Thm {
-  interp_doub_c.get()
+  thm_store.get("interp_doub")
 }
 
 ///|
@@ -276,16 +255,13 @@ pub fn mk_interpsigns(x16 : @list.List[@kernel.Thm]) -> @kernel.Thm raise {
 /// partition_line
 fn step_11() -> Unit raise {
   let t19 = @term_syntax.parse_term("(partition_line : (List[Real]) -> List[(Real) -> Bool])(NIL) == [(x : Real) => true] && partition_line(CONS((h : Real), (t : List[Real]))) == (if t == NIL { [(x : Real) => x < h, (x : Real) => x == h, (x : Real) => h < x] } else { APPEND([(x : Real) => x < h, (x : Real) => x == h, (x : Real) => h < x && x < HD(t)], TL(partition_line(t))) })")
-  partition_line_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t19))
+  thm_store.set("partition_line", @recursion.new_recursive_definition(@ind_types.list_recursion())(t19))
 }
-
-///|
-let partition_line_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partition_line")
 
 ///|
 /// `partition_line`
 pub fn partition_line() -> @kernel.Thm {
-  partition_line_c.get()
+  thm_store.get("partition_line")
 }
 
 ///|
@@ -367,16 +343,13 @@ pub fn partition_line_conv(x24 : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// interpmat
 fn step_15() -> Unit raise {
-  interpmat_c.set(@pair.new_definition(@term_syntax.parse_term("(interpmat : (List[Real], List[(Real) -> Real], List[List[Sign]]) -> Bool)((ptl : List[Real]), (polyl : List[(Real) -> Real]), (signll : List[List[Sign]])) == (real_ordered_list(ptl) && ALL2(interpsigns(polyl), partition_line(ptl), signll))")))
+  thm_store.set("interpmat", @pair.new_definition(@term_syntax.parse_term("(interpmat : (List[Real], List[(Real) -> Real], List[List[Sign]]) -> Bool)((ptl : List[Real]), (polyl : List[(Real) -> Real]), (signll : List[List[Sign]])) == (real_ordered_list(ptl) && ALL2(interpsigns(polyl), partition_line(ptl), signll))")))
 }
-
-///|
-let interpmat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interpmat")
 
 ///|
 /// `interpmat`
 pub fn interpmat() -> @kernel.Thm {
-  interpmat_c.get()
+  thm_store.get("interpmat")
 }
 
 ///|
@@ -449,32 +422,26 @@ pub fn mk_interpmat_thm(x27 : @kernel.Thm, x28 : @kernel.Thm) -> @kernel.Thm rai
 ///|
 /// all2_thm0
 fn step_18() -> Unit raise {
-  all2_thm0_c.set(@bool.gen_all(@bool.eqt_elim(@lib.hd(@bool.conjuncts_rule(@lists.all2())))))
+  thm_store.set("all2_thm0", @bool.gen_all(@bool.eqt_elim(@lib.hd(@bool.conjuncts_rule(@lists.all2())))))
 }
-
-///|
-let all2_thm0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("all2_thm0")
 
 ///|
 /// `all2_thm0`
 pub fn all2_thm0() -> @kernel.Thm {
-  all2_thm0_c.get()
+  thm_store.get("all2_thm0")
 }
 
 ///|
 /// all2_thm
 fn step_19() -> Unit raise {
   let t30 = @bool.eq_imp_rule(@equal.gsym(@lib.last(@bool.conjuncts_rule(@lists.all2())))).0
-  all2_thm_c.set(@bool.gen_all(@simp.rewrite_rule(@list.List([@basic.and_imp_thm()]))(t30)))
+  thm_store.set("all2_thm", @bool.gen_all(@simp.rewrite_rule(@list.List([@basic.and_imp_thm()]))(t30)))
 }
-
-///|
-let all2_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("all2_thm")
 
 ///|
 /// `all2_thm`
 pub fn all2_thm() -> @kernel.Thm {
-  all2_thm_c.get()
+  thm_store.get("all2_thm")
 }
 
 ///|

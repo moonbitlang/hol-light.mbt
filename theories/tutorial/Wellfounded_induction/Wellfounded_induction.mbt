@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/Wellfounded_induction.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/Wellfounded_induction")
+
+///|
 /// NSQRT_2
 fn step_1() -> Unit raise {
   let t25 = @meson.asm_meson_tac(@list.List([@arith.le_mult2(), @arith.mult_eq_0(), @int.arith_rule(@term_syntax.parse_term("(2 * (x : Num) <= x) == (x == 0)"))]))
@@ -35,16 +38,13 @@ fn step_1() -> Unit raise {
   let t2 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1 = @simp.rewrite_tac(@list.List([@theorems.right_imp_forall_thm()]))
   let t26 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.num_wf()), t1), t2), t9), t10), t11), t15), t23), t24), t25)
-  nsqrt_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, p * p == 2 * (q * q) → q == 0"), t26))
+  thm_store.set("NSQRT_2", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, p * p == 2 * (q * q) → q == 0"), t26))
 }
-
-///|
-let nsqrt_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSQRT_2")
 
 ///|
 /// `NSQRT_2`
 pub fn nsqrt_2() -> @kernel.Thm {
-  nsqrt_2_c.get()
+  thm_store.get("NSQRT_2")
 }
 
 ///|

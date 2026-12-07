@@ -1,7 +1,6 @@
 import {
   "moonbitlang/hol_light/term_syntax",
   "moonbitlang/hol_light/kernel",
-  "moonbitlang/hol_light/lib",
   "moonbitlang/hol_light/theory",
   "moonbitlang/hol_light/equal",
   "moonbitlang/hol_light/bool",
@@ -32,6 +31,7 @@ import {
 
 import {
   "moonbitlang/hol_light/basics",
+  "moonbitlang/hol_light/lib",
 } for "test"
 
 formatter(ignore: [ "float_thms.mbt" ])

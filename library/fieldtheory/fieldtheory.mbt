@@ -1,6 +1,9 @@
 // Translated from upstream Library/fieldtheory.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/fieldtheory")
+
+///|
 /// Library/fieldtheory.ml:13
 fn step_1() -> Unit {
   @printer.parse_as_infix("subfield_of", (12L, "right"))
@@ -9,7 +12,7 @@ fn step_1() -> Unit {
 ///|
 /// subfield_of
 fn step_2() -> Unit raise {
-  subfield_of_c.set(
+  thm_store.set("subfield_of",
     @pair.new_definition(
       @term_syntax.parse_term("(subfield_of : ((A) -> Bool, Ring[A]) -> Bool)((s : (A) -> Bool), (r : Ring[A])) == (subring_of(s, r) && field(subring_generated(r, s)))"),
     ),
@@ -17,19 +20,16 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let subfield_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("subfield_of")
-
-///|
 /// `subfield_of`
 pub fn subfield_of() -> @kernel.Thm {
-  subfield_of_c.get()
+  thm_store.get("subfield_of")
 }
 
 ///|
 /// SUBFIELD_IMP_SUBRING_OF
 fn step_3() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([subfield_of()]))
-  subfield_imp_subring_of_c.set(
+  thm_store.set("SUBFIELD_IMP_SUBRING_OF",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → subring_of(s, r)"),
       t1,
@@ -38,21 +38,16 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let subfield_imp_subring_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_IMP_SUBRING_OF",
-)
-
-///|
 /// `SUBFIELD_IMP_SUBRING_OF`
 pub fn subfield_imp_subring_of() -> @kernel.Thm {
-  subfield_imp_subring_of_c.get()
+  thm_store.get("SUBFIELD_IMP_SUBRING_OF")
 }
 
 ///|
 /// SUBFIELD_OF_IMP_SUBSET
 fn step_4() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([@ringtheory.subring_of(), subfield_of()]))
-  subfield_of_imp_subset_c.set(
+  thm_store.set("SUBFIELD_OF_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → SUBSET(s, ring_carrier(r))"),
       t2,
@@ -61,14 +56,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let subfield_of_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_IMP_SUBSET",
-)
-
-///|
 /// `SUBFIELD_OF_IMP_SUBSET`
 pub fn subfield_of_imp_subset() -> @kernel.Thm {
-  subfield_of_imp_subset_c.get()
+  thm_store.get("SUBFIELD_OF_IMP_SUBSET")
 }
 
 ///|
@@ -81,7 +71,7 @@ fn step_5() -> Unit raise {
       @ringtheory.subring_generated_v1(),
     ]),
   )
-  subfield_of_imp_10_c.set(
+  thm_store.set("SUBFIELD_OF_IMP_10",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → !(ring_1(r) == ring_0(r))"),
       t3,
@@ -90,14 +80,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let subfield_of_imp_10_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_IMP_10",
-)
-
-///|
 /// `SUBFIELD_OF_IMP_10`
 pub fn subfield_of_imp_10() -> @kernel.Thm {
-  subfield_of_imp_10_c.get()
+  thm_store.get("SUBFIELD_OF_IMP_10")
 }
 
 ///|
@@ -106,7 +91,7 @@ fn step_6() -> Unit raise {
   let t4 = @simp.rewrite_tac(
     @list.List([@ringtheory.trivial_ring_10(), subfield_of_imp_10()]),
   )
-  subfield_of_imp_nontrivial_c.set(
+  thm_store.set("SUBFIELD_OF_IMP_NONTRIVIAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → !trivial_ring(r)"),
       t4,
@@ -115,14 +100,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let subfield_of_imp_nontrivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_IMP_NONTRIVIAL",
-)
-
-///|
 /// `SUBFIELD_OF_IMP_NONTRIVIAL`
 pub fn subfield_of_imp_nontrivial() -> @kernel.Thm {
-  subfield_of_imp_nontrivial_c.get()
+  thm_store.get("SUBFIELD_OF_IMP_NONTRIVIAL")
 }
 
 ///|
@@ -260,7 +240,7 @@ fn step_7() -> Unit raise {
     ),
     t15,
   )
-  in_subfield_linv_c.set(
+  thm_store.set("IN_SUBFIELD_LINV",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, subfield_of(s, r) && IN(x, s) && !(x == ring_0(r)) → IN(ring_inv(r, x), s) && ring_mul(r, x, ring_inv(r, x)) == ring_1(r)"),
       t16,
@@ -269,14 +249,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let in_subfield_linv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_LINV",
-)
-
-///|
 /// `IN_SUBFIELD_LINV`
 pub fn in_subfield_linv() -> @kernel.Thm {
-  in_subfield_linv_c.get()
+  thm_store.get("IN_SUBFIELD_LINV")
 }
 
 ///|
@@ -290,7 +265,7 @@ fn step_8() -> Unit raise {
       @sets.subset(),
     ]),
   )
-  in_subfield_rinv_c.set(
+  thm_store.set("IN_SUBFIELD_RINV",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, subfield_of(s, r) && IN(x, s) && !(x == ring_0(r)) → IN(ring_inv(r, x), s) && ring_mul(r, ring_inv(r, x), x) == ring_1(r)"),
       t17,
@@ -299,14 +274,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let in_subfield_rinv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_RINV",
-)
-
-///|
 /// `IN_SUBFIELD_RINV`
 pub fn in_subfield_rinv() -> @kernel.Thm {
-  in_subfield_rinv_c.get()
+  thm_store.get("IN_SUBFIELD_RINV")
 }
 
 ///|
@@ -321,7 +291,7 @@ fn step_9() -> Unit raise {
     ]),
   )
   let t19 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t18)
-  in_subfield_inv_c.set(
+  thm_store.set("IN_SUBFIELD_INV",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, subfield_of(s, r) && IN(x, s) → IN(ring_inv(r, x), s)"),
       t19,
@@ -330,14 +300,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let in_subfield_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_INV",
-)
-
-///|
 /// `IN_SUBFIELD_INV`
 pub fn in_subfield_inv() -> @kernel.Thm {
-  in_subfield_inv_c.get()
+  thm_store.get("IN_SUBFIELD_INV")
 }
 
 ///|
@@ -359,7 +324,7 @@ fn step_10() -> Unit raise {
     ),
     t22,
   )
-  ring_inv_subring_generated_c.set(
+  thm_store.set("RING_INV_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, subfield_of(s, r) && IN(x, s) && !(x == ring_0(r)) → ring_inv(subring_generated(r, s), x) == ring_inv(r, x)"),
       t23,
@@ -368,14 +333,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let ring_inv_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INV_SUBRING_GENERATED",
-)
-
-///|
 /// `RING_INV_SUBRING_GENERATED`
 pub fn ring_inv_subring_generated() -> @kernel.Thm {
-  ring_inv_subring_generated_c.get()
+  thm_store.get("RING_INV_SUBRING_GENERATED")
 }
 
 ///|
@@ -426,7 +386,7 @@ fn step_11() -> Unit raise {
     ),
     t31,
   )
-  subfield_of_field_inv_c.set(
+  thm_store.set("SUBFIELD_OF_FIELD_INV",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ s : (A) -> Bool, field(k) && subring_of(s, k) && (∀ x : A, IN(x, s) → IN(ring_inv(k, x), s)) → subfield_of(s, k)"),
       t32,
@@ -435,14 +395,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let subfield_of_field_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_FIELD_INV",
-)
-
-///|
 /// `SUBFIELD_OF_FIELD_INV`
 pub fn subfield_of_field_inv() -> @kernel.Thm {
-  subfield_of_field_inv_c.get()
+  thm_store.get("SUBFIELD_OF_FIELD_INV")
 }
 
 ///|
@@ -985,7 +940,7 @@ fn step_12() -> Unit raise {
     ),
     t88,
   )
-  subfield_of_inters_c.set(
+  thm_store.set("SUBFIELD_OF_INTERS",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ gs : ((A) -> Bool) -> Bool, (∀ g : (A) -> Bool, IN(g, gs) → subfield_of(g, r)) && !(gs == {}) → subfield_of(INTERS(gs), r)"),
       t89,
@@ -994,14 +949,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let subfield_of_inters_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_INTERS",
-)
-
-///|
 /// `SUBFIELD_OF_INTERS`
 pub fn subfield_of_inters() -> @kernel.Thm {
-  subfield_of_inters_c.get()
+  thm_store.get("SUBFIELD_OF_INTERS")
 }
 
 ///|
@@ -1023,7 +973,7 @@ fn step_13() -> Unit raise {
     ),
     t92,
   )
-  subfield_of_inter_c.set(
+  thm_store.set("SUBFIELD_OF_INTER",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ g : (A) -> Bool, ∀ h : (A) -> Bool, subfield_of(g, r) && subfield_of(h, r) → subfield_of(INTER(g, h), r)"),
       t93,
@@ -1032,14 +982,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let subfield_of_inter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_INTER",
-)
-
-///|
 /// `SUBFIELD_OF_INTER`
 pub fn subfield_of_inter() -> @kernel.Thm {
-  subfield_of_inter_c.get()
+  thm_store.get("SUBFIELD_OF_INTER")
 }
 
 ///|
@@ -1054,7 +999,7 @@ fn step_14() -> Unit raise {
     ),
     t94,
   )
-  carrier_subfield_of_c.set(
+  thm_store.set("CARRIER_SUBFIELD_OF",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], subfield_of(ring_carrier(r), r) == field(r)"),
       t95,
@@ -1063,14 +1008,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let carrier_subfield_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARRIER_SUBFIELD_OF",
-)
-
-///|
 /// `CARRIER_SUBFIELD_OF`
 pub fn carrier_subfield_of() -> @kernel.Thm {
-  carrier_subfield_of_c.get()
+  thm_store.get("CARRIER_SUBFIELD_OF")
 }
 
 ///|
@@ -1079,7 +1019,7 @@ fn step_15() -> Unit raise {
   let t96 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_0()]),
   )
-  in_subfield_0_c.set(
+  thm_store.set("IN_SUBFIELD_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, subfield_of(h, r) → IN(ring_0(r), h)"),
       t96,
@@ -1088,12 +1028,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let in_subfield_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_SUBFIELD_0")
-
-///|
 /// `IN_SUBFIELD_0`
 pub fn in_subfield_0() -> @kernel.Thm {
-  in_subfield_0_c.get()
+  thm_store.get("IN_SUBFIELD_0")
 }
 
 ///|
@@ -1102,7 +1039,7 @@ fn step_16() -> Unit raise {
   let t97 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_1()]),
   )
-  in_subfield_1_c.set(
+  thm_store.set("IN_SUBFIELD_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, subfield_of(h, r) → IN(ring_1(r), h)"),
       t97,
@@ -1111,12 +1048,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let in_subfield_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_SUBFIELD_1")
-
-///|
 /// `IN_SUBFIELD_1`
 pub fn in_subfield_1() -> @kernel.Thm {
-  in_subfield_1_c.get()
+  thm_store.get("IN_SUBFIELD_1")
 }
 
 ///|
@@ -1125,7 +1059,7 @@ fn step_17() -> Unit raise {
   let t98 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_neg()]),
   )
-  in_subfield_neg_c.set(
+  thm_store.set("IN_SUBFIELD_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ x : A, subfield_of(h, r) && IN(x, h) → IN(ring_neg(r, x), h)"),
       t98,
@@ -1134,14 +1068,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let in_subfield_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_NEG",
-)
-
-///|
 /// `IN_SUBFIELD_NEG`
 pub fn in_subfield_neg() -> @kernel.Thm {
-  in_subfield_neg_c.get()
+  thm_store.get("IN_SUBFIELD_NEG")
 }
 
 ///|
@@ -1150,7 +1079,7 @@ fn step_18() -> Unit raise {
   let t99 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_add()]),
   )
-  in_subfield_add_c.set(
+  thm_store.set("IN_SUBFIELD_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ x : A, ∀ y : A, subfield_of(h, r) && IN(x, h) && IN(y, h) → IN(ring_add(r, x, y), h)"),
       t99,
@@ -1159,14 +1088,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let in_subfield_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_ADD",
-)
-
-///|
 /// `IN_SUBFIELD_ADD`
 pub fn in_subfield_add() -> @kernel.Thm {
-  in_subfield_add_c.get()
+  thm_store.get("IN_SUBFIELD_ADD")
 }
 
 ///|
@@ -1175,7 +1099,7 @@ fn step_19() -> Unit raise {
   let t100 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_mul()]),
   )
-  in_subfield_mul_c.set(
+  thm_store.set("IN_SUBFIELD_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ x : A, ∀ y : A, subfield_of(h, r) && IN(x, h) && IN(y, h) → IN(ring_mul(r, x, y), h)"),
       t100,
@@ -1184,14 +1108,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let in_subfield_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_MUL",
-)
-
-///|
 /// `IN_SUBFIELD_MUL`
 pub fn in_subfield_mul() -> @kernel.Thm {
-  in_subfield_mul_c.get()
+  thm_store.get("IN_SUBFIELD_MUL")
 }
 
 ///|
@@ -1200,7 +1119,7 @@ fn step_20() -> Unit raise {
   let t101 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_sub()]),
   )
-  in_subfield_sub_c.set(
+  thm_store.set("IN_SUBFIELD_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ x : A, ∀ y : A, subfield_of(h, r) && IN(x, h) && IN(y, h) → IN(ring_sub(r, x, y), h)"),
       t101,
@@ -1209,14 +1128,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let in_subfield_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_SUB",
-)
-
-///|
 /// `IN_SUBFIELD_SUB`
 pub fn in_subfield_sub() -> @kernel.Thm {
-  in_subfield_sub_c.get()
+  thm_store.get("IN_SUBFIELD_SUB")
 }
 
 ///|
@@ -1225,7 +1139,7 @@ fn step_21() -> Unit raise {
   let t102 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_pow()]),
   )
-  in_subfield_pow_c.set(
+  thm_store.set("IN_SUBFIELD_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ x : A, ∀ n : Num, subfield_of(h, r) && IN(x, h) → IN(ring_pow(r, x, n), h)"),
       t102,
@@ -1234,14 +1148,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let in_subfield_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_POW",
-)
-
-///|
 /// `IN_SUBFIELD_POW`
 pub fn in_subfield_pow() -> @kernel.Thm {
-  in_subfield_pow_c.get()
+  thm_store.get("IN_SUBFIELD_POW")
 }
 
 ///|
@@ -1250,7 +1159,7 @@ fn step_22() -> Unit raise {
   let t103 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_sum()]),
   )
-  in_subfield_sum_c.set(
+  thm_store.set("IN_SUBFIELD_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ f : (K) -> A, ∀ s : (K) -> Bool, subfield_of(h, r) && (∀ a : K, IN(a, s) → IN(f(a), h)) → IN(ring_sum(r, s, f), h)"),
       t103,
@@ -1259,14 +1168,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let in_subfield_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_SUM",
-)
-
-///|
 /// `IN_SUBFIELD_SUM`
 pub fn in_subfield_sum() -> @kernel.Thm {
-  in_subfield_sum_c.get()
+  thm_store.get("IN_SUBFIELD_SUM")
 }
 
 ///|
@@ -1275,7 +1179,7 @@ fn step_23() -> Unit raise {
   let t104 = @simp.simp_tac(
     @list.List([subfield_of(), @ringtheory.in_subring_product()]),
   )
-  in_subfield_product_c.set(
+  thm_store.set("IN_SUBFIELD_PRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ f : (K) -> A, ∀ s : (K) -> Bool, subfield_of(h, r) && (∀ a : K, IN(a, s) → IN(f(a), h)) → IN(ring_product(r, s, f), h)"),
       t104,
@@ -1284,14 +1188,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let in_subfield_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_PRODUCT",
-)
-
-///|
 /// `IN_SUBFIELD_PRODUCT`
 pub fn in_subfield_product() -> @kernel.Thm {
-  in_subfield_product_c.get()
+  thm_store.get("IN_SUBFIELD_PRODUCT")
 }
 
 ///|
@@ -1313,7 +1212,7 @@ fn step_24() -> Unit raise {
     ),
     t107,
   )
-  subfield_of_homomorphic_equalities_c.set(
+  thm_store.set("SUBFIELD_OF_HOMOMORPHIC_EQUALITIES",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (A) -> B, ∀ g : (A) -> B, field(k) && field(l) && ring_homomorphism((k, l), f) && ring_homomorphism((k, l), g) → subfield_of({(x : A) | IN(x, ring_carrier(k)) && f(x) == g(x)}, k)"),
       t108,
@@ -1322,14 +1221,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let subfield_of_homomorphic_equalities_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_HOMOMORPHIC_EQUALITIES",
-)
-
-///|
 /// `SUBFIELD_OF_HOMOMORPHIC_EQUALITIES`
 pub fn subfield_of_homomorphic_equalities() -> @kernel.Thm {
-  subfield_of_homomorphic_equalities_c.get()
+  thm_store.get("SUBFIELD_OF_HOMOMORPHIC_EQUALITIES")
 }
 
 ///|
@@ -1346,7 +1240,7 @@ fn step_25() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t109),
     t110,
   )
-  subfield_of_fixpoints_c.set(
+  thm_store.set("SUBFIELD_OF_FIXPOINTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ f : (A) -> A, field(k) && ring_endomorphism(k, f) → subfield_of({(x : A) | IN(x, ring_carrier(k)) && f(x) == x}, k)"),
       t111,
@@ -1355,14 +1249,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let subfield_of_fixpoints_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_FIXPOINTS",
-)
-
-///|
 /// `SUBFIELD_OF_FIXPOINTS`
 pub fn subfield_of_fixpoints() -> @kernel.Thm {
-  subfield_of_fixpoints_c.get()
+  thm_store.get("SUBFIELD_OF_FIXPOINTS")
 }
 
 ///|
@@ -2126,7 +2015,7 @@ fn step_26() -> Unit raise {
     ),
     t204,
   )
-  subfield_of_subring_quotients_c.set(
+  thm_store.set("SUBFIELD_OF_SUBRING_QUOTIENTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, !trivial_ring(r) && subring_of(s, r) && (∀ x : A, IN(x, s) && !(x == ring_0(r)) → ring_unit(r, x)) → subfield_of({ring_div(r, x, y) | x : A, y : A | IN(x, s) && IN(y, s) && !(y == ring_0(r))}, r)"),
       t205,
@@ -2135,20 +2024,15 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let subfield_of_subring_quotients_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_SUBRING_QUOTIENTS",
-)
-
-///|
 /// `SUBFIELD_OF_SUBRING_QUOTIENTS`
 pub fn subfield_of_subring_quotients() -> @kernel.Thm {
-  subfield_of_subring_quotients_c.get()
+  thm_store.get("SUBFIELD_OF_SUBRING_QUOTIENTS")
 }
 
 ///|
 /// subfield_generated
 fn step_27() -> Unit raise {
-  subfield_generated_c.set(
+  thm_store.set("subfield_generated",
     @pair.new_definition(
       @term_syntax.parse_term("(subfield_generated : (Ring[A], (A) -> Bool) -> Ring[A])((r : Ring[A]), (s : (A) -> Bool)) == ring((if (∃ h : (A) -> Bool, subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h)) { INTERS({(h : (A) -> Bool) | subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h)}) } else { ring_carrier(r) }, ring_0(r), ring_1(r), ring_neg(r), ring_add(r), ring_mul(r)))"),
     ),
@@ -2156,14 +2040,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "subfield_generated",
-)
-
-///|
 /// `subfield_generated`
 pub fn subfield_generated() -> @kernel.Thm {
-  subfield_generated_c.get()
+  thm_store.get("subfield_generated")
 }
 
 ///|
@@ -2464,7 +2343,7 @@ fn step_28() -> Unit raise {
     ),
     t235,
   )
-  subfield_generated_v1_c.set(
+  thm_store.set("SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("(∀ r : Ring[A], ∀ s : (A) -> Bool, ring_carrier(subfield_generated(r, s)) == (if (∃ h : (A) -> Bool, subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h)) { INTERS({(h : (A) -> Bool) | subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h)}) } else { ring_carrier(r) })) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ring_0(subfield_generated(r, s)) == ring_0(r)) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ring_1(subfield_generated(r, s)) == ring_1(r)) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ring_neg(subfield_generated(r, s)) == ring_neg(r)) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ring_add(subfield_generated(r, s)) == ring_add(r)) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ring_mul(subfield_generated(r, s)) == ring_mul(r))"),
       t236,
@@ -2473,14 +2352,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let subfield_generated_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBFIELD_GENERATED`
 pub fn subfield_generated_v1() -> @kernel.Thm {
-  subfield_generated_v1_c.get()
+  thm_store.get("SUBFIELD_GENERATED")
 }
 
 ///|
@@ -2605,7 +2479,7 @@ fn step_29() -> Unit raise {
     ),
     t250,
   )
-  carrier_subfield_generated_field_c.set(
+  thm_store.set("CARRIER_SUBFIELD_GENERATED_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(r) → ring_carrier(subfield_generated(r, s)) == INTERS({(h : (A) -> Bool) | subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h)})"),
       t251,
@@ -2614,14 +2488,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let carrier_subfield_generated_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARRIER_SUBFIELD_GENERATED_FIELD",
-)
-
-///|
 /// `CARRIER_SUBFIELD_GENERATED_FIELD`
 pub fn carrier_subfield_generated_field() -> @kernel.Thm {
-  carrier_subfield_generated_field_c.get()
+  thm_store.get("CARRIER_SUBFIELD_GENERATED_FIELD")
 }
 
 ///|
@@ -2635,7 +2504,7 @@ fn step_30() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t252),
     t253,
   )
-  carrier_subfield_generated_subfield_c.set(
+  thm_store.set("CARRIER_SUBFIELD_GENERATED_SUBFIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, r) → ring_carrier(subfield_generated(r, s)) == s"),
       t254,
@@ -2644,14 +2513,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let carrier_subfield_generated_subfield_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARRIER_SUBFIELD_GENERATED_SUBFIELD",
-)
-
-///|
 /// `CARRIER_SUBFIELD_GENERATED_SUBFIELD`
 pub fn carrier_subfield_generated_subfield() -> @kernel.Thm {
-  carrier_subfield_generated_subfield_c.get()
+  thm_store.get("CARRIER_SUBFIELD_GENERATED_SUBFIELD")
 }
 
 ///|
@@ -2672,7 +2536,7 @@ fn step_31() -> Unit raise {
     ),
     t257,
   )
-  ring_carrier_subfield_generated_subset_c.set(
+  thm_store.set("RING_CARRIER_SUBFIELD_GENERATED_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, SUBSET(ring_carrier(subfield_generated(r, h)), ring_carrier(r))"),
       t258,
@@ -2681,14 +2545,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let ring_carrier_subfield_generated_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_CARRIER_SUBFIELD_GENERATED_SUBSET",
-)
-
-///|
 /// `RING_CARRIER_SUBFIELD_GENERATED_SUBSET`
 pub fn ring_carrier_subfield_generated_subset() -> @kernel.Thm {
-  ring_carrier_subfield_generated_subset_c.get()
+  thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBSET")
 }
 
 ///|
@@ -2700,7 +2559,7 @@ fn step_32() -> Unit raise {
       @sets.set_rule(@term_syntax.parse_term("INTER((g : (_) -> Bool), INTER(g, (s : (_) -> Bool))) == INTER(g, s)")),
     ]),
   )
-  subfield_generated_restrict_c.set(
+  thm_store.set("SUBFIELD_GENERATED_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_generated(r, s) == subfield_generated(r, INTER(ring_carrier(r), s))"),
       t259,
@@ -2709,14 +2568,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let subfield_generated_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_RESTRICT",
-)
-
-///|
 /// `SUBFIELD_GENERATED_RESTRICT`
 pub fn subfield_generated_restrict() -> @kernel.Thm {
-  subfield_generated_restrict_c.get()
+  thm_store.get("SUBFIELD_GENERATED_RESTRICT")
 }
 
 ///|
@@ -2743,7 +2597,7 @@ fn step_33() -> Unit raise {
     ),
     t263,
   )
-  subfield_generated_mono_c.set(
+  thm_store.set("SUBFIELD_GENERATED_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(s, t) → SUBSET(ring_carrier(subfield_generated(r, s)), ring_carrier(subfield_generated(r, t)))"),
       t264,
@@ -2752,14 +2606,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let subfield_generated_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_MONO",
-)
-
-///|
 /// `SUBFIELD_GENERATED_MONO`
 pub fn subfield_generated_mono() -> @kernel.Thm {
-  subfield_generated_mono_c.get()
+  thm_store.get("SUBFIELD_GENERATED_MONO")
 }
 
 ///|
@@ -2773,7 +2622,7 @@ fn step_34() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t265),
     t266,
   )
-  subfield_generated_minimal_c.set(
+  thm_store.set("SUBFIELD_GENERATED_MINIMAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ s : (A) -> Bool, SUBSET(s, h) && subfield_of(h, r) → SUBSET(ring_carrier(subfield_generated(r, s)), h)"),
       t267,
@@ -2782,14 +2631,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let subfield_generated_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_MINIMAL",
-)
-
-///|
 /// `SUBFIELD_GENERATED_MINIMAL`
 pub fn subfield_generated_minimal() -> @kernel.Thm {
-  subfield_generated_minimal_c.get()
+  thm_store.get("SUBFIELD_GENERATED_MINIMAL")
 }
 
 ///|
@@ -2822,7 +2666,7 @@ fn step_35() -> Unit raise {
     ),
     t273,
   )
-  subring_subset_subfield_generated_c.set(
+  thm_store.set("SUBRING_SUBSET_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, SUBSET(ring_carrier(subring_generated(r, s)), ring_carrier(subfield_generated(r, s)))"),
       t274,
@@ -2831,14 +2675,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let subring_subset_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_SUBSET_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBRING_SUBSET_SUBFIELD_GENERATED`
 pub fn subring_subset_subfield_generated() -> @kernel.Thm {
-  subring_subset_subfield_generated_c.get()
+  thm_store.get("SUBRING_SUBSET_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -2869,7 +2708,7 @@ fn step_36() -> Unit raise {
     ),
     t279,
   )
-  subring_subfield_generated_c.set(
+  thm_store.set("SUBRING_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subring_of(ring_carrier(subfield_generated(r, s)), r)"),
       t280,
@@ -2878,14 +2717,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let subring_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBRING_SUBFIELD_GENERATED`
 pub fn subring_subfield_generated() -> @kernel.Thm {
-  subring_subfield_generated_c.get()
+  thm_store.get("SUBRING_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -2895,7 +2729,7 @@ fn step_37() -> Unit raise {
     @list.List([@ringtheory.rings_eq(), subfield_generated_v1()]),
   )
   let t282 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t281)
-  subfield_generated_trivial_c.set(
+  thm_store.set("SUBFIELD_GENERATED_TRIVIAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, !(∃ h : (A) -> Bool, subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h)) → subfield_generated(r, s) == r"),
       t282,
@@ -2904,14 +2738,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let subfield_generated_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_TRIVIAL",
-)
-
-///|
 /// `SUBFIELD_GENERATED_TRIVIAL`
 pub fn subfield_generated_trivial() -> @kernel.Thm {
-  subfield_generated_trivial_c.get()
+  thm_store.get("SUBFIELD_GENERATED_TRIVIAL")
 }
 
 ///|
@@ -2965,7 +2794,7 @@ fn step_38() -> Unit raise {
     ),
     t292,
   )
-  subring_eq_subfield_generated_c.set(
+  thm_store.set("SUBRING_EQ_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(subring_generated(r, s)) → subring_generated(r, s) == subfield_generated(r, s)"),
       t293,
@@ -2974,14 +2803,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let subring_eq_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_EQ_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBRING_EQ_SUBFIELD_GENERATED`
 pub fn subring_eq_subfield_generated() -> @kernel.Thm {
-  subring_eq_subfield_generated_c.get()
+  thm_store.get("SUBRING_EQ_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3023,7 +2847,7 @@ fn step_39() -> Unit raise {
     ),
     t301,
   )
-  subring_generated_by_subfield_generated_c.set(
+  thm_store.set("SUBRING_GENERATED_BY_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subring_generated(r, ring_carrier(subfield_generated(r, s))) == subfield_generated(r, s)"),
       t302,
@@ -3032,14 +2856,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let subring_generated_by_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_GENERATED_BY_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBRING_GENERATED_BY_SUBFIELD_GENERATED`
 pub fn subring_generated_by_subfield_generated() -> @kernel.Thm {
-  subring_generated_by_subfield_generated_c.get()
+  thm_store.get("SUBRING_GENERATED_BY_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3058,7 +2877,7 @@ fn step_40() -> Unit raise {
     ),
     t305,
   )
-  subfield_generated_subset_carrier_c.set(
+  thm_store.set("SUBFIELD_GENERATED_SUBSET_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, SUBSET(INTER(ring_carrier(r), h), ring_carrier(subfield_generated(r, h)))"),
       t306,
@@ -3067,14 +2886,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let subfield_generated_subset_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_SUBSET_CARRIER",
-)
-
-///|
 /// `SUBFIELD_GENERATED_SUBSET_CARRIER`
 pub fn subfield_generated_subset_carrier() -> @kernel.Thm {
-  subfield_generated_subset_carrier_c.get()
+  thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER")
 }
 
 ///|
@@ -3105,7 +2919,7 @@ fn step_41() -> Unit raise {
     ),
     t310,
   )
-  subfield_subfield_generated_alt_c.set(
+  thm_store.set("SUBFIELD_SUBFIELD_GENERATED_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(ring_carrier(subfield_generated(r, s)), r) == (∃ h : (A) -> Bool, subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h))"),
       t311,
@@ -3114,14 +2928,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let subfield_subfield_generated_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_SUBFIELD_GENERATED_ALT",
-)
-
-///|
 /// `SUBFIELD_SUBFIELD_GENERATED_ALT`
 pub fn subfield_subfield_generated_alt() -> @kernel.Thm {
-  subfield_subfield_generated_alt_c.get()
+  thm_store.get("SUBFIELD_SUBFIELD_GENERATED_ALT")
 }
 
 ///|
@@ -3139,7 +2948,7 @@ fn step_42() -> Unit raise {
     ),
     t314,
   )
-  subfield_subfield_generated_c.set(
+  thm_store.set("SUBFIELD_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(r) → subfield_of(ring_carrier(subfield_generated(r, s)), r)"),
       t315,
@@ -3148,14 +2957,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let subfield_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBFIELD_SUBFIELD_GENERATED`
 pub fn subfield_subfield_generated() -> @kernel.Thm {
-  subfield_subfield_generated_c.get()
+  thm_store.get("SUBFIELD_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3174,7 +2978,7 @@ fn step_43() -> Unit raise {
     ),
     t317,
   )
-  field_subfield_generated_alt_c.set(
+  thm_store.set("FIELD_SUBFIELD_GENERATED_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(subfield_generated(r, s)) == (∃ h : (A) -> Bool, subfield_of(h, r) && SUBSET(INTER(ring_carrier(r), s), h))"),
       t318,
@@ -3183,14 +2987,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let field_subfield_generated_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SUBFIELD_GENERATED_ALT",
-)
-
-///|
 /// `FIELD_SUBFIELD_GENERATED_ALT`
 pub fn field_subfield_generated_alt() -> @kernel.Thm {
-  field_subfield_generated_alt_c.get()
+  thm_store.get("FIELD_SUBFIELD_GENERATED_ALT")
 }
 
 ///|
@@ -3202,7 +3001,7 @@ fn step_44() -> Unit raise {
       field_subfield_generated_alt(),
     ]),
   )
-  field_subfield_generated_eq_c.set(
+  thm_store.set("FIELD_SUBFIELD_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(subfield_generated(r, s)) == subfield_of(ring_carrier(subfield_generated(r, s)), r)"),
       t319,
@@ -3211,21 +3010,16 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let field_subfield_generated_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SUBFIELD_GENERATED_EQ",
-)
-
-///|
 /// `FIELD_SUBFIELD_GENERATED_EQ`
 pub fn field_subfield_generated_eq() -> @kernel.Thm {
-  field_subfield_generated_eq_c.get()
+  thm_store.get("FIELD_SUBFIELD_GENERATED_EQ")
 }
 
 ///|
 /// SUBFIELD_SUBFIELD_GENERATED_EQ
 fn step_45() -> Unit raise {
   let t320 = @simp.rewrite_tac(@list.List([field_subfield_generated_eq()]))
-  subfield_subfield_generated_eq_c.set(
+  thm_store.set("SUBFIELD_SUBFIELD_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_of(ring_carrier(subfield_generated(r, s)), r) == field(subfield_generated(r, s))"),
       t320,
@@ -3234,14 +3028,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let subfield_subfield_generated_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_SUBFIELD_GENERATED_EQ",
-)
-
-///|
 /// `SUBFIELD_SUBFIELD_GENERATED_EQ`
 pub fn subfield_subfield_generated_eq() -> @kernel.Thm {
-  subfield_subfield_generated_eq_c.get()
+  thm_store.get("SUBFIELD_SUBFIELD_GENERATED_EQ")
 }
 
 ///|
@@ -3254,7 +3043,7 @@ fn step_46() -> Unit raise {
       subring_generated_by_subfield_generated(),
     ]),
   )
-  field_subfield_generated_c.set(
+  thm_store.set("FIELD_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(r) → field(subfield_generated(r, s))"),
       t321,
@@ -3263,14 +3052,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let field_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SUBFIELD_GENERATED",
-)
-
-///|
 /// `FIELD_SUBFIELD_GENERATED`
 pub fn field_subfield_generated() -> @kernel.Thm {
-  field_subfield_generated_c.get()
+  thm_store.get("FIELD_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3281,7 +3065,7 @@ fn step_47() -> Unit raise {
     @simp.rewrite_tac(@list.List([field_subfield_generated_alt()])),
     t322,
   )
-  field_subfield_generated_mono_c.set(
+  thm_store.set("FIELD_SUBFIELD_GENERATED_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(s, t) && field(subfield_generated(r, t)) → field(subfield_generated(r, s))"),
       t323,
@@ -3290,14 +3074,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let field_subfield_generated_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SUBFIELD_GENERATED_MONO",
-)
-
-///|
 /// `FIELD_SUBFIELD_GENERATED_MONO`
 pub fn field_subfield_generated_mono() -> @kernel.Thm {
-  field_subfield_generated_mono_c.get()
+  thm_store.get("FIELD_SUBFIELD_GENERATED_MONO")
 }
 
 ///|
@@ -3319,7 +3098,7 @@ fn step_48() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t327),
     t328,
   )
-  subfield_generated_eq_c.set(
+  thm_store.set("SUBFIELD_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, (subfield_generated(r, s) == r) == (ring_carrier(subfield_generated(r, s)) == ring_carrier(r))"),
       t329,
@@ -3328,14 +3107,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let subfield_generated_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_EQ",
-)
-
-///|
 /// `SUBFIELD_GENERATED_EQ`
 pub fn subfield_generated_eq() -> @kernel.Thm {
-  subfield_generated_eq_c.get()
+  thm_store.get("SUBFIELD_GENERATED_EQ")
 }
 
 ///|
@@ -3352,7 +3126,7 @@ fn step_49() -> Unit raise {
     ),
     t330,
   )
-  subfields_generated_eq_c.set(
+  thm_store.set("SUBFIELDS_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, (∀ h : (A) -> Bool, subfield_of(h, r) → SUBSET(INTER(ring_carrier(r), s), h) == SUBSET(INTER(ring_carrier(r), (t : (A) -> Bool)), h)) → subfield_generated(r, s) == subfield_generated(r, t)"),
       t331,
@@ -3361,14 +3135,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let subfields_generated_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELDS_GENERATED_EQ",
-)
-
-///|
 /// `SUBFIELDS_GENERATED_EQ`
 pub fn subfields_generated_eq() -> @kernel.Thm {
-  subfields_generated_eq_c.get()
+  thm_store.get("SUBFIELDS_GENERATED_EQ")
 }
 
 ///|
@@ -3386,7 +3155,7 @@ fn step_50() -> Unit raise {
     ),
     t332,
   )
-  subfield_generated_superset_c.set(
+  thm_store.set("SUBFIELD_GENERATED_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, (subfield_generated(r, s) == r) == SUBSET(ring_carrier(r), ring_carrier(subfield_generated(r, s)))"),
       t333,
@@ -3395,14 +3164,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let subfield_generated_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_SUPERSET",
-)
-
-///|
 /// `SUBFIELD_GENERATED_SUPERSET`
 pub fn subfield_generated_superset() -> @kernel.Thm {
-  subfield_generated_superset_c.get()
+  thm_store.get("SUBFIELD_GENERATED_SUPERSET")
 }
 
 ///|
@@ -3411,7 +3175,7 @@ fn step_51() -> Unit raise {
   let t334 = @meson.meson_tac(
     @list.List([@sets.finite_subset(), ring_carrier_subfield_generated_subset()]),
   )
-  finite_subfield_generated_c.set(
+  thm_store.set("FINITE_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, FINITE(ring_carrier(r)) → FINITE(ring_carrier(subfield_generated(r, s)))"),
       t334,
@@ -3420,14 +3184,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let finite_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SUBFIELD_GENERATED",
-)
-
-///|
 /// `FINITE_SUBFIELD_GENERATED`
 pub fn finite_subfield_generated() -> @kernel.Thm {
-  finite_subfield_generated_c.get()
+  thm_store.get("FINITE_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3440,7 +3199,7 @@ fn step_52() -> Unit raise {
       subfield_generated_subset_carrier(),
     ]),
   )
-  subset_carrier_subfield_generated_c.set(
+  thm_store.set("SUBSET_CARRIER_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, SUBSET(s, ring_carrier(r)) && SUBSET(s, t) → SUBSET(s, ring_carrier(subfield_generated(r, t)))"),
       t335,
@@ -3449,14 +3208,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let subset_carrier_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBSET_CARRIER_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBSET_CARRIER_SUBFIELD_GENERATED`
 pub fn subset_carrier_subfield_generated() -> @kernel.Thm {
-  subset_carrier_subfield_generated_c.get()
+  thm_store.get("SUBSET_CARRIER_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3485,7 +3239,7 @@ fn step_53() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac),
     t339,
   )
-  subfield_generated_minimal_eq_c.set(
+  thm_store.set("SUBFIELD_GENERATED_MINIMAL_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ s : (A) -> Bool, subfield_of(h, r) → SUBSET(ring_carrier(subfield_generated(r, s)), h) == SUBSET(INTER(ring_carrier(r), s), h)"),
       t340,
@@ -3494,14 +3248,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let subfield_generated_minimal_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_MINIMAL_EQ",
-)
-
-///|
 /// `SUBFIELD_GENERATED_MINIMAL_EQ`
 pub fn subfield_generated_minimal_eq() -> @kernel.Thm {
-  subfield_generated_minimal_eq_c.get()
+  thm_store.get("SUBFIELD_GENERATED_MINIMAL_EQ")
 }
 
 ///|
@@ -3521,7 +3270,7 @@ fn step_54() -> Unit raise {
     ),
     t341,
   )
-  subfield_generated_ring_carrier_c.set(
+  thm_store.set("SUBFIELD_GENERATED_RING_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], subfield_generated(r, ring_carrier(r)) == r"),
       t342,
@@ -3530,14 +3279,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let subfield_generated_ring_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_RING_CARRIER",
-)
-
-///|
 /// `SUBFIELD_GENERATED_RING_CARRIER`
 pub fn subfield_generated_ring_carrier() -> @kernel.Thm {
-  subfield_generated_ring_carrier_c.get()
+  thm_store.get("SUBFIELD_GENERATED_RING_CARRIER")
 }
 
 ///|
@@ -3549,7 +3293,7 @@ fn step_55() -> Unit raise {
       @sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), (t : (_) -> Bool)) == (INTER(t, s) == s)")),
     ]),
   )
-  subfield_generated_subset_carrier_subset_c.set(
+  thm_store.set("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, SUBSET(s, ring_carrier(r)) → SUBSET(s, ring_carrier(subfield_generated(r, s)))"),
       t343,
@@ -3558,14 +3302,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let subfield_generated_subset_carrier_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET",
-)
-
-///|
 /// `SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET`
 pub fn subfield_generated_subset_carrier_subset() -> @kernel.Thm {
-  subfield_generated_subset_carrier_subset_c.get()
+  thm_store.get("SUBFIELD_GENERATED_SUBSET_CARRIER_SUBSET")
 }
 
 ///|
@@ -3602,7 +3341,7 @@ fn step_56() -> Unit raise {
     ),
     t348,
   )
-  subfield_generated_by_subfield_generated_c.set(
+  thm_store.set("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_generated(r, ring_carrier(subfield_generated(r, s))) == subfield_generated(r, s)"),
       t349,
@@ -3611,14 +3350,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let subfield_generated_by_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED`
 pub fn subfield_generated_by_subfield_generated() -> @kernel.Thm {
-  subfield_generated_by_subfield_generated_c.get()
+  thm_store.get("SUBFIELD_GENERATED_BY_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -3638,7 +3372,7 @@ fn step_57() -> Unit raise {
     ),
     t352,
   )
-  subfield_generated_refl_c.set(
+  thm_store.set("SUBFIELD_GENERATED_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, SUBSET(ring_carrier(r), s) → subfield_generated(r, s) == r"),
       t353,
@@ -3647,14 +3381,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let subfield_generated_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_REFL",
-)
-
-///|
 /// `SUBFIELD_GENERATED_REFL`
 pub fn subfield_generated_refl() -> @kernel.Thm {
-  subfield_generated_refl_c.get()
+  thm_store.get("SUBFIELD_GENERATED_REFL")
 }
 
 ///|
@@ -3673,7 +3402,7 @@ fn step_58() -> Unit raise {
     ),
     t354,
   )
-  subfield_generated_inc_c.set(
+  thm_store.set("SUBFIELD_GENERATED_INC",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, SUBSET(s, ring_carrier(r)) && IN(x, s) → IN(x, ring_carrier(subfield_generated(r, s)))"),
       t355,
@@ -3682,14 +3411,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let subfield_generated_inc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_INC",
-)
-
-///|
 /// `SUBFIELD_GENERATED_INC`
 pub fn subfield_generated_inc() -> @kernel.Thm {
-  subfield_generated_inc_c.get()
+  thm_store.get("SUBFIELD_GENERATED_INC")
 }
 
 ///|
@@ -3702,7 +3426,7 @@ fn step_59() -> Unit raise {
       @sets.subset(),
     ]),
   )
-  subfield_generated_inc_gen_c.set(
+  thm_store.set("SUBFIELD_GENERATED_INC_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, IN(x, ring_carrier(r)) && IN(x, s) → IN(x, ring_carrier(subfield_generated(r, s)))"),
       t356,
@@ -3711,14 +3435,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let subfield_generated_inc_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_INC_GEN",
-)
-
-///|
 /// `SUBFIELD_GENERATED_INC_GEN`
 pub fn subfield_generated_inc_gen() -> @kernel.Thm {
-  subfield_generated_inc_gen_c.get()
+  thm_store.get("SUBFIELD_GENERATED_INC_GEN")
 }
 
 ///|
@@ -3754,7 +3473,7 @@ fn step_60() -> Unit raise {
     ),
     t360,
   )
-  subring_of_subfield_generated_eq_c.set(
+  thm_store.set("SUBRING_OF_SUBFIELD_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ k : (A) -> Bool, subring_of(h, subfield_generated(r, k)) == (subring_of(h, r) && SUBSET(h, ring_carrier(subfield_generated(r, k))))"),
       t361,
@@ -3763,14 +3482,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let subring_of_subfield_generated_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_OF_SUBFIELD_GENERATED_EQ",
-)
-
-///|
 /// `SUBRING_OF_SUBFIELD_GENERATED_EQ`
 pub fn subring_of_subfield_generated_eq() -> @kernel.Thm {
-  subring_of_subfield_generated_eq_c.get()
+  thm_store.get("SUBRING_OF_SUBFIELD_GENERATED_EQ")
 }
 
 ///|
@@ -3866,7 +3580,7 @@ fn step_61() -> Unit raise {
     ),
     t371,
   )
-  subfield_of_subfield_generated_eq_c.set(
+  thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ k : (A) -> Bool, subfield_of(h, subfield_generated(r, k)) == (subfield_of(h, r) && SUBSET(h, ring_carrier(subfield_generated(r, k))))"),
       t372,
@@ -3875,14 +3589,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let subfield_of_subfield_generated_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_SUBFIELD_GENERATED_EQ",
-)
-
-///|
 /// `SUBFIELD_OF_SUBFIELD_GENERATED_EQ`
 pub fn subfield_of_subfield_generated_eq() -> @kernel.Thm {
-  subfield_of_subfield_generated_eq_c.get()
+  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_EQ")
 }
 
 ///|
@@ -3893,7 +3602,7 @@ fn step_62() -> Unit raise {
     @simp.rewrite_tac(@list.List([subfield_of_subfield_generated_eq()])),
     t373,
   )
-  subfield_of_subfield_generated_subfield_eq_c.set(
+  thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ h : (A) -> Bool, ∀ k : (A) -> Bool, subfield_of(k, r) → subfield_of(h, subfield_generated(r, k)) == (subfield_of(h, r) && SUBSET(h, k))"),
       t374,
@@ -3902,14 +3611,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let subfield_of_subfield_generated_subfield_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ",
-)
-
-///|
 /// `SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ`
 pub fn subfield_of_subfield_generated_subfield_eq() -> @kernel.Thm {
-  subfield_of_subfield_generated_subfield_eq_c.get()
+  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_SUBFIELD_EQ")
 }
 
 ///|
@@ -3922,7 +3626,7 @@ fn step_63() -> Unit raise {
     @simp.simp_tac(@list.List([subfield_of_subfield_generated_eq()])),
     t375,
   )
-  subfield_of_subfield_generated_c.set(
+  thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ g : (A) -> Bool, ∀ h : (A) -> Bool, subfield_of(g, r) && SUBSET(g, h) → subfield_of(g, subfield_generated(r, h))"),
       t376,
@@ -3931,21 +3635,16 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let subfield_of_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBFIELD_OF_SUBFIELD_GENERATED`
 pub fn subfield_of_subfield_generated() -> @kernel.Thm {
-  subfield_of_subfield_generated_c.get()
+  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED")
 }
 
 ///|
 /// SUBFIELD_OF_SUBFIELD_GENERATED_REV
 fn step_64() -> Unit raise {
   let t377 = @simp.simp_tac(@list.List([subfield_of_subfield_generated_eq()]))
-  subfield_of_subfield_generated_rev_c.set(
+  thm_store.set("SUBFIELD_OF_SUBFIELD_GENERATED_REV",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ g : (A) -> Bool, ∀ h : (A) -> Bool, subfield_of(g, subfield_generated(r, h)) → subfield_of(g, r)"),
       t377,
@@ -3954,14 +3653,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let subfield_of_subfield_generated_rev_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_SUBFIELD_GENERATED_REV",
-)
-
-///|
 /// `SUBFIELD_OF_SUBFIELD_GENERATED_REV`
 pub fn subfield_of_subfield_generated_rev() -> @kernel.Thm {
-  subfield_of_subfield_generated_rev_c.get()
+  thm_store.get("SUBFIELD_OF_SUBFIELD_GENERATED_REV")
 }
 
 ///|
@@ -4285,7 +3979,7 @@ fn step_65() -> Unit raise {
     ),
     t413,
   )
-  subfield_generated_idempot_c.set(
+  thm_store.set("SUBFIELD_GENERATED_IDEMPOT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subfield_generated(subfield_generated(r, s), s) == subfield_generated(r, s)"),
       t414,
@@ -4294,14 +3988,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let subfield_generated_idempot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_IDEMPOT",
-)
-
-///|
 /// `SUBFIELD_GENERATED_IDEMPOT`
 pub fn subfield_generated_idempot() -> @kernel.Thm {
-  subfield_generated_idempot_c.get()
+  thm_store.get("SUBFIELD_GENERATED_IDEMPOT")
 }
 
 ///|
@@ -4359,7 +4048,7 @@ fn step_66() -> Unit raise {
     ),
     t427,
   )
-  subfield_generated_subfield_generated_c.set(
+  thm_store.set("SUBFIELD_GENERATED_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, subfield_of(s, r) && subfield_of(t, r) → subfield_generated(subfield_generated(r, s), t) == subfield_generated(r, INTER(s, t))"),
       t428,
@@ -4368,14 +4057,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let subfield_generated_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBFIELD_GENERATED_SUBFIELD_GENERATED`
 pub fn subfield_generated_subfield_generated() -> @kernel.Thm {
-  subfield_generated_subfield_generated_c.get()
+  thm_store.get("SUBFIELD_GENERATED_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -4463,7 +4147,7 @@ fn step_67() -> Unit raise {
     ),
     t442,
   )
-  subring_generated_subfield_generated_c.set(
+  thm_store.set("SUBRING_GENERATED_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, subring_generated(subfield_generated(r, s), s) == subring_generated(r, s)"),
       t443,
@@ -4472,14 +4156,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let subring_generated_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_GENERATED_SUBFIELD_GENERATED",
-)
-
-///|
 /// `SUBRING_GENERATED_SUBFIELD_GENERATED`
 pub fn subring_generated_subfield_generated() -> @kernel.Thm {
-  subring_generated_subfield_generated_c.get()
+  thm_store.get("SUBRING_GENERATED_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -4491,7 +4170,7 @@ fn step_68() -> Unit raise {
       @bool.conjunct2(subfield_generated_v1()),
     ]),
   )
-  trivial_ring_subfield_generated_c.set(
+  thm_store.set("TRIVIAL_RING_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, trivial_ring(subfield_generated(r, s)) == trivial_ring(r)"),
       t444,
@@ -4500,14 +4179,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let trivial_ring_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIVIAL_RING_SUBFIELD_GENERATED",
-)
-
-///|
 /// `TRIVIAL_RING_SUBFIELD_GENERATED`
 pub fn trivial_ring_subfield_generated() -> @kernel.Thm {
-  trivial_ring_subfield_generated_c.get()
+  thm_store.get("TRIVIAL_RING_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -4537,7 +4211,7 @@ fn step_69() -> Unit raise {
     ),
     t449,
   )
-  subfield_generated_union_left_c.set(
+  thm_store.set("SUBFIELD_GENERATED_UNION_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, subfield_generated(r, UNION(ring_carrier(subfield_generated(r, s)), t)) == subfield_generated(r, UNION(s, t))"),
       t450,
@@ -4546,14 +4220,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let subfield_generated_union_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_UNION_LEFT",
-)
-
-///|
 /// `SUBFIELD_GENERATED_UNION_LEFT`
 pub fn subfield_generated_union_left() -> @kernel.Thm {
-  subfield_generated_union_left_c.get()
+  thm_store.get("SUBFIELD_GENERATED_UNION_LEFT")
 }
 
 ///|
@@ -4564,7 +4233,7 @@ fn step_70() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@sets.union_comm()])),
     t451,
   )
-  subfield_generated_union_right_c.set(
+  thm_store.set("SUBFIELD_GENERATED_UNION_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, subfield_generated(r, UNION(s, ring_carrier(subfield_generated(r, t)))) == subfield_generated(r, UNION(s, t))"),
       t452,
@@ -4573,14 +4242,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let subfield_generated_union_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_UNION_RIGHT",
-)
-
-///|
 /// `SUBFIELD_GENERATED_UNION_RIGHT`
 pub fn subfield_generated_union_right() -> @kernel.Thm {
-  subfield_generated_union_right_c.get()
+  thm_store.get("SUBFIELD_GENERATED_UNION_RIGHT")
 }
 
 ///|
@@ -4592,7 +4256,7 @@ fn step_71() -> Unit raise {
       subfield_generated_union_right(),
     ]),
   )
-  subfield_generated_union_c.set(
+  thm_store.set("SUBFIELD_GENERATED_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, subfield_generated(r, UNION(ring_carrier(subfield_generated(r, s)), ring_carrier(subfield_generated(r, t)))) == subfield_generated(r, UNION(s, t))"),
       t453,
@@ -4601,14 +4265,9 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let subfield_generated_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_UNION",
-)
-
-///|
 /// `SUBFIELD_GENERATED_UNION`
 pub fn subfield_generated_union() -> @kernel.Thm {
-  subfield_generated_union_c.get()
+  thm_store.get("SUBFIELD_GENERATED_UNION")
 }
 
 ///|
@@ -4854,7 +4513,7 @@ fn step_72() -> Unit raise {
     ),
     t475,
   )
-  subfield_of_monomorphic_image_c.set(
+  thm_store.set("SUBFIELD_OF_MONOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ r : Ring[A], ∀ r' : Ring[B], ∀ s : (A) -> Bool, ring_monomorphism((r, r'), f) && subfield_of(s, r) → subfield_of(IMAGE(f, s), r')"),
       t476,
@@ -4863,14 +4522,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let subfield_of_monomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_MONOMORPHIC_IMAGE",
-)
-
-///|
 /// `SUBFIELD_OF_MONOMORPHIC_IMAGE`
 pub fn subfield_of_monomorphic_image() -> @kernel.Thm {
-  subfield_of_monomorphic_image_c.get()
+  thm_store.get("SUBFIELD_OF_MONOMORPHIC_IMAGE")
 }
 
 ///|
@@ -5293,7 +4947,7 @@ fn step_73() -> Unit raise {
     ),
     t518,
   )
-  subfield_of_monomorphic_preimage_c.set(
+  thm_store.set("SUBFIELD_OF_MONOMORPHIC_PREIMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ r' : Ring[B], ∀ f : (A) -> B, ∀ h : (B) -> Bool, ring_monomorphism((r, r'), f) && subfield_of(h, r') && SUBSET(h, IMAGE(f, ring_carrier(r))) → subfield_of({(x : A) | IN(x, ring_carrier(r)) && IN(f(x), h)}, r)"),
       t519,
@@ -5302,14 +4956,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let subfield_of_monomorphic_preimage_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_MONOMORPHIC_PREIMAGE",
-)
-
-///|
 /// `SUBFIELD_OF_MONOMORPHIC_PREIMAGE`
 pub fn subfield_of_monomorphic_preimage() -> @kernel.Thm {
-  subfield_of_monomorphic_preimage_c.get()
+  thm_store.get("SUBFIELD_OF_MONOMORPHIC_PREIMAGE")
 }
 
 ///|
@@ -5556,7 +5205,7 @@ fn step_74() -> Unit raise {
     ),
     t553,
   )
-  subfield_generated_by_monomorphic_image_c.set(
+  thm_store.set("SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ r' : Ring[B], ∀ f : (A) -> B, ∀ s : (A) -> Bool, ring_monomorphism((r, r'), f) && SUBSET(s, ring_carrier(r)) && field(subfield_generated(r, s)) → ring_carrier(subfield_generated(r', IMAGE(f, s))) == IMAGE(f, ring_carrier(subfield_generated(r, s)))"),
       t554,
@@ -5565,14 +5214,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let subfield_generated_by_monomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE",
-)
-
-///|
 /// `SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE`
 pub fn subfield_generated_by_monomorphic_image() -> @kernel.Thm {
-  subfield_generated_by_monomorphic_image_c.get()
+  thm_store.get("SUBFIELD_GENERATED_BY_MONOMORPHIC_IMAGE")
 }
 
 ///|
@@ -5585,7 +5229,7 @@ fn step_75() -> Unit raise {
       subfield_generated_v1(),
     ]),
   )
-  ring_sub_subfield_generated_c.set(
+  thm_store.set("RING_SUB_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ring_sub(subfield_generated(r, s)) == ring_sub(r)"),
       t555,
@@ -5594,14 +5238,9 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-let ring_sub_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SUB_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_SUB_SUBFIELD_GENERATED`
 pub fn ring_sub_subfield_generated() -> @kernel.Thm {
-  ring_sub_subfield_generated_c.get()
+  thm_store.get("RING_SUB_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5621,7 +5260,7 @@ fn step_76() -> Unit raise {
     ),
     t557,
   )
-  ring_pow_subfield_generated_c.set(
+  thm_store.set("RING_POW_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ring_pow(subfield_generated(r, s)) == ring_pow(r)"),
       t558,
@@ -5630,14 +5269,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let ring_pow_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_POW_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_POW_SUBFIELD_GENERATED`
 pub fn ring_pow_subfield_generated() -> @kernel.Thm {
-  ring_pow_subfield_generated_c.get()
+  thm_store.get("RING_POW_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5661,7 +5295,7 @@ fn step_77() -> Unit raise {
     ),
     t561,
   )
-  ring_of_num_subfield_generated_c.set(
+  thm_store.set("RING_OF_NUM_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ring_of_num(subfield_generated(r, s)) == ring_of_num(r)"),
       t562,
@@ -5670,14 +5304,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let ring_of_num_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_OF_NUM_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_OF_NUM_SUBFIELD_GENERATED`
 pub fn ring_of_num_subfield_generated() -> @kernel.Thm {
-  ring_of_num_subfield_generated_c.get()
+  thm_store.get("RING_OF_NUM_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5702,7 +5331,7 @@ fn step_78() -> Unit raise {
     ),
     t566,
   )
-  ring_of_int_subfield_generated_c.set(
+  thm_store.set("RING_OF_INT_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ring_of_int(subfield_generated(r, s)) == ring_of_int(r)"),
       t567,
@@ -5711,14 +5340,9 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let ring_of_int_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_OF_INT_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_OF_INT_SUBFIELD_GENERATED`
 pub fn ring_of_int_subfield_generated() -> @kernel.Thm {
-  ring_of_int_subfield_generated_c.get()
+  thm_store.get("RING_OF_INT_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5735,7 +5359,7 @@ fn step_79() -> Unit raise {
     ),
     t569,
   )
-  ring_char_subfield_generated_c.set(
+  thm_store.set("RING_CHAR_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ring_char(subfield_generated(r, s)) == ring_char(r)"),
       t570,
@@ -5744,14 +5368,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let ring_char_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_CHAR_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_CHAR_SUBFIELD_GENERATED`
 pub fn ring_char_subfield_generated() -> @kernel.Thm {
-  ring_char_subfield_generated_c.get()
+  thm_store.get("RING_CHAR_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5760,7 +5379,7 @@ fn step_80() -> Unit raise {
   let t571 = @meson.meson_tac(
     @list.List([@ringtheory.ring_0_v1(), subfield_generated_v1()]),
   )
-  ring_0_in_subfield_generated_c.set(
+  thm_store.set("RING_0_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, IN(ring_0(r), ring_carrier(subfield_generated(r, s)))"),
       t571,
@@ -5769,14 +5388,9 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let ring_0_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_0_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_0_IN_SUBFIELD_GENERATED`
 pub fn ring_0_in_subfield_generated() -> @kernel.Thm {
-  ring_0_in_subfield_generated_c.get()
+  thm_store.get("RING_0_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5785,7 +5399,7 @@ fn step_81() -> Unit raise {
   let t572 = @meson.meson_tac(
     @list.List([@ringtheory.ring_1_v1(), subfield_generated_v1()]),
   )
-  ring_1_in_subfield_generated_c.set(
+  thm_store.set("RING_1_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, IN(ring_1(r), ring_carrier(subfield_generated(r, s)))"),
       t572,
@@ -5794,14 +5408,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let ring_1_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_1_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_1_IN_SUBFIELD_GENERATED`
 pub fn ring_1_in_subfield_generated() -> @kernel.Thm {
-  ring_1_in_subfield_generated_c.get()
+  thm_store.get("RING_1_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5810,7 +5419,7 @@ fn step_82() -> Unit raise {
   let t573 = @meson.meson_tac(
     @list.List([@ringtheory.ring_neg_v1(), subfield_generated_v1()]),
   )
-  ring_neg_in_subfield_generated_c.set(
+  thm_store.set("RING_NEG_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, IN(x, ring_carrier(subfield_generated(r, s))) → IN(ring_neg(r, x), ring_carrier(subfield_generated(r, s)))"),
       t573,
@@ -5819,14 +5428,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let ring_neg_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_NEG_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_NEG_IN_SUBFIELD_GENERATED`
 pub fn ring_neg_in_subfield_generated() -> @kernel.Thm {
-  ring_neg_in_subfield_generated_c.get()
+  thm_store.get("RING_NEG_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5835,7 +5439,7 @@ fn step_83() -> Unit raise {
   let t574 = @meson.meson_tac(
     @list.List([@ringtheory.ring_add_v1(), subfield_generated_v1()]),
   )
-  ring_add_in_subfield_generated_c.set(
+  thm_store.set("RING_ADD_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, ∀ y : A, IN(x, ring_carrier(subfield_generated(r, s))) && IN(y, ring_carrier(subfield_generated(r, s))) → IN(ring_add(r, x, y), ring_carrier(subfield_generated(r, s)))"),
       t574,
@@ -5844,14 +5448,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let ring_add_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_ADD_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_ADD_IN_SUBFIELD_GENERATED`
 pub fn ring_add_in_subfield_generated() -> @kernel.Thm {
-  ring_add_in_subfield_generated_c.get()
+  thm_store.get("RING_ADD_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5860,7 +5459,7 @@ fn step_84() -> Unit raise {
   let t575 = @meson.meson_tac(
     @list.List([@ringtheory.ring_mul_v1(), subfield_generated_v1()]),
   )
-  ring_mul_in_subfield_generated_c.set(
+  thm_store.set("RING_MUL_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, ∀ y : A, IN(x, ring_carrier(subfield_generated(r, s))) && IN(y, ring_carrier(subfield_generated(r, s))) → IN(ring_mul(r, x, y), ring_carrier(subfield_generated(r, s)))"),
       t575,
@@ -5869,14 +5468,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let ring_mul_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_MUL_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_MUL_IN_SUBFIELD_GENERATED`
 pub fn ring_mul_in_subfield_generated() -> @kernel.Thm {
-  ring_mul_in_subfield_generated_c.get()
+  thm_store.get("RING_MUL_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5885,7 +5479,7 @@ fn step_85() -> Unit raise {
   let t576 = @meson.meson_tac(
     @list.List([@ringtheory.ring_pow_v1(), ring_pow_subfield_generated()]),
   )
-  ring_pow_in_subfield_generated_c.set(
+  thm_store.set("RING_POW_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, ∀ n : Num, IN(x, ring_carrier(subfield_generated(r, s))) → IN(ring_pow(r, x, n), ring_carrier(subfield_generated(r, s)))"),
       t576,
@@ -5894,14 +5488,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let ring_pow_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_POW_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_POW_IN_SUBFIELD_GENERATED`
 pub fn ring_pow_in_subfield_generated() -> @kernel.Thm {
-  ring_pow_in_subfield_generated_c.get()
+  thm_store.get("RING_POW_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5921,7 +5510,7 @@ fn step_86() -> Unit raise {
     ),
     t579,
   )
-  ring_inv_subfield_generated_c.set(
+  thm_store.set("RING_INV_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, field(subfield_generated(r, s)) && IN(x, ring_carrier(subfield_generated(r, s))) && !(x == ring_0(r)) → ring_inv(subfield_generated(r, s), x) == ring_inv(r, x)"),
       t580,
@@ -5930,14 +5519,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let ring_inv_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INV_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_INV_SUBFIELD_GENERATED`
 pub fn ring_inv_subfield_generated() -> @kernel.Thm {
-  ring_inv_subfield_generated_c.get()
+  thm_store.get("RING_INV_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5951,7 +5535,7 @@ fn step_87() -> Unit raise {
       ring_inv_subfield_generated(),
     ]),
   )
-  ring_inv_in_subfield_generated_c.set(
+  thm_store.set("RING_INV_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, field(subfield_generated(r, s)) && IN(x, ring_carrier(subfield_generated(r, s))) → IN(ring_inv(r, x), ring_carrier(subfield_generated(r, s)))"),
       t581,
@@ -5960,14 +5544,9 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let ring_inv_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INV_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_INV_IN_SUBFIELD_GENERATED`
 pub fn ring_inv_in_subfield_generated() -> @kernel.Thm {
-  ring_inv_in_subfield_generated_c.get()
+  thm_store.get("RING_INV_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -5980,7 +5559,7 @@ fn step_88() -> Unit raise {
       ring_inv_in_subfield_generated(),
     ]),
   )
-  ring_div_in_subfield_generated_c.set(
+  thm_store.set("RING_DIV_IN_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, ∀ y : A, field(subfield_generated(r, s)) && IN(x, ring_carrier(subfield_generated(r, s))) && IN(y, ring_carrier(subfield_generated(r, s))) → IN(ring_div(r, x, y), ring_carrier(subfield_generated(r, s)))"),
       t582,
@@ -5989,14 +5568,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let ring_div_in_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DIV_IN_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_DIV_IN_SUBFIELD_GENERATED`
 pub fn ring_div_in_subfield_generated() -> @kernel.Thm {
-  ring_div_in_subfield_generated_c.get()
+  thm_store.get("RING_DIV_IN_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -6304,7 +5878,7 @@ fn step_89() -> Unit raise {
     ),
     t618,
   )
-  subfield_generated_induct_c.set(
+  thm_store.set("SUBFIELD_GENERATED_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ P : (A) -> Bool, ∀ s : (A) -> Bool, field(subfield_generated(r, s)) && (∀ x : A, IN(x, ring_carrier(r)) && IN(x, s) → P(x)) && P(ring_0(r)) && P(ring_1(r)) && (∀ x : A, IN(x, ring_carrier(r)) && P(x) → P(ring_neg(r, x))) && (∀ x : A, IN(x, ring_carrier(r)) && !(x == ring_0(r)) && P(x) → P(ring_inv(r, x))) && (∀ x : A, ∀ y : A, IN(x, ring_carrier(r)) && IN(y, ring_carrier(r)) && P(x) && P(y) → P(ring_add(r, x, y))) && (∀ x : A, ∀ y : A, IN(x, ring_carrier(r)) && IN(y, ring_carrier(r)) && P(x) && P(y) → P(ring_mul(r, x, y))) → (∀ x : A, IN(x, ring_carrier(subfield_generated(r, s))) → P(x))"),
       t619,
@@ -6313,14 +5887,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let subfield_generated_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_INDUCT",
-)
-
-///|
 /// `SUBFIELD_GENERATED_INDUCT`
 pub fn subfield_generated_induct() -> @kernel.Thm {
-  subfield_generated_induct_c.get()
+  thm_store.get("SUBFIELD_GENERATED_INDUCT")
 }
 
 ///|
@@ -6333,7 +5902,7 @@ fn step_90() -> Unit raise {
       @bool.conjunct2(subfield_generated_v1()),
     ]),
   )
-  poly_const_subfield_generated_c.set(
+  thm_store.set("POLY_CONST_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, (poly_const : (Ring[A], A, (V) -> Num) -> A)(subfield_generated(r, s)) == (poly_const : (Ring[A], A, (V) -> Num) -> A)(r)"),
       t620,
@@ -6342,14 +5911,9 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let poly_const_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_CONST_SUBFIELD_GENERATED",
-)
-
-///|
 /// `POLY_CONST_SUBFIELD_GENERATED`
 pub fn poly_const_subfield_generated() -> @kernel.Thm {
-  poly_const_subfield_generated_c.get()
+  thm_store.get("POLY_CONST_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -6364,7 +5928,7 @@ fn step_91() -> Unit raise {
     ),
     t621,
   )
-  poly_subfield_generated_clauses_c.set(
+  thm_store.set("POLY_SUBFIELD_GENERATED_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ring_0(poly_ring(subfield_generated(r, s), v)) == ring_0(poly_ring(r, v))) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ring_1(poly_ring(subfield_generated(r, s), v)) == ring_1(poly_ring(r, v))) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ring_neg(poly_ring(subfield_generated(r, s), v)) == ring_neg(poly_ring(r, v))) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ring_add(poly_ring(subfield_generated(r, s), v)) == ring_add(poly_ring(r, v))) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ∀ p : ((V) -> Num) -> A, ∀ q : ((V) -> Num) -> A, (∀ m : (V) -> Num, IN(p(m), ring_carrier(subfield_generated(r, s)))) && (∀ m : (V) -> Num, IN(q(m), ring_carrier(subfield_generated(r, s)))) → ring_mul(poly_ring(subfield_generated(r, s), v), p, q) == ring_mul(poly_ring(r, v), p, q)) && (∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ring_sub(poly_ring(subfield_generated(r, s), v)) == ring_sub(poly_ring(r, v)))"),
       t622,
@@ -6373,14 +5937,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let poly_subfield_generated_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SUBFIELD_GENERATED_CLAUSES",
-)
-
-///|
 /// `POLY_SUBFIELD_GENERATED_CLAUSES`
 pub fn poly_subfield_generated_clauses() -> @kernel.Thm {
-  poly_subfield_generated_clauses_c.get()
+  thm_store.get("POLY_SUBFIELD_GENERATED_CLAUSES")
 }
 
 ///|
@@ -6728,7 +6287,7 @@ fn step_92() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t659,
   )
-  field_subfield_generated_units_c.set(
+  thm_store.set("FIELD_SUBFIELD_GENERATED_UNITS",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, field(subfield_generated(r, s)) == (!trivial_ring(r) && (∀ x : A, IN(x, ring_carrier(subring_generated(r, s))) && !(x == ring_0(r)) → ring_unit(r, x)))"),
       t660,
@@ -6737,14 +6296,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let field_subfield_generated_units_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SUBFIELD_GENERATED_UNITS",
-)
-
-///|
 /// `FIELD_SUBFIELD_GENERATED_UNITS`
 pub fn field_subfield_generated_units() -> @kernel.Thm {
-  field_subfield_generated_units_c.get()
+  thm_store.get("FIELD_SUBFIELD_GENERATED_UNITS")
 }
 
 ///|
@@ -7006,7 +6560,7 @@ fn step_93() -> Unit raise {
     ),
     t709,
   )
-  subfield_generated_subring_quotients_c.set(
+  thm_store.set("SUBFIELD_GENERATED_SUBRING_QUOTIENTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, !trivial_ring(r) && (∀ x : A, IN(x, ring_carrier(subring_generated(r, s))) && !(x == ring_0(r)) → ring_unit(r, x)) → subfield_generated(r, s) == subring_generated(r, {ring_div(r, x, y) | x : A, y : A | IN(x, ring_carrier(subring_generated(r, s))) && IN(y, ring_carrier(subring_generated(r, s))) && !(y == ring_0(r))})"),
       t710,
@@ -7015,14 +6569,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let subfield_generated_subring_quotients_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_SUBRING_QUOTIENTS",
-)
-
-///|
 /// `SUBFIELD_GENERATED_SUBRING_QUOTIENTS`
 pub fn subfield_generated_subring_quotients() -> @kernel.Thm {
-  subfield_generated_subring_quotients_c.get()
+  thm_store.get("SUBFIELD_GENERATED_SUBRING_QUOTIENTS")
 }
 
 ///|
@@ -7054,7 +6603,7 @@ fn step_94() -> Unit raise {
     ),
     t714,
   )
-  ring_carrier_subfield_generated_subring_quotients_c.set(
+  thm_store.set("RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, !trivial_ring(r) && (∀ x : A, IN(x, ring_carrier(subring_generated(r, s))) && !(x == ring_0(r)) → ring_unit(r, x)) → ring_carrier(subfield_generated(r, s)) == {ring_div(r, x, y) | x : A, y : A | IN(x, ring_carrier(subring_generated(r, s))) && IN(y, ring_carrier(subring_generated(r, s))) && !(y == ring_0(r))}"),
       t715,
@@ -7063,14 +6612,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let ring_carrier_subfield_generated_subring_quotients_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS",
-)
-
-///|
 /// `RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS`
 pub fn ring_carrier_subfield_generated_subring_quotients() -> @kernel.Thm {
-  ring_carrier_subfield_generated_subring_quotients_c.get()
+  thm_store.get("RING_CARRIER_SUBFIELD_GENERATED_SUBRING_QUOTIENTS")
 }
 
 ///|
@@ -7217,7 +6761,7 @@ fn step_95() -> Unit raise {
     ),
     t728,
   )
-  subfield_generated_quotients_c.set(
+  thm_store.set("SUBFIELD_GENERATED_QUOTIENTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, field(subfield_generated(r, s)) && IN(x, ring_carrier(subfield_generated(r, s))) → (∃ a : A, ∃ b : A, IN(a, ring_carrier(subring_generated(r, s))) && IN(b, ring_carrier(subring_generated(r, s))) && !(b == ring_0(r)) && ring_div(r, a, b) == x)"),
       t729,
@@ -7226,14 +6770,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let subfield_generated_quotients_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_GENERATED_QUOTIENTS",
-)
-
-///|
 /// `SUBFIELD_GENERATED_QUOTIENTS`
 pub fn subfield_generated_quotients() -> @kernel.Thm {
-  subfield_generated_quotients_c.get()
+  thm_store.get("SUBFIELD_GENERATED_QUOTIENTS")
 }
 
 ///|
@@ -7863,7 +7402,7 @@ fn step_96() -> Unit raise {
     ),
     t791,
   )
-  finite_subset_subfield_generated_denominator_c.set(
+  thm_store.set("FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ d : (A) -> Bool, field(subfield_generated(r, s)) && FINITE(d) && SUBSET(d, ring_carrier(subfield_generated(r, s))) → (∃ c : A, IN(c, ring_carrier(subring_generated(r, s))) && !(c == ring_0(r)) && (∀ x : A, IN(x, d) → IN(ring_mul(r, c, x), ring_carrier(subring_generated(r, s)))))"),
       t792,
@@ -7872,14 +7411,9 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let finite_subset_subfield_generated_denominator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR",
-)
-
-///|
 /// `FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR`
 pub fn finite_subset_subfield_generated_denominator() -> @kernel.Thm {
-  finite_subset_subfield_generated_denominator_c.get()
+  thm_store.get("FINITE_SUBSET_SUBFIELD_GENERATED_DENOMINATOR")
 }
 
 ///|
@@ -8313,7 +7847,7 @@ fn step_97() -> Unit raise {
     ),
     t849,
   )
-  poly_over_subfield_generated_denominator_c.set(
+  thm_store.set("POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ v : (V) -> Bool, ∀ p : ((V) -> Num) -> A, field(subfield_generated(r, s)) && IN(p, ring_carrier(poly_ring(subfield_generated(r, s), v))) → (∃ d : A, IN(d, ring_carrier(subring_generated(r, s))) && !(d == ring_0(r)) && IN(poly_mul(r, poly_const(r, d), p), ring_carrier(poly_ring(subring_generated(r, s), v))))"),
       t850,
@@ -8322,14 +7856,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let poly_over_subfield_generated_denominator_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR",
-)
-
-///|
 /// `POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR`
 pub fn poly_over_subfield_generated_denominator() -> @kernel.Thm {
-  poly_over_subfield_generated_denominator_c.get()
+  thm_store.get("POLY_OVER_SUBFIELD_GENERATED_DENOMINATOR")
 }
 
 ///|
@@ -8997,7 +8526,7 @@ fn step_98() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t851),
     t929,
   )
-  in_subfield_generated_finitary_c.set(
+  thm_store.set("IN_SUBFIELD_GENERATED_FINITARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ s : (A) -> Bool, ∀ x : A, IN(x, ring_carrier(subfield_generated(r, s))) → (∃ t : (A) -> Bool, FINITE(t) && SUBSET(t, s) && IN(x, ring_carrier(subfield_generated(r, t))))"),
       t930,
@@ -9006,14 +8535,9 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let in_subfield_generated_finitary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IN_SUBFIELD_GENERATED_FINITARY",
-)
-
-///|
 /// `IN_SUBFIELD_GENERATED_FINITARY`
 pub fn in_subfield_generated_finitary() -> @kernel.Thm {
-  in_subfield_generated_finitary_c.get()
+  thm_store.get("IN_SUBFIELD_GENERATED_FINITARY")
 }
 
 ///|
@@ -9027,7 +8551,7 @@ fn step_99() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t931),
     t932,
   )
-  prime_subfield_minimal_c.set(
+  thm_store.set("PRIME_SUBFIELD_MINIMAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ s : (A) -> Bool, subfield_of(s, k) → SUBSET(ring_carrier(subfield_generated(k, {ring_0(k)})), s)"),
       t933,
@@ -9036,14 +8560,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let prime_subfield_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_SUBFIELD_MINIMAL",
-)
-
-///|
 /// `PRIME_SUBFIELD_MINIMAL`
 pub fn prime_subfield_minimal() -> @kernel.Thm {
-  prime_subfield_minimal_c.get()
+  thm_store.get("PRIME_SUBFIELD_MINIMAL")
 }
 
 ///|
@@ -9061,7 +8580,7 @@ fn step_100() -> Unit raise {
     ),
     t935,
   )
-  prime_subfield_eq_subring_c.set(
+  thm_store.set("PRIME_SUBFIELD_EQ_SUBRING",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], prime(ring_char(k)) → ring_carrier(subfield_generated(k, {ring_0(k)})) == {ring_of_int(k, (n : Int)) | IN(n, UNIV)}"),
       t936,
@@ -9070,14 +8589,9 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let prime_subfield_eq_subring_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_SUBFIELD_EQ_SUBRING",
-)
-
-///|
 /// `PRIME_SUBFIELD_EQ_SUBRING`
 pub fn prime_subfield_eq_subring() -> @kernel.Thm {
-  prime_subfield_eq_subring_c.get()
+  thm_store.get("PRIME_SUBFIELD_EQ_SUBRING")
 }
 
 ///|
@@ -9090,7 +8604,7 @@ fn step_101() -> Unit raise {
       @ringtheory.field_imp_integral_domain(),
     ]),
   )
-  frobenius_fixed_field_c.set(
+  thm_store.set("FROBENIUS_FIXED_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], field(k) && prime(ring_char(k)) → {(x : A) | IN(x, ring_carrier(k)) && ring_pow(k, x, ring_char(k)) == x} == ring_carrier(subfield_generated(k, {ring_0(k)}))"),
       t937,
@@ -9099,20 +8613,15 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let frobenius_fixed_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FROBENIUS_FIXED_FIELD",
-)
-
-///|
 /// `FROBENIUS_FIXED_FIELD`
 pub fn frobenius_fixed_field() -> @kernel.Thm {
-  frobenius_fixed_field_c.get()
+  thm_store.get("FROBENIUS_FIXED_FIELD")
 }
 
 ///|
 /// field_extension
 fn step_102() -> Unit raise {
-  field_extension_c.set(
+  thm_store.set("field_extension",
     @pair.new_definition(
       @term_syntax.parse_term("(field_extension : ((Ring[A], Ring[B]), (A) -> B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B)) == (field(k) && field(l) && ring_monomorphism((k, l), h))"),
     ),
@@ -9120,21 +8629,16 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "field_extension",
-)
-
-///|
 /// `field_extension`
 pub fn field_extension() -> @kernel.Thm {
-  field_extension_c.get()
+  thm_store.get("field_extension")
 }
 
 ///|
 /// FIELD_EXTENSION_IMP_MONOMORPHISM
 fn step_103() -> Unit raise {
   let t938 = @simp.simp_tac(@list.List([field_extension()]))
-  field_extension_imp_monomorphism_c.set(
+  thm_store.set("FIELD_EXTENSION_IMP_MONOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → ring_monomorphism((k, l), h)"),
       t938,
@@ -9143,14 +8647,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let field_extension_imp_monomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_IMP_MONOMORPHISM",
-)
-
-///|
 /// `FIELD_EXTENSION_IMP_MONOMORPHISM`
 pub fn field_extension_imp_monomorphism() -> @kernel.Thm {
-  field_extension_imp_monomorphism_c.get()
+  thm_store.get("FIELD_EXTENSION_IMP_MONOMORPHISM")
 }
 
 ///|
@@ -9159,7 +8658,7 @@ fn step_104() -> Unit raise {
   let t939 = @simp.simp_tac(
     @list.List([field_extension(), @ringtheory.ring_monomorphism()]),
   )
-  field_extension_imp_homomorphism_c.set(
+  thm_store.set("FIELD_EXTENSION_IMP_HOMOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → ring_homomorphism((k, l), h)"),
       t939,
@@ -9168,14 +8667,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let field_extension_imp_homomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_IMP_HOMOMORPHISM",
-)
-
-///|
 /// `FIELD_EXTENSION_IMP_HOMOMORPHISM`
 pub fn field_extension_imp_homomorphism() -> @kernel.Thm {
-  field_extension_imp_homomorphism_c.get()
+  thm_store.get("FIELD_EXTENSION_IMP_HOMOMORPHISM")
 }
 
 ///|
@@ -9187,7 +8681,7 @@ fn step_105() -> Unit raise {
       @ringtheory.ring_homomorphism(),
     ]),
   )
-  field_extension_imp_subset_c.set(
+  thm_store.set("FIELD_EXTENSION_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → SUBSET(IMAGE(h, ring_carrier(k)), ring_carrier(l))"),
       t940,
@@ -9196,14 +8690,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let field_extension_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_IMP_SUBSET",
-)
-
-///|
 /// `FIELD_EXTENSION_IMP_SUBSET`
 pub fn field_extension_imp_subset() -> @kernel.Thm {
-  field_extension_imp_subset_c.get()
+  thm_store.get("FIELD_EXTENSION_IMP_SUBSET")
 }
 
 ///|
@@ -9220,7 +8709,7 @@ fn step_106() -> Unit raise {
     ),
     t941,
   )
-  field_extension_carrier_c.set(
+  thm_store.set("FIELD_EXTENSION_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : A, field_extension((k, l), h) && IN(x, ring_carrier(k)) → IN(h(x), ring_carrier(l))"),
       t942,
@@ -9229,14 +8718,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let field_extension_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_CARRIER",
-)
-
-///|
 /// `FIELD_EXTENSION_CARRIER`
 pub fn field_extension_carrier() -> @kernel.Thm {
-  field_extension_carrier_c.get()
+  thm_store.get("FIELD_EXTENSION_CARRIER")
 }
 
 ///|
@@ -9248,7 +8732,7 @@ fn step_107() -> Unit raise {
       @ringtheory.ring_monomorphism_from_subring_generated(),
     ]),
   )
-  field_extension_from_subring_generated_c.set(
+  thm_store.set("FIELD_EXTENSION_FROM_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) && field(subring_generated(k, (s : (A) -> Bool))) → field_extension((subring_generated(k, s), l), h)"),
       t943,
@@ -9257,14 +8741,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let field_extension_from_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_FROM_SUBRING_GENERATED",
-)
-
-///|
 /// `FIELD_EXTENSION_FROM_SUBRING_GENERATED`
 pub fn field_extension_from_subring_generated() -> @kernel.Thm {
-  field_extension_from_subring_generated_c.get()
+  thm_store.get("FIELD_EXTENSION_FROM_SUBRING_GENERATED")
 }
 
 ///|
@@ -9275,7 +8754,7 @@ fn step_108() -> Unit raise {
     @simp.rewrite_tac(@list.List([field_extension()])),
     t944,
   )
-  field_extension_eq_c.set(
+  thm_store.set("FIELD_EXTENSION_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (A) -> B, ∀ f' : (A) -> B, field_extension((k, l), f) && (∀ x : A, IN(x, ring_carrier(k)) → f'(x) == f(x)) → field_extension((k, l), f')"),
       t945,
@@ -9284,14 +8763,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let field_extension_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_EQ",
-)
-
-///|
 /// `FIELD_EXTENSION_EQ`
 pub fn field_extension_eq() -> @kernel.Thm {
-  field_extension_eq_c.get()
+  thm_store.get("FIELD_EXTENSION_EQ")
 }
 
 ///|
@@ -9300,7 +8774,7 @@ fn step_109() -> Unit raise {
   let t946 = @simp.rewrite_tac(
     @list.List([field_extension(), @ringtheory.ring_monomorphism_i()]),
   )
-  field_extension_refl_c.set(
+  thm_store.set("FIELD_EXTENSION_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], field_extension((k, k), I) == field(k)"),
       t946,
@@ -9309,14 +8783,9 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-let field_extension_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_REFL",
-)
-
-///|
 /// `FIELD_EXTENSION_REFL`
 pub fn field_extension_refl() -> @kernel.Thm {
-  field_extension_refl_c.get()
+  thm_store.get("FIELD_EXTENSION_REFL")
 }
 
 ///|
@@ -9329,7 +8798,7 @@ fn step_110() -> Unit raise {
     @simp.simp_tac(@list.List([field_extension()])),
     t947,
   )
-  field_extension_trans_c.set(
+  thm_store.set("FIELD_EXTENSION_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], field_extension((k, l), f) && field_extension((l, m), g) → field_extension((k, m), o(g, f))"),
       t948,
@@ -9338,14 +8807,9 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-let field_extension_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_TRANS",
-)
-
-///|
 /// `FIELD_EXTENSION_TRANS`
 pub fn field_extension_trans() -> @kernel.Thm {
-  field_extension_trans_c.get()
+  thm_store.get("FIELD_EXTENSION_TRANS")
 }
 
 ///|
@@ -9425,7 +8889,7 @@ fn step_111() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t954),
     t955,
   )
-  field_extension_trans_i_c.set(
+  thm_store.set("FIELD_EXTENSION_TRANS_I",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[A], ∀ m : Ring[A], field_extension((k, l), I) && field_extension((l, m), I) → field_extension((k, m), I)"),
       t956,
@@ -9434,14 +8898,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let field_extension_trans_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_TRANS_I",
-)
-
-///|
 /// `FIELD_EXTENSION_TRANS_I`
 pub fn field_extension_trans_i() -> @kernel.Thm {
-  field_extension_trans_i_c.get()
+  thm_store.get("FIELD_EXTENSION_TRANS_I")
 }
 
 ///|
@@ -9458,7 +8917,7 @@ fn step_112() -> Unit raise {
     @simp.rewrite_tac(@list.List([field_extension()])),
     t957,
   )
-  field_extension_isomorphism_c.set(
+  thm_store.set("FIELD_EXTENSION_ISOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], (field(k) || field(l)) && ring_isomorphism((k, l), f) → field_extension((k, l), f)"),
       t958,
@@ -9467,14 +8926,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let field_extension_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_ISOMORPHISM",
-)
-
-///|
 /// `FIELD_EXTENSION_ISOMORPHISM`
 pub fn field_extension_isomorphism() -> @kernel.Thm {
-  field_extension_isomorphism_c.get()
+  thm_store.get("FIELD_EXTENSION_ISOMORPHISM")
 }
 
 ///|
@@ -9507,7 +8961,7 @@ fn step_113() -> Unit raise {
     ),
     t962,
   )
-  field_extension_subring_generated_c.set(
+  thm_store.set("FIELD_EXTENSION_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : Ring[A], ∀ k : (A) -> Bool, field_extension((subring_generated(l, k), l), I) == (field(l) && subfield_of(ring_carrier(subring_generated(l, k)), l))"),
       t963,
@@ -9516,14 +8970,9 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let field_extension_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_SUBRING_GENERATED",
-)
-
-///|
 /// `FIELD_EXTENSION_SUBRING_GENERATED`
 pub fn field_extension_subring_generated() -> @kernel.Thm {
-  field_extension_subring_generated_c.get()
+  thm_store.get("FIELD_EXTENSION_SUBRING_GENERATED")
 }
 
 ///|
@@ -9536,7 +8985,7 @@ fn step_114() -> Unit raise {
     @simp.rewrite_tac(@list.List([field_extension(), subfield_of()])),
     t964,
   )
-  field_extension_into_subring_generated_c.set(
+  thm_store.set("FIELD_EXTENSION_INTO_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) && subfield_of(s, l) && SUBSET(IMAGE(h, ring_carrier(k)), s) → field_extension((k, subring_generated(l, s)), h)"),
       t965,
@@ -9545,14 +8994,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let field_extension_into_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_INTO_SUBRING_GENERATED",
-)
-
-///|
 /// `FIELD_EXTENSION_INTO_SUBRING_GENERATED`
 pub fn field_extension_into_subring_generated() -> @kernel.Thm {
-  field_extension_into_subring_generated_c.get()
+  thm_store.get("FIELD_EXTENSION_INTO_SUBRING_GENERATED")
 }
 
 ///|
@@ -9565,7 +9009,7 @@ fn step_115() -> Unit raise {
       field_extension_into_subring_generated(),
     ]),
   )
-  field_extension_into_subfield_generated_c.set(
+  thm_store.set("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) && subfield_of(s, l) && SUBSET(IMAGE(h, ring_carrier(k)), s) → field_extension((k, subfield_generated(l, s)), h)"),
       t966,
@@ -9574,14 +9018,9 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-let field_extension_into_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_INTO_SUBFIELD_GENERATED",
-)
-
-///|
 /// `FIELD_EXTENSION_INTO_SUBFIELD_GENERATED`
 pub fn field_extension_into_subfield_generated() -> @kernel.Thm {
-  field_extension_into_subfield_generated_c.get()
+  thm_store.get("FIELD_EXTENSION_INTO_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -9858,7 +9297,7 @@ fn step_116() -> Unit raise {
     ),
     t997,
   )
-  kronecker_field_extension_c.set(
+  thm_store.set("KRONECKER_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ j : (((Unit) -> Num) -> A) -> Bool, field(k) && maximal_ideal(poly_ring(k, UNIV), j) → field_extension((k, quotient_ring(poly_ring(k, UNIV), j)), o(ring_coset(poly_ring(k, UNIV), j), poly_const(k)))"),
       t998,
@@ -9867,14 +9306,9 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-let kronecker_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "KRONECKER_FIELD_EXTENSION",
-)
-
-///|
 /// `KRONECKER_FIELD_EXTENSION`
 pub fn kronecker_field_extension() -> @kernel.Thm {
-  kronecker_field_extension_c.get()
+  thm_store.get("KRONECKER_FIELD_EXTENSION")
 }
 
 ///|
@@ -11400,7 +10834,7 @@ fn step_117() -> Unit raise {
     ),
     t1145,
   )
-  kronecker_simple_field_extension_c.set(
+  thm_store.set("KRONECKER_SIMPLE_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, field(k) && IN(p, ring_carrier(poly_ring(k, UNIV))) && !(poly_deg(k, p) == 0) && !(∃ x : A, IN(x, ring_carrier(k)) && poly_eval(k, p, x) == ring_0(k)) → (∃ l : Ring[(((Unit) -> Num) -> A) -> Bool], ∃ h : (A, ((Unit) -> Num) -> A) -> Bool, ∃ z : (((Unit) -> Num) -> A) -> Bool, field_extension((k, l), h) && IN(z, ring_carrier(l)) && !IN(z, IMAGE(h, ring_carrier(k))) && subring_generated(l, INSERT(z, IMAGE(h, ring_carrier(k)))) == l && poly_eval(l, o(h, p), z) == ring_0(l))"),
       t1146,
@@ -11409,14 +10843,9 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-let kronecker_simple_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "KRONECKER_SIMPLE_FIELD_EXTENSION",
-)
-
-///|
 /// `KRONECKER_SIMPLE_FIELD_EXTENSION`
 pub fn kronecker_simple_field_extension() -> @kernel.Thm {
-  kronecker_simple_field_extension_c.get()
+  thm_store.get("KRONECKER_SIMPLE_FIELD_EXTENSION")
 }
 
 ///|
@@ -11487,7 +10916,7 @@ fn step_118() -> Unit raise {
     ),
     t1157,
   )
-  coprime_poly_no_common_root_c.set(
+  thm_store.set("COPRIME_POLY_NO_COMMON_ROOT",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ h : (A) -> B, ∀ p : ((Unit) -> Num) -> A, ∀ q : ((Unit) -> Num) -> A, field_extension((k, l), h) && ring_coprime(poly_ring(k, UNIV), (p, q)) → !(∃ x : B, IN(x, ring_carrier(l)) && poly_eval(l, o(h, p), x) == ring_0(l) && poly_eval(l, o(h, q), x) == ring_0(l))"),
       t1158,
@@ -11496,14 +10925,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let coprime_poly_no_common_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_POLY_NO_COMMON_ROOT",
-)
-
-///|
 /// `COPRIME_POLY_NO_COMMON_ROOT`
 pub fn coprime_poly_no_common_root() -> @kernel.Thm {
-  coprime_poly_no_common_root_c.get()
+  thm_store.get("COPRIME_POLY_NO_COMMON_ROOT")
 }
 
 ///|
@@ -11532,7 +10956,7 @@ fn step_119() -> Unit raise {
     ),
     t1166,
   )
-  coprime_poly_no_common_root_i_c.set(
+  thm_store.set("COPRIME_POLY_NO_COMMON_ROOT_I",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ E : Ring[A], ∀ p : ((Unit) -> Num) -> A, ∀ q : ((Unit) -> Num) -> A, field_extension((k, E), I) && ring_coprime(poly_ring(k, UNIV), (p, q)) → !(∃ x : A, IN(x, ring_carrier(E)) && poly_eval(E, p, x) == ring_0(E) && poly_eval(E, q, x) == ring_0(E))"),
       t1167,
@@ -11541,47 +10965,27 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let coprime_poly_no_common_root_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_POLY_NO_COMMON_ROOT_I",
-)
-
-///|
 /// `COPRIME_POLY_NO_COMMON_ROOT_I`
 pub fn coprime_poly_no_common_root_i() -> @kernel.Thm {
-  coprime_poly_no_common_root_i_c.get()
+  thm_store.get("COPRIME_POLY_NO_COMMON_ROOT_I")
 }
-
-///|
-let ring_span_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ring_span_RULES",
-)
 
 ///|
 /// `ring_span_RULES`
 pub fn ring_span_rules() -> @kernel.Thm {
-  ring_span_rules_c.get()
+  thm_store.get("ring_span_RULES")
 }
-
-///|
-let ring_span_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ring_span_INDUCT",
-)
 
 ///|
 /// `ring_span_INDUCT`
 pub fn ring_span_induct() -> @kernel.Thm {
-  ring_span_induct_c.get()
+  thm_store.get("ring_span_INDUCT")
 }
-
-///|
-let ring_span_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ring_span_CASES",
-)
 
 ///|
 /// `ring_span_CASES`
 pub fn ring_span_cases() -> @kernel.Thm {
-  ring_span_cases_c.get()
+  thm_store.get("ring_span_CASES")
 }
 
 ///|
@@ -11609,9 +11013,9 @@ fn step_120() -> Unit raise {
       ring_span_rules,
       tail=More(ring_span_induct, tail=More(ring_span_cases, tail=Empty))
     ) => {
-      ring_span_rules_c.set(ring_span_rules)
-      ring_span_induct_c.set(ring_span_induct)
-      ring_span_cases_c.set(ring_span_cases)
+      thm_store.set("ring_span_RULES", ring_span_rules)
+      thm_store.set("ring_span_INDUCT", ring_span_induct)
+      thm_store.set("ring_span_CASES", ring_span_cases)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:1430:4")
@@ -11619,39 +11023,27 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-let ring_span_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_0")
-
-///|
 /// `RING_SPAN_0`
 pub fn ring_span_0() -> @kernel.Thm {
-  ring_span_0_c.get()
+  thm_store.get("RING_SPAN_0")
 }
-
-///|
-let ring_span_inc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_INC")
 
 ///|
 /// `RING_SPAN_INC`
 pub fn ring_span_inc() -> @kernel.Thm {
-  ring_span_inc_c.get()
+  thm_store.get("RING_SPAN_INC")
 }
-
-///|
-let ring_span_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_ADD")
 
 ///|
 /// `RING_SPAN_ADD`
 pub fn ring_span_add() -> @kernel.Thm {
-  ring_span_add_c.get()
+  thm_store.get("RING_SPAN_ADD")
 }
-
-///|
-let ring_span_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_MUL")
 
 ///|
 /// `RING_SPAN_MUL`
 pub fn ring_span_mul() -> @kernel.Thm {
-  ring_span_mul_c.get()
+  thm_store.get("RING_SPAN_MUL")
 }
 
 ///|
@@ -11670,10 +11062,10 @@ fn step_121() -> Unit raise {
         tail=More(ring_span_add, tail=More(ring_span_mul, tail=Empty))
       )
     ) => {
-      ring_span_0_c.set(ring_span_0)
-      ring_span_inc_c.set(ring_span_inc)
-      ring_span_add_c.set(ring_span_add)
-      ring_span_mul_c.set(ring_span_mul)
+      thm_store.set("RING_SPAN_0", ring_span_0)
+      thm_store.set("RING_SPAN_INC", ring_span_inc)
+      thm_store.set("RING_SPAN_ADD", ring_span_add)
+      thm_store.set("RING_SPAN_MUL", ring_span_mul)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:1443:4")
@@ -11699,7 +11091,7 @@ fn step_122() -> Unit raise {
     ),
     t1180,
   )
-  ring_span_subset_c.set(
+  thm_store.set("RING_SPAN_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(ring_span((k, l), h, s), ring_carrier(l))"),
       t1181,
@@ -11708,21 +11100,16 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let ring_span_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUBSET",
-)
-
-///|
 /// `RING_SPAN_SUBSET`
 pub fn ring_span_subset() -> @kernel.Thm {
-  ring_span_subset_c.get()
+  thm_store.get("RING_SPAN_SUBSET")
 }
 
 ///|
 /// RING_SPAN_SUPERSET_GEN
 fn step_123() -> Unit raise {
   let t1182 = @sets.set_tac(@list.List([ring_span_inc()]))
-  ring_span_superset_gen_c.set(
+  thm_store.set("RING_SPAN_SUPERSET_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(INTER(ring_carrier(l), s), ring_span((k, l), h, s))"),
       t1182,
@@ -11731,21 +11118,16 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let ring_span_superset_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUPERSET_GEN",
-)
-
-///|
 /// `RING_SPAN_SUPERSET_GEN`
 pub fn ring_span_superset_gen() -> @kernel.Thm {
-  ring_span_superset_gen_c.get()
+  thm_store.get("RING_SPAN_SUPERSET_GEN")
 }
 
 ///|
 /// RING_SPAN_SUPERSET
 fn step_124() -> Unit raise {
   let t1183 = @sets.set_tac(@list.List([ring_span_superset_gen()]))
-  ring_span_superset_c.set(
+  thm_store.set("RING_SPAN_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(s, ring_carrier(l)) → SUBSET(s, ring_span((k, l), h, s))"),
       t1183,
@@ -11754,21 +11136,16 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let ring_span_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUPERSET",
-)
-
-///|
 /// `RING_SPAN_SUPERSET`
 pub fn ring_span_superset() -> @kernel.Thm {
-  ring_span_superset_c.get()
+  thm_store.get("RING_SPAN_SUPERSET")
 }
 
 ///|
 /// RING_SPAN_SUPERSET_EQ
 fn step_125() -> Unit raise {
   let t1184 = @sets.set_tac(@list.List([ring_span_inc(), ring_span_subset()]))
-  ring_span_superset_eq_c.set(
+  thm_store.set("RING_SPAN_SUPERSET_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(s, ring_span((k, l), h, s)) == SUBSET(s, ring_carrier(l))"),
       t1184,
@@ -11777,14 +11154,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let ring_span_superset_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUPERSET_EQ",
-)
-
-///|
 /// `RING_SPAN_SUPERSET_EQ`
 pub fn ring_span_superset_eq() -> @kernel.Thm {
-  ring_span_superset_eq_c.get()
+  thm_store.get("RING_SPAN_SUPERSET_EQ")
 }
 
 ///|
@@ -11806,7 +11178,7 @@ fn step_126() -> Unit raise {
     ),
     t1188,
   )
-  ring_span_mono_c.set(
+  thm_store.set("RING_SPAN_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, SUBSET(s, t) → SUBSET(ring_span((k, l), h, s), ring_span((k, l), h, t))"),
       t1189,
@@ -11815,12 +11187,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let ring_span_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_MONO")
-
-///|
 /// `RING_SPAN_MONO`
 pub fn ring_span_mono() -> @kernel.Thm {
-  ring_span_mono_c.get()
+  thm_store.get("RING_SPAN_MONO")
 }
 
 ///|
@@ -11851,7 +11220,7 @@ fn step_127() -> Unit raise {
     ),
     t1193,
   )
-  subset_ring_span_c.set(
+  thm_store.set("SUBSET_RING_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, SUBSET(ring_span((k, l), h, s), ring_span((k, l), h, t)) == SUBSET(INTER(ring_carrier(l), s), ring_span((k, l), h, t))"),
       t1194,
@@ -11860,14 +11229,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let subset_ring_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBSET_RING_SPAN",
-)
-
-///|
 /// `SUBSET_RING_SPAN`
 pub fn subset_ring_span() -> @kernel.Thm {
-  subset_ring_span_c.get()
+  thm_store.get("SUBSET_RING_SPAN")
 }
 
 ///|
@@ -11901,7 +11265,7 @@ fn step_128() -> Unit raise {
     ),
     t1198,
   )
-  ring_span_restrict_c.set(
+  thm_store.set("RING_SPAN_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_span((k, l), h, s) == ring_span((k, l), h, INTER(ring_carrier(l), s))"),
       t1199,
@@ -11910,14 +11274,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let ring_span_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_RESTRICT",
-)
-
-///|
 /// `RING_SPAN_RESTRICT`
 pub fn ring_span_restrict() -> @kernel.Thm {
-  ring_span_restrict_c.get()
+  thm_store.get("RING_SPAN_RESTRICT")
 }
 
 ///|
@@ -11939,7 +11298,7 @@ fn step_129() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1200),
     t1201,
   )
-  ring_span_span_c.set(
+  thm_store.set("RING_SPAN_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_span((k, l), h, ring_span((k, l), h, s)) == ring_span((k, l), h, s)"),
       t1202,
@@ -11948,12 +11307,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let ring_span_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_SPAN")
-
-///|
 /// `RING_SPAN_SPAN`
 pub fn ring_span_span() -> @kernel.Thm {
-  ring_span_span_c.get()
+  thm_store.get("RING_SPAN_SPAN")
 }
 
 ///|
@@ -12040,7 +11396,7 @@ fn step_130() -> Unit raise {
     ),
     t1222,
   )
-  ring_span_finitary_c.set(
+  thm_store.set("RING_SPAN_FINITARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, IN(a, ring_span((k, l), h, s)) → (∃ t : (B) -> Bool, FINITE(t) && SUBSET(t, s) && IN(a, ring_span((k, l), h, t)))"),
       t1223,
@@ -12049,14 +11405,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let ring_span_finitary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_FINITARY",
-)
-
-///|
 /// `RING_SPAN_FINITARY`
 pub fn ring_span_finitary() -> @kernel.Thm {
-  ring_span_finitary_c.get()
+  thm_store.get("RING_SPAN_FINITARY")
 }
 
 ///|
@@ -12065,7 +11416,7 @@ fn step_131() -> Unit raise {
   let t1224 = @meson.meson_tac(
     @list.List([@sets.member_not_empty(), ring_span_0()]),
   )
-  ring_span_nonempty_c.set(
+  thm_store.set("RING_SPAN_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, !(ring_span((k, l), h, s) == {})"),
       t1224,
@@ -12074,14 +11425,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let ring_span_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_NONEMPTY",
-)
-
-///|
 /// `RING_SPAN_NONEMPTY`
 pub fn ring_span_nonempty() -> @kernel.Thm {
-  ring_span_nonempty_c.get()
+  thm_store.get("RING_SPAN_NONEMPTY")
 }
 
 ///|
@@ -12095,7 +11441,7 @@ fn step_132() -> Unit raise {
       @sets.subset_refl(),
     ]),
   )
-  ring_span_self_c.set(
+  thm_store.set("RING_SPAN_SELF",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ l : Ring[B], ∀ k : Ring[A], ring_span((k, l), h, ring_carrier(l)) == ring_carrier(l)"),
       t1225,
@@ -12104,12 +11450,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let ring_span_self_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_SELF")
-
-///|
 /// `RING_SPAN_SELF`
 pub fn ring_span_self() -> @kernel.Thm {
-  ring_span_self_c.get()
+  thm_store.get("RING_SPAN_SELF")
 }
 
 ///|
@@ -12160,7 +11503,7 @@ fn step_133() -> Unit raise {
     ),
     t1231,
   )
-  ring_span_empty_c.set(
+  thm_store.set("RING_SPAN_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ring_homomorphism((k, l), h) → ring_span((k, l), h, {}) == {ring_0(l)}"),
       t1232,
@@ -12169,14 +11512,9 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let ring_span_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_EMPTY",
-)
-
-///|
 /// `RING_SPAN_EMPTY`
 pub fn ring_span_empty() -> @kernel.Thm {
-  ring_span_empty_c.get()
+  thm_store.get("RING_SPAN_EMPTY")
 }
 
 ///|
@@ -12246,7 +11584,7 @@ fn step_134() -> Unit raise {
     ),
     t1242,
   )
-  ring_span_neg_c.set(
+  thm_store.set("RING_SPAN_NEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ x : B, ring_homomorphism((k, l), h) && IN(x, ring_span((k, l), h, s)) → IN(ring_neg(l, x), ring_span((k, l), h, s))"),
       t1243,
@@ -12255,12 +11593,9 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-let ring_span_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_NEG")
-
-///|
 /// `RING_SPAN_NEG`
 pub fn ring_span_neg() -> @kernel.Thm {
-  ring_span_neg_c.get()
+  thm_store.get("RING_SPAN_NEG")
 }
 
 ///|
@@ -12269,7 +11604,7 @@ fn step_135() -> Unit raise {
   let t1244 = @meson.meson_tac(
     @list.List([@ringtheory.ring_sub(), ring_span_neg(), ring_span_add()]),
   )
-  ring_span_sub_c.set(
+  thm_store.set("RING_SPAN_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ x : B, ∀ y : B, ring_homomorphism((k, l), h) && IN(x, ring_span((k, l), h, s)) && IN(y, ring_span((k, l), h, s)) → IN(ring_sub(l, x, y), ring_span((k, l), h, s))"),
       t1244,
@@ -12278,12 +11613,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let ring_span_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_SUB")
-
-///|
 /// `RING_SPAN_SUB`
 pub fn ring_span_sub() -> @kernel.Thm {
-  ring_span_sub_c.get()
+  thm_store.get("RING_SPAN_SUB")
 }
 
 ///|
@@ -12310,7 +11642,7 @@ fn step_136() -> Unit raise {
     ),
     t1250,
   )
-  ring_span_sum_c.set(
+  thm_store.set("RING_SPAN_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (K) -> B, ∀ s : (B) -> Bool, ∀ t : (K) -> Bool, (∀ i : K, IN(i, t) → IN(f(i), ring_span((k, l), h, s))) → IN(ring_sum(l, t, f), ring_span((k, l), h, s))"),
       t1251,
@@ -12319,12 +11651,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let ring_span_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_SUM")
-
-///|
 /// `RING_SPAN_SUM`
 pub fn ring_span_sum() -> @kernel.Thm {
-  ring_span_sum_c.get()
+  thm_store.get("RING_SPAN_SUM")
 }
 
 ///|
@@ -12712,7 +12041,7 @@ fn step_137() -> Unit raise {
     ),
     t1309,
   )
-  ring_span_union_c.set(
+  thm_store.set("RING_SPAN_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, ring_homomorphism((k, l), h) → ring_span((k, l), h, UNION(s, t)) == {ring_add(l, x, y) | x : B, y : B | IN(x, ring_span((k, l), h, s)) && IN(y, ring_span((k, l), h, t))}"),
       t1310,
@@ -12721,14 +12050,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let ring_span_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_UNION",
-)
-
-///|
 /// `RING_SPAN_UNION`
 pub fn ring_span_union() -> @kernel.Thm {
-  ring_span_union_c.get()
+  thm_store.get("RING_SPAN_UNION")
 }
 
 ///|
@@ -12871,7 +12195,7 @@ fn step_138() -> Unit raise {
     ),
     t1336,
   )
-  ring_span_sing_c.set(
+  thm_store.set("RING_SPAN_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : B, ring_homomorphism((k, l), h) && IN(x, ring_carrier(l)) → ring_span((k, l), h, {x}) == {ring_mul(l, h((c : A)), x) | IN(c, ring_carrier(k))}"),
       t1337,
@@ -12880,12 +12204,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let ring_span_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_SPAN_SING")
-
-///|
 /// `RING_SPAN_SING`
 pub fn ring_span_sing() -> @kernel.Thm {
-  ring_span_sing_c.get()
+  thm_store.get("RING_SPAN_SING")
 }
 
 ///|
@@ -13450,7 +12771,7 @@ fn step_139() -> Unit raise {
     ),
     t1392,
   )
-  ring_span_exchange_c.set(
+  thm_store.set("RING_SPAN_EXCHANGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, ∀ b : B, field(k) && ring_homomorphism((k, l), h) && IN(a, ring_span((k, l), h, INSERT(b, s))) && !IN(a, ring_span((k, l), h, s)) → IN(b, ring_span((k, l), h, INSERT(a, s)))"),
       t1393,
@@ -13459,14 +12780,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-let ring_span_exchange_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_EXCHANGE",
-)
-
-///|
 /// `RING_SPAN_EXCHANGE`
 pub fn ring_span_exchange() -> @kernel.Thm {
-  ring_span_exchange_c.get()
+  thm_store.get("RING_SPAN_EXCHANGE")
 }
 
 ///|
@@ -13851,7 +13167,7 @@ fn step_140() -> Unit raise {
     ),
     t1438,
   )
-  ring_span_finite_c.set(
+  thm_store.set("RING_SPAN_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_homomorphism((k, l), h) && FINITE(s) && SUBSET(s, ring_carrier(l)) → ring_span((k, l), h, s) == {ring_sum(l, s, (x : B) => ring_mul(l, h(c(x)), x)) | c : (B) -> A | ∀ x : B, IN(x, s) → IN(c(x), ring_carrier(k))}"),
       t1439,
@@ -13860,14 +13176,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let ring_span_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_FINITE",
-)
-
-///|
 /// `RING_SPAN_FINITE`
 pub fn ring_span_finite() -> @kernel.Thm {
-  ring_span_finite_c.get()
+  thm_store.get("RING_SPAN_FINITE")
 }
 
 ///|
@@ -13998,7 +13309,7 @@ fn step_141() -> Unit raise {
     ),
     t1457,
   )
-  ring_span_homomorphic_image_c.set(
+  thm_store.set("RING_SPAN_HOMOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (B) -> Bool, ring_homomorphism((k, l), f) && ring_homomorphism((l, m), g) && SUBSET(s, ring_carrier(l)) → IMAGE(g, ring_span((k, l), f, s)) == ring_span((k, m), o(g, f), IMAGE(g, s))"),
       t1458,
@@ -14007,20 +13318,15 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let ring_span_homomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_HOMOMORPHIC_IMAGE",
-)
-
-///|
 /// `RING_SPAN_HOMOMORPHIC_IMAGE`
 pub fn ring_span_homomorphic_image() -> @kernel.Thm {
-  ring_span_homomorphic_image_c.get()
+  thm_store.get("RING_SPAN_HOMOMORPHIC_IMAGE")
 }
 
 ///|
 /// ring_matroid
 fn step_142() -> Unit raise {
-  ring_matroid_c.set(
+  thm_store.set("ring_matroid",
     @pair.new_definition(
       @term_syntax.parse_term("(ring_matroid : ((Ring[A], Ring[B]), (A) -> B) -> Matroid[B])(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B)) == matroid((ring_carrier(l), ring_span((k, l), h)))"),
     ),
@@ -14028,12 +13334,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let ring_matroid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ring_matroid")
-
-///|
 /// `ring_matroid`
 pub fn ring_matroid() -> @kernel.Thm {
-  ring_matroid_c.get()
+  thm_store.get("ring_matroid")
 }
 
 ///|
@@ -14074,7 +13377,7 @@ fn step_143() -> Unit raise {
     ),
     t1462,
   )
-  ring_matroid_v1_c.set(
+  thm_store.set("RING_MATROID",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field(k) && ring_homomorphism((k, l), h) → matroid_set(ring_matroid((k, l), h)) == ring_carrier(l) && matroid_span(ring_matroid((k, l), h)) == ring_span((k, l), h)"),
       t1463,
@@ -14083,18 +13386,15 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let ring_matroid_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RING_MATROID")
-
-///|
 /// `RING_MATROID`
 pub fn ring_matroid_v1() -> @kernel.Thm {
-  ring_matroid_v1_c.get()
+  thm_store.get("RING_MATROID")
 }
 
 ///|
 /// ring_dependent
 fn step_144() -> Unit raise {
-  ring_dependent_c.set(
+  thm_store.set("ring_dependent",
     @define.define_(
       @term_syntax.parse_term("(ring_dependent : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && (∃ a : B, IN(a, s) && IN(a, ring_span((k, l), h, DELETE(s, a)))))"),
     ),
@@ -14102,18 +13402,15 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let ring_dependent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ring_dependent")
-
-///|
 /// `ring_dependent`
 pub fn ring_dependent() -> @kernel.Thm {
-  ring_dependent_c.get()
+  thm_store.get("ring_dependent")
 }
 
 ///|
 /// ring_independent
 fn step_145() -> Unit raise {
-  ring_independent_c.set(
+  thm_store.set("ring_independent",
     @define.define_(
       @term_syntax.parse_term("(ring_independent : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && !ring_dependent((k, l), h, s))"),
     ),
@@ -14121,20 +13418,15 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-let ring_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ring_independent",
-)
-
-///|
 /// `ring_independent`
 pub fn ring_independent() -> @kernel.Thm {
-  ring_independent_c.get()
+  thm_store.get("ring_independent")
 }
 
 ///|
 /// ring_spanning
 fn step_146() -> Unit raise {
-  ring_spanning_c.set(
+  thm_store.set("ring_spanning",
     @define.define_(
       @term_syntax.parse_term("(ring_spanning : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && ring_span((k, l), h, s) == ring_carrier(l))"),
     ),
@@ -14142,18 +13434,15 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let ring_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ring_spanning")
-
-///|
 /// `ring_spanning`
 pub fn ring_spanning() -> @kernel.Thm {
-  ring_spanning_c.get()
+  thm_store.get("ring_spanning")
 }
 
 ///|
 /// ring_basis
 fn step_147() -> Unit raise {
-  ring_basis_c.set(
+  thm_store.set("ring_basis",
     @define.define_(
       @term_syntax.parse_term("(ring_basis : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (ring_independent((k, l), h, s) && ring_spanning((k, l), h, s))"),
     ),
@@ -14161,19 +13450,16 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-let ring_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ring_basis")
-
-///|
 /// `ring_basis`
 pub fn ring_basis() -> @kernel.Thm {
-  ring_basis_c.get()
+  thm_store.get("ring_basis")
 }
 
 ///|
 /// RING_DEPENDENT_IMP_SUBSET
 fn step_148() -> Unit raise {
   let t1464 = @simp.simp_tac(@list.List([ring_dependent()]))
-  ring_dependent_imp_subset_c.set(
+  thm_store.set("RING_DEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_dependent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t1464,
@@ -14182,21 +13468,16 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-let ring_dependent_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DEPENDENT_IMP_SUBSET",
-)
-
-///|
 /// `RING_DEPENDENT_IMP_SUBSET`
 pub fn ring_dependent_imp_subset() -> @kernel.Thm {
-  ring_dependent_imp_subset_c.get()
+  thm_store.get("RING_DEPENDENT_IMP_SUBSET")
 }
 
 ///|
 /// RING_INDEPENDENT_IMP_SUBSET
 fn step_149() -> Unit raise {
   let t1465 = @simp.simp_tac(@list.List([ring_independent()]))
-  ring_independent_imp_subset_c.set(
+  thm_store.set("RING_INDEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_independent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t1465,
@@ -14205,21 +13486,16 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-let ring_independent_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_IMP_SUBSET",
-)
-
-///|
 /// `RING_INDEPENDENT_IMP_SUBSET`
 pub fn ring_independent_imp_subset() -> @kernel.Thm {
-  ring_independent_imp_subset_c.get()
+  thm_store.get("RING_INDEPENDENT_IMP_SUBSET")
 }
 
 ///|
 /// RING_SPANNING_IMP_SUBSET
 fn step_150() -> Unit raise {
   let t1466 = @simp.simp_tac(@list.List([ring_spanning()]))
-  ring_spanning_imp_subset_c.set(
+  thm_store.set("RING_SPANNING_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_spanning((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t1466,
@@ -14228,21 +13504,16 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-let ring_spanning_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPANNING_IMP_SUBSET",
-)
-
-///|
 /// `RING_SPANNING_IMP_SUBSET`
 pub fn ring_spanning_imp_subset() -> @kernel.Thm {
-  ring_spanning_imp_subset_c.get()
+  thm_store.get("RING_SPANNING_IMP_SUBSET")
 }
 
 ///|
 /// RING_BASIS_IMP_SUBSET
 fn step_151() -> Unit raise {
   let t1467 = @simp.simp_tac(@list.List([ring_independent(), ring_basis()]))
-  ring_basis_imp_subset_c.set(
+  thm_store.set("RING_BASIS_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_basis((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t1467,
@@ -14251,14 +13522,9 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-let ring_basis_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_BASIS_IMP_SUBSET",
-)
-
-///|
 /// `RING_BASIS_IMP_SUBSET`
 pub fn ring_basis_imp_subset() -> @kernel.Thm {
-  ring_basis_imp_subset_c.get()
+  thm_store.get("RING_BASIS_IMP_SUBSET")
 }
 
 ///|
@@ -14281,7 +13547,7 @@ fn step_152() -> Unit raise {
     ),
     t1469,
   )
-  ring_matroid_independent_c.set(
+  thm_store.set("RING_MATROID_INDEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field(k) && ring_homomorphism((k, l), h) → matroid_independent(ring_matroid((k, l), h)) == ring_independent((k, l), h)"),
       t1470,
@@ -14290,14 +13556,9 @@ fn step_152() -> Unit raise {
 }
 
 ///|
-let ring_matroid_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_MATROID_INDEPENDENT",
-)
-
-///|
 /// `RING_MATROID_INDEPENDENT`
 pub fn ring_matroid_independent() -> @kernel.Thm {
-  ring_matroid_independent_c.get()
+  thm_store.get("RING_MATROID_INDEPENDENT")
 }
 
 ///|
@@ -14311,7 +13572,7 @@ fn step_153() -> Unit raise {
       ring_matroid_v1(),
     ]),
   )
-  ring_matroid_spanning_c.set(
+  thm_store.set("RING_MATROID_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field(k) && ring_homomorphism((k, l), h) → matroid_spanning(ring_matroid((k, l), h)) == ring_spanning((k, l), h)"),
       t1471,
@@ -14320,14 +13581,9 @@ fn step_153() -> Unit raise {
 }
 
 ///|
-let ring_matroid_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_MATROID_SPANNING",
-)
-
-///|
 /// `RING_MATROID_SPANNING`
 pub fn ring_matroid_spanning() -> @kernel.Thm {
-  ring_matroid_spanning_c.get()
+  thm_store.get("RING_MATROID_SPANNING")
 }
 
 ///|
@@ -14351,7 +13607,7 @@ fn step_154() -> Unit raise {
     ),
     t1474,
   )
-  ring_matroid_basis_c.set(
+  thm_store.set("RING_MATROID_BASIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field(k) && ring_homomorphism((k, l), h) → matroid_basis(ring_matroid((k, l), h)) == ring_basis((k, l), h)"),
       t1475,
@@ -14360,14 +13616,9 @@ fn step_154() -> Unit raise {
 }
 
 ///|
-let ring_matroid_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_MATROID_BASIS",
-)
-
-///|
 /// `RING_MATROID_BASIS`
 pub fn ring_matroid_basis() -> @kernel.Thm {
-  ring_matroid_basis_c.get()
+  thm_store.get("RING_MATROID_BASIS")
 }
 
 ///|
@@ -14379,7 +13630,7 @@ fn step_155() -> Unit raise {
       @matroids.matroid_basis_exists(),
     ]),
   )
-  ring_basis_exists_c.set(
+  thm_store.set("RING_BASIS_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field(k) && ring_homomorphism((k, l), h) → (∃ b : (B) -> Bool, ring_basis((k, l), h, b))"),
       t1476,
@@ -14388,14 +13639,9 @@ fn step_155() -> Unit raise {
 }
 
 ///|
-let ring_basis_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_BASIS_EXISTS",
-)
-
-///|
 /// `RING_BASIS_EXISTS`
 pub fn ring_basis_exists() -> @kernel.Thm {
-  ring_basis_exists_c.get()
+  thm_store.get("RING_BASIS_EXISTS")
 }
 
 ///|
@@ -14408,7 +13654,7 @@ fn step_156() -> Unit raise {
       ring_matroid_basis(),
     ]),
   )
-  ring_spanning_contains_basis_c.set(
+  thm_store.set("RING_SPANNING_CONTAINS_BASIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field(k) && ring_homomorphism((k, l), h) && ring_spanning((k, l), h, (b : (B) -> Bool)) → (∃ c : (B) -> Bool, SUBSET(c, b) && ring_basis((k, l), h, c))"),
       t1477,
@@ -14417,14 +13663,9 @@ fn step_156() -> Unit raise {
 }
 
 ///|
-let ring_spanning_contains_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPANNING_CONTAINS_BASIS",
-)
-
-///|
 /// `RING_SPANNING_CONTAINS_BASIS`
 pub fn ring_spanning_contains_basis() -> @kernel.Thm {
-  ring_spanning_contains_basis_c.get()
+  thm_store.get("RING_SPANNING_CONTAINS_BASIS")
 }
 
 ///|
@@ -14433,7 +13674,7 @@ fn step_157() -> Unit raise {
   let t1478 = @meson.meson_tac(
     @list.List([ring_matroid_basis(), @matroids.matroid_bases_card_eq()]),
   )
-  ring_bases_card_eq_c.set(
+  thm_store.set("RING_BASES_CARD_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, ∀ b' : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && ring_basis((k, l), h, b) && ring_basis((k, l), h, b') → op_eq_us_c(b, b')"),
       t1478,
@@ -14442,14 +13683,9 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-let ring_bases_card_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_BASES_CARD_EQ",
-)
-
-///|
 /// `RING_BASES_CARD_EQ`
 pub fn ring_bases_card_eq() -> @kernel.Thm {
-  ring_bases_card_eq_c.get()
+  thm_store.get("RING_BASES_CARD_EQ")
 }
 
 ///|
@@ -14462,7 +13698,7 @@ fn step_158() -> Unit raise {
       ring_span_subset(),
     ]),
   )
-  ring_spanning_alt_c.set(
+  thm_store.set("RING_SPANNING_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ring_spanning((k, l), h, (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && SUBSET(ring_carrier(l), ring_span((k, l), h, s)))"),
       t1479,
@@ -14471,14 +13707,9 @@ fn step_158() -> Unit raise {
 }
 
 ///|
-let ring_spanning_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPANNING_ALT",
-)
-
-///|
 /// `RING_SPANNING_ALT`
 pub fn ring_spanning_alt() -> @kernel.Thm {
-  ring_spanning_alt_c.get()
+  thm_store.get("RING_SPANNING_ALT")
 }
 
 ///|
@@ -14503,7 +13734,7 @@ fn step_159() -> Unit raise {
     ),
     t1482,
   )
-  ring_spanning_imp_nonempty_c.set(
+  thm_store.set("RING_SPANNING_IMP_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, field_extension((k, l), h) && ring_spanning((k, l), h, b) → !(b == {})"),
       t1483,
@@ -14512,14 +13743,9 @@ fn step_159() -> Unit raise {
 }
 
 ///|
-let ring_spanning_imp_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPANNING_IMP_NONEMPTY",
-)
-
-///|
 /// `RING_SPANNING_IMP_NONEMPTY`
 pub fn ring_spanning_imp_nonempty() -> @kernel.Thm {
-  ring_spanning_imp_nonempty_c.get()
+  thm_store.get("RING_SPANNING_IMP_NONEMPTY")
 }
 
 ///|
@@ -14533,7 +13759,7 @@ fn step_160() -> Unit raise {
       @sets.not_in_empty(),
     ]),
   )
-  ring_independent_empty_c.set(
+  thm_store.set("RING_INDEPENDENT_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ring_independent((k, l), h, {})"),
       t1484,
@@ -14542,14 +13768,9 @@ fn step_160() -> Unit raise {
 }
 
 ///|
-let ring_independent_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_EMPTY",
-)
-
-///|
 /// `RING_INDEPENDENT_EMPTY`
 pub fn ring_independent_empty() -> @kernel.Thm {
-  ring_independent_empty_c.get()
+  thm_store.get("RING_INDEPENDENT_EMPTY")
 }
 
 ///|
@@ -14562,7 +13783,7 @@ fn step_161() -> Unit raise {
     ),
     t1485,
   )
-  ring_independent_nonzero_c.set(
+  thm_store.set("RING_INDEPENDENT_NONZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_independent((k, l), h, s) → !IN(ring_0(l), s)"),
       t1486,
@@ -14571,14 +13792,9 @@ fn step_161() -> Unit raise {
 }
 
 ///|
-let ring_independent_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_NONZERO",
-)
-
-///|
 /// `RING_INDEPENDENT_NONZERO`
 pub fn ring_independent_nonzero() -> @kernel.Thm {
-  ring_independent_nonzero_c.get()
+  thm_store.get("RING_INDEPENDENT_NONZERO")
 }
 
 ///|
@@ -14591,7 +13807,7 @@ fn step_162() -> Unit raise {
     @simp.rewrite_tac(@list.List([ring_dependent()])),
     t1487,
   )
-  ring_dependent_mono_c.set(
+  thm_store.set("RING_DEPENDENT_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, ring_dependent((k, l), h, s) && SUBSET(s, t) && SUBSET(t, ring_carrier(l)) → ring_dependent((k, l), h, t)"),
       t1488,
@@ -14600,14 +13816,9 @@ fn step_162() -> Unit raise {
 }
 
 ///|
-let ring_dependent_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DEPENDENT_MONO",
-)
-
-///|
 /// `RING_DEPENDENT_MONO`
 pub fn ring_dependent_mono() -> @kernel.Thm {
-  ring_dependent_mono_c.get()
+  thm_store.get("RING_DEPENDENT_MONO")
 }
 
 ///|
@@ -14620,7 +13831,7 @@ fn step_163() -> Unit raise {
     @simp.rewrite_tac(@list.List([ring_independent(), ring_dependent()])),
     t1489,
   )
-  ring_independent_mono_c.set(
+  thm_store.set("RING_INDEPENDENT_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, ring_independent((k, l), h, t) && SUBSET(s, t) → ring_independent((k, l), h, s)"),
       t1490,
@@ -14629,14 +13840,9 @@ fn step_163() -> Unit raise {
 }
 
 ///|
-let ring_independent_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_MONO",
-)
-
-///|
 /// `RING_INDEPENDENT_MONO`
 pub fn ring_independent_mono() -> @kernel.Thm {
-  ring_independent_mono_c.get()
+  thm_store.get("RING_INDEPENDENT_MONO")
 }
 
 ///|
@@ -14862,7 +14068,7 @@ fn step_164() -> Unit raise {
     ),
     t1511,
   )
-  ring_dependent_finitary_c.set(
+  thm_store.set("RING_DEPENDENT_FINITARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_dependent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∃ t : (B) -> Bool, FINITE(t) && SUBSET(t, s) && ring_dependent((k, l), h, t)))"),
       t1512,
@@ -14871,14 +14077,9 @@ fn step_164() -> Unit raise {
 }
 
 ///|
-let ring_dependent_finitary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DEPENDENT_FINITARY",
-)
-
-///|
 /// `RING_DEPENDENT_FINITARY`
 pub fn ring_dependent_finitary() -> @kernel.Thm {
-  ring_dependent_finitary_c.get()
+  thm_store.get("RING_DEPENDENT_FINITARY")
 }
 
 ///|
@@ -14913,7 +14114,7 @@ fn step_165() -> Unit raise {
     ),
     t1522,
   )
-  ring_independent_finitary_c.set(
+  thm_store.set("RING_INDEPENDENT_FINITARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_independent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∀ t : (B) -> Bool, FINITE(t) && SUBSET(t, s) → ring_independent((k, l), h, t)))"),
       t1523,
@@ -14922,14 +14123,9 @@ fn step_165() -> Unit raise {
 }
 
 ///|
-let ring_independent_finitary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_FINITARY",
-)
-
-///|
 /// `RING_INDEPENDENT_FINITARY`
 pub fn ring_independent_finitary() -> @kernel.Thm {
-  ring_independent_finitary_c.get()
+  thm_store.get("RING_INDEPENDENT_FINITARY")
 }
 
 ///|
@@ -14957,7 +14153,7 @@ fn step_166() -> Unit raise {
     ),
     t1526,
   )
-  ring_independent_le_span_c.set(
+  thm_store.set("RING_INDEPENDENT_LE_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && SUBSET(t, ring_carrier(l)) && FINITE(t) && ring_independent((k, l), h, s) && SUBSET(s, ring_span((k, l), h, t)) → FINITE(s) && CARD(s) <= CARD(t)"),
       t1527,
@@ -14966,14 +14162,9 @@ fn step_166() -> Unit raise {
 }
 
 ///|
-let ring_independent_le_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_LE_SPAN",
-)
-
-///|
 /// `RING_INDEPENDENT_LE_SPAN`
 pub fn ring_independent_le_span() -> @kernel.Thm {
-  ring_independent_le_span_c.get()
+  thm_store.get("RING_INDEPENDENT_LE_SPAN")
 }
 
 ///|
@@ -16405,7 +15596,7 @@ fn step_167() -> Unit raise {
     ),
     t1641,
   )
-  ring_dependent_finite_c.set(
+  thm_store.set("RING_DEPENDENT_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && FINITE(s) → ring_dependent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∃ c : (B) -> A, ring_sum(l, s, (x : B) => ring_mul(l, h(c(x)), x)) == ring_0(l) && (∀ x : B, IN(x, s) → IN(c(x), ring_carrier(k))) && (∃ x : B, IN(x, s) && !(c(x) == ring_0(k)))))"),
       t1642,
@@ -16414,14 +15605,9 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-let ring_dependent_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DEPENDENT_FINITE",
-)
-
-///|
 /// `RING_DEPENDENT_FINITE`
 pub fn ring_dependent_finite() -> @kernel.Thm {
-  ring_dependent_finite_c.get()
+  thm_store.get("RING_DEPENDENT_FINITE")
 }
 
 ///|
@@ -16432,7 +15618,7 @@ fn step_168() -> Unit raise {
     @simp.simp_tac(@list.List([ring_independent(), ring_dependent_finite()])),
     t1643,
   )
-  ring_independent_finite_c.set(
+  thm_store.set("RING_INDEPENDENT_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && FINITE(s) → ring_independent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∀ c : (B) -> A, ring_sum(l, s, (x : B) => ring_mul(l, h(c(x)), x)) == ring_0(l) && (∀ x : B, IN(x, s) → IN(c(x), ring_carrier(k))) → (∀ x : B, IN(x, s) → c(x) == ring_0(k))))"),
       t1644,
@@ -16441,14 +15627,9 @@ fn step_168() -> Unit raise {
 }
 
 ///|
-let ring_independent_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_FINITE",
-)
-
-///|
 /// `RING_INDEPENDENT_FINITE`
 pub fn ring_independent_finite() -> @kernel.Thm {
-  ring_independent_finite_c.get()
+  thm_store.get("RING_INDEPENDENT_FINITE")
 }
 
 ///|
@@ -17229,7 +16410,7 @@ fn step_169() -> Unit raise {
     ),
     t1713,
   )
-  ring_independent_finite_eq_c.set(
+  thm_store.set("RING_INDEPENDENT_FINITE_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && FINITE(s) → ring_independent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∀ c : (B) -> A, ∀ d : (B) -> A, ring_sum(l, s, (x : B) => ring_mul(l, h(c(x)), x)) == ring_sum(l, s, (x : B) => ring_mul(l, h(d(x)), x)) && (∀ x : B, IN(x, s) → IN(c(x), ring_carrier(k)) && IN(d(x), ring_carrier(k))) → (∀ x : B, IN(x, s) → c(x) == d(x))))"),
       t1714,
@@ -17238,14 +16419,9 @@ fn step_169() -> Unit raise {
 }
 
 ///|
-let ring_independent_finite_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_FINITE_EQ",
-)
-
-///|
 /// `RING_INDEPENDENT_FINITE_EQ`
 pub fn ring_independent_finite_eq() -> @kernel.Thm {
-  ring_independent_finite_eq_c.get()
+  thm_store.get("RING_INDEPENDENT_FINITE_EQ")
 }
 
 ///|
@@ -18042,7 +17218,7 @@ fn step_170() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1715),
     t1791,
   )
-  ring_dependent_span_image_c.set(
+  thm_store.set("RING_DEPENDENT_SPAN_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (K) -> B, ∀ s : (K) -> Bool, ∀ t : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && SUBSET(t, ring_carrier(l)) && FINITE(s) && FINITE(t) && SUBSET(IMAGE(f, s), ring_span((k, l), h, t)) && CARD(t) < CARD(s) → (∃ c : (K) -> A, ring_sum(l, s, (x : K) => ring_mul(l, h(c(x)), f(x))) == ring_0(l) && (∀ x : K, IN(x, s) → IN(c(x), ring_carrier(k))) && (∃ x : K, IN(x, s) && !(c(x) == ring_0(k))))"),
       t1792,
@@ -18051,14 +17227,9 @@ fn step_170() -> Unit raise {
 }
 
 ///|
-let ring_dependent_span_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_DEPENDENT_SPAN_IMAGE",
-)
-
-///|
 /// `RING_DEPENDENT_SPAN_IMAGE`
 pub fn ring_dependent_span_image() -> @kernel.Thm {
-  ring_dependent_span_image_c.get()
+  thm_store.get("RING_DEPENDENT_SPAN_IMAGE")
 }
 
 ///|
@@ -18114,7 +17285,7 @@ fn step_171() -> Unit raise {
     ),
     t1801,
   )
-  ring_span_subset_subring_generated_c.set(
+  thm_store.set("RING_SPAN_SUBSET_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(ring_span((k, l), h, s), ring_carrier(subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s))))"),
       t1802,
@@ -18123,14 +17294,9 @@ fn step_171() -> Unit raise {
 }
 
 ///|
-let ring_span_subset_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUBSET_SUBRING_GENERATED",
-)
-
-///|
 /// `RING_SPAN_SUBSET_SUBRING_GENERATED`
 pub fn ring_span_subset_subring_generated() -> @kernel.Thm {
-  ring_span_subset_subring_generated_c.get()
+  thm_store.get("RING_SPAN_SUBSET_SUBRING_GENERATED")
 }
 
 ///|
@@ -18143,7 +17309,7 @@ fn step_172() -> Unit raise {
       subring_subset_subfield_generated(),
     ]),
   )
-  ring_span_subset_subfield_generated_c.set(
+  thm_store.set("RING_SPAN_SUBSET_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(ring_span((k, l), h, s), ring_carrier(subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), s))))"),
       t1803,
@@ -18152,14 +17318,9 @@ fn step_172() -> Unit raise {
 }
 
 ///|
-let ring_span_subset_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUBSET_SUBFIELD_GENERATED",
-)
-
-///|
 /// `RING_SPAN_SUBSET_SUBFIELD_GENERATED`
 pub fn ring_span_subset_subfield_generated() -> @kernel.Thm {
-  ring_span_subset_subfield_generated_c.get()
+  thm_store.get("RING_SPAN_SUBSET_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -18188,7 +17349,7 @@ fn step_173() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1806),
     t1807,
   )
-  ring_independent_insert_c.set(
+  thm_store.set("RING_INDEPENDENT_INSERT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, field(k) && ring_homomorphism((k, l), h) && SUBSET(s, ring_carrier(l)) && IN(a, ring_carrier(l)) → ring_independent((k, l), h, INSERT(a, s)) == (if IN(a, s) { ring_independent((k, l), h, s) } else { ring_independent((k, l), h, s) && !IN(a, ring_span((k, l), h, s)) })"),
       t1808,
@@ -18197,14 +17358,9 @@ fn step_173() -> Unit raise {
 }
 
 ///|
-let ring_independent_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_INSERT",
-)
-
-///|
 /// `RING_INDEPENDENT_INSERT`
 pub fn ring_independent_insert() -> @kernel.Thm {
-  ring_independent_insert_c.get()
+  thm_store.get("RING_INDEPENDENT_INSERT")
 }
 
 ///|
@@ -18224,7 +17380,7 @@ fn step_174() -> Unit raise {
     ),
     t1811,
   )
-  ring_independent_card_le_spanning_c.set(
+  thm_store.set("RING_INDEPENDENT_CARD_LE_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, ∀ c : (B) -> Bool, field(k) && ring_homomorphism((k, l), h) && ring_independent((k, l), h, b) && ring_spanning((k, l), h, c) → op_lt_eq_us_c(b, c)"),
       t1812,
@@ -18233,14 +17389,9 @@ fn step_174() -> Unit raise {
 }
 
 ///|
-let ring_independent_card_le_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_CARD_LE_SPANNING",
-)
-
-///|
 /// `RING_INDEPENDENT_CARD_LE_SPANNING`
 pub fn ring_independent_card_le_spanning() -> @kernel.Thm {
-  ring_independent_card_le_spanning_c.get()
+  thm_store.get("RING_INDEPENDENT_CARD_LE_SPANNING")
 }
 
 ///|
@@ -20283,7 +19434,7 @@ fn step_175() -> Unit raise {
     ),
     t1966,
   )
-  ring_spanning_trans_c.set(
+  thm_store.set("RING_SPANNING_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ b : (B) -> Bool, ∀ c : (C) -> Bool, field_extension((k, l), f) && ring_spanning((k, l), f, b) && field_extension((l, m), g) && ring_spanning((l, m), g, c) → ring_spanning((k, m), o(g, f), {ring_mul(m, g((x : B)), (y : C)) | IN(x, b) && IN(y, c)})"),
       t1967,
@@ -20292,36 +19443,21 @@ fn step_175() -> Unit raise {
 }
 
 ///|
-let ring_spanning_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPANNING_TRANS",
-)
-
-///|
 /// `RING_SPANNING_TRANS`
 pub fn ring_spanning_trans() -> @kernel.Thm {
-  ring_spanning_trans_c.get()
+  thm_store.get("RING_SPANNING_TRANS")
 }
-
-///|
-let ring_independent_products_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_PRODUCTS",
-)
 
 ///|
 /// `RING_INDEPENDENT_PRODUCTS`
 pub fn ring_independent_products() -> @kernel.Thm {
-  ring_independent_products_c.get()
+  thm_store.get("RING_INDEPENDENT_PRODUCTS")
 }
-
-///|
-let ring_independent_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_INDEPENDENT_TRANS",
-)
 
 ///|
 /// `RING_INDEPENDENT_TRANS`
 pub fn ring_independent_trans() -> @kernel.Thm {
-  ring_independent_trans_c.get()
+  thm_store.get("RING_INDEPENDENT_TRANS")
 }
 
 ///|
@@ -25010,8 +24146,8 @@ fn step_176() -> Unit raise {
       @tactics.prove(x1968.0, x1968.1)
     })(t2263),
   )
-  ring_independent_products_c.set(ring_independent_products)
-  ring_independent_trans_c.set(ring_independent_trans)
+  thm_store.set("RING_INDEPENDENT_PRODUCTS", ring_independent_products)
+  thm_store.set("RING_INDEPENDENT_TRANS", ring_independent_trans)
 }
 
 ///|
@@ -25024,7 +24160,7 @@ fn step_177() -> Unit raise {
     @simp.rewrite_tac(@list.List([ring_basis()])),
     t2264,
   )
-  ring_basis_trans_c.set(
+  thm_store.set("RING_BASIS_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ b : (B) -> Bool, ∀ c : (C) -> Bool, field_extension((k, l), f) && ring_basis((k, l), f, b) && field_extension((l, m), g) && ring_basis((l, m), g, c) → ring_basis((k, m), o(g, f), {ring_mul(m, g((x : B)), (y : C)) | IN(x, b) && IN(y, c)})"),
       t2265,
@@ -25033,14 +24169,9 @@ fn step_177() -> Unit raise {
 }
 
 ///|
-let ring_basis_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_BASIS_TRANS",
-)
-
-///|
 /// `RING_BASIS_TRANS`
 pub fn ring_basis_trans() -> @kernel.Thm {
-  ring_basis_trans_c.get()
+  thm_store.get("RING_BASIS_TRANS")
 }
 
 ///|
@@ -25211,7 +24342,7 @@ fn step_178() -> Unit raise {
     ),
     t2290,
   )
-  field_extension_tower_law_c.set(
+  thm_store.set("FIELD_EXTENSION_TOWER_LAW",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ b : (B) -> Bool, ∀ c : (C) -> Bool, ∀ d : (C) -> Bool, field_extension((k, l), f) && field_extension((l, m), g) && ring_basis((k, l), f, b) && ring_basis((l, m), g, c) && ring_basis((k, m), o(g, f), d) → op_eq_us_c(op_star_us_c(b, c), d)"),
       t2291,
@@ -25220,20 +24351,15 @@ fn step_178() -> Unit raise {
 }
 
 ///|
-let field_extension_tower_law_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_TOWER_LAW",
-)
-
-///|
 /// `FIELD_EXTENSION_TOWER_LAW`
 pub fn field_extension_tower_law() -> @kernel.Thm {
-  field_extension_tower_law_c.get()
+  thm_store.get("FIELD_EXTENSION_TOWER_LAW")
 }
 
 ///|
 /// finite_extension
 fn step_179() -> Unit raise {
-  finite_extension_c.set(
+  thm_store.set("finite_extension",
     @pair.new_definition(
       @term_syntax.parse_term("(finite_extension : ((Ring[A], Ring[B]), (A) -> B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B)) == (field_extension((k, l), h) && (∃ b : (B) -> Bool, FINITE(b) && SUBSET(b, ring_carrier(l)) && ring_span((k, l), h, b) == ring_carrier(l)))"),
     ),
@@ -25241,14 +24367,9 @@ fn step_179() -> Unit raise {
 }
 
 ///|
-let finite_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "finite_extension",
-)
-
-///|
 /// `finite_extension`
 pub fn finite_extension() -> @kernel.Thm {
-  finite_extension_c.get()
+  thm_store.get("finite_extension")
 }
 
 ///|
@@ -25275,7 +24396,7 @@ fn step_180() -> Unit raise {
     ),
     t2293,
   )
-  ring_matroid_finite_dimensional_c.set(
+  thm_store.set("RING_MATROID_FINITE_DIMENSIONAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → matroid_finite_dimensional(ring_matroid((k, l), h)) == finite_extension((k, l), h)"),
       t2294,
@@ -25284,21 +24405,16 @@ fn step_180() -> Unit raise {
 }
 
 ///|
-let ring_matroid_finite_dimensional_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_MATROID_FINITE_DIMENSIONAL",
-)
-
-///|
 /// `RING_MATROID_FINITE_DIMENSIONAL`
 pub fn ring_matroid_finite_dimensional() -> @kernel.Thm {
-  ring_matroid_finite_dimensional_c.get()
+  thm_store.get("RING_MATROID_FINITE_DIMENSIONAL")
 }
 
 ///|
 /// FINITE_IMP_FIELD_EXTENSION
 fn step_181() -> Unit raise {
   let t2295 = @simp.simp_tac(@list.List([finite_extension()]))
-  finite_imp_field_extension_c.set(
+  thm_store.set("FINITE_IMP_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) → field_extension((k, l), h)"),
       t2295,
@@ -25307,14 +24423,9 @@ fn step_181() -> Unit raise {
 }
 
 ///|
-let finite_imp_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_IMP_FIELD_EXTENSION",
-)
-
-///|
 /// `FINITE_IMP_FIELD_EXTENSION`
 pub fn finite_imp_field_extension() -> @kernel.Thm {
-  finite_imp_field_extension_c.get()
+  thm_store.get("FINITE_IMP_FIELD_EXTENSION")
 }
 
 ///|
@@ -25323,7 +24434,7 @@ fn step_182() -> Unit raise {
   let t2296 = @meson.meson_tac(
     @list.List([finite_imp_field_extension(), ring_matroid_finite_dimensional()]),
   )
-  finite_extension_ring_matroid_c.set(
+  thm_store.set("FINITE_EXTENSION_RING_MATROID",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) == (field_extension((k, l), h) && matroid_finite_dimensional(ring_matroid((k, l), h)))"),
       t2296,
@@ -25332,14 +24443,9 @@ fn step_182() -> Unit raise {
 }
 
 ///|
-let finite_extension_ring_matroid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_RING_MATROID",
-)
-
-///|
 /// `FINITE_EXTENSION_RING_MATROID`
 pub fn finite_extension_ring_matroid() -> @kernel.Thm {
-  finite_extension_ring_matroid_c.get()
+  thm_store.get("FINITE_EXTENSION_RING_MATROID")
 }
 
 ///|
@@ -25361,7 +24467,7 @@ fn step_183() -> Unit raise {
     ),
     t2297,
   )
-  finite_extension_v1_c.set(
+  thm_store.set("FINITE_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) == (field_extension((k, l), h) && (∃ b : (B) -> Bool, FINITE(b) && SUBSET(b, ring_carrier(l)) && SUBSET(ring_carrier(l), ring_span((k, l), h, b))))"),
       t2298,
@@ -25370,14 +24476,9 @@ fn step_183() -> Unit raise {
 }
 
 ///|
-let finite_extension_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION",
-)
-
-///|
 /// `FINITE_EXTENSION`
 pub fn finite_extension_v1() -> @kernel.Thm {
-  finite_extension_v1_c.get()
+  thm_store.get("FINITE_EXTENSION")
 }
 
 ///|
@@ -25386,7 +24487,7 @@ fn step_184() -> Unit raise {
   let t2299 = @simp.rewrite_tac(
     @list.List([finite_extension(), ring_spanning()]),
   )
-  finite_extension_spanning_c.set(
+  thm_store.set("FINITE_EXTENSION_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) == (field_extension((k, l), h) && (∃ b : (B) -> Bool, FINITE(b) && ring_spanning((k, l), h, b)))"),
       t2299,
@@ -25395,14 +24496,9 @@ fn step_184() -> Unit raise {
 }
 
 ///|
-let finite_extension_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_SPANNING",
-)
-
-///|
 /// `FINITE_EXTENSION_SPANNING`
 pub fn finite_extension_spanning() -> @kernel.Thm {
-  finite_extension_spanning_c.get()
+  thm_store.get("FINITE_EXTENSION_SPANNING")
 }
 
 ///|
@@ -25421,7 +24517,7 @@ fn step_185() -> Unit raise {
     @simp.rewrite_tac(@list.List([finite_extension_spanning()])),
     t2300,
   )
-  finite_extension_basis_c.set(
+  thm_store.set("FINITE_EXTENSION_BASIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) == (field_extension((k, l), h) && (∃ b : (B) -> Bool, FINITE(b) && ring_basis((k, l), h, b)))"),
       t2301,
@@ -25430,14 +24526,9 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-let finite_extension_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_BASIS",
-)
-
-///|
 /// `FINITE_EXTENSION_BASIS`
 pub fn finite_extension_basis() -> @kernel.Thm {
-  finite_extension_basis_c.get()
+  thm_store.get("FINITE_EXTENSION_BASIS")
 }
 
 ///|
@@ -25453,7 +24544,7 @@ fn step_186() -> Unit raise {
       @matroids.matroid_finite_dimensional_any(),
     ]),
   )
-  finite_extension_any_c.set(
+  thm_store.set("FINITE_EXTENSION_ANY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, ring_basis((k, l), h, b) → finite_extension((k, l), h) == (field_extension((k, l), h) && FINITE(b))"),
       t2302,
@@ -25462,14 +24553,9 @@ fn step_186() -> Unit raise {
 }
 
 ///|
-let finite_extension_any_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_ANY",
-)
-
-///|
 /// `FINITE_EXTENSION_ANY`
 pub fn finite_extension_any() -> @kernel.Thm {
-  finite_extension_any_c.get()
+  thm_store.get("FINITE_EXTENSION_ANY")
 }
 
 ///|
@@ -25753,7 +24839,7 @@ fn step_187() -> Unit raise {
     ),
     t2331,
   )
-  finite_extension_isomorphism_c.set(
+  thm_store.set("FINITE_EXTENSION_ISOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], (field(k) || field(l)) && ring_isomorphism((k, l), f) → finite_extension((k, l), f)"),
       t2332,
@@ -25762,14 +24848,9 @@ fn step_187() -> Unit raise {
 }
 
 ///|
-let finite_extension_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_ISOMORPHISM",
-)
-
-///|
 /// `FINITE_EXTENSION_ISOMORPHISM`
 pub fn finite_extension_isomorphism() -> @kernel.Thm {
-  finite_extension_isomorphism_c.get()
+  thm_store.get("FINITE_EXTENSION_ISOMORPHISM")
 }
 
 ///|
@@ -25885,7 +24966,7 @@ fn step_188() -> Unit raise {
     ),
     t2355,
   )
-  finite_extension_trans_c.set(
+  thm_store.set("FINITE_EXTENSION_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], finite_extension((k, l), f) && finite_extension((l, m), g) → finite_extension((k, m), o(g, f))"),
       t2356,
@@ -25894,14 +24975,9 @@ fn step_188() -> Unit raise {
 }
 
 ///|
-let finite_extension_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_TRANS",
-)
-
-///|
 /// `FINITE_EXTENSION_TRANS`
 pub fn finite_extension_trans() -> @kernel.Thm {
-  finite_extension_trans_c.get()
+  thm_store.get("FINITE_EXTENSION_TRANS")
 }
 
 ///|
@@ -26215,7 +25291,7 @@ fn step_189() -> Unit raise {
     ),
     t2412,
   )
-  finite_extension_trans_eq_c.set(
+  thm_store.set("FINITE_EXTENSION_TRANS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], field_extension((k, l), f) && field_extension((l, m), g) → finite_extension((k, m), o(g, f)) == (finite_extension((k, l), f) && finite_extension((l, m), g))"),
       t2413,
@@ -26224,20 +25300,15 @@ fn step_189() -> Unit raise {
 }
 
 ///|
-let finite_extension_trans_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EXTENSION_TRANS_EQ",
-)
-
-///|
 /// `FINITE_EXTENSION_TRANS_EQ`
 pub fn finite_extension_trans_eq() -> @kernel.Thm {
-  finite_extension_trans_eq_c.get()
+  thm_store.get("FINITE_EXTENSION_TRANS_EQ")
 }
 
 ///|
 /// finitely_generated_extension
 fn step_190() -> Unit raise {
-  finitely_generated_extension_c.set(
+  thm_store.set("finitely_generated_extension",
     @pair.new_definition(
       @term_syntax.parse_term("(finitely_generated_extension : ((Ring[A], Ring[B]), (A) -> B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B)) == (field_extension((k, l), h) && (∃ b : (B) -> Bool, FINITE(b) && SUBSET(b, ring_carrier(l)) && subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), b)) == l))"),
     ),
@@ -26245,21 +25316,16 @@ fn step_190() -> Unit raise {
 }
 
 ///|
-let finitely_generated_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "finitely_generated_extension",
-)
-
-///|
 /// `finitely_generated_extension`
 pub fn finitely_generated_extension() -> @kernel.Thm {
-  finitely_generated_extension_c.get()
+  thm_store.get("finitely_generated_extension")
 }
 
 ///|
 /// FINITELY_GENERATED_IMP_FIELD_EXTENSION
 fn step_191() -> Unit raise {
   let t2414 = @simp.simp_tac(@list.List([finitely_generated_extension()]))
-  finitely_generated_imp_field_extension_c.set(
+  thm_store.set("FINITELY_GENERATED_IMP_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finitely_generated_extension((k, l), h) → field_extension((k, l), h)"),
       t2414,
@@ -26268,14 +25334,9 @@ fn step_191() -> Unit raise {
 }
 
 ///|
-let finitely_generated_imp_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITELY_GENERATED_IMP_FIELD_EXTENSION",
-)
-
-///|
 /// `FINITELY_GENERATED_IMP_FIELD_EXTENSION`
 pub fn finitely_generated_imp_field_extension() -> @kernel.Thm {
-  finitely_generated_imp_field_extension_c.get()
+  thm_store.get("FINITELY_GENERATED_IMP_FIELD_EXTENSION")
 }
 
 ///|
@@ -26428,7 +25489,7 @@ fn step_192() -> Unit raise {
     ),
     t2429,
   )
-  finite_imp_finitely_generated_extension_c.set(
+  thm_store.set("FINITE_IMP_FINITELY_GENERATED_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) → finitely_generated_extension((k, l), h)"),
       t2430,
@@ -26437,14 +25498,9 @@ fn step_192() -> Unit raise {
 }
 
 ///|
-let finite_imp_finitely_generated_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_IMP_FINITELY_GENERATED_EXTENSION",
-)
-
-///|
 /// `FINITE_IMP_FINITELY_GENERATED_EXTENSION`
 pub fn finite_imp_finitely_generated_extension() -> @kernel.Thm {
-  finite_imp_finitely_generated_extension_c.get()
+  thm_store.get("FINITE_IMP_FINITELY_GENERATED_EXTENSION")
 }
 
 ///|
@@ -26463,7 +25519,7 @@ fn step_193() -> Unit raise {
     ),
     t2431,
   )
-  finitely_generated_extension_v1_c.set(
+  thm_store.set("FINITELY_GENERATED_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finitely_generated_extension((k, l), h) == (field_extension((k, l), h) && (∃ b : (B) -> Bool, FINITE(b) && SUBSET(b, ring_carrier(l)) && SUBSET(ring_carrier(l), ring_carrier(subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), b))))))"),
       t2432,
@@ -26472,14 +25528,9 @@ fn step_193() -> Unit raise {
 }
 
 ///|
-let finitely_generated_extension_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITELY_GENERATED_EXTENSION",
-)
-
-///|
 /// `FINITELY_GENERATED_EXTENSION`
 pub fn finitely_generated_extension_v1() -> @kernel.Thm {
-  finitely_generated_extension_v1_c.get()
+  thm_store.get("FINITELY_GENERATED_EXTENSION")
 }
 
 ///|
@@ -26960,7 +26011,7 @@ fn step_194() -> Unit raise {
     ),
     t2486,
   )
-  finitely_generated_extension_trans_c.set(
+  thm_store.set("FINITELY_GENERATED_EXTENSION_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], finitely_generated_extension((k, l), f) && finitely_generated_extension((l, m), g) → finitely_generated_extension((k, m), o(g, f))"),
       t2487,
@@ -26969,20 +26020,15 @@ fn step_194() -> Unit raise {
 }
 
 ///|
-let finitely_generated_extension_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITELY_GENERATED_EXTENSION_TRANS",
-)
-
-///|
 /// `FINITELY_GENERATED_EXTENSION_TRANS`
 pub fn finitely_generated_extension_trans() -> @kernel.Thm {
-  finitely_generated_extension_trans_c.get()
+  thm_store.get("FINITELY_GENERATED_EXTENSION_TRANS")
 }
 
 ///|
 /// algebraic_over
 fn step_195() -> Unit raise {
-  algebraic_over_c.set(
+  thm_store.set("algebraic_over",
     @pair.new_definition(
       @term_syntax.parse_term("(algebraic_over : ((Ring[A], Ring[B]), (A) -> B, B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (x : B)) == (IN(x, ring_carrier(l)) && (∃ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && poly_extend((k, l), h, (v : Unit) => x, p) == ring_0(l)))"),
     ),
@@ -26990,18 +26036,15 @@ fn step_195() -> Unit raise {
 }
 
 ///|
-let algebraic_over_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("algebraic_over")
-
-///|
 /// `algebraic_over`
 pub fn algebraic_over() -> @kernel.Thm {
-  algebraic_over_c.get()
+  thm_store.get("algebraic_over")
 }
 
 ///|
 /// transcendental_over
 fn step_196() -> Unit raise {
-  transcendental_over_c.set(
+  thm_store.set("transcendental_over",
     @pair.new_definition(
       @term_syntax.parse_term("(transcendental_over : ((Ring[A], Ring[B]), (A) -> B, B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (x : B)) == (IN(x, ring_carrier(l)) && !algebraic_over((k, l), h, x))"),
     ),
@@ -27009,20 +26052,15 @@ fn step_196() -> Unit raise {
 }
 
 ///|
-let transcendental_over_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "transcendental_over",
-)
-
-///|
 /// `transcendental_over`
 pub fn transcendental_over() -> @kernel.Thm {
-  transcendental_over_c.get()
+  thm_store.get("transcendental_over")
 }
 
 ///|
 /// algebraic_extension
 fn step_197() -> Unit raise {
-  algebraic_extension_c.set(
+  thm_store.set("algebraic_extension",
     @pair.new_definition(
       @term_syntax.parse_term("(algebraic_extension : ((Ring[A], Ring[B]), (A) -> B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B)) == (field_extension((k, l), h) && (∀ x : B, IN(x, ring_carrier(l)) → algebraic_over((k, l), h, x)))"),
     ),
@@ -27030,14 +26068,9 @@ fn step_197() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "algebraic_extension",
-)
-
-///|
 /// `algebraic_extension`
 pub fn algebraic_extension() -> @kernel.Thm {
-  algebraic_extension_c.get()
+  thm_store.get("algebraic_extension")
 }
 
 ///|
@@ -27780,7 +26813,7 @@ fn step_198() -> Unit raise {
     ),
     t2567,
   )
-  algebraic_over_v1_c.set(
+  thm_store.set("ALGEBRAIC_OVER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ v : V, ∀ x : B, algebraic_over((k, l), h, x) == (IN(x, ring_carrier(l)) && (∃ p : ((V) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, {v}))) && !(p == ring_0(poly_ring(k, {v}))) && poly_extend((k, l), h, (v : V) => x, p) == ring_0(l)))"),
       t2568,
@@ -27789,21 +26822,16 @@ fn step_198() -> Unit raise {
 }
 
 ///|
-let algebraic_over_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER",
-)
-
-///|
 /// `ALGEBRAIC_OVER`
 pub fn algebraic_over_v1() -> @kernel.Thm {
-  algebraic_over_v1_c.get()
+  thm_store.get("ALGEBRAIC_OVER")
 }
 
 ///|
 /// ALGEBRAIC_IMP_FIELD_EXTENSION
 fn step_199() -> Unit raise {
   let t2569 = @simp.simp_tac(@list.List([algebraic_extension()]))
-  algebraic_imp_field_extension_c.set(
+  thm_store.set("ALGEBRAIC_IMP_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], algebraic_extension((k, l), h) → field_extension((k, l), h)"),
       t2569,
@@ -27812,14 +26840,9 @@ fn step_199() -> Unit raise {
 }
 
 ///|
-let algebraic_imp_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_IMP_FIELD_EXTENSION",
-)
-
-///|
 /// `ALGEBRAIC_IMP_FIELD_EXTENSION`
 pub fn algebraic_imp_field_extension() -> @kernel.Thm {
-  algebraic_imp_field_extension_c.get()
+  thm_store.get("ALGEBRAIC_IMP_FIELD_EXTENSION")
 }
 
 ///|
@@ -28181,7 +27204,7 @@ fn step_200() -> Unit raise {
     ),
     t2603,
   )
-  algebraic_over_alt_c.set(
+  thm_store.set("ALGEBRAIC_OVER_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : B, ring_monomorphism((k, l), h) → algebraic_over((k, l), h, x) == (IN(x, ring_carrier(l)) && (∃ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(poly_deg(k, p) == 0) && poly_extend((k, l), h, (v : Unit) => x, p) == ring_0(l)))"),
       t2604,
@@ -28190,21 +27213,16 @@ fn step_200() -> Unit raise {
 }
 
 ///|
-let algebraic_over_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_ALT",
-)
-
-///|
 /// `ALGEBRAIC_OVER_ALT`
 pub fn algebraic_over_alt() -> @kernel.Thm {
-  algebraic_over_alt_c.get()
+  thm_store.get("ALGEBRAIC_OVER_ALT")
 }
 
 ///|
 /// ALGEBRAIC_OVER_IN_CARRIER
 fn step_201() -> Unit raise {
   let t2605 = @simp.simp_tac(@list.List([algebraic_over()]))
-  algebraic_over_in_carrier_c.set(
+  thm_store.set("ALGEBRAIC_OVER_IN_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, algebraic_over((k, l), h, a) → IN(a, ring_carrier(l))"),
       t2605,
@@ -28213,21 +27231,16 @@ fn step_201() -> Unit raise {
 }
 
 ///|
-let algebraic_over_in_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_IN_CARRIER",
-)
-
-///|
 /// `ALGEBRAIC_OVER_IN_CARRIER`
 pub fn algebraic_over_in_carrier() -> @kernel.Thm {
-  algebraic_over_in_carrier_c.get()
+  thm_store.get("ALGEBRAIC_OVER_IN_CARRIER")
 }
 
 ///|
 /// TRANSCENDENTAL_OVER_IN_CARRIER
 fn step_202() -> Unit raise {
   let t2606 = @simp.simp_tac(@list.List([transcendental_over()]))
-  transcendental_over_in_carrier_c.set(
+  thm_store.set("TRANSCENDENTAL_OVER_IN_CARRIER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, transcendental_over((k, l), h, a) → IN(a, ring_carrier(l))"),
       t2606,
@@ -28236,14 +27249,9 @@ fn step_202() -> Unit raise {
 }
 
 ///|
-let transcendental_over_in_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENTAL_OVER_IN_CARRIER",
-)
-
-///|
 /// `TRANSCENDENTAL_OVER_IN_CARRIER`
 pub fn transcendental_over_in_carrier() -> @kernel.Thm {
-  transcendental_over_in_carrier_c.get()
+  thm_store.get("TRANSCENDENTAL_OVER_IN_CARRIER")
 }
 
 ///|
@@ -28446,7 +27454,7 @@ fn step_203() -> Unit raise {
     ),
     t2636,
   )
-  algebraic_over_image_gen_c.set(
+  thm_store.set("ALGEBRAIC_OVER_IMAGE_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : A, !(trivial_ring(k) && x == ring_0(k) && h(x) == ring_0(l)) && ring_homomorphism((k, l), h) && IN(x, ring_carrier(k)) → algebraic_over((k, l), h, h(x))"),
       t2637,
@@ -28455,14 +27463,9 @@ fn step_203() -> Unit raise {
 }
 
 ///|
-let algebraic_over_image_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_IMAGE_GEN",
-)
-
-///|
 /// `ALGEBRAIC_OVER_IMAGE_GEN`
 pub fn algebraic_over_image_gen() -> @kernel.Thm {
-  algebraic_over_image_gen_c.get()
+  thm_store.get("ALGEBRAIC_OVER_IMAGE_GEN")
 }
 
 ///|
@@ -28476,7 +27479,7 @@ fn step_204() -> Unit raise {
       @ringtheory.field_imp_nontrivial_ring(),
     ]),
   )
-  algebraic_over_image_c.set(
+  thm_store.set("ALGEBRAIC_OVER_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : A, field_extension((k, l), h) && IN(x, ring_carrier(k)) → algebraic_over((k, l), h, h(x))"),
       t2638,
@@ -28485,14 +27488,9 @@ fn step_204() -> Unit raise {
 }
 
 ///|
-let algebraic_over_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_IMAGE",
-)
-
-///|
 /// `ALGEBRAIC_OVER_IMAGE`
 pub fn algebraic_over_image() -> @kernel.Thm {
-  algebraic_over_image_c.get()
+  thm_store.get("ALGEBRAIC_OVER_IMAGE")
 }
 
 ///|
@@ -28505,7 +27503,7 @@ fn step_205() -> Unit raise {
     ),
     t2639,
   )
-  algebraic_over_image_subset_c.set(
+  thm_store.set("ALGEBRAIC_OVER_IMAGE_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → SUBSET(IMAGE(h, ring_carrier(k)), {(x : B) | algebraic_over((k, l), h, x)})"),
       t2640,
@@ -28514,14 +27512,9 @@ fn step_205() -> Unit raise {
 }
 
 ///|
-let algebraic_over_image_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_IMAGE_SUBSET",
-)
-
-///|
 /// `ALGEBRAIC_OVER_IMAGE_SUBSET`
 pub fn algebraic_over_image_subset() -> @kernel.Thm {
-  algebraic_over_image_subset_c.get()
+  thm_store.get("ALGEBRAIC_OVER_IMAGE_SUBSET")
 }
 
 ///|
@@ -28535,7 +27528,7 @@ fn step_206() -> Unit raise {
       @trivia.i_thm(),
     ]),
   )
-  algebraic_over_refl_c.set(
+  thm_store.set("ALGEBRAIC_OVER_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ y : A, field(k) → algebraic_over((k, k), I, y) == IN(y, ring_carrier(k))"),
       t2641,
@@ -28544,14 +27537,9 @@ fn step_206() -> Unit raise {
 }
 
 ///|
-let algebraic_over_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_REFL",
-)
-
-///|
 /// `ALGEBRAIC_OVER_REFL`
 pub fn algebraic_over_refl() -> @kernel.Thm {
-  algebraic_over_refl_c.get()
+  thm_store.get("ALGEBRAIC_OVER_REFL")
 }
 
 ///|
@@ -28858,7 +27846,7 @@ fn step_207() -> Unit raise {
     ),
     t2669,
   )
-  algebraic_over_subring_generated_c.set(
+  thm_store.set("ALGEBRAIC_OVER_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ x : B, field_extension((k, l), h) && SUBSET(IMAGE(h, ring_carrier(k)), s) && algebraic_over((k, l), h, x) && IN(x, s) → algebraic_over((k, subring_generated(l, s)), h, x)"),
       t2670,
@@ -28867,14 +27855,9 @@ fn step_207() -> Unit raise {
 }
 
 ///|
-let algebraic_over_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_SUBRING_GENERATED",
-)
-
-///|
 /// `ALGEBRAIC_OVER_SUBRING_GENERATED`
 pub fn algebraic_over_subring_generated() -> @kernel.Thm {
-  algebraic_over_subring_generated_c.get()
+  thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED")
 }
 
 ///|
@@ -28979,7 +27962,7 @@ fn step_208() -> Unit raise {
     ),
     t2683,
   )
-  algebraic_over_subfield_generated_c.set(
+  thm_store.set("ALGEBRAIC_OVER_SUBFIELD_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ x : B, field_extension((k, l), h) && SUBSET(IMAGE(h, ring_carrier(k)), s) && algebraic_over((k, l), h, x) && IN(x, s) → algebraic_over((k, subfield_generated(l, s)), h, x)"),
       t2684,
@@ -28988,14 +27971,9 @@ fn step_208() -> Unit raise {
 }
 
 ///|
-let algebraic_over_subfield_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_SUBFIELD_GENERATED",
-)
-
-///|
 /// `ALGEBRAIC_OVER_SUBFIELD_GENERATED`
 pub fn algebraic_over_subfield_generated() -> @kernel.Thm {
-  algebraic_over_subfield_generated_c.get()
+  thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED")
 }
 
 ///|
@@ -29022,7 +28000,7 @@ fn step_209() -> Unit raise {
     ),
     t2686,
   )
-  algebraic_over_subring_generated_mono_c.set(
+  thm_store.set("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ x : B, algebraic_over((subring_generated(k, s), l), h, x) && SUBSET(s, t) → algebraic_over((subring_generated(k, t), l), h, x)"),
       t2687,
@@ -29031,14 +28009,9 @@ fn step_209() -> Unit raise {
 }
 
 ///|
-let algebraic_over_subring_generated_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_SUBRING_GENERATED_MONO",
-)
-
-///|
 /// `ALGEBRAIC_OVER_SUBRING_GENERATED_MONO`
 pub fn algebraic_over_subring_generated_mono() -> @kernel.Thm {
-  algebraic_over_subring_generated_mono_c.get()
+  thm_store.get("ALGEBRAIC_OVER_SUBRING_GENERATED_MONO")
 }
 
 ///|
@@ -29606,7 +28579,7 @@ fn step_210() -> Unit raise {
     ),
     t2762,
   )
-  algebraic_over_subfield_subring_generated_c.set(
+  thm_store.set("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (A) -> Bool, ∀ x : B, field_extension((k, l), h) → algebraic_over((subfield_generated(k, s), l), h, x) == algebraic_over((subring_generated(k, s), l), h, x)"),
       t2763,
@@ -29615,14 +28588,9 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-let algebraic_over_subfield_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED",
-)
-
-///|
 /// `ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED`
 pub fn algebraic_over_subfield_subring_generated() -> @kernel.Thm {
-  algebraic_over_subfield_subring_generated_c.get()
+  thm_store.get("ALGEBRAIC_OVER_SUBFIELD_SUBRING_GENERATED")
 }
 
 ///|
@@ -29638,7 +28606,7 @@ fn step_211() -> Unit raise {
     ),
     t2764,
   )
-  algebraic_over_nonmonomorphism_c.set(
+  thm_store.set("ALGEBRAIC_OVER_NONMONOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ring_homomorphism((k, l), h) && IN(a, ring_carrier(l)) → algebraic_over((k, l), h, a) == !ring_monomorphism((poly_ring(k, UNIV), l), poly_extend((k, l), h, (v : Unit) => a))"),
       t2765,
@@ -29647,14 +28615,9 @@ fn step_211() -> Unit raise {
 }
 
 ///|
-let algebraic_over_nonmonomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_NONMONOMORPHISM",
-)
-
-///|
 /// `ALGEBRAIC_OVER_NONMONOMORPHISM`
 pub fn algebraic_over_nonmonomorphism() -> @kernel.Thm {
-  algebraic_over_nonmonomorphism_c.get()
+  thm_store.get("ALGEBRAIC_OVER_NONMONOMORPHISM")
 }
 
 ///|
@@ -29663,7 +28626,7 @@ fn step_212() -> Unit raise {
   let t2766 = @simp.simp_tac(
     @list.List([algebraic_extension(), algebraic_over()]),
   )
-  algebraic_extension_v1_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], algebraic_extension((k, l), f) == (field_extension((k, l), f) && (∀ x : B, IN(x, ring_carrier(l)) → (∃ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && poly_extend((k, l), f, (v : Unit) => x, p) == ring_0(l))))"),
       t2766,
@@ -29672,14 +28635,9 @@ fn step_212() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION`
 pub fn algebraic_extension_v1() -> @kernel.Thm {
-  algebraic_extension_v1_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -29701,7 +28659,7 @@ fn step_213() -> Unit raise {
     ),
     t2769,
   )
-  algebraic_extension_alt_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], algebraic_extension((k, l), f) == (field_extension((k, l), f) && (∀ x : B, IN(x, ring_carrier(l)) → (∃ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && poly_eval(l, o(f, p), x) == ring_0(l))))"),
       t2770,
@@ -29710,14 +28668,9 @@ fn step_213() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_ALT",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_ALT`
 pub fn algebraic_extension_alt() -> @kernel.Thm {
-  algebraic_extension_alt_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_ALT")
 }
 
 ///|
@@ -29895,7 +28848,7 @@ fn step_214() -> Unit raise {
     ),
     t2791,
   )
-  algebraic_over_eq_c.set(
+  thm_store.set("ALGEBRAIC_OVER_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ∀ f : (A) -> B, ∀ f' : (A) -> B, ring_homomorphism((k, l), f) && (∀ x : A, IN(x, ring_carrier(k)) → f'(x) == f(x)) && algebraic_over((k, l), f, a) → algebraic_over((k, l), f', a)"),
       t2792,
@@ -29904,14 +28857,9 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-let algebraic_over_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_EQ",
-)
-
-///|
 /// `ALGEBRAIC_OVER_EQ`
 pub fn algebraic_over_eq() -> @kernel.Thm {
-  algebraic_over_eq_c.get()
+  thm_store.get("ALGEBRAIC_OVER_EQ")
 }
 
 ///|
@@ -29920,7 +28868,7 @@ fn step_215() -> Unit raise {
   let t2793 = @meson.meson_tac(
     @list.List([algebraic_over_eq(), @ringtheory.ring_homomorphism_eq()]),
   )
-  algebraic_over_eq_eq_c.set(
+  thm_store.set("ALGEBRAIC_OVER_EQ_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ∀ f : (A) -> B, ∀ f' : (A) -> B, ring_homomorphism((k, l), f) && (∀ x : A, IN(x, ring_carrier(k)) → f'(x) == f(x)) → algebraic_over((k, l), f, a) == algebraic_over((k, l), f', a)"),
       t2793,
@@ -29929,14 +28877,9 @@ fn step_215() -> Unit raise {
 }
 
 ///|
-let algebraic_over_eq_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_EQ_EQ",
-)
-
-///|
 /// `ALGEBRAIC_OVER_EQ_EQ`
 pub fn algebraic_over_eq_eq() -> @kernel.Thm {
-  algebraic_over_eq_eq_c.get()
+  thm_store.get("ALGEBRAIC_OVER_EQ_EQ")
 }
 
 ///|
@@ -29954,7 +28897,7 @@ fn step_216() -> Unit raise {
     @simp.rewrite_tac(@list.List([algebraic_extension()])),
     t2794,
   )
-  algebraic_extension_eq_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (A) -> B, ∀ f' : (A) -> B, algebraic_extension((k, l), f) && (∀ x : A, IN(x, ring_carrier(k)) → f'(x) == f(x)) → algebraic_extension((k, l), f')"),
       t2795,
@@ -29963,14 +28906,9 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_EQ",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_EQ`
 pub fn algebraic_extension_eq() -> @kernel.Thm {
-  algebraic_extension_eq_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_EQ")
 }
 
 ///|
@@ -30588,7 +29526,7 @@ fn step_217() -> Unit raise {
     ),
     t2874,
   )
-  finite_imp_algebraic_extension_explicit_c.set(
+  thm_store.set("FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ∀ b : (B) -> Bool, ∀ n : Num, field(k) && ring_homomorphism((k, l), h) && IN(a, ring_carrier(l)) && HAS_SIZE(b, n) && SUBSET(b, ring_carrier(l)) && SUBSET(ring_carrier(l), ring_span((k, l), h, b)) → (∃ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && poly_deg(k, p) <= n && poly_extend((k, l), h, (v : Unit) => a, p) == ring_0(l))"),
       t2875,
@@ -30597,14 +29535,9 @@ fn step_217() -> Unit raise {
 }
 
 ///|
-let finite_imp_algebraic_extension_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT",
-)
-
-///|
 /// `FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT`
 pub fn finite_imp_algebraic_extension_explicit() -> @kernel.Thm {
-  finite_imp_algebraic_extension_explicit_c.get()
+  thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION_EXPLICIT")
 }
 
 ///|
@@ -30724,7 +29657,7 @@ fn step_218() -> Unit raise {
     ),
     t2891,
   )
-  finite_imp_algebraic_extension_c.set(
+  thm_store.set("FINITE_IMP_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) → algebraic_extension((k, l), h)"),
       t2892,
@@ -30733,14 +29666,9 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-let finite_imp_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_IMP_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `FINITE_IMP_ALGEBRAIC_EXTENSION`
 pub fn finite_imp_algebraic_extension() -> @kernel.Thm {
-  finite_imp_algebraic_extension_c.get()
+  thm_store.get("FINITE_IMP_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -31160,7 +30088,7 @@ fn step_219() -> Unit raise {
     ),
     t2934,
   )
-  ring_simple_extension_span_c.set(
+  thm_store.set("RING_SIMPLE_EXTENSION_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ring_homomorphism((k, l), h) && IN(a, ring_carrier(l)) → ring_carrier(subring_generated(l, INSERT(a, IMAGE(h, ring_carrier(k))))) == ring_span((k, l), h, {ring_pow(l, a, (n : Num)) | IN(n, UNIV)})"),
       t2935,
@@ -31169,14 +30097,9 @@ fn step_219() -> Unit raise {
 }
 
 ///|
-let ring_simple_extension_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SIMPLE_EXTENSION_SPAN",
-)
-
-///|
 /// `RING_SIMPLE_EXTENSION_SPAN`
 pub fn ring_simple_extension_span() -> @kernel.Thm {
-  ring_simple_extension_span_c.get()
+  thm_store.get("RING_SIMPLE_EXTENSION_SPAN")
 }
 
 ///|
@@ -31703,7 +30626,7 @@ fn step_220() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  ring_simple_algebraic_extension_span_c.set(
+  thm_store.set("RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ p : ((Unit) -> Num) -> A, ∀ a : B, field(k) && ring_homomorphism((k, l), h) && IN(a, ring_carrier(l)) && IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && poly_extend((k, l), h, (v : Unit) => a, p) == ring_0(l) → ring_carrier(subring_generated(l, INSERT(a, IMAGE(h, ring_carrier(k))))) == ring_span((k, l), h, {ring_pow(l, a, (n : Num)) | n < poly_deg(k, p)})"),
       t2991,
@@ -31712,14 +30635,9 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-let ring_simple_algebraic_extension_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN",
-)
-
-///|
 /// `RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN`
 pub fn ring_simple_algebraic_extension_span() -> @kernel.Thm {
-  ring_simple_algebraic_extension_span_c.get()
+  thm_store.get("RING_SIMPLE_ALGEBRAIC_EXTENSION_SPAN")
 }
 
 ///|
@@ -32225,7 +31143,7 @@ fn step_221() -> Unit raise {
     ),
     t3037,
   )
-  field_simple_algebraic_extension_gen_c.set(
+  thm_store.set("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, field(k) && integral_domain(l) && ring_homomorphism((k, l), h) && algebraic_over((k, l), h, a) → field(subring_generated(l, INSERT(a, IMAGE(h, ring_carrier(k)))))"),
       t3038,
@@ -32234,14 +31152,9 @@ fn step_221() -> Unit raise {
 }
 
 ///|
-let field_simple_algebraic_extension_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN",
-)
-
-///|
 /// `FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN`
 pub fn field_simple_algebraic_extension_gen() -> @kernel.Thm {
-  field_simple_algebraic_extension_gen_c.get()
+  thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_GEN")
 }
 
 ///|
@@ -32516,7 +31429,7 @@ fn step_222() -> Unit raise {
     ),
     t3064,
   )
-  field_simple_algebraic_extension_eq_c.set(
+  thm_store.set("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, field(k) && integral_domain(l) && ring_homomorphism((k, l), h) && IN(a, ring_carrier(l)) → field(subring_generated(l, INSERT(a, IMAGE(h, ring_carrier(k))))) == algebraic_over((k, l), h, a)"),
       t3065,
@@ -32525,14 +31438,9 @@ fn step_222() -> Unit raise {
 }
 
 ///|
-let field_simple_algebraic_extension_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ",
-)
-
-///|
 /// `FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ`
 pub fn field_simple_algebraic_extension_eq() -> @kernel.Thm {
-  field_simple_algebraic_extension_eq_c.get()
+  thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION_EQ")
 }
 
 ///|
@@ -32556,7 +31464,7 @@ fn step_223() -> Unit raise {
     ),
     t3068,
   )
-  field_simple_algebraic_extension_c.set(
+  thm_store.set("FIELD_SIMPLE_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, field_extension((k, l), h) && algebraic_over((k, l), h, a) → field(subring_generated(l, INSERT(a, IMAGE(h, ring_carrier(k)))))"),
       t3069,
@@ -32565,14 +31473,9 @@ fn step_223() -> Unit raise {
 }
 
 ///|
-let field_simple_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_SIMPLE_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `FIELD_SIMPLE_ALGEBRAIC_EXTENSION`
 pub fn field_simple_algebraic_extension() -> @kernel.Thm {
-  field_simple_algebraic_extension_c.get()
+  thm_store.get("FIELD_SIMPLE_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -33054,7 +31957,7 @@ fn step_224() -> Unit raise {
     ),
     t3138,
   )
-  finite_simple_algebraic_extension_c.set(
+  thm_store.set("FINITE_SIMPLE_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, field_extension((k, l), h) && algebraic_over((k, l), h, a) → finite_extension((k, subring_generated(l, INSERT(a, IMAGE(h, ring_carrier(k))))), h)"),
       t3139,
@@ -33063,14 +31966,9 @@ fn step_224() -> Unit raise {
 }
 
 ///|
-let finite_simple_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SIMPLE_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `FINITE_SIMPLE_ALGEBRAIC_EXTENSION`
 pub fn finite_simple_algebraic_extension() -> @kernel.Thm {
-  finite_simple_algebraic_extension_c.get()
+  thm_store.get("FINITE_SIMPLE_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -33474,7 +32372,7 @@ fn step_225() -> Unit raise {
     ),
     t3181,
   )
-  algebraic_over_from_monomorphic_image_c.set(
+  thm_store.set("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ z : C, ring_monomorphism((k, l), f) && ring_homomorphism((l, m), g) && algebraic_over((k, m), o(g, f), z) → algebraic_over((l, m), g, z)"),
       t3182,
@@ -33483,14 +32381,9 @@ fn step_225() -> Unit raise {
 }
 
 ///|
-let algebraic_over_from_monomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE",
-)
-
-///|
 /// `ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE`
 pub fn algebraic_over_from_monomorphic_image() -> @kernel.Thm {
-  algebraic_over_from_monomorphic_image_c.get()
+  thm_store.get("ALGEBRAIC_OVER_FROM_MONOMORPHIC_IMAGE")
 }
 
 ///|
@@ -33644,7 +32537,7 @@ fn step_226() -> Unit raise {
     ),
     t3203,
   )
-  algebraic_over_isomorphic_image_c.set(
+  thm_store.set("ALGEBRAIC_OVER_ISOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ z : C, ring_isomorphism((k, l), f) && ring_homomorphism((l, m), g) → algebraic_over((k, m), o(g, f), z) == algebraic_over((l, m), g, z)"),
       t3204,
@@ -33653,14 +32546,9 @@ fn step_226() -> Unit raise {
 }
 
 ///|
-let algebraic_over_isomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_ISOMORPHIC_IMAGE",
-)
-
-///|
 /// `ALGEBRAIC_OVER_ISOMORPHIC_IMAGE`
 pub fn algebraic_over_isomorphic_image() -> @kernel.Thm {
-  algebraic_over_isomorphic_image_c.get()
+  thm_store.get("ALGEBRAIC_OVER_ISOMORPHIC_IMAGE")
 }
 
 ///|
@@ -33889,7 +32777,7 @@ fn step_227() -> Unit raise {
     ),
     t3230,
   )
-  algebraic_over_range_c.set(
+  thm_store.set("ALGEBRAIC_OVER_RANGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : B, ring_monomorphism((k, l), h) → algebraic_over((k, l), h, x) == algebraic_over((subring_generated(l, IMAGE(h, ring_carrier(k))), l), I, x)"),
       t3231,
@@ -33898,14 +32786,9 @@ fn step_227() -> Unit raise {
 }
 
 ///|
-let algebraic_over_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_RANGE",
-)
-
-///|
 /// `ALGEBRAIC_OVER_RANGE`
 pub fn algebraic_over_range() -> @kernel.Thm {
-  algebraic_over_range_c.get()
+  thm_store.get("ALGEBRAIC_OVER_RANGE")
 }
 
 ///|
@@ -33921,7 +32804,7 @@ fn step_228() -> Unit raise {
     @simp.rewrite_tac(@list.List([field_extension()])),
     t3232,
   )
-  algebraic_over_field_extension_c.set(
+  thm_store.set("ALGEBRAIC_OVER_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ z : C, field_extension((k, l), f) && field_extension((l, m), g) && algebraic_over((k, m), o(g, f), z) → algebraic_over((l, m), g, z)"),
       t3233,
@@ -33930,14 +32813,9 @@ fn step_228() -> Unit raise {
 }
 
 ///|
-let algebraic_over_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_FIELD_EXTENSION",
-)
-
-///|
 /// `ALGEBRAIC_OVER_FIELD_EXTENSION`
 pub fn algebraic_over_field_extension() -> @kernel.Thm {
-  algebraic_over_field_extension_c.get()
+  thm_store.get("ALGEBRAIC_OVER_FIELD_EXTENSION")
 }
 
 ///|
@@ -34220,7 +33098,7 @@ fn step_229() -> Unit raise {
     ),
     t3270,
   )
-  finite_finitely_generated_algebraic_extension_c.set(
+  thm_store.set("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, field_extension((k, l), h) && FINITE(b) && (∀ x : B, IN(x, b) → algebraic_over((k, l), h, x)) → finite_extension((k, subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), b))), h)"),
       t3271,
@@ -34229,14 +33107,9 @@ fn step_229() -> Unit raise {
 }
 
 ///|
-let finite_finitely_generated_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION`
 pub fn finite_finitely_generated_algebraic_extension() -> @kernel.Thm {
-  finite_finitely_generated_algebraic_extension_c.get()
+  thm_store.get("FINITE_FINITELY_GENERATED_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -34329,7 +33202,7 @@ fn step_230() -> Unit raise {
     ),
     t3279,
   )
-  finite_eq_finitely_generated_algebraic_extension_c.set(
+  thm_store.set("FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], finite_extension((k, l), h) == (finitely_generated_extension((k, l), h) && algebraic_extension((k, l), h))"),
       t3280,
@@ -34338,14 +33211,9 @@ fn step_230() -> Unit raise {
 }
 
 ///|
-let finite_eq_finitely_generated_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION`
 pub fn finite_eq_finitely_generated_algebraic_extension() -> @kernel.Thm {
-  finite_eq_finitely_generated_algebraic_extension_c.get()
+  thm_store.get("FINITE_EQ_FINITELY_GENERATED_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -34609,7 +33477,7 @@ fn step_231() -> Unit raise {
     ),
     t3308,
   )
-  algebraic_from_subring_generated_c.set(
+  thm_store.set("ALGEBRAIC_FROM_SUBRING_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ x : B, field_extension((k, subring_generated(l, s)), h) && algebraic_over((k, subring_generated(l, s)), h, x) → algebraic_over((k, l), h, x)"),
       t3309,
@@ -34618,14 +33486,9 @@ fn step_231() -> Unit raise {
 }
 
 ///|
-let algebraic_from_subring_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_FROM_SUBRING_GENERATED",
-)
-
-///|
 /// `ALGEBRAIC_FROM_SUBRING_GENERATED`
 pub fn algebraic_from_subring_generated() -> @kernel.Thm {
-  algebraic_from_subring_generated_c.get()
+  thm_store.get("ALGEBRAIC_FROM_SUBRING_GENERATED")
 }
 
 ///|
@@ -34637,7 +33500,7 @@ fn step_232() -> Unit raise {
       finite_imp_algebraic_extension(),
     ]),
   )
-  algebraic_extension_isomorphism_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_ISOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], (field(k) || field(l)) && ring_isomorphism((k, l), f) → algebraic_extension((k, l), f)"),
       t3310,
@@ -34646,14 +33509,9 @@ fn step_232() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_isomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_ISOMORPHISM",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_ISOMORPHISM`
 pub fn algebraic_extension_isomorphism() -> @kernel.Thm {
-  algebraic_extension_isomorphism_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_ISOMORPHISM")
 }
 
 ///|
@@ -34667,7 +33525,7 @@ fn step_233() -> Unit raise {
       @ringtheory.ring_isomorphism_i(),
     ]),
   )
-  algebraic_extension_refl_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraic_extension((k, k), I) == field(k)"),
       t3311,
@@ -34676,14 +33534,9 @@ fn step_233() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_REFL",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_REFL`
 pub fn algebraic_extension_refl() -> @kernel.Thm {
-  algebraic_extension_refl_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_REFL")
 }
 
 ///|
@@ -35311,7 +34164,7 @@ fn step_234() -> Unit raise {
     ),
     t3387,
   )
-  algebraic_extension_trans_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], algebraic_extension((k, l), f) && algebraic_extension((l, m), g) → algebraic_extension((k, m), o(g, f))"),
       t3388,
@@ -35320,14 +34173,9 @@ fn step_234() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_TRANS",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_TRANS`
 pub fn algebraic_extension_trans() -> @kernel.Thm {
-  algebraic_extension_trans_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_TRANS")
 }
 
 ///|
@@ -36041,7 +34889,7 @@ fn step_235() -> Unit raise {
     ),
     t3462,
   )
-  algebraic_extension_trans_eq_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_TRANS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], field_extension((k, l), f) && field_extension((l, m), g) → algebraic_extension((k, m), o(g, f)) == (algebraic_extension((k, l), f) && algebraic_extension((l, m), g))"),
       t3463,
@@ -36050,14 +34898,9 @@ fn step_235() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_trans_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_TRANS_EQ",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_TRANS_EQ`
 pub fn algebraic_extension_trans_eq() -> @kernel.Thm {
-  algebraic_extension_trans_eq_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_TRANS_EQ")
 }
 
 ///|
@@ -36753,7 +35596,7 @@ fn step_236() -> Unit raise {
     ),
     t3526,
   )
-  card_le_algebraic_extension_c.set(
+  thm_store.set("CARD_LE_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : (C) -> Bool, algebraic_extension((k, l), f) && INFINITE(m) && op_lt_eq_us_c(ring_carrier(k), m) → op_lt_eq_us_c(ring_carrier(l), m)"),
       t3527,
@@ -36762,14 +35605,9 @@ fn step_236() -> Unit raise {
 }
 
 ///|
-let card_le_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_LE_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `CARD_LE_ALGEBRAIC_EXTENSION`
 pub fn card_le_algebraic_extension() -> @kernel.Thm {
-  card_le_algebraic_extension_c.get()
+  thm_store.get("CARD_LE_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -36963,7 +35801,7 @@ fn step_237() -> Unit raise {
     ),
     t3549,
   )
-  card_eq_algebraic_extension_c.set(
+  thm_store.set("CARD_EQ_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], algebraic_extension((k, l), h) && INFINITE(ring_carrier(k)) → op_eq_us_c(ring_carrier(l), ring_carrier(k))"),
       t3550,
@@ -36972,14 +35810,9 @@ fn step_237() -> Unit raise {
 }
 
 ///|
-let card_eq_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_EQ_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `CARD_EQ_ALGEBRAIC_EXTENSION`
 pub fn card_eq_algebraic_extension() -> @kernel.Thm {
-  card_eq_algebraic_extension_c.get()
+  thm_store.get("CARD_EQ_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -37562,7 +36395,7 @@ fn step_238() -> Unit raise {
     ),
     t3621,
   )
-  ring_automorphism_of_algebraic_extension_c.set(
+  thm_store.set("RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (B) -> B, algebraic_extension((k, l), h) && ring_monomorphism((l, l), f) && (∀ x : A, IN(x, ring_carrier(k)) → f(h(x)) == h(x)) → ring_automorphism(l, f)"),
       t3622,
@@ -37571,14 +36404,9 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-let ring_automorphism_of_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION`
 pub fn ring_automorphism_of_algebraic_extension() -> @kernel.Thm {
-  ring_automorphism_of_algebraic_extension_c.get()
+  thm_store.get("RING_AUTOMORPHISM_OF_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -37731,7 +36559,7 @@ fn step_239() -> Unit raise {
     ),
     t3635,
   )
-  ring_automorphism_frobenius_gen_c.set(
+  thm_store.set("RING_AUTOMORPHISM_FROBENIUS_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], prime(ring_char(k)) && algebraic_extension((subfield_generated(k, {ring_0(k)}), k), I) → ring_automorphism(k, (x : A) => ring_pow(k, x, ring_char(k)))"),
       t3636,
@@ -37740,14 +36568,9 @@ fn step_239() -> Unit raise {
 }
 
 ///|
-let ring_automorphism_frobenius_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_AUTOMORPHISM_FROBENIUS_GEN",
-)
-
-///|
 /// `RING_AUTOMORPHISM_FROBENIUS_GEN`
 pub fn ring_automorphism_frobenius_gen() -> @kernel.Thm {
-  ring_automorphism_frobenius_gen_c.get()
+  thm_store.get("RING_AUTOMORPHISM_FROBENIUS_GEN")
 }
 
 ///|
@@ -37762,7 +36585,7 @@ fn step_240() -> Unit raise {
       @ringtheory.ring_0_v1(),
     ]),
   )
-  algebraic_over_0_c.set(
+  thm_store.set("ALGEBRAIC_OVER_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → algebraic_over((k, l), h, ring_0(l))"),
       t3637,
@@ -37771,14 +36594,9 @@ fn step_240() -> Unit raise {
 }
 
 ///|
-let algebraic_over_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_0",
-)
-
-///|
 /// `ALGEBRAIC_OVER_0`
 pub fn algebraic_over_0() -> @kernel.Thm {
-  algebraic_over_0_c.get()
+  thm_store.get("ALGEBRAIC_OVER_0")
 }
 
 ///|
@@ -37793,7 +36611,7 @@ fn step_241() -> Unit raise {
       @ringtheory.ring_1_v1(),
     ]),
   )
-  algebraic_over_1_c.set(
+  thm_store.set("ALGEBRAIC_OVER_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → algebraic_over((k, l), h, ring_1(l))"),
       t3638,
@@ -37802,36 +36620,21 @@ fn step_241() -> Unit raise {
 }
 
 ///|
-let algebraic_over_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_1",
-)
-
-///|
 /// `ALGEBRAIC_OVER_1`
 pub fn algebraic_over_1() -> @kernel.Thm {
-  algebraic_over_1_c.get()
+  thm_store.get("ALGEBRAIC_OVER_1")
 }
-
-///|
-let algebraic_over_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_NEG",
-)
 
 ///|
 /// `ALGEBRAIC_OVER_NEG`
 pub fn algebraic_over_neg() -> @kernel.Thm {
-  algebraic_over_neg_c.get()
+  thm_store.get("ALGEBRAIC_OVER_NEG")
 }
-
-///|
-let algebraic_over_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_INV",
-)
 
 ///|
 /// `ALGEBRAIC_OVER_INV`
 pub fn algebraic_over_inv() -> @kernel.Thm {
-  algebraic_over_inv_c.get()
+  thm_store.get("ALGEBRAIC_OVER_INV")
 }
 
 ///|
@@ -38048,30 +36851,20 @@ fn step_242() -> Unit raise {
       @tactics.prove(x3639.0, x3639.1)
     })(t3666),
   )
-  algebraic_over_neg_c.set(algebraic_over_neg)
-  algebraic_over_inv_c.set(algebraic_over_inv)
+  thm_store.set("ALGEBRAIC_OVER_NEG", algebraic_over_neg)
+  thm_store.set("ALGEBRAIC_OVER_INV", algebraic_over_inv)
 }
-
-///|
-let algebraic_over_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_ADD",
-)
 
 ///|
 /// `ALGEBRAIC_OVER_ADD`
 pub fn algebraic_over_add() -> @kernel.Thm {
-  algebraic_over_add_c.get()
+  thm_store.get("ALGEBRAIC_OVER_ADD")
 }
-
-///|
-let algebraic_over_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_MUL",
-)
 
 ///|
 /// `ALGEBRAIC_OVER_MUL`
 pub fn algebraic_over_mul() -> @kernel.Thm {
-  algebraic_over_mul_c.get()
+  thm_store.get("ALGEBRAIC_OVER_MUL")
 }
 
 ///|
@@ -38291,8 +37084,8 @@ fn step_243() -> Unit raise {
       @tactics.prove(x3667.0, x3667.1)
     })(t3694),
   )
-  algebraic_over_add_c.set(algebraic_over_add)
-  algebraic_over_mul_c.set(algebraic_over_mul)
+  thm_store.set("ALGEBRAIC_OVER_ADD", algebraic_over_add)
+  thm_store.set("ALGEBRAIC_OVER_MUL", algebraic_over_mul)
 }
 
 ///|
@@ -38305,7 +37098,7 @@ fn step_244() -> Unit raise {
       algebraic_over_add(),
     ]),
   )
-  algebraic_over_sub_c.set(
+  thm_store.set("ALGEBRAIC_OVER_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ∀ b : B, field_extension((k, l), h) && algebraic_over((k, l), h, a) && algebraic_over((k, l), h, b) → algebraic_over((k, l), h, ring_sub(l, a, b))"),
       t3695,
@@ -38314,14 +37107,9 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-let algebraic_over_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_SUB",
-)
-
-///|
 /// `ALGEBRAIC_OVER_SUB`
 pub fn algebraic_over_sub() -> @kernel.Thm {
-  algebraic_over_sub_c.get()
+  thm_store.get("ALGEBRAIC_OVER_SUB")
 }
 
 ///|
@@ -38334,7 +37122,7 @@ fn step_245() -> Unit raise {
       algebraic_over_mul(),
     ]),
   )
-  algebraic_over_div_c.set(
+  thm_store.set("ALGEBRAIC_OVER_DIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ∀ b : B, field_extension((k, l), h) && algebraic_over((k, l), h, a) && algebraic_over((k, l), h, b) → algebraic_over((k, l), h, ring_div(l, a, b))"),
       t3696,
@@ -38343,14 +37131,9 @@ fn step_245() -> Unit raise {
 }
 
 ///|
-let algebraic_over_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_DIV",
-)
-
-///|
 /// `ALGEBRAIC_OVER_DIV`
 pub fn algebraic_over_div() -> @kernel.Thm {
-  algebraic_over_div_c.get()
+  thm_store.get("ALGEBRAIC_OVER_DIV")
 }
 
 ///|
@@ -38377,7 +37160,7 @@ fn step_246() -> Unit raise {
     ),
     t3699,
   )
-  algebraic_over_pow_c.set(
+  thm_store.set("ALGEBRAIC_OVER_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ a : B, ∀ n : Num, field_extension((k, l), h) && algebraic_over((k, l), h, a) → algebraic_over((k, l), h, ring_pow(l, a, n))"),
       t3700,
@@ -38386,14 +37169,9 @@ fn step_246() -> Unit raise {
 }
 
 ///|
-let algebraic_over_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_POW",
-)
-
-///|
 /// `ALGEBRAIC_OVER_POW`
 pub fn algebraic_over_pow() -> @kernel.Thm {
-  algebraic_over_pow_c.get()
+  thm_store.get("ALGEBRAIC_OVER_POW")
 }
 
 ///|
@@ -38420,7 +37198,7 @@ fn step_247() -> Unit raise {
     ),
     t3701,
   )
-  subring_of_algebraic_over_c.set(
+  thm_store.set("SUBRING_OF_ALGEBRAIC_OVER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → subring_of({(x : B) | algebraic_over((k, l), h, x)}, l)"),
       t3702,
@@ -38429,14 +37207,9 @@ fn step_247() -> Unit raise {
 }
 
 ///|
-let subring_of_algebraic_over_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_OF_ALGEBRAIC_OVER",
-)
-
-///|
 /// `SUBRING_OF_ALGEBRAIC_OVER`
 pub fn subring_of_algebraic_over() -> @kernel.Thm {
-  subring_of_algebraic_over_c.get()
+  thm_store.get("SUBRING_OF_ALGEBRAIC_OVER")
 }
 
 ///|
@@ -38492,7 +37265,7 @@ fn step_248() -> Unit raise {
     ),
     t3710,
   )
-  subfield_of_algebraic_over_c.set(
+  thm_store.set("SUBFIELD_OF_ALGEBRAIC_OVER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → subfield_of({(x : B) | algebraic_over((k, l), h, x)}, l)"),
       t3711,
@@ -38501,14 +37274,9 @@ fn step_248() -> Unit raise {
 }
 
 ///|
-let subfield_of_algebraic_over_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_ALGEBRAIC_OVER",
-)
-
-///|
 /// `SUBFIELD_OF_ALGEBRAIC_OVER`
 pub fn subfield_of_algebraic_over() -> @kernel.Thm {
-  subfield_of_algebraic_over_c.get()
+  thm_store.get("SUBFIELD_OF_ALGEBRAIC_OVER")
 }
 
 ///|
@@ -38551,7 +37319,7 @@ fn step_249() -> Unit raise {
     ),
     t3716,
   )
-  algebraic_over_subfield_generated_algebraic_c.set(
+  thm_store.set("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) && (∀ x : B, IN(x, s) → algebraic_over((k, l), h, x)) → (∀ x : B, IN(x, ring_carrier(subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)))) → algebraic_over((k, l), h, x))"),
       t3717,
@@ -38560,14 +37328,9 @@ fn step_249() -> Unit raise {
 }
 
 ///|
-let algebraic_over_subfield_generated_algebraic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC",
-)
-
-///|
 /// `ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC`
 pub fn algebraic_over_subfield_generated_algebraic() -> @kernel.Thm {
-  algebraic_over_subfield_generated_algebraic_c.get()
+  thm_store.get("ALGEBRAIC_OVER_SUBFIELD_GENERATED_ALGEBRAIC")
 }
 
 ///|
@@ -38964,7 +37727,7 @@ fn step_250() -> Unit raise {
     ),
     t3768,
   )
-  field_algebraic_extension_c.set(
+  thm_store.set("FIELD_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) && (∀ x : B, IN(x, s) → algebraic_over((k, l), h, x)) → field(subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)))"),
       t3769,
@@ -38973,14 +37736,9 @@ fn step_250() -> Unit raise {
 }
 
 ///|
-let field_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `FIELD_ALGEBRAIC_EXTENSION`
 pub fn field_algebraic_extension() -> @kernel.Thm {
-  field_algebraic_extension_c.get()
+  thm_store.get("FIELD_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -39000,7 +37758,7 @@ fn step_251() -> Unit raise {
     ),
     t3772,
   )
-  subfield_of_algebraic_extension_c.set(
+  thm_store.set("SUBFIELD_OF_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) && (∀ x : B, IN(x, s) → algebraic_over((k, l), h, x)) → subfield_of(ring_carrier(subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s))), l)"),
       t3773,
@@ -39009,14 +37767,9 @@ fn step_251() -> Unit raise {
 }
 
 ///|
-let subfield_of_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBFIELD_OF_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `SUBFIELD_OF_ALGEBRAIC_EXTENSION`
 pub fn subfield_of_algebraic_extension() -> @kernel.Thm {
-  subfield_of_algebraic_extension_c.get()
+  thm_store.get("SUBFIELD_OF_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -39025,7 +37778,7 @@ fn step_252() -> Unit raise {
   let t3774 = @meson.meson_tac(
     @list.List([subfield_of(), subfield_of_algebraic_over()]),
   )
-  field_algebraic_over_c.set(
+  thm_store.set("FIELD_ALGEBRAIC_OVER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → field(subring_generated(l, {(x : B) | algebraic_over((k, l), h, x)}))"),
       t3774,
@@ -39034,14 +37787,9 @@ fn step_252() -> Unit raise {
 }
 
 ///|
-let field_algebraic_over_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_ALGEBRAIC_OVER",
-)
-
-///|
 /// `FIELD_ALGEBRAIC_OVER`
 pub fn field_algebraic_over() -> @kernel.Thm {
-  field_algebraic_over_c.get()
+  thm_store.get("FIELD_ALGEBRAIC_OVER")
 }
 
 ///|
@@ -39050,7 +37798,7 @@ fn step_253() -> Unit raise {
   let t3775 = @simp.simp_tac(
     @list.List([subring_eq_subfield_generated(), field_algebraic_over()]),
   )
-  subring_subfield_algebraic_over_c.set(
+  thm_store.set("SUBRING_SUBFIELD_ALGEBRAIC_OVER",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → subring_generated(l, {(x : B) | algebraic_over((k, l), h, x)}) == subfield_generated(l, {(x : B) | algebraic_over((k, l), h, x)})"),
       t3775,
@@ -39059,14 +37807,9 @@ fn step_253() -> Unit raise {
 }
 
 ///|
-let subring_subfield_algebraic_over_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBRING_SUBFIELD_ALGEBRAIC_OVER",
-)
-
-///|
 /// `SUBRING_SUBFIELD_ALGEBRAIC_OVER`
 pub fn subring_subfield_algebraic_over() -> @kernel.Thm {
-  subring_subfield_algebraic_over_c.get()
+  thm_store.get("SUBRING_SUBFIELD_ALGEBRAIC_OVER")
 }
 
 ///|
@@ -39111,7 +37854,7 @@ fn step_254() -> Unit raise {
     ),
     t3784,
   )
-  algebraic_over_trans_c.set(
+  thm_store.set("ALGEBRAIC_OVER_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ z : C, algebraic_extension((k, l), f) && field_extension((l, m), g) && algebraic_over((l, m), g, z) → algebraic_over((k, m), o(g, f), z)"),
       t3785,
@@ -39120,14 +37863,9 @@ fn step_254() -> Unit raise {
 }
 
 ///|
-let algebraic_over_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_TRANS",
-)
-
-///|
 /// `ALGEBRAIC_OVER_TRANS`
 pub fn algebraic_over_trans() -> @kernel.Thm {
-  algebraic_over_trans_c.get()
+  thm_store.get("ALGEBRAIC_OVER_TRANS")
 }
 
 ///|
@@ -39142,7 +37880,7 @@ fn step_255() -> Unit raise {
       @ringtheory.ring_monomorphism(),
     ]),
   )
-  algebraic_over_algebraic_extension_c.set(
+  thm_store.set("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ x : C, algebraic_extension((k, l), f) && field_extension((l, m), g) → algebraic_over((k, m), o(g, f), x) == algebraic_over((l, m), g, x)"),
       t3786,
@@ -39151,14 +37889,9 @@ fn step_255() -> Unit raise {
 }
 
 ///|
-let algebraic_over_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION`
 pub fn algebraic_over_algebraic_extension() -> @kernel.Thm {
-  algebraic_over_algebraic_extension_c.get()
+  thm_store.get("ALGEBRAIC_OVER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -39182,7 +37915,7 @@ fn step_256() -> Unit raise {
     ),
     t3789,
   )
-  finite_eq_field_extension_c.set(
+  thm_store.set("FINITE_EQ_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], FINITE(ring_carrier(l)) → finite_extension((k, l), h) == field_extension((k, l), h)"),
       t3790,
@@ -39191,14 +37924,9 @@ fn step_256() -> Unit raise {
 }
 
 ///|
-let finite_eq_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_EQ_FIELD_EXTENSION",
-)
-
-///|
 /// `FINITE_EQ_FIELD_EXTENSION`
 pub fn finite_eq_field_extension() -> @kernel.Thm {
-  finite_eq_field_extension_c.get()
+  thm_store.get("FINITE_EQ_FIELD_EXTENSION")
 }
 
 ///|
@@ -39452,7 +38180,7 @@ fn step_257() -> Unit raise {
     ),
     t3824,
   )
-  has_size_finite_extension_c.set(
+  thm_store.set("HAS_SIZE_FINITE_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, field_extension((k, l), h) && ring_basis((k, l), h, b) && FINITE(ring_carrier(k)) && FINITE(b) → HAS_SIZE(ring_carrier(l), EXP(CARD(ring_carrier(k)), CARD(b)))"),
       t3825,
@@ -39461,14 +38189,9 @@ fn step_257() -> Unit raise {
 }
 
 ///|
-let has_size_finite_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_FINITE_EXTENSION",
-)
-
-///|
 /// `HAS_SIZE_FINITE_EXTENSION`
 pub fn has_size_finite_extension() -> @kernel.Thm {
-  has_size_finite_extension_c.get()
+  thm_store.get("HAS_SIZE_FINITE_EXTENSION")
 }
 
 ///|
@@ -39483,7 +38206,7 @@ fn step_258() -> Unit raise {
       ring_basis(),
     ]),
   )
-  finite_finite_field_extension_c.set(
+  thm_store.set("FINITE_FINITE_FIELD_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], FINITE(ring_carrier(k)) → finite_extension((k, l), h) == (field_extension((k, l), h) && FINITE(ring_carrier(l)))"),
       t3826,
@@ -39492,14 +38215,9 @@ fn step_258() -> Unit raise {
 }
 
 ///|
-let finite_finite_field_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_FINITE_FIELD_EXTENSION",
-)
-
-///|
 /// `FINITE_FINITE_FIELD_EXTENSION`
 pub fn finite_finite_field_extension() -> @kernel.Thm {
-  finite_finite_field_extension_c.get()
+  thm_store.get("FINITE_FINITE_FIELD_EXTENSION")
 }
 
 ///|
@@ -39508,7 +38226,7 @@ fn step_259() -> Unit raise {
   let t3827 = @meson.meson_tac(
     @list.List([@sets.has_size(), has_size_finite_extension()]),
   )
-  card_finite_extension_c.set(
+  thm_store.set("CARD_FINITE_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, field_extension((k, l), h) && ring_basis((k, l), h, b) && FINITE(ring_carrier(k)) && FINITE(b) → CARD(ring_carrier(l)) == EXP(CARD(ring_carrier(k)), CARD(b))"),
       t3827,
@@ -39517,14 +38235,9 @@ fn step_259() -> Unit raise {
 }
 
 ///|
-let card_finite_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_FINITE_EXTENSION",
-)
-
-///|
 /// `CARD_FINITE_EXTENSION`
 pub fn card_finite_extension() -> @kernel.Thm {
-  card_finite_extension_c.get()
+  thm_store.get("CARD_FINITE_EXTENSION")
 }
 
 ///|
@@ -39543,7 +38256,7 @@ fn step_260() -> Unit raise {
     ),
     t3828,
   )
-  field_extension_from_prime_subring_c.set(
+  thm_store.set("FIELD_EXTENSION_FROM_PRIME_SUBRING",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], field_extension((subring_generated(r, {ring_of_int(r, (n : Int)) | IN(n, UNIV)}), r), I) == (field(r) && prime(ring_char(r)))"),
       t3829,
@@ -39552,14 +38265,9 @@ fn step_260() -> Unit raise {
 }
 
 ///|
-let field_extension_from_prime_subring_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FIELD_EXTENSION_FROM_PRIME_SUBRING",
-)
-
-///|
 /// `FIELD_EXTENSION_FROM_PRIME_SUBRING`
 pub fn field_extension_from_prime_subring() -> @kernel.Thm {
-  field_extension_from_prime_subring_c.get()
+  thm_store.get("FIELD_EXTENSION_FROM_PRIME_SUBRING")
 }
 
 ///|
@@ -39861,7 +38569,7 @@ fn step_261() -> Unit raise {
     ),
     t3857,
   )
-  finite_integral_domain_size_c.set(
+  thm_store.set("FINITE_INTEGRAL_DOMAIN_SIZE",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], integral_domain(k) && FINITE(ring_carrier(k)) → (∃ p : Num, ∃ n : Num, prime(p) && !(n == 0) && CARD(ring_carrier(k)) == EXP(p, n))"),
       t3858,
@@ -39870,20 +38578,15 @@ fn step_261() -> Unit raise {
 }
 
 ///|
-let finite_integral_domain_size_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_INTEGRAL_DOMAIN_SIZE",
-)
-
-///|
 /// `FINITE_INTEGRAL_DOMAIN_SIZE`
 pub fn finite_integral_domain_size() -> @kernel.Thm {
-  finite_integral_domain_size_c.get()
+  thm_store.get("FINITE_INTEGRAL_DOMAIN_SIZE")
 }
 
 ///|
 /// algebraically_dependent
 fn step_262() -> Unit raise {
-  algebraically_dependent_c.set(
+  thm_store.set("algebraically_dependent",
     @pair.new_definition(
       @term_syntax.parse_term("(algebraically_dependent : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && (∃ p : ((B) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, s))) && !(p == ring_0(poly_ring(k, s))) && poly_extend((k, l), h, (x : B) => x, p) == ring_0(l)))"),
     ),
@@ -39891,20 +38594,15 @@ fn step_262() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "algebraically_dependent",
-)
-
-///|
 /// `algebraically_dependent`
 pub fn algebraically_dependent() -> @kernel.Thm {
-  algebraically_dependent_c.get()
+  thm_store.get("algebraically_dependent")
 }
 
 ///|
 /// algebraically_independent
 fn step_263() -> Unit raise {
-  algebraically_independent_c.set(
+  thm_store.set("algebraically_independent",
     @define.define_(
       @term_syntax.parse_term("(algebraically_independent : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && !algebraically_dependent((k, l), h, s))"),
     ),
@@ -39912,20 +38610,15 @@ fn step_263() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "algebraically_independent",
-)
-
-///|
 /// `algebraically_independent`
 pub fn algebraically_independent() -> @kernel.Thm {
-  algebraically_independent_c.get()
+  thm_store.get("algebraically_independent")
 }
 
 ///|
 /// algebraic_span
 fn step_264() -> Unit raise {
-  algebraic_span_c.set(
+  thm_store.set("algebraic_span",
     @pair.new_definition(
       @term_syntax.parse_term("(algebraic_span : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool, B) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == INSERT(ring_0(l), {(x : B) | algebraic_over((subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)), l), I, x)})"),
     ),
@@ -39933,18 +38626,15 @@ fn step_264() -> Unit raise {
 }
 
 ///|
-let algebraic_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("algebraic_span")
-
-///|
 /// `algebraic_span`
 pub fn algebraic_span() -> @kernel.Thm {
-  algebraic_span_c.get()
+  thm_store.get("algebraic_span")
 }
 
 ///|
 /// algebraically_spanning
 fn step_265() -> Unit raise {
-  algebraically_spanning_c.set(
+  thm_store.set("algebraically_spanning",
     @define.define_(
       @term_syntax.parse_term("(algebraically_spanning : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (SUBSET(s, ring_carrier(l)) && (∀ y : B, IN(y, ring_carrier(l)) → algebraic_over((subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)), l), I, y)))"),
     ),
@@ -39952,20 +38642,15 @@ fn step_265() -> Unit raise {
 }
 
 ///|
-let algebraically_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "algebraically_spanning",
-)
-
-///|
 /// `algebraically_spanning`
 pub fn algebraically_spanning() -> @kernel.Thm {
-  algebraically_spanning_c.get()
+  thm_store.get("algebraically_spanning")
 }
 
 ///|
 /// transcendence_basis
 fn step_266() -> Unit raise {
-  transcendence_basis_c.set(
+  thm_store.set("transcendence_basis",
     @define.define_(
       @term_syntax.parse_term("(transcendence_basis : ((Ring[A], Ring[B]), (A) -> B, (B) -> Bool) -> Bool)(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B), (s : (B) -> Bool)) == (algebraically_spanning((k, l), h, s) && algebraically_independent((k, l), h, s))"),
     ),
@@ -39973,21 +38658,16 @@ fn step_266() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "transcendence_basis",
-)
-
-///|
 /// `transcendence_basis`
 pub fn transcendence_basis() -> @kernel.Thm {
-  transcendence_basis_c.get()
+  thm_store.get("transcendence_basis")
 }
 
 ///|
 /// ALGEBRAICALLY_DEPENDENT_IMP_SUBSET
 fn step_267() -> Unit raise {
   let t3859 = @simp.simp_tac(@list.List([algebraically_dependent()]))
-  algebraically_dependent_imp_subset_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraically_dependent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t3859,
@@ -39996,21 +38676,16 @@ fn step_267() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_IMP_SUBSET",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_IMP_SUBSET`
 pub fn algebraically_dependent_imp_subset() -> @kernel.Thm {
-  algebraically_dependent_imp_subset_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_IMP_SUBSET")
 }
 
 ///|
 /// ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET
 fn step_268() -> Unit raise {
   let t3860 = @simp.simp_tac(@list.List([algebraically_independent()]))
-  algebraically_independent_imp_subset_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraically_independent((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t3860,
@@ -40019,14 +38694,9 @@ fn step_268() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET`
 pub fn algebraically_independent_imp_subset() -> @kernel.Thm {
-  algebraically_independent_imp_subset_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_SUBSET")
 }
 
 ///|
@@ -40035,7 +38705,7 @@ fn step_269() -> Unit raise {
   let t3861 = @simp.simp_tac(
     @list.List([transcendence_basis(), algebraically_independent()]),
   )
-  transcendence_basis_imp_subset_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_IMP_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, transcendence_basis((k, l), h, s) → SUBSET(s, ring_carrier(l))"),
       t3861,
@@ -40044,14 +38714,9 @@ fn step_269() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_imp_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_IMP_SUBSET",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_IMP_SUBSET`
 pub fn transcendence_basis_imp_subset() -> @kernel.Thm {
-  transcendence_basis_imp_subset_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_IMP_SUBSET")
 }
 
 ///|
@@ -40412,7 +39077,7 @@ fn step_270() -> Unit raise {
     ),
     t3894,
   )
-  algebraically_dependent_alt_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ring_monomorphism((k, l), h) → algebraically_dependent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∃ p : ((B) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, s))) && !(poly_deg(k, p) == 0) && poly_extend((k, l), h, (x : B) => x, p) == ring_0(l)))"),
       t3895,
@@ -40421,14 +39086,9 @@ fn step_270() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_ALT",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_ALT`
 pub fn algebraically_dependent_alt() -> @kernel.Thm {
-  algebraically_dependent_alt_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_ALT")
 }
 
 ///|
@@ -40473,7 +39133,7 @@ fn step_271() -> Unit raise {
     ),
     t3903,
   )
-  algebraic_span_v1_c.set(
+  thm_store.set("ALGEBRAIC_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, !trivial_ring(l) → algebraic_span((k, l), h, s) == {(x : B) | algebraic_over((subring_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)), l), I, x)}"),
       t3904,
@@ -40482,14 +39142,9 @@ fn step_271() -> Unit raise {
 }
 
 ///|
-let algebraic_span_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN",
-)
-
-///|
 /// `ALGEBRAIC_SPAN`
 pub fn algebraic_span_v1() -> @kernel.Thm {
-  algebraic_span_v1_c.get()
+  thm_store.get("ALGEBRAIC_SPAN")
 }
 
 ///|
@@ -40521,7 +39176,7 @@ fn step_272() -> Unit raise {
     ),
     t3910,
   )
-  algebraic_span_field_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field(l) → algebraic_span((k, l), h, s) == {(x : B) | algebraic_over((subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)), l), I, x)}"),
       t3911,
@@ -40530,14 +39185,9 @@ fn step_272() -> Unit raise {
 }
 
 ///|
-let algebraic_span_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_FIELD",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_FIELD`
 pub fn algebraic_span_field() -> @kernel.Thm {
-  algebraic_span_field_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_FIELD")
 }
 
 ///|
@@ -40550,7 +39200,7 @@ fn step_273() -> Unit raise {
     @simp.rewrite_tac(@list.List([algebraic_span()])),
     t3912,
   )
-  algebraic_span_range_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_RANGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraic_span((k, l), h, s) == algebraic_span((subring_generated(l, IMAGE(h, ring_carrier(k))), l), I, s)"),
       t3913,
@@ -40559,14 +39209,9 @@ fn step_273() -> Unit raise {
 }
 
 ///|
-let algebraic_span_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_RANGE",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_RANGE`
 pub fn algebraic_span_range() -> @kernel.Thm {
-  algebraic_span_range_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_RANGE")
 }
 
 ///|
@@ -40590,7 +39235,7 @@ fn step_274() -> Unit raise {
     ),
     t3916,
   )
-  algebraic_span_restrict_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraic_span((k, l), h, s) == algebraic_span((k, l), h, INTER(ring_carrier(l), s))"),
       t3917,
@@ -40599,14 +39244,9 @@ fn step_274() -> Unit raise {
 }
 
 ///|
-let algebraic_span_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_RESTRICT",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_RESTRICT`
 pub fn algebraic_span_restrict() -> @kernel.Thm {
-  algebraic_span_restrict_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_RESTRICT")
 }
 
 ///|
@@ -40629,7 +39269,7 @@ fn step_275() -> Unit raise {
     ),
     t3919,
   )
-  algebraic_span_subset_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(algebraic_span((k, l), h, s), ring_carrier(l))"),
       t3920,
@@ -40638,14 +39278,9 @@ fn step_275() -> Unit raise {
 }
 
 ///|
-let algebraic_span_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_SUBSET",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_SUBSET`
 pub fn algebraic_span_subset() -> @kernel.Thm {
-  algebraic_span_subset_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_SUBSET")
 }
 
 ///|
@@ -40933,7 +39568,7 @@ fn step_276() -> Unit raise {
     ),
     t3942,
   )
-  ring_span_subset_algebraic_span_c.set(
+  thm_store.set("RING_SPAN_SUBSET_ALGEBRAIC_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(ring_span((k, l), h, s), algebraic_span((k, l), h, s))"),
       t3943,
@@ -40942,14 +39577,9 @@ fn step_276() -> Unit raise {
 }
 
 ///|
-let ring_span_subset_algebraic_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_SPAN_SUBSET_ALGEBRAIC_SPAN",
-)
-
-///|
 /// `RING_SPAN_SUBSET_ALGEBRAIC_SPAN`
 pub fn ring_span_subset_algebraic_span() -> @kernel.Thm {
-  ring_span_subset_algebraic_span_c.get()
+  thm_store.get("RING_SPAN_SUBSET_ALGEBRAIC_SPAN")
 }
 
 ///|
@@ -40962,7 +39592,7 @@ fn step_277() -> Unit raise {
       @sets.subset_trans(),
     ]),
   )
-  algebraic_span_superset_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, SUBSET(s, ring_carrier(l)) → SUBSET(s, algebraic_span((k, l), h, s))"),
       t3944,
@@ -40971,14 +39601,9 @@ fn step_277() -> Unit raise {
 }
 
 ///|
-let algebraic_span_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_SUPERSET",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_SUPERSET`
 pub fn algebraic_span_superset() -> @kernel.Thm {
-  algebraic_span_superset_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_SUPERSET")
 }
 
 ///|
@@ -41148,7 +39773,7 @@ fn step_278() -> Unit raise {
     ),
     t3963,
   )
-  algebraic_span_mono_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, SUBSET(s, t) → SUBSET(algebraic_span((k, l), h, s), algebraic_span((k, l), h, t))"),
       t3964,
@@ -41157,14 +39782,9 @@ fn step_278() -> Unit raise {
 }
 
 ///|
-let algebraic_span_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_MONO",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_MONO`
 pub fn algebraic_span_mono() -> @kernel.Thm {
-  algebraic_span_mono_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_MONO")
 }
 
 ///|
@@ -41215,7 +39835,7 @@ fn step_279() -> Unit raise {
     ),
     t3972,
   )
-  algebraic_extension_subfield_generated_algebraic_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → algebraic_extension((k, subfield_generated(l, {(x : B) | algebraic_over((k, l), h, x)})), h)"),
       t3973,
@@ -41224,14 +39844,9 @@ fn step_279() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_subfield_generated_algebraic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC`
 pub fn algebraic_extension_subfield_generated_algebraic() -> @kernel.Thm {
-  algebraic_extension_subfield_generated_algebraic_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELD_GENERATED_ALGEBRAIC")
 }
 
 ///|
@@ -41243,7 +39858,7 @@ fn step_280() -> Unit raise {
       algebraic_extension_subfield_generated_algebraic(),
     ]),
   )
-  algebraic_extension_subring_generated_algebraic_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → algebraic_extension((k, subring_generated(l, {(x : B) | algebraic_over((k, l), h, x)})), h)"),
       t3974,
@@ -41252,14 +39867,9 @@ fn step_280() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_subring_generated_algebraic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC`
 pub fn algebraic_extension_subring_generated_algebraic() -> @kernel.Thm {
-  algebraic_extension_subring_generated_algebraic_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_SUBRING_GENERATED_ALGEBRAIC")
 }
 
 ///|
@@ -41682,7 +40292,7 @@ fn step_281() -> Unit raise {
     ),
     t4034,
   )
-  algebraic_span_span_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) → algebraic_span((k, l), h, algebraic_span((k, l), h, s)) == algebraic_span((k, l), h, s)"),
       t4035,
@@ -41691,14 +40301,9 @@ fn step_281() -> Unit raise {
 }
 
 ///|
-let algebraic_span_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_SPAN",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_SPAN`
 pub fn algebraic_span_span() -> @kernel.Thm {
-  algebraic_span_span_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_SPAN")
 }
 
 ///|
@@ -42005,7 +40610,7 @@ fn step_282() -> Unit raise {
     ),
     t4070,
   )
-  algebraic_span_finitary_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_FINITARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, IN(a, algebraic_span((k, l), h, s)) → (∃ t : (B) -> Bool, FINITE(t) && SUBSET(t, s) && IN(a, algebraic_span((k, l), h, t)))"),
       t4071,
@@ -42014,14 +40619,9 @@ fn step_282() -> Unit raise {
 }
 
 ///|
-let algebraic_span_finitary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_FINITARY",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_FINITARY`
 pub fn algebraic_span_finitary() -> @kernel.Thm {
-  algebraic_span_finitary_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_FINITARY")
 }
 
 ///|
@@ -42037,7 +40637,7 @@ fn step_283() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4072),
     t4073,
   )
-  algebraic_span_empty_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ring_monomorphism((k, l), h) && !trivial_ring(l) → algebraic_span((k, l), h, {}) == {(x : B) | algebraic_over((k, l), h, x)}"),
       t4074,
@@ -42046,14 +40646,9 @@ fn step_283() -> Unit raise {
 }
 
 ///|
-let algebraic_span_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_EMPTY",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_EMPTY`
 pub fn algebraic_span_empty() -> @kernel.Thm {
-  algebraic_span_empty_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_EMPTY")
 }
 
 ///|
@@ -42391,7 +40986,7 @@ fn step_284() -> Unit raise {
     ),
     t4100,
   )
-  algebraically_independent_empty_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ring_monomorphism((k, l), h) → algebraically_independent((k, l), h, {})"),
       t4101,
@@ -42400,14 +40995,9 @@ fn step_284() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_EMPTY",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_EMPTY`
 pub fn algebraically_independent_empty() -> @kernel.Thm {
-  algebraically_independent_empty_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_EMPTY")
 }
 
 ///|
@@ -42723,7 +41313,7 @@ fn step_285() -> Unit raise {
     ),
     t4133,
   )
-  algebraically_dependent_sing_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : B, algebraically_dependent((k, l), h, {x}) == algebraic_over((k, l), h, x)"),
       t4134,
@@ -42732,14 +41322,9 @@ fn step_285() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_SING",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_SING`
 pub fn algebraically_dependent_sing() -> @kernel.Thm {
-  algebraically_dependent_sing_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_SING")
 }
 
 ///|
@@ -42754,7 +41339,7 @@ fn step_286() -> Unit raise {
     ]),
   )
   let t4136 = @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4135)
-  algebraically_independent_sing_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_SING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ x : B, algebraically_independent((k, l), h, {x}) == transcendental_over((k, l), h, x)"),
       t4136,
@@ -42763,14 +41348,9 @@ fn step_286() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_sing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_SING",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_SING`
 pub fn algebraically_independent_sing() -> @kernel.Thm {
-  algebraically_independent_sing_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_SING")
 }
 
 ///|
@@ -42959,7 +41539,7 @@ fn step_287() -> Unit raise {
     ),
     t4153,
   )
-  algebraically_dependent_mono_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, algebraically_dependent((k, l), h, s) && SUBSET(s, t) && SUBSET(t, ring_carrier(l)) → algebraically_dependent((k, l), h, t)"),
       t4154,
@@ -42968,14 +41548,9 @@ fn step_287() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_MONO",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_MONO`
 pub fn algebraically_dependent_mono() -> @kernel.Thm {
-  algebraically_dependent_mono_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_MONO")
 }
 
 ///|
@@ -43002,7 +41577,7 @@ fn step_288() -> Unit raise {
     ),
     t4156,
   )
-  algebraically_dependent_over_subring_generated_mono_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ d : (B) -> Bool, algebraically_dependent((subring_generated(k, s), l), h, d) && SUBSET(s, t) → algebraically_dependent((subring_generated(k, t), l), h, d)"),
       t4157,
@@ -43011,14 +41586,9 @@ fn step_288() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_over_subring_generated_mono_c : @lib.Cell[
-  @kernel.Thm,
-] = @lib.Cell::new("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO")
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO`
 pub fn algebraically_dependent_over_subring_generated_mono() -> @kernel.Thm {
-  algebraically_dependent_over_subring_generated_mono_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_OVER_SUBRING_GENERATED_MONO")
 }
 
 ///|
@@ -43031,7 +41601,7 @@ fn step_289() -> Unit raise {
     @simp.rewrite_tac(@list.List([algebraically_independent()])),
     t4158,
   )
-  algebraically_independent_mono_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ t : (B) -> Bool, algebraically_independent((k, l), h, t) && SUBSET(s, t) → algebraically_independent((k, l), h, s)"),
       t4159,
@@ -43040,14 +41610,9 @@ fn step_289() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_MONO",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_MONO`
 pub fn algebraically_independent_mono() -> @kernel.Thm {
-  algebraically_independent_mono_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_MONO")
 }
 
 ///|
@@ -43060,7 +41625,7 @@ fn step_290() -> Unit raise {
     @simp.rewrite_tac(@list.List([algebraically_independent()])),
     t4160,
   )
-  algebraically_independent_over_subring_generated_mono_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ d : (B) -> Bool, algebraically_independent((subring_generated(k, t), l), h, d) && SUBSET(s, t) → algebraically_independent((subring_generated(k, s), l), h, d)"),
       t4161,
@@ -43069,14 +41634,9 @@ fn step_290() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_over_subring_generated_mono_c : @lib.Cell[
-  @kernel.Thm,
-] = @lib.Cell::new("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO")
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO`
 pub fn algebraically_independent_over_subring_generated_mono() -> @kernel.Thm {
-  algebraically_independent_over_subring_generated_mono_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_SUBRING_GENERATED_MONO")
 }
 
 ///|
@@ -43094,7 +41654,7 @@ fn step_291() -> Unit raise {
     ),
     t4164,
   )
-  algebraically_independent_imp_transcendental_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ x : B, field_extension((k, l), h) && algebraically_independent((k, l), h, s) && IN(x, s) → transcendental_over((k, l), h, x)"),
       t4165,
@@ -43103,14 +41663,9 @@ fn step_291() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_imp_transcendental_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL`
 pub fn algebraically_independent_imp_transcendental() -> @kernel.Thm {
-  algebraically_independent_imp_transcendental_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_TRANSCENDENTAL")
 }
 
 ///|
@@ -43134,7 +41689,7 @@ fn step_292() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4166),
     t4167,
   )
-  algebraically_independent_imp_disjoint_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) && algebraically_independent((k, l), h, s) → DISJOINT(IMAGE(h, ring_carrier(k)), s)"),
       t4168,
@@ -43143,14 +41698,9 @@ fn step_292() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_imp_disjoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT`
 pub fn algebraically_independent_imp_disjoint() -> @kernel.Thm {
-  algebraically_independent_imp_disjoint_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_IMP_DISJOINT")
 }
 
 ///|
@@ -43331,7 +41881,7 @@ fn step_293() -> Unit raise {
     ),
     t4187,
   )
-  algebraically_dependent_finitary_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_FINITARY",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, algebraically_dependent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∃ t : (B) -> Bool, FINITE(t) && SUBSET(t, s) && algebraically_dependent((k, l), h, t)))"),
       t4188,
@@ -43340,14 +41890,9 @@ fn step_293() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_finitary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_FINITARY",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_FINITARY`
 pub fn algebraically_dependent_finitary() -> @kernel.Thm {
-  algebraically_dependent_finitary_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_FINITARY")
 }
 
 ///|
@@ -43382,7 +41927,7 @@ fn step_294() -> Unit raise {
     ),
     t4194,
   )
-  ring_monomorphism_poly_extend_c.set(
+  thm_store.set("RING_MONOMORPHISM_POLY_EXTEND",
     @tactics.prove(
       @term_syntax.parse_term("∀ r : Ring[A], ∀ r' : Ring[B], ∀ s : (B) -> Bool, ∀ h : (A) -> B, ring_homomorphism((r, r'), h) && SUBSET(s, ring_carrier(r')) → ring_monomorphism((poly_ring(r, s), r'), poly_extend((r, r'), h, (x : B) => x)) == algebraically_independent((r, r'), h, s)"),
       t4195,
@@ -43391,14 +41936,9 @@ fn step_294() -> Unit raise {
 }
 
 ///|
-let ring_monomorphism_poly_extend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RING_MONOMORPHISM_POLY_EXTEND",
-)
-
-///|
 /// `RING_MONOMORPHISM_POLY_EXTEND`
 pub fn ring_monomorphism_poly_extend() -> @kernel.Thm {
-  ring_monomorphism_poly_extend_c.get()
+  thm_store.get("RING_MONOMORPHISM_POLY_EXTEND")
 }
 
 ///|
@@ -44914,7 +43454,7 @@ fn step_295() -> Unit raise {
     ),
     t4356,
   )
-  algebraically_dependent_from_insert_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_FROM_INSERT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, field_extension((k, l), h) && !algebraically_dependent((k, l), h, s) → algebraically_dependent((k, l), h, INSERT(a, s)) == (!IN(a, s) && SUBSET(s, ring_carrier(l)) && IN(a, algebraic_span((k, l), h, s)))"),
       t4357,
@@ -44923,14 +43463,9 @@ fn step_295() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_from_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_FROM_INSERT",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_FROM_INSERT`
 pub fn algebraically_dependent_from_insert() -> @kernel.Thm {
-  algebraically_dependent_from_insert_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_FROM_INSERT")
 }
 
 ///|
@@ -45059,7 +43594,7 @@ fn step_296() -> Unit raise {
     ),
     t4373,
   )
-  algebraically_dependent_insert_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_INSERT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, field_extension((k, l), h) → algebraically_dependent((k, l), h, INSERT(a, s)) == (IN(a, ring_carrier(l)) && algebraically_dependent((k, l), h, s) || !IN(a, s) && SUBSET(s, ring_carrier(l)) && IN(a, algebraic_span((k, l), h, s)))"),
       t4374,
@@ -45068,14 +43603,9 @@ fn step_296() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_INSERT",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_INSERT`
 pub fn algebraically_dependent_insert() -> @kernel.Thm {
-  algebraically_dependent_insert_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_INSERT")
 }
 
 ///|
@@ -45091,7 +43621,7 @@ fn step_297() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4375),
     t4376,
   )
-  algebraically_independent_insert_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_INSERT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, field_extension((k, l), h) → algebraically_independent((k, l), h, INSERT(a, s)) == (algebraically_independent((k, l), h, s) && IN(a, ring_carrier(l)) && (IN(a, s) || !IN(a, algebraic_span((k, l), h, s))))"),
       t4377,
@@ -45100,14 +43630,9 @@ fn step_297() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_insert_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_INSERT",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_INSERT`
 pub fn algebraically_independent_insert() -> @kernel.Thm {
-  algebraically_independent_insert_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_INSERT")
 }
 
 ///|
@@ -46740,7 +45265,7 @@ fn step_298() -> Unit raise {
     ),
     t4535,
   )
-  algebraically_dependent_span_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ h : (A) -> B, ∀ s : (B) -> Bool, field_extension((k, l), h) → algebraically_dependent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∃ a : B, IN(a, s) && IN(a, algebraic_span((k, l), h, DELETE(s, a)))))"),
       t4536,
@@ -46749,14 +45274,9 @@ fn step_298() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_SPAN",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_SPAN`
 pub fn algebraically_dependent_span() -> @kernel.Thm {
-  algebraically_dependent_span_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_SPAN")
 }
 
 ///|
@@ -46769,7 +45289,7 @@ fn step_299() -> Unit raise {
     ),
     t4537,
   )
-  algebraically_independent_span_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ h : (A) -> B, ∀ s : (B) -> Bool, field_extension((k, l), h) → algebraically_independent((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && (∀ a : B, IN(a, s) → !IN(a, algebraic_span((k, l), h, DELETE(s, a)))))"),
       t4538,
@@ -46778,14 +45298,9 @@ fn step_299() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_SPAN",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_SPAN`
 pub fn algebraically_independent_span() -> @kernel.Thm {
-  algebraically_independent_span_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_SPAN")
 }
 
 ///|
@@ -47851,7 +46366,7 @@ fn step_300() -> Unit raise {
     ),
     t4689,
   )
-  algebraic_span_exchange_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_EXCHANGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, ∀ a : B, ∀ b : B, field_extension((k, l), h) && IN(a, algebraic_span((k, l), h, INSERT(b, s))) && !IN(a, algebraic_span((k, l), h, s)) → IN(b, algebraic_span((k, l), h, INSERT(a, s)))"),
       t4690,
@@ -47860,14 +46375,9 @@ fn step_300() -> Unit raise {
 }
 
 ///|
-let algebraic_span_exchange_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_EXCHANGE",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_EXCHANGE`
 pub fn algebraic_span_exchange() -> @kernel.Thm {
-  algebraic_span_exchange_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_EXCHANGE")
 }
 
 ///|
@@ -47963,7 +46473,7 @@ fn step_301() -> Unit raise {
     ),
     t4703,
   )
-  algebraically_spanning_v1_c.set(
+  thm_store.set("ALGEBRAICALLY_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, field_extension((k, l), h) → algebraically_spanning((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && algebraic_extension((subfield_generated(l, UNION(IMAGE(h, ring_carrier(k)), s)), l), I))"),
       t4704,
@@ -47972,20 +46482,15 @@ fn step_301() -> Unit raise {
 }
 
 ///|
-let algebraically_spanning_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_SPANNING",
-)
-
-///|
 /// `ALGEBRAICALLY_SPANNING`
 pub fn algebraically_spanning_v1() -> @kernel.Thm {
-  algebraically_spanning_v1_c.get()
+  thm_store.get("ALGEBRAICALLY_SPANNING")
 }
 
 ///|
 /// algebraic_matroid
 fn step_302() -> Unit raise {
-  algebraic_matroid_c.set(
+  thm_store.set("algebraic_matroid",
     @pair.new_definition(
       @term_syntax.parse_term("(algebraic_matroid : ((Ring[A], Ring[B]), (A) -> B) -> Matroid[B])(((k : Ring[A]), (l : Ring[B])), (h : (A) -> B)) == matroid((ring_carrier(l), algebraic_span((k, l), h)))"),
     ),
@@ -47993,14 +46498,9 @@ fn step_302() -> Unit raise {
 }
 
 ///|
-let algebraic_matroid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "algebraic_matroid",
-)
-
-///|
 /// `algebraic_matroid`
 pub fn algebraic_matroid() -> @kernel.Thm {
-  algebraic_matroid_c.get()
+  thm_store.get("algebraic_matroid")
 }
 
 ///|
@@ -48041,7 +46541,7 @@ fn step_303() -> Unit raise {
     ),
     t4708,
   )
-  algebraic_matroid_v1_c.set(
+  thm_store.set("ALGEBRAIC_MATROID",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → matroid_set(algebraic_matroid((k, l), h)) == ring_carrier(l) && matroid_span(algebraic_matroid((k, l), h)) == algebraic_span((k, l), h)"),
       t4709,
@@ -48050,14 +46550,9 @@ fn step_303() -> Unit raise {
 }
 
 ///|
-let algebraic_matroid_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_MATROID",
-)
-
-///|
 /// `ALGEBRAIC_MATROID`
 pub fn algebraic_matroid_v1() -> @kernel.Thm {
-  algebraic_matroid_v1_c.get()
+  thm_store.get("ALGEBRAIC_MATROID")
 }
 
 ///|
@@ -48080,7 +46575,7 @@ fn step_304() -> Unit raise {
     ),
     t4711,
   )
-  algebraic_matroid_independent_c.set(
+  thm_store.set("ALGEBRAIC_MATROID_INDEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → matroid_independent(algebraic_matroid((k, l), h)) == algebraically_independent((k, l), h)"),
       t4712,
@@ -48089,14 +46584,9 @@ fn step_304() -> Unit raise {
 }
 
 ///|
-let algebraic_matroid_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_MATROID_INDEPENDENT",
-)
-
-///|
 /// `ALGEBRAIC_MATROID_INDEPENDENT`
 pub fn algebraic_matroid_independent() -> @kernel.Thm {
-  algebraic_matroid_independent_c.get()
+  thm_store.get("ALGEBRAIC_MATROID_INDEPENDENT")
 }
 
 ///|
@@ -48115,7 +46605,7 @@ fn step_305() -> Unit raise {
     @simp.rewrite_tac(@list.List([@class.fun_eq_thm()])),
     t4713,
   )
-  algebraic_matroid_dependent_c.set(
+  thm_store.set("ALGEBRAIC_MATROID_DEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → matroid_dependent(algebraic_matroid((k, l), h)) == algebraically_dependent((k, l), h)"),
       t4714,
@@ -48124,14 +46614,9 @@ fn step_305() -> Unit raise {
 }
 
 ///|
-let algebraic_matroid_dependent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_MATROID_DEPENDENT",
-)
-
-///|
 /// `ALGEBRAIC_MATROID_DEPENDENT`
 pub fn algebraic_matroid_dependent() -> @kernel.Thm {
-  algebraic_matroid_dependent_c.get()
+  thm_store.get("ALGEBRAIC_MATROID_DEPENDENT")
 }
 
 ///|
@@ -48195,7 +46680,7 @@ fn step_306() -> Unit raise {
     ),
     t4722,
   )
-  algebraic_matroid_spanning_c.set(
+  thm_store.set("ALGEBRAIC_MATROID_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → matroid_spanning(algebraic_matroid((k, l), h)) == algebraically_spanning((k, l), h)"),
       t4723,
@@ -48204,14 +46689,9 @@ fn step_306() -> Unit raise {
 }
 
 ///|
-let algebraic_matroid_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_MATROID_SPANNING",
-)
-
-///|
 /// `ALGEBRAIC_MATROID_SPANNING`
 pub fn algebraic_matroid_spanning() -> @kernel.Thm {
-  algebraic_matroid_spanning_c.get()
+  thm_store.get("ALGEBRAIC_MATROID_SPANNING")
 }
 
 ///|
@@ -48226,7 +46706,7 @@ fn step_307() -> Unit raise {
       algebraic_matroid_spanning(),
     ]),
   )
-  algebraic_matroid_basis_c.set(
+  thm_store.set("ALGEBRAIC_MATROID_BASIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → matroid_basis(algebraic_matroid((k, l), h)) == transcendence_basis((k, l), h)"),
       t4724,
@@ -48235,14 +46715,9 @@ fn step_307() -> Unit raise {
 }
 
 ///|
-let algebraic_matroid_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_MATROID_BASIS",
-)
-
-///|
 /// `ALGEBRAIC_MATROID_BASIS`
 pub fn algebraic_matroid_basis() -> @kernel.Thm {
-  algebraic_matroid_basis_c.get()
+  thm_store.get("ALGEBRAIC_MATROID_BASIS")
 }
 
 ///|
@@ -48254,7 +46729,7 @@ fn step_308() -> Unit raise {
       @matroids.matroid_basis_exists(),
     ]),
   )
-  transcendence_basis_exists_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) → (∃ b : (B) -> Bool, transcendence_basis((k, l), h, b))"),
       t4725,
@@ -48263,14 +46738,9 @@ fn step_308() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_EXISTS",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_EXISTS`
 pub fn transcendence_basis_exists() -> @kernel.Thm {
-  transcendence_basis_exists_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_EXISTS")
 }
 
 ///|
@@ -48283,7 +46753,7 @@ fn step_309() -> Unit raise {
       algebraic_matroid_basis(),
     ]),
   )
-  algebraically_spanning_contains_transcendence_basis_c.set(
+  thm_store.set("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], field_extension((k, l), h) && algebraically_spanning((k, l), h, (b : (B) -> Bool)) → (∃ c : (B) -> Bool, SUBSET(c, b) && transcendence_basis((k, l), h, c))"),
       t4726,
@@ -48292,14 +46762,9 @@ fn step_309() -> Unit raise {
 }
 
 ///|
-let algebraically_spanning_contains_transcendence_basis_c : @lib.Cell[
-  @kernel.Thm,
-] = @lib.Cell::new("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS")
-
-///|
 /// `ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS`
 pub fn algebraically_spanning_contains_transcendence_basis() -> @kernel.Thm {
-  algebraically_spanning_contains_transcendence_basis_c.get()
+  thm_store.get("ALGEBRAICALLY_SPANNING_CONTAINS_TRANSCENDENCE_BASIS")
 }
 
 ///|
@@ -48308,7 +46773,7 @@ fn step_310() -> Unit raise {
   let t4727 = @meson.meson_tac(
     @list.List([algebraic_matroid_basis(), @matroids.matroid_bases_card_eq()]),
   )
-  transcendence_bases_card_eq_c.set(
+  thm_store.set("TRANSCENDENCE_BASES_CARD_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, ∀ b' : (B) -> Bool, field_extension((k, l), h) && transcendence_basis((k, l), h, b) && transcendence_basis((k, l), h, b') → op_eq_us_c(b, b')"),
       t4727,
@@ -48317,14 +46782,9 @@ fn step_310() -> Unit raise {
 }
 
 ///|
-let transcendence_bases_card_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASES_CARD_EQ",
-)
-
-///|
 /// `TRANSCENDENCE_BASES_CARD_EQ`
 pub fn transcendence_bases_card_eq() -> @kernel.Thm {
-  transcendence_bases_card_eq_c.get()
+  thm_store.get("TRANSCENDENCE_BASES_CARD_EQ")
 }
 
 ///|
@@ -49407,7 +47867,7 @@ fn step_311() -> Unit raise {
     ),
     t4851,
   )
-  algebraically_dependent_monomorphic_image_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (B) -> Bool, SUBSET(s, ring_carrier(l)) && ring_homomorphism((k, l), f) && ring_monomorphism((l, m), g) → algebraically_dependent((k, m), o(g, f), IMAGE(g, s)) == algebraically_dependent((k, l), f, s)"),
       t4852,
@@ -49416,14 +47876,9 @@ fn step_311() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_monomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE`
 pub fn algebraically_dependent_monomorphic_image() -> @kernel.Thm {
-  algebraically_dependent_monomorphic_image_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_MONOMORPHIC_IMAGE")
 }
 
 ///|
@@ -49442,7 +47897,7 @@ fn step_312() -> Unit raise {
     ),
     t4854,
   )
-  algebraic_over_monomorphic_image_c.set(
+  thm_store.set("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ z : B, IN(z, ring_carrier(l)) && ring_homomorphism((k, l), f) && ring_monomorphism((l, m), g) → algebraic_over((k, m), o(g, f), g(z)) == algebraic_over((k, l), f, z)"),
       t4855,
@@ -49451,14 +47906,9 @@ fn step_312() -> Unit raise {
 }
 
 ///|
-let algebraic_over_monomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_OVER_MONOMORPHIC_IMAGE",
-)
-
-///|
 /// `ALGEBRAIC_OVER_MONOMORPHIC_IMAGE`
 pub fn algebraic_over_monomorphic_image() -> @kernel.Thm {
-  algebraic_over_monomorphic_image_c.get()
+  thm_store.get("ALGEBRAIC_OVER_MONOMORPHIC_IMAGE")
 }
 
 ///|
@@ -49736,7 +48186,7 @@ fn step_313() -> Unit raise {
     ),
     t4889,
   )
-  algebraic_span_monomorphic_image_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (B) -> Bool, ring_homomorphism((k, l), f) && ring_monomorphism((l, m), g) && SUBSET(s, ring_carrier(l)) → IMAGE(g, algebraic_span((k, l), f, s)) == INTER(IMAGE(g, ring_carrier(l)), algebraic_span((k, m), o(g, f), IMAGE(g, s)))"),
       t4890,
@@ -49745,14 +48195,9 @@ fn step_313() -> Unit raise {
 }
 
 ///|
-let algebraic_span_monomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE`
 pub fn algebraic_span_monomorphic_image() -> @kernel.Thm {
-  algebraic_span_monomorphic_image_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_MONOMORPHIC_IMAGE")
 }
 
 ///|
@@ -50545,7 +48990,7 @@ fn step_314() -> Unit raise {
     ),
     t4982,
   )
-  algebraically_independent_trans_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (B) -> Bool, ∀ t : (C) -> Bool, field_extension((k, l), f) && field_extension((l, m), g) && algebraically_independent((k, l), f, s) && algebraically_independent((l, m), g, t) → DISJOINT(IMAGE(g, s), t) && algebraically_independent((k, m), o(g, f), UNION(IMAGE(g, s), t))"),
       t4983,
@@ -50554,14 +48999,9 @@ fn step_314() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_TRANS",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_TRANS`
 pub fn algebraically_independent_trans() -> @kernel.Thm {
-  algebraically_independent_trans_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_TRANS")
 }
 
 ///|
@@ -51292,7 +49732,7 @@ fn step_315() -> Unit raise {
     ),
     t5053,
   )
-  algebraically_spanning_trans_c.set(
+  thm_store.set("ALGEBRAICALLY_SPANNING_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (B) -> Bool, ∀ t : (C) -> Bool, field_extension((k, l), f) && algebraically_spanning((k, l), f, s) && field_extension((l, m), g) && algebraically_spanning((l, m), g, t) → algebraically_spanning((k, m), o(g, f), UNION(IMAGE(g, s), t))"),
       t5054,
@@ -51301,14 +49741,9 @@ fn step_315() -> Unit raise {
 }
 
 ///|
-let algebraically_spanning_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_SPANNING_TRANS",
-)
-
-///|
 /// `ALGEBRAICALLY_SPANNING_TRANS`
 pub fn algebraically_spanning_trans() -> @kernel.Thm {
-  algebraically_spanning_trans_c.get()
+  thm_store.get("ALGEBRAICALLY_SPANNING_TRANS")
 }
 
 ///|
@@ -51324,7 +49759,7 @@ fn step_316() -> Unit raise {
     @simp.rewrite_tac(@list.List([transcendence_basis()])),
     t5055,
   )
-  transcendence_basis_trans_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (B) -> Bool, ∀ t : (C) -> Bool, field_extension((k, l), f) && transcendence_basis((k, l), f, s) && field_extension((l, m), g) && transcendence_basis((l, m), g, t) → DISJOINT(IMAGE(g, s), t) && transcendence_basis((k, m), o(g, f), UNION(IMAGE(g, s), t))"),
       t5056,
@@ -51333,14 +49768,9 @@ fn step_316() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_TRANS",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_TRANS`
 pub fn transcendence_basis_trans() -> @kernel.Thm {
-  transcendence_basis_trans_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_TRANS")
 }
 
 ///|
@@ -51567,7 +49997,7 @@ fn step_317() -> Unit raise {
     ),
     t5085,
   )
-  transcendence_basis_tower_law_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_TOWER_LAW",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ b : (B) -> Bool, ∀ c : (C) -> Bool, ∀ d : (C) -> Bool, field_extension((k, l), f) && field_extension((l, m), g) && transcendence_basis((k, l), f, b) && transcendence_basis((l, m), g, c) && transcendence_basis((k, m), o(g, f), d) → op_eq_us_c(op_plus_us_c(b, c), d)"),
       t5086,
@@ -51576,14 +50006,9 @@ fn step_317() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_tower_law_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_TOWER_LAW",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_TOWER_LAW`
 pub fn transcendence_basis_tower_law() -> @kernel.Thm {
-  transcendence_basis_tower_law_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_TOWER_LAW")
 }
 
 ///|
@@ -51599,7 +50024,7 @@ fn step_318() -> Unit raise {
       @card.card_eq_imp_le(),
     ]),
   )
-  transcendence_basis_card_le_left_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_CARD_LE_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ b : (B) -> Bool, ∀ c : (C) -> Bool, field_extension((k, l), f) && field_extension((l, m), g) && transcendence_basis((k, l), f, b) && transcendence_basis((k, m), o(g, f), c) → op_lt_eq_us_c(b, c)"),
       t5087,
@@ -51608,14 +50033,9 @@ fn step_318() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_card_le_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_CARD_LE_LEFT",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_CARD_LE_LEFT`
 pub fn transcendence_basis_card_le_left() -> @kernel.Thm {
-  transcendence_basis_card_le_left_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_CARD_LE_LEFT")
 }
 
 ///|
@@ -51631,7 +50051,7 @@ fn step_319() -> Unit raise {
       @card.card_eq_imp_le(),
     ]),
   )
-  transcendence_basis_card_le_right_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_CARD_LE_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ b : (C) -> Bool, ∀ c : (C) -> Bool, field_extension((k, l), f) && field_extension((l, m), g) && transcendence_basis((l, m), g, b) && transcendence_basis((k, m), o(g, f), c) → op_lt_eq_us_c(b, c)"),
       t5088,
@@ -51640,14 +50060,9 @@ fn step_319() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_card_le_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_CARD_LE_RIGHT",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_CARD_LE_RIGHT`
 pub fn transcendence_basis_card_le_right() -> @kernel.Thm {
-  transcendence_basis_card_le_right_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_CARD_LE_RIGHT")
 }
 
 ///|
@@ -52460,7 +50875,7 @@ fn step_320() -> Unit raise {
     ),
     t5188,
   )
-  algebraic_extension_subfields_generated_c.set(
+  thm_store.set("ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (C) -> Bool, algebraic_extension((k, l), f) && field_extension((l, m), g) && SUBSET(s, ring_carrier(m)) → algebraic_extension((subfield_generated(m, UNION(IMAGE(o(g, f), ring_carrier(k)), s)), subfield_generated(m, UNION(IMAGE(g, ring_carrier(l)), s))), I)"),
       t5189,
@@ -52469,14 +50884,9 @@ fn step_320() -> Unit raise {
 }
 
 ///|
-let algebraic_extension_subfields_generated_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED",
-)
-
-///|
 /// `ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED`
 pub fn algebraic_extension_subfields_generated() -> @kernel.Thm {
-  algebraic_extension_subfields_generated_c.get()
+  thm_store.get("ALGEBRAIC_EXTENSION_SUBFIELDS_GENERATED")
 }
 
 ///|
@@ -52611,7 +51021,7 @@ fn step_321() -> Unit raise {
     ),
     t5213,
   )
-  algebraic_span_over_algebraic_extension_c.set(
+  thm_store.set("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (C) -> Bool, algebraic_extension((k, l), f) && field_extension((l, m), g) → algebraic_span((k, m), o(g, f), s) == algebraic_span((l, m), g, s)"),
       t5214,
@@ -52620,14 +51030,9 @@ fn step_321() -> Unit raise {
 }
 
 ///|
-let algebraic_span_over_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION`
 pub fn algebraic_span_over_algebraic_extension() -> @kernel.Thm {
-  algebraic_span_over_algebraic_extension_c.get()
+  thm_store.get("ALGEBRAIC_SPAN_OVER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -52654,7 +51059,7 @@ fn step_322() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5219),
     t5220,
   )
-  algebraically_dependent_over_algebraic_extension_c.set(
+  thm_store.set("ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (C) -> Bool, algebraic_extension((k, l), f) && field_extension((l, m), g) → algebraically_dependent((k, m), o(g, f), s) == algebraically_dependent((l, m), g, s)"),
       t5221,
@@ -52663,14 +51068,9 @@ fn step_322() -> Unit raise {
 }
 
 ///|
-let algebraically_dependent_over_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION`
 pub fn algebraically_dependent_over_algebraic_extension() -> @kernel.Thm {
-  algebraically_dependent_over_algebraic_extension_c.get()
+  thm_store.get("ALGEBRAICALLY_DEPENDENT_OVER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -52682,7 +51082,7 @@ fn step_323() -> Unit raise {
       algebraically_dependent_over_algebraic_extension(),
     ]),
   )
-  algebraically_independent_over_algebraic_extension_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (C) -> Bool, algebraic_extension((k, l), f) && field_extension((l, m), g) → algebraically_independent((k, m), o(g, f), s) == algebraically_independent((l, m), g, s)"),
       t5222,
@@ -52691,14 +51091,9 @@ fn step_323() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_over_algebraic_extension_c : @lib.Cell[
-  @kernel.Thm,
-] = @lib.Cell::new("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION")
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION`
 pub fn algebraically_independent_over_algebraic_extension() -> @kernel.Thm {
-  algebraically_independent_over_algebraic_extension_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_OVER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -52718,7 +51113,7 @@ fn step_324() -> Unit raise {
     ),
     t5225,
   )
-  algebraically_spanning_span_c.set(
+  thm_store.set("ALGEBRAICALLY_SPANNING_SPAN",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, !trivial_ring(l) → algebraically_spanning((k, l), h, s) == (SUBSET(s, ring_carrier(l)) && algebraic_span((k, l), h, s) == ring_carrier(l))"),
       t5226,
@@ -52727,14 +51122,9 @@ fn step_324() -> Unit raise {
 }
 
 ///|
-let algebraically_spanning_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_SPANNING_SPAN",
-)
-
-///|
 /// `ALGEBRAICALLY_SPANNING_SPAN`
 pub fn algebraically_spanning_span() -> @kernel.Thm {
-  algebraically_spanning_span_c.get()
+  thm_store.get("ALGEBRAICALLY_SPANNING_SPAN")
 }
 
 ///|
@@ -52782,7 +51172,7 @@ fn step_325() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5230),
     t5231,
   )
-  algebraically_spanning_over_algebraic_extension_c.set(
+  thm_store.set("ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (C) -> Bool, algebraic_extension((k, l), f) && field_extension((l, m), g) → algebraically_spanning((k, m), o(g, f), s) == algebraically_spanning((l, m), g, s)"),
       t5232,
@@ -52791,14 +51181,9 @@ fn step_325() -> Unit raise {
 }
 
 ///|
-let algebraically_spanning_over_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION`
 pub fn algebraically_spanning_over_algebraic_extension() -> @kernel.Thm {
-  algebraically_spanning_over_algebraic_extension_c.get()
+  thm_store.get("ALGEBRAICALLY_SPANNING_OVER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -52811,7 +51196,7 @@ fn step_326() -> Unit raise {
       algebraically_spanning_over_algebraic_extension(),
     ]),
   )
-  transcendence_basis_over_algebraic_extension_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], ∀ s : (C) -> Bool, algebraic_extension((k, l), f) && field_extension((l, m), g) → transcendence_basis((k, m), o(g, f), s) == transcendence_basis((l, m), g, s)"),
       t5233,
@@ -52820,14 +51205,9 @@ fn step_326() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_over_algebraic_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION`
 pub fn transcendence_basis_over_algebraic_extension() -> @kernel.Thm {
-  transcendence_basis_over_algebraic_extension_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_OVER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -52847,7 +51227,7 @@ fn step_327() -> Unit raise {
     ),
     t5236,
   )
-  algebraically_independent_card_le_spanning_c.set(
+  thm_store.set("ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, ∀ c : (B) -> Bool, field_extension((k, l), h) && algebraically_independent((k, l), h, b) && algebraically_spanning((k, l), h, c) → op_lt_eq_us_c(b, c)"),
       t5237,
@@ -52856,14 +51236,9 @@ fn step_327() -> Unit raise {
 }
 
 ///|
-let algebraically_independent_card_le_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING",
-)
-
-///|
 /// `ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING`
 pub fn algebraically_independent_card_le_spanning() -> @kernel.Thm {
-  algebraically_independent_card_le_spanning_c.get()
+  thm_store.get("ALGEBRAICALLY_INDEPENDENT_CARD_LE_SPANNING")
 }
 
 ///|
@@ -53002,7 +51377,7 @@ fn step_328() -> Unit raise {
     ),
     t5251,
   )
-  finitely_generated_algebraically_independent_imp_finite_c.set(
+  thm_store.set("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, finitely_generated_extension((k, l), f) && algebraically_independent((k, l), f, b) → FINITE(b)"),
       t5252,
@@ -53011,21 +51386,16 @@ fn step_328() -> Unit raise {
 }
 
 ///|
-let finitely_generated_algebraically_independent_imp_finite_c : @lib.Cell[
-  @kernel.Thm,
-] = @lib.Cell::new("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE")
-
-///|
 /// `FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE`
 pub fn finitely_generated_algebraically_independent_imp_finite() -> @kernel.Thm {
-  finitely_generated_algebraically_independent_imp_finite_c.get()
+  thm_store.get("FINITELY_GENERATED_ALGEBRAICALLY_INDEPENDENT_IMP_FINITE")
 }
 
 ///|
 /// TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING
 fn step_329() -> Unit raise {
   let t5253 = @simp.simp_tac(@list.List([transcendence_basis()]))
-  transcendence_basis_imp_algebraically_spanning_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, transcendence_basis((k, l), h, s) → algebraically_spanning((k, l), h, s)"),
       t5253,
@@ -53034,21 +51404,16 @@ fn step_329() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_imp_algebraically_spanning_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING`
 pub fn transcendence_basis_imp_algebraically_spanning() -> @kernel.Thm {
-  transcendence_basis_imp_algebraically_spanning_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_SPANNING")
 }
 
 ///|
 /// TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT
 fn step_330() -> Unit raise {
   let t5254 = @simp.simp_tac(@list.List([transcendence_basis()]))
-  transcendence_basis_imp_algebraically_independent_c.set(
+  thm_store.set("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT",
     @tactics.prove(
       @term_syntax.parse_term("∀ h : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ s : (B) -> Bool, transcendence_basis((k, l), h, s) → algebraically_independent((k, l), h, s)"),
       t5254,
@@ -53057,14 +51422,9 @@ fn step_330() -> Unit raise {
 }
 
 ///|
-let transcendence_basis_imp_algebraically_independent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT",
-)
-
-///|
 /// `TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT`
 pub fn transcendence_basis_imp_algebraically_independent() -> @kernel.Thm {
-  transcendence_basis_imp_algebraically_independent_c.get()
+  thm_store.get("TRANSCENDENCE_BASIS_IMP_ALGEBRAICALLY_INDEPENDENT")
 }
 
 ///|
@@ -55445,7 +53805,7 @@ fn step_331() -> Unit raise {
     ),
     t5555,
   )
-  totally_transcendental_extension_c.set(
+  thm_store.set("TOTALLY_TRANSCENDENTAL_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, ∀ x : B, field_extension((k, l), f) && algebraically_independent((k, l), f, b) && algebraic_over((k, l), f, x) && IN(x, ring_carrier(subfield_generated(l, UNION(IMAGE(f, ring_carrier(k)), b)))) → IN(x, IMAGE(f, ring_carrier(k)))"),
       t5556,
@@ -55454,14 +53814,9 @@ fn step_331() -> Unit raise {
 }
 
 ///|
-let totally_transcendental_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TOTALLY_TRANSCENDENTAL_EXTENSION",
-)
-
-///|
 /// `TOTALLY_TRANSCENDENTAL_EXTENSION`
 pub fn totally_transcendental_extension() -> @kernel.Thm {
-  totally_transcendental_extension_c.get()
+  thm_store.get("TOTALLY_TRANSCENDENTAL_EXTENSION")
 }
 
 ///|
@@ -55563,7 +53918,7 @@ fn step_332() -> Unit raise {
     ),
     t5569,
   )
-  totally_transcendental_extension_alt_c.set(
+  thm_store.set("TOTALLY_TRANSCENDENTAL_EXTENSION_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ k : Ring[A], ∀ l : Ring[B], ∀ b : (B) -> Bool, field_extension((k, l), f) && algebraically_independent((k, l), f, b) && subfield_generated(l, UNION(IMAGE(f, ring_carrier(k)), b)) == l → {(x : B) | algebraic_over((k, l), f, x)} == IMAGE(f, ring_carrier(k))"),
       t5570,
@@ -55572,14 +53927,9 @@ fn step_332() -> Unit raise {
 }
 
 ///|
-let totally_transcendental_extension_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TOTALLY_TRANSCENDENTAL_EXTENSION_ALT",
-)
-
-///|
 /// `TOTALLY_TRANSCENDENTAL_EXTENSION_ALT`
 pub fn totally_transcendental_extension_alt() -> @kernel.Thm {
-  totally_transcendental_extension_alt_c.get()
+  thm_store.get("TOTALLY_TRANSCENDENTAL_EXTENSION_ALT")
 }
 
 ///|
@@ -60409,7 +58759,7 @@ fn step_333() -> Unit raise {
     ),
     t6110,
   )
-  finitely_generated_extension_trans_eq_c.set(
+  thm_store.set("FINITELY_GENERATED_EXTENSION_TRANS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> C, ∀ k : Ring[A], ∀ l : Ring[B], ∀ m : Ring[C], field_extension((k, l), f) && field_extension((l, m), g) → finitely_generated_extension((k, m), o(g, f)) == (finitely_generated_extension((k, l), f) && finitely_generated_extension((l, m), g))"),
       t6111,
@@ -60418,20 +58768,15 @@ fn step_333() -> Unit raise {
 }
 
 ///|
-let finitely_generated_extension_trans_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITELY_GENERATED_EXTENSION_TRANS_EQ",
-)
-
-///|
 /// `FINITELY_GENERATED_EXTENSION_TRANS_EQ`
 pub fn finitely_generated_extension_trans_eq() -> @kernel.Thm {
-  finitely_generated_extension_trans_eq_c.get()
+  thm_store.get("FINITELY_GENERATED_EXTENSION_TRANS_EQ")
 }
 
 ///|
 /// algebraically_closed_field
 fn step_334() -> Unit raise {
-  algebraically_closed_field_c.set(
+  thm_store.set("algebraically_closed_field",
     @pair.new_definition(
       @term_syntax.parse_term("(algebraically_closed_field : (Ring[A]) -> Bool)((k : Ring[A])) == (field(k) && (∀ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(poly_deg(k, p) == 0) → (∃ x : A, IN(x, ring_carrier(k)) && poly_eval(k, p, x) == ring_0(k))))"),
     ),
@@ -60439,21 +58784,16 @@ fn step_334() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "algebraically_closed_field",
-)
-
-///|
 /// `algebraically_closed_field`
 pub fn algebraically_closed_field() -> @kernel.Thm {
-  algebraically_closed_field_c.get()
+  thm_store.get("algebraically_closed_field")
 }
 
 ///|
 /// ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD
 fn step_335() -> Unit raise {
   let t6112 = @simp.simp_tac(@list.List([algebraically_closed_field()]))
-  algebraically_closed_field_imp_field_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) → field(k)"),
       t6112,
@@ -60462,14 +58802,9 @@ fn step_335() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_imp_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD`
 pub fn algebraically_closed_field_imp_field() -> @kernel.Thm {
-  algebraically_closed_field_imp_field_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_FIELD")
 }
 
 ///|
@@ -61107,7 +59442,7 @@ fn step_336() -> Unit raise {
     ),
     t6178,
   )
-  algebraically_closed_field_isomorphic_image_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (A) -> B, ring_isomorphism((k, l), f) && algebraically_closed_field(k) → algebraically_closed_field(l)"),
       t6179,
@@ -61116,14 +59451,9 @@ fn step_336() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_isomorphic_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE`
 pub fn algebraically_closed_field_isomorphic_image() -> @kernel.Thm {
-  algebraically_closed_field_isomorphic_image_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_ISOMORPHIC_IMAGE")
 }
 
 ///|
@@ -61209,7 +59539,7 @@ fn step_337() -> Unit raise {
     ),
     t6191,
   )
-  isomorphic_ring_algebraically_closed_field_c.set(
+  thm_store.set("ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], isomorphic_ring(k, l) → algebraically_closed_field(k) == algebraically_closed_field(l)"),
       t6192,
@@ -61218,14 +59548,9 @@ fn step_337() -> Unit raise {
 }
 
 ///|
-let isomorphic_ring_algebraically_closed_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD",
-)
-
-///|
 /// `ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD`
 pub fn isomorphic_ring_algebraically_closed_field() -> @kernel.Thm {
-  isomorphic_ring_algebraically_closed_field_c.get()
+  thm_store.get("ISOMORPHIC_RING_ALGEBRAICALLY_CLOSED_FIELD")
 }
 
 ///|
@@ -62079,7 +60404,7 @@ fn step_338() -> Unit raise {
     ),
     t6276,
   )
-  algebraically_closed_field_imp_infinite_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) → INFINITE(ring_carrier(k))"),
       t6277,
@@ -62088,14 +60413,9 @@ fn step_338() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_imp_infinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE`
 pub fn algebraically_closed_field_imp_infinite() -> @kernel.Thm {
-  algebraically_closed_field_imp_infinite_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_IMP_INFINITE")
 }
 
 ///|
@@ -63870,7 +62190,7 @@ fn step_339() -> Unit raise {
     ),
     t6474,
   )
-  algebraically_closed_field_no_proper_algebraic_extension_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ f : (A) -> B, algebraically_closed_field(k) && algebraic_extension((k, l), f) → ring_isomorphism((k, l), f)"),
       t6475,
@@ -63879,14 +62199,9 @@ fn step_339() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_no_proper_algebraic_extension_c : @lib.Cell[
-  @kernel.Thm,
-] = @lib.Cell::new("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION")
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION`
 pub fn algebraically_closed_field_no_proper_algebraic_extension() -> @kernel.Thm {
-  algebraically_closed_field_no_proper_algebraic_extension_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_NO_PROPER_ALGEBRAIC_EXTENSION")
 }
 
 ///|
@@ -64936,7 +63251,7 @@ fn step_340() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac),
     t6596,
   )
-  algebraically_closed_field_eq_irreducibles_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) == (field(k) && (∀ p : ((Unit) -> Num) -> A, ring_irreducible(poly_ring(k, UNIV), p) → poly_deg(k, p) == 1))"),
       t6597,
@@ -64945,14 +63260,9 @@ fn step_340() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_eq_irreducibles_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES`
 pub fn algebraically_closed_field_eq_irreducibles() -> @kernel.Thm {
-  algebraically_closed_field_eq_irreducibles_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_IRREDUCIBLES")
 }
 
 ///|
@@ -64965,7 +63275,7 @@ fn step_341() -> Unit raise {
       algebraically_closed_field_eq_irreducibles(),
     ]),
   )
-  irreducible_algebraically_closed_field_c.set(
+  thm_store.set("IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, algebraically_closed_field(k) → ring_irreducible(poly_ring(k, UNIV), p) == (IN(p, ring_carrier(poly_ring(k, UNIV))) && poly_deg(k, p) == 1)"),
       t6598,
@@ -64974,14 +63284,9 @@ fn step_341() -> Unit raise {
 }
 
 ///|
-let irreducible_algebraically_closed_field_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD",
-)
-
-///|
 /// `IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD`
 pub fn irreducible_algebraically_closed_field() -> @kernel.Thm {
-  irreducible_algebraically_closed_field_c.get()
+  thm_store.get("IRREDUCIBLE_ALGEBRAICALLY_CLOSED_FIELD")
 }
 
 ///|
@@ -65381,7 +63686,7 @@ fn step_342() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  algebraically_closed_field_decompose_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) → (∀ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(poly_deg(k, p) == 0) → (∃ a : A, ∃ q : ((Unit) -> Num) -> A, IN(a, ring_carrier(k)) && IN(q, ring_carrier(poly_ring(k, UNIV))) && p == poly_mul(k, poly_sub(k, poly_var(k, one), poly_const(k, a)), q) && poly_deg(k, q) + 1 == poly_deg(k, p)))"),
       t6640,
@@ -65390,14 +63695,9 @@ fn step_342() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_decompose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE`
 pub fn algebraically_closed_field_decompose() -> @kernel.Thm {
-  algebraically_closed_field_decompose_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_DECOMPOSE")
 }
 
 ///|
@@ -66337,7 +64637,7 @@ fn step_343() -> Unit raise {
     ),
     t6736,
   )
-  algebraically_closed_field_splits_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_SPLITS",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, algebraically_closed_field(k) && IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == poly_0(k)) → (∃ c : A, ∃ a : (Num) -> A, IN(c, ring_carrier(k)) && !(c == ring_0(k)) && (∀ i : Num, 1 <= i && i <= poly_deg(k, p) → IN(a(i), ring_carrier(k))) && p == poly_mul(k, poly_const(k, c), ring_product(poly_ring(k, UNIV), op_dot_dot(1, poly_deg(k, p)), (i : Num) => poly_sub(k, poly_var(k, one), poly_const(k, a(i))))))"),
       t6737,
@@ -66346,14 +64646,9 @@ fn step_343() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_splits_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_SPLITS",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_SPLITS`
 pub fn algebraically_closed_field_splits() -> @kernel.Thm {
-  algebraically_closed_field_splits_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_SPLITS")
 }
 
 ///|
@@ -67098,7 +65393,7 @@ fn step_344() -> Unit raise {
     ),
     t6821,
   )
-  algebraically_closed_field_eq_splits_alt_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) == (field(k) && (∀ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(poly_deg(k, p) == 0) → (∃ c : A, ∃ a : (Num) -> A, IN(c, ring_carrier(k)) && !(c == ring_0(k)) && (∀ i : Num, 1 <= i && i <= poly_deg(k, p) → IN(a(i), ring_carrier(k))) && p == poly_mul(k, poly_const(k, c), ring_product(poly_ring(k, UNIV), op_dot_dot(1, poly_deg(k, p)), (i : Num) => poly_sub(k, poly_var(k, one), poly_const(k, a(i))))))))"),
       t6822,
@@ -67107,14 +65402,9 @@ fn step_344() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_eq_splits_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT`
 pub fn algebraically_closed_field_eq_splits_alt() -> @kernel.Thm {
-  algebraically_closed_field_eq_splits_alt_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS_ALT")
 }
 
 ///|
@@ -67160,7 +65450,7 @@ fn step_345() -> Unit raise {
     @tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac),
     t6830,
   )
-  algebraically_closed_field_eq_splits_c.set(
+  thm_store.set("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], algebraically_closed_field(k) == (field(k) && (∀ p : ((Unit) -> Num) -> A, IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == poly_0(k)) → (∃ c : A, ∃ a : (Num) -> A, IN(c, ring_carrier(k)) && !(c == ring_0(k)) && (∀ i : Num, 1 <= i && i <= poly_deg(k, p) → IN(a(i), ring_carrier(k))) && p == poly_mul(k, poly_const(k, c), ring_product(poly_ring(k, UNIV), op_dot_dot(1, poly_deg(k, p)), (i : Num) => poly_sub(k, poly_var(k, one), poly_const(k, a(i))))))))"),
       t6831,
@@ -67169,14 +65459,9 @@ fn step_345() -> Unit raise {
 }
 
 ///|
-let algebraically_closed_field_eq_splits_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS",
-)
-
-///|
 /// `ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS`
 pub fn algebraically_closed_field_eq_splits() -> @kernel.Thm {
-  algebraically_closed_field_eq_splits_c.get()
+  thm_store.get("ALGEBRAICALLY_CLOSED_FIELD_EQ_SPLITS")
 }
 
 ///|
@@ -68777,7 +67062,7 @@ fn step_346() -> Unit raise {
     ),
     t7003,
   )
-  simple_algebraic_extend_homomorphism_c.set(
+  thm_store.set("SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ l' : Ring[C], ∀ f : (A) -> B, ∀ g : (A) -> C, ∀ a : B, field(k) && integral_domain(l) && ring_monomorphism((k, l), f) && IN(a, ring_carrier(l)) && algebraic_over((k, l), f, a) && algebraically_closed_field(l') && ring_monomorphism((k, l'), g) → (∃ h : (B) -> C, ring_homomorphism((subring_generated(l, INSERT(a, IMAGE(f, ring_carrier(k)))), l'), h) && (∀ x : A, IN(x, ring_carrier(k)) → h(f(x)) == g(x)))"),
       t7004,
@@ -68786,14 +67071,9 @@ fn step_346() -> Unit raise {
 }
 
 ///|
-let simple_algebraic_extend_homomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM",
-)
-
-///|
 /// `SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM`
 pub fn simple_algebraic_extend_homomorphism() -> @kernel.Thm {
-  simple_algebraic_extend_homomorphism_c.get()
+  thm_store.get("SIMPLE_ALGEBRAIC_EXTEND_HOMOMORPHISM")
 }
 
 ///|
@@ -73861,7 +72141,7 @@ fn step_347() -> Unit raise {
     ),
     t7574,
   )
-  algebraic_closure_extend_homomorphism_c.set(
+  thm_store.set("ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ l' : Ring[C], ∀ f : (A) -> B, ∀ g : (A) -> C, algebraic_extension((k, l), f) && algebraically_closed_field(l') && ring_homomorphism((k, l'), g) → (∃ h : (B) -> C, ring_homomorphism((l, l'), h) && (∀ x : A, IN(x, ring_carrier(k)) → h(f(x)) == g(x)))"),
       t7575,
@@ -73870,14 +72150,9 @@ fn step_347() -> Unit raise {
 }
 
 ///|
-let algebraic_closure_extend_homomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM",
-)
-
-///|
 /// `ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM`
 pub fn algebraic_closure_extend_homomorphism() -> @kernel.Thm {
-  algebraic_closure_extend_homomorphism_c.get()
+  thm_store.get("ALGEBRAIC_CLOSURE_EXTEND_HOMOMORPHISM")
 }
 
 ///|
@@ -75274,7 +73549,7 @@ fn step_348() -> Unit raise {
     ),
     t7695,
   )
-  poly_squarefree_root_count_explicit_c.set(
+  thm_store.set("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, algebraically_closed_field(k) && IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && (∀ a : A, IN(a, ring_carrier(k)) && poly_eval(k, p, a) == ring_0(k) → !ring_divides(poly_ring(k, UNIV), poly_pow(k, poly_sub(k, poly_var(k, one), poly_const(k, a)), 2), p)) → CARD({(x : A) | IN(x, ring_carrier(k)) && poly_eval(k, p, x) == ring_0(k)}) == poly_deg(k, p)"),
       t7696,
@@ -75283,14 +73558,9 @@ fn step_348() -> Unit raise {
 }
 
 ///|
-let poly_squarefree_root_count_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT",
-)
-
-///|
 /// `POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT`
 pub fn poly_squarefree_root_count_explicit() -> @kernel.Thm {
-  poly_squarefree_root_count_explicit_c.get()
+  thm_store.get("POLY_SQUAREFREE_ROOT_COUNT_EXPLICIT")
 }
 
 ///|
@@ -75576,7 +73846,7 @@ fn step_349() -> Unit raise {
     ),
     t7721,
   )
-  poly_squarefree_root_count_c.set(
+  thm_store.set("POLY_SQUAREFREE_ROOT_COUNT",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, algebraically_closed_field(k) && ring_squarefree(poly_ring(k, UNIV), p) → CARD({(x : A) | IN(x, ring_carrier(k)) && poly_eval(k, p, x) == ring_0(k)}) == poly_deg(k, p)"),
       t7722,
@@ -75585,14 +73855,9 @@ fn step_349() -> Unit raise {
 }
 
 ///|
-let poly_squarefree_root_count_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SQUAREFREE_ROOT_COUNT",
-)
-
-///|
 /// `POLY_SQUAREFREE_ROOT_COUNT`
 pub fn poly_squarefree_root_count() -> @kernel.Thm {
-  poly_squarefree_root_count_c.get()
+  thm_store.get("POLY_SQUAREFREE_ROOT_COUNT")
 }
 
 ///|
@@ -75621,7 +73886,7 @@ fn step_350() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac),
     t7724,
   )
-  poly_squarefree_root_count_eq_c.set(
+  thm_store.set("POLY_SQUAREFREE_ROOT_COUNT_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, algebraically_closed_field(k) → ring_squarefree(poly_ring(k, UNIV), p) == (IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && CARD({(x : A) | IN(x, ring_carrier(k)) && poly_eval(k, p, x) == ring_0(k)}) == poly_deg(k, p))"),
       t7725,
@@ -75630,14 +73895,9 @@ fn step_350() -> Unit raise {
 }
 
 ///|
-let poly_squarefree_root_count_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SQUAREFREE_ROOT_COUNT_EQ",
-)
-
-///|
 /// `POLY_SQUAREFREE_ROOT_COUNT_EQ`
 pub fn poly_squarefree_root_count_eq() -> @kernel.Thm {
-  poly_squarefree_root_count_eq_c.get()
+  thm_store.get("POLY_SQUAREFREE_ROOT_COUNT_EQ")
 }
 
 ///|
@@ -75943,7 +74203,7 @@ fn step_351() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac),
     t7753,
   )
-  poly_squarefree_explicit_eq_c.set(
+  thm_store.set("POLY_SQUAREFREE_EXPLICIT_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ p : ((Unit) -> Num) -> A, algebraically_closed_field(k) → ring_squarefree(poly_ring(k, UNIV), p) == (IN(p, ring_carrier(poly_ring(k, UNIV))) && !(p == ring_0(poly_ring(k, UNIV))) && (∀ a : A, IN(a, ring_carrier(k)) && poly_eval(k, p, a) == ring_0(k) → !ring_divides(poly_ring(k, UNIV), poly_pow(k, poly_sub(k, poly_var(k, one), poly_const(k, a)), 2), p)))"),
       t7754,
@@ -75952,14 +74212,9 @@ fn step_351() -> Unit raise {
 }
 
 ///|
-let poly_squarefree_explicit_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POLY_SQUAREFREE_EXPLICIT_EQ",
-)
-
-///|
 /// `POLY_SQUAREFREE_EXPLICIT_EQ`
 pub fn poly_squarefree_explicit_eq() -> @kernel.Thm {
-  poly_squarefree_explicit_eq_c.get()
+  thm_store.get("POLY_SQUAREFREE_EXPLICIT_EQ")
 }
 
 ///|
@@ -78864,7 +77119,7 @@ fn step_352() -> Unit raise {
     ),
     t8080,
   )
-  algebraic_closure_exists_id_c.set(
+  thm_store.set("ALGEBRAIC_CLOSURE_EXISTS_ID",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], (op_lt_us_c : ((A) -> Bool, (A) -> Bool) -> Bool)((ring_carrier : (Ring[A], A) -> Bool)(k), (UNIV : (A) -> Bool)) && (op_lt_us_c : ((Num) -> Bool, (A) -> Bool) -> Bool)((UNIV : (Num) -> Bool), (UNIV : (A) -> Bool)) && (field : (Ring[A]) -> Bool)(k) → (∃ l : Ring[A], (algebraic_extension : ((Ring[A], Ring[A]), (A) -> A) -> Bool)((k, l), (I : (A) -> A)) && (algebraically_closed_field : (Ring[A]) -> Bool)(l))"),
       t8081,
@@ -78873,14 +77128,9 @@ fn step_352() -> Unit raise {
 }
 
 ///|
-let algebraic_closure_exists_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_CLOSURE_EXISTS_ID",
-)
-
-///|
 /// `ALGEBRAIC_CLOSURE_EXISTS_ID`
 pub fn algebraic_closure_exists_id() -> @kernel.Thm {
-  algebraic_closure_exists_id_c.get()
+  thm_store.get("ALGEBRAIC_CLOSURE_EXISTS_ID")
 }
 
 ///|
@@ -79936,7 +78186,7 @@ fn step_353() -> Unit raise {
     ),
     t8233,
   )
-  algebraic_closure_exists_c.set(
+  thm_store.set("ALGEBRAIC_CLOSURE_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], (INFINITE : ((B) -> Bool) -> Bool)((UNIV : (B) -> Bool)) && (op_lt_eq_us_c : ((A) -> Bool, (B) -> Bool) -> Bool)((ring_carrier : (Ring[A], A) -> Bool)(k), (UNIV : (B) -> Bool)) && (field : (Ring[A]) -> Bool)(k) → (∃ l : Ring[B], ∃ f : (A) -> B, (algebraic_extension : ((Ring[A], Ring[B]), (A) -> B) -> Bool)((k, l), f) && (algebraically_closed_field : (Ring[B]) -> Bool)(l))"),
       t8234,
@@ -79945,14 +78195,9 @@ fn step_353() -> Unit raise {
 }
 
 ///|
-let algebraic_closure_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_CLOSURE_EXISTS",
-)
-
-///|
 /// `ALGEBRAIC_CLOSURE_EXISTS`
 pub fn algebraic_closure_exists() -> @kernel.Thm {
-  algebraic_closure_exists_c.get()
+  thm_store.get("ALGEBRAIC_CLOSURE_EXISTS")
 }
 
 ///|
@@ -80286,7 +78531,7 @@ fn step_354() -> Unit raise {
     ),
     t8280,
   )
-  algebraic_closure_unique_explicit_c.set(
+  thm_store.set("ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ l' : Ring[C], ∀ f : (A) -> B, ∀ g : (A) -> C, algebraic_extension((k, l), f) && algebraically_closed_field(l) && algebraic_extension((k, l'), g) && algebraically_closed_field(l') → (∃ h : (B) -> C, ring_isomorphism((l, l'), h) && (∀ x : A, IN(x, ring_carrier(k)) → h(f(x)) == g(x)))"),
       t8281,
@@ -80295,14 +78540,9 @@ fn step_354() -> Unit raise {
 }
 
 ///|
-let algebraic_closure_unique_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT",
-)
-
-///|
 /// `ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT`
 pub fn algebraic_closure_unique_explicit() -> @kernel.Thm {
-  algebraic_closure_unique_explicit_c.get()
+  thm_store.get("ALGEBRAIC_CLOSURE_UNIQUE_EXPLICIT")
 }
 
 ///|
@@ -80315,7 +78555,7 @@ fn step_355() -> Unit raise {
     @simp.rewrite_tac(@list.List([@ringtheory.isomorphic_ring()])),
     t8282,
   )
-  algebraic_closure_unique_c.set(
+  thm_store.set("ALGEBRAIC_CLOSURE_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Ring[A], ∀ l : Ring[B], ∀ l' : Ring[C], ∀ f : (A) -> B, ∀ g : (A) -> C, algebraic_extension((k, l), f) && algebraically_closed_field(l) && algebraic_extension((k, l'), g) && algebraically_closed_field(l') → isomorphic_ring(l, l')"),
       t8283,
@@ -80324,14 +78564,9 @@ fn step_355() -> Unit raise {
 }
 
 ///|
-let algebraic_closure_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ALGEBRAIC_CLOSURE_UNIQUE",
-)
-
-///|
 /// `ALGEBRAIC_CLOSURE_UNIQUE`
 pub fn algebraic_closure_unique() -> @kernel.Thm {
-  algebraic_closure_unique_c.get()
+  thm_store.get("ALGEBRAIC_CLOSURE_UNIQUE")
 }
 
 ///|

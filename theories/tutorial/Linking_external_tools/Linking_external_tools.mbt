@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/Linking_external_tools.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/Linking_external_tools")
+
+///|
 /// `maximas`
 pub fn maximas(x1 : String) -> String raise {
   let e = x1
@@ -423,16 +426,13 @@ fn step_16() -> Unit raise {
   let t75 = @simp.rewrite_tac(@list.List([@arith.add1(), @equal.gsym(@realax.real_of_num_add())]))
   let t74 = @simp.rewrite_tac(@list.List([@nums.numeral(), @arith.bit0(), @arith.bit1()]))
   let t78 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@real.real_mul_2(), @realarith.real_pow_2()])), t74), t75), t76), t77)
-  sin_n_clauses_c.set(@tactics.prove(@term_syntax.parse_term("sin(real_of_num(NUMERAL(BIT0((n : Num)))) * (x : Real)) == real_of_num(2) * (sin(real_of_num(NUMERAL(n)) * x) * cos(real_of_num(NUMERAL(n)) * x)) && sin(real_of_num(NUMERAL(BIT1(n))) * x) == sin(real_of_num(NUMERAL(BIT0(n))) * x) * cos(x) + sin(x) * cos(real_of_num(NUMERAL(BIT0(n))) * x) && cos(real_of_num(NUMERAL(BIT0(n))) * x) == pow(cos(real_of_num(NUMERAL(n)) * x), 2) - pow(sin(real_of_num(NUMERAL(n)) * x), 2) && cos(real_of_num(NUMERAL(BIT1(n))) * x) == cos(real_of_num(NUMERAL(BIT0(n))) * x) * cos(x) - sin(x) * sin(real_of_num(NUMERAL(BIT0(n))) * x)"), t78))
+  thm_store.set("SIN_N_CLAUSES", @tactics.prove(@term_syntax.parse_term("sin(real_of_num(NUMERAL(BIT0((n : Num)))) * (x : Real)) == real_of_num(2) * (sin(real_of_num(NUMERAL(n)) * x) * cos(real_of_num(NUMERAL(n)) * x)) && sin(real_of_num(NUMERAL(BIT1(n))) * x) == sin(real_of_num(NUMERAL(BIT0(n))) * x) * cos(x) + sin(x) * cos(real_of_num(NUMERAL(BIT0(n))) * x) && cos(real_of_num(NUMERAL(BIT0(n))) * x) == pow(cos(real_of_num(NUMERAL(n)) * x), 2) - pow(sin(real_of_num(NUMERAL(n)) * x), 2) && cos(real_of_num(NUMERAL(BIT1(n))) * x) == cos(real_of_num(NUMERAL(BIT0(n))) * x) * cos(x) - sin(x) * sin(real_of_num(NUMERAL(BIT0(n))) * x)"), t78))
 }
-
-///|
-let sin_n_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIN_N_CLAUSES")
 
 ///|
 /// `SIN_N_CLAUSES`
 pub fn sin_n_clauses() -> @kernel.Thm {
-  sin_n_clauses_c.get()
+  thm_store.get("SIN_N_CLAUSES")
 }
 
 ///|
@@ -481,16 +481,13 @@ fn step_18() -> Unit raise {
 /// FCT1_WEAK
 fn step_19() -> Unit raise {
   let t91 = @meson.meson_tac(@list.List([@transc.ftc1()]))
-  fct1_weak_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, diffl((f : (Real) -> Real), (f' : (Real) -> Real)(x), x)) → (∀ x : Real, real_of_num(0) <= x → defint((real_of_num(0), x), f', f(x) - f(real_of_num(0))))"), t91))
+  thm_store.set("FCT1_WEAK", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, diffl((f : (Real) -> Real), (f' : (Real) -> Real)(x), x)) → (∀ x : Real, real_of_num(0) <= x → defint((real_of_num(0), x), f', f(x) - f(real_of_num(0))))"), t91))
 }
-
-///|
-let fct1_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FCT1_WEAK")
 
 ///|
 /// `FCT1_WEAK`
 pub fn fct1_weak() -> @kernel.Thm {
-  fct1_weak_c.get()
+  thm_store.get("FCT1_WEAK")
 }
 
 ///|

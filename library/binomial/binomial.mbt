@@ -1,9 +1,12 @@
 // Translated from upstream Library/binomial.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/binomial")
+
+///|
 /// binom
 fn step_1() -> Unit raise {
-  binom_c.set(
+  thm_store.set("binom",
     @define.define_(
       @term_syntax.parse_term("(∀ n : Num, (binom : ((Num, Num)) -> Num)((n, 0)) == 1) && (∀ k : Num, binom((0, SUC(k))) == 0) && (∀ n : Num, ∀ k : Num, binom((SUC(n), SUC(k))) == binom((n, SUC(k))) + binom((n, k)))"),
     ),
@@ -11,12 +14,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("binom")
-
-///|
 /// `binom`
 pub fn binom() -> @kernel.Thm {
-  binom_c.get()
+  thm_store.get("binom")
 }
 
 ///|
@@ -26,7 +26,7 @@ fn step_2() -> Unit raise {
     @nums.induct_tac,
     @simp.rewrite_tac(@list.List([binom(), @nums.not_suc()])),
   )
-  binom_0_c.set(
+  thm_store.set("BINOM_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, binom((0, n)) == (if n == 0 { 1 } else { 0 })"),
       t1,
@@ -35,12 +35,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let binom_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_0")
-
-///|
 /// `BINOM_0`
 pub fn binom_0() -> @kernel.Thm {
-  binom_0_c.get()
+  thm_store.get("BINOM_0")
 }
 
 ///|
@@ -59,18 +56,15 @@ fn step_3() -> Unit raise {
     @tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @nums.induct_tac), t2),
     t3,
   )
-  binom_lt_c.set(
+  thm_store.set("BINOM_LT",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ k : Num, n < k → binom((n, k)) == 0"), t4),
   )
 }
 
 ///|
-let binom_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_LT")
-
-///|
 /// `BINOM_LT`
 pub fn binom_lt() -> @kernel.Thm {
-  binom_lt_c.get()
+  thm_store.get("BINOM_LT")
 }
 
 ///|
@@ -82,16 +76,13 @@ fn step_4() -> Unit raise {
       @list.List([binom(), binom_lt(), @arith.lt(), @calc_num.arith()]),
     ),
   )
-  binom_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, n)) == 1"), t5))
+  thm_store.set("BINOM_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, n)) == 1"), t5))
 }
-
-///|
-let binom_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_REFL")
 
 ///|
 /// `BINOM_REFL`
 pub fn binom_refl() -> @kernel.Thm {
-  binom_refl_c.get()
+  thm_store.get("BINOM_REFL")
 }
 
 ///|
@@ -110,16 +101,13 @@ fn step_5() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  binom_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, 1)) == n"), t7))
+  thm_store.set("BINOM_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, 1)) == n"), t7))
 }
-
-///|
-let binom_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_1")
 
 ///|
 /// `BINOM_1`
 pub fn binom_1() -> @kernel.Thm {
-  binom_1_c.get()
+  thm_store.get("BINOM_1")
 }
 
 ///|
@@ -281,7 +269,7 @@ fn step_6() -> Unit raise {
     ),
     t21,
   )
-  binom_fact_c.set(
+  thm_store.set("BINOM_FACT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, FACT(n) * (FACT(k) * binom((n + k, k))) == FACT(n + k)"),
       t22,
@@ -290,12 +278,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let binom_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_FACT")
-
-///|
 /// `BINOM_FACT`
 pub fn binom_fact() -> @kernel.Thm {
-  binom_fact_c.get()
+  thm_store.get("BINOM_FACT")
 }
 
 ///|
@@ -399,18 +384,15 @@ fn step_7() -> Unit raise {
     ),
     t33,
   )
-  binom_eq_0_c.set(
+  thm_store.set("BINOM_EQ_0",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ k : Num, (binom((n, k)) == 0) == (n < k)"), t34),
   )
 }
 
 ///|
-let binom_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_EQ_0")
-
-///|
 /// `BINOM_EQ_0`
 pub fn binom_eq_0() -> @kernel.Thm {
-  binom_eq_0_c.get()
+  thm_store.get("BINOM_EQ_0")
 }
 
 ///|
@@ -479,18 +461,15 @@ fn step_8() -> Unit raise {
     ),
     t40,
   )
-  binom_penult_c.set(
+  thm_store.set("BINOM_PENULT",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((SUC(n), n)) == SUC(n)"), t41),
   )
 }
 
 ///|
-let binom_penult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_PENULT")
-
-///|
 /// `BINOM_PENULT`
 pub fn binom_penult() -> @kernel.Thm {
-  binom_penult_c.get()
+  thm_store.get("BINOM_PENULT")
 }
 
 ///|
@@ -615,7 +594,7 @@ fn step_9() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  binom_ge_top_c.set(
+  thm_store.set("BINOM_GE_TOP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, 1 <= m && m < n → n <= binom((n, m))"),
       t56,
@@ -624,12 +603,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let binom_ge_top_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_GE_TOP")
-
-///|
 /// `BINOM_GE_TOP`
 pub fn binom_ge_top() -> @kernel.Thm {
-  binom_ge_top_c.get()
+  thm_store.get("BINOM_GE_TOP")
 }
 
 ///|
@@ -877,7 +853,7 @@ fn step_10() -> Unit raise {
     ),
     t83,
   )
-  binom_top_step_c.set(
+  thm_store.set("BINOM_TOP_STEP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (n + 1 - k) * binom((n + 1, k)) == (n + 1) * binom((n, k))"),
       t84,
@@ -886,12 +862,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let binom_top_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_TOP_STEP")
-
-///|
 /// `BINOM_TOP_STEP`
 pub fn binom_top_step() -> @kernel.Thm {
-  binom_top_step_c.get()
+  thm_store.get("BINOM_TOP_STEP")
 }
 
 ///|
@@ -1139,7 +1112,7 @@ fn step_11() -> Unit raise {
     ),
     t111,
   )
-  binom_bottom_step_c.set(
+  thm_store.set("BINOM_BOTTOM_STEP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (k + 1) * binom((n, k + 1)) == (n - k) * binom((n, k))"),
       t112,
@@ -1148,14 +1121,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let binom_bottom_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_BOTTOM_STEP",
-)
-
-///|
 /// `BINOM_BOTTOM_STEP`
 pub fn binom_bottom_step() -> @kernel.Thm {
-  binom_bottom_step_c.get()
+  thm_store.get("BINOM_BOTTOM_STEP")
 }
 
 ///|
@@ -1430,7 +1398,7 @@ fn step_12() -> Unit raise {
     ),
     t157,
   )
-  has_size_restricted_powerset_c.set(
+  thm_store.set("HAS_SIZE_RESTRICTED_POWERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ s : (A) -> Bool, HAS_SIZE(s, n) → HAS_SIZE({(t : (A) -> Bool) | SUBSET(t, s) && HAS_SIZE(t, m)}, binom((n, m)))"),
       t158,
@@ -1439,14 +1407,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let has_size_restricted_powerset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "HAS_SIZE_RESTRICTED_POWERSET",
-)
-
-///|
 /// `HAS_SIZE_RESTRICTED_POWERSET`
 pub fn has_size_restricted_powerset() -> @kernel.Thm {
-  has_size_restricted_powerset_c.get()
+  thm_store.get("HAS_SIZE_RESTRICTED_POWERSET")
 }
 
 ///|
@@ -1553,7 +1516,7 @@ fn step_13() -> Unit raise {
     ),
     t169,
   )
-  card_restricted_powerset_c.set(
+  thm_store.set("CARD_RESTRICTED_POWERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, ∀ k : Num, FINITE(s) → CARD({(t : (_) -> Bool) | SUBSET(t, s) && HAS_SIZE(t, k)}) == binom((CARD(s), k))"),
       t170,
@@ -1562,14 +1525,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let card_restricted_powerset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CARD_RESTRICTED_POWERSET",
-)
-
-///|
 /// `CARD_RESTRICTED_POWERSET`
 pub fn card_restricted_powerset() -> @kernel.Thm {
-  card_restricted_powerset_c.get()
+  thm_store.get("CARD_RESTRICTED_POWERSET")
 }
 
 ///|
@@ -1698,7 +1656,7 @@ fn step_14() -> Unit raise {
     ),
     t186,
   )
-  binomial_theorem_c.set(
+  thm_store.set("BINOMIAL_THEOREM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : Num, ∀ y : Num, EXP(x + y, n) == nsum(op_dot_dot(0, n), (k : Num) => binom((n, k)) * (EXP(x, k) * EXP(y, n - k)))"),
       t187,
@@ -1707,14 +1665,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let binomial_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOMIAL_THEOREM",
-)
-
-///|
 /// `BINOMIAL_THEOREM`
 pub fn binomial_theorem() -> @kernel.Thm {
-  binomial_theorem_c.get()
+  thm_store.get("BINOMIAL_THEOREM")
 }
 
 ///|
@@ -1846,7 +1799,7 @@ fn step_15() -> Unit raise {
     ),
     t203,
   )
-  real_binomial_theorem_c.set(
+  thm_store.set("REAL_BINOMIAL_THEOREM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : Real, ∀ y : Real, pow(x + y, n) == sum(op_dot_dot(0, n), (k : Num) => real_of_num(binom((n, k))) * (pow(x, k) * pow(y, n - k)))"),
       t204,
@@ -1855,14 +1808,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let real_binomial_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_BINOMIAL_THEOREM",
-)
-
-///|
 /// `REAL_BINOMIAL_THEOREM`
 pub fn real_binomial_theorem() -> @kernel.Thm {
-  real_binomial_theorem_c.get()
+  thm_store.get("REAL_BINOMIAL_THEOREM")
 }
 
 ///|
@@ -1946,7 +1894,7 @@ fn step_16() -> Unit raise {
     ),
     t218,
   )
-  binom_top_step_real_c.set(
+  thm_store.set("BINOM_TOP_STEP_REAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, real_of_num(binom((n + 1, k))) == (if k == n + 1 { real_of_num(1) } else { (real_of_num(n) + real_of_num(1)) / (real_of_num(n) + (real_of_num(1) - real_of_num(k))) * real_of_num(binom((n, k))) })"),
       t219,
@@ -1955,14 +1903,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let binom_top_step_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_TOP_STEP_REAL",
-)
-
-///|
 /// `BINOM_TOP_STEP_REAL`
 pub fn binom_top_step_real() -> @kernel.Thm {
-  binom_top_step_real_c.get()
+  thm_store.get("BINOM_TOP_STEP_REAL")
 }
 
 ///|
@@ -2005,7 +1948,7 @@ fn step_17() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t220),
     t228,
   )
-  binom_bottom_step_real_c.set(
+  thm_store.set("BINOM_BOTTOM_STEP_REAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, real_of_num(binom((n, k + 1))) == (real_of_num(n) - real_of_num(k)) / (real_of_num(k) + real_of_num(1)) * real_of_num(binom((n, k)))"),
       t229,
@@ -2014,14 +1957,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let binom_bottom_step_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_BOTTOM_STEP_REAL",
-)
-
-///|
 /// `BINOM_BOTTOM_STEP_REAL`
 pub fn binom_bottom_step_real() -> @kernel.Thm {
-  binom_bottom_step_real_c.get()
+  thm_store.get("BINOM_BOTTOM_STEP_REAL")
 }
 
 ///|
@@ -2139,7 +2077,7 @@ fn step_18() -> Unit raise {
     ),
     t242,
   )
-  real_of_num_binom_c.set(
+  thm_store.set("REAL_OF_NUM_BINOM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, real_of_num(binom((n, k))) == (if k <= n { real_of_num(FACT(n)) / (real_of_num(FACT(n - k)) * real_of_num(FACT(k))) } else { real_of_num(0) })"),
       t243,
@@ -2148,14 +2086,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let real_of_num_binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OF_NUM_BINOM",
-)
-
-///|
 /// `REAL_OF_NUM_BINOM`
 pub fn real_of_num_binom() -> @kernel.Thm {
-  real_of_num_binom_c.get()
+  thm_store.get("REAL_OF_NUM_BINOM")
 }
 
 ///|
@@ -2239,7 +2172,7 @@ fn step_19() -> Unit raise {
     ),
     t253,
   )
-  binom_both_step_real_c.set(
+  thm_store.set("BINOM_BOTH_STEP_REAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, real_of_num(binom((p + 1, k + 1))) == (real_of_num(p) + real_of_num(1)) / (real_of_num(k) + real_of_num(1)) * real_of_num(binom((p, k)))"),
       t254,
@@ -2248,14 +2181,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let binom_both_step_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_BOTH_STEP_REAL",
-)
-
-///|
 /// `BINOM_BOTH_STEP_REAL`
 pub fn binom_both_step_real() -> @kernel.Thm {
-  binom_both_step_real_c.get()
+  thm_store.get("BINOM_BOTH_STEP_REAL")
 }
 
 ///|
@@ -2275,7 +2203,7 @@ fn step_20() -> Unit raise {
     ),
     t257,
   )
-  binom_both_step_c.set(
+  thm_store.set("BINOM_BOTH_STEP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, (k + 1) * binom((p + 1, k + 1)) == (p + 1) * binom((p, k))"),
       t258,
@@ -2284,14 +2212,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let binom_both_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_BOTH_STEP",
-)
-
-///|
 /// `BINOM_BOTH_STEP`
 pub fn binom_both_step() -> @kernel.Thm {
-  binom_both_step_c.get()
+  thm_store.get("BINOM_BOTH_STEP")
 }
 
 ///|
@@ -2311,7 +2234,7 @@ fn step_21() -> Unit raise {
     ),
     t261,
   )
-  binom_both_step_down_c.set(
+  thm_store.set("BINOM_BOTH_STEP_DOWN",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, (k == 0 → p == 0) → k * binom((p, k)) == p * binom((p - 1, k - 1))"),
       t262,
@@ -2320,14 +2243,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let binom_both_step_down_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_BOTH_STEP_DOWN",
-)
-
-///|
 /// `BINOM_BOTH_STEP_DOWN`
 pub fn binom_both_step_down() -> @kernel.Thm {
-  binom_both_step_down_c.get()
+  thm_store.get("BINOM_BOTH_STEP_DOWN")
 }
 
 ///|
@@ -2455,7 +2373,7 @@ fn step_22() -> Unit raise {
     ),
     t278,
   )
-  binom_v1_c.set(
+  thm_store.set("BINOM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, binom((n, k)) == (if k <= n { DIV(FACT(n), FACT(n - k) * FACT(k)) } else { 0 })"),
       t279,
@@ -2464,12 +2382,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let binom_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM")
-
-///|
 /// `BINOM`
 pub fn binom_v1() -> @kernel.Thm {
-  binom_v1_c.get()
+  thm_store.get("BINOM")
 }
 
 ///|
@@ -2720,7 +2635,7 @@ fn step_23() -> Unit raise {
     ),
     t300,
   )
-  divides_gcd_binom_c.set(
+  thm_store.set("DIVIDES_GCD_BINOM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, divides(n, gcd((n, k)) * binom((n, k)))"),
       t301,
@@ -2729,14 +2644,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let divides_gcd_binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_GCD_BINOM",
-)
-
-///|
 /// `DIVIDES_GCD_BINOM`
 pub fn divides_gcd_binom() -> @kernel.Thm {
-  divides_gcd_binom_c.get()
+  thm_store.get("DIVIDES_GCD_BINOM")
 }
 
 ///|
@@ -2749,7 +2659,7 @@ fn step_24() -> Unit raise {
       @int.number_rule(@term_syntax.parse_term("coprime(((n : Num), (k : Num))) == (gcd((n, k)) == 1)")),
     ]),
   )
-  divides_coprime_binom_c.set(
+  thm_store.set("DIVIDES_COPRIME_BINOM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, coprime((n, k)) → divides(n, binom((n, k)))"),
       t302,
@@ -2758,14 +2668,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let divides_coprime_binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_COPRIME_BINOM",
-)
-
-///|
 /// `DIVIDES_COPRIME_BINOM`
 pub fn divides_coprime_binom() -> @kernel.Thm {
-  divides_coprime_binom_c.get()
+  thm_store.get("DIVIDES_COPRIME_BINOM")
 }
 
 ///|
@@ -2858,7 +2763,7 @@ fn step_25() -> Unit raise {
     ),
     t311,
   )
-  divides_prime_binom_c.set(
+  thm_store.set("DIVIDES_PRIME_BINOM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) && 0 < n && n < p → divides(p, binom((p, n)))"),
       t312,
@@ -2867,14 +2772,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let divides_prime_binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_PRIME_BINOM",
-)
-
-///|
 /// `DIVIDES_PRIME_BINOM`
 pub fn divides_prime_binom() -> @kernel.Thm {
-  divides_prime_binom_c.get()
+  thm_store.get("DIVIDES_PRIME_BINOM")
 }
 
 ///|
@@ -2919,7 +2819,7 @@ fn step_26() -> Unit raise {
     ),
     t317,
   )
-  binom_sym_c.set(
+  thm_store.set("BINOM_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, binom((n, n - k)) == (if k <= n { binom((n, k)) } else { 1 })"),
       t318,
@@ -2928,12 +2828,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let binom_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_SYM")
-
-///|
 /// `BINOM_SYM`
 pub fn binom_sym() -> @kernel.Thm {
-  binom_sym_c.get()
+  thm_store.get("BINOM_SYM")
 }
 
 ///|
@@ -3104,7 +3001,7 @@ fn step_27() -> Unit raise {
     ),
     t340,
   )
-  binom_mul_shift_c.set(
+  thm_store.set("BINOM_MUL_SHIFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ k : Num, k <= m → binom((n, m)) * binom((m, k)) == binom((n, k)) * binom((n - k, m - k))"),
       t341,
@@ -3113,14 +3010,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let binom_mul_shift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINOM_MUL_SHIFT",
-)
-
-///|
 /// `BINOM_MUL_SHIFT`
 pub fn binom_mul_shift() -> @kernel.Thm {
-  binom_mul_shift_c.get()
+  thm_store.get("BINOM_MUL_SHIFT")
 }
 
 ///|
@@ -3219,7 +3111,7 @@ fn step_28() -> Unit raise {
     ),
     t355,
   )
-  appell_sequence_c.set(
+  thm_store.set("APPELL_SEQUENCE",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : (Num) -> Real, ∀ n : Num, ∀ x : Real, ∀ y : Real, sum(op_dot_dot(0, n), (k : Num) => real_of_num(binom((n, k))) * (sum(op_dot_dot(0, k), (l : Num) => real_of_num(binom((k, l))) * (c(l) * pow(x, k - l))) * pow(y, n - k))) == sum(op_dot_dot(0, n), (k : Num) => real_of_num(binom((n, k))) * (c(k) * pow(x + y, n - k)))"),
       t356,
@@ -3228,14 +3120,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let appell_sequence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "APPELL_SEQUENCE",
-)
-
-///|
 /// `APPELL_SEQUENCE`
 pub fn appell_sequence() -> @kernel.Thm {
-  appell_sequence_c.get()
+  thm_store.get("APPELL_SEQUENCE")
 }
 
 ///|

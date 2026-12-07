@@ -1,6 +1,9 @@
 // Translated from upstream 100/circle.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/circle")
+
+///|
 /// AREA_UNIT_CBALL
 fn step_1() -> Unit raise {
   let t59 = @simp.asm_simp_tac(@list.List([@misc.abs_square_lt_1(), @real.sqrt_pow_2(), @realarith.real_sub_le(), @realarith.real_lt_imp_le()]))
@@ -76,16 +79,13 @@ fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_type("M")
   let t4 = @tactics.match_mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("1"), t1), t3]), @realanalysis.fubini_simple_compact()))
   let t62 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), t5), t6), t7), t8), t9), t12), t13), t14), t15), t16), @tactics.conj_tac), t33), t37), t38), t39), t40), t41), t42), @tactics.conj_tac), t61)
-  area_unit_cball_c.set(@tactics.prove(@term_syntax.parse_term("(measure : ((Cart[Real, 2]) -> Bool) -> Real)((cball : ((Cart[Real, 2], Real), Cart[Real, 2]) -> Bool)(((vec : (Num) -> Cart[Real, 2])(0), real_of_num(1)))) == pi"), t62))
+  thm_store.set("AREA_UNIT_CBALL", @tactics.prove(@term_syntax.parse_term("(measure : ((Cart[Real, 2]) -> Bool) -> Real)((cball : ((Cart[Real, 2], Real), Cart[Real, 2]) -> Bool)(((vec : (Num) -> Cart[Real, 2])(0), real_of_num(1)))) == pi"), t62))
 }
-
-///|
-let area_unit_cball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AREA_UNIT_CBALL")
 
 ///|
 /// `AREA_UNIT_CBALL`
 pub fn area_unit_cball() -> @kernel.Thm {
-  area_unit_cball_c.get()
+  thm_store.get("AREA_UNIT_CBALL")
 }
 
 ///|
@@ -153,16 +153,13 @@ fn step_2() -> Unit raise {
   let t66 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.asm_simp_tac(@list.List([@topology.cball_sing(), @realarith.real_pow_2(), @calc_int.real_mul_rzero()])), t64), t65), @tactics.all_tac])
   let t63 = @class.asm_cases_tac(@term_syntax.parse_term("(r : Real) == real_of_num(0)"))
   let t111 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t63), t66), t70), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t74), t75), t76), t81), t89), t94), @tactics.ap_term_tac), t95), t96), t97), t98), t99), t100), t101), t102), @tactics.disch_tac), t103), t104), @tactics.conj_tac), @list.List([@vectors.norm_arith_tac, @tactics.all_tac])), t105), t106), t107), t108), t109), t110)
-  area_cball_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ r : Real, real_of_num(0) <= r → measure(cball((z, r))) == pi * pow(r, 2)"), t111))
+  thm_store.set("AREA_CBALL", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ r : Real, real_of_num(0) <= r → measure(cball((z, r))) == pi * pow(r, 2)"), t111))
 }
-
-///|
-let area_cball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AREA_CBALL")
 
 ///|
 /// `AREA_CBALL`
 pub fn area_cball() -> @kernel.Thm {
-  area_cball_c.get()
+  thm_store.get("AREA_CBALL")
 }
 
 ///|
@@ -173,16 +170,13 @@ fn step_3() -> Unit raise {
   let t113 = @tactics.repeat_tac(@tactics.strip_tac)
   let t112 = @equal.gsym(area_cball())
   let t116 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(@topology.interior_cball()), t112])), t113), t114), t115)
-  area_ball_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ r : Real, real_of_num(0) <= r → measure(ball((z, r))) == pi * pow(r, 2)"), t116))
+  thm_store.set("AREA_BALL", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ r : Real, real_of_num(0) <= r → measure(ball((z, r))) == pi * pow(r, 2)"), t116))
 }
-
-///|
-let area_ball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AREA_BALL")
 
 ///|
 /// `AREA_BALL`
 pub fn area_ball() -> @kernel.Thm {
-  area_ball_c.get()
+  thm_store.get("AREA_BALL")
 }
 
 ///|
@@ -222,16 +216,13 @@ fn step_4() -> Unit raise {
   let t121 = @tactics.match_mp_tac(@kernel.inst_type(@list.List([(@term_syntax.parse_type("2"), t118), t120]), @realanalysis.fubini_simple_compact()))
   let t117 = @tactics.repeat_tac(@tactics.strip_tac)
   let t149 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@determinants.geom_origin_tac(@term_syntax.parse_term("(z : Cart[Real, 3])")), t117), t121), t122), t123), t124), t125), t126), t129), t130), t131), t132), t133), @tactics.conj_tac), t137), t141), t142), @tactics.ants_tac), t148)
-  volume_cball_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 3], ∀ r : Real, real_of_num(0) <= r → measure(cball((z, r))) == real_of_num(4) / real_of_num(3) * (pi * pow(r, 3))"), t149))
+  thm_store.set("VOLUME_CBALL", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 3], ∀ r : Real, real_of_num(0) <= r → measure(cball((z, r))) == real_of_num(4) / real_of_num(3) * (pi * pow(r, 3))"), t149))
 }
-
-///|
-let volume_cball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VOLUME_CBALL")
 
 ///|
 /// `VOLUME_CBALL`
 pub fn volume_cball() -> @kernel.Thm {
-  volume_cball_c.get()
+  thm_store.get("VOLUME_CBALL")
 }
 
 ///|
@@ -242,16 +233,13 @@ fn step_5() -> Unit raise {
   let t151 = @tactics.repeat_tac(@tactics.strip_tac)
   let t150 = @equal.gsym(volume_cball())
   let t154 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@equal.gsym(@topology.interior_cball()), t150])), t151), t152), t153)
-  volume_ball_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 3], ∀ r : Real, real_of_num(0) <= r → measure(ball((z, r))) == real_of_num(4) / real_of_num(3) * (pi * pow(r, 3))"), t154))
+  thm_store.set("VOLUME_BALL", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 3], ∀ r : Real, real_of_num(0) <= r → measure(ball((z, r))) == real_of_num(4) / real_of_num(3) * (pi * pow(r, 3))"), t154))
 }
-
-///|
-let volume_ball_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VOLUME_BALL")
 
 ///|
 /// `VOLUME_BALL`
 pub fn volume_ball() -> @kernel.Thm {
-  volume_ball_c.get()
+  thm_store.get("VOLUME_BALL")
 }
 
 ///|

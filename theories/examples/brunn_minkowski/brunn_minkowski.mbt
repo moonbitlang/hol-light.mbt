@@ -1,6 +1,9 @@
 // Translated from upstream Examples/brunn_minkowski.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/brunn_minkowski")
+
+///|
 /// BRUNN_MINKOWSKI_INTERVAL
 fn step_1() -> Unit raise {
   let t110 = @simp.asm_simp_tac(@list.List([@realarith.real_mul_rid(), @real.real_mul_rinv(), @realax.real_le_refl(), @realax.real_of_num_eq(), @cart.dimindex_nonzero()]))
@@ -153,16 +156,13 @@ fn step_1() -> Unit raise {
       })(x63))
     })(x64)(x64)
   }), @tactics.ants_tac), t72), t73), t74), t75), t76), t77), t78), @tactics.conj_tac), t112)
-  brunn_minkowski_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], !((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]) == ({} : (Cart[Real, N]) -> Bool)) && !((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)]) == ({} : (Cart[Real, N]) -> Bool)) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)])) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)]))})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]))) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)])))"), t113))
+  thm_store.set("BRUNN_MINKOWSKI_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], !((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]) == ({} : (Cart[Real, N]) -> Bool)) && !((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)]) == ({} : (Cart[Real, N]) -> Bool)) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)])) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)]))})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]))) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(c, d)])))"), t113))
 }
-
-///|
-let brunn_minkowski_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BRUNN_MINKOWSKI_INTERVAL")
 
 ///|
 /// `BRUNN_MINKOWSKI_INTERVAL`
 pub fn brunn_minkowski_interval() -> @kernel.Thm {
-  brunn_minkowski_interval_c.get()
+  thm_store.get("BRUNN_MINKOWSKI_INTERVAL")
 }
 
 ///|
@@ -1287,16 +1287,13 @@ fn step_2() -> Unit raise {
       })(x619))
     })(x620)(x620)
   }), t621), t625), t626), t627), t628), t629), @tactics.conj_tac), t724), t725), t734), t744), t745), @tactics.ants_tac), t843), t844), @tactics.ants_tac), t942), t943), t944), t956), t957), t958), t959), t965), t973), t974), t979), t1019), t1024), t1026), t1027), t1032), t1034), t1035), t1036), t1040), t1055)
-  brunn_minkowski_elementary_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (∃ d : ((Cart[Real, N]) -> Bool) -> Bool, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(d, s)) && (∃ d : ((Cart[Real, N]) -> Bool) -> Bool, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(d, t)) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1056))
+  thm_store.set("BRUNN_MINKOWSKI_ELEMENTARY", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (∃ d : ((Cart[Real, N]) -> Bool) -> Bool, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(d, s)) && (∃ d : ((Cart[Real, N]) -> Bool) -> Bool, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(d, t)) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1056))
 }
-
-///|
-let brunn_minkowski_elementary_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BRUNN_MINKOWSKI_ELEMENTARY")
 
 ///|
 /// `BRUNN_MINKOWSKI_ELEMENTARY`
 pub fn brunn_minkowski_elementary() -> @kernel.Thm {
-  brunn_minkowski_elementary_c.get()
+  thm_store.get("BRUNN_MINKOWSKI_ELEMENTARY")
 }
 
 ///|
@@ -1415,16 +1412,13 @@ fn step_3() -> Unit raise {
   let t1058 = @simp.asm_simp_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(x : Cart[Real, N]) + (y : Cart[Real, N]) | IN(x, {}) && IN(y, {})} == {}")), @realax.real_le_refl(), @measure.measure_empty(), @transcendentals.root_0(), @cart.dimindex_nonzero(), @realax.real_ge(), @realax.real_add_lid()]))
   let t1057 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool) == {}"))
   let t1149 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1057), t1058), @tactics.strip_tac), t1059), t1060), t1061), t1148)
-  brunn_minkowski_open_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (open : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (open : ((Cart[Real, N]) -> Bool) -> Bool)(t) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1149))
+  thm_store.set("BRUNN_MINKOWSKI_OPEN", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (open : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (open : ((Cart[Real, N]) -> Bool) -> Bool)(t) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1149))
 }
-
-///|
-let brunn_minkowski_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BRUNN_MINKOWSKI_OPEN")
 
 ///|
 /// `BRUNN_MINKOWSKI_OPEN`
 pub fn brunn_minkowski_open() -> @kernel.Thm {
-  brunn_minkowski_open_c.get()
+  thm_store.get("BRUNN_MINKOWSKI_OPEN")
 }
 
 ///|
@@ -1481,16 +1475,13 @@ fn step_4() -> Unit raise {
   let t1151 = @simp.asm_simp_tac(@list.List([brunn_minkowski_open(), @topology.open_empty()]))
   let t1150 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool) == {}"))
   let t1195 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1150), t1151), @tactics.strip_tac), t1152), t1153), t1164), t1165), t1184), t1185), t1186), t1187), t1188), t1189), t1190), t1191), t1192), t1193), t1194)
-  brunn_minkowski_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (convex : ((Cart[Real, N]) -> Bool) -> Bool)(t) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1195))
+  thm_store.set("BRUNN_MINKOWSKI_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (convex : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (bounded : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (convex : ((Cart[Real, N]) -> Bool) -> Bool)(t) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1195))
 }
-
-///|
-let brunn_minkowski_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BRUNN_MINKOWSKI_CONVEX")
 
 ///|
 /// `BRUNN_MINKOWSKI_CONVEX`
 pub fn brunn_minkowski_convex() -> @kernel.Thm {
-  brunn_minkowski_convex_c.get()
+  thm_store.get("BRUNN_MINKOWSKI_CONVEX")
 }
 
 ///|
@@ -1572,16 +1563,13 @@ fn step_5() -> Unit raise {
     x1196
   }, @list.List([@sets.extension()]))
   let t1254 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1197), t1198), t1199), @tactics.eq_tac), t1253)
-  inters_sums_closed_ball_sequential_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, closed(s) → INTERS({{(x : Cart[Real, N]) + (d : Cart[Real, N]) | IN(x, s) && IN(d, ball((vec(0), inv(real_of_num((n : Num)) + real_of_num(1)))))} | IN(n, UNIV)}) == s"), t1254))
+  thm_store.set("INTERS_SUMS_CLOSED_BALL_SEQUENTIAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, closed(s) → INTERS({{(x : Cart[Real, N]) + (d : Cart[Real, N]) | IN(x, s) && IN(d, ball((vec(0), inv(real_of_num((n : Num)) + real_of_num(1)))))} | IN(n, UNIV)}) == s"), t1254))
 }
-
-///|
-let inters_sums_closed_ball_sequential_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERS_SUMS_CLOSED_BALL_SEQUENTIAL")
 
 ///|
 /// `INTERS_SUMS_CLOSED_BALL_SEQUENTIAL`
 pub fn inters_sums_closed_ball_sequential() -> @kernel.Thm {
-  inters_sums_closed_ball_sequential_c.get()
+  thm_store.get("INTERS_SUMS_CLOSED_BALL_SEQUENTIAL")
 }
 
 ///|
@@ -1647,16 +1635,13 @@ fn step_6() -> Unit raise {
   let t1256 = @simp.asm_simp_tac(@list.List([inters_sums_closed_ball_sequential(), @topology.compact_imp_closed()]))
   let t1255 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(n : Num) => {(x : Cart[Real, N]) + (d : Cart[Real, N]) | IN(x, (s : (Cart[Real, N]) -> Bool)) && IN(d, ball((vec(0), inv(real_of_num(n) + real_of_num(1)))))}"), @measure.has_measure_nested_inters()))
   let t1307 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1255), t1256), @tactics.ants_tac), t1261), t1262), t1263), @tactics.strip_tac), t1264), @tactics.disch_tac), t1271), t1272), t1275), t1276), t1277), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t1278), t1279), t1280), t1284), t1291), t1292), t1293), @tactics.conj_tac), t1294), t1295), t1306)
-  measure_sums_compact_epsilon_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, compact(s) → op_minus_minus_minus_gt((e : Real) => measure({(x : Cart[Real, N]) + (d : Cart[Real, N]) | IN(x, s) && IN(d, ball((vec(0), e)))}), measure(s), within(atreal(real_of_num(0)), {(e : Real) | real_of_num(0) <= e}))"), t1307))
+  thm_store.set("MEASURE_SUMS_COMPACT_EPSILON", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, compact(s) → op_minus_minus_minus_gt((e : Real) => measure({(x : Cart[Real, N]) + (d : Cart[Real, N]) | IN(x, s) && IN(d, ball((vec(0), e)))}), measure(s), within(atreal(real_of_num(0)), {(e : Real) | real_of_num(0) <= e}))"), t1307))
 }
-
-///|
-let measure_sums_compact_epsilon_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE_SUMS_COMPACT_EPSILON")
 
 ///|
 /// `MEASURE_SUMS_COMPACT_EPSILON`
 pub fn measure_sums_compact_epsilon() -> @kernel.Thm {
-  measure_sums_compact_epsilon_c.get()
+  thm_store.get("MEASURE_SUMS_COMPACT_EPSILON")
 }
 
 ///|
@@ -1786,16 +1771,13 @@ fn step_7() -> Unit raise {
   let t1347 = @simp.asm_simp_tac(@list.List([brunn_minkowski_open(), @topology.open_empty(), @topology.bounded_empty()]))
   let t1346 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool) == {}"))
   let t1411 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1346), t1347), @tactics.strip_tac), t1348), t1349), t1350), t1351), t1352), t1353), t1410)
-  brunn_minkowski_compact_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (compact : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (compact : ((Cart[Real, N]) -> Bool) -> Bool)(t) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1411))
+  thm_store.set("BRUNN_MINKOWSKI_COMPACT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (compact : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (compact : ((Cart[Real, N]) -> Bool) -> Bool)(t) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1411))
 }
-
-///|
-let brunn_minkowski_compact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BRUNN_MINKOWSKI_COMPACT")
 
 ///|
 /// `BRUNN_MINKOWSKI_COMPACT`
 pub fn brunn_minkowski_compact() -> @kernel.Thm {
-  brunn_minkowski_compact_c.get()
+  thm_store.get("BRUNN_MINKOWSKI_COMPACT")
 }
 
 ///|
@@ -1944,16 +1926,13 @@ fn step_8() -> Unit raise {
   let t1413 = @simp.asm_simp_tac(@list.List([brunn_minkowski_open(), @topology.open_empty(), @topology.bounded_empty()]))
   let t1412 = @class.asm_cases_tac(@term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool) == {}"))
   let t1531 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1412), t1413), @tactics.strip_tac), t1414), t1415), t1426), t1427), t1446), t1447), t1448), t1449), t1450), t1451), t1530)
-  brunn_minkowski_measurable_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (measurable : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (measurable : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (measurable : ((Cart[Real, N]) -> Bool) -> Bool)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)}) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1531))
+  thm_store.set("BRUNN_MINKOWSKI_MEASURABLE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, (s == ({} : (Cart[Real, N]) -> Bool)) == (t == ({} : (Cart[Real, N]) -> Bool)) && (measurable : ((Cart[Real, N]) -> Bool) -> Bool)(s) && (measurable : ((Cart[Real, N]) -> Bool) -> Bool)(t) && (measurable : ((Cart[Real, N]) -> Bool) -> Bool)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)}) → root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)({(x : Cart[Real, N]) + (y : Cart[Real, N]) | (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, s) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(y, t)})) >= root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(s)) + root((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)), (measure : ((Cart[Real, N]) -> Bool) -> Real)(t))"), t1531))
 }
-
-///|
-let brunn_minkowski_measurable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BRUNN_MINKOWSKI_MEASURABLE")
 
 ///|
 /// `BRUNN_MINKOWSKI_MEASURABLE`
 pub fn brunn_minkowski_measurable() -> @kernel.Thm {
-  brunn_minkowski_measurable_c.get()
+  thm_store.get("BRUNN_MINKOWSKI_MEASURABLE")
 }
 
 ///|

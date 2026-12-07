@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/arith/arith_num.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/arith/arith_num")
+
+///|
 /// arith_base
 fn step_1() -> Unit {
   arith_base_c.set(@arith_options.base().val)
@@ -126,16 +129,13 @@ pub fn num_name() -> String {
 ///|
 /// num_def
 fn step_9() -> Unit raise {
-  num_def_c.set(@kernel.new_basic_definition(@basics.mk_eq(@kernel.mk_var(num_name(), fnum_type()), numeral_const())))
+  thm_store.set("num_def", @kernel.new_basic_definition(@basics.mk_eq(@kernel.mk_var(num_name(), fnum_type()), numeral_const())))
 }
-
-///|
-let num_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_def")
 
 ///|
 /// `Arith_num.num_def`
 pub fn num_def() -> @kernel.Thm {
-  num_def_c.get()
+  thm_store.get("num_def")
 }
 
 ///|
@@ -156,32 +156,26 @@ pub fn num_const() -> @kernel.Term {
 ///|
 /// num_def_sym
 fn step_11() -> Unit raise {
-  num_def_sym_c.set(@equal.sym(num_def()))
+  thm_store.set("num_def_sym", @equal.sym(num_def()))
 }
-
-///|
-let num_def_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_def_sym")
 
 ///|
 /// `num_def_sym` (not in the signature of its module)
 pub fn num_def_sym() -> @kernel.Thm {
-  num_def_sym_c.get()
+  thm_store.get("num_def_sym")
 }
 
 ///|
 /// NUM_THM
 fn step_12() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
-  num_thm_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(num_const(), @misc_vars.n_var_num()), @misc_vars.n_var_num()), t2))
+  thm_store.set("NUM_THM", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(num_const(), @misc_vars.n_var_num()), @misc_vars.n_var_num()), t2))
 }
-
-///|
-let num_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUM_THM")
 
 ///|
 /// `Arith_num.NUM_THM`
 pub fn num_thm() -> @kernel.Thm {
-  num_thm_c.get()
+  thm_store.get("NUM_THM")
 }
 
 ///|
@@ -303,16 +297,13 @@ pub fn const_array() -> FixedArray[@kernel.Term] {
 ///|
 /// b0_def
 fn step_19() -> Unit raise {
-  b0_def_c.set(@lib.array_get(def_array(), 0))
+  thm_store.set("b0_def", @lib.array_get(def_array(), 0))
 }
-
-///|
-let b0_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("b0_def")
 
 ///|
 /// `b0_def` (not in the signature of its module)
 pub fn b0_def() -> @kernel.Thm {
-  b0_def_c.get()
+  thm_store.get("b0_def")
 }
 
 ///|
@@ -365,16 +356,13 @@ pub fn max_const() -> @kernel.Term {
 fn step_23() -> Unit raise {
   let t10 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_num.arith_add()), @arith.add_clauses()]))
   let t11 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@nums.numeral())])), t10)
-  add_0_n_c.set(@tactics.prove(@term_syntax.parse_term("_0 + (n : Num) == n"), t11))
+  thm_store.set("ADD_0_n", @tactics.prove(@term_syntax.parse_term("_0 + (n : Num) == n"), t11))
 }
-
-///|
-let add_0_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADD_0_n")
 
 ///|
 /// `ADD_0_n` (not in the signature of its module)
 pub fn add_0_n() -> @kernel.Thm {
-  add_0_n_c.get()
+  thm_store.get("ADD_0_n")
 }
 
 ///|
@@ -382,16 +370,13 @@ pub fn add_0_n() -> @kernel.Thm {
 fn step_24() -> Unit raise {
   let t12 = @simp.rewrite_tac(@list.List([@equal.gsym(@calc_num.arith_add()), @arith.add_clauses()]))
   let t13 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@nums.numeral())])), t12)
-  add_n_0_c.set(@tactics.prove(@term_syntax.parse_term("(n : Num) + _0 == n"), t13))
+  thm_store.set("ADD_n_0", @tactics.prove(@term_syntax.parse_term("(n : Num) + _0 == n"), t13))
 }
-
-///|
-let add_n_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADD_n_0")
 
 ///|
 /// `ADD_n_0` (not in the signature of its module)
 pub fn add_n_0() -> @kernel.Thm {
-  add_n_0_c.get()
+  thm_store.get("ADD_n_0")
 }
 
 ///|
@@ -409,16 +394,13 @@ fn step_25() -> Unit raise {
     }
   })
   let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@nums.numeral()])), t17), t18), t21), @int.arith_tac)
-  mul_n_0_c.set(@tactics.prove(@term_syntax.parse_term("(n : Num) * _0 == 0"), t22))
+  thm_store.set("MUL_n_0", @tactics.prove(@term_syntax.parse_term("(n : Num) * _0 == 0"), t22))
 }
-
-///|
-let mul_n_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_n_0")
 
 ///|
 /// `MUL_n_0` (not in the signature of its module)
 pub fn mul_n_0() -> @kernel.Thm {
-  mul_n_0_c.get()
+  thm_store.get("MUL_n_0")
 }
 
 ///|
@@ -454,16 +436,13 @@ pub fn def_thm_array() -> FixedArray[@kernel.Thm] {
 /// B0_0
 fn step_27() -> Unit raise {
   let t27 = @simp.rewrite_tac(@list.List([b0_def(), mul_n_0(), @arith.add_clauses(), @nums.numeral()]))
-  b0_0_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.zero_const()), @misc_vars.zero_const()), t27))
+  thm_store.set("B0_0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.zero_const()), @misc_vars.zero_const()), t27))
 }
-
-///|
-let b0_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B0_0")
 
 ///|
 /// `B0_0` (not in the signature of its module)
 pub fn b0_0() -> @kernel.Thm {
-  b0_0_c.get()
+  thm_store.get("B0_0")
 }
 
 ///|
@@ -471,16 +450,13 @@ pub fn b0_0() -> @kernel.Thm {
 fn step_28() -> Unit raise {
   let t29 = @simp.rewrite_tac(@list.List([b0_def(), @arith.add_clauses()]))
   let t28 = @basics.mk_binop(@misc_vars.mul_op_num(), max_const(), @misc_vars.n_var_num())
-  b0_explicit_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t28), t29))
+  thm_store.set("B0_EXPLICIT", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t28), t29))
 }
-
-///|
-let b0_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B0_EXPLICIT")
 
 ///|
 /// `B0_EXPLICIT` (not in the signature of its module)
 pub fn b0_explicit() -> @kernel.Thm {
-  b0_explicit_c.get()
+  thm_store.get("B0_EXPLICIT")
 }
 
 ///|
@@ -743,16 +719,13 @@ fn step_40() -> Unit raise {
   let h2 = @basics.mk_eq(@basics.mk_binop(mod_op_num(), @misc_vars.m_var_num(), max_const()), @misc_vars.r_var_num())
   let c = @basics.mk_eq(@misc_vars.m_var_num(), @basics.mk_binop(@misc_vars.add_op_num(), @basics.mk_binop(@misc_vars.mul_op_num(), max_const(), @misc_vars.q_var_num()), @misc_vars.r_var_num()))
   let t46 = @bool.mk_imp(h1, @bool.mk_imp(h2, c))
-  div_base_c.set(@bool.undisch_all(@int.arith_rule(t46)))
+  thm_store.set("DIV_BASE", @bool.undisch_all(@int.arith_rule(t46)))
 }
-
-///|
-let div_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIV_BASE")
 
 ///|
 /// `DIV_BASE` (not in the signature of its module)
 pub fn div_base() -> @kernel.Thm {
-  div_base_c.get()
+  thm_store.get("DIV_BASE")
 }
 
 ///|
@@ -760,46 +733,37 @@ pub fn div_base() -> @kernel.Thm {
 fn step_41() -> Unit raise {
   let t47 = @term_syntax.parse_term("0 == _0")
   let t48 = @simp.rewrite_conv(@list.List([@nums.numeral()]))
-  zero_eq_zero_c.set(@bool.eqt_elim(t48(t47)))
+  thm_store.set("ZERO_EQ_ZERO", @bool.eqt_elim(t48(t47)))
 }
-
-///|
-let zero_eq_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZERO_EQ_ZERO")
 
 ///|
 /// `ZERO_EQ_ZERO` (not in the signature of its module)
 pub fn zero_eq_zero() -> @kernel.Thm {
-  zero_eq_zero_c.get()
+  thm_store.get("ZERO_EQ_ZERO")
 }
 
 ///|
 /// SYM_ZERO_EQ_ZERO
 fn step_42() -> Unit raise {
-  sym_zero_eq_zero_c.set(@equal.sym(zero_eq_zero()))
+  thm_store.set("SYM_ZERO_EQ_ZERO", @equal.sym(zero_eq_zero()))
 }
-
-///|
-let sym_zero_eq_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYM_ZERO_EQ_ZERO")
 
 ///|
 /// `SYM_ZERO_EQ_ZERO` (not in the signature of its module)
 pub fn sym_zero_eq_zero() -> @kernel.Thm {
-  sym_zero_eq_zero_c.get()
+  thm_store.get("SYM_ZERO_EQ_ZERO")
 }
 
 ///|
 /// SYM_NUM_THM
 fn step_43() -> Unit raise {
-  sym_num_thm_c.set(@equal.sym(num_thm()))
+  thm_store.set("SYM_NUM_THM", @equal.sym(num_thm()))
 }
-
-///|
-let sym_num_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SYM_NUM_THM")
 
 ///|
 /// `SYM_NUM_THM` (not in the signature of its module)
 pub fn sym_num_thm() -> @kernel.Thm {
-  sym_num_thm_c.get()
+  thm_store.get("SYM_NUM_THM")
 }
 
 ///|
@@ -919,16 +883,13 @@ pub fn num_to_numeral_conv(x59 : @kernel.Term) -> @kernel.Thm raise {
 fn step_46() -> Unit raise {
   let t64 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
   let t63 = @kernel.mk_comb(num_const(), @kernel.mk_comb(@misc_vars.suc_op_num(), @misc_vars.n_var_num()))
-  suc_num_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(@misc_vars.suc_op_num(), @kernel.mk_comb(num_const(), @misc_vars.n_var_num())), t63), t64))
+  thm_store.set("SUC_NUM", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@misc_vars.suc_op_num(), @kernel.mk_comb(num_const(), @misc_vars.n_var_num())), t63), t64))
 }
-
-///|
-let suc_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_NUM")
 
 ///|
 /// `SUC_NUM` (not in the signature of its module)
 pub fn suc_num() -> @kernel.Thm {
-  suc_num_c.get()
+  thm_store.get("SUC_NUM")
 }
 
 ///|
@@ -936,16 +897,13 @@ pub fn suc_num() -> @kernel.Thm {
 fn step_47() -> Unit raise {
   let t66 = @simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 1), mul_n_0(), @calc_num.arith_suc(), @nums.numeral(), @calc_num.arith_add()]))
   let t65 = @kernel.mk_comb(@lib.array_get(const_array(), 1), @misc_vars.zero_const())
-  suc_0_c.set(@tactics.prove(@basics.mk_eq(@term_syntax.parse_term("SUC(_0)"), t65), t66))
+  thm_store.set("SUC_0", @tactics.prove(@basics.mk_eq(@term_syntax.parse_term("SUC(_0)"), t65), t66))
 }
-
-///|
-let suc_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_0")
 
 ///|
 /// `SUC_0` (not in the signature of its module)
 pub fn suc_0() -> @kernel.Thm {
-  suc_0_c.get()
+  thm_store.get("SUC_0")
 }
 
 ///|
@@ -1023,16 +981,13 @@ fn step_50() -> Unit raise {
 ///|
 /// SUC_MAX
 fn step_51() -> Unit raise {
-  suc_max_c.set(@lib.array_get(th_suc_array(), @lib.int64_to_int((maximum() - 1L))))
+  thm_store.set("SUC_MAX", @lib.array_get(th_suc_array(), @lib.int64_to_int((maximum() - 1L))))
 }
-
-///|
-let suc_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_MAX")
 
 ///|
 /// `SUC_MAX` (not in the signature of its module)
 pub fn suc_max() -> @kernel.Thm {
-  suc_max_c.get()
+  thm_store.get("SUC_MAX")
 }
 
 ///|
@@ -1092,16 +1047,13 @@ fn step_53() -> Unit raise {
   let t77 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
   let t76 = @term_syntax.parse_term("(n : Num) == _0")
   let t75 = @term_syntax.parse_term("_0")
-  eq_0_num_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(num_const(), @misc_vars.n_var_num()), t75), t76), t77))
+  thm_store.set("EQ_0_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(num_const(), @misc_vars.n_var_num()), t75), t76), t77))
 }
-
-///|
-let eq_0_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_0_NUM")
 
 ///|
 /// `EQ_0_NUM` (not in the signature of its module)
 pub fn eq_0_num() -> @kernel.Thm {
-  eq_0_num_c.get()
+  thm_store.get("EQ_0_NUM")
 }
 
 ///|
@@ -1110,48 +1062,39 @@ fn step_54() -> Unit raise {
   let t80 = @simp.rewrite_tac(@list.List([b0_def(), @arith.add_clauses(), @nums.numeral(), @simp.rewrite_rule(@list.List([@nums.numeral()]))(@arith.mult_eq_0()), @calc_num.arith_eq()]))
   let t79 = @term_syntax.parse_term("(n : Num) == _0")
   let t78 = @term_syntax.parse_term("_0")
-  eq_b0_0_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t78), t79), t80))
+  thm_store.set("EQ_B0_0", @tactics.prove(@basics.mk_eq(@basics.mk_eq(@kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), t78), t79), t80))
 }
-
-///|
-let eq_b0_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_B0_0")
 
 ///|
 /// `EQ_B0_0` (not in the signature of its module)
 pub fn eq_b0_0() -> @kernel.Thm {
-  eq_b0_0_c.get()
+  thm_store.get("EQ_B0_0")
 }
 
 ///|
 /// EQ_0_0
 fn step_55() -> Unit raise {
   let t81 = @simp.rewrite_tac(@list.List([@calc_num.arith_eq()]))
-  eq_0_0_c.set(@tactics.prove(@term_syntax.parse_term("(_0 == _0) == true"), t81))
+  thm_store.set("EQ_0_0", @tactics.prove(@term_syntax.parse_term("(_0 == _0) == true"), t81))
 }
-
-///|
-let eq_0_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_0_0")
 
 ///|
 /// `EQ_0_0` (not in the signature of its module)
 pub fn eq_0_0() -> @kernel.Thm {
-  eq_0_0_c.get()
+  thm_store.get("EQ_0_0")
 }
 
 ///|
 /// eq_0_lemma
 fn step_56() -> Unit raise {
   let t82 = @int.arith_rule(@term_syntax.parse_term("((a : Num) + (b : Num) == 0) == (a == 0 && b == 0)"))
-  eq_0_lemma_c.set(@simp.rewrite_rule(@list.List([@nums.numeral()]))(t82))
+  thm_store.set("eq_0_lemma", @simp.rewrite_rule(@list.List([@nums.numeral()]))(t82))
 }
-
-///|
-let eq_0_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_0_lemma")
 
 ///|
 /// `eq_0_lemma` (not in the signature of its module)
 pub fn eq_0_lemma() -> @kernel.Thm {
-  eq_0_lemma_c.get()
+  thm_store.get("eq_0_lemma")
 }
 
 ///|
@@ -1255,16 +1198,13 @@ pub fn num_eq0_hash_conv(x90 : @kernel.Term) -> @kernel.Thm raise {
 fn step_60() -> Unit raise {
   let t92 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
   let t91 = @kernel.mk_comb(num_const(), @kernel.mk_comb(@misc_vars.pre_op_num(), @misc_vars.n_var_num()))
-  pre_num_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(@misc_vars.pre_op_num(), @kernel.mk_comb(num_const(), @misc_vars.n_var_num())), t91), t92))
+  thm_store.set("PRE_NUM", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@misc_vars.pre_op_num(), @kernel.mk_comb(num_const(), @misc_vars.n_var_num())), t91), t92))
 }
-
-///|
-let pre_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRE_NUM")
 
 ///|
 /// `PRE_NUM` (not in the signature of its module)
 pub fn pre_num() -> @kernel.Thm {
-  pre_num_c.get()
+  thm_store.get("PRE_NUM")
 }
 
 ///|
@@ -1272,16 +1212,13 @@ pub fn pre_num() -> @kernel.Thm {
 fn step_61() -> Unit raise {
   let t93 = @simp.simp_tac(@list.List([@nums.numeral()]))
   let t94 = @tactics.then_tac(@tactics.mp_tac(@bool.conjunct1(@arith.pre())), t93)
-  pre_0_c.set(@tactics.prove(@term_syntax.parse_term("PRE(_0) == _0"), t94))
+  thm_store.set("PRE_0", @tactics.prove(@term_syntax.parse_term("PRE(_0) == _0"), t94))
 }
-
-///|
-let pre_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRE_0")
 
 ///|
 /// `PRE_0` (not in the signature of its module)
 pub fn pre_0() -> @kernel.Thm {
-  pre_0_c.get()
+  thm_store.get("PRE_0")
 }
 
 ///|
@@ -1291,16 +1228,13 @@ fn step_62() -> Unit raise {
   let t97 = @term_syntax.parse_term("_0")
   let t95 = @term_syntax.parse_term("_0")
   let t96 = @kernel.mk_comb(@lib.array_get(const_array(), 1), t95)
-  pre_b1_0_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t96), t97), t98))
+  thm_store.set("PRE_B1_0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t96), t97), t98))
 }
-
-///|
-let pre_b1_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRE_B1_0")
 
 ///|
 /// `PRE_B1_0` (not in the signature of its module)
 pub fn pre_b1_0() -> @kernel.Thm {
-  pre_b1_0_c.get()
+  thm_store.get("PRE_B1_0")
 }
 
 ///|
@@ -1316,18 +1250,15 @@ fn step_63() -> Unit raise {
   let t100 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
   let t102 = @basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t100), t101)
   let t108 = (@bool.mk_imp(@term_syntax.parse_term("((n : Num) == _0) == true"), t102), t107)
-  pre_b0_n0_c.set(@bool.undisch_all((fn(x99 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("PRE_B0_n0", @bool.undisch_all((fn(x99 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x99.0, x99.1)
   })(t108)))
 }
 
 ///|
-let pre_b0_n0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRE_B0_n0")
-
-///|
 /// `PRE_B0_n0` (not in the signature of its module)
 pub fn pre_b0_n0() -> @kernel.Thm {
-  pre_b0_n0_c.get()
+  thm_store.get("PRE_B0_n0")
 }
 
 ///|
@@ -1340,7 +1271,7 @@ fn step_64() -> Unit raise {
   let t115 = @basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("PRE"), t112), t114)
   let t117 = (@bool.mk_imp(@term_syntax.parse_term("((n : Num) == 0) == false"), t115), t116)
   let t109 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  pre_b0_n1_c.set((fn(x110 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("PRE_B0_n1", (fn(x110 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t109(x110))
   })((fn(x111 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x111.0, x111.1)
@@ -1348,12 +1279,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let pre_b0_n1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRE_B0_n1")
-
-///|
 /// `PRE_B0_n1` (not in the signature of its module)
 pub fn pre_b0_n1() -> @kernel.Thm {
-  pre_b0_n1_c.get()
+  thm_store.get("PRE_B0_n1")
 }
 
 ///|
@@ -1361,18 +1289,15 @@ pub fn pre_b0_n1() -> @kernel.Thm {
 fn step_65() -> Unit raise {
   let t120 = @term_syntax.parse_term("((n : Num) == 0) == false → (SUC((m : Num)) == n) == (PRE(n) == m)")
   let t118 = @simp.pure_rewrite_rule(@list.List([@nums.numeral()]))
-  pre_lemma_c.set((fn(x119 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("PRE_lemma", (fn(x119 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t118(x119))
   })(@int.arith_rule(t120)))
 }
 
 ///|
-let pre_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRE_lemma")
-
-///|
 /// `PRE_lemma` (not in the signature of its module)
 pub fn pre_lemma() -> @kernel.Thm {
-  pre_lemma_c.get()
+  thm_store.get("PRE_lemma")
 }
 
 ///|
@@ -1464,16 +1389,13 @@ pub fn b1_name() -> String {
 ///|
 /// b1_pre_thm
 fn step_70() -> Unit raise {
-  b1_pre_thm_c.set(@lib.array_get(th_pre_array(), 1))
+  thm_store.set("b1_pre_thm", @lib.array_get(th_pre_array(), 1))
 }
-
-///|
-let b1_pre_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("b1_pre_thm")
 
 ///|
 /// `b1_pre_thm` (not in the signature of its module)
 pub fn b1_pre_thm() -> @kernel.Thm {
-  b1_pre_thm_c.get()
+  thm_store.get("b1_pre_thm")
 }
 
 ///|
@@ -1549,34 +1471,28 @@ fn step_72() -> Unit raise {
   let t129 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t130 = (@term_syntax.parse_term("(0 < NUMERAL((n : Num))) == (_0 < n)"), t129)
   let t131 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
-  gt0_num_c.set(t131((fn(x128 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("GT0_NUM", t131((fn(x128 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x128.0, x128.1)
   })(t130)))
 }
 
 ///|
-let gt0_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GT0_NUM")
-
-///|
 /// `GT0_NUM` (not in the signature of its module)
 pub fn gt0_num() -> @kernel.Thm {
-  gt0_num_c.get()
+  thm_store.get("GT0_NUM")
 }
 
 ///|
 /// gt0_0
 fn step_73() -> Unit raise {
   let t132 = @simp.rewrite_tac(@list.List([@calc_num.arith_lt()]))
-  gt0_0_c.set(@tactics.prove(@term_syntax.parse_term("(_0 < _0) == false"), t132))
+  thm_store.set("gt0_0", @tactics.prove(@term_syntax.parse_term("(_0 < _0) == false"), t132))
 }
-
-///|
-let gt0_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gt0_0")
 
 ///|
 /// `gt0_0` (not in the signature of its module)
 pub fn gt0_0() -> @kernel.Thm {
-  gt0_0_c.get()
+  thm_store.get("gt0_0")
 }
 
 ///|
@@ -1587,18 +1503,15 @@ fn step_74() -> Unit raise {
   let t134 = @kernel.mk_comb(b0_const(), @misc_vars.n_var_num())
   let t137 = (@basics.mk_eq(@basics.mk_binop(@misc_vars.lt_op_num(), @term_syntax.parse_term("0"), t134), t135), t136)
   let t138 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
-  gt0_b0_c.set(t138((fn(x133 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("gt0_b0", t138((fn(x133 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x133.0, x133.1)
   })(t137)))
 }
 
 ///|
-let gt0_b0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gt0_b0")
-
-///|
 /// `gt0_b0` (not in the signature of its module)
 pub fn gt0_b0() -> @kernel.Thm {
-  gt0_b0_c.get()
+  thm_store.get("gt0_b0")
 }
 
 ///|
@@ -1671,18 +1584,15 @@ fn step_76() -> Unit raise {
   let t149 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t150 = (@term_syntax.parse_term("(NUMERAL((m : Num)) == NUMERAL((n : Num))) == (m == n)"), t149)
   let t151 = @simp.rewrite_rule(@list.List([@equal.sym(num_def())]))
-  eq_num_c.set(t151((fn(x148 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("EQ_NUM", t151((fn(x148 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x148.0, x148.1)
   })(t150)))
 }
 
 ///|
-let eq_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_NUM")
-
-///|
 /// `EQ_NUM` (not in the signature of its module)
 pub fn eq_num() -> @kernel.Thm {
-  eq_num_c.get()
+  thm_store.get("EQ_NUM")
 }
 
 ///|
@@ -1890,18 +1800,15 @@ fn step_81() -> Unit raise {
   let t219 = @simp.rewrite_tac(@list.List([@theorems.eq_sym_eq()]))
   let t220 = (@term_syntax.parse_term("(0 == (n : Num)) == (n == 0)"), t219)
   let t221 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
-  eq_0_sym_c.set(t221((fn(x218 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("eq_0_sym", t221((fn(x218 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x218.0, x218.1)
   })(t220)))
 }
 
 ///|
-let eq_0_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_0_sym")
-
-///|
 /// `eq_0_sym` (not in the signature of its module)
 pub fn eq_0_sym() -> @kernel.Thm {
-  eq_0_sym_c.get()
+  thm_store.get("eq_0_sym")
 }
 
 ///|
@@ -1956,18 +1863,15 @@ fn step_82() -> Unit raise {
   let t228 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t229 = (@term_syntax.parse_term("(NUMERAL((m : Num)) < NUMERAL((n : Num))) == (m < n)"), t228)
   let t230 = @simp.rewrite_rule(@list.List([@equal.sym(num_def())]))
-  lt_num_c.set(t230((fn(x227 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("LT_NUM", t230((fn(x227 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x227.0, x227.1)
   })(t229)))
 }
 
 ///|
-let lt_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_NUM")
-
-///|
 /// `LT_NUM` (not in the signature of its module)
 pub fn lt_num() -> @kernel.Thm {
-  lt_num_c.get()
+  thm_store.get("LT_NUM")
 }
 
 ///|
@@ -1976,18 +1880,15 @@ fn step_83() -> Unit raise {
   let t232 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t233 = (@term_syntax.parse_term("(NUMERAL((m : Num)) <= NUMERAL((n : Num))) == (m <= n)"), t232)
   let t234 = @simp.rewrite_rule(@list.List([@equal.sym(num_def())]))
-  le_num_c.set(t234((fn(x231 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("LE_NUM", t234((fn(x231 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x231.0, x231.1)
   })(t233)))
 }
 
 ///|
-let le_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_NUM")
-
-///|
 /// `LE_NUM` (not in the signature of its module)
 pub fn le_num() -> @kernel.Thm {
-  le_num_c.get()
+  thm_store.get("LE_NUM")
 }
 
 ///|
@@ -2004,16 +1905,13 @@ fn step_84() -> Unit raise {
       s236(x237)
     }
   }), t238), t241), @int.arith_tac)
-  lt_n_0_c.set(@tactics.prove(@term_syntax.parse_term("((n : Num) < _0) == false"), t242))
+  thm_store.set("LT_n_0", @tactics.prove(@term_syntax.parse_term("((n : Num) < _0) == false"), t242))
 }
-
-///|
-let lt_n_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_n_0")
 
 ///|
 /// `LT_n_0` (not in the signature of its module)
 pub fn lt_n_0() -> @kernel.Thm {
-  lt_n_0_c.get()
+  thm_store.get("LT_n_0")
 }
 
 ///|
@@ -2030,46 +1928,37 @@ fn step_85() -> Unit raise {
       s244(x245)
     }
   }), t246), t249), @int.arith_tac)
-  le_0_n_c.set(@tactics.prove(@term_syntax.parse_term("(_0 <= (n : Num)) == true"), t250))
+  thm_store.set("LE_0_n", @tactics.prove(@term_syntax.parse_term("(_0 <= (n : Num)) == true"), t250))
 }
-
-///|
-let le_0_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_0_n")
 
 ///|
 /// `LE_0_n` (not in the signature of its module)
 pub fn le_0_n() -> @kernel.Thm {
-  le_0_n_c.get()
+  thm_store.get("LE_0_n")
 }
 
 ///|
 /// SUC_LT_THM
 fn step_86() -> Unit raise {
-  suc_lt_thm_c.set(@int.arith_rule(@term_syntax.parse_term("(SUC((m : Num)) < SUC((n : Num))) == (m < n)")))
+  thm_store.set("SUC_LT_THM", @int.arith_rule(@term_syntax.parse_term("(SUC((m : Num)) < SUC((n : Num))) == (m < n)")))
 }
-
-///|
-let suc_lt_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_LT_THM")
 
 ///|
 /// `SUC_LT_THM` (not in the signature of its module)
 pub fn suc_lt_thm() -> @kernel.Thm {
-  suc_lt_thm_c.get()
+  thm_store.get("SUC_LT_THM")
 }
 
 ///|
 /// SUC_LE_THM
 fn step_87() -> Unit raise {
-  suc_le_thm_c.set(@int.arith_rule(@term_syntax.parse_term("(SUC((m : Num)) <= SUC((n : Num))) == (m <= n)")))
+  thm_store.set("SUC_LE_THM", @int.arith_rule(@term_syntax.parse_term("(SUC((m : Num)) <= SUC((n : Num))) == (m <= n)")))
 }
-
-///|
-let suc_le_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_LE_THM")
 
 ///|
 /// `SUC_LE_THM` (not in the signature of its module)
 pub fn suc_le_thm() -> @kernel.Thm {
-  suc_le_thm_c.get()
+  thm_store.get("SUC_LE_THM")
 }
 
 ///|
@@ -2613,50 +2502,41 @@ fn step_98() -> Unit raise {
   let t336 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t337 = (@term_syntax.parse_term("NUMERAL((m : Num)) + NUMERAL((n : Num)) == NUMERAL(m + n)"), t336)
   let t338 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
-  add_num_c.set(t338((fn(x335 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ADD_NUM", t338((fn(x335 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x335.0, x335.1)
   })(t337)))
 }
 
 ///|
-let add_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADD_NUM")
-
-///|
 /// `ADD_NUM` (not in the signature of its module)
 pub fn add_num() -> @kernel.Thm {
-  add_num_c.get()
+  thm_store.get("ADD_NUM")
 }
 
 ///|
 /// CADD_0_n
 fn step_99() -> Unit raise {
   let t339 = @simp.rewrite_tac(@list.List([add_0_n()]))
-  cadd_0_n_c.set(@tactics.prove(@term_syntax.parse_term("SUC(_0 + (n : Num)) == SUC(n)"), t339))
+  thm_store.set("CADD_0_n", @tactics.prove(@term_syntax.parse_term("SUC(_0 + (n : Num)) == SUC(n)"), t339))
 }
-
-///|
-let cadd_0_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CADD_0_n")
 
 ///|
 /// `CADD_0_n` (not in the signature of its module)
 pub fn cadd_0_n() -> @kernel.Thm {
-  cadd_0_n_c.get()
+  thm_store.get("CADD_0_n")
 }
 
 ///|
 /// CADD_n_0
 fn step_100() -> Unit raise {
   let t340 = @simp.rewrite_tac(@list.List([add_n_0()]))
-  cadd_n_0_c.set(@tactics.prove(@term_syntax.parse_term("SUC((n : Num) + _0) == SUC(n)"), t340))
+  thm_store.set("CADD_n_0", @tactics.prove(@term_syntax.parse_term("SUC((n : Num) + _0) == SUC(n)"), t340))
 }
-
-///|
-let cadd_n_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CADD_n_0")
 
 ///|
 /// `CADD_n_0` (not in the signature of its module)
 pub fn cadd_n_0() -> @kernel.Thm {
-  cadd_n_0_c.get()
+  thm_store.get("CADD_n_0")
 }
 
 ///|
@@ -2664,16 +2544,13 @@ pub fn cadd_n_0() -> @kernel.Thm {
 fn step_101() -> Unit raise {
   let t342 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), @int.arith_tac)
   let t341 = @basics.mk_binop(@misc_vars.add_op_num(), max_const(), @kernel.mk_comb(b0_const(), @misc_vars.n_var_num()))
-  b0_suc_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @kernel.mk_comb(@misc_vars.suc_op_num(), @misc_vars.n_var_num())), t341), t342))
+  thm_store.set("B0_SUC", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(b0_const(), @kernel.mk_comb(@misc_vars.suc_op_num(), @misc_vars.n_var_num())), t341), t342))
 }
-
-///|
-let b0_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B0_SUC")
 
 ///|
 /// `B0_SUC` (not in the signature of its module)
 pub fn b0_suc() -> @kernel.Thm {
-  b0_suc_c.get()
+  thm_store.get("B0_SUC")
 }
 
 ///|
@@ -2682,31 +2559,25 @@ fn step_102() -> Unit raise {
   let t345 = @tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit()])), @int.arith_tac)
   let t344 = @kernel.mk_comb(b0_const(), @basics.mk_binop(@misc_vars.add_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t343 = @kernel.mk_comb(b0_const(), @misc_vars.n_var_num())
-  b0_add_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.add_op_num(), @kernel.mk_comb(b0_const(), @misc_vars.m_var_num()), t343), t344), t345))
+  thm_store.set("B0_ADD", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.add_op_num(), @kernel.mk_comb(b0_const(), @misc_vars.m_var_num()), t343), t344), t345))
 }
-
-///|
-let b0_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("B0_ADD")
 
 ///|
 /// `B0_ADD` (not in the signature of its module)
 pub fn b0_add() -> @kernel.Thm {
-  b0_add_c.get()
+  thm_store.get("B0_ADD")
 }
 
 ///|
 /// SUC_ADD_RIGHT
 fn step_103() -> Unit raise {
-  suc_add_right_c.set(@tactics.prove(@term_syntax.parse_term("SUC((m : Num) + (n : Num)) == m + SUC(n)"), @int.arith_tac))
+  thm_store.set("SUC_ADD_RIGHT", @tactics.prove(@term_syntax.parse_term("SUC((m : Num) + (n : Num)) == m + SUC(n)"), @int.arith_tac))
 }
-
-///|
-let suc_add_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_ADD_RIGHT")
 
 ///|
 /// `SUC_ADD_RIGHT` (not in the signature of its module)
 pub fn suc_add_right() -> @kernel.Thm {
-  suc_add_right_c.get()
+  thm_store.get("SUC_ADD_RIGHT")
 }
 
 ///|
@@ -3025,32 +2896,26 @@ fn step_112() -> Unit raise {
   let t380 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
   let t379 = @kernel.mk_comb(num_const(), @basics.mk_binop(@misc_vars.sub_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t378 = @kernel.mk_comb(num_const(), @misc_vars.n_var_num())
-  sub_num_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.sub_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t378), t379), t380))
+  thm_store.set("SUB_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.sub_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t378), t379), t380))
 }
-
-///|
-let sub_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_NUM")
 
 ///|
 /// `SUB_NUM` (not in the signature of its module)
 pub fn sub_num() -> @kernel.Thm {
-  sub_num_c.get()
+  thm_store.get("SUB_NUM")
 }
 
 ///|
 /// SUB_lemma1
 fn step_113() -> Unit raise {
   let t381 = @term_syntax.parse_term("(n : Num) + (t : Num) == (m : Num) → m - n == t")
-  sub_lemma1_c.set(@bool.undisch_all(@int.arith_rule(t381)))
+  thm_store.set("SUB_lemma1", @bool.undisch_all(@int.arith_rule(t381)))
 }
-
-///|
-let sub_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_lemma1")
 
 ///|
 /// `SUB_lemma1` (not in the signature of its module)
 pub fn sub_lemma1() -> @kernel.Thm {
-  sub_lemma1_c.get()
+  thm_store.get("SUB_lemma1")
 }
 
 ///|
@@ -3058,34 +2923,28 @@ pub fn sub_lemma1() -> @kernel.Thm {
 fn step_114() -> Unit raise {
   let t384 = @term_syntax.parse_term("(m : Num) + (t : Num) == (n : Num) → m - n == 0")
   let t382 = @simp.rewrite_rule(@list.List([@nums.numeral()]))
-  sub_lemma2_c.set((fn(x383 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("SUB_lemma2", (fn(x383 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t382(x383))
   })(@int.arith_rule(t384)))
 }
 
 ///|
-let sub_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_lemma2")
-
-///|
 /// `SUB_lemma2` (not in the signature of its module)
 pub fn sub_lemma2() -> @kernel.Thm {
-  sub_lemma2_c.get()
+  thm_store.get("SUB_lemma2")
 }
 
 ///|
 /// LE_lemma
 fn step_115() -> Unit raise {
   let t385 = @term_syntax.parse_term("(n : Num) + (t : Num) == (m : Num) → n <= m")
-  le_lemma_c.set(@bool.undisch_all(@int.arith_rule(t385)))
+  thm_store.set("LE_lemma", @bool.undisch_all(@int.arith_rule(t385)))
 }
-
-///|
-let le_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_lemma")
 
 ///|
 /// `LE_lemma` (not in the signature of its module)
 pub fn le_lemma() -> @kernel.Thm {
-  le_lemma_c.get()
+  thm_store.get("LE_lemma")
 }
 
 ///|
@@ -3155,16 +3014,13 @@ fn step_116() -> Unit raise {
   let t397 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
   let t396 = @kernel.mk_comb(num_const(), @basics.mk_binop(@misc_vars.mul_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t395 = @kernel.mk_comb(num_const(), @misc_vars.n_var_num())
-  mul_num_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.mul_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t395), t396), t397))
+  thm_store.set("MUL_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.mul_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t395), t396), t397))
 }
-
-///|
-let mul_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_NUM")
 
 ///|
 /// `MUL_NUM` (not in the signature of its module)
 pub fn mul_num() -> @kernel.Thm {
-  mul_num_c.get()
+  thm_store.get("MUL_NUM")
 }
 
 ///|
@@ -3174,49 +3030,37 @@ fn step_117() -> Unit raise {
   let t399 = @simp.rewrite_tac(@list.List([num_def()]))
   let t398 = @simp.once_rewrite_tac(@list.List([@equal.gsym(mul_num())]))
   let t401 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(num_thm())])), t398), t399), t400)
-  mul_0_n_c.set(@tactics.prove(@term_syntax.parse_term("_0 * (n : Num) == _0"), t401))
+  thm_store.set("MUL_0_n", @tactics.prove(@term_syntax.parse_term("_0 * (n : Num) == _0"), t401))
 }
-
-///|
-let mul_0_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_0_n")
 
 ///|
 /// `MUL_0_n` (not in the signature of its module)
 pub fn mul_0_n() -> @kernel.Thm {
-  mul_0_n_c.get()
+  thm_store.get("MUL_0_n")
 }
 
 ///|
 /// MUL_n_0
 fn step_118() -> Unit raise {
-  mul_n_0_v1_c.set(@simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(mul_0_n()))
+  thm_store.set("MUL_n_0#v1", @simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(mul_0_n()))
 }
-
-///|
-let mul_n_0_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_n_0")
 
 ///|
 /// `MUL_n_0` (not in the signature of its module)
 pub fn mul_n_0_v1() -> @kernel.Thm {
-  mul_n_0_v1_c.get()
+  thm_store.get("MUL_n_0#v1")
 }
-
-///|
-let mul_1_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_1_n")
 
 ///|
 /// `MUL_1_n` (not in the signature of its module)
 pub fn mul_1_n() -> @kernel.Thm {
-  mul_1_n_c.get()
+  thm_store.get("MUL_1_n")
 }
-
-///|
-let mul_n_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_n_1")
 
 ///|
 /// `MUL_n_1` (not in the signature of its module)
 pub fn mul_n_1() -> @kernel.Thm {
-  mul_n_1_c.get()
+  thm_store.get("MUL_n_1")
 }
 
 ///|
@@ -3230,8 +3074,8 @@ fn step_119() -> Unit raise {
     @tactics.prove(x402.0, x402.1)
   })(t403))
   let (mul_1_n, mul_n_1) = (th, @simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(th))
-  mul_1_n_c.set(mul_1_n)
-  mul_n_1_c.set(mul_n_1)
+  thm_store.set("MUL_1_n", mul_1_n)
+  thm_store.set("MUL_n_1", mul_n_1)
 }
 
 ///|
@@ -3239,46 +3083,37 @@ fn step_119() -> Unit raise {
 fn step_120() -> Unit raise {
   let t406 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@lib.array_get(def_array(), 0)])), @int.arith_tac)
   let t405 = @kernel.mk_comb(b0_const(), @basics.mk_binop(@misc_vars.mul_op_num(), @misc_vars.n_var_num(), @misc_vars.t_var_num()))
-  mul_b0_t_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.mul_op_num(), @kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), @misc_vars.t_var_num()), t405), t406))
+  thm_store.set("MUL_B0_t", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.mul_op_num(), @kernel.mk_comb(b0_const(), @misc_vars.n_var_num()), @misc_vars.t_var_num()), t405), t406))
 }
-
-///|
-let mul_b0_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_B0_t")
 
 ///|
 /// `MUL_B0_t` (not in the signature of its module)
 pub fn mul_b0_t() -> @kernel.Thm {
-  mul_b0_t_c.get()
+  thm_store.get("MUL_B0_t")
 }
 
 ///|
 /// MUL_t_B0
 fn step_121() -> Unit raise {
-  mul_t_b0_c.set(@simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(mul_b0_t()))
+  thm_store.set("MUL_t_B0", @simp.once_rewrite_rule(@list.List([@arith.mult_ac()]))(mul_b0_t()))
 }
-
-///|
-let mul_t_b0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_t_B0")
 
 ///|
 /// `MUL_t_B0` (not in the signature of its module)
 pub fn mul_t_b0() -> @kernel.Thm {
-  mul_t_b0_c.get()
+  thm_store.get("MUL_t_B0")
 }
 
 ///|
 /// MUL_SUC_RIGHT
 fn step_122() -> Unit raise {
-  mul_suc_right_c.set(@tactics.prove(@term_syntax.parse_term("(m : Num) * SUC((n : Num)) == m * n + m"), @int.arith_tac))
+  thm_store.set("MUL_SUC_RIGHT", @tactics.prove(@term_syntax.parse_term("(m : Num) * SUC((n : Num)) == m * n + m"), @int.arith_tac))
 }
-
-///|
-let mul_suc_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUL_SUC_RIGHT")
 
 ///|
 /// `MUL_SUC_RIGHT` (not in the signature of its module)
 pub fn mul_suc_right() -> @kernel.Thm {
-  mul_suc_right_c.get()
+  thm_store.get("MUL_SUC_RIGHT")
 }
 
 ///|
@@ -3418,31 +3253,25 @@ fn step_127() -> Unit raise {
   let t427 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@arith.add_assoc())]))
   let t426 = @simp.rewrite_tac(@list.List([mul_b0_t(), mul_t_b0()]))
   let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.left_add_distrib(), @arith.right_add_distrib()])), t426), t427), t428), t429)
-  prod_lemma_c.set(@tactics.prove(@basics.mk_eq(lhs, rhs), t430))
+  thm_store.set("prod_lemma", @tactics.prove(@basics.mk_eq(lhs, rhs), t430))
 }
-
-///|
-let prod_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prod_lemma")
 
 ///|
 /// `prod_lemma` (not in the signature of its module)
 pub fn prod_lemma() -> @kernel.Thm {
-  prod_lemma_c.get()
+  thm_store.get("prod_lemma")
 }
 
 ///|
 /// ADD_ASSOC'
 fn step_128() -> Unit raise {
-  add_assoc_p_c.set(@bool.spec_all(@arith.add_assoc()))
+  thm_store.set("ADD_ASSOC'", @bool.spec_all(@arith.add_assoc()))
 }
-
-///|
-let add_assoc_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADD_ASSOC'")
 
 ///|
 /// `ADD_ASSOC'` (not in the signature of its module)
 pub fn add_assoc_p() -> @kernel.Thm {
-  add_assoc_p_c.get()
+  thm_store.get("ADD_ASSOC'")
 }
 
 ///|
@@ -3570,16 +3399,13 @@ pub fn mul1_right_th(x439 : Int64, x440 : Int64) -> @kernel.Thm raise {
 ///|
 /// MULT_AC'
 fn step_131() -> Unit raise {
-  mult_ac_p_c.set(@bool.conjunct1(@arith.mult_ac()))
+  thm_store.set("MULT_AC'", @bool.conjunct1(@arith.mult_ac()))
 }
-
-///|
-let mult_ac_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULT_AC'")
 
 ///|
 /// `MULT_AC'` (not in the signature of its module)
 pub fn mult_ac_p() -> @kernel.Thm {
-  mult_ac_p_c.get()
+  thm_store.get("MULT_AC'")
 }
 
 ///|
@@ -3830,16 +3656,13 @@ fn step_135() -> Unit raise {
   let t460 = @simp.rewrite_tac(@list.List([num_def(), @nums.numeral()]))
   let t459 = @kernel.mk_comb(num_const(), @basics.mk_binop(@misc_vars.div_op_num(), @misc_vars.m_var_num(), @misc_vars.n_var_num()))
   let t458 = @kernel.mk_comb(num_const(), @misc_vars.n_var_num())
-  div_num_c.set(@tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.div_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t458), t459), t460))
+  thm_store.set("DIV_NUM", @tactics.prove(@basics.mk_eq(@basics.mk_binop(@misc_vars.div_op_num(), @kernel.mk_comb(num_const(), @misc_vars.m_var_num()), t458), t459), t460))
 }
-
-///|
-let div_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIV_NUM")
 
 ///|
 /// `DIV_NUM` (not in the signature of its module)
 pub fn div_num() -> @kernel.Thm {
-  div_num_c.get()
+  thm_store.get("DIV_NUM")
 }
 
 ///|
@@ -3848,7 +3671,7 @@ fn step_136() -> Unit raise {
   let t465 = @simp.rewrite_rule(@list.List([@equal.gsym(@theorems.imp_imp())]))
   let t463 = @simp.once_rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("((m : Num) == (q : Num) * (n : Num) + (r : Num)) == (q * n + r == m)"))]))
   let t461 = @simp.pure_once_rewrite_rule(@list.List([@int.arith_rule(@term_syntax.parse_term("((a : Num) < (b : Num)) == ((a < b) == true)"))]))
-  div_uniq_p_c.set((fn(x466 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("DIV_UNIQ'", (fn(x466 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x464 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x462 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t461(x462))
@@ -3858,12 +3681,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let div_uniq_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIV_UNIQ'")
-
-///|
 /// `DIV_UNIQ'` (not in the signature of its module)
 pub fn div_uniq_p() -> @kernel.Thm {
-  div_uniq_p_c.get()
+  thm_store.get("DIV_UNIQ'")
 }
 
 ///|
@@ -3955,18 +3775,15 @@ fn step_140() -> Unit raise {
   let t471 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t472 = (@term_syntax.parse_term("EVEN(NUMERAL((n : Num))) == EVEN(n)"), t471)
   let t473 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
-  even_num_c.set(t473((fn(x470 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("EVEN_NUM", t473((fn(x470 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x470.0, x470.1)
   })(t472)))
 }
 
 ///|
-let even_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_NUM")
-
-///|
 /// `EVEN_NUM` (not in the signature of its module)
 pub fn even_num() -> @kernel.Thm {
-  even_num_c.get()
+  thm_store.get("EVEN_NUM")
 }
 
 ///|
@@ -3975,50 +3792,41 @@ fn step_141() -> Unit raise {
   let t475 = @simp.rewrite_tac(@list.List([@nums.numeral()]))
   let t476 = (@term_syntax.parse_term("ODD(NUMERAL((n : Num))) == ODD(n)"), t475)
   let t477 = @simp.rewrite_rule(@list.List([@equal.gsym(num_def())]))
-  odd_num_c.set(t477((fn(x474 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ODD_NUM", t477((fn(x474 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x474.0, x474.1)
   })(t476)))
 }
 
 ///|
-let odd_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_NUM")
-
-///|
 /// `ODD_NUM` (not in the signature of its module)
 pub fn odd_num() -> @kernel.Thm {
-  odd_num_c.get()
+  thm_store.get("ODD_NUM")
 }
 
 ///|
 /// EVEN_ZERO
 fn step_142() -> Unit raise {
   let t478 = @simp.rewrite_tac(@list.List([@calc_num.arith_even()]))
-  even_zero_c.set(@tactics.prove(@term_syntax.parse_term("EVEN(_0) == true"), t478))
+  thm_store.set("EVEN_ZERO", @tactics.prove(@term_syntax.parse_term("EVEN(_0) == true"), t478))
 }
-
-///|
-let even_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_ZERO")
 
 ///|
 /// `EVEN_ZERO` (not in the signature of its module)
 pub fn even_zero() -> @kernel.Thm {
-  even_zero_c.get()
+  thm_store.get("EVEN_ZERO")
 }
 
 ///|
 /// ODD_ZERO
 fn step_143() -> Unit raise {
   let t479 = @simp.rewrite_tac(@list.List([@calc_num.arith_odd()]))
-  odd_zero_c.set(@tactics.prove(@term_syntax.parse_term("ODD(_0) == false"), t479))
+  thm_store.set("ODD_ZERO", @tactics.prove(@term_syntax.parse_term("ODD(_0) == false"), t479))
 }
-
-///|
-let odd_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_ZERO")
 
 ///|
 /// `ODD_ZERO` (not in the signature of its module)
 pub fn odd_zero() -> @kernel.Thm {
-  odd_zero_c.get()
+  thm_store.get("ODD_ZERO")
 }
 
 ///|
@@ -4028,16 +3836,13 @@ fn step_144() -> Unit raise {
   let t483 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([b0_explicit(), @arith.even_mult()])), @tactics.disj1_tac), t482)
   let t481 = @term_syntax.parse_term("true")
   let t480 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
-  even_b0_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("EVEN"), t480), t481), t483))
+  thm_store.set("EVEN_B0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("EVEN"), t480), t481), t483))
 }
-
-///|
-let even_b0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_B0")
 
 ///|
 /// `EVEN_B0` (not in the signature of its module)
 pub fn even_b0() -> @kernel.Thm {
-  even_b0_c.get()
+  thm_store.get("EVEN_B0")
 }
 
 ///|
@@ -4046,80 +3851,65 @@ fn step_145() -> Unit raise {
   let t486 = @simp.rewrite_tac(@list.List([@arith.not_odd(), even_b0()]))
   let t485 = @term_syntax.parse_term("false")
   let t484 = @kernel.mk_comb(b0_const(), @term_syntax.parse_term("(n : Num)"))
-  odd_b0_c.set(@tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("ODD"), t484), t485), t486))
+  thm_store.set("ODD_B0", @tactics.prove(@basics.mk_eq(@kernel.mk_comb(@term_syntax.parse_term("ODD"), t484), t485), t486))
 }
-
-///|
-let odd_b0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_B0")
 
 ///|
 /// `ODD_B0` (not in the signature of its module)
 pub fn odd_b0() -> @kernel.Thm {
-  odd_b0_c.get()
+  thm_store.get("ODD_B0")
 }
 
 ///|
 /// EVEN_SUC_T
 fn step_146() -> Unit raise {
   let t487 = @simp.rewrite_tac(@list.List([@arith.even()]))
-  even_suc_t_c.set(@tactics.prove(@term_syntax.parse_term("(EVEN(SUC((n : Num))) == true) == (EVEN(n) == false)"), t487))
+  thm_store.set("EVEN_SUC_T", @tactics.prove(@term_syntax.parse_term("(EVEN(SUC((n : Num))) == true) == (EVEN(n) == false)"), t487))
 }
-
-///|
-let even_suc_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_SUC_T")
 
 ///|
 /// `EVEN_SUC_T` (not in the signature of its module)
 pub fn even_suc_t() -> @kernel.Thm {
-  even_suc_t_c.get()
+  thm_store.get("EVEN_SUC_T")
 }
 
 ///|
 /// EVEN_SUC_F
 fn step_147() -> Unit raise {
   let t488 = @simp.rewrite_tac(@list.List([@arith.even()]))
-  even_suc_f_c.set(@tactics.prove(@term_syntax.parse_term("(EVEN(SUC((n : Num))) == false) == (EVEN(n) == true)"), t488))
+  thm_store.set("EVEN_SUC_F", @tactics.prove(@term_syntax.parse_term("(EVEN(SUC((n : Num))) == false) == (EVEN(n) == true)"), t488))
 }
-
-///|
-let even_suc_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_SUC_F")
 
 ///|
 /// `EVEN_SUC_F` (not in the signature of its module)
 pub fn even_suc_f() -> @kernel.Thm {
-  even_suc_f_c.get()
+  thm_store.get("EVEN_SUC_F")
 }
 
 ///|
 /// ODD_SUC_T
 fn step_148() -> Unit raise {
   let t489 = @simp.rewrite_tac(@list.List([@arith.odd()]))
-  odd_suc_t_c.set(@tactics.prove(@term_syntax.parse_term("(ODD(SUC((n : Num))) == true) == (ODD(n) == false)"), t489))
+  thm_store.set("ODD_SUC_T", @tactics.prove(@term_syntax.parse_term("(ODD(SUC((n : Num))) == true) == (ODD(n) == false)"), t489))
 }
-
-///|
-let odd_suc_t_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_SUC_T")
 
 ///|
 /// `ODD_SUC_T` (not in the signature of its module)
 pub fn odd_suc_t() -> @kernel.Thm {
-  odd_suc_t_c.get()
+  thm_store.get("ODD_SUC_T")
 }
 
 ///|
 /// ODD_SUC_F
 fn step_149() -> Unit raise {
   let t490 = @simp.rewrite_tac(@list.List([@arith.odd()]))
-  odd_suc_f_c.set(@tactics.prove(@term_syntax.parse_term("(ODD(SUC((n : Num))) == false) == (ODD(n) == true)"), t490))
+  thm_store.set("ODD_SUC_F", @tactics.prove(@term_syntax.parse_term("(ODD(SUC((n : Num))) == false) == (ODD(n) == true)"), t490))
 }
-
-///|
-let odd_suc_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_SUC_F")
 
 ///|
 /// `ODD_SUC_F` (not in the signature of its module)
 pub fn odd_suc_f() -> @kernel.Thm {
-  odd_suc_f_c.get()
+  thm_store.get("ODD_SUC_F")
 }
 
 ///|

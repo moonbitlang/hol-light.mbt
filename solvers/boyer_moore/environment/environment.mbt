@@ -1,6 +1,9 @@
 // Translated from upstream Boyer_Moore/environment.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Boyer_Moore/environment")
+
+///|
 /// my_gen_terms
 fn step_1() -> Unit {
   my_gen_terms_c.set(Ref::{ val: @list.List([]) })
@@ -224,16 +227,13 @@ fn step_6() -> Unit raise {
   let t26 = @class.bool_cases_tac(@term_syntax.parse_term("(z : Bool)"))
   let t25 = @class.bool_cases_tac(@term_syntax.parse_term("(y : Bool)"))
   let t28 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@class.bool_cases_tac(@term_syntax.parse_term("(x : Bool)")), t25), t26), t27)
-  conj_imp_imp_imp_c.set(@tactics.prove(@term_syntax.parse_term("((x : Bool) && (y : Bool) → (z : Bool)) == (x → y → z)"), t28))
+  thm_store.set("CONJ_IMP_IMP_IMP", @tactics.prove(@term_syntax.parse_term("((x : Bool) && (y : Bool) → (z : Bool)) == (x → y → z)"), t28))
 }
-
-///|
-let conj_imp_imp_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJ_IMP_IMP_IMP")
 
 ///|
 /// `CONJ_IMP_IMP_IMP`
 pub fn conj_imp_imp_imp() -> @kernel.Thm {
-  conj_imp_imp_imp_c.get()
+  thm_store.get("CONJ_IMP_IMP_IMP")
 }
 
 ///|

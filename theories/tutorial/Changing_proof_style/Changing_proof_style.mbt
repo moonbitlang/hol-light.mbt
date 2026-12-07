@@ -1,6 +1,9 @@
 // Translated from upstream Tutorial/Changing_proof_style.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Tutorial/Changing_proof_style")
+
+///|
 /// `fix`
 pub fn fix(x1 : @list.List[@kernel.Term]) -> @tactics.Tactic raise {
   let ts = x1
@@ -238,16 +241,13 @@ fn step_4() -> Unit raise {
   let t67 = fix(@list.List([@term_syntax.parse_term("(p : Num)")]))
   let t66 = @tactics.match_accept_tac(@arith.num_wf())
   let t102 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(suffices_to_prove(@term_syntax.parse_term("∀ p : Num, (∀ m : Num, m < p → (∀ q : Num, m * m == 2 * (q * q) → q == 0)) → (∀ q : Num, p * p == 2 * (q * q) → q == 0)"), t66), t67), t68), t69), t70), t71), t73), t80), t81), t101)
-  nsqrt_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, p * p == 2 * (q * q) → q == 0"), t102))
+  thm_store.set("NSQRT_2", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, p * p == 2 * (q * q) → q == 0"), t102))
 }
-
-///|
-let nsqrt_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSQRT_2")
 
 ///|
 /// `NSQRT_2`
 pub fn nsqrt_2() -> @kernel.Thm {
-  nsqrt_2_c.get()
+  thm_store.get("NSQRT_2")
 }
 
 ///|

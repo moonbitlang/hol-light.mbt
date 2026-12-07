@@ -1,64 +1,55 @@
 // Translated from upstream EC/xzprojective.ml; edit this file directly.
 
 ///|
-/// montgomery_xz
-fn step_1() -> Unit raise {
-  montgomery_xz_c.set(@define.define_(@term_syntax.parse_term("(montgomery_xz : (Ring[A], Option[(A, A)], (A, A)) -> Bool)((f : Ring[A]), NONE, ((X : A), (Z : A))) == (IN(X, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(X == ring_0(f)) && Z == ring_0(f)) && montgomery_xz(f, SOME(((x : A), (y : A))), (X, Z)) == (IN(X, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_div(f, X, Z) == x)")))
-}
+let thm_store : @theory.Store = @theory.store("EC/xzprojective")
 
 ///|
-let montgomery_xz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("montgomery_xz")
+/// montgomery_xz
+fn step_1() -> Unit raise {
+  thm_store.set("montgomery_xz", @define.define_(@term_syntax.parse_term("(montgomery_xz : (Ring[A], Option[(A, A)], (A, A)) -> Bool)((f : Ring[A]), NONE, ((X : A), (Z : A))) == (IN(X, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(X == ring_0(f)) && Z == ring_0(f)) && montgomery_xz(f, SOME(((x : A), (y : A))), (X, Z)) == (IN(X, ring_carrier(f)) && IN(Z, ring_carrier(f)) && !(Z == ring_0(f)) && ring_div(f, X, Z) == x)")))
+}
 
 ///|
 /// `montgomery_xz`
 pub fn montgomery_xz() -> @kernel.Thm {
-  montgomery_xz_c.get()
+  thm_store.get("montgomery_xz")
 }
 
 ///|
 /// MONTGOMERY_XZ_IN_CARRIER
 fn step_2() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), montgomery_xz()]))
-  montgomery_xz_in_carrier_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : Option[(_, _)], ∀ X : _, ∀ Z : _, montgomery_xz((f : Ring[_]), P, (X, Z)) → IN(X, ring_carrier(f)) && IN(Z, ring_carrier(f))"), t1))
+  thm_store.set("MONTGOMERY_XZ_IN_CARRIER", @tactics.prove(@term_syntax.parse_term("∀ P : Option[(_, _)], ∀ X : _, ∀ Z : _, montgomery_xz((f : Ring[_]), P, (X, Z)) → IN(X, ring_carrier(f)) && IN(Z, ring_carrier(f))"), t1))
 }
-
-///|
-let montgomery_xz_in_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XZ_IN_CARRIER")
 
 ///|
 /// `MONTGOMERY_XZ_IN_CARRIER`
 pub fn montgomery_xz_in_carrier() -> @kernel.Thm {
-  montgomery_xz_in_carrier_c.get()
+  thm_store.get("MONTGOMERY_XZ_IN_CARRIER")
 }
 
 ///|
 /// montgomery_xzdouble
 fn step_3() -> Unit raise {
-  montgomery_xzdouble_c.set(@define.define_(@term_syntax.parse_term("(montgomery_xzdouble : ((Ring[A], A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (b : A)), ((X : A), (Z : A))) == (ring_pow(f, ring_sub(f, ring_pow(f, X, 2), ring_pow(f, Z, 2)), 2), ring_mul(f, ring_mul(f, ring_of_num(f, 4), ring_mul(f, X, Z)), ring_add(f, ring_pow(f, X, 2), ring_add(f, ring_mul(f, a, ring_mul(f, X, Z)), ring_pow(f, Z, 2)))))")))
+  thm_store.set("montgomery_xzdouble", @define.define_(@term_syntax.parse_term("(montgomery_xzdouble : ((Ring[A], A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (b : A)), ((X : A), (Z : A))) == (ring_pow(f, ring_sub(f, ring_pow(f, X, 2), ring_pow(f, Z, 2)), 2), ring_mul(f, ring_mul(f, ring_of_num(f, 4), ring_mul(f, X, Z)), ring_add(f, ring_pow(f, X, 2), ring_add(f, ring_mul(f, a, ring_mul(f, X, Z)), ring_pow(f, Z, 2)))))")))
 }
-
-///|
-let montgomery_xzdouble_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("montgomery_xzdouble")
 
 ///|
 /// `montgomery_xzdouble`
 pub fn montgomery_xzdouble() -> @kernel.Thm {
-  montgomery_xzdouble_c.get()
+  thm_store.get("montgomery_xzdouble")
 }
 
 ///|
 /// montgomery_xzdiffadd
 fn step_4() -> Unit raise {
-  montgomery_xzdiffadd_c.set(@define.define_(@term_syntax.parse_term("(montgomery_xzdiffadd : ((Ring[A], A, A), (A, A), (A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (b : A)), ((X : A), (Z : A)), ((Xm : A), (Zm : A)), ((Xn : A), (Zn : A))) == (ring_mul(f, ring_mul(f, ring_of_num(f, 4), Z), ring_pow(f, ring_sub(f, ring_mul(f, Xm, Xn), ring_mul(f, Zm, Zn)), 2)), ring_mul(f, ring_mul(f, ring_of_num(f, 4), X), ring_pow(f, ring_sub(f, ring_mul(f, Xm, Zn), ring_mul(f, Xn, Zm)), 2)))")))
+  thm_store.set("montgomery_xzdiffadd", @define.define_(@term_syntax.parse_term("(montgomery_xzdiffadd : ((Ring[A], A, A), (A, A), (A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (b : A)), ((X : A), (Z : A)), ((Xm : A), (Zm : A)), ((Xn : A), (Zn : A))) == (ring_mul(f, ring_mul(f, ring_of_num(f, 4), Z), ring_pow(f, ring_sub(f, ring_mul(f, Xm, Xn), ring_mul(f, Zm, Zn)), 2)), ring_mul(f, ring_mul(f, ring_of_num(f, 4), X), ring_pow(f, ring_sub(f, ring_mul(f, Xm, Zn), ring_mul(f, Xn, Zm)), 2)))")))
 }
-
-///|
-let montgomery_xzdiffadd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("montgomery_xzdiffadd")
 
 ///|
 /// `montgomery_xzdiffadd`
 pub fn montgomery_xzdiffadd() -> @kernel.Thm {
-  montgomery_xzdiffadd_c.get()
+  thm_store.get("montgomery_xzdiffadd")
 }
 
 ///|
@@ -73,16 +64,13 @@ fn step_5() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@montgomery.montgomery_curve(), @montgomery.montgomery_add(), montgomery_xz(), @equal.gsym(@class.de_morgan_thm()), montgomery_xzdouble(), @montgomery.montgomery_nonsingular()]))
   let t2 = @simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()]))
   let t10 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t2), t3), t4), t5), t6), t7), t8), t9), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  montgomery_xzdouble_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && montgomery_curve((f, a, b), p) && montgomery_xz(f, p, q) → montgomery_xz(f, montgomery_add((f, a, b), p, p), montgomery_xzdouble((f, a, b), q))"), t10))
+  thm_store.set("MONTGOMERY_XZDOUBLE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && montgomery_curve((f, a, b), p) && montgomery_xz(f, p, q) → montgomery_xz(f, montgomery_add((f, a, b), p, p), montgomery_xzdouble((f, a, b), q))"), t10))
 }
-
-///|
-let montgomery_xzdouble_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XZDOUBLE")
 
 ///|
 /// `MONTGOMERY_XZDOUBLE`
 pub fn montgomery_xzdouble_v1() -> @kernel.Thm {
-  montgomery_xzdouble_v1_c.get()
+  thm_store.get("MONTGOMERY_XZDOUBLE")
 }
 
 ///|
@@ -110,16 +98,13 @@ fn step_6() -> Unit raise {
       }, @kernel.frees(w))
     })(x20)(x20)
   }), t21), t22), t23), t24), t25), t26), t27), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  montgomery_xzdiffadd_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : (A, A), ∀ pm : Option[(A, A)], ∀ qm : (A, A), ∀ pn : Option[(A, A)], ∀ qn : (A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && montgomery_curve((f, a, b), p) && montgomery_curve((f, a, b), pm) && montgomery_curve((f, a, b), pn) && montgomery_xz(f, p, q) && montgomery_xz(f, pm, qm) && montgomery_xz(f, pn, qn) && !(FST(q) == ring_0(f)) && !(SND(q) == ring_0(f)) && montgomery_add((f, a, b), pm, montgomery_neg((f, a, b), pn)) == p → montgomery_xz(f, montgomery_add((f, a, b), pm, pn), montgomery_xzdiffadd((f, a, b), q, qm, qn))"), t28))
+  thm_store.set("MONTGOMERY_XZDIFFADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ q : (A, A), ∀ pm : Option[(A, A)], ∀ qm : (A, A), ∀ pn : Option[(A, A)], ∀ qn : (A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && montgomery_curve((f, a, b), p) && montgomery_curve((f, a, b), pm) && montgomery_curve((f, a, b), pn) && montgomery_xz(f, p, q) && montgomery_xz(f, pm, qm) && montgomery_xz(f, pn, qn) && !(FST(q) == ring_0(f)) && !(SND(q) == ring_0(f)) && montgomery_add((f, a, b), pm, montgomery_neg((f, a, b), pn)) == p → montgomery_xz(f, montgomery_add((f, a, b), pm, pn), montgomery_xzdiffadd((f, a, b), q, qm, qn))"), t28))
 }
-
-///|
-let montgomery_xzdiffadd_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XZDIFFADD")
 
 ///|
 /// `MONTGOMERY_XZDIFFADD`
 pub fn montgomery_xzdiffadd_v1() -> @kernel.Thm {
-  montgomery_xzdiffadd_v1_c.get()
+  thm_store.get("MONTGOMERY_XZDIFFADD")
 }
 
 ///|
@@ -144,16 +129,13 @@ fn step_7() -> Unit raise {
   let t30 = @simp.asm_simp_tac(@list.List([@montgomery.montgomery_group_v1()]))
   let t29 = @simp.asm_simp_tac(@list.List([@arith.mult_2(), @grouptheory.group_pow_add()]))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t29), t30), t31), t32), t41), t42), t43)
-  montgomery_xzdouble_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ n : Num, ∀ q : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && IN(p, group_carrier(montgomery_group((f, a, b)))) && montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, n), q) → montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, 2 * n), montgomery_xzdouble((f, a, b), q))"), t44))
+  thm_store.set("MONTGOMERY_XZDOUBLE_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ n : Num, ∀ q : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && IN(p, group_carrier(montgomery_group((f, a, b)))) && montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, n), q) → montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, 2 * n), montgomery_xzdouble((f, a, b), q))"), t44))
 }
-
-///|
-let montgomery_xzdouble_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XZDOUBLE_GROUP")
 
 ///|
 /// `MONTGOMERY_XZDOUBLE_GROUP`
 pub fn montgomery_xzdouble_group() -> @kernel.Thm {
-  montgomery_xzdouble_group_c.get()
+  thm_store.get("MONTGOMERY_XZDOUBLE_GROUP")
 }
 
 ///|
@@ -192,31 +174,25 @@ fn step_8() -> Unit raise {
   let t46 = @simp.asm_simp_tac(@list.List([@grouptheory.group_pow_add()]))
   let t45 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("2 * (n : Num) + 1 == SUC(n) + n"))]))
   let t72 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t45), t46), t49), t50), t56), t57), t58), t59), t62), t63), t66), t67), t68), t69), t70), t71)
-  montgomery_xzdiffadd_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ n : Num, ∀ q : (A, A), ∀ qm : (A, A), ∀ qn : (A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && !(FST(q) == ring_0(f)) && !(SND(q) == ring_0(f)) && IN(p, group_carrier(montgomery_group((f, a, b)))) && montgomery_xz(f, p, q) && montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, n + 1), qm) && montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, n), qn) → montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, 2 * n + 1), montgomery_xzdiffadd((f, a, b), q, qm, qn))"), t72))
+  thm_store.set("MONTGOMERY_XZDIFFADD_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ p : Option[(A, A)], ∀ n : Num, ∀ q : (A, A), ∀ qm : (A, A), ∀ qn : (A, A), field(f) && !(ring_char(f) == 2) && !(ring_char(f) == 3) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && !(FST(q) == ring_0(f)) && !(SND(q) == ring_0(f)) && IN(p, group_carrier(montgomery_group((f, a, b)))) && montgomery_xz(f, p, q) && montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, n + 1), qm) && montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, n), qn) → montgomery_xz(f, group_pow(montgomery_group((f, a, b)), p, 2 * n + 1), montgomery_xzdiffadd((f, a, b), q, qm, qn))"), t72))
 }
-
-///|
-let montgomery_xzdiffadd_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XZDIFFADD_GROUP")
 
 ///|
 /// `MONTGOMERY_XZDIFFADD_GROUP`
 pub fn montgomery_xzdiffadd_group() -> @kernel.Thm {
-  montgomery_xzdiffadd_group_c.get()
+  thm_store.get("MONTGOMERY_XZDIFFADD_GROUP")
 }
 
 ///|
 /// montgomery_xmap
 fn step_9() -> Unit raise {
-  montgomery_xmap_c.set(@define.define_(@term_syntax.parse_term("(montgomery_xmap : (Ring[A], Option[(A, A)]) -> A)((f : Ring[A]), NONE) == ring_0(f) && montgomery_xmap(f, SOME(((x : A), (y : A)))) == x")))
+  thm_store.set("montgomery_xmap", @define.define_(@term_syntax.parse_term("(montgomery_xmap : (Ring[A], Option[(A, A)]) -> A)((f : Ring[A]), NONE) == ring_0(f) && montgomery_xmap(f, SOME(((x : A), (y : A)))) == x")))
 }
-
-///|
-let montgomery_xmap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("montgomery_xmap")
 
 ///|
 /// `montgomery_xmap`
 pub fn montgomery_xmap() -> @kernel.Thm {
-  montgomery_xmap_c.get()
+  thm_store.get("montgomery_xmap")
 }
 
 ///|
@@ -226,16 +202,13 @@ fn step_10() -> Unit raise {
   let t74 = @simp.simp_tac(@list.List([@ringtheory.ring_div(), @ringtheory.ring_inv_1(), @ringtheory.ring_mul_rid()]))
   let t73 = @simp.simp_tac(@list.List([montgomery_xz(), montgomery_xmap(), @ringtheory.field_nontrivial(), @ringtheory.ring_1_v1()]))
   let t76 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm()])), t73), t74), t75)
-  montgomery_xz_xmap_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Option[(A, A)], ∀ X : A, field(f) && IN(X, ring_carrier(f)) && !(X == ring_0(f)) → montgomery_xz(f, P, (X, ring_1(f))) == (montgomery_xmap(f, P) == X)"), t76))
+  thm_store.set("MONTGOMERY_XZ_XMAP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ P : Option[(A, A)], ∀ X : A, field(f) && IN(X, ring_carrier(f)) && !(X == ring_0(f)) → montgomery_xz(f, P, (X, ring_1(f))) == (montgomery_xmap(f, P) == X)"), t76))
 }
-
-///|
-let montgomery_xz_xmap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XZ_XMAP")
 
 ///|
 /// `MONTGOMERY_XZ_XMAP`
 pub fn montgomery_xz_xmap() -> @kernel.Thm {
-  montgomery_xz_xmap_c.get()
+  thm_store.get("MONTGOMERY_XZ_XMAP")
 }
 
 ///|
@@ -290,16 +263,13 @@ fn step_11() -> Unit raise {
   let t78 = @simp.simp_tac(@list.List([@theorems.imp_conj(), @montgomery.montgomery_group_v1()]))
   let t77 = @simp.rewrite_tac(@list.List([@ind_types.option_distinct(), @ind_types.option_inj(), @pair.pair_eq()]))
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@ind_types.forall_option_thm(), @pair.forall_pair_thm(), montgomery_xmap()])), t77), t78), t83), t84), t85), t86), t87), t88), t95), t103), t104), t111), @ringtheory.field_tac)
-  montgomery_xmap_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ P : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && IN(P, group_carrier(montgomery_group((f, a, b)))) → (montgomery_xmap(f, P) == ring_0(f)) == (P == NONE || P == SOME((ring_0(f), ring_0(f))))"), t112))
+  thm_store.set("MONTGOMERY_XMAP_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ P : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && IN(P, group_carrier(montgomery_group((f, a, b)))) → (montgomery_xmap(f, P) == ring_0(f)) == (P == NONE || P == SOME((ring_0(f), ring_0(f))))"), t112))
 }
-
-///|
-let montgomery_xmap_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XMAP_EQ_0")
 
 ///|
 /// `MONTGOMERY_XMAP_EQ_0`
 pub fn montgomery_xmap_eq_0() -> @kernel.Thm {
-  montgomery_xmap_eq_0_c.get()
+  thm_store.get("MONTGOMERY_XMAP_EQ_0")
 }
 
 ///|
@@ -352,16 +322,13 @@ fn step_12() -> Unit raise {
       })(x140))
     })(x141)(x141)
   }), t142)
-  montgomery_xmap_eq_0_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ P : Option[(A, A)], ∀ n : Num, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && IN(P, group_carrier(montgomery_group((f, a, b)))) && montgomery_xmap(f, P) == ring_0(f) → montgomery_xmap(f, group_pow(montgomery_group((f, a, b)), P, n)) == ring_0(f)"), t143))
+  thm_store.set("MONTGOMERY_XMAP_EQ_0_POW", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ P : Option[(A, A)], ∀ n : Num, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && montgomery_nonsingular((f, a, b)) && IN(P, group_carrier(montgomery_group((f, a, b)))) && montgomery_xmap(f, P) == ring_0(f) → montgomery_xmap(f, group_pow(montgomery_group((f, a, b)), P, n)) == ring_0(f)"), t143))
 }
-
-///|
-let montgomery_xmap_eq_0_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_XMAP_EQ_0_POW")
 
 ///|
 /// `MONTGOMERY_XMAP_EQ_0_POW`
 pub fn montgomery_xmap_eq_0_pow() -> @kernel.Thm {
-  montgomery_xmap_eq_0_pow_c.get()
+  thm_store.get("MONTGOMERY_XMAP_EQ_0_POW")
 }
 
 ///|
@@ -382,16 +349,13 @@ fn step_13() -> Unit raise {
   let t145 = @tactics.repeat_tac(@tactics.gen_tac)
   let t144 = @simp.rewrite_tac(@list.List([@montgomery.montgomery_nonsingular()]))
   let t155 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t144), t145), t146), t147), t148), t149), t154), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  montgomery_add_yrecovery_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ x : A, ∀ y : A, ∀ x1 : A, ∀ y1 : A, ∀ x2 : A, ∀ y2 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && !(b == ring_0(f)) && montgomery_curve((f, a, b), SOME((x, y))) && !(y == ring_0(f)) && montgomery_curve((f, a, b), SOME((x1, y1))) && montgomery_add((f, a, b), SOME((x, y)), SOME((x1, y1))) == SOME((x2, y2)) → y1 == ring_div(f, ring_sub(f, ring_sub(f, ring_mul(f, ring_add(f, ring_mul(f, x1, x), ring_1(f)), ring_add(f, x1, ring_add(f, x, ring_mul(f, ring_of_num(f, 2), a)))), ring_mul(f, ring_of_num(f, 2), a)), ring_mul(f, ring_pow(f, ring_sub(f, x1, x), 2), x2)), ring_mul(f, ring_of_num(f, 2), ring_mul(f, b, y)))"), t155))
+  thm_store.set("MONTGOMERY_ADD_YRECOVERY", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ b : A, ∀ x : A, ∀ y : A, ∀ x1 : A, ∀ y1 : A, ∀ x2 : A, ∀ y2 : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(b, ring_carrier(f)) && !(b == ring_0(f)) && montgomery_curve((f, a, b), SOME((x, y))) && !(y == ring_0(f)) && montgomery_curve((f, a, b), SOME((x1, y1))) && montgomery_add((f, a, b), SOME((x, y)), SOME((x1, y1))) == SOME((x2, y2)) → y1 == ring_div(f, ring_sub(f, ring_sub(f, ring_mul(f, ring_add(f, ring_mul(f, x1, x), ring_1(f)), ring_add(f, x1, ring_add(f, x, ring_mul(f, ring_of_num(f, 2), a)))), ring_mul(f, ring_of_num(f, 2), a)), ring_mul(f, ring_pow(f, ring_sub(f, x1, x), 2), x2)), ring_mul(f, ring_of_num(f, 2), ring_mul(f, b, y)))"), t155))
 }
-
-///|
-let montgomery_add_yrecovery_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_ADD_YRECOVERY")
 
 ///|
 /// `MONTGOMERY_ADD_YRECOVERY`
 pub fn montgomery_add_yrecovery() -> @kernel.Thm {
-  montgomery_add_yrecovery_c.get()
+  thm_store.get("MONTGOMERY_ADD_YRECOVERY")
 }
 
 ///|

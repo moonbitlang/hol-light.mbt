@@ -1,6 +1,9 @@
 // Translated from upstream Library/wo.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/wo")
+
+///|
 /// PBETA_TAC
 fn step_1() -> Unit {
   pbeta_tac_c.set(
@@ -21,7 +24,7 @@ pub fn pbeta_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// SUBSET_PRED
 fn step_2() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_()]))
-  subset_pred_c.set(
+  thm_store.set("SUBSET_PRED",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (_) -> Bool, ∀ Q : (_) -> Bool, SUBSET(P, Q) == (∀ x : _, P(x) → Q(x))"),
       t1,
@@ -30,12 +33,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let subset_pred_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_PRED")
-
-///|
 /// `SUBSET_PRED`
 pub fn subset_pred() -> @kernel.Thm {
-  subset_pred_c.get()
+  thm_store.get("SUBSET_PRED")
 }
 
 ///|
@@ -49,24 +49,21 @@ fn step_3() -> Unit raise {
       @sets.in_(),
     ]),
   )
-  unions_pred_c.set(
+  thm_store.set("UNIONS_PRED",
     @tactics.prove(@term_syntax.parse_term("UNIONS((P : ((_) -> Bool) -> Bool)) == ((x : _) => ∃ p : (_) -> Bool, P(p) && p(x))"), t2),
   )
 }
 
 ///|
-let unions_pred_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIONS_PRED")
-
-///|
 /// `UNIONS_PRED`
 pub fn unions_pred() -> @kernel.Thm {
-  unions_pred_c.get()
+  thm_store.get("UNIONS_PRED")
 }
 
 ///|
 /// fld
 fn step_4() -> Unit raise {
-  fld_c.set(
+  thm_store.set("fld",
     @pair.new_definition(
       @term_syntax.parse_term("(fld : ((A, A) -> Bool, A) -> Bool)((R : (A, A) -> Bool)) == {(x : A) | ∃ y : A, R(x, y) || R(y, x)}"),
     ),
@@ -74,19 +71,16 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fld")
-
-///|
 /// `fld`
 pub fn fld() -> @kernel.Thm {
-  fld_c.get()
+  thm_store.get("fld")
 }
 
 ///|
 /// IN_FLD
 fn step_5() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([fld(), @sets.in_elim_thm()]))
-  in_fld_c.set(
+  thm_store.set("IN_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ x : A, IN(x, fld(l)) == (∃ y : A, l(x, y) || l(y, x))"),
       t3,
@@ -95,12 +89,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let in_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_FLD")
-
-///|
 /// `IN_FLD`
 pub fn in_fld() -> @kernel.Thm {
-  in_fld_c.get()
+  thm_store.get("IN_FLD")
 }
 
 ///|
@@ -130,7 +121,7 @@ fn step_6() -> Unit raise {
     ),
     t9,
   )
-  fld_eq_empty_c.set(
+  thm_store.set("FLD_EQ_EMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, (fld(R) == {}) == (R == ((x : A) => (y : A) => false))"),
       t10,
@@ -139,12 +130,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let fld_eq_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_EQ_EMPTY")
-
-///|
 /// `FLD_EQ_EMPTY`
 pub fn fld_eq_empty() -> @kernel.Thm {
-  fld_eq_empty_c.get()
+  thm_store.get("FLD_EQ_EMPTY")
 }
 
 ///|
@@ -152,7 +140,7 @@ pub fn fld_eq_empty() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t11 = @sets.set_tac(@list.List([]))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([fld()])), t11)
-  fld_subset_c.set(
+  thm_store.set("FLD_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (_, _) -> Bool, ∀ r : (_, _) -> Bool, (∀ x : _, ∀ y : _, l(x, y) → r(x, y)) → SUBSET(fld(l), fld(r))"),
       t12,
@@ -161,12 +149,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let fld_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_SUBSET")
-
-///|
 /// `FLD_SUBSET`
 pub fn fld_subset() -> @kernel.Thm {
-  fld_subset_c.get()
+  thm_store.get("FLD_SUBSET")
 }
 
 ///|
@@ -375,7 +360,7 @@ fn step_8() -> Unit raise {
     ),
     t34,
   )
-  finite_fld_c.set(
+  thm_store.set("FINITE_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, FINITE(fld(l)) == FINITE({((x : A), (y : A)) | l(x, y)})"),
       t35,
@@ -384,18 +369,15 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let finite_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_FLD")
-
-///|
 /// `FINITE_FLD`
 pub fn finite_fld() -> @kernel.Thm {
-  finite_fld_c.get()
+  thm_store.get("FINITE_FLD")
 }
 
 ///|
 /// qoset
 fn step_9() -> Unit raise {
-  qoset_c.set(
+  thm_store.set("qoset",
     @pair.new_definition(
       @term_syntax.parse_term("(qoset : ((A, A) -> Bool) -> Bool)((l : (A, A) -> Bool)) == ((∀ x : A, IN(x, fld(l)) → l(x, x)) && (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)))"),
     ),
@@ -403,18 +385,15 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("qoset")
-
-///|
 /// `qoset`
 pub fn qoset() -> @kernel.Thm {
-  qoset_c.get()
+  thm_store.get("qoset")
 }
 
 ///|
 /// poset
 fn step_10() -> Unit raise {
-  poset_c.set(
+  thm_store.set("poset",
     @pair.new_definition(
       @term_syntax.parse_term("(poset : ((A, A) -> Bool) -> Bool)((l : (A, A) -> Bool)) == ((∀ x : A, IN(x, fld(l)) → l(x, x)) && (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)) && (∀ x : A, ∀ y : A, l(x, y) && l(y, x) → x == y))"),
     ),
@@ -422,18 +401,15 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let poset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("poset")
-
-///|
 /// `poset`
 pub fn poset() -> @kernel.Thm {
-  poset_c.get()
+  thm_store.get("poset")
 }
 
 ///|
 /// toset
 fn step_11() -> Unit raise {
-  toset_c.set(
+  thm_store.set("toset",
     @pair.new_definition(
       @term_syntax.parse_term("(toset : ((A, A) -> Bool) -> Bool)((l : (A, A) -> Bool)) == ((∀ x : A, IN(x, fld(l)) → l(x, x)) && (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)) && (∀ x : A, ∀ y : A, l(x, y) && l(y, x) → x == y) && (∀ x : A, ∀ y : A, IN(x, fld(l)) && IN(y, fld(l)) → l(x, y) || l(y, x)))"),
     ),
@@ -441,18 +417,15 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let toset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("toset")
-
-///|
 /// `toset`
 pub fn toset() -> @kernel.Thm {
-  toset_c.get()
+  thm_store.get("toset")
 }
 
 ///|
 /// woset
 fn step_12() -> Unit raise {
-  woset_c.set(
+  thm_store.set("woset",
     @pair.new_definition(
       @term_syntax.parse_term("(woset : ((A, A) -> Bool) -> Bool)((l : (A, A) -> Bool)) == ((∀ x : A, IN(x, fld(l)) → l(x, x)) && (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)) && (∀ x : A, ∀ y : A, l(x, y) && l(y, x) → x == y) && (∀ x : A, ∀ y : A, IN(x, fld(l)) && IN(y, fld(l)) → l(x, y) || l(y, x)) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) && !(s == {}) → (∃ x : A, IN(x, s) && (∀ y : A, IN(y, s) → l(x, y)))))"),
     ),
@@ -460,18 +433,15 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("woset")
-
-///|
 /// `woset`
 pub fn woset() -> @kernel.Thm {
-  woset_c.get()
+  thm_store.get("woset")
 }
 
 ///|
 /// wqoset
 fn step_13() -> Unit raise {
-  wqoset_c.set(
+  thm_store.set("wqoset",
     @pair.new_definition(
       @term_syntax.parse_term("(wqoset : ((A, A) -> Bool) -> Bool)((l : (A, A) -> Bool)) == ((∀ x : A, IN(x, fld(l)) → l(x, x)) && (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) → (∃ t : (A) -> Bool, FINITE(t) && SUBSET(t, s) && (∀ y : A, IN(y, s) → (∃ x : A, IN(x, t) && l(x, y))))))"),
     ),
@@ -479,18 +449,15 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let wqoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("wqoset")
-
-///|
 /// `wqoset`
 pub fn wqoset() -> @kernel.Thm {
-  wqoset_c.get()
+  thm_store.get("wqoset")
 }
 
 ///|
 /// chain
 fn step_14() -> Unit raise {
-  chain_c.set(
+  thm_store.set("chain",
     @pair.new_definition(
       @term_syntax.parse_term("(chain : ((A, A) -> Bool, (A) -> Bool) -> Bool)((l : (A, A) -> Bool), (s : (A) -> Bool)) == (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) → l(x, y) || l(y, x))"),
     ),
@@ -498,18 +465,15 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("chain")
-
-///|
 /// `chain`
 pub fn chain() -> @kernel.Thm {
-  chain_c.get()
+  thm_store.get("chain")
 }
 
 ///|
 /// antichain
 fn step_15() -> Unit raise {
-  antichain_c.set(
+  thm_store.set("antichain",
     @pair.new_definition(
       @term_syntax.parse_term("(antichain : ((A, A) -> Bool, (A) -> Bool) -> Bool)((l : (A, A) -> Bool), (s : (A) -> Bool)) == (SUBSET(s, fld(l)) && pairwise((x : A) => (y : A) => !l(x, y), s))"),
     ),
@@ -517,12 +481,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let antichain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("antichain")
-
-///|
 /// `antichain`
 pub fn antichain() -> @kernel.Thm {
-  antichain_c.get()
+  thm_store.get("antichain")
 }
 
 ///|
@@ -533,7 +494,7 @@ fn step_16() -> Unit raise {
     @simp.rewrite_tac(@list.List([chain(), fld()])),
     t36,
   )
-  chain_v1_c.set(
+  thm_store.set("CHAIN",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (A) -> Bool, chain(l, s) == (SUBSET(s, fld(l)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) → l(x, y) || l(y, x)))"),
       t37,
@@ -542,12 +503,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let chain_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN")
-
-///|
 /// `CHAIN`
 pub fn chain_v1() -> @kernel.Thm {
-  chain_v1_c.get()
+  thm_store.get("CHAIN")
 }
 
 ///|
@@ -558,7 +516,7 @@ fn step_17() -> Unit raise {
     @simp.rewrite_tac(@list.List([antichain(), @sets.pairwise(), fld()])),
     t38,
   )
-  antichain_v1_c.set(
+  thm_store.set("ANTICHAIN",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (A) -> Bool, antichain(l, s) == (SUBSET(s, fld(l)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && !(x == y) → !l(x, y)))"),
       t39,
@@ -567,12 +525,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let antichain_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANTICHAIN")
-
-///|
 /// `ANTICHAIN`
 pub fn antichain_v1() -> @kernel.Thm {
-  antichain_v1_c.get()
+  thm_store.get("ANTICHAIN")
 }
 
 ///|
@@ -580,7 +535,7 @@ pub fn antichain_v1() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t40 = @sets.set_tac(@list.List([]))
   let t41 = @tactics.then_tac(@simp.rewrite_tac(@list.List([chain()])), t40)
-  chain_subset_c.set(
+  thm_store.set("CHAIN_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, chain(l, s) && SUBSET(t, s) → chain(l, t)"),
       t41,
@@ -589,12 +544,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let chain_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHAIN_SUBSET")
-
-///|
 /// `CHAIN_SUBSET`
 pub fn chain_subset() -> @kernel.Thm {
-  chain_subset_c.get()
+  thm_store.get("CHAIN_SUBSET")
 }
 
 ///|
@@ -605,7 +557,7 @@ fn step_19() -> Unit raise {
     @simp.rewrite_tac(@list.List([antichain_v1()])),
     t42,
   )
-  antichain_subset_c.set(
+  thm_store.set("ANTICHAIN_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (A) -> Bool, ∀ t : (A) -> Bool, antichain(l, s) && SUBSET(t, s) → antichain(l, t)"),
       t43,
@@ -614,14 +566,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let antichain_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ANTICHAIN_SUBSET",
-)
-
-///|
 /// `ANTICHAIN_SUBSET`
 pub fn antichain_subset() -> @kernel.Thm {
-  antichain_subset_c.get()
+  thm_store.get("ANTICHAIN_SUBSET")
 }
 
 ///|
@@ -632,7 +579,7 @@ fn step_20() -> Unit raise {
     @simp.rewrite_tac(@list.List([qoset(), @sets.in_()])),
     t44,
   )
-  qoset_refl_c.set(
+  thm_store.set("QOSET_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, qoset(l) → (∀ x : A, fld(l, x) → l(x, x))"),
       t45,
@@ -641,12 +588,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let qoset_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_REFL")
-
-///|
 /// `QOSET_REFL`
 pub fn qoset_refl() -> @kernel.Thm {
-  qoset_refl_c.get()
+  thm_store.get("QOSET_REFL")
 }
 
 ///|
@@ -654,7 +598,7 @@ pub fn qoset_refl() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t46 = @meson.meson_tac(@list.List([]))
   let t47 = @tactics.then_tac(@simp.rewrite_tac(@list.List([qoset()])), t46)
-  qoset_trans_c.set(
+  thm_store.set("QOSET_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, qoset(l) → (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z))"),
       t47,
@@ -663,12 +607,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let qoset_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_TRANS")
-
-///|
 /// `QOSET_TRANS`
 pub fn qoset_trans() -> @kernel.Thm {
-  qoset_trans_c.get()
+  thm_store.get("QOSET_TRANS")
 }
 
 ///|
@@ -679,7 +620,7 @@ fn step_22() -> Unit raise {
     @simp.rewrite_tac(@list.List([qoset(), fld(), @sets.in_elim_thm()])),
     t48,
   )
-  qoset_refl_eq_c.set(
+  thm_store.set("QOSET_REFL_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ x : A, qoset(l) → l(x, x) == IN(x, fld(l))"),
       t49,
@@ -688,19 +629,16 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let qoset_refl_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_REFL_EQ")
-
-///|
 /// `QOSET_REFL_EQ`
 pub fn qoset_refl_eq() -> @kernel.Thm {
-  qoset_refl_eq_c.get()
+  thm_store.get("QOSET_REFL_EQ")
 }
 
 ///|
 /// QOSET_FLDEQ
 fn step_23() -> Unit raise {
   let t50 = @meson.meson_tac(@list.List([qoset_refl_eq(), @sets.in_()]))
-  qoset_fldeq_c.set(
+  thm_store.set("QOSET_FLDEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, qoset(l) → (∀ x : A, fld(l, x) == l(x, x))"),
       t50,
@@ -709,12 +647,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let qoset_fldeq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_FLDEQ")
-
-///|
 /// `QOSET_FLDEQ`
 pub fn qoset_fldeq() -> @kernel.Thm {
-  qoset_fldeq_c.get()
+  thm_store.get("QOSET_FLDEQ")
 }
 
 ///|
@@ -725,7 +660,7 @@ fn step_24() -> Unit raise {
     @simp.simp_tac(@list.List([qoset_refl_eq()])),
     t51,
   )
-  qoset_fld_c.set(
+  thm_store.set("QOSET_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, qoset(l) → fld(l) == {(x : A) | l(x, x)}"),
       t52,
@@ -734,12 +669,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let qoset_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_FLD")
-
-///|
 /// `QOSET_FLD`
 pub fn qoset_fld() -> @kernel.Thm {
-  qoset_fld_c.get()
+  thm_store.get("QOSET_FLD")
 }
 
 ///|
@@ -756,7 +688,7 @@ fn step_25() -> Unit raise {
     ),
     t53,
   )
-  woset_imp_toset_c.set(
+  thm_store.set("WOSET_IMP_TOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → toset(l)"),
       t54,
@@ -765,14 +697,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let woset_imp_toset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_IMP_TOSET",
-)
-
-///|
 /// `WOSET_IMP_TOSET`
 pub fn woset_imp_toset() -> @kernel.Thm {
-  woset_imp_toset_c.get()
+  thm_store.get("WOSET_IMP_TOSET")
 }
 
 ///|
@@ -789,7 +716,7 @@ fn step_26() -> Unit raise {
     ),
     t55,
   )
-  woset_imp_poset_c.set(
+  thm_store.set("WOSET_IMP_POSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → poset(l)"),
       t56,
@@ -798,14 +725,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let woset_imp_poset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_IMP_POSET",
-)
-
-///|
 /// `WOSET_IMP_POSET`
 pub fn woset_imp_poset() -> @kernel.Thm {
-  woset_imp_poset_c.get()
+  thm_store.get("WOSET_IMP_POSET")
 }
 
 ///|
@@ -822,7 +744,7 @@ fn step_27() -> Unit raise {
     ),
     t57,
   )
-  woset_imp_qoset_c.set(
+  thm_store.set("WOSET_IMP_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → qoset(l)"),
       t58,
@@ -831,14 +753,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let woset_imp_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_IMP_QOSET",
-)
-
-///|
 /// `WOSET_IMP_QOSET`
 pub fn woset_imp_qoset() -> @kernel.Thm {
-  woset_imp_qoset_c.get()
+  thm_store.get("WOSET_IMP_QOSET")
 }
 
 ///|
@@ -855,7 +772,7 @@ fn step_28() -> Unit raise {
     ),
     t59,
   )
-  toset_imp_poset_c.set(
+  thm_store.set("TOSET_IMP_POSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, toset(l) → poset(l)"),
       t60,
@@ -864,14 +781,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let toset_imp_poset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TOSET_IMP_POSET",
-)
-
-///|
 /// `TOSET_IMP_POSET`
 pub fn toset_imp_poset() -> @kernel.Thm {
-  toset_imp_poset_c.get()
+  thm_store.get("TOSET_IMP_POSET")
 }
 
 ///|
@@ -888,7 +800,7 @@ fn step_29() -> Unit raise {
     ),
     t61,
   )
-  toset_imp_qoset_c.set(
+  thm_store.set("TOSET_IMP_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, toset(l) → qoset(l)"),
       t62,
@@ -897,14 +809,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let toset_imp_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TOSET_IMP_QOSET",
-)
-
-///|
 /// `TOSET_IMP_QOSET`
 pub fn toset_imp_qoset() -> @kernel.Thm {
-  toset_imp_qoset_c.get()
+  thm_store.get("TOSET_IMP_QOSET")
 }
 
 ///|
@@ -921,7 +828,7 @@ fn step_30() -> Unit raise {
     ),
     t63,
   )
-  poset_imp_qoset_c.set(
+  thm_store.set("POSET_IMP_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) → qoset(l)"),
       t64,
@@ -930,14 +837,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let poset_imp_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POSET_IMP_QOSET",
-)
-
-///|
 /// `POSET_IMP_QOSET`
 pub fn poset_imp_qoset() -> @kernel.Thm {
-  poset_imp_qoset_c.get()
+  thm_store.get("POSET_IMP_QOSET")
 }
 
 ///|
@@ -954,7 +856,7 @@ fn step_31() -> Unit raise {
     ),
     t65,
   )
-  wqoset_imp_qoset_c.set(
+  thm_store.set("WQOSET_IMP_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, wqoset(l) → qoset(l)"),
       t66,
@@ -963,20 +865,15 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let wqoset_imp_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_IMP_QOSET",
-)
-
-///|
 /// `WQOSET_IMP_QOSET`
 pub fn wqoset_imp_qoset() -> @kernel.Thm {
-  wqoset_imp_qoset_c.get()
+  thm_store.get("WQOSET_IMP_QOSET")
 }
 
 ///|
 /// strictly
 fn step_32() -> Unit raise {
-  strictly_c.set(
+  thm_store.set("strictly",
     @pair.new_definition(
       @term_syntax.parse_term("(strictly : ((A, A) -> Bool, A, A) -> Bool)((R : (A, A) -> Bool)) == ((x : A) => (y : A) => R(x, y) && !R(y, x))"),
     ),
@@ -984,18 +881,15 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let strictly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("strictly")
-
-///|
 /// `strictly`
 pub fn strictly() -> @kernel.Thm {
-  strictly_c.get()
+  thm_store.get("strictly")
 }
 
 ///|
 /// properly
 fn step_33() -> Unit raise {
-  properly_c.set(
+  thm_store.set("properly",
     @pair.new_definition(
       @term_syntax.parse_term("(properly : ((A, A) -> Bool, A, A) -> Bool)((R : (A, A) -> Bool)) == ((x : A) => (y : A) => R(x, y) && !(x == y))"),
     ),
@@ -1003,12 +897,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let properly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("properly")
-
-///|
 /// `properly`
 pub fn properly() -> @kernel.Thm {
-  properly_c.get()
+  thm_store.get("properly")
 }
 
 ///|
@@ -1021,7 +912,7 @@ fn step_34() -> Unit raise {
     ),
     t67,
   )
-  properly_eq_strictly_c.set(
+  thm_store.set("PROPERLY_EQ_STRICTLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) → properly(l) == strictly(l)"),
       t68,
@@ -1030,14 +921,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let properly_eq_strictly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PROPERLY_EQ_STRICTLY",
-)
-
-///|
 /// `PROPERLY_EQ_STRICTLY`
 pub fn properly_eq_strictly() -> @kernel.Thm {
-  properly_eq_strictly_c.get()
+  thm_store.get("PROPERLY_EQ_STRICTLY")
 }
 
 ///|
@@ -1050,7 +936,7 @@ fn step_35() -> Unit raise {
     ),
     t69,
   )
-  strictly_eq_properly_c.set(
+  thm_store.set("STRICTLY_EQ_PROPERLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) → strictly(l) == properly(l)"),
       t70,
@@ -1059,14 +945,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let strictly_eq_properly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "STRICTLY_EQ_PROPERLY",
-)
-
-///|
 /// `STRICTLY_EQ_PROPERLY`
 pub fn strictly_eq_properly() -> @kernel.Thm {
-  strictly_eq_properly_c.get()
+  thm_store.get("STRICTLY_EQ_PROPERLY")
 }
 
 ///|
@@ -1079,7 +960,7 @@ fn step_36() -> Unit raise {
     ),
     t71,
   )
-  strictly_imp_properly_c.set(
+  thm_store.set("STRICTLY_IMP_PROPERLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ x : A, ∀ y : A, qoset(l) && strictly(l, x, y) → properly(l, x, y)"),
       t72,
@@ -1088,14 +969,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let strictly_imp_properly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "STRICTLY_IMP_PROPERLY",
-)
-
-///|
 /// `STRICTLY_IMP_PROPERLY`
 pub fn strictly_imp_properly() -> @kernel.Thm {
-  strictly_imp_properly_c.get()
+  thm_store.get("STRICTLY_IMP_PROPERLY")
 }
 
 ///|
@@ -1106,7 +982,7 @@ fn step_37() -> Unit raise {
     @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), strictly()])),
     t73,
   )
-  strictly_strictly_c.set(
+  thm_store.set("STRICTLY_STRICTLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, strictly(strictly(R)) == strictly(R)"),
       t74,
@@ -1115,14 +991,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let strictly_strictly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "STRICTLY_STRICTLY",
-)
-
-///|
 /// `STRICTLY_STRICTLY`
 pub fn strictly_strictly() -> @kernel.Thm {
-  strictly_strictly_c.get()
+  thm_store.get("STRICTLY_STRICTLY")
 }
 
 ///|
@@ -1133,7 +1004,7 @@ fn step_38() -> Unit raise {
     @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), properly()])),
     t75,
   )
-  properly_properly_c.set(
+  thm_store.set("PROPERLY_PROPERLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, properly(properly(R)) == properly(R)"),
       t76,
@@ -1142,14 +1013,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let properly_properly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PROPERLY_PROPERLY",
-)
-
-///|
 /// `PROPERLY_PROPERLY`
 pub fn properly_properly() -> @kernel.Thm {
-  properly_properly_c.get()
+  thm_store.get("PROPERLY_PROPERLY")
 }
 
 ///|
@@ -1160,7 +1026,7 @@ fn step_39() -> Unit raise {
     @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), strictly(), properly()])),
     t77,
   )
-  strictly_properly_c.set(
+  thm_store.set("STRICTLY_PROPERLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, strictly(properly(R)) == strictly(R)"),
       t78,
@@ -1169,14 +1035,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let strictly_properly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "STRICTLY_PROPERLY",
-)
-
-///|
 /// `STRICTLY_PROPERLY`
 pub fn strictly_properly() -> @kernel.Thm {
-  strictly_properly_c.get()
+  thm_store.get("STRICTLY_PROPERLY")
 }
 
 ///|
@@ -1187,7 +1048,7 @@ fn step_40() -> Unit raise {
     @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), strictly(), properly()])),
     t79,
   )
-  properly_strictly_c.set(
+  thm_store.set("PROPERLY_STRICTLY",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, properly(strictly(R)) == strictly(R)"),
       t80,
@@ -1196,14 +1057,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let properly_strictly_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PROPERLY_STRICTLY",
-)
-
-///|
 /// `PROPERLY_STRICTLY`
 pub fn properly_strictly() -> @kernel.Thm {
-  properly_strictly_c.get()
+  thm_store.get("PROPERLY_STRICTLY")
 }
 
 ///|
@@ -1211,7 +1067,7 @@ pub fn properly_strictly() -> @kernel.Thm {
 fn step_41() -> Unit raise {
   let t81 = @meson.meson_tac(@list.List([]))
   let t82 = @tactics.then_tac(@simp.rewrite_tac(@list.List([properly()])), t81)
-  properly_mono_c.set(
+  thm_store.set("PROPERLY_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (_, _) -> Bool, ∀ S : (_, _) -> Bool, (∀ x : _, ∀ y : _, R(x, y) → S(x, y)) → (∀ x : _, ∀ y : _, properly(R, x, y) → properly(S, x, y))"),
       t82,
@@ -1220,12 +1076,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let properly_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROPERLY_MONO")
-
-///|
 /// `PROPERLY_MONO`
 pub fn properly_mono() -> @kernel.Thm {
-  properly_mono_c.get()
+  thm_store.get("PROPERLY_MONO")
 }
 
 ///|
@@ -1234,7 +1087,7 @@ fn step_42() -> Unit raise {
   let t83 = @simp.rewrite_tac(
     @list.List([poset(), qoset(), @equal.gsym(@theorems.conj_assoc())]),
   )
-  poset_qoset_c.set(
+  thm_store.set("POSET_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) == (qoset(l) && (∀ x : A, ∀ y : A, l(x, y) && l(y, x) → x == y))"),
       t83,
@@ -1243,12 +1096,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let poset_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_QOSET")
-
-///|
 /// `POSET_QOSET`
 pub fn poset_qoset() -> @kernel.Thm {
-  poset_qoset_c.get()
+  thm_store.get("POSET_QOSET")
 }
 
 ///|
@@ -1256,7 +1106,7 @@ pub fn poset_qoset() -> @kernel.Thm {
 fn step_43() -> Unit raise {
   let t84 = @meson.meson_tac(@list.List([]))
   let t85 = @tactics.then_tac(@simp.rewrite_tac(@list.List([toset()])), t84)
-  toset_v1_c.set(
+  thm_store.set("TOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, toset(l) == ((∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)) && (∀ x : A, ∀ y : A, l(x, y) && l(y, x) → x == y) && (∀ x : A, ∀ y : A, IN(x, fld(l)) && IN(y, fld(l)) → l(x, y) || l(y, x)))"),
       t85,
@@ -1265,12 +1115,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let toset_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET")
-
-///|
 /// `TOSET`
 pub fn toset_v1() -> @kernel.Thm {
-  toset_v1_c.get()
+  thm_store.get("TOSET")
 }
 
 ///|
@@ -1279,7 +1126,7 @@ fn step_44() -> Unit raise {
   let t86 = @simp.rewrite_tac(
     @list.List([toset(), poset(), @equal.gsym(@theorems.conj_assoc())]),
   )
-  toset_poset_c.set(
+  thm_store.set("TOSET_POSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, toset(l) == (poset(l) && (∀ x : A, ∀ y : A, IN(x, fld(l)) && IN(y, fld(l)) → l(x, y) || l(y, x)))"),
       t86,
@@ -1288,12 +1135,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let toset_poset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET_POSET")
-
-///|
 /// `TOSET_POSET`
 pub fn toset_poset() -> @kernel.Thm {
-  toset_poset_c.get()
+  thm_store.get("TOSET_POSET")
 }
 
 ///|
@@ -1302,7 +1146,7 @@ fn step_45() -> Unit raise {
   let t87 = @simp.rewrite_tac(
     @list.List([woset(), toset(), @equal.gsym(@theorems.conj_assoc())]),
   )
-  woset_toset_c.set(
+  thm_store.set("WOSET_TOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) == (toset(l) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) && !(s == {}) → (∃ x : A, IN(x, s) && (∀ y : A, IN(y, s) → l(x, y)))))"),
       t87,
@@ -1311,12 +1155,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let woset_toset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TOSET")
-
-///|
 /// `WOSET_TOSET`
 pub fn woset_toset() -> @kernel.Thm {
-  woset_toset_c.get()
+  thm_store.get("WOSET_TOSET")
 }
 
 ///|
@@ -1419,7 +1260,7 @@ fn step_46() -> Unit raise {
     ),
     t97,
   )
-  wqoset_v1_c.set(
+  thm_store.set("WQOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, wqoset(l) == ((∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && l(y, z) → l(x, z)) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) → (∃ t : (A) -> Bool, FINITE(t) && SUBSET(t, s) && (∀ y : A, IN(y, s) → (∃ x : A, IN(x, t) && l(x, y))))))"),
       t98,
@@ -1428,12 +1269,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let wqoset_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WQOSET")
-
-///|
 /// `WQOSET`
 pub fn wqoset_v1() -> @kernel.Thm {
-  wqoset_v1_c.get()
+  thm_store.get("WQOSET")
 }
 
 ///|
@@ -1442,7 +1280,7 @@ fn step_47() -> Unit raise {
   let t99 = @simp.rewrite_tac(
     @list.List([wqoset(), qoset(), @equal.gsym(@theorems.conj_assoc())]),
   )
-  wqoset_qoset_c.set(
+  thm_store.set("WQOSET_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, wqoset(l) == (qoset(l) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) → (∃ t : (A) -> Bool, FINITE(t) && SUBSET(t, s) && (∀ y : A, IN(y, s) → (∃ x : A, IN(x, t) && l(x, y))))))"),
       t99,
@@ -1451,12 +1289,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let wqoset_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WQOSET_QOSET")
-
-///|
 /// `WQOSET_QOSET`
 pub fn wqoset_qoset() -> @kernel.Thm {
-  wqoset_qoset_c.get()
+  thm_store.get("WQOSET_QOSET")
 }
 
 ///|
@@ -1563,7 +1398,7 @@ fn step_48() -> Unit raise {
     ),
     t110,
   )
-  woset_poset_c.set(
+  thm_store.set("WOSET_POSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) == (poset(l) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) && !(s == {}) → (∃ x : A, IN(x, s) && (∀ y : A, IN(y, s) → l(x, y)))))"),
       t111,
@@ -1572,12 +1407,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let woset_poset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_POSET")
-
-///|
 /// `WOSET_POSET`
 pub fn woset_poset() -> @kernel.Thm {
-  woset_poset_c.get()
+  thm_store.get("WOSET_POSET")
 }
 
 ///|
@@ -1784,7 +1616,7 @@ fn step_49() -> Unit raise {
     ),
     t137,
   )
-  woset_v1_c.set(
+  thm_store.set("WOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) == ((∀ x : A, ∀ y : A, l(x, y) && l(y, x) → x == y) && (∀ s : (A) -> Bool, SUBSET(s, fld(l)) && !(s == {}) → (∃ x : A, IN(x, s) && (∀ y : A, IN(y, s) → l(x, y)))))"),
       t138,
@@ -1793,12 +1625,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let woset_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET")
-
-///|
 /// `WOSET`
 pub fn woset_v1() -> @kernel.Thm {
-  woset_v1_c.get()
+  thm_store.get("WOSET")
 }
 
 ///|
@@ -2101,7 +1930,7 @@ fn step_50() -> Unit raise {
     ),
     t170,
   )
-  woset_wf_c.set(
+  thm_store.set("WOSET_WF",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) == ((∀ x : A, ∀ y : A, IN(x, fld(l)) && IN(y, fld(l)) → l(x, y) || l(y, x)) && WF(properly(l)))"),
       t171,
@@ -2110,12 +1939,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let woset_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_WF")
-
-///|
 /// `WOSET_WF`
 pub fn woset_wf() -> @kernel.Thm {
-  woset_wf_c.get()
+  thm_store.get("WOSET_WF")
 }
 
 ///|
@@ -2250,7 +2076,7 @@ fn step_51() -> Unit raise {
     ),
     t188,
   )
-  woset_imp_wqoset_c.set(
+  thm_store.set("WOSET_IMP_WQOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → wqoset(l)"),
       t189,
@@ -2259,14 +2085,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let woset_imp_wqoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_IMP_WQOSET",
-)
-
-///|
 /// `WOSET_IMP_WQOSET`
 pub fn woset_imp_wqoset() -> @kernel.Thm {
-  woset_imp_wqoset_c.get()
+  thm_store.get("WOSET_IMP_WQOSET")
 }
 
 ///|
@@ -2361,7 +2182,7 @@ fn step_52() -> Unit raise {
     ),
     t200,
   )
-  wqoset_superset_c.set(
+  thm_store.set("WQOSET_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, wqoset(l) && qoset(m) && SUBSET(fld(m), fld(l)) && (∀ x : A, ∀ y : A, l(x, y) → m(x, y)) → wqoset(m)"),
       t201,
@@ -2370,45 +2191,27 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let wqoset_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_SUPERSET",
-)
-
-///|
 /// `WQOSET_SUPERSET`
 pub fn wqoset_superset() -> @kernel.Thm {
-  wqoset_superset_c.get()
+  thm_store.get("WQOSET_SUPERSET")
 }
-
-///|
-let wqoset_nobad_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WQOSET_NOBAD")
 
 ///|
 /// `WQOSET_NOBAD`
 pub fn wqoset_nobad() -> @kernel.Thm {
-  wqoset_nobad_c.get()
+  thm_store.get("WQOSET_NOBAD")
 }
-
-///|
-let wqoset_nobad_subseq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_NOBAD_SUBSEQ",
-)
 
 ///|
 /// `WQOSET_NOBAD_SUBSEQ`
 pub fn wqoset_nobad_subseq() -> @kernel.Thm {
-  wqoset_nobad_subseq_c.get()
+  thm_store.get("WQOSET_NOBAD_SUBSEQ")
 }
-
-///|
-let wqoset_antichain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_ANTICHAIN",
-)
 
 ///|
 /// `WQOSET_ANTICHAIN`
 pub fn wqoset_antichain() -> @kernel.Thm {
-  wqoset_antichain_c.get()
+  thm_store.get("WQOSET_ANTICHAIN")
 }
 
 ///|
@@ -4082,9 +3885,9 @@ fn step_53() -> Unit raise {
       wqoset_nobad,
       tail=More(wqoset_nobad_subseq, tail=More(wqoset_antichain, tail=Empty))
     ) => {
-      wqoset_nobad_c.set(wqoset_nobad)
-      wqoset_nobad_subseq_c.set(wqoset_nobad_subseq)
-      wqoset_antichain_c.set(wqoset_antichain)
+      thm_store.set("WQOSET_NOBAD", wqoset_nobad)
+      thm_store.set("WQOSET_NOBAD_SUBSEQ", wqoset_nobad_subseq)
+      thm_store.set("WQOSET_ANTICHAIN", wqoset_antichain)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:347:4")
@@ -4095,7 +3898,7 @@ fn step_53() -> Unit raise {
 /// WQOSET_IMP_WF
 fn step_54() -> Unit raise {
   let t403 = @simp.simp_tac(@list.List([wqoset_antichain()]))
-  wqoset_imp_wf_c.set(
+  thm_store.set("WQOSET_IMP_WF",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, wqoset(l) → WF(strictly(l))"),
       t403,
@@ -4104,19 +3907,16 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let wqoset_imp_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WQOSET_IMP_WF")
-
-///|
 /// `WQOSET_IMP_WF`
 pub fn wqoset_imp_wf() -> @kernel.Thm {
-  wqoset_imp_wf_c.get()
+  thm_store.get("WQOSET_IMP_WF")
 }
 
 ///|
 /// WQOSET_WF_SUPERSET
 fn step_55() -> Unit raise {
   let t404 = @meson.meson_tac(@list.List([wqoset_superset(), wqoset_imp_wf()]))
-  wqoset_wf_superset_c.set(
+  thm_store.set("WQOSET_WF_SUPERSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, wqoset(l) && qoset(m) && SUBSET(fld(m), fld(l)) && (∀ x : A, ∀ y : A, l(x, y) → m(x, y)) → WF(strictly(m))"),
       t404,
@@ -4125,14 +3925,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let wqoset_wf_superset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_WF_SUPERSET",
-)
-
-///|
 /// `WQOSET_WF_SUPERSET`
 pub fn wqoset_wf_superset() -> @kernel.Thm {
-  wqoset_wf_superset_c.get()
+  thm_store.get("WQOSET_WF_SUPERSET")
 }
 
 ///|
@@ -4426,7 +4221,7 @@ fn step_56() -> Unit raise {
     ),
     t439,
   )
-  wqoset_wf_superset_eq_c.set(
+  thm_store.set("WQOSET_WF_SUPERSET_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, wqoset(l) == (qoset(l) && (∀ m : (A, A) -> Bool, qoset(m) && fld(m) == fld(l) && (∀ x : A, ∀ y : A, l(x, y) → m(x, y)) → WF(strictly(m))))"),
       t440,
@@ -4435,14 +4230,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let wqoset_wf_superset_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_WF_SUPERSET_EQ",
-)
-
-///|
 /// `WQOSET_WF_SUPERSET_EQ`
 pub fn wqoset_wf_superset_eq() -> @kernel.Thm {
-  wqoset_wf_superset_eq_c.get()
+  thm_store.get("WQOSET_WF_SUPERSET_EQ")
 }
 
 ///|
@@ -4475,7 +4265,7 @@ fn step_57() -> Unit raise {
     ),
     t444,
   )
-  woset_wqoset_c.set(
+  thm_store.set("WOSET_WQOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) == (toset(l) && wqoset(l))"),
       t445,
@@ -4484,12 +4274,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let woset_wqoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_WQOSET")
-
-///|
 /// `WOSET_WQOSET`
 pub fn woset_wqoset() -> @kernel.Thm {
-  woset_wqoset_c.get()
+  thm_store.get("WOSET_WQOSET")
 }
 
 ///|
@@ -4500,7 +4287,7 @@ fn step_58() -> Unit raise {
     @simp.rewrite_tac(@list.List([qoset(), fld()])),
     t446,
   )
-  fld_restrict_qoset_c.set(
+  thm_store.set("FLD_RESTRICT_QOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, qoset(l) → fld((x : A) => (y : A) => P(x) && P(y) && l(x, y)) == {(x : A) | IN(x, fld(l)) && P(x)}"),
       t447,
@@ -4509,14 +4296,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let fld_restrict_qoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FLD_RESTRICT_QOSET",
-)
-
-///|
 /// `FLD_RESTRICT_QOSET`
 pub fn fld_restrict_qoset() -> @kernel.Thm {
-  fld_restrict_qoset_c.get()
+  thm_store.get("FLD_RESTRICT_QOSET")
 }
 
 ///|
@@ -4525,7 +4307,7 @@ fn step_59() -> Unit raise {
   let t448 = @simp.simp_tac(
     @list.List([fld_restrict_qoset(), poset_imp_qoset()]),
   )
-  fld_restrict_poset_c.set(
+  thm_store.set("FLD_RESTRICT_POSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, poset(l) → fld((x : A) => (y : A) => P(x) && P(y) && l(x, y)) == {(x : A) | IN(x, fld(l)) && P(x)}"),
       t448,
@@ -4534,14 +4316,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let fld_restrict_poset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FLD_RESTRICT_POSET",
-)
-
-///|
 /// `FLD_RESTRICT_POSET`
 pub fn fld_restrict_poset() -> @kernel.Thm {
-  fld_restrict_poset_c.get()
+  thm_store.get("FLD_RESTRICT_POSET")
 }
 
 ///|
@@ -4550,7 +4327,7 @@ fn step_60() -> Unit raise {
   let t449 = @simp.simp_tac(
     @list.List([fld_restrict_qoset(), toset_imp_qoset()]),
   )
-  fld_restrict_toset_c.set(
+  thm_store.set("FLD_RESTRICT_TOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, toset(l) → fld((x : A) => (y : A) => P(x) && P(y) && l(x, y)) == {(x : A) | IN(x, fld(l)) && P(x)}"),
       t449,
@@ -4559,14 +4336,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let fld_restrict_toset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FLD_RESTRICT_TOSET",
-)
-
-///|
 /// `FLD_RESTRICT_TOSET`
 pub fn fld_restrict_toset() -> @kernel.Thm {
-  fld_restrict_toset_c.get()
+  thm_store.get("FLD_RESTRICT_TOSET")
 }
 
 ///|
@@ -4575,7 +4347,7 @@ fn step_61() -> Unit raise {
   let t450 = @simp.simp_tac(
     @list.List([fld_restrict_qoset(), woset_imp_qoset()]),
   )
-  fld_restrict_woset_c.set(
+  thm_store.set("FLD_RESTRICT_WOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, woset(l) → fld((x : A) => (y : A) => P(x) && P(y) && l(x, y)) == {(x : A) | IN(x, fld(l)) && P(x)}"),
       t450,
@@ -4584,14 +4356,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let fld_restrict_woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FLD_RESTRICT_WOSET",
-)
-
-///|
 /// `FLD_RESTRICT_WOSET`
 pub fn fld_restrict_woset() -> @kernel.Thm {
-  fld_restrict_woset_c.get()
+  thm_store.get("FLD_RESTRICT_WOSET")
 }
 
 ///|
@@ -4600,7 +4367,7 @@ fn step_62() -> Unit raise {
   let t451 = @simp.simp_tac(
     @list.List([fld_restrict_qoset(), wqoset_imp_qoset()]),
   )
-  fld_restrict_wqoset_c.set(
+  thm_store.set("FLD_RESTRICT_WQOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, wqoset(l) → fld((x : A) => (y : A) => P(x) && P(y) && l(x, y)) == {(x : A) | IN(x, fld(l)) && P(x)}"),
       t451,
@@ -4609,14 +4376,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let fld_restrict_wqoset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FLD_RESTRICT_WQOSET",
-)
-
-///|
 /// `FLD_RESTRICT_WQOSET`
 pub fn fld_restrict_wqoset() -> @kernel.Thm {
-  fld_restrict_wqoset_c.get()
+  thm_store.get("FLD_RESTRICT_WQOSET")
 }
 
 ///|
@@ -4627,7 +4389,7 @@ fn step_63() -> Unit raise {
     @simp.rewrite_tac(@list.List([qoset(), fld()])),
     t452,
   )
-  qoset_restrict_c.set(
+  thm_store.set("QOSET_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, qoset(l) → qoset((x : A) => (y : A) => P(x) && P(y) && l(x, y))"),
       t453,
@@ -4636,12 +4398,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let qoset_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_RESTRICT")
-
-///|
 /// `QOSET_RESTRICT`
 pub fn qoset_restrict() -> @kernel.Thm {
-  qoset_restrict_c.get()
+  thm_store.get("QOSET_RESTRICT")
 }
 
 ///|
@@ -4652,7 +4411,7 @@ fn step_64() -> Unit raise {
     @simp.rewrite_tac(@list.List([poset(), fld()])),
     t454,
   )
-  poset_restrict_c.set(
+  thm_store.set("POSET_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, poset(l) → poset((x : A) => (y : A) => P(x) && P(y) && l(x, y))"),
       t455,
@@ -4661,12 +4420,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let poset_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_RESTRICT")
-
-///|
 /// `POSET_RESTRICT`
 pub fn poset_restrict() -> @kernel.Thm {
-  poset_restrict_c.get()
+  thm_store.get("POSET_RESTRICT")
 }
 
 ///|
@@ -4677,7 +4433,7 @@ fn step_65() -> Unit raise {
     @simp.rewrite_tac(@list.List([toset(), fld()])),
     t456,
   )
-  toset_restrict_c.set(
+  thm_store.set("TOSET_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, toset(l) → toset((x : A) => (y : A) => P(x) && P(y) && l(x, y))"),
       t457,
@@ -4686,12 +4442,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let toset_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET_RESTRICT")
-
-///|
 /// `TOSET_RESTRICT`
 pub fn toset_restrict() -> @kernel.Thm {
-  toset_restrict_c.get()
+  thm_store.get("TOSET_RESTRICT")
 }
 
 ///|
@@ -4705,7 +4458,7 @@ fn step_66() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t458),
     t459,
   )
-  woset_restrict_c.set(
+  thm_store.set("WOSET_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, woset(l) → woset((x : A) => (y : A) => P(x) && P(y) && l(x, y))"),
       t460,
@@ -4714,12 +4467,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let woset_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_RESTRICT")
-
-///|
 /// `WOSET_RESTRICT`
 pub fn woset_restrict() -> @kernel.Thm {
-  woset_restrict_c.get()
+  thm_store.get("WOSET_RESTRICT")
 }
 
 ///|
@@ -4733,7 +4483,7 @@ fn step_67() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t461),
     t462,
   )
-  wqoset_restrict_c.set(
+  thm_store.set("WQOSET_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ P : (A) -> Bool, wqoset(l) → wqoset((x : A) => (y : A) => P(x) && P(y) && l(x, y))"),
       t463,
@@ -4742,32 +4492,21 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let wqoset_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_RESTRICT",
-)
-
-///|
 /// `WQOSET_RESTRICT`
 pub fn wqoset_restrict() -> @kernel.Thm {
-  wqoset_restrict_c.get()
+  thm_store.get("WQOSET_RESTRICT")
 }
-
-///|
-let qoset_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_MIN")
 
 ///|
 /// `QOSET_MIN`
 pub fn qoset_min() -> @kernel.Thm {
-  qoset_min_c.get()
+  thm_store.get("QOSET_MIN")
 }
-
-///|
-let qoset_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_MAX")
 
 ///|
 /// `QOSET_MAX`
 pub fn qoset_max() -> @kernel.Thm {
-  qoset_max_c.get()
+  thm_store.get("QOSET_MAX")
 }
 
 ///|
@@ -4928,26 +4667,20 @@ fn step_68() -> Unit raise {
       @tactics.prove(x464.0, x464.1)
     })(t479),
   )
-  qoset_min_c.set(qoset_min)
-  qoset_max_c.set(qoset_max)
+  thm_store.set("QOSET_MIN", qoset_min)
+  thm_store.set("QOSET_MAX", qoset_max)
 }
-
-///|
-let poset_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_MIN")
 
 ///|
 /// `POSET_MIN`
 pub fn poset_min() -> @kernel.Thm {
-  poset_min_c.get()
+  thm_store.get("POSET_MIN")
 }
-
-///|
-let poset_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_MAX")
 
 ///|
 /// `POSET_MAX`
 pub fn poset_max() -> @kernel.Thm {
-  poset_max_c.get()
+  thm_store.get("POSET_MAX")
 }
 
 ///|
@@ -4993,26 +4726,20 @@ fn step_69() -> Unit raise {
       @tactics.prove(x480.0, x480.1)
     })(t482),
   )
-  poset_min_c.set(poset_min)
-  poset_max_c.set(poset_max)
+  thm_store.set("POSET_MIN", poset_min)
+  thm_store.set("POSET_MAX", poset_max)
 }
-
-///|
-let toset_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET_MIN")
 
 ///|
 /// `TOSET_MIN`
 pub fn toset_min() -> @kernel.Thm {
-  toset_min_c.get()
+  thm_store.get("TOSET_MIN")
 }
-
-///|
-let toset_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET_MAX")
 
 ///|
 /// `TOSET_MAX`
 pub fn toset_max() -> @kernel.Thm {
-  toset_max_c.get()
+  thm_store.get("TOSET_MAX")
 }
 
 ///|
@@ -5111,26 +4838,23 @@ fn step_70() -> Unit raise {
       @tactics.prove(x483.0, x483.1)
     })(t495),
   )
-  toset_min_c.set(toset_min)
-  toset_max_c.set(toset_max)
+  thm_store.set("TOSET_MIN", toset_min)
+  thm_store.set("TOSET_MAX", toset_max)
 }
 
 ///|
 /// FLD_TRIVIAL
 fn step_71() -> Unit raise {
   let t496 = @simp.rewrite_tac(@list.List([fld_eq_empty()]))
-  fld_trivial_c.set(
+  thm_store.set("FLD_TRIVIAL",
     @tactics.prove(@term_syntax.parse_term("fld((x : A) => (y : A) => false) == {}"), t496),
   )
 }
 
 ///|
-let fld_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_TRIVIAL")
-
-///|
 /// `FLD_TRIVIAL`
 pub fn fld_trivial() -> @kernel.Thm {
-  fld_trivial_c.get()
+  thm_store.get("FLD_TRIVIAL")
 }
 
 ///|
@@ -5143,90 +4867,75 @@ fn step_72() -> Unit raise {
     ),
     t497,
   )
-  woset_trivial_c.set(
+  thm_store.set("WOSET_TRIVIAL",
     @tactics.prove(@term_syntax.parse_term("woset((x : A) => (y : A) => false)"), t498),
   )
 }
 
 ///|
-let woset_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TRIVIAL")
-
-///|
 /// `WOSET_TRIVIAL`
 pub fn woset_trivial() -> @kernel.Thm {
-  woset_trivial_c.get()
+  thm_store.get("WOSET_TRIVIAL")
 }
 
 ///|
 /// WQOSET_TRIVIAL
 fn step_73() -> Unit raise {
   let t499 = @simp.simp_tac(@list.List([woset_imp_wqoset(), woset_trivial()]))
-  wqoset_trivial_c.set(
+  thm_store.set("WQOSET_TRIVIAL",
     @tactics.prove(@term_syntax.parse_term("wqoset((x : A) => (y : A) => false)"), t499),
   )
 }
 
 ///|
-let wqoset_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WQOSET_TRIVIAL")
-
-///|
 /// `WQOSET_TRIVIAL`
 pub fn wqoset_trivial() -> @kernel.Thm {
-  wqoset_trivial_c.get()
+  thm_store.get("WQOSET_TRIVIAL")
 }
 
 ///|
 /// TOSET_TRIVIAL
 fn step_74() -> Unit raise {
   let t500 = @simp.simp_tac(@list.List([woset_imp_toset(), woset_trivial()]))
-  toset_trivial_c.set(
+  thm_store.set("TOSET_TRIVIAL",
     @tactics.prove(@term_syntax.parse_term("toset((x : A) => (y : A) => false)"), t500),
   )
 }
 
 ///|
-let toset_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET_TRIVIAL")
-
-///|
 /// `TOSET_TRIVIAL`
 pub fn toset_trivial() -> @kernel.Thm {
-  toset_trivial_c.get()
+  thm_store.get("TOSET_TRIVIAL")
 }
 
 ///|
 /// POSET_TRIVIAL
 fn step_75() -> Unit raise {
   let t501 = @simp.simp_tac(@list.List([woset_imp_poset(), woset_trivial()]))
-  poset_trivial_c.set(
+  thm_store.set("POSET_TRIVIAL",
     @tactics.prove(@term_syntax.parse_term("poset((x : A) => (y : A) => false)"), t501),
   )
 }
 
 ///|
-let poset_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_TRIVIAL")
-
-///|
 /// `POSET_TRIVIAL`
 pub fn poset_trivial() -> @kernel.Thm {
-  poset_trivial_c.get()
+  thm_store.get("POSET_TRIVIAL")
 }
 
 ///|
 /// QOSET_TRIVIAL
 fn step_76() -> Unit raise {
   let t502 = @simp.simp_tac(@list.List([woset_imp_qoset(), woset_trivial()]))
-  qoset_trivial_c.set(
+  thm_store.set("QOSET_TRIVIAL",
     @tactics.prove(@term_syntax.parse_term("qoset((x : A) => (y : A) => false)"), t502),
   )
 }
 
 ///|
-let qoset_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_TRIVIAL")
-
-///|
 /// `QOSET_TRIVIAL`
 pub fn qoset_trivial() -> @kernel.Thm {
-  qoset_trivial_c.get()
+  thm_store.get("QOSET_TRIVIAL")
 }
 
 ///|
@@ -5239,16 +4948,13 @@ fn step_77() -> Unit raise {
     ),
     t503,
   )
-  fld_num_c.set(@tactics.prove(@term_syntax.parse_term("fld(op_lt_eq) == UNIV"), t504))
+  thm_store.set("FLD_num", @tactics.prove(@term_syntax.parse_term("fld(op_lt_eq) == UNIV"), t504))
 }
-
-///|
-let fld_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_num")
 
 ///|
 /// `FLD_num`
 pub fn fld_num() -> @kernel.Thm {
-  fld_num_c.get()
+  thm_store.get("FLD_num")
 }
 
 ///|
@@ -5269,90 +4975,75 @@ fn step_78() -> Unit raise {
     ),
     t505,
   )
-  woset_num_c.set(
+  thm_store.set("WOSET_num",
     @tactics.prove(@term_syntax.parse_term("woset(op_lt_eq)"), t506),
   )
 }
 
 ///|
-let woset_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_num")
-
-///|
 /// `WOSET_num`
 pub fn woset_num() -> @kernel.Thm {
-  woset_num_c.get()
+  thm_store.get("WOSET_num")
 }
 
 ///|
 /// WQOSET_num
 fn step_79() -> Unit raise {
   let t507 = @simp.simp_tac(@list.List([woset_imp_wqoset(), woset_num()]))
-  wqoset_num_c.set(
+  thm_store.set("WQOSET_num",
     @tactics.prove(@term_syntax.parse_term("wqoset(op_lt_eq)"), t507),
   )
 }
 
 ///|
-let wqoset_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WQOSET_num")
-
-///|
 /// `WQOSET_num`
 pub fn wqoset_num() -> @kernel.Thm {
-  wqoset_num_c.get()
+  thm_store.get("WQOSET_num")
 }
 
 ///|
 /// TOSET_num
 fn step_80() -> Unit raise {
   let t508 = @simp.simp_tac(@list.List([woset_imp_toset(), woset_num()]))
-  toset_num_c.set(
+  thm_store.set("TOSET_num",
     @tactics.prove(@term_syntax.parse_term("toset(op_lt_eq)"), t508),
   )
 }
 
 ///|
-let toset_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOSET_num")
-
-///|
 /// `TOSET_num`
 pub fn toset_num() -> @kernel.Thm {
-  toset_num_c.get()
+  thm_store.get("TOSET_num")
 }
 
 ///|
 /// POSET_num
 fn step_81() -> Unit raise {
   let t509 = @simp.simp_tac(@list.List([woset_imp_poset(), woset_num()]))
-  poset_num_c.set(
+  thm_store.set("POSET_num",
     @tactics.prove(@term_syntax.parse_term("poset(op_lt_eq)"), t509),
   )
 }
 
 ///|
-let poset_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_num")
-
-///|
 /// `POSET_num`
 pub fn poset_num() -> @kernel.Thm {
-  poset_num_c.get()
+  thm_store.get("POSET_num")
 }
 
 ///|
 /// QOSET_num
 fn step_82() -> Unit raise {
   let t510 = @simp.simp_tac(@list.List([woset_imp_qoset(), woset_num()]))
-  qoset_num_c.set(
+  thm_store.set("QOSET_num",
     @tactics.prove(@term_syntax.parse_term("qoset(op_lt_eq)"), t510),
   )
 }
 
 ///|
-let qoset_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QOSET_num")
-
-///|
 /// `QOSET_num`
 pub fn qoset_num() -> @kernel.Thm {
-  qoset_num_c.get()
+  thm_store.get("QOSET_num")
 }
 
 ///|
@@ -5445,7 +5136,7 @@ fn step_83() -> Unit raise {
     ),
     t526,
   )
-  qoset_pointwise_c.set(
+  thm_store.set("QOSET_POINTWISE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (K) -> Bool, qoset((x : (K) -> A) => (y : (K) -> A) => ∀ i : K, IN(i, s) → l(x(i), y(i))) == (s == {} || qoset(l))"),
       t527,
@@ -5454,14 +5145,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let qoset_pointwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "QOSET_POINTWISE",
-)
-
-///|
 /// `QOSET_POINTWISE`
 pub fn qoset_pointwise() -> @kernel.Thm {
-  qoset_pointwise_c.get()
+  thm_store.get("QOSET_POINTWISE")
 }
 
 ///|
@@ -5687,7 +5373,7 @@ fn step_84() -> Unit raise {
     ),
     t545,
   )
-  fld_pointwise_c.set(
+  thm_store.set("FLD_POINTWISE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (K) -> Bool, qoset(l) → fld((x : (K) -> A) => (y : (K) -> A) => ∀ i : K, IN(i, s) → l(x(i), y(i))) == {(x : (K) -> A) | ∀ i : K, IN(i, s) → IN(x(i), fld(l))}"),
       t546,
@@ -5696,12 +5382,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let fld_pointwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_POINTWISE")
-
-///|
 /// `FLD_POINTWISE`
 pub fn fld_pointwise() -> @kernel.Thm {
-  fld_pointwise_c.get()
+  thm_store.get("FLD_POINTWISE")
 }
 
 ///|
@@ -5968,7 +5651,7 @@ fn step_85() -> Unit raise {
     ),
     t576,
   )
-  wqoset_pointwise_c.set(
+  thm_store.set("WQOSET_POINTWISE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (K) -> Bool, wqoset(l) && FINITE(s) → wqoset((x : (K) -> A) => (y : (K) -> A) => ∀ i : K, IN(i, s) → l(x(i), y(i)))"),
       t577,
@@ -5977,14 +5660,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let wqoset_pointwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WQOSET_POINTWISE",
-)
-
-///|
 /// `WQOSET_POINTWISE`
 pub fn wqoset_pointwise() -> @kernel.Thm {
-  wqoset_pointwise_c.get()
+  thm_store.get("WQOSET_POINTWISE")
 }
 
 ///|
@@ -6045,7 +5723,7 @@ fn step_86() -> Unit raise {
     ),
     t589,
   )
-  dickson_c.set(
+  thm_store.set("DICKSON",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : (Num, Num) -> Num, ∃ i : Num, ∃ j : Num, i < j && (∀ k : Num, k < n → x(i, k) <= x(j, k))"),
       t590,
@@ -6054,12 +5732,9 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let dickson_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DICKSON")
-
-///|
 /// `DICKSON`
 pub fn dickson() -> @kernel.Thm {
-  dickson_c.get()
+  thm_store.get("DICKSON")
 }
 
 ///|
@@ -6071,7 +5746,7 @@ fn step_87() -> Unit {
 ///|
 /// inseg
 fn step_88() -> Unit raise {
-  inseg_c.set(
+  thm_store.set("inseg",
     @pair.new_definition(
       @term_syntax.parse_term("(inseg : ((A, A) -> Bool, (A, A) -> Bool) -> Bool)((l : (A, A) -> Bool), (m : (A, A) -> Bool)) == (∀ x : A, ∀ y : A, l(x, y) == (m(x, y) && fld(l, y)))"),
     ),
@@ -6079,12 +5754,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let inseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inseg")
-
-///|
 /// `inseg`
 pub fn inseg() -> @kernel.Thm {
-  inseg_c.get()
+  thm_store.get("inseg")
 }
 
 ///|
@@ -6101,7 +5773,7 @@ fn step_89() -> Unit raise {
     ),
     t592,
   )
-  inseg_antisym_c.set(
+  thm_store.set("INSEG_ANTISYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(l, m) && inseg(m, l) → l == m"),
       t593,
@@ -6110,12 +5782,9 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let inseg_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_ANTISYM")
-
-///|
 /// `INSEG_ANTISYM`
 pub fn inseg_antisym() -> @kernel.Thm {
-  inseg_antisym_c.get()
+  thm_store.get("INSEG_ANTISYM")
 }
 
 ///|
@@ -6131,18 +5800,15 @@ fn step_90() -> Unit raise {
     ),
     t594,
   )
-  inseg_refl_c.set(
+  thm_store.set("INSEG_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ l : (A, A) -> Bool, inseg(l, l)"), t595),
   )
 }
 
 ///|
-let inseg_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_REFL")
-
-///|
 /// `INSEG_REFL`
 pub fn inseg_refl() -> @kernel.Thm {
-  inseg_refl_c.get()
+  thm_store.get("INSEG_REFL")
 }
 
 ///|
@@ -6158,7 +5824,7 @@ fn step_91() -> Unit raise {
     ),
     t596,
   )
-  inseg_trans_c.set(
+  thm_store.set("INSEG_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, ∀ n : (A, A) -> Bool, inseg(l, m) && inseg(m, n) → inseg(l, n)"),
       t597,
@@ -6167,18 +5833,15 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let inseg_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_TRANS")
-
-///|
 /// `INSEG_TRANS`
 pub fn inseg_trans() -> @kernel.Thm {
-  inseg_trans_c.get()
+  thm_store.get("INSEG_TRANS")
 }
 
 ///|
 /// linseg
 fn step_92() -> Unit raise {
-  linseg_c.set(
+  thm_store.set("linseg",
     @pair.new_definition(
       @term_syntax.parse_term("(linseg : ((A, A) -> Bool, A, A, A) -> Bool)((l : (A, A) -> Bool), (a : A)) == ((x : A) => (y : A) => l(x, y) && properly(l, y, a))"),
     ),
@@ -6186,18 +5849,15 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let linseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("linseg")
-
-///|
 /// `linseg`
 pub fn linseg() -> @kernel.Thm {
-  linseg_c.get()
+  thm_store.get("linseg")
 }
 
 ///|
 /// ordinal
 fn step_93() -> Unit raise {
-  ordinal_c.set(
+  thm_store.set("ordinal",
     @pair.new_definition(
       @term_syntax.parse_term("(ordinal : ((A, A) -> Bool) -> Bool)((l : (A, A) -> Bool)) == (woset(l) && (∀ x : A, fld(l, x) → x == select((y : A) => !properly(l, y, x))))"),
     ),
@@ -6205,39 +5865,27 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let ordinal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ordinal")
-
-///|
 /// `ordinal`
 pub fn ordinal() -> @kernel.Thm {
-  ordinal_c.get()
+  thm_store.get("ordinal")
 }
-
-///|
-let poset_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_REFL")
 
 ///|
 /// `POSET_REFL`
 pub fn poset_refl() -> @kernel.Thm {
-  poset_refl_c.get()
+  thm_store.get("POSET_REFL")
 }
-
-///|
-let poset_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_TRANS")
 
 ///|
 /// `POSET_TRANS`
 pub fn poset_trans() -> @kernel.Thm {
-  poset_trans_c.get()
+  thm_store.get("POSET_TRANS")
 }
-
-///|
-let poset_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_ANTISYM")
 
 ///|
 /// `POSET_ANTISYM`
 pub fn poset_antisym() -> @kernel.Thm {
-  poset_antisym_c.get()
+  thm_store.get("POSET_ANTISYM")
 }
 
 ///|
@@ -6259,9 +5907,9 @@ fn step_94() -> Unit raise {
       poset_refl,
       tail=More(poset_trans, tail=More(poset_antisym, tail=Empty))
     ) => {
-      poset_refl_c.set(poset_refl)
-      poset_trans_c.set(poset_trans)
-      poset_antisym_c.set(poset_antisym)
+      thm_store.set("POSET_REFL", poset_refl)
+      thm_store.set("POSET_TRANS", poset_trans)
+      thm_store.set("POSET_ANTISYM", poset_antisym)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:770:4")
@@ -6277,7 +5925,7 @@ fn step_95() -> Unit raise {
       @simp.rewrite_rule(@list.List([@sets.in_()]))(in_fld()),
     ]),
   )
-  poset_fldeq_c.set(
+  thm_store.set("POSET_FLDEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) → (∀ x : A, fld(l, x) == l(x, x))"),
       t603,
@@ -6286,57 +5934,39 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let poset_fldeq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSET_FLDEQ")
-
-///|
 /// `POSET_FLDEQ`
 pub fn poset_fldeq() -> @kernel.Thm {
-  poset_fldeq_c.get()
+  thm_store.get("POSET_FLDEQ")
 }
-
-///|
-let woset_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_REFL")
 
 ///|
 /// `WOSET_REFL`
 pub fn woset_refl() -> @kernel.Thm {
-  woset_refl_c.get()
+  thm_store.get("WOSET_REFL")
 }
-
-///|
-let woset_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TRANS")
 
 ///|
 /// `WOSET_TRANS`
 pub fn woset_trans() -> @kernel.Thm {
-  woset_trans_c.get()
+  thm_store.get("WOSET_TRANS")
 }
-
-///|
-let woset_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_ANTISYM")
 
 ///|
 /// `WOSET_ANTISYM`
 pub fn woset_antisym() -> @kernel.Thm {
-  woset_antisym_c.get()
+  thm_store.get("WOSET_ANTISYM")
 }
-
-///|
-let woset_total_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TOTAL")
 
 ///|
 /// `WOSET_TOTAL`
 pub fn woset_total() -> @kernel.Thm {
-  woset_total_c.get()
+  thm_store.get("WOSET_TOTAL")
 }
-
-///|
-let woset_well_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_WELL")
 
 ///|
 /// `WOSET_WELL`
 pub fn woset_well() -> @kernel.Thm {
-  woset_well_c.get()
+  thm_store.get("WOSET_WELL")
 }
 
 ///|
@@ -6371,11 +6001,11 @@ fn step_96() -> Unit raise {
         )
       )
     ) => {
-      woset_refl_c.set(woset_refl)
-      woset_trans_c.set(woset_trans)
-      woset_antisym_c.set(woset_antisym)
-      woset_total_c.set(woset_total)
-      woset_well_c.set(woset_well)
+      thm_store.set("WOSET_REFL", woset_refl)
+      thm_store.set("WOSET_TRANS", woset_trans)
+      thm_store.set("WOSET_ANTISYM", woset_antisym)
+      thm_store.set("WOSET_TOTAL", woset_total)
+      thm_store.set("WOSET_WELL", woset_well)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:778:4")
@@ -6386,7 +6016,7 @@ fn step_96() -> Unit raise {
 /// WOSET_FLDEQ
 fn step_97() -> Unit raise {
   let t609 = @meson.meson_tac(@list.List([woset_imp_poset(), poset_fldeq()]))
-  woset_fldeq_c.set(
+  thm_store.set("WOSET_FLDEQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ x : A, fld(l, x) == l(x, x))"),
       t609,
@@ -6395,12 +6025,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let woset_fldeq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_FLDEQ")
-
-///|
 /// `WOSET_FLDEQ`
 pub fn woset_fldeq() -> @kernel.Thm {
-  woset_fldeq_c.get()
+  thm_store.get("WOSET_FLDEQ")
 }
 
 ///|
@@ -6411,7 +6038,7 @@ fn step_98() -> Unit raise {
     @simp.rewrite_tac(@list.List([woset(), properly()])),
     t610,
   )
-  woset_trans_less_c.set(
+  thm_store.set("WOSET_TRANS_LESS",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ x : A, ∀ y : A, ∀ z : A, properly(l, x, y) && l(y, z) → properly(l, x, z))"),
       t611,
@@ -6420,21 +6047,16 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let woset_trans_less_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_TRANS_LESS",
-)
-
-///|
 /// `WOSET_TRANS_LESS`
 pub fn woset_trans_less() -> @kernel.Thm {
-  woset_trans_less_c.get()
+  thm_store.get("WOSET_TRANS_LESS")
 }
 
 ///|
 /// PAIRED_EXT
 fn step_99() -> Unit raise {
   let t612 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
-  paired_ext_c.set(
+  thm_store.set("PAIRED_EXT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, B) -> C, ∀ m : (A, B) -> C, (∀ x : A, ∀ y : B, l(x, y) == m(x, y)) == (l == m)"),
       t612,
@@ -6443,12 +6065,9 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let paired_ext_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAIRED_EXT")
-
-///|
 /// `PAIRED_EXT`
 pub fn paired_ext() -> @kernel.Thm {
-  paired_ext_c.get()
+  thm_store.get("PAIRED_EXT")
 }
 
 ///|
@@ -6459,7 +6078,7 @@ fn step_100() -> Unit raise {
     @simp.rewrite_tac(@list.List([properly()])),
     t613,
   )
-  woset_trans_le_c.set(
+  thm_store.set("WOSET_TRANS_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ x : A, ∀ y : A, ∀ z : A, l(x, y) && properly(l, y, z) → properly(l, x, z))"),
       t614,
@@ -6468,12 +6087,9 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let woset_trans_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TRANS_LE")
-
-///|
 /// `WOSET_TRANS_LE`
 pub fn woset_trans_le() -> @kernel.Thm {
-  woset_trans_le_c.get()
+  thm_store.get("WOSET_TRANS_LE")
 }
 
 ///|
@@ -6582,7 +6198,7 @@ fn step_101() -> Unit raise {
     ),
     t624,
   )
-  woset_well_contrapos_c.set(
+  thm_store.set("WOSET_WELL_CONTRAPOS",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ P : (A) -> Bool, (∀ x : A, P(x) → fld(l, x)) && (∃ x : A, P(x)) → (∃ y : A, P(y) && (∀ z : A, properly(l, z, y) → !P(z))))"),
       t625,
@@ -6591,14 +6207,9 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let woset_well_contrapos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_WELL_CONTRAPOS",
-)
-
-///|
 /// `WOSET_WELL_CONTRAPOS`
 pub fn woset_well_contrapos() -> @kernel.Thm {
-  woset_well_contrapos_c.get()
+  thm_store.get("WOSET_WELL_CONTRAPOS")
 }
 
 ///|
@@ -6609,7 +6220,7 @@ fn step_102() -> Unit raise {
     @simp.rewrite_tac(@list.List([properly()])),
     t626,
   )
-  woset_total_le_c.set(
+  thm_store.set("WOSET_TOTAL_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ x : A, ∀ y : A, fld(l, x) && fld(l, y) → l(x, y) || properly(l, y, x))"),
       t627,
@@ -6618,12 +6229,9 @@ fn step_102() -> Unit raise {
 }
 
 ///|
-let woset_total_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TOTAL_LE")
-
-///|
 /// `WOSET_TOTAL_LE`
 pub fn woset_total_le() -> @kernel.Thm {
-  woset_total_le_c.get()
+  thm_store.get("WOSET_TOTAL_LE")
 }
 
 ///|
@@ -6634,7 +6242,7 @@ fn step_103() -> Unit raise {
     @simp.rewrite_tac(@list.List([properly()])),
     t628,
   )
-  woset_total_lt_c.set(
+  thm_store.set("WOSET_TOTAL_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ x : A, ∀ y : A, fld(l, x) && fld(l, y) → x == y || properly(l, x, y) || properly(l, y, x))"),
       t629,
@@ -6643,19 +6251,16 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let woset_total_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WOSET_TOTAL_LT")
-
-///|
 /// `WOSET_TOTAL_LT`
 pub fn woset_total_lt() -> @kernel.Thm {
-  woset_total_lt_c.get()
+  thm_store.get("WOSET_TOTAL_LT")
 }
 
 ///|
 /// ORDINAL_IMP_WOSET
 fn step_104() -> Unit raise {
   let t630 = @simp.simp_tac(@list.List([ordinal()]))
-  ordinal_imp_woset_c.set(
+  thm_store.set("ORDINAL_IMP_WOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ordinal(l) → woset(l)"),
       t630,
@@ -6664,14 +6269,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let ordinal_imp_woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_IMP_WOSET",
-)
-
-///|
 /// `ORDINAL_IMP_WOSET`
 pub fn ordinal_imp_woset() -> @kernel.Thm {
-  ordinal_imp_woset_c.get()
+  thm_store.get("ORDINAL_IMP_WOSET")
 }
 
 ///|
@@ -6756,7 +6356,7 @@ fn step_105() -> Unit raise {
     ),
     t642,
   )
-  woset_finite_toset_c.set(
+  thm_store.set("WOSET_FINITE_TOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, toset(l) && FINITE({((x : A), (y : A)) | l(x, y)}) → woset(l)"),
       t643,
@@ -6765,14 +6365,9 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let woset_finite_toset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_FINITE_TOSET",
-)
-
-///|
 /// `WOSET_FINITE_TOSET`
 pub fn woset_finite_toset() -> @kernel.Thm {
-  woset_finite_toset_c.get()
+  thm_store.get("WOSET_FINITE_TOSET")
 }
 
 ///|
@@ -6786,7 +6381,7 @@ fn step_106() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t644),
     t645,
   )
-  union_fld_c.set(
+  thm_store.set("UNION_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A, A) -> Bool) -> Bool, fld((x : A) => (y : A) => ∃ l : (A, A) -> Bool, P(l) && l(x, y), (x : A)) == (∃ l : (A, A) -> Bool, P(l) && fld(l, x))"),
       t646,
@@ -6795,12 +6390,9 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let union_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNION_FLD")
-
-///|
 /// `UNION_FLD`
 pub fn union_fld() -> @kernel.Thm {
-  union_fld_c.get()
+  thm_store.get("UNION_FLD")
 }
 
 ///|
@@ -6811,7 +6403,7 @@ fn step_107() -> Unit raise {
     @simp.rewrite_tac(@list.List([inseg(), union_fld(), unions_pred()])),
     t647,
   )
-  union_inseg_c.set(
+  thm_store.set("UNION_INSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A, A) -> Bool) -> Bool, ∀ l : (A, A) -> Bool, (∀ m : (A, A) -> Bool, P(m) → inseg(m, l)) → inseg((x : A) => (y : A) => ∃ l : (A, A) -> Bool, P(l) && l(x, y), l)"),
       t648,
@@ -6820,12 +6412,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let union_inseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNION_INSEG")
-
-///|
 /// `UNION_INSEG`
 pub fn union_inseg() -> @kernel.Thm {
-  union_inseg_c.get()
+  thm_store.get("UNION_INSEG")
 }
 
 ///|
@@ -6837,7 +6426,7 @@ fn step_108() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t649),
     t650,
   )
-  inseg_subset_c.set(
+  thm_store.set("INSEG_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(m, l) → (∀ x : A, ∀ y : A, m(x, y) → l(x, y))"),
       t651,
@@ -6846,12 +6435,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let inseg_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_SUBSET")
-
-///|
 /// `INSEG_SUBSET`
 pub fn inseg_subset() -> @kernel.Thm {
-  inseg_subset_c.get()
+  thm_store.get("INSEG_SUBSET")
 }
 
 ///|
@@ -6864,7 +6450,7 @@ fn step_109() -> Unit raise {
     ),
     t652,
   )
-  inseg_subset_fld_c.set(
+  thm_store.set("INSEG_SUBSET_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(m, l) → (∀ x : A, fld(m, x) → fld(l, x))"),
       t653,
@@ -6873,14 +6459,9 @@ fn step_109() -> Unit raise {
 }
 
 ///|
-let inseg_subset_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INSEG_SUBSET_FLD",
-)
-
-///|
 /// `INSEG_SUBSET_FLD`
 pub fn inseg_subset_fld() -> @kernel.Thm {
-  inseg_subset_fld_c.get()
+  thm_store.get("INSEG_SUBSET_FLD")
 }
 
 ///|
@@ -6960,7 +6541,7 @@ fn step_110() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t659),
     t660,
   )
-  inseg_fld_subset_c.set(
+  thm_store.set("INSEG_FLD_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(l, m) → SUBSET(fld(l), fld(m))"),
       t661,
@@ -6969,14 +6550,9 @@ fn step_110() -> Unit raise {
 }
 
 ///|
-let inseg_fld_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INSEG_FLD_SUBSET",
-)
-
-///|
 /// `INSEG_FLD_SUBSET`
 pub fn inseg_fld_subset() -> @kernel.Thm {
-  inseg_fld_subset_c.get()
+  thm_store.get("INSEG_FLD_SUBSET")
 }
 
 ///|
@@ -7113,7 +6689,7 @@ fn step_111() -> Unit raise {
     ),
     t676,
   )
-  inseg_woset_c.set(
+  thm_store.set("INSEG_WOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(m, l) && woset(l) → woset(m)"),
       t677,
@@ -7122,12 +6698,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let inseg_woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_WOSET")
-
-///|
 /// `INSEG_WOSET`
 pub fn inseg_woset() -> @kernel.Thm {
-  inseg_woset_c.get()
+  thm_store.get("INSEG_WOSET")
 }
 
 ///|
@@ -7330,7 +6903,7 @@ fn step_112() -> Unit raise {
     ),
     t697,
   )
-  inseg_ordinal_c.set(
+  thm_store.set("INSEG_ORDINAL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(m, l) && ordinal(l) → ordinal(m)"),
       t698,
@@ -7339,12 +6912,9 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let inseg_ordinal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_ORDINAL")
-
-///|
 /// `INSEG_ORDINAL`
 pub fn inseg_ordinal() -> @kernel.Thm {
-  inseg_ordinal_c.get()
+  thm_store.get("INSEG_ORDINAL")
 }
 
 ///|
@@ -7365,7 +6935,7 @@ fn step_113() -> Unit raise {
     ),
     t700,
   )
-  linseg_inseg_c.set(
+  thm_store.set("LINSEG_INSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ a : A, woset(l) → inseg(linseg(l, a), l)"),
       t701,
@@ -7374,19 +6944,16 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let linseg_inseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINSEG_INSEG")
-
-///|
 /// `LINSEG_INSEG`
 pub fn linseg_inseg() -> @kernel.Thm {
-  linseg_inseg_c.get()
+  thm_store.get("LINSEG_INSEG")
 }
 
 ///|
 /// LINSEG_WOSET
 fn step_114() -> Unit raise {
   let t702 = @meson.meson_tac(@list.List([inseg_woset(), linseg_inseg()]))
-  linseg_woset_c.set(
+  thm_store.set("LINSEG_WOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ a : A, woset(l) → woset(linseg(l, a))"),
       t702,
@@ -7395,12 +6962,9 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let linseg_woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINSEG_WOSET")
-
-///|
 /// `LINSEG_WOSET`
 pub fn linseg_woset() -> @kernel.Thm {
-  linseg_woset_c.get()
+  thm_store.get("LINSEG_WOSET")
 }
 
 ///|
@@ -7427,7 +6991,7 @@ fn step_115() -> Unit raise {
     ),
     t703,
   )
-  linseg_fld_c.set(
+  thm_store.set("LINSEG_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ a : A, ∀ x : A, woset(l) → fld(linseg(l, a), x) == properly(l, x, a)"),
       t704,
@@ -7436,12 +7000,9 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-let linseg_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINSEG_FLD")
-
-///|
 /// `LINSEG_FLD`
 pub fn linseg_fld() -> @kernel.Thm {
-  linseg_fld_c.get()
+  thm_store.get("LINSEG_FLD")
 }
 
 ///|
@@ -7452,7 +7013,7 @@ fn step_116() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(paired_ext())])),
     t705,
   )
-  inseg_proper_subset_c.set(
+  thm_store.set("INSEG_PROPER_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(m, l) && !(l == m) → (∃ x : A, ∃ y : A, l(x, y) && !m(x, y))"),
       t706,
@@ -7461,14 +7022,9 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-let inseg_proper_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INSEG_PROPER_SUBSET",
-)
-
-///|
 /// `INSEG_PROPER_SUBSET`
 pub fn inseg_proper_subset() -> @kernel.Thm {
-  inseg_proper_subset_c.get()
+  thm_store.get("INSEG_PROPER_SUBSET")
 }
 
 ///|
@@ -7481,7 +7037,7 @@ fn step_117() -> Unit raise {
       inseg(),
     ]),
   )
-  inseg_proper_subset_fld_c.set(
+  thm_store.set("INSEG_PROPER_SUBSET_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, inseg(m, l) && !(l == m) → (∃ a : A, fld(l, a) && !fld(m, a))"),
       t707,
@@ -7490,14 +7046,9 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-let inseg_proper_subset_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INSEG_PROPER_SUBSET_FLD",
-)
-
-///|
 /// `INSEG_PROPER_SUBSET_FLD`
 pub fn inseg_proper_subset_fld() -> @kernel.Thm {
-  inseg_proper_subset_fld_c.get()
+  thm_store.get("INSEG_PROPER_SUBSET_FLD")
 }
 
 ///|
@@ -7986,7 +7537,7 @@ fn step_118() -> Unit raise {
     ),
     t744,
   )
-  inseg_linseg_c.set(
+  thm_store.set("INSEG_LINSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, woset(l) → inseg(m, l) == (m == l || (∃ a : A, fld(l, a) && m == linseg(l, a)))"),
       t745,
@@ -7995,12 +7546,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let inseg_linseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSEG_LINSEG")
-
-///|
 /// `INSEG_LINSEG`
 pub fn inseg_linseg() -> @kernel.Thm {
-  inseg_linseg_c.get()
+  thm_store.get("INSEG_LINSEG")
 }
 
 ///|
@@ -8023,7 +7571,7 @@ fn step_119() -> Unit raise {
     ),
     t747,
   )
-  extend_fld_c.set(
+  thm_store.set("EXTEND_FLD",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ x : A, woset(l) → fld((x : A) => (y : A) => l(x, y) && l(y, (a : A)), x) == l(x, a)"),
       t748,
@@ -8032,12 +7580,9 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let extend_fld_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTEND_FLD")
-
-///|
 /// `EXTEND_FLD`
 pub fn extend_fld() -> @kernel.Thm {
-  extend_fld_c.get()
+  thm_store.get("EXTEND_FLD")
 }
 
 ///|
@@ -8079,7 +7624,7 @@ fn step_120() -> Unit raise {
     ),
     t753,
   )
-  extend_inseg_c.set(
+  thm_store.set("EXTEND_INSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ a : A, woset(l) && fld(l, a) → inseg((x : A) => (y : A) => l(x, y) && l(y, a), l)"),
       t754,
@@ -8088,12 +7633,9 @@ fn step_120() -> Unit raise {
 }
 
 ///|
-let extend_inseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTEND_INSEG")
-
-///|
 /// `EXTEND_INSEG`
 pub fn extend_inseg() -> @kernel.Thm {
-  extend_inseg_c.get()
+  thm_store.get("EXTEND_INSEG")
 }
 
 ///|
@@ -8184,7 +7726,7 @@ fn step_121() -> Unit raise {
     ),
     t766,
   )
-  extend_linseg_c.set(
+  thm_store.set("EXTEND_LINSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ a : A, woset(l) && fld(l, a) → inseg((x : A) => (y : A) => linseg(l, a, x, y) || y == a && (fld(linseg(l, a), x) || x == a), l)"),
       t767,
@@ -8193,12 +7735,9 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let extend_linseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXTEND_LINSEG")
-
-///|
 /// `EXTEND_LINSEG`
 pub fn extend_linseg() -> @kernel.Thm {
-  extend_linseg_c.get()
+  thm_store.get("EXTEND_LINSEG")
 }
 
 ///|
@@ -8421,7 +7960,7 @@ fn step_122() -> Unit raise {
     ),
     t795,
   )
-  ordinal_chained_lemma_c.set(
+  thm_store.set("ORDINAL_CHAINED_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (A, A) -> Bool, ∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, ordinal(l) && ordinal(m) → inseg(k, l) && inseg(k, m) → k == l || k == m || (∃ a : A, fld(l, a) && fld(m, a) && k == linseg(l, a) && k == linseg(m, a))"),
       t796,
@@ -8430,14 +7969,9 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let ordinal_chained_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_CHAINED_LEMMA",
-)
-
-///|
 /// `ORDINAL_CHAINED_LEMMA`
 pub fn ordinal_chained_lemma() -> @kernel.Thm {
-  ordinal_chained_lemma_c.get()
+  thm_store.get("ORDINAL_CHAINED_LEMMA")
 }
 
 ///|
@@ -8877,7 +8411,7 @@ fn step_123() -> Unit raise {
     ),
     t846,
   )
-  ordinal_chained_c.set(
+  thm_store.set("ORDINAL_CHAINED",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, ordinal(l) && ordinal(m) → inseg(m, l) || inseg(l, m)"),
       t847,
@@ -8886,14 +8420,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let ordinal_chained_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_CHAINED",
-)
-
-///|
 /// `ORDINAL_CHAINED`
 pub fn ordinal_chained() -> @kernel.Thm {
-  ordinal_chained_c.get()
+  thm_store.get("ORDINAL_CHAINED")
 }
 
 ///|
@@ -8919,7 +8448,7 @@ fn step_124() -> Unit raise {
     ),
     t851,
   )
-  ordinal_fld_unique_c.set(
+  thm_store.set("ORDINAL_FLD_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, ordinal(l) && ordinal(m) && fld(l) == fld(m) → l == m"),
       t852,
@@ -8928,14 +8457,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let ordinal_fld_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_FLD_UNIQUE",
-)
-
-///|
 /// `ORDINAL_FLD_UNIQUE`
 pub fn ordinal_fld_unique() -> @kernel.Thm {
-  ordinal_fld_unique_c.get()
+  thm_store.get("ORDINAL_FLD_UNIQUE")
 }
 
 ///|
@@ -9045,7 +8569,7 @@ fn step_125() -> Unit raise {
     ),
     t864,
   )
-  ordinal_fld_subset_c.set(
+  thm_store.set("ORDINAL_FLD_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, ordinal(l) && ordinal(m) && SUBSET(fld(l), fld(m)) → inseg(l, m)"),
       t865,
@@ -9054,14 +8578,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let ordinal_fld_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_FLD_SUBSET",
-)
-
-///|
 /// `ORDINAL_FLD_SUBSET`
 pub fn ordinal_fld_subset() -> @kernel.Thm {
-  ordinal_fld_subset_c.get()
+  thm_store.get("ORDINAL_FLD_SUBSET")
 }
 
 ///|
@@ -9070,7 +8589,7 @@ fn step_126() -> Unit raise {
   let t866 = @meson.meson_tac(
     @list.List([ordinal_fld_subset(), inseg_fld_subset()]),
   )
-  ordinal_fld_subset_eq_c.set(
+  thm_store.set("ORDINAL_FLD_SUBSET_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ m : (A, A) -> Bool, ordinal(l) && ordinal(m) → SUBSET(fld(l), fld(m)) == inseg(l, m)"),
       t866,
@@ -9079,14 +8598,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let ordinal_fld_subset_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_FLD_SUBSET_EQ",
-)
-
-///|
 /// `ORDINAL_FLD_SUBSET_EQ`
 pub fn ordinal_fld_subset_eq() -> @kernel.Thm {
-  ordinal_fld_subset_eq_c.get()
+  thm_store.get("ORDINAL_FLD_SUBSET_EQ")
 }
 
 ///|
@@ -9115,7 +8629,7 @@ fn step_127() -> Unit raise {
     ),
     t871,
   )
-  fld_suc_c.set(
+  thm_store.set("FLD_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ a : A, fld((x : A) => (y : A) => l(x, y) || y == a && (fld(l, x) || x == a), (x : A)) == (fld(l, x) || x == a)"),
       t872,
@@ -9124,12 +8638,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let fld_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_SUC")
-
-///|
 /// `FLD_SUC`
 pub fn fld_suc() -> @kernel.Thm {
-  fld_suc_c.get()
+  thm_store.get("FLD_SUC")
 }
 
 ///|
@@ -10023,7 +9534,7 @@ fn step_128() -> Unit raise {
     ),
     t981,
   )
-  ordinal_suc_c.set(
+  thm_store.set("ORDINAL_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ordinal(l) && (∃ x : A, !fld(l, x)) → ordinal((x : A) => (y : A) => l(x, y) || y == select((y : A) => !fld(l, y)) && (fld(l, x) || x == select((y : A) => !fld(l, y))))"),
       t982,
@@ -10032,12 +9543,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let ordinal_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDINAL_SUC")
-
-///|
 /// `ORDINAL_SUC`
 pub fn ordinal_suc() -> @kernel.Thm {
-  ordinal_suc_c.get()
+  thm_store.get("ORDINAL_SUC")
 }
 
 ///|
@@ -11584,7 +11092,7 @@ fn step_129() -> Unit raise {
     ),
     t1162,
   )
-  ordinal_union_c.set(
+  thm_store.set("ORDINAL_UNION",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A, A) -> Bool) -> Bool, (∀ l : (A, A) -> Bool, P(l) → ordinal(l)) → ordinal((x : A) => (y : A) => ∃ l : (A, A) -> Bool, P(l) && l(x, y))"),
       t1163,
@@ -11593,12 +11101,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let ordinal_union_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDINAL_UNION")
-
-///|
 /// `ORDINAL_UNION`
 pub fn ordinal_union() -> @kernel.Thm {
-  ordinal_union_c.get()
+  thm_store.get("ORDINAL_UNION")
 }
 
 ///|
@@ -11614,7 +11119,7 @@ fn step_130() -> Unit raise {
     ),
     t1166,
   )
-  ordinal_union_lemma_c.set(
+  thm_store.set("ORDINAL_UNION_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ x : A, ordinal(l) → fld(l, x) → fld((a : A) => (b : A) => ∃ l : (A, A) -> Bool, ordinal(l) && l(a, b), x)"),
       t1167,
@@ -11623,14 +11128,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let ordinal_union_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ORDINAL_UNION_LEMMA",
-)
-
-///|
 /// `ORDINAL_UNION_LEMMA`
 pub fn ordinal_union_lemma() -> @kernel.Thm {
-  ordinal_union_lemma_c.get()
+  thm_store.get("ORDINAL_UNION_LEMMA")
 }
 
 ///|
@@ -11739,7 +11239,7 @@ fn step_131() -> Unit raise {
     ),
     t1182,
   )
-  ordinal_up_c.set(
+  thm_store.set("ORDINAL_UP",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ordinal(l) → (∀ x : A, fld(l, x)) || (∃ m : (A, A) -> Bool, ∃ x : A, ordinal(m) && fld(m, x) && !fld(l, x))"),
       t1183,
@@ -11748,12 +11248,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let ordinal_up_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORDINAL_UP")
-
-///|
 /// `ORDINAL_UP`
 pub fn ordinal_up() -> @kernel.Thm {
-  ordinal_up_c.get()
+  thm_store.get("ORDINAL_UP")
 }
 
 ///|
@@ -11871,7 +11368,7 @@ fn step_132() -> Unit raise {
     ),
     t1197,
   )
-  wo_ordinal_c.set(
+  thm_store.set("WO_ORDINAL",
     @tactics.prove(
       @term_syntax.parse_term("∃ l : (A, A) -> Bool, ordinal(l) && (∀ x : A, fld(l, x))"),
       t1198,
@@ -11880,12 +11377,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let wo_ordinal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WO_ORDINAL")
-
-///|
 /// `WO_ORDINAL`
 pub fn wo_ordinal() -> @kernel.Thm {
-  wo_ordinal_c.get()
+  thm_store.get("WO_ORDINAL")
 }
 
 ///|
@@ -11944,7 +11438,7 @@ fn step_133() -> Unit raise {
     ),
     t1208,
   )
-  fld_restrict_c.set(
+  thm_store.set("FLD_RESTRICT",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, woset(l) → (∀ P : (A) -> Bool, fld((x : A) => (y : A) => P(x) && P(y) && l(x, y), (x : A)) == (P(x) && fld(l, x)))"),
       t1209,
@@ -11953,12 +11447,9 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let fld_restrict_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FLD_RESTRICT")
-
-///|
 /// `FLD_RESTRICT`
 pub fn fld_restrict() -> @kernel.Thm {
-  fld_restrict_c.get()
+  thm_store.get("FLD_RESTRICT")
 }
 
 ///|
@@ -12355,7 +11846,7 @@ fn step_134() -> Unit raise {
     ),
     t1253,
   )
-  wo_c.set(
+  thm_store.set("WO",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∃ l : (A, A) -> Bool, woset(l) && fld(l) == P"),
       t1254,
@@ -12364,12 +11855,9 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-let wo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WO")
-
-///|
 /// `WO`
 pub fn wo() -> @kernel.Thm {
-  wo_c.get()
+  thm_store.get("WO")
 }
 
 ///|
@@ -13432,7 +12920,7 @@ fn step_135() -> Unit raise {
     ),
     t1372,
   )
-  wf_inseg_woset_c.set(
+  thm_store.set("WF_INSEG_WOSET",
     @tactics.prove(
       @term_syntax.parse_term("WF((x : (A, A) -> Bool) => (y : (A, A) -> Bool) => woset(x) && woset(y) && inseg(x, y) && !(x == y))"),
       t1373,
@@ -13441,12 +12929,9 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let wf_inseg_woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WF_INSEG_WOSET")
-
-///|
 /// `WF_INSEG_WOSET`
 pub fn wf_inseg_woset() -> @kernel.Thm {
-  wf_inseg_woset_c.get()
+  thm_store.get("WF_INSEG_WOSET")
 }
 
 ///|
@@ -13484,7 +12969,7 @@ fn step_136() -> Unit raise {
     ),
     t1376,
   )
-  woset_inseg_ordinal_c.set(
+  thm_store.set("WOSET_INSEG_ORDINAL",
     @tactics.prove(
       @term_syntax.parse_term("woset((x : (A, A) -> Bool) => (y : (A, A) -> Bool) => ordinal(x) && ordinal(y) && inseg(x, y))"),
       t1377,
@@ -13493,14 +12978,9 @@ fn step_136() -> Unit raise {
 }
 
 ///|
-let woset_inseg_ordinal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WOSET_INSEG_ORDINAL",
-)
-
-///|
 /// `WOSET_INSEG_ORDINAL`
 pub fn woset_inseg_ordinal() -> @kernel.Thm {
-  woset_inseg_ordinal_c.get()
+  thm_store.get("WOSET_INSEG_ORDINAL")
 }
 
 ///|
@@ -15188,7 +14668,7 @@ fn step_137() -> Unit raise {
     ),
     t1538,
   )
-  subwoset_iso_inseg_c.set(
+  thm_store.set("SUBWOSET_ISO_INSEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, ∀ s : (A) -> Bool, woset(l) && fld(l) == UNIV → (∃ f : (A) -> A, (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) → l(f(x), f(y)) == l(x, y)) && (∀ x : A, ∀ y : A, IN(y, IMAGE(f, s)) && l(x, y) → IN(x, IMAGE(f, s))))"),
       t1539,
@@ -15197,14 +14677,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let subwoset_iso_inseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SUBWOSET_ISO_INSEG",
-)
-
-///|
 /// `SUBWOSET_ISO_INSEG`
 pub fn subwoset_iso_inseg() -> @kernel.Thm {
-  subwoset_iso_inseg_c.get()
+  thm_store.get("SUBWOSET_ISO_INSEG")
 }
 
 ///|
@@ -17855,7 +17330,7 @@ fn step_138() -> Unit raise {
     ),
     t1805,
   )
-  hp_c.set(
+  thm_store.set("HP",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, qoset(l) → (∃ P : (A) -> Bool, chain(l, P) && (∀ Q : (A) -> Bool, chain(l, Q) && SUBSET(P, Q) → Q == P))"),
       t1806,
@@ -17864,12 +17339,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let hp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HP")
-
-///|
 /// `HP`
 pub fn hp() -> @kernel.Thm {
-  hp_c.get()
+  thm_store.get("HP")
 }
 
 ///|
@@ -18422,7 +17894,7 @@ fn step_139() -> Unit raise {
     ),
     t1870,
   )
-  zl_strong_c.set(
+  thm_store.set("ZL_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, qoset(l) && (∀ c : (A) -> Bool, chain(l, c) → (∃ y : A, IN(y, fld(l)) && (∀ x : A, IN(x, c) → l(x, y)))) → (∃ y : A, IN(y, fld(l)) && (∀ x : A, l(y, x) → l(x, y)))"),
       t1871,
@@ -18431,12 +17903,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-let zl_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZL_STRONG")
-
-///|
 /// `ZL_STRONG`
 pub fn zl_strong() -> @kernel.Thm {
-  zl_strong_c.get()
+  thm_store.get("ZL_STRONG")
 }
 
 ///|
@@ -18458,7 +17927,7 @@ fn step_140() -> Unit raise {
     ),
     t1875,
   )
-  zl_c.set(
+  thm_store.set("ZL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) && (∀ P : (A) -> Bool, chain(l, P) → (∃ y : A, fld(l, y) && (∀ x : A, P(x) → l(x, y)))) → (∃ y : A, fld(l, y) && (∀ x : A, l(y, x) → y == x))"),
       t1876,
@@ -18467,12 +17936,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let zl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZL")
-
-///|
 /// `ZL`
 pub fn zl() -> @kernel.Thm {
-  zl_c.get()
+  thm_store.get("ZL")
 }
 
 ///|
@@ -18547,7 +18013,7 @@ fn step_141() -> Unit raise {
     ),
     t1890,
   )
-  kl_poset_lemma_c.set(
+  thm_store.set("KL_POSET_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("poset((c1 : (A) -> Bool) => (c2 : (A) -> Bool) => SUBSET((C : (A) -> Bool), c1) && SUBSET(c1, c2) && chain((l : (A, A) -> Bool), c2))"),
       t1891,
@@ -18556,12 +18022,9 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let kl_poset_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KL_POSET_LEMMA")
-
-///|
 /// `KL_POSET_LEMMA`
 pub fn kl_poset_lemma() -> @kernel.Thm {
-  kl_poset_lemma_c.get()
+  thm_store.get("KL_POSET_LEMMA")
 }
 
 ///|
@@ -19526,7 +18989,7 @@ fn step_142() -> Unit raise {
     ),
     t2005,
   )
-  kl_c.set(
+  thm_store.set("KL",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, poset(l) → (∀ C : (A) -> Bool, chain(l, C) → (∃ P : (A) -> Bool, (chain(l, P) && SUBSET(C, P)) && (∀ R : (A) -> Bool, chain(l, R) && SUBSET(P, R) → R == P)))"),
       t2006,
@@ -19535,12 +18998,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let kl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("KL")
-
-///|
 /// `KL`
 pub fn kl() -> @kernel.Thm {
-  kl_c.get()
+  thm_store.get("KL")
 }
 
 ///|
@@ -19568,7 +19028,7 @@ fn step_143() -> Unit raise {
     ),
     t2009,
   )
-  poset_restricted_subset_c.set(
+  thm_store.set("POSET_RESTRICTED_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((_) -> Bool) -> Bool, poset((x : (_) -> Bool) => (y : (_) -> Bool) => P(x) && P(y) && SUBSET(x, y))"),
       t2010,
@@ -19577,14 +19037,9 @@ fn step_143() -> Unit raise {
 }
 
 ///|
-let poset_restricted_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "POSET_RESTRICTED_SUBSET",
-)
-
-///|
 /// `POSET_RESTRICTED_SUBSET`
 pub fn poset_restricted_subset() -> @kernel.Thm {
-  poset_restricted_subset_c.get()
+  thm_store.get("POSET_RESTRICTED_SUBSET")
 }
 
 ///|
@@ -19605,7 +19060,7 @@ fn step_144() -> Unit raise {
     ),
     t2012,
   )
-  fld_restricted_subset_c.set(
+  thm_store.set("FLD_RESTRICTED_SUBSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((_) -> Bool) -> Bool, fld((x : (_) -> Bool) => (y : (_) -> Bool) => P(x) && P(y) && SUBSET(x, y)) == P"),
       t2013,
@@ -19614,14 +19069,9 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let fld_restricted_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FLD_RESTRICTED_SUBSET",
-)
-
-///|
 /// `FLD_RESTRICTED_SUBSET`
 pub fn fld_restricted_subset() -> @kernel.Thm {
-  fld_restricted_subset_c.get()
+  thm_store.get("FLD_RESTRICTED_SUBSET")
 }
 
 ///|
@@ -19672,7 +19122,7 @@ fn step_145() -> Unit raise {
     ),
     t2020,
   )
-  zl_subsets_c.set(
+  thm_store.set("ZL_SUBSETS",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, (∀ c : ((A) -> Bool) -> Bool, (∀ x : (A) -> Bool, IN(x, c) → P(x)) && (∀ x : (A) -> Bool, ∀ y : (A) -> Bool, IN(x, c) && IN(y, c) → SUBSET(x, y) || SUBSET(y, x)) → (∃ z : (A) -> Bool, P(z) && (∀ x : (A) -> Bool, IN(x, c) → SUBSET(x, z)))) → (∃ a : (A) -> Bool, P(a) && (∀ x : (A) -> Bool, P(x) && SUBSET(a, x) → a == x))"),
       t2021,
@@ -19681,12 +19131,9 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-let zl_subsets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZL_SUBSETS")
-
-///|
 /// `ZL_SUBSETS`
 pub fn zl_subsets() -> @kernel.Thm {
-  zl_subsets_c.get()
+  thm_store.get("ZL_SUBSETS")
 }
 
 ///|
@@ -19710,7 +19157,7 @@ fn step_146() -> Unit raise {
     ),
     t2025,
   )
-  zl_subsets_unions_c.set(
+  thm_store.set("ZL_SUBSETS_UNIONS",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, (∀ c : ((A) -> Bool) -> Bool, (∀ x : (A) -> Bool, IN(x, c) → P(x)) && (∀ x : (A) -> Bool, ∀ y : (A) -> Bool, IN(x, c) && IN(y, c) → SUBSET(x, y) || SUBSET(y, x)) → P(UNIONS(c))) → (∃ a : (A) -> Bool, P(a) && (∀ x : (A) -> Bool, P(x) && SUBSET(a, x) → a == x))"),
       t2026,
@@ -19719,14 +19166,9 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let zl_subsets_unions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ZL_SUBSETS_UNIONS",
-)
-
-///|
 /// `ZL_SUBSETS_UNIONS`
 pub fn zl_subsets_unions() -> @kernel.Thm {
-  zl_subsets_unions_c.get()
+  thm_store.get("ZL_SUBSETS_UNIONS")
 }
 
 ///|
@@ -19758,7 +19200,7 @@ fn step_147() -> Unit raise {
     ),
     t2033,
   )
-  zl_subsets_unions_nonempty_c.set(
+  thm_store.set("ZL_SUBSETS_UNIONS_NONEMPTY",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : ((A) -> Bool) -> Bool, (∃ x : (A) -> Bool, P(x)) && (∀ c : ((A) -> Bool) -> Bool, (∃ x : (A) -> Bool, IN(x, c)) && (∀ x : (A) -> Bool, IN(x, c) → P(x)) && (∀ x : (A) -> Bool, ∀ y : (A) -> Bool, IN(x, c) && IN(y, c) → SUBSET(x, y) || SUBSET(y, x)) → P(UNIONS(c))) → (∃ a : (A) -> Bool, P(a) && (∀ x : (A) -> Bool, P(x) && SUBSET(a, x) → a == x))"),
       t2034,
@@ -19767,14 +19209,9 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-let zl_subsets_unions_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ZL_SUBSETS_UNIONS_NONEMPTY",
-)
-
-///|
 /// `ZL_SUBSETS_UNIONS_NONEMPTY`
 pub fn zl_subsets_unions_nonempty() -> @kernel.Thm {
-  zl_subsets_unions_nonempty_c.get()
+  thm_store.get("ZL_SUBSETS_UNIONS_NONEMPTY")
 }
 
 ///|
@@ -19956,7 +19393,7 @@ fn step_148() -> Unit raise {
     ),
     t2054,
   )
-  tukey_c.set(
+  thm_store.set("TUKEY",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : ((A) -> Bool) -> Bool, !(s == {}) && (∀ t : (A) -> Bool, (∀ c : (A) -> Bool, FINITE(c) && SUBSET(c, t) → IN(c, s)) == IN(t, s)) → (∃ u : (A) -> Bool, IN(u, s) && (∀ v : (A) -> Bool, IN(v, s) && SUBSET(u, v) → u == v))"),
       t2055,
@@ -19965,12 +19402,9 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-let tukey_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TUKEY")
-
-///|
 /// `TUKEY`
 pub fn tukey() -> @kernel.Thm {
-  tukey_c.get()
+  thm_store.get("TUKEY")
 }
 
 ///|
@@ -21625,7 +21059,7 @@ fn step_149() -> Unit raise {
     ),
     t2244,
   )
-  oep_c.set(
+  thm_store.set("OEP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : (A, A) -> Bool, poset(p) → (∃ t : (A, A) -> Bool, toset(t) && fld(t) == fld(p) && (∀ x : A, ∀ y : A, p(x, y) → t(x, y)))"),
       t2245,
@@ -21634,12 +21068,9 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-let oep_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OEP")
-
-///|
 /// `OEP`
 pub fn oep() -> @kernel.Thm {
-  oep_c.get()
+  thm_store.get("OEP")
 }
 
 ///|
@@ -23700,7 +23131,7 @@ fn step_150() -> Unit raise {
     ),
     t2452,
   )
-  toset_cofinal_woset_c.set(
+  thm_store.set("TOSET_COFINAL_WOSET",
     @tactics.prove(
       @term_syntax.parse_term("∀ l : (A, A) -> Bool, toset(l) → (∃ w : (A, A) -> Bool, (∀ x : A, ∀ y : A, w(x, y) → l(x, y)) && woset(w) && (∀ x : A, IN(x, fld(l)) → (∃ y : A, IN(y, fld(w)) && l(x, y))))"),
       t2453,
@@ -23709,14 +23140,9 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-let toset_cofinal_woset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TOSET_COFINAL_WOSET",
-)
-
-///|
 /// `TOSET_COFINAL_WOSET`
 pub fn toset_cofinal_woset() -> @kernel.Thm {
-  toset_cofinal_woset_c.get()
+  thm_store.get("TOSET_COFINAL_WOSET")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/birthday.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/birthday")
+
+///|
 /// 100/birthday.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -15,16 +18,13 @@ fn step_2() -> Unit {
 ///|
 /// funspace
 fn step_3() -> Unit raise {
-  funspace_c.set(@pair.new_definition(@term_syntax.parse_term("(op_minus_minus_gt : ((A) -> Bool, (B) -> Bool, (A) -> B) -> Bool)((s : (A) -> Bool), (t : (B) -> Bool)) == {(f : (A) -> B) | (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ x : A, !IN(x, s) → f(x) == select((y : B) => true))}")))
+  thm_store.set("funspace", @pair.new_definition(@term_syntax.parse_term("(op_minus_minus_gt : ((A) -> Bool, (B) -> Bool, (A) -> B) -> Bool)((s : (A) -> Bool), (t : (B) -> Bool)) == {(f : (A) -> B) | (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ x : A, !IN(x, s) → f(x) == select((y : B) => true))}")))
 }
-
-///|
-let funspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("funspace")
 
 ///|
 /// `funspace`
 pub fn funspace() -> @kernel.Thm {
-  funspace_c.get()
+  thm_store.get("funspace")
 }
 
 ///|
@@ -32,16 +32,13 @@ pub fn funspace() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_sing(), funspace(), @sets.in_elim_thm(), @sets.not_in_empty()])), t1)
-  funspace_empty_c.set(@tactics.prove(@term_syntax.parse_term("op_minus_minus_gt(EMPTY, (t : (_) -> Bool)) == INSERT((x : _) => select((y : _) => true), EMPTY)"), t2))
+  thm_store.set("FUNSPACE_EMPTY", @tactics.prove(@term_syntax.parse_term("op_minus_minus_gt(EMPTY, (t : (_) -> Bool)) == INSERT((x : _) => select((y : _) => true), EMPTY)"), t2))
 }
-
-///|
-let funspace_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FUNSPACE_EMPTY")
 
 ///|
 /// `FUNSPACE_EMPTY`
 pub fn funspace_empty() -> @kernel.Thm {
-  funspace_empty_c.get()
+  thm_store.get("FUNSPACE_EMPTY")
 }
 
 ///|
@@ -113,16 +110,13 @@ fn step_5() -> Unit raise {
   let t4 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t3 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t58 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.has_size(), @equal.gsym(@theorems.conj_assoc())])), t3), t4), t5), @tactics.conj_tac), t10), t11), t12), t16), t37), t38), @tactics.conj_tac), t49), t54), t55), t56), t57)
-  has_size_funspace_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(op_minus_minus_gt(s, t), EXP(n, m))"), t58))
+  thm_store.set("HAS_SIZE_FUNSPACE", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(op_minus_minus_gt(s, t), EXP(n, m))"), t58))
 }
-
-///|
-let has_size_funspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_FUNSPACE")
 
 ///|
 /// `HAS_SIZE_FUNSPACE`
 pub fn has_size_funspace() -> @kernel.Thm {
-  has_size_funspace_c.get()
+  thm_store.get("HAS_SIZE_FUNSPACE")
 }
 
 ///|
@@ -134,16 +128,13 @@ fn step_6() -> Unit raise {
   let t60 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
   let t59 = @tactics.x_gen_tac(@term_syntax.parse_term("(m : Num)"))
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.le_exists(), @theorems.left_imp_exists_thm()])), t59), t60), t61), @nums.induct_tac), t62), t63)
-  fact_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → (∃ d : Num, FACT(n) == d * FACT(m))"), t64))
+  thm_store.set("FACT_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → (∃ d : Num, FACT(n) == d * FACT(m))"), t64))
 }
-
-///|
-let fact_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_DIVIDES")
 
 ///|
 /// `FACT_DIVIDES`
 pub fn fact_divides() -> @kernel.Thm {
-  fact_divides_c.get()
+  thm_store.get("FACT_DIVIDES")
 }
 
 ///|
@@ -176,16 +167,13 @@ fn step_7() -> Unit raise {
     @tactics.strip_assume_tac(t65(x66))
   })
   let t82 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t67), t68), t80), t81)
-  fact_div_mult_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → FACT(n) == DIV(FACT(n), FACT(m)) * FACT(m)"), t82))
+  thm_store.set("FACT_DIV_MULT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → FACT(n) == DIV(FACT(n), FACT(m)) * FACT(m)"), t82))
 }
-
-///|
-let fact_div_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_DIV_MULT")
 
 ///|
 /// `FACT_DIV_MULT`
 pub fn fact_div_mult() -> @kernel.Thm {
-  fact_div_mult_c.get()
+  thm_store.get("FACT_DIV_MULT")
 }
 
 ///|
@@ -284,16 +272,13 @@ fn step_8() -> Unit raise {
   let t84 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t83 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t163 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.has_size(), @equal.gsym(@theorems.conj_assoc())])), t83), t84), t85), @tactics.conj_tac), t93), t94), t95), t99), t121), t122), @tactics.conj_tac), t133), t138), t139), t143), t162)
-  has_size_funspace_injective_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE({(f : (A) -> B) | IN(f, op_minus_minus_gt(s, t)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y)}, if n < m { 0 } else { DIV(FACT(n), FACT(n - m)) })"), t163))
+  thm_store.set("HAS_SIZE_FUNSPACE_INJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE({(f : (A) -> B) | IN(f, op_minus_minus_gt(s, t)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y)}, if n < m { 0 } else { DIV(FACT(n), FACT(n - m)) })"), t163))
 }
-
-///|
-let has_size_funspace_injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_FUNSPACE_INJECTIVE")
 
 ///|
 /// `HAS_SIZE_FUNSPACE_INJECTIVE`
 pub fn has_size_funspace_injective() -> @kernel.Thm {
-  has_size_funspace_injective_c.get()
+  thm_store.get("HAS_SIZE_FUNSPACE_INJECTIVE")
 }
 
 ///|
@@ -360,16 +345,13 @@ fn step_9() -> Unit raise {
   }))
   let t164 = @tactics.repeat_tac(@tactics.gen_tac)
   let t203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@sets.has_size(), @sets.finite_diff()])), t164), t171), t175), t180), t185), t191), t201), t202)
-  has_size_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ m : Num, ∀ n : Num, SUBSET(s, t) && HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(DIFF(t, s), n - m)"), t203))
+  thm_store.set("HAS_SIZE_DIFF", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (A) -> Bool, ∀ m : Num, ∀ n : Num, SUBSET(s, t) && HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE(DIFF(t, s), n - m)"), t203))
 }
-
-///|
-let has_size_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_SIZE_DIFF")
 
 ///|
 /// `HAS_SIZE_DIFF`
 pub fn has_size_diff() -> @kernel.Thm {
-  has_size_diff_c.get()
+  thm_store.get("HAS_SIZE_DIFF")
 }
 
 ///|
@@ -381,16 +363,13 @@ fn step_10() -> Unit raise {
   let t205 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(if (a : Num) <= (b : Num) { (x : Num) - (y : Num) } else { x }) == x - (if b < a { 0 } else { y })"))]))
   let t204 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(f : (A) -> B) | IN(f, op_minus_minus_gt((s : (A) -> Bool), (t : (B) -> Bool))) && (∃ x : A, ∃ y : A, IN(x, s) && IN(y, s) && !(x == y) && f(x) == f(y))} == DIFF(op_minus_minus_gt(s, t), {(f : (A) -> B) | IN(f, op_minus_minus_gt(s, t)) && (∀ x : A, ∀ y : A, IN(x, s) && IN(y, s) && f(x) == f(y) → x == y)})"))]))
   let t209 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t204), t205), t206), t207), t208)
-  birthday_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE({(f : (A) -> B) | IN(f, op_minus_minus_gt(s, t)) && (∃ x : A, ∃ y : A, IN(x, s) && IN(y, s) && !(x == y) && f(x) == f(y))}, if m <= n { EXP(n, m) - DIV(FACT(n), FACT(n - m)) } else { EXP(n, m) })"), t209))
+  thm_store.set("BIRTHDAY_THM", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, ∀ t : (B) -> Bool, ∀ m : Num, ∀ n : Num, HAS_SIZE(s, m) && HAS_SIZE(t, n) → HAS_SIZE({(f : (A) -> B) | IN(f, op_minus_minus_gt(s, t)) && (∃ x : A, ∃ y : A, IN(x, s) && IN(y, s) && !(x == y) && f(x) == f(y))}, if m <= n { EXP(n, m) - DIV(FACT(n), FACT(n - m)) } else { EXP(n, m) })"), t209))
 }
-
-///|
-let birthday_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRTHDAY_THM")
 
 ///|
 /// `BIRTHDAY_THM`
 pub fn birthday_thm() -> @kernel.Thm {
-  birthday_thm_c.get()
+  thm_store.get("BIRTHDAY_THM")
 }
 
 ///|
@@ -408,16 +387,13 @@ fn step_11() -> Unit raise {
   let t211 = @simp.simp_tac(@list.List([@theorems.left_forall_imp_thm(), @theorems.exists_refl()]))
   let t210 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
   let t221 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@arith.lt_exists(), @theorems.left_imp_exists_thm()]))), t210), t211), t212), t213), @tactics.gen_tac), t214), t215), t216), t217), t219), t220)
-  fact_div_simp_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → DIV(FACT(n), FACT(m)) == n * DIV(FACT(n - 1), FACT(m))"), t221))
+  thm_store.set("FACT_DIV_SIMP", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → DIV(FACT(n), FACT(m)) == n * DIV(FACT(n - 1), FACT(m))"), t221))
 }
-
-///|
-let fact_div_simp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_DIV_SIMP")
 
 ///|
 /// `FACT_DIV_SIMP`
 pub fn fact_div_simp() -> @kernel.Thm {
-  fact_div_simp_c.get()
+  thm_store.get("FACT_DIV_SIMP")
 }
 
 ///|
@@ -450,16 +426,13 @@ fn step_12() -> Unit raise {
     })(t225(x226))
   })
   let t242 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t227), t233), t234), t236), t237), t238), t239), t240), t241)
-  birthday_thm_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, HAS_SIZE(s, 23) && HAS_SIZE(t, 365) → 2 * CARD({(f : (_) -> _) | IN(f, op_minus_minus_gt(s, t)) && (∃ x : _, ∃ y : _, IN(x, s) && IN(y, s) && !(x == y) && f(x) == f(y))}) >= CARD(op_minus_minus_gt(s, t))"), t242))
+  thm_store.set("BIRTHDAY_THM_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, HAS_SIZE(s, 23) && HAS_SIZE(t, 365) → 2 * CARD({(f : (_) -> _) | IN(f, op_minus_minus_gt(s, t)) && (∃ x : _, ∃ y : _, IN(x, s) && IN(y, s) && !(x == y) && f(x) == f(y))}) >= CARD(op_minus_minus_gt(s, t))"), t242))
 }
-
-///|
-let birthday_thm_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRTHDAY_THM_EXPLICIT")
 
 ///|
 /// `BIRTHDAY_THM_EXPLICIT`
 pub fn birthday_thm_explicit() -> @kernel.Thm {
-  birthday_thm_explicit_c.get()
+  thm_store.get("BIRTHDAY_THM_EXPLICIT")
 }
 
 ///|

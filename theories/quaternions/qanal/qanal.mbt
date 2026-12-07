@@ -1,6 +1,9 @@
 // Translated from upstream Quaternions/qanal.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Quaternions/qanal")
+
+///|
 /// Quaternions/qanal.hl:7
 fn step_1() -> Unit raise {
   @quaternion.prioritize_quat(())
@@ -11,16 +14,13 @@ fn step_1() -> Unit raise {
 fn step_2() -> Unit raise {
   let t1 = @tactics.conv_tac(@equal.binop_conv(@calc_rat.real_poly_conv))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_sqnorm(), @quaternion.quat_cnj(), @quaternion.quat_mul(), @quaternion.quat_components()])), @tactics.gen_tac), t1), @tactics.refl_tac)
-  quat_sqnorm_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, 4], pow(norm(q), 2) == Re(cnj(q) * q)"), t2))
+  thm_store.set("QUAT_SQNORM_MUL", @tactics.prove(@term_syntax.parse_term("∀ q : Cart[Real, 4], pow(norm(q), 2) == Re(cnj(q) * q)"), t2))
 }
-
-///|
-let quat_sqnorm_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_SQNORM_MUL")
 
 ///|
 /// `QUAT_SQNORM_MUL`
 pub fn quat_sqnorm_mul() -> @kernel.Thm {
-  quat_sqnorm_mul_c.get()
+  thm_store.get("QUAT_SQNORM_MUL")
 }
 
 ///|
@@ -35,16 +35,13 @@ fn step_3() -> Unit raise {
   }, @list.List([@quaternion.quat_pow()])), t6)
   let t8 = @list.List([@simp.rewrite_tac(@list.List([@quaternion.quat_pow(), @quaternion.quat_inv_1()])), t7])
   let t9 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @quaternions_misc.induct_tac), t8)
-  quat_inv_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 4], ∀ n : Num, inv(pow(x, n)) == pow(inv(x), n)"), t9))
+  thm_store.set("QUAT_INV_POW", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 4], ∀ n : Num, inv(pow(x, n)) == pow(inv(x), n)"), t9))
 }
-
-///|
-let quat_inv_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_INV_POW")
 
 ///|
 /// `QUAT_INV_POW`
 pub fn quat_inv_pow() -> @kernel.Thm {
-  quat_inv_pow_c.get()
+  thm_store.get("QUAT_INV_POW")
 }
 
 ///|
@@ -54,16 +51,13 @@ fn step_4() -> Unit raise {
   let t11 = @simp.rewrite_tac(@list.List([@quaternion.quat_mul(), @quaternion.quat_components(), @quaternion.hx_components(), @quaternion.quat_neg_components(), @quaternion.quat_cnj_components(), @qcalc.cnj_quat()]))
   let t10 = @simp.rewrite_tac(@list.List([@quaternion.quat_pow_2(), @quaternion.forall_quat(), @quaternion.quat_eq()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_norm_pow_2()])), t10), t11), t12)
-  quat_norm_img_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 4], Re(x) == real_of_num(0) → pow(x, 2) == -pow(Hx(norm(x)), 2)"), t13))
+  thm_store.set("QUAT_NORM_IMG", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 4], Re(x) == real_of_num(0) → pow(x, 2) == -pow(Hx(norm(x)), 2)"), t13))
 }
-
-///|
-let quat_norm_img_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_NORM_IMG")
 
 ///|
 /// `QUAT_NORM_IMG`
 pub fn quat_norm_img() -> @kernel.Thm {
-  quat_norm_img_c.get()
+  thm_store.get("QUAT_NORM_IMG")
 }
 
 ///|
@@ -79,16 +73,13 @@ fn step_5() -> Unit raise {
     })(((x17 : @kernel.Thm) => @bool.conj(@quaternion.bilinear_quat_mul(), x17))(x18))
   })
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t19), t20)
-  uniform_lim_quat_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 4], ∀ g : (B, A) -> Cart[Real, 4], ∀ l : (B) -> Cart[Real, 4], ∀ m : (B) -> Cart[Real, 4], ∀ b1 : Real, ∀ b2 : Real, eventually((x : A) => ∀ n : B, P(n) → norm(l(n)) <= b1, net) && eventually((x : A) => ∀ n : B, P(n) → norm(m(n)) <= b2, net) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(g(n, x) - m(n)) < e, net)) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) * g(n, x) - l(n) * m(n)) < e, net))"), t21))
+  thm_store.set("UNIFORM_LIM_QUAT_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 4], ∀ g : (B, A) -> Cart[Real, 4], ∀ l : (B) -> Cart[Real, 4], ∀ m : (B) -> Cart[Real, 4], ∀ b1 : Real, ∀ b2 : Real, eventually((x : A) => ∀ n : B, P(n) → norm(l(n)) <= b1, net) && eventually((x : A) => ∀ n : B, P(n) → norm(m(n)) <= b2, net) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(g(n, x) - m(n)) < e, net)) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) * g(n, x) - l(n) * m(n)) < e, net))"), t21))
 }
-
-///|
-let uniform_lim_quat_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORM_LIM_QUAT_MUL")
 
 ///|
 /// `UNIFORM_LIM_QUAT_MUL`
 pub fn uniform_lim_quat_mul() -> @kernel.Thm {
-  uniform_lim_quat_mul_c.get()
+  thm_store.get("UNIFORM_LIM_QUAT_MUL")
 }
 
 ///|
@@ -173,32 +164,26 @@ fn step_6() -> Unit raise {
   let t23 = @tactics.exists_tac(@term_syntax.parse_term("(x : A) => ∀ n : B, (P : (B) -> Bool)(n) → (b : Real) <= norm((l : (B) -> Cart[Real, 4])(n)) && b / real_of_num(2) <= norm((f : (B, A) -> Cart[Real, 4])(n, x)) && norm(f(n, x) - l(n)) < (e : Real) * (pow(b, 2) / real_of_num(2))"))
   let t22 = @tactics.match_mp_tac(@metric.eventually_mono())
   let t89 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t22), t23), t24), t25), @tactics.conj_tac), t88)
-  uniform_lim_quat_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 4], ∀ l : (B) -> Cart[Real, 4], ∀ b : Real, (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && real_of_num(0) < b && eventually((x : A) => ∀ n : B, P(n) → b <= norm(l(n)), net) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(inv(f(n, x)) - inv(l(n))) < e, net))"), t89))
+  thm_store.set("UNIFORM_LIM_QUAT_INV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ P : (B) -> Bool, ∀ f : (B, A) -> Cart[Real, 4], ∀ l : (B) -> Cart[Real, 4], ∀ b : Real, (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(f(n, x) - l(n)) < e, net)) && real_of_num(0) < b && eventually((x : A) => ∀ n : B, P(n) → b <= norm(l(n)), net) → (∀ e : Real, real_of_num(0) < e → eventually((x : A) => ∀ n : B, P(n) → norm(inv(f(n, x)) - inv(l(n))) < e, net))"), t89))
 }
-
-///|
-let uniform_lim_quat_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIFORM_LIM_QUAT_INV")
 
 ///|
 /// `UNIFORM_LIM_QUAT_INV`
 pub fn uniform_lim_quat_inv() -> @kernel.Thm {
-  uniform_lim_quat_inv_c.get()
+  thm_store.get("UNIFORM_LIM_QUAT_INV")
 }
 
 ///|
 /// LIM_QUAT_MUL
 fn step_7() -> Unit raise {
   let t90 = @simp.simp_tac(@list.List([@topology.lim_bilinear(), @quaternion.bilinear_quat_mul()]))
-  lim_quat_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ m : Cart[Real, 4], op_minus_minus_gt(f, l, net) && op_minus_minus_gt(g, m, net) → op_minus_minus_gt((x : A) => f(x) * g(x), l * m, net)"), t90))
+  thm_store.set("LIM_QUAT_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ m : Cart[Real, 4], op_minus_minus_gt(f, l, net) && op_minus_minus_gt(g, m, net) → op_minus_minus_gt((x : A) => f(x) * g(x), l * m, net)"), t90))
 }
-
-///|
-let lim_quat_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_MUL")
 
 ///|
 /// `LIM_QUAT_MUL`
 pub fn lim_quat_mul() -> @kernel.Thm {
-  lim_quat_mul_c.get()
+  thm_store.get("LIM_QUAT_MUL")
 }
 
 ///|
@@ -213,16 +198,13 @@ fn step_8() -> Unit raise {
   let t94 = @term_syntax.parse_term("(x : X) => true")
   let t95 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t94, t93, t92, t91]), uniform_lim_quat_inv()))
   let t99 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t95), t96), t98)
-  lim_quat_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], op_minus_minus_gt(f, l, net) && !(l == Hx(real_of_num(0))) → op_minus_minus_gt((x : A) => inv(f(x)), inv(l), net)"), t99))
+  thm_store.set("LIM_QUAT_INV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], op_minus_minus_gt(f, l, net) && !(l == Hx(real_of_num(0))) → op_minus_minus_gt((x : A) => inv(f(x)), inv(l), net)"), t99))
 }
-
-///|
-let lim_quat_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_INV")
 
 ///|
 /// `LIM_QUAT_INV`
 pub fn lim_quat_inv() -> @kernel.Thm {
-  lim_quat_inv_c.get()
+  thm_store.get("LIM_QUAT_INV")
 }
 
 ///|
@@ -231,48 +213,39 @@ fn step_9() -> Unit raise {
   let t101 = @simp.asm_simp_tac(@list.List([lim_quat_mul(), @quaternion.quat_pow(), @topology.lim_const()]))
   let t100 = @tactics.repeat_tac(@tactics.gen_tac)
   let t102 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), t100), @tactics.disch_tac), @quaternions_misc.induct_tac), t101)
-  lim_quat_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ n : Num, op_minus_minus_gt(f, l, net) → op_minus_minus_gt((x : A) => pow(f(x), n), pow(l, n), net)"), t102))
+  thm_store.set("LIM_QUAT_POW", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ n : Num, op_minus_minus_gt(f, l, net) → op_minus_minus_gt((x : A) => pow(f(x), n), pow(l, n), net)"), t102))
 }
-
-///|
-let lim_quat_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_POW")
 
 ///|
 /// `LIM_QUAT_POW`
 pub fn lim_quat_pow() -> @kernel.Thm {
-  lim_quat_pow_c.get()
+  thm_store.get("LIM_QUAT_POW")
 }
 
 ///|
 /// LIM_QUAT_LMUL
 fn step_10() -> Unit raise {
   let t103 = @simp.simp_tac(@list.List([lim_quat_mul(), @topology.lim_const()]))
-  lim_quat_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, l, (net : Net[A])) → op_minus_minus_gt((x : A) => c * f(x), c * l, net)"), t103))
+  thm_store.set("LIM_QUAT_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, l, (net : Net[A])) → op_minus_minus_gt((x : A) => c * f(x), c * l, net)"), t103))
 }
-
-///|
-let lim_quat_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_LMUL")
 
 ///|
 /// `LIM_QUAT_LMUL`
 pub fn lim_quat_lmul() -> @kernel.Thm {
-  lim_quat_lmul_c.get()
+  thm_store.get("LIM_QUAT_LMUL")
 }
 
 ///|
 /// LIM_QUAT_RMUL
 fn step_11() -> Unit raise {
   let t104 = @simp.simp_tac(@list.List([lim_quat_mul(), @topology.lim_const()]))
-  lim_quat_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, l, (net : Net[A])) → op_minus_minus_gt((x : A) => f(x) * c, l * c, net)"), t104))
+  thm_store.set("LIM_QUAT_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, l, (net : Net[A])) → op_minus_minus_gt((x : A) => f(x) * c, l * c, net)"), t104))
 }
-
-///|
-let lim_quat_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_RMUL")
 
 ///|
 /// `LIM_QUAT_RMUL`
 pub fn lim_quat_rmul() -> @kernel.Thm {
-  lim_quat_rmul_c.get()
+  thm_store.get("LIM_QUAT_RMUL")
 }
 
 ///|
@@ -289,16 +262,13 @@ fn step_12() -> Unit raise {
     })(t108(x109))
   })
   let t112 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t110), t111)
-  lim_null_quat_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => -f(x), Hx(real_of_num(0)), net)"), t112))
+  thm_store.set("LIM_NULL_QUAT_NEG", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => -f(x), Hx(real_of_num(0)), net)"), t112))
 }
-
-///|
-let lim_null_quat_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_NEG")
 
 ///|
 /// `LIM_NULL_QUAT_NEG`
 pub fn lim_null_quat_neg() -> @kernel.Thm {
-  lim_null_quat_neg_c.get()
+  thm_store.get("LIM_NULL_QUAT_NEG")
 }
 
 ///|
@@ -315,16 +285,13 @@ fn step_13() -> Unit raise {
     })(t116(x117))
   })
   let t120 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t118), t119)
-  lim_null_quat_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) + g(x), Hx(real_of_num(0)), net)"), t120))
+  thm_store.set("LIM_NULL_QUAT_ADD", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) + g(x), Hx(real_of_num(0)), net)"), t120))
 }
-
-///|
-let lim_null_quat_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_ADD")
 
 ///|
 /// `LIM_NULL_QUAT_ADD`
 pub fn lim_null_quat_add() -> @kernel.Thm {
-  lim_null_quat_add_c.get()
+  thm_store.get("LIM_NULL_QUAT_ADD")
 }
 
 ///|
@@ -341,16 +308,13 @@ fn step_14() -> Unit raise {
     })(t124(x125))
   })
   let t128 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t126), t127)
-  lim_null_quat_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) - g(x), Hx(real_of_num(0)), net)"), t128))
+  thm_store.set("LIM_NULL_QUAT_SUB", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) - g(x), Hx(real_of_num(0)), net)"), t128))
 }
-
-///|
-let lim_null_quat_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_SUB")
 
 ///|
 /// `LIM_NULL_QUAT_SUB`
 pub fn lim_null_quat_sub() -> @kernel.Thm {
-  lim_null_quat_sub_c.get()
+  thm_store.get("LIM_NULL_QUAT_SUB")
 }
 
 ///|
@@ -367,16 +331,13 @@ fn step_15() -> Unit raise {
     })(t132(x133))
   })
   let t136 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t134), t135)
-  lim_null_quat_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) * g(x), Hx(real_of_num(0)), net)"), t136))
+  thm_store.set("LIM_NULL_QUAT_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) * g(x), Hx(real_of_num(0)), net)"), t136))
 }
-
-///|
-let lim_null_quat_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_MUL")
 
 ///|
 /// `LIM_NULL_QUAT_MUL`
 pub fn lim_null_quat_mul() -> @kernel.Thm {
-  lim_null_quat_mul_c.get()
+  thm_store.get("LIM_NULL_QUAT_MUL")
 }
 
 ///|
@@ -385,16 +346,13 @@ fn step_16() -> Unit raise {
   let t138 = @simp.asm_simp_tac(@list.List([lim_quat_lmul()]))
   let t137 = @tactics.subst1_tac(@qnormalizer.quat_poly(@term_syntax.parse_term("Hx(real_of_num(0)) == (c : Cart[Real, 4]) * Hx(real_of_num(0))")))
   let t139 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t137), t138)
-  lim_null_quat_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => c * f(x), Hx(real_of_num(0)), net)"), t139))
+  thm_store.set("LIM_NULL_QUAT_LMUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => c * f(x), Hx(real_of_num(0)), net)"), t139))
 }
-
-///|
-let lim_null_quat_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_LMUL")
 
 ///|
 /// `LIM_NULL_QUAT_LMUL`
 pub fn lim_null_quat_lmul() -> @kernel.Thm {
-  lim_null_quat_lmul_c.get()
+  thm_store.get("LIM_NULL_QUAT_LMUL")
 }
 
 ///|
@@ -403,16 +361,13 @@ fn step_17() -> Unit raise {
   let t141 = @simp.asm_simp_tac(@list.List([lim_quat_rmul()]))
   let t140 = @tactics.subst1_tac(@qnormalizer.quat_poly(@term_syntax.parse_term("Hx(real_of_num(0)) == Hx(real_of_num(0)) * (c : Cart[Real, 4])")))
   let t142 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t140), t141)
-  lim_null_quat_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) * c, Hx(real_of_num(0)), net)"), t142))
+  thm_store.set("LIM_NULL_QUAT_RMUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ c : Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), net) → op_minus_minus_gt((x : A) => f(x) * c, Hx(real_of_num(0)), net)"), t142))
 }
-
-///|
-let lim_null_quat_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_RMUL")
 
 ///|
 /// `LIM_NULL_QUAT_RMUL`
 pub fn lim_null_quat_rmul() -> @kernel.Thm {
-  lim_null_quat_rmul_c.get()
+  thm_store.get("LIM_NULL_QUAT_RMUL")
 }
 
 ///|
@@ -432,48 +387,39 @@ fn step_18() -> Unit raise {
     })(t149(x150))
   })
   let t153 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t151), t152)
-  lim_null_quat_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ n : Num, op_minus_minus_gt(f, Hx(real_of_num(0)), net) && !(n == 0) → op_minus_minus_gt((x : A) => pow(f(x), n), Hx(real_of_num(0)), net)"), t153))
+  thm_store.set("LIM_NULL_QUAT_POW", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ n : Num, op_minus_minus_gt(f, Hx(real_of_num(0)), net) && !(n == 0) → op_minus_minus_gt((x : A) => pow(f(x), n), Hx(real_of_num(0)), net)"), t153))
 }
-
-///|
-let lim_null_quat_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_POW")
 
 ///|
 /// `LIM_NULL_QUAT_POW`
 pub fn lim_null_quat_pow() -> @kernel.Thm {
-  lim_null_quat_pow_c.get()
+  thm_store.get("LIM_NULL_QUAT_POW")
 }
 
 ///|
 /// LIM_NULL_QUAT_BOUND
 fn step_19() -> Unit raise {
   let t154 = @simp.rewrite_tac(@list.List([@equal.gsym(@quaternion.quat_vec_0()), @topology.lim_transform_bound()]))
-  lim_null_quat_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], eventually((n : A) => norm(f(n)) <= norm(g(n)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt(f, Hx(real_of_num(0)), net)"), t154))
+  thm_store.set("LIM_NULL_QUAT_BOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], eventually((n : A) => norm(f(n)) <= norm(g(n)), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt(f, Hx(real_of_num(0)), net)"), t154))
 }
-
-///|
-let lim_null_quat_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_BOUND")
 
 ///|
 /// `LIM_NULL_QUAT_BOUND`
 pub fn lim_null_quat_bound() -> @kernel.Thm {
-  lim_null_quat_bound_c.get()
+  thm_store.get("LIM_NULL_QUAT_BOUND")
 }
 
 ///|
 /// SUMS_QUAT_0
 fn step_20() -> Unit raise {
   let t155 = @simp.rewrite_tac(@list.List([@equal.gsym(@quaternion.quat_vec_0()), @topology.sums_0()]))
-  sums_quat_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ s : (Num) -> Bool, (∀ n : Num, IN(n, s) → f(n) == Hx(real_of_num(0))) → sums(f, Hx(real_of_num(0)), s)"), t155))
+  thm_store.set("SUMS_QUAT_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ s : (Num) -> Bool, (∀ n : Num, IN(n, s) → f(n) == Hx(real_of_num(0))) → sums(f, Hx(real_of_num(0)), s)"), t155))
 }
-
-///|
-let sums_quat_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_QUAT_0")
 
 ///|
 /// `SUMS_QUAT_0`
 pub fn sums_quat_0() -> @kernel.Thm {
-  sums_quat_0_c.get()
+  thm_store.get("SUMS_QUAT_0")
 }
 
 ///|
@@ -488,16 +434,13 @@ fn step_21() -> Unit raise {
   let t157 = @simp.rewrite_tac(@list.List([@quaternion.quat_norm_mul(), @vectors.lift_cmul()]))
   let t156 = @simp.once_rewrite_tac(@list.List([@topology.lim_null_norm()]))
   let t164 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@quaternion.quat_vec_0())])), t156), t157), t158), t159), t160), t161), t162), t163)
-  lim_null_quat_rmul_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), (net : Net[A])) && eventually((a : A) => norm(g(a)) <= (B : Real), net) → op_minus_minus_gt((z : A) => f(z) * g(z), Hx(real_of_num(0)), net)"), t164))
+  thm_store.set("LIM_NULL_QUAT_RMUL_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], op_minus_minus_gt(f, Hx(real_of_num(0)), (net : Net[A])) && eventually((a : A) => norm(g(a)) <= (B : Real), net) → op_minus_minus_gt((z : A) => f(z) * g(z), Hx(real_of_num(0)), net)"), t164))
 }
-
-///|
-let lim_null_quat_rmul_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_RMUL_BOUNDED")
 
 ///|
 /// `LIM_NULL_QUAT_RMUL_BOUNDED`
 pub fn lim_null_quat_rmul_bounded() -> @kernel.Thm {
-  lim_null_quat_rmul_bounded_c.get()
+  thm_store.get("LIM_NULL_QUAT_RMUL_BOUNDED")
 }
 
 ///|
@@ -514,16 +457,13 @@ fn step_22() -> Unit raise {
   let t166 = @simp.rewrite_tac(@list.List([@quaternion.quat_norm_mul()]))
   let t165 = @simp.once_rewrite_tac(@list.List([@topology.lim_null_norm()]))
   let t175 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@quaternion.quat_vec_0())])), t165), t166), t167), t168), t169), t170), t171), t172), t173), t174)
-  lim_null_quat_lmul_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], eventually((a : A) => norm(f(a)) <= (B : Real), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((z : A) => f(z) * g(z), Hx(real_of_num(0)), net)"), t175))
+  thm_store.set("LIM_NULL_QUAT_LMUL_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], eventually((a : A) => norm(f(a)) <= (B : Real), net) && op_minus_minus_gt(g, Hx(real_of_num(0)), net) → op_minus_minus_gt((z : A) => f(z) * g(z), Hx(real_of_num(0)), net)"), t175))
 }
-
-///|
-let lim_null_quat_lmul_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_NULL_QUAT_LMUL_BOUNDED")
 
 ///|
 /// `LIM_NULL_QUAT_LMUL_BOUNDED`
 pub fn lim_null_quat_lmul_bounded() -> @kernel.Thm {
-  lim_null_quat_lmul_bounded_c.get()
+  thm_store.get("LIM_NULL_QUAT_LMUL_BOUNDED")
 }
 
 ///|
@@ -537,16 +477,13 @@ fn step_23() -> Unit raise {
   let t181 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t180, t179, t178, t177]), @topology.lim_component_ubound()))
   let t176 = @tactics.repeat_tac(@tactics.strip_tac)
   let t183 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_re_def()])), t176), t181), t182)
-  lim_quat_re_ubound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Re(f(x)) <= b, net) → Re(l) <= b"), t183))
+  thm_store.set("LIM_QUAT_RE_UBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Re(f(x)) <= b, net) → Re(l) <= b"), t183))
 }
-
-///|
-let lim_quat_re_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_RE_UBOUND")
 
 ///|
 /// `LIM_QUAT_RE_UBOUND`
 pub fn lim_quat_re_ubound() -> @kernel.Thm {
-  lim_quat_re_ubound_c.get()
+  thm_store.get("LIM_QUAT_RE_UBOUND")
 }
 
 ///|
@@ -560,16 +497,13 @@ fn step_24() -> Unit raise {
   let t189 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t188, t187, t186, t185]), @topology.lim_component_ubound()))
   let t184 = @tactics.repeat_tac(@tactics.strip_tac)
   let t191 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_im1_def()])), t184), t189), t190)
-  lim_im1_ubound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im1(f(x)) <= b, net) → Im1(l) <= b"), t191))
+  thm_store.set("LIM_IM1_UBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im1(f(x)) <= b, net) → Im1(l) <= b"), t191))
 }
-
-///|
-let lim_im1_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM1_UBOUND")
 
 ///|
 /// `LIM_IM1_UBOUND`
 pub fn lim_im1_ubound() -> @kernel.Thm {
-  lim_im1_ubound_c.get()
+  thm_store.get("LIM_IM1_UBOUND")
 }
 
 ///|
@@ -583,16 +517,13 @@ fn step_25() -> Unit raise {
   let t197 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t196, t195, t194, t193]), @topology.lim_component_ubound()))
   let t192 = @tactics.repeat_tac(@tactics.strip_tac)
   let t199 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_im2_def()])), t192), t197), t198)
-  lim_im2_ubound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im2(f(x)) <= b, net) → Im2(l) <= b"), t199))
+  thm_store.set("LIM_IM2_UBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im2(f(x)) <= b, net) → Im2(l) <= b"), t199))
 }
-
-///|
-let lim_im2_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM2_UBOUND")
 
 ///|
 /// `LIM_IM2_UBOUND`
 pub fn lim_im2_ubound() -> @kernel.Thm {
-  lim_im2_ubound_c.get()
+  thm_store.get("LIM_IM2_UBOUND")
 }
 
 ///|
@@ -606,31 +537,25 @@ fn step_26() -> Unit raise {
   let t205 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t204, t203, t202, t201]), @topology.lim_component_ubound()))
   let t200 = @tactics.repeat_tac(@tactics.strip_tac)
   let t207 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_im3_def()])), t200), t205), t206)
-  lim_im3_ubound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im3(f(x)) <= b, net) → Im3(l) <= b"), t207))
+  thm_store.set("LIM_IM3_UBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => Im3(f(x)) <= b, net) → Im3(l) <= b"), t207))
 }
-
-///|
-let lim_im3_ubound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM3_UBOUND")
 
 ///|
 /// `LIM_IM3_UBOUND`
 pub fn lim_im3_ubound() -> @kernel.Thm {
-  lim_im3_ubound_c.get()
+  thm_store.get("LIM_IM3_UBOUND")
 }
 
 ///|
 /// QUAT_LIM_UBOUND_COMPONENTS
 fn step_27() -> Unit raise {
-  quat_lim_ubound_components_c.set(@lib.end_itlist(@bool.conj, @list.List([lim_quat_re_ubound(), lim_im1_ubound(), lim_im2_ubound(), lim_im3_ubound()])))
+  thm_store.set("QUAT_LIM_UBOUND_COMPONENTS", @lib.end_itlist(@bool.conj, @list.List([lim_quat_re_ubound(), lim_im1_ubound(), lim_im2_ubound(), lim_im3_ubound()])))
 }
-
-///|
-let quat_lim_ubound_components_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_LIM_UBOUND_COMPONENTS")
 
 ///|
 /// `QUAT_LIM_UBOUND_COMPONENTS`
 pub fn quat_lim_ubound_components() -> @kernel.Thm {
-  quat_lim_ubound_components_c.get()
+  thm_store.get("QUAT_LIM_UBOUND_COMPONENTS")
 }
 
 ///|
@@ -644,16 +569,13 @@ fn step_28() -> Unit raise {
   let t213 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t212, t211, t210, t209]), @topology.lim_component_lbound()))
   let t208 = @tactics.repeat_tac(@tactics.strip_tac)
   let t215 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_re_def()])), t208), t213), t214)
-  lim_quat_re_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Re(f(x)), net) → b <= Re(l)"), t215))
+  thm_store.set("LIM_QUAT_RE_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Re(f(x)), net) → b <= Re(l)"), t215))
 }
-
-///|
-let lim_quat_re_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_QUAT_RE_LBOUND")
 
 ///|
 /// `LIM_QUAT_RE_LBOUND`
 pub fn lim_quat_re_lbound() -> @kernel.Thm {
-  lim_quat_re_lbound_c.get()
+  thm_store.get("LIM_QUAT_RE_LBOUND")
 }
 
 ///|
@@ -667,16 +589,13 @@ fn step_29() -> Unit raise {
   let t221 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t220, t219, t218, t217]), @topology.lim_component_lbound()))
   let t216 = @tactics.repeat_tac(@tactics.strip_tac)
   let t223 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_im1_def()])), t216), t221), t222)
-  lim_im1_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im1(f(x)), net) → b <= Im1(l)"), t223))
+  thm_store.set("LIM_IM1_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im1(f(x)), net) → b <= Im1(l)"), t223))
 }
-
-///|
-let lim_im1_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM1_LBOUND")
 
 ///|
 /// `LIM_IM1_LBOUND`
 pub fn lim_im1_lbound() -> @kernel.Thm {
-  lim_im1_lbound_c.get()
+  thm_store.get("LIM_IM1_LBOUND")
 }
 
 ///|
@@ -690,16 +609,13 @@ fn step_30() -> Unit raise {
   let t229 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t228, t227, t226, t225]), @topology.lim_component_lbound()))
   let t224 = @tactics.repeat_tac(@tactics.strip_tac)
   let t231 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_im2_def()])), t224), t229), t230)
-  lim_im2_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im2(f(x)), net) → b <= Im2(l)"), t231))
+  thm_store.set("LIM_IM2_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im2(f(x)), net) → b <= Im2(l)"), t231))
 }
-
-///|
-let lim_im2_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM2_LBOUND")
 
 ///|
 /// `LIM_IM2_LBOUND`
 pub fn lim_im2_lbound() -> @kernel.Thm {
-  lim_im2_lbound_c.get()
+  thm_store.get("LIM_IM2_LBOUND")
 }
 
 ///|
@@ -713,31 +629,25 @@ fn step_31() -> Unit raise {
   let t237 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(net : Net[A])"), t236, t235, t234, t233]), @topology.lim_component_lbound()))
   let t232 = @tactics.repeat_tac(@tactics.strip_tac)
   let t239 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@quaternion.quat_im3_def()])), t232), t237), t238)
-  lim_im3_lbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im3(f(x)), net) → b <= Im3(l)"), t239))
+  thm_store.set("LIM_IM3_LBOUND", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ b : Real, !trivial_limit(net) && op_minus_minus_gt(f, l, net) && eventually((x : A) => b <= Im3(f(x)), net) → b <= Im3(l)"), t239))
 }
-
-///|
-let lim_im3_lbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIM_IM3_LBOUND")
 
 ///|
 /// `LIM_IM3_LBOUND`
 pub fn lim_im3_lbound() -> @kernel.Thm {
-  lim_im3_lbound_c.get()
+  thm_store.get("LIM_IM3_LBOUND")
 }
 
 ///|
 /// QUAT_LIM_LBOUND_COMPONENTS
 fn step_32() -> Unit raise {
-  quat_lim_lbound_components_c.set(@lib.end_itlist(@bool.conj, @list.List([lim_quat_re_lbound(), lim_im1_lbound(), lim_im2_lbound(), lim_im3_lbound()])))
+  thm_store.set("QUAT_LIM_LBOUND_COMPONENTS", @lib.end_itlist(@bool.conj, @list.List([lim_quat_re_lbound(), lim_im1_lbound(), lim_im2_lbound(), lim_im3_lbound()])))
 }
-
-///|
-let quat_lim_lbound_components_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QUAT_LIM_LBOUND_COMPONENTS")
 
 ///|
 /// `QUAT_LIM_LBOUND_COMPONENTS`
 pub fn quat_lim_lbound_components() -> @kernel.Thm {
-  quat_lim_lbound_components_c.get()
+  thm_store.get("QUAT_LIM_LBOUND_COMPONENTS")
 }
 
 ///|
@@ -753,16 +663,13 @@ fn step_33() -> Unit raise {
   let t241 = @simp.asm_rewrite_tac(@list.List([]))
   let t240 = @tactics.match_mp_tac(@topology.series_linear())
   let t247 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t240), t241), t245), t246)
-  series_quat_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => c * f(x), c * l, s)"), t247))
+  thm_store.set("SERIES_QUAT_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => c * f(x), c * l, s)"), t247))
 }
-
-///|
-let series_quat_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_QUAT_LMUL")
 
 ///|
 /// `SERIES_QUAT_LMUL`
 pub fn series_quat_lmul() -> @kernel.Thm {
-  series_quat_lmul_c.get()
+  thm_store.get("SERIES_QUAT_LMUL")
 }
 
 ///|
@@ -783,16 +690,13 @@ fn step_34() -> Unit raise {
     @tactics.then_tac(@tactics.mp_tac(th), t250)
   })
   let t259 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t251), t252), t253), t257), t258)
-  series_quat_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => f(x) * c, l * c, s)"), t259))
+  thm_store.set("SERIES_QUAT_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ l : Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, sums(f, l, s) → sums((x : Num) => f(x) * c, l * c, s)"), t259))
 }
-
-///|
-let series_quat_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_QUAT_RMUL")
 
 ///|
 /// `SERIES_QUAT_RMUL`
 pub fn series_quat_rmul() -> @kernel.Thm {
-  series_quat_rmul_c.get()
+  thm_store.get("SERIES_QUAT_RMUL")
 }
 
 ///|
@@ -800,16 +704,13 @@ pub fn series_quat_rmul() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t260 = @meson.meson_tac(@list.List([series_quat_lmul()]))
   let t261 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.summable()])), t260)
-  summable_quat_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => c * f(x))"), t261))
+  thm_store.set("SUMMABLE_QUAT_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => c * f(x))"), t261))
 }
-
-///|
-let summable_quat_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_QUAT_LMUL")
 
 ///|
 /// `SUMMABLE_QUAT_LMUL`
 pub fn summable_quat_lmul() -> @kernel.Thm {
-  summable_quat_lmul_c.get()
+  thm_store.get("SUMMABLE_QUAT_LMUL")
 }
 
 ///|
@@ -817,96 +718,78 @@ pub fn summable_quat_lmul() -> @kernel.Thm {
 fn step_36() -> Unit raise {
   let t262 = @meson.meson_tac(@list.List([series_quat_rmul()]))
   let t263 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.summable()])), t262)
-  summable_quat_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => f(x) * c)"), t263))
+  thm_store.set("SUMMABLE_QUAT_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Cart[Real, 4], ∀ c : Cart[Real, 4], ∀ s : (Num) -> Bool, summable(s, f) → summable(s, (x : Num) => f(x) * c)"), t263))
 }
-
-///|
-let summable_quat_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_QUAT_RMUL")
 
 ///|
 /// `SUMMABLE_QUAT_RMUL`
 pub fn summable_quat_rmul() -> @kernel.Thm {
-  summable_quat_rmul_c.get()
+  thm_store.get("SUMMABLE_QUAT_RMUL")
 }
 
 ///|
 /// CONTINUOUS_QUAT_MUL
 fn step_37() -> Unit raise {
   let t264 = @simp.simp_tac(@list.List([@topology.continuous(), lim_quat_mul()]))
-  continuous_quat_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], continuous(f, net) && continuous(g, net) → continuous((x : A) => f(x) * g(x), net)"), t264))
+  thm_store.set("CONTINUOUS_QUAT_MUL", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ g : (A) -> Cart[Real, 4], continuous(f, net) && continuous(g, net) → continuous((x : A) => f(x) * g(x), net)"), t264))
 }
-
-///|
-let continuous_quat_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_QUAT_MUL")
 
 ///|
 /// `CONTINUOUS_QUAT_MUL`
 pub fn continuous_quat_mul() -> @kernel.Thm {
-  continuous_quat_mul_c.get()
+  thm_store.get("CONTINUOUS_QUAT_MUL")
 }
 
 ///|
 /// CONTINUOUS_QUAT_INV
 fn step_38() -> Unit raise {
   let t265 = @simp.simp_tac(@list.List([@topology.continuous(), lim_quat_inv()]))
-  continuous_quat_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], continuous(f, net) && !(f(netlimit(net)) == Hx(real_of_num(0))) → continuous((x : A) => inv(f(x)), net)"), t265))
+  thm_store.set("CONTINUOUS_QUAT_INV", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], continuous(f, net) && !(f(netlimit(net)) == Hx(real_of_num(0))) → continuous((x : A) => inv(f(x)), net)"), t265))
 }
-
-///|
-let continuous_quat_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_QUAT_INV")
 
 ///|
 /// `CONTINUOUS_QUAT_INV`
 pub fn continuous_quat_inv() -> @kernel.Thm {
-  continuous_quat_inv_c.get()
+  thm_store.get("CONTINUOUS_QUAT_INV")
 }
 
 ///|
 /// CONTINUOUS_QUAT_POW
 fn step_39() -> Unit raise {
   let t266 = @simp.simp_tac(@list.List([@topology.continuous(), lim_quat_pow()]))
-  continuous_quat_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ n : Num, continuous(f, net) → continuous((x : A) => pow(f(x), n), net)"), t266))
+  thm_store.set("CONTINUOUS_QUAT_POW", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, 4], ∀ n : Num, continuous(f, net) → continuous((x : A) => pow(f(x), n), net)"), t266))
 }
-
-///|
-let continuous_quat_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_QUAT_POW")
 
 ///|
 /// `CONTINUOUS_QUAT_POW`
 pub fn continuous_quat_pow() -> @kernel.Thm {
-  continuous_quat_pow_c.get()
+  thm_store.get("CONTINUOUS_QUAT_POW")
 }
 
 ///|
 /// CONTINUOUS_QUAT_INV_WITHIN
 fn step_40() -> Unit raise {
   let t267 = @meson.meson_tac(@list.List([continuous_quat_inv(), @topology.continuous_trivial_limit(), @topology.netlimit_within()]))
-  continuous_quat_inv_within_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], continuous(f, within(at(a), s)) && !(f(a) == Hx(real_of_num(0))) → continuous((x : Cart[Real, N]) => inv(f(x)), within(at(a), s))"), t267))
+  thm_store.set("CONTINUOUS_QUAT_INV_WITHIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], continuous(f, within(at(a), s)) && !(f(a) == Hx(real_of_num(0))) → continuous((x : Cart[Real, N]) => inv(f(x)), within(at(a), s))"), t267))
 }
-
-///|
-let continuous_quat_inv_within_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_QUAT_INV_WITHIN")
 
 ///|
 /// `CONTINUOUS_QUAT_INV_WITHIN`
 pub fn continuous_quat_inv_within() -> @kernel.Thm {
-  continuous_quat_inv_within_c.get()
+  thm_store.get("CONTINUOUS_QUAT_INV_WITHIN")
 }
 
 ///|
 /// CONTINUOUS_QUAT_INV_AT
 fn step_41() -> Unit raise {
   let t268 = @simp.simp_tac(@list.List([continuous_quat_inv(), @topology.netlimit_at()]))
-  continuous_quat_inv_at_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ a : Cart[Real, N], continuous(f, at(a)) && !(f(a) == Hx(real_of_num(0))) → continuous((x : Cart[Real, N]) => inv(f(x)), at(a))"), t268))
+  thm_store.set("CONTINUOUS_QUAT_INV_AT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ a : Cart[Real, N], continuous(f, at(a)) && !(f(a) == Hx(real_of_num(0))) → continuous((x : Cart[Real, N]) => inv(f(x)), at(a))"), t268))
 }
-
-///|
-let continuous_quat_inv_at_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_QUAT_INV_AT")
 
 ///|
 /// `CONTINUOUS_QUAT_INV_AT`
 pub fn continuous_quat_inv_at() -> @kernel.Thm {
-  continuous_quat_inv_at_c.get()
+  thm_store.get("CONTINUOUS_QUAT_INV_AT")
 }
 
 ///|
@@ -914,16 +797,13 @@ pub fn continuous_quat_inv_at() -> @kernel.Thm {
 fn step_42() -> Unit raise {
   let t269 = @simp.simp_tac(@list.List([continuous_quat_mul()]))
   let t270 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_eq_continuous_within()])), t269)
-  continuous_on_quat_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ g : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) && continuous_on(g, s) → continuous_on((x : Cart[Real, N]) => f(x) * g(x), s)"), t270))
+  thm_store.set("CONTINUOUS_ON_QUAT_MUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ g : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) && continuous_on(g, s) → continuous_on((x : Cart[Real, N]) => f(x) * g(x), s)"), t270))
 }
-
-///|
-let continuous_on_quat_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_QUAT_MUL")
 
 ///|
 /// `CONTINUOUS_ON_QUAT_MUL`
 pub fn continuous_on_quat_mul() -> @kernel.Thm {
-  continuous_on_quat_mul_c.get()
+  thm_store.get("CONTINUOUS_ON_QUAT_MUL")
 }
 
 ///|
@@ -931,16 +811,13 @@ pub fn continuous_on_quat_mul() -> @kernel.Thm {
 fn step_43() -> Unit raise {
   let t271 = @simp.simp_tac(@list.List([lim_quat_mul(), @topology.lim_const()]))
   let t272 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_v1()])), t271)
-  continuous_on_quat_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => (c : Cart[Real, 4]) * f(x), s)"), t272))
+  thm_store.set("CONTINUOUS_ON_QUAT_LMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => (c : Cart[Real, 4]) * f(x), s)"), t272))
 }
-
-///|
-let continuous_on_quat_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_QUAT_LMUL")
 
 ///|
 /// `CONTINUOUS_ON_QUAT_LMUL`
 pub fn continuous_on_quat_lmul() -> @kernel.Thm {
-  continuous_on_quat_lmul_c.get()
+  thm_store.get("CONTINUOUS_ON_QUAT_LMUL")
 }
 
 ///|
@@ -948,48 +825,39 @@ pub fn continuous_on_quat_lmul() -> @kernel.Thm {
 fn step_44() -> Unit raise {
   let t273 = @simp.simp_tac(@list.List([lim_quat_mul(), @topology.lim_const()]))
   let t274 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_on_v1()])), t273)
-  continuous_on_quat_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => f(x) * (c : Cart[Real, 4]), s)"), t274))
+  thm_store.set("CONTINUOUS_ON_QUAT_RMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => f(x) * (c : Cart[Real, 4]), s)"), t274))
 }
-
-///|
-let continuous_on_quat_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_QUAT_RMUL")
 
 ///|
 /// `CONTINUOUS_ON_QUAT_RMUL`
 pub fn continuous_on_quat_rmul() -> @kernel.Thm {
-  continuous_on_quat_rmul_c.get()
+  thm_store.get("CONTINUOUS_ON_QUAT_RMUL")
 }
 
 ///|
 /// CONTINUOUS_ON_QUAT_INV
 fn step_45() -> Unit raise {
   let t275 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_quat_inv_within()]))
-  continuous_on_quat_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], continuous_on(f, (s : (Cart[Real, N]) -> Bool)) && (∀ x : Cart[Real, N], IN(x, s) → !(f(x) == Hx(real_of_num(0)))) → continuous_on((x : Cart[Real, N]) => inv(f(x)), s)"), t275))
+  thm_store.set("CONTINUOUS_ON_QUAT_INV", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], continuous_on(f, (s : (Cart[Real, N]) -> Bool)) && (∀ x : Cart[Real, N], IN(x, s) → !(f(x) == Hx(real_of_num(0)))) → continuous_on((x : Cart[Real, N]) => inv(f(x)), s)"), t275))
 }
-
-///|
-let continuous_on_quat_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_QUAT_INV")
 
 ///|
 /// `CONTINUOUS_ON_QUAT_INV`
 pub fn continuous_on_quat_inv() -> @kernel.Thm {
-  continuous_on_quat_inv_c.get()
+  thm_store.get("CONTINUOUS_ON_QUAT_INV")
 }
 
 ///|
 /// CONTINUOUS_ON_QUAT_POW
 fn step_46() -> Unit raise {
   let t276 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_quat_pow()]))
-  continuous_on_quat_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ n : Num, ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => pow(f(x), n), s)"), t276))
+  thm_store.set("CONTINUOUS_ON_QUAT_POW", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, 4], ∀ n : Num, ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => pow(f(x), n), s)"), t276))
 }
-
-///|
-let continuous_on_quat_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_QUAT_POW")
 
 ///|
 /// `CONTINUOUS_ON_QUAT_POW`
 pub fn continuous_on_quat_pow() -> @kernel.Thm {
-  continuous_on_quat_pow_c.get()
+  thm_store.get("CONTINUOUS_ON_QUAT_POW")
 }
 
 ///|
@@ -997,48 +865,39 @@ pub fn continuous_on_quat_pow() -> @kernel.Thm {
 fn step_47() -> Unit raise {
   let t277 = @meson.meson_tac(@list.List([@vectors.norm_arith(@term_syntax.parse_term("norm((a : Cart[Real, N]) - (b : Cart[Real, N])) < (d : Real) → abs(norm(a) - norm(b)) < d"))]))
   let t278 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous_at_v1(), @vectors.dist(), @equal.gsym(@quaternion.hx_sub()), @quaternion.norm_hx()])), t277)
-  continuous_at_hx_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Hx(norm(z)), at(z))"), t278))
+  thm_store.set("CONTINUOUS_AT_HX_NORM", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Hx(norm(z)), at(z))"), t278))
 }
-
-///|
-let continuous_at_hx_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_HX_NORM")
 
 ///|
 /// `CONTINUOUS_AT_HX_NORM`
 pub fn continuous_at_hx_norm() -> @kernel.Thm {
-  continuous_at_hx_norm_c.get()
+  thm_store.get("CONTINUOUS_AT_HX_NORM")
 }
 
 ///|
 /// CONTINUOUS_WITHIN_HX_NORM
 fn step_48() -> Unit raise {
   let t279 = @simp.simp_tac(@list.List([continuous_at_hx_norm(), @topology.continuous_at_within()]))
-  continuous_within_hx_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Hx(norm(z)), within(at(z), s))"), t279))
+  thm_store.set("CONTINUOUS_WITHIN_HX_NORM", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Hx(norm(z)), within(at(z), s))"), t279))
 }
-
-///|
-let continuous_within_hx_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_WITHIN_HX_NORM")
 
 ///|
 /// `CONTINUOUS_WITHIN_HX_NORM`
 pub fn continuous_within_hx_norm() -> @kernel.Thm {
-  continuous_within_hx_norm_c.get()
+  thm_store.get("CONTINUOUS_WITHIN_HX_NORM")
 }
 
 ///|
 /// CONTINUOUS_ON_HX_NORM
 fn step_49() -> Unit raise {
   let t280 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_within_hx_norm()]))
-  continuous_on_hx_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, continuous_on((z : Cart[Real, N]) => Hx(norm(z)), s)"), t280))
+  thm_store.set("CONTINUOUS_ON_HX_NORM", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, continuous_on((z : Cart[Real, N]) => Hx(norm(z)), s)"), t280))
 }
-
-///|
-let continuous_on_hx_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_HX_NORM")
 
 ///|
 /// `CONTINUOUS_ON_HX_NORM`
 pub fn continuous_on_hx_norm() -> @kernel.Thm {
-  continuous_on_hx_norm_c.get()
+  thm_store.get("CONTINUOUS_ON_HX_NORM")
 }
 
 ///|
@@ -1047,48 +906,39 @@ fn step_50() -> Unit raise {
   let t282 = @simp.rewrite_tac(@list.List([@vectors.linear(), @vectors.dot_radd(), @vectors.dot_rmul(), @quaternion.hx_add(), @quaternion.quat_cmul(), @quaternion.hx_mul()]))
   let t281 = @tactics.match_mp_tac(@topology.linear_continuous_at())
   let t283 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t281), t282)
-  continuous_at_hx_dot_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Hx(dot(c, z)), at(z))"), t283))
+  thm_store.set("CONTINUOUS_AT_HX_DOT", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], continuous((z : Cart[Real, N]) => Hx(dot(c, z)), at(z))"), t283))
 }
-
-///|
-let continuous_at_hx_dot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_HX_DOT")
 
 ///|
 /// `CONTINUOUS_AT_HX_DOT`
 pub fn continuous_at_hx_dot() -> @kernel.Thm {
-  continuous_at_hx_dot_c.get()
+  thm_store.get("CONTINUOUS_AT_HX_DOT")
 }
 
 ///|
 /// CONTINUOUS_WITHIN_HX_DOT
 fn step_51() -> Unit raise {
   let t284 = @simp.simp_tac(@list.List([continuous_at_hx_dot(), @topology.continuous_at_within()]))
-  continuous_within_hx_dot_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Hx(dot(c, z)), within(at(z), s))"), t284))
+  thm_store.set("CONTINUOUS_WITHIN_HX_DOT", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, N], ∀ z : Cart[Real, N], ∀ s : (Cart[Real, N]) -> Bool, continuous((z : Cart[Real, N]) => Hx(dot(c, z)), within(at(z), s))"), t284))
 }
-
-///|
-let continuous_within_hx_dot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_WITHIN_HX_DOT")
 
 ///|
 /// `CONTINUOUS_WITHIN_HX_DOT`
 pub fn continuous_within_hx_dot() -> @kernel.Thm {
-  continuous_within_hx_dot_c.get()
+  thm_store.get("CONTINUOUS_WITHIN_HX_DOT")
 }
 
 ///|
 /// CONTINUOUS_ON_HX_DOT
 fn step_52() -> Unit raise {
   let t285 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_within_hx_dot()]))
-  continuous_on_hx_dot_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, N], continuous_on((z : Cart[Real, N]) => Hx(dot(c, z)), s)"), t285))
+  thm_store.set("CONTINUOUS_ON_HX_DOT", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ c : Cart[Real, N], continuous_on((z : Cart[Real, N]) => Hx(dot(c, z)), s)"), t285))
 }
-
-///|
-let continuous_on_hx_dot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_HX_DOT")
 
 ///|
 /// `CONTINUOUS_ON_HX_DOT`
 pub fn continuous_on_hx_dot() -> @kernel.Thm {
-  continuous_on_hx_dot_c.get()
+  thm_store.get("CONTINUOUS_ON_HX_DOT")
 }
 
 ///|
@@ -1098,32 +948,26 @@ fn step_53() -> Unit raise {
   let t286 = @equal.gsym(@vectors.drop_sub())
   let t287 = @simp.rewrite_tac(@list.List([@vectors.dist(), @equal.gsym(@quaternion.hx_sub()), @quaternion.norm_hx(), t286]))
   let t289 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous(), @topology.tendsto()])), t287), t288)
-  continuous_hx_drop_c.set(@tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, Unit], continuous(f, net) → continuous((x : A) => Hx(drop(f(x))), net)"), t289))
+  thm_store.set("CONTINUOUS_HX_DROP", @tactics.prove(@term_syntax.parse_term("∀ net : Net[A], ∀ f : (A) -> Cart[Real, Unit], continuous(f, net) → continuous((x : A) => Hx(drop(f(x))), net)"), t289))
 }
-
-///|
-let continuous_hx_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_HX_DROP")
 
 ///|
 /// `CONTINUOUS_HX_DROP`
 pub fn continuous_hx_drop() -> @kernel.Thm {
-  continuous_hx_drop_c.get()
+  thm_store.get("CONTINUOUS_HX_DROP")
 }
 
 ///|
 /// CONTINUOUS_ON_HX_DROP
 fn step_54() -> Unit raise {
   let t290 = @simp.simp_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_hx_drop()]))
-  continuous_on_hx_drop_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, Unit], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => Hx(drop(f(x))), s)"), t290))
+  thm_store.set("CONTINUOUS_ON_HX_DROP", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, Unit], ∀ s : (Cart[Real, N]) -> Bool, continuous_on(f, s) → continuous_on((x : Cart[Real, N]) => Hx(drop(f(x))), s)"), t290))
 }
-
-///|
-let continuous_on_hx_drop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_HX_DROP")
 
 ///|
 /// `CONTINUOUS_ON_HX_DROP`
 pub fn continuous_on_hx_drop() -> @kernel.Thm {
-  continuous_on_hx_drop_c.get()
+  thm_store.get("CONTINUOUS_ON_HX_DROP")
 }
 
 ///|
@@ -1132,48 +976,39 @@ fn step_55() -> Unit raise {
   let t292 = @simp.rewrite_tac(@list.List([@quaternion.norm_hx(), @vectors.norm_lift()]))
   let t291 = @equal.gsym(@vectors.lift_sub())
   let t293 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@topology.continuous(), @topology.tendsto(), @vectors.dist(), @equal.gsym(@quaternion.hx_sub()), t291])), t292)
-  continuous_hx_lift_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, continuous((x : A) => Hx(f(x)), (net : Net[A])) == continuous((x : A) => lift(f(x)), net)"), t293))
+  thm_store.set("CONTINUOUS_HX_LIFT", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, continuous((x : A) => Hx(f(x)), (net : Net[A])) == continuous((x : A) => lift(f(x)), net)"), t293))
 }
-
-///|
-let continuous_hx_lift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_HX_LIFT")
 
 ///|
 /// `CONTINUOUS_HX_LIFT`
 pub fn continuous_hx_lift() -> @kernel.Thm {
-  continuous_hx_lift_c.get()
+  thm_store.get("CONTINUOUS_HX_LIFT")
 }
 
 ///|
 /// CONTINUOUS_ON_HX_LIFT
 fn step_56() -> Unit raise {
   let t294 = @simp.rewrite_tac(@list.List([@topology.continuous_on_eq_continuous_within(), continuous_hx_lift()]))
-  continuous_on_hx_lift_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ s : (Cart[Real, N]) -> Bool, continuous_on((x : Cart[Real, N]) => Hx(f(x)), s) == continuous_on((x : Cart[Real, N]) => lift(f(x)), s)"), t294))
+  thm_store.set("CONTINUOUS_ON_HX_LIFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Real, ∀ s : (Cart[Real, N]) -> Bool, continuous_on((x : Cart[Real, N]) => Hx(f(x)), s) == continuous_on((x : Cart[Real, N]) => lift(f(x)), s)"), t294))
 }
-
-///|
-let continuous_on_hx_lift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_HX_LIFT")
 
 ///|
 /// `CONTINUOUS_ON_HX_LIFT`
 pub fn continuous_on_hx_lift() -> @kernel.Thm {
-  continuous_on_hx_lift_c.get()
+  thm_store.get("CONTINUOUS_ON_HX_LIFT")
 }
 
 ///|
 /// LINEAR_QUAT_COMPONENTS
 fn step_57() -> Unit raise {
   let t295 = @simp.rewrite_tac(@list.List([@vectors.linear(), @trivia.o_thm(), @quaternion.quat_add_components(), @quaternion.quat_cmul_components(), @quaternion.hx_add(), @quaternion.hx_mul(), @quaternion.quat_cmul()]))
-  linear_quat_components_c.set(@tactics.prove(@term_syntax.parse_term("(linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Re)) && (linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Im1)) && (linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Im2)) && (linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Im3))"), t295))
+  thm_store.set("LINEAR_QUAT_COMPONENTS", @tactics.prove(@term_syntax.parse_term("(linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Re)) && (linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Im1)) && (linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Im2)) && (linear : ((Cart[Real, 4]) -> Cart[Real, 4]) -> Bool)((o : ((Real) -> Cart[Real, 4], (Cart[Real, 4]) -> Real, Cart[Real, 4]) -> Cart[Real, 4])(Hx, Im3))"), t295))
 }
-
-///|
-let linear_quat_components_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_QUAT_COMPONENTS")
 
 ///|
 /// `LINEAR_QUAT_COMPONENTS`
 pub fn linear_quat_components() -> @kernel.Thm {
-  linear_quat_components_c.get()
+  thm_store.get("LINEAR_QUAT_COMPONENTS")
 }
 
 ///|
@@ -1182,16 +1017,13 @@ fn step_58() -> Unit raise {
   let t297 = @simp.rewrite_tac(@list.List([linear_quat_components()]))
   let t296 = @tactics.match_mp_tac(@topology.linear_continuous_at())
   let t298 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t296), t297)
-  continuous_at_quat_components_c.set(@tactics.prove(@term_syntax.parse_term("(∀ q : Cart[Real, 4], continuous(o(Hx, Re), at(q))) && (∀ q : Cart[Real, 4], continuous(o(Hx, Im1), at(q))) && (∀ q : Cart[Real, 4], continuous(o(Hx, Im2), at(q))) && (∀ q : Cart[Real, 4], continuous(o(Hx, Im3), at(q)))"), t298))
+  thm_store.set("CONTINUOUS_AT_QUAT_COMPONENTS", @tactics.prove(@term_syntax.parse_term("(∀ q : Cart[Real, 4], continuous(o(Hx, Re), at(q))) && (∀ q : Cart[Real, 4], continuous(o(Hx, Im1), at(q))) && (∀ q : Cart[Real, 4], continuous(o(Hx, Im2), at(q))) && (∀ q : Cart[Real, 4], continuous(o(Hx, Im3), at(q)))"), t298))
 }
-
-///|
-let continuous_at_quat_components_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_AT_QUAT_COMPONENTS")
 
 ///|
 /// `CONTINUOUS_AT_QUAT_COMPONENTS`
 pub fn continuous_at_quat_components() -> @kernel.Thm {
-  continuous_at_quat_components_c.get()
+  thm_store.get("CONTINUOUS_AT_QUAT_COMPONENTS")
 }
 
 ///|
@@ -1200,16 +1032,13 @@ fn step_59() -> Unit raise {
   let t300 = @simp.rewrite_tac(@list.List([linear_quat_components()]))
   let t299 = @tactics.match_mp_tac(@topology.linear_continuous_on())
   let t301 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t299), t300)
-  continuous_on_quat_components_c.set(@tactics.prove(@term_syntax.parse_term("(∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Re), s)) && (∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Im1), s)) && (∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Im2), s)) && (∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Im3), s))"), t301))
+  thm_store.set("CONTINUOUS_ON_QUAT_COMPONENTS", @tactics.prove(@term_syntax.parse_term("(∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Re), s)) && (∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Im1), s)) && (∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Im2), s)) && (∀ s : (Cart[Real, 4]) -> Bool, continuous_on(o(Hx, Im3), s))"), t301))
 }
-
-///|
-let continuous_on_quat_components_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_ON_QUAT_COMPONENTS")
 
 ///|
 /// `CONTINUOUS_ON_QUAT_COMPONENTS`
 pub fn continuous_on_quat_components() -> @kernel.Thm {
-  continuous_on_quat_components_c.get()
+  thm_store.get("CONTINUOUS_ON_QUAT_COMPONENTS")
 }
 
 ///|

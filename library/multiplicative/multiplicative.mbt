@@ -1,9 +1,12 @@
 // Translated from upstream Library/multiplicative.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/multiplicative")
+
+///|
 /// multiplicative
 fn step_1() -> Unit raise {
-  multiplicative_c.set(
+  thm_store.set("multiplicative",
     @pair.new_definition(
       @term_syntax.parse_term("(multiplicative : ((Num) -> Num) -> Bool)((f : (Num) -> Num)) == (f(1) == 1 && (∀ m : Num, ∀ n : Num, coprime((m, n)) → f(m * n) == f(m) * f(n)))"),
     ),
@@ -11,32 +14,24 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let multiplicative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multiplicative")
-
-///|
 /// `multiplicative`
 pub fn multiplicative() -> @kernel.Thm {
-  multiplicative_c.get()
+  thm_store.get("multiplicative")
 }
 
 ///|
 /// MULTIPLICATIVE_1
 fn step_2() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([multiplicative()]))
-  multiplicative_1_c.set(
+  thm_store.set("MULTIPLICATIVE_1",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, multiplicative(f) → f(1) == 1"), t1),
   )
 }
 
 ///|
-let multiplicative_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_1",
-)
-
-///|
 /// `MULTIPLICATIVE_1`
 pub fn multiplicative_1() -> @kernel.Thm {
-  multiplicative_1_c.get()
+  thm_store.get("MULTIPLICATIVE_1")
 }
 
 ///|
@@ -92,7 +87,7 @@ fn step_3() -> Unit raise {
     ),
     t10,
   )
-  multiplicative_v1_c.set(
+  thm_store.set("MULTIPLICATIVE",
     @tactics.prove(
       @term_syntax.parse_term("multiplicative((f : (Num) -> Num)) == (f(1) == 1 && (∀ m : Num, ∀ n : Num, !(m == 0) && !(n == 0) && coprime((m, n)) → f(m * n) == f(m) * f(n)))"),
       t11,
@@ -101,14 +96,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let multiplicative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE",
-)
-
-///|
 /// `MULTIPLICATIVE`
 pub fn multiplicative_v1() -> @kernel.Thm {
-  multiplicative_v1_c.get()
+  thm_store.get("MULTIPLICATIVE")
 }
 
 ///|
@@ -263,7 +253,7 @@ fn step_4() -> Unit raise {
     ),
     t25,
   )
-  multiplicative_ignorezero_c.set(
+  thm_store.set("MULTIPLICATIVE_IGNOREZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, (∀ n : Num, !(n == 0) → g(n) == f(n)) && multiplicative(f) → multiplicative(g)"),
       t26,
@@ -272,14 +262,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let multiplicative_ignorezero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_IGNOREZERO",
-)
-
-///|
 /// `MULTIPLICATIVE_IGNOREZERO`
 pub fn multiplicative_ignorezero() -> @kernel.Thm {
-  multiplicative_ignorezero_c.get()
+  thm_store.get("MULTIPLICATIVE_IGNOREZERO")
 }
 
 ///|
@@ -1052,7 +1037,7 @@ fn step_5() -> Unit raise {
     ),
     t85,
   )
-  multiplicative_expand_c.set(
+  thm_store.set("MULTIPLICATIVE_EXPAND",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ n : Num, multiplicative(f) && !(n == 0) → f(n) == nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => f(EXP(p, index(p, n))))"),
       t86,
@@ -1061,14 +1046,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let multiplicative_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_EXPAND",
-)
-
-///|
 /// `MULTIPLICATIVE_EXPAND`
 pub fn multiplicative_expand() -> @kernel.Thm {
-  multiplicative_expand_c.get()
+  thm_store.get("MULTIPLICATIVE_EXPAND")
 }
 
 ///|
@@ -1716,7 +1696,7 @@ fn step_6() -> Unit raise {
     ),
     t168,
   )
-  multiplicative_convolution_c.set(
+  thm_store.set("MULTIPLICATIVE_CONVOLUTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, multiplicative(f) && multiplicative(g) → multiplicative((n : Num) => nsum({(d : Num) | divides(d, n)}, (d : Num) => f(d) * g(DIV(n, d))))"),
       t169,
@@ -1725,14 +1705,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let multiplicative_convolution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_CONVOLUTION",
-)
-
-///|
 /// `MULTIPLICATIVE_CONVOLUTION`
 pub fn multiplicative_convolution() -> @kernel.Thm {
-  multiplicative_convolution_c.get()
+  thm_store.get("MULTIPLICATIVE_CONVOLUTION")
 }
 
 ///|
@@ -1750,7 +1725,7 @@ fn step_7() -> Unit raise {
     ),
     t171,
   )
-  multiplicative_const_c.set(
+  thm_store.set("MULTIPLICATIVE_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, multiplicative((n : Num) => c) == (c == 1)"),
       t172,
@@ -1759,14 +1734,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let multiplicative_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_CONST",
-)
-
-///|
 /// `MULTIPLICATIVE_CONST`
 pub fn multiplicative_const() -> @kernel.Thm {
-  multiplicative_const_c.get()
+  thm_store.get("MULTIPLICATIVE_CONST")
 }
 
 ///|
@@ -1776,7 +1746,7 @@ fn step_8() -> Unit raise {
     @simp.rewrite_tac(@list.List([multiplicative_v1(), @arith.mult_eq_1()])),
     @int.arith_tac,
   )
-  multiplicative_delta_c.set(
+  thm_store.set("MULTIPLICATIVE_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("multiplicative((n : Num) => if n == 1 { 1 } else { 0 })"),
       t173,
@@ -1785,14 +1755,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let multiplicative_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_DELTA",
-)
-
-///|
 /// `MULTIPLICATIVE_DELTA`
 pub fn multiplicative_delta() -> @kernel.Thm {
-  multiplicative_delta_c.get()
+  thm_store.get("MULTIPLICATIVE_DELTA")
 }
 
 ///|
@@ -1812,7 +1777,7 @@ fn step_9() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t175),
     t176,
   )
-  multiplicative_divisorsum_c.set(
+  thm_store.set("MULTIPLICATIVE_DIVISORSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, multiplicative(f) → multiplicative((n : Num) => nsum({(d : Num) | divides(d, n)}, f))"),
       t177,
@@ -1821,34 +1786,24 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let multiplicative_divisorsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_DIVISORSUM",
-)
-
-///|
 /// `MULTIPLICATIVE_DIVISORSUM`
 pub fn multiplicative_divisorsum() -> @kernel.Thm {
-  multiplicative_divisorsum_c.get()
+  thm_store.get("MULTIPLICATIVE_DIVISORSUM")
 }
 
 ///|
 /// MULTIPLICATIVE_ID
 fn step_10() -> Unit raise {
   let t178 = @simp.rewrite_tac(@list.List([multiplicative()]))
-  multiplicative_id_c.set(
+  thm_store.set("MULTIPLICATIVE_ID",
     @tactics.prove(@term_syntax.parse_term("multiplicative((n : Num) => n)"), t178),
   )
 }
 
 ///|
-let multiplicative_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_ID",
-)
-
-///|
 /// `MULTIPLICATIVE_ID`
 pub fn multiplicative_id() -> @kernel.Thm {
-  multiplicative_id_c.get()
+  thm_store.get("MULTIPLICATIVE_ID")
 }
 
 ///|
@@ -1864,7 +1819,7 @@ fn step_11() -> Unit raise {
     ),
     t179,
   )
-  multiplicative_powersum_c.set(
+  thm_store.set("MULTIPLICATIVE_POWERSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, multiplicative((n : Num) => nsum({(d : Num) | divides(d, n)}, (d : Num) => EXP(d, k)))"),
       t180,
@@ -1873,20 +1828,15 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let multiplicative_powersum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_POWERSUM",
-)
-
-///|
 /// `MULTIPLICATIVE_POWERSUM`
 pub fn multiplicative_powersum() -> @kernel.Thm {
-  multiplicative_powersum_c.get()
+  thm_store.get("MULTIPLICATIVE_POWERSUM")
 }
 
 ///|
 /// sigma
 fn step_12() -> Unit raise {
-  sigma_c.set(
+  thm_store.set("sigma",
     @pair.new_definition(
       @term_syntax.parse_term("(sigma : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { nsum({(d : Num) | divides(d, n)}, (i : Num) => i) })"),
     ),
@@ -1894,18 +1844,15 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let sigma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sigma")
-
-///|
 /// `sigma`
 pub fn sigma() -> @kernel.Thm {
-  sigma_c.get()
+  thm_store.get("sigma")
 }
 
 ///|
 /// tau
 fn step_13() -> Unit raise {
-  tau_c.set(
+  thm_store.set("tau",
     @pair.new_definition(
       @term_syntax.parse_term("(tau : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { CARD({(d : Num) | divides(d, n)}) })"),
     ),
@@ -1913,12 +1860,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let tau_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tau")
-
-///|
 /// `tau`
 pub fn tau() -> @kernel.Thm {
-  tau_c.get()
+  thm_store.get("tau")
 }
 
 ///|
@@ -1939,20 +1883,15 @@ fn step_14() -> Unit raise {
     ),
     t182,
   )
-  multiplicative_sigma_c.set(
+  thm_store.set("MULTIPLICATIVE_SIGMA",
     @tactics.prove(@term_syntax.parse_term("multiplicative(sigma)"), t183),
   )
 }
 
 ///|
-let multiplicative_sigma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_SIGMA",
-)
-
-///|
 /// `MULTIPLICATIVE_SIGMA`
 pub fn multiplicative_sigma() -> @kernel.Thm {
-  multiplicative_sigma_c.get()
+  thm_store.get("MULTIPLICATIVE_SIGMA")
 }
 
 ///|
@@ -1981,20 +1920,15 @@ fn step_15() -> Unit raise {
     ),
     t185,
   )
-  multiplicative_tau_c.set(
+  thm_store.set("MULTIPLICATIVE_TAU",
     @tactics.prove(@term_syntax.parse_term("multiplicative(tau)"), t186),
   )
 }
 
 ///|
-let multiplicative_tau_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_TAU",
-)
-
-///|
 /// `MULTIPLICATIVE_TAU`
 pub fn multiplicative_tau() -> @kernel.Thm {
-  multiplicative_tau_c.get()
+  thm_store.get("MULTIPLICATIVE_TAU")
 }
 
 ///|
@@ -2007,20 +1941,15 @@ fn step_16() -> Unit raise {
       @pocklington.phi_1(),
     ]),
   )
-  multiplicative_phi_c.set(
+  thm_store.set("MULTIPLICATIVE_PHI",
     @tactics.prove(@term_syntax.parse_term("multiplicative(phi)"), t187),
   )
 }
 
 ///|
-let multiplicative_phi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_PHI",
-)
-
-///|
 /// `MULTIPLICATIVE_PHI`
 pub fn multiplicative_phi() -> @kernel.Thm {
-  multiplicative_phi_c.get()
+  thm_store.get("MULTIPLICATIVE_PHI")
 }
 
 ///|
@@ -2043,7 +1972,7 @@ fn step_17() -> Unit raise {
     ),
     @int.number_tac,
   )
-  multiplicative_gcd_c.set(
+  thm_store.set("MULTIPLICATIVE_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, multiplicative((m : Num) => gcd((n, m)))"),
       t189,
@@ -2052,14 +1981,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let multiplicative_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_GCD",
-)
-
-///|
 /// `MULTIPLICATIVE_GCD`
 pub fn multiplicative_gcd() -> @kernel.Thm {
-  multiplicative_gcd_c.get()
+  thm_store.get("MULTIPLICATIVE_GCD")
 }
 
 ///|
@@ -2151,7 +2075,7 @@ fn step_18() -> Unit raise {
     ),
     t201,
   )
-  phi_expand_c.set(
+  thm_store.set("PHI_EXPAND",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, phi(n) == (if n == 0 { 0 } else { nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => EXP(p, index(p, n) - 1) * (p - 1)) })"),
       t202,
@@ -2160,12 +2084,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let phi_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_EXPAND")
-
-///|
 /// `PHI_EXPAND`
 pub fn phi_expand() -> @kernel.Thm {
-  phi_expand_c.get()
+  thm_store.get("PHI_EXPAND")
 }
 
 ///|
@@ -2330,7 +2251,7 @@ fn step_19() -> Unit raise {
     ),
     t220,
   )
-  multiplicative_unique_c.set(
+  thm_store.set("MULTIPLICATIVE_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Num, ∀ g : (Num) -> Num, multiplicative(f) && multiplicative(g) && (∀ p : Num, ∀ k : Num, prime(p) → f(EXP(p, k)) == g(EXP(p, k))) → (∀ n : Num, !(n == 0) → f(n) == g(n))"),
       t221,
@@ -2339,14 +2260,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let multiplicative_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MULTIPLICATIVE_UNIQUE",
-)
-
-///|
 /// `MULTIPLICATIVE_UNIQUE`
 pub fn multiplicative_unique() -> @kernel.Thm {
-  multiplicative_unique_c.get()
+  thm_store.get("MULTIPLICATIVE_UNIQUE")
 }
 
 ///|
@@ -2458,7 +2374,7 @@ fn step_20() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  phi_divisorsum_c.set(
+  thm_store.set("PHI_DIVISORSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → nsum({(d : Num) | divides(d, n)}, (d : Num) => phi(d)) == n"),
       t235,
@@ -2467,18 +2383,15 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let phi_divisorsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHI_DIVISORSUM")
-
-///|
 /// `PHI_DIVISORSUM`
 pub fn phi_divisorsum() -> @kernel.Thm {
-  phi_divisorsum_c.get()
+  thm_store.get("PHI_DIVISORSUM")
 }
 
 ///|
 /// real_multiplicative
 fn step_21() -> Unit raise {
-  real_multiplicative_c.set(
+  thm_store.set("real_multiplicative",
     @pair.new_definition(
       @term_syntax.parse_term("(real_multiplicative : ((Num) -> Real) -> Bool)((f : (Num) -> Real)) == (f(1) == real_of_num(1) && (∀ m : Num, ∀ n : Num, coprime((m, n)) → f(m * n) == f(m) * f(n)))"),
     ),
@@ -2486,14 +2399,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "real_multiplicative",
-)
-
-///|
 /// `real_multiplicative`
 pub fn real_multiplicative() -> @kernel.Thm {
-  real_multiplicative_c.get()
+  thm_store.get("real_multiplicative")
 }
 
 ///|
@@ -2561,7 +2469,7 @@ fn step_22() -> Unit raise {
     ),
     t244,
   )
-  real_multiplicative_v1_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE",
     @tactics.prove(
       @term_syntax.parse_term("real_multiplicative((f : (Num) -> Real)) == (f(1) == real_of_num(1) && (∀ m : Num, ∀ n : Num, !(m == 0) && !(n == 0) && coprime((m, n)) → f(m * n) == f(m) * f(n)))"),
       t245,
@@ -2570,14 +2478,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE`
 pub fn real_multiplicative_v1() -> @kernel.Thm {
-  real_multiplicative_v1_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE")
 }
 
 ///|
@@ -2595,7 +2498,7 @@ fn step_23() -> Unit raise {
     ),
     t247,
   )
-  real_multiplicative_const_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE_CONST",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Real, real_multiplicative((n : Num) => c) == (c == real_of_num(1))"),
       t248,
@@ -2604,14 +2507,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE_CONST",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE_CONST`
 pub fn real_multiplicative_const() -> @kernel.Thm {
-  real_multiplicative_const_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE_CONST")
 }
 
 ///|
@@ -2623,7 +2521,7 @@ fn step_24() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  real_multiplicative_delta_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE_DELTA",
     @tactics.prove(
       @term_syntax.parse_term("real_multiplicative((n : Num) => if n == 1 { real_of_num(1) } else { real_of_num(0) })"),
       t249,
@@ -2632,14 +2530,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE_DELTA",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE_DELTA`
 pub fn real_multiplicative_delta() -> @kernel.Thm {
-  real_multiplicative_delta_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE_DELTA")
 }
 
 ///|
@@ -2794,7 +2687,7 @@ fn step_25() -> Unit raise {
     ),
     t263,
   )
-  real_multiplicative_ignorezero_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE_IGNOREZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, (∀ n : Num, !(n == 0) → g(n) == f(n)) && real_multiplicative(f) → real_multiplicative(g)"),
       t264,
@@ -2803,14 +2696,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_ignorezero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE_IGNOREZERO",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE_IGNOREZERO`
 pub fn real_multiplicative_ignorezero() -> @kernel.Thm {
-  real_multiplicative_ignorezero_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE_IGNOREZERO")
 }
 
 ///|
@@ -3452,7 +3340,7 @@ fn step_26() -> Unit raise {
     ),
     t344,
   )
-  real_multiplicative_convolution_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE_CONVOLUTION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, real_multiplicative(f) && real_multiplicative(g) → real_multiplicative((n : Num) => sum({(d : Num) | divides(d, n)}, (d : Num) => f(d) * g(DIV(n, d))))"),
       t345,
@@ -3461,14 +3349,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_convolution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE_CONVOLUTION",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE_CONVOLUTION`
 pub fn real_multiplicative_convolution() -> @kernel.Thm {
-  real_multiplicative_convolution_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE_CONVOLUTION")
 }
 
 ///|
@@ -3492,7 +3375,7 @@ fn step_27() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t347),
     t348,
   )
-  real_multiplicative_divisorsum_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE_DIVISORSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, real_multiplicative(f) → real_multiplicative((n : Num) => sum({(d : Num) | divides(d, n)}, f))"),
       t349,
@@ -3501,14 +3384,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let real_multiplicative_divisorsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE_DIVISORSUM",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE_DIVISORSUM`
 pub fn real_multiplicative_divisorsum() -> @kernel.Thm {
-  real_multiplicative_divisorsum_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE_DIVISORSUM")
 }
 
 ///|
@@ -3520,7 +3398,7 @@ fn step_28() -> Unit raise {
 ///|
 /// mobius
 fn step_29() -> Unit raise {
-  mobius_c.set(
+  thm_store.set("mobius",
     @pair.new_definition(
       @term_syntax.parse_term("(mobius : (Num) -> Real)((n : Num)) == (if squarefree(n) { pow(-real_of_num(1), CARD({(p : Num) | prime(p) && divides(p, n)})) } else { real_of_num(0) })"),
     ),
@@ -3528,12 +3406,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let mobius_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mobius")
-
-///|
 /// `mobius`
 pub fn mobius() -> @kernel.Thm {
-  mobius_c.get()
+  thm_store.get("mobius")
 }
 
 ///|
@@ -3558,7 +3433,7 @@ fn step_30() -> Unit raise {
     ),
     t352,
   )
-  mobius_alt_c.set(
+  thm_store.set("MOBIUS_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, mobius(n) == (if (∃ p : Num, prime(p) && divides(EXP(p, 2), n)) { real_of_num(0) } else { pow(-real_of_num(1), CARD({(p : Num) | prime(p) && divides(p, n)})) })"),
       t353,
@@ -3567,12 +3442,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let mobius_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOBIUS_ALT")
-
-///|
 /// `MOBIUS_ALT`
 pub fn mobius_alt() -> @kernel.Thm {
-  mobius_alt_c.get()
+  thm_store.get("MOBIUS_ALT")
 }
 
 ///|
@@ -3581,16 +3453,13 @@ fn step_31() -> Unit raise {
   let t354 = @simp.rewrite_tac(
     @list.List([mobius(), @pocklington.squarefree_0()]),
   )
-  mobius_0_c.set(@tactics.prove(@term_syntax.parse_term("mobius(0) == real_of_num(0)"), t354))
+  thm_store.set("MOBIUS_0", @tactics.prove(@term_syntax.parse_term("mobius(0) == real_of_num(0)"), t354))
 }
-
-///|
-let mobius_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOBIUS_0")
 
 ///|
 /// `MOBIUS_0`
 pub fn mobius_0() -> @kernel.Thm {
-  mobius_0_c.get()
+  thm_store.get("MOBIUS_0")
 }
 
 ///|
@@ -3633,16 +3502,13 @@ fn step_32() -> Unit raise {
     ),
     t358,
   )
-  mobius_1_c.set(@tactics.prove(@term_syntax.parse_term("mobius(1) == real_of_num(1)"), t359))
+  thm_store.set("MOBIUS_1", @tactics.prove(@term_syntax.parse_term("mobius(1) == real_of_num(1)"), t359))
 }
-
-///|
-let mobius_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOBIUS_1")
 
 ///|
 /// `MOBIUS_1`
 pub fn mobius_1() -> @kernel.Thm {
-  mobius_1_c.get()
+  thm_store.get("MOBIUS_1")
 }
 
 ///|
@@ -3670,20 +3536,15 @@ fn step_33() -> Unit raise {
     ),
     t361,
   )
-  real_abs_mobius_c.set(
+  thm_store.set("REAL_ABS_MOBIUS",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, abs(mobius(n)) <= real_of_num(1)"), t362),
   )
 }
 
 ///|
-let real_abs_mobius_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_ABS_MOBIUS",
-)
-
-///|
 /// `REAL_ABS_MOBIUS`
 pub fn real_abs_mobius() -> @kernel.Thm {
-  real_abs_mobius_c.get()
+  thm_store.get("REAL_ABS_MOBIUS")
 }
 
 ///|
@@ -3837,7 +3698,7 @@ fn step_34() -> Unit raise {
     ),
     t383,
   )
-  mobius_mult_c.set(
+  thm_store.set("MOBIUS_MULT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) → mobius(a * b) == mobius(a) * mobius(b)"),
       t384,
@@ -3846,12 +3707,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let mobius_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOBIUS_MULT")
-
-///|
 /// `MOBIUS_MULT`
 pub fn mobius_mult() -> @kernel.Thm {
-  mobius_mult_c.get()
+  thm_store.get("MOBIUS_MULT")
 }
 
 ///|
@@ -3860,20 +3718,15 @@ fn step_35() -> Unit raise {
   let t385 = @simp.simp_tac(
     @list.List([real_multiplicative(), mobius_1(), mobius_mult()]),
   )
-  real_multiplicative_mobius_c.set(
+  thm_store.set("REAL_MULTIPLICATIVE_MOBIUS",
     @tactics.prove(@term_syntax.parse_term("real_multiplicative(mobius)"), t385),
   )
 }
 
 ///|
-let real_multiplicative_mobius_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_MULTIPLICATIVE_MOBIUS",
-)
-
-///|
 /// `REAL_MULTIPLICATIVE_MOBIUS`
 pub fn real_multiplicative_mobius() -> @kernel.Thm {
-  real_multiplicative_mobius_c.get()
+  thm_store.get("REAL_MULTIPLICATIVE_MOBIUS")
 }
 
 ///|
@@ -3950,7 +3803,7 @@ fn step_36() -> Unit raise {
     ),
     t393,
   )
-  mobius_prime_c.set(
+  thm_store.set("MOBIUS_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) → mobius(p) == -real_of_num(1)"),
       t394,
@@ -3959,12 +3812,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let mobius_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOBIUS_PRIME")
-
-///|
 /// `MOBIUS_PRIME`
 pub fn mobius_prime() -> @kernel.Thm {
-  mobius_prime_c.get()
+  thm_store.get("MOBIUS_PRIME")
 }
 
 ///|
@@ -3995,7 +3845,7 @@ fn step_37() -> Unit raise {
     ),
     t398,
   )
-  mobius_primepow_c.set(
+  thm_store.set("MOBIUS_PRIMEPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) → mobius(EXP(p, k)) == (if k == 0 { real_of_num(1) } else { if k == 1 { -real_of_num(1) } else { real_of_num(0) } })"),
       t399,
@@ -4004,14 +3854,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let mobius_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MOBIUS_PRIMEPOW",
-)
-
-///|
 /// `MOBIUS_PRIMEPOW`
 pub fn mobius_primepow() -> @kernel.Thm {
-  mobius_primepow_c.get()
+  thm_store.get("MOBIUS_PRIMEPOW")
 }
 
 ///|
@@ -4167,7 +4012,7 @@ fn step_38() -> Unit raise {
     ),
     t420,
   )
-  divisorsum_mobius_c.set(
+  thm_store.set("DIVISORSUM_MOBIUS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, 1 <= n → sum({(d : Num) | divides(d, n)}, (d : Num) => mobius(d)) == (if n == 1 { real_of_num(1) } else { real_of_num(0) })"),
       t421,
@@ -4176,14 +4021,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let divisorsum_mobius_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVISORSUM_MOBIUS",
-)
-
-///|
 /// `DIVISORSUM_MOBIUS`
 pub fn divisorsum_mobius() -> @kernel.Thm {
-  divisorsum_mobius_c.get()
+  thm_store.get("DIVISORSUM_MOBIUS")
 }
 
 ///|
@@ -4674,7 +4514,7 @@ fn step_39() -> Unit raise {
     ),
     t469,
   )
-  mobius_inversion_c.set(
+  thm_store.set("MOBIUS_INVERSION",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> Real, ∀ g : (Num) -> Real, (∀ n : Num, 1 <= n → g(n) == sum({(d : Num) | divides(d, n)}, f)) → (∀ n : Num, 1 <= n → f(n) == sum({(d : Num) | divides(d, n)}, (d : Num) => mobius(d) * g(DIV(n, d))))"),
       t470,
@@ -4683,14 +4523,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let mobius_inversion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MOBIUS_INVERSION",
-)
-
-///|
 /// `MOBIUS_INVERSION`
 pub fn mobius_inversion() -> @kernel.Thm {
-  mobius_inversion_c.get()
+  thm_store.get("MOBIUS_INVERSION")
 }
 
 ///|

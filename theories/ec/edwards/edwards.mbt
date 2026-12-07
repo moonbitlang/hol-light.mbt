@@ -1,108 +1,90 @@
 // Translated from upstream EC/edwards.ml; edit this file directly.
 
 ///|
-/// edwards_point
-fn step_1() -> Unit raise {
-  edwards_point_c.set(@define.define_(@term_syntax.parse_term("(edwards_point : (Ring[A], (A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)))")))
-}
+let thm_store : @theory.Store = @theory.store("EC/edwards")
 
 ///|
-let edwards_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_point")
+/// edwards_point
+fn step_1() -> Unit raise {
+  thm_store.set("edwards_point", @define.define_(@term_syntax.parse_term("(edwards_point : (Ring[A], (A, A)) -> Bool)((f : Ring[A]), ((x : A), (y : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)))")))
+}
 
 ///|
 /// `edwards_point`
 pub fn edwards_point() -> @kernel.Thm {
-  edwards_point_c.get()
+  thm_store.get("edwards_point")
 }
 
 ///|
 /// edwards_curve
 fn step_2() -> Unit raise {
-  edwards_curve_c.set(@define.define_(@term_syntax.parse_term("(edwards_curve : ((Ring[A], A, A), (A, A)) -> Bool)(((f : Ring[A]), (a : A), (d : A)), ((x : A), (y : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && ring_add(f, ring_mul(f, a, ring_pow(f, x, 2)), ring_pow(f, y, 2)) == ring_add(f, ring_1(f), ring_mul(f, d, ring_mul(f, ring_pow(f, x, 2), ring_pow(f, y, 2)))))")))
+  thm_store.set("edwards_curve", @define.define_(@term_syntax.parse_term("(edwards_curve : ((Ring[A], A, A), (A, A)) -> Bool)(((f : Ring[A]), (a : A), (d : A)), ((x : A), (y : A))) == (IN(x, ring_carrier(f)) && IN(y, ring_carrier(f)) && ring_add(f, ring_mul(f, a, ring_pow(f, x, 2)), ring_pow(f, y, 2)) == ring_add(f, ring_1(f), ring_mul(f, d, ring_mul(f, ring_pow(f, x, 2), ring_pow(f, y, 2)))))")))
 }
-
-///|
-let edwards_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_curve")
 
 ///|
 /// `edwards_curve`
 pub fn edwards_curve() -> @kernel.Thm {
-  edwards_curve_c.get()
+  thm_store.get("edwards_curve")
 }
 
 ///|
 /// edwards_nonsingular
 fn step_3() -> Unit raise {
-  edwards_nonsingular_c.set(@define.define_(@term_syntax.parse_term("(edwards_nonsingular : ((Ring[A], A, A)) -> Bool)(((f : Ring[A]), (a : A), (d : A))) == ((∃ b : A, IN(b, ring_carrier(f)) && ring_pow(f, b, 2) == a) && (d == ring_0(f) || !(∃ c : A, IN(c, ring_carrier(f)) && ring_pow(f, c, 2) == d)))")))
+  thm_store.set("edwards_nonsingular", @define.define_(@term_syntax.parse_term("(edwards_nonsingular : ((Ring[A], A, A)) -> Bool)(((f : Ring[A]), (a : A), (d : A))) == ((∃ b : A, IN(b, ring_carrier(f)) && ring_pow(f, b, 2) == a) && (d == ring_0(f) || !(∃ c : A, IN(c, ring_carrier(f)) && ring_pow(f, c, 2) == d)))")))
 }
-
-///|
-let edwards_nonsingular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_nonsingular")
 
 ///|
 /// `edwards_nonsingular`
 pub fn edwards_nonsingular() -> @kernel.Thm {
-  edwards_nonsingular_c.get()
+  thm_store.get("edwards_nonsingular")
 }
 
 ///|
 /// edwards_0
 fn step_4() -> Unit raise {
-  edwards_0_c.set(@define.define_(@term_syntax.parse_term("(edwards_0 : ((Ring[A], A, A)) -> (A, A))(((f : Ring[A]), (a : A), (d : A))) == (ring_0(f), ring_1(f))")))
+  thm_store.set("edwards_0", @define.define_(@term_syntax.parse_term("(edwards_0 : ((Ring[A], A, A)) -> (A, A))(((f : Ring[A]), (a : A), (d : A))) == (ring_0(f), ring_1(f))")))
 }
-
-///|
-let edwards_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_0")
 
 ///|
 /// `edwards_0`
 pub fn edwards_0() -> @kernel.Thm {
-  edwards_0_c.get()
+  thm_store.get("edwards_0")
 }
 
 ///|
 /// edwards_neg
 fn step_5() -> Unit raise {
-  edwards_neg_c.set(@define.define_(@term_syntax.parse_term("(edwards_neg : ((Ring[A], A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (d : A)), ((x : A), (y : A))) == (ring_neg(f, x), y)")))
+  thm_store.set("edwards_neg", @define.define_(@term_syntax.parse_term("(edwards_neg : ((Ring[A], A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (d : A)), ((x : A), (y : A))) == (ring_neg(f, x), y)")))
 }
-
-///|
-let edwards_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_neg")
 
 ///|
 /// `edwards_neg`
 pub fn edwards_neg() -> @kernel.Thm {
-  edwards_neg_c.get()
+  thm_store.get("edwards_neg")
 }
 
 ///|
 /// edwards_add
 fn step_6() -> Unit raise {
-  edwards_add_c.set(@define.define_(@term_syntax.parse_term("(edwards_add : ((Ring[A], A, A), (A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (d : A)), ((x1 : A), (y1 : A)), ((x2 : A), (y2 : A))) == (ring_div(f, ring_add(f, ring_mul(f, x1, y2), ring_mul(f, y1, x2)), ring_add(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2)))))), ring_div(f, ring_sub(f, ring_mul(f, y1, y2), ring_mul(f, a, ring_mul(f, x1, x2))), ring_sub(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2)))))))")))
+  thm_store.set("edwards_add", @define.define_(@term_syntax.parse_term("(edwards_add : ((Ring[A], A, A), (A, A), (A, A)) -> (A, A))(((f : Ring[A]), (a : A), (d : A)), ((x1 : A), (y1 : A)), ((x2 : A), (y2 : A))) == (ring_div(f, ring_add(f, ring_mul(f, x1, y2), ring_mul(f, y1, x2)), ring_add(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2)))))), ring_div(f, ring_sub(f, ring_mul(f, y1, y2), ring_mul(f, a, ring_mul(f, x1, x2))), ring_sub(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2)))))))")))
 }
-
-///|
-let edwards_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_add")
 
 ///|
 /// `edwards_add`
 pub fn edwards_add() -> @kernel.Thm {
-  edwards_add_c.get()
+  thm_store.get("edwards_add")
 }
 
 ///|
 /// edwards_group
 fn step_7() -> Unit raise {
-  edwards_group_c.set(@define.define_(@term_syntax.parse_term("(edwards_group : ((Ring[A], A, A)) -> Group[(A, A)])(((f : Ring[A]), (a : A), (d : A))) == group((edwards_curve((f, a, d)), edwards_0((f, a, d)), edwards_neg((f, a, d)), edwards_add((f, a, d))))")))
+  thm_store.set("edwards_group", @define.define_(@term_syntax.parse_term("(edwards_group : ((Ring[A], A, A)) -> Group[(A, A)])(((f : Ring[A]), (a : A), (d : A))) == group((edwards_curve((f, a, d)), edwards_0((f, a, d)), edwards_neg((f, a, d)), edwards_add((f, a, d))))")))
 }
-
-///|
-let edwards_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_group")
 
 ///|
 /// `edwards_group`
 pub fn edwards_group() -> @kernel.Thm {
-  edwards_group_c.get()
+  thm_store.get("edwards_group")
 }
 
 ///|
@@ -114,16 +96,13 @@ fn step_8() -> Unit raise {
   let t2 = @class.asm_cases_tac(@term_syntax.parse_term("(d : A) == ring_0((f : Ring[A]))"))
   let t1 = @simp.rewrite_tac(@list.List([edwards_nonsingular()]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), @tactics.ap_term_tac), t2), t3), t4), @tactics.eq_tac), @tactics.strip_tac), t5), @ringtheory.field_tac)
-  edwards_nonsingular_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) → edwards_nonsingular((f, a, d)) == ((∃ b : A, IN(b, ring_carrier(f)) && ring_pow(f, b, 2) == a) && !(∃ c : A, IN(c, ring_carrier(f)) && !(c == ring_0(f)) && ring_pow(f, c, 2) == d))"), t6))
+  thm_store.set("EDWARDS_NONSINGULAR_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) → edwards_nonsingular((f, a, d)) == ((∃ b : A, IN(b, ring_carrier(f)) && ring_pow(f, b, 2) == a) && !(∃ c : A, IN(c, ring_carrier(f)) && !(c == ring_0(f)) && ring_pow(f, c, 2) == d))"), t6))
 }
-
-///|
-let edwards_nonsingular_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_NONSINGULAR_ALT")
 
 ///|
 /// `EDWARDS_NONSINGULAR_ALT`
 pub fn edwards_nonsingular_alt() -> @kernel.Thm {
-  edwards_nonsingular_alt_c.get()
+  thm_store.get("EDWARDS_NONSINGULAR_ALT")
 }
 
 ///|
@@ -135,16 +114,13 @@ fn step_9() -> Unit raise {
   let t8 = @tactics.exists_tac(@term_syntax.parse_term("{((x : A), (y : A)) | IN(x, ring_carrier((f : Ring[A]))) && IN(y, ring_carrier(f))}"))
   let t7 = @tactics.match_mp_tac(@sets.finite_subset())
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7), t8), t9), t10), t11)
-  finite_edwards_curve_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && FINITE(ring_carrier(f)) → FINITE(edwards_curve((f, a, d)))"), t12))
+  thm_store.set("FINITE_EDWARDS_CURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && FINITE(ring_carrier(f)) → FINITE(edwards_curve((f, a, d)))"), t12))
 }
-
-///|
-let finite_edwards_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_EDWARDS_CURVE")
 
 ///|
 /// `FINITE_EDWARDS_CURVE`
 pub fn finite_edwards_curve() -> @kernel.Thm {
-  finite_edwards_curve_c.get()
+  thm_store.get("FINITE_EDWARDS_CURVE")
 }
 
 ///|
@@ -199,16 +175,13 @@ fn step_10() -> Unit raise {
   let t14 = @tactics.exists_tac(@term_syntax.parse_term("{((x : A), (y : A)) | IN(x, ring_carrier((f : Ring[A]))) && IN(y, ring_carrier(f)) && ring_pow(f, y, 2) == ring_div(f, ring_sub(f, ring_1(f), ring_mul(f, (a : A), ring_pow(f, x, 2))), ring_sub(f, ring_1(f), ring_mul(f, (d : A), ring_pow(f, x, 2))))}"))
   let t13 = @tactics.match_mp_tac(@meson.meson(@list.List([@sets.finite_subset(), @sets.card_subset(), @arith.le_trans()]), @term_syntax.parse_term("∀ s : (_) -> Bool, SUBSET((t : (_) -> Bool), s) && FINITE(s) && CARD(s) <= (n : Num) → CARD(t) <= n")))
   let t48 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t13), t14), t15), t16), t18), t22), t23), @tactics.strip_tac), t24), t30), t37), t38), t46), t47), @ringtheory.field_tac)
-  card_bound_edwards_curve_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && FINITE(ring_carrier(f)) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) → CARD(edwards_curve((f, a, d))) <= 2 * CARD(ring_carrier(f))"), t48))
+  thm_store.set("CARD_BOUND_EDWARDS_CURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && FINITE(ring_carrier(f)) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) → CARD(edwards_curve((f, a, d))) <= 2 * CARD(ring_carrier(f))"), t48))
 }
-
-///|
-let card_bound_edwards_curve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_BOUND_EDWARDS_CURVE")
 
 ///|
 /// `CARD_BOUND_EDWARDS_CURVE`
 pub fn card_bound_edwards_curve() -> @kernel.Thm {
-  card_bound_edwards_curve_c.get()
+  thm_store.get("CARD_BOUND_EDWARDS_CURVE")
 }
 
 ///|
@@ -243,16 +216,13 @@ fn step_11() -> Unit raise {
   }))
   let t49 = @simp.rewrite_tac(@list.List([edwards_curve(), @equal.gsym(@class.de_morgan_thm())]))
   let t70 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t49), t53), @tactics.disch_tac), t54), t55), t56), t57), t65), t66), t67), t68), t69), @ringtheory.field_tac)
-  edwards_nonsingular_denominators_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ x2 : A, ∀ y2 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) → !(ring_add(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2))))) == ring_0(f)) && !(ring_sub(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2))))) == ring_0(f))"), t70))
+  thm_store.set("EDWARDS_NONSINGULAR_DENOMINATORS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x1 : A, ∀ y1 : A, ∀ x2 : A, ∀ y2 : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), (x1, y1)) && edwards_curve((f, a, d), (x2, y2)) → !(ring_add(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2))))) == ring_0(f)) && !(ring_sub(f, ring_1(f), ring_mul(f, d, ring_mul(f, x1, ring_mul(f, y1, ring_mul(f, x2, y2))))) == ring_0(f))"), t70))
 }
-
-///|
-let edwards_nonsingular_denominators_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_NONSINGULAR_DENOMINATORS")
 
 ///|
 /// `EDWARDS_NONSINGULAR_DENOMINATORS`
 pub fn edwards_nonsingular_denominators() -> @kernel.Thm {
-  edwards_nonsingular_denominators_c.get()
+  thm_store.get("EDWARDS_NONSINGULAR_DENOMINATORS")
 }
 
 ///|
@@ -264,7 +234,7 @@ fn step_12() -> Unit raise {
       s76(x77)
     }
   }, x78), @list.List([@pair.forall_unpair_thm()]))(edwards_nonsingular_denominators())
-  edwards_nonsingular_denominators_points_c.set(@simp.gen_rewrite_rule((x74 : (@kernel.Term) -> @kernel.Thm raise) => @lib.funpow(4, fn(x71 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+  thm_store.set("EDWARDS_NONSINGULAR_DENOMINATORS_POINTS", @simp.gen_rewrite_rule((x74 : (@kernel.Term) -> @kernel.Thm raise) => @lib.funpow(4, fn(x71 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     let s72 = @equal.binder_conv(x71)
     fn(x73 : @kernel.Term) -> @kernel.Thm raise {
       s72(x73)
@@ -273,12 +243,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let edwards_nonsingular_denominators_points_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_NONSINGULAR_DENOMINATORS_POINTS")
-
-///|
 /// `EDWARDS_NONSINGULAR_DENOMINATORS_POINTS`
 pub fn edwards_nonsingular_denominators_points() -> @kernel.Thm {
-  edwards_nonsingular_denominators_points_c.get()
+  thm_store.get("EDWARDS_NONSINGULAR_DENOMINATORS_POINTS")
 }
 
 ///|
@@ -286,16 +253,13 @@ pub fn edwards_nonsingular_denominators_points() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t80 = @simp.simp_tac(@list.List([edwards_curve(), edwards_point()]))
   let t81 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])), t80)
-  edwards_curve_imp_point_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ p : (_, _), edwards_curve((f, a, d), p) → edwards_point(f, p)"), t81))
+  thm_store.set("EDWARDS_CURVE_IMP_POINT", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[_], ∀ a : _, ∀ d : _, ∀ p : (_, _), edwards_curve((f, a, d), p) → edwards_point(f, p)"), t81))
 }
-
-///|
-let edwards_curve_imp_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_CURVE_IMP_POINT")
 
 ///|
 /// `EDWARDS_CURVE_IMP_POINT`
 pub fn edwards_curve_imp_point() -> @kernel.Thm {
-  edwards_curve_imp_point_c.get()
+  thm_store.get("EDWARDS_CURVE_IMP_POINT")
 }
 
 ///|
@@ -303,16 +267,13 @@ pub fn edwards_curve_imp_point() -> @kernel.Thm {
 fn step_14() -> Unit raise {
   let t82 = @simp.simp_tac(@list.List([edwards_neg(), edwards_point(), @ringtheory.ring_neg_v1()]))
   let t83 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])), t82)
-  edwards_point_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), edwards_point(f, p) → edwards_point(f, edwards_neg((f, a, d), p))"), t83))
+  thm_store.set("EDWARDS_POINT_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), edwards_point(f, p) → edwards_point(f, edwards_neg((f, a, d), p))"), t83))
 }
-
-///|
-let edwards_point_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_POINT_NEG")
 
 ///|
 /// `EDWARDS_POINT_NEG`
 pub fn edwards_point_neg() -> @kernel.Thm {
-  edwards_point_neg_c.get()
+  thm_store.get("EDWARDS_POINT_NEG")
 }
 
 ///|
@@ -323,16 +284,13 @@ fn step_15() -> Unit raise {
   let t85 = @tactics.repeat_tac(@tactics.strip_tac)
   let t84 = @simp.simp_tac(@list.List([edwards_add(), edwards_point(), @pair.let_def(), @pair.let_end_def()]))
   let t88 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])), t84), t85), t86), t87), @ringtheory.ring_carrier_tac)
-  edwards_point_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_point(f, p) && edwards_point(f, q) → edwards_point(f, edwards_add((f, a, d), p, q))"), t88))
+  thm_store.set("EDWARDS_POINT_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_point(f, p) && edwards_point(f, q) → edwards_point(f, edwards_add((f, a, d), p, q))"), t88))
 }
-
-///|
-let edwards_point_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_POINT_ADD")
 
 ///|
 /// `EDWARDS_POINT_ADD`
 pub fn edwards_point_add() -> @kernel.Thm {
-  edwards_point_add_c.get()
+  thm_store.get("EDWARDS_POINT_ADD")
 }
 
 ///|
@@ -341,16 +299,13 @@ fn step_16() -> Unit raise {
   let t90 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t89 = @tactics.repeat_tac(@tactics.strip_tac)
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([edwards_curve(), edwards_0()])), t89), t90), @ringtheory.ring_tac)
-  edwards_curve_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) → edwards_curve((f, a, d), edwards_0((f, a, d)))"), t91))
+  thm_store.set("EDWARDS_CURVE_0", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) → edwards_curve((f, a, d), edwards_0((f, a, d)))"), t91))
 }
-
-///|
-let edwards_curve_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_CURVE_0")
 
 ///|
 /// `EDWARDS_CURVE_0`
 pub fn edwards_curve_0() -> @kernel.Thm {
-  edwards_curve_0_c.get()
+  thm_store.get("EDWARDS_CURVE_0")
 }
 
 ///|
@@ -359,16 +314,13 @@ fn step_17() -> Unit raise {
   let t93 = @tactics.conv_tac(@ringtheory.integral_domain_rule)
   let t92 = @tactics.repeat_tac(@tactics.gen_tac)
   let t94 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@pair.forall_pair_thm(), @ringtheory.ring_neg_v1(), edwards_curve(), edwards_neg()])), t92), t93)
-  edwards_curve_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), integral_domain(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_curve((f, a, d), p) → edwards_curve((f, a, d), edwards_neg((f, a, d), p))"), t94))
+  thm_store.set("EDWARDS_CURVE_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), integral_domain(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_curve((f, a, d), p) → edwards_curve((f, a, d), edwards_neg((f, a, d), p))"), t94))
 }
-
-///|
-let edwards_curve_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_CURVE_NEG")
 
 ///|
 /// `EDWARDS_CURVE_NEG`
 pub fn edwards_curve_neg() -> @kernel.Thm {
-  edwards_curve_neg_c.get()
+  thm_store.get("EDWARDS_CURVE_NEG")
 }
 
 ///|
@@ -402,16 +354,13 @@ fn step_18() -> Unit raise {
   let t118 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), edwards_curve(), edwards_add(), @pair.pair_eq()])), t101), @tactics.strip_tac), t108), t109), t114), t115), t116), fn(x117 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x117.0, x117.1)
   }), @ringtheory.ring_tac)
-  edwards_curve_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) → edwards_curve((f, a, d), edwards_add((f, a, d), p, q))"), t118))
+  thm_store.set("EDWARDS_CURVE_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) → edwards_curve((f, a, d), edwards_add((f, a, d), p, q))"), t118))
 }
-
-///|
-let edwards_curve_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_CURVE_ADD")
 
 ///|
 /// `EDWARDS_CURVE_ADD`
 pub fn edwards_curve_add() -> @kernel.Thm {
-  edwards_curve_add_c.get()
+  thm_store.get("EDWARDS_CURVE_ADD")
 }
 
 ///|
@@ -420,16 +369,13 @@ fn step_19() -> Unit raise {
   let t120 = @tactics.try_tac(@ringtheory.ring_carrier_tac)
   let t119 = @tactics.repeat_tac(@tactics.strip_tac)
   let t121 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), edwards_curve(), edwards_add(), edwards_0(), @pair.pair_eq()])), t119), t120), @ringtheory.field_tac)
-  edwards_add_lid_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_curve((f, a, d), p) → edwards_add((f, a, d), edwards_0((f, a, d)), p) == p"), t121))
+  thm_store.set("EDWARDS_ADD_LID", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_curve((f, a, d), p) → edwards_add((f, a, d), edwards_0((f, a, d)), p) == p"), t121))
 }
-
-///|
-let edwards_add_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_ADD_LID")
 
 ///|
 /// `EDWARDS_ADD_LID`
 pub fn edwards_add_lid() -> @kernel.Thm {
-  edwards_add_lid_c.get()
+  thm_store.get("EDWARDS_ADD_LID")
 }
 
 ///|
@@ -457,16 +403,13 @@ fn step_20() -> Unit raise {
   let t125 = @term_syntax.parse_term("(a : A)")
   let t126 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t125, t124, t123, t122]))
   let t140 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), edwards_curve(), edwards_add(), edwards_neg(), edwards_0(), @pair.pair_eq()])), t126), @tactics.strip_tac), t131), t132), t137), @tactics.ants_tac), t138), t139), @ringtheory.field_tac)
-  edwards_add_lneg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) → edwards_add((f, a, d), edwards_neg((f, a, d), p), p) == edwards_0((f, a, d))"), t140))
+  thm_store.set("EDWARDS_ADD_LNEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) → edwards_add((f, a, d), edwards_neg((f, a, d), p), p) == edwards_0((f, a, d))"), t140))
 }
-
-///|
-let edwards_add_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_ADD_LNEG")
 
 ///|
 /// `EDWARDS_ADD_LNEG`
 pub fn edwards_add_lneg() -> @kernel.Thm {
-  edwards_add_lneg_c.get()
+  thm_store.get("EDWARDS_ADD_LNEG")
 }
 
 ///|
@@ -507,16 +450,13 @@ fn step_21() -> Unit raise {
   let t171 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), edwards_curve(), edwards_add(), @pair.pair_eq()])), t147), @tactics.strip_tac), t154), t161), t162), t167), t168), t169), fn(x170 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x170.0, x170.1)
   }), @ringtheory.ring_tac)
-  edwards_add_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) → edwards_add((f, a, d), p, q) == edwards_add((f, a, d), q, p)"), t171))
+  thm_store.set("EDWARDS_ADD_SYM", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) → edwards_add((f, a, d), p, q) == edwards_add((f, a, d), q, p)"), t171))
 }
-
-///|
-let edwards_add_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_ADD_SYM")
 
 ///|
 /// `EDWARDS_ADD_SYM`
 pub fn edwards_add_sym() -> @kernel.Thm {
-  edwards_add_sym_c.get()
+  thm_store.get("EDWARDS_ADD_SYM")
 }
 
 ///|
@@ -611,16 +551,13 @@ fn step_22() -> Unit raise {
   let t238 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), edwards_curve(), edwards_add(), @pair.pair_eq()])), t180), @tactics.strip_tac), @tactics.conj_tac), t181), t182), t183), @tactics.conj_tac), t225), t230), t235), t236), @tactics.strip_tac), @tactics.strip_tac), fn(x237 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x237.0, x237.1)
   }), @ringtheory.ring_tac)
-  edwards_add_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), ∀ r : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) && edwards_curve((f, a, d), r) → edwards_add((f, a, d), p, edwards_add((f, a, d), q, r)) == edwards_add((f, a, d), edwards_add((f, a, d), p, q), r)"), t238))
+  thm_store.set("EDWARDS_ADD_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), ∀ q : (A, A), ∀ r : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) && edwards_curve((f, a, d), r) → edwards_add((f, a, d), p, edwards_add((f, a, d), q, r)) == edwards_add((f, a, d), edwards_add((f, a, d), p, q), r)"), t238))
 }
-
-///|
-let edwards_add_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_ADD_ASSOC")
 
 ///|
 /// `EDWARDS_ADD_ASSOC`
 pub fn edwards_add_assoc() -> @kernel.Thm {
-  edwards_add_assoc_c.get()
+  thm_store.get("EDWARDS_ADD_ASSOC")
 }
 
 ///|
@@ -643,16 +580,13 @@ fn step_23() -> Unit raise {
   let t240 = @simp.rewrite_tac(@list.List([edwards_group(), @equal.gsym(@bool.conjunct2(@grouptheory.group_tybij()))]))
   let t239 = @simp.rewrite_tac(@list.List([@grouptheory.group_carrier(), @grouptheory.group_id(), @grouptheory.group_inv(), @grouptheory.group_mul(), @equal.gsym(@pair.pair_eq())]))
   let t255 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t239), t240), t241), t254)
-  edwards_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) → group_carrier(edwards_group((f, a, d))) == edwards_curve((f, a, d)) && group_id(edwards_group((f, a, d))) == edwards_0((f, a, d)) && group_inv(edwards_group((f, a, d))) == edwards_neg((f, a, d)) && group_mul(edwards_group((f, a, d))) == edwards_add((f, a, d))"), t255))
+  thm_store.set("EDWARDS_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) → group_carrier(edwards_group((f, a, d))) == edwards_curve((f, a, d)) && group_id(edwards_group((f, a, d))) == edwards_0((f, a, d)) && group_inv(edwards_group((f, a, d))) == edwards_neg((f, a, d)) && group_mul(edwards_group((f, a, d))) == edwards_add((f, a, d))"), t255))
 }
-
-///|
-let edwards_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_GROUP")
 
 ///|
 /// `EDWARDS_GROUP`
 pub fn edwards_group_v1() -> @kernel.Thm {
-  edwards_group_v1_c.get()
+  thm_store.get("EDWARDS_GROUP")
 }
 
 ///|
@@ -662,16 +596,13 @@ fn step_24() -> Unit raise {
   let t257 = @simp.rewrite_tac(@list.List([@sets.in_()]))
   let t256 = @simp.asm_simp_tac(@list.List([@grouptheory.abelian_group(), edwards_group_v1()]))
   let t259 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t256), t257), t258)
-  abelian_edwards_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) → abelian_group(edwards_group((f, a, d)))"), t259))
+  thm_store.set("ABELIAN_EDWARDS_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) → abelian_group(edwards_group((f, a, d)))"), t259))
 }
-
-///|
-let abelian_edwards_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_EDWARDS_GROUP")
 
 ///|
 /// `ABELIAN_EDWARDS_GROUP`
 pub fn abelian_edwards_group() -> @kernel.Thm {
-  abelian_edwards_group_c.get()
+  thm_store.get("ABELIAN_EDWARDS_GROUP")
 }
 
 ///|
@@ -685,16 +616,13 @@ fn step_25() -> Unit raise {
   let t261 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t260 = @simp.rewrite_tac(@list.List([@misc.field_char_not2()]))
   let t267 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.replicate_tac(3, @tactics.gen_tac), t260), t261), t262), t263), t264), t265), t266), @ringtheory.field_tac)
-  edwards_group_element_order_eq_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && IN(p, group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), p) == 2) == (p == (ring_0(f), ring_neg(f, ring_1(f))))"), t267))
+  thm_store.set("EDWARDS_GROUP_ELEMENT_ORDER_EQ_2", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && IN(p, group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), p) == 2) == (p == (ring_0(f), ring_neg(f, ring_1(f))))"), t267))
 }
-
-///|
-let edwards_group_element_order_eq_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_GROUP_ELEMENT_ORDER_EQ_2")
 
 ///|
 /// `EDWARDS_GROUP_ELEMENT_ORDER_EQ_2`
 pub fn edwards_group_element_order_eq_2() -> @kernel.Thm {
-  edwards_group_element_order_eq_2_c.get()
+  thm_store.get("EDWARDS_GROUP_ELEMENT_ORDER_EQ_2")
 }
 
 ///|
@@ -721,16 +649,13 @@ fn step_26() -> Unit raise {
   let t269 = @simp.simp_tac(@list.List([edwards_group_element_order_eq_2(), @grouptheory.group_pow_v1()]))
   let t268 = @simp.simp_tac(@list.List([@grouptheory.group_element_order_eq_mul(), @prime.divides_2(), @calc_num.arith_eq(), @calc_num.arith_even()]))
   let t288 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("4 == 2 * 2"))])), t268), t269), t270), t271), t272), t273), t274), t275), t276), t277), t279), @tactics.strip_tac), t286), t287), @ringtheory.field_tac)
-  edwards_group_element_order_eq_4_equiv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x : A, ∀ y : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && IN((x, y), group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), (x, y)) == 4) == (ring_mul(f, a, ring_pow(f, x, 2)) == ring_1(f) && y == ring_0(f))"), t288))
+  thm_store.set("EDWARDS_GROUP_ELEMENT_ORDER_EQ_4_EQUIV", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x : A, ∀ y : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && IN((x, y), group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), (x, y)) == 4) == (ring_mul(f, a, ring_pow(f, x, 2)) == ring_1(f) && y == ring_0(f))"), t288))
 }
-
-///|
-let edwards_group_element_order_eq_4_equiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_GROUP_ELEMENT_ORDER_EQ_4_EQUIV")
 
 ///|
 /// `EDWARDS_GROUP_ELEMENT_ORDER_EQ_4_EQUIV`
 pub fn edwards_group_element_order_eq_4_equiv() -> @kernel.Thm {
-  edwards_group_element_order_eq_4_equiv_c.get()
+  thm_store.get("EDWARDS_GROUP_ELEMENT_ORDER_EQ_4_EQUIV")
 }
 
 ///|
@@ -757,16 +682,13 @@ fn step_27() -> Unit raise {
   let t290 = @simp.simp_tac(@list.List([edwards_group_element_order_eq_2(), @grouptheory.group_pow_v1()]))
   let t289 = @simp.simp_tac(@list.List([@grouptheory.group_element_order_eq_mul(), @prime.divides_2(), @calc_num.arith_eq(), @calc_num.arith_even()]))
   let t309 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("4 == 2 * 2"))])), t289), t290), t291), t292), t293), t294), t295), t296), t297), t298), t300), @tactics.strip_tac), t307), t308), @ringtheory.field_tac)
-  edwards_group_element_order_eq_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ a' : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(a', ring_carrier(f)) && ring_mul(f, a, ring_pow(f, a', 2)) == ring_1(f) && edwards_nonsingular((f, a, d)) && IN(p, group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), p) == 4) == (p == (a', ring_0(f)) || p == (ring_neg(f, a'), ring_0(f)))"), t309))
+  thm_store.set("EDWARDS_GROUP_ELEMENT_ORDER_EQ_4", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ a' : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(a', ring_carrier(f)) && ring_mul(f, a, ring_pow(f, a', 2)) == ring_1(f) && edwards_nonsingular((f, a, d)) && IN(p, group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), p) == 4) == (p == (a', ring_0(f)) || p == (ring_neg(f, a'), ring_0(f)))"), t309))
 }
-
-///|
-let edwards_group_element_order_eq_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_GROUP_ELEMENT_ORDER_EQ_4")
 
 ///|
 /// `EDWARDS_GROUP_ELEMENT_ORDER_EQ_4`
 pub fn edwards_group_element_order_eq_4() -> @kernel.Thm {
-  edwards_group_element_order_eq_4_c.get()
+  thm_store.get("EDWARDS_GROUP_ELEMENT_ORDER_EQ_4")
 }
 
 ///|
@@ -799,16 +721,13 @@ fn step_28() -> Unit raise {
   let t316 = @simp.simp_tac(@list.List([@grouptheory.group_pow_v1(), @simp.rewrite_rule(@list.List([@pair.pair()]))(t315)]))
   let t310 = @simp.simp_tac(@list.List([@grouptheory.group_element_order_eq_mul(), @prime.divides_2(), @calc_num.arith_eq(), @calc_num.arith_even()]))
   let t335 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("8 == 2 * 4"))])), t310), t316), t317), t318), t319), t320), t321), t322), t323), t324), t326), @tactics.strip_tac), t333), t334), @ringtheory.field_tac)
-  edwards_group_element_order_eq_8_equiv_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x : A, ∀ y : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && IN((x, y), group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), (x, y)) == 8) == (ring_mul(f, a, ring_pow(f, x, 2)) == ring_pow(f, y, 2) && ring_mul(f, ring_of_num(f, 4), ring_mul(f, ring_pow(f, a, 2), ring_pow(f, x, 4))) == ring_pow(f, ring_add(f, ring_1(f), ring_mul(f, a, ring_mul(f, d, ring_pow(f, x, 4)))), 2))"), t335))
+  thm_store.set("EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ x : A, ∀ y : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && edwards_nonsingular((f, a, d)) && IN((x, y), group_carrier(edwards_group((f, a, d)))) → (group_element_order(edwards_group((f, a, d)), (x, y)) == 8) == (ring_mul(f, a, ring_pow(f, x, 2)) == ring_pow(f, y, 2) && ring_mul(f, ring_of_num(f, 4), ring_mul(f, ring_pow(f, a, 2), ring_pow(f, x, 4))) == ring_pow(f, ring_add(f, ring_1(f), ring_mul(f, a, ring_mul(f, d, ring_pow(f, x, 4)))), 2))"), t335))
 }
-
-///|
-let edwards_group_element_order_eq_8_equiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV")
 
 ///|
 /// `EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV`
 pub fn edwards_group_element_order_eq_8_equiv() -> @kernel.Thm {
-  edwards_group_element_order_eq_8_equiv_c.get()
+  thm_store.get("EDWARDS_GROUP_ELEMENT_ORDER_EQ_8_EQUIV")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/constructible.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/constructible")
+
+///|
 /// 100/constructible.ml:15
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -104,16 +107,13 @@ fn step_2() -> Unit raise {
   let t2 = @class.asm_cases_tac(@term_syntax.parse_term("(v : Real) * (s : Real) == real_of_num(0)"))
   let t1 = @tactics.repeat_tac(@tactics.gen_tac)
   let t70 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1), t2), t4), @tactics.strip_tac), t8), t10), t14), t20), t21), t22), t26), t55), t56), t57), t68), t69)
-  step_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Real) -> Bool, (∀ n : Num, P(real_of_num(n))) && (∀ x : Real, P(x) → P(-x)) && (∀ x : Real, P(x) && !(x == real_of_num(0)) → P(inv(x))) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x + y)) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x * y)) → (∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ z : Real, ∀ u : Real, ∀ v : Real, ∀ s : Real, P(a) && P(b) && P(c) && pow(z, 3) + (a * pow(z, 2) + (b * z + c)) == real_of_num(0) && P(u) && P(v) && P(s * s) && z == u + v * s → (∃ w : Real, P(w) && pow(w, 3) + (a * pow(w, 2) + (b * w + c)) == real_of_num(0)))"), t70))
+  thm_store.set("STEP_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ P : (Real) -> Bool, (∀ n : Num, P(real_of_num(n))) && (∀ x : Real, P(x) → P(-x)) && (∀ x : Real, P(x) && !(x == real_of_num(0)) → P(inv(x))) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x + y)) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x * y)) → (∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ z : Real, ∀ u : Real, ∀ v : Real, ∀ s : Real, P(a) && P(b) && P(c) && pow(z, 3) + (a * pow(z, 2) + (b * z + c)) == real_of_num(0) && P(u) && P(v) && P(s * s) && z == u + v * s → (∃ w : Real, P(w) && pow(w, 3) + (a * pow(w, 2) + (b * w + c)) == real_of_num(0)))"), t70))
 }
-
-///|
-let step_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_LEMMA")
 
 ///|
 /// `STEP_LEMMA`
 pub fn step_lemma() -> @kernel.Thm {
-  step_lemma_c.get()
+  thm_store.get("STEP_LEMMA")
 }
 
 ///|
@@ -131,52 +131,40 @@ fn step_3() -> Unit raise {
       }
     })(t74(x75))
   })), t76), t77), t78)
-  step_lemma_sqrt_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Real) -> Bool, (∀ n : Num, P(real_of_num(n))) && (∀ x : Real, P(x) → P(-x)) && (∀ x : Real, P(x) && !(x == real_of_num(0)) → P(inv(x))) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x + y)) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x * y)) → (∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ z : Real, ∀ u : Real, ∀ v : Real, ∀ s : Real, P(a) && P(b) && P(c) && pow(z, 3) + (a * pow(z, 2) + (b * z + c)) == real_of_num(0) && P(u) && P(v) && P(s) && real_of_num(0) <= s && z == u + v * sqrt(s) → (∃ w : Real, P(w) && pow(w, 3) + (a * pow(w, 2) + (b * w + c)) == real_of_num(0)))"), t79))
+  thm_store.set("STEP_LEMMA_SQRT", @tactics.prove(@term_syntax.parse_term("∀ P : (Real) -> Bool, (∀ n : Num, P(real_of_num(n))) && (∀ x : Real, P(x) → P(-x)) && (∀ x : Real, P(x) && !(x == real_of_num(0)) → P(inv(x))) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x + y)) && (∀ x : Real, ∀ y : Real, P(x) && P(y) → P(x * y)) → (∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ z : Real, ∀ u : Real, ∀ v : Real, ∀ s : Real, P(a) && P(b) && P(c) && pow(z, 3) + (a * pow(z, 2) + (b * z + c)) == real_of_num(0) && P(u) && P(v) && P(s) && real_of_num(0) <= s && z == u + v * sqrt(s) → (∃ w : Real, P(w) && pow(w, 3) + (a * pow(w, 2) + (b * w + c)) == real_of_num(0)))"), t79))
 }
-
-///|
-let step_lemma_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_LEMMA_SQRT")
 
 ///|
 /// `STEP_LEMMA_SQRT`
 pub fn step_lemma_sqrt() -> @kernel.Thm {
-  step_lemma_sqrt_c.get()
+  thm_store.get("STEP_LEMMA_SQRT")
 }
-
-///|
-let radical_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("radical_RULES")
 
 ///|
 /// `radical_RULES`
 pub fn radical_rules() -> @kernel.Thm {
-  radical_rules_c.get()
+  thm_store.get("radical_RULES")
 }
-
-///|
-let radical_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("radical_INDUCT")
 
 ///|
 /// `radical_INDUCT`
 pub fn radical_induct() -> @kernel.Thm {
-  radical_induct_c.get()
+  thm_store.get("radical_INDUCT")
 }
-
-///|
-let radical_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("radical_CASES")
 
 ///|
 /// `radical_CASES`
 pub fn radical_cases() -> @kernel.Thm {
-  radical_cases_c.get()
+  thm_store.get("radical_CASES")
 }
 
 ///|
 /// radical_RULES, radical_INDUCT, radical_CASES
 fn step_4() -> Unit raise {
   let (radical_rules, radical_induct, radical_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ x : Real, rational(x) → (radical : (Real) -> Bool)(x)) && (∀ x : Real, radical(x) → radical(-x)) && (∀ x : Real, radical(x) && !(x == real_of_num(0)) → radical(inv(x))) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x + y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x * y)) && (∀ x : Real, radical(x) && real_of_num(0) <= x → radical(sqrt(x)))"))
-  radical_rules_c.set(radical_rules)
-  radical_induct_c.set(radical_induct)
-  radical_cases_c.set(radical_cases)
+  thm_store.set("radical_RULES", radical_rules)
+  thm_store.set("radical_INDUCT", radical_induct)
+  thm_store.set("radical_CASES", radical_cases)
 }
 
 ///|
@@ -184,16 +172,13 @@ fn step_4() -> Unit raise {
 fn step_5() -> Unit raise {
   let t80 = @simp.asm_simp_tac(@list.List([radical_rules(), @realax.real_pow(), @floor.rational_num()]))
   let t81 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@realax.real_div(), @realax.real_sub(), radical_rules(), @floor.rational_num()])), @tactics.gen_tac), @nums.induct_tac), t80)
-  radical_rules_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, radical(real_of_num(n))) && (∀ x : Real, rational(x) → radical(x)) && (∀ x : Real, radical(x) → radical(-x)) && (∀ x : Real, radical(x) && !(x == real_of_num(0)) → radical(inv(x))) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x + y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x - y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x * y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) && !(y == real_of_num(0)) → radical(x / y)) && (∀ x : Real, ∀ n : Num, radical(x) → radical(pow(x, n))) && (∀ x : Real, radical(x) && real_of_num(0) <= x → radical(sqrt(x)))"), t81))
+  thm_store.set("RADICAL_RULES", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, radical(real_of_num(n))) && (∀ x : Real, rational(x) → radical(x)) && (∀ x : Real, radical(x) → radical(-x)) && (∀ x : Real, radical(x) && !(x == real_of_num(0)) → radical(inv(x))) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x + y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x - y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) → radical(x * y)) && (∀ x : Real, ∀ y : Real, radical(x) && radical(y) && !(y == real_of_num(0)) → radical(x / y)) && (∀ x : Real, ∀ n : Num, radical(x) → radical(pow(x, n))) && (∀ x : Real, radical(x) && real_of_num(0) <= x → radical(sqrt(x)))"), t81))
 }
-
-///|
-let radical_rules_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_RULES")
 
 ///|
 /// `RADICAL_RULES`
 pub fn radical_rules_v1() -> @kernel.Thm {
-  radical_rules_v1_c.get()
+  thm_store.get("RADICAL_RULES")
 }
 
 ///|
@@ -214,74 +199,59 @@ pub fn radical_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 }
 
 ///|
-let expression_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("expression_INDUCT")
-
-///|
 /// `expression_INDUCT`
 pub fn expression_induct() -> @kernel.Thm {
-  expression_induct_c.get()
+  thm_store.get("expression_INDUCT")
 }
-
-///|
-let expression_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("expression_RECURSION")
 
 ///|
 /// `expression_RECURSION`
 pub fn expression_recursion() -> @kernel.Thm {
-  expression_recursion_c.get()
+  thm_store.get("expression_RECURSION")
 }
 
 ///|
 /// expression_INDUCT, expression_RECURSION
 fn step_7() -> Unit raise {
   let (expression_induct, expression_recursion) = @ind_types.define_type("enum Expression { Constant(Real); Negation(Expression); Inverse(Expression); Addition(Expression, Expression); Multiplication(Expression, Expression); Sqrt(Expression) }")
-  expression_induct_c.set(expression_induct)
-  expression_recursion_c.set(expression_recursion)
+  thm_store.set("expression_INDUCT", expression_induct)
+  thm_store.set("expression_RECURSION", expression_recursion)
 }
 
 ///|
 /// value
 fn step_8() -> Unit raise {
-  value_c.set(@define.define_(@term_syntax.parse_term("(value : (Expression) -> Real)(Constant((x : Real))) == x && value(Negation((e : Expression))) == -value(e) && value(Inverse(e)) == inv(value(e)) && value(Addition((e1 : Expression), (e2 : Expression))) == value(e1) + value(e2) && value(Multiplication(e1, e2)) == value(e1) * value(e2) && value(Sqrt(e)) == sqrt(value(e))")))
+  thm_store.set("value", @define.define_(@term_syntax.parse_term("(value : (Expression) -> Real)(Constant((x : Real))) == x && value(Negation((e : Expression))) == -value(e) && value(Inverse(e)) == inv(value(e)) && value(Addition((e1 : Expression), (e2 : Expression))) == value(e1) + value(e2) && value(Multiplication(e1, e2)) == value(e1) * value(e2) && value(Sqrt(e)) == sqrt(value(e))")))
 }
-
-///|
-let value_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("value")
 
 ///|
 /// `value`
 pub fn value() -> @kernel.Thm {
-  value_c.get()
+  thm_store.get("value")
 }
 
 ///|
 /// wellformed
 fn step_9() -> Unit raise {
-  wellformed_c.set(@define.define_(@term_syntax.parse_term("(wellformed : (Expression) -> Bool)(Constant((x : Real))) == rational(x) && wellformed(Negation((e : Expression))) == wellformed(e) && wellformed(Inverse(e)) == (!(value(e) == real_of_num(0)) && wellformed(e)) && wellformed(Addition((e1 : Expression), (e2 : Expression))) == (wellformed(e1) && wellformed(e2)) && wellformed(Multiplication(e1, e2)) == (wellformed(e1) && wellformed(e2)) && wellformed(Sqrt(e)) == (real_of_num(0) <= value(e) && wellformed(e))")))
+  thm_store.set("wellformed", @define.define_(@term_syntax.parse_term("(wellformed : (Expression) -> Bool)(Constant((x : Real))) == rational(x) && wellformed(Negation((e : Expression))) == wellformed(e) && wellformed(Inverse(e)) == (!(value(e) == real_of_num(0)) && wellformed(e)) && wellformed(Addition((e1 : Expression), (e2 : Expression))) == (wellformed(e1) && wellformed(e2)) && wellformed(Multiplication(e1, e2)) == (wellformed(e1) && wellformed(e2)) && wellformed(Sqrt(e)) == (real_of_num(0) <= value(e) && wellformed(e))")))
 }
-
-///|
-let wellformed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("wellformed")
 
 ///|
 /// `wellformed`
 pub fn wellformed() -> @kernel.Thm {
-  wellformed_c.get()
+  thm_store.get("wellformed")
 }
 
 ///|
 /// radicals
 fn step_10() -> Unit raise {
-  radicals_c.set(@define.define_(@term_syntax.parse_term("(radicals : (Expression, Expression) -> Bool)(Constant((x : Real))) == {} && radicals(Negation((e : Expression))) == radicals(e) && radicals(Inverse(e)) == radicals(e) && radicals(Addition((e1 : Expression), (e2 : Expression))) == UNION(radicals(e1), radicals(e2)) && radicals(Multiplication(e1, e2)) == UNION(radicals(e1), radicals(e2)) && radicals(Sqrt(e)) == INSERT(e, radicals(e))")))
+  thm_store.set("radicals", @define.define_(@term_syntax.parse_term("(radicals : (Expression, Expression) -> Bool)(Constant((x : Real))) == {} && radicals(Negation((e : Expression))) == radicals(e) && radicals(Inverse(e)) == radicals(e) && radicals(Addition((e1 : Expression), (e2 : Expression))) == UNION(radicals(e1), radicals(e2)) && radicals(Multiplication(e1, e2)) == UNION(radicals(e1), radicals(e2)) && radicals(Sqrt(e)) == INSERT(e, radicals(e))")))
 }
-
-///|
-let radicals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("radicals")
 
 ///|
 /// `radicals`
 pub fn radicals() -> @kernel.Thm {
-  radicals_c.get()
+  thm_store.get("radicals")
 }
 
 ///|
@@ -289,16 +259,13 @@ pub fn radicals() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t84 = @simp.simp_tac(@list.List([radicals(), @sets.finite_rules(), @sets.finite_union()]))
   let t85 = @tactics.then_tac(@tactics.match_mp_tac(expression_induct()), t84)
-  finite_radicals_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, FINITE(radicals(e))"), t85))
+  thm_store.set("FINITE_RADICALS", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, FINITE(radicals(e))"), t85))
 }
-
-///|
-let finite_radicals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_RADICALS")
 
 ///|
 /// `FINITE_RADICALS`
 pub fn finite_radicals() -> @kernel.Thm {
-  finite_radicals_c.get()
+  thm_store.get("FINITE_RADICALS")
 }
 
 ///|
@@ -307,16 +274,13 @@ fn step_12() -> Unit raise {
   let t87 = @meson.meson_tac(@list.List([]))
   let t86 = @simp.rewrite_tac(@list.List([radicals(), wellformed(), @sets.not_in_empty(), @sets.in_union(), @sets.in_insert()]))
   let t88 = @tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(expression_induct()), t86), t87)
-  wellformed_radicals_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) → (∀ r : Expression, IN(r, radicals(e)) → real_of_num(0) <= value(r))"), t88))
+  thm_store.set("WELLFORMED_RADICALS", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) → (∀ r : Expression, IN(r, radicals(e)) → real_of_num(0) <= value(r))"), t88))
 }
-
-///|
-let wellformed_radicals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WELLFORMED_RADICALS")
 
 ///|
 /// `WELLFORMED_RADICALS`
 pub fn wellformed_radicals() -> @kernel.Thm {
-  wellformed_radicals_c.get()
+  thm_store.get("WELLFORMED_RADICALS")
 }
 
 ///|
@@ -325,16 +289,13 @@ fn step_13() -> Unit raise {
   let t90 = @meson.meson_tac(@list.List([]))
   let t89 = @simp.rewrite_tac(@list.List([radicals(), wellformed(), @sets.not_in_empty(), @sets.in_union(), @sets.in_insert()]))
   let t91 = @tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(expression_induct()), t89), t90)
-  radicals_wellformed_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) → (∀ r : Expression, IN(r, radicals(e)) → wellformed(r))"), t91))
+  thm_store.set("RADICALS_WELLFORMED", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) → (∀ r : Expression, IN(r, radicals(e)) → wellformed(r))"), t91))
 }
-
-///|
-let radicals_wellformed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICALS_WELLFORMED")
 
 ///|
 /// `RADICALS_WELLFORMED`
 pub fn radicals_wellformed() -> @kernel.Thm {
-  radicals_wellformed_c.get()
+  thm_store.get("RADICALS_WELLFORMED")
 }
 
 ///|
@@ -343,16 +304,13 @@ fn step_14() -> Unit raise {
   let t93 = @meson.meson_tac(@list.List([]))
   let t92 = @simp.rewrite_tac(@list.List([radicals(), @sets.in_union(), @sets.not_in_empty(), @sets.in_insert(), @sets.subset()]))
   let t94 = @tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(expression_induct()), t92), t93)
-  radicals_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, ∀ r : Expression, IN(r, radicals(e)) → SUBSET(radicals(r), radicals(e))"), t94))
+  thm_store.set("RADICALS_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, ∀ r : Expression, IN(r, radicals(e)) → SUBSET(radicals(r), radicals(e))"), t94))
 }
-
-///|
-let radicals_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICALS_SUBSET")
 
 ///|
 /// `RADICALS_SUBSET`
 pub fn radicals_subset() -> @kernel.Thm {
-  radicals_subset_c.get()
+  thm_store.get("RADICALS_SUBSET")
 }
 
 ///|
@@ -377,46 +335,37 @@ fn step_15() -> Unit raise {
   let t95 = @term_syntax.parse_term("(x : Real)")
   let t96 = @tactics.spec_tac(@term_syntax.parse_term("(x : Real)"), t95)
   let t111 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t96), t110)
-  radical_expression_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, radical(x) == (∃ e : Expression, wellformed(e) && x == value(e))"), t111))
+  thm_store.set("RADICAL_EXPRESSION", @tactics.prove(@term_syntax.parse_term("∀ x : Real, radical(x) == (∃ e : Expression, wellformed(e) && x == value(e))"), t111))
 }
-
-///|
-let radical_expression_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_EXPRESSION")
 
 ///|
 /// `RADICAL_EXPRESSION`
 pub fn radical_expression() -> @kernel.Thm {
-  radical_expression_c.get()
+  thm_store.get("RADICAL_EXPRESSION")
 }
 
 ///|
 /// LT_MAX
 fn step_16() -> Unit raise {
-  lt_max_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, (a < MAX(b, c)) == (a < b || a < c)"), @int.arith_tac))
+  thm_store.set("LT_MAX", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, (a < MAX(b, c)) == (a < b || a < c)"), @int.arith_tac))
 }
-
-///|
-let lt_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_MAX")
 
 ///|
 /// `LT_MAX`
 pub fn lt_max() -> @kernel.Thm {
-  lt_max_c.get()
+  thm_store.get("LT_MAX")
 }
 
 ///|
 /// depth
 fn step_17() -> Unit raise {
-  depth_c.set(@define.define_(@term_syntax.parse_term("(depth : (Expression) -> Num)(Constant((x : Real))) == 0 && depth(Negation((e : Expression))) == depth(e) && depth(Inverse(e)) == depth(e) && depth(Addition((e1 : Expression), (e2 : Expression))) == MAX(depth(e1), depth(e2)) && depth(Multiplication(e1, e2)) == MAX(depth(e1), depth(e2)) && depth(Sqrt(e)) == 1 + depth(e)")))
+  thm_store.set("depth", @define.define_(@term_syntax.parse_term("(depth : (Expression) -> Num)(Constant((x : Real))) == 0 && depth(Negation((e : Expression))) == depth(e) && depth(Inverse(e)) == depth(e) && depth(Addition((e1 : Expression), (e2 : Expression))) == MAX(depth(e1), depth(e2)) && depth(Multiplication(e1, e2)) == MAX(depth(e1), depth(e2)) && depth(Sqrt(e)) == 1 + depth(e)")))
 }
-
-///|
-let depth_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("depth")
 
 ///|
 /// `depth`
 pub fn depth() -> @kernel.Thm {
-  depth_c.get()
+  thm_store.get("depth")
 }
 
 ///|
@@ -426,32 +375,26 @@ fn step_18() -> Unit raise {
   let t113 = @simp.rewrite_tac(@list.List([@sets.in_union(), @sets.not_in_empty(), @sets.in_insert(), lt_max()]))
   let t112 = @simp.rewrite_tac(@list.List([radicals(), depth()]))
   let t115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(expression_induct()), t112), t113), t114)
-  in_radicals_smaller_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Expression, ∀ s : Expression, IN(s, radicals(r)) → depth(s) < depth(r)"), t115))
+  thm_store.set("IN_RADICALS_SMALLER", @tactics.prove(@term_syntax.parse_term("∀ r : Expression, ∀ s : Expression, IN(s, radicals(r)) → depth(s) < depth(r)"), t115))
 }
-
-///|
-let in_radicals_smaller_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_RADICALS_SMALLER")
 
 ///|
 /// `IN_RADICALS_SMALLER`
 pub fn in_radicals_smaller() -> @kernel.Thm {
-  in_radicals_smaller_c.get()
+  thm_store.get("IN_RADICALS_SMALLER")
 }
 
 ///|
 /// NOT_IN_OWN_RADICALS
 fn step_19() -> Unit raise {
   let t116 = @meson.meson_tac(@list.List([in_radicals_smaller(), @arith.lt_refl()]))
-  not_in_own_radicals_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Expression, !IN(r, radicals(r))"), t116))
+  thm_store.set("NOT_IN_OWN_RADICALS", @tactics.prove(@term_syntax.parse_term("∀ r : Expression, !IN(r, radicals(r))"), t116))
 }
-
-///|
-let not_in_own_radicals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_IN_OWN_RADICALS")
 
 ///|
 /// `NOT_IN_OWN_RADICALS`
 pub fn not_in_own_radicals() -> @kernel.Thm {
-  not_in_own_radicals_c.get()
+  thm_store.get("NOT_IN_OWN_RADICALS")
 }
 
 ///|
@@ -466,16 +409,13 @@ fn step_20() -> Unit raise {
   let t118 = @tactics.repeat_tac(@tactics.conj_tac)
   let t117 = @simp.rewrite_tac(@list.List([wellformed(), value(), radicals(), @sets.empty_union(), @sets.not_insert_empty()]))
   let t124 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(expression_induct()), t117), t118), t119), t122), t123)
-  radicals_empty_rational_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) && radicals(e) == {} → rational(value(e))"), t124))
+  thm_store.set("RADICALS_EMPTY_RATIONAL", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) && radicals(e) == {} → rational(value(e))"), t124))
 }
-
-///|
-let radicals_empty_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICALS_EMPTY_RATIONAL")
 
 ///|
 /// `RADICALS_EMPTY_RATIONAL`
 pub fn radicals_empty_rational() -> @kernel.Thm {
-  radicals_empty_rational_c.get()
+  thm_store.get("RADICALS_EMPTY_RATIONAL")
 }
 
 ///|
@@ -488,16 +428,13 @@ fn step_21() -> Unit raise {
   let t126 = @tactics.repeat_tac(@tactics.gen_tac)
   let t125 = @simp.rewrite_tac(@list.List([@sets.not_insert_empty(), @sets.in_insert()]))
   let t131 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.finite_induct_strong()), t125), t126), t127), t128), t129), t130)
-  finite_max_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, FINITE(s) → !(s == {}) → (∃ b : Num, IN(b, s) && (∀ a : Num, IN(a, s) → a <= b))"), t131))
+  thm_store.set("FINITE_MAX", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, FINITE(s) → !(s == {}) → (∃ b : Num, IN(b, s) && (∀ a : Num, IN(a, s) → a <= b))"), t131))
 }
-
-///|
-let finite_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_MAX")
 
 ///|
 /// `FINITE_MAX`
 pub fn finite_max() -> @kernel.Thm {
-  finite_max_c.get()
+  thm_store.get("FINITE_MAX")
 }
 
 ///|
@@ -508,16 +445,13 @@ fn step_22() -> Unit raise {
   let t133 = @simp.asm_simp_tac(@list.List([@sets.image_eq_empty(), @sets.finite_image(), finite_radicals()]))
   let t132 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("IMAGE(depth, radicals((e : Expression)))"), finite_max()))
   let t136 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t132), t133), t134), t135)
-  radical_top_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, !(radicals(e) == {}) → (∃ r : Expression, IN(r, radicals(e)) && (∀ s : Expression, IN(s, radicals(e)) → !IN(r, radicals(s))))"), t136))
+  thm_store.set("RADICAL_TOP", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, !(radicals(e) == {}) → (∃ r : Expression, IN(r, radicals(e)) && (∀ s : Expression, IN(s, radicals(e)) → !IN(r, radicals(s))))"), t136))
 }
-
-///|
-let radical_top_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_TOP")
 
 ///|
 /// `RADICAL_TOP`
 pub fn radical_top() -> @kernel.Thm {
-  radical_top_c.get()
+  thm_store.get("RADICAL_TOP")
 }
 
 ///|
@@ -544,16 +478,13 @@ fn step_23() -> Unit raise {
   let t138 = @simp.asm_simp_tac(@list.List([]))
   let t137 = @class.asm_cases_tac(@term_syntax.parse_term("IN((r : Expression), radicals((e : Expression)))"))
   let t154 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t137), t138), t153)
-  radical_canonical_trivial_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, ∀ r : Expression, (IN(r, radicals(e)) → (∃ a : Expression, ∃ b : Expression, wellformed(a) && wellformed(b) && value(e) == value(a) + value(b) * sqrt(value(r)) && SUBSET(radicals(a), DELETE(radicals(e), r)) && SUBSET(radicals(b), DELETE(radicals(e), r)) && SUBSET(radicals(r), DELETE(radicals(e), r)))) → wellformed(e) → (∃ a : Expression, ∃ b : Expression, wellformed(a) && wellformed(b) && value(e) == value(a) + value(b) * sqrt(value(r)) && SUBSET(radicals(a), DELETE(UNION(radicals(e), radicals(r)), r)) && SUBSET(radicals(b), DELETE(UNION(radicals(e), radicals(r)), r)) && SUBSET(radicals(r), DELETE(UNION(radicals(e), radicals(r)), r)))"), t154))
+  thm_store.set("RADICAL_CANONICAL_TRIVIAL", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, ∀ r : Expression, (IN(r, radicals(e)) → (∃ a : Expression, ∃ b : Expression, wellformed(a) && wellformed(b) && value(e) == value(a) + value(b) * sqrt(value(r)) && SUBSET(radicals(a), DELETE(radicals(e), r)) && SUBSET(radicals(b), DELETE(radicals(e), r)) && SUBSET(radicals(r), DELETE(radicals(e), r)))) → wellformed(e) → (∃ a : Expression, ∃ b : Expression, wellformed(a) && wellformed(b) && value(e) == value(a) + value(b) * sqrt(value(r)) && SUBSET(radicals(a), DELETE(UNION(radicals(e), radicals(r)), r)) && SUBSET(radicals(b), DELETE(UNION(radicals(e), radicals(r)), r)) && SUBSET(radicals(r), DELETE(UNION(radicals(e), radicals(r)), r)))"), t154))
 }
-
-///|
-let radical_canonical_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_CANONICAL_TRIVIAL")
 
 ///|
 /// `RADICAL_CANONICAL_TRIVIAL`
 pub fn radical_canonical_trivial() -> @kernel.Thm {
-  radical_canonical_trivial_c.get()
+  thm_store.get("RADICAL_CANONICAL_TRIVIAL")
 }
 
 ///|
@@ -808,16 +739,13 @@ fn step_24() -> Unit raise {
     })(t158(x159))
   })
   let t350 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t160), t161), t162), t169), t170), t171), t172), t177), t178), t180), t181), t182), t183), t184), t185), t186), t349)
-  radical_canonical_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) && !(radicals(e) == {}) → (∃ r : Expression, IN(r, radicals(e)) && (∃ a : Expression, ∃ b : Expression, wellformed(Addition(a, Multiplication(b, Sqrt(r)))) && value(e) == value(Addition(a, Multiplication(b, Sqrt(r)))) && SUBSET(radicals(a), DELETE(radicals(e), r)) && SUBSET(radicals(b), DELETE(radicals(e), r)) && SUBSET(radicals(r), DELETE(radicals(e), r))))"), t350))
+  thm_store.set("RADICAL_CANONICAL", @tactics.prove(@term_syntax.parse_term("∀ e : Expression, wellformed(e) && !(radicals(e) == {}) → (∃ r : Expression, IN(r, radicals(e)) && (∃ a : Expression, ∃ b : Expression, wellformed(Addition(a, Multiplication(b, Sqrt(r)))) && value(e) == value(Addition(a, Multiplication(b, Sqrt(r)))) && SUBSET(radicals(a), DELETE(radicals(e), r)) && SUBSET(radicals(b), DELETE(radicals(e), r)) && SUBSET(radicals(r), DELETE(radicals(e), r))))"), t350))
 }
-
-///|
-let radical_canonical_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_CANONICAL")
 
 ///|
 /// `RADICAL_CANONICAL`
 pub fn radical_canonical() -> @kernel.Thm {
-  radical_canonical_c.get()
+  thm_store.get("RADICAL_CANONICAL")
 }
 
 ///|
@@ -917,16 +845,13 @@ fn step_25() -> Unit raise {
   let t352 = @simp.asm_rewrite_tac(@list.List([]))
   let t351 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(e : Expression)"), radical_canonical()))
   let t430 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t351), t352), t360), t361), t363), @tactics.strip_tac), t364), t365), @tactics.ants_tac), t396), t409), @tactics.ants_tac), t418), t425), t426), t427), t428), t429)
-  cubic_root_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, rational(a) && rational(b) && rational(c) → (∀ e : Expression, wellformed(e) && !(radicals(e) == {}) && pow(value(e), 3) + (a * pow(value(e), 2) + (b * value(e) + c)) == real_of_num(0) → (∃ e' : Expression, wellformed(e') && PSUBSET(radicals(e'), radicals(e)) && pow(value(e'), 3) + (a * pow(value(e'), 2) + (b * value(e') + c)) == real_of_num(0)))"), t430))
+  thm_store.set("CUBIC_ROOT_STEP", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, rational(a) && rational(b) && rational(c) → (∀ e : Expression, wellformed(e) && !(radicals(e) == {}) && pow(value(e), 3) + (a * pow(value(e), 2) + (b * value(e) + c)) == real_of_num(0) → (∃ e' : Expression, wellformed(e') && PSUBSET(radicals(e'), radicals(e)) && pow(value(e'), 3) + (a * pow(value(e'), 2) + (b * value(e') + c)) == real_of_num(0)))"), t430))
 }
-
-///|
-let cubic_root_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC_ROOT_STEP")
 
 ///|
 /// `CUBIC_ROOT_STEP`
 pub fn cubic_root_step() -> @kernel.Thm {
-  cubic_root_step_c.get()
+  thm_store.get("CUBIC_ROOT_STEP")
 }
 
 ///|
@@ -968,16 +893,13 @@ fn step_26() -> Unit raise {
   let t432 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t431 = @tactics.match_mp_tac(@arith.num_wf())
   let t462 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t431), t432), @tactics.disch_tac), t433), @tactics.strip_tac), t434), t435), t438), t439), t446), t447), t448), t455), @tactics.ants_tac), t461)
-  cubic_root_radical_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, rational(a) && rational(b) && rational(c) → (∀ n : Num, ∀ e : Expression, wellformed(e) && CARD(radicals(e)) == n && pow(value(e), 3) + (a * pow(value(e), 2) + (b * value(e) + c)) == real_of_num(0) → (∃ x : Real, rational(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0)))"), t462))
+  thm_store.set("CUBIC_ROOT_RADICAL_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, rational(a) && rational(b) && rational(c) → (∀ n : Num, ∀ e : Expression, wellformed(e) && CARD(radicals(e)) == n && pow(value(e), 3) + (a * pow(value(e), 2) + (b * value(e) + c)) == real_of_num(0) → (∃ x : Real, rational(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0)))"), t462))
 }
-
-///|
-let cubic_root_radical_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC_ROOT_RADICAL_INDUCT")
 
 ///|
 /// `CUBIC_ROOT_RADICAL_INDUCT`
 pub fn cubic_root_radical_induct() -> @kernel.Thm {
-  cubic_root_radical_induct_c.get()
+  thm_store.get("CUBIC_ROOT_RADICAL_INDUCT")
 }
 
 ///|
@@ -998,16 +920,13 @@ fn step_27() -> Unit raise {
   let t466 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Real)"), t465, t464]), cubic_root_radical_induct()))
   let t463 = @tactics.repeat_tac(@tactics.strip_tac)
   let t475 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([radical_expression()])), t463), t466), t467), t468), t473), t474)
-  cubic_root_rational_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, rational(a) && rational(b) && rational(c) && (∃ x : Real, radical(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0)) → (∃ x : Real, rational(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0))"), t475))
+  thm_store.set("CUBIC_ROOT_RATIONAL", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, rational(a) && rational(b) && rational(c) && (∃ x : Real, radical(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0)) → (∃ x : Real, rational(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0))"), t475))
 }
-
-///|
-let cubic_root_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC_ROOT_RATIONAL")
 
 ///|
 /// `CUBIC_ROOT_RATIONAL`
 pub fn cubic_root_rational() -> @kernel.Thm {
-  cubic_root_rational_c.get()
+  thm_store.get("CUBIC_ROOT_RATIONAL")
 }
 
 ///|
@@ -1096,16 +1015,13 @@ fn step_29() -> Unit raise {
   let t477 = @tactics.x_gen_tac(@term_syntax.parse_term("(q : Num)"))
   let t476 = @tactics.match_mp_tac(@arith.num_wf())
   let t534 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()])), t476), t477), @tactics.disch_tac), t478), @tactics.disch_tac), t479), t480), t489), t490), t494), t495), t496), t497), t508), t515), t516), t521), t522), t523), t530), t531), t532), t533)
-  rational_lowest_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, !(q == 0) → (∃ p' : Num, ∃ q' : Num, !(q' == 0) && coprime((p', q')) && p * q' == p' * q)"), t534))
+  thm_store.set("RATIONAL_LOWEST_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Num, !(q == 0) → (∃ p' : Num, ∃ q' : Num, !(q' == 0) && coprime((p', q')) && p * q' == p' * q)"), t534))
 }
-
-///|
-let rational_lowest_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RATIONAL_LOWEST_LEMMA")
 
 ///|
 /// `RATIONAL_LOWEST_LEMMA`
 pub fn rational_lowest_lemma() -> @kernel.Thm {
-  rational_lowest_lemma_c.get()
+  thm_store.get("RATIONAL_LOWEST_LEMMA")
 }
 
 ///|
@@ -1127,16 +1043,13 @@ fn step_31() -> Unit raise {
   let t537 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Num)"), t536]), rational_lowest_lemma()))
   let t535 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])
   let t544 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@floor.rational_alt()]))), @tactics.eq_tac), t535), @tactics.strip_tac), t537), t538), t539), t540), t541), t542), t543)
-  rational_lowest_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, rational(x) == (∃ p : Num, ∃ q : Num, !(q == 0) && coprime((p, q)) && abs(x) == real_of_num(p) / real_of_num(q))"), t544))
+  thm_store.set("RATIONAL_LOWEST", @tactics.prove(@term_syntax.parse_term("∀ x : Real, rational(x) == (∃ p : Num, ∃ q : Num, !(q == 0) && coprime((p, q)) && abs(x) == real_of_num(p) / real_of_num(q))"), t544))
 }
-
-///|
-let rational_lowest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RATIONAL_LOWEST")
 
 ///|
 /// `RATIONAL_LOWEST`
 pub fn rational_lowest() -> @kernel.Thm {
-  rational_lowest_c.get()
+  thm_store.get("RATIONAL_LOWEST")
 }
 
 ///|
@@ -1239,16 +1152,13 @@ fn step_32() -> Unit raise {
       }), t574)
     })(x575)(x575)
   }), t576), t579), t586), t587), t588), t589), t596), t605), t606), t613), t614), t615), t616)
-  rational_root_integer_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ x : Real, integer(a) && integer(b) && integer(c) && rational(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0) → integer(x)"), t617))
+  thm_store.set("RATIONAL_ROOT_INTEGER", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ x : Real, integer(a) && integer(b) && integer(c) && rational(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0) → integer(x)"), t617))
 }
-
-///|
-let rational_root_integer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RATIONAL_ROOT_INTEGER")
 
 ///|
 /// `RATIONAL_ROOT_INTEGER`
 pub fn rational_root_integer() -> @kernel.Thm {
-  rational_root_integer_c.get()
+  thm_store.get("RATIONAL_ROOT_INTEGER")
 }
 
 ///|
@@ -1260,91 +1170,73 @@ fn step_33() -> Unit raise {
   let t619 = @term_syntax.parse_term("(b : Real)")
   let t620 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Real)"), t619, t618]), cubic_root_rational()))
   let t623 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t620), t621), t622)
-  cubic_root_integer_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, integer(a) && integer(b) && integer(c) && (∃ x : Real, radical(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0)) → (∃ x : Real, integer(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0))"), t623))
+  thm_store.set("CUBIC_ROOT_INTEGER", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, integer(a) && integer(b) && integer(c) && (∃ x : Real, radical(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0)) → (∃ x : Real, integer(x) && pow(x, 3) + (a * pow(x, 2) + (b * x + c)) == real_of_num(0))"), t623))
 }
-
-///|
-let cubic_root_integer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBIC_ROOT_INTEGER")
 
 ///|
 /// `CUBIC_ROOT_INTEGER`
 pub fn cubic_root_integer() -> @kernel.Thm {
-  cubic_root_integer_c.get()
+  thm_store.get("CUBIC_ROOT_INTEGER")
 }
 
 ///|
 /// length
 fn step_34() -> Unit raise {
-  length_c.set(@pair.new_definition(@term_syntax.parse_term("(length : ((Cart[Real, 2], Cart[Real, 2])) -> Real)(((a : Cart[Real, 2]), (b : Cart[Real, 2]))) == norm(b - a)")))
+  thm_store.set("length", @pair.new_definition(@term_syntax.parse_term("(length : ((Cart[Real, 2], Cart[Real, 2])) -> Real)(((a : Cart[Real, 2]), (b : Cart[Real, 2]))) == norm(b - a)")))
 }
-
-///|
-let length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("length")
 
 ///|
 /// `length`
 pub fn length() -> @kernel.Thm {
-  length_c.get()
+  thm_store.get("length")
 }
 
 ///|
 /// parallel
 fn step_35() -> Unit raise {
-  parallel_c.set(@pair.new_definition(@term_syntax.parse_term("(parallel : ((Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2])) -> Bool)(((a : Cart[Real, 2]), (b : Cart[Real, 2])), ((c : Cart[Real, 2]), (d : Cart[Real, 2]))) == ((op_dollar(a, 1) - op_dollar(b, 1)) * (op_dollar(c, 2) - op_dollar(d, 2)) == (op_dollar(a, 2) - op_dollar(b, 2)) * (op_dollar(c, 1) - op_dollar(d, 1)))")))
+  thm_store.set("parallel", @pair.new_definition(@term_syntax.parse_term("(parallel : ((Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2])) -> Bool)(((a : Cart[Real, 2]), (b : Cart[Real, 2])), ((c : Cart[Real, 2]), (d : Cart[Real, 2]))) == ((op_dollar(a, 1) - op_dollar(b, 1)) * (op_dollar(c, 2) - op_dollar(d, 2)) == (op_dollar(a, 2) - op_dollar(b, 2)) * (op_dollar(c, 1) - op_dollar(d, 1)))")))
 }
-
-///|
-let parallel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("parallel")
 
 ///|
 /// `parallel`
 pub fn parallel() -> @kernel.Thm {
-  parallel_c.get()
+  thm_store.get("parallel")
 }
 
 ///|
 /// collinear3
 fn step_36() -> Unit raise {
-  collinear3_c.set(@pair.new_definition(@term_syntax.parse_term("(collinear3 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]) -> Bool)((a : Cart[Real, 2]), (b : Cart[Real, 2]), (c : Cart[Real, 2])) == parallel((a, b), (a, c))")))
+  thm_store.set("collinear3", @pair.new_definition(@term_syntax.parse_term("(collinear3 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]) -> Bool)((a : Cart[Real, 2]), (b : Cart[Real, 2]), (c : Cart[Real, 2])) == parallel((a, b), (a, c))")))
 }
-
-///|
-let collinear3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("collinear3")
 
 ///|
 /// `collinear3`
 pub fn collinear3() -> @kernel.Thm {
-  collinear3_c.get()
+  thm_store.get("collinear3")
 }
 
 ///|
 /// is_intersection
 fn step_37() -> Unit raise {
-  is_intersection_c.set(@pair.new_definition(@term_syntax.parse_term("(is_intersection : (Cart[Real, 2], (Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2])) -> Bool)((p : Cart[Real, 2]), ((a : Cart[Real, 2]), (b : Cart[Real, 2])), ((c : Cart[Real, 2]), (d : Cart[Real, 2]))) == (collinear3(a, p, b) && collinear3(c, p, d))")))
+  thm_store.set("is_intersection", @pair.new_definition(@term_syntax.parse_term("(is_intersection : (Cart[Real, 2], (Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2])) -> Bool)((p : Cart[Real, 2]), ((a : Cart[Real, 2]), (b : Cart[Real, 2])), ((c : Cart[Real, 2]), (d : Cart[Real, 2]))) == (collinear3(a, p, b) && collinear3(c, p, d))")))
 }
-
-///|
-let is_intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_intersection")
 
 ///|
 /// `is_intersection`
 pub fn is_intersection() -> @kernel.Thm {
-  is_intersection_c.get()
+  thm_store.get("is_intersection")
 }
 
 ///|
 /// on_circle
 fn step_38() -> Unit raise {
-  on_circle_c.set(@pair.new_definition(@term_syntax.parse_term("(on_circle : (Cart[Real, 2], (Cart[Real, 2], Cart[Real, 2])) -> Bool)((x : Cart[Real, 2]), ((centre : Cart[Real, 2]), (pt : Cart[Real, 2]))) == (length((centre, x)) == length((centre, pt)))")))
+  thm_store.set("on_circle", @pair.new_definition(@term_syntax.parse_term("(on_circle : (Cart[Real, 2], (Cart[Real, 2], Cart[Real, 2])) -> Bool)((x : Cart[Real, 2]), ((centre : Cart[Real, 2]), (pt : Cart[Real, 2]))) == (length((centre, x)) == length((centre, pt)))")))
 }
-
-///|
-let on_circle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("on_circle")
 
 ///|
 /// `on_circle`
 pub fn on_circle() -> @kernel.Thm {
-  on_circle_c.get()
+  thm_store.get("on_circle")
 }
 
 ///|
@@ -1365,16 +1257,13 @@ fn step_39() -> Unit raise {
     })(@equal.sym(x627))
   })
   let t635 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t628), t629), t631), t633), t634), @calc_rat.real_arith_tac)
-  sqrt_cases_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, pow(y, 2) == x → real_of_num(0) <= x && (sqrt(x) == y || sqrt(x) == -y)"), t635))
+  thm_store.set("SQRT_CASES_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, pow(y, 2) == x → real_of_num(0) <= x && (sqrt(x) == y || sqrt(x) == -y)"), t635))
 }
-
-///|
-let sqrt_cases_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQRT_CASES_LEMMA")
 
 ///|
 /// `SQRT_CASES_LEMMA`
 pub fn sqrt_cases_lemma() -> @kernel.Thm {
-  sqrt_cases_lemma_c.get()
+  thm_store.get("SQRT_CASES_LEMMA")
 }
 
 ///|
@@ -1392,16 +1281,13 @@ fn step_40() -> Unit raise {
     @simp.asm_simp_tac(@list.List([th, radical_rules_v1()]))
   })
   let t644 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t638), t642), t643)
-  radical_linear_equation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ x : Real, radical(a) && radical(b) && !(a == real_of_num(0) && b == real_of_num(0)) && a * x + b == real_of_num(0) → radical(x)"), t644))
+  thm_store.set("RADICAL_LINEAR_EQUATION", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ x : Real, radical(a) && radical(b) && !(a == real_of_num(0) && b == real_of_num(0)) && a * x + b == real_of_num(0) → radical(x)"), t644))
 }
-
-///|
-let radical_linear_equation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_LINEAR_EQUATION")
 
 ///|
 /// `RADICAL_LINEAR_EQUATION`
 pub fn radical_linear_equation() -> @kernel.Thm {
-  radical_linear_equation_c.get()
+  thm_store.get("RADICAL_LINEAR_EQUATION")
 }
 
 ///|
@@ -1417,16 +1303,13 @@ fn step_41() -> Unit raise {
   })), t649), t650])
   let t645 = @tactics.subgoal_then(@term_syntax.parse_term("!((a : Real) * (e : Real) - (b : Real) * (d : Real) == real_of_num(0)) && (x : Real) == (e * (c : Real) - b * (f : Real)) / (a * e - b * d) && (y : Real) == (a * f - d * c) / (a * e - b * d)"), @tactics.strip_assume_tac)
   let t652 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t645), t651)
-  radical_simultaneous_linear_equation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && radical(d) && radical(e) && radical(f) && !(a * e == b * d && a * f == c * d && e * c == b * f) && a * x + b * (y : Real) == c && d * x + e * y == f → radical(x) && radical(y)"), t652))
+  thm_store.set("RADICAL_SIMULTANEOUS_LINEAR_EQUATION", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && radical(d) && radical(e) && radical(f) && !(a * e == b * d && a * f == c * d && e * c == b * f) && a * x + b * (y : Real) == c && d * x + e * y == f → radical(x) && radical(y)"), t652))
 }
-
-///|
-let radical_simultaneous_linear_equation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_SIMULTANEOUS_LINEAR_EQUATION")
 
 ///|
 /// `RADICAL_SIMULTANEOUS_LINEAR_EQUATION`
 pub fn radical_simultaneous_linear_equation() -> @kernel.Thm {
-  radical_simultaneous_linear_equation_c.get()
+  thm_store.get("RADICAL_SIMULTANEOUS_LINEAR_EQUATION")
 }
 
 ///|
@@ -1462,16 +1345,13 @@ fn step_42() -> Unit raise {
   let t654 = @simp.asm_rewrite_tac(@list.List([]))
   let t653 = @class.asm_cases_tac(@term_syntax.parse_term("(a : Real) == real_of_num(0)"))
   let t677 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t653), t654), t656), @tactics.strip_tac), t657), t658), t659), t663), t676)
-  radical_quadratic_equation_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && a * pow(x, 2) + (b * x + c) == real_of_num(0) && !(a == real_of_num(0) && b == real_of_num(0) && c == real_of_num(0)) → radical(x)"), t677))
+  thm_store.set("RADICAL_QUADRATIC_EQUATION", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && a * pow(x, 2) + (b * x + c) == real_of_num(0) && !(a == real_of_num(0) && b == real_of_num(0) && c == real_of_num(0)) → radical(x)"), t677))
 }
-
-///|
-let radical_quadratic_equation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_QUADRATIC_EQUATION")
 
 ///|
 /// `RADICAL_QUADRATIC_EQUATION`
 pub fn radical_quadratic_equation() -> @kernel.Thm {
-  radical_quadratic_equation_c.get()
+  thm_store.get("RADICAL_QUADRATIC_EQUATION")
 }
 
 ///|
@@ -1500,16 +1380,13 @@ fn step_43() -> Unit raise {
   let t679 = @tactics.disch_then(@tactics.match_mp_tac)
   let t678 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("pow((d : Real), 2) + pow((e : Real), 2)"), radical_quadratic_equation()))
   let t696 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t678), t679), t683), t695)
-  radical_simultaneous_linear_quadratic_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && radical(d) && radical(e) && radical(f) && !(d == real_of_num(0) && e == real_of_num(0) && f == real_of_num(0)) && pow(x - a, 2) + pow((y : Real) - b, 2) == c && d * x + e * y == f → radical(x) && radical(y)"), t696))
+  thm_store.set("RADICAL_SIMULTANEOUS_LINEAR_QUADRATIC", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && radical(d) && radical(e) && radical(f) && !(d == real_of_num(0) && e == real_of_num(0) && f == real_of_num(0)) && pow(x - a, 2) + pow((y : Real) - b, 2) == c && d * x + e * y == f → radical(x) && radical(y)"), t696))
 }
-
-///|
-let radical_simultaneous_linear_quadratic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_SIMULTANEOUS_LINEAR_QUADRATIC")
 
 ///|
 /// `RADICAL_SIMULTANEOUS_LINEAR_QUADRATIC`
 pub fn radical_simultaneous_linear_quadratic() -> @kernel.Thm {
-  radical_simultaneous_linear_quadratic_c.get()
+  thm_store.get("RADICAL_SIMULTANEOUS_LINEAR_QUADRATIC")
 }
 
 ///|
@@ -1537,52 +1414,40 @@ fn step_44() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(a : Real)"), t705, t704, t703, t702, t701]))
   let t697 = @tactics.match_mp_tac(radical_simultaneous_linear_quadratic())
   let t714 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t697), t706), t707), t708), t712), t713)
-  radical_simultaneous_quadratic_quadratic_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && radical(d) && radical(e) && radical(f) && !(a == d && b == e && c == f) && pow(x - a, 2) + pow((y : Real) - b, 2) == c && pow(x - d, 2) + pow(y - e, 2) == f → radical(x) && radical(y)"), t714))
+  thm_store.set("RADICAL_SIMULTANEOUS_QUADRATIC_QUADRATIC", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ x : Real, radical(a) && radical(b) && radical(c) && radical(d) && radical(e) && radical(f) && !(a == d && b == e && c == f) && pow(x - a, 2) + pow((y : Real) - b, 2) == c && pow(x - d, 2) + pow(y - e, 2) == f → radical(x) && radical(y)"), t714))
 }
-
-///|
-let radical_simultaneous_quadratic_quadratic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_SIMULTANEOUS_QUADRATIC_QUADRATIC")
 
 ///|
 /// `RADICAL_SIMULTANEOUS_QUADRATIC_QUADRATIC`
 pub fn radical_simultaneous_quadratic_quadratic() -> @kernel.Thm {
-  radical_simultaneous_quadratic_quadratic_c.get()
+  thm_store.get("RADICAL_SIMULTANEOUS_QUADRATIC_QUADRATIC")
 }
-
-///|
-let constructible_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("constructible_RULES")
 
 ///|
 /// `constructible_RULES`
 pub fn constructible_rules() -> @kernel.Thm {
-  constructible_rules_c.get()
+  thm_store.get("constructible_RULES")
 }
-
-///|
-let constructible_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("constructible_INDUCT")
 
 ///|
 /// `constructible_INDUCT`
 pub fn constructible_induct() -> @kernel.Thm {
-  constructible_induct_c.get()
+  thm_store.get("constructible_INDUCT")
 }
-
-///|
-let constructible_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("constructible_CASES")
 
 ///|
 /// `constructible_CASES`
 pub fn constructible_cases() -> @kernel.Thm {
-  constructible_cases_c.get()
+  thm_store.get("constructible_CASES")
 }
 
 ///|
 /// constructible_RULES, constructible_INDUCT, constructible_CASES
 fn step_45() -> Unit raise {
   let (constructible_rules, constructible_induct, constructible_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("(∀ x : Cart[Real, 2], rational(op_dollar(x, 1)) && rational(op_dollar(x, 2)) → (constructible : (Cart[Real, 2]) -> Bool)(x)) && (∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ x : Cart[Real, 2], constructible(a) && constructible(b) && constructible(c) && constructible(d) && !parallel((a, b), (c, d)) && is_intersection(x, (a, b), (c, d)) → constructible(x)) && (∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ e : Cart[Real, 2], ∀ x : Cart[Real, 2], constructible(a) && constructible(b) && constructible(c) && constructible(d) && constructible(e) && !(a == b) && collinear3(a, x, b) && length((c, x)) == length((d, e)) → constructible(x)) && (∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ e : Cart[Real, 2], ∀ f : Cart[Real, 2], ∀ x : Cart[Real, 2], constructible(a) && constructible(b) && constructible(c) && constructible(d) && constructible(e) && constructible(f) && !(a == d && length((b, c)) == length((e, f))) && length((a, x)) == length((b, c)) && length((d, x)) == length((e, f)) → constructible(x))"))
-  constructible_rules_c.set(constructible_rules)
-  constructible_induct_c.set(constructible_induct)
-  constructible_cases_c.set(constructible_cases)
+  thm_store.set("constructible_RULES", constructible_rules)
+  thm_store.set("constructible_INDUCT", constructible_induct)
+  thm_store.set("constructible_CASES", constructible_cases)
 }
 
 ///|
@@ -1610,16 +1475,13 @@ fn step_46() -> Unit raise {
   let t716 = @tactics.match_mp_tac(radical_simultaneous_linear_equation())
   let t715 = @simp.rewrite_tac(@list.List([parallel(), collinear3(), is_intersection()]))
   let t732 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t715), @tactics.strip_tac), t716), t725), t726), t730), t731)
-  radical_line_line_intersection_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ x : Cart[Real, 2], radical(op_dollar(a, 1)) && radical(op_dollar(a, 2)) && radical(op_dollar(b, 1)) && radical(op_dollar(b, 2)) && radical(op_dollar(c, 1)) && radical(op_dollar(c, 2)) && radical(op_dollar(d, 1)) && radical(op_dollar(d, 2)) && !parallel((a, b), (c, d)) && is_intersection(x, (a, b), (c, d)) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t732))
+  thm_store.set("RADICAL_LINE_LINE_INTERSECTION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ x : Cart[Real, 2], radical(op_dollar(a, 1)) && radical(op_dollar(a, 2)) && radical(op_dollar(b, 1)) && radical(op_dollar(b, 2)) && radical(op_dollar(c, 1)) && radical(op_dollar(c, 2)) && radical(op_dollar(d, 1)) && radical(op_dollar(d, 2)) && !parallel((a, b), (c, d)) && is_intersection(x, (a, b), (c, d)) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t732))
 }
-
-///|
-let radical_line_line_intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_LINE_LINE_INTERSECTION")
 
 ///|
 /// `RADICAL_LINE_LINE_INTERSECTION`
 pub fn radical_line_line_intersection() -> @kernel.Thm {
-  radical_line_line_intersection_c.get()
+  thm_store.get("RADICAL_LINE_LINE_INTERSECTION")
 }
 
 ///|
@@ -1648,16 +1510,13 @@ fn step_47() -> Unit raise {
   let t734 = @simp.simp_tac(@list.List([@cart.cart_eq(), @vectors.forall_2(), @vectors.dot(), @vectors.sum_2(), @cart.dimindex_2(), @vectors.vector_sub_component(), @equal.gsym(@realarith.real_pow_2())]))
   let t733 = @simp.rewrite_tac(@list.List([length(), @vectors.norm_eq(), collinear3(), parallel()]))
   let t751 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t733), t734), @tactics.strip_tac), t735), t744), t745), t749), t750)
-  radical_line_circle_intersection_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ e : Cart[Real, 2], ∀ x : Cart[Real, 2], radical(op_dollar(a, 1)) && radical(op_dollar(a, 2)) && radical(op_dollar(b, 1)) && radical(op_dollar(b, 2)) && radical(op_dollar(c, 1)) && radical(op_dollar(c, 2)) && radical(op_dollar(d, 1)) && radical(op_dollar(d, 2)) && radical(op_dollar(e, 1)) && radical(op_dollar(e, 2)) && !(a == b) && collinear3(a, x, b) && length((c, x)) == length((d, e)) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t751))
+  thm_store.set("RADICAL_LINE_CIRCLE_INTERSECTION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ e : Cart[Real, 2], ∀ x : Cart[Real, 2], radical(op_dollar(a, 1)) && radical(op_dollar(a, 2)) && radical(op_dollar(b, 1)) && radical(op_dollar(b, 2)) && radical(op_dollar(c, 1)) && radical(op_dollar(c, 2)) && radical(op_dollar(d, 1)) && radical(op_dollar(d, 2)) && radical(op_dollar(e, 1)) && radical(op_dollar(e, 2)) && !(a == b) && collinear3(a, x, b) && length((c, x)) == length((d, e)) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t751))
 }
-
-///|
-let radical_line_circle_intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_LINE_CIRCLE_INTERSECTION")
 
 ///|
 /// `RADICAL_LINE_CIRCLE_INTERSECTION`
 pub fn radical_line_circle_intersection() -> @kernel.Thm {
-  radical_line_circle_intersection_c.get()
+  thm_store.get("RADICAL_LINE_CIRCLE_INTERSECTION")
 }
 
 ///|
@@ -1686,16 +1545,13 @@ fn step_48() -> Unit raise {
   let t753 = @simp.simp_tac(@list.List([@cart.cart_eq(), @vectors.forall_2(), @vectors.dot(), @vectors.sum_2(), @cart.dimindex_2(), @vectors.vector_sub_component(), @equal.gsym(@realarith.real_pow_2())]))
   let t752 = @simp.rewrite_tac(@list.List([length(), @vectors.norm_eq(), collinear3(), parallel()]))
   let t770 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t752), t753), @tactics.strip_tac), t754), t763), t764), t768), t769)
-  radical_circle_circle_intersection_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ e : Cart[Real, 2], ∀ f : Cart[Real, 2], ∀ x : Cart[Real, 2], radical(op_dollar(a, 1)) && radical(op_dollar(a, 2)) && radical(op_dollar(b, 1)) && radical(op_dollar(b, 2)) && radical(op_dollar(c, 1)) && radical(op_dollar(c, 2)) && radical(op_dollar(d, 1)) && radical(op_dollar(d, 2)) && radical(op_dollar(e, 1)) && radical(op_dollar(e, 2)) && radical(op_dollar(f, 1)) && radical(op_dollar(f, 2)) && length((a, x)) == length((b, c)) && length((d, x)) == length((e, f)) && !(a == d && length((b, c)) == length((e, f))) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t770))
+  thm_store.set("RADICAL_CIRCLE_CIRCLE_INTERSECTION", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ c : Cart[Real, 2], ∀ d : Cart[Real, 2], ∀ e : Cart[Real, 2], ∀ f : Cart[Real, 2], ∀ x : Cart[Real, 2], radical(op_dollar(a, 1)) && radical(op_dollar(a, 2)) && radical(op_dollar(b, 1)) && radical(op_dollar(b, 2)) && radical(op_dollar(c, 1)) && radical(op_dollar(c, 2)) && radical(op_dollar(d, 1)) && radical(op_dollar(d, 2)) && radical(op_dollar(e, 1)) && radical(op_dollar(e, 2)) && radical(op_dollar(f, 1)) && radical(op_dollar(f, 2)) && length((a, x)) == length((b, c)) && length((d, x)) == length((e, f)) && !(a == d && length((b, c)) == length((e, f))) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t770))
 }
-
-///|
-let radical_circle_circle_intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RADICAL_CIRCLE_CIRCLE_INTERSECTION")
 
 ///|
 /// `RADICAL_CIRCLE_CIRCLE_INTERSECTION`
 pub fn radical_circle_circle_intersection() -> @kernel.Thm {
-  radical_circle_circle_intersection_c.get()
+  thm_store.get("RADICAL_CIRCLE_CIRCLE_INTERSECTION")
 }
 
 ///|
@@ -1711,16 +1567,13 @@ fn step_49() -> Unit raise {
   let t772 = @tactics.repeat_tac(@tactics.gen_tac)
   let t771 = @tactics.repeat_tac(@tactics.conj_tac)
   let t780 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(constructible_induct()), t771), t772), @tactics.strip_tac), t779)
-  constructible_radical_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], constructible(x) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t780))
+  thm_store.set("CONSTRUCTIBLE_RADICAL", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], constructible(x) → radical(op_dollar(x, 1)) && radical(op_dollar(x, 2))"), t780))
 }
-
-///|
-let constructible_radical_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTRUCTIBLE_RADICAL")
 
 ///|
 /// `CONSTRUCTIBLE_RADICAL`
 pub fn constructible_radical() -> @kernel.Thm {
-  constructible_radical_c.get()
+  thm_store.get("CONSTRUCTIBLE_RADICAL")
 }
 
 ///|
@@ -1759,16 +1612,13 @@ fn step_50() -> Unit raise {
   let t781 = @term_syntax.parse_term("-real_of_num(2)")
   let t782 = @term_syntax.parse_term("real_of_num(0)")
   let t807 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("real_of_num(0)"), t782, t781]), cubic_root_integer()))), t783), t784), t785), @tactics.conj_tac), t786), t788), @tactics.strip_tac), t795), t796), t803), t804), t805), t806), @int.arith_tac)
-  double_the_cube_algebra_c.set(@tactics.prove(@term_syntax.parse_term("!(∃ x : Real, radical(x) && pow(x, 3) == real_of_num(2))"), t807))
+  thm_store.set("DOUBLE_THE_CUBE_ALGEBRA", @tactics.prove(@term_syntax.parse_term("!(∃ x : Real, radical(x) && pow(x, 3) == real_of_num(2))"), t807))
 }
-
-///|
-let double_the_cube_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOUBLE_THE_CUBE_ALGEBRA")
 
 ///|
 /// `DOUBLE_THE_CUBE_ALGEBRA`
 pub fn double_the_cube_algebra() -> @kernel.Thm {
-  double_the_cube_algebra_c.get()
+  thm_store.get("DOUBLE_THE_CUBE_ALGEBRA")
 }
 
 ///|
@@ -1786,16 +1636,13 @@ fn step_51() -> Unit raise {
     })(t811(x812))
   })
   let t816 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t813), t814), t815)
-  double_the_cube_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, pow(x, 3) == real_of_num(2) → !constructible(vector([x, real_of_num(0)]))"), t816))
+  thm_store.set("DOUBLE_THE_CUBE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, pow(x, 3) == real_of_num(2) → !constructible(vector([x, real_of_num(0)]))"), t816))
 }
-
-///|
-let double_the_cube_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOUBLE_THE_CUBE")
 
 ///|
 /// `DOUBLE_THE_CUBE`
 pub fn double_the_cube() -> @kernel.Thm {
-  double_the_cube_c.get()
+  thm_store.get("DOUBLE_THE_CUBE")
 }
 
 ///|
@@ -1804,16 +1651,13 @@ fn step_52() -> Unit raise {
   let t818 = @tactics.conv_tac(@calc_rat.real_ring)
   let t817 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real)"), @transcendentals.sin_circle()))
   let t819 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(3) * (x : Real) == x + (x + x)")), @transcendentals.sin_add(), @transcendentals.cos_add()]))), t817), t818)
-  cos_triple_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, cos(real_of_num(3) * x) == real_of_num(4) * pow(cos(x), 3) - real_of_num(3) * cos(x)"), t819))
+  thm_store.set("COS_TRIPLE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, cos(real_of_num(3) * x) == real_of_num(4) * pow(cos(x), 3) - real_of_num(3) * cos(x)"), t819))
 }
-
-///|
-let cos_triple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COS_TRIPLE")
 
 ///|
 /// `COS_TRIPLE`
 pub fn cos_triple() -> @kernel.Thm {
-  cos_triple_c.get()
+  thm_store.get("COS_TRIPLE")
 }
 
 ///|
@@ -1835,16 +1679,13 @@ fn step_53() -> Unit raise {
   let t821 = @simp.rewrite_tac(@list.List([@calc_rat.real_ring(@term_syntax.parse_term("(-real_of_num(1) == real_of_num(4) * pow((c : Real), 3) - real_of_num(3) * c) == (c == real_of_num(1) / real_of_num(2) || c == -real_of_num(1))"))]))
   let t820 = @simp.simp_tac(@list.List([@real.real_div_lmul(), @realax.real_of_num_eq(), @calc_num.arith(), @transcendentals.cos_pi()]))
   let t831 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.spec(@term_syntax.parse_term("pi / real_of_num(3)"), cos_triple())), t820), t821), t828), t829), t830), @calc_rat.real_arith_tac)
-  cos_pi3_c.set(@tactics.prove(@term_syntax.parse_term("cos(pi / real_of_num(3)) == real_of_num(1) / real_of_num(2)"), t831))
+  thm_store.set("COS_PI3", @tactics.prove(@term_syntax.parse_term("cos(pi / real_of_num(3)) == real_of_num(1) / real_of_num(2)"), t831))
 }
-
-///|
-let cos_pi3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COS_PI3")
 
 ///|
 /// `COS_PI3`
 pub fn cos_pi3() -> @kernel.Thm {
-  cos_pi3_c.get()
+  thm_store.get("COS_PI3")
 }
 
 ///|
@@ -1893,16 +1734,13 @@ fn step_54() -> Unit raise {
   let t832 = @term_syntax.parse_term("-real_of_num(1)")
   let t833 = @term_syntax.parse_term("-real_of_num(3)")
   let t866 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("real_of_num(0)"), t833, t832]), cubic_root_integer()))), t834), t835), t836), @tactics.conj_tac), t837), t838), t840), @tactics.strip_tac), t847), t848), t849), t856), t861), t862), t863), t864), t865), @int.arith_tac)
-  trisect_60_degrees_algebra_c.set(@tactics.prove(@term_syntax.parse_term("!(∃ x : Real, radical(x) && pow(x, 3) - real_of_num(3) * x - real_of_num(1) == real_of_num(0))"), t866))
+  thm_store.set("TRISECT_60_DEGREES_ALGEBRA", @tactics.prove(@term_syntax.parse_term("!(∃ x : Real, radical(x) && pow(x, 3) - real_of_num(3) * x - real_of_num(1) == real_of_num(0))"), t866))
 }
-
-///|
-let trisect_60_degrees_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRISECT_60_DEGREES_ALGEBRA")
 
 ///|
 /// `TRISECT_60_DEGREES_ALGEBRA`
 pub fn trisect_60_degrees_algebra() -> @kernel.Thm {
-  trisect_60_degrees_algebra_c.get()
+  thm_store.get("TRISECT_60_DEGREES_ALGEBRA")
 }
 
 ///|
@@ -1930,16 +1768,13 @@ fn step_55() -> Unit raise {
       }
     })(t870(x871))
   })), t876), t877), @tactics.disch_tac), t878), t879), t880), t881)
-  trisect_60_degrees_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Real, !constructible(vector([cos(pi / real_of_num(9)), y]))"), t882))
+  thm_store.set("TRISECT_60_DEGREES", @tactics.prove(@term_syntax.parse_term("∀ y : Real, !constructible(vector([cos(pi / real_of_num(9)), y]))"), t882))
 }
-
-///|
-let trisect_60_degrees_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRISECT_60_DEGREES")
 
 ///|
 /// `TRISECT_60_DEGREES`
 pub fn trisect_60_degrees() -> @kernel.Thm {
-  trisect_60_degrees_c.get()
+  thm_store.get("TRISECT_60_DEGREES")
 }
 
 ///|

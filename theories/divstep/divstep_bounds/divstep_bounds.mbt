@@ -1,6 +1,9 @@
 // Translated from upstream Divstep/divstep_bounds.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Divstep/divstep_bounds")
+
+///|
 /// INTEGER_DIVSTEP_DELTA
 fn step_1() -> Unit raise {
   let t13 = @meson.meson_tac(@list.List([@floor.integer_closed()]))
@@ -19,16 +22,13 @@ fn step_1() -> Unit raise {
   })
   let t1 = @simp.asm_rewrite_tac(@list.List([@iter.iter(), @real.real_sub_refl(), @floor.integer_closed()]))
   let t14 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t1), t5), t7), t8), t9), @class.cond_cases_tac), t10), t11), t12), t13)
-  integer_divstep_delta_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ n : Num, integer(FST(ITER(n, divstep, (real_of_num(1) / real_of_num(2), f, g))) - real_of_num(1) / real_of_num(2))"), t14))
+  thm_store.set("INTEGER_DIVSTEP_DELTA", @tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ n : Num, integer(FST(ITER(n, divstep, (real_of_num(1) / real_of_num(2), f, g))) - real_of_num(1) / real_of_num(2))"), t14))
 }
-
-///|
-let integer_divstep_delta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGER_DIVSTEP_DELTA")
 
 ///|
 /// `INTEGER_DIVSTEP_DELTA`
 pub fn integer_divstep_delta() -> @kernel.Thm {
-  integer_divstep_delta_c.get()
+  thm_store.get("INTEGER_DIVSTEP_DELTA")
 }
 
 ///|
@@ -37,16 +37,13 @@ fn step_2() -> Unit raise {
   let t16 = @meson.asm_meson_tac(@list.List([@pair.pair()]))
   let t15 = @tactics.match_mp_tac(@divstep.iter_divstep_odd())
   let t17 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t15), t16)
-  iter_divstep_odd_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ n : Num, rem(f, int_of_num(2)) == int_of_num(1) → rem(FST(SND(ITER(n, divstep, (real_of_num(1) / real_of_num(2), f, g)))), int_of_num(2)) == int_of_num(1)"), t17))
+  thm_store.set("ITER_DIVSTEP_ODD_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ n : Num, rem(f, int_of_num(2)) == int_of_num(1) → rem(FST(SND(ITER(n, divstep, (real_of_num(1) / real_of_num(2), f, g)))), int_of_num(2)) == int_of_num(1)"), t17))
 }
-
-///|
-let iter_divstep_odd_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_DIVSTEP_ODD_ALT")
 
 ///|
 /// `ITER_DIVSTEP_ODD_ALT`
 pub fn iter_divstep_odd_alt() -> @kernel.Thm {
-  iter_divstep_odd_alt_c.get()
+  thm_store.get("ITER_DIVSTEP_ODD_ALT")
 }
 
 ///|
@@ -107,16 +104,13 @@ fn step_3() -> Unit raise {
   }, @list.List([@equal.gsym(@divstep.iter_divstep_bound_alt())]))
   let t18 = @tactics.repeat_tac(@tactics.strip_tac)
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@hull_light.divsteps_s())])), t18), t20), t25), t27), t28), t29), t30), t31), t32), t33), t34), t35), t36), t37), t40), t43), t45), t46), t48), t51), @tactics.disch_tac), @tactics.disch_tac), t55), t56), t57), t58), t59), t60), @class.cond_cases_tac), t61), @list.List([@tactics.disj1_tac, @tactics.disj1_tac, @tactics.disj2_tac, @tactics.disj2_tac])), t62), t63), t64), t65), t66), t67)
-  divstep_endtoend_bits_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ b : Num, ∀ n : Num, int_of_num(0) <= g && g <= f && f <= pow(int_of_num(2), b) && rem(f, int_of_num(2)) == int_of_num(1) && 9437 * b + 1 <= 4096 * n → SND(SND(ITER(n, divstep, (real_of_num(1) / real_of_num(2), f, g)))) == int_of_num(0)"), t68))
+  thm_store.set("DIVSTEP_ENDTOEND_BITS_SIMPLE", @tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ b : Num, ∀ n : Num, int_of_num(0) <= g && g <= f && f <= pow(int_of_num(2), b) && rem(f, int_of_num(2)) == int_of_num(1) && 9437 * b + 1 <= 4096 * n → SND(SND(ITER(n, divstep, (real_of_num(1) / real_of_num(2), f, g)))) == int_of_num(0)"), t68))
 }
-
-///|
-let divstep_endtoend_bits_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVSTEP_ENDTOEND_BITS_SIMPLE")
 
 ///|
 /// `DIVSTEP_ENDTOEND_BITS_SIMPLE`
 pub fn divstep_endtoend_bits_simple() -> @kernel.Thm {
-  divstep_endtoend_bits_simple_c.get()
+  thm_store.get("DIVSTEP_ENDTOEND_BITS_SIMPLE")
 }
 
 ///|
@@ -135,16 +129,13 @@ fn step_4() -> Unit raise {
   }), t75), t76])
   let t69 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(p : Bool) && (p → (q : Bool)) → p && q")))
   let t78 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t69), @tactics.conj_tac), t77)
-  idivstep_endtoend_bits_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ b : Num, ∀ n : Num, int_of_num(0) <= g && g <= f && f <= pow(int_of_num(2), b) && rem(f, int_of_num(2)) == int_of_num(1) && 9437 * b + 1 <= 4096 * n → divstep_g(n, (int_of_num(1), f, g)) == int_of_num(0) && abs(divstep_f(n, (int_of_num(1), f, g))) == gcd((f, g))"), t78))
+  thm_store.set("IDIVSTEP_ENDTOEND_BITS_SIMPLE", @tactics.prove(@term_syntax.parse_term("∀ f : Int, ∀ g : Int, ∀ b : Num, ∀ n : Num, int_of_num(0) <= g && g <= f && f <= pow(int_of_num(2), b) && rem(f, int_of_num(2)) == int_of_num(1) && 9437 * b + 1 <= 4096 * n → divstep_g(n, (int_of_num(1), f, g)) == int_of_num(0) && abs(divstep_f(n, (int_of_num(1), f, g))) == gcd((f, g))"), t78))
 }
-
-///|
-let idivstep_endtoend_bits_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IDIVSTEP_ENDTOEND_BITS_SIMPLE")
 
 ///|
 /// `IDIVSTEP_ENDTOEND_BITS_SIMPLE`
 pub fn idivstep_endtoend_bits_simple() -> @kernel.Thm {
-  idivstep_endtoend_bits_simple_c.get()
+  thm_store.get("IDIVSTEP_ENDTOEND_BITS_SIMPLE")
 }
 
 ///|

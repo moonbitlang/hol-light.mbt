@@ -1,6 +1,9 @@
 // Translated from upstream Multivariate/determinants.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Multivariate/determinants")
+
+///|
 /// Multivariate/determinants.ml:12
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,112 +12,91 @@ fn step_1() -> Unit raise {
 ///|
 /// trace
 fn step_2() -> Unit raise {
-  trace_c.set(@pair.new_definition(@term_syntax.parse_term("(trace : (Cart[Cart[Real, N], N]) -> Real)((A : Cart[Cart[Real, N], N])) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))")))
+  thm_store.set("trace", @pair.new_definition(@term_syntax.parse_term("(trace : (Cart[Cart[Real, N], N]) -> Real)((A : Cart[Cart[Real, N], N])) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))")))
 }
-
-///|
-let trace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("trace")
 
 ///|
 /// `trace`
 pub fn trace() -> @kernel.Thm {
-  trace_c.get()
+  thm_store.get("trace")
 }
 
 ///|
 /// TRACE_0
 fn step_3() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([trace(), @vectors.mat(), @cart.lambda_beta(), @iterate.sum_0()]))
-  trace_0_c.set(@tactics.prove(@term_syntax.parse_term("(trace : (Cart[Cart[Real, _], _]) -> Real)((mat : (Num) -> Cart[Cart[Real, _], _])(0)) == real_of_num(0)"), t1))
+  thm_store.set("TRACE_0", @tactics.prove(@term_syntax.parse_term("(trace : (Cart[Cart[Real, _], _]) -> Real)((mat : (Num) -> Cart[Cart[Real, _], _])(0)) == real_of_num(0)"), t1))
 }
-
-///|
-let trace_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_0")
 
 ///|
 /// `TRACE_0`
 pub fn trace_0() -> @kernel.Thm {
-  trace_0_c.get()
+  thm_store.get("TRACE_0")
 }
 
 ///|
 /// TRACE_I
 fn step_4() -> Unit raise {
   let t2 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([trace(), @vectors.mat(), @cart.lambda_beta(), @iterate.sum_const_numseg(), @realarith.real_mul_rid()])), @tactics.ap_term_tac), @int.arith_tac)
-  trace_i_c.set(@tactics.prove(@term_syntax.parse_term("(trace : (Cart[Cart[Real, N], N]) -> Real)((mat : (Num) -> Cart[Cart[Real, N], N])(1)) == real_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t2))
+  thm_store.set("TRACE_I", @tactics.prove(@term_syntax.parse_term("(trace : (Cart[Cart[Real, N], N]) -> Real)((mat : (Num) -> Cart[Cart[Real, N], N])(1)) == real_of_num((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t2))
 }
-
-///|
-let trace_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_I")
 
 ///|
 /// `TRACE_I`
 pub fn trace_i() -> @kernel.Thm {
-  trace_i_c.get()
+  thm_store.get("TRACE_I")
 }
 
 ///|
 /// TRACE_ADD
 fn step_5() -> Unit raise {
   let t3 = @simp.simp_tac(@list.List([trace(), @vectors.matrix_add(), @iterate.sum_add_numseg(), @cart.lambda_beta()]))
-  trace_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], trace(A + B) == trace(A) + trace(B)"), t3))
+  thm_store.set("TRACE_ADD", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], trace(A + B) == trace(A) + trace(B)"), t3))
 }
-
-///|
-let trace_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_ADD")
 
 ///|
 /// `TRACE_ADD`
 pub fn trace_add() -> @kernel.Thm {
-  trace_add_c.get()
+  thm_store.get("TRACE_ADD")
 }
 
 ///|
 /// TRACE_SUB
 fn step_6() -> Unit raise {
   let t4 = @simp.simp_tac(@list.List([trace(), @vectors.matrix_sub(), @iterate.sum_sub_numseg(), @cart.lambda_beta()]))
-  trace_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], trace(A - B) == trace(A) - trace(B)"), t4))
+  thm_store.set("TRACE_SUB", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], trace(A - B) == trace(A) - trace(B)"), t4))
 }
-
-///|
-let trace_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_SUB")
 
 ///|
 /// `TRACE_SUB`
 pub fn trace_sub() -> @kernel.Thm {
-  trace_sub_c.get()
+  thm_store.get("TRACE_SUB")
 }
 
 ///|
 /// TRACE_CMUL
 fn step_7() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([trace(), @vectors.matrix_cmul_component(), @iterate.sum_lmul()]))
-  trace_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ A : Cart[Cart[Real, N], N], trace(op_pct_pct(c, A)) == c * trace(A)"), t5))
+  thm_store.set("TRACE_CMUL", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ A : Cart[Cart[Real, N], N], trace(op_pct_pct(c, A)) == c * trace(A)"), t5))
 }
-
-///|
-let trace_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_CMUL")
 
 ///|
 /// `TRACE_CMUL`
 pub fn trace_cmul() -> @kernel.Thm {
-  trace_cmul_c.get()
+  thm_store.get("TRACE_CMUL")
 }
 
 ///|
 /// TRACE_NEG
 fn step_8() -> Unit raise {
   let t6 = @simp.rewrite_tac(@list.List([trace(), @vectors.matrix_neg_component(), @iterate.sum_neg()]))
-  trace_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], trace(-A) == -trace(A)"), t6))
+  thm_store.set("TRACE_NEG", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], trace(-A) == -trace(A)"), t6))
 }
-
-///|
-let trace_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_NEG")
 
 ///|
 /// `TRACE_NEG`
 pub fn trace_neg() -> @kernel.Thm {
-  trace_neg_c.get()
+  thm_store.get("TRACE_NEG")
 }
 
 ///|
@@ -129,32 +111,26 @@ fn step_9() -> Unit raise {
   }, @list.List([@iterate.sum_swap_numseg()]))
   let t7 = @simp.simp_tac(@list.List([trace(), @vectors.matrix_mul(), @cart.lambda_beta()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7), t11), t12)
-  trace_mul_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, N], M], trace(matrix_mul(A, B)) == trace(matrix_mul(B, A))"), t13))
+  thm_store.set("TRACE_MUL_SYM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, N], M], trace(matrix_mul(A, B)) == trace(matrix_mul(B, A))"), t13))
 }
-
-///|
-let trace_mul_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_MUL_SYM")
 
 ///|
 /// `TRACE_MUL_SYM`
 pub fn trace_mul_sym() -> @kernel.Thm {
-  trace_mul_sym_c.get()
+  thm_store.get("TRACE_MUL_SYM")
 }
 
 ///|
 /// TRACE_TRANSP
 fn step_10() -> Unit raise {
   let t14 = @simp.simp_tac(@list.List([trace(), @vectors.transp(), @cart.lambda_beta()]))
-  trace_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], trace(transp(A)) == trace(A)"), t14))
+  thm_store.set("TRACE_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], trace(transp(A)) == trace(A)"), t14))
 }
-
-///|
-let trace_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_TRANSP")
 
 ///|
 /// `TRACE_TRANSP`
 pub fn trace_transp() -> @kernel.Thm {
-  trace_transp_c.get()
+  thm_store.get("TRACE_TRANSP")
 }
 
 ///|
@@ -163,16 +139,13 @@ fn step_11() -> Unit raise {
   let t16 = @simp.asm_simp_tac(@list.List([@equal.gsym(@vectors.matrix_mul_assoc()), @vectors.matrix_inv_v1(), @vectors.matrix_mul_rid()]))
   let t15 = @simp.once_rewrite_tac(@list.List([trace_mul_sym()]))
   let t17 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t15), t16)
-  trace_similar_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ U : Cart[Cart[Real, N], N], invertible(U) → trace(matrix_mul(matrix_inv(U), matrix_mul(A, U))) == trace(A)"), t17))
+  thm_store.set("TRACE_SIMILAR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ U : Cart[Cart[Real, N], N], invertible(U) → trace(matrix_mul(matrix_inv(U), matrix_mul(A, U))) == trace(A)"), t17))
 }
-
-///|
-let trace_similar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_SIMILAR")
 
 ///|
 /// `TRACE_SIMILAR`
 pub fn trace_similar() -> @kernel.Thm {
-  trace_similar_c.get()
+  thm_store.get("TRACE_SIMILAR")
 }
 
 ///|
@@ -187,63 +160,51 @@ fn step_12() -> Unit raise {
   }, @list.List([trace_mul_sym()]))
   let t18 = @simp.rewrite_tac(@list.List([@vectors.matrix_mul_assoc()]))
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t18), t22), t23)
-  trace_mul_cyclic_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, P], M], ∀ B : Cart[Cart[Real, N], P], ∀ C : Cart[Cart[Real, M], N], trace(matrix_mul(A, matrix_mul(B, C))) == trace(matrix_mul(B, matrix_mul(C, A)))"), t24))
+  thm_store.set("TRACE_MUL_CYCLIC", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, P], M], ∀ B : Cart[Cart[Real, N], P], ∀ C : Cart[Cart[Real, M], N], trace(matrix_mul(A, matrix_mul(B, C))) == trace(matrix_mul(B, matrix_mul(C, A)))"), t24))
 }
-
-///|
-let trace_mul_cyclic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_MUL_CYCLIC")
 
 ///|
 /// `TRACE_MUL_CYCLIC`
 pub fn trace_mul_cyclic() -> @kernel.Thm {
-  trace_mul_cyclic_c.get()
+  thm_store.get("TRACE_MUL_CYCLIC")
 }
 
 ///|
 /// det
 fn step_13() -> Unit raise {
-  det_c.set(@pair.new_definition(@term_syntax.parse_term("(det : (Cart[Cart[Real, N], N]) -> Real)((A : Cart[Cart[Real, N], N])) == (sum : (((Num) -> Num) -> Bool, ((Num) -> Num) -> Real) -> Real)({(p : (Num) -> Num) | (permutes : ((Num) -> Num, (Num) -> Bool) -> Bool)(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (p : (Num) -> Num) => (sign : ((Num) -> Num) -> Real)(p) * (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), p(i))))")))
+  thm_store.set("det", @pair.new_definition(@term_syntax.parse_term("(det : (Cart[Cart[Real, N], N]) -> Real)((A : Cart[Cart[Real, N], N])) == (sum : (((Num) -> Num) -> Bool, ((Num) -> Num) -> Real) -> Real)({(p : (Num) -> Num) | (permutes : ((Num) -> Num, (Num) -> Bool) -> Bool)(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))}, (p : (Num) -> Num) => (sign : ((Num) -> Num) -> Real)(p) * (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), p(i))))")))
 }
-
-///|
-let det_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("det")
 
 ///|
 /// `det`
 pub fn det() -> @kernel.Thm {
-  det_c.get()
+  thm_store.get("det")
 }
 
 ///|
 /// IN_DIMINDEX_SWAP
 fn step_14() -> Unit raise {
   let t25 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@permutations.swap()])), @int.arith_tac)
-  in_dimindex_swap_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ j : Num, 1 <= m && m <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= n && n <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → 1 <= swap((m, n), j) && swap((m, n), j) <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))"), t25))
+  thm_store.set("IN_DIMINDEX_SWAP", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ j : Num, 1 <= m && m <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= n && n <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → 1 <= swap((m, n), j) && swap((m, n), j) <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))"), t25))
 }
-
-///|
-let in_dimindex_swap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_DIMINDEX_SWAP")
 
 ///|
 /// `IN_DIMINDEX_SWAP`
 pub fn in_dimindex_swap() -> @kernel.Thm {
-  in_dimindex_swap_c.get()
+  thm_store.get("IN_DIMINDEX_SWAP")
 }
 
 ///|
 /// LAMBDA_BETA_PERM
 fn step_15() -> Unit raise {
   let t26 = @meson.asm_meson_tac(@list.List([@cart.lambda_beta(), @permutations.permutes_in_image(), @iterate.in_numseg()]))
-  lambda_beta_perm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, permutes(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[A, N], Num) -> A)((lambda : ((Num) -> A) -> Cart[A, N])((g : (Num) -> A)), p(i)) == g(p(i))"), t26))
+  thm_store.set("LAMBDA_BETA_PERM", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, permutes(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[A, N], Num) -> A)((lambda : ((Num) -> A) -> Cart[A, N])((g : (Num) -> A)), p(i)) == g(p(i))"), t26))
 }
-
-///|
-let lambda_beta_perm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LAMBDA_BETA_PERM")
 
 ///|
 /// `LAMBDA_BETA_PERM`
 pub fn lambda_beta_perm() -> @kernel.Thm {
-  lambda_beta_perm_c.get()
+  thm_store.get("LAMBDA_BETA_PERM")
 }
 
 ///|
@@ -252,32 +213,26 @@ fn step_16() -> Unit raise {
   let t28 = @simp.rewrite_tac(@list.List([@iterate.monoidal_real_mul()]))
   let t27 = @tactics.match_mp_tac(@permutations.iterate_permute())
   let t29 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.product()])), t27), t28)
-  product_permute_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, ∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → product(s, f) == product(s, o(f, p))"), t29))
+  thm_store.set("PRODUCT_PERMUTE", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, ∀ p : (_) -> _, ∀ s : (_) -> Bool, permutes(p, s) → product(s, f) == product(s, o(f, p))"), t29))
 }
-
-///|
-let product_permute_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_PERMUTE")
 
 ///|
 /// `PRODUCT_PERMUTE`
 pub fn product_permute() -> @kernel.Thm {
-  product_permute_c.get()
+  thm_store.get("PRODUCT_PERMUTE")
 }
 
 ///|
 /// PRODUCT_PERMUTE_NUMSEG
 fn step_17() -> Unit raise {
   let t30 = @meson.meson_tac(@list.List([product_permute(), @iterate.finite_numseg()]))
-  product_permute_numseg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ p : (Num) -> Num, ∀ m : Num, ∀ n : Num, permutes(p, op_dot_dot(m, n)) → product(op_dot_dot(m, n), f) == product(op_dot_dot(m, n), o(f, p))"), t30))
+  thm_store.set("PRODUCT_PERMUTE_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ p : (Num) -> Num, ∀ m : Num, ∀ n : Num, permutes(p, op_dot_dot(m, n)) → product(op_dot_dot(m, n), f) == product(op_dot_dot(m, n), o(f, p))"), t30))
 }
-
-///|
-let product_permute_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_PERMUTE_NUMSEG")
 
 ///|
 /// `PRODUCT_PERMUTE_NUMSEG`
 pub fn product_permute_numseg() -> @kernel.Thm {
-  product_permute_numseg_c.get()
+  thm_store.get("PRODUCT_PERMUTE_NUMSEG")
 }
 
 ///|
@@ -286,32 +241,26 @@ fn step_18() -> Unit raise {
   let t32 = @simp.simp_tac(@list.List([@iterate.sum_lmul()]))
   let t31 = @simp.once_rewrite_tac(@list.List([@realax.real_mul_sym()]))
   let t33 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@iterate.sum_lmul()])), t31), t32)
-  real_mul_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ f : (_) -> Real, ∀ g : (_) -> Real, FINITE(s) && FINITE(t) → sum(s, f) * sum(t, g) == sum(s, (i : _) => sum(t, (j : _) => f(i) * g(j)))"), t33))
+  thm_store.set("REAL_MUL_SUM", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ f : (_) -> Real, ∀ g : (_) -> Real, FINITE(s) && FINITE(t) → sum(s, f) * sum(t, g) == sum(s, (i : _) => sum(t, (j : _) => f(i) * g(j)))"), t33))
 }
-
-///|
-let real_mul_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_SUM")
 
 ///|
 /// `REAL_MUL_SUM`
 pub fn real_mul_sum() -> @kernel.Thm {
-  real_mul_sum_c.get()
+  thm_store.get("REAL_MUL_SUM")
 }
 
 ///|
 /// REAL_MUL_SUM_NUMSEG
 fn step_19() -> Unit raise {
   let t34 = @simp.simp_tac(@list.List([real_mul_sum(), @iterate.finite_numseg()]))
-  real_mul_sum_numseg_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ q : Num, sum(op_dot_dot(m, n), (f : (Num) -> Real)) * sum(op_dot_dot(p, q), (g : (Num) -> Real)) == sum(op_dot_dot(m, n), (i : Num) => sum(op_dot_dot(p, q), (j : Num) => f(i) * g(j)))"), t34))
+  thm_store.set("REAL_MUL_SUM_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ q : Num, sum(op_dot_dot(m, n), (f : (Num) -> Real)) * sum(op_dot_dot(p, q), (g : (Num) -> Real)) == sum(op_dot_dot(m, n), (i : Num) => sum(op_dot_dot(p, q), (j : Num) => f(i) * g(j)))"), t34))
 }
-
-///|
-let real_mul_sum_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_SUM_NUMSEG")
 
 ///|
 /// `REAL_MUL_SUM_NUMSEG`
 pub fn real_mul_sum_numseg() -> @kernel.Thm {
-  real_mul_sum_numseg_c.get()
+  thm_store.get("REAL_MUL_SUM_NUMSEG")
 }
 
 ///|
@@ -321,32 +270,26 @@ fn step_20() -> Unit raise {
   let t36 = @simp.simp_tac(@list.List([@products.product_const_numseg_1(), @equal.gsym(@iterate.sum_lmul())]))
   let t35 = @simp.simp_tac(@list.List([det(), @vectors.matrix_cmul_component(), @products.product_mul(), @iterate.finite_numseg()]))
   let t38 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t35), t36), t37)
-  det_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (det : (Cart[Cart[Real, N], N]) -> Real)((op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(c, A)) == pow(c, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t38))
+  thm_store.set("DET_CMUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (det : (Cart[Cart[Real, N], N]) -> Real)((op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(c, A)) == pow(c, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t38))
 }
-
-///|
-let det_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_CMUL")
 
 ///|
 /// `DET_CMUL`
 pub fn det_cmul() -> @kernel.Thm {
-  det_cmul_c.get()
+  thm_store.get("DET_CMUL")
 }
 
 ///|
 /// DET_NEG
 fn step_21() -> Unit raise {
   let t39 = @simp.rewrite_tac(@list.List([@vectors.matrix_neg_minus1(), det_cmul()]))
-  det_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (det : (Cart[Cart[Real, N], N]) -> Real)(-A) == pow(-real_of_num(1), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t39))
+  thm_store.set("DET_NEG", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (det : (Cart[Cart[Real, N], N]) -> Real)(-A) == pow(-real_of_num(1), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t39))
 }
-
-///|
-let det_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_NEG")
 
 ///|
 /// `DET_NEG`
 pub fn det_neg() -> @kernel.Thm {
-  det_neg_c.get()
+  thm_store.get("DET_NEG")
 }
 
 ///|
@@ -398,16 +341,13 @@ fn step_22() -> Unit raise {
     }
   }, @list.List([@permutations.sum_permutations_inverse()]))
   let t74 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([det()]))), t43), t44), t45), t46), t47), @tactics.disch_tac), @tactics.binop_tac), t48), t58), t59), t60), @tactics.conj_tac), t73)
-  det_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], det(transp(A)) == det(A)"), t74))
+  thm_store.set("DET_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], det(transp(A)) == det(A)"), t74))
 }
-
-///|
-let det_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_TRANSP")
 
 ///|
 /// `DET_TRANSP`
 pub fn det_transp() -> @kernel.Thm {
-  det_transp_c.get()
+  thm_store.get("DET_TRANSP")
 }
 
 ///|
@@ -425,16 +365,13 @@ fn step_23() -> Unit raise {
   let t76 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t75 = @simp.rewrite_tac(@list.List([det()]))
   let t86 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t75), t76), t77), @tactics.conj_tac), t78), t79), t80), t81), @tactics.strip_tac), t82), t84), t85)
-  det_lowertriangular_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && i < j → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0)) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))"), t86))
+  thm_store.set("DET_LOWERTRIANGULAR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && i < j → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0)) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))"), t86))
 }
-
-///|
-let det_lowertriangular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_LOWERTRIANGULAR")
 
 ///|
 /// `DET_LOWERTRIANGULAR`
 pub fn det_lowertriangular() -> @kernel.Thm {
-  det_lowertriangular_c.get()
+  thm_store.get("DET_LOWERTRIANGULAR")
 }
 
 ///|
@@ -452,16 +389,13 @@ fn step_24() -> Unit raise {
   let t88 = @tactics.match_mp_tac(@theorems.eq_trans())
   let t87 = @simp.rewrite_tac(@list.List([det()]))
   let t98 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t87), t88), t89), @tactics.conj_tac), t90), t91), t92), t93), @tactics.strip_tac), t94), t96), t97)
-  det_uppertriangular_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && j < i → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0)) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))"), t98))
+  thm_store.set("DET_UPPERTRIANGULAR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && j < i → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0)) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))"), t98))
 }
-
-///|
-let det_uppertriangular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_UPPERTRIANGULAR")
 
 ///|
 /// `DET_UPPERTRIANGULAR`
 pub fn det_uppertriangular() -> @kernel.Thm {
-  det_uppertriangular_c.get()
+  thm_store.get("DET_UPPERTRIANGULAR")
 }
 
 ///|
@@ -473,16 +407,13 @@ fn step_25() -> Unit raise {
   let t101 = @list.List([@tactics.match_mp_tac(det_lowertriangular()), t100])
   let t99 = @tactics.exists_tac(@term_syntax.parse_term("product(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((mat : (Num) -> Cart[Cart[Real, N], N])(1), i), i))"))
   let t104 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t99), @tactics.conj_tac), t101), t102), t103)
-  det_i_c.set(@tactics.prove(@term_syntax.parse_term("(det : (Cart[Cart[Real, N], N]) -> Real)((mat : (Num) -> Cart[Cart[Real, N], N])(1)) == real_of_num(1)"), t104))
+  thm_store.set("DET_I", @tactics.prove(@term_syntax.parse_term("(det : (Cart[Cart[Real, N], N]) -> Real)((mat : (Num) -> Cart[Cart[Real, N], N])(1)) == real_of_num(1)"), t104))
 }
-
-///|
-let det_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_I")
 
 ///|
 /// `DET_I`
 pub fn det_i() -> @kernel.Thm {
-  det_i_c.get()
+  thm_store.get("DET_I")
 }
 
 ///|
@@ -494,16 +425,13 @@ fn step_26() -> Unit raise {
   let t108 = @list.List([@tactics.match_mp_tac(det_lowertriangular()), t107])
   let t105 = @tactics.exists_tac(@term_syntax.parse_term("product(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((mat : (Num) -> Cart[Cart[Real, N], N])(0), i), i))"))
   let t110 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@theorems.eq_trans()), t105), @tactics.conj_tac), t108), t109)
-  det_0_c.set(@tactics.prove(@term_syntax.parse_term("(det : (Cart[Cart[Real, N], N]) -> Real)((mat : (Num) -> Cart[Cart[Real, N], N])(0)) == real_of_num(0)"), t110))
+  thm_store.set("DET_0", @tactics.prove(@term_syntax.parse_term("(det : (Cart[Cart[Real, N], N]) -> Real)((mat : (Num) -> Cart[Cart[Real, N], N])(0)) == real_of_num(0)"), t110))
 }
-
-///|
-let det_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_0")
 
 ///|
 /// `DET_0`
 pub fn det_0() -> @kernel.Thm {
-  det_0_c.get()
+  thm_store.get("DET_0")
 }
 
 ///|
@@ -544,16 +472,13 @@ fn step_27() -> Unit raise {
   let t112 = @tactics.repeat_tac(@tactics.strip_tac)
   let t111 = @simp.simp_tac(@list.List([@cart.lambda_beta()]))
   let t139 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([det()])), t111), t112), t113), t119), t120), t121), t122), t123), @tactics.disch_tac), @tactics.binop_tac), t125), t127), t133), t134), t135), t136), t137), t138)
-  det_permute_rows_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ p : (Num) -> Num, (permutes : ((Num) -> Num, (Num) -> Bool) -> Bool)(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, p(i)))) == (sign : ((Num) -> Num) -> Real)(p) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t139))
+  thm_store.set("DET_PERMUTE_ROWS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ p : (Num) -> Num, (permutes : ((Num) -> Num, (Num) -> Bool) -> Bool)(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, p(i)))) == (sign : ((Num) -> Num) -> Real)(p) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t139))
 }
-
-///|
-let det_permute_rows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_PERMUTE_ROWS")
 
 ///|
 /// `DET_PERMUTE_ROWS`
 pub fn det_permute_rows() -> @kernel.Thm {
-  det_permute_rows_c.get()
+  thm_store.get("DET_PERMUTE_ROWS")
 }
 
 ///|
@@ -577,16 +502,13 @@ fn step_28() -> Unit raise {
     }
   }, x143), @list.List([@equal.gsym(det_transp())]))
   let t153 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t144), t147), t151), @tactics.ap_term_tac), t152)
-  det_permute_columns_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ p : (Num) -> Num, (permutes : ((Num) -> Num, (Num) -> Bool) -> Bool)(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), p(j))))) == (sign : ((Num) -> Num) -> Real)(p) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t153))
+  thm_store.set("DET_PERMUTE_COLUMNS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ p : (Num) -> Num, (permutes : ((Num) -> Num, (Num) -> Bool) -> Bool)(p, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), p(j))))) == (sign : ((Num) -> Num) -> Real)(p) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t153))
 }
-
-///|
-let det_permute_columns_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_PERMUTE_COLUMNS")
 
 ///|
 /// `DET_PERMUTE_COLUMNS`
 pub fn det_permute_columns() -> @kernel.Thm {
-  det_permute_columns_c.get()
+  thm_store.get("DET_PERMUTE_COLUMNS")
 }
 
 ///|
@@ -608,16 +530,13 @@ fn step_29() -> Unit raise {
   let t154 = @term_syntax.parse_term("swap(((i : Num), (j : Num)))")
   let t155 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(A : Cart[Cart[Real, N], N])"), t154]), det_permute_rows()))
   let t166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t155), t156), t157), @tactics.ap_term_tac), t162), t163), t164), t165)
-  det_identical_rows_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) && (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t166))
+  thm_store.set("DET_IDENTICAL_ROWS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) && (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t166))
 }
-
-///|
-let det_identical_rows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_IDENTICAL_ROWS")
 
 ///|
 /// `DET_IDENTICAL_ROWS`
 pub fn det_identical_rows() -> @kernel.Thm {
-  det_identical_rows_c.get()
+  thm_store.get("DET_IDENTICAL_ROWS")
 }
 
 ///|
@@ -627,16 +546,13 @@ fn step_30() -> Unit raise {
   let t168 = @tactics.match_mp_tac(det_identical_rows())
   let t167 = @simp.once_rewrite_tac(@list.List([@equal.gsym(det_transp())]))
   let t170 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t167), t168), t169)
-  det_identical_columns_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) && (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t170))
+  thm_store.set("DET_IDENTICAL_COLUMNS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) && (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t170))
 }
-
-///|
-let det_identical_columns_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_IDENTICAL_COLUMNS")
 
 ///|
 /// `DET_IDENTICAL_COLUMNS`
 pub fn det_identical_columns() -> @kernel.Thm {
-  det_identical_columns_c.get()
+  thm_store.get("DET_IDENTICAL_COLUMNS")
 }
 
 ///|
@@ -649,16 +565,13 @@ fn step_31() -> Unit raise {
   let t172 = @tactics.match_mp_tac(@iterate.sum_eq_0())
   let t171 = @tactics.repeat_tac(@tactics.strip_tac)
   let t177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([det(), @vectors.row(), @cart.cart_eq(), @cart.lambda_beta(), @vectors.vec_component()])), t171), t172), t173), t174), t175), t176)
-  det_zero_row_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (vec : (Num) -> Cart[Real, N])(0) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t177))
+  thm_store.set("DET_ZERO_ROW", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (vec : (Num) -> Cart[Real, N])(0) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t177))
 }
-
-///|
-let det_zero_row_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ZERO_ROW")
 
 ///|
 /// `DET_ZERO_ROW`
 pub fn det_zero_row() -> @kernel.Thm {
-  det_zero_row_c.get()
+  thm_store.get("DET_ZERO_ROW")
 }
 
 ///|
@@ -668,16 +581,13 @@ fn step_32() -> Unit raise {
   let t179 = @tactics.match_mp_tac(det_zero_row())
   let t178 = @simp.once_rewrite_tac(@list.List([@equal.gsym(det_transp())]))
   let t181 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t178), t179), t180)
-  det_zero_column_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (vec : (Num) -> Cart[Real, N])(0) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t181))
+  thm_store.set("DET_ZERO_COLUMN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) == (vec : (Num) -> Cart[Real, N])(0) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)"), t181))
 }
-
-///|
-let det_zero_column_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ZERO_COLUMN")
 
 ///|
 /// `DET_ZERO_COLUMN`
 pub fn det_zero_column() -> @kernel.Thm {
-  det_zero_column_c.get()
+  thm_store.get("DET_ZERO_COLUMN")
 }
 
 ///|
@@ -702,16 +612,13 @@ fn step_33() -> Unit raise {
   let t183 = @tactics.match_mp_tac(@iterate.sum_eq())
   let t182 = @tactics.repeat_tac(@tactics.strip_tac)
   let t198 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([det(), @cart.lambda_beta(), @equal.gsym(@iterate.sum_add()), @permutations.finite_permutations(), @iterate.finite_numseg()])), t182), t183), t184), t185), t186), @tactics.disch_tac), t187), @tactics.ap_term_tac), t191), t192), t193), t194), t195), @tactics.conj_tac), t196), t197)
-  det_row_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : (Num) -> Cart[Real, N], ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a + b } else { c(i) })) == (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a } else { c(i) })) + (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { b } else { c(i) }))"), t198))
+  thm_store.set("DET_ROW_ADD", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : (Num) -> Cart[Real, N], ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a + b } else { c(i) })) == (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a } else { c(i) })) + (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { b } else { c(i) }))"), t198))
 }
-
-///|
-let det_row_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ROW_ADD")
 
 ///|
 /// `DET_ROW_ADD`
 pub fn det_row_add() -> @kernel.Thm {
-  det_row_add_c.get()
+  thm_store.get("DET_ROW_ADD")
 }
 
 ///|
@@ -735,16 +642,13 @@ fn step_34() -> Unit raise {
   let t200 = @tactics.match_mp_tac(@iterate.sum_eq())
   let t199 = @tactics.repeat_tac(@tactics.strip_tac)
   let t214 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([det(), @cart.lambda_beta(), @equal.gsym(@iterate.sum_lmul()), @permutations.finite_permutations(), @iterate.finite_numseg()])), t199), t200), t201), t202), t203), @tactics.disch_tac), t207), t208), t209), t210), t211), t212), t213)
-  det_row_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : (Num) -> Cart[Real, N], ∀ c : Real, ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(c, a) } else { b(i) })) == c * (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a } else { b(i) }))"), t214))
+  thm_store.set("DET_ROW_MUL", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : (Num) -> Cart[Real, N], ∀ c : Real, ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(c, a) } else { b(i) })) == c * (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a } else { b(i) }))"), t214))
 }
-
-///|
-let det_row_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ROW_MUL")
 
 ///|
 /// `DET_ROW_MUL`
 pub fn det_row_mul() -> @kernel.Thm {
-  det_row_mul_c.get()
+  thm_store.get("DET_ROW_MUL")
 }
 
 ///|
@@ -765,16 +669,13 @@ fn step_35() -> Unit raise {
   let t216 = @tactics.match_mp_tac(@calc_rat.real_ring(@term_syntax.parse_term("(a : Real) == (b : Real) && (d : Real) == real_of_num(0) → a + (c : Real) * d == b")))
   let t215 = @simp.asm_simp_tac(@list.List([det_row_add(), det_row_mul()]))
   let t227 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t215), t216), @tactics.conj_tac), t226)
-  det_row_operation_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= (j : Num) && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => if k == i { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((c : Real), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A)) } else { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(k, A) })) == (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t227))
+  thm_store.set("DET_ROW_OPERATION", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= (j : Num) && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => if k == i { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) + (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((c : Real), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A)) } else { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(k, A) })) == (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t227))
 }
-
-///|
-let det_row_operation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ROW_OPERATION")
 
 ///|
 /// `DET_ROW_OPERATION`
 pub fn det_row_operation() -> @kernel.Thm {
-  det_row_operation_c.get()
+  thm_store.get("DET_ROW_OPERATION")
 }
 
 ///|
@@ -811,16 +712,13 @@ fn step_36() -> Unit raise {
   let t229 = @tactics.repeat_tac(@tactics.disch_tac)
   let t228 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t254 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t228), t229), t230), @tactics.conj_tac), t233), t234), t235), t242), t243), t244), t245), t246), t247), t252), t253)
-  det_row_span_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ x : Cart[Real, N], 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (span : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)({(row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])((j : Num), A) | 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(j == i)})) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => if k == i { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) + x } else { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(k, A) })) == (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t254))
+  thm_store.set("DET_ROW_SPAN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ x : Cart[Real, N], 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (span : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)({(row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])((j : Num), A) | 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(j == i)})) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => if k == i { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) + x } else { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(k, A) })) == (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t254))
 }
-
-///|
-let det_row_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ROW_SPAN")
 
 ///|
 /// `DET_ROW_SPAN`
 pub fn det_row_span() -> @kernel.Thm {
-  det_row_span_c.get()
+  thm_store.get("DET_ROW_SPAN")
 }
 
 ///|
@@ -868,32 +766,26 @@ fn step_37() -> Unit raise {
   let t256 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t255 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
   let t287 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@vectors.dependent(), @vectors.rows(), @sets.in_elim_thm(), @theorems.left_and_exists_thm()]))), t255), @tactics.gen_tac), t256), @tactics.strip_tac), t260), t261), t262), t265), @tactics.ants_tac), t286)
-  det_dependent_rows_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], dependent(rows(A)) → det(A) == real_of_num(0)"), t287))
+  thm_store.set("DET_DEPENDENT_ROWS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], dependent(rows(A)) → det(A) == real_of_num(0)"), t287))
 }
-
-///|
-let det_dependent_rows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_DEPENDENT_ROWS")
 
 ///|
 /// `DET_DEPENDENT_ROWS`
 pub fn det_dependent_rows() -> @kernel.Thm {
-  det_dependent_rows_c.get()
+  thm_store.get("DET_DEPENDENT_ROWS")
 }
 
 ///|
 /// DET_DEPENDENT_COLUMNS
 fn step_38() -> Unit raise {
   let t288 = @meson.meson_tac(@list.List([det_dependent_rows(), @vectors.rows_transp(), det_transp()]))
-  det_dependent_columns_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], dependent(columns(A)) → det(A) == real_of_num(0)"), t288))
+  thm_store.set("DET_DEPENDENT_COLUMNS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], dependent(columns(A)) → det(A) == real_of_num(0)"), t288))
 }
-
-///|
-let det_dependent_columns_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_DEPENDENT_COLUMNS")
 
 ///|
 /// `DET_DEPENDENT_COLUMNS`
 pub fn det_dependent_columns() -> @kernel.Thm {
-  det_dependent_columns_c.get()
+  thm_store.get("DET_DEPENDENT_COLUMNS")
 }
 
 ///|
@@ -908,16 +800,13 @@ fn step_39() -> Unit raise {
   let t290 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t289 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t297 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t289), t290), t291), t292), t293), t294), t295), t296)
-  det_linear_row_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (_) -> Cart[Real, N], ∀ c : (Num) -> Cart[Real, N], ∀ s : (_) -> Bool, ∀ k : Num, (FINITE : ((_) -> Bool) -> Bool)(s) && 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { (vsum : ((_) -> Bool, (_) -> Cart[Real, N]) -> Cart[Real, N])(s, a) } else { c(i) })) == (sum : ((_) -> Bool, (_) -> Real) -> Real)(s, (j : _) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a(j) } else { c(i) })))"), t297))
+  thm_store.set("DET_LINEAR_ROW_VSUM", @tactics.prove(@term_syntax.parse_term("∀ a : (_) -> Cart[Real, N], ∀ c : (Num) -> Cart[Real, N], ∀ s : (_) -> Bool, ∀ k : Num, (FINITE : ((_) -> Bool) -> Bool)(s) && 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { (vsum : ((_) -> Bool, (_) -> Cart[Real, N]) -> Cart[Real, N])(s, a) } else { c(i) })) == (sum : ((_) -> Bool, (_) -> Real) -> Real)(s, (j : _) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { a(j) } else { c(i) })))"), t297))
 }
-
-///|
-let det_linear_row_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_LINEAR_ROW_VSUM")
 
 ///|
 /// `DET_LINEAR_ROW_VSUM`
 pub fn det_linear_row_vsum() -> @kernel.Thm {
-  det_linear_row_vsum_c.get()
+  thm_store.get("DET_LINEAR_ROW_VSUM")
 }
 
 ///|
@@ -933,16 +822,13 @@ fn step_40() -> Unit raise {
   let t299 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
   let t298 = @tactics.conv_tac(@equal.redepth_conv(@pair.gen_beta_conv))
   let t307 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm(), @sets.in_elim_pair_thm()])), t298), t299), t301), t302), t306)
-  bounded_functions_bijections_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num, (Num) -> Num), IN(p, {((y : Num), (g : (Num) -> Num)) | IN(y, (s : (Num) -> Bool)) && IN(g, {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= (k : Num) → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)})}) → IN(GABS((f : ((Num, (Num) -> Num), Num) -> Num) => ∀ y : Num, ∀ g : (Num) -> Num, GEQ(f((y, g)), (i : Num) => if i == SUC(k) { y } else { g(i) }), p), {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= SUC(k) → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= SUC(k)) → f(i) == i)}) && ((h : (Num) -> Num) => (h(SUC(k)), (i : Num) => if i == SUC(k) { i } else { h(i) }))(GABS((f : ((Num, (Num) -> Num), Num) -> Num) => ∀ y : Num, ∀ g : (Num) -> Num, GEQ(f((y, g)), (i : Num) => if i == SUC(k) { y } else { g(i) }), p)) == p"), t307))
+  thm_store.set("BOUNDED_FUNCTIONS_BIJECTIONS_1", @tactics.prove(@term_syntax.parse_term("∀ p : (Num, (Num) -> Num), IN(p, {((y : Num), (g : (Num) -> Num)) | IN(y, (s : (Num) -> Bool)) && IN(g, {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= (k : Num) → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)})}) → IN(GABS((f : ((Num, (Num) -> Num), Num) -> Num) => ∀ y : Num, ∀ g : (Num) -> Num, GEQ(f((y, g)), (i : Num) => if i == SUC(k) { y } else { g(i) }), p), {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= SUC(k) → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= SUC(k)) → f(i) == i)}) && ((h : (Num) -> Num) => (h(SUC(k)), (i : Num) => if i == SUC(k) { i } else { h(i) }))(GABS((f : ((Num, (Num) -> Num), Num) -> Num) => ∀ y : Num, ∀ g : (Num) -> Num, GEQ(f((y, g)), (i : Num) => if i == SUC(k) { y } else { g(i) }), p)) == p"), t307))
 }
-
-///|
-let bounded_functions_bijections_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUNDED_FUNCTIONS_BIJECTIONS_1")
 
 ///|
 /// `BOUNDED_FUNCTIONS_BIJECTIONS_1`
 pub fn bounded_functions_bijections_1() -> @kernel.Thm {
-  bounded_functions_bijections_1_c.get()
+  thm_store.get("BOUNDED_FUNCTIONS_BIJECTIONS_1")
 }
 
 ///|
@@ -958,16 +844,13 @@ fn step_41() -> Unit raise {
   let t309 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm()]))
   let t308 = @tactics.conv_tac(@equal.redepth_conv(@pair.gen_beta_conv))
   let t317 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_elim_pair_thm()])), t308), t309), t310), t311), t316)
-  bounded_functions_bijections_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ h : (Num) -> Num, IN(h, {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= SUC((k : Num)) → IN(f(i), (s : (Num) -> Bool))) && (∀ i : Num, !(1 <= i && i <= SUC(k)) → f(i) == i)}) → IN(((h : (Num) -> Num) => (h(SUC(k)), (i : Num) => if i == SUC(k) { i } else { h(i) }))(h), {((y : Num), (g : (Num) -> Num)) | IN(y, s) && IN(g, {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= k → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)})}) && GABS((f : ((Num, (Num) -> Num), Num) -> Num) => ∀ y : Num, ∀ g : (Num) -> Num, GEQ(f((y, g)), (i : Num) => if i == SUC(k) { y } else { g(i) }), ((h : (Num) -> Num) => (h(SUC(k)), (i : Num) => if i == SUC(k) { i } else { h(i) }))(h)) == h"), t317))
+  thm_store.set("BOUNDED_FUNCTIONS_BIJECTIONS_2", @tactics.prove(@term_syntax.parse_term("∀ h : (Num) -> Num, IN(h, {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= SUC((k : Num)) → IN(f(i), (s : (Num) -> Bool))) && (∀ i : Num, !(1 <= i && i <= SUC(k)) → f(i) == i)}) → IN(((h : (Num) -> Num) => (h(SUC(k)), (i : Num) => if i == SUC(k) { i } else { h(i) }))(h), {((y : Num), (g : (Num) -> Num)) | IN(y, s) && IN(g, {(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= k → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)})}) && GABS((f : ((Num, (Num) -> Num), Num) -> Num) => ∀ y : Num, ∀ g : (Num) -> Num, GEQ(f((y, g)), (i : Num) => if i == SUC(k) { y } else { g(i) }), ((h : (Num) -> Num) => (h(SUC(k)), (i : Num) => if i == SUC(k) { i } else { h(i) }))(h)) == h"), t317))
 }
-
-///|
-let bounded_functions_bijections_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUNDED_FUNCTIONS_BIJECTIONS_2")
 
 ///|
 /// `BOUNDED_FUNCTIONS_BIJECTIONS_2`
 pub fn bounded_functions_bijections_2() -> @kernel.Thm {
-  bounded_functions_bijections_2_c.get()
+  thm_store.get("BOUNDED_FUNCTIONS_BIJECTIONS_2")
 }
 
 ///|
@@ -1015,16 +898,13 @@ fn step_42() -> Unit raise {
   let t319 = @simp.simp_tac(@list.List([@equal.gsym(@class.fun_eq_thm()), t318, @sets.finite_rules()]))
   let t320 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("!(1 <= (i : Num) && i <= 0)"))])), t319), @tactics.all_tac])
   let t351 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), @tactics.gen_tac), @tactics.disch_tac), @nums.induct_tac), t320), t321), t325), t326), t332), t341), t342), @tactics.ap_term_tac), t343), t344), @tactics.eq_tac), t345), @tactics.disch_tac), t346), t347), t348), t349), t350)
-  finite_bounded_functions_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, FINITE(s) → FINITE({(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= k → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)})"), t351))
+  thm_store.set("FINITE_BOUNDED_FUNCTIONS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, FINITE(s) → FINITE({(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= k → IN(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)})"), t351))
 }
-
-///|
-let finite_bounded_functions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_BOUNDED_FUNCTIONS")
 
 ///|
 /// `FINITE_BOUNDED_FUNCTIONS`
 pub fn finite_bounded_functions() -> @kernel.Thm {
-  finite_bounded_functions_c.get()
+  thm_store.get("FINITE_BOUNDED_FUNCTIONS")
 }
 
 ///|
@@ -1093,16 +973,13 @@ fn step_43() -> Unit raise {
   let t358 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([lemma, @arith.le_0()])), @tactics.gen_tac), t354), t356), t357), @tactics.all_tac])
   let t353 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t402 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.imp_conj()])), t353), @tactics.gen_tac), @tactics.disch_tac), @nums.induct_tac), t358), @tactics.disch_tac), t367), t368), t369), t377), t378), t379), t380), t381), t382), t383), t384), t385), @tactics.conj_tac), t386), t387), t390), t391), t393), t394), t395), t397), @tactics.ap_term_tac), t398), t399), t400), t401)
-  det_linear_rows_vsum_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, ∀ a : (Num, Num) -> Cart[Real, N], ∀ c : (Num) -> Cart[Real, N], (FINITE : ((Num) -> Bool) -> Bool)(s) && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i <= k { (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(s, a(i)) } else { c(i) })) == (sum : (((Num) -> Num) -> Bool, ((Num) -> Num) -> Real) -> Real)({(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= k → (IN : (Num, (Num) -> Bool) -> Bool)(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)}, (f : (Num) -> Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i <= k { a(i, f(i)) } else { c(i) })))"), t402))
+  thm_store.set("DET_LINEAR_ROWS_VSUM_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, ∀ a : (Num, Num) -> Cart[Real, N], ∀ c : (Num) -> Cart[Real, N], (FINITE : ((Num) -> Bool) -> Bool)(s) && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i <= k { (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(s, a(i)) } else { c(i) })) == (sum : (((Num) -> Num) -> Bool, ((Num) -> Num) -> Real) -> Real)({(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= k → (IN : (Num, (Num) -> Bool) -> Bool)(f(i), s)) && (∀ i : Num, !(1 <= i && i <= k) → f(i) == i)}, (f : (Num) -> Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i <= k { a(i, f(i)) } else { c(i) })))"), t402))
 }
-
-///|
-let det_linear_rows_vsum_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_LINEAR_ROWS_VSUM_LEMMA")
 
 ///|
 /// `DET_LINEAR_ROWS_VSUM_LEMMA`
 pub fn det_linear_rows_vsum_lemma() -> @kernel.Thm {
-  det_linear_rows_vsum_lemma_c.get()
+  thm_store.get("DET_LINEAR_ROWS_VSUM_LEMMA")
 }
 
 ///|
@@ -1115,32 +992,26 @@ fn step_44() -> Unit raise {
   let t404 = @term_syntax.parse_term("(dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))")
   let t405 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(s : (Num) -> Bool)"), t404]), det_linear_rows_vsum_lemma()))
   let t408 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t405), t406), t407)
-  det_linear_rows_vsum_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ a : (Num, Num) -> Cart[Real, N], (FINITE : ((Num) -> Bool) -> Bool)(s) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(s, a(i)))) == (sum : (((Num) -> Num) -> Bool, ((Num) -> Num) -> Real) -> Real)({(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (IN : (Num, (Num) -> Bool) -> Bool)(f(i), s)) && (∀ i : Num, !(1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → f(i) == i)}, (f : (Num) -> Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => a(i, f(i)))))"), t408))
+  thm_store.set("DET_LINEAR_ROWS_VSUM", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ a : (Num, Num) -> Cart[Real, N], (FINITE : ((Num) -> Bool) -> Bool)(s) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(s, a(i)))) == (sum : (((Num) -> Num) -> Bool, ((Num) -> Num) -> Real) -> Real)({(f : (Num) -> Num) | (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (IN : (Num, (Num) -> Bool) -> Bool)(f(i), s)) && (∀ i : Num, !(1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) → f(i) == i)}, (f : (Num) -> Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => a(i, f(i)))))"), t408))
 }
-
-///|
-let det_linear_rows_vsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_LINEAR_ROWS_VSUM")
 
 ///|
 /// `DET_LINEAR_ROWS_VSUM`
 pub fn det_linear_rows_vsum() -> @kernel.Thm {
-  det_linear_rows_vsum_c.get()
+  thm_store.get("DET_LINEAR_ROWS_VSUM")
 }
 
 ///|
 /// MATRIX_MUL_VSUM_ALT
 fn step_45() -> Unit raise {
   let t409 = @simp.simp_tac(@list.List([@vectors.matrix_mul(), @cart.cart_eq(), @cart.lambda_beta(), @vectors.vector_mul_component(), @vectors.vsum_component()]))
-  matrix_mul_vsum_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, B) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (k : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), k), (op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, k))))"), t409))
+  thm_store.set("MATRIX_MUL_VSUM_ALT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, B) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (k : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), k), (op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, k))))"), t409))
 }
-
-///|
-let matrix_mul_vsum_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_VSUM_ALT")
 
 ///|
 /// `MATRIX_MUL_VSUM_ALT`
 pub fn matrix_mul_vsum_alt() -> @kernel.Thm {
-  matrix_mul_vsum_alt_c.get()
+  thm_store.get("MATRIX_MUL_VSUM_ALT")
 }
 
 ///|
@@ -1157,16 +1028,13 @@ fn step_46() -> Unit raise {
   let t411 = @simp.simp_tac(@list.List([@equal.gsym(@iterate.sum_lmul()), @permutations.finite_permutations(), @iterate.finite_numseg()]))
   let t410 = @simp.simp_tac(@list.List([det(), @cart.lambda_beta()]))
   let t420 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t410), t411), t412), t413), t414), t415), @tactics.disch_tac), t416), t417), t418), t419)
-  det_rows_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, N], ∀ c : (Num) -> Real, (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(c(i), a(i)))) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => c(i)) * (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => a(i)))"), t420))
+  thm_store.set("DET_ROWS_MUL", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, N], ∀ c : (Num) -> Real, (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(c(i), a(i)))) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => c(i)) * (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => a(i)))"), t420))
 }
-
-///|
-let det_rows_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ROWS_MUL")
 
 ///|
 /// `DET_ROWS_MUL`
 pub fn det_rows_mul() -> @kernel.Thm {
-  det_rows_mul_c.get()
+  thm_store.get("DET_ROWS_MUL")
 }
 
 ///|
@@ -1260,16 +1128,13 @@ fn step_47() -> Unit raise {
   let t422 = @simp.simp_tac(@list.List([det_linear_rows_vsum(), @iterate.finite_numseg()]))
   let t421 = @simp.rewrite_tac(@list.List([matrix_mul_vsum_alt()]))
   let t495 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t421), t422), t423), t424), @tactics.conj_tac), t454), t455), t456), t457), t458), t459), @tactics.disch_tac), t466), t467), t468), t469), t470), @tactics.disch_tac), t471), t473), @tactics.binop_tac), t477), t486), t487), t488), t489), t490), @tactics.strip_tac), t491), t492), @tactics.conj_tac), t494)
-  det_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], det(matrix_mul(A, B)) == det(A) * det(B)"), t495))
+  thm_store.set("DET_MUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], det(matrix_mul(A, B)) == det(A) * det(B)"), t495))
 }
-
-///|
-let det_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_MUL")
 
 ///|
 /// `DET_MUL`
 pub fn det_mul() -> @kernel.Thm {
-  det_mul_c.get()
+  thm_store.get("DET_MUL")
 }
 
 ///|
@@ -1302,16 +1167,13 @@ fn step_48() -> Unit raise {
     })(x502))
   }, @list.List([@equal.gsym(det_transp())]))
   let t514 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t503), t504), t507), t511), t512), @tactics.ap_term_tac), t513)
-  det_linear_rows_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ A : Cart[Cart[Real, N], N], linear(f) → det(lambda((i : Num) => f(op_dollar(A, i)))) == det(matrix(f)) * det(A)"), t514))
+  thm_store.set("DET_LINEAR_ROWS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ A : Cart[Cart[Real, N], N], linear(f) → det(lambda((i : Num) => f(op_dollar(A, i)))) == det(matrix(f)) * det(A)"), t514))
 }
-
-///|
-let det_linear_rows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_LINEAR_ROWS")
 
 ///|
 /// `DET_LINEAR_ROWS`
 pub fn det_linear_rows() -> @kernel.Thm {
-  det_linear_rows_c.get()
+  thm_store.get("DET_LINEAR_ROWS")
 }
 
 ///|
@@ -1367,32 +1229,26 @@ fn step_49() -> Unit raise {
   })
   let t524 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.invertible_right_inverse(), @theorems.left_imp_exists_thm()])), @tactics.gen_tac), t521), t522), t523), @tactics.all_tac])
   let t557 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), t524), t525), t526), t527), t528), t529), t531), @tactics.strip_tac), t534), @tactics.ants_tac), t548), t553), t554), t555), t556)
-  invertible_det_nz_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], invertible(A) == !(det(A) == real_of_num(0))"), t557))
+  thm_store.set("INVERTIBLE_DET_NZ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], invertible(A) == !(det(A) == real_of_num(0))"), t557))
 }
-
-///|
-let invertible_det_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_DET_NZ")
 
 ///|
 /// `INVERTIBLE_DET_NZ`
 pub fn invertible_det_nz() -> @kernel.Thm {
-  invertible_det_nz_c.get()
+  thm_store.get("INVERTIBLE_DET_NZ")
 }
 
 ///|
 /// DET_EQ_0
 fn step_50() -> Unit raise {
   let t558 = @simp.rewrite_tac(@list.List([invertible_det_nz()]))
-  det_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (det(A) == real_of_num(0)) == !invertible(A)"), t558))
+  thm_store.set("DET_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (det(A) == real_of_num(0)) == !invertible(A)"), t558))
 }
-
-///|
-let det_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_EQ_0")
 
 ///|
 /// `DET_EQ_0`
 pub fn det_eq_0() -> @kernel.Thm {
-  det_eq_0_c.get()
+  thm_store.get("DET_EQ_0")
 }
 
 ///|
@@ -1402,64 +1258,52 @@ fn step_51() -> Unit raise {
   let t559 = @simp.asm_simp_tac(@list.List([@equal.gsym(det_mul()), @vectors.matrix_inv_v1(), det_i()]))
   let t561 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@calc_rat.real_field(@term_syntax.parse_term("(a : Real) * (b : Real) == real_of_num(1) → a == inv(b)"))), t559), t560])
   let t562 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("invertible((A : Cart[Cart[Real, N], N]))"))), t561)
-  det_matrix_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], det(matrix_inv(A)) == inv(det(A))"), t562))
+  thm_store.set("DET_MATRIX_INV", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], det(matrix_inv(A)) == inv(det(A))"), t562))
 }
-
-///|
-let det_matrix_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_MATRIX_INV")
 
 ///|
 /// `DET_MATRIX_INV`
 pub fn det_matrix_inv() -> @kernel.Thm {
-  det_matrix_inv_c.get()
+  thm_store.get("DET_MATRIX_INV")
 }
 
 ///|
 /// MATRIX_MUL_LINV
 fn step_52() -> Unit raise {
   let t563 = @simp.simp_tac(@list.List([@vectors.matrix_inv_v1(), det_eq_0()]))
-  matrix_mul_linv_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], !(det(A) == real_of_num(0)) → matrix_mul(matrix_inv(A), A) == mat(1)"), t563))
+  thm_store.set("MATRIX_MUL_LINV", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], !(det(A) == real_of_num(0)) → matrix_mul(matrix_inv(A), A) == mat(1)"), t563))
 }
-
-///|
-let matrix_mul_linv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_LINV")
 
 ///|
 /// `MATRIX_MUL_LINV`
 pub fn matrix_mul_linv() -> @kernel.Thm {
-  matrix_mul_linv_c.get()
+  thm_store.get("MATRIX_MUL_LINV")
 }
 
 ///|
 /// MATRIX_MUL_RINV
 fn step_53() -> Unit raise {
   let t564 = @simp.simp_tac(@list.List([@vectors.matrix_inv_v1(), det_eq_0()]))
-  matrix_mul_rinv_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], !(det(A) == real_of_num(0)) → matrix_mul(A, matrix_inv(A)) == mat(1)"), t564))
+  thm_store.set("MATRIX_MUL_RINV", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], !(det(A) == real_of_num(0)) → matrix_mul(A, matrix_inv(A)) == mat(1)"), t564))
 }
-
-///|
-let matrix_mul_rinv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_RINV")
 
 ///|
 /// `MATRIX_MUL_RINV`
 pub fn matrix_mul_rinv() -> @kernel.Thm {
-  matrix_mul_rinv_c.get()
+  thm_store.get("MATRIX_MUL_RINV")
 }
 
 ///|
 /// DET_MATRIX_EQ_0
 fn step_54() -> Unit raise {
   let t565 = @simp.simp_tac(@list.List([det_eq_0(), @vectors.matrix_invertible()]))
-  det_matrix_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], linear(f) → (det(matrix(f)) == real_of_num(0)) == !(∃ g : (Cart[Real, N]) -> Cart[Real, N], linear(g) && o(f, g) == I && o(g, f) == I)"), t565))
+  thm_store.set("DET_MATRIX_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], linear(f) → (det(matrix(f)) == real_of_num(0)) == !(∃ g : (Cart[Real, N]) -> Cart[Real, N], linear(g) && o(f, g) == I && o(g, f) == I)"), t565))
 }
-
-///|
-let det_matrix_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_MATRIX_EQ_0")
 
 ///|
 /// `DET_MATRIX_EQ_0`
 pub fn det_matrix_eq_0() -> @kernel.Thm {
-  det_matrix_eq_0_c.get()
+  thm_store.get("DET_MATRIX_EQ_0")
 }
 
 ///|
@@ -1467,16 +1311,13 @@ pub fn det_matrix_eq_0() -> @kernel.Thm {
 fn step_55() -> Unit raise {
   let t566 = @meson.meson_tac(@list.List([@vectors.linear_inverse_left()]))
   let t567 = @tactics.then_tac(@simp.simp_tac(@list.List([det_matrix_eq_0()])), t566)
-  det_matrix_eq_0_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], linear(f) → (det(matrix(f)) == real_of_num(0)) == !(∃ g : (Cart[Real, N]) -> Cart[Real, N], linear(g) && o(g, f) == I)"), t567))
+  thm_store.set("DET_MATRIX_EQ_0_LEFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], linear(f) → (det(matrix(f)) == real_of_num(0)) == !(∃ g : (Cart[Real, N]) -> Cart[Real, N], linear(g) && o(g, f) == I)"), t567))
 }
-
-///|
-let det_matrix_eq_0_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_MATRIX_EQ_0_LEFT")
 
 ///|
 /// `DET_MATRIX_EQ_0_LEFT`
 pub fn det_matrix_eq_0_left() -> @kernel.Thm {
-  det_matrix_eq_0_left_c.get()
+  thm_store.get("DET_MATRIX_EQ_0_LEFT")
 }
 
 ///|
@@ -1484,16 +1325,13 @@ pub fn det_matrix_eq_0_left() -> @kernel.Thm {
 fn step_56() -> Unit raise {
   let t568 = @meson.meson_tac(@list.List([@vectors.linear_inverse_left()]))
   let t569 = @tactics.then_tac(@simp.simp_tac(@list.List([det_matrix_eq_0()])), t568)
-  det_matrix_eq_0_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], linear(f) → (det(matrix(f)) == real_of_num(0)) == !(∃ g : (Cart[Real, N]) -> Cart[Real, N], linear(g) && o(f, g) == I)"), t569))
+  thm_store.set("DET_MATRIX_EQ_0_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], linear(f) → (det(matrix(f)) == real_of_num(0)) == !(∃ g : (Cart[Real, N]) -> Cart[Real, N], linear(g) && o(f, g) == I)"), t569))
 }
-
-///|
-let det_matrix_eq_0_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_MATRIX_EQ_0_RIGHT")
 
 ///|
 /// `DET_MATRIX_EQ_0_RIGHT`
 pub fn det_matrix_eq_0_right() -> @kernel.Thm {
-  det_matrix_eq_0_right_c.get()
+  thm_store.get("DET_MATRIX_EQ_0_RIGHT")
 }
 
 ///|
@@ -1501,16 +1339,13 @@ pub fn det_matrix_eq_0_right() -> @kernel.Thm {
 fn step_57() -> Unit raise {
   let t570 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(A : Cart[Cart[Real, N], N])"), @vectors.rank_bound()))
   let t571 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([det_eq_0(), @vectors.invertible_left_inverse(), @equal.gsym(@vectors.full_rank_injective()), @vectors.matrix_left_invertible_injective()])), @tactics.gen_tac), t570), @int.arith_tac)
-  det_eq_0_rank_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) == ((rank : (Cart[Cart[Real, N], N]) -> Num)(A) < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t571))
+  thm_store.set("DET_EQ_0_RANK", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) == ((rank : (Cart[Cart[Real, N], N]) -> Num)(A) < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t571))
 }
-
-///|
-let det_eq_0_rank_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_EQ_0_RANK")
 
 ///|
 /// `DET_EQ_0_RANK`
 pub fn det_eq_0_rank() -> @kernel.Thm {
-  det_eq_0_rank_c.get()
+  thm_store.get("DET_EQ_0_RANK")
 }
 
 ///|
@@ -1519,32 +1354,26 @@ fn step_58() -> Unit raise {
   let t572 = @int.arith_rule(@term_syntax.parse_term("MIN((n : Num), n) == n"))
   let t573 = @simp.simp_tac(@list.List([det_eq_0_rank(), @arith.not_lt(), @equal.gsym(@arith.le_antisym()), t572]))
   let t574 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(A : Cart[Cart[Real, N], N])"), @vectors.rank_bound()))), t573)
-  rank_eq_full_det_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ((rank : (Cart[Cart[Real, N], N]) -> Num)(A) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0))"), t574))
+  thm_store.set("RANK_EQ_FULL_DET", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ((rank : (Cart[Cart[Real, N], N]) -> Num)(A) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0))"), t574))
 }
-
-///|
-let rank_eq_full_det_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RANK_EQ_FULL_DET")
 
 ///|
 /// `RANK_EQ_FULL_DET`
 pub fn rank_eq_full_det() -> @kernel.Thm {
-  rank_eq_full_det_c.get()
+  thm_store.get("RANK_EQ_FULL_DET")
 }
 
 ///|
 /// INVERTIBLE_COVARIANCE_RANK
 fn step_59() -> Unit raise {
   let t575 = @simp.rewrite_tac(@list.List([invertible_det_nz(), @equal.gsym(rank_eq_full_det()), @vectors.rank_gram()]))
-  invertible_covariance_rank_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], (invertible : (Cart[Cart[Real, N], N]) -> Bool)((matrix_mul : (Cart[Cart[Real, M], N], Cart[Cart[Real, N], M]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], M]) -> Cart[Cart[Real, M], N])(A), A)) == ((rank : (Cart[Cart[Real, N], M]) -> Num)(A) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t575))
+  thm_store.set("INVERTIBLE_COVARIANCE_RANK", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], (invertible : (Cart[Cart[Real, N], N]) -> Bool)((matrix_mul : (Cart[Cart[Real, M], N], Cart[Cart[Real, N], M]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], M]) -> Cart[Cart[Real, M], N])(A), A)) == ((rank : (Cart[Cart[Real, N], M]) -> Num)(A) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"), t575))
 }
-
-///|
-let invertible_covariance_rank_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_COVARIANCE_RANK")
 
 ///|
 /// `INVERTIBLE_COVARIANCE_RANK`
 pub fn invertible_covariance_rank() -> @kernel.Thm {
-  invertible_covariance_rank_c.get()
+  thm_store.get("INVERTIBLE_COVARIANCE_RANK")
 }
 
 ///|
@@ -1553,32 +1382,26 @@ fn step_60() -> Unit raise {
   let t577 = @simp.rewrite_tac(@list.List([@vectors.rank_bound()]))
   let t576 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("(r : Num) <= MIN((N : Num), N) → !(r == N) == (r < N)")))
   let t578 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@vectors.matrix_nonfull_linear_equations_eq(), det_eq_0_rank()]))), t576), t577)
-  homogeneous_linear_equations_det_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (∃ x : Cart[Real, N], !(x == vec(0)) && matrix_vector_mul(A, x) == vec(0)) == (det(A) == real_of_num(0))"), t578))
+  thm_store.set("HOMOGENEOUS_LINEAR_EQUATIONS_DET", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (∃ x : Cart[Real, N], !(x == vec(0)) && matrix_vector_mul(A, x) == vec(0)) == (det(A) == real_of_num(0))"), t578))
 }
-
-///|
-let homogeneous_linear_equations_det_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOMOGENEOUS_LINEAR_EQUATIONS_DET")
 
 ///|
 /// `HOMOGENEOUS_LINEAR_EQUATIONS_DET`
 pub fn homogeneous_linear_equations_det() -> @kernel.Thm {
-  homogeneous_linear_equations_det_c.get()
+  thm_store.get("HOMOGENEOUS_LINEAR_EQUATIONS_DET")
 }
 
 ///|
 /// INVERTIBLE_MATRIX_MUL
 fn step_61() -> Unit raise {
   let t579 = @simp.rewrite_tac(@list.List([invertible_det_nz(), det_mul(), @class.de_morgan_thm(), @realarith.real_entire()]))
-  invertible_matrix_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(matrix_mul(A, B)) == (invertible(A) && invertible(B))"), t579))
+  thm_store.set("INVERTIBLE_MATRIX_MUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(matrix_mul(A, B)) == (invertible(A) && invertible(B))"), t579))
 }
-
-///|
-let invertible_matrix_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_MATRIX_MUL")
 
 ///|
 /// `INVERTIBLE_MATRIX_MUL`
 pub fn invertible_matrix_mul() -> @kernel.Thm {
-  invertible_matrix_mul_c.get()
+  thm_store.get("INVERTIBLE_MATRIX_MUL")
 }
 
 ///|
@@ -1608,16 +1431,13 @@ fn step_62() -> Unit raise {
   let t581 = @simp.once_rewrite_tac(@list.List([@vectors.matrix_mul_assoc()]))
   let t580 = @tactics.match_mp_tac(@vectors.matrix_inv_unique())
   let t595 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t580), t581), t593), t594)
-  matrix_inv_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(A) && invertible(B) → matrix_inv(matrix_mul(A, B)) == matrix_mul(matrix_inv(B), matrix_inv(A))"), t595))
+  thm_store.set("MATRIX_INV_MUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(A) && invertible(B) → matrix_inv(matrix_mul(A, B)) == matrix_mul(matrix_inv(B), matrix_inv(A))"), t595))
 }
-
-///|
-let matrix_inv_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_INV_MUL")
 
 ///|
 /// `MATRIX_INV_MUL`
 pub fn matrix_inv_mul() -> @kernel.Thm {
-  matrix_inv_mul_c.get()
+  thm_store.get("MATRIX_INV_MUL")
 }
 
 ///|
@@ -1625,16 +1445,13 @@ pub fn matrix_inv_mul() -> @kernel.Thm {
 fn step_63() -> Unit raise {
   let t596 = @tactics.conv_tac(@calc_rat.real_field)
   let t597 = @tactics.then_tac(@simp.rewrite_tac(@list.List([invertible_det_nz(), det_mul(), det_matrix_inv()])), t596)
-  det_similar_c.set(@tactics.prove(@term_syntax.parse_term("∀ S : Cart[Cart[Real, N], N], ∀ A : Cart[Cart[Real, N], N], invertible(S) → det(matrix_mul(matrix_inv(S), matrix_mul(A, S))) == det(A)"), t597))
+  thm_store.set("DET_SIMILAR", @tactics.prove(@term_syntax.parse_term("∀ S : Cart[Cart[Real, N], N], ∀ A : Cart[Cart[Real, N], N], invertible(S) → det(matrix_mul(matrix_inv(S), matrix_mul(A, S))) == det(A)"), t597))
 }
-
-///|
-let det_similar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_SIMILAR")
 
 ///|
 /// `DET_SIMILAR`
 pub fn det_similar() -> @kernel.Thm {
-  det_similar_c.get()
+  thm_store.get("DET_SIMILAR")
 }
 
 ///|
@@ -1742,16 +1559,13 @@ fn step_64() -> Unit raise {
     }
   }))
   let t673 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t604), t612), t613), @tactics.disch_tac), t614), t618), t625), t626), t627), t628), t629), t630), @tactics.disch_tac), t631), @tactics.disch_tac), t633), t634), t635), t637), @tactics.conj_tac), t672)
-  invertible_nearby_onorm_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(A) && onorm((x : Cart[Real, N]) => matrix_vector_mul(B - A, x)) < inv(onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_inv(A), x))) → invertible(B)"), t673))
+  thm_store.set("INVERTIBLE_NEARBY_ONORM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(A) && onorm((x : Cart[Real, N]) => matrix_vector_mul(B - A, x)) < inv(onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_inv(A), x))) → invertible(B)"), t673))
 }
-
-///|
-let invertible_nearby_onorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_NEARBY_ONORM")
 
 ///|
 /// `INVERTIBLE_NEARBY_ONORM`
 pub fn invertible_nearby_onorm() -> @kernel.Thm {
-  invertible_nearby_onorm_c.get()
+  thm_store.get("INVERTIBLE_NEARBY_ONORM")
 }
 
 ///|
@@ -1763,16 +1577,13 @@ fn step_65() -> Unit raise {
   let t675 = @list.List([@tactics.all_tac, @meson.asm_meson_tac(@list.List([invertible_nearby_onorm()]))])
   let t674 = @tactics.exists_tac(@term_syntax.parse_term("inv(onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_inv((A : Cart[Cart[Real, N], N])), x)))"))
   let t679 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t674), @tactics.conj_tac), t675), t676), t677), t678)
-  invertible_nearby_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], invertible(A) → (∃ e : Real, real_of_num(0) < e && (∀ B : Cart[Cart[Real, N], N], onorm((x : Cart[Real, N]) => matrix_vector_mul(B - A, x)) < e → invertible(B)))"), t679))
+  thm_store.set("INVERTIBLE_NEARBY", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], invertible(A) → (∃ e : Real, real_of_num(0) < e && (∀ B : Cart[Cart[Real, N], N], onorm((x : Cart[Real, N]) => matrix_vector_mul(B - A, x)) < e → invertible(B)))"), t679))
 }
-
-///|
-let invertible_nearby_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_NEARBY")
 
 ///|
 /// `INVERTIBLE_NEARBY`
 pub fn invertible_nearby() -> @kernel.Thm {
-  invertible_nearby_c.get()
+  thm_store.get("INVERTIBLE_NEARBY")
 }
 
 ///|
@@ -1824,16 +1635,13 @@ fn step_66() -> Unit raise {
       })(x695))
     })(x696)(x696)
   }), t697), t699), t700), @tactics.conj_tac), t713)
-  cramer_lemma_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], 1 <= (k : Num) && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((op_dollar : (Cart[Real, N], Num) -> Real)(x, i), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A))) } else { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) })) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, k) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t714))
+  thm_store.set("CRAMER_LEMMA_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], 1 <= (k : Num) && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => if i == k { (vsum : ((Num) -> Bool, (Num) -> Cart[Real, N]) -> Cart[Real, N])(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])((op_dollar : (Cart[Real, N], Num) -> Real)(x, i), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A))) } else { (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A) })) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, k) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t714))
 }
-
-///|
-let cramer_lemma_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER_LEMMA_TRANSP")
 
 ///|
 /// `CRAMER_LEMMA_TRANSP`
 pub fn cramer_lemma_transp() -> @kernel.Thm {
-  cramer_lemma_transp_c.get()
+  thm_store.get("CRAMER_LEMMA_TRANSP")
 }
 
 ///|
@@ -1870,16 +1678,13 @@ fn step_67() -> Unit raise {
   })
   let t715 = @simp.rewrite_tac(@list.List([@vectors.matrix_mul_vsum()]))
   let t737 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t715), t726), t727), t731), t735), @tactics.ap_term_tac), t736)
-  cramer_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], 1 <= (k : Num) && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { (op_dollar : (Cart[Real, N], Num) -> Real)((matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x), i) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, k) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t737))
+  thm_store.set("CRAMER_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], 1 <= (k : Num) && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { (op_dollar : (Cart[Real, N], Num) -> Real)((matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x), i) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) == (op_dollar : (Cart[Real, N], Num) -> Real)(x, k) * (det : (Cart[Cart[Real, N], N]) -> Real)(A)"), t737))
 }
-
-///|
-let cramer_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER_LEMMA")
 
 ///|
 /// `CRAMER_LEMMA`
 pub fn cramer_lemma() -> @kernel.Thm {
-  cramer_lemma_c.get()
+  thm_store.get("CRAMER_LEMMA")
 }
 
 ///|
@@ -1899,16 +1704,13 @@ fn step_68() -> Unit raise {
   let t739 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∃ x : _, (p : (_) -> Bool)(x)) && (∀ x : _, p(x) → x == (a : _)) → (∀ x : _, p(x) == (x == a))")))
   let t738 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
   let t748 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))), @tactics.disch_tac), t738), @tactics.gen_tac), t739), @tactics.conj_tac), t747)
-  cramer_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], ∀ b : Cart[Real, N], !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) → ((matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x) == b) == (x == (lambda : ((Num) -> Real) -> Cart[Real, N])((k : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { (op_dollar : (Cart[Real, N], Num) -> Real)(b, i) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A)))"), t748))
+  thm_store.set("CRAMER", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], ∀ b : Cart[Real, N], !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) → ((matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x) == b) == (x == (lambda : ((Num) -> Real) -> Cart[Real, N])((k : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { (op_dollar : (Cart[Real, N], Num) -> Real)(b, i) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A)))"), t748))
 }
-
-///|
-let cramer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER")
 
 ///|
 /// `CRAMER`
 pub fn cramer() -> @kernel.Thm {
-  cramer_c.get()
+  thm_store.get("CRAMER")
 }
 
 ///|
@@ -1920,16 +1722,13 @@ fn step_69() -> Unit raise {
   let t750 = @simp.asm_simp_tac(@list.List([@vectors.matrix_mul_component(), cramer(), det_transp()]))
   let t749 = @simp.once_rewrite_tac(@list.List([@cart.cart_eq()]))
   let t754 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t749), t750), t751), t752), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t753)
-  cramer_matrix_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ X : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) → ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(X, A) == B) == (X == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == l { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, k), i) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), i) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t754))
+  thm_store.set("CRAMER_MATRIX_LEFT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ X : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) → ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(X, A) == B) == (X == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == l { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, k), i) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), i) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t754))
 }
-
-///|
-let cramer_matrix_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER_MATRIX_LEFT")
 
 ///|
 /// `CRAMER_MATRIX_LEFT`
 pub fn cramer_matrix_left() -> @kernel.Thm {
-  cramer_matrix_left_c.get()
+  thm_store.get("CRAMER_MATRIX_LEFT")
 }
 
 ///|
@@ -1954,16 +1753,13 @@ fn step_70() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@vectors.transp_eq())]))
   let t769 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t758), t759), t760), t764), t765), @tactics.ap_term_tac), t766), t767), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t768)
-  cramer_matrix_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ X : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) → ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, X) == B) == (X == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, i), l) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t769))
+  thm_store.set("CRAMER_MATRIX_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ X : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], !((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) → ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, X) == B) == (X == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, i), l) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t769))
 }
-
-///|
-let cramer_matrix_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER_MATRIX_RIGHT")
 
 ///|
 /// `CRAMER_MATRIX_RIGHT`
 pub fn cramer_matrix_right() -> @kernel.Thm {
-  cramer_matrix_right_c.get()
+  thm_store.get("CRAMER_MATRIX_RIGHT")
 }
 
 ///|
@@ -1986,16 +1782,13 @@ fn step_71() -> Unit raise {
   let t783 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t777), t778), @calc_rat.real_arith_tac), t782])
   let t770 = @class.asm_cases_tac(@term_syntax.parse_term("det((A : Cart[Cart[Real, N], N])) == real_of_num(0)"))
   let t784 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t770), t783)
-  cramer_matrix_right_inverse_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, A') == (mat : (Num) -> Cart[Cart[Real, N], N])(1)) == (!((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) && A' == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { if i == l { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t784))
+  thm_store.set("CRAMER_MATRIX_RIGHT_INVERSE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, A') == (mat : (Num) -> Cart[Cart[Real, N], N])(1)) == (!((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) && A' == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == k { if i == l { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t784))
 }
-
-///|
-let cramer_matrix_right_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER_MATRIX_RIGHT_INVERSE")
 
 ///|
 /// `CRAMER_MATRIX_RIGHT_INVERSE`
 pub fn cramer_matrix_right_inverse() -> @kernel.Thm {
-  cramer_matrix_right_inverse_c.get()
+  thm_store.get("CRAMER_MATRIX_RIGHT_INVERSE")
 }
 
 ///|
@@ -2019,31 +1812,25 @@ fn step_72() -> Unit raise {
   let t799 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([])), t792), t793), @calc_rat.real_arith_tac), t798])
   let t785 = @class.asm_cases_tac(@term_syntax.parse_term("det((A : Cart[Cart[Real, N], N])) == real_of_num(0)"))
   let t800 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t785), t799)
-  cramer_matrix_left_inverse_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A', A) == (mat : (Num) -> Cart[Cart[Real, N], N])(1)) == (!((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) && A' == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == l { if i == k { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), i) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t800))
+  thm_store.set("CRAMER_MATRIX_LEFT_INVERSE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A', A) == (mat : (Num) -> Cart[Cart[Real, N], N])(1)) == (!((det : (Cart[Cart[Real, N], N]) -> Real)(A) == real_of_num(0)) && A' == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if j == l { if i == k { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), i) }))) / (det : (Cart[Cart[Real, N], N]) -> Real)(A))))"), t800))
 }
-
-///|
-let cramer_matrix_left_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CRAMER_MATRIX_LEFT_INVERSE")
 
 ///|
 /// `CRAMER_MATRIX_LEFT_INVERSE`
 pub fn cramer_matrix_left_inverse() -> @kernel.Thm {
-  cramer_matrix_left_inverse_c.get()
+  thm_store.get("CRAMER_MATRIX_LEFT_INVERSE")
 }
 
 ///|
 /// cofactor
 fn step_73() -> Unit raise {
-  cofactor_c.set(@pair.new_definition(@term_syntax.parse_term("(cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((A : Cart[Cart[Real, N], N])) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => if k == i && l == j { real_of_num(1) } else { if k == i || l == j { real_of_num(0) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, k), l) } })))))")))
+  thm_store.set("cofactor", @pair.new_definition(@term_syntax.parse_term("(cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((A : Cart[Cart[Real, N], N])) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => if k == i && l == j { real_of_num(1) } else { if k == i || l == j { real_of_num(0) } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, k), l) } })))))")))
 }
-
-///|
-let cofactor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cofactor")
 
 ///|
 /// `cofactor`
 pub fn cofactor() -> @kernel.Thm {
-  cofactor_c.get()
+  thm_store.get("cofactor")
 }
 
 ///|
@@ -2059,16 +1846,13 @@ fn step_74() -> Unit raise {
   }, @list.List([@equal.gsym(det_transp())]))
   let t801 = @tactics.repeat_tac(@tactics.strip_tac)
   let t808 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([cofactor(), @cart.cart_eq(), @cart.lambda_beta(), @vectors.transp()])), t801), t805), @tactics.ap_term_tac), t806), t807)
-  cofactor_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], cofactor(transp(A)) == transp(cofactor(A))"), t808))
+  thm_store.set("COFACTOR_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], cofactor(transp(A)) == transp(cofactor(A))"), t808))
 }
-
-///|
-let cofactor_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_TRANSP")
 
 ///|
 /// `COFACTOR_TRANSP`
 pub fn cofactor_transp() -> @kernel.Thm {
-  cofactor_transp_c.get()
+  thm_store.get("COFACTOR_TRANSP")
 }
 
 ///|
@@ -2118,16 +1902,13 @@ fn step_75() -> Unit raise {
   let t810 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t809 = @simp.simp_tac(@list.List([cofactor(), @cart.cart_eq(), @cart.lambda_beta()]))
   let t846 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.conv_tac(@equal.sym_conv)), t809), t810), @tactics.strip_tac), t811), @tactics.strip_tac), t812), t813), t814), @tactics.gen_tac), @tactics.disch_tac), @tactics.ap_term_tac), t815), t845)
-  cofactor_column_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => if l == j { if k == i { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, k), l) })))))"), t846))
+  thm_store.set("COFACTOR_COLUMN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => if l == j { if k == i { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, k), l) })))))"), t846))
 }
-
-///|
-let cofactor_column_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_COLUMN")
 
 ///|
 /// `COFACTOR_COLUMN`
 pub fn cofactor_column() -> @kernel.Thm {
-  cofactor_column_c.get()
+  thm_store.get("COFACTOR_COLUMN")
 }
 
 ///|
@@ -2144,16 +1925,13 @@ fn step_76() -> Unit raise {
   let t848 = @simp.simp_tac(@list.List([cofactor_column(), @cart.cart_eq(), @cart.lambda_beta(), @vectors.transp()]))
   let t847 = @simp.rewrite_tac(@list.List([@equal.gsym(cofactor_transp())]))
   let t855 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.transp_eq())]))), t847), t848), t849), t853), @tactics.ap_term_tac), t854)
-  cofactor_row_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => if k == i { if l == j { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, k), l) })))))"), t855))
+  thm_store.set("COFACTOR_ROW", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (det : (Cart[Cart[Real, N], N]) -> Real)((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((k : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((l : Num) => if k == i { if l == j { real_of_num(1) } else { real_of_num(0) } } else { (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, k), l) })))))"), t855))
 }
-
-///|
-let cofactor_row_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_ROW")
 
 ///|
 /// `COFACTOR_ROW`
 pub fn cofactor_row() -> @kernel.Thm {
-  cofactor_row_c.get()
+  thm_store.get("COFACTOR_ROW")
 }
 
 ///|
@@ -2169,16 +1947,13 @@ fn step_77() -> Unit raise {
   let t857 = @class.asm_cases_tac(@term_syntax.parse_term("det((A : Cart[Cart[Real, N], N])) == real_of_num(0)"))
   let t856 = @simp.rewrite_tac(@list.List([cramer_matrix_right_inverse()]))
   let t865 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t856), t857), t858), @tactics.ap_term_tac), t859), t860), @tactics.strip_tac), t861), @tactics.strip_tac), t862), @tactics.ap_term_tac), t863), @tactics.ap_term_tac), t864)
-  matrix_right_inverse_cofactor_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], (matrix_mul(A, A') == mat(1)) == (!(det(A) == real_of_num(0)) && A' == op_pct_pct(inv(det(A)), transp(cofactor(A))))"), t865))
+  thm_store.set("MATRIX_RIGHT_INVERSE_COFACTOR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], (matrix_mul(A, A') == mat(1)) == (!(det(A) == real_of_num(0)) && A' == op_pct_pct(inv(det(A)), transp(cofactor(A))))"), t865))
 }
-
-///|
-let matrix_right_inverse_cofactor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_RIGHT_INVERSE_COFACTOR")
 
 ///|
 /// `MATRIX_RIGHT_INVERSE_COFACTOR`
 pub fn matrix_right_inverse_cofactor() -> @kernel.Thm {
-  matrix_right_inverse_cofactor_c.get()
+  thm_store.get("MATRIX_RIGHT_INVERSE_COFACTOR")
 }
 
 ///|
@@ -2187,16 +1962,13 @@ fn step_78() -> Unit raise {
   let t867 = @simp.rewrite_tac(@list.List([matrix_right_inverse_cofactor()]))
   let t866 = @simp.once_rewrite_tac(@list.List([@vectors.matrix_left_right_inverse()]))
   let t868 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t866), t867)
-  matrix_left_inverse_cofactor_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], (matrix_mul(A', A) == mat(1)) == (!(det(A) == real_of_num(0)) && A' == op_pct_pct(inv(det(A)), transp(cofactor(A))))"), t868))
+  thm_store.set("MATRIX_LEFT_INVERSE_COFACTOR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ A' : Cart[Cart[Real, N], N], (matrix_mul(A', A) == mat(1)) == (!(det(A) == real_of_num(0)) && A' == op_pct_pct(inv(det(A)), transp(cofactor(A))))"), t868))
 }
-
-///|
-let matrix_left_inverse_cofactor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_LEFT_INVERSE_COFACTOR")
 
 ///|
 /// `MATRIX_LEFT_INVERSE_COFACTOR`
 pub fn matrix_left_inverse_cofactor() -> @kernel.Thm {
-  matrix_left_inverse_cofactor_c.get()
+  thm_store.get("MATRIX_LEFT_INVERSE_COFACTOR")
 }
 
 ///|
@@ -2212,16 +1984,13 @@ fn step_79() -> Unit raise {
       }
     })(t872(x873))
   })), t874)
-  matrix_inv_cofactor_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, _], _], !(det(A) == real_of_num(0)) → matrix_inv(A) == op_pct_pct(inv(det(A)), transp(cofactor(A)))"), t875))
+  thm_store.set("MATRIX_INV_COFACTOR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, _], _], !(det(A) == real_of_num(0)) → matrix_inv(A) == op_pct_pct(inv(det(A)), transp(cofactor(A)))"), t875))
 }
-
-///|
-let matrix_inv_cofactor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_INV_COFACTOR")
 
 ///|
 /// `MATRIX_INV_COFACTOR`
 pub fn matrix_inv_cofactor() -> @kernel.Thm {
-  matrix_inv_cofactor_c.get()
+  thm_store.get("MATRIX_INV_COFACTOR")
 }
 
 ///|
@@ -2229,16 +1998,13 @@ pub fn matrix_inv_cofactor() -> @kernel.Thm {
 fn step_80() -> Unit raise {
   let t876 = @simp.simp_tac(@list.List([@vectors.matrix_cmul_assoc(), @real.real_mul_rinv(), @vectors.matrix_cmul_lid()]))
   let t877 = @tactics.then_tac(@simp.simp_tac(@list.List([matrix_inv_cofactor(), @vectors.transp_matrix_cmul(), @vectors.transp_transp()])), t876)
-  cofactor_matrix_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], !(det(A) == real_of_num(0)) → cofactor(A) == op_pct_pct(det(A), transp(matrix_inv(A)))"), t877))
+  thm_store.set("COFACTOR_MATRIX_INV", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], !(det(A) == real_of_num(0)) → cofactor(A) == op_pct_pct(det(A), transp(matrix_inv(A)))"), t877))
 }
-
-///|
-let cofactor_matrix_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_MATRIX_INV")
 
 ///|
 /// `COFACTOR_MATRIX_INV`
 pub fn cofactor_matrix_inv() -> @kernel.Thm {
-  cofactor_matrix_inv_c.get()
+  thm_store.get("COFACTOR_MATRIX_INV")
 }
 
 ///|
@@ -2246,16 +2012,13 @@ pub fn cofactor_matrix_inv() -> @kernel.Thm {
 fn step_81() -> Unit raise {
   let t878 = @simp.rewrite_tac(@list.List([@vectors.matrix_inv_i(), @vectors.matrix_cmul_lid(), @vectors.transp_mat()]))
   let t879 = @tactics.then_tac(@simp.simp_tac(@list.List([cofactor_matrix_inv(), det_i(), @realax.real_of_num_eq(), @calc_num.arith_eq()])), t878)
-  cofactor_i_c.set(@tactics.prove(@term_syntax.parse_term("(cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((mat : (Num) -> Cart[Cart[Real, N], N])(1)) == (mat : (Num) -> Cart[Cart[Real, N], N])(1)"), t879))
+  thm_store.set("COFACTOR_I", @tactics.prove(@term_syntax.parse_term("(cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((mat : (Num) -> Cart[Cart[Real, N], N])(1)) == (mat : (Num) -> Cart[Cart[Real, N], N])(1)"), t879))
 }
-
-///|
-let cofactor_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_I")
 
 ///|
 /// `COFACTOR_I`
 pub fn cofactor_i() -> @kernel.Thm {
-  cofactor_i_c.get()
+  thm_store.get("COFACTOR_I")
 }
 
 ///|
@@ -2342,16 +2105,13 @@ fn step_82() -> Unit raise {
       })(x890))
     })(x891)(x891)
   }), @tactics.ants_tac), t892), t896), t897), t898), @tactics.gen_tac), @tactics.disch_tac), t899), t900), @tactics.ap_term_tac), t901), t902), @tactics.conj_tac), t940)
-  det_cofactor_expansion_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) * (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A), i), j))"), t941))
+  thm_store.set("DET_COFACTOR_EXPANSION", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) * (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A), i), j))"), t941))
 }
-
-///|
-let det_cofactor_expansion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_COFACTOR_EXPANSION")
 
 ///|
 /// `DET_COFACTOR_EXPANSION`
 pub fn det_cofactor_expansion() -> @kernel.Thm {
-  det_cofactor_expansion_c.get()
+  thm_store.get("DET_COFACTOR_EXPANSION")
 }
 
 ///|
@@ -2388,16 +2148,13 @@ fn step_83() -> Unit raise {
   let t943 = @tactics.x_gen_tac(@term_syntax.parse_term("(i' : Num)"))
   let t942 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t969 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.simp_tac(@list.List([@cart.cart_eq(), @vectors.matrix_cmul_component(), @vectors.mat(), @vectors.matrix_mul(), @cart.lambda_beta(), @vectors.transp()]))), t942), @tactics.strip_tac), t943), @tactics.strip_tac), @class.cond_cases_tac), t944), t945), t946), @tactics.conj_tac), t968)
-  matrix_mul_right_cofactor_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], matrix_mul(A, transp(cofactor(A))) == op_pct_pct(det(A), mat(1))"), t969))
+  thm_store.set("MATRIX_MUL_RIGHT_COFACTOR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], matrix_mul(A, transp(cofactor(A))) == op_pct_pct(det(A), mat(1))"), t969))
 }
-
-///|
-let matrix_mul_right_cofactor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_RIGHT_COFACTOR")
 
 ///|
 /// `MATRIX_MUL_RIGHT_COFACTOR`
 pub fn matrix_mul_right_cofactor() -> @kernel.Thm {
-  matrix_mul_right_cofactor_c.get()
+  thm_store.get("MATRIX_MUL_RIGHT_COFACTOR")
 }
 
 ///|
@@ -2408,16 +2165,13 @@ fn step_84() -> Unit raise {
   let t971 = @simp.once_rewrite_tac(@list.List([@equal.gsym(cofactor_transp())]))
   let t970 = @simp.rewrite_tac(@list.List([@vectors.matrix_transp_mul()]))
   let t974 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.transp_eq())]))), t970), t971), t972), t973)
-  matrix_mul_left_cofactor_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], matrix_mul(transp(cofactor(A)), A) == op_pct_pct(det(A), mat(1))"), t974))
+  thm_store.set("MATRIX_MUL_LEFT_COFACTOR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], matrix_mul(transp(cofactor(A)), A) == op_pct_pct(det(A), mat(1))"), t974))
 }
-
-///|
-let matrix_mul_left_cofactor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_LEFT_COFACTOR")
 
 ///|
 /// `MATRIX_MUL_LEFT_COFACTOR`
 pub fn matrix_mul_left_cofactor() -> @kernel.Thm {
-  matrix_mul_left_cofactor_c.get()
+  thm_store.get("MATRIX_MUL_LEFT_COFACTOR")
 }
 
 ///|
@@ -2489,16 +2243,13 @@ fn step_85() -> Unit raise {
   let t976 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t975 = @simp.simp_tac(@list.List([@cart.cart_eq(), cofactor(), @cart.lambda_beta(), @vectors.matrix_cmul_component()]))
   let t1026 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t975), t976), @tactics.strip_tac), t977), @tactics.strip_tac), t978), t979), t980), t981), @tactics.disch_tac), t982), @tactics.ap_term_tac), t986), t988), t992), t1001), @class.cond_cases_tac), t1002), t1006), t1009), t1010), t1011), t1012), @tactics.strip_tac), t1016), t1025)
-  cofactor_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(c, A)) == (op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(pow(c, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1), (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A))"), t1026))
+  thm_store.set("COFACTOR_CMUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(c, A)) == (op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(pow(c, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) - 1), (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A))"), t1026))
 }
-
-///|
-let cofactor_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_CMUL")
 
 ///|
 /// `COFACTOR_CMUL`
 pub fn cofactor_cmul() -> @kernel.Thm {
-  cofactor_cmul_c.get()
+  thm_store.get("COFACTOR_CMUL")
 }
 
 ///|
@@ -2515,32 +2266,26 @@ fn step_86() -> Unit raise {
   let t1028 = @simp.rewrite_tac(@list.List([@vectors.matrix_cmul_lzero(), cofactor_i(), @real.real_pow_zero()]))
   let t1027 = @term_syntax.parse_term("real_of_num(0)")
   let t1035 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(mat : (Num) -> Cart[Cart[Real, N], N])(1)"), t1027]), cofactor_cmul())), t1028), t1032), t1033), @class.cond_cases_tac), t1034)
-  cofactor_0_c.set(@tactics.prove(@term_syntax.parse_term("(cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((mat : (Num) -> Cart[Cart[Real, N], N])(0)) == (if (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 { (mat : (Num) -> Cart[Cart[Real, N], N])(1) } else { (mat : (Num) -> Cart[Cart[Real, N], N])(0) })"), t1035))
+  thm_store.set("COFACTOR_0", @tactics.prove(@term_syntax.parse_term("(cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((mat : (Num) -> Cart[Cart[Real, N], N])(0)) == (if (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 { (mat : (Num) -> Cart[Cart[Real, N], N])(1) } else { (mat : (Num) -> Cart[Cart[Real, N], N])(0) })"), t1035))
 }
-
-///|
-let cofactor_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_0")
 
 ///|
 /// `COFACTOR_0`
 pub fn cofactor_0() -> @kernel.Thm {
-  cofactor_0_c.get()
+  thm_store.get("COFACTOR_0")
 }
 
 ///|
 /// PRODUCT_1
 fn step_87() -> Unit raise {
   let t1036 = @simp.rewrite_tac(@list.List([@products.product_sing_numseg()]))
-  product_1_c.set(@tactics.prove(@term_syntax.parse_term("product(op_dot_dot(1, 1), (f : (Num) -> Real)) == f(1)"), t1036))
+  thm_store.set("PRODUCT_1", @tactics.prove(@term_syntax.parse_term("product(op_dot_dot(1, 1), (f : (Num) -> Real)) == f(1)"), t1036))
 }
-
-///|
-let product_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_1")
 
 ///|
 /// `PRODUCT_1`
 pub fn product_1() -> @kernel.Thm {
-  product_1_c.get()
+  thm_store.get("PRODUCT_1")
 }
 
 ///|
@@ -2548,16 +2293,13 @@ pub fn product_1() -> @kernel.Thm {
 fn step_88() -> Unit raise {
   let t1037 = @simp.rewrite_tac(@list.List([@products.product_sing_numseg(), @calc_num.arith(), @realax.real_mul_assoc()]))
   let t1038 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("2")), @products.product_clauses_numseg()])), t1037)
-  product_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (Num) -> Real, product(op_dot_dot(1, 2), t) == t(1) * t(2)"), t1038))
+  thm_store.set("PRODUCT_2", @tactics.prove(@term_syntax.parse_term("∀ t : (Num) -> Real, product(op_dot_dot(1, 2), t) == t(1) * t(2)"), t1038))
 }
-
-///|
-let product_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_2")
 
 ///|
 /// `PRODUCT_2`
 pub fn product_2() -> @kernel.Thm {
-  product_2_c.get()
+  thm_store.get("PRODUCT_2")
 }
 
 ///|
@@ -2566,16 +2308,13 @@ fn step_89() -> Unit raise {
   let t1040 = @simp.rewrite_tac(@list.List([@products.product_sing_numseg(), @calc_num.arith(), @realax.real_mul_assoc()]))
   let t1039 = @calc_num.num_conv(@term_syntax.parse_term("2"))
   let t1041 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("3")), t1039, @products.product_clauses_numseg()])), t1040)
-  product_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (Num) -> Real, product(op_dot_dot(1, 3), t) == t(1) * (t(2) * t(3))"), t1041))
+  thm_store.set("PRODUCT_3", @tactics.prove(@term_syntax.parse_term("∀ t : (Num) -> Real, product(op_dot_dot(1, 3), t) == t(1) * (t(2) * t(3))"), t1041))
 }
-
-///|
-let product_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_3")
 
 ///|
 /// `PRODUCT_3`
 pub fn product_3() -> @kernel.Thm {
-  product_3_c.get()
+  thm_store.get("PRODUCT_3")
 }
 
 ///|
@@ -2585,16 +2324,13 @@ fn step_90() -> Unit raise {
   let t1042 = @calc_num.num_conv(@term_syntax.parse_term("2"))
   let t1043 = @calc_num.num_conv(@term_syntax.parse_term("3"))
   let t1045 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("4")), t1043, t1042, @products.product_clauses_numseg()])), t1044)
-  product_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : (Num) -> Real, product(op_dot_dot(1, 4), t) == t(1) * (t(2) * (t(3) * t(4)))"), t1045))
+  thm_store.set("PRODUCT_4", @tactics.prove(@term_syntax.parse_term("∀ t : (Num) -> Real, product(op_dot_dot(1, 4), t) == t(1) * (t(2) * (t(3) * t(4)))"), t1045))
 }
-
-///|
-let product_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRODUCT_4")
 
 ///|
 /// `PRODUCT_4`
 pub fn product_4() -> @kernel.Thm {
-  product_4_c.get()
+  thm_store.get("PRODUCT_4")
 }
 
 ///|
@@ -2604,32 +2340,26 @@ fn step_91() -> Unit raise {
   let t1047 = @simp.rewrite_tac(@list.List([@iterate.sum_sing(), @sets.set_rule(@term_syntax.parse_term("{(x : _) | x == (a : _)} == {a}")), @products.product_sing()]))
   let t1046 = @simp.asm_rewrite_tac(@list.List([det(), @permutations.permutes_sing(), @iterate.numseg_sing()]))
   let t1049 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1046), t1047), t1048), @calc_rat.real_arith_tac)
-  det_1_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, 1), 1)"), t1049))
+  thm_store.set("DET_1_GEN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, 1), 1)"), t1049))
 }
-
-///|
-let det_1_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_1_GEN")
 
 ///|
 /// `DET_1_GEN`
 pub fn det_1_gen() -> @kernel.Thm {
-  det_1_gen_c.get()
+  thm_store.get("DET_1_GEN")
 }
 
 ///|
 /// DET_1
 fn step_92() -> Unit raise {
   let t1050 = @simp.simp_tac(@list.List([det_1_gen(), @cart.dimindex_1()]))
-  det_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], det(A) == op_dollar(op_dollar(A, 1), 1)"), t1050))
+  thm_store.set("DET_1", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], det(A) == op_dollar(op_dollar(A, 1), 1)"), t1050))
 }
-
-///|
-let det_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_1")
 
 ///|
 /// `DET_1`
 pub fn det_1() -> @kernel.Thm {
-  det_1_c.get()
+  thm_store.get("DET_1")
 }
 
 ///|
@@ -2646,16 +2376,13 @@ fn step_93() -> Unit raise {
   let t1052 = @simp.simp_tac(@list.List([@permutations.sum_over_permutations_insert(), @sets.finite_insert(), @sets.finite_empty(), @calc_num.arith_eq(), @sets.in_insert(), @sets.not_in_empty()]))
   let t1051 = @tactics.conv_tac(@equal.land_conv(@equal.rator_conv(@equal.once_depth_conv(@iterate.numseg_conv))))
   let t1061 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([det(), @cart.dimindex_2()]))), t1051), t1052), t1053), t1054), t1055), t1056), t1057), t1058), t1059), t1060), @calc_rat.real_arith_tac)
-  det_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], det(A) == op_dollar(op_dollar(A, 1), 1) * op_dollar(op_dollar(A, 2), 2) - op_dollar(op_dollar(A, 1), 2) * op_dollar(op_dollar(A, 2), 1)"), t1061))
+  thm_store.set("DET_2", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], det(A) == op_dollar(op_dollar(A, 1), 1) * op_dollar(op_dollar(A, 2), 2) - op_dollar(op_dollar(A, 1), 2) * op_dollar(op_dollar(A, 2), 1)"), t1061))
 }
-
-///|
-let det_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_2")
 
 ///|
 /// `DET_2`
 pub fn det_2() -> @kernel.Thm {
-  det_2_c.get()
+  thm_store.get("DET_2")
 }
 
 ///|
@@ -2672,16 +2399,13 @@ fn step_94() -> Unit raise {
   let t1063 = @simp.simp_tac(@list.List([@permutations.sum_over_permutations_insert(), @sets.finite_insert(), @sets.finite_empty(), @calc_num.arith_eq(), @sets.in_insert(), @sets.not_in_empty()]))
   let t1062 = @tactics.conv_tac(@equal.land_conv(@equal.rator_conv(@equal.once_depth_conv(@iterate.numseg_conv))))
   let t1072 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([det(), @cart.dimindex_3()]))), t1062), t1063), t1064), t1065), t1066), t1067), t1068), t1069), t1070), t1071), @calc_rat.real_arith_tac)
-  det_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], det(A) == op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 2) * op_dollar(op_dollar(A, 3), 3)) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 3) * op_dollar(op_dollar(A, 3), 1)) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 1) * op_dollar(op_dollar(A, 3), 2)) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 3) * op_dollar(op_dollar(A, 3), 2)) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 1) * op_dollar(op_dollar(A, 3), 3)) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 2) * op_dollar(op_dollar(A, 3), 1))))"), t1072))
+  thm_store.set("DET_3", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], det(A) == op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 2) * op_dollar(op_dollar(A, 3), 3)) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 3) * op_dollar(op_dollar(A, 3), 1)) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 1) * op_dollar(op_dollar(A, 3), 2)) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 3) * op_dollar(op_dollar(A, 3), 2)) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 1) * op_dollar(op_dollar(A, 3), 3)) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 2) * op_dollar(op_dollar(A, 3), 1))))"), t1072))
 }
-
-///|
-let det_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_3")
 
 ///|
 /// `DET_3`
 pub fn det_3() -> @kernel.Thm {
-  det_3_c.get()
+  thm_store.get("DET_3")
 }
 
 ///|
@@ -2700,16 +2424,13 @@ fn step_95() -> Unit raise {
   let t1076 = @simp.simp_tac(@list.List([@permutations.sum_over_permutations_insert(), @sets.finite_insert(), @sets.finite_empty(), @calc_num.arith_eq(), @sets.in_insert(), @sets.not_in_empty()]))
   let t1075 = @tactics.conv_tac(@equal.land_conv(@equal.rator_conv(@equal.once_depth_conv(@iterate.numseg_conv))))
   let t1084 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([det(), @cart.dimindex_4()]))), t1075), t1076), t1077), t1078), t1079), t1080), t1081), t1082), t1083), @calc_rat.real_arith_tac)
-  det_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 4], 4], det(A) == op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 4))) + (op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 2))) + (op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 3))) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 3))) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 4))) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 1))) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 4))) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 1))) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 2))) + (op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 2))) + (op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 3))) + (op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 3))) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 4))) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 2))) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 4))) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 3))) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 2))) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 4))) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 3))) - op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 2))))))))))))))"), t1084))
+  thm_store.set("DET_4", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 4], 4], det(A) == op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 4))) + (op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 2))) + (op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 3))) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 3))) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 4))) + (op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 1))) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 4))) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 1))) + (op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 2))) + (op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 2))) + (op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 3))) + (op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 3))) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 4))) - op_dollar(op_dollar(A, 1), 1) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 2))) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 4))) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 2) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 3))) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 4) * op_dollar(op_dollar(A, 4), 2))) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 4))) - op_dollar(op_dollar(A, 1), 3) * (op_dollar(op_dollar(A, 2), 4) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 1) * (op_dollar(op_dollar(A, 3), 2) * op_dollar(op_dollar(A, 4), 3))) - op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 2) * (op_dollar(op_dollar(A, 3), 3) * op_dollar(op_dollar(A, 4), 1))) - op_dollar(op_dollar(A, 1), 4) * (op_dollar(op_dollar(A, 2), 3) * (op_dollar(op_dollar(A, 3), 1) * op_dollar(op_dollar(A, 4), 2))))))))))))))"), t1084))
 }
-
-///|
-let det_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_4")
 
 ///|
 /// `DET_4`
 pub fn det_4() -> @kernel.Thm {
-  det_4_c.get()
+  thm_store.get("DET_4")
 }
 
 ///|
@@ -2719,32 +2440,26 @@ fn step_96() -> Unit raise {
   let t1086 = @simp.rewrite_tac(@list.List([@arith.le_antisym()]))
   let t1085 = @simp.asm_simp_tac(@list.List([@cart.cart_eq(), @vectors.mat(), cofactor(), @cart.lambda_beta(), det_1_gen(), @calc_num.arith()]))
   let t1088 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1085), t1086), t1087)
-  cofactor_1_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A) == (mat : (Num) -> Cart[Cart[Real, N], N])(1)"), t1088))
+  thm_store.set("COFACTOR_1_GEN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (cofactor : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A) == (mat : (Num) -> Cart[Cart[Real, N], N])(1)"), t1088))
 }
-
-///|
-let cofactor_1_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_1_GEN")
 
 ///|
 /// `COFACTOR_1_GEN`
 pub fn cofactor_1_gen() -> @kernel.Thm {
-  cofactor_1_gen_c.get()
+  thm_store.get("COFACTOR_1_GEN")
 }
 
 ///|
 /// COFACTOR_1
 fn step_97() -> Unit raise {
   let t1089 = @simp.simp_tac(@list.List([cofactor_1_gen(), @cart.dimindex_1()]))
-  cofactor_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], cofactor(A) == mat(1)"), t1089))
+  thm_store.set("COFACTOR_1", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], cofactor(A) == mat(1)"), t1089))
 }
-
-///|
-let cofactor_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COFACTOR_1")
 
 ///|
 /// `COFACTOR_1`
 pub fn cofactor_1() -> @kernel.Thm {
-  cofactor_1_c.get()
+  thm_store.get("COFACTOR_1")
 }
 
 ///|
@@ -2773,16 +2488,13 @@ fn step_98() -> Unit raise {
     })(t1093(x1094))
   })
   let t1108 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1095), t1096), t1098), t1100), t1101), t1102), t1103), @tactics.conj_tac), t1105), t1106), t1107)
-  disjoint_hyperplanes_imp_collinear_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})"), t1108))
+  thm_store.set("DISJOINT_HYPERPLANES_IMP_COLLINEAR", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})"), t1108))
 }
-
-///|
-let disjoint_hyperplanes_imp_collinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJOINT_HYPERPLANES_IMP_COLLINEAR")
 
 ///|
 /// `DISJOINT_HYPERPLANES_IMP_COLLINEAR`
 pub fn disjoint_hyperplanes_imp_collinear() -> @kernel.Thm {
-  disjoint_hyperplanes_imp_collinear_c.get()
+  thm_store.get("DISJOINT_HYPERPLANES_IMP_COLLINEAR")
 }
 
 ///|
@@ -2829,16 +2541,13 @@ fn step_99() -> Unit raise {
   let t1114 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.dot_lneg())]))
   let t1113 = @calc_rat.real_arith(@term_syntax.parse_term("((x : Real) > (d : Real)) == (-x < -d)"))
   let t1139 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((x : Real) >= (d : Real)) == (-x <= -d)")), t1113])), t1114), t1115), t1123), t1131), t1137), t1138)
-  disjoint_halfspaces_imp_collinear_c.set(@tactics.prove(@term_syntax.parse_term("(∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b}))"), t1139))
+  thm_store.set("DISJOINT_HALFSPACES_IMP_COLLINEAR", @tactics.prove(@term_syntax.parse_term("(∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, DISJOINT({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b}))"), t1139))
 }
-
-///|
-let disjoint_halfspaces_imp_collinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJOINT_HALFSPACES_IMP_COLLINEAR")
 
 ///|
 /// `DISJOINT_HALFSPACES_IMP_COLLINEAR`
 pub fn disjoint_halfspaces_imp_collinear() -> @kernel.Thm {
-  disjoint_halfspaces_imp_collinear_c.get()
+  thm_store.get("DISJOINT_HALFSPACES_IMP_COLLINEAR")
 }
 
 ///|
@@ -2858,16 +2567,13 @@ fn step_100() -> Unit raise {
   let t1141 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("DISJOINT((s : (_) -> Bool), {(x : _) | (P : (_) -> Bool)(x) || (Q : (_) -> Bool)(x)}) == (DISJOINT(s, {(x : _) | P(x)}) && DISJOINT(s, {(x : _) | Q(x)}))"))]))
   let t1140 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("!((x : Real) < (a : Real)) == (x >= a) && !(x <= a) == (x > a) && !(x == a) == (x > a || x < a) && !(x > a) == (x <= a) && !(x >= a) == (x < a)"))]))
   let t1150 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("SUBSET((s : (_) -> Bool), {(x : _) | (P : (_) -> Bool)(x)}) == DISJOINT(s, {(x : _) | !P(x)})"))])), t1140), t1141), t1142), t1143), t1148), t1149)
-  subset_halfspaces_imp_collinear_c.set(@tactics.prove(@term_syntax.parse_term("(∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b}))"), t1150))
+  thm_store.set("SUBSET_HALFSPACES_IMP_COLLINEAR", @tactics.prove(@term_syntax.parse_term("(∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) < c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) <= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) >= c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) < d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) <= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) == d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) >= d}) → collinear({vec(0), a, b})) && (∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Real, ∀ d : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) > c}, {(x : Cart[Real, N]) | dot(b, x) > d}) → collinear({vec(0), a, b}))"), t1150))
 }
-
-///|
-let subset_halfspaces_imp_collinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_HALFSPACES_IMP_COLLINEAR")
 
 ///|
 /// `SUBSET_HALFSPACES_IMP_COLLINEAR`
 pub fn subset_halfspaces_imp_collinear() -> @kernel.Thm {
-  subset_halfspaces_imp_collinear_c.get()
+  thm_store.get("SUBSET_HALFSPACES_IMP_COLLINEAR")
 }
 
 ///|
@@ -2942,16 +2648,13 @@ fn step_101() -> Unit raise {
   let t1152 = @simp.asm_rewrite_tac(@list.List([@sets.empty_subset()]))
   let t1151 = @class.asm_cases_tac(@term_syntax.parse_term("{(x : Cart[Real, N]) | dot((a : Cart[Real, N]), x) == (b : Real)} == {}"))
   let t1205 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1151), t1152), t1153), t1154), t1155), t1156), t1157), t1158), t1163), t1164), t1172), t1173), t1174), t1175), t1179), t1187), t1188), t1189), t1194), t1195), @tactics.strip_tac), t1196), t1203), t1204)
-  subset_hyperplanes_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, ∀ a' : Cart[Real, N], ∀ b' : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a', x) == b'}) == ({(x : Cart[Real, N]) | dot(a, x) == b} == {} || {(x : Cart[Real, N]) | dot(a', x) == b'} == UNIV || {(x : Cart[Real, N]) | dot(a, x) == b} == {(x : Cart[Real, N]) | dot(a', x) == b'})"), t1205))
+  thm_store.set("SUBSET_HYPERPLANES", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Real, ∀ a' : Cart[Real, N], ∀ b' : Real, SUBSET({(x : Cart[Real, N]) | dot(a, x) == b}, {(x : Cart[Real, N]) | dot(a', x) == b'}) == ({(x : Cart[Real, N]) | dot(a, x) == b} == {} || {(x : Cart[Real, N]) | dot(a', x) == b'} == UNIV || {(x : Cart[Real, N]) | dot(a, x) == b} == {(x : Cart[Real, N]) | dot(a', x) == b'})"), t1205))
 }
-
-///|
-let subset_hyperplanes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_HYPERPLANES")
 
 ///|
 /// `SUBSET_HYPERPLANES`
 pub fn subset_hyperplanes() -> @kernel.Thm {
-  subset_hyperplanes_c.get()
+  thm_store.get("SUBSET_HYPERPLANES")
 }
 
 ///|
@@ -2960,16 +2663,13 @@ fn step_102() -> Unit raise {
   let t1207 = @simp.rewrite_tac(@list.List([@vectors.matrix_vector_lmul(), @vectors.vector_sub_eq(), @vectors.matrix_vector_mul_lid()]))
   let t1206 = @simp.rewrite_tac(@list.List([@vectors.matrix_vector_mul_sub_rdistrib()]))
   let t1208 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(homogeneous_linear_equations_det())])), t1206), t1207)
-  eigenvalues_characteristic_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (∃ v : Cart[Real, N], !(v == vec(0)) && matrix_vector_mul(A, v) == op_pct(c, v)) == (det(A - op_pct_pct(c, mat(1))) == real_of_num(0))"), t1208))
+  thm_store.set("EIGENVALUES_CHARACTERISTIC_ALT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (∃ v : Cart[Real, N], !(v == vec(0)) && matrix_vector_mul(A, v) == op_pct(c, v)) == (det(A - op_pct_pct(c, mat(1))) == real_of_num(0))"), t1208))
 }
-
-///|
-let eigenvalues_characteristic_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EIGENVALUES_CHARACTERISTIC_ALT")
 
 ///|
 /// `EIGENVALUES_CHARACTERISTIC_ALT`
 pub fn eigenvalues_characteristic_alt() -> @kernel.Thm {
-  eigenvalues_characteristic_alt_c.get()
+  thm_store.get("EIGENVALUES_CHARACTERISTIC_ALT")
 }
 
 ///|
@@ -2979,16 +2679,13 @@ fn step_103() -> Unit raise {
   let t1210 = @simp.rewrite_tac(@list.List([@realarith.real_entire(), @real.real_pow_eq_0()]))
   let t1209 = @simp.asm_rewrite_tac(@list.List([eigenvalues_characteristic_alt(), det_neg()]))
   let t1212 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.matrix_neg_sub())])), t1209), t1210), t1211)
-  eigenvalues_characteristic_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (∃ v : Cart[Real, N], !(v == vec(0)) && matrix_vector_mul(A, v) == op_pct(c, v)) == (det(op_pct_pct(c, mat(1)) - A) == real_of_num(0))"), t1212))
+  thm_store.set("EIGENVALUES_CHARACTERISTIC", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ c : Real, (∃ v : Cart[Real, N], !(v == vec(0)) && matrix_vector_mul(A, v) == op_pct(c, v)) == (det(op_pct_pct(c, mat(1)) - A) == real_of_num(0))"), t1212))
 }
-
-///|
-let eigenvalues_characteristic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EIGENVALUES_CHARACTERISTIC")
 
 ///|
 /// `EIGENVALUES_CHARACTERISTIC`
 pub fn eigenvalues_characteristic() -> @kernel.Thm {
-  eigenvalues_characteristic_c.get()
+  thm_store.get("EIGENVALUES_CHARACTERISTIC")
 }
 
 ///|
@@ -2999,16 +2696,13 @@ fn step_104() -> Unit raise {
   let t1214 = @simp.rewrite_tac(@list.List([eigenvalues_characteristic_alt(), invertible_det_nz()]))
   let t1213 = @simp.once_rewrite_tac(@list.List([@theorems.conj_sym()]))
   let t1217 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@theorems.left_forall_imp_thm()]))), t1213), t1214), t1215), t1216)
-  invertible_eigenvalues_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], invertible(A) == (∀ c : Real, ∀ v : Cart[Real, N], matrix_vector_mul(A, v) == op_pct(c, v) && !(v == vec(0)) → !(c == real_of_num(0)))"), t1217))
+  thm_store.set("INVERTIBLE_EIGENVALUES", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], invertible(A) == (∀ c : Real, ∀ v : Cart[Real, N], matrix_vector_mul(A, v) == op_pct(c, v) && !(v == vec(0)) → !(c == real_of_num(0)))"), t1217))
 }
-
-///|
-let invertible_eigenvalues_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_EIGENVALUES")
 
 ///|
 /// `INVERTIBLE_EIGENVALUES`
 pub fn invertible_eigenvalues() -> @kernel.Thm {
-  invertible_eigenvalues_c.get()
+  thm_store.get("INVERTIBLE_EIGENVALUES")
 }
 
 ///|
@@ -3230,16 +2924,13 @@ fn step_105() -> Unit raise {
     }
   })
   let t1384 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([det()]))), t1221), t1308), t1309), t1310), @tactics.conj_tac), t1383)
-  characteristic_polynomial_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∃ a : (Num) -> Real, a((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == real_of_num(1) && (∀ x : Real, (det : (Cart[Cart[Real, N], N]) -> Real)((op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(x, (mat : (Num) -> Cart[Cart[Real, N], N])(1)) - A) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => a(i) * pow(x, i)))"), t1384))
+  thm_store.set("CHARACTERISTIC_POLYNOMIAL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∃ a : (Num) -> Real, a((dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == real_of_num(1) && (∀ x : Real, (det : (Cart[Cart[Real, N], N]) -> Real)((op_pct_pct : (Real, Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(x, (mat : (Num) -> Cart[Cart[Real, N], N])(1)) - A) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(0, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => a(i) * pow(x, i)))"), t1384))
 }
-
-///|
-let characteristic_polynomial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHARACTERISTIC_POLYNOMIAL")
 
 ///|
 /// `CHARACTERISTIC_POLYNOMIAL`
 pub fn characteristic_polynomial() -> @kernel.Thm {
-  characteristic_polynomial_c.get()
+  thm_store.get("CHARACTERISTIC_POLYNOMIAL")
 }
 
 ///|
@@ -3251,64 +2942,52 @@ fn step_106() -> Unit raise {
   let t1386 = @simp.asm_rewrite_tac(@list.List([]))
   let t1385 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(A : Cart[Cart[Real, N], N])"), characteristic_polynomial()))
   let t1390 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([eigenvalues_characteristic()]))), t1385), @tactics.strip_tac), t1386), t1387), t1388), t1389), @calc_rat.real_arith_tac)
-  finite_eigenvalues_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], FINITE({(c : Real) | ∃ v : Cart[Real, N], !(v == vec(0)) && matrix_vector_mul(A, v) == op_pct(c, v)})"), t1390))
+  thm_store.set("FINITE_EIGENVALUES", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], FINITE({(c : Real) | ∃ v : Cart[Real, N], !(v == vec(0)) && matrix_vector_mul(A, v) == op_pct(c, v)})"), t1390))
 }
-
-///|
-let finite_eigenvalues_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_EIGENVALUES")
 
 ///|
 /// `FINITE_EIGENVALUES`
 pub fn finite_eigenvalues() -> @kernel.Thm {
-  finite_eigenvalues_c.get()
+  thm_store.get("FINITE_EIGENVALUES")
 }
 
 ///|
 /// GRASSMANN_PLUCKER_2
 fn step_107() -> Unit raise {
   let t1391 = @tactics.then_tac(@simp.rewrite_tac(@list.List([det_2(), @vectors.vector_2()])), @calc_rat.real_arith_tac)
-  grassmann_plucker_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ x1 : Cart[Real, 2], ∀ x2 : Cart[Real, 2], ∀ y1 : Cart[Real, 2], ∀ y2 : Cart[Real, 2], det(vector([x1, x2])) * det(vector([y1, y2])) == det(vector([y1, x2])) * det(vector([x1, y2])) + det(vector([y2, x2])) * det(vector([y1, x1]))"), t1391))
+  thm_store.set("GRASSMANN_PLUCKER_2", @tactics.prove(@term_syntax.parse_term("∀ x1 : Cart[Real, 2], ∀ x2 : Cart[Real, 2], ∀ y1 : Cart[Real, 2], ∀ y2 : Cart[Real, 2], det(vector([x1, x2])) * det(vector([y1, y2])) == det(vector([y1, x2])) * det(vector([x1, y2])) + det(vector([y2, x2])) * det(vector([y1, x1]))"), t1391))
 }
-
-///|
-let grassmann_plucker_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRASSMANN_PLUCKER_2")
 
 ///|
 /// `GRASSMANN_PLUCKER_2`
 pub fn grassmann_plucker_2() -> @kernel.Thm {
-  grassmann_plucker_2_c.get()
+  thm_store.get("GRASSMANN_PLUCKER_2")
 }
 
 ///|
 /// GRASSMANN_PLUCKER_3
 fn step_108() -> Unit raise {
   let t1392 = @tactics.then_tac(@simp.rewrite_tac(@list.List([det_3(), @vectors.vector_3()])), @calc_rat.real_arith_tac)
-  grassmann_plucker_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ x1 : Cart[Real, 3], ∀ x2 : Cart[Real, 3], ∀ x3 : Cart[Real, 3], ∀ y1 : Cart[Real, 3], ∀ y2 : Cart[Real, 3], ∀ y3 : Cart[Real, 3], det(vector([x1, x2, x3])) * det(vector([y1, y2, y3])) == det(vector([y1, x2, x3])) * det(vector([x1, y2, y3])) + (det(vector([y2, x2, x3])) * det(vector([y1, x1, y3])) + det(vector([y3, x2, x3])) * det(vector([y1, y2, x1])))"), t1392))
+  thm_store.set("GRASSMANN_PLUCKER_3", @tactics.prove(@term_syntax.parse_term("∀ x1 : Cart[Real, 3], ∀ x2 : Cart[Real, 3], ∀ x3 : Cart[Real, 3], ∀ y1 : Cart[Real, 3], ∀ y2 : Cart[Real, 3], ∀ y3 : Cart[Real, 3], det(vector([x1, x2, x3])) * det(vector([y1, y2, y3])) == det(vector([y1, x2, x3])) * det(vector([x1, y2, y3])) + (det(vector([y2, x2, x3])) * det(vector([y1, x1, y3])) + det(vector([y3, x2, x3])) * det(vector([y1, y2, x1])))"), t1392))
 }
-
-///|
-let grassmann_plucker_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRASSMANN_PLUCKER_3")
 
 ///|
 /// `GRASSMANN_PLUCKER_3`
 pub fn grassmann_plucker_3() -> @kernel.Thm {
-  grassmann_plucker_3_c.get()
+  thm_store.get("GRASSMANN_PLUCKER_3")
 }
 
 ///|
 /// GRASSMANN_PLUCKER_4
 fn step_109() -> Unit raise {
   let t1393 = @tactics.then_tac(@simp.rewrite_tac(@list.List([det_4(), @vectors.vector_4()])), @calc_rat.real_arith_tac)
-  grassmann_plucker_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ x1 : Cart[Real, 4], ∀ x2 : Cart[Real, 4], ∀ x3 : Cart[Real, 4], ∀ x4 : Cart[Real, 4], ∀ y1 : Cart[Real, 4], ∀ y2 : Cart[Real, 4], ∀ y3 : Cart[Real, 4], ∀ y4 : Cart[Real, 4], det(vector([x1, x2, x3, x4])) * det(vector([y1, y2, y3, y4])) == det(vector([y1, x2, x3, x4])) * det(vector([x1, y2, y3, y4])) + (det(vector([y2, x2, x3, x4])) * det(vector([y1, x1, y3, y4])) + (det(vector([y3, x2, x3, x4])) * det(vector([y1, y2, x1, y4])) + det(vector([y4, x2, x3, x4])) * det(vector([y1, y2, y3, x1]))))"), t1393))
+  thm_store.set("GRASSMANN_PLUCKER_4", @tactics.prove(@term_syntax.parse_term("∀ x1 : Cart[Real, 4], ∀ x2 : Cart[Real, 4], ∀ x3 : Cart[Real, 4], ∀ x4 : Cart[Real, 4], ∀ y1 : Cart[Real, 4], ∀ y2 : Cart[Real, 4], ∀ y3 : Cart[Real, 4], ∀ y4 : Cart[Real, 4], det(vector([x1, x2, x3, x4])) * det(vector([y1, y2, y3, y4])) == det(vector([y1, x2, x3, x4])) * det(vector([x1, y2, y3, y4])) + (det(vector([y2, x2, x3, x4])) * det(vector([y1, x1, y3, y4])) + (det(vector([y3, x2, x3, x4])) * det(vector([y1, y2, x1, y4])) + det(vector([y4, x2, x3, x4])) * det(vector([y1, y2, y3, x1]))))"), t1393))
 }
-
-///|
-let grassmann_plucker_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GRASSMANN_PLUCKER_4")
 
 ///|
 /// `GRASSMANN_PLUCKER_4`
 pub fn grassmann_plucker_4() -> @kernel.Thm {
-  grassmann_plucker_4_c.get()
+  thm_store.get("GRASSMANN_PLUCKER_4")
 }
 
 ///|
@@ -3317,32 +2996,26 @@ fn step_110() -> Unit raise {
   let t1395 = @simp.asm_rewrite_tac(@list.List([@floor.integer_closed()]))
   let t1394 = @tactics.match_mp_tac(@products.product_closed())
   let t1396 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1394), t1395)
-  integer_product_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → integer(f(x))) → integer(product(s, f))"), t1396))
+  thm_store.set("INTEGER_PRODUCT", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> Real, ∀ s : (_) -> Bool, (∀ x : _, IN(x, s) → integer(f(x))) → integer(product(s, f))"), t1396))
 }
-
-///|
-let integer_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGER_PRODUCT")
 
 ///|
 /// `INTEGER_PRODUCT`
 pub fn integer_product() -> @kernel.Thm {
-  integer_product_c.get()
+  thm_store.get("INTEGER_PRODUCT")
 }
 
 ///|
 /// INTEGER_SIGN
 fn step_111() -> Unit raise {
   let t1397 = @simp.simp_tac(@list.List([@permutations.sign(), @class.cond_rand(), @floor.integer_closed(), @class.cond_id()]))
-  integer_sign_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, integer(sign(p))"), t1397))
+  thm_store.set("INTEGER_SIGN", @tactics.prove(@term_syntax.parse_term("∀ p : (_) -> _, integer(sign(p))"), t1397))
 }
-
-///|
-let integer_sign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGER_SIGN")
 
 ///|
 /// `INTEGER_SIGN`
 pub fn integer_sign() -> @kernel.Thm {
-  integer_sign_c.get()
+  thm_store.get("INTEGER_SIGN")
 }
 
 ///|
@@ -3360,31 +3033,25 @@ fn step_112() -> Unit raise {
   let t1399 = @tactics.match_mp_tac(@floor.integer_sum())
   let t1398 = @simp.rewrite_tac(@list.List([det()]))
   let t1409 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1398), t1399), t1400), t1401), @tactics.disch_tac), t1402), t1403), t1404), t1405), t1406), t1407), t1408)
-  integer_det_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : Cart[Cart[Real, N], N], (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(M, i), j))) → integer((det : (Cart[Cart[Real, N], N]) -> Real)(M))"), t1409))
+  thm_store.set("INTEGER_DET", @tactics.prove(@term_syntax.parse_term("∀ M : Cart[Cart[Real, N], N], (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → integer((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(M, i), j))) → integer((det : (Cart[Cart[Real, N], N]) -> Real)(M))"), t1409))
 }
-
-///|
-let integer_det_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGER_DET")
 
 ///|
 /// `INTEGER_DET`
 pub fn integer_det() -> @kernel.Thm {
-  integer_det_c.get()
+  thm_store.get("INTEGER_DET")
 }
 
 ///|
 /// diagonal_matrix
 fn step_113() -> Unit raise {
-  diagonal_matrix_c.set(@pair.new_definition(@term_syntax.parse_term("(diagonal_matrix : (Cart[Cart[Real, N], M]) -> Bool)((A : Cart[Cart[Real, N], M])) == (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0))")))
+  thm_store.set("diagonal_matrix", @pair.new_definition(@term_syntax.parse_term("(diagonal_matrix : (Cart[Cart[Real, N], M]) -> Bool)((A : Cart[Cart[Real, N], M])) == (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0))")))
 }
-
-///|
-let diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diagonal_matrix")
 
 ///|
 /// `diagonal_matrix`
 pub fn diagonal_matrix() -> @kernel.Thm {
-  diagonal_matrix_c.get()
+  thm_store.get("diagonal_matrix")
 }
 
 ///|
@@ -3392,32 +3059,26 @@ pub fn diagonal_matrix() -> @kernel.Thm {
 fn step_114() -> Unit raise {
   let t1410 = @meson.meson_tac(@list.List([]))
   let t1411 = @tactics.then_tac(@simp.simp_tac(@list.List([@cart.cart_eq(), @cart.lambda_beta(), diagonal_matrix()])), t1410)
-  diagonal_matrix_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) == (A == lambda((i : Num) => lambda((j : Num) => if i == j { op_dollar(op_dollar(A, i), j) } else { real_of_num(0) })))"), t1411))
+  thm_store.set("DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) == (A == lambda((i : Num) => lambda((j : Num) => if i == j { op_dollar(op_dollar(A, i), j) } else { real_of_num(0) })))"), t1411))
 }
-
-///|
-let diagonal_matrix_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX")
 
 ///|
 /// `DIAGONAL_MATRIX`
 pub fn diagonal_matrix_v1() -> @kernel.Thm {
-  diagonal_matrix_v1_c.get()
+  thm_store.get("DIAGONAL_MATRIX")
 }
 
 ///|
 /// DIAGONAL_MATRIX_MAT
 fn step_115() -> Unit raise {
   let t1412 = @simp.simp_tac(@list.List([@vectors.mat(), diagonal_matrix(), @cart.lambda_beta()]))
-  diagonal_matrix_mat_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(m))"), t1412))
+  thm_store.set("DIAGONAL_MATRIX_MAT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(m))"), t1412))
 }
-
-///|
-let diagonal_matrix_mat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_MAT")
 
 ///|
 /// `DIAGONAL_MATRIX_MAT`
 pub fn diagonal_matrix_mat() -> @kernel.Thm {
-  diagonal_matrix_mat_c.get()
+  thm_store.get("DIAGONAL_MATRIX_MAT")
 }
 
 ///|
@@ -3428,64 +3089,52 @@ fn step_116() -> Unit raise {
   let t1414 = @tactics.x_gen_tac(@term_syntax.parse_term("(j : Num)"))
   let t1413 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t1417 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([diagonal_matrix(), @cart.cart_eq(), @vectors.transp_component()]))), @tactics.strip_tac), t1413), @tactics.strip_tac), t1414), @tactics.strip_tac), t1415), t1416)
-  transp_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) → transp(A) == A"), t1417))
+  thm_store.set("TRANSP_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) → transp(A) == A"), t1417))
 }
-
-///|
-let transp_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRANSP_DIAGONAL_MATRIX")
 
 ///|
 /// `TRANSP_DIAGONAL_MATRIX`
 pub fn transp_diagonal_matrix() -> @kernel.Thm {
-  transp_diagonal_matrix_c.get()
+  thm_store.get("TRANSP_DIAGONAL_MATRIX")
 }
 
 ///|
 /// DIAGONAL_IMP_SYMMETRIC_MATRIX
 fn step_117() -> Unit raise {
   let t1418 = @simp.rewrite_tac(@list.List([@vectors.symmetric_matrix(), transp_diagonal_matrix()]))
-  diagonal_imp_symmetric_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) → symmetric_matrix(A)"), t1418))
+  thm_store.set("DIAGONAL_IMP_SYMMETRIC_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) → symmetric_matrix(A)"), t1418))
 }
-
-///|
-let diagonal_imp_symmetric_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_IMP_SYMMETRIC_MATRIX")
 
 ///|
 /// `DIAGONAL_IMP_SYMMETRIC_MATRIX`
 pub fn diagonal_imp_symmetric_matrix() -> @kernel.Thm {
-  diagonal_imp_symmetric_matrix_c.get()
+  thm_store.get("DIAGONAL_IMP_SYMMETRIC_MATRIX")
 }
 
 ///|
 /// DIAGONAL_MATRIX_ADD
 fn step_118() -> Unit raise {
   let t1419 = @simp.simp_tac(@list.List([diagonal_matrix(), @vectors.matrix_add_component(), @realax.real_add_lid(), @calc_int.real_add_rid()]))
-  diagonal_matrix_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ B : Cart[Cart[Real, N], M], diagonal_matrix(A) && diagonal_matrix(B) → diagonal_matrix(A + B)"), t1419))
+  thm_store.set("DIAGONAL_MATRIX_ADD", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ B : Cart[Cart[Real, N], M], diagonal_matrix(A) && diagonal_matrix(B) → diagonal_matrix(A + B)"), t1419))
 }
-
-///|
-let diagonal_matrix_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_ADD")
 
 ///|
 /// `DIAGONAL_MATRIX_ADD`
 pub fn diagonal_matrix_add() -> @kernel.Thm {
-  diagonal_matrix_add_c.get()
+  thm_store.get("DIAGONAL_MATRIX_ADD")
 }
 
 ///|
 /// DIAGONAL_MATRIX_CMUL
 fn step_119() -> Unit raise {
   let t1420 = @simp.simp_tac(@list.List([diagonal_matrix(), @vectors.matrix_cmul_component(), @calc_int.real_mul_rzero()]))
-  diagonal_matrix_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ c : Real, diagonal_matrix(A) → diagonal_matrix(op_pct_pct(c, A))"), t1420))
+  thm_store.set("DIAGONAL_MATRIX_CMUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ c : Real, diagonal_matrix(A) → diagonal_matrix(op_pct_pct(c, A))"), t1420))
 }
-
-///|
-let diagonal_matrix_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_CMUL")
 
 ///|
 /// `DIAGONAL_MATRIX_CMUL`
 pub fn diagonal_matrix_cmul() -> @kernel.Thm {
-  diagonal_matrix_cmul_c.get()
+  thm_store.get("DIAGONAL_MATRIX_CMUL")
 }
 
 ///|
@@ -3506,32 +3155,26 @@ fn step_120() -> Unit raise {
     })(t1425(x1426))
   }))
   let t1431 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1427), t1428), t1429), t1430)
-  matrix_mul_diagonal_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], diagonal_matrix(A) && diagonal_matrix(B) → matrix_mul(A, B) == lambda((i : Num) => lambda((j : Num) => op_dollar(op_dollar(A, i), j) * op_dollar(op_dollar(B, i), j)))"), t1431))
+  thm_store.set("MATRIX_MUL_DIAGONAL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], diagonal_matrix(A) && diagonal_matrix(B) → matrix_mul(A, B) == lambda((i : Num) => lambda((j : Num) => op_dollar(op_dollar(A, i), j) * op_dollar(op_dollar(B, i), j)))"), t1431))
 }
-
-///|
-let matrix_mul_diagonal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_DIAGONAL")
 
 ///|
 /// `MATRIX_MUL_DIAGONAL`
 pub fn matrix_mul_diagonal() -> @kernel.Thm {
-  matrix_mul_diagonal_c.get()
+  thm_store.get("MATRIX_MUL_DIAGONAL")
 }
 
 ///|
 /// DIAGONAL_MATRIX_MUL_COMPONENT
 fn step_121() -> Unit raise {
   let t1432 = @simp.asm_simp_tac(@list.List([matrix_mul_diagonal(), @cart.lambda_beta()]))
-  diagonal_matrix_mul_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) && (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(B) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, B), i), j) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) * (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, i), j)"), t1432))
+  thm_store.set("DIAGONAL_MATRIX_MUL_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) && (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(B) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, B), i), j) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) * (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(B, i), j)"), t1432))
 }
-
-///|
-let diagonal_matrix_mul_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_MUL_COMPONENT")
 
 ///|
 /// `DIAGONAL_MATRIX_MUL_COMPONENT`
 pub fn diagonal_matrix_mul_component() -> @kernel.Thm {
-  diagonal_matrix_mul_component_c.get()
+  thm_store.get("DIAGONAL_MATRIX_MUL_COMPONENT")
 }
 
 ///|
@@ -3546,16 +3189,13 @@ fn step_122() -> Unit raise {
     }
   }, @list.List([diagonal_matrix()]))
   let t1439 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1436), t1437), t1438)
-  diagonal_matrix_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], diagonal_matrix(A) && diagonal_matrix(B) → diagonal_matrix(matrix_mul(A, B))"), t1439))
+  thm_store.set("DIAGONAL_MATRIX_MUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], diagonal_matrix(A) && diagonal_matrix(B) → diagonal_matrix(matrix_mul(A, B))"), t1439))
 }
-
-///|
-let diagonal_matrix_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_MUL")
 
 ///|
 /// `DIAGONAL_MATRIX_MUL`
 pub fn diagonal_matrix_mul() -> @kernel.Thm {
-  diagonal_matrix_mul_c.get()
+  thm_store.get("DIAGONAL_MATRIX_MUL")
 }
 
 ///|
@@ -3564,16 +3204,13 @@ fn step_123() -> Unit raise {
   let t1441 = @simp.rewrite_tac(@list.List([@equal.gsym(@theorems.conj_assoc())]))
   let t1440 = @simp.simp_tac(@list.List([@cart.lambda_beta(), @iterate.in_numseg(), @vectors.orthogonal(), @vectors.dot(), @vectors.row(), @vectors.column()]))
   let t1442 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([diagonal_matrix(), @vectors.matrix_mul(), @sets.pairwise()])), t1440), t1441)
-  diagonal_matrix_mul_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, N], M], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)((matrix_mul : (Cart[Cart[Real, M], N], Cart[Cart[Real, N], M]) -> Cart[Cart[Real, N], N])(A, B)) == (pairwise : ((Num, Num) -> Bool, (Num) -> Bool) -> Bool)((i : Num) => (j : Num) => (orthogonal : (Cart[Real, M], Cart[Real, M]) -> Bool)((row : (Num, Cart[Cart[Real, M], N]) -> Cart[Real, M])(i, A), (column : (Num, Cart[Cart[Real, N], M]) -> Cart[Real, M])(j, B)), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t1442))
+  thm_store.set("DIAGONAL_MATRIX_MUL_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, N], M], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)((matrix_mul : (Cart[Cart[Real, M], N], Cart[Cart[Real, N], M]) -> Cart[Cart[Real, N], N])(A, B)) == (pairwise : ((Num, Num) -> Bool, (Num) -> Bool) -> Bool)((i : Num) => (j : Num) => (orthogonal : (Cart[Real, M], Cart[Real, M]) -> Bool)((row : (Num, Cart[Cart[Real, M], N]) -> Cart[Real, M])(i, A), (column : (Num, Cart[Cart[Real, N], M]) -> Cart[Real, M])(j, B)), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))))"), t1442))
 }
-
-///|
-let diagonal_matrix_mul_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_MUL_EQ")
 
 ///|
 /// `DIAGONAL_MATRIX_MUL_EQ`
 pub fn diagonal_matrix_mul_eq() -> @kernel.Thm {
-  diagonal_matrix_mul_eq_c.get()
+  thm_store.get("DIAGONAL_MATRIX_MUL_EQ")
 }
 
 ///|
@@ -3606,32 +3243,26 @@ fn step_124() -> Unit raise {
   let t1444 = @simp.rewrite_tac(@list.List([@vectors.symmetric_matrix()]))
   let t1443 = @tactics.match_mp_tac(@vectors.matrix_inv_unique_strong())
   let t1465 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1443), t1444), t1448), t1451), t1452), t1453), t1457), t1458), t1459), t1460), @tactics.strip_tac), t1461), @tactics.strip_tac), @class.cond_cases_tac), t1462), t1463), t1464)
-  diagonal_matrix_inv_explicit_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) → matrix_inv(A) == lambda((i : Num) => lambda((j : Num) => inv(op_dollar(op_dollar(A, i), j))))"), t1465))
+  thm_store.set("DIAGONAL_MATRIX_INV_EXPLICIT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(A) → matrix_inv(A) == lambda((i : Num) => lambda((j : Num) => inv(op_dollar(op_dollar(A, i), j))))"), t1465))
 }
-
-///|
-let diagonal_matrix_inv_explicit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_INV_EXPLICIT")
 
 ///|
 /// `DIAGONAL_MATRIX_INV_EXPLICIT`
 pub fn diagonal_matrix_inv_explicit() -> @kernel.Thm {
-  diagonal_matrix_inv_explicit_c.get()
+  thm_store.get("DIAGONAL_MATRIX_INV_EXPLICIT")
 }
 
 ///|
 /// DIAGONAL_MATRIX_INV_COMPONENT
 fn step_125() -> Unit raise {
   let t1466 = @simp.asm_simp_tac(@list.List([diagonal_matrix_inv_explicit(), @cart.lambda_beta()]))
-  diagonal_matrix_inv_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((matrix_inv : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A), i), j) == inv((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j))"), t1466))
+  thm_store.set("DIAGONAL_MATRIX_INV_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])((matrix_inv : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A), i), j) == inv((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j))"), t1466))
 }
-
-///|
-let diagonal_matrix_inv_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_INV_COMPONENT")
 
 ///|
 /// `DIAGONAL_MATRIX_INV_COMPONENT`
 pub fn diagonal_matrix_inv_component() -> @kernel.Thm {
-  diagonal_matrix_inv_component_c.get()
+  thm_store.get("DIAGONAL_MATRIX_INV_COMPONENT")
 }
 
 ///|
@@ -3662,16 +3293,13 @@ fn step_126() -> Unit raise {
       s1468(x1469)
     }
   }), t1471), t1477), t1481), t1482), t1483)
-  diagonal_matrix_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(matrix_inv(A)) == diagonal_matrix(A)"), t1484))
+  thm_store.set("DIAGONAL_MATRIX_INV", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], diagonal_matrix(matrix_inv(A)) == diagonal_matrix(A)"), t1484))
 }
-
-///|
-let diagonal_matrix_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_MATRIX_INV")
 
 ///|
 /// `DIAGONAL_MATRIX_INV`
 pub fn diagonal_matrix_inv() -> @kernel.Thm {
-  diagonal_matrix_inv_c.get()
+  thm_store.get("DIAGONAL_MATRIX_INV")
 }
 
 ///|
@@ -3684,16 +3312,13 @@ fn step_127() -> Unit raise {
   let t1486 = @tactics.match_mp_tac(det_lowertriangular())
   let t1485 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1491 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([diagonal_matrix()])), t1485), t1486), t1487), t1488), t1489), t1490)
-  det_diagonal_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))"), t1491))
+  thm_store.set("DET_DIAGONAL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) → (det : (Cart[Cart[Real, N], N]) -> Real)(A) == (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i))"), t1491))
 }
-
-///|
-let det_diagonal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_DIAGONAL")
 
 ///|
 /// `DET_DIAGONAL`
 pub fn det_diagonal() -> @kernel.Thm {
-  det_diagonal_c.get()
+  thm_store.get("DET_DIAGONAL")
 }
 
 ///|
@@ -3702,16 +3327,13 @@ fn step_128() -> Unit raise {
   let t1493 = @meson.meson_tac(@list.List([]))
   let t1492 = @simp.simp_tac(@list.List([@products.product_eq_0(), @iterate.finite_numseg(), @iterate.in_numseg()]))
   let t1494 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([invertible_det_nz(), det_diagonal()])), t1492), t1493)
-  invertible_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → (invertible : (Cart[Cart[Real, N], N]) -> Bool)(D) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i) == real_of_num(0)))"), t1494))
+  thm_store.set("INVERTIBLE_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → (invertible : (Cart[Cart[Real, N], N]) -> Bool)(D) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → !((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i) == real_of_num(0)))"), t1494))
 }
-
-///|
-let invertible_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVERTIBLE_DIAGONAL_MATRIX")
 
 ///|
 /// `INVERTIBLE_DIAGONAL_MATRIX`
 pub fn invertible_diagonal_matrix() -> @kernel.Thm {
-  invertible_diagonal_matrix_c.get()
+  thm_store.get("INVERTIBLE_DIAGONAL_MATRIX")
 }
 
 ///|
@@ -3731,16 +3353,13 @@ fn step_129() -> Unit raise {
     })(t1498(x1499))
   })
   let t1505 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1500), t1501), t1502), t1503), t1504)
-  commuting_with_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, D) == (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(D, A)) == (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0) || (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, j), j))"), t1505))
+  thm_store.set("COMMUTING_WITH_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → ((matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A, D) == (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(D, A)) == (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j) == real_of_num(0) || (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i) == (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, j), j))"), t1505))
 }
-
-///|
-let commuting_with_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMMUTING_WITH_DIAGONAL_MATRIX")
 
 ///|
 /// `COMMUTING_WITH_DIAGONAL_MATRIX`
 pub fn commuting_with_diagonal_matrix() -> @kernel.Thm {
-  commuting_with_diagonal_matrix_c.get()
+  thm_store.get("COMMUTING_WITH_DIAGONAL_MATRIX")
 }
 
 ///|
@@ -3842,16 +3461,13 @@ fn step_130() -> Unit raise {
       })(x1558))
     })(x1559)(x1559)
   }), @tactics.ants_tac), t1566), t1574), t1575), t1576), t1577), t1578)
-  rank_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) → (rank : (Cart[Cart[Real, N], N]) -> Num)(A) == (CARD : ((Num) -> Bool) -> Num)({(i : Num) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && !((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i) == real_of_num(0))})"), t1579))
+  thm_store.set("RANK_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) → (rank : (Cart[Cart[Real, N], N]) -> Num)(A) == (CARD : ((Num) -> Bool) -> Num)({(i : Num) | (IN : (Num, (Num) -> Bool) -> Bool)(i, op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))) && !((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i) == real_of_num(0))})"), t1579))
 }
-
-///|
-let rank_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RANK_DIAGONAL_MATRIX")
 
 ///|
 /// `RANK_DIAGONAL_MATRIX`
 pub fn rank_diagonal_matrix() -> @kernel.Thm {
-  rank_diagonal_matrix_c.get()
+  thm_store.get("RANK_DIAGONAL_MATRIX")
 }
 
 ///|
@@ -3939,63 +3555,51 @@ fn step_131() -> Unit raise {
   let t1581 = @tactics.match_mp_tac(@sets.sup_eq())
   let t1580 = @simp.rewrite_tac(@list.List([@vectors.onorm()]))
   let t1644 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1580), t1581), t1582), t1583), @tactics.eq_tac), @tactics.disch_tac), t1643)
-  onorm_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) → (onorm : ((Cart[Real, N]) -> Cart[Real, N]) -> Real)((x : Cart[Real, N]) => (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x)) == sup({abs((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, (i : Num)), i)) | 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))})"), t1644))
+  thm_store.set("ONORM_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) → (onorm : ((Cart[Real, N]) -> Cart[Real, N]) -> Real)((x : Cart[Real, N]) => (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x)) == sup({abs((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, (i : Num)), i)) | 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))})"), t1644))
 }
-
-///|
-let onorm_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_DIAGONAL_MATRIX")
 
 ///|
 /// `ONORM_DIAGONAL_MATRIX`
 pub fn onorm_diagonal_matrix() -> @kernel.Thm {
-  onorm_diagonal_matrix_c.get()
+  thm_store.get("ONORM_DIAGONAL_MATRIX")
 }
 
 ///|
 /// positive_semidefinite
 fn step_132() -> Unit raise {
-  positive_semidefinite_c.set(@pair.new_definition(@term_syntax.parse_term("(positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)((A : Cart[Cart[Real, N], N])) == (symmetric_matrix(A) && (∀ x : Cart[Real, N], real_of_num(0) <= dot(x, matrix_vector_mul(A, x))))")))
+  thm_store.set("positive_semidefinite", @pair.new_definition(@term_syntax.parse_term("(positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)((A : Cart[Cart[Real, N], N])) == (symmetric_matrix(A) && (∀ x : Cart[Real, N], real_of_num(0) <= dot(x, matrix_vector_mul(A, x))))")))
 }
-
-///|
-let positive_semidefinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("positive_semidefinite")
 
 ///|
 /// `positive_semidefinite`
 pub fn positive_semidefinite() -> @kernel.Thm {
-  positive_semidefinite_c.get()
+  thm_store.get("positive_semidefinite")
 }
 
 ///|
 /// POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX
 fn step_133() -> Unit raise {
   let t1645 = @simp.simp_tac(@list.List([positive_semidefinite()]))
-  positive_semidefinite_imp_symmetric_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → symmetric_matrix(A)"), t1645))
+  thm_store.set("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → symmetric_matrix(A)"), t1645))
 }
-
-///|
-let positive_semidefinite_imp_symmetric_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX`
 pub fn positive_semidefinite_imp_symmetric_matrix() -> @kernel.Thm {
-  positive_semidefinite_imp_symmetric_matrix_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC_MATRIX")
 }
 
 ///|
 /// POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC
 fn step_134() -> Unit raise {
   let t1646 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.symmetric_matrix()), positive_semidefinite_imp_symmetric_matrix()]))
-  positive_semidefinite_imp_symmetric_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → transp(A) == A"), t1646))
+  thm_store.set("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → transp(A) == A"), t1646))
 }
-
-///|
-let positive_semidefinite_imp_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC`
 pub fn positive_semidefinite_imp_symmetric() -> @kernel.Thm {
-  positive_semidefinite_imp_symmetric_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_IMP_SYMMETRIC")
 }
 
 ///|
@@ -4003,16 +3607,13 @@ pub fn positive_semidefinite_imp_symmetric() -> @kernel.Thm {
 fn step_135() -> Unit raise {
   let t1647 = @simp.simp_tac(@list.List([@vectors.matrix_vector_mul_add_rdistrib(), @vectors.dot_radd(), @realarith.real_le_add()]))
   let t1648 = @tactics.then_tac(@simp.simp_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix_add()])), t1647)
-  positive_semidefinite_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_semidefinite(A) && positive_semidefinite(B) → positive_semidefinite(A + B)"), t1648))
+  thm_store.set("POSITIVE_SEMIDEFINITE_ADD", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_semidefinite(A) && positive_semidefinite(B) → positive_semidefinite(A + B)"), t1648))
 }
-
-///|
-let positive_semidefinite_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_ADD")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_ADD`
 pub fn positive_semidefinite_add() -> @kernel.Thm {
-  positive_semidefinite_add_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_ADD")
 }
 
 ///|
@@ -4020,16 +3621,13 @@ pub fn positive_semidefinite_add() -> @kernel.Thm {
 fn step_136() -> Unit raise {
   let t1649 = @simp.simp_tac(@list.List([@vectors.matrix_vector_lmul(), @vectors.dot_rmul(), @realax.real_le_mul()]))
   let t1650 = @tactics.then_tac(@simp.simp_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix_cmul()])), t1649)
-  positive_semidefinite_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) && real_of_num(0) <= c → positive_semidefinite(op_pct_pct(c, A))"), t1650))
+  thm_store.set("POSITIVE_SEMIDEFINITE_CMUL", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) && real_of_num(0) <= c → positive_semidefinite(op_pct_pct(c, A))"), t1650))
 }
-
-///|
-let positive_semidefinite_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_CMUL")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_CMUL`
 pub fn positive_semidefinite_cmul() -> @kernel.Thm {
-  positive_semidefinite_cmul_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_CMUL")
 }
 
 ///|
@@ -4037,16 +3635,13 @@ pub fn positive_semidefinite_cmul() -> @kernel.Thm {
 fn step_137() -> Unit raise {
   let t1651 = @meson.meson_tac(@list.List([@vectors.transp_transp()]))
   let t1652 = @tactics.then_tac(@simp.rewrite_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix()])), t1651)
-  positive_semidefinite_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(transp(A)) == positive_semidefinite(A)"), t1652))
+  thm_store.set("POSITIVE_SEMIDEFINITE_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(transp(A)) == positive_semidefinite(A)"), t1652))
 }
-
-///|
-let positive_semidefinite_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_TRANSP")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_TRANSP`
 pub fn positive_semidefinite_transp() -> @kernel.Thm {
-  positive_semidefinite_transp_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_TRANSP")
 }
 
 ///|
@@ -4056,16 +3651,13 @@ fn step_138() -> Unit raise {
   let t1654 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.dot_lmul_matrix())]))
   let t1653 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.matrix_vector_mul_assoc())]))
   let t1656 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix(), @vectors.matrix_transp_mul(), @vectors.transp_transp()])), t1653), t1654), t1655)
-  positive_semidefinite_covariance_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], positive_semidefinite(matrix_mul(transp(A), A))"), t1656))
+  thm_store.set("POSITIVE_SEMIDEFINITE_COVARIANCE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], positive_semidefinite(matrix_mul(transp(A), A))"), t1656))
 }
-
-///|
-let positive_semidefinite_covariance_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_COVARIANCE")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_COVARIANCE`
 pub fn positive_semidefinite_covariance() -> @kernel.Thm {
-  positive_semidefinite_covariance_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_COVARIANCE")
 }
 
 ///|
@@ -4078,16 +3670,13 @@ fn step_139() -> Unit raise {
   let t1658 = @simp.asm_rewrite_tac(@list.List([@vectors.matrix_transp_mul(), @vectors.transp_transp(), @equal.gsym(@vectors.matrix_mul_assoc())]))
   let t1657 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1663 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix()])), t1657), t1658), t1659), t1661), t1662)
-  positive_semidefinite_similar_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], M], ∀ B : Cart[Cart[Real, N], M], positive_semidefinite(A) → positive_semidefinite(matrix_mul(transp(B), matrix_mul(A, B)))"), t1663))
+  thm_store.set("POSITIVE_SEMIDEFINITE_SIMILAR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], M], ∀ B : Cart[Cart[Real, N], M], positive_semidefinite(A) → positive_semidefinite(matrix_mul(transp(B), matrix_mul(A, B)))"), t1663))
 }
-
-///|
-let positive_semidefinite_similar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_SIMILAR")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_SIMILAR`
 pub fn positive_semidefinite_similar() -> @kernel.Thm {
-  positive_semidefinite_similar_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_SIMILAR")
 }
 
 ///|
@@ -4110,16 +3699,13 @@ fn step_140() -> Unit raise {
   })
   let t1664 = @simp.rewrite_tac(@list.List([positive_semidefinite_similar()]))
   let t1677 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t1664), t1673), t1674), t1675), t1676)
-  positive_semidefinite_similar_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(B) → positive_semidefinite(matrix_mul(transp(B), matrix_mul(A, B))) == positive_semidefinite(A)"), t1677))
+  thm_store.set("POSITIVE_SEMIDEFINITE_SIMILAR_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], invertible(B) → positive_semidefinite(matrix_mul(transp(B), matrix_mul(A, B))) == positive_semidefinite(A)"), t1677))
 }
-
-///|
-let positive_semidefinite_similar_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_SIMILAR_EQ")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_SIMILAR_EQ`
 pub fn positive_semidefinite_similar_eq() -> @kernel.Thm {
-  positive_semidefinite_similar_eq_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_SIMILAR_EQ")
 }
 
 ///|
@@ -4146,16 +3732,13 @@ fn step_141() -> Unit raise {
   })
   let t1678 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1694 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([positive_semidefinite(), diagonal_imp_symmetric_matrix()])), t1678), t1685), t1686), t1687), t1688), t1689), t1690), @tactics.gen_tac), @tactics.strip_tac), t1691), t1692), t1693)
-  positive_semidefinite_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i)) → (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(D)"), t1694))
+  thm_store.set("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i)) → (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(D)"), t1694))
 }
-
-///|
-let positive_semidefinite_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX`
 pub fn positive_semidefinite_diagonal_matrix() -> @kernel.Thm {
-  positive_semidefinite_diagonal_matrix_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX")
 }
 
 ///|
@@ -4175,16 +3758,13 @@ fn step_142() -> Unit raise {
   let t1696 = @simp.rewrite_tac(@list.List([positive_semidefinite()]))
   let t1695 = @simp.asm_simp_tac(@list.List([positive_semidefinite_diagonal_matrix()]))
   let t1706 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t1695), t1696), t1697), t1704), t1705)
-  positive_semidefinite_diagonal_matrix_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(D) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i))"), t1706))
+  thm_store.set("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX_EQ", @tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(D) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i))"), t1706))
 }
-
-///|
-let positive_semidefinite_diagonal_matrix_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX_EQ")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX_EQ`
 pub fn positive_semidefinite_diagonal_matrix_eq() -> @kernel.Thm {
-  positive_semidefinite_diagonal_matrix_eq_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_DIAGONAL_MATRIX_EQ")
 }
 
 ///|
@@ -4202,32 +3782,26 @@ fn step_143() -> Unit raise {
   })
   let t1707 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1716 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_semidefinite()])), t1707), t1714), t1715)
-  diagonal_positive_semidefinite_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i)"), t1716))
+  thm_store.set("DIAGONAL_POSITIVE_SEMIDEFINITE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i)"), t1716))
 }
-
-///|
-let diagonal_positive_semidefinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_POSITIVE_SEMIDEFINITE")
 
 ///|
 /// `DIAGONAL_POSITIVE_SEMIDEFINITE`
 pub fn diagonal_positive_semidefinite() -> @kernel.Thm {
-  diagonal_positive_semidefinite_c.get()
+  thm_store.get("DIAGONAL_POSITIVE_SEMIDEFINITE")
 }
 
 ///|
 /// TRACE_POSITIVE_SEMIDEFINITE
 fn step_144() -> Unit raise {
   let t1717 = @simp.simp_tac(@list.List([trace(), @iterate.sum_pos_le_numseg(), diagonal_positive_semidefinite()]))
-  trace_positive_semidefinite_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → real_of_num(0) <= trace(A)"), t1717))
+  thm_store.set("TRACE_POSITIVE_SEMIDEFINITE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → real_of_num(0) <= trace(A)"), t1717))
 }
-
-///|
-let trace_positive_semidefinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_POSITIVE_SEMIDEFINITE")
 
 ///|
 /// `TRACE_POSITIVE_SEMIDEFINITE`
 pub fn trace_positive_semidefinite() -> @kernel.Thm {
-  trace_positive_semidefinite_c.get()
+  thm_store.get("TRACE_POSITIVE_SEMIDEFINITE")
 }
 
 ///|
@@ -4257,16 +3831,13 @@ fn step_145() -> Unit raise {
   let t1719 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("matrix_mul((A : Cart[Cart[Real, N], N]), (B : Cart[Cart[Real, N], N])) - matrix_mul(B, A)"), positive_semidefinite_covariance()))
   let t1718 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1736 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.symmetric_matrix()])), t1718), t1719), t1725), t1726), t1727), t1728), t1729), t1730), t1735)
-  trace_le_mul_squares_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], symmetric_matrix(A) && symmetric_matrix(B) → trace(matrix_mul(matrix_mul(A, B), matrix_mul(A, B))) <= trace(matrix_mul(matrix_mul(A, A), matrix_mul(B, B)))"), t1736))
+  thm_store.set("TRACE_LE_MUL_SQUARES", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], symmetric_matrix(A) && symmetric_matrix(B) → trace(matrix_mul(matrix_mul(A, B), matrix_mul(A, B))) <= trace(matrix_mul(matrix_mul(A, A), matrix_mul(B, B)))"), t1736))
 }
-
-///|
-let trace_le_mul_squares_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_LE_MUL_SQUARES")
 
 ///|
 /// `TRACE_LE_MUL_SQUARES`
 pub fn trace_le_mul_squares() -> @kernel.Thm {
-  trace_le_mul_squares_c.get()
+  thm_store.get("TRACE_LE_MUL_SQUARES")
 }
 
 ///|
@@ -4319,16 +3890,13 @@ fn step_146() -> Unit raise {
   })
   let t1746 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1773 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix()])), t1746), t1756), t1757), t1758), t1759), t1763), t1765), t1771), t1772)
-  positive_semidefinite_zero_form_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) && dot((x : Cart[Real, N]), matrix_vector_mul(A, x)) == real_of_num(0) → matrix_vector_mul(A, x) == vec(0)"), t1773))
+  thm_store.set("POSITIVE_SEMIDEFINITE_ZERO_FORM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) && dot((x : Cart[Real, N]), matrix_vector_mul(A, x)) == real_of_num(0) → matrix_vector_mul(A, x) == vec(0)"), t1773))
 }
-
-///|
-let positive_semidefinite_zero_form_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_ZERO_FORM")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_ZERO_FORM`
 pub fn positive_semidefinite_zero_form() -> @kernel.Thm {
-  positive_semidefinite_zero_form_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_ZERO_FORM")
 }
 
 ///|
@@ -4336,16 +3904,13 @@ pub fn positive_semidefinite_zero_form() -> @kernel.Thm {
 fn step_147() -> Unit raise {
   let t1774 = @simp.asm_simp_tac(@list.List([@vectors.dot_rzero(), positive_semidefinite_zero_form()]))
   let t1775 = @tactics.then_tac(@tactics.repeat_tac(@tactics.orelse_tac(@tactics.strip_tac, @tactics.eq_tac)), t1774)
-  positive_semidefinite_zero_form_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → (dot((x : Cart[Real, N]), matrix_vector_mul(A, x)) == real_of_num(0)) == (matrix_vector_mul(A, x) == vec(0))"), t1775))
+  thm_store.set("POSITIVE_SEMIDEFINITE_ZERO_FORM_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_semidefinite(A) → (dot((x : Cart[Real, N]), matrix_vector_mul(A, x)) == real_of_num(0)) == (matrix_vector_mul(A, x) == vec(0))"), t1775))
 }
-
-///|
-let positive_semidefinite_zero_form_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_ZERO_FORM_EQ")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_ZERO_FORM_EQ`
 pub fn positive_semidefinite_zero_form_eq() -> @kernel.Thm {
-  positive_semidefinite_zero_form_eq_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_ZERO_FORM_EQ")
 }
 
 ///|
@@ -4367,16 +3932,13 @@ fn step_148() -> Unit raise {
   let t1777 = @simp.asm_simp_tac(@list.List([@cart.lambda_beta(), @calc_num.arith(), @vectors.matrix_vector_mul_component()]))
   let t1776 = @simp.simp_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix(), @vectors.transp(), @cart.cart_eq(), @vectors.dot()]))
   let t1789 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1776), t1777), t1778), t1779), @tactics.eq_tac), t1780), t1787), t1788), @calc_rat.real_arith_tac)
-  positive_semidefinite_1_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(A) == (real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, 1), 1))"), t1789))
+  thm_store.set("POSITIVE_SEMIDEFINITE_1_GEN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(A) == (real_of_num(0) <= (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, 1), 1))"), t1789))
 }
-
-///|
-let positive_semidefinite_1_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_1_GEN")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_1_GEN`
 pub fn positive_semidefinite_1_gen() -> @kernel.Thm {
-  positive_semidefinite_1_gen_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_1_GEN")
 }
 
 ///|
@@ -4384,16 +3946,13 @@ pub fn positive_semidefinite_1_gen() -> @kernel.Thm {
 fn step_149() -> Unit raise {
   let t1790 = @simp.rewrite_tac(@list.List([@cart.dimindex_1()]))
   let t1791 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(positive_semidefinite_1_gen())), t1790)
-  positive_semidefinite_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], positive_semidefinite(A) == (real_of_num(0) <= op_dollar(op_dollar(A, 1), 1))"), t1791))
+  thm_store.set("POSITIVE_SEMIDEFINITE_1", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], positive_semidefinite(A) == (real_of_num(0) <= op_dollar(op_dollar(A, 1), 1))"), t1791))
 }
-
-///|
-let positive_semidefinite_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_1")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_1`
 pub fn positive_semidefinite_1() -> @kernel.Thm {
-  positive_semidefinite_1_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_1")
 }
 
 ///|
@@ -4436,16 +3995,13 @@ fn step_150() -> Unit raise {
   }), t1799), t1800), t1801])
   let t1792 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1822 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_semidefinite(), @vectors.symmetric_matrix()])), t1792), t1802), t1803), t1821)
-  positive_semidefinite_submatrix_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (positive_semidefinite : (Cart[Cart[Real, 2], 2]) -> Bool)((vector : (List[Cart[Real, 2]]) -> Cart[Cart[Real, 2], 2])([(vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i), (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j)]), (vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), i), (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), j)])]))"), t1822))
+  thm_store.set("POSITIVE_SEMIDEFINITE_SUBMATRIX_2", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, ∀ j : Num, (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (positive_semidefinite : (Cart[Cart[Real, 2], 2]) -> Bool)((vector : (List[Cart[Real, 2]]) -> Cart[Cart[Real, 2], 2])([(vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i), (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), j)]), (vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), i), (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, j), j)])]))"), t1822))
 }
-
-///|
-let positive_semidefinite_submatrix_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_SUBMATRIX_2")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_SUBMATRIX_2`
 pub fn positive_semidefinite_submatrix_2() -> @kernel.Thm {
-  positive_semidefinite_submatrix_2_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_SUBMATRIX_2")
 }
 
 ///|
@@ -4481,16 +4037,13 @@ fn step_151() -> Unit raise {
   let t1824 = @simp.simp_tac(@list.List([@iterate.sum_sum_product(), @iterate.finite_numseg()]))
   let t1823 = @simp.simp_tac(@list.List([@vectors.dot(), trace(), @vectors.matrix_mul(), @vectors.transp(), @cart.lambda_beta()]))
   let t1852 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1823), t1824), t1825), t1826), t1827), t1828), t1829), t1830), @tactics.conj_tac), t1851)
-  dot_vectorize_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ B : Cart[Cart[Real, N], M], dot(vectorize(A), vectorize(B)) == trace(matrix_mul(transp(A), B))"), t1852))
+  thm_store.set("DOT_VECTORIZE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ B : Cart[Cart[Real, N], M], dot(vectorize(A), vectorize(B)) == trace(matrix_mul(transp(A), B))"), t1852))
 }
-
-///|
-let dot_vectorize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOT_VECTORIZE")
 
 ///|
 /// `DOT_VECTORIZE`
 pub fn dot_vectorize() -> @kernel.Thm {
-  dot_vectorize_c.get()
+  thm_store.get("DOT_VECTORIZE")
 }
 
 ///|
@@ -4499,16 +4052,13 @@ fn step_152() -> Unit raise {
   let t1854 = @tactics.match_accept_tac(trace_mul_sym())
   let t1853 = @simp.rewrite_tac(@list.List([@vectors.norm_eq(), dot_vectorize(), @vectors.transp_transp()]))
   let t1855 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1853), t1854)
-  norm_vectorize_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], norm(vectorize(transp(A))) == norm(vectorize(A))"), t1855))
+  thm_store.set("NORM_VECTORIZE_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], norm(vectorize(transp(A))) == norm(vectorize(A))"), t1855))
 }
-
-///|
-let norm_vectorize_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_VECTORIZE_TRANSP")
 
 ///|
 /// `NORM_VECTORIZE_TRANSP`
 pub fn norm_vectorize_transp() -> @kernel.Thm {
-  norm_vectorize_transp_c.get()
+  thm_store.get("NORM_VECTORIZE_TRANSP")
 }
 
 ///|
@@ -4533,16 +4083,13 @@ fn step_153() -> Unit raise {
   let t1857 = @simp.rewrite_tac(@list.List([@vectors.dot()]))
   let t1856 = @simp.simp_tac(@list.List([@vectors.norm_le_square(), @realax.real_le_mul(), @vectors.norm_pos_le()]))
   let t1874 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1856), t1857), t1858), t1860), @tactics.conj_tac), t1873)
-  compatible_norm_vectorize_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ x : Cart[Real, N], norm(matrix_vector_mul(A, x)) <= norm(vectorize(A)) * norm(x)"), t1874))
+  thm_store.set("COMPATIBLE_NORM_VECTORIZE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ x : Cart[Real, N], norm(matrix_vector_mul(A, x)) <= norm(vectorize(A)) * norm(x)"), t1874))
 }
-
-///|
-let compatible_norm_vectorize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPATIBLE_NORM_VECTORIZE")
 
 ///|
 /// `COMPATIBLE_NORM_VECTORIZE`
 pub fn compatible_norm_vectorize() -> @kernel.Thm {
-  compatible_norm_vectorize_c.get()
+  thm_store.get("COMPATIBLE_NORM_VECTORIZE")
 }
 
 ///|
@@ -4551,16 +4098,13 @@ fn step_154() -> Unit raise {
   let t1876 = @simp.rewrite_tac(@list.List([compatible_norm_vectorize()]))
   let t1875 = @bool.spec_all(@vectors.matrix_vector_mul_linear())
   let t1877 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@bool.conjunct2(@drule.match_mp(@vectors.onorm_v1())(t1875)))), t1876)
-  onorm_le_norm_vectorize_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], onorm((x : Cart[Real, M]) => matrix_vector_mul(A, x)) <= norm(vectorize(A))"), t1877))
+  thm_store.set("ONORM_LE_NORM_VECTORIZE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], onorm((x : Cart[Real, M]) => matrix_vector_mul(A, x)) <= norm(vectorize(A))"), t1877))
 }
-
-///|
-let onorm_le_norm_vectorize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_LE_NORM_VECTORIZE")
 
 ///|
 /// `ONORM_LE_NORM_VECTORIZE`
 pub fn onorm_le_norm_vectorize() -> @kernel.Thm {
-  onorm_le_norm_vectorize_c.get()
+  thm_store.get("ONORM_LE_NORM_VECTORIZE")
 }
 
 ///|
@@ -4575,16 +4119,13 @@ fn step_155() -> Unit raise {
   }, @list.List([@iterate.sum_swap_numseg()]))
   let t1878 = @simp.simp_tac(@list.List([trace(), @vectors.transp(), @vectors.matrix_mul(), @vectors.dot(), @cart.lambda_beta()]))
   let t1884 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@vectors.norm_pow_2(), dot_vectorize()]))), t1878), t1882), t1883)
-  norm_vectorize_pow_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], pow((norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])(A)), 2) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool))), (i : Num) => pow((norm : (Cart[Real, N]) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(A, i)), 2))"), t1884))
+  thm_store.set("NORM_VECTORIZE_POW_2", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], pow((norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])(A)), 2) == (sum : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((M) -> Bool) -> Num)((UNIV : (M) -> Bool))), (i : Num) => pow((norm : (Cart[Real, N]) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(A, i)), 2))"), t1884))
 }
-
-///|
-let norm_vectorize_pow_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_VECTORIZE_POW_2")
 
 ///|
 /// `NORM_VECTORIZE_POW_2`
 pub fn norm_vectorize_pow_2() -> @kernel.Thm {
-  norm_vectorize_pow_2_c.get()
+  thm_store.get("NORM_VECTORIZE_POW_2")
 }
 
 ///|
@@ -4613,16 +4154,13 @@ fn step_156() -> Unit raise {
   let t1886 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.norm_pow_2()), norm_vectorize_pow_2()]))
   let t1885 = @simp.simp_tac(@list.List([@vectors.norm_le_square(), @realax.real_le_mul(), @vectors.norm_pos_le()]))
   let t1902 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1885), t1886), t1887), t1895), t1896), t1897), t1898), @tactics.strip_tac), t1899), t1900), t1901)
-  norm_vectorize_mul_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], P], ∀ B : Cart[Cart[Real, M], N], norm(vectorize(matrix_mul(A, B))) <= norm(vectorize(A)) * norm(vectorize(B))"), t1902))
+  thm_store.set("NORM_VECTORIZE_MUL_LE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], P], ∀ B : Cart[Cart[Real, M], N], norm(vectorize(matrix_mul(A, B))) <= norm(vectorize(A)) * norm(vectorize(B))"), t1902))
 }
-
-///|
-let norm_vectorize_mul_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_VECTORIZE_MUL_LE")
 
 ///|
 /// `NORM_VECTORIZE_MUL_LE`
 pub fn norm_vectorize_mul_le() -> @kernel.Thm {
-  norm_vectorize_mul_le_c.get()
+  thm_store.get("NORM_VECTORIZE_MUL_LE")
 }
 
 ///|
@@ -4658,64 +4196,52 @@ fn step_157() -> Unit raise {
       })(x1915))
     })(x1916)(x1916)
   }), t1917), t1918), t1919), t1920), t1921), t1922), t1923)
-  norm_vectorize_hadamard_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ B : Cart[Cart[Real, N], M], (norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], M])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(A, i), j) * (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(B, i), j))))) <= (norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])(A)) * (norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])(B))"), t1924))
+  thm_store.set("NORM_VECTORIZE_HADAMARD_LE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], ∀ B : Cart[Cart[Real, N], M], (norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])((lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], M])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(A, i), j) * (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], M], Num) -> Cart[Real, N])(B, i), j))))) <= (norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])(A)) * (norm : (Cart[Real, Finite_prod[M, N]]) -> Real)((vectorize : (Cart[Cart[Real, N], M]) -> Cart[Real, Finite_prod[M, N]])(B))"), t1924))
 }
-
-///|
-let norm_vectorize_hadamard_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_VECTORIZE_HADAMARD_LE")
 
 ///|
 /// `NORM_VECTORIZE_HADAMARD_LE`
 pub fn norm_vectorize_hadamard_le() -> @kernel.Thm {
-  norm_vectorize_hadamard_le_c.get()
+  thm_store.get("NORM_VECTORIZE_HADAMARD_LE")
 }
 
 ///|
 /// TRACE_COVARIANCE_POS_LE
 fn step_158() -> Unit raise {
   let t1925 = @simp.simp_tac(@list.List([positive_semidefinite_covariance(), trace_positive_semidefinite()]))
-  trace_covariance_pos_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], real_of_num(0) <= trace(matrix_mul(transp(A), A))"), t1925))
+  thm_store.set("TRACE_COVARIANCE_POS_LE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], real_of_num(0) <= trace(matrix_mul(transp(A), A))"), t1925))
 }
-
-///|
-let trace_covariance_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_COVARIANCE_POS_LE")
 
 ///|
 /// `TRACE_COVARIANCE_POS_LE`
 pub fn trace_covariance_pos_le() -> @kernel.Thm {
-  trace_covariance_pos_le_c.get()
+  thm_store.get("TRACE_COVARIANCE_POS_LE")
 }
 
 ///|
 /// TRACE_COVARIANCE_EQ_0
 fn step_159() -> Unit raise {
   let t1926 = @simp.rewrite_tac(@list.List([@equal.gsym(dot_vectorize()), @vectors.dot_eq_0(), @vectors.vectorize_eq_0()]))
-  trace_covariance_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], (trace(matrix_mul(transp(A), A)) == real_of_num(0)) == (A == mat(0))"), t1926))
+  thm_store.set("TRACE_COVARIANCE_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], (trace(matrix_mul(transp(A), A)) == real_of_num(0)) == (A == mat(0))"), t1926))
 }
-
-///|
-let trace_covariance_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_COVARIANCE_EQ_0")
 
 ///|
 /// `TRACE_COVARIANCE_EQ_0`
 pub fn trace_covariance_eq_0() -> @kernel.Thm {
-  trace_covariance_eq_0_c.get()
+  thm_store.get("TRACE_COVARIANCE_EQ_0")
 }
 
 ///|
 /// TRACE_COVARIANCE_POS_LT
 fn step_160() -> Unit raise {
   let t1927 = @meson.meson_tac(@list.List([@realarith.real_lt_le(), trace_covariance_pos_le(), trace_covariance_eq_0()]))
-  trace_covariance_pos_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], (real_of_num(0) < trace(matrix_mul(transp(A), A))) == !(A == mat(0))"), t1927))
+  thm_store.set("TRACE_COVARIANCE_POS_LT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], (real_of_num(0) < trace(matrix_mul(transp(A), A))) == !(A == mat(0))"), t1927))
 }
-
-///|
-let trace_covariance_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_COVARIANCE_POS_LT")
 
 ///|
 /// `TRACE_COVARIANCE_POS_LT`
 pub fn trace_covariance_pos_lt() -> @kernel.Thm {
-  trace_covariance_pos_lt_c.get()
+  thm_store.get("TRACE_COVARIANCE_POS_LT")
 }
 
 ///|
@@ -4723,16 +4249,13 @@ pub fn trace_covariance_pos_lt() -> @kernel.Thm {
 fn step_161() -> Unit raise {
   let t1928 = @equal.gsym(@vectors.vector_norm())
   let t1929 = @simp.rewrite_tac(@list.List([@equal.gsym(dot_vectorize()), t1928, @vectors.norm_cauchy_schwarz()]))
-  trace_covariance_cauchy_schwarz_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, M], N], trace(matrix_mul(transp(A), B)) <= sqrt(trace(matrix_mul(transp(A), A))) * sqrt(trace(matrix_mul(transp(B), B)))"), t1929))
+  thm_store.set("TRACE_COVARIANCE_CAUCHY_SCHWARZ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, M], N], trace(matrix_mul(transp(A), B)) <= sqrt(trace(matrix_mul(transp(A), A))) * sqrt(trace(matrix_mul(transp(B), B)))"), t1929))
 }
-
-///|
-let trace_covariance_cauchy_schwarz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_COVARIANCE_CAUCHY_SCHWARZ")
 
 ///|
 /// `TRACE_COVARIANCE_CAUCHY_SCHWARZ`
 pub fn trace_covariance_cauchy_schwarz() -> @kernel.Thm {
-  trace_covariance_cauchy_schwarz_c.get()
+  thm_store.get("TRACE_COVARIANCE_CAUCHY_SCHWARZ")
 }
 
 ///|
@@ -4740,16 +4263,13 @@ pub fn trace_covariance_cauchy_schwarz() -> @kernel.Thm {
 fn step_162() -> Unit raise {
   let t1930 = @equal.gsym(@vectors.vector_norm())
   let t1931 = @simp.rewrite_tac(@list.List([@equal.gsym(dot_vectorize()), t1930, @vectors.norm_cauchy_schwarz_abs()]))
-  trace_covariance_cauchy_schwarz_abs_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, M], N], abs(trace(matrix_mul(transp(A), B))) <= sqrt(trace(matrix_mul(transp(A), A))) * sqrt(trace(matrix_mul(transp(B), B)))"), t1931))
+  thm_store.set("TRACE_COVARIANCE_CAUCHY_SCHWARZ_ABS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, M], N], abs(trace(matrix_mul(transp(A), B))) <= sqrt(trace(matrix_mul(transp(A), A))) * sqrt(trace(matrix_mul(transp(B), B)))"), t1931))
 }
-
-///|
-let trace_covariance_cauchy_schwarz_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_COVARIANCE_CAUCHY_SCHWARZ_ABS")
 
 ///|
 /// `TRACE_COVARIANCE_CAUCHY_SCHWARZ_ABS`
 pub fn trace_covariance_cauchy_schwarz_abs() -> @kernel.Thm {
-  trace_covariance_cauchy_schwarz_abs_c.get()
+  thm_store.get("TRACE_COVARIANCE_CAUCHY_SCHWARZ_ABS")
 }
 
 ///|
@@ -4760,63 +4280,51 @@ fn step_163() -> Unit raise {
   let t1933 = @tactics.match_mp_tac(@real.real_rsqrt_le())
   let t1932 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@real.real_pow2_abs())]))
   let t1936 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1932), t1933), t1934), t1935)
-  trace_covariance_cauchy_schwarz_square_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, M], N], pow(trace(matrix_mul(transp(A), B)), 2) <= trace(matrix_mul(transp(A), A)) * trace(matrix_mul(transp(B), B))"), t1936))
+  thm_store.set("TRACE_COVARIANCE_CAUCHY_SCHWARZ_SQUARE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, M], N], ∀ B : Cart[Cart[Real, M], N], pow(trace(matrix_mul(transp(A), B)), 2) <= trace(matrix_mul(transp(A), A)) * trace(matrix_mul(transp(B), B))"), t1936))
 }
-
-///|
-let trace_covariance_cauchy_schwarz_square_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_COVARIANCE_CAUCHY_SCHWARZ_SQUARE")
 
 ///|
 /// `TRACE_COVARIANCE_CAUCHY_SCHWARZ_SQUARE`
 pub fn trace_covariance_cauchy_schwarz_square() -> @kernel.Thm {
-  trace_covariance_cauchy_schwarz_square_c.get()
+  thm_store.get("TRACE_COVARIANCE_CAUCHY_SCHWARZ_SQUARE")
 }
 
 ///|
 /// positive_definite
 fn step_164() -> Unit raise {
-  positive_definite_c.set(@pair.new_definition(@term_syntax.parse_term("(positive_definite : (Cart[Cart[Real, N], N]) -> Bool)((A : Cart[Cart[Real, N], N])) == (symmetric_matrix(A) && (∀ x : Cart[Real, N], !(x == vec(0)) → real_of_num(0) < dot(x, matrix_vector_mul(A, x))))")))
+  thm_store.set("positive_definite", @pair.new_definition(@term_syntax.parse_term("(positive_definite : (Cart[Cart[Real, N], N]) -> Bool)((A : Cart[Cart[Real, N], N])) == (symmetric_matrix(A) && (∀ x : Cart[Real, N], !(x == vec(0)) → real_of_num(0) < dot(x, matrix_vector_mul(A, x))))")))
 }
-
-///|
-let positive_definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("positive_definite")
 
 ///|
 /// `positive_definite`
 pub fn positive_definite() -> @kernel.Thm {
-  positive_definite_c.get()
+  thm_store.get("positive_definite")
 }
 
 ///|
 /// POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX
 fn step_165() -> Unit raise {
   let t1937 = @simp.simp_tac(@list.List([positive_definite()]))
-  positive_definite_imp_symmetric_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → symmetric_matrix(A)"), t1937))
+  thm_store.set("POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → symmetric_matrix(A)"), t1937))
 }
-
-///|
-let positive_definite_imp_symmetric_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX")
 
 ///|
 /// `POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX`
 pub fn positive_definite_imp_symmetric_matrix() -> @kernel.Thm {
-  positive_definite_imp_symmetric_matrix_c.get()
+  thm_store.get("POSITIVE_DEFINITE_IMP_SYMMETRIC_MATRIX")
 }
 
 ///|
 /// POSITIVE_DEFINITE_IMP_SYMMETRIC
 fn step_166() -> Unit raise {
   let t1938 = @simp.rewrite_tac(@list.List([@equal.gsym(@vectors.symmetric_matrix()), positive_definite_imp_symmetric_matrix()]))
-  positive_definite_imp_symmetric_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → transp(A) == A"), t1938))
+  thm_store.set("POSITIVE_DEFINITE_IMP_SYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → transp(A) == A"), t1938))
 }
-
-///|
-let positive_definite_imp_symmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_IMP_SYMMETRIC")
 
 ///|
 /// `POSITIVE_DEFINITE_IMP_SYMMETRIC`
 pub fn positive_definite_imp_symmetric() -> @kernel.Thm {
-  positive_definite_imp_symmetric_c.get()
+  thm_store.get("POSITIVE_DEFINITE_IMP_SYMMETRIC")
 }
 
 ///|
@@ -4830,16 +4338,13 @@ fn step_167() -> Unit raise {
   let t1940 = @simp.simp_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("(P : (Cart[Real, N]) -> Bool)((a : Cart[Real, N])) → (∀ x : Cart[Real, N], !(x == a) → P(x)) == (∀ x : Cart[Real, N], P(x))")), @vectors.dot_lzero(), @realax.real_le_refl()]))
   let t1939 = @class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool) && (r : Bool)) == ((p → q) && (p → r))"))
   let t1946 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) < (x : Real)) == (real_of_num(0) <= x && !(x == real_of_num(0)))")), positive_definite(), @theorems.forall_and_thm(), t1939]))), t1940), t1941), t1942), t1943), t1944), t1945)
-  positive_definite_positive_semidefinite_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) == (positive_semidefinite(A) && invertible(A))"), t1946))
+  thm_store.set("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) == (positive_semidefinite(A) && invertible(A))"), t1946))
 }
-
-///|
-let positive_definite_positive_semidefinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE")
 
 ///|
 /// `POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE`
 pub fn positive_definite_positive_semidefinite() -> @kernel.Thm {
-  positive_definite_positive_semidefinite_c.get()
+  thm_store.get("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE")
 }
 
 ///|
@@ -4849,16 +4354,13 @@ fn step_168() -> Unit raise {
   let t1948 = @simp.rewrite_tac(@list.List([invertible_matrix_mul(), @vectors.invertible_transp()]))
   let t1947 = @simp.rewrite_tac(@list.List([positive_definite_positive_semidefinite()]))
   let t1950 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1947), t1948), t1949)
-  positive_definite_similar_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(matrix_mul(transp(B), matrix_mul(A, B))) == (invertible(B) && positive_definite(A))"), t1950))
+  thm_store.set("POSITIVE_DEFINITE_SIMILAR_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(matrix_mul(transp(B), matrix_mul(A, B))) == (invertible(B) && positive_definite(A))"), t1950))
 }
-
-///|
-let positive_definite_similar_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_SIMILAR_EQ")
 
 ///|
 /// `POSITIVE_DEFINITE_SIMILAR_EQ`
 pub fn positive_definite_similar_eq() -> @kernel.Thm {
-  positive_definite_similar_eq_c.get()
+  thm_store.get("POSITIVE_DEFINITE_SIMILAR_EQ")
 }
 
 ///|
@@ -4881,16 +4383,13 @@ fn step_169() -> Unit raise {
   let t1952 = @simp.asm_simp_tac(@list.List([@cart.lambda_beta(), @calc_num.arith(), @vectors.matrix_vector_mul_component()]))
   let t1951 = @simp.rewrite_tac(@list.List([positive_definite(), @vectors.symmetric_matrix(), @vectors.transp(), @cart.cart_eq(), @vectors.dot()]))
   let t1965 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1951), t1952), t1953), t1954), t1955), @tactics.eq_tac), t1956), t1963), t1964), @calc_rat.real_arith_tac)
-  positive_definite_1_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(A) == (real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, 1), 1))"), t1965))
+  thm_store.set("POSITIVE_DEFINITE_1_GEN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(A) == (real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, 1), 1))"), t1965))
 }
-
-///|
-let positive_definite_1_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_1_GEN")
 
 ///|
 /// `POSITIVE_DEFINITE_1_GEN`
 pub fn positive_definite_1_gen() -> @kernel.Thm {
-  positive_definite_1_gen_c.get()
+  thm_store.get("POSITIVE_DEFINITE_1_GEN")
 }
 
 ///|
@@ -4898,48 +4397,39 @@ pub fn positive_definite_1_gen() -> @kernel.Thm {
 fn step_170() -> Unit raise {
   let t1966 = @simp.rewrite_tac(@list.List([@cart.dimindex_1()]))
   let t1967 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(positive_definite_1_gen())), t1966)
-  positive_definite_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], positive_definite(A) == (real_of_num(0) < op_dollar(op_dollar(A, 1), 1))"), t1967))
+  thm_store.set("POSITIVE_DEFINITE_1", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, Unit], Unit], positive_definite(A) == (real_of_num(0) < op_dollar(op_dollar(A, 1), 1))"), t1967))
 }
-
-///|
-let positive_definite_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_1")
 
 ///|
 /// `POSITIVE_DEFINITE_1`
 pub fn positive_definite_1() -> @kernel.Thm {
-  positive_definite_1_c.get()
+  thm_store.get("POSITIVE_DEFINITE_1")
 }
 
 ///|
 /// POSITIVE_DEFINITE_IMP_INVERTIBLE
 fn step_171() -> Unit raise {
   let t1968 = @simp.simp_tac(@list.List([positive_definite_positive_semidefinite()]))
-  positive_definite_imp_invertible_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → invertible(A)"), t1968))
+  thm_store.set("POSITIVE_DEFINITE_IMP_INVERTIBLE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → invertible(A)"), t1968))
 }
-
-///|
-let positive_definite_imp_invertible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_IMP_INVERTIBLE")
 
 ///|
 /// `POSITIVE_DEFINITE_IMP_INVERTIBLE`
 pub fn positive_definite_imp_invertible() -> @kernel.Thm {
-  positive_definite_imp_invertible_c.get()
+  thm_store.get("POSITIVE_DEFINITE_IMP_INVERTIBLE")
 }
 
 ///|
 /// POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE
 fn step_172() -> Unit raise {
   let t1969 = @simp.simp_tac(@list.List([positive_definite_positive_semidefinite()]))
-  positive_definite_imp_positive_semidefinite_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → positive_semidefinite(A)"), t1969))
+  thm_store.set("POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → positive_semidefinite(A)"), t1969))
 }
-
-///|
-let positive_definite_imp_positive_semidefinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE")
 
 ///|
 /// `POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE`
 pub fn positive_definite_imp_positive_semidefinite() -> @kernel.Thm {
-  positive_definite_imp_positive_semidefinite_c.get()
+  thm_store.get("POSITIVE_DEFINITE_IMP_POSITIVE_SEMIDEFINITE")
 }
 
 ///|
@@ -4947,16 +4437,13 @@ pub fn positive_definite_imp_positive_semidefinite() -> @kernel.Thm {
 fn step_173() -> Unit raise {
   let t1970 = @simp.simp_tac(@list.List([@vectors.matrix_vector_mul_add_rdistrib(), @vectors.dot_radd(), @realarith.real_let_add()]))
   let t1971 = @tactics.then_tac(@simp.simp_tac(@list.List([positive_definite(), positive_semidefinite(), @vectors.symmetric_matrix_add()])), t1970)
-  positive_semidefinite_positive_definite_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_semidefinite(A) && positive_definite(B) → positive_definite(A + B)"), t1971))
+  thm_store.set("POSITIVE_SEMIDEFINITE_POSITIVE_DEFINITE_ADD", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_semidefinite(A) && positive_definite(B) → positive_definite(A + B)"), t1971))
 }
-
-///|
-let positive_semidefinite_positive_definite_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_POSITIVE_DEFINITE_ADD")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_POSITIVE_DEFINITE_ADD`
 pub fn positive_semidefinite_positive_definite_add() -> @kernel.Thm {
-  positive_semidefinite_positive_definite_add_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_POSITIVE_DEFINITE_ADD")
 }
 
 ///|
@@ -4964,16 +4451,13 @@ pub fn positive_semidefinite_positive_definite_add() -> @kernel.Thm {
 fn step_174() -> Unit raise {
   let t1972 = @simp.simp_tac(@list.List([@vectors.matrix_vector_mul_add_rdistrib(), @vectors.dot_radd(), @realarith.real_lte_add()]))
   let t1973 = @tactics.then_tac(@simp.simp_tac(@list.List([positive_definite(), positive_semidefinite(), @vectors.symmetric_matrix_add()])), t1972)
-  positive_definite_positive_semidefinite_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(A) && positive_semidefinite(B) → positive_definite(A + B)"), t1973))
+  thm_store.set("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE_ADD", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(A) && positive_semidefinite(B) → positive_definite(A + B)"), t1973))
 }
-
-///|
-let positive_definite_positive_semidefinite_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE_ADD")
 
 ///|
 /// `POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE_ADD`
 pub fn positive_definite_positive_semidefinite_add() -> @kernel.Thm {
-  positive_definite_positive_semidefinite_add_c.get()
+  thm_store.get("POSITIVE_DEFINITE_POSITIVE_SEMIDEFINITE_ADD")
 }
 
 ///|
@@ -4981,16 +4465,13 @@ pub fn positive_definite_positive_semidefinite_add() -> @kernel.Thm {
 fn step_175() -> Unit raise {
   let t1974 = @simp.simp_tac(@list.List([@vectors.matrix_vector_mul_add_rdistrib(), @vectors.dot_radd(), @realarith.real_lt_add()]))
   let t1975 = @tactics.then_tac(@simp.simp_tac(@list.List([positive_definite(), @vectors.symmetric_matrix_add()])), t1974)
-  positive_definite_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(A) && positive_definite(B) → positive_definite(A + B)"), t1975))
+  thm_store.set("POSITIVE_DEFINITE_ADD", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(A) && positive_definite(B) → positive_definite(A + B)"), t1975))
 }
-
-///|
-let positive_definite_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_ADD")
 
 ///|
 /// `POSITIVE_DEFINITE_ADD`
 pub fn positive_definite_add() -> @kernel.Thm {
-  positive_definite_add_c.get()
+  thm_store.get("POSITIVE_DEFINITE_ADD")
 }
 
 ///|
@@ -4998,32 +4479,26 @@ pub fn positive_definite_add() -> @kernel.Thm {
 fn step_176() -> Unit raise {
   let t1976 = @simp.simp_tac(@list.List([@vectors.matrix_vector_lmul(), @vectors.dot_rmul(), @real.real_lt_mul()]))
   let t1977 = @tactics.then_tac(@simp.simp_tac(@list.List([positive_definite(), @vectors.symmetric_matrix_cmul()])), t1976)
-  positive_definite_cmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ A : Cart[Cart[Real, N], N], positive_definite(A) && real_of_num(0) < c → positive_definite(op_pct_pct(c, A))"), t1977))
+  thm_store.set("POSITIVE_DEFINITE_CMUL", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ A : Cart[Cart[Real, N], N], positive_definite(A) && real_of_num(0) < c → positive_definite(op_pct_pct(c, A))"), t1977))
 }
-
-///|
-let positive_definite_cmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_CMUL")
 
 ///|
 /// `POSITIVE_DEFINITE_CMUL`
 pub fn positive_definite_cmul() -> @kernel.Thm {
-  positive_definite_cmul_c.get()
+  thm_store.get("POSITIVE_DEFINITE_CMUL")
 }
 
 ///|
 /// NEARBY_POSITIVE_DEFINITE_MATRIX_GEN
 fn step_177() -> Unit raise {
   let t1978 = @simp.simp_tac(@list.List([positive_semidefinite_positive_definite_add(), positive_definite_cmul()]))
-  nearby_positive_definite_matrix_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], ∀ x : Real, positive_semidefinite(A) && positive_definite(B) && real_of_num(0) < x → positive_definite(A + op_pct_pct(x, B))"), t1978))
+  thm_store.set("NEARBY_POSITIVE_DEFINITE_MATRIX_GEN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], ∀ x : Real, positive_semidefinite(A) && positive_definite(B) && real_of_num(0) < x → positive_definite(A + op_pct_pct(x, B))"), t1978))
 }
-
-///|
-let nearby_positive_definite_matrix_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARBY_POSITIVE_DEFINITE_MATRIX_GEN")
 
 ///|
 /// `NEARBY_POSITIVE_DEFINITE_MATRIX_GEN`
 pub fn nearby_positive_definite_matrix_gen() -> @kernel.Thm {
-  nearby_positive_definite_matrix_gen_c.get()
+  thm_store.get("NEARBY_POSITIVE_DEFINITE_MATRIX_GEN")
 }
 
 ///|
@@ -5031,16 +4506,13 @@ pub fn nearby_positive_definite_matrix_gen() -> @kernel.Thm {
 fn step_178() -> Unit raise {
   let t1979 = @meson.meson_tac(@list.List([@vectors.transp_transp()]))
   let t1980 = @tactics.then_tac(@simp.rewrite_tac(@list.List([positive_definite(), @vectors.symmetric_matrix()])), t1979)
-  positive_definite_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(transp(A)) == positive_definite(A)"), t1980))
+  thm_store.set("POSITIVE_DEFINITE_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(transp(A)) == positive_definite(A)"), t1980))
 }
-
-///|
-let positive_definite_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_TRANSP")
 
 ///|
 /// `POSITIVE_DEFINITE_TRANSP`
 pub fn positive_definite_transp() -> @kernel.Thm {
-  positive_definite_transp_c.get()
+  thm_store.get("POSITIVE_DEFINITE_TRANSP")
 }
 
 ///|
@@ -5048,32 +4520,26 @@ pub fn positive_definite_transp() -> @kernel.Thm {
 fn step_179() -> Unit raise {
   let t1981 = @simp.rewrite_tac(@list.List([invertible_matrix_mul(), @vectors.invertible_transp()]))
   let t1982 = @tactics.then_tac(@simp.rewrite_tac(@list.List([positive_definite_positive_semidefinite(), positive_semidefinite_covariance()])), t1981)
-  positive_definite_covariance_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(matrix_mul(transp(A), A)) == invertible(A)"), t1982))
+  thm_store.set("POSITIVE_DEFINITE_COVARIANCE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(matrix_mul(transp(A), A)) == invertible(A)"), t1982))
 }
-
-///|
-let positive_definite_covariance_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_COVARIANCE")
 
 ///|
 /// `POSITIVE_DEFINITE_COVARIANCE`
 pub fn positive_definite_covariance() -> @kernel.Thm {
-  positive_definite_covariance_c.get()
+  thm_store.get("POSITIVE_DEFINITE_COVARIANCE")
 }
 
 ///|
 /// POSITIVE_DEFINITE_SIMILAR
 fn step_180() -> Unit raise {
   let t1983 = @simp.simp_tac(@list.List([positive_definite_positive_semidefinite(), positive_semidefinite_similar(), invertible_matrix_mul(), @vectors.invertible_transp()]))
-  positive_definite_similar_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(A) && invertible(B) → positive_definite(matrix_mul(transp(B), matrix_mul(A, B)))"), t1983))
+  thm_store.set("POSITIVE_DEFINITE_SIMILAR", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], positive_definite(A) && invertible(B) → positive_definite(matrix_mul(transp(B), matrix_mul(A, B)))"), t1983))
 }
-
-///|
-let positive_definite_similar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_SIMILAR")
 
 ///|
 /// `POSITIVE_DEFINITE_SIMILAR`
 pub fn positive_definite_similar() -> @kernel.Thm {
-  positive_definite_similar_c.get()
+  thm_store.get("POSITIVE_DEFINITE_SIMILAR")
 }
 
 ///|
@@ -5116,16 +4582,13 @@ fn step_181() -> Unit raise {
   })
   let t1984 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2011 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([positive_definite(), diagonal_imp_symmetric_matrix()])), t1984), t1991), t1992), t1993), t1994), t1995), t1996), t1997), t1998), t2007), t2008), t2009), t2010)
-  positive_definite_diagonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i)) → (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(D)"), t2011))
+  thm_store.set("POSITIVE_DEFINITE_DIAGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i)) → (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(D)"), t2011))
 }
-
-///|
-let positive_definite_diagonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_DIAGONAL_MATRIX")
 
 ///|
 /// `POSITIVE_DEFINITE_DIAGONAL_MATRIX`
 pub fn positive_definite_diagonal_matrix() -> @kernel.Thm {
-  positive_definite_diagonal_matrix_c.get()
+  thm_store.get("POSITIVE_DEFINITE_DIAGONAL_MATRIX")
 }
 
 ///|
@@ -5145,16 +4608,13 @@ fn step_182() -> Unit raise {
   let t2013 = @simp.rewrite_tac(@list.List([positive_definite()]))
   let t2012 = @simp.asm_simp_tac(@list.List([positive_definite_diagonal_matrix()]))
   let t2023 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t2012), t2013), t2014), t2021), t2022)
-  positive_definite_diagonal_matrix_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(D) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i))"), t2023))
+  thm_store.set("POSITIVE_DEFINITE_DIAGONAL_MATRIX_EQ", @tactics.prove(@term_syntax.parse_term("∀ D : Cart[Cart[Real, N], N], (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) → (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(D) == (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, i), i))"), t2023))
 }
-
-///|
-let positive_definite_diagonal_matrix_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_DIAGONAL_MATRIX_EQ")
 
 ///|
 /// `POSITIVE_DEFINITE_DIAGONAL_MATRIX_EQ`
 pub fn positive_definite_diagonal_matrix_eq() -> @kernel.Thm {
-  positive_definite_diagonal_matrix_eq_c.get()
+  thm_store.get("POSITIVE_DEFINITE_DIAGONAL_MATRIX_EQ")
 }
 
 ///|
@@ -5172,32 +4632,26 @@ fn step_183() -> Unit raise {
   })
   let t2024 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2033 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([positive_definite()])), t2024), t2031), t2032)
-  diagonal_positive_definite_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i)"), t2033))
+  thm_store.set("DIAGONAL_POSITIVE_DEFINITE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ i : Num, (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)(A) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → real_of_num(0) < (op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(A, i), i)"), t2033))
 }
-
-///|
-let diagonal_positive_definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIAGONAL_POSITIVE_DEFINITE")
 
 ///|
 /// `DIAGONAL_POSITIVE_DEFINITE`
 pub fn diagonal_positive_definite() -> @kernel.Thm {
-  diagonal_positive_definite_c.get()
+  thm_store.get("DIAGONAL_POSITIVE_DEFINITE")
 }
 
 ///|
 /// TRACE_POSITIVE_DEFINITE
 fn step_184() -> Unit raise {
   let t2034 = @simp.simp_tac(@list.List([trace(), @iterate.sum_pos_lt_all(), diagonal_positive_definite(), @iterate.in_numseg(), @iterate.finite_numseg(), @iterate.numseg_empty(), @arith.not_lt(), @cart.dimindex_ge_1()]))
-  trace_positive_definite_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → real_of_num(0) < trace(A)"), t2034))
+  thm_store.set("TRACE_POSITIVE_DEFINITE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], positive_definite(A) → real_of_num(0) < trace(A)"), t2034))
 }
-
-///|
-let trace_positive_definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRACE_POSITIVE_DEFINITE")
 
 ///|
 /// `TRACE_POSITIVE_DEFINITE`
 pub fn trace_positive_definite() -> @kernel.Thm {
-  trace_positive_definite_c.get()
+  thm_store.get("TRACE_POSITIVE_DEFINITE")
 }
 
 ///|
@@ -5206,32 +4660,26 @@ fn step_185() -> Unit raise {
   let t2036 = @meson.meson_tac(@list.List([@arith.le_refl(), @cart.dimindex_ge_1()]))
   let t2035 = @simp.simp_tac(@list.List([@vectors.mat(), @cart.lambda_beta(), @real.real_of_num_lt()]))
   let t2037 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([positive_definite_diagonal_matrix_eq(), diagonal_matrix_mat()])), t2035), t2036)
-  positive_definite_mat_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(m)) == (0 < m)"), t2037))
+  thm_store.set("POSITIVE_DEFINITE_MAT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, (positive_definite : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(m)) == (0 < m)"), t2037))
 }
-
-///|
-let positive_definite_mat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_MAT")
 
 ///|
 /// `POSITIVE_DEFINITE_MAT`
 pub fn positive_definite_mat() -> @kernel.Thm {
-  positive_definite_mat_c.get()
+  thm_store.get("POSITIVE_DEFINITE_MAT")
 }
 
 ///|
 /// POSITIVE_DEFINITE_ID
 fn step_186() -> Unit raise {
   let t2038 = @simp.rewrite_tac(@list.List([positive_definite_mat(), @calc_num.arith()]))
-  positive_definite_id_c.set(@tactics.prove(@term_syntax.parse_term("(positive_definite : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t2038))
+  thm_store.set("POSITIVE_DEFINITE_ID", @tactics.prove(@term_syntax.parse_term("(positive_definite : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t2038))
 }
-
-///|
-let positive_definite_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_DEFINITE_ID")
 
 ///|
 /// `POSITIVE_DEFINITE_ID`
 pub fn positive_definite_id() -> @kernel.Thm {
-  positive_definite_id_c.get()
+  thm_store.get("POSITIVE_DEFINITE_ID")
 }
 
 ///|
@@ -5240,32 +4688,26 @@ fn step_187() -> Unit raise {
   let t2040 = @meson.meson_tac(@list.List([@arith.le_refl(), @cart.dimindex_ge_1()]))
   let t2039 = @simp.simp_tac(@list.List([@vectors.mat(), @cart.lambda_beta(), @realarith.real_pos()]))
   let t2041 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([positive_semidefinite_diagonal_matrix_eq(), diagonal_matrix_mat()])), t2039), t2040)
-  positive_semidefinite_mat_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(m))"), t2041))
+  thm_store.set("POSITIVE_SEMIDEFINITE_MAT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, (positive_semidefinite : (Cart[Cart[Real, N], N]) -> Bool)((mat : (Num) -> Cart[Cart[Real, N], N])(m))"), t2041))
 }
-
-///|
-let positive_semidefinite_mat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_MAT")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_MAT`
 pub fn positive_semidefinite_mat() -> @kernel.Thm {
-  positive_semidefinite_mat_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_MAT")
 }
 
 ///|
 /// NEARBY_POSITIVE_DEFINITE_MATRIX
 fn step_188() -> Unit raise {
   let t2042 = @simp.simp_tac(@list.List([nearby_positive_definite_matrix_gen(), positive_definite_id()]))
-  nearby_positive_definite_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Real, positive_semidefinite(A) && real_of_num(0) < x → positive_definite(A + op_pct_pct(x, mat(1)))"), t2042))
+  thm_store.set("NEARBY_POSITIVE_DEFINITE_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Real, positive_semidefinite(A) && real_of_num(0) < x → positive_definite(A + op_pct_pct(x, mat(1)))"), t2042))
 }
-
-///|
-let nearby_positive_definite_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARBY_POSITIVE_DEFINITE_MATRIX")
 
 ///|
 /// `NEARBY_POSITIVE_DEFINITE_MATRIX`
 pub fn nearby_positive_definite_matrix() -> @kernel.Thm {
-  nearby_positive_definite_matrix_c.get()
+  thm_store.get("NEARBY_POSITIVE_DEFINITE_MATRIX")
 }
 
 ///|
@@ -5292,16 +4734,13 @@ fn step_189() -> Unit raise {
   let t2044 = @simp.asm_simp_tac(@list.List([@vectors.matrix_eq_0(), @equal.gsym(positive_semidefinite_zero_form_eq())]))
   let t2043 = @simp.asm_rewrite_tac(@list.List([positive_semidefinite_mat(), @vectors.matrix_neg_0()]))
   let t2058 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.eq_tac), @tactics.strip_tac), t2043), t2044), t2048), t2049), t2050), t2055), t2056), t2057), @calc_rat.real_arith_tac)
-  positive_semidefinite_antisym_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (positive_semidefinite(A) && positive_semidefinite(-A)) == (A == mat(0))"), t2058))
+  thm_store.set("POSITIVE_SEMIDEFINITE_ANTISYM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (positive_semidefinite(A) && positive_semidefinite(-A)) == (A == mat(0))"), t2058))
 }
-
-///|
-let positive_semidefinite_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POSITIVE_SEMIDEFINITE_ANTISYM")
 
 ///|
 /// `POSITIVE_SEMIDEFINITE_ANTISYM`
 pub fn positive_semidefinite_antisym() -> @kernel.Thm {
-  positive_semidefinite_antisym_c.get()
+  thm_store.get("POSITIVE_SEMIDEFINITE_ANTISYM")
 }
 
 ///|
@@ -5321,16 +4760,13 @@ fn step_190() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@vectors.matrix_sub_eq())]))
   let t2068 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2062), t2066), @tactics.ap_term_tac), @tactics.ap_term_tac), t2067)
-  loewner_order_antisym_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], (positive_semidefinite(A - B) && positive_semidefinite(B - A)) == (A == B)"), t2068))
+  thm_store.set("LOEWNER_ORDER_ANTISYM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ B : Cart[Cart[Real, N], N], (positive_semidefinite(A - B) && positive_semidefinite(B - A)) == (A == B)"), t2068))
 }
-
-///|
-let loewner_order_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOEWNER_ORDER_ANTISYM")
 
 ///|
 /// `LOEWNER_ORDER_ANTISYM`
 pub fn loewner_order_antisym() -> @kernel.Thm {
-  loewner_order_antisym_c.get()
+  thm_store.get("LOEWNER_ORDER_ANTISYM")
 }
 
 ///|
@@ -5612,16 +5048,13 @@ fn step_191() -> Unit raise {
       })(x2276))
     })(x2277)(x2277)
   }), t2278), t2279), t2280), t2281), t2285), t2286), t2287), t2288), t2289), t2290)
-  hadamard_inequality_row_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], abs((det : (Cart[Cart[Real, N], N]) -> Real)(A)) <= (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)))"), t2291))
+  thm_store.set("HADAMARD_INEQUALITY_ROW", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], abs((det : (Cart[Cart[Real, N], N]) -> Real)(A)) <= (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)))"), t2291))
 }
-
-///|
-let hadamard_inequality_row_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HADAMARD_INEQUALITY_ROW")
 
 ///|
 /// `HADAMARD_INEQUALITY_ROW`
 pub fn hadamard_inequality_row() -> @kernel.Thm {
-  hadamard_inequality_row_c.get()
+  thm_store.get("HADAMARD_INEQUALITY_ROW")
 }
 
 ///|
@@ -5629,31 +5062,25 @@ pub fn hadamard_inequality_row() -> @kernel.Thm {
 fn step_192() -> Unit raise {
   let t2292 = @simp.simp_tac(@list.List([@equal.gsym(@vectors.row_transp()), hadamard_inequality_row()]))
   let t2293 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(det_transp())]))), t2292)
-  hadamard_inequality_column_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], abs((det : (Cart[Cart[Real, N], N]) -> Real)(A)) <= (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)))"), t2293))
+  thm_store.set("HADAMARD_INEQUALITY_COLUMN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], abs((det : (Cart[Cart[Real, N], N]) -> Real)(A)) <= (product : ((Num) -> Bool, (Num) -> Real) -> Real)(op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))), (i : Num) => (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)))"), t2293))
 }
-
-///|
-let hadamard_inequality_column_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HADAMARD_INEQUALITY_COLUMN")
 
 ///|
 /// `HADAMARD_INEQUALITY_COLUMN`
 pub fn hadamard_inequality_column() -> @kernel.Thm {
-  hadamard_inequality_column_c.get()
+  thm_store.get("HADAMARD_INEQUALITY_COLUMN")
 }
 
 ///|
 /// orthogonal_transformation
 fn step_193() -> Unit raise {
-  orthogonal_transformation_c.set(@pair.new_definition(@term_syntax.parse_term("(orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Cart[Real, N])) == (linear(f) && (∀ v : Cart[Real, N], ∀ w : Cart[Real, N], dot(f(v), f(w)) == dot(v, w)))")))
+  thm_store.set("orthogonal_transformation", @pair.new_definition(@term_syntax.parse_term("(orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)((f : (Cart[Real, N]) -> Cart[Real, N])) == (linear(f) && (∀ v : Cart[Real, N], ∀ w : Cart[Real, N], dot(f(v), f(w)) == dot(v, w)))")))
 }
-
-///|
-let orthogonal_transformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orthogonal_transformation")
 
 ///|
 /// `orthogonal_transformation`
 pub fn orthogonal_transformation() -> @kernel.Thm {
-  orthogonal_transformation_c.get()
+  thm_store.get("orthogonal_transformation")
 }
 
 ///|
@@ -5663,207 +5090,168 @@ fn step_194() -> Unit raise {
   let t2295 = @tactics.then_tac(@simp.simp_tac(@list.List([@vectors.dot_norm()])), t2294)
   let t2296 = @list.List([@meson.meson_tac(@list.List([@vectors.vector_norm()])), t2295])
   let t2297 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([orthogonal_transformation()]))), @tactics.eq_tac), t2296)
-  orthogonal_transformation_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(f) == (linear(f) && (∀ v : Cart[Real, _], norm(f(v)) == norm(v)))"), t2297))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(f) == (linear(f) && (∀ v : Cart[Real, _], norm(f(v)) == norm(v)))"), t2297))
 }
-
-///|
-let orthogonal_transformation_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION`
 pub fn orthogonal_transformation_v1() -> @kernel.Thm {
-  orthogonal_transformation_v1_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION")
 }
 
 ///|
 /// ORTHOGONAL_ORTHOGONAL_TRANSFORMATION
 fn step_195() -> Unit raise {
   let t2298 = @simp.simp_tac(@list.List([@vectors.orthogonal(), orthogonal_transformation()]))
-  orthogonal_orthogonal_transformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ x : Cart[Real, N], ∀ y : Cart[Real, N], orthogonal_transformation(f) → orthogonal(f(x), f(y)) == orthogonal(x, y)"), t2298))
+  thm_store.set("ORTHOGONAL_ORTHOGONAL_TRANSFORMATION", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ x : Cart[Real, N], ∀ y : Cart[Real, N], orthogonal_transformation(f) → orthogonal(f(x), f(y)) == orthogonal(x, y)"), t2298))
 }
-
-///|
-let orthogonal_orthogonal_transformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_ORTHOGONAL_TRANSFORMATION")
 
 ///|
 /// `ORTHOGONAL_ORTHOGONAL_TRANSFORMATION`
 pub fn orthogonal_orthogonal_transformation() -> @kernel.Thm {
-  orthogonal_orthogonal_transformation_c.get()
+  thm_store.get("ORTHOGONAL_ORTHOGONAL_TRANSFORMATION")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_COMPOSE
 fn step_196() -> Unit raise {
   let t2299 = @simp.simp_tac(@list.List([orthogonal_transformation(), @vectors.linear_compose(), @trivia.o_thm()]))
-  orthogonal_transformation_compose_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ g : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(f) && orthogonal_transformation(g) → orthogonal_transformation(o(f, g))"), t2299))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_COMPOSE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ g : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(f) && orthogonal_transformation(g) → orthogonal_transformation(o(f, g))"), t2299))
 }
-
-///|
-let orthogonal_transformation_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_COMPOSE")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_COMPOSE`
 pub fn orthogonal_transformation_compose() -> @kernel.Thm {
-  orthogonal_transformation_compose_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_COMPOSE")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_NEG
 fn step_197() -> Unit raise {
   let t2300 = @simp.rewrite_tac(@list.List([orthogonal_transformation_v1(), @vectors.linear_compose_neg_eq(), @vectors.norm_neg()]))
-  orthogonal_transformation_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation((x : Cart[Real, N]) => -f(x)) == orthogonal_transformation(f)"), t2300))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation((x : Cart[Real, N]) => -f(x)) == orthogonal_transformation(f)"), t2300))
 }
-
-///|
-let orthogonal_transformation_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_NEG")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_NEG`
 pub fn orthogonal_transformation_neg() -> @kernel.Thm {
-  orthogonal_transformation_neg_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_NEG")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_LINEAR
 fn step_198() -> Unit raise {
   let t2301 = @simp.simp_tac(@list.List([orthogonal_transformation()]))
-  orthogonal_transformation_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → linear(f)"), t2301))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → linear(f)"), t2301))
 }
-
-///|
-let orthogonal_transformation_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_LINEAR")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_LINEAR`
 pub fn orthogonal_transformation_linear() -> @kernel.Thm {
-  orthogonal_transformation_linear_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_LINEAR")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_INJECTIVE
 fn step_199() -> Unit raise {
   let t2302 = @simp.simp_tac(@list.List([@vectors.linear_injective_0(), orthogonal_transformation_v1(), @equal.gsym(@vectors.norm_eq_0())]))
-  orthogonal_transformation_injective_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], f(x) == f(y) → x == y)"), t2302))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_INJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], f(x) == f(y) → x == y)"), t2302))
 }
-
-///|
-let orthogonal_transformation_injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_INJECTIVE")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_INJECTIVE`
 pub fn orthogonal_transformation_injective() -> @kernel.Thm {
-  orthogonal_transformation_injective_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_INJECTIVE")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_SURJECTIVE
 fn step_200() -> Unit raise {
   let t2303 = @meson.meson_tac(@list.List([@vectors.linear_injective_imp_surjective(), orthogonal_transformation_injective(), orthogonal_transformation()]))
-  orthogonal_transformation_surjective_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∀ y : Cart[Real, N], ∃ x : Cart[Real, N], f(x) == y)"), t2303))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_SURJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∀ y : Cart[Real, N], ∃ x : Cart[Real, N], f(x) == y)"), t2303))
 }
-
-///|
-let orthogonal_transformation_surjective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_SURJECTIVE")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_SURJECTIVE`
 pub fn orthogonal_transformation_surjective() -> @kernel.Thm {
-  orthogonal_transformation_surjective_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_SURJECTIVE")
 }
 
 ///|
 /// orthogonal_matrix
 fn step_201() -> Unit raise {
-  orthogonal_matrix_c.set(@pair.new_definition(@term_syntax.parse_term("(orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)((Q : Cart[Cart[Real, N], N])) == (matrix_mul(transp(Q), Q) == mat(1) && matrix_mul(Q, transp(Q)) == mat(1))")))
+  thm_store.set("orthogonal_matrix", @pair.new_definition(@term_syntax.parse_term("(orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)((Q : Cart[Cart[Real, N], N])) == (matrix_mul(transp(Q), Q) == mat(1) && matrix_mul(Q, transp(Q)) == mat(1))")))
 }
-
-///|
-let orthogonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orthogonal_matrix")
 
 ///|
 /// `orthogonal_matrix`
 pub fn orthogonal_matrix() -> @kernel.Thm {
-  orthogonal_matrix_c.get()
+  thm_store.get("orthogonal_matrix")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX
 fn step_202() -> Unit raise {
   let t2304 = @meson.meson_tac(@list.List([@vectors.matrix_left_right_inverse(), orthogonal_matrix()]))
-  orthogonal_matrix_v1_c.set(@tactics.prove(@term_syntax.parse_term("orthogonal_matrix((Q : Cart[Cart[Real, N], N])) == (matrix_mul(transp(Q), Q) == mat(1))"), t2304))
+  thm_store.set("ORTHOGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("orthogonal_matrix((Q : Cart[Cart[Real, N], N])) == (matrix_mul(transp(Q), Q) == mat(1))"), t2304))
 }
-
-///|
-let orthogonal_matrix_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX")
 
 ///|
 /// `ORTHOGONAL_MATRIX`
 pub fn orthogonal_matrix_v1() -> @kernel.Thm {
-  orthogonal_matrix_v1_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_ALT
 fn step_203() -> Unit raise {
   let t2305 = @meson.meson_tac(@list.List([@vectors.matrix_left_right_inverse(), orthogonal_matrix()]))
-  orthogonal_matrix_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) == (matrix_mul(A, transp(A)) == mat(1))"), t2305))
+  thm_store.set("ORTHOGONAL_MATRIX_ALT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) == (matrix_mul(A, transp(A)) == mat(1))"), t2305))
 }
-
-///|
-let orthogonal_matrix_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ALT")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ALT`
 pub fn orthogonal_matrix_alt() -> @kernel.Thm {
-  orthogonal_matrix_alt_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ALT")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_TRANSP
 fn step_204() -> Unit raise {
   let t2306 = @simp.rewrite_tac(@list.List([orthogonal_matrix(), @vectors.transp_transp(), @theorems.conj_aci()]))
-  orthogonal_matrix_transp_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(transp(A)) == orthogonal_matrix(A)"), t2306))
+  thm_store.set("ORTHOGONAL_MATRIX_TRANSP", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(transp(A)) == orthogonal_matrix(A)"), t2306))
 }
-
-///|
-let orthogonal_matrix_transp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_TRANSP")
 
 ///|
 /// `ORTHOGONAL_MATRIX_TRANSP`
 pub fn orthogonal_matrix_transp() -> @kernel.Thm {
-  orthogonal_matrix_transp_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_TRANSP")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_TRANSP_LMUL
 fn step_205() -> Unit raise {
   let t2307 = @simp.rewrite_tac(@list.List([orthogonal_matrix_v1()]))
-  orthogonal_matrix_transp_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → matrix_mul(transp(P), P) == mat(1)"), t2307))
+  thm_store.set("ORTHOGONAL_MATRIX_TRANSP_LMUL", @tactics.prove(@term_syntax.parse_term("∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → matrix_mul(transp(P), P) == mat(1)"), t2307))
 }
-
-///|
-let orthogonal_matrix_transp_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_TRANSP_LMUL")
 
 ///|
 /// `ORTHOGONAL_MATRIX_TRANSP_LMUL`
 pub fn orthogonal_matrix_transp_lmul() -> @kernel.Thm {
-  orthogonal_matrix_transp_lmul_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_TRANSP_LMUL")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_TRANSP_RMUL
 fn step_206() -> Unit raise {
   let t2308 = @simp.rewrite_tac(@list.List([orthogonal_matrix_alt()]))
-  orthogonal_matrix_transp_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → matrix_mul(P, transp(P)) == mat(1)"), t2308))
+  thm_store.set("ORTHOGONAL_MATRIX_TRANSP_RMUL", @tactics.prove(@term_syntax.parse_term("∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → matrix_mul(P, transp(P)) == mat(1)"), t2308))
 }
-
-///|
-let orthogonal_matrix_transp_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_TRANSP_RMUL")
 
 ///|
 /// `ORTHOGONAL_MATRIX_TRANSP_RMUL`
 pub fn orthogonal_matrix_transp_rmul() -> @kernel.Thm {
-  orthogonal_matrix_transp_rmul_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_TRANSP_RMUL")
 }
 
 ///|
@@ -5900,16 +5288,13 @@ fn step_207() -> Unit raise {
   }, @list.List([trace_mul_sym()]))
   let t2309 = @simp.rewrite_tac(@list.List([@vectors.norm_eq(), dot_vectorize(), @vectors.matrix_transp_mul()]))
   let t2329 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2309), t2313), t2314), t2326), t2327), t2328)
-  norm_vectorize_orthogonal_matrix_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → norm(vectorize(matrix_mul(A, P))) == norm(vectorize(A))"), t2329))
+  thm_store.set("NORM_VECTORIZE_ORTHOGONAL_MATRIX_RMUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → norm(vectorize(matrix_mul(A, P))) == norm(vectorize(A))"), t2329))
 }
-
-///|
-let norm_vectorize_orthogonal_matrix_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_VECTORIZE_ORTHOGONAL_MATRIX_RMUL")
 
 ///|
 /// `NORM_VECTORIZE_ORTHOGONAL_MATRIX_RMUL`
 pub fn norm_vectorize_orthogonal_matrix_rmul() -> @kernel.Thm {
-  norm_vectorize_orthogonal_matrix_rmul_c.get()
+  thm_store.get("NORM_VECTORIZE_ORTHOGONAL_MATRIX_RMUL")
 }
 
 ///|
@@ -5920,32 +5305,26 @@ fn step_208() -> Unit raise {
   let t2331 = @simp.rewrite_tac(@list.List([@vectors.matrix_transp_mul()]))
   let t2330 = @simp.once_rewrite_tac(@list.List([@equal.gsym(norm_vectorize_transp())]))
   let t2334 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2330), t2331), t2332), t2333)
-  norm_vectorize_orthogonal_matrix_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → norm(vectorize(matrix_mul(P, A))) == norm(vectorize(A))"), t2334))
+  thm_store.set("NORM_VECTORIZE_ORTHOGONAL_MATRIX_LMUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → norm(vectorize(matrix_mul(P, A))) == norm(vectorize(A))"), t2334))
 }
-
-///|
-let norm_vectorize_orthogonal_matrix_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_VECTORIZE_ORTHOGONAL_MATRIX_LMUL")
 
 ///|
 /// `NORM_VECTORIZE_ORTHOGONAL_MATRIX_LMUL`
 pub fn norm_vectorize_orthogonal_matrix_lmul() -> @kernel.Thm {
-  norm_vectorize_orthogonal_matrix_lmul_c.get()
+  thm_store.get("NORM_VECTORIZE_ORTHOGONAL_MATRIX_LMUL")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_ID
 fn step_209() -> Unit raise {
   let t2335 = @simp.rewrite_tac(@list.List([orthogonal_matrix(), @vectors.transp_mat(), @vectors.matrix_mul_lid()]))
-  orthogonal_matrix_id_c.set(@tactics.prove(@term_syntax.parse_term("(orthogonal_matrix : (Cart[Cart[Real, _], _]) -> Bool)((mat : (Num) -> Cart[Cart[Real, _], _])(1))"), t2335))
+  thm_store.set("ORTHOGONAL_MATRIX_ID", @tactics.prove(@term_syntax.parse_term("(orthogonal_matrix : (Cart[Cart[Real, _], _]) -> Bool)((mat : (Num) -> Cart[Cart[Real, _], _])(1))"), t2335))
 }
-
-///|
-let orthogonal_matrix_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ID")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ID`
 pub fn orthogonal_matrix_id() -> @kernel.Thm {
-  orthogonal_matrix_id_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ID")
 }
 
 ///|
@@ -5968,16 +5347,13 @@ fn step_210() -> Unit raise {
   let t2337 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.matrix_mul_assoc())]))
   let t2336 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2347 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_matrix(), @vectors.matrix_transp_mul()])), t2336), t2337), t2345), t2346)
-  orthogonal_matrix_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, _], _], ∀ B : Cart[Cart[Real, _], _], orthogonal_matrix(A) && orthogonal_matrix(B) → orthogonal_matrix(matrix_mul(A, B))"), t2347))
+  thm_store.set("ORTHOGONAL_MATRIX_MUL", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, _], _], ∀ B : Cart[Cart[Real, _], _], orthogonal_matrix(A) && orthogonal_matrix(B) → orthogonal_matrix(matrix_mul(A, B))"), t2347))
 }
-
-///|
-let orthogonal_matrix_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_MUL")
 
 ///|
 /// `ORTHOGONAL_MATRIX_MUL`
 pub fn orthogonal_matrix_mul() -> @kernel.Thm {
-  orthogonal_matrix_mul_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_MUL")
 }
 
 ///|
@@ -6023,16 +5399,13 @@ fn step_211() -> Unit raise {
   let t2348 = @simp.asm_simp_tac(@list.List([@cart.cart_eq(), @cart.lambda_beta()]))
   let t2378 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_transformation(), orthogonal_matrix_v1()])), @tactics.strip_tac), t2348), t2349), @tactics.strip_tac), t2350), @tactics.strip_tac), t2358), t2361), t2362), t2363), t2364), t2377])
   let t2379 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t2378)
-  orthogonal_transformation_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && orthogonal_matrix(matrix(f)))"), t2379))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && orthogonal_matrix(matrix(f)))"), t2379))
 }
-
-///|
-let orthogonal_transformation_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_MATRIX")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_MATRIX`
 pub fn orthogonal_transformation_matrix() -> @kernel.Thm {
-  orthogonal_transformation_matrix_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_MATRIX")
 }
 
 ///|
@@ -6040,64 +5413,52 @@ pub fn orthogonal_transformation_matrix() -> @kernel.Thm {
 fn step_212() -> Unit raise {
   let t2380 = @simp.rewrite_tac(@list.List([@vectors.matrix_of_matrix_vector_mul()]))
   let t2381 = @tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_transformation_matrix(), @vectors.matrix_vector_mul_linear()])), t2380)
-  orthogonal_matrix_transformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) == orthogonal_transformation((x : Cart[Real, N]) => matrix_vector_mul(A, x))"), t2381))
+  thm_store.set("ORTHOGONAL_MATRIX_TRANSFORMATION", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) == orthogonal_transformation((x : Cart[Real, N]) => matrix_vector_mul(A, x))"), t2381))
 }
-
-///|
-let orthogonal_matrix_transformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_TRANSFORMATION")
 
 ///|
 /// `ORTHOGONAL_MATRIX_TRANSFORMATION`
 pub fn orthogonal_matrix_transformation() -> @kernel.Thm {
-  orthogonal_matrix_transformation_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_TRANSFORMATION")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_MATRIX
 fn step_213() -> Unit raise {
   let t2382 = @simp.simp_tac(@list.List([orthogonal_transformation_matrix()]))
-  orthogonal_matrix_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → orthogonal_matrix(matrix(f))"), t2382))
+  thm_store.set("ORTHOGONAL_MATRIX_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → orthogonal_matrix(matrix(f))"), t2382))
 }
-
-///|
-let orthogonal_matrix_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_MATRIX")
 
 ///|
 /// `ORTHOGONAL_MATRIX_MATRIX`
 pub fn orthogonal_matrix_matrix() -> @kernel.Thm {
-  orthogonal_matrix_matrix_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_MATRIX")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_NORM_EQ
 fn step_214() -> Unit raise {
   let t2383 = @simp.rewrite_tac(@list.List([orthogonal_matrix_transformation(), @vectors.matrix_vector_mul_linear(), orthogonal_transformation_v1()]))
-  orthogonal_matrix_norm_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, _], _], orthogonal_matrix(A) == (∀ x : Cart[Real, _], norm(matrix_vector_mul(A, x)) == norm(x))"), t2383))
+  thm_store.set("ORTHOGONAL_MATRIX_NORM_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, _], _], orthogonal_matrix(A) == (∀ x : Cart[Real, _], norm(matrix_vector_mul(A, x)) == norm(x))"), t2383))
 }
-
-///|
-let orthogonal_matrix_norm_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_NORM_EQ")
 
 ///|
 /// `ORTHOGONAL_MATRIX_NORM_EQ`
 pub fn orthogonal_matrix_norm_eq() -> @kernel.Thm {
-  orthogonal_matrix_norm_eq_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_NORM_EQ")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_NORM
 fn step_215() -> Unit raise {
   let t2384 = @simp.simp_tac(@list.List([orthogonal_matrix_transformation(), orthogonal_transformation_v1()]))
-  orthogonal_matrix_norm_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], orthogonal_matrix(A) → norm(matrix_vector_mul(A, x)) == norm(x)"), t2384))
+  thm_store.set("ORTHOGONAL_MATRIX_NORM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ x : Cart[Real, N], orthogonal_matrix(A) → norm(matrix_vector_mul(A, x)) == norm(x)"), t2384))
 }
-
-///|
-let orthogonal_matrix_norm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_NORM")
 
 ///|
 /// `ORTHOGONAL_MATRIX_NORM`
 pub fn orthogonal_matrix_norm() -> @kernel.Thm {
-  orthogonal_matrix_norm_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_NORM")
 }
 
 ///|
@@ -6125,16 +5486,13 @@ fn step_216() -> Unit raise {
     })(x2395))
   }, @list.List([@equal.gsym(det_transp())]))
   let t2398 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@calc_rat.real_ring(@term_syntax.parse_term("((x : Real) == real_of_num(1) || x == -real_of_num(1)) == (x * x == real_of_num(1))"))]))), t2396), t2397)
-  det_orthogonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ Q : Cart[Cart[Real, _], _], orthogonal_matrix(Q) → det(Q) == real_of_num(1) || det(Q) == -real_of_num(1)"), t2398))
+  thm_store.set("DET_ORTHOGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ Q : Cart[Cart[Real, _], _], orthogonal_matrix(Q) → det(Q) == real_of_num(1) || det(Q) == -real_of_num(1)"), t2398))
 }
-
-///|
-let det_orthogonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_ORTHOGONAL_MATRIX")
 
 ///|
 /// `DET_ORTHOGONAL_MATRIX`
 pub fn det_orthogonal_matrix() -> @kernel.Thm {
-  det_orthogonal_matrix_c.get()
+  thm_store.get("DET_ORTHOGONAL_MATRIX")
 }
 
 ///|
@@ -6150,48 +5508,39 @@ fn step_217() -> Unit raise {
     })(t2402(x2403))
   })
   let t2405 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([invertible_det_nz()]))), t2404), @calc_rat.real_arith_tac)
-  orthogonal_matrix_imp_invertible_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) → invertible(A)"), t2405))
+  thm_store.set("ORTHOGONAL_MATRIX_IMP_INVERTIBLE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) → invertible(A)"), t2405))
 }
-
-///|
-let orthogonal_matrix_imp_invertible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_IMP_INVERTIBLE")
 
 ///|
 /// `ORTHOGONAL_MATRIX_IMP_INVERTIBLE`
 pub fn orthogonal_matrix_imp_invertible() -> @kernel.Thm {
-  orthogonal_matrix_imp_invertible_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_IMP_INVERTIBLE")
 }
 
 ///|
 /// MATRIX_MUL_LTRANSP_DOT_COLUMN
 fn step_218() -> Unit raise {
   let t2406 = @simp.simp_tac(@list.List([@vectors.matrix_mul(), @cart.cart_eq(), @cart.lambda_beta(), @vectors.transp(), @vectors.dot(), @vectors.column()]))
-  matrix_mul_ltransp_dot_column_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], matrix_mul(transp(A), A) == lambda((i : Num) => lambda((j : Num) => dot(column(i, A), column(j, A))))"), t2406))
+  thm_store.set("MATRIX_MUL_LTRANSP_DOT_COLUMN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], matrix_mul(transp(A), A) == lambda((i : Num) => lambda((j : Num) => dot(column(i, A), column(j, A))))"), t2406))
 }
-
-///|
-let matrix_mul_ltransp_dot_column_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_LTRANSP_DOT_COLUMN")
 
 ///|
 /// `MATRIX_MUL_LTRANSP_DOT_COLUMN`
 pub fn matrix_mul_ltransp_dot_column() -> @kernel.Thm {
-  matrix_mul_ltransp_dot_column_c.get()
+  thm_store.get("MATRIX_MUL_LTRANSP_DOT_COLUMN")
 }
 
 ///|
 /// MATRIX_MUL_RTRANSP_DOT_ROW
 fn step_219() -> Unit raise {
   let t2407 = @simp.simp_tac(@list.List([@vectors.matrix_mul(), @cart.cart_eq(), @cart.lambda_beta(), @vectors.transp(), @vectors.dot(), @vectors.row()]))
-  matrix_mul_rtransp_dot_row_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], matrix_mul(A, transp(A)) == lambda((i : Num) => lambda((j : Num) => dot(row(i, A), row(j, A))))"), t2407))
+  thm_store.set("MATRIX_MUL_RTRANSP_DOT_ROW", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], M], matrix_mul(A, transp(A)) == lambda((i : Num) => lambda((j : Num) => dot(row(i, A), row(j, A))))"), t2407))
 }
-
-///|
-let matrix_mul_rtransp_dot_row_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_MUL_RTRANSP_DOT_ROW")
 
 ///|
 /// `MATRIX_MUL_RTRANSP_DOT_ROW`
 pub fn matrix_mul_rtransp_dot_row() -> @kernel.Thm {
-  matrix_mul_rtransp_dot_row_c.get()
+  thm_store.get("MATRIX_MUL_RTRANSP_DOT_ROW")
 }
 
 ///|
@@ -6201,16 +5550,13 @@ fn step_220() -> Unit raise {
   let t2409 = @simp.rewrite_tac(@list.List([@vectors.orthogonal(), @vectors.norm_eq_1()]))
   let t2408 = @simp.simp_tac(@list.List([matrix_mul_ltransp_dot_column(), @cart.cart_eq(), @vectors.mat(), @cart.lambda_beta()]))
   let t2411 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_matrix_v1()])), t2408), t2409), t2410)
-  orthogonal_matrix_orthonormal_columns_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A))))"), t2411))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A))))"), t2411))
 }
-
-///|
-let orthogonal_matrix_orthonormal_columns_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS`
 pub fn orthogonal_matrix_orthonormal_columns() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_columns_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS")
 }
 
 ///|
@@ -6218,16 +5564,13 @@ pub fn orthogonal_matrix_orthonormal_columns() -> @kernel.Thm {
 fn step_221() -> Unit raise {
   let t2412 = @simp.simp_tac(@list.List([orthogonal_matrix_orthonormal_columns(), @vectors.column_transp()]))
   let t2413 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(orthogonal_matrix_transp())])), t2412)
-  orthogonal_matrix_orthonormal_rows_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A))))"), t2413))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && !(i == j) → (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A))))"), t2413))
 }
-
-///|
-let orthogonal_matrix_orthonormal_rows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS`
 pub fn orthogonal_matrix_orthonormal_rows() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_rows_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS")
 }
 
 ///|
@@ -6241,16 +5584,13 @@ fn step_222() -> Unit raise {
   let t2415 = @simp.simp_tac(@list.List([@cart.cart_eq(), @cart.lambda_beta(), @sets.pairwise(), @vectors.mat_component()]))
   let t2414 = @simp.rewrite_tac(@list.List([orthogonal_matrix_alt()]))
   let t2421 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2414), t2415), t2416), t2417), t2418), t2419), t2420)
-  orthogonal_matrix_orthonormal_rows_indexed_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Num, Num) -> Bool, (Num) -> Bool) -> Bool)((i : Num) => (j : Num) => (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A)), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))))"), t2421))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_INDEXED", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Num, Num) -> Bool, (Num) -> Bool) -> Bool)((i : Num) => (j : Num) => (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A)), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))))"), t2421))
 }
-
-///|
-let orthogonal_matrix_orthonormal_rows_indexed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_INDEXED")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_INDEXED`
 pub fn orthogonal_matrix_orthonormal_rows_indexed() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_rows_indexed_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_INDEXED")
 }
 
 ///|
@@ -6283,16 +5623,13 @@ fn step_223() -> Unit raise {
   let t2423 = @simp.rewrite_tac(@list.List([@sets.pairwise_image(), @equal.gsym(@iterate.numseg())]))
   let t2422 = @simp.once_rewrite_tac(@list.List([@sets.simple_image_gen()]))
   let t2440 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.rows(), orthogonal_matrix_orthonormal_rows_indexed()])), @tactics.gen_tac), t2422), t2423), t2424), @tactics.disch_tac), t2436), t2437), t2438), t2439)
-  orthogonal_matrix_orthonormal_rows_pairwise_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((CARD : ((Cart[Real, N]) -> Bool) -> Num)((rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2440))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((CARD : ((Cart[Real, N]) -> Bool) -> Num)((rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2440))
 }
-
-///|
-let orthogonal_matrix_orthonormal_rows_pairwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE`
 pub fn orthogonal_matrix_orthonormal_rows_pairwise() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_rows_pairwise_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_PAIRWISE")
 }
 
 ///|
@@ -6318,16 +5655,13 @@ fn step_224() -> Unit raise {
   let t2453 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@sets.set_rule(@term_syntax.parse_term("SUBSET(UNIV, (s : (_) -> Bool)) → s == UNIV"))), t2442), t2443), t2452])
   let t2441 = @simp.asm_rewrite_tac(@list.List([]))
   let t2457 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([orthogonal_matrix_orthonormal_rows_pairwise()]))), @tactics.eq_tac), @tactics.strip_tac), t2441), t2453), t2454), t2455), t2456)
-  orthogonal_matrix_orthonormal_rows_span_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((span : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (UNIV : (Cart[Real, N]) -> Bool) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2457))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((span : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (UNIV : (Cart[Real, N]) -> Bool) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((row : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (rows : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2457))
 }
-
-///|
-let orthogonal_matrix_orthonormal_rows_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN`
 pub fn orthogonal_matrix_orthonormal_rows_span() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_rows_span_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_ROWS_SPAN")
 }
 
 ///|
@@ -6336,16 +5670,13 @@ fn step_225() -> Unit raise {
   let t2459 = @simp.simp_tac(@list.List([@vectors.row_transp(), @vectors.rows_transp(), @sets.pairwise(), @iterate.in_numseg()]))
   let t2458 = @simp.rewrite_tac(@list.List([orthogonal_matrix_orthonormal_rows_indexed()]))
   let t2460 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(orthogonal_matrix_transp())])), t2458), t2459)
-  orthogonal_matrix_orthonormal_columns_indexed_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Num, Num) -> Bool, (Num) -> Bool) -> Bool)((i : Num) => (j : Num) => (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A)), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))))"), t2460))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_INDEXED", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Num, Num) -> Bool, (Num) -> Bool) -> Bool)((i : Num) => (j : Num) => (orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A), (column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(j, A)), op_dot_dot(1, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))))"), t2460))
 }
-
-///|
-let orthogonal_matrix_orthonormal_columns_indexed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_INDEXED")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_INDEXED`
 pub fn orthogonal_matrix_orthonormal_columns_indexed() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_columns_indexed_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_INDEXED")
 }
 
 ///|
@@ -6354,16 +5685,13 @@ fn step_226() -> Unit raise {
   let t2462 = @simp.simp_tac(@list.List([@vectors.row_transp(), @vectors.rows_transp()]))
   let t2461 = @simp.rewrite_tac(@list.List([orthogonal_matrix_orthonormal_rows_pairwise()]))
   let t2463 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(orthogonal_matrix_transp())])), t2461), t2462)
-  orthogonal_matrix_orthonormal_columns_pairwise_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((CARD : ((Cart[Real, N]) -> Bool) -> Num)((columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2463))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_PAIRWISE", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((CARD : ((Cart[Real, N]) -> Bool) -> Num)((columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2463))
 }
-
-///|
-let orthogonal_matrix_orthonormal_columns_pairwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_PAIRWISE")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_PAIRWISE`
 pub fn orthogonal_matrix_orthonormal_columns_pairwise() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_columns_pairwise_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_PAIRWISE")
 }
 
 ///|
@@ -6372,16 +5700,13 @@ fn step_227() -> Unit raise {
   let t2465 = @simp.simp_tac(@list.List([@vectors.row_transp(), @vectors.rows_transp()]))
   let t2464 = @simp.rewrite_tac(@list.List([orthogonal_matrix_orthonormal_rows_span()]))
   let t2466 = @tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(orthogonal_matrix_transp())])), t2464), t2465)
-  orthogonal_matrix_orthonormal_columns_span_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((span : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (UNIV : (Cart[Real, N]) -> Bool) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2466))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_SPAN", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) == ((span : ((Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)((columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)) == (UNIV : (Cart[Real, N]) -> Bool) && (∀ i : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (norm : (Cart[Real, N]) -> Real)((column : (Num, Cart[Cart[Real, N], N]) -> Cart[Real, N])(i, A)) == real_of_num(1)) && (pairwise : ((Cart[Real, N], Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((orthogonal : (Cart[Real, N], Cart[Real, N]) -> Bool), (columns : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Bool)(A)))"), t2466))
 }
-
-///|
-let orthogonal_matrix_orthonormal_columns_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_SPAN")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_SPAN`
 pub fn orthogonal_matrix_orthonormal_columns_span() -> @kernel.Thm {
-  orthogonal_matrix_orthonormal_columns_span_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHONORMAL_COLUMNS_SPAN")
 }
 
 ///|
@@ -6391,16 +5716,13 @@ fn step_228() -> Unit raise {
   let t2468 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t2467 = @simp.rewrite_tac(@list.List([@cart.dimindex_2(), @vectors.forall_2(), @vectors.sum_2()]))
   let t2470 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([orthogonal_matrix(), @cart.cart_eq(), @vectors.matrix_mul(), @cart.lambda_beta(), @vectors.transp_component(), @vectors.mat_component()])), t2467), t2468), t2469)
-  orthogonal_matrix_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], orthogonal_matrix(A) == (pow(op_dollar(op_dollar(A, 1), 1), 2) + pow(op_dollar(op_dollar(A, 2), 1), 2) == real_of_num(1) && pow(op_dollar(op_dollar(A, 1), 2), 2) + pow(op_dollar(op_dollar(A, 2), 2), 2) == real_of_num(1) && op_dollar(op_dollar(A, 1), 1) * op_dollar(op_dollar(A, 1), 2) + op_dollar(op_dollar(A, 2), 1) * op_dollar(op_dollar(A, 2), 2) == real_of_num(0))"), t2470))
+  thm_store.set("ORTHOGONAL_MATRIX_2", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], orthogonal_matrix(A) == (pow(op_dollar(op_dollar(A, 1), 1), 2) + pow(op_dollar(op_dollar(A, 2), 1), 2) == real_of_num(1) && pow(op_dollar(op_dollar(A, 1), 2), 2) + pow(op_dollar(op_dollar(A, 2), 2), 2) == real_of_num(1) && op_dollar(op_dollar(A, 1), 1) * op_dollar(op_dollar(A, 1), 2) + op_dollar(op_dollar(A, 2), 1) * op_dollar(op_dollar(A, 2), 2) == real_of_num(0))"), t2470))
 }
-
-///|
-let orthogonal_matrix_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_2")
 
 ///|
 /// `ORTHOGONAL_MATRIX_2`
 pub fn orthogonal_matrix_2() -> @kernel.Thm {
-  orthogonal_matrix_2_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_2")
 }
 
 ///|
@@ -6408,32 +5730,26 @@ pub fn orthogonal_matrix_2() -> @kernel.Thm {
 fn step_229() -> Unit raise {
   let t2471 = @tactics.conv_tac(@calc_rat.real_ring)
   let t2472 = @tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_matrix_2()])), t2471)
-  orthogonal_matrix_2_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], orthogonal_matrix(A) == (pow(op_dollar(op_dollar(A, 1), 1), 2) + pow(op_dollar(op_dollar(A, 2), 1), 2) == real_of_num(1) && (op_dollar(op_dollar(A, 1), 1) == op_dollar(op_dollar(A, 2), 2) && op_dollar(op_dollar(A, 1), 2) == -op_dollar(op_dollar(A, 2), 1) || op_dollar(op_dollar(A, 1), 1) == -op_dollar(op_dollar(A, 2), 2) && op_dollar(op_dollar(A, 1), 2) == op_dollar(op_dollar(A, 2), 1)))"), t2472))
+  thm_store.set("ORTHOGONAL_MATRIX_2_ALT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], orthogonal_matrix(A) == (pow(op_dollar(op_dollar(A, 1), 1), 2) + pow(op_dollar(op_dollar(A, 2), 1), 2) == real_of_num(1) && (op_dollar(op_dollar(A, 1), 1) == op_dollar(op_dollar(A, 2), 2) && op_dollar(op_dollar(A, 1), 2) == -op_dollar(op_dollar(A, 2), 1) || op_dollar(op_dollar(A, 1), 1) == -op_dollar(op_dollar(A, 2), 2) && op_dollar(op_dollar(A, 1), 2) == op_dollar(op_dollar(A, 2), 1)))"), t2472))
 }
-
-///|
-let orthogonal_matrix_2_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_2_ALT")
 
 ///|
 /// `ORTHOGONAL_MATRIX_2_ALT`
 pub fn orthogonal_matrix_2_alt() -> @kernel.Thm {
-  orthogonal_matrix_2_alt_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_2_ALT")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_INV
 fn step_230() -> Unit raise {
   let t2473 = @meson.meson_tac(@list.List([orthogonal_matrix(), @vectors.matrix_inv_unique()]))
-  orthogonal_matrix_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) → matrix_inv(A) == transp(A)"), t2473))
+  thm_store.set("ORTHOGONAL_MATRIX_INV", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) → matrix_inv(A) == transp(A)"), t2473))
 }
-
-///|
-let orthogonal_matrix_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_INV")
 
 ///|
 /// `ORTHOGONAL_MATRIX_INV`
 pub fn orthogonal_matrix_inv() -> @kernel.Thm {
-  orthogonal_matrix_inv_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_INV")
 }
 
 ///|
@@ -6452,16 +5768,13 @@ fn step_231() -> Unit raise {
   let t2475 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2474 = @simp.rewrite_tac(@list.List([@vectors.matrix_inv_inv()]))
   let t2483 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, (f : (_) -> _)(f(x)) == x) && (∀ x : _, (P : (_) -> Bool)(x) → P(f(x))) → (∀ x : _, P(f(x)) == P(x))"))), t2474), t2475), t2481), t2482)
-  orthogonal_matrix_inv_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(matrix_inv(A)) == orthogonal_matrix(A)"), t2483))
+  thm_store.set("ORTHOGONAL_MATRIX_INV_EQ", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(matrix_inv(A)) == orthogonal_matrix(A)"), t2483))
 }
-
-///|
-let orthogonal_matrix_inv_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_INV_EQ")
 
 ///|
 /// `ORTHOGONAL_MATRIX_INV_EQ`
 pub fn orthogonal_matrix_inv_eq() -> @kernel.Thm {
-  orthogonal_matrix_inv_eq_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_INV_EQ")
 }
 
 ///|
@@ -6489,80 +5802,65 @@ fn step_232() -> Unit raise {
   })
   let t2484 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2504 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_transformation()])), t2484), t2492), t2493), t2494), t2495), t2496), t2497), t2498), t2499), t2500), t2501), t2502), t2503)
-  orthogonal_transformation_orthogonal_eigenvectors_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ v : Cart[Real, N], ∀ w : Cart[Real, N], ∀ a : Real, ∀ b : Real, orthogonal_transformation(f) && f(v) == op_pct(a, v) && f(w) == op_pct(b, w) && !(a == b) → orthogonal(v, w)"), t2504))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ v : Cart[Real, N], ∀ w : Cart[Real, N], ∀ a : Real, ∀ b : Real, orthogonal_transformation(f) && f(v) == op_pct(a, v) && f(w) == op_pct(b, w) && !(a == b) → orthogonal(v, w)"), t2504))
 }
-
-///|
-let orthogonal_transformation_orthogonal_eigenvectors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS`
 pub fn orthogonal_transformation_orthogonal_eigenvectors() -> @kernel.Thm {
-  orthogonal_transformation_orthogonal_eigenvectors_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_ORTHOGONAL_EIGENVECTORS")
 }
 
 ///|
 /// ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS
 fn step_233() -> Unit raise {
   let t2505 = @simp.rewrite_tac(@list.List([orthogonal_matrix_transformation(), orthogonal_transformation_orthogonal_eigenvectors()]))
-  orthogonal_matrix_orthogonal_eigenvectors_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ v : Cart[Real, N], ∀ w : Cart[Real, N], ∀ a : Real, ∀ b : Real, orthogonal_matrix(A) && matrix_vector_mul(A, v) == op_pct(a, v) && matrix_vector_mul(A, w) == op_pct(b, w) && !(a == b) → orthogonal(v, w)"), t2505))
+  thm_store.set("ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ v : Cart[Real, N], ∀ w : Cart[Real, N], ∀ a : Real, ∀ b : Real, orthogonal_matrix(A) && matrix_vector_mul(A, v) == op_pct(a, v) && matrix_vector_mul(A, w) == op_pct(b, w) && !(a == b) → orthogonal(v, w)"), t2505))
 }
-
-///|
-let orthogonal_matrix_orthogonal_eigenvectors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS")
 
 ///|
 /// `ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS`
 pub fn orthogonal_matrix_orthogonal_eigenvectors() -> @kernel.Thm {
-  orthogonal_matrix_orthogonal_eigenvectors_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_ORTHOGONAL_EIGENVECTORS")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_ID
 fn step_234() -> Unit raise {
   let t2506 = @simp.rewrite_tac(@list.List([orthogonal_transformation(), @vectors.linear_id()]))
-  orthogonal_transformation_id_c.set(@tactics.prove(@term_syntax.parse_term("orthogonal_transformation((x : Cart[Real, _]) => x)"), t2506))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_ID", @tactics.prove(@term_syntax.parse_term("orthogonal_transformation((x : Cart[Real, _]) => x)"), t2506))
 }
-
-///|
-let orthogonal_transformation_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_ID")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_ID`
 pub fn orthogonal_transformation_id() -> @kernel.Thm {
-  orthogonal_transformation_id_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_ID")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_I
 fn step_235() -> Unit raise {
   let t2507 = @simp.rewrite_tac(@list.List([@trivia.i_def(), orthogonal_transformation_id()]))
-  orthogonal_transformation_i_c.set(@tactics.prove(@term_syntax.parse_term("(orthogonal_transformation : ((Cart[Real, _]) -> Cart[Real, _]) -> Bool)((I : (Cart[Real, _]) -> Cart[Real, _]))"), t2507))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_I", @tactics.prove(@term_syntax.parse_term("(orthogonal_transformation : ((Cart[Real, _]) -> Cart[Real, _]) -> Bool)((I : (Cart[Real, _]) -> Cart[Real, _]))"), t2507))
 }
-
-///|
-let orthogonal_transformation_i_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_I")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_I`
 pub fn orthogonal_transformation_i() -> @kernel.Thm {
-  orthogonal_transformation_i_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_I")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_NEGATION
 fn step_236() -> Unit raise {
   let t2508 = @simp.rewrite_tac(@list.List([orthogonal_transformation(), @vectors.linear_negation(), @vectors.dot_lneg(), @vectors.dot_rneg(), @calc_int.real_neg_neg()]))
-  orthogonal_transformation_negation_c.set(@tactics.prove(@term_syntax.parse_term("(orthogonal_transformation : ((Cart[Real, _]) -> Cart[Real, _]) -> Bool)((op_minus_minus : (Cart[Real, _]) -> Cart[Real, _]))"), t2508))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_NEGATION", @tactics.prove(@term_syntax.parse_term("(orthogonal_transformation : ((Cart[Real, _]) -> Cart[Real, _]) -> Bool)((op_minus_minus : (Cart[Real, _]) -> Cart[Real, _]))"), t2508))
 }
-
-///|
-let orthogonal_transformation_negation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_NEGATION")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_NEGATION`
 pub fn orthogonal_transformation_negation() -> @kernel.Thm {
-  orthogonal_transformation_negation_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_NEGATION")
 }
 
 ///|
@@ -6611,16 +5909,13 @@ fn step_237() -> Unit raise {
   }, x2513), @list.List([@equal.gsym(@class.eta_ax())]))
   let t2509 = @simp.rewrite_tac(@list.List([@trivia.i_def()]))
   let t2542 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2509), t2514), @tactics.eq_tac), @tactics.strip_tac), t2515), t2522), t2523), t2527), t2528), t2535), t2536), t2537), t2538), t2539), t2540), t2541)
-  orthogonal_transformation_1_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) == (f == (I : (Cart[Real, N]) -> Cart[Real, N]) || f == (op_minus_minus : (Cart[Real, N]) -> Cart[Real, N]))"), t2542))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_1_GEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) == (f == (I : (Cart[Real, N]) -> Cart[Real, N]) || f == (op_minus_minus : (Cart[Real, N]) -> Cart[Real, N]))"), t2542))
 }
-
-///|
-let orthogonal_transformation_1_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_1_GEN")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_1_GEN`
 pub fn orthogonal_transformation_1_gen() -> @kernel.Thm {
-  orthogonal_transformation_1_gen_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_1_GEN")
 }
 
 ///|
@@ -6631,16 +5926,13 @@ fn step_238() -> Unit raise {
   let t2544 = @simp.rewrite_tac(@list.List([@vectors.matrix_eq(), @class.fun_eq_thm()]))
   let t2543 = @simp.simp_tac(@list.List([orthogonal_transformation_1_gen()]))
   let t2547 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_matrix_transformation()])), t2543), t2544), t2545), t2546)
-  orthogonal_matrix_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(m) == (m == (mat : (Num) -> Cart[Cart[Real, N], N])(1) || m == -(mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t2547))
+  thm_store.set("ORTHOGONAL_MATRIX_1", @tactics.prove(@term_syntax.parse_term("∀ m : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(m) == (m == (mat : (Num) -> Cart[Cart[Real, N], N])(1) || m == -(mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t2547))
 }
-
-///|
-let orthogonal_matrix_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_1")
 
 ///|
 /// `ORTHOGONAL_MATRIX_1`
 pub fn orthogonal_matrix_1() -> @kernel.Thm {
-  orthogonal_matrix_1_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_1")
 }
 
 ///|
@@ -6662,16 +5954,13 @@ fn step_239() -> Unit raise {
   let t2549 = @simp.rewrite_tac(@list.List([@vectors.symmetric_matrix()]))
   let t2548 = @tactics.match_mp_tac(@vectors.matrix_inv_unique_strong())
   let t2563 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2548), t2549), t2550), t2551), t2552), t2553), t2554), t2555), t2556), t2557), t2558), t2560), t2562)
-  matrix_inv_orthogonal_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ U : Cart[Cart[Real, N], N], ∀ A : Cart[Cart[Real, M], N], orthogonal_matrix(U) → matrix_inv(matrix_mul(U, A)) == matrix_mul(matrix_inv(A), matrix_inv(U))"), t2563))
+  thm_store.set("MATRIX_INV_ORTHOGONAL_LMUL", @tactics.prove(@term_syntax.parse_term("∀ U : Cart[Cart[Real, N], N], ∀ A : Cart[Cart[Real, M], N], orthogonal_matrix(U) → matrix_inv(matrix_mul(U, A)) == matrix_mul(matrix_inv(A), matrix_inv(U))"), t2563))
 }
-
-///|
-let matrix_inv_orthogonal_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_INV_ORTHOGONAL_LMUL")
 
 ///|
 /// `MATRIX_INV_ORTHOGONAL_LMUL`
 pub fn matrix_inv_orthogonal_lmul() -> @kernel.Thm {
-  matrix_inv_orthogonal_lmul_c.get()
+  thm_store.get("MATRIX_INV_ORTHOGONAL_LMUL")
 }
 
 ///|
@@ -6680,16 +5969,13 @@ fn step_240() -> Unit raise {
   let t2565 = @simp.simp_tac(@list.List([@vectors.transp_matrix_inv(), @vectors.matrix_transp_mul(), matrix_inv_orthogonal_lmul()]))
   let t2564 = @equal.gsym(orthogonal_matrix_transp())
   let t2566 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@vectors.transp_eq()), t2564])), t2565)
-  matrix_inv_orthogonal_rmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ U : Cart[Cart[Real, M], M], ∀ A : Cart[Cart[Real, M], N], orthogonal_matrix(U) → matrix_inv(matrix_mul(A, U)) == matrix_mul(matrix_inv(U), matrix_inv(A))"), t2566))
+  thm_store.set("MATRIX_INV_ORTHOGONAL_RMUL", @tactics.prove(@term_syntax.parse_term("∀ U : Cart[Cart[Real, M], M], ∀ A : Cart[Cart[Real, M], N], orthogonal_matrix(U) → matrix_inv(matrix_mul(A, U)) == matrix_mul(matrix_inv(U), matrix_inv(A))"), t2566))
 }
-
-///|
-let matrix_inv_orthogonal_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_INV_ORTHOGONAL_RMUL")
 
 ///|
 /// `MATRIX_INV_ORTHOGONAL_RMUL`
 pub fn matrix_inv_orthogonal_rmul() -> @kernel.Thm {
-  matrix_inv_orthogonal_rmul_c.get()
+  thm_store.get("MATRIX_INV_ORTHOGONAL_RMUL")
 }
 
 ///|
@@ -6722,16 +6008,13 @@ fn step_241() -> Unit raise {
   }))
   let t2586 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_transformation()])), t2573), t2574), t2577), t2578), t2579), t2585])
   let t2587 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @trivia.i_thm(), @trivia.o_thm()]))), @tactics.eq_tac), t2586)
-  orthogonal_transformation_eq_adjoint_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && o(adjoint(f), f) == I)"), t2587))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_LEFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && o(adjoint(f), f) == I)"), t2587))
 }
-
-///|
-let orthogonal_transformation_eq_adjoint_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_LEFT")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_LEFT`
 pub fn orthogonal_transformation_eq_adjoint_left() -> @kernel.Thm {
-  orthogonal_transformation_eq_adjoint_left_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_LEFT")
 }
 
 ///|
@@ -6739,32 +6022,26 @@ pub fn orthogonal_transformation_eq_adjoint_left() -> @kernel.Thm {
 fn step_242() -> Unit raise {
   let t2588 = @meson.meson_tac(@list.List([@vectors.adjoint_linear(), @vectors.linear_inverse_left()]))
   let t2589 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([orthogonal_transformation_eq_adjoint_left()]))), t2588)
-  orthogonal_transformation_eq_adjoint_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && o(f, adjoint(f)) == I)"), t2589))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && o(f, adjoint(f)) == I)"), t2589))
 }
-
-///|
-let orthogonal_transformation_eq_adjoint_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_RIGHT")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_RIGHT`
 pub fn orthogonal_transformation_eq_adjoint_right() -> @kernel.Thm {
-  orthogonal_transformation_eq_adjoint_right_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT_RIGHT")
 }
 
 ///|
 /// ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT
 fn step_243() -> Unit raise {
   let t2590 = @meson.meson_tac(@list.List([orthogonal_transformation_eq_adjoint_left(), orthogonal_transformation_eq_adjoint_right()]))
-  orthogonal_transformation_eq_adjoint_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && o(adjoint(f), f) == I && o(f, adjoint(f)) == I)"), t2590))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (linear(f) && o(adjoint(f), f) == I && o(f, adjoint(f)) == I)"), t2590))
 }
-
-///|
-let orthogonal_transformation_eq_adjoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT`
 pub fn orthogonal_transformation_eq_adjoint() -> @kernel.Thm {
-  orthogonal_transformation_eq_adjoint_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_EQ_ADJOINT")
 }
 
 ///|
@@ -6773,16 +6050,13 @@ fn step_244() -> Unit raise {
   let t2592 = @meson.meson_tac(@list.List([@vectors.adjoint_linear(), @vectors.linear_inverse_left()]))
   let t2591 = @simp.simp_tac(@list.List([@vectors.adjoint_adjoint(), @vectors.adjoint_linear()]))
   let t2593 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_transformation_eq_adjoint_left()])), t2591), t2592)
-  orthogonal_transformation_adjoint_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → orthogonal_transformation(adjoint(f))"), t2593))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_ADJOINT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → orthogonal_transformation(adjoint(f))"), t2593))
 }
-
-///|
-let orthogonal_transformation_adjoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_ADJOINT")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_ADJOINT`
 pub fn orthogonal_transformation_adjoint() -> @kernel.Thm {
-  orthogonal_transformation_adjoint_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_ADJOINT")
 }
 
 ///|
@@ -6820,16 +6094,13 @@ fn step_246() -> Unit raise {
   let t2596 = @tactics.match_mp_tac(@sets.sup_unique())
   let t2595 = @tactics.repeat_tac(@tactics.strip_tac)
   let t2608 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([orthogonal_transformation_v1(), @vectors.onorm()])), t2595), t2596), t2597), t2598), @tactics.eq_tac), t2599), t2606), t2607)
-  onorm_orthogonal_transformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → onorm(f) == real_of_num(1)"), t2608))
+  thm_store.set("ONORM_ORTHOGONAL_TRANSFORMATION", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → onorm(f) == real_of_num(1)"), t2608))
 }
-
-///|
-let onorm_orthogonal_transformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_ORTHOGONAL_TRANSFORMATION")
 
 ///|
 /// `ONORM_ORTHOGONAL_TRANSFORMATION`
 pub fn onorm_orthogonal_transformation() -> @kernel.Thm {
-  onorm_orthogonal_transformation_c.get()
+  thm_store.get("ONORM_ORTHOGONAL_TRANSFORMATION")
 }
 
 ///|
@@ -6837,16 +6108,13 @@ pub fn onorm_orthogonal_transformation() -> @kernel.Thm {
 fn step_247() -> Unit raise {
   let t2609 = @simp.rewrite_tac(@list.List([onorm_orthogonal_transformation()]))
   let t2610 = @tactics.then_tac(@simp.rewrite_tac(@list.List([orthogonal_matrix_transformation()])), t2609)
-  onorm_orthogonal_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) → onorm((x : Cart[Real, N]) => matrix_vector_mul(A, x)) == real_of_num(1)"), t2610))
+  thm_store.set("ONORM_ORTHOGONAL_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) → onorm((x : Cart[Real, N]) => matrix_vector_mul(A, x)) == real_of_num(1)"), t2610))
 }
-
-///|
-let onorm_orthogonal_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_ORTHOGONAL_MATRIX")
 
 ///|
 /// `ONORM_ORTHOGONAL_MATRIX`
 pub fn onorm_orthogonal_matrix() -> @kernel.Thm {
-  onorm_orthogonal_matrix_c.get()
+  thm_store.get("ONORM_ORTHOGONAL_MATRIX")
 }
 
 ///|
@@ -6877,32 +6145,26 @@ fn step_248() -> Unit raise {
     }
   })
   let t2631 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2614), t2628), t2629), t2630), @calc_rat.real_arith_tac)
-  scaling_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : Real, f(vec(0)) == vec(0) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], distance((f(x), f(y))) == c * distance((x, y))) → linear(f)"), t2631))
+  thm_store.set("SCALING_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ c : Real, f(vec(0)) == vec(0) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], distance((f(x), f(y))) == c * distance((x, y))) → linear(f)"), t2631))
 }
-
-///|
-let scaling_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SCALING_LINEAR")
 
 ///|
 /// `SCALING_LINEAR`
 pub fn scaling_linear() -> @kernel.Thm {
-  scaling_linear_c.get()
+  thm_store.get("SCALING_LINEAR")
 }
 
 ///|
 /// ISOMETRY_LINEAR
 fn step_249() -> Unit raise {
   let t2632 = @meson.meson_tac(@list.List([scaling_linear(), @realax.real_mul_lid()]))
-  isometry_linear_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], f(vec(0)) == vec(0) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], distance((f(x), f(y))) == distance((x, y))) → linear(f)"), t2632))
+  thm_store.set("ISOMETRY_LINEAR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], f(vec(0)) == vec(0) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], distance((f(x), f(y))) == distance((x, y))) → linear(f)"), t2632))
 }
-
-///|
-let isometry_linear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMETRY_LINEAR")
 
 ///|
 /// `ISOMETRY_LINEAR`
 pub fn isometry_linear() -> @kernel.Thm {
-  isometry_linear_c.get()
+  thm_store.get("ISOMETRY_LINEAR")
 }
 
 ///|
@@ -6914,16 +6176,13 @@ fn step_250() -> Unit raise {
   let t2634 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("(a : Cart[Real, N]) + ((x : Cart[Real, N]) - a) == x"))]))
   let t2633 = @tactics.exists_tac(@term_syntax.parse_term("(x : Cart[Real, M]) => (f : (Cart[Real, M]) -> Cart[Real, N])(x) - f(vec(0))"))
   let t2638 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2633), t2634), t2635), t2636), t2637)
-  isometry_imp_affinity_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], distance((f(x), f(y))) == distance((x, y))) → (∃ h : (Cart[Real, M]) -> Cart[Real, N], linear(h) && (∀ x : Cart[Real, M], f(x) == f(vec(0)) + h(x)))"), t2638))
+  thm_store.set("ISOMETRY_IMP_AFFINITY", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], distance((f(x), f(y))) == distance((x, y))) → (∃ h : (Cart[Real, M]) -> Cart[Real, N], linear(h) && (∀ x : Cart[Real, M], f(x) == f(vec(0)) + h(x)))"), t2638))
 }
-
-///|
-let isometry_imp_affinity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMETRY_IMP_AFFINITY")
 
 ///|
 /// `ISOMETRY_IMP_AFFINITY`
 pub fn isometry_imp_affinity() -> @kernel.Thm {
-  isometry_imp_affinity_c.get()
+  thm_store.get("ISOMETRY_IMP_AFFINITY")
 }
 
 ///|
@@ -7020,34 +6279,25 @@ fn step_251() -> Unit raise {
     }
   })
   let t2704 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2642), t2703)
-  orthogonality_preserving_imp_scaling_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], orthogonal(x, y) → orthogonal(f(x), f(y))) → (∃ c : Real, real_of_num(0) <= c && (∀ x : Cart[Real, M], norm(f(x)) == c * norm(x)))"), t2704))
+  thm_store.set("ORTHOGONALITY_PRESERVING_IMP_SCALING", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], linear(f) && (∀ x : Cart[Real, M], ∀ y : Cart[Real, M], orthogonal(x, y) → orthogonal(f(x), f(y))) → (∃ c : Real, real_of_num(0) <= c && (∀ x : Cart[Real, M], norm(f(x)) == c * norm(x)))"), t2704))
 }
-
-///|
-let orthogonality_preserving_imp_scaling_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONALITY_PRESERVING_IMP_SCALING")
 
 ///|
 /// `ORTHOGONALITY_PRESERVING_IMP_SCALING`
 pub fn orthogonality_preserving_imp_scaling() -> @kernel.Thm {
-  orthogonality_preserving_imp_scaling_c.get()
+  thm_store.get("ORTHOGONALITY_PRESERVING_IMP_SCALING")
 }
-
-///|
-let orthogonality_preserving_eq_similarity_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT")
 
 ///|
 /// `ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT`
 pub fn orthogonality_preserving_eq_similarity_alt() -> @kernel.Thm {
-  orthogonality_preserving_eq_similarity_alt_c.get()
+  thm_store.get("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT")
 }
-
-///|
-let orthogonality_preserving_eq_similarity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY")
 
 ///|
 /// `ORTHOGONALITY_PRESERVING_EQ_SIMILARITY`
 pub fn orthogonality_preserving_eq_similarity() -> @kernel.Thm {
-  orthogonality_preserving_eq_similarity_c.get()
+  thm_store.get("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY")
 }
 
 ///|
@@ -7084,8 +6334,8 @@ fn step_252() -> Unit raise {
   let (orthogonality_preserving_eq_similarity_alt, orthogonality_preserving_eq_similarity) = @bool.conj_pair((fn(x2705 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2705.0, x2705.1)
   })(t2730))
-  orthogonality_preserving_eq_similarity_alt_c.set(orthogonality_preserving_eq_similarity_alt)
-  orthogonality_preserving_eq_similarity_c.set(orthogonality_preserving_eq_similarity)
+  thm_store.set("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY_ALT", orthogonality_preserving_eq_similarity_alt)
+  thm_store.set("ORTHOGONALITY_PRESERVING_EQ_SIMILARITY", orthogonality_preserving_eq_similarity)
 }
 
 ///|
@@ -7106,16 +6356,13 @@ fn step_253() -> Unit raise {
   let t2732 = @simp.asm_simp_tac(@list.List([isometry_linear()]))
   let t2731 = @list.List([@meson.meson_tac(@list.List([@vectors.linear_0(), @vectors.linear_sub(), @vectors.dist()])), @tactics.strip_tac])
   let t2743 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([orthogonal_transformation_v1()]))), @tactics.eq_tac), t2731), t2732), t2733), t2741), t2742)
-  orthogonal_transformation_isometry_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (f(vec(0)) == vec(0) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], distance((f(x), f(y))) == distance((x, y))))"), t2743))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_ISOMETRY", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) == (f(vec(0)) == vec(0) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], distance((f(x), f(y))) == distance((x, y))))"), t2743))
 }
-
-///|
-let orthogonal_transformation_isometry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_ISOMETRY")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_ISOMETRY`
 pub fn orthogonal_transformation_isometry() -> @kernel.Thm {
-  orthogonal_transformation_isometry_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_ISOMETRY")
 }
 
 ///|
@@ -7172,16 +6419,13 @@ fn step_254() -> Unit raise {
   let t2760 = @simp.rewrite_tac(@list.List([orthogonal_transformation_isometry()]))
   let t2759 = @tactics.exists_tac(@term_syntax.parse_term("(x : Cart[Real, N]) => if x == vec(0) { vec(0) } else { op_pct(norm(x), (f : (Cart[Real, N]) -> Cart[Real, N])(op_pct(inv(norm(x)), x))) }"))
   let t2787 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2759), t2760), t2761), @tactics.conj_tac), t2762), t2763), t2764), t2765), t2766), t2767), t2768), t2769), t2770), t2771), t2772), t2779), t2780), t2781), t2782), t2783), t2784), t2785), t2786)
-  isometry_sphere_extend_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], (∀ x : Cart[Real, N], norm(x) == real_of_num(1) → norm(f(x)) == real_of_num(1)) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], norm(x) == real_of_num(1) && norm(y) == real_of_num(1) → distance((f(x), f(y))) == distance((x, y))) → (∃ g : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(g) && (∀ x : Cart[Real, N], norm(x) == real_of_num(1) → g(x) == f(x)))"), t2787))
+  thm_store.set("ISOMETRY_SPHERE_EXTEND", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], (∀ x : Cart[Real, N], norm(x) == real_of_num(1) → norm(f(x)) == real_of_num(1)) && (∀ x : Cart[Real, N], ∀ y : Cart[Real, N], norm(x) == real_of_num(1) && norm(y) == real_of_num(1) → distance((f(x), f(y))) == distance((x, y))) → (∃ g : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(g) && (∀ x : Cart[Real, N], norm(x) == real_of_num(1) → g(x) == f(x)))"), t2787))
 }
-
-///|
-let isometry_sphere_extend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMETRY_SPHERE_EXTEND")
 
 ///|
 /// `ISOMETRY_SPHERE_EXTEND`
 pub fn isometry_sphere_extend() -> @kernel.Thm {
-  isometry_sphere_extend_c.get()
+  thm_store.get("ISOMETRY_SPHERE_EXTEND")
 }
 
 ///|
@@ -7221,16 +6465,13 @@ fn step_255() -> Unit raise {
     })(t2791(x2792))
   })
   let t2815 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2793), t2799), t2800), t2801), t2802), t2803), @tactics.strip_tac), t2805), t2806), @tactics.disch_tac), t2807), t2808), t2809), t2810), t2811), @tactics.conj_tac), t2812), t2813), t2814)
-  orthogonal_transformation_inverse_o_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∃ g : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(g) && o(g, f) == I && o(f, g) == I)"), t2815))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_INVERSE_o", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∃ g : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(g) && o(g, f) == I && o(f, g) == I)"), t2815))
 }
-
-///|
-let orthogonal_transformation_inverse_o_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_INVERSE_o")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_INVERSE_o`
 pub fn orthogonal_transformation_inverse_o() -> @kernel.Thm {
-  orthogonal_transformation_inverse_o_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_INVERSE_o")
 }
 
 ///|
@@ -7246,32 +6487,26 @@ fn step_256() -> Unit raise {
       }
     })(t2819(x2820))
   })), t2821)
-  orthogonal_transformation_inverse_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∃ g : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(g) && (∀ x : Cart[Real, N], g(f(x)) == x) && (∀ y : Cart[Real, N], f(g(y)) == y))"), t2822))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_INVERSE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → (∃ g : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(g) && (∀ x : Cart[Real, N], g(f(x)) == x) && (∀ y : Cart[Real, N], f(g(y)) == y))"), t2822))
 }
-
-///|
-let orthogonal_transformation_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_INVERSE")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_INVERSE`
 pub fn orthogonal_transformation_inverse() -> @kernel.Thm {
-  orthogonal_transformation_inverse_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_INVERSE")
 }
 
 ///|
 /// ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT
 fn step_257() -> Unit raise {
   let t2823 = @simp.simp_tac(@list.List([orthogonal_transformation_v1(), @vectors.onorm(), @trivia.o_def()]))
-  onorm_compose_orthogonal_transformation_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ g : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(f) → onorm(o(f, g)) == onorm(g)"), t2823))
+  thm_store.set("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ g : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(f) → onorm(o(f, g)) == onorm(g)"), t2823))
 }
-
-///|
-let onorm_compose_orthogonal_transformation_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT")
 
 ///|
 /// `ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT`
 pub fn onorm_compose_orthogonal_transformation_left() -> @kernel.Thm {
-  onorm_compose_orthogonal_transformation_left_c.get()
+  thm_store.get("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_LEFT")
 }
 
 ///|
@@ -7298,16 +6533,13 @@ fn step_258() -> Unit raise {
   })
   let t2824 = @simp.rewrite_tac(@list.List([@vectors.onorm(), @trivia.o_def()]))
   let t2839 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2824), t2830), t2834), t2835), t2836), t2837), @tactics.ap_term_tac), t2838)
-  onorm_compose_orthogonal_transformation_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ g : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(g) → onorm(o(f, g)) == onorm(f)"), t2839))
+  thm_store.set("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ g : (Cart[Real, _]) -> Cart[Real, _], orthogonal_transformation(g) → onorm(o(f, g)) == onorm(f)"), t2839))
 }
-
-///|
-let onorm_compose_orthogonal_transformation_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT")
 
 ///|
 /// `ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT`
 pub fn onorm_compose_orthogonal_transformation_right() -> @kernel.Thm {
-  onorm_compose_orthogonal_transformation_right_c.get()
+  thm_store.get("ONORM_COMPOSE_ORTHOGONAL_TRANSFORMATION_RIGHT")
 }
 
 ///|
@@ -7417,16 +6649,13 @@ fn step_259() -> Unit raise {
       })(x2881))
     })(x2882)(x2882)
   }), t2883), t2890), t2891), t2892), t2893), t2894), @tactics.disch_tac), t2895), t2896), t2904), t2905), t2906), t2907)
-  sqnorm_le_max_eigenvector_span_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ b : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Real, ∀ x : Cart[Real, N], ∀ l : Real, linear(f) && pairwise(orthogonal, b) && (∀ x : Cart[Real, N], IN(x, b) → f(x) == op_pct(c(x), x) && pow(c(x), 2) <= l) && IN(x, span(b)) → pow(norm(f(x)), 2) <= l * pow(norm(x), 2)"), t2908))
+  thm_store.set("SQNORM_LE_MAX_EIGENVECTOR_SPAN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ b : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Real, ∀ x : Cart[Real, N], ∀ l : Real, linear(f) && pairwise(orthogonal, b) && (∀ x : Cart[Real, N], IN(x, b) → f(x) == op_pct(c(x), x) && pow(c(x), 2) <= l) && IN(x, span(b)) → pow(norm(f(x)), 2) <= l * pow(norm(x), 2)"), t2908))
 }
-
-///|
-let sqnorm_le_max_eigenvector_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQNORM_LE_MAX_EIGENVECTOR_SPAN")
 
 ///|
 /// `SQNORM_LE_MAX_EIGENVECTOR_SPAN`
 pub fn sqnorm_le_max_eigenvector_span() -> @kernel.Thm {
-  sqnorm_le_max_eigenvector_span_c.get()
+  thm_store.get("SQNORM_LE_MAX_EIGENVECTOR_SPAN")
 }
 
 ///|
@@ -7465,16 +6694,13 @@ fn step_260() -> Unit raise {
   let t2911 = @list.List([@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@vectors.span_empty(), @sets.in_sing()])), t2910), @tactics.strip_tac])
   let t2909 = @class.asm_cases_tac(@term_syntax.parse_term("(b : (Cart[Real, N]) -> Bool) == {}"))
   let t2936 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2909), t2911), t2913), @tactics.conj_tac), t2917), t2918), t2923), t2924), t2925), @tactics.disch_tac), t2932), t2933), @tactics.strip_tac), t2934), t2935), @calc_rat.asm_real_arith_tac)
-  norm_le_max_eigenvector_span_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ b : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Real, ∀ x : Cart[Real, N], ∀ l : Real, linear(f) && pairwise(orthogonal, b) && (∀ x : Cart[Real, N], IN(x, b) → f(x) == op_pct(c(x), x) && abs(c(x)) <= l) && IN(x, span(b)) → norm(f(x)) <= l * norm(x)"), t2936))
+  thm_store.set("NORM_LE_MAX_EIGENVECTOR_SPAN", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ b : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Real, ∀ x : Cart[Real, N], ∀ l : Real, linear(f) && pairwise(orthogonal, b) && (∀ x : Cart[Real, N], IN(x, b) → f(x) == op_pct(c(x), x) && abs(c(x)) <= l) && IN(x, span(b)) → norm(f(x)) <= l * norm(x)"), t2936))
 }
-
-///|
-let norm_le_max_eigenvector_span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_LE_MAX_EIGENVECTOR_SPAN")
 
 ///|
 /// `NORM_LE_MAX_EIGENVECTOR_SPAN`
 pub fn norm_le_max_eigenvector_span() -> @kernel.Thm {
-  norm_le_max_eigenvector_span_c.get()
+  thm_store.get("NORM_LE_MAX_EIGENVECTOR_SPAN")
 }
 
 ///|
@@ -7516,16 +6742,13 @@ fn step_261() -> Unit raise {
   let t2945 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@vectors.span_empty()])), t2938), t2941), t2942), t2943), t2944])
   let t2937 = @class.asm_cases_tac(@term_syntax.parse_term("(b : (Cart[Real, N]) -> Bool) == {}"))
   let t2969 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2937), t2945), @tactics.conj_tac), t2968)
-  onorm_eq_max_eigenvector_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ b : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Real, linear(f) && pairwise(orthogonal, b) && span(b) == UNIV && !IN(vec(0), b) && (∀ x : Cart[Real, N], IN(x, b) → f(x) == op_pct(c(x), x)) → onorm(f) == sup({abs(c((x : Cart[Real, N]))) | IN(x, b)})"), t2969))
+  thm_store.set("ONORM_EQ_MAX_EIGENVECTOR", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ b : (Cart[Real, N]) -> Bool, ∀ c : (Cart[Real, N]) -> Real, linear(f) && pairwise(orthogonal, b) && span(b) == UNIV && !IN(vec(0), b) && (∀ x : Cart[Real, N], IN(x, b) → f(x) == op_pct(c(x), x)) → onorm(f) == sup({abs(c((x : Cart[Real, N]))) | IN(x, b)})"), t2969))
 }
-
-///|
-let onorm_eq_max_eigenvector_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_EQ_MAX_EIGENVECTOR")
 
 ///|
 /// `ONORM_EQ_MAX_EIGENVECTOR`
 pub fn onorm_eq_max_eigenvector() -> @kernel.Thm {
-  onorm_eq_max_eigenvector_c.get()
+  thm_store.get("ONORM_EQ_MAX_EIGENVECTOR")
 }
 
 ///|
@@ -7541,16 +6764,13 @@ fn step_262() -> Unit raise {
     }
   })
   let t2977 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2973), t2974), t2975), t2976)
-  onorm_orthogonal_matrix_mul_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_mul(P, A), x)) == onorm((x : Cart[Real, N]) => matrix_vector_mul(A, x))"), t2977))
+  thm_store.set("ONORM_ORTHOGONAL_MATRIX_MUL_LEFT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_mul(P, A), x)) == onorm((x : Cart[Real, N]) => matrix_vector_mul(A, x))"), t2977))
 }
-
-///|
-let onorm_orthogonal_matrix_mul_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_ORTHOGONAL_MATRIX_MUL_LEFT")
 
 ///|
 /// `ONORM_ORTHOGONAL_MATRIX_MUL_LEFT`
 pub fn onorm_orthogonal_matrix_mul_left() -> @kernel.Thm {
-  onorm_orthogonal_matrix_mul_left_c.get()
+  thm_store.get("ONORM_ORTHOGONAL_MATRIX_MUL_LEFT")
 }
 
 ///|
@@ -7566,16 +6786,13 @@ fn step_263() -> Unit raise {
     }
   })
   let t2985 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2981), t2982), t2983), t2984)
-  onorm_orthogonal_matrix_mul_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_mul(A, P), x)) == onorm((x : Cart[Real, N]) => matrix_vector_mul(A, x))"), t2985))
+  thm_store.set("ONORM_ORTHOGONAL_MATRIX_MUL_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], orthogonal_matrix(P) → onorm((x : Cart[Real, N]) => matrix_vector_mul(matrix_mul(A, P), x)) == onorm((x : Cart[Real, N]) => matrix_vector_mul(A, x))"), t2985))
 }
-
-///|
-let onorm_orthogonal_matrix_mul_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_ORTHOGONAL_MATRIX_MUL_RIGHT")
 
 ///|
 /// `ONORM_ORTHOGONAL_MATRIX_MUL_RIGHT`
 pub fn onorm_orthogonal_matrix_mul_right() -> @kernel.Thm {
-  onorm_orthogonal_matrix_mul_right_c.get()
+  thm_store.get("ONORM_ORTHOGONAL_MATRIX_MUL_RIGHT")
 }
 
 ///|
@@ -7592,16 +6809,13 @@ fn step_264() -> Unit raise {
     })(@equal.sym(x2989))
   })
   let t2993 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2990), t2991), t2992)
-  onorm_diagonalized_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ D : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(P) && (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(P), (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(D, P)) == A → (onorm : ((Cart[Real, N]) -> Cart[Real, N]) -> Real)((x : Cart[Real, N]) => (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x)) == sup({abs((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, (i : Num)), i)) | 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))})"), t2993))
+  thm_store.set("ONORM_DIAGONALIZED_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ D : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(P) && (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(P), (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(D, P)) == A → (onorm : ((Cart[Real, N]) -> Cart[Real, N]) -> Real)((x : Cart[Real, N]) => (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x)) == sup({abs((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, (i : Num)), i)) | 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))})"), t2993))
 }
-
-///|
-let onorm_diagonalized_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_DIAGONALIZED_MATRIX")
 
 ///|
 /// `ONORM_DIAGONALIZED_MATRIX`
 pub fn onorm_diagonalized_matrix() -> @kernel.Thm {
-  onorm_diagonalized_matrix_c.get()
+  thm_store.get("ONORM_DIAGONALIZED_MATRIX")
 }
 
 ///|
@@ -7614,16 +6828,13 @@ fn step_265() -> Unit raise {
   let t2995 = @tactics.match_mp_tac(@real.sqrt_unique())
   let t2994 = @tactics.conv_tac(@equal.sym_conv)
   let t3000 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2994), t2995), t2996), t2997), t2998), t2999)
-  onorm_diagonalized_covariance_matrix_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ D : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(P) && (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(P), (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(D, P)) == (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A), A) → (onorm : ((Cart[Real, N]) -> Cart[Real, N]) -> Real)((x : Cart[Real, N]) => (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x)) == sqrt(sup({abs((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, (i : Num)), i)) | 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))}))"), t3000))
+  thm_store.set("ONORM_DIAGONALIZED_COVARIANCE_MATRIX", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, N], N], ∀ D : Cart[Cart[Real, N], N], ∀ P : Cart[Cart[Real, N], N], (orthogonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(P) && (diagonal_matrix : (Cart[Cart[Real, N], N]) -> Bool)(D) && (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(P), (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(D, P)) == (matrix_mul : (Cart[Cart[Real, N], N], Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])((transp : (Cart[Cart[Real, N], N]) -> Cart[Cart[Real, N], N])(A), A) → (onorm : ((Cart[Real, N]) -> Cart[Real, N]) -> Real)((x : Cart[Real, N]) => (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, x)) == sqrt(sup({abs((op_dollar : (Cart[Real, N], Num) -> Real)((op_dollar : (Cart[Cart[Real, N], N], Num) -> Cart[Real, N])(D, (i : Num)), i)) | 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))}))"), t3000))
 }
-
-///|
-let onorm_diagonalized_covariance_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONORM_DIAGONALIZED_COVARIANCE_MATRIX")
 
 ///|
 /// `ONORM_DIAGONALIZED_COVARIANCE_MATRIX`
 pub fn onorm_diagonalized_covariance_matrix() -> @kernel.Thm {
-  onorm_diagonalized_covariance_matrix_c.get()
+  thm_store.get("ONORM_DIAGONALIZED_COVARIANCE_MATRIX")
 }
 
 ///|
@@ -7688,16 +6899,13 @@ fn step_266() -> Unit raise {
     })(t3004(x3005))
   })
   let t3047 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3006), t3007), t3008), t3010), t3011), t3012), t3024), t3025), t3026), t3027), t3028), t3029), t3030), t3031), @tactics.conj_tac), t3046)
-  orthogonal_matrix_exists_basis_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], norm(a) == real_of_num(1) → (∃ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) && matrix_vector_mul(A, basis(1)) == a)"), t3047))
+  thm_store.set("ORTHOGONAL_MATRIX_EXISTS_BASIS", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], norm(a) == real_of_num(1) → (∃ A : Cart[Cart[Real, N], N], orthogonal_matrix(A) && matrix_vector_mul(A, basis(1)) == a)"), t3047))
 }
-
-///|
-let orthogonal_matrix_exists_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_MATRIX_EXISTS_BASIS")
 
 ///|
 /// `ORTHOGONAL_MATRIX_EXISTS_BASIS`
 pub fn orthogonal_matrix_exists_basis() -> @kernel.Thm {
-  orthogonal_matrix_exists_basis_c.get()
+  thm_store.get("ORTHOGONAL_MATRIX_EXISTS_BASIS")
 }
 
 ///|
@@ -7719,16 +6927,13 @@ fn step_267() -> Unit raise {
   let t3049 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(a : Cart[Real, N])"), orthogonal_matrix_exists_basis()))
   let t3048 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(b : Cart[Real, N])"), orthogonal_matrix_exists_basis()))
   let t3061 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3048), t3049), t3050), t3052), t3054), t3055), t3056), t3057), t3058), @tactics.ap_term_tac), t3059), t3060)
-  orthogonal_transformation_exists_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], norm(a) == real_of_num(1) && norm(b) == real_of_num(1) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && f(a) == b)"), t3061))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_EXISTS_1", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], norm(a) == real_of_num(1) && norm(b) == real_of_num(1) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && f(a) == b)"), t3061))
 }
-
-///|
-let orthogonal_transformation_exists_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_EXISTS_1")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_EXISTS_1`
 pub fn orthogonal_transformation_exists_1() -> @kernel.Thm {
-  orthogonal_transformation_exists_1_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_EXISTS_1")
 }
 
 ///|
@@ -7772,16 +6977,13 @@ fn step_268() -> Unit raise {
   let t3063 = @simp.asm_simp_tac(@list.List([@vectors.norm_0(), @vectors.norm_eq_0()]))
   let t3062 = @class.asm_cases_tac(@term_syntax.parse_term("(b : Cart[Real, N]) == vec(0)"))
   let t3091 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3062), t3063), t3064), t3065), t3066), @tactics.disch_tac), t3068), t3069), t3070), t3071), t3072), t3079), t3080), t3088), t3089), t3090)
-  orthogonal_transformation_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], norm(a) == norm(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && f(a) == b)"), t3091))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], norm(a) == norm(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && f(a) == b)"), t3091))
 }
-
-///|
-let orthogonal_transformation_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_EXISTS")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_EXISTS`
 pub fn orthogonal_transformation_exists() -> @kernel.Thm {
-  orthogonal_transformation_exists_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_EXISTS")
 }
 
 ///|
@@ -8014,16 +7216,13 @@ fn step_269() -> Unit raise {
       })(x3237))
     })(x3238)(x3238)
   }), t3239), t3240), @tactics.ants_tac), t3252)
-  orthogonal_transformation_into_subspace_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, subspace(s) && subspace(t) && dim(s) <= dim(t) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && SUBSET(IMAGE(f, s), t))"), t3253))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_INTO_SUBSPACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, subspace(s) && subspace(t) && dim(s) <= dim(t) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && SUBSET(IMAGE(f, s), t))"), t3253))
 }
-
-///|
-let orthogonal_transformation_into_subspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_INTO_SUBSPACE")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_INTO_SUBSPACE`
 pub fn orthogonal_transformation_into_subspace() -> @kernel.Thm {
-  orthogonal_transformation_into_subspace_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_INTO_SUBSPACE")
 }
 
 ///|
@@ -8065,62 +7264,50 @@ fn step_270() -> Unit raise {
   let t3254 = @term_syntax.parse_term("(t : (Cart[Real, N]) -> Bool)")
   let t3255 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(s : (Cart[Real, N]) -> Bool)"), t3254]), orthogonal_transformation_into_subspace()))
   let t3279 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3255), t3256), t3257), t3258), @tactics.strip_tac), t3259), t3263), t3278)
-  orthogonal_transformation_onto_subspace_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, subspace(s) && subspace(t) && dim(s) == dim(t) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && IMAGE(f, s) == t)"), t3279))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_ONTO_SUBSPACE", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ t : (Cart[Real, N]) -> Bool, subspace(s) && subspace(t) && dim(s) == dim(t) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && IMAGE(f, s) == t)"), t3279))
 }
-
-///|
-let orthogonal_transformation_onto_subspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_ONTO_SUBSPACE")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_ONTO_SUBSPACE`
 pub fn orthogonal_transformation_onto_subspace() -> @kernel.Thm {
-  orthogonal_transformation_onto_subspace_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_ONTO_SUBSPACE")
 }
 
 ///|
 /// rotation_matrix
 fn step_271() -> Unit raise {
-  rotation_matrix_c.set(@pair.new_definition(@term_syntax.parse_term("(rotation_matrix : (Cart[Cart[Real, _], _]) -> Bool)((Q : Cart[Cart[Real, _], _])) == (orthogonal_matrix(Q) && det(Q) == real_of_num(1))")))
+  thm_store.set("rotation_matrix", @pair.new_definition(@term_syntax.parse_term("(rotation_matrix : (Cart[Cart[Real, _], _]) -> Bool)((Q : Cart[Cart[Real, _], _])) == (orthogonal_matrix(Q) && det(Q) == real_of_num(1))")))
 }
-
-///|
-let rotation_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rotation_matrix")
 
 ///|
 /// `rotation_matrix`
 pub fn rotation_matrix() -> @kernel.Thm {
-  rotation_matrix_c.get()
+  thm_store.get("rotation_matrix")
 }
 
 ///|
 /// rotoinversion_matrix
 fn step_272() -> Unit raise {
-  rotoinversion_matrix_c.set(@pair.new_definition(@term_syntax.parse_term("(rotoinversion_matrix : (Cart[Cart[Real, _], _]) -> Bool)((Q : Cart[Cart[Real, _], _])) == (orthogonal_matrix(Q) && det(Q) == -real_of_num(1))")))
+  thm_store.set("rotoinversion_matrix", @pair.new_definition(@term_syntax.parse_term("(rotoinversion_matrix : (Cart[Cart[Real, _], _]) -> Bool)((Q : Cart[Cart[Real, _], _])) == (orthogonal_matrix(Q) && det(Q) == -real_of_num(1))")))
 }
-
-///|
-let rotoinversion_matrix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rotoinversion_matrix")
 
 ///|
 /// `rotoinversion_matrix`
 pub fn rotoinversion_matrix() -> @kernel.Thm {
-  rotoinversion_matrix_c.get()
+  thm_store.get("rotoinversion_matrix")
 }
 
 ///|
 /// ORTHOGONAL_ROTATION_OR_ROTOINVERSION
 fn step_273() -> Unit raise {
   let t3280 = @meson.meson_tac(@list.List([rotation_matrix(), rotoinversion_matrix(), det_orthogonal_matrix()]))
-  orthogonal_rotation_or_rotoinversion_c.set(@tactics.prove(@term_syntax.parse_term("∀ Q : Cart[Cart[Real, _], _], orthogonal_matrix(Q) == (rotation_matrix(Q) || rotoinversion_matrix(Q))"), t3280))
+  thm_store.set("ORTHOGONAL_ROTATION_OR_ROTOINVERSION", @tactics.prove(@term_syntax.parse_term("∀ Q : Cart[Cart[Real, _], _], orthogonal_matrix(Q) == (rotation_matrix(Q) || rotoinversion_matrix(Q))"), t3280))
 }
-
-///|
-let orthogonal_rotation_or_rotoinversion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_ROTATION_OR_ROTOINVERSION")
 
 ///|
 /// `ORTHOGONAL_ROTATION_OR_ROTOINVERSION`
 pub fn orthogonal_rotation_or_rotoinversion() -> @kernel.Thm {
-  orthogonal_rotation_or_rotoinversion_c.get()
+  thm_store.get("ORTHOGONAL_ROTATION_OR_ROTOINVERSION")
 }
 
 ///|
@@ -8143,16 +7330,13 @@ fn step_274() -> Unit raise {
   let t3282 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Cart[Cart[Real, N], N]) == mat(1)"))
   let t3281 = @simp.asm_simp_tac(@list.List([orthogonal_matrix_1(), rotation_matrix()]))
   let t3293 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3281), t3282), t3283), t3290), t3291), t3292)
-  rotation_matrix_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (rotation_matrix : (Cart[Cart[Real, N], N]) -> Bool)(m) == (m == (mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t3293))
+  thm_store.set("ROTATION_MATRIX_1", @tactics.prove(@term_syntax.parse_term("∀ m : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (rotation_matrix : (Cart[Cart[Real, N], N]) -> Bool)(m) == (m == (mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t3293))
 }
-
-///|
-let rotation_matrix_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_MATRIX_1")
 
 ///|
 /// `ROTATION_MATRIX_1`
 pub fn rotation_matrix_1() -> @kernel.Thm {
-  rotation_matrix_1_c.get()
+  thm_store.get("ROTATION_MATRIX_1")
 }
 
 ///|
@@ -8176,16 +7360,13 @@ fn step_275() -> Unit raise {
   let t3295 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Cart[Cart[Real, N], N]) == -mat(1)"))
   let t3294 = @simp.asm_simp_tac(@list.List([orthogonal_matrix_1(), rotoinversion_matrix()]))
   let t3307 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3294), t3295), t3296), t3297), t3304), t3305), t3306)
-  rotoinversion_matrix_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (rotoinversion_matrix : (Cart[Cart[Real, N], N]) -> Bool)(m) == (m == -(mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t3307))
+  thm_store.set("ROTOINVERSION_MATRIX_1", @tactics.prove(@term_syntax.parse_term("∀ m : Cart[Cart[Real, N], N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (rotoinversion_matrix : (Cart[Cart[Real, N], N]) -> Bool)(m) == (m == -(mat : (Num) -> Cart[Cart[Real, N], N])(1))"), t3307))
 }
-
-///|
-let rotoinversion_matrix_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTOINVERSION_MATRIX_1")
 
 ///|
 /// `ROTOINVERSION_MATRIX_1`
 pub fn rotoinversion_matrix_1() -> @kernel.Thm {
-  rotoinversion_matrix_1_c.get()
+  thm_store.get("ROTOINVERSION_MATRIX_1")
 }
 
 ///|
@@ -8193,16 +7374,13 @@ pub fn rotoinversion_matrix_1() -> @kernel.Thm {
 fn step_276() -> Unit raise {
   let t3308 = @tactics.conv_tac(@calc_rat.real_ring)
   let t3309 = @tactics.then_tac(@simp.rewrite_tac(@list.List([rotation_matrix(), orthogonal_matrix_2(), det_2()])), t3308)
-  rotation_matrix_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], rotation_matrix(A) == (pow(op_dollar(op_dollar(A, 1), 1), 2) + pow(op_dollar(op_dollar(A, 2), 1), 2) == real_of_num(1) && op_dollar(op_dollar(A, 1), 1) == op_dollar(op_dollar(A, 2), 2) && op_dollar(op_dollar(A, 1), 2) == -op_dollar(op_dollar(A, 2), 1))"), t3309))
+  thm_store.set("ROTATION_MATRIX_2", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 2], 2], rotation_matrix(A) == (pow(op_dollar(op_dollar(A, 1), 1), 2) + pow(op_dollar(op_dollar(A, 2), 1), 2) == real_of_num(1) && op_dollar(op_dollar(A, 1), 1) == op_dollar(op_dollar(A, 2), 2) && op_dollar(op_dollar(A, 1), 2) == -op_dollar(op_dollar(A, 2), 1))"), t3309))
 }
-
-///|
-let rotation_matrix_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_MATRIX_2")
 
 ///|
 /// `ROTATION_MATRIX_2`
 pub fn rotation_matrix_2() -> @kernel.Thm {
-  rotation_matrix_2_c.get()
+  thm_store.get("ROTATION_MATRIX_2")
 }
 
 ///|
@@ -8289,16 +7467,13 @@ fn step_277() -> Unit raise {
     t3311(t3310(x3312))
   })
   let t3368 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3313), t3317), t3318), t3319), t3320), t3321), t3351), t3358), t3360), @tactics.gen_tac), t3364), t3367)
-  rotation_matrix_exists_basis_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (norm : (Cart[Real, N]) -> Real)(a) == real_of_num(1) → (∃ A : Cart[Cart[Real, N], N], (rotation_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) && (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, (basis : (Num) -> Cart[Real, N])(1)) == a)"), t3368))
+  thm_store.set("ROTATION_MATRIX_EXISTS_BASIS", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (norm : (Cart[Real, N]) -> Real)(a) == real_of_num(1) → (∃ A : Cart[Cart[Real, N], N], (rotation_matrix : (Cart[Cart[Real, N], N]) -> Bool)(A) && (matrix_vector_mul : (Cart[Cart[Real, N], N], Cart[Real, N]) -> Cart[Real, N])(A, (basis : (Num) -> Cart[Real, N])(1)) == a)"), t3368))
 }
-
-///|
-let rotation_matrix_exists_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_MATRIX_EXISTS_BASIS")
 
 ///|
 /// `ROTATION_MATRIX_EXISTS_BASIS`
 pub fn rotation_matrix_exists_basis() -> @kernel.Thm {
-  rotation_matrix_exists_basis_c.get()
+  thm_store.get("ROTATION_MATRIX_EXISTS_BASIS")
 }
 
 ///|
@@ -8332,16 +7507,13 @@ fn step_278() -> Unit raise {
   let t3370 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(a : Cart[Real, N])"), rotation_matrix_exists_basis()))
   let t3369 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(b : Cart[Real, N])"), rotation_matrix_exists_basis()))
   let t3390 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3369), t3370), t3371), t3377), t3383), t3384), t3385), t3386), t3387), @tactics.ap_term_tac), t3388), t3389)
-  rotation_exists_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (norm : (Cart[Real, N]) -> Real)(a) == real_of_num(1) && (norm : (Cart[Real, N]) -> Real)(b) == real_of_num(1) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) && f(a) == b)"), t3390))
+  thm_store.set("ROTATION_EXISTS_1", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (norm : (Cart[Real, N]) -> Real)(a) == real_of_num(1) && (norm : (Cart[Real, N]) -> Real)(b) == real_of_num(1) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) && f(a) == b)"), t3390))
 }
-
-///|
-let rotation_exists_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_EXISTS_1")
 
 ///|
 /// `ROTATION_EXISTS_1`
 pub fn rotation_exists_1() -> @kernel.Thm {
-  rotation_exists_1_c.get()
+  thm_store.get("ROTATION_EXISTS_1")
 }
 
 ///|
@@ -8385,16 +7557,13 @@ fn step_279() -> Unit raise {
   let t3392 = @simp.asm_simp_tac(@list.List([@vectors.norm_0(), @vectors.norm_eq_0()]))
   let t3391 = @class.asm_cases_tac(@term_syntax.parse_term("(b : Cart[Real, N]) == vec(0)"))
   let t3420 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3391), t3392), t3393), t3394), t3395), @tactics.disch_tac), t3397), t3398), t3399), t3400), t3401), t3408), t3409), t3417), t3418), t3419)
-  rotation_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (norm : (Cart[Real, N]) -> Real)(a) == (norm : (Cart[Real, N]) -> Real)(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) && f(a) == b)"), t3420))
+  thm_store.set("ROTATION_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], 2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (norm : (Cart[Real, N]) -> Real)(a) == (norm : (Cart[Real, N]) -> Real)(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) && f(a) == b)"), t3420))
 }
-
-///|
-let rotation_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_EXISTS")
 
 ///|
 /// `ROTATION_EXISTS`
 pub fn rotation_exists() -> @kernel.Thm {
-  rotation_exists_c.get()
+  thm_store.get("ROTATION_EXISTS")
 }
 
 ///|
@@ -8412,16 +7581,13 @@ fn step_280() -> Unit raise {
   let t3422 = @simp.asm_simp_tac(@list.List([@vectors.vector_mul_component(), @vectors.basis_component(), @arith.le_refl(), @cart.dimindex_ge_1(), @realarith.real_mul_rid(), @vectors.norm_pos_le(), @arith.lt_imp_le(), @arith.lte_antisym()]))
   let t3421 = @tactics.exists_tac(@term_syntax.parse_term("norm((a : Cart[Real, N]))"))
   let t3432 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3421), t3422), t3423), t3424), t3425), t3427), t3428), t3429), t3430), t3431)
-  rotation_rightward_line_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∃ b : Real, ∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1)) && f((op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(b, (basis : (Num) -> Cart[Real, N])(k))) == a && real_of_num(0) <= b)"), t3432))
+  thm_store.set("ROTATION_RIGHTWARD_LINE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∃ b : Real, ∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (2 <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1)) && f((op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(b, (basis : (Num) -> Cart[Real, N])(k))) == a && real_of_num(0) <= b)"), t3432))
 }
-
-///|
-let rotation_rightward_line_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_RIGHTWARD_LINE")
 
 ///|
 /// `ROTATION_RIGHTWARD_LINE`
 pub fn rotation_rightward_line() -> @kernel.Thm {
-  rotation_rightward_line_c.get()
+  thm_store.get("ROTATION_RIGHTWARD_LINE")
 }
 
 ///|
@@ -8445,16 +7611,13 @@ fn step_281() -> Unit raise {
   let t3434 = @simp.rewrite_tac(@list.List([@vectors.matrix_vector_mul_sub_rdistrib(), @vectors.vector_sub_eq(), @vectors.matrix_vector_mul_lid()]))
   let t3433 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(A : Cart[Cart[Real, 3], 3]) - mat(1)"), homogeneous_linear_equations_det()))
   let t3446 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3433), t3434), t3438), t3442), t3443), t3444), t3445)
-  euler_rotation_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], rotation_matrix(A) → (∃ v : Cart[Real, 3], !(v == vec(0)) && matrix_vector_mul(A, v) == v)"), t3446))
+  thm_store.set("EULER_ROTATION_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], rotation_matrix(A) → (∃ v : Cart[Real, 3], !(v == vec(0)) && matrix_vector_mul(A, v) == v)"), t3446))
 }
-
-///|
-let euler_rotation_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_ROTATION_THEOREM")
 
 ///|
 /// `EULER_ROTATION_THEOREM`
 pub fn euler_rotation_theorem() -> @kernel.Thm {
-  euler_rotation_theorem_c.get()
+  thm_store.get("EULER_ROTATION_THEOREM")
 }
 
 ///|
@@ -8479,16 +7642,13 @@ fn step_282() -> Unit raise {
   let t3448 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(A : Cart[Cart[Real, 3], 3]) + mat(1)"), homogeneous_linear_equations_det()))
   let t3447 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("((a : Cart[Real, N]) == -(v : Cart[Real, N])) == (a + v == vec(0))"))]))
   let t3461 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3447), t3448), t3449), t3453), t3457), t3458), t3459), t3460)
-  euler_rotoinversion_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], rotoinversion_matrix(A) → (∃ v : Cart[Real, 3], !(v == vec(0)) && matrix_vector_mul(A, v) == -v)"), t3461))
+  thm_store.set("EULER_ROTOINVERSION_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], rotoinversion_matrix(A) → (∃ v : Cart[Real, 3], !(v == vec(0)) && matrix_vector_mul(A, v) == -v)"), t3461))
 }
-
-///|
-let euler_rotoinversion_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_ROTOINVERSION_THEOREM")
 
 ///|
 /// `EULER_ROTOINVERSION_THEOREM`
 pub fn euler_rotoinversion_theorem() -> @kernel.Thm {
-  euler_rotoinversion_theorem_c.get()
+  thm_store.get("EULER_ROTOINVERSION_THEOREM")
 }
 
 ///|
@@ -8545,16 +7705,13 @@ fn step_283() -> Unit raise {
   let t3462 = @tactics.exists_tac(@term_syntax.parse_term("(x : Cart[Real, N]) => x"))
   let t3468 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@vectors.dim_eq_0()]))), @tactics.disch_tac), t3462), t3463), t3466), t3467), @tactics.disch_tac])
   let t3502 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("dim((s : (Cart[Real, N]) -> Bool)) == 0"))), t3468), t3472), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3476), t3478), t3479), t3480), t3481), t3482), @tactics.strip_tac), t3483), t3484), @tactics.disch_tac), t3488), t3501)
-  rotation_lowdim_horizontal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (dim : ((Cart[Real, N]) -> Bool) -> Num)(s) < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((IMAGE : ((Cart[Real, N]) -> Cart[Real, N], (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(f, s), {(z : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(z, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == real_of_num(0)}))"), t3502))
+  thm_store.set("ROTATION_LOWDIM_HORIZONTAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (dim : ((Cart[Real, N]) -> Bool) -> Num)(s) < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (det : (Cart[Cart[Real, N], N]) -> Real)((matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])(f)) == real_of_num(1) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((IMAGE : ((Cart[Real, N]) -> Cart[Real, N], (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(f, s), {(z : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(z, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == real_of_num(0)}))"), t3502))
 }
-
-///|
-let rotation_lowdim_horizontal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTATION_LOWDIM_HORIZONTAL")
 
 ///|
 /// `ROTATION_LOWDIM_HORIZONTAL`
 pub fn rotation_lowdim_horizontal() -> @kernel.Thm {
-  rotation_lowdim_horizontal_c.get()
+  thm_store.get("ROTATION_LOWDIM_HORIZONTAL")
 }
 
 ///|
@@ -8571,16 +7728,13 @@ fn step_284() -> Unit raise {
       }
     })(t3506(x3507))
   })), t3508), t3509)
-  orthogonal_transformation_lowdim_horizontal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (dim : ((Cart[Real, N]) -> Bool) -> Num)(s) < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((IMAGE : ((Cart[Real, N]) -> Cart[Real, N], (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(f, s), {(z : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(z, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == real_of_num(0)}))"), t3510))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_LOWDIM_HORIZONTAL", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, (dim : ((Cart[Real, N]) -> Bool) -> Num)(s) < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((IMAGE : ((Cart[Real, N]) -> Cart[Real, N], (Cart[Real, N]) -> Bool, Cart[Real, N]) -> Bool)(f, s), {(z : Cart[Real, N]) | (op_dollar : (Cart[Real, N], Num) -> Real)(z, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))) == real_of_num(0)}))"), t3510))
 }
-
-///|
-let orthogonal_transformation_lowdim_horizontal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_LOWDIM_HORIZONTAL")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_LOWDIM_HORIZONTAL`
 pub fn orthogonal_transformation_lowdim_horizontal() -> @kernel.Thm {
-  orthogonal_transformation_lowdim_horizontal_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_LOWDIM_HORIZONTAL")
 }
 
 ///|
@@ -8896,31 +8050,25 @@ fn step_285() -> Unit raise {
   let t3745 = @term_syntax.parse_term("(w : (Num) -> Cart[Real, N])")
   let t3746 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(v : (Num) -> Cart[Real, N])"), t3745, t3744]), lemma2))
   let t3759 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3746), t3747), @tactics.ants_tac), t3758)
-  orthogonal_transformation_between_orthogonal_sets_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Cart[Real, N], ∀ w : (Num) -> Cart[Real, N], ∀ k : (Num) -> Bool, pairwise((i : Num) => (j : Num) => orthogonal(v(i), v(j)), k) && pairwise((i : Num) => (j : Num) => orthogonal(w(i), w(j)), k) && (∀ i : Num, IN(i, k) → norm(v(i)) == norm(w(i))) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && (∀ i : Num, IN(i, k) → f(v(i)) == w(i)))"), t3759))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS", @tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Cart[Real, N], ∀ w : (Num) -> Cart[Real, N], ∀ k : (Num) -> Bool, pairwise((i : Num) => (j : Num) => orthogonal(v(i), v(j)), k) && pairwise((i : Num) => (j : Num) => orthogonal(w(i), w(j)), k) && (∀ i : Num, IN(i, k) → norm(v(i)) == norm(w(i))) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && (∀ i : Num, IN(i, k) → f(v(i)) == w(i)))"), t3759))
 }
-
-///|
-let orthogonal_transformation_between_orthogonal_sets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS`
 pub fn orthogonal_transformation_between_orthogonal_sets() -> @kernel.Thm {
-  orthogonal_transformation_between_orthogonal_sets_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_BETWEEN_ORTHOGONAL_SETS")
 }
 
 ///|
 /// reflect_along
 fn step_286() -> Unit raise {
-  reflect_along_c.set(@pair.new_definition(@term_syntax.parse_term("(reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((v : Cart[Real, N]), (x : Cart[Real, N])) == x - op_pct(real_of_num(2) * (dot(x, v) / dot(v, v)), v)")))
+  thm_store.set("reflect_along", @pair.new_definition(@term_syntax.parse_term("(reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((v : Cart[Real, N]), (x : Cart[Real, N])) == x - op_pct(real_of_num(2) * (dot(x, v) / dot(v, v)), v)")))
 }
-
-///|
-let reflect_along_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reflect_along")
 
 ///|
 /// `reflect_along`
 pub fn reflect_along() -> @kernel.Thm {
-  reflect_along_c.get()
+  thm_store.get("reflect_along")
 }
 
 ///|
@@ -8929,16 +8077,13 @@ fn step_287() -> Unit raise {
   let t3761 = @simp.rewrite_tac(@list.List([@vectors.dot_ladd()]))
   let t3760 = @simp.rewrite_tac(@list.List([reflect_along(), @vectors.vector_arith(@term_syntax.parse_term("(x : Cart[Real, N]) - op_pct((a : Real), (v : Cart[Real, N])) + ((y : Cart[Real, N]) - op_pct((b : Real), v)) == x + y - op_pct(a + b, v)"))]))
   let t3762 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3760), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t3761), @calc_rat.real_arith_tac)
-  reflect_along_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ y : Cart[Real, N], reflect_along(v, x + y) == reflect_along(v, x) + reflect_along(v, y)"), t3762))
+  thm_store.set("REFLECT_ALONG_ADD", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ y : Cart[Real, N], reflect_along(v, x + y) == reflect_along(v, x) + reflect_along(v, y)"), t3762))
 }
-
-///|
-let reflect_along_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_ADD")
 
 ///|
 /// `REFLECT_ALONG_ADD`
 pub fn reflect_along_add() -> @kernel.Thm {
-  reflect_along_add_c.get()
+  thm_store.get("REFLECT_ALONG_ADD")
 }
 
 ///|
@@ -8946,32 +8091,26 @@ pub fn reflect_along_add() -> @kernel.Thm {
 fn step_288() -> Unit raise {
   let t3763 = @simp.rewrite_tac(@list.List([@vectors.vector_sub_ldistrib(), @vectors.vector_mul_assoc()]))
   let t3764 = @tactics.then_tac(@simp.rewrite_tac(@list.List([reflect_along(), @vectors.dot_lmul(), @calc_rat.real_arith(@term_syntax.parse_term("real_of_num(2) * ((a : Real) * (x : Real) / (y : Real)) == a * (real_of_num(2) * (x / y))"))])), t3763)
-  reflect_along_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ a : Real, ∀ x : Cart[Real, N], reflect_along(v, op_pct(a, x)) == op_pct(a, reflect_along(v, x))"), t3764))
+  thm_store.set("REFLECT_ALONG_MUL", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ a : Real, ∀ x : Cart[Real, N], reflect_along(v, op_pct(a, x)) == op_pct(a, reflect_along(v, x))"), t3764))
 }
-
-///|
-let reflect_along_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_MUL")
 
 ///|
 /// `REFLECT_ALONG_MUL`
 pub fn reflect_along_mul() -> @kernel.Thm {
-  reflect_along_mul_c.get()
+  thm_store.get("REFLECT_ALONG_MUL")
 }
 
 ///|
 /// LINEAR_REFLECT_ALONG
 fn step_289() -> Unit raise {
   let t3765 = @simp.rewrite_tac(@list.List([@vectors.linear(), reflect_along_add(), reflect_along_mul()]))
-  linear_reflect_along_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], linear(reflect_along(v))"), t3765))
+  thm_store.set("LINEAR_REFLECT_ALONG", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], linear(reflect_along(v))"), t3765))
 }
-
-///|
-let linear_reflect_along_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LINEAR_REFLECT_ALONG")
 
 ///|
 /// `LINEAR_REFLECT_ALONG`
 pub fn linear_reflect_along() -> @kernel.Thm {
-  linear_reflect_along_c.get()
+  thm_store.get("LINEAR_REFLECT_ALONG")
 }
 
 ///|
@@ -8979,32 +8118,26 @@ pub fn linear_reflect_along() -> @kernel.Thm {
 fn step_290() -> Unit raise {
   let t3766 = @bool.spec_all(linear_reflect_along())
   let t3767 = @simp.rewrite_tac(@list.List([@drule.match_mp(@vectors.linear_0())(t3766)]))
-  reflect_along_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], reflect_along(v, vec(0)) == vec(0)"), t3767))
+  thm_store.set("REFLECT_ALONG_0", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], reflect_along(v, vec(0)) == vec(0)"), t3767))
 }
-
-///|
-let reflect_along_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_0")
 
 ///|
 /// `REFLECT_ALONG_0`
 pub fn reflect_along_0() -> @kernel.Thm {
-  reflect_along_0_c.get()
+  thm_store.get("REFLECT_ALONG_0")
 }
 
 ///|
 /// REFLECT_ALONG_NEG
 fn step_291() -> Unit raise {
   let t3768 = @meson.meson_tac(@list.List([linear_reflect_along(), @vectors.linear_neg()]))
-  reflect_along_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], reflect_along(v, -x) == -reflect_along(v, x)"), t3768))
+  thm_store.set("REFLECT_ALONG_NEG", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], reflect_along(v, -x) == -reflect_along(v, x)"), t3768))
 }
-
-///|
-let reflect_along_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_NEG")
 
 ///|
 /// `REFLECT_ALONG_NEG`
 pub fn reflect_along_neg() -> @kernel.Thm {
-  reflect_along_neg_c.get()
+  thm_store.get("REFLECT_ALONG_NEG")
 }
 
 ///|
@@ -9014,16 +8147,13 @@ fn step_292() -> Unit raise {
   let t3770 = @simp.rewrite_tac(@list.List([reflect_along()]))
   let t3769 = @simp.asm_rewrite_tac(@list.List([@vectors.vector_neg_0(), reflect_along_0()]))
   let t3772 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(v : Cart[Real, N]) == vec(0)"))), t3769), t3770), t3771), @vectors.vector_arith_tac)
-  reflect_along_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], reflect_along(v, v) == -v"), t3772))
+  thm_store.set("REFLECT_ALONG_REFL", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], reflect_along(v, v) == -v"), t3772))
 }
-
-///|
-let reflect_along_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_REFL")
 
 ///|
 /// `REFLECT_ALONG_REFL`
 pub fn reflect_along_refl() -> @kernel.Thm {
-  reflect_along_refl_c.get()
+  thm_store.get("REFLECT_ALONG_REFL")
 }
 
 ///|
@@ -9032,48 +8162,39 @@ fn step_293() -> Unit raise {
   let t3774 = @tactics.conv_tac(@calc_rat.real_field)
   let t3773 = @simp.rewrite_tac(@list.List([@vectors.dot_lmul(), @equal.gsym(@vectors.dot_eq_0())]))
   let t3775 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([reflect_along(), @vectors.dot_lsub(), @vectors.vector_mul_eq_0(), @vectors.vector_arith(@term_syntax.parse_term("((x : Cart[Real, N]) - op_pct((a : Real), (v : Cart[Real, N])) - op_pct((b : Real), v) == x) == (op_pct(a + b, v) == vec(0))"))])), t3773), t3774)
-  reflect_along_involution_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], reflect_along(v, reflect_along(v, x)) == x"), t3775))
+  thm_store.set("REFLECT_ALONG_INVOLUTION", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], reflect_along(v, reflect_along(v, x)) == x"), t3775))
 }
-
-///|
-let reflect_along_involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_INVOLUTION")
 
 ///|
 /// `REFLECT_ALONG_INVOLUTION`
 pub fn reflect_along_involution() -> @kernel.Thm {
-  reflect_along_involution_c.get()
+  thm_store.get("REFLECT_ALONG_INVOLUTION")
 }
 
 ///|
 /// REFLECT_ALONG_GALOIS
 fn step_294() -> Unit raise {
   let t3776 = @meson.meson_tac(@list.List([reflect_along_involution()]))
-  reflect_along_galois_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ p : Cart[Real, N], ∀ q : Cart[Real, N], (reflect_along(v, p) == q) == (p == reflect_along(v, q))"), t3776))
+  thm_store.set("REFLECT_ALONG_GALOIS", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ p : Cart[Real, N], ∀ q : Cart[Real, N], (reflect_along(v, p) == q) == (p == reflect_along(v, q))"), t3776))
 }
-
-///|
-let reflect_along_galois_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_GALOIS")
 
 ///|
 /// `REFLECT_ALONG_GALOIS`
 pub fn reflect_along_galois() -> @kernel.Thm {
-  reflect_along_galois_c.get()
+  thm_store.get("REFLECT_ALONG_GALOIS")
 }
 
 ///|
 /// REFLECT_ALONG_EQ_0
 fn step_295() -> Unit raise {
   let t3777 = @meson.meson_tac(@list.List([reflect_along_0(), reflect_along_involution()]))
-  reflect_along_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], (reflect_along(v, x) == vec(0)) == (x == vec(0))"), t3777))
+  thm_store.set("REFLECT_ALONG_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], (reflect_along(v, x) == vec(0)) == (x == vec(0))"), t3777))
 }
-
-///|
-let reflect_along_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_EQ_0")
 
 ///|
 /// `REFLECT_ALONG_EQ_0`
 pub fn reflect_along_eq_0() -> @kernel.Thm {
-  reflect_along_eq_0_c.get()
+  thm_store.get("REFLECT_ALONG_EQ_0")
 }
 
 ///|
@@ -9107,16 +8228,13 @@ fn step_296() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@class.eta_ax())])), t3781), t3796])
   let t3798 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(v : Cart[Real, N]) == vec(0)"))), t3797)
-  orthogonal_transformation_reflect_along_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], orthogonal_transformation(reflect_along(v))"), t3798))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_REFLECT_ALONG", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], orthogonal_transformation(reflect_along(v))"), t3798))
 }
-
-///|
-let orthogonal_transformation_reflect_along_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_REFLECT_ALONG")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_REFLECT_ALONG`
 pub fn orthogonal_transformation_reflect_along() -> @kernel.Thm {
-  orthogonal_transformation_reflect_along_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_REFLECT_ALONG")
 }
 
 ///|
@@ -9143,32 +8261,26 @@ fn step_297() -> Unit raise {
   let t3800 = @simp.rewrite_tac(@list.List([@vectors.vector_arith(@term_syntax.parse_term("((x : Cart[Real, N]) - (a : Cart[Real, N]) == x) == (a == vec(0))"))]))
   let t3799 = @simp.rewrite_tac(@list.List([reflect_along(), @vectors.orthogonal()]))
   let t3814 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3799), t3800), t3801), t3802), t3803), t3812), t3813)
-  reflect_along_eq_self_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], (reflect_along(v, x) == x) == orthogonal(v, x)"), t3814))
+  thm_store.set("REFLECT_ALONG_EQ_SELF", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], (reflect_along(v, x) == x) == orthogonal(v, x)"), t3814))
 }
-
-///|
-let reflect_along_eq_self_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_EQ_SELF")
 
 ///|
 /// `REFLECT_ALONG_EQ_SELF`
 pub fn reflect_along_eq_self() -> @kernel.Thm {
-  reflect_along_eq_self_c.get()
+  thm_store.get("REFLECT_ALONG_EQ_SELF")
 }
 
 ///|
 /// REFLECT_ALONG_ZERO
 fn step_298() -> Unit raise {
   let t3815 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @trivia.i_thm(), reflect_along_eq_self(), @vectors.orthogonal_0()]))
-  reflect_along_zero_c.set(@tactics.prove(@term_syntax.parse_term("(reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((vec : (Num) -> Cart[Real, N])(0)) == (I : (Cart[Real, N]) -> Cart[Real, N])"), t3815))
+  thm_store.set("REFLECT_ALONG_ZERO", @tactics.prove(@term_syntax.parse_term("(reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((vec : (Num) -> Cart[Real, N])(0)) == (I : (Cart[Real, N]) -> Cart[Real, N])"), t3815))
 }
-
-///|
-let reflect_along_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_ZERO")
 
 ///|
 /// `REFLECT_ALONG_ZERO`
 pub fn reflect_along_zero() -> @kernel.Thm {
-  reflect_along_zero_c.get()
+  thm_store.get("REFLECT_ALONG_ZERO")
 }
 
 ///|
@@ -9176,16 +8288,13 @@ pub fn reflect_along_zero() -> @kernel.Thm {
 fn step_299() -> Unit raise {
   let t3816 = @simp.simp_tac(@list.List([@vectors.preserves_norm_preserves_dot(), @vectors.linear_sub(), @vectors.linear_cmul()]))
   let t3817 = @tactics.then_tac(@simp.rewrite_tac(@list.List([reflect_along()])), t3816)
-  reflect_along_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ v : Cart[Real, M], ∀ x : Cart[Real, M], linear(f) && (∀ x : Cart[Real, M], norm(f(x)) == norm(x)) → reflect_along(f(v), f(x)) == f(reflect_along(v, x))"), t3817))
+  thm_store.set("REFLECT_ALONG_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, M]) -> Cart[Real, N], ∀ v : Cart[Real, M], ∀ x : Cart[Real, M], linear(f) && (∀ x : Cart[Real, M], norm(f(x)) == norm(x)) → reflect_along(f(v), f(x)) == f(reflect_along(v, x))"), t3817))
 }
-
-///|
-let reflect_along_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_LINEAR_IMAGE")
 
 ///|
 /// `REFLECT_ALONG_LINEAR_IMAGE`
 pub fn reflect_along_linear_image() -> @kernel.Thm {
-  reflect_along_linear_image_c.get()
+  thm_store.get("REFLECT_ALONG_LINEAR_IMAGE")
 }
 
 ///|
@@ -9224,16 +8333,13 @@ fn step_301() -> Unit raise {
   let t3819 = @simp.asm_rewrite_tac(@list.List([@vectors.vector_mul_rzero(), reflect_along_zero()]))
   let t3818 = @class.asm_cases_tac(@term_syntax.parse_term("(v : Cart[Real, N]) == vec(0)"))
   let t3837 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3818), t3819), t3820), @tactics.ap_term_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t3821), t3822), t3831), t3835), t3836)
-  reflect_along_scale_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ v : Cart[Real, N], ∀ x : Cart[Real, N], !(c == real_of_num(0)) → reflect_along(op_pct(c, v), x) == reflect_along(v, x)"), t3837))
+  thm_store.set("REFLECT_ALONG_SCALE", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ v : Cart[Real, N], ∀ x : Cart[Real, N], !(c == real_of_num(0)) → reflect_along(op_pct(c, v), x) == reflect_along(v, x)"), t3837))
 }
-
-///|
-let reflect_along_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_SCALE")
 
 ///|
 /// `REFLECT_ALONG_SCALE`
 pub fn reflect_along_scale() -> @kernel.Thm {
-  reflect_along_scale_c.get()
+  thm_store.get("REFLECT_ALONG_SCALE")
 }
 
 ///|
@@ -9242,16 +8348,13 @@ fn step_302() -> Unit raise {
   let t3839 = @tactics.match_mp_tac(reflect_along_scale())
   let t3838 = @tactics.repeat_tac(@tactics.gen_tac)
   let t3840 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @vectors.vector_neg_minus1()])), t3838), t3839), @calc_rat.real_arith_tac)
-  reflect_along_negation_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], reflect_along(-v) == reflect_along(v)"), t3840))
+  thm_store.set("REFLECT_ALONG_NEGATION", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], reflect_along(-v) == reflect_along(v)"), t3840))
 }
-
-///|
-let reflect_along_negation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_NEGATION")
 
 ///|
 /// `REFLECT_ALONG_NEGATION`
 pub fn reflect_along_negation() -> @kernel.Thm {
-  reflect_along_negation_c.get()
+  thm_store.get("REFLECT_ALONG_NEGATION")
 }
 
 ///|
@@ -9262,32 +8365,26 @@ fn step_303() -> Unit raise {
   let t3842 = @simp.rewrite_tac(@list.List([@vectors.vec_component(), @class.cond_rator(), @class.cond_rand()]))
   let t3841 = @simp.asm_simp_tac(@list.List([reflect_along(), @vectors.dot(), @vectors.sum_1(), @cart.cart_eq(), @vectors.forall_1()]))
   let t3845 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3841), t3842), t3843), t3844)
-  reflect_along_1d_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])(v, x) == (if v == (vec : (Num) -> Cart[Real, N])(0) { x } else { -x })"), t3845))
+  thm_store.set("REFLECT_ALONG_1D", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) == 1 → (reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])(v, x) == (if v == (vec : (Num) -> Cart[Real, N])(0) { x } else { -x })"), t3845))
 }
-
-///|
-let reflect_along_1d_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_1D")
 
 ///|
 /// `REFLECT_ALONG_1D`
 pub fn reflect_along_1d() -> @kernel.Thm {
-  reflect_along_1d_c.get()
+  thm_store.get("REFLECT_ALONG_1D")
 }
 
 ///|
 /// REFLECT_ALONG_BASIS
 fn step_304() -> Unit raise {
   let t3846 = @simp.simp_tac(@list.List([reflect_along(), @vectors.dot_basis(), @vectors.basis_component(), @real.real_div_1()]))
-  reflect_along_basis_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(k), x) == x - (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(real_of_num(2) * (op_dollar : (Cart[Real, N], Num) -> Real)(x, k), (basis : (Num) -> Cart[Real, N])(k))"), t3846))
+  thm_store.set("REFLECT_ALONG_BASIS", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(k), x) == x - (op_pct : (Real, Cart[Real, N]) -> Cart[Real, N])(real_of_num(2) * (op_dollar : (Cart[Real, N], Num) -> Real)(x, k), (basis : (Num) -> Cart[Real, N])(k))"), t3846))
 }
-
-///|
-let reflect_along_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_BASIS")
 
 ///|
 /// `REFLECT_ALONG_BASIS`
 pub fn reflect_along_basis() -> @kernel.Thm {
-  reflect_along_basis_c.get()
+  thm_store.get("REFLECT_ALONG_BASIS")
 }
 
 ///|
@@ -9300,16 +8397,13 @@ fn step_305() -> Unit raise {
   let t3848 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t3847 = @tactics.x_gen_tac(@term_syntax.parse_term("(k : Num)"))
   let t3853 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@cart.cart_eq(), @cart.lambda_beta(), @vectors.matrix(), reflect_along_basis(), @vectors.vector_sub_component(), @vectors.basis_component(), @vectors.vector_mul_component()])), t3847), @tactics.strip_tac), t3848), @tactics.strip_tac), t3849), @tactics.strip_tac), t3850), t3851), t3852), @calc_rat.asm_real_arith_tac)
-  matrix_reflect_along_basis_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(k))) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if i == k && j == k { -real_of_num(1) } else { if i == j { real_of_num(1) } else { real_of_num(0) } }))"), t3853))
+  thm_store.set("MATRIX_REFLECT_ALONG_BASIS", @tactics.prove(@term_syntax.parse_term("∀ k : Num, 1 <= k && k <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (matrix : ((Cart[Real, N]) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(k))) == (lambda : ((Num) -> Cart[Real, N]) -> Cart[Cart[Real, N], N])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, N])((j : Num) => if i == k && j == k { -real_of_num(1) } else { if i == j { real_of_num(1) } else { real_of_num(0) } }))"), t3853))
 }
-
-///|
-let matrix_reflect_along_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_REFLECT_ALONG_BASIS")
 
 ///|
 /// `MATRIX_REFLECT_ALONG_BASIS`
 pub fn matrix_reflect_along_basis() -> @kernel.Thm {
-  matrix_reflect_along_basis_c.get()
+  thm_store.get("MATRIX_REFLECT_ALONG_BASIS")
 }
 
 ///|
@@ -9402,16 +8496,13 @@ fn step_306() -> Unit raise {
   let t3855 = @list.List([@meson.asm_meson_tac(@list.List([orthogonal_transformation_matrix(), orthogonal_transformation_reflect_along()])), @tactics.all_tac])
   let t3854 = @simp.rewrite_tac(@list.List([rotoinversion_matrix()]))
   let t3923 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3854), @tactics.conj_tac), t3855), t3856), t3860), t3875), t3876), t3877), t3878), @tactics.disch_tac), t3880), t3881), t3882), t3886), t3922)
-  rotoinversion_matrix_reflect_along_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], !(v == vec(0)) → rotoinversion_matrix(matrix(reflect_along(v)))"), t3923))
+  thm_store.set("ROTOINVERSION_MATRIX_REFLECT_ALONG", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], !(v == vec(0)) → rotoinversion_matrix(matrix(reflect_along(v)))"), t3923))
 }
-
-///|
-let rotoinversion_matrix_reflect_along_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTOINVERSION_MATRIX_REFLECT_ALONG")
 
 ///|
 /// `ROTOINVERSION_MATRIX_REFLECT_ALONG`
 pub fn rotoinversion_matrix_reflect_along() -> @kernel.Thm {
-  rotoinversion_matrix_reflect_along_c.get()
+  thm_store.get("ROTOINVERSION_MATRIX_REFLECT_ALONG")
 }
 
 ///|
@@ -9430,16 +8521,13 @@ fn step_307() -> Unit raise {
   let t3925 = @simp.rewrite_tac(@list.List([@vectors.matrix_i(), det_i()]))
   let t3924 = @simp.asm_rewrite_tac(@list.List([reflect_along_zero()]))
   let t3933 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.cond_cases_tac), t3924), t3925), t3931), t3932)
-  det_matrix_reflect_along_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], det(matrix(reflect_along(v))) == (if v == vec(0) { real_of_num(1) } else { -real_of_num(1) })"), t3933))
+  thm_store.set("DET_MATRIX_REFLECT_ALONG", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], det(matrix(reflect_along(v))) == (if v == vec(0) { real_of_num(1) } else { -real_of_num(1) })"), t3933))
 }
-
-///|
-let det_matrix_reflect_along_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DET_MATRIX_REFLECT_ALONG")
 
 ///|
 /// `DET_MATRIX_REFLECT_ALONG`
 pub fn det_matrix_reflect_along() -> @kernel.Thm {
-  det_matrix_reflect_along_c.get()
+  thm_store.get("DET_MATRIX_REFLECT_ALONG")
 }
 
 ///|
@@ -9449,16 +8537,13 @@ fn step_308() -> Unit raise {
   let t3935 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3934 = @simp.simp_tac(@list.List([@vectors.vector_mul_component(), @vectors.basis_component()]))
   let t3937 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([reflect_along_basis(), @vectors.vector_sub_component()])), t3934), t3935), @class.cond_cases_tac), t3936), @calc_rat.real_arith_tac)
-  reflect_along_basis_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(i), x), j) == (if j == i { -(op_dollar : (Cart[Real, N], Num) -> Real)(x, j) } else { (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) })"), t3937))
+  thm_store.set("REFLECT_ALONG_BASIS_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, N], ∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (op_dollar : (Cart[Real, N], Num) -> Real)((reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(i), x), j) == (if j == i { -(op_dollar : (Cart[Real, N], Num) -> Real)(x, j) } else { (op_dollar : (Cart[Real, N], Num) -> Real)(x, j) })"), t3937))
 }
-
-///|
-let reflect_along_basis_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_BASIS_COMPONENT")
 
 ///|
 /// `REFLECT_ALONG_BASIS_COMPONENT`
 pub fn reflect_along_basis_component() -> @kernel.Thm {
-  reflect_along_basis_component_c.get()
+  thm_store.get("REFLECT_ALONG_BASIS_COMPONENT")
 }
 
 ///|
@@ -9467,64 +8552,52 @@ fn step_309() -> Unit raise {
   let t3939 = @meson.asm_meson_tac(@list.List([@calc_int.real_neg_0()]))
   let t3938 = @simp.asm_simp_tac(@list.List([@cart.cart_eq(), reflect_along_basis_component(), @vectors.basis_component(), @vectors.vector_neg_component()]))
   let t3940 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t3938), t3939)
-  reflect_basis_along_basis_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(i), (basis : (Num) -> Cart[Real, N])(j)) == (if i == j { -(basis : (Num) -> Cart[Real, N])(j) } else { (basis : (Num) -> Cart[Real, N])(j) })"), t3940))
+  thm_store.set("REFLECT_BASIS_ALONG_BASIS", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ j : Num, 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && 1 <= j && j <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((basis : (Num) -> Cart[Real, N])(i), (basis : (Num) -> Cart[Real, N])(j)) == (if i == j { -(basis : (Num) -> Cart[Real, N])(j) } else { (basis : (Num) -> Cart[Real, N])(j) })"), t3940))
 }
-
-///|
-let reflect_basis_along_basis_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_BASIS_ALONG_BASIS")
 
 ///|
 /// `REFLECT_BASIS_ALONG_BASIS`
 pub fn reflect_basis_along_basis() -> @kernel.Thm {
-  reflect_basis_along_basis_c.get()
+  thm_store.get("REFLECT_BASIS_ALONG_BASIS")
 }
 
 ///|
 /// NORM_REFLECT_ALONG
 fn step_310() -> Unit raise {
   let t3941 = @meson.meson_tac(@list.List([orthogonal_transformation_v1(), orthogonal_transformation_reflect_along()]))
-  norm_reflect_along_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], norm(reflect_along(v, x)) == norm(x)"), t3941))
+  thm_store.set("NORM_REFLECT_ALONG", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], norm(reflect_along(v, x)) == norm(x)"), t3941))
 }
-
-///|
-let norm_reflect_along_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_REFLECT_ALONG")
 
 ///|
 /// `NORM_REFLECT_ALONG`
 pub fn norm_reflect_along() -> @kernel.Thm {
-  norm_reflect_along_c.get()
+  thm_store.get("NORM_REFLECT_ALONG")
 }
 
 ///|
 /// REFLECT_ALONG_EQ
 fn step_311() -> Unit raise {
   let t3942 = @meson.meson_tac(@list.List([orthogonal_transformation_injective(), orthogonal_transformation_reflect_along()]))
-  reflect_along_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ y : Cart[Real, N], (reflect_along(v, x) == reflect_along(v, y)) == (x == y)"), t3942))
+  thm_store.set("REFLECT_ALONG_EQ", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ y : Cart[Real, N], (reflect_along(v, x) == reflect_along(v, y)) == (x == y)"), t3942))
 }
-
-///|
-let reflect_along_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_EQ")
 
 ///|
 /// `REFLECT_ALONG_EQ`
 pub fn reflect_along_eq() -> @kernel.Thm {
-  reflect_along_eq_c.get()
+  thm_store.get("REFLECT_ALONG_EQ")
 }
 
 ///|
 /// REFLECT_ALONG_SURJECTIVE
 fn step_312() -> Unit raise {
   let t3943 = @meson.meson_tac(@list.List([reflect_along_involution()]))
-  reflect_along_surjective_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ y : Cart[Real, N], ∃ x : Cart[Real, N], reflect_along(v, x) == y"), t3943))
+  thm_store.set("REFLECT_ALONG_SURJECTIVE", @tactics.prove(@term_syntax.parse_term("∀ v : Cart[Real, N], ∀ y : Cart[Real, N], ∃ x : Cart[Real, N], reflect_along(v, x) == y"), t3943))
 }
-
-///|
-let reflect_along_surjective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_SURJECTIVE")
 
 ///|
 /// `REFLECT_ALONG_SURJECTIVE`
 pub fn reflect_along_surjective() -> @kernel.Thm {
-  reflect_along_surjective_c.get()
+  thm_store.get("REFLECT_ALONG_SURJECTIVE")
 }
 
 ///|
@@ -9538,16 +8611,13 @@ fn step_313() -> Unit raise {
   let t3945 = @simp.rewrite_tac(@list.List([@realax.real_div(), @vectors.vector_arith(@term_syntax.parse_term("((a : Cart[Real, N]) - op_pct((c : Real), (b : Cart[Real, N]) - a) == b) == (op_pct(real_of_num(1) + c, b - a) == vec(0)) && (b - op_pct(c, b - a) == a) == (op_pct(real_of_num(1) - c, b - a) == vec(0))"))]))
   let t3944 = @simp.simp_tac(@list.List([reflect_along(), @vectors.dot_rsub()]))
   let t3951 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t3944), t3945), t3946), t3947), t3948), t3949), t3950), @calc_rat.real_arith_tac)
-  reflect_along_switch_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], norm(a) == norm(b) && !(a == b) → reflect_along(b - a, a) == b && reflect_along(b - a, b) == a"), t3951))
+  thm_store.set("REFLECT_ALONG_SWITCH", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], norm(a) == norm(b) && !(a == b) → reflect_along(b - a, a) == b && reflect_along(b - a, b) == a"), t3951))
 }
-
-///|
-let reflect_along_switch_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFLECT_ALONG_SWITCH")
 
 ///|
 /// `REFLECT_ALONG_SWITCH`
 pub fn reflect_along_switch() -> @kernel.Thm {
-  reflect_along_switch_c.get()
+  thm_store.get("REFLECT_ALONG_SWITCH")
 }
 
 ///|
@@ -9566,16 +8636,13 @@ fn step_314() -> Unit raise {
   let t3953 = @simp.rewrite_tac(@list.List([orthogonal_transformation_reflect_along()]))
   let t3952 = @tactics.exists_tac(@term_syntax.parse_term("reflect_along((b : Cart[Real, N]) - (a : Cart[Real, N]))"))
   let t3964 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3952), t3953), t3954), t3955), @tactics.conj_tac), t3963)
-  rotoinversion_exists_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], subspace(s) && IN(a, s) && IN(b, s) && !(a == b) && norm(a) == norm(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && IMAGE(f, s) == s && (∀ x : Cart[Real, N], orthogonal(a, x) && orthogonal(b, x) → f(x) == x) && det(matrix(f)) == -real_of_num(1) && f(a) == b && f(b) == a)"), t3964))
+  thm_store.set("ROTOINVERSION_EXISTS_GEN", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], subspace(s) && IN(a, s) && IN(b, s) && !(a == b) && norm(a) == norm(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && IMAGE(f, s) == s && (∀ x : Cart[Real, N], orthogonal(a, x) && orthogonal(b, x) → f(x) == x) && det(matrix(f)) == -real_of_num(1) && f(a) == b && f(b) == a)"), t3964))
 }
-
-///|
-let rotoinversion_exists_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ROTOINVERSION_EXISTS_GEN")
 
 ///|
 /// `ROTOINVERSION_EXISTS_GEN`
 pub fn rotoinversion_exists_gen() -> @kernel.Thm {
-  rotoinversion_exists_gen_c.get()
+  thm_store.get("ROTOINVERSION_EXISTS_GEN")
 }
 
 ///|
@@ -9590,16 +8657,13 @@ fn step_315() -> Unit raise {
   let t3972 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(x : Cart[Real, N]) => x")), t3966), t3971])
   let t3965 = @class.asm_cases_tac(@term_syntax.parse_term("(b : Cart[Real, N]) == (a : Cart[Real, N])"))
   let t3973 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3965), t3972)
-  orthogonal_transformation_exists_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], subspace(s) && IN(a, s) && IN(b, s) && norm(a) == norm(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && IMAGE(f, s) == s && (∀ x : Cart[Real, N], orthogonal(a, x) && orthogonal(b, x) → f(x) == x) && f(a) == b && f(b) == a)"), t3973))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_EXISTS_GEN", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], subspace(s) && IN(a, s) && IN(b, s) && norm(a) == norm(b) → (∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && IMAGE(f, s) == s && (∀ x : Cart[Real, N], orthogonal(a, x) && orthogonal(b, x) → f(x) == x) && f(a) == b && f(b) == a)"), t3973))
 }
-
-///|
-let orthogonal_transformation_exists_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_EXISTS_GEN")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_EXISTS_GEN`
 pub fn orthogonal_transformation_exists_gen() -> @kernel.Thm {
-  orthogonal_transformation_exists_gen_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_EXISTS_GEN")
 }
 
 ///|
@@ -9690,16 +8754,13 @@ fn step_316() -> Unit raise {
   let t3974 = @simp.simp_tac(@list.List([@vectors.dim_subset_univ(), @int.arith_rule(@term_syntax.parse_term("(a : Num) <= (b : Num) → (b <= a) == (a == b)")), @lists.itlist(), @vectors.dim_eq_full(), orthogonal_transformation()]))
   let t4047 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@bool.conjunct1(@arith.le()), @lists.length_eq_nil(), @arith.add_clauses(), @theorems.unwind_thm2()])), t3974), t3975), t3976), t3977), t4046])
   let t4048 = @tactics.thenl(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@theorems.swap_forall_thm())])), @nums.induct_tac), t4047)
-  orthogonal_transformation_generated_by_reflections_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ n : Num, (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) <= (dim : ((Cart[Real, N]) -> Bool) -> Num)({(x : Cart[Real, N]) | f(x) == x}) + n → (∃ l : List[Cart[Real, N]], (LENGTH : (List[Cart[Real, N]]) -> Num)(l) <= n && (ALL : ((Cart[Real, N]) -> Bool, List[Cart[Real, N]]) -> Bool)((v : Cart[Real, N]) => !(v == (vec : (Num) -> Cart[Real, N])(0)), l) && f == (ITLIST : ((Cart[Real, N], (Cart[Real, N]) -> Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], List[Cart[Real, N]], (Cart[Real, N]) -> Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((v : Cart[Real, N]) => (h : (Cart[Real, N]) -> Cart[Real, N]) => (o : ((Cart[Real, N]) -> Cart[Real, N], (Cart[Real, N]) -> Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])(v), h), l, (I : (Cart[Real, N]) -> Cart[Real, N])))"), t4048))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_GENERATED_BY_REFLECTIONS", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ n : Num, (orthogonal_transformation : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool)(f) && (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) <= (dim : ((Cart[Real, N]) -> Bool) -> Num)({(x : Cart[Real, N]) | f(x) == x}) + n → (∃ l : List[Cart[Real, N]], (LENGTH : (List[Cart[Real, N]]) -> Num)(l) <= n && (ALL : ((Cart[Real, N]) -> Bool, List[Cart[Real, N]]) -> Bool)((v : Cart[Real, N]) => !(v == (vec : (Num) -> Cart[Real, N])(0)), l) && f == (ITLIST : ((Cart[Real, N], (Cart[Real, N]) -> Cart[Real, N], Cart[Real, N]) -> Cart[Real, N], List[Cart[Real, N]], (Cart[Real, N]) -> Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((v : Cart[Real, N]) => (h : (Cart[Real, N]) -> Cart[Real, N]) => (o : ((Cart[Real, N]) -> Cart[Real, N], (Cart[Real, N]) -> Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])((reflect_along : (Cart[Real, N], Cart[Real, N]) -> Cart[Real, N])(v), h), l, (I : (Cart[Real, N]) -> Cart[Real, N])))"), t4048))
 }
-
-///|
-let orthogonal_transformation_generated_by_reflections_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_GENERATED_BY_REFLECTIONS")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_GENERATED_BY_REFLECTIONS`
 pub fn orthogonal_transformation_generated_by_reflections() -> @kernel.Thm {
-  orthogonal_transformation_generated_by_reflections_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_GENERATED_BY_REFLECTIONS")
 }
 
 ///|
@@ -9728,16 +8789,13 @@ fn step_317() -> Unit raise {
   let t4049 = @term_syntax.parse_term("(dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool))")
   let t4050 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Cart[Real, N]) -> Cart[Real, N])"), t4049]), orthogonal_transformation_generated_by_reflections()))
   let t4068 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4050), t4051), t4052), t4053), t4054), t4058), t4059), t4061), t4063), t4064), t4065), t4066), t4067)
-  orthogonal_transformation_reflect_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool, P(I) && (∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ a : Cart[Real, N], orthogonal_transformation(f) && !(a == vec(0)) && P(f) → P(o(reflect_along(a), f))) → (∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → P(f))"), t4068))
+  thm_store.set("ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ P : ((Cart[Real, N]) -> Cart[Real, N]) -> Bool, P(I) && (∀ f : (Cart[Real, N]) -> Cart[Real, N], ∀ a : Cart[Real, N], orthogonal_transformation(f) && !(a == vec(0)) && P(f) → P(o(reflect_along(a), f))) → (∀ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) → P(f))"), t4068))
 }
-
-///|
-let orthogonal_transformation_reflect_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT")
 
 ///|
 /// `ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT`
 pub fn orthogonal_transformation_reflect_induct() -> @kernel.Thm {
-  orthogonal_transformation_reflect_induct_c.get()
+  thm_store.get("ORTHOGONAL_TRANSFORMATION_REFLECT_INDUCT")
 }
 
 ///|
@@ -10368,16 +9426,13 @@ pub fn geom_normalize_tac(x4316 : @kernel.Term) -> (((@list.List[(String, @kerne
 /// COLLINEAR_TRANSLATION_EQ
 fn step_324() -> Unit raise {
   let t4320 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@vectors.collinear()])), (x4319 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => geom_translate_tac(@list.List(["u"]), x4319))
-  collinear_translation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, collinear(IMAGE((x : Cart[Real, _]) => a + x, s)) == collinear(s)"), t4320))
+  thm_store.set("COLLINEAR_TRANSLATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, collinear(IMAGE((x : Cart[Real, _]) => a + x, s)) == collinear(s)"), t4320))
 }
-
-///|
-let collinear_translation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR_TRANSLATION_EQ")
 
 ///|
 /// `COLLINEAR_TRANSLATION_EQ`
 pub fn collinear_translation_eq() -> @kernel.Thm {
-  collinear_translation_eq_c.get()
+  thm_store.get("COLLINEAR_TRANSLATION_EQ")
 }
 
 ///|
@@ -10390,16 +9445,13 @@ fn step_325() -> Unit {
 /// COLLINEAR_TRANSLATION
 fn step_326() -> Unit raise {
   let t4321 = @simp.rewrite_tac(@list.List([collinear_translation_eq()]))
-  collinear_translation_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], collinear(s) → collinear(IMAGE((x : Cart[Real, _]) => a + x, s))"), t4321))
+  thm_store.set("COLLINEAR_TRANSLATION", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, _]) -> Bool, ∀ a : Cart[Real, _], collinear(s) → collinear(IMAGE((x : Cart[Real, _]) => a + x, s))"), t4321))
 }
-
-///|
-let collinear_translation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR_TRANSLATION")
 
 ///|
 /// `COLLINEAR_TRANSLATION`
 pub fn collinear_translation() -> @kernel.Thm {
-  collinear_translation_c.get()
+  thm_store.get("COLLINEAR_TRANSLATION")
 }
 
 ///|
@@ -10419,32 +9471,26 @@ fn step_327() -> Unit raise {
     }
   }))
   let t4331 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4328), t4329), t4330)
-  collinear_linear_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, collinear(s) && linear(f) → collinear(IMAGE(f, s))"), t4331))
+  thm_store.set("COLLINEAR_LINEAR_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, collinear(s) && linear(f) → collinear(IMAGE(f, s))"), t4331))
 }
-
-///|
-let collinear_linear_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR_LINEAR_IMAGE")
 
 ///|
 /// `COLLINEAR_LINEAR_IMAGE`
 pub fn collinear_linear_image() -> @kernel.Thm {
-  collinear_linear_image_c.get()
+  thm_store.get("COLLINEAR_LINEAR_IMAGE")
 }
 
 ///|
 /// COLLINEAR_LINEAR_IMAGE_EQ
 fn step_328() -> Unit raise {
   let t4332 = @tactics.match_accept_tac(@vectors.linear_invariant_rule(collinear_linear_image()))
-  collinear_linear_image_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, linear(f) && (∀ x : Cart[Real, _], ∀ y : Cart[Real, _], f(x) == f(y) → x == y) → collinear(IMAGE(f, s)) == collinear(s)"), t4332))
+  thm_store.set("COLLINEAR_LINEAR_IMAGE_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, _]) -> Cart[Real, _], ∀ s : (Cart[Real, _]) -> Bool, linear(f) && (∀ x : Cart[Real, _], ∀ y : Cart[Real, _], f(x) == f(y) → x == y) → collinear(IMAGE(f, s)) == collinear(s)"), t4332))
 }
-
-///|
-let collinear_linear_image_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR_LINEAR_IMAGE_EQ")
 
 ///|
 /// `COLLINEAR_LINEAR_IMAGE_EQ`
 pub fn collinear_linear_image_eq() -> @kernel.Thm {
-  collinear_linear_image_eq_c.get()
+  thm_store.get("COLLINEAR_LINEAR_IMAGE_EQ")
 }
 
 ///|

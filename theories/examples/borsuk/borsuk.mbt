@@ -1,6 +1,9 @@
 // Translated from upstream Examples/borsuk.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/borsuk")
+
+///|
 /// THEOREM_1
 fn step_1() -> Unit raise {
   let t186 = @simp.rewrite_tac(@list.List([@arith.even_mult(), @calc_num.arith()]))
@@ -223,16 +226,13 @@ fn step_1() -> Unit raise {
     x1
   }, @list.List([@class.taut(@term_syntax.parse_term("(p : Bool) == !!p"))]))
   let t187 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2), t3), @tactics.disch_tac), t4), t5), t8), t9), @tactics.conj_tac), t49), t53), t54), t55), t59), t84), t85), t86), t88), t93), t97), t137), t141), t150), t154), t155), t162), t166), t167), t168), t169), t170), t171), t173), t174), @tactics.disch_tac), t175), t176), t177), t178), @tactics.gen_tac), t185), t186)
-  theorem_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Cart[Real, 2], continuous_on(f, {(x : Cart[Real, 3]) | norm(x) == real_of_num(1)}) → (∃ x : Cart[Real, 3], norm(x) == real_of_num(1) && f(-x) == f(x))"), t187))
+  thm_store.set("THEOREM_1", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Cart[Real, 2], continuous_on(f, {(x : Cart[Real, 3]) | norm(x) == real_of_num(1)}) → (∃ x : Cart[Real, 3], norm(x) == real_of_num(1) && f(-x) == f(x))"), t187))
 }
-
-///|
-let theorem_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("THEOREM_1")
 
 ///|
 /// `THEOREM_1`
 pub fn theorem_1() -> @kernel.Thm {
-  theorem_1_c.get()
+  thm_store.get("THEOREM_1")
 }
 
 ///|
@@ -252,16 +252,13 @@ fn step_2() -> Unit raise {
   let t189 = @simp.rewrite_tac(@list.List([]))
   let t188 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Cart[Real, 3]) => (f : (Cart[Real, 3]) -> Cart[Real, 2])((a : Cart[Real, 3]) + op_pct((r : Real), x))"), theorem_1()))
   let t200 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t188), t189), @tactics.ants_tac), t198), t199), @calc_rat.asm_real_arith_tac)
-  borsuk_ulam_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Cart[Real, 2], ∀ a : Cart[Real, 3], ∀ r : Real, real_of_num(0) <= r && continuous_on(f, {(z : Cart[Real, 3]) | norm(z - a) == r}) → (∃ x : Cart[Real, 3], norm(x) == r && f(a + x) == f(a - x))"), t200))
+  thm_store.set("BORSUK_ULAM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Cart[Real, 2], ∀ a : Cart[Real, 3], ∀ r : Real, real_of_num(0) <= r && continuous_on(f, {(z : Cart[Real, 3]) | norm(z - a) == r}) → (∃ x : Cart[Real, 3], norm(x) == r && f(a + x) == f(a - x))"), t200))
 }
-
-///|
-let borsuk_ulam_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BORSUK_ULAM")
 
 ///|
 /// `BORSUK_ULAM`
 pub fn borsuk_ulam() -> @kernel.Thm {
-  borsuk_ulam_c.get()
+  thm_store.get("BORSUK_ULAM")
 }
 
 ///|

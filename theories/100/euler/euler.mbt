@@ -1,22 +1,22 @@
 // Translated from upstream 100/euler.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/euler")
+
+///|
 /// NSUM_BOUND_LEMMA
 fn step_1() -> Unit raise {
   let t3 = @simp.asm_rewrite_tac(@list.List([@arith.le_refl(), @iterate.finite_numseg()]))
   let t2 = @tactics.match_mp_tac(@iterate.nsum_pos_bound())
   let t1 = @simp.rewrite_tac(@list.List([@equal.gsym(@iterate.in_numseg())]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1), t2), t3)
-  nsum_bound_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ n : Num, nsum(op_dot_dot(a, b), f) == n → (∀ i : Num, a <= i && i <= b → f(i) <= n)"), t4))
+  thm_store.set("NSUM_BOUND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ n : Num, nsum(op_dot_dot(a, b), f) == n → (∀ i : Num, a <= i && i <= b → f(i) <= n)"), t4))
 }
-
-///|
-let nsum_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_BOUND_LEMMA")
 
 ///|
 /// `NSUM_BOUND_LEMMA`
 pub fn nsum_bound_lemma() -> @kernel.Thm {
-  nsum_bound_lemma_c.get()
+  thm_store.get("NSUM_BOUND_LEMMA")
 }
 
 ///|
@@ -27,46 +27,37 @@ fn step_2() -> Unit raise {
   let t6 = @tactics.match_mp_tac(@sets.card_image_inj_eq())
   let t5 = @simp.asm_rewrite_tac(@list.List([]))
   let t9 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5), t6), t7), t8)
-  card_eq_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> A, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ y : B, IN(y, t) → IN(g(y), s)) && (∀ x : A, IN(x, s) → g(f(x)) == x) && (∀ y : B, IN(y, t) → f(g(y)) == y) → FINITE(s) && FINITE(t) && CARD(s) == CARD(t)"), t9))
+  thm_store.set("CARD_EQ_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> B, ∀ g : (B) -> A, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, s) → IN(f(x), t)) && (∀ y : B, IN(y, t) → IN(g(y), s)) && (∀ x : A, IN(x, s) → g(f(x)) == x) && (∀ y : B, IN(y, t) → f(g(y)) == y) → FINITE(s) && FINITE(t) && CARD(s) == CARD(t)"), t9))
 }
-
-///|
-let card_eq_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_LEMMA")
 
 ///|
 /// `CARD_EQ_LEMMA`
 pub fn card_eq_lemma() -> @kernel.Thm {
-  card_eq_lemma_c.get()
+  thm_store.get("CARD_EQ_LEMMA")
 }
 
 ///|
 /// index
 fn step_3() -> Unit raise {
-  index_c.set(@define.define_(@term_syntax.parse_term("(index : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { if ODD(n) { 0 } else { SUC(index(DIV(n, 2))) } })")))
+  thm_store.set("index", @define.define_(@term_syntax.parse_term("(index : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { if ODD(n) { 0 } else { SUC(index(DIV(n, 2))) } })")))
 }
-
-///|
-let index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("index")
 
 ///|
 /// `index`
 pub fn index() -> @kernel.Thm {
-  index_c.get()
+  thm_store.get("index")
 }
 
 ///|
 /// oddpart
 fn step_4() -> Unit raise {
-  oddpart_c.set(@define.define_(@term_syntax.parse_term("(oddpart : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { if ODD(n) { n } else { oddpart(DIV(n, 2)) } })")))
+  thm_store.set("oddpart", @define.define_(@term_syntax.parse_term("(oddpart : (Num) -> Num)((n : Num)) == (if n == 0 { 0 } else { if ODD(n) { n } else { oddpart(DIV(n, 2)) } })")))
 }
-
-///|
-let oddpart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("oddpart")
 
 ///|
 /// `oddpart`
 pub fn oddpart() -> @kernel.Thm {
-  oddpart_c.get()
+  thm_store.get("oddpart")
 }
 
 ///|
@@ -91,48 +82,39 @@ fn step_5() -> Unit raise {
   let t11 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t10 = @simp.once_rewrite_tac(@list.List([index(), oddpart()]))
   let t24 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.num_wf()), @tactics.gen_tac), @tactics.disch_tac), t10), t11), t12), @class.cond_cases_tac), t13), t20), t22), t23)
-  index_oddpart_work_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, n == EXP(2, index(n)) * oddpart(n) && ODD(oddpart(n)) == !(n == 0)"), t24))
+  thm_store.set("INDEX_ODDPART_WORK", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n == EXP(2, index(n)) * oddpart(n) && ODD(oddpart(n)) == !(n == 0)"), t24))
 }
-
-///|
-let index_oddpart_work_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ODDPART_WORK")
 
 ///|
 /// `INDEX_ODDPART_WORK`
 pub fn index_oddpart_work() -> @kernel.Thm {
-  index_oddpart_work_c.get()
+  thm_store.get("INDEX_ODDPART_WORK")
 }
 
 ///|
 /// INDEX_ODDPART_DECOMPOSITION
 fn step_6() -> Unit raise {
   let t25 = @meson.meson_tac(@list.List([index_oddpart_work()]))
-  index_oddpart_decomposition_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, n == EXP(2, index(n)) * oddpart(n)"), t25))
+  thm_store.set("INDEX_ODDPART_DECOMPOSITION", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n == EXP(2, index(n)) * oddpart(n)"), t25))
 }
-
-///|
-let index_oddpart_decomposition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ODDPART_DECOMPOSITION")
 
 ///|
 /// `INDEX_ODDPART_DECOMPOSITION`
 pub fn index_oddpart_decomposition() -> @kernel.Thm {
-  index_oddpart_decomposition_c.get()
+  thm_store.get("INDEX_ODDPART_DECOMPOSITION")
 }
 
 ///|
 /// ODD_ODDPART
 fn step_7() -> Unit raise {
   let t26 = @meson.meson_tac(@list.List([index_oddpart_work()]))
-  odd_oddpart_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(oddpart(n)) == !(n == 0)"), t26))
+  thm_store.set("ODD_ODDPART", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(oddpart(n)) == !(n == 0)"), t26))
 }
-
-///|
-let odd_oddpart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_ODDPART")
 
 ///|
 /// `ODD_ODDPART`
 pub fn odd_oddpart() -> @kernel.Thm {
-  odd_oddpart_c.get()
+  thm_store.get("ODD_ODDPART")
 }
 
 ///|
@@ -147,16 +129,13 @@ fn step_8() -> Unit raise {
       s28(x29)
     }
   }, @list.List([index_oddpart_decomposition()]))), t30), t31), t32)
-  oddpart_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, oddpart(n) <= n"), t33))
+  thm_store.set("ODDPART_LE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, oddpart(n) <= n"), t33))
 }
-
-///|
-let oddpart_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODDPART_LE")
 
 ///|
 /// `ODDPART_LE`
 pub fn oddpart_le() -> @kernel.Thm {
-  oddpart_le_c.get()
+  thm_store.get("ODDPART_LE")
 }
 
 ///|
@@ -165,16 +144,13 @@ fn step_9() -> Unit raise {
   let t35 = @simp.asm_rewrite_tac(@list.List([@equal.gsym(@ind_types.numpair()), @ind_types.numpair_inj()]))
   let t34 = @tactics.repeat_tac(@tactics.strip_tac)
   let t36 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.odd_exists(), @arith.add1()])), t34), t35), @int.arith_tac)
-  index_oddpart_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ i' : Num, ∀ m' : Num, ODD(m) && ODD(m') → (EXP(2, i) * m == EXP(2, i') * m') == (i == i' && m == m')"), t36))
+  thm_store.set("INDEX_ODDPART_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ∀ i' : Num, ∀ m' : Num, ODD(m) && ODD(m') → (EXP(2, i) * m == EXP(2, i') * m') == (i == i' && m == m')"), t36))
 }
-
-///|
-let index_oddpart_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ODDPART_UNIQUE")
 
 ///|
 /// `INDEX_ODDPART_UNIQUE`
 pub fn index_oddpart_unique() -> @kernel.Thm {
-  index_oddpart_unique_c.get()
+  thm_store.get("INDEX_ODDPART_UNIQUE")
 }
 
 ///|
@@ -188,16 +164,13 @@ fn step_10() -> Unit raise {
   let t39 = @term_syntax.parse_term("(m : Num)")
   let t40 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(i : Num)"), t39, t38, t37]), index_oddpart_unique()))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t40), t41), t42), t43)
-  index_oddpart_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ODD(m) → index(EXP(2, i) * m) == i && oddpart(EXP(2, i) * m) == m"), t44))
+  thm_store.set("INDEX_ODDPART", @tactics.prove(@term_syntax.parse_term("∀ i : Num, ∀ m : Num, ODD(m) → index(EXP(2, i) * m) == i && oddpart(EXP(2, i) * m) == m"), t44))
 }
-
-///|
-let index_oddpart_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ODDPART")
 
 ///|
 /// `INDEX_ODDPART`
 pub fn index_oddpart() -> @kernel.Thm {
-  index_oddpart_c.get()
+  thm_store.get("INDEX_ODDPART")
 }
 
 ///|
@@ -209,16 +182,13 @@ fn step_11() -> Unit {
 ///|
 /// partitions
 fn step_12() -> Unit raise {
-  partitions_c.set(@pair.new_definition(@term_syntax.parse_term("(partitions : ((Num) -> Num, Num) -> Bool)((p : (Num) -> Num), (n : Num)) == ((∀ i : Num, !(p(i) == 0) → 1 <= i && i <= n) && nsum(op_dot_dot(1, n), (i : Num) => p(i) * i) == n)")))
+  thm_store.set("partitions", @pair.new_definition(@term_syntax.parse_term("(partitions : ((Num) -> Num, Num) -> Bool)((p : (Num) -> Num), (n : Num)) == ((∀ i : Num, !(p(i) == 0) → 1 <= i && i <= n) && nsum(op_dot_dot(1, n), (i : Num) => p(i) * i) == n)")))
 }
-
-///|
-let partitions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partitions")
 
 ///|
 /// `partitions`
 pub fn partitions() -> @kernel.Thm {
-  partitions_c.get()
+  thm_store.get("partitions")
 }
 
 ///|
@@ -245,16 +215,13 @@ fn step_13() -> Unit raise {
   let t46 = @tactics.repeat_tac(@tactics.strip_tac)
   let t45 = @simp.simp_tac(@list.List([partitions()]))
   let t64 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt())])), t45), t46), t47), t48), t51), t52), t53), @tactics.conj_tac), t54), t55), t56), @tactics.conj_tac), t61), t62), t63)
-  partitions_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, partitions(p, n) → (∀ i : Num, p(i) <= n)"), t64))
+  thm_store.set("PARTITIONS_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, partitions(p, n) → (∀ i : Num, p(i) <= n)"), t64))
 }
-
-///|
-let partitions_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PARTITIONS_BOUND")
 
 ///|
 /// `PARTITIONS_BOUND`
 pub fn partitions_bound() -> @kernel.Thm {
-  partitions_bound_c.get()
+  thm_store.get("PARTITIONS_BOUND")
 }
 
 ///|
@@ -325,16 +292,13 @@ fn step_14() -> Unit raise {
   })
   let t70 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@arith.le_0(), @class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool)) == !(b → !a)"))])), t67), t68), t69), @tactics.all_tac])
   let t114 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @tactics.gen_tac), t70), t73), t74), t75), t76), @tactics.eq_tac), t113)
-  finite_partitions_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, FINITE({(p : (Num) -> Num) | (∀ i : Num, p(i) <= n) && (∀ i : Num, m <= i → p(i) == 0)})"), t114))
+  thm_store.set("FINITE_PARTITIONS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, FINITE({(p : (Num) -> Num) | (∀ i : Num, p(i) <= n) && (∀ i : Num, m <= i → p(i) == 0)})"), t114))
 }
-
-///|
-let finite_partitions_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PARTITIONS_LEMMA")
 
 ///|
 /// `FINITE_PARTITIONS_LEMMA`
 pub fn finite_partitions_lemma() -> @kernel.Thm {
-  finite_partitions_lemma_c.get()
+  thm_store.get("FINITE_PARTITIONS_LEMMA")
 }
 
 ///|
@@ -345,16 +309,13 @@ fn step_15() -> Unit raise {
   let t116 = @simp.simp_tac(@list.List([finite_partitions_lemma(), @sets.in_elim_thm(), @sets.subset(), partitions_bound()]))
   let t115 = @tactics.exists_tac(@term_syntax.parse_term("{(p : (Num) -> Num) | (∀ i : Num, p(i) <= (n : Num)) && (∀ i : Num, SUC(n) <= i → p(i) == 0)}"))
   let t119 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@sets.finite_subset())), t115), t116), t117), t118)
-  finite_partitions_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, FINITE({(p : (Num) -> Num) | partitions(p, n)})"), t119))
+  thm_store.set("FINITE_PARTITIONS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, FINITE({(p : (Num) -> Num) | partitions(p, n)})"), t119))
 }
-
-///|
-let finite_partitions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PARTITIONS")
 
 ///|
 /// `FINITE_PARTITIONS`
 pub fn finite_partitions() -> @kernel.Thm {
-  finite_partitions_c.get()
+  thm_store.get("FINITE_PARTITIONS")
 }
 
 ///|
@@ -364,46 +325,37 @@ fn step_16() -> Unit raise {
   let t121 = @tactics.exists_tac(@term_syntax.parse_term("{(p : (Num) -> Num) | partitions(p, (n : Num))}"))
   let t120 = @tactics.match_mp_tac(@sets.finite_subset())
   let t123 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t120), t121), t122)
-  finite_subset_partitions_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : ((Num) -> Num) -> Bool, ∀ n : Num, FINITE({(p : (Num) -> Num) | partitions(p, n) && P(p)})"), t123))
+  thm_store.set("FINITE_SUBSET_PARTITIONS", @tactics.prove(@term_syntax.parse_term("∀ P : ((Num) -> Num) -> Bool, ∀ n : Num, FINITE({(p : (Num) -> Num) | partitions(p, n) && P(p)})"), t123))
 }
-
-///|
-let finite_subset_partitions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SUBSET_PARTITIONS")
 
 ///|
 /// `FINITE_SUBSET_PARTITIONS`
 pub fn finite_subset_partitions() -> @kernel.Thm {
-  finite_subset_partitions_c.get()
+  thm_store.get("FINITE_SUBSET_PARTITIONS")
 }
 
 ///|
 /// odd_of_distinct
 fn step_17() -> Unit raise {
-  odd_of_distinct_c.set(@pair.new_definition(@term_syntax.parse_term("(odd_of_distinct : ((Num) -> Num, Num) -> Num)((p : (Num) -> Num)) == ((i : Num) => if ODD(i) { nsum({(j : Num) | p(EXP(2, j) * i) == 1}, (j : Num) => EXP(2, j)) } else { 0 })")))
+  thm_store.set("odd_of_distinct", @pair.new_definition(@term_syntax.parse_term("(odd_of_distinct : ((Num) -> Num, Num) -> Num)((p : (Num) -> Num)) == ((i : Num) => if ODD(i) { nsum({(j : Num) | p(EXP(2, j) * i) == 1}, (j : Num) => EXP(2, j)) } else { 0 })")))
 }
-
-///|
-let odd_of_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("odd_of_distinct")
 
 ///|
 /// `odd_of_distinct`
 pub fn odd_of_distinct() -> @kernel.Thm {
-  odd_of_distinct_c.get()
+  thm_store.get("odd_of_distinct")
 }
 
 ///|
 /// distinct_of_odd
 fn step_18() -> Unit raise {
-  distinct_of_odd_c.set(@pair.new_definition(@term_syntax.parse_term("(distinct_of_odd : ((Num) -> Num, Num) -> Num)((p : (Num) -> Num)) == ((i : Num) => if IN(index(i), bitset(p(oddpart(i)))) { 1 } else { 0 })")))
+  thm_store.set("distinct_of_odd", @pair.new_definition(@term_syntax.parse_term("(distinct_of_odd : ((Num) -> Num, Num) -> Num)((p : (Num) -> Num)) == ((i : Num) => if IN(index(i), bitset(p(oddpart(i)))) { 1 } else { 0 })")))
 }
-
-///|
-let distinct_of_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("distinct_of_odd")
 
 ///|
 /// `distinct_of_odd`
 pub fn distinct_of_odd() -> @kernel.Thm {
-  distinct_of_odd_c.get()
+  thm_store.get("distinct_of_odd")
 }
 
 ///|
@@ -411,32 +363,26 @@ pub fn distinct_of_odd() -> @kernel.Thm {
 fn step_19() -> Unit raise {
   let t124 = @meson.meson_tac(@list.List([]))
   let t125 = @tactics.then_tac(@simp.rewrite_tac(@list.List([odd_of_distinct()])), t124)
-  odd_odd_of_distinct_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, !(odd_of_distinct(p, i) == 0) → ODD(i)"), t125))
+  thm_store.set("ODD_ODD_OF_DISTINCT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, !(odd_of_distinct(p, i) == 0) → ODD(i)"), t125))
 }
-
-///|
-let odd_odd_of_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_ODD_OF_DISTINCT")
 
 ///|
 /// `ODD_ODD_OF_DISTINCT`
 pub fn odd_odd_of_distinct() -> @kernel.Thm {
-  odd_odd_of_distinct_c.get()
+  thm_store.get("ODD_ODD_OF_DISTINCT")
 }
 
 ///|
 /// DISTINCT_DISTINCT_OF_ODD
 fn step_20() -> Unit raise {
   let t126 = @tactics.then_tac(@simp.rewrite_tac(@list.List([distinct_of_odd()])), @int.arith_tac)
-  distinct_distinct_of_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, distinct_of_odd(p, i) <= 1"), t126))
+  thm_store.set("DISTINCT_DISTINCT_OF_ODD", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, distinct_of_odd(p, i) <= 1"), t126))
 }
-
-///|
-let distinct_distinct_of_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISTINCT_DISTINCT_OF_ODD")
 
 ///|
 /// `DISTINCT_DISTINCT_OF_ODD`
 pub fn distinct_distinct_of_odd() -> @kernel.Thm {
-  distinct_distinct_of_odd_c.get()
+  thm_store.get("DISTINCT_DISTINCT_OF_ODD")
 }
 
 ///|
@@ -493,16 +439,13 @@ fn step_21() -> Unit raise {
   })
   let t136 = @list.List([@meson.asm_meson_tac(@list.List([@arith.odd(), @int.arith_rule(@term_syntax.parse_term("(1 <= (i : Num)) == !(i == 0)")), odd_odd_of_distinct()])), t135])
   let t169 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t136), t137), t138), t139), t143), t168)
-  support_odd_of_distinct_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → i <= (n : Num)) → (∀ i : Num, !(odd_of_distinct(p, i) == 0) → 1 <= i && i <= n)"), t169))
+  thm_store.set("SUPPORT_ODD_OF_DISTINCT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → i <= (n : Num)) → (∀ i : Num, !(odd_of_distinct(p, i) == 0) → 1 <= i && i <= n)"), t169))
 }
-
-///|
-let support_odd_of_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_ODD_OF_DISTINCT")
 
 ///|
 /// `SUPPORT_ODD_OF_DISTINCT`
 pub fn support_odd_of_distinct() -> @kernel.Thm {
-  support_odd_of_distinct_c.get()
+  thm_store.get("SUPPORT_ODD_OF_DISTINCT")
 }
 
 ///|
@@ -550,16 +493,13 @@ fn step_22() -> Unit raise {
   let t171 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t170 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((if (a : Bool) { 1 } else { 0 }) == 0) == !a"))]))
   let t202 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([distinct_of_odd()])), t170), @tactics.gen_tac), @tactics.strip_tac), t171), t172), t187), t193), t194), t195), t196), t200), t201)
-  support_distinct_of_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, p(i) * i <= (n : Num)) && (∀ i : Num, !(p(i) == 0) → ODD(i)) → (∀ i : Num, !(distinct_of_odd(p, i) == 0) → 1 <= i && i <= n)"), t202))
+  thm_store.set("SUPPORT_DISTINCT_OF_ODD", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, p(i) * i <= (n : Num)) && (∀ i : Num, !(p(i) == 0) → ODD(i)) → (∀ i : Num, !(distinct_of_odd(p, i) == 0) → 1 <= i && i <= n)"), t202))
 }
-
-///|
-let support_distinct_of_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUPPORT_DISTINCT_OF_ODD")
 
 ///|
 /// `SUPPORT_DISTINCT_OF_ODD`
 pub fn support_distinct_of_odd() -> @kernel.Thm {
-  support_distinct_of_odd_c.get()
+  thm_store.get("SUPPORT_DISTINCT_OF_ODD")
 }
 
 ///|
@@ -580,16 +520,13 @@ fn step_23() -> Unit raise {
   let t204 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm()]))
   let t203 = @tactics.repeat_tac(@tactics.strip_tac)
   let t215 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_elim_thm(), odd_of_distinct(), distinct_of_odd()])), t203), t204), t205), @class.cond_cases_tac), t206), t207), t211), t212), @tactics.ap_thm_tac), @tactics.ap_term_tac), t213), @tactics.gen_tac), @class.cond_cases_tac), t214)
-  odd_of_distinct_of_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → ODD(i)) → odd_of_distinct(distinct_of_odd(p)) == p"), t215))
+  thm_store.set("ODD_OF_DISTINCT_OF_ODD", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → ODD(i)) → odd_of_distinct(distinct_of_odd(p)) == p"), t215))
 }
-
-///|
-let odd_of_distinct_of_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_OF_DISTINCT_OF_ODD")
 
 ///|
 /// `ODD_OF_DISTINCT_OF_ODD`
 pub fn odd_of_distinct_of_odd() -> @kernel.Thm {
-  odd_of_distinct_of_odd_c.get()
+  thm_store.get("ODD_OF_DISTINCT_OF_ODD")
 }
 
 ///|
@@ -624,16 +561,13 @@ fn step_24() -> Unit raise {
   let t217 = @tactics.repeat_tac(@tactics.strip_tac)
   let t216 = @simp.rewrite_tac(@list.List([partitions(), odd_oddpart()]))
   let t242 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([distinct_of_odd(), odd_of_distinct(), @sets.in_elim_thm()])), t216), t217), t218), t219), t220), t221), t222), t226), t241)
-  distinct_of_odd_of_distinct_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → 1 <= i && i <= (n : Num)) && (∀ i : Num, p(i) <= 1) → distinct_of_odd(odd_of_distinct(p)) == p"), t242))
+  thm_store.set("DISTINCT_OF_ODD_OF_DISTINCT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → 1 <= i && i <= (n : Num)) && (∀ i : Num, p(i) <= 1) → distinct_of_odd(odd_of_distinct(p)) == p"), t242))
 }
-
-///|
-let distinct_of_odd_of_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISTINCT_OF_ODD_OF_DISTINCT")
 
 ///|
 /// `DISTINCT_OF_ODD_OF_DISTINCT`
 pub fn distinct_of_odd_of_distinct() -> @kernel.Thm {
-  distinct_of_odd_of_distinct_c.get()
+  thm_store.get("DISTINCT_OF_ODD_OF_DISTINCT")
 }
 
 ///|
@@ -735,16 +669,13 @@ fn step_25() -> Unit raise {
   }, @list.List([@equal.gsym(@binary.binarysum_bitset())]))
   let t243 = @simp.rewrite_tac(@list.List([distinct_of_odd()]))
   let t317 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t243), t255), t256), t257), t258), t259), t260), t261), t265), t269), t273), t276), t277), t278), t279), t280), t281), t289), t290), t291), t292), t293), t294), t295), t299), t300), @tactics.conj_tac), t316)
-  nsum_distinct_of_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → 1 <= i && i <= (n : Num)) && (∀ i : Num, p(i) * i <= n) && (∀ i : Num, !(p(i) == 0) → ODD(i)) → nsum(op_dot_dot(1, n), (i : Num) => distinct_of_odd(p, i) * i) == nsum(op_dot_dot(1, n), (i : Num) => p(i) * i)"), t317))
+  thm_store.set("NSUM_DISTINCT_OF_ODD", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, !(p(i) == 0) → 1 <= i && i <= (n : Num)) && (∀ i : Num, p(i) * i <= n) && (∀ i : Num, !(p(i) == 0) → ODD(i)) → nsum(op_dot_dot(1, n), (i : Num) => distinct_of_odd(p, i) * i) == nsum(op_dot_dot(1, n), (i : Num) => p(i) * i)"), t317))
 }
-
-///|
-let nsum_distinct_of_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NSUM_DISTINCT_OF_ODD")
 
 ///|
 /// `NSUM_DISTINCT_OF_ODD`
 pub fn nsum_distinct_of_odd() -> @kernel.Thm {
-  nsum_distinct_of_odd_c.get()
+  thm_store.get("NSUM_DISTINCT_OF_ODD")
 }
 
 ///|
@@ -768,16 +699,13 @@ fn step_26() -> Unit raise {
   let t326 = @list.List([@tactics.match_mp_tac(support_distinct_of_odd()), t325])
   let t318 = @simp.rewrite_tac(@list.List([distinct_distinct_of_odd()]))
   let t332 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@sets.in_elim_thm(), partitions()]))), @tactics.strip_tac), t318), @tactics.conj_tac), t326), t327), t328), t329), t330), t331)
-  distinct_of_odd_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, IN(p, {(p : (Num) -> Num) | partitions(p, (n : Num)) && (∀ i : Num, !(p(i) == 0) → ODD(i))}) → IN(distinct_of_odd(p), {(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, p(i) <= 1)})"), t332))
+  thm_store.set("DISTINCT_OF_ODD", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, IN(p, {(p : (Num) -> Num) | partitions(p, (n : Num)) && (∀ i : Num, !(p(i) == 0) → ODD(i))}) → IN(distinct_of_odd(p), {(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, p(i) <= 1)})"), t332))
 }
-
-///|
-let distinct_of_odd_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISTINCT_OF_ODD")
 
 ///|
 /// `DISTINCT_OF_ODD`
 pub fn distinct_of_odd_v1() -> @kernel.Thm {
-  distinct_of_odd_v1_c.get()
+  thm_store.get("DISTINCT_OF_ODD")
 }
 
 ///|
@@ -841,16 +769,13 @@ fn step_27() -> Unit raise {
   let t334 = @list.List([@meson.asm_meson_tac(@list.List([support_odd_of_distinct()])), @tactics.all_tac])
   let t333 = @simp.rewrite_tac(@list.List([odd_odd_of_distinct()]))
   let t382 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([partitions(), @sets.in_elim_thm()]))), @tactics.strip_tac), t333), @tactics.conj_tac), t334), t335), t336), @tactics.conj_tac), t343), t344), t345), t346), @tactics.conj_tac), t347), t348), t349), @class.cond_cases_tac), t350), t351), t355), t359), t361), t362), t363), t364), @tactics.conj_tac), t367), t368), t369), @tactics.conj_tac), t381)
-  odd_of_distinct_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, IN(p, {(p : (Num) -> Num) | partitions(p, (n : Num)) && (∀ i : Num, p(i) <= 1)}) → IN(odd_of_distinct(p), {(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, !(p(i) == 0) → ODD(i))})"), t382))
+  thm_store.set("ODD_OF_DISTINCT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, IN(p, {(p : (Num) -> Num) | partitions(p, (n : Num)) && (∀ i : Num, p(i) <= 1)}) → IN(odd_of_distinct(p), {(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, !(p(i) == 0) → ODD(i))})"), t382))
 }
-
-///|
-let odd_of_distinct_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_OF_DISTINCT")
 
 ///|
 /// `ODD_OF_DISTINCT`
 pub fn odd_of_distinct_v1() -> @kernel.Thm {
-  odd_of_distinct_v1_c.get()
+  thm_store.get("ODD_OF_DISTINCT")
 }
 
 ///|
@@ -871,16 +796,13 @@ fn step_28() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("odd_of_distinct"), t387]))
   let t383 = @simp.rewrite_tac(@list.List([finite_subset_partitions()]))
   let t395 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(card_eq_lemma()), t383), t388), t389), @tactics.conj_tac), t390), t391), @tactics.strip_tac), t393), t394)
-  euler_partition_theorem_c.set(@tactics.prove(@term_syntax.parse_term("FINITE({(p : (Num) -> Num) | partitions(p, (n : Num)) && (∀ i : Num, p(i) <= 1)}) && FINITE({(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, !(p(i) == 0) → ODD(i))}) && CARD({(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, p(i) <= 1)}) == CARD({(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, !(p(i) == 0) → ODD(i))})"), t395))
+  thm_store.set("EULER_PARTITION_THEOREM", @tactics.prove(@term_syntax.parse_term("FINITE({(p : (Num) -> Num) | partitions(p, (n : Num)) && (∀ i : Num, p(i) <= 1)}) && FINITE({(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, !(p(i) == 0) → ODD(i))}) && CARD({(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, p(i) <= 1)}) == CARD({(p : (Num) -> Num) | partitions(p, n) && (∀ i : Num, !(p(i) == 0) → ODD(i))})"), t395))
 }
-
-///|
-let euler_partition_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_PARTITION_THEOREM")
 
 ///|
 /// `EULER_PARTITION_THEOREM`
 pub fn euler_partition_theorem() -> @kernel.Thm {
-  euler_partition_theorem_c.get()
+  thm_store.get("EULER_PARTITION_THEOREM")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Library/word_automata.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/word_automata")
+
+///|
 /// OVERAPPROXIMATE_REACHABLE
 fn step_1() -> Unit raise {
   let t8 = @meson.asm_meson_tac(@list.List([]))
@@ -77,7 +80,7 @@ fn step_1() -> Unit raise {
     ),
     t8,
   )
-  overapproximate_reachable_c.set(
+  thm_store.set("OVERAPPROXIMATE_REACHABLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ init : (S) -> Bool, ∀ step : (S, S) -> Bool, ∀ final_ : (S) -> Bool, ∀ invariant : (S) -> Bool, (∀ s : S, init(s) → invariant(s)) && (∀ s : S, ∀ s' : S, invariant(s) && step(s, s') → invariant(s')) && (∀ s : S, invariant(s) → final_(s)) → (∀ s : S, ∀ s' : S, init(s) && RTC(step, s, s') → final_(s'))"),
       t9,
@@ -86,14 +89,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let overapproximate_reachable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "OVERAPPROXIMATE_REACHABLE",
-)
-
-///|
 /// `OVERAPPROXIMATE_REACHABLE`
 pub fn overapproximate_reachable() -> @kernel.Thm {
-  overapproximate_reachable_c.get()
+  thm_store.get("OVERAPPROXIMATE_REACHABLE")
 }
 
 ///|
@@ -428,7 +426,7 @@ pub fn expand_shift_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// word_shladd
 fn step_3() -> Unit raise {
-  word_shladd_c.set(
+  thm_store.set("word_shladd",
     @define.define_(
       @term_syntax.parse_term("(word_shladd : (Word[N], Bool) -> Word[N])((x : Word[N]), (b : Bool)) == word_or(word_shl(x, 1), word(bitval(b)))"),
     ),
@@ -436,12 +434,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let word_shladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("word_shladd")
-
-///|
 /// `word_shladd`
 pub fn word_shladd() -> @kernel.Thm {
-  word_shladd_c.get()
+  thm_store.get("word_shladd")
 }
 
 ///|
@@ -474,7 +469,7 @@ fn step_4() -> Unit raise {
     ),
     t61,
   )
-  word_shladd_v1_c.set(
+  thm_store.set("WORD_SHLADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], ∀ b : Bool, word_shladd(x, b) == word_add(word_shl(x, 1), word(bitval(b)))"),
       t62,
@@ -483,12 +478,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let word_shladd_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WORD_SHLADD")
-
-///|
 /// `WORD_SHLADD`
 pub fn word_shladd_v1() -> @kernel.Thm {
-  word_shladd_v1_c.get()
+  thm_store.get("WORD_SHLADD")
 }
 
 ///|
@@ -522,7 +514,7 @@ fn step_5() -> Unit raise {
     ),
     t65,
   )
-  bit_word_shladd_c.set(
+  thm_store.set("BIT_WORD_SHLADD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : Word[N], ∀ b : Bool, (bit : (Num, Word[N]) -> Bool)(0, (word_shladd : (Word[N], Bool) -> Word[N])(x, b)) == b) && (∀ x : Word[N], ∀ b : Bool, ∀ i : Num, (bit : (Num, Word[N]) -> Bool)(i + 1, (word_shladd : (Word[N], Bool) -> Word[N])(x, b)) == (i + 1 < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (bit : (Num, Word[N]) -> Bool)(i, x)))"),
       t66,
@@ -531,14 +523,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let bit_word_shladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BIT_WORD_SHLADD",
-)
-
-///|
 /// `BIT_WORD_SHLADD`
 pub fn bit_word_shladd() -> @kernel.Thm {
-  bit_word_shladd_c.get()
+  thm_store.get("BIT_WORD_SHLADD")
 }
 
 ///|
@@ -547,7 +534,7 @@ fn step_6() -> Unit raise {
   let t67 = @simp.rewrite_tac(
     @list.List([word_shladd(), @words.bitval_clauses(), @words.word_or_0()]),
   )
-  word_shladd_0_c.set(
+  thm_store.set("WORD_SHLADD_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], word_shladd(x, false) == word_shl(x, 1)"),
       t67,
@@ -556,12 +543,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let word_shladd_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WORD_SHLADD_0")
-
-///|
 /// `WORD_SHLADD_0`
 pub fn word_shladd_0() -> @kernel.Thm {
-  word_shladd_0_c.get()
+  thm_store.get("WORD_SHLADD_0")
 }
 
 ///|
@@ -586,7 +570,7 @@ fn step_7() -> Unit raise {
     ),
     t70,
   )
-  word_numeral_shladd_c.set(
+  thm_store.set("WORD_NUMERAL_SHLADD",
     @tactics.prove(
       @term_syntax.parse_term("(word : (Num) -> Word[N])(NUMERAL(BIT0((n : Num)))) == (word_shladd : (Word[N], Bool) -> Word[N])((word : (Num) -> Word[N])(NUMERAL(n)), false) && (word : (Num) -> Word[N])(NUMERAL(BIT1(n))) == (word_shladd : (Word[N], Bool) -> Word[N])((word : (Num) -> Word[N])(NUMERAL(n)), true)"),
       t71,
@@ -595,36 +579,21 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let word_numeral_shladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WORD_NUMERAL_SHLADD",
-)
-
-///|
 /// `WORD_NUMERAL_SHLADD`
 pub fn word_numeral_shladd() -> @kernel.Thm {
-  word_numeral_shladd_c.get()
+  thm_store.get("WORD_NUMERAL_SHLADD")
 }
-
-///|
-let word_ushr_shladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WORD_USHR_SHLADD",
-)
 
 ///|
 /// `WORD_USHR_SHLADD`
 pub fn word_ushr_shladd() -> @kernel.Thm {
-  word_ushr_shladd_c.get()
+  thm_store.get("WORD_USHR_SHLADD")
 }
-
-///|
-let word_ishr_shladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WORD_ISHR_SHLADD",
-)
 
 ///|
 /// `WORD_ISHR_SHLADD`
 pub fn word_ishr_shladd() -> @kernel.Thm {
-  word_ishr_shladd_c.get()
+  thm_store.get("WORD_ISHR_SHLADD")
 }
 
 ///|
@@ -807,8 +776,8 @@ fn step_8() -> Unit raise {
       @tactics.prove(x72.0, x72.1)
     })(t96),
   )
-  word_ushr_shladd_c.set(word_ushr_shladd)
-  word_ishr_shladd_c.set(word_ishr_shladd)
+  thm_store.set("WORD_USHR_SHLADD", word_ushr_shladd)
+  thm_store.set("WORD_ISHR_SHLADD", word_ishr_shladd)
 }
 
 ///|
@@ -949,7 +918,7 @@ fn step_9() -> Unit raise {
     ),
     t110,
   )
-  define_word_int_min_c.set(
+  thm_store.set("DEFINE_WORD_INT_MIN",
     @tactics.prove(
       @term_syntax.parse_term("!((word_INT_MIN : Word[N]) == (word : (Num) -> Word[N])(0)) && (word_shladd : (Word[N], Bool) -> Word[N])((word_INT_MIN : Word[N]), false) == (word : (Num) -> Word[N])(0)"),
       t111,
@@ -958,14 +927,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let define_word_int_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DEFINE_WORD_INT_MIN",
-)
-
-///|
 /// `DEFINE_WORD_INT_MIN`
 pub fn define_word_int_min() -> @kernel.Thm {
-  define_word_int_min_c.get()
+  thm_store.get("DEFINE_WORD_INT_MIN")
 }
 
 ///|
@@ -992,7 +956,7 @@ fn step_10() -> Unit raise {
     ),
     t113,
   )
-  val_lt_elim_thm_c.set(
+  thm_store.set("VAL_LT_ELIM_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], ∀ y : Word[N], (val(x) < val(y)) == !(word_and(word_INT_MIN, word_or(word_and(word_not(x), y), word_and(word_or(word_not(x), y), word_sub(x, y)))) == word(0))"),
       t114,
@@ -1001,14 +965,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let val_lt_elim_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "VAL_LT_ELIM_THM",
-)
-
-///|
 /// `VAL_LT_ELIM_THM`
 pub fn val_lt_elim_thm() -> @kernel.Thm {
-  val_lt_elim_thm_c.get()
+  thm_store.get("VAL_LT_ELIM_THM")
 }
 
 ///|
@@ -1035,7 +994,7 @@ fn step_11() -> Unit raise {
     ),
     t116,
   )
-  ival_lt_elim_thm_c.set(
+  thm_store.set("IVAL_LT_ELIM_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], ∀ y : Word[N], (ival(x) < ival(y)) == !(word_and(word_INT_MIN, word_or(word_and(x, word_not(y)), word_and(word_not(word_xor(x, y)), word_sub(x, y)))) == word(0))"),
       t117,
@@ -1044,14 +1003,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let ival_lt_elim_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IVAL_LT_ELIM_THM",
-)
-
-///|
 /// `IVAL_LT_ELIM_THM`
 pub fn ival_lt_elim_thm() -> @kernel.Thm {
-  ival_lt_elim_thm_c.get()
+  thm_store.get("IVAL_LT_ELIM_THM")
 }
 
 ///|
@@ -1079,7 +1033,7 @@ fn step_12() -> Unit raise {
     ),
     t119,
   )
-  ival_lt_0_elim_thm_c.set(
+  thm_store.set("IVAL_LT_0_ELIM_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], (ival(x) < int_of_num(0)) == !(word_and(word_INT_MIN, x) == word(0))"),
       t120,
@@ -1088,29 +1042,21 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let ival_lt_0_elim_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "IVAL_LT_0_ELIM_THM",
-)
-
-///|
 /// `IVAL_LT_0_ELIM_THM`
 pub fn ival_lt_0_elim_thm() -> @kernel.Thm {
-  ival_lt_0_elim_thm_c.get()
+  thm_store.get("IVAL_LT_0_ELIM_THM")
 }
 
 ///|
 /// CONJ_WORD_EQ_0
 fn step_13() -> Unit raise {
-  conj_word_eq_0_c.set(@equal.gsym(@words.word_or_eq_0()))
+  thm_store.set("CONJ_WORD_EQ_0", @equal.gsym(@words.word_or_eq_0()))
 }
-
-///|
-let conj_word_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJ_WORD_EQ_0")
 
 ///|
 /// `CONJ_WORD_EQ_0`
 pub fn conj_word_eq_0() -> @kernel.Thm {
-  conj_word_eq_0_c.get()
+  thm_store.get("CONJ_WORD_EQ_0")
 }
 
 ///|
@@ -1134,7 +1080,7 @@ fn step_14() -> Unit raise {
     ),
     t123,
   )
-  disj_word_eq_0_c.set(
+  thm_store.set("DISJ_WORD_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], ∀ y : Word[N], (x == word(0) || y == word(0)) == (word_and(word_or(x, word_neg(x)), word_or(y, word_neg(y))) == word(0))"),
       t124,
@@ -1143,12 +1089,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let disj_word_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJ_WORD_EQ_0")
-
-///|
 /// `DISJ_WORD_EQ_0`
 pub fn disj_word_eq_0() -> @kernel.Thm {
-  disj_word_eq_0_c.get()
+  thm_store.get("DISJ_WORD_EQ_0")
 }
 
 ///|
@@ -1521,7 +1464,7 @@ fn step_16() -> Unit raise {
     ),
     t163,
   )
-  lsb_carrying_c.set(
+  thm_store.set("LSB_CARRYING",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : Word[N], ∀ z : Word[N], word_neg(x) == z → bit(0, z) == bit(0, x)) && (∀ x : Word[N], ∀ y : Word[N], ∀ z : Word[N], word_add(x, y) == z → bit(0, z) == !(bit(0, x) == bit(0, y))) && (∀ x : Word[N], ∀ y : Word[N], ∀ z : Word[N], word_sub(x, y) == z → bit(0, z) == !(bit(0, x) == bit(0, y))) && (∀ x : Word[N], ∀ z : Word[N], ∀ b : Bool, word_shladd(x, b) == z → bit(0, z) == b) && (∀ a : Word[N], ∀ b : Word[N], a == b → bit(0, a) == bit(0, b))"),
       t164,
@@ -1530,12 +1473,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let lsb_carrying_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LSB_CARRYING")
-
-///|
 /// `LSB_CARRYING`
 pub fn lsb_carrying() -> @kernel.Thm {
-  lsb_carrying_c.get()
+  thm_store.get("LSB_CARRYING")
 }
 
 ///|
@@ -1607,7 +1547,7 @@ fn step_17() -> Unit raise {
     ),
     t175,
   )
-  xsb_carrying_c.set(
+  thm_store.set("XSB_CARRYING",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : Word[N], ∀ z : Word[N], (word_neg : (Word[N]) -> Word[N])(x) == z → (∀ i : Num, i + 1 < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (bit : (Num, Word[N]) -> Bool)(i + 1, z) == ((bit : (Num, Word[N]) -> Bool)(i + 1, x) == (!(bit : (Num, Word[N]) -> Bool)(i, x) && !(bit : (Num, Word[N]) -> Bool)(i, z))))) && (∀ x : Word[N], ∀ y : Word[N], ∀ z : Word[N], (word_add : (Word[N], Word[N]) -> Word[N])(x, y) == z → (∀ i : Num, i + 1 < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (bit : (Num, Word[N]) -> Bool)(i + 1, z) == (((bit : (Num, Word[N]) -> Bool)(i + 1, x) == (bit : (Num, Word[N]) -> Bool)(i + 1, y)) == ((bit : (Num, Word[N]) -> Bool)(i, x) && (bit : (Num, Word[N]) -> Bool)(i, y) || ((bit : (Num, Word[N]) -> Bool)(i, x) || (bit : (Num, Word[N]) -> Bool)(i, y)) && !(bit : (Num, Word[N]) -> Bool)(i, z))))) && (∀ x : Word[N], ∀ y : Word[N], ∀ z : Word[N], (word_sub : (Word[N], Word[N]) -> Word[N])(x, y) == z → (∀ i : Num, i + 1 < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (bit : (Num, Word[N]) -> Bool)(i + 1, z) == (((bit : (Num, Word[N]) -> Bool)(i + 1, x) == (bit : (Num, Word[N]) -> Bool)(i + 1, y)) == (!(bit : (Num, Word[N]) -> Bool)(i, x) && (bit : (Num, Word[N]) -> Bool)(i, y) || (!(bit : (Num, Word[N]) -> Bool)(i, x) || (bit : (Num, Word[N]) -> Bool)(i, y)) && (bit : (Num, Word[N]) -> Bool)(i, z))))) && (∀ x : Word[N], ∀ z : Word[N], ∀ b : Bool, (word_shladd : (Word[N], Bool) -> Word[N])(x, b) == z → (∀ i : Num, i + 1 < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (bit : (Num, Word[N]) -> Bool)(i + 1, z) == (bit : (Num, Word[N]) -> Bool)(i, x))) && (∀ a : Word[N], ∀ b : Word[N], a == b → (∀ i : Num, i + 1 < (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) → (bit : (Num, Word[N]) -> Bool)(i + 1, a) == (bit : (Num, Word[N]) -> Bool)(i + 1, b)))"),
       t176,
@@ -1616,12 +1556,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let xsb_carrying_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("XSB_CARRYING")
-
-///|
 /// `XSB_CARRYING`
 pub fn xsb_carrying() -> @kernel.Thm {
-  xsb_carrying_c.get()
+  thm_store.get("XSB_CARRYING")
 }
 
 ///|
@@ -2253,7 +2190,7 @@ fn step_25() -> Unit raise {
     @simp.rewrite_tac(@list.List([word_shladd_v1(), @words.bitval_clauses()])),
     t234,
   )
-  word_mul_shladd_c.set(
+  thm_store.set("WORD_MUL_SHLADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Word[N], ∀ y : Word[N], word_mul(word_shladd(x, true), y) == word_add(word_shladd(word_mul(x, y), false), y) && word_mul(y, word_shladd(x, true)) == word_add(word_shladd(word_mul(y, x), false), y) && word_mul(word_shladd(x, false), y) == word_shladd(word_mul(x, y), false) && word_mul(y, word_shladd(x, false)) == word_shladd(word_mul(y, x), false)"),
       t235,
@@ -2262,14 +2199,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let word_mul_shladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "WORD_MUL_SHLADD",
-)
-
-///|
 /// `WORD_MUL_SHLADD`
 pub fn word_mul_shladd() -> @kernel.Thm {
-  word_mul_shladd_c.get()
+  thm_store.get("WORD_MUL_SHLADD")
 }
 
 ///|

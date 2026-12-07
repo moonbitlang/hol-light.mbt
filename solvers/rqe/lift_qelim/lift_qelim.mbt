@@ -1,6 +1,9 @@
 // Translated from upstream Rqe/lift_qelim.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Rqe/lift_qelim")
+
+///|
 /// ACI_CONJ
 fn step_1() -> Unit {
   fn build(x1 : @list.List[@kernel.Thm], x2 : @kernel.Term) -> @kernel.Thm raise {
@@ -74,32 +77,26 @@ pub fn qe_simplify_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// OR_ASSOC
 fn step_3() -> Unit raise {
-  or_assoc_c.set(@class.taut(@term_syntax.parse_term("(((a : Bool) || (b : Bool)) || (c : Bool)) == (a || b || c)")))
+  thm_store.set("OR_ASSOC", @class.taut(@term_syntax.parse_term("(((a : Bool) || (b : Bool)) || (c : Bool)) == (a || b || c)")))
 }
-
-///|
-let or_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_ASSOC")
 
 ///|
 /// `OR_ASSOC`
 pub fn or_assoc() -> @kernel.Thm {
-  or_assoc_c.get()
+  thm_store.get("OR_ASSOC")
 }
 
 ///|
 /// forall_thm
 fn step_4() -> Unit raise {
   let t20 = @meson.meson_tac(@list.List([]))
-  forall_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, (∀ x : _, P(x)) == !(∃ x : _, !P(x))"), t20))
+  thm_store.set("forall_thm", @tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, (∀ x : _, P(x)) == !(∃ x : _, !P(x))"), t20))
 }
-
-///|
-let forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("forall_thm")
 
 ///|
 /// `forall_thm`
 pub fn forall_thm() -> @kernel.Thm {
-  forall_thm_c.get()
+  thm_store.get("forall_thm")
 }
 
 ///|

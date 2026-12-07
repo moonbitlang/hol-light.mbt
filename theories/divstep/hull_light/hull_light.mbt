@@ -1,6 +1,9 @@
 // Translated from upstream Divstep/hull_light.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Divstep/hull_light")
+
+///|
 /// Divstep/hull_light.ml:1
 fn step_1() -> Unit {
   ignore(@list.List([("timing", "start", {
@@ -115,16 +118,13 @@ fn step_2() -> Unit raise {
   let t50 = @list.List([@meson.asm_meson_tac(@list.List([@int.int_arith(@term_syntax.parse_term("!(int_of_num((n : Num)) < int_of_num(0))"))])), t49])
   let t42 = @tactics.disj_cases_tac(@bool.spec(@term_syntax.parse_term("(i : Int)"), @int.int_image()))
   let t51 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t42), t50)
-  int_neg_as_minusnum1_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : Int, i < int_of_num(0) → (∃ m : Num, i == -int_of_num(m + 1))"), t51))
+  thm_store.set("int_neg_as_minusnum1", @tactics.prove(@term_syntax.parse_term("∀ i : Int, i < int_of_num(0) → (∃ m : Num, i == -int_of_num(m + 1))"), t51))
 }
-
-///|
-let int_neg_as_minusnum1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("int_neg_as_minusnum1")
 
 ///|
 /// `int_neg_as_minusnum1`
 pub fn int_neg_as_minusnum1() -> @kernel.Thm {
-  int_neg_as_minusnum1_c.get()
+  thm_store.get("int_neg_as_minusnum1")
 }
 
 ///|
@@ -137,16 +137,13 @@ fn step_3() -> Unit raise {
   let t53 = note(@term_syntax.parse_term("(y : Real) * inv((x : Real)) < (z : Real) * x * inv(x)"), @list.List([@real.real_lt_rmul()]))
   let t52 = note(@term_syntax.parse_term("real_of_num(0) < inv((x : Real))"), @list.List([@real.real_lt_inv()]))
   let t58 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t52), t53), t54), t55), t56), t57)
-  real_lt_ldiv_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, real_of_num(0) < x && y < z * x → y / x < z"), t58))
+  thm_store.set("real_lt_ldiv", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, real_of_num(0) < x && y < z * x → y / x < z"), t58))
 }
-
-///|
-let real_lt_ldiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_lt_ldiv")
 
 ///|
 /// `real_lt_ldiv`
 pub fn real_lt_ldiv() -> @kernel.Thm {
-  real_lt_ldiv_c.get()
+  thm_store.get("real_lt_ldiv")
 }
 
 ///|
@@ -166,16 +163,13 @@ fn step_4() -> Unit raise {
   let t60 = note(@term_syntax.parse_term("(c : Real) * ((a : Real) * (b : Real)) * inv(a) < a * inv(a)"), @list.List([@real.real_lt_rmul()]))
   let t59 = note(@term_syntax.parse_term("real_of_num(0) < inv((a : Real))"), @list.List([@real.real_lt_inv()]))
   let t72 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t59), t60), t61), t62), t63), t64), t65), t66), t70), t71)
-  real_lt_rdiv_one_extra_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, real_of_num(0) < a && real_of_num(1) <= b && c * (a * b) < a → c < real_of_num(1)"), t72))
+  thm_store.set("real_lt_rdiv_one_extra", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, real_of_num(0) < a && real_of_num(1) <= b && c * (a * b) < a → c < real_of_num(1)"), t72))
 }
-
-///|
-let real_lt_rdiv_one_extra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_lt_rdiv_one_extra")
 
 ///|
 /// `real_lt_rdiv_one_extra`
 pub fn real_lt_rdiv_one_extra() -> @kernel.Thm {
-  real_lt_rdiv_one_extra_c.get()
+  thm_store.get("real_lt_rdiv_one_extra")
 }
 
 ///|
@@ -196,16 +190,13 @@ fn step_5() -> Unit raise {
   let t74 = note(@term_syntax.parse_term("(d : Real) * inv(d) == real_of_num(1)"), @list.List([@real.real_mul_rinv()]))
   let t73 = real_linear(@term_syntax.parse_term("real_of_num(0) < (d : Real) → !(d == real_of_num(0))"))
   let t87 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t73), t74), t75), t76), t77), t78), t79), t80), t81), t82), t83), t84), t85), t86)
-  real_lt_extra2_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, a < b * (c * d) && real_of_num(0) < a && real_of_num(0) < d && d < real_of_num(1) → a < b * c"), t87))
+  thm_store.set("real_lt_extra2", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, a < b * (c * d) && real_of_num(0) < a && real_of_num(0) < d && d < real_of_num(1) → a < b * c"), t87))
 }
-
-///|
-let real_lt_extra2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_lt_extra2")
 
 ///|
 /// `real_lt_extra2`
 pub fn real_lt_extra2() -> @kernel.Thm {
-  real_lt_extra2_c.get()
+  thm_store.get("real_lt_extra2")
 }
 
 ///|
@@ -224,16 +215,13 @@ fn step_6() -> Unit raise {
   let t89 = real_cancel(@term_syntax.parse_term("real_of_num(0) < (D : Real) → (M : Real) * ((b : Real) * D) / D == M * b"))
   let t88 = real_cancel(@term_syntax.parse_term("real_of_num(0) < (D : Real) → (M : Real) * ((a : Real) * D) / D == M * a"))
   let t100 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t88), t89), t90), t91), t92), t93), t94), t95), t96), t97), t98), t99)
-  generic_1_ppos_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ M00 : Real, ∀ M01 : Real, ∀ M10 : Real, ∀ M11 : Real, ∀ M : Real, ∀ P : Real, ∀ Q : Real, ∀ x : Real, ∀ y : Real, real_of_num(0) < D → real_of_num(0) <= M → real_of_num(0) < P → real_of_num(0) < Q → M * (a * D) == Q * (d * M00 + e * M10) → M * (b * D) == Q * (d * M01 + e * M11) → M * c + P == Q * f → a * x + b * y <= c → d * ((M00 * x + M01 * y) / D) + e * ((M10 * x + M11 * y) / D) <= f"), t100))
+  thm_store.set("generic_1_Ppos", @tactics.prove(@term_syntax.parse_term("∀ D : Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ M00 : Real, ∀ M01 : Real, ∀ M10 : Real, ∀ M11 : Real, ∀ M : Real, ∀ P : Real, ∀ Q : Real, ∀ x : Real, ∀ y : Real, real_of_num(0) < D → real_of_num(0) <= M → real_of_num(0) < P → real_of_num(0) < Q → M * (a * D) == Q * (d * M00 + e * M10) → M * (b * D) == Q * (d * M01 + e * M11) → M * c + P == Q * f → a * x + b * y <= c → d * ((M00 * x + M01 * y) / D) + e * ((M10 * x + M11 * y) / D) <= f"), t100))
 }
-
-///|
-let generic_1_ppos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("generic_1_Ppos")
 
 ///|
 /// `generic_1_Ppos`
 pub fn generic_1_ppos() -> @kernel.Thm {
-  generic_1_ppos_c.get()
+  thm_store.get("generic_1_Ppos")
 }
 
 ///|
@@ -250,16 +238,13 @@ fn step_7() -> Unit raise {
   let t102 = real_cancel(@term_syntax.parse_term("real_of_num(0) < (D : Real) → (M : Real) * ((b : Real) * D) / D == M * b"))
   let t101 = real_cancel(@term_syntax.parse_term("real_of_num(0) < (D : Real) → (M : Real) * ((a : Real) * D) / D == M * a"))
   let t111 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t101), t102), t103), t104), t105), t106), t107), t108), t109), t110)
-  generic_1_p0_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ M00 : Real, ∀ M01 : Real, ∀ M10 : Real, ∀ M11 : Real, ∀ M : Real, ∀ Q : Real, ∀ x : Real, ∀ y : Real, real_of_num(0) < D → real_of_num(0) <= M → real_of_num(0) < Q → M * (a * D) == Q * (d * M00 + e * M10) → M * (b * D) == Q * (d * M01 + e * M11) → M * c == Q * f → a * x + b * y <= c → d * ((M00 * x + M01 * y) / D) + e * ((M10 * x + M11 * y) / D) <= f"), t111))
+  thm_store.set("generic_1_P0", @tactics.prove(@term_syntax.parse_term("∀ D : Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ M00 : Real, ∀ M01 : Real, ∀ M10 : Real, ∀ M11 : Real, ∀ M : Real, ∀ Q : Real, ∀ x : Real, ∀ y : Real, real_of_num(0) < D → real_of_num(0) <= M → real_of_num(0) < Q → M * (a * D) == Q * (d * M00 + e * M10) → M * (b * D) == Q * (d * M01 + e * M11) → M * c == Q * f → a * x + b * y <= c → d * ((M00 * x + M01 * y) / D) + e * ((M10 * x + M11 * y) / D) <= f"), t111))
 }
-
-///|
-let generic_1_p0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("generic_1_P0")
 
 ///|
 /// `generic_1_P0`
 pub fn generic_1_p0() -> @kernel.Thm {
-  generic_1_p0_c.get()
+  thm_store.get("generic_1_P0")
 }
 
 ///|
@@ -281,16 +266,13 @@ fn step_8() -> Unit raise {
   let t113 = real_cancel(@term_syntax.parse_term("real_of_num(0) < (D : Real) → ((M : Real) * (b : Real) + (N : Real) * (e : Real)) * D / D == M * b + N * e"))
   let t112 = real_cancel(@term_syntax.parse_term("real_of_num(0) < (D : Real) → ((M : Real) * (a : Real) + (N : Real) * (d : Real)) * D / D == M * a + N * d"))
   let t127 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t112), t113), t114), t115), t116), t117), t118), t119), t120), t121), t122), t123), t124), t125), t126)
-  generic_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ g : Real, ∀ h : Real, ∀ i : Real, ∀ M00 : Real, ∀ M01 : Real, ∀ M10 : Real, ∀ M11 : Real, ∀ M : Real, ∀ N : Real, ∀ P : Real, ∀ Q : Real, ∀ x : Real, ∀ y : Real, real_of_num(0) < D → real_of_num(0) <= M → real_of_num(0) <= N → real_of_num(0) <= P → real_of_num(0) < Q → (M * a + N * d) * D == Q * (g * M00 + h * M10) → (M * b + N * e) * D == Q * (g * M01 + h * M11) → M * c + (N * f + P) == Q * i → a * x + b * y <= c → d * x + e * y <= f → g * ((M00 * x + M01 * y) / D) + h * ((M10 * x + M11 * y) / D) <= i"), t127))
+  thm_store.set("generic_2", @tactics.prove(@term_syntax.parse_term("∀ D : Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ e : Real, ∀ f : Real, ∀ g : Real, ∀ h : Real, ∀ i : Real, ∀ M00 : Real, ∀ M01 : Real, ∀ M10 : Real, ∀ M11 : Real, ∀ M : Real, ∀ N : Real, ∀ P : Real, ∀ Q : Real, ∀ x : Real, ∀ y : Real, real_of_num(0) < D → real_of_num(0) <= M → real_of_num(0) <= N → real_of_num(0) <= P → real_of_num(0) < Q → (M * a + N * d) * D == Q * (g * M00 + h * M10) → (M * b + N * e) * D == Q * (g * M01 + h * M11) → M * c + (N * f + P) == Q * i → a * x + b * y <= c → d * x + e * y <= f → g * ((M00 * x + M01 * y) / D) + h * ((M10 * x + M11 * y) / D) <= i"), t127))
 }
-
-///|
-let generic_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("generic_2")
 
 ///|
 /// `generic_2`
 pub fn generic_2() -> @kernel.Thm {
-  generic_2_c.get()
+  thm_store.get("generic_2")
 }
 
 ///|
@@ -304,32 +286,26 @@ fn step_9() -> Unit {
 ///|
 /// divsteps_s_definition
 fn step_10() -> Unit raise {
-  divsteps_s_definition_c.set(@pair.new_definition(@term_syntax.parse_term("(divsteps_s : Real) == real_of_num(30902639) / real_of_num(41749730)")))
+  thm_store.set("divsteps_s_definition", @pair.new_definition(@term_syntax.parse_term("(divsteps_s : Real) == real_of_num(30902639) / real_of_num(41749730)")))
 }
-
-///|
-let divsteps_s_definition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_s_definition")
 
 ///|
 /// `divsteps_s_definition`
 pub fn divsteps_s_definition() -> @kernel.Thm {
-  divsteps_s_definition_c.get()
+  thm_store.get("divsteps_s_definition")
 }
 
 ///|
 /// divsteps_s
 fn step_11() -> Unit raise {
   let t128 = @tactics.then_tac(@simp.rewrite_tac(@list.List([divsteps_s_definition()])), @calc_rat.real_arith_tac)
-  divsteps_s_c.set(@tactics.prove(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730) && real_of_num(0) < divsteps_s"), t128))
+  thm_store.set("divsteps_s", @tactics.prove(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730) && real_of_num(0) < divsteps_s"), t128))
 }
-
-///|
-let divsteps_s_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_s")
 
 ///|
 /// `divsteps_s`
 pub fn divsteps_s() -> @kernel.Thm {
-  divsteps_s_c.get()
+  thm_store.get("divsteps_s")
 }
 
 ///|
@@ -387,16 +363,13 @@ fn step_12() -> Unit raise {
     }
   }))
   let t164 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t135), t136), t140), t163)
-  real_le_rdiv_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, real_of_num(0) < x && y * x <= z → y <= z / x"), t164))
+  thm_store.set("REAL_LE_RDIV", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, real_of_num(0) < x && y * x <= z → y <= z / x"), t164))
 }
-
-///|
-let real_le_rdiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_RDIV")
 
 ///|
 /// `REAL_LE_RDIV`
 pub fn real_le_rdiv() -> @kernel.Thm {
-  real_le_rdiv_c.get()
+  thm_store.get("REAL_LE_RDIV")
 }
 
 ///|
@@ -426,16 +399,13 @@ fn step_15() -> Unit {
 ///|
 /// divsteps_hinit_0_1
 fn step_16() -> Unit raise {
-  divsteps_hinit_0_1_c.set(@pair.new_definition(@term_syntax.parse_term("(divsteps_hinit_0_1 : (Real, Real) -> Bool)((x : Real), (y : Real)) == (real_of_num(0) * x + -real_of_num(1) * y <= real_of_num(0) && real_of_num(1) * x + real_of_num(0) * y <= real_of_num(1) && -real_of_num(1) * x + real_of_num(1) * y <= real_of_num(0))")))
+  thm_store.set("divsteps_hinit_0_1", @pair.new_definition(@term_syntax.parse_term("(divsteps_hinit_0_1 : (Real, Real) -> Bool)((x : Real), (y : Real)) == (real_of_num(0) * x + -real_of_num(1) * y <= real_of_num(0) && real_of_num(1) * x + real_of_num(0) * y <= real_of_num(1) && -real_of_num(1) * x + real_of_num(1) * y <= real_of_num(0))")))
 }
-
-///|
-let divsteps_hinit_0_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_hinit_0_1")
 
 ///|
 /// `divsteps_hinit_0_1`
 pub fn divsteps_hinit_0_1() -> @kernel.Thm {
-  divsteps_hinit_0_1_c.get()
+  thm_store.get("divsteps_hinit_0_1")
 }
 
 ///|
@@ -449,31 +419,25 @@ fn step_17() -> Unit {
 ///|
 /// divsteps_H0
 fn step_18() -> Unit raise {
-  divsteps_h0_c.set(@pair.new_definition(@term_syntax.parse_term("(divsteps_H0 : (Real, Real) -> Bool)((x : Real), (y : Real)) == (-real_of_num(413007872) * x + -real_of_num(32178176) * y <= real_of_num(275907781) && -real_of_num(32309248) * x + -real_of_num(6881280) * y <= real_of_num(21583161) && -real_of_num(137199616) * x + -real_of_num(37961728) * y <= real_of_num(91847345) && -real_of_num(27099136) * x + -real_of_num(7733248) * y <= real_of_num(18176645) && -real_of_num(68321280) * x + -real_of_num(23134208) * y <= real_of_num(46464197) && -real_of_num(26869760) * x + -real_of_num(10027008) * y <= real_of_num(18466107) && -real_of_num(52412416) * x + -real_of_num(19972096) * y <= real_of_num(36108393) && -real_of_num(7979008) * x + -real_of_num(3162112) * y <= real_of_num(5552625) && -real_of_num(121733120) * x + -real_of_num(53051392) * y <= real_of_num(86950107) && -real_of_num(124731392) * x + -real_of_num(66289664) * y <= real_of_num(95315653) && -real_of_num(165806080) * x + -real_of_num(105447424) * y <= real_of_num(137755571) && -real_of_num(22740992) * x + -real_of_num(15466496) * y <= real_of_num(19572823) && -real_of_num(3604480) * x + -real_of_num(2555904) * y <= real_of_num(3177943) && -real_of_num(5537792) * x + -real_of_num(5177344) * y <= real_of_num(5799491) && -real_of_num(289406976) * x + -real_of_num(340459520) * y <= real_of_num(355053887) && -real_of_num(2048000) * x + -real_of_num(2605056) * y <= real_of_num(2671329) && -real_of_num(26116096) * x + -real_of_num(42532864) * y <= real_of_num(41635449) && -real_of_num(66748416) * x + -real_of_num(154992640) * y <= real_of_num(144601685) && -real_of_num(3899392) * x + -real_of_num(17530880) * y <= real_of_num(15704445) && -real_of_num(65536) * x + -real_of_num(91619328) * y <= real_of_num(79611463) && real_of_num(9371648) * x + -real_of_num(118292480) * y <= real_of_num(101844089) && real_of_num(753664) * x + -real_of_num(5898240) * y <= real_of_num(5057377) && real_of_num(129499136) * x + -real_of_num(923729920) * y <= real_of_num(791274703) && real_of_num(1130496) * x + -real_of_num(7061504) * y <= real_of_num(6069771) && real_of_num(481280) * x + -real_of_num(1114112) * y <= real_of_num(1004531) && real_of_num(44220416) * x + -real_of_num(66781184) * y <= real_of_num(62719715) && real_of_num(75169792) * x + -real_of_num(86212608) * y <= real_of_num(85043005) && real_of_num(113278976) * x + -real_of_num(111640576) * y <= real_of_num(116276001) && real_of_num(11419648) * x + -real_of_num(10895360) * y <= real_of_num(11507295) && real_of_num(4050944) * x + -real_of_num(3178496) * y <= real_of_num(3679349) && real_of_num(13631488) * x + -real_of_num(9502720) * y <= real_of_num(11699263) && real_of_num(540934144) * x + -real_of_num(365101056) * y <= real_of_num(457442411) && real_of_num(8454144) * x + -real_of_num(5439488) * y <= real_of_num(7031327) && real_of_num(34471936) * x + -real_of_num(19202048) * y <= real_of_num(27364823) && real_of_num(20946944) * x + -real_of_num(9748480) * y <= real_of_num(15848215) && real_of_num(24879104) * x + -real_of_num(8986624) * y <= real_of_num(18073405) && real_of_num(131072) * x + -real_of_num(32768) * y <= real_of_num(92351) && real_of_num(191823872) * x + -real_of_num(40435712) * y <= real_of_num(133937273) && real_of_num(9568256) * x + -real_of_num(1769472) * y <= real_of_num(6651805) && real_of_num(5767168) * x + -real_of_num(196608) * y <= real_of_num(3914969) && real_of_num(413007872) * x + real_of_num(32178176) * y <= real_of_num(275907781) && real_of_num(32309248) * x + real_of_num(6881280) * y <= real_of_num(21583161) && real_of_num(137199616) * x + real_of_num(37961728) * y <= real_of_num(91847345) && real_of_num(27099136) * x + real_of_num(7733248) * y <= real_of_num(18176645) && real_of_num(68321280) * x + real_of_num(23134208) * y <= real_of_num(46464197) && real_of_num(26869760) * x + real_of_num(10027008) * y <= real_of_num(18466107) && real_of_num(52412416) * x + real_of_num(19972096) * y <= real_of_num(36108393) && real_of_num(7979008) * x + real_of_num(3162112) * y <= real_of_num(5552625) && real_of_num(121733120) * x + real_of_num(53051392) * y <= real_of_num(86950107) && real_of_num(124731392) * x + real_of_num(66289664) * y <= real_of_num(95315653) && real_of_num(165806080) * x + real_of_num(105447424) * y <= real_of_num(137755571) && real_of_num(22740992) * x + real_of_num(15466496) * y <= real_of_num(19572823) && real_of_num(3604480) * x + real_of_num(2555904) * y <= real_of_num(3177943) && real_of_num(5537792) * x + real_of_num(5177344) * y <= real_of_num(5799491) && real_of_num(289406976) * x + real_of_num(340459520) * y <= real_of_num(355053887) && real_of_num(2048000) * x + real_of_num(2605056) * y <= real_of_num(2671329) && real_of_num(26116096) * x + real_of_num(42532864) * y <= real_of_num(41635449) && real_of_num(66748416) * x + real_of_num(154992640) * y <= real_of_num(144601685) && real_of_num(3899392) * x + real_of_num(17530880) * y <= real_of_num(15704445) && real_of_num(65536) * x + real_of_num(91619328) * y <= real_of_num(79611463) && -real_of_num(9371648) * x + real_of_num(118292480) * y <= real_of_num(101844089) && -real_of_num(753664) * x + real_of_num(5898240) * y <= real_of_num(5057377) && -real_of_num(129499136) * x + real_of_num(923729920) * y <= real_of_num(791274703) && -real_of_num(1130496) * x + real_of_num(7061504) * y <= real_of_num(6069771) && -real_of_num(481280) * x + real_of_num(1114112) * y <= real_of_num(1004531) && -real_of_num(44220416) * x + real_of_num(66781184) * y <= real_of_num(62719715) && -real_of_num(75169792) * x + real_of_num(86212608) * y <= real_of_num(85043005) && -real_of_num(113278976) * x + real_of_num(111640576) * y <= real_of_num(116276001) && -real_of_num(11419648) * x + real_of_num(10895360) * y <= real_of_num(11507295) && -real_of_num(4050944) * x + real_of_num(3178496) * y <= real_of_num(3679349) && -real_of_num(13631488) * x + real_of_num(9502720) * y <= real_of_num(11699263) && -real_of_num(540934144) * x + real_of_num(365101056) * y <= real_of_num(457442411) && -real_of_num(8454144) * x + real_of_num(5439488) * y <= real_of_num(7031327) && -real_of_num(34471936) * x + real_of_num(19202048) * y <= real_of_num(27364823) && -real_of_num(20946944) * x + real_of_num(9748480) * y <= real_of_num(15848215) && -real_of_num(24879104) * x + real_of_num(8986624) * y <= real_of_num(18073405) && -real_of_num(131072) * x + real_of_num(32768) * y <= real_of_num(92351) && -real_of_num(191823872) * x + real_of_num(40435712) * y <= real_of_num(133937273) && -real_of_num(9568256) * x + real_of_num(1769472) * y <= real_of_num(6651805) && -real_of_num(5767168) * x + real_of_num(196608) * y <= real_of_num(3914969))")))
+  thm_store.set("divsteps_H0", @pair.new_definition(@term_syntax.parse_term("(divsteps_H0 : (Real, Real) -> Bool)((x : Real), (y : Real)) == (-real_of_num(413007872) * x + -real_of_num(32178176) * y <= real_of_num(275907781) && -real_of_num(32309248) * x + -real_of_num(6881280) * y <= real_of_num(21583161) && -real_of_num(137199616) * x + -real_of_num(37961728) * y <= real_of_num(91847345) && -real_of_num(27099136) * x + -real_of_num(7733248) * y <= real_of_num(18176645) && -real_of_num(68321280) * x + -real_of_num(23134208) * y <= real_of_num(46464197) && -real_of_num(26869760) * x + -real_of_num(10027008) * y <= real_of_num(18466107) && -real_of_num(52412416) * x + -real_of_num(19972096) * y <= real_of_num(36108393) && -real_of_num(7979008) * x + -real_of_num(3162112) * y <= real_of_num(5552625) && -real_of_num(121733120) * x + -real_of_num(53051392) * y <= real_of_num(86950107) && -real_of_num(124731392) * x + -real_of_num(66289664) * y <= real_of_num(95315653) && -real_of_num(165806080) * x + -real_of_num(105447424) * y <= real_of_num(137755571) && -real_of_num(22740992) * x + -real_of_num(15466496) * y <= real_of_num(19572823) && -real_of_num(3604480) * x + -real_of_num(2555904) * y <= real_of_num(3177943) && -real_of_num(5537792) * x + -real_of_num(5177344) * y <= real_of_num(5799491) && -real_of_num(289406976) * x + -real_of_num(340459520) * y <= real_of_num(355053887) && -real_of_num(2048000) * x + -real_of_num(2605056) * y <= real_of_num(2671329) && -real_of_num(26116096) * x + -real_of_num(42532864) * y <= real_of_num(41635449) && -real_of_num(66748416) * x + -real_of_num(154992640) * y <= real_of_num(144601685) && -real_of_num(3899392) * x + -real_of_num(17530880) * y <= real_of_num(15704445) && -real_of_num(65536) * x + -real_of_num(91619328) * y <= real_of_num(79611463) && real_of_num(9371648) * x + -real_of_num(118292480) * y <= real_of_num(101844089) && real_of_num(753664) * x + -real_of_num(5898240) * y <= real_of_num(5057377) && real_of_num(129499136) * x + -real_of_num(923729920) * y <= real_of_num(791274703) && real_of_num(1130496) * x + -real_of_num(7061504) * y <= real_of_num(6069771) && real_of_num(481280) * x + -real_of_num(1114112) * y <= real_of_num(1004531) && real_of_num(44220416) * x + -real_of_num(66781184) * y <= real_of_num(62719715) && real_of_num(75169792) * x + -real_of_num(86212608) * y <= real_of_num(85043005) && real_of_num(113278976) * x + -real_of_num(111640576) * y <= real_of_num(116276001) && real_of_num(11419648) * x + -real_of_num(10895360) * y <= real_of_num(11507295) && real_of_num(4050944) * x + -real_of_num(3178496) * y <= real_of_num(3679349) && real_of_num(13631488) * x + -real_of_num(9502720) * y <= real_of_num(11699263) && real_of_num(540934144) * x + -real_of_num(365101056) * y <= real_of_num(457442411) && real_of_num(8454144) * x + -real_of_num(5439488) * y <= real_of_num(7031327) && real_of_num(34471936) * x + -real_of_num(19202048) * y <= real_of_num(27364823) && real_of_num(20946944) * x + -real_of_num(9748480) * y <= real_of_num(15848215) && real_of_num(24879104) * x + -real_of_num(8986624) * y <= real_of_num(18073405) && real_of_num(131072) * x + -real_of_num(32768) * y <= real_of_num(92351) && real_of_num(191823872) * x + -real_of_num(40435712) * y <= real_of_num(133937273) && real_of_num(9568256) * x + -real_of_num(1769472) * y <= real_of_num(6651805) && real_of_num(5767168) * x + -real_of_num(196608) * y <= real_of_num(3914969) && real_of_num(413007872) * x + real_of_num(32178176) * y <= real_of_num(275907781) && real_of_num(32309248) * x + real_of_num(6881280) * y <= real_of_num(21583161) && real_of_num(137199616) * x + real_of_num(37961728) * y <= real_of_num(91847345) && real_of_num(27099136) * x + real_of_num(7733248) * y <= real_of_num(18176645) && real_of_num(68321280) * x + real_of_num(23134208) * y <= real_of_num(46464197) && real_of_num(26869760) * x + real_of_num(10027008) * y <= real_of_num(18466107) && real_of_num(52412416) * x + real_of_num(19972096) * y <= real_of_num(36108393) && real_of_num(7979008) * x + real_of_num(3162112) * y <= real_of_num(5552625) && real_of_num(121733120) * x + real_of_num(53051392) * y <= real_of_num(86950107) && real_of_num(124731392) * x + real_of_num(66289664) * y <= real_of_num(95315653) && real_of_num(165806080) * x + real_of_num(105447424) * y <= real_of_num(137755571) && real_of_num(22740992) * x + real_of_num(15466496) * y <= real_of_num(19572823) && real_of_num(3604480) * x + real_of_num(2555904) * y <= real_of_num(3177943) && real_of_num(5537792) * x + real_of_num(5177344) * y <= real_of_num(5799491) && real_of_num(289406976) * x + real_of_num(340459520) * y <= real_of_num(355053887) && real_of_num(2048000) * x + real_of_num(2605056) * y <= real_of_num(2671329) && real_of_num(26116096) * x + real_of_num(42532864) * y <= real_of_num(41635449) && real_of_num(66748416) * x + real_of_num(154992640) * y <= real_of_num(144601685) && real_of_num(3899392) * x + real_of_num(17530880) * y <= real_of_num(15704445) && real_of_num(65536) * x + real_of_num(91619328) * y <= real_of_num(79611463) && -real_of_num(9371648) * x + real_of_num(118292480) * y <= real_of_num(101844089) && -real_of_num(753664) * x + real_of_num(5898240) * y <= real_of_num(5057377) && -real_of_num(129499136) * x + real_of_num(923729920) * y <= real_of_num(791274703) && -real_of_num(1130496) * x + real_of_num(7061504) * y <= real_of_num(6069771) && -real_of_num(481280) * x + real_of_num(1114112) * y <= real_of_num(1004531) && -real_of_num(44220416) * x + real_of_num(66781184) * y <= real_of_num(62719715) && -real_of_num(75169792) * x + real_of_num(86212608) * y <= real_of_num(85043005) && -real_of_num(113278976) * x + real_of_num(111640576) * y <= real_of_num(116276001) && -real_of_num(11419648) * x + real_of_num(10895360) * y <= real_of_num(11507295) && -real_of_num(4050944) * x + real_of_num(3178496) * y <= real_of_num(3679349) && -real_of_num(13631488) * x + real_of_num(9502720) * y <= real_of_num(11699263) && -real_of_num(540934144) * x + real_of_num(365101056) * y <= real_of_num(457442411) && -real_of_num(8454144) * x + real_of_num(5439488) * y <= real_of_num(7031327) && -real_of_num(34471936) * x + real_of_num(19202048) * y <= real_of_num(27364823) && -real_of_num(20946944) * x + real_of_num(9748480) * y <= real_of_num(15848215) && -real_of_num(24879104) * x + real_of_num(8986624) * y <= real_of_num(18073405) && -real_of_num(131072) * x + real_of_num(32768) * y <= real_of_num(92351) && -real_of_num(191823872) * x + real_of_num(40435712) * y <= real_of_num(133937273) && -real_of_num(9568256) * x + real_of_num(1769472) * y <= real_of_num(6651805) && -real_of_num(5767168) * x + real_of_num(196608) * y <= real_of_num(3914969))")))
 }
-
-///|
-let divsteps_h0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_H0")
 
 ///|
 /// `divsteps_H0`
 pub fn divsteps_h0() -> @kernel.Thm {
-  divsteps_h0_c.get()
+  thm_store.get("divsteps_H0")
 }
 
 ///|
 /// divsteps_H1
 fn step_19() -> Unit raise {
-  divsteps_h1_c.set(@pair.new_definition(@term_syntax.parse_term("(divsteps_H1 : (Real, Real) -> Bool)((x : Real), (y : Real)) == (-real_of_num(5865472) * x + -real_of_num(950272) * y <= real_of_num(6035371) && -real_of_num(439386112) * x + -real_of_num(185892864) * y <= real_of_num(480443643) && -real_of_num(49741824) * x + -real_of_num(27000832) * y <= real_of_num(57079641) && -real_of_num(33521664) * x + -real_of_num(25640960) * y <= real_of_num(41914863) && -real_of_num(1867776) * x + -real_of_num(1490944) * y <= real_of_num(2368161) && -real_of_num(7634944) * x + -real_of_num(7815168) * y <= real_of_num(10605687) && -real_of_num(950272) * x + -real_of_num(1130496) * y <= real_of_num(1407123) && -real_of_num(438239232) * x + -real_of_num(539754496) * y <= real_of_num(659132513) && -real_of_num(13041664) * x + -real_of_num(17039360) * y <= real_of_num(20256657) && -real_of_num(7733248) * x + -real_of_num(11943936) * y <= real_of_num(13225515) && -real_of_num(897024) * x + -real_of_num(2035712) * y <= real_of_num(1977153) && -real_of_num(1275904) * x + -real_of_num(4450304) * y <= real_of_num(3928715) && -real_of_num(2211840) * x + -real_of_num(9404416) * y <= real_of_num(8039969) && -real_of_num(7733248) * x + -real_of_num(38076416) * y <= real_of_num(31944087) && -real_of_num(1966080) * x + -real_of_num(55902208) * y <= real_of_num(42311631) && real_of_num(11730944) * x + -real_of_num(156696576) * y <= real_of_num(110400449) && real_of_num(22740992) * x + -real_of_num(117506048) * y <= real_of_num(77682557) && real_of_num(166330368) * x + -real_of_num(684523520) * y <= real_of_num(441063407) && real_of_num(33882112) * x + -real_of_num(135659520) * y <= real_of_num(87245513) && real_of_num(50659328) * x + -real_of_num(175046656) * y <= real_of_num(111549985) && real_of_num(11010048) * x + -real_of_num(34930688) * y <= real_of_num(22163375) && real_of_num(145883136) * x + -real_of_num(455802880) * y <= real_of_num(288985723) && real_of_num(3457024) * x + -real_of_num(10452992) * y <= real_of_num(6651805) && real_of_num(58130432) * x + -real_of_num(162430976) * y <= real_of_num(104374325) && real_of_num(290521088) * x + -real_of_num(691929088) * y <= real_of_num(457690221) && real_of_num(14442496) * x + -real_of_num(29925376) * y <= real_of_num(20669487) && real_of_num(19062784) * x + -real_of_num(37560320) * y <= real_of_num(26430931) && real_of_num(15433728) * x + -real_of_num(29458432) * y <= real_of_num(21015329) && real_of_num(5660672) * x + -real_of_num(8896512) * y <= real_of_num(6951751) && real_of_num(373096448) * x + -real_of_num(503644160) * y <= real_of_num(426281637) && real_of_num(5701632) * x + -real_of_num(7340032) * y <= real_of_num(6407825) && real_of_num(46596096) * x + -real_of_num(51871744) * y <= real_of_num(49963991) && real_of_num(84901888) * x + -real_of_num(79036416) * y <= real_of_num(86789633) && real_of_num(134447104) * x + -real_of_num(97124352) * y <= real_of_num(131957561) && real_of_num(100401152) * x + -real_of_num(50266112) * y <= real_of_num(95584823) && real_of_num(64782336) * x + -real_of_num(27295744) * y <= real_of_num(61112343) && real_of_num(12943360) * x + -real_of_num(4784128) * y <= real_of_num(12157023) && real_of_num(1012072448) * x + -real_of_num(364183552) * y <= real_of_num(949861697) && real_of_num(3866624) * x + -real_of_num(1310720) * y <= real_of_num(3642043) && real_of_num(39124992) * x + -real_of_num(2621440) * y <= real_of_num(38657149) && real_of_num(5865472) * x + real_of_num(950272) * y <= real_of_num(6035371) && real_of_num(439386112) * x + real_of_num(185892864) * y <= real_of_num(480443643) && real_of_num(49741824) * x + real_of_num(27000832) * y <= real_of_num(57079641) && real_of_num(33521664) * x + real_of_num(25640960) * y <= real_of_num(41914863) && real_of_num(1867776) * x + real_of_num(1490944) * y <= real_of_num(2368161) && real_of_num(7634944) * x + real_of_num(7815168) * y <= real_of_num(10605687) && real_of_num(950272) * x + real_of_num(1130496) * y <= real_of_num(1407123) && real_of_num(438239232) * x + real_of_num(539754496) * y <= real_of_num(659132513) && real_of_num(13041664) * x + real_of_num(17039360) * y <= real_of_num(20256657) && real_of_num(7733248) * x + real_of_num(11943936) * y <= real_of_num(13225515) && real_of_num(897024) * x + real_of_num(2035712) * y <= real_of_num(1977153) && real_of_num(1275904) * x + real_of_num(4450304) * y <= real_of_num(3928715) && real_of_num(2211840) * x + real_of_num(9404416) * y <= real_of_num(8039969) && real_of_num(7733248) * x + real_of_num(38076416) * y <= real_of_num(31944087) && real_of_num(1966080) * x + real_of_num(55902208) * y <= real_of_num(42311631) && -real_of_num(11730944) * x + real_of_num(156696576) * y <= real_of_num(110400449) && -real_of_num(22740992) * x + real_of_num(117506048) * y <= real_of_num(77682557) && -real_of_num(166330368) * x + real_of_num(684523520) * y <= real_of_num(441063407) && -real_of_num(33882112) * x + real_of_num(135659520) * y <= real_of_num(87245513) && -real_of_num(50659328) * x + real_of_num(175046656) * y <= real_of_num(111549985) && -real_of_num(11010048) * x + real_of_num(34930688) * y <= real_of_num(22163375) && -real_of_num(145883136) * x + real_of_num(455802880) * y <= real_of_num(288985723) && -real_of_num(3457024) * x + real_of_num(10452992) * y <= real_of_num(6651805) && -real_of_num(58130432) * x + real_of_num(162430976) * y <= real_of_num(104374325) && -real_of_num(290521088) * x + real_of_num(691929088) * y <= real_of_num(457690221) && -real_of_num(14442496) * x + real_of_num(29925376) * y <= real_of_num(20669487) && -real_of_num(19062784) * x + real_of_num(37560320) * y <= real_of_num(26430931) && -real_of_num(15433728) * x + real_of_num(29458432) * y <= real_of_num(21015329) && -real_of_num(5660672) * x + real_of_num(8896512) * y <= real_of_num(6951751) && -real_of_num(373096448) * x + real_of_num(503644160) * y <= real_of_num(426281637) && -real_of_num(5701632) * x + real_of_num(7340032) * y <= real_of_num(6407825) && -real_of_num(46596096) * x + real_of_num(51871744) * y <= real_of_num(49963991) && -real_of_num(84901888) * x + real_of_num(79036416) * y <= real_of_num(86789633) && -real_of_num(134447104) * x + real_of_num(97124352) * y <= real_of_num(131957561) && -real_of_num(100401152) * x + real_of_num(50266112) * y <= real_of_num(95584823) && -real_of_num(64782336) * x + real_of_num(27295744) * y <= real_of_num(61112343) && -real_of_num(12943360) * x + real_of_num(4784128) * y <= real_of_num(12157023) && -real_of_num(1012072448) * x + real_of_num(364183552) * y <= real_of_num(949861697) && -real_of_num(3866624) * x + real_of_num(1310720) * y <= real_of_num(3642043) && -real_of_num(39124992) * x + real_of_num(2621440) * y <= real_of_num(38657149))")))
+  thm_store.set("divsteps_H1", @pair.new_definition(@term_syntax.parse_term("(divsteps_H1 : (Real, Real) -> Bool)((x : Real), (y : Real)) == (-real_of_num(5865472) * x + -real_of_num(950272) * y <= real_of_num(6035371) && -real_of_num(439386112) * x + -real_of_num(185892864) * y <= real_of_num(480443643) && -real_of_num(49741824) * x + -real_of_num(27000832) * y <= real_of_num(57079641) && -real_of_num(33521664) * x + -real_of_num(25640960) * y <= real_of_num(41914863) && -real_of_num(1867776) * x + -real_of_num(1490944) * y <= real_of_num(2368161) && -real_of_num(7634944) * x + -real_of_num(7815168) * y <= real_of_num(10605687) && -real_of_num(950272) * x + -real_of_num(1130496) * y <= real_of_num(1407123) && -real_of_num(438239232) * x + -real_of_num(539754496) * y <= real_of_num(659132513) && -real_of_num(13041664) * x + -real_of_num(17039360) * y <= real_of_num(20256657) && -real_of_num(7733248) * x + -real_of_num(11943936) * y <= real_of_num(13225515) && -real_of_num(897024) * x + -real_of_num(2035712) * y <= real_of_num(1977153) && -real_of_num(1275904) * x + -real_of_num(4450304) * y <= real_of_num(3928715) && -real_of_num(2211840) * x + -real_of_num(9404416) * y <= real_of_num(8039969) && -real_of_num(7733248) * x + -real_of_num(38076416) * y <= real_of_num(31944087) && -real_of_num(1966080) * x + -real_of_num(55902208) * y <= real_of_num(42311631) && real_of_num(11730944) * x + -real_of_num(156696576) * y <= real_of_num(110400449) && real_of_num(22740992) * x + -real_of_num(117506048) * y <= real_of_num(77682557) && real_of_num(166330368) * x + -real_of_num(684523520) * y <= real_of_num(441063407) && real_of_num(33882112) * x + -real_of_num(135659520) * y <= real_of_num(87245513) && real_of_num(50659328) * x + -real_of_num(175046656) * y <= real_of_num(111549985) && real_of_num(11010048) * x + -real_of_num(34930688) * y <= real_of_num(22163375) && real_of_num(145883136) * x + -real_of_num(455802880) * y <= real_of_num(288985723) && real_of_num(3457024) * x + -real_of_num(10452992) * y <= real_of_num(6651805) && real_of_num(58130432) * x + -real_of_num(162430976) * y <= real_of_num(104374325) && real_of_num(290521088) * x + -real_of_num(691929088) * y <= real_of_num(457690221) && real_of_num(14442496) * x + -real_of_num(29925376) * y <= real_of_num(20669487) && real_of_num(19062784) * x + -real_of_num(37560320) * y <= real_of_num(26430931) && real_of_num(15433728) * x + -real_of_num(29458432) * y <= real_of_num(21015329) && real_of_num(5660672) * x + -real_of_num(8896512) * y <= real_of_num(6951751) && real_of_num(373096448) * x + -real_of_num(503644160) * y <= real_of_num(426281637) && real_of_num(5701632) * x + -real_of_num(7340032) * y <= real_of_num(6407825) && real_of_num(46596096) * x + -real_of_num(51871744) * y <= real_of_num(49963991) && real_of_num(84901888) * x + -real_of_num(79036416) * y <= real_of_num(86789633) && real_of_num(134447104) * x + -real_of_num(97124352) * y <= real_of_num(131957561) && real_of_num(100401152) * x + -real_of_num(50266112) * y <= real_of_num(95584823) && real_of_num(64782336) * x + -real_of_num(27295744) * y <= real_of_num(61112343) && real_of_num(12943360) * x + -real_of_num(4784128) * y <= real_of_num(12157023) && real_of_num(1012072448) * x + -real_of_num(364183552) * y <= real_of_num(949861697) && real_of_num(3866624) * x + -real_of_num(1310720) * y <= real_of_num(3642043) && real_of_num(39124992) * x + -real_of_num(2621440) * y <= real_of_num(38657149) && real_of_num(5865472) * x + real_of_num(950272) * y <= real_of_num(6035371) && real_of_num(439386112) * x + real_of_num(185892864) * y <= real_of_num(480443643) && real_of_num(49741824) * x + real_of_num(27000832) * y <= real_of_num(57079641) && real_of_num(33521664) * x + real_of_num(25640960) * y <= real_of_num(41914863) && real_of_num(1867776) * x + real_of_num(1490944) * y <= real_of_num(2368161) && real_of_num(7634944) * x + real_of_num(7815168) * y <= real_of_num(10605687) && real_of_num(950272) * x + real_of_num(1130496) * y <= real_of_num(1407123) && real_of_num(438239232) * x + real_of_num(539754496) * y <= real_of_num(659132513) && real_of_num(13041664) * x + real_of_num(17039360) * y <= real_of_num(20256657) && real_of_num(7733248) * x + real_of_num(11943936) * y <= real_of_num(13225515) && real_of_num(897024) * x + real_of_num(2035712) * y <= real_of_num(1977153) && real_of_num(1275904) * x + real_of_num(4450304) * y <= real_of_num(3928715) && real_of_num(2211840) * x + real_of_num(9404416) * y <= real_of_num(8039969) && real_of_num(7733248) * x + real_of_num(38076416) * y <= real_of_num(31944087) && real_of_num(1966080) * x + real_of_num(55902208) * y <= real_of_num(42311631) && -real_of_num(11730944) * x + real_of_num(156696576) * y <= real_of_num(110400449) && -real_of_num(22740992) * x + real_of_num(117506048) * y <= real_of_num(77682557) && -real_of_num(166330368) * x + real_of_num(684523520) * y <= real_of_num(441063407) && -real_of_num(33882112) * x + real_of_num(135659520) * y <= real_of_num(87245513) && -real_of_num(50659328) * x + real_of_num(175046656) * y <= real_of_num(111549985) && -real_of_num(11010048) * x + real_of_num(34930688) * y <= real_of_num(22163375) && -real_of_num(145883136) * x + real_of_num(455802880) * y <= real_of_num(288985723) && -real_of_num(3457024) * x + real_of_num(10452992) * y <= real_of_num(6651805) && -real_of_num(58130432) * x + real_of_num(162430976) * y <= real_of_num(104374325) && -real_of_num(290521088) * x + real_of_num(691929088) * y <= real_of_num(457690221) && -real_of_num(14442496) * x + real_of_num(29925376) * y <= real_of_num(20669487) && -real_of_num(19062784) * x + real_of_num(37560320) * y <= real_of_num(26430931) && -real_of_num(15433728) * x + real_of_num(29458432) * y <= real_of_num(21015329) && -real_of_num(5660672) * x + real_of_num(8896512) * y <= real_of_num(6951751) && -real_of_num(373096448) * x + real_of_num(503644160) * y <= real_of_num(426281637) && -real_of_num(5701632) * x + real_of_num(7340032) * y <= real_of_num(6407825) && -real_of_num(46596096) * x + real_of_num(51871744) * y <= real_of_num(49963991) && -real_of_num(84901888) * x + real_of_num(79036416) * y <= real_of_num(86789633) && -real_of_num(134447104) * x + real_of_num(97124352) * y <= real_of_num(131957561) && -real_of_num(100401152) * x + real_of_num(50266112) * y <= real_of_num(95584823) && -real_of_num(64782336) * x + real_of_num(27295744) * y <= real_of_num(61112343) && -real_of_num(12943360) * x + real_of_num(4784128) * y <= real_of_num(12157023) && -real_of_num(1012072448) * x + real_of_num(364183552) * y <= real_of_num(949861697) && -real_of_num(3866624) * x + real_of_num(1310720) * y <= real_of_num(3642043) && -real_of_num(39124992) * x + real_of_num(2621440) * y <= real_of_num(38657149))")))
 }
-
-///|
-let divsteps_h1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_H1")
 
 ///|
 /// `divsteps_H1`
 pub fn divsteps_h1() -> @kernel.Thm {
-  divsteps_h1_c.get()
+  thm_store.get("divsteps_H1")
 }
 
 ///|
@@ -1853,16 +1817,13 @@ fn step_21() -> Unit raise {
   let t806 = @simp.rewrite_tac(@list.List([divsteps_hinit_0_1()]))
   let t805 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t1050 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t805), t806), t807), t808), t811), t814), t817), t820), t823), t826), t829), t832), t835), t838), t841), t844), t847), t850), t853), t856), t859), t862), t865), t868), t871), t874), t877), t880), t883), t886), t889), t892), t895), t898), t901), t904), t907), t910), t913), t916), t919), t922), t925), t928), t931), t934), t937), t940), t943), t946), t949), t952), t955), t958), t961), t964), t967), t970), t973), t976), t979), t982), t985), t988), t991), t994), t997), t1000), t1003), t1006), t1009), t1012), t1015), t1018), t1021), t1024), t1027), t1030), t1033), t1036), t1039), t1042), t1045), t1048), t1049)
-  init2stable_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1((real_of_num(2753) / real_of_num(4096) * x + real_of_num(0) * y) / pow(divsteps_s, 0), (real_of_num(0) * x + real_of_num(2753) / real_of_num(4096) * y) / pow(divsteps_s, 0))"), t1050))
+  thm_store.set("init2stable", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1((real_of_num(2753) / real_of_num(4096) * x + real_of_num(0) * y) / pow(divsteps_s, 0), (real_of_num(0) * x + real_of_num(2753) / real_of_num(4096) * y) / pow(divsteps_s, 0))"), t1050))
 }
-
-///|
-let init2stable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("init2stable")
 
 ///|
 /// `init2stable`
 pub fn init2stable() -> @kernel.Thm {
-  init2stable_c.get()
+  thm_store.get("init2stable")
 }
 
 ///|
@@ -1873,16 +1834,13 @@ fn step_22() -> Unit raise {
   let t1052 = real_linear(@term_syntax.parse_term("(real_of_num(2753) / real_of_num(4096) * (x : Real) + real_of_num(0) * (y : Real)) / pow(divsteps_s, 0) == real_of_num(2753) / real_of_num(4096) * x"))
   let t1051 = note(@term_syntax.parse_term("divsteps_H1((real_of_num(2753) / real_of_num(4096) * (x : Real) + real_of_num(0) * (y : Real)) / pow(divsteps_s, 0), (real_of_num(0) * x + real_of_num(2753) / real_of_num(4096) * y) / pow(divsteps_s, 0))"), @list.List([init2stable()]))
   let t1055 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1051), t1052), t1053), t1054)
-  init2stable_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1(real_of_num(2753) / real_of_num(4096) * x, real_of_num(2753) / real_of_num(4096) * y)"), t1055))
+  thm_store.set("init2stable_simple", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1(real_of_num(2753) / real_of_num(4096) * x, real_of_num(2753) / real_of_num(4096) * y)"), t1055))
 }
-
-///|
-let init2stable_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("init2stable_simple")
 
 ///|
 /// `init2stable_simple`
 pub fn init2stable_simple() -> @kernel.Thm {
-  init2stable_simple_c.get()
+  thm_store.get("init2stable_simple")
 }
 
 ///|
@@ -2140,16 +2098,13 @@ fn step_24() -> Unit raise {
   let t1057 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) + real_of_num(0) == real_of_num(0)"))]))
   let t1056 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(c : Real) * real_of_num(0) == real_of_num(0)"))]))
   let t1299 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([divsteps_h1()])), t1056), t1057), t1058), t1298)
-  h1_contains0_c.set(@tactics.prove(@term_syntax.parse_term("divsteps_H1(real_of_num(0), real_of_num(0))"), t1299))
+  thm_store.set("h1_contains0", @tactics.prove(@term_syntax.parse_term("divsteps_H1(real_of_num(0), real_of_num(0))"), t1299))
 }
-
-///|
-let h1_contains0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_contains0")
 
 ///|
 /// `h1_contains0`
 pub fn h1_contains0() -> @kernel.Thm {
-  h1_contains0_c.get()
+  thm_store.get("h1_contains0")
 }
 
 ///|
@@ -3519,16 +3474,13 @@ fn step_25() -> Unit raise {
   let t1941 = @simp.rewrite_tac(@list.List([divsteps_h0()]))
   let t1940 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t2185 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t1940), t1941), t1942), t1943), t1946), t1949), t1952), t1955), t1958), t1961), t1964), t1967), t1970), t1973), t1976), t1979), t1982), t1985), t1988), t1991), t1994), t1997), t2000), t2003), t2006), t2009), t2012), t2015), t2018), t2021), t2024), t2027), t2030), t2033), t2036), t2039), t2042), t2045), t2048), t2051), t2054), t2057), t2060), t2063), t2066), t2069), t2072), t2075), t2078), t2081), t2084), t2087), t2090), t2093), t2096), t2099), t2102), t2105), t2108), t2111), t2114), t2117), t2120), t2123), t2126), t2129), t2132), t2135), t2138), t2141), t2144), t2147), t2150), t2153), t2156), t2159), t2162), t2165), t2168), t2171), t2174), t2177), t2180), t2183), t2184)
-  theorem0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))"), t2185))
+  thm_store.set("theorem0", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))"), t2185))
 }
-
-///|
-let theorem0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem0")
 
 ///|
 /// `theorem0`
 pub fn theorem0() -> @kernel.Thm {
-  theorem0_c.get()
+  thm_store.get("theorem0")
 }
 
 ///|
@@ -4900,16 +4852,13 @@ fn step_26() -> Unit raise {
   let t2827 = @simp.rewrite_tac(@list.List([divsteps_h0()]))
   let t2826 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t3071 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t2826), t2827), t2828), t2829), t2832), t2835), t2838), t2841), t2844), t2847), t2850), t2853), t2856), t2859), t2862), t2865), t2868), t2871), t2874), t2877), t2880), t2883), t2886), t2889), t2892), t2895), t2898), t2901), t2904), t2907), t2910), t2913), t2916), t2919), t2922), t2925), t2928), t2931), t2934), t2937), t2940), t2943), t2946), t2949), t2952), t2955), t2958), t2961), t2964), t2967), t2970), t2973), t2976), t2979), t2982), t2985), t2988), t2991), t2994), t2997), t3000), t3003), t3006), t3009), t3012), t3015), t3018), t3021), t3024), t3027), t3030), t3033), t3036), t3039), t3042), t3045), t3048), t3051), t3054), t3057), t3060), t3063), t3066), t3069), t3070)
-  theorem1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))"), t3071))
+  thm_store.set("theorem1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))"), t3071))
 }
-
-///|
-let theorem1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem1")
 
 ///|
 /// `theorem1`
 pub fn theorem1() -> @kernel.Thm {
-  theorem1_c.get()
+  thm_store.get("theorem1")
 }
 
 ///|
@@ -6281,16 +6230,13 @@ fn step_27() -> Unit raise {
   let t3713 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t3712 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t3957 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t3712), t3713), t3714), t3715), t3718), t3721), t3724), t3727), t3730), t3733), t3736), t3739), t3742), t3745), t3748), t3751), t3754), t3757), t3760), t3763), t3766), t3769), t3772), t3775), t3778), t3781), t3784), t3787), t3790), t3793), t3796), t3799), t3802), t3805), t3808), t3811), t3814), t3817), t3820), t3823), t3826), t3829), t3832), t3835), t3838), t3841), t3844), t3847), t3850), t3853), t3856), t3859), t3862), t3865), t3868), t3871), t3874), t3877), t3880), t3883), t3886), t3889), t3892), t3895), t3898), t3901), t3904), t3907), t3910), t3913), t3916), t3919), t3922), t3925), t3928), t3931), t3934), t3937), t3940), t3943), t3946), t3949), t3952), t3955), t3956)
-  theorem3_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))"), t3957))
+  thm_store.set("theorem3", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))"), t3957))
 }
-
-///|
-let theorem3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem3")
 
 ///|
 /// `theorem3`
 pub fn theorem3() -> @kernel.Thm {
-  theorem3_c.get()
+  thm_store.get("theorem3")
 }
 
 ///|
@@ -7662,16 +7608,13 @@ fn step_28() -> Unit raise {
   let t4599 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t4598 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t4843 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t4598), t4599), t4600), t4601), t4604), t4607), t4610), t4613), t4616), t4619), t4622), t4625), t4628), t4631), t4634), t4637), t4640), t4643), t4646), t4649), t4652), t4655), t4658), t4661), t4664), t4667), t4670), t4673), t4676), t4679), t4682), t4685), t4688), t4691), t4694), t4697), t4700), t4703), t4706), t4709), t4712), t4715), t4718), t4721), t4724), t4727), t4730), t4733), t4736), t4739), t4742), t4745), t4748), t4751), t4754), t4757), t4760), t4763), t4766), t4769), t4772), t4775), t4778), t4781), t4784), t4787), t4790), t4793), t4796), t4799), t4802), t4805), t4808), t4811), t4814), t4817), t4820), t4823), t4826), t4829), t4832), t4835), t4838), t4841), t4842)
-  theorem5_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))"), t4843))
+  thm_store.set("theorem5", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))"), t4843))
 }
-
-///|
-let theorem5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem5")
 
 ///|
 /// `theorem5`
 pub fn theorem5() -> @kernel.Thm {
-  theorem5_c.get()
+  thm_store.get("theorem5")
 }
 
 ///|
@@ -9043,16 +8986,13 @@ fn step_29() -> Unit raise {
   let t5485 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t5484 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t5729 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t5484), t5485), t5486), t5487), t5490), t5493), t5496), t5499), t5502), t5505), t5508), t5511), t5514), t5517), t5520), t5523), t5526), t5529), t5532), t5535), t5538), t5541), t5544), t5547), t5550), t5553), t5556), t5559), t5562), t5565), t5568), t5571), t5574), t5577), t5580), t5583), t5586), t5589), t5592), t5595), t5598), t5601), t5604), t5607), t5610), t5613), t5616), t5619), t5622), t5625), t5628), t5631), t5634), t5637), t5640), t5643), t5646), t5649), t5652), t5655), t5658), t5661), t5664), t5667), t5670), t5673), t5676), t5679), t5682), t5685), t5688), t5691), t5694), t5697), t5700), t5703), t5706), t5709), t5712), t5715), t5718), t5721), t5724), t5727), t5728)
-  theorem_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))"), t5729))
+  thm_store.set("theorem_2", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))"), t5729))
 }
-
-///|
-let theorem_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem_2")
 
 ///|
 /// `theorem_2`
 pub fn theorem_2() -> @kernel.Thm {
-  theorem_2_c.get()
+  thm_store.get("theorem_2")
 }
 
 ///|
@@ -10424,16 +10364,13 @@ fn step_30() -> Unit raise {
   let t6371 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t6370 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t6615 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t6370), t6371), t6372), t6373), t6376), t6379), t6382), t6385), t6388), t6391), t6394), t6397), t6400), t6403), t6406), t6409), t6412), t6415), t6418), t6421), t6424), t6427), t6430), t6433), t6436), t6439), t6442), t6445), t6448), t6451), t6454), t6457), t6460), t6463), t6466), t6469), t6472), t6475), t6478), t6481), t6484), t6487), t6490), t6493), t6496), t6499), t6502), t6505), t6508), t6511), t6514), t6517), t6520), t6523), t6526), t6529), t6532), t6535), t6538), t6541), t6544), t6547), t6550), t6553), t6556), t6559), t6562), t6565), t6568), t6571), t6574), t6577), t6580), t6583), t6586), t6589), t6592), t6595), t6598), t6601), t6604), t6607), t6610), t6613), t6614)
-  theorem_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))"), t6615))
+  thm_store.set("theorem_1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))"), t6615))
 }
-
-///|
-let theorem_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem_1")
 
 ///|
 /// `theorem_1`
 pub fn theorem_1() -> @kernel.Thm {
-  theorem_1_c.get()
+  thm_store.get("theorem_1")
 }
 
 ///|
@@ -11805,16 +11742,13 @@ fn step_31() -> Unit raise {
   let t7257 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t7256 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t7501 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t7256), t7257), t7258), t7259), t7262), t7265), t7268), t7271), t7274), t7277), t7280), t7283), t7286), t7289), t7292), t7295), t7298), t7301), t7304), t7307), t7310), t7313), t7316), t7319), t7322), t7325), t7328), t7331), t7334), t7337), t7340), t7343), t7346), t7349), t7352), t7355), t7358), t7361), t7364), t7367), t7370), t7373), t7376), t7379), t7382), t7385), t7388), t7391), t7394), t7397), t7400), t7403), t7406), t7409), t7412), t7415), t7418), t7421), t7424), t7427), t7430), t7433), t7436), t7439), t7442), t7445), t7448), t7451), t7454), t7457), t7460), t7463), t7466), t7469), t7472), t7475), t7478), t7481), t7484), t7487), t7490), t7493), t7496), t7499), t7500)
-  theorem_4scale_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))"), t7501))
+  thm_store.set("theorem_4scale", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))"), t7501))
 }
-
-///|
-let theorem_4scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem_4scale")
 
 ///|
 /// `theorem_4scale`
 pub fn theorem_4scale() -> @kernel.Thm {
-  theorem_4scale_c.get()
+  thm_store.get("theorem_4scale")
 }
 
 ///|
@@ -13186,16 +13120,13 @@ fn step_32() -> Unit raise {
   let t8143 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t8142 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t8387 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t8142), t8143), t8144), t8145), t8148), t8151), t8154), t8157), t8160), t8163), t8166), t8169), t8172), t8175), t8178), t8181), t8184), t8187), t8190), t8193), t8196), t8199), t8202), t8205), t8208), t8211), t8214), t8217), t8220), t8223), t8226), t8229), t8232), t8235), t8238), t8241), t8244), t8247), t8250), t8253), t8256), t8259), t8262), t8265), t8268), t8271), t8274), t8277), t8280), t8283), t8286), t8289), t8292), t8295), t8298), t8301), t8304), t8307), t8310), t8313), t8316), t8319), t8322), t8325), t8328), t8331), t8334), t8337), t8340), t8343), t8346), t8349), t8352), t8355), t8358), t8361), t8364), t8367), t8370), t8373), t8376), t8379), t8382), t8385), t8386)
-  theorem_3scale_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))"), t8387))
+  thm_store.set("theorem_3scale", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))"), t8387))
 }
-
-///|
-let theorem_3scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theorem_3scale")
 
 ///|
 /// `theorem_3scale`
 pub fn theorem_3scale() -> @kernel.Thm {
-  theorem_3scale_c.get()
+  thm_store.get("theorem_3scale")
 }
 
 ///|
@@ -13214,16 +13145,13 @@ fn step_34() -> Unit raise {
   let t8389 = note(@term_syntax.parse_term("(real_of_num(1) - (t : Real)) * ((a : Real) * (x0 : Real) + (b : Real) * (y0 : Real)) <= (real_of_num(1) - t) * (c : Real)"), @list.List([@real.real_le_lmul()]))
   let t8388 = real_linear(@term_syntax.parse_term("(t : Real) <= real_of_num(1) → real_of_num(0) <= real_of_num(1) - t"))
   let t8392 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8388), t8389), t8390), t8391), @calc_rat.asm_real_arith_tac)
-  ineq_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ x0 : Real, ∀ y0 : Real, ∀ x1 : Real, ∀ y1 : Real, ∀ t : Real, a * x0 + b * y0 <= c → a * x1 + b * y1 <= c → real_of_num(0) <= t → t <= real_of_num(1) → a * ((real_of_num(1) - t) * x0 + t * x1) + b * ((real_of_num(1) - t) * y0 + t * y1) <= c"), t8392))
+  thm_store.set("ineq_convex", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ x0 : Real, ∀ y0 : Real, ∀ x1 : Real, ∀ y1 : Real, ∀ t : Real, a * x0 + b * y0 <= c → a * x1 + b * y1 <= c → real_of_num(0) <= t → t <= real_of_num(1) → a * ((real_of_num(1) - t) * x0 + t * x1) + b * ((real_of_num(1) - t) * y0 + t * y1) <= c"), t8392))
 }
-
-///|
-let ineq_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ineq_convex")
 
 ///|
 /// `ineq_convex`
 pub fn ineq_convex() -> @kernel.Thm {
-  ineq_convex_c.get()
+  thm_store.get("ineq_convex")
 }
 
 ///|
@@ -13231,48 +13159,39 @@ pub fn ineq_convex() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t8393 = @simp.simp_tac(@list.List([ineq_convex()]))
   let t8394 = @tactics.then_tac(@simp.rewrite_tac(@list.List([divsteps_h1()])), t8393)
-  h1_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ x0 : Real, ∀ y0 : Real, ∀ x1 : Real, ∀ y1 : Real, ∀ t : Real, divsteps_H1(x0, y0) → divsteps_H1(x1, y1) → real_of_num(0) <= t → t <= real_of_num(1) → divsteps_H1((real_of_num(1) - t) * x0 + t * x1, (real_of_num(1) - t) * y0 + t * y1)"), t8394))
+  thm_store.set("h1_convex", @tactics.prove(@term_syntax.parse_term("∀ x0 : Real, ∀ y0 : Real, ∀ x1 : Real, ∀ y1 : Real, ∀ t : Real, divsteps_H1(x0, y0) → divsteps_H1(x1, y1) → real_of_num(0) <= t → t <= real_of_num(1) → divsteps_H1((real_of_num(1) - t) * x0 + t * x1, (real_of_num(1) - t) * y0 + t * y1)"), t8394))
 }
-
-///|
-let h1_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_convex")
 
 ///|
 /// `h1_convex`
 pub fn h1_convex() -> @kernel.Thm {
-  h1_convex_c.get()
+  thm_store.get("h1_convex")
 }
 
 ///|
 /// h1_convex_horizontal
 fn step_36() -> Unit raise {
   let t8395 = @meson.meson_tac(@list.List([h1_convex(), @calc_rat.real_arith(@term_syntax.parse_term("(y : Real) == (real_of_num(1) - (t : Real)) * y + t * y"))]))
-  h1_convex_horizontal_c.set(@tactics.prove(@term_syntax.parse_term("∀ x0 : Real, ∀ x1 : Real, ∀ y : Real, ∀ t : Real, divsteps_H1(x0, y) → divsteps_H1(x1, y) → real_of_num(0) <= t → t <= real_of_num(1) → divsteps_H1((real_of_num(1) - t) * x0 + t * x1, y)"), t8395))
+  thm_store.set("h1_convex_horizontal", @tactics.prove(@term_syntax.parse_term("∀ x0 : Real, ∀ x1 : Real, ∀ y : Real, ∀ t : Real, divsteps_H1(x0, y) → divsteps_H1(x1, y) → real_of_num(0) <= t → t <= real_of_num(1) → divsteps_H1((real_of_num(1) - t) * x0 + t * x1, y)"), t8395))
 }
-
-///|
-let h1_convex_horizontal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_convex_horizontal")
 
 ///|
 /// `h1_convex_horizontal`
 pub fn h1_convex_horizontal() -> @kernel.Thm {
-  h1_convex_horizontal_c.get()
+  thm_store.get("h1_convex_horizontal")
 }
 
 ///|
 /// h1_shrink
 fn step_37() -> Unit raise {
   let t8396 = @meson.meson_tac(@list.List([h1_contains0(), h1_convex(), @calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(1) - (t : Real)) * real_of_num(0) + (c : Real) == c"))]))
-  h1_shrink_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ t : Real, divsteps_H1(x, y) → real_of_num(0) <= t → t <= real_of_num(1) → divsteps_H1(t * x, t * y)"), t8396))
+  thm_store.set("h1_shrink", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ t : Real, divsteps_H1(x, y) → real_of_num(0) <= t → t <= real_of_num(1) → divsteps_H1(t * x, t * y)"), t8396))
 }
-
-///|
-let h1_shrink_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_shrink")
 
 ///|
 /// `h1_shrink`
 pub fn h1_shrink() -> @kernel.Thm {
-  h1_shrink_c.get()
+  thm_store.get("h1_shrink")
 }
 
 ///|
@@ -13280,16 +13199,13 @@ pub fn h1_shrink() -> @kernel.Thm {
 fn step_38() -> Unit raise {
   let t8397 = @calc_rat.real_arith(@term_syntax.parse_term("real_of_num(32) / real_of_num(33) <= real_of_num(1)"))
   let t8398 = @meson.meson_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= real_of_num(32) / real_of_num(33)")), t8397, h1_shrink()]))
-  h1_shrink32_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1(real_of_num(32) / real_of_num(33) * x, real_of_num(32) / real_of_num(33) * y)"), t8398))
+  thm_store.set("h1_shrink32", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1(real_of_num(32) / real_of_num(33) * x, real_of_num(32) / real_of_num(33) * y)"), t8398))
 }
-
-///|
-let h1_shrink32_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_shrink32")
 
 ///|
 /// `h1_shrink32`
 pub fn h1_shrink32() -> @kernel.Thm {
-  h1_shrink32_c.get()
+  thm_store.get("h1_shrink32")
 }
 
 ///|
@@ -13300,16 +13216,13 @@ fn step_39() -> Unit raise {
   let t8399 = @term_syntax.parse_term("(y : Real)")
   let t8400 = specialize(@list.List([@term_syntax.parse_term("(x : Real)"), t8399]), h1_shrink32())
   let t8403 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8400), t8402)
-  unscale_4_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8403))
+  thm_store.set("unscale_4", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8403))
 }
-
-///|
-let unscale_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("unscale_4")
 
 ///|
 /// `unscale_4`
 pub fn unscale_4() -> @kernel.Thm {
-  unscale_4_c.get()
+  thm_store.get("unscale_4")
 }
 
 ///|
@@ -13320,16 +13233,13 @@ fn step_40() -> Unit raise {
   let t8404 = @term_syntax.parse_term("(y : Real)")
   let t8405 = specialize(@list.List([@term_syntax.parse_term("(x : Real)"), t8404]), h1_shrink32())
   let t8408 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8405), t8407)
-  unscale_3_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8408))
+  thm_store.set("unscale_3", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8408))
 }
-
-///|
-let unscale_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("unscale_3")
 
 ///|
 /// `unscale_3`
 pub fn unscale_3() -> @kernel.Thm {
-  unscale_3_c.get()
+  thm_store.get("unscale_3")
 }
 
 ///|
@@ -13347,16 +13257,13 @@ fn step_41() -> Unit raise {
   let t8409 = real_cancel(@term_syntax.parse_term("real_of_num(4) / pow(real_of_num(2), (m : Num)) * (real_of_num(1) / real_of_num(16)) == real_of_num(1) / (pow(real_of_num(2), m) * pow(real_of_num(2), 2))"))
   let t8419 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(real_linear(@term_syntax.parse_term("(real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), (m : Num)))) * (real_of_num(1) / real_of_num(2) * (x : Real) + real_of_num(1) / real_of_num(16) * (y : Real)) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * (real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) == real_of_num(1) / real_of_num(2) * x + real_of_num(4) / pow(real_of_num(2), m) * (real_of_num(1) / real_of_num(16)) * y")), t8409), t8410), t8411), t8418, t8417])
   let t8420 = @tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t8419)
-  h1_16_lemma1_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * (real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) == real_of_num(1) / real_of_num(2) * x + real_of_num(1) / pow(real_of_num(2), m + 2) * y && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8420))
+  thm_store.set("h1_16_lemma1", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * (real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) == real_of_num(1) / real_of_num(2) * x + real_of_num(1) / pow(real_of_num(2), m + 2) * y && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8420))
 }
-
-///|
-let h1_16_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_16_lemma1")
 
 ///|
 /// `h1_16_lemma1`
 pub fn h1_16_lemma1() -> @kernel.Thm {
-  h1_16_lemma1_c.get()
+  thm_store.get("h1_16_lemma1")
 }
 
 ///|
@@ -13374,16 +13281,13 @@ fn step_42() -> Unit raise {
   let t8421 = real_cancel(@term_syntax.parse_term("real_of_num(4) / pow(real_of_num(2), (m : Num)) * (real_of_num(1) / real_of_num(16)) == real_of_num(1) / (pow(real_of_num(2), m) * pow(real_of_num(2), 2))"))
   let t8431 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(real_linear(@term_syntax.parse_term("(real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), (m : Num)))) * (real_of_num(1) / real_of_num(2) * (x : Real) + -real_of_num(1) / real_of_num(16) * (y : Real)) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) == real_of_num(1) / real_of_num(2) * x - real_of_num(4) / pow(real_of_num(2), m) * (real_of_num(1) / real_of_num(16)) * y")), t8421), t8422), t8423), t8430, t8429])
   let t8432 = @tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t8431)
-  h1_16_lemma1neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * (real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) == real_of_num(1) / real_of_num(2) * x - real_of_num(1) / pow(real_of_num(2), m + 2) * y && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8432))
+  thm_store.set("h1_16_lemma1neg", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * (real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) == real_of_num(1) / real_of_num(2) * x - real_of_num(1) / pow(real_of_num(2), m + 2) * y && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8432))
 }
-
-///|
-let h1_16_lemma1neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_16_lemma1neg")
 
 ///|
 /// `h1_16_lemma1neg`
 pub fn h1_16_lemma1neg() -> @kernel.Thm {
-  h1_16_lemma1neg_c.get()
+  thm_store.get("h1_16_lemma1neg")
 }
 
 ///|
@@ -13394,16 +13298,13 @@ fn step_43() -> Unit raise {
   let t8434 = note(@term_syntax.parse_term("real_of_num(0) < pow(divsteps_s, 2)"), @list.List([@real.real_lt_mul(), @realarith.real_pow_2()]))
   let t8433 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t8437 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8433), t8434), t8435), t8436)
-  h1_16_lemma2_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * ((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * ((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) == (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2) && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8437))
+  thm_store.set("h1_16_lemma2", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * ((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * ((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) == (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2) && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8437))
 }
-
-///|
-let h1_16_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_16_lemma2")
 
 ///|
 /// `h1_16_lemma2`
 pub fn h1_16_lemma2() -> @kernel.Thm {
-  h1_16_lemma2_c.get()
+  thm_store.get("h1_16_lemma2")
 }
 
 ///|
@@ -13414,63 +13315,51 @@ fn step_44() -> Unit raise {
   let t8439 = note(@term_syntax.parse_term("real_of_num(0) < pow(divsteps_s, 2)"), @list.List([@real.real_lt_mul(), @realarith.real_pow_2()]))
   let t8438 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t8442 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8438), t8439), t8440), t8441)
-  h1_16_lemma2neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * ((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * ((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) == (real_of_num(1) / real_of_num(2) * x - real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2) && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8442))
+  thm_store.set("h1_16_lemma2neg", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, ∀ y : Real, 2 <= m → (real_of_num(1) - (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m))) * ((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) + (real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m)) * ((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2)) == (real_of_num(1) / real_of_num(2) * x - real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2) && real_of_num(0) <= real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) && real_of_num(1) / real_of_num(2) - real_of_num(2) / pow(real_of_num(2), m) <= real_of_num(1)"), t8442))
 }
-
-///|
-let h1_16_lemma2neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_16_lemma2neg")
 
 ///|
 /// `h1_16_lemma2neg`
 pub fn h1_16_lemma2neg() -> @kernel.Thm {
-  h1_16_lemma2neg_c.get()
+  thm_store.get("h1_16_lemma2neg")
 }
 
 ///|
 /// h1_16_lemma3
 fn step_45() -> Unit raise {
   let t8443 = @meson.meson_tac(@list.List([h1_16_lemma2(), h1_convex_horizontal()]))
-  h1_16_lemma3_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, ∀ m : Num, 2 <= m → divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8443))
+  thm_store.set("h1_16_lemma3", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, ∀ m : Num, 2 <= m → divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8443))
 }
-
-///|
-let h1_16_lemma3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_16_lemma3")
 
 ///|
 /// `h1_16_lemma3`
 pub fn h1_16_lemma3() -> @kernel.Thm {
-  h1_16_lemma3_c.get()
+  thm_store.get("h1_16_lemma3")
 }
 
 ///|
 /// h1_16_lemma3neg
 fn step_46() -> Unit raise {
   let t8444 = @meson.meson_tac(@list.List([h1_16_lemma2neg(), h1_convex_horizontal()]))
-  h1_16_lemma3neg_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, ∀ m : Num, 2 <= m → divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x - real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8444))
+  thm_store.set("h1_16_lemma3neg", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x + -real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, ∀ m : Num, 2 <= m → divsteps_H1(x, y) → divsteps_H1((real_of_num(1) / real_of_num(2) * x - real_of_num(1) / pow(real_of_num(2), m + 2) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2)))"), t8444))
 }
-
-///|
-let h1_16_lemma3neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("h1_16_lemma3neg")
 
 ///|
 /// `h1_16_lemma3neg`
 pub fn h1_16_lemma3neg() -> @kernel.Thm {
-  h1_16_lemma3neg_c.get()
+  thm_store.get("h1_16_lemma3neg")
 }
 
 ///|
 /// divsteps_W
 fn step_47() -> Unit raise {
-  divsteps_w_c.set(@pair.new_definition(@term_syntax.parse_term("∀ i : Int, ∀ x : Real, ∀ y : Real, (divsteps_W : (Int, Real, Real) -> Bool)(i, x, y) == (if i == -int_of_num(1) { divsteps_H0(x, y) } else { if i == -int_of_num(2) { divsteps_H1((x - real_of_num(2) * y) * zpow(divsteps_s, int_of_num(1) - i), x * (zpow(divsteps_s, int_of_num(1) - i) / zpow(real_of_num(2), i))) } else { if i < -int_of_num(2) { divsteps_H1(real_of_num(32) / real_of_num(33) * ((x - real_of_num(2) * y) * zpow(divsteps_s, int_of_num(1) - i)), real_of_num(32) / real_of_num(33) * (x * (zpow(divsteps_s, int_of_num(1) - i) / zpow(real_of_num(2), i)))) } else { if i > int_of_num(2) { divsteps_H1(real_of_num(32) / real_of_num(33) * (x * zpow(divsteps_s, i)), real_of_num(32) / real_of_num(33) * (y * zpow(real_of_num(2) * divsteps_s, i))) } else { divsteps_H1(x * zpow(divsteps_s, i), y * zpow(real_of_num(2) * divsteps_s, i)) } } } })")))
+  thm_store.set("divsteps_W", @pair.new_definition(@term_syntax.parse_term("∀ i : Int, ∀ x : Real, ∀ y : Real, (divsteps_W : (Int, Real, Real) -> Bool)(i, x, y) == (if i == -int_of_num(1) { divsteps_H0(x, y) } else { if i == -int_of_num(2) { divsteps_H1((x - real_of_num(2) * y) * zpow(divsteps_s, int_of_num(1) - i), x * (zpow(divsteps_s, int_of_num(1) - i) / zpow(real_of_num(2), i))) } else { if i < -int_of_num(2) { divsteps_H1(real_of_num(32) / real_of_num(33) * ((x - real_of_num(2) * y) * zpow(divsteps_s, int_of_num(1) - i)), real_of_num(32) / real_of_num(33) * (x * (zpow(divsteps_s, int_of_num(1) - i) / zpow(real_of_num(2), i)))) } else { if i > int_of_num(2) { divsteps_H1(real_of_num(32) / real_of_num(33) * (x * zpow(divsteps_s, i)), real_of_num(32) / real_of_num(33) * (y * zpow(real_of_num(2) * divsteps_s, i))) } else { divsteps_H1(x * zpow(divsteps_s, i), y * zpow(real_of_num(2) * divsteps_s, i)) } } } })")))
 }
-
-///|
-let divsteps_w_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_W")
 
 ///|
 /// `divsteps_W`
 pub fn divsteps_w() -> @kernel.Thm {
-  divsteps_w_c.get()
+  thm_store.get("divsteps_W")
 }
 
 ///|
@@ -13558,16 +13447,13 @@ fn step_48() -> Unit raise {
   let t8446 = @simp.rewrite_tac(@list.List([divsteps_w()]))
   let t8445 = @tactics.repeat_tac(@tactics.gen_tac)
   let t8526 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.disch_tac), t8445), t8446), t8447), t8448), t8457), t8458), t8464), t8465), t8474), t8475), t8487), t8488), t8508), t8509), t8510), t8511), t8513), t8520), t8521), t8522), t8523), t8525)
-  w_transition0_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : Int, ∀ x : Real, ∀ y : Real, divsteps_W(i, x, y) → divsteps_W(int_of_num(1) + i, x / divsteps_s, y / (real_of_num(2) * divsteps_s)))"), t8526))
+  thm_store.set("w_transition0", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : Int, ∀ x : Real, ∀ y : Real, divsteps_W(i, x, y) → divsteps_W(int_of_num(1) + i, x / divsteps_s, y / (real_of_num(2) * divsteps_s)))"), t8526))
 }
-
-///|
-let w_transition0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("w_transition0")
 
 ///|
 /// `w_transition0`
 pub fn w_transition0() -> @kernel.Thm {
-  w_transition0_c.get()
+  thm_store.get("w_transition0")
 }
 
 ///|
@@ -13679,16 +13565,13 @@ fn step_49() -> Unit raise {
   let t8528 = @simp.rewrite_tac(@list.List([divsteps_w()]))
   let t8527 = @tactics.repeat_tac(@tactics.gen_tac)
   let t8632 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.disch_tac), t8527), t8528), t8529), t8530), t8540), t8541), t8549), t8550), t8561), t8562), t8572), t8573), t8581), t8582), t8592), t8593), t8613), t8614), t8622), t8623), t8624), t8626), t8627), t8628), t8629), t8630), t8631)
-  w_transition1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : Int, ∀ x : Real, ∀ y : Real, divsteps_W(i, x, y) → (if i < int_of_num(0) { divsteps_W(int_of_num(1) + i, x / divsteps_s, (y + x) / (real_of_num(2) * divsteps_s)) } else { divsteps_W(-i, y / divsteps_s, (y - x) / (real_of_num(2) * divsteps_s)) }))"), t8632))
+  thm_store.set("w_transition1", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : Int, ∀ x : Real, ∀ y : Real, divsteps_W(i, x, y) → (if i < int_of_num(0) { divsteps_W(int_of_num(1) + i, x / divsteps_s, (y + x) / (real_of_num(2) * divsteps_s)) } else { divsteps_W(-i, y / divsteps_s, (y - x) / (real_of_num(2) * divsteps_s)) }))"), t8632))
 }
-
-///|
-let w_transition1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("w_transition1")
 
 ///|
 /// `w_transition1`
 pub fn w_transition1() -> @kernel.Thm {
-  w_transition1_c.get()
+  thm_store.get("w_transition1")
 }
 
 ///|
@@ -13702,16 +13585,13 @@ fn step_50() -> Unit {
 ///|
 /// divsteps_Houter
 fn step_51() -> Unit raise {
-  divsteps_houter_c.set(@pair.new_definition(@term_syntax.parse_term("(divsteps_Houter : (Real, Real) -> Bool)((x : Real), (y : Real)) == (real_of_num(0) * x + -real_of_num(512) * y <= real_of_num(379) && real_of_num(8192) * x + real_of_num(0) * y <= real_of_num(8193) && real_of_num(0) * x + real_of_num(512) * y <= real_of_num(379) && -real_of_num(8192) * x + real_of_num(0) * y <= real_of_num(8193))")))
+  thm_store.set("divsteps_Houter", @pair.new_definition(@term_syntax.parse_term("(divsteps_Houter : (Real, Real) -> Bool)((x : Real), (y : Real)) == (real_of_num(0) * x + -real_of_num(512) * y <= real_of_num(379) && real_of_num(8192) * x + real_of_num(0) * y <= real_of_num(8193) && real_of_num(0) * x + real_of_num(512) * y <= real_of_num(379) && -real_of_num(8192) * x + real_of_num(0) * y <= real_of_num(8193))")))
 }
-
-///|
-let divsteps_houter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divsteps_Houter")
 
 ///|
 /// `divsteps_Houter`
 pub fn divsteps_houter() -> @kernel.Thm {
-  divsteps_houter_c.get()
+  thm_store.get("divsteps_Houter")
 }
 
 ///|
@@ -13791,16 +13671,13 @@ fn step_52() -> Unit raise {
   let t8666 = @simp.rewrite_tac(@list.List([divsteps_h1()]))
   let t8665 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t8682 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()])), t8665), t8666), t8667), t8668), t8671), t8674), t8677), t8680), t8681)
-  theoremouter_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 0), (real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 0))"), t8682))
+  thm_store.set("theoremouter", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 0), (real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 0))"), t8682))
 }
-
-///|
-let theoremouter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theoremouter")
 
 ///|
 /// `theoremouter`
 pub fn theoremouter() -> @kernel.Thm {
-  theoremouter_c.get()
+  thm_store.get("theoremouter")
 }
 
 ///|
@@ -13811,16 +13688,13 @@ fn step_53() -> Unit raise {
   let t8684 = real_linear(@term_syntax.parse_term("(real_of_num(1) * (x : Real) + real_of_num(0) * (y : Real)) / pow(divsteps_s, 0) == x"))
   let t8683 = note(@term_syntax.parse_term("divsteps_Houter((real_of_num(1) * (x : Real) + real_of_num(0) * (y : Real)) / pow(divsteps_s, 0), (real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 0))"), @list.List([theoremouter()]))
   let t8687 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8683), t8684), t8685), t8686)
-  theoremouter_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)"), t8687))
+  thm_store.set("theoremouter_simple", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)"), t8687))
 }
-
-///|
-let theoremouter_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("theoremouter_simple")
 
 ///|
 /// `theoremouter_simple`
 pub fn theoremouter_simple() -> @kernel.Thm {
-  theoremouter_simple_c.get()
+  thm_store.get("theoremouter_simple")
 }
 
 ///|
@@ -14208,16 +14082,13 @@ fn step_55() -> Unit raise {
   let t8939 = @class.asm_cases_tac(@term_syntax.parse_term("(i : Int) == int_of_num(0)"))
   let t8938 = @tactics.repeat_tac(@tactics.strip_tac)
   let t9036 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([divsteps_w()])), t8938), t8939), t8953), t8954), t8970), t8971), t9000), t9001), t9006), t9007), t9008), t9009), t9010), t9011), t9012), t9014), t9015), t9016), t9017), t9018), t9019), t9020), t9021), t9022), t9023), t9026), t9027), t9028), t9029), t9030), t9031), t9032), t9033), t9034), t9035)
-  latticetheorem_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ i : Int, ∀ x : Real, ∀ y : Real, ∀ t : Real, int_of_num(0) <= i → integer(x) → integer(y) → !(y == real_of_num(0)) → real_of_num(0) < t → divsteps_W(i, x / t, y / t) → real_of_num(3047) / real_of_num(2048) < t * zpow(divsteps_s, i))"), t9036))
+  thm_store.set("latticetheorem", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ i : Int, ∀ x : Real, ∀ y : Real, ∀ t : Real, int_of_num(0) <= i → integer(x) → integer(y) → !(y == real_of_num(0)) → real_of_num(0) < t → divsteps_W(i, x / t, y / t) → real_of_num(3047) / real_of_num(2048) < t * zpow(divsteps_s, i))"), t9036))
 }
-
-///|
-let latticetheorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("latticetheorem")
 
 ///|
 /// `latticetheorem`
 pub fn latticetheorem() -> @kernel.Thm {
-  latticetheorem_c.get()
+  thm_store.get("latticetheorem")
 }
 
 ///|
@@ -14276,16 +14147,13 @@ fn step_57() -> Unit raise {
   let t9038 = @tactics.repeat_tac(@tactics.disch_tac)
   let t9037 = @tactics.repeat_tac(@tactics.gen_tac)
   let t9081 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.disch_tac), t9037), t9038), @nums.induct_tac), t9080)
-  iteration_stability_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ u : Real, i(0) == int_of_num(0) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → real_of_num(0) < u → divsteps_H1(f(0) / u, g(0) / u) → (∀ m : Num, divsteps_W(i(m), f(m) / (u * pow(divsteps_s, m)), g(m) / (u * pow(divsteps_s, m)))))"), t9081))
+  thm_store.set("iteration_stability", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ u : Real, i(0) == int_of_num(0) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → real_of_num(0) < u → divsteps_H1(f(0) / u, g(0) / u) → (∀ m : Num, divsteps_W(i(m), f(m) / (u * pow(divsteps_s, m)), g(m) / (u * pow(divsteps_s, m)))))"), t9081))
 }
-
-///|
-let iteration_stability_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iteration_stability")
 
 ///|
 /// `iteration_stability`
 pub fn iteration_stability() -> @kernel.Thm {
-  iteration_stability_c.get()
+  thm_store.get("iteration_stability")
 }
 
 ///|
@@ -14368,16 +14236,13 @@ fn step_58() -> Unit raise {
   let t9083 = @tactics.repeat_tac(@tactics.disch_tac)
   let t9082 = @tactics.repeat_tac(@tactics.gen_tac)
   let t9158 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.disch_tac), t9082), t9083), t9084), t9085), @nums.induct_tac), t9157)
-  iteration_sizebound_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ u : Real, i(0) == int_of_num(0) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → real_of_num(0) < u → divsteps_H1(f(0) / u, g(0) / u) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∀ m : Num, (∀ n : Num, n <= m → !(g(n) == real_of_num(0))) → real_of_num(3047) / real_of_num(2048) < u * zpow(divsteps_s, int_of_num(m) + (if i(m) < int_of_num(0) { -i(m) - int_of_num(1) } else { i(m) }))))"), t9158))
+  thm_store.set("iteration_sizebound", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ u : Real, i(0) == int_of_num(0) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → real_of_num(0) < u → divsteps_H1(f(0) / u, g(0) / u) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∀ m : Num, (∀ n : Num, n <= m → !(g(n) == real_of_num(0))) → real_of_num(3047) / real_of_num(2048) < u * zpow(divsteps_s, int_of_num(m) + (if i(m) < int_of_num(0) { -i(m) - int_of_num(1) } else { i(m) }))))"), t9158))
 }
-
-///|
-let iteration_sizebound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iteration_sizebound")
 
 ///|
 /// `iteration_sizebound`
 pub fn iteration_sizebound() -> @kernel.Thm {
-  iteration_sizebound_c.get()
+  thm_store.get("iteration_sizebound")
 }
 
 ///|
@@ -14414,16 +14279,13 @@ fn step_59() -> Unit raise {
   let t9160 = note(@term_syntax.parse_term("real_of_num(0) < divsteps_s"), @list.List([divsteps_s()]))
   let t9159 = note(@term_syntax.parse_term("divsteps_s == real_of_num(30902639) / real_of_num(41749730)"), @list.List([divsteps_s()]))
   let t9189 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9159), t9160), t9161), t9162), t9168), t9169), t9170), t9171), t9173), t9174), t9175), t9179), t9180), t9181), t9188)
-  iteration_sizebound_simple_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ u : Real, i(0) == int_of_num(0) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → real_of_num(0) < u → divsteps_H1(f(0) / u, g(0) / u) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∀ m : Num, (∀ n : Num, n <= m → !(g(n) == real_of_num(0))) → real_of_num(3047) / real_of_num(2048) < u * pow(divsteps_s, m)))"), t9189))
+  thm_store.set("iteration_sizebound_simple", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ u : Real, i(0) == int_of_num(0) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → real_of_num(0) < u → divsteps_H1(f(0) / u, g(0) / u) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∀ m : Num, (∀ n : Num, n <= m → !(g(n) == real_of_num(0))) → real_of_num(3047) / real_of_num(2048) < u * pow(divsteps_s, m)))"), t9189))
 }
-
-///|
-let iteration_sizebound_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iteration_sizebound_simple")
 
 ///|
 /// `iteration_sizebound_simple`
 pub fn iteration_sizebound_simple() -> @kernel.Thm {
-  iteration_sizebound_simple_c.get()
+  thm_store.get("iteration_sizebound_simple")
 }
 
 ///|
@@ -14686,16 +14548,13 @@ fn step_60() -> Unit raise {
   let t9190 = @term_syntax.parse_term("real_of_num(30902639) / real_of_num(41749730)")
   let t9191 = def(@term_syntax.parse_term("(u : Real)"), t9190)
   let t9446 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9191), t9193), t9194), t9195), t9196), t9197), t9198), t9199), t9200), t9201), t9202), t9203), t9204), t9205), t9206), t9207), t9208), t9209), t9210), t9211), t9212), t9213), t9214), t9215), t9216), t9217), t9218), t9219), t9220), t9221), t9222), t9223), t9224), t9225), t9226), t9227), t9228), t9229), t9230), t9231), t9232), t9233), t9234), t9235), t9236), t9237), t9238), t9239), t9240), t9241), t9242), t9243), t9244), t9245), t9246), t9247), t9248), t9249), t9250), t9251), t9252), t9253), t9254), t9255), t9256), t9257), t9258), t9259), t9260), t9261), t9262), t9263), t9264), t9265), t9266), t9267), t9268), t9269), t9270), t9271), t9272), t9273), t9274), t9275), t9276), t9277), t9278), t9279), t9280), t9281), t9282), t9283), t9284), t9285), t9286), t9287), t9288), t9289), t9290), t9291), t9292), t9293), t9294), t9295), t9296), t9297), t9298), t9299), t9300), t9301), t9302), t9303), t9304), t9305), t9306), t9307), t9308), t9309), t9310), t9311), t9312), t9313), t9314), t9315), t9316), t9317), t9318), t9319), t9320), t9321), t9322), t9323), t9324), t9325), t9326), t9327), t9328), t9329), t9330), t9331), t9332), t9333), t9334), t9335), t9336), t9337), t9338), t9339), t9340), t9341), t9342), t9343), t9344), t9345), t9346), t9347), t9348), t9349), t9350), t9351), t9352), t9353), t9354), t9355), t9356), t9357), t9358), t9359), t9360), t9361), t9362), t9363), t9364), t9365), t9366), t9367), t9368), t9369), t9370), t9371), t9372), t9373), t9374), t9375), t9376), t9377), t9378), t9379), t9380), t9381), t9382), t9383), t9384), t9385), t9386), t9387), t9388), t9389), t9390), t9391), t9392), t9393), t9394), t9395), t9396), t9397), t9398), t9399), t9400), t9401), t9402), t9403), t9404), t9405), t9406), t9407), t9408), t9409), t9410), t9411), t9412), t9413), t9414), t9415), t9416), t9417), t9418), t9419), t9420), t9421), t9422), t9423), t9424), t9425), t9426), t9427), t9428), t9429), t9430), t9431), t9432), t9433), t9434), t9435), t9436), t9437), t9438), t9439), t9440), t9441), t9442), t9443), t9444), t9445)
-  upow_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Num, ∀ m : Num, 9437 * b + 1 <= 4096 * m → pow(real_of_num(2), b) * pow(real_of_num(30902639) / real_of_num(41749730), m) <= real_of_num(8388391) / real_of_num(8388608)"), t9446))
+  thm_store.set("upow_bound", @tactics.prove(@term_syntax.parse_term("∀ b : Num, ∀ m : Num, 9437 * b + 1 <= 4096 * m → pow(real_of_num(2), b) * pow(real_of_num(30902639) / real_of_num(41749730), m) <= real_of_num(8388391) / real_of_num(8388608)"), t9446))
 }
-
-///|
-let upow_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("upow_bound")
 
 ///|
 /// `upow_bound`
 pub fn upow_bound() -> @kernel.Thm {
-  upow_bound_c.get()
+  thm_store.get("upow_bound")
 }
 
 ///|
@@ -14703,16 +14562,13 @@ pub fn upow_bound() -> @kernel.Thm {
 fn step_61() -> Unit raise {
   let t9447 = @meson.meson_tac(@list.List([upow_bound()]))
   let t9448 = @tactics.then_tac(@simp.rewrite_tac(@list.List([divsteps_s_definition()])), t9447)
-  spow_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Num, ∀ m : Num, 9437 * b + 1 <= 4096 * m → pow(real_of_num(2), b) * pow(divsteps_s, m) <= real_of_num(8388391) / real_of_num(8388608)"), t9448))
+  thm_store.set("spow_bound", @tactics.prove(@term_syntax.parse_term("∀ b : Num, ∀ m : Num, 9437 * b + 1 <= 4096 * m → pow(real_of_num(2), b) * pow(divsteps_s, m) <= real_of_num(8388391) / real_of_num(8388608)"), t9448))
 }
-
-///|
-let spow_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("spow_bound")
 
 ///|
 /// `spow_bound`
 pub fn spow_bound() -> @kernel.Thm {
-  spow_bound_c.get()
+  thm_store.get("spow_bound")
 }
 
 ///|
@@ -14745,16 +14601,13 @@ fn step_62() -> Unit raise {
   let t9451 = note(@term_syntax.parse_term("real_of_num(0) <= (g : (Num) -> Real)(0) / (M : Real)"), t9450)
   let t9449 = note(@term_syntax.parse_term("real_of_num(0) / (M : Real) <= (g : (Num) -> Real)(0) / M"), @list.List([@real.real_le_div2_eq()]))
   let t9475 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9449), t9451), t9452), t9453), t9454), t9455), t9456), t9457), t9458), t9459), t9460), t9461), t9462), t9463), t9464), t9474)
-  endtoend_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1(real_of_num(2753) / real_of_num(4096) * x, real_of_num(2753) / real_of_num(4096) * y)) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ M : Real, ∀ m : Num, i(0) == int_of_num(0) → real_of_num(0) < M → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= M → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → M * pow(divsteps_s, m) <= real_of_num(8388391) / real_of_num(8388608) → (∃ n : Num, n <= m && g(n) == real_of_num(0)))"), t9475))
+  thm_store.set("endtoend", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1(real_of_num(2753) / real_of_num(4096) * x, real_of_num(2753) / real_of_num(4096) * y)) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H0(x, y) → divsteps_H1((real_of_num(1) * x + real_of_num(0) * y) / pow(divsteps_s, 1), (real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(0) * x + real_of_num(1) * y) / pow(divsteps_s, 1), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 1))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(2) * y) / pow(divsteps_s, 2), (-real_of_num(1) / real_of_num(2) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(1) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H0((real_of_num(0) * x + real_of_num(1) / real_of_num(4) * y) / pow(divsteps_s, 4), (-real_of_num(1) / real_of_num(4) * x + real_of_num(3) / real_of_num(16) * y) / pow(divsteps_s, 4))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_H1((real_of_num(33) / real_of_num(64) * x + -real_of_num(33) / real_of_num(512) * y) / pow(divsteps_s, 2), (real_of_num(0) * x + real_of_num(33) / real_of_num(64) * y) / pow(divsteps_s, 2))) → (∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ M : Real, ∀ m : Num, i(0) == int_of_num(0) → real_of_num(0) < M → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= M → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → M * pow(divsteps_s, m) <= real_of_num(8388391) / real_of_num(8388608) → (∃ n : Num, n <= m && g(n) == real_of_num(0)))"), t9475))
 }
-
-///|
-let endtoend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend")
 
 ///|
 /// `endtoend`
 pub fn endtoend() -> @kernel.Thm {
-  endtoend_c.get()
+  thm_store.get("endtoend")
 }
 
 ///|
@@ -14778,16 +14631,13 @@ fn step_63() -> Unit raise {
   let t9477 = note(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_H1(x, y) → divsteps_Houter(x, y)"), @list.List([theoremouter_simple()]))
   let t9476 = note(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, divsteps_hinit_0_1(x, y) → divsteps_H1(real_of_num(2753) / real_of_num(4096) * x, real_of_num(2753) / real_of_num(4096) * y)"), @list.List([init2stable_simple()]))
   let t9493 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9476), t9477), t9478), t9479), t9480), t9481), t9482), t9483), t9484), t9485), t9491), t9492)
-  endtoend_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ M : Real, ∀ m : Num, i(0) == int_of_num(0) → real_of_num(0) < M → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= M → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → M * pow(divsteps_s, m) <= real_of_num(8388391) / real_of_num(8388608) → (∃ n : Num, n <= m && g(n) == real_of_num(0))"), t9493))
+  thm_store.set("endtoend_simple", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ M : Real, ∀ m : Num, i(0) == int_of_num(0) → real_of_num(0) < M → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= M → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → M * pow(divsteps_s, m) <= real_of_num(8388391) / real_of_num(8388608) → (∃ n : Num, n <= m && g(n) == real_of_num(0))"), t9493))
 }
-
-///|
-let endtoend_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend_simple")
 
 ///|
 /// `endtoend_simple`
 pub fn endtoend_simple() -> @kernel.Thm {
-  endtoend_simple_c.get()
+  thm_store.get("endtoend_simple")
 }
 
 ///|
@@ -14803,16 +14653,13 @@ fn step_64() -> Unit raise {
   let t9495 = note(@term_syntax.parse_term("real_of_num(0) < pow(real_of_num(2), (b : Num))"), @list.List([@real.real_pow_lt()]))
   let t9494 = real_linear(@term_syntax.parse_term("real_of_num(0) < real_of_num(2)"))
   let t9503 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9494), t9495), t9496), t9501), t9502)
-  endtoend_bits_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ b : Num, ∀ m : Num, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), b) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → 9437 * b + 1 <= 4096 * m → (∃ n : Num, n <= m && g(n) == real_of_num(0))"), t9503))
+  thm_store.set("endtoend_bits_simple", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, ∀ b : Num, ∀ m : Num, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), b) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → 9437 * b + 1 <= 4096 * m → (∃ n : Num, n <= m && g(n) == real_of_num(0))"), t9503))
 }
-
-///|
-let endtoend_bits_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend_bits_simple")
 
 ///|
 /// `endtoend_bits_simple`
 pub fn endtoend_bits_simple() -> @kernel.Thm {
-  endtoend_bits_simple_c.get()
+  thm_store.get("endtoend_bits_simple")
 }
 
 ///|
@@ -14834,16 +14681,13 @@ fn step_66() -> Unit raise {
   let t9509 = specialize(@list.List([@term_syntax.parse_term("(i : (Num) -> Int)"), t9508, t9507, t9506, t9505]), endtoend_bits_simple())
   let t9504 = num_linear(@term_syntax.parse_term("9437 * 255 + 1 <= 4096 * 588"))
   let t9511 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9504), t9509), t9510)
-  endtoend_255_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 255) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 588 && g(n) == real_of_num(0))"), t9511))
+  thm_store.set("endtoend_255_simple", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 255) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 588 && g(n) == real_of_num(0))"), t9511))
 }
-
-///|
-let endtoend_255_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend_255_simple")
 
 ///|
 /// `endtoend_255_simple`
 pub fn endtoend_255_simple() -> @kernel.Thm {
-  endtoend_255_simple_c.get()
+  thm_store.get("endtoend_255_simple")
 }
 
 ///|
@@ -14865,16 +14709,13 @@ fn step_68() -> Unit raise {
   let t9517 = specialize(@list.List([@term_syntax.parse_term("(i : (Num) -> Int)"), t9516, t9515, t9514, t9513]), endtoend_bits_simple())
   let t9512 = num_linear(@term_syntax.parse_term("9437 * 256 + 1 <= 4096 * 590"))
   let t9519 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9512), t9517), t9518)
-  endtoend_256_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 256) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 590 && g(n) == real_of_num(0))"), t9519))
+  thm_store.set("endtoend_256_simple", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 256) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 590 && g(n) == real_of_num(0))"), t9519))
 }
-
-///|
-let endtoend_256_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend_256_simple")
 
 ///|
 /// `endtoend_256_simple`
 pub fn endtoend_256_simple() -> @kernel.Thm {
-  endtoend_256_simple_c.get()
+  thm_store.get("endtoend_256_simple")
 }
 
 ///|
@@ -14896,16 +14737,13 @@ fn step_70() -> Unit raise {
   let t9525 = specialize(@list.List([@term_syntax.parse_term("(i : (Num) -> Int)"), t9524, t9523, t9522, t9521]), endtoend_bits_simple())
   let t9520 = num_linear(@term_syntax.parse_term("9437 * 512 + 1 <= 4096 * 1180"))
   let t9527 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9520), t9525), t9526)
-  endtoend_512_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 512) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 1180 && g(n) == real_of_num(0))"), t9527))
+  thm_store.set("endtoend_512_simple", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 512) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 1180 && g(n) == real_of_num(0))"), t9527))
 }
-
-///|
-let endtoend_512_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend_512_simple")
 
 ///|
 /// `endtoend_512_simple`
 pub fn endtoend_512_simple() -> @kernel.Thm {
-  endtoend_512_simple_c.get()
+  thm_store.get("endtoend_512_simple")
 }
 
 ///|
@@ -14927,16 +14765,13 @@ fn step_72() -> Unit raise {
   let t9533 = specialize(@list.List([@term_syntax.parse_term("(i : (Num) -> Int)"), t9532, t9531, t9530, t9529]), endtoend_bits_simple())
   let t9528 = num_linear(@term_syntax.parse_term("9437 * 16384 + 1 <= 4096 * 37749"))
   let t9535 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9528), t9533), t9534)
-  endtoend_16384_simple_c.set(@tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 16384) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 37749 && g(n) == real_of_num(0))"), t9535))
+  thm_store.set("endtoend_16384_simple", @tactics.prove(@term_syntax.parse_term("∀ i : (Num) -> Int, ∀ f : (Num) -> Real, ∀ g : (Num) -> Real, i(0) == int_of_num(0) → real_of_num(0) <= g(0) → g(0) <= f(0) → f(0) <= pow(real_of_num(2), 16384) → (∀ n : Num, i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == g(n) / real_of_num(2) || (if i(n) < int_of_num(0) { i(n + 1) == int_of_num(1) + i(n) && f(n + 1) == f(n) && g(n + 1) == (g(n) + f(n)) / real_of_num(2) } else { i(n + 1) == -i(n) && f(n + 1) == g(n) && g(n + 1) == (g(n) - f(n)) / real_of_num(2) })) → (∀ n : Num, integer(f(n))) → (∀ n : Num, integer(g(n))) → (∃ n : Num, n <= 37749 && g(n) == real_of_num(0))"), t9535))
 }
-
-///|
-let endtoend_16384_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("endtoend_16384_simple")
 
 ///|
 /// `endtoend_16384_simple`
 pub fn endtoend_16384_simple() -> @kernel.Thm {
-  endtoend_16384_simple_c.get()
+  thm_store.get("endtoend_16384_simple")
 }
 
 ///|

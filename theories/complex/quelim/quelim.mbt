@@ -1,6 +1,9 @@
 // Translated from upstream Complex/quelim.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Complex/quelim")
+
+///|
 /// NULLSTELLENSATZ_LEMMA
 fn step_1() -> Unit raise {
   let t210 = @simp.asm_simp_tac(@list.List([@arith.sub_add(), @arith.lt_imp_le()]))
@@ -267,16 +270,13 @@ fn step_1() -> Unit raise {
   let t3 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(p : List[Complex])"), t2]))
   let t1 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t211 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.num_wf()), t1), @tactics.disch_tac), t3), t4), t20), t24), t28), t32), t33), t34), t36), @tactics.strip_tac), @tactics.strip_tac), t39), t40), @tactics.strip_tac), t49), t50), @tactics.disch_tac), t57), t58), t59), t60), t66), t67), t71), t72), t76), t80), t84), t86), t87), t125), t129), t139), t146), t147), t155), t156), @tactics.ants_tac), t187), t188), t192), t193), t194), t195), t197), t198), t199), @tactics.ap_term_tac), t207), t208), t209), t210)
-  nullstellensatz_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : List[Complex], ∀ q : List[Complex], (∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → poly(q, x) == Cx(real_of_num(0))) && degree(p) == n && !(n == 0) → divides(p, poly_exp(q, n))"), t211))
+  thm_store.set("NULLSTELLENSATZ_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : List[Complex], ∀ q : List[Complex], (∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → poly(q, x) == Cx(real_of_num(0))) && degree(p) == n && !(n == 0) → divides(p, poly_exp(q, n))"), t211))
 }
-
-///|
-let nullstellensatz_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NULLSTELLENSATZ_LEMMA")
 
 ///|
 /// `NULLSTELLENSATZ_LEMMA`
 pub fn nullstellensatz_lemma() -> @kernel.Thm {
-  nullstellensatz_lemma_c.get()
+  thm_store.get("NULLSTELLENSATZ_LEMMA")
 }
 
 ///|
@@ -363,16 +363,13 @@ fn step_2() -> Unit raise {
   let t222 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.asm_rewrite_tac(@list.List([@cpoly.poly()])), t218), t219), t220), t221), @tactics.all_tac])
   let t212 = @class.asm_cases_tac(@term_syntax.parse_term("poly((p : List[Complex])) == poly(NIL)"))
   let t277 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t212), t222), t223), t241), t242), t246), t269), t270), t271), t272), t273), t274), t275), t276)
-  nullstellensatz_univariate_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], (∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → poly(q, x) == Cx(real_of_num(0))) == (divides(p, poly_exp(q, degree(p))) || poly(p) == poly(NIL) && poly(q) == poly(NIL))"), t277))
+  thm_store.set("NULLSTELLENSATZ_UNIVARIATE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], (∀ x : Complex, poly(p, x) == Cx(real_of_num(0)) → poly(q, x) == Cx(real_of_num(0))) == (divides(p, poly_exp(q, degree(p))) || poly(p) == poly(NIL) && poly(q) == poly(NIL))"), t277))
 }
-
-///|
-let nullstellensatz_univariate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NULLSTELLENSATZ_UNIVARIATE")
 
 ///|
 /// `NULLSTELLENSATZ_UNIVARIATE`
 pub fn nullstellensatz_univariate() -> @kernel.Thm {
-  nullstellensatz_univariate_c.get()
+  thm_store.get("NULLSTELLENSATZ_UNIVARIATE")
 }
 
 ///|
@@ -417,16 +414,13 @@ fn step_3() -> Unit raise {
     })(((x283 : @kernel.Thm) => @bool.spec(t282, x283))(x284))
   }), t288), t291), t292), t293), t294), t299), t306])
   let t308 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@fundamental.constant()]))), @tactics.eq_tac), t307)
-  constant_degree_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], constant(poly(p)) == (degree(p) == 0)"), t308))
+  thm_store.set("CONSTANT_DEGREE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], constant(poly(p)) == (degree(p) == 0)"), t308))
 }
-
-///|
-let constant_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTANT_DEGREE")
 
 ///|
 /// `CONSTANT_DEGREE`
 pub fn constant_degree() -> @kernel.Thm {
-  constant_degree_c.get()
+  thm_store.get("CONSTANT_DEGREE")
 }
 
 ///|
@@ -517,16 +511,13 @@ fn step_4() -> Unit raise {
   let t310 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : List[Complex])"), @fundamental.fundamental_theorem_of_algebra()))
   let t309 = @tactics.repeat_tac(@tactics.strip_tac)
   let t374 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.le_0()]))), t309), t310), t311), t315), t319), t326), t327), t331), t335), t336), t342), t343), t345), t346), t350), t351), @tactics.disch_tac), t352), t356), t362), t364), @tactics.ants_tac), t367), t371), t372), t373), @int.arith_tac)
-  divides_degree_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : List[Complex], ∀ q : List[Complex], degree(p) == n → n <= degree(poly_mul(p, q)) || poly(poly_mul(p, q)) == poly(NIL)"), t374))
+  thm_store.set("DIVIDES_DEGREE_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : List[Complex], ∀ q : List[Complex], degree(p) == n → n <= degree(poly_mul(p, q)) || poly(poly_mul(p, q)) == poly(NIL)"), t374))
 }
-
-///|
-let divides_degree_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_DEGREE_LEMMA")
 
 ///|
 /// `DIVIDES_DEGREE_LEMMA`
 pub fn divides_degree_lemma() -> @kernel.Thm {
-  divides_degree_lemma_c.get()
+  thm_store.get("DIVIDES_DEGREE_LEMMA")
 }
 
 ///|
@@ -546,16 +537,13 @@ fn step_5() -> Unit raise {
   let t376 = @tactics.x_gen_tac(@term_syntax.parse_term("(r : List[Complex])"))
   let t375 = @simp.rewrite_tac(@list.List([@cpoly.divides(), @theorems.left_imp_exists_thm()]))
   let t385 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t375), t376), @tactics.disch_tac), t382), t383), t384)
-  divides_degree_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], divides(p, q) → degree(p) <= degree(q) || poly(q) == poly(NIL)"), t385))
+  thm_store.set("DIVIDES_DEGREE", @tactics.prove(@term_syntax.parse_term("∀ p : List[Complex], ∀ q : List[Complex], divides(p, q) → degree(p) <= degree(q) || poly(q) == poly(NIL)"), t385))
 }
-
-///|
-let divides_degree_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_DEGREE")
 
 ///|
 /// `DIVIDES_DEGREE`
 pub fn divides_degree() -> @kernel.Thm {
-  divides_degree_c.get()
+  thm_store.get("DIVIDES_DEGREE")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Examples/hol88.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/hol88")
+
+///|
 /// upto
 fn step_1() -> Unit {
   upto_c.set(fn(x1 : Int64) -> ((Int64) -> @list.List[Int64] raise) {
@@ -578,331 +581,265 @@ pub fn paired_beta_conv(x : @kernel.Term) -> @kernel.Thm raise {
 ///|
 /// AND1_THM
 fn step_20() -> Unit raise {
-  and1_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 && t2 → t1")))
+  thm_store.set("AND1_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 && t2 → t1")))
 }
-
-///|
-let and1_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND1_THM")
 
 ///|
 /// `AND1_THM`
 pub fn and1_thm() -> @kernel.Thm {
-  and1_thm_c.get()
+  thm_store.get("AND1_THM")
 }
 
 ///|
 /// AND2_THM
 fn step_21() -> Unit raise {
-  and2_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 && t2 → t2")))
+  thm_store.set("AND2_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 && t2 → t2")))
 }
-
-///|
-let and2_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND2_THM")
 
 ///|
 /// `AND2_THM`
 pub fn and2_thm() -> @kernel.Thm {
-  and2_thm_c.get()
+  thm_store.get("AND2_THM")
 }
 
 ///|
 /// AND_IMP_INTRO
 fn step_22() -> Unit raise {
-  and_imp_intro_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 → t2 → t3) == (t1 && t2 → t3)")))
+  thm_store.set("AND_IMP_INTRO", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 → t2 → t3) == (t1 && t2 → t3)")))
 }
-
-///|
-let and_imp_intro_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_IMP_INTRO")
 
 ///|
 /// `AND_IMP_INTRO`
 pub fn and_imp_intro() -> @kernel.Thm {
-  and_imp_intro_c.get()
+  thm_store.get("AND_IMP_INTRO")
 }
 
 ///|
 /// AND_INTRO_THM
 fn step_23() -> Unit raise {
-  and_intro_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 → t2 → t1 && t2")))
+  thm_store.set("AND_INTRO_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 → t2 → t1 && t2")))
 }
-
-///|
-let and_intro_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_INTRO_THM")
 
 ///|
 /// `AND_INTRO_THM`
 pub fn and_intro_thm() -> @kernel.Thm {
-  and_intro_thm_c.get()
+  thm_store.get("AND_INTRO_THM")
 }
 
 ///|
 /// BOOL_EQ_DISTINCT
 fn step_24() -> Unit raise {
-  bool_eq_distinct_c.set(@class.taut(@term_syntax.parse_term("!(true == false) && !(false == true)")))
+  thm_store.set("BOOL_EQ_DISTINCT", @class.taut(@term_syntax.parse_term("!(true == false) && !(false == true)")))
 }
-
-///|
-let bool_eq_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOOL_EQ_DISTINCT")
 
 ///|
 /// `BOOL_EQ_DISTINCT`
 pub fn bool_eq_distinct() -> @kernel.Thm {
-  bool_eq_distinct_c.get()
+  thm_store.get("BOOL_EQ_DISTINCT")
 }
 
 ///|
 /// EQ_EXPAND
 fn step_25() -> Unit raise {
-  eq_expand_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == t2) == (t1 && t2 || !t1 && !t2)")))
+  thm_store.set("EQ_EXPAND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == t2) == (t1 && t2 || !t1 && !t2)")))
 }
-
-///|
-let eq_expand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_EXPAND")
 
 ///|
 /// `EQ_EXPAND`
 pub fn eq_expand() -> @kernel.Thm {
-  eq_expand_c.get()
+  thm_store.get("EQ_EXPAND")
 }
 
 ///|
 /// EQ_IMP_THM
 fn step_26() -> Unit raise {
-  eq_imp_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == t2) == ((t1 → t2) && (t2 → t1))")))
+  thm_store.set("EQ_IMP_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == t2) == ((t1 → t2) && (t2 → t1))")))
 }
-
-///|
-let eq_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_IMP_THM")
 
 ///|
 /// `EQ_IMP_THM`
 pub fn eq_imp_thm() -> @kernel.Thm {
-  eq_imp_thm_c.get()
+  thm_store.get("EQ_IMP_THM")
 }
 
 ///|
 /// FALSITY
 fn step_27() -> Unit raise {
-  falsity_c.set(@class.taut(@term_syntax.parse_term("∀ t : Bool, false → t")))
+  thm_store.set("FALSITY", @class.taut(@term_syntax.parse_term("∀ t : Bool, false → t")))
 }
-
-///|
-let falsity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FALSITY")
 
 ///|
 /// `FALSITY`
 pub fn falsity() -> @kernel.Thm {
-  falsity_c.get()
+  thm_store.get("FALSITY")
 }
 
 ///|
 /// F_IMP
 fn step_28() -> Unit raise {
-  f_imp_c.set(@class.taut(@term_syntax.parse_term("∀ t : Bool, !t → t → false")))
+  thm_store.set("F_IMP", @class.taut(@term_syntax.parse_term("∀ t : Bool, !t → t → false")))
 }
-
-///|
-let f_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("F_IMP")
 
 ///|
 /// `F_IMP`
 pub fn f_imp() -> @kernel.Thm {
-  f_imp_c.get()
+  thm_store.get("F_IMP")
 }
 
 ///|
 /// IMP_DISJ_THM
 fn step_29() -> Unit raise {
-  imp_disj_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
+  thm_store.set("IMP_DISJ_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 → t2) == (!t1 || t2)")))
 }
-
-///|
-let imp_disj_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_DISJ_THM")
 
 ///|
 /// `IMP_DISJ_THM`
 pub fn imp_disj_thm() -> @kernel.Thm {
-  imp_disj_thm_c.get()
+  thm_store.get("IMP_DISJ_THM")
 }
 
 ///|
 /// IMP_F
 fn step_30() -> Unit raise {
-  imp_f_c.set(@class.taut(@term_syntax.parse_term("∀ t : Bool, (t → false) → !t")))
+  thm_store.set("IMP_F", @class.taut(@term_syntax.parse_term("∀ t : Bool, (t → false) → !t")))
 }
-
-///|
-let imp_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_F")
 
 ///|
 /// `IMP_F`
 pub fn imp_f() -> @kernel.Thm {
-  imp_f_c.get()
+  thm_store.get("IMP_F")
 }
 
 ///|
 /// IMP_F_EQ_F
 fn step_31() -> Unit raise {
-  imp_f_eq_f_c.set(@class.taut(@term_syntax.parse_term("∀ t : Bool, (t → false) == (t == false)")))
+  thm_store.set("IMP_F_EQ_F", @class.taut(@term_syntax.parse_term("∀ t : Bool, (t → false) == (t == false)")))
 }
-
-///|
-let imp_f_eq_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_F_EQ_F")
 
 ///|
 /// `IMP_F_EQ_F`
 pub fn imp_f_eq_f() -> @kernel.Thm {
-  imp_f_eq_f_c.get()
+  thm_store.get("IMP_F_EQ_F")
 }
 
 ///|
 /// LEFT_AND_OVER_OR
 fn step_32() -> Unit raise {
-  left_and_over_or_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 && (t2 || t3)) == (t1 && t2 || t1 && t3)")))
+  thm_store.set("LEFT_AND_OVER_OR", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 && (t2 || t3)) == (t1 && t2 || t1 && t3)")))
 }
-
-///|
-let left_and_over_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEFT_AND_OVER_OR")
 
 ///|
 /// `LEFT_AND_OVER_OR`
 pub fn left_and_over_or() -> @kernel.Thm {
-  left_and_over_or_c.get()
+  thm_store.get("LEFT_AND_OVER_OR")
 }
 
 ///|
 /// LEFT_OR_OVER_AND
 fn step_33() -> Unit raise {
-  left_or_over_and_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 && t3) == ((t1 || t2) && (t1 || t3))")))
+  thm_store.set("LEFT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 && t3) == ((t1 || t2) && (t1 || t3))")))
 }
-
-///|
-let left_or_over_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEFT_OR_OVER_AND")
 
 ///|
 /// `LEFT_OR_OVER_AND`
 pub fn left_or_over_and() -> @kernel.Thm {
-  left_or_over_and_c.get()
+  thm_store.get("LEFT_OR_OVER_AND")
 }
 
 ///|
 /// NOT_AND
 fn step_34() -> Unit raise {
-  not_and_c.set(@class.taut(@term_syntax.parse_term("!((t : Bool) && !t)")))
+  thm_store.set("NOT_AND", @class.taut(@term_syntax.parse_term("!((t : Bool) && !t)")))
 }
-
-///|
-let not_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_AND")
 
 ///|
 /// `NOT_AND`
 pub fn not_and() -> @kernel.Thm {
-  not_and_c.get()
+  thm_store.get("NOT_AND")
 }
 
 ///|
 /// NOT_F
 fn step_35() -> Unit raise {
-  not_f_c.set(@class.taut(@term_syntax.parse_term("∀ t : Bool, !t → t == false")))
+  thm_store.set("NOT_F", @class.taut(@term_syntax.parse_term("∀ t : Bool, !t → t == false")))
 }
-
-///|
-let not_f_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_F")
 
 ///|
 /// `NOT_F`
 pub fn not_f() -> @kernel.Thm {
-  not_f_c.get()
+  thm_store.get("NOT_F")
 }
 
 ///|
 /// OR_ELIM_THM
 fn step_36() -> Unit raise {
-  or_elim_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t : Bool, ∀ t1 : Bool, ∀ t2 : Bool, t1 || t2 → (t1 → t) → (t2 → t) → t")))
+  thm_store.set("OR_ELIM_THM", @class.taut(@term_syntax.parse_term("∀ t : Bool, ∀ t1 : Bool, ∀ t2 : Bool, t1 || t2 → (t1 → t) → (t2 → t) → t")))
 }
-
-///|
-let or_elim_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_ELIM_THM")
 
 ///|
 /// `OR_ELIM_THM`
 pub fn or_elim_thm() -> @kernel.Thm {
-  or_elim_thm_c.get()
+  thm_store.get("OR_ELIM_THM")
 }
 
 ///|
 /// OR_IMP_THM
 fn step_37() -> Unit raise {
-  or_imp_thm_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == (t2 || t1)) == (t2 → t1)")))
+  thm_store.set("OR_IMP_THM", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 == (t2 || t1)) == (t2 → t1)")))
 }
-
-///|
-let or_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_IMP_THM")
 
 ///|
 /// `OR_IMP_THM`
 pub fn or_imp_thm() -> @kernel.Thm {
-  or_imp_thm_c.get()
+  thm_store.get("OR_IMP_THM")
 }
 
 ///|
 /// OR_INTRO_THM1
 fn step_38() -> Unit raise {
-  or_intro_thm1_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 → t1 || t2")))
+  thm_store.set("OR_INTRO_THM1", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t1 → t1 || t2")))
 }
-
-///|
-let or_intro_thm1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_INTRO_THM1")
 
 ///|
 /// `OR_INTRO_THM1`
 pub fn or_intro_thm1() -> @kernel.Thm {
-  or_intro_thm1_c.get()
+  thm_store.get("OR_INTRO_THM1")
 }
 
 ///|
 /// OR_INTRO_THM2
 fn step_39() -> Unit raise {
-  or_intro_thm2_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t2 → t1 || t2")))
+  thm_store.set("OR_INTRO_THM2", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, t2 → t1 || t2")))
 }
-
-///|
-let or_intro_thm2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_INTRO_THM2")
 
 ///|
 /// `OR_INTRO_THM2`
 pub fn or_intro_thm2() -> @kernel.Thm {
-  or_intro_thm2_c.get()
+  thm_store.get("OR_INTRO_THM2")
 }
 
 ///|
 /// RIGHT_AND_OVER_OR
 fn step_40() -> Unit raise {
-  right_and_over_or_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, ((t2 || t3) && t1) == (t2 && t1 || t3 && t1)")))
+  thm_store.set("RIGHT_AND_OVER_OR", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, ((t2 || t3) && t1) == (t2 && t1 || t3 && t1)")))
 }
-
-///|
-let right_and_over_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RIGHT_AND_OVER_OR")
 
 ///|
 /// `RIGHT_AND_OVER_OR`
 pub fn right_and_over_or() -> @kernel.Thm {
-  right_and_over_or_c.get()
+  thm_store.get("RIGHT_AND_OVER_OR")
 }
 
 ///|
 /// RIGHT_OR_OVER_AND
 fn step_41() -> Unit raise {
-  right_or_over_and_c.set(@class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t2 && t3 || t1) == ((t2 || t1) && (t3 || t1))")))
+  thm_store.set("RIGHT_OR_OVER_AND", @class.taut(@term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t2 && t3 || t1) == ((t2 || t1) && (t3 || t1))")))
 }
-
-///|
-let right_or_over_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RIGHT_OR_OVER_AND")
 
 ///|
 /// `RIGHT_OR_OVER_AND`
 pub fn right_or_over_and() -> @kernel.Thm {
-  right_or_over_and_c.get()
+  thm_store.get("RIGHT_OR_OVER_AND")
 }
 
 ///|
@@ -2824,879 +2761,705 @@ pub fn match_mp_tac(x526 : @kernel.Thm) -> @tactics.Tactic raise {
 ///|
 /// ZERO_LESS_EQ
 fn step_62() -> Unit {
-  zero_less_eq_c.set(@arith.le_0())
+  thm_store.set("ZERO_LESS_EQ", @arith.le_0())
 }
-
-///|
-let zero_less_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZERO_LESS_EQ")
 
 ///|
 /// `ZERO_LESS_EQ`
 pub fn zero_less_eq() -> @kernel.Thm {
-  zero_less_eq_c.get()
+  thm_store.get("ZERO_LESS_EQ")
 }
 
 ///|
 /// LESS_EQ_MONO
 fn step_63() -> Unit {
-  less_eq_mono_c.set(@arith.le_suc())
+  thm_store.set("LESS_EQ_MONO", @arith.le_suc())
 }
-
-///|
-let less_eq_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_MONO")
 
 ///|
 /// `LESS_EQ_MONO`
 pub fn less_eq_mono() -> @kernel.Thm {
-  less_eq_mono_c.get()
+  thm_store.get("LESS_EQ_MONO")
 }
 
 ///|
 /// NOT_LESS
 fn step_64() -> Unit {
-  not_less_c.set(@arith.not_lt())
+  thm_store.set("NOT_LESS", @arith.not_lt())
 }
-
-///|
-let not_less_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_LESS")
 
 ///|
 /// `NOT_LESS`
 pub fn not_less() -> @kernel.Thm {
-  not_less_c.get()
+  thm_store.get("NOT_LESS")
 }
 
 ///|
 /// LESS_0
 fn step_65() -> Unit {
-  less_0_c.set(@arith.lt_0())
+  thm_store.set("LESS_0", @arith.lt_0())
 }
-
-///|
-let less_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_0")
 
 ///|
 /// `LESS_0`
 pub fn less_0() -> @kernel.Thm {
-  less_0_c.get()
+  thm_store.get("LESS_0")
 }
 
 ///|
 /// LESS_EQ_REFL
 fn step_66() -> Unit {
-  less_eq_refl_c.set(@arith.le_refl())
+  thm_store.set("LESS_EQ_REFL", @arith.le_refl())
 }
-
-///|
-let less_eq_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_REFL")
 
 ///|
 /// `LESS_EQ_REFL`
 pub fn less_eq_refl() -> @kernel.Thm {
-  less_eq_refl_c.get()
+  thm_store.get("LESS_EQ_REFL")
 }
 
 ///|
 /// LESS_EQUAL_ANTISYM
 fn step_67() -> Unit raise {
-  less_equal_antisym_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_antisym())).0))
+  thm_store.set("LESS_EQUAL_ANTISYM", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_antisym())).0))
 }
-
-///|
-let less_equal_antisym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQUAL_ANTISYM")
 
 ///|
 /// `LESS_EQUAL_ANTISYM`
 pub fn less_equal_antisym() -> @kernel.Thm {
-  less_equal_antisym_c.get()
+  thm_store.get("LESS_EQUAL_ANTISYM")
 }
 
 ///|
 /// NOT_LESS_0
 fn step_68() -> Unit raise {
-  not_less_0_c.set(@bool.gen_all(@bool.eqf_elim(@bool.spec_all(@bool.conjunct1(@arith.lt())))))
+  thm_store.set("NOT_LESS_0", @bool.gen_all(@bool.eqf_elim(@bool.spec_all(@bool.conjunct1(@arith.lt())))))
 }
-
-///|
-let not_less_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_LESS_0")
 
 ///|
 /// `NOT_LESS_0`
 pub fn not_less_0() -> @kernel.Thm {
-  not_less_0_c.get()
+  thm_store.get("NOT_LESS_0")
 }
 
 ///|
 /// LESS_TRANS
 fn step_69() -> Unit {
-  less_trans_c.set(@arith.lt_trans())
+  thm_store.set("LESS_TRANS", @arith.lt_trans())
 }
-
-///|
-let less_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_TRANS")
 
 ///|
 /// `LESS_TRANS`
 pub fn less_trans() -> @kernel.Thm {
-  less_trans_c.get()
+  thm_store.get("LESS_TRANS")
 }
 
 ///|
 /// LESS_LEMMA1
 fn step_70() -> Unit raise {
-  less_lemma1_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@bool.conjunct2(@arith.lt()))).0))
+  thm_store.set("LESS_LEMMA1", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@bool.conjunct2(@arith.lt()))).0))
 }
-
-///|
-let less_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_LEMMA1")
 
 ///|
 /// `LESS_LEMMA1`
 pub fn less_lemma1() -> @kernel.Thm {
-  less_lemma1_c.get()
+  thm_store.get("LESS_LEMMA1")
 }
 
 ///|
 /// LESS_SUC_REFL
 fn step_71() -> Unit raise {
   let t529 = @simp.rewrite_tac(@list.List([@arith.lt()]))
-  less_suc_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, n < SUC(n)"), t529))
+  thm_store.set("LESS_SUC_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n < SUC(n)"), t529))
 }
-
-///|
-let less_suc_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_SUC_REFL")
 
 ///|
 /// `LESS_SUC_REFL`
 pub fn less_suc_refl() -> @kernel.Thm {
-  less_suc_refl_c.get()
+  thm_store.get("LESS_SUC_REFL")
 }
 
 ///|
 /// FACT_LESS
 fn step_72() -> Unit {
-  fact_less_c.set(@arith.fact_lt())
+  thm_store.set("FACT_LESS", @arith.fact_lt())
 }
-
-///|
-let fact_less_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FACT_LESS")
 
 ///|
 /// `FACT_LESS`
 pub fn fact_less() -> @kernel.Thm {
-  fact_less_c.get()
+  thm_store.get("FACT_LESS")
 }
 
 ///|
 /// LESS_EQ_SUC_REFL
 fn step_73() -> Unit raise {
   let t530 = @simp.rewrite_tac(@list.List([@arith.le(), @arith.le_refl()]))
-  less_eq_suc_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, n <= SUC(n)"), t530))
+  thm_store.set("LESS_EQ_SUC_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, n <= SUC(n)"), t530))
 }
-
-///|
-let less_eq_suc_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_SUC_REFL")
 
 ///|
 /// `LESS_EQ_SUC_REFL`
 pub fn less_eq_suc_refl() -> @kernel.Thm {
-  less_eq_suc_refl_c.get()
+  thm_store.get("LESS_EQ_SUC_REFL")
 }
 
 ///|
 /// LESS_EQ_ADD
 fn step_74() -> Unit {
-  less_eq_add_c.set(@arith.le_add())
+  thm_store.set("LESS_EQ_ADD", @arith.le_add())
 }
-
-///|
-let less_eq_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_ADD")
 
 ///|
 /// `LESS_EQ_ADD`
 pub fn less_eq_add() -> @kernel.Thm {
-  less_eq_add_c.get()
+  thm_store.get("LESS_EQ_ADD")
 }
 
 ///|
 /// GREATER_EQ
 fn step_75() -> Unit {
-  greater_eq_c.set(@arith.ge())
+  thm_store.set("GREATER_EQ", @arith.ge())
 }
-
-///|
-let greater_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GREATER_EQ")
 
 ///|
 /// `GREATER_EQ`
 pub fn greater_eq() -> @kernel.Thm {
-  greater_eq_c.get()
+  thm_store.get("GREATER_EQ")
 }
 
 ///|
 /// LESS_EQUAL_ADD
 fn step_76() -> Unit raise {
-  less_equal_add_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_exists())).0))
+  thm_store.set("LESS_EQUAL_ADD", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_exists())).0))
 }
-
-///|
-let less_equal_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQUAL_ADD")
 
 ///|
 /// `LESS_EQUAL_ADD`
 pub fn less_equal_add() -> @kernel.Thm {
-  less_equal_add_c.get()
+  thm_store.get("LESS_EQUAL_ADD")
 }
 
 ///|
 /// LESS_EQ_IMP_LESS_SUC
 fn step_77() -> Unit raise {
-  less_eq_imp_less_suc_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.lt_suc_le())).1))
+  thm_store.set("LESS_EQ_IMP_LESS_SUC", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.lt_suc_le())).1))
 }
-
-///|
-let less_eq_imp_less_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_IMP_LESS_SUC")
 
 ///|
 /// `LESS_EQ_IMP_LESS_SUC`
 pub fn less_eq_imp_less_suc() -> @kernel.Thm {
-  less_eq_imp_less_suc_c.get()
+  thm_store.get("LESS_EQ_IMP_LESS_SUC")
 }
 
 ///|
 /// LESS_IMP_LESS_OR_EQ
 fn step_78() -> Unit {
-  less_imp_less_or_eq_c.set(@arith.lt_imp_le())
+  thm_store.set("LESS_IMP_LESS_OR_EQ", @arith.lt_imp_le())
 }
-
-///|
-let less_imp_less_or_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_IMP_LESS_OR_EQ")
 
 ///|
 /// `LESS_IMP_LESS_OR_EQ`
 pub fn less_imp_less_or_eq() -> @kernel.Thm {
-  less_imp_less_or_eq_c.get()
+  thm_store.get("LESS_IMP_LESS_OR_EQ")
 }
 
 ///|
 /// LESS_MONO_ADD
 fn step_79() -> Unit raise {
-  less_mono_add_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.lt_add_rcancel())).1))
+  thm_store.set("LESS_MONO_ADD", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.lt_add_rcancel())).1))
 }
-
-///|
-let less_mono_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_MONO_ADD")
 
 ///|
 /// `LESS_MONO_ADD`
 pub fn less_mono_add() -> @kernel.Thm {
-  less_mono_add_c.get()
+  thm_store.get("LESS_MONO_ADD")
 }
 
 ///|
 /// LESS_SUC
 fn step_80() -> Unit raise {
   let t531 = @meson.meson_tac(@list.List([@arith.lt()]))
-  less_suc_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → m < SUC(n)"), t531))
+  thm_store.set("LESS_SUC", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → m < SUC(n)"), t531))
 }
-
-///|
-let less_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_SUC")
 
 ///|
 /// `LESS_SUC`
 pub fn less_suc() -> @kernel.Thm {
-  less_suc_c.get()
+  thm_store.get("LESS_SUC")
 }
 
 ///|
 /// LESS_CASES
 fn step_81() -> Unit {
-  less_cases_c.set(@arith.lte_cases())
+  thm_store.set("LESS_CASES", @arith.lte_cases())
 }
-
-///|
-let less_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_CASES")
 
 ///|
 /// `LESS_CASES`
 pub fn less_cases() -> @kernel.Thm {
-  less_cases_c.get()
+  thm_store.get("LESS_CASES")
 }
 
 ///|
 /// LESS_EQ
 fn step_82() -> Unit raise {
-  less_eq_c.set(@equal.gsym(@arith.le_suc_lt()))
+  thm_store.set("LESS_EQ", @equal.gsym(@arith.le_suc_lt()))
 }
-
-///|
-let less_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ")
 
 ///|
 /// `LESS_EQ`
 pub fn less_eq() -> @kernel.Thm {
-  less_eq_c.get()
+  thm_store.get("LESS_EQ")
 }
 
 ///|
 /// LESS_OR_EQ
 fn step_83() -> Unit {
-  less_or_eq_c.set(@arith.le_lt())
+  thm_store.set("LESS_OR_EQ", @arith.le_lt())
 }
-
-///|
-let less_or_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_OR_EQ")
 
 ///|
 /// `LESS_OR_EQ`
 pub fn less_or_eq() -> @kernel.Thm {
-  less_or_eq_c.get()
+  thm_store.get("LESS_OR_EQ")
 }
 
 ///|
 /// LESS_ADD_1
 fn step_84() -> Unit raise {
-  less_add_1_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@simp.rewrite_rule(@list.List([@arith.add1()]))(@arith.lt_exists()))).0))
+  thm_store.set("LESS_ADD_1", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@simp.rewrite_rule(@list.List([@arith.add1()]))(@arith.lt_exists()))).0))
 }
-
-///|
-let less_add_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_ADD_1")
 
 ///|
 /// `LESS_ADD_1`
 pub fn less_add_1() -> @kernel.Thm {
-  less_add_1_c.get()
+  thm_store.get("LESS_ADD_1")
 }
 
 ///|
 /// SUC_SUB1
 fn step_85() -> Unit raise {
-  suc_sub1_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, SUC(m) - 1 == m")))
+  thm_store.set("SUC_SUB1", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, SUC(m) - 1 == m")))
 }
-
-///|
-let suc_sub1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_SUB1")
 
 ///|
 /// `SUC_SUB1`
 pub fn suc_sub1() -> @kernel.Thm {
-  suc_sub1_c.get()
+  thm_store.get("SUC_SUB1")
 }
 
 ///|
 /// LESS_MONO_EQ
 fn step_86() -> Unit {
-  less_mono_eq_c.set(@arith.lt_suc())
+  thm_store.set("LESS_MONO_EQ", @arith.lt_suc())
 }
-
-///|
-let less_mono_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_MONO_EQ")
 
 ///|
 /// `LESS_MONO_EQ`
 pub fn less_mono_eq() -> @kernel.Thm {
-  less_mono_eq_c.get()
+  thm_store.get("LESS_MONO_EQ")
 }
 
 ///|
 /// LESS_ADD_SUC
 fn step_87() -> Unit raise {
-  less_add_suc_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < m + SUC(n)")))
+  thm_store.set("LESS_ADD_SUC", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < m + SUC(n)")))
 }
-
-///|
-let less_add_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_ADD_SUC")
 
 ///|
 /// `LESS_ADD_SUC`
 pub fn less_add_suc() -> @kernel.Thm {
-  less_add_suc_c.get()
+  thm_store.get("LESS_ADD_SUC")
 }
 
 ///|
 /// LESS_REFL
 fn step_88() -> Unit {
-  less_refl_c.set(@arith.lt_refl())
+  thm_store.set("LESS_REFL", @arith.lt_refl())
 }
-
-///|
-let less_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_REFL")
 
 ///|
 /// `LESS_REFL`
 pub fn less_refl() -> @kernel.Thm {
-  less_refl_c.get()
+  thm_store.get("LESS_REFL")
 }
 
 ///|
 /// INV_SUC_EQ
 fn step_89() -> Unit {
-  inv_suc_eq_c.set(@nums.suc_inj())
+  thm_store.set("INV_SUC_EQ", @nums.suc_inj())
 }
-
-///|
-let inv_suc_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INV_SUC_EQ")
 
 ///|
 /// `INV_SUC_EQ`
 pub fn inv_suc_eq() -> @kernel.Thm {
-  inv_suc_eq_c.get()
+  thm_store.get("INV_SUC_EQ")
 }
 
 ///|
 /// LESS_EQ_CASES
 fn step_90() -> Unit {
-  less_eq_cases_c.set(@arith.le_cases())
+  thm_store.set("LESS_EQ_CASES", @arith.le_cases())
 }
-
-///|
-let less_eq_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_CASES")
 
 ///|
 /// `LESS_EQ_CASES`
 pub fn less_eq_cases() -> @kernel.Thm {
-  less_eq_cases_c.get()
+  thm_store.get("LESS_EQ_CASES")
 }
 
 ///|
 /// LESS_EQ_TRANS
 fn step_91() -> Unit {
-  less_eq_trans_c.set(@arith.le_trans())
+  thm_store.set("LESS_EQ_TRANS", @arith.le_trans())
 }
-
-///|
-let less_eq_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_TRANS")
 
 ///|
 /// `LESS_EQ_TRANS`
 pub fn less_eq_trans() -> @kernel.Thm {
-  less_eq_trans_c.get()
+  thm_store.get("LESS_EQ_TRANS")
 }
 
 ///|
 /// LESS_THM
 fn step_92() -> Unit raise {
-  less_thm_c.set(@bool.conjunct2(@arith.lt()))
+  thm_store.set("LESS_THM", @bool.conjunct2(@arith.lt()))
 }
-
-///|
-let less_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_THM")
 
 ///|
 /// `LESS_THM`
 pub fn less_thm() -> @kernel.Thm {
-  less_thm_c.get()
+  thm_store.get("LESS_THM")
 }
 
 ///|
 /// GREATER
 fn step_93() -> Unit {
-  greater_c.set(@arith.gt())
+  thm_store.set("GREATER", @arith.gt())
 }
-
-///|
-let greater_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GREATER")
 
 ///|
 /// `GREATER`
 pub fn greater() -> @kernel.Thm {
-  greater_c.get()
+  thm_store.get("GREATER")
 }
 
 ///|
 /// LESS_EQ_0
 fn step_94() -> Unit raise {
-  less_eq_0_c.set(@bool.conjunct1(@arith.le()))
+  thm_store.set("LESS_EQ_0", @bool.conjunct1(@arith.le()))
 }
-
-///|
-let less_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_0")
 
 ///|
 /// `LESS_EQ_0`
 pub fn less_eq_0() -> @kernel.Thm {
-  less_eq_0_c.get()
+  thm_store.get("LESS_EQ_0")
 }
 
 ///|
 /// OR_LESS
 fn step_95() -> Unit raise {
-  or_less_c.set(@bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_suc_lt())).0))
+  thm_store.set("OR_LESS", @bool.gen_all(@bool.eq_imp_rule(@bool.spec_all(@arith.le_suc_lt())).0))
 }
-
-///|
-let or_less_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_LESS")
 
 ///|
 /// `OR_LESS`
 pub fn or_less() -> @kernel.Thm {
-  or_less_c.get()
+  thm_store.get("OR_LESS")
 }
 
 ///|
 /// SUB_EQUAL_0
 fn step_96() -> Unit {
-  sub_equal_0_c.set(@arith.sub_refl())
+  thm_store.set("SUB_EQUAL_0", @arith.sub_refl())
 }
-
-///|
-let sub_equal_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_EQUAL_0")
 
 ///|
 /// `SUB_EQUAL_0`
 pub fn sub_equal_0() -> @kernel.Thm {
-  sub_equal_0_c.get()
+  thm_store.get("SUB_EQUAL_0")
 }
 
 ///|
 /// SUB_MONO_EQ
 fn step_97() -> Unit {
-  sub_mono_eq_c.set(@arith.sub_suc())
+  thm_store.set("SUB_MONO_EQ", @arith.sub_suc())
 }
-
-///|
-let sub_mono_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_MONO_EQ")
 
 ///|
 /// `SUB_MONO_EQ`
 pub fn sub_mono_eq() -> @kernel.Thm {
-  sub_mono_eq_c.get()
+  thm_store.get("SUB_MONO_EQ")
 }
 
 ///|
 /// NOT_SUC_LESS_EQ
 fn step_98() -> Unit raise {
-  not_suc_less_eq_c.set(@int.arith_rule(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, !(SUC(n) <= m) == (m <= n)")))
+  thm_store.set("NOT_SUC_LESS_EQ", @int.arith_rule(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, !(SUC(n) <= m) == (m <= n)")))
 }
-
-///|
-let not_suc_less_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_SUC_LESS_EQ")
 
 ///|
 /// `NOT_SUC_LESS_EQ`
 pub fn not_suc_less_eq() -> @kernel.Thm {
-  not_suc_less_eq_c.get()
+  thm_store.get("NOT_SUC_LESS_EQ")
 }
 
 ///|
 /// SUC_NOT
 fn step_99() -> Unit raise {
-  suc_not_c.set(@equal.gsym(@nums.not_suc()))
+  thm_store.set("SUC_NOT", @equal.gsym(@nums.not_suc()))
 }
-
-///|
-let suc_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_NOT")
 
 ///|
 /// `SUC_NOT`
 pub fn suc_not() -> @kernel.Thm {
-  suc_not_c.get()
+  thm_store.get("SUC_NOT")
 }
 
 ///|
 /// LESS_LESS_CASES
 fn step_100() -> Unit raise {
-  less_less_cases_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m == n || m < n || n < m")))
+  thm_store.set("LESS_LESS_CASES", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m == n || m < n || n < m")))
 }
-
-///|
-let less_less_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_LESS_CASES")
 
 ///|
 /// `LESS_LESS_CASES`
 pub fn less_less_cases() -> @kernel.Thm {
-  less_less_cases_c.get()
+  thm_store.get("LESS_LESS_CASES")
 }
 
 ///|
 /// NOT_LESS_EQUAL
 fn step_101() -> Unit {
-  not_less_equal_c.set(@arith.not_le())
+  thm_store.set("NOT_LESS_EQUAL", @arith.not_le())
 }
-
-///|
-let not_less_equal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_LESS_EQUAL")
 
 ///|
 /// `NOT_LESS_EQUAL`
 pub fn not_less_equal() -> @kernel.Thm {
-  not_less_equal_c.get()
+  thm_store.get("NOT_LESS_EQUAL")
 }
 
 ///|
 /// LESS_EQ_EXISTS
 fn step_102() -> Unit {
-  less_eq_exists_c.set(@arith.le_exists())
+  thm_store.set("LESS_EQ_EXISTS", @arith.le_exists())
 }
-
-///|
-let less_eq_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_EXISTS")
 
 ///|
 /// `LESS_EQ_EXISTS`
 pub fn less_eq_exists() -> @kernel.Thm {
-  less_eq_exists_c.get()
+  thm_store.get("LESS_EQ_EXISTS")
 }
 
 ///|
 /// LESS_MONO_ADD_EQ
 fn step_103() -> Unit {
-  less_mono_add_eq_c.set(@arith.lt_add_rcancel())
+  thm_store.set("LESS_MONO_ADD_EQ", @arith.lt_add_rcancel())
 }
-
-///|
-let less_mono_add_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_MONO_ADD_EQ")
 
 ///|
 /// `LESS_MONO_ADD_EQ`
 pub fn less_mono_add_eq() -> @kernel.Thm {
-  less_mono_add_eq_c.get()
+  thm_store.get("LESS_MONO_ADD_EQ")
 }
 
 ///|
 /// LESS_LESS_EQ_TRANS
 fn step_104() -> Unit {
-  less_less_eq_trans_c.set(@arith.lte_trans())
+  thm_store.set("LESS_LESS_EQ_TRANS", @arith.lte_trans())
 }
-
-///|
-let less_less_eq_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_LESS_EQ_TRANS")
 
 ///|
 /// `LESS_LESS_EQ_TRANS`
 pub fn less_less_eq_trans() -> @kernel.Thm {
-  less_less_eq_trans_c.get()
+  thm_store.get("LESS_LESS_EQ_TRANS")
 }
 
 ///|
 /// SUB_SUB
 fn step_105() -> Unit raise {
-  sub_sub_c.set(@int.arith_rule(@term_syntax.parse_term("∀ b : Num, ∀ c : Num, c <= b → (∀ a : Num, a - (b - c) == a + c - b)")))
+  thm_store.set("SUB_SUB", @int.arith_rule(@term_syntax.parse_term("∀ b : Num, ∀ c : Num, c <= b → (∀ a : Num, a - (b - c) == a + c - b)")))
 }
-
-///|
-let sub_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_SUB")
 
 ///|
 /// `SUB_SUB`
 pub fn sub_sub() -> @kernel.Thm {
-  sub_sub_c.get()
+  thm_store.get("SUB_SUB")
 }
 
 ///|
 /// LESS_CASES_IMP
 fn step_106() -> Unit raise {
-  less_cases_imp_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !(m < n) && !(m == n) → n < m")))
+  thm_store.set("LESS_CASES_IMP", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !(m < n) && !(m == n) → n < m")))
 }
-
-///|
-let less_cases_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_CASES_IMP")
 
 ///|
 /// `LESS_CASES_IMP`
 pub fn less_cases_imp() -> @kernel.Thm {
-  less_cases_imp_c.get()
+  thm_store.get("LESS_CASES_IMP")
 }
 
 ///|
 /// SUB_LESS_EQ
 fn step_107() -> Unit raise {
-  sub_less_eq_c.set(@int.arith_rule(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, n - m <= n")))
+  thm_store.set("SUB_LESS_EQ", @int.arith_rule(@term_syntax.parse_term("∀ n : Num, ∀ m : Num, n - m <= n")))
 }
-
-///|
-let sub_less_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_LESS_EQ")
 
 ///|
 /// `SUB_LESS_EQ`
 pub fn sub_less_eq() -> @kernel.Thm {
-  sub_less_eq_c.get()
+  thm_store.get("SUB_LESS_EQ")
 }
 
 ///|
 /// SUB_EQ_EQ_0
 fn step_108() -> Unit raise {
-  sub_eq_eq_0_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m - n == m) == (m == 0) || n == 0")))
+  thm_store.set("SUB_EQ_EQ_0", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m - n == m) == (m == 0) || n == 0")))
 }
-
-///|
-let sub_eq_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_EQ_EQ_0")
 
 ///|
 /// `SUB_EQ_EQ_0`
 pub fn sub_eq_eq_0() -> @kernel.Thm {
-  sub_eq_eq_0_c.get()
+  thm_store.get("SUB_EQ_EQ_0")
 }
 
 ///|
 /// SUB_LEFT_LESS_EQ
 fn step_109() -> Unit raise {
-  sub_left_less_eq_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (m <= n - p) == (m + p <= n || m <= 0)")))
+  thm_store.set("SUB_LEFT_LESS_EQ", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (m <= n - p) == (m + p <= n || m <= 0)")))
 }
-
-///|
-let sub_left_less_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_LEFT_LESS_EQ")
 
 ///|
 /// `SUB_LEFT_LESS_EQ`
 pub fn sub_left_less_eq() -> @kernel.Thm {
-  sub_left_less_eq_c.get()
+  thm_store.get("SUB_LEFT_LESS_EQ")
 }
 
 ///|
 /// SUB_LEFT_GREATER_EQ
 fn step_110() -> Unit raise {
-  sub_left_greater_eq_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (m >= n - p) == (m + p >= n)")))
+  thm_store.set("SUB_LEFT_GREATER_EQ", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (m >= n - p) == (m + p >= n)")))
 }
-
-///|
-let sub_left_greater_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_LEFT_GREATER_EQ")
 
 ///|
 /// `SUB_LEFT_GREATER_EQ`
 pub fn sub_left_greater_eq() -> @kernel.Thm {
-  sub_left_greater_eq_c.get()
+  thm_store.get("SUB_LEFT_GREATER_EQ")
 }
 
 ///|
 /// LESS_EQ_LESS_TRANS
 fn step_111() -> Unit {
-  less_eq_less_trans_c.set(@arith.let_trans())
+  thm_store.set("LESS_EQ_LESS_TRANS", @arith.let_trans())
 }
-
-///|
-let less_eq_less_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_LESS_TRANS")
 
 ///|
 /// `LESS_EQ_LESS_TRANS`
 pub fn less_eq_less_trans() -> @kernel.Thm {
-  less_eq_less_trans_c.get()
+  thm_store.get("LESS_EQ_LESS_TRANS")
 }
 
 ///|
 /// LESS_0_CASES
 fn step_112() -> Unit raise {
-  less_0_cases_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, 0 == m || 0 < m")))
+  thm_store.set("LESS_0_CASES", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, 0 == m || 0 < m")))
 }
-
-///|
-let less_0_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_0_CASES")
 
 ///|
 /// `LESS_0_CASES`
 pub fn less_0_cases() -> @kernel.Thm {
-  less_0_cases_c.get()
+  thm_store.get("LESS_0_CASES")
 }
 
 ///|
 /// LESS_OR
 fn step_113() -> Unit raise {
-  less_or_c.set(@int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → SUC(m) <= n")))
+  thm_store.set("LESS_OR", @int.arith_rule(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → SUC(m) <= n")))
 }
-
-///|
-let less_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_OR")
 
 ///|
 /// `LESS_OR`
 pub fn less_or() -> @kernel.Thm {
-  less_or_c.get()
+  thm_store.get("LESS_OR")
 }
 
 ///|
 /// SUB
 fn step_114() -> Unit raise {
-  sub_c.set(@int.arith_rule(@term_syntax.parse_term("(∀ m : Num, 0 - m == 0) && (∀ m : Num, ∀ n : Num, SUC(m) - n == (if m < n { 0 } else { SUC(m - n) }))")))
+  thm_store.set("SUB", @int.arith_rule(@term_syntax.parse_term("(∀ m : Num, 0 - m == 0) && (∀ m : Num, ∀ n : Num, SUC(m) - n == (if m < n { 0 } else { SUC(m - n) }))")))
 }
-
-///|
-let sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB")
 
 ///|
 /// `SUB`
 pub fn sub() -> @kernel.Thm {
-  sub_c.get()
+  thm_store.get("SUB")
 }
 
 ///|
 /// LESS_MULT_MONO
 fn step_115() -> Unit raise {
   let t532 = @simp.rewrite_tac(@list.List([@arith.lt_mult_lcancel(), @nums.not_suc()]))
-  less_mult_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ i : Num, ∀ n : Num, (SUC(n) * m < SUC(n) * i) == (m < i)"), t532))
+  thm_store.set("LESS_MULT_MONO", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ i : Num, ∀ n : Num, (SUC(n) * m < SUC(n) * i) == (m < i)"), t532))
 }
-
-///|
-let less_mult_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_MULT_MONO")
 
 ///|
 /// `LESS_MULT_MONO`
 pub fn less_mult_mono() -> @kernel.Thm {
-  less_mult_mono_c.get()
+  thm_store.get("LESS_MULT_MONO")
 }
 
 ///|
 /// LESS_MONO_MULT
 fn step_116() -> Unit raise {
   let t533 = @simp.simp_tac(@list.List([@arith.le_mult_rcancel()]))
-  less_mono_mult_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n → m * p <= n * p"), t533))
+  thm_store.set("LESS_MONO_MULT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, m <= n → m * p <= n * p"), t533))
 }
-
-///|
-let less_mono_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_MONO_MULT")
 
 ///|
 /// `LESS_MONO_MULT`
 pub fn less_mono_mult() -> @kernel.Thm {
-  less_mono_mult_c.get()
+  thm_store.get("LESS_MONO_MULT")
 }
 
 ///|
 /// LESS_MULT2
 fn step_117() -> Unit raise {
   let t534 = @simp.rewrite_tac(@list.List([@arith.lt_mult()]))
-  less_mult2_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 0 < m && 0 < n → 0 < m * n"), t534))
+  thm_store.set("LESS_MULT2", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 0 < m && 0 < n → 0 < m * n"), t534))
 }
-
-///|
-let less_mult2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_MULT2")
 
 ///|
 /// `LESS_MULT2`
 pub fn less_mult2() -> @kernel.Thm {
-  less_mult2_c.get()
+  thm_store.get("LESS_MULT2")
 }
 
 ///|
 /// SUBSET_FINITE
 fn step_118() -> Unit raise {
   let t535 = @meson.meson_tac(@list.List([@sets.finite_subset()]))
-  subset_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → (∀ t : (_) -> Bool, SUBSET(t, s) → FINITE(t))"), t535))
+  thm_store.set("SUBSET_FINITE", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) → (∀ t : (_) -> Bool, SUBSET(t, s) → FINITE(t))"), t535))
 }
-
-///|
-let subset_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUBSET_FINITE")
 
 ///|
 /// `SUBSET_FINITE`
 pub fn subset_finite() -> @kernel.Thm {
-  subset_finite_c.get()
+  thm_store.get("SUBSET_FINITE")
 }
 
 ///|
 /// LESS_EQ_SUC
 fn step_119() -> Unit raise {
   let t536 = @simp.rewrite_tac(@list.List([@arith.le()]))
-  less_eq_suc_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ((m : Num) <= SUC(n)) == (m == SUC(n) || m <= n)"), t536))
+  thm_store.set("LESS_EQ_SUC", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ((m : Num) <= SUC(n)) == (m == SUC(n) || m <= n)"), t536))
 }
-
-///|
-let less_eq_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LESS_EQ_SUC")
 
 ///|
 /// `LESS_EQ_SUC`
 pub fn less_eq_suc() -> @kernel.Thm {
-  less_eq_suc_c.get()
+  thm_store.get("LESS_EQ_SUC")
 }
 
 ///|

@@ -1,19 +1,19 @@
 // Translated from upstream Logic/fol_prop.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Logic/fol_prop")
+
+///|
 /// pholds
 fn step_1() -> Unit raise {
   let t1 = @term_syntax.parse_term("(pholds : ((Form) -> Bool, Form) -> Bool)((v : (Form) -> Bool), False) == false && pholds(v, Atom((p : Num), (l : List[Term]))) == v(Atom(p, l)) && pholds(v, op_minus_minus_gt((q : Form), (r : Form))) == (pholds(v, q) → pholds(v, r)) && pholds(v, op_bang_bang((x : Num), q)) == v(op_bang_bang(x, q))")
-  pholds_c.set(@recursion.new_recursive_definition(@fol.form_recursion())(t1))
+  thm_store.set("pholds", @recursion.new_recursive_definition(@fol.form_recursion())(t1))
 }
-
-///|
-let pholds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pholds")
 
 ///|
 /// `pholds`
 pub fn pholds() -> @kernel.Thm {
-  pholds_c.get()
+  thm_store.get("pholds")
 }
 
 ///|
@@ -21,16 +21,13 @@ pub fn pholds() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t2 = @tactics.conv_tac(@class.taut)
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.true_def(), @fol.not_def(), @fol.or_def(), @fol.and_def(), @fol.iff_def(), @fol.exists_def(), pholds()])), t2)
-  pholds_v1_c.set(@tactics.prove(@term_syntax.parse_term("pholds((v : (Form) -> Bool), False) == false && pholds(v, True) == true && pholds(v, Atom((p : Num), (l : List[Term]))) == v(Atom(p, l)) && pholds(v, Not((q : Form))) == !pholds(v, q) && pholds(v, op_bar_bar(q, (r : Form))) == (pholds(v, q) || pholds(v, r)) && pholds(v, op_amp_amp(q, r)) == (pholds(v, q) && pholds(v, r)) && pholds(v, op_minus_minus_gt(q, r)) == (pholds(v, q) → pholds(v, r)) && pholds(v, op_lt_minus_gt(q, r)) == (pholds(v, q) == pholds(v, r))"), t3))
+  thm_store.set("PHOLDS", @tactics.prove(@term_syntax.parse_term("pholds((v : (Form) -> Bool), False) == false && pholds(v, True) == true && pholds(v, Atom((p : Num), (l : List[Term]))) == v(Atom(p, l)) && pholds(v, Not((q : Form))) == !pholds(v, q) && pholds(v, op_bar_bar(q, (r : Form))) == (pholds(v, q) || pholds(v, r)) && pholds(v, op_amp_amp(q, r)) == (pholds(v, q) && pholds(v, r)) && pholds(v, op_minus_minus_gt(q, r)) == (pholds(v, q) → pholds(v, r)) && pholds(v, op_lt_minus_gt(q, r)) == (pholds(v, q) == pholds(v, r))"), t3))
 }
-
-///|
-let pholds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PHOLDS")
 
 ///|
 /// `PHOLDS`
 pub fn pholds_v1() -> @kernel.Thm {
-  pholds_v1_c.get()
+  thm_store.get("PHOLDS")
 }
 
 ///|
@@ -42,31 +39,25 @@ fn step_3() -> Unit {
 ///|
 /// psatisfies
 fn step_4() -> Unit raise {
-  psatisfies_c.set(@pair.new_definition(@term_syntax.parse_term("(psatisfies : ((Form) -> Bool, (Form) -> Bool) -> Bool)((v : (Form) -> Bool), (s : (Form) -> Bool)) == (∀ p : Form, IN(p, s) → pholds(v, p))")))
+  thm_store.set("psatisfies", @pair.new_definition(@term_syntax.parse_term("(psatisfies : ((Form) -> Bool, (Form) -> Bool) -> Bool)((v : (Form) -> Bool), (s : (Form) -> Bool)) == (∀ p : Form, IN(p, s) → pholds(v, p))")))
 }
-
-///|
-let psatisfies_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("psatisfies")
 
 ///|
 /// `psatisfies`
 pub fn psatisfies() -> @kernel.Thm {
-  psatisfies_c.get()
+  thm_store.get("psatisfies")
 }
 
 ///|
 /// psatisfiable
 fn step_5() -> Unit raise {
-  psatisfiable_c.set(@pair.new_definition(@term_syntax.parse_term("(psatisfiable : ((Form) -> Bool) -> Bool)((s : (Form) -> Bool)) == (∃ v : (Form) -> Bool, ∀ p : Form, IN(p, s) → pholds(v, p))")))
+  thm_store.set("psatisfiable", @pair.new_definition(@term_syntax.parse_term("(psatisfiable : ((Form) -> Bool) -> Bool)((s : (Form) -> Bool)) == (∃ v : (Form) -> Bool, ∀ p : Form, IN(p, s) → pholds(v, p))")))
 }
-
-///|
-let psatisfiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("psatisfiable")
 
 ///|
 /// `psatisfiable`
 pub fn psatisfiable() -> @kernel.Thm {
-  psatisfiable_c.get()
+  thm_store.get("psatisfiable")
 }
 
 ///|
@@ -74,31 +65,25 @@ pub fn psatisfiable() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([@sets.subset()]))
   let t5 = @tactics.then_tac(@simp.rewrite_tac(@list.List([psatisfiable()])), t4)
-  psatisfiable_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, psatisfiable(A) && SUBSET(B, A) → psatisfiable(B)"), t5))
+  thm_store.set("PSATISFIABLE_MONO", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, psatisfiable(A) && SUBSET(B, A) → psatisfiable(B)"), t5))
 }
-
-///|
-let psatisfiable_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PSATISFIABLE_MONO")
 
 ///|
 /// `PSATISFIABLE_MONO`
 pub fn psatisfiable_mono() -> @kernel.Thm {
-  psatisfiable_mono_c.get()
+  thm_store.get("PSATISFIABLE_MONO")
 }
 
 ///|
 /// finsat
 fn step_7() -> Unit raise {
-  finsat_c.set(@pair.new_definition(@term_syntax.parse_term("(finsat : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ B : (Form) -> Bool, SUBSET(B, A) && FINITE(B) → psatisfiable(B))")))
+  thm_store.set("finsat", @pair.new_definition(@term_syntax.parse_term("(finsat : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ B : (Form) -> Bool, SUBSET(B, A) && FINITE(B) → psatisfiable(B))")))
 }
-
-///|
-let finsat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("finsat")
 
 ///|
 /// `finsat`
 pub fn finsat() -> @kernel.Thm {
-  finsat_c.get()
+  thm_store.get("finsat")
 }
 
 ///|
@@ -106,16 +91,13 @@ pub fn finsat() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t6 = @meson.meson_tac(@list.List([@sets.subset_trans(), @sets.finite_subset()]))
   let t7 = @tactics.then_tac(@simp.rewrite_tac(@list.List([finsat()])), t6)
-  finsat_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, finsat(A) && SUBSET(B, A) → finsat(B)"), t7))
+  thm_store.set("FINSAT_MONO", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, finsat(A) && SUBSET(B, A) → finsat(B)"), t7))
 }
-
-///|
-let finsat_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_MONO")
 
 ///|
 /// `FINSAT_MONO`
 pub fn finsat_mono() -> @kernel.Thm {
-  finsat_mono_c.get()
+  thm_store.get("FINSAT_MONO")
 }
 
 ///|
@@ -123,16 +105,13 @@ pub fn finsat_mono() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t8 = @meson.meson_tac(@list.List([@sets.subset()]))
   let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([psatisfiable()])), t8)
-  satisfiable_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, psatisfiable(A) && SUBSET(B, A) → psatisfiable(B)"), t9))
+  thm_store.set("SATISFIABLE_MONO", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ B : (Form) -> Bool, psatisfiable(A) && SUBSET(B, A) → psatisfiable(B)"), t9))
 }
-
-///|
-let satisfiable_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SATISFIABLE_MONO")
 
 ///|
 /// `SATISFIABLE_MONO`
 pub fn satisfiable_mono() -> @kernel.Thm {
-  satisfiable_mono_c.get()
+  thm_store.get("SATISFIABLE_MONO")
 }
 
 ///|
@@ -140,16 +119,13 @@ pub fn satisfiable_mono() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t10 = @meson.meson_tac(@list.List([satisfiable_mono(), @sets.subset_trans(), @sets.finite_subset()]))
   let t11 = @tactics.then_tac(@simp.rewrite_tac(@list.List([finsat()])), t10)
-  finsat_satisfiable_c.set(@tactics.prove(@term_syntax.parse_term("psatisfiable((B : (Form) -> Bool)) → finsat(B)"), t11))
+  thm_store.set("FINSAT_SATISFIABLE", @tactics.prove(@term_syntax.parse_term("psatisfiable((B : (Form) -> Bool)) → finsat(B)"), t11))
 }
-
-///|
-let finsat_satisfiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_SATISFIABLE")
 
 ///|
 /// `FINSAT_SATISFIABLE`
 pub fn finsat_satisfiable() -> @kernel.Thm {
-  finsat_satisfiable_c.get()
+  thm_store.get("FINSAT_SATISFIABLE")
 }
 
 ///|
@@ -317,16 +293,13 @@ fn step_11() -> Unit raise {
       })(x38))
     })(x39)(x39)
   }), t40), t41), t42), t43), @tactics.disch_tac), t44), t46), t47), t54), t55), @tactics.disch_tac), t59), t62), t66), t110), t114), t141)
-  finsat_max_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, finsat(A) → (∃ B : (Form) -> Bool, SUBSET(A, B) && finsat(B) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B))"), t142))
+  thm_store.set("FINSAT_MAX", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, finsat(A) → (∃ B : (Form) -> Bool, SUBSET(A, B) && finsat(B) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B))"), t142))
 }
-
-///|
-let finsat_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_MAX")
 
 ///|
 /// `FINSAT_MAX`
 pub fn finsat_max() -> @kernel.Thm {
-  finsat_max_c.get()
+  thm_store.get("FINSAT_MAX")
 }
 
 ///|
@@ -397,16 +370,13 @@ fn step_12() -> Unit raise {
     x143
   }, @list.List([@class.taut(@term_syntax.parse_term("(p : Bool) == !!p"))]))
   let t195 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([finsat()])), @tactics.disch_tac), t144), t150), t152), t159), t160), @tactics.conj_tac), t194)
-  finsat_extend_c.set(@tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) → finsat(INSERT((p : Form), B)) || finsat(INSERT(Not(p), B))"), t195))
+  thm_store.set("FINSAT_EXTEND", @tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) → finsat(INSERT((p : Form), B)) || finsat(INSERT(Not(p), B))"), t195))
 }
-
-///|
-let finsat_extend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_EXTEND")
 
 ///|
 /// `FINSAT_EXTEND`
 pub fn finsat_extend() -> @kernel.Thm {
-  finsat_extend_c.get()
+  thm_store.get("FINSAT_EXTEND")
 }
 
 ///|
@@ -421,16 +391,13 @@ fn step_13() -> Unit raise {
     @tactics.disj_cases_tac(t196(x197))
   })
   let t203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t198), @list.List([@tactics.disj1_tac, @tactics.disj2_tac])), t199), t200), t201), t202)
-  finsat_max_complete_c.set(@tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, IN(p, B) || IN(Not(p), B))"), t203))
+  thm_store.set("FINSAT_MAX_COMPLETE", @tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, IN(p, B) || IN(Not(p), B))"), t203))
 }
-
-///|
-let finsat_max_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_MAX_COMPLETE")
 
 ///|
 /// `FINSAT_MAX_COMPLETE`
 pub fn finsat_max_complete() -> @kernel.Thm {
-  finsat_max_complete_c.get()
+  thm_store.get("FINSAT_MAX_COMPLETE")
 }
 
 ///|
@@ -464,16 +431,13 @@ fn step_14() -> Unit raise {
   let t205 = @list.List([@meson.asm_meson_tac(@list.List([finsat_max_complete()])), @tactics.all_tac])
   let t204 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((a : Bool) || (b : Bool)) && !(a && b) → b == !a")))
   let t227 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t204), @tactics.conj_tac), t205), @tactics.disch_tac), t206), t207), t214), t215), t216), t217), @tactics.conj_tac), t218), t222), t223), t224), t225), t226)
-  finsat_max_complete_strong_c.set(@tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, IN(Not(p), B) == !IN(p, B))"), t227))
+  thm_store.set("FINSAT_MAX_COMPLETE_STRONG", @tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, IN(Not(p), B) == !IN(p, B))"), t227))
 }
-
-///|
-let finsat_max_complete_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_MAX_COMPLETE_STRONG")
 
 ///|
 /// `FINSAT_MAX_COMPLETE_STRONG`
 pub fn finsat_max_complete_strong() -> @kernel.Thm {
-  finsat_max_complete_strong_c.get()
+  thm_store.get("FINSAT_MAX_COMPLETE_STRONG")
 }
 
 ///|
@@ -498,16 +462,13 @@ fn step_15() -> Unit raise {
   let t228 = @simp.rewrite_tac(@list.List([@sets.finite_insert(), @sets.finite_rules()]))
   let t245 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.exists_tac(@term_syntax.parse_term("{(p : Form)}"))), t228), t229), t230), t244])
   let t246 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t245)
-  finsat_deduction_c.set(@tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, IN(p, B) == (∃ A : (Form) -> Bool, FINITE(A) && SUBSET(A, B) && (∀ v : (Form) -> Bool, (∀ q : Form, IN(q, A) → pholds(v, q)) → pholds(v, p))))"), t246))
+  thm_store.set("FINSAT_DEDUCTION", @tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, IN(p, B) == (∃ A : (Form) -> Bool, FINITE(A) && SUBSET(A, B) && (∀ v : (Form) -> Bool, (∀ q : Form, IN(q, A) → pholds(v, q)) → pholds(v, p))))"), t246))
 }
-
-///|
-let finsat_deduction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_DEDUCTION")
 
 ///|
 /// `FINSAT_DEDUCTION`
 pub fn finsat_deduction() -> @kernel.Thm {
-  finsat_deduction_c.get()
+  thm_store.get("FINSAT_DEDUCTION")
 }
 
 ///|
@@ -539,16 +500,13 @@ fn step_16() -> Unit raise {
       }
     })(@bool.conjunct1(x250))
   }), t251), t252), @tactics.disch_tac), t253), t260), t261), t262), t263), t264), t265), t266)
-  finsat_max_consistent_c.set(@tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → !IN(False, B)"), t267))
+  thm_store.set("FINSAT_MAX_CONSISTENT", @tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → !IN(False, B)"), t267))
 }
-
-///|
-let finsat_max_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_MAX_CONSISTENT")
 
 ///|
 /// `FINSAT_MAX_CONSISTENT`
 pub fn finsat_max_consistent() -> @kernel.Thm {
-  finsat_max_consistent_c.get()
+  thm_store.get("FINSAT_MAX_CONSISTENT")
 }
 
 ///|
@@ -600,16 +558,13 @@ fn step_17() -> Unit raise {
     @simp.rewrite_tac(@list.List([@drule.match_mp(finsat_deduction())(th)]))
   }), t270), t271), t272), t273), @tactics.conj_tac), t274), t275), t276), t277), t278), t301])
   let t303 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.repeat_tac(@tactics.gen_tac)), @tactics.eq_tac), t302)
-  finsat_max_homo_c.set(@tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, ∀ q : Form, IN(op_minus_minus_gt(p, q), B) == (IN(p, B) → IN(q, B)))"), t303))
+  thm_store.set("FINSAT_MAX_HOMO", @tactics.prove(@term_syntax.parse_term("finsat((B : (Form) -> Bool)) && (∀ C : (Form) -> Bool, SUBSET(B, C) && finsat(C) → C == B) → (∀ p : Form, ∀ q : Form, IN(op_minus_minus_gt(p, q), B) == (IN(p, B) → IN(q, B)))"), t303))
 }
-
-///|
-let finsat_max_homo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINSAT_MAX_HOMO")
 
 ///|
 /// `FINSAT_MAX_HOMO`
 pub fn finsat_max_homo() -> @kernel.Thm {
-  finsat_max_homo_c.get()
+  thm_store.get("FINSAT_MAX_HOMO")
 }
 
 ///|
@@ -654,16 +609,13 @@ fn step_18() -> Unit raise {
       }
     })(t307(x308))
   })), t310), t314), t318), t319), t322), t323), t324), t327), t330), t331)
-  compact_prop_c.set(@tactics.prove(@term_syntax.parse_term("(∀ B : (Form) -> Bool, FINITE(B) && SUBSET(B, (A : (Form) -> Bool)) → (∃ d : (Form) -> Bool, ∀ r : Form, IN(r, B) → pholds(d, r))) → (∃ d : (Form) -> Bool, ∀ r : Form, IN(r, A) → pholds(d, r))"), t332))
+  thm_store.set("COMPACT_PROP", @tactics.prove(@term_syntax.parse_term("(∀ B : (Form) -> Bool, FINITE(B) && SUBSET(B, (A : (Form) -> Bool)) → (∃ d : (Form) -> Bool, ∀ r : Form, IN(r, B) → pholds(d, r))) → (∃ d : (Form) -> Bool, ∀ r : Form, IN(r, A) → pholds(d, r))"), t332))
 }
-
-///|
-let compact_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPACT_PROP")
 
 ///|
 /// `COMPACT_PROP`
 pub fn compact_prop() -> @kernel.Thm {
-  compact_prop_c.get()
+  thm_store.get("COMPACT_PROP")
 }
 
 ///|
@@ -708,16 +660,13 @@ fn step_19() -> Unit raise {
     }
   })
   let t363 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t336), t339), t346), t347), t348), t349), t350), @tactics.conj_tac), t362)
-  compact_prop_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, (∀ d : (Form) -> Bool, ∃ p : Form, IN(p, A) && pholds(d, p)) → (∃ B : (Form) -> Bool, FINITE(B) && SUBSET(B, A) && (∀ d : (Form) -> Bool, ∃ p : Form, IN(p, B) && pholds(d, p)))"), t363))
+  thm_store.set("COMPACT_PROP_ALT", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, (∀ d : (Form) -> Bool, ∃ p : Form, IN(p, A) && pholds(d, p)) → (∃ B : (Form) -> Bool, FINITE(B) && SUBSET(B, A) && (∀ d : (Form) -> Bool, ∃ p : Form, IN(p, B) && pholds(d, p)))"), t363))
 }
-
-///|
-let compact_prop_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPACT_PROP_ALT")
 
 ///|
 /// `COMPACT_PROP_ALT`
 pub fn compact_prop_alt() -> @kernel.Thm {
-  compact_prop_alt_c.get()
+  thm_store.get("COMPACT_PROP_ALT")
 }
 
 ///|
@@ -738,16 +687,13 @@ fn step_20() -> Unit raise {
   let t364 = @simp.rewrite_tac(@list.List([@lists.all(), @lists.itlist()]))
   let t377 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(NIL : List[Form])")), t364), t365), t376])
   let t378 = @tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@sets.finite_induct()), @tactics.conj_tac), t377)
-  finite_disj_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, FINITE(A) → (∃ ps : List[Form], ALL((p : Form) => IN(p, A), ps) && (∀ d : (Form) -> Bool, pholds(d, ITLIST(op_bar_bar, ps, False)) == (∃ p : Form, IN(p, A) && pholds(d, p))))"), t378))
+  thm_store.set("FINITE_DISJ_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, FINITE(A) → (∃ ps : List[Form], ALL((p : Form) => IN(p, A), ps) && (∀ d : (Form) -> Bool, pholds(d, ITLIST(op_bar_bar, ps, False)) == (∃ p : Form, IN(p, A) && pholds(d, p))))"), t378))
 }
-
-///|
-let finite_disj_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_DISJ_LEMMA")
 
 ///|
 /// `FINITE_DISJ_LEMMA`
 pub fn finite_disj_lemma() -> @kernel.Thm {
-  finite_disj_lemma_c.get()
+  thm_store.get("FINITE_DISJ_LEMMA")
 }
 
 ///|
@@ -785,16 +731,13 @@ fn step_21() -> Unit raise {
       }
     })(t382(x383))
   })), t387), t391), t395), t396), t397), t398), t399), t400), t401)
-  compact_disj_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, (∀ d : (Form) -> Bool, ∃ p : Form, IN(p, A) && pholds(d, p)) → (∃ ps : List[Form], ALL((p : Form) => IN(p, A), ps) && (∀ d : (Form) -> Bool, pholds(d, ITLIST(op_bar_bar, ps, False))))"), t402))
+  thm_store.set("COMPACT_DISJ", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, (∀ d : (Form) -> Bool, ∃ p : Form, IN(p, A) && pholds(d, p)) → (∃ ps : List[Form], ALL((p : Form) => IN(p, A), ps) && (∀ d : (Form) -> Bool, pholds(d, ITLIST(op_bar_bar, ps, False))))"), t402))
 }
-
-///|
-let compact_disj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPACT_DISJ")
 
 ///|
 /// `COMPACT_DISJ`
 pub fn compact_disj() -> @kernel.Thm {
-  compact_disj_c.get()
+  thm_store.get("COMPACT_DISJ")
 }
 
 ///|

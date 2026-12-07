@@ -1,6 +1,9 @@
 // Translated from upstream Quaternions/qcalc.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Quaternions/qcalc")
+
+///|
 /// `dest_quat`
 pub fn dest_quat(x1 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Term, @kernel.Term)) raise {
   let tm = x1
@@ -20,16 +23,13 @@ pub fn dest_quat(x1 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kernel.Ter
 /// CNJ_QUAT
 fn step_1() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@quaternion.quat_eq(), @quaternion.quat_cnj_components(), @quaternion.quat_components()]))
-  cnj_quat_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, ∀ w : Real, quat_cnj(quat((x, y, z, w))) == quat((x, -y, -z, -w))"), t2))
+  thm_store.set("CNJ_QUAT", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, ∀ w : Real, quat_cnj(quat((x, y, z, w))) == quat((x, -y, -z, -w))"), t2))
 }
-
-///|
-let cnj_quat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CNJ_QUAT")
 
 ///|
 /// `CNJ_QUAT`
 pub fn cnj_quat() -> @kernel.Thm {
-  cnj_quat_c.get()
+  thm_store.get("CNJ_QUAT")
 }
 
 ///|

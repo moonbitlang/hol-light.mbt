@@ -1,9 +1,12 @@
 // Translated from upstream Library/bitsize.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/bitsize")
+
+///|
 /// bitsize
 fn step_1() -> Unit raise {
-  bitsize_c.set(
+  thm_store.set("bitsize",
     @pair.new_definition(
       @term_syntax.parse_term("(bitsize : (Num) -> Num)((n : Num)) == minimal((i : Num) => n < EXP(2, i))"),
     ),
@@ -11,12 +14,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let bitsize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bitsize")
-
-///|
 /// `bitsize`
 pub fn bitsize() -> @kernel.Thm {
-  bitsize_c.get()
+  thm_store.get("bitsize")
 }
 
 ///|
@@ -27,16 +27,13 @@ fn step_2() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([bitsize()])), t1),
     @int.arith_tac,
   )
-  bitsize_0_c.set(@tactics.prove(@term_syntax.parse_term("bitsize(0) == 0"), t2))
+  thm_store.set("BITSIZE_0", @tactics.prove(@term_syntax.parse_term("bitsize(0) == 0"), t2))
 }
-
-///|
-let bitsize_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_0")
 
 ///|
 /// `BITSIZE_0`
 pub fn bitsize_0() -> @kernel.Thm {
-  bitsize_0_c.get()
+  thm_store.get("BITSIZE_0")
 }
 
 ///|
@@ -53,18 +50,15 @@ fn step_3() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  bitsize_pow2_c.set(
+  thm_store.set("BITSIZE_POW2",
     @tactics.prove(@term_syntax.parse_term("∀ k : Num, bitsize(EXP(2, k)) == k + 1"), t4),
   )
 }
 
 ///|
-let bitsize_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_POW2")
-
-///|
 /// `BITSIZE_POW2`
 pub fn bitsize_pow2() -> @kernel.Thm {
-  bitsize_pow2_c.get()
+  thm_store.get("BITSIZE_POW2")
 }
 
 ///|
@@ -75,16 +69,13 @@ fn step_4() -> Unit raise {
     @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("0"), bitsize_pow2())),
     t5,
   )
-  bitsize_1_c.set(@tactics.prove(@term_syntax.parse_term("bitsize(1) == 1"), t6))
+  thm_store.set("BITSIZE_1", @tactics.prove(@term_syntax.parse_term("bitsize(1) == 1"), t6))
 }
-
-///|
-let bitsize_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_1")
 
 ///|
 /// `BITSIZE_1`
 pub fn bitsize_1() -> @kernel.Thm {
-  bitsize_1_c.get()
+  thm_store.get("BITSIZE_1")
 }
 
 ///|
@@ -95,16 +86,13 @@ fn step_5() -> Unit raise {
     @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("1"), bitsize_pow2())),
     t7,
   )
-  bitsize_2_c.set(@tactics.prove(@term_syntax.parse_term("bitsize(2) == 2"), t8))
+  thm_store.set("BITSIZE_2", @tactics.prove(@term_syntax.parse_term("bitsize(2) == 2"), t8))
 }
-
-///|
-let bitsize_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_2")
 
 ///|
 /// `BITSIZE_2`
 pub fn bitsize_2() -> @kernel.Thm {
-  bitsize_2_c.get()
+  thm_store.get("BITSIZE_2")
 }
 
 ///|
@@ -248,7 +236,7 @@ fn step_6() -> Unit raise {
     ),
     t21,
   )
-  bitsize_le_c.set(
+  thm_store.set("BITSIZE_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (bitsize(n) <= k) == (n < EXP(2, k))"),
       t22,
@@ -257,12 +245,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let bitsize_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_LE")
-
-///|
 /// `BITSIZE_LE`
 pub fn bitsize_le() -> @kernel.Thm {
-  bitsize_le_c.get()
+  thm_store.get("BITSIZE_LE")
 }
 
 ///|
@@ -271,18 +256,15 @@ fn step_7() -> Unit raise {
   let t23 = @simp.rewrite_tac(
     @list.List([@equal.gsym(bitsize_le()), @arith.le_refl()]),
   )
-  bitsize_v1_c.set(
+  thm_store.set("BITSIZE",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, n < EXP(2, bitsize(n))"), t23),
   )
 }
 
 ///|
-let bitsize_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE")
-
-///|
 /// `BITSIZE`
 pub fn bitsize_v1() -> @kernel.Thm {
-  bitsize_v1_c.get()
+  thm_store.get("BITSIZE")
 }
 
 ///|
@@ -296,7 +278,7 @@ fn step_8() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt()), t24])),
     t25,
   )
-  bitsize_unique_c.set(
+  thm_store.set("BITSIZE_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (bitsize(n) == k) == (n < EXP(2, k) && (∀ j : Num, j < k → EXP(2, j) <= n))"),
       t26,
@@ -305,12 +287,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let bitsize_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_UNIQUE")
-
-///|
 /// `BITSIZE_UNIQUE`
 pub fn bitsize_unique() -> @kernel.Thm {
-  bitsize_unique_c.get()
+  thm_store.get("BITSIZE_UNIQUE")
 }
 
 ///|
@@ -329,7 +308,7 @@ fn step_9() -> Unit raise {
     @simp.rewrite_tac(@list.List([bitsize_unique()])),
     t27,
   )
-  bitsize_unique_alt_c.set(
+  thm_store.set("BITSIZE_UNIQUE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (bitsize(n) == k) == (∀ j : Num, (n < EXP(2, j)) == (k <= j))"),
       t28,
@@ -338,14 +317,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let bitsize_unique_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSIZE_UNIQUE_ALT",
-)
-
-///|
 /// `BITSIZE_UNIQUE_ALT`
 pub fn bitsize_unique_alt() -> @kernel.Thm {
-  bitsize_unique_alt_c.get()
+  thm_store.get("BITSIZE_UNIQUE_ALT")
 }
 
 ///|
@@ -355,18 +329,15 @@ fn step_10() -> Unit raise {
     @simp.rewrite_tac(@list.List([bitsize_unique(), @arith.lt()])),
     @int.arith_tac,
   )
-  bitsize_eq_0_c.set(
+  thm_store.set("BITSIZE_EQ_0",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, (bitsize(n) == 0) == (n == 0)"), t29),
   )
 }
 
 ///|
-let bitsize_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_EQ_0")
-
-///|
 /// `BITSIZE_EQ_0`
 pub fn bitsize_eq_0() -> @kernel.Thm {
-  bitsize_eq_0_c.get()
+  thm_store.get("BITSIZE_EQ_0")
 }
 
 ///|
@@ -383,7 +354,7 @@ fn step_11() -> Unit raise {
     ),
     t33,
   )
-  bitsize_mono_c.set(
+  thm_store.set("BITSIZE_MONO",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → bitsize(m) <= bitsize(n)"),
       t34,
@@ -392,12 +363,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let bitsize_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_MONO")
-
-///|
 /// `BITSIZE_MONO`
 pub fn bitsize_mono() -> @kernel.Thm {
-  bitsize_mono_c.get()
+  thm_store.get("BITSIZE_MONO")
 }
 
 ///|
@@ -418,7 +386,7 @@ fn step_12() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t35),
     t37,
   )
-  bitsize_max_c.set(
+  thm_store.set("BITSIZE_MAX",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, bitsize(MAX(m, n)) == MAX(bitsize(m), bitsize(n))"),
       t38,
@@ -427,12 +395,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let bitsize_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_MAX")
-
-///|
 /// `BITSIZE_MAX`
 pub fn bitsize_max() -> @kernel.Thm {
-  bitsize_max_c.get()
+  thm_store.get("BITSIZE_MAX")
 }
 
 ///|
@@ -453,7 +418,7 @@ fn step_13() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t39),
     t41,
   )
-  bitsize_min_c.set(
+  thm_store.set("BITSIZE_MIN",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, bitsize(MIN(m, n)) == MIN(bitsize(m), bitsize(n))"),
       t42,
@@ -462,12 +427,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let bitsize_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_MIN")
-
-///|
 /// `BITSIZE_MIN`
 pub fn bitsize_min() -> @kernel.Thm {
-  bitsize_min_c.get()
+  thm_store.get("BITSIZE_MIN")
 }
 
 ///|
@@ -483,7 +445,7 @@ fn step_14() -> Unit raise {
     ),
     t45,
   )
-  bitsize_mult_le_c.set(
+  thm_store.set("BITSIZE_MULT_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, bitsize(m * n) <= bitsize(m) + bitsize(n)"),
       t46,
@@ -492,14 +454,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let bitsize_mult_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSIZE_MULT_LE",
-)
-
-///|
 /// `BITSIZE_MULT_LE`
 pub fn bitsize_mult_le() -> @kernel.Thm {
-  bitsize_mult_le_c.get()
+  thm_store.get("BITSIZE_MULT_LE")
 }
 
 ///|
@@ -516,7 +473,7 @@ fn step_15() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_lt()), t47])),
     t48,
   )
-  bitsize_rev_eq_c.set(
+  thm_store.set("BITSIZE_REV_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (EXP(2, bitsize(n) - 1) <= n) == !(n == 0)"),
       t49,
@@ -525,19 +482,16 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let bitsize_rev_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_REV_EQ")
-
-///|
 /// `BITSIZE_REV_EQ`
 pub fn bitsize_rev_eq() -> @kernel.Thm {
-  bitsize_rev_eq_c.get()
+  thm_store.get("BITSIZE_REV_EQ")
 }
 
 ///|
 /// BITSIZE_REV
 fn step_16() -> Unit raise {
   let t50 = @simp.rewrite_tac(@list.List([bitsize_rev_eq()]))
-  bitsize_rev_c.set(
+  thm_store.set("BITSIZE_REV",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → EXP(2, bitsize(n) - 1) <= n"),
       t50,
@@ -546,12 +500,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let bitsize_rev_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_REV")
-
-///|
 /// `BITSIZE_REV`
 pub fn bitsize_rev() -> @kernel.Thm {
-  bitsize_rev_c.get()
+  thm_store.get("BITSIZE_REV")
 }
 
 ///|
@@ -598,7 +549,7 @@ fn step_17() -> Unit raise {
     ),
     t57,
   )
-  bitsize_rev_eq_alt_c.set(
+  thm_store.set("BITSIZE_REV_EQ_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, (EXP(2, bitsize(n)) <= 2 * n) == !(n == 0)"),
       t58,
@@ -607,21 +558,16 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let bitsize_rev_eq_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSIZE_REV_EQ_ALT",
-)
-
-///|
 /// `BITSIZE_REV_EQ_ALT`
 pub fn bitsize_rev_eq_alt() -> @kernel.Thm {
-  bitsize_rev_eq_alt_c.get()
+  thm_store.get("BITSIZE_REV_EQ_ALT")
 }
 
 ///|
 /// BITSIZE_REV_ALT
 fn step_18() -> Unit raise {
   let t59 = @simp.rewrite_tac(@list.List([bitsize_rev_eq_alt()]))
-  bitsize_rev_alt_c.set(
+  thm_store.set("BITSIZE_REV_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → EXP(2, bitsize(n)) <= 2 * n"),
       t59,
@@ -630,14 +576,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let bitsize_rev_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSIZE_REV_ALT",
-)
-
-///|
 /// `BITSIZE_REV_ALT`
 pub fn bitsize_rev_alt() -> @kernel.Thm {
-  bitsize_rev_alt_c.get()
+  thm_store.get("BITSIZE_REV_ALT")
 }
 
 ///|
@@ -659,7 +600,7 @@ fn step_19() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  le_bitsize_c.set(
+  thm_store.set("LE_BITSIZE",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (k <= bitsize(n)) == (!(k == 0) → EXP(2, k - 1) <= n)"),
       t64,
@@ -668,12 +609,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let le_bitsize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_BITSIZE")
-
-///|
 /// `LE_BITSIZE`
 pub fn le_bitsize() -> @kernel.Thm {
-  le_bitsize_c.get()
+  thm_store.get("LE_BITSIZE")
 }
 
 ///|
@@ -707,7 +645,7 @@ fn step_20() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  le_bitsize_alt_c.set(
+  thm_store.set("LE_BITSIZE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (k <= bitsize(n)) == (!(k == 0) → EXP(2, k) <= 2 * n)"),
       t70,
@@ -716,12 +654,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let le_bitsize_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_BITSIZE_ALT")
-
-///|
 /// `LE_BITSIZE_ALT`
 pub fn le_bitsize_alt() -> @kernel.Thm {
-  le_bitsize_alt_c.get()
+  thm_store.get("LE_BITSIZE_ALT")
 }
 
 ///|
@@ -746,7 +681,7 @@ fn step_21() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  bitsize_unique_eq_c.set(
+  thm_store.set("BITSIZE_UNIQUE_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (bitsize(n) == k) == (n < EXP(2, k) && (!(k == 0) → EXP(2, k) <= 2 * n))"),
       t76,
@@ -755,14 +690,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let bitsize_unique_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSIZE_UNIQUE_EQ",
-)
-
-///|
 /// `BITSIZE_UNIQUE_EQ`
 pub fn bitsize_unique_eq() -> @kernel.Thm {
-  bitsize_unique_eq_c.get()
+  thm_store.get("BITSIZE_UNIQUE_EQ")
 }
 
 ///|
@@ -830,7 +760,7 @@ fn step_22() -> Unit raise {
     ),
     t83,
   )
-  bitsize_mult_c.set(
+  thm_store.set("BITSIZE_MULT",
     @tactics.prove(
       @term_syntax.parse_term("(∀ k : Num, ∀ n : Num, bitsize(EXP(2, k) * n) == (if n == 0 { 0 } else { k + bitsize(n) })) && (∀ k : Num, ∀ n : Num, bitsize(n * EXP(2, k)) == (if n == 0 { 0 } else { bitsize(n) + k }))"),
       t84,
@@ -839,12 +769,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let bitsize_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_MULT")
-
-///|
 /// `BITSIZE_MULT`
 pub fn bitsize_mult() -> @kernel.Thm {
-  bitsize_mult_c.get()
+  thm_store.get("BITSIZE_MULT")
 }
 
 ///|
@@ -921,7 +848,7 @@ fn step_23() -> Unit raise {
     ),
     t96,
   )
-  bitsize_mult_add_c.set(
+  thm_store.set("BITSIZE_MULT_ADD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ k : Num, ∀ m : Num, ∀ n : Num, !(m == 0) && n < EXP(2, k) → bitsize(EXP(2, k) * m + n) == k + bitsize(m)) && (∀ k : Num, ∀ m : Num, ∀ n : Num, !(m == 0) && n < EXP(2, k) → bitsize(m * EXP(2, k) + n) == k + bitsize(m)) && (∀ k : Num, ∀ m : Num, ∀ n : Num, !(m == 0) && n < EXP(2, k) → bitsize(n + EXP(2, k) * m) == k + bitsize(m)) && (∀ k : Num, ∀ m : Num, ∀ n : Num, !(m == 0) && n < EXP(2, k) → bitsize(n + m * EXP(2, k)) == k + bitsize(m))"),
       t97,
@@ -930,14 +857,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let bitsize_mult_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSIZE_MULT_ADD",
-)
-
-///|
 /// `BITSIZE_MULT_ADD`
 pub fn bitsize_mult_add() -> @kernel.Thm {
-  bitsize_mult_add_c.get()
+  thm_store.get("BITSIZE_MULT_ADD")
 }
 
 ///|
@@ -1024,7 +946,7 @@ fn step_24() -> Unit raise {
     ),
     t110,
   )
-  bitsize_div_c.set(
+  thm_store.set("BITSIZE_DIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, bitsize(DIV(n, EXP(2, k))) == bitsize(n) - k"),
       t111,
@@ -1033,12 +955,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let bitsize_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSIZE_DIV")
-
-///|
 /// `BITSIZE_DIV`
 pub fn bitsize_div() -> @kernel.Thm {
-  bitsize_div_c.get()
+  thm_store.get("BITSIZE_DIV")
 }
 
 ///|

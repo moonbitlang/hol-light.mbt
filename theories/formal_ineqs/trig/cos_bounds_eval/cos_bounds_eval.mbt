@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/cos_bounds_eval.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/cos_bounds_eval")
+
+///|
 /// Formal_ineqs/trig/cos_bounds_eval.hl:35
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -49,18 +52,15 @@ pub fn case_rule(x : @kernel.Thm) -> @kernel.Thm raise {
 fn step_4() -> Unit raise {
   let t7 = @simp.rewrite_tac(@list.List([@transcendentals.cos_bounds()]))
   let t8 = (@term_syntax.parse_term("cos((x : Real)) <= real_of_num(1)"), t7)
-  cos_high_trivial_c.set(case_rule((fn(x6 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("cos_high_trivial", case_rule((fn(x6 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x6.0, x6.1)
   })(t8)))
 }
 
 ///|
-let cos_high_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_high_trivial")
-
-///|
 /// `cos_high_trivial` (not in the signature of its module)
 pub fn cos_high_trivial() -> @kernel.Thm {
-  cos_high_trivial_c.get()
+  thm_store.get("cos_high_trivial")
 }
 
 ///|
@@ -68,18 +68,15 @@ pub fn cos_high_trivial() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t10 = @simp.rewrite_tac(@list.List([@transcendentals.cos_bounds()]))
   let t11 = (@term_syntax.parse_term("-real_of_num(1) <= cos((x : Real))"), t10)
-  cos_low_trivial_c.set(case_rule((fn(x9 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("cos_low_trivial", case_rule((fn(x9 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x9.0, x9.1)
   })(t11)))
 }
 
 ///|
-let cos_low_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_low_trivial")
-
-///|
 /// `cos_low_trivial` (not in the signature of its module)
 pub fn cos_low_trivial() -> @kernel.Thm {
-  cos_low_trivial_c.get()
+  thm_store.get("cos_low_trivial")
 }
 
 ///|
@@ -101,16 +98,13 @@ fn step_6() -> Unit raise {
   let t13 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t12 = @tactics.repeat_tac(@tactics.strip_tac)
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t12), t13), t14), t15), t16), t17), t18), t19), t20), t21), t22), t23), t24), t25), t26)
-  bound_high_transformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ p1 : Real, ∀ p2 : Real, ∀ a : Real, ∀ b : Real, ∀ m : Real, ∀ n : Real, ∀ r : Real, c <= p1 - x * p2 → interval_arith(p1, (real_of_num(0), a)) && interval_arith(b, (real_of_num(0), p2)) && interval_arith(m, (real_of_num(0), x)) && n <= m * b && a - n <= r → c <= r"), t27))
+  thm_store.set("bound_high_transformation", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ p1 : Real, ∀ p2 : Real, ∀ a : Real, ∀ b : Real, ∀ m : Real, ∀ n : Real, ∀ r : Real, c <= p1 - x * p2 → interval_arith(p1, (real_of_num(0), a)) && interval_arith(b, (real_of_num(0), p2)) && interval_arith(m, (real_of_num(0), x)) && n <= m * b && a - n <= r → c <= r"), t27))
 }
-
-///|
-let bound_high_transformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bound_high_transformation")
 
 ///|
 /// `bound_high_transformation` (not in the signature of its module)
 pub fn bound_high_transformation() -> @kernel.Thm {
-  bound_high_transformation_c.get()
+  thm_store.get("bound_high_transformation")
 }
 
 ///|
@@ -132,16 +126,13 @@ fn step_7() -> Unit raise {
   let t29 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t28 = @tactics.repeat_tac(@tactics.strip_tac)
   let t43 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@interval_arith.interval_arith()])), t28), t29), t30), t31), t32), t33), t34), t35), t36), t37), t38), t39), t40), t41), t42)
-  bound_low_transformation_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ p1 : Real, ∀ p2 : Real, ∀ a : Real, ∀ b : Real, ∀ m : Real, ∀ n : Real, ∀ r : Real, p1 - x * p2 <= c → interval_arith(a, (real_of_num(0), p1)) && interval_arith(p2, (real_of_num(0), b)) && interval_arith(x, (real_of_num(0), m)) && m * b <= n && r <= a - n → r <= c"), t43))
+  thm_store.set("bound_low_transformation", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ x : Real, ∀ p1 : Real, ∀ p2 : Real, ∀ a : Real, ∀ b : Real, ∀ m : Real, ∀ n : Real, ∀ r : Real, p1 - x * p2 <= c → interval_arith(a, (real_of_num(0), p1)) && interval_arith(p2, (real_of_num(0), b)) && interval_arith(x, (real_of_num(0), m)) && m * b <= n && r <= a - n → r <= c"), t43))
 }
-
-///|
-let bound_low_transformation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bound_low_transformation")
 
 ///|
 /// `bound_low_transformation` (not in the signature of its module)
 pub fn bound_low_transformation() -> @kernel.Thm {
-  bound_low_transformation_c.get()
+  thm_store.get("bound_low_transformation")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream 100/lhopital.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/lhopital")
+
+///|
 /// 100/lhopital.ml:7
 fn step_1() -> Unit raise {
   @preterm.override_interface("-->", @term_syntax.parse_term("tends_real_real"))
@@ -79,16 +82,13 @@ fn step_3() -> Unit raise {
   let t2 = @term_syntax.parse_term("(a : Real)")
   let t3 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real) => (f : (Real) -> Real)(x) * ((g : (Real) -> Real)((b : Real)) - g((a : Real))) - g(x) * (f(b) - f(a))"), t2, t1]), @analysis.mvt()))
   let t58 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3), @tactics.ants_tac), t17), t21), t22), t23), t24), t25), t26), t30), t31), t38), t39), t44), t49), t50), t51), t52), t53), t54), t55), t56), t57)
-  mvt2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ g : (Real) -> Real, ∀ a : Real, ∀ b : Real, a < b && (∀ x : Real, a <= x && x <= b → contl(f, x) && contl(g, x)) && (∀ x : Real, a < x && x < b → differentiable(f, x) && differentiable(g, x)) → (∃ z : Real, ∃ f' : Real, ∃ g' : Real, a < z && z < b && diffl(f, f', z) && diffl(g, g', z) && (f(b) - f(a)) * g' == (g(b) - g(a)) * f')"), t58))
+  thm_store.set("MVT2", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ g : (Real) -> Real, ∀ a : Real, ∀ b : Real, a < b && (∀ x : Real, a <= x && x <= b → contl(f, x) && contl(g, x)) && (∀ x : Real, a < x && x < b → differentiable(f, x) && differentiable(g, x)) → (∃ z : Real, ∃ f' : Real, ∃ g' : Real, a < z && z < b && diffl(f, f', z) && diffl(g, g', z) && (f(b) - f(a)) * g' == (g(b) - g(a)) * f')"), t58))
 }
-
-///|
-let mvt2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MVT2")
 
 ///|
 /// `MVT2`
 pub fn mvt2() -> @kernel.Thm {
-  mvt2_c.get()
+  thm_store.get("MVT2")
 }
 
 ///|
@@ -312,16 +312,13 @@ fn step_4() -> Unit raise {
     }
   })
   let t231 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t63), t137), t138), t139), @tactics.disch_tac), t140), t141), t148), t149), t150), t152), t153), t154), t155), @tactics.strip_tac), t156), t157), @tactics.strip_tac), t158), t165), @tactics.ants_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t166), t173), @tactics.ants_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t174), t175), t176), @tactics.conj_tac), t177), t178), t184), t185), t230)
-  lhopital_weak_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ g : (Real) -> Real, ∀ f' : (Real) -> Real, ∀ g' : (Real) -> Real, ∀ c : Real, ∀ L : Real, ∀ d : Real, real_of_num(0) < d && (∀ x : Real, real_of_num(0) < abs(x - c) && abs(x - c) < d → diffl(f, f'(x), x) && diffl(g, g'(x), x) && !(g'(x) == real_of_num(0))) && f(c) == real_of_num(0) && g(c) == real_of_num(0) && tends_real_real(f, real_of_num(0), c) && tends_real_real(g, real_of_num(0), c) && tends_real_real((x : Real) => f'(x) / g'(x), L, c) → tends_real_real((x : Real) => f(x) / g(x), L, c)"), t231))
+  thm_store.set("LHOPITAL_WEAK", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ g : (Real) -> Real, ∀ f' : (Real) -> Real, ∀ g' : (Real) -> Real, ∀ c : Real, ∀ L : Real, ∀ d : Real, real_of_num(0) < d && (∀ x : Real, real_of_num(0) < abs(x - c) && abs(x - c) < d → diffl(f, f'(x), x) && diffl(g, g'(x), x) && !(g'(x) == real_of_num(0))) && f(c) == real_of_num(0) && g(c) == real_of_num(0) && tends_real_real(f, real_of_num(0), c) && tends_real_real(g, real_of_num(0), c) && tends_real_real((x : Real) => f'(x) / g'(x), L, c) → tends_real_real((x : Real) => f(x) / g(x), L, c)"), t231))
 }
-
-///|
-let lhopital_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LHOPITAL_WEAK")
 
 ///|
 /// `LHOPITAL_WEAK`
 pub fn lhopital_weak() -> @kernel.Thm {
-  lhopital_weak_c.get()
+  thm_store.get("LHOPITAL_WEAK")
 }
 
 ///|
@@ -353,16 +350,13 @@ fn step_5() -> Unit raise {
   let t237 = @term_syntax.parse_term("(x : Real) => if x == (c : Real) { real_of_num(0) } else { (g : (Real) -> Real)(x) }")
   let t238 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(x : Real) => if x == (c : Real) { real_of_num(0) } else { (f : (Real) -> Real)(x) }"), t237, t236, t235, t234, t233, t232]), lhopital_weak()))
   let t257 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t238), t239), t240), @tactics.strip_tac), @tactics.strip_tac), t241), t242), t243), t244), t249), t250), t251), t252), @tactics.disch_tac), t253), t254), t255), t256)
-  lhopital_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ g : (Real) -> Real, ∀ f' : (Real) -> Real, ∀ g' : (Real) -> Real, ∀ c : Real, ∀ L : Real, ∀ d : Real, real_of_num(0) < d && (∀ x : Real, real_of_num(0) < abs(x - c) && abs(x - c) < d → diffl(f, f'(x), x) && diffl(g, g'(x), x) && !(g'(x) == real_of_num(0))) && tends_real_real(f, real_of_num(0), c) && tends_real_real(g, real_of_num(0), c) && tends_real_real((x : Real) => f'(x) / g'(x), L, c) → tends_real_real((x : Real) => f(x) / g(x), L, c)"), t257))
+  thm_store.set("LHOPITAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ g : (Real) -> Real, ∀ f' : (Real) -> Real, ∀ g' : (Real) -> Real, ∀ c : Real, ∀ L : Real, ∀ d : Real, real_of_num(0) < d && (∀ x : Real, real_of_num(0) < abs(x - c) && abs(x - c) < d → diffl(f, f'(x), x) && diffl(g, g'(x), x) && !(g'(x) == real_of_num(0))) && tends_real_real(f, real_of_num(0), c) && tends_real_real(g, real_of_num(0), c) && tends_real_real((x : Real) => f'(x) / g'(x), L, c) → tends_real_real((x : Real) => f(x) / g(x), L, c)"), t257))
 }
-
-///|
-let lhopital_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LHOPITAL")
 
 ///|
 /// `LHOPITAL`
 pub fn lhopital() -> @kernel.Thm {
-  lhopital_c.get()
+  thm_store.get("LHOPITAL")
 }
 
 ///|

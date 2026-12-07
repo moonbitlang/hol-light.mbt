@@ -1,18 +1,18 @@
 // Translated from upstream Tutorial/Real_analysis.ml; edit this file directly.
 
 ///|
-/// cheb
-fn step_1() -> Unit raise {
-  cheb_c.set(@define.define_(@term_syntax.parse_term("(∀ x : Real, (cheb : (Num, Real) -> Real)(0, x) == real_of_num(1)) && (∀ x : Real, cheb(1, x) == x) && (∀ n : Num, ∀ x : Real, cheb(n + 2, x) == real_of_num(2) * (x * cheb(n + 1, x)) - cheb(n, x))")))
-}
+let thm_store : @theory.Store = @theory.store("Tutorial/Real_analysis")
 
 ///|
-let cheb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cheb")
+/// cheb
+fn step_1() -> Unit raise {
+  thm_store.set("cheb", @define.define_(@term_syntax.parse_term("(∀ x : Real, (cheb : (Num, Real) -> Real)(0, x) == real_of_num(1)) && (∀ x : Real, cheb(1, x) == x) && (∀ n : Num, ∀ x : Real, cheb(n + 2, x) == real_of_num(2) * (x * cheb(n + 1, x)) - cheb(n, x))")))
+}
 
 ///|
 /// `cheb`
 pub fn cheb() -> @kernel.Thm {
-  cheb_c.get()
+  thm_store.get("cheb")
 }
 
 ///|
@@ -25,16 +25,13 @@ fn step_2() -> Unit raise {
     @meson.meson_tac(@list.List([th]))
   })
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t3), @nums.induct_tac), t4), t5)
-  cheb_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ n : Num, P(n) && P(n + 1) → P(n + 2)) → (∀ n : Num, P(n))"), t6))
+  thm_store.set("CHEB_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ n : Num, P(n) && P(n + 1) → P(n + 2)) → (∀ n : Num, P(n))"), t6))
 }
-
-///|
-let cheb_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHEB_INDUCT")
 
 ///|
 /// `CHEB_INDUCT`
 pub fn cheb_induct() -> @kernel.Thm {
-  cheb_induct_c.get()
+  thm_store.get("CHEB_INDUCT")
 }
 
 ///|
@@ -47,16 +44,13 @@ fn step_3() -> Unit raise {
   let t8 = @tactics.repeat_tac(@tactics.strip_tac)
   let t7 = @simp.rewrite_tac(@list.List([cheb(), @analysis.real_mul_lzero(), @realax.real_mul_lid(), @transc.cos_0()]))
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(cheb_induct()), t7), t8), t9), t10), t11), t12)
-  cheb_cos_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, cheb(n, cos(x)) == cos(real_of_num(n) * x)"), t13))
+  thm_store.set("CHEB_COS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, cheb(n, cos(x)) == cos(real_of_num(n) * x)"), t13))
 }
-
-///|
-let cheb_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHEB_COS")
 
 ///|
 /// `CHEB_COS`
 pub fn cheb_cos() -> @kernel.Thm {
-  cheb_cos_c.get()
+  thm_store.get("CHEB_COS")
 }
 
 ///|
@@ -64,16 +58,13 @@ pub fn cheb_cos() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t14 = @meson.meson_tac(@list.List([cheb_cos(), @transc.acs_cos(), @transc.cos_bounds()]))
   let t15 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@real.real_bounds_le())])), t14)
-  cheb_ripple_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) <= real_of_num(1) → abs(cheb((n : Num), x)) <= real_of_num(1)"), t15))
+  thm_store.set("CHEB_RIPPLE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) <= real_of_num(1) → abs(cheb((n : Num), x)) <= real_of_num(1)"), t15))
 }
-
-///|
-let cheb_ripple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHEB_RIPPLE")
 
 ///|
 /// `CHEB_RIPPLE`
 pub fn cheb_ripple() -> @kernel.Thm {
-  cheb_ripple_c.get()
+  thm_store.get("CHEB_RIPPLE")
 }
 
 ///|
@@ -153,32 +144,26 @@ fn step_8() -> Unit raise {
   let t29 = @simp.rewrite_tac(@list.List([@calc_num.arith(), cheb(), cheb_conv(@term_syntax.parse_term("cheb(2, (x : Real))")), t28]))
   let t27 = @tactics.match_mp_tac(cheb_induct())
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()])), @tactics.gen_tac), t27), t29), t33), t34)
-  cheb_2n1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, (x - real_of_num(1)) * (cheb(2 * n + 1, x) - real_of_num(1)) == pow(cheb(n + 1, x) - cheb(n, x), 2) && real_of_num(2) * ((pow(x, 2) - real_of_num(1)) * (cheb(2 * n + 2, x) - real_of_num(1))) == pow(cheb(n + 2, x) - cheb(n, x), 2)"), t35))
+  thm_store.set("CHEB_2N1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, (x - real_of_num(1)) * (cheb(2 * n + 1, x) - real_of_num(1)) == pow(cheb(n + 1, x) - cheb(n, x), 2) && real_of_num(2) * ((pow(x, 2) - real_of_num(1)) * (cheb(2 * n + 2, x) - real_of_num(1))) == pow(cheb(n + 2, x) - cheb(n, x), 2)"), t35))
 }
-
-///|
-let cheb_2n1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CHEB_2N1")
 
 ///|
 /// `CHEB_2N1`
 pub fn cheb_2n1() -> @kernel.Thm {
-  cheb_2n1_c.get()
+  thm_store.get("CHEB_2N1")
 }
 
 ///|
 /// IVT_LEMMA1
 fn step_9() -> Unit raise {
   let t36 = @meson.asm_meson_tac(@list.List([@analysis.ivt(), @analysis.ivt2(), @analysis.real_le_total()]))
-  ivt_lemma1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) → (∀ x : Real, ∀ y : Real, f(x) <= real_of_num(0) && real_of_num(0) <= f(y) → (∃ x : Real, f(x) == real_of_num(0)))"), t36))
+  thm_store.set("IVT_LEMMA1", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) → (∀ x : Real, ∀ y : Real, f(x) <= real_of_num(0) && real_of_num(0) <= f(y) → (∃ x : Real, f(x) == real_of_num(0)))"), t36))
 }
-
-///|
-let ivt_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IVT_LEMMA1")
 
 ///|
 /// `IVT_LEMMA1`
 pub fn ivt_lemma1() -> @kernel.Thm {
-  ivt_lemma1_c.get()
+  thm_store.get("IVT_LEMMA1")
 }
 
 ///|
@@ -189,16 +174,13 @@ fn step_10() -> Unit raise {
   let t38 = @simp.asm_simp_tac(@list.List([@analysis.cont_sub(), @analysis.cont_x()]))
   let t37 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real) => (f : (Real) -> Real)(x) - x"), ivt_lemma1()))
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t37), t38), t39), t40)
-  ivt_lemma2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) && (∃ x : Real, f(x) <= x) && (∃ y : Real, y <= f(y)) → (∃ x : Real, f(x) == x)"), t41))
+  thm_store.set("IVT_LEMMA2", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) && (∃ x : Real, f(x) <= x) && (∃ y : Real, y <= f(y)) → (∃ x : Real, f(x) == x)"), t41))
 }
-
-///|
-let ivt_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IVT_LEMMA2")
 
 ///|
 /// `IVT_LEMMA2`
 pub fn ivt_lemma2() -> @kernel.Thm {
-  ivt_lemma2_c.get()
+  thm_store.get("IVT_LEMMA2")
 }
 
 ///|
@@ -222,16 +204,13 @@ fn step_11() -> Unit raise {
   let t43 = @simp.asm_rewrite_tac(@list.List([]))
   let t42 = @tactics.match_mp_tac(ivt_lemma2())
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t42), t43), @tactics.conj_tac), t44), t53), @calc_rat.real_arith_tac)
-  sarkovskii_trivial_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) && (∃ x : Real, f(f(f(x))) == x) → (∃ x : Real, f(x) == x)"), t54))
+  thm_store.set("SARKOVSKII_TRIVIAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, contl(f, x)) && (∃ x : Real, f(f(f(x))) == x) → (∃ x : Real, f(x) == x)"), t54))
 }
-
-///|
-let sarkovskii_trivial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_TRIVIAL")
 
 ///|
 /// `SARKOVSKII_TRIVIAL`
 pub fn sarkovskii_trivial() -> @kernel.Thm {
-  sarkovskii_trivial_c.get()
+  thm_store.get("SARKOVSKII_TRIVIAL")
 }
 
 ///|

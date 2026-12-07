@@ -1,6 +1,9 @@
 // Translated from upstream Library/prime.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/prime")
+
+///|
 /// Library/prime.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -9,24 +12,21 @@ fn step_1() -> Unit raise {
 ///|
 /// DIVIDES_0
 fn step_2() -> Unit raise {
-  divides_0_c.set(
+  thm_store.set("DIVIDES_0",
     @tactics.prove(@term_syntax.parse_term("∀ x : Num, divides(x, 0)"), @int.number_tac),
   )
 }
 
 ///|
-let divides_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_0")
-
-///|
 /// `DIVIDES_0`
 pub fn divides_0() -> @kernel.Thm {
-  divides_0_c.get()
+  thm_store.get("DIVIDES_0")
 }
 
 ///|
 /// DIVIDES_ZERO
 fn step_3() -> Unit raise {
-  divides_zero_c.set(
+  thm_store.set("DIVIDES_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, divides(0, x) == (x == 0)"),
       @int.number_tac,
@@ -35,52 +35,43 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let divides_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_ZERO")
-
-///|
 /// `DIVIDES_ZERO`
 pub fn divides_zero() -> @kernel.Thm {
-  divides_zero_c.get()
+  thm_store.get("DIVIDES_ZERO")
 }
 
 ///|
 /// DIVIDES_1
 fn step_4() -> Unit raise {
-  divides_1_c.set(
+  thm_store.set("DIVIDES_1",
     @tactics.prove(@term_syntax.parse_term("∀ x : Num, divides(1, x)"), @int.number_tac),
   )
 }
 
 ///|
-let divides_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_1")
-
-///|
 /// `DIVIDES_1`
 pub fn divides_1() -> @kernel.Thm {
-  divides_1_c.get()
+  thm_store.get("DIVIDES_1")
 }
 
 ///|
 /// DIVIDES_REFL
 fn step_5() -> Unit raise {
-  divides_refl_c.set(
+  thm_store.set("DIVIDES_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ x : Num, divides(x, x)"), @int.number_tac),
   )
 }
 
 ///|
-let divides_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_REFL")
-
-///|
 /// `DIVIDES_REFL`
 pub fn divides_refl() -> @kernel.Thm {
-  divides_refl_c.get()
+  thm_store.get("DIVIDES_REFL")
 }
 
 ///|
 /// DIVIDES_TRANS
 fn step_6() -> Unit raise {
-  divides_trans_c.set(
+  thm_store.set("DIVIDES_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, divides(a, b) && divides(b, c) → divides(a, c)"),
       @int.number_tac,
@@ -89,18 +80,15 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let divides_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_TRANS")
-
-///|
 /// `DIVIDES_TRANS`
 pub fn divides_trans() -> @kernel.Thm {
-  divides_trans_c.get()
+  thm_store.get("DIVIDES_TRANS")
 }
 
 ///|
 /// DIVIDES_ADD
 fn step_7() -> Unit raise {
-  divides_add_c.set(
+  thm_store.set("DIVIDES_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a) && divides(d, b) → divides(d, a + b)"),
       @int.number_tac,
@@ -109,12 +97,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let divides_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_ADD")
-
-///|
 /// `DIVIDES_ADD`
 pub fn divides_add() -> @kernel.Thm {
-  divides_add_c.get()
+  thm_store.get("DIVIDES_ADD")
 }
 
 ///|
@@ -177,7 +162,7 @@ fn step_8() -> Unit raise {
     ),
     @int.number_tac,
   )
-  divides_sub_eq_c.set(
+  thm_store.set("DIVIDES_SUB_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a - b) == (a < b || op_eq_eq(a, b, mod(d)))"),
       t7,
@@ -186,12 +171,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let divides_sub_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_SUB_EQ")
-
-///|
 /// `DIVIDES_SUB_EQ`
 pub fn divides_sub_eq() -> @kernel.Thm {
-  divides_sub_eq_c.get()
+  thm_store.get("DIVIDES_SUB_EQ")
 }
 
 ///|
@@ -256,7 +238,7 @@ fn step_9() -> Unit raise {
     ),
     @int.number_tac,
   )
-  divides_sub_c.set(
+  thm_store.set("DIVIDES_SUB",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a) && divides(d, b) → divides(d, a - b)"),
       t13,
@@ -265,12 +247,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let divides_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_SUB")
-
-///|
 /// `DIVIDES_SUB`
 pub fn divides_sub() -> @kernel.Thm {
-  divides_sub_c.get()
+  thm_store.get("DIVIDES_SUB")
 }
 
 ///|
@@ -282,7 +261,7 @@ fn step_10() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("((n : Num) < 1) == (n == 0)")),
     ]),
   )
-  divides_sub_1_c.set(
+  thm_store.set("DIVIDES_SUB_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ n : Num, divides(d, n - 1) == (n == 0 || op_eq_eq(n, 1, mod(d)))"),
       t14,
@@ -291,18 +270,15 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let divides_sub_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_SUB_1")
-
-///|
 /// `DIVIDES_SUB_1`
 pub fn divides_sub_1() -> @kernel.Thm {
-  divides_sub_1_c.get()
+  thm_store.get("DIVIDES_SUB_1")
 }
 
 ///|
 /// DIVIDES_LMUL
 fn step_11() -> Unit raise {
-  divides_lmul_c.set(
+  thm_store.set("DIVIDES_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ x : Num, divides(d, a) → divides(d, x * a)"),
       @int.number_tac,
@@ -311,18 +287,15 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let divides_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_LMUL")
-
-///|
 /// `DIVIDES_LMUL`
 pub fn divides_lmul() -> @kernel.Thm {
-  divides_lmul_c.get()
+  thm_store.get("DIVIDES_LMUL")
 }
 
 ///|
 /// DIVIDES_RMUL
 fn step_12() -> Unit raise {
-  divides_rmul_c.set(
+  thm_store.set("DIVIDES_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ x : Num, divides(d, a) → divides(d, a * x)"),
       @int.number_tac,
@@ -331,18 +304,15 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let divides_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_RMUL")
-
-///|
 /// `DIVIDES_RMUL`
 pub fn divides_rmul() -> @kernel.Thm {
-  divides_rmul_c.get()
+  thm_store.get("DIVIDES_RMUL")
 }
 
 ///|
 /// DIVIDES_ADD_REVR
 fn step_13() -> Unit raise {
-  divides_add_revr_c.set(
+  thm_store.set("DIVIDES_ADD_REVR",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a) && divides(d, a + b) → divides(d, b)"),
       @int.number_tac,
@@ -351,20 +321,15 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let divides_add_revr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_ADD_REVR",
-)
-
-///|
 /// `DIVIDES_ADD_REVR`
 pub fn divides_add_revr() -> @kernel.Thm {
-  divides_add_revr_c.get()
+  thm_store.get("DIVIDES_ADD_REVR")
 }
 
 ///|
 /// DIVIDES_ADD_REVL
 fn step_14() -> Unit raise {
-  divides_add_revl_c.set(
+  thm_store.set("DIVIDES_ADD_REVL",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, b) && divides(d, a + b) → divides(d, a)"),
       @int.number_tac,
@@ -373,20 +338,15 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let divides_add_revl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_ADD_REVL",
-)
-
-///|
 /// `DIVIDES_ADD_REVL`
 pub fn divides_add_revl() -> @kernel.Thm {
-  divides_add_revl_c.get()
+  thm_store.get("DIVIDES_ADD_REVL")
 }
 
 ///|
 /// DIVIDES_MUL_L
 fn step_15() -> Unit raise {
-  divides_mul_l_c.set(
+  thm_store.set("DIVIDES_MUL_L",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, divides(a, b) → divides(c * a, c * b)"),
       @int.number_tac,
@@ -395,18 +355,15 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let divides_mul_l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_MUL_L")
-
-///|
 /// `DIVIDES_MUL_L`
 pub fn divides_mul_l() -> @kernel.Thm {
-  divides_mul_l_c.get()
+  thm_store.get("DIVIDES_MUL_L")
 }
 
 ///|
 /// DIVIDES_MUL_R
 fn step_16() -> Unit raise {
-  divides_mul_r_c.set(
+  thm_store.set("DIVIDES_MUL_R",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, divides(a, b) → divides(a * c, b * c)"),
       @int.number_tac,
@@ -415,18 +372,15 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let divides_mul_r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_MUL_R")
-
-///|
 /// `DIVIDES_MUL_R`
 pub fn divides_mul_r() -> @kernel.Thm {
-  divides_mul_r_c.get()
+  thm_store.get("DIVIDES_MUL_R")
 }
 
 ///|
 /// DIVIDES_LMUL2
 fn step_17() -> Unit raise {
-  divides_lmul2_c.set(
+  thm_store.set("DIVIDES_LMUL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ x : Num, divides(x * d, a) → divides(d, a)"),
       @int.number_tac,
@@ -435,18 +389,15 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let divides_lmul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_LMUL2")
-
-///|
 /// `DIVIDES_LMUL2`
 pub fn divides_lmul2() -> @kernel.Thm {
-  divides_lmul2_c.get()
+  thm_store.get("DIVIDES_LMUL2")
 }
 
 ///|
 /// DIVIDES_RMUL2
 fn step_18() -> Unit raise {
-  divides_rmul2_c.set(
+  thm_store.set("DIVIDES_RMUL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ x : Num, divides(d * x, a) → divides(d, a)"),
       @int.number_tac,
@@ -455,18 +406,15 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let divides_rmul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_RMUL2")
-
-///|
 /// `DIVIDES_RMUL2`
 pub fn divides_rmul2() -> @kernel.Thm {
-  divides_rmul2_c.get()
+  thm_store.get("DIVIDES_RMUL2")
 }
 
 ///|
 /// DIVIDES_CMUL2
 fn step_19() -> Unit raise {
-  divides_cmul2_c.set(
+  thm_store.set("DIVIDES_CMUL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, divides(c * a, c * b) && !(c == 0) → divides(a, b)"),
       @int.number_tac,
@@ -475,18 +423,15 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let divides_cmul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_CMUL2")
-
-///|
 /// `DIVIDES_CMUL2`
 pub fn divides_cmul2() -> @kernel.Thm {
-  divides_cmul2_c.get()
+  thm_store.get("DIVIDES_CMUL2")
 }
 
 ///|
 /// DIVIDES_LMUL2_EQ
 fn step_20() -> Unit raise {
-  divides_lmul2_eq_c.set(
+  thm_store.set("DIVIDES_LMUL2_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, !(c == 0) → divides(c * a, c * b) == divides(a, b)"),
       @int.number_tac,
@@ -495,20 +440,15 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let divides_lmul2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_LMUL2_EQ",
-)
-
-///|
 /// `DIVIDES_LMUL2_EQ`
 pub fn divides_lmul2_eq() -> @kernel.Thm {
-  divides_lmul2_eq_c.get()
+  thm_store.get("DIVIDES_LMUL2_EQ")
 }
 
 ///|
 /// DIVIDES_RMUL2_EQ
 fn step_21() -> Unit raise {
-  divides_rmul2_eq_c.set(
+  thm_store.set("DIVIDES_RMUL2_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, !(c == 0) → divides(a * c, b * c) == divides(a, b)"),
       @int.number_tac,
@@ -517,14 +457,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let divides_rmul2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_RMUL2_EQ",
-)
-
-///|
 /// `DIVIDES_RMUL2_EQ`
 pub fn divides_rmul2_eq() -> @kernel.Thm {
-  divides_rmul2_eq_c.get()
+  thm_store.get("DIVIDES_RMUL2_EQ")
 }
 
 ///|
@@ -538,7 +473,7 @@ fn step_22() -> Unit raise {
       @arith.lt(),
     ]),
   )
-  divides_eq_zero_c.set(
+  thm_store.set("DIVIDES_EQ_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, n < p → divides(p, n) == (n == 0)"),
       t15,
@@ -547,14 +482,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let divides_eq_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_EQ_ZERO",
-)
-
-///|
 /// `DIVIDES_EQ_ZERO`
 pub fn divides_eq_zero() -> @kernel.Thm {
-  divides_eq_zero_c.get()
+  thm_store.get("DIVIDES_EQ_ZERO")
 }
 
 ///|
@@ -586,7 +516,7 @@ fn step_23() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  divides_cases_c.set(
+  thm_store.set("DIVIDES_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(n, m) → m == 0 || m == n || 2 * n <= m"),
       t18,
@@ -595,12 +525,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let divides_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_CASES")
-
-///|
 /// `DIVIDES_CASES`
 pub fn divides_cases() -> @kernel.Thm {
-  divides_cases_c.get()
+  thm_store.get("DIVIDES_CASES")
 }
 
 ///|
@@ -692,7 +619,7 @@ fn step_24() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  divides_div_not_c.set(
+  thm_store.set("DIVIDES_DIV_NOT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : Num, ∀ q : Num, ∀ r : Num, x == q * n + r && 0 < r && r < n → !divides(n, x)"),
       t26,
@@ -701,20 +628,15 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let divides_div_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_DIV_NOT",
-)
-
-///|
 /// `DIVIDES_DIV_NOT`
 pub fn divides_div_not() -> @kernel.Thm {
-  divides_div_not_c.get()
+  thm_store.get("DIVIDES_DIV_NOT")
 }
 
 ///|
 /// DIVIDES_MUL2
 fn step_25() -> Unit raise {
-  divides_mul2_c.set(
+  thm_store.set("DIVIDES_MUL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, ∀ d : Num, divides(a, b) && divides(c, d) → divides(a * c, b * d)"),
       @int.number_tac,
@@ -723,12 +645,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let divides_mul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_MUL2")
-
-///|
 /// `DIVIDES_MUL2`
 pub fn divides_mul2() -> @kernel.Thm {
-  divides_mul2_c.get()
+  thm_store.get("DIVIDES_MUL2")
 }
 
 ///|
@@ -795,7 +714,7 @@ fn step_26() -> Unit raise {
     ),
     t33,
   )
-  divides_exp_c.set(
+  thm_store.set("DIVIDES_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, divides(x, y) → divides(EXP(x, n), EXP(y, n))"),
       t34,
@@ -804,12 +723,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let divides_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_EXP")
-
-///|
 /// `DIVIDES_EXP`
 pub fn divides_exp() -> @kernel.Thm {
-  divides_exp_c.get()
+  thm_store.get("DIVIDES_EXP")
 }
 
 ///|
@@ -822,7 +738,7 @@ fn step_27() -> Unit raise {
     ),
     @int.number_tac,
   )
-  divides_exp2_c.set(
+  thm_store.set("DIVIDES_EXP2",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : Num, ∀ y : Num, !(n == 0) && divides(EXP(x, n), y) → divides(x, y)"),
       t35,
@@ -831,12 +747,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let divides_exp2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_EXP2")
-
-///|
 /// `DIVIDES_EXP2`
 pub fn divides_exp2() -> @kernel.Thm {
-  divides_exp2_c.get()
+  thm_store.get("DIVIDES_EXP2")
 }
 
 ///|
@@ -852,7 +765,7 @@ fn step_28() -> Unit raise {
     ),
     @int.number_tac,
   )
-  divides_exp_le_imp_c.set(
+  thm_store.set("DIVIDES_EXP_LE_IMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, m <= n → divides(EXP(p, m), EXP(p, n))"),
       t36,
@@ -861,14 +774,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let divides_exp_le_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_EXP_LE_IMP",
-)
-
-///|
 /// `DIVIDES_EXP_LE_IMP`
 pub fn divides_exp_le_imp() -> @kernel.Thm {
-  divides_exp_le_imp_c.get()
+  thm_store.get("DIVIDES_EXP_LE_IMP")
 }
 
 ///|
@@ -1018,7 +926,7 @@ fn step_29() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac),
     t48,
   )
-  divides_exp_le_c.set(
+  thm_store.set("DIVIDES_EXP_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, 2 <= p → divides(EXP(p, m), EXP(p, n)) == (m <= n)"),
       t49,
@@ -1027,12 +935,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let divides_exp_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_EXP_LE")
-
-///|
 /// `DIVIDES_EXP_LE`
 pub fn divides_exp_le() -> @kernel.Thm {
-  divides_exp_le_c.get()
+  thm_store.get("DIVIDES_EXP_LE")
 }
 
 ///|
@@ -1145,7 +1050,7 @@ fn step_30() -> Unit raise {
     ),
     t63,
   )
-  divides_trivial_upperbound_c.set(
+  thm_store.set("DIVIDES_TRIVIAL_UPPERBOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, !(n == 0) && 2 <= p → !divides(EXP(p, n), n)"),
       t64,
@@ -1154,14 +1059,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let divides_trivial_upperbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_TRIVIAL_UPPERBOUND",
-)
-
-///|
 /// `DIVIDES_TRIVIAL_UPPERBOUND`
 pub fn divides_trivial_upperbound() -> @kernel.Thm {
-  divides_trivial_upperbound_c.get()
+  thm_store.get("DIVIDES_TRIVIAL_UPPERBOUND")
 }
 
 ///|
@@ -1180,7 +1080,7 @@ fn step_31() -> Unit raise {
     ),
     t65,
   )
-  divides_fact_c.set(
+  thm_store.set("DIVIDES_FACT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, 1 <= p && p <= n → divides(p, FACT(n))"),
       t66,
@@ -1189,12 +1089,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let divides_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_FACT")
-
-///|
 /// `DIVIDES_FACT`
 pub fn divides_fact() -> @kernel.Thm {
-  divides_fact_c.get()
+  thm_store.get("DIVIDES_FACT")
 }
 
 ///|
@@ -1203,25 +1100,22 @@ fn step_32() -> Unit raise {
   let t67 = @simp.rewrite_tac(
     @list.List([@int.divides(), @arith.even_exists()]),
   )
-  divides_2_c.set(
+  thm_store.set("DIVIDES_2",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, divides(2, n) == EVEN(n)"), t67),
   )
 }
 
 ///|
-let divides_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_2")
-
-///|
 /// `DIVIDES_2`
 pub fn divides_2() -> @kernel.Thm {
-  divides_2_c.get()
+  thm_store.get("DIVIDES_2")
 }
 
 ///|
 /// DIVIDES_REXP_SUC
 fn step_33() -> Unit raise {
   let t68 = @simp.rewrite_tac(@list.List([@arith.exp(), divides_rmul()]))
-  divides_rexp_suc_c.set(
+  thm_store.set("DIVIDES_REXP_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, divides(x, y) → divides(x, EXP(y, SUC(n)))"),
       t68,
@@ -1230,14 +1124,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let divides_rexp_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_REXP_SUC",
-)
-
-///|
 /// `DIVIDES_REXP_SUC`
 pub fn divides_rexp_suc() -> @kernel.Thm {
-  divides_rexp_suc_c.get()
+  thm_store.get("DIVIDES_REXP_SUC")
 }
 
 ///|
@@ -1251,7 +1140,7 @@ fn step_34() -> Unit raise {
     ),
     t69,
   )
-  divides_rexp_c.set(
+  thm_store.set("DIVIDES_REXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ n : Num, divides(x, y) && !(n == 0) → divides(x, EXP(y, n))"),
       t70,
@@ -1260,12 +1149,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let divides_rexp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_REXP")
-
-///|
 /// `DIVIDES_REXP`
 pub fn divides_rexp() -> @kernel.Thm {
-  divides_rexp_c.get()
+  thm_store.get("DIVIDES_REXP")
 }
 
 ///|
@@ -1289,7 +1175,7 @@ fn step_35() -> Unit raise {
     ),
     t75,
   )
-  finite_divisors_c.set(
+  thm_store.set("FINITE_DIVISORS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → FINITE({(d : Num) | divides(d, n)})"),
       t76,
@@ -1298,14 +1184,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let finite_divisors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_DIVISORS",
-)
-
-///|
 /// `FINITE_DIVISORS`
 pub fn finite_divisors() -> @kernel.Thm {
-  finite_divisors_c.get()
+  thm_store.get("FINITE_DIVISORS")
 }
 
 ///|
@@ -1325,7 +1206,7 @@ fn step_36() -> Unit raise {
     ),
     t80,
   )
-  finite_special_divisors_c.set(
+  thm_store.set("FINITE_SPECIAL_DIVISORS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → FINITE({(d : Num) | (P : (Num) -> Bool)(d) && divides(d, n)})"),
       t81,
@@ -1334,14 +1215,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let finite_special_divisors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FINITE_SPECIAL_DIVISORS",
-)
-
-///|
 /// `FINITE_SPECIAL_DIVISORS`
 pub fn finite_special_divisors() -> @kernel.Thm {
-  finite_special_divisors_c.get()
+  thm_store.get("FINITE_SPECIAL_DIVISORS")
 }
 
 ///|
@@ -1352,7 +1228,7 @@ fn step_37() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(@int.divides_antisym())])),
     t82,
   )
-  divisors_eq_c.set(
+  thm_store.set("DIVISORS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m == n) == (∀ d : Num, divides(d, m) == divides(d, n))"),
       t83,
@@ -1361,12 +1237,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let divisors_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVISORS_EQ")
-
-///|
 /// `DIVISORS_EQ`
 pub fn divisors_eq() -> @kernel.Thm {
-  divisors_eq_c.get()
+  thm_store.get("DIVISORS_EQ")
 }
 
 ///|
@@ -1377,7 +1250,7 @@ fn step_38() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(@int.divides_antisym())])),
     t84,
   )
-  multiples_eq_c.set(
+  thm_store.set("MULTIPLES_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m == n) == (∀ d : Num, divides(m, d) == divides(n, d))"),
       t85,
@@ -1386,12 +1259,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let multiples_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIPLES_EQ")
-
-///|
 /// `MULTIPLES_EQ`
 pub fn multiples_eq() -> @kernel.Thm {
-  multiples_eq_c.get()
+  thm_store.get("MULTIPLES_EQ")
 }
 
 ///|
@@ -1417,7 +1287,7 @@ fn step_39() -> Unit raise {
     ),
     t88,
   )
-  divides_nsum_c.set(
+  thm_store.set("DIVIDES_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ f : (_) -> Num, ∀ s : (_) -> Bool, FINITE(s) && (∀ i : _, IN(i, s) → divides(n, f(i))) → divides(n, nsum(s, f))"),
       t89,
@@ -1426,18 +1296,15 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let divides_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_NSUM")
-
-///|
 /// `DIVIDES_NSUM`
 pub fn divides_nsum() -> @kernel.Thm {
-  divides_nsum_c.get()
+  thm_store.get("DIVIDES_NSUM")
 }
 
 ///|
 /// DIVIDES_GCD
 fn step_40() -> Unit raise {
-  divides_gcd_c.set(
+  thm_store.set("DIVIDES_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ d : Num, divides(d, gcd((a, b))) == (divides(d, a) && divides(d, b))"),
       @int.number_tac,
@@ -1446,18 +1313,15 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let divides_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_GCD")
-
-///|
 /// `DIVIDES_GCD`
 pub fn divides_gcd() -> @kernel.Thm {
-  divides_gcd_c.get()
+  thm_store.get("DIVIDES_GCD")
 }
 
 ///|
 /// GCD_0
 fn step_41() -> Unit raise {
-  gcd_0_c.set(
+  thm_store.set("GCD_0",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, gcd((0, a)) == a) && (∀ a : Num, gcd((a, 0)) == a)"),
       @int.number_tac,
@@ -1466,18 +1330,15 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let gcd_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_0")
-
-///|
 /// `GCD_0`
 pub fn gcd_0() -> @kernel.Thm {
-  gcd_0_c.get()
+  thm_store.get("GCD_0")
 }
 
 ///|
 /// GCD_ZERO
 fn step_42() -> Unit raise {
-  gcd_zero_c.set(
+  thm_store.set("GCD_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, (gcd((a, b)) == 0) == (a == 0 && b == 0)"),
       @int.number_tac,
@@ -1486,35 +1347,29 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let gcd_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_ZERO")
-
-///|
 /// `GCD_ZERO`
 pub fn gcd_zero() -> @kernel.Thm {
-  gcd_zero_c.get()
+  thm_store.get("GCD_ZERO")
 }
 
 ///|
 /// GCD_REFL
 fn step_43() -> Unit raise {
-  gcd_refl_c.set(
+  thm_store.set("GCD_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ a : Num, gcd((a, a)) == a"), @int.number_tac),
   )
 }
 
 ///|
-let gcd_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_REFL")
-
-///|
 /// `GCD_REFL`
 pub fn gcd_refl() -> @kernel.Thm {
-  gcd_refl_c.get()
+  thm_store.get("GCD_REFL")
 }
 
 ///|
 /// GCD_1
 fn step_44() -> Unit raise {
-  gcd_1_c.set(
+  thm_store.set("GCD_1",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, gcd((1, a)) == 1) && (∀ a : Num, gcd((a, 1)) == 1)"),
       @int.number_tac,
@@ -1523,18 +1378,15 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let gcd_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_1")
-
-///|
 /// `GCD_1`
 pub fn gcd_1() -> @kernel.Thm {
-  gcd_1_c.get()
+  thm_store.get("GCD_1")
 }
 
 ///|
 /// GCD_MULTIPLE
 fn step_45() -> Unit raise {
-  gcd_multiple_c.set(
+  thm_store.set("GCD_MULTIPLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, gcd((b, a * b)) == b"),
       @int.number_tac,
@@ -1543,18 +1395,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let gcd_multiple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_MULTIPLE")
-
-///|
 /// `GCD_MULTIPLE`
 pub fn gcd_multiple() -> @kernel.Thm {
-  gcd_multiple_c.get()
+  thm_store.get("GCD_MULTIPLE")
 }
 
 ///|
 /// GCD_ADD
 fn step_46() -> Unit raise {
-  gcd_add_c.set(
+  thm_store.set("GCD_ADD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, ∀ b : Num, gcd((a + b, b)) == gcd((a, b))) && (∀ a : Num, ∀ b : Num, gcd((b + a, b)) == gcd((a, b))) && (∀ a : Num, ∀ b : Num, gcd((a, a + b)) == gcd((a, b))) && (∀ a : Num, ∀ b : Num, gcd((a, b + a)) == gcd((a, b)))"),
       @int.number_tac,
@@ -1563,19 +1412,16 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let gcd_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_ADD")
-
-///|
 /// `GCD_ADD`
 pub fn gcd_add() -> @kernel.Thm {
-  gcd_add_c.get()
+  thm_store.get("GCD_ADD")
 }
 
 ///|
 /// GCD_SUB
 fn step_47() -> Unit raise {
   let t90 = @meson.meson_tac(@list.List([@arith.sub_add(), gcd_add()]))
-  gcd_sub_c.set(
+  thm_store.set("GCD_SUB",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, ∀ b : Num, b <= a → gcd((a - b, b)) == gcd((a, b))) && (∀ a : Num, ∀ b : Num, a <= b → gcd((a, b - a)) == gcd((a, b)))"),
       t90,
@@ -1584,18 +1430,15 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let gcd_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_SUB")
-
-///|
 /// `GCD_SUB`
 pub fn gcd_sub() -> @kernel.Thm {
-  gcd_sub_c.get()
+  thm_store.get("GCD_SUB")
 }
 
 ///|
 /// DIVIDES_GCD_LEFT
 fn step_48() -> Unit raise {
-  divides_gcd_left_c.set(
+  thm_store.set("DIVIDES_GCD_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(m, n) == (gcd((m, n)) == m)"),
       @int.number_tac,
@@ -1604,20 +1447,15 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let divides_gcd_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_GCD_LEFT",
-)
-
-///|
 /// `DIVIDES_GCD_LEFT`
 pub fn divides_gcd_left() -> @kernel.Thm {
-  divides_gcd_left_c.get()
+  thm_store.get("DIVIDES_GCD_LEFT")
 }
 
 ///|
 /// DIVIDES_GCD_RIGHT
 fn step_49() -> Unit raise {
-  divides_gcd_right_c.set(
+  thm_store.set("DIVIDES_GCD_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(n, m) == (gcd((m, n)) == n)"),
       @int.number_tac,
@@ -1626,20 +1464,15 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let divides_gcd_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_GCD_RIGHT",
-)
-
-///|
 /// `DIVIDES_GCD_RIGHT`
 pub fn divides_gcd_right() -> @kernel.Thm {
-  divides_gcd_right_c.get()
+  thm_store.get("DIVIDES_GCD_RIGHT")
 }
 
 ///|
 /// GCD_COPRIME_LMUL
 fn step_50() -> Unit raise {
-  gcd_coprime_lmul_c.set(
+  thm_store.set("GCD_COPRIME_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, b)) → gcd((a * b, c)) == gcd((a, c)) * gcd((b, c))"),
       @int.number_tac,
@@ -1648,20 +1481,15 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let gcd_coprime_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_COPRIME_LMUL",
-)
-
-///|
 /// `GCD_COPRIME_LMUL`
 pub fn gcd_coprime_lmul() -> @kernel.Thm {
-  gcd_coprime_lmul_c.get()
+  thm_store.get("GCD_COPRIME_LMUL")
 }
 
 ///|
 /// GCD_COPRIME_RMUL
 fn step_51() -> Unit raise {
-  gcd_coprime_rmul_c.set(
+  thm_store.set("GCD_COPRIME_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, b)) → gcd((c, a * b)) == gcd((c, a)) * gcd((c, b))"),
       @int.number_tac,
@@ -1670,20 +1498,15 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let gcd_coprime_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_COPRIME_RMUL",
-)
-
-///|
 /// `GCD_COPRIME_RMUL`
 pub fn gcd_coprime_rmul() -> @kernel.Thm {
-  gcd_coprime_rmul_c.get()
+  thm_store.get("GCD_COPRIME_RMUL")
 }
 
 ///|
 /// DIVIDES_LMUL_GCD
 fn step_52() -> Unit raise {
-  divides_lmul_gcd_c.set(
+  thm_store.set("DIVIDES_LMUL_GCD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, gcd((d, a)) * b) == divides(d, a * b)) && (∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, gcd((a, d)) * b) == divides(d, a * b))"),
       @int.number_tac,
@@ -1692,20 +1515,15 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let divides_lmul_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_LMUL_GCD",
-)
-
-///|
 /// `DIVIDES_LMUL_GCD`
 pub fn divides_lmul_gcd() -> @kernel.Thm {
-  divides_lmul_gcd_c.get()
+  thm_store.get("DIVIDES_LMUL_GCD")
 }
 
 ///|
 /// DIVIDES_RMUL_GCD
 fn step_53() -> Unit raise {
-  divides_rmul_gcd_c.set(
+  thm_store.set("DIVIDES_RMUL_GCD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a * gcd((d, b))) == divides(d, a * b)) && (∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a * gcd((b, d))) == divides(d, a * b))"),
       @int.number_tac,
@@ -1714,20 +1532,15 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let divides_rmul_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_RMUL_GCD",
-)
-
-///|
 /// `DIVIDES_RMUL_GCD`
 pub fn divides_rmul_gcd() -> @kernel.Thm {
-  divides_rmul_gcd_c.get()
+  thm_store.get("DIVIDES_RMUL_GCD")
 }
 
 ///|
 /// GCD_MUL_COPRIME
 fn step_54() -> Unit raise {
-  gcd_mul_coprime_c.set(
+  thm_store.set("GCD_MUL_COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, b)) → gcd((a, b * c)) == gcd((a, c))) && (∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, c)) → gcd((a, b * c)) == gcd((a, b))) && (∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((b, c)) → gcd((a, b * c)) == gcd((a, b)) * gcd((a, c))) && (∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, c)) → gcd((a * b, c)) == gcd((b, c))) && (∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((b, c)) → gcd((a * b, c)) == gcd((a, c))) && (∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, b)) → gcd((a * b, c)) == gcd((a, c)) * gcd((b, c)))"),
       @int.number_tac,
@@ -1736,20 +1549,15 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let gcd_mul_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_MUL_COPRIME",
-)
-
-///|
 /// `GCD_MUL_COPRIME`
 pub fn gcd_mul_coprime() -> @kernel.Thm {
-  gcd_mul_coprime_c.get()
+  thm_store.get("GCD_MUL_COPRIME")
 }
 
 ///|
 /// GCD_SYM
 fn step_55() -> Unit raise {
-  gcd_sym_c.set(
+  thm_store.set("GCD_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, gcd((a, b)) == gcd((b, a))"),
       @int.number_tac,
@@ -1758,18 +1566,15 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let gcd_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_SYM")
-
-///|
 /// `GCD_SYM`
 pub fn gcd_sym() -> @kernel.Thm {
-  gcd_sym_c.get()
+  thm_store.get("GCD_SYM")
 }
 
 ///|
 /// GCD_ASSOC
 fn step_56() -> Unit raise {
-  gcd_assoc_c.set(
+  thm_store.set("GCD_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, gcd((a, gcd((b, c)))) == gcd((gcd((a, b)), c))"),
       @int.number_tac,
@@ -1778,18 +1583,15 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let gcd_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_ASSOC")
-
-///|
 /// `GCD_ASSOC`
 pub fn gcd_assoc() -> @kernel.Thm {
-  gcd_assoc_c.get()
+  thm_store.get("GCD_ASSOC")
 }
 
 ///|
 /// GCD_LMUL
 fn step_57() -> Unit raise {
-  gcd_lmul_c.set(
+  thm_store.set("GCD_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, gcd((c * a, c * b)) == c * gcd((a, b))"),
       @int.number_tac,
@@ -1798,18 +1600,15 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let gcd_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_LMUL")
-
-///|
 /// `GCD_LMUL`
 pub fn gcd_lmul() -> @kernel.Thm {
-  gcd_lmul_c.get()
+  thm_store.get("GCD_LMUL")
 }
 
 ///|
 /// GCD_RMUL
 fn step_58() -> Unit raise {
-  gcd_rmul_c.set(
+  thm_store.set("GCD_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, gcd((a * c, b * c)) == c * gcd((a, b))"),
       @int.number_tac,
@@ -1818,18 +1617,15 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let gcd_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_RMUL")
-
-///|
 /// `GCD_RMUL`
 pub fn gcd_rmul() -> @kernel.Thm {
-  gcd_rmul_c.get()
+  thm_store.get("GCD_RMUL")
 }
 
 ///|
 /// GCD_BEZOUT_SUM
 fn step_59() -> Unit raise {
-  gcd_bezout_sum_c.set(
+  thm_store.set("GCD_BEZOUT_SUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ d : Num, ∀ x : Num, ∀ y : Num, a * x + b * y == d → divides(gcd((a, b)), d)"),
       @int.number_tac,
@@ -1838,18 +1634,15 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let gcd_bezout_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_BEZOUT_SUM")
-
-///|
 /// `GCD_BEZOUT_SUM`
 pub fn gcd_bezout_sum() -> @kernel.Thm {
-  gcd_bezout_sum_c.get()
+  thm_store.get("GCD_BEZOUT_SUM")
 }
 
 ///|
 /// GCD_COPRIME_DIVIDES_LMUL
 fn step_60() -> Unit raise {
-  gcd_coprime_divides_lmul_c.set(
+  thm_store.set("GCD_COPRIME_DIVIDES_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, b)) && divides(a, c) → gcd((a * b, c)) == a * gcd((b, c))"),
       @int.number_tac,
@@ -1858,14 +1651,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let gcd_coprime_divides_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_COPRIME_DIVIDES_LMUL",
-)
-
-///|
 /// `GCD_COPRIME_DIVIDES_LMUL`
 pub fn gcd_coprime_divides_lmul() -> @kernel.Thm {
-  gcd_coprime_divides_lmul_c.get()
+  thm_store.get("GCD_COPRIME_DIVIDES_LMUL")
 }
 
 ///|
@@ -1876,7 +1664,7 @@ fn step_61() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([gcd_sym()])),
     t91,
   )
-  gcd_coprime_divides_rmul_c.set(
+  thm_store.set("GCD_COPRIME_DIVIDES_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((b, c)) && divides(b, a) → gcd((a, b * c)) == b * gcd((a, c))"),
       t92,
@@ -1885,14 +1673,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let gcd_coprime_divides_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_COPRIME_DIVIDES_RMUL",
-)
-
-///|
 /// `GCD_COPRIME_DIVIDES_RMUL`
 pub fn gcd_coprime_divides_rmul() -> @kernel.Thm {
-  gcd_coprime_divides_rmul_c.get()
+  thm_store.get("GCD_COPRIME_DIVIDES_RMUL")
 }
 
 ///|
@@ -1927,7 +1710,7 @@ fn step_62() -> Unit raise {
     ),
     t97,
   )
-  gcd_unique_c.set(
+  thm_store.set("GCD_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, ((divides(d, a) && divides(d, b)) && (∀ e : Num, divides(e, a) && divides(e, b) → divides(e, d))) == (d == gcd((a, b)))"),
       t98,
@@ -1936,12 +1719,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let gcd_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_UNIQUE")
-
-///|
 /// `GCD_UNIQUE`
 pub fn gcd_unique() -> @kernel.Thm {
-  gcd_unique_c.get()
+  thm_store.get("GCD_UNIQUE")
 }
 
 ///|
@@ -1954,7 +1734,7 @@ fn step_63() -> Unit raise {
     ),
     t99,
   )
-  gcd_eq_c.set(
+  thm_store.set("GCD_EQ",
     @tactics.prove(
       @term_syntax.parse_term("(∀ d : Num, (divides(d, (x : Num)) && divides(d, (y : Num))) == (divides(d, (u : Num)) && divides(d, (v : Num)))) → gcd((x, y)) == gcd((u, v))"),
       t100,
@@ -1963,12 +1743,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let gcd_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_EQ")
-
-///|
 /// `GCD_EQ`
 pub fn gcd_eq() -> @kernel.Thm {
-  gcd_eq_c.get()
+  thm_store.get("GCD_EQ")
 }
 
 ///|
@@ -2232,7 +2009,7 @@ fn step_64() -> Unit raise {
     ),
     t129,
   )
-  bezout_gcd_strong_c.set(
+  thm_store.set("BEZOUT_GCD_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, !(a == 0) → (∃ x : Num, ∃ y : Num, a * x == b * y + gcd((a, b)))"),
       t130,
@@ -2241,21 +2018,16 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let bezout_gcd_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BEZOUT_GCD_STRONG",
-)
-
-///|
 /// `BEZOUT_GCD_STRONG`
 pub fn bezout_gcd_strong() -> @kernel.Thm {
-  bezout_gcd_strong_c.get()
+  thm_store.get("BEZOUT_GCD_STRONG")
 }
 
 ///|
 /// BEZOUT_ADD_STRONG
 fn step_65() -> Unit raise {
   let t131 = @meson.meson_tac(@list.List([bezout_gcd_strong(), @int.gcd()]))
-  bezout_add_strong_c.set(
+  thm_store.set("BEZOUT_ADD_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, !(a == 0) → (∃ d : Num, ∃ x : Num, ∃ y : Num, divides(d, a) && divides(d, b) && a * x == b * y + d)"),
       t131,
@@ -2264,14 +2036,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let bezout_add_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BEZOUT_ADD_STRONG",
-)
-
-///|
 /// `BEZOUT_ADD_STRONG`
 pub fn bezout_add_strong() -> @kernel.Thm {
-  bezout_add_strong_c.get()
+  thm_store.get("BEZOUT_ADD_STRONG")
 }
 
 ///|
@@ -2352,7 +2119,7 @@ fn step_66() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  bezout_gcd_c.set(
+  thm_store.set("BEZOUT_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∃ x : Num, ∃ y : Num, a * x - b * y == gcd((a, b)) || b * x - a * y == gcd((a, b))"),
       t144,
@@ -2361,12 +2128,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let bezout_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEZOUT_GCD")
-
-///|
 /// `BEZOUT_GCD`
 pub fn bezout_gcd() -> @kernel.Thm {
-  bezout_gcd_c.get()
+  thm_store.get("BEZOUT_GCD")
 }
 
 ///|
@@ -2391,7 +2155,7 @@ fn step_67() -> Unit raise {
     ),
     t147,
   )
-  bezout_add_c.set(
+  thm_store.set("BEZOUT_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∃ d : Num, ∃ x : Num, ∃ y : Num, (divides(d, a) && divides(d, b)) && (a * x == b * y + d || b * x == a * y + d)"),
       t148,
@@ -2400,19 +2164,16 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let bezout_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEZOUT_ADD")
-
-///|
 /// `BEZOUT_ADD`
 pub fn bezout_add() -> @kernel.Thm {
-  bezout_add_c.get()
+  thm_store.get("BEZOUT_ADD")
 }
 
 ///|
 /// BEZOUT
 fn step_68() -> Unit raise {
   let t149 = @meson.meson_tac(@list.List([bezout_gcd(), @int.gcd()]))
-  bezout_c.set(
+  thm_store.set("BEZOUT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∃ d : Num, ∃ x : Num, ∃ y : Num, (divides(d, a) && divides(d, b)) && (a * x - b * y == d || b * x - a * y == d)"),
       t149,
@@ -2421,12 +2182,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let bezout_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEZOUT")
-
-///|
 /// `BEZOUT`
 pub fn bezout() -> @kernel.Thm {
-  bezout_c.get()
+  thm_store.get("BEZOUT")
 }
 
 ///|
@@ -2718,7 +2476,7 @@ fn step_69() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t177,
   )
-  gcd_bezout_c.set(
+  thm_store.set("GCD_BEZOUT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ d : Num, (∃ x : Num, ∃ y : Num, a * x - b * y == d || b * x - a * y == d) == divides(gcd((a, b)), d)"),
       t178,
@@ -2727,12 +2485,9 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let gcd_bezout_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_BEZOUT")
-
-///|
 /// `GCD_BEZOUT`
 pub fn gcd_bezout() -> @kernel.Thm {
-  gcd_bezout_c.get()
+  thm_store.get("GCD_BEZOUT")
 }
 
 ///|
@@ -2758,7 +2513,7 @@ fn step_70() -> Unit raise {
     ),
     t183,
   )
-  gcd_le_c.set(
+  thm_store.set("GCD_LE",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, (gcd((m, n)) <= m) == (m == 0 → n == 0)) && (∀ m : Num, ∀ n : Num, (gcd((m, n)) <= n) == (n == 0 → m == 0))"),
       t184,
@@ -2767,12 +2522,9 @@ fn step_70() -> Unit raise {
 }
 
 ///|
-let gcd_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_LE")
-
-///|
 /// `GCD_LE`
 pub fn gcd_le() -> @kernel.Thm {
-  gcd_le_c.get()
+  thm_store.get("GCD_LE")
 }
 
 ///|
@@ -2817,7 +2569,7 @@ fn step_71() -> Unit raise {
     ),
     t193,
   )
-  gcd_le_min_eq_c.set(
+  thm_store.set("GCD_LE_MIN_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (gcd((m, n)) <= MIN(m, n)) == ((m == 0) == (n == 0))"),
       t194,
@@ -2826,19 +2578,16 @@ fn step_71() -> Unit raise {
 }
 
 ///|
-let gcd_le_min_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_LE_MIN_EQ")
-
-///|
 /// `GCD_LE_MIN_EQ`
 pub fn gcd_le_min_eq() -> @kernel.Thm {
-  gcd_le_min_eq_c.get()
+  thm_store.get("GCD_LE_MIN_EQ")
 }
 
 ///|
 /// GCD_LE_MIN
 fn step_72() -> Unit raise {
   let t195 = @simp.rewrite_tac(@list.List([gcd_le_min_eq()]))
-  gcd_le_min_c.set(
+  thm_store.set("GCD_LE_MIN",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m == 0) == (n == 0) → gcd((m, n)) <= MIN(m, n)"),
       t195,
@@ -2847,12 +2596,9 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let gcd_le_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_LE_MIN")
-
-///|
 /// `GCD_LE_MIN`
 pub fn gcd_le_min() -> @kernel.Thm {
-  gcd_le_min_c.get()
+  thm_store.get("GCD_LE_MIN")
 }
 
 ///|
@@ -2894,18 +2640,15 @@ fn step_73() -> Unit raise {
     ),
     t201,
   )
-  gcd_le_max_c.set(
+  thm_store.set("GCD_LE_MAX",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, gcd((m, n)) <= MAX(m, n)"), t202),
   )
 }
 
 ///|
-let gcd_le_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_LE_MAX")
-
-///|
 /// `GCD_LE_MAX`
 pub fn gcd_le_max() -> @kernel.Thm {
-  gcd_le_max_c.get()
+  thm_store.get("GCD_LE_MAX")
 }
 
 ///|
@@ -3024,7 +2767,7 @@ fn step_74() -> Unit raise {
     ),
     t213,
   )
-  coprime_c.set(
+  thm_store.set("COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) == (∀ d : Num, (divides(d, a) && divides(d, b)) == (d == 1))"),
       t214,
@@ -3033,12 +2776,9 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME")
-
-///|
 /// `COPRIME`
 pub fn coprime() -> @kernel.Thm {
-  coprime_c.get()
+  thm_store.get("COPRIME")
 }
 
 ///|
@@ -3048,7 +2788,7 @@ fn step_75() -> Unit raise {
     @simp.rewrite_tac(@list.List([@equal.gsym(@int.divides_one())])),
     @int.number_tac,
   )
-  coprime_gcd_c.set(
+  thm_store.set("COPRIME_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) == (gcd((a, b)) == 1)"),
       t215,
@@ -3057,18 +2797,15 @@ fn step_75() -> Unit raise {
 }
 
 ///|
-let coprime_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_GCD")
-
-///|
 /// `COPRIME_GCD`
 pub fn coprime_gcd() -> @kernel.Thm {
-  coprime_gcd_c.get()
+  thm_store.get("COPRIME_GCD")
 }
 
 ///|
 /// GCD_ONE
 fn step_76() -> Unit raise {
-  gcd_one_c.set(
+  thm_store.set("GCD_ONE",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) → gcd((a, b)) == 1"),
       @int.number_tac,
@@ -3077,18 +2814,15 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let gcd_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_ONE")
-
-///|
 /// `GCD_ONE`
 pub fn gcd_one() -> @kernel.Thm {
-  gcd_one_c.get()
+  thm_store.get("GCD_ONE")
 }
 
 ///|
 /// COPRIME_SYM
 fn step_77() -> Unit raise {
-  coprime_sym_c.set(
+  thm_store.set("COPRIME_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) == coprime((b, a))"),
       @int.number_tac,
@@ -3097,12 +2831,9 @@ fn step_77() -> Unit raise {
 }
 
 ///|
-let coprime_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_SYM")
-
-///|
 /// `COPRIME_SYM`
 pub fn coprime_sym() -> @kernel.Thm {
-  coprime_sym_c.get()
+  thm_store.get("COPRIME_SYM")
 }
 
 ///|
@@ -3111,7 +2842,7 @@ fn step_78() -> Unit raise {
   let t216 = @simp.rewrite_tac(
     @list.List([gcd_bezout(), @int.divides_one(), coprime_gcd()]),
   )
-  coprime_bezout_c.set(
+  thm_store.set("COPRIME_BEZOUT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) == (∃ x : Num, ∃ y : Num, a * x - b * y == 1 || b * x - a * y == 1)"),
       t216,
@@ -3120,18 +2851,15 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let coprime_bezout_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_BEZOUT")
-
-///|
 /// `COPRIME_BEZOUT`
 pub fn coprime_bezout() -> @kernel.Thm {
-  coprime_bezout_c.get()
+  thm_store.get("COPRIME_BEZOUT")
 }
 
 ///|
 /// COPRIME_DIVPROD
 fn step_79() -> Unit raise {
-  coprime_divprod_c.set(
+  thm_store.set("COPRIME_DIVPROD",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, divides(d, a * b) && coprime((d, a)) → divides(d, b)"),
       @int.number_tac,
@@ -3140,20 +2868,15 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let coprime_divprod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_DIVPROD",
-)
-
-///|
 /// `COPRIME_DIVPROD`
 pub fn coprime_divprod() -> @kernel.Thm {
-  coprime_divprod_c.get()
+  thm_store.get("COPRIME_DIVPROD")
 }
 
 ///|
 /// COPRIME_1
 fn step_80() -> Unit raise {
-  coprime_1_c.set(
+  thm_store.set("COPRIME_1",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, coprime((a, 1))) && (∀ a : Num, coprime((1, a)))"),
       @int.number_tac,
@@ -3162,18 +2885,15 @@ fn step_80() -> Unit raise {
 }
 
 ///|
-let coprime_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_1")
-
-///|
 /// `COPRIME_1`
 pub fn coprime_1() -> @kernel.Thm {
-  coprime_1_c.get()
+  thm_store.get("COPRIME_1")
 }
 
 ///|
 /// GCD_COPRIME
 fn step_81() -> Unit raise {
-  gcd_coprime_c.set(
+  thm_store.set("GCD_COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ a' : Num, ∀ b' : Num, !(gcd((a, b)) == 0) && a == a' * gcd((a, b)) && b == b' * gcd((a, b)) → coprime((a', b'))"),
       @int.number_tac,
@@ -3182,12 +2902,9 @@ fn step_81() -> Unit raise {
 }
 
 ///|
-let gcd_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_COPRIME")
-
-///|
 /// `GCD_COPRIME`
 pub fn gcd_coprime() -> @kernel.Thm {
-  gcd_coprime_c.get()
+  thm_store.get("GCD_COPRIME")
 }
 
 ///|
@@ -3365,7 +3082,7 @@ fn step_82() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t217),
     t236,
   )
-  gcd_coprime_exists_c.set(
+  thm_store.set("GCD_COPRIME_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∃ a' : Num, ∃ b' : Num, a == a' * gcd((a, b)) && b == b' * gcd((a, b)) && coprime((a', b'))"),
       t237,
@@ -3374,14 +3091,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let gcd_coprime_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_COPRIME_EXISTS",
-)
-
-///|
 /// `GCD_COPRIME_EXISTS`
 pub fn gcd_coprime_exists() -> @kernel.Thm {
-  gcd_coprime_exists_c.get()
+  thm_store.get("GCD_COPRIME_EXISTS")
 }
 
 ///|
@@ -3551,7 +3263,7 @@ fn step_83() -> Unit raise {
     ),
     @int.number_tac,
   )
-  coprime_divprod_iff_c.set(
+  thm_store.set("COPRIME_DIVPROD_IFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, !(d == 0) → (∀ b : Num, divides(d, a * b) → divides(d, b)) == coprime((d, a))"),
       t255,
@@ -3560,14 +3272,9 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let coprime_divprod_iff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_DIVPROD_IFF",
-)
-
-///|
 /// `COPRIME_DIVPROD_IFF`
 pub fn coprime_divprod_iff() -> @kernel.Thm {
-  coprime_divprod_iff_c.get()
+  thm_store.get("COPRIME_DIVPROD_IFF")
 }
 
 ///|
@@ -3667,7 +3374,7 @@ fn step_84() -> Unit raise {
     ),
     t265,
   )
-  cong_mult_lcancel_iff_c.set(
+  thm_store.set("CONG_MULT_LCANCEL_IFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(n == 0) → (∀ x : Num, ∀ y : Num, op_eq_eq(a * x, a * y, mod(n)) → op_eq_eq(x, y, mod(n))) == coprime((a, n))"),
       t266,
@@ -3676,14 +3383,9 @@ fn step_84() -> Unit raise {
 }
 
 ///|
-let cong_mult_lcancel_iff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONG_MULT_LCANCEL_IFF",
-)
-
-///|
 /// `CONG_MULT_LCANCEL_IFF`
 pub fn cong_mult_lcancel_iff() -> @kernel.Thm {
-  cong_mult_lcancel_iff_c.get()
+  thm_store.get("CONG_MULT_LCANCEL_IFF")
 }
 
 ///|
@@ -3694,7 +3396,7 @@ fn step_85() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@arith.mult_sym()])),
     t267,
   )
-  cong_mult_rcancel_iff_c.set(
+  thm_store.set("CONG_MULT_RCANCEL_IFF",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, !(n == 0) → (∀ x : Num, ∀ y : Num, op_eq_eq(x * a, y * a, mod(n)) → op_eq_eq(x, y, mod(n))) == coprime((a, n))"),
       t268,
@@ -3703,20 +3405,15 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let cong_mult_rcancel_iff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONG_MULT_RCANCEL_IFF",
-)
-
-///|
 /// `CONG_MULT_RCANCEL_IFF`
 pub fn cong_mult_rcancel_iff() -> @kernel.Thm {
-  cong_mult_rcancel_iff_c.get()
+  thm_store.get("CONG_MULT_RCANCEL_IFF")
 }
 
 ///|
 /// COPRIME_0
 fn step_86() -> Unit raise {
-  coprime_0_c.set(
+  thm_store.set("COPRIME_0",
     @tactics.prove(
       @term_syntax.parse_term("(∀ d : Num, coprime((d, 0)) == (d == 1)) && (∀ d : Num, coprime((0, d)) == (d == 1))"),
       @int.number_tac,
@@ -3725,18 +3422,15 @@ fn step_86() -> Unit raise {
 }
 
 ///|
-let coprime_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_0")
-
-///|
 /// `COPRIME_0`
 pub fn coprime_0() -> @kernel.Thm {
-  coprime_0_c.get()
+  thm_store.get("COPRIME_0")
 }
 
 ///|
 /// COPRIME_MUL
 fn step_87() -> Unit raise {
-  coprime_mul_c.set(
+  thm_store.set("COPRIME_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, coprime((d, a)) && coprime((d, b)) → coprime((d, a * b))"),
       @int.number_tac,
@@ -3745,18 +3439,15 @@ fn step_87() -> Unit raise {
 }
 
 ///|
-let coprime_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_MUL")
-
-///|
 /// `COPRIME_MUL`
 pub fn coprime_mul() -> @kernel.Thm {
-  coprime_mul_c.get()
+  thm_store.get("COPRIME_MUL")
 }
 
 ///|
 /// COPRIME_LMUL2
 fn step_88() -> Unit raise {
-  coprime_lmul2_c.set(
+  thm_store.set("COPRIME_LMUL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, coprime((d, a * b)) → coprime((d, b))"),
       @int.number_tac,
@@ -3765,18 +3456,15 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let coprime_lmul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_LMUL2")
-
-///|
 /// `COPRIME_LMUL2`
 pub fn coprime_lmul2() -> @kernel.Thm {
-  coprime_lmul2_c.get()
+  thm_store.get("COPRIME_LMUL2")
 }
 
 ///|
 /// COPRIME_RMUL2
 fn step_89() -> Unit raise {
-  coprime_rmul2_c.set(
+  thm_store.set("COPRIME_RMUL2",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, coprime((d, a * b)) → coprime((d, a))"),
       @int.number_tac,
@@ -3785,18 +3473,15 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let coprime_rmul2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_RMUL2")
-
-///|
 /// `COPRIME_RMUL2`
 pub fn coprime_rmul2() -> @kernel.Thm {
-  coprime_rmul2_c.get()
+  thm_store.get("COPRIME_RMUL2")
 }
 
 ///|
 /// COPRIME_LMUL
 fn step_90() -> Unit raise {
-  coprime_lmul_c.set(
+  thm_store.set("COPRIME_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, coprime((a * b, d)) == (coprime((a, d)) && coprime((b, d)))"),
       @int.number_tac,
@@ -3805,18 +3490,15 @@ fn step_90() -> Unit raise {
 }
 
 ///|
-let coprime_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_LMUL")
-
-///|
 /// `COPRIME_LMUL`
 pub fn coprime_lmul() -> @kernel.Thm {
-  coprime_lmul_c.get()
+  thm_store.get("COPRIME_LMUL")
 }
 
 ///|
 /// COPRIME_RMUL
 fn step_91() -> Unit raise {
-  coprime_rmul_c.set(
+  thm_store.set("COPRIME_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ a : Num, ∀ b : Num, coprime((d, a * b)) == (coprime((d, a)) && coprime((d, b)))"),
       @int.number_tac,
@@ -3825,12 +3507,9 @@ fn step_91() -> Unit raise {
 }
 
 ///|
-let coprime_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_RMUL")
-
-///|
 /// `COPRIME_RMUL`
 pub fn coprime_rmul() -> @kernel.Thm {
-  coprime_rmul_c.get()
+  thm_store.get("COPRIME_RMUL")
 }
 
 ///|
@@ -3863,7 +3542,7 @@ fn step_92() -> Unit raise {
     ),
     t273,
   )
-  coprime_exp_c.set(
+  thm_store.set("COPRIME_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ d : Num, coprime((d, a)) → coprime((d, EXP(a, n)))"),
       t274,
@@ -3872,12 +3551,9 @@ fn step_92() -> Unit raise {
 }
 
 ///|
-let coprime_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_EXP")
-
-///|
 /// `COPRIME_EXP`
 pub fn coprime_exp() -> @kernel.Thm {
-  coprime_exp_c.get()
+  thm_store.get("COPRIME_EXP")
 }
 
 ///|
@@ -3907,7 +3583,7 @@ fn step_93() -> Unit raise {
     ),
     t279,
   )
-  coprime_exp_imp_c.set(
+  thm_store.set("COPRIME_EXP_IMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, coprime((a, b)) → coprime((EXP(a, n), EXP(b, n)))"),
       t280,
@@ -3916,14 +3592,9 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let coprime_exp_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_EXP_IMP",
-)
-
-///|
 /// `COPRIME_EXP_IMP`
 pub fn coprime_exp_imp() -> @kernel.Thm {
-  coprime_exp_imp_c.get()
+  thm_store.get("COPRIME_EXP_IMP")
 }
 
 ///|
@@ -3958,7 +3629,7 @@ fn step_94() -> Unit raise {
     ),
     t285,
   )
-  coprime_rexp_c.set(
+  thm_store.set("COPRIME_REXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ k : Num, coprime((m, EXP(n, k))) == (coprime((m, n)) || k == 0)"),
       t286,
@@ -3967,12 +3638,9 @@ fn step_94() -> Unit raise {
 }
 
 ///|
-let coprime_rexp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_REXP")
-
-///|
 /// `COPRIME_REXP`
 pub fn coprime_rexp() -> @kernel.Thm {
-  coprime_rexp_c.get()
+  thm_store.get("COPRIME_REXP")
 }
 
 ///|
@@ -3983,7 +3651,7 @@ fn step_95() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([coprime_sym()])),
     t287,
   )
-  coprime_lexp_c.set(
+  thm_store.set("COPRIME_LEXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ k : Num, coprime((EXP(m, k), n)) == (coprime((m, n)) || k == 0)"),
       t288,
@@ -3992,12 +3660,9 @@ fn step_95() -> Unit raise {
 }
 
 ///|
-let coprime_lexp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_LEXP")
-
-///|
 /// `COPRIME_LEXP`
 pub fn coprime_lexp() -> @kernel.Thm {
-  coprime_lexp_c.get()
+  thm_store.get("COPRIME_LEXP")
 }
 
 ///|
@@ -4006,7 +3671,7 @@ fn step_96() -> Unit raise {
   let t289 = @simp.rewrite_tac(
     @list.List([coprime_rexp(), coprime_lexp(), @theorems.disj_aci()]),
   )
-  coprime_exp2_c.set(
+  thm_store.set("COPRIME_EXP2",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ k : Num, coprime((EXP(m, k), EXP(n, k))) == (coprime((m, n)) || k == 0)"),
       t289,
@@ -4015,19 +3680,16 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let coprime_exp2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_EXP2")
-
-///|
 /// `COPRIME_EXP2`
 pub fn coprime_exp2() -> @kernel.Thm {
-  coprime_exp2_c.get()
+  thm_store.get("COPRIME_EXP2")
 }
 
 ///|
 /// COPRIME_EXP2_SUC
 fn step_97() -> Unit raise {
   let t290 = @simp.rewrite_tac(@list.List([coprime_exp2(), @nums.not_suc()]))
-  coprime_exp2_suc_c.set(
+  thm_store.set("COPRIME_EXP2_SUC",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, coprime((EXP(a, SUC(n)), EXP(b, SUC(n)))) == coprime((a, b))"),
       t290,
@@ -4036,14 +3698,9 @@ fn step_97() -> Unit raise {
 }
 
 ///|
-let coprime_exp2_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_EXP2_SUC",
-)
-
-///|
 /// `COPRIME_EXP2_SUC`
 pub fn coprime_exp2_suc() -> @kernel.Thm {
-  coprime_exp2_suc_c.get()
+  thm_store.get("COPRIME_EXP2_SUC")
 }
 
 ///|
@@ -4097,7 +3754,7 @@ fn step_98() -> Unit raise {
     ),
     t301,
   )
-  coprime_nproduct_eq_c.set(
+  thm_store.set("COPRIME_NPRODUCT_EQ",
     @tactics.prove(
       @term_syntax.parse_term("(∀ f : (A) -> Num, ∀ a : Num, ∀ s : (A) -> Bool, FINITE(s) → coprime((a, nproduct(s, f))) == (∀ i : A, IN(i, s) → coprime((a, f(i))))) && (∀ f : (A) -> Num, ∀ b : Num, ∀ s : (A) -> Bool, FINITE(s) → coprime((nproduct(s, f), b)) == (∀ i : A, IN(i, s) → coprime((f(i), b))))"),
       t302,
@@ -4106,21 +3763,16 @@ fn step_98() -> Unit raise {
 }
 
 ///|
-let coprime_nproduct_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_NPRODUCT_EQ",
-)
-
-///|
 /// `COPRIME_NPRODUCT_EQ`
 pub fn coprime_nproduct_eq() -> @kernel.Thm {
-  coprime_nproduct_eq_c.get()
+  thm_store.get("COPRIME_NPRODUCT_EQ")
 }
 
 ///|
 /// COPRIME_NPRODUCT
 fn step_99() -> Unit raise {
   let t303 = @simp.simp_tac(@list.List([coprime_nproduct_eq()]))
-  coprime_nproduct_c.set(
+  thm_store.set("COPRIME_NPRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, ∀ n : Num, FINITE(s) && (∀ x : _, IN(x, s) → coprime((n, (a : (_) -> Num)(x)))) → coprime((n, nproduct(s, a)))"),
       t303,
@@ -4129,20 +3781,15 @@ fn step_99() -> Unit raise {
 }
 
 ///|
-let coprime_nproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_NPRODUCT",
-)
-
-///|
 /// `COPRIME_NPRODUCT`
 pub fn coprime_nproduct() -> @kernel.Thm {
-  coprime_nproduct_c.get()
+  thm_store.get("COPRIME_NPRODUCT")
 }
 
 ///|
 /// COPRIME_DIVISORS
 fn step_100() -> Unit raise {
-  coprime_divisors_c.set(
+  thm_store.set("COPRIME_DIVISORS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ d : Num, ∀ e : Num, divides(d, a) && divides(e, b) && coprime((a, b)) → coprime((d, e))"),
       @int.number_tac,
@@ -4151,20 +3798,15 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let coprime_divisors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_DIVISORS",
-)
-
-///|
 /// `COPRIME_DIVISORS`
 pub fn coprime_divisors() -> @kernel.Thm {
-  coprime_divisors_c.get()
+  thm_store.get("COPRIME_DIVISORS")
 }
 
 ///|
 /// COPRIME_REFL
 fn step_101() -> Unit raise {
-  coprime_refl_c.set(
+  thm_store.set("COPRIME_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, coprime((n, n)) == (n == 1)"),
       @int.number_tac,
@@ -4173,29 +3815,23 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let coprime_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_REFL")
-
-///|
 /// `COPRIME_REFL`
 pub fn coprime_refl() -> @kernel.Thm {
-  coprime_refl_c.get()
+  thm_store.get("COPRIME_REFL")
 }
 
 ///|
 /// COPRIME_PLUS1
 fn step_102() -> Unit raise {
-  coprime_plus1_c.set(
+  thm_store.set("COPRIME_PLUS1",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, coprime((n + 1, n))"), @int.number_tac),
   )
 }
 
 ///|
-let coprime_plus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_PLUS1")
-
-///|
 /// `COPRIME_PLUS1`
 pub fn coprime_plus1() -> @kernel.Thm {
-  coprime_plus1_c.get()
+  thm_store.get("COPRIME_PLUS1")
 }
 
 ///|
@@ -4291,7 +3927,7 @@ fn step_103() -> Unit raise {
     ),
     t312,
   )
-  coprime_minus1_c.set(
+  thm_store.set("COPRIME_MINUS1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → coprime((n - 1, n))"),
       t313,
@@ -4300,12 +3936,9 @@ fn step_103() -> Unit raise {
 }
 
 ///|
-let coprime_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_MINUS1")
-
-///|
 /// `COPRIME_MINUS1`
 pub fn coprime_minus1() -> @kernel.Thm {
-  coprime_minus1_c.get()
+  thm_store.get("COPRIME_MINUS1")
 }
 
 ///|
@@ -4361,7 +3994,7 @@ fn step_104() -> Unit raise {
     ),
     t323,
   )
-  gcd_exp_c.set(
+  thm_store.set("GCD_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, gcd((EXP(a, n), EXP(b, n))) == EXP(gcd((a, b)), n)"),
       t324,
@@ -4370,12 +4003,9 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let gcd_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_EXP")
-
-///|
 /// `GCD_EXP`
 pub fn gcd_exp() -> @kernel.Thm {
-  gcd_exp_c.get()
+  thm_store.get("GCD_EXP")
 }
 
 ///|
@@ -4388,7 +4018,7 @@ fn step_105() -> Unit raise {
     ),
     t325,
   )
-  divides_exp2_rev_c.set(
+  thm_store.set("DIVIDES_EXP2_REV",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, divides(EXP(a, n), EXP(b, n)) && !(n == 0) → divides(a, b)"),
       t326,
@@ -4397,21 +4027,16 @@ fn step_105() -> Unit raise {
 }
 
 ///|
-let divides_exp2_rev_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_EXP2_REV",
-)
-
-///|
 /// `DIVIDES_EXP2_REV`
 pub fn divides_exp2_rev() -> @kernel.Thm {
-  divides_exp2_rev_c.get()
+  thm_store.get("DIVIDES_EXP2_REV")
 }
 
 ///|
 /// DIVIDES_EXP2_EQ
 fn step_106() -> Unit raise {
   let t327 = @meson.meson_tac(@list.List([divides_exp2_rev(), divides_exp()]))
-  divides_exp2_eq_c.set(
+  thm_store.set("DIVIDES_EXP2_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, !(n == 0) → divides(EXP(a, n), EXP(b, n)) == divides(a, b)"),
       t327,
@@ -4420,20 +4045,15 @@ fn step_106() -> Unit raise {
 }
 
 ///|
-let divides_exp2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_EXP2_EQ",
-)
-
-///|
 /// `DIVIDES_EXP2_EQ`
 pub fn divides_exp2_eq() -> @kernel.Thm {
-  divides_exp2_eq_c.get()
+  thm_store.get("DIVIDES_EXP2_EQ")
 }
 
 ///|
 /// DIVIDES_MUL
 fn step_107() -> Unit raise {
-  divides_mul_c.set(
+  thm_store.set("DIVIDES_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ r : Num, divides(m, r) && divides(n, r) && coprime((m, n)) → divides(m * n, r)"),
       @int.number_tac,
@@ -4442,12 +4062,9 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let divides_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_MUL")
-
-///|
 /// `DIVIDES_MUL`
 pub fn divides_mul() -> @kernel.Thm {
-  divides_mul_c.get()
+  thm_store.get("DIVIDES_MUL")
 }
 
 ///|
@@ -4555,7 +4172,7 @@ fn step_108() -> Unit raise {
     ),
     t342,
   )
-  division_decomp_c.set(
+  thm_store.set("DIVISION_DECOMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, divides(a, b * c) → (∃ b' : Num, ∃ c' : Num, a == b' * c' && divides(b', b) && divides(c', c))"),
       t343,
@@ -4564,14 +4181,9 @@ fn step_108() -> Unit raise {
 }
 
 ///|
-let division_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVISION_DECOMP",
-)
-
-///|
 /// `DIVISION_DECOMP`
 pub fn division_decomp() -> @kernel.Thm {
-  division_decomp_c.get()
+  thm_store.get("DIVISION_DECOMP")
 }
 
 ///|
@@ -4673,32 +4285,26 @@ fn step_109() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@int.prime()])), t351),
     t352,
   )
-  prime_0_c.set(@tactics.prove(@term_syntax.parse_term("!prime(0)"), t353))
+  thm_store.set("PRIME_0", @tactics.prove(@term_syntax.parse_term("!prime(0)"), t353))
 }
-
-///|
-let prime_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_0")
 
 ///|
 /// `PRIME_0`
 pub fn prime_0() -> @kernel.Thm {
-  prime_0_c.get()
+  thm_store.get("PRIME_0")
 }
 
 ///|
 /// PRIME_1
 fn step_110() -> Unit raise {
   let t354 = @simp.rewrite_tac(@list.List([@int.prime()]))
-  prime_1_c.set(@tactics.prove(@term_syntax.parse_term("!prime(1)"), t354))
+  thm_store.set("PRIME_1", @tactics.prove(@term_syntax.parse_term("!prime(1)"), t354))
 }
-
-///|
-let prime_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_1")
 
 ///|
 /// `PRIME_1`
 pub fn prime_1() -> @kernel.Thm {
-  prime_1_c.get()
+  thm_store.get("PRIME_1")
 }
 
 ///|
@@ -4722,7 +4328,7 @@ fn step_111() -> Unit raise {
     ),
     t357,
   )
-  prime_alt_c.set(
+  thm_store.set("PRIME_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) == (!(p == 0) && !(p == 1) && (∀ n : Num, 1 < n && n < p → !divides(n, p)))"),
       t358,
@@ -4731,12 +4337,9 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let prime_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_ALT")
-
-///|
 /// `PRIME_ALT`
 pub fn prime_alt() -> @kernel.Thm {
-  prime_alt_c.get()
+  thm_store.get("PRIME_ALT")
 }
 
 ///|
@@ -4746,16 +4349,13 @@ fn step_112() -> Unit raise {
     @simp.rewrite_tac(@list.List([prime_alt()])),
     @int.arith_tac,
   )
-  prime_2_c.set(@tactics.prove(@term_syntax.parse_term("prime(2)"), t359))
+  thm_store.set("PRIME_2", @tactics.prove(@term_syntax.parse_term("prime(2)"), t359))
 }
-
-///|
-let prime_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_2")
 
 ///|
 /// `PRIME_2`
 pub fn prime_2() -> @kernel.Thm {
-  prime_2_c.get()
+  thm_store.get("PRIME_2")
 }
 
 ///|
@@ -4766,7 +4366,7 @@ fn step_113() -> Unit raise {
     @simp.rewrite_tac(@list.List([@int.prime(), @int.coprime()])),
     t360,
   )
-  prime_coprime_strong_c.set(
+  thm_store.set("PRIME_COPRIME_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) → divides(p, n) || coprime((p, n))"),
       t361,
@@ -4775,21 +4375,16 @@ fn step_113() -> Unit raise {
 }
 
 ///|
-let prime_coprime_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_COPRIME_STRONG",
-)
-
-///|
 /// `PRIME_COPRIME_STRONG`
 pub fn prime_coprime_strong() -> @kernel.Thm {
-  prime_coprime_strong_c.get()
+  thm_store.get("PRIME_COPRIME_STRONG")
 }
 
 ///|
 /// PRIME_COPRIME
 fn step_114() -> Unit raise {
   let t362 = @meson.meson_tac(@list.List([prime_coprime_strong()]))
-  prime_coprime_c.set(
+  thm_store.set("PRIME_COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) → n == 1 || divides(p, n) || coprime((p, n))"),
       t362,
@@ -4798,19 +4393,16 @@ fn step_114() -> Unit raise {
 }
 
 ///|
-let prime_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_COPRIME")
-
-///|
 /// `PRIME_COPRIME`
 pub fn prime_coprime() -> @kernel.Thm {
-  prime_coprime_c.get()
+  thm_store.get("PRIME_COPRIME")
 }
 
 ///|
 /// PRIME_COPRIME_EQ
 fn step_115() -> Unit raise {
   let t363 = @simp.simp_tac(@list.List([@int.prime_coprime_eq_nondivisible()]))
-  prime_coprime_eq_c.set(
+  thm_store.set("PRIME_COPRIME_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, prime(p) → coprime((p, n)) == !divides(p, n)"),
       t363,
@@ -4819,21 +4411,16 @@ fn step_115() -> Unit raise {
 }
 
 ///|
-let prime_coprime_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_COPRIME_EQ",
-)
-
-///|
 /// `PRIME_COPRIME_EQ`
 pub fn prime_coprime_eq() -> @kernel.Thm {
-  prime_coprime_eq_c.get()
+  thm_store.get("PRIME_COPRIME_EQ")
 }
 
 ///|
 /// COPRIME_PRIME
 fn step_116() -> Unit raise {
   let t364 = @meson.meson_tac(@list.List([@int.coprime(), prime_1()]))
-  coprime_prime_c.set(
+  thm_store.set("COPRIME_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ b : Num, coprime((a, b)) → !(prime(p) && divides(p, a) && divides(p, b))"),
       t364,
@@ -4842,12 +4429,9 @@ fn step_116() -> Unit raise {
 }
 
 ///|
-let coprime_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_PRIME")
-
-///|
 /// `COPRIME_PRIME`
 pub fn coprime_prime() -> @kernel.Thm {
-  coprime_prime_c.get()
+  thm_store.get("COPRIME_PRIME")
 }
 
 ///|
@@ -4856,7 +4440,7 @@ fn step_117() -> Unit raise {
   let t365 = @meson.meson_tac(
     @list.List([prime_coprime_strong(), coprime_divprod()]),
   )
-  prime_divprod_c.set(
+  thm_store.set("PRIME_DIVPROD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) && divides(p, a * b) → divides(p, a) || divides(p, b)"),
       t365,
@@ -4865,12 +4449,9 @@ fn step_117() -> Unit raise {
 }
 
 ///|
-let prime_divprod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_DIVPROD")
-
-///|
 /// `PRIME_DIVPROD`
 pub fn prime_divprod() -> @kernel.Thm {
-  prime_divprod_c.get()
+  thm_store.get("PRIME_DIVPROD")
 }
 
 ///|
@@ -4879,7 +4460,7 @@ fn step_118() -> Unit raise {
   let t366 = @meson.meson_tac(
     @list.List([prime_divprod(), divides_lmul(), divides_rmul()]),
   )
-  prime_divprod_eq_c.set(
+  thm_store.set("PRIME_DIVPROD_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) → divides(p, a * b) == (divides(p, a) || divides(p, b))"),
       t366,
@@ -4888,14 +4469,9 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let prime_divprod_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVPROD_EQ",
-)
-
-///|
 /// `PRIME_DIVPROD_EQ`
 pub fn prime_divprod_eq() -> @kernel.Thm {
-  prime_divprod_eq_c.get()
+  thm_store.get("PRIME_DIVPROD_EQ")
 }
 
 ///|
@@ -4929,7 +4505,7 @@ fn step_119() -> Unit raise {
     ),
     t368,
   )
-  prime_int_divprod_eq_c.set(
+  thm_store.set("PRIME_INT_DIVPROD_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Int, ∀ b : Int, prime(p) → divides(int_of_num(p), a * b) == (divides(int_of_num(p), a) || divides(int_of_num(p), b))"),
       t369,
@@ -4938,14 +4514,9 @@ fn step_119() -> Unit raise {
 }
 
 ///|
-let prime_int_divprod_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_INT_DIVPROD_EQ",
-)
-
-///|
 /// `PRIME_INT_DIVPROD_EQ`
 pub fn prime_int_divprod_eq() -> @kernel.Thm {
-  prime_int_divprod_eq_c.get()
+  thm_store.get("PRIME_INT_DIVPROD_EQ")
 }
 
 ///|
@@ -4960,18 +4531,15 @@ fn step_120() -> Unit raise {
     ),
     t370,
   )
-  prime_ge_2_c.set(
+  thm_store.set("PRIME_GE_2",
     @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → 2 <= p"), t371),
   )
 }
 
 ///|
-let prime_ge_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_GE_2")
-
-///|
 /// `PRIME_GE_2`
 pub fn prime_ge_2() -> @kernel.Thm {
-  prime_ge_2_c.get()
+  thm_store.get("PRIME_GE_2")
 }
 
 ///|
@@ -5103,7 +4671,7 @@ fn step_121() -> Unit raise {
     ),
     t387,
   )
-  prime_factor_c.set(
+  thm_store.set("PRIME_FACTOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 1) → (∃ p : Num, prime(p) && divides(p, n))"),
       t388,
@@ -5112,12 +4680,9 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let prime_factor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_FACTOR")
-
-///|
 /// `PRIME_FACTOR`
 pub fn prime_factor() -> @kernel.Thm {
-  prime_factor_c.get()
+  thm_store.get("PRIME_FACTOR")
 }
 
 ///|
@@ -5404,7 +4969,7 @@ fn step_122() -> Unit raise {
     ),
     t418,
   )
-  prime_c.set(
+  thm_store.set("PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) == (!(p == 0) && !(p == 1) && (∀ m : Num, 0 < m && m < p → coprime((p, m))))"),
       t419,
@@ -5413,12 +4978,9 @@ fn step_122() -> Unit raise {
 }
 
 ///|
-let prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME")
-
-///|
 /// `PRIME`
 pub fn prime() -> @kernel.Thm {
-  prime_c.get()
+  thm_store.get("PRIME")
 }
 
 ///|
@@ -5510,7 +5072,7 @@ fn step_123() -> Unit raise {
     ),
     t433,
   )
-  prime_prime_factor_c.set(
+  thm_store.set("PRIME_PRIME_FACTOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, prime(n) == (!(n == 1) && (∀ p : Num, prime(p) && divides(p, n) → p == n))"),
       t434,
@@ -5519,14 +5081,9 @@ fn step_123() -> Unit raise {
 }
 
 ///|
-let prime_prime_factor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_PRIME_FACTOR",
-)
-
-///|
 /// `PRIME_PRIME_FACTOR`
 pub fn prime_prime_factor() -> @kernel.Thm {
-  prime_prime_factor_c.get()
+  thm_store.get("PRIME_PRIME_FACTOR")
 }
 
 ///|
@@ -5669,7 +5226,7 @@ fn step_124() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  prime_factor_lt_c.set(
+  thm_store.set("PRIME_FACTOR_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ m : Num, ∀ p : Num, prime(p) && !(n == 0) && n == p * m → m < n"),
       t447,
@@ -5678,14 +5235,9 @@ fn step_124() -> Unit raise {
 }
 
 ///|
-let prime_factor_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_FACTOR_LT",
-)
-
-///|
 /// `PRIME_FACTOR_LT`
 pub fn prime_factor_lt() -> @kernel.Thm {
-  prime_factor_lt_c.get()
+  thm_store.get("PRIME_FACTOR_LT")
 }
 
 ///|
@@ -5794,7 +5346,7 @@ fn step_125() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t465,
   )
-  coprime_prime_eq_c.set(
+  thm_store.set("COPRIME_PRIME_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) == (∀ p : Num, !(prime(p) && divides(p, a) && divides(p, b)))"),
       t466,
@@ -5803,14 +5355,9 @@ fn step_125() -> Unit raise {
 }
 
 ///|
-let coprime_prime_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_PRIME_EQ",
-)
-
-///|
 /// `COPRIME_PRIME_EQ`
 pub fn coprime_prime_eq() -> @kernel.Thm {
-  coprime_prime_eq_c.get()
+  thm_store.get("COPRIME_PRIME_EQ")
 }
 
 ///|
@@ -5863,7 +5410,7 @@ fn step_126() -> Unit raise {
     ),
     t478,
   )
-  gcd_prime_cases_c.set(
+  thm_store.set("GCD_PRIME_CASES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : Num, ∀ n : Num, prime(p) → gcd((p, n)) == (if divides(p, n) { p } else { 1 })) && (∀ p : Num, ∀ n : Num, prime(p) → gcd((n, p)) == (if divides(p, n) { p } else { 1 }))"),
       t479,
@@ -5872,14 +5419,9 @@ fn step_126() -> Unit raise {
 }
 
 ///|
-let gcd_prime_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_PRIME_CASES",
-)
-
-///|
 /// `GCD_PRIME_CASES`
 pub fn gcd_prime_cases() -> @kernel.Thm {
-  gcd_prime_cases_c.get()
+  thm_store.get("GCD_PRIME_CASES")
 }
 
 ///|
@@ -5888,7 +5430,7 @@ fn step_127() -> Unit raise {
   let t480 = @simp.simp_tac(
     @list.List([gcd_prime_cases(), prime_2(), divides_2()]),
   )
-  gcd_2_cases_c.set(
+  thm_store.set("GCD_2_CASES",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, gcd((2, n)) == (if EVEN(n) { 2 } else { 1 })) && (∀ n : Num, gcd((n, 2)) == (if EVEN(n) { 2 } else { 1 }))"),
       t480,
@@ -5897,12 +5439,9 @@ fn step_127() -> Unit raise {
 }
 
 ///|
-let gcd_2_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD_2_CASES")
-
-///|
 /// `GCD_2_CASES`
 pub fn gcd_2_cases() -> @kernel.Thm {
-  gcd_2_cases_c.get()
+  thm_store.get("GCD_2_CASES")
 }
 
 ///|
@@ -5914,7 +5453,7 @@ fn step_128() -> Unit raise {
     @tactics.then_tac(@simp.simp_tac(@list.List([coprime_rexp()])), t481),
     t482,
   )
-  coprime_primepow_c.set(
+  thm_store.set("COPRIME_PRIMEPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ m : Num, prime(p) && !(k == 0) → coprime((m, EXP(p, k))) == !divides(p, m)"),
       t483,
@@ -5923,14 +5462,9 @@ fn step_128() -> Unit raise {
 }
 
 ///|
-let coprime_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_PRIMEPOW",
-)
-
-///|
 /// `COPRIME_PRIMEPOW`
 pub fn coprime_primepow() -> @kernel.Thm {
-  coprime_primepow_c.get()
+  thm_store.get("COPRIME_PRIMEPOW")
 }
 
 ///|
@@ -6098,7 +5632,7 @@ fn step_129() -> Unit raise {
     ),
     t497,
   )
-  coprime_bezout_strong_c.set(
+  thm_store.set("COPRIME_BEZOUT_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) && !(b == 1) → (∃ x : Num, ∃ y : Num, a * x == b * y + 1)"),
       t498,
@@ -6107,14 +5641,9 @@ fn step_129() -> Unit raise {
 }
 
 ///|
-let coprime_bezout_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_BEZOUT_STRONG",
-)
-
-///|
 /// `COPRIME_BEZOUT_STRONG`
 pub fn coprime_bezout_strong() -> @kernel.Thm {
-  coprime_bezout_strong_c.get()
+  thm_store.get("COPRIME_BEZOUT_STRONG")
 }
 
 ///|
@@ -6282,7 +5811,7 @@ fn step_130() -> Unit raise {
     ),
     t512,
   )
-  coprime_bezout_alt_c.set(
+  thm_store.set("COPRIME_BEZOUT_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, coprime((a, b)) && !(a == 0) → (∃ x : Num, ∃ y : Num, a * x == b * y + 1)"),
       t513,
@@ -6291,14 +5820,9 @@ fn step_130() -> Unit raise {
 }
 
 ///|
-let coprime_bezout_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_BEZOUT_ALT",
-)
-
-///|
 /// `COPRIME_BEZOUT_ALT`
 pub fn coprime_bezout_alt() -> @kernel.Thm {
-  coprime_bezout_alt_c.get()
+  thm_store.get("COPRIME_BEZOUT_ALT")
 }
 
 ///|
@@ -6312,7 +5836,7 @@ fn step_131() -> Unit raise {
       prime_1(),
     ]),
   )
-  bezout_prime_c.set(
+  thm_store.set("BEZOUT_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && !divides(p, a) → (∃ x : Num, ∃ y : Num, a * x == p * y + 1)"),
       t514,
@@ -6321,12 +5845,9 @@ fn step_131() -> Unit raise {
 }
 
 ///|
-let bezout_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEZOUT_PRIME")
-
-///|
 /// `BEZOUT_PRIME`
 pub fn bezout_prime() -> @kernel.Thm {
-  bezout_prime_c.get()
+  thm_store.get("BEZOUT_PRIME")
 }
 
 ///|
@@ -6479,7 +6000,7 @@ fn step_132() -> Unit raise {
     ),
     t531,
   )
-  prime_divexp_c.set(
+  thm_store.set("PRIME_DIVEXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ x : Num, prime(p) && divides(p, EXP(x, n)) → divides(p, x)"),
       t532,
@@ -6488,12 +6009,9 @@ fn step_132() -> Unit raise {
 }
 
 ///|
-let prime_divexp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_DIVEXP")
-
-///|
 /// `PRIME_DIVEXP`
 pub fn prime_divexp() -> @kernel.Thm {
-  prime_divexp_c.get()
+  thm_store.get("PRIME_DIVEXP")
 }
 
 ///|
@@ -6573,7 +6091,7 @@ fn step_133() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t538),
     t539,
   )
-  prime_divexp_n_c.set(
+  thm_store.set("PRIME_DIVEXP_N",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ x : Num, prime(p) && divides(p, EXP(x, n)) → divides(EXP(p, n), EXP(x, n))"),
       t540,
@@ -6582,12 +6100,9 @@ fn step_133() -> Unit raise {
 }
 
 ///|
-let prime_divexp_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_DIVEXP_N")
-
-///|
 /// `PRIME_DIVEXP_N`
 pub fn prime_divexp_n() -> @kernel.Thm {
-  prime_divexp_n_c.get()
+  thm_store.get("PRIME_DIVEXP_N")
 }
 
 ///|
@@ -6607,7 +6122,7 @@ fn step_134() -> Unit raise {
     ),
     t543,
   )
-  prime_divexp_eq_c.set(
+  thm_store.set("PRIME_DIVEXP_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ x : Num, prime(p) → divides(p, EXP(x, n)) == (divides(p, x) && !(n == 0))"),
       t544,
@@ -6616,20 +6131,15 @@ fn step_134() -> Unit raise {
 }
 
 ///|
-let prime_divexp_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVEXP_EQ",
-)
-
-///|
 /// `PRIME_DIVEXP_EQ`
 pub fn prime_divexp_eq() -> @kernel.Thm {
-  prime_divexp_eq_c.get()
+  thm_store.get("PRIME_DIVEXP_EQ")
 }
 
 ///|
 /// COPRIME_SOS
 fn step_135() -> Unit raise {
-  coprime_sos_c.set(
+  thm_store.set("COPRIME_SOS",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, coprime((x, y)) → coprime((x * y, EXP(x, 2) + EXP(y, 2)))"),
       @int.number_tac,
@@ -6638,30 +6148,24 @@ fn step_135() -> Unit raise {
 }
 
 ///|
-let coprime_sos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_SOS")
-
-///|
 /// `COPRIME_SOS`
 pub fn coprime_sos() -> @kernel.Thm {
-  coprime_sos_c.get()
+  thm_store.get("COPRIME_SOS")
 }
 
 ///|
 /// PRIME_IMP_NZ
 fn step_136() -> Unit raise {
   let t545 = @meson.meson_tac(@list.List([prime_0()]))
-  prime_imp_nz_c.set(
+  thm_store.set("PRIME_IMP_NZ",
     @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → !(p == 0)"), t545),
   )
 }
 
 ///|
-let prime_imp_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_IMP_NZ")
-
-///|
 /// `PRIME_IMP_NZ`
 pub fn prime_imp_nz() -> @kernel.Thm {
-  prime_imp_nz_c.get()
+  thm_store.get("PRIME_IMP_NZ")
 }
 
 ///|
@@ -6670,7 +6174,7 @@ fn step_137() -> Unit raise {
   let t546 = @meson.meson_tac(
     @list.List([@int.prime(), @int.coprime(), prime_1()]),
   )
-  distinct_prime_coprime_c.set(
+  thm_store.set("DISTINCT_PRIME_COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ q : Num, prime(p) && prime(q) && !(p == q) → coprime((p, q))"),
       t546,
@@ -6679,14 +6183,9 @@ fn step_137() -> Unit raise {
 }
 
 ///|
-let distinct_prime_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DISTINCT_PRIME_COPRIME",
-)
-
-///|
 /// `DISTINCT_PRIME_COPRIME`
 pub fn distinct_prime_coprime() -> @kernel.Thm {
-  distinct_prime_coprime_c.get()
+  thm_store.get("DISTINCT_PRIME_COPRIME")
 }
 
 ///|
@@ -6699,7 +6198,7 @@ fn step_138() -> Unit raise {
     @simp.rewrite_tac(@list.List([@int.coprime(), @int.prime()])),
     t547,
   )
-  prime_coprime_lt_c.set(
+  thm_store.set("PRIME_COPRIME_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ p : Num, prime(p) && 0 < x && x < p → coprime((x, p))"),
       t548,
@@ -6708,14 +6207,9 @@ fn step_138() -> Unit raise {
 }
 
 ///|
-let prime_coprime_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_COPRIME_LT",
-)
-
-///|
 /// `PRIME_COPRIME_LT`
 pub fn prime_coprime_lt() -> @kernel.Thm {
-  prime_coprime_lt_c.get()
+  thm_store.get("PRIME_COPRIME_LT")
 }
 
 ///|
@@ -6724,7 +6218,7 @@ fn step_139() -> Unit raise {
   let t549 = @meson.meson_tac(
     @list.List([divides_refl(), distinct_prime_coprime(), prime_coprime_eq()]),
   )
-  divides_prime_prime_c.set(
+  thm_store.set("DIVIDES_PRIME_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ q : Num, prime(p) && prime(q) → divides(p, q) == (p == q)"),
       t549,
@@ -6733,14 +6227,9 @@ fn step_139() -> Unit raise {
 }
 
 ///|
-let divides_prime_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_PRIME_PRIME",
-)
-
-///|
 /// `DIVIDES_PRIME_PRIME`
 pub fn divides_prime_prime() -> @kernel.Thm {
-  divides_prime_prime_c.get()
+  thm_store.get("DIVIDES_PRIME_PRIME")
 }
 
 ///|
@@ -6749,7 +6238,7 @@ fn step_140() -> Unit raise {
   let t550 = @meson.meson_tac(
     @list.List([prime_coprime_eq(), divides_prime_prime(), coprime_sym()]),
   )
-  coprime_prime_prime_c.set(
+  thm_store.set("COPRIME_PRIME_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ q : Num, prime(p) && prime(q) → coprime((p, q)) == !(p == q)"),
       t550,
@@ -6758,14 +6247,9 @@ fn step_140() -> Unit raise {
 }
 
 ///|
-let coprime_prime_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_PRIME_PRIME",
-)
-
-///|
 /// `COPRIME_PRIME_PRIME`
 pub fn coprime_prime_prime() -> @kernel.Thm {
-  coprime_prime_prime_c.get()
+  thm_store.get("COPRIME_PRIME_PRIME")
 }
 
 ///|
@@ -6825,7 +6309,7 @@ fn step_141() -> Unit raise {
     ),
     t556,
   )
-  divides_prime_exp_le_c.set(
+  thm_store.set("DIVIDES_PRIME_EXP_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ m : Num, ∀ n : Num, prime(p) && prime(q) → divides(EXP(p, m), EXP(q, n)) == (m == 0 || p == q && m <= n)"),
       t557,
@@ -6834,14 +6318,9 @@ fn step_141() -> Unit raise {
 }
 
 ///|
-let divides_prime_exp_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_PRIME_EXP_LE",
-)
-
-///|
 /// `DIVIDES_PRIME_EXP_LE`
 pub fn divides_prime_exp_le() -> @kernel.Thm {
-  divides_prime_exp_le_c.get()
+  thm_store.get("DIVIDES_PRIME_EXP_LE")
 }
 
 ///|
@@ -6864,7 +6343,7 @@ fn step_142() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  eq_prime_exp_c.set(
+  thm_store.set("EQ_PRIME_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ q : Num, ∀ m : Num, ∀ n : Num, prime(p) && prime(q) → (EXP(p, m) == EXP(q, n)) == (m == 0 && n == 0 || p == q && m == n)"),
       t563,
@@ -6873,12 +6352,9 @@ fn step_142() -> Unit raise {
 }
 
 ///|
-let eq_prime_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_PRIME_EXP")
-
-///|
 /// `EQ_PRIME_EXP`
 pub fn eq_prime_exp() -> @kernel.Thm {
-  eq_prime_exp_c.get()
+  thm_store.get("EQ_PRIME_EXP")
 }
 
 ///|
@@ -7024,18 +6500,15 @@ fn step_143() -> Unit raise {
     ),
     t575,
   )
-  prime_odd_c.set(
+  thm_store.set("PRIME_ODD",
     @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → p == 2 || ODD(p)"), t576),
   )
 }
 
 ///|
-let prime_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_ODD")
-
-///|
 /// `PRIME_ODD`
 pub fn prime_odd() -> @kernel.Thm {
-  prime_odd_c.get()
+  thm_store.get("PRIME_ODD")
 }
 
 ///|
@@ -7146,7 +6619,7 @@ fn step_144() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  odd_prime_c.set(
+  thm_store.set("ODD_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) → ODD(p) == (3 <= p)"),
       t588,
@@ -7155,12 +6628,9 @@ fn step_144() -> Unit raise {
 }
 
 ///|
-let odd_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_PRIME")
-
-///|
 /// `ODD_PRIME`
 pub fn odd_prime() -> @kernel.Thm {
-  odd_prime_c.get()
+  thm_store.get("ODD_PRIME")
 }
 
 ///|
@@ -7192,7 +6662,7 @@ fn step_145() -> Unit raise {
     ),
     t591,
   )
-  divides_fact_prime_c.set(
+  thm_store.set("DIVIDES_FACT_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) → (∀ n : Num, divides(p, FACT(n)) == (p <= n))"),
       t592,
@@ -7201,14 +6671,9 @@ fn step_145() -> Unit raise {
 }
 
 ///|
-let divides_fact_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_FACT_PRIME",
-)
-
-///|
 /// `DIVIDES_FACT_PRIME`
 pub fn divides_fact_prime() -> @kernel.Thm {
-  divides_fact_prime_c.get()
+  thm_store.get("DIVIDES_FACT_PRIME")
 }
 
 ///|
@@ -7223,7 +6688,7 @@ fn step_146() -> Unit raise {
     ),
     t594,
   )
-  eq_primepow_c.set(
+  thm_store.set("EQ_PRIMEPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, prime(p) → (EXP(p, m) == EXP(p, n)) == (m == n)"),
       t595,
@@ -7232,12 +6697,9 @@ fn step_146() -> Unit raise {
 }
 
 ///|
-let eq_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_PRIMEPOW")
-
-///|
 /// `EQ_PRIMEPOW`
 pub fn eq_primepow() -> @kernel.Thm {
-  eq_primepow_c.get()
+  thm_store.get("EQ_PRIMEPOW")
 }
 
 ///|
@@ -7269,7 +6731,7 @@ fn step_147() -> Unit raise {
     ),
     t603,
   )
-  coprime_2_c.set(
+  thm_store.set("COPRIME_2",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, coprime((2, n)) == ODD(n)) && (∀ n : Num, coprime((n, 2)) == ODD(n))"),
       t604,
@@ -7278,12 +6740,9 @@ fn step_147() -> Unit raise {
 }
 
 ///|
-let coprime_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_2")
-
-///|
 /// `COPRIME_2`
 pub fn coprime_2() -> @kernel.Thm {
-  coprime_2_c.get()
+  thm_store.get("COPRIME_2")
 }
 
 ///|
@@ -7381,7 +6840,7 @@ fn step_148() -> Unit raise {
     ),
     @int.number_tac,
   )
-  divides_exp_plus1_c.set(
+  thm_store.set("DIVIDES_EXP_PLUS1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, ODD(k) → divides(n + 1, EXP(n, k) + 1)"),
       t615,
@@ -7390,14 +6849,9 @@ fn step_148() -> Unit raise {
 }
 
 ///|
-let divides_exp_plus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_EXP_PLUS1",
-)
-
-///|
 /// `DIVIDES_EXP_PLUS1`
 pub fn divides_exp_plus1() -> @kernel.Thm {
-  divides_exp_plus1_c.get()
+  thm_store.get("DIVIDES_EXP_PLUS1")
 }
 
 ///|
@@ -7536,7 +6990,7 @@ fn step_149() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t616),
     t632,
   )
-  divides_exp_minus1_c.set(
+  thm_store.set("DIVIDES_EXP_MINUS1",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ n : Num, divides(n - 1, EXP(n, k) - 1)"),
       t633,
@@ -7545,14 +6999,9 @@ fn step_149() -> Unit raise {
 }
 
 ///|
-let divides_exp_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_EXP_MINUS1",
-)
-
-///|
 /// `DIVIDES_EXP_MINUS1`
 pub fn divides_exp_minus1() -> @kernel.Thm {
-  divides_exp_minus1_c.get()
+  thm_store.get("DIVIDES_EXP_MINUS1")
 }
 
 ///|
@@ -7574,7 +7023,7 @@ fn step_150() -> Unit raise {
     ),
     t635,
   )
-  prime_irreducible_c.set(
+  thm_store.set("PRIME_IRREDUCIBLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) == (p > 1 && (∀ a : Num, ∀ b : Num, divides(p, a * b) → divides(p, a) || divides(p, b)))"),
       t636,
@@ -7583,14 +7032,9 @@ fn step_150() -> Unit raise {
 }
 
 ///|
-let prime_irreducible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_IRREDUCIBLE",
-)
-
-///|
 /// `PRIME_IRREDUCIBLE`
 pub fn prime_irreducible() -> @kernel.Thm {
-  prime_irreducible_c.get()
+  thm_store.get("PRIME_IRREDUCIBLE")
 }
 
 ///|
@@ -7599,7 +7043,7 @@ fn step_151() -> Unit raise {
   let t637 = @meson.meson_tac(
     @list.List([coprime_divprod(), coprime_exp(), coprime_sym()]),
   )
-  coprime_exp_divprod_c.set(
+  thm_store.set("COPRIME_EXP_DIVPROD",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ n : Num, ∀ a : Num, ∀ b : Num, divides(EXP(d, n), a * b) && coprime((d, a)) → divides(EXP(d, n), b)"),
       t637,
@@ -7608,21 +7052,16 @@ fn step_151() -> Unit raise {
 }
 
 ///|
-let coprime_exp_divprod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_EXP_DIVPROD",
-)
-
-///|
 /// `COPRIME_EXP_DIVPROD`
 pub fn coprime_exp_divprod() -> @kernel.Thm {
-  coprime_exp_divprod_c.get()
+  thm_store.get("COPRIME_EXP_DIVPROD")
 }
 
 ///|
 /// PRIME_COPRIME_CASES
 fn step_152() -> Unit raise {
   let t638 = @meson.meson_tac(@list.List([coprime_prime(), prime_coprime_eq()]))
-  prime_coprime_cases_c.set(
+  thm_store.set("PRIME_COPRIME_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) && coprime((a, b)) → coprime((p, a)) || coprime((p, b))"),
       t638,
@@ -7631,14 +7070,9 @@ fn step_152() -> Unit raise {
 }
 
 ///|
-let prime_coprime_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_COPRIME_CASES",
-)
-
-///|
 /// `PRIME_COPRIME_CASES`
 pub fn prime_coprime_cases() -> @kernel.Thm {
-  prime_coprime_cases_c.get()
+  thm_store.get("PRIME_COPRIME_CASES")
 }
 
 ///|
@@ -7738,7 +7172,7 @@ fn step_153() -> Unit raise {
     ),
     t650,
   )
-  prime_divprod_pow_gen_c.set(
+  thm_store.set("PRIME_DIVPROD_POW_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) && !divides(p, gcd((a, b))) && divides(EXP(p, n), a * b) → divides(EXP(p, n), a) || divides(EXP(p, n), b)"),
       t651,
@@ -7747,14 +7181,9 @@ fn step_153() -> Unit raise {
 }
 
 ///|
-let prime_divprod_pow_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVPROD_POW_GEN",
-)
-
-///|
 /// `PRIME_DIVPROD_POW_GEN`
 pub fn prime_divprod_pow_gen() -> @kernel.Thm {
-  prime_divprod_pow_gen_c.get()
+  thm_store.get("PRIME_DIVPROD_POW_GEN")
 }
 
 ///|
@@ -7763,7 +7192,7 @@ fn step_154() -> Unit raise {
   let t652 = @meson.meson_tac(
     @list.List([prime_divprod_pow_gen(), divides_rmul(), divides_lmul()]),
   )
-  prime_divprod_pow_gen_eq_c.set(
+  thm_store.set("PRIME_DIVPROD_POW_GEN_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) && !divides(p, gcd((a, b))) → divides(EXP(p, n), a * b) == (divides(EXP(p, n), a) || divides(EXP(p, n), b))"),
       t652,
@@ -7772,14 +7201,9 @@ fn step_154() -> Unit raise {
 }
 
 ///|
-let prime_divprod_pow_gen_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVPROD_POW_GEN_EQ",
-)
-
-///|
 /// `PRIME_DIVPROD_POW_GEN_EQ`
 pub fn prime_divprod_pow_gen_eq() -> @kernel.Thm {
-  prime_divprod_pow_gen_eq_c.get()
+  thm_store.get("PRIME_DIVPROD_POW_GEN_EQ")
 }
 
 ///|
@@ -7788,7 +7212,7 @@ fn step_155() -> Unit raise {
   let t653 = @meson.meson_tac(
     @list.List([coprime_exp_divprod(), prime_coprime_cases(), @arith.mult_sym()]),
   )
-  prime_divprod_pow_c.set(
+  thm_store.set("PRIME_DIVPROD_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) && coprime((a, b)) && divides(EXP(p, n), a * b) → divides(EXP(p, n), a) || divides(EXP(p, n), b)"),
       t653,
@@ -7797,14 +7221,9 @@ fn step_155() -> Unit raise {
 }
 
 ///|
-let prime_divprod_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVPROD_POW",
-)
-
-///|
 /// `PRIME_DIVPROD_POW`
 pub fn prime_divprod_pow() -> @kernel.Thm {
-  prime_divprod_pow_c.get()
+  thm_store.get("PRIME_DIVPROD_POW")
 }
 
 ///|
@@ -7813,7 +7232,7 @@ fn step_156() -> Unit raise {
   let t654 = @meson.meson_tac(
     @list.List([prime_divprod_pow(), divides_rmul(), divides_lmul()]),
   )
-  prime_divprod_pow_eq_c.set(
+  thm_store.set("PRIME_DIVPROD_POW_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ a : Num, ∀ b : Num, prime(p) && coprime((a, b)) → divides(EXP(p, n), a * b) == (divides(EXP(p, n), a) || divides(EXP(p, n), b))"),
       t654,
@@ -7822,14 +7241,9 @@ fn step_156() -> Unit raise {
 }
 
 ///|
-let prime_divprod_pow_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVPROD_POW_EQ",
-)
-
-///|
 /// `PRIME_DIVPROD_POW_EQ`
 pub fn prime_divprod_pow_eq() -> @kernel.Thm {
-  prime_divprod_pow_eq_c.get()
+  thm_store.get("PRIME_DIVPROD_POW_EQ")
 }
 
 ///|
@@ -8068,7 +7482,7 @@ fn step_157() -> Unit raise {
     ),
     t684,
   )
-  prime_factor_induct_c.set(
+  thm_store.set("PRIME_FACTOR_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ p : Num, ∀ n : Num, prime(p) && !(n == 0) && P(n) → P(p * n)) → (∀ n : Num, P(n))"),
       t685,
@@ -8077,14 +7491,9 @@ fn step_157() -> Unit raise {
 }
 
 ///|
-let prime_factor_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_FACTOR_INDUCT",
-)
-
-///|
 /// `PRIME_FACTOR_INDUCT`
 pub fn prime_factor_induct() -> @kernel.Thm {
-  prime_factor_induct_c.get()
+  thm_store.get("PRIME_FACTOR_INDUCT")
 }
 
 ///|
@@ -8099,7 +7508,7 @@ fn step_158() -> Unit raise {
     ),
     t687,
   )
-  complete_factor_induct_c.set(
+  thm_store.set("COMPLETE_FACTOR_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && P(1) && (∀ p : Num, prime(p) → P(p)) && (∀ m : Num, ∀ n : Num, P(m) && P(n) → P(m * n)) → (∀ n : Num, P(n))"),
       t688,
@@ -8108,14 +7517,9 @@ fn step_158() -> Unit raise {
 }
 
 ///|
-let complete_factor_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COMPLETE_FACTOR_INDUCT",
-)
-
-///|
 /// `COMPLETE_FACTOR_INDUCT`
 pub fn complete_factor_induct() -> @kernel.Thm {
-  complete_factor_induct_c.get()
+  thm_store.get("COMPLETE_FACTOR_INDUCT")
 }
 
 ///|
@@ -8406,7 +7810,7 @@ fn step_159() -> Unit raise {
     ),
     t719,
   )
-  prime_factor_partition_c.set(
+  thm_store.set("PRIME_FACTOR_PARTITION",
     @tactics.prove(
       @term_syntax.parse_term("∀ Q : (Num) -> Bool, ∀ n : Num, !(n == 0) → (∃ n1 : Num, ∃ n2 : Num, n1 * n2 == n && (∀ p : Num, prime(p) && divides(p, n1) → Q(p)) && (∀ p : Num, prime(p) && divides(p, n2) → !Q(p)))"),
       t720,
@@ -8415,14 +7819,9 @@ fn step_159() -> Unit raise {
 }
 
 ///|
-let prime_factor_partition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_FACTOR_PARTITION",
-)
-
-///|
 /// `PRIME_FACTOR_PARTITION`
 pub fn prime_factor_partition() -> @kernel.Thm {
-  prime_factor_partition_c.get()
+  thm_store.get("PRIME_FACTOR_PARTITION")
 }
 
 ///|
@@ -8518,7 +7917,7 @@ fn step_160() -> Unit raise {
     ),
     t733,
   )
-  coprime_pair_decomp_c.set(
+  thm_store.set("COPRIME_PAIR_DECOMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n1 : Num, ∀ n2 : Num, ∀ m : Num, coprime((n1, n2)) && !(m == 0) → (∃ m1 : Num, ∃ m2 : Num, coprime((m1, n1)) && coprime((m2, n2)) && coprime((m1, m2)) && m1 * m2 == m)"),
       t734,
@@ -8527,14 +7926,9 @@ fn step_160() -> Unit raise {
 }
 
 ///|
-let coprime_pair_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_PAIR_DECOMP",
-)
-
-///|
 /// `COPRIME_PAIR_DECOMP`
 pub fn coprime_pair_decomp() -> @kernel.Thm {
-  coprime_pair_decomp_c.get()
+  thm_store.get("COPRIME_PAIR_DECOMP")
 }
 
 ///|
@@ -8720,7 +8114,7 @@ fn step_161() -> Unit raise {
     ),
     t753,
   )
-  exp_mult_exists_c.set(
+  thm_store.set("EXP_MULT_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ k : Num, !(m == 0) && EXP(m, k) * n == EXP(p, k) → (∃ q : Num, n == EXP(q, k))"),
       t754,
@@ -8729,14 +8123,9 @@ fn step_161() -> Unit raise {
 }
 
 ///|
-let exp_mult_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXP_MULT_EXISTS",
-)
-
-///|
 /// `EXP_MULT_EXISTS`
 pub fn exp_mult_exists() -> @kernel.Thm {
-  exp_mult_exists_c.get()
+  thm_store.get("EXP_MULT_EXISTS")
 }
 
 ///|
@@ -9264,7 +8653,7 @@ fn step_162() -> Unit raise {
     ),
     t815,
   )
-  coprime_pow_c.set(
+  thm_store.set("COPRIME_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, ∀ c : Num, coprime((a, b)) && a * b == EXP(c, n) → (∃ r : Num, ∃ s : Num, a == EXP(r, n) && b == EXP(s, n))"),
       t816,
@@ -9273,12 +8662,9 @@ fn step_162() -> Unit raise {
 }
 
 ///|
-let coprime_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_POW")
-
-///|
 /// `COPRIME_POW`
 pub fn coprime_pow() -> @kernel.Thm {
-  coprime_pow_c.get()
+  thm_store.get("COPRIME_POW")
 }
 
 ///|
@@ -9551,7 +8937,7 @@ fn step_163() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  prime_exp_c.set(
+  thm_store.set("PRIME_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, prime(EXP(p, n)) == (prime(p) && n == 1)"),
       t851,
@@ -9560,12 +8946,9 @@ fn step_163() -> Unit raise {
 }
 
 ///|
-let prime_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_EXP")
-
-///|
 /// `PRIME_EXP`
 pub fn prime_exp() -> @kernel.Thm {
-  prime_exp_c.get()
+  thm_store.get("PRIME_EXP")
 }
 
 ///|
@@ -9963,7 +9346,7 @@ fn step_164() -> Unit raise {
     ),
     t900,
   )
-  prime_power_mult_c.set(
+  thm_store.set("PRIME_POWER_MULT",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ x : Num, ∀ y : Num, ∀ p : Num, prime(p) && x * y == EXP(p, k) → (∃ i : Num, ∃ j : Num, x == EXP(p, i) && y == EXP(p, j))"),
       t901,
@@ -9972,14 +9355,9 @@ fn step_164() -> Unit raise {
 }
 
 ///|
-let prime_power_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_POWER_MULT",
-)
-
-///|
 /// `PRIME_POWER_MULT`
 pub fn prime_power_mult() -> @kernel.Thm {
-  prime_power_mult_c.get()
+  thm_store.get("PRIME_POWER_MULT")
 }
 
 ///|
@@ -10009,7 +9387,7 @@ fn step_165() -> Unit raise {
     ),
     t906,
   )
-  prime_power_exp_c.set(
+  thm_store.set("PRIME_POWER_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ x : Num, ∀ p : Num, ∀ k : Num, prime(p) && !(n == 0) && EXP(x, n) == EXP(p, k) → (∃ i : Num, x == EXP(p, i))"),
       t907,
@@ -10018,14 +9396,9 @@ fn step_165() -> Unit raise {
 }
 
 ///|
-let prime_power_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_POWER_EXP",
-)
-
-///|
 /// `PRIME_POWER_EXP`
 pub fn prime_power_exp() -> @kernel.Thm {
-  prime_power_exp_c.get()
+  thm_store.get("PRIME_POWER_EXP")
 }
 
 ///|
@@ -10291,7 +9664,7 @@ fn step_166() -> Unit raise {
     ),
     t939,
   )
-  divides_primepow_c.set(
+  thm_store.set("DIVIDES_PRIMEPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, prime(p) → (∀ d : Num, divides(d, EXP(p, (k : Num))) == (∃ i : Num, i <= k && d == EXP(p, i)))"),
       t940,
@@ -10300,14 +9673,9 @@ fn step_166() -> Unit raise {
 }
 
 ///|
-let divides_primepow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_PRIMEPOW",
-)
-
-///|
 /// `DIVIDES_PRIMEPOW`
 pub fn divides_primepow() -> @kernel.Thm {
-  divides_primepow_c.get()
+  thm_store.get("DIVIDES_PRIMEPOW")
 }
 
 ///|
@@ -10399,7 +9767,7 @@ fn step_167() -> Unit raise {
     ),
     t948,
   )
-  primepow_divides_prod_c.set(
+  thm_store.set("PRIMEPOW_DIVIDES_PROD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ k : Num, ∀ m : Num, ∀ n : Num, prime(p) && divides(EXP(p, k), m * n) → (∃ i : Num, ∃ j : Num, divides(EXP(p, i), m) && divides(EXP(p, j), n) && k == i + j)"),
       t949,
@@ -10408,14 +9776,9 @@ fn step_167() -> Unit raise {
 }
 
 ///|
-let primepow_divides_prod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVIDES_PROD",
-)
-
-///|
 /// `PRIMEPOW_DIVIDES_PROD`
 pub fn primepow_divides_prod() -> @kernel.Thm {
-  primepow_divides_prod_c.get()
+  thm_store.get("PRIMEPOW_DIVIDES_PROD")
 }
 
 ///|
@@ -10472,7 +9835,7 @@ fn step_168() -> Unit raise {
     ),
     t955,
   )
-  euclid_bound_c.set(
+  thm_store.set("EUCLID_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∃ p : Num, prime(p) && n < p && p <= SUC(FACT(n))"),
       t956,
@@ -10481,12 +9844,9 @@ fn step_168() -> Unit raise {
 }
 
 ///|
-let euclid_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EUCLID_BOUND")
-
-///|
 /// `EUCLID_BOUND`
 pub fn euclid_bound() -> @kernel.Thm {
-  euclid_bound_c.get()
+  thm_store.get("EUCLID_BOUND")
 }
 
 ///|
@@ -10497,18 +9857,15 @@ fn step_169() -> Unit raise {
     @simp.rewrite_tac(@list.List([@arith.gt()])),
     t957,
   )
-  euclid_c.set(
+  thm_store.set("EUCLID",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∃ p : Num, prime(p) && p > n"), t958),
   )
 }
 
 ///|
-let euclid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EUCLID")
-
-///|
 /// `EUCLID`
 pub fn euclid() -> @kernel.Thm {
-  euclid_c.get()
+  thm_store.get("EUCLID")
 }
 
 ///|
@@ -10523,20 +9880,15 @@ fn step_170() -> Unit raise {
     ),
     t959,
   )
-  primes_infinite_c.set(
+  thm_store.set("PRIMES_INFINITE",
     @tactics.prove(@term_syntax.parse_term("INFINITE({(p : Num) | prime(p)})"), t960),
   )
 }
 
 ///|
-let primes_infinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMES_INFINITE",
-)
-
-///|
 /// `PRIMES_INFINITE`
 pub fn primes_infinite() -> @kernel.Thm {
-  primes_infinite_c.get()
+  thm_store.get("PRIMES_INFINITE")
 }
 
 ///|
@@ -10680,7 +10032,7 @@ fn step_171() -> Unit raise {
     ),
     t979,
   )
-  factorization_index_c.set(
+  thm_store.set("FACTORIZATION_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, !(n == 0) && 2 <= p → (∃ k : Num, divides(EXP(p, k), n) && (∀ l : Num, k < l → !divides(EXP(p, l), n)))"),
       t980,
@@ -10689,14 +10041,9 @@ fn step_171() -> Unit raise {
 }
 
 ///|
-let factorization_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FACTORIZATION_INDEX",
-)
-
-///|
 /// `FACTORIZATION_INDEX`
 pub fn factorization_index() -> @kernel.Thm {
-  factorization_index_c.get()
+  thm_store.get("FACTORIZATION_INDEX")
 }
 
 ///|
@@ -10938,7 +10285,7 @@ fn step_172() -> Unit raise {
     ),
     t1010,
   )
-  primepow_factor_c.set(
+  thm_store.set("PRIMEPOW_FACTOR",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, 2 <= n → (∃ p : Num, ∃ k : Num, ∃ m : Num, prime(p) && 1 <= k && coprime((p, m)) && n == EXP(p, k) * m)"),
       t1011,
@@ -10947,14 +10294,9 @@ fn step_172() -> Unit raise {
 }
 
 ///|
-let primepow_factor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_FACTOR",
-)
-
-///|
 /// `PRIMEPOW_FACTOR`
 pub fn primepow_factor() -> @kernel.Thm {
-  primepow_factor_c.get()
+  thm_store.get("PRIMEPOW_FACTOR")
 }
 
 ///|
@@ -11737,7 +11079,7 @@ fn step_173() -> Unit raise {
     ),
     t1110,
   )
-  primepow_divisors_divides_c.set(
+  thm_store.set("PRIMEPOW_DIVISORS_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(m, n) == (∀ p : Num, ∀ k : Num, prime(p) && divides(EXP(p, k), m) → divides(EXP(p, k), n))"),
       t1111,
@@ -11746,14 +11088,9 @@ fn step_173() -> Unit raise {
 }
 
 ///|
-let primepow_divisors_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVISORS_DIVIDES",
-)
-
-///|
 /// `PRIMEPOW_DIVISORS_DIVIDES`
 pub fn primepow_divisors_divides() -> @kernel.Thm {
-  primepow_divisors_divides_c.get()
+  thm_store.get("PRIMEPOW_DIVISORS_DIVIDES")
 }
 
 ///|
@@ -11762,7 +11099,7 @@ fn step_174() -> Unit raise {
   let t1112 = @meson.meson_tac(
     @list.List([@int.divides_antisym(), primepow_divisors_divides()]),
   )
-  primepow_divisors_eq_c.set(
+  thm_store.set("PRIMEPOW_DIVISORS_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m == n) == (∀ p : Num, ∀ k : Num, prime(p) → divides(EXP(p, k), m) == divides(EXP(p, k), n))"),
       t1112,
@@ -11771,14 +11108,9 @@ fn step_174() -> Unit raise {
 }
 
 ///|
-let primepow_divisors_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVISORS_EQ",
-)
-
-///|
 /// `PRIMEPOW_DIVISORS_EQ`
 pub fn primepow_divisors_eq() -> @kernel.Thm {
-  primepow_divisors_eq_c.get()
+  thm_store.get("PRIMEPOW_DIVISORS_EQ")
 }
 
 ///|
@@ -11931,7 +11263,7 @@ fn step_175() -> Unit raise {
     ),
     t1138,
   )
-  chinese_remainder_c.set(
+  thm_store.set("CHINESE_REMAINDER",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, coprime((a, b)) && !(a == 0) && !(b == 0) → (∃ x : Num, ∃ q1 : Num, ∃ q2 : Num, x == u + q1 * a && x == v + q2 * b)"),
       t1139,
@@ -11940,14 +11272,9 @@ fn step_175() -> Unit raise {
 }
 
 ///|
-let chinese_remainder_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CHINESE_REMAINDER",
-)
-
-///|
 /// `CHINESE_REMAINDER`
 pub fn chinese_remainder() -> @kernel.Thm {
-  chinese_remainder_c.get()
+  thm_store.get("CHINESE_REMAINDER")
 }
 
 ///|
@@ -12005,7 +11332,7 @@ fn step_176() -> Unit raise {
     ),
     t1149,
   )
-  finite_exp_le_c.set(
+  thm_store.set("FINITE_EXP_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ p : Num, ∀ n : Num, 2 <= p → FINITE({(j : Num) | P(j) && EXP(p, j) <= n})"),
       t1150,
@@ -12014,12 +11341,9 @@ fn step_176() -> Unit raise {
 }
 
 ///|
-let finite_exp_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_EXP_LE")
-
-///|
 /// `FINITE_EXP_LE`
 pub fn finite_exp_le() -> @kernel.Thm {
-  finite_exp_le_c.get()
+  thm_store.get("FINITE_EXP_LE")
 }
 
 ///|
@@ -12047,7 +11371,7 @@ fn step_177() -> Unit raise {
     ),
     t1155,
   )
-  finite_indices_c.set(
+  thm_store.set("FINITE_INDICES",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ p : Num, ∀ n : Num, 2 <= p && !(n == 0) → FINITE({(j : Num) | P(j) && divides(EXP(p, j), n)})"),
       t1156,
@@ -12056,18 +11380,15 @@ fn step_177() -> Unit raise {
 }
 
 ///|
-let finite_indices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_INDICES")
-
-///|
 /// `FINITE_INDICES`
 pub fn finite_indices() -> @kernel.Thm {
-  finite_indices_c.get()
+  thm_store.get("FINITE_INDICES")
 }
 
 ///|
 /// index_def
 fn step_178() -> Unit raise {
-  index_def_c.set(
+  thm_store.set("index_def",
     @pair.new_definition(
       @term_syntax.parse_term("(index : (Num, Num) -> Num)((p : Num), (n : Num)) == (if p <= 1 || n == 0 { 0 } else { CARD({(j : Num) | 1 <= j && divides(EXP(p, j), n)}) })"),
     ),
@@ -12075,28 +11396,22 @@ fn step_178() -> Unit raise {
 }
 
 ///|
-let index_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("index_def")
-
-///|
 /// `index_def`
 pub fn index_def() -> @kernel.Thm {
-  index_def_c.get()
+  thm_store.get("index_def")
 }
 
 ///|
 /// INDEX_0
 fn step_179() -> Unit raise {
   let t1157 = @simp.rewrite_tac(@list.List([index_def()]))
-  index_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, index(p, 0) == 0"), t1157))
+  thm_store.set("INDEX_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, index(p, 0) == 0"), t1157))
 }
-
-///|
-let index_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_0")
 
 ///|
 /// `INDEX_0`
 pub fn index_0() -> @kernel.Thm {
-  index_0_c.get()
+  thm_store.get("INDEX_0")
 }
 
 ///|
@@ -12309,7 +11624,7 @@ fn step_180() -> Unit raise {
     ),
     t1183,
   )
-  primepow_divides_index_c.set(
+  thm_store.set("PRIMEPOW_DIVIDES_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ k : Num, divides(EXP(p, k), n) == (n == 0 || p == 1 || k <= index(p, n))"),
       t1184,
@@ -12318,14 +11633,9 @@ fn step_180() -> Unit raise {
 }
 
 ///|
-let primepow_divides_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVIDES_INDEX",
-)
-
-///|
 /// `PRIMEPOW_DIVIDES_INDEX`
 pub fn primepow_divides_index() -> @kernel.Thm {
-  primepow_divides_index_c.get()
+  thm_store.get("PRIMEPOW_DIVIDES_INDEX")
 }
 
 ///|
@@ -12357,7 +11667,7 @@ fn step_181() -> Unit raise {
     ),
     t1190,
   )
-  le_index_c.set(
+  thm_store.set("LE_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ k : Num, (k <= index(p, n)) == ((n == 0 || p == 1 → k == 0) && divides(EXP(p, k), n))"),
       t1191,
@@ -12366,19 +11676,16 @@ fn step_181() -> Unit raise {
 }
 
 ///|
-let le_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_INDEX")
-
-///|
 /// `LE_INDEX`
 pub fn le_index() -> @kernel.Thm {
-  le_index_c.get()
+  thm_store.get("LE_INDEX")
 }
 
 ///|
 /// EXP_INDEX_DIVIDES
 fn step_182() -> Unit raise {
   let t1192 = @meson.meson_tac(@list.List([le_index(), @arith.le_refl()]))
-  exp_index_divides_c.set(
+  thm_store.set("EXP_INDEX_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, divides(EXP(p, index(p, n)), n)"),
       t1192,
@@ -12387,14 +11694,9 @@ fn step_182() -> Unit raise {
 }
 
 ///|
-let exp_index_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXP_INDEX_DIVIDES",
-)
-
-///|
 /// `EXP_INDEX_DIVIDES`
 pub fn exp_index_divides() -> @kernel.Thm {
-  exp_index_divides_c.get()
+  thm_store.get("EXP_INDEX_DIVIDES")
 }
 
 ///|
@@ -12539,7 +11841,7 @@ fn step_183() -> Unit raise {
     ),
     t1206,
   )
-  index_lt_c.set(
+  thm_store.set("INDEX_LT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ k : Num, (!(n == 0) || !(k == 0)) && n < EXP(p, k) → index(p, n) < k"),
       t1207,
@@ -12548,12 +11850,9 @@ fn step_183() -> Unit raise {
 }
 
 ///|
-let index_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_LT")
-
-///|
 /// `INDEX_LT`
 pub fn index_lt() -> @kernel.Thm {
-  index_lt_c.get()
+  thm_store.get("INDEX_LT")
 }
 
 ///|
@@ -12584,16 +11883,13 @@ fn step_184() -> Unit raise {
     ),
     t1210,
   )
-  index_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, index(p, 1) == 0"), t1211))
+  thm_store.set("INDEX_1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, index(p, 1) == 0"), t1211))
 }
-
-///|
-let index_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_1")
 
 ///|
 /// `INDEX_1`
 pub fn index_1() -> @kernel.Thm {
-  index_1_c.get()
+  thm_store.get("INDEX_1")
 }
 
 ///|
@@ -12699,7 +11995,7 @@ fn step_185() -> Unit raise {
     ),
     t1224,
   )
-  index_mul_c.set(
+  thm_store.set("INDEX_MUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, prime((p : Num)) && !(m == 0) && !(n == 0) → index(p, m * n) == index(p, m) + index(p, n)"),
       t1225,
@@ -12708,12 +12004,9 @@ fn step_185() -> Unit raise {
 }
 
 ///|
-let index_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_MUL")
-
-///|
 /// `INDEX_MUL`
 pub fn index_mul() -> @kernel.Thm {
-  index_mul_c.get()
+  thm_store.get("INDEX_MUL")
 }
 
 ///|
@@ -12767,7 +12060,7 @@ fn step_186() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  index_exp_c.set(
+  thm_store.set("INDEX_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, ∀ k : Num, prime(p) → index(p, EXP(n, k)) == k * index(p, n)"),
       t1229,
@@ -12776,12 +12069,9 @@ fn step_186() -> Unit raise {
 }
 
 ///|
-let index_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_EXP")
-
-///|
 /// `INDEX_EXP`
 pub fn index_exp() -> @kernel.Thm {
-  index_exp_c.get()
+  thm_store.get("INDEX_EXP")
 }
 
 ///|
@@ -12817,7 +12107,7 @@ fn step_187() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  index_fact_c.set(
+  thm_store.set("INDEX_FACT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, prime(p) → index(p, FACT(n)) == nsum(op_dot_dot(1, n), (m : Num) => index(p, m))"),
       t1232,
@@ -12826,12 +12116,9 @@ fn step_187() -> Unit raise {
 }
 
 ///|
-let index_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_FACT")
-
-///|
 /// `INDEX_FACT`
 pub fn index_fact() -> @kernel.Thm {
-  index_fact_c.get()
+  thm_store.get("INDEX_FACT")
 }
 
 ///|
@@ -13441,7 +12728,7 @@ fn step_188() -> Unit raise {
     ),
     t1278,
   )
-  index_fact_alt_c.set(
+  thm_store.set("INDEX_FACT_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, prime(p) → index(p, FACT(n)) == nsum({(j : Num) | 1 <= j && EXP(p, j) <= n}, (j : Num) => DIV(n, EXP(p, j)))"),
       t1279,
@@ -13450,12 +12737,9 @@ fn step_188() -> Unit raise {
 }
 
 ///|
-let index_fact_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_FACT_ALT")
-
-///|
 /// `INDEX_FACT_ALT`
 pub fn index_fact_alt() -> @kernel.Thm {
-  index_fact_alt_c.get()
+  thm_store.get("INDEX_FACT_ALT")
 }
 
 ///|
@@ -13485,7 +12769,7 @@ fn step_189() -> Unit raise {
     ),
     t1283,
   )
-  index_fact_unbounded_c.set(
+  thm_store.set("INDEX_FACT_UNBOUNDED",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, prime(p) → index(p, FACT(n)) == nsum({(j : Num) | 1 <= j}, (j : Num) => DIV(n, EXP(p, j)))"),
       t1284,
@@ -13494,14 +12778,9 @@ fn step_189() -> Unit raise {
 }
 
 ///|
-let index_fact_unbounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_FACT_UNBOUNDED",
-)
-
-///|
 /// `INDEX_FACT_UNBOUNDED`
 pub fn index_fact_unbounded() -> @kernel.Thm {
-  index_fact_unbounded_c.get()
+  thm_store.get("INDEX_FACT_UNBOUNDED")
 }
 
 ///|
@@ -13514,7 +12793,7 @@ fn step_190() -> Unit raise {
     ),
     t1285,
   )
-  primepow_divides_fact_c.set(
+  thm_store.set("PRIMEPOW_DIVIDES_FACT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, ∀ k : Num, prime(p) → divides(EXP(p, k), FACT(n)) == (k <= nsum({(j : Num) | 1 <= j && EXP(p, j) <= n}, (j : Num) => DIV(n, EXP(p, j))))"),
       t1286,
@@ -13523,14 +12802,9 @@ fn step_190() -> Unit raise {
 }
 
 ///|
-let primepow_divides_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVIDES_FACT",
-)
-
-///|
 /// `PRIMEPOW_DIVIDES_FACT`
 pub fn primepow_divides_fact() -> @kernel.Thm {
-  primepow_divides_fact_c.get()
+  thm_store.get("PRIMEPOW_DIVIDES_FACT")
 }
 
 ///|
@@ -13580,7 +12854,7 @@ fn step_191() -> Unit raise {
     ),
     t1292,
   )
-  index_refl_c.set(
+  thm_store.set("INDEX_REFL",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, index(n, n) == (if n <= 1 { 0 } else { 1 })"),
       t1293,
@@ -13589,12 +12863,9 @@ fn step_191() -> Unit raise {
 }
 
 ///|
-let index_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_REFL")
-
-///|
 /// `INDEX_REFL`
 pub fn index_refl() -> @kernel.Thm {
-  index_refl_c.get()
+  thm_store.get("INDEX_REFL")
 }
 
 ///|
@@ -13620,7 +12891,7 @@ fn step_192() -> Unit raise {
     ),
     t1299,
   )
-  index_eq_0_c.set(
+  thm_store.set("INDEX_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, (index(p, n) == 0) == (n == 0 || p == 1 || !divides(p, n))"),
       t1300,
@@ -13629,19 +12900,16 @@ fn step_192() -> Unit raise {
 }
 
 ///|
-let index_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_EQ_0")
-
-///|
 /// `INDEX_EQ_0`
 pub fn index_eq_0() -> @kernel.Thm {
-  index_eq_0_c.get()
+  thm_store.get("INDEX_EQ_0")
 }
 
 ///|
 /// INDEX_ZERO
 fn step_193() -> Unit raise {
   let t1301 = @simp.simp_tac(@list.List([index_eq_0()]))
-  index_zero_c.set(
+  thm_store.set("INDEX_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, !divides(p, n) → index(p, n) == 0"),
       t1301,
@@ -13650,12 +12918,9 @@ fn step_193() -> Unit raise {
 }
 
 ///|
-let index_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ZERO")
-
-///|
 /// `INDEX_ZERO`
 pub fn index_zero() -> @kernel.Thm {
-  index_zero_c.get()
+  thm_store.get("INDEX_ZERO")
 }
 
 ///|
@@ -13704,7 +12969,7 @@ fn step_194() -> Unit raise {
     ),
     t1308,
   )
-  index_pow_c.set(
+  thm_store.set("INDEX_POW",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, ∀ k : Num, index(EXP(p, k), n) == DIV(index(p, n), k)"),
       t1309,
@@ -13713,12 +12978,9 @@ fn step_194() -> Unit raise {
 }
 
 ///|
-let index_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_POW")
-
-///|
 /// `INDEX_POW`
 pub fn index_pow() -> @kernel.Thm {
-  index_pow_c.get()
+  thm_store.get("INDEX_POW")
 }
 
 ///|
@@ -13743,7 +13005,7 @@ fn step_195() -> Unit raise {
     ),
     t1311,
   )
-  index_prime_c.set(
+  thm_store.set("INDEX_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ a : Num, prime(p) → index(a, p) == (if p == a { 1 } else { 0 })"),
       t1312,
@@ -13752,12 +13014,9 @@ fn step_195() -> Unit raise {
 }
 
 ///|
-let index_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_PRIME")
-
-///|
 /// `INDEX_PRIME`
 pub fn index_prime() -> @kernel.Thm {
-  index_prime_c.get()
+  thm_store.get("INDEX_PRIME")
 }
 
 ///|
@@ -13974,20 +13233,15 @@ fn step_196() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  index_trivial_bound_c.set(
+  thm_store.set("INDEX_TRIVIAL_BOUND",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ p : Num, index(p, n) <= n"), t1338),
   )
 }
 
 ///|
-let index_trivial_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_TRIVIAL_BOUND",
-)
-
-///|
 /// `INDEX_TRIVIAL_BOUND`
 pub fn index_trivial_bound() -> @kernel.Thm {
-  index_trivial_bound_c.get()
+  thm_store.get("INDEX_TRIVIAL_BOUND")
 }
 
 ///|
@@ -14317,7 +13571,7 @@ fn step_197() -> Unit raise {
     ),
     @int.number_tac,
   )
-  index_decomposition_c.set(
+  thm_store.set("INDEX_DECOMPOSITION",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∃ m : Num, EXP(p, index(p, n)) * m == n && (n == 0 || p == 1 || !divides(p, m))"),
       t1374,
@@ -14326,14 +13580,9 @@ fn step_197() -> Unit raise {
 }
 
 ///|
-let index_decomposition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_DECOMPOSITION",
-)
-
-///|
 /// `INDEX_DECOMPOSITION`
 pub fn index_decomposition() -> @kernel.Thm {
-  index_decomposition_c.get()
+  thm_store.get("INDEX_DECOMPOSITION")
 }
 
 ///|
@@ -14379,7 +13628,7 @@ fn step_198() -> Unit raise {
     ),
     t1384,
   )
-  index_decomposition_prime_c.set(
+  thm_store.set("INDEX_DECOMPOSITION_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) → (∃ m : Num, EXP(p, index(p, n)) * m == n && (n == 0 || coprime((p, m))))"),
       t1385,
@@ -14388,14 +13637,9 @@ fn step_198() -> Unit raise {
 }
 
 ///|
-let index_decomposition_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_DECOMPOSITION_PRIME",
-)
-
-///|
 /// `INDEX_DECOMPOSITION_PRIME`
 pub fn index_decomposition_prime() -> @kernel.Thm {
-  index_decomposition_prime_c.get()
+  thm_store.get("INDEX_DECOMPOSITION_PRIME")
 }
 
 ///|
@@ -14568,7 +13812,7 @@ fn step_199() -> Unit raise {
     ),
     t1400,
   )
-  index_decomposition_le_c.set(
+  thm_store.set("INDEX_DECOMPOSITION_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ e1 : Num, ∀ m1 : Num, ∀ e2 : Num, ∀ m2 : Num, EXP(p, e1) * m1 == EXP(p, e2) * m2 && !(p == 0) && !divides(p, m2) → e1 <= e2"),
       t1401,
@@ -14577,14 +13821,9 @@ fn step_199() -> Unit raise {
 }
 
 ///|
-let index_decomposition_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_DECOMPOSITION_LE",
-)
-
-///|
 /// `INDEX_DECOMPOSITION_LE`
 pub fn index_decomposition_le() -> @kernel.Thm {
-  index_decomposition_le_c.get()
+  thm_store.get("INDEX_DECOMPOSITION_LE")
 }
 
 ///|
@@ -14596,7 +13835,7 @@ fn step_200() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1402),
     t1403,
   )
-  index_decomposition_unique_c.set(
+  thm_store.set("INDEX_DECOMPOSITION_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ e1 : Num, ∀ m1 : Num, ∀ e2 : Num, ∀ m2 : Num, EXP(p, e1) * m1 == EXP(p, e2) * m2 && !(p == 0) && !divides(p, m1) && !divides(p, m2) → e1 == e2"),
       t1404,
@@ -14605,14 +13844,9 @@ fn step_200() -> Unit raise {
 }
 
 ///|
-let index_decomposition_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_DECOMPOSITION_UNIQUE",
-)
-
-///|
 /// `INDEX_DECOMPOSITION_UNIQUE`
 pub fn index_decomposition_unique() -> @kernel.Thm {
-  index_decomposition_unique_c.get()
+  thm_store.get("INDEX_DECOMPOSITION_UNIQUE")
 }
 
 ///|
@@ -14815,7 +14049,7 @@ fn step_201() -> Unit raise {
     ),
     t1425,
   )
-  index_unique_c.set(
+  thm_store.set("INDEX_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ e : Num, EXP(p, e) * m == n && (p == 0 → e == 0) && !divides(p, m) → index(p, n) == e"),
       t1426,
@@ -14824,12 +14058,9 @@ fn step_201() -> Unit raise {
 }
 
 ///|
-let index_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_UNIQUE")
-
-///|
 /// `INDEX_UNIQUE`
 pub fn index_unique() -> @kernel.Thm {
-  index_unique_c.get()
+  thm_store.get("INDEX_UNIQUE")
 }
 
 ///|
@@ -14858,7 +14089,7 @@ fn step_202() -> Unit raise {
     ),
     t1431,
   )
-  index_unique_eq_c.set(
+  thm_store.set("INDEX_UNIQUE_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ k : Num, (index(p, n) == k) == (if p == 1 || n == 0 { k == 0 } else { ∀ j : Num, divides(EXP(p, j), n) == (j <= k) })"),
       t1432,
@@ -14867,14 +14098,9 @@ fn step_202() -> Unit raise {
 }
 
 ///|
-let index_unique_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_UNIQUE_EQ",
-)
-
-///|
 /// `INDEX_UNIQUE_EQ`
 pub fn index_unique_eq() -> @kernel.Thm {
-  index_unique_eq_c.get()
+  thm_store.get("INDEX_UNIQUE_EQ")
 }
 
 ///|
@@ -14946,7 +14172,7 @@ fn step_203() -> Unit raise {
     ),
     t1441,
   )
-  index_unique_alt_c.set(
+  thm_store.set("INDEX_UNIQUE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, ∀ k : Num, (index(p, n) == k) == (if p == 1 || n == 0 { k == 0 } else { divides(EXP(p, k), n) && !divides(EXP(p, k + 1), n) })"),
       t1442,
@@ -14955,14 +14181,9 @@ fn step_203() -> Unit raise {
 }
 
 ///|
-let index_unique_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_UNIQUE_ALT",
-)
-
-///|
 /// `INDEX_UNIQUE_ALT`
 pub fn index_unique_alt() -> @kernel.Thm {
-  index_unique_alt_c.get()
+  thm_store.get("INDEX_UNIQUE_ALT")
 }
 
 ///|
@@ -15024,7 +14245,7 @@ fn step_204() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  index_add_min_c.set(
+  thm_store.set("INDEX_ADD_MIN",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, MIN(index(p, m), index(p, n)) <= index(p, m + n)"),
       t1453,
@@ -15033,12 +14254,9 @@ fn step_204() -> Unit raise {
 }
 
 ///|
-let index_add_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ADD_MIN")
-
-///|
 /// `INDEX_ADD_MIN`
 pub fn index_add_min() -> @kernel.Thm {
-  index_add_min_c.get()
+  thm_store.get("INDEX_ADD_MIN")
 }
 
 ///|
@@ -15106,7 +14324,7 @@ fn step_205() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  index_sub_min_c.set(
+  thm_store.set("INDEX_SUB_MIN",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, n < m → MIN(index(p, m), index(p, n)) <= index(p, m - n)"),
       t1466,
@@ -15115,12 +14333,9 @@ fn step_205() -> Unit raise {
 }
 
 ///|
-let index_sub_min_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_SUB_MIN")
-
-///|
 /// `INDEX_SUB_MIN`
 pub fn index_sub_min() -> @kernel.Thm {
-  index_sub_min_c.get()
+  thm_store.get("INDEX_SUB_MIN")
 }
 
 ///|
@@ -15173,7 +14388,7 @@ fn step_206() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  index_add_c.set(
+  thm_store.set("INDEX_ADD",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, ∀ m : Num, !(n == 0) && (!(m == 0) → index(p, n) < index(p, m)) → index(p, m + n) == index(p, n)"),
       t1476,
@@ -15182,12 +14397,9 @@ fn step_206() -> Unit raise {
 }
 
 ///|
-let index_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_ADD")
-
-///|
 /// `INDEX_ADD`
 pub fn index_add() -> @kernel.Thm {
-  index_add_c.get()
+  thm_store.get("INDEX_ADD")
 }
 
 ///|
@@ -15311,7 +14523,7 @@ fn step_207() -> Unit raise {
     ),
     t1492,
   )
-  index_mult_base_c.set(
+  thm_store.set("INDEX_MULT_BASE",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : Num, ∀ n : Num, index(p, p * n) == (if p <= 1 || n == 0 { 0 } else { index(p, n) + 1 })) && (∀ p : Num, ∀ n : Num, index(p, n * p) == (if p <= 1 || n == 0 { 0 } else { index(p, n) + 1 }))"),
       t1493,
@@ -15320,14 +14532,9 @@ fn step_207() -> Unit raise {
 }
 
 ///|
-let index_mult_base_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_MULT_BASE",
-)
-
-///|
 /// `INDEX_MULT_BASE`
 pub fn index_mult_base() -> @kernel.Thm {
-  index_mult_base_c.get()
+  thm_store.get("INDEX_MULT_BASE")
 }
 
 ///|
@@ -15413,7 +14620,7 @@ fn step_208() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  index_mult_exp_c.set(
+  thm_store.set("INDEX_MULT_EXP",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : Num, ∀ n : Num, ∀ k : Num, index(p, EXP(p, k) * n) == (if p <= 1 || n == 0 { 0 } else { k + index(p, n) })) && (∀ p : Num, ∀ n : Num, ∀ k : Num, index(p, n * EXP(p, k)) == (if n == 0 || p <= 1 { 0 } else { index(p, n) + k }))"),
       t1506,
@@ -15422,12 +14629,9 @@ fn step_208() -> Unit raise {
 }
 
 ///|
-let index_mult_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_MULT_EXP")
-
-///|
 /// `INDEX_MULT_EXP`
 pub fn index_mult_exp() -> @kernel.Thm {
-  index_mult_exp_c.get()
+  thm_store.get("INDEX_MULT_EXP")
 }
 
 ///|
@@ -15486,7 +14690,7 @@ fn step_209() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  index_mult_add_c.set(
+  thm_store.set("INDEX_MULT_ADD",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ k : Num, !(n == 0) && index(p, n) < k → index(p, EXP(p, k) * m + n) == index(p, n)) && (∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ k : Num, !(n == 0) && index(p, n) < k → index(p, m * EXP(p, k) + n) == index(p, n)) && (∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ k : Num, !(n == 0) && index(p, n) < k → index(p, n + m * EXP(p, k)) == index(p, n)) && (∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ k : Num, !(n == 0) && index(p, n) < k → index(p, n + EXP(p, k) * m) == index(p, n))"),
       t1515,
@@ -15495,12 +14699,9 @@ fn step_209() -> Unit raise {
 }
 
 ///|
-let index_mult_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_MULT_ADD")
-
-///|
 /// `INDEX_MULT_ADD`
 pub fn index_mult_add() -> @kernel.Thm {
-  index_mult_add_c.get()
+  thm_store.get("INDEX_MULT_ADD")
 }
 
 ///|
@@ -15675,7 +14876,7 @@ fn step_210() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  index_nsum_le_c.set(
+  thm_store.set("INDEX_NSUM_LE",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> Num, ∀ p : Num, ∀ n : Num, ∀ k : (A) -> Bool, FINITE(k) && !(k == {}) && (∀ a : A, IN(a, k) → n <= index(p, f(a))) → n <= index(p, nsum(k, f))"),
       t1530,
@@ -15684,12 +14885,9 @@ fn step_210() -> Unit raise {
 }
 
 ///|
-let index_nsum_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_NSUM_LE")
-
-///|
 /// `INDEX_NSUM_LE`
 pub fn index_nsum_le() -> @kernel.Thm {
-  index_nsum_le_c.get()
+  thm_store.get("INDEX_NSUM_LE")
 }
 
 ///|
@@ -15754,7 +14952,7 @@ fn step_211() -> Unit raise {
     ),
     t1542,
   )
-  divides_index_c.set(
+  thm_store.set("DIVIDES_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(m, n) == (n == 0 || !(m == 0) && (∀ p : Num, prime(p) → index(p, m) <= index(p, n)))"),
       t1543,
@@ -15763,12 +14961,9 @@ fn step_211() -> Unit raise {
 }
 
 ///|
-let divides_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_INDEX")
-
-///|
 /// `DIVIDES_INDEX`
 pub fn divides_index() -> @kernel.Thm {
-  divides_index_c.get()
+  thm_store.get("DIVIDES_INDEX")
 }
 
 ///|
@@ -15804,7 +14999,7 @@ fn step_212() -> Unit raise {
     ),
     t1552,
   )
-  eq_index_c.set(
+  thm_store.set("EQ_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m == n) == ((m == 0) == (n == 0) && (∀ p : Num, prime(p) → index(p, m) == index(p, n)))"),
       t1553,
@@ -15813,12 +15008,9 @@ fn step_212() -> Unit raise {
 }
 
 ///|
-let eq_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_INDEX")
-
-///|
 /// `EQ_INDEX`
 pub fn eq_index() -> @kernel.Thm {
-  eq_index_c.get()
+  thm_store.get("EQ_INDEX")
 }
 
 ///|
@@ -15847,7 +15039,7 @@ fn step_213() -> Unit raise {
     ),
     t1557,
   )
-  coprime_index_c.set(
+  thm_store.set("COPRIME_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, coprime((m, n)) == ((m == 0 → n == 1) && (n == 0 → m == 1) && (∀ p : Num, prime(p) → index(p, m) == 0 || index(p, n) == 0))"),
       t1558,
@@ -15856,12 +15048,9 @@ fn step_213() -> Unit raise {
 }
 
 ///|
-let coprime_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COPRIME_INDEX")
-
-///|
 /// `COPRIME_INDEX`
 pub fn coprime_index() -> @kernel.Thm {
-  coprime_index_c.get()
+  thm_store.get("COPRIME_INDEX")
 }
 
 ///|
@@ -15931,7 +15120,7 @@ fn step_214() -> Unit raise {
     ),
     t1571,
   )
-  index_gcd_c.set(
+  thm_store.set("INDEX_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, prime(p) → index(p, gcd((m, n))) == (if m == 0 { index(p, n) } else { if n == 0 { index(p, m) } else { MIN(index(p, m), index(p, n)) } })"),
       t1572,
@@ -15940,12 +15129,9 @@ fn step_214() -> Unit raise {
 }
 
 ///|
-let index_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_GCD")
-
-///|
 /// `INDEX_GCD`
 pub fn index_gcd() -> @kernel.Thm {
-  index_gcd_c.get()
+  thm_store.get("INDEX_GCD")
 }
 
 ///|
@@ -16126,7 +15312,7 @@ fn step_215() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  forall_prime_index_c.set(
+  thm_store.set("FORALL_PRIME_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("(∀ p : Num, prime(p) → (∀ P : (Num) -> Bool, (∀ x : Num, P(index(p, x))) == (∀ k : Num, P(k)))) && (∀ p : Num, prime(p) → (∀ P : (Num) -> Bool, (∀ x : Num, !(x == 0) → P(index(p, x))) == (∀ k : Num, P(k))))"),
       t1590,
@@ -16135,14 +15321,9 @@ fn step_215() -> Unit raise {
 }
 
 ///|
-let forall_prime_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_PRIME_INDEX",
-)
-
-///|
 /// `FORALL_PRIME_INDEX`
 pub fn forall_prime_index() -> @kernel.Thm {
-  forall_prime_index_c.get()
+  thm_store.get("FORALL_PRIME_INDEX")
 }
 
 ///|
@@ -16330,7 +15511,7 @@ fn step_216() -> Unit raise {
     ),
     t1611,
   )
-  index_fact_prime_mult_c.set(
+  thm_store.set("INDEX_FACT_PRIME_MULT",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Num, ∀ n : Num, prime(p) → index(p, FACT(p * n)) == n + index(p, FACT(n))"),
       t1612,
@@ -16339,14 +15520,9 @@ fn step_216() -> Unit raise {
 }
 
 ///|
-let index_fact_prime_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDEX_FACT_PRIME_MULT",
-)
-
-///|
 /// `INDEX_FACT_PRIME_MULT`
 pub fn index_fact_prime_mult() -> @kernel.Thm {
-  index_fact_prime_mult_c.get()
+  thm_store.get("INDEX_FACT_PRIME_MULT")
 }
 
 ///|
@@ -16821,7 +15997,7 @@ fn step_217() -> Unit raise {
     ),
     t1660,
   )
-  prime_factorization_index_c.set(
+  thm_store.set("PRIME_FACTORIZATION_INDEX",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (Num) -> Num, FINITE({(p : Num) | prime(p) && !(k(p) == 0)}) → (∃ n : Num, !(n == 0) && (∀ p : Num, prime(p) → index(p, n) == k(p)))"),
       t1661,
@@ -16830,14 +16006,9 @@ fn step_217() -> Unit raise {
 }
 
 ///|
-let prime_factorization_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_FACTORIZATION_INDEX",
-)
-
-///|
 /// `PRIME_FACTORIZATION_INDEX`
 pub fn prime_factorization_index() -> @kernel.Thm {
-  prime_factorization_index_c.get()
+  thm_store.get("PRIME_FACTORIZATION_INDEX")
 }
 
 ///|
@@ -17196,7 +16367,7 @@ fn step_218() -> Unit raise {
     ),
     t1709,
   )
-  prime_power_exists_c.set(
+  thm_store.set("PRIME_POWER_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ q : Num, prime(q) → (∃ i : Num, n == EXP(q, i)) == (∀ p : Num, prime(p) && divides(p, n) → p == q)"),
       t1710,
@@ -17205,14 +16376,9 @@ fn step_218() -> Unit raise {
 }
 
 ///|
-let prime_power_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_POWER_EXISTS",
-)
-
-///|
 /// `PRIME_POWER_EXISTS`
 pub fn prime_power_exists() -> @kernel.Thm {
-  prime_power_exists_c.get()
+  thm_store.get("PRIME_POWER_EXISTS")
 }
 
 ///|
@@ -17230,7 +16396,7 @@ fn step_219() -> Unit raise {
     @simp.simp_tac(@list.List([prime_power_exists()])),
     t1711,
   )
-  prime_power_exists_alt_c.set(
+  thm_store.set("PRIME_POWER_EXISTS_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ p : Num, prime(p) → (∃ i : Num, n == EXP(p, i)) == (∀ d : Num, divides(d, n) → d == 1 || divides(p, d))"),
       t1712,
@@ -17239,14 +16405,9 @@ fn step_219() -> Unit raise {
 }
 
 ///|
-let prime_power_exists_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_POWER_EXISTS_ALT",
-)
-
-///|
 /// `PRIME_POWER_EXISTS_ALT`
 pub fn prime_power_exists_alt() -> @kernel.Thm {
-  prime_power_exists_alt_c.get()
+  thm_store.get("PRIME_POWER_EXISTS_ALT")
 }
 
 ///|
@@ -17654,7 +16815,7 @@ fn step_220() -> Unit raise {
     ),
     t1758,
   )
-  prime_factorization_alt_c.set(
+  thm_store.set("PRIME_FACTORIZATION_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → nproduct({(p : Num) | prime(p)}, (p : Num) => EXP(p, index(p, n))) == n"),
       t1759,
@@ -17663,14 +16824,9 @@ fn step_220() -> Unit raise {
 }
 
 ///|
-let prime_factorization_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_FACTORIZATION_ALT",
-)
-
-///|
 /// `PRIME_FACTORIZATION_ALT`
 pub fn prime_factorization_alt() -> @kernel.Thm {
-  prime_factorization_alt_c.get()
+  thm_store.get("PRIME_FACTORIZATION_ALT")
 }
 
 ///|
@@ -17739,7 +16895,7 @@ fn step_221() -> Unit raise {
     ),
     t1770,
   )
-  prime_factorization_c.set(
+  thm_store.set("PRIME_FACTORIZATION",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, !(n == 0) → nproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => EXP(p, index(p, n))) == n"),
       t1771,
@@ -17748,14 +16904,9 @@ fn step_221() -> Unit raise {
 }
 
 ///|
-let prime_factorization_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_FACTORIZATION",
-)
-
-///|
 /// `PRIME_FACTORIZATION`
 pub fn prime_factorization() -> @kernel.Thm {
-  prime_factorization_c.get()
+  thm_store.get("PRIME_FACTORIZATION")
 }
 
 ///|
@@ -17788,7 +16939,7 @@ fn step_222() -> Unit raise {
     ),
     t1774,
   )
-  lcm_c.set(
+  thm_store.set("lcm",
     @tactics.prove(
       @term_syntax.parse_term("lcm(((m : Num), (n : Num))) == (if m * n == 0 { 0 } else { DIV(m * n, gcd((m, n))) })"),
       t1775,
@@ -17797,18 +16948,15 @@ fn step_222() -> Unit raise {
 }
 
 ///|
-let lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lcm")
-
-///|
 /// `lcm`
 pub fn lcm() -> @kernel.Thm {
-  lcm_c.get()
+  thm_store.get("lcm")
 }
 
 ///|
 /// LCM_DIVIDES
 fn step_223() -> Unit raise {
-  lcm_divides_c.set(
+  thm_store.set("LCM_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ d : Num, divides(lcm((m, n)), d) == (divides(m, d) && divides(n, d))"),
       @int.number_tac,
@@ -17817,18 +16965,15 @@ fn step_223() -> Unit raise {
 }
 
 ///|
-let lcm_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_DIVIDES")
-
-///|
 /// `LCM_DIVIDES`
 pub fn lcm_divides() -> @kernel.Thm {
-  lcm_divides_c.get()
+  thm_store.get("LCM_DIVIDES")
 }
 
 ///|
 /// LCM
 fn step_224() -> Unit raise {
-  lcm_v1_c.set(
+  thm_store.set("LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(m, lcm((m, n))) && divides(n, lcm((m, n))) && (∀ d : Num, divides(m, d) && divides(n, d) → divides(lcm((m, n)), d))"),
       @int.number_tac,
@@ -17837,12 +16982,9 @@ fn step_224() -> Unit raise {
 }
 
 ///|
-let lcm_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM")
-
-///|
 /// `LCM`
 pub fn lcm_v1() -> @kernel.Thm {
-  lcm_v1_c.get()
+  thm_store.get("LCM")
 }
 
 ///|
@@ -17853,20 +16995,15 @@ fn step_225() -> Unit raise {
     @simp.rewrite_tac(@list.List([lcm_divides()])),
     t1776,
   )
-  lcm_divides_mul_c.set(
+  thm_store.set("LCM_DIVIDES_MUL",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(lcm((m, n)), m * n)"), t1777),
   )
 }
 
 ///|
-let lcm_divides_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LCM_DIVIDES_MUL",
-)
-
-///|
 /// `LCM_DIVIDES_MUL`
 pub fn lcm_divides_mul() -> @kernel.Thm {
-  lcm_divides_mul_c.get()
+  thm_store.get("LCM_DIVIDES_MUL")
 }
 
 ///|
@@ -17903,7 +17040,7 @@ fn step_226() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1780),
     t1781,
   )
-  divides_lcm_c.set(
+  thm_store.set("DIVIDES_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ r : Num, divides(r, m) || divides(r, n) → divides(r, lcm((m, n)))"),
       t1782,
@@ -17912,12 +17049,9 @@ fn step_226() -> Unit raise {
 }
 
 ///|
-let divides_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_LCM")
-
-///|
 /// `DIVIDES_LCM`
 pub fn divides_lcm() -> @kernel.Thm {
-  divides_lcm_c.get()
+  thm_store.get("DIVIDES_LCM")
 }
 
 ///|
@@ -17927,7 +17061,7 @@ fn step_227() -> Unit raise {
     @simp.rewrite_tac(@list.List([lcm(), @arith.mult_clauses()])),
     @int.arith_tac,
   )
-  lcm_0_c.set(
+  thm_store.set("LCM_0",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, lcm((0, n)) == 0) && (∀ n : Num, lcm((n, 0)) == 0)"),
       t1783,
@@ -17936,12 +17070,9 @@ fn step_227() -> Unit raise {
 }
 
 ///|
-let lcm_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_0")
-
-///|
 /// `LCM_0`
 pub fn lcm_0() -> @kernel.Thm {
-  lcm_0_c.get()
+  thm_store.get("LCM_0")
 }
 
 ///|
@@ -17954,7 +17085,7 @@ fn step_228() -> Unit raise {
     ),
     t1784,
   )
-  lcm_1_c.set(
+  thm_store.set("LCM_1",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, lcm((1, n)) == n) && (∀ n : Num, lcm((n, 1)) == n)"),
       t1785,
@@ -17963,12 +17094,9 @@ fn step_228() -> Unit raise {
 }
 
 ///|
-let lcm_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_1")
-
-///|
 /// `LCM_1`
 pub fn lcm_1() -> @kernel.Thm {
-  lcm_1_c.get()
+  thm_store.get("LCM_1")
 }
 
 ///|
@@ -17982,24 +17110,21 @@ fn step_229() -> Unit raise {
       @int.arith_rule(@term_syntax.parse_term("MAX((m : Num), (n : Num)) == MAX(n, m)")),
     ]),
   )
-  lcm_sym_c.set(
+  thm_store.set("LCM_SYM",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, lcm((m, n)) == lcm((n, m))"), t1786),
   )
 }
 
 ///|
-let lcm_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_SYM")
-
-///|
 /// `LCM_SYM`
 pub fn lcm_sym() -> @kernel.Thm {
-  lcm_sym_c.get()
+  thm_store.get("LCM_SYM")
 }
 
 ///|
 /// DIVIDES_LCM_GCD
 fn step_230() -> Unit raise {
-  divides_lcm_gcd_c.set(
+  thm_store.set("DIVIDES_LCM_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ d : Num, divides(d, lcm((m, n))) == divides(d * gcd((m, n)), m * n)"),
       @int.number_tac,
@@ -18008,14 +17133,9 @@ fn step_230() -> Unit raise {
 }
 
 ///|
-let divides_lcm_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_LCM_GCD",
-)
-
-///|
 /// `DIVIDES_LCM_GCD`
 pub fn divides_lcm_gcd() -> @kernel.Thm {
-  divides_lcm_gcd_c.get()
+  thm_store.get("DIVIDES_LCM_GCD")
 }
 
 ///|
@@ -18661,7 +17781,7 @@ fn step_231() -> Unit raise {
     ),
     t1857,
   )
-  primepow_divides_lcm_c.set(
+  thm_store.set("PRIMEPOW_DIVIDES_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, ∀ k : Num, prime(p) → divides(EXP(p, k), lcm((m, n))) == (divides(EXP(p, k), m) || divides(EXP(p, k), n))"),
       t1858,
@@ -18670,14 +17790,9 @@ fn step_231() -> Unit raise {
 }
 
 ///|
-let primepow_divides_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVIDES_LCM",
-)
-
-///|
 /// `PRIMEPOW_DIVIDES_LCM`
 pub fn primepow_divides_lcm() -> @kernel.Thm {
-  primepow_divides_lcm_c.get()
+  thm_store.get("PRIMEPOW_DIVIDES_LCM")
 }
 
 ///|
@@ -18697,7 +17812,7 @@ fn step_232() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1862),
     t1863,
   )
-  prime_divides_lcm_c.set(
+  thm_store.set("PRIME_DIVIDES_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, prime(p) → divides(p, lcm((m, n))) == (divides(p, m) || divides(p, n))"),
       t1864,
@@ -18706,14 +17821,9 @@ fn step_232() -> Unit raise {
 }
 
 ///|
-let prime_divides_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVIDES_LCM",
-)
-
-///|
 /// `PRIME_DIVIDES_LCM`
 pub fn prime_divides_lcm() -> @kernel.Thm {
-  prime_divides_lcm_c.get()
+  thm_store.get("PRIME_DIVIDES_LCM")
 }
 
 ///|
@@ -18756,7 +17866,7 @@ fn step_233() -> Unit raise {
     ),
     t1873,
   )
-  lcm_zero_c.set(
+  thm_store.set("LCM_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (lcm((m, n)) == 0) == (m == 0 || n == 0)"),
       t1874,
@@ -18765,12 +17875,9 @@ fn step_233() -> Unit raise {
 }
 
 ///|
-let lcm_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_ZERO")
-
-///|
 /// `LCM_ZERO`
 pub fn lcm_zero() -> @kernel.Thm {
-  lcm_zero_c.get()
+  thm_store.get("LCM_ZERO")
 }
 
 ///|
@@ -18913,7 +18020,7 @@ fn step_234() -> Unit raise {
     ),
     t1891,
   )
-  index_lcm_c.set(
+  thm_store.set("INDEX_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, prime(p) → index(p, lcm((m, n))) == (if m == 0 || n == 0 { 0 } else { MAX(index(p, m), index(p, n)) })"),
       t1892,
@@ -18922,12 +18029,9 @@ fn step_234() -> Unit raise {
 }
 
 ///|
-let index_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_LCM")
-
-///|
 /// `INDEX_LCM`
 pub fn index_lcm() -> @kernel.Thm {
-  index_lcm_c.get()
+  thm_store.get("INDEX_LCM")
 }
 
 ///|
@@ -18951,7 +18055,7 @@ fn step_235() -> Unit raise {
     ),
     t1897,
   )
-  lcm_assoc_c.set(
+  thm_store.set("LCM_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, lcm((m, lcm((n, p)))) == lcm((lcm((m, n)), p))"),
       t1898,
@@ -18960,12 +18064,9 @@ fn step_235() -> Unit raise {
 }
 
 ///|
-let lcm_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_ASSOC")
-
-///|
 /// `LCM_ASSOC`
 pub fn lcm_assoc() -> @kernel.Thm {
-  lcm_assoc_c.get()
+  thm_store.get("LCM_ASSOC")
 }
 
 ///|
@@ -18987,16 +18088,13 @@ fn step_236() -> Unit raise {
     ),
     t1900,
   )
-  lcm_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, lcm((n, n)) == n"), t1901))
+  thm_store.set("LCM_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, lcm((n, n)) == n"), t1901))
 }
-
-///|
-let lcm_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_REFL")
 
 ///|
 /// `LCM_REFL`
 pub fn lcm_refl() -> @kernel.Thm {
-  lcm_refl_c.get()
+  thm_store.get("LCM_REFL")
 }
 
 ///|
@@ -19006,18 +18104,15 @@ fn step_237() -> Unit raise {
     @simp.rewrite_tac(@list.List([multiples_eq(), lcm_divides()])),
     @int.number_tac,
   )
-  lcm_multiple_c.set(
+  thm_store.set("LCM_MULTIPLE",
     @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, lcm((b, a * b)) == a * b"), t1902),
   )
 }
 
 ///|
-let lcm_multiple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_MULTIPLE")
-
-///|
 /// `LCM_MULTIPLE`
 pub fn lcm_multiple() -> @kernel.Thm {
-  lcm_multiple_c.get()
+  thm_store.get("LCM_MULTIPLE")
 }
 
 ///|
@@ -19034,7 +18129,7 @@ fn step_238() -> Unit raise {
     ),
     t1904,
   )
-  lcm_gcd_distrib_c.set(
+  thm_store.set("LCM_GCD_DISTRIB",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, lcm((a, gcd((b, c)))) == gcd((lcm((a, b)), lcm((a, c))))"),
       t1905,
@@ -19043,14 +18138,9 @@ fn step_238() -> Unit raise {
 }
 
 ///|
-let lcm_gcd_distrib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LCM_GCD_DISTRIB",
-)
-
-///|
 /// `LCM_GCD_DISTRIB`
 pub fn lcm_gcd_distrib() -> @kernel.Thm {
-  lcm_gcd_distrib_c.get()
+  thm_store.get("LCM_GCD_DISTRIB")
 }
 
 ///|
@@ -19067,7 +18157,7 @@ fn step_239() -> Unit raise {
     ),
     t1907,
   )
-  gcd_lcm_distrib_c.set(
+  thm_store.set("GCD_LCM_DISTRIB",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, gcd((a, lcm((b, c)))) == lcm((gcd((a, b)), gcd((a, c))))"),
       t1908,
@@ -19076,14 +18166,9 @@ fn step_239() -> Unit raise {
 }
 
 ///|
-let gcd_lcm_distrib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "GCD_LCM_DISTRIB",
-)
-
-///|
 /// `GCD_LCM_DISTRIB`
 pub fn gcd_lcm_distrib() -> @kernel.Thm {
-  gcd_lcm_distrib_c.get()
+  thm_store.get("GCD_LCM_DISTRIB")
 }
 
 ///|
@@ -19094,7 +18179,7 @@ fn step_240() -> Unit raise {
     @simp.rewrite_tac(@list.List([multiples_eq(), lcm_divides()])),
     t1909,
   )
-  lcm_unique_c.set(
+  thm_store.set("LCM_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ d : Num, ∀ m : Num, ∀ n : Num, (divides(m, d) && divides(n, d) && (∀ e : Num, divides(m, e) && divides(n, e) → divides(d, e))) == (d == lcm((m, n)))"),
       t1910,
@@ -19103,19 +18188,16 @@ fn step_240() -> Unit raise {
 }
 
 ///|
-let lcm_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_UNIQUE")
-
-///|
 /// `LCM_UNIQUE`
 pub fn lcm_unique() -> @kernel.Thm {
-  lcm_unique_c.get()
+  thm_store.get("LCM_UNIQUE")
 }
 
 ///|
 /// LCM_EQ
 fn step_241() -> Unit raise {
   let t1911 = @simp.simp_tac(@list.List([multiples_eq(), lcm_divides()]))
-  lcm_eq_c.set(
+  thm_store.set("LCM_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Num, ∀ y : Num, ∀ u : Num, ∀ v : Num, (∀ d : Num, (divides(x, d) && divides(y, d)) == (divides(u, d) && divides(v, d))) → lcm((x, y)) == lcm((u, v))"),
       t1911,
@@ -19124,12 +18206,9 @@ fn step_241() -> Unit raise {
 }
 
 ///|
-let lcm_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_EQ")
-
-///|
 /// `LCM_EQ`
 pub fn lcm_eq() -> @kernel.Thm {
-  lcm_eq_c.get()
+  thm_store.get("LCM_EQ")
 }
 
 ///|
@@ -19151,7 +18230,7 @@ fn step_242() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1915),
     t1916,
   )
-  lcm_eq_1_c.set(
+  thm_store.set("LCM_EQ_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (lcm((m, n)) == 1) == (m == 1 && n == 1)"),
       t1917,
@@ -19160,12 +18239,9 @@ fn step_242() -> Unit raise {
 }
 
 ///|
-let lcm_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_EQ_1")
-
-///|
 /// `LCM_EQ_1`
 pub fn lcm_eq_1() -> @kernel.Thm {
-  lcm_eq_1_c.get()
+  thm_store.get("LCM_EQ_1")
 }
 
 ///|
@@ -19187,7 +18263,7 @@ fn step_243() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1921),
     t1922,
   )
-  divides_lcm_left_c.set(
+  thm_store.set("DIVIDES_LCM_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(n, m) == (lcm((m, n)) == m)"),
       t1923,
@@ -19196,14 +18272,9 @@ fn step_243() -> Unit raise {
 }
 
 ///|
-let divides_lcm_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_LCM_LEFT",
-)
-
-///|
 /// `DIVIDES_LCM_LEFT`
 pub fn divides_lcm_left() -> @kernel.Thm {
-  divides_lcm_left_c.get()
+  thm_store.get("DIVIDES_LCM_LEFT")
 }
 
 ///|
@@ -19225,7 +18296,7 @@ fn step_244() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1927),
     t1928,
   )
-  divides_lcm_right_c.set(
+  thm_store.set("DIVIDES_LCM_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, divides(m, n) == (lcm((m, n)) == n)"),
       t1929,
@@ -19234,14 +18305,9 @@ fn step_244() -> Unit raise {
 }
 
 ///|
-let divides_lcm_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_LCM_RIGHT",
-)
-
-///|
 /// `DIVIDES_LCM_RIGHT`
 pub fn divides_lcm_right() -> @kernel.Thm {
-  divides_lcm_right_c.get()
+  thm_store.get("DIVIDES_LCM_RIGHT")
 }
 
 ///|
@@ -19269,7 +18335,7 @@ fn step_245() -> Unit raise {
     ),
     t1934,
   )
-  mult_lcm_gcd_c.set(
+  thm_store.set("MULT_LCM_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, lcm((m, n)) * gcd((m, n)) == m * n"),
       t1935,
@@ -19278,19 +18344,16 @@ fn step_245() -> Unit raise {
 }
 
 ///|
-let mult_lcm_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULT_LCM_GCD")
-
-///|
 /// `MULT_LCM_GCD`
 pub fn mult_lcm_gcd() -> @kernel.Thm {
-  mult_lcm_gcd_c.get()
+  thm_store.get("MULT_LCM_GCD")
 }
 
 ///|
 /// MULT_GCD_LCM
 fn step_246() -> Unit raise {
   let t1936 = @meson.meson_tac(@list.List([@arith.mult_sym(), mult_lcm_gcd()]))
-  mult_gcd_lcm_c.set(
+  thm_store.set("MULT_GCD_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, gcd((m, n)) * lcm((m, n)) == m * n"),
       t1936,
@@ -19299,12 +18362,9 @@ fn step_246() -> Unit raise {
 }
 
 ///|
-let mult_gcd_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULT_GCD_LCM")
-
-///|
 /// `MULT_GCD_LCM`
 pub fn mult_gcd_lcm() -> @kernel.Thm {
-  mult_gcd_lcm_c.get()
+  thm_store.get("MULT_GCD_LCM")
 }
 
 ///|
@@ -19388,7 +18448,7 @@ fn step_247() -> Unit raise {
     ),
     t1948,
   )
-  lcm_lmul_c.set(
+  thm_store.set("LCM_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, lcm((c * a, c * b)) == c * lcm((a, b))"),
       t1949,
@@ -19397,19 +18457,16 @@ fn step_247() -> Unit raise {
 }
 
 ///|
-let lcm_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_LMUL")
-
-///|
 /// `LCM_LMUL`
 pub fn lcm_lmul() -> @kernel.Thm {
-  lcm_lmul_c.get()
+  thm_store.get("LCM_LMUL")
 }
 
 ///|
 /// LCM_RMUL
 fn step_248() -> Unit raise {
   let t1950 = @meson.meson_tac(@list.List([lcm_lmul(), @arith.mult_sym()]))
-  lcm_rmul_c.set(
+  thm_store.set("LCM_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, lcm((a * c, b * c)) == c * lcm((a, b))"),
       t1950,
@@ -19418,12 +18475,9 @@ fn step_248() -> Unit raise {
 }
 
 ///|
-let lcm_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_RMUL")
-
-///|
 /// `LCM_RMUL`
 pub fn lcm_rmul() -> @kernel.Thm {
-  lcm_rmul_c.get()
+  thm_store.get("LCM_RMUL")
 }
 
 ///|
@@ -19519,7 +18573,7 @@ fn step_249() -> Unit raise {
     ),
     t1965,
   )
-  lcm_exp_c.set(
+  thm_store.set("LCM_EXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, ∀ b : Num, lcm((EXP(a, n), EXP(b, n))) == EXP(lcm((a, b)), n)"),
       t1966,
@@ -19528,12 +18582,9 @@ fn step_249() -> Unit raise {
 }
 
 ///|
-let lcm_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_EXP")
-
-///|
 /// `LCM_EXP`
 pub fn lcm_exp() -> @kernel.Thm {
-  lcm_exp_c.get()
+  thm_store.get("LCM_EXP")
 }
 
 ///|
@@ -19853,7 +18904,7 @@ fn step_250() -> Unit raise {
     ),
     t2005,
   )
-  lcm_coprime_decomp_c.set(
+  thm_store.set("LCM_COPRIME_DECOMP",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∃ m' : Num, ∃ n' : Num, divides(m', m) && divides(n', n) && coprime((m', n')) && m' * n' == lcm((m, n))"),
       t2006,
@@ -19862,14 +18913,9 @@ fn step_250() -> Unit raise {
 }
 
 ///|
-let lcm_coprime_decomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LCM_COPRIME_DECOMP",
-)
-
-///|
 /// `LCM_COPRIME_DECOMP`
 pub fn lcm_coprime_decomp() -> @kernel.Thm {
-  lcm_coprime_decomp_c.get()
+  thm_store.get("LCM_COPRIME_DECOMP")
 }
 
 ///|
@@ -19895,7 +18941,7 @@ fn step_251() -> Unit raise {
     ),
     t2011,
   )
-  le_lcm_c.set(
+  thm_store.set("LE_LCM",
     @tactics.prove(
       @term_syntax.parse_term("(∀ m : Num, ∀ n : Num, (m <= lcm((m, n))) == (n == 0 → m == 0)) && (∀ m : Num, ∀ n : Num, (n <= lcm((m, n))) == (m == 0 → n == 0))"),
       t2012,
@@ -19904,12 +18950,9 @@ fn step_251() -> Unit raise {
 }
 
 ///|
-let le_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_LCM")
-
-///|
 /// `LE_LCM`
 pub fn le_lcm() -> @kernel.Thm {
-  le_lcm_c.get()
+  thm_store.get("LE_LCM")
 }
 
 ///|
@@ -19926,18 +18969,15 @@ fn step_252() -> Unit raise {
     ),
     t2014,
   )
-  lcm_le_mult_c.set(
+  thm_store.set("LCM_LE_MULT",
     @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, lcm((m, n)) <= m * n"), t2015),
   )
 }
 
 ///|
-let lcm_le_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_LE_MULT")
-
-///|
 /// `LCM_LE_MULT`
 pub fn lcm_le_mult() -> @kernel.Thm {
-  lcm_le_mult_c.get()
+  thm_store.get("LCM_LE_MULT")
 }
 
 ///|
@@ -19961,7 +19001,7 @@ fn step_253() -> Unit raise {
     ),
     t2019,
   )
-  lcm_eq_mult_c.set(
+  thm_store.set("LCM_EQ_MULT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (lcm((m, n)) == m * n) == (m == 0 || n == 0 || coprime((m, n)))"),
       t2020,
@@ -19970,12 +19010,9 @@ fn step_253() -> Unit raise {
 }
 
 ///|
-let lcm_eq_mult_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LCM_EQ_MULT")
-
-///|
 /// `LCM_EQ_MULT`
 pub fn lcm_eq_mult() -> @kernel.Thm {
-  lcm_eq_mult_c.get()
+  thm_store.get("LCM_EQ_MULT")
 }
 
 ///|
@@ -19993,7 +19030,7 @@ fn step_254() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  max_le_lcm_eq_c.set(
+  thm_store.set("MAX_LE_LCM_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (MAX(m, n) <= lcm((m, n))) == ((m == 0) == (n == 0))"),
       t2023,
@@ -20002,19 +19039,16 @@ fn step_254() -> Unit raise {
 }
 
 ///|
-let max_le_lcm_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_LE_LCM_EQ")
-
-///|
 /// `MAX_LE_LCM_EQ`
 pub fn max_le_lcm_eq() -> @kernel.Thm {
-  max_le_lcm_eq_c.get()
+  thm_store.get("MAX_LE_LCM_EQ")
 }
 
 ///|
 /// MAX_LE_LCM
 fn step_255() -> Unit raise {
   let t2024 = @simp.rewrite_tac(@list.List([max_le_lcm_eq()]))
-  max_le_lcm_c.set(
+  thm_store.set("MAX_LE_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (m == 0) == (n == 0) → MAX(m, n) <= lcm((m, n))"),
       t2024,
@@ -20023,12 +19057,9 @@ fn step_255() -> Unit raise {
 }
 
 ///|
-let max_le_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_LE_LCM")
-
-///|
 /// `MAX_LE_LCM`
 pub fn max_le_lcm() -> @kernel.Thm {
-  max_le_lcm_c.get()
+  thm_store.get("MAX_LE_LCM")
 }
 
 ///|
@@ -20043,18 +19074,15 @@ fn step_256() -> Unit raise {
     ),
     t2026,
   )
-  neutral_gcd_c.set(
+  thm_store.set("NEUTRAL_GCD",
     @tactics.prove(@term_syntax.parse_term("neutral((m : Num) => (n : Num) => gcd((m, n))) == 0"), t2027),
   )
 }
 
 ///|
-let neutral_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_GCD")
-
-///|
 /// `NEUTRAL_GCD`
 pub fn neutral_gcd() -> @kernel.Thm {
-  neutral_gcd_c.get()
+  thm_store.get("NEUTRAL_GCD")
 }
 
 ///|
@@ -20065,18 +19093,15 @@ fn step_257() -> Unit raise {
     @simp.rewrite_tac(@list.List([@iterate.monoidal(), neutral_gcd(), gcd_0()])),
     t2028,
   )
-  monoidal_gcd_c.set(
+  thm_store.set("MONOIDAL_GCD",
     @tactics.prove(@term_syntax.parse_term("monoidal((m : Num) => (n : Num) => gcd((m, n)))"), t2029),
   )
 }
 
 ///|
-let monoidal_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONOIDAL_GCD")
-
-///|
 /// `MONOIDAL_GCD`
 pub fn monoidal_gcd() -> @kernel.Thm {
-  monoidal_gcd_c.get()
+  thm_store.get("MONOIDAL_GCD")
 }
 
 ///|
@@ -20091,18 +19116,15 @@ fn step_258() -> Unit raise {
     ),
     t2031,
   )
-  neutral_lcm_c.set(
+  thm_store.set("NEUTRAL_LCM",
     @tactics.prove(@term_syntax.parse_term("neutral((m : Num) => (n : Num) => lcm((m, n))) == 1"), t2032),
   )
 }
 
 ///|
-let neutral_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEUTRAL_LCM")
-
-///|
 /// `NEUTRAL_LCM`
 pub fn neutral_lcm() -> @kernel.Thm {
-  neutral_lcm_c.get()
+  thm_store.get("NEUTRAL_LCM")
 }
 
 ///|
@@ -20113,18 +19135,15 @@ fn step_259() -> Unit raise {
     @simp.rewrite_tac(@list.List([@iterate.monoidal(), neutral_lcm(), lcm_1()])),
     t2033,
   )
-  monoidal_lcm_c.set(
+  thm_store.set("MONOIDAL_LCM",
     @tactics.prove(@term_syntax.parse_term("monoidal((m : Num) => (n : Num) => lcm((m, n)))"), t2034),
   )
 }
 
 ///|
-let monoidal_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONOIDAL_LCM")
-
-///|
 /// `MONOIDAL_LCM`
 pub fn monoidal_lcm() -> @kernel.Thm {
-  monoidal_lcm_c.get()
+  thm_store.get("MONOIDAL_LCM")
 }
 
 ///|
@@ -20160,7 +19179,7 @@ fn step_260() -> Unit raise {
     ),
     t2037,
   )
-  iterate_gcd_divides_c.set(
+  thm_store.set("ITERATE_GCD_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ i : K, FINITE(k) && IN(i, k) → divides(iterate((m : Num) => (n : Num) => gcd((m, n)), k, f), f(i))"),
       t2038,
@@ -20169,14 +19188,9 @@ fn step_260() -> Unit raise {
 }
 
 ///|
-let iterate_gcd_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_GCD_DIVIDES",
-)
-
-///|
 /// `ITERATE_GCD_DIVIDES`
 pub fn iterate_gcd_divides() -> @kernel.Thm {
-  iterate_gcd_divides_c.get()
+  thm_store.get("ITERATE_GCD_DIVIDES")
 }
 
 ///|
@@ -20216,7 +19230,7 @@ fn step_261() -> Unit raise {
     ),
     t2045,
   )
-  iterate_gcd_divides_eq_c.set(
+  thm_store.set("ITERATE_GCD_DIVIDES_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ i : K, IN(i, k) → divides(iterate((m : Num) => (n : Num) => gcd((m, n)), k, f), f(i)) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 0)}) || f(i) == 0)"),
       t2046,
@@ -20225,14 +19239,9 @@ fn step_261() -> Unit raise {
 }
 
 ///|
-let iterate_gcd_divides_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_GCD_DIVIDES_EQ",
-)
-
-///|
 /// `ITERATE_GCD_DIVIDES_EQ`
 pub fn iterate_gcd_divides_eq() -> @kernel.Thm {
-  iterate_gcd_divides_eq_c.get()
+  thm_store.get("ITERATE_GCD_DIVIDES_EQ")
 }
 
 ///|
@@ -20261,7 +19270,7 @@ fn step_262() -> Unit raise {
     ),
     t2049,
   )
-  divides_iterate_gcd_c.set(
+  thm_store.set("DIVIDES_ITERATE_GCD",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ d : Num, FINITE(k) → divides(d, iterate((m : Num) => (n : Num) => gcd((m, n)), k, f)) == (∀ i : K, IN(i, k) → divides(d, f(i)))"),
       t2050,
@@ -20270,14 +19279,9 @@ fn step_262() -> Unit raise {
 }
 
 ///|
-let divides_iterate_gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_ITERATE_GCD",
-)
-
-///|
 /// `DIVIDES_ITERATE_GCD`
 pub fn divides_iterate_gcd() -> @kernel.Thm {
-  divides_iterate_gcd_c.get()
+  thm_store.get("DIVIDES_ITERATE_GCD")
 }
 
 ///|
@@ -20308,7 +19312,7 @@ fn step_263() -> Unit raise {
     ),
     t2055,
   )
-  divides_iterate_gcd_gen_c.set(
+  thm_store.set("DIVIDES_ITERATE_GCD_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ d : Num, divides(d, iterate((m : Num) => (n : Num) => gcd((m, n)), k, f)) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 0)}) → (∀ i : K, IN(i, k) → divides(d, f(i))))"),
       t2056,
@@ -20317,14 +19321,9 @@ fn step_263() -> Unit raise {
 }
 
 ///|
-let divides_iterate_gcd_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_ITERATE_GCD_GEN",
-)
-
-///|
 /// `DIVIDES_ITERATE_GCD_GEN`
 pub fn divides_iterate_gcd_gen() -> @kernel.Thm {
-  divides_iterate_gcd_gen_c.get()
+  thm_store.get("DIVIDES_ITERATE_GCD_GEN")
 }
 
 ///|
@@ -20355,7 +19354,7 @@ fn step_264() -> Unit raise {
     ),
     t2059,
   )
-  divides_iterate_lcm_c.set(
+  thm_store.set("DIVIDES_ITERATE_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ i : K, FINITE(k) && IN(i, k) → divides(f(i), iterate((m : Num) => (n : Num) => lcm((m, n)), k, f))"),
       t2060,
@@ -20364,14 +19363,9 @@ fn step_264() -> Unit raise {
 }
 
 ///|
-let divides_iterate_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_ITERATE_LCM",
-)
-
-///|
 /// `DIVIDES_ITERATE_LCM`
 pub fn divides_iterate_lcm() -> @kernel.Thm {
-  divides_iterate_lcm_c.get()
+  thm_store.get("DIVIDES_ITERATE_LCM")
 }
 
 ///|
@@ -20411,7 +19405,7 @@ fn step_265() -> Unit raise {
     ),
     t2067,
   )
-  divides_iterate_lcm_gen_c.set(
+  thm_store.set("DIVIDES_ITERATE_LCM_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ i : K, IN(i, k) → divides(f(i), iterate((m : Num) => (n : Num) => lcm((m, n)), k, f)) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 1)}) || f(i) == 1)"),
       t2068,
@@ -20420,14 +19414,9 @@ fn step_265() -> Unit raise {
 }
 
 ///|
-let divides_iterate_lcm_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "DIVIDES_ITERATE_LCM_GEN",
-)
-
-///|
 /// `DIVIDES_ITERATE_LCM_GEN`
 pub fn divides_iterate_lcm_gen() -> @kernel.Thm {
-  divides_iterate_lcm_gen_c.get()
+  thm_store.get("DIVIDES_ITERATE_LCM_GEN")
 }
 
 ///|
@@ -20456,7 +19445,7 @@ fn step_266() -> Unit raise {
     ),
     t2071,
   )
-  iterate_lcm_divides_c.set(
+  thm_store.set("ITERATE_LCM_DIVIDES",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ n : Num, FINITE(k) → divides(iterate((m : Num) => (n : Num) => lcm((m, n)), k, f), n) == (∀ i : K, IN(i, k) → divides(f(i), n))"),
       t2072,
@@ -20465,14 +19454,9 @@ fn step_266() -> Unit raise {
 }
 
 ///|
-let iterate_lcm_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_LCM_DIVIDES",
-)
-
-///|
 /// `ITERATE_LCM_DIVIDES`
 pub fn iterate_lcm_divides() -> @kernel.Thm {
-  iterate_lcm_divides_c.get()
+  thm_store.get("ITERATE_LCM_DIVIDES")
 }
 
 ///|
@@ -20499,7 +19483,7 @@ fn step_267() -> Unit raise {
     ),
     t2076,
   )
-  iterate_lcm_divides_gen_c.set(
+  thm_store.set("ITERATE_LCM_DIVIDES_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ n : Num, divides(iterate((m : Num) => (n : Num) => lcm((m, n)), k, f), n) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 1)}) → (∀ i : K, IN(i, k) → divides(f(i), n)))"),
       t2077,
@@ -20508,14 +19492,9 @@ fn step_267() -> Unit raise {
 }
 
 ///|
-let iterate_lcm_divides_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_LCM_DIVIDES_GEN",
-)
-
-///|
 /// `ITERATE_LCM_DIVIDES_GEN`
 pub fn iterate_lcm_divides_gen() -> @kernel.Thm {
-  iterate_lcm_divides_gen_c.get()
+  thm_store.get("ITERATE_LCM_DIVIDES_GEN")
 }
 
 ///|
@@ -20549,7 +19528,7 @@ fn step_268() -> Unit raise {
     ),
     t2080,
   )
-  primepow_divides_iterate_lcm_c.set(
+  thm_store.set("PRIMEPOW_DIVIDES_ITERATE_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ p : Num, ∀ m : Num, FINITE(k) && prime(p) → divides(EXP(p, m), iterate((m : Num) => (n : Num) => lcm((m, n)), k, f)) == (m == 0 || (∃ i : K, IN(i, k) && divides(EXP(p, m), f(i))))"),
       t2081,
@@ -20558,14 +19537,9 @@ fn step_268() -> Unit raise {
 }
 
 ///|
-let primepow_divides_iterate_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVIDES_ITERATE_LCM",
-)
-
-///|
 /// `PRIMEPOW_DIVIDES_ITERATE_LCM`
 pub fn primepow_divides_iterate_lcm() -> @kernel.Thm {
-  primepow_divides_iterate_lcm_c.get()
+  thm_store.get("PRIMEPOW_DIVIDES_ITERATE_LCM")
 }
 
 ///|
@@ -20611,7 +19585,7 @@ fn step_269() -> Unit raise {
     ),
     t2088,
   )
-  primepow_divides_iterate_lcm_gen_c.set(
+  thm_store.set("PRIMEPOW_DIVIDES_ITERATE_LCM_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ p : Num, ∀ m : Num, prime(p) → divides(EXP(p, m), iterate((m : Num) => (n : Num) => lcm((m, n)), k, f)) == (m == 0 || FINITE({(j : K) | IN(j, k) && !(f(j) == 1)}) && (∃ i : K, IN(i, k) && divides(EXP(p, m), f(i))))"),
       t2089,
@@ -20620,14 +19594,9 @@ fn step_269() -> Unit raise {
 }
 
 ///|
-let primepow_divides_iterate_lcm_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIMEPOW_DIVIDES_ITERATE_LCM_GEN",
-)
-
-///|
 /// `PRIMEPOW_DIVIDES_ITERATE_LCM_GEN`
 pub fn primepow_divides_iterate_lcm_gen() -> @kernel.Thm {
-  primepow_divides_iterate_lcm_gen_c.get()
+  thm_store.get("PRIMEPOW_DIVIDES_ITERATE_LCM_GEN")
 }
 
 ///|
@@ -20649,7 +19618,7 @@ fn step_270() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2093),
     t2094,
   )
-  prime_divides_iterate_lcm_gen_c.set(
+  thm_store.set("PRIME_DIVIDES_ITERATE_LCM_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ p : Num, prime(p) → divides(p, iterate((m : Num) => (n : Num) => lcm((m, n)), k, f)) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 1)}) && (∃ i : K, IN(i, k) && divides(p, f(i))))"),
       t2095,
@@ -20658,14 +19627,9 @@ fn step_270() -> Unit raise {
 }
 
 ///|
-let prime_divides_iterate_lcm_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVIDES_ITERATE_LCM_GEN",
-)
-
-///|
 /// `PRIME_DIVIDES_ITERATE_LCM_GEN`
 pub fn prime_divides_iterate_lcm_gen() -> @kernel.Thm {
-  prime_divides_iterate_lcm_gen_c.get()
+  thm_store.get("PRIME_DIVIDES_ITERATE_LCM_GEN")
 }
 
 ///|
@@ -20674,7 +19638,7 @@ fn step_271() -> Unit raise {
   let t2096 = @simp.simp_tac(
     @list.List([prime_divides_iterate_lcm_gen(), @sets.finite_restrict()]),
   )
-  prime_divides_iterate_lcm_c.set(
+  thm_store.set("PRIME_DIVIDES_ITERATE_LCM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (K) -> Num, ∀ k : (K) -> Bool, ∀ p : Num, FINITE(k) && prime(p) → divides(p, iterate((m : Num) => (n : Num) => lcm((m, n)), k, f)) == (∃ i : K, IN(i, k) && divides(p, f(i)))"),
       t2096,
@@ -20683,14 +19647,9 @@ fn step_271() -> Unit raise {
 }
 
 ///|
-let prime_divides_iterate_lcm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRIME_DIVIDES_ITERATE_LCM",
-)
-
-///|
 /// `PRIME_DIVIDES_ITERATE_LCM`
 pub fn prime_divides_iterate_lcm() -> @kernel.Thm {
-  prime_divides_iterate_lcm_c.get()
+  thm_store.get("PRIME_DIVIDES_ITERATE_LCM")
 }
 
 ///|
@@ -20831,7 +19790,7 @@ fn step_272() -> Unit raise {
     ),
     t2118,
   )
-  iterate_lcm_eq_0_gen_c.set(
+  thm_store.set("ITERATE_LCM_EQ_0_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (K) -> Bool, ∀ f : (K) -> Num, (iterate((m : Num) => (n : Num) => lcm((m, n)), k, f) == 0) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 1)}) && (∃ j : K, IN(j, k) && f(j) == 0))"),
       t2119,
@@ -20840,14 +19799,9 @@ fn step_272() -> Unit raise {
 }
 
 ///|
-let iterate_lcm_eq_0_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_LCM_EQ_0_GEN",
-)
-
-///|
 /// `ITERATE_LCM_EQ_0_GEN`
 pub fn iterate_lcm_eq_0_gen() -> @kernel.Thm {
-  iterate_lcm_eq_0_gen_c.get()
+  thm_store.get("ITERATE_LCM_EQ_0_GEN")
 }
 
 ///|
@@ -20856,7 +19810,7 @@ fn step_273() -> Unit raise {
   let t2120 = @simp.simp_tac(
     @list.List([iterate_lcm_eq_0_gen(), @sets.finite_restrict()]),
   )
-  iterate_lcm_eq_0_c.set(
+  thm_store.set("ITERATE_LCM_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (K) -> Bool, ∀ f : (K) -> Num, FINITE(k) → (iterate((m : Num) => (n : Num) => lcm((m, n)), k, f) == 0) == (∃ j : K, IN(j, k) && f(j) == 0)"),
       t2120,
@@ -20865,14 +19819,9 @@ fn step_273() -> Unit raise {
 }
 
 ///|
-let iterate_lcm_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_LCM_EQ_0",
-)
-
-///|
 /// `ITERATE_LCM_EQ_0`
 pub fn iterate_lcm_eq_0() -> @kernel.Thm {
-  iterate_lcm_eq_0_c.get()
+  thm_store.get("ITERATE_LCM_EQ_0")
 }
 
 ///|
@@ -20983,7 +19932,7 @@ fn step_274() -> Unit raise {
     ),
     t2134,
   )
-  iterate_lcm_eq_1_gen_c.set(
+  thm_store.set("ITERATE_LCM_EQ_1_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (K) -> Bool, ∀ f : (K) -> Num, (iterate((m : Num) => (n : Num) => lcm((m, n)), k, f) == 1) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 1)}) → (∀ j : K, IN(j, k) → f(j) == 1))"),
       t2135,
@@ -20992,14 +19941,9 @@ fn step_274() -> Unit raise {
 }
 
 ///|
-let iterate_lcm_eq_1_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_LCM_EQ_1_GEN",
-)
-
-///|
 /// `ITERATE_LCM_EQ_1_GEN`
 pub fn iterate_lcm_eq_1_gen() -> @kernel.Thm {
-  iterate_lcm_eq_1_gen_c.get()
+  thm_store.get("ITERATE_LCM_EQ_1_GEN")
 }
 
 ///|
@@ -21008,7 +19952,7 @@ fn step_275() -> Unit raise {
   let t2136 = @simp.simp_tac(
     @list.List([iterate_lcm_eq_1_gen(), @sets.finite_restrict()]),
   )
-  iterate_lcm_eq_1_c.set(
+  thm_store.set("ITERATE_LCM_EQ_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (K) -> Bool, ∀ f : (K) -> Num, FINITE(k) → (iterate((m : Num) => (n : Num) => lcm((m, n)), k, f) == 1) == (∀ j : K, IN(j, k) → f(j) == 1)"),
       t2136,
@@ -21017,14 +19961,9 @@ fn step_275() -> Unit raise {
 }
 
 ///|
-let iterate_lcm_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_LCM_EQ_1",
-)
-
-///|
 /// `ITERATE_LCM_EQ_1`
 pub fn iterate_lcm_eq_1() -> @kernel.Thm {
-  iterate_lcm_eq_1_c.get()
+  thm_store.get("ITERATE_LCM_EQ_1")
 }
 
 ///|
@@ -21135,7 +20074,7 @@ fn step_276() -> Unit raise {
     ),
     t2150,
   )
-  iterate_gcd_eq_0_gen_c.set(
+  thm_store.set("ITERATE_GCD_EQ_0_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (K) -> Bool, ∀ f : (K) -> Num, (iterate((m : Num) => (n : Num) => gcd((m, n)), k, f) == 0) == (FINITE({(j : K) | IN(j, k) && !(f(j) == 0)}) → (∀ j : K, IN(j, k) → f(j) == 0))"),
       t2151,
@@ -21144,14 +20083,9 @@ fn step_276() -> Unit raise {
 }
 
 ///|
-let iterate_gcd_eq_0_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_GCD_EQ_0_GEN",
-)
-
-///|
 /// `ITERATE_GCD_EQ_0_GEN`
 pub fn iterate_gcd_eq_0_gen() -> @kernel.Thm {
-  iterate_gcd_eq_0_gen_c.get()
+  thm_store.get("ITERATE_GCD_EQ_0_GEN")
 }
 
 ///|
@@ -21160,7 +20094,7 @@ fn step_277() -> Unit raise {
   let t2152 = @simp.simp_tac(
     @list.List([iterate_gcd_eq_0_gen(), @sets.finite_restrict()]),
   )
-  iterate_gcd_eq_0_c.set(
+  thm_store.set("ITERATE_GCD_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : (K) -> Bool, ∀ f : (K) -> Num, FINITE(k) → (iterate((m : Num) => (n : Num) => gcd((m, n)), k, f) == 0) == (∀ j : K, IN(j, k) → f(j) == 0)"),
       t2152,
@@ -21169,14 +20103,9 @@ fn step_277() -> Unit raise {
 }
 
 ///|
-let iterate_gcd_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ITERATE_GCD_EQ_0",
-)
-
-///|
 /// `ITERATE_GCD_EQ_0`
 pub fn iterate_gcd_eq_0() -> @kernel.Thm {
-  iterate_gcd_eq_0_c.get()
+  thm_store.get("ITERATE_GCD_EQ_0")
 }
 
 ///|
@@ -22012,7 +20941,7 @@ fn step_278() -> Unit raise {
     ),
     t2236,
   )
-  induct_coprime_c.set(
+  thm_store.set("INDUCT_COPRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, (∀ a : Num, ∀ b : Num, 1 < a && 1 < b && coprime((a, b)) && P(a) && P(b) → P(a * b)) && (∀ p : Num, ∀ k : Num, prime(p) → P(EXP(p, k))) → (∀ n : Num, 1 < n → P(n))"),
       t2237,
@@ -22021,12 +20950,9 @@ fn step_278() -> Unit raise {
 }
 
 ///|
-let induct_coprime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDUCT_COPRIME")
-
-///|
 /// `INDUCT_COPRIME`
 pub fn induct_coprime() -> @kernel.Thm {
-  induct_coprime_c.get()
+  thm_store.get("INDUCT_COPRIME")
 }
 
 ///|
@@ -22069,7 +20995,7 @@ fn step_279() -> Unit raise {
     ),
     t2245,
   )
-  induct_coprime_strong_c.set(
+  thm_store.set("INDUCT_COPRIME_STRONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, (∀ a : Num, ∀ b : Num, 1 < a && 1 < b && coprime((a, b)) && P(a) && P(b) → P(a * b)) && (∀ p : Num, ∀ k : Num, prime(p) && !(k == 0) → P(EXP(p, k))) → (∀ n : Num, 1 < n → P(n))"),
       t2246,
@@ -22078,14 +21004,9 @@ fn step_279() -> Unit raise {
 }
 
 ///|
-let induct_coprime_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDUCT_COPRIME_STRONG",
-)
-
-///|
 /// `INDUCT_COPRIME_STRONG`
 pub fn induct_coprime_strong() -> @kernel.Thm {
-  induct_coprime_strong_c.get()
+  thm_store.get("INDUCT_COPRIME_STRONG")
 }
 
 ///|
@@ -22125,7 +21046,7 @@ fn step_280() -> Unit raise {
     ),
     t2252,
   )
-  induct_coprime_alt_c.set(
+  thm_store.set("INDUCT_COPRIME_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, P(0) && (∀ a : Num, ∀ b : Num, 1 < a && 1 < b && coprime((a, b)) && P(a) && P(b) → P(a * b)) && (∀ p : Num, ∀ k : Num, prime(p) → P(EXP(p, k))) → (∀ n : Num, P(n))"),
       t2253,
@@ -22134,14 +21055,9 @@ fn step_280() -> Unit raise {
 }
 
 ///|
-let induct_coprime_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INDUCT_COPRIME_ALT",
-)
-
-///|
 /// `INDUCT_COPRIME_ALT`
 pub fn induct_coprime_alt() -> @kernel.Thm {
-  induct_coprime_alt_c.get()
+  thm_store.get("INDUCT_COPRIME_ALT")
 }
 
 ///|

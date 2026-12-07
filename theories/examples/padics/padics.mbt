@@ -1,30 +1,24 @@
 // Translated from upstream Examples/padics.ml; edit this file directly.
 
 ///|
-let qnorm_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("qnorm_def")
+let thm_store : @theory.Store = @theory.store("Examples/padics")
 
 ///|
 /// `qnorm_def`
 pub fn qnorm_def() -> @kernel.Thm {
-  qnorm_def_c.get()
+  thm_store.get("qnorm_def")
 }
-
-///|
-let qnorm_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_EQ_0")
 
 ///|
 /// `QNORM_EQ_0`
 pub fn qnorm_eq_0() -> @kernel.Thm {
-  qnorm_eq_0_c.get()
+  thm_store.get("QNORM_EQ_0")
 }
-
-///|
-let qnorm_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_ABS")
 
 ///|
 /// `QNORM_ABS`
 pub fn qnorm_abs() -> @kernel.Thm {
-  qnorm_abs_c.get()
+  thm_store.get("QNORM_ABS")
 }
 
 ///|
@@ -124,9 +118,9 @@ fn step_1() -> Unit raise {
   let qnorm_exists = @tactics.prove(@term_syntax.parse_term("∃ qnorm : (Num, Real) -> Real, (∀ p : Num, ∀ m : Num, ∀ n : Num, prime(p) && !(m == 0) && !(n == 0) → qnorm(p, real_of_num(m) / real_of_num(n)) == pow(real_of_num(p), index(p, n)) / pow(real_of_num(p), index(p, m))) && (∀ p : Num, ∀ x : Real, (qnorm(p, x) == real_of_num(0)) == (!prime(p) || !rational(x) || x == real_of_num(0))) && (∀ p : Num, ∀ x : Real, qnorm(p, abs(x)) == qnorm(p, x))"), t74)
   match @bool.conjuncts_rule(@nums.new_specification(@list.List(["qnorm"]))(qnorm_exists)) {
     More(qnorm_def, tail=More(qnorm_eq_0, tail=More(qnorm_abs, tail=Empty))) => {
-      qnorm_def_c.set(qnorm_def)
-      qnorm_eq_0_c.set(qnorm_eq_0)
-      qnorm_abs_c.set(qnorm_abs)
+      thm_store.set("qnorm_def", qnorm_def)
+      thm_store.set("QNORM_EQ_0", qnorm_eq_0)
+      thm_store.set("QNORM_ABS", qnorm_abs)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:12:4")
@@ -140,48 +134,39 @@ fn step_2() -> Unit raise {
   let t76 = @tactics.rule_assum_tac(@simp.rewrite_rule(@list.List([@class.de_morgan_thm()])))
   let t75 = @simp.asm_simp_tac(@list.List([@floor.rational_closed(), qnorm_eq_0(), @real.real_div_eq_0(), @realax.real_of_num_eq()]))
   let t78 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @class.cond_cases_tac), t75), t76), t77)
-  qnorm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, qnorm(p, real_of_num(m) / real_of_num(n)) == (if !prime(p) || m == 0 || n == 0 { real_of_num(0) } else { pow(real_of_num(p), index(p, n)) / pow(real_of_num(p), index(p, m)) })"), t78))
+  thm_store.set("qnorm", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, qnorm(p, real_of_num(m) / real_of_num(n)) == (if !prime(p) || m == 0 || n == 0 { real_of_num(0) } else { pow(real_of_num(p), index(p, n)) / pow(real_of_num(p), index(p, m)) })"), t78))
 }
-
-///|
-let qnorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("qnorm")
 
 ///|
 /// `qnorm`
 pub fn qnorm() -> @kernel.Thm {
-  qnorm_c.get()
+  thm_store.get("qnorm")
 }
 
 ///|
 /// QNORM_NEG
 fn step_3() -> Unit raise {
   let t79 = @meson.meson_tac(@list.List([qnorm_abs(), @calc_int.real_abs_neg()]))
-  qnorm_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, qnorm(p, -x) == qnorm(p, x)"), t79))
+  thm_store.set("QNORM_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, qnorm(p, -x) == qnorm(p, x)"), t79))
 }
-
-///|
-let qnorm_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_NEG")
 
 ///|
 /// `QNORM_NEG`
 pub fn qnorm_neg() -> @kernel.Thm {
-  qnorm_neg_c.get()
+  thm_store.get("QNORM_NEG")
 }
 
 ///|
 /// QNORM_0
 fn step_4() -> Unit raise {
   let t80 = @simp.rewrite_tac(@list.List([qnorm_eq_0()]))
-  qnorm_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, qnorm(p, real_of_num(0)) == real_of_num(0)"), t80))
+  thm_store.set("QNORM_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, qnorm(p, real_of_num(0)) == real_of_num(0)"), t80))
 }
-
-///|
-let qnorm_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_0")
 
 ///|
 /// `QNORM_0`
 pub fn qnorm_0() -> @kernel.Thm {
-  qnorm_0_c.get()
+  thm_store.get("QNORM_0")
 }
 
 ///|
@@ -229,16 +214,13 @@ fn step_5() -> Unit raise {
     @tactics.thenl(@class.asm_cases_tac(t), t83)
   }, @list.List([@term_syntax.parse_term("prime((p : Num))"), t85, t84]))
   let t116 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t86), t87), t88), t89), t94), t95), t97), @tactics.strip_tac), t99), @tactics.strip_tac), t100), t101), t102), t103), t104), t105), t106), t107), t113), t114), t115)
-  qnorm_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, (rational(x * y) → rational(x) && rational(y)) → qnorm(p, x * y) == qnorm(p, x) * qnorm(p, y)"), t116))
+  thm_store.set("QNORM_MUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, (rational(x * y) → rational(x) && rational(y)) → qnorm(p, x * y) == qnorm(p, x) * qnorm(p, y)"), t116))
 }
-
-///|
-let qnorm_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_MUL")
 
 ///|
 /// `QNORM_MUL`
 pub fn qnorm_mul() -> @kernel.Thm {
-  qnorm_mul_c.get()
+  thm_store.get("QNORM_MUL")
 }
 
 ///|
@@ -250,16 +232,13 @@ fn step_6() -> Unit raise {
   let t118 = @tactics.match_mp_tac(@calc_rat.real_ring(@term_syntax.parse_term("!((x : Real) == real_of_num(0)) && x * x == x → x == real_of_num(1)")))
   let t117 = @simp.asm_rewrite_tac(@list.List([qnorm_eq_0()]))
   let t122 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.cond_cases_tac), t117), t118), t119), t120), t121)
-  qnorm_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, qnorm(p, real_of_num(1)) == (if prime(p) { real_of_num(1) } else { real_of_num(0) })"), t122))
+  thm_store.set("QNORM_1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, qnorm(p, real_of_num(1)) == (if prime(p) { real_of_num(1) } else { real_of_num(0) })"), t122))
 }
-
-///|
-let qnorm_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_1")
 
 ///|
 /// `QNORM_1`
 pub fn qnorm_1() -> @kernel.Thm {
-  qnorm_1_c.get()
+  thm_store.get("QNORM_1")
 }
 
 ///|
@@ -273,16 +252,13 @@ fn step_7() -> Unit raise {
   let t124 = @simp.asm_rewrite_tac(@list.List([@realax.real_inv_0(), qnorm_0()]))
   let t123 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Real) == real_of_num(0)"))
   let t130 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t123), t124), t125), t126), t127), t128), t129)
-  qnorm_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, rational(x) → qnorm(p, inv(x)) == inv(qnorm(p, x))"), t130))
+  thm_store.set("QNORM_INV", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, rational(x) → qnorm(p, inv(x)) == inv(qnorm(p, x))"), t130))
 }
-
-///|
-let qnorm_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_INV")
 
 ///|
 /// `QNORM_INV`
 pub fn qnorm_inv() -> @kernel.Thm {
-  qnorm_inv_c.get()
+  thm_store.get("QNORM_INV")
 }
 
 ///|
@@ -303,16 +279,13 @@ fn step_8() -> Unit raise {
   let t132 = @simp.rewrite_tac(@list.List([qnorm_eq_0(), @class.de_morgan_thm()]))
   let t131 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(!((x : Real) == real_of_num(0)) → real_of_num(0) <= x) → real_of_num(0) <= x")))
   let t143 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t131), t132), @tactics.strip_tac), t133), t138), t139), t140), t141), t142)
-  qnorm_pos_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, real_of_num(0) <= qnorm(p, x)"), t143))
+  thm_store.set("QNORM_POS_LE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, real_of_num(0) <= qnorm(p, x)"), t143))
 }
-
-///|
-let qnorm_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_POS_LE")
 
 ///|
 /// `QNORM_POS_LE`
 pub fn qnorm_pos_le() -> @kernel.Thm {
-  qnorm_pos_le_c.get()
+  thm_store.get("QNORM_POS_LE")
 }
 
 ///|
@@ -321,16 +294,13 @@ fn step_9() -> Unit raise {
   let t145 = @tactics.conv_tac(@class.taut)
   let t144 = @simp.rewrite_tac(@list.List([qnorm_pos_le(), qnorm_eq_0()]))
   let t146 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) < (x : Real)) == (real_of_num(0) <= x && !(x == real_of_num(0)))"))])), t144), t145)
-  qnorm_pos_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, (real_of_num(0) < qnorm(p, x)) == (prime(p) && rational(x) && !(x == real_of_num(0)))"), t146))
+  thm_store.set("QNORM_POS_LT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, (real_of_num(0) < qnorm(p, x)) == (prime(p) && rational(x) && !(x == real_of_num(0)))"), t146))
 }
-
-///|
-let qnorm_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_POS_LT")
 
 ///|
 /// `QNORM_POS_LT`
 pub fn qnorm_pos_lt() -> @kernel.Thm {
-  qnorm_pos_lt_c.get()
+  thm_store.get("QNORM_POS_LT")
 }
 
 ///|
@@ -434,16 +404,13 @@ fn step_10() -> Unit raise {
   let t148 = @simp.asm_rewrite_tac(@list.List([@realax.real_add_lid(), @calc_rat.real_arith(@term_syntax.parse_term("(y : Real) <= max((x : Real), y)"))]))
   let t147 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Real) == real_of_num(0)"))
   let t228 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t147), t148), t149), t150), t151), t152), t153), t154), t160), t164), t165), @tactics.conj_tac), t167), t174), t175), t177), @tactics.strip_tac), t179), @tactics.strip_tac), t180), t181), t182), t183), t184), t191), t192), t193), t194), t195), t196), t197), t198), @tactics.disch_tac), t199), t200), t201), t207), t208), t209), t210), t211), t212), t213), t214), t215), t216), t217), t225), t226), t227), @int.asm_arith_tac)
-  qnorm_ultra_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, (rational(x + y) → rational(x) && rational(y)) → qnorm(p, x + y) <= max(qnorm(p, x), qnorm(p, y))"), t228))
+  thm_store.set("QNORM_ULTRA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, (rational(x + y) → rational(x) && rational(y)) → qnorm(p, x + y) <= max(qnorm(p, x), qnorm(p, y))"), t228))
 }
-
-///|
-let qnorm_ultra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_ULTRA")
 
 ///|
 /// `QNORM_ULTRA`
 pub fn qnorm_ultra() -> @kernel.Thm {
-  qnorm_ultra_c.get()
+  thm_store.get("QNORM_ULTRA")
 }
 
 ///|
@@ -465,31 +432,25 @@ fn step_11() -> Unit raise {
     })(t235(x236))
   })
   let t241 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t237), t238), t239), t240)
-  qnorm_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, (rational(x + y) → rational(x) && rational(y)) → qnorm(p, x + y) <= qnorm(p, x) + qnorm(p, y)"), t241))
+  thm_store.set("QNORM_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, (rational(x + y) → rational(x) && rational(y)) → qnorm(p, x + y) <= qnorm(p, x) + qnorm(p, y)"), t241))
 }
-
-///|
-let qnorm_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QNORM_TRIANGLE")
 
 ///|
 /// `QNORM_TRIANGLE`
 pub fn qnorm_triangle() -> @kernel.Thm {
-  qnorm_triangle_c.get()
+  thm_store.get("QNORM_TRIANGLE")
 }
 
 ///|
 /// qadic_metric
 fn step_12() -> Unit raise {
-  qadic_metric_c.set(@pair.new_definition(@term_syntax.parse_term("(qadic_metric : (Num) -> Metric[Real])((p : Num)) == metric((rational, GABS((f : ((Real, Real)) -> Real) => ∀ x : Real, ∀ y : Real, GEQ(f((x, y)), qnorm(if prime(p) { p } else { 2 }, x - y)))))")))
+  thm_store.set("qadic_metric", @pair.new_definition(@term_syntax.parse_term("(qadic_metric : (Num) -> Metric[Real])((p : Num)) == metric((rational, GABS((f : ((Real, Real)) -> Real) => ∀ x : Real, ∀ y : Real, GEQ(f((x, y)), qnorm(if prime(p) { p } else { 2 }, x - y)))))")))
 }
-
-///|
-let qadic_metric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("qadic_metric")
 
 ///|
 /// `qadic_metric`
 pub fn qadic_metric() -> @kernel.Thm {
-  qadic_metric_c.get()
+  thm_store.get("qadic_metric")
 }
 
 ///|
@@ -511,16 +472,13 @@ fn step_13() -> Unit raise {
   let t244 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("rational"), t243]), @metric.metric()))
   let t242 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)"))
   let t257 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.and_forall_thm()])), t242), t244), t245), t246), t247), t248), t249), t250), t251), t254), @tactics.strip_tac), t255), t256)
-  qadic_metric_v1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ p : Num, mspace(qadic_metric(p)) == rational) && (∀ p : Num, ∀ x : Real, ∀ y : Real, mdist(qadic_metric(p), (x, y)) == (if prime(p) { qnorm(p, x - y) } else { qnorm(2, x - y) }))"), t257))
+  thm_store.set("QADIC_METRIC", @tactics.prove(@term_syntax.parse_term("(∀ p : Num, mspace(qadic_metric(p)) == rational) && (∀ p : Num, ∀ x : Real, ∀ y : Real, mdist(qadic_metric(p), (x, y)) == (if prime(p) { qnorm(p, x - y) } else { qnorm(2, x - y) }))"), t257))
 }
-
-///|
-let qadic_metric_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QADIC_METRIC")
 
 ///|
 /// `QADIC_METRIC`
 pub fn qadic_metric_v1() -> @kernel.Thm {
-  qadic_metric_v1_c.get()
+  thm_store.get("QADIC_METRIC")
 }
 
 ///|
@@ -534,16 +492,13 @@ fn step_14() -> Unit raise {
   let t259 = @simp.rewrite_tac(@list.List([@sets.in_()]))
   let t258 = @simp.asm_rewrite_tac(@list.List([qadic_metric_v1()]))
   let t265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("prime((p : Num))"))), t258), t259), t262), @tactics.strip_tac), t263), t264)
-  qadic_ultrametric_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, ∀ z : Real, IN(x, mspace(qadic_metric(p))) && IN(y, mspace(qadic_metric(p))) && IN(z, mspace(qadic_metric(p))) → mdist(qadic_metric(p), (x, z)) <= max(mdist(qadic_metric(p), (x, y)), mdist(qadic_metric(p), (y, z)))"), t265))
+  thm_store.set("QADIC_ULTRAMETRIC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, ∀ z : Real, IN(x, mspace(qadic_metric(p))) && IN(y, mspace(qadic_metric(p))) && IN(z, mspace(qadic_metric(p))) → mdist(qadic_metric(p), (x, z)) <= max(mdist(qadic_metric(p), (x, y)), mdist(qadic_metric(p), (y, z)))"), t265))
 }
-
-///|
-let qadic_ultrametric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("QADIC_ULTRAMETRIC")
 
 ///|
 /// `QADIC_ULTRAMETRIC`
 pub fn qadic_ultrametric() -> @kernel.Thm {
-  qadic_ultrametric_c.get()
+  thm_store.get("QADIC_ULTRAMETRIC")
 }
 
 ///|
@@ -552,16 +507,13 @@ fn step_15() -> Unit raise {
   let t266 = @simp.rewrite_tac(@list.List([]))
   let th = @tactics.prove(@term_syntax.parse_term("∃ x : Real, true"), t266)
   let t267 = @class.new_type_definition("padic", ("mk_padic", "dest_padic"), th)
-  padic_tybij_c.set(@simp.rewrite_rule(@list.List([]))(t267))
+  thm_store.set("padic_tybij", @simp.rewrite_rule(@list.List([]))(t267))
 }
-
-///|
-let padic_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_tybij")
 
 ///|
 /// `padic_tybij`
 pub fn padic_tybij() -> @kernel.Thm {
-  padic_tybij_c.get()
+  thm_store.get("padic_tybij")
 }
 
 ///|
@@ -576,16 +528,13 @@ fn step_16() -> Unit raise {
     }
   }, @list.List([@term_syntax.parse_term("dest_padic"), t271]))
   let t274 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@card.eq_c_bijections(), @sets.in_univ()])), t272), t273)
-  card_eq_padic_c.set(@tactics.prove(@term_syntax.parse_term("(op_eq_us_c : ((Padic) -> Bool, (Real) -> Bool) -> Bool)((UNIV : (Padic) -> Bool), (UNIV : (Real) -> Bool))"), t274))
+  thm_store.set("CARD_EQ_PADIC", @tactics.prove(@term_syntax.parse_term("(op_eq_us_c : ((Padic) -> Bool, (Real) -> Bool) -> Bool)((UNIV : (Padic) -> Bool), (UNIV : (Real) -> Bool))"), t274))
 }
-
-///|
-let card_eq_padic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_PADIC")
 
 ///|
 /// `CARD_EQ_PADIC`
 pub fn card_eq_padic() -> @kernel.Thm {
-  card_eq_padic_c.get()
+  thm_store.get("CARD_EQ_PADIC")
 }
 
 ///|
@@ -599,34 +548,25 @@ fn step_17() -> Unit raise {
   let t276 = @tactics.trans_tac(@card.card_le_trans())(t275)
   let t281 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@card.card_le_eq_subset_univ()])), t276), t277), t278), t279), t280)
   let th = @tactics.prove(@term_syntax.parse_term("∃ s : (Padic) -> Bool, (op_eq_us_c : ((Padic) -> Bool, (Num) -> Bool) -> Bool)(s, (UNIV : (Num) -> Bool))"), t281)
-  prational_c.set(@nums.new_specification(@list.List(["prational"]))(th))
+  thm_store.set("prational", @nums.new_specification(@list.List(["prational"]))(th))
 }
-
-///|
-let prational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("prational")
 
 ///|
 /// `prational`
 pub fn prational() -> @kernel.Thm {
-  prational_c.get()
+  thm_store.get("prational")
 }
-
-///|
-let padic_of_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_of_rational")
 
 ///|
 /// `padic_of_rational`
 pub fn padic_of_rational() -> @kernel.Thm {
-  padic_of_rational_c.get()
+  thm_store.get("padic_of_rational")
 }
-
-///|
-let rational_of_padic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rational_of_padic")
 
 ///|
 /// `rational_of_padic`
 pub fn rational_of_padic() -> @kernel.Thm {
-  rational_of_padic_c.get()
+  thm_store.get("rational_of_padic")
 }
 
 ///|
@@ -638,8 +578,8 @@ fn step_18() -> Unit raise {
   let th = @tactics.prove(@term_syntax.parse_term("op_eq_us_c(prational, rational)"), t284)
   let t285 = @simp.rewrite_rule(@list.List([@card.eq_c_bijections(), @sets.in_univ()]))(th)
   let (padic_of_rational, rational_of_padic) = @bool.conj_pair(@nums.new_specification(@list.List(["rational_of_padic", "padic_of_rational"]))(t285))
-  padic_of_rational_c.set(padic_of_rational)
-  rational_of_padic_c.set(rational_of_padic)
+  thm_store.set("padic_of_rational", padic_of_rational)
+  thm_store.set("rational_of_padic", rational_of_padic)
 }
 
 ///|
@@ -648,16 +588,13 @@ fn step_19() -> Unit raise {
   let t287 = @sets.set_tac(@list.List([]))
   let t286 = @tactics.mp_tac(rational_of_padic())
   let t288 = @tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(padic_of_rational()), t286), t287)
-  image_padic_of_rational_rational_c.set(@tactics.prove(@term_syntax.parse_term("IMAGE(padic_of_rational, rational) == prational"), t288))
+  thm_store.set("IMAGE_PADIC_OF_RATIONAL_RATIONAL", @tactics.prove(@term_syntax.parse_term("IMAGE(padic_of_rational, rational) == prational"), t288))
 }
-
-///|
-let image_padic_of_rational_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMAGE_PADIC_OF_RATIONAL_RATIONAL")
 
 ///|
 /// `IMAGE_PADIC_OF_RATIONAL_RATIONAL`
 pub fn image_padic_of_rational_rational() -> @kernel.Thm {
-  image_padic_of_rational_rational_c.get()
+  thm_store.get("IMAGE_PADIC_OF_RATIONAL_RATIONAL")
 }
 
 ///|
@@ -1033,142 +970,115 @@ fn step_20() -> Unit raise {
   let t602 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)")), t289), t290), t292), t293), @tactics.strip_tac), t297), t358), t362), t395), t397), @tactics.ants_tac), t430), t436), t437), @tactics.ants_tac), t471), t473), t474), @tactics.strip_tac), t475), t476), t478), t479), @tactics.ants_tac), t494), t495), @tactics.conj_tac), t532), @tactics.conj_tac), t533), t537), t540), t541), t542), t545), t554), t555), t556), t601)
   let padics_exist = @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∃ m : Metric[Padic], mcomplete(m) && mspace(m) == UNIV && closure_of(mtopology(m), prational) == UNIV && derived_set_of(mtopology(m), prational) == UNIV && (∀ x : Real, ∀ y : Real, rational(x) && rational(y) → mdist(m, (padic_of_rational(x), padic_of_rational(y))) == qnorm(if prime(p) { p } else { 2 }, x - y))"), t602)
   let t603 = @simp.rewrite_rule(@list.List([@class.skolem_thm()]))(padics_exist)
-  padic_metric_c.set(@nums.new_specification(@list.List(["padic_metric"]))(t603))
+  thm_store.set("padic_metric", @nums.new_specification(@list.List(["padic_metric"]))(t603))
 }
-
-///|
-let padic_metric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_metric")
 
 ///|
 /// `padic_metric`
 pub fn padic_metric() -> @kernel.Thm {
-  padic_metric_c.get()
+  thm_store.get("padic_metric")
 }
 
 ///|
 /// MSPACE_PADIC_METRIC
 fn step_21() -> Unit raise {
   let t604 = @simp.rewrite_tac(@list.List([padic_metric()]))
-  mspace_padic_metric_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, mspace(padic_metric(p)) == UNIV"), t604))
+  thm_store.set("MSPACE_PADIC_METRIC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, mspace(padic_metric(p)) == UNIV"), t604))
 }
-
-///|
-let mspace_padic_metric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MSPACE_PADIC_METRIC")
 
 ///|
 /// `MSPACE_PADIC_METRIC`
 pub fn mspace_padic_metric() -> @kernel.Thm {
-  mspace_padic_metric_c.get()
+  thm_store.get("MSPACE_PADIC_METRIC")
 }
 
 ///|
 /// MCOMPLETE_PADIC_METRIC
 fn step_22() -> Unit raise {
   let t605 = @simp.rewrite_tac(@list.List([padic_metric()]))
-  mcomplete_padic_metric_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, mcomplete(padic_metric(p))"), t605))
+  thm_store.set("MCOMPLETE_PADIC_METRIC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, mcomplete(padic_metric(p))"), t605))
 }
-
-///|
-let mcomplete_padic_metric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MCOMPLETE_PADIC_METRIC")
 
 ///|
 /// `MCOMPLETE_PADIC_METRIC`
 pub fn mcomplete_padic_metric() -> @kernel.Thm {
-  mcomplete_padic_metric_c.get()
+  thm_store.get("MCOMPLETE_PADIC_METRIC")
 }
 
 ///|
 /// padic_topology
 fn step_23() -> Unit raise {
-  padic_topology_c.set(@pair.new_definition(@term_syntax.parse_term("(padic_topology : (Num) -> Topology[Padic])((p : Num)) == mtopology(padic_metric(p))")))
+  thm_store.set("padic_topology", @pair.new_definition(@term_syntax.parse_term("(padic_topology : (Num) -> Topology[Padic])((p : Num)) == mtopology(padic_metric(p))")))
 }
-
-///|
-let padic_topology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_topology")
 
 ///|
 /// `padic_topology`
 pub fn padic_topology() -> @kernel.Thm {
-  padic_topology_c.get()
+  thm_store.get("padic_topology")
 }
 
 ///|
 /// TOPSPACE_PADIC_TOPOLOGY
 fn step_24() -> Unit raise {
   let t606 = @simp.rewrite_tac(@list.List([padic_topology(), @metric.topspace_mtopology(), mspace_padic_metric()]))
-  topspace_padic_topology_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, topspace(padic_topology(p)) == UNIV"), t606))
+  thm_store.set("TOPSPACE_PADIC_TOPOLOGY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, topspace(padic_topology(p)) == UNIV"), t606))
 }
-
-///|
-let topspace_padic_topology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TOPSPACE_PADIC_TOPOLOGY")
 
 ///|
 /// `TOPSPACE_PADIC_TOPOLOGY`
 pub fn topspace_padic_topology() -> @kernel.Thm {
-  topspace_padic_topology_c.get()
+  thm_store.get("TOPSPACE_PADIC_TOPOLOGY")
 }
 
 ///|
 /// HAUSDORFF_SPACE_PADIC_TOPOLOGY
 fn step_25() -> Unit raise {
   let t607 = @simp.rewrite_tac(@list.List([padic_topology(), @metric.hausdorff_space_mtopology()]))
-  hausdorff_space_padic_topology_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, hausdorff_space(padic_topology(p))"), t607))
+  thm_store.set("HAUSDORFF_SPACE_PADIC_TOPOLOGY", @tactics.prove(@term_syntax.parse_term("∀ p : Num, hausdorff_space(padic_topology(p))"), t607))
 }
-
-///|
-let hausdorff_space_padic_topology_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAUSDORFF_SPACE_PADIC_TOPOLOGY")
 
 ///|
 /// `HAUSDORFF_SPACE_PADIC_TOPOLOGY`
 pub fn hausdorff_space_padic_topology() -> @kernel.Thm {
-  hausdorff_space_padic_topology_c.get()
+  thm_store.get("HAUSDORFF_SPACE_PADIC_TOPOLOGY")
 }
 
 ///|
 /// CLOSURE_OF_PRATIONAL
 fn step_26() -> Unit raise {
   let t608 = @simp.rewrite_tac(@list.List([padic_topology(), padic_metric()]))
-  closure_of_prational_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, closure_of(padic_topology(p), prational) == UNIV"), t608))
+  thm_store.set("CLOSURE_OF_PRATIONAL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, closure_of(padic_topology(p), prational) == UNIV"), t608))
 }
-
-///|
-let closure_of_prational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSURE_OF_PRATIONAL")
 
 ///|
 /// `CLOSURE_OF_PRATIONAL`
 pub fn closure_of_prational() -> @kernel.Thm {
-  closure_of_prational_c.get()
+  thm_store.get("CLOSURE_OF_PRATIONAL")
 }
 
 ///|
 /// DERIVED_SET_OF_PRATIONAL
 fn step_27() -> Unit raise {
   let t609 = @simp.rewrite_tac(@list.List([padic_topology(), padic_metric()]))
-  derived_set_of_prational_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, derived_set_of(padic_topology(p), prational) == UNIV"), t609))
+  thm_store.set("DERIVED_SET_OF_PRATIONAL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, derived_set_of(padic_topology(p), prational) == UNIV"), t609))
 }
-
-///|
-let derived_set_of_prational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DERIVED_SET_OF_PRATIONAL")
 
 ///|
 /// `DERIVED_SET_OF_PRATIONAL`
 pub fn derived_set_of_prational() -> @kernel.Thm {
-  derived_set_of_prational_c.get()
+  thm_store.get("DERIVED_SET_OF_PRATIONAL")
 }
 
 ///|
 /// pdist
 fn step_28() -> Unit raise {
-  pdist_c.set(@pair.new_definition(@term_syntax.parse_term("(pdist : (Num, (Padic, Padic)) -> Real)((p : Num)) == mdist(padic_metric(p))")))
+  thm_store.set("pdist", @pair.new_definition(@term_syntax.parse_term("(pdist : (Num, (Padic, Padic)) -> Real)((p : Num)) == mdist(padic_metric(p))")))
 }
-
-///|
-let pdist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pdist")
 
 ///|
 /// `pdist`
 pub fn pdist() -> @kernel.Thm {
-  pdist_c.get()
+  thm_store.get("pdist")
 }
 
 ///|
@@ -1176,32 +1086,26 @@ pub fn pdist() -> @kernel.Thm {
 fn step_29() -> Unit raise {
   let t610 = @meson.meson_tac(@list.List([]))
   let t611 = @tactics.then_tac(@simp.simp_tac(@list.List([pdist(), padic_metric()])), t610)
-  pdist_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Real, ∀ r : Real, rational(q) && rational(r) → pdist(p, (padic_of_rational(q), padic_of_rational(r))) == (if prime(p) { qnorm(p, q - r) } else { qnorm(2, q - r) })"), t611))
+  thm_store.set("PDIST_GEN", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Real, ∀ r : Real, rational(q) && rational(r) → pdist(p, (padic_of_rational(q), padic_of_rational(r))) == (if prime(p) { qnorm(p, q - r) } else { qnorm(2, q - r) })"), t611))
 }
-
-///|
-let pdist_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_GEN")
 
 ///|
 /// `PDIST_GEN`
 pub fn pdist_gen() -> @kernel.Thm {
-  pdist_gen_c.get()
+  thm_store.get("PDIST_GEN")
 }
 
 ///|
 /// PDIST
 fn step_30() -> Unit raise {
   let t612 = @simp.simp_tac(@list.List([pdist_gen()]))
-  pdist_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Real, ∀ r : Real, prime(p) && rational(q) && rational(r) → pdist(p, (padic_of_rational(q), padic_of_rational(r))) == qnorm(p, q - r)"), t612))
+  thm_store.set("PDIST", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Real, ∀ r : Real, prime(p) && rational(q) && rational(r) → pdist(p, (padic_of_rational(q), padic_of_rational(r))) == qnorm(p, q - r)"), t612))
 }
-
-///|
-let pdist_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST")
 
 ///|
 /// `PDIST`
 pub fn pdist_v1() -> @kernel.Thm {
-  pdist_v1_c.get()
+  thm_store.get("PDIST")
 }
 
 ///|
@@ -1209,96 +1113,78 @@ pub fn pdist_v1() -> @kernel.Thm {
 fn step_31() -> Unit raise {
   let t613 = @meson.meson_tac(@list.List([]))
   let t614 = @tactics.then_tac(@simp.simp_tac(@list.List([pdist_gen()])), t613)
-  pdist_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Real, ∀ r : Real, rational(q) && rational(r) → pdist(p, (padic_of_rational(q), padic_of_rational(r))) == qnorm(if prime(p) { p } else { 2 }, q - r)"), t614))
+  thm_store.set("PDIST_ALT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ q : Real, ∀ r : Real, rational(q) && rational(r) → pdist(p, (padic_of_rational(q), padic_of_rational(r))) == qnorm(if prime(p) { p } else { 2 }, q - r)"), t614))
 }
-
-///|
-let pdist_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_ALT")
 
 ///|
 /// `PDIST_ALT`
 pub fn pdist_alt() -> @kernel.Thm {
-  pdist_alt_c.get()
+  thm_store.get("PDIST_ALT")
 }
 
 ///|
 /// PDIST_POS_LE
 fn step_32() -> Unit raise {
   let t615 = @simp.simp_tac(@list.List([pdist(), @metric.mdist_pos_le(), mspace_padic_metric(), @sets.in_univ()]))
-  pdist_pos_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, real_of_num(0) <= pdist(p, (x, y))"), t615))
+  thm_store.set("PDIST_POS_LE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, real_of_num(0) <= pdist(p, (x, y))"), t615))
 }
-
-///|
-let pdist_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_POS_LE")
 
 ///|
 /// `PDIST_POS_LE`
 pub fn pdist_pos_le() -> @kernel.Thm {
-  pdist_pos_le_c.get()
+  thm_store.get("PDIST_POS_LE")
 }
 
 ///|
 /// PDIST_REFL
 fn step_33() -> Unit raise {
   let t616 = @simp.simp_tac(@list.List([pdist(), @metric.mdist_refl(), mspace_padic_metric(), @sets.in_univ()]))
-  pdist_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, pdist(p, (x, x)) == real_of_num(0)"), t616))
+  thm_store.set("PDIST_REFL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, pdist(p, (x, x)) == real_of_num(0)"), t616))
 }
-
-///|
-let pdist_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_REFL")
 
 ///|
 /// `PDIST_REFL`
 pub fn pdist_refl() -> @kernel.Thm {
-  pdist_refl_c.get()
+  thm_store.get("PDIST_REFL")
 }
 
 ///|
 /// PDIST_SYM
 fn step_34() -> Unit raise {
   let t617 = @simp.simp_tac(@list.List([pdist(), @metric.mdist_sym(), mspace_padic_metric(), @sets.in_univ()]))
-  pdist_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pdist(p, (x, y)) == pdist(p, (y, x))"), t617))
+  thm_store.set("PDIST_SYM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pdist(p, (x, y)) == pdist(p, (y, x))"), t617))
 }
-
-///|
-let pdist_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_SYM")
 
 ///|
 /// `PDIST_SYM`
 pub fn pdist_sym() -> @kernel.Thm {
-  pdist_sym_c.get()
+  thm_store.get("PDIST_SYM")
 }
 
 ///|
 /// PDIST_EQ_0
 fn step_35() -> Unit raise {
   let t618 = @simp.simp_tac(@list.List([pdist(), @metric.mdist_0(), mspace_padic_metric(), @sets.in_univ()]))
-  pdist_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, (pdist(p, (x, y)) == real_of_num(0)) == (x == y)"), t618))
+  thm_store.set("PDIST_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, (pdist(p, (x, y)) == real_of_num(0)) == (x == y)"), t618))
 }
-
-///|
-let pdist_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_EQ_0")
 
 ///|
 /// `PDIST_EQ_0`
 pub fn pdist_eq_0() -> @kernel.Thm {
-  pdist_eq_0_c.get()
+  thm_store.get("PDIST_EQ_0")
 }
 
 ///|
 /// PDIST_TRIANGLE
 fn step_36() -> Unit raise {
   let t619 = @simp.simp_tac(@list.List([pdist(), @metric.mdist_triangle(), mspace_padic_metric(), @sets.in_univ()]))
-  pdist_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, pdist(p, (x, z)) <= pdist(p, (x, y)) + pdist(p, (y, z))"), t619))
+  thm_store.set("PDIST_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, pdist(p, (x, z)) <= pdist(p, (x, y)) + pdist(p, (y, z))"), t619))
 }
-
-///|
-let pdist_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_TRIANGLE")
 
 ///|
 /// `PDIST_TRIANGLE`
 pub fn pdist_triangle() -> @kernel.Thm {
-  pdist_triangle_c.get()
+  thm_store.get("PDIST_TRIANGLE")
 }
 
 ///|
@@ -1354,34 +1240,25 @@ fn step_37() -> Unit raise {
   let t621 = @term_syntax.parse_term("CROSS(prational, CROSS(prational, prational))")
   let t622 = @term_syntax.parse_term("GABS((f : ((Padic, Padic, Padic)) -> Bool) => ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, GEQ(f((x, y, z)), pdist((p : Num), (x, z)) <= max(pdist(p, (x, y)), pdist(p, (y, z)))))")
   let t660 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("prod_topology(padic_topology((p : Num)), prod_topology(padic_topology(p), padic_topology(p)))"), t622, t621]), @metric.forall_in_closure_of()))), t623), t624), t625), t626), t627), @tactics.conj_tac), t659)
-  pdist_ultra_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, pdist(p, (x, z)) <= max(pdist(p, (x, y)), pdist(p, (y, z)))"), t660))
+  thm_store.set("PDIST_ULTRA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, pdist(p, (x, z)) <= max(pdist(p, (x, y)), pdist(p, (y, z)))"), t660))
 }
-
-///|
-let pdist_ultra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_ULTRA")
 
 ///|
 /// `PDIST_ULTRA`
 pub fn pdist_ultra() -> @kernel.Thm {
-  pdist_ultra_c.get()
+  thm_store.get("PDIST_ULTRA")
 }
-
-///|
-let continuous_map_padic_addition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_MAP_PADIC_ADDITION")
 
 ///|
 /// `CONTINUOUS_MAP_PADIC_ADDITION`
 pub fn continuous_map_padic_addition() -> @kernel.Thm {
-  continuous_map_padic_addition_c.get()
+  thm_store.get("CONTINUOUS_MAP_PADIC_ADDITION")
 }
-
-///|
-let padic_add_of_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ADD_OF_RATIONAL")
 
 ///|
 /// `PADIC_ADD_OF_RATIONAL`
 pub fn padic_add_of_rational() -> @kernel.Thm {
-  padic_add_of_rational_c.get()
+  thm_store.get("PADIC_ADD_OF_RATIONAL")
 }
 
 ///|
@@ -1489,26 +1366,20 @@ fn step_38() -> Unit raise {
   let t745 = @simp.rewrite_rule(@list.List([@class.skolem_thm()]))(padic_addition_exists)
   let th = @nums.new_specification(@list.List(["padic_add"]))(t745)
   let (continuous_map_padic_addition, padic_add_of_rational) = @bool.conj_pair(@simp.rewrite_rule(@list.List([@theorems.forall_and_thm()]))(th))
-  continuous_map_padic_addition_c.set(continuous_map_padic_addition)
-  padic_add_of_rational_c.set(padic_add_of_rational)
+  thm_store.set("CONTINUOUS_MAP_PADIC_ADDITION", continuous_map_padic_addition)
+  thm_store.set("PADIC_ADD_OF_RATIONAL", padic_add_of_rational)
 }
-
-///|
-let continuous_map_padic_multiplication_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_MAP_PADIC_MULTIPLICATION")
 
 ///|
 /// `CONTINUOUS_MAP_PADIC_MULTIPLICATION`
 pub fn continuous_map_padic_multiplication() -> @kernel.Thm {
-  continuous_map_padic_multiplication_c.get()
+  thm_store.get("CONTINUOUS_MAP_PADIC_MULTIPLICATION")
 }
-
-///|
-let padic_mul_of_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_MUL_OF_RATIONAL")
 
 ///|
 /// `PADIC_MUL_OF_RATIONAL`
 pub fn padic_mul_of_rational() -> @kernel.Thm {
-  padic_mul_of_rational_c.get()
+  thm_store.get("PADIC_MUL_OF_RATIONAL")
 }
 
 ///|
@@ -1709,53 +1580,44 @@ fn step_39() -> Unit raise {
   let t901 = @simp.rewrite_rule(@list.List([@class.skolem_thm()]))(padic_multiplication_exists)
   let th_1 = @nums.new_specification(@list.List(["padic_mul"]))(t901)
   let (continuous_map_padic_multiplication, padic_mul_of_rational) = @bool.conj_pair(@simp.rewrite_rule(@list.List([@theorems.forall_and_thm()]))(th_1))
-  continuous_map_padic_multiplication_c.set(continuous_map_padic_multiplication)
-  padic_mul_of_rational_c.set(padic_mul_of_rational)
+  thm_store.set("CONTINUOUS_MAP_PADIC_MULTIPLICATION", continuous_map_padic_multiplication)
+  thm_store.set("PADIC_MUL_OF_RATIONAL", padic_mul_of_rational)
 }
 
 ///|
 /// padic_of_num
 fn step_40() -> Unit raise {
-  padic_of_num_c.set(@pair.new_definition(@term_syntax.parse_term("(padic_of_num : (Num) -> Padic)((n : Num)) == padic_of_rational(real_of_num(n))")))
+  thm_store.set("padic_of_num", @pair.new_definition(@term_syntax.parse_term("(padic_of_num : (Num) -> Padic)((n : Num)) == padic_of_rational(real_of_num(n))")))
 }
-
-///|
-let padic_of_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_of_num")
 
 ///|
 /// `padic_of_num`
 pub fn padic_of_num() -> @kernel.Thm {
-  padic_of_num_c.get()
+  thm_store.get("padic_of_num")
 }
 
 ///|
 /// padic_neg
 fn step_41() -> Unit raise {
-  padic_neg_c.set(@pair.new_definition(@term_syntax.parse_term("(padic_neg : (Num, Padic) -> Padic)((p : Num), (x : Padic)) == padic_mul(p, padic_of_rational(-real_of_num(1)), x)")))
+  thm_store.set("padic_neg", @pair.new_definition(@term_syntax.parse_term("(padic_neg : (Num, Padic) -> Padic)((p : Num), (x : Padic)) == padic_mul(p, padic_of_rational(-real_of_num(1)), x)")))
 }
-
-///|
-let padic_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_neg")
 
 ///|
 /// `padic_neg`
 pub fn padic_neg() -> @kernel.Thm {
-  padic_neg_c.get()
+  thm_store.get("padic_neg")
 }
 
 ///|
 /// padic_sub
 fn step_42() -> Unit raise {
-  padic_sub_c.set(@pair.new_definition(@term_syntax.parse_term("(padic_sub : (Num, Padic, Padic) -> Padic)((p : Num), (x : Padic), (y : Padic)) == padic_add(p, x, padic_neg(p, y))")))
+  thm_store.set("padic_sub", @pair.new_definition(@term_syntax.parse_term("(padic_sub : (Num, Padic, Padic) -> Padic)((p : Num), (x : Padic), (y : Padic)) == padic_add(p, x, padic_neg(p, y))")))
 }
-
-///|
-let padic_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_sub")
 
 ///|
 /// `padic_sub`
 pub fn padic_sub() -> @kernel.Thm {
-  padic_sub_c.get()
+  thm_store.get("padic_sub")
 }
 
 ///|
@@ -1763,32 +1625,26 @@ pub fn padic_sub() -> @kernel.Thm {
 fn step_43() -> Unit raise {
   let t902 = @simp.rewrite_tac(@list.List([@calc_int.real_mul_lneg(), @realax.real_mul_lid()]))
   let t903 = @tactics.then_tac(@simp.simp_tac(@list.List([padic_neg(), padic_mul_of_rational(), @floor.rational_closed()])), t902)
-  padic_neg_of_rational_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, rational(x) → padic_neg(p, padic_of_rational(x)) == padic_of_rational(-x)"), t903))
+  thm_store.set("PADIC_NEG_OF_RATIONAL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, rational(x) → padic_neg(p, padic_of_rational(x)) == padic_of_rational(-x)"), t903))
 }
-
-///|
-let padic_neg_of_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_NEG_OF_RATIONAL")
 
 ///|
 /// `PADIC_NEG_OF_RATIONAL`
 pub fn padic_neg_of_rational() -> @kernel.Thm {
-  padic_neg_of_rational_c.get()
+  thm_store.get("PADIC_NEG_OF_RATIONAL")
 }
 
 ///|
 /// PADIC_SUB_OF_RATIONAL
 fn step_44() -> Unit raise {
   let t904 = @simp.simp_tac(@list.List([padic_sub(), padic_neg_of_rational(), padic_add_of_rational(), @floor.rational_closed(), @realax.real_sub()]))
-  padic_sub_of_rational_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, rational(x) && rational(y) → padic_sub(p, padic_of_rational(x), padic_of_rational(y)) == padic_of_rational(x - y)"), t904))
+  thm_store.set("PADIC_SUB_OF_RATIONAL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, ∀ y : Real, rational(x) && rational(y) → padic_sub(p, padic_of_rational(x), padic_of_rational(y)) == padic_of_rational(x - y)"), t904))
 }
-
-///|
-let padic_sub_of_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_SUB_OF_RATIONAL")
 
 ///|
 /// `PADIC_SUB_OF_RATIONAL`
 pub fn padic_sub_of_rational() -> @kernel.Thm {
-  padic_sub_of_rational_c.get()
+  thm_store.get("PADIC_SUB_OF_RATIONAL")
 }
 
 ///|
@@ -1807,16 +1663,13 @@ fn step_45() -> Unit raise {
     }
   })
   let t915 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t908), t909), t910), t911), t912), t913), t914)
-  continuous_map_padic_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g) → continuous_map((top, padic_topology(p)), (x : A) => padic_add(p, f(x), g(x)))"), t915))
+  thm_store.set("CONTINUOUS_MAP_PADIC_ADD", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g) → continuous_map((top, padic_topology(p)), (x : A) => padic_add(p, f(x), g(x)))"), t915))
 }
-
-///|
-let continuous_map_padic_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_MAP_PADIC_ADD")
 
 ///|
 /// `CONTINUOUS_MAP_PADIC_ADD`
 pub fn continuous_map_padic_add() -> @kernel.Thm {
-  continuous_map_padic_add_c.get()
+  thm_store.get("CONTINUOUS_MAP_PADIC_ADD")
 }
 
 ///|
@@ -1835,48 +1688,39 @@ fn step_46() -> Unit raise {
     }
   })
   let t926 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t919), t920), t921), t922), t923), t924), t925)
-  continuous_map_padic_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g) → continuous_map((top, padic_topology(p)), (x : A) => padic_mul(p, f(x), g(x)))"), t926))
+  thm_store.set("CONTINUOUS_MAP_PADIC_MUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g) → continuous_map((top, padic_topology(p)), (x : A) => padic_mul(p, f(x), g(x)))"), t926))
 }
-
-///|
-let continuous_map_padic_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_MAP_PADIC_MUL")
 
 ///|
 /// `CONTINUOUS_MAP_PADIC_MUL`
 pub fn continuous_map_padic_mul() -> @kernel.Thm {
-  continuous_map_padic_mul_c.get()
+  thm_store.get("CONTINUOUS_MAP_PADIC_MUL")
 }
 
 ///|
 /// CONTINUOUS_MAP_PADIC_NEG
 fn step_47() -> Unit raise {
   let t927 = @simp.simp_tac(@list.List([padic_neg(), continuous_map_padic_mul(), @metric.continuous_map_const(), topspace_padic_topology(), @sets.in_univ()]))
-  continuous_map_padic_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, continuous_map((top, padic_topology(p)), f) → continuous_map((top, padic_topology(p)), (x : A) => padic_neg(p, f(x)))"), t927))
+  thm_store.set("CONTINUOUS_MAP_PADIC_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, continuous_map((top, padic_topology(p)), f) → continuous_map((top, padic_topology(p)), (x : A) => padic_neg(p, f(x)))"), t927))
 }
-
-///|
-let continuous_map_padic_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_MAP_PADIC_NEG")
 
 ///|
 /// `CONTINUOUS_MAP_PADIC_NEG`
 pub fn continuous_map_padic_neg() -> @kernel.Thm {
-  continuous_map_padic_neg_c.get()
+  thm_store.get("CONTINUOUS_MAP_PADIC_NEG")
 }
 
 ///|
 /// CONTINUOUS_MAP_PADIC_SUB
 fn step_48() -> Unit raise {
   let t928 = @simp.simp_tac(@list.List([padic_sub(), continuous_map_padic_add(), continuous_map_padic_neg()]))
-  continuous_map_padic_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g) → continuous_map((top, padic_topology(p)), (x : A) => padic_sub(p, f(x), g(x)))"), t928))
+  thm_store.set("CONTINUOUS_MAP_PADIC_SUB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g) → continuous_map((top, padic_topology(p)), (x : A) => padic_sub(p, f(x), g(x)))"), t928))
 }
-
-///|
-let continuous_map_padic_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONTINUOUS_MAP_PADIC_SUB")
 
 ///|
 /// `CONTINUOUS_MAP_PADIC_SUB`
 pub fn continuous_map_padic_sub() -> @kernel.Thm {
-  continuous_map_padic_sub_c.get()
+  thm_store.get("CONTINUOUS_MAP_PADIC_SUB")
 }
 
 ///|
@@ -1886,16 +1730,13 @@ fn step_49() -> Unit raise {
   let t930 = @tactics.exists_tac(@term_syntax.parse_term("padic_topology((p : Num))"))
   let t929 = @tactics.match_mp_tac(@metric.forall_in_closure_of_eq())
   let t932 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t929), t930), t931)
-  forall_in_padic_closure_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, (continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g)) && (∀ x : A, IN(x, s) → f(x) == g(x)) → (∀ x : A, IN(x, closure_of(top, s)) → f(x) == g(x))"), t932))
+  thm_store.set("FORALL_IN_PADIC_CLOSURE_OF", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ top : Topology[A], ∀ s : (A) -> Bool, ∀ f : (A) -> Padic, ∀ g : (A) -> Padic, (continuous_map((top, padic_topology(p)), f) && continuous_map((top, padic_topology(p)), g)) && (∀ x : A, IN(x, s) → f(x) == g(x)) → (∀ x : A, IN(x, closure_of(top, s)) → f(x) == g(x))"), t932))
 }
-
-///|
-let forall_in_padic_closure_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_IN_PADIC_CLOSURE_OF")
 
 ///|
 /// `FORALL_IN_PADIC_CLOSURE_OF`
 pub fn forall_in_padic_closure_of() -> @kernel.Thm {
-  forall_in_padic_closure_of_c.get()
+  thm_store.get("FORALL_IN_PADIC_CLOSURE_OF")
 }
 
 ///|
@@ -1943,136 +1784,109 @@ pub fn simple_padic_arith_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// PADIC_ADD_SYM
 fn step_51() -> Unit raise {
-  padic_add_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, padic_add(p, x, y) == padic_add(p, y, x)"), simple_padic_arith_tac))
+  thm_store.set("PADIC_ADD_SYM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, padic_add(p, x, y) == padic_add(p, y, x)"), simple_padic_arith_tac))
 }
-
-///|
-let padic_add_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ADD_SYM")
 
 ///|
 /// `PADIC_ADD_SYM`
 pub fn padic_add_sym() -> @kernel.Thm {
-  padic_add_sym_c.get()
+  thm_store.get("PADIC_ADD_SYM")
 }
 
 ///|
 /// PADIC_ADD_ASSOC
 fn step_52() -> Unit raise {
-  padic_add_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, padic_add(p, x, padic_add(p, y, z)) == padic_add(p, padic_add(p, x, y), z)"), simple_padic_arith_tac))
+  thm_store.set("PADIC_ADD_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, padic_add(p, x, padic_add(p, y, z)) == padic_add(p, padic_add(p, x, y), z)"), simple_padic_arith_tac))
 }
-
-///|
-let padic_add_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ADD_ASSOC")
 
 ///|
 /// `PADIC_ADD_ASSOC`
 pub fn padic_add_assoc() -> @kernel.Thm {
-  padic_add_assoc_c.get()
+  thm_store.get("PADIC_ADD_ASSOC")
 }
 
 ///|
 /// PADIC_ADD_LID
 fn step_53() -> Unit raise {
-  padic_add_lid_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, padic_add(p, padic_of_num(0), x) == x"), simple_padic_arith_tac))
+  thm_store.set("PADIC_ADD_LID", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, padic_add(p, padic_of_num(0), x) == x"), simple_padic_arith_tac))
 }
-
-///|
-let padic_add_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ADD_LID")
 
 ///|
 /// `PADIC_ADD_LID`
 pub fn padic_add_lid() -> @kernel.Thm {
-  padic_add_lid_c.get()
+  thm_store.get("PADIC_ADD_LID")
 }
 
 ///|
 /// PADIC_ADD_LINV
 fn step_54() -> Unit raise {
-  padic_add_linv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, padic_add(p, padic_neg(p, x), x) == padic_of_num(0)"), simple_padic_arith_tac))
+  thm_store.set("PADIC_ADD_LINV", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, padic_add(p, padic_neg(p, x), x) == padic_of_num(0)"), simple_padic_arith_tac))
 }
-
-///|
-let padic_add_linv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ADD_LINV")
 
 ///|
 /// `PADIC_ADD_LINV`
 pub fn padic_add_linv() -> @kernel.Thm {
-  padic_add_linv_c.get()
+  thm_store.get("PADIC_ADD_LINV")
 }
 
 ///|
 /// PADIC_MUL_SYM
 fn step_55() -> Unit raise {
-  padic_mul_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, padic_mul(p, x, y) == padic_mul(p, y, x)"), simple_padic_arith_tac))
+  thm_store.set("PADIC_MUL_SYM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, padic_mul(p, x, y) == padic_mul(p, y, x)"), simple_padic_arith_tac))
 }
-
-///|
-let padic_mul_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_MUL_SYM")
 
 ///|
 /// `PADIC_MUL_SYM`
 pub fn padic_mul_sym() -> @kernel.Thm {
-  padic_mul_sym_c.get()
+  thm_store.get("PADIC_MUL_SYM")
 }
 
 ///|
 /// PADIC_MUL_ASSOC
 fn step_56() -> Unit raise {
-  padic_mul_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, padic_mul(p, x, padic_mul(p, y, z)) == padic_mul(p, padic_mul(p, x, y), z)"), simple_padic_arith_tac))
+  thm_store.set("PADIC_MUL_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, padic_mul(p, x, padic_mul(p, y, z)) == padic_mul(p, padic_mul(p, x, y), z)"), simple_padic_arith_tac))
 }
-
-///|
-let padic_mul_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_MUL_ASSOC")
 
 ///|
 /// `PADIC_MUL_ASSOC`
 pub fn padic_mul_assoc() -> @kernel.Thm {
-  padic_mul_assoc_c.get()
+  thm_store.get("PADIC_MUL_ASSOC")
 }
 
 ///|
 /// PADIC_MUL_LID
 fn step_57() -> Unit raise {
-  padic_mul_lid_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, padic_mul(p, padic_of_num(1), x) == x"), simple_padic_arith_tac))
+  thm_store.set("PADIC_MUL_LID", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, padic_mul(p, padic_of_num(1), x) == x"), simple_padic_arith_tac))
 }
-
-///|
-let padic_mul_lid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_MUL_LID")
 
 ///|
 /// `PADIC_MUL_LID`
 pub fn padic_mul_lid() -> @kernel.Thm {
-  padic_mul_lid_c.get()
+  thm_store.get("PADIC_MUL_LID")
 }
 
 ///|
 /// PADIC_ADD_LDISTRIB
 fn step_58() -> Unit raise {
-  padic_add_ldistrib_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, padic_mul(p, x, padic_add(p, y, z)) == padic_add(p, padic_mul(p, x, y), padic_mul(p, x, z))"), simple_padic_arith_tac))
+  thm_store.set("PADIC_ADD_LDISTRIB", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, ∀ z : Padic, padic_mul(p, x, padic_add(p, y, z)) == padic_add(p, padic_mul(p, x, y), padic_mul(p, x, z))"), simple_padic_arith_tac))
 }
-
-///|
-let padic_add_ldistrib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ADD_LDISTRIB")
 
 ///|
 /// `PADIC_ADD_LDISTRIB`
 pub fn padic_add_ldistrib() -> @kernel.Thm {
-  padic_add_ldistrib_c.get()
+  thm_store.get("PADIC_ADD_LDISTRIB")
 }
 
 ///|
 /// pnorm
 fn step_59() -> Unit raise {
-  pnorm_c.set(@pair.new_definition(@term_syntax.parse_term("(pnorm : (Num, Padic) -> Real)((p : Num), (x : Padic)) == pdist(p, (padic_of_num(0), x))")))
+  thm_store.set("pnorm", @pair.new_definition(@term_syntax.parse_term("(pnorm : (Num, Padic) -> Real)((p : Num), (x : Padic)) == pdist(p, (padic_of_num(0), x))")))
 }
-
-///|
-let pnorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pnorm")
 
 ///|
 /// `pnorm`
 pub fn pnorm() -> @kernel.Thm {
-  pnorm_c.get()
+  thm_store.get("pnorm")
 }
 
 ///|
@@ -2099,32 +1913,26 @@ fn step_60() -> Unit raise {
   let t959 = @simp.rewrite_tac(@list.List([@pair.forall_unpair_thm()]))
   let t958 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)"))
   let t978 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([pnorm()])), t958), t959), t960), t961), t962), t963), t964), t965), t966), @tactics.conj_tac), t977)
-  pdist_pnorm_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pdist(p, (x, y)) == pnorm(p, padic_sub(p, x, y))"), t978))
+  thm_store.set("PDIST_PNORM", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pdist(p, (x, y)) == pnorm(p, padic_sub(p, x, y))"), t978))
 }
-
-///|
-let pdist_pnorm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PDIST_PNORM")
 
 ///|
 /// `PDIST_PNORM`
 pub fn pdist_pnorm() -> @kernel.Thm {
-  pdist_pnorm_c.get()
+  thm_store.get("PDIST_PNORM")
 }
 
 ///|
 /// PNORM_0
 fn step_61() -> Unit raise {
   let t979 = @simp.rewrite_tac(@list.List([pnorm(), pdist_refl()]))
-  pnorm_0_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, pnorm(p, padic_of_num(0)) == real_of_num(0)"), t979))
+  thm_store.set("PNORM_0#v1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, pnorm(p, padic_of_num(0)) == real_of_num(0)"), t979))
 }
-
-///|
-let pnorm_0_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_0")
 
 ///|
 /// `PNORM_0`
 pub fn pnorm_0_v1() -> @kernel.Thm {
-  pnorm_0_v1_c.get()
+  thm_store.get("PNORM_0#v1")
 }
 
 ///|
@@ -2133,16 +1941,13 @@ fn step_62() -> Unit raise {
   let t981 = @simp.rewrite_tac(@list.List([@real.real_sub_lzero(), qnorm_neg()]))
   let t980 = @simp.simp_tac(@list.List([padic_metric(), @floor.rational_closed()]))
   let t982 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([pnorm(), pdist(), padic_of_num()])), t980), t981)
-  pnorm_rational_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, rational(x) → pnorm(p, padic_of_rational(x)) == qnorm(if prime(p) { p } else { 2 }, x)"), t982))
+  thm_store.set("PNORM_RATIONAL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Real, rational(x) → pnorm(p, padic_of_rational(x)) == qnorm(if prime(p) { p } else { 2 }, x)"), t982))
 }
-
-///|
-let pnorm_rational_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_RATIONAL")
 
 ///|
 /// `PNORM_RATIONAL`
 pub fn pnorm_rational() -> @kernel.Thm {
-  pnorm_rational_c.get()
+  thm_store.get("PNORM_RATIONAL")
 }
 
 ///|
@@ -2151,16 +1956,13 @@ fn step_63() -> Unit raise {
   let t984 = @meson.meson_tac(@list.List([@prime.prime_2()]))
   let t983 = @simp.rewrite_tac(@list.List([qnorm_1()]))
   let t985 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([pnorm_rational(), padic_of_num(), @floor.rational_closed()])), t983), t984)
-  pnorm_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, pnorm(p, padic_of_num(1)) == real_of_num(1)"), t985))
+  thm_store.set("PNORM_1", @tactics.prove(@term_syntax.parse_term("∀ p : Num, pnorm(p, padic_of_num(1)) == real_of_num(1)"), t985))
 }
-
-///|
-let pnorm_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_1")
 
 ///|
 /// `PNORM_1`
 pub fn pnorm_1() -> @kernel.Thm {
-  pnorm_1_c.get()
+  thm_store.get("PNORM_1")
 }
 
 ///|
@@ -2176,48 +1978,39 @@ fn step_64() -> Unit raise {
     }
   }, @list.List([pnorm()]))
   let t993 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t989), t990), @tactics.ap_term_tac), t992), simple_padic_arith_tac)
-  pnorm_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, pnorm(p, padic_neg(p, x)) == pnorm(p, x)"), t993))
+  thm_store.set("PNORM_NEG", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, pnorm(p, padic_neg(p, x)) == pnorm(p, x)"), t993))
 }
-
-///|
-let pnorm_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_NEG")
 
 ///|
 /// `PNORM_NEG`
 pub fn pnorm_neg() -> @kernel.Thm {
-  pnorm_neg_c.get()
+  thm_store.get("PNORM_NEG")
 }
 
 ///|
 /// PNORM_POS_LE
 fn step_65() -> Unit raise {
   let t994 = @simp.rewrite_tac(@list.List([pnorm(), pdist_pos_le()]))
-  pnorm_pos_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, real_of_num(0) <= pnorm(p, x)"), t994))
+  thm_store.set("PNORM_POS_LE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, real_of_num(0) <= pnorm(p, x)"), t994))
 }
-
-///|
-let pnorm_pos_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_POS_LE")
 
 ///|
 /// `PNORM_POS_LE`
 pub fn pnorm_pos_le() -> @kernel.Thm {
-  pnorm_pos_le_c.get()
+  thm_store.get("PNORM_POS_LE")
 }
 
 ///|
 /// PNORM_0
 fn step_66() -> Unit raise {
   let t995 = @simp.rewrite_tac(@list.List([pnorm(), pdist_refl()]))
-  pnorm_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : _, pnorm(p, padic_of_num(0)) == real_of_num(0)"), t995))
+  thm_store.set("PNORM_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : _, pnorm(p, padic_of_num(0)) == real_of_num(0)"), t995))
 }
-
-///|
-let pnorm_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_0")
 
 ///|
 /// `PNORM_0`
 pub fn pnorm_0() -> @kernel.Thm {
-  pnorm_0_c.get()
+  thm_store.get("PNORM_0")
 }
 
 ///|
@@ -2225,16 +2018,13 @@ pub fn pnorm_0() -> @kernel.Thm {
 fn step_67() -> Unit raise {
   let t996 = @meson.meson_tac(@list.List([]))
   let t997 = @tactics.then_tac(@simp.rewrite_tac(@list.List([pnorm(), pdist_eq_0()])), t996)
-  pnorm_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, (pnorm(p, x) == real_of_num(0)) == (x == padic_of_num(0))"), t997))
+  thm_store.set("PNORM_EQ_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, (pnorm(p, x) == real_of_num(0)) == (x == padic_of_num(0))"), t997))
 }
-
-///|
-let pnorm_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_EQ_0")
 
 ///|
 /// `PNORM_EQ_0`
 pub fn pnorm_eq_0() -> @kernel.Thm {
-  pnorm_eq_0_c.get()
+  thm_store.get("PNORM_EQ_0")
 }
 
 ///|
@@ -2242,16 +2032,13 @@ pub fn pnorm_eq_0() -> @kernel.Thm {
 fn step_68() -> Unit raise {
   let t998 = @simp.rewrite_tac(@list.List([pnorm_pos_le(), pnorm_eq_0()]))
   let t999 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) < (x : Real)) == (real_of_num(0) <= x && !(x == real_of_num(0)))"))])), t998)
-  pnorm_pos_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, (real_of_num(0) < pnorm(p, x)) == !(x == padic_of_num(0))"), t999))
+  thm_store.set("PNORM_POS_LT", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, (real_of_num(0) < pnorm(p, x)) == !(x == padic_of_num(0))"), t999))
 }
-
-///|
-let pnorm_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_POS_LT")
 
 ///|
 /// `PNORM_POS_LT`
 pub fn pnorm_pos_lt() -> @kernel.Thm {
-  pnorm_pos_lt_c.get()
+  thm_store.get("PNORM_POS_LT")
 }
 
 ///|
@@ -2286,16 +2073,13 @@ fn step_69() -> Unit raise {
   let t1000 = @term_syntax.parse_term("pnorm((p : Num), padic_sub(p, (x : Padic), padic_neg(p, (y : Padic))))")
   let t1001 = @tactics.trans_tac(@realax.real_le_trans())(t1000)
   let t1022 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1001), @tactics.conj_tac), t1021)
-  pnorm_ultra_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pnorm(p, padic_add(p, x, y)) <= max(pnorm(p, x), pnorm(p, y))"), t1022))
+  thm_store.set("PNORM_ULTRA", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pnorm(p, padic_add(p, x, y)) <= max(pnorm(p, x), pnorm(p, y))"), t1022))
 }
-
-///|
-let pnorm_ultra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_ULTRA")
 
 ///|
 /// `PNORM_ULTRA`
 pub fn pnorm_ultra() -> @kernel.Thm {
-  pnorm_ultra_c.get()
+  thm_store.get("PNORM_ULTRA")
 }
 
 ///|
@@ -2304,16 +2088,13 @@ fn step_70() -> Unit raise {
   let t1024 = @simp.rewrite_tac(@list.List([pnorm_ultra(), pnorm_pos_le()]))
   let t1023 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(x : Real) <= max((y : Real), (z : Real)) && real_of_num(0) <= y && real_of_num(0) <= z → x <= y + z")))
   let t1025 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1023), t1024)
-  pnorm_triangle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pnorm(p, padic_add(p, x, y)) <= pnorm(p, x) + pnorm(p, y)"), t1025))
+  thm_store.set("PNORM_TRIANGLE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pnorm(p, padic_add(p, x, y)) <= pnorm(p, x) + pnorm(p, y)"), t1025))
 }
-
-///|
-let pnorm_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_TRIANGLE")
 
 ///|
 /// `PNORM_TRIANGLE`
 pub fn pnorm_triangle() -> @kernel.Thm {
-  pnorm_triangle_c.get()
+  thm_store.get("PNORM_TRIANGLE")
 }
 
 ///|
@@ -2342,63 +2123,51 @@ fn step_71() -> Unit raise {
   let t1027 = @simp.rewrite_tac(@list.List([@pair.forall_unpair_thm()]))
   let t1026 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)"))
   let t1048 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([pnorm()])), t1026), t1027), t1028), t1029), t1030), t1031), t1032), t1033), t1034), @tactics.conj_tac), t1047)
-  pnorm_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pnorm(p, padic_mul(p, x, y)) == pnorm(p, x) * pnorm(p, y)"), t1048))
+  thm_store.set("PNORM_MUL", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, pnorm(p, padic_mul(p, x, y)) == pnorm(p, x) * pnorm(p, y)"), t1048))
 }
-
-///|
-let pnorm_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_MUL")
 
 ///|
 /// `PNORM_MUL`
 pub fn pnorm_mul() -> @kernel.Thm {
-  pnorm_mul_c.get()
+  thm_store.get("PNORM_MUL")
 }
 
 ///|
 /// PADIC_ENTIRE
 fn step_72() -> Unit raise {
   let t1049 = @simp.rewrite_tac(@list.List([@equal.gsym(pnorm_eq_0()), pnorm_mul(), @realarith.real_entire()]))
-  padic_entire_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, (padic_mul(p, x, y) == padic_of_num(0)) == (x == padic_of_num(0) || y == padic_of_num(0))"), t1049))
+  thm_store.set("PADIC_ENTIRE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, ∀ y : Padic, (padic_mul(p, x, y) == padic_of_num(0)) == (x == padic_of_num(0) || y == padic_of_num(0))"), t1049))
 }
-
-///|
-let padic_entire_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_ENTIRE")
 
 ///|
 /// `PADIC_ENTIRE`
 pub fn padic_entire() -> @kernel.Thm {
-  padic_entire_c.get()
+  thm_store.get("PADIC_ENTIRE")
 }
 
 ///|
 /// padic_inv
 fn step_73() -> Unit raise {
-  padic_inv_c.set(@pair.new_definition(@term_syntax.parse_term("(padic_inv : (Num, Padic) -> Padic)((p : Num), (x : Padic)) == (if x == padic_of_num(0) { padic_of_num(0) } else { select((y : Padic) => padic_mul(p, x, y) == padic_of_num(1)) })")))
+  thm_store.set("padic_inv", @pair.new_definition(@term_syntax.parse_term("(padic_inv : (Num, Padic) -> Padic)((p : Num), (x : Padic)) == (if x == padic_of_num(0) { padic_of_num(0) } else { select((y : Padic) => padic_mul(p, x, y) == padic_of_num(1)) })")))
 }
-
-///|
-let padic_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("padic_inv")
 
 ///|
 /// `padic_inv`
 pub fn padic_inv() -> @kernel.Thm {
-  padic_inv_c.get()
+  thm_store.get("padic_inv")
 }
 
 ///|
 /// PADIC_INV_0
 fn step_74() -> Unit raise {
   let t1050 = @simp.rewrite_tac(@list.List([padic_inv()]))
-  padic_inv_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, padic_inv(p, padic_of_num(0)) == padic_of_num(0)"), t1050))
+  thm_store.set("PADIC_INV_0", @tactics.prove(@term_syntax.parse_term("∀ p : Num, padic_inv(p, padic_of_num(0)) == padic_of_num(0)"), t1050))
 }
-
-///|
-let padic_inv_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_INV_0")
 
 ///|
 /// `PADIC_INV_0`
 pub fn padic_inv_0() -> @kernel.Thm {
-  padic_inv_0_c.get()
+  thm_store.get("PADIC_INV_0")
 }
 
 ///|
@@ -2598,16 +2367,13 @@ fn step_75() -> Unit raise {
   let t1052 = @tactics.conv_tac(@class.select_conv)
   let t1051 = @simp.asm_rewrite_tac(@list.List([padic_inv()]))
   let t1211 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1051), t1052), t1054), t1055), t1056), t1057), t1064), t1065), t1066), t1067), t1068), t1069), t1070), t1071), t1072), t1076), t1079), t1083), t1111), t1112), t1113), t1120), @tactics.ants_tac), t1210)
-  padic_mul_rinv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, !(x == padic_of_num(0)) → padic_mul(p, x, padic_inv(p, x)) == padic_of_num(1)"), t1211))
+  thm_store.set("PADIC_MUL_RINV", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, !(x == padic_of_num(0)) → padic_mul(p, x, padic_inv(p, x)) == padic_of_num(1)"), t1211))
 }
-
-///|
-let padic_mul_rinv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_MUL_RINV")
 
 ///|
 /// `PADIC_MUL_RINV`
 pub fn padic_mul_rinv() -> @kernel.Thm {
-  padic_mul_rinv_c.get()
+  thm_store.get("PADIC_MUL_RINV")
 }
 
 ///|
@@ -2615,16 +2381,13 @@ pub fn padic_mul_rinv() -> @kernel.Thm {
 fn step_76() -> Unit raise {
   let t1212 = @simp.rewrite_tac(@list.List([padic_mul_rinv()]))
   let t1213 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([padic_mul_sym()])), t1212)
-  padic_mul_linv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, !(x == padic_of_num(0)) → padic_mul(p, padic_inv(p, x), x) == padic_of_num(1)"), t1213))
+  thm_store.set("PADIC_MUL_LINV", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, !(x == padic_of_num(0)) → padic_mul(p, padic_inv(p, x), x) == padic_of_num(1)"), t1213))
 }
-
-///|
-let padic_mul_linv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PADIC_MUL_LINV")
 
 ///|
 /// `PADIC_MUL_LINV`
 pub fn padic_mul_linv() -> @kernel.Thm {
-  padic_mul_linv_c.get()
+  thm_store.get("PADIC_MUL_LINV")
 }
 
 ///|
@@ -2635,16 +2398,13 @@ fn step_77() -> Unit raise {
   let t1215 = @simp.asm_rewrite_tac(@list.List([@realax.real_inv_0(), padic_inv_0(), pnorm_0()]))
   let t1214 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Padic) == padic_of_num(0)"))
   let t1218 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1214), t1215), t1216), t1217)
-  pnorm_inv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, pnorm(p, padic_inv(p, x)) == inv(pnorm(p, x))"), t1218))
+  thm_store.set("PNORM_INV", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ x : Padic, pnorm(p, padic_inv(p, x)) == inv(pnorm(p, x))"), t1218))
 }
-
-///|
-let pnorm_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNORM_INV")
 
 ///|
 /// `PNORM_INV`
 pub fn pnorm_inv() -> @kernel.Thm {
-  pnorm_inv_c.get()
+  thm_store.get("PNORM_INV")
 }
 
 ///|

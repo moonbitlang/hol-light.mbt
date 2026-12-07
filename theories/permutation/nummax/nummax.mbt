@@ -1,67 +1,58 @@
 // Translated from upstream Permutation/nummax.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Permutation/nummax")
+
+///|
 /// MAX_LT
 fn step_1() -> Unit raise {
   let t1 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.max()])), @int.arith_tac)
-  max_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (MAX(m, n) < p) == (m < p && n < p)"), t1))
+  thm_store.set("MAX_LT", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (MAX(m, n) < p) == (m < p && n < p)"), t1))
 }
-
-///|
-let max_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_LT")
 
 ///|
 /// `MAX_LT`
 pub fn max_lt() -> @kernel.Thm {
-  max_lt_c.get()
+  thm_store.get("MAX_LT")
 }
 
 ///|
 /// MAX_LE
 fn step_2() -> Unit raise {
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.max()])), @int.arith_tac)
-  max_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (MAX(m, n) <= p) == (m <= p && n <= p)"), t2))
+  thm_store.set("MAX_LE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (MAX(m, n) <= p) == (m <= p && n <= p)"), t2))
 }
-
-///|
-let max_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_LE")
 
 ///|
 /// `MAX_LE`
 pub fn max_le() -> @kernel.Thm {
-  max_le_c.get()
+  thm_store.get("MAX_LE")
 }
 
 ///|
 /// LT_MAX
 fn step_3() -> Unit raise {
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.max()])), @int.arith_tac)
-  lt_max_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (p < MAX(m, n)) == (p < m || p < n)"), t3))
+  thm_store.set("LT_MAX", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (p < MAX(m, n)) == (p < m || p < n)"), t3))
 }
-
-///|
-let lt_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_MAX")
 
 ///|
 /// `LT_MAX`
 pub fn lt_max() -> @kernel.Thm {
-  lt_max_c.get()
+  thm_store.get("LT_MAX")
 }
 
 ///|
 /// LE_MAX
 fn step_4() -> Unit raise {
   let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.max()])), @int.arith_tac)
-  le_max_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (p <= MAX(m, n)) == (p <= m || p <= n)"), t4))
+  thm_store.set("LE_MAX", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, (p <= MAX(m, n)) == (p <= m || p <= n)"), t4))
 }
-
-///|
-let le_max_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_MAX")
 
 ///|
 /// `LE_MAX`
 pub fn le_max() -> @kernel.Thm {
-  le_max_c.get()
+  thm_store.get("LE_MAX")
 }
 
 ///|
@@ -71,16 +62,13 @@ fn step_5() -> Unit raise {
   let t7 = @list.List([@tactics.then_tac(@tactics.eq_tac, @simp.simp_tac(@list.List([]))), t6])
   let t5 = @tactics.repeat_tac(@tactics.gen_tac)
   let t8 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.wlog_le()), @tactics.conj_tac), t5), t7)
-  max_sym_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, MAX(n, m) == MAX(m, n)"), t8))
+  thm_store.set("MAX_SYM", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, MAX(n, m) == MAX(m, n)"), t8))
 }
-
-///|
-let max_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_SYM")
 
 ///|
 /// `MAX_SYM`
 pub fn max_sym() -> @kernel.Thm {
-  max_sym_c.get()
+  thm_store.get("MAX_SYM")
 }
 
 ///|
@@ -114,16 +102,13 @@ fn step_6() -> Unit raise {
   let t10 = @class.asm_cases_tac(@term_syntax.parse_term("(m : Num) <= (n : Num)"))
   let t9 = @simp.rewrite_tac(@list.List([@arith.max()]))
   let t30 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9), t10), t11), t12), t13), t29)
-  max_assoc_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(MAX(m, n), p) == MAX(m, MAX(n, p))"), t30))
+  thm_store.set("MAX_ASSOC", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(MAX(m, n), p) == MAX(m, MAX(n, p))"), t30))
 }
-
-///|
-let max_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_ASSOC")
 
 ///|
 /// `MAX_ASSOC`
 pub fn max_assoc() -> @kernel.Thm {
-  max_assoc_c.get()
+  thm_store.get("MAX_ASSOC")
 }
 
 ///|
@@ -137,16 +122,13 @@ fn step_7() -> Unit raise {
       s32(x33)
     }
   }), t35)
-  max_aci_c.set(@tactics.prove(@term_syntax.parse_term("(∀ m : Num, ∀ n : Num, MAX(n, m) == MAX(m, n)) && (∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(MAX(m, n), p) == MAX(m, MAX(n, p))) && (∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(m, MAX(n, p)) == MAX(n, MAX(m, p))) && (∀ m : Num, MAX(m, m) == m) && (∀ m : Num, ∀ n : Num, MAX(m, MAX(m, n)) == MAX(m, n))"), t36))
+  thm_store.set("MAX_ACI", @tactics.prove(@term_syntax.parse_term("(∀ m : Num, ∀ n : Num, MAX(n, m) == MAX(m, n)) && (∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(MAX(m, n), p) == MAX(m, MAX(n, p))) && (∀ m : Num, ∀ n : Num, ∀ p : Num, MAX(m, MAX(n, p)) == MAX(n, MAX(m, p))) && (∀ m : Num, MAX(m, m) == m) && (∀ m : Num, ∀ n : Num, MAX(m, MAX(m, n)) == MAX(m, n))"), t36))
 }
-
-///|
-let max_aci_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_ACI")
 
 ///|
 /// `MAX_ACI`
 pub fn max_aci() -> @kernel.Thm {
-  max_aci_c.get()
+  thm_store.get("MAX_ACI")
 }
 
 ///|
@@ -154,31 +136,25 @@ pub fn max_aci() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t37 = @simp.rewrite_tac(@list.List([@arith.max()]))
   let t38 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([max_sym()])), t37), @int.arith_tac)
-  max_0_c.set(@tactics.prove(@term_syntax.parse_term("(∀ n : Num, MAX(n, 0) == n) && (∀ n : Num, MAX(0, n) == n)"), t38))
+  thm_store.set("MAX_0", @tactics.prove(@term_syntax.parse_term("(∀ n : Num, MAX(n, 0) == n) && (∀ n : Num, MAX(0, n) == n)"), t38))
 }
-
-///|
-let max_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_0")
 
 ///|
 /// `MAX_0`
 pub fn max_0() -> @kernel.Thm {
-  max_0_c.get()
+  thm_store.get("MAX_0")
 }
 
 ///|
 /// MAXL
 fn step_9() -> Unit raise {
-  maxl_c.set(@define.define_(@term_syntax.parse_term("(MAXL : (List[Num]) -> Num)(NIL) == 0 && (∀ h : Num, ∀ t : List[Num], MAXL(CONS(h, t)) == MAX(h, MAXL(t)))")))
+  thm_store.set("MAXL", @define.define_(@term_syntax.parse_term("(MAXL : (List[Num]) -> Num)(NIL) == 0 && (∀ h : Num, ∀ t : List[Num], MAXL(CONS(h, t)) == MAX(h, MAXL(t)))")))
 }
-
-///|
-let maxl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXL")
 
 ///|
 /// `MAXL`
 pub fn maxl() -> @kernel.Thm {
-  maxl_c.get()
+  thm_store.get("MAXL")
 }
 
 ///|
@@ -186,32 +162,26 @@ pub fn maxl() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t39 = @simp.asm_simp_tac(@list.List([max_le()]))
   let t40 = @tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @simp.rewrite_tac(@list.List([@lists.all(), maxl(), @arith.le_0()]))), t39)
-  maxl_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[Num], ∀ n : Num, (MAXL(l) <= n) == ALL((m : Num) => m <= n, l)"), t40))
+  thm_store.set("MAXL_LE", @tactics.prove(@term_syntax.parse_term("∀ l : List[Num], ∀ n : Num, (MAXL(l) <= n) == ALL((m : Num) => m <= n, l)"), t40))
 }
-
-///|
-let maxl_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXL_LE")
 
 ///|
 /// `MAXL_LE`
 pub fn maxl_le() -> @kernel.Thm {
-  maxl_le_c.get()
+  thm_store.get("MAXL_LE")
 }
 
 ///|
 /// LT_MAXL
 fn step_11() -> Unit raise {
   let t41 = @tactics.then_tac(@lists.list_induct_tac, @simp.asm_simp_tac(@list.List([@lists.ex(), maxl(), @arith.not_lt(), @arith.le_0(), lt_max()])))
-  lt_maxl_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[Num], ∀ n : Num, (n < MAXL(l)) == EX((m : Num) => n < m, l)"), t41))
+  thm_store.set("LT_MAXL", @tactics.prove(@term_syntax.parse_term("∀ l : List[Num], ∀ n : Num, (n < MAXL(l)) == EX((m : Num) => n < m, l)"), t41))
 }
-
-///|
-let lt_maxl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_MAXL")
 
 ///|
 /// `LT_MAXL`
 pub fn lt_maxl() -> @kernel.Thm {
-  lt_maxl_c.get()
+  thm_store.get("LT_MAXL")
 }
 
 ///|
@@ -220,16 +190,13 @@ fn step_12() -> Unit raise {
   let t43 = @simp.asm_simp_tac(@list.List([@arith.le_refl(), le_max()]))
   let t42 = @simp.rewrite_tac(@list.List([@lists.mem(), maxl()]))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @lists.list_induct_tac), t42), @tactics.strip_tac), t43)
-  le_maxl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ l : List[Num], MEM(n, l) → n <= MAXL(l)"), t44))
+  thm_store.set("LE_MAXL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ l : List[Num], MEM(n, l) → n <= MAXL(l)"), t44))
 }
-
-///|
-let le_maxl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LE_MAXL")
 
 ///|
 /// `LE_MAXL`
 pub fn le_maxl() -> @kernel.Thm {
-  le_maxl_c.get()
+  thm_store.get("LE_MAXL")
 }
 
 ///|
@@ -240,16 +207,13 @@ fn step_13() -> Unit raise {
   let t46 = @class.asm_cases_tac(@term_syntax.parse_term("(t : List[Num]) == NIL"))
   let t45 = @simp.rewrite_tac(@list.List([@lists.mem(), maxl(), @lists.not_cons_nil()]))
   let t49 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@morelist.null_eq_nil()])), @lists.list_induct_tac), t45), t46), t47), t48)
-  mem_maxl_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : List[Num], !NULL(l) → MEM(MAXL(l), l)"), t49))
+  thm_store.set("MEM_MAXL", @tactics.prove(@term_syntax.parse_term("∀ l : List[Num], !NULL(l) → MEM(MAXL(l), l)"), t49))
 }
-
-///|
-let mem_maxl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEM_MAXL")
 
 ///|
 /// `MEM_MAXL`
 pub fn mem_maxl() -> @kernel.Thm {
-  mem_maxl_c.get()
+  thm_store.get("MEM_MAXL")
 }
 
 ///|

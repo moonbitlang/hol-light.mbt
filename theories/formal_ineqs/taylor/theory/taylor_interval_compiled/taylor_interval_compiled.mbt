@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/taylor/theory/taylor_interval-compiled.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/taylor/theory/taylor_interval-compiled")
+
+///|
 /// Formal_ineqs/taylor/theory/taylor_interval-compiled.hl:16
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,121 +12,97 @@ fn step_1() -> Unit raise {
 ///|
 /// derivative
 fn step_2() -> Unit raise {
-  derivative_c.set(@pair.new_definition(@term_syntax.parse_term("(derivative : ((Real) -> Real, Real) -> Real)((f : (Real) -> Real)) == ((y : Real) => select((d : Real) => has_real_derivative(f, d, atreal(y))))")))
+  thm_store.set("derivative", @pair.new_definition(@term_syntax.parse_term("(derivative : ((Real) -> Real, Real) -> Real)((f : (Real) -> Real)) == ((y : Real) => select((d : Real) => has_real_derivative(f, d, atreal(y))))")))
 }
-
-///|
-let derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative")
 
 ///|
 /// `Taylor_interval.derivative`
 pub fn derivative() -> @kernel.Thm {
-  derivative_c.get()
+  thm_store.get("derivative")
 }
 
 ///|
 /// nth_derivative
 fn step_3() -> Unit raise {
-  nth_derivative_c.set(@pair.new_definition(@term_syntax.parse_term("(nth_derivative : (Num, (Real) -> Real, Real) -> Real)((n : Num), (f : (Real) -> Real)) == iter(n, derivative, f)")))
+  thm_store.set("nth_derivative", @pair.new_definition(@term_syntax.parse_term("(nth_derivative : (Num, (Real) -> Real, Real) -> Real)((n : Num), (f : (Real) -> Real)) == iter(n, derivative, f)")))
 }
-
-///|
-let nth_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative")
 
 ///|
 /// `Taylor_interval.nth_derivative`
 pub fn nth_derivative() -> @kernel.Thm {
-  nth_derivative_c.get()
+  thm_store.get("nth_derivative")
 }
 
 ///|
 /// nth_differentiable
 fn step_4() -> Unit raise {
-  nth_differentiable_c.set(@define.define_(@term_syntax.parse_term("(nth_differentiable : (Num, (Real) -> Real, Real) -> Bool)(0, (f : (Real) -> Real), (x : Real)) == real_continuous(f, atreal(x)) && nth_differentiable(SUC((n : Num)), f, x) == (nth_differentiable(n, f, x) && real_differentiable(nth_derivative(n, f), atreal(x)))")))
+  thm_store.set("nth_differentiable", @define.define_(@term_syntax.parse_term("(nth_differentiable : (Num, (Real) -> Real, Real) -> Bool)(0, (f : (Real) -> Real), (x : Real)) == real_continuous(f, atreal(x)) && nth_differentiable(SUC((n : Num)), f, x) == (nth_differentiable(n, f, x) && real_differentiable(nth_derivative(n, f), atreal(x)))")))
 }
-
-///|
-let nth_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable")
 
 ///|
 /// `Taylor_interval.nth_differentiable`
 pub fn nth_differentiable() -> @kernel.Thm {
-  nth_differentiable_c.get()
+  thm_store.get("nth_differentiable")
 }
 
 ///|
 /// nth_differentiable_on
 fn step_5() -> Unit raise {
-  nth_differentiable_on_c.set(@pair.new_definition(@term_syntax.parse_term("(nth_differentiable_on : (Num, (Real) -> Bool, (Real) -> Real) -> Bool)((n : Num), (s : (Real) -> Bool), (f : (Real) -> Real)) == (∀ x : Real, IN(x, s) → nth_differentiable(n, f, x))")))
+  thm_store.set("nth_differentiable_on", @pair.new_definition(@term_syntax.parse_term("(nth_differentiable_on : (Num, (Real) -> Bool, (Real) -> Real) -> Bool)((n : Num), (s : (Real) -> Bool), (f : (Real) -> Real)) == (∀ x : Real, IN(x, s) → nth_differentiable(n, f, x))")))
 }
-
-///|
-let nth_differentiable_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_on")
 
 ///|
 /// `Taylor_interval.nth_differentiable_on`
 pub fn nth_differentiable_on() -> @kernel.Thm {
-  nth_differentiable_on_c.get()
+  thm_store.get("nth_differentiable_on")
 }
 
 ///|
 /// nth_differentiable_on_int
 fn step_6() -> Unit raise {
-  nth_differentiable_on_int_c.set(@pair.new_definition(@term_syntax.parse_term("(nth_differentiable_on_int : (Num, (Real, Real), (Real) -> Real) -> Bool)((n : Num), (int : (Real, Real)), (f : (Real) -> Real)) == (∀ x : Real, interval_arith(x, int) → nth_differentiable(n, f, x))")))
+  thm_store.set("nth_differentiable_on_int", @pair.new_definition(@term_syntax.parse_term("(nth_differentiable_on_int : (Num, (Real, Real), (Real) -> Real) -> Bool)((n : Num), (int : (Real, Real)), (f : (Real) -> Real)) == (∀ x : Real, interval_arith(x, int) → nth_differentiable(n, f, x))")))
 }
-
-///|
-let nth_differentiable_on_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_on_int")
 
 ///|
 /// `Taylor_interval.nth_differentiable_on_int`
 pub fn nth_differentiable_on_int() -> @kernel.Thm {
-  nth_differentiable_on_int_c.get()
+  thm_store.get("nth_differentiable_on_int")
 }
 
 ///|
 /// nth_diff_weak
 fn step_7() -> Unit raise {
-  nth_diff_weak_c.set(@pair.new_definition(@term_syntax.parse_term("(nth_diff_weak : (Num, (Real) -> Real, Real) -> Bool)((n : Num), (f : (Real) -> Real), (x : Real)) == (real_continuous(f, atreal(x)) && (∃ F : (Num, Real) -> Real, F(0) == f && (∀ i : Num, i < n → has_real_derivative(F(i), F(SUC(i), x), atreal(x)))))")))
+  thm_store.set("nth_diff_weak", @pair.new_definition(@term_syntax.parse_term("(nth_diff_weak : (Num, (Real) -> Real, Real) -> Bool)((n : Num), (f : (Real) -> Real), (x : Real)) == (real_continuous(f, atreal(x)) && (∃ F : (Num, Real) -> Real, F(0) == f && (∀ i : Num, i < n → has_real_derivative(F(i), F(SUC(i), x), atreal(x)))))")))
 }
-
-///|
-let nth_diff_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_weak")
 
 ///|
 /// `Taylor_interval.nth_diff_weak`
 pub fn nth_diff_weak() -> @kernel.Thm {
-  nth_diff_weak_c.get()
+  thm_store.get("nth_diff_weak")
 }
 
 ///|
 /// nth_diff_strong
 fn step_8() -> Unit raise {
-  nth_diff_strong_c.set(@pair.new_definition(@term_syntax.parse_term("(nth_diff_strong : (Num, (Real) -> Real, Real) -> Bool)((n : Num), (f : (Real) -> Real), (x : Real)) == (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && nth_differentiable_on(n, s, f))")))
+  thm_store.set("nth_diff_strong", @pair.new_definition(@term_syntax.parse_term("(nth_diff_strong : (Num, (Real) -> Real, Real) -> Bool)((n : Num), (f : (Real) -> Real), (x : Real)) == (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && nth_differentiable_on(n, s, f))")))
 }
-
-///|
-let nth_diff_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong")
 
 ///|
 /// `Taylor_interval.nth_diff_strong`
 pub fn nth_diff_strong() -> @kernel.Thm {
-  nth_diff_strong_c.get()
+  thm_store.get("nth_diff_strong")
 }
 
 ///|
 /// nth_diff_strong_int
 fn step_9() -> Unit raise {
-  nth_diff_strong_int_c.set(@pair.new_definition(@term_syntax.parse_term("(nth_diff_strong_int : (Num, (Real, Real), (Real) -> Real) -> Bool)((n : Num), (int : (Real, Real)), (f : (Real) -> Real)) == (∀ x : Real, interval_arith(x, int) → nth_diff_strong(n, f, x))")))
+  thm_store.set("nth_diff_strong_int", @pair.new_definition(@term_syntax.parse_term("(nth_diff_strong_int : (Num, (Real, Real), (Real) -> Real) -> Bool)((n : Num), (int : (Real, Real)), (f : (Real) -> Real)) == (∀ x : Real, interval_arith(x, int) → nth_diff_strong(n, f, x))")))
 }
-
-///|
-let nth_diff_strong_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_int")
 
 ///|
 /// `Taylor_interval.nth_diff_strong_int`
 pub fn nth_diff_strong_int() -> @kernel.Thm {
-  nth_diff_strong_int_c.get()
+  thm_store.get("nth_diff_strong_int")
 }
 
 ///|
@@ -156,16 +135,13 @@ fn step_11() -> Unit raise {
     }
   })
   let t27 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x6 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t5, x6), x7), (x14 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x13 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t12, x13), x14)), (x20 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative", @list.List([derivative()])), t19, x20)), (x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_derivative", @list.List([@realanalysis.real_derivative()])), t25, x26)), @ssreflect.done_tac)])
-  derivative_eq_real_derivative_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative == real_derivative"), t27))
+  thm_store.set("derivative_eq_real_derivative", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative == real_derivative"), t27))
 }
-
-///|
-let derivative_eq_real_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_eq_real_derivative")
 
 ///|
 /// `Taylor_interval.derivative_eq_real_derivative`
 pub fn derivative_eq_real_derivative() -> @kernel.Thm {
-  derivative_eq_real_derivative_c.get()
+  thm_store.get("derivative_eq_real_derivative")
 }
 
 ///|
@@ -241,16 +217,13 @@ fn step_12() -> Unit raise {
   let t90 = @ssreflect.thenl_first((x44 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t43, x44))(@ssreflect.exact_tac)
   let t28 = @ssreflect.move_(@list.List(["df"]))
   let t91 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["d"])))), t28), t90, t89, t88])
-  has_derivative_cond_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("(∃ d : Real, has_real_derivative((f : (Real) -> Real), d, atreal((x : Real)))) → has_real_derivative(f, derivative(f, x), atreal(x))"), t91))
+  thm_store.set("has_derivative_cond", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("(∃ d : Real, has_real_derivative((f : (Real) -> Real), d, atreal((x : Real)))) → has_real_derivative(f, derivative(f, x), atreal(x))"), t91))
 }
-
-///|
-let has_derivative_cond_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_cond")
 
 ///|
 /// `Taylor_interval.has_derivative_cond`
 pub fn has_derivative_cond() -> @kernel.Thm {
-  has_derivative_cond_c.get()
+  thm_store.get("has_derivative_cond")
 }
 
 ///|
@@ -272,16 +245,13 @@ fn step_13() -> Unit raise {
     }
   })
   let t107 = @list.List([@tactics.then_tac(@tactics.then_tac((x97 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t96, x97), t106), @ssreflect.done_tac)])
-  has_derivative_alt_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) → has_real_derivative(f, derivative(f, x), atreal(x))"), t107))
+  thm_store.set("has_derivative_alt", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) → has_real_derivative(f, derivative(f, x), atreal(x))"), t107))
 }
-
-///|
-let has_derivative_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_alt")
 
 ///|
 /// `Taylor_interval.has_derivative_alt`
 pub fn has_derivative_alt() -> @kernel.Thm {
-  has_derivative_alt_c.get()
+  thm_store.get("has_derivative_alt")
 }
 
 ///|
@@ -329,16 +299,13 @@ fn step_14() -> Unit raise {
     })
   })((x125 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x125)), t128)
   let t148 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t129), t147])
-  derivative_unique_c.set(@sections.section_proof(@list.List(["f", "f'", "x"]), @term_syntax.parse_term("has_real_derivative((f : (Real) -> Real), (f' : Real), atreal((x : Real))) → derivative(f, x) == f'"), t148))
+  thm_store.set("derivative_unique", @sections.section_proof(@list.List(["f", "f'", "x"]), @term_syntax.parse_term("has_real_derivative((f : (Real) -> Real), (f' : Real), atreal((x : Real))) → derivative(f, x) == f'"), t148))
 }
-
-///|
-let derivative_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_unique")
 
 ///|
 /// `Taylor_interval.derivative_unique`
 pub fn derivative_unique() -> @kernel.Thm {
-  derivative_unique_c.get()
+  thm_store.get("derivative_unique")
 }
 
 ///|
@@ -379,16 +346,13 @@ fn step_15() -> Unit raise {
   let t150 = @ssreflect.move_(@list.List(["xs"]))
   let t149 = @ssreflect.move_(@list.List(["x"]))
   let t181 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t149), t150), t180])
-  derivative_unique_on_c.set(@sections.section_proof(@list.List(["s", "f", "f'"]), @term_syntax.parse_term("(∀ x : Real, IN(x, (s : (Real) -> Bool)) → has_real_derivative((f : (Real) -> Real), (f' : (Real) -> Real)(x), atreal(x))) → (∀ x : Real, IN(x, s) → f'(x) == derivative(f, x))"), t181))
+  thm_store.set("derivative_unique_on", @sections.section_proof(@list.List(["s", "f", "f'"]), @term_syntax.parse_term("(∀ x : Real, IN(x, (s : (Real) -> Bool)) → has_real_derivative((f : (Real) -> Real), (f' : (Real) -> Real)(x), atreal(x))) → (∀ x : Real, IN(x, s) → f'(x) == derivative(f, x))"), t181))
 }
-
-///|
-let derivative_unique_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_unique_on")
 
 ///|
 /// `Taylor_interval.derivative_unique_on`
 pub fn derivative_unique_on() -> @kernel.Thm {
-  derivative_unique_on_c.get()
+  thm_store.get("derivative_unique_on")
 }
 
 ///|
@@ -411,16 +375,13 @@ fn step_16() -> Unit raise {
     }
   }, (x190 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t189, x190))
   let t198 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @tactics.then_tac(@ssreflect.case, @tactics.then_tac(@ssreflect.move_(@list.List(["diff"])), t191))), (x197 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_derivative_alt", @list.List([has_derivative_alt()])), t196, x197)), @ssreflect.done_tac)])
-  has_derivative_lemma_c.set(@sections.section_proof(@list.List(["f", "f'", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) && derivative(f, x) == (f' : Real) → has_real_derivative(f, f', atreal(x))"), t198))
+  thm_store.set("has_derivative_lemma", @sections.section_proof(@list.List(["f", "f'", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) && derivative(f, x) == (f' : Real) → has_real_derivative(f, f', atreal(x))"), t198))
 }
-
-///|
-let has_derivative_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_lemma")
 
 ///|
 /// `Taylor_interval.has_derivative_lemma`
 pub fn has_derivative_lemma() -> @kernel.Thm {
-  has_derivative_lemma_c.get()
+  thm_store.get("has_derivative_lemma")
 }
 
 ///|
@@ -440,16 +401,13 @@ fn step_17() -> Unit raise {
     }
   })
   let t212 = @list.List([@tactics.then_tac(@tactics.then_tac((x204 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative", @list.List([nth_derivative()])), t203, x204), t211), @ssreflect.done_tac)])
-  nth_derivative0_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("nth_derivative(0, (f : (Real) -> Real)) == f"), t212))
+  thm_store.set("nth_derivative0", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("nth_derivative(0, (f : (Real) -> Real)) == f"), t212))
 }
-
-///|
-let nth_derivative0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative0")
 
 ///|
 /// `Taylor_interval.nth_derivative0`
 pub fn nth_derivative0() -> @kernel.Thm {
-  nth_derivative0_c.get()
+  thm_store.get("nth_derivative0")
 }
 
 ///|
@@ -466,16 +424,13 @@ fn step_18() -> Unit raise {
     }
   })
   let t225 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x218 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative", @list.List([nth_derivative()])), t217, x218)), (x224 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("iterS", @list.List([@ssrnat.iters_v1()])), t223, x224)), @ssreflect.done_tac)])
-  nth_derivatives_c.set(@sections.section_proof(@list.List(["n", "f"]), @term_syntax.parse_term("nth_derivative(SUC((n : Num)), (f : (Real) -> Real)) == derivative(nth_derivative(n, f))"), t225))
+  thm_store.set("nth_derivativeS", @sections.section_proof(@list.List(["n", "f"]), @term_syntax.parse_term("nth_derivative(SUC((n : Num)), (f : (Real) -> Real)) == derivative(nth_derivative(n, f))"), t225))
 }
-
-///|
-let nth_derivatives_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivativeS")
 
 ///|
 /// `Taylor_interval.nth_derivativeS`
 pub fn nth_derivatives() -> @kernel.Thm {
-  nth_derivatives_c.get()
+  thm_store.get("nth_derivativeS")
 }
 
 ///|
@@ -497,16 +452,13 @@ fn step_19() -> Unit raise {
     }
   })
   let t245 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x231 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative", @list.List([nth_derivative()])), t230, x231), (x237 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("iterSr", @list.List([@ssrnat.itersr_v1()])), t236, x237)), (x244 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative", @list.List([nth_derivative()])), (x243 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t242, x243), x244)), @ssreflect.done_tac)])
-  nth_sderivative_c.set(@sections.section_proof(@list.List(["n", "f"]), @term_syntax.parse_term("nth_derivative(SUC((n : Num)), (f : (Real) -> Real)) == nth_derivative(n, derivative(f))"), t245))
+  thm_store.set("nth_Sderivative", @sections.section_proof(@list.List(["n", "f"]), @term_syntax.parse_term("nth_derivative(SUC((n : Num)), (f : (Real) -> Real)) == nth_derivative(n, derivative(f))"), t245))
 }
-
-///|
-let nth_sderivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_Sderivative")
 
 ///|
 /// `Taylor_interval.nth_Sderivative`
 pub fn nth_sderivative() -> @kernel.Thm {
-  nth_sderivative_c.get()
+  thm_store.get("nth_Sderivative")
 }
 
 ///|
@@ -528,16 +480,13 @@ fn step_20() -> Unit raise {
     }
   })
   let t264 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x251 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("ONE", @list.List([@arith.one()])), t250, x251), (x257 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivativeS", @list.List([nth_derivatives()])), t256, x257)), (x263 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative0", @list.List([nth_derivative0()])), t262, x263)), @ssreflect.done_tac)])
-  nth_derivative1_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("nth_derivative(1, (f : (Real) -> Real)) == derivative(f)"), t264))
+  thm_store.set("nth_derivative1", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("nth_derivative(1, (f : (Real) -> Real)) == derivative(f)"), t264))
 }
-
-///|
-let nth_derivative1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative1")
 
 ///|
 /// `Taylor_interval.nth_derivative1`
 pub fn nth_derivative1() -> @kernel.Thm {
-  nth_derivative1_c.get()
+  thm_store.get("nth_derivative1")
 }
 
 ///|
@@ -570,16 +519,13 @@ fn step_21() -> Unit raise {
       ((x267 : @kernel.Thm, x268 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x267, x268))(x269, x270)
     }
   })), (x276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative", @list.List([nth_derivative()])), t275, x276)), t283), t290), @ssreflect.done_tac)])
-  nth_derivative2_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("nth_derivative(2, (f : (Real) -> Real)) == derivative(derivative(f))"), t291))
+  thm_store.set("nth_derivative2", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("nth_derivative(2, (f : (Real) -> Real)) == derivative(derivative(f))"), t291))
 }
-
-///|
-let nth_derivative2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative2")
 
 ///|
 /// `Taylor_interval.nth_derivative2`
 pub fn nth_derivative2() -> @kernel.Thm {
-  nth_derivative2_c.get()
+  thm_store.get("nth_derivative2")
 }
 
 ///|
@@ -596,16 +542,13 @@ fn step_22() -> Unit raise {
     }
   })
   let t304 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x297 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative", @list.List([nth_derivative()])), t296, x297)), (x303 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("iter_add", @list.List([@ssrnat.iter_add_v1()])), t302, x303)), @ssreflect.done_tac)])
-  nth_derivative_add_c.set(@sections.section_proof(@list.List(["n", "m", "f"]), @term_syntax.parse_term("nth_derivative((n : Num), nth_derivative((m : Num), (f : (Real) -> Real))) == nth_derivative(n + m, f)"), t304))
+  thm_store.set("nth_derivative_add", @sections.section_proof(@list.List(["n", "m", "f"]), @term_syntax.parse_term("nth_derivative((n : Num), nth_derivative((m : Num), (f : (Real) -> Real))) == nth_derivative(n + m, f)"), t304))
 }
-
-///|
-let nth_derivative_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add")
 
 ///|
 /// `Taylor_interval.nth_derivative_add`
 pub fn nth_derivative_add() -> @kernel.Thm {
-  nth_derivative_add_c.get()
+  thm_store.get("nth_derivative_add")
 }
 
 ///|
@@ -631,16 +574,13 @@ fn step_23() -> Unit raise {
   let t307 = @ssreflect.move_(@list.List(["IHn"]))
   let t308 = @list.List([@tactics.all_tac, @tactics.then_tac(@ssreflect.move_(@list.List(["n"])), t307)])
   let t326 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac((x306 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("n", @list.List([])), (x305 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x305), x306), @ssreflect.clear_assumption("n")), @ssreflect.elim), t308), t316), t325])
-  nth_diff_continuous_c.set(@sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → real_continuous(f, atreal(x))"), t326))
+  thm_store.set("nth_diff_continuous", @sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → real_continuous(f, atreal(x))"), t326))
 }
-
-///|
-let nth_diff_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_continuous")
 
 ///|
 /// `Taylor_interval.nth_diff_continuous`
 pub fn nth_diff_continuous() -> @kernel.Thm {
-  nth_diff_continuous_c.get()
+  thm_store.get("nth_diff_continuous")
 }
 
 ///|
@@ -722,16 +662,13 @@ fn step_24() -> Unit raise {
   let t329 = @ssreflect.move_(@list.List(["IHn"]))
   let t330 = @list.List([@tactics.all_tac, @tactics.then_tac(@ssreflect.move_(@list.List(["n"])), t329)])
   let t407 = @list.List([@ssreflect.thenl_first(@tactics.thenl(@tactics.then_tac(@tactics.then_tac((x328 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("n", @list.List([])), (x327 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x327), x328), @ssreflect.clear_assumption("n")), @ssreflect.elim), t330))(t337), t406, t405, t404])
-  nth_differentiable_cond_c.set(@sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → (∀ i : Num, i < n → has_real_derivative(nth_derivative(i, f), nth_derivative(SUC(i), f, x), atreal(x)))"), t407))
+  thm_store.set("nth_differentiable_cond", @sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → (∀ i : Num, i < n → has_real_derivative(nth_derivative(i, f), nth_derivative(SUC(i), f, x), atreal(x)))"), t407))
 }
-
-///|
-let nth_differentiable_cond_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_cond")
 
 ///|
 /// `Taylor_interval.nth_differentiable_cond`
 pub fn nth_differentiable_cond() -> @kernel.Thm {
-  nth_differentiable_cond_c.get()
+  thm_store.get("nth_differentiable_cond")
 }
 
 ///|
@@ -765,16 +702,13 @@ fn step_25() -> Unit raise {
     }
   })
   let t434 = @list.List([@tactics.then_tac(@tactics.then_tac((x413 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_on", @list.List([nth_differentiable_on()])), t412, x413), t414), t415), t433])
-  nth_differentiable_on_cond_c.set(@sections.section_proof(@list.List(["n", "s", "f"]), @term_syntax.parse_term("nth_differentiable_on((n : Num), (s : (Real) -> Bool), (f : (Real) -> Real)) → (∀ x : Real, IN(x, s) → (∀ i : Num, i < n → has_real_derivative(nth_derivative(i, f), nth_derivative(SUC(i), f, x), atreal(x))))"), t434))
+  thm_store.set("nth_differentiable_on_cond", @sections.section_proof(@list.List(["n", "s", "f"]), @term_syntax.parse_term("nth_differentiable_on((n : Num), (s : (Real) -> Bool), (f : (Real) -> Real)) → (∀ x : Real, IN(x, s) → (∀ i : Num, i < n → has_real_derivative(nth_derivative(i, f), nth_derivative(SUC(i), f, x), atreal(x))))"), t434))
 }
-
-///|
-let nth_differentiable_on_cond_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_on_cond")
 
 ///|
 /// `Taylor_interval.nth_differentiable_on_cond`
 pub fn nth_differentiable_on_cond() -> @kernel.Thm {
-  nth_differentiable_on_cond_c.get()
+  thm_store.get("nth_differentiable_on_cond")
 }
 
 ///|
@@ -863,16 +797,13 @@ fn step_26() -> Unit raise {
   })), (x454 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("andTb", @list.List([@ssrbool.andtb()])), t453, x454)), t457), @ssreflect.done_tac)
   let t435 = @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["f_cont"])))
   let t528 = @list.List([@tactics.thenl(@ssreflect.split_tac, @list.List([@ssreflect.move_(@list.List(["dn_f"])), t435])), t527, t526, t525, t524, t523])
-  nth_differentiable_eq_c.set(@sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) == (real_continuous(f, atreal(x)) && (∀ i : Num, i < n → has_real_derivative(nth_derivative(i, f), nth_derivative(SUC(i), f, x), atreal(x))))"), t528))
+  thm_store.set("nth_differentiable_eq", @sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) == (real_continuous(f, atreal(x)) && (∀ i : Num, i < n → has_real_derivative(nth_derivative(i, f), nth_derivative(SUC(i), f, x), atreal(x))))"), t528))
 }
-
-///|
-let nth_differentiable_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_eq")
 
 ///|
 /// `Taylor_interval.nth_differentiable_eq`
 pub fn nth_differentiable_eq() -> @kernel.Thm {
-  nth_differentiable_eq_c.get()
+  thm_store.get("nth_differentiable_eq")
 }
 
 ///|
@@ -961,16 +892,13 @@ fn step_27() -> Unit raise {
     }
   })
   let t608 = @list.List([@tactics.then_tac((x534 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_on_int", @list.List([nth_differentiable_on_int()])), t533, x534), t535), t607, t606, t605])
-  nth_differentiable_on_int2_c.set(@sections.section_proof(@list.List(["f", "int"]), @term_syntax.parse_term("nth_differentiable_on_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → (∃ f' : (Real) -> Real, ∃ f'' : (Real) -> Real, f' == derivative(f) && f'' == nth_derivative(2, f) && (∀ x : Real, interval_arith(x, int) → has_real_derivative(f, f'(x), atreal(x)) && has_real_derivative(f', f''(x), atreal(x))))"), t608))
+  thm_store.set("nth_differentiable_on_int2", @sections.section_proof(@list.List(["f", "int"]), @term_syntax.parse_term("nth_differentiable_on_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → (∃ f' : (Real) -> Real, ∃ f'' : (Real) -> Real, f' == derivative(f) && f'' == nth_derivative(2, f) && (∀ x : Real, interval_arith(x, int) → has_real_derivative(f, f'(x), atreal(x)) && has_real_derivative(f', f''(x), atreal(x))))"), t608))
 }
-
-///|
-let nth_differentiable_on_int2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_on_int2")
 
 ///|
 /// `Taylor_interval.nth_differentiable_on_int2`
 pub fn nth_differentiable_on_int2() -> @kernel.Thm {
-  nth_differentiable_on_int2_c.get()
+  thm_store.get("nth_differentiable_on_int2")
 }
 
 ///|
@@ -1015,16 +943,13 @@ fn step_28() -> Unit raise {
   })
   let t624 = @tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x614 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_eq", @list.List([nth_differentiable_eq()])), t613, x614)), @tactics.all_tac), t623)
   let t649 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["n_le_m"]))), t624), t633), t648])
-  nth_mth_diff_c.set(@sections.section_proof(@list.List(["n", "m", "f", "x"]), @term_syntax.parse_term("(n : Num) <= (m : Num) → nth_differentiable(m, (f : (Real) -> Real), (x : Real)) → nth_differentiable(n, f, x)"), t649))
+  thm_store.set("nth_mth_diff", @sections.section_proof(@list.List(["n", "m", "f", "x"]), @term_syntax.parse_term("(n : Num) <= (m : Num) → nth_differentiable(m, (f : (Real) -> Real), (x : Real)) → nth_differentiable(n, f, x)"), t649))
 }
-
-///|
-let nth_mth_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_mth_diff")
 
 ///|
 /// `Taylor_interval.nth_mth_diff`
 pub fn nth_mth_diff() -> @kernel.Thm {
-  nth_mth_diff_c.get()
+  thm_store.get("nth_mth_diff")
 }
 
 ///|
@@ -1066,16 +991,13 @@ fn step_29() -> Unit raise {
     }
   })
   let t685 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x655 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("ONE", @list.List([@arith.one()])), t654, x655), t662), (x668 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative0", @list.List([nth_derivative0()])), t667, x668)), t677), t684])
-  nth_differentiable1_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("nth_differentiable(1, (f : (Real) -> Real), (x : Real)) == real_differentiable(f, atreal(x))"), t685))
+  thm_store.set("nth_differentiable1", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("nth_differentiable(1, (f : (Real) -> Real), (x : Real)) == real_differentiable(f, atreal(x))"), t685))
 }
-
-///|
-let nth_differentiable1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable1")
 
 ///|
 /// `Taylor_interval.nth_differentiable1`
 pub fn nth_differentiable1() -> @kernel.Thm {
-  nth_differentiable1_c.get()
+  thm_store.get("nth_differentiable1")
 }
 
 ///|
@@ -1110,16 +1032,13 @@ fn step_30() -> Unit raise {
     }
   })
   let t718 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x691 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("ltE", @list.List([@ssrnat.lte()])), t690, x691), (x698 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("ONE", @list.List([@arith.one()])), (x697 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t696, x697), x698)), t699), t700), (x707 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable1", @list.List([nth_differentiable1()])), (x706 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t705, x706), x707)), t713), (x717 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("n", @list.List([])), t716, x717)), @ssreflect.done_tac)])
-  nth_diff_imp_diff_c.set(@sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("0 < (n : Num) → nth_differentiable(n, (f : (Real) -> Real), (x : Real)) → real_differentiable(f, atreal(x))"), t718))
+  thm_store.set("nth_diff_imp_diff", @sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("0 < (n : Num) → nth_differentiable(n, (f : (Real) -> Real), (x : Real)) → real_differentiable(f, atreal(x))"), t718))
 }
-
-///|
-let nth_diff_imp_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_imp_diff")
 
 ///|
 /// `Taylor_interval.nth_diff_imp_diff`
 pub fn nth_diff_imp_diff() -> @kernel.Thm {
-  nth_diff_imp_diff_c.get()
+  thm_store.get("nth_diff_imp_diff")
 }
 
 ///|
@@ -1164,16 +1083,13 @@ fn step_31() -> Unit raise {
     }
   })
   let t755 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x724 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_eq", @list.List([nth_differentiable_eq()])), t723, x724), @tactics.all_tac), t725), t726), t754, t753])
-  nth_derivative_continuous_c.set(@sections.section_proof(@list.List(["n", "f", "x", "i"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → (i : Num) < n → real_continuous(nth_derivative(i, f), atreal(x))"), t755))
+  thm_store.set("nth_derivative_continuous", @sections.section_proof(@list.List(["n", "f", "x", "i"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → (i : Num) < n → real_continuous(nth_derivative(i, f), atreal(x))"), t755))
 }
-
-///|
-let nth_derivative_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_continuous")
 
 ///|
 /// `Taylor_interval.nth_derivative_continuous`
 pub fn nth_derivative_continuous() -> @kernel.Thm {
-  nth_derivative_continuous_c.get()
+  thm_store.get("nth_derivative_continuous")
 }
 
 ///|
@@ -1229,16 +1145,13 @@ fn step_32() -> Unit raise {
   let t767 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x763 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_eq", @list.List([nth_differentiable_eq()])), t762, x763)), @tactics.all_tac), t764), t765), t766)
   let t813 = @tactics.then_tac(@tactics.then_tac((x757 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dnf", @list.List([])), (x756 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x756), x757), @tactics.beta_tac), t767)
   let t814 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["dnf"]))), t813, t812, t811])
-  ith_derivative_differentiable_c.set(@sections.section_proof(@list.List(["i", "n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → (i : Num) < n → nth_differentiable(n - i, nth_derivative(i, f), x)"), t814))
+  thm_store.set("ith_derivative_differentiable", @sections.section_proof(@list.List(["i", "n", "f", "x"]), @term_syntax.parse_term("nth_differentiable((n : Num), (f : (Real) -> Real), (x : Real)) → (i : Num) < n → nth_differentiable(n - i, nth_derivative(i, f), x)"), t814))
 }
-
-///|
-let ith_derivative_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ith_derivative_differentiable")
 
 ///|
 /// `Taylor_interval.ith_derivative_differentiable`
 pub fn ith_derivative_differentiable() -> @kernel.Thm {
-  ith_derivative_differentiable_c.get()
+  thm_store.get("ith_derivative_differentiable")
 }
 
 ///|
@@ -1261,16 +1174,13 @@ fn step_33() -> Unit raise {
     }
   })
   let t835 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x820 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong", @list.List([nth_diff_strong()])), t819, x820), @tactics.all_tac), t821), t822), t823), t831), t834])
-  nth_diff_strong_imp_diff_c.set(@sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_diff_strong((n : Num), (f : (Real) -> Real), (x : Real)) → nth_differentiable(n, f, x)"), t835))
+  thm_store.set("nth_diff_strong_imp_diff", @sections.section_proof(@list.List(["n", "f", "x"]), @term_syntax.parse_term("nth_diff_strong((n : Num), (f : (Real) -> Real), (x : Real)) → nth_differentiable(n, f, x)"), t835))
 }
-
-///|
-let nth_diff_strong_imp_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_imp_diff")
 
 ///|
 /// `Taylor_interval.nth_diff_strong_imp_diff`
 pub fn nth_diff_strong_imp_diff() -> @kernel.Thm {
-  nth_diff_strong_imp_diff_c.get()
+  thm_store.get("nth_diff_strong_imp_diff")
 }
 
 ///|
@@ -1321,16 +1231,13 @@ fn step_36() -> Unit raise {
   })
   let t867 = @tactics.then_tac(@tactics.then_tac((x837 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL", @list.List([@realanalysis.has_real_derivative_transform_atreal()])), (x836 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x836), x837), @ssreflect.clear_assumption("HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL")), t840)
   let t868 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_pos"]))), t867, t866, t865])
-  has_real_derivative_abs_pos_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → has_real_derivative(abs, real_of_num(1), atreal(x))"), t868))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_POS", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → has_real_derivative(abs, real_of_num(1), atreal(x))"), t868))
 }
-
-///|
-let has_real_derivative_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_POS")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_POS`
 pub fn has_real_derivative_abs_pos() -> @kernel.Thm {
-  has_real_derivative_abs_pos_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_POS")
 }
 
 ///|
@@ -1375,16 +1282,13 @@ fn step_37() -> Unit raise {
   })
   let t906 = @tactics.then_tac(@tactics.then_tac((x870 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL", @list.List([@realanalysis.has_real_derivative_transform_atreal()])), (x869 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x869), x870), @ssreflect.clear_assumption("HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL")), t873)
   let t907 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_neg"]))), t906, t905, t904, t903])
-  has_real_derivative_abs_neg_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → has_real_derivative(abs, -real_of_num(1), atreal(x))"), t907))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_NEG", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → has_real_derivative(abs, -real_of_num(1), atreal(x))"), t907))
 }
-
-///|
-let has_real_derivative_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_NEG")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_NEG`
 pub fn has_real_derivative_abs_neg() -> @kernel.Thm {
-  has_real_derivative_abs_neg_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_NEG")
 }
 
 ///|
@@ -1408,16 +1312,13 @@ fn step_38() -> Unit raise {
     }
   })
   let t928 = @list.List([@tactics.then_tac(@tactics.then_tac((x914 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x913 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t912, x913), x914), t915), @ssreflect.simp_tac), t927])
-  derivative_x_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => x) == ((x : Real) => real_of_num(1))"), t928))
+  thm_store.set("derivative_x", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => x) == ((x : Real) => real_of_num(1))"), t928))
 }
-
-///|
-let derivative_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_x")
 
 ///|
 /// `Taylor_interval.derivative_x`
 pub fn derivative_x() -> @kernel.Thm {
-  derivative_x_c.get()
+  thm_store.get("derivative_x")
 }
 
 ///|
@@ -1441,16 +1342,13 @@ fn step_39() -> Unit raise {
     }
   })
   let t949 = @list.List([@tactics.then_tac(@tactics.then_tac((x935 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x934 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t933, x934), x935), t936), @ssreflect.simp_tac), t948])
-  derivative_const_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("derivative((x : Real) => (c : Real)) == ((x : Real) => real_of_num(0))"), t949))
+  thm_store.set("derivative_const", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("derivative((x : Real) => (c : Real)) == ((x : Real) => real_of_num(0))"), t949))
 }
-
-///|
-let derivative_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_const")
 
 ///|
 /// `Taylor_interval.derivative_const`
 pub fn derivative_const() -> @kernel.Thm {
-  derivative_const_c.get()
+  thm_store.get("derivative_const")
 }
 
 ///|
@@ -1468,16 +1366,13 @@ fn step_40() -> Unit raise {
   })
   let t961 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x951 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x950 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x950), x951), @ssreflect.clear_assumption("derivative_unique")), t954), (x960 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_ABS_POS", @list.List([has_real_derivative_abs_pos()])), t959, x960)), @ssreflect.done_tac)
   let t962 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_pos"]))), t961])
-  derivative_abs_pos_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → derivative(abs, x) == real_of_num(1)"), t962))
+  thm_store.set("derivative_abs_pos", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → derivative(abs, x) == real_of_num(1)"), t962))
 }
-
-///|
-let derivative_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_abs_pos`
 pub fn derivative_abs_pos() -> @kernel.Thm {
-  derivative_abs_pos_c.get()
+  thm_store.get("derivative_abs_pos")
 }
 
 ///|
@@ -1495,16 +1390,13 @@ fn step_41() -> Unit raise {
   })
   let t974 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x964 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x963 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x963), x964), @ssreflect.clear_assumption("derivative_unique")), t967), (x973 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_ABS_NEG", @list.List([has_real_derivative_abs_neg()])), t972, x973)), @ssreflect.done_tac)
   let t975 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_neg"]))), t974])
-  derivative_abs_neg_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → derivative(abs, x) == -real_of_num(1)"), t975))
+  thm_store.set("derivative_abs_neg", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → derivative(abs, x) == -real_of_num(1)"), t975))
 }
-
-///|
-let derivative_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_abs_neg`
 pub fn derivative_abs_neg() -> @kernel.Thm {
-  derivative_abs_neg_c.get()
+  thm_store.get("derivative_abs_neg")
 }
 
 ///|
@@ -1541,16 +1433,13 @@ fn step_42() -> Unit raise {
     }
   })
   let t1012 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x982 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x981 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t980, x981), x982), t983), @ssreflect.simp_tac), t989), t1011, t1010])
-  derivative_pow_x_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("derivative((x : Real) => pow(x, (n : Num))) == ((x : Real) => real_of_num(n) * pow(x, n - 1))"), t1012))
+  thm_store.set("derivative_pow_x", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("derivative((x : Real) => pow(x, (n : Num))) == ((x : Real) => real_of_num(n) * pow(x, n - 1))"), t1012))
 }
-
-///|
-let derivative_pow_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow_x")
 
 ///|
 /// `Taylor_interval.derivative_pow_x`
 pub fn derivative_pow_x() -> @kernel.Thm {
-  derivative_pow_x_c.get()
+  thm_store.get("derivative_pow_x")
 }
 
 ///|
@@ -1575,16 +1464,13 @@ fn step_43() -> Unit raise {
     }
   })
   let t1032 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1018 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_pow_x", @list.List([derivative_pow_x()])), t1017, x1018), t1025), (x1031 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_POW_1", @list.List([@real.real_pow_1()])), t1030, x1031)), @ssreflect.done_tac)])
-  derivative_pow2_x_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => pow(x, 2)) == ((x : Real) => real_of_num(2) * x)"), t1032))
+  thm_store.set("derivative_pow2_x", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => pow(x, 2)) == ((x : Real) => real_of_num(2) * x)"), t1032))
 }
-
-///|
-let derivative_pow2_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow2_x")
 
 ///|
 /// `Taylor_interval.derivative_pow2_x`
 pub fn derivative_pow2_x() -> @kernel.Thm {
-  derivative_pow2_x_c.get()
+  thm_store.get("derivative_pow2_x")
 }
 
 ///|
@@ -1604,16 +1490,13 @@ fn step_44() -> Unit raise {
     }
   })
   let t1046 = @list.List([@tactics.then_tac(@tactics.then_tac((x1038 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_pow_x", @list.List([derivative_pow_x()])), t1037, x1038), t1045), @ssreflect.done_tac)])
-  derivative_pow3_x_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => pow(x, 3)) == ((x : Real) => real_of_num(3) * pow(x, 2))"), t1046))
+  thm_store.set("derivative_pow3_x", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => pow(x, 3)) == ((x : Real) => real_of_num(3) * pow(x, 2))"), t1046))
 }
-
-///|
-let derivative_pow3_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow3_x")
 
 ///|
 /// `Taylor_interval.derivative_pow3_x`
 pub fn derivative_pow3_x() -> @kernel.Thm {
-  derivative_pow3_x_c.get()
+  thm_store.get("derivative_pow3_x")
 }
 
 ///|
@@ -1637,16 +1520,13 @@ fn step_45() -> Unit raise {
   })
   let t1066 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1048 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x1047 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1047), x1048), @ssreflect.clear_assumption("derivative_unique")), t1051), t1065), @ssreflect.done_tac)
   let t1067 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["xn0"]))), t1066])
-  derivative_inv_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → derivative(inv, x) == -inv(x * x)"), t1067))
+  thm_store.set("derivative_inv", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → derivative(inv, x) == -inv(x * x)"), t1067))
 }
-
-///|
-let derivative_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_inv")
 
 ///|
 /// `Taylor_interval.derivative_inv`
 pub fn derivative_inv() -> @kernel.Thm {
-  derivative_inv_c.get()
+  thm_store.get("derivative_inv")
 }
 
 ///|
@@ -1675,16 +1555,13 @@ fn step_46() -> Unit raise {
     }
   })
   let t1095 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1074 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x1073 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t1072, x1073), x1074), (x1081 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_POW_2", @list.List([@realarith.real_pow_2()])), (x1080 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t1079, x1080), x1081)), t1082), @ssreflect.simp_tac), t1094])
-  derivative_atn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(atn) == ((x : Real) => inv(real_of_num(1) + x * x))"), t1095))
+  thm_store.set("derivative_atn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(atn) == ((x : Real) => inv(real_of_num(1) + x * x))"), t1095))
 }
-
-///|
-let derivative_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_atn")
 
 ///|
 /// `Taylor_interval.derivative_atn`
 pub fn derivative_atn() -> @kernel.Thm {
-  derivative_atn_c.get()
+  thm_store.get("derivative_atn")
 }
 
 ///|
@@ -1708,16 +1585,13 @@ fn step_47() -> Unit raise {
     }
   })
   let t1116 = @list.List([@tactics.then_tac(@tactics.then_tac((x1102 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x1101 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t1100, x1101), x1102), t1103), @ssreflect.simp_tac), t1115])
-  derivative_exp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(exp) == exp"), t1116))
+  thm_store.set("derivative_exp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(exp) == exp"), t1116))
 }
-
-///|
-let derivative_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_exp")
 
 ///|
 /// `Taylor_interval.derivative_exp`
 pub fn derivative_exp() -> @kernel.Thm {
-  derivative_exp_c.get()
+  thm_store.get("derivative_exp")
 }
 
 ///|
@@ -1735,16 +1609,13 @@ fn step_48() -> Unit raise {
   })
   let t1122 = @tactics.then_tac(@tactics.then_tac((x1118 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x1117 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1117), x1118), @ssreflect.clear_assumption("derivative_unique")), t1121)
   let t1129 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_ineq"]))), t1122), (x1128 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_LOG", @list.List([@realanalysis.has_real_derivative_log()])), t1127, x1128)), @ssreflect.done_tac)])
-  derivative_log_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → derivative(log, x) == inv(x)"), t1129))
+  thm_store.set("derivative_log", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → derivative(log, x) == inv(x)"), t1129))
 }
-
-///|
-let derivative_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_log")
 
 ///|
 /// `Taylor_interval.derivative_log`
 pub fn derivative_log() -> @kernel.Thm {
-  derivative_log_c.get()
+  thm_store.get("derivative_log")
 }
 
 ///|
@@ -1768,16 +1639,13 @@ fn step_49() -> Unit raise {
     }
   })
   let t1150 = @list.List([@tactics.then_tac(@tactics.then_tac((x1136 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x1135 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t1134, x1135), x1136), t1137), @ssreflect.simp_tac), t1149])
-  derivative_sin_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(sin) == cos"), t1150))
+  thm_store.set("derivative_sin", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(sin) == cos"), t1150))
 }
-
-///|
-let derivative_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sin")
 
 ///|
 /// `Taylor_interval.derivative_sin`
 pub fn derivative_sin() -> @kernel.Thm {
-  derivative_sin_c.get()
+  thm_store.get("derivative_sin")
 }
 
 ///|
@@ -1801,16 +1669,13 @@ fn step_50() -> Unit raise {
     }
   })
   let t1171 = @list.List([@tactics.then_tac(@tactics.then_tac((x1157 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x1156 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t1155, x1156), x1157), t1158), @ssreflect.simp_tac), t1170])
-  derivative_cos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(cos) == ((x : Real) => -sin(x))"), t1171))
+  thm_store.set("derivative_cos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(cos) == ((x : Real) => -sin(x))"), t1171))
 }
-
-///|
-let derivative_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_cos")
 
 ///|
 /// `Taylor_interval.derivative_cos`
 pub fn derivative_cos() -> @kernel.Thm {
-  derivative_cos_c.get()
+  thm_store.get("derivative_cos")
 }
 
 ///|
@@ -1834,16 +1699,13 @@ fn step_51() -> Unit raise {
   })
   let t1191 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1173 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x1172 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1172), x1173), @ssreflect.clear_assumption("derivative_unique")), t1176), t1190), @ssreflect.done_tac)
   let t1192 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_ineq"]))), t1191])
-  derivative_asn_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → derivative(asn, x) == inv(sqrt(real_of_num(1) - x * x))"), t1192))
+  thm_store.set("derivative_asn", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → derivative(asn, x) == inv(sqrt(real_of_num(1) - x * x))"), t1192))
 }
-
-///|
-let derivative_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_asn")
 
 ///|
 /// `Taylor_interval.derivative_asn`
 pub fn derivative_asn() -> @kernel.Thm {
-  derivative_asn_c.get()
+  thm_store.get("derivative_asn")
 }
 
 ///|
@@ -1867,16 +1729,13 @@ fn step_52() -> Unit raise {
   })
   let t1212 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1194 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x1193 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1193), x1194), @ssreflect.clear_assumption("derivative_unique")), t1197), t1211), @ssreflect.done_tac)
   let t1213 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_ineq"]))), t1212])
-  derivative_acs_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → derivative(acs, x) == -inv(sqrt(real_of_num(1) - x * x))"), t1213))
+  thm_store.set("derivative_acs", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → derivative(acs, x) == -inv(sqrt(real_of_num(1) - x * x))"), t1213))
 }
-
-///|
-let derivative_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_acs")
 
 ///|
 /// `Taylor_interval.derivative_acs`
 pub fn derivative_acs() -> @kernel.Thm {
-  derivative_acs_c.get()
+  thm_store.get("derivative_acs")
 }
 
 ///|
@@ -1894,16 +1753,13 @@ fn step_53() -> Unit raise {
   })
   let t1225 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1215 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x1214 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1214), x1215), @ssreflect.clear_assumption("derivative_unique")), t1218), (x1224 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_SQRT", @list.List([@realanalysis.has_real_derivative_sqrt()])), t1223, x1224)), @ssreflect.done_tac)
   let t1226 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["xg0"]))), t1225])
-  derivative_sqrt_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → derivative(sqrt, x) == inv(real_of_num(2) * sqrt(x))"), t1226))
+  thm_store.set("derivative_sqrt", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → derivative(sqrt, x) == inv(real_of_num(2) * sqrt(x))"), t1226))
 }
-
-///|
-let derivative_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_sqrt`
 pub fn derivative_sqrt() -> @kernel.Thm {
-  derivative_sqrt_c.get()
+  thm_store.get("derivative_sqrt")
 }
 
 ///|
@@ -1920,16 +1776,13 @@ fn step_54() -> Unit raise {
     }
   })
   let t1239 = @list.List([@tactics.then_tac(@tactics.then_tac((x1232 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_eq_real_derivative", @list.List([derivative_eq_real_derivative()])), t1231, x1232), (x1238 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dmatan", @list.List([@matan.dmatan()])), t1237, x1238)), @ssreflect.done_tac)])
-  derivative_matan_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("derivative(matan, (x : Real)) == dmatan(x)"), t1239))
+  thm_store.set("derivative_matan", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("derivative(matan, (x : Real)) == dmatan(x)"), t1239))
 }
-
-///|
-let derivative_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_matan")
 
 ///|
 /// `Taylor_interval.derivative_matan`
 pub fn derivative_matan() -> @kernel.Thm {
-  derivative_matan_c.get()
+  thm_store.get("derivative_matan")
 }
 
 ///|
@@ -2002,16 +1855,13 @@ fn step_55() -> Unit raise {
     }, x1249)
   })((x1250 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1250)), @ssreflect.case), t1251)
   let t1308 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_ineq"]))), t1307, t1306, (x1269 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t1268, x1269), t1305, t1304, t1303])
-  matan_differentiable_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("-real_of_num(1) < (x : Real) → real_differentiable(matan, atreal(x))"), t1308))
+  thm_store.set("matan_differentiable", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("-real_of_num(1) < (x : Real) → real_differentiable(matan, atreal(x))"), t1308))
 }
-
-///|
-let matan_differentiable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_differentiable")
 
 ///|
 /// `Taylor_interval.matan_differentiable`
 pub fn matan_differentiable() -> @kernel.Thm {
-  matan_differentiable_c.get()
+  thm_store.get("matan_differentiable")
 }
 
 ///|
@@ -2128,16 +1978,13 @@ fn step_56() -> Unit raise {
     }, x1314))
     (x1316 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_derivative_alt", @list.List([has_derivative_alt()])), t1315, x1316)
   })), t1317), t1326), t1327), t1333), t1397, t1396])
-  derivative_composition_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) → real_differentiable((g : (Real) -> Real), atreal(f(x))) → derivative((x : Real) => g(f(x)), x) == derivative(f, x) * derivative(g, f(x))"), t1398))
+  thm_store.set("derivative_composition", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real))) → real_differentiable((g : (Real) -> Real), atreal(f(x))) → derivative((x : Real) => g(f(x)), x) == derivative(f, x) * derivative(g, f(x))"), t1398))
 }
-
-///|
-let derivative_composition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_composition")
 
 ///|
 /// `Taylor_interval.derivative_composition`
 pub fn derivative_composition() -> @kernel.Thm {
-  derivative_composition_c.get()
+  thm_store.get("derivative_composition")
 }
 
 ///|
@@ -2194,16 +2041,13 @@ fn step_58() -> Unit raise {
     })(arg), @tactics.all_tac)
   })
   let t1439 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["xn0"]))), t1438, t1437])
-  real_differentiable_at_inv_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → real_differentiable(inv, atreal(x))"), t1439))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_INV", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → real_differentiable(inv, atreal(x))"), t1439))
 }
-
-///|
-let real_differentiable_at_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_INV")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_INV`
 pub fn real_differentiable_at_inv() -> @kernel.Thm {
-  real_differentiable_at_inv_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_INV")
 }
 
 ///|
@@ -2229,16 +2073,13 @@ fn step_59() -> Unit raise {
   })
   let t1457 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1445 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t1444, x1445), t1450), (x1456 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_ABS_POS", @list.List([has_real_derivative_abs_pos()])), t1455, x1456)), @ssreflect.done_tac)
   let t1458 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_pos"]))), t1457])
-  real_differentiable_at_abs_pos_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → real_differentiable(abs, atreal(x))"), t1458))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_POS", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → real_differentiable(abs, atreal(x))"), t1458))
 }
-
-///|
-let real_differentiable_at_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_POS")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_POS`
 pub fn real_differentiable_at_abs_pos() -> @kernel.Thm {
-  real_differentiable_at_abs_pos_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_POS")
 }
 
 ///|
@@ -2264,16 +2105,13 @@ fn step_60() -> Unit raise {
   })
   let t1476 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x1464 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t1463, x1464), t1469), (x1475 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_ABS_NEG", @list.List([has_real_derivative_abs_neg()])), t1474, x1475)), @ssreflect.done_tac)
   let t1477 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["x_pos"]))), t1476])
-  real_differentiable_at_abs_neg_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → real_differentiable(abs, atreal(x))"), t1477))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_NEG", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → real_differentiable(abs, atreal(x))"), t1477))
 }
-
-///|
-let real_differentiable_at_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_NEG")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_NEG`
 pub fn real_differentiable_at_abs_neg() -> @kernel.Thm {
-  real_differentiable_at_abs_neg_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_NEG")
 }
 
 ///|
@@ -2367,16 +2205,13 @@ fn step_64() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x1496)), t1502)
   let t1553 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), @ssreflect.split_tac), t1552, t1551, t1550, t1549])
-  derivative_compose_abs_pos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => abs(f(x)), atreal(x)) && derivative((x : Real) => abs(f(x)), x) == derivative(f, x)"), t1553))
+  thm_store.set("derivative_compose_abs_pos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => abs(f(x)), atreal(x)) && derivative((x : Real) => abs(f(x)), x) == derivative(f, x)"), t1553))
 }
-
-///|
-let derivative_compose_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_pos`
 pub fn derivative_compose_abs_pos() -> @kernel.Thm {
-  derivative_compose_abs_pos_c.get()
+  thm_store.get("derivative_compose_abs_pos")
 }
 
 ///|
@@ -2457,16 +2292,13 @@ fn step_65() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x1572)), t1578)
   let t1635 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), @ssreflect.split_tac), t1634, t1633, t1632, t1631])
-  derivative_compose_abs_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < real_of_num(0) → real_differentiable((x : Real) => abs(f(x)), atreal(x)) && derivative((x : Real) => abs(f(x)), x) == -derivative(f, x)"), t1635))
+  thm_store.set("derivative_compose_abs_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < real_of_num(0) → real_differentiable((x : Real) => abs(f(x)), atreal(x)) && derivative((x : Real) => abs(f(x)), x) == -derivative(f, x)"), t1635))
 }
-
-///|
-let derivative_compose_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_neg`
 pub fn derivative_compose_abs_neg() -> @kernel.Thm {
-  derivative_compose_abs_neg_c.get()
+  thm_store.get("derivative_compose_abs_neg")
 }
 
 ///|
@@ -2496,16 +2328,13 @@ fn step_66() -> Unit raise {
   })
   let t1642 = @tactics.then_tac((x1641 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_POW_ATREAL", @list.List([@realanalysis.real_differentiable_pow_atreal()])), t1640, x1641), @ssreflect.done_tac)
   let t1662 = @list.List([@ssreflect.thenl_first(@ssreflect.split_tac)(t1642), t1661, t1660])
-  derivative_compose_pow_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("real_differentiable((x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), atreal((x : Real))) && derivative((x : Real) => pow(f(x), n), x) == real_of_num(n) * (pow(f(x), n - 1) * derivative(f, x))"), t1662))
+  thm_store.set("derivative_compose_pow", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("real_differentiable((x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), atreal((x : Real))) && derivative((x : Real) => pow(f(x), n), x) == real_of_num(n) * (pow(f(x), n - 1) * derivative(f, x))"), t1662))
 }
-
-///|
-let derivative_compose_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow`
 pub fn derivative_compose_pow() -> @kernel.Thm {
-  derivative_compose_pow_c.get()
+  thm_store.get("derivative_compose_pow")
 }
 
 ///|
@@ -2535,16 +2364,13 @@ fn step_67() -> Unit raise {
     }
   })
   let t1688 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x1668 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_pow", @list.List([derivative_compose_pow()])), t1667, x1668)), (x1674 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("andTb", @list.List([@ssrbool.andtb()])), t1673, x1674)), t1681), (x1687 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_POW_1", @list.List([@real.real_pow_1()])), t1686, x1687)), @ssreflect.done_tac)])
-  derivative_compose_pow2_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => pow((f : (Real) -> Real)(x), 2), atreal((x : Real))) && derivative((x : Real) => pow(f(x), 2), x) == real_of_num(2) * (f(x) * derivative(f, x))"), t1688))
+  thm_store.set("derivative_compose_pow2", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => pow((f : (Real) -> Real)(x), 2), atreal((x : Real))) && derivative((x : Real) => pow(f(x), 2), x) == real_of_num(2) * (f(x) * derivative(f, x))"), t1688))
 }
-
-///|
-let derivative_compose_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow2`
 pub fn derivative_compose_pow2() -> @kernel.Thm {
-  derivative_compose_pow2_c.get()
+  thm_store.get("derivative_compose_pow2")
 }
 
 ///|
@@ -2569,16 +2395,13 @@ fn step_68() -> Unit raise {
     }
   })
   let t1708 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x1694 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_pow", @list.List([derivative_compose_pow()])), t1693, x1694)), (x1700 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("andTb", @list.List([@ssrbool.andtb()])), t1699, x1700)), t1707), @ssreflect.done_tac)])
-  derivative_compose_pow3_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => pow((f : (Real) -> Real)(x), 3), atreal((x : Real))) && derivative((x : Real) => pow(f(x), 3), x) == real_of_num(3) * (pow(f(x), 2) * derivative(f, x))"), t1708))
+  thm_store.set("derivative_compose_pow3", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => pow((f : (Real) -> Real)(x), 3), atreal((x : Real))) && derivative((x : Real) => pow(f(x), 3), x) == real_of_num(3) * (pow(f(x), 2) * derivative(f, x))"), t1708))
 }
-
-///|
-let derivative_compose_pow3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow3`
 pub fn derivative_compose_pow3() -> @kernel.Thm {
-  derivative_compose_pow3_c.get()
+  thm_store.get("derivative_compose_pow3")
 }
 
 ///|
@@ -2652,16 +2475,13 @@ fn step_69() -> Unit raise {
     let arg = x1725
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x1727)), t1733), t1781, t1780, t1779])
-  derivative_compose_atn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => atn((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => atn(f(x)), x) == derivative(f, x) / (real_of_num(1) + f(x) * f(x))"), t1782))
+  thm_store.set("derivative_compose_atn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => atn((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => atn(f(x)), x) == derivative(f, x) / (real_of_num(1) + f(x) * f(x))"), t1782))
 }
-
-///|
-let derivative_compose_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.derivative_compose_atn`
 pub fn derivative_compose_atn() -> @kernel.Thm {
-  derivative_compose_atn_c.get()
+  thm_store.get("derivative_compose_atn")
 }
 
 ///|
@@ -2735,16 +2555,13 @@ fn step_70() -> Unit raise {
     let arg = x1799
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x1801)), t1807), t1855, t1854, t1853])
-  derivative_compose_exp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => exp((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => exp(f(x)), x) == exp(f(x)) * derivative(f, x)"), t1856))
+  thm_store.set("derivative_compose_exp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => exp((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => exp(f(x)), x) == exp(f(x)) * derivative(f, x)"), t1856))
 }
-
-///|
-let derivative_compose_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.derivative_compose_exp`
 pub fn derivative_compose_exp() -> @kernel.Thm {
-  derivative_compose_exp_c.get()
+  thm_store.get("derivative_compose_exp")
 }
 
 ///|
@@ -2820,16 +2637,13 @@ fn step_71() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x1875)), t1881)
   let t1932 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), @ssreflect.split_tac), t1931, t1930, t1929, t1928])
-  derivative_compose_log_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => log(f(x)), atreal(x)) && derivative((x : Real) => log(f(x)), x) == derivative(f, x) / f(x)"), t1932))
+  thm_store.set("derivative_compose_log", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => log(f(x)), atreal(x)) && derivative((x : Real) => log(f(x)), x) == derivative(f, x) / f(x)"), t1932))
 }
-
-///|
-let derivative_compose_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_log")
 
 ///|
 /// `Taylor_interval.derivative_compose_log`
 pub fn derivative_compose_log() -> @kernel.Thm {
-  derivative_compose_log_c.get()
+  thm_store.get("derivative_compose_log")
 }
 
 ///|
@@ -2908,16 +2722,13 @@ fn step_72() -> Unit raise {
     let arg = x1949
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x1951)), t1957), t2011, t2010, t2009])
-  derivative_compose_cos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => cos((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => cos(f(x)), x) == -(sin(f(x)) * derivative(f, x))"), t2012))
+  thm_store.set("derivative_compose_cos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => cos((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => cos(f(x)), x) == -(sin(f(x)) * derivative(f, x))"), t2012))
 }
-
-///|
-let derivative_compose_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.derivative_compose_cos`
 pub fn derivative_compose_cos() -> @kernel.Thm {
-  derivative_compose_cos_c.get()
+  thm_store.get("derivative_compose_cos")
 }
 
 ///|
@@ -2991,16 +2802,13 @@ fn step_73() -> Unit raise {
     let arg = x2029
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x2031)), t2037), t2085, t2084, t2083])
-  derivative_compose_sin_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => sin((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => sin(f(x)), x) == cos(f(x)) * derivative(f, x)"), t2086))
+  thm_store.set("derivative_compose_sin", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => sin((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => sin(f(x)), x) == cos(f(x)) * derivative(f, x)"), t2086))
 }
-
-///|
-let derivative_compose_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.derivative_compose_sin`
 pub fn derivative_compose_sin() -> @kernel.Thm {
-  derivative_compose_sin_c.get()
+  thm_store.get("derivative_compose_sin")
 }
 
 ///|
@@ -3042,16 +2850,13 @@ fn step_74() -> Unit raise {
   })
   let t2092 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2088 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_INV_ATREAL", @list.List([@realanalysis.real_differentiable_inv_atreal()])), (x2087 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2087), x2088), @ssreflect.clear_assumption("REAL_DIFFERENTIABLE_INV_ATREAL")), t2091), @ssreflect.done_tac)
   let t2127 = @list.List([@ssreflect.thenl_first(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), @ssreflect.split_tac))(t2092), t2126])
-  derivative_compose_inv_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → real_differentiable((x : Real) => inv(f(x)), atreal(x)) && derivative((x : Real) => inv(f(x)), x) == -inv(f(x) * f(x)) * derivative(f, x)"), t2127))
+  thm_store.set("derivative_compose_inv", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → real_differentiable((x : Real) => inv(f(x)), atreal(x)) && derivative((x : Real) => inv(f(x)), x) == -inv(f(x) * f(x)) * derivative(f, x)"), t2127))
 }
-
-///|
-let derivative_compose_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.derivative_compose_inv`
 pub fn derivative_compose_inv() -> @kernel.Thm {
-  derivative_compose_inv_c.get()
+  thm_store.get("derivative_compose_inv")
 }
 
 ///|
@@ -3133,16 +2938,13 @@ fn step_75() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x2146)), t2152)
   let t2209 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_pos"]))), @ssreflect.split_tac), t2208, t2207, t2206, t2205])
-  derivative_compose_sqrt_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => sqrt(f(x)), atreal(x)) && derivative((x : Real) => sqrt(f(x)), x) == derivative(f, x) / (real_of_num(2) * sqrt(f(x)))"), t2209))
+  thm_store.set("derivative_compose_sqrt", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => sqrt(f(x)), atreal(x)) && derivative((x : Real) => sqrt(f(x)), x) == derivative(f, x) / (real_of_num(2) * sqrt(f(x)))"), t2209))
 }
-
-///|
-let derivative_compose_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_compose_sqrt`
 pub fn derivative_compose_sqrt() -> @kernel.Thm {
-  derivative_compose_sqrt_c.get()
+  thm_store.get("derivative_compose_sqrt")
 }
 
 ///|
@@ -3228,16 +3030,13 @@ fn step_76() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x2228)), t2234)
   let t2297 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_abs"]))), @ssreflect.split_tac), t2296, t2295, t2294, t2293])
-  derivative_compose_acs_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → real_differentiable((x : Real) => acs(f(x)), atreal(x)) && derivative((x : Real) => acs(f(x)), x) == -(derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x)))"), t2297))
+  thm_store.set("derivative_compose_acs", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → real_differentiable((x : Real) => acs(f(x)), atreal(x)) && derivative((x : Real) => acs(f(x)), x) == -(derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x)))"), t2297))
 }
-
-///|
-let derivative_compose_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.derivative_compose_acs`
 pub fn derivative_compose_acs() -> @kernel.Thm {
-  derivative_compose_acs_c.get()
+  thm_store.get("derivative_compose_acs")
 }
 
 ///|
@@ -3318,16 +3117,13 @@ fn step_77() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x2316)), t2322)
   let t2379 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_abs"]))), @ssreflect.split_tac), t2378, t2377, t2376, t2375])
-  derivative_compose_asn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → real_differentiable((x : Real) => asn(f(x)), atreal(x)) && derivative((x : Real) => asn(f(x)), x) == derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x))"), t2379))
+  thm_store.set("derivative_compose_asn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → real_differentiable((x : Real) => asn(f(x)), atreal(x)) && derivative((x : Real) => asn(f(x)), x) == derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x))"), t2379))
 }
-
-///|
-let derivative_compose_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.derivative_compose_asn`
 pub fn derivative_compose_asn() -> @kernel.Thm {
-  derivative_compose_asn_c.get()
+  thm_store.get("derivative_compose_asn")
 }
 
 ///|
@@ -3402,286 +3198,229 @@ fn step_78() -> Unit raise {
     @simp.once_rewrite_tac(@list.List([@ssreflect.get_arg_thm(arg)]))
   }, x2398)), t2404)
   let t2454 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), @ssreflect.split_tac), t2453, t2452, t2451, t2450])
-  derivative_compose_matan_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => matan(f(x)), atreal(x)) && derivative((x : Real) => matan(f(x)), x) == dmatan(f(x)) * derivative(f, x)"), t2454))
+  thm_store.set("derivative_compose_matan", @sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Real) -> Real)((x : Real)) → real_differentiable((x : Real) => matan(f(x)), atreal(x)) && derivative((x : Real) => matan(f(x)), x) == dmatan(f(x)) * derivative(f, x)"), t2454))
 }
-
-///|
-let derivative_compose_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.derivative_compose_matan`
 pub fn derivative_compose_matan() -> @kernel.Thm {
-  derivative_compose_matan_c.get()
+  thm_store.get("derivative_compose_matan")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_INV
 fn step_79() -> Unit raise {
-  real_differentiable_at_inv_v1_c.set(@sections.finalize_theorem(real_differentiable_at_inv()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_INV#v1", @sections.finalize_theorem(real_differentiable_at_inv()))
 }
-
-///|
-let real_differentiable_at_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_INV")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_INV`
 pub fn real_differentiable_at_inv_v1() -> @kernel.Thm {
-  real_differentiable_at_inv_v1_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_INV#v1")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_POS
 fn step_80() -> Unit raise {
-  real_differentiable_at_abs_pos_v1_c.set(@sections.finalize_theorem(real_differentiable_at_abs_pos()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_POS#v1", @sections.finalize_theorem(real_differentiable_at_abs_pos()))
 }
-
-///|
-let real_differentiable_at_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_POS")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_POS`
 pub fn real_differentiable_at_abs_pos_v1() -> @kernel.Thm {
-  real_differentiable_at_abs_pos_v1_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_POS#v1")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_NEG
 fn step_81() -> Unit raise {
-  real_differentiable_at_abs_neg_v1_c.set(@sections.finalize_theorem(real_differentiable_at_abs_neg()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_NEG#v1", @sections.finalize_theorem(real_differentiable_at_abs_neg()))
 }
-
-///|
-let real_differentiable_at_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_NEG")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_NEG`
 pub fn real_differentiable_at_abs_neg_v1() -> @kernel.Thm {
-  real_differentiable_at_abs_neg_v1_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_NEG#v1")
 }
 
 ///|
 /// derivative_compose_abs_pos
 fn step_82() -> Unit raise {
-  derivative_compose_abs_pos_v1_c.set(@sections.finalize_theorem(derivative_compose_abs_pos()))
+  thm_store.set("derivative_compose_abs_pos#v1", @sections.finalize_theorem(derivative_compose_abs_pos()))
 }
-
-///|
-let derivative_compose_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_pos`
 pub fn derivative_compose_abs_pos_v1() -> @kernel.Thm {
-  derivative_compose_abs_pos_v1_c.get()
+  thm_store.get("derivative_compose_abs_pos#v1")
 }
 
 ///|
 /// derivative_compose_abs_neg
 fn step_83() -> Unit raise {
-  derivative_compose_abs_neg_v1_c.set(@sections.finalize_theorem(derivative_compose_abs_neg()))
+  thm_store.set("derivative_compose_abs_neg#v1", @sections.finalize_theorem(derivative_compose_abs_neg()))
 }
-
-///|
-let derivative_compose_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_neg`
 pub fn derivative_compose_abs_neg_v1() -> @kernel.Thm {
-  derivative_compose_abs_neg_v1_c.get()
+  thm_store.get("derivative_compose_abs_neg#v1")
 }
 
 ///|
 /// derivative_compose_pow
 fn step_84() -> Unit raise {
-  derivative_compose_pow_v1_c.set(@sections.finalize_theorem(derivative_compose_pow()))
+  thm_store.set("derivative_compose_pow#v1", @sections.finalize_theorem(derivative_compose_pow()))
 }
-
-///|
-let derivative_compose_pow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow`
 pub fn derivative_compose_pow_v1() -> @kernel.Thm {
-  derivative_compose_pow_v1_c.get()
+  thm_store.get("derivative_compose_pow#v1")
 }
 
 ///|
 /// derivative_compose_pow2
 fn step_85() -> Unit raise {
-  derivative_compose_pow2_v1_c.set(@sections.finalize_theorem(derivative_compose_pow2()))
+  thm_store.set("derivative_compose_pow2#v1", @sections.finalize_theorem(derivative_compose_pow2()))
 }
-
-///|
-let derivative_compose_pow2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow2`
 pub fn derivative_compose_pow2_v1() -> @kernel.Thm {
-  derivative_compose_pow2_v1_c.get()
+  thm_store.get("derivative_compose_pow2#v1")
 }
 
 ///|
 /// derivative_compose_pow3
 fn step_86() -> Unit raise {
-  derivative_compose_pow3_v1_c.set(@sections.finalize_theorem(derivative_compose_pow3()))
+  thm_store.set("derivative_compose_pow3#v1", @sections.finalize_theorem(derivative_compose_pow3()))
 }
-
-///|
-let derivative_compose_pow3_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow3`
 pub fn derivative_compose_pow3_v1() -> @kernel.Thm {
-  derivative_compose_pow3_v1_c.get()
+  thm_store.get("derivative_compose_pow3#v1")
 }
 
 ///|
 /// derivative_compose_atn
 fn step_87() -> Unit raise {
-  derivative_compose_atn_v1_c.set(@sections.finalize_theorem(derivative_compose_atn()))
+  thm_store.set("derivative_compose_atn#v1", @sections.finalize_theorem(derivative_compose_atn()))
 }
-
-///|
-let derivative_compose_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.derivative_compose_atn`
 pub fn derivative_compose_atn_v1() -> @kernel.Thm {
-  derivative_compose_atn_v1_c.get()
+  thm_store.get("derivative_compose_atn#v1")
 }
 
 ///|
 /// derivative_compose_exp
 fn step_88() -> Unit raise {
-  derivative_compose_exp_v1_c.set(@sections.finalize_theorem(derivative_compose_exp()))
+  thm_store.set("derivative_compose_exp#v1", @sections.finalize_theorem(derivative_compose_exp()))
 }
-
-///|
-let derivative_compose_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.derivative_compose_exp`
 pub fn derivative_compose_exp_v1() -> @kernel.Thm {
-  derivative_compose_exp_v1_c.get()
+  thm_store.get("derivative_compose_exp#v1")
 }
 
 ///|
 /// derivative_compose_log
 fn step_89() -> Unit raise {
-  derivative_compose_log_v1_c.set(@sections.finalize_theorem(derivative_compose_log()))
+  thm_store.set("derivative_compose_log#v1", @sections.finalize_theorem(derivative_compose_log()))
 }
-
-///|
-let derivative_compose_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_log")
 
 ///|
 /// `Taylor_interval.derivative_compose_log`
 pub fn derivative_compose_log_v1() -> @kernel.Thm {
-  derivative_compose_log_v1_c.get()
+  thm_store.get("derivative_compose_log#v1")
 }
 
 ///|
 /// derivative_compose_cos
 fn step_90() -> Unit raise {
-  derivative_compose_cos_v1_c.set(@sections.finalize_theorem(derivative_compose_cos()))
+  thm_store.set("derivative_compose_cos#v1", @sections.finalize_theorem(derivative_compose_cos()))
 }
-
-///|
-let derivative_compose_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.derivative_compose_cos`
 pub fn derivative_compose_cos_v1() -> @kernel.Thm {
-  derivative_compose_cos_v1_c.get()
+  thm_store.get("derivative_compose_cos#v1")
 }
 
 ///|
 /// derivative_compose_sin
 fn step_91() -> Unit raise {
-  derivative_compose_sin_v1_c.set(@sections.finalize_theorem(derivative_compose_sin()))
+  thm_store.set("derivative_compose_sin#v1", @sections.finalize_theorem(derivative_compose_sin()))
 }
-
-///|
-let derivative_compose_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.derivative_compose_sin`
 pub fn derivative_compose_sin_v1() -> @kernel.Thm {
-  derivative_compose_sin_v1_c.get()
+  thm_store.get("derivative_compose_sin#v1")
 }
 
 ///|
 /// derivative_compose_inv
 fn step_92() -> Unit raise {
-  derivative_compose_inv_v1_c.set(@sections.finalize_theorem(derivative_compose_inv()))
+  thm_store.set("derivative_compose_inv#v1", @sections.finalize_theorem(derivative_compose_inv()))
 }
-
-///|
-let derivative_compose_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.derivative_compose_inv`
 pub fn derivative_compose_inv_v1() -> @kernel.Thm {
-  derivative_compose_inv_v1_c.get()
+  thm_store.get("derivative_compose_inv#v1")
 }
 
 ///|
 /// derivative_compose_sqrt
 fn step_93() -> Unit raise {
-  derivative_compose_sqrt_v1_c.set(@sections.finalize_theorem(derivative_compose_sqrt()))
+  thm_store.set("derivative_compose_sqrt#v1", @sections.finalize_theorem(derivative_compose_sqrt()))
 }
-
-///|
-let derivative_compose_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_compose_sqrt`
 pub fn derivative_compose_sqrt_v1() -> @kernel.Thm {
-  derivative_compose_sqrt_v1_c.get()
+  thm_store.get("derivative_compose_sqrt#v1")
 }
 
 ///|
 /// derivative_compose_acs
 fn step_94() -> Unit raise {
-  derivative_compose_acs_v1_c.set(@sections.finalize_theorem(derivative_compose_acs()))
+  thm_store.set("derivative_compose_acs#v1", @sections.finalize_theorem(derivative_compose_acs()))
 }
-
-///|
-let derivative_compose_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.derivative_compose_acs`
 pub fn derivative_compose_acs_v1() -> @kernel.Thm {
-  derivative_compose_acs_v1_c.get()
+  thm_store.get("derivative_compose_acs#v1")
 }
 
 ///|
 /// derivative_compose_asn
 fn step_95() -> Unit raise {
-  derivative_compose_asn_v1_c.set(@sections.finalize_theorem(derivative_compose_asn()))
+  thm_store.set("derivative_compose_asn#v1", @sections.finalize_theorem(derivative_compose_asn()))
 }
-
-///|
-let derivative_compose_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.derivative_compose_asn`
 pub fn derivative_compose_asn_v1() -> @kernel.Thm {
-  derivative_compose_asn_v1_c.get()
+  thm_store.get("derivative_compose_asn#v1")
 }
 
 ///|
 /// derivative_compose_matan
 fn step_96() -> Unit raise {
-  derivative_compose_matan_v1_c.set(@sections.finalize_theorem(derivative_compose_matan()))
+  thm_store.set("derivative_compose_matan#v1", @sections.finalize_theorem(derivative_compose_matan()))
 }
-
-///|
-let derivative_compose_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.derivative_compose_matan`
 pub fn derivative_compose_matan_v1() -> @kernel.Thm {
-  derivative_compose_matan_v1_c.get()
+  thm_store.get("derivative_compose_matan#v1")
 }
 
 ///|
@@ -3693,586 +3432,469 @@ fn step_97() -> Unit raise {
 ///|
 /// HAS_REAL_DERIVATIVE_ABS_POS
 fn step_98() -> Unit raise {
-  has_real_derivative_abs_pos_v1_c.set(@sections.finalize_theorem(has_real_derivative_abs_pos()))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_POS#v1", @sections.finalize_theorem(has_real_derivative_abs_pos()))
 }
-
-///|
-let has_real_derivative_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_POS")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_POS`
 pub fn has_real_derivative_abs_pos_v1() -> @kernel.Thm {
-  has_real_derivative_abs_pos_v1_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_POS#v1")
 }
 
 ///|
 /// HAS_REAL_DERIVATIVE_ABS_NEG
 fn step_99() -> Unit raise {
-  has_real_derivative_abs_neg_v1_c.set(@sections.finalize_theorem(has_real_derivative_abs_neg()))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_NEG#v1", @sections.finalize_theorem(has_real_derivative_abs_neg()))
 }
-
-///|
-let has_real_derivative_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_NEG")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_NEG`
 pub fn has_real_derivative_abs_neg_v1() -> @kernel.Thm {
-  has_real_derivative_abs_neg_v1_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_NEG#v1")
 }
 
 ///|
 /// derivative_x
 fn step_100() -> Unit raise {
-  derivative_x_v1_c.set(@sections.finalize_theorem(derivative_x()))
+  thm_store.set("derivative_x#v1", @sections.finalize_theorem(derivative_x()))
 }
-
-///|
-let derivative_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_x")
 
 ///|
 /// `Taylor_interval.derivative_x`
 pub fn derivative_x_v1() -> @kernel.Thm {
-  derivative_x_v1_c.get()
+  thm_store.get("derivative_x#v1")
 }
 
 ///|
 /// derivative_const
 fn step_101() -> Unit raise {
-  derivative_const_v1_c.set(@sections.finalize_theorem(derivative_const()))
+  thm_store.set("derivative_const#v1", @sections.finalize_theorem(derivative_const()))
 }
-
-///|
-let derivative_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_const")
 
 ///|
 /// `Taylor_interval.derivative_const`
 pub fn derivative_const_v1() -> @kernel.Thm {
-  derivative_const_v1_c.get()
+  thm_store.get("derivative_const#v1")
 }
 
 ///|
 /// derivative_abs_pos
 fn step_102() -> Unit raise {
-  derivative_abs_pos_v1_c.set(@sections.finalize_theorem(derivative_abs_pos()))
+  thm_store.set("derivative_abs_pos#v1", @sections.finalize_theorem(derivative_abs_pos()))
 }
-
-///|
-let derivative_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_abs_pos`
 pub fn derivative_abs_pos_v1() -> @kernel.Thm {
-  derivative_abs_pos_v1_c.get()
+  thm_store.get("derivative_abs_pos#v1")
 }
 
 ///|
 /// derivative_abs_neg
 fn step_103() -> Unit raise {
-  derivative_abs_neg_v1_c.set(@sections.finalize_theorem(derivative_abs_neg()))
+  thm_store.set("derivative_abs_neg#v1", @sections.finalize_theorem(derivative_abs_neg()))
 }
-
-///|
-let derivative_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_abs_neg`
 pub fn derivative_abs_neg_v1() -> @kernel.Thm {
-  derivative_abs_neg_v1_c.get()
+  thm_store.get("derivative_abs_neg#v1")
 }
 
 ///|
 /// derivative_pow_x
 fn step_104() -> Unit raise {
-  derivative_pow_x_v1_c.set(@sections.finalize_theorem(derivative_pow_x()))
+  thm_store.set("derivative_pow_x#v1", @sections.finalize_theorem(derivative_pow_x()))
 }
-
-///|
-let derivative_pow_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow_x")
 
 ///|
 /// `Taylor_interval.derivative_pow_x`
 pub fn derivative_pow_x_v1() -> @kernel.Thm {
-  derivative_pow_x_v1_c.get()
+  thm_store.get("derivative_pow_x#v1")
 }
 
 ///|
 /// derivative_pow2_x
 fn step_105() -> Unit raise {
-  derivative_pow2_x_v1_c.set(@sections.finalize_theorem(derivative_pow2_x()))
+  thm_store.set("derivative_pow2_x#v1", @sections.finalize_theorem(derivative_pow2_x()))
 }
-
-///|
-let derivative_pow2_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow2_x")
 
 ///|
 /// `Taylor_interval.derivative_pow2_x`
 pub fn derivative_pow2_x_v1() -> @kernel.Thm {
-  derivative_pow2_x_v1_c.get()
+  thm_store.get("derivative_pow2_x#v1")
 }
 
 ///|
 /// derivative_pow3_x
 fn step_106() -> Unit raise {
-  derivative_pow3_x_v1_c.set(@sections.finalize_theorem(derivative_pow3_x()))
+  thm_store.set("derivative_pow3_x#v1", @sections.finalize_theorem(derivative_pow3_x()))
 }
-
-///|
-let derivative_pow3_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow3_x")
 
 ///|
 /// `Taylor_interval.derivative_pow3_x`
 pub fn derivative_pow3_x_v1() -> @kernel.Thm {
-  derivative_pow3_x_v1_c.get()
+  thm_store.get("derivative_pow3_x#v1")
 }
 
 ///|
 /// derivative_inv
 fn step_107() -> Unit raise {
-  derivative_inv_v1_c.set(@sections.finalize_theorem(derivative_inv()))
+  thm_store.set("derivative_inv#v1", @sections.finalize_theorem(derivative_inv()))
 }
-
-///|
-let derivative_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_inv")
 
 ///|
 /// `Taylor_interval.derivative_inv`
 pub fn derivative_inv_v1() -> @kernel.Thm {
-  derivative_inv_v1_c.get()
+  thm_store.get("derivative_inv#v1")
 }
 
 ///|
 /// derivative_atn
 fn step_108() -> Unit raise {
-  derivative_atn_v1_c.set(@sections.finalize_theorem(derivative_atn()))
+  thm_store.set("derivative_atn#v1", @sections.finalize_theorem(derivative_atn()))
 }
-
-///|
-let derivative_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_atn")
 
 ///|
 /// `Taylor_interval.derivative_atn`
 pub fn derivative_atn_v1() -> @kernel.Thm {
-  derivative_atn_v1_c.get()
+  thm_store.get("derivative_atn#v1")
 }
 
 ///|
 /// derivative_exp
 fn step_109() -> Unit raise {
-  derivative_exp_v1_c.set(@sections.finalize_theorem(derivative_exp()))
+  thm_store.set("derivative_exp#v1", @sections.finalize_theorem(derivative_exp()))
 }
-
-///|
-let derivative_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_exp")
 
 ///|
 /// `Taylor_interval.derivative_exp`
 pub fn derivative_exp_v1() -> @kernel.Thm {
-  derivative_exp_v1_c.get()
+  thm_store.get("derivative_exp#v1")
 }
 
 ///|
 /// derivative_log
 fn step_110() -> Unit raise {
-  derivative_log_v1_c.set(@sections.finalize_theorem(derivative_log()))
+  thm_store.set("derivative_log#v1", @sections.finalize_theorem(derivative_log()))
 }
-
-///|
-let derivative_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_log")
 
 ///|
 /// `Taylor_interval.derivative_log`
 pub fn derivative_log_v1() -> @kernel.Thm {
-  derivative_log_v1_c.get()
+  thm_store.get("derivative_log#v1")
 }
 
 ///|
 /// derivative_sin
 fn step_111() -> Unit raise {
-  derivative_sin_v1_c.set(@sections.finalize_theorem(derivative_sin()))
+  thm_store.set("derivative_sin#v1", @sections.finalize_theorem(derivative_sin()))
 }
-
-///|
-let derivative_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sin")
 
 ///|
 /// `Taylor_interval.derivative_sin`
 pub fn derivative_sin_v1() -> @kernel.Thm {
-  derivative_sin_v1_c.get()
+  thm_store.get("derivative_sin#v1")
 }
 
 ///|
 /// derivative_cos
 fn step_112() -> Unit raise {
-  derivative_cos_v1_c.set(@sections.finalize_theorem(derivative_cos()))
+  thm_store.set("derivative_cos#v1", @sections.finalize_theorem(derivative_cos()))
 }
-
-///|
-let derivative_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_cos")
 
 ///|
 /// `Taylor_interval.derivative_cos`
 pub fn derivative_cos_v1() -> @kernel.Thm {
-  derivative_cos_v1_c.get()
+  thm_store.get("derivative_cos#v1")
 }
 
 ///|
 /// derivative_asn
 fn step_113() -> Unit raise {
-  derivative_asn_v1_c.set(@sections.finalize_theorem(derivative_asn()))
+  thm_store.set("derivative_asn#v1", @sections.finalize_theorem(derivative_asn()))
 }
-
-///|
-let derivative_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_asn")
 
 ///|
 /// `Taylor_interval.derivative_asn`
 pub fn derivative_asn_v1() -> @kernel.Thm {
-  derivative_asn_v1_c.get()
+  thm_store.get("derivative_asn#v1")
 }
 
 ///|
 /// derivative_acs
 fn step_114() -> Unit raise {
-  derivative_acs_v1_c.set(@sections.finalize_theorem(derivative_acs()))
+  thm_store.set("derivative_acs#v1", @sections.finalize_theorem(derivative_acs()))
 }
-
-///|
-let derivative_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_acs")
 
 ///|
 /// `Taylor_interval.derivative_acs`
 pub fn derivative_acs_v1() -> @kernel.Thm {
-  derivative_acs_v1_c.get()
+  thm_store.get("derivative_acs#v1")
 }
 
 ///|
 /// derivative_sqrt
 fn step_115() -> Unit raise {
-  derivative_sqrt_v1_c.set(@sections.finalize_theorem(derivative_sqrt()))
+  thm_store.set("derivative_sqrt#v1", @sections.finalize_theorem(derivative_sqrt()))
 }
-
-///|
-let derivative_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_sqrt`
 pub fn derivative_sqrt_v1() -> @kernel.Thm {
-  derivative_sqrt_v1_c.get()
+  thm_store.get("derivative_sqrt#v1")
 }
 
 ///|
 /// derivative_matan
 fn step_116() -> Unit raise {
-  derivative_matan_v1_c.set(@sections.finalize_theorem(derivative_matan()))
+  thm_store.set("derivative_matan#v1", @sections.finalize_theorem(derivative_matan()))
 }
-
-///|
-let derivative_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_matan")
 
 ///|
 /// `Taylor_interval.derivative_matan`
 pub fn derivative_matan_v1() -> @kernel.Thm {
-  derivative_matan_v1_c.get()
+  thm_store.get("derivative_matan#v1")
 }
 
 ///|
 /// matan_differentiable
 fn step_117() -> Unit raise {
-  matan_differentiable_v1_c.set(@sections.finalize_theorem(matan_differentiable()))
+  thm_store.set("matan_differentiable#v1", @sections.finalize_theorem(matan_differentiable()))
 }
-
-///|
-let matan_differentiable_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_differentiable")
 
 ///|
 /// `Taylor_interval.matan_differentiable`
 pub fn matan_differentiable_v1() -> @kernel.Thm {
-  matan_differentiable_v1_c.get()
+  thm_store.get("matan_differentiable#v1")
 }
 
 ///|
 /// derivative_composition
 fn step_118() -> Unit raise {
-  derivative_composition_v1_c.set(@sections.finalize_theorem(derivative_composition()))
+  thm_store.set("derivative_composition#v1", @sections.finalize_theorem(derivative_composition()))
 }
-
-///|
-let derivative_composition_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_composition")
 
 ///|
 /// `Taylor_interval.derivative_composition`
 pub fn derivative_composition_v1() -> @kernel.Thm {
-  derivative_composition_v1_c.get()
+  thm_store.get("derivative_composition#v1")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_INV
 fn step_119() -> Unit raise {
-  real_differentiable_at_inv_v2_c.set(@sections.finalize_theorem(real_differentiable_at_inv_v1()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_INV#v2", @sections.finalize_theorem(real_differentiable_at_inv_v1()))
 }
-
-///|
-let real_differentiable_at_inv_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_INV")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_INV`
 pub fn real_differentiable_at_inv_v2() -> @kernel.Thm {
-  real_differentiable_at_inv_v2_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_INV#v2")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_POS
 fn step_120() -> Unit raise {
-  real_differentiable_at_abs_pos_v2_c.set(@sections.finalize_theorem(real_differentiable_at_abs_pos_v1()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_POS#v2", @sections.finalize_theorem(real_differentiable_at_abs_pos_v1()))
 }
-
-///|
-let real_differentiable_at_abs_pos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_POS")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_POS`
 pub fn real_differentiable_at_abs_pos_v2() -> @kernel.Thm {
-  real_differentiable_at_abs_pos_v2_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_POS#v2")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_NEG
 fn step_121() -> Unit raise {
-  real_differentiable_at_abs_neg_v2_c.set(@sections.finalize_theorem(real_differentiable_at_abs_neg_v1()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_NEG#v2", @sections.finalize_theorem(real_differentiable_at_abs_neg_v1()))
 }
-
-///|
-let real_differentiable_at_abs_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_NEG")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_NEG`
 pub fn real_differentiable_at_abs_neg_v2() -> @kernel.Thm {
-  real_differentiable_at_abs_neg_v2_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_NEG#v2")
 }
 
 ///|
 /// derivative_compose_abs_pos
 fn step_122() -> Unit raise {
-  derivative_compose_abs_pos_v2_c.set(@sections.finalize_theorem(derivative_compose_abs_pos_v1()))
+  thm_store.set("derivative_compose_abs_pos#v2", @sections.finalize_theorem(derivative_compose_abs_pos_v1()))
 }
-
-///|
-let derivative_compose_abs_pos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_pos`
 pub fn derivative_compose_abs_pos_v2() -> @kernel.Thm {
-  derivative_compose_abs_pos_v2_c.get()
+  thm_store.get("derivative_compose_abs_pos#v2")
 }
 
 ///|
 /// derivative_compose_abs_neg
 fn step_123() -> Unit raise {
-  derivative_compose_abs_neg_v2_c.set(@sections.finalize_theorem(derivative_compose_abs_neg_v1()))
+  thm_store.set("derivative_compose_abs_neg#v2", @sections.finalize_theorem(derivative_compose_abs_neg_v1()))
 }
-
-///|
-let derivative_compose_abs_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_neg`
 pub fn derivative_compose_abs_neg_v2() -> @kernel.Thm {
-  derivative_compose_abs_neg_v2_c.get()
+  thm_store.get("derivative_compose_abs_neg#v2")
 }
 
 ///|
 /// derivative_compose_pow
 fn step_124() -> Unit raise {
-  derivative_compose_pow_v2_c.set(@sections.finalize_theorem(derivative_compose_pow_v1()))
+  thm_store.set("derivative_compose_pow#v2", @sections.finalize_theorem(derivative_compose_pow_v1()))
 }
-
-///|
-let derivative_compose_pow_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow`
 pub fn derivative_compose_pow_v2() -> @kernel.Thm {
-  derivative_compose_pow_v2_c.get()
+  thm_store.get("derivative_compose_pow#v2")
 }
 
 ///|
 /// derivative_compose_pow2
 fn step_125() -> Unit raise {
-  derivative_compose_pow2_v2_c.set(@sections.finalize_theorem(derivative_compose_pow2_v1()))
+  thm_store.set("derivative_compose_pow2#v2", @sections.finalize_theorem(derivative_compose_pow2_v1()))
 }
-
-///|
-let derivative_compose_pow2_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow2`
 pub fn derivative_compose_pow2_v2() -> @kernel.Thm {
-  derivative_compose_pow2_v2_c.get()
+  thm_store.get("derivative_compose_pow2#v2")
 }
 
 ///|
 /// derivative_compose_pow3
 fn step_126() -> Unit raise {
-  derivative_compose_pow3_v2_c.set(@sections.finalize_theorem(derivative_compose_pow3_v1()))
+  thm_store.set("derivative_compose_pow3#v2", @sections.finalize_theorem(derivative_compose_pow3_v1()))
 }
-
-///|
-let derivative_compose_pow3_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow3`
 pub fn derivative_compose_pow3_v2() -> @kernel.Thm {
-  derivative_compose_pow3_v2_c.get()
+  thm_store.get("derivative_compose_pow3#v2")
 }
 
 ///|
 /// derivative_compose_atn
 fn step_127() -> Unit raise {
-  derivative_compose_atn_v2_c.set(@sections.finalize_theorem(derivative_compose_atn_v1()))
+  thm_store.set("derivative_compose_atn#v2", @sections.finalize_theorem(derivative_compose_atn_v1()))
 }
-
-///|
-let derivative_compose_atn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.derivative_compose_atn`
 pub fn derivative_compose_atn_v2() -> @kernel.Thm {
-  derivative_compose_atn_v2_c.get()
+  thm_store.get("derivative_compose_atn#v2")
 }
 
 ///|
 /// derivative_compose_exp
 fn step_128() -> Unit raise {
-  derivative_compose_exp_v2_c.set(@sections.finalize_theorem(derivative_compose_exp_v1()))
+  thm_store.set("derivative_compose_exp#v2", @sections.finalize_theorem(derivative_compose_exp_v1()))
 }
-
-///|
-let derivative_compose_exp_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.derivative_compose_exp`
 pub fn derivative_compose_exp_v2() -> @kernel.Thm {
-  derivative_compose_exp_v2_c.get()
+  thm_store.get("derivative_compose_exp#v2")
 }
 
 ///|
 /// derivative_compose_log
 fn step_129() -> Unit raise {
-  derivative_compose_log_v2_c.set(@sections.finalize_theorem(derivative_compose_log_v1()))
+  thm_store.set("derivative_compose_log#v2", @sections.finalize_theorem(derivative_compose_log_v1()))
 }
-
-///|
-let derivative_compose_log_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_log")
 
 ///|
 /// `Taylor_interval.derivative_compose_log`
 pub fn derivative_compose_log_v2() -> @kernel.Thm {
-  derivative_compose_log_v2_c.get()
+  thm_store.get("derivative_compose_log#v2")
 }
 
 ///|
 /// derivative_compose_cos
 fn step_130() -> Unit raise {
-  derivative_compose_cos_v2_c.set(@sections.finalize_theorem(derivative_compose_cos_v1()))
+  thm_store.set("derivative_compose_cos#v2", @sections.finalize_theorem(derivative_compose_cos_v1()))
 }
-
-///|
-let derivative_compose_cos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.derivative_compose_cos`
 pub fn derivative_compose_cos_v2() -> @kernel.Thm {
-  derivative_compose_cos_v2_c.get()
+  thm_store.get("derivative_compose_cos#v2")
 }
 
 ///|
 /// derivative_compose_sin
 fn step_131() -> Unit raise {
-  derivative_compose_sin_v2_c.set(@sections.finalize_theorem(derivative_compose_sin_v1()))
+  thm_store.set("derivative_compose_sin#v2", @sections.finalize_theorem(derivative_compose_sin_v1()))
 }
-
-///|
-let derivative_compose_sin_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.derivative_compose_sin`
 pub fn derivative_compose_sin_v2() -> @kernel.Thm {
-  derivative_compose_sin_v2_c.get()
+  thm_store.get("derivative_compose_sin#v2")
 }
 
 ///|
 /// derivative_compose_inv
 fn step_132() -> Unit raise {
-  derivative_compose_inv_v2_c.set(@sections.finalize_theorem(derivative_compose_inv_v1()))
+  thm_store.set("derivative_compose_inv#v2", @sections.finalize_theorem(derivative_compose_inv_v1()))
 }
-
-///|
-let derivative_compose_inv_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.derivative_compose_inv`
 pub fn derivative_compose_inv_v2() -> @kernel.Thm {
-  derivative_compose_inv_v2_c.get()
+  thm_store.get("derivative_compose_inv#v2")
 }
 
 ///|
 /// derivative_compose_sqrt
 fn step_133() -> Unit raise {
-  derivative_compose_sqrt_v2_c.set(@sections.finalize_theorem(derivative_compose_sqrt_v1()))
+  thm_store.set("derivative_compose_sqrt#v2", @sections.finalize_theorem(derivative_compose_sqrt_v1()))
 }
-
-///|
-let derivative_compose_sqrt_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_compose_sqrt`
 pub fn derivative_compose_sqrt_v2() -> @kernel.Thm {
-  derivative_compose_sqrt_v2_c.get()
+  thm_store.get("derivative_compose_sqrt#v2")
 }
 
 ///|
 /// derivative_compose_acs
 fn step_134() -> Unit raise {
-  derivative_compose_acs_v2_c.set(@sections.finalize_theorem(derivative_compose_acs_v1()))
+  thm_store.set("derivative_compose_acs#v2", @sections.finalize_theorem(derivative_compose_acs_v1()))
 }
-
-///|
-let derivative_compose_acs_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.derivative_compose_acs`
 pub fn derivative_compose_acs_v2() -> @kernel.Thm {
-  derivative_compose_acs_v2_c.get()
+  thm_store.get("derivative_compose_acs#v2")
 }
 
 ///|
 /// derivative_compose_asn
 fn step_135() -> Unit raise {
-  derivative_compose_asn_v2_c.set(@sections.finalize_theorem(derivative_compose_asn_v1()))
+  thm_store.set("derivative_compose_asn#v2", @sections.finalize_theorem(derivative_compose_asn_v1()))
 }
-
-///|
-let derivative_compose_asn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.derivative_compose_asn`
 pub fn derivative_compose_asn_v2() -> @kernel.Thm {
-  derivative_compose_asn_v2_c.get()
+  thm_store.get("derivative_compose_asn#v2")
 }
 
 ///|
 /// derivative_compose_matan
 fn step_136() -> Unit raise {
-  derivative_compose_matan_v2_c.set(@sections.finalize_theorem(derivative_compose_matan_v1()))
+  thm_store.set("derivative_compose_matan#v2", @sections.finalize_theorem(derivative_compose_matan_v1()))
 }
-
-///|
-let derivative_compose_matan_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.derivative_compose_matan`
 pub fn derivative_compose_matan_v2() -> @kernel.Thm {
-  derivative_compose_matan_v2_c.get()
+  thm_store.get("derivative_compose_matan#v2")
 }
 
 ///|
@@ -4321,16 +3943,13 @@ fn step_141() -> Unit raise {
     }
   })
   let t2473 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2456 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2455 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2455), x2456), @ssreflect.clear_assumption("derivative_unique")), t2459), t2472), @ssreflect.done_tac)])
-  derivative_scale_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (c : Real) * (f : (Real) -> Real)(x), (x : Real)) == c * derivative(f, x)"), t2473))
+  thm_store.set("derivative_scale", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (c : Real) * (f : (Real) -> Real)(x), (x : Real)) == c * derivative(f, x)"), t2473))
 }
-
-///|
-let derivative_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_scale")
 
 ///|
 /// `Taylor_interval.derivative_scale`
 pub fn derivative_scale() -> @kernel.Thm {
-  derivative_scale_c.get()
+  thm_store.get("derivative_scale")
 }
 
 ///|
@@ -4353,16 +3972,13 @@ fn step_142() -> Unit raise {
     }
   })
   let t2492 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2475 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2474 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2474), x2475), @ssreflect.clear_assumption("derivative_unique")), t2478), t2491), @ssreflect.done_tac)])
-  derivative_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => -(f : (Real) -> Real)(x), (x : Real)) == -derivative(f, x)"), t2492))
+  thm_store.set("derivative_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => -(f : (Real) -> Real)(x), (x : Real)) == -derivative(f, x)"), t2492))
 }
-
-///|
-let derivative_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_neg")
 
 ///|
 /// `Taylor_interval.derivative_neg`
 pub fn derivative_neg() -> @kernel.Thm {
-  derivative_neg_c.get()
+  thm_store.get("derivative_neg")
 }
 
 ///|
@@ -4385,16 +4001,13 @@ fn step_143() -> Unit raise {
     }
   })
   let t2511 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2494 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2493 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2493), x2494), @ssreflect.clear_assumption("derivative_unique")), t2497), t2510), @ssreflect.done_tac)])
-  derivative_pow_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("derivative((x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), (x : Real)) == real_of_num(n) * (pow(f(x), n - 1) * derivative(f, x))"), t2511))
+  thm_store.set("derivative_pow", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("derivative((x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), (x : Real)) == real_of_num(n) * (pow(f(x), n - 1) * derivative(f, x))"), t2511))
 }
-
-///|
-let derivative_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow")
 
 ///|
 /// `Taylor_interval.derivative_pow`
 pub fn derivative_pow() -> @kernel.Thm {
-  derivative_pow_c.get()
+  thm_store.get("derivative_pow")
 }
 
 ///|
@@ -4424,16 +4037,13 @@ fn step_145() -> Unit raise {
     }
   })
   let t2531 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2513 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2512 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2512), x2513), @ssreflect.clear_assumption("derivative_unique")), t2516), t2530), @ssreflect.done_tac)])
-  derivative_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x), (x : Real)) == derivative(f, x) + derivative(g, x)"), t2531))
+  thm_store.set("derivative_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x), (x : Real)) == derivative(f, x) + derivative(g, x)"), t2531))
 }
-
-///|
-let derivative_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_add")
 
 ///|
 /// `Taylor_interval.derivative_add`
 pub fn derivative_add() -> @kernel.Thm {
-  derivative_add_c.get()
+  thm_store.get("derivative_add")
 }
 
 ///|
@@ -4457,16 +4067,13 @@ fn step_146() -> Unit raise {
     }
   })
   let t2551 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2533 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2532 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2532), x2533), @ssreflect.clear_assumption("derivative_unique")), t2536), t2550), @ssreflect.done_tac)])
-  derivative_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x), (x : Real)) == f(x) * derivative(g, x) + derivative(f, x) * g(x)"), t2551))
+  thm_store.set("derivative_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x), (x : Real)) == f(x) * derivative(g, x) + derivative(f, x) * g(x)"), t2551))
 }
-
-///|
-let derivative_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_mul")
 
 ///|
 /// `Taylor_interval.derivative_mul`
 pub fn derivative_mul() -> @kernel.Thm {
-  derivative_mul_c.get()
+  thm_store.get("derivative_mul")
 }
 
 ///|
@@ -4490,16 +4097,13 @@ fn step_147() -> Unit raise {
     }
   })
   let t2571 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2553 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2552 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2552), x2553), @ssreflect.clear_assumption("derivative_unique")), t2556), t2570), @ssreflect.done_tac)])
-  derivative_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x), (x : Real)) == derivative(f, x) - derivative(g, x)"), t2571))
+  thm_store.set("derivative_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative((x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x), (x : Real)) == derivative(f, x) - derivative(g, x)"), t2571))
 }
-
-///|
-let derivative_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sub")
 
 ///|
 /// `Taylor_interval.derivative_sub`
 pub fn derivative_sub() -> @kernel.Thm {
-  derivative_sub_c.get()
+  thm_store.get("derivative_sub")
 }
 
 ///|
@@ -4530,706 +4134,565 @@ fn step_148() -> Unit raise {
   })
   let t2577 = @tactics.then_tac(@tactics.then_tac((x2573 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_unique", @list.List([derivative_unique()])), (x2572 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2572), x2573), @ssreflect.clear_assumption("derivative_unique")), t2576)
   let t2600 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["gn0"]))), t2577), t2592), t2599])
-  derivative_div_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!((g : (Real) -> Real)((x : Real)) == real_of_num(0)) → derivative((x : Real) => (f : (Real) -> Real)(x) / g(x), x) == (derivative(f, x) * g(x) - f(x) * derivative(g, x)) / (g(x) * g(x))"), t2600))
+  thm_store.set("derivative_div", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!((g : (Real) -> Real)((x : Real)) == real_of_num(0)) → derivative((x : Real) => (f : (Real) -> Real)(x) / g(x), x) == (derivative(f, x) * g(x) - f(x) * derivative(g, x)) / (g(x) * g(x))"), t2600))
 }
-
-///|
-let derivative_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_div")
 
 ///|
 /// `Taylor_interval.derivative_div`
 pub fn derivative_div() -> @kernel.Thm {
-  derivative_div_c.get()
+  thm_store.get("derivative_div")
 }
 
 ///|
 /// HAS_REAL_DERIVATIVE_ABS_POS
 fn step_149() -> Unit raise {
-  has_real_derivative_abs_pos_v2_c.set(@sections.finalize_theorem(has_real_derivative_abs_pos_v1()))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_POS#v2", @sections.finalize_theorem(has_real_derivative_abs_pos_v1()))
 }
-
-///|
-let has_real_derivative_abs_pos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_POS")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_POS`
 pub fn has_real_derivative_abs_pos_v2() -> @kernel.Thm {
-  has_real_derivative_abs_pos_v2_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_POS#v2")
 }
 
 ///|
 /// HAS_REAL_DERIVATIVE_ABS_NEG
 fn step_150() -> Unit raise {
-  has_real_derivative_abs_neg_v2_c.set(@sections.finalize_theorem(has_real_derivative_abs_neg_v1()))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_NEG#v2", @sections.finalize_theorem(has_real_derivative_abs_neg_v1()))
 }
-
-///|
-let has_real_derivative_abs_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_NEG")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_NEG`
 pub fn has_real_derivative_abs_neg_v2() -> @kernel.Thm {
-  has_real_derivative_abs_neg_v2_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_NEG#v2")
 }
 
 ///|
 /// derivative_x
 fn step_151() -> Unit raise {
-  derivative_x_v2_c.set(@sections.finalize_theorem(derivative_x_v1()))
+  thm_store.set("derivative_x#v2", @sections.finalize_theorem(derivative_x_v1()))
 }
-
-///|
-let derivative_x_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_x")
 
 ///|
 /// `Taylor_interval.derivative_x`
 pub fn derivative_x_v2() -> @kernel.Thm {
-  derivative_x_v2_c.get()
+  thm_store.get("derivative_x#v2")
 }
 
 ///|
 /// derivative_const
 fn step_152() -> Unit raise {
-  derivative_const_v2_c.set(@sections.finalize_theorem(derivative_const_v1()))
+  thm_store.set("derivative_const#v2", @sections.finalize_theorem(derivative_const_v1()))
 }
-
-///|
-let derivative_const_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_const")
 
 ///|
 /// `Taylor_interval.derivative_const`
 pub fn derivative_const_v2() -> @kernel.Thm {
-  derivative_const_v2_c.get()
+  thm_store.get("derivative_const#v2")
 }
 
 ///|
 /// derivative_abs_pos
 fn step_153() -> Unit raise {
-  derivative_abs_pos_v2_c.set(@sections.finalize_theorem(derivative_abs_pos_v1()))
+  thm_store.set("derivative_abs_pos#v2", @sections.finalize_theorem(derivative_abs_pos_v1()))
 }
-
-///|
-let derivative_abs_pos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_abs_pos`
 pub fn derivative_abs_pos_v2() -> @kernel.Thm {
-  derivative_abs_pos_v2_c.get()
+  thm_store.get("derivative_abs_pos#v2")
 }
 
 ///|
 /// derivative_abs_neg
 fn step_154() -> Unit raise {
-  derivative_abs_neg_v2_c.set(@sections.finalize_theorem(derivative_abs_neg_v1()))
+  thm_store.set("derivative_abs_neg#v2", @sections.finalize_theorem(derivative_abs_neg_v1()))
 }
-
-///|
-let derivative_abs_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_abs_neg`
 pub fn derivative_abs_neg_v2() -> @kernel.Thm {
-  derivative_abs_neg_v2_c.get()
+  thm_store.get("derivative_abs_neg#v2")
 }
 
 ///|
 /// derivative_pow_x
 fn step_155() -> Unit raise {
-  derivative_pow_x_v2_c.set(@sections.finalize_theorem(derivative_pow_x_v1()))
+  thm_store.set("derivative_pow_x#v2", @sections.finalize_theorem(derivative_pow_x_v1()))
 }
-
-///|
-let derivative_pow_x_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow_x")
 
 ///|
 /// `Taylor_interval.derivative_pow_x`
 pub fn derivative_pow_x_v2() -> @kernel.Thm {
-  derivative_pow_x_v2_c.get()
+  thm_store.get("derivative_pow_x#v2")
 }
 
 ///|
 /// derivative_pow2_x
 fn step_156() -> Unit raise {
-  derivative_pow2_x_v2_c.set(@sections.finalize_theorem(derivative_pow2_x_v1()))
+  thm_store.set("derivative_pow2_x#v2", @sections.finalize_theorem(derivative_pow2_x_v1()))
 }
-
-///|
-let derivative_pow2_x_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow2_x")
 
 ///|
 /// `Taylor_interval.derivative_pow2_x`
 pub fn derivative_pow2_x_v2() -> @kernel.Thm {
-  derivative_pow2_x_v2_c.get()
+  thm_store.get("derivative_pow2_x#v2")
 }
 
 ///|
 /// derivative_pow3_x
 fn step_157() -> Unit raise {
-  derivative_pow3_x_v2_c.set(@sections.finalize_theorem(derivative_pow3_x_v1()))
+  thm_store.set("derivative_pow3_x#v2", @sections.finalize_theorem(derivative_pow3_x_v1()))
 }
-
-///|
-let derivative_pow3_x_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow3_x")
 
 ///|
 /// `Taylor_interval.derivative_pow3_x`
 pub fn derivative_pow3_x_v2() -> @kernel.Thm {
-  derivative_pow3_x_v2_c.get()
+  thm_store.get("derivative_pow3_x#v2")
 }
 
 ///|
 /// derivative_inv
 fn step_158() -> Unit raise {
-  derivative_inv_v2_c.set(@sections.finalize_theorem(derivative_inv_v1()))
+  thm_store.set("derivative_inv#v2", @sections.finalize_theorem(derivative_inv_v1()))
 }
-
-///|
-let derivative_inv_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_inv")
 
 ///|
 /// `Taylor_interval.derivative_inv`
 pub fn derivative_inv_v2() -> @kernel.Thm {
-  derivative_inv_v2_c.get()
+  thm_store.get("derivative_inv#v2")
 }
 
 ///|
 /// derivative_atn
 fn step_159() -> Unit raise {
-  derivative_atn_v2_c.set(@sections.finalize_theorem(derivative_atn_v1()))
+  thm_store.set("derivative_atn#v2", @sections.finalize_theorem(derivative_atn_v1()))
 }
-
-///|
-let derivative_atn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_atn")
 
 ///|
 /// `Taylor_interval.derivative_atn`
 pub fn derivative_atn_v2() -> @kernel.Thm {
-  derivative_atn_v2_c.get()
+  thm_store.get("derivative_atn#v2")
 }
 
 ///|
 /// derivative_exp
 fn step_160() -> Unit raise {
-  derivative_exp_v2_c.set(@sections.finalize_theorem(derivative_exp_v1()))
+  thm_store.set("derivative_exp#v2", @sections.finalize_theorem(derivative_exp_v1()))
 }
-
-///|
-let derivative_exp_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_exp")
 
 ///|
 /// `Taylor_interval.derivative_exp`
 pub fn derivative_exp_v2() -> @kernel.Thm {
-  derivative_exp_v2_c.get()
+  thm_store.get("derivative_exp#v2")
 }
 
 ///|
 /// derivative_log
 fn step_161() -> Unit raise {
-  derivative_log_v2_c.set(@sections.finalize_theorem(derivative_log_v1()))
+  thm_store.set("derivative_log#v2", @sections.finalize_theorem(derivative_log_v1()))
 }
-
-///|
-let derivative_log_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_log")
 
 ///|
 /// `Taylor_interval.derivative_log`
 pub fn derivative_log_v2() -> @kernel.Thm {
-  derivative_log_v2_c.get()
+  thm_store.get("derivative_log#v2")
 }
 
 ///|
 /// derivative_sin
 fn step_162() -> Unit raise {
-  derivative_sin_v2_c.set(@sections.finalize_theorem(derivative_sin_v1()))
+  thm_store.set("derivative_sin#v2", @sections.finalize_theorem(derivative_sin_v1()))
 }
-
-///|
-let derivative_sin_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sin")
 
 ///|
 /// `Taylor_interval.derivative_sin`
 pub fn derivative_sin_v2() -> @kernel.Thm {
-  derivative_sin_v2_c.get()
+  thm_store.get("derivative_sin#v2")
 }
 
 ///|
 /// derivative_cos
 fn step_163() -> Unit raise {
-  derivative_cos_v2_c.set(@sections.finalize_theorem(derivative_cos_v1()))
+  thm_store.set("derivative_cos#v2", @sections.finalize_theorem(derivative_cos_v1()))
 }
-
-///|
-let derivative_cos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_cos")
 
 ///|
 /// `Taylor_interval.derivative_cos`
 pub fn derivative_cos_v2() -> @kernel.Thm {
-  derivative_cos_v2_c.get()
+  thm_store.get("derivative_cos#v2")
 }
 
 ///|
 /// derivative_asn
 fn step_164() -> Unit raise {
-  derivative_asn_v2_c.set(@sections.finalize_theorem(derivative_asn_v1()))
+  thm_store.set("derivative_asn#v2", @sections.finalize_theorem(derivative_asn_v1()))
 }
-
-///|
-let derivative_asn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_asn")
 
 ///|
 /// `Taylor_interval.derivative_asn`
 pub fn derivative_asn_v2() -> @kernel.Thm {
-  derivative_asn_v2_c.get()
+  thm_store.get("derivative_asn#v2")
 }
 
 ///|
 /// derivative_acs
 fn step_165() -> Unit raise {
-  derivative_acs_v2_c.set(@sections.finalize_theorem(derivative_acs_v1()))
+  thm_store.set("derivative_acs#v2", @sections.finalize_theorem(derivative_acs_v1()))
 }
-
-///|
-let derivative_acs_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_acs")
 
 ///|
 /// `Taylor_interval.derivative_acs`
 pub fn derivative_acs_v2() -> @kernel.Thm {
-  derivative_acs_v2_c.get()
+  thm_store.get("derivative_acs#v2")
 }
 
 ///|
 /// derivative_sqrt
 fn step_166() -> Unit raise {
-  derivative_sqrt_v2_c.set(@sections.finalize_theorem(derivative_sqrt_v1()))
+  thm_store.set("derivative_sqrt#v2", @sections.finalize_theorem(derivative_sqrt_v1()))
 }
-
-///|
-let derivative_sqrt_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_sqrt`
 pub fn derivative_sqrt_v2() -> @kernel.Thm {
-  derivative_sqrt_v2_c.get()
+  thm_store.get("derivative_sqrt#v2")
 }
 
 ///|
 /// derivative_matan
 fn step_167() -> Unit raise {
-  derivative_matan_v2_c.set(@sections.finalize_theorem(derivative_matan_v1()))
+  thm_store.set("derivative_matan#v2", @sections.finalize_theorem(derivative_matan_v1()))
 }
-
-///|
-let derivative_matan_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_matan")
 
 ///|
 /// `Taylor_interval.derivative_matan`
 pub fn derivative_matan_v2() -> @kernel.Thm {
-  derivative_matan_v2_c.get()
+  thm_store.get("derivative_matan#v2")
 }
 
 ///|
 /// matan_differentiable
 fn step_168() -> Unit raise {
-  matan_differentiable_v2_c.set(@sections.finalize_theorem(matan_differentiable_v1()))
+  thm_store.set("matan_differentiable#v2", @sections.finalize_theorem(matan_differentiable_v1()))
 }
-
-///|
-let matan_differentiable_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_differentiable")
 
 ///|
 /// `Taylor_interval.matan_differentiable`
 pub fn matan_differentiable_v2() -> @kernel.Thm {
-  matan_differentiable_v2_c.get()
+  thm_store.get("matan_differentiable#v2")
 }
 
 ///|
 /// derivative_composition
 fn step_169() -> Unit raise {
-  derivative_composition_v2_c.set(@sections.finalize_theorem(derivative_composition_v1()))
+  thm_store.set("derivative_composition#v2", @sections.finalize_theorem(derivative_composition_v1()))
 }
-
-///|
-let derivative_composition_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_composition")
 
 ///|
 /// `Taylor_interval.derivative_composition`
 pub fn derivative_composition_v2() -> @kernel.Thm {
-  derivative_composition_v2_c.get()
+  thm_store.get("derivative_composition#v2")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_INV
 fn step_170() -> Unit raise {
-  real_differentiable_at_inv_v3_c.set(@sections.finalize_theorem(real_differentiable_at_inv_v2()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_INV#v3", @sections.finalize_theorem(real_differentiable_at_inv_v2()))
 }
-
-///|
-let real_differentiable_at_inv_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_INV")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_INV`
 pub fn real_differentiable_at_inv_v3() -> @kernel.Thm {
-  real_differentiable_at_inv_v3_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_INV#v3")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_POS
 fn step_171() -> Unit raise {
-  real_differentiable_at_abs_pos_v3_c.set(@sections.finalize_theorem(real_differentiable_at_abs_pos_v2()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_POS#v3", @sections.finalize_theorem(real_differentiable_at_abs_pos_v2()))
 }
-
-///|
-let real_differentiable_at_abs_pos_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_POS")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_POS`
 pub fn real_differentiable_at_abs_pos_v3() -> @kernel.Thm {
-  real_differentiable_at_abs_pos_v3_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_POS#v3")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_NEG
 fn step_172() -> Unit raise {
-  real_differentiable_at_abs_neg_v3_c.set(@sections.finalize_theorem(real_differentiable_at_abs_neg_v2()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_NEG#v3", @sections.finalize_theorem(real_differentiable_at_abs_neg_v2()))
 }
-
-///|
-let real_differentiable_at_abs_neg_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_NEG")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_NEG`
 pub fn real_differentiable_at_abs_neg_v3() -> @kernel.Thm {
-  real_differentiable_at_abs_neg_v3_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_NEG#v3")
 }
 
 ///|
 /// derivative_compose_abs_pos
 fn step_173() -> Unit raise {
-  derivative_compose_abs_pos_v3_c.set(@sections.finalize_theorem(derivative_compose_abs_pos_v2()))
+  thm_store.set("derivative_compose_abs_pos#v3", @sections.finalize_theorem(derivative_compose_abs_pos_v2()))
 }
-
-///|
-let derivative_compose_abs_pos_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_pos`
 pub fn derivative_compose_abs_pos_v3() -> @kernel.Thm {
-  derivative_compose_abs_pos_v3_c.get()
+  thm_store.get("derivative_compose_abs_pos#v3")
 }
 
 ///|
 /// derivative_compose_abs_neg
 fn step_174() -> Unit raise {
-  derivative_compose_abs_neg_v3_c.set(@sections.finalize_theorem(derivative_compose_abs_neg_v2()))
+  thm_store.set("derivative_compose_abs_neg#v3", @sections.finalize_theorem(derivative_compose_abs_neg_v2()))
 }
-
-///|
-let derivative_compose_abs_neg_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_neg`
 pub fn derivative_compose_abs_neg_v3() -> @kernel.Thm {
-  derivative_compose_abs_neg_v3_c.get()
+  thm_store.get("derivative_compose_abs_neg#v3")
 }
 
 ///|
 /// derivative_compose_pow
 fn step_175() -> Unit raise {
-  derivative_compose_pow_v3_c.set(@sections.finalize_theorem(derivative_compose_pow_v2()))
+  thm_store.set("derivative_compose_pow#v3", @sections.finalize_theorem(derivative_compose_pow_v2()))
 }
-
-///|
-let derivative_compose_pow_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow`
 pub fn derivative_compose_pow_v3() -> @kernel.Thm {
-  derivative_compose_pow_v3_c.get()
+  thm_store.get("derivative_compose_pow#v3")
 }
 
 ///|
 /// derivative_compose_pow2
 fn step_176() -> Unit raise {
-  derivative_compose_pow2_v3_c.set(@sections.finalize_theorem(derivative_compose_pow2_v2()))
+  thm_store.set("derivative_compose_pow2#v3", @sections.finalize_theorem(derivative_compose_pow2_v2()))
 }
-
-///|
-let derivative_compose_pow2_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow2`
 pub fn derivative_compose_pow2_v3() -> @kernel.Thm {
-  derivative_compose_pow2_v3_c.get()
+  thm_store.get("derivative_compose_pow2#v3")
 }
 
 ///|
 /// derivative_compose_pow3
 fn step_177() -> Unit raise {
-  derivative_compose_pow3_v3_c.set(@sections.finalize_theorem(derivative_compose_pow3_v2()))
+  thm_store.set("derivative_compose_pow3#v3", @sections.finalize_theorem(derivative_compose_pow3_v2()))
 }
-
-///|
-let derivative_compose_pow3_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow3`
 pub fn derivative_compose_pow3_v3() -> @kernel.Thm {
-  derivative_compose_pow3_v3_c.get()
+  thm_store.get("derivative_compose_pow3#v3")
 }
 
 ///|
 /// derivative_compose_atn
 fn step_178() -> Unit raise {
-  derivative_compose_atn_v3_c.set(@sections.finalize_theorem(derivative_compose_atn_v2()))
+  thm_store.set("derivative_compose_atn#v3", @sections.finalize_theorem(derivative_compose_atn_v2()))
 }
-
-///|
-let derivative_compose_atn_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.derivative_compose_atn`
 pub fn derivative_compose_atn_v3() -> @kernel.Thm {
-  derivative_compose_atn_v3_c.get()
+  thm_store.get("derivative_compose_atn#v3")
 }
 
 ///|
 /// derivative_compose_exp
 fn step_179() -> Unit raise {
-  derivative_compose_exp_v3_c.set(@sections.finalize_theorem(derivative_compose_exp_v2()))
+  thm_store.set("derivative_compose_exp#v3", @sections.finalize_theorem(derivative_compose_exp_v2()))
 }
-
-///|
-let derivative_compose_exp_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.derivative_compose_exp`
 pub fn derivative_compose_exp_v3() -> @kernel.Thm {
-  derivative_compose_exp_v3_c.get()
+  thm_store.get("derivative_compose_exp#v3")
 }
 
 ///|
 /// derivative_compose_log
 fn step_180() -> Unit raise {
-  derivative_compose_log_v3_c.set(@sections.finalize_theorem(derivative_compose_log_v2()))
+  thm_store.set("derivative_compose_log#v3", @sections.finalize_theorem(derivative_compose_log_v2()))
 }
-
-///|
-let derivative_compose_log_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_log")
 
 ///|
 /// `Taylor_interval.derivative_compose_log`
 pub fn derivative_compose_log_v3() -> @kernel.Thm {
-  derivative_compose_log_v3_c.get()
+  thm_store.get("derivative_compose_log#v3")
 }
 
 ///|
 /// derivative_compose_cos
 fn step_181() -> Unit raise {
-  derivative_compose_cos_v3_c.set(@sections.finalize_theorem(derivative_compose_cos_v2()))
+  thm_store.set("derivative_compose_cos#v3", @sections.finalize_theorem(derivative_compose_cos_v2()))
 }
-
-///|
-let derivative_compose_cos_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.derivative_compose_cos`
 pub fn derivative_compose_cos_v3() -> @kernel.Thm {
-  derivative_compose_cos_v3_c.get()
+  thm_store.get("derivative_compose_cos#v3")
 }
 
 ///|
 /// derivative_compose_sin
 fn step_182() -> Unit raise {
-  derivative_compose_sin_v3_c.set(@sections.finalize_theorem(derivative_compose_sin_v2()))
+  thm_store.set("derivative_compose_sin#v3", @sections.finalize_theorem(derivative_compose_sin_v2()))
 }
-
-///|
-let derivative_compose_sin_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.derivative_compose_sin`
 pub fn derivative_compose_sin_v3() -> @kernel.Thm {
-  derivative_compose_sin_v3_c.get()
+  thm_store.get("derivative_compose_sin#v3")
 }
 
 ///|
 /// derivative_compose_inv
 fn step_183() -> Unit raise {
-  derivative_compose_inv_v3_c.set(@sections.finalize_theorem(derivative_compose_inv_v2()))
+  thm_store.set("derivative_compose_inv#v3", @sections.finalize_theorem(derivative_compose_inv_v2()))
 }
-
-///|
-let derivative_compose_inv_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.derivative_compose_inv`
 pub fn derivative_compose_inv_v3() -> @kernel.Thm {
-  derivative_compose_inv_v3_c.get()
+  thm_store.get("derivative_compose_inv#v3")
 }
 
 ///|
 /// derivative_compose_sqrt
 fn step_184() -> Unit raise {
-  derivative_compose_sqrt_v3_c.set(@sections.finalize_theorem(derivative_compose_sqrt_v2()))
+  thm_store.set("derivative_compose_sqrt#v3", @sections.finalize_theorem(derivative_compose_sqrt_v2()))
 }
-
-///|
-let derivative_compose_sqrt_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_compose_sqrt`
 pub fn derivative_compose_sqrt_v3() -> @kernel.Thm {
-  derivative_compose_sqrt_v3_c.get()
+  thm_store.get("derivative_compose_sqrt#v3")
 }
 
 ///|
 /// derivative_compose_acs
 fn step_185() -> Unit raise {
-  derivative_compose_acs_v3_c.set(@sections.finalize_theorem(derivative_compose_acs_v2()))
+  thm_store.set("derivative_compose_acs#v3", @sections.finalize_theorem(derivative_compose_acs_v2()))
 }
-
-///|
-let derivative_compose_acs_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.derivative_compose_acs`
 pub fn derivative_compose_acs_v3() -> @kernel.Thm {
-  derivative_compose_acs_v3_c.get()
+  thm_store.get("derivative_compose_acs#v3")
 }
 
 ///|
 /// derivative_compose_asn
 fn step_186() -> Unit raise {
-  derivative_compose_asn_v3_c.set(@sections.finalize_theorem(derivative_compose_asn_v2()))
+  thm_store.set("derivative_compose_asn#v3", @sections.finalize_theorem(derivative_compose_asn_v2()))
 }
-
-///|
-let derivative_compose_asn_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.derivative_compose_asn`
 pub fn derivative_compose_asn_v3() -> @kernel.Thm {
-  derivative_compose_asn_v3_c.get()
+  thm_store.get("derivative_compose_asn#v3")
 }
 
 ///|
 /// derivative_compose_matan
 fn step_187() -> Unit raise {
-  derivative_compose_matan_v3_c.set(@sections.finalize_theorem(derivative_compose_matan_v2()))
+  thm_store.set("derivative_compose_matan#v3", @sections.finalize_theorem(derivative_compose_matan_v2()))
 }
-
-///|
-let derivative_compose_matan_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.derivative_compose_matan`
 pub fn derivative_compose_matan_v3() -> @kernel.Thm {
-  derivative_compose_matan_v3_c.get()
+  thm_store.get("derivative_compose_matan#v3")
 }
 
 ///|
 /// derivative_scale
 fn step_188() -> Unit raise {
-  derivative_scale_v1_c.set(@sections.finalize_theorem(derivative_scale()))
+  thm_store.set("derivative_scale#v1", @sections.finalize_theorem(derivative_scale()))
 }
-
-///|
-let derivative_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_scale")
 
 ///|
 /// `Taylor_interval.derivative_scale`
 pub fn derivative_scale_v1() -> @kernel.Thm {
-  derivative_scale_v1_c.get()
+  thm_store.get("derivative_scale#v1")
 }
 
 ///|
 /// derivative_neg
 fn step_189() -> Unit raise {
-  derivative_neg_v1_c.set(@sections.finalize_theorem(derivative_neg()))
+  thm_store.set("derivative_neg#v1", @sections.finalize_theorem(derivative_neg()))
 }
-
-///|
-let derivative_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_neg")
 
 ///|
 /// `Taylor_interval.derivative_neg`
 pub fn derivative_neg_v1() -> @kernel.Thm {
-  derivative_neg_v1_c.get()
+  thm_store.get("derivative_neg#v1")
 }
 
 ///|
 /// derivative_pow
 fn step_190() -> Unit raise {
-  derivative_pow_v1_c.set(@sections.finalize_theorem(derivative_pow()))
+  thm_store.set("derivative_pow#v1", @sections.finalize_theorem(derivative_pow()))
 }
-
-///|
-let derivative_pow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow")
 
 ///|
 /// `Taylor_interval.derivative_pow`
 pub fn derivative_pow_v1() -> @kernel.Thm {
-  derivative_pow_v1_c.get()
+  thm_store.get("derivative_pow#v1")
 }
 
 ///|
 /// derivative_add
 fn step_191() -> Unit raise {
-  derivative_add_v1_c.set(@sections.finalize_theorem(derivative_add()))
+  thm_store.set("derivative_add#v1", @sections.finalize_theorem(derivative_add()))
 }
-
-///|
-let derivative_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_add")
 
 ///|
 /// `Taylor_interval.derivative_add`
 pub fn derivative_add_v1() -> @kernel.Thm {
-  derivative_add_v1_c.get()
+  thm_store.get("derivative_add#v1")
 }
 
 ///|
 /// derivative_mul
 fn step_192() -> Unit raise {
-  derivative_mul_v1_c.set(@sections.finalize_theorem(derivative_mul()))
+  thm_store.set("derivative_mul#v1", @sections.finalize_theorem(derivative_mul()))
 }
-
-///|
-let derivative_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_mul")
 
 ///|
 /// `Taylor_interval.derivative_mul`
 pub fn derivative_mul_v1() -> @kernel.Thm {
-  derivative_mul_v1_c.get()
+  thm_store.get("derivative_mul#v1")
 }
 
 ///|
 /// derivative_sub
 fn step_193() -> Unit raise {
-  derivative_sub_v1_c.set(@sections.finalize_theorem(derivative_sub()))
+  thm_store.set("derivative_sub#v1", @sections.finalize_theorem(derivative_sub()))
 }
-
-///|
-let derivative_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sub")
 
 ///|
 /// `Taylor_interval.derivative_sub`
 pub fn derivative_sub_v1() -> @kernel.Thm {
-  derivative_sub_v1_c.get()
+  thm_store.get("derivative_sub#v1")
 }
 
 ///|
 /// derivative_div
 fn step_194() -> Unit raise {
-  derivative_div_v1_c.set(@sections.finalize_theorem(derivative_div()))
+  thm_store.set("derivative_div#v1", @sections.finalize_theorem(derivative_div()))
 }
-
-///|
-let derivative_div_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_div")
 
 ///|
 /// `Taylor_interval.derivative_div`
 pub fn derivative_div_v1() -> @kernel.Thm {
-  derivative_div_v1_c.get()
+  thm_store.get("derivative_div#v1")
 }
 
 ///|
@@ -5391,16 +4854,13 @@ fn step_197() -> Unit raise {
   let t2603 = @ssreflect.move_(@list.List(["IHm"]))
   let t2604 = @list.List([@tactics.all_tac, @tactics.then_tac(@ssreflect.move_(@list.List(["m"])), t2603)])
   let t2760 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac((x2602 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m", @list.List([])), (x2601 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2601), x2602), @ssreflect.clear_assumption("m")), @ssreflect.elim), t2604), t2605), t2612), t2759, t2758, (x2670 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t2669, x2670), t2757, t2756, t2755, t2754, t2753])
-  differentiable_sum_numseg_c.set(@sections.section_proof(@list.List(["G", "n", "m", "x"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot((n : Num), (m : Num))) → real_differentiable((G : (Num, Real) -> Real)(i), atreal((x : Real)))) → real_differentiable((x : Real) => sum(op_dot_dot(n, m), (i : Num) => G(i, x)), atreal(x))"), t2760))
+  thm_store.set("differentiable_sum_numseg", @sections.section_proof(@list.List(["G", "n", "m", "x"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot((n : Num), (m : Num))) → real_differentiable((G : (Num, Real) -> Real)(i), atreal((x : Real)))) → real_differentiable((x : Real) => sum(op_dot_dot(n, m), (i : Num) => G(i, x)), atreal(x))"), t2760))
 }
-
-///|
-let differentiable_sum_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_sum_numseg")
 
 ///|
 /// `Taylor_interval.differentiable_sum_numseg`
 pub fn differentiable_sum_numseg() -> @kernel.Thm {
-  differentiable_sum_numseg_c.get()
+  thm_store.get("differentiable_sum_numseg")
 }
 
 ///|
@@ -5538,46 +4998,37 @@ fn step_198() -> Unit raise {
   let t2763 = @ssreflect.move_(@list.List(["IHm"]))
   let t2764 = @list.List([@tactics.all_tac, @tactics.then_tac(@ssreflect.move_(@list.List(["m"])), t2763)])
   let t2910 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac((x2762 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("m", @list.List([])), (x2761 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x2761), x2762), @ssreflect.clear_assumption("m")), @ssreflect.elim), t2764), t2765), t2772), t2909, (x2796 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t2795, x2796), t2908, t2907, (x2825 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("IHm", @list.List([])), (x2824 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t2823, x2824), x2825), t2906, t2905, t2904, t2903, t2902])
-  derivative_sum_numseg_c.set(@sections.section_proof(@list.List(["G", "n", "m", "x"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot((n : Num), (m : Num))) → real_differentiable((G : (Num, Real) -> Real)(i), atreal((x : Real)))) → derivative((x : Real) => sum(op_dot_dot(n, m), (i : Num) => G(i, x)), x) == sum(op_dot_dot(n, m), (i : Num) => derivative(G(i), x))"), t2910))
+  thm_store.set("derivative_sum_numseg", @sections.section_proof(@list.List(["G", "n", "m", "x"]), @term_syntax.parse_term("(∀ i : Num, IN(i, op_dot_dot((n : Num), (m : Num))) → real_differentiable((G : (Num, Real) -> Real)(i), atreal((x : Real)))) → derivative((x : Real) => sum(op_dot_dot(n, m), (i : Num) => G(i, x)), x) == sum(op_dot_dot(n, m), (i : Num) => derivative(G(i), x))"), t2910))
 }
-
-///|
-let derivative_sum_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sum_numseg")
 
 ///|
 /// `Taylor_interval.derivative_sum_numseg`
 pub fn derivative_sum_numseg() -> @kernel.Thm {
-  derivative_sum_numseg_c.get()
+  thm_store.get("derivative_sum_numseg")
 }
 
 ///|
 /// differentiable_sum_numseg
 fn step_199() -> Unit raise {
-  differentiable_sum_numseg_v1_c.set(@sections.finalize_theorem(differentiable_sum_numseg()))
+  thm_store.set("differentiable_sum_numseg#v1", @sections.finalize_theorem(differentiable_sum_numseg()))
 }
-
-///|
-let differentiable_sum_numseg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_sum_numseg")
 
 ///|
 /// `Taylor_interval.differentiable_sum_numseg`
 pub fn differentiable_sum_numseg_v1() -> @kernel.Thm {
-  differentiable_sum_numseg_v1_c.get()
+  thm_store.get("differentiable_sum_numseg#v1")
 }
 
 ///|
 /// derivative_sum_numseg
 fn step_200() -> Unit raise {
-  derivative_sum_numseg_v1_c.set(@sections.finalize_theorem(derivative_sum_numseg()))
+  thm_store.set("derivative_sum_numseg#v1", @sections.finalize_theorem(derivative_sum_numseg()))
 }
-
-///|
-let derivative_sum_numseg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sum_numseg")
 
 ///|
 /// `Taylor_interval.derivative_sum_numseg`
 pub fn derivative_sum_numseg_v1() -> @kernel.Thm {
-  derivative_sum_numseg_v1_c.get()
+  thm_store.get("derivative_sum_numseg#v1")
 }
 
 ///|
@@ -5674,16 +5125,13 @@ fn step_202() -> Unit raise {
   let t2912 = @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["open_s"])))
   let t2911 = @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["s"])))
   let t2994 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["dg"])))), t2911), t2912), t2913), t2914), t2993, t2992, t2991])
-  has_real_derivative_local_c.set(@sections.section_proof(@list.List(["f", "g", "x", "g'"]), @term_syntax.parse_term("has_real_derivative((g : (Real) -> Real), (g' : Real), atreal((x : Real))) && (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → (f : (Real) -> Real)(y) == g(y))) → has_real_derivative(f, g', atreal(x))"), t2994))
+  thm_store.set("HAS_REAL_DERIVATIVE_LOCAL", @sections.section_proof(@list.List(["f", "g", "x", "g'"]), @term_syntax.parse_term("has_real_derivative((g : (Real) -> Real), (g' : Real), atreal((x : Real))) && (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → (f : (Real) -> Real)(y) == g(y))) → has_real_derivative(f, g', atreal(x))"), t2994))
 }
-
-///|
-let has_real_derivative_local_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_LOCAL")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_LOCAL`
 pub fn has_real_derivative_local() -> @kernel.Thm {
-  has_real_derivative_local_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_LOCAL")
 }
 
 ///|
@@ -5735,16 +5183,13 @@ fn step_203() -> Unit raise {
     }
   })
   let t3040 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3000 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t2999, x3000)), @tactics.all_tac), t3001), t3002), t3003), t3004), t3005), t3006), t3039, t3038])
-  differentiable_local_c.set(@sections.section_proof(@list.List(["f", "g", "x", "s"]), @term_syntax.parse_term("real_differentiable((g : (Real) -> Real), atreal((x : Real))) && real_open((s : (Real) -> Bool)) && IN(x, s) && (∀ y : Real, IN(y, s) → (f : (Real) -> Real)(y) == g(y)) → real_differentiable(f, atreal(x))"), t3040))
+  thm_store.set("differentiable_local", @sections.section_proof(@list.List(["f", "g", "x", "s"]), @term_syntax.parse_term("real_differentiable((g : (Real) -> Real), atreal((x : Real))) && real_open((s : (Real) -> Bool)) && IN(x, s) && (∀ y : Real, IN(y, s) → (f : (Real) -> Real)(y) == g(y)) → real_differentiable(f, atreal(x))"), t3040))
 }
-
-///|
-let differentiable_local_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_local")
 
 ///|
 /// `Taylor_interval.differentiable_local`
 pub fn differentiable_local() -> @kernel.Thm {
-  differentiable_local_c.get()
+  thm_store.get("differentiable_local")
 }
 
 ///|
@@ -6005,16 +5450,13 @@ fn step_209() -> Unit raise {
   })
   let t3056 = @tactics.then_tac(@tactics.then_tac((x3048 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t3047, x3048), (x3054 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong", @list.List([nth_diff_strong()])), t3053, x3054)), t3055)
   let t3280 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x3042 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x3041 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3041), x3042), @ssreflect.clear_assumption("df")), @tactics.beta_tac), t3056), t3279, t3278, t3277, t3276, t3275, t3274, t3273, t3272, t3271, t3270, t3269, t3268])
-  nth_derivative_scale_strong_c.set(@sections.section_proof(@list.List(["c", "i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (c : Real) * (f : (Real) -> Real)(y), y) == c * nth_derivative(i, f, y)))"), t3280))
+  thm_store.set("nth_derivative_scale_strong", @sections.section_proof(@list.List(["c", "i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (c : Real) * (f : (Real) -> Real)(y), y) == c * nth_derivative(i, f, y)))"), t3280))
 }
-
-///|
-let nth_derivative_scale_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale_strong`
 pub fn nth_derivative_scale_strong() -> @kernel.Thm {
-  nth_derivative_scale_strong_c.get()
+  thm_store.get("nth_derivative_scale_strong")
 }
 
 ///|
@@ -6273,16 +5715,13 @@ fn step_210() -> Unit raise {
       }
     }, x3295)))
   })), t3296), t3534, t3533, t3532, t3531, t3530, t3529, (x3348 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("S", @list.List([])), t3347, x3348), t3528, t3527, t3526, t3525, t3524, t3523, t3522, t3521, t3520, t3519])
-  nth_derivative_scale_strong_all_c.set(@sections.section_proof(@list.List(["c", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (c : Real) * (f : (Real) -> Real)(y), y) == c * nth_derivative(i, f, y)))"), t3535))
+  thm_store.set("nth_derivative_scale_strong_all", @sections.section_proof(@list.List(["c", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (c : Real) * (f : (Real) -> Real)(y), y) == c * nth_derivative(i, f, y)))"), t3535))
 }
-
-///|
-let nth_derivative_scale_strong_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale_strong_all`
 pub fn nth_derivative_scale_strong_all() -> @kernel.Thm {
-  nth_derivative_scale_strong_all_c.get()
+  thm_store.get("nth_derivative_scale_strong_all")
 }
 
 ///|
@@ -6331,16 +5770,13 @@ fn step_211() -> Unit raise {
   })
   let t3536 = @ssreflect.move_(@list.List(["i_le_n"]))
   let t3575 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t3536), t3574, t3573, t3572])
-  nth_derivative_scale_c.set(@sections.section_proof(@list.List(["c", "i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (c : Real) * (f : (Real) -> Real)(x), x) == c * nth_derivative(i, f, x)"), t3575))
+  thm_store.set("nth_derivative_scale", @sections.section_proof(@list.List(["c", "i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (c : Real) * (f : (Real) -> Real)(x), x) == c * nth_derivative(i, f, x)"), t3575))
 }
-
-///|
-let nth_derivative_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale`
 pub fn nth_derivative_scale() -> @kernel.Thm {
-  nth_derivative_scale_c.get()
+  thm_store.get("nth_derivative_scale")
 }
 
 ///|
@@ -6576,16 +6012,13 @@ fn step_212() -> Unit raise {
   })
   let t3605 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3583 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t3582, x3583)), t3590), t3597), t3604)
   let t3819 = @list.List([@tactics.then_tac(@tactics.then_tac((x3577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x3576 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3576), x3577), @tactics.beta_tac), t3605), t3818, t3817, t3816, t3815, t3814, t3813, t3812, t3811, t3810, t3809, t3808, t3807])
-  nth_diff_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (c : Real) * (f : (Real) -> Real)(x))"), t3819))
+  thm_store.set("nth_diff_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (c : Real) * (f : (Real) -> Real)(x))"), t3819))
 }
-
-///|
-let nth_diff_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_scale")
 
 ///|
 /// `Taylor_interval.nth_diff_scale`
 pub fn nth_diff_scale() -> @kernel.Thm {
-  nth_diff_scale_c.get()
+  thm_store.get("nth_diff_scale")
 }
 
 ///|
@@ -6869,16 +6302,13 @@ fn step_214() -> Unit raise {
   let t3841 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x3830 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t3829, x3830)), t3837), t3838), t3839), t3840)
   let t3824 = @ssreflect.clear_assumption("df")
   let t4118 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x3821 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dg", @list.List([])), (x3820 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3820), x3821), @ssreflect.clear_assumption("dg")), (x3823 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x3822 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3822), x3823)), t3824), @tactics.beta_tac), t3841), t4117, t4116, t4115, t4114, t4113, t4112, t4111, t4110, t4109, t4108, t4107, t4106, t4105, t4104, t4103])
-  nth_derivative_add_strong_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) + (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) + nth_derivative(i, g, y)))"), t4118))
+  thm_store.set("nth_derivative_add_strong", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) + (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) + nth_derivative(i, g, y)))"), t4118))
 }
-
-///|
-let nth_derivative_add_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_add_strong`
 pub fn nth_derivative_add_strong() -> @kernel.Thm {
-  nth_derivative_add_strong_c.get()
+  thm_store.get("nth_derivative_add_strong")
 }
 
 ///|
@@ -7129,16 +6559,13 @@ fn step_215() -> Unit raise {
     }, x4124))
     (x4126 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative_add_strong", @list.List([nth_derivative_add_strong()])), t4125, x4126)
   })), t4127), t4365, t4364, t4363, t4362, t4361, t4360, (x4179 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("S", @list.List([])), t4178, x4179), t4359, t4358, t4357, t4356, t4355, t4354, t4353, t4352, t4351, t4350])
-  nth_derivative_add_strong_all_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) + (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) + nth_derivative(i, g, y)))"), t4366))
+  thm_store.set("nth_derivative_add_strong_all", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) + (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) + nth_derivative(i, g, y)))"), t4366))
 }
-
-///|
-let nth_derivative_add_strong_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_add_strong_all`
 pub fn nth_derivative_add_strong_all() -> @kernel.Thm {
-  nth_derivative_add_strong_all_c.get()
+  thm_store.get("nth_derivative_add_strong_all")
 }
 
 ///|
@@ -7178,16 +6605,13 @@ fn step_216() -> Unit raise {
   })
   let t4367 = @ssreflect.move_(@list.List(["i_le_n"]))
   let t4398 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t4367), t4397, t4396, t4395])
-  nth_derivative_add_v1_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x), x) == nth_derivative(i, f, x) + nth_derivative(i, g, x)"), t4398))
+  thm_store.set("nth_derivative_add#v1", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x), x) == nth_derivative(i, f, x) + nth_derivative(i, g, x)"), t4398))
 }
-
-///|
-let nth_derivative_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add")
 
 ///|
 /// `Taylor_interval.nth_derivative_add`
 pub fn nth_derivative_add_v1() -> @kernel.Thm {
-  nth_derivative_add_v1_c.get()
+  thm_store.get("nth_derivative_add#v1")
 }
 
 ///|
@@ -7457,16 +6881,13 @@ fn step_217() -> Unit raise {
   })
   let t4681 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x4408 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t4407, x4408)), t4415), t4422), t4429)
   let t4682 = @list.List([@tactics.then_tac(@tactics.then_tac((x4400 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dg", @list.List([])), (x4399 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x4399), x4400), (x4402 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x4401 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x4401), x4402)), @tactics.beta_tac), t4681, t4680, t4679, t4678, t4677, t4676, t4675, t4674, t4673, t4672, t4671, t4670, t4669, t4668, t4667])
-  nth_diff_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x))"), t4682))
+  thm_store.set("nth_diff_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x))"), t4682))
 }
-
-///|
-let nth_diff_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_add")
 
 ///|
 /// `Taylor_interval.nth_diff_add`
 pub fn nth_diff_add() -> @kernel.Thm {
-  nth_diff_add_c.get()
+  thm_store.get("nth_diff_add")
 }
 
 ///|
@@ -7744,16 +7165,13 @@ fn step_218() -> Unit raise {
   let t4704 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x4693 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t4692, x4693)), t4700), t4701), t4702), t4703)
   let t4687 = @ssreflect.clear_assumption("df")
   let t4981 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x4684 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dg", @list.List([])), (x4683 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x4683), x4684), @ssreflect.clear_assumption("dg")), (x4686 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x4685 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x4685), x4686)), t4687), @tactics.beta_tac), t4704), t4980, t4979, t4978, t4977, t4976, t4975, t4974, t4973, t4972, t4971, t4970, t4969, t4968, t4967, t4966])
-  nth_derivative_sub_strong_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) - (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) - nth_derivative(i, g, y)))"), t4981))
+  thm_store.set("nth_derivative_sub_strong", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) - (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) - nth_derivative(i, g, y)))"), t4981))
 }
-
-///|
-let nth_derivative_sub_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub_strong`
 pub fn nth_derivative_sub_strong() -> @kernel.Thm {
-  nth_derivative_sub_strong_c.get()
+  thm_store.get("nth_derivative_sub_strong")
 }
 
 ///|
@@ -8004,16 +7422,13 @@ fn step_219() -> Unit raise {
     }, x4987))
     (x4989 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative_sub_strong", @list.List([nth_derivative_sub_strong()])), t4988, x4989)
   })), t4990), t5228, t5227, t5226, t5225, t5224, t5223, (x5042 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("S", @list.List([])), t5041, x5042), t5222, t5221, t5220, t5219, t5218, t5217, t5216, t5215, t5214, t5213])
-  nth_derivative_sub_strong_all_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) - (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) - nth_derivative(i, g, y)))"), t5229))
+  thm_store.set("nth_derivative_sub_strong_all", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) - (g : (Real) -> Real)(y), y) == nth_derivative(i, f, y) - nth_derivative(i, g, y)))"), t5229))
 }
-
-///|
-let nth_derivative_sub_strong_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub_strong_all`
 pub fn nth_derivative_sub_strong_all() -> @kernel.Thm {
-  nth_derivative_sub_strong_all_c.get()
+  thm_store.get("nth_derivative_sub_strong_all")
 }
 
 ///|
@@ -8053,16 +7468,13 @@ fn step_220() -> Unit raise {
   })
   let t5230 = @ssreflect.move_(@list.List(["i_le_n"]))
   let t5261 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t5230), t5260, t5259, t5258])
-  nth_derivative_sub_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x), x) == nth_derivative(i, f, x) - nth_derivative(i, g, x)"), t5261))
+  thm_store.set("nth_derivative_sub", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x), x) == nth_derivative(i, f, x) - nth_derivative(i, g, x)"), t5261))
 }
-
-///|
-let nth_derivative_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub`
 pub fn nth_derivative_sub() -> @kernel.Thm {
-  nth_derivative_sub_c.get()
+  thm_store.get("nth_derivative_sub")
 }
 
 ///|
@@ -8332,16 +7744,13 @@ fn step_221() -> Unit raise {
   })
   let t5544 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x5271 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t5270, x5271)), t5278), t5285), t5292)
   let t5545 = @list.List([@tactics.then_tac(@tactics.then_tac((x5263 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dg", @list.List([])), (x5262 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x5262), x5263), (x5265 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x5264 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x5264), x5265)), @tactics.beta_tac), t5544, t5543, t5542, t5541, t5540, t5539, t5538, t5537, t5536, t5535, t5534, t5533, t5532, t5531, t5530])
-  nth_diff_sub_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x))"), t5545))
+  thm_store.set("nth_diff_sub", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x))"), t5545))
 }
-
-///|
-let nth_diff_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_sub")
 
 ///|
 /// `Taylor_interval.nth_diff_sub`
 pub fn nth_diff_sub() -> @kernel.Thm {
-  nth_diff_sub_c.get()
+  thm_store.get("nth_diff_sub")
 }
 
 ///|
@@ -9109,16 +8518,13 @@ fn step_222() -> Unit raise {
   let t5567 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x5556 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t5555, x5556)), t5563), t5564), t5565), t5566)
   let t5550 = @ssreflect.clear_assumption("df")
   let t6390 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x5547 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dg", @list.List([])), (x5546 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x5546), x5547), @ssreflect.clear_assumption("dg")), (x5549 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x5548 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x5548), x5549)), t5550), @tactics.beta_tac), t5567), t6389, t6388, t6387, t6386, t6385, t6384, t6383, t6382, t6381, t6380, t6379, t6378, t6377, (x5787 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), @ssreflect.split_tac, x5787), t6376, t6375, t6374, t6373, t6372, t6371, t6370, t6369, t6368, t6367, t6366, t6365, t6364, t6363, t6362, t6361, t6360, t6359, t6358, t6357, t6356, t6355, t6354, t6353, t6352, t6351, t6350, t6349, t6348, t6347, t6346, t6345, t6344, t6343, t6342])
-  nth_derivative_mul_strong_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) * (g : (Real) -> Real)(y), y) == sum(op_dot_dot(0, i), (k : Num) => real_of_num(binom((i, k))) * (nth_derivative(k, f, y) * nth_derivative(i - k, g, y)))))"), t6390))
+  thm_store.set("nth_derivative_mul_strong", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) * (g : (Real) -> Real)(y), y) == sum(op_dot_dot(0, i), (k : Num) => real_of_num(binom((i, k))) * (nth_derivative(k, f, y) * nth_derivative(i - k, g, y)))))"), t6390))
 }
-
-///|
-let nth_derivative_mul_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul_strong`
 pub fn nth_derivative_mul_strong() -> @kernel.Thm {
-  nth_derivative_mul_strong_c.get()
+  thm_store.get("nth_derivative_mul_strong")
 }
 
 ///|
@@ -9369,16 +8775,13 @@ fn step_223() -> Unit raise {
     }, x6396))
     (x6398 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative_mul_strong", @list.List([nth_derivative_mul_strong()])), t6397, x6398)
   })), t6399), t6637, t6636, t6635, t6634, t6633, t6632, (x6451 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("S", @list.List([])), t6450, x6451), t6631, t6630, t6629, t6628, t6627, t6626, t6625, t6624, t6623, t6622])
-  nth_derivative_mul_strong_all_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) * (g : (Real) -> Real)(y), y) == sum(op_dot_dot(0, i), (k : Num) => real_of_num(binom((i, k))) * (nth_derivative(k, f, y) * nth_derivative(i - k, g, y)))))"), t6638))
+  thm_store.set("nth_derivative_mul_strong_all", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ i : Num, ∀ y : Real, i <= (n : Num) && IN(y, s) → nth_derivative(i, (y : Real) => (f : (Real) -> Real)(y) * (g : (Real) -> Real)(y), y) == sum(op_dot_dot(0, i), (k : Num) => real_of_num(binom((i, k))) * (nth_derivative(k, f, y) * nth_derivative(i - k, g, y)))))"), t6638))
 }
-
-///|
-let nth_derivative_mul_strong_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul_strong_all`
 pub fn nth_derivative_mul_strong_all() -> @kernel.Thm {
-  nth_derivative_mul_strong_all_c.get()
+  thm_store.get("nth_derivative_mul_strong_all")
 }
 
 ///|
@@ -9418,16 +8821,13 @@ fn step_224() -> Unit raise {
   })
   let t6639 = @ssreflect.move_(@list.List(["i_le_n"]))
   let t6670 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ineq"]))), t6639), t6669, t6668, t6667])
-  nth_derivative_mul_c.set(@sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x), x) == sum(op_dot_dot(0, i), (k : Num) => real_of_num(binom((i, k))) * (nth_derivative(k, f, x) * nth_derivative(i - k, g, x)))"), t6670))
+  thm_store.set("nth_derivative_mul", @sections.section_proof(@list.List(["i", "x"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → (i : Num) <= (n : Num) → nth_derivative(i, (x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x), x) == sum(op_dot_dot(0, i), (k : Num) => real_of_num(binom((i, k))) * (nth_derivative(k, f, x) * nth_derivative(i - k, g, x)))"), t6670))
 }
-
-///|
-let nth_derivative_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul`
 pub fn nth_derivative_mul() -> @kernel.Thm {
-  nth_derivative_mul_c.get()
+  thm_store.get("nth_derivative_mul")
 }
 
 ///|
@@ -9728,256 +9128,205 @@ fn step_225() -> Unit raise {
   })
   let t6988 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x6680 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t6679, x6680)), t6687), t6694), t6701)
   let t6989 = @list.List([@tactics.then_tac(@tactics.then_tac((x6672 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("dg", @list.List([])), (x6671 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x6671), x6672), (x6674 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), (x6673 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x6673), x6674)), @tactics.beta_tac), t6988, t6987, t6986, t6985, t6984, t6983, t6982, t6981, t6980, t6979, t6978, t6977, t6976, t6975, t6974, t6973, t6972, t6971, t6970, t6969])
-  nth_diff_mul_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x))"), t6989))
+  thm_store.set("nth_diff_mul", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x))"), t6989))
 }
-
-///|
-let nth_diff_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_mul")
 
 ///|
 /// `Taylor_interval.nth_diff_mul`
 pub fn nth_diff_mul() -> @kernel.Thm {
-  nth_diff_mul_c.get()
+  thm_store.get("nth_diff_mul")
 }
 
 ///|
 /// nth_derivative_scale_strong
 fn step_226() -> Unit raise {
-  nth_derivative_scale_strong_v1_c.set(@sections.finalize_theorem(nth_derivative_scale_strong()))
+  thm_store.set("nth_derivative_scale_strong#v1", @sections.finalize_theorem(nth_derivative_scale_strong()))
 }
-
-///|
-let nth_derivative_scale_strong_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale_strong`
 pub fn nth_derivative_scale_strong_v1() -> @kernel.Thm {
-  nth_derivative_scale_strong_v1_c.get()
+  thm_store.get("nth_derivative_scale_strong#v1")
 }
 
 ///|
 /// nth_derivative_scale_strong_all
 fn step_227() -> Unit raise {
-  nth_derivative_scale_strong_all_v1_c.set(@sections.finalize_theorem(nth_derivative_scale_strong_all()))
+  thm_store.set("nth_derivative_scale_strong_all#v1", @sections.finalize_theorem(nth_derivative_scale_strong_all()))
 }
-
-///|
-let nth_derivative_scale_strong_all_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale_strong_all`
 pub fn nth_derivative_scale_strong_all_v1() -> @kernel.Thm {
-  nth_derivative_scale_strong_all_v1_c.get()
+  thm_store.get("nth_derivative_scale_strong_all#v1")
 }
 
 ///|
 /// nth_derivative_scale
 fn step_228() -> Unit raise {
-  nth_derivative_scale_v1_c.set(@sections.finalize_theorem(nth_derivative_scale()))
+  thm_store.set("nth_derivative_scale#v1", @sections.finalize_theorem(nth_derivative_scale()))
 }
-
-///|
-let nth_derivative_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale`
 pub fn nth_derivative_scale_v1() -> @kernel.Thm {
-  nth_derivative_scale_v1_c.get()
+  thm_store.get("nth_derivative_scale#v1")
 }
 
 ///|
 /// nth_diff_scale
 fn step_229() -> Unit raise {
-  nth_diff_scale_v1_c.set(@sections.finalize_theorem(nth_diff_scale()))
+  thm_store.set("nth_diff_scale#v1", @sections.finalize_theorem(nth_diff_scale()))
 }
-
-///|
-let nth_diff_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_scale")
 
 ///|
 /// `Taylor_interval.nth_diff_scale`
 pub fn nth_diff_scale_v1() -> @kernel.Thm {
-  nth_diff_scale_v1_c.get()
+  thm_store.get("nth_diff_scale#v1")
 }
 
 ///|
 /// nth_derivative_add_strong
 fn step_230() -> Unit raise {
-  nth_derivative_add_strong_v1_c.set(@sections.finalize_theorem(nth_derivative_add_strong()))
+  thm_store.set("nth_derivative_add_strong#v1", @sections.finalize_theorem(nth_derivative_add_strong()))
 }
-
-///|
-let nth_derivative_add_strong_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_add_strong`
 pub fn nth_derivative_add_strong_v1() -> @kernel.Thm {
-  nth_derivative_add_strong_v1_c.get()
+  thm_store.get("nth_derivative_add_strong#v1")
 }
 
 ///|
 /// nth_derivative_add_strong_all
 fn step_231() -> Unit raise {
-  nth_derivative_add_strong_all_v1_c.set(@sections.finalize_theorem(nth_derivative_add_strong_all()))
+  thm_store.set("nth_derivative_add_strong_all#v1", @sections.finalize_theorem(nth_derivative_add_strong_all()))
 }
-
-///|
-let nth_derivative_add_strong_all_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_add_strong_all`
 pub fn nth_derivative_add_strong_all_v1() -> @kernel.Thm {
-  nth_derivative_add_strong_all_v1_c.get()
+  thm_store.get("nth_derivative_add_strong_all#v1")
 }
 
 ///|
 /// nth_derivative_add
 fn step_232() -> Unit raise {
-  nth_derivative_add_v2_c.set(@sections.finalize_theorem(nth_derivative_add_v1()))
+  thm_store.set("nth_derivative_add#v2", @sections.finalize_theorem(nth_derivative_add_v1()))
 }
-
-///|
-let nth_derivative_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add")
 
 ///|
 /// `Taylor_interval.nth_derivative_add`
 pub fn nth_derivative_add_v2() -> @kernel.Thm {
-  nth_derivative_add_v2_c.get()
+  thm_store.get("nth_derivative_add#v2")
 }
 
 ///|
 /// nth_diff_add
 fn step_233() -> Unit raise {
-  nth_diff_add_v1_c.set(@sections.finalize_theorem(nth_diff_add()))
+  thm_store.set("nth_diff_add#v1", @sections.finalize_theorem(nth_diff_add()))
 }
-
-///|
-let nth_diff_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_add")
 
 ///|
 /// `Taylor_interval.nth_diff_add`
 pub fn nth_diff_add_v1() -> @kernel.Thm {
-  nth_diff_add_v1_c.get()
+  thm_store.get("nth_diff_add#v1")
 }
 
 ///|
 /// nth_derivative_sub_strong
 fn step_234() -> Unit raise {
-  nth_derivative_sub_strong_v1_c.set(@sections.finalize_theorem(nth_derivative_sub_strong()))
+  thm_store.set("nth_derivative_sub_strong#v1", @sections.finalize_theorem(nth_derivative_sub_strong()))
 }
-
-///|
-let nth_derivative_sub_strong_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub_strong`
 pub fn nth_derivative_sub_strong_v1() -> @kernel.Thm {
-  nth_derivative_sub_strong_v1_c.get()
+  thm_store.get("nth_derivative_sub_strong#v1")
 }
 
 ///|
 /// nth_derivative_sub_strong_all
 fn step_235() -> Unit raise {
-  nth_derivative_sub_strong_all_v1_c.set(@sections.finalize_theorem(nth_derivative_sub_strong_all()))
+  thm_store.set("nth_derivative_sub_strong_all#v1", @sections.finalize_theorem(nth_derivative_sub_strong_all()))
 }
-
-///|
-let nth_derivative_sub_strong_all_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub_strong_all`
 pub fn nth_derivative_sub_strong_all_v1() -> @kernel.Thm {
-  nth_derivative_sub_strong_all_v1_c.get()
+  thm_store.get("nth_derivative_sub_strong_all#v1")
 }
 
 ///|
 /// nth_derivative_sub
 fn step_236() -> Unit raise {
-  nth_derivative_sub_v1_c.set(@sections.finalize_theorem(nth_derivative_sub()))
+  thm_store.set("nth_derivative_sub#v1", @sections.finalize_theorem(nth_derivative_sub()))
 }
-
-///|
-let nth_derivative_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub`
 pub fn nth_derivative_sub_v1() -> @kernel.Thm {
-  nth_derivative_sub_v1_c.get()
+  thm_store.get("nth_derivative_sub#v1")
 }
 
 ///|
 /// nth_diff_sub
 fn step_237() -> Unit raise {
-  nth_diff_sub_v1_c.set(@sections.finalize_theorem(nth_diff_sub()))
+  thm_store.set("nth_diff_sub#v1", @sections.finalize_theorem(nth_diff_sub()))
 }
-
-///|
-let nth_diff_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_sub")
 
 ///|
 /// `Taylor_interval.nth_diff_sub`
 pub fn nth_diff_sub_v1() -> @kernel.Thm {
-  nth_diff_sub_v1_c.get()
+  thm_store.get("nth_diff_sub#v1")
 }
 
 ///|
 /// nth_derivative_mul_strong
 fn step_238() -> Unit raise {
-  nth_derivative_mul_strong_v1_c.set(@sections.finalize_theorem(nth_derivative_mul_strong()))
+  thm_store.set("nth_derivative_mul_strong#v1", @sections.finalize_theorem(nth_derivative_mul_strong()))
 }
-
-///|
-let nth_derivative_mul_strong_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul_strong`
 pub fn nth_derivative_mul_strong_v1() -> @kernel.Thm {
-  nth_derivative_mul_strong_v1_c.get()
+  thm_store.get("nth_derivative_mul_strong#v1")
 }
 
 ///|
 /// nth_derivative_mul_strong_all
 fn step_239() -> Unit raise {
-  nth_derivative_mul_strong_all_v1_c.set(@sections.finalize_theorem(nth_derivative_mul_strong_all()))
+  thm_store.set("nth_derivative_mul_strong_all#v1", @sections.finalize_theorem(nth_derivative_mul_strong_all()))
 }
-
-///|
-let nth_derivative_mul_strong_all_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul_strong_all`
 pub fn nth_derivative_mul_strong_all_v1() -> @kernel.Thm {
-  nth_derivative_mul_strong_all_v1_c.get()
+  thm_store.get("nth_derivative_mul_strong_all#v1")
 }
 
 ///|
 /// nth_derivative_mul
 fn step_240() -> Unit raise {
-  nth_derivative_mul_v1_c.set(@sections.finalize_theorem(nth_derivative_mul()))
+  thm_store.set("nth_derivative_mul#v1", @sections.finalize_theorem(nth_derivative_mul()))
 }
-
-///|
-let nth_derivative_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul`
 pub fn nth_derivative_mul_v1() -> @kernel.Thm {
-  nth_derivative_mul_v1_c.get()
+  thm_store.get("nth_derivative_mul#v1")
 }
 
 ///|
 /// nth_diff_mul
 fn step_241() -> Unit raise {
-  nth_diff_mul_v1_c.set(@sections.finalize_theorem(nth_diff_mul()))
+  thm_store.set("nth_diff_mul#v1", @sections.finalize_theorem(nth_diff_mul()))
 }
-
-///|
-let nth_diff_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_mul")
 
 ///|
 /// `Taylor_interval.nth_diff_mul`
 pub fn nth_diff_mul_v1() -> @kernel.Thm {
-  nth_diff_mul_v1_c.get()
+  thm_store.get("nth_diff_mul#v1")
 }
 
 ///|
@@ -9989,1336 +9338,1069 @@ fn step_242() -> Unit raise {
 ///|
 /// derivative_eq_real_derivative
 fn step_243() -> Unit raise {
-  derivative_eq_real_derivative_v1_c.set(@sections.finalize_theorem(derivative_eq_real_derivative()))
+  thm_store.set("derivative_eq_real_derivative#v1", @sections.finalize_theorem(derivative_eq_real_derivative()))
 }
-
-///|
-let derivative_eq_real_derivative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_eq_real_derivative")
 
 ///|
 /// `Taylor_interval.derivative_eq_real_derivative`
 pub fn derivative_eq_real_derivative_v1() -> @kernel.Thm {
-  derivative_eq_real_derivative_v1_c.get()
+  thm_store.get("derivative_eq_real_derivative#v1")
 }
 
 ///|
 /// has_derivative_cond
 fn step_244() -> Unit raise {
-  has_derivative_cond_v1_c.set(@sections.finalize_theorem(has_derivative_cond()))
+  thm_store.set("has_derivative_cond#v1", @sections.finalize_theorem(has_derivative_cond()))
 }
-
-///|
-let has_derivative_cond_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_cond")
 
 ///|
 /// `Taylor_interval.has_derivative_cond`
 pub fn has_derivative_cond_v1() -> @kernel.Thm {
-  has_derivative_cond_v1_c.get()
+  thm_store.get("has_derivative_cond#v1")
 }
 
 ///|
 /// has_derivative_alt
 fn step_245() -> Unit raise {
-  has_derivative_alt_v1_c.set(@sections.finalize_theorem(has_derivative_alt()))
+  thm_store.set("has_derivative_alt#v1", @sections.finalize_theorem(has_derivative_alt()))
 }
-
-///|
-let has_derivative_alt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_alt")
 
 ///|
 /// `Taylor_interval.has_derivative_alt`
 pub fn has_derivative_alt_v1() -> @kernel.Thm {
-  has_derivative_alt_v1_c.get()
+  thm_store.get("has_derivative_alt#v1")
 }
 
 ///|
 /// derivative_unique
 fn step_246() -> Unit raise {
-  derivative_unique_v1_c.set(@sections.finalize_theorem(derivative_unique()))
+  thm_store.set("derivative_unique#v1", @sections.finalize_theorem(derivative_unique()))
 }
-
-///|
-let derivative_unique_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_unique")
 
 ///|
 /// `Taylor_interval.derivative_unique`
 pub fn derivative_unique_v1() -> @kernel.Thm {
-  derivative_unique_v1_c.get()
+  thm_store.get("derivative_unique#v1")
 }
 
 ///|
 /// derivative_unique_on
 fn step_247() -> Unit raise {
-  derivative_unique_on_v1_c.set(@sections.finalize_theorem(derivative_unique_on()))
+  thm_store.set("derivative_unique_on#v1", @sections.finalize_theorem(derivative_unique_on()))
 }
-
-///|
-let derivative_unique_on_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_unique_on")
 
 ///|
 /// `Taylor_interval.derivative_unique_on`
 pub fn derivative_unique_on_v1() -> @kernel.Thm {
-  derivative_unique_on_v1_c.get()
+  thm_store.get("derivative_unique_on#v1")
 }
 
 ///|
 /// has_derivative_lemma
 fn step_248() -> Unit raise {
-  has_derivative_lemma_v1_c.set(@sections.finalize_theorem(has_derivative_lemma()))
+  thm_store.set("has_derivative_lemma#v1", @sections.finalize_theorem(has_derivative_lemma()))
 }
-
-///|
-let has_derivative_lemma_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_derivative_lemma")
 
 ///|
 /// `Taylor_interval.has_derivative_lemma`
 pub fn has_derivative_lemma_v1() -> @kernel.Thm {
-  has_derivative_lemma_v1_c.get()
+  thm_store.get("has_derivative_lemma#v1")
 }
 
 ///|
 /// nth_derivative0
 fn step_249() -> Unit raise {
-  nth_derivative0_v1_c.set(@sections.finalize_theorem(nth_derivative0()))
+  thm_store.set("nth_derivative0#v1", @sections.finalize_theorem(nth_derivative0()))
 }
-
-///|
-let nth_derivative0_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative0")
 
 ///|
 /// `Taylor_interval.nth_derivative0`
 pub fn nth_derivative0_v1() -> @kernel.Thm {
-  nth_derivative0_v1_c.get()
+  thm_store.get("nth_derivative0#v1")
 }
 
 ///|
 /// nth_derivativeS
 fn step_250() -> Unit raise {
-  nth_derivatives_v1_c.set(@sections.finalize_theorem(nth_derivatives()))
+  thm_store.set("nth_derivativeS#v1", @sections.finalize_theorem(nth_derivatives()))
 }
-
-///|
-let nth_derivatives_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivativeS")
 
 ///|
 /// `Taylor_interval.nth_derivativeS`
 pub fn nth_derivatives_v1() -> @kernel.Thm {
-  nth_derivatives_v1_c.get()
+  thm_store.get("nth_derivativeS#v1")
 }
 
 ///|
 /// nth_Sderivative
 fn step_251() -> Unit raise {
-  nth_sderivative_v1_c.set(@sections.finalize_theorem(nth_sderivative()))
+  thm_store.set("nth_Sderivative#v1", @sections.finalize_theorem(nth_sderivative()))
 }
-
-///|
-let nth_sderivative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_Sderivative")
 
 ///|
 /// `Taylor_interval.nth_Sderivative`
 pub fn nth_sderivative_v1() -> @kernel.Thm {
-  nth_sderivative_v1_c.get()
+  thm_store.get("nth_Sderivative#v1")
 }
 
 ///|
 /// nth_derivative1
 fn step_252() -> Unit raise {
-  nth_derivative1_v1_c.set(@sections.finalize_theorem(nth_derivative1()))
+  thm_store.set("nth_derivative1#v1", @sections.finalize_theorem(nth_derivative1()))
 }
-
-///|
-let nth_derivative1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative1")
 
 ///|
 /// `Taylor_interval.nth_derivative1`
 pub fn nth_derivative1_v1() -> @kernel.Thm {
-  nth_derivative1_v1_c.get()
+  thm_store.get("nth_derivative1#v1")
 }
 
 ///|
 /// nth_derivative2
 fn step_253() -> Unit raise {
-  nth_derivative2_v1_c.set(@sections.finalize_theorem(nth_derivative2()))
+  thm_store.set("nth_derivative2#v1", @sections.finalize_theorem(nth_derivative2()))
 }
-
-///|
-let nth_derivative2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative2")
 
 ///|
 /// `Taylor_interval.nth_derivative2`
 pub fn nth_derivative2_v1() -> @kernel.Thm {
-  nth_derivative2_v1_c.get()
+  thm_store.get("nth_derivative2#v1")
 }
 
 ///|
 /// nth_derivative_add
 fn step_254() -> Unit raise {
-  nth_derivative_add_v3_c.set(@sections.finalize_theorem(nth_derivative_add_v2()))
+  thm_store.set("nth_derivative_add#v3", @sections.finalize_theorem(nth_derivative_add_v2()))
 }
-
-///|
-let nth_derivative_add_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add")
 
 ///|
 /// `Taylor_interval.nth_derivative_add`
 pub fn nth_derivative_add_v3() -> @kernel.Thm {
-  nth_derivative_add_v3_c.get()
+  thm_store.get("nth_derivative_add#v3")
 }
 
 ///|
 /// nth_diff_continuous
 fn step_255() -> Unit raise {
-  nth_diff_continuous_v1_c.set(@sections.finalize_theorem(nth_diff_continuous()))
+  thm_store.set("nth_diff_continuous#v1", @sections.finalize_theorem(nth_diff_continuous()))
 }
-
-///|
-let nth_diff_continuous_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_continuous")
 
 ///|
 /// `Taylor_interval.nth_diff_continuous`
 pub fn nth_diff_continuous_v1() -> @kernel.Thm {
-  nth_diff_continuous_v1_c.get()
+  thm_store.get("nth_diff_continuous#v1")
 }
 
 ///|
 /// nth_differentiable_cond
 fn step_256() -> Unit raise {
-  nth_differentiable_cond_v1_c.set(@sections.finalize_theorem(nth_differentiable_cond()))
+  thm_store.set("nth_differentiable_cond#v1", @sections.finalize_theorem(nth_differentiable_cond()))
 }
-
-///|
-let nth_differentiable_cond_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_cond")
 
 ///|
 /// `Taylor_interval.nth_differentiable_cond`
 pub fn nth_differentiable_cond_v1() -> @kernel.Thm {
-  nth_differentiable_cond_v1_c.get()
+  thm_store.get("nth_differentiable_cond#v1")
 }
 
 ///|
 /// nth_differentiable_on_cond
 fn step_257() -> Unit raise {
-  nth_differentiable_on_cond_v1_c.set(@sections.finalize_theorem(nth_differentiable_on_cond()))
+  thm_store.set("nth_differentiable_on_cond#v1", @sections.finalize_theorem(nth_differentiable_on_cond()))
 }
-
-///|
-let nth_differentiable_on_cond_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_on_cond")
 
 ///|
 /// `Taylor_interval.nth_differentiable_on_cond`
 pub fn nth_differentiable_on_cond_v1() -> @kernel.Thm {
-  nth_differentiable_on_cond_v1_c.get()
+  thm_store.get("nth_differentiable_on_cond#v1")
 }
 
 ///|
 /// nth_differentiable_eq
 fn step_258() -> Unit raise {
-  nth_differentiable_eq_v1_c.set(@sections.finalize_theorem(nth_differentiable_eq()))
+  thm_store.set("nth_differentiable_eq#v1", @sections.finalize_theorem(nth_differentiable_eq()))
 }
-
-///|
-let nth_differentiable_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_eq")
 
 ///|
 /// `Taylor_interval.nth_differentiable_eq`
 pub fn nth_differentiable_eq_v1() -> @kernel.Thm {
-  nth_differentiable_eq_v1_c.get()
+  thm_store.get("nth_differentiable_eq#v1")
 }
 
 ///|
 /// nth_differentiable_on_int2
 fn step_259() -> Unit raise {
-  nth_differentiable_on_int2_v1_c.set(@sections.finalize_theorem(nth_differentiable_on_int2()))
+  thm_store.set("nth_differentiable_on_int2#v1", @sections.finalize_theorem(nth_differentiable_on_int2()))
 }
-
-///|
-let nth_differentiable_on_int2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable_on_int2")
 
 ///|
 /// `Taylor_interval.nth_differentiable_on_int2`
 pub fn nth_differentiable_on_int2_v1() -> @kernel.Thm {
-  nth_differentiable_on_int2_v1_c.get()
+  thm_store.get("nth_differentiable_on_int2#v1")
 }
 
 ///|
 /// nth_mth_diff
 fn step_260() -> Unit raise {
-  nth_mth_diff_v1_c.set(@sections.finalize_theorem(nth_mth_diff()))
+  thm_store.set("nth_mth_diff#v1", @sections.finalize_theorem(nth_mth_diff()))
 }
-
-///|
-let nth_mth_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_mth_diff")
 
 ///|
 /// `Taylor_interval.nth_mth_diff`
 pub fn nth_mth_diff_v1() -> @kernel.Thm {
-  nth_mth_diff_v1_c.get()
+  thm_store.get("nth_mth_diff#v1")
 }
 
 ///|
 /// nth_differentiable1
 fn step_261() -> Unit raise {
-  nth_differentiable1_v1_c.set(@sections.finalize_theorem(nth_differentiable1()))
+  thm_store.set("nth_differentiable1#v1", @sections.finalize_theorem(nth_differentiable1()))
 }
-
-///|
-let nth_differentiable1_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_differentiable1")
 
 ///|
 /// `Taylor_interval.nth_differentiable1`
 pub fn nth_differentiable1_v1() -> @kernel.Thm {
-  nth_differentiable1_v1_c.get()
+  thm_store.get("nth_differentiable1#v1")
 }
 
 ///|
 /// nth_diff_imp_diff
 fn step_262() -> Unit raise {
-  nth_diff_imp_diff_v1_c.set(@sections.finalize_theorem(nth_diff_imp_diff()))
+  thm_store.set("nth_diff_imp_diff#v1", @sections.finalize_theorem(nth_diff_imp_diff()))
 }
-
-///|
-let nth_diff_imp_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_imp_diff")
 
 ///|
 /// `Taylor_interval.nth_diff_imp_diff`
 pub fn nth_diff_imp_diff_v1() -> @kernel.Thm {
-  nth_diff_imp_diff_v1_c.get()
+  thm_store.get("nth_diff_imp_diff#v1")
 }
 
 ///|
 /// nth_derivative_continuous
 fn step_263() -> Unit raise {
-  nth_derivative_continuous_v1_c.set(@sections.finalize_theorem(nth_derivative_continuous()))
+  thm_store.set("nth_derivative_continuous#v1", @sections.finalize_theorem(nth_derivative_continuous()))
 }
-
-///|
-let nth_derivative_continuous_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_continuous")
 
 ///|
 /// `Taylor_interval.nth_derivative_continuous`
 pub fn nth_derivative_continuous_v1() -> @kernel.Thm {
-  nth_derivative_continuous_v1_c.get()
+  thm_store.get("nth_derivative_continuous#v1")
 }
 
 ///|
 /// ith_derivative_differentiable
 fn step_264() -> Unit raise {
-  ith_derivative_differentiable_v1_c.set(@sections.finalize_theorem(ith_derivative_differentiable()))
+  thm_store.set("ith_derivative_differentiable#v1", @sections.finalize_theorem(ith_derivative_differentiable()))
 }
-
-///|
-let ith_derivative_differentiable_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ith_derivative_differentiable")
 
 ///|
 /// `Taylor_interval.ith_derivative_differentiable`
 pub fn ith_derivative_differentiable_v1() -> @kernel.Thm {
-  ith_derivative_differentiable_v1_c.get()
+  thm_store.get("ith_derivative_differentiable#v1")
 }
 
 ///|
 /// nth_diff_strong_imp_diff
 fn step_265() -> Unit raise {
-  nth_diff_strong_imp_diff_v1_c.set(@sections.finalize_theorem(nth_diff_strong_imp_diff()))
+  thm_store.set("nth_diff_strong_imp_diff#v1", @sections.finalize_theorem(nth_diff_strong_imp_diff()))
 }
-
-///|
-let nth_diff_strong_imp_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_imp_diff")
 
 ///|
 /// `Taylor_interval.nth_diff_strong_imp_diff`
 pub fn nth_diff_strong_imp_diff_v1() -> @kernel.Thm {
-  nth_diff_strong_imp_diff_v1_c.get()
+  thm_store.get("nth_diff_strong_imp_diff#v1")
 }
 
 ///|
 /// HAS_REAL_DERIVATIVE_ABS_POS
 fn step_266() -> Unit raise {
-  has_real_derivative_abs_pos_v3_c.set(@sections.finalize_theorem(has_real_derivative_abs_pos_v2()))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_POS#v3", @sections.finalize_theorem(has_real_derivative_abs_pos_v2()))
 }
-
-///|
-let has_real_derivative_abs_pos_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_POS")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_POS`
 pub fn has_real_derivative_abs_pos_v3() -> @kernel.Thm {
-  has_real_derivative_abs_pos_v3_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_POS#v3")
 }
 
 ///|
 /// HAS_REAL_DERIVATIVE_ABS_NEG
 fn step_267() -> Unit raise {
-  has_real_derivative_abs_neg_v3_c.set(@sections.finalize_theorem(has_real_derivative_abs_neg_v2()))
+  thm_store.set("HAS_REAL_DERIVATIVE_ABS_NEG#v3", @sections.finalize_theorem(has_real_derivative_abs_neg_v2()))
 }
-
-///|
-let has_real_derivative_abs_neg_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_ABS_NEG")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_ABS_NEG`
 pub fn has_real_derivative_abs_neg_v3() -> @kernel.Thm {
-  has_real_derivative_abs_neg_v3_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_ABS_NEG#v3")
 }
 
 ///|
 /// derivative_x
 fn step_268() -> Unit raise {
-  derivative_x_v3_c.set(@sections.finalize_theorem(derivative_x_v2()))
+  thm_store.set("derivative_x#v3", @sections.finalize_theorem(derivative_x_v2()))
 }
-
-///|
-let derivative_x_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_x")
 
 ///|
 /// `Taylor_interval.derivative_x`
 pub fn derivative_x_v3() -> @kernel.Thm {
-  derivative_x_v3_c.get()
+  thm_store.get("derivative_x#v3")
 }
 
 ///|
 /// derivative_const
 fn step_269() -> Unit raise {
-  derivative_const_v3_c.set(@sections.finalize_theorem(derivative_const_v2()))
+  thm_store.set("derivative_const#v3", @sections.finalize_theorem(derivative_const_v2()))
 }
-
-///|
-let derivative_const_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_const")
 
 ///|
 /// `Taylor_interval.derivative_const`
 pub fn derivative_const_v3() -> @kernel.Thm {
-  derivative_const_v3_c.get()
+  thm_store.get("derivative_const#v3")
 }
 
 ///|
 /// derivative_abs_pos
 fn step_270() -> Unit raise {
-  derivative_abs_pos_v3_c.set(@sections.finalize_theorem(derivative_abs_pos_v2()))
+  thm_store.set("derivative_abs_pos#v3", @sections.finalize_theorem(derivative_abs_pos_v2()))
 }
-
-///|
-let derivative_abs_pos_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_abs_pos`
 pub fn derivative_abs_pos_v3() -> @kernel.Thm {
-  derivative_abs_pos_v3_c.get()
+  thm_store.get("derivative_abs_pos#v3")
 }
 
 ///|
 /// derivative_abs_neg
 fn step_271() -> Unit raise {
-  derivative_abs_neg_v3_c.set(@sections.finalize_theorem(derivative_abs_neg_v2()))
+  thm_store.set("derivative_abs_neg#v3", @sections.finalize_theorem(derivative_abs_neg_v2()))
 }
-
-///|
-let derivative_abs_neg_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_abs_neg`
 pub fn derivative_abs_neg_v3() -> @kernel.Thm {
-  derivative_abs_neg_v3_c.get()
+  thm_store.get("derivative_abs_neg#v3")
 }
 
 ///|
 /// derivative_pow_x
 fn step_272() -> Unit raise {
-  derivative_pow_x_v3_c.set(@sections.finalize_theorem(derivative_pow_x_v2()))
+  thm_store.set("derivative_pow_x#v3", @sections.finalize_theorem(derivative_pow_x_v2()))
 }
-
-///|
-let derivative_pow_x_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow_x")
 
 ///|
 /// `Taylor_interval.derivative_pow_x`
 pub fn derivative_pow_x_v3() -> @kernel.Thm {
-  derivative_pow_x_v3_c.get()
+  thm_store.get("derivative_pow_x#v3")
 }
 
 ///|
 /// derivative_pow2_x
 fn step_273() -> Unit raise {
-  derivative_pow2_x_v3_c.set(@sections.finalize_theorem(derivative_pow2_x_v2()))
+  thm_store.set("derivative_pow2_x#v3", @sections.finalize_theorem(derivative_pow2_x_v2()))
 }
-
-///|
-let derivative_pow2_x_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow2_x")
 
 ///|
 /// `Taylor_interval.derivative_pow2_x`
 pub fn derivative_pow2_x_v3() -> @kernel.Thm {
-  derivative_pow2_x_v3_c.get()
+  thm_store.get("derivative_pow2_x#v3")
 }
 
 ///|
 /// derivative_pow3_x
 fn step_274() -> Unit raise {
-  derivative_pow3_x_v3_c.set(@sections.finalize_theorem(derivative_pow3_x_v2()))
+  thm_store.set("derivative_pow3_x#v3", @sections.finalize_theorem(derivative_pow3_x_v2()))
 }
-
-///|
-let derivative_pow3_x_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow3_x")
 
 ///|
 /// `Taylor_interval.derivative_pow3_x`
 pub fn derivative_pow3_x_v3() -> @kernel.Thm {
-  derivative_pow3_x_v3_c.get()
+  thm_store.get("derivative_pow3_x#v3")
 }
 
 ///|
 /// derivative_inv
 fn step_275() -> Unit raise {
-  derivative_inv_v3_c.set(@sections.finalize_theorem(derivative_inv_v2()))
+  thm_store.set("derivative_inv#v3", @sections.finalize_theorem(derivative_inv_v2()))
 }
-
-///|
-let derivative_inv_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_inv")
 
 ///|
 /// `Taylor_interval.derivative_inv`
 pub fn derivative_inv_v3() -> @kernel.Thm {
-  derivative_inv_v3_c.get()
+  thm_store.get("derivative_inv#v3")
 }
 
 ///|
 /// derivative_atn
 fn step_276() -> Unit raise {
-  derivative_atn_v3_c.set(@sections.finalize_theorem(derivative_atn_v2()))
+  thm_store.set("derivative_atn#v3", @sections.finalize_theorem(derivative_atn_v2()))
 }
-
-///|
-let derivative_atn_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_atn")
 
 ///|
 /// `Taylor_interval.derivative_atn`
 pub fn derivative_atn_v3() -> @kernel.Thm {
-  derivative_atn_v3_c.get()
+  thm_store.get("derivative_atn#v3")
 }
 
 ///|
 /// derivative_exp
 fn step_277() -> Unit raise {
-  derivative_exp_v3_c.set(@sections.finalize_theorem(derivative_exp_v2()))
+  thm_store.set("derivative_exp#v3", @sections.finalize_theorem(derivative_exp_v2()))
 }
-
-///|
-let derivative_exp_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_exp")
 
 ///|
 /// `Taylor_interval.derivative_exp`
 pub fn derivative_exp_v3() -> @kernel.Thm {
-  derivative_exp_v3_c.get()
+  thm_store.get("derivative_exp#v3")
 }
 
 ///|
 /// derivative_log
 fn step_278() -> Unit raise {
-  derivative_log_v3_c.set(@sections.finalize_theorem(derivative_log_v2()))
+  thm_store.set("derivative_log#v3", @sections.finalize_theorem(derivative_log_v2()))
 }
-
-///|
-let derivative_log_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_log")
 
 ///|
 /// `Taylor_interval.derivative_log`
 pub fn derivative_log_v3() -> @kernel.Thm {
-  derivative_log_v3_c.get()
+  thm_store.get("derivative_log#v3")
 }
 
 ///|
 /// derivative_sin
 fn step_279() -> Unit raise {
-  derivative_sin_v3_c.set(@sections.finalize_theorem(derivative_sin_v2()))
+  thm_store.set("derivative_sin#v3", @sections.finalize_theorem(derivative_sin_v2()))
 }
-
-///|
-let derivative_sin_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sin")
 
 ///|
 /// `Taylor_interval.derivative_sin`
 pub fn derivative_sin_v3() -> @kernel.Thm {
-  derivative_sin_v3_c.get()
+  thm_store.get("derivative_sin#v3")
 }
 
 ///|
 /// derivative_cos
 fn step_280() -> Unit raise {
-  derivative_cos_v3_c.set(@sections.finalize_theorem(derivative_cos_v2()))
+  thm_store.set("derivative_cos#v3", @sections.finalize_theorem(derivative_cos_v2()))
 }
-
-///|
-let derivative_cos_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_cos")
 
 ///|
 /// `Taylor_interval.derivative_cos`
 pub fn derivative_cos_v3() -> @kernel.Thm {
-  derivative_cos_v3_c.get()
+  thm_store.get("derivative_cos#v3")
 }
 
 ///|
 /// derivative_asn
 fn step_281() -> Unit raise {
-  derivative_asn_v3_c.set(@sections.finalize_theorem(derivative_asn_v2()))
+  thm_store.set("derivative_asn#v3", @sections.finalize_theorem(derivative_asn_v2()))
 }
-
-///|
-let derivative_asn_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_asn")
 
 ///|
 /// `Taylor_interval.derivative_asn`
 pub fn derivative_asn_v3() -> @kernel.Thm {
-  derivative_asn_v3_c.get()
+  thm_store.get("derivative_asn#v3")
 }
 
 ///|
 /// derivative_acs
 fn step_282() -> Unit raise {
-  derivative_acs_v3_c.set(@sections.finalize_theorem(derivative_acs_v2()))
+  thm_store.set("derivative_acs#v3", @sections.finalize_theorem(derivative_acs_v2()))
 }
-
-///|
-let derivative_acs_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_acs")
 
 ///|
 /// `Taylor_interval.derivative_acs`
 pub fn derivative_acs_v3() -> @kernel.Thm {
-  derivative_acs_v3_c.get()
+  thm_store.get("derivative_acs#v3")
 }
 
 ///|
 /// derivative_sqrt
 fn step_283() -> Unit raise {
-  derivative_sqrt_v3_c.set(@sections.finalize_theorem(derivative_sqrt_v2()))
+  thm_store.set("derivative_sqrt#v3", @sections.finalize_theorem(derivative_sqrt_v2()))
 }
-
-///|
-let derivative_sqrt_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_sqrt`
 pub fn derivative_sqrt_v3() -> @kernel.Thm {
-  derivative_sqrt_v3_c.get()
+  thm_store.get("derivative_sqrt#v3")
 }
 
 ///|
 /// derivative_matan
 fn step_284() -> Unit raise {
-  derivative_matan_v3_c.set(@sections.finalize_theorem(derivative_matan_v2()))
+  thm_store.set("derivative_matan#v3", @sections.finalize_theorem(derivative_matan_v2()))
 }
-
-///|
-let derivative_matan_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_matan")
 
 ///|
 /// `Taylor_interval.derivative_matan`
 pub fn derivative_matan_v3() -> @kernel.Thm {
-  derivative_matan_v3_c.get()
+  thm_store.get("derivative_matan#v3")
 }
 
 ///|
 /// matan_differentiable
 fn step_285() -> Unit raise {
-  matan_differentiable_v3_c.set(@sections.finalize_theorem(matan_differentiable_v2()))
+  thm_store.set("matan_differentiable#v3", @sections.finalize_theorem(matan_differentiable_v2()))
 }
-
-///|
-let matan_differentiable_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_differentiable")
 
 ///|
 /// `Taylor_interval.matan_differentiable`
 pub fn matan_differentiable_v3() -> @kernel.Thm {
-  matan_differentiable_v3_c.get()
+  thm_store.get("matan_differentiable#v3")
 }
 
 ///|
 /// derivative_composition
 fn step_286() -> Unit raise {
-  derivative_composition_v3_c.set(@sections.finalize_theorem(derivative_composition_v2()))
+  thm_store.set("derivative_composition#v3", @sections.finalize_theorem(derivative_composition_v2()))
 }
-
-///|
-let derivative_composition_v3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_composition")
 
 ///|
 /// `Taylor_interval.derivative_composition`
 pub fn derivative_composition_v3() -> @kernel.Thm {
-  derivative_composition_v3_c.get()
+  thm_store.get("derivative_composition#v3")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_INV
 fn step_287() -> Unit raise {
-  real_differentiable_at_inv_v4_c.set(@sections.finalize_theorem(real_differentiable_at_inv_v3()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_INV#v4", @sections.finalize_theorem(real_differentiable_at_inv_v3()))
 }
-
-///|
-let real_differentiable_at_inv_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_INV")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_INV`
 pub fn real_differentiable_at_inv_v4() -> @kernel.Thm {
-  real_differentiable_at_inv_v4_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_INV#v4")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_POS
 fn step_288() -> Unit raise {
-  real_differentiable_at_abs_pos_v4_c.set(@sections.finalize_theorem(real_differentiable_at_abs_pos_v3()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_POS#v4", @sections.finalize_theorem(real_differentiable_at_abs_pos_v3()))
 }
-
-///|
-let real_differentiable_at_abs_pos_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_POS")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_POS`
 pub fn real_differentiable_at_abs_pos_v4() -> @kernel.Thm {
-  real_differentiable_at_abs_pos_v4_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_POS#v4")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_ABS_NEG
 fn step_289() -> Unit raise {
-  real_differentiable_at_abs_neg_v4_c.set(@sections.finalize_theorem(real_differentiable_at_abs_neg_v3()))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_ABS_NEG#v4", @sections.finalize_theorem(real_differentiable_at_abs_neg_v3()))
 }
-
-///|
-let real_differentiable_at_abs_neg_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_ABS_NEG")
 
 ///|
 /// `Taylor_interval.REAL_DIFFERENTIABLE_AT_ABS_NEG`
 pub fn real_differentiable_at_abs_neg_v4() -> @kernel.Thm {
-  real_differentiable_at_abs_neg_v4_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_ABS_NEG#v4")
 }
 
 ///|
 /// derivative_compose_abs_pos
 fn step_290() -> Unit raise {
-  derivative_compose_abs_pos_v4_c.set(@sections.finalize_theorem(derivative_compose_abs_pos_v3()))
+  thm_store.set("derivative_compose_abs_pos#v4", @sections.finalize_theorem(derivative_compose_abs_pos_v3()))
 }
-
-///|
-let derivative_compose_abs_pos_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_pos`
 pub fn derivative_compose_abs_pos_v4() -> @kernel.Thm {
-  derivative_compose_abs_pos_v4_c.get()
+  thm_store.get("derivative_compose_abs_pos#v4")
 }
 
 ///|
 /// derivative_compose_abs_neg
 fn step_291() -> Unit raise {
-  derivative_compose_abs_neg_v4_c.set(@sections.finalize_theorem(derivative_compose_abs_neg_v3()))
+  thm_store.set("derivative_compose_abs_neg#v4", @sections.finalize_theorem(derivative_compose_abs_neg_v3()))
 }
-
-///|
-let derivative_compose_abs_neg_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.derivative_compose_abs_neg`
 pub fn derivative_compose_abs_neg_v4() -> @kernel.Thm {
-  derivative_compose_abs_neg_v4_c.get()
+  thm_store.get("derivative_compose_abs_neg#v4")
 }
 
 ///|
 /// derivative_compose_pow
 fn step_292() -> Unit raise {
-  derivative_compose_pow_v4_c.set(@sections.finalize_theorem(derivative_compose_pow_v3()))
+  thm_store.set("derivative_compose_pow#v4", @sections.finalize_theorem(derivative_compose_pow_v3()))
 }
-
-///|
-let derivative_compose_pow_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow`
 pub fn derivative_compose_pow_v4() -> @kernel.Thm {
-  derivative_compose_pow_v4_c.get()
+  thm_store.get("derivative_compose_pow#v4")
 }
 
 ///|
 /// derivative_compose_pow2
 fn step_293() -> Unit raise {
-  derivative_compose_pow2_v4_c.set(@sections.finalize_theorem(derivative_compose_pow2_v3()))
+  thm_store.set("derivative_compose_pow2#v4", @sections.finalize_theorem(derivative_compose_pow2_v3()))
 }
-
-///|
-let derivative_compose_pow2_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow2`
 pub fn derivative_compose_pow2_v4() -> @kernel.Thm {
-  derivative_compose_pow2_v4_c.get()
+  thm_store.get("derivative_compose_pow2#v4")
 }
 
 ///|
 /// derivative_compose_pow3
 fn step_294() -> Unit raise {
-  derivative_compose_pow3_v4_c.set(@sections.finalize_theorem(derivative_compose_pow3_v3()))
+  thm_store.set("derivative_compose_pow3#v4", @sections.finalize_theorem(derivative_compose_pow3_v3()))
 }
-
-///|
-let derivative_compose_pow3_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.derivative_compose_pow3`
 pub fn derivative_compose_pow3_v4() -> @kernel.Thm {
-  derivative_compose_pow3_v4_c.get()
+  thm_store.get("derivative_compose_pow3#v4")
 }
 
 ///|
 /// derivative_compose_atn
 fn step_295() -> Unit raise {
-  derivative_compose_atn_v4_c.set(@sections.finalize_theorem(derivative_compose_atn_v3()))
+  thm_store.set("derivative_compose_atn#v4", @sections.finalize_theorem(derivative_compose_atn_v3()))
 }
-
-///|
-let derivative_compose_atn_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.derivative_compose_atn`
 pub fn derivative_compose_atn_v4() -> @kernel.Thm {
-  derivative_compose_atn_v4_c.get()
+  thm_store.get("derivative_compose_atn#v4")
 }
 
 ///|
 /// derivative_compose_exp
 fn step_296() -> Unit raise {
-  derivative_compose_exp_v4_c.set(@sections.finalize_theorem(derivative_compose_exp_v3()))
+  thm_store.set("derivative_compose_exp#v4", @sections.finalize_theorem(derivative_compose_exp_v3()))
 }
-
-///|
-let derivative_compose_exp_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.derivative_compose_exp`
 pub fn derivative_compose_exp_v4() -> @kernel.Thm {
-  derivative_compose_exp_v4_c.get()
+  thm_store.get("derivative_compose_exp#v4")
 }
 
 ///|
 /// derivative_compose_log
 fn step_297() -> Unit raise {
-  derivative_compose_log_v4_c.set(@sections.finalize_theorem(derivative_compose_log_v3()))
+  thm_store.set("derivative_compose_log#v4", @sections.finalize_theorem(derivative_compose_log_v3()))
 }
-
-///|
-let derivative_compose_log_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_log")
 
 ///|
 /// `Taylor_interval.derivative_compose_log`
 pub fn derivative_compose_log_v4() -> @kernel.Thm {
-  derivative_compose_log_v4_c.get()
+  thm_store.get("derivative_compose_log#v4")
 }
 
 ///|
 /// derivative_compose_cos
 fn step_298() -> Unit raise {
-  derivative_compose_cos_v4_c.set(@sections.finalize_theorem(derivative_compose_cos_v3()))
+  thm_store.set("derivative_compose_cos#v4", @sections.finalize_theorem(derivative_compose_cos_v3()))
 }
-
-///|
-let derivative_compose_cos_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.derivative_compose_cos`
 pub fn derivative_compose_cos_v4() -> @kernel.Thm {
-  derivative_compose_cos_v4_c.get()
+  thm_store.get("derivative_compose_cos#v4")
 }
 
 ///|
 /// derivative_compose_sin
 fn step_299() -> Unit raise {
-  derivative_compose_sin_v4_c.set(@sections.finalize_theorem(derivative_compose_sin_v3()))
+  thm_store.set("derivative_compose_sin#v4", @sections.finalize_theorem(derivative_compose_sin_v3()))
 }
-
-///|
-let derivative_compose_sin_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.derivative_compose_sin`
 pub fn derivative_compose_sin_v4() -> @kernel.Thm {
-  derivative_compose_sin_v4_c.get()
+  thm_store.get("derivative_compose_sin#v4")
 }
 
 ///|
 /// derivative_compose_inv
 fn step_300() -> Unit raise {
-  derivative_compose_inv_v4_c.set(@sections.finalize_theorem(derivative_compose_inv_v3()))
+  thm_store.set("derivative_compose_inv#v4", @sections.finalize_theorem(derivative_compose_inv_v3()))
 }
-
-///|
-let derivative_compose_inv_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.derivative_compose_inv`
 pub fn derivative_compose_inv_v4() -> @kernel.Thm {
-  derivative_compose_inv_v4_c.get()
+  thm_store.get("derivative_compose_inv#v4")
 }
 
 ///|
 /// derivative_compose_sqrt
 fn step_301() -> Unit raise {
-  derivative_compose_sqrt_v4_c.set(@sections.finalize_theorem(derivative_compose_sqrt_v3()))
+  thm_store.set("derivative_compose_sqrt#v4", @sections.finalize_theorem(derivative_compose_sqrt_v3()))
 }
-
-///|
-let derivative_compose_sqrt_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.derivative_compose_sqrt`
 pub fn derivative_compose_sqrt_v4() -> @kernel.Thm {
-  derivative_compose_sqrt_v4_c.get()
+  thm_store.get("derivative_compose_sqrt#v4")
 }
 
 ///|
 /// derivative_compose_acs
 fn step_302() -> Unit raise {
-  derivative_compose_acs_v4_c.set(@sections.finalize_theorem(derivative_compose_acs_v3()))
+  thm_store.set("derivative_compose_acs#v4", @sections.finalize_theorem(derivative_compose_acs_v3()))
 }
-
-///|
-let derivative_compose_acs_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.derivative_compose_acs`
 pub fn derivative_compose_acs_v4() -> @kernel.Thm {
-  derivative_compose_acs_v4_c.get()
+  thm_store.get("derivative_compose_acs#v4")
 }
 
 ///|
 /// derivative_compose_asn
 fn step_303() -> Unit raise {
-  derivative_compose_asn_v4_c.set(@sections.finalize_theorem(derivative_compose_asn_v3()))
+  thm_store.set("derivative_compose_asn#v4", @sections.finalize_theorem(derivative_compose_asn_v3()))
 }
-
-///|
-let derivative_compose_asn_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.derivative_compose_asn`
 pub fn derivative_compose_asn_v4() -> @kernel.Thm {
-  derivative_compose_asn_v4_c.get()
+  thm_store.get("derivative_compose_asn#v4")
 }
 
 ///|
 /// derivative_compose_matan
 fn step_304() -> Unit raise {
-  derivative_compose_matan_v4_c.set(@sections.finalize_theorem(derivative_compose_matan_v3()))
+  thm_store.set("derivative_compose_matan#v4", @sections.finalize_theorem(derivative_compose_matan_v3()))
 }
-
-///|
-let derivative_compose_matan_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.derivative_compose_matan`
 pub fn derivative_compose_matan_v4() -> @kernel.Thm {
-  derivative_compose_matan_v4_c.get()
+  thm_store.get("derivative_compose_matan#v4")
 }
 
 ///|
 /// derivative_scale
 fn step_305() -> Unit raise {
-  derivative_scale_v2_c.set(@sections.finalize_theorem(derivative_scale_v1()))
+  thm_store.set("derivative_scale#v2", @sections.finalize_theorem(derivative_scale_v1()))
 }
-
-///|
-let derivative_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_scale")
 
 ///|
 /// `Taylor_interval.derivative_scale`
 pub fn derivative_scale_v2() -> @kernel.Thm {
-  derivative_scale_v2_c.get()
+  thm_store.get("derivative_scale#v2")
 }
 
 ///|
 /// derivative_neg
 fn step_306() -> Unit raise {
-  derivative_neg_v2_c.set(@sections.finalize_theorem(derivative_neg_v1()))
+  thm_store.set("derivative_neg#v2", @sections.finalize_theorem(derivative_neg_v1()))
 }
-
-///|
-let derivative_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_neg")
 
 ///|
 /// `Taylor_interval.derivative_neg`
 pub fn derivative_neg_v2() -> @kernel.Thm {
-  derivative_neg_v2_c.get()
+  thm_store.get("derivative_neg#v2")
 }
 
 ///|
 /// derivative_pow
 fn step_307() -> Unit raise {
-  derivative_pow_v2_c.set(@sections.finalize_theorem(derivative_pow_v1()))
+  thm_store.set("derivative_pow#v2", @sections.finalize_theorem(derivative_pow_v1()))
 }
-
-///|
-let derivative_pow_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_pow")
 
 ///|
 /// `Taylor_interval.derivative_pow`
 pub fn derivative_pow_v2() -> @kernel.Thm {
-  derivative_pow_v2_c.get()
+  thm_store.get("derivative_pow#v2")
 }
 
 ///|
 /// derivative_add
 fn step_308() -> Unit raise {
-  derivative_add_v2_c.set(@sections.finalize_theorem(derivative_add_v1()))
+  thm_store.set("derivative_add#v2", @sections.finalize_theorem(derivative_add_v1()))
 }
-
-///|
-let derivative_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_add")
 
 ///|
 /// `Taylor_interval.derivative_add`
 pub fn derivative_add_v2() -> @kernel.Thm {
-  derivative_add_v2_c.get()
+  thm_store.get("derivative_add#v2")
 }
 
 ///|
 /// derivative_mul
 fn step_309() -> Unit raise {
-  derivative_mul_v2_c.set(@sections.finalize_theorem(derivative_mul_v1()))
+  thm_store.set("derivative_mul#v2", @sections.finalize_theorem(derivative_mul_v1()))
 }
-
-///|
-let derivative_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_mul")
 
 ///|
 /// `Taylor_interval.derivative_mul`
 pub fn derivative_mul_v2() -> @kernel.Thm {
-  derivative_mul_v2_c.get()
+  thm_store.get("derivative_mul#v2")
 }
 
 ///|
 /// derivative_sub
 fn step_310() -> Unit raise {
-  derivative_sub_v2_c.set(@sections.finalize_theorem(derivative_sub_v1()))
+  thm_store.set("derivative_sub#v2", @sections.finalize_theorem(derivative_sub_v1()))
 }
-
-///|
-let derivative_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sub")
 
 ///|
 /// `Taylor_interval.derivative_sub`
 pub fn derivative_sub_v2() -> @kernel.Thm {
-  derivative_sub_v2_c.get()
+  thm_store.get("derivative_sub#v2")
 }
 
 ///|
 /// derivative_div
 fn step_311() -> Unit raise {
-  derivative_div_v2_c.set(@sections.finalize_theorem(derivative_div_v1()))
+  thm_store.set("derivative_div#v2", @sections.finalize_theorem(derivative_div_v1()))
 }
-
-///|
-let derivative_div_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_div")
 
 ///|
 /// `Taylor_interval.derivative_div`
 pub fn derivative_div_v2() -> @kernel.Thm {
-  derivative_div_v2_c.get()
+  thm_store.get("derivative_div#v2")
 }
 
 ///|
 /// differentiable_sum_numseg
 fn step_312() -> Unit raise {
-  differentiable_sum_numseg_v2_c.set(@sections.finalize_theorem(differentiable_sum_numseg_v1()))
+  thm_store.set("differentiable_sum_numseg#v2", @sections.finalize_theorem(differentiable_sum_numseg_v1()))
 }
-
-///|
-let differentiable_sum_numseg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_sum_numseg")
 
 ///|
 /// `Taylor_interval.differentiable_sum_numseg`
 pub fn differentiable_sum_numseg_v2() -> @kernel.Thm {
-  differentiable_sum_numseg_v2_c.get()
+  thm_store.get("differentiable_sum_numseg#v2")
 }
 
 ///|
 /// derivative_sum_numseg
 fn step_313() -> Unit raise {
-  derivative_sum_numseg_v2_c.set(@sections.finalize_theorem(derivative_sum_numseg_v1()))
+  thm_store.set("derivative_sum_numseg#v2", @sections.finalize_theorem(derivative_sum_numseg_v1()))
 }
-
-///|
-let derivative_sum_numseg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_sum_numseg")
 
 ///|
 /// `Taylor_interval.derivative_sum_numseg`
 pub fn derivative_sum_numseg_v2() -> @kernel.Thm {
-  derivative_sum_numseg_v2_c.get()
+  thm_store.get("derivative_sum_numseg#v2")
 }
 
 ///|
 /// HAS_REAL_DERIVATIVE_LOCAL
 fn step_314() -> Unit raise {
-  has_real_derivative_local_v1_c.set(@sections.finalize_theorem(has_real_derivative_local()))
+  thm_store.set("HAS_REAL_DERIVATIVE_LOCAL#v1", @sections.finalize_theorem(has_real_derivative_local()))
 }
-
-///|
-let has_real_derivative_local_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_REAL_DERIVATIVE_LOCAL")
 
 ///|
 /// `Taylor_interval.HAS_REAL_DERIVATIVE_LOCAL`
 pub fn has_real_derivative_local_v1() -> @kernel.Thm {
-  has_real_derivative_local_v1_c.get()
+  thm_store.get("HAS_REAL_DERIVATIVE_LOCAL#v1")
 }
 
 ///|
 /// differentiable_local
 fn step_315() -> Unit raise {
-  differentiable_local_v1_c.set(@sections.finalize_theorem(differentiable_local()))
+  thm_store.set("differentiable_local#v1", @sections.finalize_theorem(differentiable_local()))
 }
-
-///|
-let differentiable_local_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("differentiable_local")
 
 ///|
 /// `Taylor_interval.differentiable_local`
 pub fn differentiable_local_v1() -> @kernel.Thm {
-  differentiable_local_v1_c.get()
+  thm_store.get("differentiable_local#v1")
 }
 
 ///|
 /// nth_derivative_scale_strong
 fn step_316() -> Unit raise {
-  nth_derivative_scale_strong_v2_c.set(@sections.finalize_theorem(nth_derivative_scale_strong_v1()))
+  thm_store.set("nth_derivative_scale_strong#v2", @sections.finalize_theorem(nth_derivative_scale_strong_v1()))
 }
-
-///|
-let nth_derivative_scale_strong_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale_strong`
 pub fn nth_derivative_scale_strong_v2() -> @kernel.Thm {
-  nth_derivative_scale_strong_v2_c.get()
+  thm_store.get("nth_derivative_scale_strong#v2")
 }
 
 ///|
 /// nth_derivative_scale_strong_all
 fn step_317() -> Unit raise {
-  nth_derivative_scale_strong_all_v2_c.set(@sections.finalize_theorem(nth_derivative_scale_strong_all_v1()))
+  thm_store.set("nth_derivative_scale_strong_all#v2", @sections.finalize_theorem(nth_derivative_scale_strong_all_v1()))
 }
-
-///|
-let nth_derivative_scale_strong_all_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale_strong_all`
 pub fn nth_derivative_scale_strong_all_v2() -> @kernel.Thm {
-  nth_derivative_scale_strong_all_v2_c.get()
+  thm_store.get("nth_derivative_scale_strong_all#v2")
 }
 
 ///|
 /// nth_derivative_scale
 fn step_318() -> Unit raise {
-  nth_derivative_scale_v2_c.set(@sections.finalize_theorem(nth_derivative_scale_v1()))
+  thm_store.set("nth_derivative_scale#v2", @sections.finalize_theorem(nth_derivative_scale_v1()))
 }
-
-///|
-let nth_derivative_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_scale")
 
 ///|
 /// `Taylor_interval.nth_derivative_scale`
 pub fn nth_derivative_scale_v2() -> @kernel.Thm {
-  nth_derivative_scale_v2_c.get()
+  thm_store.get("nth_derivative_scale#v2")
 }
 
 ///|
 /// nth_diff_scale
 fn step_319() -> Unit raise {
-  nth_diff_scale_v2_c.set(@sections.finalize_theorem(nth_diff_scale_v1()))
+  thm_store.set("nth_diff_scale#v2", @sections.finalize_theorem(nth_diff_scale_v1()))
 }
-
-///|
-let nth_diff_scale_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_scale")
 
 ///|
 /// `Taylor_interval.nth_diff_scale`
 pub fn nth_diff_scale_v2() -> @kernel.Thm {
-  nth_diff_scale_v2_c.get()
+  thm_store.get("nth_diff_scale#v2")
 }
 
 ///|
 /// nth_derivative_add_strong
 fn step_320() -> Unit raise {
-  nth_derivative_add_strong_v2_c.set(@sections.finalize_theorem(nth_derivative_add_strong_v1()))
+  thm_store.set("nth_derivative_add_strong#v2", @sections.finalize_theorem(nth_derivative_add_strong_v1()))
 }
-
-///|
-let nth_derivative_add_strong_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_add_strong`
 pub fn nth_derivative_add_strong_v2() -> @kernel.Thm {
-  nth_derivative_add_strong_v2_c.get()
+  thm_store.get("nth_derivative_add_strong#v2")
 }
 
 ///|
 /// nth_derivative_add_strong_all
 fn step_321() -> Unit raise {
-  nth_derivative_add_strong_all_v2_c.set(@sections.finalize_theorem(nth_derivative_add_strong_all_v1()))
+  thm_store.set("nth_derivative_add_strong_all#v2", @sections.finalize_theorem(nth_derivative_add_strong_all_v1()))
 }
-
-///|
-let nth_derivative_add_strong_all_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_add_strong_all`
 pub fn nth_derivative_add_strong_all_v2() -> @kernel.Thm {
-  nth_derivative_add_strong_all_v2_c.get()
+  thm_store.get("nth_derivative_add_strong_all#v2")
 }
 
 ///|
 /// nth_derivative_add
 fn step_322() -> Unit raise {
-  nth_derivative_add_v4_c.set(@sections.finalize_theorem(nth_derivative_add_v3()))
+  thm_store.set("nth_derivative_add#v4", @sections.finalize_theorem(nth_derivative_add_v3()))
 }
-
-///|
-let nth_derivative_add_v4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_add")
 
 ///|
 /// `Taylor_interval.nth_derivative_add`
 pub fn nth_derivative_add_v4() -> @kernel.Thm {
-  nth_derivative_add_v4_c.get()
+  thm_store.get("nth_derivative_add#v4")
 }
 
 ///|
 /// nth_diff_add
 fn step_323() -> Unit raise {
-  nth_diff_add_v2_c.set(@sections.finalize_theorem(nth_diff_add_v1()))
+  thm_store.set("nth_diff_add#v2", @sections.finalize_theorem(nth_diff_add_v1()))
 }
-
-///|
-let nth_diff_add_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_add")
 
 ///|
 /// `Taylor_interval.nth_diff_add`
 pub fn nth_diff_add_v2() -> @kernel.Thm {
-  nth_diff_add_v2_c.get()
+  thm_store.get("nth_diff_add#v2")
 }
 
 ///|
 /// nth_derivative_sub_strong
 fn step_324() -> Unit raise {
-  nth_derivative_sub_strong_v2_c.set(@sections.finalize_theorem(nth_derivative_sub_strong_v1()))
+  thm_store.set("nth_derivative_sub_strong#v2", @sections.finalize_theorem(nth_derivative_sub_strong_v1()))
 }
-
-///|
-let nth_derivative_sub_strong_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub_strong`
 pub fn nth_derivative_sub_strong_v2() -> @kernel.Thm {
-  nth_derivative_sub_strong_v2_c.get()
+  thm_store.get("nth_derivative_sub_strong#v2")
 }
 
 ///|
 /// nth_derivative_sub_strong_all
 fn step_325() -> Unit raise {
-  nth_derivative_sub_strong_all_v2_c.set(@sections.finalize_theorem(nth_derivative_sub_strong_all_v1()))
+  thm_store.set("nth_derivative_sub_strong_all#v2", @sections.finalize_theorem(nth_derivative_sub_strong_all_v1()))
 }
-
-///|
-let nth_derivative_sub_strong_all_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub_strong_all`
 pub fn nth_derivative_sub_strong_all_v2() -> @kernel.Thm {
-  nth_derivative_sub_strong_all_v2_c.get()
+  thm_store.get("nth_derivative_sub_strong_all#v2")
 }
 
 ///|
 /// nth_derivative_sub
 fn step_326() -> Unit raise {
-  nth_derivative_sub_v2_c.set(@sections.finalize_theorem(nth_derivative_sub_v1()))
+  thm_store.set("nth_derivative_sub#v2", @sections.finalize_theorem(nth_derivative_sub_v1()))
 }
-
-///|
-let nth_derivative_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_sub")
 
 ///|
 /// `Taylor_interval.nth_derivative_sub`
 pub fn nth_derivative_sub_v2() -> @kernel.Thm {
-  nth_derivative_sub_v2_c.get()
+  thm_store.get("nth_derivative_sub#v2")
 }
 
 ///|
 /// nth_diff_sub
 fn step_327() -> Unit raise {
-  nth_diff_sub_v2_c.set(@sections.finalize_theorem(nth_diff_sub_v1()))
+  thm_store.set("nth_diff_sub#v2", @sections.finalize_theorem(nth_diff_sub_v1()))
 }
-
-///|
-let nth_diff_sub_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_sub")
 
 ///|
 /// `Taylor_interval.nth_diff_sub`
 pub fn nth_diff_sub_v2() -> @kernel.Thm {
-  nth_diff_sub_v2_c.get()
+  thm_store.get("nth_diff_sub#v2")
 }
 
 ///|
 /// nth_derivative_mul_strong
 fn step_328() -> Unit raise {
-  nth_derivative_mul_strong_v2_c.set(@sections.finalize_theorem(nth_derivative_mul_strong_v1()))
+  thm_store.set("nth_derivative_mul_strong#v2", @sections.finalize_theorem(nth_derivative_mul_strong_v1()))
 }
-
-///|
-let nth_derivative_mul_strong_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul_strong")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul_strong`
 pub fn nth_derivative_mul_strong_v2() -> @kernel.Thm {
-  nth_derivative_mul_strong_v2_c.get()
+  thm_store.get("nth_derivative_mul_strong#v2")
 }
 
 ///|
 /// nth_derivative_mul_strong_all
 fn step_329() -> Unit raise {
-  nth_derivative_mul_strong_all_v2_c.set(@sections.finalize_theorem(nth_derivative_mul_strong_all_v1()))
+  thm_store.set("nth_derivative_mul_strong_all#v2", @sections.finalize_theorem(nth_derivative_mul_strong_all_v1()))
 }
-
-///|
-let nth_derivative_mul_strong_all_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul_strong_all")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul_strong_all`
 pub fn nth_derivative_mul_strong_all_v2() -> @kernel.Thm {
-  nth_derivative_mul_strong_all_v2_c.get()
+  thm_store.get("nth_derivative_mul_strong_all#v2")
 }
 
 ///|
 /// nth_derivative_mul
 fn step_330() -> Unit raise {
-  nth_derivative_mul_v2_c.set(@sections.finalize_theorem(nth_derivative_mul_v1()))
+  thm_store.set("nth_derivative_mul#v2", @sections.finalize_theorem(nth_derivative_mul_v1()))
 }
-
-///|
-let nth_derivative_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_derivative_mul")
 
 ///|
 /// `Taylor_interval.nth_derivative_mul`
 pub fn nth_derivative_mul_v2() -> @kernel.Thm {
-  nth_derivative_mul_v2_c.get()
+  thm_store.get("nth_derivative_mul#v2")
 }
 
 ///|
 /// nth_diff_mul
 fn step_331() -> Unit raise {
-  nth_diff_mul_v2_c.set(@sections.finalize_theorem(nth_diff_mul_v1()))
+  thm_store.set("nth_diff_mul#v2", @sections.finalize_theorem(nth_diff_mul_v1()))
 }
-
-///|
-let nth_diff_mul_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_mul")
 
 ///|
 /// `Taylor_interval.nth_diff_mul`
 pub fn nth_diff_mul_v2() -> @kernel.Thm {
-  nth_diff_mul_v2_c.get()
+  thm_store.get("nth_diff_mul#v2")
 }
 
 ///|
@@ -11330,46 +10412,37 @@ fn step_332() -> Unit raise {
 ///|
 /// lin_approx
 fn step_333() -> Unit raise {
-  lin_approx_c.set(@pair.new_definition(@term_syntax.parse_term("(lin_approx : ((Real) -> Real, Real, (Real, Real), (Real, Real)) -> Bool)((f : (Real) -> Real), (x : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real))) == (interval_arith(f(x), f_bounds) && (∃ f' : Real, has_real_derivative(f, f', atreal(x)) && interval_arith(f', df_bounds)))")))
+  thm_store.set("lin_approx", @pair.new_definition(@term_syntax.parse_term("(lin_approx : ((Real) -> Real, Real, (Real, Real), (Real, Real)) -> Bool)((f : (Real) -> Real), (x : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real))) == (interval_arith(f(x), f_bounds) && (∃ f' : Real, has_real_derivative(f, f', atreal(x)) && interval_arith(f', df_bounds)))")))
 }
-
-///|
-let lin_approx_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx")
 
 ///|
 /// `Taylor_interval.lin_approx`
 pub fn lin_approx() -> @kernel.Thm {
-  lin_approx_c.get()
+  thm_store.get("lin_approx")
 }
 
 ///|
 /// has_bounded_second_derivative
 fn step_334() -> Unit raise {
-  has_bounded_second_derivative_c.set(@pair.new_definition(@term_syntax.parse_term("(has_bounded_second_derivative : ((Real) -> Real, (Real, Real), (Real, Real)) -> Bool)((f : (Real) -> Real), (int : (Real, Real)), (dd_bounds : (Real, Real))) == (nth_diff_strong_int(2, int, f) && bounded_on_int(nth_derivative(2, f), int, dd_bounds))")))
+  thm_store.set("has_bounded_second_derivative", @pair.new_definition(@term_syntax.parse_term("(has_bounded_second_derivative : ((Real) -> Real, (Real, Real), (Real, Real)) -> Bool)((f : (Real) -> Real), (int : (Real, Real)), (dd_bounds : (Real, Real))) == (nth_diff_strong_int(2, int, f) && bounded_on_int(nth_derivative(2, f), int, dd_bounds))")))
 }
-
-///|
-let has_bounded_second_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_bounded_second_derivative")
 
 ///|
 /// `Taylor_interval.has_bounded_second_derivative`
 pub fn has_bounded_second_derivative() -> @kernel.Thm {
-  has_bounded_second_derivative_c.get()
+  thm_store.get("has_bounded_second_derivative")
 }
 
 ///|
 /// taylor_interval
 fn step_335() -> Unit raise {
-  taylor_interval_c.set(@pair.new_definition(@term_syntax.parse_term("(taylor_interval : ((Real) -> Real, Real, Real, Real, Real, (Real, Real), (Real, Real), (Real, Real)) -> Bool)((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real)), (ddf_bounds : (Real, Real))) == (x <= y && y <= z && y - x <= w && z - y <= w && lin_approx(f, y, f_bounds, df_bounds) && has_bounded_second_derivative(f, (x, z), ddf_bounds))")))
+  thm_store.set("taylor_interval", @pair.new_definition(@term_syntax.parse_term("(taylor_interval : ((Real) -> Real, Real, Real, Real, Real, (Real, Real), (Real, Real), (Real, Real)) -> Bool)((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real)), (ddf_bounds : (Real, Real))) == (x <= y && y <= z && y - x <= w && z - y <= w && lin_approx(f, y, f_bounds, df_bounds) && has_bounded_second_derivative(f, (x, z), ddf_bounds))")))
 }
-
-///|
-let taylor_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_interval")
 
 ///|
 /// `Taylor_interval.taylor_interval`
 pub fn taylor_interval() -> @kernel.Thm {
-  taylor_interval_c.get()
+  thm_store.get("taylor_interval")
 }
 
 ///|
@@ -11412,16 +10485,13 @@ fn step_336() -> Unit raise {
     }
   })
   let t7031 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6995 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t6994, x6995), (x7001 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_on_int", @list.List([nth_differentiable_on_int()])), t7000, x7001)), (x7007 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong", @list.List([nth_diff_strong()])), t7006, x7007)), (x7013 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_on", @list.List([nth_differentiable_on()])), t7012, x7013)), t7030, t7029])
-  nth_diff_strong_imp_diff_int_c.set(@sections.section_proof(@list.List(["n", "int", "f"]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (f : (Real) -> Real)) → nth_differentiable_on_int(n, int, f)"), t7031))
+  thm_store.set("nth_diff_strong_imp_diff_int", @sections.section_proof(@list.List(["n", "int", "f"]), @term_syntax.parse_term("nth_diff_strong_int((n : Num), (int : (Real, Real)), (f : (Real) -> Real)) → nth_differentiable_on_int(n, int, f)"), t7031))
 }
-
-///|
-let nth_diff_strong_imp_diff_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong_imp_diff_int")
 
 ///|
 /// `Taylor_interval.nth_diff_strong_imp_diff_int`
 pub fn nth_diff_strong_imp_diff_int() -> @kernel.Thm {
-  nth_diff_strong_imp_diff_int_c.get()
+  thm_store.get("nth_diff_strong_imp_diff_int")
 }
 
 ///|
@@ -11497,16 +10567,13 @@ fn step_337() -> Unit raise {
     }
   })
   let t7105 = @list.List([@tactics.then_tac(@tactics.then_tac((x7037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t7036, x7037), @tactics.all_tac), t7046), t7104, t7103, t7102, t7101])
-  has_bounded_second_derivative_old_c.set(@sections.section_proof(@list.List(["f", "int", "dd_bounds"]), @term_syntax.parse_term("has_bounded_second_derivative((f : (Real) -> Real), (int : (Real, Real)), (dd_bounds : (Real, Real))) → (∃ f' : (Real) -> Real, ∃ f'' : (Real) -> Real, ∀ x : Real, interval_arith(x, int) → has_real_derivative(f, f'(x), atreal(x)) && has_real_derivative(f', f''(x), atreal(x)) && interval_arith(f''(x), dd_bounds))"), t7105))
+  thm_store.set("has_bounded_second_derivative_old", @sections.section_proof(@list.List(["f", "int", "dd_bounds"]), @term_syntax.parse_term("has_bounded_second_derivative((f : (Real) -> Real), (int : (Real, Real)), (dd_bounds : (Real, Real))) → (∃ f' : (Real) -> Real, ∃ f'' : (Real) -> Real, ∀ x : Real, interval_arith(x, int) → has_real_derivative(f, f'(x), atreal(x)) && has_real_derivative(f', f''(x), atreal(x)) && interval_arith(f''(x), dd_bounds))"), t7105))
 }
-
-///|
-let has_bounded_second_derivative_old_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_bounded_second_derivative_old")
 
 ///|
 /// `Taylor_interval.has_bounded_second_derivative_old`
 pub fn has_bounded_second_derivative_old() -> @kernel.Thm {
-  has_bounded_second_derivative_old_c.get()
+  thm_store.get("has_bounded_second_derivative_old")
 }
 
 ///|
@@ -11521,16 +10588,13 @@ fn step_338() -> Unit raise {
   let t7106 = @ssreflect.move_(@list.List(["_"]))
   let t7107 = @tactics.then_tac(@ssreflect.case, @tactics.then_tac(@ssreflect.move_(@list.List(["Px"])), t7106))
   let t7113 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["x"])))), t7107), t7112])
-  exists_and_left_c.set(@sections.section_proof(@list.List(["P", "Q"]), @term_syntax.parse_term("(∃ x : _, (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)) → (∃ x : _, P(x))"), t7113))
+  thm_store.set("exists_and_left", @sections.section_proof(@list.List(["P", "Q"]), @term_syntax.parse_term("(∃ x : _, (P : (_) -> Bool)(x) && (Q : (_) -> Bool)(x)) → (∃ x : _, P(x))"), t7113))
 }
-
-///|
-let exists_and_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exists_and_left")
 
 ///|
 /// `Taylor_interval.exists_and_left`
 pub fn exists_and_left() -> @kernel.Thm {
-  exists_and_left_c.get()
+  thm_store.get("exists_and_left")
 }
 
 ///|
@@ -11602,16 +10666,13 @@ fn step_339() -> Unit raise {
   let t7115 = @ssreflect.move_(@list.List(["e0"]))
   let t7114 = @ssreflect.move_(@list.List(["e"]))
   let t7116 = @tactics.thenl(@ssreflect.split_tac, @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.then_tac(@ssreflect.move_(@list.List(["ineq"])), t7114), t7115)]))
-  lim_ineq_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(∀ e : Real, real_of_num(0) < e → (a : Real) <= (b : Real) + e) == (a <= b)"), @list.List([(x7117 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t7116, x7117), t7186, t7185, t7184])))
+  thm_store.set("lim_ineq", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(∀ e : Real, real_of_num(0) < e → (a : Real) <= (b : Real) + e) == (a <= b)"), @list.List([(x7117 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t7116, x7117), t7186, t7185, t7184])))
 }
-
-///|
-let lim_ineq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lim_ineq")
 
 ///|
 /// `Taylor_interval.lim_ineq`
 pub fn lim_ineq() -> @kernel.Thm {
-  lim_ineq_c.get()
+  thm_store.get("lim_ineq")
 }
 
 ///|
@@ -11693,16 +10754,13 @@ fn step_340() -> Unit raise {
   let t7188 = @ssreflect.move_(@list.List(["ineq"]))
   let t7187 = @tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["ab"])))
   let t7279 = @list.List([@tactics.then_tac(@tactics.beta_tac, @tactics.then_tac(@ssreflect.case, @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.case, @ssreflect.move_(@list.List(["b"]))), t7187), t7188))), t7278, t7277, t7276, t7275, t7274, t7273])
-  continuous_leq_c.set(@sections.section_proof(@list.List(["f", "c", "a"]), @term_syntax.parse_term("(∃ b : Real, (a : Real) < b && (∀ x : Real, IN(x, real_interval((a, b))) → (f : (Real) -> Real)(x) <= (c : Real))) && real_continuous(f, atreal(a)) → f(a) <= c"), t7279))
+  thm_store.set("continuous_leq", @sections.section_proof(@list.List(["f", "c", "a"]), @term_syntax.parse_term("(∃ b : Real, (a : Real) < b && (∀ x : Real, IN(x, real_interval((a, b))) → (f : (Real) -> Real)(x) <= (c : Real))) && real_continuous(f, atreal(a)) → f(a) <= c"), t7279))
 }
-
-///|
-let continuous_leq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_leq")
 
 ///|
 /// `Taylor_interval.continuous_leq`
 pub fn continuous_leq() -> @kernel.Thm {
-  continuous_leq_c.get()
+  thm_store.get("continuous_leq")
 }
 
 ///|
@@ -11823,16 +10881,13 @@ fn step_341() -> Unit raise {
     }
   })
   let t7403 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x7285 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_CONTINUOUS_ATREAL", @list.List([@realanalysis.real_continuous_atreal()])), t7284, x7285)), @ssreflect.simp_tac), t7292), (x7298 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_NEG_NEG", @list.List([@calc_int.real_neg_neg()])), t7297, x7298)), @ssreflect.simp_tac), t7301), t7402, t7401, t7400, t7399, t7398, t7397])
-  continuous_reflection_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("real_continuous((f : (Real) -> Real), atreal((x : Real))) == real_continuous((x : Real) => f(-x), atreal(-x))"), t7403))
+  thm_store.set("continuous_reflection", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("real_continuous((f : (Real) -> Real), atreal((x : Real))) == real_continuous((x : Real) => f(-x), atreal(-x))"), t7403))
 }
-
-///|
-let continuous_reflection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_reflection")
 
 ///|
 /// `Taylor_interval.continuous_reflection`
 pub fn continuous_reflection() -> @kernel.Thm {
-  continuous_reflection_c.get()
+  thm_store.get("continuous_reflection")
 }
 
 ///|
@@ -12024,31 +11079,25 @@ fn step_342() -> Unit raise {
   let t7405 = @ssreflect.move_(@list.List(["f_cont_b"]))
   let t7404 = @ssreflect.move_(@list.List(["f_cont_a"]))
   let t7597 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["ab"]))), t7404), t7405), t7406), t7407), t7596, t7595, t7594, t7593, t7592, t7591, t7590, t7589, t7588, t7587])
-  continuous_leq_segment_c.set(@sections.section_proof(@list.List(["f", "c", "a", "b"]), @term_syntax.parse_term("(a : Real) < (b : Real) → real_continuous((f : (Real) -> Real), atreal(a)) → real_continuous(f, atreal(b)) → (∀ x : Real, IN(x, real_interval((a, b))) → f(x) <= (c : Real)) → (∀ x : Real, IN(x, real_interval([(a, b)])) → f(x) <= c)"), t7597))
+  thm_store.set("continuous_leq_segment", @sections.section_proof(@list.List(["f", "c", "a", "b"]), @term_syntax.parse_term("(a : Real) < (b : Real) → real_continuous((f : (Real) -> Real), atreal(a)) → real_continuous(f, atreal(b)) → (∀ x : Real, IN(x, real_interval((a, b))) → f(x) <= (c : Real)) → (∀ x : Real, IN(x, real_interval([(a, b)])) → f(x) <= c)"), t7597))
 }
-
-///|
-let continuous_leq_segment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_leq_segment")
 
 ///|
 /// `Taylor_interval.continuous_leq_segment`
 pub fn continuous_leq_segment() -> @kernel.Thm {
-  continuous_leq_segment_c.get()
+  thm_store.get("continuous_leq_segment")
 }
 
 ///|
 /// pair_eq
 fn step_343() -> Unit raise {
-  pair_eq_c.set(@sections.section_proof(@list.List(["p"]), @term_syntax.parse_term("(p : (_, _)) == (FST(p), SND(p))"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("pair_eq", @sections.section_proof(@list.List(["p"]), @term_syntax.parse_term("(p : (_, _)) == (FST(p), SND(p))"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let pair_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pair_eq")
 
 ///|
 /// `Taylor_interval.pair_eq`
 pub fn pair_eq() -> @kernel.Thm {
-  pair_eq_c.get()
+  thm_store.get("pair_eq")
 }
 
 ///|
@@ -12071,16 +11120,13 @@ fn step_345() -> Unit raise {
     }
   })
   let t7610 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7603 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t7602, x7603), (x7609 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("iabs", @list.List([@interval_arith.iabs()])), t7608, x7609)), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  iabs_alt_c.set(@sections.section_proof(@list.List(["lo", "hi", "a"]), @term_syntax.parse_term("interval_arith((a : Real), ((lo : Real), (hi : Real))) → iabs((lo, hi)) == max(abs(lo), abs(hi))"), t7610))
+  thm_store.set("iabs_alt", @sections.section_proof(@list.List(["lo", "hi", "a"]), @term_syntax.parse_term("interval_arith((a : Real), ((lo : Real), (hi : Real))) → iabs((lo, hi)) == max(abs(lo), abs(hi))"), t7610))
 }
-
-///|
-let iabs_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iabs_alt")
 
 ///|
 /// `Taylor_interval.iabs_alt`
 pub fn iabs_alt() -> @kernel.Thm {
-  iabs_alt_c.get()
+  thm_store.get("iabs_alt")
 }
 
 ///|
@@ -12097,16 +11143,13 @@ fn step_346() -> Unit raise {
     }
   })
   let t7623 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7616 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t7615, x7616), (x7622 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("iabs", @list.List([@interval_arith.iabs()])), t7621, x7622)), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  iabs_pos_c.set(@sections.section_proof(@list.List(["lo", "hi", "a"]), @term_syntax.parse_term("interval_arith((a : Real), ((lo : Real), (hi : Real))) → real_of_num(0) <= iabs((lo, hi))"), t7623))
+  thm_store.set("iabs_pos", @sections.section_proof(@list.List(["lo", "hi", "a"]), @term_syntax.parse_term("interval_arith((a : Real), ((lo : Real), (hi : Real))) → real_of_num(0) <= iabs((lo, hi))"), t7623))
 }
-
-///|
-let iabs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iabs_pos")
 
 ///|
 /// `Taylor_interval.iabs_pos`
 pub fn iabs_pos() -> @kernel.Thm {
-  iabs_pos_c.get()
+  thm_store.get("iabs_pos")
 }
 
 ///|
@@ -12212,16 +11255,13 @@ fn step_353() -> Unit raise {
     }
   })
   let t7686 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7629 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("IN_REAL_INTERVAL", @list.List([@misc.in_real_interval()])), t7628, x7629), (x7636 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), (x7635 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t7634, x7635), x7636)), t7637), t7638), t7685, t7684, t7683, t7682])
-  f_continuous_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, IN(t, real_interval([((x : Real), (z : Real))])) → real_continuous((f : (Real) -> Real), atreal(t))"), t7686))
+  thm_store.set("f_continuous", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, IN(t, real_interval([((x : Real), (z : Real))])) → real_continuous((f : (Real) -> Real), atreal(t))"), t7686))
 }
-
-///|
-let f_continuous_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_continuous")
 
 ///|
 /// `Taylor_interval.f_continuous`
 pub fn f_continuous() -> @kernel.Thm {
-  f_continuous_c.get()
+  thm_store.get("f_continuous")
 }
 
 ///|
@@ -12990,16 +12030,13 @@ fn step_354() -> Unit raise {
     })(arg), @tactics.all_tac)
   }, x7692), @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x7698 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("taylor_interval", @list.List([taylor_interval()])), t7697, x7698), t7705), @tactics.all_tac), t7706), t7707), t7708))
   let t8495 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["t_ineqs"]))), t8494, t8493, t8492, t8491, t8490, t8489, t8488, t8487, t8486, (x7837 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t7836, x7837), t8485, t8484, t8483, t8482, t8481, t8480, t8479, t8478, t8477, t8476, t8475, t8474, t8473, t8472, t8471, t8470, @tactics.ants_tac, t8469, t8468, t8467, t8466, t8465, t8464, t8463, t8462, t8461, t8460])
-  taylor_error_c.set(@sections.section_proof(@list.List(["t"]), @term_syntax.parse_term("(x : Real) <= (t : Real) && t <= (z : Real) → abs((f : (Real) -> Real)(t) - f((y : Real))) <= (w : Real) * iabs((df_bounds : (Real, Real))) + w * (w * ((dd_bound : Real) / real_of_num(2)))"), t8495))
+  thm_store.set("taylor_error", @sections.section_proof(@list.List(["t"]), @term_syntax.parse_term("(x : Real) <= (t : Real) && t <= (z : Real) → abs((f : (Real) -> Real)(t) - f((y : Real))) <= (w : Real) * iabs((df_bounds : (Real, Real))) + w * (w * ((dd_bound : Real) / real_of_num(2)))"), t8495))
 }
-
-///|
-let taylor_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_error")
 
 ///|
 /// `Taylor_interval.taylor_error`
 pub fn taylor_error() -> @kernel.Thm {
-  taylor_error_c.get()
+  thm_store.get("taylor_error")
 }
 
 ///|
@@ -13062,16 +12099,13 @@ fn step_355() -> Unit raise {
       }, x8503)
     }, x8504)
   })((x8505 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x8505)), @tactics.beta_tac), t8506), t8560, t8559, t8558])
-  taylor_upper_bound_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → (f : (Real) -> Real)(t) <= SND((f_bounds : (_, Real))) + ((w : Real) * iabs((df_bounds : (Real, Real))) + w * (w * ((dd_bound : Real) / real_of_num(2))))"), t8561))
+  thm_store.set("taylor_upper_bound", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → (f : (Real) -> Real)(t) <= SND((f_bounds : (_, Real))) + ((w : Real) * iabs((df_bounds : (Real, Real))) + w * (w * ((dd_bound : Real) / real_of_num(2))))"), t8561))
 }
-
-///|
-let taylor_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_upper_bound")
 
 ///|
 /// `Taylor_interval.taylor_upper_bound`
 pub fn taylor_upper_bound() -> @kernel.Thm {
-  taylor_upper_bound_c.get()
+  thm_store.get("taylor_upper_bound")
 }
 
 ///|
@@ -13141,16 +12175,13 @@ fn step_356() -> Unit raise {
       }
     })(arg), t8576)
   }), t8629, t8628, t8627])
-  taylor_lower_bound_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → FST((f_bounds : (Real, _))) - ((w : Real) * iabs((df_bounds : (Real, Real))) + w * (w * ((dd_bound : Real) / real_of_num(2)))) <= (f : (Real) -> Real)(t)"), t8630))
+  thm_store.set("taylor_lower_bound", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → FST((f_bounds : (Real, _))) - ((w : Real) * iabs((df_bounds : (Real, Real))) + w * (w * ((dd_bound : Real) / real_of_num(2)))) <= (f : (Real) -> Real)(t)"), t8630))
 }
-
-///|
-let taylor_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_lower_bound")
 
 ///|
 /// `Taylor_interval.taylor_lower_bound`
 pub fn taylor_lower_bound() -> @kernel.Thm {
-  taylor_lower_bound_c.get()
+  thm_store.get("taylor_lower_bound")
 }
 
 ///|
@@ -13669,16 +12700,13 @@ fn step_357() -> Unit raise {
   }, x8637), @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x8643 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("taylor_interval", @list.List([taylor_interval()])), t8642, x8643), t8650), @tactics.all_tac), t8651), t8652), t8653))
   let t8631 = @ssreflect.move_(@list.List(["t_ineqs"]))
   let t9163 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["t"]))), t8631), t9162, t9161, t9160, t9159, t9158, t9157, t9156, t9155, t9154, t9153, t9152, t9151, t9150, t9149, t9148, @tactics.ants_tac, t9147, t9146, t9145, t9144, t9143, t9142, t9141, t9140, t9139, t9138, t9137, t9136])
-  taylor_derivative_error_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → abs(derivative((f : (Real) -> Real), t) - derivative(f, (y : Real))) <= (w : Real) * (dd_bound : Real)"), t9163))
+  thm_store.set("taylor_derivative_error", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → abs(derivative((f : (Real) -> Real), t) - derivative(f, (y : Real))) <= (w : Real) * (dd_bound : Real)"), t9163))
 }
-
-///|
-let taylor_derivative_error_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_derivative_error")
 
 ///|
 /// `Taylor_interval.taylor_derivative_error`
 pub fn taylor_derivative_error() -> @kernel.Thm {
-  taylor_derivative_error_c.get()
+  thm_store.get("taylor_derivative_error")
 }
 
 ///|
@@ -13799,16 +12827,13 @@ fn step_358() -> Unit raise {
       }
     })(arg), t9178)
   }), t9280, t9279, t9278, t9277])
-  derivative_interval_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("FST((df_bounds : (Real, Real))) <= derivative((f : (Real) -> Real), (y : Real)) && derivative(f, y) <= SND(df_bounds)"), t9281))
+  thm_store.set("derivative_interval", @sections.section_proof(@list.List([]), @term_syntax.parse_term("FST((df_bounds : (Real, Real))) <= derivative((f : (Real) -> Real), (y : Real)) && derivative(f, y) <= SND(df_bounds)"), t9281))
 }
-
-///|
-let derivative_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_interval")
 
 ///|
 /// `Taylor_interval.derivative_interval`
 pub fn derivative_interval() -> @kernel.Thm {
-  derivative_interval_c.get()
+  thm_store.get("derivative_interval")
 }
 
 ///|
@@ -13826,16 +12851,13 @@ fn step_359() -> Unit raise {
     (x9289 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("taylor_derivative_error", @list.List([taylor_derivative_error()])), t9288, x9289)
   })
   let t9294 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["t"]))), t9290), t9293), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  taylor_derivative_upper_bound_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → derivative((f : (Real) -> Real), t) <= SND((df_bounds : (_, Real))) + (w : Real) * (dd_bound : Real)"), t9294))
+  thm_store.set("taylor_derivative_upper_bound", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → derivative((f : (Real) -> Real), t) <= SND((df_bounds : (_, Real))) + (w : Real) * (dd_bound : Real)"), t9294))
 }
-
-///|
-let taylor_derivative_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_derivative_upper_bound")
 
 ///|
 /// `Taylor_interval.taylor_derivative_upper_bound`
 pub fn taylor_derivative_upper_bound() -> @kernel.Thm {
-  taylor_derivative_upper_bound_c.get()
+  thm_store.get("taylor_derivative_upper_bound")
 }
 
 ///|
@@ -13853,166 +12875,133 @@ fn step_360() -> Unit raise {
     (x9302 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("taylor_derivative_error", @list.List([taylor_derivative_error()])), t9301, x9302)
   })
   let t9307 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["t"]))), t9303), t9306), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  taylor_derivative_lower_bound_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → FST((df_bounds : (Real, _))) - (w : Real) * (dd_bound : Real) <= derivative((f : (Real) -> Real), t)"), t9307))
+  thm_store.set("taylor_derivative_lower_bound", @sections.section_proof(@list.List([]), @term_syntax.parse_term("∀ t : Real, (x : Real) <= t && t <= (z : Real) → FST((df_bounds : (Real, _))) - (w : Real) * (dd_bound : Real) <= derivative((f : (Real) -> Real), t)"), t9307))
 }
-
-///|
-let taylor_derivative_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_derivative_lower_bound")
 
 ///|
 /// `Taylor_interval.taylor_derivative_lower_bound`
 pub fn taylor_derivative_lower_bound() -> @kernel.Thm {
-  taylor_derivative_lower_bound_c.get()
+  thm_store.get("taylor_derivative_lower_bound")
 }
 
 ///|
 /// iabs_alt
 fn step_361() -> Unit raise {
-  iabs_alt_v1_c.set(@sections.finalize_theorem(iabs_alt()))
+  thm_store.set("iabs_alt#v1", @sections.finalize_theorem(iabs_alt()))
 }
-
-///|
-let iabs_alt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iabs_alt")
 
 ///|
 /// `Taylor_interval.iabs_alt`
 pub fn iabs_alt_v1() -> @kernel.Thm {
-  iabs_alt_v1_c.get()
+  thm_store.get("iabs_alt#v1")
 }
 
 ///|
 /// iabs_pos
 fn step_362() -> Unit raise {
-  iabs_pos_v1_c.set(@sections.finalize_theorem(iabs_pos()))
+  thm_store.set("iabs_pos#v1", @sections.finalize_theorem(iabs_pos()))
 }
-
-///|
-let iabs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iabs_pos")
 
 ///|
 /// `Taylor_interval.iabs_pos`
 pub fn iabs_pos_v1() -> @kernel.Thm {
-  iabs_pos_v1_c.get()
+  thm_store.get("iabs_pos#v1")
 }
 
 ///|
 /// f_continuous
 fn step_363() -> Unit raise {
-  f_continuous_v1_c.set(@sections.finalize_theorem(f_continuous()))
+  thm_store.set("f_continuous#v1", @sections.finalize_theorem(f_continuous()))
 }
-
-///|
-let f_continuous_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_continuous")
 
 ///|
 /// `Taylor_interval.f_continuous`
 pub fn f_continuous_v1() -> @kernel.Thm {
-  f_continuous_v1_c.get()
+  thm_store.get("f_continuous#v1")
 }
 
 ///|
 /// taylor_error
 fn step_364() -> Unit raise {
-  taylor_error_v1_c.set(@sections.finalize_theorem(taylor_error()))
+  thm_store.set("taylor_error#v1", @sections.finalize_theorem(taylor_error()))
 }
-
-///|
-let taylor_error_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_error")
 
 ///|
 /// `Taylor_interval.taylor_error`
 pub fn taylor_error_v1() -> @kernel.Thm {
-  taylor_error_v1_c.get()
+  thm_store.get("taylor_error#v1")
 }
 
 ///|
 /// taylor_upper_bound
 fn step_365() -> Unit raise {
-  taylor_upper_bound_v1_c.set(@sections.finalize_theorem(taylor_upper_bound()))
+  thm_store.set("taylor_upper_bound#v1", @sections.finalize_theorem(taylor_upper_bound()))
 }
-
-///|
-let taylor_upper_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_upper_bound")
 
 ///|
 /// `Taylor_interval.taylor_upper_bound`
 pub fn taylor_upper_bound_v1() -> @kernel.Thm {
-  taylor_upper_bound_v1_c.get()
+  thm_store.get("taylor_upper_bound#v1")
 }
 
 ///|
 /// taylor_lower_bound
 fn step_366() -> Unit raise {
-  taylor_lower_bound_v1_c.set(@sections.finalize_theorem(taylor_lower_bound()))
+  thm_store.set("taylor_lower_bound#v1", @sections.finalize_theorem(taylor_lower_bound()))
 }
-
-///|
-let taylor_lower_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_lower_bound")
 
 ///|
 /// `Taylor_interval.taylor_lower_bound`
 pub fn taylor_lower_bound_v1() -> @kernel.Thm {
-  taylor_lower_bound_v1_c.get()
+  thm_store.get("taylor_lower_bound#v1")
 }
 
 ///|
 /// taylor_derivative_error
 fn step_367() -> Unit raise {
-  taylor_derivative_error_v1_c.set(@sections.finalize_theorem(taylor_derivative_error()))
+  thm_store.set("taylor_derivative_error#v1", @sections.finalize_theorem(taylor_derivative_error()))
 }
-
-///|
-let taylor_derivative_error_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_derivative_error")
 
 ///|
 /// `Taylor_interval.taylor_derivative_error`
 pub fn taylor_derivative_error_v1() -> @kernel.Thm {
-  taylor_derivative_error_v1_c.get()
+  thm_store.get("taylor_derivative_error#v1")
 }
 
 ///|
 /// derivative_interval
 fn step_368() -> Unit raise {
-  derivative_interval_v1_c.set(@sections.finalize_theorem(derivative_interval()))
+  thm_store.set("derivative_interval#v1", @sections.finalize_theorem(derivative_interval()))
 }
-
-///|
-let derivative_interval_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("derivative_interval")
 
 ///|
 /// `Taylor_interval.derivative_interval`
 pub fn derivative_interval_v1() -> @kernel.Thm {
-  derivative_interval_v1_c.get()
+  thm_store.get("derivative_interval#v1")
 }
 
 ///|
 /// taylor_derivative_upper_bound
 fn step_369() -> Unit raise {
-  taylor_derivative_upper_bound_v1_c.set(@sections.finalize_theorem(taylor_derivative_upper_bound()))
+  thm_store.set("taylor_derivative_upper_bound#v1", @sections.finalize_theorem(taylor_derivative_upper_bound()))
 }
-
-///|
-let taylor_derivative_upper_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_derivative_upper_bound")
 
 ///|
 /// `Taylor_interval.taylor_derivative_upper_bound`
 pub fn taylor_derivative_upper_bound_v1() -> @kernel.Thm {
-  taylor_derivative_upper_bound_v1_c.get()
+  thm_store.get("taylor_derivative_upper_bound#v1")
 }
 
 ///|
 /// taylor_derivative_lower_bound
 fn step_370() -> Unit raise {
-  taylor_derivative_lower_bound_v1_c.set(@sections.finalize_theorem(taylor_derivative_lower_bound()))
+  thm_store.set("taylor_derivative_lower_bound#v1", @sections.finalize_theorem(taylor_derivative_lower_bound()))
 }
-
-///|
-let taylor_derivative_lower_bound_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_derivative_lower_bound")
 
 ///|
 /// `Taylor_interval.taylor_derivative_lower_bound`
 pub fn taylor_derivative_lower_bound_v1() -> @kernel.Thm {
-  taylor_derivative_lower_bound_v1_c.get()
+  thm_store.get("taylor_derivative_lower_bound#v1")
 }
 
 ///|
@@ -14166,16 +13155,13 @@ fn step_376() -> Unit raise {
     }
   })
   let t9420 = @list.List([@tactics.then_tac(@tactics.then_tac((x9313 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx", @list.List([lin_approx()])), t9312, x9313), (x9319 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t9318, x9319)), t9341), t9419, t9418, t9417])
-  lin_approx_eq_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("lin_approx((f : (Real) -> Real), (x : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real))) == (real_differentiable(f, atreal(x)) && interval_arith(f(x), f_bounds) && interval_arith(derivative(f, x), df_bounds))"), t9420))
+  thm_store.set("lin_approx_eq", @sections.section_proof(@list.List([]), @term_syntax.parse_term("lin_approx((f : (Real) -> Real), (x : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real))) == (real_differentiable(f, atreal(x)) && interval_arith(f(x), f_bounds) && interval_arith(derivative(f, x), df_bounds))"), t9420))
 }
-
-///|
-let lin_approx_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_eq")
 
 ///|
 /// `Taylor_interval.lin_approx_eq`
 pub fn lin_approx_eq() -> @kernel.Thm {
-  lin_approx_eq_c.get()
+  thm_store.get("lin_approx_eq")
 }
 
 ///|
@@ -14194,16 +13180,13 @@ fn step_378() -> Unit raise {
   })
   let t9429 = @tactics.then_tac((x9428 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq()])), t9427, x9428), @ssreflect.simp_tac)
   let t9430 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9422 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9421 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9421), x9422), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9429), @ssreflect.done_tac)])
-  lin_approx_imp_f_interval_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_arith((f : (_) -> Real)((x : _)), (f_bounds : (Real, Real)))"), t9430))
+  thm_store.set("lin_approx_imp_f_interval", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_arith((f : (_) -> Real)((x : _)), (f_bounds : (Real, Real)))"), t9430))
 }
-
-///|
-let lin_approx_imp_f_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_f_interval")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_f_interval`
 pub fn lin_approx_imp_f_interval() -> @kernel.Thm {
-  lin_approx_imp_f_interval_c.get()
+  thm_store.get("lin_approx_imp_f_interval")
 }
 
 ///|
@@ -14216,16 +13199,13 @@ fn step_379() -> Unit raise {
   })
   let t9439 = @tactics.then_tac((x9438 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq()])), t9437, x9438), @ssreflect.simp_tac)
   let t9440 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9432 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9431 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9431), x9432), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9439), @ssreflect.done_tac)])
-  lin_approx_imp_df_interval_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_arith(derivative((f : (Real) -> Real), (x : Real)), (df_bounds : (Real, Real)))"), t9440))
+  thm_store.set("lin_approx_imp_df_interval", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_arith(derivative((f : (Real) -> Real), (x : Real)), (df_bounds : (Real, Real)))"), t9440))
 }
-
-///|
-let lin_approx_imp_df_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_df_interval")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_df_interval`
 pub fn lin_approx_imp_df_interval() -> @kernel.Thm {
-  lin_approx_imp_df_interval_c.get()
+  thm_store.get("lin_approx_imp_df_interval")
 }
 
 ///|
@@ -14238,76 +13218,61 @@ fn step_380() -> Unit raise {
   })
   let t9449 = @tactics.then_tac((x9448 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq()])), t9447, x9448), @ssreflect.simp_tac)
   let t9450 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9442 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9441 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9441), x9442), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9449), @ssreflect.done_tac)])
-  lin_approx_imp_f_diff_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real)))"), t9450))
+  thm_store.set("lin_approx_imp_f_diff", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((f : (Real) -> Real), atreal((x : Real)))"), t9450))
 }
-
-///|
-let lin_approx_imp_f_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_f_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_f_diff`
 pub fn lin_approx_imp_f_diff() -> @kernel.Thm {
-  lin_approx_imp_f_diff_c.get()
+  thm_store.get("lin_approx_imp_f_diff")
 }
 
 ///|
 /// lin_approx_eq
 fn step_381() -> Unit raise {
-  lin_approx_eq_v1_c.set(@sections.finalize_theorem(lin_approx_eq()))
+  thm_store.set("lin_approx_eq#v1", @sections.finalize_theorem(lin_approx_eq()))
 }
-
-///|
-let lin_approx_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_eq")
 
 ///|
 /// `Taylor_interval.lin_approx_eq`
 pub fn lin_approx_eq_v1() -> @kernel.Thm {
-  lin_approx_eq_v1_c.get()
+  thm_store.get("lin_approx_eq#v1")
 }
 
 ///|
 /// lin_approx_imp_f_interval
 fn step_382() -> Unit raise {
-  lin_approx_imp_f_interval_v1_c.set(@sections.finalize_theorem(lin_approx_imp_f_interval()))
+  thm_store.set("lin_approx_imp_f_interval#v1", @sections.finalize_theorem(lin_approx_imp_f_interval()))
 }
-
-///|
-let lin_approx_imp_f_interval_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_f_interval")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_f_interval`
 pub fn lin_approx_imp_f_interval_v1() -> @kernel.Thm {
-  lin_approx_imp_f_interval_v1_c.get()
+  thm_store.get("lin_approx_imp_f_interval#v1")
 }
 
 ///|
 /// lin_approx_imp_df_interval
 fn step_383() -> Unit raise {
-  lin_approx_imp_df_interval_v1_c.set(@sections.finalize_theorem(lin_approx_imp_df_interval()))
+  thm_store.set("lin_approx_imp_df_interval#v1", @sections.finalize_theorem(lin_approx_imp_df_interval()))
 }
-
-///|
-let lin_approx_imp_df_interval_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_df_interval")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_df_interval`
 pub fn lin_approx_imp_df_interval_v1() -> @kernel.Thm {
-  lin_approx_imp_df_interval_v1_c.get()
+  thm_store.get("lin_approx_imp_df_interval#v1")
 }
 
 ///|
 /// lin_approx_imp_f_diff
 fn step_384() -> Unit raise {
-  lin_approx_imp_f_diff_v1_c.set(@sections.finalize_theorem(lin_approx_imp_f_diff()))
+  thm_store.set("lin_approx_imp_f_diff#v1", @sections.finalize_theorem(lin_approx_imp_f_diff()))
 }
-
-///|
-let lin_approx_imp_f_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_f_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_f_diff`
 pub fn lin_approx_imp_f_diff_v1() -> @kernel.Thm {
-  lin_approx_imp_f_diff_v1_c.get()
+  thm_store.get("lin_approx_imp_f_diff#v1")
 }
 
 ///|
@@ -14377,16 +13342,13 @@ fn step_391() -> Unit raise {
       }, x9458)
     }, x9459)
   })((x9465 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t9464, x9465)), (x9471 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t9470, x9471)), (x9477 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_not_zero", @list.List([@interval_arith.interval_not_zero()])), t9476, x9477)), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  interval_arith_not_zero_c.set(@sections.section_proof(@list.List(["x", "int"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → interval_not_zero(int) → !(x == real_of_num(0))"), t9478))
+  thm_store.set("interval_arith_not_zero", @sections.section_proof(@list.List(["x", "int"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → interval_not_zero(int) → !(x == real_of_num(0))"), t9478))
 }
-
-///|
-let interval_arith_not_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_not_zero")
 
 ///|
 /// `Taylor_interval.interval_arith_not_zero`
 pub fn interval_arith_not_zero() -> @kernel.Thm {
-  interval_arith_not_zero_c.get()
+  thm_store.get("interval_arith_not_zero")
 }
 
 ///|
@@ -14404,16 +13366,13 @@ fn step_392() -> Unit raise {
   })
   let t9493 = @tactics.then_tac((x9486 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t9485, x9486), (x9492 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_pos", @list.List([@interval_arith.interval_pos()])), t9491, x9492))
   let t9494 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9480 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("int", @list.List([])), (x9479 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9479), x9480), @ssreflect.clear_assumption("int")), @ssreflect.case), t9493), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  interval_arith_pos_c.set(@sections.section_proof(@list.List(["x", "int"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → interval_pos(int) → real_of_num(0) < x"), t9494))
+  thm_store.set("interval_arith_pos", @sections.section_proof(@list.List(["x", "int"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → interval_pos(int) → real_of_num(0) < x"), t9494))
 }
-
-///|
-let interval_arith_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_pos")
 
 ///|
 /// `Taylor_interval.interval_arith_pos`
 pub fn interval_arith_pos() -> @kernel.Thm {
-  interval_arith_pos_c.get()
+  thm_store.get("interval_arith_pos")
 }
 
 ///|
@@ -14431,16 +13390,13 @@ fn step_393() -> Unit raise {
   })
   let t9509 = @tactics.then_tac((x9502 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t9501, x9502), (x9508 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_neg", @list.List([@interval_arith.interval_neg()])), t9507, x9508))
   let t9510 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9496 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("int", @list.List([])), (x9495 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9495), x9496), @ssreflect.clear_assumption("int")), @ssreflect.case), t9509), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  interval_arith_neg_c.set(@sections.section_proof(@list.List(["x", "int"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → interval_neg(int) → x < real_of_num(0)"), t9510))
+  thm_store.set("interval_arith_neg", @sections.section_proof(@list.List(["x", "int"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → interval_neg(int) → x < real_of_num(0)"), t9510))
 }
-
-///|
-let interval_arith_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_neg")
 
 ///|
 /// `Taylor_interval.interval_arith_neg`
 pub fn interval_arith_neg() -> @kernel.Thm {
-  interval_arith_neg_c.get()
+  thm_store.get("interval_arith_neg")
 }
 
 ///|
@@ -14471,16 +13427,13 @@ fn step_394() -> Unit raise {
       }, x9518)
     }, x9519)
   })((x9525 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t9524, x9525)), (x9531 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t9530, x9531)), (x9537 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("iabs", @list.List([@interval_arith.iabs()])), t9536, x9537)), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  interval_arith_abs_c.set(@sections.section_proof(@list.List(["x", "int", "y"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → iabs(int) < (y : Real) → abs(x) < y"), t9538))
+  thm_store.set("interval_arith_abs", @sections.section_proof(@list.List(["x", "int", "y"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) → iabs(int) < (y : Real) → abs(x) < y"), t9538))
 }
-
-///|
-let interval_arith_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_abs")
 
 ///|
 /// `Taylor_interval.interval_arith_abs`
 pub fn interval_arith_abs() -> @kernel.Thm {
-  interval_arith_abs_c.get()
+  thm_store.get("interval_arith_abs")
 }
 
 ///|
@@ -14514,16 +13467,13 @@ fn step_395() -> Unit raise {
     }
   })
   let t9571 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9544 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9543, x9544), (x9550 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_x", @list.List([derivative_x_v3()])), t9549, x9550)), t9557), @ssreflect.simp_tac), (x9563 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_ID", @list.List([@realanalysis.real_differentiable_id()])), t9562, x9563)), t9570), @ssreflect.done_tac)])
-  lin_approx_x_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("lin_approx((x : Real) => x, (x : Real), (x, x), (real_of_num(1), real_of_num(1)))"), t9571))
+  thm_store.set("lin_approx_x", @sections.section_proof(@list.List([]), @term_syntax.parse_term("lin_approx((x : Real) => x, (x : Real), (x, x), (real_of_num(1), real_of_num(1)))"), t9571))
 }
-
-///|
-let lin_approx_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_x")
 
 ///|
 /// `Taylor_interval.lin_approx_x`
 pub fn lin_approx_x() -> @kernel.Thm {
-  lin_approx_x_c.get()
+  thm_store.get("lin_approx_x")
 }
 
 ///|
@@ -14557,16 +13507,13 @@ fn step_396() -> Unit raise {
     }
   })
   let t9604 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9577 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9576, x9577), (x9583 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_const", @list.List([derivative_const_v3()])), t9582, x9583)), t9590), @ssreflect.simp_tac), (x9596 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_CONST", @list.List([@realanalysis.real_differentiable_const()])), t9595, x9596)), t9603])
-  lin_approx_const_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("lin_approx((x : Real) => (c : Real), (x : Real), (c, c), (real_of_num(0), real_of_num(0)))"), t9604))
+  thm_store.set("lin_approx_const", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("lin_approx((x : Real) => (c : Real), (x : Real), (c, c), (real_of_num(0), real_of_num(0)))"), t9604))
 }
-
-///|
-let lin_approx_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_const")
 
 ///|
 /// `Taylor_interval.lin_approx_const`
 pub fn lin_approx_const() -> @kernel.Thm {
-  lin_approx_const_c.get()
+  thm_store.get("lin_approx_const")
 }
 
 ///|
@@ -14607,16 +13554,13 @@ fn step_399() -> Unit raise {
     }
   })
   let t9628 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9606 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_atn", @list.List([derivative_compose_atn_v4()])), (x9605 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9605), x9606), @ssreflect.clear_assumption("derivative_compose_atn")), t9609), t9612), t9627), @ssreflect.done_tac)])
-  lin_approx_compose_atn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => atn((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => atn(f(x)), x) == derivative(f, x) / (real_of_num(1) + f(x) * f(x))"), t9628))
+  thm_store.set("lin_approx_compose_atn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => atn((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => atn(f(x)), x) == derivative(f, x) / (real_of_num(1) + f(x) * f(x))"), t9628))
 }
-
-///|
-let lin_approx_compose_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_atn")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_atn`
 pub fn lin_approx_compose_atn() -> @kernel.Thm {
-  lin_approx_compose_atn_c.get()
+  thm_store.get("lin_approx_compose_atn")
 }
 
 ///|
@@ -14645,16 +13589,13 @@ fn step_400() -> Unit raise {
     }
   })
   let t9652 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9630 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_exp", @list.List([derivative_compose_exp_v4()])), (x9629 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9629), x9630), @ssreflect.clear_assumption("derivative_compose_exp")), t9633), t9636), t9651), @ssreflect.done_tac)])
-  lin_approx_compose_exp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => exp((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => exp(f(x)), x) == exp(f(x)) * derivative(f, x)"), t9652))
+  thm_store.set("lin_approx_compose_exp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => exp((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => exp(f(x)), x) == exp(f(x)) * derivative(f, x)"), t9652))
 }
-
-///|
-let lin_approx_compose_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_exp")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_exp`
 pub fn lin_approx_compose_exp() -> @kernel.Thm {
-  lin_approx_compose_exp_c.get()
+  thm_store.get("lin_approx_compose_exp")
 }
 
 ///|
@@ -14709,16 +13650,13 @@ fn step_401() -> Unit raise {
   })
   let t9664 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9660 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9659, x9660), @tactics.all_tac), t9662), t9663)
   let t9702 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9654 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9653 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9653), x9654), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9664), t9701, t9700])
-  lin_approx_compose_log_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_pos((f_bounds : (Real, _))) → real_differentiable((x : Real) => log((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => log(f(x)), x) == derivative(f, x) / f(x)"), t9702))
+  thm_store.set("lin_approx_compose_log", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_pos((f_bounds : (Real, _))) → real_differentiable((x : Real) => log((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => log(f(x)), x) == derivative(f, x) / f(x)"), t9702))
 }
-
-///|
-let lin_approx_compose_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_log")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_log`
 pub fn lin_approx_compose_log() -> @kernel.Thm {
-  lin_approx_compose_log_c.get()
+  thm_store.get("lin_approx_compose_log")
 }
 
 ///|
@@ -14747,16 +13685,13 @@ fn step_402() -> Unit raise {
     }
   })
   let t9726 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9704 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_cos", @list.List([derivative_compose_cos_v4()])), (x9703 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9703), x9704), @ssreflect.clear_assumption("derivative_compose_cos")), t9707), t9710), t9725), @ssreflect.done_tac)])
-  lin_approx_compose_cos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => cos((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => cos(f(x)), x) == -(sin(f(x)) * derivative(f, x))"), t9726))
+  thm_store.set("lin_approx_compose_cos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => cos((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => cos(f(x)), x) == -(sin(f(x)) * derivative(f, x))"), t9726))
 }
-
-///|
-let lin_approx_compose_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_cos")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_cos`
 pub fn lin_approx_compose_cos() -> @kernel.Thm {
-  lin_approx_compose_cos_c.get()
+  thm_store.get("lin_approx_compose_cos")
 }
 
 ///|
@@ -14785,16 +13720,13 @@ fn step_403() -> Unit raise {
     }
   })
   let t9750 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9728 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_sin", @list.List([derivative_compose_sin_v4()])), (x9727 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9727), x9728), @ssreflect.clear_assumption("derivative_compose_sin")), t9731), t9734), t9749), @ssreflect.done_tac)])
-  lin_approx_compose_sin_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => sin((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => sin(f(x)), x) == cos(f(x)) * derivative(f, x)"), t9750))
+  thm_store.set("lin_approx_compose_sin", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => sin((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => sin(f(x)), x) == cos(f(x)) * derivative(f, x)"), t9750))
 }
-
-///|
-let lin_approx_compose_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_sin")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_sin`
 pub fn lin_approx_compose_sin() -> @kernel.Thm {
-  lin_approx_compose_sin_c.get()
+  thm_store.get("lin_approx_compose_sin")
 }
 
 ///|
@@ -14849,16 +13781,13 @@ fn step_404() -> Unit raise {
   })
   let t9762 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9758 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9757, x9758), @tactics.all_tac), t9760), t9761)
   let t9800 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9752 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9751 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9751), x9752), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9762), t9799, t9798])
-  lin_approx_compose_inv_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_not_zero((f_bounds : (Real, Real))) → real_differentiable((x : Real) => inv((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => inv(f(x)), x) == -inv(f(x) * f(x)) * derivative(f, x)"), t9800))
+  thm_store.set("lin_approx_compose_inv", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_not_zero((f_bounds : (Real, Real))) → real_differentiable((x : Real) => inv((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => inv(f(x)), x) == -inv(f(x) * f(x)) * derivative(f, x)"), t9800))
 }
-
-///|
-let lin_approx_compose_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_inv")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_inv`
 pub fn lin_approx_compose_inv() -> @kernel.Thm {
-  lin_approx_compose_inv_c.get()
+  thm_store.get("lin_approx_compose_inv")
 }
 
 ///|
@@ -14913,16 +13842,13 @@ fn step_405() -> Unit raise {
   })
   let t9812 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9808 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9807, x9808), @tactics.all_tac), t9810), t9811)
   let t9850 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9802 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9801 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9801), x9802), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9812), t9849, t9848])
-  lin_approx_compose_sqrt_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_pos((f_bounds : (Real, _))) → real_differentiable((x : Real) => sqrt((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => sqrt(f(x)), x) == derivative(f, x) / (real_of_num(2) * sqrt(f(x)))"), t9850))
+  thm_store.set("lin_approx_compose_sqrt", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_pos((f_bounds : (Real, _))) → real_differentiable((x : Real) => sqrt((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => sqrt(f(x)), x) == derivative(f, x) / (real_of_num(2) * sqrt(f(x)))"), t9850))
 }
-
-///|
-let lin_approx_compose_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_sqrt")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_sqrt`
 pub fn lin_approx_compose_sqrt() -> @kernel.Thm {
-  lin_approx_compose_sqrt_c.get()
+  thm_store.get("lin_approx_compose_sqrt")
 }
 
 ///|
@@ -14977,16 +13903,13 @@ fn step_406() -> Unit raise {
   })
   let t9862 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9858 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9857, x9858), @tactics.all_tac), t9860), t9861)
   let t9900 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9852 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9851 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9851), x9852), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9862), t9899, t9898])
-  lin_approx_compose_acs_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1) → real_differentiable((x : Real) => acs((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => acs(f(x)), x) == -(derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x)))"), t9900))
+  thm_store.set("lin_approx_compose_acs", @sections.section_proof(@list.List([]), @term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1) → real_differentiable((x : Real) => acs((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => acs(f(x)), x) == -(derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x)))"), t9900))
 }
-
-///|
-let lin_approx_compose_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_acs")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_acs`
 pub fn lin_approx_compose_acs() -> @kernel.Thm {
-  lin_approx_compose_acs_c.get()
+  thm_store.get("lin_approx_compose_acs")
 }
 
 ///|
@@ -15041,16 +13964,13 @@ fn step_407() -> Unit raise {
   })
   let t9912 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9908 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9907, x9908), @tactics.all_tac), t9910), t9911)
   let t9950 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9902 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9901 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9901), x9902), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9912), t9949, t9948])
-  lin_approx_compose_asn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1) → real_differentiable((x : Real) => asn((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => asn(f(x)), x) == derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x))"), t9950))
+  thm_store.set("lin_approx_compose_asn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1) → real_differentiable((x : Real) => asn((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => asn(f(x)), x) == derivative(f, x) / sqrt(real_of_num(1) - f(x) * f(x))"), t9950))
 }
-
-///|
-let lin_approx_compose_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_asn")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_asn`
 pub fn lin_approx_compose_asn() -> @kernel.Thm {
-  lin_approx_compose_asn_c.get()
+  thm_store.get("lin_approx_compose_asn")
 }
 
 ///|
@@ -15120,166 +14040,133 @@ fn step_408() -> Unit raise {
   })
   let t9962 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9958 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("lin_approx_eq", @list.List([lin_approx_eq_v1()])), t9957, x9958), @tactics.all_tac), t9960), t9961)
   let t10022 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x9952 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("approx_f", @list.List([])), (x9951 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x9951), x9952), @ssreflect.clear_assumption("approx_f")), @tactics.beta_tac), t9962), t10021, t10020, t10019])
-  lin_approx_compose_matan_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_gt(-real_of_num(1), (f_bounds : (Real, _))) → real_differentiable((x : Real) => matan((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => matan(f(x)), x) == dmatan(f(x)) * derivative(f, x)"), t10022))
+  thm_store.set("lin_approx_compose_matan", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_gt(-real_of_num(1), (f_bounds : (Real, _))) → real_differentiable((x : Real) => matan((f : (Real) -> Real)(x)), atreal((x : Real))) && derivative((x : Real) => matan(f(x)), x) == dmatan(f(x)) * derivative(f, x)"), t10022))
 }
-
-///|
-let lin_approx_compose_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_matan")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_matan`
 pub fn lin_approx_compose_matan() -> @kernel.Thm {
-  lin_approx_compose_matan_c.get()
+  thm_store.get("lin_approx_compose_matan")
 }
 
 ///|
 /// lin_approx_compose_atn
 fn step_409() -> Unit raise {
-  lin_approx_compose_atn_v1_c.set(@sections.finalize_theorem(lin_approx_compose_atn()))
+  thm_store.set("lin_approx_compose_atn#v1", @sections.finalize_theorem(lin_approx_compose_atn()))
 }
-
-///|
-let lin_approx_compose_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_atn")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_atn`
 pub fn lin_approx_compose_atn_v1() -> @kernel.Thm {
-  lin_approx_compose_atn_v1_c.get()
+  thm_store.get("lin_approx_compose_atn#v1")
 }
 
 ///|
 /// lin_approx_compose_exp
 fn step_410() -> Unit raise {
-  lin_approx_compose_exp_v1_c.set(@sections.finalize_theorem(lin_approx_compose_exp()))
+  thm_store.set("lin_approx_compose_exp#v1", @sections.finalize_theorem(lin_approx_compose_exp()))
 }
-
-///|
-let lin_approx_compose_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_exp")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_exp`
 pub fn lin_approx_compose_exp_v1() -> @kernel.Thm {
-  lin_approx_compose_exp_v1_c.get()
+  thm_store.get("lin_approx_compose_exp#v1")
 }
 
 ///|
 /// lin_approx_compose_log
 fn step_411() -> Unit raise {
-  lin_approx_compose_log_v1_c.set(@sections.finalize_theorem(lin_approx_compose_log()))
+  thm_store.set("lin_approx_compose_log#v1", @sections.finalize_theorem(lin_approx_compose_log()))
 }
-
-///|
-let lin_approx_compose_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_log")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_log`
 pub fn lin_approx_compose_log_v1() -> @kernel.Thm {
-  lin_approx_compose_log_v1_c.get()
+  thm_store.get("lin_approx_compose_log#v1")
 }
 
 ///|
 /// lin_approx_compose_cos
 fn step_412() -> Unit raise {
-  lin_approx_compose_cos_v1_c.set(@sections.finalize_theorem(lin_approx_compose_cos()))
+  thm_store.set("lin_approx_compose_cos#v1", @sections.finalize_theorem(lin_approx_compose_cos()))
 }
-
-///|
-let lin_approx_compose_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_cos")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_cos`
 pub fn lin_approx_compose_cos_v1() -> @kernel.Thm {
-  lin_approx_compose_cos_v1_c.get()
+  thm_store.get("lin_approx_compose_cos#v1")
 }
 
 ///|
 /// lin_approx_compose_sin
 fn step_413() -> Unit raise {
-  lin_approx_compose_sin_v1_c.set(@sections.finalize_theorem(lin_approx_compose_sin()))
+  thm_store.set("lin_approx_compose_sin#v1", @sections.finalize_theorem(lin_approx_compose_sin()))
 }
-
-///|
-let lin_approx_compose_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_sin")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_sin`
 pub fn lin_approx_compose_sin_v1() -> @kernel.Thm {
-  lin_approx_compose_sin_v1_c.get()
+  thm_store.get("lin_approx_compose_sin#v1")
 }
 
 ///|
 /// lin_approx_compose_inv
 fn step_414() -> Unit raise {
-  lin_approx_compose_inv_v1_c.set(@sections.finalize_theorem(lin_approx_compose_inv()))
+  thm_store.set("lin_approx_compose_inv#v1", @sections.finalize_theorem(lin_approx_compose_inv()))
 }
-
-///|
-let lin_approx_compose_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_inv")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_inv`
 pub fn lin_approx_compose_inv_v1() -> @kernel.Thm {
-  lin_approx_compose_inv_v1_c.get()
+  thm_store.get("lin_approx_compose_inv#v1")
 }
 
 ///|
 /// lin_approx_compose_sqrt
 fn step_415() -> Unit raise {
-  lin_approx_compose_sqrt_v1_c.set(@sections.finalize_theorem(lin_approx_compose_sqrt()))
+  thm_store.set("lin_approx_compose_sqrt#v1", @sections.finalize_theorem(lin_approx_compose_sqrt()))
 }
-
-///|
-let lin_approx_compose_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_sqrt")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_sqrt`
 pub fn lin_approx_compose_sqrt_v1() -> @kernel.Thm {
-  lin_approx_compose_sqrt_v1_c.get()
+  thm_store.get("lin_approx_compose_sqrt#v1")
 }
 
 ///|
 /// lin_approx_compose_acs
 fn step_416() -> Unit raise {
-  lin_approx_compose_acs_v1_c.set(@sections.finalize_theorem(lin_approx_compose_acs()))
+  thm_store.set("lin_approx_compose_acs#v1", @sections.finalize_theorem(lin_approx_compose_acs()))
 }
-
-///|
-let lin_approx_compose_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_acs")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_acs`
 pub fn lin_approx_compose_acs_v1() -> @kernel.Thm {
-  lin_approx_compose_acs_v1_c.get()
+  thm_store.get("lin_approx_compose_acs#v1")
 }
 
 ///|
 /// lin_approx_compose_asn
 fn step_417() -> Unit raise {
-  lin_approx_compose_asn_v1_c.set(@sections.finalize_theorem(lin_approx_compose_asn()))
+  thm_store.set("lin_approx_compose_asn#v1", @sections.finalize_theorem(lin_approx_compose_asn()))
 }
-
-///|
-let lin_approx_compose_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_asn")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_asn`
 pub fn lin_approx_compose_asn_v1() -> @kernel.Thm {
-  lin_approx_compose_asn_v1_c.get()
+  thm_store.get("lin_approx_compose_asn#v1")
 }
 
 ///|
 /// lin_approx_compose_matan
 fn step_418() -> Unit raise {
-  lin_approx_compose_matan_v1_c.set(@sections.finalize_theorem(lin_approx_compose_matan()))
+  thm_store.set("lin_approx_compose_matan#v1", @sections.finalize_theorem(lin_approx_compose_matan()))
 }
-
-///|
-let lin_approx_compose_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_matan")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_matan`
 pub fn lin_approx_compose_matan_v1() -> @kernel.Thm {
-  lin_approx_compose_matan_v1_c.get()
+  thm_store.get("lin_approx_compose_matan#v1")
 }
 
 ///|
@@ -15337,16 +14224,13 @@ fn step_422() -> Unit raise {
     }
   })
   let t10056 = @list.List([@tactics.then_tac(@tactics.then_tac((x10024 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_ADD", @list.List([@realanalysis.real_differentiable_add()])), (x10023 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x10023), x10024), @ssreflect.clear_assumption("REAL_DIFFERENTIABLE_ADD")), t10027), t10055])
-  lin_approx_imp_add_diff_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x), atreal((x : Real)))"), t10056))
+  thm_store.set("lin_approx_imp_add_diff", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => (f : (Real) -> Real)(x) + (g : (Real) -> Real)(x), atreal((x : Real)))"), t10056))
 }
-
-///|
-let lin_approx_imp_add_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_add_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_add_diff`
 pub fn lin_approx_imp_add_diff() -> @kernel.Thm {
-  lin_approx_imp_add_diff_c.get()
+  thm_store.get("lin_approx_imp_add_diff")
 }
 
 ///|
@@ -15386,16 +14270,13 @@ fn step_423() -> Unit raise {
     }
   })
   let t10090 = @list.List([@tactics.then_tac(@tactics.then_tac((x10058 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_SUB", @list.List([@realanalysis.real_differentiable_sub()])), (x10057 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x10057), x10058), @ssreflect.clear_assumption("REAL_DIFFERENTIABLE_SUB")), t10061), t10089])
-  lin_approx_imp_sub_diff_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x), atreal((x : Real)))"), t10090))
+  thm_store.set("lin_approx_imp_sub_diff", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => (f : (Real) -> Real)(x) - (g : (Real) -> Real)(x), atreal((x : Real)))"), t10090))
 }
-
-///|
-let lin_approx_imp_sub_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_sub_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_sub_diff`
 pub fn lin_approx_imp_sub_diff() -> @kernel.Thm {
-  lin_approx_imp_sub_diff_c.get()
+  thm_store.get("lin_approx_imp_sub_diff")
 }
 
 ///|
@@ -15435,16 +14316,13 @@ fn step_424() -> Unit raise {
     }
   })
   let t10124 = @list.List([@tactics.then_tac(@tactics.then_tac((x10092 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_MUL_ATREAL", @list.List([@realanalysis.real_differentiable_mul_atreal()])), (x10091 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x10091), x10092), @ssreflect.clear_assumption("REAL_DIFFERENTIABLE_MUL_ATREAL")), t10095), t10123])
-  lin_approx_imp_mul_diff_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x), atreal((x : Real)))"), t10124))
+  thm_store.set("lin_approx_imp_mul_diff", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_differentiable((x : Real) => (f : (Real) -> Real)(x) * (g : (Real) -> Real)(x), atreal((x : Real)))"), t10124))
 }
-
-///|
-let lin_approx_imp_mul_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_mul_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_mul_diff`
 pub fn lin_approx_imp_mul_diff() -> @kernel.Thm {
-  lin_approx_imp_mul_diff_c.get()
+  thm_store.get("lin_approx_imp_mul_diff")
 }
 
 ///|
@@ -15519,316 +14397,253 @@ fn step_425() -> Unit raise {
   })
   let t10130 = @tactics.then_tac(@tactics.then_tac((x10126 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_DIV_ATREAL", @list.List([@realanalysis.real_differentiable_div_atreal()])), (x10125 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x10125), x10126), @ssreflect.clear_assumption("REAL_DIFFERENTIABLE_DIV_ATREAL")), t10129)
   let t10194 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["gn0"]))), t10130), t10193, t10192, t10191])
-  lin_approx_imp_div_diff_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_not_zero((g_bounds : (Real, Real))) → real_differentiable((x : Real) => (f : (Real) -> Real)(x) / (g : (Real) -> Real)(x), atreal((x : Real)))"), t10194))
+  thm_store.set("lin_approx_imp_div_diff", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_not_zero((g_bounds : (Real, Real))) → real_differentiable((x : Real) => (f : (Real) -> Real)(x) / (g : (Real) -> Real)(x), atreal((x : Real)))"), t10194))
 }
-
-///|
-let lin_approx_imp_div_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_div_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_div_diff`
 pub fn lin_approx_imp_div_diff() -> @kernel.Thm {
-  lin_approx_imp_div_diff_c.get()
+  thm_store.get("lin_approx_imp_div_diff")
 }
 
 ///|
 /// interval_arith_not_zero
 fn step_426() -> Unit raise {
-  interval_arith_not_zero_v1_c.set(@sections.finalize_theorem(interval_arith_not_zero()))
+  thm_store.set("interval_arith_not_zero#v1", @sections.finalize_theorem(interval_arith_not_zero()))
 }
-
-///|
-let interval_arith_not_zero_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_not_zero")
 
 ///|
 /// `Taylor_interval.interval_arith_not_zero`
 pub fn interval_arith_not_zero_v1() -> @kernel.Thm {
-  interval_arith_not_zero_v1_c.get()
+  thm_store.get("interval_arith_not_zero#v1")
 }
 
 ///|
 /// interval_arith_pos
 fn step_427() -> Unit raise {
-  interval_arith_pos_v1_c.set(@sections.finalize_theorem(interval_arith_pos()))
+  thm_store.set("interval_arith_pos#v1", @sections.finalize_theorem(interval_arith_pos()))
 }
-
-///|
-let interval_arith_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_pos")
 
 ///|
 /// `Taylor_interval.interval_arith_pos`
 pub fn interval_arith_pos_v1() -> @kernel.Thm {
-  interval_arith_pos_v1_c.get()
+  thm_store.get("interval_arith_pos#v1")
 }
 
 ///|
 /// interval_arith_neg
 fn step_428() -> Unit raise {
-  interval_arith_neg_v1_c.set(@sections.finalize_theorem(interval_arith_neg()))
+  thm_store.set("interval_arith_neg#v1", @sections.finalize_theorem(interval_arith_neg()))
 }
-
-///|
-let interval_arith_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_neg")
 
 ///|
 /// `Taylor_interval.interval_arith_neg`
 pub fn interval_arith_neg_v1() -> @kernel.Thm {
-  interval_arith_neg_v1_c.get()
+  thm_store.get("interval_arith_neg#v1")
 }
 
 ///|
 /// interval_arith_abs
 fn step_429() -> Unit raise {
-  interval_arith_abs_v1_c.set(@sections.finalize_theorem(interval_arith_abs()))
+  thm_store.set("interval_arith_abs#v1", @sections.finalize_theorem(interval_arith_abs()))
 }
-
-///|
-let interval_arith_abs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_abs")
 
 ///|
 /// `Taylor_interval.interval_arith_abs`
 pub fn interval_arith_abs_v1() -> @kernel.Thm {
-  interval_arith_abs_v1_c.get()
+  thm_store.get("interval_arith_abs#v1")
 }
 
 ///|
 /// lin_approx_x
 fn step_430() -> Unit raise {
-  lin_approx_x_v1_c.set(@sections.finalize_theorem(lin_approx_x()))
+  thm_store.set("lin_approx_x#v1", @sections.finalize_theorem(lin_approx_x()))
 }
-
-///|
-let lin_approx_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_x")
 
 ///|
 /// `Taylor_interval.lin_approx_x`
 pub fn lin_approx_x_v1() -> @kernel.Thm {
-  lin_approx_x_v1_c.get()
+  thm_store.get("lin_approx_x#v1")
 }
 
 ///|
 /// lin_approx_const
 fn step_431() -> Unit raise {
-  lin_approx_const_v1_c.set(@sections.finalize_theorem(lin_approx_const()))
+  thm_store.set("lin_approx_const#v1", @sections.finalize_theorem(lin_approx_const()))
 }
-
-///|
-let lin_approx_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_const")
 
 ///|
 /// `Taylor_interval.lin_approx_const`
 pub fn lin_approx_const_v1() -> @kernel.Thm {
-  lin_approx_const_v1_c.get()
+  thm_store.get("lin_approx_const#v1")
 }
 
 ///|
 /// lin_approx_compose_atn
 fn step_432() -> Unit raise {
-  lin_approx_compose_atn_v2_c.set(@sections.finalize_theorem(lin_approx_compose_atn_v1()))
+  thm_store.set("lin_approx_compose_atn#v2", @sections.finalize_theorem(lin_approx_compose_atn_v1()))
 }
-
-///|
-let lin_approx_compose_atn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_atn")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_atn`
 pub fn lin_approx_compose_atn_v2() -> @kernel.Thm {
-  lin_approx_compose_atn_v2_c.get()
+  thm_store.get("lin_approx_compose_atn#v2")
 }
 
 ///|
 /// lin_approx_compose_exp
 fn step_433() -> Unit raise {
-  lin_approx_compose_exp_v2_c.set(@sections.finalize_theorem(lin_approx_compose_exp_v1()))
+  thm_store.set("lin_approx_compose_exp#v2", @sections.finalize_theorem(lin_approx_compose_exp_v1()))
 }
-
-///|
-let lin_approx_compose_exp_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_exp")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_exp`
 pub fn lin_approx_compose_exp_v2() -> @kernel.Thm {
-  lin_approx_compose_exp_v2_c.get()
+  thm_store.get("lin_approx_compose_exp#v2")
 }
 
 ///|
 /// lin_approx_compose_log
 fn step_434() -> Unit raise {
-  lin_approx_compose_log_v2_c.set(@sections.finalize_theorem(lin_approx_compose_log_v1()))
+  thm_store.set("lin_approx_compose_log#v2", @sections.finalize_theorem(lin_approx_compose_log_v1()))
 }
-
-///|
-let lin_approx_compose_log_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_log")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_log`
 pub fn lin_approx_compose_log_v2() -> @kernel.Thm {
-  lin_approx_compose_log_v2_c.get()
+  thm_store.get("lin_approx_compose_log#v2")
 }
 
 ///|
 /// lin_approx_compose_cos
 fn step_435() -> Unit raise {
-  lin_approx_compose_cos_v2_c.set(@sections.finalize_theorem(lin_approx_compose_cos_v1()))
+  thm_store.set("lin_approx_compose_cos#v2", @sections.finalize_theorem(lin_approx_compose_cos_v1()))
 }
-
-///|
-let lin_approx_compose_cos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_cos")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_cos`
 pub fn lin_approx_compose_cos_v2() -> @kernel.Thm {
-  lin_approx_compose_cos_v2_c.get()
+  thm_store.get("lin_approx_compose_cos#v2")
 }
 
 ///|
 /// lin_approx_compose_sin
 fn step_436() -> Unit raise {
-  lin_approx_compose_sin_v2_c.set(@sections.finalize_theorem(lin_approx_compose_sin_v1()))
+  thm_store.set("lin_approx_compose_sin#v2", @sections.finalize_theorem(lin_approx_compose_sin_v1()))
 }
-
-///|
-let lin_approx_compose_sin_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_sin")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_sin`
 pub fn lin_approx_compose_sin_v2() -> @kernel.Thm {
-  lin_approx_compose_sin_v2_c.get()
+  thm_store.get("lin_approx_compose_sin#v2")
 }
 
 ///|
 /// lin_approx_compose_inv
 fn step_437() -> Unit raise {
-  lin_approx_compose_inv_v2_c.set(@sections.finalize_theorem(lin_approx_compose_inv_v1()))
+  thm_store.set("lin_approx_compose_inv#v2", @sections.finalize_theorem(lin_approx_compose_inv_v1()))
 }
-
-///|
-let lin_approx_compose_inv_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_inv")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_inv`
 pub fn lin_approx_compose_inv_v2() -> @kernel.Thm {
-  lin_approx_compose_inv_v2_c.get()
+  thm_store.get("lin_approx_compose_inv#v2")
 }
 
 ///|
 /// lin_approx_compose_sqrt
 fn step_438() -> Unit raise {
-  lin_approx_compose_sqrt_v2_c.set(@sections.finalize_theorem(lin_approx_compose_sqrt_v1()))
+  thm_store.set("lin_approx_compose_sqrt#v2", @sections.finalize_theorem(lin_approx_compose_sqrt_v1()))
 }
-
-///|
-let lin_approx_compose_sqrt_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_sqrt")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_sqrt`
 pub fn lin_approx_compose_sqrt_v2() -> @kernel.Thm {
-  lin_approx_compose_sqrt_v2_c.get()
+  thm_store.get("lin_approx_compose_sqrt#v2")
 }
 
 ///|
 /// lin_approx_compose_acs
 fn step_439() -> Unit raise {
-  lin_approx_compose_acs_v2_c.set(@sections.finalize_theorem(lin_approx_compose_acs_v1()))
+  thm_store.set("lin_approx_compose_acs#v2", @sections.finalize_theorem(lin_approx_compose_acs_v1()))
 }
-
-///|
-let lin_approx_compose_acs_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_acs")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_acs`
 pub fn lin_approx_compose_acs_v2() -> @kernel.Thm {
-  lin_approx_compose_acs_v2_c.get()
+  thm_store.get("lin_approx_compose_acs#v2")
 }
 
 ///|
 /// lin_approx_compose_asn
 fn step_440() -> Unit raise {
-  lin_approx_compose_asn_v2_c.set(@sections.finalize_theorem(lin_approx_compose_asn_v1()))
+  thm_store.set("lin_approx_compose_asn#v2", @sections.finalize_theorem(lin_approx_compose_asn_v1()))
 }
-
-///|
-let lin_approx_compose_asn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_asn")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_asn`
 pub fn lin_approx_compose_asn_v2() -> @kernel.Thm {
-  lin_approx_compose_asn_v2_c.get()
+  thm_store.get("lin_approx_compose_asn#v2")
 }
 
 ///|
 /// lin_approx_compose_matan
 fn step_441() -> Unit raise {
-  lin_approx_compose_matan_v2_c.set(@sections.finalize_theorem(lin_approx_compose_matan_v1()))
+  thm_store.set("lin_approx_compose_matan#v2", @sections.finalize_theorem(lin_approx_compose_matan_v1()))
 }
-
-///|
-let lin_approx_compose_matan_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose_matan")
 
 ///|
 /// `Taylor_interval.lin_approx_compose_matan`
 pub fn lin_approx_compose_matan_v2() -> @kernel.Thm {
-  lin_approx_compose_matan_v2_c.get()
+  thm_store.get("lin_approx_compose_matan#v2")
 }
 
 ///|
 /// lin_approx_imp_add_diff
 fn step_442() -> Unit raise {
-  lin_approx_imp_add_diff_v1_c.set(@sections.finalize_theorem(lin_approx_imp_add_diff()))
+  thm_store.set("lin_approx_imp_add_diff#v1", @sections.finalize_theorem(lin_approx_imp_add_diff()))
 }
-
-///|
-let lin_approx_imp_add_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_add_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_add_diff`
 pub fn lin_approx_imp_add_diff_v1() -> @kernel.Thm {
-  lin_approx_imp_add_diff_v1_c.get()
+  thm_store.get("lin_approx_imp_add_diff#v1")
 }
 
 ///|
 /// lin_approx_imp_sub_diff
 fn step_443() -> Unit raise {
-  lin_approx_imp_sub_diff_v1_c.set(@sections.finalize_theorem(lin_approx_imp_sub_diff()))
+  thm_store.set("lin_approx_imp_sub_diff#v1", @sections.finalize_theorem(lin_approx_imp_sub_diff()))
 }
-
-///|
-let lin_approx_imp_sub_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_sub_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_sub_diff`
 pub fn lin_approx_imp_sub_diff_v1() -> @kernel.Thm {
-  lin_approx_imp_sub_diff_v1_c.get()
+  thm_store.get("lin_approx_imp_sub_diff#v1")
 }
 
 ///|
 /// lin_approx_imp_mul_diff
 fn step_444() -> Unit raise {
-  lin_approx_imp_mul_diff_v1_c.set(@sections.finalize_theorem(lin_approx_imp_mul_diff()))
+  thm_store.set("lin_approx_imp_mul_diff#v1", @sections.finalize_theorem(lin_approx_imp_mul_diff()))
 }
-
-///|
-let lin_approx_imp_mul_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_mul_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_mul_diff`
 pub fn lin_approx_imp_mul_diff_v1() -> @kernel.Thm {
-  lin_approx_imp_mul_diff_v1_c.get()
+  thm_store.get("lin_approx_imp_mul_diff#v1")
 }
 
 ///|
 /// lin_approx_imp_div_diff
 fn step_445() -> Unit raise {
-  lin_approx_imp_div_diff_v1_c.set(@sections.finalize_theorem(lin_approx_imp_div_diff()))
+  thm_store.set("lin_approx_imp_div_diff#v1", @sections.finalize_theorem(lin_approx_imp_div_diff()))
 }
-
-///|
-let lin_approx_imp_div_diff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_imp_div_diff")
 
 ///|
 /// `Taylor_interval.lin_approx_imp_div_diff`
 pub fn lin_approx_imp_div_diff_v1() -> @kernel.Thm {
-  lin_approx_imp_div_diff_v1_c.get()
+  thm_store.get("lin_approx_imp_div_diff#v1")
 }
 
 ///|
@@ -16016,16 +14831,13 @@ fn step_455() -> Unit raise {
     }
   })
   let t10329 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10200 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pair_eq", @list.List([pair_eq()])), t10199, x10200), (x10206 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t10205, x10206)), t10207), t10208), t10328, t10327, t10326, t10325, t10324, t10323, t10322])
-  lin_approx_scale_c.set(@sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("real_of_num(0) <= (c : Real) → interval_arith(c * (f1 : (Real) -> Real)((x : Real)), (f_bounds : (Real, Real))) && (df_lo : Real) <= c * (df1_lo : Real) && c * (df1_hi : Real) <= (df_hi : Real) → lin_approx((x : Real) => c * f1(x), x, f_bounds, (df_lo, df_hi))"), t10329))
+  thm_store.set("lin_approx_scale", @sections.section_proof(@list.List(["c"]), @term_syntax.parse_term("real_of_num(0) <= (c : Real) → interval_arith(c * (f1 : (Real) -> Real)((x : Real)), (f_bounds : (Real, Real))) && (df_lo : Real) <= c * (df1_lo : Real) && c * (df1_hi : Real) <= (df_hi : Real) → lin_approx((x : Real) => c * f1(x), x, f_bounds, (df_lo, df_hi))"), t10329))
 }
-
-///|
-let lin_approx_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_scale")
 
 ///|
 /// `Taylor_interval.lin_approx_scale`
 pub fn lin_approx_scale() -> @kernel.Thm {
-  lin_approx_scale_c.get()
+  thm_store.get("lin_approx_scale")
 }
 
 ///|
@@ -16121,46 +14933,37 @@ fn step_457() -> Unit raise {
     }
   })
   let t10436 = @list.List([@tactics.then_tac(@tactics.then_tac((x10335 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pair_eq", @list.List([pair_eq()])), t10334, x10335), (x10341 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t10340, x10341)), t10342), t10435, t10434, t10433, t10432, t10431, t10430])
-  lin_approx_add_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_arith((f1 : (Real) -> Real)((x : Real)) + (f2 : (Real) -> Real)(x), (f_bounds : (Real, Real))) && (df_lo : Real) <= (df1_lo : Real) + (df2_lo : Real) && (df1_hi : Real) + (df2_hi : Real) <= (df_hi : Real) → lin_approx((x : Real) => f1(x) + f2(x), x, f_bounds, (df_lo, df_hi))"), t10436))
+  thm_store.set("lin_approx_add", @sections.section_proof(@list.List([]), @term_syntax.parse_term("interval_arith((f1 : (Real) -> Real)((x : Real)) + (f2 : (Real) -> Real)(x), (f_bounds : (Real, Real))) && (df_lo : Real) <= (df1_lo : Real) + (df2_lo : Real) && (df1_hi : Real) + (df2_hi : Real) <= (df_hi : Real) → lin_approx((x : Real) => f1(x) + f2(x), x, f_bounds, (df_lo, df_hi))"), t10436))
 }
-
-///|
-let lin_approx_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_add")
 
 ///|
 /// `Taylor_interval.lin_approx_add`
 pub fn lin_approx_add() -> @kernel.Thm {
-  lin_approx_add_c.get()
+  thm_store.get("lin_approx_add")
 }
 
 ///|
 /// lin_approx_scale
 fn step_458() -> Unit raise {
-  lin_approx_scale_v1_c.set(@sections.finalize_theorem(lin_approx_scale()))
+  thm_store.set("lin_approx_scale#v1", @sections.finalize_theorem(lin_approx_scale()))
 }
-
-///|
-let lin_approx_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_scale")
 
 ///|
 /// `Taylor_interval.lin_approx_scale`
 pub fn lin_approx_scale_v1() -> @kernel.Thm {
-  lin_approx_scale_v1_c.get()
+  thm_store.get("lin_approx_scale#v1")
 }
 
 ///|
 /// lin_approx_add
 fn step_459() -> Unit raise {
-  lin_approx_add_v1_c.set(@sections.finalize_theorem(lin_approx_add()))
+  thm_store.set("lin_approx_add#v1", @sections.finalize_theorem(lin_approx_add()))
 }
-
-///|
-let lin_approx_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_add")
 
 ///|
 /// `Taylor_interval.lin_approx_add`
 pub fn lin_approx_add_v1() -> @kernel.Thm {
-  lin_approx_add_v1_c.get()
+  thm_store.get("lin_approx_add#v1")
 }
 
 ///|
@@ -16429,16 +15232,13 @@ fn step_465() -> Unit raise {
     }
   })
   let t10672 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10442 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong", @list.List([nth_diff_strong()])), t10441, x10442), (x10448 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_on", @list.List([nth_differentiable_on()])), t10447, x10448)), (x10454 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_eq", @list.List([nth_differentiable_eq_v1()])), t10453, x10454)), t10461), t10671, t10670, t10669, t10668, t10667, t10666, t10665])
-  nth_diff_strong2_eq_alt_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) == (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → has_real_derivative(f, derivative(f, y), atreal(y)) && has_real_derivative(derivative(f), nth_derivative(2, f, y), atreal(y))))"), t10672))
+  thm_store.set("nth_diff_strong2_eq_alt", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) == (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → has_real_derivative(f, derivative(f, y), atreal(y)) && has_real_derivative(derivative(f), nth_derivative(2, f, y), atreal(y))))"), t10672))
 }
-
-///|
-let nth_diff_strong2_eq_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong2_eq_alt")
 
 ///|
 /// `Taylor_interval.nth_diff_strong2_eq_alt`
 pub fn nth_diff_strong2_eq_alt() -> @kernel.Thm {
-  nth_diff_strong2_eq_alt_c.get()
+  thm_store.get("nth_diff_strong2_eq_alt")
 }
 
 ///|
@@ -16575,16 +15375,13 @@ fn step_466() -> Unit raise {
     }
   })
   let t10814 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10678 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong", @list.List([nth_diff_strong()])), t10677, x10678), (x10684 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_differentiable_on", @list.List([nth_differentiable_on()])), t10683, x10684)), (x10690 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("TWO", @list.List([@arith.two()])), t10689, x10690)), (x10696 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("ONE", @list.List([@arith.one()])), t10695, x10696)), t10703), t10813, t10812, t10811, t10810, t10809])
-  nth_diff_strong2_eq_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) == (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → real_differentiable(f, atreal(y)) && real_differentiable(derivative(f), atreal(y))))"), t10814))
+  thm_store.set("nth_diff_strong2_eq", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) == (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → real_differentiable(f, atreal(y)) && real_differentiable(derivative(f), atreal(y))))"), t10814))
 }
-
-///|
-let nth_diff_strong2_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong2_eq")
 
 ///|
 /// `Taylor_interval.nth_diff_strong2_eq`
 pub fn nth_diff_strong2_eq() -> @kernel.Thm {
-  nth_diff_strong2_eq_c.get()
+  thm_store.get("nth_diff_strong2_eq")
 }
 
 ///|
@@ -16690,16 +15487,13 @@ fn step_467() -> Unit raise {
     }
   })
   let t10923 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x10820 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong_int", @list.List([nth_diff_strong_int()])), t10819, x10820), (x10826 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t10825, x10826)), (x10832 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t10831, x10832)), t10833), t10834), t10835), t10836), t10837), t10922, t10921, t10920, t10919])
-  lin_approx_compose_c.set(@sections.section_proof(@list.List(["f", "g", "y", "g_bounds", "f_bounds", "d_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (g_bounds : (Real, Real)), (f : (Real) -> Real)) → real_differentiable((g : (Real) -> Real), atreal((y : Real))) → interval_arith(g(y), g_bounds) → bounded_on_int(f, g_bounds, (f_bounds : (Real, Real))) → interval_arith(derivative(g, y) * derivative(f, g(y)), (d_bounds : (Real, Real))) → lin_approx((x : Real) => f(g(x)), y, f_bounds, d_bounds)"), t10923))
+  thm_store.set("lin_approx_compose", @sections.section_proof(@list.List(["f", "g", "y", "g_bounds", "f_bounds", "d_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (g_bounds : (Real, Real)), (f : (Real) -> Real)) → real_differentiable((g : (Real) -> Real), atreal((y : Real))) → interval_arith(g(y), g_bounds) → bounded_on_int(f, g_bounds, (f_bounds : (Real, Real))) → interval_arith(derivative(g, y) * derivative(f, g(y)), (d_bounds : (Real, Real))) → lin_approx((x : Real) => f(g(x)), y, f_bounds, d_bounds)"), t10923))
 }
-
-///|
-let lin_approx_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose")
 
 ///|
 /// `Taylor_interval.lin_approx_compose`
 pub fn lin_approx_compose() -> @kernel.Thm {
-  lin_approx_compose_c.get()
+  thm_store.get("lin_approx_compose")
 }
 
 ///|
@@ -16759,16 +15553,13 @@ fn step_468() -> Unit raise {
     }
   })
   let t10981 = @list.List([@tactics.then_tac((x10929 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t10928, x10929), t10930), t10980, t10979, t10978, t10977])
-  second_derivative_abs_pos_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_derivative(2, abs, x) == real_of_num(0)"), t10981))
+  thm_store.set("second_derivative_abs_pos", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_derivative(2, abs, x) == real_of_num(0)"), t10981))
 }
-
-///|
-let second_derivative_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_pos")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_pos`
 pub fn second_derivative_abs_pos() -> @kernel.Thm {
-  second_derivative_abs_pos_c.get()
+  thm_store.get("second_derivative_abs_pos")
 }
 
 ///|
@@ -16827,16 +15618,13 @@ fn step_469() -> Unit raise {
     }
   })
   let t11037 = @list.List([@tactics.then_tac((x10987 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t10986, x10987), t10988), t11036, t11035, t11034, t11033, t11032])
-  second_derivative_abs_neg_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → nth_derivative(2, abs, x) == real_of_num(0)"), t11037))
+  thm_store.set("second_derivative_abs_neg", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → nth_derivative(2, abs, x) == real_of_num(0)"), t11037))
 }
-
-///|
-let second_derivative_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_neg")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_neg`
 pub fn second_derivative_abs_neg() -> @kernel.Thm {
-  second_derivative_abs_neg_c.get()
+  thm_store.get("second_derivative_abs_neg")
 }
 
 ///|
@@ -16950,16 +15738,13 @@ fn step_470() -> Unit raise {
     }
   })
   let t11163 = @list.List([@tactics.then_tac((x11043 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t11042, x11043), t11044), t11162, t11161, t11160, t11159, t11158, t11157, t11156, t11155, t11154, t11153])
-  diff2_abs_pos_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_diff_strong(2, abs, x)"), t11163))
+  thm_store.set("diff2_abs_pos", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_diff_strong(2, abs, x)"), t11163))
 }
-
-///|
-let diff2_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_pos")
 
 ///|
 /// `Taylor_interval.diff2_abs_pos`
 pub fn diff2_abs_pos() -> @kernel.Thm {
-  diff2_abs_pos_c.get()
+  thm_store.get("diff2_abs_pos")
 }
 
 ///|
@@ -17073,16 +15858,13 @@ fn step_471() -> Unit raise {
     }
   })
   let t11289 = @list.List([@tactics.then_tac((x11169 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t11168, x11169), t11170), t11288, t11287, t11286, t11285, t11284, t11283, t11282, t11281, t11280, t11279])
-  diff2_abs_neg_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → nth_diff_strong(2, abs, x)"), t11289))
+  thm_store.set("diff2_abs_neg", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(x : Real) < real_of_num(0) → nth_diff_strong(2, abs, x)"), t11289))
 }
-
-///|
-let diff2_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_neg")
 
 ///|
 /// `Taylor_interval.diff2_abs_neg`
 pub fn diff2_abs_neg() -> @kernel.Thm {
-  diff2_abs_neg_c.get()
+  thm_store.get("diff2_abs_neg")
 }
 
 ///|
@@ -17106,16 +15888,13 @@ fn step_472() -> Unit raise {
     }
   })
   let t11311 = @list.List([@tactics.then_tac((x11297 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_MUL_RID", @list.List([@realarith.real_mul_rid()])), (x11296 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11295, x11296), x11297), (x11303 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_POW_ATREAL", @list.List([@realanalysis.has_real_derivative_pow_atreal()])), t11302, x11303)), t11310])
-  pow_x_has_real_derivative_c.set(@sections.section_proof(@list.List(["n", "x"]), @term_syntax.parse_term("has_real_derivative((x : Real) => pow(x, (n : Num)), real_of_num(n) * pow((x : Real), n - 1), atreal(x))"), t11311))
+  thm_store.set("pow_x_has_real_derivative", @sections.section_proof(@list.List(["n", "x"]), @term_syntax.parse_term("has_real_derivative((x : Real) => pow(x, (n : Num)), real_of_num(n) * pow((x : Real), n - 1), atreal(x))"), t11311))
 }
-
-///|
-let pow_x_has_real_derivative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow_x_has_real_derivative")
 
 ///|
 /// `Taylor_interval.pow_x_has_real_derivative`
 pub fn pow_x_has_real_derivative() -> @kernel.Thm {
-  pow_x_has_real_derivative_c.get()
+  thm_store.get("pow_x_has_real_derivative")
 }
 
 ///|
@@ -17168,16 +15947,13 @@ fn step_473() -> Unit raise {
     }
   })
   let t11366 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11317 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_pow_x", @list.List([derivative_pow_x_v3()])), t11316, x11317), (x11324 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x11323 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11322, x11323), x11324)), t11325), @ssreflect.simp_tac), t11331), t11365, t11364])
-  second_derivative_pow_x_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("derivative(derivative((x : Real) => pow(x, (n : Num)))) == ((x : Real) => real_of_num(n * (n - 1)) * pow(x, n - 2))"), t11366))
+  thm_store.set("second_derivative_pow_x", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("derivative(derivative((x : Real) => pow(x, (n : Num)))) == ((x : Real) => real_of_num(n * (n - 1)) * pow(x, n - 2))"), t11366))
 }
-
-///|
-let second_derivative_pow_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow_x")
 
 ///|
 /// `Taylor_interval.second_derivative_pow_x`
 pub fn second_derivative_pow_x() -> @kernel.Thm {
-  second_derivative_pow_x_c.get()
+  thm_store.get("second_derivative_pow_x")
 }
 
 ///|
@@ -17276,16 +16052,13 @@ fn step_474() -> Unit raise {
     }
   })
   let t11471 = @list.List([@tactics.then_tac((x11372 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq_alt", @list.List([nth_diff_strong2_eq_alt()])), t11371, x11372), t11377), t11470, t11469, t11468, t11467, t11466])
-  diff2_pow_x_c.set(@sections.section_proof(@list.List(["n", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => pow(x, (n : Num)), (x : Real))"), t11471))
+  thm_store.set("diff2_pow_x", @sections.section_proof(@list.List(["n", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => pow(x, (n : Num)), (x : Real))"), t11471))
 }
-
-///|
-let diff2_pow_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_pow_x")
 
 ///|
 /// `Taylor_interval.diff2_pow_x`
 pub fn diff2_pow_x() -> @kernel.Thm {
-  diff2_pow_x_c.get()
+  thm_store.get("diff2_pow_x")
 }
 
 ///|
@@ -17321,16 +16094,13 @@ fn step_475() -> Unit raise {
     }
   })
   let t11504 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11477 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_pow_x", @list.List([second_derivative_pow_x()])), t11476, x11477), (x11483 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("subnn", @list.List([@ssrnat.subnn()])), t11482, x11483)), (x11489 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_pow", @list.List([@realax.real_pow()])), t11488, x11489)), t11496), t11503])
-  second_derivative_pow2_x_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(derivative((x : Real) => pow(x, 2))) == ((x : Real) => real_of_num(2))"), t11504))
+  thm_store.set("second_derivative_pow2_x", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(derivative((x : Real) => pow(x, 2))) == ((x : Real) => real_of_num(2))"), t11504))
 }
-
-///|
-let second_derivative_pow2_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow2_x")
 
 ///|
 /// `Taylor_interval.second_derivative_pow2_x`
 pub fn second_derivative_pow2_x() -> @kernel.Thm {
-  second_derivative_pow2_x_c.get()
+  thm_store.get("second_derivative_pow2_x")
 }
 
 ///|
@@ -17356,16 +16126,13 @@ fn step_476() -> Unit raise {
     }
   })
   let t11525 = @list.List([@tactics.then_tac((x11510 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_pow_x", @list.List([second_derivative_pow_x()])), t11509, x11510), t11517), t11524])
-  second_derivative_pow3_x_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(derivative((x : Real) => pow(x, 3))) == ((x : Real) => real_of_num(6) * x)"), t11525))
+  thm_store.set("second_derivative_pow3_x", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(derivative((x : Real) => pow(x, 3))) == ((x : Real) => real_of_num(6) * x)"), t11525))
 }
-
-///|
-let second_derivative_pow3_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow3_x")
 
 ///|
 /// `Taylor_interval.second_derivative_pow3_x`
 pub fn second_derivative_pow3_x() -> @kernel.Thm {
-  second_derivative_pow3_x_c.get()
+  thm_store.get("second_derivative_pow3_x")
 }
 
 ///|
@@ -17472,16 +16239,13 @@ fn step_477() -> Unit raise {
     }
   })
   let t11640 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11531 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_POW_INV", @list.List([@real.real_pow_inv()])), t11530, x11531), (x11538 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_div", @list.List([@realax.real_div()])), (x11537 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11536, x11537), x11538)), (x11545 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_NEG_LMUL", @list.List([@real.real_neg_lmul()])), (x11544 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11543, x11544), x11545)), (x11551 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("HAS_REAL_DERIVATIVE_INV_ATREAL", @list.List([@realanalysis.has_real_derivative_inv_atreal()])), t11550, x11551)), @ssreflect.split_tac), t11639, t11638, t11637, t11636])
-  second_derivative_atn_eq_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("has_real_derivative((x : Real) => inv(real_of_num(1) + pow(x, 2)), -real_of_num(2) * (x : Real) * pow(inv(real_of_num(1) + pow(x, 2)), 2), atreal(x))"), t11640))
+  thm_store.set("second_derivative_atn_eq", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("has_real_derivative((x : Real) => inv(real_of_num(1) + pow(x, 2)), -real_of_num(2) * (x : Real) * pow(inv(real_of_num(1) + pow(x, 2)), 2), atreal(x))"), t11640))
 }
-
-///|
-let second_derivative_atn_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_atn_eq")
 
 ///|
 /// `Taylor_interval.second_derivative_atn_eq`
 pub fn second_derivative_atn_eq() -> @kernel.Thm {
-  second_derivative_atn_eq_c.get()
+  thm_store.get("second_derivative_atn_eq")
 }
 
 ///|
@@ -17516,16 +16280,13 @@ fn step_478() -> Unit raise {
     }
   })
   let t11675 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11646 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_atn", @list.List([derivative_atn_v3()])), t11645, x11646), (x11653 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x11652 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11651, x11652), x11653)), t11654), @ssreflect.simp_tac), t11660), t11674])
-  second_derivative_atn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(derivative(atn)) == ((x : Real) => -real_of_num(2) * x * pow(inv(real_of_num(1) + pow(x, 2)), 2))"), t11675))
+  thm_store.set("second_derivative_atn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("derivative(derivative(atn)) == ((x : Real) => -real_of_num(2) * x * pow(inv(real_of_num(1) + pow(x, 2)), 2))"), t11675))
 }
-
-///|
-let second_derivative_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_atn")
 
 ///|
 /// `Taylor_interval.second_derivative_atn`
 pub fn second_derivative_atn() -> @kernel.Thm {
-  second_derivative_atn_c.get()
+  thm_store.get("second_derivative_atn")
 }
 
 ///|
@@ -17605,16 +16366,13 @@ fn step_479() -> Unit raise {
     }
   })
   let t11759 = @list.List([@tactics.then_tac((x11681 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq_alt", @list.List([nth_diff_strong2_eq_alt()])), t11680, x11681), t11686), t11758, t11757, t11756])
-  diff2_atn_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, atn, (x : Real))"), t11759))
+  thm_store.set("diff2_atn", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, atn, (x : Real))"), t11759))
 }
-
-///|
-let diff2_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_atn")
 
 ///|
 /// `Taylor_interval.diff2_atn`
 pub fn diff2_atn() -> @kernel.Thm {
-  diff2_atn_c.get()
+  thm_store.get("diff2_atn")
 }
 
 ///|
@@ -17654,16 +16412,13 @@ fn step_480() -> Unit raise {
     }
   })
   let t11800 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11765 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t11764, x11765), (x11771 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_cos", @list.List([derivative_cos_v3()])), t11770, x11771)), (x11778 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x11777 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11776, x11777), x11778)), t11779), t11799])
-  second_derivative_cos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, cos) == ((x : Real) => -cos(x))"), t11800))
+  thm_store.set("second_derivative_cos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, cos) == ((x : Real) => -cos(x))"), t11800))
 }
-
-///|
-let second_derivative_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_cos")
 
 ///|
 /// `Taylor_interval.second_derivative_cos`
 pub fn second_derivative_cos() -> @kernel.Thm {
-  second_derivative_cos_c.get()
+  thm_store.get("second_derivative_cos")
 }
 
 ///|
@@ -17738,16 +16493,13 @@ fn step_481() -> Unit raise {
     }
   })
   let t11877 = @list.List([@tactics.then_tac((x11806 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq_alt", @list.List([nth_diff_strong2_eq_alt()])), t11805, x11806), t11811), t11876, t11875, t11874])
-  diff2_cos_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, cos, (x : Real))"), t11877))
+  thm_store.set("diff2_cos", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, cos, (x : Real))"), t11877))
 }
-
-///|
-let diff2_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_cos")
 
 ///|
 /// `Taylor_interval.diff2_cos`
 pub fn diff2_cos() -> @kernel.Thm {
-  diff2_cos_c.get()
+  thm_store.get("diff2_cos")
 }
 
 ///|
@@ -17774,16 +16526,13 @@ fn step_482() -> Unit raise {
     }
   })
   let t11903 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x11883 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t11882, x11883), (x11889 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_sin", @list.List([derivative_sin_v3()])), t11888, x11889)), (x11896 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([@ssrfun.eq_ext()])), (x11895 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t11894, x11895), x11896)), (x11902 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_cos", @list.List([derivative_cos_v3()])), t11901, x11902)), @ssreflect.done_tac)])
-  second_derivative_sin_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, sin) == ((x : Real) => -sin(x))"), t11903))
+  thm_store.set("second_derivative_sin", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, sin) == ((x : Real) => -sin(x))"), t11903))
 }
-
-///|
-let second_derivative_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sin")
 
 ///|
 /// `Taylor_interval.second_derivative_sin`
 pub fn second_derivative_sin() -> @kernel.Thm {
-  second_derivative_sin_c.get()
+  thm_store.get("second_derivative_sin")
 }
 
 ///|
@@ -17853,16 +16602,13 @@ fn step_483() -> Unit raise {
     }
   })
   let t11974 = @list.List([@tactics.then_tac((x11909 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq_alt", @list.List([nth_diff_strong2_eq_alt()])), t11908, x11909), t11914), t11973, t11972, t11971])
-  diff2_sin_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, sin, (x : Real))"), t11974))
+  thm_store.set("diff2_sin", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, sin, (x : Real))"), t11974))
 }
-
-///|
-let diff2_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sin")
 
 ///|
 /// `Taylor_interval.diff2_sin`
 pub fn diff2_sin() -> @kernel.Thm {
-  diff2_sin_c.get()
+  thm_store.get("diff2_sin")
 }
 
 ///|
@@ -17880,16 +16626,13 @@ fn step_484() -> Unit raise {
     }
   })
   let t11988 = @list.List([@tactics.then_tac(@tactics.then_tac((x11980 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t11979, x11980), t11987), @ssreflect.done_tac)])
-  second_derivative_exp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, exp) == exp"), t11988))
+  thm_store.set("second_derivative_exp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, exp) == exp"), t11988))
 }
-
-///|
-let second_derivative_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_exp")
 
 ///|
 /// `Taylor_interval.second_derivative_exp`
 pub fn second_derivative_exp() -> @kernel.Thm {
-  second_derivative_exp_c.get()
+  thm_store.get("second_derivative_exp")
 }
 
 ///|
@@ -17959,16 +16702,13 @@ fn step_485() -> Unit raise {
     }
   })
   let t12059 = @list.List([@tactics.then_tac((x11994 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq_alt", @list.List([nth_diff_strong2_eq_alt()])), t11993, x11994), t11999), t12058, t12057, t12056])
-  diff2_exp_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, exp, (x : Real))"), t12059))
+  thm_store.set("diff2_exp", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_diff_strong(2, exp, (x : Real))"), t12059))
 }
-
-///|
-let diff2_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_exp")
 
 ///|
 /// `Taylor_interval.diff2_exp`
 pub fn diff2_exp() -> @kernel.Thm {
-  diff2_exp_c.get()
+  thm_store.get("diff2_exp")
 }
 
 ///|
@@ -18065,16 +16805,13 @@ fn step_486() -> Unit raise {
     }
   })
   let t12154 = @list.List([@tactics.then_tac((x12065 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t12064, x12065), t12066), t12153, t12152, t12151, t12150, t12149, t12148, t12147, t12146, t12145])
-  second_derivative_log_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_derivative(2, log, x) == -inv(pow(x, 2))"), t12154))
+  thm_store.set("second_derivative_log", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_derivative(2, log, x) == -inv(pow(x, 2))"), t12154))
 }
-
-///|
-let second_derivative_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_log")
 
 ///|
 /// `Taylor_interval.second_derivative_log`
 pub fn second_derivative_log() -> @kernel.Thm {
-  second_derivative_log_c.get()
+  thm_store.get("second_derivative_log")
 }
 
 ///|
@@ -18195,16 +16932,13 @@ fn step_487() -> Unit raise {
     }
   })
   let t12292 = @list.List([@tactics.then_tac((x12160 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t12159, x12160), t12161), t12291, t12290, t12289, t12288, t12287, t12286, t12285, t12284, t12283, t12282, t12281])
-  diff2_log_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_diff_strong(2, log, x)"), t12292))
+  thm_store.set("diff2_log", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_diff_strong(2, log, x)"), t12292))
 }
-
-///|
-let diff2_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_log")
 
 ///|
 /// `Taylor_interval.diff2_log`
 pub fn diff2_log() -> @kernel.Thm {
-  diff2_log_c.get()
+  thm_store.get("diff2_log")
 }
 
 ///|
@@ -18353,16 +17087,13 @@ fn step_488() -> Unit raise {
     }
   })
   let t12450 = @list.List([@tactics.then_tac((x12298 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t12297, x12298), t12299), t12449, t12448, t12447, t12446, t12445, t12444, t12443, t12442, t12441, t12440, t12439])
-  second_derivative_inv_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → nth_derivative(2, inv, x) == real_of_num(2) * inv(pow(x, 3))"), t12450))
+  thm_store.set("second_derivative_inv", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → nth_derivative(2, inv, x) == real_of_num(2) * inv(pow(x, 3))"), t12450))
 }
-
-///|
-let second_derivative_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_inv")
 
 ///|
 /// `Taylor_interval.second_derivative_inv`
 pub fn second_derivative_inv() -> @kernel.Thm {
-  second_derivative_inv_c.get()
+  thm_store.get("second_derivative_inv")
 }
 
 ///|
@@ -18501,16 +17232,13 @@ fn step_489() -> Unit raise {
     }
   })
   let t12609 = @list.List([@tactics.then_tac((x12456 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t12455, x12456), t12457), t12608, t12607, t12606, t12605, t12604, t12603, t12602, t12601, t12600, t12599, t12598, t12597])
-  diff2_inv_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → nth_diff_strong(2, inv, x)"), t12609))
+  thm_store.set("diff2_inv", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("!((x : Real) == real_of_num(0)) → nth_diff_strong(2, inv, x)"), t12609))
 }
-
-///|
-let diff2_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_inv")
 
 ///|
 /// `Taylor_interval.diff2_inv`
 pub fn diff2_inv() -> @kernel.Thm {
-  diff2_inv_c.get()
+  thm_store.get("diff2_inv")
 }
 
 ///|
@@ -18545,16 +17273,13 @@ fn step_490() -> Unit raise {
   let t12612 = @ssreflect.move_(@list.List(["IHn"]))
   let t12613 = @list.List([@tactics.all_tac, @tactics.then_tac(@ssreflect.move_(@list.List(["n"])), t12612)])
   let t12642 = @list.List([@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac((x12611 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("n", @list.List([])), (x12610 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x12610), x12611), @ssreflect.clear_assumption("n")), @ssreflect.elim), t12613), t12628), t12641])
-  sqrt_pow_c.set(@sections.section_proof(@list.List(["x", "n"]), @term_syntax.parse_term("pow(sqrt((x : Real)), (n : Num)) == sqrt(pow(x, n))"), t12642))
+  thm_store.set("SQRT_POW", @sections.section_proof(@list.List(["x", "n"]), @term_syntax.parse_term("pow(sqrt((x : Real)), (n : Num)) == sqrt(pow(x, n))"), t12642))
 }
-
-///|
-let sqrt_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQRT_POW")
 
 ///|
 /// `Taylor_interval.SQRT_POW`
 pub fn sqrt_pow() -> @kernel.Thm {
-  sqrt_pow_c.get()
+  thm_store.get("SQRT_POW")
 }
 
 ///|
@@ -18796,16 +17521,13 @@ fn step_491() -> Unit raise {
     }
   })
   let t12903 = @list.List([@tactics.then_tac((x12648 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t12647, x12648), t12649), t12902, t12901, t12900, t12899, t12898, t12897, t12896, t12895, t12894, t12893, t12892, t12891, t12890, t12889])
-  second_derivative_sqrt_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_derivative(2, sqrt, x) == -inv(real_of_num(4) * sqrt(pow(x, 3)))"), t12903))
+  thm_store.set("second_derivative_sqrt", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_derivative(2, sqrt, x) == -inv(real_of_num(4) * sqrt(pow(x, 3)))"), t12903))
 }
-
-///|
-let second_derivative_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sqrt")
 
 ///|
 /// `Taylor_interval.second_derivative_sqrt`
 pub fn second_derivative_sqrt() -> @kernel.Thm {
-  second_derivative_sqrt_c.get()
+  thm_store.get("second_derivative_sqrt")
 }
 
 ///|
@@ -18950,16 +17672,13 @@ fn step_492() -> Unit raise {
     }
   })
   let t13062 = @list.List([@tactics.then_tac((x12909 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t12908, x12909), t12910), t13061, t13060, t13059, t13058, t13057, t13056, t13055, t13054, t13053, t13052, t13051])
-  diff2_sqrt_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_diff_strong(2, sqrt, x)"), t13062))
+  thm_store.set("diff2_sqrt", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("real_of_num(0) < (x : Real) → nth_diff_strong(2, sqrt, x)"), t13062))
 }
-
-///|
-let diff2_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sqrt")
 
 ///|
 /// `Taylor_interval.diff2_sqrt`
 pub fn diff2_sqrt() -> @kernel.Thm {
-  diff2_sqrt_c.get()
+  thm_store.get("diff2_sqrt")
 }
 
 ///|
@@ -18971,16 +17690,13 @@ fn step_493() -> Unit raise {
     }
   })
   let t13069 = @list.List([@tactics.then_tac((x13068 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_pow", @list.List([@realax.real_pow()])), t13067, x13068), @ssreflect.done_tac)])
-  real_pows_c.set(@sections.section_proof(@list.List(["x", "n"]), @term_syntax.parse_term("pow((x : Real), SUC((n : Num))) == x * pow(x, n)"), t13069))
+  thm_store.set("real_powS", @sections.section_proof(@list.List(["x", "n"]), @term_syntax.parse_term("pow((x : Real), SUC((n : Num))) == x * pow(x, n)"), t13069))
 }
-
-///|
-let real_pows_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_powS")
 
 ///|
 /// `Taylor_interval.real_powS`
 pub fn real_pows() -> @kernel.Thm {
-  real_pows_c.get()
+  thm_store.get("real_powS")
 }
 
 ///|
@@ -19217,16 +17933,13 @@ fn step_494() -> Unit raise {
     }
   })
   let t13331 = @list.List([@tactics.then_tac((x13075 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t13074, x13075), t13076), t13330, t13329, t13328, t13327, (x13111 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t13110, x13111), t13326, t13325, t13324, t13323, t13322, t13321, t13320, t13319, t13318, t13317, t13316, t13315, t13314, t13313])
-  second_derivative_acs_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_derivative(2, acs, x) == -(x / sqrt(pow(real_of_num(1) - x * x, 3)))"), t13331))
+  thm_store.set("second_derivative_acs", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_derivative(2, acs, x) == -(x / sqrt(pow(real_of_num(1) - x * x, 3)))"), t13331))
 }
-
-///|
-let second_derivative_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_acs")
 
 ///|
 /// `Taylor_interval.second_derivative_acs`
 pub fn second_derivative_acs() -> @kernel.Thm {
-  second_derivative_acs_c.get()
+  thm_store.get("second_derivative_acs")
 }
 
 ///|
@@ -19475,16 +18188,13 @@ fn step_495() -> Unit raise {
     }
   })
   let t13615 = @list.List([@tactics.then_tac((x13337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t13336, x13337), t13338), t13614, t13613, t13612, t13611, t13610, t13609, t13608, t13607, t13606, t13605, t13604, t13603, t13602, t13601, t13600, t13599, t13598, t13597, t13596, t13595, t13594])
-  diff2_acs_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_diff_strong(2, acs, x)"), t13615))
+  thm_store.set("diff2_acs", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_diff_strong(2, acs, x)"), t13615))
 }
-
-///|
-let diff2_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_acs")
 
 ///|
 /// `Taylor_interval.diff2_acs`
 pub fn diff2_acs() -> @kernel.Thm {
-  diff2_acs_c.get()
+  thm_store.get("diff2_acs")
 }
 
 ///|
@@ -19721,16 +18431,13 @@ fn step_496() -> Unit raise {
     }
   })
   let t13877 = @list.List([@tactics.then_tac((x13621 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t13620, x13621), t13622), t13876, t13875, t13874, t13873, (x13657 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t13656, x13657), t13872, t13871, t13870, t13869, t13868, t13867, t13866, t13865, t13864, t13863, t13862, t13861, t13860, t13859])
-  second_derivative_asn_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_derivative(2, asn, x) == x / sqrt(pow(real_of_num(1) - x * x, 3))"), t13877))
+  thm_store.set("second_derivative_asn", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_derivative(2, asn, x) == x / sqrt(pow(real_of_num(1) - x * x, 3))"), t13877))
 }
-
-///|
-let second_derivative_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_asn")
 
 ///|
 /// `Taylor_interval.second_derivative_asn`
 pub fn second_derivative_asn() -> @kernel.Thm {
-  second_derivative_asn_c.get()
+  thm_store.get("second_derivative_asn")
 }
 
 ///|
@@ -19973,16 +18680,13 @@ fn step_497() -> Unit raise {
     }
   })
   let t14154 = @list.List([@tactics.then_tac((x13883 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t13882, x13883), t13884), t14153, t14152, t14151, t14150, t14149, t14148, t14147, t14146, (x13988 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_DIFFERENTIABLE_INV_ATREAL", @list.List([@realanalysis.real_differentiable_inv_atreal()])), t13987, x13988), t14145, t14144, t14143, t14142, t14141, t14140, t14139, t14138, t14137, t14136, t14135, t14134])
-  diff2_asn_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_diff_strong(2, asn, x)"), t14154))
+  thm_store.set("diff2_asn", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("abs((x : Real)) < real_of_num(1) → nth_diff_strong(2, asn, x)"), t14154))
 }
-
-///|
-let diff2_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_asn")
 
 ///|
 /// `Taylor_interval.diff2_asn`
 pub fn diff2_asn() -> @kernel.Thm {
-  diff2_asn_c.get()
+  thm_store.get("diff2_asn")
 }
 
 ///|
@@ -20004,16 +18708,13 @@ fn step_498() -> Unit raise {
     }
   })
   let t14173 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x14160 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t14159, x14160), (x14166 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_eq_real_derivative", @list.List([derivative_eq_real_derivative_v1()])), t14165, x14166)), (x14172 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("ddmatan", @list.List([@matan.ddmatan()])), t14171, x14172)), @ssreflect.done_tac)])
-  second_derivative_matan_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_derivative(2, matan, (x : Real)) == ddmatan(x)"), t14173))
+  thm_store.set("second_derivative_matan", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("nth_derivative(2, matan, (x : Real)) == ddmatan(x)"), t14173))
 }
-
-///|
-let second_derivative_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_matan")
 
 ///|
 /// `Taylor_interval.second_derivative_matan`
 pub fn second_derivative_matan() -> @kernel.Thm {
-  second_derivative_matan_c.get()
+  thm_store.get("second_derivative_matan")
 }
 
 ///|
@@ -20260,16 +18961,13 @@ fn step_499() -> Unit raise {
     }
   })
   let t14434 = @list.List([@tactics.then_tac((x14179 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t14178, x14179), t14180), t14433, t14432, t14431, t14430, t14429, (x14256 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t14255, x14256), t14428, t14427, t14426, t14425, t14424, t14423, t14422, t14421, (x14346 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t14345, x14346), t14420, t14419, t14418, (x14374 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_differentiable", @list.List([@realanalysis.real_differentiable()])), t14373, x14374), t14417, t14416, t14415])
-  diff2_matan_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("-real_of_num(1) < (x : Real) → nth_diff_strong(2, matan, x)"), t14434))
+  thm_store.set("diff2_matan", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("-real_of_num(1) < (x : Real) → nth_diff_strong(2, matan, x)"), t14434))
 }
-
-///|
-let diff2_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_matan")
 
 ///|
 /// `Taylor_interval.diff2_matan`
 pub fn diff2_matan() -> @kernel.Thm {
-  diff2_matan_c.get()
+  thm_store.get("diff2_matan")
 }
 
 ///|
@@ -20412,16 +19110,13 @@ fn step_501() -> Unit raise {
   let t14436 = @ssreflect.move_(@list.List(["open_t"]))
   let t14435 = @ssreflect.move_(@list.List(["open_s"]))
   let t14575 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_cont"]))), t14435), t14436), (x14442 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("REAL_OPEN", @list.List([@realanalysis.real_open()])), t14441, x14442), (x14458 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot(1L, t14457, x14458), t14574, t14573, t14572, t14571, t14570, t14569])
-  real_continuous_open_preimage_c.set(@sections.section_proof(@list.List(["f", "s", "t"]), @term_syntax.parse_term("real_continuous_on((f : (Real) -> Real), (s : (Real) -> Bool)) → real_open(s) → real_open((t : (Real) -> Bool)) → real_open({(x : Real) | IN(x, s) && IN(f(x), t)})"), t14575))
+  thm_store.set("REAL_CONTINUOUS_OPEN_PREIMAGE", @sections.section_proof(@list.List(["f", "s", "t"]), @term_syntax.parse_term("real_continuous_on((f : (Real) -> Real), (s : (Real) -> Bool)) → real_open(s) → real_open((t : (Real) -> Bool)) → real_open({(x : Real) | IN(x, s) && IN(f(x), t)})"), t14575))
 }
-
-///|
-let real_continuous_open_preimage_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_OPEN_PREIMAGE")
 
 ///|
 /// `Taylor_interval.REAL_CONTINUOUS_OPEN_PREIMAGE`
 pub fn real_continuous_open_preimage() -> @kernel.Thm {
-  real_continuous_open_preimage_c.get()
+  thm_store.get("REAL_CONTINUOUS_OPEN_PREIMAGE")
 }
 
 ///|
@@ -20708,16 +19403,13 @@ fn step_502() -> Unit raise {
   let t14892 = @tactics.then_tac(@tactics.then_tac((x14582 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t14581, x14582), t14588), t14594)
   let t14576 = @ssreflect.move_(@list.List(["df"]))
   let t14893 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["dg"]))), t14576), t14892, (x14600 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t14599, x14600), t14891, t14890, t14889, t14888, t14887, t14886, t14885, t14884, t14883, t14882, t14881, (x14830 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t14829, x14830), t14880, t14879, t14878])
-  second_derivative_compose_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (g : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (f : (Real) -> Real), g(x)) → nth_derivative(2, (x : Real) => f(g(x)), x) == nth_derivative(2, f, g(x)) * pow(derivative(g, x), 2) + derivative(f, g(x)) * nth_derivative(2, g, x)"), t14893))
+  thm_store.set("second_derivative_compose", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (g : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (f : (Real) -> Real), g(x)) → nth_derivative(2, (x : Real) => f(g(x)), x) == nth_derivative(2, f, g(x)) * pow(derivative(g, x), 2) + derivative(f, g(x)) * nth_derivative(2, g, x)"), t14893))
 }
-
-///|
-let second_derivative_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose")
 
 ///|
 /// `Taylor_interval.second_derivative_compose`
 pub fn second_derivative_compose() -> @kernel.Thm {
-  second_derivative_compose_c.get()
+  thm_store.get("second_derivative_compose")
 }
 
 ///|
@@ -21072,16 +19764,13 @@ fn step_503() -> Unit raise {
     }
   })
   let t15282 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x14899 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_diff_strong2_eq", @list.List([nth_diff_strong2_eq()])), t14898, x14899)), @tactics.all_tac), t14900), t14901), t14902), t14903), t14904), t14905), t14906), t14907), t15281, t15280, t15279, t15278, t15277, t15276, t15275, t15274, t15273, t15272, t15271, (x15110 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.thenl_rot((-1L), t15109, x15110), t15270, t15269, t15268, t15267, t15266, t15265])
-  diff2_compose_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (g : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (f : (Real) -> Real), g(x)) → nth_diff_strong(2, (x : Real) => f(g(x)), x)"), t15282))
+  thm_store.set("diff2_compose", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (g : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (f : (Real) -> Real), g(x)) → nth_diff_strong(2, (x : Real) => f(g(x)), x)"), t15282))
 }
-
-///|
-let diff2_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose")
 
 ///|
 /// `Taylor_interval.diff2_compose`
 pub fn diff2_compose() -> @kernel.Thm {
-  diff2_compose_c.get()
+  thm_store.get("diff2_compose")
 }
 
 ///|
@@ -21161,16 +19850,13 @@ fn step_504() -> Unit raise {
     }
   })
   let t15359 = @list.List([@tactics.then_tac(@tactics.then_tac((x15288 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_continuous_atreal", @list.List([@realanalysis.real_continuous_atreal_v1()])), t15287, x15288), t15289), t15305), t15358, t15357, t15356, t15355, t15354])
-  continuous_not0_exists_open_c.set(@sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → real_continuous(f, atreal(x)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → !(f(y) == real_of_num(0))))"), t15359))
+  thm_store.set("continuous_not0_exists_open", @sections.section_proof(@list.List(["f", "x"]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → real_continuous(f, atreal(x)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → !(f(y) == real_of_num(0))))"), t15359))
 }
-
-///|
-let continuous_not0_exists_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_not0_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_not0_exists_open`
 pub fn continuous_not0_exists_open() -> @kernel.Thm {
-  continuous_not0_exists_open_c.get()
+  thm_store.get("continuous_not0_exists_open")
 }
 
 ///|
@@ -21250,16 +19936,13 @@ fn step_505() -> Unit raise {
   })
   let t15382 = @tactics.then_tac((x15365 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_continuous_atreal", @list.List([@realanalysis.real_continuous_atreal_v1()])), t15364, x15365), t15381)
   let t15436 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t15382), t15435, t15434, t15433, t15432, t15431])
-  continuous_gt_exists_open_c.set(@sections.section_proof(@list.List(["a", "f", "x"]), @term_syntax.parse_term("(a : Real) < (f : (Real) -> Real)((x : Real)) → real_continuous(f, atreal(x)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → a < f(y)))"), t15436))
+  thm_store.set("continuous_gt_exists_open", @sections.section_proof(@list.List(["a", "f", "x"]), @term_syntax.parse_term("(a : Real) < (f : (Real) -> Real)((x : Real)) → real_continuous(f, atreal(x)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → a < f(y)))"), t15436))
 }
-
-///|
-let continuous_gt_exists_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_gt_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_gt_exists_open`
 pub fn continuous_gt_exists_open() -> @kernel.Thm {
-  continuous_gt_exists_open_c.get()
+  thm_store.get("continuous_gt_exists_open")
 }
 
 ///|
@@ -21339,16 +20022,13 @@ fn step_506() -> Unit raise {
   })
   let t15459 = @tactics.then_tac((x15442 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_continuous_atreal", @list.List([@realanalysis.real_continuous_atreal_v1()])), t15441, x15442), t15458)
   let t15513 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t15459), t15512, t15511, t15510, t15509, t15508])
-  continuous_lt_exists_open_c.set(@sections.section_proof(@list.List(["a", "f", "x"]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < (a : Real) → real_continuous(f, atreal(x)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → f(y) < a))"), t15513))
+  thm_store.set("continuous_lt_exists_open", @sections.section_proof(@list.List(["a", "f", "x"]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < (a : Real) → real_continuous(f, atreal(x)) → (∃ s : (Real) -> Bool, real_open(s) && IN(x, s) && (∀ y : Real, IN(y, s) → f(y) < a))"), t15513))
 }
-
-///|
-let continuous_lt_exists_open_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_lt_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_lt_exists_open`
 pub fn continuous_lt_exists_open() -> @kernel.Thm {
-  continuous_lt_exists_open_c.get()
+  thm_store.get("continuous_lt_exists_open")
 }
 
 ///|
@@ -21399,16 +20079,13 @@ fn step_510() -> Unit raise {
   })
   let t15543 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15519 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t15518, x15519), t15526), t15527), (x15533 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_abs_pos", @list.List([second_derivative_abs_pos()])), t15532, x15533)), t15534), (x15540 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_abs_pos", @list.List([derivative_abs_pos_v3()])), t15539, x15540)), t15541)
   let t15544 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t15543, t15542])
-  second_derivative_compose_abs_pos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => abs(f(x)), x) == nth_derivative(2, f, x)"), t15544))
+  thm_store.set("second_derivative_compose_abs_pos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => abs(f(x)), x) == nth_derivative(2, f, x)"), t15544))
 }
-
-///|
-let second_derivative_compose_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_pos`
 pub fn second_derivative_compose_abs_pos() -> @kernel.Thm {
-  second_derivative_compose_abs_pos_c.get()
+  thm_store.get("second_derivative_compose_abs_pos")
 }
 
 ///|
@@ -21441,16 +20118,13 @@ fn step_511() -> Unit raise {
   })
   let t15574 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15550 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t15549, x15550), t15557), t15558), (x15564 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_abs_neg", @list.List([second_derivative_abs_neg()])), t15563, x15564)), t15565), (x15571 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_abs_neg", @list.List([derivative_abs_neg_v3()])), t15570, x15571)), t15572)
   let t15575 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t15574, t15573])
-  second_derivative_compose_abs_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < real_of_num(0) → nth_derivative(2, (x : Real) => abs(f(x)), x) == -nth_derivative(2, f, x)"), t15575))
+  thm_store.set("second_derivative_compose_abs_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < real_of_num(0) → nth_derivative(2, (x : Real) => abs(f(x)), x) == -nth_derivative(2, f, x)"), t15575))
 }
-
-///|
-let second_derivative_compose_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_neg`
 pub fn second_derivative_compose_abs_neg() -> @kernel.Thm {
-  second_derivative_compose_abs_neg_c.get()
+  thm_store.get("second_derivative_compose_abs_neg")
 }
 
 ///|
@@ -21528,16 +20202,13 @@ fn step_512() -> Unit raise {
       ((x15578 : @kernel.Term, x15579 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.set_tac("g", x15578, x15579))(x15580, x15581)
     }
   })), t15653, t15652, t15651, t15650])
-  second_derivative_compose_pow_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), (x : Real)) == real_of_num(n) * (nth_derivative(2, f, x) * pow(f(x), n - 1) + real_of_num(n - 1) * (pow(f(x), n - 2) * pow(derivative(f, x), 2)))"), t15654))
+  thm_store.set("second_derivative_compose_pow", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), (x : Real)) == real_of_num(n) * (nth_derivative(2, f, x) * pow(f(x), n - 1) + real_of_num(n - 1) * (pow(f(x), n - 2) * pow(derivative(f, x), 2)))"), t15654))
 }
-
-///|
-let second_derivative_compose_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow`
 pub fn second_derivative_compose_pow() -> @kernel.Thm {
-  second_derivative_compose_pow_c.get()
+  thm_store.get("second_derivative_compose_pow")
 }
 
 ///|
@@ -21576,16 +20247,13 @@ fn step_513() -> Unit raise {
     }
   })
   let t15688 = @list.List([@tactics.then_tac(@tactics.then_tac((x15660 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose_pow", @list.List([second_derivative_compose_pow()])), t15659, x15660), t15667), (x15673 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("subnn", @list.List([@ssrnat.subnn()])), t15672, x15673)), t15687])
-  second_derivative_compose_pow2_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => pow((f : (Real) -> Real)(x), 2), (x : Real)) == real_of_num(2) * (nth_derivative(2, f, x) * f(x) + pow(derivative(f, x), 2))"), t15688))
+  thm_store.set("second_derivative_compose_pow2", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => pow((f : (Real) -> Real)(x), 2), (x : Real)) == real_of_num(2) * (nth_derivative(2, f, x) * f(x) + pow(derivative(f, x), 2))"), t15688))
 }
-
-///|
-let second_derivative_compose_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow2`
 pub fn second_derivative_compose_pow2() -> @kernel.Thm {
-  second_derivative_compose_pow2_c.get()
+  thm_store.get("second_derivative_compose_pow2")
 }
 
 ///|
@@ -21611,16 +20279,13 @@ fn step_514() -> Unit raise {
     }
   })
   let t15709 = @list.List([@tactics.then_tac((x15694 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose_pow", @list.List([second_derivative_compose_pow()])), t15693, x15694), t15701), t15708])
-  second_derivative_compose_pow3_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => pow((f : (Real) -> Real)(x), 3), (x : Real)) == real_of_num(3) * (nth_derivative(2, f, x) * pow(f(x), 2) + real_of_num(2) * (f(x) * pow(derivative(f, x), 2)))"), t15709))
+  thm_store.set("second_derivative_compose_pow3", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => pow((f : (Real) -> Real)(x), 3), (x : Real)) == real_of_num(3) * (nth_derivative(2, f, x) * pow(f(x), 2) + real_of_num(2) * (f(x) * pow(derivative(f, x), 2)))"), t15709))
 }
-
-///|
-let second_derivative_compose_pow3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow3`
 pub fn second_derivative_compose_pow3() -> @kernel.Thm {
-  second_derivative_compose_pow3_c.get()
+  thm_store.get("second_derivative_compose_pow3")
 }
 
 ///|
@@ -21820,16 +20485,13 @@ fn step_515() -> Unit raise {
     }
   })
   let t15926 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15715 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t15714, x15715), t15722), t15723), (x15729 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("nth_derivative2", @list.List([nth_derivative2_v1()])), t15728, x15729)), (x15735 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_atn", @list.List([second_derivative_atn()])), t15734, x15735)), @ssreflect.simp_tac), (x15741 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_atn", @list.List([derivative_atn_v3()])), t15740, x15741)), @ssreflect.simp_tac), t15925, t15924, t15923, t15922, t15921, t15920, t15919, t15918, t15917])
-  second_derivative_compose_atn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => atn((f : (Real) -> Real)(x)), (x : Real)) == (nth_derivative(2, f, x) * (real_of_num(1) + f(x) * f(x)) - real_of_num(2) * (f(x) * pow(derivative(f, x), 2))) / pow(real_of_num(1) + f(x) * f(x), 2)"), t15926))
+  thm_store.set("second_derivative_compose_atn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => atn((f : (Real) -> Real)(x)), (x : Real)) == (nth_derivative(2, f, x) * (real_of_num(1) + f(x) * f(x)) - real_of_num(2) * (f(x) * pow(derivative(f, x), 2))) / pow(real_of_num(1) + f(x) * f(x), 2)"), t15926))
 }
-
-///|
-let second_derivative_compose_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_atn`
 pub fn second_derivative_compose_atn() -> @kernel.Thm {
-  second_derivative_compose_atn_c.get()
+  thm_store.get("second_derivative_compose_atn")
 }
 
 ///|
@@ -21859,16 +20521,13 @@ fn step_516() -> Unit raise {
     }
   })
   let t15954 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15932 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t15931, x15932), t15939), t15940), (x15946 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_cos", @list.List([second_derivative_cos()])), t15945, x15946)), @ssreflect.simp_tac), (x15952 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_cos", @list.List([derivative_cos_v3()])), t15951, x15952)), @ssreflect.simp_tac), t15953])
-  second_derivative_compose_cos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => cos((f : (Real) -> Real)(x)), (x : Real)) == -(nth_derivative(2, f, x) * sin(f(x)) + cos(f(x)) * pow(derivative(f, x), 2))"), t15954))
+  thm_store.set("second_derivative_compose_cos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => cos((f : (Real) -> Real)(x)), (x : Real)) == -(nth_derivative(2, f, x) * sin(f(x)) + cos(f(x)) * pow(derivative(f, x), 2))"), t15954))
 }
-
-///|
-let second_derivative_compose_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_cos`
 pub fn second_derivative_compose_cos() -> @kernel.Thm {
-  second_derivative_compose_cos_c.get()
+  thm_store.get("second_derivative_compose_cos")
 }
 
 ///|
@@ -21898,16 +20557,13 @@ fn step_517() -> Unit raise {
     }
   })
   let t15982 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15960 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t15959, x15960), t15967), t15968), (x15974 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_sin", @list.List([second_derivative_sin()])), t15973, x15974)), @ssreflect.simp_tac), (x15980 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_sin", @list.List([derivative_sin_v3()])), t15979, x15980)), @ssreflect.simp_tac), t15981])
-  second_derivative_compose_sin_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => sin((f : (Real) -> Real)(x)), (x : Real)) == nth_derivative(2, f, x) * cos(f(x)) - sin(f(x)) * pow(derivative(f, x), 2)"), t15982))
+  thm_store.set("second_derivative_compose_sin", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => sin((f : (Real) -> Real)(x)), (x : Real)) == nth_derivative(2, f, x) * cos(f(x)) - sin(f(x)) * pow(derivative(f, x), 2)"), t15982))
 }
-
-///|
-let second_derivative_compose_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sin`
 pub fn second_derivative_compose_sin() -> @kernel.Thm {
-  second_derivative_compose_sin_c.get()
+  thm_store.get("second_derivative_compose_sin")
 }
 
 ///|
@@ -21937,16 +20593,13 @@ fn step_518() -> Unit raise {
     }
   })
   let t16010 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x15988 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t15987, x15988), t15995), t15996), (x16002 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_exp", @list.List([second_derivative_exp()])), t16001, x16002)), @ssreflect.simp_tac), (x16008 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_exp", @list.List([derivative_exp_v3()])), t16007, x16008)), @ssreflect.simp_tac), t16009])
-  second_derivative_compose_exp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => exp((f : (Real) -> Real)(x)), (x : Real)) == nth_derivative(2, f, x) * exp(f(x)) + exp(f(x)) * pow(derivative(f, x), 2)"), t16010))
+  thm_store.set("second_derivative_compose_exp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_derivative(2, (x : Real) => exp((f : (Real) -> Real)(x)), (x : Real)) == nth_derivative(2, f, x) * exp(f(x)) + exp(f(x)) * pow(derivative(f, x), 2)"), t16010))
 }
-
-///|
-let second_derivative_compose_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_exp`
 pub fn second_derivative_compose_exp() -> @kernel.Thm {
-  second_derivative_compose_exp_c.get()
+  thm_store.get("second_derivative_compose_exp")
 }
 
 ///|
@@ -21990,16 +20643,13 @@ fn step_519() -> Unit raise {
   })
   let t16053 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16016 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t16015, x16016), t16023), t16024), (x16030 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_log", @list.List([second_derivative_log()])), t16029, x16030)), t16031), (x16037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_log", @list.List([derivative_log_v3()])), t16036, x16037)), t16038)
   let t16054 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16053, t16052])
-  second_derivative_compose_log_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => log(f(x)), x) == nth_derivative(2, f, x) / f(x) - pow(derivative(f, x) / f(x), 2)"), t16054))
+  thm_store.set("second_derivative_compose_log", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => log(f(x)), x) == nth_derivative(2, f, x) / f(x) - pow(derivative(f, x) / f(x), 2)"), t16054))
 }
-
-///|
-let second_derivative_compose_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_log")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_log`
 pub fn second_derivative_compose_log() -> @kernel.Thm {
-  second_derivative_compose_log_c.get()
+  thm_store.get("second_derivative_compose_log")
 }
 
 ///|
@@ -22116,16 +20766,13 @@ fn step_520() -> Unit raise {
   })
   let t16177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16060 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t16059, x16060), t16067), t16068), (x16074 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_inv", @list.List([second_derivative_inv()])), t16073, x16074)), t16075), (x16081 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_inv", @list.List([derivative_inv_v3()])), t16080, x16081)), t16082)
   let t16178 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t16177, t16176, t16175, t16174, t16173, t16172])
-  second_derivative_compose_inv_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_derivative(2, (x : Real) => inv(f(x)), x) == (real_of_num(2) * pow(derivative(f, x), 2) - nth_derivative(2, f, x) * f(x)) / pow(f(x), 3)"), t16178))
+  thm_store.set("second_derivative_compose_inv", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_derivative(2, (x : Real) => inv(f(x)), x) == (real_of_num(2) * pow(derivative(f, x), 2) - nth_derivative(2, f, x) * f(x)) / pow(f(x), 3)"), t16178))
 }
-
-///|
-let second_derivative_compose_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_inv`
 pub fn second_derivative_compose_inv() -> @kernel.Thm {
-  second_derivative_compose_inv_c.get()
+  thm_store.get("second_derivative_compose_inv")
 }
 
 ///|
@@ -22280,16 +20927,13 @@ fn step_521() -> Unit raise {
   })
   let t16339 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16184 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t16183, x16184), t16191), t16192), (x16198 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_sqrt", @list.List([second_derivative_sqrt()])), t16197, x16198)), t16199), (x16205 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_sqrt", @list.List([derivative_sqrt_v3()])), t16204, x16205)), t16206)
   let t16340 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_pos"]))), t16339, t16338, t16337, t16336, t16335, t16334, t16333, t16332])
-  second_derivative_compose_sqrt_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => sqrt(f(x)), x) == (real_of_num(2) * (nth_derivative(2, f, x) * f(x)) - pow(derivative(f, x), 2)) / (real_of_num(4) * sqrt(pow(f(x), 3)))"), t16340))
+  thm_store.set("second_derivative_compose_sqrt", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => sqrt(f(x)), x) == (real_of_num(2) * (nth_derivative(2, f, x) * f(x)) - pow(derivative(f, x), 2)) / (real_of_num(4) * sqrt(pow(f(x), 3)))"), t16340))
 }
-
-///|
-let second_derivative_compose_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sqrt`
 pub fn second_derivative_compose_sqrt() -> @kernel.Thm {
-  second_derivative_compose_sqrt_c.get()
+  thm_store.get("second_derivative_compose_sqrt")
 }
 
 ///|
@@ -22481,16 +21125,13 @@ fn step_522() -> Unit raise {
   })
   let t16540 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16346 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t16345, x16346), t16353), t16354), (x16360 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_acs", @list.List([second_derivative_acs()])), t16359, x16360)), t16361), (x16367 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_acs", @list.List([derivative_acs_v3()])), t16366, x16367)), t16368)
   let t16541 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16540, t16539, t16538, t16537, t16536, t16535, t16534, t16533, t16532, t16531, t16530])
-  second_derivative_compose_acs_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_derivative(2, (x : Real) => acs(f(x)), x) == -((nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)))"), t16541))
+  thm_store.set("second_derivative_compose_acs", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_derivative(2, (x : Real) => acs(f(x)), x) == -((nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)))"), t16541))
 }
-
-///|
-let second_derivative_compose_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_acs`
 pub fn second_derivative_compose_acs() -> @kernel.Thm {
-  second_derivative_compose_acs_c.get()
+  thm_store.get("second_derivative_compose_acs")
 }
 
 ///|
@@ -22666,16 +21307,13 @@ fn step_523() -> Unit raise {
   })
   let t16721 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16547 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t16546, x16547), t16554), t16555), (x16561 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_asn", @list.List([second_derivative_asn()])), t16560, x16561)), t16562), (x16568 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_asn", @list.List([derivative_asn_v3()])), t16567, x16568)), t16569)
   let t16722 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16721, t16720, t16719, t16718, t16717, t16716, t16715, t16714, t16713, t16712, t16711])
-  second_derivative_compose_asn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_derivative(2, (x : Real) => asn(f(x)), x) == (nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))"), t16722))
+  thm_store.set("second_derivative_compose_asn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_derivative(2, (x : Real) => asn(f(x)), x) == (nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))"), t16722))
 }
-
-///|
-let second_derivative_compose_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_asn`
 pub fn second_derivative_compose_asn() -> @kernel.Thm {
-  second_derivative_compose_asn_c.get()
+  thm_store.get("second_derivative_compose_asn")
 }
 
 ///|
@@ -22708,16 +21346,13 @@ fn step_524() -> Unit raise {
   })
   let t16752 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x16728 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose", @list.List([second_derivative_compose()])), t16727, x16728), t16735), t16736), (x16742 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_matan", @list.List([second_derivative_matan()])), t16741, x16742)), t16743), (x16749 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_matan", @list.List([derivative_matan_v3()])), t16748, x16749)), t16750)
   let t16753 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16752, t16751])
-  second_derivative_compose_matan_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => matan(f(x)), x) == nth_derivative(2, f, x) * dmatan(f(x)) + pow(derivative(f, x), 2) * ddmatan(f(x))"), t16753))
+  thm_store.set("second_derivative_compose_matan", @sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Real) -> Real)((x : Real)) → nth_derivative(2, (x : Real) => matan(f(x)), x) == nth_derivative(2, f, x) * dmatan(f(x)) + pow(derivative(f, x), 2) * ddmatan(f(x))"), t16753))
 }
-
-///|
-let second_derivative_compose_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_matan`
 pub fn second_derivative_compose_matan() -> @kernel.Thm {
-  second_derivative_compose_matan_c.get()
+  thm_store.get("second_derivative_compose_matan")
 }
 
 ///|
@@ -22735,16 +21370,13 @@ fn step_525() -> Unit raise {
   })
   let t16766 = @tactics.then_tac((x16759 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16758, x16759), (x16765 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_abs_pos", @list.List([diff2_abs_pos()])), t16764, x16765))
   let t16767 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16766), @ssreflect.done_tac)])
-  diff2_compose_abs_pos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => abs(f(x)), x)"), t16767))
+  thm_store.set("diff2_compose_abs_pos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => abs(f(x)), x)"), t16767))
 }
-
-///|
-let diff2_compose_abs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.diff2_compose_abs_pos`
 pub fn diff2_compose_abs_pos() -> @kernel.Thm {
-  diff2_compose_abs_pos_c.get()
+  thm_store.get("diff2_compose_abs_pos")
 }
 
 ///|
@@ -22762,16 +21394,13 @@ fn step_526() -> Unit raise {
   })
   let t16780 = @tactics.then_tac((x16773 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16772, x16773), (x16779 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_abs_neg", @list.List([diff2_abs_neg()])), t16778, x16779))
   let t16781 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16780), @ssreflect.done_tac)])
-  diff2_compose_abs_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < real_of_num(0) → nth_diff_strong(2, (x : Real) => abs(f(x)), x)"), t16781))
+  thm_store.set("diff2_compose_abs_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (Real) -> Real)((x : Real)) < real_of_num(0) → nth_diff_strong(2, (x : Real) => abs(f(x)), x)"), t16781))
 }
-
-///|
-let diff2_compose_abs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.diff2_compose_abs_neg`
 pub fn diff2_compose_abs_neg() -> @kernel.Thm {
-  diff2_compose_abs_neg_c.get()
+  thm_store.get("diff2_compose_abs_neg")
 }
 
 ///|
@@ -22825,16 +21454,13 @@ fn step_527() -> Unit raise {
       ((x16784 : @kernel.Term, x16785 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.set_tac("g", x16784, x16785))(x16786, x16787)
     }
   })), t16830, t16829])
-  diff2_compose_pow_c.set(@sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), (x : Real))"), t16831))
+  thm_store.set("diff2_compose_pow", @sections.section_proof(@list.List(["n"]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => pow((f : (Real) -> Real)(x), (n : Num)), (x : Real))"), t16831))
 }
-
-///|
-let diff2_compose_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_pow")
 
 ///|
 /// `Taylor_interval.diff2_compose_pow`
 pub fn diff2_compose_pow() -> @kernel.Thm {
-  diff2_compose_pow_c.get()
+  thm_store.get("diff2_compose_pow")
 }
 
 ///|
@@ -22851,16 +21477,13 @@ fn step_528() -> Unit raise {
     }
   })
   let t16844 = @list.List([@tactics.then_tac(@tactics.then_tac((x16837 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16836, x16837), (x16843 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_atn", @list.List([diff2_atn()])), t16842, x16843)), @ssreflect.done_tac)])
-  diff2_compose_atn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => atn((f : (Real) -> Real)(x)), (x : Real))"), t16844))
+  thm_store.set("diff2_compose_atn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => atn((f : (Real) -> Real)(x)), (x : Real))"), t16844))
 }
-
-///|
-let diff2_compose_atn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_atn")
 
 ///|
 /// `Taylor_interval.diff2_compose_atn`
 pub fn diff2_compose_atn() -> @kernel.Thm {
-  diff2_compose_atn_c.get()
+  thm_store.get("diff2_compose_atn")
 }
 
 ///|
@@ -22877,16 +21500,13 @@ fn step_529() -> Unit raise {
     }
   })
   let t16857 = @list.List([@tactics.then_tac(@tactics.then_tac((x16850 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16849, x16850), (x16856 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_cos", @list.List([diff2_cos()])), t16855, x16856)), @ssreflect.done_tac)])
-  diff2_compose_cos_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => cos((f : (Real) -> Real)(x)), (x : Real))"), t16857))
+  thm_store.set("diff2_compose_cos", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => cos((f : (Real) -> Real)(x)), (x : Real))"), t16857))
 }
-
-///|
-let diff2_compose_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_cos")
 
 ///|
 /// `Taylor_interval.diff2_compose_cos`
 pub fn diff2_compose_cos() -> @kernel.Thm {
-  diff2_compose_cos_c.get()
+  thm_store.get("diff2_compose_cos")
 }
 
 ///|
@@ -22903,16 +21523,13 @@ fn step_530() -> Unit raise {
     }
   })
   let t16870 = @list.List([@tactics.then_tac(@tactics.then_tac((x16863 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16862, x16863), (x16869 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_sin", @list.List([diff2_sin()])), t16868, x16869)), @ssreflect.done_tac)])
-  diff2_compose_sin_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => sin((f : (Real) -> Real)(x)), (x : Real))"), t16870))
+  thm_store.set("diff2_compose_sin", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => sin((f : (Real) -> Real)(x)), (x : Real))"), t16870))
 }
-
-///|
-let diff2_compose_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_sin")
 
 ///|
 /// `Taylor_interval.diff2_compose_sin`
 pub fn diff2_compose_sin() -> @kernel.Thm {
-  diff2_compose_sin_c.get()
+  thm_store.get("diff2_compose_sin")
 }
 
 ///|
@@ -22929,16 +21546,13 @@ fn step_531() -> Unit raise {
     }
   })
   let t16883 = @list.List([@tactics.then_tac(@tactics.then_tac((x16876 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16875, x16876), (x16882 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_exp", @list.List([diff2_exp()])), t16881, x16882)), @ssreflect.done_tac)])
-  diff2_compose_exp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => exp((f : (Real) -> Real)(x)), (x : Real))"), t16883))
+  thm_store.set("diff2_compose_exp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("nth_diff_strong(2, (x : Real) => exp((f : (Real) -> Real)(x)), (x : Real))"), t16883))
 }
-
-///|
-let diff2_compose_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_exp")
 
 ///|
 /// `Taylor_interval.diff2_compose_exp`
 pub fn diff2_compose_exp() -> @kernel.Thm {
-  diff2_compose_exp_c.get()
+  thm_store.get("diff2_compose_exp")
 }
 
 ///|
@@ -22956,16 +21570,13 @@ fn step_532() -> Unit raise {
   })
   let t16896 = @tactics.then_tac((x16889 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16888, x16889), (x16895 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_log", @list.List([diff2_log()])), t16894, x16895))
   let t16897 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16896), @ssreflect.done_tac)])
-  diff2_compose_log_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => log(f(x)), x)"), t16897))
+  thm_store.set("diff2_compose_log", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => log(f(x)), x)"), t16897))
 }
-
-///|
-let diff2_compose_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_log")
 
 ///|
 /// `Taylor_interval.diff2_compose_log`
 pub fn diff2_compose_log() -> @kernel.Thm {
-  diff2_compose_log_c.get()
+  thm_store.get("diff2_compose_log")
 }
 
 ///|
@@ -22983,16 +21594,13 @@ fn step_533() -> Unit raise {
   })
   let t16910 = @tactics.then_tac((x16903 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16902, x16903), (x16909 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_inv", @list.List([diff2_inv()])), t16908, x16909))
   let t16911 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["fn0"]))), t16910), @ssreflect.done_tac)])
-  diff2_compose_inv_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_diff_strong(2, (x : Real) => inv(f(x)), x)"), t16911))
+  thm_store.set("diff2_compose_inv", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!((f : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_diff_strong(2, (x : Real) => inv(f(x)), x)"), t16911))
 }
-
-///|
-let diff2_compose_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_inv")
 
 ///|
 /// `Taylor_interval.diff2_compose_inv`
 pub fn diff2_compose_inv() -> @kernel.Thm {
-  diff2_compose_inv_c.get()
+  thm_store.get("diff2_compose_inv")
 }
 
 ///|
@@ -23010,16 +21618,13 @@ fn step_534() -> Unit raise {
   })
   let t16924 = @tactics.then_tac((x16917 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16916, x16917), (x16923 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_sqrt", @list.List([diff2_sqrt()])), t16922, x16923))
   let t16925 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_pos"]))), t16924), @ssreflect.done_tac)])
-  diff2_compose_sqrt_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => sqrt(f(x)), x)"), t16925))
+  thm_store.set("diff2_compose_sqrt", @sections.section_proof(@list.List([]), @term_syntax.parse_term("real_of_num(0) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => sqrt(f(x)), x)"), t16925))
 }
-
-///|
-let diff2_compose_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_sqrt")
 
 ///|
 /// `Taylor_interval.diff2_compose_sqrt`
 pub fn diff2_compose_sqrt() -> @kernel.Thm {
-  diff2_compose_sqrt_c.get()
+  thm_store.get("diff2_compose_sqrt")
 }
 
 ///|
@@ -23037,16 +21642,13 @@ fn step_535() -> Unit raise {
   })
   let t16938 = @tactics.then_tac((x16931 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16930, x16931), (x16937 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_acs", @list.List([diff2_acs()])), t16936, x16937))
   let t16939 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_abs"]))), t16938), @ssreflect.done_tac)])
-  diff2_compose_acs_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_diff_strong(2, (x : Real) => acs(f(x)), x)"), t16939))
+  thm_store.set("diff2_compose_acs", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_diff_strong(2, (x : Real) => acs(f(x)), x)"), t16939))
 }
-
-///|
-let diff2_compose_acs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_acs")
 
 ///|
 /// `Taylor_interval.diff2_compose_acs`
 pub fn diff2_compose_acs() -> @kernel.Thm {
-  diff2_compose_acs_c.get()
+  thm_store.get("diff2_compose_acs")
 }
 
 ///|
@@ -23064,16 +21666,13 @@ fn step_536() -> Unit raise {
   })
   let t16952 = @tactics.then_tac((x16945 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16944, x16945), (x16951 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_asn", @list.List([diff2_asn()])), t16950, x16951))
   let t16953 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_abs"]))), t16952), @ssreflect.done_tac)])
-  diff2_compose_asn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_diff_strong(2, (x : Real) => asn(f(x)), x)"), t16953))
+  thm_store.set("diff2_compose_asn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real))) < real_of_num(1) → nth_diff_strong(2, (x : Real) => asn(f(x)), x)"), t16953))
 }
-
-///|
-let diff2_compose_asn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_asn")
 
 ///|
 /// `Taylor_interval.diff2_compose_asn`
 pub fn diff2_compose_asn() -> @kernel.Thm {
-  diff2_compose_asn_c.get()
+  thm_store.get("diff2_compose_asn")
 }
 
 ///|
@@ -23091,526 +21690,421 @@ fn step_537() -> Unit raise {
   })
   let t16966 = @tactics.then_tac((x16959 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_compose", @list.List([diff2_compose()])), t16958, x16959), (x16965 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("diff2_matan", @list.List([diff2_matan()])), t16964, x16965))
   let t16967 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["f_ineq"]))), t16966), @ssreflect.done_tac)])
-  diff2_compose_matan_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => matan(f(x)), x)"), t16967))
+  thm_store.set("diff2_compose_matan", @sections.section_proof(@list.List([]), @term_syntax.parse_term("-real_of_num(1) < (f : (Real) -> Real)((x : Real)) → nth_diff_strong(2, (x : Real) => matan(f(x)), x)"), t16967))
 }
-
-///|
-let diff2_compose_matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_matan")
 
 ///|
 /// `Taylor_interval.diff2_compose_matan`
 pub fn diff2_compose_matan() -> @kernel.Thm {
-  diff2_compose_matan_c.get()
+  thm_store.get("diff2_compose_matan")
 }
 
 ///|
 /// REAL_CONTINUOUS_OPEN_PREIMAGE
 fn step_538() -> Unit raise {
-  real_continuous_open_preimage_v1_c.set(@sections.finalize_theorem(real_continuous_open_preimage()))
+  thm_store.set("REAL_CONTINUOUS_OPEN_PREIMAGE#v1", @sections.finalize_theorem(real_continuous_open_preimage()))
 }
-
-///|
-let real_continuous_open_preimage_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_OPEN_PREIMAGE")
 
 ///|
 /// `Taylor_interval.REAL_CONTINUOUS_OPEN_PREIMAGE`
 pub fn real_continuous_open_preimage_v1() -> @kernel.Thm {
-  real_continuous_open_preimage_v1_c.get()
+  thm_store.get("REAL_CONTINUOUS_OPEN_PREIMAGE#v1")
 }
 
 ///|
 /// second_derivative_compose
 fn step_539() -> Unit raise {
-  second_derivative_compose_v1_c.set(@sections.finalize_theorem(second_derivative_compose()))
+  thm_store.set("second_derivative_compose#v1", @sections.finalize_theorem(second_derivative_compose()))
 }
-
-///|
-let second_derivative_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose")
 
 ///|
 /// `Taylor_interval.second_derivative_compose`
 pub fn second_derivative_compose_v1() -> @kernel.Thm {
-  second_derivative_compose_v1_c.get()
+  thm_store.get("second_derivative_compose#v1")
 }
 
 ///|
 /// diff2_compose
 fn step_540() -> Unit raise {
-  diff2_compose_v1_c.set(@sections.finalize_theorem(diff2_compose()))
+  thm_store.set("diff2_compose#v1", @sections.finalize_theorem(diff2_compose()))
 }
-
-///|
-let diff2_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose")
 
 ///|
 /// `Taylor_interval.diff2_compose`
 pub fn diff2_compose_v1() -> @kernel.Thm {
-  diff2_compose_v1_c.get()
+  thm_store.get("diff2_compose#v1")
 }
 
 ///|
 /// continuous_not0_exists_open
 fn step_541() -> Unit raise {
-  continuous_not0_exists_open_v1_c.set(@sections.finalize_theorem(continuous_not0_exists_open()))
+  thm_store.set("continuous_not0_exists_open#v1", @sections.finalize_theorem(continuous_not0_exists_open()))
 }
-
-///|
-let continuous_not0_exists_open_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_not0_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_not0_exists_open`
 pub fn continuous_not0_exists_open_v1() -> @kernel.Thm {
-  continuous_not0_exists_open_v1_c.get()
+  thm_store.get("continuous_not0_exists_open#v1")
 }
 
 ///|
 /// continuous_gt_exists_open
 fn step_542() -> Unit raise {
-  continuous_gt_exists_open_v1_c.set(@sections.finalize_theorem(continuous_gt_exists_open()))
+  thm_store.set("continuous_gt_exists_open#v1", @sections.finalize_theorem(continuous_gt_exists_open()))
 }
-
-///|
-let continuous_gt_exists_open_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_gt_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_gt_exists_open`
 pub fn continuous_gt_exists_open_v1() -> @kernel.Thm {
-  continuous_gt_exists_open_v1_c.get()
+  thm_store.get("continuous_gt_exists_open#v1")
 }
 
 ///|
 /// continuous_lt_exists_open
 fn step_543() -> Unit raise {
-  continuous_lt_exists_open_v1_c.set(@sections.finalize_theorem(continuous_lt_exists_open()))
+  thm_store.set("continuous_lt_exists_open#v1", @sections.finalize_theorem(continuous_lt_exists_open()))
 }
-
-///|
-let continuous_lt_exists_open_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_lt_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_lt_exists_open`
 pub fn continuous_lt_exists_open_v1() -> @kernel.Thm {
-  continuous_lt_exists_open_v1_c.get()
+  thm_store.get("continuous_lt_exists_open#v1")
 }
 
 ///|
 /// second_derivative_compose_abs_pos
 fn step_544() -> Unit raise {
-  second_derivative_compose_abs_pos_v1_c.set(@sections.finalize_theorem(second_derivative_compose_abs_pos()))
+  thm_store.set("second_derivative_compose_abs_pos#v1", @sections.finalize_theorem(second_derivative_compose_abs_pos()))
 }
-
-///|
-let second_derivative_compose_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_pos`
 pub fn second_derivative_compose_abs_pos_v1() -> @kernel.Thm {
-  second_derivative_compose_abs_pos_v1_c.get()
+  thm_store.get("second_derivative_compose_abs_pos#v1")
 }
 
 ///|
 /// second_derivative_compose_abs_neg
 fn step_545() -> Unit raise {
-  second_derivative_compose_abs_neg_v1_c.set(@sections.finalize_theorem(second_derivative_compose_abs_neg()))
+  thm_store.set("second_derivative_compose_abs_neg#v1", @sections.finalize_theorem(second_derivative_compose_abs_neg()))
 }
-
-///|
-let second_derivative_compose_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_neg`
 pub fn second_derivative_compose_abs_neg_v1() -> @kernel.Thm {
-  second_derivative_compose_abs_neg_v1_c.get()
+  thm_store.get("second_derivative_compose_abs_neg#v1")
 }
 
 ///|
 /// second_derivative_compose_pow
 fn step_546() -> Unit raise {
-  second_derivative_compose_pow_v1_c.set(@sections.finalize_theorem(second_derivative_compose_pow()))
+  thm_store.set("second_derivative_compose_pow#v1", @sections.finalize_theorem(second_derivative_compose_pow()))
 }
-
-///|
-let second_derivative_compose_pow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow`
 pub fn second_derivative_compose_pow_v1() -> @kernel.Thm {
-  second_derivative_compose_pow_v1_c.get()
+  thm_store.get("second_derivative_compose_pow#v1")
 }
 
 ///|
 /// second_derivative_compose_pow2
 fn step_547() -> Unit raise {
-  second_derivative_compose_pow2_v1_c.set(@sections.finalize_theorem(second_derivative_compose_pow2()))
+  thm_store.set("second_derivative_compose_pow2#v1", @sections.finalize_theorem(second_derivative_compose_pow2()))
 }
-
-///|
-let second_derivative_compose_pow2_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow2`
 pub fn second_derivative_compose_pow2_v1() -> @kernel.Thm {
-  second_derivative_compose_pow2_v1_c.get()
+  thm_store.get("second_derivative_compose_pow2#v1")
 }
 
 ///|
 /// second_derivative_compose_pow3
 fn step_548() -> Unit raise {
-  second_derivative_compose_pow3_v1_c.set(@sections.finalize_theorem(second_derivative_compose_pow3()))
+  thm_store.set("second_derivative_compose_pow3#v1", @sections.finalize_theorem(second_derivative_compose_pow3()))
 }
-
-///|
-let second_derivative_compose_pow3_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow3`
 pub fn second_derivative_compose_pow3_v1() -> @kernel.Thm {
-  second_derivative_compose_pow3_v1_c.get()
+  thm_store.get("second_derivative_compose_pow3#v1")
 }
 
 ///|
 /// second_derivative_compose_atn
 fn step_549() -> Unit raise {
-  second_derivative_compose_atn_v1_c.set(@sections.finalize_theorem(second_derivative_compose_atn()))
+  thm_store.set("second_derivative_compose_atn#v1", @sections.finalize_theorem(second_derivative_compose_atn()))
 }
-
-///|
-let second_derivative_compose_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_atn`
 pub fn second_derivative_compose_atn_v1() -> @kernel.Thm {
-  second_derivative_compose_atn_v1_c.get()
+  thm_store.get("second_derivative_compose_atn#v1")
 }
 
 ///|
 /// second_derivative_compose_cos
 fn step_550() -> Unit raise {
-  second_derivative_compose_cos_v1_c.set(@sections.finalize_theorem(second_derivative_compose_cos()))
+  thm_store.set("second_derivative_compose_cos#v1", @sections.finalize_theorem(second_derivative_compose_cos()))
 }
-
-///|
-let second_derivative_compose_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_cos`
 pub fn second_derivative_compose_cos_v1() -> @kernel.Thm {
-  second_derivative_compose_cos_v1_c.get()
+  thm_store.get("second_derivative_compose_cos#v1")
 }
 
 ///|
 /// second_derivative_compose_sin
 fn step_551() -> Unit raise {
-  second_derivative_compose_sin_v1_c.set(@sections.finalize_theorem(second_derivative_compose_sin()))
+  thm_store.set("second_derivative_compose_sin#v1", @sections.finalize_theorem(second_derivative_compose_sin()))
 }
-
-///|
-let second_derivative_compose_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sin`
 pub fn second_derivative_compose_sin_v1() -> @kernel.Thm {
-  second_derivative_compose_sin_v1_c.get()
+  thm_store.get("second_derivative_compose_sin#v1")
 }
 
 ///|
 /// second_derivative_compose_exp
 fn step_552() -> Unit raise {
-  second_derivative_compose_exp_v1_c.set(@sections.finalize_theorem(second_derivative_compose_exp()))
+  thm_store.set("second_derivative_compose_exp#v1", @sections.finalize_theorem(second_derivative_compose_exp()))
 }
-
-///|
-let second_derivative_compose_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_exp`
 pub fn second_derivative_compose_exp_v1() -> @kernel.Thm {
-  second_derivative_compose_exp_v1_c.get()
+  thm_store.get("second_derivative_compose_exp#v1")
 }
 
 ///|
 /// second_derivative_compose_log
 fn step_553() -> Unit raise {
-  second_derivative_compose_log_v1_c.set(@sections.finalize_theorem(second_derivative_compose_log()))
+  thm_store.set("second_derivative_compose_log#v1", @sections.finalize_theorem(second_derivative_compose_log()))
 }
-
-///|
-let second_derivative_compose_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_log")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_log`
 pub fn second_derivative_compose_log_v1() -> @kernel.Thm {
-  second_derivative_compose_log_v1_c.get()
+  thm_store.get("second_derivative_compose_log#v1")
 }
 
 ///|
 /// second_derivative_compose_inv
 fn step_554() -> Unit raise {
-  second_derivative_compose_inv_v1_c.set(@sections.finalize_theorem(second_derivative_compose_inv()))
+  thm_store.set("second_derivative_compose_inv#v1", @sections.finalize_theorem(second_derivative_compose_inv()))
 }
-
-///|
-let second_derivative_compose_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_inv`
 pub fn second_derivative_compose_inv_v1() -> @kernel.Thm {
-  second_derivative_compose_inv_v1_c.get()
+  thm_store.get("second_derivative_compose_inv#v1")
 }
 
 ///|
 /// second_derivative_compose_sqrt
 fn step_555() -> Unit raise {
-  second_derivative_compose_sqrt_v1_c.set(@sections.finalize_theorem(second_derivative_compose_sqrt()))
+  thm_store.set("second_derivative_compose_sqrt#v1", @sections.finalize_theorem(second_derivative_compose_sqrt()))
 }
-
-///|
-let second_derivative_compose_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sqrt`
 pub fn second_derivative_compose_sqrt_v1() -> @kernel.Thm {
-  second_derivative_compose_sqrt_v1_c.get()
+  thm_store.get("second_derivative_compose_sqrt#v1")
 }
 
 ///|
 /// second_derivative_compose_acs
 fn step_556() -> Unit raise {
-  second_derivative_compose_acs_v1_c.set(@sections.finalize_theorem(second_derivative_compose_acs()))
+  thm_store.set("second_derivative_compose_acs#v1", @sections.finalize_theorem(second_derivative_compose_acs()))
 }
-
-///|
-let second_derivative_compose_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_acs`
 pub fn second_derivative_compose_acs_v1() -> @kernel.Thm {
-  second_derivative_compose_acs_v1_c.get()
+  thm_store.get("second_derivative_compose_acs#v1")
 }
 
 ///|
 /// second_derivative_compose_asn
 fn step_557() -> Unit raise {
-  second_derivative_compose_asn_v1_c.set(@sections.finalize_theorem(second_derivative_compose_asn()))
+  thm_store.set("second_derivative_compose_asn#v1", @sections.finalize_theorem(second_derivative_compose_asn()))
 }
-
-///|
-let second_derivative_compose_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_asn`
 pub fn second_derivative_compose_asn_v1() -> @kernel.Thm {
-  second_derivative_compose_asn_v1_c.get()
+  thm_store.get("second_derivative_compose_asn#v1")
 }
 
 ///|
 /// second_derivative_compose_matan
 fn step_558() -> Unit raise {
-  second_derivative_compose_matan_v1_c.set(@sections.finalize_theorem(second_derivative_compose_matan()))
+  thm_store.set("second_derivative_compose_matan#v1", @sections.finalize_theorem(second_derivative_compose_matan()))
 }
-
-///|
-let second_derivative_compose_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_matan`
 pub fn second_derivative_compose_matan_v1() -> @kernel.Thm {
-  second_derivative_compose_matan_v1_c.get()
+  thm_store.get("second_derivative_compose_matan#v1")
 }
 
 ///|
 /// diff2_compose_abs_pos
 fn step_559() -> Unit raise {
-  diff2_compose_abs_pos_v1_c.set(@sections.finalize_theorem(diff2_compose_abs_pos()))
+  thm_store.set("diff2_compose_abs_pos#v1", @sections.finalize_theorem(diff2_compose_abs_pos()))
 }
-
-///|
-let diff2_compose_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.diff2_compose_abs_pos`
 pub fn diff2_compose_abs_pos_v1() -> @kernel.Thm {
-  diff2_compose_abs_pos_v1_c.get()
+  thm_store.get("diff2_compose_abs_pos#v1")
 }
 
 ///|
 /// diff2_compose_abs_neg
 fn step_560() -> Unit raise {
-  diff2_compose_abs_neg_v1_c.set(@sections.finalize_theorem(diff2_compose_abs_neg()))
+  thm_store.set("diff2_compose_abs_neg#v1", @sections.finalize_theorem(diff2_compose_abs_neg()))
 }
-
-///|
-let diff2_compose_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.diff2_compose_abs_neg`
 pub fn diff2_compose_abs_neg_v1() -> @kernel.Thm {
-  diff2_compose_abs_neg_v1_c.get()
+  thm_store.get("diff2_compose_abs_neg#v1")
 }
 
 ///|
 /// diff2_compose_pow
 fn step_561() -> Unit raise {
-  diff2_compose_pow_v1_c.set(@sections.finalize_theorem(diff2_compose_pow()))
+  thm_store.set("diff2_compose_pow#v1", @sections.finalize_theorem(diff2_compose_pow()))
 }
-
-///|
-let diff2_compose_pow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_pow")
 
 ///|
 /// `Taylor_interval.diff2_compose_pow`
 pub fn diff2_compose_pow_v1() -> @kernel.Thm {
-  diff2_compose_pow_v1_c.get()
+  thm_store.get("diff2_compose_pow#v1")
 }
 
 ///|
 /// diff2_compose_atn
 fn step_562() -> Unit raise {
-  diff2_compose_atn_v1_c.set(@sections.finalize_theorem(diff2_compose_atn()))
+  thm_store.set("diff2_compose_atn#v1", @sections.finalize_theorem(diff2_compose_atn()))
 }
-
-///|
-let diff2_compose_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_atn")
 
 ///|
 /// `Taylor_interval.diff2_compose_atn`
 pub fn diff2_compose_atn_v1() -> @kernel.Thm {
-  diff2_compose_atn_v1_c.get()
+  thm_store.get("diff2_compose_atn#v1")
 }
 
 ///|
 /// diff2_compose_cos
 fn step_563() -> Unit raise {
-  diff2_compose_cos_v1_c.set(@sections.finalize_theorem(diff2_compose_cos()))
+  thm_store.set("diff2_compose_cos#v1", @sections.finalize_theorem(diff2_compose_cos()))
 }
-
-///|
-let diff2_compose_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_cos")
 
 ///|
 /// `Taylor_interval.diff2_compose_cos`
 pub fn diff2_compose_cos_v1() -> @kernel.Thm {
-  diff2_compose_cos_v1_c.get()
+  thm_store.get("diff2_compose_cos#v1")
 }
 
 ///|
 /// diff2_compose_sin
 fn step_564() -> Unit raise {
-  diff2_compose_sin_v1_c.set(@sections.finalize_theorem(diff2_compose_sin()))
+  thm_store.set("diff2_compose_sin#v1", @sections.finalize_theorem(diff2_compose_sin()))
 }
-
-///|
-let diff2_compose_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_sin")
 
 ///|
 /// `Taylor_interval.diff2_compose_sin`
 pub fn diff2_compose_sin_v1() -> @kernel.Thm {
-  diff2_compose_sin_v1_c.get()
+  thm_store.get("diff2_compose_sin#v1")
 }
 
 ///|
 /// diff2_compose_exp
 fn step_565() -> Unit raise {
-  diff2_compose_exp_v1_c.set(@sections.finalize_theorem(diff2_compose_exp()))
+  thm_store.set("diff2_compose_exp#v1", @sections.finalize_theorem(diff2_compose_exp()))
 }
-
-///|
-let diff2_compose_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_exp")
 
 ///|
 /// `Taylor_interval.diff2_compose_exp`
 pub fn diff2_compose_exp_v1() -> @kernel.Thm {
-  diff2_compose_exp_v1_c.get()
+  thm_store.get("diff2_compose_exp#v1")
 }
 
 ///|
 /// diff2_compose_log
 fn step_566() -> Unit raise {
-  diff2_compose_log_v1_c.set(@sections.finalize_theorem(diff2_compose_log()))
+  thm_store.set("diff2_compose_log#v1", @sections.finalize_theorem(diff2_compose_log()))
 }
-
-///|
-let diff2_compose_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_log")
 
 ///|
 /// `Taylor_interval.diff2_compose_log`
 pub fn diff2_compose_log_v1() -> @kernel.Thm {
-  diff2_compose_log_v1_c.get()
+  thm_store.get("diff2_compose_log#v1")
 }
 
 ///|
 /// diff2_compose_inv
 fn step_567() -> Unit raise {
-  diff2_compose_inv_v1_c.set(@sections.finalize_theorem(diff2_compose_inv()))
+  thm_store.set("diff2_compose_inv#v1", @sections.finalize_theorem(diff2_compose_inv()))
 }
-
-///|
-let diff2_compose_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_inv")
 
 ///|
 /// `Taylor_interval.diff2_compose_inv`
 pub fn diff2_compose_inv_v1() -> @kernel.Thm {
-  diff2_compose_inv_v1_c.get()
+  thm_store.get("diff2_compose_inv#v1")
 }
 
 ///|
 /// diff2_compose_sqrt
 fn step_568() -> Unit raise {
-  diff2_compose_sqrt_v1_c.set(@sections.finalize_theorem(diff2_compose_sqrt()))
+  thm_store.set("diff2_compose_sqrt#v1", @sections.finalize_theorem(diff2_compose_sqrt()))
 }
-
-///|
-let diff2_compose_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_sqrt")
 
 ///|
 /// `Taylor_interval.diff2_compose_sqrt`
 pub fn diff2_compose_sqrt_v1() -> @kernel.Thm {
-  diff2_compose_sqrt_v1_c.get()
+  thm_store.get("diff2_compose_sqrt#v1")
 }
 
 ///|
 /// diff2_compose_acs
 fn step_569() -> Unit raise {
-  diff2_compose_acs_v1_c.set(@sections.finalize_theorem(diff2_compose_acs()))
+  thm_store.set("diff2_compose_acs#v1", @sections.finalize_theorem(diff2_compose_acs()))
 }
-
-///|
-let diff2_compose_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_acs")
 
 ///|
 /// `Taylor_interval.diff2_compose_acs`
 pub fn diff2_compose_acs_v1() -> @kernel.Thm {
-  diff2_compose_acs_v1_c.get()
+  thm_store.get("diff2_compose_acs#v1")
 }
 
 ///|
 /// diff2_compose_asn
 fn step_570() -> Unit raise {
-  diff2_compose_asn_v1_c.set(@sections.finalize_theorem(diff2_compose_asn()))
+  thm_store.set("diff2_compose_asn#v1", @sections.finalize_theorem(diff2_compose_asn()))
 }
-
-///|
-let diff2_compose_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_asn")
 
 ///|
 /// `Taylor_interval.diff2_compose_asn`
 pub fn diff2_compose_asn_v1() -> @kernel.Thm {
-  diff2_compose_asn_v1_c.get()
+  thm_store.get("diff2_compose_asn#v1")
 }
 
 ///|
 /// diff2_compose_matan
 fn step_571() -> Unit raise {
-  diff2_compose_matan_v1_c.set(@sections.finalize_theorem(diff2_compose_matan()))
+  thm_store.set("diff2_compose_matan#v1", @sections.finalize_theorem(diff2_compose_matan()))
 }
-
-///|
-let diff2_compose_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_matan")
 
 ///|
 /// `Taylor_interval.diff2_compose_matan`
 pub fn diff2_compose_matan_v1() -> @kernel.Thm {
-  diff2_compose_matan_v1_c.get()
+  thm_store.get("diff2_compose_matan#v1")
 }
 
 ///|
@@ -23848,16 +22342,13 @@ fn step_573() -> Unit raise {
   }))
   let t16968 = @ssreflect.move_(@list.List(["dg0"]))
   let t17200 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df0"]))), t16968), t16975), t17199, t17198, t17197, t17196, t17195, t17194, t17193])
-  second_derivative_mul_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (g : (Real) -> Real), x) → nth_derivative(2, (x : Real) => f(x) * g(x), x) == f(x) * nth_derivative(2, g, x) + (real_of_num(2) * (derivative(f, x) * derivative(g, x)) + nth_derivative(2, f, x) * g(x))"), t17200))
+  thm_store.set("second_derivative_mul", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (g : (Real) -> Real), x) → nth_derivative(2, (x : Real) => f(x) * g(x), x) == f(x) * nth_derivative(2, g, x) + (real_of_num(2) * (derivative(f, x) * derivative(g, x)) + nth_derivative(2, f, x) * g(x))"), t17200))
 }
-
-///|
-let second_derivative_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_mul")
 
 ///|
 /// `Taylor_interval.second_derivative_mul`
 pub fn second_derivative_mul() -> @kernel.Thm {
-  second_derivative_mul_c.get()
+  thm_store.get("second_derivative_mul")
 }
 
 ///|
@@ -24120,16 +22611,13 @@ fn step_574() -> Unit raise {
   let t17202 = @ssreflect.move_(@list.List(["diff_g"]))
   let t17201 = @ssreflect.move_(@list.List(["diff_f"]))
   let t17466 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["gn0"]))), t17201), t17202), t17465, t17464, t17463, (x17261 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("derivative_compose_inv", @list.List([derivative_compose_inv_v4()])), t17260, x17261), t17462, t17461, t17460, t17459, t17458, t17457, t17456, t17455, t17454])
-  second_derivative_div_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("!((g : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_diff_strong(2, (f : (Real) -> Real), x) → nth_diff_strong(2, g, x) → nth_derivative(2, (x : Real) => f(x) / g(x), x) == ((nth_derivative(2, f, x) * g(x) - f(x) * nth_derivative(2, g, x)) * g(x) - real_of_num(2) * (derivative(g, x) * (derivative(f, x) * g(x) - f(x) * derivative(g, x)))) / pow(g(x), 3)"), t17466))
+  thm_store.set("second_derivative_div", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("!((g : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_diff_strong(2, (f : (Real) -> Real), x) → nth_diff_strong(2, g, x) → nth_derivative(2, (x : Real) => f(x) / g(x), x) == ((nth_derivative(2, f, x) * g(x) - f(x) * nth_derivative(2, g, x)) * g(x) - real_of_num(2) * (derivative(g, x) * (derivative(f, x) * g(x) - f(x) * derivative(g, x)))) / pow(g(x), 3)"), t17466))
 }
-
-///|
-let second_derivative_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_div")
 
 ///|
 /// `Taylor_interval.second_derivative_div`
 pub fn second_derivative_div() -> @kernel.Thm {
-  second_derivative_div_c.get()
+  thm_store.get("second_derivative_div")
 }
 
 ///|
@@ -24318,16 +22806,13 @@ fn step_575() -> Unit raise {
   let t17468 = @ssreflect.move_(@list.List(["dg0"]))
   let t17467 = @ssreflect.move_(@list.List(["df0"]))
   let t17646 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["gn0"]))), t17467), t17468), t17475), t17645, t17644, t17643, t17642, t17641, t17640, t17639])
-  diff2_div_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("!((g : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_diff_strong(2, (f : (Real) -> Real), x) → nth_diff_strong(2, g, x) → nth_diff_strong(2, (x : Real) => f(x) / g(x), x)"), t17646))
+  thm_store.set("diff2_div", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("!((g : (Real) -> Real)((x : Real)) == real_of_num(0)) → nth_diff_strong(2, (f : (Real) -> Real), x) → nth_diff_strong(2, g, x) → nth_diff_strong(2, (x : Real) => f(x) / g(x), x)"), t17646))
 }
-
-///|
-let diff2_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_div")
 
 ///|
 /// `Taylor_interval.diff2_div`
 pub fn diff2_div() -> @kernel.Thm {
-  diff2_div_c.get()
+  thm_store.get("diff2_div")
 }
 
 ///|
@@ -24461,16 +22946,13 @@ fn step_576() -> Unit raise {
     }
   }))
   let t17769 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df0"]))), t17653), t17768, t17767, t17766, t17765])
-  second_derivative_scale_c.set(@sections.section_proof(@list.List(["f", "c", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_derivative(2, (x : Real) => (c : Real) * f(x), x) == c * nth_derivative(2, f, x)"), t17769))
+  thm_store.set("second_derivative_scale", @sections.section_proof(@list.List(["f", "c", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_derivative(2, (x : Real) => (c : Real) * f(x), x) == c * nth_derivative(2, f, x)"), t17769))
 }
-
-///|
-let second_derivative_scale_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_scale")
 
 ///|
 /// `Taylor_interval.second_derivative_scale`
 pub fn second_derivative_scale() -> @kernel.Thm {
-  second_derivative_scale_c.get()
+  thm_store.get("second_derivative_scale")
 }
 
 ///|
@@ -24606,16 +23088,13 @@ fn step_577() -> Unit raise {
   }))
   let t17770 = @ssreflect.move_(@list.List(["dg0"]))
   let t17894 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df0"]))), t17770), t17777), t17893, t17892, t17891, t17890])
-  second_derivative_add_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (g : (Real) -> Real), x) → nth_derivative(2, (x : Real) => f(x) + g(x), x) == nth_derivative(2, f, x) + nth_derivative(2, g, x)"), t17894))
+  thm_store.set("second_derivative_add", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (g : (Real) -> Real), x) → nth_derivative(2, (x : Real) => f(x) + g(x), x) == nth_derivative(2, f, x) + nth_derivative(2, g, x)"), t17894))
 }
-
-///|
-let second_derivative_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_add")
 
 ///|
 /// `Taylor_interval.second_derivative_add`
 pub fn second_derivative_add() -> @kernel.Thm {
-  second_derivative_add_c.get()
+  thm_store.get("second_derivative_add")
 }
 
 ///|
@@ -24751,16 +23230,13 @@ fn step_578() -> Unit raise {
   }))
   let t17895 = @ssreflect.move_(@list.List(["dg0"]))
   let t18019 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df0"]))), t17895), t17902), t18018, t18017, t18016, t18015])
-  second_derivative_sub_c.set(@sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (g : (Real) -> Real), x) → nth_derivative(2, (x : Real) => f(x) - g(x), x) == nth_derivative(2, f, x) - nth_derivative(2, g, x)"), t18019))
+  thm_store.set("second_derivative_sub", @sections.section_proof(@list.List(["f", "g", "x"]), @term_syntax.parse_term("nth_diff_strong(2, (f : (Real) -> Real), (x : Real)) → nth_diff_strong(2, (g : (Real) -> Real), x) → nth_derivative(2, (x : Real) => f(x) - g(x), x) == nth_derivative(2, f, x) - nth_derivative(2, g, x)"), t18019))
 }
-
-///|
-let second_derivative_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sub")
 
 ///|
 /// `Taylor_interval.second_derivative_sub`
 pub fn second_derivative_sub() -> @kernel.Thm {
-  second_derivative_sub_c.get()
+  thm_store.get("second_derivative_sub")
 }
 
 ///|
@@ -24843,16 +23319,13 @@ fn step_579() -> Unit raise {
     }
   })
   let t18108 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18025 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18024, x18025), t18032), t18039), @ssreflect.simp_tac), t18107, t18106, t18105])
-  second_derivative_compose_bounds_c.set(@sections.section_proof(@list.List(["f", "g", "int", "g_bounds", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (g : (Real) -> Real)) → bounded_on_int(g, int, (g_bounds : (Real, Real))) → nth_diff_strong_int(2, g_bounds, (f : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, g(x)) * pow(derivative(g, x), 2) + derivative(f, g(x)) * nth_derivative(2, g, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(g(x)), int, dd_bounds)"), t18108))
+  thm_store.set("second_derivative_compose_bounds", @sections.section_proof(@list.List(["f", "g", "int", "g_bounds", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (g : (Real) -> Real)) → bounded_on_int(g, int, (g_bounds : (Real, Real))) → nth_diff_strong_int(2, g_bounds, (f : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, g(x)) * pow(derivative(g, x), 2) + derivative(f, g(x)) * nth_derivative(2, g, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(g(x)), int, dd_bounds)"), t18108))
 }
-
-///|
-let second_derivative_compose_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_bounds`
 pub fn second_derivative_compose_bounds() -> @kernel.Thm {
-  second_derivative_compose_bounds_c.get()
+  thm_store.get("second_derivative_compose_bounds")
 }
 
 ///|
@@ -24953,16 +23426,13 @@ fn step_580() -> Unit raise {
     }
   })
   let t18206 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18114 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18113, x18114), t18121), t18128), @ssreflect.simp_tac), t18129), t18130), t18205, t18204, t18203])
-  second_derivative_abs_pos_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_pos((int : (Real, Real))) → bounded_on_int((x : Real) => real_of_num(0), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(abs, int, dd_bounds)"), t18206))
+  thm_store.set("second_derivative_abs_pos_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_pos((int : (Real, Real))) → bounded_on_int((x : Real) => real_of_num(0), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(abs, int, dd_bounds)"), t18206))
 }
-
-///|
-let second_derivative_abs_pos_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_pos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_pos_bounds`
 pub fn second_derivative_abs_pos_bounds() -> @kernel.Thm {
-  second_derivative_abs_pos_bounds_c.get()
+  thm_store.get("second_derivative_abs_pos_bounds")
 }
 
 ///|
@@ -25063,16 +23533,13 @@ fn step_581() -> Unit raise {
     }
   })
   let t18304 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18212 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18211, x18212), t18219), t18226), @ssreflect.simp_tac), t18227), t18228), t18303, t18302, t18301])
-  second_derivative_abs_neg_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_neg((int : (Real, Real))) → bounded_on_int((x : Real) => real_of_num(0), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(abs, int, dd_bounds)"), t18304))
+  thm_store.set("second_derivative_abs_neg_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_neg((int : (Real, Real))) → bounded_on_int((x : Real) => real_of_num(0), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(abs, int, dd_bounds)"), t18304))
 }
-
-///|
-let second_derivative_abs_neg_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_neg_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_neg_bounds`
 pub fn second_derivative_abs_neg_bounds() -> @kernel.Thm {
-  second_derivative_abs_neg_bounds_c.get()
+  thm_store.get("second_derivative_abs_neg_bounds")
 }
 
 ///|
@@ -25186,16 +23653,13 @@ fn step_582() -> Unit raise {
     }
   })
   let t18419 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18310 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18309, x18310), t18317), t18324), @ssreflect.simp_tac), t18325), t18326), t18327), t18328), t18418, t18417, t18416, t18415, t18414])
-  second_derivative_compose_abs_pos_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => nth_derivative(2, f, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => abs(f(x)), int, dd_bounds)"), t18419))
+  thm_store.set("second_derivative_compose_abs_pos_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => nth_derivative(2, f, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => abs(f(x)), int, dd_bounds)"), t18419))
 }
-
-///|
-let second_derivative_compose_abs_pos_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_pos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_pos_bounds`
 pub fn second_derivative_compose_abs_pos_bounds() -> @kernel.Thm {
-  second_derivative_compose_abs_pos_bounds_c.get()
+  thm_store.get("second_derivative_compose_abs_pos_bounds")
 }
 
 ///|
@@ -25309,16 +23773,13 @@ fn step_583() -> Unit raise {
     }
   })
   let t18534 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18425 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18424, x18425), t18432), t18439), @ssreflect.simp_tac), t18440), t18441), t18442), t18443), t18533, t18532, t18531, t18530, t18529])
-  second_derivative_compose_abs_neg_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_neg(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => -nth_derivative(2, f, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => abs(f(x)), int, dd_bounds)"), t18534))
+  thm_store.set("second_derivative_compose_abs_neg_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_neg(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => -nth_derivative(2, f, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => abs(f(x)), int, dd_bounds)"), t18534))
 }
-
-///|
-let second_derivative_compose_abs_neg_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_neg_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_neg_bounds`
 pub fn second_derivative_compose_abs_neg_bounds() -> @kernel.Thm {
-  second_derivative_compose_abs_neg_bounds_c.get()
+  thm_store.get("second_derivative_compose_abs_neg_bounds")
 }
 
 ///|
@@ -25364,16 +23825,13 @@ fn step_584() -> Unit raise {
     }
   })
   let t18581 = @list.List([@tactics.then_tac(@tactics.then_tac((x18540 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t18539, x18540), (x18546 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18545, x18546)), t18547), t18580, t18579])
-  second_derivative_pow_bounds_c.set(@sections.section_proof(@list.List(["n", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => real_of_num((n : Num) * (n - 1)) * pow(x, n - 2), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(x, n), int, dd_bounds)"), t18581))
+  thm_store.set("second_derivative_pow_bounds", @sections.section_proof(@list.List(["n", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => real_of_num((n : Num) * (n - 1)) * pow(x, n - 2), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(x, n), int, dd_bounds)"), t18581))
 }
-
-///|
-let second_derivative_pow_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_pow_bounds`
 pub fn second_derivative_pow_bounds() -> @kernel.Thm {
-  second_derivative_pow_bounds_c.get()
+  thm_store.get("second_derivative_pow_bounds")
 }
 
 ///|
@@ -25430,16 +23888,13 @@ fn step_585() -> Unit raise {
     }
   })
   let t18640 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18587 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18586, x18587), t18594), t18601), @ssreflect.simp_tac), t18602), t18603), t18605), t18639, t18638])
-  second_derivative_compose_pow_bounds_c.set(@sections.section_proof(@list.List(["n", "f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => real_of_num((n : Num)) * (nth_derivative(2, f, x) * pow(f(x), n - 1) + real_of_num(n - 1) * (pow(f(x), n - 2) * pow(derivative(f, x), 2))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(f(x), n), int, dd_bounds)"), t18640))
+  thm_store.set("second_derivative_compose_pow_bounds", @sections.section_proof(@list.List(["n", "f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => real_of_num((n : Num)) * (nth_derivative(2, f, x) * pow(f(x), n - 1) + real_of_num(n - 1) * (pow(f(x), n - 2) * pow(derivative(f, x), 2))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(f(x), n), int, dd_bounds)"), t18640))
 }
-
-///|
-let second_derivative_compose_pow_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow_bounds`
 pub fn second_derivative_compose_pow_bounds() -> @kernel.Thm {
-  second_derivative_compose_pow_bounds_c.get()
+  thm_store.get("second_derivative_compose_pow_bounds")
 }
 
 ///|
@@ -25476,16 +23931,13 @@ fn step_586() -> Unit raise {
   })
   let t18660 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18646 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_pow_bounds", @list.List([second_derivative_pow_bounds()])), t18645, x18646), t18647), (x18653 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("subnn", @list.List([@ssrnat.subnn()])), t18652, x18653)), (x18659 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("real_pow", @list.List([@realax.real_pow()])), t18658, x18659))
   let t18674 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bounded"]))), t18660), t18673])
-  second_derivative_pow2_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => real_of_num(2), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(x, 2), int, dd_bounds)"), t18674))
+  thm_store.set("second_derivative_pow2_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => real_of_num(2), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(x, 2), int, dd_bounds)"), t18674))
 }
-
-///|
-let second_derivative_pow2_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow2_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_pow2_bounds`
 pub fn second_derivative_pow2_bounds() -> @kernel.Thm {
-  second_derivative_pow2_bounds_c.get()
+  thm_store.get("second_derivative_pow2_bounds")
 }
 
 ///|
@@ -25541,16 +23993,13 @@ fn step_587() -> Unit raise {
   let t18694 = @tactics.then_tac(@tactics.then_tac((x18681 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose_pow_bounds", @list.List([second_derivative_compose_pow_bounds()])), t18680, x18681), (x18687 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), t18686, x18687)), (x18693 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("andTb", @list.List([@ssrbool.andtb()])), t18692, x18693))
   let t18675 = @ssreflect.move_(@list.List(["bounded"]))
   let t18728 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t18675), t18694), t18727])
-  second_derivative_compose_pow2_bounds_c.set(@sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => real_of_num(2) * (nth_derivative(2, f, x) * f(x) + pow(derivative(f, x), 2)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(f(x), 2), int, dd_bounds)"), t18728))
+  thm_store.set("second_derivative_compose_pow2_bounds", @sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => real_of_num(2) * (nth_derivative(2, f, x) * f(x) + pow(derivative(f, x), 2)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(f(x), 2), int, dd_bounds)"), t18728))
 }
-
-///|
-let second_derivative_compose_pow2_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow2_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow2_bounds`
 pub fn second_derivative_compose_pow2_bounds() -> @kernel.Thm {
-  second_derivative_compose_pow2_bounds_c.get()
+  thm_store.get("second_derivative_compose_pow2_bounds")
 }
 
 ///|
@@ -25577,16 +24026,13 @@ fn step_588() -> Unit raise {
   })
   let t18736 = @tactics.then_tac((x18734 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_pow_bounds", @list.List([second_derivative_pow_bounds()])), t18733, x18734), t18735)
   let t18750 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["bounded"]))), t18736), t18749])
-  second_derivative_pow3_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => real_of_num(6) * x, (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(x, 3), int, dd_bounds)"), t18750))
+  thm_store.set("second_derivative_pow3_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => real_of_num(6) * x, (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(x, 3), int, dd_bounds)"), t18750))
 }
-
-///|
-let second_derivative_pow3_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow3_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_pow3_bounds`
 pub fn second_derivative_pow3_bounds() -> @kernel.Thm {
-  second_derivative_pow3_bounds_c.get()
+  thm_store.get("second_derivative_pow3_bounds")
 }
 
 ///|
@@ -25623,16 +24069,13 @@ fn step_589() -> Unit raise {
   let t18770 = @tactics.then_tac(@tactics.then_tac((x18757 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("second_derivative_compose_pow_bounds", @list.List([second_derivative_compose_pow_bounds()])), t18756, x18757), (x18763 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("df", @list.List([])), t18762, x18763)), (x18769 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("andTb", @list.List([@ssrbool.andtb()])), t18768, x18769))
   let t18751 = @ssreflect.move_(@list.List(["bounded"]))
   let t18784 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["df"]))), t18751), t18770), t18783])
-  second_derivative_compose_pow3_bounds_c.set(@sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => real_of_num(3) * (nth_derivative(2, f, x) * pow(f(x), 2) + real_of_num(2) * (f(x) * pow(derivative(f, x), 2))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(f(x), 3), int, dd_bounds)"), t18784))
+  thm_store.set("second_derivative_compose_pow3_bounds", @sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => real_of_num(3) * (nth_derivative(2, f, x) * pow(f(x), 2) + real_of_num(2) * (f(x) * pow(derivative(f, x), 2))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => pow(f(x), 3), int, dd_bounds)"), t18784))
 }
-
-///|
-let second_derivative_compose_pow3_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow3_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow3_bounds`
 pub fn second_derivative_compose_pow3_bounds() -> @kernel.Thm {
-  second_derivative_compose_pow3_bounds_c.get()
+  thm_store.get("second_derivative_compose_pow3_bounds")
 }
 
 ///|
@@ -25678,16 +24121,13 @@ fn step_590() -> Unit raise {
     }
   })
   let t18831 = @list.List([@tactics.then_tac(@tactics.then_tac((x18790 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t18789, x18790), (x18796 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18795, x18796)), t18797), t18830, t18829])
-  second_derivative_atn_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => -real_of_num(2) * x * pow(inv(real_of_num(1) + pow(x, 2)), 2), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(atn, int, dd_bounds)"), t18831))
+  thm_store.set("second_derivative_atn_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => -real_of_num(2) * x * pow(inv(real_of_num(1) + pow(x, 2)), 2), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(atn, int, dd_bounds)"), t18831))
 }
-
-///|
-let second_derivative_atn_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_atn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_atn_bounds`
 pub fn second_derivative_atn_bounds() -> @kernel.Thm {
-  second_derivative_atn_bounds_c.get()
+  thm_store.get("second_derivative_atn_bounds")
 }
 
 ///|
@@ -25744,16 +24184,13 @@ fn step_591() -> Unit raise {
     }
   })
   let t18890 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18837 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18836, x18837), t18844), t18851), @ssreflect.simp_tac), t18852), t18853), t18855), t18889, t18888])
-  second_derivative_compose_atn_bounds_c.set(@sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => (nth_derivative(2, f, x) * (real_of_num(1) + f(x) * f(x)) - real_of_num(2) * (f(x) * pow(derivative(f, x), 2))) / pow(real_of_num(1) + f(x) * f(x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => atn(f(x)), int, dd_bounds)"), t18890))
+  thm_store.set("second_derivative_compose_atn_bounds", @sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => (nth_derivative(2, f, x) * (real_of_num(1) + f(x) * f(x)) - real_of_num(2) * (f(x) * pow(derivative(f, x), 2))) / pow(real_of_num(1) + f(x) * f(x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => atn(f(x)), int, dd_bounds)"), t18890))
 }
-
-///|
-let second_derivative_compose_atn_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_atn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_atn_bounds`
 pub fn second_derivative_compose_atn_bounds() -> @kernel.Thm {
-  second_derivative_compose_atn_bounds_c.get()
+  thm_store.get("second_derivative_compose_atn_bounds")
 }
 
 ///|
@@ -25794,16 +24231,13 @@ fn step_592() -> Unit raise {
     }
   })
   let t18931 = @list.List([@tactics.then_tac(@tactics.then_tac((x18896 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t18895, x18896), (x18902 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18901, x18902)), t18903), t18930, t18929])
-  second_derivative_cos_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => -cos(x), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(cos, int, dd_bounds)"), t18931))
+  thm_store.set("second_derivative_cos_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => -cos(x), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(cos, int, dd_bounds)"), t18931))
 }
-
-///|
-let second_derivative_cos_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_cos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_cos_bounds`
 pub fn second_derivative_cos_bounds() -> @kernel.Thm {
-  second_derivative_cos_bounds_c.get()
+  thm_store.get("second_derivative_cos_bounds")
 }
 
 ///|
@@ -25860,16 +24294,13 @@ fn step_593() -> Unit raise {
     }
   })
   let t18990 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x18937 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t18936, x18937), t18944), t18951), @ssreflect.simp_tac), t18952), t18953), t18955), t18989, t18988])
-  second_derivative_compose_cos_bounds_c.set(@sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => -(nth_derivative(2, f, x) * sin(f(x)) + cos(f(x)) * pow(derivative(f, x), 2)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => cos(f(x)), int, dd_bounds)"), t18990))
+  thm_store.set("second_derivative_compose_cos_bounds", @sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => -(nth_derivative(2, f, x) * sin(f(x)) + cos(f(x)) * pow(derivative(f, x), 2)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => cos(f(x)), int, dd_bounds)"), t18990))
 }
-
-///|
-let second_derivative_compose_cos_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_cos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_cos_bounds`
 pub fn second_derivative_compose_cos_bounds() -> @kernel.Thm {
-  second_derivative_compose_cos_bounds_c.get()
+  thm_store.get("second_derivative_compose_cos_bounds")
 }
 
 ///|
@@ -25910,16 +24341,13 @@ fn step_594() -> Unit raise {
     }
   })
   let t19031 = @list.List([@tactics.then_tac(@tactics.then_tac((x18996 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t18995, x18996), (x19002 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19001, x19002)), t19003), t19030, t19029])
-  second_derivative_sin_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => -sin(x), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(sin, int, dd_bounds)"), t19031))
+  thm_store.set("second_derivative_sin_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int((x : Real) => -sin(x), (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(sin, int, dd_bounds)"), t19031))
 }
-
-///|
-let second_derivative_sin_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sin_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_sin_bounds`
 pub fn second_derivative_sin_bounds() -> @kernel.Thm {
-  second_derivative_sin_bounds_c.get()
+  thm_store.get("second_derivative_sin_bounds")
 }
 
 ///|
@@ -25976,16 +24404,13 @@ fn step_595() -> Unit raise {
     }
   })
   let t19090 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19037 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19036, x19037), t19044), t19051), @ssreflect.simp_tac), t19052), t19053), t19055), t19089, t19088])
-  second_derivative_compose_sin_bounds_c.set(@sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) * cos(f(x)) - sin(f(x)) * pow(derivative(f, x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => sin(f(x)), int, dd_bounds)"), t19090))
+  thm_store.set("second_derivative_compose_sin_bounds", @sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) * cos(f(x)) - sin(f(x)) * pow(derivative(f, x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => sin(f(x)), int, dd_bounds)"), t19090))
 }
-
-///|
-let second_derivative_compose_sin_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sin_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sin_bounds`
 pub fn second_derivative_compose_sin_bounds() -> @kernel.Thm {
-  second_derivative_compose_sin_bounds_c.get()
+  thm_store.get("second_derivative_compose_sin_bounds")
 }
 
 ///|
@@ -26026,16 +24451,13 @@ fn step_596() -> Unit raise {
     }
   })
   let t19131 = @list.List([@tactics.then_tac(@tactics.then_tac((x19096 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t19095, x19096), (x19102 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19101, x19102)), t19103), t19130, t19129])
-  second_derivative_exp_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int(exp, (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(exp, int, dd_bounds)"), t19131))
+  thm_store.set("second_derivative_exp_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("bounded_on_int(exp, (int : (Real, Real)), (dd_bounds : (Real, Real))) → has_bounded_second_derivative(exp, int, dd_bounds)"), t19131))
 }
-
-///|
-let second_derivative_exp_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_exp_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_exp_bounds`
 pub fn second_derivative_exp_bounds() -> @kernel.Thm {
-  second_derivative_exp_bounds_c.get()
+  thm_store.get("second_derivative_exp_bounds")
 }
 
 ///|
@@ -26092,16 +24514,13 @@ fn step_597() -> Unit raise {
     }
   })
   let t19190 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19137 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19136, x19137), t19144), t19151), @ssreflect.simp_tac), t19152), t19153), t19155), t19189, t19188])
-  second_derivative_compose_exp_bounds_c.set(@sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) * exp(f(x)) + exp(f(x)) * pow(derivative(f, x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => exp(f(x)), int, dd_bounds)"), t19190))
+  thm_store.set("second_derivative_compose_exp_bounds", @sections.section_proof(@list.List(["f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) * exp(f(x)) + exp(f(x)) * pow(derivative(f, x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => exp(f(x)), int, dd_bounds)"), t19190))
 }
-
-///|
-let second_derivative_compose_exp_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_exp_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_exp_bounds`
 pub fn second_derivative_compose_exp_bounds() -> @kernel.Thm {
-  second_derivative_compose_exp_bounds_c.get()
+  thm_store.get("second_derivative_compose_exp_bounds")
 }
 
 ///|
@@ -26193,16 +24612,13 @@ fn step_598() -> Unit raise {
     }
   })
   let t19280 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19196 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19195, x19196), t19203), t19210), @ssreflect.simp_tac), t19211), t19212), t19279, t19278, t19277])
-  second_derivative_log_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_pos((int : (Real, Real))) → bounded_on_int((x : Real) => -inv(pow(x, 2)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(log, int, dd_bounds)"), t19280))
+  thm_store.set("second_derivative_log_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_pos((int : (Real, Real))) → bounded_on_int((x : Real) => -inv(pow(x, 2)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(log, int, dd_bounds)"), t19280))
 }
-
-///|
-let second_derivative_log_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_log_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_log_bounds`
 pub fn second_derivative_log_bounds() -> @kernel.Thm {
-  second_derivative_log_bounds_c.get()
+  thm_store.get("second_derivative_log_bounds")
 }
 
 ///|
@@ -26316,16 +24732,13 @@ fn step_599() -> Unit raise {
     }
   })
   let t19395 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19286 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19285, x19286), t19293), t19300), @ssreflect.simp_tac), t19301), t19302), t19303), t19304), t19394, t19393, t19392, t19391, t19390])
-  second_derivative_compose_log_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => nth_derivative(2, f, x) / f(x) - pow(derivative(f, x) / f(x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => log(f(x)), int, dd_bounds)"), t19395))
+  thm_store.set("second_derivative_compose_log_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => nth_derivative(2, f, x) / f(x) - pow(derivative(f, x) / f(x), 2), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => log(f(x)), int, dd_bounds)"), t19395))
 }
-
-///|
-let second_derivative_compose_log_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_log_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_log_bounds`
 pub fn second_derivative_compose_log_bounds() -> @kernel.Thm {
-  second_derivative_compose_log_bounds_c.get()
+  thm_store.get("second_derivative_compose_log_bounds")
 }
 
 ///|
@@ -26417,16 +24830,13 @@ fn step_600() -> Unit raise {
     }
   })
   let t19485 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19401 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19400, x19401), t19408), t19415), @ssreflect.simp_tac), t19416), t19417), t19419), t19484, t19483])
-  second_derivative_inv_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_not_zero((int : (Real, Real))) → bounded_on_int((x : Real) => real_of_num(2) * inv(pow(x, 3)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(inv, int, dd_bounds)"), t19485))
+  thm_store.set("second_derivative_inv_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_not_zero((int : (Real, Real))) → bounded_on_int((x : Real) => real_of_num(2) * inv(pow(x, 3)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(inv, int, dd_bounds)"), t19485))
 }
-
-///|
-let second_derivative_inv_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_inv_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_inv_bounds`
 pub fn second_derivative_inv_bounds() -> @kernel.Thm {
-  second_derivative_inv_bounds_c.get()
+  thm_store.get("second_derivative_inv_bounds")
 }
 
 ///|
@@ -26540,16 +24950,13 @@ fn step_601() -> Unit raise {
     }
   })
   let t19600 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19491 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19490, x19491), t19498), t19505), @ssreflect.simp_tac), t19506), t19507), t19508), t19509), t19599, t19598, t19597, t19596, t19595])
-  second_derivative_compose_inv_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_not_zero(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => (real_of_num(2) * pow(derivative(f, x), 2) - nth_derivative(2, f, x) * f(x)) / pow(f(x), 3), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => inv(f(x)), int, dd_bounds)"), t19600))
+  thm_store.set("second_derivative_compose_inv_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_not_zero(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => (real_of_num(2) * pow(derivative(f, x), 2) - nth_derivative(2, f, x) * f(x)) / pow(f(x), 3), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => inv(f(x)), int, dd_bounds)"), t19600))
 }
-
-///|
-let second_derivative_compose_inv_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_inv_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_inv_bounds`
 pub fn second_derivative_compose_inv_bounds() -> @kernel.Thm {
-  second_derivative_compose_inv_bounds_c.get()
+  thm_store.get("second_derivative_compose_inv_bounds")
 }
 
 ///|
@@ -26641,16 +25048,13 @@ fn step_602() -> Unit raise {
     }
   })
   let t19690 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19606 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19605, x19606), t19613), t19620), @ssreflect.simp_tac), t19621), t19622), t19689, t19688, t19687])
-  second_derivative_sqrt_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_pos((int : (Real, Real))) → bounded_on_int((x : Real) => -inv(real_of_num(4) * sqrt(pow(x, 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(sqrt, int, dd_bounds)"), t19690))
+  thm_store.set("second_derivative_sqrt_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_pos((int : (Real, Real))) → bounded_on_int((x : Real) => -inv(real_of_num(4) * sqrt(pow(x, 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(sqrt, int, dd_bounds)"), t19690))
 }
-
-///|
-let second_derivative_sqrt_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sqrt_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_sqrt_bounds`
 pub fn second_derivative_sqrt_bounds() -> @kernel.Thm {
-  second_derivative_sqrt_bounds_c.get()
+  thm_store.get("second_derivative_sqrt_bounds")
 }
 
 ///|
@@ -26764,16 +25168,13 @@ fn step_603() -> Unit raise {
     }
   })
   let t19805 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19696 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19695, x19696), t19703), t19710), @ssreflect.simp_tac), t19711), t19712), t19713), t19714), t19804, t19803, t19802, t19801, t19800])
-  second_derivative_compose_sqrt_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => (real_of_num(2) * (nth_derivative(2, f, x) * f(x)) - pow(derivative(f, x), 2)) / (real_of_num(4) * sqrt(pow(f(x), 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => sqrt(f(x)), int, dd_bounds)"), t19805))
+  thm_store.set("second_derivative_compose_sqrt_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_pos(f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => (real_of_num(2) * (nth_derivative(2, f, x) * f(x)) - pow(derivative(f, x), 2)) / (real_of_num(4) * sqrt(pow(f(x), 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => sqrt(f(x)), int, dd_bounds)"), t19805))
 }
-
-///|
-let second_derivative_compose_sqrt_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sqrt_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sqrt_bounds`
 pub fn second_derivative_compose_sqrt_bounds() -> @kernel.Thm {
-  second_derivative_compose_sqrt_bounds_c.get()
+  thm_store.get("second_derivative_compose_sqrt_bounds")
 }
 
 ///|
@@ -26865,16 +25266,13 @@ fn step_604() -> Unit raise {
     }
   })
   let t19895 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19811 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19810, x19811), t19818), t19825), @ssreflect.simp_tac), t19826), t19827), t19894, t19893, t19892])
-  second_derivative_acs_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("iabs((int : (Real, Real))) < real_of_num(1) → bounded_on_int((x : Real) => -(x / sqrt(pow(real_of_num(1) - x * x, 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(acs, int, dd_bounds)"), t19895))
+  thm_store.set("second_derivative_acs_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("iabs((int : (Real, Real))) < real_of_num(1) → bounded_on_int((x : Real) => -(x / sqrt(pow(real_of_num(1) - x * x, 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(acs, int, dd_bounds)"), t19895))
 }
-
-///|
-let second_derivative_acs_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_acs_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_acs_bounds`
 pub fn second_derivative_acs_bounds() -> @kernel.Thm {
-  second_derivative_acs_bounds_c.get()
+  thm_store.get("second_derivative_acs_bounds")
 }
 
 ///|
@@ -26988,16 +25386,13 @@ fn step_605() -> Unit raise {
     }
   })
   let t20010 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x19901 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t19900, x19901), t19908), t19915), @ssreflect.simp_tac), t19916), t19917), t19918), t19919), t20009, t20008, t20007, t20006, t20005])
-  second_derivative_compose_acs_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => -((nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => acs(f(x)), int, dd_bounds)"), t20010))
+  thm_store.set("second_derivative_compose_acs_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => -((nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => acs(f(x)), int, dd_bounds)"), t20010))
 }
-
-///|
-let second_derivative_compose_acs_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_acs_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_acs_bounds`
 pub fn second_derivative_compose_acs_bounds() -> @kernel.Thm {
-  second_derivative_compose_acs_bounds_c.get()
+  thm_store.get("second_derivative_compose_acs_bounds")
 }
 
 ///|
@@ -27089,16 +25484,13 @@ fn step_606() -> Unit raise {
     }
   })
   let t20100 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20016 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20015, x20016), t20023), t20030), @ssreflect.simp_tac), t20031), t20032), t20099, t20098, t20097])
-  second_derivative_asn_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("iabs((int : (Real, Real))) < real_of_num(1) → bounded_on_int((x : Real) => x / sqrt(pow(real_of_num(1) - x * x, 3)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(asn, int, dd_bounds)"), t20100))
+  thm_store.set("second_derivative_asn_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("iabs((int : (Real, Real))) < real_of_num(1) → bounded_on_int((x : Real) => x / sqrt(pow(real_of_num(1) - x * x, 3)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(asn, int, dd_bounds)"), t20100))
 }
-
-///|
-let second_derivative_asn_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_asn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_asn_bounds`
 pub fn second_derivative_asn_bounds() -> @kernel.Thm {
-  second_derivative_asn_bounds_c.get()
+  thm_store.get("second_derivative_asn_bounds")
 }
 
 ///|
@@ -27212,16 +25604,13 @@ fn step_607() -> Unit raise {
     }
   })
   let t20215 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20106 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20105, x20106), t20113), t20120), @ssreflect.simp_tac), t20121), t20122), t20123), t20124), t20214, t20213, t20212, t20211, t20210])
-  second_derivative_compose_asn_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => (nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => asn(f(x)), int, dd_bounds)"), t20215))
+  thm_store.set("second_derivative_compose_asn_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → iabs(f_bounds) < real_of_num(1) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => (nth_derivative(2, f, x) * (real_of_num(1) - f(x) * f(x)) + f(x) * pow(derivative(f, x), 2)) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => asn(f(x)), int, dd_bounds)"), t20215))
 }
-
-///|
-let second_derivative_compose_asn_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_asn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_asn_bounds`
 pub fn second_derivative_compose_asn_bounds() -> @kernel.Thm {
-  second_derivative_compose_asn_bounds_c.get()
+  thm_store.get("second_derivative_compose_asn_bounds")
 }
 
 ///|
@@ -27251,16 +25640,13 @@ fn step_608() -> Unit raise {
       ((x20225 : @kernel.Thm, x20226 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x20225, x20226))(x20227, x20228)
     }
   })), (x20234 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_arith", @list.List([@interval_arith.interval_arith()])), t20233, x20234)), (x20240 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("interval_gt", @list.List([@interval_arith.interval_gt()])), t20239, x20240)), @ssreflect.arith_tac), @ssreflect.done_tac)])
-  interval_arith_gt_c.set(@sections.section_proof(@list.List(["x", "int", "f"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) && interval_gt((f : Real), int) → f < x"), t20241))
+  thm_store.set("interval_arith_gt", @sections.section_proof(@list.List(["x", "int", "f"]), @term_syntax.parse_term("interval_arith((x : Real), (int : (Real, Real))) && interval_gt((f : Real), int) → f < x"), t20241))
 }
-
-///|
-let interval_arith_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_gt")
 
 ///|
 /// `Taylor_interval.interval_arith_gt`
 pub fn interval_arith_gt() -> @kernel.Thm {
-  interval_arith_gt_c.get()
+  thm_store.get("interval_arith_gt")
 }
 
 ///|
@@ -27352,16 +25738,13 @@ fn step_609() -> Unit raise {
     }
   })
   let t20331 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20247 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20246, x20247), t20254), t20261), @ssreflect.simp_tac), t20262), t20263), t20330, t20329, t20328])
-  second_derivative_matan_bounds_c.set(@sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_gt(-real_of_num(1), (int : (Real, Real))) → bounded_on_int(ddmatan, int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(matan, int, dd_bounds)"), t20331))
+  thm_store.set("second_derivative_matan_bounds", @sections.section_proof(@list.List(["dd_bounds"]), @term_syntax.parse_term("interval_gt(-real_of_num(1), (int : (Real, Real))) → bounded_on_int(ddmatan, int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative(matan, int, dd_bounds)"), t20331))
 }
-
-///|
-let second_derivative_matan_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_matan_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_matan_bounds`
 pub fn second_derivative_matan_bounds() -> @kernel.Thm {
-  second_derivative_matan_bounds_c.get()
+  thm_store.get("second_derivative_matan_bounds")
 }
 
 ///|
@@ -27475,16 +25858,13 @@ fn step_610() -> Unit raise {
     }
   })
   let t20446 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20336, x20337), t20344), t20351), @ssreflect.simp_tac), t20352), t20353), t20354), t20355), t20445, t20444, t20443, t20442, t20441])
-  second_derivative_compose_matan_bounds_c.set(@sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_gt(-real_of_num(1), f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => nth_derivative(2, f, x) * dmatan(f(x)) + pow(derivative(f, x), 2) * ddmatan(f(x)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => matan(f(x)), int, dd_bounds)"), t20446))
+  thm_store.set("second_derivative_compose_matan_bounds", @sections.section_proof(@list.List(["f", "f_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_gt(-real_of_num(1), f_bounds) → nth_diff_strong_int(2, int, f) → bounded_on_int((x : Real) => nth_derivative(2, f, x) * dmatan(f(x)) + pow(derivative(f, x), 2) * ddmatan(f(x)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => matan(f(x)), int, dd_bounds)"), t20446))
 }
-
-///|
-let second_derivative_compose_matan_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_matan_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_matan_bounds`
 pub fn second_derivative_compose_matan_bounds() -> @kernel.Thm {
-  second_derivative_compose_matan_bounds_c.get()
+  thm_store.get("second_derivative_compose_matan_bounds")
 }
 
 ///|
@@ -27537,16 +25917,13 @@ fn step_611() -> Unit raise {
     }
   })
   let t20502 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20452 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20451, x20452), t20459), @ssreflect.simp_tac), t20460), t20461), t20501, t20500, t20499])
-  second_derivative_scale_bounds_c.set(@sections.section_proof(@list.List(["c", "f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => (c : Real) * nth_derivative(2, f, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => c * f(x), int, dd_bounds)"), t20502))
+  thm_store.set("second_derivative_scale_bounds", @sections.section_proof(@list.List(["c", "f", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → bounded_on_int((x : Real) => (c : Real) * nth_derivative(2, f, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => c * f(x), int, dd_bounds)"), t20502))
 }
-
-///|
-let second_derivative_scale_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_scale_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_scale_bounds`
 pub fn second_derivative_scale_bounds() -> @kernel.Thm {
-  second_derivative_scale_bounds_c.get()
+  thm_store.get("second_derivative_scale_bounds")
 }
 
 ///|
@@ -27623,16 +26000,13 @@ fn step_612() -> Unit raise {
     }
   })
   let t20580 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20508 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20507, x20508), t20515), @ssreflect.simp_tac), t20516), t20517), t20518), t20579, t20578, t20577])
-  second_derivative_add_bounds_c.set(@sections.section_proof(@list.List(["f", "g", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → nth_diff_strong_int(2, int, (g : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) + nth_derivative(2, g, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) + g(x), int, dd_bounds)"), t20580))
+  thm_store.set("second_derivative_add_bounds", @sections.section_proof(@list.List(["f", "g", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → nth_diff_strong_int(2, int, (g : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) + nth_derivative(2, g, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) + g(x), int, dd_bounds)"), t20580))
 }
-
-///|
-let second_derivative_add_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_add_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_add_bounds`
 pub fn second_derivative_add_bounds() -> @kernel.Thm {
-  second_derivative_add_bounds_c.get()
+  thm_store.get("second_derivative_add_bounds")
 }
 
 ///|
@@ -27709,16 +26083,13 @@ fn step_613() -> Unit raise {
     }
   })
   let t20658 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20586 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20585, x20586), t20593), @ssreflect.simp_tac), t20594), t20595), t20596), t20657, t20656, t20655])
-  second_derivative_sub_bounds_c.set(@sections.section_proof(@list.List(["f", "g", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → nth_diff_strong_int(2, int, (g : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) - nth_derivative(2, g, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) - g(x), int, dd_bounds)"), t20658))
+  thm_store.set("second_derivative_sub_bounds", @sections.section_proof(@list.List(["f", "g", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → nth_diff_strong_int(2, int, (g : (Real) -> Real)) → bounded_on_int((x : Real) => nth_derivative(2, f, x) - nth_derivative(2, g, x), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) - g(x), int, dd_bounds)"), t20658))
 }
-
-///|
-let second_derivative_sub_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sub_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_sub_bounds`
 pub fn second_derivative_sub_bounds() -> @kernel.Thm {
-  second_derivative_sub_bounds_c.get()
+  thm_store.get("second_derivative_sub_bounds")
 }
 
 ///|
@@ -27795,16 +26166,13 @@ fn step_614() -> Unit raise {
     }
   })
   let t20736 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20664 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20663, x20664), t20671), @ssreflect.simp_tac), t20672), t20673), t20674), t20735, t20734, t20733])
-  second_derivative_mul_bounds_c.set(@sections.section_proof(@list.List(["f", "g", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → nth_diff_strong_int(2, int, (g : (Real) -> Real)) → bounded_on_int((x : Real) => f(x) * nth_derivative(2, g, x) + (real_of_num(2) * (derivative(f, x) * derivative(g, x)) + nth_derivative(2, f, x) * g(x)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) * g(x), int, dd_bounds)"), t20736))
+  thm_store.set("second_derivative_mul_bounds", @sections.section_proof(@list.List(["f", "g", "dd_bounds"]), @term_syntax.parse_term("nth_diff_strong_int(2, (int : (Real, Real)), (f : (Real) -> Real)) → nth_diff_strong_int(2, int, (g : (Real) -> Real)) → bounded_on_int((x : Real) => f(x) * nth_derivative(2, g, x) + (real_of_num(2) * (derivative(f, x) * derivative(g, x)) + nth_derivative(2, f, x) * g(x)), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) * g(x), int, dd_bounds)"), t20736))
 }
-
-///|
-let second_derivative_mul_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_mul_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_mul_bounds`
 pub fn second_derivative_mul_bounds() -> @kernel.Thm {
-  second_derivative_mul_bounds_c.get()
+  thm_store.get("second_derivative_mul_bounds")
 }
 
 ///|
@@ -27918,1696 +26286,1357 @@ fn step_615() -> Unit raise {
     }
   })
   let t20853 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x20742 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20741, x20742), t20749), t20756), t20757), t20758), @ssreflect.simp_tac), t20759), t20760), t20761), t20852, t20851, t20850, t20849])
-  second_derivative_div_bounds_c.set(@sections.section_proof(@list.List(["f", "g", "g_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((g : (Real) -> Real), (int : (Real, Real)), (g_bounds : (Real, Real))) → interval_not_zero(g_bounds) → nth_diff_strong_int(2, int, (f : (Real) -> Real)) → nth_diff_strong_int(2, int, g) → bounded_on_int((x : Real) => ((nth_derivative(2, f, x) * g(x) - f(x) * nth_derivative(2, g, x)) * g(x) - real_of_num(2) * (derivative(g, x) * (derivative(f, x) * g(x) - f(x) * derivative(g, x)))) / pow(g(x), 3), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) / g(x), int, dd_bounds)"), t20853))
+  thm_store.set("second_derivative_div_bounds", @sections.section_proof(@list.List(["f", "g", "g_bounds", "dd_bounds"]), @term_syntax.parse_term("bounded_on_int((g : (Real) -> Real), (int : (Real, Real)), (g_bounds : (Real, Real))) → interval_not_zero(g_bounds) → nth_diff_strong_int(2, int, (f : (Real) -> Real)) → nth_diff_strong_int(2, int, g) → bounded_on_int((x : Real) => ((nth_derivative(2, f, x) * g(x) - f(x) * nth_derivative(2, g, x)) * g(x) - real_of_num(2) * (derivative(g, x) * (derivative(f, x) * g(x) - f(x) * derivative(g, x)))) / pow(g(x), 3), int, (dd_bounds : (Real, Real))) → has_bounded_second_derivative((x : Real) => f(x) / g(x), int, dd_bounds)"), t20853))
 }
-
-///|
-let second_derivative_div_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_div_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_div_bounds`
 pub fn second_derivative_div_bounds() -> @kernel.Thm {
-  second_derivative_div_bounds_c.get()
+  thm_store.get("second_derivative_div_bounds")
 }
 
 ///|
 /// nth_diff_strong2_eq_alt
 fn step_616() -> Unit raise {
-  nth_diff_strong2_eq_alt_v1_c.set(@sections.finalize_theorem(nth_diff_strong2_eq_alt()))
+  thm_store.set("nth_diff_strong2_eq_alt#v1", @sections.finalize_theorem(nth_diff_strong2_eq_alt()))
 }
-
-///|
-let nth_diff_strong2_eq_alt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong2_eq_alt")
 
 ///|
 /// `Taylor_interval.nth_diff_strong2_eq_alt`
 pub fn nth_diff_strong2_eq_alt_v1() -> @kernel.Thm {
-  nth_diff_strong2_eq_alt_v1_c.get()
+  thm_store.get("nth_diff_strong2_eq_alt#v1")
 }
 
 ///|
 /// nth_diff_strong2_eq
 fn step_617() -> Unit raise {
-  nth_diff_strong2_eq_v1_c.set(@sections.finalize_theorem(nth_diff_strong2_eq()))
+  thm_store.set("nth_diff_strong2_eq#v1", @sections.finalize_theorem(nth_diff_strong2_eq()))
 }
-
-///|
-let nth_diff_strong2_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nth_diff_strong2_eq")
 
 ///|
 /// `Taylor_interval.nth_diff_strong2_eq`
 pub fn nth_diff_strong2_eq_v1() -> @kernel.Thm {
-  nth_diff_strong2_eq_v1_c.get()
+  thm_store.get("nth_diff_strong2_eq#v1")
 }
 
 ///|
 /// lin_approx_compose
 fn step_618() -> Unit raise {
-  lin_approx_compose_v1_c.set(@sections.finalize_theorem(lin_approx_compose()))
+  thm_store.set("lin_approx_compose#v1", @sections.finalize_theorem(lin_approx_compose()))
 }
-
-///|
-let lin_approx_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lin_approx_compose")
 
 ///|
 /// `Taylor_interval.lin_approx_compose`
 pub fn lin_approx_compose_v1() -> @kernel.Thm {
-  lin_approx_compose_v1_c.get()
+  thm_store.get("lin_approx_compose#v1")
 }
 
 ///|
 /// second_derivative_abs_pos
 fn step_619() -> Unit raise {
-  second_derivative_abs_pos_v1_c.set(@sections.finalize_theorem(second_derivative_abs_pos()))
+  thm_store.set("second_derivative_abs_pos#v1", @sections.finalize_theorem(second_derivative_abs_pos()))
 }
-
-///|
-let second_derivative_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_pos")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_pos`
 pub fn second_derivative_abs_pos_v1() -> @kernel.Thm {
-  second_derivative_abs_pos_v1_c.get()
+  thm_store.get("second_derivative_abs_pos#v1")
 }
 
 ///|
 /// second_derivative_abs_neg
 fn step_620() -> Unit raise {
-  second_derivative_abs_neg_v1_c.set(@sections.finalize_theorem(second_derivative_abs_neg()))
+  thm_store.set("second_derivative_abs_neg#v1", @sections.finalize_theorem(second_derivative_abs_neg()))
 }
-
-///|
-let second_derivative_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_neg")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_neg`
 pub fn second_derivative_abs_neg_v1() -> @kernel.Thm {
-  second_derivative_abs_neg_v1_c.get()
+  thm_store.get("second_derivative_abs_neg#v1")
 }
 
 ///|
 /// diff2_abs_pos
 fn step_621() -> Unit raise {
-  diff2_abs_pos_v1_c.set(@sections.finalize_theorem(diff2_abs_pos()))
+  thm_store.set("diff2_abs_pos#v1", @sections.finalize_theorem(diff2_abs_pos()))
 }
-
-///|
-let diff2_abs_pos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_pos")
 
 ///|
 /// `Taylor_interval.diff2_abs_pos`
 pub fn diff2_abs_pos_v1() -> @kernel.Thm {
-  diff2_abs_pos_v1_c.get()
+  thm_store.get("diff2_abs_pos#v1")
 }
 
 ///|
 /// diff2_abs_neg
 fn step_622() -> Unit raise {
-  diff2_abs_neg_v1_c.set(@sections.finalize_theorem(diff2_abs_neg()))
+  thm_store.set("diff2_abs_neg#v1", @sections.finalize_theorem(diff2_abs_neg()))
 }
-
-///|
-let diff2_abs_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_abs_neg")
 
 ///|
 /// `Taylor_interval.diff2_abs_neg`
 pub fn diff2_abs_neg_v1() -> @kernel.Thm {
-  diff2_abs_neg_v1_c.get()
+  thm_store.get("diff2_abs_neg#v1")
 }
 
 ///|
 /// pow_x_has_real_derivative
 fn step_623() -> Unit raise {
-  pow_x_has_real_derivative_v1_c.set(@sections.finalize_theorem(pow_x_has_real_derivative()))
+  thm_store.set("pow_x_has_real_derivative#v1", @sections.finalize_theorem(pow_x_has_real_derivative()))
 }
-
-///|
-let pow_x_has_real_derivative_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow_x_has_real_derivative")
 
 ///|
 /// `Taylor_interval.pow_x_has_real_derivative`
 pub fn pow_x_has_real_derivative_v1() -> @kernel.Thm {
-  pow_x_has_real_derivative_v1_c.get()
+  thm_store.get("pow_x_has_real_derivative#v1")
 }
 
 ///|
 /// second_derivative_pow_x
 fn step_624() -> Unit raise {
-  second_derivative_pow_x_v1_c.set(@sections.finalize_theorem(second_derivative_pow_x()))
+  thm_store.set("second_derivative_pow_x#v1", @sections.finalize_theorem(second_derivative_pow_x()))
 }
-
-///|
-let second_derivative_pow_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow_x")
 
 ///|
 /// `Taylor_interval.second_derivative_pow_x`
 pub fn second_derivative_pow_x_v1() -> @kernel.Thm {
-  second_derivative_pow_x_v1_c.get()
+  thm_store.get("second_derivative_pow_x#v1")
 }
 
 ///|
 /// diff2_pow_x
 fn step_625() -> Unit raise {
-  diff2_pow_x_v1_c.set(@sections.finalize_theorem(diff2_pow_x()))
+  thm_store.set("diff2_pow_x#v1", @sections.finalize_theorem(diff2_pow_x()))
 }
-
-///|
-let diff2_pow_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_pow_x")
 
 ///|
 /// `Taylor_interval.diff2_pow_x`
 pub fn diff2_pow_x_v1() -> @kernel.Thm {
-  diff2_pow_x_v1_c.get()
+  thm_store.get("diff2_pow_x#v1")
 }
 
 ///|
 /// second_derivative_pow2_x
 fn step_626() -> Unit raise {
-  second_derivative_pow2_x_v1_c.set(@sections.finalize_theorem(second_derivative_pow2_x()))
+  thm_store.set("second_derivative_pow2_x#v1", @sections.finalize_theorem(second_derivative_pow2_x()))
 }
-
-///|
-let second_derivative_pow2_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow2_x")
 
 ///|
 /// `Taylor_interval.second_derivative_pow2_x`
 pub fn second_derivative_pow2_x_v1() -> @kernel.Thm {
-  second_derivative_pow2_x_v1_c.get()
+  thm_store.get("second_derivative_pow2_x#v1")
 }
 
 ///|
 /// second_derivative_pow3_x
 fn step_627() -> Unit raise {
-  second_derivative_pow3_x_v1_c.set(@sections.finalize_theorem(second_derivative_pow3_x()))
+  thm_store.set("second_derivative_pow3_x#v1", @sections.finalize_theorem(second_derivative_pow3_x()))
 }
-
-///|
-let second_derivative_pow3_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow3_x")
 
 ///|
 /// `Taylor_interval.second_derivative_pow3_x`
 pub fn second_derivative_pow3_x_v1() -> @kernel.Thm {
-  second_derivative_pow3_x_v1_c.get()
+  thm_store.get("second_derivative_pow3_x#v1")
 }
 
 ///|
 /// second_derivative_atn_eq
 fn step_628() -> Unit raise {
-  second_derivative_atn_eq_v1_c.set(@sections.finalize_theorem(second_derivative_atn_eq()))
+  thm_store.set("second_derivative_atn_eq#v1", @sections.finalize_theorem(second_derivative_atn_eq()))
 }
-
-///|
-let second_derivative_atn_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_atn_eq")
 
 ///|
 /// `Taylor_interval.second_derivative_atn_eq`
 pub fn second_derivative_atn_eq_v1() -> @kernel.Thm {
-  second_derivative_atn_eq_v1_c.get()
+  thm_store.get("second_derivative_atn_eq#v1")
 }
 
 ///|
 /// second_derivative_atn
 fn step_629() -> Unit raise {
-  second_derivative_atn_v1_c.set(@sections.finalize_theorem(second_derivative_atn()))
+  thm_store.set("second_derivative_atn#v1", @sections.finalize_theorem(second_derivative_atn()))
 }
-
-///|
-let second_derivative_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_atn")
 
 ///|
 /// `Taylor_interval.second_derivative_atn`
 pub fn second_derivative_atn_v1() -> @kernel.Thm {
-  second_derivative_atn_v1_c.get()
+  thm_store.get("second_derivative_atn#v1")
 }
 
 ///|
 /// diff2_atn
 fn step_630() -> Unit raise {
-  diff2_atn_v1_c.set(@sections.finalize_theorem(diff2_atn()))
+  thm_store.set("diff2_atn#v1", @sections.finalize_theorem(diff2_atn()))
 }
-
-///|
-let diff2_atn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_atn")
 
 ///|
 /// `Taylor_interval.diff2_atn`
 pub fn diff2_atn_v1() -> @kernel.Thm {
-  diff2_atn_v1_c.get()
+  thm_store.get("diff2_atn#v1")
 }
 
 ///|
 /// second_derivative_cos
 fn step_631() -> Unit raise {
-  second_derivative_cos_v1_c.set(@sections.finalize_theorem(second_derivative_cos()))
+  thm_store.set("second_derivative_cos#v1", @sections.finalize_theorem(second_derivative_cos()))
 }
-
-///|
-let second_derivative_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_cos")
 
 ///|
 /// `Taylor_interval.second_derivative_cos`
 pub fn second_derivative_cos_v1() -> @kernel.Thm {
-  second_derivative_cos_v1_c.get()
+  thm_store.get("second_derivative_cos#v1")
 }
 
 ///|
 /// diff2_cos
 fn step_632() -> Unit raise {
-  diff2_cos_v1_c.set(@sections.finalize_theorem(diff2_cos()))
+  thm_store.set("diff2_cos#v1", @sections.finalize_theorem(diff2_cos()))
 }
-
-///|
-let diff2_cos_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_cos")
 
 ///|
 /// `Taylor_interval.diff2_cos`
 pub fn diff2_cos_v1() -> @kernel.Thm {
-  diff2_cos_v1_c.get()
+  thm_store.get("diff2_cos#v1")
 }
 
 ///|
 /// second_derivative_sin
 fn step_633() -> Unit raise {
-  second_derivative_sin_v1_c.set(@sections.finalize_theorem(second_derivative_sin()))
+  thm_store.set("second_derivative_sin#v1", @sections.finalize_theorem(second_derivative_sin()))
 }
-
-///|
-let second_derivative_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sin")
 
 ///|
 /// `Taylor_interval.second_derivative_sin`
 pub fn second_derivative_sin_v1() -> @kernel.Thm {
-  second_derivative_sin_v1_c.get()
+  thm_store.get("second_derivative_sin#v1")
 }
 
 ///|
 /// diff2_sin
 fn step_634() -> Unit raise {
-  diff2_sin_v1_c.set(@sections.finalize_theorem(diff2_sin()))
+  thm_store.set("diff2_sin#v1", @sections.finalize_theorem(diff2_sin()))
 }
-
-///|
-let diff2_sin_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sin")
 
 ///|
 /// `Taylor_interval.diff2_sin`
 pub fn diff2_sin_v1() -> @kernel.Thm {
-  diff2_sin_v1_c.get()
+  thm_store.get("diff2_sin#v1")
 }
 
 ///|
 /// second_derivative_exp
 fn step_635() -> Unit raise {
-  second_derivative_exp_v1_c.set(@sections.finalize_theorem(second_derivative_exp()))
+  thm_store.set("second_derivative_exp#v1", @sections.finalize_theorem(second_derivative_exp()))
 }
-
-///|
-let second_derivative_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_exp")
 
 ///|
 /// `Taylor_interval.second_derivative_exp`
 pub fn second_derivative_exp_v1() -> @kernel.Thm {
-  second_derivative_exp_v1_c.get()
+  thm_store.get("second_derivative_exp#v1")
 }
 
 ///|
 /// diff2_exp
 fn step_636() -> Unit raise {
-  diff2_exp_v1_c.set(@sections.finalize_theorem(diff2_exp()))
+  thm_store.set("diff2_exp#v1", @sections.finalize_theorem(diff2_exp()))
 }
-
-///|
-let diff2_exp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_exp")
 
 ///|
 /// `Taylor_interval.diff2_exp`
 pub fn diff2_exp_v1() -> @kernel.Thm {
-  diff2_exp_v1_c.get()
+  thm_store.get("diff2_exp#v1")
 }
 
 ///|
 /// second_derivative_log
 fn step_637() -> Unit raise {
-  second_derivative_log_v1_c.set(@sections.finalize_theorem(second_derivative_log()))
+  thm_store.set("second_derivative_log#v1", @sections.finalize_theorem(second_derivative_log()))
 }
-
-///|
-let second_derivative_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_log")
 
 ///|
 /// `Taylor_interval.second_derivative_log`
 pub fn second_derivative_log_v1() -> @kernel.Thm {
-  second_derivative_log_v1_c.get()
+  thm_store.get("second_derivative_log#v1")
 }
 
 ///|
 /// diff2_log
 fn step_638() -> Unit raise {
-  diff2_log_v1_c.set(@sections.finalize_theorem(diff2_log()))
+  thm_store.set("diff2_log#v1", @sections.finalize_theorem(diff2_log()))
 }
-
-///|
-let diff2_log_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_log")
 
 ///|
 /// `Taylor_interval.diff2_log`
 pub fn diff2_log_v1() -> @kernel.Thm {
-  diff2_log_v1_c.get()
+  thm_store.get("diff2_log#v1")
 }
 
 ///|
 /// second_derivative_inv
 fn step_639() -> Unit raise {
-  second_derivative_inv_v1_c.set(@sections.finalize_theorem(second_derivative_inv()))
+  thm_store.set("second_derivative_inv#v1", @sections.finalize_theorem(second_derivative_inv()))
 }
-
-///|
-let second_derivative_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_inv")
 
 ///|
 /// `Taylor_interval.second_derivative_inv`
 pub fn second_derivative_inv_v1() -> @kernel.Thm {
-  second_derivative_inv_v1_c.get()
+  thm_store.get("second_derivative_inv#v1")
 }
 
 ///|
 /// diff2_inv
 fn step_640() -> Unit raise {
-  diff2_inv_v1_c.set(@sections.finalize_theorem(diff2_inv()))
+  thm_store.set("diff2_inv#v1", @sections.finalize_theorem(diff2_inv()))
 }
-
-///|
-let diff2_inv_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_inv")
 
 ///|
 /// `Taylor_interval.diff2_inv`
 pub fn diff2_inv_v1() -> @kernel.Thm {
-  diff2_inv_v1_c.get()
+  thm_store.get("diff2_inv#v1")
 }
 
 ///|
 /// SQRT_POW
 fn step_641() -> Unit raise {
-  sqrt_pow_v1_c.set(@sections.finalize_theorem(sqrt_pow()))
+  thm_store.set("SQRT_POW#v1", @sections.finalize_theorem(sqrt_pow()))
 }
-
-///|
-let sqrt_pow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQRT_POW")
 
 ///|
 /// `Taylor_interval.SQRT_POW`
 pub fn sqrt_pow_v1() -> @kernel.Thm {
-  sqrt_pow_v1_c.get()
+  thm_store.get("SQRT_POW#v1")
 }
 
 ///|
 /// second_derivative_sqrt
 fn step_642() -> Unit raise {
-  second_derivative_sqrt_v1_c.set(@sections.finalize_theorem(second_derivative_sqrt()))
+  thm_store.set("second_derivative_sqrt#v1", @sections.finalize_theorem(second_derivative_sqrt()))
 }
-
-///|
-let second_derivative_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sqrt")
 
 ///|
 /// `Taylor_interval.second_derivative_sqrt`
 pub fn second_derivative_sqrt_v1() -> @kernel.Thm {
-  second_derivative_sqrt_v1_c.get()
+  thm_store.get("second_derivative_sqrt#v1")
 }
 
 ///|
 /// diff2_sqrt
 fn step_643() -> Unit raise {
-  diff2_sqrt_v1_c.set(@sections.finalize_theorem(diff2_sqrt()))
+  thm_store.set("diff2_sqrt#v1", @sections.finalize_theorem(diff2_sqrt()))
 }
-
-///|
-let diff2_sqrt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_sqrt")
 
 ///|
 /// `Taylor_interval.diff2_sqrt`
 pub fn diff2_sqrt_v1() -> @kernel.Thm {
-  diff2_sqrt_v1_c.get()
+  thm_store.get("diff2_sqrt#v1")
 }
 
 ///|
 /// real_powS
 fn step_644() -> Unit raise {
-  real_pows_v1_c.set(@sections.finalize_theorem(real_pows()))
+  thm_store.set("real_powS#v1", @sections.finalize_theorem(real_pows()))
 }
-
-///|
-let real_pows_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_powS")
 
 ///|
 /// `Taylor_interval.real_powS`
 pub fn real_pows_v1() -> @kernel.Thm {
-  real_pows_v1_c.get()
+  thm_store.get("real_powS#v1")
 }
 
 ///|
 /// second_derivative_acs
 fn step_645() -> Unit raise {
-  second_derivative_acs_v1_c.set(@sections.finalize_theorem(second_derivative_acs()))
+  thm_store.set("second_derivative_acs#v1", @sections.finalize_theorem(second_derivative_acs()))
 }
-
-///|
-let second_derivative_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_acs")
 
 ///|
 /// `Taylor_interval.second_derivative_acs`
 pub fn second_derivative_acs_v1() -> @kernel.Thm {
-  second_derivative_acs_v1_c.get()
+  thm_store.get("second_derivative_acs#v1")
 }
 
 ///|
 /// diff2_acs
 fn step_646() -> Unit raise {
-  diff2_acs_v1_c.set(@sections.finalize_theorem(diff2_acs()))
+  thm_store.set("diff2_acs#v1", @sections.finalize_theorem(diff2_acs()))
 }
-
-///|
-let diff2_acs_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_acs")
 
 ///|
 /// `Taylor_interval.diff2_acs`
 pub fn diff2_acs_v1() -> @kernel.Thm {
-  diff2_acs_v1_c.get()
+  thm_store.get("diff2_acs#v1")
 }
 
 ///|
 /// second_derivative_asn
 fn step_647() -> Unit raise {
-  second_derivative_asn_v1_c.set(@sections.finalize_theorem(second_derivative_asn()))
+  thm_store.set("second_derivative_asn#v1", @sections.finalize_theorem(second_derivative_asn()))
 }
-
-///|
-let second_derivative_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_asn")
 
 ///|
 /// `Taylor_interval.second_derivative_asn`
 pub fn second_derivative_asn_v1() -> @kernel.Thm {
-  second_derivative_asn_v1_c.get()
+  thm_store.get("second_derivative_asn#v1")
 }
 
 ///|
 /// diff2_asn
 fn step_648() -> Unit raise {
-  diff2_asn_v1_c.set(@sections.finalize_theorem(diff2_asn()))
+  thm_store.set("diff2_asn#v1", @sections.finalize_theorem(diff2_asn()))
 }
-
-///|
-let diff2_asn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_asn")
 
 ///|
 /// `Taylor_interval.diff2_asn`
 pub fn diff2_asn_v1() -> @kernel.Thm {
-  diff2_asn_v1_c.get()
+  thm_store.get("diff2_asn#v1")
 }
 
 ///|
 /// second_derivative_matan
 fn step_649() -> Unit raise {
-  second_derivative_matan_v1_c.set(@sections.finalize_theorem(second_derivative_matan()))
+  thm_store.set("second_derivative_matan#v1", @sections.finalize_theorem(second_derivative_matan()))
 }
-
-///|
-let second_derivative_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_matan")
 
 ///|
 /// `Taylor_interval.second_derivative_matan`
 pub fn second_derivative_matan_v1() -> @kernel.Thm {
-  second_derivative_matan_v1_c.get()
+  thm_store.get("second_derivative_matan#v1")
 }
 
 ///|
 /// diff2_matan
 fn step_650() -> Unit raise {
-  diff2_matan_v1_c.set(@sections.finalize_theorem(diff2_matan()))
+  thm_store.set("diff2_matan#v1", @sections.finalize_theorem(diff2_matan()))
 }
-
-///|
-let diff2_matan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_matan")
 
 ///|
 /// `Taylor_interval.diff2_matan`
 pub fn diff2_matan_v1() -> @kernel.Thm {
-  diff2_matan_v1_c.get()
+  thm_store.get("diff2_matan#v1")
 }
 
 ///|
 /// REAL_CONTINUOUS_OPEN_PREIMAGE
 fn step_651() -> Unit raise {
-  real_continuous_open_preimage_v2_c.set(@sections.finalize_theorem(real_continuous_open_preimage_v1()))
+  thm_store.set("REAL_CONTINUOUS_OPEN_PREIMAGE#v2", @sections.finalize_theorem(real_continuous_open_preimage_v1()))
 }
-
-///|
-let real_continuous_open_preimage_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_OPEN_PREIMAGE")
 
 ///|
 /// `Taylor_interval.REAL_CONTINUOUS_OPEN_PREIMAGE`
 pub fn real_continuous_open_preimage_v2() -> @kernel.Thm {
-  real_continuous_open_preimage_v2_c.get()
+  thm_store.get("REAL_CONTINUOUS_OPEN_PREIMAGE#v2")
 }
 
 ///|
 /// second_derivative_compose
 fn step_652() -> Unit raise {
-  second_derivative_compose_v2_c.set(@sections.finalize_theorem(second_derivative_compose_v1()))
+  thm_store.set("second_derivative_compose#v2", @sections.finalize_theorem(second_derivative_compose_v1()))
 }
-
-///|
-let second_derivative_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose")
 
 ///|
 /// `Taylor_interval.second_derivative_compose`
 pub fn second_derivative_compose_v2() -> @kernel.Thm {
-  second_derivative_compose_v2_c.get()
+  thm_store.get("second_derivative_compose#v2")
 }
 
 ///|
 /// diff2_compose
 fn step_653() -> Unit raise {
-  diff2_compose_v2_c.set(@sections.finalize_theorem(diff2_compose_v1()))
+  thm_store.set("diff2_compose#v2", @sections.finalize_theorem(diff2_compose_v1()))
 }
-
-///|
-let diff2_compose_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose")
 
 ///|
 /// `Taylor_interval.diff2_compose`
 pub fn diff2_compose_v2() -> @kernel.Thm {
-  diff2_compose_v2_c.get()
+  thm_store.get("diff2_compose#v2")
 }
 
 ///|
 /// continuous_not0_exists_open
 fn step_654() -> Unit raise {
-  continuous_not0_exists_open_v2_c.set(@sections.finalize_theorem(continuous_not0_exists_open_v1()))
+  thm_store.set("continuous_not0_exists_open#v2", @sections.finalize_theorem(continuous_not0_exists_open_v1()))
 }
-
-///|
-let continuous_not0_exists_open_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_not0_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_not0_exists_open`
 pub fn continuous_not0_exists_open_v2() -> @kernel.Thm {
-  continuous_not0_exists_open_v2_c.get()
+  thm_store.get("continuous_not0_exists_open#v2")
 }
 
 ///|
 /// continuous_gt_exists_open
 fn step_655() -> Unit raise {
-  continuous_gt_exists_open_v2_c.set(@sections.finalize_theorem(continuous_gt_exists_open_v1()))
+  thm_store.set("continuous_gt_exists_open#v2", @sections.finalize_theorem(continuous_gt_exists_open_v1()))
 }
-
-///|
-let continuous_gt_exists_open_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_gt_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_gt_exists_open`
 pub fn continuous_gt_exists_open_v2() -> @kernel.Thm {
-  continuous_gt_exists_open_v2_c.get()
+  thm_store.get("continuous_gt_exists_open#v2")
 }
 
 ///|
 /// continuous_lt_exists_open
 fn step_656() -> Unit raise {
-  continuous_lt_exists_open_v2_c.set(@sections.finalize_theorem(continuous_lt_exists_open_v1()))
+  thm_store.set("continuous_lt_exists_open#v2", @sections.finalize_theorem(continuous_lt_exists_open_v1()))
 }
-
-///|
-let continuous_lt_exists_open_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("continuous_lt_exists_open")
 
 ///|
 /// `Taylor_interval.continuous_lt_exists_open`
 pub fn continuous_lt_exists_open_v2() -> @kernel.Thm {
-  continuous_lt_exists_open_v2_c.get()
+  thm_store.get("continuous_lt_exists_open#v2")
 }
 
 ///|
 /// second_derivative_compose_abs_pos
 fn step_657() -> Unit raise {
-  second_derivative_compose_abs_pos_v2_c.set(@sections.finalize_theorem(second_derivative_compose_abs_pos_v1()))
+  thm_store.set("second_derivative_compose_abs_pos#v2", @sections.finalize_theorem(second_derivative_compose_abs_pos_v1()))
 }
-
-///|
-let second_derivative_compose_abs_pos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_pos`
 pub fn second_derivative_compose_abs_pos_v2() -> @kernel.Thm {
-  second_derivative_compose_abs_pos_v2_c.get()
+  thm_store.get("second_derivative_compose_abs_pos#v2")
 }
 
 ///|
 /// second_derivative_compose_abs_neg
 fn step_658() -> Unit raise {
-  second_derivative_compose_abs_neg_v2_c.set(@sections.finalize_theorem(second_derivative_compose_abs_neg_v1()))
+  thm_store.set("second_derivative_compose_abs_neg#v2", @sections.finalize_theorem(second_derivative_compose_abs_neg_v1()))
 }
-
-///|
-let second_derivative_compose_abs_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_neg`
 pub fn second_derivative_compose_abs_neg_v2() -> @kernel.Thm {
-  second_derivative_compose_abs_neg_v2_c.get()
+  thm_store.get("second_derivative_compose_abs_neg#v2")
 }
 
 ///|
 /// second_derivative_compose_pow
 fn step_659() -> Unit raise {
-  second_derivative_compose_pow_v2_c.set(@sections.finalize_theorem(second_derivative_compose_pow_v1()))
+  thm_store.set("second_derivative_compose_pow#v2", @sections.finalize_theorem(second_derivative_compose_pow_v1()))
 }
-
-///|
-let second_derivative_compose_pow_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow`
 pub fn second_derivative_compose_pow_v2() -> @kernel.Thm {
-  second_derivative_compose_pow_v2_c.get()
+  thm_store.get("second_derivative_compose_pow#v2")
 }
 
 ///|
 /// second_derivative_compose_pow2
 fn step_660() -> Unit raise {
-  second_derivative_compose_pow2_v2_c.set(@sections.finalize_theorem(second_derivative_compose_pow2_v1()))
+  thm_store.set("second_derivative_compose_pow2#v2", @sections.finalize_theorem(second_derivative_compose_pow2_v1()))
 }
-
-///|
-let second_derivative_compose_pow2_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow2")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow2`
 pub fn second_derivative_compose_pow2_v2() -> @kernel.Thm {
-  second_derivative_compose_pow2_v2_c.get()
+  thm_store.get("second_derivative_compose_pow2#v2")
 }
 
 ///|
 /// second_derivative_compose_pow3
 fn step_661() -> Unit raise {
-  second_derivative_compose_pow3_v2_c.set(@sections.finalize_theorem(second_derivative_compose_pow3_v1()))
+  thm_store.set("second_derivative_compose_pow3#v2", @sections.finalize_theorem(second_derivative_compose_pow3_v1()))
 }
-
-///|
-let second_derivative_compose_pow3_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow3")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow3`
 pub fn second_derivative_compose_pow3_v2() -> @kernel.Thm {
-  second_derivative_compose_pow3_v2_c.get()
+  thm_store.get("second_derivative_compose_pow3#v2")
 }
 
 ///|
 /// second_derivative_compose_atn
 fn step_662() -> Unit raise {
-  second_derivative_compose_atn_v2_c.set(@sections.finalize_theorem(second_derivative_compose_atn_v1()))
+  thm_store.set("second_derivative_compose_atn#v2", @sections.finalize_theorem(second_derivative_compose_atn_v1()))
 }
-
-///|
-let second_derivative_compose_atn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_atn")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_atn`
 pub fn second_derivative_compose_atn_v2() -> @kernel.Thm {
-  second_derivative_compose_atn_v2_c.get()
+  thm_store.get("second_derivative_compose_atn#v2")
 }
 
 ///|
 /// second_derivative_compose_cos
 fn step_663() -> Unit raise {
-  second_derivative_compose_cos_v2_c.set(@sections.finalize_theorem(second_derivative_compose_cos_v1()))
+  thm_store.set("second_derivative_compose_cos#v2", @sections.finalize_theorem(second_derivative_compose_cos_v1()))
 }
-
-///|
-let second_derivative_compose_cos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_cos")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_cos`
 pub fn second_derivative_compose_cos_v2() -> @kernel.Thm {
-  second_derivative_compose_cos_v2_c.get()
+  thm_store.get("second_derivative_compose_cos#v2")
 }
 
 ///|
 /// second_derivative_compose_sin
 fn step_664() -> Unit raise {
-  second_derivative_compose_sin_v2_c.set(@sections.finalize_theorem(second_derivative_compose_sin_v1()))
+  thm_store.set("second_derivative_compose_sin#v2", @sections.finalize_theorem(second_derivative_compose_sin_v1()))
 }
-
-///|
-let second_derivative_compose_sin_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sin")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sin`
 pub fn second_derivative_compose_sin_v2() -> @kernel.Thm {
-  second_derivative_compose_sin_v2_c.get()
+  thm_store.get("second_derivative_compose_sin#v2")
 }
 
 ///|
 /// second_derivative_compose_exp
 fn step_665() -> Unit raise {
-  second_derivative_compose_exp_v2_c.set(@sections.finalize_theorem(second_derivative_compose_exp_v1()))
+  thm_store.set("second_derivative_compose_exp#v2", @sections.finalize_theorem(second_derivative_compose_exp_v1()))
 }
-
-///|
-let second_derivative_compose_exp_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_exp")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_exp`
 pub fn second_derivative_compose_exp_v2() -> @kernel.Thm {
-  second_derivative_compose_exp_v2_c.get()
+  thm_store.get("second_derivative_compose_exp#v2")
 }
 
 ///|
 /// second_derivative_compose_log
 fn step_666() -> Unit raise {
-  second_derivative_compose_log_v2_c.set(@sections.finalize_theorem(second_derivative_compose_log_v1()))
+  thm_store.set("second_derivative_compose_log#v2", @sections.finalize_theorem(second_derivative_compose_log_v1()))
 }
-
-///|
-let second_derivative_compose_log_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_log")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_log`
 pub fn second_derivative_compose_log_v2() -> @kernel.Thm {
-  second_derivative_compose_log_v2_c.get()
+  thm_store.get("second_derivative_compose_log#v2")
 }
 
 ///|
 /// second_derivative_compose_inv
 fn step_667() -> Unit raise {
-  second_derivative_compose_inv_v2_c.set(@sections.finalize_theorem(second_derivative_compose_inv_v1()))
+  thm_store.set("second_derivative_compose_inv#v2", @sections.finalize_theorem(second_derivative_compose_inv_v1()))
 }
-
-///|
-let second_derivative_compose_inv_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_inv")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_inv`
 pub fn second_derivative_compose_inv_v2() -> @kernel.Thm {
-  second_derivative_compose_inv_v2_c.get()
+  thm_store.get("second_derivative_compose_inv#v2")
 }
 
 ///|
 /// second_derivative_compose_sqrt
 fn step_668() -> Unit raise {
-  second_derivative_compose_sqrt_v2_c.set(@sections.finalize_theorem(second_derivative_compose_sqrt_v1()))
+  thm_store.set("second_derivative_compose_sqrt#v2", @sections.finalize_theorem(second_derivative_compose_sqrt_v1()))
 }
-
-///|
-let second_derivative_compose_sqrt_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sqrt")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sqrt`
 pub fn second_derivative_compose_sqrt_v2() -> @kernel.Thm {
-  second_derivative_compose_sqrt_v2_c.get()
+  thm_store.get("second_derivative_compose_sqrt#v2")
 }
 
 ///|
 /// second_derivative_compose_acs
 fn step_669() -> Unit raise {
-  second_derivative_compose_acs_v2_c.set(@sections.finalize_theorem(second_derivative_compose_acs_v1()))
+  thm_store.set("second_derivative_compose_acs#v2", @sections.finalize_theorem(second_derivative_compose_acs_v1()))
 }
-
-///|
-let second_derivative_compose_acs_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_acs")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_acs`
 pub fn second_derivative_compose_acs_v2() -> @kernel.Thm {
-  second_derivative_compose_acs_v2_c.get()
+  thm_store.get("second_derivative_compose_acs#v2")
 }
 
 ///|
 /// second_derivative_compose_asn
 fn step_670() -> Unit raise {
-  second_derivative_compose_asn_v2_c.set(@sections.finalize_theorem(second_derivative_compose_asn_v1()))
+  thm_store.set("second_derivative_compose_asn#v2", @sections.finalize_theorem(second_derivative_compose_asn_v1()))
 }
-
-///|
-let second_derivative_compose_asn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_asn")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_asn`
 pub fn second_derivative_compose_asn_v2() -> @kernel.Thm {
-  second_derivative_compose_asn_v2_c.get()
+  thm_store.get("second_derivative_compose_asn#v2")
 }
 
 ///|
 /// second_derivative_compose_matan
 fn step_671() -> Unit raise {
-  second_derivative_compose_matan_v2_c.set(@sections.finalize_theorem(second_derivative_compose_matan_v1()))
+  thm_store.set("second_derivative_compose_matan#v2", @sections.finalize_theorem(second_derivative_compose_matan_v1()))
 }
-
-///|
-let second_derivative_compose_matan_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_matan")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_matan`
 pub fn second_derivative_compose_matan_v2() -> @kernel.Thm {
-  second_derivative_compose_matan_v2_c.get()
+  thm_store.get("second_derivative_compose_matan#v2")
 }
 
 ///|
 /// diff2_compose_abs_pos
 fn step_672() -> Unit raise {
-  diff2_compose_abs_pos_v2_c.set(@sections.finalize_theorem(diff2_compose_abs_pos_v1()))
+  thm_store.set("diff2_compose_abs_pos#v2", @sections.finalize_theorem(diff2_compose_abs_pos_v1()))
 }
-
-///|
-let diff2_compose_abs_pos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_abs_pos")
 
 ///|
 /// `Taylor_interval.diff2_compose_abs_pos`
 pub fn diff2_compose_abs_pos_v2() -> @kernel.Thm {
-  diff2_compose_abs_pos_v2_c.get()
+  thm_store.get("diff2_compose_abs_pos#v2")
 }
 
 ///|
 /// diff2_compose_abs_neg
 fn step_673() -> Unit raise {
-  diff2_compose_abs_neg_v2_c.set(@sections.finalize_theorem(diff2_compose_abs_neg_v1()))
+  thm_store.set("diff2_compose_abs_neg#v2", @sections.finalize_theorem(diff2_compose_abs_neg_v1()))
 }
-
-///|
-let diff2_compose_abs_neg_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_abs_neg")
 
 ///|
 /// `Taylor_interval.diff2_compose_abs_neg`
 pub fn diff2_compose_abs_neg_v2() -> @kernel.Thm {
-  diff2_compose_abs_neg_v2_c.get()
+  thm_store.get("diff2_compose_abs_neg#v2")
 }
 
 ///|
 /// diff2_compose_pow
 fn step_674() -> Unit raise {
-  diff2_compose_pow_v2_c.set(@sections.finalize_theorem(diff2_compose_pow_v1()))
+  thm_store.set("diff2_compose_pow#v2", @sections.finalize_theorem(diff2_compose_pow_v1()))
 }
-
-///|
-let diff2_compose_pow_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_pow")
 
 ///|
 /// `Taylor_interval.diff2_compose_pow`
 pub fn diff2_compose_pow_v2() -> @kernel.Thm {
-  diff2_compose_pow_v2_c.get()
+  thm_store.get("diff2_compose_pow#v2")
 }
 
 ///|
 /// diff2_compose_atn
 fn step_675() -> Unit raise {
-  diff2_compose_atn_v2_c.set(@sections.finalize_theorem(diff2_compose_atn_v1()))
+  thm_store.set("diff2_compose_atn#v2", @sections.finalize_theorem(diff2_compose_atn_v1()))
 }
-
-///|
-let diff2_compose_atn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_atn")
 
 ///|
 /// `Taylor_interval.diff2_compose_atn`
 pub fn diff2_compose_atn_v2() -> @kernel.Thm {
-  diff2_compose_atn_v2_c.get()
+  thm_store.get("diff2_compose_atn#v2")
 }
 
 ///|
 /// diff2_compose_cos
 fn step_676() -> Unit raise {
-  diff2_compose_cos_v2_c.set(@sections.finalize_theorem(diff2_compose_cos_v1()))
+  thm_store.set("diff2_compose_cos#v2", @sections.finalize_theorem(diff2_compose_cos_v1()))
 }
-
-///|
-let diff2_compose_cos_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_cos")
 
 ///|
 /// `Taylor_interval.diff2_compose_cos`
 pub fn diff2_compose_cos_v2() -> @kernel.Thm {
-  diff2_compose_cos_v2_c.get()
+  thm_store.get("diff2_compose_cos#v2")
 }
 
 ///|
 /// diff2_compose_sin
 fn step_677() -> Unit raise {
-  diff2_compose_sin_v2_c.set(@sections.finalize_theorem(diff2_compose_sin_v1()))
+  thm_store.set("diff2_compose_sin#v2", @sections.finalize_theorem(diff2_compose_sin_v1()))
 }
-
-///|
-let diff2_compose_sin_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_sin")
 
 ///|
 /// `Taylor_interval.diff2_compose_sin`
 pub fn diff2_compose_sin_v2() -> @kernel.Thm {
-  diff2_compose_sin_v2_c.get()
+  thm_store.get("diff2_compose_sin#v2")
 }
 
 ///|
 /// diff2_compose_exp
 fn step_678() -> Unit raise {
-  diff2_compose_exp_v2_c.set(@sections.finalize_theorem(diff2_compose_exp_v1()))
+  thm_store.set("diff2_compose_exp#v2", @sections.finalize_theorem(diff2_compose_exp_v1()))
 }
-
-///|
-let diff2_compose_exp_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_exp")
 
 ///|
 /// `Taylor_interval.diff2_compose_exp`
 pub fn diff2_compose_exp_v2() -> @kernel.Thm {
-  diff2_compose_exp_v2_c.get()
+  thm_store.get("diff2_compose_exp#v2")
 }
 
 ///|
 /// diff2_compose_log
 fn step_679() -> Unit raise {
-  diff2_compose_log_v2_c.set(@sections.finalize_theorem(diff2_compose_log_v1()))
+  thm_store.set("diff2_compose_log#v2", @sections.finalize_theorem(diff2_compose_log_v1()))
 }
-
-///|
-let diff2_compose_log_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_log")
 
 ///|
 /// `Taylor_interval.diff2_compose_log`
 pub fn diff2_compose_log_v2() -> @kernel.Thm {
-  diff2_compose_log_v2_c.get()
+  thm_store.get("diff2_compose_log#v2")
 }
 
 ///|
 /// diff2_compose_inv
 fn step_680() -> Unit raise {
-  diff2_compose_inv_v2_c.set(@sections.finalize_theorem(diff2_compose_inv_v1()))
+  thm_store.set("diff2_compose_inv#v2", @sections.finalize_theorem(diff2_compose_inv_v1()))
 }
-
-///|
-let diff2_compose_inv_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_inv")
 
 ///|
 /// `Taylor_interval.diff2_compose_inv`
 pub fn diff2_compose_inv_v2() -> @kernel.Thm {
-  diff2_compose_inv_v2_c.get()
+  thm_store.get("diff2_compose_inv#v2")
 }
 
 ///|
 /// diff2_compose_sqrt
 fn step_681() -> Unit raise {
-  diff2_compose_sqrt_v2_c.set(@sections.finalize_theorem(diff2_compose_sqrt_v1()))
+  thm_store.set("diff2_compose_sqrt#v2", @sections.finalize_theorem(diff2_compose_sqrt_v1()))
 }
-
-///|
-let diff2_compose_sqrt_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_sqrt")
 
 ///|
 /// `Taylor_interval.diff2_compose_sqrt`
 pub fn diff2_compose_sqrt_v2() -> @kernel.Thm {
-  diff2_compose_sqrt_v2_c.get()
+  thm_store.get("diff2_compose_sqrt#v2")
 }
 
 ///|
 /// diff2_compose_acs
 fn step_682() -> Unit raise {
-  diff2_compose_acs_v2_c.set(@sections.finalize_theorem(diff2_compose_acs_v1()))
+  thm_store.set("diff2_compose_acs#v2", @sections.finalize_theorem(diff2_compose_acs_v1()))
 }
-
-///|
-let diff2_compose_acs_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_acs")
 
 ///|
 /// `Taylor_interval.diff2_compose_acs`
 pub fn diff2_compose_acs_v2() -> @kernel.Thm {
-  diff2_compose_acs_v2_c.get()
+  thm_store.get("diff2_compose_acs#v2")
 }
 
 ///|
 /// diff2_compose_asn
 fn step_683() -> Unit raise {
-  diff2_compose_asn_v2_c.set(@sections.finalize_theorem(diff2_compose_asn_v1()))
+  thm_store.set("diff2_compose_asn#v2", @sections.finalize_theorem(diff2_compose_asn_v1()))
 }
-
-///|
-let diff2_compose_asn_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_asn")
 
 ///|
 /// `Taylor_interval.diff2_compose_asn`
 pub fn diff2_compose_asn_v2() -> @kernel.Thm {
-  diff2_compose_asn_v2_c.get()
+  thm_store.get("diff2_compose_asn#v2")
 }
 
 ///|
 /// diff2_compose_matan
 fn step_684() -> Unit raise {
-  diff2_compose_matan_v2_c.set(@sections.finalize_theorem(diff2_compose_matan_v1()))
+  thm_store.set("diff2_compose_matan#v2", @sections.finalize_theorem(diff2_compose_matan_v1()))
 }
-
-///|
-let diff2_compose_matan_v2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_compose_matan")
 
 ///|
 /// `Taylor_interval.diff2_compose_matan`
 pub fn diff2_compose_matan_v2() -> @kernel.Thm {
-  diff2_compose_matan_v2_c.get()
+  thm_store.get("diff2_compose_matan#v2")
 }
 
 ///|
 /// second_derivative_mul
 fn step_685() -> Unit raise {
-  second_derivative_mul_v1_c.set(@sections.finalize_theorem(second_derivative_mul()))
+  thm_store.set("second_derivative_mul#v1", @sections.finalize_theorem(second_derivative_mul()))
 }
-
-///|
-let second_derivative_mul_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_mul")
 
 ///|
 /// `Taylor_interval.second_derivative_mul`
 pub fn second_derivative_mul_v1() -> @kernel.Thm {
-  second_derivative_mul_v1_c.get()
+  thm_store.get("second_derivative_mul#v1")
 }
 
 ///|
 /// second_derivative_div
 fn step_686() -> Unit raise {
-  second_derivative_div_v1_c.set(@sections.finalize_theorem(second_derivative_div()))
+  thm_store.set("second_derivative_div#v1", @sections.finalize_theorem(second_derivative_div()))
 }
-
-///|
-let second_derivative_div_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_div")
 
 ///|
 /// `Taylor_interval.second_derivative_div`
 pub fn second_derivative_div_v1() -> @kernel.Thm {
-  second_derivative_div_v1_c.get()
+  thm_store.get("second_derivative_div#v1")
 }
 
 ///|
 /// diff2_div
 fn step_687() -> Unit raise {
-  diff2_div_v1_c.set(@sections.finalize_theorem(diff2_div()))
+  thm_store.set("diff2_div#v1", @sections.finalize_theorem(diff2_div()))
 }
-
-///|
-let diff2_div_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("diff2_div")
 
 ///|
 /// `Taylor_interval.diff2_div`
 pub fn diff2_div_v1() -> @kernel.Thm {
-  diff2_div_v1_c.get()
+  thm_store.get("diff2_div#v1")
 }
 
 ///|
 /// second_derivative_scale
 fn step_688() -> Unit raise {
-  second_derivative_scale_v1_c.set(@sections.finalize_theorem(second_derivative_scale()))
+  thm_store.set("second_derivative_scale#v1", @sections.finalize_theorem(second_derivative_scale()))
 }
-
-///|
-let second_derivative_scale_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_scale")
 
 ///|
 /// `Taylor_interval.second_derivative_scale`
 pub fn second_derivative_scale_v1() -> @kernel.Thm {
-  second_derivative_scale_v1_c.get()
+  thm_store.get("second_derivative_scale#v1")
 }
 
 ///|
 /// second_derivative_add
 fn step_689() -> Unit raise {
-  second_derivative_add_v1_c.set(@sections.finalize_theorem(second_derivative_add()))
+  thm_store.set("second_derivative_add#v1", @sections.finalize_theorem(second_derivative_add()))
 }
-
-///|
-let second_derivative_add_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_add")
 
 ///|
 /// `Taylor_interval.second_derivative_add`
 pub fn second_derivative_add_v1() -> @kernel.Thm {
-  second_derivative_add_v1_c.get()
+  thm_store.get("second_derivative_add#v1")
 }
 
 ///|
 /// second_derivative_sub
 fn step_690() -> Unit raise {
-  second_derivative_sub_v1_c.set(@sections.finalize_theorem(second_derivative_sub()))
+  thm_store.set("second_derivative_sub#v1", @sections.finalize_theorem(second_derivative_sub()))
 }
-
-///|
-let second_derivative_sub_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sub")
 
 ///|
 /// `Taylor_interval.second_derivative_sub`
 pub fn second_derivative_sub_v1() -> @kernel.Thm {
-  second_derivative_sub_v1_c.get()
+  thm_store.get("second_derivative_sub#v1")
 }
 
 ///|
 /// second_derivative_compose_bounds
 fn step_691() -> Unit raise {
-  second_derivative_compose_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_bounds()))
+  thm_store.set("second_derivative_compose_bounds#v1", @sections.finalize_theorem(second_derivative_compose_bounds()))
 }
-
-///|
-let second_derivative_compose_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_bounds`
 pub fn second_derivative_compose_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_bounds#v1")
 }
 
 ///|
 /// second_derivative_abs_pos_bounds
 fn step_692() -> Unit raise {
-  second_derivative_abs_pos_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_abs_pos_bounds()))
+  thm_store.set("second_derivative_abs_pos_bounds#v1", @sections.finalize_theorem(second_derivative_abs_pos_bounds()))
 }
-
-///|
-let second_derivative_abs_pos_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_pos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_pos_bounds`
 pub fn second_derivative_abs_pos_bounds_v1() -> @kernel.Thm {
-  second_derivative_abs_pos_bounds_v1_c.get()
+  thm_store.get("second_derivative_abs_pos_bounds#v1")
 }
 
 ///|
 /// second_derivative_abs_neg_bounds
 fn step_693() -> Unit raise {
-  second_derivative_abs_neg_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_abs_neg_bounds()))
+  thm_store.set("second_derivative_abs_neg_bounds#v1", @sections.finalize_theorem(second_derivative_abs_neg_bounds()))
 }
-
-///|
-let second_derivative_abs_neg_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_abs_neg_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_abs_neg_bounds`
 pub fn second_derivative_abs_neg_bounds_v1() -> @kernel.Thm {
-  second_derivative_abs_neg_bounds_v1_c.get()
+  thm_store.get("second_derivative_abs_neg_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_abs_pos_bounds
 fn step_694() -> Unit raise {
-  second_derivative_compose_abs_pos_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_abs_pos_bounds()))
+  thm_store.set("second_derivative_compose_abs_pos_bounds#v1", @sections.finalize_theorem(second_derivative_compose_abs_pos_bounds()))
 }
-
-///|
-let second_derivative_compose_abs_pos_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_pos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_pos_bounds`
 pub fn second_derivative_compose_abs_pos_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_abs_pos_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_abs_pos_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_abs_neg_bounds
 fn step_695() -> Unit raise {
-  second_derivative_compose_abs_neg_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_abs_neg_bounds()))
+  thm_store.set("second_derivative_compose_abs_neg_bounds#v1", @sections.finalize_theorem(second_derivative_compose_abs_neg_bounds()))
 }
-
-///|
-let second_derivative_compose_abs_neg_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_abs_neg_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_abs_neg_bounds`
 pub fn second_derivative_compose_abs_neg_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_abs_neg_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_abs_neg_bounds#v1")
 }
 
 ///|
 /// second_derivative_pow_bounds
 fn step_696() -> Unit raise {
-  second_derivative_pow_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_pow_bounds()))
+  thm_store.set("second_derivative_pow_bounds#v1", @sections.finalize_theorem(second_derivative_pow_bounds()))
 }
-
-///|
-let second_derivative_pow_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_pow_bounds`
 pub fn second_derivative_pow_bounds_v1() -> @kernel.Thm {
-  second_derivative_pow_bounds_v1_c.get()
+  thm_store.get("second_derivative_pow_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_pow_bounds
 fn step_697() -> Unit raise {
-  second_derivative_compose_pow_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_pow_bounds()))
+  thm_store.set("second_derivative_compose_pow_bounds#v1", @sections.finalize_theorem(second_derivative_compose_pow_bounds()))
 }
-
-///|
-let second_derivative_compose_pow_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow_bounds`
 pub fn second_derivative_compose_pow_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_pow_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_pow_bounds#v1")
 }
 
 ///|
 /// second_derivative_pow2_bounds
 fn step_698() -> Unit raise {
-  second_derivative_pow2_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_pow2_bounds()))
+  thm_store.set("second_derivative_pow2_bounds#v1", @sections.finalize_theorem(second_derivative_pow2_bounds()))
 }
-
-///|
-let second_derivative_pow2_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow2_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_pow2_bounds`
 pub fn second_derivative_pow2_bounds_v1() -> @kernel.Thm {
-  second_derivative_pow2_bounds_v1_c.get()
+  thm_store.get("second_derivative_pow2_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_pow2_bounds
 fn step_699() -> Unit raise {
-  second_derivative_compose_pow2_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_pow2_bounds()))
+  thm_store.set("second_derivative_compose_pow2_bounds#v1", @sections.finalize_theorem(second_derivative_compose_pow2_bounds()))
 }
-
-///|
-let second_derivative_compose_pow2_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow2_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow2_bounds`
 pub fn second_derivative_compose_pow2_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_pow2_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_pow2_bounds#v1")
 }
 
 ///|
 /// second_derivative_pow3_bounds
 fn step_700() -> Unit raise {
-  second_derivative_pow3_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_pow3_bounds()))
+  thm_store.set("second_derivative_pow3_bounds#v1", @sections.finalize_theorem(second_derivative_pow3_bounds()))
 }
-
-///|
-let second_derivative_pow3_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_pow3_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_pow3_bounds`
 pub fn second_derivative_pow3_bounds_v1() -> @kernel.Thm {
-  second_derivative_pow3_bounds_v1_c.get()
+  thm_store.get("second_derivative_pow3_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_pow3_bounds
 fn step_701() -> Unit raise {
-  second_derivative_compose_pow3_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_pow3_bounds()))
+  thm_store.set("second_derivative_compose_pow3_bounds#v1", @sections.finalize_theorem(second_derivative_compose_pow3_bounds()))
 }
-
-///|
-let second_derivative_compose_pow3_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_pow3_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_pow3_bounds`
 pub fn second_derivative_compose_pow3_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_pow3_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_pow3_bounds#v1")
 }
 
 ///|
 /// second_derivative_atn_bounds
 fn step_702() -> Unit raise {
-  second_derivative_atn_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_atn_bounds()))
+  thm_store.set("second_derivative_atn_bounds#v1", @sections.finalize_theorem(second_derivative_atn_bounds()))
 }
-
-///|
-let second_derivative_atn_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_atn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_atn_bounds`
 pub fn second_derivative_atn_bounds_v1() -> @kernel.Thm {
-  second_derivative_atn_bounds_v1_c.get()
+  thm_store.get("second_derivative_atn_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_atn_bounds
 fn step_703() -> Unit raise {
-  second_derivative_compose_atn_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_atn_bounds()))
+  thm_store.set("second_derivative_compose_atn_bounds#v1", @sections.finalize_theorem(second_derivative_compose_atn_bounds()))
 }
-
-///|
-let second_derivative_compose_atn_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_atn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_atn_bounds`
 pub fn second_derivative_compose_atn_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_atn_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_atn_bounds#v1")
 }
 
 ///|
 /// second_derivative_cos_bounds
 fn step_704() -> Unit raise {
-  second_derivative_cos_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_cos_bounds()))
+  thm_store.set("second_derivative_cos_bounds#v1", @sections.finalize_theorem(second_derivative_cos_bounds()))
 }
-
-///|
-let second_derivative_cos_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_cos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_cos_bounds`
 pub fn second_derivative_cos_bounds_v1() -> @kernel.Thm {
-  second_derivative_cos_bounds_v1_c.get()
+  thm_store.get("second_derivative_cos_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_cos_bounds
 fn step_705() -> Unit raise {
-  second_derivative_compose_cos_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_cos_bounds()))
+  thm_store.set("second_derivative_compose_cos_bounds#v1", @sections.finalize_theorem(second_derivative_compose_cos_bounds()))
 }
-
-///|
-let second_derivative_compose_cos_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_cos_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_cos_bounds`
 pub fn second_derivative_compose_cos_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_cos_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_cos_bounds#v1")
 }
 
 ///|
 /// second_derivative_sin_bounds
 fn step_706() -> Unit raise {
-  second_derivative_sin_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_sin_bounds()))
+  thm_store.set("second_derivative_sin_bounds#v1", @sections.finalize_theorem(second_derivative_sin_bounds()))
 }
-
-///|
-let second_derivative_sin_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sin_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_sin_bounds`
 pub fn second_derivative_sin_bounds_v1() -> @kernel.Thm {
-  second_derivative_sin_bounds_v1_c.get()
+  thm_store.get("second_derivative_sin_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_sin_bounds
 fn step_707() -> Unit raise {
-  second_derivative_compose_sin_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_sin_bounds()))
+  thm_store.set("second_derivative_compose_sin_bounds#v1", @sections.finalize_theorem(second_derivative_compose_sin_bounds()))
 }
-
-///|
-let second_derivative_compose_sin_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sin_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sin_bounds`
 pub fn second_derivative_compose_sin_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_sin_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_sin_bounds#v1")
 }
 
 ///|
 /// second_derivative_exp_bounds
 fn step_708() -> Unit raise {
-  second_derivative_exp_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_exp_bounds()))
+  thm_store.set("second_derivative_exp_bounds#v1", @sections.finalize_theorem(second_derivative_exp_bounds()))
 }
-
-///|
-let second_derivative_exp_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_exp_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_exp_bounds`
 pub fn second_derivative_exp_bounds_v1() -> @kernel.Thm {
-  second_derivative_exp_bounds_v1_c.get()
+  thm_store.get("second_derivative_exp_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_exp_bounds
 fn step_709() -> Unit raise {
-  second_derivative_compose_exp_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_exp_bounds()))
+  thm_store.set("second_derivative_compose_exp_bounds#v1", @sections.finalize_theorem(second_derivative_compose_exp_bounds()))
 }
-
-///|
-let second_derivative_compose_exp_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_exp_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_exp_bounds`
 pub fn second_derivative_compose_exp_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_exp_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_exp_bounds#v1")
 }
 
 ///|
 /// second_derivative_log_bounds
 fn step_710() -> Unit raise {
-  second_derivative_log_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_log_bounds()))
+  thm_store.set("second_derivative_log_bounds#v1", @sections.finalize_theorem(second_derivative_log_bounds()))
 }
-
-///|
-let second_derivative_log_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_log_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_log_bounds`
 pub fn second_derivative_log_bounds_v1() -> @kernel.Thm {
-  second_derivative_log_bounds_v1_c.get()
+  thm_store.get("second_derivative_log_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_log_bounds
 fn step_711() -> Unit raise {
-  second_derivative_compose_log_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_log_bounds()))
+  thm_store.set("second_derivative_compose_log_bounds#v1", @sections.finalize_theorem(second_derivative_compose_log_bounds()))
 }
-
-///|
-let second_derivative_compose_log_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_log_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_log_bounds`
 pub fn second_derivative_compose_log_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_log_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_log_bounds#v1")
 }
 
 ///|
 /// second_derivative_inv_bounds
 fn step_712() -> Unit raise {
-  second_derivative_inv_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_inv_bounds()))
+  thm_store.set("second_derivative_inv_bounds#v1", @sections.finalize_theorem(second_derivative_inv_bounds()))
 }
-
-///|
-let second_derivative_inv_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_inv_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_inv_bounds`
 pub fn second_derivative_inv_bounds_v1() -> @kernel.Thm {
-  second_derivative_inv_bounds_v1_c.get()
+  thm_store.get("second_derivative_inv_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_inv_bounds
 fn step_713() -> Unit raise {
-  second_derivative_compose_inv_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_inv_bounds()))
+  thm_store.set("second_derivative_compose_inv_bounds#v1", @sections.finalize_theorem(second_derivative_compose_inv_bounds()))
 }
-
-///|
-let second_derivative_compose_inv_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_inv_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_inv_bounds`
 pub fn second_derivative_compose_inv_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_inv_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_inv_bounds#v1")
 }
 
 ///|
 /// second_derivative_sqrt_bounds
 fn step_714() -> Unit raise {
-  second_derivative_sqrt_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_sqrt_bounds()))
+  thm_store.set("second_derivative_sqrt_bounds#v1", @sections.finalize_theorem(second_derivative_sqrt_bounds()))
 }
-
-///|
-let second_derivative_sqrt_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sqrt_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_sqrt_bounds`
 pub fn second_derivative_sqrt_bounds_v1() -> @kernel.Thm {
-  second_derivative_sqrt_bounds_v1_c.get()
+  thm_store.get("second_derivative_sqrt_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_sqrt_bounds
 fn step_715() -> Unit raise {
-  second_derivative_compose_sqrt_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_sqrt_bounds()))
+  thm_store.set("second_derivative_compose_sqrt_bounds#v1", @sections.finalize_theorem(second_derivative_compose_sqrt_bounds()))
 }
-
-///|
-let second_derivative_compose_sqrt_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_sqrt_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_sqrt_bounds`
 pub fn second_derivative_compose_sqrt_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_sqrt_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_sqrt_bounds#v1")
 }
 
 ///|
 /// second_derivative_acs_bounds
 fn step_716() -> Unit raise {
-  second_derivative_acs_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_acs_bounds()))
+  thm_store.set("second_derivative_acs_bounds#v1", @sections.finalize_theorem(second_derivative_acs_bounds()))
 }
-
-///|
-let second_derivative_acs_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_acs_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_acs_bounds`
 pub fn second_derivative_acs_bounds_v1() -> @kernel.Thm {
-  second_derivative_acs_bounds_v1_c.get()
+  thm_store.get("second_derivative_acs_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_acs_bounds
 fn step_717() -> Unit raise {
-  second_derivative_compose_acs_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_acs_bounds()))
+  thm_store.set("second_derivative_compose_acs_bounds#v1", @sections.finalize_theorem(second_derivative_compose_acs_bounds()))
 }
-
-///|
-let second_derivative_compose_acs_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_acs_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_acs_bounds`
 pub fn second_derivative_compose_acs_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_acs_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_acs_bounds#v1")
 }
 
 ///|
 /// second_derivative_asn_bounds
 fn step_718() -> Unit raise {
-  second_derivative_asn_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_asn_bounds()))
+  thm_store.set("second_derivative_asn_bounds#v1", @sections.finalize_theorem(second_derivative_asn_bounds()))
 }
-
-///|
-let second_derivative_asn_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_asn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_asn_bounds`
 pub fn second_derivative_asn_bounds_v1() -> @kernel.Thm {
-  second_derivative_asn_bounds_v1_c.get()
+  thm_store.get("second_derivative_asn_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_asn_bounds
 fn step_719() -> Unit raise {
-  second_derivative_compose_asn_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_asn_bounds()))
+  thm_store.set("second_derivative_compose_asn_bounds#v1", @sections.finalize_theorem(second_derivative_compose_asn_bounds()))
 }
-
-///|
-let second_derivative_compose_asn_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_asn_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_asn_bounds`
 pub fn second_derivative_compose_asn_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_asn_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_asn_bounds#v1")
 }
 
 ///|
 /// interval_arith_gt
 fn step_720() -> Unit raise {
-  interval_arith_gt_v1_c.set(@sections.finalize_theorem(interval_arith_gt()))
+  thm_store.set("interval_arith_gt#v1", @sections.finalize_theorem(interval_arith_gt()))
 }
-
-///|
-let interval_arith_gt_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_arith_gt")
 
 ///|
 /// `Taylor_interval.interval_arith_gt`
 pub fn interval_arith_gt_v1() -> @kernel.Thm {
-  interval_arith_gt_v1_c.get()
+  thm_store.get("interval_arith_gt#v1")
 }
 
 ///|
 /// second_derivative_matan_bounds
 fn step_721() -> Unit raise {
-  second_derivative_matan_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_matan_bounds()))
+  thm_store.set("second_derivative_matan_bounds#v1", @sections.finalize_theorem(second_derivative_matan_bounds()))
 }
-
-///|
-let second_derivative_matan_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_matan_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_matan_bounds`
 pub fn second_derivative_matan_bounds_v1() -> @kernel.Thm {
-  second_derivative_matan_bounds_v1_c.get()
+  thm_store.get("second_derivative_matan_bounds#v1")
 }
 
 ///|
 /// second_derivative_compose_matan_bounds
 fn step_722() -> Unit raise {
-  second_derivative_compose_matan_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_compose_matan_bounds()))
+  thm_store.set("second_derivative_compose_matan_bounds#v1", @sections.finalize_theorem(second_derivative_compose_matan_bounds()))
 }
-
-///|
-let second_derivative_compose_matan_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_compose_matan_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_compose_matan_bounds`
 pub fn second_derivative_compose_matan_bounds_v1() -> @kernel.Thm {
-  second_derivative_compose_matan_bounds_v1_c.get()
+  thm_store.get("second_derivative_compose_matan_bounds#v1")
 }
 
 ///|
 /// second_derivative_scale_bounds
 fn step_723() -> Unit raise {
-  second_derivative_scale_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_scale_bounds()))
+  thm_store.set("second_derivative_scale_bounds#v1", @sections.finalize_theorem(second_derivative_scale_bounds()))
 }
-
-///|
-let second_derivative_scale_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_scale_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_scale_bounds`
 pub fn second_derivative_scale_bounds_v1() -> @kernel.Thm {
-  second_derivative_scale_bounds_v1_c.get()
+  thm_store.get("second_derivative_scale_bounds#v1")
 }
 
 ///|
 /// second_derivative_add_bounds
 fn step_724() -> Unit raise {
-  second_derivative_add_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_add_bounds()))
+  thm_store.set("second_derivative_add_bounds#v1", @sections.finalize_theorem(second_derivative_add_bounds()))
 }
-
-///|
-let second_derivative_add_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_add_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_add_bounds`
 pub fn second_derivative_add_bounds_v1() -> @kernel.Thm {
-  second_derivative_add_bounds_v1_c.get()
+  thm_store.get("second_derivative_add_bounds#v1")
 }
 
 ///|
 /// second_derivative_sub_bounds
 fn step_725() -> Unit raise {
-  second_derivative_sub_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_sub_bounds()))
+  thm_store.set("second_derivative_sub_bounds#v1", @sections.finalize_theorem(second_derivative_sub_bounds()))
 }
-
-///|
-let second_derivative_sub_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_sub_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_sub_bounds`
 pub fn second_derivative_sub_bounds_v1() -> @kernel.Thm {
-  second_derivative_sub_bounds_v1_c.get()
+  thm_store.get("second_derivative_sub_bounds#v1")
 }
 
 ///|
 /// second_derivative_mul_bounds
 fn step_726() -> Unit raise {
-  second_derivative_mul_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_mul_bounds()))
+  thm_store.set("second_derivative_mul_bounds#v1", @sections.finalize_theorem(second_derivative_mul_bounds()))
 }
-
-///|
-let second_derivative_mul_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_mul_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_mul_bounds`
 pub fn second_derivative_mul_bounds_v1() -> @kernel.Thm {
-  second_derivative_mul_bounds_v1_c.get()
+  thm_store.get("second_derivative_mul_bounds#v1")
 }
 
 ///|
 /// second_derivative_div_bounds
 fn step_727() -> Unit raise {
-  second_derivative_div_bounds_v1_c.set(@sections.finalize_theorem(second_derivative_div_bounds()))
+  thm_store.set("second_derivative_div_bounds#v1", @sections.finalize_theorem(second_derivative_div_bounds()))
 }
-
-///|
-let second_derivative_div_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_derivative_div_bounds")
 
 ///|
 /// `Taylor_interval.second_derivative_div_bounds`
 pub fn second_derivative_div_bounds_v1() -> @kernel.Thm {
-  second_derivative_div_bounds_v1_c.get()
+  thm_store.get("second_derivative_div_bounds#v1")
 }
 
 ///|
@@ -29625,16 +27654,13 @@ fn step_729() -> Unit raise {
 ///|
 /// cell_domain
 fn step_730() -> Unit raise {
-  cell_domain_c.set(@pair.new_definition(@term_syntax.parse_term("(cell_domain : (Real, Real, Real, Real) -> Bool)((x : Real), (y : Real), (z : Real), (w : Real)) == (x <= y && y <= z && y - x <= w && z - y <= w)")))
+  thm_store.set("cell_domain", @pair.new_definition(@term_syntax.parse_term("(cell_domain : (Real, Real, Real, Real) -> Bool)((x : Real), (y : Real), (z : Real), (w : Real)) == (x <= y && y <= z && y - x <= w && z - y <= w)")))
 }
-
-///|
-let cell_domain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cell_domain")
 
 ///|
 /// `Taylor_interval.cell_domain`
 pub fn cell_domain() -> @kernel.Thm {
-  cell_domain_c.get()
+  thm_store.get("cell_domain")
 }
 
 ///|
@@ -29845,16 +27871,13 @@ fn step_731() -> Unit raise {
     }
   })
   let t21086 = @list.List([@tactics.then_tac((x20859 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cell_domain", @list.List([cell_domain()])), t20858, x20859), t20860), t21085, (x20892 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t20891, x20892), t21084, t21083, t21082, t21081, t21080, t21079, t21078, t21077, t21076])
-  taylor_x_c.set(@sections.section_proof(@list.List(["x", "y", "z", "w"]), @term_syntax.parse_term("cell_domain((x : Real), (y : Real), (z : Real), (w : Real)) → taylor_interval((x : Real) => x, x, y, z, w, (y, y), (real_of_num(1), real_of_num(1)), (real_of_num(0), real_of_num(0)))"), t21086))
+  thm_store.set("taylor_x", @sections.section_proof(@list.List(["x", "y", "z", "w"]), @term_syntax.parse_term("cell_domain((x : Real), (y : Real), (z : Real), (w : Real)) → taylor_interval((x : Real) => x, x, y, z, w, (y, y), (real_of_num(1), real_of_num(1)), (real_of_num(0), real_of_num(0)))"), t21086))
 }
-
-///|
-let taylor_x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_x")
 
 ///|
 /// `Taylor_interval.taylor_x`
 pub fn taylor_x() -> @kernel.Thm {
-  taylor_x_c.get()
+  thm_store.get("taylor_x")
 }
 
 ///|
@@ -30056,16 +28079,13 @@ fn step_732() -> Unit raise {
     }
   })
   let t21308 = @list.List([@tactics.then_tac((x21092 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cell_domain", @list.List([cell_domain()])), t21091, x21092), t21093), t21307, (x21125 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("has_bounded_second_derivative", @list.List([has_bounded_second_derivative()])), t21124, x21125), t21306, t21305, t21304, t21303, t21302, t21301, t21300, t21299])
-  taylor_const_c.set(@sections.section_proof(@list.List(["c", "x", "y", "z", "w"]), @term_syntax.parse_term("cell_domain((x : Real), (y : Real), (z : Real), (w : Real)) → taylor_interval((x : Real) => (c : Real), x, y, z, w, (c, c), (real_of_num(0), real_of_num(0)), (real_of_num(0), real_of_num(0)))"), t21308))
+  thm_store.set("taylor_const", @sections.section_proof(@list.List(["c", "x", "y", "z", "w"]), @term_syntax.parse_term("cell_domain((x : Real), (y : Real), (z : Real), (w : Real)) → taylor_interval((x : Real) => (c : Real), x, y, z, w, (c, c), (real_of_num(0), real_of_num(0)), (real_of_num(0), real_of_num(0)))"), t21308))
 }
-
-///|
-let taylor_const_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_const")
 
 ///|
 /// `Taylor_interval.taylor_const`
 pub fn taylor_const() -> @kernel.Thm {
-  taylor_const_c.get()
+  thm_store.get("taylor_const")
 }
 
 ///|
@@ -30237,16 +28257,13 @@ fn step_737() -> Unit raise {
   let t21310 = @ssreflect.move_(@list.List(["iabs_dd"]))
   let t21309 = @ssreflect.move_(@list.List(["iabs_df"]))
   let t21444 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["taylor_f"]))), t21309), t21310), t21311), t21312), t21313), t21443, t21442, t21441, t21440])
-  taylor_f_bounds_c.set(@sections.section_proof(@list.List(["df", "dd", "lo", "hi", "t"]), @term_syntax.parse_term("taylor_interval((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), ((f_lo : Real), (f_hi : Real)), (df_bounds : (Real, Real)), (dd_bounds : (Real, Real))) → iabs(df_bounds) == (df : Real) → iabs(dd_bounds) == (dd : Real) → w * (df + w * (dd * inv(real_of_num(2)))) <= (t : Real) → f_hi + t <= (hi : Real) → (lo : Real) <= f_lo - t → bounded_on_int(f, (x, z), (lo, hi))"), t21444))
+  thm_store.set("taylor_f_bounds", @sections.section_proof(@list.List(["df", "dd", "lo", "hi", "t"]), @term_syntax.parse_term("taylor_interval((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), ((f_lo : Real), (f_hi : Real)), (df_bounds : (Real, Real)), (dd_bounds : (Real, Real))) → iabs(df_bounds) == (df : Real) → iabs(dd_bounds) == (dd : Real) → w * (df + w * (dd * inv(real_of_num(2)))) <= (t : Real) → f_hi + t <= (hi : Real) → (lo : Real) <= f_lo - t → bounded_on_int(f, (x, z), (lo, hi))"), t21444))
 }
-
-///|
-let taylor_f_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_f_bounds")
 
 ///|
 /// `Taylor_interval.taylor_f_bounds`
 pub fn taylor_f_bounds() -> @kernel.Thm {
-  taylor_f_bounds_c.get()
+  thm_store.get("taylor_f_bounds")
 }
 
 ///|
@@ -30346,16 +28363,13 @@ fn step_738() -> Unit raise {
   let t21446 = @ssreflect.move_(@list.List(["hi_ineq"]))
   let t21445 = @ssreflect.move_(@list.List(["iabs_dd"]))
   let t21540 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["taylor_f"]))), t21445), t21446), t21447), t21539, t21538, t21537, t21536])
-  taylor_df_bounds_c.set(@sections.section_proof(@list.List(["dd", "lo", "hi"]), @term_syntax.parse_term("taylor_interval((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), (f_bounds : (Real, Real)), ((df_lo : Real), (df_hi : Real)), (dd_bounds : (Real, Real))) → iabs(dd_bounds) == (dd : Real) → df_hi + w * dd <= (hi : Real) → (lo : Real) <= df_lo - w * dd → bounded_on_int(derivative(f), (x, z), (lo, hi))"), t21540))
+  thm_store.set("taylor_df_bounds", @sections.section_proof(@list.List(["dd", "lo", "hi"]), @term_syntax.parse_term("taylor_interval((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), (f_bounds : (Real, Real)), ((df_lo : Real), (df_hi : Real)), (dd_bounds : (Real, Real))) → iabs(dd_bounds) == (dd : Real) → df_hi + w * dd <= (hi : Real) → (lo : Real) <= df_lo - w * dd → bounded_on_int(derivative(f), (x, z), (lo, hi))"), t21540))
 }
-
-///|
-let taylor_df_bounds_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_df_bounds")
 
 ///|
 /// `Taylor_interval.taylor_df_bounds`
 pub fn taylor_df_bounds() -> @kernel.Thm {
-  taylor_df_bounds_c.get()
+  thm_store.get("taylor_df_bounds")
 }
 
 ///|
@@ -30382,16 +28396,13 @@ fn step_739() -> Unit raise {
     }
   })
   let t21564 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x21546 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t21545, x21546)), t21547), t21548), t21549), t21550), @ssreflect.simp_tac), t21563])
-  bounded_on_int_compose_c.set(@sections.section_proof(@list.List(["g", "int", "g_bounds"]), @term_syntax.parse_term("bounded_on_int((g : (Real) -> Real), (int : (Real, Real)), (g_bounds : (Real, Real))) → bounded_on_int((f : (Real) -> Real), g_bounds, (f_bounds : (Real, Real))) → bounded_on_int((x : Real) => f(g(x)), int, f_bounds)"), t21564))
+  thm_store.set("bounded_on_int_compose", @sections.section_proof(@list.List(["g", "int", "g_bounds"]), @term_syntax.parse_term("bounded_on_int((g : (Real) -> Real), (int : (Real, Real)), (g_bounds : (Real, Real))) → bounded_on_int((f : (Real) -> Real), g_bounds, (f_bounds : (Real, Real))) → bounded_on_int((x : Real) => f(g(x)), int, f_bounds)"), t21564))
 }
-
-///|
-let bounded_on_int_compose_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bounded_on_int_compose")
 
 ///|
 /// `Taylor_interval.bounded_on_int_compose`
 pub fn bounded_on_int_compose() -> @kernel.Thm {
-  bounded_on_int_compose_c.get()
+  thm_store.get("bounded_on_int_compose")
 }
 
 ///|
@@ -30411,16 +28422,13 @@ fn step_740() -> Unit raise {
     }
   })
   let t21580 = @list.List([@tactics.then_tac(@tactics.then_tac((x21570 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bounded_on_int", @list.List([@interval_arith.bounded_on_int()])), t21569, x21570), t21571), t21572), t21579])
-  bounded_on_int_imp_interval_arith_c.set(@sections.section_proof(@list.List(["int"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_arith((y : Real), int) → interval_arith(f(y), f_bounds)"), t21580))
+  thm_store.set("bounded_on_int_imp_interval_arith", @sections.section_proof(@list.List(["int"]), @term_syntax.parse_term("bounded_on_int((f : (Real) -> Real), (int : (Real, Real)), (f_bounds : (Real, Real))) → interval_arith((y : Real), int) → interval_arith(f(y), f_bounds)"), t21580))
 }
-
-///|
-let bounded_on_int_imp_interval_arith_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bounded_on_int_imp_interval_arith")
 
 ///|
 /// `Taylor_interval.bounded_on_int_imp_interval_arith`
 pub fn bounded_on_int_imp_interval_arith() -> @kernel.Thm {
-  bounded_on_int_imp_interval_arith_c.get()
+  thm_store.get("bounded_on_int_imp_interval_arith")
 }
 
 ///|
@@ -30519,121 +28527,97 @@ fn step_741() -> Unit raise {
     }
   })
   let t21701 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x21586 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("taylor_interval", @list.List([taylor_interval()])), t21585, x21586)), (x21592 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cell_domain", @list.List([cell_domain()])), t21591, x21592)), t21599), @tactics.all_tac), t21602), t21603), t21604), t21605), t21700, t21699, t21698, t21697, t21696])
-  taylor_interval_narrow_c.set(@sections.section_proof(@list.List(["x0", "z0", "w0"]), @term_syntax.parse_term("taylor_interval((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real)), (dd_bounds : (Real, Real))) → cell_domain((x0 : Real), y, (z0 : Real), (w0 : Real)) → x <= x0 → z0 <= z → taylor_interval(f, x0, y, z0, w0, f_bounds, df_bounds, dd_bounds)"), t21701))
+  thm_store.set("taylor_interval_narrow", @sections.section_proof(@list.List(["x0", "z0", "w0"]), @term_syntax.parse_term("taylor_interval((f : (Real) -> Real), (x : Real), (y : Real), (z : Real), (w : Real), (f_bounds : (Real, Real)), (df_bounds : (Real, Real)), (dd_bounds : (Real, Real))) → cell_domain((x0 : Real), y, (z0 : Real), (w0 : Real)) → x <= x0 → z0 <= z → taylor_interval(f, x0, y, z0, w0, f_bounds, df_bounds, dd_bounds)"), t21701))
 }
-
-///|
-let taylor_interval_narrow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_interval_narrow")
 
 ///|
 /// `Taylor_interval.taylor_interval_narrow`
 pub fn taylor_interval_narrow() -> @kernel.Thm {
-  taylor_interval_narrow_c.get()
+  thm_store.get("taylor_interval_narrow")
 }
 
 ///|
 /// taylor_x
 fn step_742() -> Unit raise {
-  taylor_x_v1_c.set(@sections.finalize_theorem(taylor_x()))
+  thm_store.set("taylor_x#v1", @sections.finalize_theorem(taylor_x()))
 }
-
-///|
-let taylor_x_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_x")
 
 ///|
 /// `Taylor_interval.taylor_x`
 pub fn taylor_x_v1() -> @kernel.Thm {
-  taylor_x_v1_c.get()
+  thm_store.get("taylor_x#v1")
 }
 
 ///|
 /// taylor_const
 fn step_743() -> Unit raise {
-  taylor_const_v1_c.set(@sections.finalize_theorem(taylor_const()))
+  thm_store.set("taylor_const#v1", @sections.finalize_theorem(taylor_const()))
 }
-
-///|
-let taylor_const_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_const")
 
 ///|
 /// `Taylor_interval.taylor_const`
 pub fn taylor_const_v1() -> @kernel.Thm {
-  taylor_const_v1_c.get()
+  thm_store.get("taylor_const#v1")
 }
 
 ///|
 /// taylor_f_bounds
 fn step_744() -> Unit raise {
-  taylor_f_bounds_v1_c.set(@sections.finalize_theorem(taylor_f_bounds()))
+  thm_store.set("taylor_f_bounds#v1", @sections.finalize_theorem(taylor_f_bounds()))
 }
-
-///|
-let taylor_f_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_f_bounds")
 
 ///|
 /// `Taylor_interval.taylor_f_bounds`
 pub fn taylor_f_bounds_v1() -> @kernel.Thm {
-  taylor_f_bounds_v1_c.get()
+  thm_store.get("taylor_f_bounds#v1")
 }
 
 ///|
 /// taylor_df_bounds
 fn step_745() -> Unit raise {
-  taylor_df_bounds_v1_c.set(@sections.finalize_theorem(taylor_df_bounds()))
+  thm_store.set("taylor_df_bounds#v1", @sections.finalize_theorem(taylor_df_bounds()))
 }
-
-///|
-let taylor_df_bounds_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_df_bounds")
 
 ///|
 /// `Taylor_interval.taylor_df_bounds`
 pub fn taylor_df_bounds_v1() -> @kernel.Thm {
-  taylor_df_bounds_v1_c.get()
+  thm_store.get("taylor_df_bounds#v1")
 }
 
 ///|
 /// bounded_on_int_compose
 fn step_746() -> Unit raise {
-  bounded_on_int_compose_v1_c.set(@sections.finalize_theorem(bounded_on_int_compose()))
+  thm_store.set("bounded_on_int_compose#v1", @sections.finalize_theorem(bounded_on_int_compose()))
 }
-
-///|
-let bounded_on_int_compose_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bounded_on_int_compose")
 
 ///|
 /// `Taylor_interval.bounded_on_int_compose`
 pub fn bounded_on_int_compose_v1() -> @kernel.Thm {
-  bounded_on_int_compose_v1_c.get()
+  thm_store.get("bounded_on_int_compose#v1")
 }
 
 ///|
 /// bounded_on_int_imp_interval_arith
 fn step_747() -> Unit raise {
-  bounded_on_int_imp_interval_arith_v1_c.set(@sections.finalize_theorem(bounded_on_int_imp_interval_arith()))
+  thm_store.set("bounded_on_int_imp_interval_arith#v1", @sections.finalize_theorem(bounded_on_int_imp_interval_arith()))
 }
-
-///|
-let bounded_on_int_imp_interval_arith_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bounded_on_int_imp_interval_arith")
 
 ///|
 /// `Taylor_interval.bounded_on_int_imp_interval_arith`
 pub fn bounded_on_int_imp_interval_arith_v1() -> @kernel.Thm {
-  bounded_on_int_imp_interval_arith_v1_c.get()
+  thm_store.get("bounded_on_int_imp_interval_arith#v1")
 }
 
 ///|
 /// taylor_interval_narrow
 fn step_748() -> Unit raise {
-  taylor_interval_narrow_v1_c.set(@sections.finalize_theorem(taylor_interval_narrow()))
+  thm_store.set("taylor_interval_narrow#v1", @sections.finalize_theorem(taylor_interval_narrow()))
 }
-
-///|
-let taylor_interval_narrow_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("taylor_interval_narrow")
 
 ///|
 /// `Taylor_interval.taylor_interval_narrow`
 pub fn taylor_interval_narrow_v1() -> @kernel.Thm {
-  taylor_interval_narrow_v1_c.get()
+  thm_store.get("taylor_interval_narrow#v1")
 }
 
 ///|

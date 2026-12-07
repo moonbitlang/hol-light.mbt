@@ -1,6 +1,9 @@
 // Translated from upstream RichterHilbertAxiomGeometry/UniversalPropCartProd.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/UniversalPropCartProd")
+
+///|
 /// RichterHilbertAxiomGeometry/UniversalPropCartProd.ml:11
 fn step_1() -> Unit raise {
   @readable.parseasinfix("∉", (11L, "right"))
@@ -27,172 +30,139 @@ fn step_4() -> Unit raise {
 ///|
 /// NOTIN
 fn step_5() -> Unit raise {
-  notin_c.set(@readable.newdefinition("∀ a : _, ∀ l : (_) -> Bool, (NOTIN : (_, (_) -> Bool) -> Bool)(a, l) == !IN(a, l)"))
+  thm_store.set("NOTIN", @readable.newdefinition("∀ a : _, ∀ l : (_) -> Bool, (NOTIN : (_, (_) -> Bool) -> Bool)(a, l) == !IN(a, l)"))
 }
-
-///|
-let notin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOTIN")
 
 ///|
 /// `NOTIN`
 pub fn notin() -> @kernel.Thm {
-  notin_c.get()
+  thm_store.get("NOTIN")
 }
 
 ///|
 /// CartesianProduct
 fn step_6() -> Unit raise {
-  cartesianproduct_c.set(@readable.newdefinition("∀ X : (_) -> Bool, ∀ Y : (_) -> Bool, (prod : ((_) -> Bool, (_) -> Bool, (_, _)) -> Bool)(X, Y) == {((x : _), (y : _)) | IN(x, X) && IN(y, Y)}"))
+  thm_store.set("CartesianProduct", @readable.newdefinition("∀ X : (_) -> Bool, ∀ Y : (_) -> Bool, (prod : ((_) -> Bool, (_) -> Bool, (_, _)) -> Bool)(X, Y) == {((x : _), (y : _)) | IN(x, X) && IN(y, Y)}"))
 }
-
-///|
-let cartesianproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CartesianProduct")
 
 ///|
 /// `CartesianProduct`
 pub fn cartesianproduct() -> @kernel.Thm {
-  cartesianproduct_c.get()
+  thm_store.get("CartesianProduct")
 }
 
 ///|
 /// FUNCTION
 fn step_7() -> Unit raise {
-  function_c.set(@readable.newdefinition("(FUNCTION : (((_) -> Bool, (_) -> _, (_) -> Bool)) -> Bool)((alpha : ((_) -> Bool, (_) -> _, (_) -> Bool))) == (∃ f : (_) -> _, ∃ s : (_) -> Bool, ∃ t : (_) -> Bool, alpha == (t, f, s) && (∀ x : _, IN(x, s) → IN(f(x), t)) && (∀ x : _, NOTIN(x, s) → f(x) == select((y : _) => true)))"))
+  thm_store.set("FUNCTION", @readable.newdefinition("(FUNCTION : (((_) -> Bool, (_) -> _, (_) -> Bool)) -> Bool)((alpha : ((_) -> Bool, (_) -> _, (_) -> Bool))) == (∃ f : (_) -> _, ∃ s : (_) -> Bool, ∃ t : (_) -> Bool, alpha == (t, f, s) && (∀ x : _, IN(x, s) → IN(f(x), t)) && (∀ x : _, NOTIN(x, s) → f(x) == select((y : _) => true)))"))
 }
-
-///|
-let function_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FUNCTION")
 
 ///|
 /// `FUNCTION`
 pub fn function() -> @kernel.Thm {
-  function_c.get()
+  thm_store.get("FUNCTION")
 }
 
 ///|
 /// SOURCE
 fn step_8() -> Unit raise {
-  source_c.set(@readable.newdefinition("(SOURCE : ((_, _, _)) -> _)((alpha : (_, _, _))) == SND(SND(alpha))"))
+  thm_store.set("SOURCE", @readable.newdefinition("(SOURCE : ((_, _, _)) -> _)((alpha : (_, _, _))) == SND(SND(alpha))"))
 }
-
-///|
-let source_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SOURCE")
 
 ///|
 /// `SOURCE`
 pub fn source() -> @kernel.Thm {
-  source_c.get()
+  thm_store.get("SOURCE")
 }
 
 ///|
 /// FUN
 fn step_9() -> Unit raise {
-  fun_c.set(@readable.newdefinition("(FUN : ((_, _, _)) -> _)((alpha : (_, _, _))) == FST(SND(alpha))"))
+  thm_store.set("FUN", @readable.newdefinition("(FUN : ((_, _, _)) -> _)((alpha : (_, _, _))) == FST(SND(alpha))"))
 }
-
-///|
-let fun_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FUN")
 
 ///|
 /// `FUN`
 pub fn fun() -> @kernel.Thm {
-  fun_c.get()
+  thm_store.get("FUN")
 }
 
 ///|
 /// TARGET
 fn step_10() -> Unit raise {
-  target_c.set(@readable.newdefinition("(TARGET : ((_, _)) -> _)((alpha : (_, _))) == FST(alpha)"))
+  thm_store.set("TARGET", @readable.newdefinition("(TARGET : ((_, _)) -> _)((alpha : (_, _))) == FST(alpha)"))
 }
-
-///|
-let target_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TARGET")
 
 ///|
 /// `TARGET`
 pub fn target() -> @kernel.Thm {
-  target_c.get()
+  thm_store.get("TARGET")
 }
 
 ///|
 /// FunctionSpace
 fn step_11() -> Unit raise {
-  functionspace_c.set(@readable.newdefinition("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, (op_minus_minus_minus_gt : ((_) -> Bool, (_) -> Bool, ((_) -> Bool, (_) -> _, (_) -> Bool)) -> Bool)(s, t) == {(alpha : ((_) -> Bool, (_) -> _, (_) -> Bool)) | FUNCTION(alpha) && s == SOURCE(alpha) && t == TARGET(alpha)}"))
+  thm_store.set("FunctionSpace", @readable.newdefinition("∀ s : (_) -> Bool, ∀ t : (_) -> Bool, (op_minus_minus_minus_gt : ((_) -> Bool, (_) -> Bool, ((_) -> Bool, (_) -> _, (_) -> Bool)) -> Bool)(s, t) == {(alpha : ((_) -> Bool, (_) -> _, (_) -> Bool)) | FUNCTION(alpha) && s == SOURCE(alpha) && t == TARGET(alpha)}"))
 }
-
-///|
-let functionspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FunctionSpace")
 
 ///|
 /// `FunctionSpace`
 pub fn functionspace() -> @kernel.Thm {
-  functionspace_c.get()
+  thm_store.get("FunctionSpace")
 }
 
 ///|
 /// makeFunction
 fn step_12() -> Unit raise {
-  makefunction_c.set(@readable.newdefinition("∀ t : _, ∀ f : (_) -> _, ∀ s : (_) -> Bool, (makeFunction : (_, (_) -> _, (_) -> Bool) -> (_, (_) -> _, (_) -> Bool))(t, f, s) == (t, (x : _) => if IN(x, s) { f(x) } else { select((y : _) => true) }, s)"))
+  thm_store.set("makeFunction", @readable.newdefinition("∀ t : _, ∀ f : (_) -> _, ∀ s : (_) -> Bool, (makeFunction : (_, (_) -> _, (_) -> Bool) -> (_, (_) -> _, (_) -> Bool))(t, f, s) == (t, (x : _) => if IN(x, s) { f(x) } else { select((y : _) => true) }, s)"))
 }
-
-///|
-let makefunction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("makeFunction")
 
 ///|
 /// `makeFunction`
 pub fn makefunction() -> @kernel.Thm {
-  makefunction_c.get()
+  thm_store.get("makeFunction")
 }
 
 ///|
 /// Projection1Function
 fn step_13() -> Unit raise {
-  projection1function_c.set(@readable.newdefinition("(Pi1 : ((_) -> Bool, (_) -> Bool) -> ((_) -> Bool, ((_, _)) -> _, ((_, _)) -> Bool))((X : (_) -> Bool), (Y : (_) -> Bool)) == makeFunction(X, FST, prod(X, Y))"))
+  thm_store.set("Projection1Function", @readable.newdefinition("(Pi1 : ((_) -> Bool, (_) -> Bool) -> ((_) -> Bool, ((_, _)) -> _, ((_, _)) -> Bool))((X : (_) -> Bool), (Y : (_) -> Bool)) == makeFunction(X, FST, prod(X, Y))"))
 }
-
-///|
-let projection1function_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Projection1Function")
 
 ///|
 /// `Projection1Function`
 pub fn projection1function() -> @kernel.Thm {
-  projection1function_c.get()
+  thm_store.get("Projection1Function")
 }
 
 ///|
 /// Projection2Function
 fn step_14() -> Unit raise {
-  projection2function_c.set(@readable.newdefinition("(Pi2 : ((_) -> Bool, (_) -> Bool) -> ((_) -> Bool, ((_, _)) -> _, ((_, _)) -> Bool))((X : (_) -> Bool), (Y : (_) -> Bool)) == makeFunction(Y, SND, prod(X, Y))"))
+  thm_store.set("Projection2Function", @readable.newdefinition("(Pi2 : ((_) -> Bool, (_) -> Bool) -> ((_) -> Bool, ((_, _)) -> _, ((_, _)) -> Bool))((X : (_) -> Bool), (Y : (_) -> Bool)) == makeFunction(Y, SND, prod(X, Y))"))
 }
-
-///|
-let projection2function_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Projection2Function")
 
 ///|
 /// `Projection2Function`
 pub fn projection2function() -> @kernel.Thm {
-  projection2function_c.get()
+  thm_store.get("Projection2Function")
 }
 
 ///|
 /// FunctionComposition
 fn step_15() -> Unit raise {
-  functioncomposition_c.set(@readable.newdefinition("∀ alpha : (_, (_) -> _, _), ∀ beta : (_, (_) -> _, (_) -> Bool), (_o_ : ((_, (_) -> _, _), (_, (_) -> _, (_) -> Bool)) -> (_, (_) -> _, (_) -> Bool))(alpha, beta) == makeFunction(TARGET(alpha), o(FUN(alpha), FUN(beta)), SOURCE(beta))"))
+  thm_store.set("FunctionComposition", @readable.newdefinition("∀ alpha : (_, (_) -> _, _), ∀ beta : (_, (_) -> _, (_) -> Bool), (_o_ : ((_, (_) -> _, _), (_, (_) -> _, (_) -> Bool)) -> (_, (_) -> _, (_) -> Bool))(alpha, beta) == makeFunction(TARGET(alpha), o(FUN(alpha), FUN(beta)), SOURCE(beta))"))
 }
-
-///|
-let functioncomposition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FunctionComposition")
 
 ///|
 /// `FunctionComposition`
 pub fn functioncomposition() -> @kernel.Thm {
-  functioncomposition_c.get()
+  thm_store.get("FunctionComposition")
 }
 
 ///|
 /// IN_CartesianProduct
 fn step_16() -> Unit raise {
-  in_cartesianproduct_v1_c.set(@readable.prove(
+  thm_store.set("IN_CartesianProduct#v1", @readable.prove(
     "∀ X : (_) -> Bool, ∀ Y : (_) -> Bool, ∀ x : _, ∀ y : _, IN((x, y), prod(X, Y)) == (IN(x, X) && IN(y, Y))",
     @readable.steps(
       [
@@ -210,18 +180,15 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let in_cartesianproduct_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_CartesianProduct")
-
-///|
 /// `IN_CartesianProduct`
 pub fn in_cartesianproduct_v1() -> @kernel.Thm {
-  in_cartesianproduct_v1_c.get()
+  thm_store.get("IN_CartesianProduct#v1")
 }
 
 ///|
 /// IN_CartesianProduct
 fn step_22() -> Unit raise {
-  in_cartesianproduct_c.set(@readable.prove(
+  thm_store.set("IN_CartesianProduct", @readable.prove(
     "∀ X : (_) -> Bool, ∀ Y : (_) -> Bool, ∀ x : _, ∀ y : _, IN((x, y), prod(X, Y)) == (IN(x, X) && IN(y, Y))",
     @readable.steps(
       [
@@ -239,18 +206,15 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let in_cartesianproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_CartesianProduct")
-
-///|
 /// `IN_CartesianProduct`
 pub fn in_cartesianproduct() -> @kernel.Thm {
-  in_cartesianproduct_c.get()
+  thm_store.get("IN_CartesianProduct")
 }
 
 ///|
 /// CartesianFstSnd
 fn step_23() -> Unit raise {
-  cartesianfstsnd_c.set(@readable.prove(
+  thm_store.set("CartesianFstSnd", @readable.prove(
     "∀ pair : (_, _), IN(pair, prod((X : (_) -> Bool), (Y : (_) -> Bool))) → IN(FST(pair), X) && IN(SND(pair), Y)",
     @readable.by(
       @readable.rewrite,
@@ -264,18 +228,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let cartesianfstsnd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CartesianFstSnd")
-
-///|
 /// `CartesianFstSnd`
 pub fn cartesianfstsnd() -> @kernel.Thm {
-  cartesianfstsnd_c.get()
+  thm_store.get("CartesianFstSnd")
 }
 
 ///|
 /// FUNCTION_EQ
 fn step_26() -> Unit raise {
-  function_eq_c.set(@readable.prove(
+  thm_store.set("FUNCTION_EQ", @readable.prove(
     "∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ beta : ((_) -> Bool, (_) -> _, (_) -> Bool), FUNCTION(alpha) && FUNCTION(beta) && SOURCE(alpha) == SOURCE(beta) && FUN(alpha) == FUN(beta) && TARGET(alpha) == TARGET(beta) → alpha == beta",
     @readable.by(
       @readable.simplify,
@@ -292,18 +253,15 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let function_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FUNCTION_EQ")
-
-///|
 /// `FUNCTION_EQ`
 pub fn function_eq() -> @kernel.Thm {
-  function_eq_c.get()
+  thm_store.get("FUNCTION_EQ")
 }
 
 ///|
 /// IN_FunctionSpace
 fn step_32() -> Unit raise {
-  in_functionspace_c.set(@readable.prove(
+  thm_store.set("IN_FunctionSpace", @readable.prove(
     "∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), IN(alpha, op_minus_minus_minus_gt(s, t)) == (FUNCTION(alpha) && s == SOURCE(alpha) && t == TARGET(alpha))",
     @readable.by(
       @readable.rewrite,
@@ -316,18 +274,15 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let in_functionspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_FunctionSpace")
-
-///|
 /// `IN_FunctionSpace`
 pub fn in_functionspace() -> @kernel.Thm {
-  in_functionspace_c.get()
+  thm_store.get("IN_FunctionSpace")
 }
 
 ///|
 /// makeFunction_EQ
 fn step_34() -> Unit raise {
-  makefunction_eq_c.set(@readable.prove(
+  thm_store.set("makeFunction_EQ", @readable.prove(
     "∀ f : (_) -> _, ∀ g : (_) -> _, ∀ s : (_) -> Bool, ∀ t : _, (∀ x : _, IN(x, s) → f(x) == g(x)) → makeFunction(t, f, s) == makeFunction(t, g, s)",
     @readable.by(
       @readable.simplify,
@@ -341,18 +296,15 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let makefunction_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("makeFunction_EQ")
-
-///|
 /// `makeFunction_EQ`
 pub fn makefunction_eq() -> @kernel.Thm {
-  makefunction_eq_c.get()
+  thm_store.get("makeFunction_EQ")
 }
 
 ///|
 /// makeFunctionyieldsFUN
 fn step_38() -> Unit raise {
-  makefunctionyieldsfun_c.set(@readable.prove(
+  thm_store.set("makeFunctionyieldsFUN", @readable.prove(
     "∀ alpha : (_, (_) -> _, (_) -> Bool), ∀ g : (_) -> _, ∀ t : _, ∀ f : (_) -> _, ∀ s : (_) -> Bool, alpha == makeFunction(t, f, s) && g == FUN(alpha) → (∀ x : _, IN(x, s) → f(x) == g(x))",
     @readable.by(
       @readable.simplify,
@@ -367,18 +319,15 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let makefunctionyieldsfun_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("makeFunctionyieldsFUN")
-
-///|
 /// `makeFunctionyieldsFUN`
 pub fn makefunctionyieldsfun() -> @kernel.Thm {
-  makefunctionyieldsfun_c.get()
+  thm_store.get("makeFunctionyieldsFUN")
 }
 
 ///|
 /// makeFunctionEq
 fn step_39() -> Unit raise {
-  makefunctioneq_c.set(@readable.prove(
+  thm_store.set("makeFunctionEq", @readable.prove(
     "∀ alpha : (_, (_) -> _, (_) -> Bool), ∀ beta : (_, (_) -> _, (_) -> Bool), ∀ f : (_) -> _, ∀ g : (_) -> _, ∀ s : (_) -> Bool, ∀ t : _, alpha == makeFunction(t, f, s) && beta == makeFunction(t, g, s) && (∀ x : _, IN(x, s) → f(x) == g(x)) → alpha == beta",
     @readable.by(
       @readable.simplify,
@@ -392,18 +341,15 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let makefunctioneq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("makeFunctionEq")
-
-///|
 /// `makeFunctionEq`
 pub fn makefunctioneq() -> @kernel.Thm {
-  makefunctioneq_c.get()
+  thm_store.get("makeFunctionEq")
 }
 
 ///|
 /// FunctionSpaceOnSource
 fn step_40() -> Unit raise {
-  functionspaceonsource_c.set(@readable.prove(
+  thm_store.set("FunctionSpaceOnSource", @readable.prove(
     "∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ f : (_) -> _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, IN(alpha, op_minus_minus_minus_gt(s, t)) && f == FUN(alpha) → (∀ x : _, IN(x, s) → IN(f(x), t))",
     @readable.steps(
       [
@@ -426,18 +372,15 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let functionspaceonsource_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FunctionSpaceOnSource")
-
-///|
 /// `FunctionSpaceOnSource`
 pub fn functionspaceonsource() -> @kernel.Thm {
-  functionspaceonsource_c.get()
+  thm_store.get("FunctionSpaceOnSource")
 }
 
 ///|
 /// FunctionSpaceOnOffSource
 fn step_42() -> Unit raise {
-  functionspaceonoffsource_c.set(@readable.prove(
+  thm_store.set("FunctionSpaceOnOffSource", @readable.prove(
     "∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ f : (_) -> _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, IN(alpha, op_minus_minus_minus_gt(s, t)) && f == FUN(alpha) → (∀ x : _, IN(x, s) → IN(f(x), t)) && (∀ x : _, NOTIN(x, s) → f(x) == select((y : _) => true))",
     @readable.steps(
       [
@@ -460,18 +403,15 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let functionspaceonoffsource_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FunctionSpaceOnOffSource")
-
-///|
 /// `FunctionSpaceOnOffSource`
 pub fn functionspaceonoffsource() -> @kernel.Thm {
-  functionspaceonoffsource_c.get()
+  thm_store.get("FunctionSpaceOnOffSource")
 }
 
 ///|
 /// ImpliesTruncatedFunctionSpace
 fn step_43() -> Unit raise {
-  impliestruncatedfunctionspace_c.set(@readable.prove(
+  thm_store.set("ImpliesTruncatedFunctionSpace", @readable.prove(
     "∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ f : (_) -> _, alpha == makeFunction(t, f, s) && (∀ x : _, IN(x, s) → IN(f(x), t)) → IN(alpha, op_minus_minus_minus_gt(s, t))",
     @readable.steps(
       [
@@ -495,18 +435,15 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let impliestruncatedfunctionspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ImpliesTruncatedFunctionSpace")
-
-///|
 /// `ImpliesTruncatedFunctionSpace`
 pub fn impliestruncatedfunctionspace() -> @kernel.Thm {
-  impliestruncatedfunctionspace_c.get()
+  thm_store.get("ImpliesTruncatedFunctionSpace")
 }
 
 ///|
 /// FunFunctionSpaceImplyFunction
 fn step_44() -> Unit raise {
-  funfunctionspaceimplyfunction_c.set(@readable.prove(
+  thm_store.set("FunFunctionSpaceImplyFunction", @readable.prove(
     "∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, ∀ f : (_) -> _, IN(alpha, op_minus_minus_minus_gt(s, t)) && f == FUN(alpha) → alpha == makeFunction(t, f, s)",
     @readable.steps(
       [
@@ -534,18 +471,15 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let funfunctionspaceimplyfunction_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FunFunctionSpaceImplyFunction")
-
-///|
 /// `FunFunctionSpaceImplyFunction`
 pub fn funfunctionspaceimplyfunction() -> @kernel.Thm {
-  funfunctionspaceimplyfunction_c.get()
+  thm_store.get("FunFunctionSpaceImplyFunction")
 }
 
 ///|
 /// UseFunctionComposition
 fn step_45() -> Unit raise {
-  usefunctioncomposition_c.set(@readable.prove(
+  thm_store.set("UseFunctionComposition", @readable.prove(
     "∀ alpha : (_, (_) -> _, (_) -> Bool), ∀ beta : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ u : _, ∀ f : (_) -> _, ∀ t : (_) -> Bool, ∀ g : (_) -> _, ∀ s : (_) -> Bool, alpha == makeFunction(u, f, t) && beta == makeFunction(t, g, s) && IN(beta, op_minus_minus_minus_gt(s, t)) → _o_(alpha, beta) == makeFunction(u, o(f, g), s)",
     @readable.steps(
       [
@@ -594,18 +528,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let usefunctioncomposition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UseFunctionComposition")
-
-///|
 /// `UseFunctionComposition`
 pub fn usefunctioncomposition() -> @kernel.Thm {
-  usefunctioncomposition_c.get()
+  thm_store.get("UseFunctionComposition")
 }
 
 ///|
 /// PairProjectionFunctions
 fn step_50() -> Unit raise {
-  pairprojectionfunctions_c.set(@readable.prove(
+  thm_store.set("PairProjectionFunctions", @readable.prove(
     "∀ X : (_) -> Bool, ∀ Y : (_) -> Bool, IN(Pi1(X, Y), op_minus_minus_minus_gt(prod(X, Y), X)) && IN(Pi2(X, Y), op_minus_minus_minus_gt(prod(X, Y), Y))",
     @readable.steps(
       [
@@ -636,18 +567,15 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let pairprojectionfunctions_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PairProjectionFunctions")
-
-///|
 /// `PairProjectionFunctions`
 pub fn pairprojectionfunctions() -> @kernel.Thm {
-  pairprojectionfunctions_c.get()
+  thm_store.get("PairProjectionFunctions")
 }
 
 ///|
 /// UniversalPropertyProduct
 fn step_55() -> Unit raise {
-  universalpropertyproduct_c.set(@readable.prove(
+  thm_store.set("UniversalPropertyProduct", @readable.prove(
     "∀ M : (_) -> Bool, ∀ A : (_) -> Bool, ∀ B : (_) -> Bool, ∀ alpha : ((_) -> Bool, (_) -> _, (_) -> Bool), ∀ beta : ((_) -> Bool, (_) -> _, (_) -> Bool), IN(alpha, op_minus_minus_minus_gt(M, A)) && IN(beta, op_minus_minus_minus_gt(M, B)) → existsunique((gamma : (((_, _)) -> Bool, (_) -> (_, _), (_) -> Bool)) => IN(gamma, op_minus_minus_minus_gt(M, prod(A, B))) && _o_(Pi1(A, B), gamma) == alpha && _o_(Pi2(A, B), gamma) == beta)",
     @readable.steps(
       [
@@ -865,12 +793,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let universalpropertyproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UniversalPropertyProduct")
-
-///|
 /// `UniversalPropertyProduct`
 pub fn universalpropertyproduct() -> @kernel.Thm {
-  universalpropertyproduct_c.get()
+  thm_store.get("UniversalPropertyProduct")
 }
 
 ///|

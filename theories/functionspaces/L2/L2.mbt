@@ -1,6 +1,9 @@
 // Translated from upstream Functionspaces/L2.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Functionspaces/L2")
+
+///|
 /// Functionspaces/L2.ml:22
 fn step_1() -> Unit {
   @printer.parse_as_infix("complex_measurable_on", (12L, "right"))
@@ -9,16 +12,13 @@ fn step_1() -> Unit {
 ///|
 /// complex_measurable
 fn step_2() -> Unit raise {
-  complex_measurable_c.set(@pair.new_definition(@term_syntax.parse_term("(complex_measurable_on : ((Real) -> Cart[Real, 2], (Real) -> Bool) -> Bool)((f : (Real) -> Cart[Real, 2]), (s : (Real) -> Bool)) == (real_measurable_on((x : Real) => Re(f(x)), s) && real_measurable_on((x : Real) => Im(f(x)), s))")))
+  thm_store.set("complex_measurable", @pair.new_definition(@term_syntax.parse_term("(complex_measurable_on : ((Real) -> Cart[Real, 2], (Real) -> Bool) -> Bool)((f : (Real) -> Cart[Real, 2]), (s : (Real) -> Bool)) == (real_measurable_on((x : Real) => Re(f(x)), s) && real_measurable_on((x : Real) => Im(f(x)), s))")))
 }
-
-///|
-let complex_measurable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("complex_measurable")
 
 ///|
 /// `complex_measurable`
 pub fn complex_measurable() -> @kernel.Thm {
-  complex_measurable_c.get()
+  thm_store.get("complex_measurable")
 }
 
 ///|
@@ -27,31 +27,25 @@ fn step_3() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([@sets.in_elim_thm()]))
   let t2 = @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("{(f : (Real) -> Cart[Real, 2]) | complex_measurable_on(f, UNIV) && real_integrable_on((x : Real) => pow(norm(f(x)), 2), UNIV)}")), t1)
   let t3 = @tactics.prove(@term_syntax.parse_term("∃ s : ((Real) -> Cart[Real, 2]) -> Bool, ∀ f : (Real) -> Cart[Real, 2], IN(f, s) == (complex_measurable_on(f, UNIV) && real_integrable_on((x : Real) => pow(norm(f(x)), 2), UNIV))"), t2)
-  sq_integrable_c.set(@nums.new_specification(@list.List(["sq_integrable"]))(t3))
+  thm_store.set("sq_integrable", @nums.new_specification(@list.List(["sq_integrable"]))(t3))
 }
-
-///|
-let sq_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sq_integrable")
 
 ///|
 /// `sq_integrable`
 pub fn sq_integrable() -> @kernel.Thm {
-  sq_integrable_c.get()
+  thm_store.get("sq_integrable")
 }
 
 ///|
 /// r_inprod
 fn step_4() -> Unit raise {
-  r_inprod_c.set(@pair.new_definition(@term_syntax.parse_term("(r_inprod : ((Real) -> Cart[Real, 2], (Real) -> Cart[Real, 2]) -> Cart[Real, 2])((f : (Real) -> Cart[Real, 2]), (g : (Real) -> Cart[Real, 2])) == complex((real_integral(UNIV, (x : Real) => Re(cnj(f(x)) * g(x))), real_integral(UNIV, (x : Real) => Im(cnj(f(x)) * g(x)))))")))
+  thm_store.set("r_inprod", @pair.new_definition(@term_syntax.parse_term("(r_inprod : ((Real) -> Cart[Real, 2], (Real) -> Cart[Real, 2]) -> Cart[Real, 2])((f : (Real) -> Cart[Real, 2]), (g : (Real) -> Cart[Real, 2])) == complex((real_integral(UNIV, (x : Real) => Re(cnj(f(x)) * g(x))), real_integral(UNIV, (x : Real) => Im(cnj(f(x)) * g(x)))))")))
 }
-
-///|
-let r_inprod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("r_inprod")
 
 ///|
 /// `r_inprod`
 pub fn r_inprod() -> @kernel.Thm {
-  r_inprod_c.get()
+  thm_store.get("r_inprod")
 }
 
 ///|
@@ -97,16 +91,13 @@ fn step_5() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([@meson.meson(@list.List([]), @term_syntax.parse_term("((A : Bool) && (B : Bool) && (C : Bool) → (Q : Bool)) == (C → A && B → Q)")), @topology.image_lift_real_interval()]))
   let t4 = @simp.rewrite_tac(@list.List([@realanalysis.has_real_frechet_derivative_within()]))
   let t31 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4), t5), t11), t17), t29), t30)
-  frechet_real_derivative_unique_within_closed_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : Real, ∀ f'' : Real, ∀ x : Real, ∀ a : Real, ∀ b : Real, a < b && IN(x, real_interval([(a, b)])) && has_real_derivative(f, f', within(atreal(x), real_interval([(a, b)]))) && has_real_derivative(f, f'', within(atreal(x), real_interval([(a, b)]))) → f' == f''"), t31))
+  thm_store.set("FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ f' : Real, ∀ f'' : Real, ∀ x : Real, ∀ a : Real, ∀ b : Real, a < b && IN(x, real_interval([(a, b)])) && has_real_derivative(f, f', within(atreal(x), real_interval([(a, b)]))) && has_real_derivative(f, f'', within(atreal(x), real_interval([(a, b)]))) → f' == f''"), t31))
 }
-
-///|
-let frechet_real_derivative_unique_within_closed_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL")
 
 ///|
 /// `FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL`
 pub fn frechet_real_derivative_unique_within_closed_interval() -> @kernel.Thm {
-  frechet_real_derivative_unique_within_closed_interval_c.get()
+  thm_store.get("FRECHET_REAL_DERIVATIVE_UNIQUE_WITHIN_CLOSED_INTERVAL")
 }
 
 ///|
@@ -115,31 +106,25 @@ fn step_6() -> Unit raise {
   let t34 = @simp.rewrite_tac(@list.List([@realanalysis.real_negligible_empty()]))
   let t35 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x32 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("cfun_zero", x32), @simp.rewrite_tac(@list.List([@cfunspace.cfun_zero(), @cfunspace.k_thm()]))), (x33 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @q.exists_tac("({} : (Real) -> Bool)", x33)), t34)
   let t36 = @tactics.prove(@term_syntax.parse_term("∃ f : (Real) -> Cart[Real, 2], ∃ k : (Real) -> Bool, real_negligible(k) && (∀ x : Real, !IN(x, k) → f(x) == Cx(real_of_num(0)))"), t35)
-  cfun_almost_zero_c.set(@nums.new_specification(@list.List(["cfun_almost_zero"]))(t36))
+  thm_store.set("cfun_almost_zero", @nums.new_specification(@list.List(["cfun_almost_zero"]))(t36))
 }
-
-///|
-let cfun_almost_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cfun_almost_zero")
 
 ///|
 /// `cfun_almost_zero`
 pub fn cfun_almost_zero() -> @kernel.Thm {
-  cfun_almost_zero_c.get()
+  thm_store.get("cfun_almost_zero")
 }
 
 ///|
 /// is_almost_zero
 fn step_7() -> Unit raise {
-  is_almost_zero_c.set(@pair.new_definition(@term_syntax.parse_term("(is_almost_zero1 : ((Real) -> Cart[Real, 2]) -> Bool)((f : (Real) -> Cart[Real, 2])) == (∀ a : Real, ∀ b : Real, ∃ k : (Real) -> Bool, real_negligible(k) && (∀ x : Real, IN(x, DIFF(real_interval([(a, b)]), k)) → f(x) == Cx(real_of_num(0))))")))
+  thm_store.set("is_almost_zero", @pair.new_definition(@term_syntax.parse_term("(is_almost_zero1 : ((Real) -> Cart[Real, 2]) -> Bool)((f : (Real) -> Cart[Real, 2])) == (∀ a : Real, ∀ b : Real, ∃ k : (Real) -> Bool, real_negligible(k) && (∀ x : Real, IN(x, DIFF(real_interval([(a, b)]), k)) → f(x) == Cx(real_of_num(0))))")))
 }
-
-///|
-let is_almost_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_almost_zero")
 
 ///|
 /// `is_almost_zero`
 pub fn is_almost_zero() -> @kernel.Thm {
-  is_almost_zero_c.get()
+  thm_store.get("is_almost_zero")
 }
 
 ///|
@@ -163,32 +148,26 @@ fn step_8() -> Unit raise {
   let t38 = @list.List([@simp.asm_simp_tac(@list.List([@realanalysis.has_real_integral_null()])), @tactics.all_tac])
   let t37 = @q.asm_cases_tac("b <= a")
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t37), t38), t42), t44), t45), t46), t47), t48), t50), t51)
-  real_integra_zero_subintervals_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, real_of_num(0) <= f(x)) && has_real_integral(f, real_of_num(0), UNIV) → (∀ a : Real, ∀ b : Real, has_real_integral(f, real_of_num(0), real_interval([(a, b)])))"), t52))
+  thm_store.set("REAL_INTEGRA_ZERO_SUBINTERVALS", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, (∀ x : Real, real_of_num(0) <= f(x)) && has_real_integral(f, real_of_num(0), UNIV) → (∀ a : Real, ∀ b : Real, has_real_integral(f, real_of_num(0), real_interval([(a, b)])))"), t52))
 }
-
-///|
-let real_integra_zero_subintervals_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTEGRA_ZERO_SUBINTERVALS")
 
 ///|
 /// `REAL_INTEGRA_ZERO_SUBINTERVALS`
 pub fn real_integra_zero_subintervals() -> @kernel.Thm {
-  real_integra_zero_subintervals_c.get()
+  thm_store.get("REAL_INTEGRA_ZERO_SUBINTERVALS")
 }
 
 ///|
 /// REAL_POW2_0
 fn step_9() -> Unit raise {
   let t53 = @bool.spec(@term_syntax.parse_term("real_of_num(0)"), @real.real_sos_eq_0())
-  real_pow2_0_c.set(@simp.rewrite_rule(@list.List([@realax.real_add_lid(), @real.real_pow_zero(), @calc_num.arith()]))(t53))
+  thm_store.set("REAL_POW2_0", @simp.rewrite_rule(@list.List([@realax.real_add_lid(), @real.real_pow_zero(), @calc_num.arith()]))(t53))
 }
-
-///|
-let real_pow2_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POW2_0")
 
 ///|
 /// `REAL_POW2_0`
 pub fn real_pow2_0() -> @kernel.Thm {
-  real_pow2_0_c.get()
+  thm_store.get("REAL_POW2_0")
 }
 
 ///|
@@ -282,16 +261,13 @@ fn step_10() -> Unit raise {
   let t55 = @tactics.repeat_tac(@tactics.strip_tac)
   let t54 = @equal.gsym(@complexes.cx_pow())
   let t128 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sq_integrable(), r_inprod(), r_inprod(), @complexes.re_cx(), @complexes.im_cx(), @equal.gsym(@complexes.cx_def()), @complexes.complex_mul_cnj(), t54, @realanalysis.real_integral_0(), @complexes.cx_inj()])), t55), @tactics.eq_tac), t110), t111), t112), t113), t114), t118), t119), t120), t127)
-  rinprod_almost_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], IN(f, sq_integrable) → (r_inprod(f, f) == Cx(real_of_num(0))) == is_almost_zero1(f)"), t128))
+  thm_store.set("RINPROD_ALMOST_ZERO", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], IN(f, sq_integrable) → (r_inprod(f, f) == Cx(real_of_num(0))) == is_almost_zero1(f)"), t128))
 }
-
-///|
-let rinprod_almost_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RINPROD_ALMOST_ZERO")
 
 ///|
 /// `RINPROD_ALMOST_ZERO`
 pub fn rinprod_almost_zero() -> @kernel.Thm {
-  rinprod_almost_zero_c.get()
+  thm_store.get("RINPROD_ALMOST_ZERO")
 }
 
 ///|
@@ -329,77 +305,62 @@ fn step_11() -> Unit raise {
   let t130 = @tactics.match_mp_tac(@realanalysis.real_integral_unique())
   let t129 = @tactics.repeat_tac(@tactics.strip_tac)
   let t158 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([r_inprod(), @complexes.complex_eq(), @complexes.cx_def(), @complexes.re(), @complexes.im()])), t129), t130), t131), t132), t156), t157)
-  alomst_zero_zero_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], is_almost_zero1(f) → r_inprod(g, f) == Cx(real_of_num(0))"), t158))
+  thm_store.set("ALOMST_ZERO_ZERO", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], is_almost_zero1(f) → r_inprod(g, f) == Cx(real_of_num(0))"), t158))
 }
-
-///|
-let alomst_zero_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALOMST_ZERO_ZERO")
 
 ///|
 /// `ALOMST_ZERO_ZERO`
 pub fn alomst_zero_zero() -> @kernel.Thm {
-  alomst_zero_zero_c.get()
+  thm_store.get("ALOMST_ZERO_ZERO")
 }
 
 ///|
 /// RINPROD_ZERO_EQ
 fn step_12() -> Unit raise {
   let t159 = @meson.meson_tac(@list.List([alomst_zero_zero(), rinprod_almost_zero()]))
-  rinprod_zero_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Real) -> Cart[Real, 2], ∀ y : (Real) -> Cart[Real, 2], IN(x, sq_integrable) && r_inprod(x, x) == Cx(real_of_num(0)) → r_inprod(y, x) == Cx(real_of_num(0))"), t159))
+  thm_store.set("RINPROD_ZERO_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : (Real) -> Cart[Real, 2], ∀ y : (Real) -> Cart[Real, 2], IN(x, sq_integrable) && r_inprod(x, x) == Cx(real_of_num(0)) → r_inprod(y, x) == Cx(real_of_num(0))"), t159))
 }
-
-///|
-let rinprod_zero_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RINPROD_ZERO_EQ")
 
 ///|
 /// `RINPROD_ZERO_EQ`
 pub fn rinprod_zero_eq() -> @kernel.Thm {
-  rinprod_zero_eq_c.get()
+  thm_store.get("RINPROD_ZERO_EQ")
 }
 
 ///|
 /// SQ_RULE
 fn step_13() -> Unit raise {
-  sq_rule_c.set(@calc_rat.real_field(@term_syntax.parse_term("pow((a : Real) + (b : Real), 2) == pow(a, 2) + (pow(b, 2) + real_of_num(2) * (a * b))")))
+  thm_store.set("SQ_RULE", @calc_rat.real_field(@term_syntax.parse_term("pow((a : Real) + (b : Real), 2) == pow(a, 2) + (pow(b, 2) + real_of_num(2) * (a * b))")))
 }
-
-///|
-let sq_rule_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQ_RULE")
 
 ///|
 /// `SQ_RULE`
 pub fn sq_rule() -> @kernel.Thm {
-  sq_rule_c.get()
+  thm_store.get("SQ_RULE")
 }
 
 ///|
 /// SQ_RULE_SUB
 fn step_14() -> Unit raise {
-  sq_rule_sub_c.set(@calc_rat.real_field(@term_syntax.parse_term("pow((a : Real) - (b : Real), 2) == pow(a, 2) + (pow(b, 2) - real_of_num(2) * (a * b))")))
+  thm_store.set("SQ_RULE_SUB", @calc_rat.real_field(@term_syntax.parse_term("pow((a : Real) - (b : Real), 2) == pow(a, 2) + (pow(b, 2) - real_of_num(2) * (a * b))")))
 }
-
-///|
-let sq_rule_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQ_RULE_SUB")
 
 ///|
 /// `SQ_RULE_SUB`
 pub fn sq_rule_sub() -> @kernel.Thm {
-  sq_rule_sub_c.get()
+  thm_store.get("SQ_RULE_SUB")
 }
 
 ///|
 /// ABS_POW_2
 fn step_15() -> Unit raise {
-  abs_pow_2_c.set(@meson.meson(@list.List([@real.real_abs_refl(), @real.real_le_pow_2()]), @term_syntax.parse_term("∀ x : Real, abs(pow(x, 2)) == pow(x, 2)")))
+  thm_store.set("ABS_POW_2", @meson.meson(@list.List([@real.real_abs_refl(), @real.real_le_pow_2()]), @term_syntax.parse_term("∀ x : Real, abs(pow(x, 2)) == pow(x, 2)")))
 }
-
-///|
-let abs_pow_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABS_POW_2")
 
 ///|
 /// `ABS_POW_2`
 pub fn abs_pow_2() -> @kernel.Thm {
-  abs_pow_2_c.get()
+  thm_store.get("ABS_POW_2")
 }
 
 ///|
@@ -434,16 +395,13 @@ fn step_16() -> Unit raise {
   let t189 = @list.List([@simp.asm_simp_tac(@list.List([@cfunspace.cfun_smul_v1(), @realanalysis.real_measurable_on_lmul(), @complexes.re(), @complexes.complex_mul(), @realanalysis.real_measurable_on_sub()])), t188, t187, t186, t185, t184])
   let t160 = @tactics.repeat_tac(@tactics.strip_tac)
   let t190 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@cfunspace.is_cfun_subspace(), sq_integrable(), complex_measurable(), @cfunspace.cfun_zero(), @cfunspace.k_thm(), @complexes.re_cx(), @complexes.im_cx(), @realanalysis.real_measurable_on_0(), @complexes.complex_norm_0(), @real.real_pow_zero(), @calc_num.arith(), @realanalysis.real_integrable_0()])), t160), t189)
-  sq_integrable_subspace_c.set(@tactics.prove(@term_syntax.parse_term("is_cfun_subspace(sq_integrable)"), t190))
+  thm_store.set("SQ_INTEGRABLE_SUBSPACE", @tactics.prove(@term_syntax.parse_term("is_cfun_subspace(sq_integrable)"), t190))
 }
-
-///|
-let sq_integrable_subspace_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQ_INTEGRABLE_SUBSPACE")
 
 ///|
 /// `SQ_INTEGRABLE_SUBSPACE`
 pub fn sq_integrable_subspace() -> @kernel.Thm {
-  sq_integrable_subspace_c.get()
+  thm_store.get("SQ_INTEGRABLE_SUBSPACE")
 }
 
 ///|
@@ -454,16 +412,13 @@ fn step_17() -> Unit raise {
   let t192 = @tactics.repeat_tac(@tactics.strip_tac)
   let t191 = @equal.gsym(@complexes.cx_def())
   let t195 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sq_integrable(), @complexes.real_v1(), r_inprod(), @complexes.complex_mul_cnj(), @complexes.re_cx(), @complexes.im_cx(), @equal.gsym(@complexes.cx_pow()), @complexes.re(), @complexes.im(), @realanalysis.real_integral_0(), t191, @cfunspace.real_of_complex_cx()])), t192), t193), t194)
-  rinprod_self_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], IN(f, sq_integrable) → real(r_inprod(f, f)) && real_of_num(0) <= real_of_complex(r_inprod(f, f))"), t195))
+  thm_store.set("RINPROD_SELF_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], IN(f, sq_integrable) → real(r_inprod(f, f)) && real_of_num(0) <= real_of_complex(r_inprod(f, f))"), t195))
 }
-
-///|
-let rinprod_self_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RINPROD_SELF_POS")
 
 ///|
 /// `RINPROD_SELF_POS`
 pub fn rinprod_self_pos() -> @kernel.Thm {
-  rinprod_self_pos_c.get()
+  thm_store.get("RINPROD_SELF_POS")
 }
 
 ///|
@@ -503,16 +458,13 @@ fn step_18() -> Unit raise {
   let t197 = @simp.rewrite_tac(@list.List([@pair.pair_eq()]))
   let t196 = @tactics.repeat_tac(@tactics.strip_tac)
   let t227 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sq_integrable(), complex_measurable(), @complexes.re(), @complexes.im(), @complexes.cnj(), @complexes.complex_sqnorm(), r_inprod(), @complexes.complex_mul()])), t196), @tactics.ap_term_tac), t197), t198), t199), t203), t211), t215), t223), t225), @tactics.ap_term_tac), t226), @calc_rat.real_arith_tac)
-  rinprod_cnj_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], IN(f, sq_integrable) && IN(g, sq_integrable) → cnj(r_inprod(f, g)) == r_inprod(g, f)"), t227))
+  thm_store.set("RINPROD_CNJ", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], IN(f, sq_integrable) && IN(g, sq_integrable) → cnj(r_inprod(f, g)) == r_inprod(g, f)"), t227))
 }
-
-///|
-let rinprod_cnj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RINPROD_CNJ")
 
 ///|
 /// `RINPROD_CNJ`
 pub fn rinprod_cnj() -> @kernel.Thm {
-  rinprod_cnj_c.get()
+  thm_store.get("RINPROD_CNJ")
 }
 
 ///|
@@ -583,16 +535,13 @@ fn step_19() -> Unit raise {
   let t229 = @simp.rewrite_tac(@list.List([@pair.pair_eq()]))
   let t228 = @tactics.repeat_tac(@tactics.strip_tac)
   let t288 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sq_integrable(), complex_measurable(), @cfunspace.cfun_smul_v1(), @complexes.re(), @complexes.im(), @complexes.cnj(), @complexes.complex_sqnorm(), r_inprod(), @complexes.complex_mul()])), t228), @tactics.ap_term_tac), t229), t233), t241), t245), t253), t257), t265), t269), t277), t281), t282), t284), t286), t287)
-  rinprod_rsmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(f, sq_integrable) && IN(g, sq_integrable) → r_inprod(f, cfun_smul(a, g)) == a * r_inprod(f, g)"), t288))
+  thm_store.set("RINPROD_RSMUL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], ∀ a : Cart[Real, 2], IN(f, sq_integrable) && IN(g, sq_integrable) → r_inprod(f, cfun_smul(a, g)) == a * r_inprod(f, g)"), t288))
 }
-
-///|
-let rinprod_rsmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RINPROD_RSMUL")
 
 ///|
 /// `RINPROD_RSMUL`
 pub fn rinprod_rsmul() -> @kernel.Thm {
-  rinprod_rsmul_c.get()
+  thm_store.get("RINPROD_RSMUL")
 }
 
 ///|
@@ -716,16 +665,13 @@ fn step_20() -> Unit raise {
   let t290 = @tactics.repeat_tac(@tactics.strip_tac)
   let t289 = @equal.gsym(@realax.real_sub())
   let t398 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sq_integrable(), complex_measurable(), @cfunspace.cfun_add_thm(), @complexes.re(), @complexes.im(), @complexes.cnj(), @complexes.complex_sqnorm(), r_inprod(), @complexes.complex_mul(), @complexes.re_add(), @complexes.im_add(), @equal.gsym(@real.real_neg_lmul()), @real.real_sub_rneg(), @real.real_add_rdistrib(), t289, @complexes.complex_add()])), t290), @tactics.ap_term_tac), t291), t295), t303), t307), t315), t319), t327), t331), t339), t343), t351), t355), t363), t367), t375), t379), t387), t391), t392), t394), t396), t397)
-  rinprod_ladd_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], ∀ z : (Real) -> Cart[Real, 2], IN(f, sq_integrable) && IN(g, sq_integrable) && IN(z, sq_integrable) → r_inprod(f + g, z) == r_inprod(f, z) + r_inprod(g, z)"), t398))
+  thm_store.set("RINPROD_LADD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Cart[Real, 2], ∀ g : (Real) -> Cart[Real, 2], ∀ z : (Real) -> Cart[Real, 2], IN(f, sq_integrable) && IN(g, sq_integrable) && IN(z, sq_integrable) → r_inprod(f + g, z) == r_inprod(f, z) + r_inprod(g, z)"), t398))
 }
-
-///|
-let rinprod_ladd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RINPROD_LADD")
 
 ///|
 /// `RINPROD_LADD`
 pub fn rinprod_ladd() -> @kernel.Thm {
-  rinprod_ladd_c.get()
+  thm_store.get("RINPROD_LADD")
 }
 
 ///|
@@ -734,16 +680,13 @@ fn step_21() -> Unit raise {
   let t400 = @simp.asm_simp_tac(@list.List([rinprod_ladd(), rinprod_rsmul(), rinprod_rsmul(), rinprod_zero_eq(), rinprod_cnj(), rinprod_self_pos(), sq_integrable_subspace()]))
   let t399 = @tactics.repeat_tac(@tactics.strip_tac)
   let t401 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@cfunspace.is_inner_space()])), t399), t400)
-  sq_integrable_inner_space_c.set(@tactics.prove(@term_syntax.parse_term("is_inner_space((sq_integrable, r_inprod))"), t401))
+  thm_store.set("SQ_INTEGRABLE_INNER_SPACE", @tactics.prove(@term_syntax.parse_term("is_inner_space((sq_integrable, r_inprod))"), t401))
 }
-
-///|
-let sq_integrable_inner_space_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQ_INTEGRABLE_INNER_SPACE")
 
 ///|
 /// `SQ_INTEGRABLE_INNER_SPACE`
 pub fn sq_integrable_inner_space() -> @kernel.Thm {
-  sq_integrable_inner_space_c.get()
+  thm_store.get("SQ_INTEGRABLE_INNER_SPACE")
 }
 
 ///|

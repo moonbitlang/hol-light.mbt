@@ -1,63 +1,54 @@
 // Translated from upstream EC/edmont.ml; edit this file directly.
 
 ///|
-/// mcurve_of_ecurve
-fn step_1() -> Unit raise {
-  mcurve_of_ecurve_c.set(@define.define_(@term_syntax.parse_term("(mcurve_of_ecurve : ((Ring[A], A, A), A) -> (Ring[A], A, A))(((f : Ring[A]), (a : A), (d : A)), (c : A)) == (f, ring_div(f, ring_mul(f, ring_of_num(f, 2), ring_add(f, a, d)), ring_sub(f, a, d)), ring_div(f, ring_div(f, ring_of_num(f, 4), ring_sub(f, a, d)), ring_pow(f, c, 2)))")))
-}
+let thm_store : @theory.Store = @theory.store("EC/edmont")
 
 ///|
-let mcurve_of_ecurve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mcurve_of_ecurve")
+/// mcurve_of_ecurve
+fn step_1() -> Unit raise {
+  thm_store.set("mcurve_of_ecurve", @define.define_(@term_syntax.parse_term("(mcurve_of_ecurve : ((Ring[A], A, A), A) -> (Ring[A], A, A))(((f : Ring[A]), (a : A), (d : A)), (c : A)) == (f, ring_div(f, ring_mul(f, ring_of_num(f, 2), ring_add(f, a, d)), ring_sub(f, a, d)), ring_div(f, ring_div(f, ring_of_num(f, 4), ring_sub(f, a, d)), ring_pow(f, c, 2)))")))
+}
 
 ///|
 /// `mcurve_of_ecurve`
 pub fn mcurve_of_ecurve() -> @kernel.Thm {
-  mcurve_of_ecurve_c.get()
+  thm_store.get("mcurve_of_ecurve")
 }
 
 ///|
 /// montgomery_of_edwards
 fn step_2() -> Unit raise {
-  montgomery_of_edwards_c.set(@define.define_(@term_syntax.parse_term("(montgomery_of_edwards : (Ring[A], A, (A, A)) -> Option[(A, A)])((f : Ring[A]), (c : A), ((x : A), (y : A))) == (if (x, y) == (ring_0(f), ring_1(f)) { NONE } else { if (x, y) == (ring_0(f), ring_neg(f, ring_1(f))) { SOME((ring_0(f), ring_0(f))) } else { SOME((ring_div(f, ring_add(f, ring_1(f), y), ring_sub(f, ring_1(f), y)), ring_mul(f, c, ring_div(f, ring_add(f, ring_1(f), y), ring_mul(f, x, ring_sub(f, ring_1(f), y)))))) } })")))
+  thm_store.set("montgomery_of_edwards", @define.define_(@term_syntax.parse_term("(montgomery_of_edwards : (Ring[A], A, (A, A)) -> Option[(A, A)])((f : Ring[A]), (c : A), ((x : A), (y : A))) == (if (x, y) == (ring_0(f), ring_1(f)) { NONE } else { if (x, y) == (ring_0(f), ring_neg(f, ring_1(f))) { SOME((ring_0(f), ring_0(f))) } else { SOME((ring_div(f, ring_add(f, ring_1(f), y), ring_sub(f, ring_1(f), y)), ring_mul(f, c, ring_div(f, ring_add(f, ring_1(f), y), ring_mul(f, x, ring_sub(f, ring_1(f), y)))))) } })")))
 }
-
-///|
-let montgomery_of_edwards_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("montgomery_of_edwards")
 
 ///|
 /// `montgomery_of_edwards`
 pub fn montgomery_of_edwards() -> @kernel.Thm {
-  montgomery_of_edwards_c.get()
+  thm_store.get("montgomery_of_edwards")
 }
 
 ///|
 /// ecurve_of_mcurve
 fn step_3() -> Unit raise {
-  ecurve_of_mcurve_c.set(@define.define_(@term_syntax.parse_term("(ecurve_of_mcurve : ((Ring[A], A, A), A) -> (Ring[A], A, A))(((f : Ring[A]), (A : A), (B : A)), (c : A)) == (f, ring_div(f, ring_div(f, ring_add(f, A, ring_of_num(f, 2)), B), ring_pow(f, c, 2)), ring_div(f, ring_div(f, ring_sub(f, A, ring_of_num(f, 2)), B), ring_pow(f, c, 2)))")))
+  thm_store.set("ecurve_of_mcurve", @define.define_(@term_syntax.parse_term("(ecurve_of_mcurve : ((Ring[A], A, A), A) -> (Ring[A], A, A))(((f : Ring[A]), (A : A), (B : A)), (c : A)) == (f, ring_div(f, ring_div(f, ring_add(f, A, ring_of_num(f, 2)), B), ring_pow(f, c, 2)), ring_div(f, ring_div(f, ring_sub(f, A, ring_of_num(f, 2)), B), ring_pow(f, c, 2)))")))
 }
-
-///|
-let ecurve_of_mcurve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ecurve_of_mcurve")
 
 ///|
 /// `ecurve_of_mcurve`
 pub fn ecurve_of_mcurve() -> @kernel.Thm {
-  ecurve_of_mcurve_c.get()
+  thm_store.get("ecurve_of_mcurve")
 }
 
 ///|
 /// edwards_of_montgomery
 fn step_4() -> Unit raise {
-  edwards_of_montgomery_c.set(@define.define_(@term_syntax.parse_term("(edwards_of_montgomery : (Ring[A], A, Option[(A, A)]) -> (A, A))((f : Ring[A]), (c : A), NONE) == (ring_0(f), ring_1(f)) && edwards_of_montgomery(f, c, SOME(((x : A), (y : A)))) == (if (x, y) == (ring_0(f), ring_0(f)) { (ring_0(f), ring_neg(f, ring_1(f))) } else { (ring_mul(f, c, ring_div(f, x, y)), ring_div(f, ring_sub(f, x, ring_of_num(f, 1)), ring_add(f, x, ring_of_num(f, 1)))) })")))
+  thm_store.set("edwards_of_montgomery", @define.define_(@term_syntax.parse_term("(edwards_of_montgomery : (Ring[A], A, Option[(A, A)]) -> (A, A))((f : Ring[A]), (c : A), NONE) == (ring_0(f), ring_1(f)) && edwards_of_montgomery(f, c, SOME(((x : A), (y : A)))) == (if (x, y) == (ring_0(f), ring_0(f)) { (ring_0(f), ring_neg(f, ring_1(f))) } else { (ring_mul(f, c, ring_div(f, x, y)), ring_div(f, ring_sub(f, x, ring_of_num(f, 1)), ring_add(f, x, ring_of_num(f, 1)))) })")))
 }
-
-///|
-let edwards_of_montgomery_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards_of_montgomery")
 
 ///|
 /// `edwards_of_montgomery`
 pub fn edwards_of_montgomery() -> @kernel.Thm {
-  edwards_of_montgomery_c.get()
+  thm_store.get("edwards_of_montgomery")
 }
 
 ///|
@@ -66,16 +57,13 @@ fn step_5() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([mcurve_of_ecurve(), ecurve_of_mcurve(), @pair.pair_eq()]))
   let t1 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t1), t2), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  ecurve_of_mcurve_of_ecurve_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(a == d) → ecurve_of_mcurve(mcurve_of_ecurve((f, a, d), c), c) == (f, a, d)"), t3))
+  thm_store.set("ECURVE_OF_MCURVE_OF_ECURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(a == d) → ecurve_of_mcurve(mcurve_of_ecurve((f, a, d), c), c) == (f, a, d)"), t3))
 }
-
-///|
-let ecurve_of_mcurve_of_ecurve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ECURVE_OF_MCURVE_OF_ECURVE")
 
 ///|
 /// `ECURVE_OF_MCURVE_OF_ECURVE`
 pub fn ecurve_of_mcurve_of_ecurve() -> @kernel.Thm {
-  ecurve_of_mcurve_of_ecurve_c.get()
+  thm_store.get("ECURVE_OF_MCURVE_OF_ECURVE")
 }
 
 ///|
@@ -84,16 +72,13 @@ fn step_6() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([mcurve_of_ecurve(), ecurve_of_mcurve(), @pair.pair_eq()]))
   let t4 = @tactics.repeat_tac(@tactics.strip_tac)
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t4), t5), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  mcurve_of_ecurve_of_mcurve_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ A : A, ∀ B : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(A, ring_carrier(f)) && IN(B, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(B == ring_0(f)) → mcurve_of_ecurve(ecurve_of_mcurve((f, A, B), c), c) == (f, A, B)"), t6))
+  thm_store.set("MCURVE_OF_ECURVE_OF_MCURVE", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ A : A, ∀ B : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(A, ring_carrier(f)) && IN(B, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(B == ring_0(f)) → mcurve_of_ecurve(ecurve_of_mcurve((f, A, B), c), c) == (f, A, B)"), t6))
 }
-
-///|
-let mcurve_of_ecurve_of_mcurve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MCURVE_OF_ECURVE_OF_MCURVE")
 
 ///|
 /// `MCURVE_OF_ECURVE_OF_MCURVE`
 pub fn mcurve_of_ecurve_of_mcurve() -> @kernel.Thm {
-  mcurve_of_ecurve_of_mcurve_c.get()
+  thm_store.get("MCURVE_OF_ECURVE_OF_MCURVE")
 }
 
 ///|
@@ -112,16 +97,13 @@ fn step_7() -> Unit raise {
   let t8 = @simp.rewrite_tac(@list.List([@montgomery.montgomery_strongly_nonsingular(), mcurve_of_ecurve()]))
   let t7 = @tactics.repeat_tac(@tactics.strip_tac)
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t7), t8), t9), t10), t11), t13), @tactics.eq_tac), t14), t16), t17), t18), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  mcurve_of_ecurve_strongly_nonsingular_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) → montgomery_strongly_nonsingular(mcurve_of_ecurve((f, a, d), c)) == !(∃ z : A, IN(z, ring_carrier(f)) && ring_pow(f, z, 2) == ring_mul(f, a, d))"), t19))
+  thm_store.set("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) → montgomery_strongly_nonsingular(mcurve_of_ecurve((f, a, d), c)) == !(∃ z : A, IN(z, ring_carrier(f)) && ring_pow(f, z, 2) == ring_mul(f, a, d))"), t19))
 }
-
-///|
-let mcurve_of_ecurve_strongly_nonsingular_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ")
 
 ///|
 /// `MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ`
 pub fn mcurve_of_ecurve_strongly_nonsingular_eq() -> @kernel.Thm {
-  mcurve_of_ecurve_strongly_nonsingular_eq_c.get()
+  thm_store.get("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR_EQ")
 }
 
 ///|
@@ -130,16 +112,13 @@ fn step_8() -> Unit raise {
   let t21 = @simp.rewrite_tac(@list.List([@montgomery.montgomery_nonsingular(), mcurve_of_ecurve()]))
   let t20 = @tactics.repeat_tac(@tactics.strip_tac)
   let t22 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t20), t21), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  mcurve_of_ecurve_nonsingular_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) → montgomery_nonsingular(mcurve_of_ecurve((f, a, d), c)) == (!(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)))"), t22))
+  thm_store.set("MCURVE_OF_ECURVE_NONSINGULAR_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) → montgomery_nonsingular(mcurve_of_ecurve((f, a, d), c)) == (!(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)))"), t22))
 }
-
-///|
-let mcurve_of_ecurve_nonsingular_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MCURVE_OF_ECURVE_NONSINGULAR_EQ")
 
 ///|
 /// `MCURVE_OF_ECURVE_NONSINGULAR_EQ`
 pub fn mcurve_of_ecurve_nonsingular_eq() -> @kernel.Thm {
-  mcurve_of_ecurve_nonsingular_eq_c.get()
+  thm_store.get("MCURVE_OF_ECURVE_NONSINGULAR_EQ")
 }
 
 ///|
@@ -174,16 +153,13 @@ fn step_9() -> Unit raise {
   let t24 = @tactics.repeat_tac(@tactics.gen_tac)
   let t23 = @simp.rewrite_tac(@list.List([@misc.field_char_not2()]))
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([mcurve_of_ecurve_strongly_nonsingular_eq()])), t23), t24), t31), t32), t33), @tactics.disch_tac), t38), t39), t40), @tactics.strip_tac), t41), t42), t43), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  mcurve_of_ecurve_strongly_nonsingular_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(a == ring_0(f)) && !(d == ring_0(f)) && edwards_nonsingular((f, a, d)) → montgomery_strongly_nonsingular(mcurve_of_ecurve((f, a, d), c))"), t44))
+  thm_store.set("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(a == ring_0(f)) && !(d == ring_0(f)) && edwards_nonsingular((f, a, d)) → montgomery_strongly_nonsingular(mcurve_of_ecurve((f, a, d), c))"), t44))
 }
-
-///|
-let mcurve_of_ecurve_strongly_nonsingular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR")
 
 ///|
 /// `MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR`
 pub fn mcurve_of_ecurve_strongly_nonsingular() -> @kernel.Thm {
-  mcurve_of_ecurve_strongly_nonsingular_c.get()
+  thm_store.get("MCURVE_OF_ECURVE_STRONGLY_NONSINGULAR")
 }
 
 ///|
@@ -197,16 +173,13 @@ fn step_10() -> Unit raise {
   let t46 = @tactics.match_mp_tac(@montgomery.montgomery_strongly_nonsingular_imp_nonsingular())
   let t45 = @simp.rewrite_tac(@list.List([mcurve_of_ecurve()]))
   let t52 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t45), t46), t47), t48), t49), t50), t51)
-  mcurve_of_ecurve_nonsingular_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(a == ring_0(f)) && !(d == ring_0(f)) && edwards_nonsingular((f, a, d)) → montgomery_nonsingular(mcurve_of_ecurve((f, a, d), c))"), t52))
+  thm_store.set("MCURVE_OF_ECURVE_NONSINGULAR", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(c == ring_0(f)) && !(a == ring_0(f)) && !(d == ring_0(f)) && edwards_nonsingular((f, a, d)) → montgomery_nonsingular(mcurve_of_ecurve((f, a, d), c))"), t52))
 }
-
-///|
-let mcurve_of_ecurve_nonsingular_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MCURVE_OF_ECURVE_NONSINGULAR")
 
 ///|
 /// `MCURVE_OF_ECURVE_NONSINGULAR`
 pub fn mcurve_of_ecurve_nonsingular() -> @kernel.Thm {
-  mcurve_of_ecurve_nonsingular_c.get()
+  thm_store.get("MCURVE_OF_ECURVE_NONSINGULAR")
 }
 
 ///|
@@ -241,16 +214,13 @@ fn step_11() -> Unit raise {
   let t59 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t58, t57, t56, t55, t54]))
   let t53 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
   let t77 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t53), t59), t60), t67), t68), t69), t70), t76)
-  montgomery_of_edwards_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(c == ring_0(f)) && edwards_curve((f, a, d), p) → montgomery_curve(mcurve_of_ecurve((f, a, d), c), montgomery_of_edwards(f, c, p))"), t77))
+  thm_store.set("MONTGOMERY_OF_EDWARDS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(c == ring_0(f)) && edwards_curve((f, a, d), p) → montgomery_curve(mcurve_of_ecurve((f, a, d), c), montgomery_of_edwards(f, c, p))"), t77))
 }
-
-///|
-let montgomery_of_edwards_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_OF_EDWARDS")
 
 ///|
 /// `MONTGOMERY_OF_EDWARDS`
 pub fn montgomery_of_edwards_v1() -> @kernel.Thm {
-  montgomery_of_edwards_v1_c.get()
+  thm_store.get("MONTGOMERY_OF_EDWARDS")
 }
 
 ///|
@@ -283,16 +253,13 @@ fn step_12() -> Unit raise {
   let t84 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t83, t82, t81, t80, t79]))
   let t78 = @simp.rewrite_tac(@list.List([@pair.forall_pair_thm()]))
   let t100 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@misc.field_char_not2()])), t78), t84), t85), t92), t93), t94), t99)
-  edwards_of_montgomery_of_edwards_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(c == ring_0(f)) && edwards_curve((f, a, d), p) → edwards_of_montgomery(f, c, montgomery_of_edwards(f, c, p)) == p"), t100))
+  thm_store.set("EDWARDS_OF_MONTGOMERY_OF_EDWARDS", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(c == ring_0(f)) && edwards_curve((f, a, d), p) → edwards_of_montgomery(f, c, montgomery_of_edwards(f, c, p)) == p"), t100))
 }
-
-///|
-let edwards_of_montgomery_of_edwards_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_OF_MONTGOMERY_OF_EDWARDS")
 
 ///|
 /// `EDWARDS_OF_MONTGOMERY_OF_EDWARDS`
 pub fn edwards_of_montgomery_of_edwards() -> @kernel.Thm {
-  edwards_of_montgomery_of_edwards_c.get()
+  thm_store.get("EDWARDS_OF_MONTGOMERY_OF_EDWARDS")
 }
 
 ///|
@@ -364,16 +331,13 @@ fn step_13() -> Unit raise {
   let t102 = @term_syntax.parse_term("(B : A)")
   let t103 = @term_syntax.parse_term("(A : A)")
   let t156 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t103, t102, t101])), t104), t105), @tactics.conj_tac), t111), t112), @tactics.strip_tac), @class.cond_cases_tac), t113), t115), t116), t117), t137), t138), t145), t146), t151), t152), @tactics.conj_tac), @list.List([@ringtheory.field_tac, @tactics.all_tac])), t153), t154), t155), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  edwards_of_montgomery_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ A : A, ∀ B : A, ∀ c : A, ∀ p : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(A, ring_carrier(f)) && IN(B, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(B == ring_0(f)) && !(c == ring_0(f)) && montgomery_strongly_nonsingular((f, A, B)) && edwards_nonsingular(ecurve_of_mcurve((f, A, B), c)) && montgomery_curve((f, A, B), p) → edwards_curve(ecurve_of_mcurve((f, A, B), c), edwards_of_montgomery(f, c, p))"), t156))
+  thm_store.set("EDWARDS_OF_MONTGOMERY", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ A : A, ∀ B : A, ∀ c : A, ∀ p : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(A, ring_carrier(f)) && IN(B, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(B == ring_0(f)) && !(c == ring_0(f)) && montgomery_strongly_nonsingular((f, A, B)) && edwards_nonsingular(ecurve_of_mcurve((f, A, B), c)) && montgomery_curve((f, A, B), p) → edwards_curve(ecurve_of_mcurve((f, A, B), c), edwards_of_montgomery(f, c, p))"), t156))
 }
-
-///|
-let edwards_of_montgomery_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_OF_MONTGOMERY")
 
 ///|
 /// `EDWARDS_OF_MONTGOMERY`
 pub fn edwards_of_montgomery_v1() -> @kernel.Thm {
-  edwards_of_montgomery_v1_c.get()
+  thm_store.get("EDWARDS_OF_MONTGOMERY")
 }
 
 ///|
@@ -437,16 +401,13 @@ fn step_14() -> Unit raise {
   let t158 = @term_syntax.parse_term("(B : A)")
   let t159 = @term_syntax.parse_term("(A : A)")
   let t204 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t159, t158, t157])), t160), t161), t162), t164), @tactics.strip_tac), t165), @list.List([@ringtheory.field_tac, @ringtheory.field_tac, @ringtheory.field_tac, @tactics.all_tac])), t166), t185), t186), t193), t194), t199), t200), @tactics.conj_tac), @list.List([@ringtheory.field_tac, @tactics.all_tac])), t201), t202), t203), @ringtheory.field_tac), @misc.not_ring_char_divides_tac)
-  montgomery_of_edwards_of_montgomery_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ A : A, ∀ B : A, ∀ c : A, ∀ p : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(A, ring_carrier(f)) && IN(B, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(B == ring_0(f)) && !(c == ring_0(f)) && montgomery_strongly_nonsingular((f, A, B)) && edwards_nonsingular(ecurve_of_mcurve((f, A, B), c)) && montgomery_curve((f, A, B), p) → montgomery_of_edwards(f, c, edwards_of_montgomery(f, c, p)) == p"), t204))
+  thm_store.set("MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ A : A, ∀ B : A, ∀ c : A, ∀ p : Option[(A, A)], field(f) && !(ring_char(f) == 2) && IN(A, ring_carrier(f)) && IN(B, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(B == ring_0(f)) && !(c == ring_0(f)) && montgomery_strongly_nonsingular((f, A, B)) && edwards_nonsingular(ecurve_of_mcurve((f, A, B), c)) && montgomery_curve((f, A, B), p) → montgomery_of_edwards(f, c, edwards_of_montgomery(f, c, p)) == p"), t204))
 }
-
-///|
-let montgomery_of_edwards_of_montgomery_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY")
 
 ///|
 /// `MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY`
 pub fn montgomery_of_edwards_of_montgomery() -> @kernel.Thm {
-  montgomery_of_edwards_of_montgomery_c.get()
+  thm_store.get("MONTGOMERY_OF_EDWARDS_OF_MONTGOMERY")
 }
 
 ///|
@@ -479,16 +440,13 @@ fn step_15() -> Unit raise {
   let t209 = @term_syntax.parse_term("(a : A)")
   let t210 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(f : Ring[A])"), t209, t208, t207, t206, t205]))
   let t227 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@pair.forall_pair_thm()])), t210), t211), t218), t219), t220), t221), t222), t223), t224), t225), t226), @ringtheory.field_tac)
-  montgomery_of_edwards_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && edwards_curve((f, a, d), p) → montgomery_of_edwards(f, c, edwards_neg((f, a, d), p)) == montgomery_neg(mcurve_of_ecurve((f, a, d), c), montgomery_of_edwards(f, c, p))"), t227))
+  thm_store.set("MONTGOMERY_OF_EDWARDS_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), field(f) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && edwards_curve((f, a, d), p) → montgomery_of_edwards(f, c, edwards_neg((f, a, d), p)) == montgomery_neg(mcurve_of_ecurve((f, a, d), c), montgomery_of_edwards(f, c, p))"), t227))
 }
-
-///|
-let montgomery_of_edwards_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_OF_EDWARDS_NEG")
 
 ///|
 /// `MONTGOMERY_OF_EDWARDS_NEG`
 pub fn montgomery_of_edwards_neg() -> @kernel.Thm {
-  montgomery_of_edwards_neg_c.get()
+  thm_store.get("MONTGOMERY_OF_EDWARDS_NEG")
 }
 
 ///|
@@ -945,16 +903,13 @@ fn step_16() -> Unit raise {
   }), t573), fn(x574 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise {
     @ringtheory.ring_pull_div_tac(x574.0, x574.1)
   }), t579), t582), t587), @ringtheory.ring_tac)
-  group_isomorphisms_edwards_montgomery_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → group_isomorphisms((edwards_group((f, a, d)), montgomery_group(mcurve_of_ecurve((f, a, d), c))), (montgomery_of_edwards(f, c), edwards_of_montgomery(f, c)))"), t588))
+  thm_store.set("GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → group_isomorphisms((edwards_group((f, a, d)), montgomery_group(mcurve_of_ecurve((f, a, d), c))), (montgomery_of_edwards(f, c), edwards_of_montgomery(f, c)))"), t588))
 }
-
-///|
-let group_isomorphisms_edwards_montgomery_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP")
 
 ///|
 /// `GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP`
 pub fn group_isomorphisms_edwards_montgomery_group() -> @kernel.Thm {
-  group_isomorphisms_edwards_montgomery_group_c.get()
+  thm_store.get("GROUP_ISOMORPHISMS_EDWARDS_MONTGOMERY_GROUP")
 }
 
 ///|
@@ -989,16 +944,13 @@ fn step_17() -> Unit raise {
   let t591 = @term_syntax.parse_term("(a : A)")
   let t592 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : Ring[A])"), t591, t590, t589]), group_isomorphisms_edwards_montgomery_group()))
   let t613 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t592), t593), t594), t596), t600), t601), t602), t609), @tactics.ants_tac), t610), t611), t612), @ringtheory.ring_carrier_tac)
-  montgomery_of_edwards_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), ∀ q : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) → montgomery_of_edwards(f, c, edwards_add((f, a, d), p, q)) == montgomery_add(mcurve_of_ecurve((f, a, d), c), montgomery_of_edwards(f, c, p), montgomery_of_edwards(f, c, q))"), t613))
+  thm_store.set("MONTGOMERY_OF_EDWARDS_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, ∀ p : (A, A), ∀ q : (A, A), field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) && edwards_curve((f, a, d), p) && edwards_curve((f, a, d), q) → montgomery_of_edwards(f, c, edwards_add((f, a, d), p, q)) == montgomery_add(mcurve_of_ecurve((f, a, d), c), montgomery_of_edwards(f, c, p), montgomery_of_edwards(f, c, q))"), t613))
 }
-
-///|
-let montgomery_of_edwards_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONTGOMERY_OF_EDWARDS_ADD")
 
 ///|
 /// `MONTGOMERY_OF_EDWARDS_ADD`
 pub fn montgomery_of_edwards_add() -> @kernel.Thm {
-  montgomery_of_edwards_add_c.get()
+  thm_store.get("MONTGOMERY_OF_EDWARDS_ADD")
 }
 
 ///|
@@ -1006,16 +958,13 @@ pub fn montgomery_of_edwards_add() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t614 = @tactics.accept_tac(group_isomorphisms_edwards_montgomery_group())
   let t615 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@grouptheory.group_isomorphisms_sym()])), t614)
-  group_isomorphisms_montgomery_edwards_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → group_isomorphisms((montgomery_group(mcurve_of_ecurve((f, a, d), c)), edwards_group((f, a, d))), (edwards_of_montgomery(f, c), montgomery_of_edwards(f, c)))"), t615))
+  thm_store.set("GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → group_isomorphisms((montgomery_group(mcurve_of_ecurve((f, a, d), c)), edwards_group((f, a, d))), (edwards_of_montgomery(f, c), montgomery_of_edwards(f, c)))"), t615))
 }
-
-///|
-let group_isomorphisms_montgomery_edwards_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP")
 
 ///|
 /// `GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP`
 pub fn group_isomorphisms_montgomery_edwards_group() -> @kernel.Thm {
-  group_isomorphisms_montgomery_edwards_group_c.get()
+  thm_store.get("GROUP_ISOMORPHISMS_MONTGOMERY_EDWARDS_GROUP")
 }
 
 ///|
@@ -1032,16 +981,13 @@ fn step_19() -> Unit raise {
     })(t619(x620))
   })
   let t623 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t621), t622)
-  isomorphic_edwards_montgomery_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → isomorphic_group(edwards_group((f, a, d)), montgomery_group(mcurve_of_ecurve((f, a, d), c)))"), t623))
+  thm_store.set("ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → isomorphic_group(edwards_group((f, a, d)), montgomery_group(mcurve_of_ecurve((f, a, d), c)))"), t623))
 }
-
-///|
-let isomorphic_edwards_montgomery_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP")
 
 ///|
 /// `ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP`
 pub fn isomorphic_edwards_montgomery_group() -> @kernel.Thm {
-  isomorphic_edwards_montgomery_group_c.get()
+  thm_store.get("ISOMORPHIC_EDWARDS_MONTGOMERY_GROUP")
 }
 
 ///|
@@ -1049,16 +995,13 @@ pub fn isomorphic_edwards_montgomery_group() -> @kernel.Thm {
 fn step_20() -> Unit raise {
   let t624 = @tactics.match_accept_tac(isomorphic_edwards_montgomery_group())
   let t625 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@grouptheory.isomorphic_group_sym()])), t624)
-  isomorphic_montgomery_edwards_group_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → isomorphic_group(montgomery_group(mcurve_of_ecurve((f, a, d), c)), edwards_group((f, a, d)))"), t625))
+  thm_store.set("ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP", @tactics.prove(@term_syntax.parse_term("∀ f : Ring[A], ∀ a : A, ∀ d : A, ∀ c : A, field(f) && !(ring_char(f) == 2) && IN(a, ring_carrier(f)) && IN(d, ring_carrier(f)) && IN(c, ring_carrier(f)) && !(a == d) && !(a == ring_0(f)) && !(d == ring_0(f)) && !(c == ring_0(f)) && edwards_nonsingular((f, a, d)) → isomorphic_group(montgomery_group(mcurve_of_ecurve((f, a, d), c)), edwards_group((f, a, d)))"), t625))
 }
-
-///|
-let isomorphic_montgomery_edwards_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP")
 
 ///|
 /// `ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP`
 pub fn isomorphic_montgomery_edwards_group() -> @kernel.Thm {
-  isomorphic_montgomery_edwards_group_c.get()
+  thm_store.get("ISOMORPHIC_MONTGOMERY_EDWARDS_GROUP")
 }
 
 ///|

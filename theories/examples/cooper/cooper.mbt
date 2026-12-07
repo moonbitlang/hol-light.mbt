@@ -1,6 +1,9 @@
 // Translated from upstream Examples/cooper.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/cooper")
+
+///|
 /// Examples/cooper.ml:5
 fn step_1() -> Unit raise {
   @int.prioritize_int(())
@@ -47,112 +50,91 @@ fn step_4() -> Unit {
 ///|
 /// divides
 fn step_5() -> Unit raise {
-  divides_c.set(@pair.new_definition(@term_syntax.parse_term("divides((a : Int), (b : Int)) == (∃ x : Int, b == a * x)")))
+  thm_store.set("divides", @pair.new_definition(@term_syntax.parse_term("divides((a : Int), (b : Int)) == (∃ x : Int, b == a * x)")))
 }
-
-///|
-let divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divides")
 
 ///|
 /// `divides`
 pub fn divides() -> @kernel.Thm {
-  divides_c.get()
+  thm_store.get("divides")
 }
 
 ///|
 /// INT_DOWN2
 fn step_6() -> Unit raise {
   let t5 = @meson.meson_tac(@list.List([@int.int_le_total(), @int.int_let_trans()]))
-  int_down2_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Int, ∀ b : Int, ∃ c : Int, ∀ x : Int, x < c → x < a && x < b"), t5))
+  thm_store.set("INT_DOWN2", @tactics.prove(@term_syntax.parse_term("∀ a : Int, ∀ b : Int, ∃ c : Int, ∀ x : Int, x < c → x < a && x < b"), t5))
 }
-
-///|
-let int_down2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_DOWN2")
 
 ///|
 /// `INT_DOWN2`
 pub fn int_down2() -> @kernel.Thm {
-  int_down2_c.get()
+  thm_store.get("INT_DOWN2")
 }
 
 ///|
 /// DIVIDES_ADD
 fn step_7() -> Unit raise {
   let t6 = @meson.meson_tac(@list.List([divides(), @int.int_add_ldistrib()]))
-  divides_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, a) && divides(d, b) → divides(d, a + b)"), t6))
+  thm_store.set("DIVIDES_ADD", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, a) && divides(d, b) → divides(d, a + b)"), t6))
 }
-
-///|
-let divides_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_ADD")
 
 ///|
 /// `DIVIDES_ADD`
 pub fn divides_add() -> @kernel.Thm {
-  divides_add_c.get()
+  thm_store.get("DIVIDES_ADD")
 }
 
 ///|
 /// DIVIDES_SUB
 fn step_8() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([divides(), @int.int_sub_ldistrib()]))
-  divides_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, a) && divides(d, b) → divides(d, a - b)"), t7))
+  thm_store.set("DIVIDES_SUB", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, a) && divides(d, b) → divides(d, a - b)"), t7))
 }
-
-///|
-let divides_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_SUB")
 
 ///|
 /// `DIVIDES_SUB`
 pub fn divides_sub() -> @kernel.Thm {
-  divides_sub_c.get()
+  thm_store.get("DIVIDES_SUB")
 }
 
 ///|
 /// DIVIDES_ADD_REVR
 fn step_9() -> Unit raise {
   let t8 = @meson.meson_tac(@list.List([divides_sub(), @int.int_arith(@term_syntax.parse_term("(a : Int) + (b : Int) - a == b"))]))
-  divides_add_revr_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, a) && divides(d, a + b) → divides(d, b)"), t8))
+  thm_store.set("DIVIDES_ADD_REVR", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, a) && divides(d, a + b) → divides(d, b)"), t8))
 }
-
-///|
-let divides_add_revr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_ADD_REVR")
 
 ///|
 /// `DIVIDES_ADD_REVR`
 pub fn divides_add_revr() -> @kernel.Thm {
-  divides_add_revr_c.get()
+  thm_store.get("DIVIDES_ADD_REVR")
 }
 
 ///|
 /// DIVIDES_ADD_REVL
 fn step_10() -> Unit raise {
   let t9 = @meson.meson_tac(@list.List([divides_sub(), @int.int_arith(@term_syntax.parse_term("(a : Int) + (b : Int) - b == a"))]))
-  divides_add_revl_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, b) && divides(d, a + b) → divides(d, a)"), t9))
+  thm_store.set("DIVIDES_ADD_REVL", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ b : Int, divides(d, b) && divides(d, a + b) → divides(d, a)"), t9))
 }
-
-///|
-let divides_add_revl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_ADD_REVL")
 
 ///|
 /// `DIVIDES_ADD_REVL`
 pub fn divides_add_revl() -> @kernel.Thm {
-  divides_add_revl_c.get()
+  thm_store.get("DIVIDES_ADD_REVL")
 }
 
 ///|
 /// DIVIDES_LMUL
 fn step_11() -> Unit raise {
   let t10 = @meson.asm_meson_tac(@list.List([divides(), @int.int_arith(@term_syntax.parse_term("(a : Int) * ((b : Int) * (c : Int)) == b * (a * c)"))]))
-  divides_lmul_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ x : Int, divides(d, a) → divides(d, x * a)"), t10))
+  thm_store.set("DIVIDES_LMUL", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, ∀ x : Int, divides(d, a) → divides(d, x * a)"), t10))
 }
-
-///|
-let divides_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_LMUL")
 
 ///|
 /// `DIVIDES_LMUL`
 pub fn divides_lmul() -> @kernel.Thm {
-  divides_lmul_c.get()
+  thm_store.get("DIVIDES_LMUL")
 }
 
 ///|
@@ -160,16 +142,13 @@ pub fn divides_lmul() -> @kernel.Thm {
 fn step_12() -> Unit raise {
   let t11 = @meson.meson_tac(@list.List([@int.int_mul_rneg(), @int.int_neg_neg()]))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([divides()])), t11)
-  divides_rneg_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, divides(d, -a) == divides(d, a)"), t12))
+  thm_store.set("DIVIDES_RNEG", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, divides(d, -a) == divides(d, a)"), t12))
 }
-
-///|
-let divides_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_RNEG")
 
 ///|
 /// `DIVIDES_RNEG`
 pub fn divides_rneg() -> @kernel.Thm {
-  divides_rneg_c.get()
+  thm_store.get("DIVIDES_RNEG")
 }
 
 ///|
@@ -177,32 +156,26 @@ pub fn divides_rneg() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t13 = @meson.meson_tac(@list.List([@int.int_mul_rneg(), @int.int_mul_lneg(), @int.int_neg_neg()]))
   let t14 = @tactics.then_tac(@simp.rewrite_tac(@list.List([divides()])), t13)
-  divides_lneg_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, divides(-d, a) == divides(d, a)"), t14))
+  thm_store.set("DIVIDES_LNEG", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ a : Int, divides(-d, a) == divides(d, a)"), t14))
 }
-
-///|
-let divides_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_LNEG")
 
 ///|
 /// `DIVIDES_LNEG`
 pub fn divides_lneg() -> @kernel.Thm {
-  divides_lneg_c.get()
+  thm_store.get("DIVIDES_LNEG")
 }
 
 ///|
 /// INT_DOWN_MUL_LT
 fn step_14() -> Unit raise {
   let t15 = @meson.meson_tac(@list.List([@int.int_arch(), @int.int_lt_refl(), @int.int_arith(@term_syntax.parse_term("((x : Int) - (y : Int) < (c : Int) * (d : Int)) == (x + -c * d < y)"))]))
-  int_down_mul_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Int, ∀ y : Int, ∀ d : Int, int_of_num(0) < d → (∃ c : Int, x + c * d < y)"), t15))
+  thm_store.set("INT_DOWN_MUL_LT", @tactics.prove(@term_syntax.parse_term("∀ x : Int, ∀ y : Int, ∀ d : Int, int_of_num(0) < d → (∃ c : Int, x + c * d < y)"), t15))
 }
-
-///|
-let int_down_mul_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_DOWN_MUL_LT")
 
 ///|
 /// `INT_DOWN_MUL_LT`
 pub fn int_down_mul_lt() -> @kernel.Thm {
-  int_down_mul_lt_c.get()
+  thm_store.get("INT_DOWN_MUL_LT")
 }
 
 ///|
@@ -278,138 +251,111 @@ fn step_15() -> Unit raise {
     })(t23(x24))
   })
   let t73 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t25), t28), t32), t41), t43), t44), t45), t49), t50), t51), t52), t53), t60), t61), t63), @nums.induct_tac), t64), t72)
-  int_mod_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ x : Int, int_of_num(0) < d → (∃ c : Int, int_of_num(1) <= x + c * d && x + c * d <= d)"), t73))
+  thm_store.set("INT_MOD_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ x : Int, int_of_num(0) < d → (∃ c : Int, int_of_num(1) <= x + c * d && x + c * d <= d)"), t73))
 }
-
-///|
-let int_mod_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_MOD_LEMMA")
 
 ///|
 /// `INT_MOD_LEMMA`
 pub fn int_mod_lemma() -> @kernel.Thm {
-  int_mod_lemma_c.get()
+  thm_store.get("INT_MOD_LEMMA")
 }
-
-///|
-let cform_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cform_INDUCT")
 
 ///|
 /// `cform_INDUCT`
 pub fn cform_induct() -> @kernel.Thm {
-  cform_induct_c.get()
+  thm_store.get("cform_INDUCT")
 }
-
-///|
-let cform_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cform_RECURSION")
 
 ///|
 /// `cform_RECURSION`
 pub fn cform_recursion() -> @kernel.Thm {
-  cform_recursion_c.get()
+  thm_store.get("cform_RECURSION")
 }
 
 ///|
 /// cform_INDUCT, cform_RECURSION
 fn step_16() -> Unit raise {
   let (cform_induct, cform_recursion) = @ind_types.define_type("enum Cform { Lt(Int); Gt(Int); Eq(Int); Ne(Int); Divides(Int, Int); Ndivides(Int, Int); And(Cform, Cform); Or(Cform, Cform); Nox(Bool) }")
-  cform_induct_c.set(cform_induct)
-  cform_recursion_c.set(cform_recursion)
+  thm_store.set("cform_INDUCT", cform_induct)
+  thm_store.set("cform_RECURSION", cform_recursion)
 }
 
 ///|
 /// interp
 fn step_17() -> Unit raise {
   let t74 = @term_syntax.parse_term("(interp : (Int, Cform) -> Bool)((x : Int), Lt((e : Int))) == (x + e < int_of_num(0)) && interp(x, Gt(e)) == (x + e > int_of_num(0)) && interp(x, Eq(e)) == (x + e == int_of_num(0)) && interp(x, Ne(e)) == !(x + e == int_of_num(0)) && interp(x, Divides((c : Int), e)) == divides(c, x + e) && interp(x, Ndivides(c, e)) == !divides(c, x + e) && interp(x, And((p : Cform), (q : Cform))) == (interp(x, p) && interp(x, q)) && interp(x, Or(p, q)) == (interp(x, p) || interp(x, q)) && interp(x, Nox((P : Bool))) == P")
-  interp_c.set(@recursion.new_recursive_definition(cform_recursion())(t74))
+  thm_store.set("interp", @recursion.new_recursive_definition(cform_recursion())(t74))
 }
-
-///|
-let interp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interp")
 
 ///|
 /// `interp`
 pub fn interp() -> @kernel.Thm {
-  interp_c.get()
+  thm_store.get("interp")
 }
 
 ///|
 /// minusinf
 fn step_18() -> Unit raise {
   let t75 = @term_syntax.parse_term("(minusinf : (Cform) -> Cform)(Lt((e : Int))) == Nox(true) && minusinf(Gt(e)) == Nox(false) && minusinf(Eq(e)) == Nox(false) && minusinf(Ne(e)) == Nox(true) && minusinf(Divides((c : Int), e)) == Divides(c, e) && minusinf(Ndivides(c, e)) == Ndivides(c, e) && minusinf(And((p : Cform), (q : Cform))) == And(minusinf(p), minusinf(q)) && minusinf(Or(p, q)) == Or(minusinf(p), minusinf(q)) && minusinf(Nox((P : Bool))) == Nox(P)")
-  minusinf_c.set(@recursion.new_recursive_definition(cform_recursion())(t75))
+  thm_store.set("minusinf", @recursion.new_recursive_definition(cform_recursion())(t75))
 }
-
-///|
-let minusinf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("minusinf")
 
 ///|
 /// `minusinf`
 pub fn minusinf() -> @kernel.Thm {
-  minusinf_c.get()
+  thm_store.get("minusinf")
 }
 
 ///|
 /// plusinf
 fn step_19() -> Unit raise {
   let t76 = @term_syntax.parse_term("(plusinf : (Cform) -> Cform)(Lt((e : Int))) == Nox(false) && plusinf(Gt(e)) == Nox(true) && plusinf(Eq(e)) == Nox(false) && plusinf(Ne(e)) == Nox(true) && plusinf(Divides((c : Int), e)) == Divides(c, e) && plusinf(Ndivides(c, e)) == Ndivides(c, e) && plusinf(And((p : Cform), (q : Cform))) == And(plusinf(p), plusinf(q)) && plusinf(Or(p, q)) == Or(plusinf(p), plusinf(q)) && plusinf(Nox((P : Bool))) == Nox(P)")
-  plusinf_c.set(@recursion.new_recursive_definition(cform_recursion())(t76))
+  thm_store.set("plusinf", @recursion.new_recursive_definition(cform_recursion())(t76))
 }
-
-///|
-let plusinf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("plusinf")
 
 ///|
 /// `plusinf`
 pub fn plusinf() -> @kernel.Thm {
-  plusinf_c.get()
+  thm_store.get("plusinf")
 }
 
 ///|
 /// alldivide
 fn step_20() -> Unit raise {
   let t77 = @term_syntax.parse_term("(alldivide : (Int, Cform) -> Bool)((d : Int), Lt((e : Int))) == true && alldivide(d, Gt(e)) == true && alldivide(d, Eq(e)) == true && alldivide(d, Ne(e)) == true && alldivide(d, Divides((c : Int), e)) == divides(c, d) && alldivide(d, Ndivides(c, e)) == divides(c, d) && alldivide(d, And((p : Cform), (q : Cform))) == (alldivide(d, p) && alldivide(d, q)) && alldivide(d, Or(p, q)) == (alldivide(d, p) && alldivide(d, q)) && alldivide(d, Nox((P : Bool))) == true")
-  alldivide_c.set(@recursion.new_recursive_definition(cform_recursion())(t77))
+  thm_store.set("alldivide", @recursion.new_recursive_definition(cform_recursion())(t77))
 }
-
-///|
-let alldivide_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("alldivide")
 
 ///|
 /// `alldivide`
 pub fn alldivide() -> @kernel.Thm {
-  alldivide_c.get()
+  thm_store.get("alldivide")
 }
 
 ///|
 /// aset
 fn step_21() -> Unit raise {
   let t78 = @term_syntax.parse_term("(aset : (Cform, Int) -> Bool)(Lt((e : Int))) == {-e} && aset(Gt(e)) == {} && aset(Eq(e)) == {-e + int_of_num(1)} && aset(Ne(e)) == {-e} && aset(Divides((c : Int), e)) == {} && aset(Ndivides(c, e)) == {} && aset(And((p : Cform), (q : Cform))) == UNION(aset(p), aset(q)) && aset(Or(p, q)) == UNION(aset(p), aset(q)) && aset(Nox((P : Bool))) == {}")
-  aset_c.set(@recursion.new_recursive_definition(cform_recursion())(t78))
+  thm_store.set("aset", @recursion.new_recursive_definition(cform_recursion())(t78))
 }
-
-///|
-let aset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("aset")
 
 ///|
 /// `aset`
 pub fn aset() -> @kernel.Thm {
-  aset_c.get()
+  thm_store.get("aset")
 }
 
 ///|
 /// bset
 fn step_22() -> Unit raise {
   let t79 = @term_syntax.parse_term("(bset : (Cform, Int) -> Bool)(Lt((e : Int))) == {} && bset(Gt(e)) == {-e} && bset(Eq(e)) == {-(e + int_of_num(1))} && bset(Ne(e)) == {-e} && bset(Divides((c : Int), e)) == {} && bset(Ndivides(c, e)) == {} && bset(And((p : Cform), (q : Cform))) == UNION(bset(p), bset(q)) && bset(Or(p, q)) == UNION(bset(p), bset(q)) && bset(Nox((P : Bool))) == {}")
-  bset_c.set(@recursion.new_recursive_definition(cform_recursion())(t79))
+  thm_store.set("bset", @recursion.new_recursive_definition(cform_recursion())(t79))
 }
-
-///|
-let bset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bset")
 
 ///|
 /// `bset`
 pub fn bset() -> @kernel.Thm {
-  bset_c.get()
+  thm_store.get("bset")
 }
 
 ///|
@@ -442,16 +388,13 @@ fn step_23() -> Unit raise {
   let t80 = @term_syntax.parse_term("(x : Int)")
   let t82 = @tactics.disch_then((x81 : @kernel.Thm) => @tactics.x_choose_tac(t80, x81))
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.eq_tac, @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])), t82), t83), t84), @tactics.strip_tac), t85), t86), t87), t91), t100), @nums.induct_tac), t101), t102)
-  int_exists_cases_c.set(@tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)(x)) == ((∀ y : Int, ∃ x : Int, x < y && P(x)) || (∃ x : Int, P(x) && (∀ y : Int, y < x → !P(y))))"), t103))
+  thm_store.set("INT_EXISTS_CASES", @tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)(x)) == ((∀ y : Int, ∃ x : Int, x < y && P(x)) || (∃ x : Int, P(x) && (∀ y : Int, y < x → !P(y))))"), t103))
 }
-
-///|
-let int_exists_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_EXISTS_CASES")
 
 ///|
 /// `INT_EXISTS_CASES`
 pub fn int_exists_cases() -> @kernel.Thm {
-  int_exists_cases_c.get()
+  thm_store.get("INT_EXISTS_CASES")
 }
 
 ///|
@@ -469,16 +412,13 @@ fn step_24() -> Unit raise {
   let t105 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) && (c : Bool) && (d : Bool)) && (e : Bool) && (f : Bool) → a && b && c && d && e && f")))
   let t104 = @simp.rewrite_tac(@list.List([interp(), minusinf()]))
   let t115 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(cform_induct()), t104), t105), @tactics.conj_tac), t106), @tactics.conj_tac), t107), t108), t110), @tactics.strip_tac), t112), t113), t114)
-  minusinf_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∃ y : Int, ∀ x : Int, x < y → interp(x, p) == interp(x, minusinf(p))"), t115))
+  thm_store.set("MINUSINF_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∃ y : Int, ∀ x : Int, x < y → interp(x, p) == interp(x, minusinf(p))"), t115))
 }
-
-///|
-let minusinf_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINUSINF_LEMMA")
 
 ///|
 /// `MINUSINF_LEMMA`
 pub fn minusinf_lemma() -> @kernel.Thm {
-  minusinf_lemma_c.get()
+  thm_store.get("MINUSINF_LEMMA")
 }
 
 ///|
@@ -489,32 +429,26 @@ fn step_25() -> Unit raise {
   let t117 = @simp.simp_tac(@list.List([interp(), minusinf(), alldivide()]))
   let t116 = @tactics.match_mp_tac(cform_induct())
   let t120 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(@equal.once_depth_conv(@equal.sym_conv)), t116), t117), t118), t119)
-  minusinf_repeats_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ c : Int, ∀ d : Int, ∀ x : Int, alldivide(d, p) → interp(x, minusinf(p)) == interp(x + c * d, minusinf(p))"), t120))
+  thm_store.set("MINUSINF_REPEATS", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ c : Int, ∀ d : Int, ∀ x : Int, alldivide(d, p) → interp(x, minusinf(p)) == interp(x + c * d, minusinf(p))"), t120))
 }
-
-///|
-let minusinf_repeats_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINUSINF_REPEATS")
 
 ///|
 /// `MINUSINF_REPEATS`
 pub fn minusinf_repeats() -> @kernel.Thm {
-  minusinf_repeats_c.get()
+  thm_store.get("MINUSINF_REPEATS")
 }
 
 ///|
 /// NOMINIMAL_EQUIV
 fn step_26() -> Unit raise {
   let t121 = @meson.asm_meson_tac(@list.List([minusinf_lemma(), minusinf_repeats(), int_down_mul_lt(), int_down2(), int_mod_lemma()]))
-  nominimal_equiv_c.set(@tactics.prove(@term_syntax.parse_term("alldivide((d : Int), (p : Cform)) && int_of_num(0) < d → (∀ y : Int, ∃ x : Int, x < y && interp(x, p)) == (∃ j : Int, int_of_num(1) <= j && j <= d && interp(j, minusinf(p)))"), t121))
+  thm_store.set("NOMINIMAL_EQUIV", @tactics.prove(@term_syntax.parse_term("alldivide((d : Int), (p : Cform)) && int_of_num(0) < d → (∀ y : Int, ∃ x : Int, x < y && interp(x, p)) == (∃ j : Int, int_of_num(1) <= j && j <= d && interp(j, minusinf(p)))"), t121))
 }
-
-///|
-let nominimal_equiv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOMINIMAL_EQUIV")
 
 ///|
 /// `NOMINIMAL_EQUIV`
 pub fn nominimal_equiv() -> @kernel.Thm {
-  nominimal_equiv_c.get()
+  thm_store.get("NOMINIMAL_EQUIV")
 }
 
 ///|
@@ -563,16 +497,13 @@ fn step_27() -> Unit raise {
   let t123 = @tactics.match_mp_tac(cform_induct())
   let t122 = @simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()]))
   let t156 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && (b : Bool) → (c : Bool)) == (b → a → c)"))]))), t122), @tactics.disch_tac), t123), t124), t125), @tactics.conj_tac), t129), t130), t148), t154), t155), @int.int_arith_tac)
-  bdisj_repeats_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ p : Cform, alldivide(d, p) && int_of_num(0) < d → (∀ x : Int, interp(x, p) && !interp(x - d, p) → (∃ j : Int, ∃ b : Int, int_of_num(1) <= j && j <= d && IN(b, bset(p)) && x == b + j))"), t156))
+  thm_store.set("BDISJ_REPEATS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ d : Int, ∀ p : Cform, alldivide(d, p) && int_of_num(0) < d → (∀ x : Int, interp(x, p) && !interp(x - d, p) → (∃ j : Int, ∃ b : Int, int_of_num(1) <= j && j <= d && IN(b, bset(p)) && x == b + j))"), t156))
 }
-
-///|
-let bdisj_repeats_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BDISJ_REPEATS_LEMMA")
 
 ///|
 /// `BDISJ_REPEATS_LEMMA`
 pub fn bdisj_repeats_lemma() -> @kernel.Thm {
-  bdisj_repeats_lemma_c.get()
+  thm_store.get("BDISJ_REPEATS_LEMMA")
 }
 
 ///|
@@ -616,32 +547,26 @@ fn step_28() -> Unit raise {
   let t158 = @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("∀ a1 : Bool, ∀ a2 : Bool, (a : Bool) == (a1 || a2) && a1 == (b : Bool) && (a2 → (c : Bool)) && (c → a) → a == (b || c)")))
   let t157 = @simp.rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) && ((b : Bool) || (c : Bool))) == (a && b || a && c)")), @theorems.exists_or_thm()]))
   let t188 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t157), t158), t159), t160), t161), t164), t175), t176), @tactics.disch_tac), t178), t179), t186), t187)
-  mainthm_b_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ d : Int, alldivide(d, p) && int_of_num(0) < d → (∃ x : Int, interp(x, p)) == (∃ j : Int, int_of_num(1) <= j && j <= d && (interp(j, minusinf(p)) || (∃ b : Int, IN(b, bset(p)) && interp(b + j, p))))"), t188))
+  thm_store.set("MAINTHM_B", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ d : Int, alldivide(d, p) && int_of_num(0) < d → (∃ x : Int, interp(x, p)) == (∃ j : Int, int_of_num(1) <= j && j <= d && (interp(j, minusinf(p)) || (∃ b : Int, IN(b, bset(p)) && interp(b + j, p))))"), t188))
 }
-
-///|
-let mainthm_b_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAINTHM_B")
 
 ///|
 /// `MAINTHM_B`
 pub fn mainthm_b() -> @kernel.Thm {
-  mainthm_b_c.get()
+  thm_store.get("MAINTHM_B")
 }
 
 ///|
 /// mirror
 fn step_29() -> Unit raise {
   let t189 = @term_syntax.parse_term("(mirror : (Cform) -> Cform)(Lt((e : Int))) == Gt(-e) && mirror(Gt(e)) == Lt(-e) && mirror(Eq(e)) == Eq(-e) && mirror(Ne(e)) == Ne(-e) && mirror(Divides((c : Int), e)) == Divides(c, -e) && mirror(Ndivides(c, e)) == Ndivides(c, -e) && mirror(And((p : Cform), (q : Cform))) == And(mirror(p), mirror(q)) && mirror(Or(p, q)) == Or(mirror(p), mirror(q)) && mirror(Nox((P : Bool))) == Nox(P)")
-  mirror_c.set(@recursion.new_recursive_definition(cform_recursion())(t189))
+  thm_store.set("mirror", @recursion.new_recursive_definition(cform_recursion())(t189))
 }
-
-///|
-let mirror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mirror")
 
 ///|
 /// `mirror`
 pub fn mirror() -> @kernel.Thm {
-  mirror_c.get()
+  thm_store.get("mirror")
 }
 
 ///|
@@ -650,32 +575,26 @@ fn step_30() -> Unit raise {
   let t191 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_neg_add()), divides_rneg()]))
   let t190 = @simp.simp_tac(@list.List([mirror(), interp()]))
   let t192 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(cform_induct()), t190), t191), @int.int_arith_tac)
-  interp_mirror_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ x : Int, interp(-x, mirror(p)) == interp(x, p)"), t192))
+  thm_store.set("INTERP_MIRROR_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ x : Int, interp(-x, mirror(p)) == interp(x, p)"), t192))
 }
-
-///|
-let interp_mirror_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERP_MIRROR_LEMMA")
 
 ///|
 /// `INTERP_MIRROR_LEMMA`
 pub fn interp_mirror_lemma() -> @kernel.Thm {
-  interp_mirror_lemma_c.get()
+  thm_store.get("INTERP_MIRROR_LEMMA")
 }
 
 ///|
 /// INTERP_MIRROR
 fn step_31() -> Unit raise {
   let t193 = @meson.meson_tac(@list.List([interp_mirror_lemma(), @int.int_neg_neg()]))
-  interp_mirror_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ x : Int, interp(x, mirror(p)) == interp(-x, p)"), t193))
+  thm_store.set("INTERP_MIRROR", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ x : Int, interp(x, mirror(p)) == interp(-x, p)"), t193))
 }
-
-///|
-let interp_mirror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERP_MIRROR")
 
 ///|
 /// `INTERP_MIRROR`
 pub fn interp_mirror() -> @kernel.Thm {
-  interp_mirror_c.get()
+  thm_store.get("INTERP_MIRROR")
 }
 
 ///|
@@ -685,16 +604,13 @@ fn step_32() -> Unit raise {
   let t195 = @simp.rewrite_tac(@list.List([@sets.image_clauses(), @sets.image_union()]))
   let t194 = @simp.simp_tac(@list.List([mirror(), aset(), bset()]))
   let t197 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(cform_induct()), t194), t195), t196), @int.int_arith_tac)
-  bset_mirror_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, bset(mirror(p)) == IMAGE(op_minus_minus, aset(p))"), t197))
+  thm_store.set("BSET_MIRROR", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, bset(mirror(p)) == IMAGE(op_minus_minus, aset(p))"), t197))
 }
-
-///|
-let bset_mirror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BSET_MIRROR")
 
 ///|
 /// `BSET_MIRROR`
 pub fn bset_mirror() -> @kernel.Thm {
-  bset_mirror_c.get()
+  thm_store.get("BSET_MIRROR")
 }
 
 ///|
@@ -702,16 +618,13 @@ pub fn bset_mirror() -> @kernel.Thm {
 fn step_33() -> Unit raise {
   let t198 = @simp.simp_tac(@list.List([plusinf(), minusinf(), mirror()]))
   let t199 = @tactics.then_tac(@tactics.match_mp_tac(cform_induct()), t198)
-  minusinf_mirror_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, minusinf(mirror(p)) == mirror(plusinf(p))"), t199))
+  thm_store.set("MINUSINF_MIRROR", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, minusinf(mirror(p)) == mirror(plusinf(p))"), t199))
 }
-
-///|
-let minusinf_mirror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINUSINF_MIRROR")
 
 ///|
 /// `MINUSINF_MIRROR`
 pub fn minusinf_mirror() -> @kernel.Thm {
-  minusinf_mirror_c.get()
+  thm_store.get("MINUSINF_MIRROR")
 }
 
 ///|
@@ -719,16 +632,13 @@ pub fn minusinf_mirror() -> @kernel.Thm {
 fn step_34() -> Unit raise {
   let t200 = @simp.simp_tac(@list.List([plusinf(), minusinf(), mirror(), @int.int_neg_neg()]))
   let t201 = @tactics.then_tac(@tactics.match_mp_tac(cform_induct()), t200)
-  plusinf_mirror_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, plusinf(p) == mirror(minusinf(mirror(p)))"), t201))
+  thm_store.set("PLUSINF_MIRROR", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, plusinf(p) == mirror(minusinf(mirror(p)))"), t201))
 }
-
-///|
-let plusinf_mirror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PLUSINF_MIRROR")
 
 ///|
 /// `PLUSINF_MIRROR`
 pub fn plusinf_mirror() -> @kernel.Thm {
-  plusinf_mirror_c.get()
+  thm_store.get("PLUSINF_MIRROR")
 }
 
 ///|
@@ -736,48 +646,39 @@ pub fn plusinf_mirror() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t202 = @simp.simp_tac(@list.List([mirror(), alldivide()]))
   let t203 = @tactics.then_tac(@tactics.match_mp_tac(cform_induct()), t202)
-  alldivide_mirror_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ d : Int, alldivide(d, mirror(p)) == alldivide(d, p)"), t203))
+  thm_store.set("ALLDIVIDE_MIRROR", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ d : Int, alldivide(d, mirror(p)) == alldivide(d, p)"), t203))
 }
-
-///|
-let alldivide_mirror_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALLDIVIDE_MIRROR")
 
 ///|
 /// `ALLDIVIDE_MIRROR`
 pub fn alldivide_mirror() -> @kernel.Thm {
-  alldivide_mirror_c.get()
+  thm_store.get("ALLDIVIDE_MIRROR")
 }
 
 ///|
 /// EXISTS_NEG
 fn step_36() -> Unit raise {
   let t204 = @meson.meson_tac(@list.List([@int.int_neg_neg()]))
-  exists_neg_c.set(@tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)(-x)) == (∃ x : Int, P(x))"), t204))
+  thm_store.set("EXISTS_NEG", @tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)(-x)) == (∃ x : Int, P(x))"), t204))
 }
-
-///|
-let exists_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_NEG")
 
 ///|
 /// `EXISTS_NEG`
 pub fn exists_neg() -> @kernel.Thm {
-  exists_neg_c.get()
+  thm_store.get("EXISTS_NEG")
 }
 
 ///|
 /// FORALL_NEG
 fn step_37() -> Unit raise {
   let t205 = @meson.meson_tac(@list.List([@int.int_neg_neg()]))
-  forall_neg_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Int, (P : (Int) -> Bool)(-x)) == (∀ x : Int, P(x))"), t205))
+  thm_store.set("FORALL_NEG", @tactics.prove(@term_syntax.parse_term("(∀ x : Int, (P : (Int) -> Bool)(-x)) == (∀ x : Int, P(x))"), t205))
 }
-
-///|
-let forall_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_NEG")
 
 ///|
 /// `FORALL_NEG`
 pub fn forall_neg() -> @kernel.Thm {
-  forall_neg_c.get()
+  thm_store.get("FORALL_NEG")
 }
 
 ///|
@@ -818,16 +719,13 @@ fn step_38() -> Unit raise {
   }), t214), t215), t232])
   let t206 = @class.asm_cases_tac(@term_syntax.parse_term("(d : Int) == (j : Int)"))
   let t234 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t206), t233)
-  exists_mod_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ d : Int, (∀ c : Int, ∀ x : Int, P(x + c * d) == P(x)) && (∃ j : Int, int_of_num(1) <= j && j <= d && P(-j)) → (∃ j : Int, int_of_num(1) <= j && j <= d && P(j))"), t234))
+  thm_store.set("EXISTS_MOD_IMP", @tactics.prove(@term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ d : Int, (∀ c : Int, ∀ x : Int, P(x + c * d) == P(x)) && (∃ j : Int, int_of_num(1) <= j && j <= d && P(-j)) → (∃ j : Int, int_of_num(1) <= j && j <= d && P(j))"), t234))
 }
-
-///|
-let exists_mod_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_MOD_IMP")
 
 ///|
 /// `EXISTS_MOD_IMP`
 pub fn exists_mod_imp() -> @kernel.Thm {
-  exists_mod_imp_c.get()
+  thm_store.get("EXISTS_MOD_IMP")
 }
 
 ///|
@@ -848,16 +746,13 @@ fn step_39() -> Unit raise {
   let t235 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Int) => (P : (Int) -> Bool)(-x)"), exists_mod_imp()))
   let t236 = @list.List([@tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(P : (Int) -> Bool)"), exists_mod_imp())), t235])
   let t247 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t236), t243), t244), t245), t246)
-  exists_mod_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ d : Int, (∀ c : Int, ∀ x : Int, P(x + c * d) == P(x)) → (∃ j : Int, int_of_num(1) <= j && j <= d && P(-j)) == (∃ j : Int, int_of_num(1) <= j && j <= d && P(j))"), t247))
+  thm_store.set("EXISTS_MOD_EQ", @tactics.prove(@term_syntax.parse_term("∀ P : (Int) -> Bool, ∀ d : Int, (∀ c : Int, ∀ x : Int, P(x + c * d) == P(x)) → (∃ j : Int, int_of_num(1) <= j && j <= d && P(-j)) == (∃ j : Int, int_of_num(1) <= j && j <= d && P(j))"), t247))
 }
-
-///|
-let exists_mod_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_MOD_EQ")
 
 ///|
 /// `EXISTS_MOD_EQ`
 pub fn exists_mod_eq() -> @kernel.Thm {
-  exists_mod_eq_c.get()
+  thm_store.get("EXISTS_MOD_EQ")
 }
 
 ///|
@@ -903,48 +798,39 @@ fn step_40() -> Unit raise {
     }
   }, @list.List([@equal.gsym(exists_neg())]))
   let t279 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t251), t252), t254), t255), t259), t261), @tactics.binop_tac), t264), t265), t272), t274), t275), t276), t277), t278)
-  mainthm_a_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ d : Int, alldivide(d, p) && int_of_num(0) < d → (∃ x : Int, interp(x, p)) == (∃ j : Int, int_of_num(1) <= j && j <= d && (interp(j, plusinf(p)) || (∃ a : Int, IN(a, aset(p)) && interp(a - j, p))))"), t279))
+  thm_store.set("MAINTHM_A", @tactics.prove(@term_syntax.parse_term("∀ p : Cform, ∀ d : Int, alldivide(d, p) && int_of_num(0) < d → (∃ x : Int, interp(x, p)) == (∃ j : Int, int_of_num(1) <= j && j <= d && (interp(j, plusinf(p)) || (∃ a : Int, IN(a, aset(p)) && interp(a - j, p))))"), t279))
 }
-
-///|
-let mainthm_a_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAINTHM_A")
 
 ///|
 /// `MAINTHM_A`
 pub fn mainthm_a() -> @kernel.Thm {
-  mainthm_a_c.get()
+  thm_store.get("MAINTHM_A")
 }
 
 ///|
 /// EXISTS_MULTIPLE_THM_1
 fn step_41() -> Unit raise {
   let t280 = @simp.rewrite_tac(@list.List([@int.int_mul_lid()]))
-  exists_multiple_thm_1_c.set(@tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)(int_of_num(1) * x)) == (∃ x : Int, P(x))"), t280))
+  thm_store.set("EXISTS_MULTIPLE_THM_1", @tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)(int_of_num(1) * x)) == (∃ x : Int, P(x))"), t280))
 }
-
-///|
-let exists_multiple_thm_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_MULTIPLE_THM_1")
 
 ///|
 /// `EXISTS_MULTIPLE_THM_1`
 pub fn exists_multiple_thm_1() -> @kernel.Thm {
-  exists_multiple_thm_1_c.get()
+  thm_store.get("EXISTS_MULTIPLE_THM_1")
 }
 
 ///|
 /// EXISTS_MULTIPLE_THM
 fn step_42() -> Unit raise {
   let t281 = @meson.meson_tac(@list.List([divides()]))
-  exists_multiple_thm_c.set(@tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)((c : Int) * x)) == (∃ x : Int, divides(c, x) && P(x))"), t281))
+  thm_store.set("EXISTS_MULTIPLE_THM", @tactics.prove(@term_syntax.parse_term("(∃ x : Int, (P : (Int) -> Bool)((c : Int) * x)) == (∃ x : Int, divides(c, x) && P(x))"), t281))
 }
-
-///|
-let exists_multiple_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_MULTIPLE_THM")
 
 ///|
 /// `EXISTS_MULTIPLE_THM`
 pub fn exists_multiple_thm() -> @kernel.Thm {
-  exists_multiple_thm_c.get()
+  thm_store.get("EXISTS_MULTIPLE_THM")
 }
 
 ///|
@@ -2246,16 +2132,13 @@ fn step_71() -> Unit raise {
     }
   })), t518), t525), t526), t527), t528), t529])
   let t531 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([divides()])), @tactics.eq_tac), t530)
-  int_divides_num_c.set(@tactics.prove(@term_syntax.parse_term("divides(int_of_num((p : Num)), int_of_num((n : Num))) == (∃ m : Num, n == p * m)"), t531))
+  thm_store.set("INT_DIVIDES_NUM", @tactics.prove(@term_syntax.parse_term("divides(int_of_num((p : Num)), int_of_num((n : Num))) == (∃ m : Num, n == p * m)"), t531))
 }
-
-///|
-let int_divides_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_DIVIDES_NUM")
 
 ///|
 /// `INT_DIVIDES_NUM`
 pub fn int_divides_num() -> @kernel.Thm {
-  int_divides_num_c.get()
+  thm_store.get("INT_DIVIDES_NUM")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Jordan/num_ext_gcd.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Jordan/num_ext_gcd")
+
+///|
 /// Jordan/num_ext_gcd.ml:13
 fn step_1() -> Unit raise {
   @parse_ext_override_interface.prioritize_num(())
@@ -9,16 +12,13 @@ fn step_1() -> Unit raise {
 ///|
 /// DIVIDE
 fn step_2() -> Unit raise {
-  divide_c.set(@pair.new_definition(@term_syntax.parse_term("(DIVIDE : (Num, Num) -> Bool)((a : Num), (b : Num)) == (∃ m : Num, b == m * a)")))
+  thm_store.set("DIVIDE", @pair.new_definition(@term_syntax.parse_term("(DIVIDE : (Num, Num) -> Bool)((a : Num), (b : Num)) == (∃ m : Num, b == m * a)")))
 }
-
-///|
-let divide_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE")
 
 ///|
 /// `DIVIDE`
 pub fn divide() -> @kernel.Thm {
-  divide_c.get()
+  thm_store.get("DIVIDE")
 }
 
 ///|
@@ -47,16 +47,13 @@ pub fn div_tac(x1 : @kernel.Term) -> @tactics.Tactic raise {
 fn step_5() -> Unit raise {
   let t5 = @simp.asm_rewrite_tac(@list.List([@arith.mult_assoc()]))
   let t6 = @list.List([div_tac(@term_syntax.parse_term("(m' : Num) * (m : Num)")), t5])
-  divide_divide_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, DIVIDE(a, b) && DIVIDE(b, c) → DIVIDE(a, c)"), t6))
+  thm_store.set("DIVIDE_DIVIDE", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, DIVIDE(a, b) && DIVIDE(b, c) → DIVIDE(a, c)"), t6))
 }
-
-///|
-let divide_divide_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE_DIVIDE")
 
 ///|
 /// `DIVIDE_DIVIDE`
 pub fn divide_divide() -> @kernel.Thm {
-  divide_divide_c.get()
+  thm_store.get("DIVIDE_DIVIDE")
 }
 
 ///|
@@ -86,16 +83,13 @@ fn step_6() -> Unit raise {
     }), t12)
   })
   let t25 = @list.List([div_tac(@term_syntax.parse_term("1")), t24, t23, t22, @int.arith_tac, t21, t20, t19, t18])
-  divide_eq_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, DIVIDE(a, b) && DIVIDE(b, a) → a == b"), t25))
+  thm_store.set("DIVIDE_EQ", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, DIVIDE(a, b) && DIVIDE(b, a) → a == b"), t25))
 }
-
-///|
-let divide_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE_EQ")
 
 ///|
 /// `DIVIDE_EQ`
 pub fn divide_eq() -> @kernel.Thm {
-  divide_eq_c.get()
+  thm_store.get("DIVIDE_EQ")
 }
 
 ///|
@@ -103,16 +97,13 @@ pub fn divide_eq() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t26 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith(), @arith.right_add_distrib()]))
   let t27 = @list.List([div_tac(@term_syntax.parse_term("(m : Num) + (m' : Num)")), t26])
-  divide_sum_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) && DIVIDE(h, b) → DIVIDE(h, a + b)"), t27))
+  thm_store.set("DIVIDE_SUM", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) && DIVIDE(h, b) → DIVIDE(h, a + b)"), t27))
 }
-
-///|
-let divide_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE_SUM")
 
 ///|
 /// `DIVIDE_SUM`
 pub fn divide_sum() -> @kernel.Thm {
-  divide_sum_c.get()
+  thm_store.get("DIVIDE_SUM")
 }
 
 ///|
@@ -124,16 +115,13 @@ fn step_8() -> Unit raise {
   }))
   let t31 = @simp.rewrite_tac(@list.List([@arith.right_sub_distrib()]))
   let t32 = @list.List([div_tac(@term_syntax.parse_term("(m' : Num) - (m : Num)")), t31, t30, @int.arith_tac])
-  divide_summand_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, b) && DIVIDE(h, a + b) → DIVIDE(h, a)"), t32))
+  thm_store.set("DIVIDE_SUMMAND", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, b) && DIVIDE(h, a + b) → DIVIDE(h, a)"), t32))
 }
-
-///|
-let divide_summand_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE_SUMMAND")
 
 ///|
 /// `DIVIDE_SUMMAND`
 pub fn divide_summand() -> @kernel.Thm {
-  divide_summand_c.get()
+  thm_store.get("DIVIDE_SUMMAND")
 }
 
 ///|
@@ -141,16 +129,13 @@ pub fn divide_summand() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t33 = @simp.asm_rewrite_tac(@list.List([@arith.mult_assoc()]))
   let t34 = @list.List([div_tac(@term_syntax.parse_term("(b : Num) * (m : Num)")), t33])
-  divide_prod_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) → DIVIDE(h, b * a)"), t34))
+  thm_store.set("DIVIDE_PROD", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) → DIVIDE(h, b * a)"), t34))
 }
-
-///|
-let divide_prod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE_PROD")
 
 ///|
 /// `DIVIDE_PROD`
 pub fn divide_prod() -> @kernel.Thm {
-  divide_prod_c.get()
+  thm_store.get("DIVIDE_PROD")
 }
 
 ///|
@@ -158,31 +143,25 @@ pub fn divide_prod() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t35 = @simp.asm_rewrite_tac(@list.List([@arith.mult_ac()]))
   let t36 = @list.List([div_tac(@term_syntax.parse_term("(b : Num) * (m : Num)")), t35])
-  divide_prod2_c.set(@tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) → DIVIDE(h, a * b)"), t36))
+  thm_store.set("DIVIDE_PROD2", @tactics_refine.prove_by_refinement(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ h : Num, DIVIDE(h, a) → DIVIDE(h, a * b)"), t36))
 }
-
-///|
-let divide_prod2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDE_PROD2")
 
 ///|
 /// `DIVIDE_PROD2`
 pub fn divide_prod2() -> @kernel.Thm {
-  divide_prod2_c.get()
+  thm_store.get("DIVIDE_PROD2")
 }
 
 ///|
 /// GCD
 fn step_11() -> Unit raise {
-  gcd_c.set(@pair.new_definition(@term_syntax.parse_term("(GCD : (Num, Num) -> Num)((a : Num), (b : Num)) == select((g : Num) => DIVIDE(g, a) && DIVIDE(g, b) && (∀ h : Num, DIVIDE(h, a) && DIVIDE(h, b) → DIVIDE(h, g)))")))
+  thm_store.set("GCD", @pair.new_definition(@term_syntax.parse_term("(GCD : (Num, Num) -> Num)((a : Num), (b : Num)) == select((g : Num) => DIVIDE(g, a) && DIVIDE(g, b) && (∀ h : Num, DIVIDE(h, a) && DIVIDE(h, b) → DIVIDE(h, g)))")))
 }
-
-///|
-let gcd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GCD")
 
 ///|
 /// `GCD`
 pub fn gcd() -> @kernel.Thm {
-  gcd_c.get()
+  thm_store.get("GCD")
 }
 
 ///|
@@ -212,16 +191,13 @@ fn step_12() -> Unit raise {
   }
   let yghyp_branch : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.pop_assum(x)), @tactics.conj_tac), t48), @tactics.conj_tac), t49), @tactics.gen_tac), @tactics.disch_tac), t50), t52)
   let t53 = @tactics.thenl(tac1, @list.List([@tactics.thenl(ygbranch, @list.List([ydivg_branch, gdivy_branch])), yghyp_branch]))
-  gcd_certificate_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ g : Num, (∃ r : Num, ∃ s : Num, ∃ r' : Num, ∃ s' : Num, ∃ a' : Num, ∃ b' : Num, a == a' * g && b == b' * g && g + (r' * a + s' * b) == r * a + s * b) → GCD(a, b) == g"), t53))
+  thm_store.set("gcd_certificate", @tactics_refine.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ g : Num, (∃ r : Num, ∃ s : Num, ∃ r' : Num, ∃ s' : Num, ∃ a' : Num, ∃ b' : Num, a == a' * g && b == b' * g && g + (r' * a + s' * b) == r * a + s * b) → GCD(a, b) == g"), t53))
 }
-
-///|
-let gcd_certificate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gcd_certificate")
 
 ///|
 /// `gcd_certificate`
 pub fn gcd_certificate() -> @kernel.Thm {
-  gcd_certificate_c.get()
+  thm_store.get("gcd_certificate")
 }
 
 ///|
@@ -437,31 +413,25 @@ pub fn test_suite_num_ext_gcd() -> Unit {
 ///|
 /// divide
 fn step_16() -> Unit {
-  divide_v1_c.set(divide())
+  thm_store.set("divide", divide())
 }
-
-///|
-let divide_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("divide")
 
 ///|
 /// `divide`
 pub fn divide_v1() -> @kernel.Thm {
-  divide_v1_c.get()
+  thm_store.get("divide")
 }
 
 ///|
 /// gcd
 fn step_17() -> Unit {
-  gcd_v1_c.set(gcd())
+  thm_store.set("gcd", gcd())
 }
-
-///|
-let gcd_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gcd")
 
 ///|
 /// `gcd`
 pub fn gcd_v1() -> @kernel.Thm {
-  gcd_v1_c.get()
+  thm_store.get("gcd")
 }
 
 ///|

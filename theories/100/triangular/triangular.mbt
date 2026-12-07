@@ -1,6 +1,9 @@
 // Translated from upstream 100/triangular.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/triangular")
+
+///|
 /// 100/triangular.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,16 +12,13 @@ fn step_1() -> Unit raise {
 ///|
 /// triangle
 fn step_2() -> Unit raise {
-  triangle_c.set(@pair.new_definition(@term_syntax.parse_term("(triangle : (Num) -> Num)((n : Num)) == DIV(n * (n + 1), 2)")))
+  thm_store.set("triangle", @pair.new_definition(@term_syntax.parse_term("(triangle : (Num) -> Num)((n : Num)) == DIV(n * (n + 1), 2)")))
 }
-
-///|
-let triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("triangle")
 
 ///|
 /// `triangle`
 pub fn triangle() -> @kernel.Thm {
-  triangle_c.get()
+  thm_store.get("triangle")
 }
 
 ///|
@@ -38,16 +38,13 @@ fn step_3() -> Unit raise {
   })
   let t1 = @simp.rewrite_tac(@list.List([triangle(), @realax.real_of_num_mul(), @realax.real_of_num_add(), @realax.real_of_num_eq()]))
   let t12 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(2) * (x : Real) == (y : Real) → x == y / real_of_num(2)"))), t1), t5), t11)
-  real_triangle_c.set(@tactics.prove(@term_syntax.parse_term("real_of_num(triangle((n : Num))) == real_of_num(n) * (real_of_num(n) + real_of_num(1)) / real_of_num(2)"), t12))
+  thm_store.set("REAL_TRIANGLE", @tactics.prove(@term_syntax.parse_term("real_of_num(triangle((n : Num))) == real_of_num(n) * (real_of_num(n) + real_of_num(1)) / real_of_num(2)"), t12))
 }
-
-///|
-let real_triangle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_TRIANGLE")
 
 ///|
 /// `REAL_TRIANGLE`
 pub fn real_triangle() -> @kernel.Thm {
-  real_triangle_c.get()
+  thm_store.get("REAL_TRIANGLE")
 }
 
 ///|
@@ -57,16 +54,13 @@ fn step_4() -> Unit raise {
   let t14 = @simp.rewrite_tac(@list.List([real_triangle(), @equal.gsym(@real.real_of_num_suc())]))
   let t13 = @tactics.conv_tac(@calc_rat.real_rat_reduce_conv)
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.asm_rewrite_tac(@list.List([@iterate.sum_clauses_numseg(), @calc_num.arith_eq(), @int.arith_rule(@term_syntax.parse_term("1 <= SUC((n : Num))"))]))), t13), t14), t15)
-  triangle_finite_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, sum(op_dot_dot(1, n), (k : Num) => real_of_num(1) / real_of_num(triangle(k))) == real_of_num(2) - real_of_num(2) / (real_of_num(n) + real_of_num(1))"), t16))
+  thm_store.set("TRIANGLE_FINITE_SUM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, sum(op_dot_dot(1, n), (k : Num) => real_of_num(1) / real_of_num(triangle(k))) == real_of_num(2) - real_of_num(2) / (real_of_num(n) + real_of_num(1))"), t16))
 }
-
-///|
-let triangle_finite_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGLE_FINITE_SUM")
 
 ///|
 /// `TRIANGLE_FINITE_SUM`
 pub fn triangle_finite_sum() -> @kernel.Thm {
-  triangle_finite_sum_c.get()
+  thm_store.get("TRIANGLE_FINITE_SUM")
 }
 
 ///|
@@ -99,16 +93,13 @@ fn step_5() -> Unit raise {
       s18(x19)
     }
   }, @list.List([@real.real_arch_inv()]))), t20), t21), t22), t23), t24), t25), t26), t27), t28), t29), t30), t31), t32), t38), @int.arith_tac)
-  triangle_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, n >= N → abs(sum(op_dot_dot(1, n), (k : Num) => real_of_num(1) / real_of_num(triangle(k))) - real_of_num(2)) < e)"), t39))
+  thm_store.set("TRIANGLE_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, n >= N → abs(sum(op_dot_dot(1, n), (k : Num) => real_of_num(1) / real_of_num(triangle(k))) - real_of_num(2)) < e)"), t39))
 }
-
-///|
-let triangle_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGLE_CONVERGES")
 
 ///|
 /// `TRIANGLE_CONVERGES`
 pub fn triangle_converges() -> @kernel.Thm {
-  triangle_converges_c.get()
+  thm_store.get("TRIANGLE_CONVERGES")
 }
 
 ///|
@@ -121,16 +112,13 @@ fn step_6() -> Unit raise {
 /// TRIANGLE_CONVERGES'
 fn step_7() -> Unit raise {
   let t40 = @simp.rewrite_tac(@list.List([@analysis.seq(), triangle_converges()]))
-  triangle_converges_p_c.set(@tactics.prove(@term_syntax.parse_term("tends_num_real((n : Num) => sum(op_dot_dot(1, n), (k : Num) => real_of_num(1) / real_of_num(triangle(k))), real_of_num(2))"), t40))
+  thm_store.set("TRIANGLE_CONVERGES'", @tactics.prove(@term_syntax.parse_term("tends_num_real((n : Num) => sum(op_dot_dot(1, n), (k : Num) => real_of_num(1) / real_of_num(triangle(k))), real_of_num(2))"), t40))
 }
-
-///|
-let triangle_converges_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRIANGLE_CONVERGES'")
 
 ///|
 /// `TRIANGLE_CONVERGES'`
 pub fn triangle_converges_p() -> @kernel.Thm {
-  triangle_converges_p_c.get()
+  thm_store.get("TRIANGLE_CONVERGES'")
 }
 
 ///|

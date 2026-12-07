@@ -1,6 +1,9 @@
 // Translated from upstream Examples/dlo.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/dlo")
+
+///|
 /// Examples/dlo.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -402,32 +405,26 @@ pub fn cnnf_conv(x : (@kernel.Term) -> @kernel.Thm raise) -> @equal.Conv raise {
 /// MINL
 fn step_15() -> Unit raise {
   let t43 = @term_syntax.parse_term("(MINL : (List[Real], Real) -> Real)(NIL, (default : Real)) == default && MINL(CONS((h : Real), (t : List[Real])), default) == min(h, MINL(t, default))")
-  minl_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t43))
+  thm_store.set("MINL", @recursion.new_recursive_definition(@ind_types.list_recursion())(t43))
 }
-
-///|
-let minl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINL")
 
 ///|
 /// `MINL`
 pub fn minl() -> @kernel.Thm {
-  minl_c.get()
+  thm_store.get("MINL")
 }
 
 ///|
 /// MAXL
 fn step_16() -> Unit raise {
   let t44 = @term_syntax.parse_term("(MAXL : (List[Real], Real) -> Real)(NIL, (default : Real)) == default && MAXL(CONS((h : Real), (t : List[Real])), default) == max(h, MAXL(t, default))")
-  maxl_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(t44))
+  thm_store.set("MAXL", @recursion.new_recursive_definition(@ind_types.list_recursion())(t44))
 }
-
-///|
-let maxl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXL")
 
 ///|
 /// `MAXL`
 pub fn maxl() -> @kernel.Thm {
-  maxl_c.get()
+  thm_store.get("MAXL")
 }
 
 ///|
@@ -435,16 +432,13 @@ pub fn maxl() -> @kernel.Thm {
 fn step_17() -> Unit raise {
   let t45 = @meson.meson_tac(@list.List([@realarith.real_let_trans(), @realax.real_le_total()]))
   let t46 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_max()])), t45)
-  max_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (max(x, y) < z) == (x < z && y < z)"), t46))
+  thm_store.set("MAX_LT", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (max(x, y) < z) == (x < z && y < z)"), t46))
 }
-
-///|
-let max_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAX_LT")
 
 ///|
 /// `MAX_LT`
 pub fn max_lt() -> @kernel.Thm {
-  max_lt_c.get()
+  thm_store.get("MAX_LT")
 }
 
 ///|
@@ -452,16 +446,13 @@ pub fn max_lt() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t47 = @meson.meson_tac(@list.List([@realarith.real_lte_trans(), @realax.real_le_total()]))
   let t48 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_min()])), t47)
-  min_gt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (x < min(y, z)) == (x < y && x < z)"), t48))
+  thm_store.set("MIN_GT", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, ∀ z : Real, (x < min(y, z)) == (x < y && x < z)"), t48))
 }
-
-///|
-let min_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MIN_GT")
 
 ///|
 /// `MIN_GT`
 pub fn min_gt() -> @kernel.Thm {
-  min_gt_c.get()
+  thm_store.get("MIN_GT")
 }
 
 ///|
@@ -473,16 +464,13 @@ fn step_19() -> Unit raise {
   let t51 = @tactics.spec_tac(@term_syntax.parse_term("(t : List[Real])"), t50)
   let t49 = @simp.rewrite_tac(@list.List([maxl(), @lists.all()]))
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t49), t51), @lists.list_induct_tac), t52), t53)
-  all_lt_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ left : Real, ∀ x : Real, ∀ lefts : List[Real], ALL((l : Real) => l < x, CONS(left, lefts)) == (MAXL(lefts, left) < x)"), t54))
+  thm_store.set("ALL_LT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ left : Real, ∀ x : Real, ∀ lefts : List[Real], ALL((l : Real) => l < x, CONS(left, lefts)) == (MAXL(lefts, left) < x)"), t54))
 }
-
-///|
-let all_lt_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_LT_LEMMA")
 
 ///|
 /// `ALL_LT_LEMMA`
 pub fn all_lt_lemma() -> @kernel.Thm {
-  all_lt_lemma_c.get()
+  thm_store.get("ALL_LT_LEMMA")
 }
 
 ///|
@@ -494,16 +482,13 @@ fn step_20() -> Unit raise {
   let t57 = @tactics.spec_tac(@term_syntax.parse_term("(t : List[Real])"), t56)
   let t55 = @simp.rewrite_tac(@list.List([minl(), @lists.all()]))
   let t60 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @lists.list_induct_tac), t55), t57), @lists.list_induct_tac), t58), t59)
-  all_gt_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ right : Real, ∀ x : Real, ∀ rights : List[Real], ALL((r : Real) => x < r, CONS(right, rights)) == (x < MINL(rights, right))"), t60))
+  thm_store.set("ALL_GT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ right : Real, ∀ x : Real, ∀ rights : List[Real], ALL((r : Real) => x < r, CONS(right, rights)) == (x < MINL(rights, right))"), t60))
 }
-
-///|
-let all_gt_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_GT_LEMMA")
 
 ///|
 /// `ALL_GT_LEMMA`
 pub fn all_gt_lemma() -> @kernel.Thm {
-  all_gt_lemma_c.get()
+  thm_store.get("ALL_GT_LEMMA")
 }
 
 ///|
@@ -518,48 +503,39 @@ fn step_21() -> Unit raise {
   let t62 = @simp.simp_tac(@list.List([@real.real_lt_ldiv_eq(), @real.real_lt_rdiv_eq(), @real.real_of_num_lt(), @calc_num.arith()]))
   let t61 = @tactics.exists_tac(@term_syntax.parse_term("((x : Real) + (y : Real)) / real_of_num(2)"))
   let t67 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t61), t62), t66), @calc_rat.real_arith_tac)
-  real_dense_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → (∃ z : Real, x < z && z < y)"), t67))
+  thm_store.set("REAL_DENSE", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → (∃ z : Real, x < z && z < y)"), t67))
 }
-
-///|
-let real_dense_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DENSE")
 
 ///|
 /// `REAL_DENSE`
 pub fn real_dense() -> @kernel.Thm {
-  real_dense_c.get()
+  thm_store.get("REAL_DENSE")
 }
 
 ///|
 /// REAL_LT_EXISTS
 fn step_22() -> Unit raise {
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.exists_tac(@term_syntax.parse_term("(x : Real) + real_of_num(1)"))), @calc_rat.real_arith_tac)
-  real_lt_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∃ y : Real, x < y"), t68))
+  thm_store.set("REAL_LT_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∃ y : Real, x < y"), t68))
 }
-
-///|
-let real_lt_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LT_EXISTS")
 
 ///|
 /// `REAL_LT_EXISTS`
 pub fn real_lt_exists() -> @kernel.Thm {
-  real_lt_exists_c.get()
+  thm_store.get("REAL_LT_EXISTS")
 }
 
 ///|
 /// REAL_GT_EXISTS
 fn step_23() -> Unit raise {
   let t69 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.exists_tac(@term_syntax.parse_term("(x : Real) - real_of_num(1)"))), @calc_rat.real_arith_tac)
-  real_gt_exists_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∃ y : Real, y < x"), t69))
+  thm_store.set("REAL_GT_EXISTS", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∃ y : Real, y < x"), t69))
 }
-
-///|
-let real_gt_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_GT_EXISTS")
 
 ///|
 /// `REAL_GT_EXISTS`
 pub fn real_gt_exists() -> @kernel.Thm {
-  real_gt_exists_c.get()
+  thm_store.get("REAL_GT_EXISTS")
 }
 
 ///|
@@ -583,16 +559,13 @@ pub fn lfn_dlo_conv(x : @kernel.Term) -> @kernel.Thm raise {
 fn step_25() -> Unit raise {
   let t71 = @meson.meson_tac(@list.List([real_lt_exists()]))
   let t72 = @tactics.then_tac(@simp.rewrite_tac(@list.List([all_lt_lemma()])), t71)
-  proforma_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : Real, ∀ ls : List[Real], (∃ x : Real, ALL((l : Real) => l < x, CONS(l, ls))) == true"), t72))
+  thm_store.set("PROFORMA_LEFT", @tactics.prove(@term_syntax.parse_term("∀ l : Real, ∀ ls : List[Real], (∃ x : Real, ALL((l : Real) => l < x, CONS(l, ls))) == true"), t72))
 }
-
-///|
-let proforma_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROFORMA_LEFT")
 
 ///|
 /// `PROFORMA_LEFT`
 pub fn proforma_left() -> @kernel.Thm {
-  proforma_left_c.get()
+  thm_store.get("PROFORMA_LEFT")
 }
 
 ///|
@@ -600,16 +573,13 @@ pub fn proforma_left() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t73 = @meson.meson_tac(@list.List([real_gt_exists()]))
   let t74 = @tactics.then_tac(@simp.rewrite_tac(@list.List([all_gt_lemma()])), t73)
-  proforma_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ rs : List[Real], (∃ x : Real, ALL((r : Real) => x < r, CONS(r, rs))) == true"), t74))
+  thm_store.set("PROFORMA_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ rs : List[Real], (∃ x : Real, ALL((r : Real) => x < r, CONS(r, rs))) == true"), t74))
 }
-
-///|
-let proforma_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROFORMA_RIGHT")
 
 ///|
 /// `PROFORMA_RIGHT`
 pub fn proforma_right() -> @kernel.Thm {
-  proforma_right_c.get()
+  thm_store.get("PROFORMA_RIGHT")
 }
 
 ///|
@@ -617,16 +587,13 @@ pub fn proforma_right() -> @kernel.Thm {
 fn step_27() -> Unit raise {
   let t75 = @meson.meson_tac(@list.List([real_dense(), @realarith.real_lt_trans()]))
   let t76 = @tactics.then_tac(@simp.rewrite_tac(@list.List([all_lt_lemma(), all_gt_lemma()])), t75)
-  proforma_both_c.set(@tactics.prove(@term_syntax.parse_term("∀ l : Real, ∀ ls : List[Real], ∀ r : Real, ∀ rs : List[Real], (∃ x : Real, ALL((l : Real) => l < x, CONS(l, ls)) && ALL((r : Real) => x < r, CONS(r, rs))) == ALL((l : Real) => ALL((r : Real) => l < r, CONS(r, rs)), CONS(l, ls))"), t76))
+  thm_store.set("PROFORMA_BOTH", @tactics.prove(@term_syntax.parse_term("∀ l : Real, ∀ ls : List[Real], ∀ r : Real, ∀ rs : List[Real], (∃ x : Real, ALL((l : Real) => l < x, CONS(l, ls)) && ALL((r : Real) => x < r, CONS(r, rs))) == ALL((l : Real) => ALL((r : Real) => l < r, CONS(r, rs)), CONS(l, ls))"), t76))
 }
-
-///|
-let proforma_both_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROFORMA_BOTH")
 
 ///|
 /// `PROFORMA_BOTH`
 pub fn proforma_both() -> @kernel.Thm {
-  proforma_both_c.get()
+  thm_store.get("PROFORMA_BOTH")
 }
 
 ///|
@@ -822,16 +789,13 @@ pub fn dest_binop_op(x100 : @kernel.Term) -> ((@kernel.Term, @kernel.Term, @kern
 /// forall_thm
 fn step_33() -> Unit raise {
   let t101 = @meson.meson_tac(@list.List([]))
-  forall_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, (∀ x : _, P(x)) == !(∃ x : _, !P(x))"), t101))
+  thm_store.set("forall_thm", @tactics.prove(@term_syntax.parse_term("∀ P : (_) -> Bool, (∀ x : _, P(x)) == !(∃ x : _, !P(x))"), t101))
 }
-
-///|
-let forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("forall_thm")
 
 ///|
 /// `forall_thm`
 pub fn forall_thm() -> @kernel.Thm {
-  forall_thm_c.get()
+  thm_store.get("forall_thm")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Library/bitmatch.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/bitmatch")
+
+///|
 /// Library/bitmatch.ml:21
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -113,7 +116,7 @@ pub fn with_goal(
 ///|
 /// _BITMATCH
 fn step_3() -> Unit raise {
-  _bitmatch_c.set(
+  thm_store.set("_BITMATCH",
     @pair.new_definition(
       @term_syntax.parse_term("(_BITMATCH : (Word[N], (Num, _) -> Bool) -> _)((s : Word[N]), (c : (Num, _) -> Bool)) == _MATCH(val(s), c)"),
     ),
@@ -121,18 +124,15 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let _bitmatch_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("_BITMATCH")
-
-///|
 /// `_BITMATCH`
 pub fn _bitmatch() -> @kernel.Thm {
-  _bitmatch_c.get()
+  thm_store.get("_BITMATCH")
 }
 
 ///|
 /// _ELSEPATTERN
 fn step_4() -> Unit raise {
-  _elsepattern_c.set(
+  thm_store.set("_ELSEPATTERN",
     @pair.new_definition(
       @term_syntax.parse_term("(_ELSEPATTERN : (B, A, B) -> Bool)((e : B), (a : A)) == ((x : B) => e == x)"),
     ),
@@ -140,12 +140,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let _elsepattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("_ELSEPATTERN")
-
-///|
 /// `_ELSEPATTERN`
 pub fn _elsepattern() -> @kernel.Thm {
-  _elsepattern_c.get()
+  thm_store.get("_ELSEPATTERN")
 }
 
 ///|
@@ -160,59 +157,50 @@ fn step_5() -> Unit raise {
     @term_syntax.parse_term("∃ x : (Num, (Num) -> Bool), ∀ a : Num, SND(x, a) → a < EXP(2, FST(x))"),
     t12,
   )
-  bitpat_c.set(
+  thm_store.set("bitpat",
     @class.new_type_definition("bitpat", ("mk_bitpat", "dest_bitpat"), th),
   )
 }
 
 ///|
-let bitpat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bitpat")
-
-///|
 /// `bitpat`
 pub fn bitpat() -> @kernel.Thm {
-  bitpat_c.get()
+  thm_store.get("bitpat")
 }
 
 ///|
 /// pat_size
 fn step_6() -> Unit raise {
-  pat_size_c.set(
+  thm_store.set("pat_size",
     @pair.new_definition(@term_syntax.parse_term("(pat_size : (Bitpat) -> Num)((p : Bitpat)) == FST(dest_bitpat(p))")),
   )
 }
 
 ///|
-let pat_size_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pat_size")
-
-///|
 /// `pat_size`
 pub fn pat_size() -> @kernel.Thm {
-  pat_size_c.get()
+  thm_store.get("pat_size")
 }
 
 ///|
 /// pat_set
 fn step_7() -> Unit raise {
-  pat_set_c.set(
+  thm_store.set("pat_set",
     @pair.new_definition(@term_syntax.parse_term("(pat_set : (Bitpat, Num) -> Bool)((p : Bitpat)) == SND(dest_bitpat(p))")),
   )
 }
 
 ///|
-let pat_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pat_set")
-
-///|
 /// `pat_set`
 pub fn pat_set() -> @kernel.Thm {
-  pat_set_c.get()
+  thm_store.get("pat_set")
 }
 
 ///|
 /// pat_set_lt
 fn step_8() -> Unit raise {
   let t13 = @simp.rewrite_tac(@list.List([pat_set(), pat_size(), bitpat()]))
-  pat_set_lt_c.set(
+  thm_store.set("pat_set_lt",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Bitpat, ∀ s : Num, pat_set(p, s) → s < EXP(2, pat_size(p))"),
       t13,
@@ -221,12 +209,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let pat_set_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pat_set_lt")
-
-///|
 /// `pat_set_lt`
 pub fn pat_set_lt() -> @kernel.Thm {
-  pat_set_lt_c.get()
+  thm_store.get("pat_set_lt")
 }
 
 ///|
@@ -338,7 +323,7 @@ fn step_9() -> Unit raise {
     ),
     t23,
   )
-  pat_thm_c.set(
+  thm_store.set("pat_thm",
     @tactics.prove(
       @term_syntax.parse_term("(p : Bitpat) == mk_bitpat(((n : Num), (f : (Num) -> Bool))) && (∀ a : Num, f(a) → a < EXP(2, n)) → pat_size(p) == n && (∀ s : Num, pat_set(p, s) == f(s))"),
       t24,
@@ -347,18 +332,15 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let pat_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pat_thm")
-
-///|
 /// `pat_thm`
 pub fn pat_thm() -> @kernel.Thm {
-  pat_thm_c.get()
+  thm_store.get("pat_thm")
 }
 
 ///|
 /// NILPAT
 fn step_10() -> Unit raise {
-  nilpat_c.set(
+  thm_store.set("NILPAT",
     @pair.new_definition(
       @term_syntax.parse_term("(NILPAT : Bitpat) == mk_bitpat((0, (s : Num) => s == 0))"),
     ),
@@ -366,32 +348,21 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let nilpat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NILPAT")
-
-///|
 /// `NILPAT`
 pub fn nilpat() -> @kernel.Thm {
-  nilpat_c.get()
+  thm_store.get("NILPAT")
 }
-
-///|
-let nilpat_pat_size_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NILPAT_pat_size",
-)
 
 ///|
 /// `NILPAT_pat_size`
 pub fn nilpat_pat_size() -> @kernel.Thm {
-  nilpat_pat_size_c.get()
+  thm_store.get("NILPAT_pat_size")
 }
-
-///|
-let nilpat_pat_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NILPAT_pat_set")
 
 ///|
 /// `NILPAT_pat_set`
 pub fn nilpat_pat_set() -> @kernel.Thm {
-  nilpat_pat_set_c.get()
+  thm_store.get("NILPAT_pat_set")
 }
 
 ///|
@@ -486,14 +457,14 @@ fn step_11() -> Unit raise {
       @tactics.prove(x25.0, x25.1)
     })(t32),
   )
-  nilpat_pat_size_c.set(nilpat_pat_size)
-  nilpat_pat_set_c.set(nilpat_pat_set)
+  thm_store.set("NILPAT_pat_size", nilpat_pat_size)
+  thm_store.set("NILPAT_pat_set", nilpat_pat_set)
 }
 
 ///|
 /// CONSPAT
 fn step_12() -> Unit raise {
-  conspat_c.set(
+  thm_store.set("CONSPAT",
     @pair.new_definition(
       @term_syntax.parse_term("(CONSPAT : (Bitpat, Word[N]) -> Bitpat)((p : Bitpat), (a : Word[N])) == (LET : ((Num) -> Bitpat, Num) -> Bitpat)((n : Num) => (LET_END : (Bitpat) -> Bitpat)(mk_bitpat((n + pat_size(p), (s : Num) => ∃ t : Num, pat_set(p, t) && s == (val : (Word[N]) -> Num)(a) + EXP(2, n) * t))), (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))"),
     ),
@@ -501,34 +472,21 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let conspat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSPAT")
-
-///|
 /// `CONSPAT`
 pub fn conspat() -> @kernel.Thm {
-  conspat_c.get()
+  thm_store.get("CONSPAT")
 }
-
-///|
-let conspat_pat_size_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONSPAT_pat_size",
-)
 
 ///|
 /// `CONSPAT_pat_size`
 pub fn conspat_pat_size() -> @kernel.Thm {
-  conspat_pat_size_c.get()
+  thm_store.get("CONSPAT_pat_size")
 }
-
-///|
-let conspat_pat_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONSPAT_pat_set",
-)
 
 ///|
 /// `CONSPAT_pat_set`
 pub fn conspat_pat_set() -> @kernel.Thm {
-  conspat_pat_set_c.get()
+  thm_store.get("CONSPAT_pat_set")
 }
 
 ///|
@@ -675,14 +633,14 @@ fn step_13() -> Unit raise {
       @tactics.prove(x33.0, x33.1)
     })(t47),
   )
-  conspat_pat_size_c.set(conspat_pat_size)
-  conspat_pat_set_c.set(conspat_pat_set)
+  thm_store.set("CONSPAT_pat_size", conspat_pat_size)
+  thm_store.set("CONSPAT_pat_set", conspat_pat_set)
 }
 
 ///|
 /// word1
 fn step_15() -> Unit raise {
-  word1_c.set(
+  thm_store.set("word1",
     @pair.new_definition(
       @term_syntax.parse_term("(word1 : (Bool) -> Word[Unit])((p : Bool)) == word(bitval(p))"),
     ),
@@ -690,12 +648,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let word1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("word1")
-
-///|
 /// `word1`
 pub fn word1() -> @kernel.Thm {
-  word1_c.get()
+  thm_store.get("word1")
 }
 
 ///|
@@ -723,36 +678,30 @@ fn step_16() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  bit0_word1_c.set(
+  thm_store.set("BIT0_WORD1",
     @tactics.prove(@term_syntax.parse_term("bit(0, word1((b : Bool))) == b"), t50),
   )
 }
 
 ///|
-let bit0_word1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIT0_WORD1")
-
-///|
 /// `BIT0_WORD1`
 pub fn bit0_word1() -> @kernel.Thm {
-  bit0_word1_c.get()
+  thm_store.get("BIT0_WORD1")
 }
 
 ///|
 /// VAL_WORD1
 fn step_17() -> Unit raise {
   let t51 = @simp.rewrite_tac(@list.List([word1(), @words.val_word_bitval()]))
-  val_word1_c.set(
+  thm_store.set("VAL_WORD1",
     @tactics.prove(@term_syntax.parse_term("val(word1((b : Bool))) == bitval(b)"), t51),
   )
 }
 
 ///|
-let val_word1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAL_WORD1")
-
-///|
 /// `VAL_WORD1`
 pub fn val_word1() -> @kernel.Thm {
-  val_word1_c.get()
+  thm_store.get("VAL_WORD1")
 }
 
 ///|
@@ -789,18 +738,15 @@ fn step_18() -> Unit raise {
     ),
     t58,
   )
-  word1_odd_c.set(
+  thm_store.set("WORD1_ODD",
     @tactics.prove(@term_syntax.parse_term("word1(ODD((n : Num))) == word(n)"), t59),
   )
 }
 
 ///|
-let word1_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WORD1_ODD")
-
-///|
 /// `WORD1_ODD`
 pub fn word1_odd() -> @kernel.Thm {
-  word1_odd_c.get()
+  thm_store.get("WORD1_ODD")
 }
 
 ///|
@@ -1266,7 +1212,7 @@ fn step_32() -> Unit raise {
     @class.cond_cases_tac,
     @simp.asm_rewrite_tac(@list.List([@pair._match(), @pair._seqpattern()])),
   )
-  match_seqpattern_c.set(
+  thm_store.set("MATCH_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_MATCH((e : A), _SEQPATTERN((c : (A, B) -> Bool), (cs : (A, B) -> Bool))) == (if (∃ y : B, c(e, y)) { _MATCH(e, c) } else { _MATCH(e, cs) })"),
       t150,
@@ -1275,21 +1221,16 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let match_seqpattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MATCH_SEQPATTERN",
-)
-
-///|
 /// `MATCH_SEQPATTERN`
 pub fn match_seqpattern() -> @kernel.Thm {
-  match_seqpattern_c.get()
+  thm_store.get("MATCH_SEQPATTERN")
 }
 
 ///|
 /// BITMATCH_SEQPATTERN
 fn step_33() -> Unit raise {
   let t151 = @simp.rewrite_tac(@list.List([_bitmatch(), match_seqpattern()]))
-  bitmatch_seqpattern_c.set(
+  thm_store.set("BITMATCH_SEQPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_BITMATCH((e : Word[N]), _SEQPATTERN((c : (Num, B) -> Bool), (cs : (Num, B) -> Bool))) == (if (∃ y : B, c(val(e), y)) { _BITMATCH(e, c) } else { _BITMATCH(e, cs) })"),
       t151,
@@ -1298,14 +1239,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let bitmatch_seqpattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITMATCH_SEQPATTERN",
-)
-
-///|
 /// `BITMATCH_SEQPATTERN`
 pub fn bitmatch_seqpattern() -> @kernel.Thm {
-  bitmatch_seqpattern_c.get()
+  thm_store.get("BITMATCH_SEQPATTERN")
 }
 
 ///|
@@ -1319,7 +1255,7 @@ fn step_34() -> Unit raise {
     ),
     t152,
   )
-  bitmatch_seqpattern2_c.set(
+  thm_store.set("BITMATCH_SEQPATTERN2",
     @tactics.prove(
       @term_syntax.parse_term("_BITMATCH((e : Word[N]), _SEQPATTERN((c : (Num, B) -> Bool), (cs : (Num, B) -> Bool))) == (if (∃ y : B, c(val(e), y)) { _BITMATCH(e, _SEQPATTERN(c, _ELSEPATTERN(ARB))) } else { _BITMATCH(e, cs) })"),
       t153,
@@ -1328,14 +1264,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let bitmatch_seqpattern2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITMATCH_SEQPATTERN2",
-)
-
-///|
 /// `BITMATCH_SEQPATTERN2`
 pub fn bitmatch_seqpattern2() -> @kernel.Thm {
-  bitmatch_seqpattern2_c.get()
+  thm_store.get("BITMATCH_SEQPATTERN2")
 }
 
 ///|
@@ -1346,7 +1277,7 @@ fn step_35() -> Unit raise {
     @simp.rewrite_tac(@list.List([@pair._match(), _elsepattern()])),
     t154,
   )
-  match_elsepattern_c.set(
+  thm_store.set("MATCH_ELSEPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_MATCH((e : B), _ELSEPATTERN((a : A))) == a"),
       t155,
@@ -1355,21 +1286,16 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let match_elsepattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MATCH_ELSEPATTERN",
-)
-
-///|
 /// `MATCH_ELSEPATTERN`
 pub fn match_elsepattern() -> @kernel.Thm {
-  match_elsepattern_c.get()
+  thm_store.get("MATCH_ELSEPATTERN")
 }
 
 ///|
 /// BITMATCH_ELSEPATTERN
 fn step_36() -> Unit raise {
   let t156 = @simp.rewrite_tac(@list.List([_bitmatch(), match_elsepattern()]))
-  bitmatch_elsepattern_c.set(
+  thm_store.set("BITMATCH_ELSEPATTERN",
     @tactics.prove(
       @term_syntax.parse_term("_BITMATCH((e : Word[N]), _ELSEPATTERN((a : A))) == a"),
       t156,
@@ -1378,20 +1304,15 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let bitmatch_elsepattern_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITMATCH_ELSEPATTERN",
-)
-
-///|
 /// `BITMATCH_ELSEPATTERN`
 pub fn bitmatch_elsepattern() -> @kernel.Thm {
-  bitmatch_elsepattern_c.get()
+  thm_store.get("BITMATCH_ELSEPATTERN")
 }
 
 ///|
 /// pat_extract
 fn step_37() -> Unit raise {
-  pat_extract_c.set(
+  thm_store.set("pat_extract",
     @pair.new_definition(
       @term_syntax.parse_term("(pat_extract : (Bitpat, Num, Bool) -> Bool)((p : Bitpat), (i : Num), (b : Bool)) == (∀ n : Num, pat_set(p, n) → numbit(i, n) == b)"),
     ),
@@ -1399,12 +1320,9 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let pat_extract_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pat_extract")
-
-///|
 /// `pat_extract`
 pub fn pat_extract() -> @kernel.Thm {
-  pat_extract_c.get()
+  thm_store.get("pat_extract")
 }
 
 ///|
@@ -3124,7 +3042,7 @@ fn step_43() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@pair._match()])), t339),
     t340,
   )
-  match_eq_c.set(
+  thm_store.set("MATCH_EQ",
     @tactics.prove(
       @term_syntax.parse_term("(r : (A, B) -> Bool)((e : A)) == ((y : B) => (x : B) == y) → _MATCH(e, r) == x"),
       t341,
@@ -3133,18 +3051,15 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let match_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATCH_EQ")
-
-///|
 /// `MATCH_EQ`
 pub fn match_eq() -> @kernel.Thm {
-  match_eq_c.get()
+  thm_store.get("MATCH_EQ")
 }
 
 ///|
 /// bitpat_inverts
 fn step_44() -> Unit raise {
-  bitpat_inverts_c.set(
+  thm_store.set("bitpat_inverts",
     @pair.new_definition(
       @term_syntax.parse_term("(bitpat_inverts : (Bitpat, (Num) -> A, A) -> Bool)((p : Bitpat), (f : (Num) -> A), (x : A)) == (∀ y : Num, pat_set(p, y) → f(y) == x)"),
     ),
@@ -3152,18 +3067,15 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let bitpat_inverts_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bitpat_inverts")
-
-///|
 /// `bitpat_inverts`
 pub fn bitpat_inverts() -> @kernel.Thm {
-  bitpat_inverts_c.get()
+  thm_store.get("bitpat_inverts")
 }
 
 ///|
 /// bitpat_down
 fn step_45() -> Unit raise {
-  bitpat_down_c.set(
+  thm_store.set("bitpat_down",
     @pair.new_definition(
       @term_syntax.parse_term("(bitpat_down : ((N) -> Bool, (Num) -> A, Num) -> A)((UNIV : (N) -> Bool), (f : (Num) -> A), (n : Num)) == f(DIV(n, EXP(2, (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)))))"),
     ),
@@ -3171,12 +3083,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let bitpat_down_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bitpat_down")
-
-///|
 /// `bitpat_down`
 pub fn bitpat_down() -> @kernel.Thm {
-  bitpat_down_c.get()
+  thm_store.get("bitpat_down")
 }
 
 ///|
@@ -3257,7 +3166,7 @@ fn step_46() -> Unit raise {
     ),
     t349,
   )
-  conspat_down_inverts_c.set(
+  thm_store.set("CONSPAT_down_inverts",
     @tactics.prove(
       @term_syntax.parse_term("(bitpat_inverts : (Bitpat, (Num) -> A, A) -> Bool)((p : Bitpat), (f : (Num) -> A), (x : A)) → (bitpat_inverts : (Bitpat, (Num) -> A, A) -> Bool)((CONSPAT : (Bitpat, Word[N]) -> Bitpat)(p, (a : Word[N])), (bitpat_down : ((N) -> Bool, (Num) -> A, Num) -> A)((UNIV : (N) -> Bool), f), x)"),
       t350,
@@ -3266,14 +3175,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let conspat_down_inverts_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONSPAT_down_inverts",
-)
-
-///|
 /// `CONSPAT_down_inverts`
 pub fn conspat_down_inverts() -> @kernel.Thm {
-  conspat_down_inverts_c.get()
+  thm_store.get("CONSPAT_down_inverts")
 }
 
 ///|
@@ -3345,7 +3249,7 @@ fn step_47() -> Unit raise {
     ),
     t357,
   )
-  conspat_word_inverts_c.set(
+  thm_store.set("CONSPAT_word_inverts",
     @tactics.prove(
       @term_syntax.parse_term("bitpat_inverts(CONSPAT((p : Bitpat), (a : Word[N])), word, a)"),
       t358,
@@ -3354,20 +3258,15 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let conspat_word_inverts_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONSPAT_word_inverts",
-)
-
-///|
 /// `CONSPAT_word_inverts`
 pub fn conspat_word_inverts() -> @kernel.Thm {
-  conspat_word_inverts_c.get()
+  thm_store.get("CONSPAT_word_inverts")
 }
 
 ///|
 /// bitpat_inverts_comp
 fn step_48() -> Unit raise {
-  bitpat_inverts_comp_c.set(
+  thm_store.set("bitpat_inverts_comp",
     @meson.meson(
       @list.List([bitpat_inverts(), @trivia.o_def()]),
       @term_syntax.parse_term("bitpat_inverts((p : Bitpat), (f : (Num) -> A), (x : A)) → bitpat_inverts(p, o((g : (A) -> B), f), g(x))"),
@@ -3376,14 +3275,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let bitpat_inverts_comp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "bitpat_inverts_comp",
-)
-
-///|
 /// `bitpat_inverts_comp`
 pub fn bitpat_inverts_comp() -> @kernel.Thm {
-  bitpat_inverts_comp_c.get()
+  thm_store.get("bitpat_inverts_comp")
 }
 
 ///|
@@ -3394,20 +3288,15 @@ fn step_49() -> Unit raise {
     @kernel.rand,
     @drule.match_mp(bitpat_inverts_comp())(conspat_word_inverts()),
   )(t359)
-  conspat_word1_inverts_c.set(
+  thm_store.set("CONSPAT_word1_inverts",
     @simp.rewrite_rule(@list.List([bit0_word1()]))(t360),
   )
 }
 
 ///|
-let conspat_word1_inverts_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "CONSPAT_word1_inverts",
-)
-
-///|
 /// `CONSPAT_word1_inverts`
 pub fn conspat_word1_inverts() -> @kernel.Thm {
-  conspat_word1_inverts_c.get()
+  thm_store.get("CONSPAT_word1_inverts")
 }
 
 ///|

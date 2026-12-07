@@ -1,6 +1,9 @@
 // Translated from upstream trivia.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("trivia")
+
+///|
 /// trivia.ml:16
 fn step_1() -> Unit {
   @printer.parse_as_infix("o", (26L, "right"))
@@ -9,33 +12,27 @@ fn step_1() -> Unit {
 ///|
 /// o_DEF
 fn step_2() -> Unit raise {
-  o_def_c.set(
+  thm_store.set("o_DEF",
     @drule.new_definition(@term_syntax.parse_term("(o : ((B) -> C, (A) -> B, A) -> C)((f : (B) -> C), (g : (A) -> B)) == ((x : A) => f(g(x)))")),
   )
 }
 
 ///|
-let o_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("o_DEF")
-
-///|
 /// `o_DEF`
 pub fn o_def() -> @kernel.Thm {
-  o_def_c.get()
+  thm_store.get("o_DEF")
 }
 
 ///|
 /// I_DEF
 fn step_3() -> Unit raise {
-  i_def_c.set(@drule.new_definition(@term_syntax.parse_term("(I : (A) -> A) == ((x : A) => x)")))
+  thm_store.set("I_DEF", @drule.new_definition(@term_syntax.parse_term("(I : (A) -> A) == ((x : A) => x)")))
 }
-
-///|
-let i_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I_DEF")
 
 ///|
 /// `I_DEF`
 pub fn i_def() -> @kernel.Thm {
-  i_def_c.get()
+  thm_store.get("I_DEF")
 }
 
 ///|
@@ -50,7 +47,7 @@ fn step_4() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  o_thm_c.set(
+  thm_store.set("o_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (B) -> C, ∀ g : (A) -> B, ∀ x : A, o(f, g, x) == f(g(x))"),
       t3,
@@ -59,12 +56,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let o_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("o_THM")
-
-///|
 /// `o_THM`
 pub fn o_thm() -> @kernel.Thm {
-  o_thm_c.get()
+  thm_store.get("o_THM")
 }
 
 ///|
@@ -79,7 +73,7 @@ fn step_5() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  o_assoc_c.set(
+  thm_store.set("o_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (C) -> D, ∀ g : (B) -> C, ∀ h : (A) -> B, o(f, o(g, h)) == o(o(f, g), h)"),
       t6,
@@ -88,28 +82,22 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let o_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("o_ASSOC")
-
-///|
 /// `o_ASSOC`
 pub fn o_assoc() -> @kernel.Thm {
-  o_assoc_c.get()
+  thm_store.get("o_ASSOC")
 }
 
 ///|
 /// I_THM
 fn step_6() -> Unit raise {
   let t7 = @simp.rewrite_tac(@list.List([i_def()]))
-  i_thm_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : A, I(x) == x"), t7))
+  thm_store.set("I_THM", @tactics.prove(@term_syntax.parse_term("∀ x : A, I(x) == x"), t7))
 }
-
-///|
-let i_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I_THM")
 
 ///|
 /// `I_THM`
 pub fn i_thm() -> @kernel.Thm {
-  i_thm_c.get()
+  thm_store.get("I_THM")
 }
 
 ///|
@@ -119,7 +107,7 @@ fn step_7() -> Unit raise {
     @list.List([@class.fun_eq_thm(), o_def(), i_thm()]),
   )
   let t9 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t8)
-  i_o_id_c.set(
+  thm_store.set("I_O_ID",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, o(I, f) == f && o(f, I) == f"),
       t9,
@@ -128,12 +116,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let i_o_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("I_O_ID")
-
-///|
 /// `I_O_ID`
 pub fn i_o_id() -> @kernel.Thm {
-  i_o_id_c.get()
+  thm_store.get("I_O_ID")
 }
 
 ///|
@@ -147,48 +132,39 @@ fn step_8() -> Unit raise {
     ),
     t10,
   )
-  exists_one_rep_c.set(@tactics.prove(@term_syntax.parse_term("∃ b : Bool, b"), t11))
+  thm_store.set("EXISTS_ONE_REP", @tactics.prove(@term_syntax.parse_term("∃ b : Bool, b"), t11))
 }
-
-///|
-let exists_one_rep_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_ONE_REP")
 
 ///|
 /// `EXISTS_ONE_REP`
 pub fn exists_one_rep() -> @kernel.Thm {
-  exists_one_rep_c.get()
+  thm_store.get("EXISTS_ONE_REP")
 }
 
 ///|
 /// one_tydef
 fn step_9() -> Unit raise {
-  one_tydef_c.set(
+  thm_store.set("one_tydef",
     @class.new_type_definition("1", ("one_ABS", "one_REP"), exists_one_rep()),
   )
 }
 
 ///|
-let one_tydef_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one_tydef")
-
-///|
 /// `one_tydef`
 pub fn one_tydef() -> @kernel.Thm {
-  one_tydef_c.get()
+  thm_store.get("one_tydef")
 }
 
 ///|
 /// one_DEF
 fn step_10() -> Unit raise {
-  one_def_c.set(@drule.new_definition(@term_syntax.parse_term("(one : Unit) == select((x : Unit) => true)")))
+  thm_store.set("one_DEF", @drule.new_definition(@term_syntax.parse_term("(one : Unit) == select((x : Unit) => true)")))
 }
-
-///|
-let one_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one_DEF")
 
 ///|
 /// `one_DEF`
 pub fn one_def() -> @kernel.Thm {
-  one_def_c.get()
+  thm_store.get("one_DEF")
 }
 
 ///|
@@ -215,16 +191,13 @@ fn step_11() -> Unit raise {
     ),
     t15,
   )
-  one_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : Unit, v == one"), t16))
+  thm_store.set("one", @tactics.prove(@term_syntax.parse_term("∀ v : Unit, v == one"), t16))
 }
-
-///|
-let one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one")
 
 ///|
 /// `one`
 pub fn one() -> @kernel.Thm {
-  one_c.get()
+  thm_store.get("one")
 }
 
 ///|
@@ -242,16 +215,13 @@ fn step_12() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  one_axiom_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Unit, ∀ g : (A) -> Unit, f == g"), t19))
+  thm_store.set("one_axiom", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Unit, ∀ g : (A) -> Unit, f == g"), t19))
 }
-
-///|
-let one_axiom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one_axiom")
 
 ///|
 /// `one_axiom`
 pub fn one_axiom() -> @kernel.Thm {
-  one_axiom_c.get()
+  thm_store.get("one_axiom")
 }
 
 ///|
@@ -259,18 +229,15 @@ pub fn one_axiom() -> @kernel.Thm {
 fn step_13() -> Unit raise {
   let t20 = @simp.rewrite_tac(@list.List([]))
   let t21 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([one()])), t20)
-  one_induct_c.set(
+  thm_store.set("one_INDUCT",
     @tactics.prove(@term_syntax.parse_term("∀ P : (Unit) -> Bool, P(one) → (∀ x : Unit, P(x))"), t21),
   )
 }
 
 ///|
-let one_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one_INDUCT")
-
-///|
 /// `one_INDUCT`
 pub fn one_induct() -> @kernel.Thm {
-  one_induct_c.get()
+  thm_store.get("one_INDUCT")
 }
 
 ///|
@@ -286,18 +253,15 @@ fn step_14() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  one_recursion_c.set(
+  thm_store.set("one_RECURSION",
     @tactics.prove(@term_syntax.parse_term("∀ e : A, ∃ fn_ : (Unit) -> A, fn_(one) == e"), t22),
   )
 }
 
 ///|
-let one_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one_RECURSION")
-
-///|
 /// `one_RECURSION`
 pub fn one_recursion() -> @kernel.Thm {
-  one_recursion_c.get()
+  thm_store.get("one_RECURSION")
 }
 
 ///|
@@ -325,18 +289,15 @@ fn step_15() -> Unit raise {
     ),
     t26,
   )
-  one_axiom_v1_c.set(
+  thm_store.set("one_Axiom",
     @tactics.prove(@term_syntax.parse_term("∀ e : A, existsunique((fn_ : (Unit) -> A) => fn_(one) == e)"), t27),
   )
 }
 
 ///|
-let one_axiom_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("one_Axiom")
-
-///|
 /// `one_Axiom`
 pub fn one_axiom_v1() -> @kernel.Thm {
-  one_axiom_v1_c.get()
+  thm_store.get("one_Axiom")
 }
 
 ///|
@@ -395,18 +356,15 @@ fn step_16() -> Unit raise {
     ),
     t31,
   )
-  forall_one_thm_c.set(
+  thm_store.set("FORALL_ONE_THM",
     @tactics.prove(@term_syntax.parse_term("(∀ x : Unit, (P : (Unit) -> Bool)(x)) == P(one)"), t32),
   )
 }
 
 ///|
-let forall_one_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_ONE_THM")
-
-///|
 /// `FORALL_ONE_THM`
 pub fn forall_one_thm() -> @kernel.Thm {
-  forall_one_thm_c.get()
+  thm_store.get("FORALL_ONE_THM")
 }
 
 ///|
@@ -426,18 +384,15 @@ fn step_17() -> Unit raise {
     ),
     t34,
   )
-  exists_one_thm_c.set(
+  thm_store.set("EXISTS_ONE_THM",
     @tactics.prove(@term_syntax.parse_term("(∃ x : Unit, (P : (Unit) -> Bool)(x)) == P(one)"), t35),
   )
 }
 
 ///|
-let exists_one_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_ONE_THM")
-
-///|
 /// `EXISTS_ONE_THM`
 pub fn exists_one_thm() -> @kernel.Thm {
-  exists_one_thm_c.get()
+  thm_store.get("EXISTS_ONE_THM")
 }
 
 ///|
@@ -455,18 +410,15 @@ fn step_18() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  eta_one_c.set(
+  thm_store.set("ETA_ONE",
     @tactics.prove(@term_syntax.parse_term("∀ f : (Unit) -> A, ((x : Unit) => f(one)) == f"), t38),
   )
 }
 
 ///|
-let eta_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ETA_ONE")
-
-///|
 /// `ETA_ONE`
 pub fn eta_one() -> @kernel.Thm {
-  eta_one_c.get()
+  thm_store.get("ETA_ONE")
 }
 
 ///|

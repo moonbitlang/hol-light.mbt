@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/taylor/m_taylor_arith.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/taylor/m_taylor_arith")
+
+///|
 /// abs_tm
 fn step_1() -> Unit raise {
   abs_tm_c.set(@term_syntax.parse_term("real_abs"))
@@ -238,7 +241,7 @@ pub fn m_taylor_interval_norm(x12 : @kernel.Thm, x13 : @kernel.Thm) -> @kernel.T
 /// MK_M_LIN_APPROX'
 fn step_12() -> Unit raise {
   let t14 = @drule.match_mp(@theorems.eq_imp())
-  mk_m_lin_approx_p_c.set((fn(x16 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_LIN_APPROX'", (fn(x16 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x15 : @kernel.Thm) -> @kernel.Thm raise {
       @more_float.rule(t14(x15))
     })(@equal.sym(x16))
@@ -246,27 +249,21 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let mk_m_lin_approx_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_LIN_APPROX'")
-
-///|
 /// `M_taylor_arith.MK_M_LIN_APPROX'`
 pub fn mk_m_lin_approx_p() -> @kernel.Thm {
-  mk_m_lin_approx_p_c.get()
+  thm_store.get("MK_M_LIN_APPROX'")
 }
 
 ///|
 /// DEST_M_LIN_APPROX'
 fn step_13() -> Unit raise {
-  dest_m_lin_approx_p_c.set(@m_taylor.my_rule_num(@multivariate_taylor_compiled.m_lin_approx()))
+  thm_store.set("DEST_M_LIN_APPROX'", @m_taylor.my_rule_num(@multivariate_taylor_compiled.m_lin_approx()))
 }
-
-///|
-let dest_m_lin_approx_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_M_LIN_APPROX'")
 
 ///|
 /// `M_taylor_arith.DEST_M_LIN_APPROX'`
 pub fn dest_m_lin_approx_p() -> @kernel.Thm {
-  dest_m_lin_approx_p_c.get()
+  thm_store.get("DEST_M_LIN_APPROX'")
 }
 
 ///|
@@ -290,16 +287,13 @@ pub fn m_lin_approx_components(x17 : Int64, x18 : @kernel.Thm) -> ((@kernel.Thm,
 /// ALL_N_EMPTY'
 fn step_14() -> Unit raise {
   let t21 = @simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.all_n()]))
-  all_n_empty_p_c.set(@tactics.prove(@term_syntax.parse_term("all_n((n : Num), NIL, (s : (Num, A) -> Bool))"), t21))
+  thm_store.set("ALL_N_EMPTY'", @tactics.prove(@term_syntax.parse_term("all_n((n : Num), NIL, (s : (Num, A) -> Bool))"), t21))
 }
-
-///|
-let all_n_empty_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_N_EMPTY'")
 
 ///|
 /// `M_taylor_arith.ALL_N_EMPTY'`
 pub fn all_n_empty_p() -> @kernel.Thm {
-  all_n_empty_p_c.get()
+  thm_store.get("ALL_N_EMPTY'")
 }
 
 ///|
@@ -307,18 +301,15 @@ pub fn all_n_empty_p() -> @kernel.Thm {
 fn step_15() -> Unit raise {
   let t23 = @simp.simp_tac(@list.List([@multivariate_taylor_compiled.all_n()]))
   let t24 = (@term_syntax.parse_term("SUC((n : Num)) == (m : Num) && (s : (Num, A) -> Bool)(n, (x : A)) → all_n(m, (t : List[A]), s) == all_n(n, CONS(x, t), s)"), t23)
-  all_n_cons_imp_p_c.set(@m_taylor.my_rule((fn(x22 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL_N_CONS_IMP'", @m_taylor.my_rule((fn(x22 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x22.0, x22.1)
   })(t24)))
 }
 
 ///|
-let all_n_cons_imp_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_N_CONS_IMP'")
-
-///|
 /// `M_taylor_arith.ALL_N_CONS_IMP'`
 pub fn all_n_cons_imp_p() -> @kernel.Thm {
-  all_n_cons_imp_p_c.get()
+  thm_store.get("ALL_N_CONS_IMP'")
 }
 
 ///|
@@ -326,18 +317,15 @@ pub fn all_n_cons_imp_p() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t26 = @simp.simp_tac(@list.List([@multivariate_taylor_compiled.all_n()]))
   let t27 = (@term_syntax.parse_term("SUC((n : Num)) == (m : Num) → all_n(n, CONS((x : A), (t : List[A])), (s : (Num, A) -> Bool)) == (s(n, x) && all_n(m, t, s))"), t26)
-  all_n_cons_eq_p_c.set(@m_taylor.my_rule((fn(x25 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ALL_N_CONS_EQ'", @m_taylor.my_rule((fn(x25 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x25.0, x25.1)
   })(t27)))
 }
 
 ///|
-let all_n_cons_eq_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL_N_CONS_EQ'")
-
-///|
 /// `M_taylor_arith.ALL_N_CONS_EQ'`
 pub fn all_n_cons_eq_p() -> @kernel.Thm {
-  all_n_cons_eq_p_c.get()
+  thm_store.get("ALL_N_CONS_EQ'")
 }
 
 ///|
@@ -559,16 +547,13 @@ pub fn eval_all_n2(x85 : @kernel.Thm, x86 : @kernel.Thm, x87 : Bool, x88 : (@ker
 ///|
 /// SECOND_BOUNDED'
 fn step_18() -> Unit raise {
-  second_bounded_p_c.set(@m_taylor.my_rule_num(@multivariate_taylor_compiled.second_bounded()))
+  thm_store.set("SECOND_BOUNDED'", @m_taylor.my_rule_num(@multivariate_taylor_compiled.second_bounded()))
 }
-
-///|
-let second_bounded_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SECOND_BOUNDED'")
 
 ///|
 /// `M_taylor_arith.SECOND_BOUNDED'`
 pub fn second_bounded_p() -> @kernel.Thm {
-  second_bounded_p_c.get()
+  thm_store.get("SECOND_BOUNDED'")
 }
 
 ///|
@@ -637,50 +622,41 @@ fn step_19() -> Unit raise {
   let t104 = @tactics.repeat_tac(@tactics.disch_tac)
   let t140 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t104), t108), t118), t119), t120), t126), t127), t128), t129), t138), t139)
   let t141 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → diff2c_domain(domain, (g : (Cart[Real, N]) -> Real)) → interval_arith(f(y) + g(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) + partial(i, g, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) + partial2(j, i, g, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => f(x) + g(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t140)
-  mk_m_taylor_add_p_c.set(@m_taylor.my_rule_num((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_ADD'", @m_taylor.my_rule_num((fn(x103 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x103.0, x103.1)
   })(t141)))
 }
 
 ///|
-let mk_m_taylor_add_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_ADD'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_ADD'`
 pub fn mk_m_taylor_add_p() -> @kernel.Thm {
-  mk_m_taylor_add_p_c.get()
+  thm_store.get("MK_M_TAYLOR_ADD'")
 }
 
 ///|
 /// add_partial_lemma'
 fn step_20() -> Unit raise {
   let t142 = @simp.rewrite_tac(@list.List([]))
-  add_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(partial((i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) + partial(i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) + partial(i, g, x), int))(i, int)"), t142))
+  thm_store.set("add_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial((i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) + partial(i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) + partial(i, g, x), int))(i, int)"), t142))
 }
-
-///|
-let add_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.add_partial_lemma'`
 pub fn add_partial_lemma_p() -> @kernel.Thm {
-  add_partial_lemma_p_c.get()
+  thm_store.get("add_partial_lemma'")
 }
 
 ///|
 /// add_second_lemma'
 fn step_21() -> Unit raise {
   let t143 = @simp.rewrite_tac(@list.List([]))
-  add_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) + partial2(j, i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) + partial2(j, i, g, x), int))(j, int)"), t143))
+  thm_store.set("add_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) + partial2(j, i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) + partial2(j, i, g, x), int))(j, int)"), t143))
 }
-
-///|
-let add_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_second_lemma'")
 
 ///|
 /// `M_taylor_arith.add_second_lemma'`
 pub fn add_second_lemma_p() -> @kernel.Thm {
-  add_second_lemma_p_c.get()
+  thm_store.get("add_second_lemma'")
 }
 
 ///|
@@ -688,18 +664,15 @@ pub fn add_second_lemma_p() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t145 = @simp.rewrite_tac(@list.List([]))
   let t146 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) + partial2(j, i, (g : (Cart[Real, N]) -> Real), x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) + partial2(j, i, g, x), int)))(i, list)"), t145)
-  add_second_lemma_p_p_c.set(@arith_nat.numerals_to_num((fn(x144 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("add_second_lemma''", @arith_nat.numerals_to_num((fn(x144 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x144.0, x144.1)
   })(t146)))
 }
 
 ///|
-let add_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_second_lemma''")
-
-///|
 /// `M_taylor_arith.add_second_lemma''`
 pub fn add_second_lemma_p_p() -> @kernel.Thm {
-  add_second_lemma_p_p_c.get()
+  thm_store.get("add_second_lemma''")
 }
 
 ///|
@@ -878,50 +851,41 @@ fn step_23() -> Unit raise {
   let t206 = @tactics.repeat_tac(@tactics.disch_tac)
   let t242 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t206), t210), t220), t221), t222), t228), t229), t230), t231), t240), t241)
   let t243 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → diff2c_domain(domain, (g : (Cart[Real, N]) -> Real)) → interval_arith(f(y) - g(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) - partial(i, g, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) - partial2(j, i, g, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => f(x) - g(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t242)
-  mk_m_taylor_sub_p_c.set(@m_taylor.my_rule_num((fn(x205 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_SUB'", @m_taylor.my_rule_num((fn(x205 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x205.0, x205.1)
   })(t243)))
 }
 
 ///|
-let mk_m_taylor_sub_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_SUB'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_SUB'`
 pub fn mk_m_taylor_sub_p() -> @kernel.Thm {
-  mk_m_taylor_sub_p_c.get()
+  thm_store.get("MK_M_TAYLOR_SUB'")
 }
 
 ///|
 /// sub_partial_lemma'
 fn step_24() -> Unit raise {
   let t244 = @simp.rewrite_tac(@list.List([]))
-  sub_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(partial((i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) - partial(i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) - partial(i, g, x), int))(i, int)"), t244))
+  thm_store.set("sub_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial((i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) - partial(i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, x) - partial(i, g, x), int))(i, int)"), t244))
 }
-
-///|
-let sub_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sub_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.sub_partial_lemma'`
 pub fn sub_partial_lemma_p() -> @kernel.Thm {
-  sub_partial_lemma_p_c.get()
+  thm_store.get("sub_partial_lemma'")
 }
 
 ///|
 /// sub_second_lemma'
 fn step_25() -> Unit raise {
   let t245 = @simp.rewrite_tac(@list.List([]))
-  sub_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) - partial2(j, i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) - partial2(j, i, g, x), int))(j, int)"), t245))
+  thm_store.set("sub_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) - partial2(j, i, (g : (Cart[Real, N]) -> Real), x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) - partial2(j, i, g, x), int))(j, int)"), t245))
 }
-
-///|
-let sub_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sub_second_lemma'")
 
 ///|
 /// `M_taylor_arith.sub_second_lemma'`
 pub fn sub_second_lemma_p() -> @kernel.Thm {
-  sub_second_lemma_p_c.get()
+  thm_store.get("sub_second_lemma'")
 }
 
 ///|
@@ -929,18 +893,15 @@ pub fn sub_second_lemma_p() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t247 = @simp.rewrite_tac(@list.List([]))
   let t248 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) - partial2(j, i, (g : (Cart[Real, N]) -> Real), x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) - partial2(j, i, g, x), int)))(i, list)"), t247)
-  sub_second_lemma_p_p_c.set(@arith_nat.numerals_to_num((fn(x246 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("sub_second_lemma''", @arith_nat.numerals_to_num((fn(x246 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x246.0, x246.1)
   })(t248)))
 }
 
 ///|
-let sub_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sub_second_lemma''")
-
-///|
 /// `M_taylor_arith.sub_second_lemma''`
 pub fn sub_second_lemma_p_p() -> @kernel.Thm {
-  sub_second_lemma_p_p_c.get()
+  thm_store.get("sub_second_lemma''")
 }
 
 ///|
@@ -1118,50 +1079,41 @@ fn step_27() -> Unit raise {
   let t308 = @tactics.repeat_tac(@tactics.disch_tac)
   let t343 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t308), t312), t322), t323), t324), t329), t330), t331), t332), t341), t342)
   let t344 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → diff2c_domain(domain, (g : (Cart[Real, N]) -> Real)) → interval_arith(f(y) * g(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) * g(y) + f(y) * partial(i, g, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) * g(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => f(x) * g(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t343)
-  mk_m_taylor_mul_p_c.set(@m_taylor.my_rule_num((fn(x307 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_MUL'", @m_taylor.my_rule_num((fn(x307 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x307.0, x307.1)
   })(t344)))
 }
 
 ///|
-let mk_m_taylor_mul_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_MUL'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_MUL'`
 pub fn mk_m_taylor_mul_p() -> @kernel.Thm {
-  mk_m_taylor_mul_p_c.get()
+  thm_store.get("MK_M_TAYLOR_MUL'")
 }
 
 ///|
 /// mul_partial_lemma'
 fn step_28() -> Unit raise {
   let t345 = @simp.rewrite_tac(@list.List([]))
-  mul_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(partial((i : Num), (f : (Cart[Real, N]) -> Real), (y : Cart[Real, N])) * (g : (Cart[Real, N]) -> Real)(y) + f(y) * partial(i, g, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) * g(y) + f(y) * partial(i, g, y), int))(i, int)"), t345))
+  thm_store.set("mul_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial((i : Num), (f : (Cart[Real, N]) -> Real), (y : Cart[Real, N])) * (g : (Cart[Real, N]) -> Real)(y) + f(y) * partial(i, g, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(partial(i, f, y) * g(y) + f(y) * partial(i, g, y), int))(i, int)"), t345))
 }
-
-///|
-let mul_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.mul_partial_lemma'`
 pub fn mul_partial_lemma_p() -> @kernel.Thm {
-  mul_partial_lemma_p_c.get()
+  thm_store.get("mul_partial_lemma'")
 }
 
 ///|
 /// mul_second_lemma'
 fn step_29() -> Unit raise {
   let t346 = @simp.rewrite_tac(@list.List([]))
-  mul_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * (g : (Cart[Real, N]) -> Real)(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) * g(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int))(j, int)"), t346))
+  thm_store.set("mul_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(partial2((j : Num), (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * (g : (Cart[Real, N]) -> Real)(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) * g(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int))(j, int)"), t346))
 }
-
-///|
-let mul_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_second_lemma'")
 
 ///|
 /// `M_taylor_arith.mul_second_lemma'`
 pub fn mul_second_lemma_p() -> @kernel.Thm {
-  mul_second_lemma_p_c.get()
+  thm_store.get("mul_second_lemma'")
 }
 
 ///|
@@ -1169,18 +1121,15 @@ pub fn mul_second_lemma_p() -> @kernel.Thm {
 fn step_30() -> Unit raise {
   let t348 = @simp.rewrite_tac(@list.List([]))
   let t349 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, (i : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * (g : (Cart[Real, N]) -> Real)(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(partial2(j, i, f, x) * g(x) + partial(i, f, x) * partial(j, g, x) + (partial(j, f, x) * partial(i, g, x) + f(x) * partial2(j, i, g, x)), int)))(i, list)"), t348)
-  mul_second_lemma_p_p_c.set(@arith_nat.numerals_to_num((fn(x347 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("mul_second_lemma''", @arith_nat.numerals_to_num((fn(x347 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x347.0, x347.1)
   })(t349)))
 }
 
 ///|
-let mul_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_second_lemma''")
-
-///|
 /// `M_taylor_arith.mul_second_lemma''`
 pub fn mul_second_lemma_p_p() -> @kernel.Thm {
-  mul_second_lemma_p_p_c.get()
+  thm_store.get("mul_second_lemma''")
 }
 
 ///|
@@ -1354,31 +1303,25 @@ pub fn eval_m_taylor_mul(x350 : Int64, x351 : Int64, x352 : Int64, x353 : @kerne
 ///|
 /// partial_uni_compose'
 fn step_31() -> Unit raise {
-  partial_uni_compose_p_c.set(@simp.rewrite_rule(@list.List([@theorems.swap_forall_thm(), @equal.gsym(@theorems.right_imp_forall_thm())]))(@multivariate_taylor_compiled.partial_uni_compose_v1()))
+  thm_store.set("partial_uni_compose'", @simp.rewrite_rule(@list.List([@theorems.swap_forall_thm(), @equal.gsym(@theorems.right_imp_forall_thm())]))(@multivariate_taylor_compiled.partial_uni_compose_v1()))
 }
-
-///|
-let partial_uni_compose_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("partial_uni_compose'")
 
 ///|
 /// `M_taylor_arith.partial_uni_compose'`
 pub fn partial_uni_compose_p() -> @kernel.Thm {
-  partial_uni_compose_p_c.get()
+  thm_store.get("partial_uni_compose'")
 }
 
 ///|
 /// second_partial_uni_compose'
 fn step_32() -> Unit raise {
-  second_partial_uni_compose_p_c.set(@simp.rewrite_rule(@list.List([@theorems.swap_forall_thm(), @equal.gsym(@theorems.right_imp_forall_thm())]))(@multivariate_taylor_compiled.second_partial_uni_compose_v2()))
+  thm_store.set("second_partial_uni_compose'", @simp.rewrite_rule(@list.List([@theorems.swap_forall_thm(), @equal.gsym(@theorems.right_imp_forall_thm())]))(@multivariate_taylor_compiled.second_partial_uni_compose_v2()))
 }
-
-///|
-let second_partial_uni_compose_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("second_partial_uni_compose'")
 
 ///|
 /// `M_taylor_arith.second_partial_uni_compose'`
 pub fn second_partial_uni_compose_p() -> @kernel.Thm {
-  second_partial_uni_compose_p_c.get()
+  thm_store.get("second_partial_uni_compose'")
 }
 
 ///|
@@ -1398,18 +1341,15 @@ fn step_33() -> Unit raise {
       }
     })(x430))
   }, @list.List([@equal.sym(@more_float.num1_eq())]))
-  all_n1_raw_c.set(t433((fn(x431 : @kernel.Term) -> @kernel.Thm {
+  thm_store.set("all_n1_raw", t433((fn(x431 : @kernel.Term) -> @kernel.Thm {
     @kernel.refl(x431)
   })(t432)))
 }
 
 ///|
-let all_n1_raw_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("all_n1_raw")
-
-///|
 /// `M_taylor_arith.all_n1_raw`
 pub fn all_n1_raw() -> @kernel.Thm {
-  all_n1_raw_c.get()
+  thm_store.get("all_n1_raw")
 }
 
 ///|
@@ -1453,18 +1393,15 @@ fn step_34() -> Unit raise {
   let t435 = @tactics.repeat_tac(@tactics.disch_tac)
   let t469 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded()])), t435), t439), t448), t449), t450), t456), t457), t458), t466), t467), @tactics.disch_tac), t468)
   let t470 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(-f(y), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => -f(x), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t469)
-  mk_m_taylor_neg_p_c.set(@m_taylor.my_rule_float((fn(x434 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_NEG'", @m_taylor.my_rule_float((fn(x434 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x434.0, x434.1)
   })(t470)))
 }
 
 ///|
-let mk_m_taylor_neg_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_NEG'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_NEG'`
 pub fn mk_m_taylor_neg_p() -> @kernel.Thm {
-  mk_m_taylor_neg_p_c.get()
+  thm_store.get("MK_M_TAYLOR_NEG'")
 }
 
 ///|
@@ -1571,18 +1508,15 @@ fn step_35() -> Unit raise {
   let t472 = @tactics.disch_then(@tactics.strip_assume_tac)
   let t565 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t472), t473), t474), t478), t484), t488), t492), t493), t494), t530), t531), t532), t540), t541), @tactics.disch_tac), t543), t544), t551), @tactics.ants_tac), t554), (x557 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t556, t555, x557)), t558), t559), t562), t563), t564)
   let t566 = (@term_syntax.parse_term("m_taylor_interval((f : (Cart[Real, N]) -> Real), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith(f(x), (f_bounds : (Real, Real)))) → interval_pos(f_bounds) → m_taylor_interval((x : Cart[Real, N]) => abs(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t565)
-  mk_m_taylor_abs_pos_p_c.set(@m_taylor.my_rule_float((fn(x471 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_ABS_POS'", @m_taylor.my_rule_float((fn(x471 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x471.0, x471.1)
   })(t566)))
 }
 
 ///|
-let mk_m_taylor_abs_pos_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_ABS_POS'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_ABS_POS'`
 pub fn mk_m_taylor_abs_pos_p() -> @kernel.Thm {
-  mk_m_taylor_abs_pos_p_c.get()
+  thm_store.get("MK_M_TAYLOR_ABS_POS'")
 }
 
 ///|
@@ -1719,34 +1653,28 @@ fn step_36() -> Unit raise {
   let t568 = @tactics.disch_then(@tactics.strip_assume_tac)
   let t684 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t568), t569), t570), t574), t580), t584), t588), t592), t598), t602), t612), t613), t614), t650), t651), t652), t660), t661), @tactics.disch_tac), t663), t664), t671), @tactics.ants_tac), t674), (x677 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t676, t675, x677)), t678), t679), t681), t682), t683)
   let t685 = (@term_syntax.parse_term("m_taylor_interval((x : Cart[Real, N]) => -(f : (Cart[Real, N]) -> Real)(x), (domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N]), (bounds : (Real, Real)), (d_bounds_list : List[(Real, Real)]), (dd_bounds_list : List[List[(Real, Real)]])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith(f(x), (f_bounds : (Real, Real)))) → interval_neg(f_bounds) → m_taylor_interval((x : Cart[Real, N]) => abs(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t684)
-  mk_m_taylor_abs_neg_p_c.set(@m_taylor.my_rule_float((fn(x567 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_ABS_NEG'", @m_taylor.my_rule_float((fn(x567 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x567.0, x567.1)
   })(t685)))
 }
 
 ///|
-let mk_m_taylor_abs_neg_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_ABS_NEG'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_ABS_NEG'`
 pub fn mk_m_taylor_abs_neg_p() -> @kernel.Thm {
-  mk_m_taylor_abs_neg_p_c.get()
+  thm_store.get("MK_M_TAYLOR_ABS_NEG'")
 }
 
 ///|
 /// REAL_DIFFERENTIABLE_AT_POW
 fn step_37() -> Unit raise {
   let t686 = @simp.simp_tac(@list.List([@realanalysis.real_differentiable_pow_atreal(), @realanalysis.real_differentiable_id()]))
-  real_differentiable_at_pow_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Real, real_differentiable((x : Real) => pow(x, k), atreal(x))"), t686))
+  thm_store.set("REAL_DIFFERENTIABLE_AT_POW", @tactics.prove(@term_syntax.parse_term("∀ k : Num, ∀ x : Real, real_differentiable((x : Real) => pow(x, k), atreal(x))"), t686))
 }
-
-///|
-let real_differentiable_at_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_DIFFERENTIABLE_AT_POW")
 
 ///|
 /// `M_taylor_arith.REAL_DIFFERENTIABLE_AT_POW`
 pub fn real_differentiable_at_pow() -> @kernel.Thm {
-  real_differentiable_at_pow_c.get()
+  thm_store.get("REAL_DIFFERENTIABLE_AT_POW")
 }
 
 ///|
@@ -1824,16 +1752,13 @@ fn step_38() -> Unit raise {
   })
   let t687 = @tactics.repeat_tac(@tactics.disch_tac)
   let t750 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t687), t691), t699), t703), t704), t705), t706), t726), t727), t728), t736), t737), @tactics.disch_tac), t739), t740), t747), t748), t749)
-  mk_m_taylor_pow_c.set(@tactics.prove(@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(pow(f(y), (k : Num)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k * (k - 1)) * pow(f(x), k - 2) * partial(j, f, x) * partial(i, f, x) + real_of_num(k) * pow(f(x), k - 1) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), k), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t750))
+  thm_store.set("MK_M_TAYLOR_POW", @tactics.prove(@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(pow(f(y), (k : Num)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k * (k - 1)) * pow(f(x), k - 2) * partial(j, f, x) * partial(i, f, x) + real_of_num(k) * pow(f(x), k - 1) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), k), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t750))
 }
-
-///|
-let mk_m_taylor_pow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_POW")
 
 ///|
 /// `M_taylor_arith.MK_M_TAYLOR_POW`
 pub fn mk_m_taylor_pow() -> @kernel.Thm {
-  mk_m_taylor_pow_c.get()
+  thm_store.get("MK_M_TAYLOR_POW")
 }
 
 ///|
@@ -1847,7 +1772,7 @@ fn step_39() -> Unit raise {
   let t759 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t755), t756), t757), t758)
   let t760 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(pow(f(y), 2), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * f(y) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), 2), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t759)
   let t751 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
-  mk_m_taylor_pow2_p_c.set((fn(x752 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_POW2'", (fn(x752 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t751(x752))
   })((fn(x753 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x753.0, x753.1)
@@ -1855,12 +1780,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_pow2_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_POW2'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_POW2'`
 pub fn mk_m_taylor_pow2_p() -> @kernel.Thm {
-  mk_m_taylor_pow2_p_c.get()
+  thm_store.get("MK_M_TAYLOR_POW2'")
 }
 
 ///|
@@ -1907,7 +1829,7 @@ fn step_40() -> Unit raise {
   let t792 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t764), t765), t766), @tactics.conj_tac), t784), t788), t790), t791)
   let t793 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(f(y) * pow(f(y), (k : Num) - 1), (bounds : (Real, Real))) → k >= 2 → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(x), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => pow(f(x), k), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t792)
   let t761 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
-  mk_m_taylor_pow_p_c.set((fn(x762 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_POW'", (fn(x762 : @kernel.Thm) -> @kernel.Thm raise {
     @bool.undisch_all(t761(x762))
   })((fn(x763 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x763.0, x763.1)
@@ -1915,12 +1837,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_pow_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_POW'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_POW'`
 pub fn mk_m_taylor_pow_p() -> @kernel.Thm {
-  mk_m_taylor_pow_p_c.get()
+  thm_store.get("MK_M_TAYLOR_POW'")
 }
 
 ///|
@@ -2033,7 +1952,7 @@ fn step_41() -> Unit raise {
   let t897 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t799), t803), t811), t815), t821), t825), t829), t830), t831), t866), t867), t868), t876), t877), @tactics.disch_tac), t879), t880), t887), @tactics.ants_tac), t890), (x893 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t892, t891, x893)), t894), t895), t896)
   let t898 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_not_zero(f_bounds) → diff2c_domain(domain, f) → interval_arith(inv(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-inv(f(y) * f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv(f(x) * (f(x) * f(x))) * partial(j, f, x) * partial(i, f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => inv(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t897)
   let t794 = @simp.pure_rewrite_rule(@list.List([@more_float.float2_eq()]))
-  mk_m_taylor_inv_p_c.set((fn(x797 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_INV'", (fn(x797 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x796 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x795 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t794(x795))
@@ -2045,12 +1964,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_inv_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_INV'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_INV'`
 pub fn mk_m_taylor_inv_p() -> @kernel.Thm {
-  mk_m_taylor_inv_p_c.get()
+  thm_store.get("MK_M_TAYLOR_INV'")
 }
 
 ///|
@@ -2171,7 +2087,7 @@ fn step_42() -> Unit raise {
   let t1011 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t904), t908), t916), t920), t926), t930), t934), t935), t936), t971), t972), t973), t981), t982), @tactics.disch_tac), t984), t985), t992), @tactics.ants_tac), t995), (x998 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t997, t996, x998)), t999), t1000), t1003), t1004), (x1005 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @real.sqrt_mul(), x1005)), (x1006 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), @real.pow_2_sqrt(), x1006)), t1009), t1010)
   let t1012 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_pos(f_bounds) → diff2c_domain(domain, f) → interval_arith(sqrt(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(2) * sqrt(f(y))) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt(f(x)) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => sqrt(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1011)
   let t899 = @simp.pure_rewrite_rule(@list.List([@more_float.float2_eq(), @more_float.float4_eq()]))
-  mk_m_taylor_sqrt_p_c.set((fn(x902 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_SQRT'", (fn(x902 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x901 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x900 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t899(x900))
@@ -2183,12 +2099,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_sqrt_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_SQRT'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_SQRT'`
 pub fn mk_m_taylor_sqrt_p() -> @kernel.Thm {
-  mk_m_taylor_sqrt_p_c.get()
+  thm_store.get("MK_M_TAYLOR_SQRT'")
 }
 
 ///|
@@ -2275,7 +2188,7 @@ fn step_43() -> Unit raise {
   let t1093 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1018), t1022), t1030), t1031), t1032), t1065), t1066), t1067), t1075), t1076), @tactics.disch_tac), t1078), t1079), t1086), t1087), (x1090 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1089, t1088, x1090)), t1091), t1092)
   let t1094 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(exp(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(exp(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(exp(f(x)) * partial(j, f, x) * partial(i, f, x) + exp(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => exp(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1093)
   let t1013 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq()]))
-  mk_m_taylor_exp_p_c.set((fn(x1016 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_EXP'", (fn(x1016 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1015 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1014 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t1013(x1014))
@@ -2287,12 +2200,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_exp_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_EXP'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_EXP'`
 pub fn mk_m_taylor_exp_p() -> @kernel.Thm {
-  mk_m_taylor_exp_p_c.get()
+  thm_store.get("MK_M_TAYLOR_EXP'")
 }
 
 ///|
@@ -2404,7 +2314,7 @@ fn step_44() -> Unit raise {
   let t1197 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1100), t1104), t1112), t1116), t1122), t1126), t1130), t1131), t1132), t1167), t1168), t1169), t1177), t1178), @tactics.disch_tac), t1180), t1181), t1188), @tactics.ants_tac), t1191), (x1194 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1193, t1192, x1194)), t1195), t1196)
   let t1198 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_pos(f_bounds) → diff2c_domain(domain, f) → interval_arith(log(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv(f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => log(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1197)
   let t1095 = @simp.pure_rewrite_rule(@list.List([@more_float.num2_eq()]))
-  mk_m_taylor_log_p_c.set((fn(x1098 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_LOG'", (fn(x1098 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1097 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1096 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t1095(x1096))
@@ -2416,12 +2326,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_log_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_LOG'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_LOG'`
 pub fn mk_m_taylor_log_p() -> @kernel.Thm {
-  mk_m_taylor_log_p_c.get()
+  thm_store.get("MK_M_TAYLOR_LOG'")
 }
 
 ///|
@@ -2510,7 +2417,7 @@ fn step_45() -> Unit raise {
   let t1282 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1204), t1208), t1216), t1217), t1218), t1251), t1252), t1253), t1261), t1262), @tactics.disch_tac), t1264), t1265), t1272), t1273), (x1276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1275, t1274, x1276)), t1277), t1278), (x1280 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1279, @realarith.real_pow_2(), x1280)), t1281)
   let t1283 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(atn(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(1) + f(y) * f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * f(x) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => atn(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1282)
   let t1199 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  mk_m_taylor_atn_p_c.set((fn(x1202 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_ATN'", (fn(x1202 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1201 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1200 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t1199(x1200))
@@ -2522,12 +2429,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_atn_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_ATN'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_ATN'`
 pub fn mk_m_taylor_atn_p() -> @kernel.Thm {
-  mk_m_taylor_atn_p_c.get()
+  thm_store.get("MK_M_TAYLOR_ATN'")
 }
 
 ///|
@@ -2615,7 +2519,7 @@ fn step_46() -> Unit raise {
   let t1365 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1289), t1293), t1301), t1302), t1303), t1336), t1337), t1338), t1346), t1347), @tactics.disch_tac), t1349), t1350), t1357), t1358), (x1361 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1360, t1359, x1361)), t1362), t1363), t1364)
   let t1366 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(cos(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-sin(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-(cos(f(x)) * partial(j, f, x) * partial(i, f, x) + sin(f(x)) * partial2(j, i, f, x)), int)))) → m_taylor_interval((x : Cart[Real, N]) => cos(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1365)
   let t1284 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  mk_m_taylor_cos_p_c.set((fn(x1287 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_COS'", (fn(x1287 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1286 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1285 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t1284(x1285))
@@ -2627,12 +2531,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_cos_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_COS'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_COS'`
 pub fn mk_m_taylor_cos_p() -> @kernel.Thm {
-  mk_m_taylor_cos_p_c.get()
+  thm_store.get("MK_M_TAYLOR_COS'")
 }
 
 ///|
@@ -2719,7 +2620,7 @@ fn step_47() -> Unit raise {
   let t1447 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1372), t1376), t1384), t1385), t1386), t1419), t1420), t1421), t1429), t1430), @tactics.disch_tac), t1432), t1433), t1440), t1441), (x1444 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1443, t1442, x1444)), t1445), t1446)
   let t1448 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → diff2c_domain(domain, (f : (Cart[Real, N]) -> Real)) → interval_arith(sin(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(cos(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-sin(f(x)) * partial(j, f, x) * partial(i, f, x) + cos(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => sin(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1447)
   let t1367 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  mk_m_taylor_sin_p_c.set((fn(x1370 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_SIN'", (fn(x1370 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1369 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1368 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t1367(x1368))
@@ -2731,19 +2632,16 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_sin_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_SIN'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_SIN'`
 pub fn mk_m_taylor_sin_p() -> @kernel.Thm {
-  mk_m_taylor_sin_p_c.get()
+  thm_store.get("MK_M_TAYLOR_SIN'")
 }
 
 ///|
 /// iabs_lemma
 fn step_48() -> Unit raise {
   let t1456 = @kernel.refl(@term_syntax.parse_term("iabs((f_bounds : (Real, Real))) < real_of_num(1)"))
-  iabs_lemma_c.set(@simp.gen_rewrite_rule(fn(x1455 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
+  thm_store.set("iabs_lemma", @simp.gen_rewrite_rule(fn(x1455 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
     (fn(x1449 : (@kernel.Term) -> @kernel.Thm raise) -> ((@kernel.Term) -> @kernel.Thm raise) {
       let s1450 = @equal.rand_conv(x1449)
       fn(x1451 : @kernel.Term) -> @kernel.Thm raise {
@@ -2759,12 +2657,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let iabs_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iabs_lemma")
-
-///|
 /// `M_taylor_arith.iabs_lemma`
 pub fn iabs_lemma() -> @kernel.Thm {
-  iabs_lemma_c.get()
+  thm_store.get("iabs_lemma")
 }
 
 ///|
@@ -2878,7 +2773,7 @@ fn step_49() -> Unit raise {
   let t1563 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → iabs(f_bounds) < real_of_num(1) → diff2c_domain(domain, f) → interval_arith(acs(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(-inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(-(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial(i, f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => acs(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1562)
   let t1459 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.num3_eq()]))
   let t1457 = @simp.pure_once_rewrite_rule(@list.List([iabs_lemma()]))
-  mk_m_taylor_acs_p_c.set((fn(x1462 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_ACS'", (fn(x1462 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1461 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1460 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x1458 : @kernel.Thm) -> @kernel.Thm raise {
@@ -2892,12 +2787,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_acs_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_ACS'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_ACS'`
 pub fn mk_m_taylor_acs_p() -> @kernel.Thm {
-  mk_m_taylor_acs_p_c.get()
+  thm_store.get("MK_M_TAYLOR_ACS'")
 }
 
 ///|
@@ -3010,7 +2902,7 @@ fn step_50() -> Unit raise {
   let t1669 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → iabs(f_bounds) < real_of_num(1) → diff2c_domain(domain, f) → interval_arith(asn(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial(i, f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => asn(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1668)
   let t1566 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.num3_eq()]))
   let t1564 = @simp.pure_once_rewrite_rule(@list.List([iabs_lemma()]))
-  mk_m_taylor_asn_p_c.set((fn(x1569 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_ASN'", (fn(x1569 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1568 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1567 : @kernel.Thm) -> @kernel.Thm raise {
         (fn(x1565 : @kernel.Thm) -> @kernel.Thm raise {
@@ -3024,27 +2916,21 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_asn_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_ASN'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_ASN'`
 pub fn mk_m_taylor_asn_p() -> @kernel.Thm {
-  mk_m_taylor_asn_p_c.get()
+  thm_store.get("MK_M_TAYLOR_ASN'")
 }
 
 ///|
 /// float_neg1_eq
 fn step_51() -> Unit raise {
-  float_neg1_eq_c.set(@arith_float.float_to_num_conv(@arith_float.mk_float((-1L))(0L)))
+  thm_store.set("float_neg1_eq", @arith_float.float_to_num_conv(@arith_float.mk_float((-1L))(0L)))
 }
-
-///|
-let float_neg1_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("float_neg1_eq")
 
 ///|
 /// `M_taylor_arith.float_neg1_eq`
 pub fn float_neg1_eq() -> @kernel.Thm {
-  float_neg1_eq_c.get()
+  thm_store.get("float_neg1_eq")
 }
 
 ///|
@@ -3156,7 +3042,7 @@ fn step_52() -> Unit raise {
   let t1772 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@multivariate_taylor_compiled.m_taylor_interval(), @multivariate_taylor_compiled.m_lin_approx(), @multivariate_taylor_compiled.second_bounded(), @class.eta_ax()])), t1675), t1679), t1687), t1691), t1697), t1701), t1705), t1706), t1707), t1742), t1743), t1744), t1752), t1753), @tactics.disch_tac), t1755), t1756), t1763), @tactics.ants_tac), t1766), (x1769 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), t1768, t1767, x1769)), t1770), t1771)
   let t1773 = (@term_syntax.parse_term("m_cell_domain((domain : (Cart[Real, N], Cart[Real, N])), (y : Cart[Real, N]), (w : Cart[Real, N])) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → interval_arith((f : (Cart[Real, N]) -> Real)(x), (f_bounds : (Real, Real)))) → interval_gt(-real_of_num(1), f_bounds) → diff2c_domain(domain, f) → interval_arith(matan(f(y)), (bounds : (Real, Real))) → all_n(1, (d_bounds_list : List[(Real, Real)]), (i : Num) => (int : (Real, Real)) => interval_arith(dmatan(f(y)) * partial(i, f, y), int)) → (∀ x : Cart[Real, N], IN(x, interval([domain])) → all_n(1, (dd_bounds_list : List[List[(Real, Real)]]), (i : Num) => (list_i : List[(Real, Real)]) => all_n(1, list_i, (j : Num) => (int : (Real, Real)) => interval_arith(ddmatan(f(x)) * partial(j, f, x) * partial(i, f, x) + dmatan(f(x)) * partial2(j, i, f, x), int)))) → m_taylor_interval((x : Cart[Real, N]) => matan(f(x)), domain, y, w, bounds, d_bounds_list, dd_bounds_list)"), t1772)
   let t1670 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @equal.sym(float_neg1_eq())]))
-  mk_m_taylor_matan_p_c.set((fn(x1673 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("MK_M_TAYLOR_MATAN'", (fn(x1673 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x1672 : @kernel.Thm) -> @kernel.Thm raise {
       (fn(x1671 : @kernel.Thm) -> @kernel.Thm raise {
         @bool.undisch_all(t1670(x1671))
@@ -3168,44 +3054,35 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let mk_m_taylor_matan_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_M_TAYLOR_MATAN'")
-
-///|
 /// `M_taylor_arith.MK_M_TAYLOR_MATAN'`
 pub fn mk_m_taylor_matan_p() -> @kernel.Thm {
-  mk_m_taylor_matan_p_c.get()
+  thm_store.get("MK_M_TAYLOR_MATAN'")
 }
 
 ///|
 /// pow2_partial_lemma'
 fn step_53() -> Unit raise {
   let t1774 = @simp.rewrite_tac(@list.List([]))
-  pow2_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * f(y) * partial(i, f, y), int))(i, int)"), t1774))
+  thm_store.set("pow2_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * f(y) * partial(i, f, y), int))(i, int)"), t1774))
 }
-
-///|
-let pow2_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow2_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.pow2_partial_lemma'`
 pub fn pow2_partial_lemma_p() -> @kernel.Thm {
-  pow2_partial_lemma_p_c.get()
+  thm_store.get("pow2_partial_lemma'")
 }
 
 ///|
 /// pow2_second_lemma'
 fn step_54() -> Unit raise {
   let t1775 = @simp.rewrite_tac(@list.List([]))
-  pow2_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * (partial((j : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int))(j, int)"), t1775))
+  thm_store.set("pow2_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * (partial((j : Num), (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int))(j, int)"), t1775))
 }
-
-///|
-let pow2_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow2_second_lemma'")
 
 ///|
 /// `M_taylor_arith.pow2_second_lemma'`
 pub fn pow2_second_lemma_p() -> @kernel.Thm {
-  pow2_second_lemma_p_c.get()
+  thm_store.get("pow2_second_lemma'")
 }
 
 ///|
@@ -3214,18 +3091,15 @@ fn step_55() -> Unit raise {
   let t1777 = @simp.rewrite_tac(@list.List([]))
   let t1778 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, (f : (Cart[Real, N]) -> Real), (x : Cart[Real, N])) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * (partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))(i, list)"), t1777)
   let t1779 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
-  pow2_second_lemma_p_p_c.set(t1779((fn(x1776 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("pow2_second_lemma''", t1779((fn(x1776 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1776.0, x1776.1)
   })(t1778)))
 }
 
 ///|
-let pow2_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow2_second_lemma''")
-
-///|
 /// `M_taylor_arith.pow2_second_lemma''`
 pub fn pow2_second_lemma_p_p() -> @kernel.Thm {
-  pow2_second_lemma_p_p_c.get()
+  thm_store.get("pow2_second_lemma''")
 }
 
 ///|
@@ -3370,32 +3244,26 @@ pub fn eval_m_taylor_pow2(x1780 : Int64, x1781 : Int64, x1782 : Int64, x1783 : @
 /// pow_partial_lemma'
 fn step_56() -> Unit raise {
   let t1839 = @simp.rewrite_tac(@list.List([]))
-  pow_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num((k : Num)) * pow((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])), k - 1) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int))(i, int)"), t1839))
+  thm_store.set("pow_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num((k : Num)) * pow((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])), k - 1) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(y), k - 1) * partial(i, f, y), int))(i, int)"), t1839))
 }
-
-///|
-let pow_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.pow_partial_lemma'`
 pub fn pow_partial_lemma_p() -> @kernel.Thm {
-  pow_partial_lemma_p_c.get()
+  thm_store.get("pow_partial_lemma'")
 }
 
 ///|
 /// pow_second_lemma'
 fn step_57() -> Unit raise {
   let t1840 = @simp.rewrite_tac(@list.List([]))
-  pow_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num((k : Num)) * pow((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])), k - 2) * (real_of_num(k - 1) * partial((j : Num), f, x) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(x), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int))(j, int)"), t1840))
+  thm_store.set("pow_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num((k : Num)) * pow((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])), k - 2) * (real_of_num(k - 1) * partial((j : Num), f, x) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(x), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int))(j, int)"), t1840))
 }
-
-///|
-let pow_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow_second_lemma'")
 
 ///|
 /// `M_taylor_arith.pow_second_lemma'`
 pub fn pow_second_lemma_p() -> @kernel.Thm {
-  pow_second_lemma_p_c.get()
+  thm_store.get("pow_second_lemma'")
 }
 
 ///|
@@ -3404,18 +3272,15 @@ fn step_58() -> Unit raise {
   let t1842 = @simp.rewrite_tac(@list.List([]))
   let t1843 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num((k : Num)) * pow((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial((i : Num), f, x) + f(x) * partial2(j, i, f, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(k) * pow(f(x), k - 2) * (real_of_num(k - 1) * partial(j, f, x) * partial(i, f, x) + f(x) * partial2(j, i, f, x)), int)))(i, list)"), t1842)
   let t1844 = @simp.pure_rewrite_rule(@list.List([all_n1_raw()]))
-  pow_second_lemma_p_p_c.set(t1844((fn(x1841 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("pow_second_lemma''", t1844((fn(x1841 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1841.0, x1841.1)
   })(t1843)))
 }
 
 ///|
-let pow_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pow_second_lemma''")
-
-///|
 /// `M_taylor_arith.pow_second_lemma''`
 pub fn pow_second_lemma_p_p() -> @kernel.Thm {
-  pow_second_lemma_p_p_c.get()
+  thm_store.get("pow_second_lemma''")
 }
 
 ///|
@@ -3609,32 +3474,26 @@ pub fn eval_m_taylor_pow(x1845 : Int64) -> ((Int64) -> ((Int64) -> ((Int64) -> (
 /// inv_partial_lemma'
 fn step_59() -> Unit raise {
   let t1919 = @simp.rewrite_tac(@list.List([]))
-  inv_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-inv((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y)) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(-inv(f(y) * f(y)) * partial(i, f, y), int))(i, int)"), t1919))
+  thm_store.set("inv_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-inv((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y)) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(-inv(f(y) * f(y)) * partial(i, f, y), int))(i, int)"), t1919))
 }
-
-///|
-let inv_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.inv_partial_lemma'`
 pub fn inv_partial_lemma_p() -> @kernel.Thm {
-  inv_partial_lemma_p_c.get()
+  thm_store.get("inv_partial_lemma'")
 }
 
 ///|
 /// inv_second_lemma'
 fn step_60() -> Unit raise {
   let t1920 = @simp.rewrite_tac(@list.List([]))
-  inv_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * (f(x) * f(x))) * partial((j : Num), f, x) * partial((i : Num), f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv(f(x) * (f(x) * f(x))) * partial(j, f, x) * partial(i, f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int))(j, int)"), t1920))
+  thm_store.set("inv_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(real_of_num(2) * inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * (f(x) * f(x))) * partial((j : Num), f, x) * partial((i : Num), f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv(f(x) * (f(x) * f(x))) * partial(j, f, x) * partial(i, f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int))(j, int)"), t1920))
 }
-
-///|
-let inv_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_second_lemma'")
 
 ///|
 /// `M_taylor_arith.inv_second_lemma'`
 pub fn inv_second_lemma_p() -> @kernel.Thm {
-  inv_second_lemma_p_c.get()
+  thm_store.get("inv_second_lemma'")
 }
 
 ///|
@@ -3643,18 +3502,15 @@ fn step_61() -> Unit raise {
   let t1922 = @simp.rewrite_tac(@list.List([]))
   let t1923 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * (f(x) * f(x))) * partial(j, f, x) * partial((i : Num), f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(real_of_num(2) * inv(f(x) * (f(x) * f(x))) * partial(j, f, x) * partial(i, f, x) - inv(f(x) * f(x)) * partial2(j, i, f, x), int)))(i, list)"), t1922)
   let t1924 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.num1_eq())]))
-  inv_second_lemma_p_p_c.set(t1924((fn(x1921 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("inv_second_lemma''", t1924((fn(x1921 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1921.0, x1921.1)
   })(t1923)))
 }
 
 ///|
-let inv_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_second_lemma''")
-
-///|
 /// `M_taylor_arith.inv_second_lemma''`
 pub fn inv_second_lemma_p_p() -> @kernel.Thm {
-  inv_second_lemma_p_p_c.get()
+  thm_store.get("inv_second_lemma''")
 }
 
 ///|
@@ -3812,32 +3668,26 @@ pub fn eval_m_taylor_inv(x1925 : Int64, x1926 : Int64, x1927 : Int64, x1928 : @k
 /// sqrt_partial_lemma'
 fn step_62() -> Unit raise {
   let t1992 = @simp.rewrite_tac(@list.List([]))
-  sqrt_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(inv(real_of_num(2) * sqrt((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(2) * sqrt(f(y))) * partial(i, f, y), int))(i, int)"), t1992))
+  thm_store.set("sqrt_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(inv(real_of_num(2) * sqrt((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(2) * sqrt(f(y))) * partial(i, f, y), int))(i, int)"), t1992))
 }
-
-///|
-let sqrt_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sqrt_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.sqrt_partial_lemma'`
 pub fn sqrt_partial_lemma_p() -> @kernel.Thm {
-  sqrt_partial_lemma_p_c.get()
+  thm_store.get("sqrt_partial_lemma'")
 }
 
 ///|
 /// sqrt_second_lemma'
 fn step_63() -> Unit raise {
   let t1993 = @simp.rewrite_tac(@list.List([]))
-  sqrt_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-inv(real_of_num(2) * sqrt((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * (real_of_num(2) * f(x))) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt(f(x)) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int))(j, int)"), t1993))
+  thm_store.set("sqrt_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-inv(real_of_num(2) * sqrt((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * (real_of_num(2) * f(x))) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt(f(x)) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int))(j, int)"), t1993))
 }
-
-///|
-let sqrt_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sqrt_second_lemma'")
 
 ///|
 /// `M_taylor_arith.sqrt_second_lemma'`
 pub fn sqrt_second_lemma_p() -> @kernel.Thm {
-  sqrt_second_lemma_p_c.get()
+  thm_store.get("sqrt_second_lemma'")
 }
 
 ///|
@@ -3846,18 +3696,15 @@ fn step_64() -> Unit raise {
   let t1995 = @simp.rewrite_tac(@list.List([]))
   let t1996 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial((i : Num), f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-inv(real_of_num(2) * sqrt(f(x)) * (real_of_num(2) * f(x))) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(2) * sqrt(f(x))) * partial2(j, i, f, x), int)))(i, list)"), t1995)
   let t1997 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.num1_eq())]))
-  sqrt_second_lemma_p_p_c.set(t1997((fn(x1994 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("sqrt_second_lemma''", t1997((fn(x1994 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x1994.0, x1994.1)
   })(t1996)))
 }
 
 ///|
-let sqrt_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sqrt_second_lemma''")
-
-///|
 /// `M_taylor_arith.sqrt_second_lemma''`
 pub fn sqrt_second_lemma_p_p() -> @kernel.Thm {
-  sqrt_second_lemma_p_p_c.get()
+  thm_store.get("sqrt_second_lemma''")
 }
 
 ///|
@@ -4016,32 +3863,26 @@ pub fn eval_m_taylor_sqrt(x1998 : Int64, x1999 : Int64, x2000 : Int64, x2001 : @
 /// exp_partial_lemma'
 fn step_65() -> Unit raise {
   let t2067 = @simp.rewrite_tac(@list.List([]))
-  exp_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(exp((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(exp(f(y)) * partial(i, f, y), int))(i, int)"), t2067))
+  thm_store.set("exp_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(exp((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(exp(f(y)) * partial(i, f, y), int))(i, int)"), t2067))
 }
-
-///|
-let exp_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.exp_partial_lemma'`
 pub fn exp_partial_lemma_p() -> @kernel.Thm {
-  exp_partial_lemma_p_c.get()
+  thm_store.get("exp_partial_lemma'")
 }
 
 ///|
 /// exp_second_lemma'
 fn step_66() -> Unit raise {
   let t2068 = @simp.rewrite_tac(@list.List([]))
-  exp_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(exp((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + exp(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(exp(f(x)) * partial(j, f, x) * partial(i, f, x) + exp(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2068))
+  thm_store.set("exp_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(exp((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + exp(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(exp(f(x)) * partial(j, f, x) * partial(i, f, x) + exp(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2068))
 }
-
-///|
-let exp_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_second_lemma'")
 
 ///|
 /// `M_taylor_arith.exp_second_lemma'`
 pub fn exp_second_lemma_p() -> @kernel.Thm {
-  exp_second_lemma_p_c.get()
+  thm_store.get("exp_second_lemma'")
 }
 
 ///|
@@ -4051,7 +3892,7 @@ fn step_67() -> Unit raise {
   let t2075 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(exp((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + exp(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(exp(f(x)) * partial(j, f, x) * partial(i, f, x) + exp(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2074)
   let t2071 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
   let t2069 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  exp_second_lemma_p_p_c.set((fn(x2072 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("exp_second_lemma''", (fn(x2072 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2070 : @kernel.Thm) -> @kernel.Thm raise {
       t2069(@arith_nat.numerals_to_num(x2070))
     })(t2071(x2072))
@@ -4061,12 +3902,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let exp_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("exp_second_lemma''")
-
-///|
 /// `M_taylor_arith.exp_second_lemma''`
 pub fn exp_second_lemma_p_p() -> @kernel.Thm {
-  exp_second_lemma_p_p_c.get()
+  thm_store.get("exp_second_lemma''")
 }
 
 ///|
@@ -4212,32 +4050,26 @@ pub fn eval_m_taylor_exp(x2076 : Int64, x2077 : Int64, x2078 : Int64, x2079 : @k
 /// log_partial_lemma'
 fn step_68() -> Unit raise {
   let t2136 = @simp.rewrite_tac(@list.List([]))
-  log_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(inv((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(f(y)) * partial(i, f, y), int))(i, int)"), t2136))
+  thm_store.set("log_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(inv((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(f(y)) * partial(i, f, y), int))(i, int)"), t2136))
 }
-
-///|
-let log_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.log_partial_lemma'`
 pub fn log_partial_lemma_p() -> @kernel.Thm {
-  log_partial_lemma_p_c.get()
+  thm_store.get("log_partial_lemma'")
 }
 
 ///|
 /// log_second_lemma'
 fn step_69() -> Unit raise {
   let t2137 = @simp.rewrite_tac(@list.List([]))
-  log_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-pow(inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))), 2) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv(f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2137))
+  thm_store.set("log_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-pow(inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))), 2) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv(f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2137))
 }
-
-///|
-let log_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_second_lemma'")
 
 ///|
 /// `M_taylor_arith.log_second_lemma'`
 pub fn log_second_lemma_p() -> @kernel.Thm {
-  log_second_lemma_p_c.get()
+  thm_store.get("log_second_lemma'")
 }
 
 ///|
@@ -4246,18 +4078,15 @@ fn step_70() -> Unit raise {
   let t2139 = @simp.rewrite_tac(@list.List([]))
   let t2140 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))), 2) * partial(j, f, x) * partial((i : Num), f, x) + inv(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-pow(inv(f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2139)
   let t2141 = @simp.pure_rewrite_rule(@list.List([@equal.gsym(@more_float.num1_eq())]))
-  log_second_lemma_p_p_c.set(t2141((fn(x2138 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("log_second_lemma''", t2141((fn(x2138 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2138.0, x2138.1)
   })(t2140)))
 }
 
 ///|
-let log_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_second_lemma''")
-
-///|
 /// `M_taylor_arith.log_second_lemma''`
 pub fn log_second_lemma_p_p() -> @kernel.Thm {
-  log_second_lemma_p_p_c.get()
+  thm_store.get("log_second_lemma''")
 }
 
 ///|
@@ -4411,32 +4240,26 @@ pub fn eval_m_taylor_log(x2142 : Int64, x2143 : Int64, x2144 : Int64, x2145 : @k
 /// atn_partial_lemma'
 fn step_71() -> Unit raise {
   let t2206 = @simp.rewrite_tac(@list.List([]))
-  atn_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(inv(real_of_num(1) + (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y)) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(1) + f(y) * f(y)) * partial(i, f, y), int))(i, int)"), t2206))
+  thm_store.set("atn_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(inv(real_of_num(1) + (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y)) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(real_of_num(1) + f(y) * f(y)) * partial(i, f, y), int))(i, int)"), t2206))
 }
-
-///|
-let atn_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.atn_partial_lemma'`
 pub fn atn_partial_lemma_p() -> @kernel.Thm {
-  atn_partial_lemma_p_c.get()
+  thm_store.get("atn_partial_lemma'")
 }
 
 ///|
 /// atn_second_lemma'
 fn step_72() -> Unit raise {
   let t2207 = @simp.rewrite_tac(@list.List([]))
-  atn_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-real_of_num(2) * (f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * f(x) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int))(j, int)"), t2207))
+  thm_store.set("atn_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-real_of_num(2) * (f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * f(x) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int))(j, int)"), t2207))
 }
-
-///|
-let atn_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_second_lemma'")
 
 ///|
 /// `M_taylor_arith.atn_second_lemma'`
 pub fn atn_second_lemma_p() -> @kernel.Thm {
-  atn_second_lemma_p_c.get()
+  thm_store.get("atn_second_lemma'")
 }
 
 ///|
@@ -4446,7 +4269,7 @@ fn step_73() -> Unit raise {
   let t2214 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * (f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial((i : Num), f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-real_of_num(2) * f(x) * pow(inv(real_of_num(1) + f(x) * f(x)), 2) * partial(j, f, x) * partial(i, f, x) + inv(real_of_num(1) + f(x) * f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2213)
   let t2210 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
   let t2208 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  atn_second_lemma_p_p_c.set((fn(x2211 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("atn_second_lemma''", (fn(x2211 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2209 : @kernel.Thm) -> @kernel.Thm raise {
       t2208(@arith_nat.numerals_to_num(x2209))
     })(t2210(x2211))
@@ -4456,12 +4279,9 @@ fn step_73() -> Unit raise {
 }
 
 ///|
-let atn_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_second_lemma''")
-
-///|
 /// `M_taylor_arith.atn_second_lemma''`
 pub fn atn_second_lemma_p_p() -> @kernel.Thm {
-  atn_second_lemma_p_p_c.get()
+  thm_store.get("atn_second_lemma''")
 }
 
 ///|
@@ -4620,32 +4440,26 @@ pub fn eval_m_taylor_atn(x2215 : Int64, x2216 : Int64, x2217 : Int64, x2218 : @k
 /// cos_partial_lemma'
 fn step_74() -> Unit raise {
   let t2287 = @simp.rewrite_tac(@list.List([]))
-  cos_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-sin((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(-sin(f(y)) * partial(i, f, y), int))(i, int)"), t2287))
+  thm_store.set("cos_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-sin((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(-sin(f(y)) * partial(i, f, y), int))(i, int)"), t2287))
 }
-
-///|
-let cos_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.cos_partial_lemma'`
 pub fn cos_partial_lemma_p() -> @kernel.Thm {
-  cos_partial_lemma_p_c.get()
+  thm_store.get("cos_partial_lemma'")
 }
 
 ///|
 /// cos_second_lemma'
 fn step_75() -> Unit raise {
   let t2288 = @simp.rewrite_tac(@list.List([]))
-  cos_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-(cos((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + sin(f(x)) * partial2(j, i, f, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-(cos(f(x)) * partial(j, f, x) * partial(i, f, x) + sin(f(x)) * partial2(j, i, f, x)), int))(j, int)"), t2288))
+  thm_store.set("cos_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-(cos((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + sin(f(x)) * partial2(j, i, f, x)), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-(cos(f(x)) * partial(j, f, x) * partial(i, f, x) + sin(f(x)) * partial2(j, i, f, x)), int))(j, int)"), t2288))
 }
-
-///|
-let cos_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_second_lemma'")
 
 ///|
 /// `M_taylor_arith.cos_second_lemma'`
 pub fn cos_second_lemma_p() -> @kernel.Thm {
-  cos_second_lemma_p_c.get()
+  thm_store.get("cos_second_lemma'")
 }
 
 ///|
@@ -4655,7 +4469,7 @@ fn step_76() -> Unit raise {
   let t2295 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-(cos((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + sin(f(x)) * partial2(j, i, f, x)), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-(cos(f(x)) * partial(j, f, x) * partial(i, f, x) + sin(f(x)) * partial2(j, i, f, x)), int)))(i, list)"), t2294)
   let t2291 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
   let t2289 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  cos_second_lemma_p_p_c.set((fn(x2292 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("cos_second_lemma''", (fn(x2292 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2290 : @kernel.Thm) -> @kernel.Thm raise {
       t2289(@arith_nat.numerals_to_num(x2290))
     })(t2291(x2292))
@@ -4665,12 +4479,9 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let cos_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cos_second_lemma''")
-
-///|
 /// `M_taylor_arith.cos_second_lemma''`
 pub fn cos_second_lemma_p_p() -> @kernel.Thm {
-  cos_second_lemma_p_p_c.get()
+  thm_store.get("cos_second_lemma''")
 }
 
 ///|
@@ -4817,32 +4628,26 @@ pub fn eval_m_taylor_cos(x2296 : Int64, x2297 : Int64, x2298 : Int64, x2299 : @k
 /// sin_partial_lemma'
 fn step_77() -> Unit raise {
   let t2358 = @simp.rewrite_tac(@list.List([]))
-  sin_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(cos((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(cos(f(y)) * partial(i, f, y), int))(i, int)"), t2358))
+  thm_store.set("sin_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(cos((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(cos(f(y)) * partial(i, f, y), int))(i, int)"), t2358))
 }
-
-///|
-let sin_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.sin_partial_lemma'`
 pub fn sin_partial_lemma_p() -> @kernel.Thm {
-  sin_partial_lemma_p_c.get()
+  thm_store.get("sin_partial_lemma'")
 }
 
 ///|
 /// sin_second_lemma'
 fn step_78() -> Unit raise {
   let t2359 = @simp.rewrite_tac(@list.List([]))
-  sin_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-sin((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + cos(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-sin(f(x)) * partial(j, f, x) * partial(i, f, x) + cos(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2359))
+  thm_store.set("sin_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-sin((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + cos(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-sin(f(x)) * partial(j, f, x) * partial(i, f, x) + cos(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2359))
 }
-
-///|
-let sin_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_second_lemma'")
 
 ///|
 /// `M_taylor_arith.sin_second_lemma'`
 pub fn sin_second_lemma_p() -> @kernel.Thm {
-  sin_second_lemma_p_c.get()
+  thm_store.get("sin_second_lemma'")
 }
 
 ///|
@@ -4852,7 +4657,7 @@ fn step_79() -> Unit raise {
   let t2366 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-sin((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + cos(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-sin(f(x)) * partial(j, f, x) * partial(i, f, x) + cos(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2365)
   let t2362 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
   let t2360 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num2_eq()]))
-  sin_second_lemma_p_p_c.set((fn(x2363 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("sin_second_lemma''", (fn(x2363 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2361 : @kernel.Thm) -> @kernel.Thm raise {
       t2360(@arith_nat.numerals_to_num(x2361))
     })(t2362(x2363))
@@ -4862,12 +4667,9 @@ fn step_79() -> Unit raise {
 }
 
 ///|
-let sin_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sin_second_lemma''")
-
-///|
 /// `M_taylor_arith.sin_second_lemma''`
 pub fn sin_second_lemma_p_p() -> @kernel.Thm {
-  sin_second_lemma_p_p_c.get()
+  thm_store.get("sin_second_lemma''")
 }
 
 ///|
@@ -5014,32 +4816,26 @@ pub fn eval_m_taylor_sin(x2367 : Int64, x2368 : Int64, x2369 : Int64, x2370 : @k
 /// asn_partial_lemma'
 fn step_80() -> Unit raise {
   let t2429 = @simp.rewrite_tac(@list.List([]))
-  asn_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(inv(sqrt(real_of_num(1) - (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int))(i, int)"), t2429))
+  thm_store.set("asn_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(inv(sqrt(real_of_num(1) - (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int))(i, int)"), t2429))
 }
-
-///|
-let asn_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("asn_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.asn_partial_lemma'`
 pub fn asn_partial_lemma_p() -> @kernel.Thm {
-  asn_partial_lemma_p_c.get()
+  thm_store.get("asn_partial_lemma'")
 }
 
 ///|
 /// asn_second_lemma'
 fn step_81() -> Unit raise {
   let t2430 = @simp.rewrite_tac(@list.List([]))
-  asn_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial(i, f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int))(j, int)"), t2430))
+  thm_store.set("asn_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial((j : Num), f, x) * partial((i : Num), f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial(i, f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int))(j, int)"), t2430))
 }
-
-///|
-let asn_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("asn_second_lemma'")
 
 ///|
 /// `M_taylor_arith.asn_second_lemma'`
 pub fn asn_second_lemma_p() -> @kernel.Thm {
-  asn_second_lemma_p_c.get()
+  thm_store.get("asn_second_lemma'")
 }
 
 ///|
@@ -5049,7 +4845,7 @@ fn step_82() -> Unit raise {
   let t2437 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial((i : Num), f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3)) * partial(j, f, x) * partial(i, f, x) + inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))(i, list)"), t2436)
   let t2433 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
   let t2431 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num3_eq(), @more_float.num2_eq()]))
-  asn_second_lemma_p_p_c.set((fn(x2434 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("asn_second_lemma''", (fn(x2434 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2432 : @kernel.Thm) -> @kernel.Thm raise {
       t2431(@arith_nat.numerals_to_num(x2432))
     })(t2433(x2434))
@@ -5059,12 +4855,9 @@ fn step_82() -> Unit raise {
 }
 
 ///|
-let asn_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("asn_second_lemma''")
-
-///|
 /// `M_taylor_arith.asn_second_lemma''`
 pub fn asn_second_lemma_p_p() -> @kernel.Thm {
-  asn_second_lemma_p_p_c.get()
+  thm_store.get("asn_second_lemma''")
 }
 
 ///|
@@ -5237,32 +5030,26 @@ pub fn eval_m_taylor_asn(x2438 : Int64, x2439 : Int64, x2440 : Int64, x2441 : @k
 /// acs_partial_lemma'
 fn step_83() -> Unit raise {
   let t2520 = @simp.rewrite_tac(@list.List([]))
-  acs_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-inv(sqrt(real_of_num(1) - (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(-inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int))(i, int)"), t2520))
+  thm_store.set("acs_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-inv(sqrt(real_of_num(1) - (f : (Cart[Real, N]) -> Real)((y : Cart[Real, N])) * f(y))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(-inv(sqrt(real_of_num(1) - f(y) * f(y))) * partial(i, f, y), int))(i, int)"), t2520))
 }
-
-///|
-let acs_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("acs_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.acs_partial_lemma'`
 pub fn acs_partial_lemma_p() -> @kernel.Thm {
-  acs_partial_lemma_p_c.get()
+  thm_store.get("acs_partial_lemma'")
 }
 
 ///|
 /// acs_second_lemma'
 fn step_84() -> Unit raise {
   let t2521 = @simp.rewrite_tac(@list.List([]))
-  acs_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(-((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial((j : Num), f, x) * partial((i : Num), f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial(i, f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int))(j, int)"), t2521))
+  thm_store.set("acs_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(-((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial((j : Num), f, x) * partial((i : Num), f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(-(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial(i, f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int))(j, int)"), t2521))
 }
-
-///|
-let acs_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("acs_second_lemma'")
 
 ///|
 /// `M_taylor_arith.acs_second_lemma'`
 pub fn acs_second_lemma_p() -> @kernel.Thm {
-  acs_second_lemma_p_c.get()
+  thm_store.get("acs_second_lemma'")
 }
 
 ///|
@@ -5272,7 +5059,7 @@ fn step_85() -> Unit raise {
   let t2528 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(-((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N])) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial((i : Num), f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(-(f(x) / sqrt(pow(real_of_num(1) - f(x) * f(x), 3))) * partial(j, f, x) * partial(i, f, x) - inv(sqrt(real_of_num(1) - f(x) * f(x))) * partial2(j, i, f, x), int)))(i, list)"), t2527)
   let t2524 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
   let t2522 = @simp.pure_rewrite_rule(@list.List([@more_float.float1_eq(), @more_float.float2_eq(), @more_float.num3_eq(), @more_float.num2_eq()]))
-  acs_second_lemma_p_p_c.set((fn(x2525 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("acs_second_lemma''", (fn(x2525 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x2523 : @kernel.Thm) -> @kernel.Thm raise {
       t2522(@arith_nat.numerals_to_num(x2523))
     })(t2524(x2525))
@@ -5282,12 +5069,9 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let acs_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("acs_second_lemma''")
-
-///|
 /// `M_taylor_arith.acs_second_lemma''`
 pub fn acs_second_lemma_p_p() -> @kernel.Thm {
-  acs_second_lemma_p_p_c.get()
+  thm_store.get("acs_second_lemma''")
 }
 
 ///|
@@ -5460,32 +5244,26 @@ pub fn eval_m_taylor_acs(x2529 : Int64, x2530 : Int64, x2531 : Int64, x2532 : @k
 /// matan_partial_lemma'
 fn step_86() -> Unit raise {
   let t2611 = @simp.rewrite_tac(@list.List([]))
-  matan_partial_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(dmatan((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(dmatan(f(y)) * partial(i, f, y), int))(i, int)"), t2611))
+  thm_store.set("matan_partial_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(dmatan((f : (Cart[Real, N]) -> Real)((y : Cart[Real, N]))) * partial((i : Num), f, y), (int : (Real, Real))) == ((i : Num) => (int : (Real, Real)) => interval_arith(dmatan(f(y)) * partial(i, f, y), int))(i, int)"), t2611))
 }
-
-///|
-let matan_partial_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_partial_lemma'")
 
 ///|
 /// `M_taylor_arith.matan_partial_lemma'`
 pub fn matan_partial_lemma_p() -> @kernel.Thm {
-  matan_partial_lemma_p_c.get()
+  thm_store.get("matan_partial_lemma'")
 }
 
 ///|
 /// matan_second_lemma'
 fn step_87() -> Unit raise {
   let t2612 = @simp.rewrite_tac(@list.List([]))
-  matan_second_lemma_p_c.set(@tactics.prove(@term_syntax.parse_term("interval_arith(ddmatan((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + dmatan(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(ddmatan(f(x)) * partial(j, f, x) * partial(i, f, x) + dmatan(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2612))
+  thm_store.set("matan_second_lemma'", @tactics.prove(@term_syntax.parse_term("interval_arith(ddmatan((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial((j : Num), f, x) * partial((i : Num), f, x) + dmatan(f(x)) * partial2(j, i, f, x), (int : (Real, Real))) == ((j : Num) => (int : (Real, Real)) => interval_arith(ddmatan(f(x)) * partial(j, f, x) * partial(i, f, x) + dmatan(f(x)) * partial2(j, i, f, x), int))(j, int)"), t2612))
 }
-
-///|
-let matan_second_lemma_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_second_lemma'")
 
 ///|
 /// `M_taylor_arith.matan_second_lemma'`
 pub fn matan_second_lemma_p() -> @kernel.Thm {
-  matan_second_lemma_p_c.get()
+  thm_store.get("matan_second_lemma'")
 }
 
 ///|
@@ -5494,7 +5272,7 @@ fn step_88() -> Unit raise {
   let t2616 = @simp.rewrite_tac(@list.List([]))
   let t2617 = (@term_syntax.parse_term("all_n(1, (list : List[(Real, Real)]), (j : Num) => (int : (Real, Real)) => interval_arith(ddmatan((f : (Cart[Real, N]) -> Real)((x : Cart[Real, N]))) * partial(j, f, x) * partial((i : Num), f, x) + dmatan(f(x)) * partial2(j, i, f, x), int)) == ((i : Num) => (list : List[(Real, Real)]) => all_n(1, list, (j : Num) => (int : (Real, Real)) => interval_arith(ddmatan(f(x)) * partial(j, f, x) * partial(i, f, x) + dmatan(f(x)) * partial2(j, i, f, x), int)))(i, list)"), t2616)
   let t2613 = @simp.pure_rewrite_rule(@list.List([@float_theory.float_of_num(), @float_theory.min_exp_def()]))
-  matan_second_lemma_p_p_c.set((fn(x2614 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("matan_second_lemma''", (fn(x2614 : @kernel.Thm) -> @kernel.Thm raise {
     @arith_nat.numerals_to_num(t2613(x2614))
   })((fn(x2615 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x2615.0, x2615.1)
@@ -5502,12 +5280,9 @@ fn step_88() -> Unit raise {
 }
 
 ///|
-let matan_second_lemma_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_second_lemma''")
-
-///|
 /// `M_taylor_arith.matan_second_lemma''`
 pub fn matan_second_lemma_p_p() -> @kernel.Thm {
-  matan_second_lemma_p_p_c.get()
+  thm_store.get("matan_second_lemma''")
 }
 
 ///|

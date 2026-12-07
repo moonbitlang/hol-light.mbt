@@ -1,6 +1,9 @@
 // Translated from upstream Library/jacobi.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/jacobi")
+
+///|
 /// COPRIME_IPRODUCT
 fn step_1() -> Unit raise {
   let t6 = @tactics.conv_tac(@int.integer_rule)
@@ -26,7 +29,7 @@ fn step_1() -> Unit raise {
     ),
     t6,
   )
-  coprime_iproduct_c.set(
+  thm_store.set("COPRIME_IPRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : (A) -> Int, ∀ n : Int, (∀ i : A, IN(i, s) → coprime((n, a(i)))) → coprime((n, iproduct(s, a)))"),
       t7,
@@ -35,14 +38,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let coprime_iproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "COPRIME_IPRODUCT",
-)
-
-///|
 /// `COPRIME_IPRODUCT`
 pub fn coprime_iproduct() -> @kernel.Thm {
-  coprime_iproduct_c.get()
+  thm_store.get("COPRIME_IPRODUCT")
 }
 
 ///|
@@ -75,7 +73,7 @@ fn step_2() -> Unit raise {
     ),
     t14,
   )
-  cong_iproduct_c.set(
+  thm_store.set("CONG_IPRODUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (A) -> Bool, ∀ a : (A) -> Int, ∀ b : (A) -> Int, ∀ n : Int, FINITE(s) && (∀ i : A, IN(i, s) → op_eq_eq(a(i), b(i), mod(n))) → op_eq_eq(iproduct(s, a), iproduct(s, b), mod(n))"),
       t15,
@@ -84,18 +82,15 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let cong_iproduct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONG_IPRODUCT")
-
-///|
 /// `CONG_IPRODUCT`
 pub fn cong_iproduct() -> @kernel.Thm {
-  cong_iproduct_c.get()
+  thm_store.get("CONG_IPRODUCT")
 }
 
 ///|
 /// jacobi
 fn step_3() -> Unit raise {
-  jacobi_c.set(
+  thm_store.set("jacobi",
     @pair.new_definition(
       @term_syntax.parse_term("(jacobi : ((Num, Num)) -> Int)(((a : Num), (n : Num))) == (if n == 0 { if a == 1 { int_of_num(1) } else { int_of_num(0) } } else { iproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => pow(if divides(p, a) { int_of_num(0) } else { if (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(p))) { int_of_num(1) } else { -int_of_num(1) } }, index(p, n))) })"),
     ),
@@ -103,12 +98,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let jacobi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("jacobi")
-
-///|
 /// `jacobi`
 pub fn jacobi() -> @kernel.Thm {
-  jacobi_c.get()
+  thm_store.get("jacobi")
 }
 
 ///|
@@ -173,18 +165,15 @@ fn step_4() -> Unit raise {
     ),
     @int.int_arith_tac,
   )
-  jacobi_bound_c.set(
+  thm_store.set("JACOBI_BOUND",
     @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ n : Num, abs(jacobi((a, n))) <= int_of_num(1)"), t25),
   )
 }
 
 ///|
-let jacobi_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_BOUND")
-
-///|
 /// `JACOBI_BOUND`
 pub fn jacobi_bound() -> @kernel.Thm {
-  jacobi_bound_c.get()
+  thm_store.get("JACOBI_BOUND")
 }
 
 ///|
@@ -200,7 +189,7 @@ fn step_5() -> Unit raise {
     @tactics.then_tac(@tactics.mp_tac(jacobi_bound()), t26),
     @int.int_arith_tac,
   )
-  jacobi_cases_c.set(
+  thm_store.set("JACOBI_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, jacobi((a, n)) == -int_of_num(1) || jacobi((a, n)) == int_of_num(0) || jacobi((a, n)) == int_of_num(1)"),
       t27,
@@ -209,12 +198,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let jacobi_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_CASES")
-
-///|
 /// `JACOBI_CASES`
 pub fn jacobi_cases() -> @kernel.Thm {
-  jacobi_cases_c.get()
+  thm_store.get("JACOBI_CASES")
 }
 
 ///|
@@ -343,7 +329,7 @@ fn step_6() -> Unit raise {
     ),
     @int.asm_arith_tac,
   )
-  jacobi_prime_c.set(
+  thm_store.set("JACOBI_PRIME",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) → jacobi((a, p)) == (if divides(p, a) { int_of_num(0) } else { if (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(p))) { int_of_num(1) } else { -int_of_num(1) } })"),
       t41,
@@ -352,12 +338,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let jacobi_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_PRIME")
-
-///|
 /// `JACOBI_PRIME`
 pub fn jacobi_prime() -> @kernel.Thm {
-  jacobi_prime_c.get()
+  thm_store.get("JACOBI_PRIME")
 }
 
 ///|
@@ -393,7 +376,7 @@ fn step_7() -> Unit raise {
     ),
     t50,
   )
-  jacobi_v1_c.set(
+  thm_store.set("JACOBI",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, jacobi((a, n)) == (if n == 0 { if a == 1 { int_of_num(1) } else { int_of_num(0) } } else { iproduct({(p : Num) | prime(p) && divides(p, n)}, (p : Num) => pow(jacobi((a, p)), index(p, n))) })"),
       t51,
@@ -402,12 +385,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let jacobi_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI")
-
-///|
 /// `JACOBI`
 pub fn jacobi_v1() -> @kernel.Thm {
-  jacobi_v1_c.get()
+  thm_store.get("JACOBI")
 }
 
 ///|
@@ -626,7 +606,7 @@ fn step_8() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t52),
     t76,
   )
-  jacobi_alt_c.set(
+  thm_store.set("JACOBI_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ a : Num, ∀ n : Num, FINITE(s) && SUBSET({(p : Num) | prime(p) && divides(p, n)}, s) && SUBSET(s, {(p : Num) | prime(p)}) → jacobi((a, n)) == iproduct(s, (p : Num) => pow(jacobi((a, p)), index(p, n)))"),
       t77,
@@ -635,12 +615,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let jacobi_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_ALT")
-
-///|
 /// `JACOBI_ALT`
 pub fn jacobi_alt() -> @kernel.Thm {
-  jacobi_alt_c.get()
+  thm_store.get("JACOBI_ALT")
 }
 
 ///|
@@ -769,7 +746,7 @@ fn step_9() -> Unit raise {
     ),
     t103,
   )
-  jacobi_eq_0_c.set(
+  thm_store.set("JACOBI_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, (jacobi((a, n)) == int_of_num(0)) == !coprime((a, n))"),
       t104,
@@ -778,19 +755,16 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let jacobi_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_EQ_0")
-
-///|
 /// `JACOBI_EQ_0`
 pub fn jacobi_eq_0() -> @kernel.Thm {
-  jacobi_eq_0_c.get()
+  thm_store.get("JACOBI_EQ_0")
 }
 
 ///|
 /// JACOBI_ZERO
 fn step_10() -> Unit raise {
   let t105 = @simp.rewrite_tac(@list.List([jacobi_eq_0()]))
-  jacobi_zero_c.set(
+  thm_store.set("JACOBI_ZERO",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : _, !coprime((a, (n : Num))) → jacobi((a, n)) == int_of_num(0)"),
       t105,
@@ -799,12 +773,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let jacobi_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_ZERO")
-
-///|
 /// `JACOBI_ZERO`
 pub fn jacobi_zero() -> @kernel.Thm {
-  jacobi_zero_c.get()
+  thm_store.get("JACOBI_ZERO")
 }
 
 ///|
@@ -914,7 +885,7 @@ fn step_11() -> Unit raise {
     ),
     t123,
   )
-  jacobi_1_c.set(
+  thm_store.set("JACOBI_1",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, jacobi((1, n)) == int_of_num(1)) && (∀ a : Num, jacobi((a, 1)) == int_of_num(1))"),
       t124,
@@ -923,12 +894,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let jacobi_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_1")
-
-///|
 /// `JACOBI_1`
 pub fn jacobi_1() -> @kernel.Thm {
-  jacobi_1_c.get()
+  thm_store.get("JACOBI_1")
 }
 
 ///|
@@ -948,7 +916,7 @@ fn step_12() -> Unit raise {
     ),
     t126,
   )
-  jacobi_0_c.set(
+  thm_store.set("JACOBI_0",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, jacobi((0, n)) == (if n == 1 { int_of_num(1) } else { int_of_num(0) })) && (∀ a : Num, jacobi((a, 0)) == (if a == 1 { int_of_num(1) } else { int_of_num(0) }))"),
       t127,
@@ -957,12 +925,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let jacobi_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_0")
-
-///|
 /// `JACOBI_0`
 pub fn jacobi_0() -> @kernel.Thm {
-  jacobi_0_c.get()
+  thm_store.get("JACOBI_0")
 }
 
 ///|
@@ -1001,7 +966,7 @@ fn step_13() -> Unit raise {
     ),
     t132,
   )
-  jacobi_2_cases_c.set(
+  thm_store.set("JACOBI_2_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, jacobi((a, 2)) == (if ODD(a) { int_of_num(1) } else { int_of_num(0) })"),
       t133,
@@ -1010,12 +975,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let jacobi_2_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_2_CASES")
-
-///|
 /// `JACOBI_2_CASES`
 pub fn jacobi_2_cases() -> @kernel.Thm {
-  jacobi_2_cases_c.get()
+  thm_store.get("JACOBI_2_CASES")
 }
 
 ///|
@@ -1035,18 +997,15 @@ fn step_14() -> Unit raise {
     ),
     t135,
   )
-  jacobi_2_c.set(
+  thm_store.set("JACOBI_2",
     @tactics.prove(@term_syntax.parse_term("∀ a : Num, jacobi((a, 2)) == int_of_num(MOD(a, 2))"), t136),
   )
 }
 
 ///|
-let jacobi_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_2")
-
-///|
 /// `JACOBI_2`
 pub fn jacobi_2() -> @kernel.Thm {
-  jacobi_2_c.get()
+  thm_store.get("JACOBI_2")
 }
 
 ///|
@@ -1390,7 +1349,7 @@ fn step_15() -> Unit raise {
     ),
     t173,
   )
-  jacobi_euler_c.set(
+  thm_store.set("JACOBI_EULER",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && !(p == 2) → op_eq_eq(jacobi((a, p)), pow(int_of_num(a), DIV(p - 1, 2)), mod(int_of_num(p)))"),
       t174,
@@ -1399,12 +1358,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let jacobi_euler_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_EULER")
-
-///|
 /// `JACOBI_EULER`
 pub fn jacobi_euler() -> @kernel.Thm {
-  jacobi_euler_c.get()
+  thm_store.get("JACOBI_EULER")
 }
 
 ///|
@@ -1466,7 +1422,7 @@ fn step_16() -> Unit raise {
     ),
     t180,
   )
-  jacobi_euler_alt_c.set(
+  thm_store.set("JACOBI_EULER_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) → op_eq_eq(jacobi((a, p)), pow(int_of_num(a), if p == 2 { 1 } else { DIV(p - 1, 2) }), mod(int_of_num(p)))"),
       t181,
@@ -1475,14 +1431,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let jacobi_euler_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_EULER_ALT",
-)
-
-///|
 /// `JACOBI_EULER_ALT`
 pub fn jacobi_euler_alt() -> @kernel.Thm {
-  jacobi_euler_alt_c.get()
+  thm_store.get("JACOBI_EULER_ALT")
 }
 
 ///|
@@ -1666,7 +1617,7 @@ fn step_17() -> Unit raise {
     ),
     t208,
   )
-  jacobi_rmul_c.set(
+  thm_store.set("JACOBI_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ m : Num, ∀ n : Num, jacobi((a, m * n)) == jacobi((a, m)) * jacobi((a, n))"),
       t209,
@@ -1675,12 +1626,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let jacobi_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_RMUL")
-
-///|
 /// `JACOBI_RMUL`
 pub fn jacobi_rmul() -> @kernel.Thm {
-  jacobi_rmul_c.get()
+  thm_store.get("JACOBI_RMUL")
 }
 
 ///|
@@ -1976,7 +1924,7 @@ fn step_18() -> Unit raise {
     ),
     t257,
   )
-  jacobi_lmul_c.set(
+  thm_store.set("JACOBI_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ n : Num, jacobi((a * b, n)) == jacobi((a, n)) * jacobi((b, n))"),
       t258,
@@ -1985,12 +1933,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let jacobi_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_LMUL")
-
-///|
 /// `JACOBI_LMUL`
 pub fn jacobi_lmul() -> @kernel.Thm {
-  jacobi_lmul_c.get()
+  thm_store.get("JACOBI_LMUL")
 }
 
 ///|
@@ -2006,7 +1951,7 @@ fn step_19() -> Unit raise {
     ),
     t259,
   )
-  jacobi_rexp_c.set(
+  thm_store.set("JACOBI_REXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, ∀ k : Num, jacobi((a, EXP(n, k))) == pow(jacobi((a, n)), k)"),
       t260,
@@ -2015,12 +1960,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let jacobi_rexp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_REXP")
-
-///|
 /// `JACOBI_REXP`
 pub fn jacobi_rexp() -> @kernel.Thm {
-  jacobi_rexp_c.get()
+  thm_store.get("JACOBI_REXP")
 }
 
 ///|
@@ -2043,7 +1985,7 @@ fn step_20() -> Unit raise {
     ),
     t262,
   )
-  jacobi_lexp_c.set(
+  thm_store.set("JACOBI_LEXP",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, ∀ k : Num, jacobi((EXP(a, k), n)) == pow(jacobi((a, n)), k)"),
       t263,
@@ -2052,12 +1994,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let jacobi_lexp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_LEXP")
-
-///|
 /// `JACOBI_LEXP`
 pub fn jacobi_lexp() -> @kernel.Thm {
-  jacobi_lexp_c.get()
+  thm_store.get("JACOBI_LEXP")
 }
 
 ///|
@@ -2091,7 +2030,7 @@ fn step_21() -> Unit raise {
     ),
     t268,
   )
-  jacobi_exp_2_c.set(
+  thm_store.set("JACOBI_EXP_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ k : Num, jacobi((a, EXP(2, k))) == (if k == 0 { int_of_num(1) } else { int_of_num(MOD(a, 2)) })"),
       t269,
@@ -2100,12 +2039,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let jacobi_exp_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_EXP_2")
-
-///|
 /// `JACOBI_EXP_2`
 pub fn jacobi_exp_2() -> @kernel.Thm {
-  jacobi_exp_2_c.get()
+  thm_store.get("JACOBI_EXP_2")
 }
 
 ///|
@@ -2123,7 +2059,7 @@ fn step_22() -> Unit raise {
     ),
     t272,
   )
-  jacobi_exp_2_alt_c.set(
+  thm_store.set("JACOBI_EXP_2_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ k : Num, jacobi((a, EXP(2, k))) == (if k == 0 || ODD(a) { int_of_num(1) } else { int_of_num(0) })"),
       t273,
@@ -2132,14 +2068,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let jacobi_exp_2_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_EXP_2_ALT",
-)
-
-///|
 /// `JACOBI_EXP_2_ALT`
 pub fn jacobi_exp_2_alt() -> @kernel.Thm {
-  jacobi_exp_2_alt_c.get()
+  thm_store.get("JACOBI_EXP_2_ALT")
 }
 
 ///|
@@ -2161,7 +2092,7 @@ fn step_23() -> Unit raise {
     ),
     t275,
   )
-  jacobi_nproduct_right_c.set(
+  thm_store.set("JACOBI_NPRODUCT_RIGHT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : (A) -> Num, ∀ k : (A) -> Bool, FINITE(k) → jacobi((a, nproduct(k, n))) == iproduct(k, (i : A) => jacobi((a, n(i))))"),
       t276,
@@ -2170,14 +2101,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let jacobi_nproduct_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_NPRODUCT_RIGHT",
-)
-
-///|
 /// `JACOBI_NPRODUCT_RIGHT`
 pub fn jacobi_nproduct_right() -> @kernel.Thm {
-  jacobi_nproduct_right_c.get()
+  thm_store.get("JACOBI_NPRODUCT_RIGHT")
 }
 
 ///|
@@ -2199,7 +2125,7 @@ fn step_24() -> Unit raise {
     ),
     t278,
   )
-  jacobi_nproduct_left_c.set(
+  thm_store.set("JACOBI_NPRODUCT_LEFT",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : (A) -> Num, ∀ n : Num, ∀ k : (A) -> Bool, FINITE(k) → jacobi((nproduct(k, a), n)) == iproduct(k, (i : A) => jacobi((a(i), n)))"),
       t279,
@@ -2208,14 +2134,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let jacobi_nproduct_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_NPRODUCT_LEFT",
-)
-
-///|
 /// `JACOBI_NPRODUCT_LEFT`
 pub fn jacobi_nproduct_left() -> @kernel.Thm {
-  jacobi_nproduct_left_c.get()
+  thm_store.get("JACOBI_NPRODUCT_LEFT")
 }
 
 ///|
@@ -2274,7 +2195,7 @@ fn step_25() -> Unit raise {
     ),
     t288,
   )
-  jacobi_cong_c.set(
+  thm_store.set("JACOBI_CONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ n : Num, op_eq_eq(a, b, mod(n)) → jacobi((a, n)) == jacobi((b, n))"),
       t289,
@@ -2283,12 +2204,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let jacobi_cong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_CONG")
-
-///|
 /// `JACOBI_CONG`
 pub fn jacobi_cong() -> @kernel.Thm {
-  jacobi_cong_c.get()
+  thm_store.get("JACOBI_CONG")
 }
 
 ///|
@@ -2333,7 +2251,7 @@ fn step_26() -> Unit raise {
     ),
     t294,
   )
-  jacobi_mod_gen_c.set(
+  thm_store.set("JACOBI_MOD_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ m : Num, ∀ n : Num, divides(n, m) → jacobi((MOD(a, m), n)) == jacobi((a, n))"),
       t295,
@@ -2342,12 +2260,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let jacobi_mod_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_MOD_GEN")
-
-///|
 /// `JACOBI_MOD_GEN`
 pub fn jacobi_mod_gen() -> @kernel.Thm {
-  jacobi_mod_gen_c.get()
+  thm_store.get("JACOBI_MOD_GEN")
 }
 
 ///|
@@ -2356,7 +2271,7 @@ fn step_27() -> Unit raise {
   let t296 = @simp.simp_tac(
     @list.List([jacobi_mod_gen(), @prime.divides_refl()]),
   )
-  jacobi_mod_c.set(
+  thm_store.set("JACOBI_MOD",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, jacobi((MOD(a, n), n)) == jacobi((a, n))"),
       t296,
@@ -2365,12 +2280,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let jacobi_mod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_MOD")
-
-///|
 /// `JACOBI_MOD`
 pub fn jacobi_mod() -> @kernel.Thm {
-  jacobi_mod_c.get()
+  thm_store.get("JACOBI_MOD")
 }
 
 ///|
@@ -2408,7 +2320,7 @@ fn step_28() -> Unit raise {
     ),
     t303,
   )
-  jacobi_squared_c.set(
+  thm_store.set("JACOBI_SQUARED",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Num, ∀ n : Num, jacobi((EXP(a, 2), n)) == (if coprime((a, n)) { int_of_num(1) } else { int_of_num(0) })) && (∀ a : Num, ∀ n : Num, jacobi((a, EXP(n, 2))) == (if coprime((a, n)) { int_of_num(1) } else { int_of_num(0) }))"),
       t304,
@@ -2417,12 +2329,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let jacobi_squared_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_SQUARED")
-
-///|
 /// `JACOBI_SQUARED`
 pub fn jacobi_squared() -> @kernel.Thm {
-  jacobi_squared_c.get()
+  thm_store.get("JACOBI_SQUARED")
 }
 
 ///|
@@ -2898,7 +2807,7 @@ fn step_29() -> Unit raise {
     ),
     t364,
   )
-  jacobi_minus1_c.set(
+  thm_store.set("JACOBI_MINUS1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ODD(n) → jacobi((n - 1, n)) == pow(-int_of_num(1), DIV(n - 1, 2))"),
       t365,
@@ -2907,12 +2816,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let jacobi_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_MINUS1")
-
-///|
 /// `JACOBI_MINUS1`
 pub fn jacobi_minus1() -> @kernel.Thm {
-  jacobi_minus1_c.get()
+  thm_store.get("JACOBI_MINUS1")
 }
 
 ///|
@@ -2953,7 +2859,7 @@ fn step_30() -> Unit raise {
     ),
     t370,
   )
-  jacobi_minus1_cases_c.set(
+  thm_store.set("JACOBI_MINUS1_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ODD(n) → jacobi((n - 1, n)) == (if op_eq_eq(n, 1, mod(4)) { int_of_num(1) } else { -int_of_num(1) })"),
       t371,
@@ -2962,14 +2868,9 @@ fn step_30() -> Unit raise {
 }
 
 ///|
-let jacobi_minus1_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_MINUS1_CASES",
-)
-
-///|
 /// `JACOBI_MINUS1_CASES`
 pub fn jacobi_minus1_cases() -> @kernel.Thm {
-  jacobi_minus1_cases_c.get()
+  thm_store.get("JACOBI_MINUS1_CASES")
 }
 
 ///|
@@ -4117,7 +4018,7 @@ fn step_31() -> Unit raise {
     ),
     t518,
   )
-  jacobi_gauss_lemma_c.set(
+  thm_store.set("JACOBI_GAUSS_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ p : Num, prime(p) && !(p == 2) → jacobi((a, p)) == (if coprime((a, p)) { pow(-int_of_num(1), CARD({(x : Num) | IN(x, op_dot_dot(1, DIV(p - 1, 2))) && DIV(p - 1, 2) < MOD(a * x, p)})) } else { int_of_num(0) })"),
       t519,
@@ -4126,14 +4027,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let jacobi_gauss_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_GAUSS_LEMMA",
-)
-
-///|
 /// `JACOBI_GAUSS_LEMMA`
 pub fn jacobi_gauss_lemma() -> @kernel.Thm {
-  jacobi_gauss_lemma_c.get()
+  thm_store.get("JACOBI_GAUSS_LEMMA")
 }
 
 ///|
@@ -4750,7 +4646,7 @@ fn step_32() -> Unit raise {
     ),
     t597,
   )
-  jacobi_of_2_c.set(
+  thm_store.set("JACOBI_OF_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, jacobi((2, n)) == (if EVEN(n) { int_of_num(0) } else { pow(-int_of_num(1), DIV(EXP(n, 2) - 1, 8)) })"),
       t598,
@@ -4759,12 +4655,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let jacobi_of_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_OF_2")
-
-///|
 /// `JACOBI_OF_2`
 pub fn jacobi_of_2() -> @kernel.Thm {
-  jacobi_of_2_c.get()
+  thm_store.get("JACOBI_OF_2")
 }
 
 ///|
@@ -5262,7 +5155,7 @@ fn step_33() -> Unit raise {
     ),
     t653,
   )
-  jacobi_of_2_cases_c.set(
+  thm_store.set("JACOBI_OF_2_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, jacobi((2, n)) == (if EVEN(n) { int_of_num(0) } else { if op_eq_eq(n, 1, mod(8)) || op_eq_eq(n, 7, mod(8)) { int_of_num(1) } else { -int_of_num(1) } })"),
       t654,
@@ -5271,14 +5164,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let jacobi_of_2_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_OF_2_CASES",
-)
-
-///|
 /// `JACOBI_OF_2_CASES`
 pub fn jacobi_of_2_cases() -> @kernel.Thm {
-  jacobi_of_2_cases_c.get()
+  thm_store.get("JACOBI_OF_2_CASES")
 }
 
 ///|
@@ -8249,7 +8137,7 @@ fn step_34() -> Unit raise {
     ),
     t987,
   )
-  jacobi_reciprocity_alt_c.set(
+  thm_store.set("JACOBI_RECIPROCITY_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ODD(m) && ODD(n) → jacobi((m, n)) * jacobi((n, m)) == (if coprime((m, n)) { pow(-int_of_num(1), DIV(m - 1, 2) * DIV(n - 1, 2)) } else { int_of_num(0) })"),
       t988,
@@ -8258,14 +8146,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let jacobi_reciprocity_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_RECIPROCITY_ALT",
-)
-
-///|
 /// `JACOBI_RECIPROCITY_ALT`
 pub fn jacobi_reciprocity_alt() -> @kernel.Thm {
-  jacobi_reciprocity_alt_c.get()
+  thm_store.get("JACOBI_RECIPROCITY_ALT")
 }
 
 ///|
@@ -8319,7 +8202,7 @@ fn step_35() -> Unit raise {
     ),
     t995,
   )
-  jacobi_reciprocity_c.set(
+  thm_store.set("JACOBI_RECIPROCITY",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, ODD(m) && ODD(n) → jacobi((n, m)) == (if coprime((m, n)) { pow(-int_of_num(1), DIV(m - 1, 2) * DIV(n - 1, 2)) * jacobi((m, n)) } else { int_of_num(0) })"),
       t996,
@@ -8328,14 +8211,9 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let jacobi_reciprocity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_RECIPROCITY",
-)
-
-///|
 /// `JACOBI_RECIPROCITY`
 pub fn jacobi_reciprocity() -> @kernel.Thm {
-  jacobi_reciprocity_c.get()
+  thm_store.get("JACOBI_RECIPROCITY")
 }
 
 ///|
@@ -8456,7 +8334,7 @@ fn step_36() -> Unit raise {
     ),
     t1010,
   )
-  jacobi_eq_1_c.set(
+  thm_store.set("JACOBI_EQ_1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, coprime((a, n)) && (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(n))) → jacobi((a, n)) == int_of_num(1)"),
       t1011,
@@ -8465,12 +8343,9 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let jacobi_eq_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("JACOBI_EQ_1")
-
-///|
 /// `JACOBI_EQ_1`
 pub fn jacobi_eq_1() -> @kernel.Thm {
-  jacobi_eq_1_c.get()
+  thm_store.get("JACOBI_EQ_1")
 }
 
 ///|
@@ -8486,7 +8361,7 @@ fn step_37() -> Unit raise {
     ),
     t1014,
   )
-  jacobi_ne_minus1_c.set(
+  thm_store.set("JACOBI_NE_MINUS1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : Num, (∃ x : Num, op_eq_eq(EXP(x, 2), a, mod(n))) → !(jacobi((a, n)) == -int_of_num(1))"),
       t1015,
@@ -8495,20 +8370,15 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let jacobi_ne_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "JACOBI_NE_MINUS1",
-)
-
-///|
 /// `JACOBI_NE_MINUS1`
 pub fn jacobi_ne_minus1() -> @kernel.Thm {
-  jacobi_ne_minus1_c.get()
+  thm_store.get("JACOBI_NE_MINUS1")
 }
 
 ///|
 /// int_jacobi
 fn step_38() -> Unit raise {
-  int_jacobi_c.set(
+  thm_store.set("int_jacobi",
     @pair.new_definition(
       @term_syntax.parse_term("(int_jacobi : ((Int, Int)) -> Int)(((a : Int), (n : Int))) == (if n == int_of_num(0) { int_of_num(0) } else { jacobi((num_of_int(rem(a, n)), num_of_int(abs(n)))) })"),
     ),
@@ -8516,12 +8386,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let int_jacobi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("int_jacobi")
-
-///|
 /// `int_jacobi`
 pub fn int_jacobi() -> @kernel.Thm {
-  int_jacobi_c.get()
+  thm_store.get("int_jacobi")
 }
 
 ///|
@@ -8535,7 +8402,7 @@ fn step_39() -> Unit raise {
       @int.int_rem_rneg(),
     ]),
   )
-  int_jacobi_rneg_c.set(
+  thm_store.set("INT_JACOBI_RNEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, int_jacobi((a, -n)) == int_jacobi((a, n))"),
       t1016,
@@ -8544,14 +8411,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let int_jacobi_rneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_RNEG",
-)
-
-///|
 /// `INT_JACOBI_RNEG`
 pub fn int_jacobi_rneg() -> @kernel.Thm {
-  int_jacobi_rneg_c.get()
+  thm_store.get("INT_JACOBI_RNEG")
 }
 
 ///|
@@ -8565,7 +8427,7 @@ fn step_40() -> Unit raise {
       @int.int_abs_zero(),
     ]),
   )
-  int_jacobi_rabs_c.set(
+  thm_store.set("INT_JACOBI_RABS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, int_jacobi((a, abs(n))) == int_jacobi((a, n))"),
       t1017,
@@ -8574,14 +8436,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let int_jacobi_rabs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_RABS",
-)
-
-///|
 /// `INT_JACOBI_RABS`
 pub fn int_jacobi_rabs() -> @kernel.Thm {
-  int_jacobi_rabs_c.get()
+  thm_store.get("INT_JACOBI_RABS")
 }
 
 ///|
@@ -8622,7 +8479,7 @@ fn step_41() -> Unit raise {
     ),
     t1022,
   )
-  int_jacobi_nums_c.set(
+  thm_store.set("INT_JACOBI_NUMS",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ n : Num, int_jacobi((int_of_num(a), int_of_num(n))) == (if n == 0 && a == 1 { int_of_num(0) } else { jacobi((a, n)) })"),
       t1023,
@@ -8631,14 +8488,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let int_jacobi_nums_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_NUMS",
-)
-
-///|
 /// `INT_JACOBI_NUMS`
 pub fn int_jacobi_nums() -> @kernel.Thm {
-  int_jacobi_nums_c.get()
+  thm_store.get("INT_JACOBI_NUMS")
 }
 
 ///|
@@ -8659,7 +8511,7 @@ fn step_42() -> Unit raise {
     ),
     t1026,
   )
-  int_jacobi_bound_c.set(
+  thm_store.set("INT_JACOBI_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, abs(int_jacobi((a, n))) <= int_of_num(1)"),
       t1027,
@@ -8668,14 +8520,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let int_jacobi_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_BOUND",
-)
-
-///|
 /// `INT_JACOBI_BOUND`
 pub fn int_jacobi_bound() -> @kernel.Thm {
-  int_jacobi_bound_c.get()
+  thm_store.get("INT_JACOBI_BOUND")
 }
 
 ///|
@@ -8696,7 +8543,7 @@ fn step_43() -> Unit raise {
     ),
     t1030,
   )
-  int_jacobi_cases_c.set(
+  thm_store.set("INT_JACOBI_CASES",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, int_jacobi((a, n)) == -int_of_num(1) || int_jacobi((a, n)) == int_of_num(0) || int_jacobi((a, n)) == int_of_num(1)"),
       t1031,
@@ -8705,14 +8552,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let int_jacobi_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_CASES",
-)
-
-///|
 /// `INT_JACOBI_CASES`
 pub fn int_jacobi_cases() -> @kernel.Thm {
-  int_jacobi_cases_c.get()
+  thm_store.get("INT_JACOBI_CASES")
 }
 
 ///|
@@ -8731,7 +8573,7 @@ fn step_44() -> Unit raise {
     ),
     t1034,
   )
-  int_jacobi_cong_c.set(
+  thm_store.set("INT_JACOBI_CONG",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ b : Int, ∀ n : Int, op_eq_eq(a, b, mod(n)) → int_jacobi((a, n)) == int_jacobi((b, n))"),
       t1035,
@@ -8740,14 +8582,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let int_jacobi_cong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_CONG",
-)
-
-///|
 /// `INT_JACOBI_CONG`
 pub fn int_jacobi_cong() -> @kernel.Thm {
-  int_jacobi_cong_c.get()
+  thm_store.get("INT_JACOBI_CONG")
 }
 
 ///|
@@ -8792,7 +8629,7 @@ fn step_45() -> Unit raise {
     ),
     t1040,
   )
-  int_jacobi_rem_gen_c.set(
+  thm_store.set("INT_JACOBI_REM_GEN",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ m : Int, ∀ n : Int, divides(n, m) → int_jacobi((rem(a, m), n)) == int_jacobi((a, n))"),
       t1041,
@@ -8801,14 +8638,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let int_jacobi_rem_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_REM_GEN",
-)
-
-///|
 /// `INT_JACOBI_REM_GEN`
 pub fn int_jacobi_rem_gen() -> @kernel.Thm {
-  int_jacobi_rem_gen_c.get()
+  thm_store.get("INT_JACOBI_REM_GEN")
 }
 
 ///|
@@ -8817,7 +8649,7 @@ fn step_46() -> Unit raise {
   let t1042 = @simp.simp_tac(
     @list.List([int_jacobi_rem_gen(), @integer.int_divides_refl()]),
   )
-  int_jacobi_rem_c.set(
+  thm_store.set("INT_JACOBI_REM",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, int_jacobi((rem(a, n), n)) == int_jacobi((a, n))"),
       t1042,
@@ -8826,12 +8658,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let int_jacobi_rem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_JACOBI_REM")
-
-///|
 /// `INT_JACOBI_REM`
 pub fn int_jacobi_rem() -> @kernel.Thm {
-  int_jacobi_rem_c.get()
+  thm_store.get("INT_JACOBI_REM")
 }
 
 ///|
@@ -8943,7 +8772,7 @@ fn step_47() -> Unit raise {
     ),
     t1056,
   )
-  int_jacobi_1_c.set(
+  thm_store.set("INT_JACOBI_1",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Int, int_jacobi((int_of_num(1), n)) == (if n == int_of_num(0) { int_of_num(0) } else { int_of_num(1) })) && (∀ a : Int, int_jacobi((a, int_of_num(1))) == int_of_num(1))"),
       t1057,
@@ -8952,12 +8781,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let int_jacobi_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_JACOBI_1")
-
-///|
 /// `INT_JACOBI_1`
 pub fn int_jacobi_1() -> @kernel.Thm {
-  int_jacobi_1_c.get()
+  thm_store.get("INT_JACOBI_1")
 }
 
 ///|
@@ -8992,7 +8818,7 @@ fn step_48() -> Unit raise {
     ),
     t1062,
   )
-  int_jacobi_0_c.set(
+  thm_store.set("INT_JACOBI_0",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Int, int_jacobi((int_of_num(0), n)) == (if abs(n) == int_of_num(1) { int_of_num(1) } else { int_of_num(0) })) && (∀ a : Int, int_jacobi((a, int_of_num(0))) == int_of_num(0))"),
       t1063,
@@ -9001,12 +8827,9 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let int_jacobi_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_JACOBI_0")
-
-///|
 /// `INT_JACOBI_0`
 pub fn int_jacobi_0() -> @kernel.Thm {
-  int_jacobi_0_c.get()
+  thm_store.get("INT_JACOBI_0")
 }
 
 ///|
@@ -9081,7 +8904,7 @@ fn step_49() -> Unit raise {
     ),
     t1075,
   )
-  int_jacobi_rmul_c.set(
+  thm_store.set("INT_JACOBI_RMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ m : Int, ∀ n : Int, int_jacobi((a, m * n)) == int_jacobi((a, m)) * int_jacobi((a, n))"),
       t1076,
@@ -9090,14 +8913,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let int_jacobi_rmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_RMUL",
-)
-
-///|
 /// `INT_JACOBI_RMUL`
 pub fn int_jacobi_rmul() -> @kernel.Thm {
-  int_jacobi_rmul_c.get()
+  thm_store.get("INT_JACOBI_RMUL")
 }
 
 ///|
@@ -9148,7 +8966,7 @@ fn step_50() -> Unit raise {
     ),
     t1083,
   )
-  int_jacobi_lmul_c.set(
+  thm_store.set("INT_JACOBI_LMUL",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ b : Int, ∀ n : Int, int_jacobi((a * b, n)) == int_jacobi((a, n)) * int_jacobi((b, n))"),
       t1084,
@@ -9157,14 +8975,9 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let int_jacobi_lmul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_LMUL",
-)
-
-///|
 /// `INT_JACOBI_LMUL`
 pub fn int_jacobi_lmul() -> @kernel.Thm {
-  int_jacobi_lmul_c.get()
+  thm_store.get("INT_JACOBI_LMUL")
 }
 
 ///|
@@ -9180,7 +8993,7 @@ fn step_51() -> Unit raise {
     ),
     t1085,
   )
-  int_jacobi_rpow_c.set(
+  thm_store.set("INT_JACOBI_RPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, ∀ k : Num, int_jacobi((a, pow(n, k))) == pow(int_jacobi((a, n)), k)"),
       t1086,
@@ -9189,14 +9002,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let int_jacobi_rpow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_RPOW",
-)
-
-///|
 /// `INT_JACOBI_RPOW`
 pub fn int_jacobi_rpow() -> @kernel.Thm {
-  int_jacobi_rpow_c.get()
+  thm_store.get("INT_JACOBI_RPOW")
 }
 
 ///|
@@ -9219,7 +9027,7 @@ fn step_52() -> Unit raise {
     ),
     t1088,
   )
-  int_jacobi_lpow_c.set(
+  thm_store.set("INT_JACOBI_LPOW",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, ∀ k : Num, int_jacobi((pow(a, k), n)) == (if n == int_of_num(0) { int_of_num(0) } else { pow(int_jacobi((a, n)), k) })"),
       t1089,
@@ -9228,14 +9036,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let int_jacobi_lpow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_LPOW",
-)
-
-///|
 /// `INT_JACOBI_LPOW`
 pub fn int_jacobi_lpow() -> @kernel.Thm {
-  int_jacobi_lpow_c.get()
+  thm_store.get("INT_JACOBI_LPOW")
 }
 
 ///|
@@ -9264,18 +9067,15 @@ fn step_53() -> Unit raise {
     ),
     t1092,
   )
-  int_jacobi_2_c.set(
+  thm_store.set("INT_JACOBI_2",
     @tactics.prove(@term_syntax.parse_term("∀ a : Int, int_jacobi((a, int_of_num(2))) == rem(a, int_of_num(2))"), t1093),
   )
 }
 
 ///|
-let int_jacobi_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_JACOBI_2")
-
-///|
 /// `INT_JACOBI_2`
 pub fn int_jacobi_2() -> @kernel.Thm {
-  int_jacobi_2_c.get()
+  thm_store.get("INT_JACOBI_2")
 }
 
 ///|
@@ -9305,7 +9105,7 @@ fn step_54() -> Unit raise {
     ),
     t1097,
   )
-  int_jacobi_pow_2_c.set(
+  thm_store.set("INT_JACOBI_POW_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ k : Num, int_jacobi((a, pow(int_of_num(2), k))) == (if k == 0 { int_of_num(1) } else { rem(a, int_of_num(2)) })"),
       t1098,
@@ -9314,14 +9114,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let int_jacobi_pow_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_POW_2",
-)
-
-///|
 /// `INT_JACOBI_POW_2`
 pub fn int_jacobi_pow_2() -> @kernel.Thm {
-  int_jacobi_pow_2_c.get()
+  thm_store.get("INT_JACOBI_POW_2")
 }
 
 ///|
@@ -9492,7 +9287,7 @@ fn step_55() -> Unit raise {
     ),
     t1121,
   )
-  int_jacobi_eq_0_c.set(
+  thm_store.set("INT_JACOBI_EQ_0",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Int, ∀ n : Int, (int_jacobi((a, n)) == int_of_num(0)) == (coprime((a, n)) → n == int_of_num(0))"),
       t1122,
@@ -9501,14 +9296,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let int_jacobi_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_EQ_0",
-)
-
-///|
 /// `INT_JACOBI_EQ_0`
 pub fn int_jacobi_eq_0() -> @kernel.Thm {
-  int_jacobi_eq_0_c.get()
+  thm_store.get("INT_JACOBI_EQ_0")
 }
 
 ///|
@@ -9575,7 +9365,7 @@ fn step_56() -> Unit raise {
     ),
     t1135,
   )
-  int_jacobi_minus1_c.set(
+  thm_store.set("INT_JACOBI_MINUS1",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Int, !divides(int_of_num(2), n) → int_jacobi((-int_of_num(1), n)) == (if op_eq_eq(abs(n), int_of_num(1), mod(int_of_num(4))) { int_of_num(1) } else { -int_of_num(1) })"),
       t1136,
@@ -9584,14 +9374,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let int_jacobi_minus1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_MINUS1",
-)
-
-///|
 /// `INT_JACOBI_MINUS1`
 pub fn int_jacobi_minus1() -> @kernel.Thm {
-  int_jacobi_minus1_c.get()
+  thm_store.get("INT_JACOBI_MINUS1")
 }
 
 ///|
@@ -9623,7 +9408,7 @@ fn step_57() -> Unit raise {
     ),
     t1143,
   )
-  int_jacobi_of_2_c.set(
+  thm_store.set("INT_JACOBI_OF_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Int, int_jacobi((int_of_num(2), n)) == (if divides(int_of_num(2), n) { int_of_num(0) } else { if op_eq_eq(abs(n), int_of_num(1), mod(int_of_num(8))) || op_eq_eq(abs(n), int_of_num(7), mod(int_of_num(8))) { int_of_num(1) } else { -int_of_num(1) } })"),
       t1144,
@@ -9632,14 +9417,9 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let int_jacobi_of_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_OF_2",
-)
-
-///|
 /// `INT_JACOBI_OF_2`
 pub fn int_jacobi_of_2() -> @kernel.Thm {
-  int_jacobi_of_2_c.get()
+  thm_store.get("INT_JACOBI_OF_2")
 }
 
 ///|
@@ -9663,7 +9443,7 @@ fn step_58() -> Unit raise {
     ),
     @int.int_arith_tac,
   )
-  int_jacobi_lneg_c.set(
+  thm_store.set("INT_JACOBI_LNEG",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Int, !divides(int_of_num(2), n) → int_jacobi((-(a : Int), n)) == (if op_eq_eq(abs(n), int_of_num(1), mod(int_of_num(4))) { int_jacobi((a, n)) } else { -int_jacobi((a, n)) })"),
       t1148,
@@ -9672,14 +9452,9 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let int_jacobi_lneg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_LNEG",
-)
-
-///|
 /// `INT_JACOBI_LNEG`
 pub fn int_jacobi_lneg() -> @kernel.Thm {
-  int_jacobi_lneg_c.get()
+  thm_store.get("INT_JACOBI_LNEG")
 }
 
 ///|
@@ -9736,7 +9511,7 @@ fn step_59() -> Unit raise {
     ),
     t1158,
   )
-  int_jacobi_squared_c.set(
+  thm_store.set("INT_JACOBI_SQUARED",
     @tactics.prove(
       @term_syntax.parse_term("(∀ a : Int, ∀ n : Int, int_jacobi((pow(a, 2), n)) == (if coprime((a, n)) && !(n == int_of_num(0)) { int_of_num(1) } else { int_of_num(0) })) && (∀ a : Int, ∀ n : Int, int_jacobi((a, pow(n, 2))) == (if coprime((a, n)) && !(n == int_of_num(0)) { int_of_num(1) } else { int_of_num(0) }))"),
       t1159,
@@ -9745,14 +9520,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let int_jacobi_squared_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "INT_JACOBI_SQUARED",
-)
-
-///|
 /// `INT_JACOBI_SQUARED`
 pub fn int_jacobi_squared() -> @kernel.Thm {
-  int_jacobi_squared_c.get()
+  thm_store.get("INT_JACOBI_SQUARED")
 }
 
 ///|

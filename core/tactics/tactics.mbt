@@ -8,6 +8,9 @@
 // ===========================================================================
 
 ///|
+let thm_store : @theory.Store = @theory.store("tactics")
+
+///|
 using @kernel {type Term, type Thm}
 
 ///|
@@ -166,26 +169,21 @@ pub fn compose_insts(
 // ---------------------------------------------------------------------------
 
 ///|
-let falsity_c : Cell[Thm] = Cell::new("_FALSITY_")
-
-///|
 /// `_FALSITY_`: `|- _FALSITY_ = F`
 pub fn falsity() -> Thm {
-  falsity_c.get()
+  thm_store.get("_FALSITY_")
 }
-
-///|
-let mk_fthm_pth : Cell[Thm] = Cell::new("mk_fthm")
-
-///|
-let mk_fthm_qth : Cell[Thm] = Cell::new("mk_fthm")
 
 ///|
 /// `mk_fthm(asl, c)`: `asl, _FALSITY_ |- c`.
 pub fn mk_fthm(asl : List[Term], c : Term) -> Thm raise {
   @bool.prove_hyp(
-    mk_fthm_qth.get(),
-    @lib.itlist(@bool.add_assum, asl.rev(), @bool.contr(c, mk_fthm_pth.get())),
+    thm_store.get("mk_fthm_qth"),
+    @lib.itlist(
+      @bool.add_assum,
+      asl.rev(),
+      @bool.contr(c, thm_store.get("mk_fthm_pth")),
+    ),
   )
 }
 
@@ -382,13 +380,19 @@ pub fn first(tacl : List[Tactic]) -> Tactic {
 
 ///|
 /// `MAP_EVERY tacf lst`
-pub fn[A] map_every(tacf : (A) -> Tactic raise?, lst : List[A]) -> Tactic raise? {
+pub fn[A] map_every(
+  tacf : (A) -> Tactic raise?,
+  lst : List[A],
+) -> Tactic raise? {
   every(@lib.map(tacf, lst))
 }
 
 ///|
 /// `MAP_FIRST tacf lst`
-pub fn[A] map_first(tacf : (A) -> Tactic raise?, lst : List[A]) -> Tactic raise? {
+pub fn[A] map_first(
+  tacf : (A) -> Tactic raise?,
+  lst : List[A],
+) -> Tactic raise? {
   first(@lib.map(tacf, lst))
 }
 
@@ -1986,14 +1990,18 @@ fn init {
 
 ///|
 fn load_steps() -> Unit raise {
-  falsity_c.set(
+  thm_store.set(
+    "_FALSITY_",
     @drule.new_definition(
       @term_syntax.parse_term("(_FALSITY_ : Bool) == false"),
     ),
   )
   // `let pth = ... and qth = ASSUME `_FALSITY_``: left to right.
-  mk_fthm_pth.set(@bool.undisch(@bool.eq_imp_rule(falsity()).0))
-  mk_fthm_qth.set(@kernel.assume_rule(@term_syntax.parse_term("_FALSITY_")))
+  thm_store.set("mk_fthm_pth", @bool.undisch(@bool.eq_imp_rule(falsity()).0))
+  thm_store.set(
+    "mk_fthm_qth",
+    @kernel.assume_rule(@term_syntax.parse_term("_FALSITY_")),
+  )
   valid_false_tm.set(@term_syntax.parse_term("_FALSITY_"))
   conv_tac_t.set(@term_syntax.parse_term("true"))
   disch_tac_f.set(@term_syntax.parse_term("false"))

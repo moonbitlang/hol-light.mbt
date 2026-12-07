@@ -1,81 +1,69 @@
 // Translated from upstream Logic/prolog.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Logic/prolog")
+
+///|
 /// SATISFIES_IMAGE
 fn step_1() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.satisfies(), @sets.in_image()])), t1)
-  satisfies_image_c.set(@tactics.prove(@term_syntax.parse_term("satisfies((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), IMAGE((f : (_) -> Form), (s : (_) -> Bool))) == (∀ x : _, ∀ v : (Num) -> _, valuation(M, v) && IN(x, s) → holds(M, v, f(x)))"), t2))
+  thm_store.set("SATISFIES_IMAGE", @tactics.prove(@term_syntax.parse_term("satisfies((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), IMAGE((f : (_) -> Form), (s : (_) -> Bool))) == (∀ x : _, ∀ v : (Num) -> _, valuation(M, v) && IN(x, s) → holds(M, v, f(x)))"), t2))
 }
-
-///|
-let satisfies_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SATISFIES_IMAGE")
 
 ///|
 /// `SATISFIES_IMAGE`
 pub fn satisfies_image() -> @kernel.Thm {
-  satisfies_image_c.get()
+  thm_store.get("SATISFIES_IMAGE")
 }
 
 ///|
 /// definite
 fn step_2() -> Unit raise {
-  definite_c.set(@pair.new_definition(@term_syntax.parse_term("(definite : ((Form) -> Bool) -> Bool)((cl : (Form) -> Bool)) == (clause(cl) && CARD({(p : Form) | IN(p, cl) && positive(p)}) == 1)")))
+  thm_store.set("definite", @pair.new_definition(@term_syntax.parse_term("(definite : ((Form) -> Bool) -> Bool)((cl : (Form) -> Bool)) == (clause(cl) && CARD({(p : Form) | IN(p, cl) && positive(p)}) == 1)")))
 }
-
-///|
-let definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("definite")
 
 ///|
 /// `definite`
 pub fn definite() -> @kernel.Thm {
-  definite_c.get()
+  thm_store.get("definite")
 }
 
 ///|
 /// horn
 fn step_3() -> Unit raise {
-  horn_c.set(@pair.new_definition(@term_syntax.parse_term("(horn : ((Form) -> Bool) -> Bool)((cl : (Form) -> Bool)) == (clause(cl) && CARD({(p : Form) | IN(p, cl) && positive(p)}) <= 1)")))
+  thm_store.set("horn", @pair.new_definition(@term_syntax.parse_term("(horn : ((Form) -> Bool) -> Bool)((cl : (Form) -> Bool)) == (clause(cl) && CARD({(p : Form) | IN(p, cl) && positive(p)}) <= 1)")))
 }
-
-///|
-let horn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("horn")
 
 ///|
 /// `horn`
 pub fn horn() -> @kernel.Thm {
-  horn_c.get()
+  thm_store.get("horn")
 }
 
 ///|
 /// DEFINITE_IMP_HORN
 fn step_4() -> Unit raise {
   let t3 = @simp.simp_tac(@list.List([definite(), horn(), @arith.le_refl()]))
-  definite_imp_horn_c.set(@tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, definite(cl) → horn(cl)"), t3))
+  thm_store.set("DEFINITE_IMP_HORN", @tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, definite(cl) → horn(cl)"), t3))
 }
-
-///|
-let definite_imp_horn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFINITE_IMP_HORN")
 
 ///|
 /// `DEFINITE_IMP_HORN`
 pub fn definite_imp_horn() -> @kernel.Thm {
-  definite_imp_horn_c.get()
+  thm_store.get("DEFINITE_IMP_HORN")
 }
 
 ///|
 /// falsify
 fn step_5() -> Unit raise {
-  falsify_c.set(@pair.new_definition(@term_syntax.parse_term("(falsify : (Form, (Form) -> Bool, Form) -> Bool)((ff : Form), (cl : (Form) -> Bool)) == (if definite(cl) { cl } else { INSERT(ff, cl) })")))
+  thm_store.set("falsify", @pair.new_definition(@term_syntax.parse_term("(falsify : (Form, (Form) -> Bool, Form) -> Bool)((ff : Form), (cl : (Form) -> Bool)) == (if definite(cl) { cl } else { INSERT(ff, cl) })")))
 }
-
-///|
-let falsify_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("falsify")
 
 ///|
 /// `falsify`
 pub fn falsify() -> @kernel.Thm {
-  falsify_c.get()
+  thm_store.get("falsify")
 }
 
 ///|
@@ -84,16 +72,13 @@ fn step_6() -> Unit raise {
   let t5 = @simp.asm_simp_tac(@list.List([@sets.finite_rules()]))
   let t4 = @simp.rewrite_tac(@list.List([falsify()]))
   let t6 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4), @class.cond_cases_tac), t5)
-  falsify_finite_c.set(@tactics.prove(@term_syntax.parse_term("FINITE((cl : (Form) -> Bool)) → FINITE(falsify((ff : Form), cl))"), t6))
+  thm_store.set("FALSIFY_FINITE", @tactics.prove(@term_syntax.parse_term("FINITE((cl : (Form) -> Bool)) → FINITE(falsify((ff : Form), cl))"), t6))
 }
-
-///|
-let falsify_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FALSIFY_FINITE")
 
 ///|
 /// `FALSIFY_FINITE`
 pub fn falsify_finite() -> @kernel.Thm {
-  falsify_finite_c.get()
+  thm_store.get("FALSIFY_FINITE")
 }
 
 ///|
@@ -144,16 +129,13 @@ fn step_7() -> Unit raise {
   let t8 = @simp.asm_rewrite_tac(@list.List([]))
   let t7 = @simp.rewrite_tac(@list.List([falsify()]))
   let t45 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7), @class.cond_cases_tac), t8), t9), t10), t11), t12), @tactics.strip_tac), t13), t17), t23), @tactics.disch_tac), @tactics.conj_tac), t25), t29), t33), t34), @class.cond_cases_tac), t36), t37), t40), t41), t42), t43), t44)
-  falsify_definite_c.set(@tactics.prove(@term_syntax.parse_term("horn((cl : (Form) -> Bool)) → definite(falsify(Atom((P : Num), (args : List[Term])), cl))"), t45))
+  thm_store.set("FALSIFY_DEFINITE", @tactics.prove(@term_syntax.parse_term("horn((cl : (Form) -> Bool)) → definite(falsify(Atom((P : Num), (args : List[Term])), cl))"), t45))
 }
-
-///|
-let falsify_definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FALSIFY_DEFINITE")
 
 ///|
 /// `FALSIFY_DEFINITE`
 pub fn falsify_definite() -> @kernel.Thm {
-  falsify_definite_c.get()
+  thm_store.get("FALSIFY_DEFINITE")
 }
 
 ///|
@@ -175,16 +157,13 @@ fn step_8() -> Unit raise {
     }
   }))
   let t57 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t52), t53), t54), @class.cond_cases_tac), t55), t56)
-  holds_falsify_c.set(@tactics.prove(@term_syntax.parse_term("FINITE((cl : (Form) -> Bool)) && holds((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _), interp(cl)) → holds(M, v, interp(falsify((ff : Form), cl)))"), t57))
+  thm_store.set("HOLDS_FALSIFY", @tactics.prove(@term_syntax.parse_term("FINITE((cl : (Form) -> Bool)) && holds((M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool)), (v : (Num) -> _), interp(cl)) → holds(M, v, interp(falsify((ff : Form), cl)))"), t57))
 }
-
-///|
-let holds_falsify_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_FALSIFY")
 
 ///|
 /// `HOLDS_FALSIFY`
 pub fn holds_falsify() -> @kernel.Thm {
-  holds_falsify_c.get()
+  thm_store.get("HOLDS_FALSIFY")
 }
 
 ///|
@@ -329,31 +308,25 @@ fn step_9() -> Unit raise {
   let t59 = @simp.rewrite_tac(@list.List([@class.not_exists_thm(), @equal.gsym(@sets.image_o())]))
   let t58 = @tactics.repeat_tac(@tactics.strip_tac)
   let t174 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.satisfiable()])), t58), t59), t60), @tactics.eq_tac), t99), t103), t110), t111), @tactics.conj_tac), t114), t115), t117), t121), t122), @tactics.strip_tac), t133), t137), t138), t139), t140), t141), t142), t143), t144), t145), t146), t147), t149), t150), t151), t153), @class.cond_cases_tac), t154), t155), t159), t163), t164), t168), t169), t170), @tactics.strip_tac), t171), t172), t173)
-  reduce_horn_definite_c.set(@tactics.prove(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (s : ((Form) -> Bool) -> Bool)) → clause(c)) && !IN(Atom((ff : Num), NIL), UNIONS(s)) && !IN(Not(Atom(ff, NIL)), UNIONS(s)) → !satisfiable((U : (A) -> Bool), IMAGE(interp, s)) == (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), !(Dom(M) == {}) && satisfies(M, IMAGE(interp, IMAGE(falsify(Atom(ff, NIL)), s))) → (∀ v : (Num) -> A, valuation(M, v) → holds(M, v, Atom(ff, NIL))))"), t174))
+  thm_store.set("REDUCE_HORN_DEFINITE", @tactics.prove(@term_syntax.parse_term("(∀ c : (Form) -> Bool, IN(c, (s : ((Form) -> Bool) -> Bool)) → clause(c)) && !IN(Atom((ff : Num), NIL), UNIONS(s)) && !IN(Not(Atom(ff, NIL)), UNIONS(s)) → !satisfiable((U : (A) -> Bool), IMAGE(interp, s)) == (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), !(Dom(M) == {}) && satisfies(M, IMAGE(interp, IMAGE(falsify(Atom(ff, NIL)), s))) → (∀ v : (Num) -> A, valuation(M, v) → holds(M, v, Atom(ff, NIL))))"), t174))
 }
-
-///|
-let reduce_horn_definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REDUCE_HORN_DEFINITE")
 
 ///|
 /// `REDUCE_HORN_DEFINITE`
 pub fn reduce_horn_definite() -> @kernel.Thm {
-  reduce_horn_definite_c.get()
+  thm_store.get("REDUCE_HORN_DEFINITE")
 }
 
 ///|
 /// minmodel
 fn step_10() -> Unit raise {
-  minmodel_c.set(@pair.new_definition(@term_syntax.parse_term("(minmodel : ((Form) -> Bool) -> ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))((s : (Form) -> Bool)) == (herbase(functions(s)), Fn, (p : Num) => (zs : List[Term]) => ∀ H : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(H) == herbase(functions(s)) && Fun(H) == Fn && satisfies(H, s) → Pred(H, p, zs))")))
+  thm_store.set("minmodel", @pair.new_definition(@term_syntax.parse_term("(minmodel : ((Form) -> Bool) -> ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))((s : (Form) -> Bool)) == (herbase(functions(s)), Fn, (p : Num) => (zs : List[Term]) => ∀ H : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(H) == herbase(functions(s)) && Fun(H) == Fn && satisfies(H, s) → Pred(H, p, zs))")))
 }
-
-///|
-let minmodel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("minmodel")
 
 ///|
 /// `minmodel`
 pub fn minmodel() -> @kernel.Thm {
-  minmodel_c.get()
+  thm_store.get("minmodel")
 }
 
 ///|
@@ -392,16 +365,13 @@ fn step_11() -> Unit raise {
   let t177 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(p : Num)"), t176]))
   let t175 = @simp.rewrite_tac(@list.List([@resolution.atom_v1(), @theorems.left_imp_exists_thm()]))
   let t201 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t175), t177), t181), t182), @tactics.ap_term_tac), t184), t185), t186), t187), @tactics.strip_tac), t190), t192), t193), t195), t196), t198), t199), t200)
-  minmodel_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Term, ∀ s : (Form) -> Bool, atom(p) → holds(minmodel(s), v, p) == (∀ H : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(H) == herbase(functions(s)) && Fun(H) == Fn && satisfies(H, s) → holds(H, v, p))"), t201))
+  thm_store.set("MINMODEL_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Term, ∀ s : (Form) -> Bool, atom(p) → holds(minmodel(s), v, p) == (∀ H : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(H) == herbase(functions(s)) && Fun(H) == Fn && satisfies(H, s) → holds(H, v, p))"), t201))
 }
-
-///|
-let minmodel_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINMODEL_MINIMAL")
 
 ///|
 /// `MINMODEL_MINIMAL`
 pub fn minmodel_minimal() -> @kernel.Thm {
-  minmodel_minimal_c.get()
+  thm_store.get("MINMODEL_MINIMAL")
 }
 
 ///|
@@ -411,61 +381,49 @@ fn step_12() -> Unit raise {
   let t203 = @simp.asm_rewrite_tac(@list.List([@lists.mem(), @lists.itlist(), @fol.holds_v1()]))
   let t202 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
   let t205 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t202), @tactics.gen_tac), @lists.list_induct_tac), t203), t204)
-  holds_itlist_imp_c.set(@tactics.prove(@term_syntax.parse_term("∀ M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), ∀ v : (Num) -> _, ∀ asm : List[Form], ∀ c : Form, holds(M, v, ITLIST(op_minus_minus_gt, asm, c)) == ((∃ p : Form, MEM(p, asm) && !holds(M, v, p)) || holds(M, v, c))"), t205))
+  thm_store.set("HOLDS_ITLIST_IMP", @tactics.prove(@term_syntax.parse_term("∀ M : ((_) -> Bool, (Num, List[_]) -> _, (Num, List[_]) -> Bool), ∀ v : (Num) -> _, ∀ asm : List[Form], ∀ c : Form, holds(M, v, ITLIST(op_minus_minus_gt, asm, c)) == ((∃ p : Form, MEM(p, asm) && !holds(M, v, p)) || holds(M, v, c))"), t205))
 }
-
-///|
-let holds_itlist_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_ITLIST_IMP")
 
 ///|
 /// `HOLDS_ITLIST_IMP`
 pub fn holds_itlist_imp() -> @kernel.Thm {
-  holds_itlist_imp_c.get()
+  thm_store.get("HOLDS_ITLIST_IMP")
 }
 
 ///|
 /// breakhorn
 fn step_13() -> Unit raise {
-  breakhorn_c.set(@pair.new_definition(@term_syntax.parse_term("(breakhorn : ((Form) -> Bool) -> (List[Form], Form))((cl : (Form) -> Bool)) == (if definite(cl) { LET((p : Form) => LET_END((MAP(op_tilde_tilde, list_of_set(DELETE(cl, p))), p)), select((p : Form) => IN(p, cl) && positive(p))) } else { (MAP(op_tilde_tilde, list_of_set(cl)), False) })")))
+  thm_store.set("breakhorn", @pair.new_definition(@term_syntax.parse_term("(breakhorn : ((Form) -> Bool) -> (List[Form], Form))((cl : (Form) -> Bool)) == (if definite(cl) { LET((p : Form) => LET_END((MAP(op_tilde_tilde, list_of_set(DELETE(cl, p))), p)), select((p : Form) => IN(p, cl) && positive(p))) } else { (MAP(op_tilde_tilde, list_of_set(cl)), False) })")))
 }
-
-///|
-let breakhorn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("breakhorn")
 
 ///|
 /// `breakhorn`
 pub fn breakhorn() -> @kernel.Thm {
-  breakhorn_c.get()
+  thm_store.get("breakhorn")
 }
 
 ///|
 /// hypotheses
 fn step_14() -> Unit raise {
-  hypotheses_c.set(@pair.new_definition(@term_syntax.parse_term("(hypotheses : ((Form) -> Bool) -> List[Form])((cl : (Form) -> Bool)) == FST(breakhorn(cl))")))
+  thm_store.set("hypotheses", @pair.new_definition(@term_syntax.parse_term("(hypotheses : ((Form) -> Bool) -> List[Form])((cl : (Form) -> Bool)) == FST(breakhorn(cl))")))
 }
-
-///|
-let hypotheses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hypotheses")
 
 ///|
 /// `hypotheses`
 pub fn hypotheses() -> @kernel.Thm {
-  hypotheses_c.get()
+  thm_store.get("hypotheses")
 }
 
 ///|
 /// conclusion
 fn step_15() -> Unit raise {
-  conclusion_c.set(@pair.new_definition(@term_syntax.parse_term("(conclusion : ((Form) -> Bool) -> Form)((cl : (Form) -> Bool)) == SND(breakhorn(cl))")))
+  thm_store.set("conclusion", @pair.new_definition(@term_syntax.parse_term("(conclusion : ((Form) -> Bool) -> Form)((cl : (Form) -> Bool)) == SND(breakhorn(cl))")))
 }
-
-///|
-let conclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("conclusion")
 
 ///|
 /// `conclusion`
 pub fn conclusion() -> @kernel.Thm {
-  conclusion_c.get()
+  thm_store.get("conclusion")
 }
 
 ///|
@@ -616,16 +574,13 @@ fn step_16() -> Unit raise {
   })
   let t206 = @simp.rewrite_tac(@list.List([horn()]))
   let t326 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t206), @tactics.strip_tac), t209), t210), t250), t254), t258), t262), t263), t264), @tactics.strip_tac), @pair.let_tac), t265), t266), t271), t272), t279), @tactics.ants_tac), t280), t281), t282), @tactics.disch_tac), @tactics.conj_tac), t309), @tactics.conj_tac), t318), t319), t320), t321), t322), t323), t324), t325)
-  holds_horn_c.set(@tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, horn(cl) → ALL(atom, hypotheses(cl)) && (if definite(cl) { atom(conclusion(cl)) } else { conclusion(cl) == False }) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, holds(M, v, interp(cl)) == holds(M, v, ITLIST(op_minus_minus_gt, hypotheses(cl), conclusion(cl))))"), t326))
+  thm_store.set("HOLDS_HORN", @tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, horn(cl) → ALL(atom, hypotheses(cl)) && (if definite(cl) { atom(conclusion(cl)) } else { conclusion(cl) == False }) && (∀ M : ((A) -> Bool, (Num, List[A]) -> A, (Num, List[A]) -> Bool), ∀ v : (Num) -> A, holds(M, v, interp(cl)) == holds(M, v, ITLIST(op_minus_minus_gt, hypotheses(cl), conclusion(cl))))"), t326))
 }
-
-///|
-let holds_horn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLDS_HORN")
 
 ///|
 /// `HOLDS_HORN`
 pub fn holds_horn() -> @kernel.Thm {
-  holds_horn_c.get()
+  thm_store.get("HOLDS_HORN")
 }
 
 ///|
@@ -732,16 +687,13 @@ fn step_17() -> Unit raise {
   let t328 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
   let t327 = @simp.rewrite_tac(@list.List([@fol.satisfies()]))
   let t406 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t327), t328), t329), @tactics.gen_tac), t330), t334), t341), t345), t346), t350), t351), t362), t364), t365), @tactics.strip_tac), t366), t367), @tactics.disch_tac), t368), t369), t370), t371), t372), t373), t374), @tactics.disch_tac), t378), t382), t383), t384), t385), t388), t389), t393), t402), t403), t404), t405)
-  minmodel_model_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) → satisfies(minmodel(IMAGE(interp, s)), IMAGE(interp, s))"), t406))
+  thm_store.set("MINMODEL_MODEL", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) → satisfies(minmodel(IMAGE(interp, s)), IMAGE(interp, s))"), t406))
 }
-
-///|
-let minmodel_model_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINMODEL_MODEL")
 
 ///|
 /// `MINMODEL_MODEL`
 pub fn minmodel_model() -> @kernel.Thm {
-  minmodel_model_c.get()
+  thm_store.get("MINMODEL_MODEL")
 }
 
 ///|
@@ -780,16 +732,13 @@ fn step_18() -> Unit raise {
   let t408 = @tactics.conv_tac(@equal.once_depth_conv(@pair.let_conv))
   let t407 = @simp.asm_simp_tac(@list.List([conclusion(), breakhorn()]))
   let t435 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t407), t408), t409), t410), t411), t412), @tactics.eq_tac), t413), @tactics.strip_tac), t414), t415), t422), t423), @tactics.disch_tac), t424), t425), t426), @tactics.conj_tac), t427), t428), @tactics.conj_tac), t430), t431), t432), t433), t434)
-  conclusion_definite_c.set(@tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, ∀ p : Form, definite(cl) && IN(p, cl) && positive(p) → conclusion(cl) == p"), t435))
+  thm_store.set("CONCLUSION_DEFINITE", @tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, ∀ p : Form, definite(cl) && IN(p, cl) && positive(p) → conclusion(cl) == p"), t435))
 }
-
-///|
-let conclusion_definite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONCLUSION_DEFINITE")
 
 ///|
 /// `CONCLUSION_DEFINITE`
 pub fn conclusion_definite() -> @kernel.Thm {
-  conclusion_definite_c.get()
+  thm_store.get("CONCLUSION_DEFINITE")
 }
 
 ///|
@@ -807,16 +756,13 @@ fn step_19() -> Unit raise {
   let t437 = @simp.asm_rewrite_tac(@list.List([definite()]))
   let t436 = @tactics.match_mp_tac(conclusion_definite())
   let t445 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t436), t437), t441), t444)
-  conclusion_definite_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, ∀ p : Form, clause(cl) && IN(p, cl) && positive(p) && (∀ q : Form, IN(q, cl) && !(q == p) → negative(q)) → conclusion(cl) == p"), t445))
+  thm_store.set("CONCLUSION_DEFINITE_ALT", @tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, ∀ p : Form, clause(cl) && IN(p, cl) && positive(p) && (∀ q : Form, IN(q, cl) && !(q == p) → negative(q)) → conclusion(cl) == p"), t445))
 }
-
-///|
-let conclusion_definite_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONCLUSION_DEFINITE_ALT")
 
 ///|
 /// `CONCLUSION_DEFINITE_ALT`
 pub fn conclusion_definite_alt() -> @kernel.Thm {
-  conclusion_definite_alt_c.get()
+  thm_store.get("CONCLUSION_DEFINITE_ALT")
 }
 
 ///|
@@ -832,52 +778,40 @@ fn step_20() -> Unit raise {
   let t447 = @tactics.conv_tac(@equal.once_depth_conv(@pair.let_conv))
   let t446 = @simp.asm_simp_tac(@list.List([hypotheses(), breakhorn(), conclusion()]))
   let t455 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t446), t447), t448), t449), t450), t451), t452), t453), t454)
-  hypotheses_conclusion_c.set(@tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, definite(cl) → set_of_list(hypotheses(cl)) == IMAGE(op_tilde_tilde, DELETE(cl, conclusion(cl)))"), t455))
+  thm_store.set("HYPOTHESES_CONCLUSION", @tactics.prove(@term_syntax.parse_term("∀ cl : (Form) -> Bool, definite(cl) → set_of_list(hypotheses(cl)) == IMAGE(op_tilde_tilde, DELETE(cl, conclusion(cl)))"), t455))
 }
-
-///|
-let hypotheses_conclusion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HYPOTHESES_CONCLUSION")
 
 ///|
 /// `HYPOTHESES_CONCLUSION`
 pub fn hypotheses_conclusion() -> @kernel.Thm {
-  hypotheses_conclusion_c.get()
+  thm_store.get("HYPOTHESES_CONCLUSION")
 }
-
-///|
-let gbackchain_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gbackchain_RULES")
 
 ///|
 /// `gbackchain_RULES`
 pub fn gbackchain_rules() -> @kernel.Thm {
-  gbackchain_rules_c.get()
+  thm_store.get("gbackchain_RULES")
 }
-
-///|
-let gbackchain_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gbackchain_INDUCT")
 
 ///|
 /// `gbackchain_INDUCT`
 pub fn gbackchain_induct() -> @kernel.Thm {
-  gbackchain_induct_c.get()
+  thm_store.get("gbackchain_INDUCT")
 }
-
-///|
-let gbackchain_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("gbackchain_CASES")
 
 ///|
 /// `gbackchain_CASES`
 pub fn gbackchain_cases() -> @kernel.Thm {
-  gbackchain_cases_c.get()
+  thm_store.get("gbackchain_CASES")
 }
 
 ///|
 /// gbackchain_RULES, gbackchain_INDUCT, gbackchain_CASES
 fn step_21() -> Unit raise {
   let (gbackchain_rules, gbackchain_induct, gbackchain_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("∀ cl : (Form) -> Bool, ∀ i : (Num) -> Term, ∀ ns : List[Num], IN(cl, (s : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(i(x), herbase(functions(IMAGE(interp, s))))) && ALL2((gbackchain : (((Form) -> Bool) -> Bool, Num, Form) -> Bool)(s), ns, MAP(formsubst(i), hypotheses(cl))) → gbackchain(s, ITLIST(op_plus, ns, 1), formsubst(i, conclusion(cl)))"))
-  gbackchain_rules_c.set(gbackchain_rules)
-  gbackchain_induct_c.set(gbackchain_induct)
-  gbackchain_cases_c.set(gbackchain_cases)
+  thm_store.set("gbackchain_RULES", gbackchain_rules)
+  thm_store.set("gbackchain_INDUCT", gbackchain_induct)
+  thm_store.set("gbackchain_CASES", gbackchain_cases)
 }
 
 ///|
@@ -886,16 +820,13 @@ fn step_22() -> Unit raise {
   let t457 = @simp.rewrite_tac(@list.List([@theorems.conj_aci()]))
   let t456 = @simp.asm_rewrite_tac(@list.List([@lists.all2(), @lists.all(), @lists.length(), @nums.not_suc(), @nums.suc_inj()]))
   let t458 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@lists.list_induct_tac, @lists.list_induct_tac), t456), t457)
-  all2_triv_c.set(@tactics.prove(@term_syntax.parse_term("∀ l1 : List[_], ∀ l2 : List[_], ALL2((n : _) => (P : (_) -> Bool), l1, l2) == (LENGTH(l1) == LENGTH(l2) && ALL(P, l2))"), t458))
+  thm_store.set("ALL2_TRIV", @tactics.prove(@term_syntax.parse_term("∀ l1 : List[_], ∀ l2 : List[_], ALL2((n : _) => (P : (_) -> Bool), l1, l2) == (LENGTH(l1) == LENGTH(l2) && ALL(P, l2))"), t458))
 }
-
-///|
-let all2_triv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ALL2_TRIV")
 
 ///|
 /// `ALL2_TRIV`
 pub fn all2_triv() -> @kernel.Thm {
-  all2_triv_c.get()
+  thm_store.get("ALL2_TRIV")
 }
 
 ///|
@@ -1009,16 +940,13 @@ fn step_23() -> Unit raise {
       })(x530))
     })(x531)(x531)
   }), t532), t536), t538), t539), t540)
-  gbackchain_sound_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) && valuation(minmodel(IMAGE(interp, s)), (v : (Num) -> Term)) → (∀ n : Num, ∀ p : Form, gbackchain(s, n, p) → holds(minmodel(IMAGE(interp, s)), v, p))"), t541))
+  thm_store.set("GBACKCHAIN_SOUND", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) && valuation(minmodel(IMAGE(interp, s)), (v : (Num) -> Term)) → (∀ n : Num, ∀ p : Form, gbackchain(s, n, p) → holds(minmodel(IMAGE(interp, s)), v, p))"), t541))
 }
-
-///|
-let gbackchain_sound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GBACKCHAIN_SOUND")
 
 ///|
 /// `GBACKCHAIN_SOUND`
 pub fn gbackchain_sound() -> @kernel.Thm {
-  gbackchain_sound_c.get()
+  thm_store.get("GBACKCHAIN_SOUND")
 }
 
 ///|
@@ -1267,16 +1195,13 @@ fn step_24() -> Unit raise {
     }
   }))
   let t732 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t548), t555), t558), t565), t572), t579), t580), t588), t592), t593), t594), @tactics.conj_tac), t611), t612), t613), t614), t621), t622), t630), t634), t635), t646), t647), @tactics.strip_tac), t648), t649), t650), t651), t652), t653), t654), t658), t673), t677), t688), t692), t695), t696), t697), @tactics.conj_tac), t725), t728), t729), t730), t731)
-  gbackchain_complete_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) && atom((p : Form)) && FV(p) == {} && (∀ v : (Num) -> Term, holds(minmodel(IMAGE(interp, s)), v, p)) → (∃ n : Num, gbackchain(s, n, p))"), t732))
+  thm_store.set("GBACKCHAIN_COMPLETE", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) && atom((p : Form)) && FV(p) == {} && (∀ v : (Num) -> Term, holds(minmodel(IMAGE(interp, s)), v, p)) → (∃ n : Num, gbackchain(s, n, p))"), t732))
 }
-
-///|
-let gbackchain_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GBACKCHAIN_COMPLETE")
 
 ///|
 /// `GBACKCHAIN_COMPLETE`
 pub fn gbackchain_complete() -> @kernel.Thm {
-  gbackchain_complete_c.get()
+  thm_store.get("GBACKCHAIN_COMPLETE")
 }
 
 ///|
@@ -1307,31 +1232,25 @@ fn step_25() -> Unit raise {
   let t733 = @simp.asm_rewrite_tac(@list.List([]))
   let t755 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(gbackchain_complete())), t733), @tactics.gen_tac), t734), t754])
   let t756 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @tactics.eq_tac), t755)
-  gbackchain_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((Form) -> Bool) -> Bool, ∀ p : Form, (∀ cl : (Form) -> Bool, IN(cl, s) → definite(cl)) && atom(p) && FV(p) == {} → (∀ v : (Num) -> Term, holds(minmodel(IMAGE(interp, s)), v, p) == (∃ n : Num, gbackchain(s, n, p)))"), t756))
+  thm_store.set("GBACKCHAIN_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ s : ((Form) -> Bool) -> Bool, ∀ p : Form, (∀ cl : (Form) -> Bool, IN(cl, s) → definite(cl)) && atom(p) && FV(p) == {} → (∀ v : (Num) -> Term, holds(minmodel(IMAGE(interp, s)), v, p) == (∃ n : Num, gbackchain(s, n, p)))"), t756))
 }
-
-///|
-let gbackchain_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GBACKCHAIN_MINIMAL")
 
 ///|
 /// `GBACKCHAIN_MINIMAL`
 pub fn gbackchain_minimal() -> @kernel.Thm {
-  gbackchain_minimal_c.get()
+  thm_store.get("GBACKCHAIN_MINIMAL")
 }
 
 ///|
 /// iminmodel
 fn step_26() -> Unit raise {
-  iminmodel_c.set(@pair.new_definition(@term_syntax.parse_term("(iminmodel : ((Form) -> Bool) -> ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))((s : (Form) -> Bool)) == (terms(functions(s)), Fn, (p : Num) => (zs : List[Term]) => ∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(C) == terms(functions(s)) && Fun(C) == Fn && (∀ v : (Num) -> Term, ∀ p : Form, IN(p, s) && valuation(C, v) → holds(C, v, p)) → Pred(C, p, zs))")))
+  thm_store.set("iminmodel", @pair.new_definition(@term_syntax.parse_term("(iminmodel : ((Form) -> Bool) -> ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool))((s : (Form) -> Bool)) == (terms(functions(s)), Fn, (p : Num) => (zs : List[Term]) => ∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(C) == terms(functions(s)) && Fun(C) == Fn && (∀ v : (Num) -> Term, ∀ p : Form, IN(p, s) && valuation(C, v) → holds(C, v, p)) → Pred(C, p, zs))")))
 }
-
-///|
-let iminmodel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iminmodel")
 
 ///|
 /// `iminmodel`
 pub fn iminmodel() -> @kernel.Thm {
-  iminmodel_c.get()
+  thm_store.get("iminmodel")
 }
 
 ///|
@@ -1370,16 +1289,13 @@ fn step_27() -> Unit raise {
   let t759 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(p : Num)"), t758]))
   let t757 = @simp.rewrite_tac(@list.List([@resolution.atom_v1(), @theorems.left_imp_exists_thm()]))
   let t783 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t757), t759), t763), t764), @tactics.ap_term_tac), t766), t767), t768), t769), @tactics.strip_tac), t772), t774), t775), t777), t778), t780), t781), t782)
-  iminmodel_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Term, ∀ s : (Form) -> Bool, atom(p) → holds(iminmodel(s), v, p) == (∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(C) == terms(functions(s)) && Fun(C) == Fn && (∀ v : (Num) -> Term, ∀ q : Form, IN(q, s) && valuation(C, v) → holds(C, v, q)) → holds(C, v, p))"), t783))
+  thm_store.set("IMINMODEL_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ v : (Num) -> Term, ∀ s : (Form) -> Bool, atom(p) → holds(iminmodel(s), v, p) == (∀ C : ((Term) -> Bool, (Num, List[Term]) -> Term, (Num, List[Term]) -> Bool), Dom(C) == terms(functions(s)) && Fun(C) == Fn && (∀ v : (Num) -> Term, ∀ q : Form, IN(q, s) && valuation(C, v) → holds(C, v, q)) → holds(C, v, p))"), t783))
 }
-
-///|
-let iminmodel_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMINMODEL_MINIMAL")
 
 ///|
 /// `IMINMODEL_MINIMAL`
 pub fn iminmodel_minimal() -> @kernel.Thm {
-  iminmodel_minimal_c.get()
+  thm_store.get("IMINMODEL_MINIMAL")
 }
 
 ///|
@@ -1482,16 +1398,13 @@ fn step_28() -> Unit raise {
   let t785 = @simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()]))
   let t784 = @simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()]))
   let t860 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t784), t785), t786), @tactics.disch_tac), t790), t791), t795), t796), t807), t809), t810), @tactics.strip_tac), t811), t812), @tactics.disch_tac), t813), t814), t815), t816), t817), t818), t819), @tactics.disch_tac), t823), t838), t839), t840), t841), t844), t845), t849), t856), t857), t858), t859)
-  iminmodel_model_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) → (∀ v : (Num) -> Term, ∀ p : (Form) -> Bool, IN(p, s) && (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, interp(p)))"), t860))
+  thm_store.set("IMINMODEL_MODEL", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) → (∀ v : (Num) -> Term, ∀ p : (Form) -> Bool, IN(p, s) && (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, interp(p)))"), t860))
 }
-
-///|
-let iminmodel_model_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMINMODEL_MODEL")
 
 ///|
 /// `IMINMODEL_MODEL`
 pub fn iminmodel_model() -> @kernel.Thm {
-  iminmodel_model_c.get()
+  thm_store.get("IMINMODEL_MODEL")
 }
 
 ///|
@@ -1513,52 +1426,40 @@ fn step_29() -> Unit raise {
   }))
   let t861 = @tactics.repeat_tac(@tactics.gen_tac)
   let t872 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@fol.interpretation(), iminmodel(), @fol.language(), @fol.dom_def()]))), t861), t868), t869), t870), t871)
-  iminmodel_interpretation_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Form) -> Bool, interpretation(language(s), iminmodel(s))"), t872))
+  thm_store.set("IMINMODEL_INTERPRETATION", @tactics.prove(@term_syntax.parse_term("∀ s : (Form) -> Bool, interpretation(language(s), iminmodel(s))"), t872))
 }
-
-///|
-let iminmodel_interpretation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMINMODEL_INTERPRETATION")
 
 ///|
 /// `IMINMODEL_INTERPRETATION`
 pub fn iminmodel_interpretation() -> @kernel.Thm {
-  iminmodel_interpretation_c.get()
+  thm_store.get("IMINMODEL_INTERPRETATION")
 }
-
-///|
-let ibackchain_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ibackchain_RULES")
 
 ///|
 /// `ibackchain_RULES`
 pub fn ibackchain_rules() -> @kernel.Thm {
-  ibackchain_rules_c.get()
+  thm_store.get("ibackchain_RULES")
 }
-
-///|
-let ibackchain_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ibackchain_INDUCT")
 
 ///|
 /// `ibackchain_INDUCT`
 pub fn ibackchain_induct() -> @kernel.Thm {
-  ibackchain_induct_c.get()
+  thm_store.get("ibackchain_INDUCT")
 }
-
-///|
-let ibackchain_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ibackchain_CASES")
 
 ///|
 /// `ibackchain_CASES`
 pub fn ibackchain_cases() -> @kernel.Thm {
-  ibackchain_cases_c.get()
+  thm_store.get("ibackchain_CASES")
 }
 
 ///|
 /// ibackchain_RULES, ibackchain_INDUCT, ibackchain_CASES
 fn step_30() -> Unit raise {
   let (ibackchain_rules, ibackchain_induct, ibackchain_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("∀ cl : (Form) -> Bool, ∀ i : (Num) -> Term, ∀ ns : List[Num], IN(cl, (s : ((Form) -> Bool) -> Bool)) && (∀ x : Num, IN(i(x), terms(functions(IMAGE(interp, s))))) && ALL2((ibackchain : (((Form) -> Bool) -> Bool, Num, Form) -> Bool)(s), ns, MAP(formsubst(i), hypotheses(cl))) → ibackchain(s, ITLIST(op_plus, ns, 1), formsubst(i, conclusion(cl)))"))
-  ibackchain_rules_c.set(ibackchain_rules)
-  ibackchain_induct_c.set(ibackchain_induct)
-  ibackchain_cases_c.set(ibackchain_cases)
+  thm_store.set("ibackchain_RULES", ibackchain_rules)
+  thm_store.set("ibackchain_INDUCT", ibackchain_induct)
+  thm_store.set("ibackchain_CASES", ibackchain_cases)
 }
 
 ///|
@@ -1667,16 +1568,13 @@ fn step_31() -> Unit raise {
   let t874 = @tactics.match_mp_tac(ibackchain_induct())
   let t873 = @simp.once_rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t955 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.gen_tac), t873), t874), t875), t878), t879), t880), @tactics.strip_tac), @tactics.disch_tac), t886), t893), t894), t901), t902), t906), t907), t918), t919), @tactics.strip_tac), t920), t921), t922), t923), @tactics.conj_tac), t948), t949), t950), t951), t952), t953), t954)
-  ibackchain_sound_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) → (∀ v : (Num) -> Term, ∀ n : Num, ∀ p : Form, ibackchain(s, n, p) && (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, p))"), t955))
+  thm_store.set("IBACKCHAIN_SOUND", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) → (∀ v : (Num) -> Term, ∀ n : Num, ∀ p : Form, ibackchain(s, n, p) && (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, p))"), t955))
 }
-
-///|
-let ibackchain_sound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IBACKCHAIN_SOUND")
 
 ///|
 /// `IBACKCHAIN_SOUND`
 pub fn ibackchain_sound() -> @kernel.Thm {
-  ibackchain_sound_c.get()
+  thm_store.get("IBACKCHAIN_SOUND")
 }
 
 ///|
@@ -1908,32 +1806,26 @@ fn step_32() -> Unit raise {
     }
   }))
   let t1133 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t962), t969), t972), t979), @tactics.ants_tac), t980), t987), t988), t996), t1000), t1001), t1002), @tactics.conj_tac), t1011), t1012), t1013), t1020), t1028), t1032), t1033), t1044), t1045), @tactics.strip_tac), t1046), t1047), t1048), t1049), t1050), t1051), t1052), t1056), t1071), t1075), t1086), t1090), t1093), t1094), t1095), @tactics.conj_tac), t1123), t1126), t1127), t1128), t1129), t1130), t1131), t1132)
-  ibackchain_complete_c.set(@tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) && atom((p : Form)) && (∀ v : (Num) -> Term, (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, p)) → (∃ n : Num, ibackchain(s, n, p))"), t1133))
+  thm_store.set("IBACKCHAIN_COMPLETE", @tactics.prove(@term_syntax.parse_term("(∀ cl : (Form) -> Bool, IN(cl, (s : ((Form) -> Bool) -> Bool)) → definite(cl)) && atom((p : Form)) && (∀ v : (Num) -> Term, (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, p)) → (∃ n : Num, ibackchain(s, n, p))"), t1133))
 }
-
-///|
-let ibackchain_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IBACKCHAIN_COMPLETE")
 
 ///|
 /// `IBACKCHAIN_COMPLETE`
 pub fn ibackchain_complete() -> @kernel.Thm {
-  ibackchain_complete_c.get()
+  thm_store.get("IBACKCHAIN_COMPLETE")
 }
 
 ///|
 /// IBACKCHAIN_MINIMAL
 fn step_33() -> Unit raise {
   let t1134 = @meson.meson_tac(@list.List([ibackchain_sound(), ibackchain_complete()]))
-  ibackchain_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : ((Form) -> Bool) -> Bool, ∀ p : Form, (∀ cl : (Form) -> Bool, IN(cl, s) → definite(cl)) && atom(p) → (∀ v : (Num) -> Term, (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, p)) == (∃ n : Num, ibackchain(s, n, p))"), t1134))
+  thm_store.set("IBACKCHAIN_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ s : ((Form) -> Bool) -> Bool, ∀ p : Form, (∀ cl : (Form) -> Bool, IN(cl, s) → definite(cl)) && atom(p) → (∀ v : (Num) -> Term, (∀ x : Num, IN(v(x), terms(functions(IMAGE(interp, s))))) → holds(iminmodel(IMAGE(interp, s)), v, p)) == (∃ n : Num, ibackchain(s, n, p))"), t1134))
 }
-
-///|
-let ibackchain_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IBACKCHAIN_MINIMAL")
 
 ///|
 /// `IBACKCHAIN_MINIMAL`
 pub fn ibackchain_minimal() -> @kernel.Thm {
-  ibackchain_minimal_c.get()
+  thm_store.get("IBACKCHAIN_MINIMAL")
 }
 
 ///|

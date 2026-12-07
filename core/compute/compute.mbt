@@ -1,6 +1,9 @@
 // Translated from upstream compute.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("compute")
+
+///|
 /// `with_flag`
 fn[TA, TB, TC] with_flag(
   x1 : (Ref[TB], TB),
@@ -1978,18 +1981,13 @@ fn step_12() -> Unit raise {
       @theorems.eq_clauses(),
     ]),
   )
-  bool_redns_c.set(t191.prepend(strictify_thm(@pair.let_def())))
+  thm_store.set_list("bool_redns", t191.prepend(strictify_thm(@pair.let_def())))
 }
-
-///|
-let bool_redns_c : @lib.Cell[@list.List[@kernel.Thm]] = @lib.Cell::new(
-  "bool_redns",
-)
 
 ///|
 /// `bool_redns`
 fn bool_redns() -> @list.List[@kernel.Thm] {
-  bool_redns_c.get()
+  thm_store.get_list("bool_redns")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Rqe/rqe_tactics_ext.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Rqe/rqe_tactics_ext")
+
+///|
 /// labels_flag
 fn step_1() -> Unit {
   labels_flag_c.set(Ref::{ val: false })
@@ -336,16 +339,13 @@ pub fn claim(x48 : @kernel.Term) -> (((@list.List[(String, @kernel.Thm)], @kerne
 ///|
 /// lem
 fn step_4() -> Unit raise {
-  lem_c.set(@class.taut(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == ((a → b) && (b → a))")))
+  thm_store.set("lem", @class.taut(@term_syntax.parse_term("((a : Bool) == (b : Bool)) == ((a → b) && (b → a))")))
 }
-
-///|
-let lem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lem")
 
 ///|
 /// `lem`
 pub fn lem() -> @kernel.Thm {
-  lem_c.get()
+  thm_store.get("lem")
 }
 
 ///|

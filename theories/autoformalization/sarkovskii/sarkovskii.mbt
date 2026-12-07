@@ -1,64 +1,55 @@
 // Translated from upstream Autoformalization/sarkovskii.ml; edit this file directly.
 
 ///|
-/// periodic_point
-fn step_1() -> Unit raise {
-  periodic_point_c.set(@pair.new_definition(@term_syntax.parse_term("(periodic_point : ((A) -> A, Num, A) -> Bool)((f : (A) -> A), (n : Num), (x : A)) == (ITER(n, f, x) == x)")))
-}
+let thm_store : @theory.Store = @theory.store("Autoformalization/sarkovskii")
 
 ///|
-let periodic_point_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("periodic_point")
+/// periodic_point
+fn step_1() -> Unit raise {
+  thm_store.set("periodic_point", @pair.new_definition(@term_syntax.parse_term("(periodic_point : ((A) -> A, Num, A) -> Bool)((f : (A) -> A), (n : Num), (x : A)) == (ITER(n, f, x) == x)")))
+}
 
 ///|
 /// `periodic_point`
 pub fn periodic_point() -> @kernel.Thm {
-  periodic_point_c.get()
+  thm_store.get("periodic_point")
 }
 
 ///|
 /// minimal_period
 fn step_2() -> Unit raise {
-  minimal_period_c.set(@pair.new_definition(@term_syntax.parse_term("(minimal_period : ((A) -> A, Num, A) -> Bool)((f : (A) -> A), (n : Num), (x : A)) == (0 < n && periodic_point(f, n, x) && (∀ m : Num, 0 < m && m < n → !periodic_point(f, m, x)))")))
+  thm_store.set("minimal_period", @pair.new_definition(@term_syntax.parse_term("(minimal_period : ((A) -> A, Num, A) -> Bool)((f : (A) -> A), (n : Num), (x : A)) == (0 < n && periodic_point(f, n, x) && (∀ m : Num, 0 < m && m < n → !periodic_point(f, m, x)))")))
 }
-
-///|
-let minimal_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("minimal_period")
 
 ///|
 /// `minimal_period`
 pub fn minimal_period() -> @kernel.Thm {
-  minimal_period_c.get()
+  thm_store.get("minimal_period")
 }
 
 ///|
 /// has_period
 fn step_3() -> Unit raise {
-  has_period_c.set(@pair.new_definition(@term_syntax.parse_term("(has_period : ((A) -> A, Num) -> Bool)((f : (A) -> A), (n : Num)) == (∃ x : A, minimal_period(f, n, x))")))
+  thm_store.set("has_period", @pair.new_definition(@term_syntax.parse_term("(has_period : ((A) -> A, Num) -> Bool)((f : (A) -> A), (n : Num)) == (∃ x : A, minimal_period(f, n, x))")))
 }
-
-///|
-let has_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_period")
 
 ///|
 /// `has_period`
 pub fn has_period() -> @kernel.Thm {
-  has_period_c.get()
+  thm_store.get("has_period")
 }
 
 ///|
 /// PERIODIC_POINT_0
 fn step_4() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([periodic_point(), @iter.iter()]))
-  periodic_point_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ x : A, periodic_point(f, 0, x)"), t1))
+  thm_store.set("PERIODIC_POINT_0", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ x : A, periodic_point(f, 0, x)"), t1))
 }
-
-///|
-let periodic_point_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_0")
 
 ///|
 /// `PERIODIC_POINT_0`
 pub fn periodic_point_0() -> @kernel.Thm {
-  periodic_point_0_c.get()
+  thm_store.get("PERIODIC_POINT_0")
 }
 
 ///|
@@ -66,16 +57,13 @@ pub fn periodic_point_0() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t2 = @meson.meson_tac(@list.List([@iter.iter_fixpoint(), @iter.iter_mul()]))
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([periodic_point()])), t2)
-  periodic_point_multiple_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, periodic_point(f, n, x) → periodic_point(f, m * n, x)"), t3))
+  thm_store.set("PERIODIC_POINT_MULTIPLE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, periodic_point(f, n, x) → periodic_point(f, m * n, x)"), t3))
 }
-
-///|
-let periodic_point_multiple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_MULTIPLE")
 
 ///|
 /// `PERIODIC_POINT_MULTIPLE`
 pub fn periodic_point_multiple() -> @kernel.Thm {
-  periodic_point_multiple_c.get()
+  thm_store.get("PERIODIC_POINT_MULTIPLE")
 }
 
 ///|
@@ -91,16 +79,13 @@ fn step_6() -> Unit raise {
   })
   let t4 = @tactics.repeat_tac(@tactics.strip_tac)
   let t11 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([periodic_point()])), t4), t8), t10)
-  periodic_point_iter_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, periodic_point(f, n, x) → ITER(n + m, f, x) == ITER(m, f, x)"), t11))
+  thm_store.set("PERIODIC_POINT_ITER_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, periodic_point(f, n, x) → ITER(n + m, f, x) == ITER(m, f, x)"), t11))
 }
-
-///|
-let periodic_point_iter_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_ITER_ADD")
 
 ///|
 /// `PERIODIC_POINT_ITER_ADD`
 pub fn periodic_point_iter_add() -> @kernel.Thm {
-  periodic_point_iter_add_c.get()
+  thm_store.get("PERIODIC_POINT_ITER_ADD")
 }
 
 ///|
@@ -110,16 +95,13 @@ fn step_7() -> Unit raise {
   let t13 = @tactics.match_mp_tac(periodic_point_iter_add())
   let t12 = @tactics.repeat_tac(@tactics.strip_tac)
   let t15 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([periodic_point(), @iter.iter_add()])), t12), t13), t14)
-  periodic_point_iterate_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, periodic_point(f, n, x) → periodic_point(f, n, ITER(i, f, x))"), t15))
+  thm_store.set("PERIODIC_POINT_ITERATE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, periodic_point(f, n, x) → periodic_point(f, n, ITER(i, f, x))"), t15))
 }
-
-///|
-let periodic_point_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_ITERATE")
 
 ///|
 /// `PERIODIC_POINT_ITERATE`
 pub fn periodic_point_iterate() -> @kernel.Thm {
-  periodic_point_iterate_c.get()
+  thm_store.get("PERIODIC_POINT_ITERATE")
 }
 
 ///|
@@ -207,16 +189,13 @@ fn step_8() -> Unit raise {
   }), t25), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t30), t48), t53), t71), t72), t73])
   let t16 = @theorems.intro_tac("positive periodx periody")
   let t75 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t16), @tactics.eq_tac), t74)
-  periodic_points_image_inj_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ y : A, 0 < n && periodic_point(f, n, x) && periodic_point(f, n, y) → (f(x) == f(y)) == (x == y)"), t75))
+  thm_store.set("PERIODIC_POINTS_IMAGE_INJ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ y : A, 0 < n && periodic_point(f, n, x) && periodic_point(f, n, y) → (f(x) == f(y)) == (x == y)"), t75))
 }
-
-///|
-let periodic_points_image_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINTS_IMAGE_INJ")
 
 ///|
 /// `PERIODIC_POINTS_IMAGE_INJ`
 pub fn periodic_points_image_inj() -> @kernel.Thm {
-  periodic_points_image_inj_c.get()
+  thm_store.get("PERIODIC_POINTS_IMAGE_INJ")
 }
 
 ///|
@@ -265,32 +244,26 @@ fn step_9() -> Unit raise {
   }), t81), t82), t83), t87), @tactics.ants_tac), t105), t106), t107)
   let t109 = @list.List([@simp.simp_tac(@list.List([@iter.iter()])), t108])
   let t110 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t109)
-  periodic_points_iter_inj_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ k : Num, ∀ x : A, ∀ y : A, 0 < n && periodic_point(f, n, x) && periodic_point(f, n, y) → (ITER(k, f, x) == ITER(k, f, y)) == (x == y)"), t110))
+  thm_store.set("PERIODIC_POINTS_ITER_INJ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ k : Num, ∀ x : A, ∀ y : A, 0 < n && periodic_point(f, n, x) && periodic_point(f, n, y) → (ITER(k, f, x) == ITER(k, f, y)) == (x == y)"), t110))
 }
-
-///|
-let periodic_points_iter_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINTS_ITER_INJ")
 
 ///|
 /// `PERIODIC_POINTS_ITER_INJ`
 pub fn periodic_points_iter_inj() -> @kernel.Thm {
-  periodic_points_iter_inj_c.get()
+  thm_store.get("PERIODIC_POINTS_ITER_INJ")
 }
 
 ///|
 /// PERIODIC_POINT_ITER
 fn step_10() -> Unit raise {
   let t111 = @simp.rewrite_tac(@list.List([periodic_point(), @iter.iter_mul()]))
-  periodic_point_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ k : Num, ∀ m : Num, ∀ x : A, periodic_point(ITER(k, f), m, x) == periodic_point(f, m * k, x)"), t111))
+  thm_store.set("PERIODIC_POINT_ITER", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ k : Num, ∀ m : Num, ∀ x : A, periodic_point(ITER(k, f), m, x) == periodic_point(f, m * k, x)"), t111))
 }
-
-///|
-let periodic_point_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_ITER")
 
 ///|
 /// `PERIODIC_POINT_ITER`
 pub fn periodic_point_iter() -> @kernel.Thm {
-  periodic_point_iter_c.get()
+  thm_store.get("PERIODIC_POINT_ITER")
 }
 
 ///|
@@ -316,16 +289,13 @@ fn step_11() -> Unit raise {
   let t112 = @term_syntax.parse_term("(n : Num)")
   let t113 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(m : Num)"), t112]), @arith.division()))
   let t128 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t113), @tactics.ants_tac), t114), t118), t120), t122), @tactics.conj_tac), t127)
-  periodic_point_iter_mod_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, 0 < n && periodic_point(f, n, x) → ITER(m, f, x) == ITER(MOD(m, n), f, x)"), t128))
+  thm_store.set("PERIODIC_POINT_ITER_MOD", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, 0 < n && periodic_point(f, n, x) → ITER(m, f, x) == ITER(MOD(m, n), f, x)"), t128))
 }
-
-///|
-let periodic_point_iter_mod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_ITER_MOD")
 
 ///|
 /// `PERIODIC_POINT_ITER_MOD`
 pub fn periodic_point_iter_mod() -> @kernel.Thm {
-  periodic_point_iter_mod_c.get()
+  thm_store.get("PERIODIC_POINT_ITER_MOD")
 }
 
 ///|
@@ -352,16 +322,13 @@ fn step_12() -> Unit raise {
   })
   let t129 = @tactics.repeat_tac(@tactics.strip_tac)
   let t145 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([periodic_point()])), t129), t133), t135), t136), t137), t141), t144)
-  periodic_point_iter_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, ∀ j : Num, periodic_point(f, n, x) && i <= j && j <= n && ITER(i, f, x) == ITER(j, f, x) → periodic_point(f, j - i, x)"), t145))
+  thm_store.set("PERIODIC_POINT_ITER_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, ∀ j : Num, periodic_point(f, n, x) && i <= j && j <= n && ITER(i, f, x) == ITER(j, f, x) → periodic_point(f, j - i, x)"), t145))
 }
-
-///|
-let periodic_point_iter_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_ITER_EQ")
 
 ///|
 /// `PERIODIC_POINT_ITER_EQ`
 pub fn periodic_point_iter_eq() -> @kernel.Thm {
-  periodic_point_iter_eq_c.get()
+  thm_store.get("PERIODIC_POINT_ITER_EQ")
 }
 
 ///|
@@ -506,32 +473,26 @@ fn step_13() -> Unit raise {
   let t254 = @list.List([@tactics.thenl(@tactics.then_tac(@theorems.intro_tac("positive period least"), @tactics.conj_tac), t218), t253])
   let t146 = @simp.rewrite_tac(@list.List([minimal_period()]))
   let t255 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t146), @tactics.eq_tac), t254)
-  minimal_period_divisibility_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) == (0 < n && (∀ m : Num, periodic_point(f, m, x) == divides(n, m)))"), t255))
+  thm_store.set("MINIMAL_PERIOD_DIVISIBILITY", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) == (0 < n && (∀ m : Num, periodic_point(f, m, x) == divides(n, m)))"), t255))
 }
-
-///|
-let minimal_period_divisibility_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_DIVISIBILITY")
 
 ///|
 /// `MINIMAL_PERIOD_DIVISIBILITY`
 pub fn minimal_period_divisibility() -> @kernel.Thm {
-  minimal_period_divisibility_c.get()
+  thm_store.get("MINIMAL_PERIOD_DIVISIBILITY")
 }
 
 ///|
 /// MINIMAL_PERIOD_POS
 fn step_14() -> Unit raise {
   let t256 = @simp.simp_tac(@list.List([minimal_period()]))
-  minimal_period_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) → 0 < n"), t256))
+  thm_store.set("MINIMAL_PERIOD_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) → 0 < n"), t256))
 }
-
-///|
-let minimal_period_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_POS")
 
 ///|
 /// `MINIMAL_PERIOD_POS`
 pub fn minimal_period_pos() -> @kernel.Thm {
-  minimal_period_pos_c.get()
+  thm_store.get("MINIMAL_PERIOD_POS")
 }
 
 ///|
@@ -548,48 +509,39 @@ fn step_15() -> Unit raise {
   }))
   let t257 = @simp.rewrite_tac(@list.List([has_period()]))
   let t264 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t257), t263)
-  has_period_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, has_period(f, n) → 0 < n"), t264))
+  thm_store.set("HAS_PERIOD_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, has_period(f, n) → 0 < n"), t264))
 }
-
-///|
-let has_period_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_POS")
 
 ///|
 /// `HAS_PERIOD_POS`
 pub fn has_period_pos() -> @kernel.Thm {
-  has_period_pos_c.get()
+  thm_store.get("HAS_PERIOD_POS")
 }
 
 ///|
 /// MINIMAL_PERIOD_PERIODIC
 fn step_16() -> Unit raise {
   let t265 = @simp.simp_tac(@list.List([minimal_period()]))
-  minimal_period_periodic_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) → periodic_point(f, n, x)"), t265))
+  thm_store.set("MINIMAL_PERIOD_PERIODIC", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) → periodic_point(f, n, x)"), t265))
 }
-
-///|
-let minimal_period_periodic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_PERIODIC")
 
 ///|
 /// `MINIMAL_PERIOD_PERIODIC`
 pub fn minimal_period_periodic() -> @kernel.Thm {
-  minimal_period_periodic_c.get()
+  thm_store.get("MINIMAL_PERIOD_PERIODIC")
 }
 
 ///|
 /// MINIMAL_PERIOD_DIVIDES
 fn step_17() -> Unit raise {
   let t266 = @simp.simp_tac(@list.List([minimal_period_divisibility()]))
-  minimal_period_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, minimal_period(f, n, x) → periodic_point(f, m, x) == divides(n, m)"), t266))
+  thm_store.set("MINIMAL_PERIOD_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ m : Num, minimal_period(f, n, x) → periodic_point(f, m, x) == divides(n, m)"), t266))
 }
-
-///|
-let minimal_period_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_DIVIDES")
 
 ///|
 /// `MINIMAL_PERIOD_DIVIDES`
 pub fn minimal_period_divides() -> @kernel.Thm {
-  minimal_period_divides_c.get()
+  thm_store.get("MINIMAL_PERIOD_DIVIDES")
 }
 
 ///|
@@ -724,16 +676,13 @@ fn step_18() -> Unit raise {
     }
   })
   let t366 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t271), t272), @tactics.conj_tac), t365)
-  minimal_period_iterate_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ k : Num, minimal_period(f, n, x) → minimal_period(f, n, ITER(k, f, x))"), t366))
+  thm_store.set("MINIMAL_PERIOD_ITERATE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ k : Num, minimal_period(f, n, x) → minimal_period(f, n, ITER(k, f, x))"), t366))
 }
-
-///|
-let minimal_period_iterate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ITERATE")
 
 ///|
 /// `MINIMAL_PERIOD_ITERATE`
 pub fn minimal_period_iterate() -> @kernel.Thm {
-  minimal_period_iterate_c.get()
+  thm_store.get("MINIMAL_PERIOD_ITERATE")
 }
 
 ///|
@@ -767,16 +716,13 @@ fn step_19() -> Unit raise {
     }
   })
   let t390 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t370), t378), t382), t387), t389), @int.asm_arith_tac)
-  minimal_period_iter_inj_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, ∀ j : Num, minimal_period(f, n, x) && i <= j && j < n && ITER(i, f, x) == ITER(j, f, x) → i == j"), t390))
+  thm_store.set("MINIMAL_PERIOD_ITER_INJ_LE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, ∀ j : Num, minimal_period(f, n, x) && i <= j && j < n && ITER(i, f, x) == ITER(j, f, x) → i == j"), t390))
 }
-
-///|
-let minimal_period_iter_inj_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ITER_INJ_LE")
 
 ///|
 /// `MINIMAL_PERIOD_ITER_INJ_LE`
 pub fn minimal_period_iter_inj_le() -> @kernel.Thm {
-  minimal_period_iter_inj_le_c.get()
+  thm_store.get("MINIMAL_PERIOD_ITER_INJ_LE")
 }
 
 ///|
@@ -809,16 +755,13 @@ fn step_20() -> Unit raise {
   let t407 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (A) -> A)"), t394, t393, t392, t391]), minimal_period_iter_inj_le())), t395), t406])
   let t412 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.disch_tac, @class.asm_cases_tac(@term_syntax.parse_term("(i : Num) <= (j : Num)"))), t407), t411])
   let t413 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.eq_tac), t412)
-  minimal_period_iter_inj_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, ∀ j : Num, minimal_period(f, n, x) && i < n && j < n → (ITER(i, f, x) == ITER(j, f, x)) == (i == j)"), t413))
+  thm_store.set("MINIMAL_PERIOD_ITER_INJ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ i : Num, ∀ j : Num, minimal_period(f, n, x) && i < n && j < n → (ITER(i, f, x) == ITER(j, f, x)) == (i == j)"), t413))
 }
-
-///|
-let minimal_period_iter_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ITER_INJ")
 
 ///|
 /// `MINIMAL_PERIOD_ITER_INJ`
 pub fn minimal_period_iter_inj() -> @kernel.Thm {
-  minimal_period_iter_inj_c.get()
+  thm_store.get("MINIMAL_PERIOD_ITER_INJ")
 }
 
 ///|
@@ -826,16 +769,13 @@ pub fn minimal_period_iter_inj() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t414 = @meson.meson_tac(@list.List([@int.divides_antisym()]))
   let t415 = @tactics.then_tac(@simp.rewrite_tac(@list.List([minimal_period_divisibility()])), t414)
-  minimal_period_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ m : Num, ∀ n : Num, ∀ x : A, minimal_period(f, m, x) && minimal_period(f, n, x) → m == n"), t415))
+  thm_store.set("MINIMAL_PERIOD_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ m : Num, ∀ n : Num, ∀ x : A, minimal_period(f, m, x) && minimal_period(f, n, x) → m == n"), t415))
 }
-
-///|
-let minimal_period_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_UNIQUE")
 
 ///|
 /// `MINIMAL_PERIOD_UNIQUE`
 pub fn minimal_period_unique() -> @kernel.Thm {
-  minimal_period_unique_c.get()
+  thm_store.get("MINIMAL_PERIOD_UNIQUE")
 }
 
 ///|
@@ -871,16 +811,13 @@ fn step_22() -> Unit raise {
   let t417 = @term_syntax.parse_term("(f : (A) -> A)")
   let t418 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(op_eq : (A, A) -> Bool)"), t417, t416]), @iter.order_existence_iter()))
   let t442 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t418), @tactics.ants_tac), t419), t422), t423), t424), @tactics.conj_tac), t441)
-  periodic_point_imp_minimal_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ x : A, ∀ m : Num, 0 < m && periodic_point(f, m, x) → (∃ n : Num, divides(n, m) && minimal_period(f, n, x))"), t442))
+  thm_store.set("PERIODIC_POINT_IMP_MINIMAL_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ x : A, ∀ m : Num, 0 < m && periodic_point(f, m, x) → (∃ n : Num, divides(n, m) && minimal_period(f, n, x))"), t442))
 }
-
-///|
-let periodic_point_imp_minimal_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_IMP_MINIMAL_PERIOD")
 
 ///|
 /// `PERIODIC_POINT_IMP_MINIMAL_PERIOD`
 pub fn periodic_point_imp_minimal_period() -> @kernel.Thm {
-  periodic_point_imp_minimal_period_c.get()
+  thm_store.get("PERIODIC_POINT_IMP_MINIMAL_PERIOD")
 }
 
 ///|
@@ -926,16 +863,13 @@ fn step_23() -> Unit raise {
   })
   let t443 = @simp.rewrite_tac(@list.List([minimal_period_divisibility(), periodic_point_iter()]))
   let t474 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t443), t446), t450), t451), t455), t456), @tactics.conj_tac), t473)
-  minimal_period_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ k : Num, minimal_period(f, n, x) → minimal_period(ITER(k, f), DIV(n, gcd((n, k))), x)"), t474))
+  thm_store.set("MINIMAL_PERIOD_ITER", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ k : Num, minimal_period(f, n, x) → minimal_period(ITER(k, f), DIV(n, gcd((n, k))), x)"), t474))
 }
-
-///|
-let minimal_period_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ITER")
 
 ///|
 /// `MINIMAL_PERIOD_ITER`
 pub fn minimal_period_iter() -> @kernel.Thm {
-  minimal_period_iter_c.get()
+  thm_store.get("MINIMAL_PERIOD_ITER")
 }
 
 ///|
@@ -943,16 +877,13 @@ pub fn minimal_period_iter() -> @kernel.Thm {
 fn step_24() -> Unit raise {
   let t475 = @meson.meson_tac(@list.List([minimal_period_iter()]))
   let t476 = @tactics.then_tac(@simp.rewrite_tac(@list.List([has_period()])), t475)
-  has_period_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ k : Num, has_period(f, n) → has_period(ITER(k, f), DIV(n, gcd((n, k))))"), t476))
+  thm_store.set("HAS_PERIOD_ITER", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ k : Num, has_period(f, n) → has_period(ITER(k, f), DIV(n, gcd((n, k))))"), t476))
 }
-
-///|
-let has_period_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_ITER")
 
 ///|
 /// `HAS_PERIOD_ITER`
 pub fn has_period_iter() -> @kernel.Thm {
-  has_period_iter_c.get()
+  thm_store.get("HAS_PERIOD_ITER")
 }
 
 ///|
@@ -992,16 +923,13 @@ fn step_25() -> Unit raise {
     }
   })
   let t503 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t481), t486), t488), t493), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t496), t502), @int.asm_arith_tac)
-  divides_not_sub_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Num, ∀ m : Num, ∀ r : Num, divides(d, m) && 0 < r && r < d && r <= m → !divides(d, m - r)"), t503))
+  thm_store.set("DIVIDES_NOT_SUB", @tactics.prove(@term_syntax.parse_term("∀ d : Num, ∀ m : Num, ∀ r : Num, divides(d, m) && 0 < r && r < d && r <= m → !divides(d, m - r)"), t503))
 }
-
-///|
-let divides_not_sub_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVIDES_NOT_SUB")
 
 ///|
 /// `DIVIDES_NOT_SUB`
 pub fn divides_not_sub() -> @kernel.Thm {
-  divides_not_sub_c.get()
+  thm_store.get("DIVIDES_NOT_SUB")
 }
 
 ///|
@@ -1019,16 +947,13 @@ fn step_26() -> Unit raise {
     }
   })
   let t514 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t508), t511), @tactics.ants_tac), t513)
-  sub_not_divides_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ r : Num, 0 < r && 2 * r < m → !divides(m - r, m)"), t514))
+  thm_store.set("SUB_NOT_DIVIDES", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ r : Num, 0 < r && 2 * r < m → !divides(m - r, m)"), t514))
 }
-
-///|
-let sub_not_divides_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUB_NOT_DIVIDES")
 
 ///|
 /// `SUB_NOT_DIVIDES`
 pub fn sub_not_divides() -> @kernel.Thm {
-  sub_not_divides_c.get()
+  thm_store.get("SUB_NOT_DIVIDES")
 }
 
 ///|
@@ -1049,16 +974,13 @@ fn step_27() -> Unit raise {
   let t515 = @term_syntax.parse_term("CARD({(i : Num) | i < (n : Num)})")
   let t516 = @tactics.trans_tac(@theorems.eq_trans())(t515)
   let t529 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t516), @tactics.conj_tac), t528)
-  minimal_period_orbit_card_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) → CARD(IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n})) == n"), t529))
+  thm_store.set("MINIMAL_PERIOD_ORBIT_CARD", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, minimal_period(f, n, x) → CARD(IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n})) == n"), t529))
 }
-
-///|
-let minimal_period_orbit_card_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ORBIT_CARD")
 
 ///|
 /// `MINIMAL_PERIOD_ORBIT_CARD`
 pub fn minimal_period_orbit_card() -> @kernel.Thm {
-  minimal_period_orbit_card_c.get()
+  thm_store.get("MINIMAL_PERIOD_ORBIT_CARD")
 }
 
 ///|
@@ -1163,16 +1085,13 @@ fn step_28() -> Unit raise {
     }
   }))
   let t601 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t537), t538), t546), t550), t556), t560), t565), t570), t572), t577), t578), t583), t591), t592), @tactics.conj_tac), t600)
-  minimal_period_orbit_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ y : A, minimal_period(f, n, x) && IN(y, IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n})) → IN(f(y), IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}))"), t601))
+  thm_store.set("MINIMAL_PERIOD_ORBIT_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ y : A, minimal_period(f, n, x) && IN(y, IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n})) → IN(f(y), IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}))"), t601))
 }
-
-///|
-let minimal_period_orbit_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ORBIT_IMAGE")
 
 ///|
 /// `MINIMAL_PERIOD_ORBIT_IMAGE`
 pub fn minimal_period_orbit_image() -> @kernel.Thm {
-  minimal_period_orbit_image_c.get()
+  thm_store.get("MINIMAL_PERIOD_ORBIT_IMAGE")
 }
 
 ///|
@@ -1210,16 +1129,13 @@ fn step_29() -> Unit raise {
     }
   }))
   let t624 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t609), t610), t618), t619), t623)
-  minimal_period_orbit_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ y : A, minimal_period(f, n, x) && IN(y, IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n})) → minimal_period(f, n, y)"), t624))
+  thm_store.set("MINIMAL_PERIOD_ORBIT_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ n : Num, ∀ x : A, ∀ y : A, minimal_period(f, n, x) && IN(y, IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n})) → minimal_period(f, n, y)"), t624))
 }
-
-///|
-let minimal_period_orbit_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ORBIT_MINIMAL")
 
 ///|
 /// `MINIMAL_PERIOD_ORBIT_MINIMAL`
 pub fn minimal_period_orbit_minimal() -> @kernel.Thm {
-  minimal_period_orbit_minimal_c.get()
+  thm_store.get("MINIMAL_PERIOD_ORBIT_MINIMAL")
 }
 
 ///|
@@ -1274,16 +1190,13 @@ fn step_30() -> Unit raise {
   })
   let t625 = @simp.abbrev_tac(@term_syntax.parse_term("(s : (Real) -> Bool) == IMAGE((i : Num) => ITER(i, (f : (Real) -> Real), (x : Real)), {(i : Num) | i < (n : Num)})"))
   let t667 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t625), t629), t635), t636), @tactics.ants_tac), t637), t645), t646), t647), t648), @tactics.conj_tac), t666)
-  minimal_period_ordered_orbit_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ x : Real, minimal_period(f, n, x) → (∃ z : (Num) -> Real, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && IMAGE(z, {(i : Num) | i < n}) == IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}))"), t667))
+  thm_store.set("MINIMAL_PERIOD_ORDERED_ORBIT", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ x : Real, minimal_period(f, n, x) → (∃ z : (Num) -> Real, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && IMAGE(z, {(i : Num) | i < n}) == IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}))"), t667))
 }
-
-///|
-let minimal_period_ordered_orbit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ORDERED_ORBIT")
 
 ///|
 /// `MINIMAL_PERIOD_ORDERED_ORBIT`
 pub fn minimal_period_ordered_orbit() -> @kernel.Thm {
-  minimal_period_ordered_orbit_c.get()
+  thm_store.get("MINIMAL_PERIOD_ORDERED_ORBIT")
 }
 
 ///|
@@ -1320,16 +1233,13 @@ fn step_31() -> Unit raise {
   let t668 = @simp.asm_rewrite_tac(@list.List([]))
   let t691 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @class.asm_cases_tac(@term_syntax.parse_term("(i : Num) == (j : Num)"))), t668), t669), t686), t690])
   let t692 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.eq_tac), t691)
-  finite_strictly_increasing_inj_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : (Num) -> Real, ∀ n : Num, ∀ i : Num, ∀ j : Num, (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && i < n && j < n → (z(i) == z(j)) == (i == j)"), t692))
+  thm_store.set("FINITE_STRICTLY_INCREASING_INJ", @tactics.prove(@term_syntax.parse_term("∀ z : (Num) -> Real, ∀ n : Num, ∀ i : Num, ∀ j : Num, (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && i < n && j < n → (z(i) == z(j)) == (i == j)"), t692))
 }
-
-///|
-let finite_strictly_increasing_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_STRICTLY_INCREASING_INJ")
 
 ///|
 /// `FINITE_STRICTLY_INCREASING_INJ`
 pub fn finite_strictly_increasing_inj() -> @kernel.Thm {
-  finite_strictly_increasing_inj_c.get()
+  thm_store.get("FINITE_STRICTLY_INCREASING_INJ")
 }
 
 ///|
@@ -1404,16 +1314,13 @@ fn step_32() -> Unit raise {
   let t694 = @simp.abbrev_tac(@term_syntax.parse_term("(p : (Num) -> Num) == ((i : Num) => select((j : Num) => j < (n : Num) && (f : (Real) -> Real)((z : (Num) -> Real)(i)) == z(j)))"))
   let t693 = @theorems.intro_tac("minimal enum")
   let t745 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t693), t694), t695), t696), @tactics.disch_tac), t697), @tactics.beta_tac), t701), t744)
-  minimal_period_ordered_orbit_transition_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ x : Real, ∀ z : (Num) -> Real, minimal_period(f, n, x) && IMAGE(z, {(i : Num) | i < n}) == IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}) → (∃ p : (Num) -> Num, ∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i)))"), t745))
+  thm_store.set("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ x : Real, ∀ z : (Num) -> Real, minimal_period(f, n, x) && IMAGE(z, {(i : Num) | i < n}) == IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}) → (∃ p : (Num) -> Num, ∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i)))"), t745))
 }
-
-///|
-let minimal_period_ordered_orbit_transition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION")
 
 ///|
 /// `MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION`
 pub fn minimal_period_ordered_orbit_transition() -> @kernel.Thm {
-  minimal_period_ordered_orbit_transition_c.get()
+  thm_store.get("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION")
 }
 
 ///|
@@ -1469,16 +1376,13 @@ fn step_33() -> Unit raise {
     }
   })
   let t785 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t750), @nums.induct_tac), t784)
-  finite_orbit_transition_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ z : (Num) -> A, ∀ p : (Num) -> Num, ∀ n : Num, (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) → (∀ k : Num, ∀ i : Num, i < n → ITER(k, p, i) < n && ITER(k, f, z(i)) == z(ITER(k, p, i)))"), t785))
+  thm_store.set("FINITE_ORBIT_TRANSITION_ITER", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ z : (Num) -> A, ∀ p : (Num) -> Num, ∀ n : Num, (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) → (∀ k : Num, ∀ i : Num, i < n → ITER(k, p, i) < n && ITER(k, f, z(i)) == z(ITER(k, p, i)))"), t785))
 }
-
-///|
-let finite_orbit_transition_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_ORBIT_TRANSITION_ITER")
 
 ///|
 /// `FINITE_ORBIT_TRANSITION_ITER`
 pub fn finite_orbit_transition_iter() -> @kernel.Thm {
-  finite_orbit_transition_iter_c.get()
+  thm_store.get("FINITE_ORBIT_TRANSITION_ITER")
 }
 
 ///|
@@ -1591,47 +1495,38 @@ fn step_34() -> Unit raise {
   let t787 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t786 = @theorems.intro_tac("minimal ordered enum transition")
   let t872 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t786), t787), t792), t797), t803), t808), t813), t814), @tactics.conj_tac), t871)
-  minimal_period_ordered_orbit_transition_minimal_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ x : Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, minimal_period(f, n, x) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && IMAGE(z, {(i : Num) | i < n}) == IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) → (∀ i : Num, i < n → minimal_period(p, n, i))"), t872))
+  thm_store.set("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION_MINIMAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ x : Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, minimal_period(f, n, x) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && IMAGE(z, {(i : Num) | i < n}) == IMAGE((i : Num) => ITER(i, f, x), {(i : Num) | i < n}) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) → (∀ i : Num, i < n → minimal_period(p, n, i))"), t872))
 }
-
-///|
-let minimal_period_ordered_orbit_transition_minimal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION_MINIMAL")
 
 ///|
 /// `MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION_MINIMAL`
 pub fn minimal_period_ordered_orbit_transition_minimal() -> @kernel.Thm {
-  minimal_period_ordered_orbit_transition_minimal_c.get()
+  thm_store.get("MINIMAL_PERIOD_ORDERED_ORBIT_TRANSITION_MINIMAL")
 }
 
 ///|
 /// adjacent_interval_cover
 fn step_35() -> Unit raise {
-  adjacent_interval_cover_c.set(@pair.new_definition(@term_syntax.parse_term("(adjacent_interval_cover : ((Num) -> Num, Num, Num) -> Bool)((p : (Num) -> Num), (i : Num), (j : Num)) == (p(i) <= j && j + 1 <= p(i + 1) || p(i + 1) <= j && j + 1 <= p(i))")))
+  thm_store.set("adjacent_interval_cover", @pair.new_definition(@term_syntax.parse_term("(adjacent_interval_cover : ((Num) -> Num, Num, Num) -> Bool)((p : (Num) -> Num), (i : Num), (j : Num)) == (p(i) <= j && j + 1 <= p(i + 1) || p(i + 1) <= j && j + 1 <= p(i))")))
 }
-
-///|
-let adjacent_interval_cover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("adjacent_interval_cover")
 
 ///|
 /// `adjacent_interval_cover`
 pub fn adjacent_interval_cover() -> @kernel.Thm {
-  adjacent_interval_cover_c.get()
+  thm_store.get("adjacent_interval_cover")
 }
 
 ///|
 /// ADJACENT_INTERVAL_COVER_BOUND
 fn step_36() -> Unit raise {
   let t873 = @tactics.then_tac(@simp.rewrite_tac(@list.List([adjacent_interval_cover()])), @int.arith_tac)
-  adjacent_interval_cover_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, p(i) < n && p(i + 1) < n && adjacent_interval_cover(p, i, j) → j + 1 < n"), t873))
+  thm_store.set("ADJACENT_INTERVAL_COVER_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, p(i) < n && p(i + 1) < n && adjacent_interval_cover(p, i, j) → j + 1 < n"), t873))
 }
-
-///|
-let adjacent_interval_cover_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_COVER_BOUND")
 
 ///|
 /// `ADJACENT_INTERVAL_COVER_BOUND`
 pub fn adjacent_interval_cover_bound() -> @kernel.Thm {
-  adjacent_interval_cover_bound_c.get()
+  thm_store.get("ADJACENT_INTERVAL_COVER_BOUND")
 }
 
 ///|
@@ -1639,32 +1534,26 @@ pub fn adjacent_interval_cover_bound() -> @kernel.Thm {
 fn step_37() -> Unit raise {
   let t874 = @simp.rewrite_tac(@list.List([adjacent_interval_cover(), @arith.min(), @arith.max()]))
   let t875 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t874), @class.cond_cases_tac), @int.asm_arith_tac)
-  adjacent_interval_cover_minmax_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, ∀ j : Num, adjacent_interval_cover(p, i, j) == (MIN(p(i), p(i + 1)) <= j && j < MAX(p(i), p(i + 1)))"), t875))
+  thm_store.set("ADJACENT_INTERVAL_COVER_MINMAX", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, ∀ j : Num, adjacent_interval_cover(p, i, j) == (MIN(p(i), p(i + 1)) <= j && j < MAX(p(i), p(i + 1)))"), t875))
 }
-
-///|
-let adjacent_interval_cover_minmax_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_COVER_MINMAX")
 
 ///|
 /// `ADJACENT_INTERVAL_COVER_MINMAX`
 pub fn adjacent_interval_cover_minmax() -> @kernel.Thm {
-  adjacent_interval_cover_minmax_c.get()
+  thm_store.get("ADJACENT_INTERVAL_COVER_MINMAX")
 }
 
 ///|
 /// ADJACENT_INTERVAL_COVER_CONVEX
 fn step_38() -> Unit raise {
   let t876 = @tactics.then_tac(@simp.rewrite_tac(@list.List([adjacent_interval_cover_minmax()])), @int.arith_tac)
-  adjacent_interval_cover_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, ∀ j : Num, ∀ k : Num, ∀ l : Num, adjacent_interval_cover(p, i, j) && adjacent_interval_cover(p, i, k) && j <= l && l <= k → adjacent_interval_cover(p, i, l)"), t876))
+  thm_store.set("ADJACENT_INTERVAL_COVER_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, ∀ j : Num, ∀ k : Num, ∀ l : Num, adjacent_interval_cover(p, i, j) && adjacent_interval_cover(p, i, k) && j <= l && l <= k → adjacent_interval_cover(p, i, l)"), t876))
 }
-
-///|
-let adjacent_interval_cover_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_COVER_CONVEX")
 
 ///|
 /// `ADJACENT_INTERVAL_COVER_CONVEX`
 pub fn adjacent_interval_cover_convex() -> @kernel.Thm {
-  adjacent_interval_cover_convex_c.get()
+  thm_store.get("ADJACENT_INTERVAL_COVER_CONVEX")
 }
 
 ///|
@@ -1744,16 +1633,13 @@ fn step_39() -> Unit raise {
       s879(x880)
     }
   }), t926), t927), @tactics.strip_tac), t929), t933), t940), t941)
-  adjacent_interval_cover_between_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ j : Num, a < b && (p(a) <= j && j < p(b) || p(b) <= j && j < p(a)) → (∃ i : Num, a <= i && i < b && adjacent_interval_cover(p, i, j))"), t942))
+  thm_store.set("ADJACENT_INTERVAL_COVER_BETWEEN", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ j : Num, a < b && (p(a) <= j && j < p(b) || p(b) <= j && j < p(a)) → (∃ i : Num, a <= i && i < b && adjacent_interval_cover(p, i, j))"), t942))
 }
-
-///|
-let adjacent_interval_cover_between_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_COVER_BETWEEN")
 
 ///|
 /// `ADJACENT_INTERVAL_COVER_BETWEEN`
 pub fn adjacent_interval_cover_between() -> @kernel.Thm {
-  adjacent_interval_cover_between_c.get()
+  thm_store.get("ADJACENT_INTERVAL_COVER_BETWEEN")
 }
 
 ///|
@@ -1805,16 +1691,13 @@ fn step_40() -> Unit raise {
   let t945 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(a : Num)")), t944), @tactics.all_tac])
   let t943 = @class.asm_cases_tac(@term_syntax.parse_term("adjacent_interval_cover((p : (Num) -> Num), (a : Num), (l : Num))"))
   let t982 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t943), t945), t946), t948), t949), t953), t954), t958), t962), t972), t976), @tactics.ants_tac), t979), t980), t981), @int.asm_arith_tac)
-  adjacent_interval_cover_range_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ j : Num, ∀ k : Num, ∀ l : Num, a <= b && adjacent_interval_cover(p, a, j) && adjacent_interval_cover(p, b, k) && j <= l && l <= k → (∃ h : Num, a <= h && h <= b && adjacent_interval_cover(p, h, l))"), t982))
+  thm_store.set("ADJACENT_INTERVAL_COVER_RANGE", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ j : Num, ∀ k : Num, ∀ l : Num, a <= b && adjacent_interval_cover(p, a, j) && adjacent_interval_cover(p, b, k) && j <= l && l <= k → (∃ h : Num, a <= h && h <= b && adjacent_interval_cover(p, h, l))"), t982))
 }
-
-///|
-let adjacent_interval_cover_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_COVER_RANGE")
 
 ///|
 /// `ADJACENT_INTERVAL_COVER_RANGE`
 pub fn adjacent_interval_cover_range() -> @kernel.Thm {
-  adjacent_interval_cover_range_c.get()
+  thm_store.get("ADJACENT_INTERVAL_COVER_RANGE")
 }
 
 ///|
@@ -1866,32 +1749,26 @@ fn step_41() -> Unit raise {
   let t985 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(a : Num)")), t984), @tactics.all_tac])
   let t983 = @class.asm_cases_tac(@term_syntax.parse_term("adjacent_interval_cover((p : (Num) -> Num), (a : Num), (l : Num))"))
   let t1022 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t983), t985), t986), t988), t989), t993), t994), t998), t1002), t1012), t1016), @tactics.ants_tac), t1019), t1020), t1021), @int.asm_arith_tac)
-  adjacent_interval_cover_range_reverse_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ j : Num, ∀ k : Num, ∀ l : Num, a <= b && adjacent_interval_cover(p, a, j) && adjacent_interval_cover(p, b, k) && k <= l && l <= j → (∃ h : Num, a <= h && h <= b && adjacent_interval_cover(p, h, l))"), t1022))
+  thm_store.set("ADJACENT_INTERVAL_COVER_RANGE_REVERSE", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ a : Num, ∀ b : Num, ∀ j : Num, ∀ k : Num, ∀ l : Num, a <= b && adjacent_interval_cover(p, a, j) && adjacent_interval_cover(p, b, k) && k <= l && l <= j → (∃ h : Num, a <= h && h <= b && adjacent_interval_cover(p, h, l))"), t1022))
 }
-
-///|
-let adjacent_interval_cover_range_reverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_COVER_RANGE_REVERSE")
 
 ///|
 /// `ADJACENT_INTERVAL_COVER_RANGE_REVERSE`
 pub fn adjacent_interval_cover_range_reverse() -> @kernel.Thm {
-  adjacent_interval_cover_range_reverse_c.get()
+  thm_store.get("ADJACENT_INTERVAL_COVER_RANGE_REVERSE")
 }
 
 ///|
 /// adjacent_interval_reachable
 fn step_42() -> Unit raise {
   let t1023 = @term_syntax.parse_term("(adjacent_interval_reachable : ((Num) -> Num, Num, Num, Num) -> Bool)((p : (Num) -> Num), 0, (i : Num), (j : Num)) == (j == i) && (∀ k : Num, adjacent_interval_reachable(p, SUC(k), i, j) == (∃ h : Num, adjacent_interval_reachable(p, k, i, h) && adjacent_interval_cover(p, h, j)))")
-  adjacent_interval_reachable_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(t1023))
+  thm_store.set("adjacent_interval_reachable", @recursion.new_recursive_definition(@nums.num_recursion())(t1023))
 }
-
-///|
-let adjacent_interval_reachable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("adjacent_interval_reachable")
 
 ///|
 /// `adjacent_interval_reachable`
 pub fn adjacent_interval_reachable() -> @kernel.Thm {
-  adjacent_interval_reachable_c.get()
+  thm_store.get("adjacent_interval_reachable")
 }
 
 ///|
@@ -1899,16 +1776,13 @@ pub fn adjacent_interval_reachable() -> @kernel.Thm {
 fn step_43() -> Unit raise {
   let t1024 = @meson.meson_tac(@list.List([]))
   let t1025 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.one(), adjacent_interval_reachable()])), t1024)
-  adjacent_interval_reachable_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, ∀ j : Num, adjacent_interval_reachable(p, 1, i, j) == adjacent_interval_cover(p, i, j)"), t1025))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_1", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ i : Num, ∀ j : Num, adjacent_interval_reachable(p, 1, i, j) == adjacent_interval_cover(p, i, j)"), t1025))
 }
-
-///|
-let adjacent_interval_reachable_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_1")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_1`
 pub fn adjacent_interval_reachable_1() -> @kernel.Thm {
-  adjacent_interval_reachable_1_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_1")
 }
 
 ///|
@@ -1960,16 +1834,13 @@ fn step_44() -> Unit raise {
   let t1026 = @term_syntax.parse_term("(j : Num)")
   let t1065 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(i : Num)"), t1026])), t1027), @int.arith_tac), t1064])
   let t1066 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t1065)
-  adjacent_interval_reachable_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, (∀ r : Num, r < n → p(r) < n) && i + 1 < n && adjacent_interval_reachable(p, k, i, j) → j + 1 < n"), t1066))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, (∀ r : Num, r < n → p(r) < n) && i + 1 < n && adjacent_interval_reachable(p, k, i, j) → j + 1 < n"), t1066))
 }
-
-///|
-let adjacent_interval_reachable_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_BOUND")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_BOUND`
 pub fn adjacent_interval_reachable_bound() -> @kernel.Thm {
-  adjacent_interval_reachable_bound_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_BOUND")
 }
 
 ///|
@@ -2014,16 +1885,13 @@ fn step_45() -> Unit raise {
   let t1067 = @meson.meson_tac(@list.List([]))
   let t1098 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([adjacent_interval_reachable()])), t1067), t1097])
   let t1099 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t1098)
-  adjacent_interval_reachable_prepend_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ h : Num, ∀ j : Num, adjacent_interval_cover(p, i, h) && adjacent_interval_reachable(p, k, h, j) → adjacent_interval_reachable(p, SUC(k), i, j)"), t1099))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_PREPEND", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ h : Num, ∀ j : Num, adjacent_interval_cover(p, i, h) && adjacent_interval_reachable(p, k, h, j) → adjacent_interval_reachable(p, SUC(k), i, j)"), t1099))
 }
-
-///|
-let adjacent_interval_reachable_prepend_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_PREPEND")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_PREPEND`
 pub fn adjacent_interval_reachable_prepend() -> @kernel.Thm {
-  adjacent_interval_reachable_prepend_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_PREPEND")
 }
 
 ///|
@@ -2069,16 +1937,13 @@ fn step_46() -> Unit raise {
   let t1100 = @meson.meson_tac(@list.List([]))
   let t1132 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.add_clauses(), adjacent_interval_reachable()])), t1100), t1131])
   let t1133 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t1132)
-  adjacent_interval_reachable_trans_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ l : Num, ∀ i : Num, ∀ j : Num, ∀ h : Num, adjacent_interval_reachable(p, k, i, j) && adjacent_interval_reachable(p, l, j, h) → adjacent_interval_reachable(p, k + l, i, h)"), t1133))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_TRANS", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ l : Num, ∀ i : Num, ∀ j : Num, ∀ h : Num, adjacent_interval_reachable(p, k, i, j) && adjacent_interval_reachable(p, l, j, h) → adjacent_interval_reachable(p, k + l, i, h)"), t1133))
 }
-
-///|
-let adjacent_interval_reachable_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_TRANS")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_TRANS`
 pub fn adjacent_interval_reachable_trans() -> @kernel.Thm {
-  adjacent_interval_reachable_trans_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_TRANS")
 }
 
 ///|
@@ -2091,16 +1956,13 @@ fn step_47() -> Unit raise {
   let t1137 = @term_syntax.parse_term("(k : Num)")
   let t1138 = @tactics.match_mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t1137, t1136, t1135, t1134]), adjacent_interval_reachable_prepend()))
   let t1140 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1138), t1139)
-  adjacent_interval_reachable_self_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, adjacent_interval_cover(p, i, i) && adjacent_interval_reachable(p, k, i, j) → adjacent_interval_reachable(p, SUC(k), i, j)"), t1140))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_SELF", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, adjacent_interval_cover(p, i, i) && adjacent_interval_reachable(p, k, i, j) → adjacent_interval_reachable(p, SUC(k), i, j)"), t1140))
 }
-
-///|
-let adjacent_interval_reachable_self_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_SELF")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_SELF`
 pub fn adjacent_interval_reachable_self() -> @kernel.Thm {
-  adjacent_interval_reachable_self_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_SELF")
 }
 
 ///|
@@ -2186,16 +2048,13 @@ fn step_48() -> Unit raise {
   }), t1148), t1149), t1155), t1156), t1162), t1163), t1167), t1205), t1206), t1207), t1208)
   let t1210 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([adjacent_interval_reachable()])), @int.arith_tac), t1209])
   let t1211 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t1210)
-  adjacent_interval_reachable_convex_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, ∀ l : Num, ∀ m : Num, adjacent_interval_reachable(p, k, i, j) && adjacent_interval_reachable(p, k, i, l) && j <= m && m <= l → adjacent_interval_reachable(p, k, i, m)"), t1211))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_CONVEX", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, ∀ l : Num, ∀ m : Num, adjacent_interval_reachable(p, k, i, j) && adjacent_interval_reachable(p, k, i, l) && j <= m && m <= l → adjacent_interval_reachable(p, k, i, m)"), t1211))
 }
-
-///|
-let adjacent_interval_reachable_convex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_CONVEX")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_CONVEX`
 pub fn adjacent_interval_reachable_convex() -> @kernel.Thm {
-  adjacent_interval_reachable_convex_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_CONVEX")
 }
 
 ///|
@@ -2289,16 +2148,13 @@ fn step_49() -> Unit raise {
   let t1213 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(i : Num)"), t1212]))
   let t1284 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([adjacent_interval_reachable()])), t1213), @tactics.eq_tac), t1224), t1283])
   let t1285 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t1284)
-  adjacent_interval_reachable_path_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, adjacent_interval_reachable(p, k, i, j) == (∃ q : (Num) -> Num, q(0) == i && q(k) == j && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t1285))
+  thm_store.set("ADJACENT_INTERVAL_REACHABLE_PATH", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ k : Num, ∀ i : Num, ∀ j : Num, adjacent_interval_reachable(p, k, i, j) == (∃ q : (Num) -> Num, q(0) == i && q(k) == j && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t1285))
 }
-
-///|
-let adjacent_interval_reachable_path_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_REACHABLE_PATH")
 
 ///|
 /// `ADJACENT_INTERVAL_REACHABLE_PATH`
 pub fn adjacent_interval_reachable_path() -> @kernel.Thm {
-  adjacent_interval_reachable_path_c.get()
+  thm_store.get("ADJACENT_INTERVAL_REACHABLE_PATH")
 }
 
 ///|
@@ -2329,16 +2185,13 @@ fn step_50() -> Unit raise {
   let t1307 = @list.List([@simp.asm_rewrite_tac(@list.List([])), t1306])
   let t1286 = @theorems.intro_tac("transition ibound initial path")
   let t1308 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1286), @nums.induct_tac), t1307)
-  adjacent_interval_path_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ i : Num, ∀ q : (Num) -> Num, (∀ r : Num, r < n → p(r) < n) && i + 1 < n && q(0) == i && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∀ r : Num, r <= k → q(r) + 1 < n)"), t1308))
+  thm_store.set("ADJACENT_INTERVAL_PATH_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ i : Num, ∀ q : (Num) -> Num, (∀ r : Num, r < n → p(r) < n) && i + 1 < n && q(0) == i && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∀ r : Num, r <= k → q(r) + 1 < n)"), t1308))
 }
-
-///|
-let adjacent_interval_path_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADJACENT_INTERVAL_PATH_BOUND")
 
 ///|
 /// `ADJACENT_INTERVAL_PATH_BOUND`
 pub fn adjacent_interval_path_bound() -> @kernel.Thm {
-  adjacent_interval_path_bound_c.get()
+  thm_store.get("ADJACENT_INTERVAL_PATH_BOUND")
 }
 
 ///|
@@ -2375,16 +2228,13 @@ fn step_51() -> Unit raise {
   let t1320 = @list.List([@tactics.thenl(@tactics.conj_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("CARD((s : (Num, A) -> Bool)(0))")), t1310), @tactics.refl_tac), t1318])), t1319])
   let t1309 = @tactics.mp_tac(@equal.beta_rule(@bool.eq_imp_rule(@bool.spec(@term_syntax.parse_term("(m : Num) => ∃ k : Num, m == CARD((s : (Num, A) -> Bool)(k))"), @arith.num_max())).0))
   let t1335 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1309), @tactics.ants_tac), t1320), t1324), t1325), t1326), t1327), t1328), t1334)
-  finite_ascending_chain_stabilizes_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num, A) -> Bool, ∀ u : (A) -> Bool, FINITE(u) && (∀ k : Num, SUBSET(s(k), u)) && (∀ k : Num, SUBSET(s(k), s(SUC(k)))) → (∃ k : Num, s(SUC(k)) == s(k))"), t1335))
+  thm_store.set("FINITE_ASCENDING_CHAIN_STABILIZES", @tactics.prove(@term_syntax.parse_term("∀ s : (Num, A) -> Bool, ∀ u : (A) -> Bool, FINITE(u) && (∀ k : Num, SUBSET(s(k), u)) && (∀ k : Num, SUBSET(s(k), s(SUC(k)))) → (∃ k : Num, s(SUC(k)) == s(k))"), t1335))
 }
-
-///|
-let finite_ascending_chain_stabilizes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_ASCENDING_CHAIN_STABILIZES")
 
 ///|
 /// `FINITE_ASCENDING_CHAIN_STABILIZES`
 pub fn finite_ascending_chain_stabilizes() -> @kernel.Thm {
-  finite_ascending_chain_stabilizes_c.get()
+  thm_store.get("FINITE_ASCENDING_CHAIN_STABILIZES")
 }
 
 ///|
@@ -2555,16 +2405,13 @@ fn step_52() -> Unit raise {
   })
   let t1336 = @theorems.intro_tac("nontrivial bound cycle closed")
   let t1473 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1336), t1341), t1403), t1408), t1435), t1440), t1446), t1450), t1452), t1456), t1465), t1469), t1472)
-  finite_cyclic_closed_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ a : Num, ∀ b : Num, a < b && b < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) && (∀ i : Num, ∀ j : Num, a <= i && i < b && adjacent_interval_cover(p, i, j) → a <= j && j < b) → a == 0 && b + 1 == n"), t1473))
+  thm_store.set("FINITE_CYCLIC_CLOSED_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ a : Num, ∀ b : Num, a < b && b < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) && (∀ i : Num, ∀ j : Num, a <= i && i < b && adjacent_interval_cover(p, i, j) → a <= j && j < b) → a == 0 && b + 1 == n"), t1473))
 }
-
-///|
-let finite_cyclic_closed_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CYCLIC_CLOSED_INTERVAL")
 
 ///|
 /// `FINITE_CYCLIC_CLOSED_INTERVAL`
 pub fn finite_cyclic_closed_interval() -> @kernel.Thm {
-  finite_cyclic_closed_interval_c.get()
+  thm_store.get("FINITE_CYCLIC_CLOSED_INTERVAL")
 }
 
 ///|
@@ -2837,16 +2684,13 @@ fn step_53() -> Unit raise {
   })
   let t1474 = @theorems.intro_tac("cycle ibound jbound distinct self exit")
   let t1693 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1474), t1479), t1482), t1484), @tactics.ants_tac), t1500), t1505), t1550), t1551), t1557), t1558), @tactics.ants_tac), t1561), t1562), @tactics.ants_tac), t1567), t1572), t1601), t1605), t1645), t1649), @tactics.ants_tac), t1682), t1683), t1684), @tactics.disch_tac), t1688), t1692)
-  finite_cyclic_reachable_all_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, (∀ r : Num, r < n → p(r) < n && minimal_period(p, n, r)) && i + 1 < n && j + 1 < n && !(j == i) && adjacent_interval_cover(p, i, i) && adjacent_interval_cover(p, i, j) → (∃ k : Num, ∀ h : Num, h + 1 < n → adjacent_interval_reachable(p, k, i, h))"), t1693))
+  thm_store.set("FINITE_CYCLIC_REACHABLE_ALL", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, (∀ r : Num, r < n → p(r) < n && minimal_period(p, n, r)) && i + 1 < n && j + 1 < n && !(j == i) && adjacent_interval_cover(p, i, i) && adjacent_interval_cover(p, i, j) → (∃ k : Num, ∀ h : Num, h + 1 < n → adjacent_interval_reachable(p, k, i, h))"), t1693))
 }
-
-///|
-let finite_cyclic_reachable_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CYCLIC_REACHABLE_ALL")
 
 ///|
 /// `FINITE_CYCLIC_REACHABLE_ALL`
 pub fn finite_cyclic_reachable_all() -> @kernel.Thm {
-  finite_cyclic_reachable_all_c.get()
+  thm_store.get("FINITE_CYCLIC_REACHABLE_ALL")
 }
 
 ///|
@@ -2952,16 +2796,13 @@ fn step_54() -> Unit raise {
   let t1695 = @tactics.subgoal_then(@term_syntax.parse_term("(p : (Num) -> Num)((i : Num)) < (n : Num) && minimal_period(p, n, i) && p(i + 1) < n"), @tactics.strip_assume_tac)
   let t1694 = @theorems.intro_tac("nontrivial cycle ibound self")
   let t1778 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1694), t1695), t1724), t1727), t1777)
-  finite_cyclic_selfcover_exit_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, 2 < n && (∀ r : Num, r < n → p(r) < n && minimal_period(p, n, r)) && i + 1 < n && adjacent_interval_cover(p, i, i) → (∃ j : Num, j + 1 < n && !(j == i) && adjacent_interval_cover(p, i, j))"), t1778))
+  thm_store.set("FINITE_CYCLIC_SELFCOVER_EXIT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, 2 < n && (∀ r : Num, r < n → p(r) < n && minimal_period(p, n, r)) && i + 1 < n && adjacent_interval_cover(p, i, i) → (∃ j : Num, j + 1 < n && !(j == i) && adjacent_interval_cover(p, i, j))"), t1778))
 }
-
-///|
-let finite_cyclic_selfcover_exit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CYCLIC_SELFCOVER_EXIT")
 
 ///|
 /// `FINITE_CYCLIC_SELFCOVER_EXIT`
 pub fn finite_cyclic_selfcover_exit() -> @kernel.Thm {
-  finite_cyclic_selfcover_exit_c.get()
+  thm_store.get("FINITE_CYCLIC_SELFCOVER_EXIT")
 }
 
 ///|
@@ -3108,16 +2949,13 @@ fn step_55() -> Unit raise {
   let t1780 = @tactics.subgoal_then(@term_syntax.parse_term("(p : (Num) -> Num)(0) < (n : Num) && minimal_period(p, n, 0)"), @tactics.strip_assume_tac)
   let t1779 = @theorems.intro_tac("nontrivial cycle")
   let t1887 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1779), t1780), t1784), t1788), t1822), t1826), t1842), t1843), t1848), t1852), t1882), t1883), @tactics.conj_tac), t1886)
-  finite_cyclic_crossing_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, 1 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ i : Num, i + 1 < n && p(i + 1) <= i && i + 1 <= p(i))"), t1887))
+  thm_store.set("FINITE_CYCLIC_CROSSING", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, 1 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ i : Num, i + 1 < n && p(i + 1) <= i && i + 1 <= p(i))"), t1887))
 }
-
-///|
-let finite_cyclic_crossing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CYCLIC_CROSSING")
 
 ///|
 /// `FINITE_CYCLIC_CROSSING`
 pub fn finite_cyclic_crossing() -> @kernel.Thm {
-  finite_cyclic_crossing_c.get()
+  thm_store.get("FINITE_CYCLIC_CROSSING")
 }
 
 ///|
@@ -3434,16 +3272,13 @@ fn step_56() -> Unit raise {
   let t1890 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t1889]), finite_cyclic_crossing()))
   let t1888 = @theorems.intro_tac("odd nontrivial cycle")
   let t2137 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1888), t1890), @tactics.ants_tac), t1899), t1903), t1912), t1916), t1930), t1931), t1943), t1948), t1970), t1975), t2001), t2006), t2042), t2047), t2064), t2069), t2078), t2083), t2089), t2094), t2100), t2104), t2109), t2113), t2118), t2122), t2123), t2127), t2130), t2134), t2135), t2136)
-  finite_odd_cyclic_return_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ODD(n) && 2 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ i : Num, ∃ j : Num, i + 1 < n && j + 1 < n && !(j == i) && p(i + 1) <= i && i + 1 <= p(i) && adjacent_interval_cover(p, i, i) && adjacent_interval_cover(p, j, i))"), t2137))
+  thm_store.set("FINITE_ODD_CYCLIC_RETURN", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ODD(n) && 2 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ i : Num, ∃ j : Num, i + 1 < n && j + 1 < n && !(j == i) && p(i + 1) <= i && i + 1 <= p(i) && adjacent_interval_cover(p, i, i) && adjacent_interval_cover(p, j, i))"), t2137))
 }
-
-///|
-let finite_odd_cyclic_return_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_ODD_CYCLIC_RETURN")
 
 ///|
 /// `FINITE_ODD_CYCLIC_RETURN`
 pub fn finite_odd_cyclic_return() -> @kernel.Thm {
-  finite_odd_cyclic_return_c.get()
+  thm_store.get("FINITE_ODD_CYCLIC_RETURN")
 }
 
 ///|
@@ -3566,16 +3401,13 @@ fn step_57() -> Unit raise {
   let t2140 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t2139]), finite_odd_cyclic_return()))
   let t2138 = @theorems.intro_tac("odd nontrivial cycle")
   let t2239 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2138), t2140), @tactics.ants_tac), t2143), t2146), @tactics.ants_tac), t2148), t2152), @tactics.ants_tac), t2154), t2158), t2160), t2164), t2165), t2166), t2170), t2181), t2186), @tactics.ants_tac), t2205), t2206), t2207), t2208), t2238)
-  finite_odd_cyclic_return_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ODD(n) && 2 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ k : Num, ∃ q : (Num) -> Num, 1 < k && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t2239))
+  thm_store.set("FINITE_ODD_CYCLIC_RETURN_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ODD(n) && 2 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ k : Num, ∃ q : (Num) -> Num, 1 < k && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t2239))
 }
-
-///|
-let finite_odd_cyclic_return_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_ODD_CYCLIC_RETURN_CYCLE")
 
 ///|
 /// `FINITE_ODD_CYCLIC_RETURN_CYCLE`
 pub fn finite_odd_cyclic_return_cycle() -> @kernel.Thm {
-  finite_odd_cyclic_return_cycle_c.get()
+  thm_store.get("FINITE_ODD_CYCLIC_RETURN_CYCLE")
 }
 
 ///|
@@ -3734,16 +3566,13 @@ fn step_58() -> Unit raise {
     }
   })
   let t2359 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2244), t2245), @tactics.ants_tac), t2251), t2256), t2257), t2258), t2259), t2264), t2270), t2274), t2278), t2291), t2295), t2296), t2303), t2304), t2307), t2308), t2309), t2358)
-  path_first_return_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ w : (A) -> Bool, (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → e(q(r), q(SUC(r))))) → (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && (∀ r : Num, 0 < r && r < k → !(q(r) == q(0))) && (∀ r : Num, r < k → e(q(r), q(SUC(r)))))"), t2359))
+  thm_store.set("PATH_FIRST_RETURN_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ w : (A) -> Bool, (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → e(q(r), q(SUC(r))))) → (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && (∀ r : Num, 0 < r && r < k → !(q(r) == q(0))) && (∀ r : Num, r < k → e(q(r), q(SUC(r)))))"), t2359))
 }
-
-///|
-let path_first_return_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_FIRST_RETURN_CYCLE")
 
 ///|
 /// `PATH_FIRST_RETURN_CYCLE`
 pub fn path_first_return_cycle() -> @kernel.Thm {
-  path_first_return_cycle_c.get()
+  thm_store.get("PATH_FIRST_RETURN_CYCLE")
 }
 
 ///|
@@ -3901,16 +3730,13 @@ fn step_59() -> Unit raise {
     }
   })
   let t2483 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2364), t2365), @tactics.ants_tac), t2372), t2377), t2378), t2380), t2381), t2386), t2391), t2397), t2399), t2405), t2412), t2415), t2416), t2417), t2482)
-  path_simple_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ w : (A) -> Bool, (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → e(q(r), q(SUC(r))))) → (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, r < k → e(q(r), q(SUC(r)))))"), t2483))
+  thm_store.set("PATH_SIMPLE_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ w : (A) -> Bool, (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → e(q(r), q(SUC(r))))) → (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, r < k → e(q(r), q(SUC(r)))))"), t2483))
 }
-
-///|
-let path_simple_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_SIMPLE_CYCLE")
 
 ///|
 /// `PATH_SIMPLE_CYCLE`
 pub fn path_simple_cycle() -> @kernel.Thm {
-  path_simple_cycle_c.get()
+  thm_store.get("PATH_SIMPLE_CYCLE")
 }
 
 ///|
@@ -4110,16 +3936,13 @@ fn step_60() -> Unit raise {
     }
   })
   let t2647 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2488), t2489), @tactics.ants_tac), t2496), t2501), t2502), @tactics.conj_tac), t2646)
-  path_shortest_simple_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ w : (A) -> Bool, (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → e(q(r), q(SUC(r))))) → (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < k → !e(q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < k → !e(q(r), q(0))) && (∀ r : Num, r < k → e(q(r), q(SUC(r)))))"), t2647))
+  thm_store.set("PATH_SHORTEST_SIMPLE_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ w : (A) -> Bool, (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && !(q(k - 1) == q(0)) && (∀ r : Num, r < k → e(q(r), q(SUC(r))))) → (∃ k : Num, ∃ q : (Num) -> A, 1 < k && (∀ r : Num, r <= k → v(q(r))) && q(0) == q(k) && w(q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < k → !e(q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < k → !e(q(r), q(0))) && (∀ r : Num, r < k → e(q(r), q(SUC(r)))))"), t2647))
 }
-
-///|
-let path_shortest_simple_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_SHORTEST_SIMPLE_CYCLE")
 
 ///|
 /// `PATH_SHORTEST_SIMPLE_CYCLE`
 pub fn path_shortest_simple_cycle() -> @kernel.Thm {
-  path_shortest_simple_cycle_c.get()
+  thm_store.get("PATH_SHORTEST_SIMPLE_CYCLE")
 }
 
 ///|
@@ -4278,16 +4101,13 @@ fn step_61() -> Unit raise {
   })
   let t2648 = @theorems.intro_tac("length bound closed base distinct path")
   let t2768 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2648), t2653), t2658), t2663), t2682), t2683), t2684), t2767)
-  path_simple_cycle_wait_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ k : Num, ∀ q : (Num) -> A, 1 < k && (∀ i : Num, i <= k → v(q(i))) && q(0) == q(k) && e(q(0), q(0)) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, i < k → e(q(i), q(SUC(i)))) → (∃ r : (Num) -> A, (∀ i : Num, i <= k + 1 → v(r(i))) && r(0) == r(k + 1) && (∀ i : Num, 0 < i && i < k + 1 → !(r(i) == r(0))) && (∀ i : Num, i < k + 1 → e(r(i), r(SUC(i)))))"), t2768))
+  thm_store.set("PATH_SIMPLE_CYCLE_WAIT", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ k : Num, ∀ q : (Num) -> A, 1 < k && (∀ i : Num, i <= k → v(q(i))) && q(0) == q(k) && e(q(0), q(0)) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, i < k → e(q(i), q(SUC(i)))) → (∃ r : (Num) -> A, (∀ i : Num, i <= k + 1 → v(r(i))) && r(0) == r(k + 1) && (∀ i : Num, 0 < i && i < k + 1 → !(r(i) == r(0))) && (∀ i : Num, i < k + 1 → e(r(i), r(SUC(i)))))"), t2768))
 }
-
-///|
-let path_simple_cycle_wait_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_SIMPLE_CYCLE_WAIT")
 
 ///|
 /// `PATH_SIMPLE_CYCLE_WAIT`
 pub fn path_simple_cycle_wait() -> @kernel.Thm {
-  path_simple_cycle_wait_c.get()
+  thm_store.get("PATH_SIMPLE_CYCLE_WAIT")
 }
 
 ///|
@@ -4439,16 +4259,13 @@ fn step_62() -> Unit raise {
   })
   let t2769 = @theorems.intro_tac("length wait bound closed base distinct path")
   let t2884 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2769), t2774), t2779), t2784), t2803), t2804), t2805), t2883)
-  path_simple_cycle_waits_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ k : Num, ∀ q : (Num) -> A, ∀ t : Num, 1 < k && 0 < t && (∀ i : Num, i <= k → v(q(i))) && q(0) == q(k) && e(q(0), q(0)) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, i < k → e(q(i), q(SUC(i)))) → (∃ r : (Num) -> A, (∀ i : Num, i <= k + t → v(r(i))) && r(0) == r(k + t) && (∀ i : Num, 0 < i && i < k + t → !(r(i) == r(0))) && (∀ i : Num, i < k + t → e(r(i), r(SUC(i)))))"), t2884))
+  thm_store.set("PATH_SIMPLE_CYCLE_WAITS", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ k : Num, ∀ q : (Num) -> A, ∀ t : Num, 1 < k && 0 < t && (∀ i : Num, i <= k → v(q(i))) && q(0) == q(k) && e(q(0), q(0)) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, i < k → e(q(i), q(SUC(i)))) → (∃ r : (Num) -> A, (∀ i : Num, i <= k + t → v(r(i))) && r(0) == r(k + t) && (∀ i : Num, 0 < i && i < k + t → !(r(i) == r(0))) && (∀ i : Num, i < k + t → e(r(i), r(SUC(i)))))"), t2884))
 }
-
-///|
-let path_simple_cycle_waits_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_SIMPLE_CYCLE_WAITS")
 
 ///|
 /// `PATH_SIMPLE_CYCLE_WAITS`
 pub fn path_simple_cycle_waits() -> @kernel.Thm {
-  path_simple_cycle_waits_c.get()
+  thm_store.get("PATH_SIMPLE_CYCLE_WAITS")
 }
 
 ///|
@@ -4467,16 +4284,13 @@ fn step_63() -> Unit raise {
   let t2887 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(i : Num) | i < (k : Num)}"), t2886]), @sets.surjective_iff_injective()))
   let t2885 = @theorems.intro_tac("bound distinct")
   let t2896 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2885), t2887), @tactics.ants_tac), t2892), t2894), @tactics.strip_tac), t2895)
-  finite_index_enumeration_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) → (∀ x : Num, x < k → (∃ i : Num, i < k && q(i) == x))"), t2896))
+  thm_store.set("FINITE_INDEX_ENUMERATION", @tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) → (∀ x : Num, x < k → (∃ i : Num, i < k && q(i) == x))"), t2896))
 }
-
-///|
-let finite_index_enumeration_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_INDEX_ENUMERATION")
 
 ///|
 /// `FINITE_INDEX_ENUMERATION`
 pub fn finite_index_enumeration() -> @kernel.Thm {
-  finite_index_enumeration_c.get()
+  thm_store.get("FINITE_INDEX_ENUMERATION")
 }
 
 ///|
@@ -4499,16 +4313,13 @@ fn step_64() -> Unit raise {
   let t2899 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(q : (Num) -> Num)"), t2898]), finite_index_enumeration()))
   let t2897 = @theorems.intro_tac("bound distinct chordless next xbound cover unseen")
   let t2911 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2897), t2899), @tactics.ants_tac), t2909), t2910)
-  finite_path_next_cover_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ x : Num, (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && r + 1 < k && x < k && adjacent_interval_cover(p, q(r), x) && (∀ s : Num, s <= r → !(q(s) == x)) → x == q(r + 1)"), t2911))
+  thm_store.set("FINITE_PATH_NEXT_COVER", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ x : Num, (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && r + 1 < k && x < k && adjacent_interval_cover(p, q(r), x) && (∀ s : Num, s <= r → !(q(s) == x)) → x == q(r + 1)"), t2911))
 }
-
-///|
-let finite_path_next_cover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_NEXT_COVER")
 
 ///|
 /// `FINITE_PATH_NEXT_COVER`
 pub fn finite_path_next_cover() -> @kernel.Thm {
-  finite_path_next_cover_c.get()
+  thm_store.get("FINITE_PATH_NEXT_COVER")
 }
 
 ///|
@@ -4524,16 +4335,13 @@ fn step_65() -> Unit raise {
   let t2913 = @class.asm_cases_tac(@term_syntax.parse_term("(q : (Num) -> Num)((r : Num) + 1) < (a : Num)"))
   let t2912 = @theorems.intro_tac("distinct next range full")
   let t2921 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2912), t2913), t2920)
-  finite_path_next_outside_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ a : Num, ∀ b : Num, (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && r + 1 < k && (∀ s : Num, s <= r → a <= q(s) && q(s) <= b) && (∀ x : Num, a <= x && x <= b → (∃ s : Num, s <= r && q(s) == x)) → q(r + 1) < a || b < q(r + 1)"), t2921))
+  thm_store.set("FINITE_PATH_NEXT_OUTSIDE", @tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ a : Num, ∀ b : Num, (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && r + 1 < k && (∀ s : Num, s <= r → a <= q(s) && q(s) <= b) && (∀ x : Num, a <= x && x <= b → (∃ s : Num, s <= r && q(s) == x)) → q(r + 1) < a || b < q(r + 1)"), t2921))
 }
-
-///|
-let finite_path_next_outside_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_NEXT_OUTSIDE")
 
 ///|
 /// `FINITE_PATH_NEXT_OUTSIDE`
 pub fn finite_path_next_outside() -> @kernel.Thm {
-  finite_path_next_outside_c.get()
+  thm_store.get("FINITE_PATH_NEXT_OUTSIDE")
 }
 
 ///|
@@ -4716,16 +4524,13 @@ fn step_66() -> Unit raise {
   })
   let t2922 = @theorems.intro_tac(("bound distinct chordless next nobase cover last endpoint " + "alower aupper range full"))
   let t3073 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t2922), t2927), t2941), t2946), t2952), t2957), t2960), t2965), t2970), t2975), t2978), t2983), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2988), t2990), t2995), t3012), t3017), t3019), t3024), t3041), t3042), @tactics.conj_tac), t3072)
-  finite_path_zigzag_down_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ a : Num, ∀ lo : Num, ∀ hi : Num, (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && r + 1 < k && !adjacent_interval_cover(p, q(r), a) && adjacent_interval_cover(p, q(r), q(r + 1)) && q(r) == hi && p(hi) == lo && lo <= a && a <= hi && (∀ s : Num, s <= r → lo <= q(s) && q(s) <= hi) && (∀ x : Num, lo <= x && x <= hi → (∃ s : Num, s <= r && q(s) == x)) → 0 < lo && q(r + 1) == lo - 1 && p(hi + 1) == lo - 1 && (∀ s : Num, s <= r + 1 → lo - 1 <= q(s) && q(s) <= hi) && (∀ x : Num, lo - 1 <= x && x <= hi → (∃ s : Num, s <= r + 1 && q(s) == x))"), t3073))
+  thm_store.set("FINITE_PATH_ZIGZAG_DOWN", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ a : Num, ∀ lo : Num, ∀ hi : Num, (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && r + 1 < k && !adjacent_interval_cover(p, q(r), a) && adjacent_interval_cover(p, q(r), q(r + 1)) && q(r) == hi && p(hi) == lo && lo <= a && a <= hi && (∀ s : Num, s <= r → lo <= q(s) && q(s) <= hi) && (∀ x : Num, lo <= x && x <= hi → (∃ s : Num, s <= r && q(s) == x)) → 0 < lo && q(r + 1) == lo - 1 && p(hi + 1) == lo - 1 && (∀ s : Num, s <= r + 1 → lo - 1 <= q(s) && q(s) <= hi) && (∀ x : Num, lo - 1 <= x && x <= hi → (∃ s : Num, s <= r + 1 && q(s) == x))"), t3073))
 }
-
-///|
-let finite_path_zigzag_down_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_DOWN")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_DOWN`
 pub fn finite_path_zigzag_down() -> @kernel.Thm {
-  finite_path_zigzag_down_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_DOWN")
 }
 
 ///|
@@ -4949,16 +4754,13 @@ fn step_67() -> Unit raise {
   })
   let t3074 = @theorems.intro_tac(("pbound bound distinct chordless next nobase cover last " + "endpoint alower aupper range full"))
   let t3259 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3074), t3079), t3093), t3098), t3107), t3112), t3118), t3123), t3126), t3131), t3136), t3141), t3144), t3149), t3151), t3156), t3173), t3178), t3186), t3191), t3227), t3228), @tactics.conj_tac), t3258)
-  finite_path_zigzag_up_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ a : Num, ∀ lo : Num, ∀ hi : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && r + 1 < k && !adjacent_interval_cover(p, q(r), a) && adjacent_interval_cover(p, q(r), q(r + 1)) && q(r) == lo && p(lo + 1) == hi + 1 && lo <= a && a <= hi && (∀ s : Num, s <= r → lo <= q(s) && q(s) <= hi) && (∀ x : Num, lo <= x && x <= hi → (∃ s : Num, s <= r && q(s) == x)) → q(r + 1) == hi + 1 && p(lo) == hi + 2 && (∀ s : Num, s <= r + 1 → lo <= q(s) && q(s) <= hi + 1) && (∀ x : Num, lo <= x && x <= hi + 1 → (∃ s : Num, s <= r + 1 && q(s) == x))"), t3259))
+  thm_store.set("FINITE_PATH_ZIGZAG_UP", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ r : Num, ∀ a : Num, ∀ lo : Num, ∀ hi : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && r + 1 < k && !adjacent_interval_cover(p, q(r), a) && adjacent_interval_cover(p, q(r), q(r + 1)) && q(r) == lo && p(lo + 1) == hi + 1 && lo <= a && a <= hi && (∀ s : Num, s <= r → lo <= q(s) && q(s) <= hi) && (∀ x : Num, lo <= x && x <= hi → (∃ s : Num, s <= r && q(s) == x)) → q(r + 1) == hi + 1 && p(lo) == hi + 2 && (∀ s : Num, s <= r + 1 → lo <= q(s) && q(s) <= hi + 1) && (∀ x : Num, lo <= x && x <= hi + 1 → (∃ s : Num, s <= r + 1 && q(s) == x))"), t3259))
 }
-
-///|
-let finite_path_zigzag_up_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_UP")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_UP`
 pub fn finite_path_zigzag_up() -> @kernel.Thm {
-  finite_path_zigzag_up_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_UP")
 }
 
 ///|
@@ -5262,16 +5064,13 @@ fn step_68() -> Unit raise {
   })
   let t3260 = @theorems.intro_tac(("pbound bound distinct chordless nontrivial base lower " + "upper left cover"))
   let t3494 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3260), t3265), t3279), t3284), t3295), t3302), t3307), t3313), t3318), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3323), t3325), t3330), t3363), t3368), t3370), t3375), t3408), t3413), t3421), t3426), t3478), t3479), @tactics.conj_tac), t3493)
-  finite_path_zigzag_left_start_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && q(1) < a && adjacent_interval_cover(p, q(0), q(1)) → 0 < a && q(1) == a - 1 && p(a + 1) == a - 1 && p(a) == a + 1 && (∀ s : Num, s <= 1 → a - 1 <= q(s) && q(s) <= a) && (∀ x : Num, a - 1 <= x && x <= a → (∃ s : Num, s <= 1 && q(s) == x))"), t3494))
+  thm_store.set("FINITE_PATH_ZIGZAG_LEFT_START", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && q(1) < a && adjacent_interval_cover(p, q(0), q(1)) → 0 < a && q(1) == a - 1 && p(a + 1) == a - 1 && p(a) == a + 1 && (∀ s : Num, s <= 1 → a - 1 <= q(s) && q(s) <= a) && (∀ x : Num, a - 1 <= x && x <= a → (∃ s : Num, s <= 1 && q(s) == x))"), t3494))
 }
-
-///|
-let finite_path_zigzag_left_start_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_LEFT_START")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_LEFT_START`
 pub fn finite_path_zigzag_left_start() -> @kernel.Thm {
-  finite_path_zigzag_left_start_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_LEFT_START")
 }
 
 ///|
@@ -5594,16 +5393,13 @@ fn step_69() -> Unit raise {
   })
   let t3495 = @theorems.intro_tac(("pbound bound distinct chordless nontrivial base lower " + "upper right cover"))
   let t3744 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3495), t3500), t3514), t3519), t3530), t3537), t3542), t3548), t3553), t3555), t3560), t3593), t3598), t3653), t3658), t3666), t3671), t3728), t3729), @tactics.conj_tac), t3743)
-  finite_path_zigzag_right_start_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && a < q(1) && adjacent_interval_cover(p, q(0), q(1)) → q(1) == a + 1 && p(a + 1) == a && p(a) == a + 2 && (∀ s : Num, s <= 1 → a <= q(s) && q(s) <= a + 1) && (∀ x : Num, a <= x && x <= a + 1 → (∃ s : Num, s <= 1 && q(s) == x))"), t3744))
+  thm_store.set("FINITE_PATH_ZIGZAG_RIGHT_START", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && a < q(1) && adjacent_interval_cover(p, q(0), q(1)) → q(1) == a + 1 && p(a + 1) == a && p(a) == a + 2 && (∀ s : Num, s <= 1 → a <= q(s) && q(s) <= a + 1) && (∀ x : Num, a <= x && x <= a + 1 → (∃ s : Num, s <= 1 && q(s) == x))"), t3744))
 }
-
-///|
-let finite_path_zigzag_right_start_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_RIGHT_START")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_RIGHT_START`
 pub fn finite_path_zigzag_right_start() -> @kernel.Thm {
-  finite_path_zigzag_right_start_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_RIGHT_START")
 }
 
 ///|
@@ -6017,16 +5813,13 @@ fn step_70() -> Unit raise {
   let t4053 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t3748, t3747, t3746]), finite_path_zigzag_left_start()))), @tactics.ants_tac), t3767), t4052])
   let t3745 = @theorems.intro_tac(("pbound bound distinct chordless nobase path nontrivial " + "base lower upper left"))
   let t4054 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3745), @nums.induct_tac), t4053)
-  finite_path_zigzag_left_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(r + 1))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && q(1) < a → (∀ t : Num, 2 * t + 1 < k → t < a && q(2 * t) == a + t && q(2 * t + 1) == a - t - 1 && p(a - t) == a + (t + 1) && p(a + (t + 1)) == a - t - 1 && (∀ s : Num, s <= 2 * t + 1 → a - t - 1 <= q(s) && q(s) <= a + t) && (∀ x : Num, a - t - 1 <= x && x <= a + t → (∃ s : Num, s <= 2 * t + 1 && q(s) == x)))"), t4054))
+  thm_store.set("FINITE_PATH_ZIGZAG_LEFT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(r + 1))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && q(1) < a → (∀ t : Num, 2 * t + 1 < k → t < a && q(2 * t) == a + t && q(2 * t + 1) == a - t - 1 && p(a - t) == a + (t + 1) && p(a + (t + 1)) == a - t - 1 && (∀ s : Num, s <= 2 * t + 1 → a - t - 1 <= q(s) && q(s) <= a + t) && (∀ x : Num, a - t - 1 <= x && x <= a + t → (∃ s : Num, s <= 2 * t + 1 && q(s) == x)))"), t4054))
 }
-
-///|
-let finite_path_zigzag_left_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_LEFT")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_LEFT`
 pub fn finite_path_zigzag_left() -> @kernel.Thm {
-  finite_path_zigzag_left_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_LEFT")
 }
 
 ///|
@@ -6427,16 +6220,13 @@ fn step_71() -> Unit raise {
   let t4354 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t4058, t4057, t4056]), finite_path_zigzag_right_start()))), @tactics.ants_tac), t4077), t4353])
   let t4055 = @theorems.intro_tac(("pbound bound distinct chordless nobase path nontrivial " + "base lower upper right"))
   let t4355 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4055), @nums.induct_tac), t4354)
-  finite_path_zigzag_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(r + 1))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && a < q(1) → (∀ t : Num, 2 * t + 1 < k → t <= a && q(2 * t) == a - t && q(2 * t + 1) == a + (t + 1) && p(a - t) == a + (t + 2) && p(a + (t + 1)) == a - t && (∀ s : Num, s <= 2 * t + 1 → a - t <= q(s) && q(s) <= a + (t + 1)) && (∀ x : Num, a - t <= x && x <= a + (t + 1) → (∃ s : Num, s <= 2 * t + 1 && q(s) == x)))"), t4355))
+  thm_store.set("FINITE_PATH_ZIGZAG_RIGHT", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ k : Num, ∀ a : Num, (∀ i : Num, i <= k → p(i) <= k) && (∀ i : Num, i < k → q(i) < k) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < k → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(r + 1))) && 1 < k && q(0) == a && p(a + 1) <= a && a + 1 <= p(a) && a < q(1) → (∀ t : Num, 2 * t + 1 < k → t <= a && q(2 * t) == a - t && q(2 * t + 1) == a + (t + 1) && p(a - t) == a + (t + 2) && p(a + (t + 1)) == a - t && (∀ s : Num, s <= 2 * t + 1 → a - t <= q(s) && q(s) <= a + (t + 1)) && (∀ x : Num, a - t <= x && x <= a + (t + 1) → (∃ s : Num, s <= 2 * t + 1 && q(s) == x)))"), t4355))
 }
-
-///|
-let finite_path_zigzag_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_RIGHT")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_RIGHT`
 pub fn finite_path_zigzag_right() -> @kernel.Thm {
-  finite_path_zigzag_right_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_RIGHT")
 }
 
 ///|
@@ -6755,16 +6545,13 @@ fn step_72() -> Unit raise {
   let t4360 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t4359, t4358, t4357]), finite_path_zigzag_left()))
   let t4356 = @theorems.intro_tac(("pbound bound distinct chordless nobase path positive base " + "closed lower upper left"))
   let t4593 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4356), t4360), @tactics.ants_tac), t4371), t4378), @tactics.ants_tac), t4384), t4389), t4395), t4400), t4407), t4412), t4414), t4419), t4438), t4443), t4479), t4484), t4488), t4493), t4517), t4522), t4539), t4540), t4592)
-  finite_path_zigzag_left_terminal_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ m : Num, ∀ a : Num, (∀ i : Num, i <= 2 * m → p(i) <= 2 * m) && (∀ i : Num, i < 2 * m → q(i) < 2 * m) && (∀ i : Num, ∀ j : Num, i < j && j < 2 * m → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < 2 * m → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < 2 * m → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < 2 * m → adjacent_interval_cover(p, q(r), q(r + 1))) && 0 < m && q(0) == a && q(2 * m) == q(0) && p(a + 1) <= a && a + 1 <= p(a) && q(1) < a → a == m && q(2 * m - 1) == 0 && p(1) == 2 * m && (∀ r : Num, r < m → adjacent_interval_cover(p, q(2 * m - 1), q(2 * r)))"), t4593))
+  thm_store.set("FINITE_PATH_ZIGZAG_LEFT_TERMINAL", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ m : Num, ∀ a : Num, (∀ i : Num, i <= 2 * m → p(i) <= 2 * m) && (∀ i : Num, i < 2 * m → q(i) < 2 * m) && (∀ i : Num, ∀ j : Num, i < j && j < 2 * m → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < 2 * m → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < 2 * m → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < 2 * m → adjacent_interval_cover(p, q(r), q(r + 1))) && 0 < m && q(0) == a && q(2 * m) == q(0) && p(a + 1) <= a && a + 1 <= p(a) && q(1) < a → a == m && q(2 * m - 1) == 0 && p(1) == 2 * m && (∀ r : Num, r < m → adjacent_interval_cover(p, q(2 * m - 1), q(2 * r)))"), t4593))
 }
-
-///|
-let finite_path_zigzag_left_terminal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_LEFT_TERMINAL")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_LEFT_TERMINAL`
 pub fn finite_path_zigzag_left_terminal() -> @kernel.Thm {
-  finite_path_zigzag_left_terminal_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_LEFT_TERMINAL")
 }
 
 ///|
@@ -7101,16 +6888,13 @@ fn step_73() -> Unit raise {
   let t4598 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t4597, t4596, t4595]), finite_path_zigzag_right()))
   let t4594 = @theorems.intro_tac(("pbound bound distinct chordless nobase path positive base " + "closed lower upper right"))
   let t4844 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4594), t4598), @tactics.ants_tac), t4609), t4616), @tactics.ants_tac), t4622), t4627), t4633), t4638), t4645), t4650), t4652), t4657), t4689), t4694), t4724), t4729), t4733), t4738), t4762), t4767), t4787), t4788), t4843)
-  finite_path_zigzag_right_terminal_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ m : Num, ∀ a : Num, (∀ i : Num, i <= 2 * m → p(i) <= 2 * m) && (∀ i : Num, i < 2 * m → q(i) < 2 * m) && (∀ i : Num, ∀ j : Num, i < j && j < 2 * m → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < 2 * m → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < 2 * m → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < 2 * m → adjacent_interval_cover(p, q(r), q(r + 1))) && 0 < m && q(0) == a && q(2 * m) == q(0) && p(a + 1) <= a && a + 1 <= p(a) && a < q(1) → a == m - 1 && q(2 * m - 1) == 2 * m - 1 && p(2 * m - 1) == 0 && (∀ r : Num, r < m → adjacent_interval_cover(p, q(2 * m - 1), q(2 * r)))"), t4844))
+  thm_store.set("FINITE_PATH_ZIGZAG_RIGHT_TERMINAL", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ q : (Num) -> Num, ∀ m : Num, ∀ a : Num, (∀ i : Num, i <= 2 * m → p(i) <= 2 * m) && (∀ i : Num, i < 2 * m → q(i) < 2 * m) && (∀ i : Num, ∀ j : Num, i < j && j < 2 * m → !(q(i) == q(j))) && (∀ i : Num, ∀ j : Num, i + 1 < j && j < 2 * m → !adjacent_interval_cover(p, q(i), q(j))) && (∀ r : Num, 0 < r && r + 1 < 2 * m → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < 2 * m → adjacent_interval_cover(p, q(r), q(r + 1))) && 0 < m && q(0) == a && q(2 * m) == q(0) && p(a + 1) <= a && a + 1 <= p(a) && a < q(1) → a == m - 1 && q(2 * m - 1) == 2 * m - 1 && p(2 * m - 1) == 0 && (∀ r : Num, r < m → adjacent_interval_cover(p, q(2 * m - 1), q(2 * r)))"), t4844))
 }
-
-///|
-let finite_path_zigzag_right_terminal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_ZIGZAG_RIGHT_TERMINAL")
 
 ///|
 /// `FINITE_PATH_ZIGZAG_RIGHT_TERMINAL`
 pub fn finite_path_zigzag_right_terminal() -> @kernel.Thm {
-  finite_path_zigzag_right_terminal_c.get()
+  thm_store.get("FINITE_PATH_ZIGZAG_RIGHT_TERMINAL")
 }
 
 ///|
@@ -7177,16 +6961,13 @@ fn step_74() -> Unit raise {
   let t4846 = @tactics.exists_tac(@term_syntax.parse_term("(i : Num) => if i == 0 { (q : (Num) -> A)((k : Num) - 1) } else { q((r : Num) + (i - 1)) }"))
   let t4845 = @theorems.intro_tac("positive rlt bound distinct terminal path")
   let t4893 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4845), t4846), t4847), t4892)
-  path_terminal_tail_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ q : (Num) -> A, ∀ k : Num, ∀ r : Num, 0 < k && r < k && (∀ i : Num, i < k → v(q(i))) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && e(q(k - 1), q(r)) && (∀ i : Num, i < k → e(q(i), q(i + 1))) → (∃ u : (Num) -> A, (∀ i : Num, i <= k - r → v(u(i))) && u(0) == u(k - r) && (∀ i : Num, 0 < i && i < k - r → !(u(i) == u(0))) && (∀ i : Num, i < k - r → e(u(i), u(i + 1))))"), t4893))
+  thm_store.set("PATH_TERMINAL_TAIL_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ q : (Num) -> A, ∀ k : Num, ∀ r : Num, 0 < k && r < k && (∀ i : Num, i < k → v(q(i))) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) && e(q(k - 1), q(r)) && (∀ i : Num, i < k → e(q(i), q(i + 1))) → (∃ u : (Num) -> A, (∀ i : Num, i <= k - r → v(u(i))) && u(0) == u(k - r) && (∀ i : Num, 0 < i && i < k - r → !(u(i) == u(0))) && (∀ i : Num, i < k - r → e(u(i), u(i + 1))))"), t4893))
 }
-
-///|
-let path_terminal_tail_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_TERMINAL_TAIL_CYCLE")
 
 ///|
 /// `PATH_TERMINAL_TAIL_CYCLE`
 pub fn path_terminal_tail_cycle() -> @kernel.Thm {
-  path_terminal_tail_cycle_c.get()
+  thm_store.get("PATH_TERMINAL_TAIL_CYCLE")
 }
 
 ///|
@@ -7252,16 +7033,13 @@ fn step_75() -> Unit raise {
   let t4895 = @tactics.x_gen_tac(@term_syntax.parse_term("(s : Num)"))
   let t4894 = @theorems.intro_tac("positive bound distinct path terminal")
   let t4941 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4894), t4895), t4896), t4901), @tactics.ants_tac), t4925), t4930), t4935), t4936), t4939), t4940)
-  finite_path_terminal_even_cycles_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ q : (Num) -> A, ∀ m : Num, 0 < m && (∀ i : Num, i < 2 * m → v(q(i))) && (∀ i : Num, ∀ j : Num, i < j && j < 2 * m → !(q(i) == q(j))) && (∀ i : Num, i < 2 * m → e(q(i), q(i + 1))) && (∀ r : Num, r < m → e(q(2 * m - 1), q(2 * r))) → (∀ s : Num, 0 < s && s <= m → (∃ u : (Num) -> A, (∀ i : Num, i <= 2 * s → v(u(i))) && u(0) == u(2 * s) && (∀ i : Num, 0 < i && i < 2 * s → !(u(i) == u(0))) && (∀ i : Num, i < 2 * s → e(u(i), u(i + 1)))))"), t4941))
+  thm_store.set("FINITE_PATH_TERMINAL_EVEN_CYCLES", @tactics.prove(@term_syntax.parse_term("∀ v : (A) -> Bool, ∀ e : (A, A) -> Bool, ∀ q : (Num) -> A, ∀ m : Num, 0 < m && (∀ i : Num, i < 2 * m → v(q(i))) && (∀ i : Num, ∀ j : Num, i < j && j < 2 * m → !(q(i) == q(j))) && (∀ i : Num, i < 2 * m → e(q(i), q(i + 1))) && (∀ r : Num, r < m → e(q(2 * m - 1), q(2 * r))) → (∀ s : Num, 0 < s && s <= m → (∃ u : (Num) -> A, (∀ i : Num, i <= 2 * s → v(u(i))) && u(0) == u(2 * s) && (∀ i : Num, 0 < i && i < 2 * s → !(u(i) == u(0))) && (∀ i : Num, i < 2 * s → e(u(i), u(i + 1)))))"), t4941))
 }
-
-///|
-let finite_path_terminal_even_cycles_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PATH_TERMINAL_EVEN_CYCLES")
 
 ///|
 /// `FINITE_PATH_TERMINAL_EVEN_CYCLES`
 pub fn finite_path_terminal_even_cycles() -> @kernel.Thm {
-  finite_path_terminal_even_cycles_c.get()
+  thm_store.get("FINITE_PATH_TERMINAL_EVEN_CYCLES")
 }
 
 ///|
@@ -7331,16 +7109,13 @@ fn step_76() -> Unit raise {
   })
   let t4942 = @theorems.intro_tac("bound distinct")
   let t4996 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4942), t4947), t4982), t4987), t4992), t4994), t4995)
-  finite_injective_index_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, ∀ n : Num, (∀ i : Num, i < k → q(i) < n) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) → k <= n"), t4996))
+  thm_store.set("FINITE_INJECTIVE_INDEX_BOUND", @tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, ∀ n : Num, (∀ i : Num, i < k → q(i) < n) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) → k <= n"), t4996))
 }
-
-///|
-let finite_injective_index_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_INJECTIVE_INDEX_BOUND")
 
 ///|
 /// `FINITE_INJECTIVE_INDEX_BOUND`
 pub fn finite_injective_index_bound() -> @kernel.Thm {
-  finite_injective_index_bound_c.get()
+  thm_store.get("FINITE_INJECTIVE_INDEX_BOUND")
 }
 
 ///|
@@ -7367,16 +7142,13 @@ fn step_77() -> Unit raise {
   let t5000 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(q : (Num) -> Num)"), t4999, t4998]), finite_injective_index_bound()))
   let t4997 = @theorems.intro_tac("positive bound distinct")
   let t5013 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4997), t5000), @tactics.ants_tac), t5012)
-  finite_simple_cycle_length_c.set(@tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, ∀ n : Num, 0 < k && (∀ i : Num, i < k → q(i) + 1 < n) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) → k < n"), t5013))
+  thm_store.set("FINITE_SIMPLE_CYCLE_LENGTH", @tactics.prove(@term_syntax.parse_term("∀ q : (Num) -> Num, ∀ k : Num, ∀ n : Num, 0 < k && (∀ i : Num, i < k → q(i) + 1 < n) && (∀ i : Num, ∀ j : Num, i < j && j < k → !(q(i) == q(j))) → k < n"), t5013))
 }
-
-///|
-let finite_simple_cycle_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_SIMPLE_CYCLE_LENGTH")
 
 ///|
 /// `FINITE_SIMPLE_CYCLE_LENGTH`
 pub fn finite_simple_cycle_length() -> @kernel.Thm {
-  finite_simple_cycle_length_c.get()
+  thm_store.get("FINITE_SIMPLE_CYCLE_LENGTH")
 }
 
 ///|
@@ -7439,16 +7211,13 @@ fn step_78() -> Unit raise {
   let t5014 = @term_syntax.parse_term("(n : Num)")
   let t5015 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t5014]), finite_odd_cyclic_return_cycle()))
   let t5063 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t5015), @tactics.ants_tac), t5018), t5019), t5024), t5025), t5028), @tactics.ants_tac), t5037), t5042), t5049), t5054), t5055), t5060), t5061), t5062)
-  finite_odd_cyclic_shortest_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ODD(n) && 2 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ k : Num, ∃ q : (Num) -> Num, 1 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < k → !adjacent_interval_cover(p, q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t5063))
+  thm_store.set("FINITE_ODD_CYCLIC_SHORTEST_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, ∀ n : Num, ODD(n) && 2 < n && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) → (∃ k : Num, ∃ q : (Num) -> Num, 1 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < k → !adjacent_interval_cover(p, q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t5063))
 }
-
-///|
-let finite_odd_cyclic_shortest_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_ODD_CYCLIC_SHORTEST_CYCLE")
 
 ///|
 /// `FINITE_ODD_CYCLIC_SHORTEST_CYCLE`
 pub fn finite_odd_cyclic_shortest_cycle() -> @kernel.Thm {
-  finite_odd_cyclic_shortest_cycle_c.get()
+  thm_store.get("FINITE_ODD_CYCLIC_SHORTEST_CYCLE")
 }
 
 ///|
@@ -7475,16 +7244,13 @@ fn step_79() -> Unit raise {
   let t5081 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.real_bounded_subset()), t5065), t5066), t5067), t5080])
   let t5064 = @simp.rewrite_tac(@list.List([@metric.real_compact_eq_bounded_closed()]))
   let t5082 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5064), @tactics.conj_tac), t5081)
-  real_compact_levelset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ y : Real, real_compact(s) && real_continuous_on(f, s) → real_compact({(x : Real) | IN(x, s) && f(x) == y})"), t5082))
+  thm_store.set("REAL_COMPACT_LEVELSET", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ y : Real, real_compact(s) && real_continuous_on(f, s) → real_compact({(x : Real) | IN(x, s) && f(x) == y})"), t5082))
 }
-
-///|
-let real_compact_levelset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_COMPACT_LEVELSET")
 
 ///|
 /// `REAL_COMPACT_LEVELSET`
 pub fn real_compact_levelset() -> @kernel.Thm {
-  real_compact_levelset_c.get()
+  thm_store.get("REAL_COMPACT_LEVELSET")
 }
 
 ///|
@@ -7511,16 +7277,13 @@ fn step_80() -> Unit raise {
   let t5084 = @simp.rewrite_tac(@list.List([@sets.subset()]))
   let t5083 = @theorems.intro_tac("ab cd continuous ends")
   let t5103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5083), t5084), t5085), t5086), @tactics.disch_tac), t5087), t5097), t5098), t5099), t5100), t5101), t5102)
-  real_interval_endpoints_cover_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, a <= b && c <= d && real_continuous_on(f, real_interval([(a, b)])) && (f(a) <= c && d <= f(b) || f(b) <= c && d <= f(a)) → SUBSET(real_interval([(c, d)]), IMAGE(f, real_interval([(a, b)])))"), t5103))
+  thm_store.set("REAL_INTERVAL_ENDPOINTS_COVER", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, a <= b && c <= d && real_continuous_on(f, real_interval([(a, b)])) && (f(a) <= c && d <= f(b) || f(b) <= c && d <= f(a)) → SUBSET(real_interval([(c, d)]), IMAGE(f, real_interval([(a, b)])))"), t5103))
 }
-
-///|
-let real_interval_endpoints_cover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ENDPOINTS_COVER")
 
 ///|
 /// `REAL_INTERVAL_ENDPOINTS_COVER`
 pub fn real_interval_endpoints_cover() -> @kernel.Thm {
-  real_interval_endpoints_cover_c.get()
+  thm_store.get("REAL_INTERVAL_ENDPOINTS_COVER")
 }
 
 ///|
@@ -7556,16 +7319,13 @@ fn step_81() -> Unit raise {
   let t5105 = @theorems.intro_tac("ordered ibound jbound distinct left right")
   let t5104 = @simp.rewrite_tac(@list.List([@misc.in_real_interval()]))
   let t5127 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5104), t5105), t5106), t5126)
-  real_interval_adjacent_intersection_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : (Num) -> Real, ∀ n : Num, ∀ i : Num, ∀ j : Num, ∀ x : Real, (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && i + 1 < n && j + 1 < n && !(i == j) && IN(x, real_interval([(z(i), z(i + 1))])) && IN(x, real_interval([(z(j), z(j + 1))])) → i + 1 == j && x == z(j) || j + 1 == i && x == z(i)"), t5127))
+  thm_store.set("REAL_INTERVAL_ADJACENT_INTERSECTION", @tactics.prove(@term_syntax.parse_term("∀ z : (Num) -> Real, ∀ n : Num, ∀ i : Num, ∀ j : Num, ∀ x : Real, (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && i + 1 < n && j + 1 < n && !(i == j) && IN(x, real_interval([(z(i), z(i + 1))])) && IN(x, real_interval([(z(j), z(j + 1))])) → i + 1 == j && x == z(j) || j + 1 == i && x == z(i)"), t5127))
 }
-
-///|
-let real_interval_adjacent_intersection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ADJACENT_INTERSECTION")
 
 ///|
 /// `REAL_INTERVAL_ADJACENT_INTERSECTION`
 pub fn real_interval_adjacent_intersection() -> @kernel.Thm {
-  real_interval_adjacent_intersection_c.get()
+  thm_store.get("REAL_INTERVAL_ADJACENT_INTERSECTION")
 }
 
 ///|
@@ -7630,16 +7390,13 @@ fn step_82() -> Unit raise {
   })
   let t5128 = @theorems.intro_tac(("continuous ordered ibound jbound pibound psibound " + "fi fsi straddles"))
   let t5184 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5128), t5133), t5143), t5144), t5145), t5183)
-  real_interval_ordered_cover_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, real_continuous_on(f, UNIV) && (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && i + 1 < n && j + 1 < n && p(i) < n && p(i + 1) < n && f(z(i)) == z(p(i)) && f(z(i + 1)) == z(p(i + 1)) && adjacent_interval_cover(p, i, j) → SUBSET(real_interval([(z(j), z(j + 1))]), IMAGE(f, real_interval([(z(i), z(i + 1))])))"), t5184))
+  thm_store.set("REAL_INTERVAL_ORDERED_COVER", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, real_continuous_on(f, UNIV) && (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && i + 1 < n && j + 1 < n && p(i) < n && p(i + 1) < n && f(z(i)) == z(p(i)) && f(z(i + 1)) == z(p(i + 1)) && adjacent_interval_cover(p, i, j) → SUBSET(real_interval([(z(j), z(j + 1))]), IMAGE(f, real_interval([(z(i), z(i + 1))])))"), t5184))
 }
-
-///|
-let real_interval_ordered_cover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ORDERED_COVER")
 
 ///|
 /// `REAL_INTERVAL_ORDERED_COVER`
 pub fn real_interval_ordered_cover() -> @kernel.Thm {
-  real_interval_ordered_cover_c.get()
+  thm_store.get("REAL_INTERVAL_ORDERED_COVER")
 }
 
 ///|
@@ -7693,16 +7450,13 @@ fn step_83() -> Unit raise {
   let t5187 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : (Num) -> Num)"), t5186]), finite_cyclic_crossing()))
   let t5185 = @theorems.intro_tac("continuous nontrivial ordered cycle")
   let t5227 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5185), t5187), @tactics.ants_tac), t5205), t5206), t5211), t5212), t5217), t5218), @tactics.conj_tac), t5226)
-  real_interval_cyclic_selfcover_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, real_continuous_on(f, UNIV) && 1 < n && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i) && f(z(i)) == z(p(i))) → (∃ i : Num, i + 1 < n && SUBSET(real_interval([(z(i), z(i + 1))]), IMAGE(f, real_interval([(z(i), z(i + 1))]))))"), t5227))
+  thm_store.set("REAL_INTERVAL_CYCLIC_SELFCOVER", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, real_continuous_on(f, UNIV) && 1 < n && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i) && f(z(i)) == z(p(i))) → (∃ i : Num, i + 1 < n && SUBSET(real_interval([(z(i), z(i + 1))]), IMAGE(f, real_interval([(z(i), z(i + 1))]))))"), t5227))
 }
-
-///|
-let real_interval_cyclic_selfcover_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_CYCLIC_SELFCOVER")
 
 ///|
 /// `REAL_INTERVAL_CYCLIC_SELFCOVER`
 pub fn real_interval_cyclic_selfcover() -> @kernel.Thm {
-  real_interval_cyclic_selfcover_c.get()
+  thm_store.get("REAL_INTERVAL_CYCLIC_SELFCOVER")
 }
 
 ///|
@@ -7864,16 +7618,13 @@ fn step_84() -> Unit raise {
     }
   })
   let t5360 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5231), t5233), t5234), @tactics.ants_tac), t5238), t5239), t5243), t5248), t5252), t5254), t5255), @tactics.ants_tac), t5260), t5261), t5266), t5267), t5268), @list.List([@calc_rat.asm_real_arith_tac, @calc_rat.asm_real_arith_tac, @calc_rat.asm_real_arith_tac, @tactics.all_tac])), t5273), t5337), t5338), @tactics.conj_tac), t5359)
-  real_interval_endpoints_subinterval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ x : Real, ∀ y : Real, ∀ c : Real, ∀ d : Real, x < y && c < d && real_continuous_on(f, real_interval([(x, y)])) && f(x) == c && f(y) == d → (∃ u : Real, ∃ v : Real, x <= u && u <= v && v <= y && IMAGE(f, real_interval([(u, v)])) == real_interval([(c, d)]))"), t5360))
+  thm_store.set("REAL_INTERVAL_ENDPOINTS_SUBINTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ x : Real, ∀ y : Real, ∀ c : Real, ∀ d : Real, x < y && c < d && real_continuous_on(f, real_interval([(x, y)])) && f(x) == c && f(y) == d → (∃ u : Real, ∃ v : Real, x <= u && u <= v && v <= y && IMAGE(f, real_interval([(u, v)])) == real_interval([(c, d)]))"), t5360))
 }
-
-///|
-let real_interval_endpoints_subinterval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ENDPOINTS_SUBINTERVAL")
 
 ///|
 /// `REAL_INTERVAL_ENDPOINTS_SUBINTERVAL`
 pub fn real_interval_endpoints_subinterval() -> @kernel.Thm {
-  real_interval_endpoints_subinterval_c.get()
+  thm_store.get("REAL_INTERVAL_ENDPOINTS_SUBINTERVAL")
 }
 
 ///|
@@ -8024,16 +7775,13 @@ fn step_85() -> Unit raise {
   let t5362 = @class.asm_cases_tac(@term_syntax.parse_term("(c : Real) == (d : Real)"))
   let t5361 = @theorems.intro_tac("ab cd continuous cover")
   let t5477 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5361), t5362), t5388), t5392), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t5396), t5401), t5403), t5407), t5411), t5412), t5434), t5438), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t5443), @tactics.ants_tac), t5450), t5451), t5456), t5457), t5459), t5463), t5468), t5475), t5476)
-  real_interval_cover_subinterval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, a <= b && c <= d && real_continuous_on(f, real_interval([(a, b)])) && SUBSET(real_interval([(c, d)]), IMAGE(f, real_interval([(a, b)]))) → (∃ u : Real, ∃ v : Real, u <= v && SUBSET(real_interval([(u, v)]), real_interval([(a, b)])) && IMAGE(f, real_interval([(u, v)])) == real_interval([(c, d)]))"), t5477))
+  thm_store.set("REAL_INTERVAL_COVER_SUBINTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, a <= b && c <= d && real_continuous_on(f, real_interval([(a, b)])) && SUBSET(real_interval([(c, d)]), IMAGE(f, real_interval([(a, b)]))) → (∃ u : Real, ∃ v : Real, u <= v && SUBSET(real_interval([(u, v)]), real_interval([(a, b)])) && IMAGE(f, real_interval([(u, v)])) == real_interval([(c, d)]))"), t5477))
 }
-
-///|
-let real_interval_cover_subinterval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_COVER_SUBINTERVAL")
 
 ///|
 /// `REAL_INTERVAL_COVER_SUBINTERVAL`
 pub fn real_interval_cover_subinterval() -> @kernel.Thm {
-  real_interval_cover_subinterval_c.get()
+  thm_store.get("REAL_INTERVAL_COVER_SUBINTERVAL")
 }
 
 ///|
@@ -8078,16 +7826,13 @@ fn step_86() -> Unit raise {
     }
   })
   let t5511 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5481), t5485), t5489), t5490), t5493), @tactics.ants_tac), t5501), t5505), t5506), t5507), t5508), t5509), t5510), @calc_rat.asm_real_arith_tac)
-  real_continuous_on_fixpoint_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, is_realinterval(s) && real_continuous_on(f, s) && (∃ x : Real, IN(x, s) && f(x) <= x) && (∃ y : Real, IN(y, s) && y <= f(y)) → (∃ x : Real, IN(x, s) && f(x) == x)"), t5511))
+  thm_store.set("REAL_CONTINUOUS_ON_FIXPOINT", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, is_realinterval(s) && real_continuous_on(f, s) && (∃ x : Real, IN(x, s) && f(x) <= x) && (∃ y : Real, IN(y, s) && y <= f(y)) → (∃ x : Real, IN(x, s) && f(x) == x)"), t5511))
 }
-
-///|
-let real_continuous_on_fixpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_ON_FIXPOINT")
 
 ///|
 /// `REAL_CONTINUOUS_ON_FIXPOINT`
 pub fn real_continuous_on_fixpoint() -> @kernel.Thm {
-  real_continuous_on_fixpoint_c.get()
+  thm_store.get("REAL_CONTINUOUS_ON_FIXPOINT")
 }
 
 ///|
@@ -8145,16 +7890,13 @@ fn step_87() -> Unit raise {
   let t5513 = @tactics.match_mp_tac(real_continuous_on_fixpoint())
   let t5512 = @theorems.intro_tac("endpoints continuous cover")
   let t5553 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5512), t5513), t5514), @tactics.conj_tac), t5552)
-  real_interval_cover_fixpoint_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Real, ∀ b : Real, a <= b && real_continuous_on(f, real_interval([(a, b)])) && SUBSET(real_interval([(a, b)]), IMAGE(f, real_interval([(a, b)]))) → (∃ x : Real, IN(x, real_interval([(a, b)])) && f(x) == x)"), t5553))
+  thm_store.set("REAL_INTERVAL_COVER_FIXPOINT", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Real, ∀ b : Real, a <= b && real_continuous_on(f, real_interval([(a, b)])) && SUBSET(real_interval([(a, b)]), IMAGE(f, real_interval([(a, b)]))) → (∃ x : Real, IN(x, real_interval([(a, b)])) && f(x) == x)"), t5553))
 }
-
-///|
-let real_interval_cover_fixpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_COVER_FIXPOINT")
 
 ///|
 /// `REAL_INTERVAL_COVER_FIXPOINT`
 pub fn real_interval_cover_fixpoint() -> @kernel.Thm {
-  real_interval_cover_fixpoint_c.get()
+  thm_store.get("REAL_INTERVAL_COVER_FIXPOINT")
 }
 
 ///|
@@ -8180,16 +7922,13 @@ fn step_88() -> Unit raise {
   let t5554 = @simp.rewrite_tac(@list.List([@iter.iter_pointless(), @trivia.i_def(), @realanalysis.real_continuous_on_id()]))
   let t5571 = @list.List([@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5554), t5570])
   let t5572 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t5571)
-  real_continuous_on_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ s : (Real) -> Bool, real_continuous_on(f, UNIV) → real_continuous_on(ITER(n, f), s)"), t5572))
+  thm_store.set("REAL_CONTINUOUS_ON_ITER", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ s : (Real) -> Bool, real_continuous_on(f, UNIV) → real_continuous_on(ITER(n, f), s)"), t5572))
 }
-
-///|
-let real_continuous_on_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_ON_ITER")
 
 ///|
 /// `REAL_CONTINUOUS_ON_ITER`
 pub fn real_continuous_on_iter() -> @kernel.Thm {
-  real_continuous_on_iter_c.get()
+  thm_store.get("REAL_CONTINUOUS_ON_ITER")
 }
 
 ///|
@@ -8322,16 +8061,13 @@ fn step_89() -> Unit raise {
   let t5573 = @term_syntax.parse_term("(b : (Num) -> Real)")
   let t5601 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(a : (Num) -> Real)"), t5573])), t5574), t5579), t5580), t5592), t5600])
   let t5682 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t5601), t5609), @tactics.ants_tac), t5620), t5625), t5626), t5631), @tactics.ants_tac), t5655), t5656), t5661), t5662), t5681)
-  real_interval_cover_chain_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) → (∃ u : Real, ∃ v : Real, u <= v && SUBSET(real_interval([(u, v)]), real_interval([(a(0), b(0))])) && IMAGE(ITER(n, f), real_interval([(u, v)])) == real_interval([(a(n), b(n))]) && (∀ i : Num, i <= n → SUBSET(IMAGE(ITER(i, f), real_interval([(u, v)])), real_interval([(a(i), b(i))]))))"), t5682))
+  thm_store.set("REAL_INTERVAL_COVER_CHAIN", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) → (∃ u : Real, ∃ v : Real, u <= v && SUBSET(real_interval([(u, v)]), real_interval([(a(0), b(0))])) && IMAGE(ITER(n, f), real_interval([(u, v)])) == real_interval([(a(n), b(n))]) && (∀ i : Num, i <= n → SUBSET(IMAGE(ITER(i, f), real_interval([(u, v)])), real_interval([(a(i), b(i))]))))"), t5682))
 }
-
-///|
-let real_interval_cover_chain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_COVER_CHAIN")
 
 ///|
 /// `REAL_INTERVAL_COVER_CHAIN`
 pub fn real_interval_cover_chain() -> @kernel.Thm {
-  real_interval_cover_chain_c.get()
+  thm_store.get("REAL_INTERVAL_COVER_CHAIN")
 }
 
 ///|
@@ -8393,16 +8129,13 @@ fn step_90() -> Unit raise {
   let t5687 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t5686, t5685, t5684]), real_interval_cover_chain()))
   let t5683 = @theorems.intro_tac("continuous endpoints covers closeda closedb")
   let t5731 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5683), t5687), @tactics.ants_tac), t5688), t5689), t5693), t5700), t5703), @tactics.ants_tac), t5706), t5707), t5708), t5709), t5730)
-  real_interval_cover_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) && a(n) == a(0) && b(n) == b(0) → (∃ x : Real, IN(x, real_interval([(a(0), b(0))])) && ITER(n, f, x) == x && (∀ i : Num, i <= n → IN(ITER(i, f, x), real_interval([(a(i), b(i))]))))"), t5731))
+  thm_store.set("REAL_INTERVAL_COVER_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) && a(n) == a(0) && b(n) == b(0) → (∃ x : Real, IN(x, real_interval([(a(0), b(0))])) && ITER(n, f, x) == x && (∀ i : Num, i <= n → IN(ITER(i, f, x), real_interval([(a(i), b(i))]))))"), t5731))
 }
-
-///|
-let real_interval_cover_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_COVER_CYCLE")
 
 ///|
 /// `REAL_INTERVAL_COVER_CYCLE`
 pub fn real_interval_cover_cycle() -> @kernel.Thm {
-  real_interval_cover_cycle_c.get()
+  thm_store.get("REAL_INTERVAL_COVER_CYCLE")
 }
 
 ///|
@@ -8528,16 +8261,13 @@ fn step_91() -> Unit raise {
   let t5736 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t5735, t5734, t5733]), real_interval_cover_cycle()))
   let t5732 = @theorems.intro_tac("continuous positive endpoints covers closeda closedb separated")
   let t5823 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5732), t5736), @tactics.ants_tac), t5737), t5738), t5741), t5742), t5743), t5747), t5753), t5757), t5820), t5821), t5822)
-  real_interval_cover_cycle_minimal_period_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && 0 < n && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) && a(n) == a(0) && b(n) == b(0) && (∀ i : Num, ∀ x : Real, 0 < i && i < n && IN(x, real_interval([(a(0), b(0))])) && IN(x, real_interval([(a(i), b(i))])) → !(ITER(i, f, x) == x)) → (∃ x : Real, minimal_period(f, n, x) && (∀ i : Num, i <= n → IN(ITER(i, f, x), real_interval([(a(i), b(i))]))))"), t5823))
+  thm_store.set("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD_GEN", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && 0 < n && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) && a(n) == a(0) && b(n) == b(0) && (∀ i : Num, ∀ x : Real, 0 < i && i < n && IN(x, real_interval([(a(0), b(0))])) && IN(x, real_interval([(a(i), b(i))])) → !(ITER(i, f, x) == x)) → (∃ x : Real, minimal_period(f, n, x) && (∀ i : Num, i <= n → IN(ITER(i, f, x), real_interval([(a(i), b(i))]))))"), t5823))
 }
-
-///|
-let real_interval_cover_cycle_minimal_period_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD_GEN")
 
 ///|
 /// `REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD_GEN`
 pub fn real_interval_cover_cycle_minimal_period_gen() -> @kernel.Thm {
-  real_interval_cover_cycle_minimal_period_gen_c.get()
+  thm_store.get("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD_GEN")
 }
 
 ///|
@@ -8769,16 +8499,13 @@ fn step_92() -> Unit raise {
   let t5828 = @tactics.mp_tac(@equal.beta_rule(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t5827, t5826, t5825]), real_interval_cover_cycle_minimal_period_gen())))
   let t5824 = @theorems.intro_tac(("continuous ordered transition oldminimal positive short " + "bound closed first covers"))
   let t6004 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5824), t5828), @tactics.ants_tac), t6003)
-  real_interval_ordered_first_return_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ q : (Num) -> Num, real_continuous_on(f, UNIV) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && 0 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && (∀ r : Num, 0 < r && r < k → !(q(r) == q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∃ x : Real, minimal_period(f, k, x))"), t6004))
+  thm_store.set("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ q : (Num) -> Num, real_continuous_on(f, UNIV) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && 0 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && (∀ r : Num, 0 < r && r < k → !(q(r) == q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∃ x : Real, minimal_period(f, k, x))"), t6004))
 }
-
-///|
-let real_interval_ordered_first_return_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE")
 
 ///|
 /// `REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE`
 pub fn real_interval_ordered_first_return_cycle() -> @kernel.Thm {
-  real_interval_ordered_first_return_cycle_c.get()
+  thm_store.get("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE")
 }
 
 ///|
@@ -9067,16 +8794,13 @@ fn step_93() -> Unit raise {
   let t6009 = @tactics.mp_tac(@equal.beta_rule(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t6008, t6007, t6006]), real_interval_cover_cycle())))
   let t6005 = @theorems.intro_tac(("continuous ordered transition oldminimal positive " + "nonmultiple bound closed first covers"))
   let t6230 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6005), t6009), @tactics.ants_tac), t6084), t6087), @tactics.ants_tac), t6089), t6093), t6099), t6103), t6224), t6225), t6229)
-  real_interval_ordered_first_return_cycle_nonmultiple_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ q : (Num) -> Num, real_continuous_on(f, UNIV) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && 0 < k && !divides(n, k) && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && (∀ r : Num, 0 < r && r < k → !(q(r) == q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∃ x : Real, minimal_period(f, k, x))"), t6230))
+  thm_store.set("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE_NONMULTIPLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ q : (Num) -> Num, real_continuous_on(f, UNIV) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && 0 < k && !divides(n, k) && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && (∀ r : Num, 0 < r && r < k → !(q(r) == q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∃ x : Real, minimal_period(f, k, x))"), t6230))
 }
-
-///|
-let real_interval_ordered_first_return_cycle_nonmultiple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE_NONMULTIPLE")
 
 ///|
 /// `REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE_NONMULTIPLE`
 pub fn real_interval_ordered_first_return_cycle_nonmultiple() -> @kernel.Thm {
-  real_interval_ordered_first_return_cycle_nonmultiple_c.get()
+  thm_store.get("REAL_INTERVAL_ORDERED_FIRST_RETURN_CYCLE_NONMULTIPLE")
 }
 
 ///|
@@ -9164,16 +8888,13 @@ fn step_94() -> Unit raise {
   let t6237 = @tactics.match_mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t6236, t6235, t6234, t6233, t6232]), real_interval_ordered_first_return_cycle()))
   let t6231 = @theorems.intro_tac(("continuous ordered transition oldminimal positive short " + "bound closed distinct covers"))
   let t6291 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6231), t6237), t6238), t6290)
-  real_interval_ordered_simple_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ q : (Num) -> Num, real_continuous_on(f, UNIV) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && 0 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∃ x : Real, minimal_period(f, k, x))"), t6291))
+  thm_store.set("REAL_INTERVAL_ORDERED_SIMPLE_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ k : Num, ∀ q : (Num) -> Num, real_continuous_on(f, UNIV) && (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && 0 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))) → (∃ x : Real, minimal_period(f, k, x))"), t6291))
 }
-
-///|
-let real_interval_ordered_simple_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ORDERED_SIMPLE_CYCLE")
 
 ///|
 /// `REAL_INTERVAL_ORDERED_SIMPLE_CYCLE`
 pub fn real_interval_ordered_simple_cycle() -> @kernel.Thm {
-  real_interval_ordered_simple_cycle_c.get()
+  thm_store.get("REAL_INTERVAL_ORDERED_SIMPLE_CYCLE")
 }
 
 ///|
@@ -9207,16 +8928,13 @@ fn step_95() -> Unit raise {
   let t6293 = @tactics.match_mp_tac(real_interval_cover_cycle_minimal_period_gen())
   let t6292 = @theorems.intro_tac(("continuous positive endpoints covers closedleft closedright " + "separated"))
   let t6315 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6292), t6293), t6294), t6296), t6297), t6302), t6307), t6313), t6314)
-  real_interval_cover_cycle_minimal_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && 0 < n && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) && a(n) == a(0) && b(n) == b(0) && (∀ i : Num, 0 < i && i < n → DISJOINT(real_interval([(a(0), b(0))]), real_interval([(a(i), b(i))]))) → (∃ x : Real, minimal_period(f, n, x) && (∀ i : Num, i <= n → IN(ITER(i, f, x), real_interval([(a(i), b(i))]))))"), t6315))
+  thm_store.set("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, real_continuous_on(f, UNIV) && 0 < n && (∀ i : Num, i <= n → a(i) <= b(i)) && (∀ i : Num, i < n → SUBSET(real_interval([(a(SUC(i)), b(SUC(i)))]), IMAGE(f, real_interval([(a(i), b(i))])))) && a(n) == a(0) && b(n) == b(0) && (∀ i : Num, 0 < i && i < n → DISJOINT(real_interval([(a(0), b(0))]), real_interval([(a(i), b(i))]))) → (∃ x : Real, minimal_period(f, n, x) && (∀ i : Num, i <= n → IN(ITER(i, f, x), real_interval([(a(i), b(i))]))))"), t6315))
 }
-
-///|
-let real_interval_cover_cycle_minimal_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD")
 
 ///|
 /// `REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD`
 pub fn real_interval_cover_cycle_minimal_period() -> @kernel.Thm {
-  real_interval_cover_cycle_minimal_period_c.get()
+  thm_store.get("REAL_INTERVAL_COVER_CYCLE_MINIMAL_PERIOD")
 }
 
 ///|
@@ -9306,16 +9024,13 @@ fn step_96() -> Unit raise {
   let t6317 = @theorems.intro_tac("odd nontrivial @x. minimal")
   let t6316 = @simp.rewrite_tac(@list.List([has_period()]))
   let t6389 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6316), t6317), t6321), t6322), t6326), @tactics.ants_tac), t6328), t6333), t6339), t6344), t6356), t6361), t6376), t6378), @tactics.ants_tac), t6380), t6387), t6388)
-  odd_period_ordered_simple_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ODD(n) && 2 < n && has_period(f, n) → (∃ z : (Num) -> Real, ∃ p : (Num) -> Num, ∃ k : Num, ∃ q : (Num) -> Num, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) && 1 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < k → !adjacent_interval_cover(p, q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t6389))
+  thm_store.set("ODD_PERIOD_ORDERED_SIMPLE_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ODD(n) && 2 < n && has_period(f, n) → (∃ z : (Num) -> Real, ∃ p : (Num) -> Num, ∃ k : Num, ∃ q : (Num) -> Num, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) && 1 < k && k < n && (∀ r : Num, r <= k → q(r) + 1 < n) && q(0) == q(k) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < k → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < k → !adjacent_interval_cover(p, q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < k → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < k → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t6389))
 }
-
-///|
-let odd_period_ordered_simple_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_PERIOD_ORDERED_SIMPLE_CYCLE")
 
 ///|
 /// `ODD_PERIOD_ORDERED_SIMPLE_CYCLE`
 pub fn odd_period_ordered_simple_cycle() -> @kernel.Thm {
-  odd_period_ordered_simple_cycle_c.get()
+  thm_store.get("ODD_PERIOD_ORDERED_SIMPLE_CYCLE")
 }
 
 ///|
@@ -9385,16 +9100,13 @@ fn step_97() -> Unit raise {
   let t6392 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t6391]), odd_period_ordered_simple_cycle()))
   let t6390 = @theorems.intro_tac("continuous odd nontrivial period larger nonmultiple")
   let t6444 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6390), t6392), @tactics.ants_tac), t6394), t6399), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t6404), @tactics.ants_tac), t6406), t6411), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t6414), t6420), @tactics.ants_tac), t6437), t6438), t6439), t6443)
-  odd_period_imp_larger_nonmultiple_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ m : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && n < m && !divides(n, m) → has_period(f, m)"), t6444))
+  thm_store.set("ODD_PERIOD_IMP_LARGER_NONMULTIPLE_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ m : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && n < m && !divides(n, m) → has_period(f, m)"), t6444))
 }
-
-///|
-let odd_period_imp_larger_nonmultiple_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_PERIOD_IMP_LARGER_NONMULTIPLE_PERIOD")
 
 ///|
 /// `ODD_PERIOD_IMP_LARGER_NONMULTIPLE_PERIOD`
 pub fn odd_period_imp_larger_nonmultiple_period() -> @kernel.Thm {
-  odd_period_imp_larger_nonmultiple_period_c.get()
+  thm_store.get("ODD_PERIOD_IMP_LARGER_NONMULTIPLE_PERIOD")
 }
 
 ///|
@@ -9502,16 +9214,13 @@ fn step_98() -> Unit raise {
   let t6446 = @class.asm_cases_tac(@term_syntax.parse_term("divides((n : Num), (m : Num))"))
   let t6445 = @theorems.intro_tac("continuous odd nontrivial period larger")
   let t6536 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6445), t6446), t6450), t6455), t6458), t6459), t6535)
-  odd_period_imp_larger_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ m : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && n < m → has_period(f, m)"), t6536))
+  thm_store.set("ODD_PERIOD_IMP_LARGER_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ m : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && n < m → has_period(f, m)"), t6536))
 }
-
-///|
-let odd_period_imp_larger_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_PERIOD_IMP_LARGER_PERIOD")
 
 ///|
 /// `ODD_PERIOD_IMP_LARGER_PERIOD`
 pub fn odd_period_imp_larger_period() -> @kernel.Thm {
-  odd_period_imp_larger_period_c.get()
+  thm_store.get("ODD_PERIOD_IMP_LARGER_PERIOD")
 }
 
 ///|
@@ -9674,16 +9383,13 @@ fn step_99() -> Unit raise {
   let t6539 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t6538]), odd_period_ordered_simple_cycle()))
   let t6537 = @theorems.intro_tac("continuous odd nontrivial period least")
   let t6666 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6537), t6539), @tactics.ants_tac), t6541), t6547), @tactics.ants_tac), t6561), t6566), t6572), t6577), t6655), t6658), t6664), t6665)
-  least_odd_period_ordered_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && (∀ m : Num, ODD(m) && 1 < m && m < n → !has_period(f, m)) → (∃ z : (Num) -> Real, ∃ p : (Num) -> Num, ∃ q : (Num) -> Num, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) && (∀ r : Num, r <= n - 1 → q(r) + 1 < n) && q(0) == q(n - 1) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < n - 1 → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < n - 1 → !adjacent_interval_cover(p, q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < n - 1 → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < n - 1 → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t6666))
+  thm_store.set("LEAST_ODD_PERIOD_ORDERED_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && (∀ m : Num, ODD(m) && 1 < m && m < n → !has_period(f, m)) → (∃ z : (Num) -> Real, ∃ p : (Num) -> Num, ∃ q : (Num) -> Num, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)) && (∀ r : Num, r <= n - 1 → q(r) + 1 < n) && q(0) == q(n - 1) && p(q(0) + 1) <= q(0) && q(0) + 1 <= p(q(0)) && adjacent_interval_cover(p, q(0), q(0)) && (∀ r : Num, ∀ s : Num, r < s && s < n - 1 → !(q(r) == q(s))) && (∀ r : Num, ∀ s : Num, r + 1 < s && s < n - 1 → !adjacent_interval_cover(p, q(r), q(s))) && (∀ r : Num, 0 < r && r + 1 < n - 1 → !adjacent_interval_cover(p, q(r), q(0))) && (∀ r : Num, r < n - 1 → adjacent_interval_cover(p, q(r), q(SUC(r)))))"), t6666))
 }
-
-///|
-let least_odd_period_ordered_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAST_ODD_PERIOD_ORDERED_CYCLE")
 
 ///|
 /// `LEAST_ODD_PERIOD_ORDERED_CYCLE`
 pub fn least_odd_period_ordered_cycle() -> @kernel.Thm {
-  least_odd_period_ordered_cycle_c.get()
+  thm_store.get("LEAST_ODD_PERIOD_ORDERED_CYCLE")
 }
 
 ///|
@@ -9784,16 +9490,13 @@ fn step_100() -> Unit raise {
   let t6668 = @theorems.intro_tac("@x. minimal")
   let t6667 = @simp.rewrite_tac(@list.List([has_period()]))
   let t6745 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6667), t6668), t6671), t6672), t6673), t6677), t6678), t6679), t6684), t6685), t6690), t6695), t6696), t6744)
-  has_period_ordered_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, has_period(f, n) → (∃ z : (Num) -> Real, ∃ p : (Num) -> Num, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)))"), t6745))
+  thm_store.set("HAS_PERIOD_ORDERED_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, has_period(f, n) → (∃ z : (Num) -> Real, ∃ p : (Num) -> Num, (∀ i : Num, ∀ j : Num, i < j && j < n → z(i) < z(j)) && (∀ i : Num, i < n → p(i) < n && f(z(i)) == z(p(i))) && (∀ i : Num, i < n → minimal_period(f, n, z(i))) && (∀ i : Num, i < n → p(i) < n && minimal_period(p, n, i)))"), t6745))
 }
-
-///|
-let has_period_ordered_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_ORDERED_CYCLE")
 
 ///|
 /// `HAS_PERIOD_ORDERED_CYCLE`
 pub fn has_period_ordered_cycle() -> @kernel.Thm {
-  has_period_ordered_cycle_c.get()
+  thm_store.get("HAS_PERIOD_ORDERED_CYCLE")
 }
 
 ///|
@@ -10056,16 +9759,13 @@ fn step_101() -> Unit raise {
       s6748(x6749)
     }
   })), t6754), t6763), t6768), t6778), t6783), t6809), t6814), t6841), t6846), t6874), t6879), t6887), t6892), t6900), t6905), t6913), t6918), t6926), t6930), t6934), t6938), t6942), t6943), t6944), t6945), t6946), t6947), t6948), t6949), @int.asm_arith_tac)
-  finite_cyclic_4_two_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, i < 4 → p(i) < 4 && minimal_period(p, 4, i)) → adjacent_interval_cover(p, 0, 1) && adjacent_interval_cover(p, 1, 0) || adjacent_interval_cover(p, 0, 2) && adjacent_interval_cover(p, 2, 0) || adjacent_interval_cover(p, 1, 2) && adjacent_interval_cover(p, 2, 1)"), t6950))
+  thm_store.set("FINITE_CYCLIC_4_TWO_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ p : (Num) -> Num, (∀ i : Num, i < 4 → p(i) < 4 && minimal_period(p, 4, i)) → adjacent_interval_cover(p, 0, 1) && adjacent_interval_cover(p, 1, 0) || adjacent_interval_cover(p, 0, 2) && adjacent_interval_cover(p, 2, 0) || adjacent_interval_cover(p, 1, 2) && adjacent_interval_cover(p, 2, 1)"), t6950))
 }
-
-///|
-let finite_cyclic_4_two_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_CYCLIC_4_TWO_CYCLE")
 
 ///|
 /// `FINITE_CYCLIC_4_TWO_CYCLE`
 pub fn finite_cyclic_4_two_cycle() -> @kernel.Thm {
-  finite_cyclic_4_two_cycle_c.get()
+  thm_store.get("FINITE_CYCLIC_4_TWO_CYCLE")
 }
 
 ///|
@@ -10094,16 +9794,13 @@ fn step_102() -> Unit raise {
   let t6955 = @term_syntax.parse_term("(z : (Num) -> Real)")
   let t6956 = @tactics.match_mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t6955, t6954, t6953, t6952, t6951]), real_interval_ordered_simple_cycle()))
   let t6973 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t6956), t6972)
-  real_interval_ordered_two_cycle_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, real_continuous_on(f, UNIV) && (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && (∀ r : Num, r < n → p(r) < n && f(z(r)) == z(p(r))) && (∀ r : Num, r < n → minimal_period(f, n, z(r))) && i + 1 < n && j + 1 < n && !(i == j) && adjacent_interval_cover(p, i, j) && adjacent_interval_cover(p, j, i) → (∃ x : Real, minimal_period(f, 2, x))"), t6973))
+  thm_store.set("REAL_INTERVAL_ORDERED_TWO_CYCLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ z : (Num) -> Real, ∀ p : (Num) -> Num, ∀ n : Num, ∀ i : Num, ∀ j : Num, real_continuous_on(f, UNIV) && (∀ r : Num, ∀ s : Num, r < s && s < n → z(r) < z(s)) && (∀ r : Num, r < n → p(r) < n && f(z(r)) == z(p(r))) && (∀ r : Num, r < n → minimal_period(f, n, z(r))) && i + 1 < n && j + 1 < n && !(i == j) && adjacent_interval_cover(p, i, j) && adjacent_interval_cover(p, j, i) → (∃ x : Real, minimal_period(f, 2, x))"), t6973))
 }
-
-///|
-let real_interval_ordered_two_cycle_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_INTERVAL_ORDERED_TWO_CYCLE")
 
 ///|
 /// `REAL_INTERVAL_ORDERED_TWO_CYCLE`
 pub fn real_interval_ordered_two_cycle() -> @kernel.Thm {
-  real_interval_ordered_two_cycle_c.get()
+  thm_store.get("REAL_INTERVAL_ORDERED_TWO_CYCLE")
 }
 
 ///|
@@ -10142,16 +9839,13 @@ fn step_103() -> Unit raise {
   let t6974 = @term_syntax.parse_term("4")
   let t6975 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t6974]), has_period_ordered_cycle()))
   let t7006 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @theorems.intro_tac("continuous period")), t6975), t6976), t6977), t6978), t6979), t6980), t6981), t7005)
-  period_4_imp_period_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, real_continuous_on(f, UNIV) && has_period(f, 4) → has_period(f, 2)"), t7006))
+  thm_store.set("PERIOD_4_IMP_PERIOD_2", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, real_continuous_on(f, UNIV) && has_period(f, 4) → has_period(f, 2)"), t7006))
 }
-
-///|
-let period_4_imp_period_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIOD_4_IMP_PERIOD_2")
 
 ///|
 /// `PERIOD_4_IMP_PERIOD_2`
 pub fn period_4_imp_period_2() -> @kernel.Thm {
-  period_4_imp_period_2_c.get()
+  thm_store.get("PERIOD_4_IMP_PERIOD_2")
 }
 
 ///|
@@ -10192,16 +9886,13 @@ fn step_104() -> Unit raise {
   let t7008 = @list.List([@simp.asm_rewrite_tac(@list.List([])), @tactics.all_tac])
   let t7007 = @class.asm_cases_tac(@term_syntax.parse_term("∃ i : Num, i < (n : Num) && (x : (Num) -> Real)(SUC(i)) <= x(i)"))
   let t7037 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t7007), t7008), t7013), t7015), t7020), t7036)
-  finite_real_cycle_descent_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Real, ∀ n : Num, 0 < n && x(n) == x(0) → (∃ i : Num, i < n && x(SUC(i)) <= x(i))"), t7037))
+  thm_store.set("FINITE_REAL_CYCLE_DESCENT", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Real, ∀ n : Num, 0 < n && x(n) == x(0) → (∃ i : Num, i < n && x(SUC(i)) <= x(i))"), t7037))
 }
-
-///|
-let finite_real_cycle_descent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_REAL_CYCLE_DESCENT")
 
 ///|
 /// `FINITE_REAL_CYCLE_DESCENT`
 pub fn finite_real_cycle_descent() -> @kernel.Thm {
-  finite_real_cycle_descent_c.get()
+  thm_store.get("FINITE_REAL_CYCLE_DESCENT")
 }
 
 ///|
@@ -10281,16 +9972,13 @@ fn step_105() -> Unit raise {
   })
   let t7038 = @theorems.intro_tac("continuous period")
   let t7098 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7038), t7044), t7045), t7047), t7048), t7053), t7063), t7068), t7078), t7080), @tactics.ants_tac), t7089), t7090), t7091), t7092), t7093), t7094), t7095), t7096), t7097)
-  has_period_imp_period_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && has_period(f, n) → has_period(f, 1)"), t7098))
+  thm_store.set("HAS_PERIOD_IMP_PERIOD_1", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && has_period(f, n) → has_period(f, 1)"), t7098))
 }
-
-///|
-let has_period_imp_period_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_IMP_PERIOD_1")
 
 ///|
 /// `HAS_PERIOD_IMP_PERIOD_1`
 pub fn has_period_imp_period_1() -> @kernel.Thm {
-  has_period_imp_period_1_c.get()
+  thm_store.get("HAS_PERIOD_IMP_PERIOD_1")
 }
 
 ///|
@@ -10681,16 +10369,13 @@ fn step_106() -> Unit raise {
   let t7101 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t7100]), least_odd_period_ordered_cycle()))
   let t7099 = @theorems.intro_tac("continuous positive period least")
   let t7385 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7099), t7101), @tactics.ants_tac), t7122), t7127), t7130), t7135), t7144), t7149), t7157), t7162), t7171), t7176), t7295), t7296), t7297), t7301), @tactics.ants_tac), t7339), t7345), @tactics.ants_tac), t7378), t7379), t7380), t7384)
-  least_odd_period_imp_even_periods_indexed_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, real_continuous_on(f, UNIV) && 0 < m && has_period(f, 2 * m + 1) && (∀ d : Num, ODD(d) && 1 < d && d < 2 * m + 1 → !has_period(f, d)) → (∀ s : Num, 0 < s && s <= m → has_period(f, 2 * s))"), t7385))
+  thm_store.set("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS_INDEXED", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, real_continuous_on(f, UNIV) && 0 < m && has_period(f, 2 * m + 1) && (∀ d : Num, ODD(d) && 1 < d && d < 2 * m + 1 → !has_period(f, d)) → (∀ s : Num, 0 < s && s <= m → has_period(f, 2 * s))"), t7385))
 }
-
-///|
-let least_odd_period_imp_even_periods_indexed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS_INDEXED")
 
 ///|
 /// `LEAST_ODD_PERIOD_IMP_EVEN_PERIODS_INDEXED`
 pub fn least_odd_period_imp_even_periods_indexed() -> @kernel.Thm {
-  least_odd_period_imp_even_periods_indexed_c.get()
+  thm_store.get("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS_INDEXED")
 }
 
 ///|
@@ -10751,16 +10436,13 @@ fn step_107() -> Unit raise {
   })
   let t7386 = @theorems.intro_tac("continuous odd nontrivial period least")
   let t7426 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7386), t7392), t7396), t7398), @tactics.ants_tac), t7423), t7424), @tactics.strip_tac), t7425), @int.asm_arith_tac)
-  least_odd_period_imp_even_periods_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && (∀ d : Num, ODD(d) && 1 < d && d < n → !has_period(f, d)) → (∀ s : Num, 0 < s && 2 * s < n → has_period(f, 2 * s))"), t7426))
+  thm_store.set("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && ODD(n) && 2 < n && has_period(f, n) && (∀ d : Num, ODD(d) && 1 < d && d < n → !has_period(f, d)) → (∀ s : Num, 0 < s && 2 * s < n → has_period(f, 2 * s))"), t7426))
 }
-
-///|
-let least_odd_period_imp_even_periods_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS")
 
 ///|
 /// `LEAST_ODD_PERIOD_IMP_EVEN_PERIODS`
 pub fn least_odd_period_imp_even_periods() -> @kernel.Thm {
-  least_odd_period_imp_even_periods_c.get()
+  thm_store.get("LEAST_ODD_PERIOD_IMP_EVEN_PERIODS")
 }
 
 ///|
@@ -10843,16 +10525,13 @@ fn step_108() -> Unit raise {
   let t7428 = @tactics.mp_tac(@equal.beta_rule(@bool.eq_imp_rule(@bool.spec(@term_syntax.parse_term("(d : Num) => ODD(d) && 1 < d && has_period((f : (Real) -> Real), d)"), @arith.num_wop())).0))
   let t7427 = @theorems.intro_tac("continuous odd nontrivial period even positive")
   let t7488 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7427), t7428), @tactics.ants_tac), t7431), t7436), t7444), t7449), t7450), t7451), t7487)
-  odd_period_imp_even_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ m : Num, real_continuous_on(f, UNIV) && ODD(n) && 1 < n && has_period(f, n) && EVEN(m) && 0 < m → has_period(f, m)"), t7488))
+  thm_store.set("ODD_PERIOD_IMP_EVEN_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, ∀ m : Num, real_continuous_on(f, UNIV) && ODD(n) && 1 < n && has_period(f, n) && EVEN(m) && 0 < m → has_period(f, m)"), t7488))
 }
-
-///|
-let odd_period_imp_even_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_PERIOD_IMP_EVEN_PERIOD")
 
 ///|
 /// `ODD_PERIOD_IMP_EVEN_PERIOD`
 pub fn odd_period_imp_even_period() -> @kernel.Thm {
-  odd_period_imp_even_period_c.get()
+  thm_store.get("ODD_PERIOD_IMP_EVEN_PERIOD")
 }
 
 ///|
@@ -10969,16 +10648,13 @@ fn step_109() -> Unit raise {
   let t7490 = @theorems.intro_tac("@x. square")
   let t7489 = @simp.rewrite_tac(@list.List([has_period()]))
   let t7573 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7489), t7490), t7495), t7501), t7506), t7512), t7515), @tactics.ants_tac), t7517), t7522), t7532), t7533), t7572)
-  has_period_square_cases_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ m : Num, has_period(ITER(2, f), m) → ODD(m) && has_period(f, m) || has_period(f, 2 * m)"), t7573))
+  thm_store.set("HAS_PERIOD_SQUARE_CASES", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ m : Num, has_period(ITER(2, f), m) → ODD(m) && has_period(f, m) || has_period(f, 2 * m)"), t7573))
 }
-
-///|
-let has_period_square_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_SQUARE_CASES")
 
 ///|
 /// `HAS_PERIOD_SQUARE_CASES`
 pub fn has_period_square_cases() -> @kernel.Thm {
-  has_period_square_cases_c.get()
+  thm_store.get("HAS_PERIOD_SQUARE_CASES")
 }
 
 ///|
@@ -11028,16 +10704,13 @@ fn step_110() -> Unit raise {
   let t7574 = @term_syntax.parse_term("(m : Num)")
   let t7575 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t7574]), has_period_square_cases()))
   let t7610 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t7575), t7576), t7581), t7609)
-  has_period_square_imp_double_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, real_continuous_on(f, UNIV) && 1 < m && has_period(ITER(2, f), m) → has_period(f, 2 * m)"), t7610))
+  thm_store.set("HAS_PERIOD_SQUARE_IMP_DOUBLE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, real_continuous_on(f, UNIV) && 1 < m && has_period(ITER(2, f), m) → has_period(f, 2 * m)"), t7610))
 }
-
-///|
-let has_period_square_imp_double_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_SQUARE_IMP_DOUBLE")
 
 ///|
 /// `HAS_PERIOD_SQUARE_IMP_DOUBLE`
 pub fn has_period_square_imp_double() -> @kernel.Thm {
-  has_period_square_imp_double_c.get()
+  thm_store.get("HAS_PERIOD_SQUARE_IMP_DOUBLE")
 }
 
 ///|
@@ -11095,16 +10768,13 @@ fn step_111() -> Unit raise {
   let t7612 = @term_syntax.parse_term("EXP(2, (a : Num)) * (m : Num)")
   let t7613 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (A) -> A)"), t7612, t7611]), has_period_iter()))
   let t7652 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t7613), t7614), t7618), t7651)
-  has_period_power2_multiple_imp_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ a : Num, ∀ m : Num, has_period(f, EXP(2, a) * m) → has_period(ITER(EXP(2, a), f), m)"), t7652))
+  thm_store.set("HAS_PERIOD_POWER2_MULTIPLE_IMP_ITER", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ a : Num, ∀ m : Num, has_period(f, EXP(2, a) * m) → has_period(ITER(EXP(2, a), f), m)"), t7652))
 }
-
-///|
-let has_period_power2_multiple_imp_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_POWER2_MULTIPLE_IMP_ITER")
 
 ///|
 /// `HAS_PERIOD_POWER2_MULTIPLE_IMP_ITER`
 pub fn has_period_power2_multiple_imp_iter() -> @kernel.Thm {
-  has_period_power2_multiple_imp_iter_c.get()
+  thm_store.get("HAS_PERIOD_POWER2_MULTIPLE_IMP_ITER")
 }
 
 ///|
@@ -11215,16 +10885,13 @@ fn step_112() -> Unit raise {
     @simp.rewrite_tac(@list.List([@arith.exp(), @arith.mult_clauses(), th]))
   })
   let t7735 = @tactics.thenl(@nums.induct_tac, @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7655), t7656), t7657), t7734]))
-  has_period_iter_power2_imp_multiple_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ f : (Real) -> Real, ∀ m : Num, real_continuous_on(f, UNIV) && 1 < m && has_period(ITER(EXP(2, a), f), m) → has_period(f, EXP(2, a) * m)"), t7735))
+  thm_store.set("HAS_PERIOD_ITER_POWER2_IMP_MULTIPLE", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ f : (Real) -> Real, ∀ m : Num, real_continuous_on(f, UNIV) && 1 < m && has_period(ITER(EXP(2, a), f), m) → has_period(f, EXP(2, a) * m)"), t7735))
 }
-
-///|
-let has_period_iter_power2_imp_multiple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_ITER_POWER2_IMP_MULTIPLE")
 
 ///|
 /// `HAS_PERIOD_ITER_POWER2_IMP_MULTIPLE`
 pub fn has_period_iter_power2_imp_multiple() -> @kernel.Thm {
-  has_period_iter_power2_imp_multiple_c.get()
+  thm_store.get("HAS_PERIOD_ITER_POWER2_IMP_MULTIPLE")
 }
 
 ///|
@@ -11327,16 +10994,13 @@ fn step_113() -> Unit raise {
   let t7737 = @class.asm_cases_tac(@term_syntax.parse_term("(a : Num) == 0"))
   let t7736 = @theorems.intro_tac("continuous period")
   let t7811 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7736), t7737), t7760), t7765), t7770), t7775), t7786), t7791), t7793), t7796), @tactics.ants_tac), t7802), t7809), t7810)
-  has_period_power2_suc_imp_power2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Num, real_continuous_on(f, UNIV) && has_period(f, EXP(2, SUC(a))) → has_period(f, EXP(2, a))"), t7811))
+  thm_store.set("HAS_PERIOD_POWER2_SUC_IMP_POWER2", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Num, real_continuous_on(f, UNIV) && has_period(f, EXP(2, SUC(a))) → has_period(f, EXP(2, a))"), t7811))
 }
-
-///|
-let has_period_power2_suc_imp_power2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_POWER2_SUC_IMP_POWER2")
 
 ///|
 /// `HAS_PERIOD_POWER2_SUC_IMP_POWER2`
 pub fn has_period_power2_suc_imp_power2() -> @kernel.Thm {
-  has_period_power2_suc_imp_power2_c.get()
+  thm_store.get("HAS_PERIOD_POWER2_SUC_IMP_POWER2")
 }
 
 ///|
@@ -11380,32 +11044,26 @@ fn step_114() -> Unit raise {
   })
   let t7841 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(b : Num)")), @tactics.strip_tac), t7815), t7816), t7840])
   let t7842 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t7841)
-  has_period_power2_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Num, ∀ b : Num, real_continuous_on(f, UNIV) && b <= a && has_period(f, EXP(2, a)) → has_period(f, EXP(2, b))"), t7842))
+  thm_store.set("HAS_PERIOD_POWER2_MONO", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Num, ∀ b : Num, real_continuous_on(f, UNIV) && b <= a && has_period(f, EXP(2, a)) → has_period(f, EXP(2, b))"), t7842))
 }
-
-///|
-let has_period_power2_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_POWER2_MONO")
 
 ///|
 /// `HAS_PERIOD_POWER2_MONO`
 pub fn has_period_power2_mono() -> @kernel.Thm {
-  has_period_power2_mono_c.get()
+  thm_store.get("HAS_PERIOD_POWER2_MONO")
 }
 
 ///|
 /// ODD_POS
 fn step_115() -> Unit raise {
   let t7843 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.odd_exists()])), @int.arith_tac)
-  odd_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(n) → 0 < n"), t7843))
+  thm_store.set("ODD_POS", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(n) → 0 < n"), t7843))
 }
-
-///|
-let odd_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_POS")
 
 ///|
 /// `ODD_POS`
 pub fn odd_pos() -> @kernel.Thm {
-  odd_pos_c.get()
+  thm_store.get("ODD_POS")
 }
 
 ///|
@@ -11436,16 +11094,13 @@ fn step_116() -> Unit raise {
   }), t7860])
   let t7844 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("1 < (n : Num) && !(n == 2) → 2 < n")))
   let t7862 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @theorems.intro_tac("odd large")), t7844), @tactics.conj_tac), t7861)
-  odd_gt_1_imp_gt_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(n) && 1 < n → 2 < n"), t7862))
+  thm_store.set("ODD_GT_1_IMP_GT_2", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ODD(n) && 1 < n → 2 < n"), t7862))
 }
-
-///|
-let odd_gt_1_imp_gt_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_GT_1_IMP_GT_2")
 
 ///|
 /// `ODD_GT_1_IMP_GT_2`
 pub fn odd_gt_1_imp_gt_2() -> @kernel.Thm {
-  odd_gt_1_imp_gt_2_c.get()
+  thm_store.get("ODD_GT_1_IMP_GT_2")
 }
 
 ///|
@@ -11476,16 +11131,13 @@ fn step_117() -> Unit raise {
   }), t7879])
   let t7863 = @tactics.match_mp_tac(@int.arith_rule(@term_syntax.parse_term("0 < (n : Num) && !(n == 1) → 1 < n")))
   let t7881 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @theorems.intro_tac("even positive")), t7863), @tactics.conj_tac), t7880)
-  even_pos_imp_gt_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) && 0 < n → 1 < n"), t7881))
+  thm_store.set("EVEN_POS_IMP_GT_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, EVEN(n) && 0 < n → 1 < n"), t7881))
 }
-
-///|
-let even_pos_imp_gt_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_POS_IMP_GT_1")
 
 ///|
 /// `EVEN_POS_IMP_GT_1`
 pub fn even_pos_imp_gt_1() -> @kernel.Thm {
-  even_pos_imp_gt_1_c.get()
+  thm_store.get("EVEN_POS_IMP_GT_1")
 }
 
 ///|
@@ -11493,16 +11145,13 @@ pub fn even_pos_imp_gt_1() -> @kernel.Thm {
 fn step_118() -> Unit raise {
   let t7882 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.exp_add())]))
   let t7883 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t7882), @tactics.ap_term_tac), @int.asm_arith_tac)
-  power2_split_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, a <= b → EXP(2, a) * EXP(2, b - a) == EXP(2, b)"), t7883))
+  thm_store.set("POWER2_SPLIT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, a <= b → EXP(2, a) * EXP(2, b - a) == EXP(2, b)"), t7883))
 }
-
-///|
-let power2_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POWER2_SPLIT")
 
 ///|
 /// `POWER2_SPLIT`
 pub fn power2_split() -> @kernel.Thm {
-  power2_split_c.get()
+  thm_store.get("POWER2_SPLIT")
 }
 
 ///|
@@ -11783,31 +11432,25 @@ fn step_119() -> Unit raise {
   })
   let t7884 = @theorems.intro_tac("continuous uodd ularge vodd period later")
   let t8105 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7884), t7889), t7894), t7899), t7906), t7911), t7913), t7914), t8013), t8018), t8025), t8029), t8032), t8104)
-  odd_factor_period_imp_later_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Num, ∀ u : Num, ∀ b : Num, ∀ v : Num, real_continuous_on(f, UNIV) && ODD(u) && 1 < u && ODD(v) && has_period(f, EXP(2, a) * u) && (v == 1 || a < b || a == b && u < v) → has_period(f, EXP(2, b) * v)"), t8105))
+  thm_store.set("ODD_FACTOR_PERIOD_IMP_LATER_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : Num, ∀ u : Num, ∀ b : Num, ∀ v : Num, real_continuous_on(f, UNIV) && ODD(u) && 1 < u && ODD(v) && has_period(f, EXP(2, a) * u) && (v == 1 || a < b || a == b && u < v) → has_period(f, EXP(2, b) * v)"), t8105))
 }
-
-///|
-let odd_factor_period_imp_later_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_FACTOR_PERIOD_IMP_LATER_PERIOD")
 
 ///|
 /// `ODD_FACTOR_PERIOD_IMP_LATER_PERIOD`
 pub fn odd_factor_period_imp_later_period() -> @kernel.Thm {
-  odd_factor_period_imp_later_period_c.get()
+  thm_store.get("ODD_FACTOR_PERIOD_IMP_LATER_PERIOD")
 }
 
 ///|
 /// sarkovskii_precedes
 fn step_120() -> Unit raise {
-  sarkovskii_precedes_c.set(@pair.new_definition(@term_syntax.parse_term("(sarkovskii_precedes : (Num, Num) -> Bool)((m : Num), (n : Num)) == (∃ a : Num, ∃ b : Num, ∃ u : Num, ∃ v : Num, ODD(u) && ODD(v) && m == EXP(2, a) * u && n == EXP(2, b) * v && (1 < u && (v == 1 || a < b || a == b && u < v) || u == 1 && v == 1 && b < a))")))
+  thm_store.set("sarkovskii_precedes", @pair.new_definition(@term_syntax.parse_term("(sarkovskii_precedes : (Num, Num) -> Bool)((m : Num), (n : Num)) == (∃ a : Num, ∃ b : Num, ∃ u : Num, ∃ v : Num, ODD(u) && ODD(v) && m == EXP(2, a) * u && n == EXP(2, b) * v && (1 < u && (v == 1 || a < b || a == b && u < v) || u == 1 && v == 1 && b < a))")))
 }
-
-///|
-let sarkovskii_precedes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sarkovskii_precedes")
 
 ///|
 /// `sarkovskii_precedes`
 pub fn sarkovskii_precedes() -> @kernel.Thm {
-  sarkovskii_precedes_c.get()
+  thm_store.get("sarkovskii_precedes")
 }
 
 ///|
@@ -11836,16 +11479,13 @@ fn step_121() -> Unit raise {
   let t8107 = @theorems.intro_tac("@a b u v. uodd vodd meq neq _")
   let t8106 = @simp.rewrite_tac(@list.List([sarkovskii_precedes()]))
   let t8124 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8106), t8107), @tactics.conj_tac), t8123)
-  sarkovskii_precedes_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, sarkovskii_precedes(m, n) → 0 < m && 0 < n"), t8124))
+  thm_store.set("SARKOVSKII_PRECEDES_POS", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, sarkovskii_precedes(m, n) → 0 < m && 0 < n"), t8124))
 }
-
-///|
-let sarkovskii_precedes_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_POS")
 
 ///|
 /// `SARKOVSKII_PRECEDES_POS`
 pub fn sarkovskii_precedes_pos() -> @kernel.Thm {
-  sarkovskii_precedes_pos_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_POS")
 }
 
 ///|
@@ -11902,16 +11542,13 @@ fn step_122() -> Unit raise {
   })
   let t8125 = @theorems.intro_tac("uodd eq le")
   let t8163 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8125), t8131), t8132), t8137), t8145), t8149), t8162)
-  odd_power2_factor_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, ODD(u) && EXP(2, a) * u == EXP(2, b) * v && a <= b → b <= a"), t8163))
+  thm_store.set("ODD_POWER2_FACTOR_LE", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, ODD(u) && EXP(2, a) * u == EXP(2, b) * v && a <= b → b <= a"), t8163))
 }
-
-///|
-let odd_power2_factor_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_POWER2_FACTOR_LE")
 
 ///|
 /// `ODD_POWER2_FACTOR_LE`
 pub fn odd_power2_factor_le() -> @kernel.Thm {
-  odd_power2_factor_le_c.get()
+  thm_store.get("ODD_POWER2_FACTOR_LE")
 }
 
 ///|
@@ -11966,16 +11603,13 @@ fn step_123() -> Unit raise {
   })
   let t8164 = @theorems.intro_tac("uodd vodd eq")
   let t8202 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8164), t8169), t8189), @tactics.conj_tac), t8201)
-  odd_power2_factor_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, ODD(u) && ODD(v) && EXP(2, a) * u == EXP(2, b) * v → a == b && u == v"), t8202))
+  thm_store.set("ODD_POWER2_FACTOR_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, ODD(u) && ODD(v) && EXP(2, a) * u == EXP(2, b) * v → a == b && u == v"), t8202))
 }
-
-///|
-let odd_power2_factor_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_POWER2_FACTOR_UNIQUE")
 
 ///|
 /// `ODD_POWER2_FACTOR_UNIQUE`
 pub fn odd_power2_factor_unique() -> @kernel.Thm {
-  odd_power2_factor_unique_c.get()
+  thm_store.get("ODD_POWER2_FACTOR_UNIQUE")
 }
 
 ///|
@@ -12008,16 +11642,13 @@ fn step_124() -> Unit raise {
   let t8204 = @simp.rewrite_tac(@list.List([sarkovskii_precedes()]))
   let t8203 = @theorems.intro_tac("uodd vodd")
   let t8226 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8203), t8204), @tactics.eq_tac), t8225)
-  sarkovskii_precedes_odd_factors_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, ODD(u) && ODD(v) → sarkovskii_precedes(EXP(2, a) * u, EXP(2, b) * v) == (1 < u && (v == 1 || a < b || a == b && u < v) || u == 1 && v == 1 && b < a)"), t8226))
+  thm_store.set("SARKOVSKII_PRECEDES_ODD_FACTORS", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ u : Num, ∀ v : Num, ODD(u) && ODD(v) → sarkovskii_precedes(EXP(2, a) * u, EXP(2, b) * v) == (1 < u && (v == 1 || a < b || a == b && u < v) || u == 1 && v == 1 && b < a)"), t8226))
 }
-
-///|
-let sarkovskii_precedes_odd_factors_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_ODD_FACTORS")
 
 ///|
 /// `SARKOVSKII_PRECEDES_ODD_FACTORS`
 pub fn sarkovskii_precedes_odd_factors() -> @kernel.Thm {
-  sarkovskii_precedes_odd_factors_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_ODD_FACTORS")
 }
 
 ///|
@@ -12036,16 +11667,13 @@ fn step_125() -> Unit raise {
   let t8228 = @tactics.subgoal_then(@term_syntax.parse_term("(a : Num) == (b : Num) && (u : Num) == (v : Num)"), @tactics.strip_assume_tac)
   let t8227 = @theorems.intro_tac("@a b u v. uodd vodd first second order")
   let t8237 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sarkovskii_precedes()]))), t8227), t8228), t8236)
-  sarkovskii_precedes_irreflexive_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !sarkovskii_precedes(n, n)"), t8237))
+  thm_store.set("SARKOVSKII_PRECEDES_IRREFLEXIVE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !sarkovskii_precedes(n, n)"), t8237))
 }
-
-///|
-let sarkovskii_precedes_irreflexive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_IRREFLEXIVE")
 
 ///|
 /// `SARKOVSKII_PRECEDES_IRREFLEXIVE`
 pub fn sarkovskii_precedes_irreflexive() -> @kernel.Thm {
-  sarkovskii_precedes_irreflexive_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_IRREFLEXIVE")
 }
 
 ///|
@@ -12093,32 +11721,26 @@ fn step_126() -> Unit raise {
   })
   let t8238 = @theorems.intro_tac("first second")
   let t8269 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8238), t8244), t8245), t8251), t8252), t8253), t8261), t8264), t8267), t8268), @int.asm_arith_tac)
-  sarkovskii_precedes_transitive_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, sarkovskii_precedes(m, n) && sarkovskii_precedes(n, p) → sarkovskii_precedes(m, p)"), t8269))
+  thm_store.set("SARKOVSKII_PRECEDES_TRANSITIVE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ p : Num, sarkovskii_precedes(m, n) && sarkovskii_precedes(n, p) → sarkovskii_precedes(m, p)"), t8269))
 }
-
-///|
-let sarkovskii_precedes_transitive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_TRANSITIVE")
 
 ///|
 /// `SARKOVSKII_PRECEDES_TRANSITIVE`
 pub fn sarkovskii_precedes_transitive() -> @kernel.Thm {
-  sarkovskii_precedes_transitive_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_TRANSITIVE")
 }
 
 ///|
 /// SARKOVSKII_PRECEDES_ASYMMETRIC
 fn step_127() -> Unit raise {
   let t8270 = @meson.meson_tac(@list.List([sarkovskii_precedes_transitive(), sarkovskii_precedes_irreflexive()]))
-  sarkovskii_precedes_asymmetric_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, sarkovskii_precedes(m, n) → !sarkovskii_precedes(n, m)"), t8270))
+  thm_store.set("SARKOVSKII_PRECEDES_ASYMMETRIC", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, sarkovskii_precedes(m, n) → !sarkovskii_precedes(n, m)"), t8270))
 }
-
-///|
-let sarkovskii_precedes_asymmetric_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_ASYMMETRIC")
 
 ///|
 /// `SARKOVSKII_PRECEDES_ASYMMETRIC`
 pub fn sarkovskii_precedes_asymmetric() -> @kernel.Thm {
-  sarkovskii_precedes_asymmetric_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_ASYMMETRIC")
 }
 
 ///|
@@ -12153,16 +11775,13 @@ fn step_128() -> Unit raise {
   let t8272 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(m : Num)"), @arith.even_odd_decomposition()))
   let t8271 = @theorems.intro_tac("mpos npos")
   let t8295 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8271), t8272), t8273), t8274), t8275), t8276), t8277), t8278), t8280), t8284), t8288), t8289), t8290), t8291), t8292), t8293), t8294), @int.asm_arith_tac)
-  sarkovskii_precedes_trichotomy_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 0 < m && 0 < n → m == n || sarkovskii_precedes(m, n) || sarkovskii_precedes(n, m)"), t8295))
+  thm_store.set("SARKOVSKII_PRECEDES_TRICHOTOMY", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, 0 < m && 0 < n → m == n || sarkovskii_precedes(m, n) || sarkovskii_precedes(n, m)"), t8295))
 }
-
-///|
-let sarkovskii_precedes_trichotomy_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_TRICHOTOMY")
 
 ///|
 /// `SARKOVSKII_PRECEDES_TRICHOTOMY`
 pub fn sarkovskii_precedes_trichotomy() -> @kernel.Thm {
-  sarkovskii_precedes_trichotomy_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_TRICHOTOMY")
 }
 
 ///|
@@ -12213,16 +11832,13 @@ fn step_129() -> Unit raise {
   let t8304 = @tactics.subgoal_then(@term_syntax.parse_term("(b : Num) == 0 && (v : Num) == 3"), t8303)
   let t8296 = @theorems.intro_tac("@a b u v. uodd vodd _ three order")
   let t8329 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sarkovskii_precedes()]))), t8296), t8304), t8320), t8324), t8325), t8326), t8328)
-  sarkovskii_precedes_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !sarkovskii_precedes(n, 3)"), t8329))
+  thm_store.set("SARKOVSKII_PRECEDES_3", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !sarkovskii_precedes(n, 3)"), t8329))
 }
-
-///|
-let sarkovskii_precedes_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_3")
 
 ///|
 /// `SARKOVSKII_PRECEDES_3`
 pub fn sarkovskii_precedes_3() -> @kernel.Thm {
-  sarkovskii_precedes_3_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_3")
 }
 
 ///|
@@ -12262,16 +11878,13 @@ fn step_130() -> Unit raise {
       s8332(x8333)
     }
   })), @tactics.eq_tac), t8355)
-  sarkovskii_3_precedes_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, 0 < n → sarkovskii_precedes(3, n) == !(n == 3)"), t8356))
+  thm_store.set("SARKOVSKII_3_PRECEDES", @tactics.prove(@term_syntax.parse_term("∀ n : Num, 0 < n → sarkovskii_precedes(3, n) == !(n == 3)"), t8356))
 }
-
-///|
-let sarkovskii_3_precedes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_3_PRECEDES")
 
 ///|
 /// `SARKOVSKII_3_PRECEDES`
 pub fn sarkovskii_3_precedes() -> @kernel.Thm {
-  sarkovskii_3_precedes_c.get()
+  thm_store.get("SARKOVSKII_3_PRECEDES")
 }
 
 ///|
@@ -12319,16 +11932,13 @@ fn step_131() -> Unit raise {
   let t8365 = @tactics.subgoal_then(@term_syntax.parse_term("(a : Num) == 0 && (u : Num) == 1"), t8364)
   let t8357 = @theorems.intro_tac("@a b u v. uodd _ one _ order")
   let t8387 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([sarkovskii_precedes()]))), t8357), t8365), t8381), t8385), t8386), @int.arith_tac)
-  sarkovskii_1_precedes_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !sarkovskii_precedes(1, n)"), t8387))
+  thm_store.set("SARKOVSKII_1_PRECEDES", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !sarkovskii_precedes(1, n)"), t8387))
 }
-
-///|
-let sarkovskii_1_precedes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_1_PRECEDES")
 
 ///|
 /// `SARKOVSKII_1_PRECEDES`
 pub fn sarkovskii_1_precedes() -> @kernel.Thm {
-  sarkovskii_1_precedes_c.get()
+  thm_store.get("SARKOVSKII_1_PRECEDES")
 }
 
 ///|
@@ -12368,16 +11978,13 @@ fn step_132() -> Unit raise {
       s8390(x8391)
     }
   })), @tactics.eq_tac), t8413)
-  sarkovskii_precedes_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, 0 < n → sarkovskii_precedes(n, 1) == !(n == 1)"), t8414))
+  thm_store.set("SARKOVSKII_PRECEDES_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, 0 < n → sarkovskii_precedes(n, 1) == !(n == 1)"), t8414))
 }
-
-///|
-let sarkovskii_precedes_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_1")
 
 ///|
 /// `SARKOVSKII_PRECEDES_1`
 pub fn sarkovskii_precedes_1() -> @kernel.Thm {
-  sarkovskii_precedes_1_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_1")
 }
 
 ///|
@@ -12496,16 +12103,13 @@ fn step_133() -> Unit raise {
   let t8416 = @theorems.intro_tac("continuous (@a b u v. uodd vodd meq neq order) period")
   let t8415 = @simp.rewrite_tac(@list.List([sarkovskii_precedes()]))
   let t8498 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8415), t8416), t8420), t8442), t8497)
-  sarkovskii_precedes_imp_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, ∀ n : Num, real_continuous_on(f, UNIV) && sarkovskii_precedes(m, n) && has_period(f, m) → has_period(f, n)"), t8498))
+  thm_store.set("SARKOVSKII_PRECEDES_IMP_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, ∀ n : Num, real_continuous_on(f, UNIV) && sarkovskii_precedes(m, n) && has_period(f, m) → has_period(f, n)"), t8498))
 }
-
-///|
-let sarkovskii_precedes_imp_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_PRECEDES_IMP_PERIOD")
 
 ///|
 /// `SARKOVSKII_PRECEDES_IMP_PERIOD`
 pub fn sarkovskii_precedes_imp_period() -> @kernel.Thm {
-  sarkovskii_precedes_imp_period_c.get()
+  thm_store.get("SARKOVSKII_PRECEDES_IMP_PERIOD")
 }
 
 ///|
@@ -12547,16 +12151,13 @@ fn step_134() -> Unit raise {
   }), t8522])
   let t8499 = @theorems.intro_tac("continuous (eq | precedes) period")
   let t8524 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8499), t8523)
-  sarkovskii_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, ∀ n : Num, real_continuous_on(f, UNIV) && (m == n || sarkovskii_precedes(m, n)) && has_period(f, m) → has_period(f, n)"), t8524))
+  thm_store.set("SARKOVSKII_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ m : Num, ∀ n : Num, real_continuous_on(f, UNIV) && (m == n || sarkovskii_precedes(m, n)) && has_period(f, m) → has_period(f, n)"), t8524))
 }
-
-///|
-let sarkovskii_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_THEOREM")
 
 ///|
 /// `SARKOVSKII_THEOREM`
 pub fn sarkovskii_theorem() -> @kernel.Thm {
-  sarkovskii_theorem_c.get()
+  thm_store.get("SARKOVSKII_THEOREM")
 }
 
 ///|
@@ -12568,31 +12169,25 @@ fn step_135() -> Unit raise {
   let t8528 = @tactics.match_mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t8527, t8526]), sarkovskii_theorem()))
   let t8525 = @theorems.intro_tac("continuous npos period")
   let t8530 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8525), t8528), t8529), @int.arith_tac)
-  period_3_imp_all_periods_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && 0 < n && has_period(f, 3) → has_period(f, n)"), t8530))
+  thm_store.set("PERIOD_3_IMP_ALL_PERIODS", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ n : Num, real_continuous_on(f, UNIV) && 0 < n && has_period(f, 3) → has_period(f, n)"), t8530))
 }
-
-///|
-let period_3_imp_all_periods_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIOD_3_IMP_ALL_PERIODS")
 
 ///|
 /// `PERIOD_3_IMP_ALL_PERIODS`
 pub fn period_3_imp_all_periods() -> @kernel.Thm {
-  period_3_imp_all_periods_c.get()
+  thm_store.get("PERIOD_3_IMP_ALL_PERIODS")
 }
 
 ///|
 /// has_period_on
 fn step_136() -> Unit raise {
-  has_period_on_c.set(@pair.new_definition(@term_syntax.parse_term("(has_period_on : ((A) -> A, Num, (A) -> Bool) -> Bool)((f : (A) -> A), (n : Num), (s : (A) -> Bool)) == (∃ x : A, IN(x, s) && minimal_period(f, n, x))")))
+  thm_store.set("has_period_on", @pair.new_definition(@term_syntax.parse_term("(has_period_on : ((A) -> A, Num, (A) -> Bool) -> Bool)((f : (A) -> A), (n : Num), (s : (A) -> Bool)) == (∃ x : A, IN(x, s) && minimal_period(f, n, x))")))
 }
-
-///|
-let has_period_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("has_period_on")
 
 ///|
 /// `has_period_on`
 pub fn has_period_on() -> @kernel.Thm {
-  has_period_on_c.get()
+  thm_store.get("has_period_on")
 }
 
 ///|
@@ -12651,16 +12246,13 @@ fn step_137() -> Unit raise {
   let t8532 = @simp.rewrite_tac(@list.List([@metric.metric_continuous_map(), @realanalysis.real_continuous_on()]))
   let t8531 = @equal.gsym(@metric.mtopology_submetric())
   let t8572 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@metric.mtopology_real_euclidean_metric()), t8531])), t8532), t8533), t8534), t8542), @tactics.eq_tac), t8571)
-  real_continuous_on_eq_continuous_map_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, real_continuous_on(f, s) == continuous_map((subtopology(euclideanreal, s), euclideanreal), f)"), t8572))
+  thm_store.set("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_MAP", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, real_continuous_on(f, s) == continuous_map((subtopology(euclideanreal, s), euclideanreal), f)"), t8572))
 }
-
-///|
-let real_continuous_on_eq_continuous_map_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_MAP")
 
 ///|
 /// `REAL_CONTINUOUS_ON_EQ_CONTINUOUS_MAP`
 pub fn real_continuous_on_eq_continuous_map() -> @kernel.Thm {
-  real_continuous_on_eq_continuous_map_c.get()
+  thm_store.get("REAL_CONTINUOUS_ON_EQ_CONTINUOUS_MAP")
 }
 
 ///|
@@ -12668,16 +12260,13 @@ pub fn real_continuous_on_eq_continuous_map() -> @kernel.Thm {
 fn step_138() -> Unit raise {
   let t8573 = @simp.rewrite_tac(@list.List([@metric.homeomorphic_maps(), @metric.continuous_map_in_subtopology(), @metric.topspace_euclideanreal_subtopology(), real_continuous_on_eq_continuous_map()]))
   let t8574 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8573), @itab.itaut_tac)
-  real_homeomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) == (real_continuous_on(h, s) && SUBSET(IMAGE(h, s), t) && real_continuous_on(k, t) && SUBSET(IMAGE(k, t), s) && (∀ x : Real, IN(x, s) → k(h(x)) == x) && (∀ y : Real, IN(y, t) → h(k(y)) == y))"), t8574))
+  thm_store.set("REAL_HOMEOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) == (real_continuous_on(h, s) && SUBSET(IMAGE(h, s), t) && real_continuous_on(k, t) && SUBSET(IMAGE(k, t), s) && (∀ x : Real, IN(x, s) → k(h(x)) == x) && (∀ y : Real, IN(y, t) → h(k(y)) == y))"), t8574))
 }
-
-///|
-let real_homeomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_HOMEOMORPHISM")
 
 ///|
 /// `REAL_HOMEOMORPHISM`
 pub fn real_homeomorphism() -> @kernel.Thm {
-  real_homeomorphism_c.get()
+  thm_store.get("REAL_HOMEOMORPHISM")
 }
 
 ///|
@@ -12724,16 +12313,13 @@ fn step_139() -> Unit raise {
   let t8576 = @theorems.intro_tac("(_ _ _ _ leftinv _) invariant")
   let t8575 = @simp.rewrite_tac(@list.List([real_homeomorphism()]))
   let t8607 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8575), t8576), @nums.induct_tac), t8606)
-  iter_conjugate_on_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && SUBSET(IMAGE(f, s), s) → (∀ n : Num, ∀ x : Real, IN(x, s) → ITER(n, o(h, o(f, k)), h(x)) == h(ITER(n, f, x)) && IN(ITER(n, f, x), s))"), t8607))
+  thm_store.set("ITER_CONJUGATE_ON", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && SUBSET(IMAGE(f, s), s) → (∀ n : Num, ∀ x : Real, IN(x, s) → ITER(n, o(h, o(f, k)), h(x)) == h(ITER(n, f, x)) && IN(ITER(n, f, x), s))"), t8607))
 }
-
-///|
-let iter_conjugate_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_CONJUGATE_ON")
 
 ///|
 /// `ITER_CONJUGATE_ON`
 pub fn iter_conjugate_on() -> @kernel.Thm {
-  iter_conjugate_on_c.get()
+  thm_store.get("ITER_CONJUGATE_ON")
 }
 
 ///|
@@ -12800,16 +12386,13 @@ fn step_140() -> Unit raise {
   })
   let t8608 = @theorems.intro_tac("homeomorphism invariant inside")
   let t8657 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8608), t8613), t8656)
-  minimal_period_conjugate_on_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ n : Num, ∀ x : Real, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && SUBSET(IMAGE(f, s), s) && IN(x, s) → minimal_period(o(h, o(f, k)), n, h(x)) == minimal_period(f, n, x)"), t8657))
+  thm_store.set("MINIMAL_PERIOD_CONJUGATE_ON", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ n : Num, ∀ x : Real, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && SUBSET(IMAGE(f, s), s) && IN(x, s) → minimal_period(o(h, o(f, k)), n, h(x)) == minimal_period(f, n, x)"), t8657))
 }
-
-///|
-let minimal_period_conjugate_on_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_CONJUGATE_ON")
 
 ///|
 /// `MINIMAL_PERIOD_CONJUGATE_ON`
 pub fn minimal_period_conjugate_on() -> @kernel.Thm {
-  minimal_period_conjugate_on_c.get()
+  thm_store.get("MINIMAL_PERIOD_CONJUGATE_ON")
 }
 
 ///|
@@ -12888,16 +12471,13 @@ fn step_141() -> Unit raise {
   })
   let t8658 = @theorems.intro_tac("homeomorphism invariant")
   let t8715 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8658), t8664), t8665), t8666), @tactics.eq_tac), t8714)
-  has_period_on_conjugate_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ n : Num, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && SUBSET(IMAGE(f, s), s) → has_period_on(f, n, s) == has_period_on(o(h, o(f, k)), n, t)"), t8715))
+  thm_store.set("HAS_PERIOD_ON_CONJUGATE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ n : Num, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && SUBSET(IMAGE(f, s), s) → has_period_on(f, n, s) == has_period_on(o(h, o(f, k)), n, t)"), t8715))
 }
-
-///|
-let has_period_on_conjugate_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_ON_CONJUGATE")
 
 ///|
 /// `HAS_PERIOD_ON_CONJUGATE`
 pub fn has_period_on_conjugate() -> @kernel.Thm {
-  has_period_on_conjugate_c.get()
+  thm_store.get("HAS_PERIOD_ON_CONJUGATE")
 }
 
 ///|
@@ -12962,16 +12542,13 @@ fn step_142() -> Unit raise {
   let t8720 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("euclideanreal"), t8719, t8718, t8717]), @metric.tietze_extension_realinterval()))
   let t8716 = @theorems.intro_tac("closed interval nonempty continuous invariant")
   let t8761 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8716), t8720), @tactics.ants_tac), t8744), t8745), t8746), t8760)
-  real_continuous_extension_into_realinterval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, real_closed(s) && is_realinterval(s) && !(s == {}) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) → (∃ g : (Real) -> Real, real_continuous_on(g, UNIV) && SUBSET(IMAGE(g, UNIV), s) && (∀ x : Real, IN(x, s) → g(x) == f(x)))"), t8761))
+  thm_store.set("REAL_CONTINUOUS_EXTENSION_INTO_REALINTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, real_closed(s) && is_realinterval(s) && !(s == {}) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) → (∃ g : (Real) -> Real, real_continuous_on(g, UNIV) && SUBSET(IMAGE(g, UNIV), s) && (∀ x : Real, IN(x, s) → g(x) == f(x)))"), t8761))
 }
-
-///|
-let real_continuous_extension_into_realinterval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_CONTINUOUS_EXTENSION_INTO_REALINTERVAL")
 
 ///|
 /// `REAL_CONTINUOUS_EXTENSION_INTO_REALINTERVAL`
 pub fn real_continuous_extension_into_realinterval() -> @kernel.Thm {
-  real_continuous_extension_into_realinterval_c.get()
+  thm_store.get("REAL_CONTINUOUS_EXTENSION_INTO_REALINTERVAL")
 }
 
 ///|
@@ -13019,16 +12596,13 @@ fn step_143() -> Unit raise {
   let t8794 = @list.List([@simp.simp_tac(@list.List([@iter.iter()])), t8793])
   let t8762 = @theorems.intro_tac("into agrees")
   let t8795 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8762), @nums.induct_tac), t8794)
-  iter_eq_on_extension_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, ∀ s : (A) -> Bool, SUBSET(IMAGE(f, UNIV), s) && (∀ x : A, IN(x, s) → f(x) == g(x)) → (∀ n : Num, ∀ x : A, IN(x, s) → ITER(n, f, x) == ITER(n, g, x) && IN(ITER(n, f, x), s))"), t8795))
+  thm_store.set("ITER_EQ_ON_EXTENSION", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, ∀ s : (A) -> Bool, SUBSET(IMAGE(f, UNIV), s) && (∀ x : A, IN(x, s) → f(x) == g(x)) → (∀ n : Num, ∀ x : A, IN(x, s) → ITER(n, f, x) == ITER(n, g, x) && IN(ITER(n, f, x), s))"), t8795))
 }
-
-///|
-let iter_eq_on_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_EQ_ON_EXTENSION")
 
 ///|
 /// `ITER_EQ_ON_EXTENSION`
 pub fn iter_eq_on_extension() -> @kernel.Thm {
-  iter_eq_on_extension_c.get()
+  thm_store.get("ITER_EQ_ON_EXTENSION")
 }
 
 ///|
@@ -13064,16 +12638,13 @@ fn step_144() -> Unit raise {
   })
   let t8796 = @theorems.intro_tac("into agrees inside")
   let t8821 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8796), t8801), t8820)
-  minimal_period_eq_on_extension_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, ∀ s : (A) -> Bool, ∀ n : Num, ∀ x : A, SUBSET(IMAGE(f, UNIV), s) && (∀ y : A, IN(y, s) → f(y) == g(y)) && IN(x, s) → minimal_period(f, n, x) == minimal_period(g, n, x)"), t8821))
+  thm_store.set("MINIMAL_PERIOD_EQ_ON_EXTENSION", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, ∀ s : (A) -> Bool, ∀ n : Num, ∀ x : A, SUBSET(IMAGE(f, UNIV), s) && (∀ y : A, IN(y, s) → f(y) == g(y)) && IN(x, s) → minimal_period(f, n, x) == minimal_period(g, n, x)"), t8821))
 }
-
-///|
-let minimal_period_eq_on_extension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MINIMAL_PERIOD_EQ_ON_EXTENSION")
 
 ///|
 /// `MINIMAL_PERIOD_EQ_ON_EXTENSION`
 pub fn minimal_period_eq_on_extension() -> @kernel.Thm {
-  minimal_period_eq_on_extension_c.get()
+  thm_store.get("MINIMAL_PERIOD_EQ_ON_EXTENSION")
 }
 
 ///|
@@ -13120,16 +12691,13 @@ fn step_145() -> Unit raise {
   let t8823 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(n : Num)"), @nums.num_cases()))
   let t8822 = @theorems.intro_tac("into positive periodic")
   let t8851 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8822), t8823), t8830), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t8836), t8843), t8844), t8848), t8849), t8850)
-  periodic_point_in_extension_range_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ s : (A) -> Bool, ∀ n : Num, ∀ x : A, SUBSET(IMAGE(f, UNIV), s) && 0 < n && periodic_point(f, n, x) → IN(x, s)"), t8851))
+  thm_store.set("PERIODIC_POINT_IN_EXTENSION_RANGE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ s : (A) -> Bool, ∀ n : Num, ∀ x : A, SUBSET(IMAGE(f, UNIV), s) && 0 < n && periodic_point(f, n, x) → IN(x, s)"), t8851))
 }
-
-///|
-let periodic_point_in_extension_range_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIODIC_POINT_IN_EXTENSION_RANGE")
 
 ///|
 /// `PERIODIC_POINT_IN_EXTENSION_RANGE`
 pub fn periodic_point_in_extension_range() -> @kernel.Thm {
-  periodic_point_in_extension_range_c.get()
+  thm_store.get("PERIODIC_POINT_IN_EXTENSION_RANGE")
 }
 
 ///|
@@ -13190,16 +12758,13 @@ fn step_146() -> Unit raise {
   let t8853 = @simp.rewrite_tac(@list.List([has_period(), has_period_on()]))
   let t8852 = @theorems.intro_tac("into agrees")
   let t8897 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8852), t8853), @tactics.eq_tac), t8896)
-  has_period_extension_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, ∀ s : (A) -> Bool, ∀ n : Num, SUBSET(IMAGE(f, UNIV), s) && (∀ x : A, IN(x, s) → f(x) == g(x)) → has_period(f, n) == has_period_on(g, n, s)"), t8897))
+  thm_store.set("HAS_PERIOD_EXTENSION_EQ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ g : (A) -> A, ∀ s : (A) -> Bool, ∀ n : Num, SUBSET(IMAGE(f, UNIV), s) && (∀ x : A, IN(x, s) → f(x) == g(x)) → has_period(f, n) == has_period_on(g, n, s)"), t8897))
 }
-
-///|
-let has_period_extension_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PERIOD_EXTENSION_EQ")
 
 ///|
 /// `HAS_PERIOD_EXTENSION_EQ`
 pub fn has_period_extension_eq() -> @kernel.Thm {
-  has_period_extension_eq_c.get()
+  thm_store.get("HAS_PERIOD_EXTENSION_EQ")
 }
 
 ///|
@@ -13251,16 +12816,13 @@ fn step_147() -> Unit raise {
   })
   let t8898 = @theorems.intro_tac("closed interval continuous invariant order period")
   let t8938 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8898), t8903), t8909), t8911), @tactics.ants_tac), t8913), t8918), t8923), t8928), t8932), t8936), t8937)
-  sarkovskii_theorem_closed_realinterval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ m : Num, ∀ n : Num, real_closed(s) && is_realinterval(s) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && (m == n || sarkovskii_precedes(m, n)) && has_period_on(f, m, s) → has_period_on(f, n, s)"), t8938))
+  thm_store.set("SARKOVSKII_THEOREM_CLOSED_REALINTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ m : Num, ∀ n : Num, real_closed(s) && is_realinterval(s) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && (m == n || sarkovskii_precedes(m, n)) && has_period_on(f, m, s) → has_period_on(f, n, s)"), t8938))
 }
-
-///|
-let sarkovskii_theorem_closed_realinterval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_THEOREM_CLOSED_REALINTERVAL")
 
 ///|
 /// `SARKOVSKII_THEOREM_CLOSED_REALINTERVAL`
 pub fn sarkovskii_theorem_closed_realinterval() -> @kernel.Thm {
-  sarkovskii_theorem_closed_realinterval_c.get()
+  thm_store.get("SARKOVSKII_THEOREM_CLOSED_REALINTERVAL")
 }
 
 ///|
@@ -13423,16 +12985,13 @@ fn step_148() -> Unit raise {
   })
   let t8939 = @theorems.intro_tac(("homeomorphism closed interval continuous invariant order " + "period"))
   let t9064 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t8939), t8945), t8946), t8951), t8991), t8996), t9034), t9039), t9046), t9051), t9056), t9062), t9063)
-  sarkovskii_theorem_homeomorphic_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ m : Num, ∀ n : Num, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && real_closed(t) && is_realinterval(t) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && (m == n || sarkovskii_precedes(m, n)) && has_period_on(f, m, s) → has_period_on(f, n, s)"), t9064))
+  thm_store.set("SARKOVSKII_THEOREM_HOMEOMORPHIC_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ t : (Real) -> Bool, ∀ h : (Real) -> Real, ∀ k : (Real) -> Real, ∀ m : Num, ∀ n : Num, homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)) && real_closed(t) && is_realinterval(t) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && (m == n || sarkovskii_precedes(m, n)) && has_period_on(f, m, s) → has_period_on(f, n, s)"), t9064))
 }
-
-///|
-let sarkovskii_theorem_homeomorphic_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_THEOREM_HOMEOMORPHIC_CLOSED")
 
 ///|
 /// `SARKOVSKII_THEOREM_HOMEOMORPHIC_CLOSED`
 pub fn sarkovskii_theorem_homeomorphic_closed() -> @kernel.Thm {
-  sarkovskii_theorem_homeomorphic_closed_c.get()
+  thm_store.get("SARKOVSKII_THEOREM_HOMEOMORPHIC_CLOSED")
 }
 
 ///|
@@ -13500,16 +13059,13 @@ fn step_149() -> Unit raise {
     }
   })
   let t9114 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9069), t9070), t9071), t9113)
-  real_affinity_homeomorphism_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, ∀ c : Real, ∀ d : Real, !(c == real_of_num(0)) → homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, IMAGE((x : Real) => c * x + d, s))), ((x : Real) => c * x + d, (y : Real) => (y - d) / c))"), t9114))
+  thm_store.set("REAL_AFFINITY_HOMEOMORPHISM", @tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, ∀ c : Real, ∀ d : Real, !(c == real_of_num(0)) → homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, IMAGE((x : Real) => c * x + d, s))), ((x : Real) => c * x + d, (y : Real) => (y - d) / c))"), t9114))
 }
-
-///|
-let real_affinity_homeomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_AFFINITY_HOMEOMORPHISM")
 
 ///|
 /// `REAL_AFFINITY_HOMEOMORPHISM`
 pub fn real_affinity_homeomorphism() -> @kernel.Thm {
-  real_affinity_homeomorphism_c.get()
+  thm_store.get("REAL_AFFINITY_HOMEOMORPHISM")
 }
 
 ///|
@@ -13526,16 +13082,13 @@ fn step_150() -> Unit raise {
   let t9124 = @list.List([@simp.rewrite_tac(@list.List([@realanalysis.real_continuous_on_exp()])), t9123, t9122, t9121, t9120, t9119])
   let t9115 = @tactics.repeat_tac(@tactics.conj_tac)
   let t9125 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([real_homeomorphism()])), t9115), t9124)
-  real_exp_homeomorphism_c.set(@tactics.prove(@term_syntax.parse_term("homeomorphic_maps((subtopology(euclideanreal, UNIV), subtopology(euclideanreal, {(x : Real) | real_of_num(0) < x})), (exp, log))"), t9125))
+  thm_store.set("REAL_EXP_HOMEOMORPHISM", @tactics.prove(@term_syntax.parse_term("homeomorphic_maps((subtopology(euclideanreal, UNIV), subtopology(euclideanreal, {(x : Real) | real_of_num(0) < x})), (exp, log))"), t9125))
 }
-
-///|
-let real_exp_homeomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_EXP_HOMEOMORPHISM")
 
 ///|
 /// `REAL_EXP_HOMEOMORPHISM`
 pub fn real_exp_homeomorphism() -> @kernel.Thm {
-  real_exp_homeomorphism_c.get()
+  thm_store.get("REAL_EXP_HOMEOMORPHISM")
 }
 
 ///|
@@ -13627,16 +13180,13 @@ fn step_151() -> Unit raise {
   let t9200 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.real_continuous_on_div()), t9127), t9134), t9199, t9198, t9197, t9196, t9195])
   let t9126 = @tactics.repeat_tac(@tactics.conj_tac)
   let t9201 = @tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([real_homeomorphism()])), t9126), t9200)
-  real_shrink_nonnegative_homeomorphism_c.set(@tactics.prove(@term_syntax.parse_term("homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x && x < real_of_num(1)})), ((x : Real) => x / (real_of_num(1) + abs(x)), (y : Real) => y / (real_of_num(1) - abs(y))))"), t9201))
+  thm_store.set("REAL_SHRINK_NONNEGATIVE_HOMEOMORPHISM", @tactics.prove(@term_syntax.parse_term("homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x && x < real_of_num(1)})), ((x : Real) => x / (real_of_num(1) + abs(x)), (y : Real) => y / (real_of_num(1) - abs(y))))"), t9201))
 }
-
-///|
-let real_shrink_nonnegative_homeomorphism_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SHRINK_NONNEGATIVE_HOMEOMORPHISM")
 
 ///|
 /// `REAL_SHRINK_NONNEGATIVE_HOMEOMORPHISM`
 pub fn real_shrink_nonnegative_homeomorphism() -> @kernel.Thm {
-  real_shrink_nonnegative_homeomorphism_c.get()
+  thm_store.get("REAL_SHRINK_NONNEGATIVE_HOMEOMORPHISM")
 }
 
 ///|
@@ -13680,16 +13230,13 @@ fn step_152() -> Unit raise {
   let t9202 = @term_syntax.parse_term("-real_of_num(1)")
   let t9203 = @term_syntax.parse_term("real_of_num(2)")
   let t9234 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(x : Real) | real_of_num(0) < x && x < real_of_num(1)}"), t9203, t9202]), real_affinity_homeomorphism())), t9204), t9207), t9217), t9222), t9224), t9229), t9230), t9231), t9232), t9233), @calc_rat.real_arith_tac)
-  real_unit_open_homeomorphic_univ_c.set(@tactics.prove(@term_syntax.parse_term("∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | real_of_num(0) < x && x < real_of_num(1)}), subtopology(euclideanreal, UNIV)), (h, k))"), t9234))
+  thm_store.set("REAL_UNIT_OPEN_HOMEOMORPHIC_UNIV", @tactics.prove(@term_syntax.parse_term("∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | real_of_num(0) < x && x < real_of_num(1)}), subtopology(euclideanreal, UNIV)), (h, k))"), t9234))
 }
-
-///|
-let real_unit_open_homeomorphic_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_UNIT_OPEN_HOMEOMORPHIC_UNIV")
 
 ///|
 /// `REAL_UNIT_OPEN_HOMEOMORPHIC_UNIV`
 pub fn real_unit_open_homeomorphic_univ() -> @kernel.Thm {
-  real_unit_open_homeomorphic_univ_c.get()
+  thm_store.get("REAL_UNIT_OPEN_HOMEOMORPHIC_UNIV")
 }
 
 ///|
@@ -13697,16 +13244,13 @@ pub fn real_unit_open_homeomorphic_univ() -> @kernel.Thm {
 fn step_153() -> Unit raise {
   let t9235 = @meson.meson_tac(@list.List([@metric.homeomorphic_maps_sym()]))
   let t9236 = @tactics.then_tac(@tactics.mp_tac(real_shrink_nonnegative_homeomorphism()), t9235)
-  real_unit_halfopen_homeomorphic_nonnegative_c.set(@tactics.prove(@term_syntax.parse_term("homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x && x < real_of_num(1)}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x})), ((y : Real) => y / (real_of_num(1) - abs(y)), (x : Real) => x / (real_of_num(1) + abs(x))))"), t9236))
+  thm_store.set("REAL_UNIT_HALFOPEN_HOMEOMORPHIC_NONNEGATIVE", @tactics.prove(@term_syntax.parse_term("homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x && x < real_of_num(1)}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x})), ((y : Real) => y / (real_of_num(1) - abs(y)), (x : Real) => x / (real_of_num(1) + abs(x))))"), t9236))
 }
-
-///|
-let real_unit_halfopen_homeomorphic_nonnegative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_UNIT_HALFOPEN_HOMEOMORPHIC_NONNEGATIVE")
 
 ///|
 /// `REAL_UNIT_HALFOPEN_HOMEOMORPHIC_NONNEGATIVE`
 pub fn real_unit_halfopen_homeomorphic_nonnegative() -> @kernel.Thm {
-  real_unit_halfopen_homeomorphic_nonnegative_c.get()
+  thm_store.get("REAL_UNIT_HALFOPEN_HOMEOMORPHIC_NONNEGATIVE")
 }
 
 ///|
@@ -13772,16 +13316,13 @@ fn step_154() -> Unit raise {
   let t9238 = @term_syntax.parse_term("inv((b : Real) - (a : Real))")
   let t9239 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(x : Real) | (a : Real) < x && x < (b : Real)}"), t9238, t9237]), real_affinity_homeomorphism()))
   let t9282 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9239), @tactics.ants_tac), t9240), t9243), t9281)
-  real_normalize_open_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x < b}), subtopology(euclideanreal, {(y : Real) | real_of_num(0) < y && y < real_of_num(1)})), (h, k)))"), t9282))
+  thm_store.set("REAL_NORMALIZE_OPEN_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x < b}), subtopology(euclideanreal, {(y : Real) | real_of_num(0) < y && y < real_of_num(1)})), (h, k)))"), t9282))
 }
-
-///|
-let real_normalize_open_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_NORMALIZE_OPEN_INTERVAL")
 
 ///|
 /// `REAL_NORMALIZE_OPEN_INTERVAL`
 pub fn real_normalize_open_interval() -> @kernel.Thm {
-  real_normalize_open_interval_c.get()
+  thm_store.get("REAL_NORMALIZE_OPEN_INTERVAL")
 }
 
 ///|
@@ -13853,16 +13394,13 @@ fn step_155() -> Unit raise {
   let t9284 = @term_syntax.parse_term("inv((b : Real) - (a : Real))")
   let t9285 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(x : Real) | (a : Real) <= x && x < (b : Real)}"), t9284, t9283]), real_affinity_homeomorphism()))
   let t9332 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9285), @tactics.ants_tac), t9286), t9289), t9331)
-  real_normalize_right_open_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a <= x && x < b}), subtopology(euclideanreal, {(y : Real) | real_of_num(0) <= y && y < real_of_num(1)})), (h, k)))"), t9332))
+  thm_store.set("REAL_NORMALIZE_RIGHT_OPEN_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a <= x && x < b}), subtopology(euclideanreal, {(y : Real) | real_of_num(0) <= y && y < real_of_num(1)})), (h, k)))"), t9332))
 }
-
-///|
-let real_normalize_right_open_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_NORMALIZE_RIGHT_OPEN_INTERVAL")
 
 ///|
 /// `REAL_NORMALIZE_RIGHT_OPEN_INTERVAL`
 pub fn real_normalize_right_open_interval() -> @kernel.Thm {
-  real_normalize_right_open_interval_c.get()
+  thm_store.get("REAL_NORMALIZE_RIGHT_OPEN_INTERVAL")
 }
 
 ///|
@@ -13934,16 +13472,13 @@ fn step_156() -> Unit raise {
   let t9334 = @term_syntax.parse_term("-inv((b : Real) - (a : Real))")
   let t9335 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(x : Real) | (a : Real) < x && x <= (b : Real)}"), t9334, t9333]), real_affinity_homeomorphism()))
   let t9382 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9335), @tactics.ants_tac), t9336), t9339), t9381)
-  real_normalize_left_open_interval_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x <= b}), subtopology(euclideanreal, {(y : Real) | real_of_num(0) <= y && y < real_of_num(1)})), (h, k)))"), t9382))
+  thm_store.set("REAL_NORMALIZE_LEFT_OPEN_INTERVAL", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x <= b}), subtopology(euclideanreal, {(y : Real) | real_of_num(0) <= y && y < real_of_num(1)})), (h, k)))"), t9382))
 }
-
-///|
-let real_normalize_left_open_interval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_NORMALIZE_LEFT_OPEN_INTERVAL")
 
 ///|
 /// `REAL_NORMALIZE_LEFT_OPEN_INTERVAL`
 pub fn real_normalize_left_open_interval() -> @kernel.Thm {
-  real_normalize_left_open_interval_c.get()
+  thm_store.get("REAL_NORMALIZE_LEFT_OPEN_INTERVAL")
 }
 
 ///|
@@ -13966,16 +13501,13 @@ fn step_157() -> Unit raise {
   let t9383 = @term_syntax.parse_term("(b : Real)")
   let t9384 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Real)"), t9383]), real_normalize_open_interval()))
   let t9397 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9384), t9385), t9386), t9387), t9388), t9393), t9394), t9395), t9396)
-  real_open_interval_homeomorphic_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x < b}), subtopology(euclideanreal, UNIV)), (h, k)))"), t9397))
+  thm_store.set("REAL_OPEN_INTERVAL_HOMEOMORPHIC_UNIV", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x < b}), subtopology(euclideanreal, UNIV)), (h, k)))"), t9397))
 }
-
-///|
-let real_open_interval_homeomorphic_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_OPEN_INTERVAL_HOMEOMORPHIC_UNIV")
 
 ///|
 /// `REAL_OPEN_INTERVAL_HOMEOMORPHIC_UNIV`
 pub fn real_open_interval_homeomorphic_univ() -> @kernel.Thm {
-  real_open_interval_homeomorphic_univ_c.get()
+  thm_store.get("REAL_OPEN_INTERVAL_HOMEOMORPHIC_UNIV")
 }
 
 ///|
@@ -13996,16 +13528,13 @@ fn step_158() -> Unit raise {
   let t9398 = @term_syntax.parse_term("(b : Real)")
   let t9399 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Real)"), t9398]), real_normalize_right_open_interval()))
   let t9410 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9399), t9400), t9401), t9406), t9407), t9408), t9409)
-  real_right_open_interval_homeomorphic_nonnegative_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a <= x && x < b}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x})), (h, k)))"), t9410))
+  thm_store.set("REAL_RIGHT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a <= x && x < b}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x})), (h, k)))"), t9410))
 }
-
-///|
-let real_right_open_interval_homeomorphic_nonnegative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_RIGHT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE")
 
 ///|
 /// `REAL_RIGHT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE`
 pub fn real_right_open_interval_homeomorphic_nonnegative() -> @kernel.Thm {
-  real_right_open_interval_homeomorphic_nonnegative_c.get()
+  thm_store.get("REAL_RIGHT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE")
 }
 
 ///|
@@ -14026,16 +13555,13 @@ fn step_159() -> Unit raise {
   let t9411 = @term_syntax.parse_term("(b : Real)")
   let t9412 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(a : Real)"), t9411]), real_normalize_left_open_interval()))
   let t9423 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t9412), t9413), t9414), t9419), t9420), t9421), t9422)
-  real_left_open_interval_homeomorphic_nonnegative_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x <= b}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x})), (h, k)))"), t9423))
+  thm_store.set("REAL_LEFT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, a < b → (∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x && x <= b}), subtopology(euclideanreal, {(x : Real) | real_of_num(0) <= x})), (h, k)))"), t9423))
 }
-
-///|
-let real_left_open_interval_homeomorphic_nonnegative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LEFT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE")
 
 ///|
 /// `REAL_LEFT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE`
 pub fn real_left_open_interval_homeomorphic_nonnegative() -> @kernel.Thm {
-  real_left_open_interval_homeomorphic_nonnegative_c.get()
+  thm_store.get("REAL_LEFT_OPEN_INTERVAL_HOMEOMORPHIC_NONNEGATIVE")
 }
 
 ///|
@@ -14078,16 +13604,13 @@ fn step_160() -> Unit raise {
   let t9424 = @term_syntax.parse_term("-(a : Real)")
   let t9425 = @term_syntax.parse_term("real_of_num(1)")
   let t9455 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(x : Real) | (a : Real) < x}"), t9425, t9424]), real_affinity_homeomorphism()))), t9426), t9429), t9438), t9443), t9445), t9450), t9451), t9452), t9453), t9454), @calc_rat.real_arith_tac)
-  real_open_upper_ray_homeomorphic_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x}), subtopology(euclideanreal, UNIV)), (h, k))"), t9455))
+  thm_store.set("REAL_OPEN_UPPER_RAY_HOMEOMORPHIC_UNIV", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | a < x}), subtopology(euclideanreal, UNIV)), (h, k))"), t9455))
 }
-
-///|
-let real_open_upper_ray_homeomorphic_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_OPEN_UPPER_RAY_HOMEOMORPHIC_UNIV")
 
 ///|
 /// `REAL_OPEN_UPPER_RAY_HOMEOMORPHIC_UNIV`
 pub fn real_open_upper_ray_homeomorphic_univ() -> @kernel.Thm {
-  real_open_upper_ray_homeomorphic_univ_c.get()
+  thm_store.get("REAL_OPEN_UPPER_RAY_HOMEOMORPHIC_UNIV")
 }
 
 ///|
@@ -14130,16 +13653,13 @@ fn step_161() -> Unit raise {
   let t9456 = @term_syntax.parse_term("(b : Real)")
   let t9457 = @term_syntax.parse_term("-real_of_num(1)")
   let t9487 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("{(x : Real) | x < (b : Real)}"), t9457, t9456]), real_affinity_homeomorphism()))), t9458), t9461), t9470), t9475), t9477), t9482), t9483), t9484), t9485), t9486), @calc_rat.real_arith_tac)
-  real_open_lower_ray_homeomorphic_univ_c.set(@tactics.prove(@term_syntax.parse_term("∀ b : Real, ∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | x < b}), subtopology(euclideanreal, UNIV)), (h, k))"), t9487))
+  thm_store.set("REAL_OPEN_LOWER_RAY_HOMEOMORPHIC_UNIV", @tactics.prove(@term_syntax.parse_term("∀ b : Real, ∃ h : (Real) -> Real, ∃ k : (Real) -> Real, homeomorphic_maps((subtopology(euclideanreal, {(x : Real) | x < b}), subtopology(euclideanreal, UNIV)), (h, k))"), t9487))
 }
-
-///|
-let real_open_lower_ray_homeomorphic_univ_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_OPEN_LOWER_RAY_HOMEOMORPHIC_UNIV")
 
 ///|
 /// `REAL_OPEN_LOWER_RAY_HOMEOMORPHIC_UNIV`
 pub fn real_open_lower_ray_homeomorphic_univ() -> @kernel.Thm {
-  real_open_lower_ray_homeomorphic_univ_c.get()
+  thm_store.get("REAL_OPEN_LOWER_RAY_HOMEOMORPHIC_UNIV")
 }
 
 ///|
@@ -14355,16 +13875,13 @@ fn step_162() -> Unit raise {
   let t9489 = @simp.asm_rewrite_tac(@list.List([]))
   let t9488 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(s : (Real) -> Bool)"), @realanalysis.is_real_interval_cases()))
   let t9650 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @theorems.intro_tac("interval nonempty")), t9488), t9489), t9490), t9649)
-  is_realinterval_homeomorphic_closed_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, is_realinterval(s) && !(s == {}) → (∃ t : (Real) -> Bool, ∃ h : (Real) -> Real, ∃ k : (Real) -> Real, real_closed(t) && is_realinterval(t) && homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)))"), t9650))
+  thm_store.set("IS_REALINTERVAL_HOMEOMORPHIC_CLOSED", @tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, is_realinterval(s) && !(s == {}) → (∃ t : (Real) -> Bool, ∃ h : (Real) -> Real, ∃ k : (Real) -> Real, real_closed(t) && is_realinterval(t) && homeomorphic_maps((subtopology(euclideanreal, s), subtopology(euclideanreal, t)), (h, k)))"), t9650))
 }
-
-///|
-let is_realinterval_homeomorphic_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IS_REALINTERVAL_HOMEOMORPHIC_CLOSED")
 
 ///|
 /// `IS_REALINTERVAL_HOMEOMORPHIC_CLOSED`
 pub fn is_realinterval_homeomorphic_closed() -> @kernel.Thm {
-  is_realinterval_homeomorphic_closed_c.get()
+  thm_store.get("IS_REALINTERVAL_HOMEOMORPHIC_CLOSED")
 }
 
 ///|
@@ -14397,16 +13914,13 @@ fn step_163() -> Unit raise {
   })
   let t9651 = @theorems.intro_tac("interval continuous invariant order period")
   let t9674 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9651), t9656), t9662), t9663), t9664), t9665), t9672), t9673)
-  sarkovskii_theorem_on_realinterval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ m : Num, ∀ n : Num, is_realinterval(s) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && (m == n || sarkovskii_precedes(m, n)) && has_period_on(f, m, s) → has_period_on(f, n, s)"), t9674))
+  thm_store.set("SARKOVSKII_THEOREM_ON_REALINTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ m : Num, ∀ n : Num, is_realinterval(s) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && (m == n || sarkovskii_precedes(m, n)) && has_period_on(f, m, s) → has_period_on(f, n, s)"), t9674))
 }
-
-///|
-let sarkovskii_theorem_on_realinterval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SARKOVSKII_THEOREM_ON_REALINTERVAL")
 
 ///|
 /// `SARKOVSKII_THEOREM_ON_REALINTERVAL`
 pub fn sarkovskii_theorem_on_realinterval() -> @kernel.Thm {
-  sarkovskii_theorem_on_realinterval_c.get()
+  thm_store.get("SARKOVSKII_THEOREM_ON_REALINTERVAL")
 }
 
 ///|
@@ -14419,16 +13933,13 @@ fn step_164() -> Unit raise {
   let t9679 = @tactics.match_mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (Real) -> Real)"), t9678, t9677, t9676]), sarkovskii_theorem_on_realinterval()))
   let t9675 = @theorems.intro_tac("interval continuous invariant positive period")
   let t9681 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t9675), t9679), t9680), @int.arith_tac)
-  period_3_imp_all_periods_on_realinterval_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ n : Num, is_realinterval(s) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && 0 < n && has_period_on(f, 3, s) → has_period_on(f, n, s)"), t9681))
+  thm_store.set("PERIOD_3_IMP_ALL_PERIODS_ON_REALINTERVAL", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ s : (Real) -> Bool, ∀ n : Num, is_realinterval(s) && real_continuous_on(f, s) && SUBSET(IMAGE(f, s), s) && 0 < n && has_period_on(f, 3, s) → has_period_on(f, n, s)"), t9681))
 }
-
-///|
-let period_3_imp_all_periods_on_realinterval_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PERIOD_3_IMP_ALL_PERIODS_ON_REALINTERVAL")
 
 ///|
 /// `PERIOD_3_IMP_ALL_PERIODS_ON_REALINTERVAL`
 pub fn period_3_imp_all_periods_on_realinterval() -> @kernel.Thm {
-  period_3_imp_all_periods_on_realinterval_c.get()
+  thm_store.get("PERIOD_3_IMP_ALL_PERIODS_ON_REALINTERVAL")
 }
 
 ///|

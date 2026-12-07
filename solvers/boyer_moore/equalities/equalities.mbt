@@ -1,6 +1,9 @@
 // Translated from upstream Boyer_Moore/equalities.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Boyer_Moore/equalities")
+
+///|
 /// `is_explicit_value_template`
 pub fn is_explicit_value_template(x1 : @kernel.Term) -> Bool raise {
   let tm = x1
@@ -76,16 +79,13 @@ pub fn use_equality_subst(x8 : Bool, x9 : Bool, x10 : @kernel.Thm, x11 : @kernel
 fn step_1() -> Unit raise {
   let t14 = @simp.asm_rewrite_tac(@list.List([]))
   let t15 = @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t14)
-  eq_eq_imp_disj_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Bool, ∀ x' : Bool, ∀ y : Bool, ∀ y' : Bool, x == x' && y == y' → (x || y) == (x' || y')"), t15))
+  thm_store.set("EQ_EQ_IMP_DISJ_EQ", @tactics.prove(@term_syntax.parse_term("∀ x : Bool, ∀ x' : Bool, ∀ y : Bool, ∀ y' : Bool, x == x' && y == y' → (x || y) == (x' || y')"), t15))
 }
-
-///|
-let eq_eq_imp_disj_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_EQ_IMP_DISJ_EQ")
 
 ///|
 /// `EQ_EQ_IMP_DISJ_EQ`
 pub fn eq_eq_imp_disj_eq() -> @kernel.Thm {
-  eq_eq_imp_disj_eq_c.get()
+  thm_store.get("EQ_EQ_IMP_DISJ_EQ")
 }
 
 ///|

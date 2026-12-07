@@ -1,19 +1,19 @@
 // Translated from upstream 100/descartes.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/descartes")
+
+///|
 /// OPPOSITE_SIGNS
 fn step_1() -> Unit raise {
   let t1 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) * (b : Real) < real_of_num(0)) == (real_of_num(0) < a * -b)")), @real.real_mul_pos_lt()])), @calc_rat.real_arith_tac)
-  opposite_signs_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, (a * b < real_of_num(0)) == (real_of_num(0) < a && b < real_of_num(0) || a < real_of_num(0) && real_of_num(0) < b)"), t1))
+  thm_store.set("OPPOSITE_SIGNS", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, (a * b < real_of_num(0)) == (real_of_num(0) < a && b < real_of_num(0) || a < real_of_num(0) && real_of_num(0) < b)"), t1))
 }
-
-///|
-let opposite_signs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OPPOSITE_SIGNS")
 
 ///|
 /// `OPPOSITE_SIGNS`
 pub fn opposite_signs() -> @kernel.Thm {
-  opposite_signs_c.get()
+  thm_store.get("OPPOSITE_SIGNS")
 }
 
 ///|
@@ -21,31 +21,25 @@ pub fn opposite_signs() -> @kernel.Thm {
 fn step_2() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([@sets.finite_product_dependent(), @sets.finite_restrict()]))
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{((p : _), (q : _)) | IN(p, (s : (_) -> Bool)) && IN(q, (t : (_) -> Bool)) && (R : (_, _) -> Bool)(p, q)} == {((p : _), (q : _)) | IN(p, s) && IN(q, {(q : _) | IN(q, t) && R(p, q)})}"))])), t2)
-  variation_set_finite_c.set(@tactics.prove(@term_syntax.parse_term("FINITE((s : (_) -> Bool)) → FINITE({((p : _), (q : _)) | IN(p, s) && IN(q, s) && (P : (_, _) -> Bool)(p, q)})"), t3))
+  thm_store.set("VARIATION_SET_FINITE", @tactics.prove(@term_syntax.parse_term("FINITE((s : (_) -> Bool)) → FINITE({((p : _), (q : _)) | IN(p, s) && IN(q, s) && (P : (_, _) -> Bool)(p, q)})"), t3))
 }
-
-///|
-let variation_set_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_SET_FINITE")
 
 ///|
 /// `VARIATION_SET_FINITE`
 pub fn variation_set_finite() -> @kernel.Thm {
-  variation_set_finite_c.get()
+  thm_store.get("VARIATION_SET_FINITE")
 }
 
 ///|
 /// variation
 fn step_3() -> Unit raise {
-  variation_c.set(@pair.new_definition(@term_syntax.parse_term("(variation : ((Num) -> Bool, (Num) -> Real) -> Num)((s : (Num) -> Bool), (a : (Num) -> Real)) == CARD({((p : Num), (q : Num)) | IN(p, s) && IN(q, s) && p < q && a(p) * a(q) < real_of_num(0) && (∀ i : Num, IN(i, s) && p < i && i < q → a(i) == real_of_num(0))})")))
+  thm_store.set("variation", @pair.new_definition(@term_syntax.parse_term("(variation : ((Num) -> Bool, (Num) -> Real) -> Num)((s : (Num) -> Bool), (a : (Num) -> Real)) == CARD({((p : Num), (q : Num)) | IN(p, s) && IN(q, s) && p < q && a(p) * a(q) < real_of_num(0) && (∀ i : Num, IN(i, s) && p < i && i < q → a(i) == real_of_num(0))})")))
 }
-
-///|
-let variation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("variation")
 
 ///|
 /// `variation`
 pub fn variation() -> @kernel.Thm {
-  variation_c.get()
+  thm_store.get("variation")
 }
 
 ///|
@@ -55,16 +49,13 @@ fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(@list.List([@sets.extension(), @pair.forall_pair_thm(), @sets.in_elim_pair_thm()]))
   let t4 = @simp.rewrite_tac(@list.List([variation()]))
   let t7 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), @tactics.ap_term_tac), t5), t6)
-  variation_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ b : (Num) -> Real, ∀ s : (Num) -> Bool, (∀ i : Num, IN(i, s) → a(i) == b(i)) → variation(s, a) == variation(s, b)"), t7))
+  thm_store.set("VARIATION_EQ", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ b : (Num) -> Real, ∀ s : (Num) -> Bool, (∀ i : Num, IN(i, s) → a(i) == b(i)) → variation(s, a) == variation(s, b)"), t7))
 }
-
-///|
-let variation_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_EQ")
 
 ///|
 /// `VARIATION_EQ`
 pub fn variation_eq() -> @kernel.Thm {
-  variation_eq_c.get()
+  thm_store.get("VARIATION_EQ")
 }
 
 ///|
@@ -75,16 +66,13 @@ fn step_5() -> Unit raise {
   let t9 = @simp.rewrite_tac(@list.List([variation()]))
   let t8 = @tactics.repeat_tac(@tactics.strip_tac)
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_diff(), @sets.subset()])), t8), t9), @tactics.ap_term_tac), t10), t11)
-  variation_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(t, s) && (∀ i : Num, IN(i, DIFF(s, t)) → a(i) == real_of_num(0)) → variation(s, a) == variation(t, a)"), t12))
+  thm_store.set("VARIATION_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ s : (Num) -> Bool, ∀ t : (Num) -> Bool, SUBSET(t, s) && (∀ i : Num, IN(i, DIFF(s, t)) → a(i) == real_of_num(0)) → variation(s, a) == variation(t, a)"), t12))
 }
-
-///|
-let variation_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_SUBSET")
 
 ///|
 /// `VARIATION_SUBSET`
 pub fn variation_subset() -> @kernel.Thm {
-  variation_subset_c.get()
+  thm_store.get("VARIATION_SUBSET")
 }
 
 ///|
@@ -117,16 +105,13 @@ fn step_6() -> Unit raise {
   let t14 = @tactics.conv_tac(@equal.sym_conv)
   let t13 = @tactics.repeat_tac(@tactics.strip_tac)
   let t37 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([variation()])), t13), t14), t15), t16), t17), @tactics.conj_tac), t36)
-  variation_split_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ s : (Num) -> Bool, ∀ n : Num, FINITE(s) && IN(n, s) && !(a(n) == real_of_num(0)) → variation(s, a) == variation({(i : Num) | IN(i, s) && i <= n}, a) + variation({(i : Num) | IN(i, s) && n <= i}, a)"), t37))
+  thm_store.set("VARIATION_SPLIT", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ s : (Num) -> Bool, ∀ n : Num, FINITE(s) && IN(n, s) && !(a(n) == real_of_num(0)) → variation(s, a) == variation({(i : Num) | IN(i, s) && i <= n}, a) + variation({(i : Num) | IN(i, s) && n <= i}, a)"), t37))
 }
-
-///|
-let variation_split_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_SPLIT")
 
 ///|
 /// `VARIATION_SPLIT`
 pub fn variation_split() -> @kernel.Thm {
-  variation_split_c.get()
+  thm_store.get("VARIATION_SPLIT")
 }
 
 ///|
@@ -151,16 +136,13 @@ fn step_7() -> Unit raise {
     })(t41(x42))
   })
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t43), t44), t48), @tactics.binop_tac), @tactics.ap_thm_tac), @tactics.ap_term_tac), t49), t50), @int.asm_arith_tac)
-  variation_split_numseg_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, IN(n, op_dot_dot(m, p)) && !(a(n) == real_of_num(0)) → variation(op_dot_dot(m, p), a) == variation(op_dot_dot(m, n), a) + variation(op_dot_dot(n, p), a)"), t51))
+  thm_store.set("VARIATION_SPLIT_NUMSEG", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, IN(n, op_dot_dot(m, p)) && !(a(n) == real_of_num(0)) → variation(op_dot_dot(m, p), a) == variation(op_dot_dot(m, n), a) + variation(op_dot_dot(n, p), a)"), t51))
 }
-
-///|
-let variation_split_numseg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_SPLIT_NUMSEG")
 
 ///|
 /// `VARIATION_SPLIT_NUMSEG`
 pub fn variation_split_numseg() -> @kernel.Thm {
-  variation_split_numseg_c.get()
+  thm_store.get("VARIATION_SPLIT_NUMSEG")
 }
 
 ///|
@@ -170,16 +152,13 @@ fn step_8() -> Unit raise {
   let t53 = @tactics.match_mp_tac(@meson.meson(@list.List([@sets.card_clauses()]), @term_syntax.parse_term("(s : (_) -> Bool) == {} → CARD(s) == 0")))
   let t52 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("((p : Num) == (n : Num) && (q : Num) == n && p < q && (X : Bool)) == false"))]))
   let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([variation(), @sets.in_sing()])), t52), t53), t54)
-  variation_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, variation({n}, a) == 0"), t55))
+  thm_store.set("VARIATION_1", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, variation({n}, a) == 0"), t55))
 }
-
-///|
-let variation_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_1")
 
 ///|
 /// `VARIATION_1`
 pub fn variation_1() -> @kernel.Thm {
-  variation_1_c.get()
+  thm_store.get("VARIATION_1")
 }
 
 ///|
@@ -201,16 +180,13 @@ fn step_9() -> Unit raise {
   let t70 = @list.List([@simp.rewrite_tac(@list.List([@sets.insert_ac(), variation_1(), @equal.gsym(@real.real_not_le()), @realarith.real_le_square()])), t69, t68])
   let t56 = @tactics.repeat_tac(@tactics.conj_tac)
   let t71 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@arith.wlog_lt())), t56), t70)
-  variation_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, variation({m, n}, a) == (if a(m) * a(n) < real_of_num(0) { 1 } else { 0 })"), t71))
+  thm_store.set("VARIATION_2", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, variation({m, n}, a) == (if a(m) * a(n) < real_of_num(0) { 1 } else { 0 })"), t71))
 }
-
-///|
-let variation_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_2")
 
 ///|
 /// `VARIATION_2`
 pub fn variation_2() -> @kernel.Thm {
-  variation_2_c.get()
+  thm_store.get("VARIATION_2")
 }
 
 ///|
@@ -230,16 +206,13 @@ fn step_10() -> Unit raise {
   let t72 = @tactics.asm_tac(@sets.set_tac)(@list.List([]))
   let t82 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(variation_subset()), t72), t81])
   let t83 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), @class.cond_cases_tac), t82)
-  variation_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, m < n && n < p → variation({m, n, p}, a) == (if a(n) == real_of_num(0) { variation({m, p}, a) } else { variation({m, n}, a) + variation({n, p}, a) })"), t83))
+  thm_store.set("VARIATION_3", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, ∀ p : Num, m < n && n < p → variation({m, n, p}, a) == (if a(n) == real_of_num(0) { variation({m, p}, a) } else { variation({m, n}, a) + variation({n, p}, a) })"), t83))
 }
-
-///|
-let variation_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_3")
 
 ///|
 /// `VARIATION_3`
 pub fn variation_3() -> @kernel.Thm {
-  variation_3_c.get()
+  thm_store.get("VARIATION_3")
 }
 
 ///|
@@ -276,16 +249,13 @@ fn step_11() -> Unit raise {
   let t85 = @tactics.match_mp_tac(@sets.bijections_card_eq())
   let t84 = @simp.rewrite_tac(@list.List([variation()]))
   let t109 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t84), t85), t90), t91), t92), t93), t94), t95), t96), t108)
-  variation_offset_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ a : (Num) -> Real, variation(op_dot_dot(m + p, n + p), a) == variation(op_dot_dot(m, n), (i : Num) => a(i + p))"), t109))
+  thm_store.set("VARIATION_OFFSET", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ m : Num, ∀ n : Num, ∀ a : (Num) -> Real, variation(op_dot_dot(m + p, n + p), a) == variation(op_dot_dot(m, n), (i : Num) => a(i + p))"), t109))
 }
-
-///|
-let variation_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_OFFSET")
 
 ///|
 /// `VARIATION_OFFSET`
 pub fn variation_offset() -> @kernel.Thm {
-  variation_offset_c.get()
+  thm_store.get("VARIATION_OFFSET")
 }
 
 ///|
@@ -576,16 +546,13 @@ fn step_12() -> Unit raise {
   })
   let t110 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t342 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@arith.num_wf()), t110), t115), t116), t117), t126), t129), t144), t148), t154), t161), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t169), t170), t171), @tactics.ants_tac), t183), t188), t205), t213), t215), t221), t222), t223), t318), t325), t326), t327), @tactics.disch_tac), t328), t329), @class.cond_cases_tac), t330), t331), t332), t333), t334), t335), t336), t337), t338), t339), t340), t341), @calc_rat.asm_real_arith_tac)
-  arthan_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, !(a(n) == real_of_num(0)) && b(n) == real_of_num(0) && (∀ m : Num, sum(op_dot_dot(0, m), a) == b(m)) → (∃ d : Num, ODD(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, n), b) + d)"), t342))
+  thm_store.set("ARTHAN_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, ∀ b : (Num) -> Real, !(a(n) == real_of_num(0)) && b(n) == real_of_num(0) && (∀ m : Num, sum(op_dot_dot(0, m), a) == b(m)) → (∃ d : Num, ODD(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, n), b) + d)"), t342))
 }
-
-///|
-let arthan_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARTHAN_LEMMA")
 
 ///|
 /// `ARTHAN_LEMMA`
 pub fn arthan_lemma() -> @kernel.Thm {
-  arthan_lemma_c.get()
+  thm_store.get("ARTHAN_LEMMA")
 }
 
 ///|
@@ -631,16 +598,13 @@ fn step_13() -> Unit raise {
   let t344 = @tactics.repeat_tac(@tactics.strip_tac)
   let t343 = @wf.wf_induct_tac(@term_syntax.parse_term("(n : Num) - (m : Num)"))
   let t377 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t343), t344), t345), t376)
-  variation_opposite_ends_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, m <= n && !(a(m) == real_of_num(0)) && !(a(n) == real_of_num(0)) → ODD(variation(op_dot_dot(m, n), a)) == (a(m) * a(n) < real_of_num(0))"), t377))
+  thm_store.set("VARIATION_OPPOSITE_ENDS", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ m : Num, ∀ n : Num, m <= n && !(a(m) == real_of_num(0)) && !(a(n) == real_of_num(0)) → ODD(variation(op_dot_dot(m, n), a)) == (a(m) * a(n) < real_of_num(0))"), t377))
 }
-
-///|
-let variation_opposite_ends_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_OPPOSITE_ENDS")
 
 ///|
 /// `VARIATION_OPPOSITE_ENDS`
 pub fn variation_opposite_ends() -> @kernel.Thm {
-  variation_opposite_ends_c.get()
+  thm_store.get("VARIATION_OPPOSITE_ENDS")
 }
 
 ///|
@@ -689,16 +653,13 @@ fn step_14() -> Unit raise {
   let t381 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("real_of_num(1)")), t380), @tactics.all_tac])
   let t379 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t415 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t379), t381), t382), t386), t388), t389), @tactics.conj_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t390), @tactics.strip_tac), t391), t392), t393), t394), @tactics.conj_tac), t414)
-  real_polyfun_sgn_at_infinity_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, !(a(n) == real_of_num(0)) → (∃ B : Real, real_of_num(0) < B && (∀ x : Real, B <= abs(x) → real_sgn(sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i))) == real_sgn(a(n) * pow(x, n))))"), t415))
+  thm_store.set("REAL_POLYFUN_SGN_AT_INFINITY", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, !(a(n) == real_of_num(0)) → (∃ B : Real, real_of_num(0) < B && (∀ x : Real, B <= abs(x) → real_sgn(sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i))) == real_sgn(a(n) * pow(x, n))))"), t415))
 }
-
-///|
-let real_polyfun_sgn_at_infinity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POLYFUN_SGN_AT_INFINITY")
 
 ///|
 /// `REAL_POLYFUN_SGN_AT_INFINITY`
 pub fn real_polyfun_sgn_at_infinity() -> @kernel.Thm {
-  real_polyfun_sgn_at_infinity_c.get()
+  thm_store.get("REAL_POLYFUN_SGN_AT_INFINITY")
 }
 
 ///|
@@ -752,16 +713,13 @@ fn step_15() -> Unit raise {
   let t456 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(a : (Num) -> Real)"), t417]), real_polyfun_sgn_at_infinity())), t418), t419), t420), t430), @tactics.ants_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t434), t435), t436), t455])
   let t416 = @tactics.subgoal_then(@term_syntax.parse_term("∃ x : Real, real_of_num(0) < x && real_of_num(0) <= sum(op_dot_dot(0, (n : Num)), (i : Num) => (a : (Num) -> Real)(i) * pow(x, i))"), @tactics.strip_assume_tac)
   let t457 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t416), t456)
-  real_polyfun_has_positive_root_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, a(0) < real_of_num(0) && real_of_num(0) < a(n) → (∃ x : Real, real_of_num(0) < x && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == real_of_num(0))"), t457))
+  thm_store.set("REAL_POLYFUN_HAS_POSITIVE_ROOT", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, a(0) < real_of_num(0) && real_of_num(0) < a(n) → (∃ x : Real, real_of_num(0) < x && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == real_of_num(0))"), t457))
 }
-
-///|
-let real_polyfun_has_positive_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_POLYFUN_HAS_POSITIVE_ROOT")
 
 ///|
 /// `REAL_POLYFUN_HAS_POSITIVE_ROOT`
 pub fn real_polyfun_has_positive_root() -> @kernel.Thm {
-  real_polyfun_has_positive_root_c.get()
+  thm_store.get("REAL_POLYFUN_HAS_POSITIVE_ROOT")
 }
 
 ///|
@@ -871,31 +829,25 @@ fn step_16() -> Unit raise {
     }
   })
   let t542 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t461), t463), t467), t475), t476), t480), t481), t482), t483), t484), t485), t489), t490), t494), t504), t506), t507), @tactics.ants_tac), t518), t519), t520), t521), t522), t523), t524), t526), t527), t528), t529), t530), t531), t534), t535), t536), @tactics.conj_tac), t537), t538), @tactics.disj1_tac), t541)
-  odd_variation_positive_root_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, ODD(variation(op_dot_dot(0, n), a)) → (∃ x : Real, real_of_num(0) < x && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == real_of_num(0))"), t542))
+  thm_store.set("ODD_VARIATION_POSITIVE_ROOT", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, ODD(variation(op_dot_dot(0, n), a)) → (∃ x : Real, real_of_num(0) < x && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == real_of_num(0))"), t542))
 }
-
-///|
-let odd_variation_positive_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ODD_VARIATION_POSITIVE_ROOT")
 
 ///|
 /// `ODD_VARIATION_POSITIVE_ROOT`
 pub fn odd_variation_positive_root() -> @kernel.Thm {
-  odd_variation_positive_root_c.get()
+  thm_store.get("ODD_VARIATION_POSITIVE_ROOT")
 }
 
 ///|
 /// multiplicity
 fn step_17() -> Unit raise {
-  multiplicity_c.set(@pair.new_definition(@term_syntax.parse_term("(multiplicity : ((Real) -> Real, Real) -> Num)((f : (Real) -> Real), (r : Real)) == select((k : Num) => ∃ a : (Num) -> Real, ∃ n : Num, !(sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0)) && (∀ x : Real, f(x) == pow(x - r, k) * sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i))))")))
+  thm_store.set("multiplicity", @pair.new_definition(@term_syntax.parse_term("(multiplicity : ((Real) -> Real, Real) -> Num)((f : (Real) -> Real), (r : Real)) == select((k : Num) => ∃ a : (Num) -> Real, ∃ n : Num, !(sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0)) && (∀ x : Real, f(x) == pow(x - r, k) * sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i))))")))
 }
-
-///|
-let multiplicity_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multiplicity")
 
 ///|
 /// `multiplicity`
 pub fn multiplicity() -> @kernel.Thm {
-  multiplicity_c.get()
+  thm_store.get("multiplicity")
 }
 
 ///|
@@ -974,16 +926,13 @@ fn step_18() -> Unit raise {
   let t576 = @tactics.conv_tac(@equal.sym_conv)
   let t575 = @simp.rewrite_tac(@list.List([multiplicity()]))
   let t606 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t575), t576), t577), t578), @tactics.eq_tac), t579), t605)
-  multiplicity_unique_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : _, ∀ r : Real, ∀ b : (Num) -> Real, ∀ m : Num, ∀ k : Num, (∀ x : Real, f(x) == pow(x - r, k) * sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(x, j))) && !(sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(r, j)) == real_of_num(0)) → k == multiplicity(f, r)"), t606))
+  thm_store.set("MULTIPLICITY_UNIQUE", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : _, ∀ r : Real, ∀ b : (Num) -> Real, ∀ m : Num, ∀ k : Num, (∀ x : Real, f(x) == pow(x - r, k) * sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(x, j))) && !(sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(r, j)) == real_of_num(0)) → k == multiplicity(f, r)"), t606))
 }
-
-///|
-let multiplicity_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIPLICITY_UNIQUE")
 
 ///|
 /// `MULTIPLICITY_UNIQUE`
 pub fn multiplicity_unique() -> @kernel.Thm {
-  multiplicity_unique_c.get()
+  thm_store.get("MULTIPLICITY_UNIQUE")
 }
 
 ///|
@@ -1099,16 +1048,13 @@ fn step_19() -> Unit raise {
   let t608 = @tactics.match_mp_tac(@arith.num_wf())
   let t607 = @tactics.conv_tac(@equal.once_depth_conv(@class.select_conv))
   let t697 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([multiplicity()])), t607), @tactics.gen_tac), t608), t609), @tactics.disch_tac), t610), t611), t640), t642), t643), t696)
-  multiplicity_works_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ n : Num, ∀ a : (Num) -> Real, (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(a(i) == real_of_num(0))) → (∃ b : (Num) -> Real, ∃ m : Num, !(sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(r, i)) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == pow(x - r, multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), r)) * sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(x, i))))"), t697))
+  thm_store.set("MULTIPLICITY_WORKS", @tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ n : Num, ∀ a : (Num) -> Real, (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(a(i) == real_of_num(0))) → (∃ b : (Num) -> Real, ∃ m : Num, !(sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(r, i)) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == pow(x - r, multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), r)) * sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(x, i))))"), t697))
 }
-
-///|
-let multiplicity_works_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIPLICITY_WORKS")
 
 ///|
 /// `MULTIPLICITY_WORKS`
 pub fn multiplicity_works() -> @kernel.Thm {
-  multiplicity_works_c.get()
+  thm_store.get("MULTIPLICITY_WORKS")
 }
 
 ///|
@@ -1210,16 +1156,13 @@ fn step_20() -> Unit raise {
     }
   }))
   let t774 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t701), t702), t703), t704), t707), t708), t709), t711), t719), t723), t726), t731), t733), @nums.induct_tac), t734), t740), t748), t749), t751), t756), t757), t758), t759), t760), t761), @tactics.binop_tac), t771), t772), t773)
-  multiplicity_other_root_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, ∀ r : Real, ∀ s : Real, !(r == s) && (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(a(i) == real_of_num(0))) → multiplicity((x : Real) => pow(x - r, (m : Num)) * sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), s) == multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), s)"), t774))
+  thm_store.set("MULTIPLICITY_OTHER_ROOT", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, ∀ r : Real, ∀ s : Real, !(r == s) && (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(a(i) == real_of_num(0))) → multiplicity((x : Real) => pow(x - r, (m : Num)) * sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), s) == multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), s)"), t774))
 }
-
-///|
-let multiplicity_other_root_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIPLICITY_OTHER_ROOT")
 
 ///|
 /// `MULTIPLICITY_OTHER_ROOT`
 pub fn multiplicity_other_root() -> @kernel.Thm {
-  multiplicity_other_root_c.get()
+  thm_store.get("MULTIPLICITY_OTHER_ROOT")
 }
 
 ///|
@@ -1319,16 +1262,13 @@ fn step_21() -> Unit raise {
   let t777 = @list.List([@tactics.then_tac(@simp.asm_simp_tac(@list.List([@iterate.sum_clauses_numseg(), @realax.real_pow(), @realarith.real_mul_rid()])), t776), @tactics.strip_tac])
   let t775 = @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))
   let t860 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t775), t777), t778), t779), t780), t795), t799), t802), t805), t806), @tactics.ants_tac), t859)
-  variation_positive_root_factor_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, ∀ r : Real, !(a(n) == real_of_num(0)) && real_of_num(0) < r && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0) → (∃ b : (Num) -> Real, !(b(n - 1) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == (x - r) * sum(op_dot_dot(0, n - 1), (i : Num) => b(i) * pow(x, i))) && (∃ d : Num, ODD(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, n - 1), b) + d))"), t860))
+  thm_store.set("VARIATION_POSITIVE_ROOT_FACTOR", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ n : Num, ∀ r : Real, !(a(n) == real_of_num(0)) && real_of_num(0) < r && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0) → (∃ b : (Num) -> Real, !(b(n - 1) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == (x - r) * sum(op_dot_dot(0, n - 1), (i : Num) => b(i) * pow(x, i))) && (∃ d : Num, ODD(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, n - 1), b) + d))"), t860))
 }
-
-///|
-let variation_positive_root_factor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_POSITIVE_ROOT_FACTOR")
 
 ///|
 /// `VARIATION_POSITIVE_ROOT_FACTOR`
 pub fn variation_positive_root_factor() -> @kernel.Thm {
-  variation_positive_root_factor_c.get()
+  thm_store.get("VARIATION_POSITIVE_ROOT_FACTOR")
 }
 
 ///|
@@ -1435,16 +1375,13 @@ fn step_22() -> Unit raise {
   let t862 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : (Num) -> Real)"))
   let t861 = @tactics.x_gen_tac(@term_syntax.parse_term("(n : Num)"))
   let t939 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@arith.num_wf())), t861), @tactics.disch_tac), t862), t863), t865), t868), t869), t873), t880), t881), t882), t928), t929), t933), t937), t938), @int.arith_tac)
-  variation_positive_root_multiple_factor_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ n : Num, ∀ a : (Num) -> Real, !(a(n) == real_of_num(0)) && real_of_num(0) < r && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0) → (∃ b : (Num) -> Real, ∃ k : Num, ∃ m : Num, 0 < k && m < n && !(b(m) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == pow(x - r, k) * sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(x, i))) && !(sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(r, j)) == real_of_num(0)) && (∃ d : Num, EVEN(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, m), b) + (k + d)))"), t939))
+  thm_store.set("VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR", @tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ n : Num, ∀ a : (Num) -> Real, !(a(n) == real_of_num(0)) && real_of_num(0) < r && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0) → (∃ b : (Num) -> Real, ∃ k : Num, ∃ m : Num, 0 < k && m < n && !(b(m) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == pow(x - r, k) * sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(x, i))) && !(sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(r, j)) == real_of_num(0)) && (∃ d : Num, EVEN(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, m), b) + (k + d)))"), t939))
 }
-
-///|
-let variation_positive_root_multiple_factor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR")
 
 ///|
 /// `VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR`
 pub fn variation_positive_root_multiple_factor() -> @kernel.Thm {
-  variation_positive_root_multiple_factor_c.get()
+  thm_store.get("VARIATION_POSITIVE_ROOT_MULTIPLE_FACTOR")
 }
 
 ///|
@@ -1484,16 +1421,13 @@ fn step_23() -> Unit raise {
     })(t943(x944))
   })
   let t965 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t945), t946), t947), t951), t952), t953), @tactics.disch_tac), t956), t957), t958), t963), t964)
-  variation_positive_root_multiplicity_factor_c.set(@tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ n : Num, ∀ a : (Num) -> Real, !(a(n) == real_of_num(0)) && real_of_num(0) < r && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0) → (∃ b : (Num) -> Real, ∃ m : Num, m < n && !(b(m) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == pow(x - r, multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), r)) * sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(x, i))) && !(sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(r, j)) == real_of_num(0)) && (∃ d : Num, EVEN(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, m), b) + (multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), r) + d)))"), t965))
+  thm_store.set("VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR", @tactics.prove(@term_syntax.parse_term("∀ r : Real, ∀ n : Num, ∀ a : (Num) -> Real, !(a(n) == real_of_num(0)) && real_of_num(0) < r && sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(r, i)) == real_of_num(0) → (∃ b : (Num) -> Real, ∃ m : Num, m < n && !(b(m) == real_of_num(0)) && (∀ x : Real, sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)) == pow(x - r, multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), r)) * sum(op_dot_dot(0, m), (i : Num) => b(i) * pow(x, i))) && !(sum(op_dot_dot(0, m), (j : Num) => b(j) * pow(r, j)) == real_of_num(0)) && (∃ d : Num, EVEN(d) && variation(op_dot_dot(0, n), a) == variation(op_dot_dot(0, m), b) + (multiplicity((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i)), r) + d)))"), t965))
 }
-
-///|
-let variation_positive_root_multiplicity_factor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR")
 
 ///|
 /// `VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR`
 pub fn variation_positive_root_multiplicity_factor() -> @kernel.Thm {
-  variation_positive_root_multiplicity_factor_c.get()
+  thm_store.get("VARIATION_POSITIVE_ROOT_MULTIPLICITY_FACTOR")
 }
 
 ///|
@@ -1719,16 +1653,13 @@ fn step_24() -> Unit raise {
   })
   let t966 = @simp.rewrite_tac(@list.List([@theorems.imp_conj()]))
   let t1136 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t966), t969), t973), t974), t975), @tactics.disch_tac), t976), t977), t1013), t1014), t1025), t1032), t1033), t1034), @tactics.strip_tac), t1037), t1038), t1040), t1044), t1051), @tactics.ants_tac), t1052), t1059), @tactics.ants_tac), t1061), t1069), t1077), t1078), @tactics.conj_tac), t1079), t1080), t1084), t1096), t1100), t1106), t1113), t1114), t1115), t1116), t1117), t1118), @tactics.strip_tac), t1128), t1129), t1130), t1131), t1132), t1133), t1134), t1135)
-  descartes_rule_of_signs_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : (Num) -> Real, ∀ n : Num, f == ((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i))) && (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(a(i) == real_of_num(0))) → (∃ d : Num, EVEN(d) && variation(op_dot_dot(0, n), a) == nsum({(r : Real) | real_of_num(0) < r && f(r) == real_of_num(0)}, (r : Real) => multiplicity(f, r)) + d)"), t1136))
+  thm_store.set("DESCARTES_RULE_OF_SIGNS", @tactics.prove(@term_syntax.parse_term("∀ f : (Real) -> Real, ∀ a : (Num) -> Real, ∀ n : Num, f == ((x : Real) => sum(op_dot_dot(0, n), (i : Num) => a(i) * pow(x, i))) && (∃ i : Num, IN(i, op_dot_dot(0, n)) && !(a(i) == real_of_num(0))) → (∃ d : Num, EVEN(d) && variation(op_dot_dot(0, n), a) == nsum({(r : Real) | real_of_num(0) < r && f(r) == real_of_num(0)}, (r : Real) => multiplicity(f, r)) + d)"), t1136))
 }
-
-///|
-let descartes_rule_of_signs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DESCARTES_RULE_OF_SIGNS")
 
 ///|
 /// `DESCARTES_RULE_OF_SIGNS`
 pub fn descartes_rule_of_signs() -> @kernel.Thm {
-  descartes_rule_of_signs_c.get()
+  thm_store.get("DESCARTES_RULE_OF_SIGNS")
 }
 
 ///|

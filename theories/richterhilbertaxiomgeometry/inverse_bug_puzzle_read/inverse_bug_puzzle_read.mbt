@@ -1,6 +1,9 @@
 // Translated from upstream RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("RichterHilbertAxiomGeometry/inverse_bug_puzzle_read")
+
+///|
 /// RichterHilbertAxiomGeometry/inverse_bug_puzzle_read.ml:22
 fn step_1() -> Unit raise {
   @preterm.new_type_abbrev("triple", @term_syntax.parse_type("(Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])"))
@@ -25,82 +28,67 @@ pub fn vec2_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 ///|
 /// oriented_area
 fn step_3() -> Unit raise {
-  oriented_area_c.set(@pair.new_definition(@term_syntax.parse_term("(oriented_area : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])) -> Real)(((a : Cart[Real, 2]), (b : Cart[Real, 2]), (c : Cart[Real, 2]))) == ((op_dollar(b, 1) - op_dollar(a, 1)) * (op_dollar(c, 2) - op_dollar(a, 2)) - (op_dollar(c, 1) - op_dollar(a, 1)) * (op_dollar(b, 2) - op_dollar(a, 2))) / real_of_num(2)")))
+  thm_store.set("oriented_area", @pair.new_definition(@term_syntax.parse_term("(oriented_area : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])) -> Real)(((a : Cart[Real, 2]), (b : Cart[Real, 2]), (c : Cart[Real, 2]))) == ((op_dollar(b, 1) - op_dollar(a, 1)) * (op_dollar(c, 2) - op_dollar(a, 2)) - (op_dollar(c, 1) - op_dollar(a, 1)) * (op_dollar(b, 2) - op_dollar(a, 2))) / real_of_num(2)")))
 }
-
-///|
-let oriented_area_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("oriented_area")
 
 ///|
 /// `oriented_area`
 pub fn oriented_area() -> @kernel.Thm {
-  oriented_area_c.get()
+  thm_store.get("oriented_area")
 }
 
 ///|
 /// move
 fn step_4() -> Unit raise {
-  move__c.set(@readable.newdefinition("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], (`move` : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])) -> Bool)((A, B, C), (A', B', C')) == (B == B' && C == C' && collinear({vec(0), C - B, A' - A}) || A == A' && C == C' && collinear({vec(0), C - A, B' - B}) || A == A' && B == B' && collinear({vec(0), B - A, C' - C}))"))
+  thm_store.set("move", @readable.newdefinition("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], (`move` : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])) -> Bool)((A, B, C), (A', B', C')) == (B == B' && C == C' && collinear({vec(0), C - B, A' - A}) || A == A' && C == C' && collinear({vec(0), C - A, B' - B}) || A == A' && B == B' && collinear({vec(0), B - A, C' - C}))"))
 }
-
-///|
-let move__c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("move")
 
 ///|
 /// `move`
 pub fn move_() -> @kernel.Thm {
-  move__c.get()
+  thm_store.get("move")
 }
 
 ///|
 /// reachable
 fn step_5() -> Unit raise {
-  reachable_c.set(@readable.newdefinition("∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (reachable : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])) -> Bool)(p, p') == (∃ n : Num, ∃ s : (Num) -> (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), s(0) == p && s(n) == p' && (∀ m : Num, 0 <= m && m < n → `move`(s(m), s(SUC(m)))))"))
+  thm_store.set("reachable", @readable.newdefinition("∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (reachable : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])) -> Bool)(p, p') == (∃ n : Num, ∃ s : (Num) -> (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), s(0) == p && s(n) == p' && (∀ m : Num, 0 <= m && m < n → `move`(s(m), s(SUC(m)))))"))
 }
-
-///|
-let reachable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachable")
 
 ///|
 /// `reachable`
 pub fn reachable() -> @kernel.Thm {
-  reachable_c.get()
+  thm_store.get("reachable")
 }
 
 ///|
 /// reachableN
 fn step_6() -> Unit raise {
-  reachablen_c.set(@readable.newdefinition("∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ n : Num, (reachableN : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), Num) -> Bool)(p, p', n) == (∃ s : (Num) -> (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), s(0) == p && s(n) == p' && (∀ m : Num, 0 <= m && m < n → `move`(s(m), s(SUC(m)))))"))
+  thm_store.set("reachableN", @readable.newdefinition("∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ n : Num, (reachableN : ((Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), Num) -> Bool)(p, p', n) == (∃ s : (Num) -> (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), s(0) == p && s(n) == p' && (∀ m : Num, 0 <= m && m < n → `move`(s(m), s(SUC(m)))))"))
 }
-
-///|
-let reachablen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN")
 
 ///|
 /// `reachableN`
 pub fn reachablen() -> @kernel.Thm {
-  reachablen_c.get()
+  thm_store.get("reachableN")
 }
 
 ///|
 /// move2Cond
 fn step_7() -> Unit raise {
-  move2cond_c.set(@readable.newdefinition("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], (move2Cond : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]) -> Bool)(A, B, A', B') == (!collinear({B, A, A'}) && !collinear({A', B, B'}) || !collinear({A, B, B'}) && !collinear({B', A, A'}))"))
+  thm_store.set("move2Cond", @readable.newdefinition("∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], (move2Cond : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]) -> Bool)(A, B, A', B') == (!collinear({B, A, A'}) && !collinear({A', B, B'}) || !collinear({A, B, B'}) && !collinear({B', A, A'}))"))
 }
-
-///|
-let move2cond_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("move2Cond")
 
 ///|
 /// `move2Cond`
 pub fn move2cond() -> @kernel.Thm {
-  move2cond_c.get()
+  thm_store.get("move2Cond")
 }
 
 ///|
 /// oriented_areaSymmetry
 fn step_8() -> Unit raise {
-  oriented_areasymmetry_c.set(@readable.prove(
+  thm_store.set("oriented_areaSymmetry", @readable.prove(
     "oriented_area(((A : Cart[Real, 2]), (B : Cart[Real, 2]), (C : Cart[Real, 2]))) == oriented_area(((A' : Cart[Real, 2]), (B' : Cart[Real, 2]), (C' : Cart[Real, 2]))) → oriented_area((B, C, A)) == oriented_area((B', C', A')) && oriented_area((C, A, B)) == oriented_area((C', A', B')) && oriented_area((A, C, B)) == oriented_area((A', C', B')) && oriented_area((B, A, C)) == oriented_area((B', A', C')) && oriented_area((C, B, A)) == oriented_area((C', B', A'))",
     @readable.steps(
       [
@@ -115,18 +103,15 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let oriented_areasymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("oriented_areaSymmetry")
-
-///|
 /// `oriented_areaSymmetry`
 pub fn oriented_areasymmetry() -> @kernel.Thm {
-  oriented_areasymmetry_c.get()
+  thm_store.get("oriented_areaSymmetry")
 }
 
 ///|
 /// COLLINEAR_3_2Dzero
 fn step_12() -> Unit raise {
-  collinear_3_2dzero_c.set(@readable.prove(
+  thm_store.set("COLLINEAR_3_2Dzero", @readable.prove(
     "∀ y : Cart[Real, 2], ∀ z : Cart[Real, 2], collinear({vec(0), y, z}) == (op_dollar(z, 1) * op_dollar(y, 2) == op_dollar(y, 1) * op_dollar(z, 2))",
     @readable.steps(
       [
@@ -141,18 +126,15 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let collinear_3_2dzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COLLINEAR_3_2Dzero")
-
-///|
 /// `COLLINEAR_3_2Dzero`
 pub fn collinear_3_2dzero() -> @kernel.Thm {
-  collinear_3_2dzero_c.get()
+  thm_store.get("COLLINEAR_3_2Dzero")
 }
 
 ///|
 /// Noncollinear_3ImpliesDistinct
 fn step_14() -> Unit raise {
-  noncollinear_3impliesdistinct_c.set(@readable.prove(
+  thm_store.set("Noncollinear_3ImpliesDistinct", @readable.prove(
     "!collinear({(a : Cart[Real, _]), (b : Cart[Real, _]), (c : Cart[Real, _])}) → !(a == b) && !(a == c) && !(b == c)",
     @readable.by(
       @readable.fol,
@@ -168,18 +150,15 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let noncollinear_3impliesdistinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Noncollinear_3ImpliesDistinct")
-
-///|
 /// `Noncollinear_3ImpliesDistinct`
 pub fn noncollinear_3impliesdistinct() -> @kernel.Thm {
-  noncollinear_3impliesdistinct_c.get()
+  thm_store.get("Noncollinear_3ImpliesDistinct")
 }
 
 ///|
 /// collinearSymmetry
 fn step_18() -> Unit raise {
-  collinearsymmetry_c.set(@readable.prove(
+  thm_store.set("collinearSymmetry", @readable.prove(
     "collinear({(A : Cart[Real, _]), (B : Cart[Real, _]), (C : Cart[Real, _])}) → collinear({A, C, B}) && collinear({B, A, C}) && collinear({B, C, A}) && collinear({C, A, B}) && collinear({C, B, A})",
     @readable.steps(
       [
@@ -201,18 +180,15 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let collinearsymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("collinearSymmetry")
-
-///|
 /// `collinearSymmetry`
 pub fn collinearsymmetry() -> @kernel.Thm {
-  collinearsymmetry_c.get()
+  thm_store.get("collinearSymmetry")
 }
 
 ///|
 /// Noncollinear_2Span
 fn step_21() -> Unit raise {
-  noncollinear_2span_c.set(@readable.prove(
+  thm_store.set("Noncollinear_2Span", @readable.prove(
     "∀ u : Cart[Real, 2], ∀ v : Cart[Real, 2], ∀ w : Cart[Real, 2], !collinear({vec(0), v, w}) → (∃ s : Real, ∃ t : Real, op_pct(s, v) + op_pct(t, w) == u)",
     @readable.steps(
       [
@@ -314,18 +290,15 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let noncollinear_2span_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Noncollinear_2Span")
-
-///|
 /// `Noncollinear_2Span`
 pub fn noncollinear_2span() -> @kernel.Thm {
-  noncollinear_2span_c.get()
+  thm_store.get("Noncollinear_2Span")
 }
 
 ///|
 /// moveInvariant
 fn step_42() -> Unit raise {
-  moveinvariant_c.set(@readable.prove(
+  thm_store.set("moveInvariant", @readable.prove(
     "∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), `move`(p, p') → oriented_area(p) == oriented_area(p')",
     @readable.steps(
       [
@@ -346,18 +319,15 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let moveinvariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("moveInvariant")
-
-///|
 /// `moveInvariant`
 pub fn moveinvariant() -> @kernel.Thm {
-  moveinvariant_c.get()
+  thm_store.get("moveInvariant")
 }
 
 ///|
 /// ReachLemma
 fn step_46() -> Unit raise {
-  reachlemma_c.set(@readable.prove(
+  thm_store.set("ReachLemma", @readable.prove(
     "∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), reachable(p, p') == (∃ n : Num, reachableN(p, p', n))",
     @readable.steps(
       [
@@ -374,18 +344,15 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let reachlemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ReachLemma")
-
-///|
 /// `ReachLemma`
 pub fn reachlemma() -> @kernel.Thm {
-  reachlemma_c.get()
+  thm_store.get("ReachLemma")
 }
 
 ///|
 /// reachableN_CLAUSES
 fn step_49() -> Unit raise {
-  reachablen_clauses_c.set(@readable.prove(
+  thm_store.set("reachableN_CLAUSES", @readable.prove(
     "∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), reachableN(p, p', 0) == (p == p') && (∀ n : Num, reachableN(p, p', SUC(n)) == (∃ q : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), reachableN(p, q, n) && `move`(q, p')))",
     @readable.steps(
       [
@@ -511,18 +478,15 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let reachablen_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN_CLAUSES")
-
-///|
 /// `reachableN_CLAUSES`
 pub fn reachablen_clauses() -> @kernel.Thm {
-  reachablen_clauses_c.get()
+  thm_store.get("reachableN_CLAUSES")
 }
 
 ///|
 /// reachableInvariant
 fn step_57() -> Unit raise {
-  reachableinvariant_c.set(@readable.prove(
+  thm_store.set("reachableInvariant", @readable.prove(
     "∀ p : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∀ p' : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), reachable(p, p') → oriented_area(p) == oriented_area(p')",
     @readable.steps(
       [
@@ -556,18 +520,15 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let reachableinvariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableInvariant")
-
-///|
 /// `reachableInvariant`
 pub fn reachableinvariant() -> @kernel.Thm {
-  reachableinvariant_c.get()
+  thm_store.get("reachableInvariant")
 }
 
 ///|
 /// reachableN_One
 fn step_64() -> Unit raise {
-  reachablen_one_c.set(@readable.prove(
+  thm_store.set("reachableN_One", @readable.prove(
     "reachableN((P0 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), (P1 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), 1) == `move`(P0, P1)",
     @readable.by(
       @readable.fol,
@@ -581,18 +542,15 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let reachablen_one_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN_One")
-
-///|
 /// `reachableN_One`
 pub fn reachablen_one() -> @kernel.Thm {
-  reachablen_one_c.get()
+  thm_store.get("reachableN_One")
 }
 
 ///|
 /// reachableN_Two
 fn step_66() -> Unit raise {
-  reachablen_two_c.set(@readable.prove(
+  thm_store.set("reachableN_Two", @readable.prove(
     "reachableN((P0 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), (P2 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), 2) == (∃ P1 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), `move`(P0, P1) && `move`(P1, P2))",
     @readable.by(
       @readable.fol,
@@ -606,18 +564,15 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let reachablen_two_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN_Two")
-
-///|
 /// `reachableN_Two`
 pub fn reachablen_two() -> @kernel.Thm {
-  reachablen_two_c.get()
+  thm_store.get("reachableN_Two")
 }
 
 ///|
 /// reachableN_Three
 fn step_69() -> Unit raise {
-  reachablen_three_c.set(@readable.prove(
+  thm_store.set("reachableN_Three", @readable.prove(
     "reachableN((P0 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), (P3 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), 3) == (∃ P1 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ P2 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), `move`(P0, P1) && `move`(P1, P2) && `move`(P2, P3))",
     @readable.by(
       @readable.fol,
@@ -631,18 +586,15 @@ fn step_69() -> Unit raise {
 }
 
 ///|
-let reachablen_three_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN_Three")
-
-///|
 /// `reachableN_Three`
 pub fn reachablen_three() -> @kernel.Thm {
-  reachablen_three_c.get()
+  thm_store.get("reachableN_Three")
 }
 
 ///|
 /// reachableN_Four
 fn step_72() -> Unit raise {
-  reachablen_four_c.set(@readable.prove(
+  thm_store.set("reachableN_Four", @readable.prove(
     "reachableN((P0 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), (P4 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), 4) == (∃ P1 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ P2 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ P3 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), `move`(P0, P1) && `move`(P1, P2) && `move`(P2, P3) && `move`(P3, P4))",
     @readable.by(
       @readable.fol,
@@ -656,18 +608,15 @@ fn step_72() -> Unit raise {
 }
 
 ///|
-let reachablen_four_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN_Four")
-
-///|
 /// `reachableN_Four`
 pub fn reachablen_four() -> @kernel.Thm {
-  reachablen_four_c.get()
+  thm_store.get("reachableN_Four")
 }
 
 ///|
 /// reachableN_Five
 fn step_74() -> Unit raise {
-  reachablen_five_c.set(@readable.prove(
+  thm_store.set("reachableN_Five", @readable.prove(
     "reachableN((P0 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), (P5 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2])), 5) == (∃ P1 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ P2 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ P3 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ P4 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), `move`(P0, P1) && `move`(P1, P2) && `move`(P2, P3) && `move`(P3, P4) && `move`(P4, P5))",
     @readable.steps(
       [
@@ -688,18 +637,15 @@ fn step_74() -> Unit raise {
 }
 
 ///|
-let reachablen_five_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableN_Five")
-
-///|
 /// `reachableN_Five`
 pub fn reachablen_five() -> @kernel.Thm {
-  reachablen_five_c.get()
+  thm_store.get("reachableN_Five")
 }
 
 ///|
 /// moveSymmetry
 fn step_76() -> Unit raise {
-  movesymmetry_c.set(@readable.prove(
+  thm_store.set("moveSymmetry", @readable.prove(
     "`move`(((A : Cart[Real, 2]), (B : Cart[Real, 2]), (C : Cart[Real, 2])), ((A' : Cart[Real, 2]), (B' : Cart[Real, 2]), (C' : Cart[Real, 2]))) → `move`((B, C, A), (B', C', A')) && `move`((C, A, B), (C', A', B')) && `move`((A, C, B), (A', C', B')) && `move`((B, A, C), (B', A', C')) && `move`((C, B, A), (C', B', A'))",
     @readable.steps(
       [
@@ -740,18 +686,15 @@ fn step_76() -> Unit raise {
 }
 
 ///|
-let movesymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("moveSymmetry")
-
-///|
 /// `moveSymmetry`
 pub fn movesymmetry() -> @kernel.Thm {
-  movesymmetry_c.get()
+  thm_store.get("moveSymmetry")
 }
 
 ///|
 /// reachableNSymmetry
 fn step_78() -> Unit raise {
-  reachablensymmetry_c.set(@readable.prove(
+  thm_store.set("reachableNSymmetry", @readable.prove(
     "∀ n : Num, ∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], reachableN((A, B, C), (A', B', C'), n) → reachableN((B, C, A), (B', C', A'), n) && reachableN((C, A, B), (C', A', B'), n) && reachableN((A, C, B), (A', C', B'), n) && reachableN((B, A, C), (B', A', C'), n) && reachableN((C, B, A), (C', B', A'), n)",
     @readable.steps(
       [
@@ -805,18 +748,15 @@ fn step_78() -> Unit raise {
 }
 
 ///|
-let reachablensymmetry_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("reachableNSymmetry")
-
-///|
 /// `reachableNSymmetry`
 pub fn reachablensymmetry() -> @kernel.Thm {
-  reachablensymmetry_c.get()
+  thm_store.get("reachableNSymmetry")
 }
 
 ///|
 /// ORIENTED_AREA_COLLINEAR_CONG
 fn step_83() -> Unit raise {
-  oriented_area_collinear_cong_c.set(@readable.prove(
+  thm_store.set("ORIENTED_AREA_COLLINEAR_CONG", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : _, ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C : Cart[Real, 2], oriented_area((A, B, C)) == oriented_area((A', B', (C' : Cart[Real, 2]))) → collinear({A, B, C}) == collinear({A', B', C'})",
     @readable.steps(
       [
@@ -834,18 +774,15 @@ fn step_83() -> Unit raise {
 }
 
 ///|
-let oriented_area_collinear_cong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ORIENTED_AREA_COLLINEAR_CONG")
-
-///|
 /// `ORIENTED_AREA_COLLINEAR_CONG`
 pub fn oriented_area_collinear_cong() -> @kernel.Thm {
-  oriented_area_collinear_cong_c.get()
+  thm_store.get("ORIENTED_AREA_COLLINEAR_CONG")
 }
 
 ///|
 /// Basic2move_THM
 fn step_85() -> Unit raise {
-  basic2move_thm_c.set(@readable.prove(
+  thm_store.set("Basic2move_THM", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], !collinear({A, B, C}) && !collinear({B, A, A'}) → (∃ X : Cart[Real, 2], `move`((A, B, C), (A, B, X)) && `move`((A, B, X), (A', B, X)))",
     @readable.steps(
       [
@@ -943,18 +880,15 @@ fn step_85() -> Unit raise {
 }
 
 ///|
-let basic2move_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("Basic2move_THM")
-
-///|
 /// `Basic2move_THM`
 pub fn basic2move_thm() -> @kernel.Thm {
-  basic2move_thm_c.get()
+  thm_store.get("Basic2move_THM")
 }
 
 ///|
 /// FourStepMoveAB
 fn step_89() -> Unit raise {
-  fourstepmoveab_c.set(@readable.prove(
+  thm_store.set("FourStepMoveAB", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], !collinear({A, B, C}) → !collinear({B, A, A'}) && !collinear({A', B, B'}) → (∃ X : Cart[Real, 2], ∃ Y : Cart[Real, 2], `move`((A, B, C), (A, B, X)) && `move`((A, B, X), (A', B, X)) && `move`((A', B, X), (A', B, Y)) && `move`((A', B, Y), (A', B', Y)))",
     @readable.steps(
       [
@@ -1031,18 +965,15 @@ fn step_89() -> Unit raise {
 }
 
 ///|
-let fourstepmoveab_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourStepMoveAB")
-
-///|
 /// `FourStepMoveAB`
 pub fn fourstepmoveab() -> @kernel.Thm {
-  fourstepmoveab_c.get()
+  thm_store.get("FourStepMoveAB")
 }
 
 ///|
 /// FourStepMoveABBAreach
 fn step_93() -> Unit raise {
-  fourstepmoveabbareach_c.set(@readable.prove(
+  thm_store.set("FourStepMoveABBAreach", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], !collinear({A, B, C}) && move2Cond(A, B, A', B') → (∃ Y : Cart[Real, 2], reachableN((A, B, C), (A', B', Y), 4))",
     @readable.steps_then(
       [@readable.intro_tac("forall A B C A' B', H1 H2")],
@@ -1116,18 +1047,15 @@ fn step_93() -> Unit raise {
 }
 
 ///|
-let fourstepmoveabbareach_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourStepMoveABBAreach")
-
-///|
 /// `FourStepMoveABBAreach`
 pub fn fourstepmoveabbareach() -> @kernel.Thm {
-  fourstepmoveabbareach_c.get()
+  thm_store.get("FourStepMoveABBAreach")
 }
 
 ///|
 /// NotMove2ImpliesCollinear
 fn step_96() -> Unit raise {
-  notmove2impliescollinear_v1_c.set(@readable.prove(
+  thm_store.set("NotMove2ImpliesCollinear#v1", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], !collinear({A, B, C}) && !collinear({A', B', C'}) && !(A == A') && !(B == B') && !move2Cond(A, B, A', B') → collinear({A, B, A', B'})",
     @readable.steps_then(
       [
@@ -1238,18 +1166,15 @@ fn step_96() -> Unit raise {
 }
 
 ///|
-let notmove2impliescollinear_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NotMove2ImpliesCollinear")
-
-///|
 /// `NotMove2ImpliesCollinear`
 pub fn notmove2impliescollinear_v1() -> @kernel.Thm {
-  notmove2impliescollinear_v1_c.get()
+  thm_store.get("NotMove2ImpliesCollinear#v1")
 }
 
 ///|
 /// NotMove2ImpliesCollinear
 fn step_100() -> Unit raise {
-  notmove2impliescollinear_c.set(@readable.prove(
+  thm_store.set("NotMove2ImpliesCollinear", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], !collinear({A, B, C}) && !collinear({A', B', C'}) && !(A == A') && !(B == B') && !move2Cond(A, B, A', B') → collinear({A, B, A', B'})",
     @readable.steps(
       [
@@ -1301,18 +1226,15 @@ fn step_100() -> Unit raise {
 }
 
 ///|
-let notmove2impliescollinear_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NotMove2ImpliesCollinear")
-
-///|
 /// `NotMove2ImpliesCollinear`
 pub fn notmove2impliescollinear() -> @kernel.Thm {
-  notmove2impliescollinear_c.get()
+  thm_store.get("NotMove2ImpliesCollinear")
 }
 
 ///|
 /// DistinctImplies2moveable
 fn step_101() -> Unit raise {
-  distinctimplies2moveable_c.set(@readable.prove(
+  thm_store.set("DistinctImplies2moveable", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], !collinear({A, B, C}) && !collinear({A', B', C'}) && !(A == A') && !(B == B') && !(C == C') → move2Cond(A, B, A', B') || move2Cond(B, C, B', C')",
     @readable.steps(
       [
@@ -1373,18 +1295,15 @@ fn step_101() -> Unit raise {
 }
 
 ///|
-let distinctimplies2moveable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DistinctImplies2moveable")
-
-///|
 /// `DistinctImplies2moveable`
 pub fn distinctimplies2moveable() -> @kernel.Thm {
-  distinctimplies2moveable_c.get()
+  thm_store.get("DistinctImplies2moveable")
 }
 
 ///|
 /// SameCdiffAB
 fn step_104() -> Unit raise {
-  samecdiffab_c.set(@readable.prove(
+  thm_store.set("SameCdiffAB", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], !collinear({A, B, C}) && !collinear({A', B', C'}) → C == C' && !(A == A') && !(B == B') → (∃ Y : Cart[Real, 2], reachableN((A, B, C), (Y, B', C'), 2) || reachableN((A, B, C), (A', B', Y), 4))",
     @readable.steps_then(
       [
@@ -1489,18 +1408,15 @@ fn step_104() -> Unit raise {
 }
 
 ///|
-let samecdiffab_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SameCdiffAB")
-
-///|
 /// `SameCdiffAB`
 pub fn samecdiffab() -> @kernel.Thm {
-  samecdiffab_c.get()
+  thm_store.get("SameCdiffAB")
 }
 
 ///|
 /// FourMovesToCorrectTwo
 fn step_107() -> Unit raise {
-  fourmovestocorrecttwo_c.set(@readable.prove(
+  thm_store.set("FourMovesToCorrectTwo", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], !collinear({A, B, C}) && !collinear({A', B', C'}) → (∃ n : Num, n < 5 && (∃ Y : Cart[Real, 2], reachableN((A, B, C), (A', B', Y), n) || reachableN((A, B, C), (A', Y, C'), n) || reachableN((A, B, C), (Y, B', C'), n)))",
     @readable.steps_then(
       [
@@ -1593,18 +1509,15 @@ fn step_107() -> Unit raise {
 }
 
 ///|
-let fourmovestocorrecttwo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FourMovesToCorrectTwo")
-
-///|
 /// `FourMovesToCorrectTwo`
 pub fn fourmovestocorrecttwo() -> @kernel.Thm {
-  fourmovestocorrecttwo_c.get()
+  thm_store.get("FourMovesToCorrectTwo")
 }
 
 ///|
 /// CorrectFinalPoint
 fn step_111() -> Unit raise {
-  correctfinalpoint_c.set(@readable.prove(
+  thm_store.set("CorrectFinalPoint", @readable.prove(
     "oriented_area(((A : Cart[Real, 2]), (B : Cart[Real, 2]), (C : Cart[Real, 2]))) == oriented_area((A, B, (C' : Cart[Real, 2]))) → `move`((A, B, C), (A, B, C'))",
     @readable.steps(
       [
@@ -1623,18 +1536,15 @@ fn step_111() -> Unit raise {
 }
 
 ///|
-let correctfinalpoint_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CorrectFinalPoint")
-
-///|
 /// `CorrectFinalPoint`
 pub fn correctfinalpoint() -> @kernel.Thm {
-  correctfinalpoint_c.get()
+  thm_store.get("CorrectFinalPoint")
 }
 
 ///|
 /// FiveMovesOrLess
 fn step_112() -> Unit raise {
-  fivemovesorless_c.set(@readable.prove(
+  thm_store.set("FiveMovesOrLess", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], !collinear({A, B, C}) && oriented_area((A, B, C)) == oriented_area((A', B', C')) → (∃ n : Num, n <= 5 && reachableN((A, B, C), (A', B', C'), n))",
     @readable.steps_then(
       [
@@ -1824,18 +1734,15 @@ fn step_112() -> Unit raise {
 }
 
 ///|
-let fivemovesorless_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FiveMovesOrLess")
-
-///|
 /// `FiveMovesOrLess`
 pub fn fivemovesorless() -> @kernel.Thm {
-  fivemovesorless_c.get()
+  thm_store.get("FiveMovesOrLess")
 }
 
 ///|
 /// NOTENOUGH_4
 fn step_118() -> Unit raise {
-  notenough_4_c.set(@readable.prove(
+  thm_store.set("NOTENOUGH_4", @readable.prove(
     "∃ p0 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), ∃ p4 : (Cart[Real, 2], Cart[Real, 2], Cart[Real, 2]), oriented_area(p0) == oriented_area(p4) && !reachableN(p0, p4, 4)",
     @readable.steps(
       [
@@ -1886,18 +1793,15 @@ fn step_118() -> Unit raise {
 }
 
 ///|
-let notenough_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOTENOUGH_4")
-
-///|
 /// `NOTENOUGH_4`
 pub fn notenough_4() -> @kernel.Thm {
-  notenough_4_c.get()
+  thm_store.get("NOTENOUGH_4")
 }
 
 ///|
 /// FiveMovesOrLess_STRONG
 fn step_121() -> Unit raise {
-  fivemovesorless_strong_c.set(@readable.prove(
+  thm_store.set("FiveMovesOrLess_STRONG", @readable.prove(
     "∀ A : Cart[Real, 2], ∀ B : Cart[Real, 2], ∀ C : Cart[Real, 2], ∀ A' : Cart[Real, 2], ∀ B' : Cart[Real, 2], ∀ C' : Cart[Real, 2], oriented_area((A, B, C)) == oriented_area((A', B', C')) → (∃ n : Num, n <= 5 && reachableN((A, B, C), (A', B', C'), n))",
     @readable.steps_then(
       [
@@ -1993,12 +1897,9 @@ fn step_121() -> Unit raise {
 }
 
 ///|
-let fivemovesorless_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FiveMovesOrLess_STRONG")
-
-///|
 /// `FiveMovesOrLess_STRONG`
 pub fn fivemovesorless_strong() -> @kernel.Thm {
-  fivemovesorless_strong_c.get()
+  thm_store.get("FiveMovesOrLess_STRONG")
 }
 
 ///|

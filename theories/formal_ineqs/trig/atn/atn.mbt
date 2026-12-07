@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/atn.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/atn")
+
+///|
 /// Formal_ineqs/trig/atn.hl:20
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,46 +12,37 @@ fn step_1() -> Unit raise {
 ///|
 /// halfatn
 fn step_2() -> Unit raise {
-  halfatn_c.set(@pair.new_definition(@term_syntax.parse_term("(halfatn : (Real) -> Real)((x : Real)) == x / (sqrt(real_of_num(1) + pow(x, 2)) + real_of_num(1))")))
+  thm_store.set("halfatn", @pair.new_definition(@term_syntax.parse_term("(halfatn : (Real) -> Real)((x : Real)) == x / (sqrt(real_of_num(1) + pow(x, 2)) + real_of_num(1))")))
 }
-
-///|
-let halfatn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn")
 
 ///|
 /// `Atn.halfatn`
 pub fn halfatn() -> @kernel.Thm {
-  halfatn_c.get()
+  thm_store.get("halfatn")
 }
 
 ///|
 /// halfatn4
 fn step_3() -> Unit raise {
-  halfatn4_c.set(@pair.new_definition(@term_syntax.parse_term("(halfatn4 : (Real) -> Real) == o(halfatn, o(halfatn, o(halfatn, halfatn)))")))
+  thm_store.set("halfatn4", @pair.new_definition(@term_syntax.parse_term("(halfatn4 : (Real) -> Real) == o(halfatn, o(halfatn, o(halfatn, halfatn)))")))
 }
-
-///|
-let halfatn4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn4")
 
 ///|
 /// `Atn.halfatn4`
 pub fn halfatn4() -> @kernel.Thm {
-  halfatn4_c.get()
+  thm_store.get("halfatn4")
 }
 
 ///|
 /// abs_lemma
 fn step_4() -> Unit raise {
-  abs_lemma_c.set(@tactics.prove(@term_syntax.parse_term("real_of_num(0) < (a : Real) → abs(a) == a"), @calc_rat.real_arith_tac))
+  thm_store.set("abs_lemma", @tactics.prove(@term_syntax.parse_term("real_of_num(0) < (a : Real) → abs(a) == a"), @calc_rat.real_arith_tac))
 }
-
-///|
-let abs_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("abs_lemma")
 
 ///|
 /// `Atn.abs_lemma`
 pub fn abs_lemma() -> @kernel.Thm {
-  abs_lemma_c.get()
+  thm_store.get("abs_lemma")
 }
 
 ///|
@@ -56,16 +50,13 @@ pub fn abs_lemma() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t1 = @simp.rewrite_tac(@list.List([@real.real_le_pow_2()]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (a : Real) → real_of_num(0) < real_of_num(1) + a")))), t1)
-  pos_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < real_of_num(1) + pow(x, 2)"), t2))
+  thm_store.set("pos_lemma", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < real_of_num(1) + pow(x, 2)"), t2))
 }
-
-///|
-let pos_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pos_lemma")
 
 ///|
 /// `Atn.pos_lemma`
 pub fn pos_lemma() -> @kernel.Thm {
-  pos_lemma_c.get()
+  thm_store.get("pos_lemma")
 }
 
 ///|
@@ -73,16 +64,13 @@ pub fn pos_lemma() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t3 = @simp.simp_tac(@list.List([@real.sqrt_le_0(), @realarith.real_lt_imp_le(), pos_lemma()]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) <= (a : Real) → real_of_num(0) < a + real_of_num(1)")))), t3)
-  pos_lemma2_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < sqrt(real_of_num(1) + pow(x, 2)) + real_of_num(1)"), t4))
+  thm_store.set("pos_lemma2", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < sqrt(real_of_num(1) + pow(x, 2)) + real_of_num(1)"), t4))
 }
-
-///|
-let pos_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pos_lemma2")
 
 ///|
 /// `Atn.pos_lemma2`
 pub fn pos_lemma2() -> @kernel.Thm {
-  pos_lemma2_c.get()
+  thm_store.get("pos_lemma2")
 }
 
 ///|
@@ -98,16 +86,13 @@ fn step_7() -> Unit raise {
     }
   })
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([halfatn(), @real.real_pow_div()]))), t8), t9), t10), t11)
-  eq_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(1) - pow(halfatn(x), 2) == real_of_num(2) / (sqrt(real_of_num(1) + pow(x, 2)) + real_of_num(1))"), t12))
+  thm_store.set("eq_lemma", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(1) - pow(halfatn(x), 2) == real_of_num(2) / (sqrt(real_of_num(1) + pow(x, 2)) + real_of_num(1))"), t12))
 }
-
-///|
-let eq_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_lemma")
 
 ///|
 /// `Atn.eq_lemma`
 pub fn eq_lemma() -> @kernel.Thm {
-  eq_lemma_c.get()
+  thm_store.get("eq_lemma")
 }
 
 ///|
@@ -118,16 +103,13 @@ fn step_8() -> Unit raise {
   let t14 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(x : Real) < (y : Real) → x < real_of_num(1) * (y + real_of_num(1))")))
   let t13 = @simp.simp_tac(@list.List([abs_lemma(), pos_lemma2(), @real.real_lt_ldiv_eq()]))
   let t17 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([halfatn(), @real.real_abs_div()]))), t13), t14), t15), t16), @calc_rat.real_arith_tac)
-  halfatn_bounds_abs_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(halfatn(x)) < real_of_num(1)"), t17))
+  thm_store.set("halfatn_bounds_abs", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(halfatn(x)) < real_of_num(1)"), t17))
 }
-
-///|
-let halfatn_bounds_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_bounds_abs")
 
 ///|
 /// `Atn.halfatn_bounds_abs`
 pub fn halfatn_bounds_abs() -> @kernel.Thm {
-  halfatn_bounds_abs_c.get()
+  thm_store.get("halfatn_bounds_abs")
 }
 
 ///|
@@ -150,16 +132,13 @@ fn step_9() -> Unit raise {
   let t19 = @simp.simp_tac(@list.List([abs_lemma(), pos_lemma2(), @real.real_lt_ldiv_eq()]))
   let t18 = @tactics.repeat_tac(@tactics.strip_tac)
   let t32 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([halfatn(), @real.real_abs_div()])), t18), t19), t20), t21), t22), t23), t24), @tactics.conj_tac), t28), t29), t30), t31), @calc_rat.real_arith_tac)
-  halfatn_half_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ t : Real, abs(x) < t → abs(halfatn(x)) < t / real_of_num(2)"), t32))
+  thm_store.set("halfatn_half", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ t : Real, abs(x) < t → abs(halfatn(x)) < t / real_of_num(2)"), t32))
 }
-
-///|
-let halfatn_half_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_half")
 
 ///|
 /// `Atn.halfatn_half`
 pub fn halfatn_half() -> @kernel.Thm {
-  halfatn_half_c.get()
+  thm_store.get("halfatn_half")
 }
 
 ///|
@@ -179,16 +158,13 @@ fn step_10() -> Unit raise {
     }
   })
   let t44 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@real.real_mul_2()]))), t36), t38), t40), @tactics.ap_term_tac), t41), t42), t43)
-  atn_half_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, atn(x) == real_of_num(2) * atn(halfatn(x))"), t44))
+  thm_store.set("atn_half", @tactics.prove(@term_syntax.parse_term("∀ x : Real, atn(x) == real_of_num(2) * atn(halfatn(x))"), t44))
 }
-
-///|
-let atn_half_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_half")
 
 ///|
 /// `Atn.atn_half`
 pub fn atn_half() -> @kernel.Thm {
-  atn_half_c.get()
+  thm_store.get("atn_half")
 }
 
 ///|
@@ -201,48 +177,39 @@ fn step_11() -> Unit raise {
   let t48 = @simp.asm_simp_tac(@list.List([@equal.gsym(@bool.specl(@list.List([@term_syntax.parse_term("(x1 : Real)"), t47, t46]), @real.real_lt_rmul_eq()))]))
   let t45 = @simp.asm_simp_tac(@list.List([@real.real_lt_ldiv_eq()]))
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t45), t48), t49), t50)
-  rat_lemma4_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ y1 : Real, ∀ x2 : Real, ∀ y2 : Real, real_of_num(0) < y1 && real_of_num(0) < y2 → (x1 / y1 < x2 / y2) == (x1 * y2 < x2 * y1)"), t51))
+  thm_store.set("rat_lemma4_lt", @tactics.prove(@term_syntax.parse_term("∀ x1 : Real, ∀ y1 : Real, ∀ x2 : Real, ∀ y2 : Real, real_of_num(0) < y1 && real_of_num(0) < y2 → (x1 / y1 < x2 / y2) == (x1 * y2 < x2 * y1)"), t51))
 }
-
-///|
-let rat_lemma4_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rat_lemma4_lt")
 
 ///|
 /// `Atn.rat_lemma4_lt`
 pub fn rat_lemma4_lt() -> @kernel.Thm {
-  rat_lemma4_lt_c.get()
+  thm_store.get("rat_lemma4_lt")
 }
 
 ///|
 /// halfatn_odd
 fn step_12() -> Unit raise {
   let t52 = @simp.rewrite_tac(@list.List([halfatn(), @calc_int.real_pow_neg(), @arith.two(), @arith.even(), @arith.one(), @calc_rat.real_arith(@term_syntax.parse_term("-((a : Real) / (b : Real)) == -a / b"))]))
-  halfatn_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, halfatn(-x) == -halfatn(x)"), t52))
+  thm_store.set("halfatn_odd", @tactics.prove(@term_syntax.parse_term("∀ x : Real, halfatn(-x) == -halfatn(x)"), t52))
 }
-
-///|
-let halfatn_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_odd")
 
 ///|
 /// `Atn.halfatn_odd`
 pub fn halfatn_odd() -> @kernel.Thm {
-  halfatn_odd_c.get()
+  thm_store.get("halfatn_odd")
 }
 
 ///|
 /// real_sgn_imp
 fn step_13() -> Unit raise {
   let t53 = @simp.rewrite_tac(@list.List([@real.real_sgn_eq(), @realax.real_gt()]))
-  real_sgn_imp_c.set(@tactics.prove(@term_syntax.parse_term("(∀ x : Real, real_of_num(0) < x → real_sgn(x) == real_of_num(1)) && (∀ x : Real, x < real_of_num(0) → real_sgn(x) == -real_of_num(1)) && (∀ x : Real, x == real_of_num(0) → real_sgn(x) == real_of_num(0))"), t53))
+  thm_store.set("real_sgn_imp", @tactics.prove(@term_syntax.parse_term("(∀ x : Real, real_of_num(0) < x → real_sgn(x) == real_of_num(1)) && (∀ x : Real, x < real_of_num(0) → real_sgn(x) == -real_of_num(1)) && (∀ x : Real, x == real_of_num(0) → real_sgn(x) == real_of_num(0))"), t53))
 }
-
-///|
-let real_sgn_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_sgn_imp")
 
 ///|
 /// `Atn.real_sgn_imp`
 pub fn real_sgn_imp() -> @kernel.Thm {
-  real_sgn_imp_c.get()
+  thm_store.get("real_sgn_imp")
 }
 
 ///|
@@ -251,16 +218,13 @@ fn step_14() -> Unit raise {
   let t55 = @simp.asm_rewrite_tac(@list.List([]))
   let t54 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@real.real_sgn_ineqs())]))
   let t56 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t54), t55)
-  real_sgn_eq_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, real_sgn(a) == real_sgn(b) → (real_of_num(0) <= a) == (real_of_num(0) <= b)"), t56))
+  thm_store.set("real_sgn_eq_pos", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, real_sgn(a) == real_sgn(b) → (real_of_num(0) <= a) == (real_of_num(0) <= b)"), t56))
 }
-
-///|
-let real_sgn_eq_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_sgn_eq_pos")
 
 ///|
 /// `Atn.real_sgn_eq_pos`
 pub fn real_sgn_eq_pos() -> @kernel.Thm {
-  real_sgn_eq_pos_c.get()
+  thm_store.get("real_sgn_eq_pos")
 }
 
 ///|
@@ -269,16 +233,13 @@ fn step_15() -> Unit raise {
   let t58 = @simp.asm_rewrite_tac(@list.List([]))
   let t57 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@real.real_sgn_ineqs())]))
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t57), t58)
-  real_sgn_eq_pos_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, real_sgn(a) == real_sgn(b) → (real_of_num(0) < a) == (real_of_num(0) < b)"), t59))
+  thm_store.set("real_sgn_eq_pos_lt", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, real_sgn(a) == real_sgn(b) → (real_of_num(0) < a) == (real_of_num(0) < b)"), t59))
 }
-
-///|
-let real_sgn_eq_pos_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_sgn_eq_pos_lt")
 
 ///|
 /// `Atn.real_sgn_eq_pos_lt`
 pub fn real_sgn_eq_pos_lt() -> @kernel.Thm {
-  real_sgn_eq_pos_lt_c.get()
+  thm_store.get("real_sgn_eq_pos_lt")
 }
 
 ///|
@@ -286,16 +247,13 @@ pub fn real_sgn_eq_pos_lt() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t60 = @simp.simp_tac(@list.List([pos_lemma2(), real_sgn_imp(), @real.real_div_1()]))
   let t61 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([halfatn(), @real.real_sgn_div()]))), t60)
-  halfatn_sgn_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_sgn(halfatn(x)) == real_sgn(x)"), t61))
+  thm_store.set("halfatn_sgn", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_sgn(halfatn(x)) == real_sgn(x)"), t61))
 }
-
-///|
-let halfatn_sgn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_sgn")
 
 ///|
 /// `Atn.halfatn_sgn`
 pub fn halfatn_sgn() -> @kernel.Thm {
-  halfatn_sgn_c.get()
+  thm_store.get("halfatn_sgn")
 }
 
 ///|
@@ -303,16 +261,13 @@ pub fn halfatn_sgn() -> @kernel.Thm {
 fn step_17() -> Unit raise {
   let t62 = @simp.rewrite_tac(@list.List([halfatn_sgn()]))
   let t63 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(real_sgn_eq_pos())), t62)
-  halfatn_pos_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) <= halfatn(x)) == (real_of_num(0) <= x)"), t63))
+  thm_store.set("halfatn_pos_eq", @tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) <= halfatn(x)) == (real_of_num(0) <= x)"), t63))
 }
-
-///|
-let halfatn_pos_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_pos_eq")
 
 ///|
 /// `Atn.halfatn_pos_eq`
 pub fn halfatn_pos_eq() -> @kernel.Thm {
-  halfatn_pos_eq_c.get()
+  thm_store.get("halfatn_pos_eq")
 }
 
 ///|
@@ -320,16 +275,13 @@ pub fn halfatn_pos_eq() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t64 = @simp.rewrite_tac(@list.List([halfatn_sgn()]))
   let t65 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(real_sgn_eq_pos_lt())), t64)
-  halfatn_pos_lt_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) < halfatn(x)) == (real_of_num(0) < x)"), t65))
+  thm_store.set("halfatn_pos_lt_eq", @tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) < halfatn(x)) == (real_of_num(0) < x)"), t65))
 }
-
-///|
-let halfatn_pos_lt_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_pos_lt_eq")
 
 ///|
 /// `Atn.halfatn_pos_lt_eq`
 pub fn halfatn_pos_lt_eq() -> @kernel.Thm {
-  halfatn_pos_lt_eq_c.get()
+  thm_store.get("halfatn_pos_lt_eq")
 }
 
 ///|
@@ -338,16 +290,13 @@ fn step_19() -> Unit raise {
   let t67 = @simp.asm_simp_tac(@list.List([@realarith.real_lt_imp_le(), pos_lemma2()]))
   let t66 = @tactics.match_mp_tac(@real.real_le_div())
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([halfatn()]))), @tactics.disch_tac), t66), t67)
-  halfatn_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → real_of_num(0) <= halfatn(x)"), t68))
+  thm_store.set("halfatn_pos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → real_of_num(0) <= halfatn(x)"), t68))
 }
-
-///|
-let halfatn_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_pos")
 
 ///|
 /// `Atn.halfatn_pos`
 pub fn halfatn_pos() -> @kernel.Thm {
-  halfatn_pos_c.get()
+  thm_store.get("halfatn_pos")
 }
 
 ///|
@@ -357,16 +306,13 @@ fn step_20() -> Unit raise {
   let t70 = @tactics.match_mp_tac(@real.real_lt_div())
   let t69 = @simp.rewrite_tac(@list.List([halfatn(), @calc_rat.real_arith(@term_syntax.parse_term("-((a : Real) / (b : Real)) == -a / b"))]))
   let t72 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("((a : Real) < real_of_num(0)) == (real_of_num(0) < -a)"))]))), @tactics.disch_tac), t69), t70), t71)
-  halfatn_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, x < real_of_num(0) → halfatn(x) < real_of_num(0)"), t72))
+  thm_store.set("halfatn_neg", @tactics.prove(@term_syntax.parse_term("∀ x : Real, x < real_of_num(0) → halfatn(x) < real_of_num(0)"), t72))
 }
-
-///|
-let halfatn_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_neg")
 
 ///|
 /// `Atn.halfatn_neg`
 pub fn halfatn_neg() -> @kernel.Thm {
-  halfatn_neg_c.get()
+  thm_store.get("halfatn_neg")
 }
 
 ///|
@@ -376,48 +322,39 @@ fn step_21() -> Unit raise {
   let t74 = @tactics.repeat_tac(@tactics.match_mp_tac(halfatn_pos()))
   let t73 = @simp.rewrite_tac(@list.List([halfatn4(), @trivia.o_thm()]))
   let t76 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t73), t74), t75)
-  halfatn4_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → real_of_num(0) <= halfatn4(x)"), t76))
+  thm_store.set("halfatn4_pos", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x → real_of_num(0) <= halfatn4(x)"), t76))
 }
-
-///|
-let halfatn4_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn4_pos")
 
 ///|
 /// `Atn.halfatn4_pos`
 pub fn halfatn4_pos() -> @kernel.Thm {
-  halfatn4_pos_c.get()
+  thm_store.get("halfatn4_pos")
 }
 
 ///|
 /// halfatn4_pos_eq
 fn step_22() -> Unit raise {
   let t77 = @simp.rewrite_tac(@list.List([halfatn4(), @trivia.o_thm(), halfatn_pos_eq()]))
-  halfatn4_pos_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) <= halfatn4(x)) == (real_of_num(0) <= x)"), t77))
+  thm_store.set("halfatn4_pos_eq", @tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) <= halfatn4(x)) == (real_of_num(0) <= x)"), t77))
 }
-
-///|
-let halfatn4_pos_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn4_pos_eq")
 
 ///|
 /// `Atn.halfatn4_pos_eq`
 pub fn halfatn4_pos_eq() -> @kernel.Thm {
-  halfatn4_pos_eq_c.get()
+  thm_store.get("halfatn4_pos_eq")
 }
 
 ///|
 /// halfatn4_pos_lt_eq
 fn step_23() -> Unit raise {
   let t78 = @simp.rewrite_tac(@list.List([halfatn4(), @trivia.o_thm(), halfatn_pos_lt_eq()]))
-  halfatn4_pos_lt_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) < halfatn4(x)) == (real_of_num(0) < x)"), t78))
+  thm_store.set("halfatn4_pos_lt_eq", @tactics.prove(@term_syntax.parse_term("∀ x : Real, (real_of_num(0) < halfatn4(x)) == (real_of_num(0) < x)"), t78))
 }
-
-///|
-let halfatn4_pos_lt_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn4_pos_lt_eq")
 
 ///|
 /// `Atn.halfatn4_pos_lt_eq`
 pub fn halfatn4_pos_lt_eq() -> @kernel.Thm {
-  halfatn4_pos_lt_eq_c.get()
+  thm_store.get("halfatn4_pos_lt_eq")
 }
 
 ///|
@@ -463,16 +400,13 @@ fn step_24() -> Unit raise {
       s80(x81)
     }
   }), t101), t102), t103), t106), t107), t110), t111), @int.asm_arith_tac)
-  halfatn_mono_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → halfatn(x) < halfatn(y)"), t112))
+  thm_store.set("halfatn_mono_lt", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x < y → halfatn(x) < halfatn(y)"), t112))
 }
-
-///|
-let halfatn_mono_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_mono_lt")
 
 ///|
 /// `Atn.halfatn_mono_lt`
 pub fn halfatn_mono_lt() -> @kernel.Thm {
-  halfatn_mono_lt_c.get()
+  thm_store.get("halfatn_mono_lt")
 }
 
 ///|
@@ -481,16 +415,13 @@ fn step_25() -> Unit raise {
   let t114 = @simp.asm_simp_tac(@list.List([halfatn_mono_lt()]))
   let t113 = @tactics.repeat_tac(@tactics.strip_tac)
   let t115 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realarith.real_le_lt()])), t113), t114)
-  halfatn_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x <= y → halfatn(x) <= halfatn(y)"), t115))
+  thm_store.set("halfatn_mono", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, x <= y → halfatn(x) <= halfatn(y)"), t115))
 }
-
-///|
-let halfatn_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn_mono")
 
 ///|
 /// `Atn.halfatn_mono`
 pub fn halfatn_mono() -> @kernel.Thm {
-  halfatn_mono_c.get()
+  thm_store.get("halfatn_mono")
 }
 
 ///|
@@ -498,16 +429,13 @@ pub fn halfatn_mono() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t116 = @simp.rewrite_tac(@list.List([halfatn4(), @trivia.o_thm(), @equal.gsym(atn_half())]))
   let t117 = @tactics.then_tac(@simp.once_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(16) * (x : Real) == real_of_num(2) * (real_of_num(2) * (real_of_num(2) * (real_of_num(2) * x)))"))])), t116)
-  atn_halfatn4_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, atn(x) == real_of_num(16) * atn(halfatn4(x))"), t117))
+  thm_store.set("atn_halfatn4", @tactics.prove(@term_syntax.parse_term("∀ x : Real, atn(x) == real_of_num(16) * atn(halfatn4(x))"), t117))
 }
-
-///|
-let atn_halfatn4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_halfatn4")
 
 ///|
 /// `Atn.atn_halfatn4`
 pub fn atn_halfatn4() -> @kernel.Thm {
-  atn_halfatn4_c.get()
+  thm_store.get("atn_halfatn4")
 }
 
 ///|
@@ -516,16 +444,13 @@ fn step_27() -> Unit raise {
   let t119 = @simp.rewrite_tac(@list.List([halfatn_bounds_abs()]))
   let t118 = @tactics.repeat_tac(@tactics.match_mp_tac(halfatn_half()))
   let t120 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([halfatn4(), @trivia.o_thm(), @calc_rat.real_arith(@term_syntax.parse_term("inv(real_of_num(8)) == real_of_num(1) / real_of_num(2) / real_of_num(2) / real_of_num(2)"))]))), t118), t119)
-  halfatn4_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(halfatn4(x)) < inv(real_of_num(8))"), t120))
+  thm_store.set("halfatn4_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(halfatn4(x)) < inv(real_of_num(8))"), t120))
 }
-
-///|
-let halfatn4_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halfatn4_bound")
 
 ///|
 /// `Atn.halfatn4_bound`
 pub fn halfatn4_bound() -> @kernel.Thm {
-  halfatn4_bound_c.get()
+  thm_store.get("halfatn4_bound")
 }
 
 ///|
@@ -572,16 +497,13 @@ fn step_28() -> Unit raise {
   let t122 = @simp.rewrite_tac(@list.List([@real.real_abs_mul(), @real.real_abs_div()]))
   let t121 = @tactics.conv_tac(@pair.let_conv)
   let t157 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t121), t122), t123), t124), t128), t129), t130), t156)
-  atn_series_alt_sign_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → LET((f : (Num) -> Real) => LET_END((∀ n : Num, abs(f(n + 1)) <= abs(f(n)) && f(n + 1) * f(n) <= real_of_num(0)) && op_minus_minus_minus_gt(f, real_of_num(0), sequentially)), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1))"), t157))
+  thm_store.set("atn_series_alt_sign", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → LET((f : (Num) -> Real) => LET_END((∀ n : Num, abs(f(n + 1)) <= abs(f(n)) && f(n + 1) * f(n) <= real_of_num(0)) && op_minus_minus_minus_gt(f, real_of_num(0), sequentially)), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1))"), t157))
 }
-
-///|
-let atn_series_alt_sign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_series_alt_sign")
 
 ///|
 /// `Atn.atn_series_alt_sign`
 pub fn atn_series_alt_sign() -> @kernel.Thm {
-  atn_series_alt_sign_c.get()
+  thm_store.get("atn_series_alt_sign")
 }
 
 ///|
@@ -596,16 +518,13 @@ fn step_29() -> Unit raise {
   let t159 = @term_syntax.parse_term("0")
   let t160 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow((x : Real), 2 * i + 1)"), t159, t158]), @series.alt_sign_abs_bound()))
   let t166 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t160), @tactics.ants_tac), t161), t162), t163), t164), t165)
-  atn_poly_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, abs(x) < real_of_num(1) → abs(atn(x) - sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1))) <= pow(abs(x), 2 * n + 3) / real_of_num(2 * n + 3)"), t166))
+  thm_store.set("atn_poly_bound", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, abs(x) < real_of_num(1) → abs(atn(x) - sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1))) <= pow(abs(x), 2 * n + 3) / real_of_num(2 * n + 3)"), t166))
 }
-
-///|
-let atn_poly_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_poly_bound")
 
 ///|
 /// `Atn.atn_poly_bound`
 pub fn atn_poly_bound() -> @kernel.Thm {
-  atn_poly_bound_c.get()
+  thm_store.get("atn_poly_bound")
 }
 
 ///|
@@ -641,16 +560,13 @@ fn step_30() -> Unit raise {
     }
   })
   let t192 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t170), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t171), t178), t180), t181), t183), t187), t190), t191), @calc_rat.real_arith_tac)
-  atn_poly_pos_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, EVEN(n) && real_of_num(0) <= x && x < real_of_num(1) → atn(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1))"), t192))
+  thm_store.set("atn_poly_pos_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, EVEN(n) && real_of_num(0) <= x && x < real_of_num(1) → atn(x) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1))"), t192))
 }
-
-///|
-let atn_poly_pos_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_poly_pos_upper_bound")
 
 ///|
 /// `Atn.atn_poly_pos_upper_bound`
 pub fn atn_poly_pos_upper_bound() -> @kernel.Thm {
-  atn_poly_pos_upper_bound_c.get()
+  thm_store.get("atn_poly_pos_upper_bound")
 }
 
 ///|
@@ -681,16 +597,13 @@ fn step_31() -> Unit raise {
     }
   })
   let t213 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t196), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t197), t199), t201), t202), t204), t208), t211), t212), @calc_rat.real_arith_tac)
-  atn_poly_pos_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, ODD(n) && real_of_num(0) <= x && x < real_of_num(1) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1)) <= atn(x)"), t213))
+  thm_store.set("atn_poly_pos_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, ODD(n) && real_of_num(0) <= x && x < real_of_num(1) → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(x, 2 * i + 1)) <= atn(x)"), t213))
 }
-
-///|
-let atn_poly_pos_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_poly_pos_lower_bound")
 
 ///|
 /// `Atn.atn_poly_pos_lower_bound`
 pub fn atn_poly_pos_lower_bound() -> @kernel.Thm {
-  atn_poly_pos_lower_bound_c.get()
+  thm_store.get("atn_poly_pos_lower_bound")
 }
 
 ///|
@@ -699,16 +612,13 @@ fn step_32() -> Unit raise {
   let t215 = @simp.asm_simp_tac(@list.List([halfatn4_pos(), halfatn4_bound(), @calc_rat.real_arith(@term_syntax.parse_term("abs((x : Real)) < inv(real_of_num(8)) → x < real_of_num(1)"))]))
   let t214 = @tactics.match_mp_tac(atn_poly_pos_upper_bound())
   let t216 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t214), t215)
-  atn_halfatn4_pos_upper_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, EVEN(n) && real_of_num(0) <= x → atn(halfatn4(x)) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(halfatn4(x), 2 * i + 1))"), t216))
+  thm_store.set("atn_halfatn4_pos_upper_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, EVEN(n) && real_of_num(0) <= x → atn(halfatn4(x)) <= sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(halfatn4(x), 2 * i + 1))"), t216))
 }
-
-///|
-let atn_halfatn4_pos_upper_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_halfatn4_pos_upper_bound")
 
 ///|
 /// `Atn.atn_halfatn4_pos_upper_bound`
 pub fn atn_halfatn4_pos_upper_bound() -> @kernel.Thm {
-  atn_halfatn4_pos_upper_bound_c.get()
+  thm_store.get("atn_halfatn4_pos_upper_bound")
 }
 
 ///|
@@ -717,16 +627,13 @@ fn step_33() -> Unit raise {
   let t218 = @simp.asm_simp_tac(@list.List([halfatn4_pos(), halfatn4_bound(), @calc_rat.real_arith(@term_syntax.parse_term("abs((x : Real)) < inv(real_of_num(8)) → x < real_of_num(1)"))]))
   let t217 = @tactics.match_mp_tac(atn_poly_pos_lower_bound())
   let t219 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t217), t218)
-  atn_halfatn4_pos_lower_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, ODD(n) && real_of_num(0) <= x → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(halfatn4(x), 2 * i + 1)) <= atn(halfatn4(x))"), t219))
+  thm_store.set("atn_halfatn4_pos_lower_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ n : Num, ODD(n) && real_of_num(0) <= x → sum(op_dot_dot(0, n), (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 1) * pow(halfatn4(x), 2 * i + 1)) <= atn(halfatn4(x))"), t219))
 }
-
-///|
-let atn_halfatn4_pos_lower_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("atn_halfatn4_pos_lower_bound")
 
 ///|
 /// `Atn.atn_halfatn4_pos_lower_bound`
 pub fn atn_halfatn4_pos_lower_bound() -> @kernel.Thm {
-  atn_halfatn4_pos_lower_bound_c.get()
+  thm_store.get("atn_halfatn4_pos_lower_bound")
 }
 
 ///|
@@ -761,16 +668,13 @@ fn step_34() -> Unit raise {
   })
   let t220 = @simp.abbrev_tac(@term_syntax.parse_term("(y : Real) == halfatn4((x : Real))"))
   let t244 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t220), t224), t226), t227), t228), @tactics.conj_tac), t243)
-  real_taylor_atn_halfatn4_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, abs(atn(halfatn4(x)) - sum(op_dot_dot(0, n), (j : Num) => pow(-real_of_num(1), j) * (pow(halfatn4(x), 2 * j + 1) / real_of_num(2 * j + 1)))) <= inv(pow(real_of_num(8), 2 * n + 3) * real_of_num(2 * n + 3))"), t244))
+  thm_store.set("real_taylor_atn_halfatn4", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ x : Real, abs(atn(halfatn4(x)) - sum(op_dot_dot(0, n), (j : Num) => pow(-real_of_num(1), j) * (pow(halfatn4(x), 2 * j + 1) / real_of_num(2 * j + 1)))) <= inv(pow(real_of_num(8), 2 * n + 3) * real_of_num(2 * n + 3))"), t244))
 }
-
-///|
-let real_taylor_atn_halfatn4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("real_taylor_atn_halfatn4")
 
 ///|
 /// `Atn.real_taylor_atn_halfatn4`
 pub fn real_taylor_atn_halfatn4() -> @kernel.Thm {
-  real_taylor_atn_halfatn4_c.get()
+  thm_store.get("real_taylor_atn_halfatn4")
 }
 
 ///|

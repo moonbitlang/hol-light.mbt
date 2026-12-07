@@ -1,6 +1,9 @@
 // Translated from upstream Library/agm.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/agm")
+
+///|
 /// Library/agm.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -16,7 +19,7 @@ fn step_2() -> Unit raise {
       ),
     ]),
   )
-  forall_2_c.set(
+  thm_store.set("FORALL_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, (∀ i : Num, 1 <= i && i <= 2 → P(i)) == (P(1) && P(2))"),
       t1,
@@ -25,12 +28,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let forall_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_2")
-
-///|
 /// `FORALL_2`
 pub fn forall_2() -> @kernel.Thm {
-  forall_2_c.get()
+  thm_store.get("FORALL_2")
 }
 
 ///|
@@ -47,16 +47,13 @@ fn step_3() -> Unit raise {
     ),
     @int.arith_tac,
   )
-  numseg_2_c.set(@tactics.prove(@term_syntax.parse_term("op_dot_dot(1, 2) == {1, 2}"), t2))
+  thm_store.set("NUMSEG_2", @tactics.prove(@term_syntax.parse_term("op_dot_dot(1, 2) == {1, 2}"), t2))
 }
-
-///|
-let numseg_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSEG_2")
 
 ///|
 /// `NUMSEG_2`
 pub fn numseg_2() -> @kernel.Thm {
-  numseg_2_c.get()
+  thm_store.get("NUMSEG_2")
 }
 
 ///|
@@ -70,7 +67,7 @@ fn step_4() -> Unit raise {
       ),
     ]),
   )
-  agm_2_c.set(
+  thm_store.set("AGM_2",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, x * y <= pow((x + y) / real_of_num(2), 2)"),
       t3,
@@ -79,12 +76,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let agm_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AGM_2")
-
-///|
 /// `AGM_2`
 pub fn agm_2() -> @kernel.Thm {
-  agm_2_c.get()
+  thm_store.get("AGM_2")
 }
 
 ///|
@@ -97,7 +91,7 @@ fn step_5() -> Unit raise {
       @iterate.sum_add_split(),
     ]),
   )
-  sum_split_2_c.set(
+  thm_store.set("SUM_SPLIT_2",
     @tactics.prove(
       @term_syntax.parse_term("sum(op_dot_dot(1, 2 * (n : Num)), (f : (Num) -> Real)) == sum(op_dot_dot(1, n), f) + sum(op_dot_dot(n + 1, 2 * n), f)"),
       t4,
@@ -106,12 +100,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let sum_split_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SPLIT_2")
-
-///|
 /// `SUM_SPLIT_2`
 pub fn sum_split_2() -> @kernel.Thm {
-  sum_split_2_c.get()
+  thm_store.get("SUM_SPLIT_2")
 }
 
 ///|
@@ -124,7 +115,7 @@ fn step_6() -> Unit raise {
       @products.product_add_split(),
     ]),
   )
-  product_split_2_c.set(
+  thm_store.set("PRODUCT_SPLIT_2",
     @tactics.prove(
       @term_syntax.parse_term("product(op_dot_dot(1, 2 * (n : Num)), (f : (Num) -> Real)) == product(op_dot_dot(1, n), f) * product(op_dot_dot(n + 1, 2 * n), f)"),
       t5,
@@ -133,14 +124,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let product_split_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "PRODUCT_SPLIT_2",
-)
-
-///|
 /// `PRODUCT_SPLIT_2`
 pub fn product_split_2() -> @kernel.Thm {
-  product_split_2_c.get()
+  thm_store.get("PRODUCT_SPLIT_2")
 }
 
 ///|
@@ -365,7 +351,7 @@ fn step_7() -> Unit raise {
     ),
     t28,
   )
-  cauchy_induct_c.set(
+  thm_store.set("CAUCHY_INDUCT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Num) -> Bool, P(2) && (∀ n : Num, P(n) → P(2 * n)) && (∀ n : Num, P(n + 1) → P(n)) → (∀ n : Num, P(n))"),
       t29,
@@ -374,12 +360,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let cauchy_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CAUCHY_INDUCT")
-
-///|
 /// `CAUCHY_INDUCT`
 pub fn cauchy_induct() -> @kernel.Thm {
-  cauchy_induct_c.get()
+  thm_store.get("CAUCHY_INDUCT")
 }
 
 ///|
@@ -1244,7 +1227,7 @@ fn step_8() -> Unit raise {
     @tactics.then_tac(@tactics.match_mp_tac(cauchy_induct()), t30),
     t144,
   )
-  agm_c.set(
+  thm_store.set("AGM",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ a : (Num) -> Real, 1 <= n && (∀ i : Num, 1 <= i && i <= n → real_of_num(0) <= a(i)) → product(op_dot_dot(1, n), a) <= pow(sum(op_dot_dot(1, n), a) / real_of_num(n), n)"),
       t145,
@@ -1253,12 +1236,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let agm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AGM")
-
-///|
 /// `AGM`
 pub fn agm() -> @kernel.Thm {
-  agm_c.get()
+  thm_store.get("AGM")
 }
 
 ///|

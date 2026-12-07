@@ -1,18 +1,18 @@
 // Translated from upstream thecops.ml; edit this file directly.
 
 ///|
-/// hashek_def
-fn step_1() -> Unit raise {
-  hashek_def_c.set(@drule.new_definition(@term_syntax.parse_term("(hashek : Bool) == true")))
-}
+let thm_store : @theory.Store = @theory.store("thecops")
 
 ///|
-let hashek_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hashek_def")
+/// hashek_def
+fn step_1() -> Unit raise {
+  thm_store.set("hashek_def", @drule.new_definition(@term_syntax.parse_term("(hashek : Bool) == true")))
+}
 
 ///|
 /// `hashek_def`
 fn hashek_def() -> @kernel.Thm {
-  hashek_def_c.get()
+  thm_store.get("hashek_def")
 }
 
 ///|
@@ -34,23 +34,20 @@ fn hashek_tm() -> @kernel.Term {
 /// hashek_thm
 fn step_3() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([hashek_def()]))
-  hashek_thm_c.set(@tactics.prove(@term_syntax.parse_term("hashek"), t1))
+  thm_store.set("hashek_thm", @tactics.prove(@term_syntax.parse_term("hashek"), t1))
 }
-
-///|
-let hashek_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hashek_thm")
 
 ///|
 /// `hashek_thm`
 fn hashek_thm() -> @kernel.Thm {
-  hashek_thm_c.get()
+  thm_store.get("hashek_thm")
 }
 
 ///|
 /// hashek_prop
 fn step_4() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([hashek_def()]))
-  hashek_prop_c.set(
+  thm_store.set("hashek_prop",
     @tactics.prove(
       @term_syntax.parse_term("((x : Bool) && hashek → (y : Bool) && hashek) → x → y"),
       t2,
@@ -59,28 +56,22 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let hashek_prop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hashek_prop")
-
-///|
 /// `hashek_prop`
 fn hashek_prop() -> @kernel.Thm {
-  hashek_prop_c.get()
+  thm_store.get("hashek_prop")
 }
 
 ///|
 /// hashek_eq
 fn step_5() -> Unit raise {
   let t3 = @simp.simp_tac(@list.List([hashek_def()]))
-  hashek_eq_c.set(@tactics.prove(@term_syntax.parse_term("!hashek == false"), t3))
+  thm_store.set("hashek_eq", @tactics.prove(@term_syntax.parse_term("!hashek == false"), t3))
 }
-
-///|
-let hashek_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("hashek_eq")
 
 ///|
 /// `hashek_eq`
 fn hashek_eq() -> @kernel.Thm {
-  hashek_eq_c.get()
+  thm_store.get("hashek_eq")
 }
 
 ///|

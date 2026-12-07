@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/lib/ssrbool.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/lib/ssrbool")
+
+///|
 /// Formal_ineqs/lib/ssrbool.hl:9
 fn step_1() -> Unit raise {
   @sections.begin_section("ApplyIff")
@@ -22,121 +25,97 @@ fn step_3() -> Unit raise {
 ///|
 /// iffLR
 fn step_4() -> Unit raise {
-  ifflr_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(P : Bool) → (Q : Bool)"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("iffLR", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(P : Bool) → (Q : Bool)"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let ifflr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffLR")
 
 ///|
 /// `Ssrbool.iffLR`
 pub fn ifflr() -> @kernel.Thm {
-  ifflr_c.get()
+  thm_store.get("iffLR")
 }
 
 ///|
 /// iffRL
 fn step_5() -> Unit raise {
-  iffrl_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(Q : Bool) → (P : Bool)"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("iffRL", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(Q : Bool) → (P : Bool)"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let iffrl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffRL")
 
 ///|
 /// `Ssrbool.iffRL`
 pub fn iffrl() -> @kernel.Thm {
-  iffrl_c.get()
+  thm_store.get("iffRL")
 }
 
 ///|
 /// iffLRn
 fn step_6() -> Unit raise {
-  ifflrn_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!(P : Bool) → !(Q : Bool)"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("iffLRn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!(P : Bool) → !(Q : Bool)"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let ifflrn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffLRn")
 
 ///|
 /// `Ssrbool.iffLRn`
 pub fn ifflrn() -> @kernel.Thm {
-  ifflrn_c.get()
+  thm_store.get("iffLRn")
 }
 
 ///|
 /// iffRLn
 fn step_7() -> Unit raise {
-  iffrln_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!(Q : Bool) → !(P : Bool)"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("iffRLn", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!(Q : Bool) → !(P : Bool)"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let iffrln_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffRLn")
 
 ///|
 /// `Ssrbool.iffRLn`
 pub fn iffrln() -> @kernel.Thm {
-  iffrln_c.get()
+  thm_store.get("iffRLn")
 }
 
 ///|
 /// iffLR
 fn step_8() -> Unit raise {
-  ifflr_v1_c.set(@sections.finalize_theorem(ifflr()))
+  thm_store.set("iffLR#v1", @sections.finalize_theorem(ifflr()))
 }
-
-///|
-let ifflr_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffLR")
 
 ///|
 /// `Ssrbool.iffLR`
 pub fn ifflr_v1() -> @kernel.Thm {
-  ifflr_v1_c.get()
+  thm_store.get("iffLR#v1")
 }
 
 ///|
 /// iffRL
 fn step_9() -> Unit raise {
-  iffrl_v1_c.set(@sections.finalize_theorem(iffrl()))
+  thm_store.set("iffRL#v1", @sections.finalize_theorem(iffrl()))
 }
-
-///|
-let iffrl_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffRL")
 
 ///|
 /// `Ssrbool.iffRL`
 pub fn iffrl_v1() -> @kernel.Thm {
-  iffrl_v1_c.get()
+  thm_store.get("iffRL#v1")
 }
 
 ///|
 /// iffLRn
 fn step_10() -> Unit raise {
-  ifflrn_v1_c.set(@sections.finalize_theorem(ifflrn()))
+  thm_store.set("iffLRn#v1", @sections.finalize_theorem(ifflrn()))
 }
-
-///|
-let ifflrn_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffLRn")
 
 ///|
 /// `Ssrbool.iffLRn`
 pub fn ifflrn_v1() -> @kernel.Thm {
-  ifflrn_v1_c.get()
+  thm_store.get("iffLRn#v1")
 }
 
 ///|
 /// iffRLn
 fn step_11() -> Unit raise {
-  iffrln_v1_c.set(@sections.finalize_theorem(iffrln()))
+  thm_store.set("iffRLn#v1", @sections.finalize_theorem(iffrln()))
 }
-
-///|
-let iffrln_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("iffRLn")
 
 ///|
 /// `Ssrbool.iffRLn`
 pub fn iffrln_v1() -> @kernel.Thm {
-  iffrln_v1_c.get()
+  thm_store.get("iffRLn#v1")
 }
 
 ///|
@@ -148,151 +127,121 @@ fn step_12() -> Unit raise {
 ///|
 /// is_true_true
 fn step_13() -> Unit raise {
-  is_true_true_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("true"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("is_true_true", @sections.section_proof(@list.List([]), @term_syntax.parse_term("true"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let is_true_true_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("is_true_true")
 
 ///|
 /// `Ssrbool.is_true_true`
 pub fn is_true_true() -> @kernel.Thm {
-  is_true_true_c.get()
+  thm_store.get("is_true_true")
 }
 
 ///|
 /// not_false_is_true
 fn step_14() -> Unit raise {
-  not_false_is_true_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("!false"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("not_false_is_true", @sections.section_proof(@list.List([]), @term_syntax.parse_term("!false"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let not_false_is_true_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("not_false_is_true")
 
 ///|
 /// `Ssrbool.not_false_is_true`
 pub fn not_false_is_true() -> @kernel.Thm {
-  not_false_is_true_c.get()
+  thm_store.get("not_false_is_true")
 }
 
 ///|
 /// isT
 fn step_15() -> Unit {
-  ist_c.set(is_true_true())
+  thm_store.set("isT", is_true_true())
 }
-
-///|
-let ist_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("isT")
 
 ///|
 /// `Ssrbool.isT`
 pub fn ist() -> @kernel.Thm {
-  ist_c.get()
+  thm_store.get("isT")
 }
 
 ///|
 /// notF
 fn step_16() -> Unit {
-  notf_c.set(not_false_is_true())
+  thm_store.set("notF", not_false_is_true())
 }
-
-///|
-let notf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("notF")
 
 ///|
 /// `Ssrbool.notF`
 pub fn notf() -> @kernel.Thm {
-  notf_c.get()
+  thm_store.get("notF")
 }
 
 ///|
 /// negbT
 fn step_17() -> Unit raise {
-  negbt_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) == false → !b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("negbT", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) == false → !b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let negbt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbT")
 
 ///|
 /// `Ssrbool.negbT`
 pub fn negbt() -> @kernel.Thm {
-  negbt_c.get()
+  thm_store.get("negbT")
 }
 
 ///|
 /// negbTE
 fn step_18() -> Unit raise {
-  negbte_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!(b : Bool) → b == false"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("negbTE", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!(b : Bool) → b == false"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let negbte_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbTE")
 
 ///|
 /// `Ssrbool.negbTE`
 pub fn negbte() -> @kernel.Thm {
-  negbte_c.get()
+  thm_store.get("negbTE")
 }
 
 ///|
 /// negbF
 fn step_19() -> Unit raise {
-  negbf_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) → !b == false"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("negbF", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) → !b == false"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let negbf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbF")
 
 ///|
 /// `Ssrbool.negbF`
 pub fn negbf() -> @kernel.Thm {
-  negbf_c.get()
+  thm_store.get("negbF")
 }
 
 ///|
 /// negbFE
 fn step_20() -> Unit raise {
-  negbfe_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!(b : Bool) == false → b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("negbFE", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!(b : Bool) == false → b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let negbfe_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbFE")
 
 ///|
 /// `Ssrbool.negbFE`
 pub fn negbfe() -> @kernel.Thm {
-  negbfe_c.get()
+  thm_store.get("negbFE")
 }
 
 ///|
 /// negbK
 fn step_21() -> Unit raise {
-  negbk_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!!(b : Bool) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("negbK", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!!(b : Bool) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let negbk_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbK")
 
 ///|
 /// `Ssrbool.negbK`
 pub fn negbk() -> @kernel.Thm {
-  negbk_c.get()
+  thm_store.get("negbK")
 }
 
 ///|
 /// negbNE
 fn step_22() -> Unit raise {
-  negbne_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!!(b : Bool) → b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("negbNE", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!!(b : Bool) → b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let negbne_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbNE")
 
 ///|
 /// `Ssrbool.negbNE`
 pub fn negbne() -> @kernel.Thm {
-  negbne_c.get()
+  thm_store.get("negbNE")
 }
 
 ///|
@@ -300,16 +249,13 @@ pub fn negbne() -> @kernel.Thm {
 fn step_23() -> Unit raise {
   let t5 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x4 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b2", @list.List([])), (x3 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x3), x4), @ssreflect.clear_assumption("b2")), @ssreflect.case), @ssreflect.simp_tac)
   let t6 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x2 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b1", @list.List([])), (x1 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x1), x2), @ssreflect.clear_assumption("b1")), @ssreflect.case), t5), @ssreflect.done_tac)])
-  negb_inj_c.set(@sections.section_proof(@list.List(["b1", "b2"]), @term_syntax.parse_term("!(b1 : Bool) == !(b2 : Bool) → b1 == b2"), t6))
+  thm_store.set("negb_inj", @sections.section_proof(@list.List(["b1", "b2"]), @term_syntax.parse_term("!(b1 : Bool) == !(b2 : Bool) → b1 == b2"), t6))
 }
-
-///|
-let negb_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negb_inj")
 
 ///|
 /// `Ssrbool.negb_inj`
 pub fn negb_inj() -> @kernel.Thm {
-  negb_inj_c.get()
+  thm_store.get("negb_inj")
 }
 
 ///|
@@ -330,16 +276,13 @@ fn step_24() -> Unit raise {
       ((x10 : @kernel.Thm, x11 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x10, x11))(x12, x13)
     }
   }))), (x19 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("negbK", @list.List([negbk()])), t18, x19)), @ssreflect.done_tac)])
-  negblr_c.set(@sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("(b : Bool) == !(c : Bool) → !b == c"), t20))
+  thm_store.set("negbLR", @sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("(b : Bool) == !(c : Bool) → !b == c"), t20))
 }
-
-///|
-let negblr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbLR")
 
 ///|
 /// `Ssrbool.negbLR`
 pub fn negblr() -> @kernel.Thm {
-  negblr_c.get()
+  thm_store.get("negbLR")
 }
 
 ///|
@@ -361,16 +304,13 @@ fn step_25() -> Unit raise {
       s22(x23)
     }
   }, (x29 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t28, x29))), (x35 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("negbK", @list.List([negbk()])), t34, x35)), @ssreflect.done_tac)])
-  negbrl_c.set(@sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("!(b : Bool) == (c : Bool) → b == !c"), t36))
+  thm_store.set("negbRL", @sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("!(b : Bool) == (c : Bool) → b == !c"), t36))
 }
-
-///|
-let negbrl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negbRL")
 
 ///|
 /// `Ssrbool.negbRL`
 pub fn negbrl() -> @kernel.Thm {
-  negbrl_c.get()
+  thm_store.get("negbRL")
 }
 
 ///|
@@ -378,31 +318,25 @@ pub fn negbrl() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x40 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x39 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x39), x40), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t42 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x38 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x37 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x37), x38), @ssreflect.clear_assumption("b")), @ssreflect.case), t41)])
-  contra_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → !b → !c"), t42))
+  thm_store.set("contra", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → !b → !c"), t42))
 }
-
-///|
-let contra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contra")
 
 ///|
 /// `Ssrbool.contra`
 pub fn contra() -> @kernel.Thm {
-  contra_c.get()
+  thm_store.get("contra")
 }
 
 ///|
 /// contraNN
 fn step_27() -> Unit {
-  contrann_c.set(contra())
+  thm_store.set("contraNN", contra())
 }
-
-///|
-let contrann_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraNN")
 
 ///|
 /// `Ssrbool.contraNN`
 pub fn contrann() -> @kernel.Thm {
-  contrann_c.get()
+  thm_store.get("contraNN")
 }
 
 ///|
@@ -424,16 +358,13 @@ fn step_28() -> Unit raise {
     }, x51)
   })((x52 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x52)), @tactics.beta_tac), (x58 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("negbK", @list.List([negbk()])), t57, x58)), @ssreflect.done_tac)
   let t60 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["h"]))), t59])
-  contral_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → !(b : Bool)) → b → !c"), t60))
+  thm_store.set("contraL", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → !(b : Bool)) → b → !c"), t60))
 }
-
-///|
-let contral_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraL")
 
 ///|
 /// `Ssrbool.contraL`
 pub fn contral() -> @kernel.Thm {
-  contral_c.get()
+  thm_store.get("contraL")
 }
 
 ///|
@@ -455,16 +386,13 @@ fn step_29() -> Unit raise {
     }, x69)
   })((x70 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x70)), @tactics.beta_tac), (x76 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("negbK", @list.List([negbk()])), t75, x76)), @ssreflect.done_tac)
   let t78 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["h"]))), t77])
-  contrar_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("(!(c : Bool) → (b : Bool)) → !b → c"), t78))
+  thm_store.set("contraR", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("(!(c : Bool) → (b : Bool)) → !b → c"), t78))
 }
-
-///|
-let contrar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraR")
 
 ///|
 /// `Ssrbool.contraR`
 pub fn contrar() -> @kernel.Thm {
-  contrar_c.get()
+  thm_store.get("contraR")
 }
 
 ///|
@@ -487,47 +415,38 @@ fn step_30() -> Unit raise {
     }, x87)
   })((x88 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x88)), @tactics.beta_tac), t95), @ssreflect.done_tac)
   let t97 = @list.List([@tactics.then_tac(@tactics.beta_tac, @ssreflect.move_(@list.List(["h"]))), t96])
-  contralr_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("(!(c : Bool) → !(b : Bool)) → b → c"), t97))
+  thm_store.set("contraLR", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("(!(c : Bool) → !(b : Bool)) → b → c"), t97))
 }
-
-///|
-let contralr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraLR")
 
 ///|
 /// `Ssrbool.contraLR`
 pub fn contralr() -> @kernel.Thm {
-  contralr_c.get()
+  thm_store.get("contraLR")
 }
 
 ///|
 /// contraT
 fn step_31() -> Unit raise {
-  contrat_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(!(b : Bool) → false) → b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("contraT", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(!(b : Bool) → false) → b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let contrat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraT")
 
 ///|
 /// `Ssrbool.contraT`
 pub fn contrat() -> @kernel.Thm {
-  contrat_c.get()
+  thm_store.get("contraT")
 }
 
 ///|
 /// wlog_neg
 fn step_32() -> Unit raise {
   let t100 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x99 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x98 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x98), x99), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac)])
-  wlog_neg_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(!(b : Bool) → b) → b"), t100))
+  thm_store.set("wlog_neg", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(!(b : Bool) → b) → b"), t100))
 }
-
-///|
-let wlog_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("wlog_neg")
 
 ///|
 /// `Ssrbool.wlog_neg`
 pub fn wlog_neg() -> @kernel.Thm {
-  wlog_neg_c.get()
+  thm_store.get("wlog_neg")
 }
 
 ///|
@@ -535,16 +454,13 @@ pub fn wlog_neg() -> @kernel.Thm {
 fn step_33() -> Unit raise {
   let t105 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x104 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x103 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x103), x104), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t106 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x102 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x101 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x101), x102), @ssreflect.clear_assumption("b")), @ssreflect.case), t105)])
-  contraft_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("(!(c : Bool) → (b : Bool)) → b == false → c"), t106))
+  thm_store.set("contraFT", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("(!(c : Bool) → (b : Bool)) → b == false → c"), t106))
 }
-
-///|
-let contraft_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraFT")
 
 ///|
 /// `Ssrbool.contraFT`
 pub fn contraft() -> @kernel.Thm {
-  contraft_c.get()
+  thm_store.get("contraFT")
 }
 
 ///|
@@ -552,16 +468,13 @@ pub fn contraft() -> @kernel.Thm {
 fn step_34() -> Unit raise {
   let t111 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x110 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x109 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x109), x110), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t112 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x108 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x107 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x107), x108), @ssreflect.clear_assumption("b")), @ssreflect.case), t111)])
-  contrafn_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → b == false → !c"), t112))
+  thm_store.set("contraFN", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → b == false → !c"), t112))
 }
-
-///|
-let contrafn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraFN")
 
 ///|
 /// `Ssrbool.contraFN`
 pub fn contrafn() -> @kernel.Thm {
-  contrafn_c.get()
+  thm_store.get("contraFN")
 }
 
 ///|
@@ -569,16 +482,13 @@ pub fn contrafn() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t117 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x116 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x115 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x115), x116), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t118 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x114 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x113 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x113), x114), @ssreflect.clear_assumption("b")), @ssreflect.case), t117)])
-  contratf_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → !(b : Bool)) → b → c == false"), t118))
+  thm_store.set("contraTF", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → !(b : Bool)) → b → c == false"), t118))
 }
-
-///|
-let contratf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraTF")
 
 ///|
 /// `Ssrbool.contraTF`
 pub fn contratf() -> @kernel.Thm {
-  contratf_c.get()
+  thm_store.get("contraTF")
 }
 
 ///|
@@ -586,16 +496,13 @@ pub fn contratf() -> @kernel.Thm {
 fn step_36() -> Unit raise {
   let t123 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x122 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x121 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x121), x122), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t124 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x120 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x119 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x119), x120), @ssreflect.clear_assumption("b")), @ssreflect.case), t123)])
-  contranf_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → !b → c == false"), t124))
+  thm_store.set("contraNF", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → !b → c == false"), t124))
 }
-
-///|
-let contranf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraNF")
 
 ///|
 /// `Ssrbool.contraNF`
 pub fn contranf() -> @kernel.Thm {
-  contranf_c.get()
+  thm_store.get("contraNF")
 }
 
 ///|
@@ -603,31 +510,25 @@ pub fn contranf() -> @kernel.Thm {
 fn step_37() -> Unit raise {
   let t129 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x128 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x127 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x127), x128), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t130 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x126 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x125 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x125), x126), @ssreflect.clear_assumption("b")), @ssreflect.case), t129)])
-  contraff_c.set(@sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → b == false → c == false"), t130))
+  thm_store.set("contraFF", @sections.section_proof(@list.List(["c", "b"]), @term_syntax.parse_term("((c : Bool) → (b : Bool)) → b == false → c == false"), t130))
 }
-
-///|
-let contraff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("contraFF")
 
 ///|
 /// `Ssrbool.contraFF`
 pub fn contraff() -> @kernel.Thm {
-  contraff_c.get()
+  thm_store.get("contraFF")
 }
 
 ///|
 /// isSome
 fn step_38() -> Unit raise {
-  issome_c.set(@define.define_(@term_syntax.parse_term("(isSome : (Option[_]) -> Bool)(NONE) == false && (∀ x : _, isSome(SOME(x)) == true)")))
+  thm_store.set("isSome", @define.define_(@term_syntax.parse_term("(isSome : (Option[_]) -> Bool)(NONE) == false && (∀ x : _, isSome(SOME(x)) == true)")))
 }
-
-///|
-let issome_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("isSome")
 
 ///|
 /// `Ssrbool.isSome`
 pub fn issome() -> @kernel.Thm {
-  issome_c.get()
+  thm_store.get("isSome")
 }
 
 ///|
@@ -659,124 +560,100 @@ fn step_42() -> Unit raise {
 /// if_same
 fn step_43() -> Unit raise {
   let t133 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x132 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x131 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x131), x132), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  if_same_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(if (b : Bool) { (vT : _) } else { vT }) == vT"), t133))
+  thm_store.set("if_same", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(if (b : Bool) { (vT : _) } else { vT }) == vT"), t133))
 }
-
-///|
-let if_same_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("if_same")
 
 ///|
 /// `Ssrbool.if_same`
 pub fn if_same() -> @kernel.Thm {
-  if_same_c.get()
+  thm_store.get("if_same")
 }
 
 ///|
 /// if_neg
 fn step_44() -> Unit raise {
   let t136 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x135 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x134 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x134), x135), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  if_neg_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(if !(b : Bool) { (vT : _) } else { (vF : _) }) == (if b { vF } else { vT })"), t136))
+  thm_store.set("if_neg", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(if !(b : Bool) { (vT : _) } else { (vF : _) }) == (if b { vF } else { vT })"), t136))
 }
-
-///|
-let if_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("if_neg")
 
 ///|
 /// `Ssrbool.if_neg`
 pub fn if_neg() -> @kernel.Thm {
-  if_neg_c.get()
+  thm_store.get("if_neg")
 }
 
 ///|
 /// fun_if
 fn step_45() -> Unit raise {
   let t139 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x138 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x137 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x137), x138), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  fun_if_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (_) -> _)(if (b : Bool) { (vT : _) } else { (vF : _) }) == (if b { f(vT) } else { f(vF) })"), t139))
+  thm_store.set("fun_if", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(f : (_) -> _)(if (b : Bool) { (vT : _) } else { (vF : _) }) == (if b { f(vT) } else { f(vF) })"), t139))
 }
-
-///|
-let fun_if_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fun_if")
 
 ///|
 /// `Ssrbool.fun_if`
 pub fn fun_if() -> @kernel.Thm {
-  fun_if_c.get()
+  thm_store.get("fun_if")
 }
 
 ///|
 /// if_arg
 fn step_46() -> Unit raise {
   let t142 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x141 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x140 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x140), x141), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  if_arg_c.set(@sections.section_proof(@list.List(["fT", "fF", "x"]), @term_syntax.parse_term("COND((b : Bool), (fT : (A) -> B), (fF : (A) -> B), (x : A)) == (if b { fT(x) } else { fF(x) })"), t142))
+  thm_store.set("if_arg", @sections.section_proof(@list.List(["fT", "fF", "x"]), @term_syntax.parse_term("COND((b : Bool), (fT : (A) -> B), (fF : (A) -> B), (x : A)) == (if b { fT(x) } else { fF(x) })"), t142))
 }
-
-///|
-let if_arg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("if_arg")
 
 ///|
 /// `Ssrbool.if_arg`
 pub fn if_arg() -> @kernel.Thm {
-  if_arg_c.get()
+  thm_store.get("if_arg")
 }
 
 ///|
 /// if_same
 fn step_47() -> Unit raise {
-  if_same_v1_c.set(@sections.finalize_theorem(if_same()))
+  thm_store.set("if_same#v1", @sections.finalize_theorem(if_same()))
 }
-
-///|
-let if_same_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("if_same")
 
 ///|
 /// `Ssrbool.if_same`
 pub fn if_same_v1() -> @kernel.Thm {
-  if_same_v1_c.get()
+  thm_store.get("if_same#v1")
 }
 
 ///|
 /// if_neg
 fn step_48() -> Unit raise {
-  if_neg_v1_c.set(@sections.finalize_theorem(if_neg()))
+  thm_store.set("if_neg#v1", @sections.finalize_theorem(if_neg()))
 }
-
-///|
-let if_neg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("if_neg")
 
 ///|
 /// `Ssrbool.if_neg`
 pub fn if_neg_v1() -> @kernel.Thm {
-  if_neg_v1_c.get()
+  thm_store.get("if_neg#v1")
 }
 
 ///|
 /// fun_if
 fn step_49() -> Unit raise {
-  fun_if_v1_c.set(@sections.finalize_theorem(fun_if()))
+  thm_store.set("fun_if#v1", @sections.finalize_theorem(fun_if()))
 }
-
-///|
-let fun_if_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fun_if")
 
 ///|
 /// `Ssrbool.fun_if`
 pub fn fun_if_v1() -> @kernel.Thm {
-  fun_if_v1_c.get()
+  thm_store.get("fun_if#v1")
 }
 
 ///|
 /// if_arg
 fn step_50() -> Unit raise {
-  if_arg_v1_c.set(@sections.finalize_theorem(if_arg()))
+  thm_store.set("if_arg#v1", @sections.finalize_theorem(if_arg()))
 }
-
-///|
-let if_arg_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("if_arg")
 
 ///|
 /// `Ssrbool.if_arg`
 pub fn if_arg_v1() -> @kernel.Thm {
-  if_arg_v1_c.get()
+  thm_store.get("if_arg#v1")
 }
 
 ///|
@@ -788,76 +665,61 @@ fn step_51() -> Unit raise {
 ///|
 /// andTb
 fn step_52() -> Unit raise {
-  andtb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(true && (b : Bool)) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("andTb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(true && (b : Bool)) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let andtb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andTb")
 
 ///|
 /// `Ssrbool.andTb`
 pub fn andtb() -> @kernel.Thm {
-  andtb_c.get()
+  thm_store.get("andTb")
 }
 
 ///|
 /// andFb
 fn step_53() -> Unit raise {
-  andfb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(false && (b : Bool)) == false"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("andFb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(false && (b : Bool)) == false"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let andfb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andFb")
 
 ///|
 /// `Ssrbool.andFb`
 pub fn andfb() -> @kernel.Thm {
-  andfb_c.get()
+  thm_store.get("andFb")
 }
 
 ///|
 /// andbT
 fn step_54() -> Unit raise {
-  andbt_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && true) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("andbT", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && true) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let andbt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbT")
 
 ///|
 /// `Ssrbool.andbT`
 pub fn andbt() -> @kernel.Thm {
-  andbt_c.get()
+  thm_store.get("andbT")
 }
 
 ///|
 /// andbF
 fn step_55() -> Unit raise {
-  andbf_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && false) == false"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("andbF", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && false) == false"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let andbf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbF")
 
 ///|
 /// `Ssrbool.andbF`
 pub fn andbf() -> @kernel.Thm {
-  andbf_c.get()
+  thm_store.get("andbF")
 }
 
 ///|
 /// andbb
 fn step_56() -> Unit raise {
-  andbb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && b) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("andbb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && b) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let andbb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbb")
 
 ///|
 /// `Ssrbool.andbb`
 pub fn andbb() -> @kernel.Thm {
-  andbb_c.get()
+  thm_store.get("andbb")
 }
 
 ///|
@@ -865,16 +727,13 @@ pub fn andbb() -> @kernel.Thm {
 fn step_57() -> Unit raise {
   let t147 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x146 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x145 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x145), x146), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t148 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x144 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x143 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x143), x144), @ssreflect.clear_assumption("b")), @ssreflect.case), t147), @ssreflect.done_tac)])
-  andbc_c.set(@sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("((b : Bool) && (c : Bool)) == (c && b)"), t148))
+  thm_store.set("andbC", @sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("((b : Bool) && (c : Bool)) == (c && b)"), t148))
 }
-
-///|
-let andbc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbC")
 
 ///|
 /// `Ssrbool.andbC`
 pub fn andbc() -> @kernel.Thm {
-  andbc_c.get()
+  thm_store.get("andbC")
 }
 
 ///|
@@ -882,16 +741,13 @@ pub fn andbc() -> @kernel.Thm {
 fn step_58() -> Unit raise {
   let t153 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x152 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x151 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x151), x152), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t154 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x150 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x149 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x149), x150), @ssreflect.clear_assumption("b")), @ssreflect.case), t153), @ssreflect.done_tac)])
-  andba_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && (c : Bool) && (p : Bool)) == ((b && c) && p)"), t154))
+  thm_store.set("andbA", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && (c : Bool) && (p : Bool)) == ((b && c) && p)"), t154))
 }
-
-///|
-let andba_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbA")
 
 ///|
 /// `Ssrbool.andbA`
 pub fn andba() -> @kernel.Thm {
-  andba_c.get()
+  thm_store.get("andbA")
 }
 
 ///|
@@ -899,16 +755,13 @@ pub fn andba() -> @kernel.Thm {
 fn step_59() -> Unit raise {
   let t159 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x158 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x157 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x157), x158), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t160 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x156 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x155 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x155), x156), @ssreflect.clear_assumption("b")), @ssreflect.case), t159), @ssreflect.done_tac)])
-  andbca_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && (c : Bool) && (p : Bool)) == (c && b && p)"), t160))
+  thm_store.set("andbCA", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && (c : Bool) && (p : Bool)) == (c && b && p)"), t160))
 }
-
-///|
-let andbca_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbCA")
 
 ///|
 /// `Ssrbool.andbCA`
 pub fn andbca() -> @kernel.Thm {
-  andbca_c.get()
+  thm_store.get("andbCA")
 }
 
 ///|
@@ -916,91 +769,73 @@ pub fn andbca() -> @kernel.Thm {
 fn step_60() -> Unit raise {
   let t165 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x164 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x163 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x163), x164), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t166 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x162 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x161 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x161), x162), @ssreflect.clear_assumption("b")), @ssreflect.case), t165), @ssreflect.done_tac)])
-  andbac_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("(((b : Bool) && (c : Bool)) && (p : Bool)) == ((b && p) && c)"), t166))
+  thm_store.set("andbAC", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("(((b : Bool) && (c : Bool)) && (p : Bool)) == ((b && p) && c)"), t166))
 }
-
-///|
-let andbac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbAC")
 
 ///|
 /// `Ssrbool.andbAC`
 pub fn andbac() -> @kernel.Thm {
-  andbac_c.get()
+  thm_store.get("andbAC")
 }
 
 ///|
 /// orTb
 fn step_61() -> Unit raise {
-  ortb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(true || (b : Bool)) == true"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("orTb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(true || (b : Bool)) == true"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let ortb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orTb")
 
 ///|
 /// `Ssrbool.orTb`
 pub fn ortb() -> @kernel.Thm {
-  ortb_c.get()
+  thm_store.get("orTb")
 }
 
 ///|
 /// orFb
 fn step_62() -> Unit raise {
-  orfb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(false || (b : Bool)) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("orFb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(false || (b : Bool)) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let orfb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orFb")
 
 ///|
 /// `Ssrbool.orFb`
 pub fn orfb() -> @kernel.Thm {
-  orfb_c.get()
+  thm_store.get("orFb")
 }
 
 ///|
 /// orbT
 fn step_63() -> Unit raise {
-  orbt_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) || true) == true"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("orbT", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) || true) == true"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let orbt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbT")
 
 ///|
 /// `Ssrbool.orbT`
 pub fn orbt() -> @kernel.Thm {
-  orbt_c.get()
+  thm_store.get("orbT")
 }
 
 ///|
 /// orbF
 fn step_64() -> Unit raise {
-  orbf_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) || false) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("orbF", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) || false) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let orbf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbF")
 
 ///|
 /// `Ssrbool.orbF`
 pub fn orbf() -> @kernel.Thm {
-  orbf_c.get()
+  thm_store.get("orbF")
 }
 
 ///|
 /// orbb
 fn step_65() -> Unit raise {
-  orbb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) || b) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("orbb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) || b) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let orbb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbb")
 
 ///|
 /// `Ssrbool.orbb`
 pub fn orbb() -> @kernel.Thm {
-  orbb_c.get()
+  thm_store.get("orbb")
 }
 
 ///|
@@ -1008,16 +843,13 @@ pub fn orbb() -> @kernel.Thm {
 fn step_66() -> Unit raise {
   let t171 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x170 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x169 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x169), x170), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t172 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x168 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x167 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x167), x168), @ssreflect.clear_assumption("b")), @ssreflect.case), t171), @ssreflect.done_tac)])
-  orbc_c.set(@sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("((b : Bool) || (c : Bool)) == (c || b)"), t172))
+  thm_store.set("orbC", @sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("((b : Bool) || (c : Bool)) == (c || b)"), t172))
 }
-
-///|
-let orbc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbC")
 
 ///|
 /// `Ssrbool.orbC`
 pub fn orbc() -> @kernel.Thm {
-  orbc_c.get()
+  thm_store.get("orbC")
 }
 
 ///|
@@ -1025,16 +857,13 @@ pub fn orbc() -> @kernel.Thm {
 fn step_67() -> Unit raise {
   let t177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x176 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x175 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x175), x176), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t178 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x174 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x173 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x173), x174), @ssreflect.clear_assumption("b")), @ssreflect.case), t177), @ssreflect.done_tac)])
-  orba_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) || (c : Bool) || (p : Bool)) == ((b || c) || p)"), t178))
+  thm_store.set("orbA", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) || (c : Bool) || (p : Bool)) == ((b || c) || p)"), t178))
 }
-
-///|
-let orba_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbA")
 
 ///|
 /// `Ssrbool.orbA`
 pub fn orba() -> @kernel.Thm {
-  orba_c.get()
+  thm_store.get("orbA")
 }
 
 ///|
@@ -1042,16 +871,13 @@ pub fn orba() -> @kernel.Thm {
 fn step_68() -> Unit raise {
   let t183 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x182 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x181 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x181), x182), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t184 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x180 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x179 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x179), x180), @ssreflect.clear_assumption("b")), @ssreflect.case), t183), @ssreflect.done_tac)])
-  orbca_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) || (c : Bool) || (p : Bool)) == (c || b || p)"), t184))
+  thm_store.set("orbCA", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) || (c : Bool) || (p : Bool)) == (c || b || p)"), t184))
 }
-
-///|
-let orbca_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbCA")
 
 ///|
 /// `Ssrbool.orbCA`
 pub fn orbca() -> @kernel.Thm {
-  orbca_c.get()
+  thm_store.get("orbCA")
 }
 
 ///|
@@ -1059,80 +885,65 @@ pub fn orbca() -> @kernel.Thm {
 fn step_69() -> Unit raise {
   let t189 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x188 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x187 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x187), x188), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t190 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x186 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x185 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x185), x186), @ssreflect.clear_assumption("b")), @ssreflect.case), t189), @ssreflect.done_tac)])
-  orbac_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("(((b : Bool) || (c : Bool)) || (p : Bool)) == ((b || p) || c)"), t190))
+  thm_store.set("orbAC", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("(((b : Bool) || (c : Bool)) || (p : Bool)) == ((b || p) || c)"), t190))
 }
-
-///|
-let orbac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbAC")
 
 ///|
 /// `Ssrbool.orbAC`
 pub fn orbac() -> @kernel.Thm {
-  orbac_c.get()
+  thm_store.get("orbAC")
 }
 
 ///|
 /// andbN
 fn step_70() -> Unit raise {
   let t193 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x192 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x191 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x191), x192), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  andbn_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && !b) == false"), t193))
+  thm_store.set("andbN", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) && !b) == false"), t193))
 }
-
-///|
-let andbn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbN")
 
 ///|
 /// `Ssrbool.andbN`
 pub fn andbn() -> @kernel.Thm {
-  andbn_c.get()
+  thm_store.get("andbN")
 }
 
 ///|
 /// andNb
 fn step_71() -> Unit raise {
   let t196 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x195 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x194 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x194), x195), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  andnb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(!(b : Bool) && b) == false"), t196))
+  thm_store.set("andNb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(!(b : Bool) && b) == false"), t196))
 }
-
-///|
-let andnb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andNb")
 
 ///|
 /// `Ssrbool.andNb`
 pub fn andnb() -> @kernel.Thm {
-  andnb_c.get()
+  thm_store.get("andNb")
 }
 
 ///|
 /// orbN
 fn step_72() -> Unit raise {
   let t199 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x198 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x197 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x197), x198), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  orbn_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) || !b"), t199))
+  thm_store.set("orbN", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) || !b"), t199))
 }
-
-///|
-let orbn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbN")
 
 ///|
 /// `Ssrbool.orbN`
 pub fn orbn() -> @kernel.Thm {
-  orbn_c.get()
+  thm_store.get("orbN")
 }
 
 ///|
 /// orNb
 fn step_73() -> Unit raise {
   let t202 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x201 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x200 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x200), x201), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  ornb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!(b : Bool) || b"), t202))
+  thm_store.set("orNb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("!(b : Bool) || b"), t202))
 }
-
-///|
-let ornb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orNb")
 
 ///|
 /// `Ssrbool.orNb`
 pub fn ornb() -> @kernel.Thm {
-  ornb_c.get()
+  thm_store.get("orNb")
 }
 
 ///|
@@ -1140,16 +951,13 @@ pub fn ornb() -> @kernel.Thm {
 fn step_74() -> Unit raise {
   let t207 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x206 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x205 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x205), x206), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t208 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x204 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x203 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x203), x204), @ssreflect.clear_assumption("b")), @ssreflect.case), t207), @ssreflect.done_tac)])
-  andb_orl_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("(((b : Bool) || (c : Bool)) && (p : Bool)) == (b && p || c && p)"), t208))
+  thm_store.set("andb_orl", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("(((b : Bool) || (c : Bool)) && (p : Bool)) == (b && p || c && p)"), t208))
 }
-
-///|
-let andb_orl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_orl")
 
 ///|
 /// `Ssrbool.andb_orl`
 pub fn andb_orl() -> @kernel.Thm {
-  andb_orl_c.get()
+  thm_store.get("andb_orl")
 }
 
 ///|
@@ -1157,16 +965,13 @@ pub fn andb_orl() -> @kernel.Thm {
 fn step_75() -> Unit raise {
   let t213 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x212 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x211 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x211), x212), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t214 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x210 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x209 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x209), x210), @ssreflect.clear_assumption("b")), @ssreflect.case), t213), @ssreflect.done_tac)])
-  andb_orr_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && ((c : Bool) || (p : Bool))) == (b && c || b && p)"), t214))
+  thm_store.set("andb_orr", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && ((c : Bool) || (p : Bool))) == (b && c || b && p)"), t214))
 }
-
-///|
-let andb_orr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_orr")
 
 ///|
 /// `Ssrbool.andb_orr`
 pub fn andb_orr() -> @kernel.Thm {
-  andb_orr_c.get()
+  thm_store.get("andb_orr")
 }
 
 ///|
@@ -1174,16 +979,13 @@ pub fn andb_orr() -> @kernel.Thm {
 fn step_76() -> Unit raise {
   let t219 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x218 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x217 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x217), x218), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t220 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x216 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x215 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x215), x216), @ssreflect.clear_assumption("b")), @ssreflect.case), t219), @ssreflect.done_tac)])
-  orb_andl_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && (c : Bool) || (p : Bool)) == ((b || p) && (c || p))"), t220))
+  thm_store.set("orb_andl", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) && (c : Bool) || (p : Bool)) == ((b || p) && (c || p))"), t220))
 }
-
-///|
-let orb_andl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orb_andl")
 
 ///|
 /// `Ssrbool.orb_andl`
 pub fn orb_andl() -> @kernel.Thm {
-  orb_andl_c.get()
+  thm_store.get("orb_andl")
 }
 
 ///|
@@ -1191,16 +993,13 @@ pub fn orb_andl() -> @kernel.Thm {
 fn step_77() -> Unit raise {
   let t225 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x224 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("c", @list.List([])), (x223 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x223), x224), @ssreflect.clear_assumption("c")), @ssreflect.case), @ssreflect.simp_tac)
   let t226 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x222 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x221 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x221), x222), @ssreflect.clear_assumption("b")), @ssreflect.case), t225), @ssreflect.done_tac)])
-  orb_andr_c.set(@sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) || (c : Bool) && (p : Bool)) == ((b || c) && (b || p))"), t226))
+  thm_store.set("orb_andr", @sections.section_proof(@list.List(["b", "c", "p"]), @term_syntax.parse_term("((b : Bool) || (c : Bool) && (p : Bool)) == ((b || c) && (b || p))"), t226))
 }
-
-///|
-let orb_andr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orb_andr")
 
 ///|
 /// `Ssrbool.orb_andr`
 pub fn orb_andr() -> @kernel.Thm {
-  orb_andr_c.get()
+  thm_store.get("orb_andr")
 }
 
 ///|
@@ -1208,16 +1007,13 @@ pub fn orb_andr() -> @kernel.Thm {
 fn step_78() -> Unit raise {
   let t231 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x230 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x229 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x229), x230), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac)
   let t232 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x228 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x227 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x227), x228), @ssreflect.clear_assumption("a")), @ssreflect.case), t231), @ssreflect.done_tac)])
-  andb_idl_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((b : Bool) → (a : Bool)) → (a && b) == b"), t232))
+  thm_store.set("andb_idl", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((b : Bool) → (a : Bool)) → (a && b) == b"), t232))
 }
-
-///|
-let andb_idl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_idl")
 
 ///|
 /// `Ssrbool.andb_idl`
 pub fn andb_idl() -> @kernel.Thm {
-  andb_idl_c.get()
+  thm_store.get("andb_idl")
 }
 
 ///|
@@ -1225,32 +1021,26 @@ pub fn andb_idl() -> @kernel.Thm {
 fn step_79() -> Unit raise {
   let t237 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x236 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x235 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x235), x236), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac)
   let t238 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x234 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x233 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x233), x234), @ssreflect.clear_assumption("a")), @ssreflect.case), t237), @ssreflect.done_tac)])
-  andb_idr_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → (b : Bool)) → (a && b) == a"), t238))
+  thm_store.set("andb_idr", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → (b : Bool)) → (a && b) == a"), t238))
 }
-
-///|
-let andb_idr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_idr")
 
 ///|
 /// `Ssrbool.andb_idr`
 pub fn andb_idr() -> @kernel.Thm {
-  andb_idr_c.get()
+  thm_store.get("andb_idr")
 }
 
 ///|
 /// andb_id2l
 fn step_80() -> Unit raise {
   let t241 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x240 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x239 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x239), x240), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  andb_id2l_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) → (b : Bool) == (c : Bool)) → (a && b) == (a && c)"), t241))
+  thm_store.set("andb_id2l", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) → (b : Bool) == (c : Bool)) → (a && b) == (a && c)"), t241))
 }
-
-///|
-let andb_id2l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_id2l")
 
 ///|
 /// `Ssrbool.andb_id2l`
 pub fn andb_id2l() -> @kernel.Thm {
-  andb_id2l_c.get()
+  thm_store.get("andb_id2l")
 }
 
 ///|
@@ -1258,64 +1048,52 @@ pub fn andb_id2l() -> @kernel.Thm {
 fn step_81() -> Unit raise {
   let t246 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x245 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x244 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x244), x245), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac)
   let t247 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x243 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x242 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x242), x243), @ssreflect.clear_assumption("a")), @ssreflect.case), t246), @ssreflect.done_tac)])
-  andb_id2r_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((b : Bool) → (a : Bool) == (c : Bool)) → (a && b) == (c && b)"), t247))
+  thm_store.set("andb_id2r", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((b : Bool) → (a : Bool) == (c : Bool)) → (a && b) == (c && b)"), t247))
 }
-
-///|
-let andb_id2r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_id2r")
 
 ///|
 /// `Ssrbool.andb_id2r`
 pub fn andb_id2r() -> @kernel.Thm {
-  andb_id2r_c.get()
+  thm_store.get("andb_id2r")
 }
 
 ///|
 /// orb_idl
 fn step_82() -> Unit raise {
   let t250 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x249 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x248 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x248), x249), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  orb_idl_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → (b : Bool)) → (a || b) == b"), t250))
+  thm_store.set("orb_idl", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → (b : Bool)) → (a || b) == b"), t250))
 }
-
-///|
-let orb_idl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orb_idl")
 
 ///|
 /// `Ssrbool.orb_idl`
 pub fn orb_idl() -> @kernel.Thm {
-  orb_idl_c.get()
+  thm_store.get("orb_idl")
 }
 
 ///|
 /// orbb_idr
 fn step_83() -> Unit raise {
   let t253 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x252 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x251 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x251), x252), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  orbb_idr_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((b : Bool) → (a : Bool)) → (a || b) == a"), t253))
+  thm_store.set("orbb_idr", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((b : Bool) → (a : Bool)) → (a || b) == a"), t253))
 }
-
-///|
-let orbb_idr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbb_idr")
 
 ///|
 /// `Ssrbool.orbb_idr`
 pub fn orbb_idr() -> @kernel.Thm {
-  orbb_idr_c.get()
+  thm_store.get("orbb_idr")
 }
 
 ///|
 /// orb_id2l
 fn step_84() -> Unit raise {
   let t256 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x255 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x254 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x254), x255), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  orb_id2l_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(!(a : Bool) → (b : Bool) == (c : Bool)) → (a || b) == (a || c)"), t256))
+  thm_store.set("orb_id2l", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(!(a : Bool) → (b : Bool) == (c : Bool)) → (a || b) == (a || c)"), t256))
 }
-
-///|
-let orb_id2l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orb_id2l")
 
 ///|
 /// `Ssrbool.orb_id2l`
 pub fn orb_id2l() -> @kernel.Thm {
-  orb_id2l_c.get()
+  thm_store.get("orb_id2l")
 }
 
 ///|
@@ -1323,330 +1101,267 @@ pub fn orb_id2l() -> @kernel.Thm {
 fn step_85() -> Unit raise {
   let t261 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x260 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("b", @list.List([])), (x259 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x259), x260), @ssreflect.clear_assumption("b")), @ssreflect.case), @ssreflect.simp_tac)
   let t262 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x258 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x257 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x257), x258), @ssreflect.clear_assumption("a")), @ssreflect.case), t261), @ssreflect.done_tac)])
-  orb_id2r_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(!(b : Bool) → (a : Bool) == (c : Bool)) → (a || b) == (c || b)"), t262))
+  thm_store.set("orb_id2r", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(!(b : Bool) → (a : Bool) == (c : Bool)) → (a || b) == (c || b)"), t262))
 }
-
-///|
-let orb_id2r_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orb_id2r")
 
 ///|
 /// `Ssrbool.orb_id2r`
 pub fn orb_id2r() -> @kernel.Thm {
-  orb_id2r_c.get()
+  thm_store.get("orb_id2r")
 }
 
 ///|
 /// negb_and
 fn step_86() -> Unit raise {
   let t265 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x264 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x263 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x263), x264), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  negb_and_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!((a : Bool) && (b : Bool)) == (!a || !b)"), t265))
+  thm_store.set("negb_and", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!((a : Bool) && (b : Bool)) == (!a || !b)"), t265))
 }
-
-///|
-let negb_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negb_and")
 
 ///|
 /// `Ssrbool.negb_and`
 pub fn negb_and() -> @kernel.Thm {
-  negb_and_c.get()
+  thm_store.get("negb_and")
 }
 
 ///|
 /// negb_or
 fn step_87() -> Unit raise {
   let t268 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x267 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x266 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x266), x267), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  negb_or_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!((a : Bool) || (b : Bool)) == (!a && !b)"), t268))
+  thm_store.set("negb_or", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!((a : Bool) || (b : Bool)) == (!a && !b)"), t268))
 }
-
-///|
-let negb_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negb_or")
 
 ///|
 /// `Ssrbool.negb_or`
 pub fn negb_or() -> @kernel.Thm {
-  negb_or_c.get()
+  thm_store.get("negb_or")
 }
 
 ///|
 /// andbK
 fn step_88() -> Unit raise {
   let t271 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x270 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x269 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x269), x270), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  andbk_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) && (b : Bool) || a) == a"), t271))
+  thm_store.set("andbK", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) && (b : Bool) || a) == a"), t271))
 }
-
-///|
-let andbk_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andbK")
 
 ///|
 /// `Ssrbool.andbK`
 pub fn andbk() -> @kernel.Thm {
-  andbk_c.get()
+  thm_store.get("andbK")
 }
 
 ///|
 /// andKb
 fn step_89() -> Unit raise {
   let t274 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x273 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x272 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x272), x273), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  andkb_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) || (b : Bool) && a) == a"), t274))
+  thm_store.set("andKb", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) || (b : Bool) && a) == a"), t274))
 }
-
-///|
-let andkb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andKb")
 
 ///|
 /// `Ssrbool.andKb`
 pub fn andkb() -> @kernel.Thm {
-  andkb_c.get()
+  thm_store.get("andKb")
 }
 
 ///|
 /// orbK
 fn step_90() -> Unit raise {
   let t277 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x276 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x275 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x275), x276), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  orbk_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(((a : Bool) || (b : Bool)) && a) == a"), t277))
+  thm_store.set("orbK", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(((a : Bool) || (b : Bool)) && a) == a"), t277))
 }
-
-///|
-let orbk_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orbK")
 
 ///|
 /// `Ssrbool.orbK`
 pub fn orbk() -> @kernel.Thm {
-  orbk_c.get()
+  thm_store.get("orbK")
 }
 
 ///|
 /// orKb
 fn step_91() -> Unit raise {
   let t280 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x279 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x278 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x278), x279), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  orkb_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) && ((b : Bool) || a)) == a"), t280))
+  thm_store.set("orKb", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) && ((b : Bool) || a)) == a"), t280))
 }
-
-///|
-let orkb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("orKb")
 
 ///|
 /// `Ssrbool.orKb`
 pub fn orkb() -> @kernel.Thm {
-  orkb_c.get()
+  thm_store.get("orKb")
 }
 
 ///|
 /// implybT
 fn step_92() -> Unit raise {
-  implybt_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) → true"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("implybT", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) → true"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let implybt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implybT")
 
 ///|
 /// `Ssrbool.implybT`
 pub fn implybt() -> @kernel.Thm {
-  implybt_c.get()
+  thm_store.get("implybT")
 }
 
 ///|
 /// implybF
 fn step_93() -> Unit raise {
-  implybf_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) → false) == !b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("implybF", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("((b : Bool) → false) == !b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let implybf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implybF")
 
 ///|
 /// `Ssrbool.implybF`
 pub fn implybf() -> @kernel.Thm {
-  implybf_c.get()
+  thm_store.get("implybF")
 }
 
 ///|
 /// implyFb
 fn step_94() -> Unit raise {
-  implyfb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("false → (b : Bool)"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("implyFb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("false → (b : Bool)"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let implyfb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implyFb")
 
 ///|
 /// `Ssrbool.implyFb`
 pub fn implyfb() -> @kernel.Thm {
-  implyfb_c.get()
+  thm_store.get("implyFb")
 }
 
 ///|
 /// implyTb
 fn step_95() -> Unit raise {
-  implytb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(true → (b : Bool)) == b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("implyTb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(true → (b : Bool)) == b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let implytb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implyTb")
 
 ///|
 /// `Ssrbool.implyTb`
 pub fn implytb() -> @kernel.Thm {
-  implytb_c.get()
+  thm_store.get("implyTb")
 }
 
 ///|
 /// implybb
 fn step_96() -> Unit raise {
-  implybb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) → b"), @list.List([@ssreflect.done_tac])))
+  thm_store.set("implybb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) → b"), @list.List([@ssreflect.done_tac])))
 }
-
-///|
-let implybb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implybb")
 
 ///|
 /// `Ssrbool.implybb`
 pub fn implybb() -> @kernel.Thm {
-  implybb_c.get()
+  thm_store.get("implybb")
 }
 
 ///|
 /// negb_imply
 fn step_97() -> Unit raise {
   let t283 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x282 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x281 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x281), x282), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  negb_imply_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!((a : Bool) → (b : Bool)) == (a && !b)"), t283))
+  thm_store.set("negb_imply", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!((a : Bool) → (b : Bool)) == (a && !b)"), t283))
 }
-
-///|
-let negb_imply_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("negb_imply")
 
 ///|
 /// `Ssrbool.negb_imply`
 pub fn negb_imply() -> @kernel.Thm {
-  negb_imply_c.get()
+  thm_store.get("negb_imply")
 }
 
 ///|
 /// implybE
 fn step_98() -> Unit raise {
   let t286 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x285 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x284 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x284), x285), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implybe_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → (b : Bool)) == (!a || b)"), t286))
+  thm_store.set("implybE", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → (b : Bool)) == (!a || b)"), t286))
 }
-
-///|
-let implybe_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implybE")
 
 ///|
 /// `Ssrbool.implybE`
 pub fn implybe() -> @kernel.Thm {
-  implybe_c.get()
+  thm_store.get("implybE")
 }
 
 ///|
 /// implyNb
 fn step_99() -> Unit raise {
   let t289 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x288 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x287 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x287), x288), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implynb_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(!(a : Bool) → (b : Bool)) == (a || b)"), t289))
+  thm_store.set("implyNb", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(!(a : Bool) → (b : Bool)) == (a || b)"), t289))
 }
-
-///|
-let implynb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implyNb")
 
 ///|
 /// `Ssrbool.implyNb`
 pub fn implynb() -> @kernel.Thm {
-  implynb_c.get()
+  thm_store.get("implyNb")
 }
 
 ///|
 /// implybN
 fn step_100() -> Unit raise {
   let t292 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x291 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x290 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x290), x291), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implybn_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → !(b : Bool)) == (b → !a)"), t292))
+  thm_store.set("implybN", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((a : Bool) → !(b : Bool)) == (b → !a)"), t292))
 }
-
-///|
-let implybn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implybN")
 
 ///|
 /// `Ssrbool.implybN`
 pub fn implybn() -> @kernel.Thm {
-  implybn_c.get()
+  thm_store.get("implybN")
 }
 
 ///|
 /// implybNN
 fn step_101() -> Unit raise {
   let t295 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x294 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x293 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x293), x294), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implybnn_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(!(a : Bool) → !(b : Bool)) == (b → a)"), t295))
+  thm_store.set("implybNN", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(!(a : Bool) → !(b : Bool)) == (b → a)"), t295))
 }
-
-///|
-let implybnn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implybNN")
 
 ///|
 /// `Ssrbool.implybNN`
 pub fn implybnn() -> @kernel.Thm {
-  implybnn_c.get()
+  thm_store.get("implybNN")
 }
 
 ///|
 /// implyb_idl
 fn step_102() -> Unit raise {
   let t298 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x297 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x296 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x296), x297), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implyb_idl_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(!(a : Bool) → (b : Bool)) → (a → b) == b"), t298))
+  thm_store.set("implyb_idl", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(!(a : Bool) → (b : Bool)) → (a → b) == b"), t298))
 }
-
-///|
-let implyb_idl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implyb_idl")
 
 ///|
 /// `Ssrbool.implyb_idl`
 pub fn implyb_idl() -> @kernel.Thm {
-  implyb_idl_c.get()
+  thm_store.get("implyb_idl")
 }
 
 ///|
 /// implyb_idr
 fn step_103() -> Unit raise {
   let t301 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x300 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x299 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x299), x300), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implyb_idr_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((b : Bool) → !(a : Bool)) → (a → b) == !a"), t301))
+  thm_store.set("implyb_idr", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("((b : Bool) → !(a : Bool)) → (a → b) == !a"), t301))
 }
-
-///|
-let implyb_idr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implyb_idr")
 
 ///|
 /// `Ssrbool.implyb_idr`
 pub fn implyb_idr() -> @kernel.Thm {
-  implyb_idr_c.get()
+  thm_store.get("implyb_idr")
 }
 
 ///|
 /// implyb_id2l
 fn step_104() -> Unit raise {
   let t304 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x303 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("a", @list.List([])), (x302 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x302), x303), @ssreflect.clear_assumption("a")), @ssreflect.case), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  implyb_id2l_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) → (b : Bool) == (c : Bool)) → (a → b) == (a → c)"), t304))
+  thm_store.set("implyb_id2l", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) → (b : Bool) == (c : Bool)) → (a → b) == (a → c)"), t304))
 }
-
-///|
-let implyb_id2l_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("implyb_id2l")
 
 ///|
 /// `Ssrbool.implyb_id2l`
 pub fn implyb_id2l() -> @kernel.Thm {
-  implyb_id2l_c.get()
+  thm_store.get("implyb_id2l")
 }
 
 ///|
 /// XOR_DEF
 fn step_105() -> Unit raise {
-  xor_def_c.set(@pair.new_definition(@term_syntax.parse_term("(XOR : (Bool, Bool) -> Bool)((p : Bool), (q : Bool)) == (if p { !q } else { q })")))
+  thm_store.set("XOR_DEF", @pair.new_definition(@term_syntax.parse_term("(XOR : (Bool, Bool) -> Bool)((p : Bool), (q : Bool)) == (if p { !q } else { q })")))
 }
-
-///|
-let xor_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("XOR_DEF")
 
 ///|
 /// `Ssrbool.XOR_DEF`
 pub fn xor_def() -> @kernel.Thm {
-  xor_def_c.get()
+  thm_store.get("XOR_DEF")
 }
 
 ///|
@@ -1664,16 +1379,13 @@ fn step_107() -> Unit raise {
     }
   })
   let t311 = @list.List([@tactics.then_tac((x310 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t309, x310), @ssreflect.done_tac)])
-  addfb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("false + (b : Bool) == b"), t311))
+  thm_store.set("addFb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("false + (b : Bool) == b"), t311))
 }
-
-///|
-let addfb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addFb")
 
 ///|
 /// `Ssrbool.addFb`
 pub fn addfb() -> @kernel.Thm {
-  addfb_c.get()
+  thm_store.get("addFb")
 }
 
 ///|
@@ -1686,16 +1398,13 @@ fn step_108() -> Unit raise {
     }
   })
   let t321 = @list.List([@tactics.then_tac(@tactics.then_tac((x317 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t316, x317), t320), @ssreflect.done_tac)])
-  addbf_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) + false == b"), t321))
+  thm_store.set("addbF", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) + false == b"), t321))
 }
-
-///|
-let addbf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbF")
 
 ///|
 /// `Ssrbool.addbF`
 pub fn addbf() -> @kernel.Thm {
-  addbf_c.get()
+  thm_store.get("addbF")
 }
 
 ///|
@@ -1708,16 +1417,13 @@ fn step_109() -> Unit raise {
     }
   })
   let t331 = @list.List([@tactics.then_tac(@tactics.then_tac((x327 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t326, x327), t330), @ssreflect.done_tac)])
-  addbb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) + b == false"), t331))
+  thm_store.set("addbb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) + b == false"), t331))
 }
-
-///|
-let addbb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbb")
 
 ///|
 /// `Ssrbool.addbb`
 pub fn addbb() -> @kernel.Thm {
-  addbb_c.get()
+  thm_store.get("addbb")
 }
 
 ///|
@@ -1731,16 +1437,13 @@ fn step_110() -> Unit raise {
     }
   })
   let t344 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x337 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t336, x337)), t340), t343), @ssreflect.done_tac)])
-  addbc_c.set(@sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("(b : Bool) + (c : Bool) == c + b"), t344))
+  thm_store.set("addbC", @sections.section_proof(@list.List(["b", "c"]), @term_syntax.parse_term("(b : Bool) + (c : Bool) == c + b"), t344))
 }
-
-///|
-let addbc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbC")
 
 ///|
 /// `Ssrbool.addbC`
 pub fn addbc() -> @kernel.Thm {
-  addbc_c.get()
+  thm_store.get("addbC")
 }
 
 ///|
@@ -1755,16 +1458,13 @@ fn step_111() -> Unit raise {
     }
   })
   let t360 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x350 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t349, x350)), t353), t356), t359)])
-  addba_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(a : Bool) + ((b : Bool) + (c : Bool)) == a + b + c"), t360))
+  thm_store.set("addbA", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(a : Bool) + ((b : Bool) + (c : Bool)) == a + b + c"), t360))
 }
-
-///|
-let addba_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbA")
 
 ///|
 /// `Ssrbool.addbA`
 pub fn addba() -> @kernel.Thm {
-  addba_c.get()
+  thm_store.get("addbA")
 }
 
 ///|
@@ -1779,16 +1479,13 @@ fn step_112() -> Unit raise {
     }
   })
   let t376 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x366 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t365, x366)), t369), t372), t375)])
-  addbca_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(a : Bool) + (b : Bool) + (c : Bool) == a + c + b"), t376))
+  thm_store.set("addbCA", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(a : Bool) + (b : Bool) + (c : Bool) == a + c + b"), t376))
 }
-
-///|
-let addbca_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbCA")
 
 ///|
 /// `Ssrbool.addbCA`
 pub fn addbca() -> @kernel.Thm {
-  addbca_c.get()
+  thm_store.get("addbCA")
 }
 
 ///|
@@ -1803,16 +1500,13 @@ fn step_113() -> Unit raise {
     }
   })
   let t392 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x382 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t381, x382)), t385), t388), t391)])
-  addbac_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(a : Bool) + ((b : Bool) + (c : Bool)) == b + (a + c)"), t392))
+  thm_store.set("addbAC", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("(a : Bool) + ((b : Bool) + (c : Bool)) == b + (a + c)"), t392))
 }
-
-///|
-let addbac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbAC")
 
 ///|
 /// `Ssrbool.addbAC`
 pub fn addbac() -> @kernel.Thm {
-  addbac_c.get()
+  thm_store.get("addbAC")
 }
 
 ///|
@@ -1827,16 +1521,13 @@ fn step_114() -> Unit raise {
     }
   })
   let t408 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x398 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t397, x398)), t401), t404), t407)])
-  andb_addl_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) + (b : Bool) && (c : Bool)) == (a && c) + (b && c)"), t408))
+  thm_store.set("andb_addl", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) + (b : Bool) && (c : Bool)) == (a && c) + (b && c)"), t408))
 }
-
-///|
-let andb_addl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_addl")
 
 ///|
 /// `Ssrbool.andb_addl`
 pub fn andb_addl() -> @kernel.Thm {
-  andb_addl_c.get()
+  thm_store.get("andb_addl")
 }
 
 ///|
@@ -1851,16 +1542,13 @@ fn step_115() -> Unit raise {
     }
   })
   let t424 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x414 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t413, x414)), t417), t420), t423)])
-  andb_addr_c.set(@sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) && (b : Bool) + (c : Bool)) == (a && b) + (a && c)"), t424))
+  thm_store.set("andb_addr", @sections.section_proof(@list.List(["a", "b", "c"]), @term_syntax.parse_term("((a : Bool) && (b : Bool) + (c : Bool)) == (a && b) + (a && c)"), t424))
 }
-
-///|
-let andb_addr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("andb_addr")
 
 ///|
 /// `Ssrbool.andb_addr`
 pub fn andb_addr() -> @kernel.Thm {
-  andb_addr_c.get()
+  thm_store.get("andb_addr")
 }
 
 ///|
@@ -1874,16 +1562,13 @@ fn step_116() -> Unit raise {
     }
   })
   let t437 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x430 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t429, x430)), t433), t436)])
-  addkb_c.set(@sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(x : Bool) + (x + (y : Bool)) == y"), t437))
+  thm_store.set("addKb", @sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(x : Bool) + (x + (y : Bool)) == y"), t437))
 }
-
-///|
-let addkb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addKb")
 
 ///|
 /// `Ssrbool.addKb`
 pub fn addkb() -> @kernel.Thm {
-  addkb_c.get()
+  thm_store.get("addKb")
 }
 
 ///|
@@ -1897,16 +1582,13 @@ fn step_117() -> Unit raise {
     }
   })
   let t450 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x443 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t442, x443)), t446), t449)])
-  addbk_c.set(@sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(y : Bool) + (x : Bool) + x == y"), t450))
+  thm_store.set("addbK", @sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(y : Bool) + (x : Bool) + x == y"), t450))
 }
-
-///|
-let addbk_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbK")
 
 ///|
 /// `Ssrbool.addbK`
 pub fn addbk() -> @kernel.Thm {
-  addbk_c.get()
+  thm_store.get("addbK")
 }
 
 ///|
@@ -1921,16 +1603,13 @@ fn step_118() -> Unit raise {
     }
   })
   let t466 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x456 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t455, x456)), t459), t462), t465)])
-  addib_c.set(@sections.section_proof(@list.List(["x", "y1", "y2"]), @term_syntax.parse_term("(y1 : Bool) + (x : Bool) == (y2 : Bool) + x → y1 == y2"), t466))
+  thm_store.set("addIb", @sections.section_proof(@list.List(["x", "y1", "y2"]), @term_syntax.parse_term("(y1 : Bool) + (x : Bool) == (y2 : Bool) + x → y1 == y2"), t466))
 }
-
-///|
-let addib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addIb")
 
 ///|
 /// `Ssrbool.addIb`
 pub fn addib() -> @kernel.Thm {
-  addib_c.get()
+  thm_store.get("addIb")
 }
 
 ///|
@@ -1945,16 +1624,13 @@ fn step_119() -> Unit raise {
     }
   })
   let t482 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x472 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t471, x472)), t475), t478), t481)])
-  addbi_c.set(@sections.section_proof(@list.List(["x", "y1", "y2"]), @term_syntax.parse_term("(x : Bool) + (y1 : Bool) == x + (y2 : Bool) → y1 == y2"), t482))
+  thm_store.set("addbI", @sections.section_proof(@list.List(["x", "y1", "y2"]), @term_syntax.parse_term("(x : Bool) + (y1 : Bool) == x + (y2 : Bool) → y1 == y2"), t482))
 }
-
-///|
-let addbi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbI")
 
 ///|
 /// `Ssrbool.addbI`
 pub fn addbi() -> @kernel.Thm {
-  addbi_c.get()
+  thm_store.get("addbI")
 }
 
 ///|
@@ -1967,16 +1643,13 @@ fn step_120() -> Unit raise {
     }
   })
   let t490 = @list.List([@tactics.then_tac(@tactics.then_tac((x488 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t487, x488), t489), @ssreflect.done_tac)])
-  addtb_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("true + (b : Bool) == !b"), t490))
+  thm_store.set("addTb", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("true + (b : Bool) == !b"), t490))
 }
-
-///|
-let addtb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addTb")
 
 ///|
 /// `Ssrbool.addTb`
 pub fn addtb() -> @kernel.Thm {
-  addtb_c.get()
+  thm_store.get("addTb")
 }
 
 ///|
@@ -1989,16 +1662,13 @@ fn step_121() -> Unit raise {
     }
   })
   let t500 = @list.List([@tactics.then_tac(@tactics.then_tac((x496 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t495, x496), t499), @ssreflect.done_tac)])
-  addbt_c.set(@sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) + true == !b"), t500))
+  thm_store.set("addbT", @sections.section_proof(@list.List(["b"]), @term_syntax.parse_term("(b : Bool) + true == !b"), t500))
 }
-
-///|
-let addbt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbT")
 
 ///|
 /// `Ssrbool.addbT`
 pub fn addbt() -> @kernel.Thm {
-  addbt_c.get()
+  thm_store.get("addbT")
 }
 
 ///|
@@ -2012,16 +1682,13 @@ fn step_122() -> Unit raise {
     }
   })
   let t513 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x506 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t505, x506)), t509), t512)])
-  addbn_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(a : Bool) + !(b : Bool) == !(a + b)"), t513))
+  thm_store.set("addbN", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("(a : Bool) + !(b : Bool) == !(a + b)"), t513))
 }
-
-///|
-let addbn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addbN")
 
 ///|
 /// `Ssrbool.addbN`
 pub fn addbn() -> @kernel.Thm {
-  addbn_c.get()
+  thm_store.get("addbN")
 }
 
 ///|
@@ -2035,166 +1702,133 @@ fn step_123() -> Unit raise {
     }
   })
   let t526 = @list.List([@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x519 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("XOR_DEF", @list.List([xor_def()])), t518, x519)), t522), t525)])
-  addnb_c.set(@sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!(a : Bool) + (b : Bool) == !(a + b)"), t526))
+  thm_store.set("addNb", @sections.section_proof(@list.List(["a", "b"]), @term_syntax.parse_term("!(a : Bool) + (b : Bool) == !(a + b)"), t526))
 }
-
-///|
-let addnb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("addNb")
 
 ///|
 /// `Ssrbool.addNb`
 pub fn addnb() -> @kernel.Thm {
-  addnb_c.get()
+  thm_store.get("addNb")
 }
 
 ///|
 /// subpred
 fn step_124() -> Unit raise {
-  subpred_c.set(@pair.new_definition(@term_syntax.parse_term("(subpred : ((_) -> Bool, (_) -> Bool) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == (∀ x : _, p1(x) → p2(x))")))
+  thm_store.set("subpred", @pair.new_definition(@term_syntax.parse_term("(subpred : ((_) -> Bool, (_) -> Bool) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == (∀ x : _, p1(x) → p2(x))")))
 }
-
-///|
-let subpred_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("subpred")
 
 ///|
 /// `Ssrbool.subpred`
 pub fn subpred() -> @kernel.Thm {
-  subpred_c.get()
+  thm_store.get("subpred")
 }
 
 ///|
 /// subrel
 fn step_125() -> Unit raise {
-  subrel_c.set(@pair.new_definition(@term_syntax.parse_term("(subrel : ((_, _) -> Bool, (_, _) -> Bool) -> Bool)((r1 : (_, _) -> Bool), (r2 : (_, _) -> Bool)) == (∀ x : _, ∀ y : _, r1(x, y) → r2(x, y))")))
+  thm_store.set("subrel", @pair.new_definition(@term_syntax.parse_term("(subrel : ((_, _) -> Bool, (_, _) -> Bool) -> Bool)((r1 : (_, _) -> Bool), (r2 : (_, _) -> Bool)) == (∀ x : _, ∀ y : _, r1(x, y) → r2(x, y))")))
 }
-
-///|
-let subrel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("subrel")
 
 ///|
 /// `Ssrbool.subrel`
 pub fn subrel() -> @kernel.Thm {
-  subrel_c.get()
+  thm_store.get("subrel")
 }
 
 ///|
 /// pred0
 fn step_126() -> Unit raise {
-  pred0_c.set(@pair.new_definition(@term_syntax.parse_term("(pred0 : (_) -> Bool) == ((x : _) => false)")))
+  thm_store.set("pred0", @pair.new_definition(@term_syntax.parse_term("(pred0 : (_) -> Bool) == ((x : _) => false)")))
 }
-
-///|
-let pred0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pred0")
 
 ///|
 /// `Ssrbool.pred0`
 pub fn pred0() -> @kernel.Thm {
-  pred0_c.get()
+  thm_store.get("pred0")
 }
 
 ///|
 /// predT
 fn step_127() -> Unit raise {
-  predt_c.set(@pair.new_definition(@term_syntax.parse_term("(predT : (_) -> Bool) == ((x : _) => true)")))
+  thm_store.set("predT", @pair.new_definition(@term_syntax.parse_term("(predT : (_) -> Bool) == ((x : _) => true)")))
 }
-
-///|
-let predt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("predT")
 
 ///|
 /// `Ssrbool.predT`
 pub fn predt() -> @kernel.Thm {
-  predt_c.get()
+  thm_store.get("predT")
 }
 
 ///|
 /// predI
 fn step_128() -> Unit raise {
-  predi_c.set(@pair.new_definition(@term_syntax.parse_term("(predI : ((_) -> Bool, (_) -> Bool, _) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == ((x : _) => p1(x) && p2(x))")))
+  thm_store.set("predI", @pair.new_definition(@term_syntax.parse_term("(predI : ((_) -> Bool, (_) -> Bool, _) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == ((x : _) => p1(x) && p2(x))")))
 }
-
-///|
-let predi_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("predI")
 
 ///|
 /// `Ssrbool.predI`
 pub fn predi() -> @kernel.Thm {
-  predi_c.get()
+  thm_store.get("predI")
 }
 
 ///|
 /// predU
 fn step_129() -> Unit raise {
-  predu_c.set(@pair.new_definition(@term_syntax.parse_term("(predU : ((_) -> Bool, (_) -> Bool, _) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == ((x : _) => p1(x) || p2(x))")))
+  thm_store.set("predU", @pair.new_definition(@term_syntax.parse_term("(predU : ((_) -> Bool, (_) -> Bool, _) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == ((x : _) => p1(x) || p2(x))")))
 }
-
-///|
-let predu_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("predU")
 
 ///|
 /// `Ssrbool.predU`
 pub fn predu() -> @kernel.Thm {
-  predu_c.get()
+  thm_store.get("predU")
 }
 
 ///|
 /// predC
 fn step_130() -> Unit raise {
-  predc_c.set(@pair.new_definition(@term_syntax.parse_term("(predC : ((_) -> Bool, _) -> Bool)((p : (_) -> Bool)) == ((x : _) => !p(x))")))
+  thm_store.set("predC", @pair.new_definition(@term_syntax.parse_term("(predC : ((_) -> Bool, _) -> Bool)((p : (_) -> Bool)) == ((x : _) => !p(x))")))
 }
-
-///|
-let predc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("predC")
 
 ///|
 /// `Ssrbool.predC`
 pub fn predc() -> @kernel.Thm {
-  predc_c.get()
+  thm_store.get("predC")
 }
 
 ///|
 /// predD
 fn step_131() -> Unit raise {
-  predd_c.set(@pair.new_definition(@term_syntax.parse_term("(predD : ((_) -> Bool, (_) -> Bool, _) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == ((x : _) => !p2(x) && p1(x))")))
+  thm_store.set("predD", @pair.new_definition(@term_syntax.parse_term("(predD : ((_) -> Bool, (_) -> Bool, _) -> Bool)((p1 : (_) -> Bool), (p2 : (_) -> Bool)) == ((x : _) => !p2(x) && p1(x))")))
 }
-
-///|
-let predd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("predD")
 
 ///|
 /// `Ssrbool.predD`
 pub fn predd() -> @kernel.Thm {
-  predd_c.get()
+  thm_store.get("predD")
 }
 
 ///|
 /// preim
 fn step_132() -> Unit raise {
-  preim_c.set(@pair.new_definition(@term_syntax.parse_term("(preim : ((_) -> A, (A) -> Bool, _) -> Bool)((f : (_) -> A), (d : (A) -> Bool)) == ((x : _) => d(f(x)))")))
+  thm_store.set("preim", @pair.new_definition(@term_syntax.parse_term("(preim : ((_) -> A, (A) -> Bool, _) -> Bool)((f : (_) -> A), (d : (A) -> Bool)) == ((x : _) => d(f(x)))")))
 }
-
-///|
-let preim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("preim")
 
 ///|
 /// `Ssrbool.preim`
 pub fn preim() -> @kernel.Thm {
-  preim_c.get()
+  thm_store.get("preim")
 }
 
 ///|
 /// relU
 fn step_133() -> Unit raise {
-  relu_c.set(@pair.new_definition(@term_syntax.parse_term("(relU : ((_, _) -> Bool, (_, _) -> Bool, _, _) -> Bool)((r1 : (_, _) -> Bool), (r2 : (_, _) -> Bool)) == ((x : _) => (y : _) => r1(x, y) || r2(x, y))")))
+  thm_store.set("relU", @pair.new_definition(@term_syntax.parse_term("(relU : ((_, _) -> Bool, (_, _) -> Bool, _, _) -> Bool)((r1 : (_, _) -> Bool), (r2 : (_, _) -> Bool)) == ((x : _) => (y : _) => r1(x, y) || r2(x, y))")))
 }
-
-///|
-let relu_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("relU")
 
 ///|
 /// `Ssrbool.relU`
 pub fn relu() -> @kernel.Thm {
-  relu_c.get()
+  thm_store.get("relU")
 }
 
 ///|
@@ -2211,16 +1845,13 @@ fn step_134() -> Unit raise {
     }
   })
   let t539 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x532 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("relU", @list.List([relu()])), t531, x532), (x538 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("subrel", @list.List([subrel()])), t537, x538)), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  subrelul_c.set(@sections.section_proof(@list.List(["r1", "r2"]), @term_syntax.parse_term("subrel((r1 : (_, _) -> Bool), relU(r1, (r2 : (_, _) -> Bool)))"), t539))
+  thm_store.set("subrelUl", @sections.section_proof(@list.List(["r1", "r2"]), @term_syntax.parse_term("subrel((r1 : (_, _) -> Bool), relU(r1, (r2 : (_, _) -> Bool)))"), t539))
 }
-
-///|
-let subrelul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("subrelUl")
 
 ///|
 /// `Ssrbool.subrelUl`
 pub fn subrelul() -> @kernel.Thm {
-  subrelul_c.get()
+  thm_store.get("subrelUl")
 }
 
 ///|
@@ -2237,16 +1868,13 @@ fn step_135() -> Unit raise {
     }
   })
   let t552 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x545 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("relU", @list.List([relu()])), t544, x545), (x551 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("subrel", @list.List([subrel()])), t550, x551)), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  subrelur_c.set(@sections.section_proof(@list.List(["r1", "r2"]), @term_syntax.parse_term("subrel((r2 : (_, _) -> Bool), relU((r1 : (_, _) -> Bool), r2))"), t552))
+  thm_store.set("subrelUr", @sections.section_proof(@list.List(["r1", "r2"]), @term_syntax.parse_term("subrel((r2 : (_, _) -> Bool), relU((r1 : (_, _) -> Bool), r2))"), t552))
 }
-
-///|
-let subrelur_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("subrelUr")
 
 ///|
 /// `Ssrbool.subrelUr`
 pub fn subrelur() -> @kernel.Thm {
-  subrelur_c.get()
+  thm_store.get("subrelUr")
 }
 
 ///|

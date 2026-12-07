@@ -1,18 +1,18 @@
 // Translated from upstream 100/cubedissection.ml; edit this file directly.
 
 ///|
-/// cube
-fn step_1() -> Unit raise {
-  cube_c.set(@pair.new_definition(@term_syntax.parse_term("(cube : ((Cart[Real, N]) -> Bool) -> Bool)((k : (Cart[Real, N]) -> Bool)) == (∃ a : Cart[Real, N], ∃ d : Real, real_of_num(0) < d && k == interval([(a, a + op_pct(d, vec(1)))]))")))
-}
+let thm_store : @theory.Store = @theory.store("100/cubedissection")
 
 ///|
-let cube_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cube")
+/// cube
+fn step_1() -> Unit raise {
+  thm_store.set("cube", @pair.new_definition(@term_syntax.parse_term("(cube : ((Cart[Real, N]) -> Bool) -> Bool)((k : (Cart[Real, N]) -> Bool)) == (∃ a : Cart[Real, N], ∃ d : Real, real_of_num(0) < d && k == interval([(a, a + op_pct(d, vec(1)))]))")))
+}
 
 ///|
 /// `cube`
 pub fn cube() -> @kernel.Thm {
-  cube_c.get()
+  thm_store.get("cube")
 }
 
 ///|
@@ -21,47 +21,38 @@ fn step_2() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@vectors.vec_component()]))
   let t1 = @simp.simp_tac(@list.List([@vectors.interval_ne_empty(), @vectors.vector_add_component(), @vectors.vector_mul_component()]))
   let t3 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([cube(), @theorems.left_imp_exists_thm(), @topology.interior_interval()])), t1), t2), @calc_rat.real_arith_tac)
-  cube_imp_nonempty_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : (Cart[Real, N]) -> Bool, cube(k) → !(interior(k) == {})"), t3))
+  thm_store.set("CUBE_IMP_NONEMPTY_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ k : (Cart[Real, N]) -> Bool, cube(k) → !(interior(k) == {})"), t3))
 }
-
-///|
-let cube_imp_nonempty_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_IMP_NONEMPTY_INTERIOR")
 
 ///|
 /// `CUBE_IMP_NONEMPTY_INTERIOR`
 pub fn cube_imp_nonempty_interior() -> @kernel.Thm {
-  cube_imp_nonempty_interior_c.get()
+  thm_store.get("CUBE_IMP_NONEMPTY_INTERIOR")
 }
 
 ///|
 /// CUBE_IMP_NONEMPTY
 fn step_3() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([cube_imp_nonempty_interior(), @topology.interior_empty()]))
-  cube_imp_nonempty_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : (Cart[Real, N]) -> Bool, cube(k) → !(k == {})"), t4))
+  thm_store.set("CUBE_IMP_NONEMPTY", @tactics.prove(@term_syntax.parse_term("∀ k : (Cart[Real, N]) -> Bool, cube(k) → !(k == {})"), t4))
 }
-
-///|
-let cube_imp_nonempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_IMP_NONEMPTY")
 
 ///|
 /// `CUBE_IMP_NONEMPTY`
 pub fn cube_imp_nonempty() -> @kernel.Thm {
-  cube_imp_nonempty_c.get()
+  thm_store.get("CUBE_IMP_NONEMPTY")
 }
 
 ///|
 /// interval_length
 fn step_4() -> Unit raise {
-  interval_length_c.set(@pair.new_definition(@term_syntax.parse_term("(interval_length : ((Cart[Real, N]) -> Bool) -> Real)((s : (Cart[Real, N]) -> Bool)) == (if s == {} { real_of_num(0) } else { op_dollar(interval_upperbound(s), 1) - op_dollar(interval_lowerbound(s), 1) })")))
+  thm_store.set("interval_length", @pair.new_definition(@term_syntax.parse_term("(interval_length : ((Cart[Real, N]) -> Bool) -> Real)((s : (Cart[Real, N]) -> Bool)) == (if s == {} { real_of_num(0) } else { op_dollar(interval_upperbound(s), 1) - op_dollar(interval_lowerbound(s), 1) })")))
 }
-
-///|
-let interval_length_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("interval_length")
 
 ///|
 /// `interval_length`
 pub fn interval_length() -> @kernel.Thm {
-  interval_length_c.get()
+  thm_store.get("interval_length")
 }
 
 ///|
@@ -74,16 +65,13 @@ fn step_5() -> Unit raise {
   let t6 = @simp.simp_tac(@list.List([@integration.interval_upperbound_nonempty(), @integration.interval_lowerbound_nonempty()]))
   let t5 = @simp.rewrite_tac(@list.List([interval_length()]))
   let t11 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t5), t6), t7), t8), t9), t10)
-  interval_length_cube_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ d : Real, interval_length(interval([(a, a + op_pct(d, vec(1)))])) == max(d, real_of_num(0))"), t11))
+  thm_store.set("INTERVAL_LENGTH_CUBE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ d : Real, interval_length(interval([(a, a + op_pct(d, vec(1)))])) == max(d, real_of_num(0))"), t11))
 }
-
-///|
-let interval_length_cube_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERVAL_LENGTH_CUBE")
 
 ///|
 /// `INTERVAL_LENGTH_CUBE`
 pub fn interval_length_cube() -> @kernel.Thm {
-  interval_length_cube_c.get()
+  thm_store.get("INTERVAL_LENGTH_CUBE")
 }
 
 ///|
@@ -94,48 +82,39 @@ fn step_6() -> Unit raise {
   let t13 = @simp.rewrite_tac(@list.List([interval_length()]))
   let t12 = @tactics.repeat_tac(@tactics.strip_tac)
   let t16 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([cube()])), t12), t13), t14), t15), @calc_rat.real_arith_tac)
-  interval_length_cube_component_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : (Cart[Real, N]) -> Bool, ∀ i : Num, cube(k) → op_dollar(interval_upperbound(k), i) - op_dollar(interval_lowerbound(k), i) == interval_length(k)"), t16))
+  thm_store.set("INTERVAL_LENGTH_CUBE_COMPONENT", @tactics.prove(@term_syntax.parse_term("∀ k : (Cart[Real, N]) -> Bool, ∀ i : Num, cube(k) → op_dollar(interval_upperbound(k), i) - op_dollar(interval_lowerbound(k), i) == interval_length(k)"), t16))
 }
-
-///|
-let interval_length_cube_component_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERVAL_LENGTH_CUBE_COMPONENT")
 
 ///|
 /// `INTERVAL_LENGTH_CUBE_COMPONENT`
 pub fn interval_length_cube_component() -> @kernel.Thm {
-  interval_length_cube_component_c.get()
+  thm_store.get("INTERVAL_LENGTH_CUBE_COMPONENT")
 }
 
 ///|
 /// INTERVAL_LENGTH_CUBE_POS
 fn step_7() -> Unit raise {
   let t17 = @tactics.then_tac(@simp.rewrite_tac(@list.List([interval_length_cube()])), @calc_rat.real_arith_tac)
-  interval_length_cube_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ d : Real, real_of_num(0) < d → interval_length(interval([(a, a + op_pct(d, vec(1)))])) == d"), t17))
+  thm_store.set("INTERVAL_LENGTH_CUBE_POS", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ d : Real, real_of_num(0) < d → interval_length(interval([(a, a + op_pct(d, vec(1)))])) == d"), t17))
 }
-
-///|
-let interval_length_cube_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTERVAL_LENGTH_CUBE_POS")
 
 ///|
 /// `INTERVAL_LENGTH_CUBE_POS`
 pub fn interval_length_cube_pos() -> @kernel.Thm {
-  interval_length_cube_pos_c.get()
+  thm_store.get("INTERVAL_LENGTH_CUBE_POS")
 }
 
 ///|
 /// VECTOR2_CUBE
 fn step_8() -> Unit raise {
   let t18 = @simp.simp_tac(@list.List([@cart.cart_eq(), @cart.dimindex_2(), @vectors.forall_2(), @vectors.vector_add_component(), @vectors.vector_mul_component(), @vectors.vec_component(), @vectors.vector_2(), @realarith.real_mul_rid()]))
-  vector2_cube_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 3], ∀ s : Real, (vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, 3], Num) -> Real)(c, 2) + s, (op_dollar : (Cart[Real, 3], Num) -> Real)(c, 3) + s]) == (vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, 3], Num) -> Real)(c, 2), (op_dollar : (Cart[Real, 3], Num) -> Real)(c, 3)]) + (op_pct : (Real, Cart[Real, 2]) -> Cart[Real, 2])(s, (vec : (Num) -> Cart[Real, 2])(1))"), t18))
+  thm_store.set("VECTOR2_CUBE", @tactics.prove(@term_syntax.parse_term("∀ c : Cart[Real, 3], ∀ s : Real, (vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, 3], Num) -> Real)(c, 2) + s, (op_dollar : (Cart[Real, 3], Num) -> Real)(c, 3) + s]) == (vector : (List[Real]) -> Cart[Real, 2])([(op_dollar : (Cart[Real, 3], Num) -> Real)(c, 2), (op_dollar : (Cart[Real, 3], Num) -> Real)(c, 3)]) + (op_pct : (Real, Cart[Real, 2]) -> Cart[Real, 2])(s, (vec : (Num) -> Cart[Real, 2])(1))"), t18))
 }
-
-///|
-let vector2_cube_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VECTOR2_CUBE")
 
 ///|
 /// `VECTOR2_CUBE`
 pub fn vector2_cube() -> @kernel.Thm {
-  vector2_cube_c.get()
+  thm_store.get("VECTOR2_CUBE")
 }
 
 ///|
@@ -170,16 +149,13 @@ pub fn meson_assume_tac(x19 : @list.List[@kernel.Thm], x20 : @kernel.Term) -> @t
 ///|
 /// cube_dissection
 fn step_10() -> Unit raise {
-  cube_dissection_c.set(@pair.new_definition(@term_syntax.parse_term("(cube_dissection : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((d : ((Cart[Real, N]) -> Bool) -> Bool)) == (division_of(d, UNIONS(d)) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, d) → cube(k)) && pairwise((k : (Cart[Real, N]) -> Bool) => (k' : (Cart[Real, N]) -> Bool) => !(interval_length(k) == interval_length(k')), d))")))
+  thm_store.set("cube_dissection", @pair.new_definition(@term_syntax.parse_term("(cube_dissection : (((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((d : ((Cart[Real, N]) -> Bool) -> Bool)) == (division_of(d, UNIONS(d)) && (∀ k : (Cart[Real, N]) -> Bool, IN(k, d) → cube(k)) && pairwise((k : (Cart[Real, N]) -> Bool) => (k' : (Cart[Real, N]) -> Bool) => !(interval_length(k) == interval_length(k')), d))")))
 }
-
-///|
-let cube_dissection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cube_dissection")
 
 ///|
 /// `cube_dissection`
 pub fn cube_dissection() -> @kernel.Thm {
-  cube_dissection_c.get()
+  thm_store.get("cube_dissection")
 }
 
 ///|
@@ -262,16 +238,13 @@ fn step_11() -> Unit raise {
     }
   }))
   let t89 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t29), t33), t35), t36), @tactics.conj_tac), t38), t39), @tactics.conj_tac), t40), t44), t46), t52), t53), t54), t55), t56), t57), @tactics.disch_tac), @tactics.ants_tac), t58), t59), t60), @tactics.disch_tac), t61), t62), t64), t65), t88)
-  point_in_multiple_division_of_gen_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ i : Num, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(D, (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(D)) && (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)]), D) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]), (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(D)) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)])) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (op_dollar : (Cart[Real, N], Num) -> Real)(a, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(b, i) && ((op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) || (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(v, i)) → (∃ j' : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(j', D) && !(j' == (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, j'))"), t89))
+  thm_store.set("POINT_IN_MULTIPLE_DIVISION_OF_GEN", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ i : Num, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(D, (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(D)) && (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)]), D) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)]), (UNIONS : (((Cart[Real, N]) -> Bool) -> Bool, Cart[Real, N]) -> Bool)(D)) && (SUBSET : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)]), (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)])) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (op_dollar : (Cart[Real, N], Num) -> Real)(a, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(b, i) && ((op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) || (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(v, i)) → (∃ j' : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(j', D) && !(j' == (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, j'))"), t89))
 }
-
-///|
-let point_in_multiple_division_of_gen_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POINT_IN_MULTIPLE_DIVISION_OF_GEN")
 
 ///|
 /// `POINT_IN_MULTIPLE_DIVISION_OF_GEN`
 pub fn point_in_multiple_division_of_gen() -> @kernel.Thm {
-  point_in_multiple_division_of_gen_c.get()
+  thm_store.get("POINT_IN_MULTIPLE_DIVISION_OF_GEN")
 }
 
 ///|
@@ -289,16 +262,13 @@ fn step_12() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(a : Cart[Real, N])"), t95, t94]))
   let t90 = @tactics.match_mp_tac(point_in_multiple_division_of_gen())
   let t99 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t90), t96), t97), t98)
-  point_in_multiple_division_of_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ i : Num, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(D, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)])) && (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)]), D) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (op_dollar : (Cart[Real, N], Num) -> Real)(a, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(b, i) && ((op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) || (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(v, i)) → (∃ j' : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(j', D) && !(j' == (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, j'))"), t99))
+  thm_store.set("POINT_IN_MULTIPLE_DIVISION_OF", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, N]) -> Bool) -> Bool, ∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ u : Cart[Real, N], ∀ v : Cart[Real, N], ∀ x : Cart[Real, N], ∀ i : Num, (division_of : (((Cart[Real, N]) -> Bool) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)(D, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(a, b)])) && (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)((interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)]), D) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && 1 <= i && i <= (dimindex : ((N) -> Bool) -> Num)((UNIV : (N) -> Bool)) && (op_dollar : (Cart[Real, N], Num) -> Real)(a, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) && (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) < (op_dollar : (Cart[Real, N], Num) -> Real)(b, i) && ((op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(u, i) || (op_dollar : (Cart[Real, N], Num) -> Real)(x, i) == (op_dollar : (Cart[Real, N], Num) -> Real)(v, i)) → (∃ j' : (Cart[Real, N]) -> Bool, (IN : ((Cart[Real, N]) -> Bool, ((Cart[Real, N]) -> Bool) -> Bool) -> Bool)(j', D) && !(j' == (interval : (List[(Cart[Real, N], Cart[Real, N])], Cart[Real, N]) -> Bool)([(u, v)])) && (IN : (Cart[Real, N], (Cart[Real, N]) -> Bool) -> Bool)(x, j'))"), t99))
 }
-
-///|
-let point_in_multiple_division_of_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POINT_IN_MULTIPLE_DIVISION_OF")
 
 ///|
 /// `POINT_IN_MULTIPLE_DIVISION_OF`
 pub fn point_in_multiple_division_of() -> @kernel.Thm {
-  point_in_multiple_division_of_c.get()
+  thm_store.get("POINT_IN_MULTIPLE_DIVISION_OF")
 }
 
 ///|
@@ -320,16 +290,13 @@ fn step_13() -> Unit raise {
   })
   let t100 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(j : (Cart[Real, N]) -> Bool)"))(@tactics.strip_assume_tac))
   let t113 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.strip_tac), t100), t104), t106), t108), @tactics.strip_tac), t109), t110), t111), t112)
-  cube_exists_form_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, N]) -> Bool) -> Bool, cube_dissection(D) && (∀ x : Cart[Real, N], ∀ e : Real, IN(interval([(x, x + op_pct(e, vec(1)))]), D) && (P : ((Cart[Real, N]) -> Bool) -> Bool)(interval([(x, x + op_pct(e, vec(1)))])) → (R : (Cart[Real, N], Real) -> Bool)(x, e)) → (∃ j : (Cart[Real, N]) -> Bool, IN(j, D) && P(j)) → (∃ x : Cart[Real, N], ∃ e : Real, R(x, e))"), t113))
+  thm_store.set("CUBE_EXISTS_FORM", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, N]) -> Bool) -> Bool, cube_dissection(D) && (∀ x : Cart[Real, N], ∀ e : Real, IN(interval([(x, x + op_pct(e, vec(1)))]), D) && (P : ((Cart[Real, N]) -> Bool) -> Bool)(interval([(x, x + op_pct(e, vec(1)))])) → (R : (Cart[Real, N], Real) -> Bool)(x, e)) → (∃ j : (Cart[Real, N]) -> Bool, IN(j, D) && P(j)) → (∃ x : Cart[Real, N], ∃ e : Real, R(x, e))"), t113))
 }
-
-///|
-let cube_exists_form_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_EXISTS_FORM")
 
 ///|
 /// `CUBE_EXISTS_FORM`
 pub fn cube_exists_form() -> @kernel.Thm {
-  cube_exists_form_c.get()
+  thm_store.get("CUBE_EXISTS_FORM")
 }
 
 ///|
@@ -683,16 +650,13 @@ fn step_14() -> Unit raise {
     }
   })
   let t356 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t123), t125), t127), t134), t143), t144), @tactics.disch_tac), t145), t147), t151), t152), t153), t154), t155), @tactics.strip_tac), t156), @tactics.strip_tac), t157), t173), t178), t179), @tactics.ants_tac), t181), t182), @tactics.strip_tac), t186), t273), t274), t278), t279), t280), @tactics.strip_tac), t287), t288), t295), t351), t352), t353), t354), t355), @calc_rat.asm_real_arith_tac)
-  square_dissection_nonedge_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 2]) -> Bool) -> Bool, ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ j : (Cart[Real, 2]) -> Bool, cube_dissection(D) && UNIONS(D) == interval([(a, b)]) && IN(j, D) && (∀ j' : (Cart[Real, 2]) -> Bool, IN(j', D) && !(j' == j) → interval_length(j) < interval_length(j')) → j == interval([(a, b)]) || SUBSET(j, interval((a, b)))"), t356))
+  thm_store.set("SQUARE_DISSECTION_NONEDGE", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 2]) -> Bool) -> Bool, ∀ a : Cart[Real, 2], ∀ b : Cart[Real, 2], ∀ j : (Cart[Real, 2]) -> Bool, cube_dissection(D) && UNIONS(D) == interval([(a, b)]) && IN(j, D) && (∀ j' : (Cart[Real, 2]) -> Bool, IN(j', D) && !(j' == j) → interval_length(j) < interval_length(j')) → j == interval([(a, b)]) || SUBSET(j, interval((a, b)))"), t356))
 }
-
-///|
-let square_dissection_nonedge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQUARE_DISSECTION_NONEDGE")
 
 ///|
 /// `SQUARE_DISSECTION_NONEDGE`
 pub fn square_dissection_nonedge() -> @kernel.Thm {
-  square_dissection_nonedge_c.get()
+  thm_store.get("SQUARE_DISSECTION_NONEDGE")
 }
 
 ///|
@@ -731,31 +695,25 @@ fn step_15() -> Unit raise {
   let t358 = @simp.asm_simp_tac(@list.List([@sets.finite_image(), @sets.image_eq_empty()]))
   let t357 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("IMAGE((f : (A) -> Real), (s : (A) -> Bool))"), @sets.inf_finite_lemma()))
   let t385 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t357), t358), t359), t360), t361), t362), t363), t364), @tactics.strip_tac), t365), @tactics.conj_tac), t384)
-  finite_pairwise_minimum_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && pairwise((x : A) => (y : A) => !(f(x) == f(y)), s) → (∃ x : A, IN(x, s) && (∀ y : A, IN(y, s) && !(y == x) → f(x) < f(y)))"), t385))
+  thm_store.set("FINITE_PAIRWISE_MINIMUM", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ s : (A) -> Bool, FINITE(s) && !(s == {}) && pairwise((x : A) => (y : A) => !(f(x) == f(y)), s) → (∃ x : A, IN(x, s) && (∀ y : A, IN(y, s) && !(y == x) → f(x) < f(y)))"), t385))
 }
-
-///|
-let finite_pairwise_minimum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_PAIRWISE_MINIMUM")
 
 ///|
 /// `FINITE_PAIRWISE_MINIMUM`
 pub fn finite_pairwise_minimum() -> @kernel.Thm {
-  finite_pairwise_minimum_c.get()
+  thm_store.get("FINITE_PAIRWISE_MINIMUM")
 }
 
 ///|
 /// valley
 fn step_16() -> Unit raise {
-  valley_c.set(@pair.new_definition(@term_syntax.parse_term("(valley : (((Cart[Real, 3]) -> Bool) -> Bool, (Cart[Real, 3]) -> Bool) -> Bool)((D : ((Cart[Real, 3]) -> Bool) -> Bool), (v : (Cart[Real, 3]) -> Bool)) == (cube(v) && (∀ z : Cart[Real, 3], op_dollar(z, 1) == op_dollar(interval_upperbound(v), 1) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3) → (∃ k : (Cart[Real, 3]) -> Bool, IN(k, D) && IN(z, k) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1))) && (∀ k : (Cart[Real, 3]) -> Bool, IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → op_dollar(interval_lowerbound(v), 2) <= op_dollar(interval_lowerbound(k), 2) && op_dollar(interval_upperbound(k), 2) <= op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) <= op_dollar(interval_lowerbound(k), 3) && op_dollar(interval_upperbound(k), 3) <= op_dollar(interval_upperbound(v), 3)) && (∀ k : (Cart[Real, 3]) -> Bool, IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(v)))")))
+  thm_store.set("valley", @pair.new_definition(@term_syntax.parse_term("(valley : (((Cart[Real, 3]) -> Bool) -> Bool, (Cart[Real, 3]) -> Bool) -> Bool)((D : ((Cart[Real, 3]) -> Bool) -> Bool), (v : (Cart[Real, 3]) -> Bool)) == (cube(v) && (∀ z : Cart[Real, 3], op_dollar(z, 1) == op_dollar(interval_upperbound(v), 1) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3) → (∃ k : (Cart[Real, 3]) -> Bool, IN(k, D) && IN(z, k) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1))) && (∀ k : (Cart[Real, 3]) -> Bool, IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → op_dollar(interval_lowerbound(v), 2) <= op_dollar(interval_lowerbound(k), 2) && op_dollar(interval_upperbound(k), 2) <= op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) <= op_dollar(interval_lowerbound(k), 3) && op_dollar(interval_upperbound(k), 3) <= op_dollar(interval_upperbound(v), 3)) && (∀ k : (Cart[Real, 3]) -> Bool, IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(v)))")))
 }
-
-///|
-let valley_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("valley")
 
 ///|
 /// `valley`
 pub fn valley() -> @kernel.Thm {
-  valley_c.get()
+  thm_store.get("valley")
 }
 
 ///|
@@ -793,16 +751,13 @@ fn step_17() -> Unit raise {
     x386
   }, @list.List([@sets.extension()]))
   let t410 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t387), t388), t389), @tactics.eq_tac), t409)
-  division_whole_is_singleton_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ b : Cart[Real, 3], division_of(D, interval([(a, b)])) && (∀ k : (Cart[Real, 3]) -> Bool, IN(k, D) → cube(k)) && IN(interval([(a, b)]), D) → D == {interval([(a, b)])}"), t410))
+  thm_store.set("DIVISION_WHOLE_IS_SINGLETON", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ b : Cart[Real, 3], division_of(D, interval([(a, b)])) && (∀ k : (Cart[Real, 3]) -> Bool, IN(k, D) → cube(k)) && IN(interval([(a, b)]), D) → D == {interval([(a, b)])}"), t410))
 }
-
-///|
-let division_whole_is_singleton_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVISION_WHOLE_IS_SINGLETON")
 
 ///|
 /// `DIVISION_WHOLE_IS_SINGLETON`
 pub fn division_whole_is_singleton() -> @kernel.Thm {
-  division_whole_is_singleton_c.get()
+  thm_store.get("DIVISION_WHOLE_IS_SINGLETON")
 }
 
 ///|
@@ -950,16 +905,13 @@ fn step_18() -> Unit raise {
   let t412 = meson_assume_tac(@list.List([cube_dissection()]), @term_syntax.parse_term("division_of((D : ((Cart[Real, 3]) -> Bool) -> Bool), interval([((a : Cart[Real, 3]), a + op_pct((d : Real), vec(1)))]))"))
   let t411 = @simp.rewrite_tac(@list.List([valley()]))
   let t528 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t411), t412), t416), t419), t420), t428), t429), t430), t527)
-  valley_initial_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && !(D == {interval([(a, a + op_pct(d, vec(1)))])}) → valley(D, interval([(a - op_pct(d, basis(1)), a - op_pct(d, basis(1)) + op_pct(d, vec(1)))]))"), t528))
+  thm_store.set("VALLEY_INITIAL", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && !(D == {interval([(a, a + op_pct(d, vec(1)))])}) → valley(D, interval([(a - op_pct(d, basis(1)), a - op_pct(d, basis(1)) + op_pct(d, vec(1)))]))"), t528))
 }
-
-///|
-let valley_initial_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALLEY_INITIAL")
 
 ///|
 /// `VALLEY_INITIAL`
 pub fn valley_initial() -> @kernel.Thm {
-  valley_initial_c.get()
+  thm_store.get("VALLEY_INITIAL")
 }
 
 ///|
@@ -994,16 +946,13 @@ fn step_19() -> Unit raise {
   let t530 = @list.List([@meson.asm_meson_tac(@list.List([@integration.division_of()])), @tactics.all_tac])
   let t529 = @tactics.subgoal_then(@term_syntax.parse_term("∃ u : Cart[Real, 3], ∃ v : Cart[Real, 3], (k : (Cart[Real, 3]) -> Bool) == interval([(u, v)]) && !(interval([(u, v)]) == {})"), @tactics.strip_assume_tac)
   let t553 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t529), t530), t531), t532), t533), t534), t535), t539), t540), t551), t552), @calc_rat.real_arith_tac)
-  division_face_lowerbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, ∀ j : (Cart[Real, 3]) -> Bool, ∀ x : Cart[Real, 3], division_of(D, UNIONS(D)) && !(interior(k) == {}) && !(interior(j) == {}) && IN(k, D) && IN(j, D) && !(j == k) && IN(x, k) && IN(x, j) && op_dollar(x, 1) == op_dollar(interval_upperbound(k), 1) && op_dollar(interval_lowerbound(k), 2) < op_dollar(x, 2) && op_dollar(x, 2) < op_dollar(interval_upperbound(k), 2) && op_dollar(interval_lowerbound(k), 3) < op_dollar(x, 3) && op_dollar(x, 3) < op_dollar(interval_upperbound(k), 3) → op_dollar(interval_lowerbound(j), 1) == op_dollar(interval_upperbound(k), 1)"), t553))
+  thm_store.set("DIVISION_FACE_LOWERBOUND", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, ∀ j : (Cart[Real, 3]) -> Bool, ∀ x : Cart[Real, 3], division_of(D, UNIONS(D)) && !(interior(k) == {}) && !(interior(j) == {}) && IN(k, D) && IN(j, D) && !(j == k) && IN(x, k) && IN(x, j) && op_dollar(x, 1) == op_dollar(interval_upperbound(k), 1) && op_dollar(interval_lowerbound(k), 2) < op_dollar(x, 2) && op_dollar(x, 2) < op_dollar(interval_upperbound(k), 2) && op_dollar(interval_lowerbound(k), 3) < op_dollar(x, 3) && op_dollar(x, 3) < op_dollar(interval_upperbound(k), 3) → op_dollar(interval_lowerbound(j), 1) == op_dollar(interval_upperbound(k), 1)"), t553))
 }
-
-///|
-let division_face_lowerbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DIVISION_FACE_LOWERBOUND")
 
 ///|
 /// `DIVISION_FACE_LOWERBOUND`
 pub fn division_face_lowerbound() -> @kernel.Thm {
-  division_face_lowerbound_c.get()
+  thm_store.get("DIVISION_FACE_LOWERBOUND")
 }
 
 ///|
@@ -1450,16 +1399,13 @@ fn step_21() -> Unit raise {
     @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.label_tac("vcub", @bool.conjunct1(th_p)), t574), t575), t576)
   })
   let t899 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t577), t578), t579), t580), t581), t582), t583), t584), t585), t586), t587), t591), t593), t594), t604), t608), t618), t619), t620), t621), t622), t868), t872), @tactics.ants_tac), t874), t875), t898)
-  valley_face_interior_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) && IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) && (∀ j' : (Cart[Real, 3]) -> Bool, IN(j', D) && !(j' == k) && op_dollar(interval_lowerbound(j'), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, j') && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(j')) → op_dollar(interval_lowerbound(v), 2) < op_dollar(interval_lowerbound(k), 2) && op_dollar(interval_upperbound(k), 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(interval_lowerbound(k), 3) && op_dollar(interval_upperbound(k), 3) < op_dollar(interval_upperbound(v), 3)"), t899))
+  thm_store.set("VALLEY_FACE_INTERIOR", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) && IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) && (∀ j' : (Cart[Real, 3]) -> Bool, IN(j', D) && !(j' == k) && op_dollar(interval_lowerbound(j'), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, j') && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(j')) → op_dollar(interval_lowerbound(v), 2) < op_dollar(interval_lowerbound(k), 2) && op_dollar(interval_upperbound(k), 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(interval_lowerbound(k), 3) && op_dollar(interval_upperbound(k), 3) < op_dollar(interval_upperbound(v), 3)"), t899))
 }
-
-///|
-let valley_face_interior_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALLEY_FACE_INTERIOR")
 
 ///|
 /// `VALLEY_FACE_INTERIOR`
 pub fn valley_face_interior() -> @kernel.Thm {
-  valley_face_interior_c.get()
+  thm_store.get("VALLEY_FACE_INTERIOR")
 }
 
 ///|
@@ -1485,16 +1431,13 @@ fn step_22() -> Unit raise {
     }
   })
   let t914 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t903), t905), t911), t912), t913)
-  real_open_interval_avoid_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, ∀ a : Real, ∀ b : Real, FINITE(s) && a < b → (∃ x : Real, a < x && x < b && !IN(x, s))"), t914))
+  thm_store.set("REAL_OPEN_INTERVAL_AVOID_FINITE", @tactics.prove(@term_syntax.parse_term("∀ s : (Real) -> Bool, ∀ a : Real, ∀ b : Real, FINITE(s) && a < b → (∃ x : Real, a < x && x < b && !IN(x, s))"), t914))
 }
-
-///|
-let real_open_interval_avoid_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_OPEN_INTERVAL_AVOID_FINITE")
 
 ///|
 /// `REAL_OPEN_INTERVAL_AVOID_FINITE`
 pub fn real_open_interval_avoid_finite() -> @kernel.Thm {
-  real_open_interval_avoid_finite_c.get()
+  thm_store.get("REAL_OPEN_INTERVAL_AVOID_FINITE")
 }
 
 ///|
@@ -1784,16 +1727,13 @@ fn step_24() -> Unit raise {
   let t1053 = @term_syntax.parse_term("(a : Cart[Real, 3])")
   let t1054 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(D : ((Cart[Real, 3]) -> Bool) -> Bool)"), t1053, t1052, t1051, t1050]), valley_face_interior()))
   let t1124 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1054), @tactics.ants_tac), t1056), @tactics.strip_tac), t1057), t1058), t1059), t1060), t1061), t1062), t1063), t1064), t1065), t1066), t1067), t1068), t1069), t1070), t1071), t1072), t1073), t1074), t1075), t1079), t1080), t1081), t1089), t1090), t1093), t1097), t1098), t1099), t1123)
-  valley_descent_containment_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, ∀ j : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) && IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) && (∀ j' : (Cart[Real, 3]) -> Bool, IN(j', D) && !(j' == k) && op_dollar(interval_lowerbound(j'), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, j') && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(j')) && IN(j, D) && op_dollar(interval_lowerbound(j), 1) == op_dollar(interval_upperbound(k), 1) && (∃ z : Cart[Real, 3], IN(z, j) && op_dollar(interval_lowerbound(k), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(k), 2) && op_dollar(interval_lowerbound(k), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(k), 3)) → op_dollar(interval_lowerbound(k), 2) <= op_dollar(interval_lowerbound(j), 2) && op_dollar(interval_upperbound(j), 2) <= op_dollar(interval_upperbound(k), 2) && op_dollar(interval_lowerbound(k), 3) <= op_dollar(interval_lowerbound(j), 3) && op_dollar(interval_upperbound(j), 3) <= op_dollar(interval_upperbound(k), 3)"), t1124))
+  thm_store.set("VALLEY_DESCENT_CONTAINMENT", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, ∀ j : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) && IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) && (∀ j' : (Cart[Real, 3]) -> Bool, IN(j', D) && !(j' == k) && op_dollar(interval_lowerbound(j'), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, j') && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(j')) && IN(j, D) && op_dollar(interval_lowerbound(j), 1) == op_dollar(interval_upperbound(k), 1) && (∃ z : Cart[Real, 3], IN(z, j) && op_dollar(interval_lowerbound(k), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(k), 2) && op_dollar(interval_lowerbound(k), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(k), 3)) → op_dollar(interval_lowerbound(k), 2) <= op_dollar(interval_lowerbound(j), 2) && op_dollar(interval_upperbound(j), 2) <= op_dollar(interval_upperbound(k), 2) && op_dollar(interval_lowerbound(k), 3) <= op_dollar(interval_lowerbound(j), 3) && op_dollar(interval_upperbound(j), 3) <= op_dollar(interval_upperbound(k), 3)"), t1124))
 }
-
-///|
-let valley_descent_containment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALLEY_DESCENT_CONTAINMENT")
 
 ///|
 /// `VALLEY_DESCENT_CONTAINMENT`
 pub fn valley_descent_containment() -> @kernel.Thm {
-  valley_descent_containment_c.get()
+  thm_store.get("VALLEY_DESCENT_CONTAINMENT")
 }
 
 ///|
@@ -1846,16 +1786,13 @@ fn step_25() -> Unit raise {
   let t1132 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(D : ((Cart[Real, 3]) -> Bool) -> Bool)"), t1129, t1128, t1127, t1126]), valley_face_interior())), t1130), t1131), @tactics.all_tac])
   let t1125 = @tactics.subgoal_then(@term_syntax.parse_term("op_dollar(interval_lowerbound((v : (Cart[Real, 3]) -> Bool)), 2) < op_dollar(interval_lowerbound((k : (Cart[Real, 3]) -> Bool)), 2) && op_dollar(interval_upperbound(k), 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(interval_lowerbound(k), 3) && op_dollar(interval_upperbound(k), 3) < op_dollar(interval_upperbound(v), 3)"), @tactics.strip_assume_tac)
   let t1167 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1125), t1132), t1133), t1134), t1135), @list.List([cube_bounds_tac, @tactics.all_tac])), t1136), t1140), t1146), t1147), t1159), t1160), t1161), t1162), t1163), @tactics.conj_tac), t1166)
-  valley_face_exists_another_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) && IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) && (∀ j' : (Cart[Real, 3]) -> Bool, IN(j', D) && !(j' == k) && op_dollar(interval_lowerbound(j'), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, j') && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(j')) → (∃ j0 : (Cart[Real, 3]) -> Bool, IN(j0, D) && !(j0 == k) && op_dollar(interval_lowerbound(j0), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z' : Cart[Real, 3], IN(z', j0) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z', 2) && op_dollar(z', 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z', 3) && op_dollar(z', 3) < op_dollar(interval_upperbound(v), 3)))"), t1167))
+  thm_store.set("VALLEY_FACE_EXISTS_ANOTHER", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, ∀ k : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) && IN(k, D) && op_dollar(interval_lowerbound(k), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, k) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) && (∀ j' : (Cart[Real, 3]) -> Bool, IN(j', D) && !(j' == k) && op_dollar(interval_lowerbound(j'), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z : Cart[Real, 3], IN(z, j') && op_dollar(interval_lowerbound(v), 2) < op_dollar(z, 2) && op_dollar(z, 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z, 3) && op_dollar(z, 3) < op_dollar(interval_upperbound(v), 3)) → interval_length(k) < interval_length(j')) → (∃ j0 : (Cart[Real, 3]) -> Bool, IN(j0, D) && !(j0 == k) && op_dollar(interval_lowerbound(j0), 1) == op_dollar(interval_upperbound(v), 1) && (∃ z' : Cart[Real, 3], IN(z', j0) && op_dollar(interval_lowerbound(v), 2) < op_dollar(z', 2) && op_dollar(z', 2) < op_dollar(interval_upperbound(v), 2) && op_dollar(interval_lowerbound(v), 3) < op_dollar(z', 3) && op_dollar(z', 3) < op_dollar(interval_upperbound(v), 3)))"), t1167))
 }
-
-///|
-let valley_face_exists_another_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALLEY_FACE_EXISTS_ANOTHER")
 
 ///|
 /// `VALLEY_FACE_EXISTS_ANOTHER`
 pub fn valley_face_exists_another() -> @kernel.Thm {
-  valley_face_exists_another_c.get()
+  thm_store.get("VALLEY_FACE_EXISTS_ANOTHER")
 }
 
 ///|
@@ -2143,16 +2080,13 @@ fn step_26() -> Unit raise {
   let t1169 = meson_assume_tac(@list.List([@integration.division_of()]), @term_syntax.parse_term("FINITE((D : ((Cart[Real, 3]) -> Bool) -> Bool))"))
   let t1168 = meson_assume_tac(@list.List([cube_dissection()]), @term_syntax.parse_term("division_of((D : ((Cart[Real, 3]) -> Bool) -> Bool), UNIONS(D))"))
   let t1401 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1168), t1169), t1170), t1171), t1212), t1213), t1215), @tactics.ants_tac), t1227), t1228), t1229), t1233), t1234), t1235), t1236), t1237), t1238), t1239), t1240), t1400)
-  valley_descent_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) → (∃ k : (Cart[Real, 3]) -> Bool, IN(k, D) && interval_length(k) < interval_length(v) && valley(D, k))"), t1401))
+  thm_store.set("VALLEY_DESCENT", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) → (∃ k : (Cart[Real, 3]) -> Bool, IN(k, D) && interval_length(k) < interval_length(v) && valley(D, k))"), t1401))
 }
-
-///|
-let valley_descent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALLEY_DESCENT")
 
 ///|
 /// `VALLEY_DESCENT`
 pub fn valley_descent() -> @kernel.Thm {
-  valley_descent_c.get()
+  thm_store.get("VALLEY_DESCENT")
 }
 
 ///|
@@ -2229,16 +2163,13 @@ fn step_27() -> Unit raise {
   let t1403 = meson_assume_tac(@list.List([@integration.division_of()]), @term_syntax.parse_term("FINITE((D : ((Cart[Real, 3]) -> Bool) -> Bool))"))
   let t1402 = meson_assume_tac(@list.List([cube_dissection()]), @term_syntax.parse_term("division_of((D : ((Cart[Real, 3]) -> Bool) -> Bool), UNIONS(D))"))
   let t1459 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1402), t1403), t1406), t1407), t1408), @tactics.disch_tac), t1409), @tactics.strip_tac), t1413), t1414), t1415), t1422), @tactics.ants_tac), t1458)
-  valley_impossible_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) → false"), t1459))
+  thm_store.set("VALLEY_IMPOSSIBLE", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, ∀ a : Cart[Real, 3], ∀ d : Real, ∀ v : (Cart[Real, 3]) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) && valley(D, v) → false"), t1459))
 }
-
-///|
-let valley_impossible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALLEY_IMPOSSIBLE")
 
 ///|
 /// `VALLEY_IMPOSSIBLE`
 pub fn valley_impossible() -> @kernel.Thm {
-  valley_impossible_c.get()
+  thm_store.get("VALLEY_IMPOSSIBLE")
 }
 
 ///|
@@ -2255,16 +2186,13 @@ fn step_28() -> Unit raise {
   let t1461 = @simp.asm_rewrite_tac(@list.List([]))
   let t1460 = @class.asm_cases_tac(@term_syntax.parse_term("(D : ((Cart[Real, 3]) -> Bool) -> Bool) == {interval([((a : Cart[Real, 3]), a + op_pct((d : Real), vec(1)))])}"))
   let t1470 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1460), t1461), t1465), @tactics.ants_tac), t1469)
-  only_trivial_cube_dissection_cube_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 3], ∀ d : Real, ∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) → D == {interval([(a, a + op_pct(d, vec(1)))])}"), t1470))
+  thm_store.set("ONLY_TRIVIAL_CUBE_DISSECTION_CUBE", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, 3], ∀ d : Real, ∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, real_of_num(0) < d && cube_dissection(D) && UNIONS(D) == interval([(a, a + op_pct(d, vec(1)))]) → D == {interval([(a, a + op_pct(d, vec(1)))])}"), t1470))
 }
-
-///|
-let only_trivial_cube_dissection_cube_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONLY_TRIVIAL_CUBE_DISSECTION_CUBE")
 
 ///|
 /// `ONLY_TRIVIAL_CUBE_DISSECTION_CUBE`
 pub fn only_trivial_cube_dissection_cube() -> @kernel.Thm {
-  only_trivial_cube_dissection_cube_c.get()
+  thm_store.get("ONLY_TRIVIAL_CUBE_DISSECTION_CUBE")
 }
 
 ///|
@@ -2281,16 +2209,13 @@ fn step_29() -> Unit raise {
     }
   }, @tactics.x_choose_then(@term_syntax.parse_term("(a : Cart[Real, 3])"))(t1474)))
   let t1479 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([cube()]))), t1475), t1476), t1477), t1478)
-  only_trivial_cube_dissection_c.set(@tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, cube_dissection(D) && cube(UNIONS(D)) → D == {UNIONS(D)}"), t1479))
+  thm_store.set("ONLY_TRIVIAL_CUBE_DISSECTION", @tactics.prove(@term_syntax.parse_term("∀ D : ((Cart[Real, 3]) -> Bool) -> Bool, cube_dissection(D) && cube(UNIONS(D)) → D == {UNIONS(D)}"), t1479))
 }
-
-///|
-let only_trivial_cube_dissection_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ONLY_TRIVIAL_CUBE_DISSECTION")
 
 ///|
 /// `ONLY_TRIVIAL_CUBE_DISSECTION`
 pub fn only_trivial_cube_dissection() -> @kernel.Thm {
-  only_trivial_cube_dissection_c.get()
+  thm_store.get("ONLY_TRIVIAL_CUBE_DISSECTION")
 }
 
 ///|

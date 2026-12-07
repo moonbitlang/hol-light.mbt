@@ -1,6 +1,9 @@
 // Translated from upstream Library/calc_real.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/calc_real")
+
+///|
 /// REAL_SUB_SUM0
 fn step_1() -> Unit raise {
   let t1 = @simp.asm_rewrite_tac(@list.List([@analysis.sum()]))
@@ -20,7 +23,7 @@ fn step_1() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  real_sub_sum0_c.set(
+  thm_store.set("REAL_SUB_SUM0",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ m : Num, sum((0, m), x) - sum((0, m), y) == sum((0, m), (i : Num) => x(i) - y(i))"),
       t2,
@@ -29,12 +32,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let real_sub_sum0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_SUB_SUM0")
-
-///|
 /// `REAL_SUB_SUM0`
 pub fn real_sub_sum0() -> @kernel.Thm {
-  real_sub_sum0_c.get()
+  thm_store.get("REAL_SUB_SUM0")
 }
 
 ///|
@@ -50,7 +50,7 @@ fn step_2() -> Unit raise {
       ]),
     ),
   )
-  real_mul_rsum0_c.set(
+  thm_store.set("REAL_MUL_RSUM0",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ c : Real, ∀ x : (Num) -> Real, c * sum((0, m), x) == sum((0, m), (i : Num) => c * x(i))"),
       t3,
@@ -59,12 +59,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let real_mul_rsum0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_RSUM0")
-
-///|
 /// `REAL_MUL_RSUM0`
 pub fn real_mul_rsum0() -> @kernel.Thm {
-  real_mul_rsum0_c.get()
+  thm_store.get("REAL_MUL_RSUM0")
 }
 
 ///|
@@ -77,7 +74,7 @@ fn step_3() -> Unit raise {
       @calc_int.real_abs_num(),
     ]),
   )
-  real_abs_lemma_c.set(
+  thm_store.set("REAL_ABS_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ b : Real, ∀ n : Num, pow(real_of_num(a), n) * abs(b) == abs(pow(real_of_num(a), n) * b)"),
       t4,
@@ -86,12 +83,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let real_abs_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_ABS_LEMMA")
-
-///|
 /// `REAL_ABS_LEMMA`
 pub fn real_abs_lemma() -> @kernel.Thm {
-  real_abs_lemma_c.get()
+  thm_store.get("REAL_ABS_LEMMA")
 }
 
 ///|
@@ -100,26 +94,21 @@ fn step_4() -> Unit raise {
   let t5 = @simp.rewrite_tac(
     @list.List([@real.real_abs_mul(), @calc_int.real_abs_num()]),
   )
-  real_abs_lemma1_c.set(
+  thm_store.set("REAL_ABS_LEMMA1",
     @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Real, real_of_num(a) * abs(b) == abs(real_of_num(a) * b)"), t5),
   )
 }
 
 ///|
-let real_abs_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_ABS_LEMMA1",
-)
-
-///|
 /// `REAL_ABS_LEMMA1`
 pub fn real_abs_lemma1() -> @kernel.Thm {
-  real_abs_lemma1_c.get()
+  thm_store.get("REAL_ABS_LEMMA1")
 }
 
 ///|
 /// REAL_ABS_TRIANGLE_LEMMA
 fn step_5() -> Unit raise {
-  real_abs_triangle_lemma_c.set(
+  thm_store.set("REAL_ABS_TRIANGLE_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ u : Real, ∀ x : Real, ∀ y : Real, ∀ z : Real, abs(x - y) + abs(z - x) < u → abs(z - y) < u"),
       @calc_rat.real_arith_tac,
@@ -128,14 +117,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let real_abs_triangle_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_ABS_TRIANGLE_LEMMA",
-)
-
-///|
 /// `REAL_ABS_TRIANGLE_LEMMA`
 pub fn real_abs_triangle_lemma() -> @kernel.Thm {
-  real_abs_triangle_lemma_c.get()
+  thm_store.get("REAL_ABS_TRIANGLE_LEMMA")
 }
 
 ///|
@@ -270,7 +254,7 @@ fn step_6() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  real_mono_pow2_c.set(
+  thm_store.set("REAL_MONO_POW2",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → pow(real_of_num(2), m) <= pow(real_of_num(2), n)"),
       t19,
@@ -279,12 +263,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let real_mono_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MONO_POW2")
-
-///|
 /// `REAL_MONO_POW2`
 pub fn real_mono_pow2() -> @kernel.Thm {
-  real_mono_pow2_c.get()
+  thm_store.get("REAL_MONO_POW2")
 }
 
 ///|
@@ -301,7 +282,7 @@ fn step_7() -> Unit raise {
       ]),
     ),
   )
-  real_le_suc_pow2_c.set(
+  thm_store.set("REAL_LE_SUC_POW2",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, pow(real_of_num(2), m) + real_of_num(1) <= pow(real_of_num(2), SUC(m))"),
       t20,
@@ -310,14 +291,9 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let real_le_suc_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_LE_SUC_POW2",
-)
-
-///|
 /// `REAL_LE_SUC_POW2`
 pub fn real_le_suc_pow2() -> @kernel.Thm {
-  real_le_suc_pow2_c.get()
+  thm_store.get("REAL_LE_SUC_POW2")
 }
 
 ///|
@@ -554,7 +530,7 @@ fn step_8() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  real_oppsign_lemma_c.set(
+  thm_store.set("REAL_OPPSIGN_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ y : Real, (x * y < real_of_num(0)) == (x < real_of_num(0) && real_of_num(0) < y || real_of_num(0) < x && y < real_of_num(0))"),
       t43,
@@ -563,14 +539,9 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let real_oppsign_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_OPPSIGN_LEMMA",
-)
-
-///|
 /// `REAL_OPPSIGN_LEMMA`
 pub fn real_oppsign_lemma() -> @kernel.Thm {
-  real_oppsign_lemma_c.get()
+  thm_store.get("REAL_OPPSIGN_LEMMA")
 }
 
 ///|
@@ -582,7 +553,7 @@ fn step_9() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  real_oppsign_c.set(
+  thm_store.set("REAL_OPPSIGN",
     @tactics.prove(
       @term_syntax.parse_term("((real_of_num(0) < (x : Real) → real_of_num(0) <= (y : Real)) && (x < real_of_num(0) → y <= real_of_num(0))) == (real_of_num(0) <= x * y)"),
       t44,
@@ -591,12 +562,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let real_oppsign_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_OPPSIGN")
-
-///|
 /// `REAL_OPPSIGN`
 pub fn real_oppsign() -> @kernel.Thm {
-  real_oppsign_c.get()
+  thm_store.get("REAL_OPPSIGN")
 }
 
 ///|
@@ -892,7 +860,7 @@ fn step_10() -> Unit raise {
     ),
     t82,
   )
-  real_ndiv_lemma1a_c.set(
+  thm_store.set("REAL_NDIV_LEMMA1a",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ m : Num, ∀ n : Num, real_of_num(2) * abs(pow(real_of_num(2), m) * real_of_num(a) - pow(real_of_num(2), m + n)) <= pow(real_of_num(2), m) → real_of_num(a) == pow(real_of_num(2), n)"),
       t83,
@@ -901,14 +869,9 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let real_ndiv_lemma1a_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_NDIV_LEMMA1a",
-)
-
-///|
 /// `REAL_NDIV_LEMMA1a`
 pub fn real_ndiv_lemma1a() -> @kernel.Thm {
-  real_ndiv_lemma1a_c.get()
+  thm_store.get("REAL_NDIV_LEMMA1a")
 }
 
 ///|
@@ -1066,7 +1029,7 @@ fn step_11() -> Unit raise {
     ),
     t109,
   )
-  real_ndiv_lemma1b_c.set(
+  thm_store.set("REAL_NDIV_LEMMA1b",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Num, ∀ m : Num, ∀ n : Num, !(real_of_num(2) * abs(-(pow(real_of_num(2), m) * real_of_num(a)) - pow(real_of_num(2), m + n)) <= pow(real_of_num(2), m))"),
       t110,
@@ -1075,14 +1038,9 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let real_ndiv_lemma1b_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_NDIV_LEMMA1b",
-)
-
-///|
 /// `REAL_NDIV_LEMMA1b`
 pub fn real_ndiv_lemma1b() -> @kernel.Thm {
-  real_ndiv_lemma1b_c.get()
+  thm_store.get("REAL_NDIV_LEMMA1b")
 }
 
 ///|
@@ -1385,7 +1343,7 @@ fn step_12() -> Unit raise {
     ),
     t136,
   )
-  real_ndiv_lemma2_c.set(
+  thm_store.set("REAL_NDIV_LEMMA2",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ m : Num, ∀ n : Num, (∃ k : Num, b == real_of_num(k) || b == -real_of_num(k)) && abs(a) == pow(real_of_num(2), m) && real_of_num(2) * abs(a * b - pow(real_of_num(2), m + n)) <= abs(a) → a * b == pow(real_of_num(2), m + n)"),
       t137,
@@ -1394,14 +1352,9 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let real_ndiv_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_NDIV_LEMMA2",
-)
-
-///|
 /// `REAL_NDIV_LEMMA2`
 pub fn real_ndiv_lemma2() -> @kernel.Thm {
-  real_ndiv_lemma2_c.get()
+  thm_store.get("REAL_NDIV_LEMMA2")
 }
 
 ///|
@@ -1581,7 +1534,7 @@ fn step_13() -> Unit raise {
     ),
     t152,
   )
-  real_ndiv_lemma3_c.set(
+  thm_store.set("REAL_NDIV_LEMMA3",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ m : Num, ∀ n : Num, m <= n && (∃ k : Num, b == real_of_num(k) || b == -real_of_num(k)) && abs(a) == pow(real_of_num(2), m) && real_of_num(2) * abs(a * b - pow(real_of_num(2), n)) <= abs(a) → a * b == pow(real_of_num(2), n)"),
       t153,
@@ -1590,14 +1543,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let real_ndiv_lemma3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REAL_NDIV_LEMMA3",
-)
-
-///|
 /// `REAL_NDIV_LEMMA3`
 pub fn real_ndiv_lemma3() -> @kernel.Thm {
-  real_ndiv_lemma3_c.get()
+  thm_store.get("REAL_NDIV_LEMMA3")
 }
 
 ///|
@@ -1903,7 +1851,7 @@ fn step_15() -> Unit raise {
     ),
     t192,
   )
-  realcalc_downgrade_c.set(
+  thm_store.set("REALCALC_DOWNGRADE",
     @tactics.prove(
       @term_syntax.parse_term("SUC((d0 : Num)) == (d : Num) → (n : Num) + d == (n0 : Num) → abs((a : Real) - pow(real_of_num(2), n0) * (x : Real)) < real_of_num(1) → abs(pow(real_of_num(2), d) * (b : Real) - a) <= pow(real_of_num(2), d0) → abs(b - pow(real_of_num(2), n) * x) < real_of_num(1)"),
       t193,
@@ -1912,14 +1860,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let realcalc_downgrade_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REALCALC_DOWNGRADE",
-)
-
-///|
 /// `REALCALC_DOWNGRADE`
 pub fn realcalc_downgrade() -> @kernel.Thm {
-  realcalc_downgrade_c.get()
+  thm_store.get("REALCALC_DOWNGRADE")
 }
 
 ///|
@@ -1932,7 +1875,7 @@ fn step_16() -> Unit raise {
       @analysis.real_lt_01(),
     ]),
   )
-  realcalc_int_c.set(
+  thm_store.set("REALCALC_INT",
     @tactics.prove(
       @term_syntax.parse_term("abs(pow(real_of_num(2), (n : Num)) * (a : Real) - pow(real_of_num(2), n) * a) < real_of_num(1)"),
       t194,
@@ -1941,12 +1884,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let realcalc_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_INT")
-
-///|
 /// `REALCALC_INT`
 pub fn realcalc_int() -> @kernel.Thm {
-  realcalc_int_c.get()
+  thm_store.get("REALCALC_INT")
 }
 
 ///|
@@ -1961,7 +1901,7 @@ fn step_17() -> Unit raise {
     ),
     t195,
   )
-  realcalc_neg_c.set(
+  thm_store.set("REALCALC_NEG",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) → abs(-a - pow(real_of_num(2), n) * -x) < real_of_num(1)"),
       t196,
@@ -1970,12 +1910,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let realcalc_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_NEG")
-
-///|
 /// `REALCALC_NEG`
 pub fn realcalc_neg() -> @kernel.Thm {
-  realcalc_neg_c.get()
+  thm_store.get("REALCALC_NEG")
 }
 
 ///|
@@ -1997,7 +1934,7 @@ fn step_18() -> Unit raise {
     ),
     t199,
   )
-  realcalc_abs_c.set(
+  thm_store.set("REALCALC_ABS",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) → abs(abs(a) - pow(real_of_num(2), n) * abs(x)) < real_of_num(1)"),
       t200,
@@ -2006,12 +1943,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let realcalc_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_ABS")
-
-///|
 /// `REALCALC_ABS`
 pub fn realcalc_abs() -> @kernel.Thm {
-  realcalc_abs_c.get()
+  thm_store.get("REALCALC_ABS")
 }
 
 ///|
@@ -4417,7 +4351,7 @@ fn step_19() -> Unit raise {
     ),
     t559,
   )
-  realcalc_inv_lemma_c.set(
+  thm_store.set("REALCALC_INV_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("(∃ m : Num, (b : Real) == real_of_num(m) || b == -real_of_num(m)) && (∃ m : Num, (a : Real) == real_of_num(m) || a == -real_of_num(m)) && SUC((n : Num) + (k : Num)) <= 2 * (e : Num) && pow(real_of_num(2), e) <= abs(a) && abs(a - pow(real_of_num(2), k) * (x : Real)) < real_of_num(1) && real_of_num(2) * abs(a * b - pow(real_of_num(2), n + k)) <= abs(a) → abs(b - pow(real_of_num(2), n) * inv(x)) < real_of_num(1)"),
       t560,
@@ -4426,14 +4360,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let realcalc_inv_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "REALCALC_INV_LEMMA",
-)
-
-///|
 /// `REALCALC_INV_LEMMA`
 pub fn realcalc_inv_lemma() -> @kernel.Thm {
-  realcalc_inv_lemma_c.get()
+  thm_store.get("REALCALC_INV_LEMMA")
 }
 
 ///|
@@ -4445,7 +4374,7 @@ fn step_20() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.disch_tac), t561),
     t562,
   )
-  realcalc_inv_c.set(
+  thm_store.set("REALCALC_INV",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (k : Num)) * (x : Real)) < real_of_num(1) → (∃ m : Num, a == real_of_num(m) || a == -real_of_num(m)) → (∃ m : Num, (b : Real) == real_of_num(m) || b == -real_of_num(m)) → SUC((n : Num) + k) <= 2 * (e : Num) → pow(real_of_num(2), e) <= abs(a) → real_of_num(2) * abs(a * b - pow(real_of_num(2), n + k)) <= abs(a) → abs(b - pow(real_of_num(2), n) * inv(x)) < real_of_num(1)"),
       t563,
@@ -4454,12 +4383,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let realcalc_inv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_INV")
-
-///|
 /// `REALCALC_INV`
 pub fn realcalc_inv() -> @kernel.Thm {
-  realcalc_inv_c.get()
+  thm_store.get("REALCALC_INV")
 }
 
 ///|
@@ -4715,7 +4641,7 @@ fn step_21() -> Unit raise {
     ),
     t591,
   )
-  realcalc_add_c.set(
+  thm_store.set("REALCALC_ADD",
     @tactics.prove(
       @term_syntax.parse_term("(n : Num) + 2 == (n' : Num) → abs((a : Real) - pow(real_of_num(2), n') * (x : Real)) < real_of_num(1) → abs((b : Real) - pow(real_of_num(2), n') * (y : Real)) < real_of_num(1) → abs(real_of_num(4) * (c : Real) - (a + b)) <= real_of_num(2) → abs(c - pow(real_of_num(2), n) * (x + y)) < real_of_num(1)"),
       t592,
@@ -4724,12 +4650,9 @@ fn step_21() -> Unit raise {
 }
 
 ///|
-let realcalc_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_ADD")
-
-///|
 /// `REALCALC_ADD`
 pub fn realcalc_add() -> @kernel.Thm {
-  realcalc_add_c.get()
+  thm_store.get("REALCALC_ADD")
 }
 
 ///|
@@ -5276,7 +5199,7 @@ fn step_22() -> Unit raise {
     ),
     t665,
   )
-  realcalc_mul_c.set(
+  thm_store.set("REALCALC_MUL",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (k : Num)) * (x : Real)) < real_of_num(1) → abs((b : Real) - pow(real_of_num(2), (l : Num)) * (y : Real)) < real_of_num(1) → (n : Num) + (m : Num) == k + l → real_of_num(2) * (abs(a) + (abs(b) + real_of_num(1))) <= pow(real_of_num(2), m) → real_of_num(2) * abs(pow(real_of_num(2), m) * (c : Real) - a * b) <= pow(real_of_num(2), m) → abs(c - pow(real_of_num(2), n) * (x * y)) < real_of_num(1)"),
       t666,
@@ -5285,12 +5208,9 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let realcalc_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_MUL")
-
-///|
 /// `REALCALC_MUL`
 pub fn realcalc_mul() -> @kernel.Thm {
-  realcalc_mul_c.get()
+  thm_store.get("REALCALC_MUL")
 }
 
 ///|
@@ -5656,7 +5576,7 @@ fn step_23() -> Unit raise {
     ),
     t715,
   )
-  realcalc_sqrt_c.set(
+  thm_store.set("REALCALC_SQRT",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) → real_of_num(1) <= x → abs(pow((b : Real), 2) - pow(real_of_num(2), n) * a) <= b → abs(b - pow(real_of_num(2), n) * sqrt(x)) < real_of_num(1)"),
       t716,
@@ -5665,12 +5585,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let realcalc_sqrt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_SQRT")
-
-///|
 /// `REALCALC_SQRT`
 pub fn realcalc_sqrt() -> @kernel.Thm {
-  realcalc_sqrt_c.get()
+  thm_store.get("REALCALC_SQRT")
 }
 
 ///|
@@ -5987,7 +5904,7 @@ fn step_24() -> Unit raise {
     ),
     t746,
   )
-  step_lemma1_c.set(
+  thm_store.set("STEP_LEMMA1",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : Real, ∀ b : Real, ∀ c : Real, ∀ d : Real, ∀ x : Real, ∀ y : Real, abs(a - c) <= x && abs(b - d) <= y → abs(a * b - c * d) <= abs(c) * y + (abs(d) * x + x * y)"),
       t747,
@@ -5996,12 +5913,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let step_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_LEMMA1")
-
-///|
 /// `STEP_LEMMA1`
 pub fn step_lemma1() -> @kernel.Thm {
-  step_lemma1_c.get()
+  thm_store.get("STEP_LEMMA1")
 }
 
 ///|
@@ -6895,7 +6809,7 @@ fn step_25() -> Unit raise {
     ),
     t895,
   )
-  step_lemma2_c.set(
+  thm_store.set("STEP_LEMMA2",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ s : Real, ∀ t : Real, ∀ u : Real, ∀ x : Real, ∀ y : Real, ∀ k : Real, ∀ l : Real, ∀ a : Real, ∀ d : Real, real_of_num(0) < a && real_of_num(0) < d && abs(s - pow(real_of_num(2), n) * x) <= k && abs(t - pow(real_of_num(2), n) * y) <= l && real_of_num(2) * abs(u * (pow(real_of_num(2), n) * d) - a * (s * t)) <= pow(real_of_num(2), n) * d → abs(u - pow(real_of_num(2), n) * (a / d * (x * y))) <= a / d * ((abs(x) + k / pow(real_of_num(2), n)) * l) + (a / d * (k * abs(y)) + real_of_num(1) / real_of_num(2))"),
       t896,
@@ -6904,12 +6818,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let step_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_LEMMA2")
-
-///|
 /// `STEP_LEMMA2`
 pub fn step_lemma2() -> @kernel.Thm {
-  step_lemma2_c.get()
+  thm_store.get("STEP_LEMMA2")
 }
 
 ///|
@@ -7159,7 +7070,7 @@ fn step_26() -> Unit raise {
     ),
     t955,
   )
-  step_exp_c.set(
+  thm_store.set("STEP_EXP",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) <= real_of_num(1) && abs((t : Real) - pow(real_of_num(2), n) * (pow(x, (i : Num)) / real_of_num(FACT(i)))) <= (k : Real) && real_of_num(2) * abs((u : Real) * (pow(real_of_num(2), n) * real_of_num(SUC(i))) - s * t) <= pow(real_of_num(2), n) * real_of_num(SUC(i)) → abs(u - pow(real_of_num(2), n) * (pow(x, SUC(i)) / real_of_num(FACT(SUC(i))))) <= real_of_num(2) / real_of_num(SUC(i)) * k + (real_of_num(1) / real_of_num(FACT(SUC(i))) + real_of_num(1) / real_of_num(2))"),
       t956,
@@ -7168,12 +7079,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let step_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP")
-
-///|
 /// `STEP_EXP`
 pub fn step_exp() -> @kernel.Thm {
-  step_exp_c.get()
+  thm_store.get("STEP_EXP")
 }
 
 ///|
@@ -7975,7 +7883,7 @@ fn step_27() -> Unit raise {
     ),
     t1068,
   )
-  step_sin_c.set(
+  thm_store.set("STEP_SIN",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * -pow(x, 2)) <= real_of_num(1) && abs((t : Real) - pow(real_of_num(2), n) * (pow(x, 2 * (i : Num) + 1) / real_of_num(FACT(2 * i + 1)))) <= real_of_num(1) && real_of_num(2) * abs((u : Real) * (pow(real_of_num(2), n) * (real_of_num(2 * i + 2) * real_of_num(2 * i + 3))) - s * t) <= pow(real_of_num(2), n) * (real_of_num(2 * i + 2) * real_of_num(2 * i + 3)) → abs(u - pow(real_of_num(2), n) * (-pow(x, 2 * SUC(i) + 1) / real_of_num(FACT(2 * SUC(i) + 1)))) <= real_of_num(1)"),
       t1069,
@@ -7984,12 +7892,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let step_sin_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_SIN")
-
-///|
 /// `STEP_SIN`
 pub fn step_sin() -> @kernel.Thm {
-  step_sin_c.get()
+  thm_store.get("STEP_SIN")
 }
 
 ///|
@@ -8673,7 +8578,7 @@ fn step_28() -> Unit raise {
     ),
     t1164,
   )
-  step_cos_c.set(
+  thm_store.set("STEP_COS",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * -pow(x, 2)) <= real_of_num(1) && abs((t : Real) - pow(real_of_num(2), n) * (pow(x, 2 * (i : Num)) / real_of_num(FACT(2 * i)))) <= (k : Real) && real_of_num(2) * abs((u : Real) * (pow(real_of_num(2), n) * (real_of_num(2 * i + 1) * real_of_num(2 * i + 2))) - s * t) <= pow(real_of_num(2), n) * (real_of_num(2 * i + 1) * real_of_num(2 * i + 2)) → abs(u - pow(real_of_num(2), n) * (-pow(x, 2 * SUC(i)) / real_of_num(FACT(2 * SUC(i))))) <= real_of_num(2) * inv(real_of_num(2 * i + 1) * real_of_num(2 * i + 2)) * k + (inv(real_of_num(FACT(2 * i + 2))) + real_of_num(1) / real_of_num(2))"),
       t1165,
@@ -8682,12 +8587,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let step_cos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_COS")
-
-///|
 /// `STEP_COS`
 pub fn step_cos() -> @kernel.Thm {
-  step_cos_c.get()
+  thm_store.get("STEP_COS")
 }
 
 ///|
@@ -9336,7 +9238,7 @@ fn step_29() -> Unit raise {
     ),
     t1289,
   )
-  step_ln_c.set(
+  thm_store.set("STEP_LN",
     @tactics.prove(
       @term_syntax.parse_term("2 <= (n : Num) && abs((x : Real)) <= real_of_num(1) / real_of_num(2) && abs((s : Real) - pow(real_of_num(2), n) * -x) <= real_of_num(1) && abs((t : Real) - pow(real_of_num(2), n) * -(pow(-x, SUC((i : Num))) / real_of_num(SUC(i)))) <= real_of_num(3) && real_of_num(2) * abs((u : Real) * (pow(real_of_num(2), n) * real_of_num(SUC(SUC(i)))) - real_of_num(SUC(i)) * (s * t)) <= pow(real_of_num(2), n) * real_of_num(SUC(SUC(i))) → abs(u - pow(real_of_num(2), n) * -(pow(-x, SUC(SUC(i))) / real_of_num(SUC(SUC(i))))) <= real_of_num(3)"),
       t1290,
@@ -9345,12 +9247,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let step_ln_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_LN")
-
-///|
 /// `STEP_LN`
 pub fn step_ln() -> @kernel.Thm {
-  step_ln_c.get()
+  thm_store.get("STEP_LN")
 }
 
 ///|
@@ -9524,7 +9423,7 @@ fn step_31() -> Unit raise {
     ),
     t1311,
   )
-  step_exp_thm_c.set(
+  thm_store.set("STEP_EXP_THM",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && abs((t : (Num) -> Real)((i : Num)) - pow(real_of_num(2), n) * (pow(x, i) / real_of_num(FACT(i)))) <= (k : Real) → real_of_num(2) * abs(t(SUC(i)) * (pow(real_of_num(2), n) * real_of_num(SUC(i))) - s * t(i)) <= pow(real_of_num(2), n) * real_of_num(SUC(i)) → abs(t(SUC(i)) - pow(real_of_num(2), n) * (pow(x, SUC(i)) / real_of_num(FACT(SUC(i))))) <= real_of_num(2) / real_of_num(SUC(i)) * k + (real_of_num(1) / real_of_num(FACT(SUC(i))) + real_of_num(1) / real_of_num(2))"),
       t1312,
@@ -9533,12 +9432,9 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let step_exp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_THM")
-
-///|
 /// `STEP_EXP_THM`
 pub fn step_exp_thm() -> @kernel.Thm {
-  step_exp_thm_c.get()
+  thm_store.get("STEP_EXP_THM")
 }
 
 ///|
@@ -9605,7 +9501,7 @@ fn step_32() -> Unit raise {
     @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) → abs(x) <= real_of_num(1) && abs(s - pow(real_of_num(2), n) * x) < real_of_num(1) && abs(t(0) - pow(real_of_num(2), n) * (pow(x, 0) / real_of_num(FACT(0)))) <= real_of_num(0)"),
     t1321,
   )
-  step_exp_0_c.set(
+  thm_store.set("STEP_EXP_0",
     @bool.undisch(
       (fn(
         x1318 : (
@@ -9638,87 +9534,69 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let step_exp_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_0")
-
-///|
 /// `STEP_EXP_0`
 pub fn step_exp_0() -> @kernel.Thm {
-  step_exp_0_c.get()
+  thm_store.get("STEP_EXP_0")
 }
 
 ///|
 /// STEP_EXP_1
 fn step_33() -> Unit raise {
-  step_exp_1_c.set(step_exp_rule(step_exp_0()))
+  thm_store.set("STEP_EXP_1", step_exp_rule(step_exp_0()))
 }
-
-///|
-let step_exp_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_1")
 
 ///|
 /// `STEP_EXP_1`
 pub fn step_exp_1() -> @kernel.Thm {
-  step_exp_1_c.get()
+  thm_store.get("STEP_EXP_1")
 }
 
 ///|
 /// STEP_EXP_2
 fn step_34() -> Unit raise {
-  step_exp_2_c.set(step_exp_rule(step_exp_1()))
+  thm_store.set("STEP_EXP_2", step_exp_rule(step_exp_1()))
 }
-
-///|
-let step_exp_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_2")
 
 ///|
 /// `STEP_EXP_2`
 pub fn step_exp_2() -> @kernel.Thm {
-  step_exp_2_c.get()
+  thm_store.get("STEP_EXP_2")
 }
 
 ///|
 /// STEP_EXP_3
 fn step_35() -> Unit raise {
-  step_exp_3_c.set(step_exp_rule(step_exp_2()))
+  thm_store.set("STEP_EXP_3", step_exp_rule(step_exp_2()))
 }
-
-///|
-let step_exp_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_3")
 
 ///|
 /// `STEP_EXP_3`
 pub fn step_exp_3() -> @kernel.Thm {
-  step_exp_3_c.get()
+  thm_store.get("STEP_EXP_3")
 }
 
 ///|
 /// STEP_EXP_4
 fn step_36() -> Unit raise {
-  step_exp_4_c.set(step_exp_rule(step_exp_3()))
+  thm_store.set("STEP_EXP_4", step_exp_rule(step_exp_3()))
 }
-
-///|
-let step_exp_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_4")
 
 ///|
 /// `STEP_EXP_4`
 pub fn step_exp_4() -> @kernel.Thm {
-  step_exp_4_c.get()
+  thm_store.get("STEP_EXP_4")
 }
 
 ///|
 /// STEP_EXP_5
 fn step_37() -> Unit raise {
-  step_exp_5_c.set(step_exp_rule(step_exp_4()))
+  thm_store.set("STEP_EXP_5", step_exp_rule(step_exp_4()))
 }
-
-///|
-let step_exp_5_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEP_EXP_5")
 
 ///|
 /// `STEP_EXP_5`
 pub fn step_exp_5() -> @kernel.Thm {
-  step_exp_5_c.get()
+  thm_store.get("STEP_EXP_5")
 }
 
 ///|
@@ -10467,7 +10345,7 @@ fn step_38() -> Unit raise {
     ),
     t1410,
   )
-  step_exp_4_plus_c.set(
+  thm_store.set("STEP_EXP_4_PLUS",
     @tactics.prove(
       @term_syntax.parse_term("4 <= (m : Num) && abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < SUC(m) → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(t(m) - pow(real_of_num(2), n) * (pow(x, m) / real_of_num(FACT(m)))) <= real_of_num(2)"),
       t1411,
@@ -10476,14 +10354,9 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let step_exp_4_plus_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "STEP_EXP_4_PLUS",
-)
-
-///|
 /// `STEP_EXP_4_PLUS`
 pub fn step_exp_4_plus() -> @kernel.Thm {
-  step_exp_4_plus_c.get()
+  thm_store.get("STEP_EXP_4_PLUS")
 }
 
 ///|
@@ -10504,7 +10377,7 @@ fn step_39() -> Unit raise {
     ),
     t1412,
   )
-  steps_exp_0_c.set(
+  thm_store.set("STEPS_EXP_0",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < 0 → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(sum((0, 0), t) - pow(real_of_num(2), n) * sum((0, 0), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) <= real_of_num(2) * real_of_num(0)"),
       t1413,
@@ -10513,12 +10386,9 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let steps_exp_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_EXP_0")
-
-///|
 /// `STEPS_EXP_0`
 pub fn steps_exp_0() -> @kernel.Thm {
-  steps_exp_0_c.get()
+  thm_store.get("STEPS_EXP_0")
 }
 
 ///|
@@ -10562,7 +10432,7 @@ fn step_40() -> Unit raise {
     ),
     t1421,
   )
-  steps_exp_1_c.set(
+  thm_store.set("STEPS_EXP_1",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < 1 → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(sum((0, 1), t) - pow(real_of_num(2), n) * sum((0, 1), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) <= real_of_num(2) * real_of_num(1)"),
       t1422,
@@ -10571,12 +10441,9 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let steps_exp_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_EXP_1")
-
-///|
 /// `STEPS_EXP_1`
 pub fn steps_exp_1() -> @kernel.Thm {
-  steps_exp_1_c.get()
+  thm_store.get("STEPS_EXP_1")
 }
 
 ///|
@@ -10656,7 +10523,7 @@ fn step_41() -> Unit raise {
     ),
     t1436,
   )
-  steps_exp_2_c.set(
+  thm_store.set("STEPS_EXP_2",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < 2 → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(sum((0, 2), t) - pow(real_of_num(2), n) * sum((0, 2), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) <= real_of_num(2) * real_of_num(2)"),
       t1437,
@@ -10665,12 +10532,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let steps_exp_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_EXP_2")
-
-///|
 /// `STEPS_EXP_2`
 pub fn steps_exp_2() -> @kernel.Thm {
-  steps_exp_2_c.get()
+  thm_store.get("STEPS_EXP_2")
 }
 
 ///|
@@ -10766,7 +10630,7 @@ fn step_42() -> Unit raise {
     ),
     t1454,
   )
-  steps_exp_3_c.set(
+  thm_store.set("STEPS_EXP_3",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < 3 → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(sum((0, 3), t) - pow(real_of_num(2), n) * sum((0, 3), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) <= real_of_num(2) * real_of_num(3)"),
       t1455,
@@ -10775,12 +10639,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let steps_exp_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_EXP_3")
-
-///|
 /// `STEPS_EXP_3`
 pub fn steps_exp_3() -> @kernel.Thm {
-  steps_exp_3_c.get()
+  thm_store.get("STEPS_EXP_3")
 }
 
 ///|
@@ -10884,7 +10745,7 @@ fn step_43() -> Unit raise {
     ),
     t1474,
   )
-  steps_exp_4_c.set(
+  thm_store.set("STEPS_EXP_4",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < 4 → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(sum((0, 4), t) - pow(real_of_num(2), n) * sum((0, 4), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) <= real_of_num(2) * real_of_num(4)"),
       t1475,
@@ -10893,12 +10754,9 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let steps_exp_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_EXP_4")
-
-///|
 /// `STEPS_EXP_4`
 pub fn steps_exp_4() -> @kernel.Thm {
-  steps_exp_4_c.get()
+  thm_store.get("STEPS_EXP_4")
 }
 
 ///|
@@ -11234,7 +11092,7 @@ fn step_44() -> Unit raise {
     ),
     t1517,
   )
-  steps_exp_lemma_c.set(
+  thm_store.set("STEPS_EXP_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("(∀ k : Num, (P : (Num) -> Bool)(SUC(k)) → P(k)) && (P(0) → abs(sum((0, 0), (z : (Num) -> Real))) <= real_of_num(2) * real_of_num(0)) && (P(1) → abs(sum((0, 1), z)) <= real_of_num(2) * real_of_num(1)) && (P(2) → abs(sum((0, 2), z)) <= real_of_num(2) * real_of_num(2)) && (P(3) → abs(sum((0, 3), z)) <= real_of_num(2) * real_of_num(3)) && (P(4) → abs(sum((0, 4), z)) <= real_of_num(2) * real_of_num(4)) && (∀ m : Num, 4 <= m && P(SUC(m)) → abs(z(m)) <= real_of_num(2)) → (∀ m : Num, P(m) → abs(sum((0, m), z)) <= real_of_num(2) * real_of_num(m))"),
       t1518,
@@ -11243,14 +11101,9 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let steps_exp_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "STEPS_EXP_LEMMA",
-)
-
-///|
 /// `STEPS_EXP_LEMMA`
 pub fn steps_exp_lemma() -> @kernel.Thm {
-  steps_exp_lemma_c.get()
+  thm_store.get("STEPS_EXP_LEMMA")
 }
 
 ///|
@@ -11321,7 +11174,7 @@ fn step_45() -> Unit raise {
     ),
     t1531,
   )
-  steps_exp_c.set(
+  thm_store.set("STEPS_EXP",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), (n : Num)) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), n) && (∀ k : Num, SUC(k) < (m : Num) → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), n) * real_of_num(SUC(k))) → abs(sum((0, m), t) - pow(real_of_num(2), n) * sum((0, m), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) <= real_of_num(2) * real_of_num(m)"),
       t1532,
@@ -11330,12 +11183,9 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let steps_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_EXP")
-
-///|
 /// `STEPS_EXP`
 pub fn steps_exp() -> @kernel.Thm {
-  steps_exp_c.get()
+  thm_store.get("STEPS_EXP")
 }
 
 ///|
@@ -12682,7 +12532,7 @@ fn step_46() -> Unit raise {
     ),
     t1707,
   )
-  steps_ln_c.set(
+  thm_store.set("STEPS_LN",
     @tactics.prove(
       @term_syntax.parse_term("2 <= (n : Num) && abs((x : Real)) <= real_of_num(1) / real_of_num(2) && abs((s : Real) - pow(real_of_num(2), n) * -x) < real_of_num(1) && (t : (Num) -> Real)(0) == -s && (∀ k : Num, SUC(k) < (m : Num) → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), n) * real_of_num(SUC(SUC(k)))) - real_of_num(SUC(k)) * (s * t(k))) <= pow(real_of_num(2), n) * real_of_num(SUC(SUC(k)))) → abs(sum((0, m), t) - pow(real_of_num(2), n) * sum((0, m), (i : Num) => pow(-real_of_num(1), i) * (pow(x, SUC(i)) / real_of_num(SUC(i))))) <= real_of_num(3) * real_of_num(m)"),
       t1708,
@@ -12691,12 +12541,9 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let steps_ln_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STEPS_LN")
-
-///|
 /// `STEPS_LN`
 pub fn steps_ln() -> @kernel.Thm {
-  steps_ln_c.get()
+  thm_store.get("STEPS_LN")
 }
 
 ///|
@@ -12738,7 +12585,7 @@ fn step_47() -> Unit raise {
     ),
     t1716,
   )
-  mclaurin_exp_le1_c.set(
+  thm_store.set("MCLAURIN_EXP_LE1",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Real, ∀ n : Num, abs(x) <= real_of_num(1) → (∃ t : Real, abs(t) <= real_of_num(1) && exp(x) == sum((0, n), (m : Num) => pow(x, m) / real_of_num(FACT(m))) + exp(t) / real_of_num(FACT(n)) * pow(x, n))"),
       t1717,
@@ -12747,14 +12594,9 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let mclaurin_exp_le1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "MCLAURIN_EXP_LE1",
-)
-
-///|
 /// `MCLAURIN_EXP_LE1`
 pub fn mclaurin_exp_le1() -> @kernel.Thm {
-  mclaurin_exp_le1_c.get()
+  thm_store.get("MCLAURIN_EXP_LE1")
 }
 
 ///|
@@ -12807,16 +12649,13 @@ fn step_48() -> Unit raise {
     ),
     t1726,
   )
-  real_exp_15_c.set(@tactics.prove(@term_syntax.parse_term("exp(real_of_num(1)) < real_of_num(5)"), t1727))
+  thm_store.set("REAL_EXP_15", @tactics.prove(@term_syntax.parse_term("exp(real_of_num(1)) < real_of_num(5)"), t1727))
 }
-
-///|
-let real_exp_15_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_EXP_15")
 
 ///|
 /// `REAL_EXP_15`
 pub fn real_exp_15() -> @kernel.Thm {
-  real_exp_15_c.get()
+  thm_store.get("REAL_EXP_15")
 }
 
 ///|
@@ -13151,7 +12990,7 @@ fn step_49() -> Unit raise {
     ),
     t1777,
   )
-  taylor_exp_weak_c.set(
+  thm_store.set("TAYLOR_EXP_WEAK",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) → abs(exp(x) - sum((0, (m : Num)), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) < real_of_num(5) * inv(real_of_num(FACT(m)))"),
       t1778,
@@ -13160,14 +12999,9 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let taylor_exp_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TAYLOR_EXP_WEAK",
-)
-
-///|
 /// `TAYLOR_EXP_WEAK`
 pub fn taylor_exp_weak() -> @kernel.Thm {
-  taylor_exp_weak_c.get()
+  thm_store.get("TAYLOR_EXP_WEAK")
 }
 
 ///|
@@ -13210,16 +13044,13 @@ fn step_50() -> Unit raise {
     ),
     t1787,
   )
-  real_exp_13_c.set(@tactics.prove(@term_syntax.parse_term("exp(real_of_num(1)) < real_of_num(3)"), t1788))
+  thm_store.set("REAL_EXP_13", @tactics.prove(@term_syntax.parse_term("exp(real_of_num(1)) < real_of_num(3)"), t1788))
 }
-
-///|
-let real_exp_13_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_EXP_13")
 
 ///|
 /// `REAL_EXP_13`
 pub fn real_exp_13() -> @kernel.Thm {
-  real_exp_13_c.get()
+  thm_store.get("REAL_EXP_13")
 }
 
 ///|
@@ -13554,7 +13385,7 @@ fn step_51() -> Unit raise {
     ),
     t1838,
   )
-  taylor_exp_c.set(
+  thm_store.set("TAYLOR_EXP",
     @tactics.prove(
       @term_syntax.parse_term("abs((x : Real)) <= real_of_num(1) → abs(exp(x) - sum((0, (m : Num)), (i : Num) => pow(x, i) / real_of_num(FACT(i)))) < real_of_num(3) * inv(real_of_num(FACT(m)))"),
       t1839,
@@ -13563,12 +13394,9 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let taylor_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TAYLOR_EXP")
-
-///|
 /// `TAYLOR_EXP`
 pub fn taylor_exp() -> @kernel.Thm {
-  taylor_exp_c.get()
+  thm_store.get("TAYLOR_EXP")
 }
 
 ///|
@@ -14101,7 +13929,7 @@ fn step_52() -> Unit raise {
     ),
     t1908,
   )
-  taylor_ln_c.set(
+  thm_store.set("TAYLOR_LN",
     @tactics.prove(
       @term_syntax.parse_term("real_of_num(0) <= (x : Real) && x <= inv(pow(real_of_num(2), (k : Num))) → abs(ln(real_of_num(1) + x) - sum((0, (m : Num)), (i : Num) => pow(-real_of_num(1), i) * (pow(x, SUC(i)) / real_of_num(SUC(i))))) < inv(pow(real_of_num(2), k * SUC(m)) * real_of_num(SUC(m)))"),
       t1909,
@@ -14110,12 +13938,9 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let taylor_ln_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TAYLOR_LN")
-
-///|
 /// `TAYLOR_LN`
 pub fn taylor_ln() -> @kernel.Thm {
-  taylor_ln_c.get()
+  thm_store.get("TAYLOR_LN")
 }
 
 ///|
@@ -14478,7 +14303,7 @@ fn step_53() -> Unit raise {
     ),
     t1993,
   )
-  approx_lemma1_c.set(
+  thm_store.set("APPROX_LEMMA1",
     @tactics.prove(
       @term_syntax.parse_term("abs((f : (Real) -> Real)((x : Real)) - sum((0, (m : Num)), (i : Num) => (P : (Num, Real) -> Real)(i, x))) < inv(pow(real_of_num(2), (n : Num) + 2)) && abs((u : Real) - pow(real_of_num(2), n + ((e : Num) + 2)) * sum((0, m), (i : Num) => P(i, x))) <= real_of_num((k : Num)) * real_of_num(m) && real_of_num(k) * real_of_num(m) <= pow(real_of_num(2), e) && abs((s : Real) * pow(real_of_num(2), e + 2) - u) <= pow(real_of_num(2), e + 1) → abs(s - pow(real_of_num(2), n) * f(x)) < real_of_num(1)"),
       t1994,
@@ -14487,12 +14312,9 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let approx_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPROX_LEMMA1")
-
-///|
 /// `APPROX_LEMMA1`
 pub fn approx_lemma1() -> @kernel.Thm {
-  approx_lemma1_c.get()
+  thm_store.get("APPROX_LEMMA1")
 }
 
 ///|
@@ -14641,7 +14463,7 @@ fn step_54() -> Unit raise {
     ),
     t2019,
   )
-  approx_exp_c.set(
+  thm_store.set("APPROX_EXP",
     @tactics.prove(
       @term_syntax.parse_term("(n : Num) + ((e : Num) + 2) == (p : Num) && real_of_num(3) * pow(real_of_num(2), n + 2) <= real_of_num(FACT((m : Num))) && real_of_num(2) * real_of_num(m) <= pow(real_of_num(2), e) && abs((x : Real)) <= real_of_num(1) && abs((s : Real) - pow(real_of_num(2), p) * x) < real_of_num(1) && (t : (Num) -> Real)(0) == pow(real_of_num(2), p) && (∀ k : Num, SUC(k) < m → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), p) * real_of_num(SUC(k))) - s * t(k)) <= pow(real_of_num(2), p) * real_of_num(SUC(k))) && abs((u : Real) * pow(real_of_num(2), e + 2) - sum((0, m), t)) <= pow(real_of_num(2), e + 1) → abs(u - pow(real_of_num(2), n) * exp(x)) < real_of_num(1)"),
       t2020,
@@ -14650,12 +14472,9 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let approx_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPROX_EXP")
-
-///|
 /// `APPROX_EXP`
 pub fn approx_exp() -> @kernel.Thm {
-  approx_exp_c.get()
+  thm_store.get("APPROX_EXP")
 }
 
 ///|
@@ -14960,7 +14779,7 @@ fn step_55() -> Unit raise {
     ),
     t2068,
   )
-  approx_ln_c.set(
+  thm_store.set("APPROX_LN",
     @tactics.prove(
       @term_syntax.parse_term("!((k : Num) == 0) && (n : Num) + ((e : Num) + 2) == (p : Num) && pow(real_of_num(2), n + 2) <= pow(real_of_num(2), k * SUC((m : Num))) * real_of_num(SUC(m)) && real_of_num(3) * real_of_num(m) <= pow(real_of_num(2), e) && (real_of_num(0) <= (x : Real) && x <= inv(pow(real_of_num(2), k))) && abs((s : Real) - pow(real_of_num(2), p) * -x) < real_of_num(1) && (t : (Num) -> Real)(0) == -s && (∀ k : Num, SUC(k) < m → real_of_num(2) * abs(t(SUC(k)) * (pow(real_of_num(2), p) * real_of_num(SUC(SUC(k)))) - real_of_num(SUC(k)) * (s * t(k))) <= pow(real_of_num(2), p) * real_of_num(SUC(SUC(k)))) && abs((u : Real) * pow(real_of_num(2), e + 2) - sum((0, m), t)) <= pow(real_of_num(2), e + 1) → abs(u - pow(real_of_num(2), n) * ln(real_of_num(1) + x)) < real_of_num(1)"),
       t2069,
@@ -14969,12 +14788,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let approx_ln_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("APPROX_LN")
-
-///|
 /// `APPROX_LN`
 pub fn approx_ln() -> @kernel.Thm {
-  approx_ln_c.get()
+  thm_store.get("APPROX_LN")
 }
 
 ///|
@@ -16733,7 +16549,7 @@ fn step_59() -> Unit raise {
     ),
     t2311,
   )
-  realcalc_lt_c.set(
+  thm_store.set("REALCALC_LT",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) && abs((b : Real) - pow(real_of_num(2), n) * (y : Real)) < real_of_num(1) → real_of_num(2) <= abs(a - b) → (x < y) == (a < b)"),
       t2312,
@@ -16742,12 +16558,9 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let realcalc_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_LT")
-
-///|
 /// `REALCALC_LT`
 pub fn realcalc_lt() -> @kernel.Thm {
-  realcalc_lt_c.get()
+  thm_store.get("REALCALC_LT")
 }
 
 ///|
@@ -16853,7 +16666,7 @@ fn step_60() -> Unit raise {
     ),
     t2321,
   )
-  realcalc_le_c.set(
+  thm_store.set("REALCALC_LE",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) && abs((b : Real) - pow(real_of_num(2), n) * (y : Real)) < real_of_num(1) → real_of_num(2) <= abs(a - b) → (x <= y) == (a <= b)"),
       t2322,
@@ -16862,12 +16675,9 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let realcalc_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_LE")
-
-///|
 /// `REALCALC_LE`
 pub fn realcalc_le() -> @kernel.Thm {
-  realcalc_le_c.get()
+  thm_store.get("REALCALC_LE")
 }
 
 ///|
@@ -16880,7 +16690,7 @@ fn step_61() -> Unit raise {
     ),
     t2323,
   )
-  realcalc_gt_c.set(
+  thm_store.set("REALCALC_GT",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) && abs((b : Real) - pow(real_of_num(2), n) * (y : Real)) < real_of_num(1) → real_of_num(2) <= abs(a - b) → (x > y) == (a > b)"),
       t2324,
@@ -16889,12 +16699,9 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let realcalc_gt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_GT")
-
-///|
 /// `REALCALC_GT`
 pub fn realcalc_gt() -> @kernel.Thm {
-  realcalc_gt_c.get()
+  thm_store.get("REALCALC_GT")
 }
 
 ///|
@@ -16907,7 +16714,7 @@ fn step_62() -> Unit raise {
     ),
     t2325,
   )
-  realcalc_ge_c.set(
+  thm_store.set("REALCALC_GE",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) && abs((b : Real) - pow(real_of_num(2), n) * (y : Real)) < real_of_num(1) → real_of_num(2) <= abs(a - b) → (x >= y) == (a >= b)"),
       t2326,
@@ -16916,12 +16723,9 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let realcalc_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_GE")
-
-///|
 /// `REALCALC_GE`
 pub fn realcalc_ge() -> @kernel.Thm {
-  realcalc_ge_c.get()
+  thm_store.get("REALCALC_GE")
 }
 
 ///|
@@ -16935,7 +16739,7 @@ fn step_63() -> Unit raise {
     ),
     @calc_rat.real_arith_tac,
   )
-  realcalc_eq_c.set(
+  thm_store.set("REALCALC_EQ",
     @tactics.prove(
       @term_syntax.parse_term("abs((a : Real) - pow(real_of_num(2), (n : Num)) * (x : Real)) < real_of_num(1) && abs((b : Real) - pow(real_of_num(2), n) * (y : Real)) < real_of_num(1) → real_of_num(2) <= abs(a - b) → (x == y) == false"),
       t2328,
@@ -16944,12 +16748,9 @@ fn step_63() -> Unit raise {
 }
 
 ///|
-let realcalc_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALCALC_EQ")
-
-///|
 /// `REALCALC_EQ`
 pub fn realcalc_eq() -> @kernel.Thm {
-  realcalc_eq_c.get()
+  thm_store.get("REALCALC_EQ")
 }
 
 ///|

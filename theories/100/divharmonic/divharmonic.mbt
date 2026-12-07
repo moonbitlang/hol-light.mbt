@@ -1,6 +1,9 @@
 // Translated from upstream 100/divharmonic.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/divharmonic")
+
+///|
 /// 100/divharmonic.ml:5
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -61,32 +64,26 @@ fn step_2() -> Unit raise {
       }
     })(((x5 : @kernel.Thm) => @bool.spec(t4, x5))(x6))
   })), t7), @tactics.strip_tac), t14), t15), t22), @tactics.ants_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t23), t24), t25), t26), t27), @tactics.conj_tac), t43)
-  harmonic_diverges_c.set(@tactics.prove(@term_syntax.parse_term("!(∃ s : Real, ∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i)) - s) < e))"), t44))
+  thm_store.set("HARMONIC_DIVERGES", @tactics.prove(@term_syntax.parse_term("!(∃ s : Real, ∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i)) - s) < e))"), t44))
 }
-
-///|
-let harmonic_diverges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HARMONIC_DIVERGES")
 
 ///|
 /// `HARMONIC_DIVERGES`
 pub fn harmonic_diverges() -> @kernel.Thm {
-  harmonic_diverges_c.get()
+  thm_store.get("HARMONIC_DIVERGES")
 }
 
 ///|
 /// HARMONIC_DIVERGES'
 fn step_3() -> Unit raise {
   let t45 = @simp.rewrite_tac(@list.List([@analysis.convergent(), @analysis.seq(), @arith.ge(), harmonic_diverges()]))
-  harmonic_diverges_p_c.set(@tactics.prove(@term_syntax.parse_term("!convergent((n : Num) => sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i)))"), t45))
+  thm_store.set("HARMONIC_DIVERGES'", @tactics.prove(@term_syntax.parse_term("!convergent((n : Num) => sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i)))"), t45))
 }
-
-///|
-let harmonic_diverges_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HARMONIC_DIVERGES'")
 
 ///|
 /// `HARMONIC_DIVERGES'`
 pub fn harmonic_diverges_p() -> @kernel.Thm {
-  harmonic_diverges_p_c.get()
+  thm_store.get("HARMONIC_DIVERGES'")
 }
 
 ///|
@@ -125,16 +122,13 @@ fn step_4() -> Unit raise {
   let t47 = @tactics.conv_tac(@calc_rat.real_rat_reduce_conv)
   let t46 = @simp.rewrite_tac(@list.List([@arith.exp(), @arith.mult_2(), @iterate.sum_sing_numseg()]))
   let t75 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_ge()])), @nums.induct_tac), t46), t47), t48), t51), t54), t55), t56), @tactics.conj_tac), t74)
-  harmonic_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, sum(op_dot_dot(1, EXP(2, m)), (n : Num) => real_of_num(1) / real_of_num(n)) >= real_of_num(m) / real_of_num(2)"), t75))
+  thm_store.set("HARMONIC_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ m : Num, sum(op_dot_dot(1, EXP(2, m)), (n : Num) => real_of_num(1) / real_of_num(n)) >= real_of_num(m) / real_of_num(2)"), t75))
 }
-
-///|
-let harmonic_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HARMONIC_LEMMA")
 
 ///|
 /// `HARMONIC_LEMMA`
 pub fn harmonic_lemma() -> @kernel.Thm {
-  harmonic_lemma_c.get()
+  thm_store.get("HARMONIC_LEMMA")
 }
 
 ///|
@@ -158,16 +152,13 @@ fn step_5() -> Unit raise {
   }, @list.List([@equal.gsym(@transc.ln_exp())]))
   let t76 = @tactics.repeat_tac(@tactics.strip_tac)
   let t89 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_ge()])), t76), t80), t81), t82), t88), @int.arith_tac)
-  log_bound_c.set(@tactics.prove(@term_syntax.parse_term("real_of_num(0) < (x : Real) && x < real_of_num(1) → ln(real_of_num(1) + x) >= x / real_of_num(2)"), t89))
+  thm_store.set("LOG_BOUND", @tactics.prove(@term_syntax.parse_term("real_of_num(0) < (x : Real) && x < real_of_num(1) → ln(real_of_num(1) + x) >= x / real_of_num(2)"), t89))
 }
-
-///|
-let log_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOG_BOUND")
 
 ///|
 /// `LOG_BOUND`
 pub fn log_bound() -> @kernel.Thm {
-  log_bound_c.get()
+  thm_store.get("LOG_BOUND")
 }
 
 ///|

@@ -1,36 +1,33 @@
 // Translated from upstream Probability/ergodic.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Probability/ergodic")
+
+///|
 /// ITER_ADD
 fn step_1() -> Unit raise {
   let t1 = @simp.asm_rewrite_tac(@list.List([@arith.add_clauses(), @iter.iter()]))
   let t2 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t1)
-  iter_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ m : Num, ∀ n : Num, ∀ x : A, ITER(m + n, f, x) == ITER(m, f, ITER(n, f, x))"), t2))
+  thm_store.set("ITER_ADD", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ m : Num, ∀ n : Num, ∀ x : A, ITER(m + n, f, x) == ITER(m, f, ITER(n, f, x))"), t2))
 }
-
-///|
-let iter_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_ADD")
 
 ///|
 /// `ITER_ADD`
 pub fn iter_add() -> @kernel.Thm {
-  iter_add_c.get()
+  thm_store.get("ITER_ADD")
 }
 
 ///|
 /// ITER_1
 fn step_2() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@calc_num.num_conv(@term_syntax.parse_term("1")), @iter.iter()]))
-  iter_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ x : A, ITER(1, f, x) == f(x)"), t3))
+  thm_store.set("ITER_1", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> A, ∀ x : A, ITER(1, f, x) == f(x)"), t3))
 }
-
-///|
-let iter_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_1")
 
 ///|
 /// `ITER_1`
 pub fn iter_1() -> @kernel.Thm {
-  iter_1_c.get()
+  thm_store.get("ITER_1")
 }
 
 ///|
@@ -47,61 +44,49 @@ fn step_3() -> Unit raise {
   })
   let t4 = @simp.rewrite_tac(@list.List([@equal.gsym(@realarith.real_not_lt())]))
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4), @tactics.disch_tac), t11), @calc_rat.asm_real_arith_tac)
-  real_le_epsilon_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (∀ e : Real, real_of_num(0) < e → x <= y + e) → x <= y"), t12))
+  thm_store.set("REAL_LE_EPSILON", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ y : Real, (∀ e : Real, real_of_num(0) < e → x <= y + e) → x <= y"), t12))
 }
-
-///|
-let real_le_epsilon_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LE_EPSILON")
 
 ///|
 /// `REAL_LE_EPSILON`
 pub fn real_le_epsilon() -> @kernel.Thm {
-  real_le_epsilon_c.get()
+  thm_store.get("REAL_LE_EPSILON")
 }
 
 ///|
 /// measure_preserving
 fn step_4() -> Unit raise {
-  measure_preserving_c.set(@pair.new_definition(@term_syntax.parse_term("(measure_preserving : (Prob_space[A], (A) -> A) -> Bool)((p : Prob_space[A]), (tt : (A) -> A)) == ((∀ x : A, IN(x, prob_carrier(p)) → IN(tt(x), prob_carrier(p))) && (∀ A : (A) -> Bool, IN(A, prob_events(p)) → IN({(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}, prob_events(p))) && (∀ A : (A) -> Bool, IN(A, prob_events(p)) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}) == prob(p, A)))")))
+  thm_store.set("measure_preserving", @pair.new_definition(@term_syntax.parse_term("(measure_preserving : (Prob_space[A], (A) -> A) -> Bool)((p : Prob_space[A]), (tt : (A) -> A)) == ((∀ x : A, IN(x, prob_carrier(p)) → IN(tt(x), prob_carrier(p))) && (∀ A : (A) -> Bool, IN(A, prob_events(p)) → IN({(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}, prob_events(p))) && (∀ A : (A) -> Bool, IN(A, prob_events(p)) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}) == prob(p, A)))")))
 }
-
-///|
-let measure_preserving_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("measure_preserving")
 
 ///|
 /// `measure_preserving`
 pub fn measure_preserving() -> @kernel.Thm {
-  measure_preserving_c.get()
+  thm_store.get("measure_preserving")
 }
 
 ///|
 /// invariant_event
 fn step_5() -> Unit raise {
-  invariant_event_c.set(@pair.new_definition(@term_syntax.parse_term("(invariant_event : (Prob_space[A], (A) -> A, (A) -> Bool) -> Bool)((p : Prob_space[A]), (tt : (A) -> A), (A : (A) -> Bool)) == (IN(A, prob_events(p)) && {(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)} == A)")))
+  thm_store.set("invariant_event", @pair.new_definition(@term_syntax.parse_term("(invariant_event : (Prob_space[A], (A) -> A, (A) -> Bool) -> Bool)((p : Prob_space[A]), (tt : (A) -> A), (A : (A) -> Bool)) == (IN(A, prob_events(p)) && {(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)} == A)")))
 }
-
-///|
-let invariant_event_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("invariant_event")
 
 ///|
 /// `invariant_event`
 pub fn invariant_event() -> @kernel.Thm {
-  invariant_event_c.get()
+  thm_store.get("invariant_event")
 }
 
 ///|
 /// ergodic
 fn step_6() -> Unit raise {
-  ergodic_c.set(@pair.new_definition(@term_syntax.parse_term("(ergodic : (Prob_space[A], (A) -> A) -> Bool)((p : Prob_space[A]), (tt : (A) -> A)) == (measure_preserving(p, tt) && (∀ A : (A) -> Bool, invariant_event(p, tt, A) → prob(p, A) == real_of_num(0) || prob(p, A) == real_of_num(1)))")))
+  thm_store.set("ergodic", @pair.new_definition(@term_syntax.parse_term("(ergodic : (Prob_space[A], (A) -> A) -> Bool)((p : Prob_space[A]), (tt : (A) -> A)) == (measure_preserving(p, tt) && (∀ A : (A) -> Bool, invariant_event(p, tt, A) → prob(p, A) == real_of_num(0) || prob(p, A) == real_of_num(1)))")))
 }
-
-///|
-let ergodic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ergodic")
 
 ///|
 /// `ergodic`
 pub fn ergodic() -> @kernel.Thm {
-  ergodic_c.get()
+  thm_store.get("ergodic")
 }
 
 ///|
@@ -109,16 +94,13 @@ pub fn ergodic() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t13 = @meson.meson_tac(@list.List([]))
   let t14 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measure_preserving()])), t13)
-  measure_preserving_carrier_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, measure_preserving(p, tt) → (∀ x : A, IN(x, prob_carrier(p)) → IN(tt(x), prob_carrier(p)))"), t14))
+  thm_store.set("MEASURE_PRESERVING_CARRIER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, measure_preserving(p, tt) → (∀ x : A, IN(x, prob_carrier(p)) → IN(tt(x), prob_carrier(p)))"), t14))
 }
-
-///|
-let measure_preserving_carrier_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE_PRESERVING_CARRIER")
 
 ///|
 /// `MEASURE_PRESERVING_CARRIER`
 pub fn measure_preserving_carrier() -> @kernel.Thm {
-  measure_preserving_carrier_c.get()
+  thm_store.get("MEASURE_PRESERVING_CARRIER")
 }
 
 ///|
@@ -126,16 +108,13 @@ pub fn measure_preserving_carrier() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t15 = @meson.meson_tac(@list.List([]))
   let t16 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measure_preserving()])), t15)
-  measure_preserving_events_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ A : (A) -> Bool, measure_preserving(p, tt) && IN(A, prob_events(p)) → IN({(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}, prob_events(p))"), t16))
+  thm_store.set("MEASURE_PRESERVING_EVENTS", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ A : (A) -> Bool, measure_preserving(p, tt) && IN(A, prob_events(p)) → IN({(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}, prob_events(p))"), t16))
 }
-
-///|
-let measure_preserving_events_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE_PRESERVING_EVENTS")
 
 ///|
 /// `MEASURE_PRESERVING_EVENTS`
 pub fn measure_preserving_events() -> @kernel.Thm {
-  measure_preserving_events_c.get()
+  thm_store.get("MEASURE_PRESERVING_EVENTS")
 }
 
 ///|
@@ -143,16 +122,13 @@ pub fn measure_preserving_events() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t17 = @meson.meson_tac(@list.List([]))
   let t18 = @tactics.then_tac(@simp.rewrite_tac(@list.List([measure_preserving()])), t17)
-  measure_preserving_prob_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ A : (A) -> Bool, measure_preserving(p, tt) && IN(A, prob_events(p)) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}) == prob(p, A)"), t18))
+  thm_store.set("MEASURE_PRESERVING_PROB", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ A : (A) -> Bool, measure_preserving(p, tt) && IN(A, prob_events(p)) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && IN(tt(x), A)}) == prob(p, A)"), t18))
 }
-
-///|
-let measure_preserving_prob_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE_PRESERVING_PROB")
 
 ///|
 /// `MEASURE_PRESERVING_PROB`
 pub fn measure_preserving_prob() -> @kernel.Thm {
-  measure_preserving_prob_c.get()
+  thm_store.get("MEASURE_PRESERVING_PROB")
 }
 
 ///|
@@ -281,16 +257,13 @@ fn step_10() -> Unit raise {
   })
   let t123 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @simp.rewrite_tac(@list.List([@iter.iter(), measure_preserving()]))), t21), t22), t23), t24), @tactics.eq_tac), t30), t122])
   let t124 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t123)
-  measure_preserving_iter_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ n : Num, measure_preserving(p, tt) → measure_preserving(p, ITER(n, tt))"), t124))
+  thm_store.set("MEASURE_PRESERVING_ITER", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ n : Num, measure_preserving(p, tt) → measure_preserving(p, ITER(n, tt))"), t124))
 }
-
-///|
-let measure_preserving_iter_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEASURE_PRESERVING_ITER")
 
 ///|
 /// `MEASURE_PRESERVING_ITER`
 pub fn measure_preserving_iter() -> @kernel.Thm {
-  measure_preserving_iter_c.get()
+  thm_store.get("MEASURE_PRESERVING_ITER")
 }
 
 ///|
@@ -326,16 +299,13 @@ fn step_11() -> Unit raise {
   let t126 = @tactics.x_gen_tac(@term_syntax.parse_term("(a : Real)"))
   let t125 = @simp.rewrite_tac(@list.List([@random_variables.random_variable()]))
   let t150 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t125), t126), t130), t149)
-  random_variable_comp_mp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (A) -> Real, measure_preserving(p, tt) && random_variable(p, X) → random_variable(p, (x : A) => X(tt(x)))"), t150))
+  thm_store.set("RANDOM_VARIABLE_COMP_MP", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (A) -> Real, measure_preserving(p, tt) && random_variable(p, X) → random_variable(p, (x : A) => X(tt(x)))"), t150))
 }
-
-///|
-let random_variable_comp_mp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RANDOM_VARIABLE_COMP_MP")
 
 ///|
 /// `RANDOM_VARIABLE_COMP_MP`
 pub fn random_variable_comp_mp() -> @kernel.Thm {
-  random_variable_comp_mp_c.get()
+  thm_store.get("RANDOM_VARIABLE_COMP_MP")
 }
 
 ///|
@@ -347,16 +317,13 @@ fn step_12() -> Unit raise {
   let t152 = @term_syntax.parse_term("ITER((n : Num), (tt : (A) -> A))")
   let t153 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t152, t151]), random_variable_comp_mp()))
   let t156 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t153), @tactics.ants_tac), t155)
-  random_variable_iter_comp_mp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && random_variable(p, X) → random_variable(p, (x : A) => X(ITER(n, tt, x)))"), t156))
+  thm_store.set("RANDOM_VARIABLE_ITER_COMP_MP", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && random_variable(p, X) → random_variable(p, (x : A) => X(ITER(n, tt, x)))"), t156))
 }
-
-///|
-let random_variable_iter_comp_mp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RANDOM_VARIABLE_ITER_COMP_MP")
 
 ///|
 /// `RANDOM_VARIABLE_ITER_COMP_MP`
 pub fn random_variable_iter_comp_mp() -> @kernel.Thm {
-  random_variable_iter_comp_mp_c.get()
+  thm_store.get("RANDOM_VARIABLE_ITER_COMP_MP")
 }
 
 ///|
@@ -417,16 +384,13 @@ fn step_13() -> Unit raise {
   let t157 = @term_syntax.parse_term("{(t : (A) -> Bool) | ∃ n : Num, t == {(y : A) | IN(y, prob_carrier((p : Prob_space[A]))) && (h : (A) -> Real)(y) <= (v : Real) - inv(real_of_num(n) + real_of_num(1))}}")
   let t158 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("prob_events((p : Prob_space[A]))"), t157]), @probability_measure.sigma_algebra_union_countable()))
   let t212 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t158), @tactics.ants_tac), t211)
-  rv_strict_ineq_event_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ h : (A) -> Real, ∀ v : Real, random_variable(p, h) → IN({(x : A) | IN(x, prob_carrier(p)) && h(x) < v}, prob_events(p))"), t212))
+  thm_store.set("RV_STRICT_INEQ_EVENT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ h : (A) -> Real, ∀ v : Real, random_variable(p, h) → IN({(x : A) | IN(x, prob_carrier(p)) && h(x) < v}, prob_events(p))"), t212))
 }
-
-///|
-let rv_strict_ineq_event_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RV_STRICT_INEQ_EVENT")
 
 ///|
 /// `RV_STRICT_INEQ_EVENT`
 pub fn rv_strict_ineq_event() -> @kernel.Thm {
-  rv_strict_ineq_event_c.get()
+  thm_store.get("RV_STRICT_INEQ_EVENT")
 }
 
 ///|
@@ -449,16 +413,13 @@ fn step_14() -> Unit raise {
     }
   })
   let t227 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t216), t226)
-  rv_level_set_event_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ h : (A) -> Real, ∀ v : Real, random_variable(p, h) → IN({(x : A) | IN(x, prob_carrier(p)) && h(x) == v}, prob_events(p))"), t227))
+  thm_store.set("RV_LEVEL_SET_EVENT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ h : (A) -> Real, ∀ v : Real, random_variable(p, h) → IN({(x : A) | IN(x, prob_carrier(p)) && h(x) == v}, prob_events(p))"), t227))
 }
-
-///|
-let rv_level_set_event_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RV_LEVEL_SET_EVENT")
 
 ///|
 /// `RV_LEVEL_SET_EVENT`
 pub fn rv_level_set_event() -> @kernel.Thm {
-  rv_level_set_event_c.get()
+  thm_store.get("RV_LEVEL_SET_EVENT")
 }
 
 ///|
@@ -551,16 +512,13 @@ fn step_15() -> Unit raise {
   })
   let t228 = @simp.rewrite_tac(@list.List([@expectation.simple_expectation()]))
   let t300 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t228), t232), t261), t262), t263), t264), @tactics.conj_tac), t299)
-  simple_expectation_comp_preserved_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ h : (A) -> Real, measure_preserving(p, tt) && simple_rv(p, h) → simple_expectation(p, (x : A) => h(tt(x))) == simple_expectation(p, h)"), t300))
+  thm_store.set("SIMPLE_EXPECTATION_COMP_PRESERVED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ h : (A) -> Real, measure_preserving(p, tt) && simple_rv(p, h) → simple_expectation(p, (x : A) => h(tt(x))) == simple_expectation(p, h)"), t300))
 }
-
-///|
-let simple_expectation_comp_preserved_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_EXPECTATION_COMP_PRESERVED")
 
 ///|
 /// `SIMPLE_EXPECTATION_COMP_PRESERVED`
 pub fn simple_expectation_comp_preserved() -> @kernel.Thm {
-  simple_expectation_comp_preserved_c.get()
+  thm_store.get("SIMPLE_EXPECTATION_COMP_PRESERVED")
 }
 
 ///|
@@ -590,16 +548,13 @@ fn step_16() -> Unit raise {
   let t303 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(random_variable_comp_mp()), t302), @tactics.all_tac])
   let t301 = @simp.rewrite_tac(@list.List([@expectation.simple_rv()]))
   let t322 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t301), @tactics.conj_tac), t303), t307), t321)
-  simple_rv_comp_mp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ h : (A) -> Real, measure_preserving(p, tt) && simple_rv(p, h) → simple_rv(p, (x : A) => h(tt(x)))"), t322))
+  thm_store.set("SIMPLE_RV_COMP_MP", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ h : (A) -> Real, measure_preserving(p, tt) && simple_rv(p, h) → simple_rv(p, (x : A) => h(tt(x)))"), t322))
 }
-
-///|
-let simple_rv_comp_mp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIMPLE_RV_COMP_MP")
 
 ///|
 /// `SIMPLE_RV_COMP_MP`
 pub fn simple_rv_comp_mp() -> @kernel.Thm {
-  simple_rv_comp_mp_c.get()
+  thm_store.get("SIMPLE_RV_COMP_MP")
 }
 
 ///|
@@ -746,16 +701,13 @@ fn step_17() -> Unit raise {
   })
   let t323 = @simp.abbrev_tac(@term_syntax.parse_term("(fn_ : (Num, A) -> Real) == ((n : Num) => nonneg_simple_fn_approx((p : Prob_space[A]), (f : (A) -> Real), n))"))
   let t441 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t323), t327), t330), t334), t336), t340), t366), t370), t415), t419), t421), t425), t440)
-  nn_expectation_comp_preserved_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ B : Real, measure_preserving(p, tt) && random_variable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= f(x)) && (∀ x : A, IN(x, prob_carrier(p)) → f(x) <= B) → nn_expectation(p, (x : A) => f(tt(x))) == nn_expectation(p, f)"), t441))
+  thm_store.set("NN_EXPECTATION_COMP_PRESERVED_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ B : Real, measure_preserving(p, tt) && random_variable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= f(x)) && (∀ x : A, IN(x, prob_carrier(p)) → f(x) <= B) → nn_expectation(p, (x : A) => f(tt(x))) == nn_expectation(p, f)"), t441))
 }
-
-///|
-let nn_expectation_comp_preserved_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NN_EXPECTATION_COMP_PRESERVED_BOUNDED")
 
 ///|
 /// `NN_EXPECTATION_COMP_PRESERVED_BOUNDED`
 pub fn nn_expectation_comp_preserved_bounded() -> @kernel.Thm {
-  nn_expectation_comp_preserved_bounded_c.get()
+  thm_store.get("NN_EXPECTATION_COMP_PRESERVED_BOUNDED")
 }
 
 ///|
@@ -987,16 +939,13 @@ fn step_18() -> Unit raise {
   })
   let t442 = @simp.abbrev_tac(@term_syntax.parse_term("(Xn : (Num, A) -> Real) == ((n : Num) => (x : A) => min((f : (A) -> Real)(x), real_of_num(n)))"))
   let t638 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t442), t446), t449), t453), t457), t461), t465), t469), t487), t491), t512), t516), t522), t526), t551), t555), t624), t628), t630), t634), t635), t636), t637)
-  nn_expectation_comp_preserved_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && random_variable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= f(x)) && integrable(p, f) → nn_expectation(p, (x : A) => f(tt(x))) == nn_expectation(p, f)"), t638))
+  thm_store.set("NN_EXPECTATION_COMP_PRESERVED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && random_variable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= f(x)) && integrable(p, f) → nn_expectation(p, (x : A) => f(tt(x))) == nn_expectation(p, f)"), t638))
 }
-
-///|
-let nn_expectation_comp_preserved_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NN_EXPECTATION_COMP_PRESERVED")
 
 ///|
 /// `NN_EXPECTATION_COMP_PRESERVED`
 pub fn nn_expectation_comp_preserved() -> @kernel.Thm {
-  nn_expectation_comp_preserved_c.get()
+  thm_store.get("NN_EXPECTATION_COMP_PRESERVED")
 }
 
 ///|
@@ -1137,16 +1086,13 @@ fn step_19() -> Unit raise {
   let t641 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(random_variable_comp_mp()), t640), @tactics.all_tac])
   let t639 = @simp.rewrite_tac(@list.List([@expectation.integrable()]))
   let t756 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t639), @tactics.conj_tac), t641), t642), t646), @tactics.strip_tac), t647), t648), t650), t689), t693), t709), t713), t729), t733), t755)
-  integrable_comp_mp_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => f(tt(x)))"), t756))
+  thm_store.set("INTEGRABLE_COMP_MP", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => f(tt(x)))"), t756))
 }
-
-///|
-let integrable_comp_mp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_COMP_MP")
 
 ///|
 /// `INTEGRABLE_COMP_MP`
 pub fn integrable_comp_mp() -> @kernel.Thm {
-  integrable_comp_mp_c.get()
+  thm_store.get("INTEGRABLE_COMP_MP")
 }
 
 ///|
@@ -1200,16 +1146,13 @@ fn step_20() -> Unit raise {
   let t757 = @simp.asm_rewrite_tac(@list.List([]))
   let t758 = @list.List([@tactics.then_tac(@tactics.match_mp_tac(integrable_comp_mp()), t757), @tactics.all_tac])
   let t796 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.repeat_tac(@tactics.strip_tac), t758), t759), t763), t776), t780), t794), t795)
-  expectation_comp_preserved_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => f(tt(x))) && expectation(p, (x : A) => f(tt(x))) == expectation(p, f)"), t796))
+  thm_store.set("EXPECTATION_COMP_PRESERVED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => f(tt(x))) && expectation(p, (x : A) => f(tt(x))) == expectation(p, f)"), t796))
 }
-
-///|
-let expectation_comp_preserved_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPECTATION_COMP_PRESERVED")
 
 ///|
 /// `EXPECTATION_COMP_PRESERVED`
 pub fn expectation_comp_preserved() -> @kernel.Thm {
-  expectation_comp_preserved_c.get()
+  thm_store.get("EXPECTATION_COMP_PRESERVED")
 }
 
 ///|
@@ -1221,16 +1164,13 @@ fn step_21() -> Unit raise {
   let t798 = @term_syntax.parse_term("ITER((n : Num), (tt : (A) -> A))")
   let t799 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t798, t797]), expectation_comp_preserved()))
   let t802 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t799), @tactics.ants_tac), t801)
-  expectation_iter_comp_preserved_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => f(ITER(n, tt, x))) && expectation(p, (x : A) => f(ITER(n, tt, x))) == expectation(p, f)"), t802))
+  thm_store.set("EXPECTATION_ITER_COMP_PRESERVED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => f(ITER(n, tt, x))) && expectation(p, (x : A) => f(ITER(n, tt, x))) == expectation(p, f)"), t802))
 }
-
-///|
-let expectation_iter_comp_preserved_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXPECTATION_ITER_COMP_PRESERVED")
 
 ///|
 /// `EXPECTATION_ITER_COMP_PRESERVED`
 pub fn expectation_iter_comp_preserved() -> @kernel.Thm {
-  expectation_iter_comp_preserved_c.get()
+  thm_store.get("EXPECTATION_ITER_COMP_PRESERVED")
 }
 
 ///|
@@ -1245,16 +1185,13 @@ fn step_22() -> Unit raise {
   let t804 = @tactics.x_gen_tac(@term_syntax.parse_term("(i : Num)"))
   let t803 = @tactics.match_mp_tac(@expectation.integrable_sum())
   let t811 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t803), t804), @tactics.disch_tac), t808), t809), t810)
-  ergodic_sum_integrable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))))"), t811))
+  thm_store.set("ERGODIC_SUM_INTEGRABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))))"), t811))
 }
-
-///|
-let ergodic_sum_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_SUM_INTEGRABLE")
 
 ///|
 /// `ERGODIC_SUM_INTEGRABLE`
 pub fn ergodic_sum_integrable() -> @kernel.Thm {
-  ergodic_sum_integrable_c.get()
+  thm_store.get("ERGODIC_SUM_INTEGRABLE")
 }
 
 ///|
@@ -1294,16 +1231,13 @@ fn step_23() -> Unit raise {
   let t813 = @term_syntax.parse_term("(k : Num) => (x : A) => (f : (A) -> Real)(ITER(k, (tt : (A) -> A), x))")
   let t814 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t813, t812]), @expectation.expectation_sum()))
   let t841 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t814), @tactics.ants_tac), t840)
-  ergodic_sum_expectation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → expectation(p, (x : A) => sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) == real_of_num(SUC(n)) * expectation(p, f)"), t841))
+  thm_store.set("ERGODIC_SUM_EXPECTATION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → expectation(p, (x : A) => sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) == real_of_num(SUC(n)) * expectation(p, f)"), t841))
 }
-
-///|
-let ergodic_sum_expectation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_SUM_EXPECTATION")
 
 ///|
 /// `ERGODIC_SUM_EXPECTATION`
 pub fn ergodic_sum_expectation() -> @kernel.Thm {
-  ergodic_sum_expectation_c.get()
+  thm_store.get("ERGODIC_SUM_EXPECTATION")
 }
 
 ///|
@@ -1313,16 +1247,13 @@ fn step_24() -> Unit raise {
   let t843 = @tactics.match_mp_tac(ergodic_sum_integrable())
   let t842 = @tactics.match_mp_tac(@expectation.integrable_cmul())
   let t845 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t842), t843), t844)
-  ergodic_avg_integrable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))))"), t845))
+  thm_store.set("ERGODIC_AVG_INTEGRABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, (x : A) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))))"), t845))
 }
-
-///|
-let ergodic_avg_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_AVG_INTEGRABLE")
 
 ///|
 /// `ERGODIC_AVG_INTEGRABLE`
 pub fn ergodic_avg_integrable() -> @kernel.Thm {
-  ergodic_avg_integrable_c.get()
+  thm_store.get("ERGODIC_AVG_INTEGRABLE")
 }
 
 ///|
@@ -1365,16 +1296,13 @@ fn step_25() -> Unit raise {
     }
   })
   let t875 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t849), t851), t854), t855), t859), t863), t864), t868), t869), t870), t871), t874)
-  ergodic_avg_expectation_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → expectation(p, (x : A) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) == expectation(p, f)"), t875))
+  thm_store.set("ERGODIC_AVG_EXPECTATION", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → expectation(p, (x : A) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) == expectation(p, f)"), t875))
 }
-
-///|
-let ergodic_avg_expectation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_AVG_EXPECTATION")
 
 ///|
 /// `ERGODIC_AVG_EXPECTATION`
 pub fn ergodic_avg_expectation() -> @kernel.Thm {
-  ergodic_avg_expectation_c.get()
+  thm_store.get("ERGODIC_AVG_EXPECTATION")
 }
 
 ///|
@@ -1528,31 +1456,25 @@ fn step_26() -> Unit raise {
     }
   })
   let t1009 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t879), t904), t905), t906), @tactics.conj_tac), t908), t909), t910), t911), t1008)
-  invariant_events_sub_sigma_algebra_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, measure_preserving(p, tt) → sub_sigma_algebra(p, {(A : (A) -> Bool) | invariant_event(p, tt, A)})"), t1009))
+  thm_store.set("INVARIANT_EVENTS_SUB_SIGMA_ALGEBRA", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, measure_preserving(p, tt) → sub_sigma_algebra(p, {(A : (A) -> Bool) | invariant_event(p, tt, A)})"), t1009))
 }
-
-///|
-let invariant_events_sub_sigma_algebra_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVARIANT_EVENTS_SUB_SIGMA_ALGEBRA")
 
 ///|
 /// `INVARIANT_EVENTS_SUB_SIGMA_ALGEBRA`
 pub fn invariant_events_sub_sigma_algebra() -> @kernel.Thm {
-  invariant_events_sub_sigma_algebra_c.get()
+  thm_store.get("INVARIANT_EVENTS_SUB_SIGMA_ALGEBRA")
 }
 
 ///|
 /// ergodic_maxsum
 fn step_27() -> Unit raise {
-  ergodic_maxsum_c.set(@define.define_(@term_syntax.parse_term("(ergodic_maxsum : ((A) -> Real, (A) -> A, Num, A) -> Real)((f : (A) -> Real), (tt : (A) -> A), 0, (x : A)) == max(f(x), real_of_num(0)) && ergodic_maxsum(f, tt, SUC((n : Num)), x) == max(ergodic_maxsum(f, tt, n, x), sum(op_dot_dot(0, SUC(n)), (k : Num) => f(ITER(k, tt, x))))")))
+  thm_store.set("ergodic_maxsum", @define.define_(@term_syntax.parse_term("(ergodic_maxsum : ((A) -> Real, (A) -> A, Num, A) -> Real)((f : (A) -> Real), (tt : (A) -> A), 0, (x : A)) == max(f(x), real_of_num(0)) && ergodic_maxsum(f, tt, SUC((n : Num)), x) == max(ergodic_maxsum(f, tt, n, x), sum(op_dot_dot(0, SUC(n)), (k : Num) => f(ITER(k, tt, x))))")))
 }
-
-///|
-let ergodic_maxsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ergodic_maxsum")
 
 ///|
 /// `ergodic_maxsum`
 pub fn ergodic_maxsum() -> @kernel.Thm {
-  ergodic_maxsum_c.get()
+  thm_store.get("ergodic_maxsum")
 }
 
 ///|
@@ -1570,16 +1492,13 @@ fn step_28() -> Unit raise {
   let t1017 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([ergodic_maxsum()]))), t1016), @calc_rat.real_arith_tac)
   let t1018 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([ergodic_maxsum()])), @calc_rat.real_arith_tac), t1017])
   let t1019 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t1018)
-  ergodic_maxsum_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, real_of_num(0) <= ergodic_maxsum(f, tt, n, x)"), t1019))
+  thm_store.set("ERGODIC_MAXSUM_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, real_of_num(0) <= ergodic_maxsum(f, tt, n, x)"), t1019))
 }
-
-///|
-let ergodic_maxsum_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_POS")
 
 ///|
 /// `ERGODIC_MAXSUM_POS`
 pub fn ergodic_maxsum_pos() -> @kernel.Thm {
-  ergodic_maxsum_pos_c.get()
+  thm_store.get("ERGODIC_MAXSUM_POS")
 }
 
 ///|
@@ -1624,16 +1543,13 @@ fn step_29() -> Unit raise {
   let t1021 = @term_syntax.parse_term("0")
   let t1022 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(k : Num) => (f : (A) -> Real)(ITER(k, (tt : (A) -> A), (x : A)))"), t1021, t1020]), @iterate.sum_clauses_left()))
   let t1051 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1022), t1023), t1027), @tactics.ap_term_tac), t1031), t1050)
-  ergodic_sum_shift_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, sum(op_dot_dot(0, SUC(n)), (k : Num) => f(ITER(k, tt, x))) == f(x) + sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x))))"), t1051))
+  thm_store.set("ERGODIC_SUM_SHIFT", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, sum(op_dot_dot(0, SUC(n)), (k : Num) => f(ITER(k, tt, x))) == f(x) + sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x))))"), t1051))
 }
-
-///|
-let ergodic_sum_shift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_SUM_SHIFT")
 
 ///|
 /// `ERGODIC_SUM_SHIFT`
 pub fn ergodic_sum_shift() -> @kernel.Thm {
-  ergodic_sum_shift_c.get()
+  thm_store.get("ERGODIC_SUM_SHIFT")
 }
 
 ///|
@@ -1641,16 +1557,13 @@ pub fn ergodic_sum_shift() -> @kernel.Thm {
 fn step_30() -> Unit raise {
   let t1052 = @simp.rewrite_tac(@list.List([ergodic_maxsum()]))
   let t1053 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1052), @calc_rat.real_arith_tac)
-  ergodic_maxsum_mono_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, ergodic_maxsum(f, tt, n, x) <= ergodic_maxsum(f, tt, SUC(n), x)"), t1053))
+  thm_store.set("ERGODIC_MAXSUM_MONO", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, ergodic_maxsum(f, tt, n, x) <= ergodic_maxsum(f, tt, SUC(n), x)"), t1053))
 }
-
-///|
-let ergodic_maxsum_mono_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_MONO")
 
 ///|
 /// `ERGODIC_MAXSUM_MONO`
 pub fn ergodic_maxsum_mono() -> @kernel.Thm {
-  ergodic_maxsum_mono_c.get()
+  thm_store.get("ERGODIC_MAXSUM_MONO")
 }
 
 ///|
@@ -1659,16 +1572,13 @@ fn step_31() -> Unit raise {
   let t1054 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([ergodic_maxsum()]))), @calc_rat.real_arith_tac)
   let t1055 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([ergodic_maxsum(), @iterate.sum_sing_numseg(), @iter.iter()])), @calc_rat.real_arith_tac), t1054])
   let t1056 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t1055)
-  ergodic_maxsum_ge_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) <= ergodic_maxsum(f, tt, n, x)"), t1056))
+  thm_store.set("ERGODIC_MAXSUM_GE_SUM", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) <= ergodic_maxsum(f, tt, n, x)"), t1056))
 }
-
-///|
-let ergodic_maxsum_ge_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_GE_SUM")
 
 ///|
 /// `ERGODIC_MAXSUM_GE_SUM`
 pub fn ergodic_maxsum_ge_sum() -> @kernel.Thm {
-  ergodic_maxsum_ge_sum_c.get()
+  thm_store.get("ERGODIC_MAXSUM_GE_SUM")
 }
 
 ///|
@@ -1741,16 +1651,13 @@ fn step_32() -> Unit raise {
   let t1103 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(x : A)")), @tactics.disch_tac), t1060), t1061), t1065), t1066), t1070), t1071), t1075), t1076), t1080), t1081), t1082), t1102)
   let t1104 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([ergodic_maxsum(), @iter.iter()])), @calc_rat.real_arith_tac), t1103])
   let t1105 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @nums.induct_tac), t1104)
-  ergodic_maxsum_key_ineq_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, ergodic_maxsum(f, tt, n, x) > real_of_num(0) → f(x) >= ergodic_maxsum(f, tt, n, x) - ergodic_maxsum(f, tt, n, tt(x))"), t1105))
+  thm_store.set("ERGODIC_MAXSUM_KEY_INEQ", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ n : Num, ∀ x : A, ergodic_maxsum(f, tt, n, x) > real_of_num(0) → f(x) >= ergodic_maxsum(f, tt, n, x) - ergodic_maxsum(f, tt, n, tt(x))"), t1105))
 }
-
-///|
-let ergodic_maxsum_key_ineq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_KEY_INEQ")
 
 ///|
 /// `ERGODIC_MAXSUM_KEY_INEQ`
 pub fn ergodic_maxsum_key_ineq() -> @kernel.Thm {
-  ergodic_maxsum_key_ineq_c.get()
+  thm_store.get("ERGODIC_MAXSUM_KEY_INEQ")
 }
 
 ///|
@@ -1793,16 +1700,13 @@ fn step_33() -> Unit raise {
     }
   })), t1109), t1110), t1111), t1112), t1134])
   let t1136 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @nums.induct_tac), t1135)
-  ergodic_maxsum_rv_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → random_variable(p, ergodic_maxsum(f, tt, n))"), t1136))
+  thm_store.set("ERGODIC_MAXSUM_RV", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → random_variable(p, ergodic_maxsum(f, tt, n))"), t1136))
 }
-
-///|
-let ergodic_maxsum_rv_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_RV")
 
 ///|
 /// `ERGODIC_MAXSUM_RV`
 pub fn ergodic_maxsum_rv() -> @kernel.Thm {
-  ergodic_maxsum_rv_c.get()
+  thm_store.get("ERGODIC_MAXSUM_RV")
 }
 
 ///|
@@ -1838,16 +1742,13 @@ fn step_34() -> Unit raise {
     }
   })), t1140), t1141), t1142), t1158])
   let t1160 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), @tactics.gen_tac), @nums.induct_tac), t1159)
-  ergodic_maxsum_integrable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, ergodic_maxsum(f, tt, n))"), t1160))
+  thm_store.set("ERGODIC_MAXSUM_INTEGRABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → integrable(p, ergodic_maxsum(f, tt, n))"), t1160))
 }
-
-///|
-let ergodic_maxsum_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_INTEGRABLE")
 
 ///|
 /// `ERGODIC_MAXSUM_INTEGRABLE`
 pub fn ergodic_maxsum_integrable() -> @kernel.Thm {
-  ergodic_maxsum_integrable_c.get()
+  thm_store.get("ERGODIC_MAXSUM_INTEGRABLE")
 }
 
 ///|
@@ -1887,16 +1788,13 @@ fn step_35() -> Unit raise {
     }
   })
   let t1188 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1164), t1166), t1170), t1187)
-  ergodic_maxsum_pos_event_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → IN({(x : A) | IN(x, prob_carrier(p)) && ergodic_maxsum(f, tt, n, x) > real_of_num(0)}, prob_events(p))"), t1188))
+  thm_store.set("ERGODIC_MAXSUM_POS_EVENT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → IN({(x : A) | IN(x, prob_carrier(p)) && ergodic_maxsum(f, tt, n, x) > real_of_num(0)}, prob_events(p))"), t1188))
 }
-
-///|
-let ergodic_maxsum_pos_event_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_MAXSUM_POS_EVENT")
 
 ///|
 /// `ERGODIC_MAXSUM_POS_EVENT`
 pub fn ergodic_maxsum_pos_event() -> @kernel.Thm {
-  ergodic_maxsum_pos_event_c.get()
+  thm_store.get("ERGODIC_MAXSUM_POS_EVENT")
 }
 
 ///|
@@ -2031,16 +1929,13 @@ fn step_36() -> Unit raise {
   })
   let t1189 = @simp.abbrev_tac(@term_syntax.parse_term("(A : (A) -> Bool) == {(x : A) | IN(x, prob_carrier((p : Prob_space[A]))) && ergodic_maxsum((f : (A) -> Real), (tt : (A) -> A), (n : Num), x) > real_of_num(0)}"))
   let t1292 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1189), t1193), t1196), t1200), t1202), t1206), t1208), t1212), t1214), t1218), t1265), t1266), t1267), @tactics.conj_tac), t1291)
-  maximal_ergodic_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → real_of_num(0) <= expectation(p, (x : A) => f(x) * indicator_fn({(x : A) | IN(x, prob_carrier(p)) && ergodic_maxsum(f, tt, n, x) > real_of_num(0)}, x))"), t1292))
+  thm_store.set("MAXIMAL_ERGODIC_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) → real_of_num(0) <= expectation(p, (x : A) => f(x) * indicator_fn({(x : A) | IN(x, prob_carrier(p)) && ergodic_maxsum(f, tt, n, x) > real_of_num(0)}, x))"), t1292))
 }
-
-///|
-let maximal_ergodic_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_ERGODIC_LEMMA")
 
 ///|
 /// `MAXIMAL_ERGODIC_LEMMA`
 pub fn maximal_ergodic_lemma() -> @kernel.Thm {
-  maximal_ergodic_lemma_c.get()
+  thm_store.get("MAXIMAL_ERGODIC_LEMMA")
 }
 
 ///|
@@ -2173,16 +2068,13 @@ fn step_37() -> Unit raise {
   })
   let t1293 = @simp.abbrev_tac(@term_syntax.parse_term("(Ainf : (A) -> Bool) == {(x : A) | IN(x, prob_carrier((p : Prob_space[A]))) && (∃ n : Num, ergodic_maxsum((f : (A) -> Real), (tt : (A) -> A), n, x) > real_of_num(0))}"))
   let t1399 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1293), t1297), t1306), t1310), @tactics.ants_tac), t1388), @tactics.strip_tac), t1389), t1390), @tactics.conj_tac), t1392), t1393), t1394), t1395), t1396), @tactics.disch_tac), @tactics.beta_tac), t1397), t1398)
-  maximal_ergodic_infinite_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → real_of_num(0) <= expectation(p, (x : A) => f(x) * indicator_fn({(x : A) | IN(x, prob_carrier(p)) && (∃ n : Num, ergodic_maxsum(f, tt, n, x) > real_of_num(0))}, x))"), t1399))
+  thm_store.set("MAXIMAL_ERGODIC_INFINITE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → real_of_num(0) <= expectation(p, (x : A) => f(x) * indicator_fn({(x : A) | IN(x, prob_carrier(p)) && (∃ n : Num, ergodic_maxsum(f, tt, n, x) > real_of_num(0))}, x))"), t1399))
 }
-
-///|
-let maximal_ergodic_infinite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAXIMAL_ERGODIC_INFINITE")
 
 ///|
 /// `MAXIMAL_ERGODIC_INFINITE`
 pub fn maximal_ergodic_infinite() -> @kernel.Thm {
-  maximal_ergodic_infinite_c.get()
+  thm_store.get("MAXIMAL_ERGODIC_INFINITE")
 }
 
 ///|
@@ -2209,16 +2101,13 @@ fn step_38() -> Unit raise {
   let t1400 = @term_syntax.parse_term("(k : Num)")
   let t1401 = @tactics.spec_tac(@term_syntax.parse_term("(k : Num)"), t1400)
   let t1418 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t1401), @nums.induct_tac), t1417)
-  iter_in_invariant_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ A : (A) -> Bool, ∀ x : A, ∀ k : Num, measure_preserving(p, tt) && invariant_event(p, tt, A) && IN(x, A) → IN(ITER(k, tt, x), A)"), t1418))
+  thm_store.set("ITER_IN_INVARIANT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ A : (A) -> Bool, ∀ x : A, ∀ k : Num, measure_preserving(p, tt) && invariant_event(p, tt, A) && IN(x, A) → IN(ITER(k, tt, x), A)"), t1418))
 }
-
-///|
-let iter_in_invariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_IN_INVARIANT")
 
 ///|
 /// `ITER_IN_INVARIANT`
 pub fn iter_in_invariant() -> @kernel.Thm {
-  iter_in_invariant_c.get()
+  thm_store.get("ITER_IN_INVARIANT")
 }
 
 ///|
@@ -2322,16 +2211,13 @@ fn step_39() -> Unit raise {
   })
   let t1419 = @simp.abbrev_tac(@term_syntax.parse_term("(g : (A) -> Real) == ((x : A) => (f : (A) -> Real)(x) * indicator_fn((A : (A) -> Bool), x))"))
   let t1501 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1419), t1423), t1426), t1430), t1489), t1492), t1493), t1497), t1500)
-  mel_invariant_set_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ A : (A) -> Bool, measure_preserving(p, tt) && integrable(p, f) && IN(A, prob_events(p)) && invariant_event(p, tt, A) && (∀ x : A, IN(x, A) → (∃ n : Num, sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) > real_of_num(0))) → real_of_num(0) <= expectation(p, (x : A) => f(x) * indicator_fn(A, x))"), t1501))
+  thm_store.set("MEL_INVARIANT_SET", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ A : (A) -> Bool, measure_preserving(p, tt) && integrable(p, f) && IN(A, prob_events(p)) && invariant_event(p, tt, A) && (∀ x : A, IN(x, A) → (∃ n : Num, sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) > real_of_num(0))) → real_of_num(0) <= expectation(p, (x : A) => f(x) * indicator_fn(A, x))"), t1501))
 }
-
-///|
-let mel_invariant_set_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEL_INVARIANT_SET")
 
 ///|
 /// `MEL_INVARIANT_SET`
 pub fn mel_invariant_set() -> @kernel.Thm {
-  mel_invariant_set_c.get()
+  thm_store.get("MEL_INVARIANT_SET")
 }
 
 ///|
@@ -2369,16 +2255,13 @@ fn step_40() -> Unit raise {
   let t1503 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool)) == (!q → !p)"))]))
   let t1502 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) && (r : Bool) → (s : Bool)) == (p && q → r → s)"))]))
   let t1533 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1502), @tactics.strip_tac), t1503), t1504), @tactics.disch_tac), t1505), t1506), t1507), @tactics.conj_tac), t1532)
-  real_limsup_gt_exists_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ b : Real, ∀ c : Real, ∀ B : Real, (∀ n : Num, c <= s(n)) && (∀ n : Num, s(n) <= B) && real_limsup(s) > b → (∃ n : Num, s(n) > b)"), t1533))
+  thm_store.set("REAL_LIMSUP_GT_EXISTS_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ b : Real, ∀ c : Real, ∀ B : Real, (∀ n : Num, c <= s(n)) && (∀ n : Num, s(n) <= B) && real_limsup(s) > b → (∃ n : Num, s(n) > b)"), t1533))
 }
-
-///|
-let real_limsup_gt_exists_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMSUP_GT_EXISTS_BOUNDED")
 
 ///|
 /// `REAL_LIMSUP_GT_EXISTS_BOUNDED`
 pub fn real_limsup_gt_exists_bounded() -> @kernel.Thm {
-  real_limsup_gt_exists_bounded_c.get()
+  thm_store.get("REAL_LIMSUP_GT_EXISTS_BOUNDED")
 }
 
 ///|
@@ -2419,16 +2302,13 @@ fn step_41() -> Unit raise {
   let t1535 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((p : Bool) → (q : Bool)) == (!q → !p)"))]))
   let t1534 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((p : Bool) && (q : Bool) && (r : Bool) → (s : Bool)) == (p && q → r → s)"))]))
   let t1568 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1534), @tactics.strip_tac), t1535), t1536), @tactics.disch_tac), t1537), t1541), @tactics.ants_tac), t1567)
-  real_liminf_lt_exists_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ a : Real, ∀ c : Real, ∀ B : Real, (∀ n : Num, c <= s(n)) && (∀ n : Num, s(n) <= B) && real_liminf(s) < a → (∃ n : Num, s(n) < a)"), t1568))
+  thm_store.set("REAL_LIMINF_LT_EXISTS_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ a : Real, ∀ c : Real, ∀ B : Real, (∀ n : Num, c <= s(n)) && (∀ n : Num, s(n) <= B) && real_liminf(s) < a → (∃ n : Num, s(n) < a)"), t1568))
 }
-
-///|
-let real_liminf_lt_exists_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMINF_LT_EXISTS_BOUNDED")
 
 ///|
 /// `REAL_LIMINF_LT_EXISTS_BOUNDED`
 pub fn real_liminf_lt_exists_bounded() -> @kernel.Thm {
-  real_liminf_lt_exists_bounded_c.get()
+  thm_store.get("REAL_LIMINF_LT_EXISTS_BOUNDED")
 }
 
 ///|
@@ -2466,16 +2346,13 @@ fn step_42() -> Unit raise {
   let t1570 = @simp.rewrite_tac(@list.List([@iterate.sum_sub_numseg(), @iterate.sum_const_numseg(), @arith.sub_0(), @arith.add1()]))
   let t1569 = @simp.rewrite_tac(@list.List([@realax.real_gt()]))
   let t1594 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1569), @tactics.disch_tac), t1570), t1571), t1572), t1576), t1577), t1581), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t1585), t1593)
-  avg_gt_imp_sum_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ b : Real, ∀ n : Num, inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) > b → sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)) - b) > real_of_num(0)"), t1594))
+  thm_store.set("AVG_GT_IMP_SUM_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ b : Real, ∀ n : Num, inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) > b → sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)) - b) > real_of_num(0)"), t1594))
 }
-
-///|
-let avg_gt_imp_sum_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AVG_GT_IMP_SUM_POS")
 
 ///|
 /// `AVG_GT_IMP_SUM_POS`
 pub fn avg_gt_imp_sum_pos() -> @kernel.Thm {
-  avg_gt_imp_sum_pos_c.get()
+  thm_store.get("AVG_GT_IMP_SUM_POS")
 }
 
 ///|
@@ -2513,16 +2390,13 @@ fn step_43() -> Unit raise {
   let t1596 = @simp.rewrite_tac(@list.List([@iterate.sum_sub_numseg(), @iterate.sum_const_numseg(), @arith.sub_0(), @arith.add1()]))
   let t1595 = @simp.rewrite_tac(@list.List([@realax.real_gt()]))
   let t1620 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t1595), t1596), t1597), t1598), t1602), t1603), t1607), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t1611), t1619)
-  avg_lt_imp_sum_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ a : Real, ∀ n : Num, inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) < a → sum(op_dot_dot(0, n), (k : Num) => a - f(ITER(k, tt, x))) > real_of_num(0)"), t1620))
+  thm_store.set("AVG_LT_IMP_SUM_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ a : Real, ∀ n : Num, inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) < a → sum(op_dot_dot(0, n), (k : Num) => a - f(ITER(k, tt, x))) > real_of_num(0)"), t1620))
 }
-
-///|
-let avg_lt_imp_sum_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AVG_LT_IMP_SUM_POS")
 
 ///|
 /// `AVG_LT_IMP_SUM_POS`
 pub fn avg_lt_imp_sum_pos() -> @kernel.Thm {
-  avg_lt_imp_sum_pos_c.get()
+  thm_store.get("AVG_LT_IMP_SUM_POS")
 }
 
 ///|
@@ -2595,16 +2469,13 @@ fn step_44() -> Unit raise {
   })
   let t1621 = @simp.rewrite_tac(@list.List([@real.real_abs_mul(), @real.real_abs_inv(), @calc_int.real_abs_num()]))
   let t1674 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1621), t1625), t1645), t1649), t1650), t1651), t1652), @tactics.conj_tac), t1673)
-  ergodic_avg_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ n : Num, ∀ x : A, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && IN(x, prob_carrier(p)) → abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) <= C"), t1674))
+  thm_store.set("ERGODIC_AVG_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ n : Num, ∀ x : A, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && IN(x, prob_carrier(p)) → abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) <= C"), t1674))
 }
-
-///|
-let ergodic_avg_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_AVG_BOUNDED")
 
 ///|
 /// `ERGODIC_AVG_BOUNDED`
 pub fn ergodic_avg_bounded() -> @kernel.Thm {
-  ergodic_avg_bounded_c.get()
+  thm_store.get("ERGODIC_AVG_BOUNDED")
 }
 
 ///|
@@ -2630,16 +2501,13 @@ fn step_45() -> Unit raise {
   })
   let t1675 = @simp.rewrite_tac(@list.List([@equal.gsym(@real.real_sub_ldistrib())]))
   let t1693 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1675), @tactics.ap_term_tac), t1678), t1685), t1686), t1688), @nums.induct_tac), t1692)
-  avg_shift_diff_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ n : Num, inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x)))) - inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) == inv(real_of_num(SUC(n))) * (f(ITER(SUC(n), tt, x)) - f(x))"), t1693))
+  thm_store.set("AVG_SHIFT_DIFF", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ n : Num, inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x)))) - inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) == inv(real_of_num(SUC(n))) * (f(ITER(SUC(n), tt, x)) - f(x))"), t1693))
 }
-
-///|
-let avg_shift_diff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AVG_SHIFT_DIFF")
 
 ///|
 /// `AVG_SHIFT_DIFF`
 pub fn avg_shift_diff() -> @kernel.Thm {
-  avg_shift_diff_c.get()
+  thm_store.get("AVG_SHIFT_DIFF")
 }
 
 ///|
@@ -2777,16 +2645,13 @@ fn step_46() -> Unit raise {
     }
   })
   let t1809 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1697), t1714), t1718), t1734), t1738), t1800), t1804), t1806), t1807), t1808)
-  ergodic_oscillation_measurable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ a : Real, ∀ b : Real, ∀ C : Real, measure_preserving(p, tt) && integrable(p, f) && a < b && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → IN({(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < a && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > b}, prob_events(p))"), t1809))
+  thm_store.set("ERGODIC_OSCILLATION_MEASURABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ a : Real, ∀ b : Real, ∀ C : Real, measure_preserving(p, tt) && integrable(p, f) && a < b && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → IN({(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < a && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > b}, prob_events(p))"), t1809))
 }
-
-///|
-let ergodic_oscillation_measurable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_OSCILLATION_MEASURABLE")
 
 ///|
 /// `ERGODIC_OSCILLATION_MEASURABLE`
 pub fn ergodic_oscillation_measurable() -> @kernel.Thm {
-  ergodic_oscillation_measurable_c.get()
+  thm_store.get("ERGODIC_OSCILLATION_MEASURABLE")
 }
 
 ///|
@@ -2850,16 +2715,13 @@ fn step_47() -> Unit raise {
   let t1812 = @list.List([@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("0")), t1811), @tactics.all_tac])
   let t1810 = @class.asm_cases_tac(@term_syntax.parse_term("(c : Real) == real_of_num(0)"))
   let t1856 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1810), t1812), t1816), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t1817), t1818), t1825), t1828), t1832), t1835), t1836), t1840), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1841), t1842), @tactics.conj_tac), t1855)
-  archimedean_inv_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ eps : Real, real_of_num(0) <= c && real_of_num(0) < eps → (∃ N : Num, c * inv(real_of_num(SUC(N))) < eps)"), t1856))
+  thm_store.set("ARCHIMEDEAN_INV_BOUND", @tactics.prove(@term_syntax.parse_term("∀ c : Real, ∀ eps : Real, real_of_num(0) <= c && real_of_num(0) < eps → (∃ N : Num, c * inv(real_of_num(SUC(N))) < eps)"), t1856))
 }
-
-///|
-let archimedean_inv_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ARCHIMEDEAN_INV_BOUND")
 
 ///|
 /// `ARCHIMEDEAN_INV_BOUND`
 pub fn archimedean_inv_bound() -> @kernel.Thm {
-  archimedean_inv_bound_c.get()
+  thm_store.get("ARCHIMEDEAN_INV_BOUND")
 }
 
 ///|
@@ -2913,16 +2775,13 @@ fn step_48() -> Unit raise {
   let t1895 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.member_not_empty()), @sets.in_elim_thm()])), t1858), t1894])
   let t1857 = @tactics.match_mp_tac(@sets.real_le_inf())
   let t1896 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1857), @tactics.conj_tac), t1895)
-  inf_perturb_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → inf({t((k : Num)) | k >= N}) - c * inv(real_of_num(SUC(N))) <= inf({s((k : Num)) | k >= N})"), t1896))
+  thm_store.set("INF_PERTURB_BOUND", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → inf({t((k : Num)) | k >= N}) - c * inv(real_of_num(SUC(N))) <= inf({s((k : Num)) | k >= N})"), t1896))
 }
-
-///|
-let inf_perturb_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INF_PERTURB_BOUND")
 
 ///|
 /// `INF_PERTURB_BOUND`
 pub fn inf_perturb_bound() -> @kernel.Thm {
-  inf_perturb_bound_c.get()
+  thm_store.get("INF_PERTURB_BOUND")
 }
 
 ///|
@@ -2948,16 +2807,13 @@ fn step_49() -> Unit raise {
   let t1898 = @kernel.inst_rule(@list.List([(@term_syntax.parse_term("{(s : (Num) -> Real)((k : Num)) | k >= (N : Num)}"), t1897)]), @sets.real_le_inf())
   let t1899 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("inf({(s : (Num) -> Real)((k : Num)) | k >= (M : Num)})"), t1898))
   let t1916 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1899), t1900), @tactics.conj_tac), t1915)
-  inf_subset_le_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ M : Num, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && M <= N → inf({s((k : Num)) | k >= M}) <= inf({s((k : Num)) | k >= N})"), t1916))
+  thm_store.set("INF_SUBSET_LE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ M : Num, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && M <= N → inf({s((k : Num)) | k >= M}) <= inf({s((k : Num)) | k >= N})"), t1916))
 }
-
-///|
-let inf_subset_le_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INF_SUBSET_LE")
 
 ///|
 /// `INF_SUBSET_LE`
 pub fn inf_subset_le() -> @kernel.Thm {
-  inf_subset_le_c.get()
+  thm_store.get("INF_SUBSET_LE")
 }
 
 ///|
@@ -3013,16 +2869,13 @@ fn step_50() -> Unit raise {
   let t1918 = @tactics.match_mp_tac(@sets.real_sup_le())
   let t1917 = @simp.abbrev_tac(@term_syntax.parse_term("(S' : Real) == sup({(t : (Num) -> Real)((k : Num)) | k >= (N : Num)})"))
   let t1958 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1917), t1918), @tactics.conj_tac), t1920), t1921), t1922), t1930), t1934), t1942), t1946), t1957), @calc_rat.asm_real_arith_tac)
-  sup_perturb_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → sup({s((k : Num)) | k >= N}) <= sup({t((k : Num)) | k >= N}) + c * inv(real_of_num(SUC(N)))"), t1958))
+  thm_store.set("SUP_PERTURB_BOUND", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → sup({s((k : Num)) | k >= N}) <= sup({t((k : Num)) | k >= N}) + c * inv(real_of_num(SUC(N)))"), t1958))
 }
-
-///|
-let sup_perturb_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUP_PERTURB_BOUND")
 
 ///|
 /// `SUP_PERTURB_BOUND`
 pub fn sup_perturb_bound() -> @kernel.Thm {
-  sup_perturb_bound_c.get()
+  thm_store.get("SUP_PERTURB_BOUND")
 }
 
 ///|
@@ -3041,16 +2894,13 @@ fn step_51() -> Unit raise {
   let t1961 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@sets.member_not_empty()), @sets.in_elim_thm()])), t1960), @tactics.all_tac])
   let t1959 = @tactics.match_mp_tac(@sets.real_sup_le_subset())
   let t1971 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1959), @tactics.conj_tac), t1961), @tactics.conj_tac), t1970)
-  sup_subset_ge_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ M : Num, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && M <= N → sup({s((k : Num)) | k >= N}) <= sup({s((k : Num)) | k >= M})"), t1971))
+  thm_store.set("SUP_SUBSET_GE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ M : Num, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && M <= N → sup({s((k : Num)) | k >= N}) <= sup({s((k : Num)) | k >= M})"), t1971))
 }
-
-///|
-let sup_subset_ge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUP_SUBSET_GE")
 
 ///|
 /// `SUP_SUBSET_GE`
 pub fn sup_subset_ge() -> @kernel.Thm {
-  sup_subset_ge_c.get()
+  thm_store.get("SUP_SUBSET_GE")
 }
 
 ///|
@@ -3080,16 +2930,13 @@ fn step_52() -> Unit raise {
   let t1973 = @tactics.match_mp_tac(@sets.inf_le_element())
   let t1972 = @simp.rewrite_tac(@list.List([@expectation.real_limsup()]))
   let t1993 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1972), t1973), @tactics.conj_tac), t1992)
-  real_limsup_le_sup_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) → real_limsup(s) <= sup({s((k : Num)) | k >= N})"), t1993))
+  thm_store.set("REAL_LIMSUP_LE_SUP'", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ N : Num, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) → real_limsup(s) <= sup({s((k : Num)) | k >= N})"), t1993))
 }
-
-///|
-let real_limsup_le_sup_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMSUP_LE_SUP'")
 
 ///|
 /// `REAL_LIMSUP_LE_SUP'`
 pub fn real_limsup_le_sup_p() -> @kernel.Thm {
-  real_limsup_le_sup_p_c.get()
+  thm_store.get("REAL_LIMSUP_LE_SUP'")
 }
 
 ///|
@@ -3178,16 +3025,13 @@ fn step_53() -> Unit raise {
   let t1995 = @tactics.x_gen_tac(@term_syntax.parse_term("(eps : Real)"))
   let t1994 = @tactics.match_mp_tac(real_le_epsilon())
   let t2071 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1994), t1995), @tactics.disch_tac), t1997), t1998), t2001), t2002), t2003), @tactics.conj_tac), t2006), t2007), t2008), t2012), t2027), @tactics.ants_tac), t2028), t2029), t2070)
-  real_liminf_le_perturb_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_liminf(t) <= real_liminf(s)"), t2071))
+  thm_store.set("REAL_LIMINF_LE_PERTURB", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_liminf(t) <= real_liminf(s)"), t2071))
 }
-
-///|
-let real_liminf_le_perturb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMINF_LE_PERTURB")
 
 ///|
 /// `REAL_LIMINF_LE_PERTURB`
 pub fn real_liminf_le_perturb() -> @kernel.Thm {
-  real_liminf_le_perturb_c.get()
+  thm_store.get("REAL_LIMINF_LE_PERTURB")
 }
 
 ///|
@@ -3217,16 +3061,13 @@ fn step_54() -> Unit raise {
   let t2090 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(real_liminf_le_perturb()), t2078), t2079), @tactics.gen_tac), t2080), t2081), t2089])
   let t2072 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) <= (b : Real) && b <= a → a == b")))
   let t2091 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2072), @tactics.conj_tac), t2090)
-  real_liminf_perturb_null_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_liminf(s) == real_liminf(t)"), t2091))
+  thm_store.set("REAL_LIMINF_PERTURB_NULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_liminf(s) == real_liminf(t)"), t2091))
 }
-
-///|
-let real_liminf_perturb_null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMINF_PERTURB_NULL")
 
 ///|
 /// `REAL_LIMINF_PERTURB_NULL`
 pub fn real_liminf_perturb_null() -> @kernel.Thm {
-  real_liminf_perturb_null_c.get()
+  thm_store.get("REAL_LIMINF_PERTURB_NULL")
 }
 
 ///|
@@ -3328,16 +3169,13 @@ fn step_55() -> Unit raise {
   let t2093 = @tactics.x_gen_tac(@term_syntax.parse_term("(eps : Real)"))
   let t2092 = @tactics.match_mp_tac(real_le_epsilon())
   let t2180 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2092), t2093), @tactics.disch_tac), t2095), t2096), t2099), t2103), t2113), t2116), t2143), t2144), t2148), t2149), @tactics.disch_tac), t2155), t2156), @tactics.disch_tac), t2161), t2162), @tactics.ants_tac), t2163), @tactics.disch_tac), t2167), t2172), t2173), t2174), t2175), t2176), t2177), t2178), t2179), @calc_rat.asm_real_arith_tac)
-  real_limsup_le_perturb_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_limsup(s) <= real_limsup(t)"), t2180))
+  thm_store.set("REAL_LIMSUP_LE_PERTURB", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_limsup(s) <= real_limsup(t)"), t2180))
 }
-
-///|
-let real_limsup_le_perturb_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMSUP_LE_PERTURB")
 
 ///|
 /// `REAL_LIMSUP_LE_PERTURB`
 pub fn real_limsup_le_perturb() -> @kernel.Thm {
-  real_limsup_le_perturb_c.get()
+  thm_store.get("REAL_LIMSUP_LE_PERTURB")
 }
 
 ///|
@@ -3367,16 +3205,13 @@ fn step_56() -> Unit raise {
   let t2199 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(real_limsup_le_perturb()), t2187), t2188), t2198])
   let t2181 = @tactics.match_mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("(a : Real) <= (b : Real) && b <= a → a == b")))
   let t2200 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2181), @tactics.conj_tac), t2199)
-  real_limsup_perturb_null_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_limsup(s) == real_limsup(t)"), t2200))
+  thm_store.set("REAL_LIMSUP_PERTURB_NULL", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ t : (Num) -> Real, ∀ lb : Real, ∀ ub : Real, ∀ c : Real, (∀ n : Num, lb <= s(n)) && (∀ n : Num, s(n) <= ub) && (∀ n : Num, lb <= t(n)) && (∀ n : Num, t(n) <= ub) && (∀ n : Num, abs(s(n) - t(n)) <= c * inv(real_of_num(SUC(n)))) && real_of_num(0) <= c → real_limsup(s) == real_limsup(t)"), t2200))
 }
-
-///|
-let real_limsup_perturb_null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMSUP_PERTURB_NULL")
 
 ///|
 /// `REAL_LIMSUP_PERTURB_NULL`
 pub fn real_limsup_perturb_null() -> @kernel.Thm {
-  real_limsup_perturb_null_c.get()
+  thm_store.get("REAL_LIMSUP_PERTURB_NULL")
 }
 
 ///|
@@ -3421,16 +3256,13 @@ fn step_57() -> Unit raise {
   let t2203 = @term_syntax.parse_term("(tt : (A) -> A)")
   let t2204 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(f : (A) -> Real)"), t2203, t2202, t2201]), avg_shift_diff()))
   let t2232 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2204), t2208), t2209), t2210), t2211), @tactics.conj_tac), t2231)
-  ergodic_avg_diff_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ x : A, ∀ n : Num, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && real_of_num(0) <= C && IN(x, prob_carrier(p)) → abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x)))) - inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) <= real_of_num(2) * C * inv(real_of_num(SUC(n)))"), t2232))
+  thm_store.set("ERGODIC_AVG_DIFF_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ x : A, ∀ n : Num, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && real_of_num(0) <= C && IN(x, prob_carrier(p)) → abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x)))) - inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) <= real_of_num(2) * C * inv(real_of_num(SUC(n)))"), t2232))
 }
-
-///|
-let ergodic_avg_diff_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_AVG_DIFF_BOUND")
 
 ///|
 /// `ERGODIC_AVG_DIFF_BOUND`
 pub fn ergodic_avg_diff_bound() -> @kernel.Thm {
-  ergodic_avg_diff_bound_c.get()
+  thm_store.get("ERGODIC_AVG_DIFF_BOUND")
 }
 
 ///|
@@ -3522,16 +3354,13 @@ fn step_58() -> Unit raise {
   let t2317 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => (f : (A) -> Real)(ITER(k, (tt : (A) -> A), tt((x : A)))))"), t2237, t2236, t2235, t2234]), real_limsup_le_perturb())), @tactics.beta_tac), t2238), t2239), t2274), t2316])
   let t2233 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())]))
   let t2318 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2233), @tactics.conj_tac), t2317)
-  ergodic_limsup_shift_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && real_of_num(0) <= C → (∀ x : A, IN(x, prob_carrier(p)) → real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x))))) == real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))))"), t2318))
+  thm_store.set("ERGODIC_LIMSUP_SHIFT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && real_of_num(0) <= C → (∀ x : A, IN(x, prob_carrier(p)) → real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x))))) == real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))))"), t2318))
 }
-
-///|
-let ergodic_limsup_shift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_LIMSUP_SHIFT")
 
 ///|
 /// `ERGODIC_LIMSUP_SHIFT`
 pub fn ergodic_limsup_shift() -> @kernel.Thm {
-  ergodic_limsup_shift_c.get()
+  thm_store.get("ERGODIC_LIMSUP_SHIFT")
 }
 
 ///|
@@ -3623,16 +3452,13 @@ fn step_59() -> Unit raise {
   let t2403 = @list.List([@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => (f : (A) -> Real)(ITER(k, (tt : (A) -> A), (x : A))))"), t2323, t2322, t2321, t2320]), real_liminf_le_perturb())), @tactics.beta_tac), t2324), t2325), t2360), t2402])
   let t2319 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_le_antisym())]))
   let t2404 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2319), @tactics.conj_tac), t2403)
-  ergodic_liminf_shift_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && real_of_num(0) <= C → (∀ x : A, IN(x, prob_carrier(p)) → real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x))))) == real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))))"), t2404))
+  thm_store.set("ERGODIC_LIMINF_SHIFT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, measure_preserving(p, tt) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && real_of_num(0) <= C → (∀ x : A, IN(x, prob_carrier(p)) → real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x))))) == real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))))"), t2404))
 }
-
-///|
-let ergodic_liminf_shift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_LIMINF_SHIFT")
 
 ///|
 /// `ERGODIC_LIMINF_SHIFT`
 pub fn ergodic_liminf_shift() -> @kernel.Thm {
-  ergodic_liminf_shift_c.get()
+  thm_store.get("ERGODIC_LIMINF_SHIFT")
 }
 
 ///|
@@ -3755,16 +3581,13 @@ fn step_60() -> Unit raise {
     }
   })
   let t2500 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2408), t2418), t2419), @tactics.conj_tac), t2422), t2423), t2424), @tactics.eq_tac), t2499)
-  ergodic_oscillation_invariant_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ a : Real, ∀ b : Real, measure_preserving(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && a < b → invariant_event(p, tt, {(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < a && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > b})"), t2500))
+  thm_store.set("ERGODIC_OSCILLATION_INVARIANT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ a : Real, ∀ b : Real, measure_preserving(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && a < b → invariant_event(p, tt, {(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < a && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > b})"), t2500))
 }
-
-///|
-let ergodic_oscillation_invariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_OSCILLATION_INVARIANT")
 
 ///|
 /// `ERGODIC_OSCILLATION_INVARIANT`
 pub fn ergodic_oscillation_invariant() -> @kernel.Thm {
-  ergodic_oscillation_invariant_c.get()
+  thm_store.get("ERGODIC_OSCILLATION_INVARIANT")
 }
 
 ///|
@@ -4110,16 +3933,13 @@ fn step_61() -> Unit raise {
   })
   let t2501 = @simp.abbrev_tac(@term_syntax.parse_term("(O_ab : (A) -> Bool) == {(x : A) | IN(x, prob_carrier((p : Prob_space[A]))) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => (f : (A) -> Real)(ITER(k, (tt : (A) -> A), x)))) < (a : Real) && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > (b : Real)}"))
   let t2777 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2501), t2505), t2509), t2513), t2517), t2521), t2573), t2577), t2617), t2621), t2661), t2665), t2667), t2671), t2673), t2677), t2697), t2701), t2721), t2725), t2750), t2751), @tactics.conj_tac), t2776)
-  ergodic_oscillation_null_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ a : Real, ∀ b : Real, ∀ C : Real, measure_preserving(p, tt) && integrable(p, f) && a < b && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < a && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > b}) == real_of_num(0)"), t2777))
+  thm_store.set("ERGODIC_OSCILLATION_NULL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ a : Real, ∀ b : Real, ∀ C : Real, measure_preserving(p, tt) && integrable(p, f) && a < b && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < a && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > b}) == real_of_num(0)"), t2777))
 }
-
-///|
-let ergodic_oscillation_null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_OSCILLATION_NULL")
 
 ///|
 /// `ERGODIC_OSCILLATION_NULL`
 pub fn ergodic_oscillation_null() -> @kernel.Thm {
-  ergodic_oscillation_null_c.get()
+  thm_store.get("ERGODIC_OSCILLATION_NULL")
 }
 
 ///|
@@ -4336,16 +4156,13 @@ fn step_62() -> Unit raise {
   let t2779 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t2778 = @simp.rewrite_tac(@list.List([@realanalysis.reallim_sequentially()]))
   let t2963 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2778), t2779), @tactics.disch_tac), t2780), t2784), t2794), t2798), t2808), t2812), t2828), t2832), t2848), t2849), t2882), t2883), t2919), t2920), t2921), @tactics.disch_tac), t2922), t2926), t2930), t2934), t2938), t2942), t2946), t2952), t2956), t2962), @calc_rat.asm_real_arith_tac)
-  bounded_limsup_liminf_converge_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ C : Real, (∀ n : Num, abs(s(n)) <= C) && real_limsup(s) == real_liminf(s) → op_minus_minus_minus_gt(s, real_limsup(s), sequentially)"), t2963))
+  thm_store.set("BOUNDED_LIMSUP_LIMINF_CONVERGE", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ C : Real, (∀ n : Num, abs(s(n)) <= C) && real_limsup(s) == real_liminf(s) → op_minus_minus_minus_gt(s, real_limsup(s), sequentially)"), t2963))
 }
-
-///|
-let bounded_limsup_liminf_converge_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUNDED_LIMSUP_LIMINF_CONVERGE")
 
 ///|
 /// `BOUNDED_LIMSUP_LIMINF_CONVERGE`
 pub fn bounded_limsup_liminf_converge() -> @kernel.Thm {
-  bounded_limsup_liminf_converge_c.get()
+  thm_store.get("BOUNDED_LIMSUP_LIMINF_CONVERGE")
 }
 
 ///|
@@ -4399,16 +4216,13 @@ fn step_63() -> Unit raise {
   let t2965 = @tactics.match_mp_tac(@sets.real_sup_le())
   let t2964 = @simp.rewrite_tac(@list.List([@expectation.real_limsup(), @expectation.real_liminf()]))
   let t3007 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2964), t2965), @tactics.conj_tac), t2967), t2968), t2969), t2973), t2974), @tactics.conj_tac), t2976), t2977), t2978), t2982), t2983), t2984), @tactics.conj_tac), t3006)
-  real_liminf_le_limsup_abs_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ C : Real, (∀ n : Num, abs(s(n)) <= C) → real_liminf(s) <= real_limsup(s)"), t3007))
+  thm_store.set("REAL_LIMINF_LE_LIMSUP_ABS", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, ∀ C : Real, (∀ n : Num, abs(s(n)) <= C) → real_liminf(s) <= real_limsup(s)"), t3007))
 }
-
-///|
-let real_liminf_le_limsup_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMINF_LE_LIMSUP_ABS")
 
 ///|
 /// `REAL_LIMINF_LE_LIMSUP_ABS`
 pub fn real_liminf_le_limsup_abs() -> @kernel.Thm {
-  real_liminf_le_limsup_abs_c.get()
+  thm_store.get("REAL_LIMINF_LE_LIMSUP_ABS")
 }
 
 ///|
@@ -4623,16 +4437,13 @@ fn step_64() -> Unit raise {
   })
   let t3008 = @simp.rewrite_tac(@list.List([@expectation.almost_surely()]))
   let t3181 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3008), t3012), t3014), t3015), t3030), t3031), t3033), t3037), t3051), t3052), t3053), @tactics.conj_tac), t3068), t3069), t3070), @tactics.strip_tac), t3071), t3075), t3128), t3132), t3138), t3142), t3145), t3147), t3148), t3149), t3151), t3152), t3153), t3154), t3173), t3174), @tactics.conj_tac), t3176), t3177), t3178), t3179), t3180)
-  birkhoff_ergodic_theorem_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, measure_preserving(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → almost_surely(p, {(x : A) | ∃ L : Real, op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), L, sequentially)})"), t3181))
+  thm_store.set("BIRKHOFF_ERGODIC_THEOREM_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, measure_preserving(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → almost_surely(p, {(x : A) | ∃ L : Real, op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), L, sequentially)})"), t3181))
 }
-
-///|
-let birkhoff_ergodic_theorem_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_ERGODIC_THEOREM_BOUNDED")
 
 ///|
 /// `BIRKHOFF_ERGODIC_THEOREM_BOUNDED`
 pub fn birkhoff_ergodic_theorem_bounded() -> @kernel.Thm {
-  birkhoff_ergodic_theorem_bounded_c.get()
+  thm_store.get("BIRKHOFF_ERGODIC_THEOREM_BOUNDED")
 }
 
 ///|
@@ -4765,16 +4576,13 @@ fn step_65() -> Unit raise {
     }
   })
   let t3281 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3185), t3187), t3188), t3192), t3201), t3205), t3213), t3217), t3261), t3265), t3267), t3271), t3273), t3274), t3278), t3279), t3280), @calc_rat.asm_real_arith_tac)
-  wiener_maximal_inequality_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ lam : Real, measure_preserving(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= f(x)) && real_of_num(0) < lam → prob(p, {(x : A) | IN(x, prob_carrier(p)) && (∃ n : Num, ergodic_maxsum((x : A) => f(x) - lam, tt, n, x) > real_of_num(0))}) <= inv(lam) * expectation(p, f)"), t3281))
+  thm_store.set("WIENER_MAXIMAL_INEQUALITY", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ lam : Real, measure_preserving(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → real_of_num(0) <= f(x)) && real_of_num(0) < lam → prob(p, {(x : A) | IN(x, prob_carrier(p)) && (∃ n : Num, ergodic_maxsum((x : A) => f(x) - lam, tt, n, x) > real_of_num(0))}) <= inv(lam) * expectation(p, f)"), t3281))
 }
-
-///|
-let wiener_maximal_inequality_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WIENER_MAXIMAL_INEQUALITY")
 
 ///|
 /// `WIENER_MAXIMAL_INEQUALITY`
 pub fn wiener_maximal_inequality() -> @kernel.Thm {
-  wiener_maximal_inequality_c.get()
+  thm_store.get("WIENER_MAXIMAL_INEQUALITY")
 }
 
 ///|
@@ -4792,32 +4600,26 @@ fn step_66() -> Unit raise {
     }
   })
   let t3291 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3285), t3286), t3287), @tactics.conj_tac), t3288), t3289), t3290)
-  ergodic_truncation_integrable_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, ∀ M : Num, integrable(p, f) → integrable(p, (x : A) => max(-real_of_num(M), min(real_of_num(M), f(x))))"), t3291))
+  thm_store.set("ERGODIC_TRUNCATION_INTEGRABLE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, ∀ M : Num, integrable(p, f) → integrable(p, (x : A) => max(-real_of_num(M), min(real_of_num(M), f(x))))"), t3291))
 }
-
-///|
-let ergodic_truncation_integrable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_TRUNCATION_INTEGRABLE")
 
 ///|
 /// `ERGODIC_TRUNCATION_INTEGRABLE`
 pub fn ergodic_truncation_integrable() -> @kernel.Thm {
-  ergodic_truncation_integrable_c.get()
+  thm_store.get("ERGODIC_TRUNCATION_INTEGRABLE")
 }
 
 ///|
 /// ERGODIC_TRUNCATION_ABS_BOUND
 fn step_67() -> Unit raise {
   let t3292 = @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @calc_rat.real_arith_tac)
-  ergodic_truncation_abs_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ x : A, ∀ M : Num, abs(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x)))) <= abs(f(x))"), t3292))
+  thm_store.set("ERGODIC_TRUNCATION_ABS_BOUND", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ x : A, ∀ M : Num, abs(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x)))) <= abs(f(x))"), t3292))
 }
-
-///|
-let ergodic_truncation_abs_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_TRUNCATION_ABS_BOUND")
 
 ///|
 /// `ERGODIC_TRUNCATION_ABS_BOUND`
 pub fn ergodic_truncation_abs_bound() -> @kernel.Thm {
-  ergodic_truncation_abs_bound_c.get()
+  thm_store.get("ERGODIC_TRUNCATION_ABS_BOUND")
 }
 
 ///|
@@ -4852,16 +4654,13 @@ fn step_68() -> Unit raise {
   let t3294 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t3293 = @simp.rewrite_tac(@list.List([@realanalysis.reallim_sequentially()]))
   let t3316 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t3293), t3294), @tactics.disch_tac), t3295), t3298), t3299), t3300), @tactics.disch_tac), t3304), t3307), t3311), t3315), @calc_rat.asm_real_arith_tac)
-  ergodic_truncation_pointwise_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ x : A, op_minus_minus_minus_gt((M : Num) => f(x) - max(-real_of_num(M), min(real_of_num(M), f(x))), real_of_num(0), sequentially)"), t3316))
+  thm_store.set("ERGODIC_TRUNCATION_POINTWISE", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ x : A, op_minus_minus_minus_gt((M : Num) => f(x) - max(-real_of_num(M), min(real_of_num(M), f(x))), real_of_num(0), sequentially)"), t3316))
 }
-
-///|
-let ergodic_truncation_pointwise_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_TRUNCATION_POINTWISE")
 
 ///|
 /// `ERGODIC_TRUNCATION_POINTWISE`
 pub fn ergodic_truncation_pointwise() -> @kernel.Thm {
-  ergodic_truncation_pointwise_c.get()
+  thm_store.get("ERGODIC_TRUNCATION_POINTWISE")
 }
 
 ///|
@@ -4907,16 +4706,13 @@ fn step_69() -> Unit raise {
   let t3319 = @term_syntax.parse_term("(M : Num) => (x : A) => abs((f : (A) -> Real)(x) - max(-real_of_num(M), min(real_of_num(M), f(x))))")
   let t3320 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t3319, t3318, t3317]), @expectation.dominated_convergence()))
   let t3351 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3320), @tactics.ants_tac), t3350)
-  ergodic_truncation_l1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, integrable(p, f) → op_minus_minus_minus_gt((M : Num) => expectation(p, (x : A) => abs(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x))))), real_of_num(0), sequentially)"), t3351))
+  thm_store.set("ERGODIC_TRUNCATION_L1", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, integrable(p, f) → op_minus_minus_minus_gt((M : Num) => expectation(p, (x : A) => abs(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x))))), real_of_num(0), sequentially)"), t3351))
 }
-
-///|
-let ergodic_truncation_l1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_TRUNCATION_L1")
 
 ///|
 /// `ERGODIC_TRUNCATION_L1`
 pub fn ergodic_truncation_l1() -> @kernel.Thm {
-  ergodic_truncation_l1_c.get()
+  thm_store.get("ERGODIC_TRUNCATION_L1")
 }
 
 ///|
@@ -4970,16 +4766,13 @@ fn step_70() -> Unit raise {
     }
   })
   let t3389 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3355), t3356), t3360), t3361), t3365), t3380), t3381), t3382), t3383), @tactics.conj_tac), t3388)
-  avg_gt_imp_maxsum_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ q : Num, ∀ lam : Real, inv(real_of_num(SUC(q))) * sum(op_dot_dot(0, q), (j : Num) => abs(f(ITER(j, tt, x)))) > lam && real_of_num(0) < lam → ergodic_maxsum((y : A) => abs(f(y)) - lam, tt, q, x) > real_of_num(0)"), t3389))
+  thm_store.set("AVG_GT_IMP_MAXSUM_POS", @tactics.prove(@term_syntax.parse_term("∀ f : (A) -> Real, ∀ tt : (A) -> A, ∀ x : A, ∀ q : Num, ∀ lam : Real, inv(real_of_num(SUC(q))) * sum(op_dot_dot(0, q), (j : Num) => abs(f(ITER(j, tt, x)))) > lam && real_of_num(0) < lam → ergodic_maxsum((y : A) => abs(f(y)) - lam, tt, q, x) > real_of_num(0)"), t3389))
 }
-
-///|
-let avg_gt_imp_maxsum_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AVG_GT_IMP_MAXSUM_POS")
 
 ///|
 /// `AVG_GT_IMP_MAXSUM_POS`
 pub fn avg_gt_imp_maxsum_pos() -> @kernel.Thm {
-  avg_gt_imp_maxsum_pos_c.get()
+  thm_store.get("AVG_GT_IMP_MAXSUM_POS")
 }
 
 ///|
@@ -5123,16 +4916,13 @@ fn step_71() -> Unit raise {
   let t3391 = @tactics.x_gen_tac(@term_syntax.parse_term("(x : A)"))
   let t3390 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_union(), @sets.in_elim_thm()]))
   let t3506 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3390), t3391), @tactics.strip_tac), t3392), t3393), t3505)
-  birkhoff_oscillation_containment_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ M : Num, ∀ k : Num, measure_preserving(p, tt) && integrable(p, f) && !(k == 0) → SUBSET({(x : A) | IN(x, prob_carrier(p)) && (∀ N : Num, ∃ m : Num, ∃ n : Num, N <= m && N <= n && abs(inv(real_of_num(SUC(m))) * sum(op_dot_dot(0, m), (j : Num) => f(ITER(j, tt, x))) - inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (j : Num) => f(ITER(j, tt, x)))) > inv(real_of_num(k)))}, UNION({(x : A) | IN(x, prob_carrier(p)) && !(∃ L : Real, op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (j : Num) => max(-real_of_num(M), min(real_of_num(M), f(ITER(j, tt, x))))), L, sequentially))}, {(x : A) | IN(x, prob_carrier(p)) && (∃ n : Num, ergodic_maxsum((x : A) => abs(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x)))) - inv(real_of_num(4 * k)), tt, n, x) > real_of_num(0))}))"), t3506))
+  thm_store.set("BIRKHOFF_OSCILLATION_CONTAINMENT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ M : Num, ∀ k : Num, measure_preserving(p, tt) && integrable(p, f) && !(k == 0) → SUBSET({(x : A) | IN(x, prob_carrier(p)) && (∀ N : Num, ∃ m : Num, ∃ n : Num, N <= m && N <= n && abs(inv(real_of_num(SUC(m))) * sum(op_dot_dot(0, m), (j : Num) => f(ITER(j, tt, x))) - inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (j : Num) => f(ITER(j, tt, x)))) > inv(real_of_num(k)))}, UNION({(x : A) | IN(x, prob_carrier(p)) && !(∃ L : Real, op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (j : Num) => max(-real_of_num(M), min(real_of_num(M), f(ITER(j, tt, x))))), L, sequentially))}, {(x : A) | IN(x, prob_carrier(p)) && (∃ n : Num, ergodic_maxsum((x : A) => abs(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x)))) - inv(real_of_num(4 * k)), tt, n, x) > real_of_num(0))}))"), t3506))
 }
-
-///|
-let birkhoff_oscillation_containment_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_OSCILLATION_CONTAINMENT")
 
 ///|
 /// `BIRKHOFF_OSCILLATION_CONTAINMENT`
 pub fn birkhoff_oscillation_containment() -> @kernel.Thm {
-  birkhoff_oscillation_containment_c.get()
+  thm_store.get("BIRKHOFF_OSCILLATION_CONTAINMENT")
 }
 
 ///|
@@ -5227,16 +5017,13 @@ fn step_72() -> Unit raise {
   let t3508 = @simp.rewrite_tac(@list.List([@realarith.real_not_lt(), @realax.real_gt(), @class.de_morgan_thm()]))
   let t3507 = @simp.rewrite_tac(@list.List([@class.not_exists_thm(), @class.not_forall_thm(), @class.not_imp()]))
   let t3578 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@class.taut(@term_syntax.parse_term("(!(q : Bool) → !(p : Bool)) → p → q")))), t3507), t3508), @tactics.disch_tac), t3512), t3546), @tactics.disch_tac), t3550), t3552), t3555), t3556), t3557), t3558), t3559), t3560), @tactics.ap_term_tac), @tactics.abs_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), @tactics.abs_tac), @tactics.ap_term_tac), @tactics.abs_tac), @tactics.ap_term_tac), t3576), t3577)
-  not_convergent_oscillation_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, !(∃ L : Real, op_minus_minus_minus_gt(s, L, sequentially)) → (∃ k : Num, ∀ N : Num, ∃ m : Num, ∃ n : Num, N <= m && N <= n && abs(s(m) - s(n)) > inv(real_of_num(SUC(k))))"), t3578))
+  thm_store.set("NOT_CONVERGENT_OSCILLATION", @tactics.prove(@term_syntax.parse_term("∀ s : (Num) -> Real, !(∃ L : Real, op_minus_minus_minus_gt(s, L, sequentially)) → (∃ k : Num, ∀ N : Num, ∃ m : Num, ∃ n : Num, N <= m && N <= n && abs(s(m) - s(n)) > inv(real_of_num(SUC(k))))"), t3578))
 }
-
-///|
-let not_convergent_oscillation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_CONVERGENT_OSCILLATION")
 
 ///|
 /// `NOT_CONVERGENT_OSCILLATION`
 pub fn not_convergent_oscillation() -> @kernel.Thm {
-  not_convergent_oscillation_c.get()
+  thm_store.get("NOT_CONVERGENT_OSCILLATION")
 }
 
 ///|
@@ -5517,16 +5304,13 @@ fn step_73() -> Unit raise {
   })
   let t3579 = @simp.rewrite_tac(@list.List([@expectation.almost_surely()]))
   let t3813 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3579), t3583), t3604), t3608), t3624), t3626), t3627), @tactics.disch_tac), t3634), t3637), t3638), t3642), t3650), t3654), t3667), t3671), t3677), t3681), t3685), t3689), t3769), t3770), @tactics.conj_tac), t3772), t3773), t3774), @tactics.strip_tac), t3775), t3776), t3779), t3780), t3781), t3782), t3787), t3788), t3789), t3796), @tactics.ants_tac), t3797), @tactics.strip_tac), t3812)
-  birkhoff_ergodic_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → almost_surely(p, {(x : A) | ∃ L : Real, op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), L, sequentially)})"), t3813))
+  thm_store.set("BIRKHOFF_ERGODIC_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) → almost_surely(p, {(x : A) | ∃ L : Real, op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), L, sequentially)})"), t3813))
 }
-
-///|
-let birkhoff_ergodic_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_ERGODIC_THEOREM")
 
 ///|
 /// `BIRKHOFF_ERGODIC_THEOREM`
 pub fn birkhoff_ergodic_theorem() -> @kernel.Thm {
-  birkhoff_ergodic_theorem_c.get()
+  thm_store.get("BIRKHOFF_ERGODIC_THEOREM")
 }
 
 ///|
@@ -5699,16 +5483,13 @@ fn step_74() -> Unit raise {
   let t3815 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t3814 = @simp.rewrite_tac(@list.List([@realanalysis.reallim_sequentially()]))
   let t3948 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3814), t3815), @tactics.disch_tac), t3816), t3817), @tactics.disch_tac), t3824), @tactics.ants_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t3827), t3834), @tactics.ants_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t3837), t3838), t3842), t3843), t3844), t3845), t3846), t3847), t3848), @tactics.disch_tac), t3849), t3853), t3857), t3861), t3862), t3866), t3876), t3880), t3890), t3894), t3896), t3900), t3907), t3911), t3912), t3916), t3917), t3921), t3925), t3929), t3945), t3946), t3947), @calc_rat.real_arith_tac)
-  birkhoff_limit_invariant_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ x : A, ∀ L : Real, measure_preserving(p, tt) && integrable(p, f) && IN(x, prob_carrier(p)) && op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), L, sequentially) → op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x)))), L, sequentially)"), t3948))
+  thm_store.set("BIRKHOFF_LIMIT_INVARIANT", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ x : A, ∀ L : Real, measure_preserving(p, tt) && integrable(p, f) && IN(x, prob_carrier(p)) && op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), L, sequentially) → op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, tt(x)))), L, sequentially)"), t3948))
 }
-
-///|
-let birkhoff_limit_invariant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_LIMIT_INVARIANT")
 
 ///|
 /// `BIRKHOFF_LIMIT_INVARIANT`
 pub fn birkhoff_limit_invariant() -> @kernel.Thm {
-  birkhoff_limit_invariant_c.get()
+  thm_store.get("BIRKHOFF_LIMIT_INVARIANT")
 }
 
 ///|
@@ -6057,16 +5838,13 @@ fn step_75() -> Unit raise {
     }
   })
   let t4238 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3952), t3955), t3959), t3969), t3970), t3974), t4000), t4004), t4049), t4053), t4057), t4058), t4059), t4063), t4095), t4099), t4102), t4106), t4109), t4113), t4173), t4177), t4220), t4224), t4228), t4232), t4234), t4235), t4236), t4237), @calc_rat.real_arith_tac)
-  ergodic_limsup_null_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ c : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && c > expectation(p, f) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > c}) == real_of_num(0)"), t4238))
+  thm_store.set("ERGODIC_LIMSUP_NULL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ c : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && c > expectation(p, f) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && real_limsup((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) > c}) == real_of_num(0)"), t4238))
 }
-
-///|
-let ergodic_limsup_null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_LIMSUP_NULL")
 
 ///|
 /// `ERGODIC_LIMSUP_NULL`
 pub fn ergodic_limsup_null() -> @kernel.Thm {
-  ergodic_limsup_null_c.get()
+  thm_store.get("ERGODIC_LIMSUP_NULL")
 }
 
 ///|
@@ -6229,16 +6007,13 @@ fn step_76() -> Unit raise {
   let t4240 = @tactics.conv_tac(@equal.depth_conv(@equal.beta_conv))
   let t4239 = @simp.rewrite_tac(@list.List([@expectation.real_limsup(), @expectation.real_liminf()]))
   let t4371 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4239), t4240), t4244), t4297), t4301), t4308), t4309), t4310), @tactics.eq_tac), t4370)
-  real_limsup_neg_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ C : Real, (∀ n : Num, abs(f(n)) <= C) → real_limsup((n : Num) => -f(n)) == -real_liminf(f)"), t4371))
+  thm_store.set("REAL_LIMSUP_NEG", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ C : Real, (∀ n : Num, abs(f(n)) <= C) → real_limsup((n : Num) => -f(n)) == -real_liminf(f)"), t4371))
 }
-
-///|
-let real_limsup_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_LIMSUP_NEG")
 
 ///|
 /// `REAL_LIMSUP_NEG`
 pub fn real_limsup_neg() -> @kernel.Thm {
-  real_limsup_neg_c.get()
+  thm_store.get("REAL_LIMSUP_NEG")
 }
 
 ///|
@@ -6304,16 +6079,13 @@ fn step_77() -> Unit raise {
     }
   })
   let t4425 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4375), t4393), t4394), @tactics.ap_term_tac), t4395), t4396), t4397), t4398), t4401), t4404), t4407), t4423), t4424)
-  ergodic_liminf_null_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ c : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && c < expectation(p, f) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < c}) == real_of_num(0)"), t4425))
+  thm_store.set("ERGODIC_LIMINF_NULL", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ∀ c : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) && c < expectation(p, f) → prob(p, {(x : A) | IN(x, prob_carrier(p)) && real_liminf((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x)))) < c}) == real_of_num(0)"), t4425))
 }
-
-///|
-let ergodic_liminf_null_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_LIMINF_NULL")
 
 ///|
 /// `ERGODIC_LIMINF_NULL`
 pub fn ergodic_liminf_null() -> @kernel.Thm {
-  ergodic_liminf_null_c.get()
+  thm_store.get("ERGODIC_LIMINF_NULL")
 }
 
 ///|
@@ -6627,16 +6399,13 @@ fn step_78() -> Unit raise {
     }
   })
   let t4686 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4429), t4432), t4436), t4446), t4447), t4451), t4469), t4473), t4488), t4492), t4550), t4554), t4562), t4566), t4574), t4575), t4576), @tactics.conj_tac), t4580), t4581), t4582), t4583), @tactics.strip_tac), t4587), t4594), t4595), t4599), t4633), t4634), t4685)
-  birkhoff_ergodic_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → almost_surely(p, {(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), expectation(p, f), sequentially)})"), t4686))
+  thm_store.set("BIRKHOFF_ERGODIC_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ C : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= C) → almost_surely(p, {(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), expectation(p, f), sequentially)})"), t4686))
 }
-
-///|
-let birkhoff_ergodic_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_ERGODIC_BOUNDED")
 
 ///|
 /// `BIRKHOFF_ERGODIC_BOUNDED`
 pub fn birkhoff_ergodic_bounded() -> @kernel.Thm {
-  birkhoff_ergodic_bounded_c.get()
+  thm_store.get("BIRKHOFF_ERGODIC_BOUNDED")
 }
 
 ///|
@@ -7194,16 +6963,13 @@ fn step_79() -> Unit raise {
     }
   })
   let t5144 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4690), t4693), t4694), t4697), t4698), t4699), t4703), t4724), t4731), t4734), t4738), t4754), t4758), t4779), t4783), t4796), t4798), t4799), @tactics.disch_tac), t4803), t4819), t4826), t4829), t4833), t4956), t4957), @tactics.conj_tac), t4961), t4962), t4963), @tactics.strip_tac), t4964), t4974), t4977), t4978), t4980), @tactics.disj2_tac), t4984), t4985), t4986), t4987), t4988), t4989), t4990), t4991), t4992), t4993), t5005), t5006), @tactics.disj2_tac), t5007), t5011), t5021), t5025), t5045), t5049), t5075), t5079), t5081), t5085), t5107), t5110), t5111), t5112), t5113), t5114), @tactics.conj_tac), t5115), t5116), t5117), t5118), t5122), t5143)
-  birkhoff_ergodic_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ergodic(p, tt) && integrable(p, f) → almost_surely(p, {(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), expectation(p, f), sequentially)})"), t5144))
+  thm_store.set("BIRKHOFF_ERGODIC", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ergodic(p, tt) && integrable(p, f) → almost_surely(p, {(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))), expectation(p, f), sequentially)})"), t5144))
 }
-
-///|
-let birkhoff_ergodic_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_ERGODIC")
 
 ///|
 /// `BIRKHOFF_ERGODIC`
 pub fn birkhoff_ergodic() -> @kernel.Thm {
-  birkhoff_ergodic_c.get()
+  thm_store.get("BIRKHOFF_ERGODIC")
 }
 
 ///|
@@ -7344,16 +7110,13 @@ fn step_80() -> Unit raise {
     }
   })
   let t5261 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5148), t5151), t5155), t5161), t5165), t5166), @tactics.ants_tac), t5167), t5168), t5260)
-  birkhoff_ergodic_bounded_l1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ B : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= B) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f))), real_of_num(0), sequentially)"), t5261))
+  thm_store.set("BIRKHOFF_ERGODIC_BOUNDED_L1", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ B : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= B) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f))), real_of_num(0), sequentially)"), t5261))
 }
-
-///|
-let birkhoff_ergodic_bounded_l1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_ERGODIC_BOUNDED_L1")
 
 ///|
 /// `BIRKHOFF_ERGODIC_BOUNDED_L1`
 pub fn birkhoff_ergodic_bounded_l1() -> @kernel.Thm {
-  birkhoff_ergodic_bounded_l1_c.get()
+  thm_store.get("BIRKHOFF_ERGODIC_BOUNDED_L1")
 }
 
 ///|
@@ -7730,16 +7493,13 @@ fn step_81() -> Unit raise {
     }
   })
   let t5602 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5265), t5268), t5272), t5278), t5279), t5280), @tactics.disch_tac), t5281), t5283), t5284), t5291), t5292), t5293), t5298), t5299), t5304), t5306), t5311), t5313), t5317), @tactics.ants_tac), t5318), t5319), t5326), t5327), t5332), t5333), t5334), @tactics.disch_tac), t5335), @tactics.conj_tac), t5345), t5346), t5347), @tactics.conj_tac), t5389), t5393), t5452), t5453), @tactics.conj_tac), t5601)
-  birkhoff_ergodic_l1_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ergodic(p, tt) && integrable(p, f) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f))), real_of_num(0), sequentially)"), t5602))
+  thm_store.set("BIRKHOFF_ERGODIC_L1", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ergodic(p, tt) && integrable(p, f) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f))), real_of_num(0), sequentially)"), t5602))
 }
-
-///|
-let birkhoff_ergodic_l1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BIRKHOFF_ERGODIC_L1")
 
 ///|
 /// `BIRKHOFF_ERGODIC_L1`
 pub fn birkhoff_ergodic_l1() -> @kernel.Thm {
-  birkhoff_ergodic_l1_c.get()
+  thm_store.get("BIRKHOFF_ERGODIC_L1")
 }
 
 ///|
@@ -7779,16 +7539,13 @@ fn step_82() -> Unit raise {
   let t5604 = @tactics.exists_tac(@term_syntax.parse_term("{(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => (X : (Num, A) -> Real)(0, ITER(k, (tt : (A) -> A), x))), (mu : Real), sequentially)}"))
   let t5603 = @tactics.match_mp_tac(@expectation.almost_surely_subset())
   let t5631 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5603), t5604), @tactics.conj_tac), t5630)
-  iid_slln_via_birkhoff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (Num, A) -> Real, ∀ mu : Real, ergodic(p, tt) && integrable(p, X(0)) && (∀ n : Num, ∀ x : A, IN(x, prob_carrier(p)) → X(n, x) == X(0, ITER(n, tt, x))) && expectation(p, X(0)) == mu → almost_surely(p, {(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (i : Num) => X(i, x)), mu, sequentially)})"), t5631))
+  thm_store.set("IID_SLLN_VIA_BIRKHOFF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (Num, A) -> Real, ∀ mu : Real, ergodic(p, tt) && integrable(p, X(0)) && (∀ n : Num, ∀ x : A, IN(x, prob_carrier(p)) → X(n, x) == X(0, ITER(n, tt, x))) && expectation(p, X(0)) == mu → almost_surely(p, {(x : A) | op_minus_minus_minus_gt((n : Num) => inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (i : Num) => X(i, x)), mu, sequentially)})"), t5631))
 }
-
-///|
-let iid_slln_via_birkhoff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IID_SLLN_VIA_BIRKHOFF")
 
 ///|
 /// `IID_SLLN_VIA_BIRKHOFF`
 pub fn iid_slln_via_birkhoff() -> @kernel.Thm {
-  iid_slln_via_birkhoff_c.get()
+  thm_store.get("IID_SLLN_VIA_BIRKHOFF")
 }
 
 ///|
@@ -7826,16 +7583,13 @@ fn step_83() -> Unit raise {
     @simp.rewrite_tac(@list.List([th]))
   })
   let t5658 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5634), t5657)
-  iid_slln_l1_via_birkhoff_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (Num, A) -> Real, ∀ mu : Real, ergodic(p, tt) && integrable(p, X(0)) && (∀ n : Num, ∀ x : A, IN(x, prob_carrier(p)) → X(n, x) == X(0, ITER(n, tt, x))) && expectation(p, X(0)) == mu → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (i : Num) => X(i, x)) - mu)), real_of_num(0), sequentially)"), t5658))
+  thm_store.set("IID_SLLN_L1_VIA_BIRKHOFF", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ X : (Num, A) -> Real, ∀ mu : Real, ergodic(p, tt) && integrable(p, X(0)) && (∀ n : Num, ∀ x : A, IN(x, prob_carrier(p)) → X(n, x) == X(0, ITER(n, tt, x))) && expectation(p, X(0)) == mu → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => abs(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (i : Num) => X(i, x)) - mu)), real_of_num(0), sequentially)"), t5658))
 }
-
-///|
-let iid_slln_l1_via_birkhoff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IID_SLLN_L1_VIA_BIRKHOFF")
 
 ///|
 /// `IID_SLLN_L1_VIA_BIRKHOFF`
 pub fn iid_slln_l1_via_birkhoff() -> @kernel.Thm {
-  iid_slln_l1_via_birkhoff_c.get()
+  thm_store.get("IID_SLLN_L1_VIA_BIRKHOFF")
 }
 
 ///|
@@ -7857,16 +7611,13 @@ fn step_84() -> Unit raise {
   let t5660 = @tactics.exists_tac(@term_syntax.parse_term("(x : A) => abs((C : Real) * C)"))
   let t5659 = @tactics.match_mp_tac(@expectation.integrable_dominated())
   let t5674 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5659), t5660), t5661), t5673)
-  integrable_bounded_pow2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ g : (A) -> Real, ∀ C : Real, integrable(p, g) && (∀ x : A, IN(x, prob_carrier(p)) → abs(g(x)) <= C) → integrable(p, (x : A) => pow(g(x), 2))"), t5674))
+  thm_store.set("INTEGRABLE_BOUNDED_POW2", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ g : (A) -> Real, ∀ C : Real, integrable(p, g) && (∀ x : A, IN(x, prob_carrier(p)) → abs(g(x)) <= C) → integrable(p, (x : A) => pow(g(x), 2))"), t5674))
 }
-
-///|
-let integrable_bounded_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INTEGRABLE_BOUNDED_POW2")
 
 ///|
 /// `INTEGRABLE_BOUNDED_POW2`
 pub fn integrable_bounded_pow2() -> @kernel.Thm {
-  integrable_bounded_pow2_c.get()
+  thm_store.get("INTEGRABLE_BOUNDED_POW2")
 }
 
 ///|
@@ -7973,16 +7724,13 @@ fn step_85() -> Unit raise {
   })
   let t5675 = @simp.abbrev_tac(@term_syntax.parse_term("(mu : Real) == expectation((p : Prob_space[A]), (f : (A) -> Real))"))
   let t5766 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5675), t5679), t5682), t5687), t5708), t5713), t5717), t5722), t5727), t5728), t5729), @tactics.conj_tac), t5765)
-  mean_ergodic_bounded_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ M : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= M) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2)), real_of_num(0), sequentially)"), t5766))
+  thm_store.set("MEAN_ERGODIC_BOUNDED", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ M : Real, ergodic(p, tt) && integrable(p, f) && (∀ x : A, IN(x, prob_carrier(p)) → abs(f(x)) <= M) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2)), real_of_num(0), sequentially)"), t5766))
 }
-
-///|
-let mean_ergodic_bounded_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEAN_ERGODIC_BOUNDED")
 
 ///|
 /// `MEAN_ERGODIC_BOUNDED`
 pub fn mean_ergodic_bounded() -> @kernel.Thm {
-  mean_ergodic_bounded_c.get()
+  thm_store.get("MEAN_ERGODIC_BOUNDED")
 }
 
 ///|
@@ -8014,16 +7762,13 @@ fn step_86() -> Unit raise {
   let t5767 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("SUC(0) == 1")), @realax.real_mul_lid(), @realax.real_le_refl()]))
   let t5789 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@iterate.sum_sing_numseg()])), @tactics.beta_tac), t5767), t5788])
   let t5790 = @tactics.thenl(@tactics.then_tac(@tactics.gen_tac, @nums.induct_tac), t5789)
-  sum_square_cauchy_schwarz_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, pow(sum(op_dot_dot(0, n), f), 2) <= real_of_num(SUC(n)) * sum(op_dot_dot(0, n), (i : Num) => pow(f(i), 2))"), t5790))
+  thm_store.set("SUM_SQUARE_CAUCHY_SCHWARZ", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ n : Num, pow(sum(op_dot_dot(0, n), f), 2) <= real_of_num(SUC(n)) * sum(op_dot_dot(0, n), (i : Num) => pow(f(i), 2))"), t5790))
 }
-
-///|
-let sum_square_cauchy_schwarz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_SQUARE_CAUCHY_SCHWARZ")
 
 ///|
 /// `SUM_SQUARE_CAUCHY_SCHWARZ`
 pub fn sum_square_cauchy_schwarz() -> @kernel.Thm {
-  sum_square_cauchy_schwarz_c.get()
+  thm_store.get("SUM_SQUARE_CAUCHY_SCHWARZ")
 }
 
 ///|
@@ -8176,16 +7921,13 @@ fn step_87() -> Unit raise {
   })
   let t5791 = @simp.abbrev_tac(@term_syntax.parse_term("(mu : Real) == expectation((p : Prob_space[A]), (f : (A) -> Real))"))
   let t5921 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t5791), t5796), t5804), t5805), t5810), t5816), t5821), t5852), t5857), t5882), t5883), t5884), @tactics.conj_tac), t5920)
-  ergodic_avg_variance_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → (∀ n : Num, expectation(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2)) <= expectation(p, (x : A) => pow(f(x), 2)))"), t5921))
+  thm_store.set("ERGODIC_AVG_VARIANCE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, measure_preserving(p, tt) && integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → (∀ n : Num, expectation(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2)) <= expectation(p, (x : A) => pow(f(x), 2)))"), t5921))
 }
-
-///|
-let ergodic_avg_variance_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_AVG_VARIANCE_BOUND")
 
 ///|
 /// `ERGODIC_AVG_VARIANCE_BOUND`
 pub fn ergodic_avg_variance_bound() -> @kernel.Thm {
-  ergodic_avg_variance_bound_c.get()
+  thm_store.get("ERGODIC_AVG_VARIANCE_BOUND")
 }
 
 ///|
@@ -8253,16 +7995,13 @@ fn step_88() -> Unit raise {
   let t5924 = @term_syntax.parse_term("(M : Num) => (x : A) => pow((f : (A) -> Real)(x) - max(-real_of_num(M), min(real_of_num(M), f(x))), 2)")
   let t5925 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(p : Prob_space[A])"), t5924, t5923, t5922]), @expectation.dominated_convergence()))
   let t5973 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5925), @tactics.ants_tac), t5972)
-  truncation_l2_convergence_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → op_minus_minus_minus_gt((M : Num) => expectation(p, (x : A) => pow(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x))), 2)), real_of_num(0), sequentially)"), t5973))
+  thm_store.set("TRUNCATION_L2_CONVERGENCE", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ f : (A) -> Real, integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → op_minus_minus_minus_gt((M : Num) => expectation(p, (x : A) => pow(f(x) - max(-real_of_num(M), min(real_of_num(M), f(x))), 2)), real_of_num(0), sequentially)"), t5973))
 }
-
-///|
-let truncation_l2_convergence_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRUNCATION_L2_CONVERGENCE")
 
 ///|
 /// `TRUNCATION_L2_CONVERGENCE`
 pub fn truncation_l2_convergence() -> @kernel.Thm {
-  truncation_l2_convergence_c.get()
+  thm_store.get("TRUNCATION_L2_CONVERGENCE")
 }
 
 ///|
@@ -8359,16 +8098,13 @@ fn step_89() -> Unit raise {
   })
   let t5974 = @simp.abbrev_tac(@term_syntax.parse_term("(mu : Real) == expectation((p : Prob_space[A]), (f : (A) -> Real))"))
   let t6052 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t5974), t5978), t5983), t5987), t5999), t6002), @tactics.beta_tac), @tactics.ants_tac), t6051)
-  ergodic_avg_integrable_pow2_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → integrable(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2))"), t6052))
+  thm_store.set("ERGODIC_AVG_INTEGRABLE_POW2", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ∀ n : Num, measure_preserving(p, tt) && integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → integrable(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2))"), t6052))
 }
-
-///|
-let ergodic_avg_integrable_pow2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ERGODIC_AVG_INTEGRABLE_POW2")
 
 ///|
 /// `ERGODIC_AVG_INTEGRABLE_POW2`
 pub fn ergodic_avg_integrable_pow2() -> @kernel.Thm {
-  ergodic_avg_integrable_pow2_c.get()
+  thm_store.get("ERGODIC_AVG_INTEGRABLE_POW2")
 }
 
 ///|
@@ -8377,16 +8113,13 @@ fn step_90() -> Unit raise {
   let t6054 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(a : Real) - (b : Real)"), @realarith.real_le_square()))
   let t6053 = @simp.rewrite_tac(@list.List([@realarith.real_pow_2()]))
   let t6055 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t6053), t6054), @calc_rat.real_arith_tac)
-  sq_sum_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, pow(a + b, 2) <= real_of_num(2) * pow(a, 2) + real_of_num(2) * pow(b, 2)"), t6055))
+  thm_store.set("SQ_SUM_BOUND", @tactics.prove(@term_syntax.parse_term("∀ a : Real, ∀ b : Real, pow(a + b, 2) <= real_of_num(2) * pow(a, 2) + real_of_num(2) * pow(b, 2)"), t6055))
 }
-
-///|
-let sq_sum_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SQ_SUM_BOUND")
 
 ///|
 /// `SQ_SUM_BOUND`
 pub fn sq_sum_bound() -> @kernel.Thm {
-  sq_sum_bound_c.get()
+  thm_store.get("SQ_SUM_BOUND")
 }
 
 ///|
@@ -8674,16 +8407,13 @@ fn step_91() -> Unit raise {
     }
   })
   let t6285 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t6059), t6060), t6061), t6062), t6063), @tactics.disch_tac), t6065), t6066), t6073), t6074), t6075), t6078), t6082), t6083), @tactics.ants_tac), t6086), t6087), t6094), t6095), t6098), t6099), t6100), @tactics.disch_tac), t6101), t6102), t6103), t6107), t6110), t6114), t6118), t6122), t6125), t6129), t6147), t6151), t6193), t6197), t6224), t6228), t6234), t6235), t6236), t6237), t6238), @tactics.conj_tac), t6284)
-  mean_ergodic_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ergodic(p, tt) && integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2)), real_of_num(0), sequentially)"), t6285))
+  thm_store.set("MEAN_ERGODIC_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ p : Prob_space[A], ∀ tt : (A) -> A, ∀ f : (A) -> Real, ergodic(p, tt) && integrable(p, f) && integrable(p, (x : A) => pow(f(x), 2)) → op_minus_minus_minus_gt((n : Num) => expectation(p, (x : A) => pow(inv(real_of_num(SUC(n))) * sum(op_dot_dot(0, n), (k : Num) => f(ITER(k, tt, x))) - expectation(p, f), 2)), real_of_num(0), sequentially)"), t6285))
 }
-
-///|
-let mean_ergodic_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEAN_ERGODIC_THEOREM")
 
 ///|
 /// `MEAN_ERGODIC_THEOREM`
 pub fn mean_ergodic_theorem() -> @kernel.Thm {
-  mean_ergodic_theorem_c.get()
+  thm_store.get("MEAN_ERGODIC_THEOREM")
 }
 
 ///|

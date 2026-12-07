@@ -1,6 +1,9 @@
 // Translated from upstream 100/two_squares.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/two_squares")
+
+///|
 /// 100/two_squares.ml:7
 fn step_1() -> Unit raise {
   @realax.prioritize_num(())
@@ -9,16 +12,13 @@ fn step_1() -> Unit raise {
 ///|
 /// involution
 fn step_2() -> Unit raise {
-  involution_c.set(@pair.new_definition(@term_syntax.parse_term("(involution : ((_) -> _, (_) -> Bool) -> Bool)((f : (_) -> _), (s : (_) -> Bool)) == (∀ x : _, IN(x, s) → IN(f(x), s) && f(f(x)) == x)")))
+  thm_store.set("involution", @pair.new_definition(@term_syntax.parse_term("(involution : ((_) -> _, (_) -> Bool) -> Bool)((f : (_) -> _), (s : (_) -> Bool)) == (∀ x : _, IN(x, s) → IN(f(x), s) && f(f(x)) == x)")))
 }
-
-///|
-let involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("involution")
 
 ///|
 /// `involution`
 pub fn involution() -> @kernel.Thm {
-  involution_c.get()
+  thm_store.get("involution")
 }
 
 ///|
@@ -26,16 +26,13 @@ pub fn involution() -> @kernel.Thm {
 fn step_3() -> Unit raise {
   let t1 = @meson.meson_tac(@list.List([]))
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([involution(), @sets.extension(), @sets.in_image()])), t1)
-  involution_image_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, involution(f, s) → IMAGE(f, s) == s"), t2))
+  thm_store.set("INVOLUTION_IMAGE", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, involution(f, s) → IMAGE(f, s) == s"), t2))
 }
-
-///|
-let involution_image_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_IMAGE")
 
 ///|
 /// `INVOLUTION_IMAGE`
 pub fn involution_image() -> @kernel.Thm {
-  involution_image_c.get()
+  thm_store.get("INVOLUTION_IMAGE")
 }
 
 ///|
@@ -43,16 +40,13 @@ pub fn involution_image() -> @kernel.Thm {
 fn step_4() -> Unit raise {
   let t3 = @meson.meson_tac(@list.List([]))
   let t4 = @tactics.then_tac(@simp.rewrite_tac(@list.List([involution(), @sets.in_delete()])), t3)
-  involution_delete_c.set(@tactics.prove(@term_syntax.parse_term("involution((f : (_) -> _), (s : (_) -> Bool)) && IN((a : _), s) && f(a) == a → involution(f, DELETE(s, a))"), t4))
+  thm_store.set("INVOLUTION_DELETE", @tactics.prove(@term_syntax.parse_term("involution((f : (_) -> _), (s : (_) -> Bool)) && IN((a : _), s) && f(a) == a → involution(f, DELETE(s, a))"), t4))
 }
-
-///|
-let involution_delete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_DELETE")
 
 ///|
 /// `INVOLUTION_DELETE`
 pub fn involution_delete() -> @kernel.Thm {
-  involution_delete_c.get()
+  thm_store.get("INVOLUTION_DELETE")
 }
 
 ///|
@@ -60,16 +54,13 @@ pub fn involution_delete() -> @kernel.Thm {
 fn step_5() -> Unit raise {
   let t5 = @meson.meson_tac(@list.List([]))
   let t6 = @tactics.then_tac(@simp.rewrite_tac(@list.List([involution(), @sets.in_diff(), @sets.in_insert(), @sets.not_in_empty()])), t5)
-  involution_stepdown_c.set(@tactics.prove(@term_syntax.parse_term("involution((f : (_) -> _), (s : (_) -> Bool)) && IN((a : _), s) → involution(f, DIFF(s, INSERT(a, INSERT(f(a), EMPTY))))"), t6))
+  thm_store.set("INVOLUTION_STEPDOWN", @tactics.prove(@term_syntax.parse_term("involution((f : (_) -> _), (s : (_) -> Bool)) && IN((a : _), s) → involution(f, DIFF(s, INSERT(a, INSERT(f(a), EMPTY))))"), t6))
 }
-
-///|
-let involution_stepdown_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_STEPDOWN")
 
 ///|
 /// `INVOLUTION_STEPDOWN`
 pub fn involution_stepdown() -> @kernel.Thm {
-  involution_stepdown_c.get()
+  thm_store.get("INVOLUTION_STEPDOWN")
 }
 
 ///|
@@ -77,16 +68,13 @@ pub fn involution_stepdown() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([]))
   let t8 = @tactics.then_tac(@simp.rewrite_tac(@list.List([involution(), @sets.in_elim_thm()])), t7)
-  involution_nofixes_c.set(@tactics.prove(@term_syntax.parse_term("involution((f : (_) -> _), (s : (_) -> Bool)) → involution(f, {(x : _) | IN(x, s) && !(f(x) == x)})"), t8))
+  thm_store.set("INVOLUTION_NOFIXES", @tactics.prove(@term_syntax.parse_term("involution((f : (_) -> _), (s : (_) -> Bool)) → involution(f, {(x : _) | IN(x, s) && !(f(x) == x)})"), t8))
 }
-
-///|
-let involution_nofixes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_NOFIXES")
 
 ///|
 /// `INVOLUTION_NOFIXES`
 pub fn involution_nofixes() -> @kernel.Thm {
-  involution_nofixes_c.get()
+  thm_store.get("INVOLUTION_NOFIXES")
 }
 
 ///|
@@ -94,16 +82,13 @@ pub fn involution_nofixes() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t9 = @meson.meson_tac(@list.List([]))
   let t10 = @tactics.then_tac(@simp.rewrite_tac(@list.List([involution(), @sets.subset()])), t9)
-  involution_subset_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, involution(f, s) && (∀ x : _, IN(x, t) → IN(f(x), t)) && SUBSET(t, s) → involution(f, t)"), t10))
+  thm_store.set("INVOLUTION_SUBSET", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ s : (_) -> Bool, ∀ t : (_) -> Bool, involution(f, s) && (∀ x : _, IN(x, t) → IN(f(x), t)) && SUBSET(t, s) → involution(f, t)"), t10))
 }
-
-///|
-let involution_subset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_SUBSET")
 
 ///|
 /// `INVOLUTION_SUBSET`
 pub fn involution_subset() -> @kernel.Thm {
-  involution_subset_c.get()
+  thm_store.get("INVOLUTION_SUBSET")
 }
 
 ///|
@@ -111,16 +96,13 @@ pub fn involution_subset() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t11 = @meson.meson_tac(@list.List([@sets.involution_even_nofixpoints()]))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([involution()])), t11)
-  involution_even_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) && involution((f : (A) -> A), s) && (∀ x : A, IN(x, s) → !(f(x) == x)) → EVEN(CARD(s))"), t12))
+  thm_store.set("INVOLUTION_EVEN", @tactics.prove(@term_syntax.parse_term("∀ s : (A) -> Bool, FINITE(s) && involution((f : (A) -> A), s) && (∀ x : A, IN(x, s) → !(f(x) == x)) → EVEN(CARD(s))"), t12))
 }
-
-///|
-let involution_even_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_EVEN")
 
 ///|
 /// `INVOLUTION_EVEN`
 pub fn involution_even() -> @kernel.Thm {
-  involution_even_c.get()
+  thm_store.get("INVOLUTION_EVEN")
 }
 
 ///|
@@ -139,16 +121,13 @@ fn step_9() -> Unit raise {
     }
   })
   let t23 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@bool.exists_unique_def()])), @tactics.strip_tac), t16), t18), t19), t20), t21), t22)
-  involution_fix_odd_c.set(@tactics.prove(@term_syntax.parse_term("FINITE((s : (A) -> Bool)) && involution((f : (A) -> A), s) && existsunique((a : A) => IN(a, s) && f(a) == a) → ODD(CARD(s))"), t23))
+  thm_store.set("INVOLUTION_FIX_ODD", @tactics.prove(@term_syntax.parse_term("FINITE((s : (A) -> Bool)) && involution((f : (A) -> A), s) && existsunique((a : A) => IN(a, s) && f(a) == a) → ODD(CARD(s))"), t23))
 }
-
-///|
-let involution_fix_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_FIX_ODD")
 
 ///|
 /// `INVOLUTION_FIX_ODD`
 pub fn involution_fix_odd() -> @kernel.Thm {
-  involution_fix_odd_c.get()
+  thm_store.get("INVOLUTION_FIX_ODD")
 }
 
 ///|
@@ -156,16 +135,13 @@ pub fn involution_fix_odd() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t24 = @meson.meson_tac(@list.List([involution_even()]))
   let t25 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@arith.not_even())])), t24)
-  involution_odd_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : _, ∀ s : (_) -> Bool, FINITE(s) && involution((f : (_) -> _), s) && ODD(CARD(s)) → (∃ a : _, IN(a, s) && f(a) == a)"), t25))
+  thm_store.set("INVOLUTION_ODD", @tactics.prove(@term_syntax.parse_term("∀ n : _, ∀ s : (_) -> Bool, FINITE(s) && involution((f : (_) -> _), s) && ODD(CARD(s)) → (∃ a : _, IN(a, s) && f(a) == a)"), t25))
 }
-
-///|
-let involution_odd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_ODD")
 
 ///|
 /// `INVOLUTION_ODD`
 pub fn involution_odd() -> @kernel.Thm {
-  involution_odd_c.get()
+  thm_store.get("INVOLUTION_ODD")
 }
 
 ///|
@@ -176,61 +152,49 @@ fn step_11() -> Unit raise {
   let t27 = @simp.asm_rewrite_tac(@list.List([]))
   let t26 = @tactics.match_mp_tac(involution_odd())
   let t30 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t26), t27), t28), t29)
-  involution_fix_fix_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_) -> _, ∀ s : (_) -> Bool, FINITE(s) && involution(f, s) && involution(g, s) && existsunique((x : _) => IN(x, s) && f(x) == x) → (∃ x : _, IN(x, s) && g(x) == x)"), t30))
+  thm_store.set("INVOLUTION_FIX_FIX", @tactics.prove(@term_syntax.parse_term("∀ f : (_) -> _, ∀ g : (_) -> _, ∀ s : (_) -> Bool, FINITE(s) && involution(f, s) && involution(g, s) && existsunique((x : _) => IN(x, s) && f(x) == x) → (∃ x : _, IN(x, s) && g(x) == x)"), t30))
 }
-
-///|
-let involution_fix_fix_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INVOLUTION_FIX_FIX")
 
 ///|
 /// `INVOLUTION_FIX_FIX`
 pub fn involution_fix_fix() -> @kernel.Thm {
-  involution_fix_fix_c.get()
+  thm_store.get("INVOLUTION_FIX_FIX")
 }
 
 ///|
 /// zset
 fn step_12() -> Unit raise {
-  zset_c.set(@pair.new_definition(@term_syntax.parse_term("(zset : (Num, (Num, Num, Num)) -> Bool)((a : Num)) == {((x : Num), (y : Num), (z : Num)) | EXP(x, 2) + 4 * (y * z) == a}")))
+  thm_store.set("zset", @pair.new_definition(@term_syntax.parse_term("(zset : (Num, (Num, Num, Num)) -> Bool)((a : Num)) == {((x : Num), (y : Num), (z : Num)) | EXP(x, 2) + 4 * (y * z) == a}")))
 }
-
-///|
-let zset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("zset")
 
 ///|
 /// `zset`
 pub fn zset() -> @kernel.Thm {
-  zset_c.get()
+  thm_store.get("zset")
 }
 
 ///|
 /// zag
 fn step_13() -> Unit raise {
-  zag_c.set(@pair.new_definition(@term_syntax.parse_term("(zag : ((Num, Num, Num)) -> (Num, Num, Num))(((x : Num), (y : Num), (z : Num))) == (if x + z < y { (x + 2 * z, z, y - (x + z)) } else { if x < 2 * y { (2 * y - x, y, x + z - y) } else { (x - 2 * y, x + z - y, y) } })")))
+  thm_store.set("zag", @pair.new_definition(@term_syntax.parse_term("(zag : ((Num, Num, Num)) -> (Num, Num, Num))(((x : Num), (y : Num), (z : Num))) == (if x + z < y { (x + 2 * z, z, y - (x + z)) } else { if x < 2 * y { (2 * y - x, y, x + z - y) } else { (x - 2 * y, x + z - y, y) } })")))
 }
-
-///|
-let zag_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("zag")
 
 ///|
 /// `zag`
 pub fn zag() -> @kernel.Thm {
-  zag_c.get()
+  thm_store.get("zag")
 }
 
 ///|
 /// tag
 fn step_14() -> Unit raise {
-  tag_c.set(@pair.new_definition(@term_syntax.parse_term("(tag : ((Num, Num, Num)) -> (Num, Num, Num))(((x : Num), (y : Num), (z : Num))) == (x, z, y)")))
+  thm_store.set("tag", @pair.new_definition(@term_syntax.parse_term("(tag : ((Num, Num, Num)) -> (Num, Num, Num))(((x : Num), (y : Num), (z : Num))) == (x, z, y)")))
 }
-
-///|
-let tag_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("tag")
 
 ///|
 /// `tag`
 pub fn tag() -> @kernel.Thm {
-  tag_c.get()
+  thm_store.get("tag")
 }
 
 ///|
@@ -249,16 +213,13 @@ fn step_15() -> Unit raise {
   let t32 = @simp.rewrite_tac(@list.List([zag()]))
   let t31 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))))
   let t41 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([zag()])), t31), t32), t33), t34), t40), @int.arith_tac)
-  zag_involution_general_c.set(@tactics.prove(@term_syntax.parse_term("0 < (x : Num) && 0 < (y : Num) && 0 < (z : Num) → zag(zag((x, y, z))) == (x, y, z)"), t41))
+  thm_store.set("ZAG_INVOLUTION_GENERAL", @tactics.prove(@term_syntax.parse_term("0 < (x : Num) && 0 < (y : Num) && 0 < (z : Num) → zag(zag((x, y, z))) == (x, y, z)"), t41))
 }
-
-///|
-let zag_involution_general_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZAG_INVOLUTION_GENERAL")
 
 ///|
 /// `ZAG_INVOLUTION_GENERAL`
 pub fn zag_involution_general() -> @kernel.Thm {
-  zag_involution_general_c.get()
+  thm_store.get("ZAG_INVOLUTION_GENERAL")
 }
 
 ///|
@@ -266,16 +227,13 @@ pub fn zag_involution_general() -> @kernel.Thm {
 fn step_16() -> Unit raise {
   let t42 = @meson.meson_tac(@list.List([]))
   let t43 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_elim_thm(), @pair.pair_eq()])), t42)
-  in_triple_c.set(@tactics.prove(@term_syntax.parse_term("IN(((a : _), (b : _), (c : _)), {((x : _), (y : _), (z : _)) | (P : (_, _, _) -> Bool)(x, y, z)}) == P(a, b, c)"), t43))
+  thm_store.set("IN_TRIPLE", @tactics.prove(@term_syntax.parse_term("IN(((a : _), (b : _), (c : _)), {((x : _), (y : _), (z : _)) | (P : (_, _, _) -> Bool)(x, y, z)}) == P(a, b, c)"), t43))
 }
-
-///|
-let in_triple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IN_TRIPLE")
 
 ///|
 /// `IN_TRIPLE`
 pub fn in_triple() -> @kernel.Thm {
-  in_triple_c.get()
+  thm_store.get("IN_TRIPLE")
 }
 
 ///|
@@ -302,16 +260,13 @@ fn step_17() -> Unit raise {
   let t45 = @simp.rewrite_tac(@list.List([@int.prime(), @class.not_forall_thm(), @class.de_morgan_thm()]))
   let t44 = @simp.asm_rewrite_tac(@list.List([@prime.prime_0(), @arith.mult_clauses()]))
   let t59 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @class.asm_cases_tac(@term_syntax.parse_term("(n : Num) == 0"))), t44), t45), t46), t47), @tactics.disj2_tac), t48), t49), t57), t58)
-  prime_square_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(n * n)"), t59))
+  thm_store.set("PRIME_SQUARE", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(n * n)"), t59))
 }
-
-///|
-let prime_square_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_SQUARE")
 
 ///|
 /// `PRIME_SQUARE`
 pub fn prime_square() -> @kernel.Thm {
-  prime_square_c.get()
+  thm_store.get("PRIME_SQUARE")
 }
 
 ///|
@@ -328,16 +283,13 @@ fn step_18() -> Unit raise {
   let t61 = @tactics.subst1_tac(@equal.sym(@calc_num.num_reduce_conv(@term_syntax.parse_term("2 * 2"))))
   let t60 = @tactics.exists_tac(@term_syntax.parse_term("2"))
   let t68 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@int.prime(), @class.not_forall_thm(), @class.de_morgan_thm()]))), @tactics.disj2_tac), t60), t61), t62), t63), t67), @int.arith_tac)
-  prime_4x_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(4 * n)"), t68))
+  thm_store.set("PRIME_4X", @tactics.prove(@term_syntax.parse_term("∀ n : Num, !prime(4 * n)"), t68))
 }
-
-///|
-let prime_4x_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_4X")
 
 ///|
 /// `PRIME_4X`
 pub fn prime_4x() -> @kernel.Thm {
-  prime_4x_c.get()
+  thm_store.get("PRIME_4X")
 }
 
 ///|
@@ -352,16 +304,13 @@ fn step_19() -> Unit raise {
   }))
   let t69 = @simp.rewrite_tac(@list.List([@class.de_morgan_thm(), @int.arith_rule(@term_syntax.parse_term("!(0 < (x : Num)) == (x == 0)"))]))
   let t75 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.conv_tac(@class.contrapos_conv), t69), t73), t74)
-  prime_xyz_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("prime(EXP((x : Num), 2) + 4 * ((y : Num) * (z : Num))) → 0 < x && 0 < y && 0 < z"), t75))
+  thm_store.set("PRIME_XYZ_NONZERO", @tactics.prove(@term_syntax.parse_term("prime(EXP((x : Num), 2) + 4 * ((y : Num) * (z : Num))) → 0 < x && 0 < y && 0 < z"), t75))
 }
-
-///|
-let prime_xyz_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_XYZ_NONZERO")
 
 ///|
 /// `PRIME_XYZ_NONZERO`
 pub fn prime_xyz_nonzero() -> @kernel.Thm {
-  prime_xyz_nonzero_c.get()
+  thm_store.get("PRIME_XYZ_NONZERO")
 }
 
 ///|
@@ -391,16 +340,13 @@ fn step_20() -> Unit raise {
   let t79 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(x : Num)"), t78, t77]))
   let t76 = @simp.rewrite_tac(@list.List([involution(), @pair.forall_pair_thm()]))
   let t96 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t76), t79), t80), t85), @tactics.conj_tac), t95)
-  zag_involution_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → involution(zag, zset(p))"), t96))
+  thm_store.set("ZAG_INVOLUTION", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → involution(zag, zset(p))"), t96))
 }
-
-///|
-let zag_involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZAG_INVOLUTION")
 
 ///|
 /// `ZAG_INVOLUTION`
 pub fn zag_involution() -> @kernel.Thm {
-  zag_involution_c.get()
+  thm_store.get("ZAG_INVOLUTION")
 }
 
 ///|
@@ -409,16 +355,13 @@ fn step_21() -> Unit raise {
   let t98 = @simp.rewrite_tac(@list.List([@arith.mult_ac()]))
   let t97 = @simp.rewrite_tac(@list.List([in_triple()]))
   let t99 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([involution(), tag(), zset(), @pair.forall_pair_thm()])), t97), t98)
-  tag_involution_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, involution(tag, zset(a))"), t99))
+  thm_store.set("TAG_INVOLUTION", @tactics.prove(@term_syntax.parse_term("∀ a : Num, involution(tag, zset(a))"), t99))
 }
-
-///|
-let tag_involution_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TAG_INVOLUTION")
 
 ///|
 /// `TAG_INVOLUTION`
 pub fn tag_involution() -> @kernel.Thm {
-  tag_involution_c.get()
+  thm_store.get("TAG_INVOLUTION")
 }
 
 ///|
@@ -434,16 +377,13 @@ fn step_22() -> Unit raise {
   })
   let t100 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_simp_tac(@list.List([@pair.pair_eq()]))))
   let t107 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([zag(), @int.int_pow_2()])), t100), t106), @int.arith_tac)
-  zag_lemma_c.set(@tactics.prove(@term_syntax.parse_term("zag(((x : Num), (y : Num), (z : Num))) == (x, y, z) → y == x"), t107))
+  thm_store.set("ZAG_LEMMA", @tactics.prove(@term_syntax.parse_term("zag(((x : Num), (y : Num), (z : Num))) == (x, y, z) → y == x"), t107))
 }
-
-///|
-let zag_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZAG_LEMMA")
 
 ///|
 /// `ZAG_LEMMA`
 pub fn zag_lemma() -> @kernel.Thm {
-  zag_lemma_c.get()
+  thm_store.get("ZAG_LEMMA")
 }
 
 ///|
@@ -476,16 +416,13 @@ fn step_23() -> Unit raise {
     })(@equal.sym(x111))
   })
   let t126 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t112), @tactics.conj_tac), t125)
-  zset_bound_c.set(@tactics.prove(@term_syntax.parse_term("0 < (y : Num) && 0 < (z : Num) && EXP((x : Num), 2) + 4 * (y * z) == (p : Num) → x <= p && y <= p && z <= p"), t126))
+  thm_store.set("ZSET_BOUND", @tactics.prove(@term_syntax.parse_term("0 < (y : Num) && 0 < (z : Num) && EXP((x : Num), 2) + 4 * (y * z) == (p : Num) → x <= p && y <= p && z <= p"), t126))
 }
-
-///|
-let zset_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZSET_BOUND")
 
 ///|
 /// `ZSET_BOUND`
 pub fn zset_bound() -> @kernel.Thm {
-  zset_bound_c.get()
+  thm_store.get("ZSET_BOUND")
 }
 
 ///|
@@ -526,16 +463,13 @@ fn step_24() -> Unit raise {
   })
   let t127 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(p : Num) + 1"), @sets.finite_numseg_lt()))
   let t156 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t127), t133), t134), t135), t138), t139), t140), @tactics.disch_tac), t146), t147), t148), t153), t154), t155)
-  zset_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → FINITE(zset(p))"), t156))
+  thm_store.set("ZSET_FINITE", @tactics.prove(@term_syntax.parse_term("∀ p : Num, prime(p) → FINITE(zset(p))"), t156))
 }
-
-///|
-let zset_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZSET_FINITE")
 
 ///|
 /// `ZSET_FINITE`
 pub fn zset_finite() -> @kernel.Thm {
-  zset_finite_c.get()
+  thm_store.get("ZSET_FINITE")
 }
 
 ///|
@@ -635,16 +569,13 @@ fn step_25() -> Unit raise {
   })
   let t157 = @tactics.repeat_tac(@tactics.strip_tac)
   let t231 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([])), t157), t161), t164), t165), t166), t167), t168), t169), t170), t173), @tactics.eq_tac), t180), t181), @tactics.strip_tac), t187), t188), t189), t194), t195), t196), t197), t207), t208), t215), t230)
-  sum_of_two_squares_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) && p == 4 * k + 1 → (∃ x : Num, ∃ y : Num, p == EXP(x, 2) + EXP(y, 2))"), t231))
+  thm_store.set("SUM_OF_TWO_SQUARES", @tactics.prove(@term_syntax.parse_term("∀ p : Num, ∀ k : Num, prime(p) && p == 4 * k + 1 → (∃ x : Num, ∃ y : Num, p == EXP(x, 2) + EXP(y, 2))"), t231))
 }
-
-///|
-let sum_of_two_squares_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_OF_TWO_SQUARES")
 
 ///|
 /// `SUM_OF_TWO_SQUARES`
 pub fn sum_of_two_squares() -> @kernel.Thm {
-  sum_of_two_squares_c.get()
+  thm_store.get("SUM_OF_TWO_SQUARES")
 }
 
 ///|

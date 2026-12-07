@@ -1,78 +1,66 @@
 // Translated from upstream Formal_ineqs/lib/ssrfun.hl; edit this file directly.
 
 ///|
-/// oapp
-fn step_1() -> Unit raise {
-  oapp_c.set(@define.define_(@term_syntax.parse_term("∀ f : (_) -> _, ∀ x : _, ∀ y : _, (oapp : ((_) -> _, _, Option[_]) -> _)(f, x, SOME(y)) == f(y) && oapp(f, x, NONE) == x")))
-}
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/lib/ssrfun")
 
 ///|
-let oapp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("oapp")
+/// oapp
+fn step_1() -> Unit raise {
+  thm_store.set("oapp", @define.define_(@term_syntax.parse_term("∀ f : (_) -> _, ∀ x : _, ∀ y : _, (oapp : ((_) -> _, _, Option[_]) -> _)(f, x, SOME(y)) == f(y) && oapp(f, x, NONE) == x")))
+}
 
 ///|
 /// `Ssrfun.oapp`
 pub fn oapp() -> @kernel.Thm {
-  oapp_c.get()
+  thm_store.get("oapp")
 }
 
 ///|
 /// odflt
 fn step_2() -> Unit raise {
-  odflt_c.set(@pair.new_definition(@term_syntax.parse_term("(odflt : (_, Option[_]) -> _) == oapp(I)")))
+  thm_store.set("odflt", @pair.new_definition(@term_syntax.parse_term("(odflt : (_, Option[_]) -> _) == oapp(I)")))
 }
-
-///|
-let odflt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("odflt")
 
 ///|
 /// `Ssrfun.odflt`
 pub fn odflt() -> @kernel.Thm {
-  odflt_c.get()
+  thm_store.get("odflt")
 }
 
 ///|
 /// obind
 fn step_3() -> Unit raise {
-  obind_c.set(@pair.new_definition(@term_syntax.parse_term("(obind : ((_) -> Option[_], Option[_]) -> Option[_])((f : (_) -> Option[_])) == oapp(f, NONE)")))
+  thm_store.set("obind", @pair.new_definition(@term_syntax.parse_term("(obind : ((_) -> Option[_], Option[_]) -> Option[_])((f : (_) -> Option[_])) == oapp(f, NONE)")))
 }
-
-///|
-let obind_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("obind")
 
 ///|
 /// `Ssrfun.obind`
 pub fn obind() -> @kernel.Thm {
-  obind_c.get()
+  thm_store.get("obind")
 }
 
 ///|
 /// omap
 fn step_4() -> Unit raise {
-  omap_c.set(@pair.new_definition(@term_syntax.parse_term("(omap : ((_) -> _, Option[_]) -> Option[_])((f : (_) -> _)) == obind((x : _) => SOME(f(x)))")))
+  thm_store.set("omap", @pair.new_definition(@term_syntax.parse_term("(omap : ((_) -> _, Option[_]) -> Option[_])((f : (_) -> _)) == obind((x : _) => SOME(f(x)))")))
 }
-
-///|
-let omap_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("omap")
 
 ///|
 /// `Ssrfun.omap`
 pub fn omap() -> @kernel.Thm {
-  omap_c.get()
+  thm_store.get("omap")
 }
 
 ///|
 /// pcomp
 fn step_5() -> Unit raise {
-  pcomp_c.set(@pair.new_definition(@term_syntax.parse_term("(pcomp : ((_) -> Option[_], (_) -> Option[_], _) -> Option[_])((f : (_) -> Option[_]), (g : (_) -> Option[_]), (x : _)) == obind(f, g(x))")))
+  thm_store.set("pcomp", @pair.new_definition(@term_syntax.parse_term("(pcomp : ((_) -> Option[_], (_) -> Option[_], _) -> Option[_])((f : (_) -> Option[_]), (g : (_) -> Option[_]), (x : _)) == obind(f, g(x))")))
 }
-
-///|
-let pcomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pcomp")
 
 ///|
 /// `Ssrfun.pcomp`
 pub fn pcomp() -> @kernel.Thm {
-  pcomp_c.get()
+  thm_store.get("pcomp")
 }
 
 ///|
@@ -95,16 +83,13 @@ fn step_6() -> Unit raise {
     }
   })
   let t20 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x6 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("odflt", @list.List([odflt()])), t5, x6), t13), (x19 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("I_THM", @list.List([@trivia.i_thm()])), t18, x19)), @ssreflect.done_tac)])
-  odflt_alt_c.set(@sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(∀ y : _, odflt((x : _), SOME(y)) == y) && odflt(x, NONE) == x"), t20))
+  thm_store.set("odflt_alt", @sections.section_proof(@list.List(["x"]), @term_syntax.parse_term("(∀ y : _, odflt((x : _), SOME(y)) == y) && odflt(x, NONE) == x"), t20))
 }
-
-///|
-let odflt_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("odflt_alt")
 
 ///|
 /// `Ssrfun.odflt_alt`
 pub fn odflt_alt() -> @kernel.Thm {
-  odflt_alt_c.get()
+  thm_store.get("odflt_alt")
 }
 
 ///|
@@ -122,16 +107,13 @@ fn step_7() -> Unit raise {
     }
   })
   let t34 = @list.List([@tactics.then_tac(@tactics.then_tac((x26 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([obind()])), t25, x26), t33), @ssreflect.done_tac)])
-  obind_alt_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("obind((f : (_) -> Option[_]), NONE) == NONE && (∀ x : _, obind(f, SOME(x)) == f(x))"), t34))
+  thm_store.set("obind_alt", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("obind((f : (_) -> Option[_]), NONE) == NONE && (∀ x : _, obind(f, SOME(x)) == f(x))"), t34))
 }
-
-///|
-let obind_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("obind_alt")
 
 ///|
 /// `Ssrfun.obind_alt`
 pub fn obind_alt() -> @kernel.Thm {
-  obind_alt_c.get()
+  thm_store.get("obind_alt")
 }
 
 ///|
@@ -154,16 +136,13 @@ fn step_8() -> Unit raise {
     }
   })
   let t54 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x40 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("omap", @list.List([omap()])), t39, x40), (x46 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("obind", @list.List([obind()])), t45, x46)), t53), @ssreflect.done_tac)])
-  omap_alt_c.set(@sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("omap((f : (_) -> _), NONE) == NONE && (∀ x : _, omap(f, SOME(x)) == SOME(f(x)))"), t54))
+  thm_store.set("omap_alt", @sections.section_proof(@list.List(["f"]), @term_syntax.parse_term("omap((f : (_) -> _), NONE) == NONE && (∀ x : _, omap(f, SOME(x)) == SOME(f(x)))"), t54))
 }
-
-///|
-let omap_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("omap_alt")
 
 ///|
 /// `Ssrfun.omap_alt`
 pub fn omap_alt() -> @kernel.Thm {
-  omap_alt_c.get()
+  thm_store.get("omap_alt")
 }
 
 ///|
@@ -179,16 +158,13 @@ fn step_9() -> Unit raise {
       ((x58 : @kernel.Thm, x59 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x58, x59))(x60, x61)
     }
   }))), @ssreflect.done_tac)])
-  eq_sym_c.set(@sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(x : _) == (y : _) → y == x"), t62))
+  thm_store.set("eq_sym", @sections.section_proof(@list.List(["x", "y"]), @term_syntax.parse_term("(x : _) == (y : _) → y == x"), t62))
 }
-
-///|
-let eq_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_sym")
 
 ///|
 /// `Ssrfun.eq_sym`
 pub fn eq_sym() -> @kernel.Thm {
-  eq_sym_c.get()
+  thm_store.get("eq_sym")
 }
 
 ///|
@@ -214,16 +190,13 @@ fn step_10() -> Unit raise {
       ((x66 : @kernel.Thm, x67 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x66, x67))(x68, x69)
     }
   }))), t77), @ssreflect.done_tac)])
-  eq_trans_c.set(@sections.section_proof(@list.List(["x", "y", "z"]), @term_syntax.parse_term("(x : _) == (y : _) → y == (z : _) → x == z"), t78))
+  thm_store.set("eq_trans", @sections.section_proof(@list.List(["x", "y", "z"]), @term_syntax.parse_term("(x : _) == (y : _) → y == (z : _) → x == z"), t78))
 }
-
-///|
-let eq_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_trans")
 
 ///|
 /// `Ssrfun.eq_trans`
 pub fn eq_trans() -> @kernel.Thm {
-  eq_trans_c.get()
+  thm_store.get("eq_trans")
 }
 
 ///|
@@ -239,16 +212,13 @@ fn step_11() -> Unit raise {
       ((x82 : @kernel.Thm, x83 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x82, x83))(x84, x85)
     }
   }))), @ssreflect.done_tac)])
-  f_equal_c.set(@sections.section_proof(@list.List(["f", "x", "y"]), @term_syntax.parse_term("(x : _) == (y : _) → (f : (_) -> _)(x) == f(y)"), t86))
+  thm_store.set("f_equal", @sections.section_proof(@list.List(["f", "x", "y"]), @term_syntax.parse_term("(x : _) == (y : _) → (f : (_) -> _)(x) == f(y)"), t86))
 }
-
-///|
-let f_equal_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_equal")
 
 ///|
 /// `Ssrfun.f_equal`
 pub fn f_equal() -> @kernel.Thm {
-  f_equal_c.get()
+  thm_store.get("f_equal")
 }
 
 ///|
@@ -274,91 +244,73 @@ fn step_12() -> Unit raise {
       ((x90 : @kernel.Thm, x91 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.new_rewrite(@list.List([]), @list.List([]), x90, x91))(x92, x93)
     }
   }))), t101), @ssreflect.done_tac)])
-  f_equal2_c.set(@sections.section_proof(@list.List(["f", "x1", "y1", "x2", "y2"]), @term_syntax.parse_term("(x1 : _) == (y1 : _) → (x2 : _) == (y2 : _) → (f : (_, _) -> _)(x1, x2) == f(y1, y2)"), t102))
+  thm_store.set("f_equal2", @sections.section_proof(@list.List(["f", "x1", "y1", "x2", "y2"]), @term_syntax.parse_term("(x1 : _) == (y1 : _) → (x2 : _) == (y2 : _) → (f : (_, _) -> _)(x1, x2) == f(y1, y2)"), t102))
 }
-
-///|
-let f_equal2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("f_equal2")
 
 ///|
 /// `Ssrfun.f_equal2`
 pub fn f_equal2() -> @kernel.Thm {
-  f_equal2_c.get()
+  thm_store.get("f_equal2")
 }
 
 ///|
 /// erefl
 fn step_13() -> Unit {
-  erefl_c.set(eq_sym())
+  thm_store.set("erefl", eq_sym())
 }
-
-///|
-let erefl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("erefl")
 
 ///|
 /// `Ssrfun.erefl`
 pub fn erefl() -> @kernel.Thm {
-  erefl_c.get()
+  thm_store.get("erefl")
 }
 
 ///|
 /// esym
 fn step_14() -> Unit {
-  esym_c.set(eq_sym())
+  thm_store.set("esym", eq_sym())
 }
-
-///|
-let esym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("esym")
 
 ///|
 /// `Ssrfun.esym`
 pub fn esym() -> @kernel.Thm {
-  esym_c.get()
+  thm_store.get("esym")
 }
 
 ///|
 /// etrans
 fn step_15() -> Unit {
-  etrans_c.set(eq_trans())
+  thm_store.set("etrans", eq_trans())
 }
-
-///|
-let etrans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("etrans")
 
 ///|
 /// `Ssrfun.etrans`
 pub fn etrans() -> @kernel.Thm {
-  etrans_c.get()
+  thm_store.get("etrans")
 }
 
 ///|
 /// congr1
 fn step_16() -> Unit {
-  congr1_c.set(f_equal())
+  thm_store.set("congr1", f_equal())
 }
-
-///|
-let congr1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("congr1")
 
 ///|
 /// `Ssrfun.congr1`
 pub fn congr1() -> @kernel.Thm {
-  congr1_c.get()
+  thm_store.get("congr1")
 }
 
 ///|
 /// congr2
 fn step_17() -> Unit {
-  congr2_c.set(f_equal2())
+  thm_store.set("congr2", f_equal2())
 }
-
-///|
-let congr2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("congr2")
 
 ///|
 /// `Ssrfun.congr2`
 pub fn congr2() -> @kernel.Thm {
-  congr2_c.get()
+  thm_store.get("congr2")
 }
 
 ///|
@@ -384,16 +336,13 @@ fn step_18() -> Unit raise {
     }, x108))
     (x110 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("EQ_EXT", @list.List([@class.eq_ext()])), t109, x110)
   }), t118])), @ssreflect.done_tac)])
-  eq_ext_c.set(@sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("(∀ x : _, (f : (_) -> _)(x) == (g : (_) -> _)(x)) == (f == g)"), t119))
+  thm_store.set("eq_ext", @sections.section_proof(@list.List(["f", "g"]), @term_syntax.parse_term("(∀ x : _, (f : (_) -> _)(x) == (g : (_) -> _)(x)) == (f == g)"), t119))
 }
-
-///|
-let eq_ext_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_ext")
 
 ///|
 /// `Ssrfun.eq_ext`
 pub fn eq_ext() -> @kernel.Thm {
-  eq_ext_c.get()
+  thm_store.get("eq_ext")
 }
 
 ///|
@@ -411,61 +360,49 @@ fn step_20() -> Unit raise {
 ///|
 /// injective
 fn step_21() -> Unit raise {
-  injective_c.set(@pair.new_definition(@term_syntax.parse_term("(injective : ((_) -> _) -> Bool)((f : (_) -> _)) == (∀ x1 : _, ∀ x2 : _, f(x1) == f(x2) → x1 == x2)")))
+  thm_store.set("injective", @pair.new_definition(@term_syntax.parse_term("(injective : ((_) -> _) -> Bool)((f : (_) -> _)) == (∀ x1 : _, ∀ x2 : _, f(x1) == f(x2) → x1 == x2)")))
 }
-
-///|
-let injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("injective")
 
 ///|
 /// `Ssrfun.injective`
 pub fn injective() -> @kernel.Thm {
-  injective_c.get()
+  thm_store.get("injective")
 }
 
 ///|
 /// cancel
 fn step_22() -> Unit raise {
-  cancel_c.set(@pair.new_definition(@term_syntax.parse_term("(cancel : ((_) -> _, (_) -> _) -> Bool)((f : (_) -> _), (g : (_) -> _)) == (∀ x : _, g(f(x)) == x)")))
+  thm_store.set("cancel", @pair.new_definition(@term_syntax.parse_term("(cancel : ((_) -> _, (_) -> _) -> Bool)((f : (_) -> _), (g : (_) -> _)) == (∀ x : _, g(f(x)) == x)")))
 }
-
-///|
-let cancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cancel")
 
 ///|
 /// `Ssrfun.cancel`
 pub fn cancel() -> @kernel.Thm {
-  cancel_c.get()
+  thm_store.get("cancel")
 }
 
 ///|
 /// pcancel
 fn step_23() -> Unit raise {
-  pcancel_c.set(@pair.new_definition(@term_syntax.parse_term("(pcancel : ((_) -> _, (_) -> Option[_]) -> Bool)((f : (_) -> _), (g : (_) -> Option[_])) == (∀ x : _, g(f(x)) == SOME(x))")))
+  thm_store.set("pcancel", @pair.new_definition(@term_syntax.parse_term("(pcancel : ((_) -> _, (_) -> Option[_]) -> Bool)((f : (_) -> _), (g : (_) -> Option[_])) == (∀ x : _, g(f(x)) == SOME(x))")))
 }
-
-///|
-let pcancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pcancel")
 
 ///|
 /// `Ssrfun.pcancel`
 pub fn pcancel() -> @kernel.Thm {
-  pcancel_c.get()
+  thm_store.get("pcancel")
 }
 
 ///|
 /// ocancel
 fn step_24() -> Unit raise {
-  ocancel_c.set(@pair.new_definition(@term_syntax.parse_term("(ocancel : ((_) -> Option[_], (_) -> _) -> Bool)((g : (_) -> Option[_]), (h : (_) -> _)) == (∀ x : _, oapp(h, x, g(x)) == x)")))
+  thm_store.set("ocancel", @pair.new_definition(@term_syntax.parse_term("(ocancel : ((_) -> Option[_], (_) -> _) -> Bool)((g : (_) -> Option[_]), (h : (_) -> _)) == (∀ x : _, oapp(h, x, g(x)) == x)")))
 }
-
-///|
-let ocancel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ocancel")
 
 ///|
 /// `Ssrfun.ocancel`
 pub fn ocancel() -> @kernel.Thm {
-  ocancel_c.get()
+  thm_store.get("ocancel")
 }
 
 ///|
@@ -482,16 +419,13 @@ fn step_25() -> Unit raise {
     }
   })
   let t132 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x125 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t124, x125), (x131 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([pcancel()])), t130, x131)), @ssreflect.simp_tac), @ssreflect.done_tac)])
-  can_pcan_c.set(@sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → pcancel(f, (y : _) => SOME(g(y)))"), t132))
+  thm_store.set("can_pcan", @sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → pcancel(f, (y : _) => SOME(g(y)))"), t132))
 }
-
-///|
-let can_pcan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("can_pcan")
 
 ///|
 /// `Ssrfun.can_pcan`
 pub fn can_pcan() -> @kernel.Thm {
-  can_pcan_c.get()
+  thm_store.get("can_pcan")
 }
 
 ///|
@@ -556,16 +490,13 @@ fn step_26() -> Unit raise {
     }
   })
   let t193 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x138 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([pcancel()])), t137, x138), (x144 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t143, x144)), t145), t146), t147), t148), t192])
-  pcan_inj_c.set(@sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("pcancel((f : (_) -> _), (g : (_) -> Option[_])) → injective(f)"), t193))
+  thm_store.set("pcan_inj", @sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("pcancel((f : (_) -> _), (g : (_) -> Option[_])) → injective(f)"), t193))
 }
-
-///|
-let pcan_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pcan_inj")
 
 ///|
 /// `Ssrfun.pcan_inj`
 pub fn pcan_inj() -> @kernel.Thm {
-  pcan_inj_c.get()
+  thm_store.get("pcan_inj")
 }
 
 ///|
@@ -621,16 +552,13 @@ fn step_27() -> Unit raise {
     }
   })
   let t248 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x199 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t198, x199), (x205 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t204, x205)), t206), t207), t208), t209), t247])
-  can_inj_c.set(@sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → injective(f)"), t248))
+  thm_store.set("can_inj", @sections.section_proof(@list.List(["g"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → injective(f)"), t248))
 }
-
-///|
-let can_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("can_inj")
 
 ///|
 /// `Ssrfun.can_inj`
 pub fn can_inj() -> @kernel.Thm {
-  can_inj_c.get()
+  thm_store.get("can_inj")
 }
 
 ///|
@@ -653,16 +581,13 @@ fn step_28() -> Unit raise {
     }
   })
   let t264 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x254 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t253, x254), t255), t263), @ssreflect.done_tac)])
-  canlr_c.set(@sections.section_proof(@list.List(["g", "x", "y"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → (x : _) == f((y : _)) → g(x) == y"), t264))
+  thm_store.set("canLR", @sections.section_proof(@list.List(["g", "x", "y"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → (x : _) == f((y : _)) → g(x) == y"), t264))
 }
-
-///|
-let canlr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canLR")
 
 ///|
 /// `Ssrfun.canLR`
 pub fn canlr() -> @kernel.Thm {
-  canlr_c.get()
+  thm_store.get("canLR")
 }
 
 ///|
@@ -686,91 +611,73 @@ fn step_29() -> Unit raise {
     }
   })
   let t282 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x270 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t269, x270), t271), t281), @ssreflect.done_tac)])
-  canrl_c.set(@sections.section_proof(@list.List(["g", "x", "y"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → f((x : _)) == (y : _) → x == g(y)"), t282))
+  thm_store.set("canRL", @sections.section_proof(@list.List(["g", "x", "y"]), @term_syntax.parse_term("cancel((f : (_) -> _), (g : (_) -> _)) → f((x : _)) == (y : _) → x == g(y)"), t282))
 }
-
-///|
-let canrl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canRL")
 
 ///|
 /// `Ssrfun.canRL`
 pub fn canrl() -> @kernel.Thm {
-  canrl_c.get()
+  thm_store.get("canRL")
 }
 
 ///|
 /// can_pcan
 fn step_30() -> Unit raise {
-  can_pcan_v1_c.set(@sections.finalize_theorem(can_pcan()))
+  thm_store.set("can_pcan#v1", @sections.finalize_theorem(can_pcan()))
 }
-
-///|
-let can_pcan_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("can_pcan")
 
 ///|
 /// `Ssrfun.can_pcan`
 pub fn can_pcan_v1() -> @kernel.Thm {
-  can_pcan_v1_c.get()
+  thm_store.get("can_pcan#v1")
 }
 
 ///|
 /// pcan_inj
 fn step_31() -> Unit raise {
-  pcan_inj_v1_c.set(@sections.finalize_theorem(pcan_inj()))
+  thm_store.set("pcan_inj#v1", @sections.finalize_theorem(pcan_inj()))
 }
-
-///|
-let pcan_inj_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pcan_inj")
 
 ///|
 /// `Ssrfun.pcan_inj`
 pub fn pcan_inj_v1() -> @kernel.Thm {
-  pcan_inj_v1_c.get()
+  thm_store.get("pcan_inj#v1")
 }
 
 ///|
 /// can_inj
 fn step_32() -> Unit raise {
-  can_inj_v1_c.set(@sections.finalize_theorem(can_inj()))
+  thm_store.set("can_inj#v1", @sections.finalize_theorem(can_inj()))
 }
-
-///|
-let can_inj_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("can_inj")
 
 ///|
 /// `Ssrfun.can_inj`
 pub fn can_inj_v1() -> @kernel.Thm {
-  can_inj_v1_c.get()
+  thm_store.get("can_inj#v1")
 }
 
 ///|
 /// canLR
 fn step_33() -> Unit raise {
-  canlr_v1_c.set(@sections.finalize_theorem(canlr()))
+  thm_store.set("canLR#v1", @sections.finalize_theorem(canlr()))
 }
-
-///|
-let canlr_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canLR")
 
 ///|
 /// `Ssrfun.canLR`
 pub fn canlr_v1() -> @kernel.Thm {
-  canlr_v1_c.get()
+  thm_store.get("canLR#v1")
 }
 
 ///|
 /// canRL
 fn step_34() -> Unit raise {
-  canrl_v1_c.set(@sections.finalize_theorem(canrl()))
+  thm_store.set("canRL#v1", @sections.finalize_theorem(canrl()))
 }
-
-///|
-let canrl_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canRL")
 
 ///|
 /// `Ssrfun.canRL`
 pub fn canrl_v1() -> @kernel.Thm {
-  canrl_v1_c.get()
+  thm_store.get("canRL#v1")
 }
 
 ///|
@@ -796,16 +703,13 @@ fn step_36() -> Unit raise {
     }
   })
   let t296 = @list.List([@tactics.then_tac(@tactics.then_tac((x288 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t287, x288), t295), @ssreflect.done_tac)])
-  some_inj_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(injective : ((_) -> Option[_]) -> Bool)((SOME : (_) -> Option[_]))"), t296))
+  thm_store.set("some_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(injective : ((_) -> Option[_]) -> Bool)((SOME : (_) -> Option[_]))"), t296))
 }
-
-///|
-let some_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("some_inj")
 
 ///|
 /// `Ssrfun.some_inj`
 pub fn some_inj() -> @kernel.Thm {
-  some_inj_c.get()
+  thm_store.get("some_inj")
 }
 
 ///|
@@ -842,16 +746,13 @@ fn step_40() -> Unit raise {
     }
   })
   let t310 = @list.List([@tactics.then_tac(@tactics.then_tac((x302 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t301, x302), t309), @ssreflect.done_tac)])
-  inj_id_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("(injective : ((_) -> _) -> Bool)((I : (_) -> _))"), t310))
+  thm_store.set("inj_id", @sections.section_proof(@list.List([]), @term_syntax.parse_term("(injective : ((_) -> _) -> Bool)((I : (_) -> _))"), t310))
 }
-
-///|
-let inj_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_id")
 
 ///|
 /// `Ssrfun.inj_id`
 pub fn inj_id() -> @kernel.Thm {
-  inj_id_c.get()
+  thm_store.get("inj_id")
 }
 
 ///|
@@ -882,16 +783,13 @@ fn step_41() -> Unit raise {
     }
   })
   let t338 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x316 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t315, x316)), (x322 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t321, x322)), t323), t324), t325), t337])
-  inj_can_sym_c.set(@sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → injective(f') → cancel(f', f)"), t338))
+  thm_store.set("inj_can_sym", @sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → injective(f') → cancel(f', f)"), t338))
 }
-
-///|
-let inj_can_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_can_sym")
 
 ///|
 /// `Ssrfun.inj_can_sym`
 pub fn inj_can_sym() -> @kernel.Thm {
-  inj_can_sym_c.get()
+  thm_store.get("inj_can_sym")
 }
 
 ///|
@@ -933,16 +831,13 @@ fn step_42() -> Unit raise {
     }
   })
   let t374 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x344 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t343, x344)), t351), t352), t353), t354), t355), t373])
-  inj_comp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _)) → injective((h : (_) -> _)) → injective(o(f, h))"), t374))
+  thm_store.set("inj_comp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _)) → injective((h : (_) -> _)) → injective(o(f, h))"), t374))
 }
-
-///|
-let inj_comp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_comp")
 
 ///|
 /// `Ssrfun.inj_comp`
 pub fn inj_comp() -> @kernel.Thm {
-  inj_comp_c.get()
+  thm_store.get("inj_comp")
 }
 
 ///|
@@ -963,16 +858,13 @@ fn step_43() -> Unit raise {
     }
   })
   let t391 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x380 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t379, x380)), t387), t388), t389), t390), @ssreflect.done_tac)])
-  can_comp_c.set(@sections.section_proof(@list.List(["f'", "h'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → cancel((h : (_) -> _), (h' : (_) -> _)) → cancel(o(f, h), o(h', f'))"), t391))
+  thm_store.set("can_comp", @sections.section_proof(@list.List(["f'", "h'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → cancel((h : (_) -> _), (h' : (_) -> _)) → cancel(o(f, h), o(h', f'))"), t391))
 }
-
-///|
-let can_comp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("can_comp")
 
 ///|
 /// `Ssrfun.can_comp`
 pub fn can_comp() -> @kernel.Thm {
-  can_comp_c.get()
+  thm_store.get("can_comp")
 }
 
 ///|
@@ -1015,16 +907,13 @@ fn step_44() -> Unit raise {
     }
   })
   let t431 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x397 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcancel", @list.List([pcancel()])), t396, x397)), (x403 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("pcomp", @list.List([pcomp()])), t402, x403)), (x409 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("o_THM", @list.List([@trivia.o_thm()])), t408, x409)), t417), t430), @ssreflect.done_tac)])
-  pcan_pcomp_c.set(@sections.section_proof(@list.List(["f'", "h'"]), @term_syntax.parse_term("pcancel((f : (_) -> _), (f' : (_) -> Option[_])) → pcancel((h : (_) -> _), (h' : (_) -> Option[_])) → pcancel(o(f, h), pcomp(h', f'))"), t431))
+  thm_store.set("pcan_pcomp", @sections.section_proof(@list.List(["f'", "h'"]), @term_syntax.parse_term("pcancel((f : (_) -> _), (f' : (_) -> Option[_])) → pcancel((h : (_) -> _), (h' : (_) -> Option[_])) → pcancel(o(f, h), pcomp(h', f'))"), t431))
 }
-
-///|
-let pcan_pcomp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pcan_pcomp")
 
 ///|
 /// `Ssrfun.pcan_pcomp`
 pub fn pcan_pcomp() -> @kernel.Thm {
-  pcan_pcomp_c.get()
+  thm_store.get("pcan_pcomp")
 }
 
 ///|
@@ -1048,16 +937,13 @@ fn step_45() -> Unit raise {
     }
   })
   let t449 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x437 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), t436, x437), t438), t448), @ssreflect.done_tac)])
-  eq_inj_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _)) → (∀ x : _, f(x) == (g : (_) -> _)(x)) → injective(g)"), t449))
+  thm_store.set("eq_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _)) → (∀ x : _, f(x) == (g : (_) -> _)(x)) → injective(g)"), t449))
 }
-
-///|
-let eq_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_inj")
 
 ///|
 /// `Ssrfun.eq_inj`
 pub fn eq_inj() -> @kernel.Thm {
-  eq_inj_c.get()
+  thm_store.get("eq_inj")
 }
 
 ///|
@@ -1092,16 +978,13 @@ fn step_46() -> Unit raise {
     }
   })
   let t477 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(1L, 9L, (x455 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), t454, x455)), t456), t466), t476), @ssreflect.done_tac)])
-  eq_can_c.set(@sections.section_proof(@list.List(["f'", "g'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → (∀ x : _, f(x) == (g : (_) -> _)(x)) → (∀ x : _, f'(x) == (g' : (_) -> _)(x)) → cancel(g, g')"), t477))
+  thm_store.set("eq_can", @sections.section_proof(@list.List(["f'", "g'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → (∀ x : _, f(x) == (g : (_) -> _)(x)) → (∀ x : _, f'(x) == (g' : (_) -> _)(x)) → cancel(g, g')"), t477))
 }
-
-///|
-let eq_can_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_can")
 
 ///|
 /// `Ssrfun.eq_can`
 pub fn eq_can() -> @kernel.Thm {
-  eq_can_c.get()
+  thm_store.get("eq_can")
 }
 
 ///|
@@ -1134,136 +1017,109 @@ fn step_47() -> Unit raise {
     }
   })
   let t508 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(2L, 0L, (x483 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("cancel", @list.List([cancel()])), t482, x483)), (x489 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("injective", @list.List([injective()])), t488, x489)), t490), t491), t492), t501), t507])
-  inj_can_eq_c.set(@sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → injective(f') → cancel((g : (_) -> _), f') → f == g"), t508))
+  thm_store.set("inj_can_eq", @sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → injective(f') → cancel((g : (_) -> _), f') → f == g"), t508))
 }
-
-///|
-let inj_can_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_can_eq")
 
 ///|
 /// `Ssrfun.inj_can_eq`
 pub fn inj_can_eq() -> @kernel.Thm {
-  inj_can_eq_c.get()
+  thm_store.get("inj_can_eq")
 }
 
 ///|
 /// inj_id
 fn step_48() -> Unit raise {
-  inj_id_v1_c.set(@sections.finalize_theorem(inj_id()))
+  thm_store.set("inj_id#v1", @sections.finalize_theorem(inj_id()))
 }
-
-///|
-let inj_id_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_id")
 
 ///|
 /// `Ssrfun.inj_id`
 pub fn inj_id_v1() -> @kernel.Thm {
-  inj_id_v1_c.get()
+  thm_store.get("inj_id#v1")
 }
 
 ///|
 /// inj_can_sym
 fn step_49() -> Unit raise {
-  inj_can_sym_v1_c.set(@sections.finalize_theorem(inj_can_sym()))
+  thm_store.set("inj_can_sym#v1", @sections.finalize_theorem(inj_can_sym()))
 }
-
-///|
-let inj_can_sym_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_can_sym")
 
 ///|
 /// `Ssrfun.inj_can_sym`
 pub fn inj_can_sym_v1() -> @kernel.Thm {
-  inj_can_sym_v1_c.get()
+  thm_store.get("inj_can_sym#v1")
 }
 
 ///|
 /// inj_comp
 fn step_50() -> Unit raise {
-  inj_comp_v1_c.set(@sections.finalize_theorem(inj_comp()))
+  thm_store.set("inj_comp#v1", @sections.finalize_theorem(inj_comp()))
 }
-
-///|
-let inj_comp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_comp")
 
 ///|
 /// `Ssrfun.inj_comp`
 pub fn inj_comp_v1() -> @kernel.Thm {
-  inj_comp_v1_c.get()
+  thm_store.get("inj_comp#v1")
 }
 
 ///|
 /// can_comp
 fn step_51() -> Unit raise {
-  can_comp_v1_c.set(@sections.finalize_theorem(can_comp()))
+  thm_store.set("can_comp#v1", @sections.finalize_theorem(can_comp()))
 }
-
-///|
-let can_comp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("can_comp")
 
 ///|
 /// `Ssrfun.can_comp`
 pub fn can_comp_v1() -> @kernel.Thm {
-  can_comp_v1_c.get()
+  thm_store.get("can_comp#v1")
 }
 
 ///|
 /// pcan_pcomp
 fn step_52() -> Unit raise {
-  pcan_pcomp_v1_c.set(@sections.finalize_theorem(pcan_pcomp()))
+  thm_store.set("pcan_pcomp#v1", @sections.finalize_theorem(pcan_pcomp()))
 }
-
-///|
-let pcan_pcomp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("pcan_pcomp")
 
 ///|
 /// `Ssrfun.pcan_pcomp`
 pub fn pcan_pcomp_v1() -> @kernel.Thm {
-  pcan_pcomp_v1_c.get()
+  thm_store.get("pcan_pcomp#v1")
 }
 
 ///|
 /// eq_inj
 fn step_53() -> Unit raise {
-  eq_inj_v1_c.set(@sections.finalize_theorem(eq_inj()))
+  thm_store.set("eq_inj#v1", @sections.finalize_theorem(eq_inj()))
 }
-
-///|
-let eq_inj_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_inj")
 
 ///|
 /// `Ssrfun.eq_inj`
 pub fn eq_inj_v1() -> @kernel.Thm {
-  eq_inj_v1_c.get()
+  thm_store.get("eq_inj#v1")
 }
 
 ///|
 /// eq_can
 fn step_54() -> Unit raise {
-  eq_can_v1_c.set(@sections.finalize_theorem(eq_can()))
+  thm_store.set("eq_can#v1", @sections.finalize_theorem(eq_can()))
 }
-
-///|
-let eq_can_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_can")
 
 ///|
 /// `Ssrfun.eq_can`
 pub fn eq_can_v1() -> @kernel.Thm {
-  eq_can_v1_c.get()
+  thm_store.get("eq_can#v1")
 }
 
 ///|
 /// inj_can_eq
 fn step_55() -> Unit raise {
-  inj_can_eq_v1_c.set(@sections.finalize_theorem(inj_can_eq()))
+  thm_store.set("inj_can_eq#v1", @sections.finalize_theorem(inj_can_eq()))
 }
-
-///|
-let inj_can_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inj_can_eq")
 
 ///|
 /// `Ssrfun.inj_can_eq`
 pub fn inj_can_eq_v1() -> @kernel.Thm {
-  inj_can_eq_v1_c.get()
+  thm_store.get("inj_can_eq#v1")
 }
 
 ///|
@@ -1287,16 +1143,13 @@ fn step_58() -> Unit raise {
 ///|
 /// bijective
 fn step_59() -> Unit raise {
-  bijective_c.set(@pair.new_definition(@term_syntax.parse_term("(bijective : ((_) -> _) -> Bool)((f : (_) -> _)) == (∃ g : (_) -> _, cancel(f, g) && cancel(g, f))")))
+  thm_store.set("bijective", @pair.new_definition(@term_syntax.parse_term("(bijective : ((_) -> _) -> Bool)((f : (_) -> _)) == (∃ g : (_) -> _, cancel(f, g) && cancel(g, f))")))
 }
-
-///|
-let bijective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bijective")
 
 ///|
 /// `Ssrfun.bijective`
 pub fn bijective() -> @kernel.Thm {
-  bijective_c.get()
+  thm_store.get("bijective")
 }
 
 ///|
@@ -1336,16 +1189,13 @@ fn step_61() -> Unit raise {
   })
   let t535 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x516 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t515, x516), @tactics.all_tac), t517), t534)
   let t536 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x510 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijf", @list.List([])), (x509 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x509), x510), @ssreflect.clear_assumption("bijf")), @tactics.beta_tac), t535), @ssreflect.done_tac)])
-  bij_inj_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _))"), t536))
+  thm_store.set("bij_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _))"), t536))
 }
-
-///|
-let bij_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_inj")
 
 ///|
 /// `Ssrfun.bij_inj`
 pub fn bij_inj() -> @kernel.Thm {
-  bij_inj_c.get()
+  thm_store.get("bij_inj")
 }
 
 ///|
@@ -1421,16 +1271,13 @@ fn step_62() -> Unit raise {
     (x544 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("inj_can_sym", @list.List([inj_can_sym_v1()])), t543, x544)
   }), @tactics.beta_tac), t559), @ssreflect.done_tac)
   let t606 = @list.List([@ssreflect.thenl_first(@ssreflect.split_tac)(t560), t605, t604])
-  bij_can_sym_c.set(@sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f' : (_) -> _), (f : (_) -> _)) == cancel(f, f')"), t606))
+  thm_store.set("bij_can_sym", @sections.section_proof(@list.List(["f'"]), @term_syntax.parse_term("cancel((f' : (_) -> _), (f : (_) -> _)) == cancel(f, f')"), t606))
 }
-
-///|
-let bij_can_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_can_sym")
 
 ///|
 /// `Ssrfun.bij_can_sym`
 pub fn bij_can_sym() -> @kernel.Thm {
-  bij_can_sym_c.get()
+  thm_store.get("bij_can_sym")
 }
 
 ///|
@@ -1486,61 +1333,49 @@ fn step_63() -> Unit raise {
       }, x614)
     }, x615)
   })((x621 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t620, x621)), (x628 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([bij_can_sym()])), (x627 : @ssreflect.ArgType) => @ssreflect.gsym_then_v1(t626, x627), x628)), t629), t630), t657])
-  bij_can_eq_c.set(@sections.section_proof(@list.List(["f'", "f''"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → cancel(f, (f'' : (_) -> _)) → f' == f''"), t658))
+  thm_store.set("bij_can_eq", @sections.section_proof(@list.List(["f'", "f''"]), @term_syntax.parse_term("cancel((f : (_) -> _), (f' : (_) -> _)) → cancel(f, (f'' : (_) -> _)) → f' == f''"), t658))
 }
-
-///|
-let bij_can_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_can_eq")
 
 ///|
 /// `Ssrfun.bij_can_eq`
 pub fn bij_can_eq() -> @kernel.Thm {
-  bij_can_eq_c.get()
+  thm_store.get("bij_can_eq")
 }
 
 ///|
 /// bij_inj
 fn step_64() -> Unit raise {
-  bij_inj_v1_c.set(@sections.finalize_theorem(bij_inj()))
+  thm_store.set("bij_inj#v1", @sections.finalize_theorem(bij_inj()))
 }
-
-///|
-let bij_inj_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_inj")
 
 ///|
 /// `Ssrfun.bij_inj`
 pub fn bij_inj_v1() -> @kernel.Thm {
-  bij_inj_v1_c.get()
+  thm_store.get("bij_inj#v1")
 }
 
 ///|
 /// bij_can_sym
 fn step_65() -> Unit raise {
-  bij_can_sym_v1_c.set(@sections.finalize_theorem(bij_can_sym()))
+  thm_store.set("bij_can_sym#v1", @sections.finalize_theorem(bij_can_sym()))
 }
-
-///|
-let bij_can_sym_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_can_sym")
 
 ///|
 /// `Ssrfun.bij_can_sym`
 pub fn bij_can_sym_v1() -> @kernel.Thm {
-  bij_can_sym_v1_c.get()
+  thm_store.get("bij_can_sym#v1")
 }
 
 ///|
 /// bij_can_eq
 fn step_66() -> Unit raise {
-  bij_can_eq_v1_c.set(@sections.finalize_theorem(bij_can_eq()))
+  thm_store.set("bij_can_eq#v1", @sections.finalize_theorem(bij_can_eq()))
 }
-
-///|
-let bij_can_eq_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_can_eq")
 
 ///|
 /// `Ssrfun.bij_can_eq`
 pub fn bij_can_eq_v1() -> @kernel.Thm {
-  bij_can_eq_v1_c.get()
+  thm_store.get("bij_can_eq#v1")
 }
 
 ///|
@@ -1589,16 +1424,13 @@ fn step_71() -> Unit raise {
     }
   })
   let t677 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x664 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("eq_ext", @list.List([eq_ext()])), t663, x664), t665), t666), t676), @ssreflect.done_tac)])
-  eq_bij_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → (∀ g : (_) -> _, (∀ x : _, f(x) == g(x)) → bijective(g))"), t677))
+  thm_store.set("eq_bij", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → (∀ g : (_) -> _, (∀ x : _, f(x) == g(x)) → bijective(g))"), t677))
 }
-
-///|
-let eq_bij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_bij")
 
 ///|
 /// `Ssrfun.eq_bij`
 pub fn eq_bij() -> @kernel.Thm {
-  eq_bij_c.get()
+  thm_store.get("eq_bij")
 }
 
 ///|
@@ -1748,16 +1580,13 @@ fn step_72() -> Unit raise {
     }
   })
   let t801 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@ssreflect.repeat_tactic(3L, 0L, (x683 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t682, x683)), @tactics.all_tac), t684), t686), t689), t800, t799, t798, t797, t796])
-  bij_comp_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → bijective((h : (_) -> _)) → bijective(o(f, h))"), t801))
+  thm_store.set("bij_comp", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → bijective((h : (_) -> _)) → bijective(o(f, h))"), t801))
 }
-
-///|
-let bij_comp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_comp")
 
 ///|
 /// `Ssrfun.bij_comp`
 pub fn bij_comp() -> @kernel.Thm {
-  bij_comp_c.get()
+  thm_store.get("bij_comp")
 }
 
 ///|
@@ -1792,61 +1621,49 @@ fn step_73() -> Unit raise {
     }, x807))
     (x809 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bij_can_sym", @list.List([bij_can_sym_v1()])), t808, x809)
   }), @tactics.beta_tac), t810), t811), t812), (x818 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t817, x818)), t829])
-  bij_can_bij_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → (∀ f' : (_) -> _, cancel(f, f') → bijective(f'))"), t830))
+  thm_store.set("bij_can_bij", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _)) → (∀ f' : (_) -> _, cancel(f, f') → bijective(f'))"), t830))
 }
-
-///|
-let bij_can_bij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_can_bij")
 
 ///|
 /// `Ssrfun.bij_can_bij`
 pub fn bij_can_bij() -> @kernel.Thm {
-  bij_can_bij_c.get()
+  thm_store.get("bij_can_bij")
 }
 
 ///|
 /// eq_bij
 fn step_74() -> Unit raise {
-  eq_bij_v1_c.set(@sections.finalize_theorem(eq_bij()))
+  thm_store.set("eq_bij#v1", @sections.finalize_theorem(eq_bij()))
 }
-
-///|
-let eq_bij_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("eq_bij")
 
 ///|
 /// `Ssrfun.eq_bij`
 pub fn eq_bij_v1() -> @kernel.Thm {
-  eq_bij_v1_c.get()
+  thm_store.get("eq_bij#v1")
 }
 
 ///|
 /// bij_comp
 fn step_75() -> Unit raise {
-  bij_comp_v1_c.set(@sections.finalize_theorem(bij_comp()))
+  thm_store.set("bij_comp#v1", @sections.finalize_theorem(bij_comp()))
 }
-
-///|
-let bij_comp_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_comp")
 
 ///|
 /// `Ssrfun.bij_comp`
 pub fn bij_comp_v1() -> @kernel.Thm {
-  bij_comp_v1_c.get()
+  thm_store.get("bij_comp#v1")
 }
 
 ///|
 /// bij_can_bij
 fn step_76() -> Unit raise {
-  bij_can_bij_v1_c.set(@sections.finalize_theorem(bij_can_bij()))
+  thm_store.set("bij_can_bij#v1", @sections.finalize_theorem(bij_can_bij()))
 }
-
-///|
-let bij_can_bij_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bij_can_bij")
 
 ///|
 /// `Ssrfun.bij_can_bij`
 pub fn bij_can_bij_v1() -> @kernel.Thm {
-  bij_can_bij_v1_c.get()
+  thm_store.get("bij_can_bij#v1")
 }
 
 ///|
@@ -1870,16 +1687,13 @@ fn step_79() -> Unit raise {
 ///|
 /// involutive
 fn step_80() -> Unit raise {
-  involutive_c.set(@pair.new_definition(@term_syntax.parse_term("(involutive : ((_) -> _) -> Bool)((f : (_) -> _)) == cancel(f, f)")))
+  thm_store.set("involutive", @pair.new_definition(@term_syntax.parse_term("(involutive : ((_) -> _) -> Bool)((f : (_) -> _)) == cancel(f, f)")))
 }
-
-///|
-let involutive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("involutive")
 
 ///|
 /// `Ssrfun.involutive`
 pub fn involutive() -> @kernel.Thm {
-  involutive_c.get()
+  thm_store.get("involutive")
 }
 
 ///|
@@ -1908,16 +1722,13 @@ fn step_82() -> Unit raise {
   })
   let t848 = @tactics.then_tac((x838 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("involutive", @list.List([involutive()])), t837, x838), t847)
   let t849 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x832 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("Hf", @list.List([])), (x831 : @ssreflect.ArgType) => @ssreflect.disch_tac(@list.List([]), x831), x832), @ssreflect.clear_assumption("Hf")), @tactics.beta_tac), t848), @ssreflect.done_tac)])
-  inv_inj_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _))"), t849))
+  thm_store.set("inv_inj", @sections.section_proof(@list.List([]), @term_syntax.parse_term("injective((f : (_) -> _))"), t849))
 }
-
-///|
-let inv_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_inj")
 
 ///|
 /// `Ssrfun.inv_inj`
 pub fn inv_inj() -> @kernel.Thm {
-  inv_inj_c.get()
+  thm_store.get("inv_inj")
 }
 
 ///|
@@ -1940,46 +1751,37 @@ fn step_83() -> Unit raise {
     }
   })
   let t869 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x855 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("bijective", @list.List([bijective()])), t854, x855), (x859 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("f", @list.List([])), t858, x859)), t862), (x868 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @ssreflect.use_arg_then2(("involutive", @list.List([involutive()])), t867, x868)), @ssreflect.done_tac)])
-  inv_bij_c.set(@sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _))"), t869))
+  thm_store.set("inv_bij", @sections.section_proof(@list.List([]), @term_syntax.parse_term("bijective((f : (_) -> _))"), t869))
 }
-
-///|
-let inv_bij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_bij")
 
 ///|
 /// `Ssrfun.inv_bij`
 pub fn inv_bij() -> @kernel.Thm {
-  inv_bij_c.get()
+  thm_store.get("inv_bij")
 }
 
 ///|
 /// inv_inj
 fn step_84() -> Unit raise {
-  inv_inj_v1_c.set(@sections.finalize_theorem(inv_inj()))
+  thm_store.set("inv_inj#v1", @sections.finalize_theorem(inv_inj()))
 }
-
-///|
-let inv_inj_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_inj")
 
 ///|
 /// `Ssrfun.inv_inj`
 pub fn inv_inj_v1() -> @kernel.Thm {
-  inv_inj_v1_c.get()
+  thm_store.get("inv_inj#v1")
 }
 
 ///|
 /// inv_bij
 fn step_85() -> Unit raise {
-  inv_bij_v1_c.set(@sections.finalize_theorem(inv_bij()))
+  thm_store.set("inv_bij#v1", @sections.finalize_theorem(inv_bij()))
 }
-
-///|
-let inv_bij_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("inv_bij")
 
 ///|
 /// `Ssrfun.inv_bij`
 pub fn inv_bij_v1() -> @kernel.Thm {
-  inv_bij_v1_c.get()
+  thm_store.get("inv_bij#v1")
 }
 
 ///|
@@ -2003,61 +1805,49 @@ fn step_88() -> Unit raise {
 ///|
 /// left_inverse
 fn step_89() -> Unit raise {
-  left_inverse_c.set(@pair.new_definition(@term_syntax.parse_term("(left_inverse : (_, (Real) -> Real, (Real, Real) -> _) -> Bool)((e : _), inv, (op : (Real, Real) -> _)) == (∀ x : Real, op(inv(x), x) == e)")))
+  thm_store.set("left_inverse", @pair.new_definition(@term_syntax.parse_term("(left_inverse : (_, (Real) -> Real, (Real, Real) -> _) -> Bool)((e : _), inv, (op : (Real, Real) -> _)) == (∀ x : Real, op(inv(x), x) == e)")))
 }
-
-///|
-let left_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_inverse")
 
 ///|
 /// `Ssrfun.left_inverse`
 pub fn left_inverse() -> @kernel.Thm {
-  left_inverse_c.get()
+  thm_store.get("left_inverse")
 }
 
 ///|
 /// right_inverse
 fn step_90() -> Unit raise {
-  right_inverse_c.set(@pair.new_definition(@term_syntax.parse_term("(right_inverse : (_, (Real) -> Real, (Real, Real) -> _) -> Bool)((e : _), inv, (op : (Real, Real) -> _)) == (∀ x : Real, op(x, inv(x)) == e)")))
+  thm_store.set("right_inverse", @pair.new_definition(@term_syntax.parse_term("(right_inverse : (_, (Real) -> Real, (Real, Real) -> _) -> Bool)((e : _), inv, (op : (Real, Real) -> _)) == (∀ x : Real, op(x, inv(x)) == e)")))
 }
-
-///|
-let right_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_inverse")
 
 ///|
 /// `Ssrfun.right_inverse`
 pub fn right_inverse() -> @kernel.Thm {
-  right_inverse_c.get()
+  thm_store.get("right_inverse")
 }
 
 ///|
 /// left_injective
 fn step_91() -> Unit raise {
-  left_injective_c.set(@pair.new_definition(@term_syntax.parse_term("(left_injective : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, injective((y : _) => op(y, x)))")))
+  thm_store.set("left_injective", @pair.new_definition(@term_syntax.parse_term("(left_injective : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, injective((y : _) => op(y, x)))")))
 }
-
-///|
-let left_injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_injective")
 
 ///|
 /// `Ssrfun.left_injective`
 pub fn left_injective() -> @kernel.Thm {
-  left_injective_c.get()
+  thm_store.get("left_injective")
 }
 
 ///|
 /// right_injective
 fn step_92() -> Unit raise {
-  right_injective_c.set(@pair.new_definition(@term_syntax.parse_term("(right_injective : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ y : _, injective(op(y)))")))
+  thm_store.set("right_injective", @pair.new_definition(@term_syntax.parse_term("(right_injective : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ y : _, injective(op(y)))")))
 }
-
-///|
-let right_injective_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_injective")
 
 ///|
 /// `Ssrfun.right_injective`
 pub fn right_injective() -> @kernel.Thm {
-  right_injective_c.get()
+  thm_store.get("right_injective")
 }
 
 ///|
@@ -2075,91 +1865,73 @@ fn step_94() -> Unit raise {
 ///|
 /// right_id
 fn step_95() -> Unit raise {
-  right_id_c.set(@pair.new_definition(@term_syntax.parse_term("(right_id : (_, (_, _) -> _) -> Bool)((e : _), (op : (_, _) -> _)) == (∀ x : _, op(x, e) == x)")))
+  thm_store.set("right_id", @pair.new_definition(@term_syntax.parse_term("(right_id : (_, (_, _) -> _) -> Bool)((e : _), (op : (_, _) -> _)) == (∀ x : _, op(x, e) == x)")))
 }
-
-///|
-let right_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_id")
 
 ///|
 /// `Ssrfun.right_id`
 pub fn right_id() -> @kernel.Thm {
-  right_id_c.get()
+  thm_store.get("right_id")
 }
 
 ///|
 /// left_zero
 fn step_96() -> Unit raise {
-  left_zero_c.set(@pair.new_definition(@term_syntax.parse_term("(left_zero : (_, (_, _) -> _) -> Bool)((z : _), (op : (_, _) -> _)) == (∀ x : _, op(z, x) == z)")))
+  thm_store.set("left_zero", @pair.new_definition(@term_syntax.parse_term("(left_zero : (_, (_, _) -> _) -> Bool)((z : _), (op : (_, _) -> _)) == (∀ x : _, op(z, x) == z)")))
 }
-
-///|
-let left_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_zero")
 
 ///|
 /// `Ssrfun.left_zero`
 pub fn left_zero() -> @kernel.Thm {
-  left_zero_c.get()
+  thm_store.get("left_zero")
 }
 
 ///|
 /// right_commutative
 fn step_97() -> Unit raise {
-  right_commutative_c.set(@pair.new_definition(@term_syntax.parse_term("(right_commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(op(x, y), z) == op(op(x, z), y))")))
+  thm_store.set("right_commutative", @pair.new_definition(@term_syntax.parse_term("(right_commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(op(x, y), z) == op(op(x, z), y))")))
 }
-
-///|
-let right_commutative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_commutative")
 
 ///|
 /// `Ssrfun.right_commutative`
 pub fn right_commutative() -> @kernel.Thm {
-  right_commutative_c.get()
+  thm_store.get("right_commutative")
 }
 
 ///|
 /// left_distributive
 fn step_98() -> Unit raise {
-  left_distributive_c.set(@pair.new_definition(@term_syntax.parse_term("(left_distributive : ((_, _) -> _, (_, _) -> _) -> Bool)((op : (_, _) -> _), (add : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(add(x, y), z) == add(op(x, z), op(y, z)))")))
+  thm_store.set("left_distributive", @pair.new_definition(@term_syntax.parse_term("(left_distributive : ((_, _) -> _, (_, _) -> _) -> Bool)((op : (_, _) -> _), (add : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(add(x, y), z) == add(op(x, z), op(y, z)))")))
 }
-
-///|
-let left_distributive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_distributive")
 
 ///|
 /// `Ssrfun.left_distributive`
 pub fn left_distributive() -> @kernel.Thm {
-  left_distributive_c.get()
+  thm_store.get("left_distributive")
 }
 
 ///|
 /// right_loop
 fn step_99() -> Unit raise {
-  right_loop_c.set(@pair.new_definition(@term_syntax.parse_term("(right_loop : ((Real) -> Real, (_, Real) -> _) -> Bool)(inv, (op : (_, Real) -> _)) == (∀ y : Real, cancel((x : _) => op(x, y), (x : _) => op(x, inv(y))))")))
+  thm_store.set("right_loop", @pair.new_definition(@term_syntax.parse_term("(right_loop : ((Real) -> Real, (_, Real) -> _) -> Bool)(inv, (op : (_, Real) -> _)) == (∀ y : Real, cancel((x : _) => op(x, y), (x : _) => op(x, inv(y))))")))
 }
-
-///|
-let right_loop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_loop")
 
 ///|
 /// `Ssrfun.right_loop`
 pub fn right_loop() -> @kernel.Thm {
-  right_loop_c.get()
+  thm_store.get("right_loop")
 }
 
 ///|
 /// rev_right_loop
 fn step_100() -> Unit raise {
-  rev_right_loop_c.set(@pair.new_definition(@term_syntax.parse_term("(rev_right_loop : ((Real) -> Real, (_, Real) -> _) -> Bool)(inv, (op : (_, Real) -> _)) == (∀ y : Real, cancel((x : _) => op(x, inv(y)), (x : _) => op(x, y)))")))
+  thm_store.set("rev_right_loop", @pair.new_definition(@term_syntax.parse_term("(rev_right_loop : ((Real) -> Real, (_, Real) -> _) -> Bool)(inv, (op : (_, Real) -> _)) == (∀ y : Real, cancel((x : _) => op(x, inv(y)), (x : _) => op(x, y)))")))
 }
-
-///|
-let rev_right_loop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rev_right_loop")
 
 ///|
 /// `Ssrfun.rev_right_loop`
 pub fn rev_right_loop() -> @kernel.Thm {
-  rev_right_loop_c.get()
+  thm_store.get("rev_right_loop")
 }
 
 ///|
@@ -2177,91 +1949,73 @@ fn step_102() -> Unit raise {
 ///|
 /// left_id
 fn step_103() -> Unit raise {
-  left_id_c.set(@pair.new_definition(@term_syntax.parse_term("(left_id : (_, (_, _) -> _) -> Bool)((e : _), (op : (_, _) -> _)) == (∀ x : _, op(e, x) == x)")))
+  thm_store.set("left_id", @pair.new_definition(@term_syntax.parse_term("(left_id : (_, (_, _) -> _) -> Bool)((e : _), (op : (_, _) -> _)) == (∀ x : _, op(e, x) == x)")))
 }
-
-///|
-let left_id_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_id")
 
 ///|
 /// `Ssrfun.left_id`
 pub fn left_id() -> @kernel.Thm {
-  left_id_c.get()
+  thm_store.get("left_id")
 }
 
 ///|
 /// right_zero
 fn step_104() -> Unit raise {
-  right_zero_c.set(@pair.new_definition(@term_syntax.parse_term("(right_zero : (_, (_, _) -> _) -> Bool)((z : _), (op : (_, _) -> _)) == (∀ x : _, op(x, z) == z)")))
+  thm_store.set("right_zero", @pair.new_definition(@term_syntax.parse_term("(right_zero : (_, (_, _) -> _) -> Bool)((z : _), (op : (_, _) -> _)) == (∀ x : _, op(x, z) == z)")))
 }
-
-///|
-let right_zero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_zero")
 
 ///|
 /// `Ssrfun.right_zero`
 pub fn right_zero() -> @kernel.Thm {
-  right_zero_c.get()
+  thm_store.get("right_zero")
 }
 
 ///|
 /// left_commutative
 fn step_105() -> Unit raise {
-  left_commutative_c.set(@pair.new_definition(@term_syntax.parse_term("(left_commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, op(y, z)) == op(y, op(x, z)))")))
+  thm_store.set("left_commutative", @pair.new_definition(@term_syntax.parse_term("(left_commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, op(y, z)) == op(y, op(x, z)))")))
 }
-
-///|
-let left_commutative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_commutative")
 
 ///|
 /// `Ssrfun.left_commutative`
 pub fn left_commutative() -> @kernel.Thm {
-  left_commutative_c.get()
+  thm_store.get("left_commutative")
 }
 
 ///|
 /// right_distributive
 fn step_106() -> Unit raise {
-  right_distributive_c.set(@pair.new_definition(@term_syntax.parse_term("(right_distributive : ((_, _) -> _, (_, _) -> _) -> Bool)((op : (_, _) -> _), (add : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, add(y, z)) == add(op(x, y), op(x, z)))")))
+  thm_store.set("right_distributive", @pair.new_definition(@term_syntax.parse_term("(right_distributive : ((_, _) -> _, (_, _) -> _) -> Bool)((op : (_, _) -> _), (add : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, add(y, z)) == add(op(x, y), op(x, z)))")))
 }
-
-///|
-let right_distributive_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("right_distributive")
 
 ///|
 /// `Ssrfun.right_distributive`
 pub fn right_distributive() -> @kernel.Thm {
-  right_distributive_c.get()
+  thm_store.get("right_distributive")
 }
 
 ///|
 /// left_loop
 fn step_107() -> Unit raise {
-  left_loop_c.set(@pair.new_definition(@term_syntax.parse_term("(left_loop : ((Real) -> Real, (Real, _) -> _) -> Bool)(inv, (op : (Real, _) -> _)) == (∀ x : Real, cancel(op(x), op(inv(x))))")))
+  thm_store.set("left_loop", @pair.new_definition(@term_syntax.parse_term("(left_loop : ((Real) -> Real, (Real, _) -> _) -> Bool)(inv, (op : (Real, _) -> _)) == (∀ x : Real, cancel(op(x), op(inv(x))))")))
 }
-
-///|
-let left_loop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("left_loop")
 
 ///|
 /// `Ssrfun.left_loop`
 pub fn left_loop() -> @kernel.Thm {
-  left_loop_c.get()
+  thm_store.get("left_loop")
 }
 
 ///|
 /// rev_left_loop
 fn step_108() -> Unit raise {
-  rev_left_loop_c.set(@pair.new_definition(@term_syntax.parse_term("(rev_left_loop : ((Real) -> Real, (Real, _) -> _) -> Bool)(inv, (op : (Real, _) -> _)) == (∀ x : Real, cancel(op(inv(x)), op(x)))")))
+  thm_store.set("rev_left_loop", @pair.new_definition(@term_syntax.parse_term("(rev_left_loop : ((Real) -> Real, (Real, _) -> _) -> Bool)(inv, (op : (Real, _) -> _)) == (∀ x : Real, cancel(op(inv(x)), op(x)))")))
 }
-
-///|
-let rev_left_loop_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("rev_left_loop")
 
 ///|
 /// `Ssrfun.rev_left_loop`
 pub fn rev_left_loop() -> @kernel.Thm {
-  rev_left_loop_c.get()
+  thm_store.get("rev_left_loop")
 }
 
 ///|
@@ -2279,31 +2033,25 @@ fn step_110() -> Unit raise {
 ///|
 /// self_inverse
 fn step_111() -> Unit raise {
-  self_inverse_c.set(@pair.new_definition(@term_syntax.parse_term("(self_inverse : (_, (_, _) -> _) -> Bool)((e : _), (op : (_, _) -> _)) == (∀ x : _, op(x, x) == e)")))
+  thm_store.set("self_inverse", @pair.new_definition(@term_syntax.parse_term("(self_inverse : (_, (_, _) -> _) -> Bool)((e : _), (op : (_, _) -> _)) == (∀ x : _, op(x, x) == e)")))
 }
-
-///|
-let self_inverse_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("self_inverse")
 
 ///|
 /// `Ssrfun.self_inverse`
 pub fn self_inverse() -> @kernel.Thm {
-  self_inverse_c.get()
+  thm_store.get("self_inverse")
 }
 
 ///|
 /// commutative
 fn step_112() -> Unit raise {
-  commutative_c.set(@pair.new_definition(@term_syntax.parse_term("(commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, op(x, y) == op(y, x))")))
+  thm_store.set("commutative", @pair.new_definition(@term_syntax.parse_term("(commutative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, op(x, y) == op(y, x))")))
 }
-
-///|
-let commutative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("commutative")
 
 ///|
 /// `Ssrfun.commutative`
 pub fn commutative() -> @kernel.Thm {
-  commutative_c.get()
+  thm_store.get("commutative")
 }
 
 ///|
@@ -2321,31 +2069,25 @@ fn step_114() -> Unit raise {
 ///|
 /// idempotent
 fn step_115() -> Unit raise {
-  idempotent_c.set(@pair.new_definition(@term_syntax.parse_term("(idempotent : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, op(x, x) == x)")))
+  thm_store.set("idempotent", @pair.new_definition(@term_syntax.parse_term("(idempotent : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, op(x, x) == x)")))
 }
-
-///|
-let idempotent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("idempotent")
 
 ///|
 /// `Ssrfun.idempotent`
 pub fn idempotent() -> @kernel.Thm {
-  idempotent_c.get()
+  thm_store.get("idempotent")
 }
 
 ///|
 /// associative
 fn step_116() -> Unit raise {
-  associative_c.set(@pair.new_definition(@term_syntax.parse_term("(associative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, op(y, z)) == op(op(x, y), z))")))
+  thm_store.set("associative", @pair.new_definition(@term_syntax.parse_term("(associative : ((_, _) -> _) -> Bool)((op : (_, _) -> _)) == (∀ x : _, ∀ y : _, ∀ z : _, op(x, op(y, z)) == op(op(x, y), z))")))
 }
-
-///|
-let associative_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("associative")
 
 ///|
 /// `Ssrfun.associative`
 pub fn associative() -> @kernel.Thm {
-  associative_c.get()
+  thm_store.get("associative")
 }
 
 ///|

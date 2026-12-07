@@ -1,6 +1,9 @@
 // Translated from upstream ind_types.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("ind_types")
+
+///|
 /// INJ_INVERSE2
 fn step_1() -> Unit raise {
   let t6 = @simp.asm_rewrite_tac(@list.List([]))
@@ -222,7 +225,7 @@ fn step_1() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  inj_inverse2_c.set(
+  thm_store.set("INJ_INVERSE2",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> C, (∀ x1 : A, ∀ y1 : B, ∀ x2 : A, ∀ y2 : B, (P(x1, y1) == P(x2, y2)) == (x1 == x2 && y1 == y2)) → (∃ X : (C) -> A, ∃ Y : (C) -> B, ∀ x : A, ∀ y : B, X(P(x, y)) == x && Y(P(x, y)) == y)"),
       t17,
@@ -231,18 +234,15 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let inj_inverse2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJ_INVERSE2")
-
-///|
 /// `INJ_INVERSE2`
 pub fn inj_inverse2() -> @kernel.Thm {
-  inj_inverse2_c.get()
+  thm_store.get("INJ_INVERSE2")
 }
 
 ///|
 /// NUMPAIR
 fn step_2() -> Unit raise {
-  numpair_c.set(
+  thm_store.set("NUMPAIR",
     @pair.new_definition(
       @term_syntax.parse_term("(NUMPAIR : (Num, Num) -> Num)((x : Num), (y : Num)) == EXP(2, x) * (2 * y + 1)"),
     ),
@@ -250,12 +250,9 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let numpair_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMPAIR")
-
-///|
 /// `NUMPAIR`
 pub fn numpair() -> @kernel.Thm {
-  numpair_c.get()
+  thm_store.get("NUMPAIR")
 }
 
 ///|
@@ -358,7 +355,7 @@ fn step_3() -> Unit raise {
     ),
     t28,
   )
-  numpair_inj_lemma_c.set(
+  thm_store.set("NUMPAIR_INJ_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ x1 : Num, ∀ y1 : Num, ∀ x2 : Num, ∀ y2 : Num, NUMPAIR(x1, y1) == NUMPAIR(x2, y2) → x1 == x2"),
       t29,
@@ -367,14 +364,9 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let numpair_inj_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NUMPAIR_INJ_LEMMA",
-)
-
-///|
 /// `NUMPAIR_INJ_LEMMA`
 pub fn numpair_inj_lemma() -> @kernel.Thm {
-  numpair_inj_lemma_c.get()
+  thm_store.get("NUMPAIR_INJ_LEMMA")
 }
 
 ///|
@@ -527,7 +519,7 @@ fn step_4() -> Unit raise {
     ),
     t42,
   )
-  numpair_inj_c.set(
+  thm_store.set("NUMPAIR_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x1 : Num, ∀ y1 : Num, ∀ x2 : Num, ∀ y2 : Num, (NUMPAIR(x1, y1) == NUMPAIR(x2, y2)) == (x1 == x2 && y1 == y2)"),
       t43,
@@ -536,36 +528,30 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let numpair_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMPAIR_INJ")
-
-///|
 /// `NUMPAIR_INJ`
 pub fn numpair_inj() -> @kernel.Thm {
-  numpair_inj_c.get()
+  thm_store.get("NUMPAIR_INJ")
 }
 
 ///|
 /// NUMPAIR_DEST
 fn step_5() -> Unit raise {
   let t44 = @drule.match_mp(inj_inverse2())(numpair_inj())
-  numpair_dest_c.set(
+  thm_store.set("NUMPAIR_DEST",
     @nums.new_specification(@list.List(["NUMFST", "NUMSND"]))(t44),
   )
 }
 
 ///|
-let numpair_dest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMPAIR_DEST")
-
-///|
 /// `NUMPAIR_DEST`
 pub fn numpair_dest() -> @kernel.Thm {
-  numpair_dest_c.get()
+  thm_store.get("NUMPAIR_DEST")
 }
 
 ///|
 /// NUMSUM
 fn step_6() -> Unit raise {
-  numsum_c.set(
+  thm_store.set("NUMSUM",
     @pair.new_definition(
       @term_syntax.parse_term("(NUMSUM : (Bool, Num) -> Num)((b : Bool), (x : Num)) == (if b { SUC(2 * x) } else { 2 * x })"),
     ),
@@ -573,12 +559,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let numsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSUM")
-
-///|
 /// `NUMSUM`
 pub fn numsum() -> @kernel.Thm {
-  numsum_c.get()
+  thm_store.get("NUMSUM")
 }
 
 ///|
@@ -709,7 +692,7 @@ fn step_7() -> Unit raise {
     ),
     t58,
   )
-  numsum_inj_c.set(
+  thm_store.set("NUMSUM_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ b1 : Bool, ∀ x1 : Num, ∀ b2 : Bool, ∀ x2 : Num, (NUMSUM(b1, x1) == NUMSUM(b2, x2)) == (b1 == b2 && x1 == x2)"),
       t59,
@@ -718,36 +701,30 @@ fn step_7() -> Unit raise {
 }
 
 ///|
-let numsum_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSUM_INJ")
-
-///|
 /// `NUMSUM_INJ`
 pub fn numsum_inj() -> @kernel.Thm {
-  numsum_inj_c.get()
+  thm_store.get("NUMSUM_INJ")
 }
 
 ///|
 /// NUMSUM_DEST
 fn step_8() -> Unit raise {
   let t60 = @drule.match_mp(inj_inverse2())(numsum_inj())
-  numsum_dest_c.set(
+  thm_store.set("NUMSUM_DEST",
     @nums.new_specification(@list.List(["NUMLEFT", "NUMRIGHT"]))(t60),
   )
 }
 
 ///|
-let numsum_dest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NUMSUM_DEST")
-
-///|
 /// `NUMSUM_DEST`
 pub fn numsum_dest() -> @kernel.Thm {
-  numsum_dest_c.get()
+  thm_store.get("NUMSUM_DEST")
 }
 
 ///|
 /// INJN
 fn step_9() -> Unit raise {
-  injn_c.set(
+  thm_store.set("INJN",
     @pair.new_definition(
       @term_syntax.parse_term("(INJN : (Num, Num, A) -> Bool)((m : Num)) == ((n : Num) => (a : A) => n == m)"),
     ),
@@ -755,12 +732,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let injn_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJN")
-
-///|
 /// `INJN`
 pub fn injn() -> @kernel.Thm {
-  injn_c.get()
+  thm_store.get("INJN")
 }
 
 ///|
@@ -966,7 +940,7 @@ fn step_10() -> Unit raise {
     ),
     t82,
   )
-  injn_inj_c.set(
+  thm_store.set("INJN_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n1 : Num, ∀ n2 : Num, ((INJN : (Num, Num, A) -> Bool)(n1) == (INJN : (Num, Num, A) -> Bool)(n2)) == (n1 == n2)"),
       t83,
@@ -975,29 +949,23 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let injn_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJN_INJ")
-
-///|
 /// `INJN_INJ`
 pub fn injn_inj() -> @kernel.Thm {
-  injn_inj_c.get()
+  thm_store.get("INJN_INJ")
 }
 
 ///|
 /// INJA
 fn step_11() -> Unit raise {
-  inja_c.set(
+  thm_store.set("INJA",
     @pair.new_definition(@term_syntax.parse_term("(INJA : (A, Num, A) -> Bool)((a : A)) == ((n : Num) => (b : A) => b == a)")),
   )
 }
 
 ///|
-let inja_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJA")
-
-///|
 /// `INJA`
 pub fn inja() -> @kernel.Thm {
-  inja_c.get()
+  thm_store.get("INJA")
 }
 
 ///|
@@ -1137,7 +1105,7 @@ fn step_12() -> Unit raise {
     ),
     t97,
   )
-  inja_inj_c.set(
+  thm_store.set("INJA_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ a1 : A, ∀ a2 : A, (INJA(a1) == INJA(a2)) == (a1 == a2)"),
       t98,
@@ -1146,18 +1114,15 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let inja_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJA_INJ")
-
-///|
 /// `INJA_INJ`
 pub fn inja_inj() -> @kernel.Thm {
-  inja_inj_c.get()
+  thm_store.get("INJA_INJ")
 }
 
 ///|
 /// INJF
 fn step_13() -> Unit raise {
-  injf_c.set(
+  thm_store.set("INJF",
     @pair.new_definition(
       @term_syntax.parse_term("(INJF : ((Num, Num, A) -> Bool, Num, A) -> Bool)((f : (Num, Num, A) -> Bool)) == ((n : Num) => f(NUMFST(n), NUMSND(n)))"),
     ),
@@ -1165,12 +1130,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let injf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJF")
-
-///|
 /// `INJF`
 pub fn injf() -> @kernel.Thm {
-  injf_c.get()
+  thm_store.get("INJF")
 }
 
 ///|
@@ -1389,7 +1351,7 @@ fn step_14() -> Unit raise {
     ),
     t124,
   )
-  injf_inj_c.set(
+  thm_store.set("INJF_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f1 : (Num, Num, A) -> Bool, ∀ f2 : (Num, Num, A) -> Bool, (INJF(f1) == INJF(f2)) == (f1 == f2)"),
       t125,
@@ -1398,18 +1360,15 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let injf_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJF_INJ")
-
-///|
 /// `INJF_INJ`
 pub fn injf_inj() -> @kernel.Thm {
-  injf_inj_c.get()
+  thm_store.get("INJF_INJ")
 }
 
 ///|
 /// INJP
 fn step_15() -> Unit raise {
-  injp_c.set(
+  thm_store.set("INJP",
     @pair.new_definition(
       @term_syntax.parse_term("(INJP : ((Num, A) -> Bool, (Num, A) -> Bool, Num, A) -> Bool)((f1 : (Num, A) -> Bool), (f2 : (Num, A) -> Bool)) == ((n : Num) => (a : A) => if NUMLEFT(n) { f1(NUMRIGHT(n), a) } else { f2(NUMRIGHT(n), a) })"),
     ),
@@ -1417,12 +1376,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let injp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJP")
-
-///|
 /// `INJP`
 pub fn injp() -> @kernel.Thm {
-  injp_c.get()
+  thm_store.get("INJP")
 }
 
 ///|
@@ -1661,7 +1617,7 @@ fn step_16() -> Unit raise {
     ),
     t152,
   )
-  injp_inj_c.set(
+  thm_store.set("INJP_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ f1 : (Num, A) -> Bool, ∀ f1' : (Num, A) -> Bool, ∀ f2 : (Num, A) -> Bool, ∀ f2' : (Num, A) -> Bool, (INJP(f1, f2) == INJP(f1', f2')) == (f1 == f1' && f2 == f2')"),
       t153,
@@ -1670,18 +1626,15 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let injp_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INJP_INJ")
-
-///|
 /// `INJP_INJ`
 pub fn injp_inj() -> @kernel.Thm {
-  injp_inj_c.get()
+  thm_store.get("INJP_INJ")
 }
 
 ///|
 /// ZCONSTR
 fn step_17() -> Unit raise {
-  zconstr_c.set(
+  thm_store.set("ZCONSTR",
     @pair.new_definition(
       @term_syntax.parse_term("(ZCONSTR : (Num, A, (Num, Num, A) -> Bool, Num, A) -> Bool)((c : Num), (i : A), (r : (Num, Num, A) -> Bool)) == INJP(INJN(SUC(c)), INJP(INJA(i), INJF(r)))"),
     ),
@@ -1689,18 +1642,15 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let zconstr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZCONSTR")
-
-///|
 /// `ZCONSTR`
 pub fn zconstr() -> @kernel.Thm {
-  zconstr_c.get()
+  thm_store.get("ZCONSTR")
 }
 
 ///|
 /// ZBOT
 fn step_18() -> Unit raise {
-  zbot_c.set(
+  thm_store.set("ZBOT",
     @pair.new_definition(
       @term_syntax.parse_term("(ZBOT : (Num, A) -> Bool) == INJP(INJN(0), select((z : (Num, A) -> Bool) => true))"),
     ),
@@ -1708,12 +1658,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let zbot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZBOT")
-
-///|
 /// `ZBOT`
 pub fn zbot() -> @kernel.Thm {
-  zbot_c.get()
+  thm_store.get("ZBOT")
 }
 
 ///|
@@ -1722,7 +1669,7 @@ fn step_19() -> Unit raise {
   let t154 = @simp.rewrite_tac(
     @list.List([zconstr(), zbot(), injp_inj(), injn_inj(), @nums.not_suc()]),
   )
-  zconstr_zbot_c.set(
+  thm_store.set("ZCONSTR_ZBOT",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ i : A, ∀ r : (Num, Num, A) -> Bool, !(ZCONSTR(c, i, r) == ZBOT)"),
       t154,
@@ -1731,45 +1678,27 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let zconstr_zbot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZCONSTR_ZBOT")
-
-///|
 /// `ZCONSTR_ZBOT`
 pub fn zconstr_zbot() -> @kernel.Thm {
-  zconstr_zbot_c.get()
+  thm_store.get("ZCONSTR_ZBOT")
 }
-
-///|
-let zrecspace_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ZRECSPACE_RULES",
-)
 
 ///|
 /// `ZRECSPACE_RULES`
 pub fn zrecspace_rules() -> @kernel.Thm {
-  zrecspace_rules_c.get()
+  thm_store.get("ZRECSPACE_RULES")
 }
-
-///|
-let zrecspace_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ZRECSPACE_INDUCT",
-)
 
 ///|
 /// `ZRECSPACE_INDUCT`
 pub fn zrecspace_induct() -> @kernel.Thm {
-  zrecspace_induct_c.get()
+  thm_store.get("ZRECSPACE_INDUCT")
 }
-
-///|
-let zrecspace_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "ZRECSPACE_CASES",
-)
 
 ///|
 /// `ZRECSPACE_CASES`
 pub fn zrecspace_cases() -> @kernel.Thm {
-  zrecspace_cases_c.get()
+  thm_store.get("ZRECSPACE_CASES")
 }
 
 ///|
@@ -1778,9 +1707,9 @@ fn step_20() -> Unit raise {
   let (zrecspace_rules, zrecspace_induct, zrecspace_cases) = @ind_defs.new_inductive_definition(
     @term_syntax.parse_term("(ZRECSPACE : ((Num, A) -> Bool) -> Bool)(ZBOT) && (∀ c : Num, ∀ i : A, ∀ r : (Num, Num, A) -> Bool, (∀ n : Num, ZRECSPACE(r(n))) → ZRECSPACE(ZCONSTR(c, i, r)))"),
   )
-  zrecspace_rules_c.set(zrecspace_rules)
-  zrecspace_induct_c.set(zrecspace_induct)
-  zrecspace_cases_c.set(zrecspace_cases)
+  thm_store.set("ZRECSPACE_RULES", zrecspace_rules)
+  thm_store.set("ZRECSPACE_INDUCT", zrecspace_induct)
+  thm_store.set("ZRECSPACE_CASES", zrecspace_cases)
 }
 
 ///|
@@ -1810,7 +1739,7 @@ pub fn recspace_tydef() -> (@kernel.Thm, @kernel.Thm) {
 ///|
 /// BOTTOM
 fn step_22() -> Unit raise {
-  bottom_c.set(
+  thm_store.set("BOTTOM",
     @pair.new_definition(
       @term_syntax.parse_term("(BOTTOM : Recspace[A]) == _mk_rec(ZBOT)"),
     ),
@@ -1818,18 +1747,15 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let bottom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOTTOM")
-
-///|
 /// `BOTTOM`
 pub fn bottom() -> @kernel.Thm {
-  bottom_c.get()
+  thm_store.get("BOTTOM")
 }
 
 ///|
 /// CONSTR
 fn step_23() -> Unit raise {
-  constr_c.set(
+  thm_store.set("CONSTR",
     @pair.new_definition(
       @term_syntax.parse_term("(CONSTR : (Num, A, (Num) -> Recspace[A]) -> Recspace[A])((c : Num), (i : A), (r : (Num) -> Recspace[A])) == _mk_rec(ZCONSTR(c, i, (n : Num) => _dest_rec(r(n))))"),
     ),
@@ -1837,12 +1763,9 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let constr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTR")
-
-///|
 /// `CONSTR`
 pub fn constr() -> @kernel.Thm {
-  constr_c.get()
+  thm_store.get("CONSTR")
 }
 
 ///|
@@ -1887,7 +1810,7 @@ fn step_24() -> Unit raise {
     ),
     t159,
   )
-  mk_rec_inj_c.set(
+  thm_store.set("MK_REC_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : (Num, A) -> Bool, ∀ y : (Num, A) -> Bool, _mk_rec(x) == _mk_rec(y) → ZRECSPACE(x) && ZRECSPACE(y) → x == y"),
       t160,
@@ -1896,12 +1819,9 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let mk_rec_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MK_REC_INJ")
-
-///|
 /// `MK_REC_INJ`
 pub fn mk_rec_inj() -> @kernel.Thm {
-  mk_rec_inj_c.get()
+  thm_store.get("MK_REC_INJ")
 }
 
 ///|
@@ -1994,7 +1914,7 @@ fn step_25() -> Unit raise {
     ),
     t169,
   )
-  dest_rec_inj_c.set(
+  thm_store.set("DEST_REC_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : Recspace[A], ∀ y : Recspace[A], (_dest_rec(x) == _dest_rec(y)) == (x == y)"),
       t170,
@@ -2003,12 +1923,9 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let dest_rec_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEST_REC_INJ")
-
-///|
 /// `DEST_REC_INJ`
 pub fn dest_rec_inj() -> @kernel.Thm {
-  dest_rec_inj_c.get()
+  thm_store.get("DEST_REC_INJ")
 }
 
 ///|
@@ -2102,7 +2019,7 @@ fn step_26() -> Unit raise {
     ),
     t180,
   )
-  constr_bot_c.set(
+  thm_store.set("CONSTR_BOT",
     @tactics.prove(
       @term_syntax.parse_term("∀ c : Num, ∀ i : A, ∀ r : (Num) -> Recspace[A], !(CONSTR(c, i, r) == BOTTOM)"),
       t181,
@@ -2111,12 +2028,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let constr_bot_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTR_BOT")
-
-///|
 /// `CONSTR_BOT`
 pub fn constr_bot() -> @kernel.Thm {
-  constr_bot_c.get()
+  thm_store.get("CONSTR_BOT")
 }
 
 ///|
@@ -2571,7 +2485,7 @@ fn step_27() -> Unit raise {
     ),
     t214,
   )
-  constr_inj_c.set(
+  thm_store.set("CONSTR_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ c1 : Num, ∀ i1 : A, ∀ r1 : (Num) -> Recspace[A], ∀ c2 : Num, ∀ i2 : A, ∀ r2 : (Num) -> Recspace[A], (CONSTR(c1, i1, r1) == CONSTR(c2, i2, r2)) == (c1 == c2 && i1 == i2 && r1 == r2)"),
       t215,
@@ -2580,12 +2494,9 @@ fn step_27() -> Unit raise {
 }
 
 ///|
-let constr_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTR_INJ")
-
-///|
 /// `CONSTR_INJ`
 pub fn constr_inj() -> @kernel.Thm {
-  constr_inj_c.get()
+  thm_store.get("CONSTR_INJ")
 }
 
 ///|
@@ -3043,7 +2954,7 @@ fn step_28() -> Unit raise {
     ),
     t254,
   )
-  constr_ind_c.set(
+  thm_store.set("CONSTR_IND",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Recspace[A]) -> Bool, P(BOTTOM) && (∀ c : Num, ∀ i : A, ∀ r : (Num) -> Recspace[A], (∀ n : Num, P(r(n))) → P(CONSTR(c, i, r))) → (∀ x : Recspace[A], P(x))"),
       t255,
@@ -3052,12 +2963,9 @@ fn step_28() -> Unit raise {
 }
 
 ///|
-let constr_ind_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTR_IND")
-
-///|
 /// `CONSTR_IND`
 pub fn constr_ind() -> @kernel.Thm {
-  constr_ind_c.get()
+  thm_store.get("CONSTR_IND")
 }
 
 ///|
@@ -4057,7 +3965,7 @@ fn step_29() -> Unit raise {
     ),
     t351,
   )
-  constr_rec_c.set(
+  thm_store.set("CONSTR_REC",
     @tactics.prove(
       @term_syntax.parse_term("∀ Fn : (Num, A, (Num) -> Recspace[A], (Num) -> B) -> B, ∃ f : (Recspace[A]) -> B, ∀ c : Num, ∀ i : A, ∀ r : (Num) -> Recspace[A], f(CONSTR(c, i, r)) == Fn(c, i, r, (n : Num) => f(r(n)))"),
       t352,
@@ -4066,28 +3974,22 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let constr_rec_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONSTR_REC")
-
-///|
 /// `CONSTR_REC`
 pub fn constr_rec() -> @kernel.Thm {
-  constr_rec_c.get()
+  thm_store.get("CONSTR_REC")
 }
 
 ///|
 /// FCONS
 fn step_30() -> Unit raise {
   let t353 = @term_syntax.parse_term("(∀ a : A, ∀ f : (Num) -> A, (FCONS : (A, (Num) -> A, Num) -> A)(a, f, 0) == a) && (∀ a : A, ∀ f : (Num) -> A, ∀ n : Num, FCONS(a, f, SUC(n)) == f(n))")
-  fcons_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(t353))
+  thm_store.set("FCONS", @recursion.new_recursive_definition(@nums.num_recursion())(t353))
 }
-
-///|
-let fcons_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FCONS")
 
 ///|
 /// `FCONS`
 pub fn fcons() -> @kernel.Thm {
-  fcons_c.get()
+  thm_store.get("FCONS")
 }
 
 ///|
@@ -4104,7 +4006,7 @@ fn step_31() -> Unit raise {
     ),
     t354,
   )
-  fcons_undo_c.set(
+  thm_store.set("FCONS_UNDO",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (Num) -> A, f == FCONS(f(0), o(f, SUC))"),
       t355,
@@ -4113,27 +4015,21 @@ fn step_31() -> Unit raise {
 }
 
 ///|
-let fcons_undo_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FCONS_UNDO")
-
-///|
 /// `FCONS_UNDO`
 pub fn fcons_undo() -> @kernel.Thm {
-  fcons_undo_c.get()
+  thm_store.get("FCONS_UNDO")
 }
 
 ///|
 /// FNIL
 fn step_32() -> Unit raise {
-  fnil_c.set(@pair.new_definition(@term_syntax.parse_term("(FNIL : (Num) -> A)((n : Num)) == select((x : A) => true)")))
+  thm_store.set("FNIL", @pair.new_definition(@term_syntax.parse_term("(FNIL : (Num) -> A)((n : Num)) == select((x : A) => true)")))
 }
-
-///|
-let fnil_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FNIL")
 
 ///|
 /// `FNIL`
 pub fn fnil() -> @kernel.Thm {
-  fnil_c.get()
+  thm_store.get("FNIL")
 }
 
 ///|
@@ -6087,21 +5983,15 @@ fn[TD] derive_induction_theorem_l(
 }
 
 ///|
-let sum_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_INDUCT")
-
-///|
 /// `sum_INDUCT`
 pub fn sum_induct() -> @kernel.Thm {
-  sum_induct_c.get()
+  thm_store.get("sum_INDUCT")
 }
-
-///|
-let sum_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sum_RECURSION")
 
 ///|
 /// `sum_RECURSION`
 pub fn sum_recursion() -> @kernel.Thm {
-  sum_recursion_c.get()
+  thm_store.get("sum_RECURSION")
 }
 
 ///|
@@ -6110,40 +6000,34 @@ fn step_35() -> Unit raise {
   let (sum_induct, sum_recursion) = define_type_raw_v1(
     @term_syntax.parse_type_definition("enum Sum { INL(A); INR(B) }"),
   )
-  sum_induct_c.set(sum_induct)
-  sum_recursion_c.set(sum_recursion)
+  thm_store.set("sum_INDUCT", sum_induct)
+  thm_store.set("sum_RECURSION", sum_recursion)
 }
 
 ///|
 /// OUTL
 fn step_36() -> Unit raise {
   let t736 = @term_syntax.parse_term("(OUTL : (Sum[A, B]) -> A)(INL((x : A))) == x")
-  outl_c.set(@recursion.new_recursive_definition(sum_recursion())(t736))
+  thm_store.set("OUTL", @recursion.new_recursive_definition(sum_recursion())(t736))
 }
-
-///|
-let outl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTL")
 
 ///|
 /// `OUTL`
 pub fn outl() -> @kernel.Thm {
-  outl_c.get()
+  thm_store.get("OUTL")
 }
 
 ///|
 /// OUTR
 fn step_37() -> Unit raise {
   let t737 = @term_syntax.parse_term("(OUTR : (Sum[A, B]) -> B)(INR((y : B))) == y")
-  outr_c.set(@recursion.new_recursive_definition(sum_recursion())(t737))
+  thm_store.set("OUTR", @recursion.new_recursive_definition(sum_recursion())(t737))
 }
-
-///|
-let outr_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OUTR")
 
 ///|
 /// `OUTR`
 pub fn outr() -> @kernel.Thm {
-  outr_c.get()
+  thm_store.get("OUTR")
 }
 
 ///|
@@ -6547,23 +6431,15 @@ pub fn define_type_raw_v2(
 }
 
 ///|
-let option_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("option_INDUCT")
-
-///|
 /// `option_INDUCT`
 pub fn option_induct() -> @kernel.Thm {
-  option_induct_c.get()
+  thm_store.get("option_INDUCT")
 }
-
-///|
-let option_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "option_RECURSION",
-)
 
 ///|
 /// `option_RECURSION`
 pub fn option_recursion() -> @kernel.Thm {
-  option_recursion_c.get()
+  thm_store.get("option_RECURSION")
 }
 
 ///|
@@ -6572,26 +6448,20 @@ fn step_39() -> Unit raise {
   let (option_induct, option_recursion) = define_type_raw_v2(
     @term_syntax.parse_type_definition("enum Option { NONE; SOME(A) }"),
   )
-  option_induct_c.set(option_induct)
-  option_recursion_c.set(option_recursion)
+  thm_store.set("option_INDUCT", option_induct)
+  thm_store.set("option_RECURSION", option_recursion)
 }
-
-///|
-let list_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_INDUCT")
 
 ///|
 /// `list_INDUCT`
 pub fn list_induct() -> @kernel.Thm {
-  list_induct_c.get()
+  thm_store.get("list_INDUCT")
 }
-
-///|
-let list_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("list_RECURSION")
 
 ///|
 /// `list_RECURSION`
 pub fn list_recursion() -> @kernel.Thm {
-  list_recursion_c.get()
+  thm_store.get("list_RECURSION")
 }
 
 ///|
@@ -6600,8 +6470,8 @@ fn step_40() -> Unit raise {
   let (list_induct, list_recursion) = define_type_raw_v2(
     @term_syntax.parse_type_definition("enum List { NIL; CONS(A, List) }"),
   )
-  list_induct_c.set(list_induct)
-  list_recursion_c.set(list_recursion)
+  thm_store.set("list_INDUCT", list_induct)
+  thm_store.set("list_RECURSION", list_recursion)
 }
 
 ///|
@@ -6616,7 +6486,7 @@ fn step_41() -> Unit raise {
     ),
     t796,
   )
-  forall_option_thm_c.set(
+  thm_store.set("FORALL_OPTION_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Option[A]) -> Bool, (∀ x : Option[A], P(x)) == (P(NONE) && (∀ a : A, P(SOME(a))))"),
       t797,
@@ -6625,14 +6495,9 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let forall_option_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_OPTION_THM",
-)
-
-///|
 /// `FORALL_OPTION_THM`
 pub fn forall_option_thm() -> @kernel.Thm {
-  forall_option_thm_c.get()
+  thm_store.get("FORALL_OPTION_THM")
 }
 
 ///|
@@ -6657,7 +6522,7 @@ fn step_42() -> Unit raise {
     ),
     t799,
   )
-  exists_option_thm_c.set(
+  thm_store.set("EXISTS_OPTION_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (Option[A]) -> Bool, (∃ x : Option[A], P(x)) == (P(NONE) || (∃ a : A, P(SOME(a))))"),
       t800,
@@ -6666,14 +6531,9 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let exists_option_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXISTS_OPTION_THM",
-)
-
-///|
 /// `EXISTS_OPTION_THM`
 pub fn exists_option_thm() -> @kernel.Thm {
-  exists_option_thm_c.get()
+  thm_store.get("EXISTS_OPTION_THM")
 }
 
 ///|
@@ -7421,27 +7281,22 @@ pub fn cases(x931 : String) -> @kernel.Thm raise {
 /// option_DISTINCT
 fn step_51() -> Unit raise {
   let t932 = @simp.rewrite_tac(@list.List([distinctness("option")]))
-  option_distinct_c.set(
+  thm_store.set("option_DISTINCT",
     @tactics.prove(@term_syntax.parse_term("∀ a : A, !(SOME(a) == NONE)"), t932),
   )
 }
 
 ///|
-let option_distinct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "option_DISTINCT",
-)
-
-///|
 /// `option_DISTINCT`
 pub fn option_distinct() -> @kernel.Thm {
-  option_distinct_c.get()
+  thm_store.get("option_DISTINCT")
 }
 
 ///|
 /// option_INJ
 fn step_52() -> Unit raise {
   let t933 = @simp.rewrite_tac(@list.List([injectivity("option")]))
-  option_inj_c.set(
+  thm_store.set("option_INJ",
     @tactics.prove(
       @term_syntax.parse_term("∀ a : A, ∀ b : A, (SOME(a) == SOME(b)) == (a == b)"),
       t933,
@@ -7450,18 +7305,15 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let option_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("option_INJ")
-
-///|
 /// `option_INJ`
 pub fn option_inj() -> @kernel.Thm {
-  option_inj_c.get()
+  thm_store.get("option_INJ")
 }
 
 ///|
 /// ISO
 fn step_53() -> Unit raise {
-  iso_c.set(
+  thm_store.set("ISO",
     @pair.new_definition(
       @term_syntax.parse_term("(ISO : ((A) -> B, (B) -> A) -> Bool)((f : (A) -> B), (g : (B) -> A)) == ((∀ x : B, f(g(x)) == x) && (∀ y : A, g(f(y)) == y))"),
     ),
@@ -7469,30 +7321,24 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let iso_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISO")
-
-///|
 /// `ISO`
 pub fn iso() -> @kernel.Thm {
-  iso_c.get()
+  thm_store.get("ISO")
 }
 
 ///|
 /// ISO_REFL
 fn step_54() -> Unit raise {
   let t934 = @simp.rewrite_tac(@list.List([iso()]))
-  iso_refl_c.set(
+  thm_store.set("ISO_REFL",
     @tactics.prove(@term_syntax.parse_term("ISO((x : A) => x, (x : A) => x)"), t934),
   )
 }
 
 ///|
-let iso_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISO_REFL")
-
-///|
 /// `ISO_REFL`
 pub fn iso_refl() -> @kernel.Thm {
-  iso_refl_c.get()
+  thm_store.get("ISO_REFL")
 }
 
 ///|
@@ -7503,7 +7349,7 @@ fn step_55() -> Unit raise {
     @simp.rewrite_tac(@list.List([iso(), @class.fun_eq_thm()])),
     t935,
   )
-  iso_fun_c.set(
+  thm_store.set("ISO_FUN",
     @tactics.prove(
       @term_syntax.parse_term("ISO((f : (A) -> A'), (f' : (A') -> A)) && ISO((g : (B) -> B'), (g' : (B') -> B)) → ISO((h : (A) -> B) => (a' : A') => g(h(f'(a'))), (h : (A') -> B') => (a : A) => g'(h(f(a))))"),
       t936,
@@ -7512,12 +7358,9 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let iso_fun_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISO_FUN")
-
-///|
 /// `ISO_FUN`
 pub fn iso_fun() -> @kernel.Thm {
-  iso_fun_c.get()
+  thm_store.get("ISO_FUN")
 }
 
 ///|
@@ -7528,7 +7371,7 @@ fn step_56() -> Unit raise {
     @simp.rewrite_tac(@list.List([iso(), @class.fun_eq_thm()])),
     t937,
   )
-  iso_usage_c.set(
+  thm_store.set("ISO_USAGE",
     @tactics.prove(
       @term_syntax.parse_term("ISO((f : (A) -> B), (g : (B) -> A)) → (∀ P : (A) -> Bool, (∀ x : A, P(x)) == (∀ x : B, P(g(x)))) && (∀ P : (A) -> Bool, (∃ x : A, P(x)) == (∃ x : B, P(g(x)))) && (∀ a : A, ∀ b : B, (a == g(b)) == (f(a) == b))"),
       t938,
@@ -7537,12 +7380,9 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let iso_usage_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ISO_USAGE")
-
-///|
 /// `ISO_USAGE`
 pub fn iso_usage() -> @kernel.Thm {
-  iso_usage_c.get()
+  thm_store.get("ISO_USAGE")
 }
 
 ///|

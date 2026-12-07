@@ -1,51 +1,45 @@
 // Translated from upstream Examples/multiwf.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Examples/multiwf")
+
+///|
 /// EMPTY_IS_FINITE
 fn step_1() -> Unit raise {
   let t1 = @simp.simp_tac(@list.List([@sets.finite_rules()]))
-  empty_is_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, s == {} → FINITE(s)"), t1))
+  thm_store.set("EMPTY_IS_FINITE", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, s == {} → FINITE(s)"), t1))
 }
-
-///|
-let empty_is_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EMPTY_IS_FINITE")
 
 ///|
 /// `EMPTY_IS_FINITE`
 pub fn empty_is_finite() -> @kernel.Thm {
-  empty_is_finite_c.get()
+  thm_store.get("EMPTY_IS_FINITE")
 }
 
 ///|
 /// SING_IS_FINITE
 fn step_2() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([@sets.finite_insert(), @sets.finite_rules()]))
-  sing_is_finite_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ a : _, s == {a} → FINITE(s)"), t2))
+  thm_store.set("SING_IS_FINITE", @tactics.prove(@term_syntax.parse_term("∀ s : (_) -> Bool, ∀ a : _, s == {a} → FINITE(s)"), t2))
 }
-
-///|
-let sing_is_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SING_IS_FINITE")
 
 ///|
 /// `SING_IS_FINITE`
 pub fn sing_is_finite() -> @kernel.Thm {
-  sing_is_finite_c.get()
+  thm_store.get("SING_IS_FINITE")
 }
 
 ///|
 /// UNION_NONZERO
 fn step_3() -> Unit raise {
   let t3 = @simp.rewrite_tac(@list.List([@arith.add_eq_0(), @sets.extension(), @sets.in_union(), @sets.in_elim_thm(), @class.de_morgan_thm()]))
-  union_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("{(a : _) | !((f : (_) -> Num)(a) + (g : (_) -> Num)(a) == 0)} == UNION({(a : _) | !(f(a) == 0)}, {(a : _) | !(g(a) == 0)})"), t3))
+  thm_store.set("UNION_NONZERO", @tactics.prove(@term_syntax.parse_term("{(a : _) | !((f : (_) -> Num)(a) + (g : (_) -> Num)(a) == 0)} == UNION({(a : _) | !(f(a) == 0)}, {(a : _) | !(g(a) == 0)})"), t3))
 }
-
-///|
-let union_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNION_NONZERO")
 
 ///|
 /// `UNION_NONZERO`
 pub fn union_nonzero() -> @kernel.Thm {
-  union_nonzero_c.get()
+  thm_store.get("UNION_NONZERO")
 }
 
 ///|
@@ -71,106 +65,85 @@ fn step_6() -> Unit {
 fn step_7() -> Unit raise {
   let t4 = @simp.simp_tac(@list.List([empty_is_finite(), @sets.extension(), @sets.in_elim_thm(), @sets.not_in_empty()]))
   let t5 = @tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("(a : A) => 0")), t4)
-  multiset_tybij_th_c.set(@tactics.prove(@term_syntax.parse_term("∃ f : (A) -> Num, FINITE({(a : A) | !(f(a) == 0)})"), t5))
+  thm_store.set("multiset_tybij_th", @tactics.prove(@term_syntax.parse_term("∃ f : (A) -> Num, FINITE({(a : A) | !(f(a) == 0)})"), t5))
 }
-
-///|
-let multiset_tybij_th_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multiset_tybij_th")
 
 ///|
 /// `multiset_tybij_th`
 pub fn multiset_tybij_th() -> @kernel.Thm {
-  multiset_tybij_th_c.get()
+  thm_store.get("multiset_tybij_th")
 }
 
 ///|
 /// multiset_tybij
 fn step_8() -> Unit raise {
-  multiset_tybij_c.set(@class.new_type_definition("multiset", ("multiset", "multiplicity"), multiset_tybij_th()))
+  thm_store.set("multiset_tybij", @class.new_type_definition("multiset", ("multiset", "multiplicity"), multiset_tybij_th()))
 }
-
-///|
-let multiset_tybij_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("multiset_tybij")
 
 ///|
 /// `multiset_tybij`
 pub fn multiset_tybij() -> @kernel.Thm {
-  multiset_tybij_c.get()
+  thm_store.get("multiset_tybij")
 }
 
 ///|
 /// mempty
 fn step_9() -> Unit raise {
-  mempty_c.set(@pair.new_definition(@term_syntax.parse_term("(mempty : Multiset[_]) == multiset((b : _) => 0)")))
+  thm_store.set("mempty", @pair.new_definition(@term_syntax.parse_term("(mempty : Multiset[_]) == multiset((b : _) => 0)")))
 }
-
-///|
-let mempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mempty")
 
 ///|
 /// `mempty`
 pub fn mempty() -> @kernel.Thm {
-  mempty_c.get()
+  thm_store.get("mempty")
 }
 
 ///|
 /// mmember
 fn step_10() -> Unit raise {
-  mmember_c.set(@pair.new_definition(@term_syntax.parse_term("(mmember : (_, Multiset[_]) -> Bool)((a : _), (M : Multiset[_])) == !(multiplicity(M, a) == 0)")))
+  thm_store.set("mmember", @pair.new_definition(@term_syntax.parse_term("(mmember : (_, Multiset[_]) -> Bool)((a : _), (M : Multiset[_])) == !(multiplicity(M, a) == 0)")))
 }
-
-///|
-let mmember_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mmember")
 
 ///|
 /// `mmember`
 pub fn mmember() -> @kernel.Thm {
-  mmember_c.get()
+  thm_store.get("mmember")
 }
 
 ///|
 /// msing
 fn step_11() -> Unit raise {
-  msing_c.set(@pair.new_definition(@term_syntax.parse_term("(msing : (_) -> Multiset[_])((a : _)) == multiset((b : _) => if b == a { 1 } else { 0 })")))
+  thm_store.set("msing", @pair.new_definition(@term_syntax.parse_term("(msing : (_) -> Multiset[_])((a : _)) == multiset((b : _) => if b == a { 1 } else { 0 })")))
 }
-
-///|
-let msing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("msing")
 
 ///|
 /// `msing`
 pub fn msing() -> @kernel.Thm {
-  msing_c.get()
+  thm_store.get("msing")
 }
 
 ///|
 /// munion
 fn step_12() -> Unit raise {
-  munion_c.set(@pair.new_definition(@term_syntax.parse_term("(munion : (Multiset[_], Multiset[_]) -> Multiset[_])((M : Multiset[_]), (N : Multiset[_])) == multiset((b : _) => multiplicity(M, b) + multiplicity(N, b))")))
+  thm_store.set("munion", @pair.new_definition(@term_syntax.parse_term("(munion : (Multiset[_], Multiset[_]) -> Multiset[_])((M : Multiset[_]), (N : Multiset[_])) == multiset((b : _) => multiplicity(M, b) + multiplicity(N, b))")))
 }
-
-///|
-let munion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("munion")
 
 ///|
 /// `munion`
 pub fn munion() -> @kernel.Thm {
-  munion_c.get()
+  thm_store.get("munion")
 }
 
 ///|
 /// mdiff
 fn step_13() -> Unit raise {
-  mdiff_c.set(@pair.new_definition(@term_syntax.parse_term("(mdiff : (Multiset[_], Multiset[_]) -> Multiset[_])((M : Multiset[_]), (N : Multiset[_])) == multiset((b : _) => multiplicity(M, b) - multiplicity(N, b))")))
+  thm_store.set("mdiff", @pair.new_definition(@term_syntax.parse_term("(mdiff : (Multiset[_], Multiset[_]) -> Multiset[_])((M : Multiset[_]), (N : Multiset[_])) == multiset((b : _) => multiplicity(M, b) - multiplicity(N, b))")))
 }
-
-///|
-let mdiff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mdiff")
 
 ///|
 /// `mdiff`
 pub fn mdiff() -> @kernel.Thm {
-  mdiff_c.get()
+  thm_store.get("mdiff")
 }
 
 ///|
@@ -179,32 +152,26 @@ fn step_14() -> Unit raise {
   let t7 = @meson.meson_tac(@list.List([multiset_tybij()]))
   let t6 = @tactics.conv_tac(@equal.once_depth_conv(@class.eta_conv))
   let t8 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@class.fun_eq_thm())])), t6), t7)
-  mextension_c.set(@tactics.prove(@term_syntax.parse_term("((M : Multiset[_]) == (N : Multiset[_])) == (∀ a : _, multiplicity(M, a) == multiplicity(N, a))"), t8))
+  thm_store.set("MEXTENSION", @tactics.prove(@term_syntax.parse_term("((M : Multiset[_]) == (N : Multiset[_])) == (∀ a : _, multiplicity(M, a) == multiplicity(N, a))"), t8))
 }
-
-///|
-let mextension_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEXTENSION")
 
 ///|
 /// `MEXTENSION`
 pub fn mextension() -> @kernel.Thm {
-  mextension_c.get()
+  thm_store.get("MEXTENSION")
 }
 
 ///|
 /// MULTIPLICITY_MULTISET
 fn step_15() -> Unit raise {
   let t9 = @simp.simp_tac(@list.List([multiset_tybij()]))
-  multiplicity_multiset_c.set(@tactics.prove(@term_syntax.parse_term("FINITE({(a : _) | !((f : (_) -> Num)(a) == 0)}) && f((a : _)) == (y : Num) → multiplicity(multiset(f), a) == y"), t9))
+  thm_store.set("MULTIPLICITY_MULTISET", @tactics.prove(@term_syntax.parse_term("FINITE({(a : _) | !((f : (_) -> Num)(a) == 0)}) && f((a : _)) == (y : Num) → multiplicity(multiset(f), a) == y"), t9))
 }
-
-///|
-let multiplicity_multiset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIPLICITY_MULTISET")
 
 ///|
 /// `MULTIPLICITY_MULTISET`
 pub fn multiplicity_multiset() -> @kernel.Thm {
-  multiplicity_multiset_c.get()
+  thm_store.get("MULTIPLICITY_MULTISET")
 }
 
 ///|
@@ -213,16 +180,13 @@ fn step_16() -> Unit raise {
   let t11 = @simp.simp_tac(@list.List([empty_is_finite(), @sets.extension(), @sets.in_elim_thm(), @sets.not_in_empty()]))
   let t10 = @tactics.match_mp_tac(multiplicity_multiset())
   let t12 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mempty()])), t10), t11)
-  mempty_v1_c.set(@tactics.prove(@term_syntax.parse_term("multiplicity(mempty, (a : _)) == 0"), t12))
+  thm_store.set("MEMPTY", @tactics.prove(@term_syntax.parse_term("multiplicity(mempty, (a : _)) == 0"), t12))
 }
-
-///|
-let mempty_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEMPTY")
 
 ///|
 /// `MEMPTY`
 pub fn mempty_v1() -> @kernel.Thm {
-  mempty_v1_c.get()
+  thm_store.get("MEMPTY")
 }
 
 ///|
@@ -235,16 +199,13 @@ fn step_17() -> Unit raise {
   let t14 = @simp.rewrite_tac(@list.List([]))
   let t13 = @tactics.match_mp_tac(multiplicity_multiset())
   let t19 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([msing()])), t13), t14), t15), t16), t17), @tactics.gen_tac), @class.cond_cases_tac), t18)
-  msing_v1_c.set(@tactics.prove(@term_syntax.parse_term("multiplicity(msing((a : A)), (b : A)) == (if b == a { 1 } else { 0 })"), t19))
+  thm_store.set("MSING", @tactics.prove(@term_syntax.parse_term("multiplicity(msing((a : A)), (b : A)) == (if b == a { 1 } else { 0 })"), t19))
 }
-
-///|
-let msing_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MSING")
 
 ///|
 /// `MSING`
 pub fn msing_v1() -> @kernel.Thm {
-  msing_v1_c.get()
+  thm_store.get("MSING")
 }
 
 ///|
@@ -256,16 +217,13 @@ fn step_18() -> Unit raise {
   let t21 = @simp.rewrite_tac(@list.List([union_nonzero(), @sets.finite_union()]))
   let t20 = @tactics.match_mp_tac(multiplicity_multiset())
   let t25 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([munion()])), t20), t21), t22), t23), t24)
-  munion_v1_c.set(@tactics.prove(@term_syntax.parse_term("multiplicity(munion((M : Multiset[_]), (N : Multiset[_])), (a : _)) == multiplicity(M, a) + multiplicity(N, a)"), t25))
+  thm_store.set("MUNION", @tactics.prove(@term_syntax.parse_term("multiplicity(munion((M : Multiset[_]), (N : Multiset[_])), (a : _)) == multiplicity(M, a) + multiplicity(N, a)"), t25))
 }
-
-///|
-let munion_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION")
 
 ///|
 /// `MUNION`
 pub fn munion_v1() -> @kernel.Thm {
-  munion_v1_c.get()
+  thm_store.get("MUNION")
 }
 
 ///|
@@ -279,16 +237,13 @@ fn step_19() -> Unit raise {
   let t27 = @simp.rewrite_tac(@list.List([]))
   let t26 = @tactics.match_mp_tac(multiplicity_multiset())
   let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mdiff()])), t26), t27), t28), t29), t30), t31), t32), @int.arith_tac)
-  mdiff_v1_c.set(@tactics.prove(@term_syntax.parse_term("multiplicity(mdiff((M : Multiset[A]), (N : Multiset[A])), (a : A)) == multiplicity(M, a) - multiplicity(N, a)"), t33))
+  thm_store.set("MDIFF", @tactics.prove(@term_syntax.parse_term("multiplicity(mdiff((M : Multiset[A]), (N : Multiset[A])), (a : A)) == multiplicity(M, a) - multiplicity(N, a)"), t33))
 }
-
-///|
-let mdiff_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MDIFF")
 
 ///|
 /// `MDIFF`
 pub fn mdiff_v1() -> @kernel.Thm {
-  mdiff_v1_c.get()
+  thm_store.get("MDIFF")
 }
 
 ///|
@@ -305,32 +260,26 @@ fn step_20() -> Unit raise {
     })(((x38 : @kernel.Thm) => @bool.spec(t37, x38))(x39))
   })
   let t42 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mextension(), mempty_v1(), msing_v1(), munion_v1()])), t40), t41)
-  munion_mempty_c.set(@tactics.prove(@term_syntax.parse_term("!(munion((M : Multiset[A]), msing((a : A))) == mempty)"), t42))
+  thm_store.set("MUNION_MEMPTY", @tactics.prove(@term_syntax.parse_term("!(munion((M : Multiset[A]), msing((a : A))) == mempty)"), t42))
 }
-
-///|
-let munion_mempty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION_MEMPTY")
 
 ///|
 /// `MUNION_MEMPTY`
 pub fn munion_mempty() -> @kernel.Thm {
-  munion_mempty_c.get()
+  thm_store.get("MUNION_MEMPTY")
 }
 
 ///|
 /// MMEMBER_MUNION
 fn step_21() -> Unit raise {
   let t43 = @simp.rewrite_tac(@list.List([mmember(), munion_v1(), @arith.add_eq_0(), @class.de_morgan_thm()]))
-  mmember_munion_c.set(@tactics.prove(@term_syntax.parse_term("mmember((x : _), munion((M : Multiset[_]), (N : Multiset[_]))) == (mmember(x, M) || mmember(x, N))"), t43))
+  thm_store.set("MMEMBER_MUNION", @tactics.prove(@term_syntax.parse_term("mmember((x : _), munion((M : Multiset[_]), (N : Multiset[_]))) == (mmember(x, M) || mmember(x, N))"), t43))
 }
-
-///|
-let mmember_munion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MMEMBER_MUNION")
 
 ///|
 /// `MMEMBER_MUNION`
 pub fn mmember_munion() -> @kernel.Thm {
-  mmember_munion_c.get()
+  thm_store.get("MMEMBER_MUNION")
 }
 
 ///|
@@ -338,80 +287,65 @@ pub fn mmember_munion() -> @kernel.Thm {
 fn step_22() -> Unit raise {
   let t44 = @simp.rewrite_tac(@list.List([@calc_num.arith_eq()]))
   let t45 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mmember(), msing_v1()])), @class.cond_cases_tac), t44)
-  mmember_msing_c.set(@tactics.prove(@term_syntax.parse_term("mmember((x : _), msing((a : _))) == (x == a)"), t45))
+  thm_store.set("MMEMBER_MSING", @tactics.prove(@term_syntax.parse_term("mmember((x : _), msing((a : _))) == (x == a)"), t45))
 }
-
-///|
-let mmember_msing_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MMEMBER_MSING")
 
 ///|
 /// `MMEMBER_MSING`
 pub fn mmember_msing() -> @kernel.Thm {
-  mmember_msing_c.get()
+  thm_store.get("MMEMBER_MSING")
 }
 
 ///|
 /// MUNION_EMPTY
 fn step_23() -> Unit raise {
   let t46 = @simp.rewrite_tac(@list.List([mextension(), munion_v1(), mempty_v1(), @arith.add_clauses()]))
-  munion_empty_c.set(@tactics.prove(@term_syntax.parse_term("munion((M : Multiset[_]), mempty) == M"), t46))
+  thm_store.set("MUNION_EMPTY", @tactics.prove(@term_syntax.parse_term("munion((M : Multiset[_]), mempty) == M"), t46))
 }
-
-///|
-let munion_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION_EMPTY")
 
 ///|
 /// `MUNION_EMPTY`
 pub fn munion_empty() -> @kernel.Thm {
-  munion_empty_c.get()
+  thm_store.get("MUNION_EMPTY")
 }
 
 ///|
 /// MUNION_ASSOC
 fn step_24() -> Unit raise {
   let t47 = @simp.rewrite_tac(@list.List([mextension(), munion_v1(), @arith.add_assoc()]))
-  munion_assoc_c.set(@tactics.prove(@term_syntax.parse_term("munion((M1 : Multiset[_]), munion((M2 : Multiset[_]), (M3 : Multiset[_]))) == munion(munion(M1, M2), M3)"), t47))
+  thm_store.set("MUNION_ASSOC", @tactics.prove(@term_syntax.parse_term("munion((M1 : Multiset[_]), munion((M2 : Multiset[_]), (M3 : Multiset[_]))) == munion(munion(M1, M2), M3)"), t47))
 }
-
-///|
-let munion_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION_ASSOC")
 
 ///|
 /// `MUNION_ASSOC`
 pub fn munion_assoc() -> @kernel.Thm {
-  munion_assoc_c.get()
+  thm_store.get("MUNION_ASSOC")
 }
 
 ///|
 /// MUNION_AC
 fn step_25() -> Unit raise {
   let t48 = @simp.rewrite_tac(@list.List([mextension(), munion_v1(), @arith.add_ac()]))
-  munion_ac_c.set(@tactics.prove(@term_syntax.parse_term("munion((M1 : Multiset[_]), (M2 : Multiset[_])) == munion(M2, M1) && munion(munion(M1, M2), (M3 : Multiset[_])) == munion(M1, munion(M2, M3)) && munion(M1, munion(M2, M3)) == munion(M2, munion(M1, M3))"), t48))
+  thm_store.set("MUNION_AC", @tactics.prove(@term_syntax.parse_term("munion((M1 : Multiset[_]), (M2 : Multiset[_])) == munion(M2, M1) && munion(munion(M1, M2), (M3 : Multiset[_])) == munion(M1, munion(M2, M3)) && munion(M1, munion(M2, M3)) == munion(M2, munion(M1, M3))"), t48))
 }
-
-///|
-let munion_ac_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION_AC")
 
 ///|
 /// `MUNION_AC`
 pub fn munion_ac() -> @kernel.Thm {
-  munion_ac_c.get()
+  thm_store.get("MUNION_AC")
 }
 
 ///|
 /// MUNION_11
 fn step_26() -> Unit raise {
   let t49 = @simp.rewrite_tac(@list.List([mextension(), munion_v1(), @arith.eq_add_rcancel()]))
-  munion_11_c.set(@tactics.prove(@term_syntax.parse_term("(munion((M1 : Multiset[_]), (N : Multiset[_])) == munion((M2 : Multiset[_]), N)) == (M1 == M2)"), t49))
+  thm_store.set("MUNION_11", @tactics.prove(@term_syntax.parse_term("(munion((M1 : Multiset[_]), (N : Multiset[_])) == munion((M2 : Multiset[_]), N)) == (M1 == M2)"), t49))
 }
-
-///|
-let munion_11_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION_11")
 
 ///|
 /// `MUNION_11`
 pub fn munion_11() -> @kernel.Thm {
-  munion_11_c.get()
+  thm_store.get("MUNION_11")
 }
 
 ///|
@@ -419,16 +353,13 @@ pub fn munion_11() -> @kernel.Thm {
 fn step_27() -> Unit raise {
   let t50 = @simp.asm_rewrite_tac(@list.List([@calc_num.arith_eq()]))
   let t51 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mmember(), munion_v1(), msing_v1(), @arith.add_eq_0()])), @class.cond_cases_tac), t50)
-  munion_inunion_c.set(@tactics.prove(@term_syntax.parse_term("mmember((a : _), munion((M : Multiset[_]), msing((b : _)))) && !(b == a) → mmember(a, M)"), t51))
+  thm_store.set("MUNION_INUNION", @tactics.prove(@term_syntax.parse_term("mmember((a : _), munion((M : Multiset[_]), msing((b : _)))) && !(b == a) → mmember(a, M)"), t51))
 }
-
-///|
-let munion_inunion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MUNION_INUNION")
 
 ///|
 /// `MUNION_INUNION`
 pub fn munion_inunion() -> @kernel.Thm {
-  munion_inunion_c.get()
+  thm_store.get("MUNION_INUNION")
 }
 
 ///|
@@ -438,16 +369,13 @@ fn step_28() -> Unit raise {
   let t53 = @simp.asm_rewrite_tac(@list.List([]))
   let t52 = @tactics.repeat_tac(@tactics.strip_tac)
   let t55 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([mmember(), mextension(), munion_v1(), mdiff_v1(), msing_v1()])), t52), @class.cond_cases_tac), t53), t54), @int.arith_tac)
-  mmember_mdiff_c.set(@tactics.prove(@term_syntax.parse_term("mmember((a : A), (M : Multiset[A])) → M == munion(mdiff(M, msing(a)), msing(a))"), t55))
+  thm_store.set("MMEMBER_MDIFF", @tactics.prove(@term_syntax.parse_term("mmember((a : A), (M : Multiset[A])) → M == munion(mdiff(M, msing(a)), msing(a))"), t55))
 }
-
-///|
-let mmember_mdiff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MMEMBER_MDIFF")
 
 ///|
 /// `MMEMBER_MDIFF`
 pub fn mmember_mdiff() -> @kernel.Thm {
-  mmember_mdiff_c.get()
+  thm_store.get("MMEMBER_MDIFF")
 }
 
 ///|
@@ -475,16 +403,13 @@ fn step_29() -> Unit raise {
   let t73 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.first_x_assum(@tactics.match_mp_tac), t57), t58), t59), t72])
   let t56 = @tactics.repeat_tac(@tactics.strip_tac)
   let t74 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @nums.induct_tac), t56), t73)
-  multiset_induct_lemma1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ M : Multiset[A], SUBSET({(a : A) | !(multiplicity(M, a) == 0)}, (s : (A) -> Bool)) → (P : (Multiset[A]) -> Bool)(M)) && (∀ a : A, ∀ M : Multiset[A], P(M) → P(munion(M, msing(a)))) → (∀ n : Num, ∀ M : Multiset[A], multiplicity(M, (a : A)) == n && SUBSET({(a : A) | !(multiplicity(M, a) == 0)}, INSERT(a, s)) → P(M))"), t74))
+  thm_store.set("MULTISET_INDUCT_LEMMA1", @tactics.prove(@term_syntax.parse_term("(∀ M : Multiset[A], SUBSET({(a : A) | !(multiplicity(M, a) == 0)}, (s : (A) -> Bool)) → (P : (Multiset[A]) -> Bool)(M)) && (∀ a : A, ∀ M : Multiset[A], P(M) → P(munion(M, msing(a)))) → (∀ n : Num, ∀ M : Multiset[A], multiplicity(M, (a : A)) == n && SUBSET({(a : A) | !(multiplicity(M, a) == 0)}, INSERT(a, s)) → P(M))"), t74))
 }
-
-///|
-let multiset_induct_lemma1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTISET_INDUCT_LEMMA1")
 
 ///|
 /// `MULTISET_INDUCT_LEMMA1`
 pub fn multiset_induct_lemma1() -> @kernel.Thm {
-  multiset_induct_lemma1_c.get()
+  thm_store.get("MULTISET_INDUCT_LEMMA1")
 }
 
 ///|
@@ -504,16 +429,13 @@ fn step_30() -> Unit raise {
   let t75 = @tactics.repeat_tac(@tactics.strip_tac)
   let t81 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_elim_thm(), @sets.not_in_empty()])), t75), t78), t79), t80])
   let t87 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.match_mp_tac(@sets.finite_induct())), @tactics.conj_tac), t81), t82), t83), t84), t85), t86)
-  multiset_induct_lemma2_c.set(@tactics.prove(@term_syntax.parse_term("(P : (Multiset[A]) -> Bool)(mempty) && (∀ a : A, ∀ M : Multiset[A], P(M) → P(munion(M, msing(a)))) → (∀ s : (A) -> Bool, FINITE(s) → (∀ M : Multiset[A], SUBSET({(a : A) | !(multiplicity(M, a) == 0)}, s) → P(M)))"), t87))
+  thm_store.set("MULTISET_INDUCT_LEMMA2", @tactics.prove(@term_syntax.parse_term("(P : (Multiset[A]) -> Bool)(mempty) && (∀ a : A, ∀ M : Multiset[A], P(M) → P(munion(M, msing(a)))) → (∀ s : (A) -> Bool, FINITE(s) → (∀ M : Multiset[A], SUBSET({(a : A) | !(multiplicity(M, a) == 0)}, s) → P(M)))"), t87))
 }
-
-///|
-let multiset_induct_lemma2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTISET_INDUCT_LEMMA2")
 
 ///|
 /// `MULTISET_INDUCT_LEMMA2`
 pub fn multiset_induct_lemma2() -> @kernel.Thm {
-  multiset_induct_lemma2_c.get()
+  thm_store.get("MULTISET_INDUCT_LEMMA2")
 }
 
 ///|
@@ -535,16 +457,13 @@ fn step_31() -> Unit raise {
       }
     })(t91(x92))
   }), t93), t94), @tactics.gen_tac), t95), t96), t97), t98), t99)
-  multiset_induct_c.set(@tactics.prove(@term_syntax.parse_term("(P : (Multiset[A]) -> Bool)(mempty) && (∀ a : A, ∀ M : Multiset[A], P(M) → P(munion(M, msing(a)))) → (∀ M : Multiset[A], P(M))"), t100))
+  thm_store.set("MULTISET_INDUCT", @tactics.prove(@term_syntax.parse_term("(P : (Multiset[A]) -> Bool)(mempty) && (∀ a : A, ∀ M : Multiset[A], P(M) → P(munion(M, msing(a)))) → (∀ M : Multiset[A], P(M))"), t100))
 }
-
-///|
-let multiset_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTISET_INDUCT")
 
 ///|
 /// `MULTISET_INDUCT`
 pub fn multiset_induct() -> @kernel.Thm {
-  multiset_induct_c.get()
+  thm_store.get("MULTISET_INDUCT")
 }
 
 ///|
@@ -554,39 +473,30 @@ fn step_32() -> Unit {
 }
 
 ///|
-let wfp_rules_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WFP_RULES")
-
-///|
 /// `WFP_RULES`
 pub fn wfp_rules() -> @kernel.Thm {
-  wfp_rules_c.get()
+  thm_store.get("WFP_RULES")
 }
-
-///|
-let wfp_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WFP_INDUCT")
 
 ///|
 /// `WFP_INDUCT`
 pub fn wfp_induct() -> @kernel.Thm {
-  wfp_induct_c.get()
+  thm_store.get("WFP_INDUCT")
 }
-
-///|
-let wfp_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WFP_CASES")
 
 ///|
 /// `WFP_CASES`
 pub fn wfp_cases() -> @kernel.Thm {
-  wfp_cases_c.get()
+  thm_store.get("WFP_CASES")
 }
 
 ///|
 /// WFP_RULES, WFP_INDUCT, WFP_CASES
 fn step_33() -> Unit raise {
   let (wfp_rules, wfp_induct, wfp_cases) = @ind_defs.new_inductive_definition(@term_syntax.parse_term("∀ x : _, (∀ y : _, (op_lt_lt : (_, _) -> Bool)(y, x) → (WFP : ((_, _) -> Bool, _) -> Bool)(op_lt_lt, y)) → WFP(op_lt_lt, x)"))
-  wfp_rules_c.set(wfp_rules)
-  wfp_induct_c.set(wfp_induct)
-  wfp_cases_c.set(wfp_cases)
+  thm_store.set("WFP_RULES", wfp_rules)
+  thm_store.set("WFP_INDUCT", wfp_induct)
+  thm_store.set("WFP_CASES", wfp_cases)
 }
 
 ///|
@@ -596,16 +506,13 @@ fn step_34() -> Unit raise {
   let t102 = @tactics.match_mp_tac(wfp_induct())
   let t101 = @simp.once_rewrite_tac(@list.List([@class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool)) == (a → a && b)"))]))
   let t104 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@sets.in_()]))), @tactics.strip_tac), t101), t102), t103)
-  wfp_part_induct_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, (∀ x : A, IN(x, WFP((op_lt_lt : (A, A) -> Bool))) && (∀ y : A, op_lt_lt(y, x) → P(y)) → P(x)) → (∀ x : A, IN(x, WFP(op_lt_lt)) → P(x))"), t104))
+  thm_store.set("WFP_PART_INDUCT", @tactics.prove(@term_syntax.parse_term("∀ P : (A) -> Bool, (∀ x : A, IN(x, WFP((op_lt_lt : (A, A) -> Bool))) && (∀ y : A, op_lt_lt(y, x) → P(y)) → P(x)) → (∀ x : A, IN(x, WFP(op_lt_lt)) → P(x))"), t104))
 }
-
-///|
-let wfp_part_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WFP_PART_INDUCT")
 
 ///|
 /// `WFP_PART_INDUCT`
 pub fn wfp_part_induct() -> @kernel.Thm {
-  wfp_part_induct_c.get()
+  thm_store.get("WFP_PART_INDUCT")
 }
 
 ///|
@@ -615,16 +522,13 @@ fn step_35() -> Unit raise {
   let t107 = @tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.mp_tac(wfp_part_induct())), t106)
   let t105 = @meson.meson_tac(@list.List([wfp_rules()]))
   let t108 = @tactics.thenl(@tactics.eq_tac, @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@wf.wf_ind(), @sets.extension(), @sets.in_(), @sets.univ()])), t105), t107]))
-  wfp_wf_c.set(@tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) == (WFP(op_lt_lt) == UNIV)"), t108))
+  thm_store.set("WFP_WF", @tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (A, A) -> Bool)) == (WFP(op_lt_lt) == UNIV)"), t108))
 }
-
-///|
-let wfp_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WFP_WF")
 
 ///|
 /// `WFP_WF`
 pub fn wfp_wf() -> @kernel.Thm {
-  wfp_wf_c.get()
+  thm_store.get("WFP_WF")
 }
 
 ///|
@@ -680,31 +584,25 @@ fn step_36() -> Unit raise {
   let t110 = @simp.rewrite_tac(@list.List([@sets.in_()]))
   let t109 = @simp.rewrite_tac(@list.List([@sets.subset(), @sets.in_elim_thm()]))
   let t148 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@sets.subset_antisym())), t109), t110), @tactics.conj_tac), t147)
-  wfp_dchain_c.set(@tactics.prove(@term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, WFP(`<<`) == {(a : A) | ∀ x : (Num) -> A, (∀ n : Num, `<<`(x(SUC(n)), x(n))) → !(x(0) == a)}"), t148))
+  thm_store.set("WFP_DCHAIN", @tactics.prove(@term_syntax.parse_term("∀ `<<` : (A, A) -> Bool, WFP(`<<`) == {(a : A) | ∀ x : (Num) -> A, (∀ n : Num, `<<`(x(SUC(n)), x(n))) → !(x(0) == a)}"), t148))
 }
-
-///|
-let wfp_dchain_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WFP_DCHAIN")
 
 ///|
 /// `WFP_DCHAIN`
 pub fn wfp_dchain() -> @kernel.Thm {
-  wfp_dchain_c.get()
+  thm_store.get("WFP_DCHAIN")
 }
 
 ///|
 /// morder
 fn step_37() -> Unit raise {
-  morder_c.set(@pair.new_definition(@term_syntax.parse_term("(morder : ((_, _) -> Bool, Multiset[_], Multiset[_]) -> Bool)((op_lt_lt : (_, _) -> Bool), (N : Multiset[_]), (M : Multiset[_])) == (∃ M0 : Multiset[_], ∃ a : _, ∃ K : Multiset[_], M == munion(M0, msing(a)) && N == munion(M0, K) && (∀ b : _, mmember(b, K) → op_lt_lt(b, a)))")))
+  thm_store.set("morder", @pair.new_definition(@term_syntax.parse_term("(morder : ((_, _) -> Bool, Multiset[_], Multiset[_]) -> Bool)((op_lt_lt : (_, _) -> Bool), (N : Multiset[_]), (M : Multiset[_])) == (∃ M0 : Multiset[_], ∃ a : _, ∃ K : Multiset[_], M == munion(M0, msing(a)) && N == munion(M0, K) && (∀ b : _, mmember(b, K) → op_lt_lt(b, a)))")))
 }
-
-///|
-let morder_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("morder")
 
 ///|
 /// `morder`
 pub fn morder() -> @kernel.Thm {
-  morder_c.get()
+  thm_store.get("morder")
 }
 
 ///|
@@ -768,16 +666,13 @@ fn step_38() -> Unit raise {
       s150(x151)
     }
   }, @list.List([morder()])), t161), t162), t168), t169), t181), t182), t183), t184), t190), t191), t192), t193)
-  lemma_2_0_c.set(@tactics.prove(@term_syntax.parse_term("morder((op_lt_lt : (A, A) -> Bool), (N : Multiset[A]), munion((M0 : Multiset[A]), msing((a : A)))) → (∃ M : Multiset[A], morder(op_lt_lt, M, M0) && N == munion(M, msing(a))) || (∃ K : Multiset[A], N == munion(M0, K) && (∀ b : A, mmember(b, K) → op_lt_lt(b, a)))"), t194))
+  thm_store.set("LEMMA_2_0", @tactics.prove(@term_syntax.parse_term("morder((op_lt_lt : (A, A) -> Bool), (N : Multiset[A]), munion((M0 : Multiset[A]), msing((a : A)))) → (∃ M : Multiset[A], morder(op_lt_lt, M, M0) && N == munion(M, msing(a))) || (∃ K : Multiset[A], N == munion(M0, K) && (∀ b : A, mmember(b, K) → op_lt_lt(b, a)))"), t194))
 }
-
-///|
-let lemma_2_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_2_0")
 
 ///|
 /// `LEMMA_2_0`
 pub fn lemma_2_0() -> @kernel.Thm {
-  lemma_2_0_c.get()
+  thm_store.get("LEMMA_2_0")
 }
 
 ///|
@@ -805,16 +700,13 @@ fn step_39() -> Unit raise {
   let t196 = @tactics.x_gen_tac(@term_syntax.parse_term("(N : Multiset[A])"))
   let t195 = @tactics.match_mp_tac(wfp_rules())
   let t213 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @simp.rewrite_tac(@list.List([@sets.in_()]))), t195), t196), t203), t205), t207), t208), t209), t210), t211), t212)
-  lemma_2_1_c.set(@tactics.prove(@term_syntax.parse_term("(∀ M : Multiset[A], ∀ b : A, (op_lt_lt : (A, A) -> Bool)(b, (a : A)) && IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(b)), WFP(morder(op_lt_lt)))) && IN((M0 : Multiset[A]), WFP(morder(op_lt_lt))) && (∀ M : Multiset[A], morder(op_lt_lt, M, M0) → IN(munion(M, msing(a)), WFP(morder(op_lt_lt)))) → IN(munion(M0, msing(a)), WFP(morder(op_lt_lt)))"), t213))
+  thm_store.set("LEMMA_2_1", @tactics.prove(@term_syntax.parse_term("(∀ M : Multiset[A], ∀ b : A, (op_lt_lt : (A, A) -> Bool)(b, (a : A)) && IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(b)), WFP(morder(op_lt_lt)))) && IN((M0 : Multiset[A]), WFP(morder(op_lt_lt))) && (∀ M : Multiset[A], morder(op_lt_lt, M, M0) → IN(munion(M, msing(a)), WFP(morder(op_lt_lt)))) → IN(munion(M0, msing(a)), WFP(morder(op_lt_lt)))"), t213))
 }
-
-///|
-let lemma_2_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_2_1")
 
 ///|
 /// `LEMMA_2_1`
 pub fn lemma_2_1() -> @kernel.Thm {
-  lemma_2_1_c.get()
+  thm_store.get("LEMMA_2_1")
 }
 
 ///|
@@ -824,16 +716,13 @@ fn step_40() -> Unit raise {
   let t215 = @tactics.match_mp_tac(lemma_2_1())
   let t214 = @tactics.repeat_tac(@tactics.strip_tac)
   let t217 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.strip_tac, @tactics.match_mp_tac(wfp_part_induct())), t214), t215), t216)
-  lemma_2_2_c.set(@tactics.prove(@term_syntax.parse_term("(∀ M : Multiset[_], ∀ b : _, (op_lt_lt : (_, _) -> Bool)(b, (a : _)) && IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(b)), WFP(morder(op_lt_lt)))) → (∀ M : Multiset[_], IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(a)), WFP(morder(op_lt_lt))))"), t217))
+  thm_store.set("LEMMA_2_2", @tactics.prove(@term_syntax.parse_term("(∀ M : Multiset[_], ∀ b : _, (op_lt_lt : (_, _) -> Bool)(b, (a : _)) && IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(b)), WFP(morder(op_lt_lt)))) → (∀ M : Multiset[_], IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(a)), WFP(morder(op_lt_lt))))"), t217))
 }
-
-///|
-let lemma_2_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_2_2")
 
 ///|
 /// `LEMMA_2_2`
 pub fn lemma_2_2() -> @kernel.Thm {
-  lemma_2_2_c.get()
+  thm_store.get("LEMMA_2_2")
 }
 
 ///|
@@ -842,16 +731,13 @@ fn step_41() -> Unit raise {
   let t219 = @meson.meson_tac(@list.List([lemma_2_2()]))
   let t218 = @tactics.disch_then(@tactics.match_mp_tac)
   let t220 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@wf.wf_ind()])), t218), t219)
-  lemma_2_3_c.set(@tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (_, _) -> Bool)) → (∀ a : _, ∀ M : Multiset[_], IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(a)), WFP(morder(op_lt_lt))))"), t220))
+  thm_store.set("LEMMA_2_3", @tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (_, _) -> Bool)) → (∀ a : _, ∀ M : Multiset[_], IN(M, WFP(morder(op_lt_lt))) → IN(munion(M, msing(a)), WFP(morder(op_lt_lt))))"), t220))
 }
-
-///|
-let lemma_2_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_2_3")
 
 ///|
 /// `LEMMA_2_3`
 pub fn lemma_2_3() -> @kernel.Thm {
-  lemma_2_3_c.get()
+  thm_store.get("LEMMA_2_3")
 }
 
 ///|
@@ -862,32 +748,26 @@ fn step_42() -> Unit raise {
   let t221 = @tactics.match_mp_tac(wfp_rules())
   let t224 = @list.List([@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_()])), t221), t222), t223])
   let t225 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.disch_tac, @tactics.match_mp_tac(multiset_induct())), @tactics.conj_tac), t224)
-  lemma_2_4_c.set(@tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (_, _) -> Bool)) → (∀ M : Multiset[_], IN(M, WFP(morder(op_lt_lt))))"), t225))
+  thm_store.set("LEMMA_2_4", @tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (_, _) -> Bool)) → (∀ M : Multiset[_], IN(M, WFP(morder(op_lt_lt))))"), t225))
 }
-
-///|
-let lemma_2_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEMMA_2_4")
 
 ///|
 /// `LEMMA_2_4`
 pub fn lemma_2_4() -> @kernel.Thm {
-  lemma_2_4_c.get()
+  thm_store.get("LEMMA_2_4")
 }
 
 ///|
 /// MORDER_WF
 fn step_43() -> Unit raise {
   let t226 = @simp.simp_tac(@list.List([wfp_wf(), @sets.extension(), @sets.in_univ(), lemma_2_4()]))
-  morder_wf_c.set(@tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (_, _) -> Bool)) → WF(morder(op_lt_lt))"), t226))
+  thm_store.set("MORDER_WF", @tactics.prove(@term_syntax.parse_term("WF((op_lt_lt : (_, _) -> Bool)) → WF(morder(op_lt_lt))"), t226))
 }
-
-///|
-let morder_wf_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MORDER_WF")
 
 ///|
 /// `MORDER_WF`
 pub fn morder_wf() -> @kernel.Thm {
-  morder_wf_c.get()
+  thm_store.get("MORDER_WF")
 }
 
 ///|

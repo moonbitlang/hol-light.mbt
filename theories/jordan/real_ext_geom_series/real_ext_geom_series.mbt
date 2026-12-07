@@ -1,6 +1,9 @@
 // Translated from upstream Jordan/real_ext_geom_series.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Jordan/real_ext_geom_series")
+
+///|
 /// Jordan/real_ext_geom_series.ml:2
 fn step_1() -> Unit raise {
   @parse_ext_override_interface.prioritize_real(())
@@ -22,16 +25,13 @@ pub fn try_rule(x1 : (@kernel.Thm) -> @kernel.Thm raise, x2 : @kernel.Thm) -> @k
 /// REAL_MUL_RTIMES
 fn step_2() -> Unit raise {
   let t3 = @meson.meson_tac(@list.List([@real.real_eq_mul_rcancel()]))
-  real_mul_rtimes_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ x : Real, ∀ a : Real, ∀ b : Real, (!(x == real_of_num(0)) → a * x == b * x) && !(x == real_of_num(0)) → a == b"), t3))
+  thm_store.set("REAL_MUL_RTIMES", @tactics_refine.prove(@term_syntax.parse_term("∀ x : Real, ∀ a : Real, ∀ b : Real, (!(x == real_of_num(0)) → a * x == b * x) && !(x == real_of_num(0)) → a == b"), t3))
 }
-
-///|
-let real_mul_rtimes_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REAL_MUL_RTIMES")
 
 ///|
 /// `REAL_MUL_RTIMES`
 pub fn real_mul_rtimes() -> @kernel.Thm {
-  real_mul_rtimes_c.get()
+  thm_store.get("REAL_MUL_RTIMES")
 }
 
 ///|
@@ -54,16 +54,13 @@ fn step_3() -> Unit raise {
   let t16 = @list.List([@tactics.all_tac, @tactics.then_tac(@tactics.undisch_tac(@term_syntax.parse_term("!((x : Real) == real_of_num(1))")), t15)])
   let tac3 : ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.match_mp_tac(@bool.spec(@term_syntax.parse_term("real_of_num(1) - (x : Real)"), real_mul_rtimes())), @tactics.conj_tac), t16), t17), t18), @tactics.disch_tac), t19), t20)
   let t21 = @tactics.then_tac(@tactics.then_tac(tac1, tac2), tac3)
-  geometric_sum_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ x : Real, !(x == real_of_num(1)) → sum((m, n), (k : Num) => pow(x, k)) == (pow(x, m) - pow(x, m + n)) / (real_of_num(1) - x)"), t21))
+  thm_store.set("GEOMETRIC_SUM", @tactics_refine.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ x : Real, !(x == real_of_num(1)) → sum((m, n), (k : Num) => pow(x, k)) == (pow(x, m) - pow(x, m + n)) / (real_of_num(1) - x)"), t21))
 }
-
-///|
-let geometric_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GEOMETRIC_SUM")
 
 ///|
 /// `GEOMETRIC_SUM`
 pub fn geometric_sum() -> @kernel.Thm {
-  geometric_sum_c.get()
+  thm_store.get("GEOMETRIC_SUM")
 }
 
 ///|

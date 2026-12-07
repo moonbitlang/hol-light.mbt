@@ -1,6 +1,9 @@
 // Translated from upstream Rqe/rqe_num.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Rqe/rqe_num")
+
+///|
 /// neq
 fn step_1() -> Unit raise {
   neq_c.set(@term_syntax.parse_term("(op_eq : (Num, Num) -> Bool)"))
@@ -153,31 +156,25 @@ pub fn odd_tm_v1() -> @kernel.Term {
 ///|
 /// nmax
 fn step_11() -> Unit raise {
-  nmax_c.set(@pair.new_definition(@term_syntax.parse_term("(nmax : (Num, Num) -> Num)((n : Num), (m : Num)) == (if n <= m { m } else { n })")))
+  thm_store.set("nmax", @pair.new_definition(@term_syntax.parse_term("(nmax : (Num, Num) -> Num)((n : Num), (m : Num)) == (if n <= m { m } else { n })")))
 }
-
-///|
-let nmax_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nmax")
 
 ///|
 /// `nmax`
 pub fn nmax() -> @kernel.Thm {
-  nmax_c.get()
+  thm_store.get("nmax")
 }
 
 ///|
 /// SUC_1
 fn step_12() -> Unit raise {
-  suc_1_c.set(@tactics.prove(@term_syntax.parse_term("1 + (x : Num) == SUC(x)"), @int.arith_tac))
+  thm_store.set("SUC_1", @tactics.prove(@term_syntax.parse_term("1 + (x : Num) == SUC(x)"), @int.arith_tac))
 }
-
-///|
-let suc_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUC_1")
 
 ///|
 /// `SUC_1`
 pub fn suc_1() -> @kernel.Thm {
-  suc_1_c.get()
+  thm_store.get("SUC_1")
 }
 
 ///|

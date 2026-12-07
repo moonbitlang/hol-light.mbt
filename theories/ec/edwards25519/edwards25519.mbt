@@ -1,6 +1,9 @@
 // Translated from upstream EC/edwards25519.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("EC/edwards25519")
+
+///|
 /// EC/edwards25519.ml:9
 fn step_1() -> Unit {
   @computegroup.add_curve(@edwards.edwards_curve())
@@ -27,138 +30,111 @@ fn step_4() -> Unit {
 ///|
 /// p_25519
 fn step_5() -> Unit raise {
-  p_25519_c.set(@define.define_(@term_syntax.parse_term("(p_25519 : Num) == 57896044618658097711785492504343953926634992332820282019728792003956564819949")))
+  thm_store.set("p_25519", @define.define_(@term_syntax.parse_term("(p_25519 : Num) == 57896044618658097711785492504343953926634992332820282019728792003956564819949")))
 }
-
-///|
-let p_25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("p_25519")
 
 ///|
 /// `p_25519`
 pub fn p_25519() -> @kernel.Thm {
-  p_25519_c.get()
+  thm_store.get("p_25519")
 }
 
 ///|
 /// n_25519
 fn step_6() -> Unit raise {
-  n_25519_c.set(@define.define_(@term_syntax.parse_term("(n_25519 : Num) == 7237005577332262213973186563042994240857116359379907606001950938285454250989")))
+  thm_store.set("n_25519", @define.define_(@term_syntax.parse_term("(n_25519 : Num) == 7237005577332262213973186563042994240857116359379907606001950938285454250989")))
 }
-
-///|
-let n_25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("n_25519")
 
 ///|
 /// `n_25519`
 pub fn n_25519() -> @kernel.Thm {
-  n_25519_c.get()
+  thm_store.get("n_25519")
 }
 
 ///|
 /// e_25519
 fn step_7() -> Unit raise {
-  e_25519_c.set(@define.define_(@term_syntax.parse_term("(e_25519 : Num) == 57896044618658097711785492504343953926634992332820282019728792003956564819948")))
+  thm_store.set("e_25519", @define.define_(@term_syntax.parse_term("(e_25519 : Num) == 57896044618658097711785492504343953926634992332820282019728792003956564819948")))
 }
-
-///|
-let e_25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("e_25519")
 
 ///|
 /// `e_25519`
 pub fn e_25519() -> @kernel.Thm {
-  e_25519_c.get()
+  thm_store.get("e_25519")
 }
 
 ///|
 /// d_25519
 fn step_8() -> Unit raise {
-  d_25519_c.set(@define.define_(@term_syntax.parse_term("(d_25519 : Num) == 37095705934669439343138083508754565189542113879843219016388785533085940283555")))
+  thm_store.set("d_25519", @define.define_(@term_syntax.parse_term("(d_25519 : Num) == 37095705934669439343138083508754565189542113879843219016388785533085940283555")))
 }
-
-///|
-let d_25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("d_25519")
 
 ///|
 /// `d_25519`
 pub fn d_25519() -> @kernel.Thm {
-  d_25519_c.get()
+  thm_store.get("d_25519")
 }
 
 ///|
 /// E_25519
 fn step_9() -> Unit raise {
-  e_25519_v1_c.set(@define.define_(@term_syntax.parse_term("(E_25519 : (Int, Int)) == (int_of_num(15112221349535400772501151409588531511454012693041857206046113283949847762202), int_of_num(46316835694926478169428394003475163141307993866256225615783033603165251855960))")))
+  thm_store.set("E_25519", @define.define_(@term_syntax.parse_term("(E_25519 : (Int, Int)) == (int_of_num(15112221349535400772501151409588531511454012693041857206046113283949847762202), int_of_num(46316835694926478169428394003475163141307993866256225615783033603165251855960))")))
 }
-
-///|
-let e_25519_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("E_25519")
 
 ///|
 /// `E_25519`
 pub fn e_25519_v1() -> @kernel.Thm {
-  e_25519_v1_c.get()
+  thm_store.get("E_25519")
 }
 
 ///|
 /// EE_25519
 fn step_10() -> Unit raise {
-  ee_25519_c.set(@define.define_(@term_syntax.parse_term("(EE_25519 : (Int, Int)) == (int_of_num(31673755162551823185009131889882229316567966938545344397180697279978689160235), int_of_num(44332021396607921014542692927380285321101622747762054416338596910403709737434))")))
+  thm_store.set("EE_25519", @define.define_(@term_syntax.parse_term("(EE_25519 : (Int, Int)) == (int_of_num(31673755162551823185009131889882229316567966938545344397180697279978689160235), int_of_num(44332021396607921014542692927380285321101622747762054416338596910403709737434))")))
 }
-
-///|
-let ee_25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EE_25519")
 
 ///|
 /// `EE_25519`
 pub fn ee_25519() -> @kernel.Thm {
-  ee_25519_c.get()
+  thm_store.get("EE_25519")
 }
 
 ///|
 /// edwards25519
 fn step_11() -> Unit raise {
-  edwards25519_c.set(@define.define_(@term_syntax.parse_term("(edwards25519 : (Ring[Int], Int, Int)) == (integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))")))
+  thm_store.set("edwards25519", @define.define_(@term_syntax.parse_term("(edwards25519 : (Ring[Int], Int, Int)) == (integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))")))
 }
-
-///|
-let edwards25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards25519")
 
 ///|
 /// `edwards25519`
 pub fn edwards25519() -> @kernel.Thm {
-  edwards25519_c.get()
+  thm_store.get("edwards25519")
 }
 
 ///|
 /// P_25519
 fn step_12() -> Unit raise {
   let t1 = @tactics.then_tac(@simp.rewrite_tac(@list.List([p_25519()])), @int.arith_tac)
-  p_25519_v1_c.set(@tactics.prove(@term_syntax.parse_term("p_25519 == EXP(2, 255) - 19"), t1))
+  thm_store.set("P_25519", @tactics.prove(@term_syntax.parse_term("p_25519 == EXP(2, 255) - 19"), t1))
 }
-
-///|
-let p_25519_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("P_25519")
 
 ///|
 /// `P_25519`
 pub fn p_25519_v1() -> @kernel.Thm {
-  p_25519_v1_c.get()
+  thm_store.get("P_25519")
 }
 
 ///|
 /// N_25519
 fn step_13() -> Unit raise {
   let t2 = @tactics.then_tac(@simp.rewrite_tac(@list.List([n_25519()])), @int.arith_tac)
-  n_25519_v1_c.set(@tactics.prove(@term_syntax.parse_term("n_25519 == EXP(2, 252) + 27742317777372353535851937790883648493"), t2))
+  thm_store.set("N_25519", @tactics.prove(@term_syntax.parse_term("n_25519 == EXP(2, 252) + 27742317777372353535851937790883648493"), t2))
 }
-
-///|
-let n_25519_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("N_25519")
 
 ///|
 /// `N_25519`
 pub fn n_25519_v1() -> @kernel.Thm {
-  n_25519_v1_c.get()
+  thm_store.get("N_25519")
 }
 
 ///|
@@ -171,16 +147,13 @@ fn step_14() -> Unit raise {
     }
   })(@pocklington.prime_rule(@list.List(["2", "3", "5", "7", "11", "13", "17", "19", "23", "29", "31", "37", "41", "43", "47", "53", "59", "83", "97", "103", "107", "127", "131", "173", "223", "239", "353", "419", "479", "487", "991", "1723", "2437", "3727", "4153", "9463", "32573", "37853", "57467", "65147", "75707", "132049", "430751", "569003", "1923133", "8574133", "2773320623", "72106336199", "1919519569386763", "31757755568855353", "75445702479781427272750846543864801", "74058212732561358302231226437062788676166966415465897661863160754340907", "57896044618658097711785492504343953926634992332820282019728792003956564819949"])))
   let t7 = @tactics.then_tac(@simp.rewrite_tac(@list.List([p_25519()])), t6)
-  prime_p25519_c.set(@tactics.prove(@term_syntax.parse_term("prime(p_25519)"), t7))
+  thm_store.set("PRIME_P25519", @tactics.prove(@term_syntax.parse_term("prime(p_25519)"), t7))
 }
-
-///|
-let prime_p25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_P25519")
 
 ///|
 /// `PRIME_P25519`
 pub fn prime_p25519() -> @kernel.Thm {
-  prime_p25519_c.get()
+  thm_store.get("PRIME_P25519")
 }
 
 ///|
@@ -193,31 +166,25 @@ fn step_15() -> Unit raise {
     }
   })(@pocklington.prime_rule(@list.List(["2", "3", "5", "7", "11", "13", "17", "19", "23", "41", "43", "47", "67", "73", "79", "113", "269", "307", "1361", "1723", "2551", "2851", "2939", "3797", "5879", "17231", "22111", "30703", "34123", "41081", "82163", "132667", "137849", "409477", "531581", "1224481", "14741173", "58964693", "292386187", "213441916511", "1257559732178653", "4434155615661930479", "3044861653679985063343", "172054593956031949258510691", "198211423230930754013084525763697", "19757330305831588566944191468367130476339", "276602624281642239937218680557139826668747", "7237005577332262213973186563042994240857116359379907606001950938285454250989"])))
   let t12 = @tactics.then_tac(@simp.rewrite_tac(@list.List([n_25519()])), t11)
-  prime_n25519_c.set(@tactics.prove(@term_syntax.parse_term("prime(n_25519)"), t12))
+  thm_store.set("PRIME_N25519", @tactics.prove(@term_syntax.parse_term("prime(n_25519)"), t12))
 }
-
-///|
-let prime_n25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_N25519")
 
 ///|
 /// `PRIME_N25519`
 pub fn prime_n25519() -> @kernel.Thm {
-  prime_n25519_c.get()
+  thm_store.get("PRIME_N25519")
 }
 
 ///|
 /// edwards25519_group
 fn step_16() -> Unit raise {
-  edwards25519_group_c.set(@define.define_(@term_syntax.parse_term("(edwards25519_group : Group[(Int, Int)]) == edwards_group((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519)))")))
+  thm_store.set("edwards25519_group", @define.define_(@term_syntax.parse_term("(edwards25519_group : Group[(Int, Int)]) == edwards_group((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519)))")))
 }
-
-///|
-let edwards25519_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("edwards25519_group")
 
 ///|
 /// `edwards25519_group`
 pub fn edwards25519_group() -> @kernel.Thm {
-  edwards25519_group_c.get()
+  thm_store.get("edwards25519_group")
 }
 
 ///|
@@ -231,16 +198,13 @@ fn step_17() -> Unit raise {
   let t14 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t13 = @simp.simp_tac(@list.List([@ringtheory.integer_mod_ring_v1(), @int.int_of_num_eq(), e_25519(), d_25519(), p_25519()]))
   let t20 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@edwards.edwards_nonsingular(), @misc.integer_mod_ring_root_exists()])), t13), t14), t15), t16), t17), t18), t19)
-  edwards_nonsingular_25519_c.set(@tactics.prove(@term_syntax.parse_term("edwards_nonsingular((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519)))"), t20))
+  thm_store.set("EDWARDS_NONSINGULAR_25519", @tactics.prove(@term_syntax.parse_term("edwards_nonsingular((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519)))"), t20))
 }
-
-///|
-let edwards_nonsingular_25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS_NONSINGULAR_25519")
 
 ///|
 /// `EDWARDS_NONSINGULAR_25519`
 pub fn edwards_nonsingular_25519() -> @kernel.Thm {
-  edwards_nonsingular_25519_c.get()
+  thm_store.get("EDWARDS_NONSINGULAR_25519")
 }
 
 ///|
@@ -253,16 +217,13 @@ fn step_18() -> Unit raise {
   let t22 = @simp.rewrite_tac(@list.List([edwards_nonsingular_25519()]))
   let t21 = @tactics.match_mp_tac(@edwards.edwards_group_v1())
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([edwards25519_group()])), t21), t22), t23), t24), t25), t26)
-  edwards25519_group_v1_c.set(@tactics.prove(@term_syntax.parse_term("group_carrier(edwards25519_group) == edwards_curve((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))) && group_id(edwards25519_group) == edwards_0((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))) && group_inv(edwards25519_group) == edwards_neg((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))) && group_mul(edwards25519_group) == edwards_add((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519)))"), t27))
+  thm_store.set("EDWARDS25519_GROUP", @tactics.prove(@term_syntax.parse_term("group_carrier(edwards25519_group) == edwards_curve((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))) && group_id(edwards25519_group) == edwards_0((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))) && group_inv(edwards25519_group) == edwards_neg((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519))) && group_mul(edwards25519_group) == edwards_add((integer_mod_ring(p_25519), int_of_num(e_25519), int_of_num(d_25519)))"), t27))
 }
-
-///|
-let edwards25519_group_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EDWARDS25519_GROUP")
 
 ///|
 /// `EDWARDS25519_GROUP`
 pub fn edwards25519_group_v1() -> @kernel.Thm {
-  edwards25519_group_v1_c.get()
+  thm_store.get("EDWARDS25519_GROUP")
 }
 
 ///|
@@ -279,16 +240,13 @@ fn step_20() -> Unit raise {
   let t29 = @simp.rewrite_tac(@list.List([@ringtheory.finite_integer_mod_ring(), @ringtheory.field_integer_mod_ring(), prime_p25519()]))
   let t28 = @tactics.match_mp_tac(@edwards.finite_edwards_curve())
   let t32 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([edwards25519_group_v1()])), t28), t29), t30), t31)
-  finite_group_carrier_edwards25519_c.set(@tactics.prove(@term_syntax.parse_term("FINITE(group_carrier(edwards25519_group))"), t32))
+  thm_store.set("FINITE_GROUP_CARRIER_EDWARDS25519", @tactics.prove(@term_syntax.parse_term("FINITE(group_carrier(edwards25519_group))"), t32))
 }
-
-///|
-let finite_group_carrier_edwards25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_GROUP_CARRIER_EDWARDS25519")
 
 ///|
 /// `FINITE_GROUP_CARRIER_EDWARDS25519`
 pub fn finite_group_carrier_edwards25519() -> @kernel.Thm {
-  finite_group_carrier_edwards25519_c.get()
+  thm_store.get("FINITE_GROUP_CARRIER_EDWARDS25519")
 }
 
 ///|
@@ -296,16 +254,13 @@ pub fn finite_group_carrier_edwards25519() -> @kernel.Thm {
 fn step_21() -> Unit raise {
   let t33 = @tactics.conv_tac(@computegroup.ecgroup_carrier_conv)
   let t34 = @tactics.then_tac(@simp.rewrite_tac(@list.List([e_25519_v1()])), t33)
-  generator_in_group_carrier_edwards25519_c.set(@tactics.prove(@term_syntax.parse_term("IN(E_25519, group_carrier(edwards25519_group))"), t34))
+  thm_store.set("GENERATOR_IN_GROUP_CARRIER_EDWARDS25519", @tactics.prove(@term_syntax.parse_term("IN(E_25519, group_carrier(edwards25519_group))"), t34))
 }
-
-///|
-let generator_in_group_carrier_edwards25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENERATOR_IN_GROUP_CARRIER_EDWARDS25519")
 
 ///|
 /// `GENERATOR_IN_GROUP_CARRIER_EDWARDS25519`
 pub fn generator_in_group_carrier_edwards25519() -> @kernel.Thm {
-  generator_in_group_carrier_edwards25519_c.get()
+  thm_store.get("GENERATOR_IN_GROUP_CARRIER_EDWARDS25519")
 }
 
 ///|
@@ -317,16 +272,13 @@ fn step_22() -> Unit raise {
   let t36 = @simp.rewrite_tac(@list.List([@edwards.edwards_0(), @pair.pair_eq(), @ringtheory.integer_mod_ring_v1()]))
   let t35 = @simp.rewrite_tac(@list.List([e_25519_v1(), @lib.el(1, @bool.conjuncts_rule(edwards25519_group_v1()))]))
   let t40 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@grouptheory.group_element_order_unique_prime(), generator_in_group_carrier_edwards25519(), prime_n25519()])), t35), t36), t37), t38), t39), @tactics.refl_tac)
-  group_element_order_edwards25519_e25519_c.set(@tactics.prove(@term_syntax.parse_term("group_element_order(edwards25519_group, E_25519) == n_25519"), t40))
+  thm_store.set("GROUP_ELEMENT_ORDER_EDWARDS25519_E25519", @tactics.prove(@term_syntax.parse_term("group_element_order(edwards25519_group, E_25519) == n_25519"), t40))
 }
-
-///|
-let group_element_order_edwards25519_e25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ELEMENT_ORDER_EDWARDS25519_E25519")
 
 ///|
 /// `GROUP_ELEMENT_ORDER_EDWARDS25519_E25519`
 pub fn group_element_order_edwards25519_e25519() -> @kernel.Thm {
-  group_element_order_edwards25519_e25519_c.get()
+  thm_store.get("GROUP_ELEMENT_ORDER_EDWARDS25519_E25519")
 }
 
 ///|
@@ -334,16 +286,13 @@ pub fn group_element_order_edwards25519_e25519() -> @kernel.Thm {
 fn step_23() -> Unit raise {
   let t41 = @tactics.conv_tac(@computegroup.ecgroup_carrier_conv)
   let t42 = @tactics.then_tac(@simp.rewrite_tac(@list.List([ee_25519()])), t41)
-  fullgenerator_in_group_carrier_edwards25519_c.set(@tactics.prove(@term_syntax.parse_term("IN(EE_25519, group_carrier(edwards25519_group))"), t42))
+  thm_store.set("FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519", @tactics.prove(@term_syntax.parse_term("IN(EE_25519, group_carrier(edwards25519_group))"), t42))
 }
-
-///|
-let fullgenerator_in_group_carrier_edwards25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519")
 
 ///|
 /// `FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519`
 pub fn fullgenerator_in_group_carrier_edwards25519() -> @kernel.Thm {
-  fullgenerator_in_group_carrier_edwards25519_c.get()
+  thm_store.get("FULLGENERATOR_IN_GROUP_CARRIER_EDWARDS25519")
 }
 
 ///|
@@ -401,16 +350,13 @@ fn step_24() -> Unit raise {
       })(x74))
     })(x75)(x75)
   }), t76), t77), t78), @tactics.conj_tac), t83)
-  group_element_order_edwards25519_ee25519_c.set(@tactics.prove(@term_syntax.parse_term("group_element_order(edwards25519_group, EE_25519) == 8 * n_25519"), t84))
+  thm_store.set("GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519", @tactics.prove(@term_syntax.parse_term("group_element_order(edwards25519_group, EE_25519) == 8 * n_25519"), t84))
 }
-
-///|
-let group_element_order_edwards25519_ee25519_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519")
 
 ///|
 /// `GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519`
 pub fn group_element_order_edwards25519_ee25519() -> @kernel.Thm {
-  group_element_order_edwards25519_ee25519_c.get()
+  thm_store.get("GROUP_ELEMENT_ORDER_EDWARDS25519_EE25519")
 }
 
 ///|
@@ -454,16 +400,13 @@ fn step_25() -> Unit raise {
       })(x107))
     })(x108)(x108)
   }), t109), t110), t111), @int.arith_tac)
-  size_edwards25519_group_c.set(@tactics.prove(@term_syntax.parse_term("HAS_SIZE(group_carrier(edwards25519_group), 8 * n_25519)"), t112))
+  thm_store.set("SIZE_EDWARDS25519_GROUP", @tactics.prove(@term_syntax.parse_term("HAS_SIZE(group_carrier(edwards25519_group), 8 * n_25519)"), t112))
 }
-
-///|
-let size_edwards25519_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZE_EDWARDS25519_GROUP")
 
 ///|
 /// `SIZE_EDWARDS25519_GROUP`
 pub fn size_edwards25519_group() -> @kernel.Thm {
-  size_edwards25519_group_c.get()
+  thm_store.get("SIZE_EDWARDS25519_GROUP")
 }
 
 ///|
@@ -471,48 +414,39 @@ pub fn size_edwards25519_group() -> @kernel.Thm {
 fn step_26() -> Unit raise {
   let t113 = @simp.rewrite_tac(@list.List([group_element_order_edwards25519_ee25519(), @simp.rewrite_rule(@list.List([@sets.has_size()]))(size_edwards25519_group())]))
   let t114 = @tactics.then_tac(@simp.simp_tac(@list.List([@grouptheory.subgroup_generated_element_order(), fullgenerator_in_group_carrier_edwards25519(), finite_group_carrier_edwards25519()])), t113)
-  generated_edwards25519_group_c.set(@tactics.prove(@term_syntax.parse_term("subgroup_generated(edwards25519_group, {EE_25519}) == edwards25519_group"), t114))
+  thm_store.set("GENERATED_EDWARDS25519_GROUP", @tactics.prove(@term_syntax.parse_term("subgroup_generated(edwards25519_group, {EE_25519}) == edwards25519_group"), t114))
 }
-
-///|
-let generated_edwards25519_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENERATED_EDWARDS25519_GROUP")
 
 ///|
 /// `GENERATED_EDWARDS25519_GROUP`
 pub fn generated_edwards25519_group() -> @kernel.Thm {
-  generated_edwards25519_group_c.get()
+  thm_store.get("GENERATED_EDWARDS25519_GROUP")
 }
 
 ///|
 /// CYCLIC_EDWARDS25519_GROUP
 fn step_27() -> Unit raise {
   let t115 = @meson.meson_tac(@list.List([@grouptheory.cyclic_group_alt(), generated_edwards25519_group()]))
-  cyclic_edwards25519_group_c.set(@tactics.prove(@term_syntax.parse_term("cyclic_group(edwards25519_group)"), t115))
+  thm_store.set("CYCLIC_EDWARDS25519_GROUP", @tactics.prove(@term_syntax.parse_term("cyclic_group(edwards25519_group)"), t115))
 }
-
-///|
-let cyclic_edwards25519_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CYCLIC_EDWARDS25519_GROUP")
 
 ///|
 /// `CYCLIC_EDWARDS25519_GROUP`
 pub fn cyclic_edwards25519_group() -> @kernel.Thm {
-  cyclic_edwards25519_group_c.get()
+  thm_store.get("CYCLIC_EDWARDS25519_GROUP")
 }
 
 ///|
 /// ABELIAN_EDWARDS25519_GROUP
 fn step_28() -> Unit raise {
   let t116 = @meson.meson_tac(@list.List([cyclic_edwards25519_group(), @grouptheory.cyclic_imp_abelian_group()]))
-  abelian_edwards25519_group_c.set(@tactics.prove(@term_syntax.parse_term("abelian_group(edwards25519_group)"), t116))
+  thm_store.set("ABELIAN_EDWARDS25519_GROUP", @tactics.prove(@term_syntax.parse_term("abelian_group(edwards25519_group)"), t116))
 }
-
-///|
-let abelian_edwards25519_group_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABELIAN_EDWARDS25519_GROUP")
 
 ///|
 /// `ABELIAN_EDWARDS25519_GROUP`
 pub fn abelian_edwards25519_group() -> @kernel.Thm {
-  abelian_edwards25519_group_c.get()
+  thm_store.get("ABELIAN_EDWARDS25519_GROUP")
 }
 
 ///|

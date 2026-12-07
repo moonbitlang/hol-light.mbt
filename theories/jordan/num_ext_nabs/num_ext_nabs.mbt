@@ -1,6 +1,9 @@
 // Translated from upstream Jordan/num_ext_nabs.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Jordan/num_ext_nabs")
+
+///|
 /// Jordan/num_ext_nabs.ml:1
 fn step_1() -> Unit raise {
   @parse_ext_override_interface.unambiguous_interface(())
@@ -12,16 +15,13 @@ fn step_2() -> Unit raise {
   let t2 = @meson.meson_tac(@list.List([]))
   let t1 = @tactics.exists_tac(@term_syntax.parse_term("(u : Num)"))
   let t3 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.is_int()])), @tactics.gen_tac), t1), t2)
-  int_num_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ u : Num, integer(real_of_num(u))"), t3))
+  thm_store.set("INT_NUM", @tactics_refine.prove(@term_syntax.parse_term("∀ u : Num, integer(real_of_num(u))"), t3))
 }
-
-///|
-let int_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_NUM")
 
 ///|
 /// `INT_NUM`
 pub fn int_num() -> @kernel.Thm {
-  int_num_c.get()
+  thm_store.get("INT_NUM")
 }
 
 ///|
@@ -29,32 +29,26 @@ pub fn int_num() -> @kernel.Thm {
 fn step_3() -> Unit raise {
   let t4 = @meson.meson_tac(@list.List([int_num(), @int.int_rep()]))
   let t5 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.int_of_num()])), @tactics.gen_tac), t4)
-  int_num_real_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ u : Num, real_of_int(int_of_num(u)) == real_of_num(u)"), t5))
+  thm_store.set("INT_NUM_REAL", @tactics_refine.prove(@term_syntax.parse_term("∀ u : Num, real_of_int(int_of_num(u)) == real_of_num(u)"), t5))
 }
-
-///|
-let int_num_real_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_NUM_REAL")
 
 ///|
 /// `INT_NUM_REAL`
 pub fn int_num_real() -> @kernel.Thm {
-  int_num_real_c.get()
+  thm_store.get("INT_NUM_REAL")
 }
 
 ///|
 /// INT_IS_INT
 fn step_4() -> Unit raise {
   let t6 = @simp.rewrite_tac(@list.List([@int.int_rep(), @int.int_abstr()]))
-  int_is_int_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, integer(real_of_int(a))"), t6))
+  thm_store.set("INT_IS_INT", @tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, integer(real_of_int(a))"), t6))
 }
-
-///|
-let int_is_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_IS_INT")
 
 ///|
 /// `INT_IS_INT`
 pub fn int_is_int() -> @kernel.Thm {
-  int_is_int_c.get()
+  thm_store.get("INT_IS_INT")
 }
 
 ///|
@@ -65,16 +59,13 @@ fn step_5() -> Unit raise {
   let t8 = @simp.rewrite_tac(@list.List([@int.int_of_num()]))
   let t7 = @tactics.repeat_tac(@tactics.gen_tac)
   let t12 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.int_eq()])), t7), t8), t9), (x10 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @tactics_ext.undisch_el_tac(0L, x10)), t11)
-  int_of_num_dest_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, ∀ n : Num, (real_of_int(a) == real_of_num(n)) == (a == int_of_num(n))"), t12))
+  thm_store.set("INT_OF_NUM_DEST", @tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, ∀ n : Num, (real_of_int(a) == real_of_num(n)) == (a == int_of_num(n))"), t12))
 }
-
-///|
-let int_of_num_dest_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_OF_NUM_DEST")
 
 ///|
 /// `INT_OF_NUM_DEST`
 pub fn int_of_num_dest() -> @kernel.Thm {
-  int_of_num_dest_c.get()
+  thm_store.get("INT_OF_NUM_DEST")
 }
 
 ///|
@@ -94,16 +85,13 @@ fn step_6() -> Unit raise {
   let t13 = @bool.spec(@term_syntax.parse_term("(a : Int)"), int_is_int())
   let tt = @simp.rewrite_rule(@list.List([@int.is_int()]))(t13)
   let t26 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.choose_tac(tt)), t14), t25)
-  int_rep_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, ∃ n : Num, ∃ m : Num, a == int_of_num(n) - int_of_num(m)"), t26))
+  thm_store.set("INT_REP", @tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, ∃ n : Num, ∃ m : Num, a == int_of_num(n) - int_of_num(m)"), t26))
 }
-
-///|
-let int_rep_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_REP")
 
 ///|
 /// `INT_REP`
 pub fn int_rep() -> @kernel.Thm {
-  int_rep_c.get()
+  thm_store.get("INT_REP")
 }
 
 ///|
@@ -121,31 +109,25 @@ fn step_7() -> Unit raise {
   let t27 = @bool.spec(@term_syntax.parse_term("(a : Int)"), int_is_int())
   let tt = @simp.rewrite_rule(@list.List([@int.is_int()]))(t27)
   let t40 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.choose_tac(tt)), t28), t39)
-  int_rep2_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, ∃ n : Num, a == int_of_num(n) || a == -int_of_num(n)"), t40))
+  thm_store.set("INT_REP2", @tactics_refine.prove(@term_syntax.parse_term("∀ a : Int, ∃ n : Num, a == int_of_num(n) || a == -int_of_num(n)"), t40))
 }
-
-///|
-let int_rep2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_REP2")
 
 ///|
 /// `INT_REP2`
 pub fn int_rep2() -> @kernel.Thm {
-  int_rep2_c.get()
+  thm_store.get("INT_REP2")
 }
 
 ///|
 /// nabs
 fn step_8() -> Unit raise {
-  nabs_c.set(@pair.new_definition(@term_syntax.parse_term("(nabs : (Int) -> Num)((n : Int)) == select((u : Num) => n == int_of_num(u) || n == -int_of_num(u))")))
+  thm_store.set("nabs", @pair.new_definition(@term_syntax.parse_term("(nabs : (Int) -> Num)((n : Int)) == select((u : Num) => n == int_of_num(u) || n == -int_of_num(u))")))
 }
-
-///|
-let nabs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nabs")
 
 ///|
 /// `nabs`
 pub fn nabs() -> @kernel.Thm {
-  nabs_c.get()
+  thm_store.get("nabs")
 }
 
 ///|
@@ -163,16 +145,13 @@ fn step_9() -> Unit raise {
   let t42 = @tactics.then_tac(@tactics.gen_tac, @tactics.beta_tac)
   let t41 = @tactics.match_mp_tac(@class.select_unique())
   let t51 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([nabs()]))), t41), t42), @tactics.eq_tac), t44), @tactics.conj_tac), t48), t49), t50)
-  nabs_pos_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ u : Num, nabs(int_of_num(u)) == u"), t51))
+  thm_store.set("NABS_POS", @tactics_refine.prove(@term_syntax.parse_term("∀ u : Num, nabs(int_of_num(u)) == u"), t51))
 }
-
-///|
-let nabs_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NABS_POS")
 
 ///|
 /// `NABS_POS`
 pub fn nabs_pos() -> @kernel.Thm {
-  nabs_pos_c.get()
+  thm_store.get("NABS_POS")
 }
 
 ///|
@@ -190,16 +169,13 @@ fn step_10() -> Unit raise {
   let t53 = @tactics.then_tac(@tactics.gen_tac, @tactics.beta_tac)
   let t52 = @tactics.match_mp_tac(@class.select_unique())
   let t62 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([nabs()]))), t52), t53), @tactics.eq_tac), t55), @tactics.conj_tac), t59), t60), t61)
-  nabs_neg_c.set(@tactics_refine.prove(@term_syntax.parse_term("∀ n : Num, nabs(-int_of_num(n)) == n"), t62))
+  thm_store.set("NABS_NEG", @tactics_refine.prove(@term_syntax.parse_term("∀ n : Num, nabs(-int_of_num(n)) == n"), t62))
 }
-
-///|
-let nabs_neg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NABS_NEG")
 
 ///|
 /// `NABS_NEG`
 pub fn nabs_neg() -> @kernel.Thm {
-  nabs_neg_c.get()
+  thm_store.get("NABS_NEG")
 }
 
 ///|

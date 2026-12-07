@@ -1,63 +1,54 @@
 // Translated from upstream Tutorial/Recursive_definitions.ml; edit this file directly.
 
 ///|
-/// fib
-fn step_1() -> Unit raise {
-  fib_c.set(@define.define_(@term_syntax.parse_term("(fib : (Num) -> Num)((n : Num)) == (if n == 0 || n == 1 { 1 } else { fib(n - 1) + fib(n - 2) })")))
-}
+let thm_store : @theory.Store = @theory.store("Tutorial/Recursive_definitions")
 
 ///|
-let fib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fib")
+/// fib
+fn step_1() -> Unit raise {
+  thm_store.set("fib", @define.define_(@term_syntax.parse_term("(fib : (Num) -> Num)((n : Num)) == (if n == 0 || n == 1 { 1 } else { fib(n - 1) + fib(n - 2) })")))
+}
 
 ///|
 /// `fib`
 pub fn fib() -> @kernel.Thm {
-  fib_c.get()
+  thm_store.get("fib")
 }
 
 ///|
 /// fib2
 fn step_2() -> Unit raise {
-  fib2_c.set(@define.define_(@term_syntax.parse_term("(fib2 : (Num) -> Num)(0) == 1 && fib2(1) == 1 && fib2((n : Num) + 2) == fib2(n) + fib2(n + 1)")))
+  thm_store.set("fib2", @define.define_(@term_syntax.parse_term("(fib2 : (Num) -> Num)(0) == 1 && fib2(1) == 1 && fib2((n : Num) + 2) == fib2(n) + fib2(n + 1)")))
 }
-
-///|
-let fib2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fib2")
 
 ///|
 /// `fib2`
 pub fn fib2() -> @kernel.Thm {
-  fib2_c.get()
+  thm_store.get("fib2")
 }
 
 ///|
 /// halve
 fn step_3() -> Unit raise {
-  halve_c.set(@define.define_(@term_syntax.parse_term("(halve : (Num) -> Num)(2 * (n : Num)) == n")))
+  thm_store.set("halve", @define.define_(@term_syntax.parse_term("(halve : (Num) -> Num)(2 * (n : Num)) == n")))
 }
-
-///|
-let halve_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("halve")
 
 ///|
 /// `halve`
 pub fn halve() -> @kernel.Thm {
-  halve_c.get()
+  thm_store.get("halve")
 }
 
 ///|
 /// unknown
 fn step_4() -> Unit raise {
-  unknown_c.set(@define.define_(@term_syntax.parse_term("(unknown : (Num) -> _)((n : Num)) == unknown(n + 1)")))
+  thm_store.set("unknown", @define.define_(@term_syntax.parse_term("(unknown : (Num) -> _)((n : Num)) == unknown(n + 1)")))
 }
-
-///|
-let unknown_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("unknown")
 
 ///|
 /// `unknown`
 pub fn unknown() -> @kernel.Thm {
-  unknown_c.get()
+  thm_store.get("unknown")
 }
 
 ///|
@@ -69,16 +60,13 @@ fn step_5() -> Unit raise {
 ///|
 /// fusc_def
 fn step_6() -> Unit raise {
-  fusc_def_c.set(@define.define_(@term_syntax.parse_term("(fusc : (Num) -> Num)(2 * (n : Num)) == (if n == 0 { 0 } else { fusc(n) }) && fusc(2 * n + 1) == (if n == 0 { 1 } else { fusc(n) + fusc(n + 1) })")))
+  thm_store.set("fusc_def", @define.define_(@term_syntax.parse_term("(fusc : (Num) -> Num)(2 * (n : Num)) == (if n == 0 { 0 } else { fusc(n) }) && fusc(2 * n + 1) == (if n == 0 { 1 } else { fusc(n) + fusc(n + 1) })")))
 }
-
-///|
-let fusc_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fusc_def")
 
 ///|
 /// `fusc_def`
 pub fn fusc_def() -> @kernel.Thm {
-  fusc_def_c.get()
+  thm_store.get("fusc_def")
 }
 
 ///|
@@ -88,31 +76,25 @@ fn step_7() -> Unit raise {
   let t3 = @tactics.mp_tac(@kernel.inst_rule(@list.List([(@term_syntax.parse_term("0"), t2)]), fusc_def()))
   let t1 = @simp.asm_rewrite_tac(@list.List([]))
   let t4 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([fusc_def()])), @class.cond_cases_tac), t1), t3), @int.arith_tac)
-  fusc_c.set(@tactics.prove(@term_syntax.parse_term("fusc(0) == 0 && fusc(1) == 1 && fusc(2 * (n : Num)) == fusc(n) && fusc(2 * n + 1) == fusc(n) + fusc(n + 1)"), t4))
+  thm_store.set("fusc", @tactics.prove(@term_syntax.parse_term("fusc(0) == 0 && fusc(1) == 1 && fusc(2 * (n : Num)) == fusc(n) && fusc(2 * n + 1) == fusc(n) + fusc(n + 1)"), t4))
 }
-
-///|
-let fusc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("fusc")
 
 ///|
 /// `fusc`
 pub fn fusc() -> @kernel.Thm {
-  fusc_c.get()
+  thm_store.get("fusc")
 }
 
 ///|
 /// binom
 fn step_8() -> Unit raise {
-  binom_c.set(@define.define_(@term_syntax.parse_term("(∀ n : Num, (binom : ((Num, Num)) -> Num)((n, 0)) == 1) && (∀ k : Num, binom((0, SUC(k))) == 0) && (∀ n : Num, ∀ k : Num, binom((SUC(n), SUC(k))) == binom((n, SUC(k))) + binom((n, k)))")))
+  thm_store.set("binom", @define.define_(@term_syntax.parse_term("(∀ n : Num, (binom : ((Num, Num)) -> Num)((n, 0)) == 1) && (∀ k : Num, binom((0, SUC(k))) == 0) && (∀ n : Num, ∀ k : Num, binom((SUC(n), SUC(k))) == binom((n, SUC(k))) + binom((n, k)))")))
 }
-
-///|
-let binom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("binom")
 
 ///|
 /// `binom`
 pub fn binom() -> @kernel.Thm {
-  binom_c.get()
+  thm_store.get("binom")
 }
 
 ///|
@@ -121,32 +103,26 @@ fn step_9() -> Unit raise {
   let t6 = @simp.asm_simp_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(n : Num) < (k : Num) → n < SUC(k)")), @calc_num.arith()]))
   let t5 = @simp.rewrite_tac(@list.List([binom(), @calc_num.arith(), @arith.lt_suc(), @arith.lt()]))
   let t7 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @nums.induct_tac), t5), t6)
-  binom_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ k : Num, n < k → binom((n, k)) == 0"), t7))
+  thm_store.set("BINOM_LT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ k : Num, n < k → binom((n, k)) == 0"), t7))
 }
-
-///|
-let binom_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_LT")
 
 ///|
 /// `BINOM_LT`
 pub fn binom_lt() -> @kernel.Thm {
-  binom_lt_c.get()
+  thm_store.get("BINOM_LT")
 }
 
 ///|
 /// BINOM_REFL
 fn step_10() -> Unit raise {
   let t8 = @tactics.then_tac(@nums.induct_tac, @simp.asm_simp_tac(@list.List([binom(), binom_lt(), @arith.lt(), @calc_num.arith()])))
-  binom_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, n)) == 1"), t8))
+  thm_store.set("BINOM_REFL", @tactics.prove(@term_syntax.parse_term("∀ n : Num, binom((n, n)) == 1"), t8))
 }
-
-///|
-let binom_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_REFL")
 
 ///|
 /// `BINOM_REFL`
 pub fn binom_refl() -> @kernel.Thm {
-  binom_refl_c.get()
+  thm_store.get("BINOM_REFL")
 }
 
 ///|
@@ -171,16 +147,13 @@ fn step_11() -> Unit raise {
   })
   let t9 = @simp.rewrite_tac(@list.List([@arith.add_clauses(), @arith.fact(), @arith.mult_clauses(), binom()]))
   let t23 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.fact(), @arith.add_clauses(), @arith.mult_clauses(), binom_refl()]))), @nums.induct_tac), t9), t16), t20), t21), t22)
-  binom_fact_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ k : Num, FACT(n) * (FACT(k) * binom((n + k, k))) == FACT(n + k)"), t23))
+  thm_store.set("BINOM_FACT", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ k : Num, FACT(n) * (FACT(k) * binom((n + k, k))) == FACT(n + k)"), t23))
 }
-
-///|
-let binom_fact_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOM_FACT")
 
 ///|
 /// `BINOM_FACT`
 pub fn binom_fact() -> @kernel.Thm {
-  binom_fact_c.get()
+  thm_store.get("BINOM_FACT")
 }
 
 ///|
@@ -202,16 +175,13 @@ fn step_12() -> Unit raise {
   let t25 = @simp.simp_tac(@list.List([@iterate.nsum_clauses_left(), @arith.add1(), @int.arith_rule(@term_syntax.parse_term("0 <= (n : Num) + 1")), @iterate.nsum_offset()]))
   let t24 = @simp.rewrite_tac(@list.List([@iterate.nsum_sing_numseg(), binom(), @arith.sub_refl(), @arith.exp(), @arith.mult_clauses()]))
   let t39 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.asm_rewrite_tac(@list.List([@arith.exp()]))), t24), t25), t27), t28), t29), @tactics.conj_tac), t31), t33), t34), t35), t36), t37), t38)
-  binomial_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, EXP((x : Num) + (y : Num), n) == nsum(op_dot_dot(0, n), (k : Num) => binom((n, k)) * (EXP(x, k) * EXP(y, n - k)))"), t39))
+  thm_store.set("BINOMIAL_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, EXP((x : Num) + (y : Num), n) == nsum(op_dot_dot(0, n), (k : Num) => binom((n, k)) * (EXP(x, k) * EXP(y, n - k)))"), t39))
 }
-
-///|
-let binomial_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINOMIAL_THEOREM")
 
 ///|
 /// `BINOMIAL_THEOREM`
 pub fn binomial_theorem() -> @kernel.Thm {
-  binomial_theorem_c.get()
+  thm_store.get("BINOMIAL_THEOREM")
 }
 
 ///|

@@ -1,6 +1,9 @@
 // Translated from upstream Unity/mk_unity_prog.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Unity/mk_unity_prog")
+
+///|
 /// NUM
 fn step_1() -> Unit raise {
   num_c.set(@term_syntax.parse_type("Num"))
@@ -259,31 +262,25 @@ fn step_16() -> Unit raise {
 ///|
 /// VAR_EXP
 fn step_17() -> Unit raise {
-  var_exp_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_EXP : ((((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Loc) -> Val) -> T)((v : (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == FST(v)")))
+  thm_store.set("VAR_EXP", @pair.new_definition(@term_syntax.parse_term("(VAR_EXP : ((((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Loc) -> Val) -> T)((v : (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == FST(v)")))
 }
-
-///|
-let var_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_EXP")
 
 ///|
 /// `VAR_EXP`
 pub fn var_exp() -> @kernel.Thm {
-  var_exp_c.get()
+  thm_store.get("VAR_EXP")
 }
 
 ///|
 /// VAR_ASG
 fn step_18() -> Unit raise {
-  var_asg_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_ASG : ((((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == SND(v)")))
+  thm_store.set("VAR_ASG", @pair.new_definition(@term_syntax.parse_term("(VAR_ASG : ((((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == SND(v)")))
 }
-
-///|
-let var_asg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_ASG")
 
 ///|
 /// `VAR_ASG`
 pub fn var_asg() -> @kernel.Thm {
-  var_asg_c.get()
+  thm_store.get("VAR_ASG")
 }
 
 ///|
@@ -379,136 +376,109 @@ pub fn e() -> @kernel.Term {
 ///|
 /// LOC_EXP
 fn step_25() -> Unit raise {
-  loc_exp_c.set(@pair.new_definition(@term_syntax.parse_term("(LOC_EXP : (Loc, (Val) -> T, (Loc) -> Val) -> T)((loc : Loc), (ds : (Val) -> T), (s : (Loc) -> Val)) == ds(s(loc))")))
+  thm_store.set("LOC_EXP", @pair.new_definition(@term_syntax.parse_term("(LOC_EXP : (Loc, (Val) -> T, (Loc) -> Val) -> T)((loc : Loc), (ds : (Val) -> T), (s : (Loc) -> Val)) == ds(s(loc))")))
 }
-
-///|
-let loc_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOC_EXP")
 
 ///|
 /// `LOC_EXP`
 pub fn loc_exp() -> @kernel.Thm {
-  loc_exp_c.get()
+  thm_store.get("LOC_EXP")
 }
 
 ///|
 /// LOC_ASG
 fn step_26() -> Unit raise {
-  loc_asg_c.set(@pair.new_definition(@term_syntax.parse_term("(LOC_ASG : (Loc, (T) -> Val, ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((loc : Loc), (mk : (T) -> Val), (e : ((Loc) -> Val) -> T), (s0 : (Loc) -> Val), (s : (Loc) -> Val), (l : Loc)) == (if l == loc { mk(e(s0)) } else { s(l) })")))
+  thm_store.set("LOC_ASG", @pair.new_definition(@term_syntax.parse_term("(LOC_ASG : (Loc, (T) -> Val, ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((loc : Loc), (mk : (T) -> Val), (e : ((Loc) -> Val) -> T), (s0 : (Loc) -> Val), (s : (Loc) -> Val), (l : Loc)) == (if l == loc { mk(e(s0)) } else { s(l) })")))
 }
-
-///|
-let loc_asg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOC_ASG")
 
 ///|
 /// `LOC_ASG`
 pub fn loc_asg() -> @kernel.Thm {
-  loc_asg_c.get()
+  thm_store.get("LOC_ASG")
 }
 
 ///|
 /// LOC_VAR
 fn step_27() -> Unit raise {
-  loc_var_c.set(@pair.new_definition(@term_syntax.parse_term("(LOC_VAR : (Loc, (T) -> Val, (Val) -> T) -> (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((loc : Loc), (mk : (T) -> Val), (ds : (Val) -> T)) == (LOC_EXP(loc, ds), LOC_ASG(loc, mk))")))
+  thm_store.set("LOC_VAR", @pair.new_definition(@term_syntax.parse_term("(LOC_VAR : (Loc, (T) -> Val, (Val) -> T) -> (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((loc : Loc), (mk : (T) -> Val), (ds : (Val) -> T)) == (LOC_EXP(loc, ds), LOC_ASG(loc, mk))")))
 }
-
-///|
-let loc_var_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOC_VAR")
 
 ///|
 /// `LOC_VAR`
 pub fn loc_var() -> @kernel.Thm {
-  loc_var_c.get()
+  thm_store.get("LOC_VAR")
 }
 
 ///|
 /// INDEX_EXP
 fn step_28() -> Unit raise {
-  index_exp_c.set(@pair.new_definition(@term_syntax.parse_term("(INDEX_EXP : (((Loc) -> Val, I) -> T, ((Loc) -> Val) -> I, (Loc) -> Val) -> T)((a : ((Loc) -> Val, I) -> T), (i : ((Loc) -> Val) -> I), (s : (Loc) -> Val)) == a(s, i(s))")))
+  thm_store.set("INDEX_EXP", @pair.new_definition(@term_syntax.parse_term("(INDEX_EXP : (((Loc) -> Val, I) -> T, ((Loc) -> Val) -> I, (Loc) -> Val) -> T)((a : ((Loc) -> Val, I) -> T), (i : ((Loc) -> Val) -> I), (s : (Loc) -> Val)) == a(s, i(s))")))
 }
-
-///|
-let index_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INDEX_EXP")
 
 ///|
 /// `INDEX_EXP`
 pub fn index_exp() -> @kernel.Thm {
-  index_exp_c.get()
+  thm_store.get("INDEX_EXP")
 }
 
 ///|
 /// UPD_INDEX
 fn step_29() -> Unit raise {
-  upd_index_c.set(@pair.new_definition(@term_syntax.parse_term("(UPD_INDEX : (I, T, (I) -> T, I) -> T)((i : I), (c : T), (a : (I) -> T), (j : I)) == (if j == i { c } else { a(j) })")))
+  thm_store.set("UPD_INDEX", @pair.new_definition(@term_syntax.parse_term("(UPD_INDEX : (I, T, (I) -> T, I) -> T)((i : I), (c : T), (a : (I) -> T), (j : I)) == (if j == i { c } else { a(j) })")))
 }
-
-///|
-let upd_index_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UPD_INDEX")
 
 ///|
 /// `UPD_INDEX`
 pub fn upd_index() -> @kernel.Thm {
-  upd_index_c.get()
+  thm_store.get("UPD_INDEX")
 }
 
 ///|
 /// UPD_INDEX_EXP
 fn step_30() -> Unit raise {
-  upd_index_exp_c.set(@pair.new_definition(@term_syntax.parse_term("(UPD_INDEX_EXP : (I, T, ((Loc) -> Val, I) -> T, (Loc) -> Val, I) -> T)((i : I), (c : T), (a : ((Loc) -> Val, I) -> T), (s : (Loc) -> Val)) == UPD_INDEX(i, c, a(s))")))
+  thm_store.set("UPD_INDEX_EXP", @pair.new_definition(@term_syntax.parse_term("(UPD_INDEX_EXP : (I, T, ((Loc) -> Val, I) -> T, (Loc) -> Val, I) -> T)((i : I), (c : T), (a : ((Loc) -> Val, I) -> T), (s : (Loc) -> Val)) == UPD_INDEX(i, c, a(s))")))
 }
-
-///|
-let upd_index_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UPD_INDEX_EXP")
 
 ///|
 /// `UPD_INDEX_EXP`
 pub fn upd_index_exp() -> @kernel.Thm {
-  upd_index_exp_c.get()
+  thm_store.get("UPD_INDEX_EXP")
 }
 
 ///|
 /// VAR_INDEX_ASG
 fn step_31() -> Unit raise {
-  var_index_asg_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_INDEX_ASG : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> T), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_INDEX_EXP(i(s0), e(s0), VAR_EXP(v)), s0, s)")))
+  thm_store.set("VAR_INDEX_ASG", @pair.new_definition(@term_syntax.parse_term("(VAR_INDEX_ASG : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> T), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_INDEX_EXP(i(s0), e(s0), VAR_EXP(v)), s0, s)")))
 }
-
-///|
-let var_index_asg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_INDEX_ASG")
 
 ///|
 /// `VAR_INDEX_ASG`
 pub fn var_index_asg() -> @kernel.Thm {
-  var_index_asg_c.get()
+  thm_store.get("VAR_INDEX_ASG")
 }
 
 ///|
 /// VAR_INDEX_EXP
 fn step_32() -> Unit raise {
-  var_index_exp_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_INDEX_EXP : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Loc) -> Val) -> T)((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (s : (Loc) -> Val)) == VAR_EXP(v, s, i(s))")))
+  thm_store.set("VAR_INDEX_EXP", @pair.new_definition(@term_syntax.parse_term("(VAR_INDEX_EXP : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Loc) -> Val) -> T)((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (s : (Loc) -> Val)) == VAR_EXP(v, s, i(s))")))
 }
-
-///|
-let var_index_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_INDEX_EXP")
 
 ///|
 /// `VAR_INDEX_EXP`
 pub fn var_index_exp() -> @kernel.Thm {
-  var_index_exp_c.get()
+  thm_store.get("VAR_INDEX_EXP")
 }
 
 ///|
 /// VAR_INDEXVAR
 fn step_33() -> Unit raise {
-  var_indexvar_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_INDEXVAR : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (VAR_INDEX_EXP(i, v), VAR_INDEX_ASG(i, v))")))
+  thm_store.set("VAR_INDEXVAR", @pair.new_definition(@term_syntax.parse_term("(VAR_INDEXVAR : (((Loc) -> Val) -> I, (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> T, (((Loc) -> Val) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((i : ((Loc) -> Val) -> I), (v : (((Loc) -> Val, I) -> T, (((Loc) -> Val, I) -> T, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (VAR_INDEX_EXP(i, v), VAR_INDEX_ASG(i, v))")))
 }
-
-///|
-let var_indexvar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_INDEXVAR")
 
 ///|
 /// `VAR_INDEXVAR`
 pub fn var_indexvar() -> @kernel.Thm {
-  var_indexvar_c.get()
+  thm_store.get("VAR_INDEXVAR")
 }
 
 ///|
@@ -529,151 +499,121 @@ pub fn list_exp_term() -> @kernel.Term {
 ///|
 /// LIST_EXP
 fn step_35() -> Unit raise {
-  list_exp_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(list_exp_term()))
+  thm_store.set("LIST_EXP", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_exp_term()))
 }
-
-///|
-let list_exp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_EXP")
 
 ///|
 /// `LIST_EXP`
 pub fn list_exp() -> @kernel.Thm {
-  list_exp_c.get()
+  thm_store.get("LIST_EXP")
 }
 
 ///|
 /// s_FST
 fn step_36() -> Unit raise {
-  s_fst_c.set(@pair.new_definition(@term_syntax.parse_term("(s_FST : ((Sta) -> (A, B), Sta) -> A)((e : (Sta) -> (A, B)), (s : Sta)) == FST(e(s))")))
+  thm_store.set("s_FST", @pair.new_definition(@term_syntax.parse_term("(s_FST : ((Sta) -> (A, B), Sta) -> A)((e : (Sta) -> (A, B)), (s : Sta)) == FST(e(s))")))
 }
-
-///|
-let s_fst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("s_FST")
 
 ///|
 /// `s_FST`
 pub fn s_fst() -> @kernel.Thm {
-  s_fst_c.get()
+  thm_store.get("s_FST")
 }
 
 ///|
 /// s_SND
 fn step_37() -> Unit raise {
-  s_snd_c.set(@pair.new_definition(@term_syntax.parse_term("(s_SND : ((Sta) -> (A, B), Sta) -> B)((e : (Sta) -> (A, B)), (s : Sta)) == SND(e(s))")))
+  thm_store.set("s_SND", @pair.new_definition(@term_syntax.parse_term("(s_SND : ((Sta) -> (A, B), Sta) -> B)((e : (Sta) -> (A, B)), (s : Sta)) == SND(e(s))")))
 }
-
-///|
-let s_snd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("s_SND")
 
 ///|
 /// `s_SND`
 pub fn s_snd() -> @kernel.Thm {
-  s_snd_c.get()
+  thm_store.get("s_SND")
 }
 
 ///|
 /// UPD_FST
 fn step_38() -> Unit raise {
-  upd_fst_c.set(@pair.new_definition(@term_syntax.parse_term("(UPD_FST : (A, (Sta) -> (A, B), Sta) -> (A, B))((c : A), (p : (Sta) -> (A, B)), (s : Sta)) == (c, SND(p(s)))")))
+  thm_store.set("UPD_FST", @pair.new_definition(@term_syntax.parse_term("(UPD_FST : (A, (Sta) -> (A, B), Sta) -> (A, B))((c : A), (p : (Sta) -> (A, B)), (s : Sta)) == (c, SND(p(s)))")))
 }
-
-///|
-let upd_fst_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UPD_FST")
 
 ///|
 /// `UPD_FST`
 pub fn upd_fst() -> @kernel.Thm {
-  upd_fst_c.get()
+  thm_store.get("UPD_FST")
 }
 
 ///|
 /// UPD_SND
 fn step_39() -> Unit raise {
-  upd_snd_c.set(@pair.new_definition(@term_syntax.parse_term("(UPD_SND : (B, (Sta) -> (A, B), Sta) -> (A, B))((c : B), (p : (Sta) -> (A, B)), (s : Sta)) == (FST(p(s)), c)")))
+  thm_store.set("UPD_SND", @pair.new_definition(@term_syntax.parse_term("(UPD_SND : (B, (Sta) -> (A, B), Sta) -> (A, B))((c : B), (p : (Sta) -> (A, B)), (s : Sta)) == (FST(p(s)), c)")))
 }
-
-///|
-let upd_snd_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UPD_SND")
 
 ///|
 /// `UPD_SND`
 pub fn upd_snd() -> @kernel.Thm {
-  upd_snd_c.get()
+  thm_store.get("UPD_SND")
 }
 
 ///|
 /// VAR_FST_ASG
 fn step_40() -> Unit raise {
-  var_fst_asg_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_FST_ASG : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> A, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> A), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_FST(e(s0), VAR_EXP(v)), s0, s)")))
+  thm_store.set("VAR_FST_ASG", @pair.new_definition(@term_syntax.parse_term("(VAR_FST_ASG : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> A, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> A), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_FST(e(s0), VAR_EXP(v)), s0, s)")))
 }
-
-///|
-let var_fst_asg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_FST_ASG")
 
 ///|
 /// `VAR_FST_ASG`
 pub fn var_fst_asg() -> @kernel.Thm {
-  var_fst_asg_c.get()
+  thm_store.get("VAR_FST_ASG")
 }
 
 ///|
 /// VAR_SND_ASG
 fn step_41() -> Unit raise {
-  var_snd_asg_c.set(@pair.new_definition(@term_syntax.parse_term("(VAR_SND_ASG : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> B, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> B), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_SND(e(s0), VAR_EXP(v)), s0, s)")))
+  thm_store.set("VAR_SND_ASG", @pair.new_definition(@term_syntax.parse_term("(VAR_SND_ASG : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val), ((Loc) -> Val) -> B, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (e : ((Loc) -> Val) -> B), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == VAR_ASG(v, UPD_SND(e(s0), VAR_EXP(v)), s0, s)")))
 }
-
-///|
-let var_snd_asg_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VAR_SND_ASG")
 
 ///|
 /// `VAR_SND_ASG`
 pub fn var_snd_asg() -> @kernel.Thm {
-  var_snd_asg_c.get()
+  thm_store.get("VAR_SND_ASG")
 }
 
 ///|
 /// FST_VAR
 fn step_42() -> Unit raise {
-  fst_var_c.set(@pair.new_definition(@term_syntax.parse_term("(FST_VAR : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> A, (((Loc) -> Val) -> A, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (s_FST(VAR_EXP(v)), VAR_FST_ASG(v))")))
+  thm_store.set("FST_VAR", @pair.new_definition(@term_syntax.parse_term("(FST_VAR : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> A, (((Loc) -> Val) -> A, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (s_FST(VAR_EXP(v)), VAR_FST_ASG(v))")))
 }
-
-///|
-let fst_var_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FST_VAR")
 
 ///|
 /// `FST_VAR`
 pub fn fst_var() -> @kernel.Thm {
-  fst_var_c.get()
+  thm_store.get("FST_VAR")
 }
 
 ///|
 /// SND_VAR
 fn step_43() -> Unit raise {
-  snd_var_c.set(@pair.new_definition(@term_syntax.parse_term("(SND_VAR : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> B, (((Loc) -> Val) -> B, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (s_SND(VAR_EXP(v)), VAR_SND_ASG(v))")))
+  thm_store.set("SND_VAR", @pair.new_definition(@term_syntax.parse_term("(SND_VAR : ((((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) -> (((Loc) -> Val) -> B, (((Loc) -> Val) -> B, (Loc) -> Val, (Loc) -> Val, Loc) -> Val))((v : (((Loc) -> Val) -> (A, B), (((Loc) -> Val) -> (A, B), (Loc) -> Val, (Loc) -> Val, Loc) -> Val))) == (s_SND(VAR_EXP(v)), VAR_SND_ASG(v))")))
 }
-
-///|
-let snd_var_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SND_VAR")
 
 ///|
 /// `SND_VAR`
 pub fn snd_var() -> @kernel.Thm {
-  snd_var_c.get()
+  thm_store.get("SND_VAR")
 }
 
 ///|
 /// PAR_PAR
 fn step_44() -> Unit raise {
-  par_par_c.set(@pair.new_definition(@term_syntax.parse_term("(PAR_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p1 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (p2 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == p2(s0, p1(s0, s))")))
+  thm_store.set("PAR_PAR", @pair.new_definition(@term_syntax.parse_term("(PAR_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p1 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (p2 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == p2(s0, p1(s0, s))")))
 }
-
-///|
-let par_par_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAR_PAR")
 
 ///|
 /// `PAR_PAR`
 pub fn par_par() -> @kernel.Thm {
-  par_par_c.get()
+  thm_store.get("PAR_PAR")
 }
 
 ///|
@@ -694,76 +634,61 @@ pub fn list_par_term() -> @kernel.Term {
 ///|
 /// LIST_PAR
 fn step_46() -> Unit raise {
-  list_par_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(list_par_term()))
+  thm_store.set("LIST_PAR", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_par_term()))
 }
-
-///|
-let list_par_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_PAR")
 
 ///|
 /// `LIST_PAR`
 pub fn list_par() -> @kernel.Thm {
-  list_par_c.get()
+  thm_store.get("LIST_PAR")
 }
 
 ///|
 /// PAR_ATOM
 fn step_47() -> Unit raise {
-  par_atom_c.set(@pair.new_definition(@term_syntax.parse_term("(PAR_ATOM : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (s : (Loc) -> Val)) == p(s, s)")))
+  thm_store.set("PAR_ATOM", @pair.new_definition(@term_syntax.parse_term("(PAR_ATOM : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (s : (Loc) -> Val)) == p(s, s)")))
 }
-
-///|
-let par_atom_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAR_ATOM")
 
 ///|
 /// `PAR_ATOM`
 pub fn par_atom() -> @kernel.Thm {
-  par_atom_c.get()
+  thm_store.get("PAR_ATOM")
 }
 
 ///|
 /// WHEN_PAR
 fn step_48() -> Unit raise {
-  when_par_c.set(@pair.new_definition(@term_syntax.parse_term("(WHEN_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val) -> Bool, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (g : ((Loc) -> Val) -> Bool), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == (if g(s0) { p(s0, s) } else { s })")))
+  thm_store.set("WHEN_PAR", @pair.new_definition(@term_syntax.parse_term("(WHEN_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val) -> Bool, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (g : ((Loc) -> Val) -> Bool), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == (if g(s0) { p(s0, s) } else { s })")))
 }
-
-///|
-let when_par_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WHEN_PAR")
 
 ///|
 /// `WHEN_PAR`
 pub fn when_par() -> @kernel.Thm {
-  when_par_c.get()
+  thm_store.get("WHEN_PAR")
 }
 
 ///|
 /// IF_PAR
 fn step_49() -> Unit raise {
-  if_par_c.set(@pair.new_definition(@term_syntax.parse_term("(IF_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val) -> Bool, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p1 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (p2 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (g : ((Loc) -> Val) -> Bool), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == (if g(s0) { p1(s0, s) } else { p2(s0, s) })")))
+  thm_store.set("IF_PAR", @pair.new_definition(@term_syntax.parse_term("(IF_PAR : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val, (Loc) -> Val, Loc) -> Val, ((Loc) -> Val) -> Bool, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((p1 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (p2 : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (g : ((Loc) -> Val) -> Bool), (s0 : (Loc) -> Val), (s : (Loc) -> Val)) == (if g(s0) { p1(s0, s) } else { p2(s0, s) })")))
 }
-
-///|
-let if_par_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IF_PAR")
 
 ///|
 /// `IF_PAR`
 pub fn if_par() -> @kernel.Thm {
-  if_par_c.get()
+  thm_store.get("IF_PAR")
 }
 
 ///|
 /// ID_PAR
 fn step_50() -> Unit raise {
-  id_par_c.set(@pair.new_definition(@term_syntax.parse_term("(ID_PAR : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val)((s0 : (Loc) -> Val), (s : (Loc) -> Val)) == s")))
+  thm_store.set("ID_PAR", @pair.new_definition(@term_syntax.parse_term("(ID_PAR : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val)((s0 : (Loc) -> Val), (s : (Loc) -> Val)) == s")))
 }
-
-///|
-let id_par_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ID_PAR")
 
 ///|
 /// `ID_PAR`
 pub fn id_par() -> @kernel.Thm {
-  id_par_c.get()
+  thm_store.get("ID_PAR")
 }
 
 ///|
@@ -784,136 +709,109 @@ pub fn iter_par0_term() -> @kernel.Term {
 ///|
 /// ITER_PAR0
 fn step_52() -> Unit raise {
-  iter_par0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(iter_par0_term()))
+  thm_store.set("ITER_PAR0", @recursion.new_recursive_definition(@nums.num_recursion())(iter_par0_term()))
 }
-
-///|
-let iter_par0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_PAR0")
 
 ///|
 /// `ITER_PAR0`
 pub fn iter_par0() -> @kernel.Thm {
-  iter_par0_c.get()
+  thm_store.get("ITER_PAR0")
 }
 
 ///|
 /// ITER_PAR
 fn step_53() -> Unit raise {
-  iter_par_c.set(@pair.new_definition(@term_syntax.parse_term("(ITER_PAR : (Num, Num, (Num) -> Bool, (Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) == ITER_PAR0(low, 1 + high - low, f, fi)")))
+  thm_store.set("ITER_PAR", @pair.new_definition(@term_syntax.parse_term("(ITER_PAR : (Num, Num, (Num) -> Bool, (Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)) == ITER_PAR0(low, 1 + high - low, f, fi)")))
 }
-
-///|
-let iter_par_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_PAR")
 
 ///|
 /// `ITER_PAR`
 pub fn iter_par() -> @kernel.Thm {
-  iter_par_c.get()
+  thm_store.get("ITER_PAR")
 }
 
 ///|
 /// K_DEF
 fn step_54() -> Unit raise {
-  k_def_c.set(@pair.new_definition(@term_syntax.parse_term("(K : (_, _) -> _)((x : _), (y : _)) == x")))
+  thm_store.set("K_DEF", @pair.new_definition(@term_syntax.parse_term("(K : (_, _) -> _)((x : _), (y : _)) == x")))
 }
-
-///|
-let k_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("K_DEF")
 
 ///|
 /// `K_DEF`
 pub fn k_def() -> @kernel.Thm {
-  k_def_c.get()
+  thm_store.get("K_DEF")
 }
 
 ///|
 /// ASG_ACT
 fn step_55() -> Unit raise {
-  asg_act_c.set(@pair.new_definition(@term_syntax.parse_term("(ASG_ACT : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LIST_PAR([par, LOC_ASG(pc, mk, K(SUC(l0)))]), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
+  thm_store.set("ASG_ACT", @pair.new_definition(@term_syntax.parse_term("(ASG_ACT : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LIST_PAR([par, LOC_ASG(pc, mk, K(SUC(l0)))]), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
 }
-
-///|
-let asg_act_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ASG_ACT")
 
 ///|
 /// `ASG_ACT`
 pub fn asg_act() -> @kernel.Thm {
-  asg_act_c.get()
+  thm_store.get("ASG_ACT")
 }
 
 ///|
 /// TST_ACT
 fn step_56() -> Unit raise {
-  tst_act_c.set(@pair.new_definition(@term_syntax.parse_term("(TST_ACT : (((Loc) -> Val) -> Bool, Num, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((g : ((Loc) -> Val) -> Bool), (l : Num), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LOC_ASG(pc, mk, op_eq_gt_star(g, K(SUC(l0)), K(l))), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
+  thm_store.set("TST_ACT", @pair.new_definition(@term_syntax.parse_term("(TST_ACT : (((Loc) -> Val) -> Bool, Num, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((g : ((Loc) -> Val) -> Bool), (l : Num), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LOC_ASG(pc, mk, op_eq_gt_star(g, K(SUC(l0)), K(l))), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
 }
-
-///|
-let tst_act_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TST_ACT")
 
 ///|
 /// `TST_ACT`
 pub fn tst_act() -> @kernel.Thm {
-  tst_act_c.get()
+  thm_store.get("TST_ACT")
 }
 
 ///|
 /// GTO_ACT
 fn step_57() -> Unit raise {
-  gto_act_c.set(@pair.new_definition(@term_syntax.parse_term("(GTO_ACT : (Num, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((l : Num), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LOC_ASG(pc, mk, K(l)), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
+  thm_store.set("GTO_ACT", @pair.new_definition(@term_syntax.parse_term("(GTO_ACT : (Num, Loc, (Num) -> Val, (Val) -> Num, Num, (Loc) -> Val, Loc) -> Val)((l : Num), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == PAR_ATOM(WHEN_PAR(LOC_ASG(pc, mk, K(l)), op_eq_star(LOC_EXP(pc, ds), K(l0))))")))
 }
-
-///|
-let gto_act_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GTO_ACT")
 
 ///|
 /// `GTO_ACT`
 pub fn gto_act() -> @kernel.Thm {
-  gto_act_c.get()
+  thm_store.get("GTO_ACT")
 }
 
 ///|
 /// PAR_SEQ
 fn step_58() -> Unit raise {
-  par_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(PAR_SEQ : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == ([ASG_ACT(par, pc, mk, ds, l0)], SUC(l0))")))
+  thm_store.set("PAR_SEQ", @pair.new_definition(@term_syntax.parse_term("(PAR_SEQ : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == ([ASG_ACT(par, pc, mk, ds, l0)], SUC(l0))")))
 }
-
-///|
-let par_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAR_SEQ")
 
 ///|
 /// `PAR_SEQ`
 pub fn par_seq() -> @kernel.Thm {
-  par_seq_c.get()
+  thm_store.get("PAR_SEQ")
 }
 
 ///|
 /// ID_SEQ
 fn step_59() -> Unit raise {
-  id_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(ID_SEQ : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[_], Num))((pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == (NIL, l0)")))
+  thm_store.set("ID_SEQ", @pair.new_definition(@term_syntax.parse_term("(ID_SEQ : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[_], Num))((pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == (NIL, l0)")))
 }
-
-///|
-let id_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ID_SEQ")
 
 ///|
 /// `ID_SEQ`
 pub fn id_seq() -> @kernel.Thm {
-  id_seq_c.get()
+  thm_store.get("ID_SEQ")
 }
 
 ///|
 /// SEQ_SEQ
 fn step_60() -> Unit raise {
-  seq_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(SEQ_SEQ : ((Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((s1 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (s2 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((b2 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END((APPEND(FST(b1), FST(b2)), SND(b2))), s2(pc, mk, ds, SND(b1)))), s1(pc, mk, ds, l0))")))
+  thm_store.set("SEQ_SEQ", @pair.new_definition(@term_syntax.parse_term("(SEQ_SEQ : ((Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((s1 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (s2 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((b2 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END((APPEND(FST(b1), FST(b2)), SND(b2))), s2(pc, mk, ds, SND(b1)))), s1(pc, mk, ds, l0))")))
 }
-
-///|
-let seq_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEQ_SEQ")
 
 ///|
 /// `SEQ_SEQ`
 pub fn seq_seq() -> @kernel.Thm {
-  seq_seq_c.get()
+  thm_store.get("SEQ_SEQ")
 }
 
 ///|
@@ -934,31 +832,25 @@ pub fn iter_seq0_term() -> @kernel.Term {
 ///|
 /// ITER_SEQ0
 fn step_62() -> Unit raise {
-  iter_seq0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(iter_seq0_term()))
+  thm_store.set("ITER_SEQ0", @recursion.new_recursive_definition(@nums.num_recursion())(iter_seq0_term()))
 }
-
-///|
-let iter_seq0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_SEQ0")
 
 ///|
 /// `ITER_SEQ0`
 pub fn iter_seq0() -> @kernel.Thm {
-  iter_seq0_c.get()
+  thm_store.get("ITER_SEQ0")
 }
 
 ///|
 /// ITER_SEQ
 fn step_63() -> Unit raise {
-  iter_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(ITER_SEQ : (Num, Num, (Num) -> Bool, (Num, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))) == ITER_SEQ0(low, 1 + high - low, f, fi)")))
+  thm_store.set("ITER_SEQ", @pair.new_definition(@term_syntax.parse_term("(ITER_SEQ : (Num, Num, (Num) -> Bool, (Num, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num, Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))) == ITER_SEQ0(low, 1 + high - low, f, fi)")))
 }
-
-///|
-let iter_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_SEQ")
 
 ///|
 /// `ITER_SEQ`
 pub fn iter_seq() -> @kernel.Thm {
-  iter_seq_c.get()
+  thm_store.get("ITER_SEQ")
 }
 
 ///|
@@ -979,91 +871,73 @@ pub fn list_seq_term() -> @kernel.Term {
 ///|
 /// LIST_SEQ
 fn step_65() -> Unit raise {
-  list_seq_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(list_seq_term()))
+  thm_store.set("LIST_SEQ", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_seq_term()))
 }
-
-///|
-let list_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_SEQ")
 
 ///|
 /// `LIST_SEQ`
 pub fn list_seq() -> @kernel.Thm {
-  list_seq_c.get()
+  thm_store.get("LIST_SEQ")
 }
 
 ///|
 /// IF1_SEQ
 fn step_66() -> Unit raise {
-  if1_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(IF1_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END((CONS(a1, FST(b1)), SND(b1))), TST_ACT(g, SND(b1), pc, mk, ds, l0))), sa(pc, mk, ds, SUC(l0)))")))
+  thm_store.set("IF1_SEQ", @pair.new_definition(@term_syntax.parse_term("(IF1_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END((CONS(a1, FST(b1)), SND(b1))), TST_ACT(g, SND(b1), pc, mk, ds, l0))), sa(pc, mk, ds, SUC(l0)))")))
 }
-
-///|
-let if1_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IF1_SEQ")
 
 ///|
 /// `IF1_SEQ`
 pub fn if1_seq() -> @kernel.Thm {
-  if1_seq_c.get()
+  thm_store.get("IF1_SEQ")
 }
 
 ///|
 /// IF2_SEQ
 fn step_67() -> Unit raise {
-  if2_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(IF2_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa1 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (sa2 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((b2 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END(LET((a2 : ((Loc) -> Val, Loc) -> Val) => LET_END((APPEND(CONS(a1, FST(b1)), CONS(a2, FST(b2))), SND(b2))), GTO_ACT(SND(b2), pc, mk, ds, SND(b1)))), TST_ACT(g, SUC(SND(b1)), pc, mk, ds, l0))), sa2(pc, mk, ds, SUC(SND(b1))))), sa1(pc, mk, ds, SUC(l0)))")))
+  thm_store.set("IF2_SEQ", @pair.new_definition(@term_syntax.parse_term("(IF2_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa1 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (sa2 : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((b2 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END(LET((a2 : ((Loc) -> Val, Loc) -> Val) => LET_END((APPEND(CONS(a1, FST(b1)), CONS(a2, FST(b2))), SND(b2))), GTO_ACT(SND(b2), pc, mk, ds, SND(b1)))), TST_ACT(g, SUC(SND(b1)), pc, mk, ds, l0))), sa2(pc, mk, ds, SUC(SND(b1))))), sa1(pc, mk, ds, SUC(l0)))")))
 }
-
-///|
-let if2_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IF2_SEQ")
 
 ///|
 /// `IF2_SEQ`
 pub fn if2_seq() -> @kernel.Thm {
-  if2_seq_c.get()
+  thm_store.get("IF2_SEQ")
 }
 
 ///|
 /// WHL_SEQ
 fn step_68() -> Unit raise {
-  whl_seq_c.set(@pair.new_definition(@term_syntax.parse_term("(WHL_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END(LET((a2 : ((Loc) -> Val, Loc) -> Val) => LET_END((APPEND(CONS(a1, FST(b1)), [a2]), SUC(SND(b1)))), GTO_ACT(l0, pc, mk, ds, SND(b1)))), TST_ACT(g, SUC(SND(b1)), pc, mk, ds, l0))), sa(pc, mk, ds, SUC(l0)))")))
+  thm_store.set("WHL_SEQ", @pair.new_definition(@term_syntax.parse_term("(WHL_SEQ : (((Loc) -> Val) -> Bool, (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num), Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num))((g : ((Loc) -> Val) -> Bool), (sa : (Loc, (Num) -> Val, (Val) -> Num, Num) -> (List[((Loc) -> Val, Loc) -> Val], Num)), (pc : Loc), (mk : (Num) -> Val), (ds : (Val) -> Num), (l0 : Num)) == LET((b1 : (List[((Loc) -> Val, Loc) -> Val], Num)) => LET_END(LET((a1 : ((Loc) -> Val, Loc) -> Val) => LET_END(LET((a2 : ((Loc) -> Val, Loc) -> Val) => LET_END((APPEND(CONS(a1, FST(b1)), [a2]), SUC(SND(b1)))), GTO_ACT(l0, pc, mk, ds, SND(b1)))), TST_ACT(g, SUC(SND(b1)), pc, mk, ds, l0))), sa(pc, mk, ds, SUC(l0)))")))
 }
-
-///|
-let whl_seq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WHL_SEQ")
 
 ///|
 /// `WHL_SEQ`
 pub fn whl_seq() -> @kernel.Thm {
-  whl_seq_c.get()
+  thm_store.get("WHL_SEQ")
 }
 
 ///|
 /// PAR_INT
 fn step_69() -> Unit raise {
-  par_int_c.set(@pair.new_definition(@term_syntax.parse_term("(PAR_INT : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val) -> List[((Loc) -> Val, Loc) -> Val])((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val)) == [PAR_ATOM(par)]")))
+  thm_store.set("PAR_INT", @pair.new_definition(@term_syntax.parse_term("(PAR_INT : (((Loc) -> Val, (Loc) -> Val, Loc) -> Val) -> List[((Loc) -> Val, Loc) -> Val])((par : ((Loc) -> Val, (Loc) -> Val, Loc) -> Val)) == [PAR_ATOM(par)]")))
 }
-
-///|
-let par_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PAR_INT")
 
 ///|
 /// `PAR_INT`
 pub fn par_int() -> @kernel.Thm {
-  par_int_c.get()
+  thm_store.get("PAR_INT")
 }
 
 ///|
 /// INT_INT
 fn step_70() -> Unit raise {
-  int_int_c.set(@pair.new_definition(@term_syntax.parse_term("(INT_INT : (List[((Loc) -> Val, Loc) -> Val], List[((Loc) -> Val, Loc) -> Val]) -> List[((Loc) -> Val, Loc) -> Val])((i1 : List[((Loc) -> Val, Loc) -> Val]), (i2 : List[((Loc) -> Val, Loc) -> Val])) == APPEND(i1, i2)")))
+  thm_store.set("INT_INT", @pair.new_definition(@term_syntax.parse_term("(INT_INT : (List[((Loc) -> Val, Loc) -> Val], List[((Loc) -> Val, Loc) -> Val]) -> List[((Loc) -> Val, Loc) -> Val])((i1 : List[((Loc) -> Val, Loc) -> Val]), (i2 : List[((Loc) -> Val, Loc) -> Val])) == APPEND(i1, i2)")))
 }
-
-///|
-let int_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INT_INT")
 
 ///|
 /// `INT_INT`
 pub fn int_int() -> @kernel.Thm {
-  int_int_c.get()
+  thm_store.get("INT_INT")
 }
 
 ///|
@@ -1084,31 +958,25 @@ pub fn list_int_term() -> @kernel.Term {
 ///|
 /// LIST_INT
 fn step_72() -> Unit raise {
-  list_int_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(list_int_term()))
+  thm_store.set("LIST_INT", @recursion.new_recursive_definition(@ind_types.list_recursion())(list_int_term()))
 }
-
-///|
-let list_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LIST_INT")
 
 ///|
 /// `LIST_INT`
 pub fn list_int() -> @kernel.Thm {
-  list_int_c.get()
+  thm_store.get("LIST_INT")
 }
 
 ///|
 /// ID_INT
 fn step_73() -> Unit raise {
-  id_int_c.set(@pair.new_definition(@term_syntax.parse_term("(ID_INT : List[((Loc) -> Val, Loc) -> Val]) == NIL")))
+  thm_store.set("ID_INT", @pair.new_definition(@term_syntax.parse_term("(ID_INT : List[((Loc) -> Val, Loc) -> Val]) == NIL")))
 }
-
-///|
-let id_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ID_INT")
 
 ///|
 /// `ID_INT`
 pub fn id_int() -> @kernel.Thm {
-  id_int_c.get()
+  thm_store.get("ID_INT")
 }
 
 ///|
@@ -1129,271 +997,217 @@ pub fn iter_int0_term() -> @kernel.Term {
 ///|
 /// ITER_INT0
 fn step_75() -> Unit raise {
-  iter_int0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(iter_int0_term()))
+  thm_store.set("ITER_INT0", @recursion.new_recursive_definition(@nums.num_recursion())(iter_int0_term()))
 }
-
-///|
-let iter_int0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_INT0")
 
 ///|
 /// `ITER_INT0`
 pub fn iter_int0() -> @kernel.Thm {
-  iter_int0_c.get()
+  thm_store.get("ITER_INT0")
 }
 
 ///|
 /// ITER_INT
 fn step_76() -> Unit raise {
-  iter_int_c.set(@pair.new_definition(@term_syntax.parse_term("(ITER_INT : (Num, Num, (Num) -> Bool, (Num) -> List[((Loc) -> Val, Loc) -> Val]) -> List[((Loc) -> Val, Loc) -> Val])((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num) -> List[((Loc) -> Val, Loc) -> Val])) == ITER_INT0(low, 1 + high - low, f, fi)")))
+  thm_store.set("ITER_INT", @pair.new_definition(@term_syntax.parse_term("(ITER_INT : (Num, Num, (Num) -> Bool, (Num) -> List[((Loc) -> Val, Loc) -> Val]) -> List[((Loc) -> Val, Loc) -> Val])((low : Num), (high : Num), (f : (Num) -> Bool), (fi : (Num) -> List[((Loc) -> Val, Loc) -> Val])) == ITER_INT0(low, 1 + high - low, f, fi)")))
 }
-
-///|
-let iter_int_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ITER_INT")
 
 ///|
 /// `ITER_INT`
 pub fn iter_int() -> @kernel.Thm {
-  iter_int_c.get()
+  thm_store.get("ITER_INT")
 }
 
 ///|
 /// AT_LBL
 fn step_77() -> Unit raise {
-  at_lbl_c.set(@pair.new_definition(@term_syntax.parse_term("(AT_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_eq_star(LOC_EXP(pc, ds), K(FST(label)))")))
+  thm_store.set("AT_LBL", @pair.new_definition(@term_syntax.parse_term("(AT_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_eq_star(LOC_EXP(pc, ds), K(FST(label)))")))
 }
-
-///|
-let at_lbl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AT_LBL")
 
 ///|
 /// `AT_LBL`
 pub fn at_lbl() -> @kernel.Thm {
-  at_lbl_c.get()
+  thm_store.get("AT_LBL")
 }
 
 ///|
 /// AFTER_LBL
 fn step_78() -> Unit raise {
-  after_lbl_c.set(@pair.new_definition(@term_syntax.parse_term("(AFTER_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_eq_star(LOC_EXP(pc, ds), K(SND(label)))")))
+  thm_store.set("AFTER_LBL", @pair.new_definition(@term_syntax.parse_term("(AFTER_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_eq_star(LOC_EXP(pc, ds), K(SND(label)))")))
 }
-
-///|
-let after_lbl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFTER_LBL")
 
 ///|
 /// `AFTER_LBL`
 pub fn after_lbl() -> @kernel.Thm {
-  after_lbl_c.get()
+  thm_store.get("AFTER_LBL")
 }
 
 ///|
 /// BEFORE_LBL
 fn step_79() -> Unit raise {
-  before_lbl_c.set(@pair.new_definition(@term_syntax.parse_term("(BEFORE_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_lt_star(LOC_EXP(pc, ds), K(FST(label)))")))
+  thm_store.set("BEFORE_LBL", @pair.new_definition(@term_syntax.parse_term("(BEFORE_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_lt_star(LOC_EXP(pc, ds), K(FST(label)))")))
 }
-
-///|
-let before_lbl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEFORE_LBL")
 
 ///|
 /// `BEFORE_LBL`
 pub fn before_lbl() -> @kernel.Thm {
-  before_lbl_c.get()
+  thm_store.get("BEFORE_LBL")
 }
 
 ///|
 /// INSIDE_LBL
 fn step_80() -> Unit raise {
-  inside_lbl_c.set(@pair.new_definition(@term_syntax.parse_term("(INSIDE_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_slash_bslash_star(op_gt_eq_star(LOC_EXP(pc, ds), K(FST(label))), op_lt_star(LOC_EXP(pc, ds), K(SND(label))))")))
+  thm_store.set("INSIDE_LBL", @pair.new_definition(@term_syntax.parse_term("(INSIDE_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_slash_bslash_star(op_gt_eq_star(LOC_EXP(pc, ds), K(FST(label))), op_lt_star(LOC_EXP(pc, ds), K(SND(label))))")))
 }
-
-///|
-let inside_lbl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSIDE_LBL")
 
 ///|
 /// `INSIDE_LBL`
 pub fn inside_lbl() -> @kernel.Thm {
-  inside_lbl_c.get()
+  thm_store.get("INSIDE_LBL")
 }
 
 ///|
 /// FOLLOW_LBL
 fn step_81() -> Unit raise {
-  follow_lbl_c.set(@pair.new_definition(@term_syntax.parse_term("(FOLLOW_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_gt_eq_star(LOC_EXP(pc, ds), K(SND(label)))")))
+  thm_store.set("FOLLOW_LBL", @pair.new_definition(@term_syntax.parse_term("(FOLLOW_LBL : ((Val) -> Num, Loc, (Num, Num), (Loc) -> Val) -> Bool)((ds : (Val) -> Num), (pc : Loc), (label : (Num, Num))) == op_gt_eq_star(LOC_EXP(pc, ds), K(SND(label)))")))
 }
-
-///|
-let follow_lbl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FOLLOW_LBL")
 
 ///|
 /// `FOLLOW_LBL`
 pub fn follow_lbl() -> @kernel.Thm {
-  follow_lbl_c.get()
+  thm_store.get("FOLLOW_LBL")
 }
 
 ///|
 /// AT_ABS
 fn step_82() -> Unit raise {
-  at_abs_c.set(@pair.new_definition(@term_syntax.parse_term("(AT_ABS : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_eq_star(pc, K(l))")))
+  thm_store.set("AT_ABS", @pair.new_definition(@term_syntax.parse_term("(AT_ABS : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_eq_star(pc, K(l))")))
 }
-
-///|
-let at_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AT_ABS")
 
 ///|
 /// `AT_ABS`
 pub fn at_abs() -> @kernel.Thm {
-  at_abs_c.get()
+  thm_store.get("AT_ABS")
 }
 
 ///|
 /// AT_REL
 fn step_83() -> Unit raise {
-  at_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(AT_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_eq_star(VAR_EXP(pc), K(FST(label)))")))
+  thm_store.set("AT_REL", @pair.new_definition(@term_syntax.parse_term("(AT_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_eq_star(VAR_EXP(pc), K(FST(label)))")))
 }
-
-///|
-let at_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AT_REL")
 
 ///|
 /// `AT_REL`
 pub fn at_rel() -> @kernel.Thm {
-  at_rel_c.get()
+  thm_store.get("AT_REL")
 }
 
 ///|
 /// AFTER_ABS
 fn step_84() -> Unit raise {
-  after_abs_c.set(@pair.new_definition(@term_syntax.parse_term("(AFTER_ABS : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_eq_star(pc, K(u))")))
+  thm_store.set("AFTER_ABS", @pair.new_definition(@term_syntax.parse_term("(AFTER_ABS : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_eq_star(pc, K(u))")))
 }
-
-///|
-let after_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFTER_ABS")
 
 ///|
 /// `AFTER_ABS`
 pub fn after_abs() -> @kernel.Thm {
-  after_abs_c.get()
+  thm_store.get("AFTER_ABS")
 }
 
 ///|
 /// AFTER_REL
 fn step_85() -> Unit raise {
-  after_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(AFTER_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_eq_star(VAR_EXP(pc), K(SND(label)))")))
+  thm_store.set("AFTER_REL", @pair.new_definition(@term_syntax.parse_term("(AFTER_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_eq_star(VAR_EXP(pc), K(SND(label)))")))
 }
-
-///|
-let after_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AFTER_REL")
 
 ///|
 /// `AFTER_REL`
 pub fn after_rel() -> @kernel.Thm {
-  after_rel_c.get()
+  thm_store.get("AFTER_REL")
 }
 
 ///|
 /// BEFORE_ABS
 fn step_86() -> Unit raise {
-  before_abs_c.set(@pair.new_definition(@term_syntax.parse_term("(BeforeAbs : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_lt_star(pc, K(l))")))
+  thm_store.set("BEFORE_ABS", @pair.new_definition(@term_syntax.parse_term("(BeforeAbs : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_lt_star(pc, K(l))")))
 }
-
-///|
-let before_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEFORE_ABS")
 
 ///|
 /// `BEFORE_ABS`
 pub fn before_abs() -> @kernel.Thm {
-  before_abs_c.get()
+  thm_store.get("BEFORE_ABS")
 }
 
 ///|
 /// BEFORE_REL
 fn step_87() -> Unit raise {
-  before_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(BEFORE_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_lt_star(VAR_EXP(pc), K(FST(label)))")))
+  thm_store.set("BEFORE_REL", @pair.new_definition(@term_syntax.parse_term("(BEFORE_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_lt_star(VAR_EXP(pc), K(FST(label)))")))
 }
-
-///|
-let before_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BEFORE_REL")
 
 ///|
 /// `BEFORE_REL`
 pub fn before_rel() -> @kernel.Thm {
-  before_rel_c.get()
+  thm_store.get("BEFORE_REL")
 }
 
 ///|
 /// INSIDE_ABS
 fn step_88() -> Unit raise {
-  inside_abs_c.set(@pair.new_definition(@term_syntax.parse_term("(INSIDE_ABS : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_slash_bslash_star(op_gt_eq_star(pc, K(l)), op_lt_star(pc, K(u)))")))
+  thm_store.set("INSIDE_ABS", @pair.new_definition(@term_syntax.parse_term("(INSIDE_ABS : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_slash_bslash_star(op_gt_eq_star(pc, K(l)), op_lt_star(pc, K(u)))")))
 }
-
-///|
-let inside_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSIDE_ABS")
 
 ///|
 /// `INSIDE_ABS`
 pub fn inside_abs() -> @kernel.Thm {
-  inside_abs_c.get()
+  thm_store.get("INSIDE_ABS")
 }
 
 ///|
 /// INSIDE_REL
 fn step_89() -> Unit raise {
-  inside_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(INSIDE_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_slash_bslash_star(op_gt_eq_star(VAR_EXP(pc), K(FST(label))), op_lt_star(VAR_EXP(pc), K(SND(label))))")))
+  thm_store.set("INSIDE_REL", @pair.new_definition(@term_syntax.parse_term("(INSIDE_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_slash_bslash_star(op_gt_eq_star(VAR_EXP(pc), K(FST(label))), op_lt_star(VAR_EXP(pc), K(SND(label))))")))
 }
-
-///|
-let inside_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("INSIDE_REL")
 
 ///|
 /// `INSIDE_REL`
 pub fn inside_rel() -> @kernel.Thm {
-  inside_rel_c.get()
+  thm_store.get("INSIDE_REL")
 }
 
 ///|
 /// FOLLOW_ABS
 fn step_90() -> Unit raise {
-  follow_abs_c.set(@pair.new_definition(@term_syntax.parse_term("(FollowAbs : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_gt_eq_star(pc, K(l))")))
+  thm_store.set("FOLLOW_ABS", @pair.new_definition(@term_syntax.parse_term("(FollowAbs : (((Loc) -> Val) -> Num, Num, Num, (Loc) -> Val) -> Bool)((pc : ((Loc) -> Val) -> Num), (l : Num), (u : Num)) == op_gt_eq_star(pc, K(l))")))
 }
-
-///|
-let follow_abs_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FOLLOW_ABS")
 
 ///|
 /// `FOLLOW_ABS`
 pub fn follow_abs() -> @kernel.Thm {
-  follow_abs_c.get()
+  thm_store.get("FOLLOW_ABS")
 }
 
 ///|
 /// FOLLOW_REL
 fn step_91() -> Unit raise {
-  follow_rel_c.set(@pair.new_definition(@term_syntax.parse_term("(FOLLOW_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_gt_eq_star(VAR_EXP(pc), K(SND(label)))")))
+  thm_store.set("FOLLOW_REL", @pair.new_definition(@term_syntax.parse_term("(FOLLOW_REL : ((((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val), (Num, Num), (Loc) -> Val) -> Bool)((pc : (((Loc) -> Val) -> Num, (((Loc) -> Val) -> Num, (Loc) -> Val, (Loc) -> Val, Loc) -> Val)), (label : (Num, Num))) == op_gt_eq_star(VAR_EXP(pc), K(SND(label)))")))
 }
-
-///|
-let follow_rel_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FOLLOW_REL")
 
 ///|
 /// `FOLLOW_REL`
 pub fn follow_rel() -> @kernel.Thm {
-  follow_rel_c.get()
+  thm_store.get("FOLLOW_REL")
 }
 
 ///|
 /// RESTRICTED_UNLESS_STMT
 fn step_92() -> Unit raise {
-  restricted_unless_stmt_c.set(@pair.new_definition(@term_syntax.parse_term("(RESTRICTED_UNLESS_STMT : ((State) -> Bool, (State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) && !q(s) → p(st(s)) || q(st(s)))")))
+  thm_store.set("RESTRICTED_UNLESS_STMT", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_UNLESS_STMT : ((State) -> Bool, (State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) && !q(s) → p(st(s)) || q(st(s)))")))
 }
-
-///|
-let restricted_unless_stmt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_UNLESS_STMT")
 
 ///|
 /// `RESTRICTED_UNLESS_STMT`
 pub fn restricted_unless_stmt() -> @kernel.Thm {
-  restricted_unless_stmt_c.get()
+  thm_store.get("RESTRICTED_UNLESS_STMT")
 }
 
 ///|
@@ -1414,31 +1228,25 @@ pub fn restricted_unless_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_UNLESS
 fn step_94() -> Unit raise {
-  restricted_unless_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_unless_term()))
+  thm_store.set("RESTRICTED_UNLESS", @recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_unless_term()))
 }
-
-///|
-let restricted_unless_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_UNLESS")
 
 ///|
 /// `RESTRICTED_UNLESS`
 pub fn restricted_unless() -> @kernel.Thm {
-  restricted_unless_c.get()
+  thm_store.get("RESTRICTED_UNLESS")
 }
 
 ///|
 /// RESTRICTED_STABLE_STMT
 fn step_95() -> Unit raise {
-  restricted_stable_stmt_c.set(@pair.new_definition(@term_syntax.parse_term("(RESTRICTED_STABLE_STMT : ((State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) → p(st(s)))")))
+  thm_store.set("RESTRICTED_STABLE_STMT", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_STABLE_STMT : ((State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) → p(st(s)))")))
 }
-
-///|
-let restricted_stable_stmt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_STABLE_STMT")
 
 ///|
 /// `RESTRICTED_STABLE_STMT`
 pub fn restricted_stable_stmt() -> @kernel.Thm {
-  restricted_stable_stmt_c.get()
+  thm_store.get("RESTRICTED_STABLE_STMT")
 }
 
 ///|
@@ -1459,31 +1267,25 @@ pub fn restricted_stable_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_STABLE
 fn step_97() -> Unit raise {
-  restricted_stable_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_stable_term()))
+  thm_store.set("RESTRICTED_STABLE", @recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_stable_term()))
 }
-
-///|
-let restricted_stable_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_STABLE")
 
 ///|
 /// `RESTRICTED_STABLE`
 pub fn restricted_stable() -> @kernel.Thm {
-  restricted_stable_c.get()
+  thm_store.get("RESTRICTED_STABLE")
 }
 
 ///|
 /// RESTRICTED_EXISTS_TRANSITION_STMT
 fn step_98() -> Unit raise {
-  restricted_exists_transition_stmt_c.set(@pair.new_definition(@term_syntax.parse_term("(RESTRICTED_EXISTS_TRANSITION_STMT : ((State) -> Bool, (State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) && !q(s) → q(st(s)))")))
+  thm_store.set("RESTRICTED_EXISTS_TRANSITION_STMT", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_EXISTS_TRANSITION_STMT : ((State) -> Bool, (State) -> Bool, (State) -> Bool, (State) -> State) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (st : (State) -> State)) == (∀ s : State, p(s) && v(s) && !q(s) → q(st(s)))")))
 }
-
-///|
-let restricted_exists_transition_stmt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_EXISTS_TRANSITION_STMT")
 
 ///|
 /// `RESTRICTED_EXISTS_TRANSITION_STMT`
 pub fn restricted_exists_transition_stmt() -> @kernel.Thm {
-  restricted_exists_transition_stmt_c.get()
+  thm_store.get("RESTRICTED_EXISTS_TRANSITION_STMT")
 }
 
 ///|
@@ -1504,61 +1306,49 @@ pub fn restricted_exists_transition_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_EXISTS_TRANSITION
 fn step_100() -> Unit raise {
-  restricted_exists_transition_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_exists_transition_term()))
+  thm_store.set("RESTRICTED_EXISTS_TRANSITION", @recursion.new_recursive_definition(@ind_types.list_recursion())(restricted_exists_transition_term()))
 }
-
-///|
-let restricted_exists_transition_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_EXISTS_TRANSITION")
 
 ///|
 /// `RESTRICTED_EXISTS_TRANSITION`
 pub fn restricted_exists_transition() -> @kernel.Thm {
-  restricted_exists_transition_c.get()
+  thm_store.get("RESTRICTED_EXISTS_TRANSITION")
 }
 
 ///|
 /// RESTRICTED_ENSURES
 fn step_101() -> Unit raise {
-  restricted_ensures_c.set(@pair.new_definition(@term_syntax.parse_term("(RESTRICTED_ENSURES : ((State) -> Bool, (State) -> Bool, (State) -> Bool, List[(State) -> State]) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (Pr : List[(State) -> State])) == (RESTRICTED_UNLESS(v, p, q, Pr) && RESTRICTED_EXISTS_TRANSITION(v, p, q, Pr))")))
+  thm_store.set("RESTRICTED_ENSURES", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_ENSURES : ((State) -> Bool, (State) -> Bool, (State) -> Bool, List[(State) -> State]) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (Pr : List[(State) -> State])) == (RESTRICTED_UNLESS(v, p, q, Pr) && RESTRICTED_EXISTS_TRANSITION(v, p, q, Pr))")))
 }
-
-///|
-let restricted_ensures_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_ENSURES")
 
 ///|
 /// `RESTRICTED_ENSURES`
 pub fn restricted_ensures() -> @kernel.Thm {
-  restricted_ensures_c.get()
+  thm_store.get("RESTRICTED_ENSURES")
 }
 
 ///|
 /// RESTRICTED_LEADSTO
 fn step_102() -> Unit raise {
-  restricted_leadsto_c.set(@pair.new_definition(@term_syntax.parse_term("(RESTRICTED_LEADSTO : ((State) -> Bool, (State) -> Bool, (State) -> Bool, List[(State) -> State]) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (Pr : List[(State) -> State])) == LEADSTO(op_slash_bslash_star(p, v), q, Pr)")))
+  thm_store.set("RESTRICTED_LEADSTO", @pair.new_definition(@term_syntax.parse_term("(RESTRICTED_LEADSTO : ((State) -> Bool, (State) -> Bool, (State) -> Bool, List[(State) -> State]) -> Bool)((v : (State) -> Bool), (p : (State) -> Bool), (q : (State) -> Bool), (Pr : List[(State) -> State])) == LEADSTO(op_slash_bslash_star(p, v), q, Pr)")))
 }
-
-///|
-let restricted_leadsto_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_LEADSTO")
 
 ///|
 /// `RESTRICTED_LEADSTO`
 pub fn restricted_leadsto() -> @kernel.Thm {
-  restricted_leadsto_c.get()
+  thm_store.get("RESTRICTED_LEADSTO")
 }
 
 ///|
 /// VALID
 fn step_103() -> Unit raise {
-  valid_c.set(@pair.new_definition(@term_syntax.parse_term("(VALID : ((State) -> Bool) -> Bool)((p : (State) -> Bool)) == (∀ s : State, p(s))")))
+  thm_store.set("VALID", @pair.new_definition(@term_syntax.parse_term("(VALID : ((State) -> Bool) -> Bool)((p : (State) -> Bool)) == (∀ s : State, p(s))")))
 }
-
-///|
-let valid_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALID")
 
 ///|
 /// `VALID`
 pub fn valid() -> @kernel.Thm {
-  valid_c.get()
+  thm_store.get("VALID")
 }
 
 ///|
@@ -1579,16 +1369,13 @@ pub fn triple_term() -> @kernel.Term {
 ///|
 /// RESTRICTED_TRIPLE
 fn step_105() -> Unit raise {
-  restricted_triple_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(triple_term()))
+  thm_store.set("RESTRICTED_TRIPLE", @recursion.new_recursive_definition(@ind_types.list_recursion())(triple_term()))
 }
-
-///|
-let restricted_triple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("RESTRICTED_TRIPLE")
 
 ///|
 /// `RESTRICTED_TRIPLE`
 pub fn restricted_triple() -> @kernel.Thm {
-  restricted_triple_c.get()
+  thm_store.get("RESTRICTED_TRIPLE")
 }
 
 ///|
@@ -1609,46 +1396,37 @@ pub fn summa0_term() -> @kernel.Term {
 ///|
 /// SUMMA0
 fn step_107() -> Unit raise {
-  summa0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(summa0_term()))
+  thm_store.set("SUMMA0", @recursion.new_recursive_definition(@nums.num_recursion())(summa0_term()))
 }
-
-///|
-let summa0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMA0")
 
 ///|
 /// `SUMMA0`
 pub fn summa0() -> @kernel.Thm {
-  summa0_c.get()
+  thm_store.get("SUMMA0")
 }
 
 ///|
 /// SUMMA
 fn step_108() -> Unit raise {
-  summa_c.set(@pair.new_definition(@term_syntax.parse_term("(SUMMA : (Num, Num, (Num) -> Bool, (Num) -> Num) -> Num)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Num)) == SUMMA0(lwb, 1 + upb - lwb, f, b)")))
+  thm_store.set("SUMMA", @pair.new_definition(@term_syntax.parse_term("(SUMMA : (Num, Num, (Num) -> Bool, (Num) -> Num) -> Num)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Num)) == SUMMA0(lwb, 1 + upb - lwb, f, b)")))
 }
-
-///|
-let summa_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMA")
 
 ///|
 /// `SUMMA`
 pub fn summa() -> @kernel.Thm {
-  summa_c.get()
+  thm_store.get("SUMMA")
 }
 
 ///|
 /// SUMMA_S
 fn step_109() -> Unit raise {
-  summa_s_c.set(@pair.new_definition(@term_syntax.parse_term("(SUMMA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Num, State) -> Num)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Num), (s : State)) == SUMMA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
+  thm_store.set("SUMMA_S", @pair.new_definition(@term_syntax.parse_term("(SUMMA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Num, State) -> Num)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Num), (s : State)) == SUMMA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
 }
-
-///|
-let summa_s_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMA_S")
 
 ///|
 /// `SUMMA_S`
 pub fn summa_s() -> @kernel.Thm {
-  summa_s_c.get()
+  thm_store.get("SUMMA_S")
 }
 
 ///|
@@ -1669,46 +1447,37 @@ pub fn multa0_term() -> @kernel.Term {
 ///|
 /// MULTA0
 fn step_111() -> Unit raise {
-  multa0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(multa0_term()))
+  thm_store.set("MULTA0", @recursion.new_recursive_definition(@nums.num_recursion())(multa0_term()))
 }
-
-///|
-let multa0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTA0")
 
 ///|
 /// `MULTA0`
 pub fn multa0() -> @kernel.Thm {
-  multa0_c.get()
+  thm_store.get("MULTA0")
 }
 
 ///|
 /// MULTA
 fn step_112() -> Unit raise {
-  multa_c.set(@pair.new_definition(@term_syntax.parse_term("(MULTA : (Num, Num, (Num) -> Bool, (Num) -> Num) -> Num)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Num)) == MULTA0(lwb, 1 + upb - lwb, f, b)")))
+  thm_store.set("MULTA", @pair.new_definition(@term_syntax.parse_term("(MULTA : (Num, Num, (Num) -> Bool, (Num) -> Num) -> Num)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Num)) == MULTA0(lwb, 1 + upb - lwb, f, b)")))
 }
-
-///|
-let multa_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTA")
 
 ///|
 /// `MULTA`
 pub fn multa() -> @kernel.Thm {
-  multa_c.get()
+  thm_store.get("MULTA")
 }
 
 ///|
 /// MULTA_S
 fn step_113() -> Unit raise {
-  multa_s_c.set(@pair.new_definition(@term_syntax.parse_term("(MULTA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Num, State) -> Num)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Num), (s : State)) == MULTA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
+  thm_store.set("MULTA_S", @pair.new_definition(@term_syntax.parse_term("(MULTA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Num, State) -> Num)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Num), (s : State)) == MULTA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
 }
-
-///|
-let multa_s_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTA_S")
 
 ///|
 /// `MULTA_S`
 pub fn multa_s() -> @kernel.Thm {
-  multa_s_c.get()
+  thm_store.get("MULTA_S")
 }
 
 ///|
@@ -1729,46 +1498,37 @@ pub fn conja0_term() -> @kernel.Term {
 ///|
 /// CONJA0
 fn step_115() -> Unit raise {
-  conja0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(conja0_term()))
+  thm_store.set("CONJA0", @recursion.new_recursive_definition(@nums.num_recursion())(conja0_term()))
 }
-
-///|
-let conja0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJA0")
 
 ///|
 /// `CONJA0`
 pub fn conja0() -> @kernel.Thm {
-  conja0_c.get()
+  thm_store.get("CONJA0")
 }
 
 ///|
 /// CONJA
 fn step_116() -> Unit raise {
-  conja_c.set(@pair.new_definition(@term_syntax.parse_term("(CONJA : (Num, Num, (Num) -> Bool, (Num) -> Bool) -> Bool)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Bool)) == CONJA0(lwb, 1 + upb - lwb, f, b)")))
+  thm_store.set("CONJA", @pair.new_definition(@term_syntax.parse_term("(CONJA : (Num, Num, (Num) -> Bool, (Num) -> Bool) -> Bool)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Bool)) == CONJA0(lwb, 1 + upb - lwb, f, b)")))
 }
-
-///|
-let conja_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJA")
 
 ///|
 /// `CONJA`
 pub fn conja() -> @kernel.Thm {
-  conja_c.get()
+  thm_store.get("CONJA")
 }
 
 ///|
 /// CONJA_S
 fn step_117() -> Unit raise {
-  conja_s_c.set(@pair.new_definition(@term_syntax.parse_term("(CONJA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Bool, State) -> Bool)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Bool), (s : State)) == CONJA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
+  thm_store.set("CONJA_S", @pair.new_definition(@term_syntax.parse_term("(CONJA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Bool, State) -> Bool)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Bool), (s : State)) == CONJA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
 }
-
-///|
-let conja_s_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJA_S")
 
 ///|
 /// `CONJA_S`
 pub fn conja_s() -> @kernel.Thm {
-  conja_s_c.get()
+  thm_store.get("CONJA_S")
 }
 
 ///|
@@ -1789,46 +1549,37 @@ pub fn disja0_term() -> @kernel.Term {
 ///|
 /// DISJA0
 fn step_119() -> Unit raise {
-  disja0_c.set(@recursion.new_recursive_definition(@nums.num_recursion())(disja0_term()))
+  thm_store.set("DISJA0", @recursion.new_recursive_definition(@nums.num_recursion())(disja0_term()))
 }
-
-///|
-let disja0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJA0")
 
 ///|
 /// `DISJA0`
 pub fn disja0() -> @kernel.Thm {
-  disja0_c.get()
+  thm_store.get("DISJA0")
 }
 
 ///|
 /// DISJA
 fn step_120() -> Unit raise {
-  disja_c.set(@pair.new_definition(@term_syntax.parse_term("(DISJA : (Num, Num, (Num) -> Bool, (Num) -> Bool) -> Bool)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Bool)) == DISJA0(lwb, 1 + upb - lwb, f, b)")))
+  thm_store.set("DISJA", @pair.new_definition(@term_syntax.parse_term("(DISJA : (Num, Num, (Num) -> Bool, (Num) -> Bool) -> Bool)((lwb : Num), (upb : Num), (f : (Num) -> Bool), (b : (Num) -> Bool)) == DISJA0(lwb, 1 + upb - lwb, f, b)")))
 }
-
-///|
-let disja_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJA")
 
 ///|
 /// `DISJA`
 pub fn disja() -> @kernel.Thm {
-  disja_c.get()
+  thm_store.get("DISJA")
 }
 
 ///|
 /// DISJA_S
 fn step_121() -> Unit raise {
-  disja_s_c.set(@pair.new_definition(@term_syntax.parse_term("(DISJA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Bool, State) -> Bool)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Bool), (s : State)) == DISJA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
+  thm_store.set("DISJA_S", @pair.new_definition(@term_syntax.parse_term("(DISJA_S : ((State) -> Num, (State) -> Num, (Num, State) -> Bool, (Num, State) -> Bool, State) -> Bool)((lwb : (State) -> Num), (upb : (State) -> Num), (f : (Num, State) -> Bool), (b : (Num, State) -> Bool), (s : State)) == DISJA(lwb(s), upb(s), (i : Num) => f(i, s), (i : Num) => b(i, s))")))
 }
-
-///|
-let disja_s_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJA_S")
 
 ///|
 /// `DISJA_S`
 pub fn disja_s() -> @kernel.Thm {
-  disja_s_c.get()
+  thm_store.get("DISJA_S")
 }
 
 ///|
@@ -1849,16 +1600,13 @@ pub fn member_term() -> @kernel.Term {
 ///|
 /// MEMBER
 fn step_123() -> Unit raise {
-  member_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(member_term()))
+  thm_store.set("MEMBER", @recursion.new_recursive_definition(@ind_types.list_recursion())(member_term()))
 }
-
-///|
-let member_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MEMBER")
 
 ///|
 /// `MEMBER`
 pub fn member_() -> @kernel.Thm {
-  member_c.get()
+  thm_store.get("MEMBER")
 }
 
 ///|
@@ -1879,16 +1627,13 @@ pub fn unique_term() -> @kernel.Term {
 ///|
 /// UNIQUE
 fn step_125() -> Unit raise {
-  unique_c.set(@recursion.new_recursive_definition(@ind_types.list_recursion())(unique_term()))
+  thm_store.set("UNIQUE", @recursion.new_recursive_definition(@ind_types.list_recursion())(unique_term()))
 }
-
-///|
-let unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNIQUE")
 
 ///|
 /// `UNIQUE`
 pub fn unique() -> @kernel.Thm {
-  unique_c.get()
+  thm_store.get("UNIQUE")
 }
 
 ///|

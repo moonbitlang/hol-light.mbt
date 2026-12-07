@@ -1,6 +1,9 @@
 // Translated from upstream Formal_ineqs/trig/matan.hl; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Formal_ineqs/trig/matan")
+
+///|
 /// Formal_ineqs/trig/matan.hl:19
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,46 +12,37 @@ fn step_1() -> Unit raise {
 ///|
 /// matan
 fn step_2() -> Unit raise {
-  matan_c.set(@pair.new_definition(@term_syntax.parse_term("(matan : (Real) -> Real)((x : Real)) == (if x == real_of_num(0) { real_of_num(1) } else { if x > real_of_num(0) { atn(sqrt(x)) / sqrt(x) } else { log((real_of_num(1) + sqrt(-x)) / (real_of_num(1) - sqrt(-x))) / (real_of_num(2) * sqrt(-x)) } })")))
+  thm_store.set("matan", @pair.new_definition(@term_syntax.parse_term("(matan : (Real) -> Real)((x : Real)) == (if x == real_of_num(0) { real_of_num(1) } else { if x > real_of_num(0) { atn(sqrt(x)) / sqrt(x) } else { log((real_of_num(1) + sqrt(-x)) / (real_of_num(1) - sqrt(-x))) / (real_of_num(2) * sqrt(-x)) } })")))
 }
-
-///|
-let matan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan")
 
 ///|
 /// `Matan.matan`
 pub fn matan() -> @kernel.Thm {
-  matan_c.get()
+  thm_store.get("matan")
 }
 
 ///|
 /// dmatan
 fn step_3() -> Unit raise {
-  dmatan_c.set(@pair.new_definition(@term_syntax.parse_term("(dmatan : (Real) -> Real) == real_derivative(matan)")))
+  thm_store.set("dmatan", @pair.new_definition(@term_syntax.parse_term("(dmatan : (Real) -> Real) == real_derivative(matan)")))
 }
-
-///|
-let dmatan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("dmatan")
 
 ///|
 /// `Matan.dmatan`
 pub fn dmatan() -> @kernel.Thm {
-  dmatan_c.get()
+  thm_store.get("dmatan")
 }
 
 ///|
 /// ddmatan
 fn step_4() -> Unit raise {
-  ddmatan_c.set(@pair.new_definition(@term_syntax.parse_term("(ddmatan : (Real) -> Real) == real_derivative(real_derivative(matan))")))
+  thm_store.set("ddmatan", @pair.new_definition(@term_syntax.parse_term("(ddmatan : (Real) -> Real) == real_derivative(real_derivative(matan))")))
 }
-
-///|
-let ddmatan_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ddmatan")
 
 ///|
 /// `Matan.ddmatan`
 pub fn ddmatan() -> @kernel.Thm {
-  ddmatan_c.get()
+  thm_store.get("ddmatan")
 }
 
 ///|
@@ -114,16 +108,13 @@ fn step_5() -> Unit raise {
   let t2 = @simp.rewrite_tac(@list.List([@sets.in_univ()]))
   let t1 = @tactics.match_mp_tac(@realanalysis.real_sums_eq())
   let t53 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1), t2), t3), @tactics.conj_tac), t7), t8), t9), t10), t11), t16), @tactics.ants_tac), t36), t43), t44), t45), t48), t50), t51), t52)
-  log_matan_series_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) && !(x == real_of_num(0)) → real_sums((k : Num) => pow(x, 2 * k) / real_of_num(2 * k + 1), log((real_of_num(1) + x) / (real_of_num(1) - x)) / (real_of_num(2) * x), UNIV)"), t53))
+  thm_store.set("log_matan_series", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) && !(x == real_of_num(0)) → real_sums((k : Num) => pow(x, 2 * k) / real_of_num(2 * k + 1), log((real_of_num(1) + x) / (real_of_num(1) - x)) / (real_of_num(2) * x), UNIV)"), t53))
 }
-
-///|
-let log_matan_series_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("log_matan_series")
 
 ///|
 /// `Matan.log_matan_series`
 pub fn log_matan_series() -> @kernel.Thm {
-  log_matan_series_c.get()
+  thm_store.get("log_matan_series")
 }
 
 ///|
@@ -230,16 +221,13 @@ fn step_6() -> Unit raise {
   let t55 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Real) == real_of_num(0)"))
   let t54 = @simp.rewrite_tac(@list.List([matan()]))
   let t136 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t54), t55), t56), t75), t76), t121), t122), t123), @tactics.ants_tac), t131), t132), t133), t134), t135)
-  matan_power_series_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_sums((k : Num) => pow(-real_of_num(1), k) / real_of_num(2 * k + 1) * pow(x, k), matan(x), UNIV)"), t136))
+  thm_store.set("matan_power_series", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_sums((k : Num) => pow(-real_of_num(1), k) / real_of_num(2 * k + 1) * pow(x, k), matan(x), UNIV)"), t136))
 }
-
-///|
-let matan_power_series_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_power_series")
 
 ///|
 /// `Matan.matan_power_series`
 pub fn matan_power_series() -> @kernel.Thm {
-  matan_power_series_c.get()
+  thm_store.get("matan_power_series")
 }
 
 ///|
@@ -274,16 +262,13 @@ fn step_7() -> Unit raise {
   let t138 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_div())]))
   let t137 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_mul(), @calc_rat.real_arith(@term_syntax.parse_term("(a : Real) * (inv((c : Real)) * (b : Real)) == inv(c) * (a * b)"))]))
   let t163 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t137), t138), t141), t142), t145), t148), t153), t154), t155), @tactics.conj_tac), t156), t157), t158), t159), t160), t161), t162), @int.arith_tac)
-  matan_abs1_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, abs(x) < real_of_num(1) → abs(matan(x) - sum(op_dot_dot(0, m), (k : Num) => pow(-real_of_num(1), k) / real_of_num(2 * k + 1) * pow(x, k))) <= pow(abs(x), SUC(m)) / (real_of_num(2 * m + 3) * (real_of_num(1) - abs(x)))"), t163))
+  thm_store.set("matan_abs1_bound", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ x : Real, abs(x) < real_of_num(1) → abs(matan(x) - sum(op_dot_dot(0, m), (k : Num) => pow(-real_of_num(1), k) / real_of_num(2 * k + 1) * pow(x, k))) <= pow(abs(x), SUC(m)) / (real_of_num(2 * m + 3) * (real_of_num(1) - abs(x)))"), t163))
 }
-
-///|
-let matan_abs1_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_abs1_bound")
 
 ///|
 /// `Matan.matan_abs1_bound`
 pub fn matan_abs1_bound() -> @kernel.Thm {
-  matan_abs1_bound_c.get()
+  thm_store.get("matan_abs1_bound")
 }
 
 ///|
@@ -329,16 +314,13 @@ fn step_8() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(x : Real) => atn(sqrt(x)) / sqrt(x)"), t168]))
   let t164 = @tactics.match_mp_tac(@realanalysis.has_real_derivative_transform_atreal())
   let t193 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t164), t169), t170), t171), t181), @realanalysis.real_diff_tac), t185), t186), t187), t191), t192)
-  matan_has_derivative_gt0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → has_real_derivative(matan, inv(real_of_num(2) * (x * (x + real_of_num(1)))) - atn(sqrt(x)) / (real_of_num(2) * (x * sqrt(x))), atreal(x))"), t193))
+  thm_store.set("matan_has_derivative_gt0", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → has_real_derivative(matan, inv(real_of_num(2) * (x * (x + real_of_num(1)))) - atn(sqrt(x)) / (real_of_num(2) * (x * sqrt(x))), atreal(x))"), t193))
 }
-
-///|
-let matan_has_derivative_gt0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_has_derivative_gt0")
 
 ///|
 /// `Matan.matan_has_derivative_gt0`
 pub fn matan_has_derivative_gt0() -> @kernel.Thm {
-  matan_has_derivative_gt0_c.get()
+  thm_store.get("matan_has_derivative_gt0")
 }
 
 ///|
@@ -347,16 +329,13 @@ fn step_9() -> Unit raise {
   let t195 = @simp.asm_simp_tac(@list.List([matan_has_derivative_gt0()]))
   let t194 = @tactics.match_mp_tac(@realanalysis.has_real_derivative_derivative())
   let t196 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t194), t195)
-  matan_real_derivative_gt0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → real_derivative(matan, x) == inv(real_of_num(2) * (x * (x + real_of_num(1)))) - atn(sqrt(x)) / (real_of_num(2) * (x * sqrt(x)))"), t196))
+  thm_store.set("matan_real_derivative_gt0", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → real_derivative(matan, x) == inv(real_of_num(2) * (x * (x + real_of_num(1)))) - atn(sqrt(x)) / (real_of_num(2) * (x * sqrt(x)))"), t196))
 }
-
-///|
-let matan_real_derivative_gt0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_real_derivative_gt0")
 
 ///|
 /// `Matan.matan_real_derivative_gt0`
 pub fn matan_real_derivative_gt0() -> @kernel.Thm {
-  matan_real_derivative_gt0_c.get()
+  thm_store.get("matan_real_derivative_gt0")
 }
 
 ///|
@@ -386,16 +365,13 @@ fn step_10() -> Unit raise {
   })
   let t197 = @tactics.mp_tac(@drule.match_mp(@series.power_series_has_derivative2())(matan_power_series()))
   let t217 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t197), @tactics.strip_tac), t204), t205), @tactics.strip_tac), @tactics.conj_tac), t208), t211), t213), t214), t215), t216)
-  matan_real_derivative_abs1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_differentiable(matan, atreal(x)) && real_sums((i : Num) => pow(-real_of_num(1), SUC(i)) * (real_of_num(SUC(i)) / real_of_num(2 * i + 3)) * pow(x, i), real_derivative(matan, x), from(0))"), t217))
+  thm_store.set("matan_real_derivative_abs1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_differentiable(matan, atreal(x)) && real_sums((i : Num) => pow(-real_of_num(1), SUC(i)) * (real_of_num(SUC(i)) / real_of_num(2 * i + 3)) * pow(x, i), real_derivative(matan, x), from(0))"), t217))
 }
-
-///|
-let matan_real_derivative_abs1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_real_derivative_abs1")
 
 ///|
 /// `Matan.matan_real_derivative_abs1`
 pub fn matan_real_derivative_abs1() -> @kernel.Thm {
-  matan_real_derivative_abs1_c.get()
+  thm_store.get("matan_real_derivative_abs1")
 }
 
 ///|
@@ -426,16 +402,13 @@ fn step_11() -> Unit raise {
   let t219 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_div())]))
   let t218 = @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_inv_mul(), @calc_rat.real_arith(@term_syntax.parse_term("(a : Real) * (inv(real_of_num(2)) * (b : Real)) == inv(real_of_num(2)) * (a * b)"))]))
   let t239 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t218), t219), t222), t223), t224), t225), @tactics.conj_tac), t226), t227), t228), t229), t233), t234), t236), t237), t238), @calc_rat.real_arith_tac)
-  matan_real_derivative_abs1_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ m : Num, abs(x) < real_of_num(1) → abs(real_derivative(matan, x) - sum(op_dot_dot(0, m), (i : Num) => pow(-real_of_num(1), SUC(i)) * (real_of_num(SUC(i)) / real_of_num(2 * i + 3)) * pow(x, i))) <= pow(abs(x), SUC(m)) / (real_of_num(2) * (real_of_num(1) - abs(x)))"), t239))
+  thm_store.set("matan_real_derivative_abs1_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, ∀ m : Num, abs(x) < real_of_num(1) → abs(real_derivative(matan, x) - sum(op_dot_dot(0, m), (i : Num) => pow(-real_of_num(1), SUC(i)) * (real_of_num(SUC(i)) / real_of_num(2 * i + 3)) * pow(x, i))) <= pow(abs(x), SUC(m)) / (real_of_num(2) * (real_of_num(1) - abs(x)))"), t239))
 }
-
-///|
-let matan_real_derivative_abs1_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_real_derivative_abs1_bound")
 
 ///|
 /// `Matan.matan_real_derivative_abs1_bound`
 pub fn matan_real_derivative_abs1_bound() -> @kernel.Thm {
-  matan_real_derivative_abs1_bound_c.get()
+  thm_store.get("matan_real_derivative_abs1_bound")
 }
 
 ///|
@@ -483,16 +456,13 @@ fn step_12() -> Unit raise {
   let t241 = @simp.asm_rewrite_tac(@list.List([]))
   let t240 = @tactics.mp_tac(@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(0) < (x : Real) → !(x == real_of_num(0))")))
   let t272 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t240), t241), @tactics.disch_tac), @realanalysis.real_diff_tac), t245), t246), t247), t248), t249), t253), t254), t257), t266), t270), t271)
-  matan_has_derivative2_gt0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → has_real_derivative((x : Real) => inv(real_of_num(2) * (x * (x + real_of_num(1)))) - atn(sqrt(x)) / (real_of_num(2) * (x * sqrt(x))), real_of_num(3) / real_of_num(4) * (atn(sqrt(x)) / (pow(x, 2) * sqrt(x))) - real_of_num(3) / real_of_num(4) * inv(pow(x, 2) * (x + real_of_num(1))) - real_of_num(1) / real_of_num(2) * inv(x * pow(x + real_of_num(1), 2)), atreal(x))"), t272))
+  thm_store.set("matan_has_derivative2_gt0", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → has_real_derivative((x : Real) => inv(real_of_num(2) * (x * (x + real_of_num(1)))) - atn(sqrt(x)) / (real_of_num(2) * (x * sqrt(x))), real_of_num(3) / real_of_num(4) * (atn(sqrt(x)) / (pow(x, 2) * sqrt(x))) - real_of_num(3) / real_of_num(4) * inv(pow(x, 2) * (x + real_of_num(1))) - real_of_num(1) / real_of_num(2) * inv(x * pow(x + real_of_num(1), 2)), atreal(x))"), t272))
 }
-
-///|
-let matan_has_derivative2_gt0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_has_derivative2_gt0")
 
 ///|
 /// `Matan.matan_has_derivative2_gt0`
 pub fn matan_has_derivative2_gt0() -> @kernel.Thm {
-  matan_has_derivative2_gt0_c.get()
+  thm_store.get("matan_has_derivative2_gt0")
 }
 
 ///|
@@ -525,16 +495,13 @@ fn step_13() -> Unit raise {
   let t274 = @tactics.match_mp_tac(@realanalysis.has_real_derivative_transform_atreal())
   let t273 = @tactics.match_mp_tac(@realanalysis.has_real_derivative_derivative())
   let t293 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t273), t274), t279), t280), t281), t291), t292)
-  matan_second_derivative_gt0_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → real_derivative(real_derivative(matan), x) == real_of_num(3) / real_of_num(4) * (atn(sqrt(x)) / (pow(x, 2) * sqrt(x))) - real_of_num(3) / real_of_num(4) * inv(pow(x, 2) * (x + real_of_num(1))) - real_of_num(1) / real_of_num(2) * inv(x * pow(x + real_of_num(1), 2))"), t293))
+  thm_store.set("matan_second_derivative_gt0", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) < x → real_derivative(real_derivative(matan), x) == real_of_num(3) / real_of_num(4) * (atn(sqrt(x)) / (pow(x, 2) * sqrt(x))) - real_of_num(3) / real_of_num(4) * inv(pow(x, 2) * (x + real_of_num(1))) - real_of_num(1) / real_of_num(2) * inv(x * pow(x + real_of_num(1), 2))"), t293))
 }
-
-///|
-let matan_second_derivative_gt0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_second_derivative_gt0")
 
 ///|
 /// `Matan.matan_second_derivative_gt0`
 pub fn matan_second_derivative_gt0() -> @kernel.Thm {
-  matan_second_derivative_gt0_c.get()
+  thm_store.get("matan_second_derivative_gt0")
 }
 
 ///|
@@ -570,16 +537,13 @@ fn step_14() -> Unit raise {
   let t295 = @term_syntax.parse_term("(i : Num) => pow(-real_of_num(1), SUC(i)) * (real_of_num(SUC(i)) / real_of_num(2 * i + 3))")
   let t296 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("real_derivative(matan)"), t295, t294]), @series.power_series_has_derivative2()))
   let t320 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t296), @tactics.ants_tac), t299), @tactics.strip_tac), t306), t307), @tactics.strip_tac), @tactics.conj_tac), t310), t313), t315), t316), t317), t318), t319)
-  matan_second_derivative_abs1_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_differentiable(real_derivative(matan), atreal(x)) && real_sums((i : Num) => pow(-real_of_num(1), i + 2) * (real_of_num((i + 1) * (i + 2)) / real_of_num(2 * i + 5)) * pow(x, i), real_derivative(real_derivative(matan), x), from(0))"), t320))
+  thm_store.set("matan_second_derivative_abs1", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_differentiable(real_derivative(matan), atreal(x)) && real_sums((i : Num) => pow(-real_of_num(1), i + 2) * (real_of_num((i + 1) * (i + 2)) / real_of_num(2 * i + 5)) * pow(x, i), real_derivative(real_derivative(matan), x), from(0))"), t320))
 }
-
-///|
-let matan_second_derivative_abs1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_second_derivative_abs1")
 
 ///|
 /// `Matan.matan_second_derivative_abs1`
 pub fn matan_second_derivative_abs1() -> @kernel.Thm {
-  matan_second_derivative_abs1_c.get()
+  thm_store.get("matan_second_derivative_abs1")
 }
 
 ///|
@@ -690,16 +654,13 @@ fn step_15() -> Unit raise {
     })(t324(x325))
   })
   let t407 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t326), @tactics.strip_tac), t331), t334), t335), t336), t337), t338), t339), t342), t349), t352), t354), t355), t356), t357), t362), t367), t368), t391), t392), t393), t399), t405), t406), @calc_rat.real_arith_tac)
-  matan_second_derivative_abs1_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_derivative(real_derivative(matan), x) == (real_of_num(1) - x) / (real_of_num(4) * pow(real_of_num(1) + x, 2)) + real_of_num(3) / real_of_num(4) * real_infsum(UNIV, (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 5) * pow(x, i)) && real_summable(UNIV, (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 5) * pow(x, i))"), t407))
+  thm_store.set("matan_second_derivative_abs1_alt", @tactics.prove(@term_syntax.parse_term("∀ x : Real, abs(x) < real_of_num(1) → real_derivative(real_derivative(matan), x) == (real_of_num(1) - x) / (real_of_num(4) * pow(real_of_num(1) + x, 2)) + real_of_num(3) / real_of_num(4) * real_infsum(UNIV, (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 5) * pow(x, i)) && real_summable(UNIV, (i : Num) => pow(-real_of_num(1), i) / real_of_num(2 * i + 5) * pow(x, i))"), t407))
 }
-
-///|
-let matan_second_derivative_abs1_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_second_derivative_abs1_alt")
 
 ///|
 /// `Matan.matan_second_derivative_abs1_alt`
 pub fn matan_second_derivative_abs1_alt() -> @kernel.Thm {
-  matan_second_derivative_abs1_alt_c.get()
+  thm_store.get("matan_second_derivative_abs1_alt")
 }
 
 ///|
@@ -824,16 +785,13 @@ fn step_16() -> Unit raise {
   let t409 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t408 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(1) <= (x : Real) → real_of_num(0) < x")), matan_second_derivative_gt0()]))
   let t512 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t408), t409), t410), @tactics.conj_tac), t428), t429), t432), t435), t436), t437), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t441), t444), t445), t446), @tactics.conj_tac), t509), t510), t511), @calc_rat.real_arith_tac)
-  matan_d2_bound_ge1_high_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(1) <= x → real_derivative(real_derivative(matan), x) <= DECIMAL(65, 100)"), t512))
+  thm_store.set("matan_d2_bound_ge1_high", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(1) <= x → real_derivative(real_derivative(matan), x) <= DECIMAL(65, 100)"), t512))
 }
-
-///|
-let matan_d2_bound_ge1_high_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_d2_bound_ge1_high")
 
 ///|
 /// `Matan.matan_d2_bound_ge1_high`
 pub fn matan_d2_bound_ge1_high() -> @kernel.Thm {
-  matan_d2_bound_ge1_high_c.get()
+  thm_store.get("matan_d2_bound_ge1_high")
 }
 
 ///|
@@ -876,16 +834,13 @@ fn step_17() -> Unit raise {
   let t514 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t513 = @simp.asm_simp_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("real_of_num(1) <= (x : Real) → real_of_num(0) < x")), matan_second_derivative_gt0()]))
   let t545 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t513), t514), t515), @tactics.conj_tac), t538), t539), t540), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t541), t542), t543), t544)
-  matan_d2_bound_ge1_low_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(1) <= x → -DECIMAL(65, 100) <= real_derivative(real_derivative(matan), x)"), t545))
+  thm_store.set("matan_d2_bound_ge1_low", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(1) <= x → -DECIMAL(65, 100) <= real_derivative(real_derivative(matan), x)"), t545))
 }
-
-///|
-let matan_d2_bound_ge1_low_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_d2_bound_ge1_low")
 
 ///|
 /// `Matan.matan_d2_bound_ge1_low`
 pub fn matan_d2_bound_ge1_low() -> @kernel.Thm {
-  matan_d2_bound_ge1_low_c.get()
+  thm_store.get("matan_d2_bound_ge1_low")
 }
 
 ///|
@@ -1010,16 +965,13 @@ fn step_18() -> Unit raise {
   }), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t546 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real)"), matan_second_derivative_abs1_alt()))
   let t652 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), t546), @tactics.ants_tac), t550), @tactics.strip_tac), t551), t552), t553), @tactics.conj_tac), t554), t555), t556), t557), t558), t559), t560), @tactics.conj_tac), t595), t596), t597), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t598), t601), t602), t603), t604), @tactics.conj_tac), t629), t630), t631), t632), t633), @tactics.conj_tac), t650), t651)
-  matan_d2_bound_01_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x && x < real_of_num(1) → abs(real_derivative(real_derivative(matan), x)) <= DECIMAL(65, 100)"), t652))
+  thm_store.set("matan_d2_bound_01", @tactics.prove(@term_syntax.parse_term("∀ x : Real, real_of_num(0) <= x && x < real_of_num(1) → abs(real_derivative(real_derivative(matan), x)) <= DECIMAL(65, 100)"), t652))
 }
-
-///|
-let matan_d2_bound_01_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_d2_bound_01")
 
 ///|
 /// `Matan.matan_d2_bound_01`
 pub fn matan_d2_bound_01() -> @kernel.Thm {
-  matan_d2_bound_01_c.get()
+  thm_store.get("matan_d2_bound_01")
 }
 
 ///|
@@ -1069,16 +1021,13 @@ fn step_19() -> Unit raise {
       s655(x656)
     }
   })), t657), @tactics.ants_tac), t661), @tactics.strip_tac), t662), t667), t668), t669), t670), t671), @tactics.conj_tac), t685), t686), t687)
-  matan_d2_bound_neg_low_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, -real_of_num(1) < x && x < real_of_num(0) → real_of_num(0) <= real_derivative(real_derivative(matan), x)"), t688))
+  thm_store.set("matan_d2_bound_neg_low", @tactics.prove(@term_syntax.parse_term("∀ x : Real, -real_of_num(1) < x && x < real_of_num(0) → real_of_num(0) <= real_derivative(real_derivative(matan), x)"), t688))
 }
-
-///|
-let matan_d2_bound_neg_low_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_d2_bound_neg_low")
 
 ///|
 /// `Matan.matan_d2_bound_neg_low`
 pub fn matan_d2_bound_neg_low() -> @kernel.Thm {
-  matan_d2_bound_neg_low_c.get()
+  thm_store.get("matan_d2_bound_neg_low")
 }
 
 ///|
@@ -1156,16 +1105,13 @@ fn step_20() -> Unit raise {
       s691(x692)
     }
   })), t693), t694), @tactics.conj_tac), t726), t727), @tactics.ants_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), @tactics.strip_tac), t728), t729), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t732), t733), t736), t737), t740), @tactics.ants_tac), t749), t750), @calc_rat.real_arith_tac)
-  matan_d2_bound_neg_high_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, -DECIMAL(2, 10) <= x && x < real_of_num(0) → real_derivative(real_derivative(matan), x) <= DECIMAL(65, 100)"), t751))
+  thm_store.set("matan_d2_bound_neg_high", @tactics.prove(@term_syntax.parse_term("∀ x : Real, -DECIMAL(2, 10) <= x && x < real_of_num(0) → real_derivative(real_derivative(matan), x) <= DECIMAL(65, 100)"), t751))
 }
-
-///|
-let matan_d2_bound_neg_high_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_d2_bound_neg_high")
 
 ///|
 /// `Matan.matan_d2_bound_neg_high`
 pub fn matan_d2_bound_neg_high() -> @kernel.Thm {
-  matan_d2_bound_neg_high_c.get()
+  thm_store.get("matan_d2_bound_neg_high")
 }
 
 ///|
@@ -1197,16 +1143,13 @@ fn step_21() -> Unit raise {
   let t758 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(x : Real)"), matan_d2_bound_neg_low())), t753), t757), @calc_rat.real_arith_tac), @tactics.all_tac])
   let t752 = @class.asm_cases_tac(@term_syntax.parse_term("(x : Real) < real_of_num(0)"))
   let t771 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t752), t758), t759), t764), t765), t766), t770), @calc_rat.real_arith_tac)
-  matan_d2_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Real, -DECIMAL(2, 10) <= x → abs(real_derivative(real_derivative(matan), x)) <= DECIMAL(65, 100)"), t771))
+  thm_store.set("matan_d2_bound", @tactics.prove(@term_syntax.parse_term("∀ x : Real, -DECIMAL(2, 10) <= x → abs(real_derivative(real_derivative(matan), x)) <= DECIMAL(65, 100)"), t771))
 }
-
-///|
-let matan_d2_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("matan_d2_bound")
 
 ///|
 /// `Matan.matan_d2_bound`
 pub fn matan_d2_bound() -> @kernel.Thm {
-  matan_d2_bound_c.get()
+  thm_store.get("matan_d2_bound")
 }
 
 ///|

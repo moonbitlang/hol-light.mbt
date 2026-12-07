@@ -1,6 +1,9 @@
 // Translated from upstream 100/pnt.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/pnt")
+
+///|
 /// 100/pnt.ml:9
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -18,16 +21,13 @@ fn step_3() -> Unit raise {
   let t2 = @simp.simp_tac(@list.List([@real.real_lt_mul(), @transcendentals.log_pos_lt(), @real.real_of_num_lt(), @int.arith_rule(@term_syntax.parse_term("2 <= (n : Num) → 1 < n"))]))
   let t1 = @simp.rewrite_tac(@list.List([@equal.gsym(@transcendentals.real_exp_0()), @transcendentals.real_exp_mono_lt()]))
   let t3 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@transcendentals.norm_cpow_real(), @complexes.real_cx(), @complexes.re_cx(), @real.real_of_num_lt(), @int.arith_rule(@term_syntax.parse_term("2 <= (n : Num) → 0 < n"))])), t1), t2)
-  lt_norm_cpow_num_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && 2 <= n → real_of_num(1) < norm(cpow(Cx(real_of_num(n)), s))"), t3))
+  thm_store.set("LT_NORM_CPOW_NUM", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && 2 <= n → real_of_num(1) < norm(cpow(Cx(real_of_num(n)), s))"), t3))
 }
-
-///|
-let lt_norm_cpow_num_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LT_NORM_CPOW_NUM")
 
 ///|
 /// `LT_NORM_CPOW_NUM`
 pub fn lt_norm_cpow_num() -> @kernel.Thm {
-  lt_norm_cpow_num_c.get()
+  thm_store.get("LT_NORM_CPOW_NUM")
 }
 
 ///|
@@ -46,16 +46,13 @@ fn step_4() -> Unit raise {
     })(((x9 : @kernel.Thm) => @equal.ap_term(t8, x9))(x10))
   })
   let t13 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11), t12)
-  cpow_num_ne_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && 2 <= n → !(cpow(Cx(real_of_num(n)), s) == Cx(real_of_num(1)))"), t13))
+  thm_store.set("CPOW_NUM_NE_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && 2 <= n → !(cpow(Cx(real_of_num(n)), s) == Cx(real_of_num(1)))"), t13))
 }
-
-///|
-let cpow_num_ne_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CPOW_NUM_NE_1")
 
 ///|
 /// `CPOW_NUM_NE_1`
 pub fn cpow_num_ne_1() -> @kernel.Thm {
-  cpow_num_ne_1_c.get()
+  thm_store.get("CPOW_NUM_NE_1")
 }
 
 ///|
@@ -65,16 +62,13 @@ fn step_5() -> Unit raise {
   let t15 = @tactics.exists_tac(@term_syntax.parse_term("op_dot_dot(0, (n : Num))"))
   let t14 = @tactics.match_mp_tac(@sets.finite_subset())
   let t17 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t14), t15), t16)
-  finite_atmost_c.set(@tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ n : Num, FINITE({(m : Num) | P(m) && m <= n})"), t17))
+  thm_store.set("FINITE_ATMOST", @tactics.prove(@term_syntax.parse_term("∀ P : (Num) -> Bool, ∀ n : Num, FINITE({(m : Num) | P(m) && m <= n})"), t17))
 }
-
-///|
-let finite_atmost_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_ATMOST")
 
 ///|
 /// `FINITE_ATMOST`
 pub fn finite_atmost() -> @kernel.Thm {
-  finite_atmost_c.get()
+  thm_store.get("FINITE_ATMOST")
 }
 
 ///|
@@ -93,61 +87,49 @@ fn step_6() -> Unit raise {
   let t19 = @class.asm_cases_tac(@term_syntax.parse_term("prime((p : Num))"))
   let t18 = @tactics.x_gen_tac(@term_syntax.parse_term("(p : Num)"))
   let t27 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.extension(), @sets.in_elim_thm(), @iterate.in_numseg()])), t18), t19), t20), t26), @int.arith_tac)
-  prime_atmost_alt_c.set(@tactics.prove(@term_syntax.parse_term("{(p : Num) | prime(p) && p <= (n : Num)} == {(p : Num) | IN(p, op_dot_dot(1, n)) && prime(p)}"), t27))
+  thm_store.set("PRIME_ATMOST_ALT", @tactics.prove(@term_syntax.parse_term("{(p : Num) | prime(p) && p <= (n : Num)} == {(p : Num) | IN(p, op_dot_dot(1, n)) && prime(p)}"), t27))
 }
-
-///|
-let prime_atmost_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PRIME_ATMOST_ALT")
 
 ///|
 /// `PRIME_ATMOST_ALT`
 pub fn prime_atmost_alt() -> @kernel.Thm {
-  prime_atmost_alt_c.get()
+  thm_store.get("PRIME_ATMOST_ALT")
 }
 
 ///|
 /// nearzeta
 fn step_7() -> Unit raise {
-  nearzeta_c.set(@pair.new_definition(@term_syntax.parse_term("(nearzeta : (Num, Cart[Real, 2]) -> Cart[Real, 2])((n : Num), (s : Cart[Real, 2])) == infsum(from(n), (m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))))")))
+  thm_store.set("nearzeta", @pair.new_definition(@term_syntax.parse_term("(nearzeta : (Num, Cart[Real, 2]) -> Cart[Real, 2])((n : Num), (s : Cart[Real, 2])) == infsum(from(n), (m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))))")))
 }
-
-///|
-let nearzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nearzeta")
 
 ///|
 /// `nearzeta`
 pub fn nearzeta() -> @kernel.Thm {
-  nearzeta_c.get()
+  thm_store.get("nearzeta")
 }
 
 ///|
 /// genzeta
 fn step_8() -> Unit raise {
-  genzeta_c.set(@pair.new_definition(@term_syntax.parse_term("(genzeta : (Num, Cart[Real, 2]) -> Cart[Real, 2])((n : Num), (s : Cart[Real, 2])) == (if s == Cx(real_of_num(1)) { complex_derivative(nearzeta(n), Cx(real_of_num(1))) } else { (nearzeta(n, s) + Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s - Cx(real_of_num(1)))) / (s - Cx(real_of_num(1))) })")))
+  thm_store.set("genzeta", @pair.new_definition(@term_syntax.parse_term("(genzeta : (Num, Cart[Real, 2]) -> Cart[Real, 2])((n : Num), (s : Cart[Real, 2])) == (if s == Cx(real_of_num(1)) { complex_derivative(nearzeta(n), Cx(real_of_num(1))) } else { (nearzeta(n, s) + Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s - Cx(real_of_num(1)))) / (s - Cx(real_of_num(1))) })")))
 }
-
-///|
-let genzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("genzeta")
 
 ///|
 /// `genzeta`
 pub fn genzeta() -> @kernel.Thm {
-  genzeta_c.get()
+  thm_store.get("genzeta")
 }
 
 ///|
 /// zeta
 fn step_9() -> Unit raise {
-  zeta_c.set(@pair.new_definition(@term_syntax.parse_term("(zeta : (Cart[Real, 2]) -> Cart[Real, 2])((s : Cart[Real, 2])) == genzeta(1, s)")))
+  thm_store.set("zeta", @pair.new_definition(@term_syntax.parse_term("(zeta : (Cart[Real, 2]) -> Cart[Real, 2])((s : Cart[Real, 2])) == genzeta(1, s)")))
 }
-
-///|
-let zeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("zeta")
 
 ///|
 /// `zeta`
 pub fn zeta() -> @kernel.Thm {
-  zeta_c.get()
+  thm_store.get("zeta")
 }
 
 ///|
@@ -265,16 +247,13 @@ fn step_10() -> Unit raise {
   let t30 = @term_syntax.parse_term("1")
   let t31 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => (z : Cart[Real, 2]) => if n == 0 { Cx(real_of_num(1)) / cpow(z, (s : Cart[Real, 2]) - Cx(real_of_num(1))) } else { if n == 1 { (Cx(real_of_num(1)) - s) / cpow(z, s) } else { s * ((s - Cx(real_of_num(1))) / cpow(z, s + Cx(real_of_num(1)))) } }"), t30, t29, t28]), @canal.complex_taylor()))
   let t120 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t31), t32), @tactics.ants_tac), t100), t101), t102), t103), t104), t105), t113), t114), t115), t116), t117), @tactics.ap_thm_tac), @tactics.ap_term_tac), @tactics.ap_term_tac), t118), t119)
-  nearzeta_bound_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ n : Num, !(n == 0) && real_of_num(0) <= Re(s) + real_of_num(1) → norm((s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(n)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(n + 1)), s - Cx(real_of_num(1))))) <= norm(s * ((s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(n)), s + Cx(real_of_num(1)))))"), t120))
+  thm_store.set("NEARZETA_BOUND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ n : Num, !(n == 0) && real_of_num(0) <= Re(s) + real_of_num(1) → norm((s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(n)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(n + 1)), s - Cx(real_of_num(1))))) <= norm(s * ((s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(n)), s + Cx(real_of_num(1)))))"), t120))
 }
-
-///|
-let nearzeta_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_BOUND_LEMMA")
 
 ///|
 /// `NEARZETA_BOUND_LEMMA`
 pub fn nearzeta_bound_lemma() -> @kernel.Thm {
-  nearzeta_bound_lemma_c.get()
+  thm_store.get("NEARZETA_BOUND_LEMMA")
 }
 
 ///|
@@ -291,16 +270,13 @@ fn step_11() -> Unit raise {
   let t122 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t121 = @simp.asm_simp_tac(@list.List([@transcendentals.norm_cpow_real(), @complexes.real_cx(), @complexes.re_cx(), @real.real_of_num_lt(), @arith.lt_nz()]))
   let t131 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t121), t122), t123), @tactics.conj_tac), t130)
-  norm_cpow_lowerbound_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ s : Cart[Real, 2], ∀ n : Num, real_of_num(m) <= Re(s) && !(n == 0) → pow(real_of_num(n), m) <= norm(cpow(Cx(real_of_num(n)), s))"), t131))
+  thm_store.set("NORM_CPOW_LOWERBOUND", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ s : Cart[Real, 2], ∀ n : Num, real_of_num(m) <= Re(s) && !(n == 0) → pow(real_of_num(n), m) <= norm(cpow(Cx(real_of_num(n)), s))"), t131))
 }
-
-///|
-let norm_cpow_lowerbound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_CPOW_LOWERBOUND")
 
 ///|
 /// `NORM_CPOW_LOWERBOUND`
 pub fn norm_cpow_lowerbound() -> @kernel.Thm {
-  norm_cpow_lowerbound_c.get()
+  thm_store.get("NORM_CPOW_LOWERBOUND")
 }
 
 ///|
@@ -311,16 +287,13 @@ fn step_12() -> Unit raise {
   let t133 = @tactics.repeat_tac(@tactics.strip_tac)
   let t132 = @simp.rewrite_tac(@list.List([@realax.real_div(), @realax.real_mul_lid()]))
   let t136 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@complexes.complex_norm_div(), @complexes.complex_norm_cx(), @calc_int.real_abs_num()])), t132), t133), t134), t135)
-  zetaterm_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ n : Num, ∀ m : Num, real_of_num(m) <= Re(s) && !(n == 0) → norm(Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s)) <= inv(pow(real_of_num(n), m))"), t136))
+  thm_store.set("ZETATERM_BOUND", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ n : Num, ∀ m : Num, real_of_num(m) <= Re(s) && !(n == 0) → norm(Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s)) <= inv(pow(real_of_num(n), m))"), t136))
 }
-
-///|
-let zetaterm_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETATERM_BOUND")
 
 ///|
 /// `ZETATERM_BOUND`
 pub fn zetaterm_bound() -> @kernel.Thm {
-  zetaterm_bound_c.get()
+  thm_store.get("ZETATERM_BOUND")
 }
 
 ///|
@@ -359,16 +332,13 @@ fn step_13() -> Unit raise {
   let t138 = @tactics.match_mp_tac(@topology.series_comparison())
   let t137 = @simp.rewrite_tac(@list.List([@topology.summable()]))
   let t167 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t137), t138), t139), @tactics.conj_tac), t149), t150), t151), t152), @tactics.strip_tac), t154), t155), t156), t157), @tactics.conj_tac), t163), t164), t165), t166), @int.asm_arith_tac)
-  zeta_converges_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(2) <= Re(s) → summable(from(n), (m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s))"), t167))
+  thm_store.set("ZETA_CONVERGES_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(2) <= Re(s) → summable(from(n), (m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s))"), t167))
 }
-
-///|
-let zeta_converges_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETA_CONVERGES_LEMMA")
 
 ///|
 /// `ZETA_CONVERGES_LEMMA`
 pub fn zeta_converges_lemma() -> @kernel.Thm {
-  zeta_converges_lemma_c.get()
+  thm_store.get("ZETA_CONVERGES_LEMMA")
 }
 
 ///|
@@ -437,16 +407,13 @@ fn step_14() -> Unit raise {
   let t168 = @term_syntax.parse_term("(n : Num)")
   let t169 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), (s : Cart[Real, 2]))"), t168]), @topology.series_diffs()))
   let t229 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t169), t170), t171), t172), t173), t174), t175), @tactics.conj_tac), t180), t181), t182), @tactics.conj_tac), t191), t192), t193), @tactics.strip_tac), t195), t196), t199), t200), t201), @tactics.strip_tac), t202), t206), t209), t210), t211), t212), t213), t214), t215), t216), t217), t218), t219), t220), t221), t222), t223), t224), t225), t226), t227), t228), @int.asm_arith_tac)
-  zetadiff_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) → sums((m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s), Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s), from(n))"), t229))
+  thm_store.set("ZETADIFF_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) → sums((m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s), Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s), from(n))"), t229))
 }
-
-///|
-let zetadiff_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETADIFF_CONVERGES")
 
 ///|
 /// `ZETADIFF_CONVERGES`
 pub fn zetadiff_converges() -> @kernel.Thm {
-  zetadiff_converges_c.get()
+  thm_store.get("ZETADIFF_CONVERGES")
 }
 
 ///|
@@ -487,16 +454,13 @@ fn step_15() -> Unit raise {
   let t231 = @simp.rewrite_tac(@list.List([@topology.summable()]))
   let t230 = @simp.rewrite_tac(@list.List([nearzeta(), @topology.sums_infsum()]))
   let t260 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t230), t231), t232), t233), @tactics.conj_tac), t235), t239), t248), t249), t250), t251), t252), t253), t254), @tactics.disch_tac), @tactics.ap_term_tac), t255), t256), t257), @tactics.ap_term_tac), @tactics.ap_term_tac), t258), t259)
-  nearzeta_converges_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(1) <= Re(s) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), nearzeta(n, s), from(n))"), t260))
+  thm_store.set("NEARZETA_CONVERGES_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(1) <= Re(s) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), nearzeta(n, s), from(n))"), t260))
 }
-
-///|
-let nearzeta_converges_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_CONVERGES_LEMMA")
 
 ///|
 /// `NEARZETA_CONVERGES_LEMMA`
 pub fn nearzeta_converges_lemma() -> @kernel.Thm {
-  nearzeta_converges_lemma_c.get()
+  thm_store.get("NEARZETA_CONVERGES_LEMMA")
 }
 
 ///|
@@ -574,32 +538,26 @@ fn step_16() -> Unit raise {
     })(t269(x270))
   })
   let t314 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t271), t273), @tactics.ants_tac), t278), t279), t285), t286), @class.cond_cases_tac), t288), t297), t301), t311), t312), t313)
-  genzeta_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s), genzeta(n, s), from(n))"), t314))
+  thm_store.set("GENZETA_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((m : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s), genzeta(n, s), from(n))"), t314))
 }
-
-///|
-let genzeta_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENZETA_CONVERGES")
 
 ///|
 /// `GENZETA_CONVERGES`
 pub fn genzeta_converges() -> @kernel.Thm {
-  genzeta_converges_c.get()
+  thm_store.get("GENZETA_CONVERGES")
 }
 
 ///|
 /// ZETA_CONVERGES
 fn step_17() -> Unit raise {
   let t315 = @simp.rewrite_tac(@list.List([zeta(), genzeta_converges()]))
-  zeta_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s), zeta(s), from(1))"), t315))
+  thm_store.set("ZETA_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s), zeta(s), from(1))"), t315))
 }
-
-///|
-let zeta_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETA_CONVERGES")
 
 ///|
 /// `ZETA_CONVERGES`
 pub fn zeta_converges() -> @kernel.Thm {
-  zeta_converges_c.get()
+  thm_store.get("ZETA_CONVERGES")
 }
 
 ///|
@@ -717,16 +675,13 @@ fn step_18() -> Unit raise {
   let t318 = @term_syntax.parse_term("(n : Num) => (z : Cart[Real, 2]) => -clog(Cx(real_of_num(n))) / cpow(Cx(real_of_num(n)), z)")
   let t319 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => (z : Cart[Real, 2]) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), z)"), t318, t317, t316]), @cauchy.series_and_derivative_comparison_complex()))
   let t405 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t319), t320), @tactics.ants_tac), t355), t356), t358), @tactics.disch_tac), t365), t366), t372), t373), @tactics.ap_thm_tac), @tactics.ap_term_tac), t374), t375), t382), t383), t389), t390), t391), t392), t393), @tactics.disch_tac), t394), t399), t402), t403), t404), @vectors.asm_norm_arith_tac)
-  complex_derivative_zeta_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((n : Num) => -clog(Cx(real_of_num(n))) / cpow(Cx(real_of_num(n)), s), complex_derivative(zeta, s), from(1))"), t405))
+  thm_store.set("COMPLEX_DERIVATIVE_ZETA_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((n : Num) => -clog(Cx(real_of_num(n))) / cpow(Cx(real_of_num(n)), s), complex_derivative(zeta, s), from(1))"), t405))
 }
-
-///|
-let complex_derivative_zeta_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_ZETA_CONVERGES")
 
 ///|
 /// `COMPLEX_DERIVATIVE_ZETA_CONVERGES`
 pub fn complex_derivative_zeta_converges() -> @kernel.Thm {
-  complex_derivative_zeta_converges_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_ZETA_CONVERGES")
 }
 
 ///|
@@ -809,16 +764,13 @@ fn step_19() -> Unit raise {
       })(x448))
     })(x449)(x449)
   }), @tactics.ants_tac), t452), t453), t454), t455), t456), t457), @tactics.conj_tac), t463), t464), t465), t466), t467), t468), t469), t470), t471), @calc_rat.asm_real_arith_tac)
-  holomorphic_nearzeta_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], ∃ g' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : Cart[Real, 2], IN(s, {(s : Cart[Real, 2]) | Re(s) > real_of_num(0)}) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), g(s), from(n)) && sums((m : Num) => (Cx(real_of_num(1)) - (s - Cx(real_of_num(1))) * clog(Cx(real_of_num(m)))) / cpow(Cx(real_of_num(m)), s) - (clog(Cx(real_of_num(m + 1))) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1))) - clog(Cx(real_of_num(m))) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1)))), g'(s), from(n)) && has_complex_derivative(g, g'(s), at(s)))"), t472))
+  thm_store.set("HOLOMORPHIC_NEARZETA_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → (∃ g : (Cart[Real, 2]) -> Cart[Real, 2], ∃ g' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : Cart[Real, 2], IN(s, {(s : Cart[Real, 2]) | Re(s) > real_of_num(0)}) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), g(s), from(n)) && sums((m : Num) => (Cx(real_of_num(1)) - (s - Cx(real_of_num(1))) * clog(Cx(real_of_num(m)))) / cpow(Cx(real_of_num(m)), s) - (clog(Cx(real_of_num(m + 1))) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1))) - clog(Cx(real_of_num(m))) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1)))), g'(s), from(n)) && has_complex_derivative(g, g'(s), at(s)))"), t472))
 }
-
-///|
-let holomorphic_nearzeta_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_NEARZETA_LEMMA")
 
 ///|
 /// `HOLOMORPHIC_NEARZETA_LEMMA`
 pub fn holomorphic_nearzeta_lemma() -> @kernel.Thm {
-  holomorphic_nearzeta_lemma_c.get()
+  thm_store.get("HOLOMORPHIC_NEARZETA_LEMMA")
 }
 
 ///|
@@ -889,16 +841,13 @@ fn step_20() -> Unit raise {
     })(t476(x477))
   })
   let t521 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t478), t479), t481), t489), @tactics.strip_tac), t493), t496), t500), t501), t502), t506), t519), t520)
-  holomorphic_nearzeta_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], 1 <= n && real_of_num(0) < Re(s) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), nearzeta(n, s), from(n)) && sums((m : Num) => (Cx(real_of_num(1)) - (s - Cx(real_of_num(1))) * clog(Cx(real_of_num(m)))) / cpow(Cx(real_of_num(m)), s) - (clog(Cx(real_of_num(m + 1))) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1))) - clog(Cx(real_of_num(m))) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1)))), complex_derivative(nearzeta(n), s), from(n)) && has_complex_derivative(nearzeta(n), complex_derivative(nearzeta(n), s), at(s))"), t521))
+  thm_store.set("HOLOMORPHIC_NEARZETA_STRONG", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], 1 <= n && real_of_num(0) < Re(s) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), nearzeta(n, s), from(n)) && sums((m : Num) => (Cx(real_of_num(1)) - (s - Cx(real_of_num(1))) * clog(Cx(real_of_num(m)))) / cpow(Cx(real_of_num(m)), s) - (clog(Cx(real_of_num(m + 1))) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1))) - clog(Cx(real_of_num(m))) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1)))), complex_derivative(nearzeta(n), s), from(n)) && has_complex_derivative(nearzeta(n), complex_derivative(nearzeta(n), s), at(s))"), t521))
 }
-
-///|
-let holomorphic_nearzeta_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_NEARZETA_STRONG")
 
 ///|
 /// `HOLOMORPHIC_NEARZETA_STRONG`
 pub fn holomorphic_nearzeta_strong() -> @kernel.Thm {
-  holomorphic_nearzeta_strong_c.get()
+  thm_store.get("HOLOMORPHIC_NEARZETA_STRONG")
 }
 
 ///|
@@ -917,32 +866,26 @@ fn step_21() -> Unit raise {
   let t523 = @tactics.match_mp_tac(@topology.summable_eq_cofinite())
   let t522 = @simp.rewrite_tac(@list.List([nearzeta(), @topology.sums_infsum()]))
   let t533 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t522), t523), t524), t527), t532)
-  nearzeta_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), nearzeta(n, s), from(n))"), t533))
+  thm_store.set("NEARZETA_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(0) < Re(s) → sums((m : Num) => (s - Cx(real_of_num(1))) / cpow(Cx(real_of_num(m)), s) - (Cx(real_of_num(1)) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1))) - Cx(real_of_num(1)) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1)))), nearzeta(n, s), from(n))"), t533))
 }
-
-///|
-let nearzeta_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_CONVERGES")
 
 ///|
 /// `NEARZETA_CONVERGES`
 pub fn nearzeta_converges() -> @kernel.Thm {
-  nearzeta_converges_c.get()
+  thm_store.get("NEARZETA_CONVERGES")
 }
 
 ///|
 /// SUMS_COMPLEX_DERIVATIVE_NEARZETA
 fn step_22() -> Unit raise {
   let t534 = @simp.simp_tac(@list.List([holomorphic_nearzeta_strong()]))
-  sums_complex_derivative_nearzeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], 1 <= n && real_of_num(0) < Re(s) → sums((m : Num) => (Cx(real_of_num(1)) - (s - Cx(real_of_num(1))) * clog(Cx(real_of_num(m)))) / cpow(Cx(real_of_num(m)), s) - (clog(Cx(real_of_num(m + 1))) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1))) - clog(Cx(real_of_num(m))) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1)))), complex_derivative(nearzeta(n), s), from(n))"), t534))
+  thm_store.set("SUMS_COMPLEX_DERIVATIVE_NEARZETA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], 1 <= n && real_of_num(0) < Re(s) → sums((m : Num) => (Cx(real_of_num(1)) - (s - Cx(real_of_num(1))) * clog(Cx(real_of_num(m)))) / cpow(Cx(real_of_num(m)), s) - (clog(Cx(real_of_num(m + 1))) / cpow(Cx(real_of_num(m + 1)), s - Cx(real_of_num(1))) - clog(Cx(real_of_num(m))) / cpow(Cx(real_of_num(m)), s - Cx(real_of_num(1)))), complex_derivative(nearzeta(n), s), from(n))"), t534))
 }
-
-///|
-let sums_complex_derivative_nearzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_COMPLEX_DERIVATIVE_NEARZETA")
 
 ///|
 /// `SUMS_COMPLEX_DERIVATIVE_NEARZETA`
 pub fn sums_complex_derivative_nearzeta() -> @kernel.Thm {
-  sums_complex_derivative_nearzeta_c.get()
+  thm_store.get("SUMS_COMPLEX_DERIVATIVE_NEARZETA")
 }
 
 ///|
@@ -951,16 +894,13 @@ fn step_23() -> Unit raise {
   let t536 = @meson.meson_tac(@list.List([holomorphic_nearzeta_strong()]))
   let t535 = @simp.rewrite_tac(@list.List([@realax.real_gt()]))
   let t537 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@canal.holomorphic_on_open(), @canal.open_halfspace_re_gt(), @sets.in_elim_thm()])), t535), t536)
-  holomorphic_nearzeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → holomorphic_on(nearzeta(n), {(s : Cart[Real, 2]) | Re(s) > real_of_num(0)})"), t537))
+  thm_store.set("HOLOMORPHIC_NEARZETA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → holomorphic_on(nearzeta(n), {(s : Cart[Real, 2]) | Re(s) > real_of_num(0)})"), t537))
 }
-
-///|
-let holomorphic_nearzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_NEARZETA")
 
 ///|
 /// `HOLOMORPHIC_NEARZETA`
 pub fn holomorphic_nearzeta() -> @kernel.Thm {
-  holomorphic_nearzeta_c.get()
+  thm_store.get("HOLOMORPHIC_NEARZETA")
 }
 
 ///|
@@ -977,16 +917,13 @@ fn step_24() -> Unit raise {
     })(t541(x542))
   })
   let t545 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t543), t544)
-  complex_differentiable_nearzeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], 1 <= n && real_of_num(0) < Re(s) → complex_differentiable(nearzeta(n), at(s))"), t545))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_NEARZETA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], 1 <= n && real_of_num(0) < Re(s) → complex_differentiable(nearzeta(n), at(s))"), t545))
 }
-
-///|
-let complex_differentiable_nearzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_NEARZETA")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_NEARZETA`
 pub fn complex_differentiable_nearzeta() -> @kernel.Thm {
-  complex_differentiable_nearzeta_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_NEARZETA")
 }
 
 ///|
@@ -1009,16 +946,13 @@ fn step_25() -> Unit raise {
   let t547 = @tactics.match_mp_tac(@topology.infsum_unique())
   let t546 = @simp.rewrite_tac(@list.List([nearzeta(), @complexes.complex_sub_refl()]))
   let t560 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t546), t547), t548), t549), t550), t551), t552), @tactics.disch_tac), t556), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t557), t558), t559)
-  nearzeta_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → nearzeta(n, Cx(real_of_num(1))) == Cx(real_of_num(0))"), t560))
+  thm_store.set("NEARZETA_1", @tactics.prove(@term_syntax.parse_term("∀ n : Num, 1 <= n → nearzeta(n, Cx(real_of_num(1))) == Cx(real_of_num(0))"), t560))
 }
-
-///|
-let nearzeta_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_1")
 
 ///|
 /// `NEARZETA_1`
 pub fn nearzeta_1() -> @kernel.Thm {
-  nearzeta_1_c.get()
+  thm_store.get("NEARZETA_1")
 }
 
 ///|
@@ -1044,16 +978,13 @@ fn step_26() -> Unit raise {
       s562(x563)
     }
   }, @list.List([@equal.gsym(@class.eta_ax())])), t564), t565), t566), t567), t568), t569), t570), @tactics.conj_tac), t577)
-  holomorphic_zeta_c.set(@tactics.prove(@term_syntax.parse_term("holomorphic_on(zeta, {(s : Cart[Real, 2]) | Re(s) > real_of_num(0) && !(s == Cx(real_of_num(1)))})"), t578))
+  thm_store.set("HOLOMORPHIC_ZETA", @tactics.prove(@term_syntax.parse_term("holomorphic_on(zeta, {(s : Cart[Real, 2]) | Re(s) > real_of_num(0) && !(s == Cx(real_of_num(1)))})"), t578))
 }
-
-///|
-let holomorphic_zeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HOLOMORPHIC_ZETA")
 
 ///|
 /// `HOLOMORPHIC_ZETA`
 pub fn holomorphic_zeta() -> @kernel.Thm {
-  holomorphic_zeta_c.get()
+  thm_store.get("HOLOMORPHIC_ZETA")
 }
 
 ///|
@@ -1063,16 +994,13 @@ fn step_27() -> Unit raise {
   let t580 = @simp.simp_tac(@list.List([@canal.holomorphic_on_open(), @topology.open_delete(), @canal.open_halfspace_re_gt()]))
   let t579 = @simp.rewrite_tac(@list.List([@sets.set_rule(@term_syntax.parse_term("{(s : _) | (P : (_) -> Bool)(s) && !(s == (a : _))} == DELETE({(s : _) | P(s)}, a)"))]))
   let t582 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(holomorphic_zeta()), t579), t580), t581)
-  complex_differentiable_at_zeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && !(s == Cx(real_of_num(1))) → complex_differentiable(zeta, at(s))"), t582))
+  thm_store.set("COMPLEX_DIFFERENTIABLE_AT_ZETA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && !(s == Cx(real_of_num(1))) → complex_differentiable(zeta, at(s))"), t582))
 }
-
-///|
-let complex_differentiable_at_zeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_AT_ZETA")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_AT_ZETA`
 pub fn complex_differentiable_at_zeta() -> @kernel.Thm {
-  complex_differentiable_at_zeta_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_AT_ZETA")
 }
 
 ///|
@@ -1137,16 +1065,13 @@ fn step_28() -> Unit raise {
       }, @vectors.vsum_image())(t617))
     })(x618)(x618)
   }), t619), t624), @tactics.ap_thm_tac), @tactics.ap_term_tac), t625), t626), t627)
-  series_divisors_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, _], ∀ p : Num, ∀ l : Cart[Real, _], ∀ k : (Num) -> Bool, sums((n : Num) => x(p * n), l, k) → !(p == 0) && (∀ n : Num, IN(p * n, k) == IN(n, k)) → sums(x, l, {(n : Num) | IN(n, k) && divides(p, n)})"), t628))
+  thm_store.set("SERIES_DIVISORS_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Cart[Real, _], ∀ p : Num, ∀ l : Cart[Real, _], ∀ k : (Num) -> Bool, sums((n : Num) => x(p * n), l, k) → !(p == 0) && (∀ n : Num, IN(p * n, k) == IN(n, k)) → sums(x, l, {(n : Num) | IN(n, k) && divides(p, n)})"), t628))
 }
-
-///|
-let series_divisors_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SERIES_DIVISORS_LEMMA")
 
 ///|
 /// `SERIES_DIVISORS_LEMMA`
 pub fn series_divisors_lemma() -> @kernel.Thm {
-  series_divisors_lemma_c.get()
+  thm_store.get("SERIES_DIVISORS_LEMMA")
 }
 
 ///|
@@ -1248,16 +1173,13 @@ fn step_29() -> Unit raise {
   let t653 = @simp.simp_tac(@list.List([@complexes.cproduct_clauses()]))
   let t652 = @tactics.match_mp_tac(@sets.finite_induct_strong())
   let t706 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj(), @theorems.right_forall_imp_thm()])), @tactics.gen_tac), @tactics.disch_tac), t652), t653), t654), t656), t657), t658), t661), t662), @tactics.strip_tac), t671), t672), t673), t674), t675), t676), t677), t684), @tactics.ants_tac), t696), t697), t698), t699), @tactics.conj_tac), t700), t704), t705)
-  euler_product_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ ps : (Num) -> Bool, real_of_num(1) < Re(s) && FINITE(ps) && (∀ p : Num, IN(p, ps) → prime(p)) → sums((n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s), cproduct(ps, (p : Num) => Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s))) * zeta(s), {(n : Num) | 1 <= n && (∀ p : Num, prime(p) && divides(p, n) → !IN(p, ps))})"), t706))
+  thm_store.set("EULER_PRODUCT_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ ps : (Num) -> Bool, real_of_num(1) < Re(s) && FINITE(ps) && (∀ p : Num, IN(p, ps) → prime(p)) → sums((n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s), cproduct(ps, (p : Num) => Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s))) * zeta(s), {(n : Num) | 1 <= n && (∀ p : Num, prime(p) && divides(p, n) → !IN(p, ps))})"), t706))
 }
-
-///|
-let euler_product_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_PRODUCT_LEMMA")
 
 ///|
 /// `EULER_PRODUCT_LEMMA`
 pub fn euler_product_lemma() -> @kernel.Thm {
-  euler_product_lemma_c.get()
+  thm_store.get("EULER_PRODUCT_LEMMA")
 }
 
 ///|
@@ -1281,16 +1203,13 @@ fn step_30() -> Unit raise {
   let t708 = @tactics.exists_tac(@term_syntax.parse_term("from(1)"))
   let t707 = @tactics.match_mp_tac(@topology.summable_subset())
   let t724 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t707), t708), @tactics.conj_tac), t710), t711), t712), t713), t723)
-  summable_subzeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ t : (Num) -> Bool, real_of_num(1) < Re(s) && !IN(0, t) → summable(t, (n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s))"), t724))
+  thm_store.set("SUMMABLE_SUBZETA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], ∀ t : (Num) -> Bool, real_of_num(1) < Re(s) && !IN(0, t) → summable(t, (n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), s))"), t724))
 }
-
-///|
-let summable_subzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMMABLE_SUBZETA")
 
 ///|
 /// `SUMMABLE_SUBZETA`
 pub fn summable_subzeta() -> @kernel.Thm {
-  summable_subzeta_c.get()
+  thm_store.get("SUMMABLE_SUBZETA")
 }
 
 ///|
@@ -1398,16 +1317,13 @@ fn step_31() -> Unit raise {
   let t726 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => infsum({(m : Num) | 1 <= m && (∀ p : Num, prime(p) && divides(p, m) → !IN(p, {(p : Num) | prime(p) && p <= n}))}, (n : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(n)), (s : Cart[Real, 2])))"))
   let t725 = @tactics.match_mp_tac(@topology.lim_transform_eventually())
   let t813 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t725), t726), @tactics.conj_tac), t736), t737), t738), @tactics.strip_tac), t742), t745), t746), t753), t754), t755), t756), t757), t758), t761), t762), @tactics.disch_tac), t764), t765), t766), t767), t774), t775), t782), @tactics.ants_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t783), t784), @tactics.conj_tac), t785), t792), t793), t794), t798), t803), t804), t805), @tactics.conj_tac), t807), t808), t809), @tactics.strip_tac), t810), t811), t812)
-  euler_product_multiply_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → op_minus_minus_gt((n : Num) => cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s))) * zeta(s), Cx(real_of_num(1)), sequentially)"), t813))
+  thm_store.set("EULER_PRODUCT_MULTIPLY", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → op_minus_minus_gt((n : Num) => cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s))) * zeta(s), Cx(real_of_num(1)), sequentially)"), t813))
 }
-
-///|
-let euler_product_multiply_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_PRODUCT_MULTIPLY")
 
 ///|
 /// `EULER_PRODUCT_MULTIPLY`
 pub fn euler_product_multiply() -> @kernel.Thm {
-  euler_product_multiply_c.get()
+  thm_store.get("EULER_PRODUCT_MULTIPLY")
 }
 
 ///|
@@ -1446,16 +1362,13 @@ fn step_32() -> Unit raise {
     })(t817(x818))
   })
   let t839 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t819), t820), t827), t828), t835), t836), t837), t838)
-  zeta_nonzero_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → !(zeta(s) == Cx(real_of_num(0)))"), t839))
+  thm_store.set("ZETA_NONZERO_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → !(zeta(s) == Cx(real_of_num(0)))"), t839))
 }
-
-///|
-let zeta_nonzero_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETA_NONZERO_LEMMA")
 
 ///|
 /// `ZETA_NONZERO_LEMMA`
 pub fn zeta_nonzero_lemma() -> @kernel.Thm {
-  zeta_nonzero_lemma_c.get()
+  thm_store.get("ZETA_NONZERO_LEMMA")
 }
 
 ///|
@@ -1491,16 +1404,13 @@ fn step_33() -> Unit raise {
   let t840 = @term_syntax.parse_term("(x : Cart[Real, _]) => op_minus_minus_gt((n : _) => x, x, (sq : Net[_]))")
   let t843 = @simp.gen_rewrite_tac((x841 : (@kernel.Term) -> @kernel.Thm raise) => @equal.pat_conv(t840, x841), t842)
   let t864 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t843), t844), t845), t851), t860), t861), t862), t863)
-  euler_product_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → op_minus_minus_gt((n : Num) => cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => inv(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s)))), zeta(s), sequentially)"), t864))
+  thm_store.set("EULER_PRODUCT", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → op_minus_minus_gt((n : Num) => cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => inv(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s)))), zeta(s), sequentially)"), t864))
 }
-
-///|
-let euler_product_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EULER_PRODUCT")
 
 ///|
 /// `EULER_PRODUCT`
 pub fn euler_product() -> @kernel.Thm {
-  euler_product_c.get()
+  thm_store.get("EULER_PRODUCT")
 }
 
 ///|
@@ -1521,16 +1431,13 @@ fn step_34() -> Unit raise {
   let t866 = @simp.simp_tac(@list.List([@equal.gsym(@complexes.vsum_cx()), @iterate.finite_numseg(), @complexes.re_cx(), @real.real_lt_01(), @arith.le_refl()]))
   let t865 = @term_syntax.parse_term("Cx(real_of_num(1))")
   let t879 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("1"), t865]), sums_complex_derivative_nearzeta())), t866), t867), t868), t869), t870), t871), t872), t875), t876), t878)
-  sums_gamma_c.set(@tactics.prove(@term_syntax.parse_term("op_minus_minus_gt((n : Num) => Cx(sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i) - (log(real_of_num(i + 1)) - log(real_of_num(i))))), complex_derivative(nearzeta(1), Cx(real_of_num(1))), sequentially)"), t879))
+  thm_store.set("SUMS_GAMMA", @tactics.prove(@term_syntax.parse_term("op_minus_minus_gt((n : Num) => Cx(sum(op_dot_dot(1, n), (i : Num) => real_of_num(1) / real_of_num(i) - (log(real_of_num(i + 1)) - log(real_of_num(i))))), complex_derivative(nearzeta(1), Cx(real_of_num(1))), sequentially)"), t879))
 }
-
-///|
-let sums_gamma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUMS_GAMMA")
 
 ///|
 /// `SUMS_GAMMA`
 pub fn sums_gamma() -> @kernel.Thm {
-  sums_gamma_c.get()
+  thm_store.get("SUMS_GAMMA")
 }
 
 ///|
@@ -1576,16 +1483,13 @@ fn step_35() -> Unit raise {
     }
   })
   let t914 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([zeta(), genzeta()])), @tactics.disch_tac), t883), t913)
-  zeta_1_nz_c.set(@tactics.prove(@term_syntax.parse_term("!(zeta(Cx(real_of_num(1))) == Cx(real_of_num(0)))"), t914))
+  thm_store.set("ZETA_1_NZ", @tactics.prove(@term_syntax.parse_term("!(zeta(Cx(real_of_num(1))) == Cx(real_of_num(0)))"), t914))
 }
-
-///|
-let zeta_1_nz_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETA_1_NZ")
 
 ///|
 /// `ZETA_1_NZ`
 pub fn zeta_1_nz() -> @kernel.Thm {
-  zeta_1_nz_c.get()
+  thm_store.get("ZETA_1_NZ")
 }
 
 ///|
@@ -1786,16 +1690,13 @@ fn step_36() -> Unit raise {
   let t933 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => pow(cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => inv(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), (x : Cart[Real, 2]))))), 3) * (pow(cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => inv(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), x + ii * (y : Cart[Real, 2]))))), 4) * pow(cproduct({(p : Num) | prime(p) && p <= n}, (p : Num) => inv(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), x + Cx(real_of_num(2)) * (ii * y))))), 2))"))
   let t932 = @tactics.match_mp_tac(@bool.ispec(@term_syntax.parse_term("sequentially"), @topology.lim_norm_lbound()))
   let t1080 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t932), t933), t934), @tactics.conj_tac), t939), t940), t941), t942), t946), t947), t948), t949), t950), t951), @tactics.conj_tac), t975), t977), t978), t979), t980), t981), t982), t983), t984), @tactics.strip_tac), t985), t986), t992), t993), t994), t996), t1004), t1008), t1009), t1010), t1011), t1015), t1016), t1017), t1018), t1019), t1020), t1021), t1022), t1023), t1024), t1025), t1026), t1027), t1028), t1032), t1039), t1040), t1042), t1043), t1049), t1050), t1051), @tactics.conj_tac), t1061), t1062), t1063), t1064), t1065), t1066), t1067), @tactics.conj_tac), t1074), t1078), t1079)
-  zeta_multiple_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) && real_of_num(1) < Re(x) → real_of_num(1) <= norm(pow(zeta(x), 3) * (pow(zeta(x + ii * y), 4) * pow(zeta(x + Cx(real_of_num(2)) * (ii * y)), 2)))"), t1080))
+  thm_store.set("ZETA_MULTIPLE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ x : Cart[Real, 2], ∀ y : Cart[Real, 2], real(x) && real(y) && real_of_num(1) < Re(x) → real_of_num(1) <= norm(pow(zeta(x), 3) * (pow(zeta(x + ii * y), 4) * pow(zeta(x + Cx(real_of_num(2)) * (ii * y)), 2)))"), t1080))
 }
-
-///|
-let zeta_multiple_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETA_MULTIPLE_BOUND")
 
 ///|
 /// `ZETA_MULTIPLE_BOUND`
 pub fn zeta_multiple_bound() -> @kernel.Thm {
-  zeta_multiple_bound_c.get()
+  thm_store.get("ZETA_MULTIPLE_BOUND")
 }
 
 ///|
@@ -1899,16 +1800,13 @@ fn step_37() -> Unit raise {
   let t1082 = @simp.asm_simp_tac(@list.List([zeta_nonzero_lemma()]))
   let t1081 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1168 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(1) <= (x : Real)) == (real_of_num(1) < x || x == real_of_num(1))"))])), t1081), @tactics.strip_tac), t1082), t1083), t1084), t1085), t1086), t1087), @tactics.disch_tac), t1091), t1093), t1094), t1095), t1096), t1100), t1106), t1107), @tactics.conj_tac), t1110), t1111), t1112), @tactics.conj_tac), t1126), t1127), t1128), t1129), @tactics.conj_tac), t1133), t1134), @tactics.conj_tac), t1150), t1151), t1152), @tactics.conj_tac), t1157), t1158), t1159), t1160), t1161), t1162), t1163), t1164), t1165), t1166), t1167)
-  zeta_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) <= Re(s) → !(zeta(s) == Cx(real_of_num(0)))"), t1168))
+  thm_store.set("ZETA_NONZERO", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) <= Re(s) → !(zeta(s) == Cx(real_of_num(0)))"), t1168))
 }
-
-///|
-let zeta_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ZETA_NONZERO")
 
 ///|
 /// `ZETA_NONZERO`
 pub fn zeta_nonzero() -> @kernel.Thm {
-  zeta_nonzero_c.get()
+  thm_store.get("ZETA_NONZERO")
 }
 
 ///|
@@ -1933,16 +1831,13 @@ fn step_38() -> Unit raise {
     })(t1172(x1173))
   })
   let t1182 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t1174), t1175), @class.cond_cases_tac), t1176), t1180), t1181)
-  nearzeta_nonzero_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) <= Re(s) → !(nearzeta(1, s) + Cx(real_of_num(1)) == Cx(real_of_num(0)))"), t1182))
+  thm_store.set("NEARZETA_NONZERO", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) <= Re(s) → !(nearzeta(1, s) + Cx(real_of_num(1)) == Cx(real_of_num(0)))"), t1182))
 }
-
-///|
-let nearzeta_nonzero_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_NONZERO")
 
 ///|
 /// `NEARZETA_NONZERO`
 pub fn nearzeta_nonzero() -> @kernel.Thm {
-  nearzeta_nonzero_c.get()
+  thm_store.get("NEARZETA_NONZERO")
 }
 
 ///|
@@ -1983,16 +1878,13 @@ fn step_39() -> Unit raise {
   let t1185 = @term_syntax.parse_term("(z : Cart[Real, 2]) => inv(z - Cx(real_of_num(1)))")
   let t1186 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(z : Cart[Real, 2]) => clog(Cx(real_of_num(1)) - z)"), t1185, t1184, t1183]), @canal.complex_differentiable_bound()))
   let t1214 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1186), @tactics.ants_tac), t1200), t1201), t1202), @tactics.disch_tac), @tactics.conj_tac), t1209), t1210), t1211), t1212), t1213), @vectors.asm_norm_arith_tac)
-  norm_clog_bound_c.set(@tactics.prove(@term_syntax.parse_term("norm((z : Cart[Real, 2])) <= real_of_num(1) / real_of_num(2) → norm(clog(Cx(real_of_num(1)) - z)) <= real_of_num(2) * norm(z)"), t1214))
+  thm_store.set("NORM_CLOG_BOUND", @tactics.prove(@term_syntax.parse_term("norm((z : Cart[Real, 2])) <= real_of_num(1) / real_of_num(2) → norm(clog(Cx(real_of_num(1)) - z)) <= real_of_num(2) * norm(z)"), t1214))
 }
-
-///|
-let norm_clog_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NORM_CLOG_BOUND")
 
 ///|
 /// `NORM_CLOG_BOUND`
 pub fn norm_clog_bound() -> @kernel.Thm {
-  norm_clog_bound_c.get()
+  thm_store.get("NORM_CLOG_BOUND")
 }
 
 ///|
@@ -2109,58 +2001,43 @@ fn step_40() -> Unit raise {
   let t1235 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.in_elim_thm(), @realax.real_gt()])), t1216), @canal.complex_diff_tac), t1217), t1218), t1220), t1221), t1223), t1224), t1225), t1226), t1227), t1228), t1229), t1231), t1232), t1233), t1234), @calc_rat.asm_real_arith_tac), @tactics.all_tac])
   let t1215 = @simp.rewrite_tac(@list.List([@canal.open_halfspace_re_gt()]))
   let t1310 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@cauchy.series_and_derivative_comparison_complex()), t1215), @tactics.conj_tac), t1235), t1236), t1237), @tactics.disch_tac), t1238), t1239), t1240), @tactics.conj_tac), t1257), @tactics.conj_tac), t1258), t1262), t1270), t1279), t1280), t1281), t1282), t1283), t1284), t1285), t1289), t1290), @tactics.disch_tac), t1291), t1292), @tactics.conj_tac), t1300), t1301), t1302), t1308), t1309), @calc_rat.real_arith_tac)
-  logzeta_exists_c.set(@tactics.prove(@term_syntax.parse_term("∃ logzeta : (Cart[Real, 2]) -> Cart[Real, 2], ∃ logzeta' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : Cart[Real, 2], IN(s, {(s : Cart[Real, 2]) | Re(s) > real_of_num(1)}) → sums((p : Num) => clog(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s))), logzeta(s), {(p : Num) | prime(p)}) && sums((p : Num) => clog(Cx(real_of_num(p))) / (cpow(Cx(real_of_num(p)), s) - Cx(real_of_num(1))), logzeta'(s), {(p : Num) | prime(p)}) && has_complex_derivative(logzeta, logzeta'(s), at(s))"), t1310))
+  thm_store.set("LOGZETA_EXISTS", @tactics.prove(@term_syntax.parse_term("∃ logzeta : (Cart[Real, 2]) -> Cart[Real, 2], ∃ logzeta' : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : Cart[Real, 2], IN(s, {(s : Cart[Real, 2]) | Re(s) > real_of_num(1)}) → sums((p : Num) => clog(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), s))), logzeta(s), {(p : Num) | prime(p)}) && sums((p : Num) => clog(Cx(real_of_num(p))) / (cpow(Cx(real_of_num(p)), s) - Cx(real_of_num(1))), logzeta'(s), {(p : Num) | prime(p)}) && has_complex_derivative(logzeta, logzeta'(s), at(s))"), t1310))
 }
-
-///|
-let logzeta_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOGZETA_EXISTS")
 
 ///|
 /// `LOGZETA_EXISTS`
 pub fn logzeta_exists() -> @kernel.Thm {
-  logzeta_exists_c.get()
+  thm_store.get("LOGZETA_EXISTS")
 }
 
 ///|
 /// LOGZETA_PROPERTIES
 fn step_41() -> Unit raise {
-  logzeta_properties_c.set(@nums.new_specification(@list.List(["logzeta", "logzeta'"]))(logzeta_exists()))
+  thm_store.set("LOGZETA_PROPERTIES", @nums.new_specification(@list.List(["logzeta", "logzeta'"]))(logzeta_exists()))
 }
-
-///|
-let logzeta_properties_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOGZETA_PROPERTIES")
 
 ///|
 /// `LOGZETA_PROPERTIES`
 pub fn logzeta_properties() -> @kernel.Thm {
-  logzeta_properties_c.get()
+  thm_store.get("LOGZETA_PROPERTIES")
 }
-
-///|
-let logzeta_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOGZETA_CONVERGES")
 
 ///|
 /// `LOGZETA_CONVERGES`
 pub fn logzeta_converges() -> @kernel.Thm {
-  logzeta_converges_c.get()
+  thm_store.get("LOGZETA_CONVERGES")
 }
-
-///|
-let logzeta_p_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LOGZETA'_CONVERGES")
 
 ///|
 /// `LOGZETA'_CONVERGES`
 pub fn logzeta_p_converges() -> @kernel.Thm {
-  logzeta_p_converges_c.get()
+  thm_store.get("LOGZETA'_CONVERGES")
 }
-
-///|
-let has_complex_derivative_logzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_LOGZETA")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_LOGZETA`
 pub fn has_complex_derivative_logzeta() -> @kernel.Thm {
-  has_complex_derivative_logzeta_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_LOGZETA")
 }
 
 ///|
@@ -2168,9 +2045,9 @@ pub fn has_complex_derivative_logzeta() -> @kernel.Thm {
 fn step_42() -> Unit raise {
   match @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@sets.in_elim_thm(), @theorems.forall_and_thm(), @realax.real_gt(), @class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool) && (c : Bool)) == ((a → b) && (a → c))"))]))(logzeta_properties())) {
     More(logzeta_converges, tail=More(logzeta_p_converges, tail=More(has_complex_derivative_logzeta, tail=Empty))) => {
-      logzeta_converges_c.set(logzeta_converges)
-      logzeta_p_converges_c.set(logzeta_p_converges)
-      has_complex_derivative_logzeta_c.set(has_complex_derivative_logzeta)
+      thm_store.set("LOGZETA_CONVERGES", logzeta_converges)
+      thm_store.set("LOGZETA'_CONVERGES", logzeta_p_converges)
+      thm_store.set("HAS_COMPLEX_DERIVATIVE_LOGZETA", has_complex_derivative_logzeta)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:1176:4")
@@ -2233,16 +2110,13 @@ fn step_43() -> Unit raise {
   let t1312 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => cexp(vsum(INTER({(p : Num) | prime(p)}, op_dot_dot(0, n)), (p : Num) => -clog(Cx(real_of_num(1)) - inv(cpow(Cx(real_of_num(p)), (s : Cart[Real, 2]))))))"))
   let t1311 = @tactics.match_mp_tac(@bool.ispec(@term_syntax.parse_term("sequentially"), @topology.lim_unique()))
   let t1358 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1311), t1312), t1313), @tactics.conj_tac), t1357)
-  cexp_logzeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → cexp(-logzeta(s)) == zeta(s)"), t1358))
+  thm_store.set("CEXP_LOGZETA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → cexp(-logzeta(s)) == zeta(s)"), t1358))
 }
-
-///|
-let cexp_logzeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CEXP_LOGZETA")
 
 ///|
 /// `CEXP_LOGZETA`
 pub fn cexp_logzeta() -> @kernel.Thm {
-  cexp_logzeta_c.get()
+  thm_store.get("CEXP_LOGZETA")
 }
 
 ///|
@@ -2290,16 +2164,13 @@ fn step_44() -> Unit raise {
   let t1360 = @tactics.exists_tac(@term_syntax.parse_term("(s : Cart[Real, 2]) => cexp(-logzeta(s))"))
   let t1359 = @tactics.match_mp_tac(@canal.has_complex_derivative_transform_at())
   let t1390 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1359), t1360), t1361), t1362), @tactics.conj_tac), t1376), t1384), t1385), t1386), t1387), t1388), t1389)
-  has_complex_derivative_zeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → has_complex_derivative(zeta, -logzeta'(s) * zeta(s), at(s))"), t1390))
+  thm_store.set("HAS_COMPLEX_DERIVATIVE_ZETA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → has_complex_derivative(zeta, -logzeta'(s) * zeta(s), at(s))"), t1390))
 }
-
-///|
-let has_complex_derivative_zeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_COMPLEX_DERIVATIVE_ZETA")
 
 ///|
 /// `HAS_COMPLEX_DERIVATIVE_ZETA`
 pub fn has_complex_derivative_zeta() -> @kernel.Thm {
-  has_complex_derivative_zeta_c.get()
+  thm_store.get("HAS_COMPLEX_DERIVATIVE_ZETA")
 }
 
 ///|
@@ -2308,16 +2179,13 @@ fn step_45() -> Unit raise {
   let t1392 = @simp.asm_simp_tac(@list.List([has_complex_derivative_zeta()]))
   let t1391 = @tactics.match_mp_tac(@canal.has_complex_derivative_derivative())
   let t1393 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1391), t1392)
-  complex_derivative_zeta_v1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → complex_derivative(zeta, s) == -logzeta'(s) * zeta(s)"), t1393))
+  thm_store.set("COMPLEX_DERIVATIVE_ZETA#v1", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → complex_derivative(zeta, s) == -logzeta'(s) * zeta(s)"), t1393))
 }
-
-///|
-let complex_derivative_zeta_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_ZETA")
 
 ///|
 /// `COMPLEX_DERIVATIVE_ZETA`
 pub fn complex_derivative_zeta_v1() -> @kernel.Thm {
-  complex_derivative_zeta_v1_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_ZETA#v1")
 }
 
 ///|
@@ -2335,16 +2203,13 @@ fn step_46() -> Unit raise {
     }
   })
   let t1403 = @tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1397), t1402)
-  converges_logzeta_p_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((p : Num) => Cx(log(real_of_num(p))) / (cpow(Cx(real_of_num(p)), s) - Cx(real_of_num(1))), -(complex_derivative(zeta, s) / zeta(s)), {(p : Num) | prime(p)})"), t1403))
+  thm_store.set("CONVERGES_LOGZETA''", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((p : Num) => Cx(log(real_of_num(p))) / (cpow(Cx(real_of_num(p)), s) - Cx(real_of_num(1))), -(complex_derivative(zeta, s) / zeta(s)), {(p : Num) | prime(p)})"), t1403))
 }
-
-///|
-let converges_logzeta_p_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGES_LOGZETA''")
 
 ///|
 /// `CONVERGES_LOGZETA''`
 pub fn converges_logzeta_p_p() -> @kernel.Thm {
-  converges_logzeta_p_p_c.get()
+  thm_store.get("CONVERGES_LOGZETA''")
 }
 
 ///|
@@ -2352,64 +2217,52 @@ pub fn converges_logzeta_p_p() -> @kernel.Thm {
 fn step_47() -> Unit raise {
   let t1404 = @simp.asm_simp_tac(@list.List([@cauchy.piecewise_differentiable_neg()]))
   let t1405 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@cauchy.valid_path(), @trivia.o_def()])), t1404)
-  valid_path_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], valid_path(g) → valid_path(o(op_minus_minus, g))"), t1405))
+  thm_store.set("VALID_PATH_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], valid_path(g) → valid_path(o(op_minus_minus, g))"), t1405))
 }
-
-///|
-let valid_path_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALID_PATH_NEGATEPATH")
 
 ///|
 /// `VALID_PATH_NEGATEPATH`
 pub fn valid_path_negatepath() -> @kernel.Thm {
-  valid_path_negatepath_c.get()
+  thm_store.get("VALID_PATH_NEGATEPATH")
 }
 
 ///|
 /// PATHSTART_NEGATEPATH
 fn step_48() -> Unit raise {
   let t1406 = @simp.rewrite_tac(@list.List([@paths.pathstart(), @trivia.o_thm()]))
-  pathstart_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], pathstart(o(op_minus_minus, g)) == -pathstart(g)"), t1406))
+  thm_store.set("PATHSTART_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], pathstart(o(op_minus_minus, g)) == -pathstart(g)"), t1406))
 }
-
-///|
-let pathstart_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATHSTART_NEGATEPATH")
 
 ///|
 /// `PATHSTART_NEGATEPATH`
 pub fn pathstart_negatepath() -> @kernel.Thm {
-  pathstart_negatepath_c.get()
+  thm_store.get("PATHSTART_NEGATEPATH")
 }
 
 ///|
 /// PATHFINISH_NEGATEPATH
 fn step_49() -> Unit raise {
   let t1407 = @simp.rewrite_tac(@list.List([@paths.pathfinish(), @trivia.o_thm()]))
-  pathfinish_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], pathfinish(o(op_minus_minus, g)) == -pathfinish(g)"), t1407))
+  thm_store.set("PATHFINISH_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], pathfinish(o(op_minus_minus, g)) == -pathfinish(g)"), t1407))
 }
-
-///|
-let pathfinish_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATHFINISH_NEGATEPATH")
 
 ///|
 /// `PATHFINISH_NEGATEPATH`
 pub fn pathfinish_negatepath() -> @kernel.Thm {
-  pathfinish_negatepath_c.get()
+  thm_store.get("PATHFINISH_NEGATEPATH")
 }
 
 ///|
 /// PATH_IMAGE_NEGATEPATH
 fn step_50() -> Unit raise {
   let t1408 = @simp.rewrite_tac(@list.List([@paths.path_image(), @sets.image_o()]))
-  path_image_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], path_image(o(op_minus_minus, g)) == IMAGE(op_minus_minus, path_image(g))"), t1408))
+  thm_store.set("PATH_IMAGE_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], path_image(o(op_minus_minus, g)) == IMAGE(op_minus_minus, path_image(g))"), t1408))
 }
-
-///|
-let path_image_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_IMAGE_NEGATEPATH")
 
 ///|
 /// `PATH_IMAGE_NEGATEPATH`
 pub fn path_image_negatepath() -> @kernel.Thm {
-  path_image_negatepath_c.get()
+  thm_store.get("PATH_IMAGE_NEGATEPATH")
 }
 
 ///|
@@ -2484,16 +2337,13 @@ fn step_51() -> Unit raise {
     }
   }))
   let t1459 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1415), t1416), t1422), t1423), t1424), t1425), t1429), t1430), t1437), t1438), t1439), @tactics.gen_tac), t1446), t1447), t1448), t1449), t1452), t1453), @tactics.disch_tac), t1454), @tactics.ap_term_tac), t1455), t1456), t1457), t1458)
-  has_path_integral_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ z : _, valid_path(g) && has_path_integral((z : Cart[Real, 2]) => (f : (Cart[Real, 2]) -> Cart[Real, 2])(-z), -(i : Cart[Real, 2]), g) → has_path_integral(f, i, o(op_minus_minus, g))"), t1459))
+  thm_store.set("HAS_PATH_INTEGRAL_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ z : _, valid_path(g) && has_path_integral((z : Cart[Real, 2]) => (f : (Cart[Real, 2]) -> Cart[Real, 2])(-z), -(i : Cart[Real, 2]), g) → has_path_integral(f, i, o(op_minus_minus, g))"), t1459))
 }
-
-///|
-let has_path_integral_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("HAS_PATH_INTEGRAL_NEGATEPATH")
 
 ///|
 /// `HAS_PATH_INTEGRAL_NEGATEPATH`
 pub fn has_path_integral_negatepath() -> @kernel.Thm {
-  has_path_integral_negatepath_c.get()
+  thm_store.get("HAS_PATH_INTEGRAL_NEGATEPATH")
 }
 
 ///|
@@ -2508,16 +2358,13 @@ fn step_52() -> Unit raise {
   let t1461 = @tactics.match_mp_tac(@cauchy.path_integral_unique())
   let t1460 = @simp.asm_simp_tac(@list.List([@cauchy.winding_number_valid_path(), valid_path_negatepath(), path_image_negatepath(), @sets.in_image(), @theorems.unwind_thm2(), @complexes.complex_ring(@term_syntax.parse_term("(Cx(real_of_num(0)) == -(x : Cart[Real, 2])) == (x == Cx(real_of_num(0)))"))]))
   let t1468 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1460), @tactics.ap_term_tac), t1461), t1462), t1463), t1464), t1465), t1466), t1467)
-  winding_number_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ z : _, valid_path(g) && !IN(Cx(real_of_num(0)), path_image(g)) → winding_number((o(op_minus_minus, g), Cx(real_of_num(0)))) == winding_number((g, Cx(real_of_num(0))))"), t1468))
+  thm_store.set("WINDING_NUMBER_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ z : _, valid_path(g) && !IN(Cx(real_of_num(0)), path_image(g)) → winding_number((o(op_minus_minus, g), Cx(real_of_num(0)))) == winding_number((g, Cx(real_of_num(0))))"), t1468))
 }
-
-///|
-let winding_number_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WINDING_NUMBER_NEGATEPATH")
 
 ///|
 /// `WINDING_NUMBER_NEGATEPATH`
 pub fn winding_number_negatepath() -> @kernel.Thm {
-  winding_number_negatepath_c.get()
+  thm_store.get("WINDING_NUMBER_NEGATEPATH")
 }
 
 ///|
@@ -2525,16 +2372,13 @@ pub fn winding_number_negatepath() -> @kernel.Thm {
 fn step_53() -> Unit raise {
   let t1469 = @meson.meson_tac(@list.List([has_path_integral_negatepath(), @complexes.complex_neg_neg()]))
   let t1470 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@cauchy.path_integrable_on()])), t1469)
-  path_integrable_negatepath_c.set(@tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ z : _, valid_path(g) && path_integrable_on((z : Cart[Real, 2]) => (f : (Cart[Real, 2]) -> Cart[Real, 2])(-z), g) → path_integrable_on(f, o(op_minus_minus, g))"), t1470))
+  thm_store.set("PATH_INTEGRABLE_NEGATEPATH", @tactics.prove(@term_syntax.parse_term("∀ g : (Cart[Real, Unit]) -> Cart[Real, 2], ∀ z : _, valid_path(g) && path_integrable_on((z : Cart[Real, 2]) => (f : (Cart[Real, 2]) -> Cart[Real, 2])(-z), g) → path_integrable_on(f, o(op_minus_minus, g))"), t1470))
 }
-
-///|
-let path_integrable_negatepath_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PATH_INTEGRABLE_NEGATEPATH")
 
 ///|
 /// `PATH_INTEGRABLE_NEGATEPATH`
 pub fn path_integrable_negatepath() -> @kernel.Thm {
-  path_integrable_negatepath_c.get()
+  thm_store.get("PATH_INTEGRABLE_NEGATEPATH")
 }
 
 ///|
@@ -2548,16 +2392,13 @@ fn step_54() -> Unit raise {
   let t1472 = @simp.rewrite_tac(@list.List([@equal.gsym(@complexes.complex_div())]))
   let t1471 = @simp.asm_rewrite_tac(@list.List([@complexes.complex_div(), @complexes.complex_mul_lid()]))
   let t1478 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1471), t1472), t1473), t1474), t1475), t1476), t1477)
-  bound_lemma_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ R : Real, norm(z) == R → Cx(real_of_num(1)) / z + z / pow(Cx(R), 2) == Cx(real_of_num(2) * (Re(z) / pow(R, 2)))"), t1478))
+  thm_store.set("BOUND_LEMMA_0", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ R : Real, norm(z) == R → Cx(real_of_num(1)) / z + z / pow(Cx(R), 2) == Cx(real_of_num(2) * (Re(z) / pow(R, 2)))"), t1478))
 }
-
-///|
-let bound_lemma_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_LEMMA_0")
 
 ///|
 /// `BOUND_LEMMA_0`
 pub fn bound_lemma_0() -> @kernel.Thm {
-  bound_lemma_0_c.get()
+  thm_store.get("BOUND_LEMMA_0")
 }
 
 ///|
@@ -2567,16 +2408,13 @@ fn step_55() -> Unit raise {
   let t1480 = @simp.asm_rewrite_tac(@list.List([@real.real_abs_mul(), @real.real_abs_div(), @real.real_abs_pow(), @calc_int.real_abs_num()]))
   let t1479 = @simp.asm_simp_tac(@list.List([bound_lemma_0(), @complexes.complex_norm_cx()]))
   let t1482 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1479), t1480), t1481)
-  bound_lemma_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ R : Real, norm(z) == R → norm(Cx(real_of_num(1)) / z + z / pow(Cx(R), 2)) == real_of_num(2) * (abs(Re(z)) / pow(R, 2))"), t1482))
+  thm_store.set("BOUND_LEMMA_1", @tactics.prove(@term_syntax.parse_term("∀ z : Cart[Real, 2], ∀ R : Real, norm(z) == R → norm(Cx(real_of_num(1)) / z + z / pow(Cx(R), 2)) == real_of_num(2) * (abs(Re(z)) / pow(R, 2))"), t1482))
 }
-
-///|
-let bound_lemma_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_LEMMA_1")
 
 ///|
 /// `BOUND_LEMMA_1`
 pub fn bound_lemma_1() -> @kernel.Thm {
-  bound_lemma_1_c.get()
+  thm_store.get("BOUND_LEMMA_1")
 }
 
 ///|
@@ -2622,16 +2460,13 @@ fn step_56() -> Unit raise {
   let t1484 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(0) <= real_of_num(2) * (x : Real)) == (real_of_num(0) <= x)"))]))
   let t1483 = @simp.rewrite_tac(@list.List([@vectors.norm_le_square(), @complexes.complex_sqnorm(), @vectors.dot_square_norm()]))
   let t1518 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1483), t1484), t1485), t1486), t1487), t1488), t1489), t1490), t1491), t1492), t1495), t1499), t1502), t1506), t1507), t1508), t1509), t1510), t1511), t1512), t1513), t1514), t1515), t1516), t1517)
-  bound_lemma_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : Real, ∀ x : Real, ∀ z : Cart[Real, 2], Re(z) == -x && abs(Im(z)) == R && real_of_num(0) <= x && real_of_num(0) < R → norm(Cx(real_of_num(1)) / z + z / pow(Cx(R), 2)) <= real_of_num(2) * (x / pow(R, 2))"), t1518))
+  thm_store.set("BOUND_LEMMA_2", @tactics.prove(@term_syntax.parse_term("∀ R : Real, ∀ x : Real, ∀ z : Cart[Real, 2], Re(z) == -x && abs(Im(z)) == R && real_of_num(0) <= x && real_of_num(0) < R → norm(Cx(real_of_num(1)) / z + z / pow(Cx(R), 2)) <= real_of_num(2) * (x / pow(R, 2))"), t1518))
 }
-
-///|
-let bound_lemma_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_LEMMA_2")
 
 ///|
 /// `BOUND_LEMMA_2`
 pub fn bound_lemma_2() -> @kernel.Thm {
-  bound_lemma_2_c.get()
+  thm_store.get("BOUND_LEMMA_2")
 }
 
 ///|
@@ -2843,16 +2678,13 @@ fn step_57() -> Unit raise {
   let t1654 = @tactics.exists_tac(@term_syntax.parse_term("sum(op_dot_dot(1, (n : Num)), (n : Num) => exp((Re((z : Cart[Real, 2])) - real_of_num(1)) * log(real_of_num(n))))"))
   let t1653 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t1689 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1653), t1654), @tactics.conj_tac), t1670), t1671), t1672), t1688)
-  bound_lemma_3_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ n : Num, (∀ m : Num, 1 <= m → norm(a(m)) <= real_of_num(1)) && 1 <= n && real_of_num(1) <= Re((w : Cart[Real, 2])) && real_of_num(0) < Re((z : Cart[Real, 2])) → norm(vsum(op_dot_dot(1, n), (n : Num) => a(n) / cpow(Cx(real_of_num(n)), w - z))) <= exp(Re(z) * log(real_of_num(n))) * (real_of_num(1) / real_of_num(n) + real_of_num(1) / Re(z))"), t1689))
+  thm_store.set("BOUND_LEMMA_3", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ n : Num, (∀ m : Num, 1 <= m → norm(a(m)) <= real_of_num(1)) && 1 <= n && real_of_num(1) <= Re((w : Cart[Real, 2])) && real_of_num(0) < Re((z : Cart[Real, 2])) → norm(vsum(op_dot_dot(1, n), (n : Num) => a(n) / cpow(Cx(real_of_num(n)), w - z))) <= exp(Re(z) * log(real_of_num(n))) * (real_of_num(1) / real_of_num(n) + real_of_num(1) / Re(z))"), t1689))
 }
-
-///|
-let bound_lemma_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_LEMMA_3")
 
 ///|
 /// `BOUND_LEMMA_3`
 pub fn bound_lemma_3() -> @kernel.Thm {
-  bound_lemma_3_c.get()
+  thm_store.get("BOUND_LEMMA_3")
 }
 
 ///|
@@ -3007,16 +2839,13 @@ fn step_58() -> Unit raise {
   let t1691 = @tactics.exists_tac(@term_syntax.parse_term("sum(op_dot_dot((n : Num) + 1, (m : Num)), (n : Num) => real_of_num(1) / exp((Re((z : Cart[Real, 2])) + real_of_num(1)) * log(real_of_num(n))))"))
   let t1690 = @tactics.match_mp_tac(@realax.real_le_trans())
   let t1809 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1690), t1691), @tactics.conj_tac), t1704), t1705), t1706), t1717), t1721), t1723), @tactics.ants_tac), t1772), t1773), @tactics.conj_tac), t1785), t1786), t1792), t1798), t1799), t1803), t1804), t1805), t1806), @tactics.conj_tac), t1807), t1808)
-  bound_lemma_4_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ n : Num, ∀ m : Num, (∀ m : Num, 1 <= m → norm(a(m)) <= real_of_num(1)) && 1 <= n && real_of_num(1) <= Re((w : Cart[Real, 2])) && real_of_num(0) < Re((z : Cart[Real, 2])) → norm(vsum(op_dot_dot(n + 1, m), (n : Num) => a(n) / cpow(Cx(real_of_num(n)), w + z))) <= real_of_num(1) / (Re(z) * exp(Re(z) * log(real_of_num(n))))"), t1809))
+  thm_store.set("BOUND_LEMMA_4", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Cart[Real, 2], ∀ n : Num, ∀ m : Num, (∀ m : Num, 1 <= m → norm(a(m)) <= real_of_num(1)) && 1 <= n && real_of_num(1) <= Re((w : Cart[Real, 2])) && real_of_num(0) < Re((z : Cart[Real, 2])) → norm(vsum(op_dot_dot(n + 1, m), (n : Num) => a(n) / cpow(Cx(real_of_num(n)), w + z))) <= real_of_num(1) / (Re(z) * exp(Re(z) * log(real_of_num(n))))"), t1809))
 }
-
-///|
-let bound_lemma_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUND_LEMMA_4")
 
 ///|
 /// `BOUND_LEMMA_4`
 pub fn bound_lemma_4() -> @kernel.Thm {
-  bound_lemma_4_c.get()
+  thm_store.get("BOUND_LEMMA_4")
 }
 
 ///|
@@ -3041,16 +2870,13 @@ fn step_59() -> Unit raise {
   let t1811 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1810 = @simp.rewrite_tac(@list.List([@equal.gsym(@realanalysis.reallim_sequentially())]))
   let t1828 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("abs((x : Real)) == abs(x - real_of_num(0))"))])), t1810), t1811), t1812), t1813), t1814), t1815), t1816), t1827)
-  overall_bound_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ M : Real, ∀ R : Real, real_of_num(0) < d → (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(real_of_num(2) * (pi / real_of_num(n)) + (real_of_num(6) * (M * (R / (d * exp(d * log(real_of_num(n)))))) + real_of_num(4) * (M / pow(R * log(real_of_num(n)), 2)))) < e))"), t1828))
+  thm_store.set("OVERALL_BOUND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ d : Real, ∀ M : Real, ∀ R : Real, real_of_num(0) < d → (∀ e : Real, real_of_num(0) < e → (∃ N : Num, ∀ n : Num, N <= n → abs(real_of_num(2) * (pi / real_of_num(n)) + (real_of_num(6) * (M * (R / (d * exp(d * log(real_of_num(n)))))) + real_of_num(4) * (M / pow(R * log(real_of_num(n)), 2)))) < e))"), t1828))
 }
-
-///|
-let overall_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OVERALL_BOUND_LEMMA")
 
 ///|
 /// `OVERALL_BOUND_LEMMA`
 pub fn overall_bound_lemma() -> @kernel.Thm {
-  overall_bound_lemma_c.get()
+  thm_store.get("OVERALL_BOUND_LEMMA")
 }
 
 ///|
@@ -4385,16 +4211,13 @@ fn step_60() -> Unit raise {
   let t1830 = @tactics.x_gen_tac(@term_syntax.parse_term("(w : Cart[Real, 2])"))
   let t1829 = @tactics.repeat_tac(@tactics.gen_tac)
   let t2948 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@realax.real_ge(), @canal.analytic_on(), @sets.in_elim_thm()])), t1829), @tactics.strip_tac), t1830), @tactics.disch_tac), t1833), t1834), t1835), t1836), @tactics.strip_tac), t1837), t1841), t1842), t1855), t2043), t2053), t2078), t2081), t2082), t2089), t2090), t2095), t2096), t2097), @tactics.disch_tac), t2104), t2105), @tactics.disch_tac), t2106), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t2107), t2108), t2109), t2110), t2111), t2112), t2113), t2124), t2128), t2142), t2146), t2151), t2152), t2153), t2165), t2166), t2168), t2172), t2195), t2196), t2197), t2201), t2217), t2221), t2273), t2279), t2280), t2281), t2286), t2291), t2295), t2302), t2303), t2304), t2309), t2310), t2311), t2315), t2323), t2327), t2343), t2347), t2355), t2359), t2385), t2389), t2395), t2396), t2397), t2402), t2407), t2411), t2418), t2423), t2452), t2456), t2461), t2462), t2463), t2468), t2472), t2483), t2487), t2499), t2500), t2501), t2502), t2503), @tactics.conj_tac), t2511), t2512), t2513), t2663), t2667), t2668), t2669), t2670), t2671), t2672), @tactics.disch_tac), t2673), @tactics.disch_tac), t2674), @tactics.disch_tac), t2678), t2688), t2689), @tactics.conj_tac), t2783), t2787), t2788), @tactics.ants_tac), t2800), t2801), t2802), t2803), t2804), t2810), t2811), t2812), t2813), t2831), t2837), t2844), t2847), t2849), t2850), t2873), t2947)
-  newman_ingham_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : (Num) -> Cart[Real, 2], (∀ n : Num, 1 <= n → norm(a(n)) <= real_of_num(1)) && analytic_on(f, {(z : Cart[Real, 2]) | Re(z) >= real_of_num(1)}) && (∀ z : Cart[Real, 2], Re(z) > real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1))) → (∀ z : Cart[Real, 2], Re(z) >= real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1)))"), t2948))
+  thm_store.set("NEWMAN_INGHAM_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : (Num) -> Cart[Real, 2], (∀ n : Num, 1 <= n → norm(a(n)) <= real_of_num(1)) && analytic_on(f, {(z : Cart[Real, 2]) | Re(z) >= real_of_num(1)}) && (∀ z : Cart[Real, 2], Re(z) > real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1))) → (∀ z : Cart[Real, 2], Re(z) >= real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1)))"), t2948))
 }
-
-///|
-let newman_ingham_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEWMAN_INGHAM_THEOREM")
 
 ///|
 /// `NEWMAN_INGHAM_THEOREM`
 pub fn newman_ingham_theorem() -> @kernel.Thm {
-  newman_ingham_theorem_c.get()
+  thm_store.get("NEWMAN_INGHAM_THEOREM")
 }
 
 ///|
@@ -4430,16 +4253,13 @@ fn step_61() -> Unit raise {
   let t2949 = @term_syntax.parse_term("(n : Num) => inv(Cx((b : Real))) * (a : (Num) -> Cart[Real, 2])(n)")
   let t2950 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(z : Cart[Real, 2]) => inv(Cx((b : Real))) * (f : (Cart[Real, 2]) -> Cart[Real, 2])(z)"), t2949]), newman_ingham_theorem()))
   let t2974 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2950), t2951), t2952), t2953), t2954), t2955), t2956), t2957), t2958), t2959), t2962), t2963), t2972), t2973)
-  newman_ingham_theorem_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : (Num) -> Cart[Real, 2], ∀ b : Real, real_of_num(0) < b && (∀ n : Num, 1 <= n → norm(a(n)) <= b) && analytic_on(f, {(z : Cart[Real, 2]) | Re(z) >= real_of_num(1)}) && (∀ z : Cart[Real, 2], Re(z) > real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1))) → (∀ z : Cart[Real, 2], Re(z) >= real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1)))"), t2974))
+  thm_store.set("NEWMAN_INGHAM_THEOREM_BOUND", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : (Num) -> Cart[Real, 2], ∀ b : Real, real_of_num(0) < b && (∀ n : Num, 1 <= n → norm(a(n)) <= b) && analytic_on(f, {(z : Cart[Real, 2]) | Re(z) >= real_of_num(1)}) && (∀ z : Cart[Real, 2], Re(z) > real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1))) → (∀ z : Cart[Real, 2], Re(z) >= real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1)))"), t2974))
 }
-
-///|
-let newman_ingham_theorem_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEWMAN_INGHAM_THEOREM_BOUND")
 
 ///|
 /// `NEWMAN_INGHAM_THEOREM_BOUND`
 pub fn newman_ingham_theorem_bound() -> @kernel.Thm {
-  newman_ingham_theorem_bound_c.get()
+  thm_store.get("NEWMAN_INGHAM_THEOREM_BOUND")
 }
 
 ///|
@@ -4450,16 +4270,13 @@ fn step_62() -> Unit raise {
   let t2976 = @tactics.exists_tac(@term_syntax.parse_term("abs((b : Real)) + real_of_num(1)"))
   let t2975 = @tactics.match_mp_tac(newman_ingham_theorem_bound())
   let t2979 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), t2975), t2976), t2977), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t2978)
-  newman_ingham_theorem_strong_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : (Num) -> Cart[Real, 2], ∀ b : Real, (∀ n : Num, 1 <= n → norm(a(n)) <= b) && analytic_on(f, {(z : Cart[Real, 2]) | Re(z) >= real_of_num(1)}) && (∀ z : Cart[Real, 2], Re(z) > real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1))) → (∀ z : Cart[Real, 2], Re(z) >= real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1)))"), t2979))
+  thm_store.set("NEWMAN_INGHAM_THEOREM_STRONG", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ a : (Num) -> Cart[Real, 2], ∀ b : Real, (∀ n : Num, 1 <= n → norm(a(n)) <= b) && analytic_on(f, {(z : Cart[Real, 2]) | Re(z) >= real_of_num(1)}) && (∀ z : Cart[Real, 2], Re(z) > real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1))) → (∀ z : Cart[Real, 2], Re(z) >= real_of_num(1) → sums((n : Num) => a(n) / cpow(Cx(real_of_num(n)), z), f(z), from(1)))"), t2979))
 }
-
-///|
-let newman_ingham_theorem_strong_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEWMAN_INGHAM_THEOREM_STRONG")
 
 ///|
 /// `NEWMAN_INGHAM_THEOREM_STRONG`
 pub fn newman_ingham_theorem_strong() -> @kernel.Thm {
-  newman_ingham_theorem_strong_c.get()
+  thm_store.get("NEWMAN_INGHAM_THEOREM_STRONG")
 }
 
 ///|
@@ -4577,16 +4394,13 @@ fn step_63() -> Unit raise {
   let t2980 = @kernel.assume_rule(@term_syntax.parse_term("(n : Num) + 1 <= (m : Num)"))
   let t2981 = @simp.simp_tac(@list.List([@iterate.sum_clauses_left(), @drule.match_mp(@int.arith_rule(@term_syntax.parse_term("(n : Num) + 1 <= (m : Num) → n <= m")))(t2980)]))
   let t3070 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t2981), t2982), t2986), t2988), @tactics.ants_tac), t3039), t3040), @tactics.conj_tac), t3048), t3049), t3050), t3056), t3057), t3059), t3060), t3061), t3062), t3063), t3064), t3065), t3066), t3067), t3068), t3069)
-  genzeta_bound_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], ∀ m : Num, !(n == 0) && real_of_num(1) < Re(s) && n + 1 <= m → sum(op_dot_dot(n, m), (x : Num) => norm(Cx(real_of_num(1)) / cpow(Cx(real_of_num(x)), s))) <= (real_of_num(1) / real_of_num(n) + real_of_num(1) / (Re(s) - real_of_num(1))) * exp((real_of_num(1) - Re(s)) * log(real_of_num(n)))"), t3070))
+  thm_store.set("GENZETA_BOUND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], ∀ m : Num, !(n == 0) && real_of_num(1) < Re(s) && n + 1 <= m → sum(op_dot_dot(n, m), (x : Num) => norm(Cx(real_of_num(1)) / cpow(Cx(real_of_num(x)), s))) <= (real_of_num(1) / real_of_num(n) + real_of_num(1) / (Re(s) - real_of_num(1))) * exp((real_of_num(1) - Re(s)) * log(real_of_num(n)))"), t3070))
 }
-
-///|
-let genzeta_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENZETA_BOUND_LEMMA")
 
 ///|
 /// `GENZETA_BOUND_LEMMA`
 pub fn genzeta_bound_lemma() -> @kernel.Thm {
-  genzeta_bound_lemma_c.get()
+  thm_store.get("GENZETA_BOUND_LEMMA")
 }
 
 ///|
@@ -4632,16 +4446,13 @@ fn step_64() -> Unit raise {
       })(x3094))
     })(x3095)(x3095)
   }), t3096), t3097), t3098)
-  genzeta_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], !(n == 0) && real_of_num(1) < Re(s) → norm(genzeta(n, s)) <= (real_of_num(1) / real_of_num(n) + real_of_num(1) / (Re(s) - real_of_num(1))) * exp((real_of_num(1) - Re(s)) * log(real_of_num(n)))"), t3099))
+  thm_store.set("GENZETA_BOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], !(n == 0) && real_of_num(1) < Re(s) → norm(genzeta(n, s)) <= (real_of_num(1) / real_of_num(n) + real_of_num(1) / (Re(s) - real_of_num(1))) * exp((real_of_num(1) - Re(s)) * log(real_of_num(n)))"), t3099))
 }
-
-///|
-let genzeta_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENZETA_BOUND")
 
 ///|
 /// `GENZETA_BOUND`
 pub fn genzeta_bound() -> @kernel.Thm {
-  genzeta_bound_c.get()
+  thm_store.get("GENZETA_BOUND")
 }
 
 ///|
@@ -4719,16 +4530,13 @@ fn step_65() -> Unit raise {
       })(x3145))
     })(x3146)(x3146)
   }), t3147), t3148), t3150), t3151)
-  nearzeta_bound_sharp_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], !(n == 0) && real_of_num(0) < Re(s) → norm(nearzeta(n, s)) <= norm(s * (s - Cx(real_of_num(1)))) * ((real_of_num(1) / real_of_num(n) + real_of_num(1) / Re(s)) / exp(Re(s) * log(real_of_num(n))))"), t3152))
+  thm_store.set("NEARZETA_BOUND_SHARP", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], !(n == 0) && real_of_num(0) < Re(s) → norm(nearzeta(n, s)) <= norm(s * (s - Cx(real_of_num(1)))) * ((real_of_num(1) / real_of_num(n) + real_of_num(1) / Re(s)) / exp(Re(s) * log(real_of_num(n))))"), t3152))
 }
-
-///|
-let nearzeta_bound_sharp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_BOUND_SHARP")
 
 ///|
 /// `NEARZETA_BOUND_SHARP`
 pub fn nearzeta_bound_sharp() -> @kernel.Thm {
-  nearzeta_bound_sharp_c.get()
+  thm_store.get("NEARZETA_BOUND_SHARP")
 }
 
 ///|
@@ -4762,16 +4570,13 @@ fn step_66() -> Unit raise {
     })(t3156(x3157))
   })
   let t3177 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.disch_tac), t3158), t3159), t3160), t3161), t3162), t3163), t3164), t3165), t3166), @tactics.conj_tac), @list.List([@calc_rat.real_arith_tac, @tactics.all_tac])), t3167), t3168), @tactics.conj_tac), t3170), t3171), t3172), t3173), t3174), t3175), t3176), @calc_rat.real_arith_tac)
-  nearzeta_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], !(n == 0) && real_of_num(0) < Re(s) → norm(nearzeta(n, s)) <= pow(norm(s) + real_of_num(1), 3) / Re(s) / exp(Re(s) * log(real_of_num(n)))"), t3177))
+  thm_store.set("NEARZETA_BOUND", @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ s : Cart[Real, 2], !(n == 0) && real_of_num(0) < Re(s) → norm(nearzeta(n, s)) <= pow(norm(s) + real_of_num(1), 3) / Re(s) / exp(Re(s) * log(real_of_num(n)))"), t3177))
 }
-
-///|
-let nearzeta_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARZETA_BOUND")
 
 ///|
 /// `NEARZETA_BOUND`
 pub fn nearzeta_bound() -> @kernel.Thm {
-  nearzeta_bound_c.get()
+  thm_store.get("NEARZETA_BOUND")
 }
 
 ///|
@@ -4962,49 +4767,37 @@ fn step_67() -> Unit raise {
   let t3179 = @simp.rewrite_tac(@list.List([@sets.in_elim_thm(), @realax.real_gt()]))
   let t3178 = @simp.rewrite_tac(@list.List([@canal.open_halfspace_re_gt()]))
   let t3334 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@cauchy.series_differentiable_comparison_complex()), t3178), t3179), @tactics.conj_tac), t3191), t3192), @tactics.strip_tac), t3193), t3194), t3195), @tactics.conj_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), @tactics.conj_tac), t3219), @tactics.conj_tac), t3220), t3229), t3230), t3231), @tactics.strip_tac), t3232), t3233), t3234), t3238), t3239), @tactics.conj_tac), t3286), t3287), t3288), @tactics.conj_tac), t3323), t3324), t3325), t3326), t3327), t3328), t3329), t3330), t3331), t3332), t3333), @calc_rat.asm_real_arith_tac)
-  nearnewman_exists_c.set(@tactics.prove(@term_syntax.parse_term("∃ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : Cart[Real, 2], IN(s, {(s : Cart[Real, 2]) | Re(s) > real_of_num(1) / real_of_num(2)}) → sums((p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p)) * nearzeta(p, s) - clog(Cx(real_of_num(p))) / (cpow(Cx(real_of_num(p)), s) * (cpow(Cx(real_of_num(p)), s) - Cx(real_of_num(1)))), f(s), {(p : Num) | prime(p)}) && complex_differentiable(f, at(s))"), t3334))
+  thm_store.set("NEARNEWMAN_EXISTS", @tactics.prove(@term_syntax.parse_term("∃ f : (Cart[Real, 2]) -> Cart[Real, 2], ∀ s : Cart[Real, 2], IN(s, {(s : Cart[Real, 2]) | Re(s) > real_of_num(1) / real_of_num(2)}) → sums((p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p)) * nearzeta(p, s) - clog(Cx(real_of_num(p))) / (cpow(Cx(real_of_num(p)), s) * (cpow(Cx(real_of_num(p)), s) - Cx(real_of_num(1)))), f(s), {(p : Num) | prime(p)}) && complex_differentiable(f, at(s))"), t3334))
 }
-
-///|
-let nearnewman_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEARNEWMAN_EXISTS")
 
 ///|
 /// `NEARNEWMAN_EXISTS`
 pub fn nearnewman_exists() -> @kernel.Thm {
-  nearnewman_exists_c.get()
+  thm_store.get("NEARNEWMAN_EXISTS")
 }
 
 ///|
 /// nearnewman
 fn step_68() -> Unit raise {
-  nearnewman_c.set(@nums.new_specification(@list.List(["nearnewman"]))(nearnewman_exists()))
+  thm_store.set("nearnewman", @nums.new_specification(@list.List(["nearnewman"]))(nearnewman_exists()))
 }
-
-///|
-let nearnewman_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("nearnewman")
 
 ///|
 /// `nearnewman`
 pub fn nearnewman() -> @kernel.Thm {
-  nearnewman_c.get()
+  thm_store.get("nearnewman")
 }
-
-///|
-let converges_nearnewman_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGES_NEARNEWMAN")
 
 ///|
 /// `CONVERGES_NEARNEWMAN`
 pub fn converges_nearnewman() -> @kernel.Thm {
-  converges_nearnewman_c.get()
+  thm_store.get("CONVERGES_NEARNEWMAN")
 }
-
-///|
-let complex_differentiable_nearnewman_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DIFFERENTIABLE_NEARNEWMAN")
 
 ///|
 /// `COMPLEX_DIFFERENTIABLE_NEARNEWMAN`
 pub fn complex_differentiable_nearnewman() -> @kernel.Thm {
-  complex_differentiable_nearnewman_c.get()
+  thm_store.get("COMPLEX_DIFFERENTIABLE_NEARNEWMAN")
 }
 
 ///|
@@ -5012,8 +4805,8 @@ pub fn complex_differentiable_nearnewman() -> @kernel.Thm {
 fn step_69() -> Unit raise {
   match @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@theorems.forall_and_thm(), @sets.in_elim_thm(), @realax.real_gt(), @class.taut(@term_syntax.parse_term("((a : Bool) → (b : Bool) && (c : Bool)) == ((a → b) && (a → c))"))]))(nearnewman())) {
     More(converges_nearnewman, tail=More(complex_differentiable_nearnewman, tail=Empty)) => {
-      converges_nearnewman_c.set(converges_nearnewman)
-      complex_differentiable_nearnewman_c.set(complex_differentiable_nearnewman)
+      thm_store.set("CONVERGES_NEARNEWMAN", converges_nearnewman)
+      thm_store.set("COMPLEX_DIFFERENTIABLE_NEARNEWMAN", complex_differentiable_nearnewman)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:2990:4")
@@ -5023,16 +4816,13 @@ fn step_69() -> Unit raise {
 ///|
 /// newman
 fn step_70() -> Unit raise {
-  newman_c.set(@pair.new_definition(@term_syntax.parse_term("(newman : (Cart[Real, 2]) -> Cart[Real, 2])((s : Cart[Real, 2])) == (nearnewman(s) - complex_derivative(zeta, s) / zeta(s)) / (s - Cx(real_of_num(1)))")))
+  thm_store.set("newman", @pair.new_definition(@term_syntax.parse_term("(newman : (Cart[Real, 2]) -> Cart[Real, 2])((s : Cart[Real, 2])) == (nearnewman(s) - complex_derivative(zeta, s) / zeta(s)) / (s - Cx(real_of_num(1)))")))
 }
-
-///|
-let newman_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("newman")
 
 ///|
 /// `newman`
 pub fn newman() -> @kernel.Thm {
-  newman_c.get()
+  thm_store.get("newman")
 }
 
 ///|
@@ -5077,16 +4867,13 @@ fn step_71() -> Unit raise {
   let t3339 = @simp.rewrite_tac(@list.List([@simp.rewrite_rule(@list.List([@equal.gsym(@class.fun_eq_thm()), @class.eta_ax()]))(t3336), t3338]))
   let t3335 = @tactics.match_mp_tac(@canal.has_complex_derivative_derivative())
   let t3369 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3335), t3339), t3340), t3341), t3342), t3343), t3344), @tactics.conj_tac), t3346), t3351), t3352), @tactics.ants_tac), t3353), @tactics.conj_tac), t3358), t3362), t3363), t3364), t3365), t3366), t3367), t3368)
-  complex_derivative_zeta_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && !(s == Cx(real_of_num(1))) → complex_derivative(zeta, s) == complex_derivative(nearzeta(1), s) / (s - Cx(real_of_num(1))) - (nearzeta(1, s) + Cx(real_of_num(1))) / pow(s - Cx(real_of_num(1)), 2)"), t3369))
+  thm_store.set("COMPLEX_DERIVATIVE_ZETA", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(0) < Re(s) && !(s == Cx(real_of_num(1))) → complex_derivative(zeta, s) == complex_derivative(nearzeta(1), s) / (s - Cx(real_of_num(1))) - (nearzeta(1, s) + Cx(real_of_num(1))) / pow(s - Cx(real_of_num(1)), 2)"), t3369))
 }
-
-///|
-let complex_derivative_zeta_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPLEX_DERIVATIVE_ZETA")
 
 ///|
 /// `COMPLEX_DERIVATIVE_ZETA`
 pub fn complex_derivative_zeta() -> @kernel.Thm {
-  complex_derivative_zeta_c.get()
+  thm_store.get("COMPLEX_DERIVATIVE_ZETA")
 }
 
 ///|
@@ -5171,16 +4958,13 @@ fn step_72() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(z : Cart[Real, 2]) => (Cx(real_of_num(1)) - inv(nearzeta(1, z) + Cx(real_of_num(1)))) * ((z - Cx(real_of_num(1))) * complex_derivative(nearzeta(1), z) - (nearzeta(1, z) + Cx(real_of_num(1))))"), t3374]))
   let t3370 = @tactics.match_mp_tac(@cauchy.pole_theorem_analytic_0())
   let t3439 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("complex_derivative((z : Cart[Real, 2]) => (Cx(real_of_num(1)) - inv(nearzeta(1, z) + Cx(real_of_num(1)))) * ((z - Cx(real_of_num(1))) * complex_derivative(nearzeta(1), z) - (nearzeta(1, z) + Cx(real_of_num(1)))), Cx(real_of_num(1)))")), t3370), t3375), t3376), t3377), @tactics.conj_tac), t3438)
-  analytic_zeta_derivdiff_c.set(@tactics.prove(@term_syntax.parse_term("∃ a : Cart[Real, 2], analytic_on((z : Cart[Real, 2]) => if z == Cx(real_of_num(1)) { a } else { (z - Cx(real_of_num(1))) * complex_derivative(zeta, z) - complex_derivative(zeta, z) / zeta(z) }, {(s : Cart[Real, 2]) | Re(s) >= real_of_num(1)})"), t3439))
+  thm_store.set("ANALYTIC_ZETA_DERIVDIFF", @tactics.prove(@term_syntax.parse_term("∃ a : Cart[Real, 2], analytic_on((z : Cart[Real, 2]) => if z == Cx(real_of_num(1)) { a } else { (z - Cx(real_of_num(1))) * complex_derivative(zeta, z) - complex_derivative(zeta, z) / zeta(z) }, {(s : Cart[Real, 2]) | Re(s) >= real_of_num(1)})"), t3439))
 }
-
-///|
-let analytic_zeta_derivdiff_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_ZETA_DERIVDIFF")
 
 ///|
 /// `ANALYTIC_ZETA_DERIVDIFF`
 pub fn analytic_zeta_derivdiff() -> @kernel.Thm {
-  analytic_zeta_derivdiff_c.get()
+  thm_store.get("ANALYTIC_ZETA_DERIVDIFF")
 }
 
 ///|
@@ -5234,16 +5018,13 @@ fn step_73() -> Unit raise {
   let t3441 = @tactics.exists_tac(@term_syntax.parse_term("complex_derivative((z : Cart[Real, 2]) => nearnewman(z) + ((if z == Cx(real_of_num(1)) { (c : Cart[Real, 2]) } else { (z - Cx(real_of_num(1))) * complex_derivative(zeta, z) - complex_derivative(zeta, z) / zeta(z) }) + -(c + nearnewman(Cx(real_of_num(1)))) * (nearzeta(1, z) + Cx(real_of_num(1)))), Cx(real_of_num(1)))"))
   let t3440 = @tactics.exists_tac(@term_syntax.parse_term("-((c : Cart[Real, 2]) + nearnewman(Cx(real_of_num(1))))"))
   let t3481 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_choose_tac(@term_syntax.parse_term("(c : Cart[Real, 2])"), analytic_zeta_derivdiff()), t3440), t3441), t3442), t3447), t3448), t3449), t3480)
-  analytic_newman_variant_c.set(@tactics.prove(@term_syntax.parse_term("∃ c : Cart[Real, 2], ∃ a : Cart[Real, 2], analytic_on((z : Cart[Real, 2]) => if z == Cx(real_of_num(1)) { a } else { newman(z) + (complex_derivative(zeta, z) + c * zeta(z)) }, {(s : Cart[Real, 2]) | Re(s) >= real_of_num(1)})"), t3481))
+  thm_store.set("ANALYTIC_NEWMAN_VARIANT", @tactics.prove(@term_syntax.parse_term("∃ c : Cart[Real, 2], ∃ a : Cart[Real, 2], analytic_on((z : Cart[Real, 2]) => if z == Cx(real_of_num(1)) { a } else { newman(z) + (complex_derivative(zeta, z) + c * zeta(z)) }, {(s : Cart[Real, 2]) | Re(s) >= real_of_num(1)})"), t3481))
 }
-
-///|
-let analytic_newman_variant_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ANALYTIC_NEWMAN_VARIANT")
 
 ///|
 /// `ANALYTIC_NEWMAN_VARIANT`
 pub fn analytic_newman_variant() -> @kernel.Thm {
-  analytic_newman_variant_c.get()
+  thm_store.get("ANALYTIC_NEWMAN_VARIANT")
 }
 
 ///|
@@ -5301,16 +5082,13 @@ fn step_74() -> Unit raise {
   let t3483 = @simp.asm_rewrite_tac(@list.List([@complexes.re_cx(), @realarith.real_lt_refl(), genzeta(), newman()]))
   let t3482 = @class.asm_cases_tac(@term_syntax.parse_term("(s : Cart[Real, 2]) == Cx(real_of_num(1))"))
   let t3523 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(s : Cart[Real, 2])")), t3482), t3483), @tactics.disch_tac), t3484), t3485), t3486), t3492), t3500), t3501), t3507), t3508), t3509), t3510), t3511), t3512), @tactics.disch_tac), t3513), t3514), t3516), @tactics.ap_term_tac), t3517), t3518), t3519), t3520), t3521), t3522)
-  converges_newman_prime_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p)) * genzeta(p, s), newman(s), {(p : Num) | prime(p)})"), t3523))
+  thm_store.set("CONVERGES_NEWMAN_PRIME", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p)) * genzeta(p, s), newman(s), {(p : Num) | prime(p)})"), t3523))
 }
-
-///|
-let converges_newman_prime_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONVERGES_NEWMAN_PRIME")
 
 ///|
 /// `CONVERGES_NEWMAN_PRIME`
 pub fn converges_newman_prime() -> @kernel.Thm {
-  converges_newman_prime_c.get()
+  thm_store.get("CONVERGES_NEWMAN_PRIME")
 }
 
 ///|
@@ -5331,16 +5109,13 @@ fn step_75() -> Unit raise {
   }, @list.List([@term_syntax.parse_term("(k : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(k)), (s : Cart[Real, 2]))"), t3528]))
   let t3524 = @tactics.match_mp_tac(@topology.series_unique())
   let t3537 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3524), t3529), t3530), t3534), t3535), t3536), @int.asm_arith_tac)
-  genzeta_offset_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(1) < Re(s) && m <= n → genzeta(m, s) - vsum(op_dot_dot(m, n), (k : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(k)), s)) == genzeta(n + 1, s)"), t3537))
+  thm_store.set("GENZETA_OFFSET", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, ∀ s : Cart[Real, 2], real_of_num(1) < Re(s) && m <= n → genzeta(m, s) - vsum(op_dot_dot(m, n), (k : Num) => Cx(real_of_num(1)) / cpow(Cx(real_of_num(k)), s)) == genzeta(n + 1, s)"), t3537))
 }
-
-///|
-let genzeta_offset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("GENZETA_OFFSET")
 
 ///|
 /// `GENZETA_OFFSET`
 pub fn genzeta_offset() -> @kernel.Thm {
-  genzeta_offset_c.get()
+  thm_store.get("GENZETA_OFFSET")
 }
 
 ///|
@@ -5538,16 +5313,13 @@ fn step_76() -> Unit raise {
   let t3552 = @tactics.x_gen_tac(@term_syntax.parse_term("(e : Real)"))
   let t3551 = @simp.rewrite_tac(@list.List([@topology.sums(), @misc.from_inter_numseg(), @topology.lim_sequentially()]))
   let t3698 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t3551), t3552), @tactics.disch_tac), t3558), t3562), t3565), t3566), t3567), t3574), t3575), t3576), t3581), t3585), t3594), t3595), t3602), t3603), t3608), t3609), t3610), @tactics.disch_tac), t3617), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3618), t3619), t3620), t3621), t3622), t3623), t3624), t3625), t3626), t3627), t3628), t3629), @tactics.conj_tac), t3632), t3633), t3640), @tactics.ants_tac), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3641), t3642), t3643), t3644), t3645), t3646), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3647), t3648), @tactics.conj_tac), t3697)
-  newman_converges_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((n : Num) => vsum({(p : Num) | prime(p) && p <= n}, (p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p))) / cpow(Cx(real_of_num(n)), s), newman(s), from(1))"), t3698))
+  thm_store.set("NEWMAN_CONVERGES", @tactics.prove(@term_syntax.parse_term("∀ s : Cart[Real, 2], real_of_num(1) < Re(s) → sums((n : Num) => vsum({(p : Num) | prime(p) && p <= n}, (p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p))) / cpow(Cx(real_of_num(n)), s), newman(s), from(1))"), t3698))
 }
-
-///|
-let newman_converges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NEWMAN_CONVERGES")
 
 ///|
 /// `NEWMAN_CONVERGES`
 pub fn newman_converges() -> @kernel.Thm {
-  newman_converges_c.get()
+  thm_store.get("NEWMAN_CONVERGES")
 }
 
 ///|
@@ -5620,16 +5392,13 @@ fn step_77() -> Unit raise {
   let t3701 = @tactics.map_every(@tactics.x_gen_tac, @list.List([@term_syntax.parse_term("(c : Cart[Real, 2])"), t3700]))
   let t3699 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm()]))
   let t3757 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.mp_tac(analytic_newman_variant()), t3699), t3701), @tactics.disch_tac), t3702), t3705), t3706), @tactics.ants_tac), t3723), @tactics.conj_tac), t3735), t3736), t3737), @class.cond_cases_tac), t3738), @tactics.disch_tac), t3739), t3740), t3741), @tactics.conj_tac), t3749), t3750), t3751), t3752), @tactics.conj_tac), t3755), t3756)
-  main_result_c.set(@tactics.prove(@term_syntax.parse_term("∃ c : Cart[Real, 2], summable(from(1), (n : Num) => (vsum({(p : Num) | prime(p) && p <= n}, (p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p))) - clog(Cx(real_of_num(n))) + c) / Cx(real_of_num(n)))"), t3757))
+  thm_store.set("MAIN_RESULT", @tactics.prove(@term_syntax.parse_term("∃ c : Cart[Real, 2], summable(from(1), (n : Num) => (vsum({(p : Num) | prime(p) && p <= n}, (p : Num) => clog(Cx(real_of_num(p))) / Cx(real_of_num(p))) - clog(Cx(real_of_num(n))) + c) / Cx(real_of_num(n)))"), t3757))
 }
-
-///|
-let main_result_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MAIN_RESULT")
 
 ///|
 /// `MAIN_RESULT`
 pub fn main_result() -> @kernel.Thm {
-  main_result_c.get()
+  thm_store.get("MAIN_RESULT")
 }
 
 ///|
@@ -5731,16 +5500,13 @@ fn step_78() -> Unit raise {
     }
   })
   let t3843 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.strip_tac), t3761), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t3765), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t3766), t3767), t3768), @tactics.conj_tac), t3772), t3773), t3777), t3780), t3781), t3782), @tactics.conj_tac), t3788), t3789), t3790), @tactics.disch_tac), t3791), t3792), t3793), t3794), t3795), t3796), t3798), t3806), t3808), t3809), t3810), @tactics.strip_tac), t3811), t3815), t3816), t3817), t3818), t3842)
-  sum_goestozero_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ M : Num, ∀ N : Num, abs(sum(op_dot_dot(M, N), (i : Num) => a(i) / real_of_num(i))) <= (d : Real) → 0 < M && M < N && (∀ n : Num, a(n) + log(real_of_num(n)) <= a(n + 1) + log(real_of_num(n) + real_of_num(1))) → a(M) <= d * (real_of_num(N) / (real_of_num(N) - real_of_num(M))) + (real_of_num(N) - real_of_num(M)) / real_of_num(M) && -a(N) <= d * (real_of_num(N) / (real_of_num(N) - real_of_num(M))) + (real_of_num(N) - real_of_num(M)) / real_of_num(M)"), t3843))
+  thm_store.set("SUM_GOESTOZERO_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ M : Num, ∀ N : Num, abs(sum(op_dot_dot(M, N), (i : Num) => a(i) / real_of_num(i))) <= (d : Real) → 0 < M && M < N && (∀ n : Num, a(n) + log(real_of_num(n)) <= a(n + 1) + log(real_of_num(n) + real_of_num(1))) → a(M) <= d * (real_of_num(N) / (real_of_num(N) - real_of_num(M))) + (real_of_num(N) - real_of_num(M)) / real_of_num(M) && -a(N) <= d * (real_of_num(N) / (real_of_num(N) - real_of_num(M))) + (real_of_num(N) - real_of_num(M)) / real_of_num(M)"), t3843))
 }
-
-///|
-let sum_goestozero_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_GOESTOZERO_LEMMA")
 
 ///|
 /// `SUM_GOESTOZERO_LEMMA`
 pub fn sum_goestozero_lemma() -> @kernel.Thm {
-  sum_goestozero_lemma_c.get()
+  thm_store.get("SUM_GOESTOZERO_LEMMA")
 }
 
 ///|
@@ -5896,16 +5662,13 @@ fn step_79() -> Unit raise {
   let t3854 = @tactics.repeat_tac(@tactics.strip_tac)
   let t3853 = @simp.rewrite_tac(@list.List([@realanalysis.real_series_cauchy()]))
   let t3968 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.left_forall_imp_thm(), @theorems.left_exists_and_thm()])), t3853), t3854), t3855), t3856), t3857), @tactics.strip_tac), t3858), t3865), t3866), t3867), t3868), t3869), t3870), t3871), t3872), @tactics.disch_tac), t3873), t3874), t3875), t3879), @tactics.strip_tac), t3880), t3900), t3901), @tactics.conj_tac), t3917), t3932), t3944), t3947), t3949), t3950), t3951), t3952), t3953), t3955), @tactics.conj_tac), t3967)
-  sum_goestozero_theorem_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ c : Real, real_sums((i : Num) => a(i) / real_of_num(i), c, from(1)) && (∀ n : Num, a(n) + log(real_of_num(n)) <= a(n + 1) + log(real_of_num(n) + real_of_num(1))) → op_minus_minus_minus_gt(a, real_of_num(0), sequentially)"), t3968))
+  thm_store.set("SUM_GOESTOZERO_THEOREM", @tactics.prove(@term_syntax.parse_term("∀ a : (Num) -> Real, ∀ c : Real, real_sums((i : Num) => a(i) / real_of_num(i), c, from(1)) && (∀ n : Num, a(n) + log(real_of_num(n)) <= a(n + 1) + log(real_of_num(n) + real_of_num(1))) → op_minus_minus_minus_gt(a, real_of_num(0), sequentially)"), t3968))
 }
-
-///|
-let sum_goestozero_theorem_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_GOESTOZERO_THEOREM")
 
 ///|
 /// `SUM_GOESTOZERO_THEOREM`
 pub fn sum_goestozero_theorem() -> @kernel.Thm {
-  sum_goestozero_theorem_c.get()
+  thm_store.get("SUM_GOESTOZERO_THEOREM")
 }
 
 ///|
@@ -5964,16 +5727,13 @@ fn step_80() -> Unit raise {
       s3970(x3971)
     }
   })(main_result()), t3972), t3973), t3974), t3975), t3976), t3977), t3978), @tactics.conj_tac), t4012)
-  mertens_limit_c.set(@tactics.prove(@term_syntax.parse_term("∃ c : Real, op_minus_minus_minus_gt((n : Num) => sum({(p : Num) | prime(p) && p <= n}, (p : Num) => log(real_of_num(p)) / real_of_num(p)) - log(real_of_num(n)), c, sequentially)"), t4013))
+  thm_store.set("MERTENS_LIMIT", @tactics.prove(@term_syntax.parse_term("∃ c : Real, op_minus_minus_minus_gt((n : Num) => sum({(p : Num) | prime(p) && p <= n}, (p : Num) => log(real_of_num(p)) / real_of_num(p)) - log(real_of_num(n)), c, sequentially)"), t4013))
 }
-
-///|
-let mertens_limit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MERTENS_LIMIT")
 
 ///|
 /// `MERTENS_LIMIT`
 pub fn mertens_limit() -> @kernel.Thm {
-  mertens_limit_c.get()
+  thm_store.get("MERTENS_LIMIT")
 }
 
 ///|
@@ -6003,16 +5763,13 @@ fn step_81() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@realarith.real_mul_rid())]))
   let t4035 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([prime_atmost_alt()])), t4017), t4018), t4019), t4020), t4021), t4022), @tactics.strip_tac), t4028), t4029), t4030), t4031), @class.cond_cases_tac), t4032), t4033), t4034)
-  pnt_partial_summation_c.set(@tactics.prove(@term_syntax.parse_term("real_of_num(CARD({(p : Num) | prime(p) && p <= (n : Num)})) == sum(op_dot_dot(1, n), (k : Num) => real_of_num(k) / log(real_of_num(k)) * (sum({(p : Num) | prime(p) && p <= k}, (p : Num) => log(real_of_num(p)) / real_of_num(p)) - sum({(p : Num) | prime(p) && p <= k - 1}, (p : Num) => log(real_of_num(p)) / real_of_num(p))))"), t4035))
+  thm_store.set("PNT_PARTIAL_SUMMATION", @tactics.prove(@term_syntax.parse_term("real_of_num(CARD({(p : Num) | prime(p) && p <= (n : Num)})) == sum(op_dot_dot(1, n), (k : Num) => real_of_num(k) / log(real_of_num(k)) * (sum({(p : Num) | prime(p) && p <= k}, (p : Num) => log(real_of_num(p)) / real_of_num(p)) - sum({(p : Num) | prime(p) && p <= k - 1}, (p : Num) => log(real_of_num(p)) / real_of_num(p))))"), t4035))
 }
-
-///|
-let pnt_partial_summation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNT_PARTIAL_SUMMATION")
 
 ///|
 /// `PNT_PARTIAL_SUMMATION`
 pub fn pnt_partial_summation() -> @kernel.Thm {
-  pnt_partial_summation_c.get()
+  thm_store.get("PNT_PARTIAL_SUMMATION")
 }
 
 ///|
@@ -6239,16 +5996,13 @@ fn step_82() -> Unit raise {
     }
   }))
   let t4198 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t4042), t4049), t4058), t4062), t4063), t4064), t4065), @tactics.disch_tac), t4067), t4084), t4088), t4143), @tactics.disch_tac), t4144), t4150), t4157), t4166), t4167), t4174), t4175), t4176), t4177), t4178), t4179), @tactics.disch_tac), t4186), t4187), t4190), t4194), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t4197), @calc_rat.real_arith_tac)
-  sum_partial_limit_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ e : (Num) -> Real, ∀ c : Real, ∀ M : Num, (∀ k : Num, M <= k → real_of_num(0) < f(k)) && (∀ k : Num, M <= k → f(k) <= f(k + 1)) && op_minus_minus_minus_gt((k : Num) => inv(f(k)), real_of_num(0), sequentially) && op_minus_minus_minus_gt(e, c, sequentially) → op_minus_minus_minus_gt((n : Num) => (sum(op_dot_dot(1, n), (k : Num) => e(k) * (f(k + 1) - f(k))) - e(n) * f(n + 1)) / f(n + 1), real_of_num(0), sequentially)"), t4198))
+  thm_store.set("SUM_PARTIAL_LIMIT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ e : (Num) -> Real, ∀ c : Real, ∀ M : Num, (∀ k : Num, M <= k → real_of_num(0) < f(k)) && (∀ k : Num, M <= k → f(k) <= f(k + 1)) && op_minus_minus_minus_gt((k : Num) => inv(f(k)), real_of_num(0), sequentially) && op_minus_minus_minus_gt(e, c, sequentially) → op_minus_minus_minus_gt((n : Num) => (sum(op_dot_dot(1, n), (k : Num) => e(k) * (f(k + 1) - f(k))) - e(n) * f(n + 1)) / f(n + 1), real_of_num(0), sequentially)"), t4198))
 }
-
-///|
-let sum_partial_limit_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_PARTIAL_LIMIT")
 
 ///|
 /// `SUM_PARTIAL_LIMIT`
 pub fn sum_partial_limit() -> @kernel.Thm {
-  sum_partial_limit_c.get()
+  thm_store.get("SUM_PARTIAL_LIMIT")
 }
 
 ///|
@@ -6268,16 +6022,13 @@ fn step_83() -> Unit raise {
   let t4200 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => (sum(op_dot_dot(1, n), (k : Num) => (e : (Num) -> Real)(k) * ((f : (Num) -> Real)(k + 1) - f(k))) - e(n) * f(n + 1)) / f(n + 1) * (f(n + 1) / f(n))"))
   let t4199 = @tactics.match_mp_tac(@realanalysis.reallim_transform_eventually())
   let t4212 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4199), t4200), t4201), @tactics.conj_tac), t4206), t4207), t4208), t4209), t4210), t4211)
-  sum_partial_limit_alt_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ e : (Num) -> Real, ∀ b : Real, ∀ c : Real, ∀ M : Num, (∀ k : Num, M <= k → real_of_num(0) < f(k)) && (∀ k : Num, M <= k → f(k) <= f(k + 1)) && op_minus_minus_minus_gt((k : Num) => inv(f(k)), real_of_num(0), sequentially) && op_minus_minus_minus_gt((n : Num) => f(n + 1) / f(n), b, sequentially) && op_minus_minus_minus_gt(e, c, sequentially) → op_minus_minus_minus_gt((n : Num) => (sum(op_dot_dot(1, n), (k : Num) => e(k) * (f(k + 1) - f(k))) - e(n) * f(n + 1)) / f(n), real_of_num(0), sequentially)"), t4212))
+  thm_store.set("SUM_PARTIAL_LIMIT_ALT", @tactics.prove(@term_syntax.parse_term("∀ f : (Num) -> Real, ∀ e : (Num) -> Real, ∀ b : Real, ∀ c : Real, ∀ M : Num, (∀ k : Num, M <= k → real_of_num(0) < f(k)) && (∀ k : Num, M <= k → f(k) <= f(k + 1)) && op_minus_minus_minus_gt((k : Num) => inv(f(k)), real_of_num(0), sequentially) && op_minus_minus_minus_gt((n : Num) => f(n + 1) / f(n), b, sequentially) && op_minus_minus_minus_gt(e, c, sequentially) → op_minus_minus_minus_gt((n : Num) => (sum(op_dot_dot(1, n), (k : Num) => e(k) * (f(k + 1) - f(k))) - e(n) * f(n + 1)) / f(n), real_of_num(0), sequentially)"), t4212))
 }
-
-///|
-let sum_partial_limit_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SUM_PARTIAL_LIMIT_ALT")
 
 ///|
 /// `SUM_PARTIAL_LIMIT_ALT`
 pub fn sum_partial_limit_alt() -> @kernel.Thm {
-  sum_partial_limit_alt_c.get()
+  thm_store.get("SUM_PARTIAL_LIMIT_ALT")
 }
 
 ///|
@@ -6300,16 +6051,13 @@ fn step_84() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@calc_int.real_add_rid())]))
   let t4227 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([@realax.real_div(), @real.real_add_rdistrib()]))), t4216), t4217), @tactics.conj_tac), t4226)
-  reallim_na_over_n_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Real, op_minus_minus_minus_gt((n : Num) => (real_of_num(n) + a) / real_of_num(n), real_of_num(1), sequentially)"), t4227))
+  thm_store.set("REALLIM_NA_OVER_N", @tactics.prove(@term_syntax.parse_term("∀ a : Real, op_minus_minus_minus_gt((n : Num) => (real_of_num(n) + a) / real_of_num(n), real_of_num(1), sequentially)"), t4227))
 }
-
-///|
-let reallim_na_over_n_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALLIM_NA_OVER_N")
 
 ///|
 /// `REALLIM_NA_OVER_N`
 pub fn reallim_na_over_n() -> @kernel.Thm {
-  reallim_na_over_n_c.get()
+  thm_store.get("REALLIM_NA_OVER_N")
 }
 
 ///|
@@ -6325,16 +6073,13 @@ fn step_85() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@real.real_inv_1())]))
   let t4235 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.once_rewrite_tac(@list.List([@equal.gsym(@real.real_inv_div())]))), t4231), t4232), t4233), t4234)
-  reallim_n_over_na_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : _, op_minus_minus_minus_gt((n : Num) => real_of_num(n) / (real_of_num(n) + real_of_num(1)), real_of_num(1), sequentially)"), t4235))
+  thm_store.set("REALLIM_N_OVER_NA", @tactics.prove(@term_syntax.parse_term("∀ a : _, op_minus_minus_minus_gt((n : Num) => real_of_num(n) / (real_of_num(n) + real_of_num(1)), real_of_num(1), sequentially)"), t4235))
 }
-
-///|
-let reallim_n_over_na_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALLIM_N_OVER_NA")
 
 ///|
 /// `REALLIM_N_OVER_NA`
 pub fn reallim_n_over_na() -> @kernel.Thm {
-  reallim_n_over_na_c.get()
+  thm_store.get("REALLIM_N_OVER_NA")
 }
 
 ///|
@@ -6396,16 +6141,13 @@ fn step_86() -> Unit raise {
   let t4250 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@metric.eventually_sequentially()])), t4237), t4238), t4239), t4241), t4244), @tactics.ap_term_tac), t4248), t4249), @tactics.all_tac])
   let t4236 = @tactics.exists_tac(@term_syntax.parse_term("(n : Num) => real_of_num(1) + log(real_of_num(1) + real_of_num(1) / real_of_num(n)) / log(real_of_num(n))"))
   let t4285 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.match_mp_tac(@realanalysis.reallim_transform_eventually()), t4236), @tactics.conj_tac), t4250), t4254), t4255), t4256), t4257), t4258), t4259), t4260), t4261), t4262), @tactics.disch_tac), t4263), t4267), t4268), t4269), @tactics.conj_tac), t4274), t4275), t4276), t4277), t4278), @tactics.conj_tac), t4279), t4280), t4281), t4282), t4283), t4284), @int.asm_arith_tac)
-  reallim_log1_over_log_c.set(@tactics.prove(@term_syntax.parse_term("op_minus_minus_minus_gt((n : Num) => log(real_of_num(n) + real_of_num(1)) / log(real_of_num(n)), real_of_num(1), sequentially)"), t4285))
+  thm_store.set("REALLIM_LOG1_OVER_LOG", @tactics.prove(@term_syntax.parse_term("op_minus_minus_minus_gt((n : Num) => log(real_of_num(n) + real_of_num(1)) / log(real_of_num(n)), real_of_num(1), sequentially)"), t4285))
 }
-
-///|
-let reallim_log1_over_log_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALLIM_LOG1_OVER_LOG")
 
 ///|
 /// `REALLIM_LOG1_OVER_LOG`
 pub fn reallim_log1_over_log() -> @kernel.Thm {
-  reallim_log1_over_log_c.get()
+  thm_store.get("REALLIM_LOG1_OVER_LOG")
 }
 
 ///|
@@ -6421,16 +6163,13 @@ fn step_87() -> Unit raise {
     }
   }, @list.List([@equal.gsym(@real.real_inv_1())]))
   let t4293 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@equal.gsym(@real.real_inv_div())])), t4289), t4290), t4291), t4292)
-  reallim_log_over_log1_c.set(@tactics.prove(@term_syntax.parse_term("op_minus_minus_minus_gt((n : Num) => log(real_of_num(n)) / log(real_of_num(n) + real_of_num(1)), real_of_num(1), sequentially)"), t4293))
+  thm_store.set("REALLIM_LOG_OVER_LOG1", @tactics.prove(@term_syntax.parse_term("op_minus_minus_minus_gt((n : Num) => log(real_of_num(n)) / log(real_of_num(n) + real_of_num(1)), real_of_num(1), sequentially)"), t4293))
 }
-
-///|
-let reallim_log_over_log1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALLIM_LOG_OVER_LOG1")
 
 ///|
 /// `REALLIM_LOG_OVER_LOG1`
 pub fn reallim_log_over_log1() -> @kernel.Thm {
-  reallim_log_over_log1_c.get()
+  thm_store.get("REALLIM_LOG_OVER_LOG1")
 }
 
 ///|
@@ -6577,16 +6316,13 @@ fn step_88() -> Unit raise {
   let t4296 = @term_syntax.parse_term("Cx(real_of_num((k : Num)) + real_of_num(1))")
   let t4297 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num) => (z : Cart[Real, 2]) => if n == 0 { clog(z) } else { if n == 1 { inv(z) } else { -inv(pow(z, 2)) } }"), t4296, t4295, t4294]), @canal.complex_taylor_mvt()))
   let t4403 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_le())])), @tactics.gen_tac), @tactics.disch_tac), t4297), t4298), t4299), t4300), t4301), t4302), t4303), t4305), t4306), @tactics.ants_tac), t4327), t4335), t4342), @tactics.strip_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t4343), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t4344), t4345), t4350), t4357), t4358), t4359), t4363), t4370), t4371), t4376), t4380), t4382), t4383), t4384), t4385), t4386), t4387), t4391), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), @tactics.conj_tac), t4393), t4394), t4398), t4399), t4400), @tactics.conj_tac), @list.List([@tactics.all_tac, @calc_rat.asm_real_arith_tac])), t4401), t4402), @calc_rat.asm_real_arith_tac)
-  adhoc_bound_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ k : Num, 1 <= k → abs((real_of_num(k) + real_of_num(1)) * (log(real_of_num(k) + real_of_num(1)) - log(real_of_num(k))) - real_of_num(1)) <= real_of_num(2) / real_of_num(k)"), t4403))
+  thm_store.set("ADHOC_BOUND_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ k : Num, 1 <= k → abs((real_of_num(k) + real_of_num(1)) * (log(real_of_num(k) + real_of_num(1)) - log(real_of_num(k))) - real_of_num(1)) <= real_of_num(2) / real_of_num(k)"), t4403))
 }
-
-///|
-let adhoc_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ADHOC_BOUND_LEMMA")
 
 ///|
 /// `ADHOC_BOUND_LEMMA`
 pub fn adhoc_bound_lemma() -> @kernel.Thm {
-  adhoc_bound_lemma_c.get()
+  thm_store.get("ADHOC_BOUND_LEMMA")
 }
 
 ///|
@@ -6705,16 +6441,13 @@ fn step_89() -> Unit raise {
   let t4405 = @tactics.repeat_tac(@tactics.strip_tac)
   let t4404 = @simp.rewrite_tac(@list.List([@equal.gsym(@theorems.conj_assoc())]))
   let t4498 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.conj_assoc(), @equal.gsym(@metric.eventually_and())])), t4404), t4405), t4406), t4407), @tactics.disch_tac), t4408), t4409), t4410), t4417), @tactics.ants_tac), t4418), t4419), t4423), t4424), t4425), t4426), t4432), t4439), t4440), t4447), t4448), t4449), t4450), t4451), t4452), t4453), t4454), @tactics.disch_tac), t4458), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t4461), t4462), t4463), t4464), t4467), t4469), t4470), @tactics.strip_tac), t4471), t4472), @tactics.conj_tac), t4482), t4485), t4486), t4488), t4489), t4490), t4494), t4495), t4497), @calc_rat.asm_real_arith_tac)
-  reallim_mul_series_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ z : (Num) -> Real, ∀ B : Real, eventually((n : Num) => real_of_num(0) < x(n), sequentially) && eventually((n : Num) => real_of_num(0) < y(n), sequentially) && eventually((n : Num) => real_of_num(0) < z(n), sequentially) && op_minus_minus_minus_gt((n : Num) => inv(z(n)), real_of_num(0), sequentially) && eventually((n : Num) => abs(sum(op_dot_dot(1, n), x) / z(n)) <= B, sequentially) && op_minus_minus_minus_gt((n : Num) => y(n) / x(n), real_of_num(0), sequentially) → op_minus_minus_minus_gt((n : Num) => sum(op_dot_dot(1, n), y) / z(n), real_of_num(0), sequentially)"), t4498))
+  thm_store.set("REALLIM_MUL_SERIES", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ z : (Num) -> Real, ∀ B : Real, eventually((n : Num) => real_of_num(0) < x(n), sequentially) && eventually((n : Num) => real_of_num(0) < y(n), sequentially) && eventually((n : Num) => real_of_num(0) < z(n), sequentially) && op_minus_minus_minus_gt((n : Num) => inv(z(n)), real_of_num(0), sequentially) && eventually((n : Num) => abs(sum(op_dot_dot(1, n), x) / z(n)) <= B, sequentially) && op_minus_minus_minus_gt((n : Num) => y(n) / x(n), real_of_num(0), sequentially) → op_minus_minus_minus_gt((n : Num) => sum(op_dot_dot(1, n), y) / z(n), real_of_num(0), sequentially)"), t4498))
 }
-
-///|
-let reallim_mul_series_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALLIM_MUL_SERIES")
 
 ///|
 /// `REALLIM_MUL_SERIES`
 pub fn reallim_mul_series() -> @kernel.Thm {
-  reallim_mul_series_c.get()
+  thm_store.get("REALLIM_MUL_SERIES")
 }
 
 ///|
@@ -6728,16 +6461,13 @@ fn step_90() -> Unit raise {
   let t4500 = @tactics.exists_tac(@term_syntax.parse_term("(x : (Num) -> Real)"))
   let t4499 = @tactics.match_mp_tac(reallim_mul_series())
   let t4506 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t4499), t4500), t4502), t4503), t4504), t4505)
-  reallim_mul_series_lim_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ z : (Num) -> Real, ∀ l : Real, eventually((n : Num) => real_of_num(0) < x(n), sequentially) && eventually((n : Num) => real_of_num(0) < y(n), sequentially) && eventually((n : Num) => real_of_num(0) < z(n), sequentially) && op_minus_minus_minus_gt((n : Num) => inv(z(n)), real_of_num(0), sequentially) && op_minus_minus_minus_gt((n : Num) => sum(op_dot_dot(1, n), x) / z(n), l, sequentially) && op_minus_minus_minus_gt((n : Num) => y(n) / x(n), real_of_num(0), sequentially) → op_minus_minus_minus_gt((n : Num) => sum(op_dot_dot(1, n), y) / z(n), real_of_num(0), sequentially)"), t4506))
+  thm_store.set("REALLIM_MUL_SERIES_LIM", @tactics.prove(@term_syntax.parse_term("∀ x : (Num) -> Real, ∀ y : (Num) -> Real, ∀ z : (Num) -> Real, ∀ l : Real, eventually((n : Num) => real_of_num(0) < x(n), sequentially) && eventually((n : Num) => real_of_num(0) < y(n), sequentially) && eventually((n : Num) => real_of_num(0) < z(n), sequentially) && op_minus_minus_minus_gt((n : Num) => inv(z(n)), real_of_num(0), sequentially) && op_minus_minus_minus_gt((n : Num) => sum(op_dot_dot(1, n), x) / z(n), l, sequentially) && op_minus_minus_minus_gt((n : Num) => y(n) / x(n), real_of_num(0), sequentially) → op_minus_minus_minus_gt((n : Num) => sum(op_dot_dot(1, n), y) / z(n), real_of_num(0), sequentially)"), t4506))
 }
-
-///|
-let reallim_mul_series_lim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REALLIM_MUL_SERIES_LIM")
 
 ///|
 /// `REALLIM_MUL_SERIES_LIM`
 pub fn reallim_mul_series_lim() -> @kernel.Thm {
-  reallim_mul_series_lim_c.get()
+  thm_store.get("REALLIM_MUL_SERIES_LIM")
 }
 
 ///|
@@ -7324,16 +7054,13 @@ fn step_91() -> Unit raise {
   let t4509 = @simp.rewrite_tac(@list.List([@equal.gsym(@realax.real_of_num_add()), @arith.sub_refl(), t4508]))
   let t4507 = @simp.rewrite_tac(@list.List([@iterate.sum_partial_pre()]))
   let t5006 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([pnt_partial_summation()])), t4507), t4509), t4513), t4515), t4516), t4517), t4518), @tactics.conj_tac), t4521), t4522), t4523), t4524), @tactics.conj_tac), t4638), t4639), t4640), t4641), t4642), @tactics.conj_tac), t4645), t4646), t4647), t4649), t4651), t4652), t4653), t4654), t4655), t4656), @tactics.conj_tac), t4865), @tactics.disch_tac), t4866), t4867), t4868), t4869), t4870), t4871), t4872), @tactics.conj_tac), t4900), t4901), t4902), t4903), @tactics.conj_tac), t4934), t4935), t4936), t4937), t4938), t4943), t4944), t4945), t4970), t4971), t4972), @tactics.conj_tac), t4977), t4978), t4979), t4980), @tactics.disch_tac), t4984), t4990), t4991), t4992), t4993), t4995), t4996), t4997), t4998), @tactics.conj_tac), @list.List([@calc_rat.asm_real_arith_tac, @tactics.all_tac])), t4999), t5000), t5001), t5002), t5003), t5004), t5005), @calc_rat.asm_real_arith_tac)
-  pnt_c.set(@tactics.prove(@term_syntax.parse_term("op_minus_minus_minus_gt((n : Num) => real_of_num(CARD({(p : Num) | prime(p) && p <= n})) / (real_of_num(n) / log(real_of_num(n))), real_of_num(1), sequentially)"), t5006))
+  thm_store.set("PNT", @tactics.prove(@term_syntax.parse_term("op_minus_minus_minus_gt((n : Num) => real_of_num(CARD({(p : Num) | prime(p) && p <= n})) / (real_of_num(n) / log(real_of_num(n))), real_of_num(1), sequentially)"), t5006))
 }
-
-///|
-let pnt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PNT")
 
 ///|
 /// `PNT`
 pub fn pnt() -> @kernel.Thm {
-  pnt_c.get()
+  thm_store.get("PNT")
 }
 
 ///|

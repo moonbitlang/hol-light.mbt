@@ -1,79 +1,67 @@
 // Translated from upstream Examples/doomsday.ml; edit this file directly.
 
 ///|
-/// leap_year
-fn step_1() -> Unit raise {
-  leap_year_c.set(@pair.new_definition(@term_syntax.parse_term("(leap_year : (Num) -> Bool)((y : Num)) == (divides(4, y) && !divides(100, y) || divides(400, y))")))
-}
+let thm_store : @theory.Store = @theory.store("Examples/doomsday")
 
 ///|
-let leap_year_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("leap_year")
+/// leap_year
+fn step_1() -> Unit raise {
+  thm_store.set("leap_year", @pair.new_definition(@term_syntax.parse_term("(leap_year : (Num) -> Bool)((y : Num)) == (divides(4, y) && !divides(100, y) || divides(400, y))")))
+}
 
 ///|
 /// `leap_year`
 pub fn leap_year() -> @kernel.Thm {
-  leap_year_c.get()
+  thm_store.get("leap_year")
 }
 
 ///|
 /// LEAP_YEAR_MOD
 fn step_2() -> Unit raise {
   let t1 = @tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([leap_year(), @int.divides_mod()])))
-  leap_year_mod_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, leap_year(y) == (MOD(y, 4) == 0 && !(MOD(y, 100) == 0) || MOD(y, 400) == 0)"), t1))
+  thm_store.set("LEAP_YEAR_MOD", @tactics.prove(@term_syntax.parse_term("∀ y : Num, leap_year(y) == (MOD(y, 4) == 0 && !(MOD(y, 100) == 0) || MOD(y, 400) == 0)"), t1))
 }
-
-///|
-let leap_year_mod_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAP_YEAR_MOD")
 
 ///|
 /// `LEAP_YEAR_MOD`
 pub fn leap_year_mod() -> @kernel.Thm {
-  leap_year_mod_c.get()
+  thm_store.get("LEAP_YEAR_MOD")
 }
 
 ///|
 /// days_in_month
 fn step_3() -> Unit raise {
-  days_in_month_c.set(@pair.new_definition(@term_syntax.parse_term("(days_in_month : (Num, Num) -> Num)((y : Num), (m : Num)) == (if m == 1 { 31 } else { if m == 2 { if leap_year(y) { 29 } else { 28 } } else { if m == 3 { 31 } else { if m == 4 { 30 } else { if m == 5 { 31 } else { if m == 6 { 30 } else { if m == 7 { 31 } else { if m == 8 { 31 } else { if m == 9 { 30 } else { if m == 10 { 31 } else { if m == 11 { 30 } else { if m == 12 { 31 } else { 0 } } } } } } } } } } } })")))
+  thm_store.set("days_in_month", @pair.new_definition(@term_syntax.parse_term("(days_in_month : (Num, Num) -> Num)((y : Num), (m : Num)) == (if m == 1 { 31 } else { if m == 2 { if leap_year(y) { 29 } else { 28 } } else { if m == 3 { 31 } else { if m == 4 { 30 } else { if m == 5 { 31 } else { if m == 6 { 30 } else { if m == 7 { 31 } else { if m == 8 { 31 } else { if m == 9 { 30 } else { if m == 10 { 31 } else { if m == 11 { 30 } else { if m == 12 { 31 } else { 0 } } } } } } } } } } } })")))
 }
-
-///|
-let days_in_month_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("days_in_month")
 
 ///|
 /// `days_in_month`
 pub fn days_in_month() -> @kernel.Thm {
-  days_in_month_c.get()
+  thm_store.get("days_in_month")
 }
 
 ///|
 /// days_in_year
 fn step_4() -> Unit raise {
-  days_in_year_c.set(@pair.new_definition(@term_syntax.parse_term("(days_in_year : (Num) -> Num)((y : Num)) == (if leap_year(y) { 366 } else { 365 })")))
+  thm_store.set("days_in_year", @pair.new_definition(@term_syntax.parse_term("(days_in_year : (Num) -> Num)((y : Num)) == (if leap_year(y) { 366 } else { 365 })")))
 }
-
-///|
-let days_in_year_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("days_in_year")
 
 ///|
 /// `days_in_year`
 pub fn days_in_year() -> @kernel.Thm {
-  days_in_year_c.get()
+  thm_store.get("days_in_year")
 }
 
 ///|
 /// valid_date
 fn step_5() -> Unit raise {
-  valid_date_c.set(@pair.new_definition(@term_syntax.parse_term("(valid_date : ((Num, Num, Num)) -> Bool)(((y : Num), (m : Num), (d : Num))) == (1 <= m && m <= 12 && 1 <= d && d <= days_in_month(y, m))")))
+  thm_store.set("valid_date", @pair.new_definition(@term_syntax.parse_term("(valid_date : ((Num, Num, Num)) -> Bool)(((y : Num), (m : Num), (d : Num))) == (1 <= m && m <= 12 && 1 <= d && d <= days_in_month(y, m))")))
 }
-
-///|
-let valid_date_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("valid_date")
 
 ///|
 /// `valid_date`
 pub fn valid_date() -> @kernel.Thm {
-  valid_date_c.get()
+  thm_store.get("valid_date")
 }
 
 ///|
@@ -81,16 +69,13 @@ pub fn valid_date() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t2 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t3 = @tactics.then_tac(@simp.rewrite_tac(@list.List([leap_year_mod()])), t2)
-  leap_year_2000_c.set(@tactics.prove(@term_syntax.parse_term("leap_year(2000)"), t3))
+  thm_store.set("LEAP_YEAR_2000", @tactics.prove(@term_syntax.parse_term("leap_year(2000)"), t3))
 }
-
-///|
-let leap_year_2000_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAP_YEAR_2000")
 
 ///|
 /// `LEAP_YEAR_2000`
 pub fn leap_year_2000() -> @kernel.Thm {
-  leap_year_2000_c.get()
+  thm_store.get("LEAP_YEAR_2000")
 }
 
 ///|
@@ -98,16 +83,13 @@ pub fn leap_year_2000() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t4 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t5 = @tactics.then_tac(@simp.rewrite_tac(@list.List([leap_year_mod()])), t4)
-  not_leap_year_1900_c.set(@tactics.prove(@term_syntax.parse_term("!leap_year(1900)"), t5))
+  thm_store.set("NOT_LEAP_YEAR_1900", @tactics.prove(@term_syntax.parse_term("!leap_year(1900)"), t5))
 }
-
-///|
-let not_leap_year_1900_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_LEAP_YEAR_1900")
 
 ///|
 /// `NOT_LEAP_YEAR_1900`
 pub fn not_leap_year_1900() -> @kernel.Thm {
-  not_leap_year_1900_c.get()
+  thm_store.get("NOT_LEAP_YEAR_1900")
 }
 
 ///|
@@ -115,16 +97,13 @@ pub fn not_leap_year_1900() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t6 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t7 = @tactics.then_tac(@simp.rewrite_tac(@list.List([leap_year_mod()])), t6)
-  leap_year_2024_c.set(@tactics.prove(@term_syntax.parse_term("leap_year(2024)"), t7))
+  thm_store.set("LEAP_YEAR_2024", @tactics.prove(@term_syntax.parse_term("leap_year(2024)"), t7))
 }
-
-///|
-let leap_year_2024_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAP_YEAR_2024")
 
 ///|
 /// `LEAP_YEAR_2024`
 pub fn leap_year_2024() -> @kernel.Thm {
-  leap_year_2024_c.get()
+  thm_store.get("LEAP_YEAR_2024")
 }
 
 ///|
@@ -132,16 +111,13 @@ pub fn leap_year_2024() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t8 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t9 = @tactics.then_tac(@simp.rewrite_tac(@list.List([leap_year_mod()])), t8)
-  not_leap_year_2023_c.set(@tactics.prove(@term_syntax.parse_term("!leap_year(2023)"), t9))
+  thm_store.set("NOT_LEAP_YEAR_2023", @tactics.prove(@term_syntax.parse_term("!leap_year(2023)"), t9))
 }
-
-///|
-let not_leap_year_2023_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_LEAP_YEAR_2023")
 
 ///|
 /// `NOT_LEAP_YEAR_2023`
 pub fn not_leap_year_2023() -> @kernel.Thm {
-  not_leap_year_2023_c.get()
+  thm_store.get("NOT_LEAP_YEAR_2023")
 }
 
 ///|
@@ -149,16 +125,13 @@ pub fn not_leap_year_2023() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t10 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t11 = @tactics.then_tac(@simp.rewrite_tac(@list.List([leap_year_mod()])), t10)
-  not_leap_year_2100_c.set(@tactics.prove(@term_syntax.parse_term("!leap_year(2100)"), t11))
+  thm_store.set("NOT_LEAP_YEAR_2100", @tactics.prove(@term_syntax.parse_term("!leap_year(2100)"), t11))
 }
-
-///|
-let not_leap_year_2100_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("NOT_LEAP_YEAR_2100")
 
 ///|
 /// `NOT_LEAP_YEAR_2100`
 pub fn not_leap_year_2100() -> @kernel.Thm {
-  not_leap_year_2100_c.get()
+  thm_store.get("NOT_LEAP_YEAR_2100")
 }
 
 ///|
@@ -166,16 +139,13 @@ pub fn not_leap_year_2100() -> @kernel.Thm {
 fn step_11() -> Unit raise {
   let t12 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t13 = @tactics.then_tac(@simp.rewrite_tac(@list.List([leap_year_mod()])), t12)
-  leap_year_2400_c.set(@tactics.prove(@term_syntax.parse_term("leap_year(2400)"), t13))
+  thm_store.set("LEAP_YEAR_2400", @tactics.prove(@term_syntax.parse_term("leap_year(2400)"), t13))
 }
-
-///|
-let leap_year_2400_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAP_YEAR_2400")
 
 ///|
 /// `LEAP_YEAR_2400`
 pub fn leap_year_2400() -> @kernel.Thm {
-  leap_year_2400_c.get()
+  thm_store.get("LEAP_YEAR_2400")
 }
 
 ///|
@@ -198,16 +168,13 @@ pub fn month_cases_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// DAYS_IN_MONTH_POS
 fn step_13() -> Unit raise {
   let t15 = @tactics.then_tac(@tactics.then_tac(month_cases_tac, @simp.rewrite_tac(@list.List([days_in_month()]))), @int.arith_tac)
-  days_in_month_pos_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → 1 <= days_in_month(y, m)"), t15))
+  thm_store.set("DAYS_IN_MONTH_POS", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → 1 <= days_in_month(y, m)"), t15))
 }
-
-///|
-let days_in_month_pos_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAYS_IN_MONTH_POS")
 
 ///|
 /// `DAYS_IN_MONTH_POS`
 pub fn days_in_month_pos() -> @kernel.Thm {
-  days_in_month_pos_c.get()
+  thm_store.get("DAYS_IN_MONTH_POS")
 }
 
 ///|
@@ -216,62 +183,50 @@ fn step_14() -> Unit raise {
   let t17 = @tactics.repeat_tac(@tactics.then_tac(@class.cond_cases_tac, @simp.asm_rewrite_tac(@list.List([]))))
   let t16 = @simp.rewrite_tac(@list.List([days_in_month()]))
   let t18 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t16), t17), @int.arith_tac)
-  days_in_month_upper_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, days_in_month(y, m) <= 31"), t18))
+  thm_store.set("DAYS_IN_MONTH_UPPER", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, days_in_month(y, m) <= 31"), t18))
 }
-
-///|
-let days_in_month_upper_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAYS_IN_MONTH_UPPER")
 
 ///|
 /// `DAYS_IN_MONTH_UPPER`
 pub fn days_in_month_upper() -> @kernel.Thm {
-  days_in_month_upper_c.get()
+  thm_store.get("DAYS_IN_MONTH_UPPER")
 }
 
 ///|
 /// cumdays_before
 fn step_15() -> Unit raise {
-  cumdays_before_c.set(@pair.new_definition(@term_syntax.parse_term("(cumdays_before : (Num, Num) -> Num)((y : Num), (m : Num)) == (if m <= 1 { 0 } else { if m == 2 { 31 } else { if m == 3 { if leap_year(y) { 60 } else { 59 } } else { if m == 4 { if leap_year(y) { 91 } else { 90 } } else { if m == 5 { if leap_year(y) { 121 } else { 120 } } else { if m == 6 { if leap_year(y) { 152 } else { 151 } } else { if m == 7 { if leap_year(y) { 182 } else { 181 } } else { if m == 8 { if leap_year(y) { 213 } else { 212 } } else { if m == 9 { if leap_year(y) { 244 } else { 243 } } else { if m == 10 { if leap_year(y) { 274 } else { 273 } } else { if m == 11 { if leap_year(y) { 305 } else { 304 } } else { if m == 12 { if leap_year(y) { 335 } else { 334 } } else { if leap_year(y) { 366 } else { 365 } } } } } } } } } } } } })")))
+  thm_store.set("cumdays_before", @pair.new_definition(@term_syntax.parse_term("(cumdays_before : (Num, Num) -> Num)((y : Num), (m : Num)) == (if m <= 1 { 0 } else { if m == 2 { 31 } else { if m == 3 { if leap_year(y) { 60 } else { 59 } } else { if m == 4 { if leap_year(y) { 91 } else { 90 } } else { if m == 5 { if leap_year(y) { 121 } else { 120 } } else { if m == 6 { if leap_year(y) { 152 } else { 151 } } else { if m == 7 { if leap_year(y) { 182 } else { 181 } } else { if m == 8 { if leap_year(y) { 213 } else { 212 } } else { if m == 9 { if leap_year(y) { 244 } else { 243 } } else { if m == 10 { if leap_year(y) { 274 } else { 273 } } else { if m == 11 { if leap_year(y) { 305 } else { 304 } } else { if m == 12 { if leap_year(y) { 335 } else { 334 } } else { if leap_year(y) { 366 } else { 365 } } } } } } } } } } } } })")))
 }
-
-///|
-let cumdays_before_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cumdays_before")
 
 ///|
 /// `cumdays_before`
 pub fn cumdays_before() -> @kernel.Thm {
-  cumdays_before_c.get()
+  thm_store.get("cumdays_before")
 }
 
 ///|
 /// day_of_year
 fn step_16() -> Unit raise {
-  day_of_year_c.set(@pair.new_definition(@term_syntax.parse_term("(day_of_year : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == cumdays_before(y, m) + d")))
+  thm_store.set("day_of_year", @pair.new_definition(@term_syntax.parse_term("(day_of_year : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == cumdays_before(y, m) + d")))
 }
-
-///|
-let day_of_year_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("day_of_year")
 
 ///|
 /// `day_of_year`
 pub fn day_of_year() -> @kernel.Thm {
-  day_of_year_c.get()
+  thm_store.get("day_of_year")
 }
 
 ///|
 /// CUMDAYS_BEFORE_STEP
 fn step_17() -> Unit raise {
   let t19 = @tactics.then_tac(@tactics.then_tac(month_cases_tac, @simp.rewrite_tac(@list.List([cumdays_before(), days_in_month()]))), @int.arith_tac)
-  cumdays_before_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → cumdays_before(y, m + 1) == cumdays_before(y, m) + days_in_month(y, m)"), t19))
+  thm_store.set("CUMDAYS_BEFORE_STEP", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → cumdays_before(y, m + 1) == cumdays_before(y, m) + days_in_month(y, m)"), t19))
 }
-
-///|
-let cumdays_before_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUMDAYS_BEFORE_STEP")
 
 ///|
 /// `CUMDAYS_BEFORE_STEP`
 pub fn cumdays_before_step() -> @kernel.Thm {
-  cumdays_before_step_c.get()
+  thm_store.get("CUMDAYS_BEFORE_STEP")
 }
 
 ///|
@@ -279,122 +234,98 @@ pub fn cumdays_before_step() -> @kernel.Thm {
 fn step_18() -> Unit raise {
   let t20 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t21 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([days_in_year(), cumdays_before()]))), t20), @class.cond_cases_tac), @int.arith_tac)
-  days_in_year_sum_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, days_in_year(y) == cumdays_before(y, 13)"), t21))
+  thm_store.set("DAYS_IN_YEAR_SUM", @tactics.prove(@term_syntax.parse_term("∀ y : Num, days_in_year(y) == cumdays_before(y, 13)"), t21))
 }
-
-///|
-let days_in_year_sum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAYS_IN_YEAR_SUM")
 
 ///|
 /// `DAYS_IN_YEAR_SUM`
 pub fn days_in_year_sum() -> @kernel.Thm {
-  days_in_year_sum_c.get()
+  thm_store.get("DAYS_IN_YEAR_SUM")
 }
 
 ///|
 /// cumulative_days
 fn step_19() -> Unit raise {
-  cumulative_days_c.set(@define.define_(@term_syntax.parse_term("(cumulative_days : (Num) -> Num)(0) == 0 && cumulative_days(SUC((y : Num))) == cumulative_days(y) + days_in_year(y)")))
+  thm_store.set("cumulative_days", @define.define_(@term_syntax.parse_term("(cumulative_days : (Num) -> Num)(0) == 0 && cumulative_days(SUC((y : Num))) == cumulative_days(y) + days_in_year(y)")))
 }
-
-///|
-let cumulative_days_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("cumulative_days")
 
 ///|
 /// `cumulative_days`
 pub fn cumulative_days() -> @kernel.Thm {
-  cumulative_days_c.get()
+  thm_store.get("cumulative_days")
 }
 
 ///|
 /// day_number
 fn step_20() -> Unit raise {
-  day_number_c.set(@pair.new_definition(@term_syntax.parse_term("(day_number : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == cumulative_days(y) + day_of_year(y, m, d)")))
+  thm_store.set("day_number", @pair.new_definition(@term_syntax.parse_term("(day_number : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == cumulative_days(y) + day_of_year(y, m, d)")))
 }
-
-///|
-let day_number_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("day_number")
 
 ///|
 /// `day_number`
 pub fn day_number() -> @kernel.Thm {
-  day_number_c.get()
+  thm_store.get("day_number")
 }
 
 ///|
 /// day_of_week
 fn step_21() -> Unit raise {
-  day_of_week_c.set(@pair.new_definition(@term_syntax.parse_term("(day_of_week : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == MOD(day_number(y, m, d) + 5, 7)")))
+  thm_store.set("day_of_week", @pair.new_definition(@term_syntax.parse_term("(day_of_week : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == MOD(day_number(y, m, d) + 5, 7)")))
 }
-
-///|
-let day_of_week_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("day_of_week")
 
 ///|
 /// `day_of_week`
 pub fn day_of_week() -> @kernel.Thm {
-  day_of_week_c.get()
+  thm_store.get("day_of_week")
 }
 
 ///|
 /// doomsday_date
 fn step_22() -> Unit raise {
-  doomsday_date_c.set(@pair.new_definition(@term_syntax.parse_term("(doomsday_date : (Num, Num) -> Num)((y : Num), (m : Num)) == (if m == 1 { if leap_year(y) { 4 } else { 3 } } else { if m == 2 { if leap_year(y) { 29 } else { 28 } } else { if m == 3 { 7 } else { if m == 4 { 4 } else { if m == 5 { 9 } else { if m == 6 { 6 } else { if m == 7 { 11 } else { if m == 8 { 8 } else { if m == 9 { 5 } else { if m == 10 { 10 } else { if m == 11 { 7 } else { 12 } } } } } } } } } } })")))
+  thm_store.set("doomsday_date", @pair.new_definition(@term_syntax.parse_term("(doomsday_date : (Num, Num) -> Num)((y : Num), (m : Num)) == (if m == 1 { if leap_year(y) { 4 } else { 3 } } else { if m == 2 { if leap_year(y) { 29 } else { 28 } } else { if m == 3 { 7 } else { if m == 4 { 4 } else { if m == 5 { 9 } else { if m == 6 { 6 } else { if m == 7 { 11 } else { if m == 8 { 8 } else { if m == 9 { 5 } else { if m == 10 { 10 } else { if m == 11 { 7 } else { 12 } } } } } } } } } } })")))
 }
-
-///|
-let doomsday_date_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("doomsday_date")
 
 ///|
 /// `doomsday_date`
 pub fn doomsday_date() -> @kernel.Thm {
-  doomsday_date_c.get()
+  thm_store.get("doomsday_date")
 }
 
 ///|
 /// century_anchor
 fn step_23() -> Unit raise {
-  century_anchor_c.set(@pair.new_definition(@term_syntax.parse_term("(century_anchor : (Num) -> Num)((c : Num)) == MOD(5 * MOD(c, 4) + 2, 7)")))
+  thm_store.set("century_anchor", @pair.new_definition(@term_syntax.parse_term("(century_anchor : (Num) -> Num)((c : Num)) == MOD(5 * MOD(c, 4) + 2, 7)")))
 }
-
-///|
-let century_anchor_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("century_anchor")
 
 ///|
 /// `century_anchor`
 pub fn century_anchor() -> @kernel.Thm {
-  century_anchor_c.get()
+  thm_store.get("century_anchor")
 }
 
 ///|
 /// doomsday
 fn step_24() -> Unit raise {
-  doomsday_c.set(@pair.new_definition(@term_syntax.parse_term("(doomsday : (Num) -> Num)((y : Num)) == MOD(century_anchor(DIV(y, 100)) + (MOD(y, 100) + DIV(MOD(y, 100), 4)), 7)")))
+  thm_store.set("doomsday", @pair.new_definition(@term_syntax.parse_term("(doomsday : (Num) -> Num)((y : Num)) == MOD(century_anchor(DIV(y, 100)) + (MOD(y, 100) + DIV(MOD(y, 100), 4)), 7)")))
 }
-
-///|
-let doomsday_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("doomsday")
 
 ///|
 /// `doomsday`
 pub fn doomsday() -> @kernel.Thm {
-  doomsday_c.get()
+  thm_store.get("doomsday")
 }
 
 ///|
 /// VALID_DOOMSDAY
 fn step_25() -> Unit raise {
   let t22 = @tactics.then_tac(@tactics.then_tac(month_cases_tac, @simp.rewrite_tac(@list.List([valid_date(), doomsday_date(), days_in_month()]))), @int.arith_tac)
-  valid_doomsday_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → valid_date((y, m, doomsday_date(y, m)))"), t22))
+  thm_store.set("VALID_DOOMSDAY", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → valid_date((y, m, doomsday_date(y, m)))"), t22))
 }
-
-///|
-let valid_doomsday_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("VALID_DOOMSDAY")
 
 ///|
 /// `VALID_DOOMSDAY`
 pub fn valid_doomsday() -> @kernel.Thm {
-  valid_doomsday_c.get()
+  thm_store.get("VALID_DOOMSDAY")
 }
 
 ///|
@@ -403,31 +334,25 @@ fn step_26() -> Unit raise {
   let t24 = @simp.asm_rewrite_tac(@list.List([]))
   let t23 = @simp.once_rewrite_tac(@list.List([@equal.gsym(@arith.mod_add_mod())]))
   let t25 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t23), t24)
-  mod_add_eq_compat_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, ∀ n : Num, MOD(a, n) == MOD(b, n) → MOD(c + a, n) == MOD(c + b, n)"), t25))
+  thm_store.set("MOD_ADD_EQ_COMPAT", @tactics.prove(@term_syntax.parse_term("∀ a : Num, ∀ b : Num, ∀ c : Num, ∀ n : Num, MOD(a, n) == MOD(b, n) → MOD(c + a, n) == MOD(c + b, n)"), t25))
 }
-
-///|
-let mod_add_eq_compat_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MOD_ADD_EQ_COMPAT")
 
 ///|
 /// `MOD_ADD_EQ_COMPAT`
 pub fn mod_add_eq_compat() -> @kernel.Thm {
-  mod_add_eq_compat_c.get()
+  thm_store.get("MOD_ADD_EQ_COMPAT")
 }
 
 ///|
 /// year_doomsday
 fn step_27() -> Unit raise {
-  year_doomsday_c.set(@pair.new_definition(@term_syntax.parse_term("(year_doomsday : (Num) -> Num)((y : Num)) == MOD(cumulative_days(y) + (if leap_year(y) { 2 } else { 1 }), 7)")))
+  thm_store.set("year_doomsday", @pair.new_definition(@term_syntax.parse_term("(year_doomsday : (Num) -> Num)((y : Num)) == MOD(cumulative_days(y) + (if leap_year(y) { 2 } else { 1 }), 7)")))
 }
-
-///|
-let year_doomsday_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("year_doomsday")
 
 ///|
 /// `year_doomsday`
 pub fn year_doomsday() -> @kernel.Thm {
-  year_doomsday_c.get()
+  thm_store.get("year_doomsday")
 }
 
 ///|
@@ -441,48 +366,39 @@ fn step_28() -> Unit raise {
   let t27 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t26 = @simp.rewrite_tac(@list.List([cumdays_before(), doomsday_date()]))
   let t33 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(month_cases_tac, @simp.rewrite_tac(@list.List([day_of_week(), day_number(), year_doomsday(), day_of_year()]))), t26), t27), @class.cond_cases_tac), t28), t29), t30), t31), t32), @int.arith_tac)
-  year_doomsday_eq_dow_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → day_of_week(y, m, doomsday_date(y, m)) == year_doomsday(y)"), t33))
+  thm_store.set("YEAR_DOOMSDAY_EQ_DOW", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → day_of_week(y, m, doomsday_date(y, m)) == year_doomsday(y)"), t33))
 }
-
-///|
-let year_doomsday_eq_dow_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_EQ_DOW")
 
 ///|
 /// `YEAR_DOOMSDAY_EQ_DOW`
 pub fn year_doomsday_eq_dow() -> @kernel.Thm {
-  year_doomsday_eq_dow_c.get()
+  thm_store.get("YEAR_DOOMSDAY_EQ_DOW")
 }
 
 ///|
 /// DOOMSDAY_SAME_WEEKDAY
 fn step_29() -> Unit raise {
   let t34 = @meson.meson_tac(@list.List([year_doomsday_eq_dow()]))
-  doomsday_same_weekday_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m1 : Num, ∀ m2 : Num, 1 <= m1 && m1 <= 12 && 1 <= m2 && m2 <= 12 → day_of_week(y, m1, doomsday_date(y, m1)) == day_of_week(y, m2, doomsday_date(y, m2))"), t34))
+  thm_store.set("DOOMSDAY_SAME_WEEKDAY", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m1 : Num, ∀ m2 : Num, 1 <= m1 && m1 <= 12 && 1 <= m2 && m2 <= 12 → day_of_week(y, m1, doomsday_date(y, m1)) == day_of_week(y, m2, doomsday_date(y, m2))"), t34))
 }
-
-///|
-let doomsday_same_weekday_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_SAME_WEEKDAY")
 
 ///|
 /// `DOOMSDAY_SAME_WEEKDAY`
 pub fn doomsday_same_weekday() -> @kernel.Thm {
-  doomsday_same_weekday_c.get()
+  thm_store.get("DOOMSDAY_SAME_WEEKDAY")
 }
 
 ///|
 /// CUMULATIVE_DAYS_SUC
 fn step_30() -> Unit raise {
   let t35 = @simp.rewrite_tac(@list.List([cumulative_days()]))
-  cumulative_days_suc_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, cumulative_days(SUC(y)) == cumulative_days(y) + days_in_year(y)"), t35))
+  thm_store.set("CUMULATIVE_DAYS_SUC", @tactics.prove(@term_syntax.parse_term("∀ y : Num, cumulative_days(SUC(y)) == cumulative_days(y) + days_in_year(y)"), t35))
 }
-
-///|
-let cumulative_days_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUMULATIVE_DAYS_SUC")
 
 ///|
 /// `CUMULATIVE_DAYS_SUC`
 pub fn cumulative_days_suc() -> @kernel.Thm {
-  cumulative_days_suc_c.get()
+  thm_store.get("CUMULATIVE_DAYS_SUC")
 }
 
 ///|
@@ -496,16 +412,13 @@ fn step_31() -> Unit raise {
   let t37 = @simp.asm_simp_tac(@list.List([@arith.mod_mult_add(), @arith.le_1(), @arith.mod_lt()]))
   let t36 = @simp.rewrite_tac(@list.List([leap_year_mod()]))
   let t43 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t36), t37), t38), t39), t40), t41), t42), @int.arith_tac)
-  leap_year_in_century_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Num, ∀ t : Num, 0 < t && t < 100 → leap_year(100 * c + t) == (MOD(t, 4) == 0)"), t43))
+  thm_store.set("LEAP_YEAR_IN_CENTURY", @tactics.prove(@term_syntax.parse_term("∀ c : Num, ∀ t : Num, 0 < t && t < 100 → leap_year(100 * c + t) == (MOD(t, 4) == 0)"), t43))
 }
-
-///|
-let leap_year_in_century_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAP_YEAR_IN_CENTURY")
 
 ///|
 /// `LEAP_YEAR_IN_CENTURY`
 pub fn leap_year_in_century() -> @kernel.Thm {
-  leap_year_in_century_c.get()
+  thm_store.get("LEAP_YEAR_IN_CENTURY")
 }
 
 ///|
@@ -517,16 +430,13 @@ fn step_32() -> Unit raise {
   let t45 = @simp.rewrite_tac(@list.List([]))
   let t44 = @tactics.conv_tac(@arith.mod_down_conv)
   let t49 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([year_doomsday(), cumulative_days_suc(), days_in_year()]))), t44), @class.cond_cases_tac), t45), t46), t47), t48)
-  year_doomsday_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, year_doomsday(SUC(y)) == MOD(year_doomsday(y) + (if leap_year(SUC(y)) { 2 } else { 1 }), 7)"), t49))
+  thm_store.set("YEAR_DOOMSDAY_STEP", @tactics.prove(@term_syntax.parse_term("∀ y : Num, year_doomsday(SUC(y)) == MOD(year_doomsday(y) + (if leap_year(SUC(y)) { 2 } else { 1 }), 7)"), t49))
 }
-
-///|
-let year_doomsday_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_STEP")
 
 ///|
 /// `YEAR_DOOMSDAY_STEP`
 pub fn year_doomsday_step() -> @kernel.Thm {
-  year_doomsday_step_c.get()
+  thm_store.get("YEAR_DOOMSDAY_STEP")
 }
 
 ///|
@@ -537,16 +447,13 @@ fn step_33() -> Unit raise {
   let t51 = @tactics.subgoal_then(@term_syntax.parse_term("SUC((t : Num)) < 100 && t < 100"), @tactics.strip_assume_tac)
   let t50 = @simp.rewrite_tac(@list.List([doomsday(), century_anchor()]))
   let t54 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t50), t51), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t52), t53), @tactics.ap_thm_tac), @tactics.ap_term_tac), @int.arith_tac)
-  doomsday_step_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Num, ∀ t : Num, t < 99 → doomsday(100 * c + SUC(t)) == MOD(doomsday(100 * c + t) + (if MOD(SUC(t), 4) == 0 { 2 } else { 1 }), 7)"), t54))
+  thm_store.set("DOOMSDAY_STEP", @tactics.prove(@term_syntax.parse_term("∀ c : Num, ∀ t : Num, t < 99 → doomsday(100 * c + SUC(t)) == MOD(doomsday(100 * c + t) + (if MOD(SUC(t), 4) == 0 { 2 } else { 1 }), 7)"), t54))
 }
-
-///|
-let doomsday_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_STEP")
 
 ///|
 /// `DOOMSDAY_STEP`
 pub fn doomsday_step() -> @kernel.Thm {
-  doomsday_step_c.get()
+  thm_store.get("DOOMSDAY_STEP")
 }
 
 ///|
@@ -585,16 +492,13 @@ fn step_34() -> Unit raise {
   let t55 = @simp.asm_rewrite_tac(@list.List([]))
   let t78 = @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.add_clauses()])), t55), t77])
   let t79 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.disch_tac), @nums.induct_tac), t78)
-  within_century_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Num, year_doomsday(100 * c) == doomsday(100 * c) → (∀ t : Num, t < 100 → year_doomsday(100 * c + t) == doomsday(100 * c + t))"), t79))
+  thm_store.set("WITHIN_CENTURY", @tactics.prove(@term_syntax.parse_term("∀ c : Num, year_doomsday(100 * c) == doomsday(100 * c) → (∀ t : Num, t < 100 → year_doomsday(100 * c + t) == doomsday(100 * c + t))"), t79))
 }
-
-///|
-let within_century_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WITHIN_CENTURY")
 
 ///|
 /// `WITHIN_CENTURY`
 pub fn within_century() -> @kernel.Thm {
-  within_century_c.get()
+  thm_store.get("WITHIN_CENTURY")
 }
 
 ///|
@@ -602,16 +506,13 @@ pub fn within_century() -> @kernel.Thm {
 fn step_35() -> Unit raise {
   let t80 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t81 = @tactics.then_tac(@simp.rewrite_tac(@list.List([year_doomsday(), cumulative_days(), leap_year_mod()])), t80)
-  year_doomsday_0_c.set(@tactics.prove(@term_syntax.parse_term("year_doomsday(0) == 2"), t81))
+  thm_store.set("YEAR_DOOMSDAY_0", @tactics.prove(@term_syntax.parse_term("year_doomsday(0) == 2"), t81))
 }
-
-///|
-let year_doomsday_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_0")
 
 ///|
 /// `YEAR_DOOMSDAY_0`
 pub fn year_doomsday_0() -> @kernel.Thm {
-  year_doomsday_0_c.get()
+  thm_store.get("YEAR_DOOMSDAY_0")
 }
 
 ///|
@@ -619,16 +520,13 @@ pub fn year_doomsday_0() -> @kernel.Thm {
 fn step_36() -> Unit raise {
   let t82 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t83 = @tactics.then_tac(@simp.rewrite_tac(@list.List([doomsday(), century_anchor()])), t82)
-  doomsday_0_c.set(@tactics.prove(@term_syntax.parse_term("doomsday(0) == 2"), t83))
+  thm_store.set("DOOMSDAY_0", @tactics.prove(@term_syntax.parse_term("doomsday(0) == 2"), t83))
 }
-
-///|
-let doomsday_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_0")
 
 ///|
 /// `DOOMSDAY_0`
 pub fn doomsday_0() -> @kernel.Thm {
-  doomsday_0_c.get()
+  thm_store.get("DOOMSDAY_0")
 }
 
 ///|
@@ -655,61 +553,49 @@ pub fn compute_year_doomsday(x84 : Int64) -> @kernel.Thm raise {
 ///|
 /// YEAR_DOOMSDAY_100
 fn step_37() -> Unit raise {
-  year_doomsday_100_c.set(compute_year_doomsday(100L))
+  thm_store.set("YEAR_DOOMSDAY_100", compute_year_doomsday(100L))
 }
-
-///|
-let year_doomsday_100_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_100")
 
 ///|
 /// `YEAR_DOOMSDAY_100`
 pub fn year_doomsday_100() -> @kernel.Thm {
-  year_doomsday_100_c.get()
+  thm_store.get("YEAR_DOOMSDAY_100")
 }
 
 ///|
 /// YEAR_DOOMSDAY_200
 fn step_38() -> Unit raise {
-  year_doomsday_200_c.set(compute_year_doomsday(200L))
+  thm_store.set("YEAR_DOOMSDAY_200", compute_year_doomsday(200L))
 }
-
-///|
-let year_doomsday_200_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_200")
 
 ///|
 /// `YEAR_DOOMSDAY_200`
 pub fn year_doomsday_200() -> @kernel.Thm {
-  year_doomsday_200_c.get()
+  thm_store.get("YEAR_DOOMSDAY_200")
 }
 
 ///|
 /// YEAR_DOOMSDAY_300
 fn step_39() -> Unit raise {
-  year_doomsday_300_c.set(compute_year_doomsday(300L))
+  thm_store.set("YEAR_DOOMSDAY_300", compute_year_doomsday(300L))
 }
-
-///|
-let year_doomsday_300_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_300")
 
 ///|
 /// `YEAR_DOOMSDAY_300`
 pub fn year_doomsday_300() -> @kernel.Thm {
-  year_doomsday_300_c.get()
+  thm_store.get("YEAR_DOOMSDAY_300")
 }
 
 ///|
 /// YEAR_DOOMSDAY_400
 fn step_40() -> Unit raise {
-  year_doomsday_400_c.set(compute_year_doomsday(400L))
+  thm_store.set("YEAR_DOOMSDAY_400", compute_year_doomsday(400L))
 }
-
-///|
-let year_doomsday_400_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_400")
 
 ///|
 /// `YEAR_DOOMSDAY_400`
 pub fn year_doomsday_400() -> @kernel.Thm {
-  year_doomsday_400_c.get()
+  thm_store.get("YEAR_DOOMSDAY_400")
 }
 
 ///|
@@ -717,16 +603,13 @@ pub fn year_doomsday_400() -> @kernel.Thm {
 fn step_41() -> Unit raise {
   let t89 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t90 = @tactics.then_tac(@simp.rewrite_tac(@list.List([doomsday(), century_anchor()])), t89)
-  doomsday_100_c.set(@tactics.prove(@term_syntax.parse_term("doomsday(100) == 0"), t90))
+  thm_store.set("DOOMSDAY_100", @tactics.prove(@term_syntax.parse_term("doomsday(100) == 0"), t90))
 }
-
-///|
-let doomsday_100_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_100")
 
 ///|
 /// `DOOMSDAY_100`
 pub fn doomsday_100() -> @kernel.Thm {
-  doomsday_100_c.get()
+  thm_store.get("DOOMSDAY_100")
 }
 
 ///|
@@ -734,16 +617,13 @@ pub fn doomsday_100() -> @kernel.Thm {
 fn step_42() -> Unit raise {
   let t91 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t92 = @tactics.then_tac(@simp.rewrite_tac(@list.List([doomsday(), century_anchor()])), t91)
-  doomsday_200_c.set(@tactics.prove(@term_syntax.parse_term("doomsday(200) == 5"), t92))
+  thm_store.set("DOOMSDAY_200", @tactics.prove(@term_syntax.parse_term("doomsday(200) == 5"), t92))
 }
-
-///|
-let doomsday_200_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_200")
 
 ///|
 /// `DOOMSDAY_200`
 pub fn doomsday_200() -> @kernel.Thm {
-  doomsday_200_c.get()
+  thm_store.get("DOOMSDAY_200")
 }
 
 ///|
@@ -751,16 +631,13 @@ pub fn doomsday_200() -> @kernel.Thm {
 fn step_43() -> Unit raise {
   let t93 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t94 = @tactics.then_tac(@simp.rewrite_tac(@list.List([doomsday(), century_anchor()])), t93)
-  doomsday_300_c.set(@tactics.prove(@term_syntax.parse_term("doomsday(300) == 3"), t94))
+  thm_store.set("DOOMSDAY_300", @tactics.prove(@term_syntax.parse_term("doomsday(300) == 3"), t94))
 }
-
-///|
-let doomsday_300_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_300")
 
 ///|
 /// `DOOMSDAY_300`
 pub fn doomsday_300() -> @kernel.Thm {
-  doomsday_300_c.get()
+  thm_store.get("DOOMSDAY_300")
 }
 
 ///|
@@ -769,16 +646,13 @@ fn step_44() -> Unit raise {
   let t96 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("4 * 100 == 400 * 1")), @arith.mod_mult_add()]))
   let t95 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(y : Num) + 400 == y + 4 * 100")), @arith.mod_mult_add()]))
   let t97 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([leap_year_mod()]))), t95), t96)
-  leap_year_400_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, leap_year(y + 400) == leap_year(y)"), t97))
+  thm_store.set("LEAP_YEAR_400_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ y : Num, leap_year(y + 400) == leap_year(y)"), t97))
 }
-
-///|
-let leap_year_400_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("LEAP_YEAR_400_PERIOD")
 
 ///|
 /// `LEAP_YEAR_400_PERIOD`
 pub fn leap_year_400_period() -> @kernel.Thm {
-  leap_year_400_period_c.get()
+  thm_store.get("LEAP_YEAR_400_PERIOD")
 }
 
 ///|
@@ -788,16 +662,13 @@ fn step_45() -> Unit raise {
   let t99 = @simp.simp_tac(@list.List([@arith.div_mult_add(), @int.arith_rule(@term_syntax.parse_term("!(100 == 0)"))]))
   let t98 = @simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("(y : Num) + 400 == 100 * 4 + y")), @arith.mod_mult_add()]))
   let t101 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([doomsday(), century_anchor()]))), t98), t99), t100)
-  doomsday_400_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, doomsday(y + 400) == doomsday(y)"), t101))
+  thm_store.set("DOOMSDAY_400_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ y : Num, doomsday(y + 400) == doomsday(y)"), t101))
 }
-
-///|
-let doomsday_400_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_400_PERIOD")
 
 ///|
 /// `DOOMSDAY_400_PERIOD`
 pub fn doomsday_400_period() -> @kernel.Thm {
-  doomsday_400_period_c.get()
+  thm_store.get("DOOMSDAY_400_PERIOD")
 }
 
 ///|
@@ -815,16 +686,13 @@ fn step_46() -> Unit raise {
   let t102 = @simp.rewrite_tac(@list.List([year_doomsday_step()]))
   let t110 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("SUC((y : Num)) + 400 == SUC(y + 400)"))])), t102), t106), t109)
   let t111 = @tactics.thenl(@nums.induct_tac, @list.List([@simp.rewrite_tac(@list.List([@arith.add_clauses(), year_doomsday_400(), year_doomsday_0()])), t110]))
-  year_doomsday_400_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, year_doomsday(y + 400) == year_doomsday(y)"), t111))
+  thm_store.set("YEAR_DOOMSDAY_400_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ y : Num, year_doomsday(y + 400) == year_doomsday(y)"), t111))
 }
-
-///|
-let year_doomsday_400_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_400_PERIOD")
 
 ///|
 /// `YEAR_DOOMSDAY_400_PERIOD`
 pub fn year_doomsday_400_period() -> @kernel.Thm {
-  year_doomsday_400_period_c.get()
+  thm_store.get("YEAR_DOOMSDAY_400_PERIOD")
 }
 
 ///|
@@ -860,16 +728,13 @@ fn step_47() -> Unit raise {
   let t113 = @simp.abbrev_tac(@term_syntax.parse_term("(q : Num) == DIV((c : Num), 4)"))
   let t112 = @term_syntax.parse_term("4")
   let t137 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(c : Num)"), t112]), @arith.division()))), @tactics.ants_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t113), t114), @tactics.strip_tac), t118), t119), t123), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t125), t127), @nums.induct_tac), t136)
-  century_base_all_c.set(@tactics.prove(@term_syntax.parse_term("∀ c : Num, year_doomsday(100 * c) == doomsday(100 * c)"), t137))
+  thm_store.set("CENTURY_BASE_ALL", @tactics.prove(@term_syntax.parse_term("∀ c : Num, year_doomsday(100 * c) == doomsday(100 * c)"), t137))
 }
-
-///|
-let century_base_all_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CENTURY_BASE_ALL")
 
 ///|
 /// `CENTURY_BASE_ALL`
 pub fn century_base_all() -> @kernel.Thm {
-  century_base_all_c.get()
+  thm_store.get("CENTURY_BASE_ALL")
 }
 
 ///|
@@ -900,16 +765,13 @@ fn step_48() -> Unit raise {
   let t139 = @simp.abbrev_tac(@term_syntax.parse_term("(c : Num) == DIV((y : Num), 100)"))
   let t138 = @term_syntax.parse_term("100")
   let t157 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(y : Num)"), t138]), @arith.division()))), @tactics.ants_tac), @list.List([@int.arith_tac, @tactics.all_tac])), t139), t140), @tactics.strip_tac), t144), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t145), t148), t155), t156)
-  year_doomsday_eq_doomsday_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, year_doomsday(y) == doomsday(y)"), t157))
+  thm_store.set("YEAR_DOOMSDAY_EQ_DOOMSDAY", @tactics.prove(@term_syntax.parse_term("∀ y : Num, year_doomsday(y) == doomsday(y)"), t157))
 }
-
-///|
-let year_doomsday_eq_doomsday_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("YEAR_DOOMSDAY_EQ_DOOMSDAY")
 
 ///|
 /// `YEAR_DOOMSDAY_EQ_DOOMSDAY`
 pub fn year_doomsday_eq_doomsday() -> @kernel.Thm {
-  year_doomsday_eq_doomsday_c.get()
+  thm_store.get("YEAR_DOOMSDAY_EQ_DOOMSDAY")
 }
 
 ///|
@@ -919,16 +781,13 @@ fn step_49() -> Unit raise {
   let t158 = @term_syntax.parse_term("(m : Num)")
   let t159 = @tactics.mp_tac(@bool.specl(@list.List([@term_syntax.parse_term("(y : Num)"), t158]), year_doomsday_eq_dow()))
   let t161 = @tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t159), t160)
-  doomsday_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → day_of_week(y, m, doomsday_date(y, m)) == doomsday(y)"), t161))
+  thm_store.set("DOOMSDAY_CORRECT", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → day_of_week(y, m, doomsday_date(y, m)) == doomsday(y)"), t161))
 }
-
-///|
-let doomsday_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_CORRECT")
 
 ///|
 /// `DOOMSDAY_CORRECT`
 pub fn doomsday_correct() -> @kernel.Thm {
-  doomsday_correct_c.get()
+  thm_store.get("DOOMSDAY_CORRECT")
 }
 
 ///|
@@ -937,16 +796,13 @@ fn step_50() -> Unit raise {
   let t163 = @tactics.conv_tac(@arith.mod_down_conv)
   let t162 = @simp.rewrite_tac(@list.List([day_of_week(), day_number(), day_of_year()]))
   let t164 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t162), t163), @tactics.ap_thm_tac), @tactics.ap_term_tac), @int.arith_tac)
-  dow_shift_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d1 : Num, ∀ d2 : Num, day_of_week(y, m, d1 + d2) == MOD(day_of_week(y, m, d1) + d2, 7)"), t164))
+  thm_store.set("DOW_SHIFT", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d1 : Num, ∀ d2 : Num, day_of_week(y, m, d1 + d2) == MOD(day_of_week(y, m, d1) + d2, 7)"), t164))
 }
-
-///|
-let dow_shift_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOW_SHIFT")
 
 ///|
 /// `DOW_SHIFT`
 pub fn dow_shift() -> @kernel.Thm {
-  dow_shift_c.get()
+  thm_store.get("DOW_SHIFT")
 }
 
 ///|
@@ -962,16 +818,13 @@ fn step_51() -> Unit raise {
     }
   })
   let t172 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t168), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t169), t170), t171), @tactics.ap_thm_tac), @tactics.ap_term_tac), @int.asm_arith_tac)
-  dow_from_doomsday_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, 1 <= m && m <= 12 && doomsday_date(y, m) <= d → day_of_week(y, m, d) == MOD(doomsday(y) + (d - doomsday_date(y, m)), 7)"), t172))
+  thm_store.set("DOW_FROM_DOOMSDAY", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, 1 <= m && m <= 12 && doomsday_date(y, m) <= d → day_of_week(y, m, d) == MOD(doomsday(y) + (d - doomsday_date(y, m)), 7)"), t172))
 }
-
-///|
-let dow_from_doomsday_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOW_FROM_DOOMSDAY")
 
 ///|
 /// `DOW_FROM_DOOMSDAY`
 pub fn dow_from_doomsday() -> @kernel.Thm {
-  dow_from_doomsday_c.get()
+  thm_store.get("DOW_FROM_DOOMSDAY")
 }
 
 ///|
@@ -998,16 +851,13 @@ pub fn compute_cumdays(x173 : Int64) -> @kernel.Thm raise {
 ///|
 /// CUMDAYS_400
 fn step_52() -> Unit raise {
-  cumdays_400_c.set(compute_cumdays(400L))
+  thm_store.set("CUMDAYS_400", compute_cumdays(400L))
 }
-
-///|
-let cumdays_400_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUMDAYS_400")
 
 ///|
 /// `CUMDAYS_400`
 pub fn cumdays_400() -> @kernel.Thm {
-  cumdays_400_c.get()
+  thm_store.get("CUMDAYS_400")
 }
 
 ///|
@@ -1027,16 +877,13 @@ fn step_53() -> Unit raise {
   let t189 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@int.arith_rule(@term_syntax.parse_term("SUC((y : Num)) + 400 == SUC(y + 400)"))])), t179), t182), t183), @class.cond_cases_tac), t184), t185), t186), t187), t188)
   let t178 = @tactics.conv_tac(@calc_num.num_reduce_conv)
   let t190 = @tactics.thenl(@nums.induct_tac, @list.List([@tactics.then_tac(@simp.rewrite_tac(@list.List([@arith.add_clauses(), cumdays_400(), cumulative_days()])), t178), t189]))
-  cumulative_days_400_mod7_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, MOD(cumulative_days(y + 400), 7) == MOD(cumulative_days(y), 7)"), t190))
+  thm_store.set("CUMULATIVE_DAYS_400_MOD7", @tactics.prove(@term_syntax.parse_term("∀ y : Num, MOD(cumulative_days(y + 400), 7) == MOD(cumulative_days(y), 7)"), t190))
 }
-
-///|
-let cumulative_days_400_mod7_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUMULATIVE_DAYS_400_MOD7")
 
 ///|
 /// `CUMULATIVE_DAYS_400_MOD7`
 pub fn cumulative_days_400_mod7() -> @kernel.Thm {
-  cumulative_days_400_mod7_c.get()
+  thm_store.get("CUMULATIVE_DAYS_400_MOD7")
 }
 
 ///|
@@ -1057,16 +904,13 @@ fn step_54() -> Unit raise {
   })
   let t191 = @simp.rewrite_tac(@list.List([day_of_week(), day_number(), day_of_year()]))
   let t203 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t191), t195), t196), t197), t198), t199), t200), t201), t202)
-  day_of_week_400_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, day_of_week(y + 400, m, d) == day_of_week(y, m, d)"), t203))
+  thm_store.set("DAY_OF_WEEK_400_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, day_of_week(y + 400, m, d) == day_of_week(y, m, d)"), t203))
 }
-
-///|
-let day_of_week_400_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_OF_WEEK_400_PERIOD")
 
 ///|
 /// `DAY_OF_WEEK_400_PERIOD`
 pub fn day_of_week_400_period() -> @kernel.Thm {
-  day_of_week_400_period_c.get()
+  thm_store.get("DAY_OF_WEEK_400_PERIOD")
 }
 
 ///|
@@ -1079,47 +923,38 @@ fn step_55() -> Unit raise {
   let t205 = @tactics.conv_tac(@arith.mod_down_conv)
   let t204 = @simp.rewrite_tac(@list.List([day_of_week(), day_number(), day_of_year()]))
   let t210 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t204), t205), t206), t207), t208), t209)
-  dow_period_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, ∀ k : Num, day_of_week(y, m, d + 7 * k) == day_of_week(y, m, d)"), t210))
+  thm_store.set("DOW_PERIOD", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, ∀ k : Num, day_of_week(y, m, d + 7 * k) == day_of_week(y, m, d)"), t210))
 }
-
-///|
-let dow_period_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOW_PERIOD")
 
 ///|
 /// `DOW_PERIOD`
 pub fn dow_period() -> @kernel.Thm {
-  dow_period_c.get()
+  thm_store.get("DOW_PERIOD")
 }
 
 ///|
 /// DOOMSDAY_DATE_BOUND
 fn step_56() -> Unit raise {
   let t211 = @tactics.then_tac(@tactics.then_tac(month_cases_tac, @simp.rewrite_tac(@list.List([doomsday_date()]))), @int.arith_tac)
-  doomsday_date_bound_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → 1 <= doomsday_date(y, m) && doomsday_date(y, m) <= 29"), t211))
+  thm_store.set("DOOMSDAY_DATE_BOUND", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, 1 <= m && m <= 12 → 1 <= doomsday_date(y, m) && doomsday_date(y, m) <= 29"), t211))
 }
-
-///|
-let doomsday_date_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_DATE_BOUND")
 
 ///|
 /// `DOOMSDAY_DATE_BOUND`
 pub fn doomsday_date_bound() -> @kernel.Thm {
-  doomsday_date_bound_c.get()
+  thm_store.get("DOOMSDAY_DATE_BOUND")
 }
 
 ///|
 /// doomsday_algorithm
 fn step_57() -> Unit raise {
-  doomsday_algorithm_c.set(@pair.new_definition(@term_syntax.parse_term("(doomsday_algorithm : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == MOD(doomsday(y) + (d + (35 - doomsday_date(y, m))), 7)")))
+  thm_store.set("doomsday_algorithm", @pair.new_definition(@term_syntax.parse_term("(doomsday_algorithm : (Num, Num, Num) -> Num)((y : Num), (m : Num), (d : Num)) == MOD(doomsday(y) + (d + (35 - doomsday_date(y, m))), 7)")))
 }
-
-///|
-let doomsday_algorithm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("doomsday_algorithm")
 
 ///|
 /// `doomsday_algorithm`
 pub fn doomsday_algorithm() -> @kernel.Thm {
-  doomsday_algorithm_c.get()
+  thm_store.get("doomsday_algorithm")
 }
 
 ///|
@@ -1150,72 +985,57 @@ fn step_58() -> Unit raise {
   })
   let t212 = @simp.rewrite_tac(@list.List([doomsday_algorithm()]))
   let t232 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t212), t216), t218), t221), @tactics.ants_tac), t231)
-  doomsday_algorithm_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, valid_date((y, m, d)) → doomsday_algorithm(y, m, d) == day_of_week(y, m, d)"), t232))
+  thm_store.set("DOOMSDAY_ALGORITHM_CORRECT", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, valid_date((y, m, d)) → doomsday_algorithm(y, m, d) == day_of_week(y, m, d)"), t232))
 }
-
-///|
-let doomsday_algorithm_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_ALGORITHM_CORRECT")
 
 ///|
 /// `DOOMSDAY_ALGORITHM_CORRECT`
 pub fn doomsday_algorithm_correct() -> @kernel.Thm {
-  doomsday_algorithm_correct_c.get()
+  thm_store.get("DOOMSDAY_ALGORITHM_CORRECT")
 }
-
-///|
-let day_induct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("day_INDUCT")
 
 ///|
 /// `day_INDUCT`
 pub fn day_induct() -> @kernel.Thm {
-  day_induct_c.get()
+  thm_store.get("day_INDUCT")
 }
-
-///|
-let day_recursion_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("day_RECURSION")
 
 ///|
 /// `day_RECURSION`
 pub fn day_recursion() -> @kernel.Thm {
-  day_recursion_c.get()
+  thm_store.get("day_RECURSION")
 }
 
 ///|
 /// day_INDUCT, day_RECURSION
 fn step_59() -> Unit raise {
   let (day_induct, day_recursion) = @ind_types.define_type("enum Day { Sunday; Monday; Tuesday; Wednesday; Thursday; Friday; Saturday }")
-  day_induct_c.set(day_induct)
-  day_recursion_c.set(day_recursion)
+  thm_store.set("day_INDUCT", day_induct)
+  thm_store.set("day_RECURSION", day_recursion)
 }
 
 ///|
 /// dayname
 fn step_60() -> Unit raise {
-  dayname_c.set(@pair.new_definition(@term_syntax.parse_term("(dayname : (Num) -> Day)((n : Num)) == (if n == 0 { Sunday } else { if n == 1 { Monday } else { if n == 2 { Tuesday } else { if n == 3 { Wednesday } else { if n == 4 { Thursday } else { if n == 5 { Friday } else { Saturday } } } } } })")))
+  thm_store.set("dayname", @pair.new_definition(@term_syntax.parse_term("(dayname : (Num) -> Day)((n : Num)) == (if n == 0 { Sunday } else { if n == 1 { Monday } else { if n == 2 { Tuesday } else { if n == 3 { Wednesday } else { if n == 4 { Thursday } else { if n == 5 { Friday } else { Saturday } } } } } })")))
 }
-
-///|
-let dayname_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("dayname")
 
 ///|
 /// `dayname`
 pub fn dayname() -> @kernel.Thm {
-  dayname_c.get()
+  thm_store.get("dayname")
 }
 
 ///|
 /// doomsday_day
 fn step_61() -> Unit raise {
-  doomsday_day_c.set(@pair.new_definition(@term_syntax.parse_term("(doomsday_day : (Num, Num, Num) -> Day)((y : Num), (m : Num), (d : Num)) == dayname(doomsday_algorithm(y, m, d))")))
+  thm_store.set("doomsday_day", @pair.new_definition(@term_syntax.parse_term("(doomsday_day : (Num, Num, Num) -> Day)((y : Num), (m : Num), (d : Num)) == dayname(doomsday_algorithm(y, m, d))")))
 }
-
-///|
-let doomsday_day_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("doomsday_day")
 
 ///|
 /// `doomsday_day`
 pub fn doomsday_day() -> @kernel.Thm {
-  doomsday_day_c.get()
+  thm_store.get("doomsday_day")
 }
 
 ///|
@@ -1223,16 +1043,13 @@ pub fn doomsday_day() -> @kernel.Thm {
 fn step_62() -> Unit raise {
   let t233 = @meson.meson_tac(@list.List([doomsday_algorithm_correct()]))
   let t234 = @tactics.then_tac(@simp.rewrite_tac(@list.List([doomsday_day()])), t233)
-  doomsday_day_correct_c.set(@tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, valid_date((y, m, d)) → doomsday_day(y, m, d) == dayname(day_of_week(y, m, d))"), t234))
+  thm_store.set("DOOMSDAY_DAY_CORRECT", @tactics.prove(@term_syntax.parse_term("∀ y : Num, ∀ m : Num, ∀ d : Num, valid_date((y, m, d)) → doomsday_day(y, m, d) == dayname(day_of_week(y, m, d))"), t234))
 }
-
-///|
-let doomsday_day_correct_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DOOMSDAY_DAY_CORRECT")
 
 ///|
 /// `DOOMSDAY_DAY_CORRECT`
 pub fn doomsday_day_correct() -> @kernel.Thm {
-  doomsday_day_correct_c.get()
+  thm_store.get("DOOMSDAY_DAY_CORRECT")
 }
 
 ///|
@@ -1261,112 +1078,91 @@ pub fn doomsday_day_conv(x : @kernel.Term) -> @kernel.Thm raise {
 /// DAY_1776_7_4
 fn step_64() -> Unit raise {
   let t237 = @tactics.conv_tac(doomsday_day_conv)
-  day_1776_7_4_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(1776, 7, 4) == Thursday"), t237))
+  thm_store.set("DAY_1776_7_4", @tactics.prove(@term_syntax.parse_term("doomsday_day(1776, 7, 4) == Thursday"), t237))
 }
-
-///|
-let day_1776_7_4_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_1776_7_4")
 
 ///|
 /// `DAY_1776_7_4`
 pub fn day_1776_7_4() -> @kernel.Thm {
-  day_1776_7_4_c.get()
+  thm_store.get("DAY_1776_7_4")
 }
 
 ///|
 /// DAY_1969_7_20
 fn step_65() -> Unit raise {
   let t238 = @tactics.conv_tac(doomsday_day_conv)
-  day_1969_7_20_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(1969, 7, 20) == Sunday"), t238))
+  thm_store.set("DAY_1969_7_20", @tactics.prove(@term_syntax.parse_term("doomsday_day(1969, 7, 20) == Sunday"), t238))
 }
-
-///|
-let day_1969_7_20_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_1969_7_20")
 
 ///|
 /// `DAY_1969_7_20`
 pub fn day_1969_7_20() -> @kernel.Thm {
-  day_1969_7_20_c.get()
+  thm_store.get("DAY_1969_7_20")
 }
 
 ///|
 /// DAY_1989_11_9
 fn step_66() -> Unit raise {
   let t239 = @tactics.conv_tac(doomsday_day_conv)
-  day_1989_11_9_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(1989, 11, 9) == Thursday"), t239))
+  thm_store.set("DAY_1989_11_9", @tactics.prove(@term_syntax.parse_term("doomsday_day(1989, 11, 9) == Thursday"), t239))
 }
-
-///|
-let day_1989_11_9_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_1989_11_9")
 
 ///|
 /// `DAY_1989_11_9`
 pub fn day_1989_11_9() -> @kernel.Thm {
-  day_1989_11_9_c.get()
+  thm_store.get("DAY_1989_11_9")
 }
 
 ///|
 /// DAY_2000_1_1
 fn step_67() -> Unit raise {
   let t240 = @tactics.conv_tac(doomsday_day_conv)
-  day_2000_1_1_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(2000, 1, 1) == Saturday"), t240))
+  thm_store.set("DAY_2000_1_1", @tactics.prove(@term_syntax.parse_term("doomsday_day(2000, 1, 1) == Saturday"), t240))
 }
-
-///|
-let day_2000_1_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_2000_1_1")
 
 ///|
 /// `DAY_2000_1_1`
 pub fn day_2000_1_1() -> @kernel.Thm {
-  day_2000_1_1_c.get()
+  thm_store.get("DAY_2000_1_1")
 }
 
 ///|
 /// DAY_2026_3_26
 fn step_68() -> Unit raise {
   let t241 = @tactics.conv_tac(doomsday_day_conv)
-  day_2026_3_26_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(2026, 3, 26) == Thursday"), t241))
+  thm_store.set("DAY_2026_3_26", @tactics.prove(@term_syntax.parse_term("doomsday_day(2026, 3, 26) == Thursday"), t241))
 }
-
-///|
-let day_2026_3_26_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_2026_3_26")
 
 ///|
 /// `DAY_2026_3_26`
 pub fn day_2026_3_26() -> @kernel.Thm {
-  day_2026_3_26_c.get()
+  thm_store.get("DAY_2026_3_26")
 }
 
 ///|
 /// DAY_1966_12_14
 fn step_69() -> Unit raise {
   let t242 = @tactics.conv_tac(doomsday_day_conv)
-  day_1966_12_14_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(1966, 12, 14) == Wednesday"), t242))
+  thm_store.set("DAY_1966_12_14", @tactics.prove(@term_syntax.parse_term("doomsday_day(1966, 12, 14) == Wednesday"), t242))
 }
-
-///|
-let day_1966_12_14_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_1966_12_14")
 
 ///|
 /// `DAY_1966_12_14`
 pub fn day_1966_12_14() -> @kernel.Thm {
-  day_1966_12_14_c.get()
+  thm_store.get("DAY_1966_12_14")
 }
 
 ///|
 /// DAY_2005_03_25
 fn step_70() -> Unit raise {
   let t243 = @tactics.conv_tac(doomsday_day_conv)
-  day_2005_03_25_c.set(@tactics.prove(@term_syntax.parse_term("doomsday_day(2005, 3, 25) == Friday"), t243))
+  thm_store.set("DAY_2005_03_25", @tactics.prove(@term_syntax.parse_term("doomsday_day(2005, 3, 25) == Friday"), t243))
 }
-
-///|
-let day_2005_03_25_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DAY_2005_03_25")
 
 ///|
 /// `DAY_2005_03_25`
 pub fn day_2005_03_25() -> @kernel.Thm {
-  day_2005_03_25_c.get()
+  thm_store.get("DAY_2005_03_25")
 }
 
 ///|

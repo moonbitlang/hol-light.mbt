@@ -1,19 +1,19 @@
 // Translated from upstream theorems.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("theorems")
+
+///|
 /// EQ_REFL
 fn step_1() -> Unit raise {
   let t1 = @tactics.then_tac(@tactics.gen_tac, @tactics.refl_tac)
-  eq_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : A, x == x"), t1))
+  thm_store.set("EQ_REFL", @tactics.prove(@term_syntax.parse_term("∀ x : A, x == x"), t1))
 }
-
-///|
-let eq_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_REFL")
 
 ///|
 /// `EQ_REFL`
 pub fn eq_refl() -> @kernel.Thm {
-  eq_refl_c.get()
+  thm_store.get("EQ_REFL")
 }
 
 ///|
@@ -23,18 +23,15 @@ fn step_2() -> Unit raise {
     @tactics.gen_tac,
     @tactics.match_accept_tac(@bool.eqt_intro(@bool.spec_all(eq_refl()))),
   )
-  refl_clause_c.set(
+  thm_store.set("REFL_CLAUSE",
     @tactics.prove(@term_syntax.parse_term("∀ x : A, (x == x) == true"), t2),
   )
 }
 
 ///|
-let refl_clause_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("REFL_CLAUSE")
-
-///|
 /// `REFL_CLAUSE`
 pub fn refl_clause() -> @kernel.Thm {
-  refl_clause_c.get()
+  thm_store.get("REFL_CLAUSE")
 }
 
 ///|
@@ -109,18 +106,15 @@ fn step_3() -> Unit raise {
     })(@equal.sym(x6))
   })
   let t8 = @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t7)
-  eq_sym_c.set(
+  thm_store.set("EQ_SYM",
     @tactics.prove(@term_syntax.parse_term("∀ x : A, ∀ y : A, x == y → y == x"), t8),
   )
 }
 
 ///|
-let eq_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_SYM")
-
-///|
 /// `EQ_SYM`
 pub fn eq_sym() -> @kernel.Thm {
-  eq_sym_c.get()
+  thm_store.get("EQ_SYM")
 }
 
 ///|
@@ -131,18 +125,15 @@ fn step_4() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t9,
   )
-  eq_sym_eq_c.set(
+  thm_store.set("EQ_SYM_EQ",
     @tactics.prove(@term_syntax.parse_term("∀ x : A, ∀ y : A, (x == y) == (y == x)"), t10),
   )
 }
 
 ///|
-let eq_sym_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_SYM_EQ")
-
-///|
 /// `EQ_SYM_EQ`
 pub fn eq_sym_eq() -> @kernel.Thm {
-  eq_sym_eq_c.get()
+  thm_store.get("EQ_SYM_EQ")
 }
 
 ///|
@@ -153,7 +144,7 @@ fn step_5() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t11),
     @tactics.refl_tac,
   )
-  eq_trans_c.set(
+  thm_store.set("EQ_TRANS",
     @tactics.prove(
       @term_syntax.parse_term("∀ x : A, ∀ y : A, ∀ z : A, x == y && y == z → x == z"),
       t12,
@@ -162,12 +153,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let eq_trans_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_TRANS")
-
-///|
 /// `EQ_TRANS`
 pub fn eq_trans() -> @kernel.Thm {
-  eq_trans_c.get()
+  thm_store.get("EQ_TRANS")
 }
 
 ///|
@@ -185,7 +173,7 @@ fn step_6() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.beta_tac),
     @tactics.refl_tac,
   )
-  beta_thm_c.set(
+  thm_store.set("BETA_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ f : (A) -> B, ∀ y : A, ((x : A) => f(x))(y) == f(y)"),
       t17,
@@ -194,12 +182,9 @@ fn step_6() -> Unit raise {
 }
 
 ///|
-let beta_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BETA_THM")
-
-///|
 /// `BETA_THM`
 pub fn beta_thm() -> @kernel.Thm {
-  beta_thm_c.get()
+  thm_store.get("BETA_THM")
 }
 
 ///|
@@ -207,24 +192,21 @@ pub fn beta_thm() -> @kernel.Thm {
 fn step_7() -> Unit raise {
   let t18 = @simp.rewrite_tac(@list.List([beta_thm(), refl_clause()]))
   let t19 = @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t18)
-  abs_simp_c.set(
+  thm_store.set("ABS_SIMP",
     @tactics.prove(@term_syntax.parse_term("∀ t1 : A, ∀ t2 : B, ((x : B) => t1)(t2) == t1"), t19),
   )
 }
 
 ///|
-let abs_simp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ABS_SIMP")
-
-///|
 /// `ABS_SIMP`
 pub fn abs_simp() -> @kernel.Thm {
-  abs_simp_c.get()
+  thm_store.get("ABS_SIMP")
 }
 
 ///|
 /// CONJ_ASSOC
 fn step_8() -> Unit raise {
-  conj_assoc_c.set(
+  thm_store.set("CONJ_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 && t2 && t3) == ((t1 && t2) && t3)"),
       @itab.itaut_tac,
@@ -233,18 +215,15 @@ fn step_8() -> Unit raise {
 }
 
 ///|
-let conj_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJ_ASSOC")
-
-///|
 /// `CONJ_ASSOC`
 pub fn conj_assoc() -> @kernel.Thm {
-  conj_assoc_c.get()
+  thm_store.get("CONJ_ASSOC")
 }
 
 ///|
 /// CONJ_SYM
 fn step_9() -> Unit raise {
-  conj_sym_c.set(
+  thm_store.set("CONJ_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 && t2) == (t2 && t1)"),
       @itab.itaut_tac,
@@ -253,18 +232,15 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let conj_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJ_SYM")
-
-///|
 /// `CONJ_SYM`
 pub fn conj_sym() -> @kernel.Thm {
-  conj_sym_c.get()
+  thm_store.get("CONJ_SYM")
 }
 
 ///|
 /// CONJ_ACI
 fn step_10() -> Unit raise {
-  conj_aci_c.set(
+  thm_store.set("CONJ_ACI",
     @tactics.prove(
       @term_syntax.parse_term("((p : Bool) && (q : Bool)) == (q && p) && ((p && q) && (r : Bool)) == (p && q && r) && (p && q && r) == (q && p && r) && (p && p) == p && (p && p && q) == (p && q)"),
       @itab.itaut_tac,
@@ -273,18 +249,15 @@ fn step_10() -> Unit raise {
 }
 
 ///|
-let conj_aci_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONJ_ACI")
-
-///|
 /// `CONJ_ACI`
 pub fn conj_aci() -> @kernel.Thm {
-  conj_aci_c.get()
+  thm_store.get("CONJ_ACI")
 }
 
 ///|
 /// DISJ_ASSOC
 fn step_11() -> Unit raise {
-  disj_assoc_c.set(
+  thm_store.set("DISJ_ASSOC",
     @tactics.prove(
       @term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, ∀ t3 : Bool, (t1 || t2 || t3) == ((t1 || t2) || t3)"),
       @itab.itaut_tac,
@@ -293,18 +266,15 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let disj_assoc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJ_ASSOC")
-
-///|
 /// `DISJ_ASSOC`
 pub fn disj_assoc() -> @kernel.Thm {
-  disj_assoc_c.get()
+  thm_store.get("DISJ_ASSOC")
 }
 
 ///|
 /// DISJ_SYM
 fn step_12() -> Unit raise {
-  disj_sym_c.set(
+  thm_store.set("DISJ_SYM",
     @tactics.prove(
       @term_syntax.parse_term("∀ t1 : Bool, ∀ t2 : Bool, (t1 || t2) == (t2 || t1)"),
       @itab.itaut_tac,
@@ -313,18 +283,15 @@ fn step_12() -> Unit raise {
 }
 
 ///|
-let disj_sym_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJ_SYM")
-
-///|
 /// `DISJ_SYM`
 pub fn disj_sym() -> @kernel.Thm {
-  disj_sym_c.get()
+  thm_store.get("DISJ_SYM")
 }
 
 ///|
 /// DISJ_ACI
 fn step_13() -> Unit raise {
-  disj_aci_c.set(
+  thm_store.set("DISJ_ACI",
     @tactics.prove(
       @term_syntax.parse_term("((p : Bool) || (q : Bool)) == (q || p) && ((p || q) || (r : Bool)) == (p || q || r) && (p || q || r) == (q || p || r) && (p || p) == p && (p || p || q) == (p || q)"),
       @itab.itaut_tac,
@@ -333,18 +300,15 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let disj_aci_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DISJ_ACI")
-
-///|
 /// `DISJ_ACI`
 pub fn disj_aci() -> @kernel.Thm {
-  disj_aci_c.get()
+  thm_store.get("DISJ_ACI")
 }
 
 ///|
 /// IMP_CONJ
 fn step_14() -> Unit raise {
-  imp_conj_c.set(
+  thm_store.set("IMP_CONJ",
     @tactics.prove(
       @term_syntax.parse_term("((p : Bool) && (q : Bool) → (r : Bool)) == (p → q → r)"),
       @itab.itaut_tac,
@@ -353,33 +317,27 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let imp_conj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_CONJ")
-
-///|
 /// `IMP_CONJ`
 pub fn imp_conj() -> @kernel.Thm {
-  imp_conj_c.get()
+  thm_store.get("IMP_CONJ")
 }
 
 ///|
 /// IMP_IMP
 fn step_15() -> Unit raise {
-  imp_imp_c.set(@equal.gsym(imp_conj()))
+  thm_store.set("IMP_IMP", @equal.gsym(imp_conj()))
 }
-
-///|
-let imp_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_IMP")
 
 ///|
 /// `IMP_IMP`
 pub fn imp_imp() -> @kernel.Thm {
-  imp_imp_c.get()
+  thm_store.get("IMP_IMP")
 }
 
 ///|
 /// IMP_CONJ_ALT
 fn step_16() -> Unit raise {
-  imp_conj_alt_c.set(
+  thm_store.set("IMP_CONJ_ALT",
     @tactics.prove(
       @term_syntax.parse_term("((p : Bool) && (q : Bool) → (r : Bool)) == (q → p → r)"),
       @itab.itaut_tac,
@@ -388,18 +346,15 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let imp_conj_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_CONJ_ALT")
-
-///|
 /// `IMP_CONJ_ALT`
 pub fn imp_conj_alt() -> @kernel.Thm {
-  imp_conj_alt_c.get()
+  thm_store.get("IMP_CONJ_ALT")
 }
 
 ///|
 /// LEFT_OR_DISTRIB
 fn step_17() -> Unit raise {
-  left_or_distrib_c.set(
+  thm_store.set("LEFT_OR_DISTRIB",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Bool, ∀ q : Bool, ∀ r : Bool, (p && (q || r)) == (p && q || p && r)"),
       @itab.itaut_tac,
@@ -408,20 +363,15 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let left_or_distrib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_OR_DISTRIB",
-)
-
-///|
 /// `LEFT_OR_DISTRIB`
 pub fn left_or_distrib() -> @kernel.Thm {
-  left_or_distrib_c.get()
+  thm_store.get("LEFT_OR_DISTRIB")
 }
 
 ///|
 /// RIGHT_OR_DISTRIB
 fn step_18() -> Unit raise {
-  right_or_distrib_c.set(
+  thm_store.set("RIGHT_OR_DISTRIB",
     @tactics.prove(
       @term_syntax.parse_term("∀ p : Bool, ∀ q : Bool, ∀ r : Bool, ((p || q) && r) == (p && r || q && r)"),
       @itab.itaut_tac,
@@ -430,69 +380,55 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let right_or_distrib_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_OR_DISTRIB",
-)
-
-///|
 /// `RIGHT_OR_DISTRIB`
 pub fn right_or_distrib() -> @kernel.Thm {
-  right_or_distrib_c.get()
+  thm_store.get("RIGHT_OR_DISTRIB")
 }
 
 ///|
 /// FORALL_SIMP
 fn step_19() -> Unit raise {
-  forall_simp_c.set(
+  thm_store.set("FORALL_SIMP",
     @tactics.prove(@term_syntax.parse_term("∀ t : Bool, (∀ x : A, t) == t"), @itab.itaut_tac),
   )
 }
 
 ///|
-let forall_simp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_SIMP")
-
-///|
 /// `FORALL_SIMP`
 pub fn forall_simp() -> @kernel.Thm {
-  forall_simp_c.get()
+  thm_store.get("FORALL_SIMP")
 }
 
 ///|
 /// EXISTS_SIMP
 fn step_20() -> Unit raise {
-  exists_simp_c.set(
+  thm_store.set("EXISTS_SIMP",
     @tactics.prove(@term_syntax.parse_term("∀ t : Bool, (∃ x : A, t) == t"), @itab.itaut_tac),
   )
 }
 
 ///|
-let exists_simp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_SIMP")
-
-///|
 /// `EXISTS_SIMP`
 pub fn exists_simp() -> @kernel.Thm {
-  exists_simp_c.get()
+  thm_store.get("EXISTS_SIMP")
 }
 
 ///|
 /// EQ_IMP
 fn step_21() -> Unit raise {
-  eq_imp_c.set(@itab.itaut(@term_syntax.parse_term("(a : Bool) == (b : Bool) → a → b")))
+  thm_store.set("EQ_IMP", @itab.itaut(@term_syntax.parse_term("(a : Bool) == (b : Bool) → a → b")))
 }
-
-///|
-let eq_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_IMP")
 
 ///|
 /// `EQ_IMP`
 pub fn eq_imp() -> @kernel.Thm {
-  eq_imp_c.get()
+  thm_store.get("EQ_IMP")
 }
 
 ///|
 /// EQ_CLAUSES
 fn step_22() -> Unit raise {
-  eq_clauses_c.set(
+  thm_store.set("EQ_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : Bool, (true == t) == t && (t == true) == t && (false == t) == !t && (t == false) == !t"),
       @itab.itaut_tac,
@@ -501,18 +437,15 @@ fn step_22() -> Unit raise {
 }
 
 ///|
-let eq_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EQ_CLAUSES")
-
-///|
 /// `EQ_CLAUSES`
 pub fn eq_clauses() -> @kernel.Thm {
-  eq_clauses_c.get()
+  thm_store.get("EQ_CLAUSES")
 }
 
 ///|
 /// NOT_CLAUSES_WEAK
 fn step_23() -> Unit raise {
-  not_clauses_weak_c.set(
+  thm_store.set("NOT_CLAUSES_WEAK",
     @tactics.prove(
       @term_syntax.parse_term("!true == false && !false == true"),
       @itab.itaut_tac,
@@ -521,20 +454,15 @@ fn step_23() -> Unit raise {
 }
 
 ///|
-let not_clauses_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "NOT_CLAUSES_WEAK",
-)
-
-///|
 /// `NOT_CLAUSES_WEAK`
 pub fn not_clauses_weak() -> @kernel.Thm {
-  not_clauses_weak_c.get()
+  thm_store.get("NOT_CLAUSES_WEAK")
 }
 
 ///|
 /// AND_CLAUSES
 fn step_24() -> Unit raise {
-  and_clauses_c.set(
+  thm_store.set("AND_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : Bool, (true && t) == t && (t && true) == t && (false && t) == false && (t && false) == false && (t && t) == t"),
       @itab.itaut_tac,
@@ -543,18 +471,15 @@ fn step_24() -> Unit raise {
 }
 
 ///|
-let and_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_CLAUSES")
-
-///|
 /// `AND_CLAUSES`
 pub fn and_clauses() -> @kernel.Thm {
-  and_clauses_c.get()
+  thm_store.get("AND_CLAUSES")
 }
 
 ///|
 /// OR_CLAUSES
 fn step_25() -> Unit raise {
-  or_clauses_c.set(
+  thm_store.set("OR_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : Bool, (true || t) == true && (t || true) == true && (false || t) == t && (t || false) == t && (t || t) == t"),
       @itab.itaut_tac,
@@ -563,18 +488,15 @@ fn step_25() -> Unit raise {
 }
 
 ///|
-let or_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_CLAUSES")
-
-///|
 /// `OR_CLAUSES`
 pub fn or_clauses() -> @kernel.Thm {
-  or_clauses_c.get()
+  thm_store.get("OR_CLAUSES")
 }
 
 ///|
 /// IMP_CLAUSES
 fn step_26() -> Unit raise {
-  imp_clauses_c.set(
+  thm_store.set("IMP_CLAUSES",
     @tactics.prove(
       @term_syntax.parse_term("∀ t : Bool, (true → t) == t && (t → true) == true && (false → t) == true && (t → t) == true && (t → false) == !t"),
       @itab.itaut_tac,
@@ -583,12 +505,9 @@ fn step_26() -> Unit raise {
 }
 
 ///|
-let imp_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("IMP_CLAUSES")
-
-///|
 /// `IMP_CLAUSES`
 pub fn imp_clauses() -> @kernel.Thm {
-  imp_clauses_c.get()
+  thm_store.get("IMP_CLAUSES")
 }
 
 ///|
@@ -636,7 +555,7 @@ fn step_29() -> Unit raise {
     @tactics.gen_tac,
     @simp.rewrite_tac(@list.List([@bool.exists_unique_def()])),
   )
-  exists_unique_thm_c.set(
+  thm_store.set("EXISTS_UNIQUE_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, existsunique((x : A) => P(x)) == ((∃ x : A, P(x)) && (∀ x : A, ∀ x' : A, P(x) && P(x') → x == x'))"),
       t21,
@@ -645,14 +564,9 @@ fn step_29() -> Unit raise {
 }
 
 ///|
-let exists_unique_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXISTS_UNIQUE_THM",
-)
-
-///|
 /// `EXISTS_UNIQUE_THM`
 pub fn exists_unique_thm() -> @kernel.Thm {
-  exists_unique_thm_c.get()
+  thm_store.get("EXISTS_UNIQUE_THM")
 }
 
 ///|
@@ -665,16 +579,13 @@ fn step_30() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  exists_refl_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : A, ∃ x : A, x == a"), t22))
+  thm_store.set("EXISTS_REFL", @tactics.prove(@term_syntax.parse_term("∀ a : A, ∃ x : A, x == a"), t22))
 }
-
-///|
-let exists_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_REFL")
 
 ///|
 /// `EXISTS_REFL`
 pub fn exists_refl() -> @kernel.Thm {
-  exists_refl_c.get()
+  thm_store.get("EXISTS_REFL")
 }
 
 ///|
@@ -698,20 +609,15 @@ fn step_31() -> Unit raise {
     ),
     @tactics.refl_tac,
   )
-  exists_unique_refl_c.set(
+  thm_store.set("EXISTS_UNIQUE_REFL",
     @tactics.prove(@term_syntax.parse_term("∀ a : A, existsunique((x : A) => x == a)"), t26),
   )
 }
 
 ///|
-let exists_unique_refl_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXISTS_UNIQUE_REFL",
-)
-
-///|
 /// `EXISTS_UNIQUE_REFL`
 pub fn exists_unique_refl() -> @kernel.Thm {
-  exists_unique_refl_c.get()
+  thm_store.get("EXISTS_UNIQUE_REFL")
 }
 
 ///|
@@ -883,7 +789,7 @@ fn step_32() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t38,
   )
-  unwind_thm1_c.set(
+  thm_store.set("UNWIND_THM1",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ a : A, (∃ x : A, a == x && P(x)) == P(a)"),
       t39,
@@ -892,12 +798,9 @@ fn step_32() -> Unit raise {
 }
 
 ///|
-let unwind_thm1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNWIND_THM1")
-
-///|
 /// `UNWIND_THM1`
 pub fn unwind_thm1() -> @kernel.Thm {
-  unwind_thm1_c.get()
+  thm_store.get("UNWIND_THM1")
 }
 
 ///|
@@ -911,7 +814,7 @@ fn step_33() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t40),
     t41,
   )
-  unwind_thm2_c.set(
+  thm_store.set("UNWIND_THM2",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ a : A, (∃ x : A, x == a && P(x)) == P(a)"),
       t42,
@@ -920,12 +823,9 @@ fn step_33() -> Unit raise {
 }
 
 ///|
-let unwind_thm2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("UNWIND_THM2")
-
-///|
 /// `UNWIND_THM2`
 pub fn unwind_thm2() -> @kernel.Thm {
-  unwind_thm2_c.get()
+  thm_store.get("UNWIND_THM2")
 }
 
 ///|
@@ -1065,7 +965,7 @@ fn step_34() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac),
     t56,
   )
-  forall_unwind_thm2_c.set(
+  thm_store.set("FORALL_UNWIND_THM2",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ a : A, (∀ x : A, x == a → P(x)) == P(a)"),
       t57,
@@ -1074,14 +974,9 @@ fn step_34() -> Unit raise {
 }
 
 ///|
-let forall_unwind_thm2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_UNWIND_THM2",
-)
-
-///|
 /// `FORALL_UNWIND_THM2`
 pub fn forall_unwind_thm2() -> @kernel.Thm {
-  forall_unwind_thm2_c.get()
+  thm_store.get("FORALL_UNWIND_THM2")
 }
 
 ///|
@@ -1095,7 +990,7 @@ fn step_35() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t58),
     t59,
   )
-  forall_unwind_thm1_c.set(
+  thm_store.set("FORALL_UNWIND_THM1",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ a : A, (∀ x : A, a == x → P(x)) == P(a)"),
       t60,
@@ -1104,20 +999,15 @@ fn step_35() -> Unit raise {
 }
 
 ///|
-let forall_unwind_thm1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "FORALL_UNWIND_THM1",
-)
-
-///|
 /// `FORALL_UNWIND_THM1`
 pub fn forall_unwind_thm1() -> @kernel.Thm {
-  forall_unwind_thm1_c.get()
+  thm_store.get("FORALL_UNWIND_THM1")
 }
 
 ///|
 /// SWAP_FORALL_THM
 fn step_36() -> Unit raise {
-  swap_forall_thm_c.set(
+  thm_store.set("SWAP_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, (∀ x : A, ∀ y : B, P(x, y)) == (∀ y : B, ∀ x : A, P(x, y))"),
       @itab.itaut_tac,
@@ -1126,20 +1016,15 @@ fn step_36() -> Unit raise {
 }
 
 ///|
-let swap_forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_FORALL_THM",
-)
-
-///|
 /// `SWAP_FORALL_THM`
 pub fn swap_forall_thm() -> @kernel.Thm {
-  swap_forall_thm_c.get()
+  thm_store.get("SWAP_FORALL_THM")
 }
 
 ///|
 /// SWAP_EXISTS_THM
 fn step_37() -> Unit raise {
-  swap_exists_thm_c.set(
+  thm_store.set("SWAP_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A, B) -> Bool, (∃ x : A, ∃ y : B, P(x, y)) == (∃ y : B, ∃ x : A, P(x, y))"),
       @itab.itaut_tac,
@@ -1148,20 +1033,15 @@ fn step_37() -> Unit raise {
 }
 
 ///|
-let swap_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "SWAP_EXISTS_THM",
-)
-
-///|
 /// `SWAP_EXISTS_THM`
 pub fn swap_exists_thm() -> @kernel.Thm {
-  swap_exists_thm_c.get()
+  thm_store.get("SWAP_EXISTS_THM")
 }
 
 ///|
 /// FORALL_AND_THM
 fn step_38() -> Unit raise {
-  forall_and_thm_c.set(
+  thm_store.set("FORALL_AND_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, (∀ x : A, P(x) && Q(x)) == ((∀ x : A, P(x)) && (∀ x : A, Q(x)))"),
       @itab.itaut_tac,
@@ -1170,18 +1050,15 @@ fn step_38() -> Unit raise {
 }
 
 ///|
-let forall_and_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORALL_AND_THM")
-
-///|
 /// `FORALL_AND_THM`
 pub fn forall_and_thm() -> @kernel.Thm {
-  forall_and_thm_c.get()
+  thm_store.get("FORALL_AND_THM")
 }
 
 ///|
 /// AND_FORALL_THM
 fn step_39() -> Unit raise {
-  and_forall_thm_c.set(
+  thm_store.set("AND_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ((∀ x : A, P(x)) && (∀ x : A, Q(x))) == (∀ x : A, P(x) && Q(x))"),
       @itab.itaut_tac,
@@ -1190,18 +1067,15 @@ fn step_39() -> Unit raise {
 }
 
 ///|
-let and_forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("AND_FORALL_THM")
-
-///|
 /// `AND_FORALL_THM`
 pub fn and_forall_thm() -> @kernel.Thm {
-  and_forall_thm_c.get()
+  thm_store.get("AND_FORALL_THM")
 }
 
 ///|
 /// LEFT_AND_FORALL_THM
 fn step_40() -> Unit raise {
-  left_and_forall_thm_c.set(
+  thm_store.set("LEFT_AND_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, ((∀ x : A, P(x)) && Q) == (∀ x : A, P(x) && Q)"),
       @itab.itaut_tac,
@@ -1210,20 +1084,15 @@ fn step_40() -> Unit raise {
 }
 
 ///|
-let left_and_forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_AND_FORALL_THM",
-)
-
-///|
 /// `LEFT_AND_FORALL_THM`
 pub fn left_and_forall_thm() -> @kernel.Thm {
-  left_and_forall_thm_c.get()
+  thm_store.get("LEFT_AND_FORALL_THM")
 }
 
 ///|
 /// RIGHT_AND_FORALL_THM
 fn step_41() -> Unit raise {
-  right_and_forall_thm_c.set(
+  thm_store.set("RIGHT_AND_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (P && (∀ x : A, Q(x))) == (∀ x : A, P && Q(x))"),
       @itab.itaut_tac,
@@ -1232,20 +1101,15 @@ fn step_41() -> Unit raise {
 }
 
 ///|
-let right_and_forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_AND_FORALL_THM",
-)
-
-///|
 /// `RIGHT_AND_FORALL_THM`
 pub fn right_and_forall_thm() -> @kernel.Thm {
-  right_and_forall_thm_c.get()
+  thm_store.get("RIGHT_AND_FORALL_THM")
 }
 
 ///|
 /// EXISTS_OR_THM
 fn step_42() -> Unit raise {
-  exists_or_thm_c.set(
+  thm_store.set("EXISTS_OR_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, (∃ x : A, P(x) || Q(x)) == ((∃ x : A, P(x)) || (∃ x : A, Q(x)))"),
       @itab.itaut_tac,
@@ -1254,18 +1118,15 @@ fn step_42() -> Unit raise {
 }
 
 ///|
-let exists_or_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_OR_THM")
-
-///|
 /// `EXISTS_OR_THM`
 pub fn exists_or_thm() -> @kernel.Thm {
-  exists_or_thm_c.get()
+  thm_store.get("EXISTS_OR_THM")
 }
 
 ///|
 /// OR_EXISTS_THM
 fn step_43() -> Unit raise {
-  or_exists_thm_c.set(
+  thm_store.set("OR_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : (A) -> Bool, ((∃ x : A, P(x)) || (∃ x : A, Q(x))) == (∃ x : A, P(x) || Q(x))"),
       @itab.itaut_tac,
@@ -1274,18 +1135,15 @@ fn step_43() -> Unit raise {
 }
 
 ///|
-let or_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OR_EXISTS_THM")
-
-///|
 /// `OR_EXISTS_THM`
 pub fn or_exists_thm() -> @kernel.Thm {
-  or_exists_thm_c.get()
+  thm_store.get("OR_EXISTS_THM")
 }
 
 ///|
 /// LEFT_OR_EXISTS_THM
 fn step_44() -> Unit raise {
-  left_or_exists_thm_c.set(
+  thm_store.set("LEFT_OR_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, ((∃ x : A, P(x)) || Q) == (∃ x : A, P(x) || Q)"),
       @itab.itaut_tac,
@@ -1294,20 +1152,15 @@ fn step_44() -> Unit raise {
 }
 
 ///|
-let left_or_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_OR_EXISTS_THM",
-)
-
-///|
 /// `LEFT_OR_EXISTS_THM`
 pub fn left_or_exists_thm() -> @kernel.Thm {
-  left_or_exists_thm_c.get()
+  thm_store.get("LEFT_OR_EXISTS_THM")
 }
 
 ///|
 /// RIGHT_OR_EXISTS_THM
 fn step_45() -> Unit raise {
-  right_or_exists_thm_c.set(
+  thm_store.set("RIGHT_OR_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (P || (∃ x : A, Q(x))) == (∃ x : A, P || Q(x))"),
       @itab.itaut_tac,
@@ -1316,20 +1169,15 @@ fn step_45() -> Unit raise {
 }
 
 ///|
-let right_or_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_OR_EXISTS_THM",
-)
-
-///|
 /// `RIGHT_OR_EXISTS_THM`
 pub fn right_or_exists_thm() -> @kernel.Thm {
-  right_or_exists_thm_c.get()
+  thm_store.get("RIGHT_OR_EXISTS_THM")
 }
 
 ///|
 /// LEFT_EXISTS_AND_THM
 fn step_46() -> Unit raise {
-  left_exists_and_thm_c.set(
+  thm_store.set("LEFT_EXISTS_AND_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, (∃ x : A, P(x) && Q) == ((∃ x : A, P(x)) && Q)"),
       @itab.itaut_tac,
@@ -1338,20 +1186,15 @@ fn step_46() -> Unit raise {
 }
 
 ///|
-let left_exists_and_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_EXISTS_AND_THM",
-)
-
-///|
 /// `LEFT_EXISTS_AND_THM`
 pub fn left_exists_and_thm() -> @kernel.Thm {
-  left_exists_and_thm_c.get()
+  thm_store.get("LEFT_EXISTS_AND_THM")
 }
 
 ///|
 /// RIGHT_EXISTS_AND_THM
 fn step_47() -> Unit raise {
-  right_exists_and_thm_c.set(
+  thm_store.set("RIGHT_EXISTS_AND_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (∃ x : A, P && Q(x)) == (P && (∃ x : A, Q(x)))"),
       @itab.itaut_tac,
@@ -1360,20 +1203,15 @@ fn step_47() -> Unit raise {
 }
 
 ///|
-let right_exists_and_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_EXISTS_AND_THM",
-)
-
-///|
 /// `RIGHT_EXISTS_AND_THM`
 pub fn right_exists_and_thm() -> @kernel.Thm {
-  right_exists_and_thm_c.get()
+  thm_store.get("RIGHT_EXISTS_AND_THM")
 }
 
 ///|
 /// TRIV_EXISTS_AND_THM
 fn step_48() -> Unit raise {
-  triv_exists_and_thm_c.set(
+  thm_store.set("TRIV_EXISTS_AND_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (∃ x : A, P && Q) == ((∃ x : A, P) && (∃ x : A, Q))"),
       @itab.itaut_tac,
@@ -1382,20 +1220,15 @@ fn step_48() -> Unit raise {
 }
 
 ///|
-let triv_exists_and_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIV_EXISTS_AND_THM",
-)
-
-///|
 /// `TRIV_EXISTS_AND_THM`
 pub fn triv_exists_and_thm() -> @kernel.Thm {
-  triv_exists_and_thm_c.get()
+  thm_store.get("TRIV_EXISTS_AND_THM")
 }
 
 ///|
 /// LEFT_AND_EXISTS_THM
 fn step_49() -> Unit raise {
-  left_and_exists_thm_c.set(
+  thm_store.set("LEFT_AND_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, ((∃ x : A, P(x)) && Q) == (∃ x : A, P(x) && Q)"),
       @itab.itaut_tac,
@@ -1404,20 +1237,15 @@ fn step_49() -> Unit raise {
 }
 
 ///|
-let left_and_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_AND_EXISTS_THM",
-)
-
-///|
 /// `LEFT_AND_EXISTS_THM`
 pub fn left_and_exists_thm() -> @kernel.Thm {
-  left_and_exists_thm_c.get()
+  thm_store.get("LEFT_AND_EXISTS_THM")
 }
 
 ///|
 /// RIGHT_AND_EXISTS_THM
 fn step_50() -> Unit raise {
-  right_and_exists_thm_c.set(
+  thm_store.set("RIGHT_AND_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (P && (∃ x : A, Q(x))) == (∃ x : A, P && Q(x))"),
       @itab.itaut_tac,
@@ -1426,20 +1254,15 @@ fn step_50() -> Unit raise {
 }
 
 ///|
-let right_and_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_AND_EXISTS_THM",
-)
-
-///|
 /// `RIGHT_AND_EXISTS_THM`
 pub fn right_and_exists_thm() -> @kernel.Thm {
-  right_and_exists_thm_c.get()
+  thm_store.get("RIGHT_AND_EXISTS_THM")
 }
 
 ///|
 /// TRIV_AND_EXISTS_THM
 fn step_51() -> Unit raise {
-  triv_and_exists_thm_c.set(
+  thm_store.set("TRIV_AND_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, ((∃ x : A, P) && (∃ x : A, Q)) == (∃ x : A, P && Q)"),
       @itab.itaut_tac,
@@ -1448,20 +1271,15 @@ fn step_51() -> Unit raise {
 }
 
 ///|
-let triv_and_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIV_AND_EXISTS_THM",
-)
-
-///|
 /// `TRIV_AND_EXISTS_THM`
 pub fn triv_and_exists_thm() -> @kernel.Thm {
-  triv_and_exists_thm_c.get()
+  thm_store.get("TRIV_AND_EXISTS_THM")
 }
 
 ///|
 /// TRIV_FORALL_OR_THM
 fn step_52() -> Unit raise {
-  triv_forall_or_thm_c.set(
+  thm_store.set("TRIV_FORALL_OR_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (∀ x : A, P || Q) == ((∀ x : A, P) || (∀ x : A, Q))"),
       @itab.itaut_tac,
@@ -1470,20 +1288,15 @@ fn step_52() -> Unit raise {
 }
 
 ///|
-let triv_forall_or_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIV_FORALL_OR_THM",
-)
-
-///|
 /// `TRIV_FORALL_OR_THM`
 pub fn triv_forall_or_thm() -> @kernel.Thm {
-  triv_forall_or_thm_c.get()
+  thm_store.get("TRIV_FORALL_OR_THM")
 }
 
 ///|
 /// TRIV_OR_FORALL_THM
 fn step_53() -> Unit raise {
-  triv_or_forall_thm_c.set(
+  thm_store.set("TRIV_OR_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, ((∀ x : A, P) || (∀ x : A, Q)) == (∀ x : A, P || Q)"),
       @itab.itaut_tac,
@@ -1492,20 +1305,15 @@ fn step_53() -> Unit raise {
 }
 
 ///|
-let triv_or_forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIV_OR_FORALL_THM",
-)
-
-///|
 /// `TRIV_OR_FORALL_THM`
 pub fn triv_or_forall_thm() -> @kernel.Thm {
-  triv_or_forall_thm_c.get()
+  thm_store.get("TRIV_OR_FORALL_THM")
 }
 
 ///|
 /// RIGHT_IMP_FORALL_THM
 fn step_54() -> Unit raise {
-  right_imp_forall_thm_c.set(
+  thm_store.set("RIGHT_IMP_FORALL_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (P → (∀ x : A, Q(x))) == (∀ x : A, P → Q(x))"),
       @itab.itaut_tac,
@@ -1514,20 +1322,15 @@ fn step_54() -> Unit raise {
 }
 
 ///|
-let right_imp_forall_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_IMP_FORALL_THM",
-)
-
-///|
 /// `RIGHT_IMP_FORALL_THM`
 pub fn right_imp_forall_thm() -> @kernel.Thm {
-  right_imp_forall_thm_c.get()
+  thm_store.get("RIGHT_IMP_FORALL_THM")
 }
 
 ///|
 /// RIGHT_FORALL_IMP_THM
 fn step_55() -> Unit raise {
-  right_forall_imp_thm_c.set(
+  thm_store.set("RIGHT_FORALL_IMP_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : (A) -> Bool, (∀ x : A, P → Q(x)) == (P → (∀ x : A, Q(x)))"),
       @itab.itaut_tac,
@@ -1536,20 +1339,15 @@ fn step_55() -> Unit raise {
 }
 
 ///|
-let right_forall_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "RIGHT_FORALL_IMP_THM",
-)
-
-///|
 /// `RIGHT_FORALL_IMP_THM`
 pub fn right_forall_imp_thm() -> @kernel.Thm {
-  right_forall_imp_thm_c.get()
+  thm_store.get("RIGHT_FORALL_IMP_THM")
 }
 
 ///|
 /// LEFT_IMP_EXISTS_THM
 fn step_56() -> Unit raise {
-  left_imp_exists_thm_c.set(
+  thm_store.set("LEFT_IMP_EXISTS_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, ((∃ x : A, P(x)) → Q) == (∀ x : A, P(x) → Q)"),
       @itab.itaut_tac,
@@ -1558,20 +1356,15 @@ fn step_56() -> Unit raise {
 }
 
 ///|
-let left_imp_exists_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_IMP_EXISTS_THM",
-)
-
-///|
 /// `LEFT_IMP_EXISTS_THM`
 pub fn left_imp_exists_thm() -> @kernel.Thm {
-  left_imp_exists_thm_c.get()
+  thm_store.get("LEFT_IMP_EXISTS_THM")
 }
 
 ///|
 /// LEFT_FORALL_IMP_THM
 fn step_57() -> Unit raise {
-  left_forall_imp_thm_c.set(
+  thm_store.set("LEFT_FORALL_IMP_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, ∀ Q : Bool, (∀ x : A, P(x) → Q) == ((∃ x : A, P(x)) → Q)"),
       @itab.itaut_tac,
@@ -1580,20 +1373,15 @@ fn step_57() -> Unit raise {
 }
 
 ///|
-let left_forall_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "LEFT_FORALL_IMP_THM",
-)
-
-///|
 /// `LEFT_FORALL_IMP_THM`
 pub fn left_forall_imp_thm() -> @kernel.Thm {
-  left_forall_imp_thm_c.get()
+  thm_store.get("LEFT_FORALL_IMP_THM")
 }
 
 ///|
 /// TRIV_FORALL_IMP_THM
 fn step_58() -> Unit raise {
-  triv_forall_imp_thm_c.set(
+  thm_store.set("TRIV_FORALL_IMP_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (∀ x : A, P → Q) == ((∃ x : A, P) → (∀ x : A, Q))"),
       @itab.itaut_tac,
@@ -1602,20 +1390,15 @@ fn step_58() -> Unit raise {
 }
 
 ///|
-let triv_forall_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIV_FORALL_IMP_THM",
-)
-
-///|
 /// `TRIV_FORALL_IMP_THM`
 pub fn triv_forall_imp_thm() -> @kernel.Thm {
-  triv_forall_imp_thm_c.get()
+  thm_store.get("TRIV_FORALL_IMP_THM")
 }
 
 ///|
 /// TRIV_EXISTS_IMP_THM
 fn step_59() -> Unit raise {
-  triv_exists_imp_thm_c.set(
+  thm_store.set("TRIV_EXISTS_IMP_THM",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : Bool, ∀ Q : Bool, (∃ x : A, P → Q) == ((∀ x : A, P) → (∃ x : A, Q))"),
       @itab.itaut_tac,
@@ -1624,20 +1407,15 @@ fn step_59() -> Unit raise {
 }
 
 ///|
-let triv_exists_imp_thm_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "TRIV_EXISTS_IMP_THM",
-)
-
-///|
 /// `TRIV_EXISTS_IMP_THM`
 pub fn triv_exists_imp_thm() -> @kernel.Thm {
-  triv_exists_imp_thm_c.get()
+  thm_store.get("TRIV_EXISTS_IMP_THM")
 }
 
 ///|
 /// MONO_AND
 fn step_60() -> Unit raise {
-  mono_and_c.set(
+  thm_store.set("MONO_AND",
     @itab.itaut(
       @term_syntax.parse_term("((A : Bool) → (B : Bool)) && ((C : Bool) → (D : Bool)) → A && C → B && D"),
     ),
@@ -1645,18 +1423,15 @@ fn step_60() -> Unit raise {
 }
 
 ///|
-let mono_and_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_AND")
-
-///|
 /// `MONO_AND`
 pub fn mono_and() -> @kernel.Thm {
-  mono_and_c.get()
+  thm_store.get("MONO_AND")
 }
 
 ///|
 /// MONO_OR
 fn step_61() -> Unit raise {
-  mono_or_c.set(
+  thm_store.set("MONO_OR",
     @itab.itaut(
       @term_syntax.parse_term("((A : Bool) → (B : Bool)) && ((C : Bool) → (D : Bool)) → A || C → B || D"),
     ),
@@ -1664,18 +1439,15 @@ fn step_61() -> Unit raise {
 }
 
 ///|
-let mono_or_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_OR")
-
-///|
 /// `MONO_OR`
 pub fn mono_or() -> @kernel.Thm {
-  mono_or_c.get()
+  thm_store.get("MONO_OR")
 }
 
 ///|
 /// MONO_IMP
 fn step_62() -> Unit raise {
-  mono_imp_c.set(
+  thm_store.set("MONO_IMP",
     @itab.itaut(
       @term_syntax.parse_term("((B : Bool) → (A : Bool)) && ((C : Bool) → (D : Bool)) → (A → C) → B → D"),
     ),
@@ -1683,27 +1455,21 @@ fn step_62() -> Unit raise {
 }
 
 ///|
-let mono_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_IMP")
-
-///|
 /// `MONO_IMP`
 pub fn mono_imp() -> @kernel.Thm {
-  mono_imp_c.get()
+  thm_store.get("MONO_IMP")
 }
 
 ///|
 /// MONO_NOT
 fn step_63() -> Unit raise {
-  mono_not_c.set(@itab.itaut(@term_syntax.parse_term("((B : Bool) → (A : Bool)) → !A → !B")))
+  thm_store.set("MONO_NOT", @itab.itaut(@term_syntax.parse_term("((B : Bool) → (A : Bool)) → !A → !B")))
 }
-
-///|
-let mono_not_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_NOT")
 
 ///|
 /// `MONO_NOT`
 pub fn mono_not() -> @kernel.Thm {
-  mono_not_c.get()
+  thm_store.get("MONO_NOT")
 }
 
 ///|
@@ -1715,7 +1481,7 @@ fn step_64() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t61),
     t62,
   )
-  mono_forall_c.set(
+  thm_store.set("MONO_FORALL",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : A, (P : (A) -> Bool)(x) → (Q : (A) -> Bool)(x)) → (∀ x : A, P(x)) → (∀ x : A, Q(x))"),
       t63,
@@ -1724,12 +1490,9 @@ fn step_64() -> Unit raise {
 }
 
 ///|
-let mono_forall_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_FORALL")
-
-///|
 /// `MONO_FORALL`
 pub fn mono_forall() -> @kernel.Thm {
-  mono_forall_c.get()
+  thm_store.get("MONO_FORALL")
 }
 
 ///|
@@ -1754,7 +1517,7 @@ fn step_65() -> Unit raise {
     ),
     t68,
   )
-  mono_exists_c.set(
+  thm_store.set("MONO_EXISTS",
     @tactics.prove(
       @term_syntax.parse_term("(∀ x : A, (P : (A) -> Bool)(x) → (Q : (A) -> Bool)(x)) → (∃ x : A, P(x)) → (∃ x : A, Q(x))"),
       t69,
@@ -1763,12 +1526,9 @@ fn step_65() -> Unit raise {
 }
 
 ///|
-let mono_exists_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MONO_EXISTS")
-
-///|
 /// `MONO_EXISTS`
 pub fn mono_exists() -> @kernel.Thm {
-  mono_exists_c.get()
+  thm_store.get("MONO_EXISTS")
 }
 
 ///|
@@ -1932,7 +1692,7 @@ fn step_66() -> Unit raise {
     ),
     t81,
   )
-  wlog_relation_c.set(
+  thm_store.set("WLOG_RELATION",
     @tactics.prove(
       @term_syntax.parse_term("∀ R : (A, A) -> Bool, ∀ P : (A, A) -> Bool, (∀ x : A, ∀ y : A, P(x, y) → P(y, x)) && (∀ x : A, ∀ y : A, R(x, y) || R(y, x)) && (∀ x : A, ∀ y : A, R(x, y) → P(x, y)) → (∀ x : A, ∀ y : A, P(x, y))"),
       t82,
@@ -1941,12 +1701,9 @@ fn step_66() -> Unit raise {
 }
 
 ///|
-let wlog_relation_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("WLOG_RELATION")
-
-///|
 /// `WLOG_RELATION`
 pub fn wlog_relation() -> @kernel.Thm {
-  wlog_relation_c.get()
+  thm_store.get("WLOG_RELATION")
 }
 
 ///|
@@ -2248,7 +2005,7 @@ fn step_67() -> Unit raise {
     ),
     t110,
   )
-  exists_unique_alt_c.set(
+  thm_store.set("EXISTS_UNIQUE_ALT",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, existsunique((x : A) => P(x)) == (∃ x : A, ∀ y : A, P(y) == (x == y))"),
       t111,
@@ -2257,14 +2014,9 @@ fn step_67() -> Unit raise {
 }
 
 ///|
-let exists_unique_alt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "EXISTS_UNIQUE_ALT",
-)
-
-///|
 /// `EXISTS_UNIQUE_ALT`
 pub fn exists_unique_alt() -> @kernel.Thm {
-  exists_unique_alt_c.get()
+  thm_store.get("EXISTS_UNIQUE_ALT")
 }
 
 ///|
@@ -2346,7 +2098,7 @@ fn step_68() -> Unit raise {
     ),
     t131,
   )
-  exists_unique_c.set(
+  thm_store.set("EXISTS_UNIQUE",
     @tactics.prove(
       @term_syntax.parse_term("∀ P : (A) -> Bool, existsunique((x : A) => P(x)) == (∃ x : A, P(x) && (∀ y : A, P(y) → y == x))"),
       t132,
@@ -2355,12 +2107,9 @@ fn step_68() -> Unit raise {
 }
 
 ///|
-let exists_unique_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EXISTS_UNIQUE")
-
-///|
 /// `EXISTS_UNIQUE`
 pub fn exists_unique() -> @kernel.Thm {
-  exists_unique_c.get()
+  thm_store.get("EXISTS_UNIQUE")
 }
 
 ///|

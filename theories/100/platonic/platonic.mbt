@@ -1,6 +1,9 @@
 // Translated from upstream 100/platonic.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("100/platonic")
+
+///|
 /// 100/platonic.ml:8
 fn step_1() -> Unit raise {
   @realax.prioritize_real(())
@@ -9,76 +12,61 @@ fn step_1() -> Unit raise {
 ///|
 /// std_tetrahedron
 fn step_2() -> Unit raise {
-  std_tetrahedron_c.set(@pair.new_definition(@term_syntax.parse_term("(std_tetrahedron : (Cart[Real, 3]) -> Bool) == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])})")))
+  thm_store.set("std_tetrahedron", @pair.new_definition(@term_syntax.parse_term("(std_tetrahedron : (Cart[Real, 3]) -> Bool) == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])})")))
 }
-
-///|
-let std_tetrahedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("std_tetrahedron")
 
 ///|
 /// `std_tetrahedron`
 pub fn std_tetrahedron() -> @kernel.Thm {
-  std_tetrahedron_c.get()
+  thm_store.get("std_tetrahedron")
 }
 
 ///|
 /// std_cube
 fn step_3() -> Unit raise {
-  std_cube_c.set(@pair.new_definition(@term_syntax.parse_term("(std_cube : (Cart[Real, 3]) -> Bool) == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])})")))
+  thm_store.set("std_cube", @pair.new_definition(@term_syntax.parse_term("(std_cube : (Cart[Real, 3]) -> Bool) == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])})")))
 }
-
-///|
-let std_cube_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("std_cube")
 
 ///|
 /// `std_cube`
 pub fn std_cube() -> @kernel.Thm {
-  std_cube_c.get()
+  thm_store.get("std_cube")
 }
 
 ///|
 /// std_octahedron
 fn step_4() -> Unit raise {
-  std_octahedron_c.set(@pair.new_definition(@term_syntax.parse_term("(std_octahedron : (Cart[Real, 3]) -> Bool) == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)])})")))
+  thm_store.set("std_octahedron", @pair.new_definition(@term_syntax.parse_term("(std_octahedron : (Cart[Real, 3]) -> Bool) == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)])})")))
 }
-
-///|
-let std_octahedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("std_octahedron")
 
 ///|
 /// `std_octahedron`
 pub fn std_octahedron() -> @kernel.Thm {
-  std_octahedron_c.get()
+  thm_store.get("std_octahedron")
 }
 
 ///|
 /// std_dodecahedron
 fn step_5() -> Unit raise {
-  std_dodecahedron_c.set(@pair.new_definition(@term_syntax.parse_term("(std_dodecahedron : (Cart[Real, 3]) -> Bool) == LET((p : Real) => LET_END(hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), inv(p), p]), vector([real_of_num(0), inv(p), -p]), vector([real_of_num(0), -inv(p), p]), vector([real_of_num(0), -inv(p), -p]), vector([inv(p), p, real_of_num(0)]), vector([inv(p), -p, real_of_num(0)]), vector([-inv(p), p, real_of_num(0)]), vector([-inv(p), -p, real_of_num(0)]), vector([p, real_of_num(0), inv(p)]), vector([-p, real_of_num(0), inv(p)]), vector([p, real_of_num(0), -inv(p)]), vector([-p, real_of_num(0), -inv(p)])})), (real_of_num(1) + sqrt(real_of_num(5))) / real_of_num(2))")))
+  thm_store.set("std_dodecahedron", @pair.new_definition(@term_syntax.parse_term("(std_dodecahedron : (Cart[Real, 3]) -> Bool) == LET((p : Real) => LET_END(hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), inv(p), p]), vector([real_of_num(0), inv(p), -p]), vector([real_of_num(0), -inv(p), p]), vector([real_of_num(0), -inv(p), -p]), vector([inv(p), p, real_of_num(0)]), vector([inv(p), -p, real_of_num(0)]), vector([-inv(p), p, real_of_num(0)]), vector([-inv(p), -p, real_of_num(0)]), vector([p, real_of_num(0), inv(p)]), vector([-p, real_of_num(0), inv(p)]), vector([p, real_of_num(0), -inv(p)]), vector([-p, real_of_num(0), -inv(p)])})), (real_of_num(1) + sqrt(real_of_num(5))) / real_of_num(2))")))
 }
-
-///|
-let std_dodecahedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("std_dodecahedron")
 
 ///|
 /// `std_dodecahedron`
 pub fn std_dodecahedron() -> @kernel.Thm {
-  std_dodecahedron_c.get()
+  thm_store.get("std_dodecahedron")
 }
 
 ///|
 /// std_icosahedron
 fn step_6() -> Unit raise {
-  std_icosahedron_c.set(@pair.new_definition(@term_syntax.parse_term("(std_icosahedron : (Cart[Real, 3]) -> Bool) == LET((p : Real) => LET_END(hull(convex, {vector([real_of_num(0), real_of_num(1), p]), vector([real_of_num(0), real_of_num(1), -p]), vector([real_of_num(0), -real_of_num(1), p]), vector([real_of_num(0), -real_of_num(1), -p]), vector([real_of_num(1), p, real_of_num(0)]), vector([real_of_num(1), -p, real_of_num(0)]), vector([-real_of_num(1), p, real_of_num(0)]), vector([-real_of_num(1), -p, real_of_num(0)]), vector([p, real_of_num(0), real_of_num(1)]), vector([-p, real_of_num(0), real_of_num(1)]), vector([p, real_of_num(0), -real_of_num(1)]), vector([-p, real_of_num(0), -real_of_num(1)])})), (real_of_num(1) + sqrt(real_of_num(5))) / real_of_num(2))")))
+  thm_store.set("std_icosahedron", @pair.new_definition(@term_syntax.parse_term("(std_icosahedron : (Cart[Real, 3]) -> Bool) == LET((p : Real) => LET_END(hull(convex, {vector([real_of_num(0), real_of_num(1), p]), vector([real_of_num(0), real_of_num(1), -p]), vector([real_of_num(0), -real_of_num(1), p]), vector([real_of_num(0), -real_of_num(1), -p]), vector([real_of_num(1), p, real_of_num(0)]), vector([real_of_num(1), -p, real_of_num(0)]), vector([-real_of_num(1), p, real_of_num(0)]), vector([-real_of_num(1), -p, real_of_num(0)]), vector([p, real_of_num(0), real_of_num(1)]), vector([-p, real_of_num(0), real_of_num(1)]), vector([p, real_of_num(0), -real_of_num(1)]), vector([-p, real_of_num(0), -real_of_num(1)])})), (real_of_num(1) + sqrt(real_of_num(5))) / real_of_num(2))")))
 }
-
-///|
-let std_icosahedron_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("std_icosahedron")
 
 ///|
 /// `std_icosahedron`
 pub fn std_icosahedron() -> @kernel.Thm {
-  std_icosahedron_c.get()
+  thm_store.get("std_icosahedron")
 }
 
 ///|
@@ -445,16 +433,13 @@ fn step_20() -> Unit raise {
   let t98 = @simp.rewrite_tac(@list.List([golden_inverse]))
   let t97 = @tactics.conv_tac(@equal.once_depth_conv(@pair.let_conv))
   let t103 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([std_dodecahedron()])), t97), t98), t99), t100), t101), t102)
-  std_dodecahedron_v1_c.set(@tactics.prove(@term_syntax.parse_term("std_dodecahedron == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])})"), t103))
+  thm_store.set("STD_DODECAHEDRON", @tactics.prove(@term_syntax.parse_term("std_dodecahedron == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])})"), t103))
 }
-
-///|
-let std_dodecahedron_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_DODECAHEDRON")
 
 ///|
 /// `STD_DODECAHEDRON`
 pub fn std_dodecahedron_v1() -> @kernel.Thm {
-  std_dodecahedron_v1_c.get()
+  thm_store.get("STD_DODECAHEDRON")
 }
 
 ///|
@@ -466,16 +451,13 @@ fn step_21() -> Unit raise {
   let t105 = @simp.rewrite_tac(@list.List([@calc_rat.real_arith(@term_syntax.parse_term("(real_of_num(1) + (s : Real)) / real_of_num(2) == real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * s"))]))
   let t104 = @tactics.conv_tac(@equal.once_depth_conv(@pair.let_conv))
   let t109 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([std_icosahedron()])), t104), t105), t106), t107), t108)
-  std_icosahedron_v1_c.set(@tactics.prove(@term_syntax.parse_term("std_icosahedron == hull(convex, {vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)])})"), t109))
+  thm_store.set("STD_ICOSAHEDRON", @tactics.prove(@term_syntax.parse_term("std_icosahedron == hull(convex, {vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)])})"), t109))
 }
-
-///|
-let std_icosahedron_v1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_ICOSAHEDRON")
 
 ///|
 /// `STD_ICOSAHEDRON`
 pub fn std_icosahedron_v1() -> @kernel.Thm {
-  std_icosahedron_v1_c.get()
+  thm_store.get("STD_ICOSAHEDRON")
 }
 
 ///|
@@ -934,16 +916,13 @@ fn step_22() -> Unit raise {
     }
   })), t118), t125), t126), t127), t128), t132), t137), t138), t139), t142), t149), t153), t159), t160), t161), t165), t166), t167), t168), t169), @tactics.disch_tac), t170), t171), t176), t178), t179), t180), t182), t184), t188), t213), t214), t215), t222), t223), t231), t255), t259), @tactics.conj_tac), t325), t474])
   let t476 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.eq_tac), t475)
-  compute_faces_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, ∀ s : (Cart[Real, 3]) -> Bool, FINITE(s) → (face_of(f, hull(convex, s)) && aff_dim(f) == int_of_num(2)) == (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(x, s) && IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) >= b)) && f == hull(convex, INTER(s, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(z - x, y - x)))"), t476))
+  thm_store.set("COMPUTE_FACES_2", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, ∀ s : (Cart[Real, 3]) -> Bool, FINITE(s) → (face_of(f, hull(convex, s)) && aff_dim(f) == int_of_num(2)) == (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(x, s) && IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) >= b)) && f == hull(convex, INTER(s, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(z - x, y - x)))"), t476))
 }
-
-///|
-let compute_faces_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPUTE_FACES_2")
 
 ///|
 /// `COMPUTE_FACES_2`
 pub fn compute_faces_2() -> @kernel.Thm {
-  compute_faces_2_c.get()
+  thm_store.get("COMPUTE_FACES_2")
 }
 
 ///|
@@ -968,16 +947,13 @@ fn step_23() -> Unit raise {
   let t478 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, ∀ y : _, ∀ z : _, (Q : (_, _, _) -> Bool)(x, y, z) → Q(x, z, y)) && (∀ x : _, ∀ y : _, ∀ z : _, Q(x, y, z) → Q(y, x, z)) && (∀ x : _, ∀ z : _, !Q(x, x, z)) → (∃ x : _, ∃ y : _, ∃ z : _, (x == (v : _) || (P : (_) -> Bool)(x)) && (y == v || P(y)) && (z == v || P(z)) && Q(x, y, z)) == ((∃ y : _, ∃ z : _, P(y) && P(z) && Q(v, y, z)) || (∃ x : _, ∃ y : _, ∃ z : _, P(x) && P(y) && P(z) && Q(x, y, z)))")))
   let t477 = @simp.rewrite_tac(@list.List([@sets.in_insert()]))
   let t492 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t477), t478), t479), t480), @tactics.conj_tac), t481), t482), t488), t489), t490), t491)
-  compute_faces_2_step_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, ∀ v : Cart[Real, 3], ∀ s : (Cart[Real, 3]) -> Bool, ∀ t : (Cart[Real, 3]) -> Bool, (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(x, INSERT(v, s)) && IN(y, INSERT(v, s)) && IN(z, INSERT(v, s)) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(z - x, y - x))) == ((∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, y - v))) || (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(x, s) && IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(z - x, y - x))))"), t492))
+  thm_store.set("COMPUTE_FACES_2_STEP_1", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, ∀ v : Cart[Real, 3], ∀ s : (Cart[Real, 3]) -> Bool, ∀ t : (Cart[Real, 3]) -> Bool, (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(x, INSERT(v, s)) && IN(y, INSERT(v, s)) && IN(z, INSERT(v, s)) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(z - x, y - x))) == ((∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, y - v))) || (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(x, s) && IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(z - x, y - x))))"), t492))
 }
-
-///|
-let compute_faces_2_step_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPUTE_FACES_2_STEP_1")
 
 ///|
 /// `COMPUTE_FACES_2_STEP_1`
 pub fn compute_faces_2_step_1() -> @kernel.Thm {
-  compute_faces_2_step_1_c.get()
+  thm_store.get("COMPUTE_FACES_2_STEP_1")
 }
 
 ///|
@@ -993,16 +969,13 @@ fn step_24() -> Unit raise {
   let t494 = @tactics.match_mp_tac(@meson.meson(@list.List([]), @term_syntax.parse_term("(∀ x : _, ∀ y : _, (Q : (_, _) -> Bool)(x, y) → Q(y, x)) && (∀ x : _, !Q(x, x)) → (∃ y : _, ∃ z : _, (y == (u : _) || (P : (_) -> Bool)(y)) && (z == u || P(z)) && Q(y, z)) == ((∃ z : _, P(z) && Q(u, z)) || (∃ y : _, ∃ z : _, P(y) && P(z) && Q(y, z)))")))
   let t493 = @simp.rewrite_tac(@list.List([@sets.in_insert()]))
   let t502 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t493), t494), t495), t496), t497), t498), t499), t500), t501)
-  compute_faces_2_step_2_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, ∀ u : Cart[Real, 3], ∀ v : Cart[Real, 3], ∀ s : (Cart[Real, 3]) -> Bool, (∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(y, INSERT(u, s)) && IN(z, INSERT(u, s)) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, (t : (Cart[Real, 3]) -> Bool)) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, y - v))) == ((∃ z : Cart[Real, 3], IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, u - v))) || (∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, y - v))))"), t502))
+  thm_store.set("COMPUTE_FACES_2_STEP_2", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, ∀ u : Cart[Real, 3], ∀ v : Cart[Real, 3], ∀ s : (Cart[Real, 3]) -> Bool, (∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(y, INSERT(u, s)) && IN(z, INSERT(u, s)) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, (t : (Cart[Real, 3]) -> Bool)) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, y - v))) == ((∃ z : Cart[Real, 3], IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, u - v))) || (∃ y : Cart[Real, 3], ∃ z : Cart[Real, 3], IN(y, s) && IN(z, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, t) → dot(a, w) >= b)) && f == hull(convex, INTER(t, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, v))), cross(z - v, y - v))))"), t502))
 }
-
-///|
-let compute_faces_2_step_2_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPUTE_FACES_2_STEP_2")
 
 ///|
 /// `COMPUTE_FACES_2_STEP_2`
 pub fn compute_faces_2_step_2() -> @kernel.Thm {
-  compute_faces_2_step_2_c.get()
+  thm_store.get("COMPUTE_FACES_2_STEP_2")
 }
 
 ///|
@@ -1047,90 +1020,75 @@ pub fn compute_faces_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// TETRAHEDRON_FACETS
 fn step_26() -> Unit raise {
   let t526 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([std_tetrahedron()]))), compute_faces_tac)
-  tetrahedron_facets_c.set(@lib.time(fn(x525 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("TETRAHEDRON_FACETS", @lib.time(fn(x525 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x525.0, x525.1)
   }, (@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, std_tetrahedron) && aff_dim(f) == int_of_num(2)) == (f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}))"), t526)))
 }
 
 ///|
-let tetrahedron_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_FACETS")
-
-///|
 /// `TETRAHEDRON_FACETS`
 pub fn tetrahedron_facets() -> @kernel.Thm {
-  tetrahedron_facets_c.get()
+  thm_store.get("TETRAHEDRON_FACETS")
 }
 
 ///|
 /// CUBE_FACETS
 fn step_27() -> Unit raise {
   let t528 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([std_cube()]))), compute_faces_tac)
-  cube_facets_c.set(@lib.time(fn(x527 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("CUBE_FACETS", @lib.time(fn(x527 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x527.0, x527.1)
   }, (@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, std_cube) && aff_dim(f) == int_of_num(2)) == (f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}))"), t528)))
 }
 
 ///|
-let cube_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_FACETS")
-
-///|
 /// `CUBE_FACETS`
 pub fn cube_facets() -> @kernel.Thm {
-  cube_facets_c.get()
+  thm_store.get("CUBE_FACETS")
 }
 
 ///|
 /// OCTAHEDRON_FACETS
 fn step_28() -> Unit raise {
   let t530 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([std_octahedron()]))), compute_faces_tac)
-  octahedron_facets_c.set(@lib.time(fn(x529 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("OCTAHEDRON_FACETS", @lib.time(fn(x529 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x529.0, x529.1)
   }, (@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, std_octahedron) && aff_dim(f) == int_of_num(2)) == (f == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || f == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || f == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || f == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || f == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}))"), t530)))
 }
 
 ///|
-let octahedron_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_FACETS")
-
-///|
 /// `OCTAHEDRON_FACETS`
 pub fn octahedron_facets() -> @kernel.Thm {
-  octahedron_facets_c.get()
+  thm_store.get("OCTAHEDRON_FACETS")
 }
 
 ///|
 /// ICOSAHEDRON_FACETS
 fn step_29() -> Unit raise {
   let t532 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([std_icosahedron_v1()]))), compute_faces_tac)
-  icosahedron_facets_c.set(@lib.time(fn(x531 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("ICOSAHEDRON_FACETS", @lib.time(fn(x531 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x531.0, x531.1)
   }, (@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, std_icosahedron) && aff_dim(f) == int_of_num(2)) == (f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}))"), t532)))
 }
 
 ///|
-let icosahedron_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_FACETS")
-
-///|
 /// `ICOSAHEDRON_FACETS`
 pub fn icosahedron_facets() -> @kernel.Thm {
-  icosahedron_facets_c.get()
+  thm_store.get("ICOSAHEDRON_FACETS")
 }
 
 ///|
 /// DODECAHEDRON_FACETS
 fn step_30() -> Unit raise {
   let t534 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([std_dodecahedron_v1()]))), compute_faces_tac)
-  dodecahedron_facets_c.set(@lib.time(fn(x533 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
+  thm_store.set("DODECAHEDRON_FACETS", @lib.time(fn(x533 : (@kernel.Term, ((@list.List[(String, @kernel.Thm)], @kernel.Term)) -> ((@list.List[@kernel.Term], (@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)])), @list.List[(@list.List[(String, @kernel.Thm)], @kernel.Term)], ((@list.List[(Int64, @kernel.Term)], @list.List[(@kernel.Term, @kernel.Term)], @list.List[(@kernel.HolType, @kernel.HolType)]), @list.List[@kernel.Thm]) -> @kernel.Thm raise) raise)) -> @kernel.Thm raise {
     @tactics.prove(x533.0, x533.1)
   }, (@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, std_dodecahedron) && aff_dim(f) == int_of_num(2)) == (f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || f == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}))"), t534)))
 }
 
 ///|
-let dodecahedron_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_FACETS")
-
-///|
 /// `DODECAHEDRON_FACETS`
 pub fn dodecahedron_facets() -> @kernel.Thm {
-  dodecahedron_facets_c.get()
+  thm_store.get("DODECAHEDRON_FACETS")
 }
 
 ///|
@@ -1765,16 +1723,13 @@ fn step_32() -> Unit raise {
     }
   })), t575), t582), t583), t584), t585), t589), t594), t595), t596), t598), t605), t610), t611), t612), t613), t614), t616), t617), @tactics.disch_tac), t621), t626), t628), t629), t630), t632), t636), t641), t642), t643), t677), t678), t682), t707), t708), t709), t710), t756), t763), t764), t769), t773), @tactics.conj_tac), t839), t986])
   let t988 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.strip_tac), @tactics.strip_tac), @tactics.gen_tac), @tactics.eq_tac), t987)
-  compute_faces_1_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 3]) -> Bool, ∀ n : Cart[Real, 3], ∀ d : Real, (∀ x : Cart[Real, 3], IN(x, s) → dot(n, x) == d) → FINITE(s) && !(n == vec(0)) → (∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, hull(convex, s)) && aff_dim(f) == int_of_num(1)) == (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], IN(x, s) && IN(y, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) >= b)) && f == hull(convex, INTER(s, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(n, y - x))))"), t988))
+  thm_store.set("COMPUTE_FACES_1", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, 3]) -> Bool, ∀ n : Cart[Real, 3], ∀ d : Real, (∀ x : Cart[Real, 3], IN(x, s) → dot(n, x) == d) → FINITE(s) && !(n == vec(0)) → (∀ f : (Cart[Real, 3]) -> Bool, (face_of(f, hull(convex, s)) && aff_dim(f) == int_of_num(1)) == (∃ x : Cart[Real, 3], ∃ y : Cart[Real, 3], IN(x, s) && IN(y, s) && LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && LET((b : Real) => LET_END(((∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) <= b) || (∀ w : Cart[Real, 3], IN(w, s) → dot(a, w) >= b)) && f == hull(convex, INTER(s, {(x : Cart[Real, 3]) | dot(a, x) == b}))), dot(a, x))), cross(n, y - x))))"), t988))
 }
-
-///|
-let compute_faces_1_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("COMPUTE_FACES_1")
 
 ///|
 /// `COMPUTE_FACES_1`
 pub fn compute_faces_1() -> @kernel.Thm {
-  compute_faces_1_c.get()
+  thm_store.get("COMPUTE_FACES_1")
 }
 
 ///|
@@ -1831,16 +1786,13 @@ fn step_34() -> Unit raise {
   let t1016 = @simp.asm_simp_tac(@list.List([@sets.card_clauses(), @sets.finite_insert()]))
   let t1015 = @tactics.repeat_tac(@tactics.strip_tac)
   let t1017 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@sets.has_size()])), t1015), t1016), @int.asm_arith_tac)
-  card_eq_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ s : (_) -> Bool, ∀ n : Num, 0 < n && !IN(x, s) && HAS_SIZE(s, n - 1) → HAS_SIZE(INSERT(x, s), n)"), t1017))
+  thm_store.set("CARD_EQ_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ x : _, ∀ s : (_) -> Bool, ∀ n : Num, 0 < n && !IN(x, s) && HAS_SIZE(s, n - 1) → HAS_SIZE(INSERT(x, s), n)"), t1017))
 }
-
-///|
-let card_eq_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CARD_EQ_LEMMA")
 
 ///|
 /// `CARD_EQ_LEMMA`
 pub fn card_eq_lemma() -> @kernel.Thm {
-  card_eq_lemma_c.get()
+  thm_store.get("CARD_EQ_LEMMA")
 }
 
 ///|
@@ -1891,80 +1843,65 @@ pub fn edges_per_face_tac(x1018 : @kernel.Thm) -> @tactics.Tactic raise {
 /// TETRAHEDRON_EDGES_PER_FACE
 fn step_35() -> Unit raise {
   let t1052 = edges_per_face_tac(tetrahedron_facets())
-  tetrahedron_edges_per_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_tetrahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_tetrahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 3"), t1052))
+  thm_store.set("TETRAHEDRON_EDGES_PER_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_tetrahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_tetrahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 3"), t1052))
 }
-
-///|
-let tetrahedron_edges_per_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_EDGES_PER_FACE")
 
 ///|
 /// `TETRAHEDRON_EDGES_PER_FACE`
 pub fn tetrahedron_edges_per_face() -> @kernel.Thm {
-  tetrahedron_edges_per_face_c.get()
+  thm_store.get("TETRAHEDRON_EDGES_PER_FACE")
 }
 
 ///|
 /// CUBE_EDGES_PER_FACE
 fn step_36() -> Unit raise {
   let t1053 = edges_per_face_tac(cube_facets())
-  cube_edges_per_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_cube) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_cube) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 4"), t1053))
+  thm_store.set("CUBE_EDGES_PER_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_cube) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_cube) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 4"), t1053))
 }
-
-///|
-let cube_edges_per_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_EDGES_PER_FACE")
 
 ///|
 /// `CUBE_EDGES_PER_FACE`
 pub fn cube_edges_per_face() -> @kernel.Thm {
-  cube_edges_per_face_c.get()
+  thm_store.get("CUBE_EDGES_PER_FACE")
 }
 
 ///|
 /// OCTAHEDRON_EDGES_PER_FACE
 fn step_37() -> Unit raise {
   let t1054 = edges_per_face_tac(octahedron_facets())
-  octahedron_edges_per_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_octahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_octahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 3"), t1054))
+  thm_store.set("OCTAHEDRON_EDGES_PER_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_octahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_octahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 3"), t1054))
 }
-
-///|
-let octahedron_edges_per_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_EDGES_PER_FACE")
 
 ///|
 /// `OCTAHEDRON_EDGES_PER_FACE`
 pub fn octahedron_edges_per_face() -> @kernel.Thm {
-  octahedron_edges_per_face_c.get()
+  thm_store.get("OCTAHEDRON_EDGES_PER_FACE")
 }
 
 ///|
 /// DODECAHEDRON_EDGES_PER_FACE
 fn step_38() -> Unit raise {
   let t1055 = edges_per_face_tac(dodecahedron_facets())
-  dodecahedron_edges_per_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_dodecahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_dodecahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 5"), t1055))
+  thm_store.set("DODECAHEDRON_EDGES_PER_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_dodecahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_dodecahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 5"), t1055))
 }
-
-///|
-let dodecahedron_edges_per_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_EDGES_PER_FACE")
 
 ///|
 /// `DODECAHEDRON_EDGES_PER_FACE`
 pub fn dodecahedron_edges_per_face() -> @kernel.Thm {
-  dodecahedron_edges_per_face_c.get()
+  thm_store.get("DODECAHEDRON_EDGES_PER_FACE")
 }
 
 ///|
 /// ICOSAHEDRON_EDGES_PER_FACE
 fn step_39() -> Unit raise {
   let t1056 = edges_per_face_tac(icosahedron_facets())
-  icosahedron_edges_per_face_c.set(@tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_icosahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_icosahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 3"), t1056))
+  thm_store.set("ICOSAHEDRON_EDGES_PER_FACE", @tactics.prove(@term_syntax.parse_term("∀ f : (Cart[Real, 3]) -> Bool, face_of(f, std_icosahedron) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_icosahedron) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == 3"), t1056))
 }
-
-///|
-let icosahedron_edges_per_face_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_EDGES_PER_FACE")
 
 ///|
 /// `ICOSAHEDRON_EDGES_PER_FACE`
 pub fn icosahedron_edges_per_face() -> @kernel.Thm {
-  icosahedron_edges_per_face_c.get()
+  thm_store.get("ICOSAHEDRON_EDGES_PER_FACE")
 }
 
 ///|
@@ -2002,16 +1939,13 @@ fn step_40() -> Unit raise {
   let t1058 = @list.List([@simp.rewrite_tac(@list.List([@equal.gsym(@cart.dimindex_3()), @convex.aff_dim_le_univ()])), @tactics.all_tac])
   let t1057 = @simp.rewrite_tac(@list.List([@equal.gsym(@int.int_le_antisym())]))
   let t1085 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @pair.let_tac), @tactics.strip_tac), t1057), @tactics.conj_tac), t1058), t1059), t1060), t1061), @tactics.conj_tac), t1063), t1064), @class.cond_cases_tac), t1084)
-  polytope_3d_lemma_c.set(@tactics.prove(@term_syntax.parse_term("LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && (∃ w : Cart[Real, 3], IN(w, (s : (Cart[Real, 3]) -> Bool)) && !(dot(a, w) == dot(a, (x : Cart[Real, 3]))))), cross((z : Cart[Real, 3]) - x, (y : Cart[Real, 3]) - x)) → aff_dim(hull(convex, INSERT(x, INSERT(y, INSERT(z, s))))) == int_of_num(3)"), t1085))
+  thm_store.set("POLYTOPE_3D_LEMMA", @tactics.prove(@term_syntax.parse_term("LET((a : Cart[Real, 3]) => LET_END(!(a == vec(0)) && (∃ w : Cart[Real, 3], IN(w, (s : (Cart[Real, 3]) -> Bool)) && !(dot(a, w) == dot(a, (x : Cart[Real, 3]))))), cross((z : Cart[Real, 3]) - x, (y : Cart[Real, 3]) - x)) → aff_dim(hull(convex, INSERT(x, INSERT(y, INSERT(z, s))))) == int_of_num(3)"), t1085))
 }
-
-///|
-let polytope_3d_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("POLYTOPE_3D_LEMMA")
 
 ///|
 /// `POLYTOPE_3D_LEMMA`
 pub fn polytope_3d_lemma() -> @kernel.Thm {
-  polytope_3d_lemma_c.get()
+  thm_store.get("POLYTOPE_3D_LEMMA")
 }
 
 ///|
@@ -2043,80 +1977,65 @@ pub fn polytope_fulldim_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// STD_TETRAHEDRON_FULLDIM
 fn step_42() -> Unit raise {
   let t1096 = @tactics.then_tac(@simp.rewrite_tac(@list.List([std_tetrahedron()])), polytope_fulldim_tac)
-  std_tetrahedron_fulldim_c.set(@tactics.prove(@term_syntax.parse_term("aff_dim(std_tetrahedron) == int_of_num(3)"), t1096))
+  thm_store.set("STD_TETRAHEDRON_FULLDIM", @tactics.prove(@term_syntax.parse_term("aff_dim(std_tetrahedron) == int_of_num(3)"), t1096))
 }
-
-///|
-let std_tetrahedron_fulldim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_TETRAHEDRON_FULLDIM")
 
 ///|
 /// `STD_TETRAHEDRON_FULLDIM`
 pub fn std_tetrahedron_fulldim() -> @kernel.Thm {
-  std_tetrahedron_fulldim_c.get()
+  thm_store.get("STD_TETRAHEDRON_FULLDIM")
 }
 
 ///|
 /// STD_CUBE_FULLDIM
 fn step_43() -> Unit raise {
   let t1097 = @tactics.then_tac(@simp.rewrite_tac(@list.List([std_cube()])), polytope_fulldim_tac)
-  std_cube_fulldim_c.set(@tactics.prove(@term_syntax.parse_term("aff_dim(std_cube) == int_of_num(3)"), t1097))
+  thm_store.set("STD_CUBE_FULLDIM", @tactics.prove(@term_syntax.parse_term("aff_dim(std_cube) == int_of_num(3)"), t1097))
 }
-
-///|
-let std_cube_fulldim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_CUBE_FULLDIM")
 
 ///|
 /// `STD_CUBE_FULLDIM`
 pub fn std_cube_fulldim() -> @kernel.Thm {
-  std_cube_fulldim_c.get()
+  thm_store.get("STD_CUBE_FULLDIM")
 }
 
 ///|
 /// STD_OCTAHEDRON_FULLDIM
 fn step_44() -> Unit raise {
   let t1098 = @tactics.then_tac(@simp.rewrite_tac(@list.List([std_octahedron()])), polytope_fulldim_tac)
-  std_octahedron_fulldim_c.set(@tactics.prove(@term_syntax.parse_term("aff_dim(std_octahedron) == int_of_num(3)"), t1098))
+  thm_store.set("STD_OCTAHEDRON_FULLDIM", @tactics.prove(@term_syntax.parse_term("aff_dim(std_octahedron) == int_of_num(3)"), t1098))
 }
-
-///|
-let std_octahedron_fulldim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_OCTAHEDRON_FULLDIM")
 
 ///|
 /// `STD_OCTAHEDRON_FULLDIM`
 pub fn std_octahedron_fulldim() -> @kernel.Thm {
-  std_octahedron_fulldim_c.get()
+  thm_store.get("STD_OCTAHEDRON_FULLDIM")
 }
 
 ///|
 /// STD_DODECAHEDRON_FULLDIM
 fn step_45() -> Unit raise {
   let t1099 = @tactics.then_tac(@simp.rewrite_tac(@list.List([std_dodecahedron_v1()])), polytope_fulldim_tac)
-  std_dodecahedron_fulldim_c.set(@tactics.prove(@term_syntax.parse_term("aff_dim(std_dodecahedron) == int_of_num(3)"), t1099))
+  thm_store.set("STD_DODECAHEDRON_FULLDIM", @tactics.prove(@term_syntax.parse_term("aff_dim(std_dodecahedron) == int_of_num(3)"), t1099))
 }
-
-///|
-let std_dodecahedron_fulldim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_DODECAHEDRON_FULLDIM")
 
 ///|
 /// `STD_DODECAHEDRON_FULLDIM`
 pub fn std_dodecahedron_fulldim() -> @kernel.Thm {
-  std_dodecahedron_fulldim_c.get()
+  thm_store.get("STD_DODECAHEDRON_FULLDIM")
 }
 
 ///|
 /// STD_ICOSAHEDRON_FULLDIM
 fn step_46() -> Unit raise {
   let t1100 = @tactics.then_tac(@simp.rewrite_tac(@list.List([std_icosahedron_v1()])), polytope_fulldim_tac)
-  std_icosahedron_fulldim_c.set(@tactics.prove(@term_syntax.parse_term("aff_dim(std_icosahedron) == int_of_num(3)"), t1100))
+  thm_store.set("STD_ICOSAHEDRON_FULLDIM", @tactics.prove(@term_syntax.parse_term("aff_dim(std_icosahedron) == int_of_num(3)"), t1100))
 }
-
-///|
-let std_icosahedron_fulldim_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("STD_ICOSAHEDRON_FULLDIM")
 
 ///|
 /// `STD_ICOSAHEDRON_FULLDIM`
 pub fn std_icosahedron_fulldim() -> @kernel.Thm {
-  std_icosahedron_fulldim_c.get()
+  thm_store.get("STD_ICOSAHEDRON_FULLDIM")
 }
 
 ///|
@@ -2167,80 +2086,65 @@ pub fn compute_edges_tac(x1101 : @kernel.Thm, x1102 : @kernel.Thm, x1103 : @kern
 /// TETRAHEDRON_EDGES
 fn step_47() -> Unit raise {
   let t1136 = compute_edges_tac(std_tetrahedron(), std_tetrahedron_fulldim(), tetrahedron_facets())
-  tetrahedron_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_tetrahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}))"), t1136))
+  thm_store.set("TETRAHEDRON_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_tetrahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}))"), t1136))
 }
-
-///|
-let tetrahedron_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_EDGES")
 
 ///|
 /// `TETRAHEDRON_EDGES`
 pub fn tetrahedron_edges() -> @kernel.Thm {
-  tetrahedron_edges_c.get()
+  thm_store.get("TETRAHEDRON_EDGES")
 }
 
 ///|
 /// CUBE_EDGES
 fn step_48() -> Unit raise {
   let t1137 = compute_edges_tac(std_cube(), std_cube_fulldim(), cube_facets())
-  cube_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_cube) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}))"), t1137))
+  thm_store.set("CUBE_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_cube) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}))"), t1137))
 }
-
-///|
-let cube_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_EDGES")
 
 ///|
 /// `CUBE_EDGES`
 pub fn cube_edges() -> @kernel.Thm {
-  cube_edges_c.get()
+  thm_store.get("CUBE_EDGES")
 }
 
 ///|
 /// OCTAHEDRON_EDGES
 fn step_49() -> Unit raise {
   let t1138 = compute_edges_tac(std_octahedron(), std_octahedron_fulldim(), octahedron_facets())
-  octahedron_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_octahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}))"), t1138))
+  thm_store.set("OCTAHEDRON_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_octahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(0), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(0), real_of_num(1), real_of_num(0)]), vector([real_of_num(0), real_of_num(0), real_of_num(1)])}))"), t1138))
 }
-
-///|
-let octahedron_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_EDGES")
 
 ///|
 /// `OCTAHEDRON_EDGES`
 pub fn octahedron_edges() -> @kernel.Thm {
-  octahedron_edges_c.get()
+  thm_store.get("OCTAHEDRON_EDGES")
 }
 
 ///|
 /// DODECAHEDRON_EDGES
 fn step_50() -> Unit raise {
   let t1139 = compute_edges_tac(std_dodecahedron_v1(), std_dodecahedron_fulldim(), dodecahedron_facets())
-  dodecahedron_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_dodecahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}))"), t1139))
+  thm_store.set("DODECAHEDRON_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_dodecahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([-real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(1), real_of_num(1), -real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1), real_of_num(1)]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}))"), t1139))
 }
-
-///|
-let dodecahedron_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_EDGES")
 
 ///|
 /// `DODECAHEDRON_EDGES`
 pub fn dodecahedron_edges() -> @kernel.Thm {
-  dodecahedron_edges_c.get()
+  thm_store.get("DODECAHEDRON_EDGES")
 }
 
 ///|
 /// ICOSAHEDRON_EDGES
 fn step_51() -> Unit raise {
   let t1140 = compute_edges_tac(std_icosahedron_v1(), std_icosahedron_fulldim(), icosahedron_facets())
-  icosahedron_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_icosahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}))"), t1140))
+  thm_store.set("ICOSAHEDRON_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e : (Cart[Real, 3]) -> Bool, (face_of(e, std_icosahedron) && aff_dim(e) == int_of_num(1)) == (e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}) || e == hull(convex, {vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))]), vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])}))"), t1140))
 }
-
-///|
-let icosahedron_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_EDGES")
 
 ///|
 /// `ICOSAHEDRON_EDGES`
 pub fn icosahedron_edges() -> @kernel.Thm {
-  icosahedron_edges_c.get()
+  thm_store.get("ICOSAHEDRON_EDGES")
 }
 
 ///|
@@ -2329,80 +2233,65 @@ pub fn compute_vertices_tac(x1141 : @kernel.Thm, x1142 : @kernel.Thm, x1143 : @k
 /// TETRAHEDRON_VERTICES
 fn step_52() -> Unit raise {
   let t1211 = compute_vertices_tac(std_tetrahedron(), std_tetrahedron_fulldim(), tetrahedron_edges())
-  tetrahedron_vertices_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_tetrahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), real_of_num(1)])})"), t1211))
+  thm_store.set("TETRAHEDRON_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_tetrahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), real_of_num(1)])})"), t1211))
 }
-
-///|
-let tetrahedron_vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_VERTICES")
 
 ///|
 /// `TETRAHEDRON_VERTICES`
 pub fn tetrahedron_vertices() -> @kernel.Thm {
-  tetrahedron_vertices_c.get()
+  thm_store.get("TETRAHEDRON_VERTICES")
 }
 
 ///|
 /// CUBE_VERTICES
 fn step_53() -> Unit raise {
   let t1212 = compute_vertices_tac(std_cube(), std_cube_fulldim(), cube_edges())
-  cube_vertices_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_cube) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), real_of_num(1)])})"), t1212))
+  thm_store.set("CUBE_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_cube) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), real_of_num(1)])})"), t1212))
 }
-
-///|
-let cube_vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_VERTICES")
 
 ///|
 /// `CUBE_VERTICES`
 pub fn cube_vertices() -> @kernel.Thm {
-  cube_vertices_c.get()
+  thm_store.get("CUBE_VERTICES")
 }
 
 ///|
 /// OCTAHEDRON_VERTICES
 fn step_54() -> Unit raise {
   let t1213 = compute_vertices_tac(std_octahedron(), std_octahedron_fulldim(), octahedron_edges())
-  octahedron_vertices_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_octahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1), real_of_num(0), real_of_num(0)])} || v == {vector([real_of_num(1), real_of_num(0), real_of_num(0)])} || v == {vector([real_of_num(0), -real_of_num(1), real_of_num(0)])} || v == {vector([real_of_num(0), real_of_num(1), real_of_num(0)])} || v == {vector([real_of_num(0), real_of_num(0), -real_of_num(1)])} || v == {vector([real_of_num(0), real_of_num(0), real_of_num(1)])})"), t1213))
+  thm_store.set("OCTAHEDRON_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_octahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1), real_of_num(0), real_of_num(0)])} || v == {vector([real_of_num(1), real_of_num(0), real_of_num(0)])} || v == {vector([real_of_num(0), -real_of_num(1), real_of_num(0)])} || v == {vector([real_of_num(0), real_of_num(1), real_of_num(0)])} || v == {vector([real_of_num(0), real_of_num(0), -real_of_num(1)])} || v == {vector([real_of_num(0), real_of_num(0), real_of_num(1)])})"), t1213))
 }
-
-///|
-let octahedron_vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_VERTICES")
 
 ///|
 /// `OCTAHEDRON_VERTICES`
 pub fn octahedron_vertices() -> @kernel.Thm {
-  octahedron_vertices_c.get()
+  thm_store.get("OCTAHEDRON_VERTICES")
 }
 
 ///|
 /// DODECAHEDRON_VERTICES
 fn step_55() -> Unit raise {
   let t1214 = compute_vertices_tac(std_dodecahedron_v1(), std_dodecahedron_fulldim(), dodecahedron_edges())
-  dodecahedron_vertices_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_dodecahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])})"), t1214))
+  thm_store.set("DODECAHEDRON_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_dodecahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([-real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([-real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([-real_of_num(1), real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), -real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), -real_of_num(1)])} || v == {vector([real_of_num(1), real_of_num(1), real_of_num(1)])} || v == {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), -real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])})"), t1214))
 }
-
-///|
-let dodecahedron_vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_VERTICES")
 
 ///|
 /// `DODECAHEDRON_VERTICES`
 pub fn dodecahedron_vertices() -> @kernel.Thm {
-  dodecahedron_vertices_c.get()
+  thm_store.get("DODECAHEDRON_VERTICES")
 }
 
 ///|
 /// ICOSAHEDRON_VERTICES
 fn step_56() -> Unit raise {
   let t1215 = compute_vertices_tac(std_icosahedron_v1(), std_icosahedron_fulldim(), icosahedron_edges())
-  icosahedron_vertices_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_icosahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)])} || v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])} || v == {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])})"), t1215))
+  thm_store.set("ICOSAHEDRON_VERTICES", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, (face_of(v, std_icosahedron) && aff_dim(v) == int_of_num(0)) == (v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)])} || v == {vector([-real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), -real_of_num(1)])} || v == {vector([real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0), real_of_num(1)])} || v == {vector([-real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([-real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5)), real_of_num(0)])} || v == {vector([real_of_num(0), -real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), -real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1), -real_of_num(1) / real_of_num(2) + -real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])} || v == {vector([real_of_num(0), real_of_num(1), real_of_num(1) / real_of_num(2) + real_of_num(1) / real_of_num(2) * sqrt(real_of_num(5))])})"), t1215))
 }
-
-///|
-let icosahedron_vertices_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_VERTICES")
 
 ///|
 /// `ICOSAHEDRON_VERTICES`
 pub fn icosahedron_vertices() -> @kernel.Thm {
-  icosahedron_vertices_c.get()
+  thm_store.get("ICOSAHEDRON_VERTICES")
 }
 
 ///|
@@ -2455,80 +2344,65 @@ pub fn edges_per_vertex_tac(x1216 : @kernel.Thm, x1217 : @kernel.Thm, x1218 : @k
 /// TETRAHEDRON_EDGES_PER_VERTEX
 fn step_57() -> Unit raise {
   let t1255 = edges_per_vertex_tac(std_tetrahedron(), tetrahedron_edges(), tetrahedron_vertices())
-  tetrahedron_edges_per_vertex_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_tetrahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_tetrahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 3"), t1255))
+  thm_store.set("TETRAHEDRON_EDGES_PER_VERTEX", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_tetrahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_tetrahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 3"), t1255))
 }
-
-///|
-let tetrahedron_edges_per_vertex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_EDGES_PER_VERTEX")
 
 ///|
 /// `TETRAHEDRON_EDGES_PER_VERTEX`
 pub fn tetrahedron_edges_per_vertex() -> @kernel.Thm {
-  tetrahedron_edges_per_vertex_c.get()
+  thm_store.get("TETRAHEDRON_EDGES_PER_VERTEX")
 }
 
 ///|
 /// CUBE_EDGES_PER_VERTEX
 fn step_58() -> Unit raise {
   let t1256 = edges_per_vertex_tac(std_cube(), cube_edges(), cube_vertices())
-  cube_edges_per_vertex_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_cube) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_cube) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 3"), t1256))
+  thm_store.set("CUBE_EDGES_PER_VERTEX", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_cube) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_cube) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 3"), t1256))
 }
-
-///|
-let cube_edges_per_vertex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_EDGES_PER_VERTEX")
 
 ///|
 /// `CUBE_EDGES_PER_VERTEX`
 pub fn cube_edges_per_vertex() -> @kernel.Thm {
-  cube_edges_per_vertex_c.get()
+  thm_store.get("CUBE_EDGES_PER_VERTEX")
 }
 
 ///|
 /// OCTAHEDRON_EDGES_PER_VERTEX
 fn step_59() -> Unit raise {
   let t1257 = edges_per_vertex_tac(std_octahedron(), octahedron_edges(), octahedron_vertices())
-  octahedron_edges_per_vertex_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_octahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_octahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 4"), t1257))
+  thm_store.set("OCTAHEDRON_EDGES_PER_VERTEX", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_octahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_octahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 4"), t1257))
 }
-
-///|
-let octahedron_edges_per_vertex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_EDGES_PER_VERTEX")
 
 ///|
 /// `OCTAHEDRON_EDGES_PER_VERTEX`
 pub fn octahedron_edges_per_vertex() -> @kernel.Thm {
-  octahedron_edges_per_vertex_c.get()
+  thm_store.get("OCTAHEDRON_EDGES_PER_VERTEX")
 }
 
 ///|
 /// DODECAHEDRON_EDGES_PER_VERTEX
 fn step_60() -> Unit raise {
   let t1258 = edges_per_vertex_tac(std_dodecahedron_v1(), dodecahedron_edges(), dodecahedron_vertices())
-  dodecahedron_edges_per_vertex_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_dodecahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_dodecahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 3"), t1258))
+  thm_store.set("DODECAHEDRON_EDGES_PER_VERTEX", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_dodecahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_dodecahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 3"), t1258))
 }
-
-///|
-let dodecahedron_edges_per_vertex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_EDGES_PER_VERTEX")
 
 ///|
 /// `DODECAHEDRON_EDGES_PER_VERTEX`
 pub fn dodecahedron_edges_per_vertex() -> @kernel.Thm {
-  dodecahedron_edges_per_vertex_c.get()
+  thm_store.get("DODECAHEDRON_EDGES_PER_VERTEX")
 }
 
 ///|
 /// ICOSAHEDRON_EDGES_PER_VERTEX
 fn step_61() -> Unit raise {
   let t1259 = edges_per_vertex_tac(std_icosahedron_v1(), icosahedron_edges(), icosahedron_vertices())
-  icosahedron_edges_per_vertex_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_icosahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_icosahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 5"), t1259))
+  thm_store.set("ICOSAHEDRON_EDGES_PER_VERTEX", @tactics.prove(@term_syntax.parse_term("∀ v : (Cart[Real, 3]) -> Bool, face_of(v, std_icosahedron) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, std_icosahedron) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == 5"), t1259))
 }
-
-///|
-let icosahedron_edges_per_vertex_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_EDGES_PER_VERTEX")
 
 ///|
 /// `ICOSAHEDRON_EDGES_PER_VERTEX`
 pub fn icosahedron_edges_per_vertex() -> @kernel.Thm {
-  icosahedron_edges_per_vertex_c.get()
+  thm_store.get("ICOSAHEDRON_EDGES_PER_VERTEX")
 }
 
 ///|
@@ -2540,16 +2414,13 @@ fn step_62() -> Unit raise {
   let t1262 = @term_syntax.parse_term("(x : A) => (y : B) => 1")
   let t1263 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(R : (A, B) -> Bool)"), t1262, t1261, t1260]), @iterate.nsum_nsum_restrict()))
   let t1265 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1263), t1264), @int.arith_tac)
-  multiple_counting_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, s) → CARD({(y : B) | IN(y, t) && R(x, y)}) == (m : Num)) && (∀ y : B, IN(y, t) → CARD({(x : A) | IN(x, s) && R(x, y)}) == (n : Num)) → m * CARD(s) == n * CARD(t)"), t1265))
+  thm_store.set("MULTIPLE_COUNTING_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ R : (A, B) -> Bool, ∀ s : (A) -> Bool, ∀ t : (B) -> Bool, FINITE(s) && FINITE(t) && (∀ x : A, IN(x, s) → CARD({(y : B) | IN(y, t) && R(x, y)}) == (m : Num)) && (∀ y : B, IN(y, t) → CARD({(x : A) | IN(x, s) && R(x, y)}) == (n : Num)) → m * CARD(s) == n * CARD(t)"), t1265))
 }
-
-///|
-let multiple_counting_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MULTIPLE_COUNTING_LEMMA")
 
 ///|
 /// `MULTIPLE_COUNTING_LEMMA`
 pub fn multiple_counting_lemma() -> @kernel.Thm {
-  multiple_counting_lemma_c.get()
+  thm_store.get("MULTIPLE_COUNTING_LEMMA")
 }
 
 ///|
@@ -2574,16 +2445,13 @@ fn step_63() -> Unit raise {
   })
   let t1266 = @tactics.repeat_tac(@tactics.gen_tac)
   let t1282 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_and_forall_thm()])), t1266), @tactics.disch_tac), t1270), t1281)
-  size_zero_dimensional_faces_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → CARD({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && aff_dim(f) == int_of_num(0)}) == CARD({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && aff_dim(f) == int_of_num(0)}) == FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && (∀ n : Num, HAS_SIZE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && aff_dim(f) == int_of_num(0)}, n) == HAS_SIZE({(v : Cart[Real, N]) | extreme_point_of(v, s)}, n))"), t1282))
+  thm_store.set("SIZE_ZERO_DIMENSIONAL_FACES", @tactics.prove(@term_syntax.parse_term("∀ s : (Cart[Real, N]) -> Bool, polyhedron(s) → CARD({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && aff_dim(f) == int_of_num(0)}) == CARD({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && FINITE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && aff_dim(f) == int_of_num(0)}) == FINITE({(v : Cart[Real, N]) | extreme_point_of(v, s)}) && (∀ n : Num, HAS_SIZE({(f : (Cart[Real, N]) -> Bool) | face_of(f, s) && aff_dim(f) == int_of_num(0)}, n) == HAS_SIZE({(v : Cart[Real, N]) | extreme_point_of(v, s)}, n))"), t1282))
 }
-
-///|
-let size_zero_dimensional_faces_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIZE_ZERO_DIMENSIONAL_FACES")
 
 ///|
 /// `SIZE_ZERO_DIMENSIONAL_FACES`
 pub fn size_zero_dimensional_faces() -> @kernel.Thm {
-  size_zero_dimensional_faces_c.get()
+  thm_store.get("SIZE_ZERO_DIMENSIONAL_FACES")
 }
 
 ///|
@@ -2956,16 +2824,13 @@ fn step_64() -> Unit raise {
   let t1284 = @simp.asm_rewrite_tac(@list.List([]))
   let t1283 = @tactics.mp_tac(@bool.ispec(@term_syntax.parse_term("(p : (Cart[Real, 3]) -> Bool)"), @polyhedron.euler_relation()))
   let t1572 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1283), t1284), t1288), t1397), @tactics.strip_tac), t1403), t1407), t1412), t1416), t1427), t1433), t1434), t1435), t1436), @tactics.disch_tac), t1440), t1481), t1487), t1488), t1499), t1505), t1513), t1514), t1515), t1516), t1517), t1523), t1524), t1536), t1540), @list.List([@int.asm_arith_tac, @tactics.all_tac])), t1541), t1550), t1554), t1565), t1566), t1567), t1568), @tactics.strip_tac), t1569), t1570), t1571), @int.asm_arith_tac)
-  platonic_solids_limits_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, 3]) -> Bool, ∀ m : Num, ∀ n : Num, polytope(p) && aff_dim(p) == int_of_num(3) && (∀ f : (Cart[Real, 3]) -> Bool, face_of(f, p) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == m) && (∀ v : (Cart[Real, 3]) -> Bool, face_of(v, p) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == n) → m == 3 && n == 3 || m == 4 && n == 3 || m == 3 && n == 4 || m == 5 && n == 3 || m == 3 && n == 5"), t1572))
+  thm_store.set("PLATONIC_SOLIDS_LIMITS", @tactics.prove(@term_syntax.parse_term("∀ p : (Cart[Real, 3]) -> Bool, ∀ m : Num, ∀ n : Num, polytope(p) && aff_dim(p) == int_of_num(3) && (∀ f : (Cart[Real, 3]) -> Bool, face_of(f, p) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == m) && (∀ v : (Cart[Real, 3]) -> Bool, face_of(v, p) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == n) → m == 3 && n == 3 || m == 4 && n == 3 || m == 3 && n == 4 || m == 5 && n == 3 || m == 3 && n == 5"), t1572))
 }
-
-///|
-let platonic_solids_limits_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PLATONIC_SOLIDS_LIMITS")
 
 ///|
 /// `PLATONIC_SOLIDS_LIMITS`
 pub fn platonic_solids_limits() -> @kernel.Thm {
-  platonic_solids_limits_c.get()
+  thm_store.get("PLATONIC_SOLIDS_LIMITS")
 }
 
 ///|
@@ -2998,16 +2863,13 @@ fn step_65() -> Unit raise {
   let t1598 = @list.List([@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.exists_tac(@term_syntax.parse_term("std_tetrahedron")), t1574), t1575), t1576), t1577), t1597, t1596, t1595, t1594])
   let t1573 = @simp.rewrite_tac(@list.List([@theorems.left_imp_exists_thm(), platonic_solids_limits()]))
   let t1599 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), @tactics.eq_tac), t1573), @tactics.strip_tac), t1598)
-  platonic_solids_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (∃ p : (Cart[Real, 3]) -> Bool, polytope(p) && aff_dim(p) == int_of_num(3) && (∀ f : (Cart[Real, 3]) -> Bool, face_of(f, p) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == m) && (∀ v : (Cart[Real, 3]) -> Bool, face_of(v, p) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == n)) == (m == 3 && n == 3 || m == 4 && n == 3 || m == 3 && n == 4 || m == 5 && n == 3 || m == 3 && n == 5)"), t1599))
+  thm_store.set("PLATONIC_SOLIDS", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, (∃ p : (Cart[Real, 3]) -> Bool, polytope(p) && aff_dim(p) == int_of_num(3) && (∀ f : (Cart[Real, 3]) -> Bool, face_of(f, p) && aff_dim(f) == int_of_num(2) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(e, f)}) == m) && (∀ v : (Cart[Real, 3]) -> Bool, face_of(v, p) && aff_dim(v) == int_of_num(0) → CARD({(e : (Cart[Real, 3]) -> Bool) | face_of(e, p) && aff_dim(e) == int_of_num(1) && SUBSET(v, e)}) == n)) == (m == 3 && n == 3 || m == 4 && n == 3 || m == 3 && n == 4 || m == 5 && n == 3 || m == 3 && n == 5)"), t1599))
 }
-
-///|
-let platonic_solids_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PLATONIC_SOLIDS")
 
 ///|
 /// `PLATONIC_SOLIDS`
 pub fn platonic_solids() -> @kernel.Thm {
-  platonic_solids_c.get()
+  thm_store.get("PLATONIC_SOLIDS")
 }
 
 ///|
@@ -3019,16 +2881,13 @@ fn step_66() -> Unit {
 ///|
 /// congruent
 fn step_67() -> Unit raise {
-  congruent_c.set(@pair.new_definition(@term_syntax.parse_term("(congruent : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((s : (Cart[Real, N]) -> Bool), (t : (Cart[Real, N]) -> Bool)) == (∃ c : Cart[Real, N], ∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && t == IMAGE((x : Cart[Real, N]) => c + f(x), s))")))
+  thm_store.set("congruent", @pair.new_definition(@term_syntax.parse_term("(congruent : ((Cart[Real, N]) -> Bool, (Cart[Real, N]) -> Bool) -> Bool)((s : (Cart[Real, N]) -> Bool), (t : (Cart[Real, N]) -> Bool)) == (∃ c : Cart[Real, N], ∃ f : (Cart[Real, N]) -> Cart[Real, N], orthogonal_transformation(f) && t == IMAGE((x : Cart[Real, N]) => c + f(x), s))")))
 }
-
-///|
-let congruent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("congruent")
 
 ///|
 /// `congruent`
 pub fn congruent() -> @kernel.Thm {
-  congruent_c.get()
+  thm_store.get("congruent")
 }
 
 ///|
@@ -3054,16 +2913,13 @@ fn step_68() -> Unit raise {
     })(@equal.sym(x1606))
   })))
   let t1614 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1607), t1608), t1609), t1610), t1611), t1612), t1613)
-  congruent_simple_c.set(@tactics.prove(@term_syntax.parse_term("(∃ A : Cart[Cart[Real, 3], 3], orthogonal_matrix(A) && IMAGE((x : Cart[Real, 3]) => matrix_vector_mul(A, x), (s : (Cart[Real, 3]) -> Bool)) == (t : (Cart[Real, 3]) -> Bool)) → congruent(hull(convex, s), hull(convex, t))"), t1614))
+  thm_store.set("CONGRUENT_SIMPLE", @tactics.prove(@term_syntax.parse_term("(∃ A : Cart[Cart[Real, 3], 3], orthogonal_matrix(A) && IMAGE((x : Cart[Real, 3]) => matrix_vector_mul(A, x), (s : (Cart[Real, 3]) -> Bool)) == (t : (Cart[Real, 3]) -> Bool)) → congruent(hull(convex, s), hull(convex, t))"), t1614))
 }
-
-///|
-let congruent_simple_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONGRUENT_SIMPLE")
 
 ///|
 /// `CONGRUENT_SIMPLE`
 pub fn congruent_simple() -> @kernel.Thm {
-  congruent_simple_c.get()
+  thm_store.get("CONGRUENT_SIMPLE")
 }
 
 ///|
@@ -3104,16 +2960,13 @@ fn step_69() -> Unit raise {
   let t1615 = @term_syntax.parse_term("(d : Cart[Real, N]) - (c : Cart[Real, N])")
   let t1616 = @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(b : Cart[Real, N]) - (a : Cart[Real, N])"), t1615]), @determinants.orthogonal_transformation_exists()))
   let t1642 = @tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1616), @tactics.ants_tac), t1620), t1621), t1622), t1623), t1624), t1630), t1634), t1635), t1637), t1638), @tactics.ap_term_tac), @tactics.binop_tac), t1639), t1640), t1641)
-  congruent_segments_c.set(@tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], distance((a, b)) == distance((c, d)) → congruent(segment([(a, b)]), segment([(c, d)]))"), t1642))
+  thm_store.set("CONGRUENT_SEGMENTS", @tactics.prove(@term_syntax.parse_term("∀ a : Cart[Real, N], ∀ b : Cart[Real, N], ∀ c : Cart[Real, N], ∀ d : Cart[Real, N], distance((a, b)) == distance((c, d)) → congruent(segment([(a, b)]), segment([(c, d)]))"), t1642))
 }
-
-///|
-let congruent_segments_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CONGRUENT_SEGMENTS")
 
 ///|
 /// `CONGRUENT_SEGMENTS`
 pub fn congruent_segments() -> @kernel.Thm {
-  congruent_segments_c.get()
+  thm_store.get("CONGRUENT_SEGMENTS")
 }
 
 ///|
@@ -3232,16 +3085,13 @@ pub fn mk_33matrix(x : @list.List[@kernel.Term]) -> @kernel.Term raise {
 fn step_73() -> Unit raise {
   let t1663 = @simp.rewrite_tac(@list.List([@cart.dimindex_3(), @vectors.forall_3(), @vectors.sum_3(), @vectors.vector_3()]))
   let t1664 = @tactics.then_tac(@simp.simp_tac(@list.List([@cart.cart_eq(), @vectors.matrix_vector_mul(), @cart.lambda_beta()])), t1663)
-  matrix_vector_mul_3_c.set(@tactics.prove(@term_syntax.parse_term("(matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([(vector : (List[Real]) -> Cart[Real, 3])([(a11 : Real), (a12 : Real), (a13 : Real)]), (vector : (List[Real]) -> Cart[Real, 3])([(a21 : Real), (a22 : Real), (a23 : Real)]), (vector : (List[Real]) -> Cart[Real, 3])([(a31 : Real), (a32 : Real), (a33 : Real)])]), (vector : (List[Real]) -> Cart[Real, 3])([(x1 : Real), (x2 : Real), (x3 : Real)])) == (vector : (List[Real]) -> Cart[Real, 3])([a11 * x1 + (a12 * x2 + a13 * x3), a21 * x1 + (a22 * x2 + a23 * x3), a31 * x1 + (a32 * x2 + a33 * x3)])"), t1664))
+  thm_store.set("MATRIX_VECTOR_MUL_3", @tactics.prove(@term_syntax.parse_term("(matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([(vector : (List[Real]) -> Cart[Real, 3])([(a11 : Real), (a12 : Real), (a13 : Real)]), (vector : (List[Real]) -> Cart[Real, 3])([(a21 : Real), (a22 : Real), (a23 : Real)]), (vector : (List[Real]) -> Cart[Real, 3])([(a31 : Real), (a32 : Real), (a33 : Real)])]), (vector : (List[Real]) -> Cart[Real, 3])([(x1 : Real), (x2 : Real), (x3 : Real)])) == (vector : (List[Real]) -> Cart[Real, 3])([a11 * x1 + (a12 * x2 + a13 * x3), a21 * x1 + (a22 * x2 + a23 * x3), a31 * x1 + (a32 * x2 + a33 * x3)])"), t1664))
 }
-
-///|
-let matrix_vector_mul_3_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_VECTOR_MUL_3")
 
 ///|
 /// `MATRIX_VECTOR_MUL_3`
 pub fn matrix_vector_mul_3() -> @kernel.Thm {
-  matrix_vector_mul_3_c.get()
+  thm_store.get("MATRIX_VECTOR_MUL_3")
 }
 
 ///|
@@ -3249,16 +3099,13 @@ pub fn matrix_vector_mul_3() -> @kernel.Thm {
 fn step_74() -> Unit raise {
   let t1665 = @simp.rewrite_tac(@list.List([@vectors.forall_3(), @cart.dimindex_3(), @vectors.vector_3(), @vectors.sum_3()]))
   let t1666 = @tactics.then_tac(@tactics.then_tac(@simp.simp_tac(@list.List([@cart.cart_eq(), @vectors.transp(), @vectors.matrix_vector_mul(), @vectors.row(), @vectors.vector_3(), @cart.lambda_beta()])), t1665), @calc_rat.real_arith_tac)
-  matrix_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], ((matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, (x1 : Cart[Real, 3])) == (x2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, (y1 : Cart[Real, 3])) == (y2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, (z1 : Cart[Real, 3])) == (z2 : Cart[Real, 3])) == ((matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), (row : (Num, Cart[Cart[Real, 3], 3]) -> Cart[Real, 3])(1, A)) == (vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, 1), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, 1), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, 1)]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), (row : (Num, Cart[Cart[Real, 3], 3]) -> Cart[Real, 3])(2, A)) == (vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, 2), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, 2), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, 2)]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), (row : (Num, Cart[Cart[Real, 3], 3]) -> Cart[Real, 3])(3, A)) == (vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, 3), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, 3), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, 3)]))"), t1666))
+  thm_store.set("MATRIX_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], ((matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, (x1 : Cart[Real, 3])) == (x2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, (y1 : Cart[Real, 3])) == (y2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, (z1 : Cart[Real, 3])) == (z2 : Cart[Real, 3])) == ((matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), (row : (Num, Cart[Cart[Real, 3], 3]) -> Cart[Real, 3])(1, A)) == (vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, 1), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, 1), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, 1)]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), (row : (Num, Cart[Cart[Real, 3], 3]) -> Cart[Real, 3])(2, A)) == (vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, 2), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, 2), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, 2)]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), (row : (Num, Cart[Cart[Real, 3], 3]) -> Cart[Real, 3])(3, A)) == (vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, 3), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, 3), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, 3)]))"), t1666))
 }
-
-///|
-let matrix_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_LEMMA")
 
 ///|
 /// `MATRIX_LEMMA`
 pub fn matrix_lemma() -> @kernel.Thm {
-  matrix_lemma_c.get()
+  thm_store.get("MATRIX_LEMMA")
 }
 
 ///|
@@ -3275,16 +3122,13 @@ fn step_75() -> Unit raise {
     }
   }, @list.List([matrix_lemma()]))
   let t1675 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t1670), t1671), t1672), t1673), t1674)
-  matrix_by_cramer_lemma_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], !((det : (Cart[Cart[Real, 3], 3]) -> Real)((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([(x1 : Cart[Real, 3]), (y1 : Cart[Real, 3]), (z1 : Cart[Real, 3])])) == real_of_num(0)) → ((matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, x1) == (x2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, y1) == (y2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, z1) == (z2 : Cart[Real, 3])) == (A == (lambda : ((Num) -> Cart[Real, 3]) -> Cart[Cart[Real, 3], 3])((m : Num) => (lambda : ((Num) -> Real) -> Cart[Real, 3])((k : Num) => (det : (Cart[Cart[Real, 3], 3]) -> Real)((lambda : ((Num) -> Cart[Real, 3]) -> Cart[Cart[Real, 3], 3])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, 3])((j : Num) => if j == k { (op_dollar : (Cart[Real, 3], Num) -> Real)((vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, m), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, m), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, m)]), i) } else { (op_dollar : (Cart[Real, 3], Num) -> Real)((op_dollar : (Cart[Cart[Real, 3], 3], Num) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), i), j) }))) / (det : (Cart[Cart[Real, 3], 3]) -> Real)((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1])))))"), t1675))
+  thm_store.set("MATRIX_BY_CRAMER_LEMMA", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], !((det : (Cart[Cart[Real, 3], 3]) -> Real)((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([(x1 : Cart[Real, 3]), (y1 : Cart[Real, 3]), (z1 : Cart[Real, 3])])) == real_of_num(0)) → ((matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, x1) == (x2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, y1) == (y2 : Cart[Real, 3]) && (matrix_vector_mul : (Cart[Cart[Real, 3], 3], Cart[Real, 3]) -> Cart[Real, 3])(A, z1) == (z2 : Cart[Real, 3])) == (A == (lambda : ((Num) -> Cart[Real, 3]) -> Cart[Cart[Real, 3], 3])((m : Num) => (lambda : ((Num) -> Real) -> Cart[Real, 3])((k : Num) => (det : (Cart[Cart[Real, 3], 3]) -> Real)((lambda : ((Num) -> Cart[Real, 3]) -> Cart[Cart[Real, 3], 3])((i : Num) => (lambda : ((Num) -> Real) -> Cart[Real, 3])((j : Num) => if j == k { (op_dollar : (Cart[Real, 3], Num) -> Real)((vector : (List[Real]) -> Cart[Real, 3])([(op_dollar : (Cart[Real, 3], Num) -> Real)(x2, m), (op_dollar : (Cart[Real, 3], Num) -> Real)(y2, m), (op_dollar : (Cart[Real, 3], Num) -> Real)(z2, m)]), i) } else { (op_dollar : (Cart[Real, 3], Num) -> Real)((op_dollar : (Cart[Cart[Real, 3], 3], Num) -> Cart[Real, 3])((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1]), i), j) }))) / (det : (Cart[Cart[Real, 3], 3]) -> Real)((vector : (List[Cart[Real, 3]]) -> Cart[Cart[Real, 3], 3])([x1, y1, z1])))))"), t1675))
 }
-
-///|
-let matrix_by_cramer_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_BY_CRAMER_LEMMA")
 
 ///|
 /// `MATRIX_BY_CRAMER_LEMMA`
 pub fn matrix_by_cramer_lemma() -> @kernel.Thm {
-  matrix_by_cramer_lemma_c.get()
+  thm_store.get("MATRIX_BY_CRAMER_LEMMA")
 }
 
 ///|
@@ -3297,16 +3141,13 @@ fn step_76() -> Unit raise {
   let t1677 = @simp.asm_simp_tac(@list.List([matrix_by_cramer_lemma()]))
   let t1676 = @tactics.conv_tac(@pair.let_conv)
   let t1682 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t1676), @tactics.disch_tac), t1677), t1678), t1679), t1680), t1681)
-  matrix_by_cramer_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], ∀ x1 : Cart[Real, 3], ∀ y1 : Cart[Real, 3], ∀ z1 : Cart[Real, 3], ∀ x2 : Cart[Real, 3], ∀ y2 : Cart[Real, 3], ∀ z2 : Cart[Real, 3], LET((d : Real) => LET_END(!(d == real_of_num(0)) → (matrix_vector_mul(A, x1) == x2 && matrix_vector_mul(A, y1) == y2 && matrix_vector_mul(A, z1) == z2) == (op_dollar(op_dollar(A, 1), 1) == (op_dollar(x2, 1) * (op_dollar(y1, 2) * op_dollar(z1, 3)) + (op_dollar(x1, 2) * (op_dollar(y1, 3) * op_dollar(z2, 1)) + (op_dollar(x1, 3) * (op_dollar(y2, 1) * op_dollar(z1, 2)) - op_dollar(x2, 1) * (op_dollar(y1, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y2, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y1, 2) * op_dollar(z2, 1))))) / d && op_dollar(op_dollar(A, 1), 2) == (op_dollar(x1, 1) * (op_dollar(y2, 1) * op_dollar(z1, 3)) + (op_dollar(x2, 1) * (op_dollar(y1, 3) * op_dollar(z1, 1)) + (op_dollar(x1, 3) * (op_dollar(y1, 1) * op_dollar(z2, 1)) - op_dollar(x1, 1) * (op_dollar(y1, 3) * op_dollar(z2, 1)) - op_dollar(x2, 1) * (op_dollar(y1, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y2, 1) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 1), 3) == (op_dollar(x1, 1) * (op_dollar(y1, 2) * op_dollar(z2, 1)) + (op_dollar(x1, 2) * (op_dollar(y2, 1) * op_dollar(z1, 1)) + (op_dollar(x2, 1) * (op_dollar(y1, 1) * op_dollar(z1, 2)) - op_dollar(x1, 1) * (op_dollar(y2, 1) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y1, 1) * op_dollar(z2, 1)) - op_dollar(x2, 1) * (op_dollar(y1, 2) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 2), 1) == (op_dollar(x2, 2) * (op_dollar(y1, 2) * op_dollar(z1, 3)) + (op_dollar(x1, 2) * (op_dollar(y1, 3) * op_dollar(z2, 2)) + (op_dollar(x1, 3) * (op_dollar(y2, 2) * op_dollar(z1, 2)) - op_dollar(x2, 2) * (op_dollar(y1, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y2, 2) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y1, 2) * op_dollar(z2, 2))))) / d && op_dollar(op_dollar(A, 2), 2) == (op_dollar(x1, 1) * (op_dollar(y2, 2) * op_dollar(z1, 3)) + (op_dollar(x2, 2) * (op_dollar(y1, 3) * op_dollar(z1, 1)) + (op_dollar(x1, 3) * (op_dollar(y1, 1) * op_dollar(z2, 2)) - op_dollar(x1, 1) * (op_dollar(y1, 3) * op_dollar(z2, 2)) - op_dollar(x2, 2) * (op_dollar(y1, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y2, 2) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 2), 3) == (op_dollar(x1, 1) * (op_dollar(y1, 2) * op_dollar(z2, 2)) + (op_dollar(x1, 2) * (op_dollar(y2, 2) * op_dollar(z1, 1)) + (op_dollar(x2, 2) * (op_dollar(y1, 1) * op_dollar(z1, 2)) - op_dollar(x1, 1) * (op_dollar(y2, 2) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y1, 1) * op_dollar(z2, 2)) - op_dollar(x2, 2) * (op_dollar(y1, 2) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 3), 1) == (op_dollar(x2, 3) * (op_dollar(y1, 2) * op_dollar(z1, 3)) + (op_dollar(x1, 2) * (op_dollar(y1, 3) * op_dollar(z2, 3)) + (op_dollar(x1, 3) * (op_dollar(y2, 3) * op_dollar(z1, 2)) - op_dollar(x2, 3) * (op_dollar(y1, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y2, 3) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y1, 2) * op_dollar(z2, 3))))) / d && op_dollar(op_dollar(A, 3), 2) == (op_dollar(x1, 1) * (op_dollar(y2, 3) * op_dollar(z1, 3)) + (op_dollar(x2, 3) * (op_dollar(y1, 3) * op_dollar(z1, 1)) + (op_dollar(x1, 3) * (op_dollar(y1, 1) * op_dollar(z2, 3)) - op_dollar(x1, 1) * (op_dollar(y1, 3) * op_dollar(z2, 3)) - op_dollar(x2, 3) * (op_dollar(y1, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y2, 3) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 3), 3) == (op_dollar(x1, 1) * (op_dollar(y1, 2) * op_dollar(z2, 3)) + (op_dollar(x1, 2) * (op_dollar(y2, 3) * op_dollar(z1, 1)) + (op_dollar(x2, 3) * (op_dollar(y1, 1) * op_dollar(z1, 2)) - op_dollar(x1, 1) * (op_dollar(y2, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y1, 1) * op_dollar(z2, 3)) - op_dollar(x2, 3) * (op_dollar(y1, 2) * op_dollar(z1, 1))))) / d)), det(vector([x1, y1, z1])))"), t1682))
+  thm_store.set("MATRIX_BY_CRAMER", @tactics.prove(@term_syntax.parse_term("∀ A : Cart[Cart[Real, 3], 3], ∀ x1 : Cart[Real, 3], ∀ y1 : Cart[Real, 3], ∀ z1 : Cart[Real, 3], ∀ x2 : Cart[Real, 3], ∀ y2 : Cart[Real, 3], ∀ z2 : Cart[Real, 3], LET((d : Real) => LET_END(!(d == real_of_num(0)) → (matrix_vector_mul(A, x1) == x2 && matrix_vector_mul(A, y1) == y2 && matrix_vector_mul(A, z1) == z2) == (op_dollar(op_dollar(A, 1), 1) == (op_dollar(x2, 1) * (op_dollar(y1, 2) * op_dollar(z1, 3)) + (op_dollar(x1, 2) * (op_dollar(y1, 3) * op_dollar(z2, 1)) + (op_dollar(x1, 3) * (op_dollar(y2, 1) * op_dollar(z1, 2)) - op_dollar(x2, 1) * (op_dollar(y1, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y2, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y1, 2) * op_dollar(z2, 1))))) / d && op_dollar(op_dollar(A, 1), 2) == (op_dollar(x1, 1) * (op_dollar(y2, 1) * op_dollar(z1, 3)) + (op_dollar(x2, 1) * (op_dollar(y1, 3) * op_dollar(z1, 1)) + (op_dollar(x1, 3) * (op_dollar(y1, 1) * op_dollar(z2, 1)) - op_dollar(x1, 1) * (op_dollar(y1, 3) * op_dollar(z2, 1)) - op_dollar(x2, 1) * (op_dollar(y1, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y2, 1) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 1), 3) == (op_dollar(x1, 1) * (op_dollar(y1, 2) * op_dollar(z2, 1)) + (op_dollar(x1, 2) * (op_dollar(y2, 1) * op_dollar(z1, 1)) + (op_dollar(x2, 1) * (op_dollar(y1, 1) * op_dollar(z1, 2)) - op_dollar(x1, 1) * (op_dollar(y2, 1) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y1, 1) * op_dollar(z2, 1)) - op_dollar(x2, 1) * (op_dollar(y1, 2) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 2), 1) == (op_dollar(x2, 2) * (op_dollar(y1, 2) * op_dollar(z1, 3)) + (op_dollar(x1, 2) * (op_dollar(y1, 3) * op_dollar(z2, 2)) + (op_dollar(x1, 3) * (op_dollar(y2, 2) * op_dollar(z1, 2)) - op_dollar(x2, 2) * (op_dollar(y1, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y2, 2) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y1, 2) * op_dollar(z2, 2))))) / d && op_dollar(op_dollar(A, 2), 2) == (op_dollar(x1, 1) * (op_dollar(y2, 2) * op_dollar(z1, 3)) + (op_dollar(x2, 2) * (op_dollar(y1, 3) * op_dollar(z1, 1)) + (op_dollar(x1, 3) * (op_dollar(y1, 1) * op_dollar(z2, 2)) - op_dollar(x1, 1) * (op_dollar(y1, 3) * op_dollar(z2, 2)) - op_dollar(x2, 2) * (op_dollar(y1, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y2, 2) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 2), 3) == (op_dollar(x1, 1) * (op_dollar(y1, 2) * op_dollar(z2, 2)) + (op_dollar(x1, 2) * (op_dollar(y2, 2) * op_dollar(z1, 1)) + (op_dollar(x2, 2) * (op_dollar(y1, 1) * op_dollar(z1, 2)) - op_dollar(x1, 1) * (op_dollar(y2, 2) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y1, 1) * op_dollar(z2, 2)) - op_dollar(x2, 2) * (op_dollar(y1, 2) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 3), 1) == (op_dollar(x2, 3) * (op_dollar(y1, 2) * op_dollar(z1, 3)) + (op_dollar(x1, 2) * (op_dollar(y1, 3) * op_dollar(z2, 3)) + (op_dollar(x1, 3) * (op_dollar(y2, 3) * op_dollar(z1, 2)) - op_dollar(x2, 3) * (op_dollar(y1, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y2, 3) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y1, 2) * op_dollar(z2, 3))))) / d && op_dollar(op_dollar(A, 3), 2) == (op_dollar(x1, 1) * (op_dollar(y2, 3) * op_dollar(z1, 3)) + (op_dollar(x2, 3) * (op_dollar(y1, 3) * op_dollar(z1, 1)) + (op_dollar(x1, 3) * (op_dollar(y1, 1) * op_dollar(z2, 3)) - op_dollar(x1, 1) * (op_dollar(y1, 3) * op_dollar(z2, 3)) - op_dollar(x2, 3) * (op_dollar(y1, 1) * op_dollar(z1, 3)) - op_dollar(x1, 3) * (op_dollar(y2, 3) * op_dollar(z1, 1))))) / d && op_dollar(op_dollar(A, 3), 3) == (op_dollar(x1, 1) * (op_dollar(y1, 2) * op_dollar(z2, 3)) + (op_dollar(x1, 2) * (op_dollar(y2, 3) * op_dollar(z1, 1)) + (op_dollar(x2, 3) * (op_dollar(y1, 1) * op_dollar(z1, 2)) - op_dollar(x1, 1) * (op_dollar(y2, 3) * op_dollar(z1, 2)) - op_dollar(x1, 2) * (op_dollar(y1, 1) * op_dollar(z2, 3)) - op_dollar(x2, 3) * (op_dollar(y1, 2) * op_dollar(z1, 1))))) / d)), det(vector([x1, y1, z1])))"), t1682))
 }
-
-///|
-let matrix_by_cramer_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("MATRIX_BY_CRAMER")
 
 ///|
 /// `MATRIX_BY_CRAMER`
 pub fn matrix_by_cramer() -> @kernel.Thm {
-  matrix_by_cramer_c.get()
+  thm_store.get("MATRIX_BY_CRAMER")
 }
 
 ///|
@@ -3374,160 +3215,130 @@ pub fn congruent_faces_tac(x1696 : @kernel.Thm) -> @tactics.Tactic raise {
 /// TETRAHEDRON_CONGRUENT_EDGES
 fn step_77() -> Unit raise {
   let t1718 = congruent_edges_tac(tetrahedron_edges())
-  tetrahedron_congruent_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_tetrahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_tetrahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1718))
+  thm_store.set("TETRAHEDRON_CONGRUENT_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_tetrahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_tetrahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1718))
 }
-
-///|
-let tetrahedron_congruent_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_CONGRUENT_EDGES")
 
 ///|
 /// `TETRAHEDRON_CONGRUENT_EDGES`
 pub fn tetrahedron_congruent_edges() -> @kernel.Thm {
-  tetrahedron_congruent_edges_c.get()
+  thm_store.get("TETRAHEDRON_CONGRUENT_EDGES")
 }
 
 ///|
 /// TETRAHEDRON_CONGRUENT_FACETS
 fn step_78() -> Unit raise {
   let t1719 = congruent_faces_tac(tetrahedron_facets())
-  tetrahedron_congruent_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_tetrahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_tetrahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1719))
+  thm_store.set("TETRAHEDRON_CONGRUENT_FACETS", @tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_tetrahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_tetrahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1719))
 }
-
-///|
-let tetrahedron_congruent_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TETRAHEDRON_CONGRUENT_FACETS")
 
 ///|
 /// `TETRAHEDRON_CONGRUENT_FACETS`
 pub fn tetrahedron_congruent_facets() -> @kernel.Thm {
-  tetrahedron_congruent_facets_c.get()
+  thm_store.get("TETRAHEDRON_CONGRUENT_FACETS")
 }
 
 ///|
 /// CUBE_CONGRUENT_EDGES
 fn step_79() -> Unit raise {
   let t1720 = congruent_edges_tac(cube_edges())
-  cube_congruent_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_cube) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_cube) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1720))
+  thm_store.set("CUBE_CONGRUENT_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_cube) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_cube) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1720))
 }
-
-///|
-let cube_congruent_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_CONGRUENT_EDGES")
 
 ///|
 /// `CUBE_CONGRUENT_EDGES`
 pub fn cube_congruent_edges() -> @kernel.Thm {
-  cube_congruent_edges_c.get()
+  thm_store.get("CUBE_CONGRUENT_EDGES")
 }
 
 ///|
 /// CUBE_CONGRUENT_FACETS
 fn step_80() -> Unit raise {
   let t1721 = congruent_faces_tac(cube_facets())
-  cube_congruent_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_cube) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_cube) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1721))
+  thm_store.set("CUBE_CONGRUENT_FACETS", @tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_cube) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_cube) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1721))
 }
-
-///|
-let cube_congruent_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CUBE_CONGRUENT_FACETS")
 
 ///|
 /// `CUBE_CONGRUENT_FACETS`
 pub fn cube_congruent_facets() -> @kernel.Thm {
-  cube_congruent_facets_c.get()
+  thm_store.get("CUBE_CONGRUENT_FACETS")
 }
 
 ///|
 /// OCTAHEDRON_CONGRUENT_EDGES
 fn step_81() -> Unit raise {
   let t1722 = congruent_edges_tac(octahedron_edges())
-  octahedron_congruent_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_octahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_octahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1722))
+  thm_store.set("OCTAHEDRON_CONGRUENT_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_octahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_octahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1722))
 }
-
-///|
-let octahedron_congruent_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_CONGRUENT_EDGES")
 
 ///|
 /// `OCTAHEDRON_CONGRUENT_EDGES`
 pub fn octahedron_congruent_edges() -> @kernel.Thm {
-  octahedron_congruent_edges_c.get()
+  thm_store.get("OCTAHEDRON_CONGRUENT_EDGES")
 }
 
 ///|
 /// OCTAHEDRON_CONGRUENT_FACETS
 fn step_82() -> Unit raise {
   let t1723 = congruent_faces_tac(octahedron_facets())
-  octahedron_congruent_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_octahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_octahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1723))
+  thm_store.set("OCTAHEDRON_CONGRUENT_FACETS", @tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_octahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_octahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1723))
 }
-
-///|
-let octahedron_congruent_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("OCTAHEDRON_CONGRUENT_FACETS")
 
 ///|
 /// `OCTAHEDRON_CONGRUENT_FACETS`
 pub fn octahedron_congruent_facets() -> @kernel.Thm {
-  octahedron_congruent_facets_c.get()
+  thm_store.get("OCTAHEDRON_CONGRUENT_FACETS")
 }
 
 ///|
 /// DODECAHEDRON_CONGRUENT_EDGES
 fn step_83() -> Unit raise {
   let t1724 = congruent_edges_tac(dodecahedron_edges())
-  dodecahedron_congruent_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_dodecahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_dodecahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1724))
+  thm_store.set("DODECAHEDRON_CONGRUENT_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_dodecahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_dodecahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1724))
 }
-
-///|
-let dodecahedron_congruent_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_CONGRUENT_EDGES")
 
 ///|
 /// `DODECAHEDRON_CONGRUENT_EDGES`
 pub fn dodecahedron_congruent_edges() -> @kernel.Thm {
-  dodecahedron_congruent_edges_c.get()
+  thm_store.get("DODECAHEDRON_CONGRUENT_EDGES")
 }
 
 ///|
 /// DODECAHEDRON_CONGRUENT_FACETS
 fn step_84() -> Unit raise {
   let t1725 = congruent_faces_tac(dodecahedron_facets())
-  dodecahedron_congruent_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_dodecahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_dodecahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1725))
+  thm_store.set("DODECAHEDRON_CONGRUENT_FACETS", @tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_dodecahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_dodecahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1725))
 }
-
-///|
-let dodecahedron_congruent_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DODECAHEDRON_CONGRUENT_FACETS")
 
 ///|
 /// `DODECAHEDRON_CONGRUENT_FACETS`
 pub fn dodecahedron_congruent_facets() -> @kernel.Thm {
-  dodecahedron_congruent_facets_c.get()
+  thm_store.get("DODECAHEDRON_CONGRUENT_FACETS")
 }
 
 ///|
 /// ICOSAHEDRON_CONGRUENT_EDGES
 fn step_85() -> Unit raise {
   let t1726 = congruent_edges_tac(icosahedron_edges())
-  icosahedron_congruent_edges_c.set(@tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_icosahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_icosahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1726))
+  thm_store.set("ICOSAHEDRON_CONGRUENT_EDGES", @tactics.prove(@term_syntax.parse_term("∀ e1 : (Cart[Real, 3]) -> Bool, ∀ e2 : (Cart[Real, 3]) -> Bool, face_of(e1, std_icosahedron) && aff_dim(e1) == int_of_num(1) && face_of(e2, std_icosahedron) && aff_dim(e2) == int_of_num(1) → congruent(e1, e2)"), t1726))
 }
-
-///|
-let icosahedron_congruent_edges_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_CONGRUENT_EDGES")
 
 ///|
 /// `ICOSAHEDRON_CONGRUENT_EDGES`
 pub fn icosahedron_congruent_edges() -> @kernel.Thm {
-  icosahedron_congruent_edges_c.get()
+  thm_store.get("ICOSAHEDRON_CONGRUENT_EDGES")
 }
 
 ///|
 /// ICOSAHEDRON_CONGRUENT_FACETS
 fn step_86() -> Unit raise {
   let t1727 = congruent_faces_tac(icosahedron_facets())
-  icosahedron_congruent_facets_c.set(@tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_icosahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_icosahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1727))
+  thm_store.set("ICOSAHEDRON_CONGRUENT_FACETS", @tactics.prove(@term_syntax.parse_term("∀ f1 : (Cart[Real, 3]) -> Bool, ∀ f2 : (Cart[Real, 3]) -> Bool, face_of(f1, std_icosahedron) && aff_dim(f1) == int_of_num(2) && face_of(f2, std_icosahedron) && aff_dim(f2) == int_of_num(2) → congruent(f1, f2)"), t1727))
 }
-
-///|
-let icosahedron_congruent_facets_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ICOSAHEDRON_CONGRUENT_FACETS")
 
 ///|
 /// `ICOSAHEDRON_CONGRUENT_FACETS`
 pub fn icosahedron_congruent_facets() -> @kernel.Thm {
-  icosahedron_congruent_facets_c.get()
+  thm_store.get("ICOSAHEDRON_CONGRUENT_FACETS")
 }
 
 ///|

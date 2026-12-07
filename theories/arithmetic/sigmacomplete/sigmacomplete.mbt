@@ -1,90 +1,66 @@
 // Translated from upstream Arithmetic/sigmacomplete.ml; edit this file directly.
 
 ///|
-/// robinson
-fn step_1() -> Unit raise {
-  robinson_c.set(@pair.new_definition(@term_syntax.parse_term("(robinson : Form) == op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_minus_minus_gt(op_eq_eq_eq(Suc(V(0)), Suc(V(1))), op_eq_eq_eq(V(0), V(1))))), op_amp_amp(op_bang_bang(1, op_lt_minus_gt(Not(op_eq_eq_eq(V(1), Z)), op_q_q(0, op_eq_eq_eq(V(1), Suc(V(0)))))), op_amp_amp(op_bang_bang(1, op_eq_eq_eq(op_plus_plus(Z, V(1)), V(1))), op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_eq_eq_eq(op_plus_plus(Suc(V(0)), V(1)), Suc(op_plus_plus(V(0), V(1)))))), op_amp_amp(op_bang_bang(1, op_eq_eq_eq(op_star_star(Z, V(1)), Z)), op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_eq_eq_eq(op_star_star(Suc(V(0)), V(1)), op_plus_plus(V(1), op_star_star(V(0), V(1)))))), op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_lt_minus_gt(op_lt_lt_eq(V(0), V(1)), op_q_q(2, op_eq_eq_eq(op_plus_plus(V(0), V(2)), V(1)))))), op_bang_bang(0, op_bang_bang(1, op_lt_minus_gt(op_lt_lt(V(0), V(1)), op_lt_lt_eq(Suc(V(0)), V(1))))))))))))")))
-}
+let thm_store : @theory.Store = @theory.store("Arithmetic/sigmacomplete")
 
 ///|
-let robinson_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("robinson")
+/// robinson
+fn step_1() -> Unit raise {
+  thm_store.set("robinson", @pair.new_definition(@term_syntax.parse_term("(robinson : Form) == op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_minus_minus_gt(op_eq_eq_eq(Suc(V(0)), Suc(V(1))), op_eq_eq_eq(V(0), V(1))))), op_amp_amp(op_bang_bang(1, op_lt_minus_gt(Not(op_eq_eq_eq(V(1), Z)), op_q_q(0, op_eq_eq_eq(V(1), Suc(V(0)))))), op_amp_amp(op_bang_bang(1, op_eq_eq_eq(op_plus_plus(Z, V(1)), V(1))), op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_eq_eq_eq(op_plus_plus(Suc(V(0)), V(1)), Suc(op_plus_plus(V(0), V(1)))))), op_amp_amp(op_bang_bang(1, op_eq_eq_eq(op_star_star(Z, V(1)), Z)), op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_eq_eq_eq(op_star_star(Suc(V(0)), V(1)), op_plus_plus(V(1), op_star_star(V(0), V(1)))))), op_amp_amp(op_bang_bang(0, op_bang_bang(1, op_lt_minus_gt(op_lt_lt_eq(V(0), V(1)), op_q_q(2, op_eq_eq_eq(op_plus_plus(V(0), V(2)), V(1)))))), op_bang_bang(0, op_bang_bang(1, op_lt_minus_gt(op_lt_lt(V(0), V(1)), op_lt_lt_eq(Suc(V(0)), V(1))))))))))))")))
+}
 
 ///|
 /// `robinson`
 pub fn robinson() -> @kernel.Thm {
-  robinson_c.get()
+  thm_store.get("robinson")
 }
-
-///|
-let suc_inj_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("suc_inj")
 
 ///|
 /// `suc_inj`
 pub fn suc_inj() -> @kernel.Thm {
-  suc_inj_c.get()
+  thm_store.get("suc_inj")
 }
-
-///|
-let num_cases_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_cases")
 
 ///|
 /// `num_cases`
 pub fn num_cases() -> @kernel.Thm {
-  num_cases_c.get()
+  thm_store.get("num_cases")
 }
-
-///|
-let add_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_0")
 
 ///|
 /// `add_0`
 pub fn add_0() -> @kernel.Thm {
-  add_0_c.get()
+  thm_store.get("add_0")
 }
-
-///|
-let add_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_suc")
 
 ///|
 /// `add_suc`
 pub fn add_suc() -> @kernel.Thm {
-  add_suc_c.get()
+  thm_store.get("add_suc")
 }
-
-///|
-let mul_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_0")
 
 ///|
 /// `mul_0`
 pub fn mul_0() -> @kernel.Thm {
-  mul_0_c.get()
+  thm_store.get("mul_0")
 }
-
-///|
-let mul_suc_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_suc")
 
 ///|
 /// `mul_suc`
 pub fn mul_suc() -> @kernel.Thm {
-  mul_suc_c.get()
+  thm_store.get("mul_suc")
 }
-
-///|
-let le_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("le_def")
 
 ///|
 /// `le_def`
 pub fn le_def() -> @kernel.Thm {
-  le_def_c.get()
+  thm_store.get("le_def")
 }
-
-///|
-let lt_def_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lt_def")
 
 ///|
 /// `lt_def`
 pub fn lt_def() -> @kernel.Thm {
-  lt_def_c.get()
+  thm_store.get("lt_def")
 }
 
 ///|
@@ -100,14 +76,14 @@ fn step_2() -> Unit raise {
   }, @list.List([robinson()]))(t5)
   match @bool.conjuncts_rule(@simp.rewrite_rule(@list.List([@derived.meta_and()]))(t6)) {
     More(suc_inj, tail=More(num_cases, tail=More(add_0, tail=More(add_suc, tail=More(mul_0, tail=More(mul_suc, tail=More(le_def, tail=More(lt_def, tail=Empty)))))))) => {
-      suc_inj_c.set(suc_inj)
-      num_cases_c.set(num_cases)
-      add_0_c.set(add_0)
-      add_suc_c.set(add_suc)
-      mul_0_c.set(mul_0)
-      mul_suc_c.set(mul_suc)
-      le_def_c.set(le_def)
-      lt_def_c.set(lt_def)
+      thm_store.set("suc_inj", suc_inj)
+      thm_store.set("num_cases", num_cases)
+      thm_store.set("add_0", add_0)
+      thm_store.set("add_suc", add_suc)
+      thm_store.set("mul_0", mul_0)
+      thm_store.set("mul_suc", mul_suc)
+      thm_store.set("le_def", le_def)
+      thm_store.set("lt_def", lt_def)
       ()
     }
     _ => raise @lib.MatchFailure("tscript.ml:20:4")
@@ -119,16 +95,13 @@ fn step_2() -> Unit raise {
 fn step_3() -> Unit raise {
   let t7 = @term_syntax.parse_term("(t : Term)")
   let t8 = @simp.rewrite_tac(@list.List([@derived.specl_rule(@list.List([@term_syntax.parse_term("(s : Term)"), t7]), suc_inj())]))
-  suc_inj_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_eq_eq_eq(Suc(s), Suc(t)), op_eq_eq_eq(s, t)))"), t8))
+  thm_store.set("suc_inj'", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_eq_eq_eq(Suc(s), Suc(t)), op_eq_eq_eq(s, t)))"), t8))
 }
-
-///|
-let suc_inj_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("suc_inj'")
 
 ///|
 /// `suc_inj'`
 pub fn suc_inj_p() -> @kernel.Thm {
-  suc_inj_p_c.get()
+  thm_store.get("suc_inj'")
 }
 
 ///|
@@ -168,32 +141,26 @@ fn step_4() -> Unit raise {
   let t9 = @drule.match_mp(@derived.spec())(num_cases())
   let t10 = @tactics.mp_tac(@bool.spec(@term_syntax.parse_term("(t : Term)"), t9))
   let t40 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t10), t11), t12), t13), t14), t15), @pair.let_tac), t16), t20), t39)
-  num_cases_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, ∀ z : Num, !IN(z, FVT(t)) → op_bar_minus_minus({robinson}, op_lt_minus_gt(Not(op_eq_eq_eq(t, Z)), op_q_q(z, op_eq_eq_eq(t, Suc(V(z))))))"), t40))
+  thm_store.set("num_cases'", @tactics.prove(@term_syntax.parse_term("∀ t : Term, ∀ z : Num, !IN(z, FVT(t)) → op_bar_minus_minus({robinson}, op_lt_minus_gt(Not(op_eq_eq_eq(t, Z)), op_q_q(z, op_eq_eq_eq(t, Suc(V(z))))))"), t40))
 }
-
-///|
-let num_cases_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_cases'")
 
 ///|
 /// `num_cases'`
 pub fn num_cases_p() -> @kernel.Thm {
-  num_cases_p_c.get()
+  thm_store.get("num_cases'")
 }
 
 ///|
 /// add_0'
 fn step_5() -> Unit raise {
   let t41 = @simp.rewrite_tac(@list.List([@derived.spec_rule(@term_syntax.parse_term("(t : Term)"), add_0())]))
-  add_0_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(Z, t), t))"), t41))
+  thm_store.set("add_0'", @tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(Z, t), t))"), t41))
 }
-
-///|
-let add_0_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_0'")
 
 ///|
 /// `add_0'`
 pub fn add_0_p() -> @kernel.Thm {
-  add_0_p_c.get()
+  thm_store.get("add_0'")
 }
 
 ///|
@@ -201,32 +168,26 @@ pub fn add_0_p() -> @kernel.Thm {
 fn step_6() -> Unit raise {
   let t42 = @term_syntax.parse_term("(t : Term)")
   let t43 = @simp.rewrite_tac(@list.List([@derived.specl_rule(@list.List([@term_syntax.parse_term("(s : Term)"), t42]), add_suc())]))
-  add_suc_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(Suc(s), t), Suc(op_plus_plus(s, t))))"), t43))
+  thm_store.set("add_suc'", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(Suc(s), t), Suc(op_plus_plus(s, t))))"), t43))
 }
-
-///|
-let add_suc_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_suc'")
 
 ///|
 /// `add_suc'`
 pub fn add_suc_p() -> @kernel.Thm {
-  add_suc_p_c.get()
+  thm_store.get("add_suc'")
 }
 
 ///|
 /// mul_0'
 fn step_7() -> Unit raise {
   let t44 = @simp.rewrite_tac(@list.List([@derived.spec_rule(@term_syntax.parse_term("(t : Term)"), mul_0())]))
-  mul_0_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_star_star(Z, t), Z))"), t44))
+  thm_store.set("mul_0'", @tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_star_star(Z, t), Z))"), t44))
 }
-
-///|
-let mul_0_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_0'")
 
 ///|
 /// `mul_0'`
 pub fn mul_0_p() -> @kernel.Thm {
-  mul_0_p_c.get()
+  thm_store.get("mul_0'")
 }
 
 ///|
@@ -234,16 +195,13 @@ pub fn mul_0_p() -> @kernel.Thm {
 fn step_8() -> Unit raise {
   let t45 = @term_syntax.parse_term("(t : Term)")
   let t46 = @simp.rewrite_tac(@list.List([@derived.specl_rule(@list.List([@term_syntax.parse_term("(s : Term)"), t45]), mul_suc())]))
-  mul_suc_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_star_star(Suc(s), t), op_plus_plus(t, op_star_star(s, t))))"), t46))
+  thm_store.set("mul_suc'", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_star_star(Suc(s), t), op_plus_plus(t, op_star_star(s, t))))"), t46))
 }
-
-///|
-let mul_suc_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("mul_suc'")
 
 ///|
 /// `mul_suc'`
 pub fn mul_suc_p() -> @kernel.Thm {
-  mul_suc_p_c.get()
+  thm_store.get("mul_suc'")
 }
 
 ///|
@@ -251,16 +209,13 @@ pub fn mul_suc_p() -> @kernel.Thm {
 fn step_9() -> Unit raise {
   let t47 = @term_syntax.parse_term("(t : Term)")
   let t48 = @simp.rewrite_tac(@list.List([@derived.specl_rule(@list.List([@term_syntax.parse_term("(s : Term)"), t47]), lt_def())]))
-  lt_def_p_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt(s, t), op_lt_lt_eq(Suc(s), t)))"), t48))
+  thm_store.set("lt_def'", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt(s, t), op_lt_lt_eq(Suc(s), t)))"), t48))
 }
-
-///|
-let lt_def_p_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("lt_def'")
 
 ///|
 /// `lt_def'`
 pub fn lt_def_p() -> @kernel.Thm {
-  lt_def_p_c.get()
+  thm_store.get("lt_def'")
 }
 
 ///|
@@ -268,16 +223,13 @@ pub fn lt_def_p() -> @kernel.Thm {
 fn step_10() -> Unit raise {
   let t49 = @meson.asm_meson_tac(@list.List([add_0_p(), add_suc_p(), @derived.axiom_funcong(), @derived.eq_trans(), @derived.modusponens()]))
   let t50 = @tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.add_clauses(), @fol.numeral()]))), t49)
-  sigma1_complete_add_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(numeral(m), numeral(n)), numeral(m + n)))"), t50))
+  thm_store.set("SIGMA1_COMPLETE_ADD", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(numeral(m), numeral(n)), numeral(m + n)))"), t50))
 }
-
-///|
-let sigma1_complete_add_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA1_COMPLETE_ADD")
 
 ///|
 /// `SIGMA1_COMPLETE_ADD`
 pub fn sigma1_complete_add() -> @kernel.Thm {
-  sigma1_complete_add_c.get()
+  thm_store.get("SIGMA1_COMPLETE_ADD")
 }
 
 ///|
@@ -289,16 +241,13 @@ fn step_11() -> Unit raise {
   let t52 = @tactics.match_mp_tac(@derived.eq_trans_rule())
   let t51 = @list.List([@meson.asm_meson_tac(@list.List([mul_0_p()])), @tactics.all_tac])
   let t56 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@arith.add_clauses(), @arith.mult_clauses(), @fol.numeral()]))), t51), @tactics.gen_tac), t52), t53), @tactics.conj_tac), t55)
-  sigma1_complete_mul_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_star_star(numeral(m), numeral(n)), numeral(m * n)))"), t56))
+  thm_store.set("SIGMA1_COMPLETE_MUL", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_star_star(numeral(m), numeral(n)), numeral(m * n)))"), t56))
 }
-
-///|
-let sigma1_complete_mul_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA1_COMPLETE_MUL")
 
 ///|
 /// `SIGMA1_COMPLETE_MUL`
 pub fn sigma1_complete_mul() -> @kernel.Thm {
-  sigma1_complete_mul_c.get()
+  thm_store.get("SIGMA1_COMPLETE_MUL")
 }
 
 ///|
@@ -329,16 +278,13 @@ fn step_12() -> Unit raise {
   })), t63), t64), @tactics.all_tac])
   let t58 = @simp.rewrite_tac(@list.List([@fol.termval(), @fol.fvt(), @sets.not_insert_empty()]))
   let t76 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.match_mp_tac(@fol.term_induct())), t58), @tactics.conj_tac), t65), t66), t67), t68), t72), t73), t74), t75)
-  sigma1_complete_term_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Num, ∀ t : Term, ∀ n : Num, FVT(t) == {} && termval(v, t) == n → op_bar_minus_minus({robinson}, op_eq_eq_eq(t, numeral(n)))"), t76))
+  thm_store.set("SIGMA1_COMPLETE_TERM", @tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Num, ∀ t : Term, ∀ n : Num, FVT(t) == {} && termval(v, t) == n → op_bar_minus_minus({robinson}, op_eq_eq_eq(t, numeral(n)))"), t76))
 }
-
-///|
-let sigma1_complete_term_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMA1_COMPLETE_TERM")
 
 ///|
 /// `SIGMA1_COMPLETE_TERM`
 pub fn sigma1_complete_term() -> @kernel.Thm {
-  sigma1_complete_term_c.get()
+  thm_store.get("SIGMA1_COMPLETE_TERM")
 }
 
 ///|
@@ -347,7 +293,7 @@ fn step_13() -> Unit raise {
   let lemma0 = @meson.meson(@list.List([@derived.imp_refl(), @derived.imp_swap(), @derived.modusponens(), @derived.axiom_doubleneg()]), @term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ p : Form, op_bar_minus_minus(A, op_minus_minus_gt(op_minus_minus_gt(p, False), False)) == op_bar_minus_minus(A, p)"))
   let lemma1 = @meson.meson(@list.List([@derived.iff_imp1(), @derived.iff_imp2(), @derived.modusponens(), @derived.imp_trans()]), @term_syntax.parse_term("op_bar_minus_minus((A : (Form) -> Bool), op_lt_minus_gt((p : Form), (q : Form))) → op_bar_minus_minus(A, p) == op_bar_minus_minus(A, q) && op_bar_minus_minus(A, op_minus_minus_gt(p, False)) == op_bar_minus_minus(A, op_minus_minus_gt(q, False))"))
   let t79 = @drule.match_mp(lemma1)
-  canonize_clauses_c.set(@lib.itlist(fn(x81 : @kernel.Thm, x82 : @kernel.Thm) -> @kernel.Thm raise {
+  thm_store.set("canonize_clauses", @lib.itlist(fn(x81 : @kernel.Thm, x82 : @kernel.Thm) -> @kernel.Thm raise {
     (fn(x80 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) raise {
       (fn(x77 : @kernel.Thm) -> ((@kernel.Thm) -> @kernel.Thm raise) {
         fn(x78 : @kernel.Thm) -> @kernel.Thm raise {
@@ -359,42 +305,33 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let canonize_clauses_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("canonize_clauses")
-
-///|
 /// `canonize_clauses`
 pub fn canonize_clauses() -> @kernel.Thm {
-  canonize_clauses_c.get()
+  thm_store.get("canonize_clauses")
 }
 
 ///|
 /// false_imp
 fn step_14() -> Unit raise {
-  false_imp_c.set(@meson.meson(@list.List([@derived.imp_truefalse(), @derived.modusponens()]), @term_syntax.parse_term("op_bar_minus_minus((A : (Form) -> Bool), (p : Form)) && op_bar_minus_minus(A, op_minus_minus_gt((q : Form), False)) → op_bar_minus_minus(A, op_minus_minus_gt(op_minus_minus_gt(p, q), False))")))
+  thm_store.set("false_imp", @meson.meson(@list.List([@derived.imp_truefalse(), @derived.modusponens()]), @term_syntax.parse_term("op_bar_minus_minus((A : (Form) -> Bool), (p : Form)) && op_bar_minus_minus(A, op_minus_minus_gt((q : Form), False)) → op_bar_minus_minus(A, op_minus_minus_gt(op_minus_minus_gt(p, q), False))")))
 }
-
-///|
-let false_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("false_imp")
 
 ///|
 /// `false_imp`
 pub fn false_imp() -> @kernel.Thm {
-  false_imp_c.get()
+  thm_store.get("false_imp")
 }
 
 ///|
 /// true_imp
 fn step_15() -> Unit raise {
-  true_imp_c.set(@meson.meson(@list.List([@derived.axiom_addimp(), @derived.modusponens(), @derived.ex_falso(), @derived.imp_trans()]), @term_syntax.parse_term("op_bar_minus_minus((A : (Form) -> Bool), op_minus_minus_gt((p : Form), False)) || op_bar_minus_minus(A, (q : Form)) → op_bar_minus_minus(A, op_minus_minus_gt(p, q))")))
+  thm_store.set("true_imp", @meson.meson(@list.List([@derived.axiom_addimp(), @derived.modusponens(), @derived.ex_falso(), @derived.imp_trans()]), @term_syntax.parse_term("op_bar_minus_minus((A : (Form) -> Bool), op_minus_minus_gt((p : Form), False)) || op_bar_minus_minus(A, (q : Form)) → op_bar_minus_minus(A, op_minus_minus_gt(p, q))")))
 }
-
-///|
-let true_imp_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("true_imp")
 
 ///|
 /// `true_imp`
 pub fn true_imp() -> @kernel.Thm {
-  true_imp_c.get()
+  thm_store.get("true_imp")
 }
 
 ///|
@@ -419,16 +356,13 @@ pub fn canonize_tac(x : @tactics.Goal) -> @tactics.Goalstate raise {
 /// suc_inj_eq
 fn step_17() -> Unit raise {
   let t86 = @meson.meson_tac(@list.List([suc_inj_p(), @derived.axiom_funcong(), @derived.imp_antisym()]))
-  suc_inj_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_eq_eq_eq(Suc(s), Suc(t)), op_eq_eq_eq(s, t)))"), t86))
+  thm_store.set("suc_inj_eq", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_eq_eq_eq(Suc(s), Suc(t)), op_eq_eq_eq(s, t)))"), t86))
 }
-
-///|
-let suc_inj_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("suc_inj_eq")
 
 ///|
 /// `suc_inj_eq`
 pub fn suc_inj_eq() -> @kernel.Thm {
-  suc_inj_eq_c.get()
+  thm_store.get("suc_inj_eq")
 }
 
 ///|
@@ -454,16 +388,13 @@ fn step_18() -> Unit raise {
   let t90 = @simp.rewrite_tac(@list.List([@lib.itlist(@derived.spec_rule, @list.List([@term_syntax.parse_term("Suc(V(1))"), t89]), le_def())]))
   let t88 = @term_syntax.parse_term("op_q_q(2, op_eq_eq_eq(op_plus_plus(Suc(V(0)), V(2)), Suc(V(1))))")
   let t105 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac((x87 : (@list.List[(String, @kernel.Thm)], @kernel.Term)) => @derived.gens_tac(@list.List([0L, 1L]), x87), @tactics.trans_tac(@derived.iff_trans())(t88)), t90), t92), t96), t98), t99), t101), t102), t103), t104)
-  suc_le_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt_eq(Suc(s), Suc(t)), op_lt_lt_eq(s, t)))"), t105))
+  thm_store.set("suc_le_eq", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt_eq(Suc(s), Suc(t)), op_lt_lt_eq(s, t)))"), t105))
 }
-
-///|
-let suc_le_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("suc_le_eq")
 
 ///|
 /// `suc_le_eq`
 pub fn suc_le_eq() -> @kernel.Thm {
-  suc_le_eq_c.get()
+  thm_store.get("suc_le_eq")
 }
 
 ///|
@@ -474,32 +405,26 @@ fn step_19() -> Unit raise {
   let t106 = @term_syntax.parse_term("op_lt_lt_eq(Suc((s : Term)), Suc((t : Term)))")
   let t107 = @tactics.trans_tac(@derived.iff_trans())(t106)
   let t110 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t107), t108), t109)
-  le_iff_lt_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt_eq(s, t), op_lt_lt(s, Suc(t))))"), t110))
+  thm_store.set("le_iff_lt", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt_eq(s, t), op_lt_lt(s, Suc(t))))"), t110))
 }
-
-///|
-let le_iff_lt_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("le_iff_lt")
 
 ///|
 /// `le_iff_lt`
 pub fn le_iff_lt() -> @kernel.Thm {
-  le_iff_lt_c.get()
+  thm_store.get("le_iff_lt")
 }
 
 ///|
 /// suc_lt_eq
 fn step_20() -> Unit raise {
   let t111 = @meson.meson_tac(@list.List([@derived.iff_sym(), @derived.iff_trans(), le_iff_lt(), lt_def_p()]))
-  suc_lt_eq_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt(Suc(s), Suc(t)), op_lt_lt(s, t)))"), t111))
+  thm_store.set("suc_lt_eq", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, op_bar_minus_minus({robinson}, op_lt_minus_gt(op_lt_lt(Suc(s), Suc(t)), op_lt_lt(s, t)))"), t111))
 }
-
-///|
-let suc_lt_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("suc_lt_eq")
 
 ///|
 /// `suc_lt_eq`
 pub fn suc_lt_eq() -> @kernel.Thm {
-  suc_lt_eq_c.get()
+  thm_store.get("suc_lt_eq")
 }
 
 ///|
@@ -524,16 +449,13 @@ fn step_21() -> Unit raise {
     }
   })
   let t126 = @tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@derived.gen_tac(1L), t115), t116), t120), t125)
-  not_suc_eq_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_eq_eq_eq(Suc(t), Z), False))"), t126))
+  thm_store.set("not_suc_eq_0", @tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_eq_eq_eq(Suc(t), Z), False))"), t126))
 }
-
-///|
-let not_suc_eq_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("not_suc_eq_0")
 
 ///|
 /// `not_suc_eq_0`
 pub fn not_suc_eq_0() -> @kernel.Thm {
-  not_suc_eq_0_c.get()
+  thm_store.get("not_suc_eq_0")
 }
 
 ///|
@@ -576,32 +498,26 @@ fn step_22() -> Unit raise {
     }
   })
   let t157 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.x_gen_tac(@term_syntax.parse_term("(s : Term)")), t130), t137), t138), t142), t146), t147), t148), t149), t151), t152), t153), t154), t155), t156)
-  not_suc_le_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt_eq(Suc(t), Z), False))"), t157))
+  thm_store.set("not_suc_le_0", @tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt_eq(Suc(t), Z), False))"), t157))
 }
-
-///|
-let not_suc_le_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("not_suc_le_0")
 
 ///|
 /// `not_suc_le_0`
 pub fn not_suc_le_0() -> @kernel.Thm {
-  not_suc_le_0_c.get()
+  thm_store.get("not_suc_le_0")
 }
 
 ///|
 /// not_lt_0
 fn step_23() -> Unit raise {
   let t158 = @meson.meson_tac(@list.List([not_suc_le_0(), lt_def_p(), @derived.imp_trans(), @derived.iff_imp1()]))
-  not_lt_0_c.set(@tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt(t, Z), False))"), t158))
+  thm_store.set("not_lt_0", @tactics.prove(@term_syntax.parse_term("∀ t : Term, op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt(t, Z), False))"), t158))
 }
-
-///|
-let not_lt_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("not_lt_0")
 
 ///|
 /// `not_lt_0`
 pub fn not_lt_0() -> @kernel.Thm {
-  not_lt_0_c.get()
+  thm_store.get("not_lt_0")
 }
 
 ///|
@@ -610,16 +526,13 @@ fn step_24() -> Unit raise {
   let t160 = @simp.rewrite_tac(@list.List([@fol.numeral(), @arith.add_clauses()]))
   let t159 = @term_syntax.parse_term("0")
   let t161 = @tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.mp_tac(@bool.ispecl(@list.List([@term_syntax.parse_term("(n : Num)"), t159]), sigma1_complete_add()))), t160)
-  add_0_right_c.set(@tactics.prove(@term_syntax.parse_term("∀ n : Num, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(numeral(n), Z), numeral(n)))"), t161))
+  thm_store.set("add_0_right", @tactics.prove(@term_syntax.parse_term("∀ n : Num, op_bar_minus_minus({robinson}, op_eq_eq_eq(op_plus_plus(numeral(n), Z), numeral(n)))"), t161))
 }
-
-///|
-let add_0_right_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("add_0_right")
 
 ///|
 /// `add_0_right`
 pub fn add_0_right() -> @kernel.Thm {
-  add_0_right_c.get()
+  thm_store.get("add_0_right")
 }
 
 ///|
@@ -633,16 +546,13 @@ fn step_25() -> Unit raise {
   let t163 = @simp.rewrite_tac(@list.List([]))
   let t162 = @tactics.match_mp_tac(@arith.wlog_lt())
   let t169 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.once_rewrite_tac(@list.List([@theorems.swap_forall_thm()])), t162), t163), @tactics.conj_tac), t164), t165), @nums.induct_tac), t166), @nums.induct_tac), t167), t168)
-  atom_eq_false_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !(m == n) → op_bar_minus_minus({robinson}, op_minus_minus_gt(op_eq_eq_eq(numeral(m), numeral(n)), False))"), t169))
+  thm_store.set("ATOM_EQ_FALSE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, !(m == n) → op_bar_minus_minus({robinson}, op_minus_minus_gt(op_eq_eq_eq(numeral(m), numeral(n)), False))"), t169))
 }
-
-///|
-let atom_eq_false_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ATOM_EQ_FALSE")
 
 ///|
 /// `ATOM_EQ_FALSE`
 pub fn atom_eq_false() -> @kernel.Thm {
-  atom_eq_false_c.get()
+  thm_store.get("ATOM_EQ_FALSE")
 }
 
 ///|
@@ -651,16 +561,13 @@ fn step_26() -> Unit raise {
   let t171 = @meson.asm_meson_tac(@list.List([suc_le_eq(), @derived.imp_trans(), @derived.iff_imp1(), @derived.iff_imp2()]))
   let t170 = @simp.rewrite_tac(@list.List([@fol.numeral(), not_suc_le_0(), @arith.lt_suc()]))
   let t172 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@nums.induct_tac, @simp.rewrite_tac(@list.List([@bool.conjunct1(@arith.lt())]))), @nums.induct_tac), t170), t171)
-  atom_le_false_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, n < m → op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt_eq(numeral(m), numeral(n)), False))"), t172))
+  thm_store.set("ATOM_LE_FALSE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, n < m → op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt_eq(numeral(m), numeral(n)), False))"), t172))
 }
-
-///|
-let atom_le_false_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ATOM_LE_FALSE")
 
 ///|
 /// `ATOM_LE_FALSE`
 pub fn atom_le_false() -> @kernel.Thm {
-  atom_le_false_c.get()
+  thm_store.get("ATOM_LE_FALSE")
 }
 
 ///|
@@ -679,32 +586,26 @@ fn step_27() -> Unit raise {
   })
   let t173 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.lt_suc_le())]))
   let t182 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t173), t179), t180), t181)
-  atom_lt_false_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, n <= m → op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt(numeral(m), numeral(n)), False))"), t182))
+  thm_store.set("ATOM_LT_FALSE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, n <= m → op_bar_minus_minus({robinson}, op_minus_minus_gt(op_lt_lt(numeral(m), numeral(n)), False))"), t182))
 }
-
-///|
-let atom_lt_false_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ATOM_LT_FALSE")
 
 ///|
 /// `ATOM_LT_FALSE`
 pub fn atom_lt_false() -> @kernel.Thm {
-  atom_lt_false_c.get()
+  thm_store.get("ATOM_LT_FALSE")
 }
 
 ///|
 /// ATOM_EQ_TRUE
 fn step_28() -> Unit raise {
   let t183 = @meson.meson_tac(@list.List([@derived.axiom_eqrefl()]))
-  atom_eq_true_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m == n → op_bar_minus_minus({robinson}, op_eq_eq_eq(numeral(m), numeral(n)))"), t183))
+  thm_store.set("ATOM_EQ_TRUE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m == n → op_bar_minus_minus({robinson}, op_eq_eq_eq(numeral(m), numeral(n)))"), t183))
 }
-
-///|
-let atom_eq_true_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ATOM_EQ_TRUE")
 
 ///|
 /// `ATOM_EQ_TRUE`
 pub fn atom_eq_true() -> @kernel.Thm {
-  atom_eq_true_c.get()
+  thm_store.get("ATOM_EQ_TRUE")
 }
 
 ///|
@@ -727,16 +628,13 @@ fn step_29() -> Unit raise {
       s185(x186)
     }
   }), t187), t188), t189), t190), @tactics.conj_tac), t197)
-  atom_le_true_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → op_bar_minus_minus({robinson}, op_lt_lt_eq(numeral(m), numeral(n)))"), t198))
+  thm_store.set("ATOM_LE_TRUE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m <= n → op_bar_minus_minus({robinson}, op_lt_lt_eq(numeral(m), numeral(n)))"), t198))
 }
-
-///|
-let atom_le_true_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ATOM_LE_TRUE")
 
 ///|
 /// `ATOM_LE_TRUE`
 pub fn atom_le_true() -> @kernel.Thm {
-  atom_le_true_c.get()
+  thm_store.get("ATOM_LE_TRUE")
 }
 
 ///|
@@ -755,16 +653,13 @@ fn step_30() -> Unit raise {
   })
   let t199 = @simp.rewrite_tac(@list.List([@equal.gsym(@arith.le_suc_lt())]))
   let t208 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t199), t205), t206), t207)
-  atom_lt_true_c.set(@tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → op_bar_minus_minus({robinson}, op_lt_lt(numeral(m), numeral(n)))"), t208))
+  thm_store.set("ATOM_LT_TRUE", @tactics.prove(@term_syntax.parse_term("∀ m : Num, ∀ n : Num, m < n → op_bar_minus_minus({robinson}, op_lt_lt(numeral(m), numeral(n)))"), t208))
 }
-
-///|
-let atom_lt_true_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("ATOM_LT_TRUE")
 
 ///|
 /// `ATOM_LT_TRUE`
 pub fn atom_lt_true() -> @kernel.Thm {
-  atom_lt_true_c.get()
+  thm_store.get("ATOM_LT_TRUE")
 }
 
 ///|
@@ -801,16 +696,13 @@ fn step_31() -> Unit raise {
   })
   let t209 = @tactics.repeat_tac(@tactics.gen_tac)
   let t236 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.right_forall_imp_thm()])), t209), @tactics.strip_tac), t213), t215), t216), t217), t218), t219), @tactics.conj_tac), t235)
-  formsubst_formsubst_same_none_c.set(@tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, ∀ x : Num, ∀ p : Form, FVT(t) == {x} && FVT(s) == {} → formsubst(op_bar_eq_gt(x, s), formsubst(op_bar_eq_gt(x, t), p)) == formsubst(op_bar_eq_gt(x, termsubst(op_bar_eq_gt(x, s), t)), p)"), t236))
+  thm_store.set("FORMSUBST_FORMSUBST_SAME_NONE", @tactics.prove(@term_syntax.parse_term("∀ s : Term, ∀ t : Term, ∀ x : Num, ∀ p : Form, FVT(t) == {x} && FVT(s) == {} → formsubst(op_bar_eq_gt(x, s), formsubst(op_bar_eq_gt(x, t), p)) == formsubst(op_bar_eq_gt(x, termsubst(op_bar_eq_gt(x, s), t)), p)"), t236))
 }
-
-///|
-let formsubst_formsubst_same_none_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FORMSUBST_FORMSUBST_SAME_NONE")
 
 ///|
 /// `FORMSUBST_FORMSUBST_SAME_NONE`
 pub fn formsubst_formsubst_same_none() -> @kernel.Thm {
-  formsubst_formsubst_same_none_c.get()
+  thm_store.get("FORMSUBST_FORMSUBST_SAME_NONE")
 }
 
 ///|
@@ -939,16 +831,13 @@ fn step_32() -> Unit raise {
     })(x258))
   }, @list.List([@equal.gsym(@fol.formsubst_triv())]))
   let t329 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.repeat_tac(@tactics.gen_tac), t259), t260), t261), t266), t269), t273), t276), t278), t279), t280), t281), t287), t296), t302), t308), t309), t315), t316), t318), t319), t325), t326), t327), t328)
-  num_cases_rule_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ x : Num, op_bar_minus_minus({robinson}, formsubst(op_bar_eq_gt(x, Z), p)) && op_bar_minus_minus({robinson}, formsubst(op_bar_eq_gt(x, Suc(V(x))), p)) → op_bar_minus_minus({robinson}, p)"), t329))
+  thm_store.set("num_cases_rule", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ x : Num, op_bar_minus_minus({robinson}, formsubst(op_bar_eq_gt(x, Z), p)) && op_bar_minus_minus({robinson}, formsubst(op_bar_eq_gt(x, Suc(V(x))), p)) → op_bar_minus_minus({robinson}, p)"), t329))
 }
-
-///|
-let num_cases_rule_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("num_cases_rule")
 
 ///|
 /// `num_cases_rule`
 pub fn num_cases_rule() -> @kernel.Thm {
-  num_cases_rule_c.get()
+  thm_store.get("num_cases_rule")
 }
 
 ///|
@@ -1516,16 +1405,13 @@ fn step_33() -> Unit raise {
   let t432 = @wf.wf_induct_tac(@term_syntax.parse_term("complexity((p : Form))"))
   let t431 = @simp.rewrite_tac(@list.List([@fol.closed()]))
   let t788 = @tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t431), t432), t436), t438), t439), t440), t441), t442), @tactics.conj_tac), t446), @tactics.conj_tac), t491), @tactics.conj_tac), t513), @tactics.conj_tac), t568), @tactics.conj_tac), t570), t572), t573), @tactics.disch_tac), t574), t787)
-  sigmapi1_complete_c.set(@tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Num, ∀ p : Form, ∀ b : Bool, sigmapi(b, 1, p) && closed(p) → (b && holds(v, p) → op_bar_minus_minus({robinson}, p)) && (!b && !holds(v, p) → op_bar_minus_minus({robinson}, op_minus_minus_gt(p, False)))"), t788))
+  thm_store.set("SIGMAPI1_COMPLETE", @tactics.prove(@term_syntax.parse_term("∀ v : (Num) -> Num, ∀ p : Form, ∀ b : Bool, sigmapi(b, 1, p) && closed(p) → (b && holds(v, p) → op_bar_minus_minus({robinson}, p)) && (!b && !holds(v, p) → op_bar_minus_minus({robinson}, op_minus_minus_gt(p, False)))"), t788))
 }
-
-///|
-let sigmapi1_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SIGMAPI1_COMPLETE")
 
 ///|
 /// `SIGMAPI1_COMPLETE`
 pub fn sigmapi1_complete() -> @kernel.Thm {
-  sigmapi1_complete_c.get()
+  thm_store.get("SIGMAPI1_COMPLETE")
 }
 
 ///|
@@ -1566,91 +1452,73 @@ fn step_34() -> Unit raise {
       })(x806))
     })(x807)(x807)
   }), t810), t811), @tactics.disch_tac), t812), t813), t814), t815)
-  g1_robinson_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, definable_by(SIGMA(1), IMAGE(gform, A)) && consistent(A) && op_bar_minus_minus(A, robinson) → (∃ G : Form, PI(1, G) && closed(G) && arithtrue(G) && !op_bar_minus_minus(A, G) && (sound_for(INTER(SIGMA(1), closed), A) → !op_bar_minus_minus(A, Not(G))))"), t816))
+  thm_store.set("G1_ROBINSON", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, definable_by(SIGMA(1), IMAGE(gform, A)) && consistent(A) && op_bar_minus_minus(A, robinson) → (∃ G : Form, PI(1, G) && closed(G) && arithtrue(G) && !op_bar_minus_minus(A, G) && (sound_for(INTER(SIGMA(1), closed), A) → !op_bar_minus_minus(A, Not(G))))"), t816))
 }
-
-///|
-let g1_robinson_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("G1_ROBINSON")
 
 ///|
 /// `G1_ROBINSON`
 pub fn g1_robinson() -> @kernel.Thm {
-  g1_robinson_c.get()
+  thm_store.get("G1_ROBINSON")
 }
 
 ///|
 /// complete
 fn step_35() -> Unit raise {
-  complete_c.set(@pair.new_definition(@term_syntax.parse_term("(complete : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ p : Form, closed(p) → op_bar_minus_minus(A, p) || op_bar_minus_minus(A, Not(p)))")))
+  thm_store.set("complete", @pair.new_definition(@term_syntax.parse_term("(complete : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ p : Form, closed(p) → op_bar_minus_minus(A, p) || op_bar_minus_minus(A, Not(p)))")))
 }
-
-///|
-let complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("complete")
 
 ///|
 /// `complete`
 pub fn complete() -> @kernel.Thm {
-  complete_c.get()
+  thm_store.get("complete")
 }
 
 ///|
 /// sound
 fn step_36() -> Unit raise {
-  sound_c.set(@pair.new_definition(@term_syntax.parse_term("(sound : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ p : Form, op_bar_minus_minus(A, p) → arithtrue(p))")))
+  thm_store.set("sound", @pair.new_definition(@term_syntax.parse_term("(sound : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ p : Form, op_bar_minus_minus(A, p) → arithtrue(p))")))
 }
-
-///|
-let sound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("sound")
 
 ///|
 /// `sound`
 pub fn sound() -> @kernel.Thm {
-  sound_c.get()
+  thm_store.get("sound")
 }
 
 ///|
 /// semcomplete
 fn step_37() -> Unit raise {
-  semcomplete_c.set(@pair.new_definition(@term_syntax.parse_term("(semcomplete : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ p : Form, arithtrue(p) → op_bar_minus_minus(A, p))")))
+  thm_store.set("semcomplete", @pair.new_definition(@term_syntax.parse_term("(semcomplete : ((Form) -> Bool) -> Bool)((A : (Form) -> Bool)) == (∀ p : Form, arithtrue(p) → op_bar_minus_minus(A, p))")))
 }
-
-///|
-let semcomplete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("semcomplete")
 
 ///|
 /// `semcomplete`
 pub fn semcomplete() -> @kernel.Thm {
-  semcomplete_c.get()
+  thm_store.get("semcomplete")
 }
 
 ///|
 /// generalize
 fn step_38() -> Unit raise {
-  generalize_c.set(@pair.new_definition(@term_syntax.parse_term("(generalize : (List[Num], Form) -> Form)((vs : List[Num]), (p : Form)) == ITLIST(op_bang_bang, vs, p)")))
+  thm_store.set("generalize", @pair.new_definition(@term_syntax.parse_term("(generalize : (List[Num], Form) -> Form)((vs : List[Num]), (p : Form)) == ITLIST(op_bang_bang, vs, p)")))
 }
-
-///|
-let generalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("generalize")
 
 ///|
 /// `generalize`
 pub fn generalize() -> @kernel.Thm {
-  generalize_c.get()
+  thm_store.get("generalize")
 }
 
 ///|
 /// closure
 fn step_39() -> Unit raise {
-  closure_c.set(@pair.new_definition(@term_syntax.parse_term("(closure : (Form) -> Form)((p : Form)) == generalize(list_of_set(FV(p)), p)")))
+  thm_store.set("closure", @pair.new_definition(@term_syntax.parse_term("(closure : (Form) -> Form)((p : Form)) == generalize(list_of_set(FV(p)), p)")))
 }
-
-///|
-let closure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("closure")
 
 ///|
 /// `closure`
 pub fn closure() -> @kernel.Thm {
-  closure_c.get()
+  thm_store.get("closure")
 }
 
 ///|
@@ -1668,16 +1536,13 @@ fn step_40() -> Unit raise {
   })
   let t817 = @simp.rewrite_tac(@list.List([@lists.itlist(), @fol.holds()]))
   let t825 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([generalize(), @fol.arithtrue()])), @lists.list_induct_tac), t817), @tactics.gen_tac), t823), t824)
-  true_generalize_c.set(@tactics.prove(@term_syntax.parse_term("∀ vs : List[Num], ∀ p : Form, arithtrue(generalize(vs, p)) == arithtrue(p)"), t825))
+  thm_store.set("TRUE_GENERALIZE", @tactics.prove(@term_syntax.parse_term("∀ vs : List[Num], ∀ p : Form, arithtrue(generalize(vs, p)) == arithtrue(p)"), t825))
 }
-
-///|
-let true_generalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRUE_GENERALIZE")
 
 ///|
 /// `TRUE_GENERALIZE`
 pub fn true_generalize() -> @kernel.Thm {
-  true_generalize_c.get()
+  thm_store.get("TRUE_GENERALIZE")
 }
 
 ///|
@@ -1695,16 +1560,13 @@ fn step_41() -> Unit raise {
   let t827 = @simp.rewrite_tac(@list.List([@lists.itlist()]))
   let t826 = @simp.rewrite_tac(@list.List([generalize()]))
   let t834 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @tactics.gen_tac), t826), @lists.list_induct_tac), t827), t832), t833)
-  provable_generalize_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ p : Form, ∀ vs : List[Num], op_bar_minus_minus(A, generalize(vs, p)) == op_bar_minus_minus(A, p)"), t834))
+  thm_store.set("PROVABLE_GENERALIZE", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ p : Form, ∀ vs : List[Num], op_bar_minus_minus(A, generalize(vs, p)) == op_bar_minus_minus(A, p)"), t834))
 }
-
-///|
-let provable_generalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROVABLE_GENERALIZE")
 
 ///|
 /// `PROVABLE_GENERALIZE`
 pub fn provable_generalize() -> @kernel.Thm {
-  provable_generalize_c.get()
+  thm_store.get("PROVABLE_GENERALIZE")
 }
 
 ///|
@@ -1714,16 +1576,13 @@ fn step_42() -> Unit raise {
   let t836 = @simp.asm_rewrite_tac(@list.List([@fol.fv()]))
   let t835 = @simp.rewrite_tac(@list.List([@sets.set_of_list(), @sets.diff_empty(), @lists.itlist()]))
   let t838 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.gen_tac, @simp.rewrite_tac(@list.List([generalize()]))), @lists.list_induct_tac), t835), t836), t837)
-  fv_generalize_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ vs : List[Num], FV(generalize(vs, p)) == DIFF(FV(p), set_of_list(vs))"), t838))
+  thm_store.set("FV_GENERALIZE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, ∀ vs : List[Num], FV(generalize(vs, p)) == DIFF(FV(p), set_of_list(vs))"), t838))
 }
-
-///|
-let fv_generalize_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FV_GENERALIZE")
 
 ///|
 /// `FV_GENERALIZE`
 pub fn fv_generalize() -> @kernel.Thm {
-  fv_generalize_c.get()
+  thm_store.get("FV_GENERALIZE")
 }
 
 ///|
@@ -1731,64 +1590,52 @@ pub fn fv_generalize() -> @kernel.Thm {
 fn step_43() -> Unit raise {
   let t839 = @simp.simp_tac(@list.List([@sets.set_of_list_of_set(), @fol.fv_finite(), @sets.diff_eq_empty()]))
   let t840 = @tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.closed(), closure(), fv_generalize()])), t839)
-  closed_closure_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, closed(closure(p))"), t840))
+  thm_store.set("CLOSED_CLOSURE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, closed(closure(p))"), t840))
 }
-
-///|
-let closed_closure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_CLOSURE")
 
 ///|
 /// `CLOSED_CLOSURE`
 pub fn closed_closure() -> @kernel.Thm {
-  closed_closure_c.get()
+  thm_store.get("CLOSED_CLOSURE")
 }
 
 ///|
 /// TRUE_CLOSURE
 fn step_44() -> Unit raise {
   let t841 = @simp.rewrite_tac(@list.List([closure(), true_generalize()]))
-  true_closure_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, arithtrue(closure(p)) == arithtrue(p)"), t841))
+  thm_store.set("TRUE_CLOSURE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, arithtrue(closure(p)) == arithtrue(p)"), t841))
 }
-
-///|
-let true_closure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("TRUE_CLOSURE")
 
 ///|
 /// `TRUE_CLOSURE`
 pub fn true_closure() -> @kernel.Thm {
-  true_closure_c.get()
+  thm_store.get("TRUE_CLOSURE")
 }
 
 ///|
 /// PROVABLE_CLOSURE
 fn step_45() -> Unit raise {
   let t842 = @simp.rewrite_tac(@list.List([closure(), provable_generalize()]))
-  provable_closure_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ p : Form, op_bar_minus_minus(A, closure(p)) == op_bar_minus_minus(A, p)"), t842))
+  thm_store.set("PROVABLE_CLOSURE", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, ∀ p : Form, op_bar_minus_minus(A, closure(p)) == op_bar_minus_minus(A, p)"), t842))
 }
-
-///|
-let provable_closure_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("PROVABLE_CLOSURE")
 
 ///|
 /// `PROVABLE_CLOSURE`
 pub fn provable_closure() -> @kernel.Thm {
-  provable_closure_c.get()
+  thm_store.get("PROVABLE_CLOSURE")
 }
 
 ///|
 /// DEFINABLE_DEFINABLE_BY
 fn step_46() -> Unit raise {
   let t843 = @simp.rewrite_tac(@list.List([@class.fun_eq_thm(), @tarski.definable(), @tarski.definable_by()]))
-  definable_definable_by_c.set(@tactics.prove(@term_syntax.parse_term("definable == definable_by((x : Form) => true)"), t843))
+  thm_store.set("DEFINABLE_DEFINABLE_BY", @tactics.prove(@term_syntax.parse_term("definable == definable_by((x : Form) => true)"), t843))
 }
-
-///|
-let definable_definable_by_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFINABLE_DEFINABLE_BY")
 
 ///|
 /// `DEFINABLE_DEFINABLE_BY`
 pub fn definable_definable_by() -> @kernel.Thm {
-  definable_definable_by_c.get()
+  thm_store.get("DEFINABLE_DEFINABLE_BY")
 }
 
 ///|
@@ -1803,16 +1650,13 @@ fn step_47() -> Unit raise {
   let t847 = @tactics.disch_then(@tactics.x_choose_then(@term_syntax.parse_term("(p : Form)"))((x846 : @kernel.Thm) => @tactics.x_choose_tac(t845, x846)))
   let t844 = @list.List([@tactics.all_tac, @meson.meson_tac(@list.List([]))])
   let t853 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([@tarski.definable()])), @tactics.eq_tac), t844), t847), t848), t849), t850), t851), t852)
-  definable_onevar_c.set(@tactics.prove(@term_syntax.parse_term("definable((s : (Num) -> Bool)) == (∃ p : Form, ∃ x : Num, FV(p) == {x} && (∀ v : (Num) -> Num, holds(v, p) == IN(v(x), s)))"), t853))
+  thm_store.set("DEFINABLE_ONEVAR", @tactics.prove(@term_syntax.parse_term("definable((s : (Num) -> Bool)) == (∃ p : Form, ∃ x : Num, FV(p) == {x} && (∀ v : (Num) -> Num, holds(v, p) == IN(v(x), s)))"), t853))
 }
-
-///|
-let definable_onevar_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("DEFINABLE_ONEVAR")
 
 ///|
 /// `DEFINABLE_ONEVAR`
 pub fn definable_onevar() -> @kernel.Thm {
-  definable_onevar_c.get()
+  thm_store.get("DEFINABLE_ONEVAR")
 }
 
 ///|
@@ -1821,16 +1665,13 @@ fn step_48() -> Unit raise {
   let t855 = @meson.asm_meson_tac(@list.List([@fol.holds_valuation(), @sets.not_in_empty()]))
   let t854 = @tactics.repeat_tac(@tactics.strip_tac)
   let t856 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([@fol.closed(), @fol.arithtrue(), @fol.holds()])), t854), t855)
-  closed_true_or_false_c.set(@tactics.prove(@term_syntax.parse_term("∀ p : Form, closed(p) → arithtrue(p) || arithtrue(Not(p))"), t856))
+  thm_store.set("CLOSED_TRUE_OR_FALSE", @tactics.prove(@term_syntax.parse_term("∀ p : Form, closed(p) → arithtrue(p) || arithtrue(Not(p))"), t856))
 }
-
-///|
-let closed_true_or_false_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("CLOSED_TRUE_OR_FALSE")
 
 ///|
 /// `CLOSED_TRUE_OR_FALSE`
 pub fn closed_true_or_false() -> @kernel.Thm {
-  closed_true_or_false_c.get()
+  thm_store.get("CLOSED_TRUE_OR_FALSE")
 }
 
 ///|
@@ -1838,16 +1679,13 @@ pub fn closed_true_or_false() -> @kernel.Thm {
 fn step_49() -> Unit raise {
   let t857 = @meson.meson_tac(@list.List([closed_true_or_false()]))
   let t858 = @tactics.then_tac(@simp.rewrite_tac(@list.List([semcomplete(), complete()])), t857)
-  semcomplete_imp_complete_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, semcomplete(A) → complete(A)"), t858))
+  thm_store.set("SEMCOMPLETE_IMP_COMPLETE", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, semcomplete(A) → complete(A)"), t858))
 }
-
-///|
-let semcomplete_imp_complete_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMCOMPLETE_IMP_COMPLETE")
 
 ///|
 /// `SEMCOMPLETE_IMP_COMPLETE`
 pub fn semcomplete_imp_complete() -> @kernel.Thm {
-  semcomplete_imp_complete_c.get()
+  thm_store.get("SEMCOMPLETE_IMP_COMPLETE")
 }
 
 ///|
@@ -1856,16 +1694,13 @@ fn step_50() -> Unit raise {
   let t860 = @meson.meson_tac(@list.List([true_closure(), provable_closure(), closed_closure()]))
   let t859 = @list.List([@meson.meson_tac(@list.List([])), @tactics.all_tac])
   let t861 = @tactics.then_tac(@tactics.thenl(@tactics.then_tac(@simp.rewrite_tac(@list.List([sound()])), @tactics.eq_tac), t859), t860)
-  sound_closed_c.set(@tactics.prove(@term_syntax.parse_term("sound((A : (Form) -> Bool)) == (∀ p : Form, closed(p) && op_bar_minus_minus(A, p) → arithtrue(p))"), t861))
+  thm_store.set("SOUND_CLOSED", @tactics.prove(@term_syntax.parse_term("sound((A : (Form) -> Bool)) == (∀ p : Form, closed(p) && op_bar_minus_minus(A, p) → arithtrue(p))"), t861))
 }
-
-///|
-let sound_closed_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SOUND_CLOSED")
 
 ///|
 /// `SOUND_CLOSED`
 pub fn sound_closed() -> @kernel.Thm {
-  sound_closed_c.get()
+  thm_store.get("SOUND_CLOSED")
 }
 
 ///|
@@ -1877,16 +1712,13 @@ fn step_51() -> Unit raise {
     @meson.meson_tac(@list.List([th]))
   })
   let t866 = @tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([sound(), @godel.consistent(), @godel.consistent_alt()])), t864), t865)
-  sound_imp_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, sound(A) → consistent(A)"), t866))
+  thm_store.set("SOUND_IMP_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, sound(A) → consistent(A)"), t866))
 }
-
-///|
-let sound_imp_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SOUND_IMP_CONSISTENT")
 
 ///|
 /// `SOUND_IMP_CONSISTENT`
 pub fn sound_imp_consistent() -> @kernel.Thm {
-  sound_imp_consistent_c.get()
+  thm_store.get("SOUND_IMP_CONSISTENT")
 }
 
 ///|
@@ -1897,16 +1729,13 @@ fn step_52() -> Unit raise {
   let t868 = @simp.rewrite_tac(@list.List([sound_imp_consistent()]))
   let t867 = @tactics.repeat_tac(@tactics.strip_tac)
   let t871 = @tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@tactics.then_tac(@simp.rewrite_tac(@list.List([semcomplete()])), t867), @tactics.eq_tac), t868), t869), t870)
-  semcomplete_sound_eq_consistent_c.set(@tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, semcomplete(A) → sound(A) == consistent(A)"), t871))
+  thm_store.set("SEMCOMPLETE_SOUND_EQ_CONSISTENT", @tactics.prove(@term_syntax.parse_term("∀ A : (Form) -> Bool, semcomplete(A) → sound(A) == consistent(A)"), t871))
 }
-
-///|
-let semcomplete_sound_eq_consistent_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("SEMCOMPLETE_SOUND_EQ_CONSISTENT")
 
 ///|
 /// `SEMCOMPLETE_SOUND_EQ_CONSISTENT`
 pub fn semcomplete_sound_eq_consistent() -> @kernel.Thm {
-  semcomplete_sound_eq_consistent_c.get()
+  thm_store.get("SEMCOMPLETE_SOUND_EQ_CONSISTENT")
 }
 
 ///|

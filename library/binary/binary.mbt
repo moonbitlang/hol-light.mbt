@@ -1,6 +1,9 @@
 // Translated from upstream Library/binary.ml; edit this file directly.
 
 ///|
+let thm_store : @theory.Store = @theory.store("Library/binary")
+
+///|
 /// BOUNDED_FINITE
 fn step_1() -> Unit raise {
   let t3 = @simp.asm_simp_tac(
@@ -20,7 +23,7 @@ fn step_1() -> Unit raise {
     ),
     t3,
   )
-  bounded_finite_c.set(
+  thm_store.set("BOUNDED_FINITE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> Bool, (∀ x : Num, IN(x, s) → x <= (n : Num)) → FINITE(s)"),
       t4,
@@ -29,12 +32,9 @@ fn step_1() -> Unit raise {
 }
 
 ///|
-let bounded_finite_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BOUNDED_FINITE")
-
-///|
 /// `BOUNDED_FINITE`
 pub fn bounded_finite() -> @kernel.Thm {
-  bounded_finite_c.get()
+  thm_store.get("BOUNDED_FINITE")
 }
 
 ///|
@@ -53,7 +53,7 @@ fn step_2() -> Unit raise {
     @tactics.then_tac(@simp.rewrite_tac(@list.List([@theorems.imp_conj()])), t5),
     t6,
   )
-  even_nsum_c.set(
+  thm_store.set("EVEN_NSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (_) -> Bool, FINITE(s) && (∀ i : _, IN(i, s) → EVEN((f : (_) -> Num)(i))) → EVEN(nsum(s, f))"),
       t7,
@@ -62,18 +62,15 @@ fn step_2() -> Unit raise {
 }
 
 ///|
-let even_nsum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("EVEN_NSUM")
-
-///|
 /// `EVEN_NSUM`
 pub fn even_nsum() -> @kernel.Thm {
-  even_nsum_c.get()
+  thm_store.get("EVEN_NSUM")
 }
 
 ///|
 /// bitset
 fn step_3() -> Unit raise {
-  bitset_c.set(
+  thm_store.set("bitset",
     @pair.new_definition(
       @term_syntax.parse_term("(bitset : (Num, Num) -> Bool)((n : Num)) == {(i : Num) | ODD(DIV(n, EXP(2, i)))}"),
     ),
@@ -81,18 +78,15 @@ fn step_3() -> Unit raise {
 }
 
 ///|
-let bitset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("bitset")
-
-///|
 /// `bitset`
 pub fn bitset() -> @kernel.Thm {
-  bitset_c.get()
+  thm_store.get("bitset")
 }
 
 ///|
 /// binarysum
 fn step_4() -> Unit raise {
-  binarysum_c.set(
+  thm_store.set("binarysum",
     @pair.new_definition(
       @term_syntax.parse_term("(binarysum : ((Num) -> Bool) -> Num)((s : (Num) -> Bool)) == nsum(s, (i : Num) => EXP(2, i))"),
     ),
@@ -100,12 +94,9 @@ fn step_4() -> Unit raise {
 }
 
 ///|
-let binarysum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("binarysum")
-
-///|
 /// `binarysum`
 pub fn binarysum() -> @kernel.Thm {
-  binarysum_c.get()
+  thm_store.get("binarysum")
 }
 
 ///|
@@ -118,7 +109,7 @@ fn step_5() -> Unit raise {
     @simp.rewrite_tac(@list.List([bitset(), @sets.in_elim_thm()])),
     t8,
   )
-  bitset_bound_lemma_c.set(
+  thm_store.set("BITSET_BOUND_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ i : Num, IN(i, bitset(n)) → EXP(2, i) <= n"),
       t9,
@@ -127,14 +118,9 @@ fn step_5() -> Unit raise {
 }
 
 ///|
-let bitset_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSET_BOUND_LEMMA",
-)
-
-///|
 /// `BITSET_BOUND_LEMMA`
 pub fn bitset_bound_lemma() -> @kernel.Thm {
-  bitset_bound_lemma_c.get()
+  thm_store.get("BITSET_BOUND_LEMMA")
 }
 
 ///|
@@ -143,20 +129,15 @@ fn step_6() -> Unit raise {
   let t10 = @meson.meson_tac(
     @list.List([bitset_bound_lemma(), @arith.lt_pow2_refl(), @arith.lte_trans()]),
   )
-  bitset_bound_weak_c.set(
+  thm_store.set("BITSET_BOUND_WEAK",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, ∀ i : Num, IN(i, bitset(n)) → i < n"), t10),
   )
 }
 
 ///|
-let bitset_bound_weak_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSET_BOUND_WEAK",
-)
-
-///|
 /// `BITSET_BOUND_WEAK`
 pub fn bitset_bound_weak() -> @kernel.Thm {
-  bitset_bound_weak_c.get()
+  thm_store.get("BITSET_BOUND_WEAK")
 }
 
 ///|
@@ -187,18 +168,15 @@ fn step_7() -> Unit raise {
     ),
     t13,
   )
-  finite_bitset_c.set(
+  thm_store.set("FINITE_BITSET",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, FINITE(bitset(n))"), t14),
   )
 }
 
 ///|
-let finite_bitset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("FINITE_BITSET")
-
-///|
 /// `FINITE_BITSET`
 pub fn finite_bitset() -> @kernel.Thm {
-  finite_bitset_c.get()
+  thm_store.get("FINITE_BITSET")
 }
 
 ///|
@@ -218,16 +196,13 @@ fn step_8() -> Unit raise {
     ),
     t15,
   )
-  bitset_0_c.set(@tactics.prove(@term_syntax.parse_term("bitset(0) == {}"), t16))
+  thm_store.set("BITSET_0", @tactics.prove(@term_syntax.parse_term("bitset(0) == {}"), t16))
 }
-
-///|
-let bitset_0_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSET_0")
 
 ///|
 /// `BITSET_0`
 pub fn bitset_0() -> @kernel.Thm {
-  bitset_0_c.get()
+  thm_store.get("BITSET_0")
 }
 
 ///|
@@ -358,7 +333,7 @@ fn step_9() -> Unit raise {
     ),
     t27,
   )
-  bitset_step_c.set(
+  thm_store.set("BITSET_STEP",
     @tactics.prove(
       @term_syntax.parse_term("(∀ n : Num, bitset(2 * n) == IMAGE(SUC, bitset(n))) && (∀ n : Num, bitset(2 * n + 1) == INSERT(0, IMAGE(SUC, bitset(n))))"),
       t28,
@@ -367,12 +342,9 @@ fn step_9() -> Unit raise {
 }
 
 ///|
-let bitset_step_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSET_STEP")
-
-///|
 /// `BITSET_STEP`
 pub fn bitset_step() -> @kernel.Thm {
-  bitset_step_c.get()
+  thm_store.get("BITSET_STEP")
 }
 
 ///|
@@ -425,27 +397,22 @@ fn step_10() -> Unit raise {
     ),
     t35,
   )
-  binarysum_bitset_c.set(
+  thm_store.set("BINARYSUM_BITSET",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, binarysum(bitset(n)) == n"), t36),
   )
 }
 
 ///|
-let binarysum_bitset_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINARYSUM_BITSET",
-)
-
-///|
 /// `BINARYSUM_BITSET`
 pub fn binarysum_bitset() -> @kernel.Thm {
-  binarysum_bitset_c.get()
+  thm_store.get("BINARYSUM_BITSET")
 }
 
 ///|
 /// BITSET_EQ
 fn step_11() -> Unit raise {
   let t37 = @meson.meson_tac(@list.List([binarysum_bitset()]))
-  bitset_eq_c.set(
+  thm_store.set("BITSET_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ m : Num, ∀ n : Num, (bitset(m) == bitset(n)) == (m == n)"),
       t37,
@@ -454,32 +421,24 @@ fn step_11() -> Unit raise {
 }
 
 ///|
-let bitset_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSET_EQ")
-
-///|
 /// `BITSET_EQ`
 pub fn bitset_eq() -> @kernel.Thm {
-  bitset_eq_c.get()
+  thm_store.get("BITSET_EQ")
 }
 
 ///|
 /// BITSET_EQ_EMPTY
 fn step_12() -> Unit raise {
   let t38 = @meson.meson_tac(@list.List([bitset_eq(), bitset_0()]))
-  bitset_eq_empty_c.set(
+  thm_store.set("BITSET_EQ_EMPTY",
     @tactics.prove(@term_syntax.parse_term("∀ n : Num, (bitset(n) == {}) == (n == 0)"), t38),
   )
 }
 
 ///|
-let bitset_eq_empty_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSET_EQ_EMPTY",
-)
-
-///|
 /// `BITSET_EQ_EMPTY`
 pub fn bitset_eq_empty() -> @kernel.Thm {
-  bitset_eq_empty_c.get()
+  thm_store.get("BITSET_EQ_EMPTY")
 }
 
 ///|
@@ -604,7 +563,7 @@ fn step_13() -> Unit raise {
     ),
     t52,
   )
-  binarysum_bound_lemma_c.set(
+  thm_store.set("BINARYSUM_BOUND_LEMMA",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, (∀ i : Num, IN(i, s) → i < k) → nsum(s, (i : Num) => EXP(2, i)) < EXP(2, k)"),
       t53,
@@ -613,14 +572,9 @@ fn step_13() -> Unit raise {
 }
 
 ///|
-let binarysum_bound_lemma_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINARYSUM_BOUND_LEMMA",
-)
-
-///|
 /// `BINARYSUM_BOUND_LEMMA`
 pub fn binarysum_bound_lemma() -> @kernel.Thm {
-  binarysum_bound_lemma_c.get()
+  thm_store.get("BINARYSUM_BOUND_LEMMA")
 }
 
 ///|
@@ -661,7 +615,7 @@ fn step_14() -> Unit raise {
     ),
     t58,
   )
-  binarysum_div_divisible_c.set(
+  thm_store.set("BINARYSUM_DIV_DIVISIBLE",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, FINITE(s) && (∀ i : Num, IN(i, s) → k <= i) → nsum(s, (i : Num) => EXP(2, i)) == EXP(2, k) * nsum(s, (i : Num) => EXP(2, i - k))"),
       t59,
@@ -670,14 +624,9 @@ fn step_14() -> Unit raise {
 }
 
 ///|
-let binarysum_div_divisible_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINARYSUM_DIV_DIVISIBLE",
-)
-
-///|
 /// `BINARYSUM_DIV_DIVISIBLE`
 pub fn binarysum_div_divisible() -> @kernel.Thm {
-  binarysum_div_divisible_c.get()
+  thm_store.get("BINARYSUM_DIV_DIVISIBLE")
 }
 
 ///|
@@ -880,7 +829,7 @@ fn step_15() -> Unit raise {
     ),
     t90,
   )
-  binarysum_div_c.set(
+  thm_store.set("BINARYSUM_DIV",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, FINITE(s) → DIV(nsum(s, (j : Num) => EXP(2, j)), EXP(2, k)) == nsum(s, (j : Num) => if j < k { 0 } else { EXP(2, j - k) })"),
       t91,
@@ -889,12 +838,9 @@ fn step_15() -> Unit raise {
 }
 
 ///|
-let binarysum_div_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BINARYSUM_DIV")
-
-///|
 /// `BINARYSUM_DIV`
 pub fn binarysum_div() -> @kernel.Thm {
-  binarysum_div_c.get()
+  thm_store.get("BINARYSUM_DIV")
 }
 
 ///|
@@ -1058,7 +1004,7 @@ fn step_16() -> Unit raise {
     ),
     t111,
   )
-  bitset_binarysum_c.set(
+  thm_store.set("BITSET_BINARYSUM",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> Bool, FINITE(s) → bitset(binarysum(s)) == s"),
       t112,
@@ -1067,14 +1013,9 @@ fn step_16() -> Unit raise {
 }
 
 ///|
-let bitset_binarysum_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSET_BINARYSUM",
-)
-
-///|
 /// `BITSET_BINARYSUM`
 pub fn bitset_binarysum() -> @kernel.Thm {
-  bitset_binarysum_c.get()
+  thm_store.get("BITSET_BINARYSUM")
 }
 
 ///|
@@ -1083,7 +1024,7 @@ fn step_17() -> Unit raise {
   let t113 = @simp.rewrite_tac(
     @list.List([binarysum_bound_lemma(), binarysum()]),
   )
-  binarysum_bound_c.set(
+  thm_store.set("BINARYSUM_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ k : Num, ∀ s : (Num) -> Bool, (∀ i : Num, IN(i, s) → i < k) → binarysum(s) < EXP(2, k)"),
       t113,
@@ -1092,14 +1033,9 @@ fn step_17() -> Unit raise {
 }
 
 ///|
-let binarysum_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINARYSUM_BOUND",
-)
-
-///|
 /// `BINARYSUM_BOUND`
 pub fn binarysum_bound() -> @kernel.Thm {
-  binarysum_bound_c.get()
+  thm_store.get("BINARYSUM_BOUND")
 }
 
 ///|
@@ -1160,7 +1096,7 @@ fn step_18() -> Unit raise {
     @tactics.then_tac(@tactics.repeat_tac(@tactics.strip_tac), t117),
     t119,
   )
-  bitset_bound_c.set(
+  thm_store.set("BITSET_BOUND",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ i : Num, ∀ k : Num, n < EXP(2, k) && IN(i, bitset(n)) → i < k"),
       t120,
@@ -1169,12 +1105,9 @@ fn step_18() -> Unit raise {
 }
 
 ///|
-let bitset_bound_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new("BITSET_BOUND")
-
-///|
 /// `BITSET_BOUND`
 pub fn bitset_bound() -> @kernel.Thm {
-  bitset_bound_c.get()
+  thm_store.get("BITSET_BOUND")
 }
 
 ///|
@@ -1183,7 +1116,7 @@ fn step_19() -> Unit raise {
   let t121 = @meson.meson_tac(
     @list.List([binarysum_bound(), bitset_bound(), binarysum_bitset()]),
   )
-  bitset_bound_eq_c.set(
+  thm_store.set("BITSET_BOUND_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ n : Num, ∀ k : Num, (n < EXP(2, k)) == (∀ i : Num, IN(i, bitset(n)) → i < k)"),
       t121,
@@ -1192,14 +1125,9 @@ fn step_19() -> Unit raise {
 }
 
 ///|
-let bitset_bound_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BITSET_BOUND_EQ",
-)
-
-///|
 /// `BITSET_BOUND_EQ`
 pub fn bitset_bound_eq() -> @kernel.Thm {
-  bitset_bound_eq_c.get()
+  thm_store.get("BITSET_BOUND_EQ")
 }
 
 ///|
@@ -1208,7 +1136,7 @@ fn step_20() -> Unit raise {
   let t122 = @meson.meson_tac(
     @list.List([binarysum_bound(), bitset_bound(), bitset_binarysum()]),
   )
-  binarysum_bound_eq_c.set(
+  thm_store.set("BINARYSUM_BOUND_EQ",
     @tactics.prove(
       @term_syntax.parse_term("∀ s : (Num) -> Bool, ∀ k : Num, FINITE(s) → (binarysum(s) < EXP(2, k)) == (∀ i : Num, IN(i, s) → i < k)"),
       t122,
@@ -1217,14 +1145,9 @@ fn step_20() -> Unit raise {
 }
 
 ///|
-let binarysum_bound_eq_c : @lib.Cell[@kernel.Thm] = @lib.Cell::new(
-  "BINARYSUM_BOUND_EQ",
-)
-
-///|
 /// `BINARYSUM_BOUND_EQ`
 pub fn binarysum_bound_eq() -> @kernel.Thm {
-  binarysum_bound_eq_c.get()
+  thm_store.get("BINARYSUM_BOUND_EQ")
 }
 
 ///|
