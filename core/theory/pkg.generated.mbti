@@ -12,15 +12,33 @@ pub fn all_stores() -> Iter[(String, Store)]
 
 pub fn begin_theory(String) -> Unit
 
+pub let cache_dir : @ref.Ref[String]
+
+pub fn cache_filename(String) -> String
+
+pub fn decode_base64(String) -> Bytes raise
+
+pub fn encode_base64(Bytes) -> String
+
 pub fn end_theory() -> Unit
+
+pub fn export_theory(String) -> Bytes
+
+pub let fast_load : @ref.Ref[Bool]
 
 pub fn get_store(String) -> Store?
 
 pub fn is_loading(String) -> Bool
 
+pub fn lookup_artifact(String) -> Bytes? raise
+
 pub let quotation_trace : @ref.Ref[Array[String]?]
 
 pub fn record_quotation(String) -> Unit
+
+pub fn register_artifact(String, () -> Bytes raise) -> Unit
+
+pub fn register_pair_defs(@ref.Ref[@list.List[@hol_light_kernel.Thm]]) -> Unit
 
 pub fn store(String) -> Store
 
@@ -34,6 +52,7 @@ pub fn theory_trace(String) -> Array[String]
 pub struct Store {
   // private fields
 }
+pub fn Store::export_artifact(Self) -> Bytes
 pub fn Store::get(Self, String) -> @hol_light_kernel.Thm
 pub fn Store::get_list(Self, String) -> @list.List[@hol_light_kernel.Thm]
 pub fn Store::get_list_opt(Self, String) -> @list.List[@hol_light_kernel.Thm]?
@@ -41,9 +60,11 @@ pub fn Store::get_opt(Self, String) -> @hol_light_kernel.Thm?
 pub fn Store::iter(Self) -> Iter[(String, @hol_light_kernel.Thm)]
 pub fn Store::iter_lists(Self) -> Iter[(String, @list.List[@hol_light_kernel.Thm])]
 pub fn Store::len(Self) -> Int32
+pub fn Store::mark_proof_start(Self) -> Unit
 pub fn Store::set(Self, String, @hol_light_kernel.Thm) -> Unit
 pub fn Store::set_list(Self, String, @list.List[@hol_light_kernel.Thm]) -> Unit
 pub fn Store::theory(Self) -> String
+pub fn Store::try_fast_load(Self, () -> Unit raise) -> Bool raise
 
 // Type aliases
 

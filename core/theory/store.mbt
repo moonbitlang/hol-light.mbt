@@ -11,6 +11,8 @@ pub struct Store {
   priv theory : String
   priv thms : Map[String, @kernel.Thm]
   priv thm_lists : Map[String, @list.List[@kernel.Thm]]
+  priv mut proof_mark : @kernel.TheoryMark?
+  priv mut pair_defs_len : Int32
 }
 
 ///|
@@ -22,7 +24,13 @@ pub fn store(theory : String) -> Store {
   match stores_registry.get(theory) {
     Some(s) => s
     None => {
-      let s : Store = { theory, thms: Map([]), thm_lists: Map([]), }
+      let s : Store = {
+        theory,
+        thms: Map([]),
+        thm_lists: Map([]),
+        proof_mark: None,
+        pair_defs_len: 0,
+      }
       stores_registry[theory] = s
       s
     }
